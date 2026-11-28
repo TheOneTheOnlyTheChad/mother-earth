@@ -4,6 +4,9 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 28 Nov 2026
 
+## 28 Nov 18:05 UTC (clock reading) — **Project space freed by Chad; handover saved to the Project** (Moon spec, LAMP thread)
+- Chad removed 11 superseded Project docs (stale STATUS/START-HERE/HANDOVER copies and the older Moon handovers; all still in the repo). `claude/HANDOVER-MOON-AFTER-LAMP.md` written (same text as `reviews/2026-11-28-moon-lamp-handover.md`, hash `8e62cf08…`).
+
 ## 28 Nov 17:52 UTC (clock reading; Mac clock) — **Trash done by Chad** (Moon spec, LAMP thread)
 - All four Moon staging folders are gone from the Mac (`_to_delete/moon-programme-to-trash-20261127` and `-20261128`; `~/Downloads/_to_delete-moon-20261127` and `-20261128`). Retained LAMP originals re-hashed: all 7 match. Project still full: `claude/HANDOVER-MOON-AFTER-LAMP.md` refused again.
 

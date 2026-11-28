@@ -3,7 +3,7 @@
 Written 28 Nov 2026, 19:41 SAST / 17:41 UTC (clock reading), at the close of the Moon item 7 (LAMP) thread.
 - Repo copy: `reviews/2026-11-28-moon-lamp-handover.md`.
 - Project copy: `claude/HANDOVER-MOON-AFTER-LAMP.md`.
-- It supersedes `reviews/2026-11-28-moon-lend-handover.md` (Project `claude/HANDOVER-MOON-AFTER-LEND.md`). That note is kept as history together with the earlier Moon handovers, and its §7 (access, tools and surfaces) and §9 (test setup) still apply unless changed below.
+- It supersedes `reviews/2026-11-28-moon-lend-handover.md`. That note is kept in the repo as history together with the earlier Moon handovers (their Project copies were removed on 28 Nov to free space), and its §7 (access, tools and surfaces) and §9 (test setup) still apply unless changed below.
 
 **What the next thread does first, and only this:** read in, establish current main and a clean tree, check tools and access, and report to Chad when oriented.
 - **Do not** deploy, download bulk data, run broad test suites or start a feature just because a handover arrived.
@@ -153,14 +153,14 @@ Written 28 Nov 2026, 19:41 SAST / 17:41 UTC (clock reading), at the close of the
 | Cloudflare | browser pane (signed in); read-only connector (Worker `mother-earth`, hub 0.6.25) | Not used this thread. No Moon work touches the hub. |
 | Computer use (Finder) | `computer_resolve_access` / `computer_request_access` (Finder granted again on 28 Nov, background mode) | The only route to the recoverable Trash. **Blocked while Chad is in a full-screen Space:** "Move to Bin" is disabled for off-Space windows (again at this close-out). Finder's File menu acts on its key window (here the Downloads window), so check the selection named in the menu before pressing anything. |
 | Claude Science | `mcp__plugin_claude-science_code__*` | Available for analysis runs. |
-| Project | `Projects` tool | The repo is authoritative. `project_write` with `local_path` needs the local file read in full this session and the current Project text seen first. **Blocker: the Project is at its size limit.** The write of `claude/HANDOVER-MOON-AFTER-LAMP.md` was refused; nothing was deleted to make room. Chad must remove docs or files he no longer needs. |
+| Project | `Projects` tool | The repo is authoritative. `project_write` with `local_path` needs the local file read in full this session and the current Project text seen first. The Project has a 2,000,000-character limit and was full on 28 Nov. Chad removed 11 superseded docs (stale October/November STATUS, START-HERE and HANDOVER copies, and the older Moon handovers; all still in the repo), and this handover was then written. Keep Project writes selective. |
 
 - **Renew in a new thread:** the repo attachment (`add_repo` with push), the three Mac folder connections, and the Finder grant if the Trash is needed.
 - **Secrets** live in `KEYS.md`: never type, print or paste them.
 - **Actual blockers:**
   - none for a docs-only assessment;
   - Finder's Move to Bin is disabled for Claude while Chad is in a full-screen Space (Chad did this close-out's Trash himself);
-  - the Project is full (Chad to free space).
+  - the Project is close to its size limit: write only what belongs there.
 
 ## 8. Cleanup state at handover
 
