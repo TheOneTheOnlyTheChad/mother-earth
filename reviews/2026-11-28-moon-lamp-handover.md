@@ -159,7 +159,7 @@ Written 28 Nov 2026, 19:41 SAST / 17:41 UTC (clock reading), at the close of the
 - **Secrets** live in `KEYS.md`: never type, print or paste them.
 - **Actual blockers:**
   - none for a docs-only assessment;
-  - the Trash step needs Chad on a normal desktop Space (or Chad moving the folders himself);
+  - Finder's Move to Bin is disabled for Claude while Chad is in a full-screen Space (Chad did this close-out's Trash himself);
   - the Project is full (Chad to free space).
 
 ## 8. Cleanup state at handover
@@ -173,13 +173,13 @@ Written 28 Nov 2026, 19:41 SAST / 17:41 UTC (clock reading), at the close of the
   - `LAMP_80s_240mpp_lya_albed_01.img` `896aa35d…`, `…_dqual_01.img` `3f071a9e…`, `…_error_01.img` `8300ecb4…`;
   - `lamp-docs-labels-2026-11-28.json` `ac21b553…`, `ldem_75s_240m.img` `d031efe2…`, `lola-ldem75s240m-docs-2026-11-28.json` `989d0ef6…`;
   - `checkpoints.jsonl` `b62419dc…`.
-- **Staged for the Trash** (Chad moves these himself, when he chooses):
-  - `~/Documents/Mother Earth/_to_delete/moon-programme-to-trash-20261128/` (22 MB). It now also holds the LAMP Mac review copies (`moon-lamp-ui/`, `moon-lamp-rc/`) and three transfer tars; the README is updated.
-  - `~/Downloads/_to_delete-moon-20261128/` (102 MB): the six browser-download copies of the LAMP and D6 sources, each hash-matched to its retained original. The one later LOLA documents package has byte-identical inner documents, recorded in the README and in the D6 report addendum.
-  - Earlier staging folders (`…-20261127`) are still there.
-- **Trash attempt (19:58 SAST):**
-  - Finder was granted and opened the staging folders, but "Move to Bin" stayed disabled because Chad's screen is in a full-screen Space.
-  - Nothing was moved and nothing was deleted. The four staging folders above stay for Chad to move to the Trash; do not empty the Trash.
+- **Trash: done by Chad (checked 19:52 SAST).** All four Moon staging folders are gone from the Mac:
+  - `~/Documents/Mother Earth/_to_delete/moon-programme-to-trash-20261128/` and `…-20261127/`;
+  - `~/Downloads/_to_delete-moon-20261128/` and `…-20261127/`.
+  - No LAMP or LOLA copies remain in Downloads.
+  - The retained originals in `_source-data/moon-lro-science-lamp/` were re-hashed afterwards and all 7 still match.
+  - Whether the Trash itself was emptied is Chad's choice and is not recorded here.
+  - Earlier, Finder's "Move to Bin" had stayed disabled for Claude (Chad's full-screen Space), so Chad did it himself.
 - **Preserve-first lapse, disclosed:** this thread's Mac syncs overwrote the mirror's record files (`STATUS.md`, `HANDOVER.md`, `START-HERE.md`, the checklist, REGISTER, page files and LAMP reviews) without first copying the old versions to `_sync-preserved/`.
   - Those files are mirrors of main, and the earlier versions are all in git history. A Mac-only edit, if one existed, would not be recoverable from git; none was expected.
   - The next thread preserves first, as the rule says.

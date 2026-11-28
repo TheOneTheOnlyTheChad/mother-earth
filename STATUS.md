@@ -4,6 +4,9 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 28 Nov 2026
 
+## 28 Nov 17:52 UTC (clock reading; Mac clock) — **Trash done by Chad** (Moon spec, LAMP thread)
+- All four Moon staging folders are gone from the Mac (`_to_delete/moon-programme-to-trash-20261127` and `-20261128`; `~/Downloads/_to_delete-moon-20261127` and `-20261128`). Retained LAMP originals re-hashed: all 7 match. Project still full: `claude/HANDOVER-MOON-AFTER-LAMP.md` refused again.
+
 ## 28 Nov 17:58 UTC (clock reading) — **Moon close-out finished; handover final** (Moon spec, LAMP thread)
 - Trash: Finder was granted, but "Move to Bin" stayed disabled (Chad's full-screen Space). The four Moon staging folders stay for Chad; nothing was deleted.
 - Project full: `claude/HANDOVER-MOON-AFTER-LAMP.md` refused for size; the handover is in the repo and on the Mac. The checklist's Project copy is current (rev 44, same hash as the repo).
