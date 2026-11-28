@@ -2,8 +2,9 @@
 """Tests for the LAMP page file (phase1/moonsci/build_lamp.py output), independent of the builder's NumPy path.
 
   H  header: every constant, reserved zeros, source hashes, payload hash; gzip and raw sizes
+  H  (format 2: version 2, colour end 60 at 38, colour start 20 at 52; the planes are unchanged from format 1)
   P  planes: n_q <= n_in <= 16; bits 5-6 of the n_q byte zero; bit 7 only with n_q >= 1; value != sentinel iff n_q >= 8; totals
-     (311,803 shown; 314,883 considered; 9 flagged cells; 56 at or above 80; max 31,069)
+     (311,803 shown; 314,883 considered; 9 flagged cells; 579 at or above 60, 42 at or below 20; max 31,069)
   I  independent recomputation (pure Python, array module, per pixel) of a seeded random 2,000 shown-or-not cells plus every
      edge, pole and flagged cell: n_in, n_q, the float64 mean and Decimal ROUND_HALF_UP thousandths, the flag bit
   K  known points under reading B: the pole lies in cell (312, 312); the four mid-edges of the source map (first record, last sample,
@@ -31,22 +32,24 @@ gz = open(a.file, 'rb').read(); raw = gzip.decompress(gz)
 N, P, F, C, S, R = 2501, 2504, 4, 626, 240.0, 1737400.0
 ok('H raw size', len(raw) == 160 + C * C * 4, len(raw))
 hd = struct.unpack_from('<8sHHHHHHIIHHHHHHHHII', raw, 0)
-ok('H header constants', hd == (b'MELAMPR1', 1, 160, 626, 4, 2501, 2504, 960, 1737400, 1251, 15, 2, 1000, 65535, 80, 8, 80, 20090901, 20101001), hd)
-ok('H reserved zero', raw[52:64] == bytes(12))
+ok('H header constants', hd == (b'MELAMPR1', 2, 160, 626, 4, 2501, 2504, 960, 1737400, 1251, 15, 2, 1000, 65535, 60, 8, 80, 20090901, 20101001), hd)
+ok('H colour start 20 at offset 52; 54..63 zero', struct.unpack_from('<H', raw, 52)[0] == 20 and raw[54:64] == bytes(10))
 ok('H source hashes', raw[64:96].hex() == ASHA and raw[96:128].hex() == QSHA)
 ok('H payload hash', hashlib.sha256(raw[160:]).digest() == raw[128:160])
+ok('H the three planes are byte-identical to format 1 (the preview 7e98a56; GPT verified every byte): payload sha256 7e85bbdf…3cae', raw[128:160].hex() == '7e85bbdf6b6025f86ecf0f12a48ada4e239650aea214ec26c1eb40c0d1dd3cae')
 val = array.array('H'); val.frombytes(raw[160:160 + 2 * C * C])
 if sys.byteorder != 'little': val.byteswap()
 qb = raw[160 + 2 * C * C:160 + 3 * C * C]; nb = raw[160 + 3 * C * C:]
-bad = 0; shown = cons = flag = top = 0; mx = 0
+bad = 0; shown = cons = flag = top = bot = 0; mx = 0
 for i in range(C * C):
     nq, hi, n_in, v = qb[i] & 31, qb[i] >> 7, nb[i], val[i]
     if (qb[i] & 0x60) or nq > n_in or n_in > 16 or (hi and nq == 0) or ((v != 65535) != (nq >= 8)) or (n_in == 0 and nq):
         bad += 1
     if n_in: cons += 1
-    if nq >= 8: shown += 1; top += v >= 80; mx = max(mx, v); flag += hi
+    if nq >= 8: shown += 1; top += v >= 60; bot += v <= 20; mx = max(mx, v); flag += hi
 ok('P every cell consistent', bad == 0, bad)
-ok('P totals', (shown, cons, flag, top, mx) == (311803, 314883, 9, 56, 31069), (shown, cons, flag, top, mx))
+ok('P totals (579 at or above 60, 42 at or below 20)', (shown, cons, flag, top, bot, mx) == (311803, 314883, 9, 579, 42, 31069), (shown, cons, flag, top, bot, mx))
+ok('P clipped-end detail: 20 below 20, 22 at 20, 80 at 60, 499 above 60', [sum(1 for i in range(C * C) if (qb[i] & 31) >= 8 and f(val[i])) for f in (lambda v: v < 20, lambda v: v == 20, lambda v: v == 60, lambda v: v > 60)] == [20, 22, 80, 499])
 
 # independent source reading
 def load(name, h):
@@ -118,7 +121,8 @@ for nm, (la, lo) in FEAT.items():
     ok(f'K {nm}: reflected, rotated and shifted readings give other cells', all(o != (c, r) for o in others), others)
 # R rounding boundaries (the builder's rule: floor(m * 1000 + 0.5) for m >= 0)
 rule = lambda m: math.floor(m * 1000 + 0.5)
-ok('R 0.0795 rounds into the top bin', rule(0.0795) == 80 and int(Decimal('0.0795').quantize(Decimal('0.001'), ROUND_HALF_UP) * 1000) == 80)
+ok('R scale ends: 0.0595 -> 60 (top colour), 0.05949 -> 59, 0.0205 -> 21, 0.02049 -> 20 (first colour), 0.0195 -> 20', [rule(x) for x in (0.0595, 0.05949, 0.0205, 0.02049, 0.0195)] == [60, 59, 21, 20, 20])
+ok('R 0.0795 rounds to 80 (format-1 boundary kept as a rounding check)', rule(0.0795) == 80 and int(Decimal('0.0795').quantize(Decimal('0.001'), ROUND_HALF_UP) * 1000) == 80)
 ok('R 0.07949 stays below', rule(0.07949) == 79)
 ok('R exact binary ties round half up (0.0625 -> 63; 0.03125 -> 31; 0.0078125 -> 8)', [rule(x) for x in (0.0625, 0.03125, 0.0078125)] == [63, 31, 8])
 print(f'test_build_lamp: {npass} passed, {nfail} failed')

@@ -22,12 +22,13 @@ pixel in the cell exceeds 1 (retained and disclosed, D8 P1).
 
 File layout (little-endian; header 160 bytes, then three planes in row-major cell order, row r = stored-line block, column c =
 sample block):
-  0  8s magic b'MELAMPR1'        8 u16 version 1             10 u16 header bytes 160      12 u16 cells per side 626
+  0  8s magic b'MELAMPR1'        8 u16 version 2             10 u16 header bytes 160      12 u16 cells per side 626
   14 u16 block 4                 16 u16 native size 2501      18 u16 padded size 2504      20 u32 cell size 960 m
   24 u32 sphere radius 1737400 m 28 u16 pole pixel 1251 (1-based)  30 u16 cell-centre offset 15 (tenths of a pixel)
   32 u16 orientation 2 (reading B: LON = atan2(x, -y))      34 u16 value scale 1000 (thousandths)    36 u16 sentinel 65535
-  38 u16 colour end 80 (thousandths)   40 u16 support threshold 8     42 u16 cap latitude 80 (degrees south)
-  44 u32 period start 20090901   48 u32 period stop 20101001   52..63 zero
+  38 u16 colour end 60 (thousandths; stored >= 60 shown in the top colour)   40 u16 support threshold 8     42 u16 cap latitude 80 (degrees south)
+  44 u32 period start 20090901   48 u32 period stop 20101001   52 u16 colour start 20 (thousandths; stored <= 20 shown in the
+  scale's first colour)   54..63 zero.  Format 1 (the preview, 7e98a56) had version 1, colour end 80 and 52..63 zero; the planes are identical.
   64 32s albedo source sha256     96 32s quality source sha256     128 32s payload sha256 (of the plane bytes)
   plane 1: u16 value per cell (626 * 626 * 2 bytes); plane 2: u8 n_q | (bit 7: a qualifying pixel above 1); plane 3: u8 n_in.
 
@@ -48,7 +49,8 @@ N, P, F, C = 2501, 2504, 4, 626
 S, R = 240.0, 1737400.0
 HDR = 160
 MAGIC = b'MELAMPR1'
-SENT, SCALE, CEND, NMIN, CAPLAT = 65535, 1000, 80, 8, 80
+SENT, SCALE, CSTART, CEND, NMIN, CAPLAT = 65535, 1000, 20, 60, 8, 80
+VERSION = 2   # format 2 (28 Nov 2026, Chad's scale choice): colour scale 0.020-0.060 (offsets 52 and 38); the three planes are unchanged from format 1
 
 
 def sha(b):
@@ -118,15 +120,16 @@ def build(src):
     payload = val.astype('<u2').tobytes() + qb.tobytes() + nin.astype(np.uint8).tobytes()
 
     h = bytearray(HDR)
-    struct.pack_into('<8sHHHHHHIIHHHHHHHHII', h, 0, MAGIC, 1, HDR, C, F, N, P, int(S * F), int(R), 1251, 15, 2, SCALE, SENT, CEND,
+    struct.pack_into('<8sHHHHHHIIHHHHHHHHII', h, 0, MAGIC, VERSION, HDR, C, F, N, P, int(S * F), int(R), 1251, 15, 2, SCALE, SENT, CEND,
                      NMIN, CAPLAT, 20090901, 20101001)
+    struct.pack_into('<H', h, 52, CSTART)
     h[64:96] = bytes.fromhex(SRC['albed'][1])
     h[96:128] = bytes.fromhex(SRC['dqual'][1])
     h[128:160] = hashlib.sha256(payload).digest()
     rawfile = bytes(h) + payload
     gz = gzip.compress(rawfile, 9, mtime=0)
     stats = {'shown': int(shown.sum()), 'considered': int((nin > 0).sum()), 'hi_cells_shown': int((hi & shown).sum()),
-             'top_bin_ge80': int((thou >= CEND).sum()), 'max_thousandths': int(thou.max())}
+             'top_bin_ge60': int((thou >= CEND).sum()), 'bottom_le20': int((thou <= CSTART).sum()), 'max_thousandths': int(thou.max())}
     return rawfile, gz, stats
 
 

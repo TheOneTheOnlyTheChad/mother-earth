@@ -1,5 +1,5 @@
-/* Moon science layers (moon.html): "What LRO measured: height" (LOLA), "What LRO measured: brightness temperature" (Diviner) and the
- * south-polar neutron record (LEND). All three optional, off by default, not live. One coordinator (MoonScience) owns what is on the
+/* Moon science layers (moon.html): "What LRO measured: height" (LOLA), "What LRO measured: brightness temperature" (Diviner), the
+ * south-polar neutron record (LEND) and the south-polar far-UV albedo (LAMP). All four optional, off by default, not live. One coordinator (MoonScience) owns what is on the
  * globe; each layer owns its own data; only one is shown at a time.
  *
  * Height (MOON-LRO-SCIENCE-PROPOSAL rev 2.1; released 26 Nov 2026). Source: LOLA LDEM_4_FLOAT V3.0 (NASA PDS, DOI 10.17189/tnyt-7007):
@@ -19,8 +19,8 @@
  * the checked grid: one fixed ramp, one fixed scale per mode (noon 281-395 K, midnight 70-105 K), no valid data in a dark neutral
  * hatch, withheld in a flat light neutral.
  *
- * Transitions (proposal §5, GPT's note 2). active is none, height, temp-noon, temp-mid or lend. The lighting state is saved ONCE, on
- * entering science mode, and kept across any switch between height, temperature (noon <-> midnight) and the neutron record. While a new map loads and is checked, the shown map stays.
+ * Transitions (proposal §5, GPT's note 2). active is none, height, temp-noon, temp-mid, lend or lamp. The lighting state is saved ONCE, on
+ * entering science mode, and kept across any switch between height, temperature (noon <-> midnight), the neutron record and the far-UV albedo. While a new map loads and is checked, the shown map stays.
  * On success the texture is swapped in one call. On failure or cancel nothing changes (a radio button that asked for the failed mode
  * goes back to the mode shown). Leaving science mode (the active layer's own button) brings the picture back and restores "Lit as now"
  * for the current minute if it was on; the Earth view is not reopened. Every request takes a new token and aborts the previous one;
@@ -42,7 +42,7 @@
  * night side, Sept 2009 - Sept 2010, 240 m polar stereographic. Albedo here is the archive's measured far-UV brightness divided by a
  * MODELLED night-time illumination (sky glow and starlight): a model-dependent estimate, not a photograph, and nothing here identifies
  * ice, frost or water. One file (phase1/moonsci/build_lamp.py), MELAMPR1: a 160-byte header and three planes on 626 x 626 cells of
- * 4 x 4 source pixels (960 m): value (u16 integer thousandths, 65535 = no value), n_q | bit 7 (a qualifying archive value above 1, kept
+ * 4 x 4 source pixels (960 m) (format 2: colour scale 0.020-0.060 in the header; the planes are those of format 1): value (u16 integer thousandths, 65535 = no value), n_q | bit 7 (a qualifying archive value above 1, kept
  * as archived and disclosed) and n_in. Map orientation is the documented one (reading B: LON = atan2(x, -y)); fine positional error is
  * not quantified and no shift is applied. The whole file is checked before anything is shown: gzip and raw pins, every header field,
  * the source hashes, the payload hash and every cell. Each texture pixel south of 80 S takes its centre's latitude and longitude, the
@@ -363,16 +363,18 @@
   };
 
   // ============================== south-polar far-UV albedo (LAMP) ==============================
-  const UF = { url: 'assets/moon/lamp/lamp-lya-albedo-s-2009-2010-R1.bin.gz?v=1', gzBytes: 233357, gzSha: 'a97907724322d96a23afde4f128169f1cc020d93593689cec52af72888801cbe',
-    bytes: 1567664, sha: '81b5a50ad378bbbc119e8621439a9c6e5341a8dd289a4065620469f6aef755b9' };
-  const UC = 626, UNN = UC * UC, UHDR = 160, UN = 2501, US = 240, UR = 1737400, USENT = 65535, UTOP = 80, UMIN = 8;
+  const UF = { url: 'assets/moon/lamp/lamp-lya-albedo-s-2009-2010-R1.bin.gz?v=2', gzBytes: 233360, gzSha: 'cba80b893f2fb8c0723a4d0facaf3880ca12b669f7f861cf8a6498eb2e7d2e22',
+    bytes: 1567664, sha: 'f2a12abd6778d2f15238c865f1b6da4cbd59ad60be786fcb468aff38f959b21d' };
+  const UC = 626, UNN = UC * UC, UHDR = 160, UN = 2501, US = 240, UR = 1737400, USENT = 65535, UBOT = 20, UTOP = 60, UMIN = 8;
   const USRC_A = '896aa35d377c46b68cc774047638b28451106e28e8a6aa67eb4aeca0358af2e2', USRC_Q = '3f071a9e8afbddc399b2523d6f3995994c9f7f26e27d0e5771de42e1a6ff2754';
-  // one fixed one-hue ramp (ColorBrewer Blues, dark = low) over 0 .. 0.079 in steps of 0.001 from the stored integer; one distinct top colour
-  // for stored values >= 80 (displayed estimate 0.080 or higher after rounding). No meaning beyond the number.
+  // Fixed display scale 0.020-0.060 (Chad's choice, 28 Nov 2026, on GPT's preview review): one-hue ramp (ColorBrewer Blues, dark = low) from the
+  // stored integer, 20 .. 59 in steps of 0.001; stored <= 20 (displayed estimate 0.020 or lower after rounding) takes the scale's first colour;
+  // stored >= 60 (0.060 or higher after rounding) one distinct top colour. The numeric value and the readout do not depend on the colour.
+  // An end colour does not identify a material or a significant feature. No adaptive stretching.
   const URAMP = ['#08306b', '#08519c', '#2171b5', '#4292c6', '#6baed6', '#9ecae1', '#c6dbef', '#deebf7'].map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
   const UTOPC = [253, 141, 60];
   const U = { grid: null, tex: null, revoked: 0, decodeMs: null, drawMs: null };
-  const uRgb = v => { if (v >= UTOP) return UTOPC; const t = v / (UTOP - 1) * (URAMP.length - 1), k = Math.min(URAMP.length - 2, Math.floor(t)), f = t - k;
+  const uRgb = v => { if (v >= UTOP) return UTOPC; if (v <= UBOT) return URAMP[0]; const t = (v - UBOT) / (UTOP - 1 - UBOT) * (URAMP.length - 1), k = Math.min(URAMP.length - 2, Math.floor(t)), f = t - k;
     return URAMP[k].map((c, j) => Math.round(c + (URAMP[k + 1][j] - c) * f)); };
   const shaAt = (u8, o) => [...u8.subarray(o, o + 32)].map(b => b.toString(16).padStart(2, '0')).join('');
   /** Parse and check the page file (exported for the tests' malformed-file cases). Throws Why on anything unexpected. */
@@ -380,10 +382,10 @@
     if (raw.byteLength !== UF.bytes || await hex(raw) !== UF.sha) throw new Why('the far-UV albedo file failed its integrity check');
     if (raw.byteLength !== UHDR + 4 * UNN) throw new Why('the far-UV albedo file is not the expected size');
     const dv = new DataView(raw), u8 = new Uint8Array(raw);
-    const want16 = [[8, 1], [10, UHDR], [12, UC], [14, 4], [16, UN], [18, 2504], [28, 1251], [30, 15], [32, 2], [34, 1000], [36, USENT], [38, UTOP], [40, UMIN], [42, 80]];
+    const want16 = [[8, 2], [10, UHDR], [12, UC], [14, 4], [16, UN], [18, 2504], [28, 1251], [30, 15], [32, 2], [34, 1000], [36, USENT], [38, UTOP], [40, UMIN], [42, 80], [52, UBOT]];
     const want32 = [[20, 960], [24, UR], [44, 20090901], [48, 20101001]];
     if (String.fromCharCode(...u8.subarray(0, 8)) !== 'MELAMPR1' || want16.some(([o, v]) => dv.getUint16(o, true) !== v) || want32.some(([o, v]) => dv.getUint32(o, true) !== v)
-      || u8.subarray(52, 64).some(b => b !== 0) || shaAt(u8, 64) !== USRC_A || shaAt(u8, 96) !== USRC_Q)
+      || u8.subarray(54, 64).some(b => b !== 0) || shaAt(u8, 64) !== USRC_A || shaAt(u8, 96) !== USRC_Q)
       throw new Why('the far-UV albedo file header is not the expected one');
     if (await hex(raw.slice(UHDR)) !== shaAt(u8, 128)) throw new Why('the far-UV albedo file failed its payload check');
     const val = new Uint16Array(UNN), q = u8.subarray(UHDR + 2 * UNN, UHDR + 3 * UNN), nin = u8.subarray(UHDR + 3 * UNN, UHDR + 4 * UNN);
@@ -453,9 +455,9 @@
     const g = U.grid, i = loc.i, st = uState(g, i), nq = g.nq[i], n = g.nin[i], cell = `960 m cell centred ${uCentre(i)}`;
     if (st === 'S3') return `${where}: edge of the map. Fewer than half of this ${cell} lies inside the 80°S circle and the map’s square (${n} of 16 archive pixels); no value is shown.`;
     if (st === 'S2') return `${where}: no value here. The archive has no usable value in this ${cell} (missing, or flagged by the archive’s quality map).`;
-    if (st === 'S1') return `${where}: no value here. Only ${nq} of this ${cell}’s ${n} archive pixels pass the quality and finiteness rules (8 needed).`;
+    if (st === 'S1') return `${where}: no value here. Only ${nq} of this ${cell}’s ${n} archive pixels pass the quality and finiteness rules; a value needs at least 8 of the cell’s 16 pixel slots.`;
     const v = g.val[i];
-    return `${where}: Lyman-α albedo estimate ${thou(v)}` + (v >= UTOP ? ' (at or above the top of the colour scale: displayed estimate 0.080 or higher after rounding)' : '')
+    return `${where}: Lyman-α albedo estimate ${thou(v)}` + (v >= UTOP ? ' (at or above the top of the colour scale: displayed estimate 0.060 or higher after rounding)' : v <= UBOT ? ' (at or below the bottom of the colour scale: displayed estimate 0.020 or lower after rounding)' : '')
       + ` · Mother Earth’s 960 m average of ${nq} of ${n} archive pixels; LAMP night side, Sept 2009 – Sept 2010; measured far-UV brightness ÷ modelled night-time illumination · ${cell}.`
       + (g.hi[i] ? ' This average includes archive values above 1; they are shown as archived, and their cause has not been assessed here.' : '')
       + ' The third decimal is our rounding, not the estimate’s accuracy.';

@@ -2,25 +2,26 @@
  * MOON-LAMP-PROPOSAL rev 2 §6-§8, Chad's D1-D8 and D6 decision (reading B, no shift), GPT's rev 2 recheck notes 1-5 and D6 review notes.
  * Every expected value here comes from the served file and an index function written here (reading B, proposal §5.1 and §7), not from the page.
  *  A. lossless: every decoded cell (value, n_q, flag, n_in; 391,876 cells) equals the file; totals; readout sentence for each state S0-S5;
- *     three decimals from the integer (every distinct shown value); top-bin wording at 80 and not at 79; the outlier sentence on all 9 flagged
+ *     three decimals from the integer (every distinct shown value); scale-end wording (format 2, Chad's 0.020-0.060 scale): top at 60 and not 59,
+ *     bottom at 20 and not 21; the outlier sentence on all 9 flagged
  *     cells and on no other; the precision note; no ice, frost, water or photograph claim in a readout
  *  K. positions: independent known points — the pole reads cell (312, 312); the four cardinal mid-edges; five crater centres; the 0/360 seam;
  *     the four no-source wedges (S5); just north of 80 S (S4); an edge cell (S3), a too-few cell (S1), a no-usable cell (S2); and the page's
  *     index differs from a reflected, rotated and one-cell-shifted index at the crater centres (the check is not vacuous)
  *  B. texture: EVERY pixel of the 80 rows south of 80 S equals the colour this test computes from the file by nearest cell under reading B
- *     (no interpolation, exact); the area north of 80 S equals the plain picture; top colour only for stored >= 80; a click at the screen
+ *     (no interpolation, exact); the area north of 80 S equals the plain picture; top colour only for stored >= 60, first colour for stored <= 20; a click at the screen
  *     centre after turning to a place reads the cell our index gives
  *  C. coordinator (as LEND): lighting saved once and restored; switching layers; a failed load keeps the shown map; retry; a late answer is
  *     dropped (also with abort disabled); the 15 s deadline ends the request while the PNG step is held and the late texture is released;
  *     leave cancels a pending request
  *  D. network: nothing fetched while off; one file and one picture request on first use; none on re-entry
  *  E. page rejections (crafted files with their raw pin injected, so the page's own checks decide): gzip pin, magic, version, orientation,
- *     origin, sentinel, colour end, reserved header byte, source hash, payload hash, n_q > n_in, n_in 17, reserved bit 5, flag without a
+ *     origin, sentinel, colour end, colour start, a format-1 header, reserved header byte, source hash, payload hash, n_q > n_in, n_in 17, reserved bit 5, flag without a
  *     qualifying pixel, value with n_q < 8, sentinel with n_q >= 8, short file; a bad file while height is shown leaves height unchanged
  *  F. legend and wording (not a photograph; modelled illumination; no ice, frost or water; precision; rendering; registration statement);
  *     pole and centre buttons; keyboard; 360 px layout; LRO overlay untouched
  * Run: node phase1/moon-lamp-ui.test.cjs [base-url]   (static server on the repo, default 127.0.0.1:8899)
- * BREAK=reflect|rotate|shift|outside|wedge|nopin|nogzpin|nosize|nocell|nopayload|noreserved|nohibit|top|thresh|edge|interp|thou|nohi|noprecision|
+ * BREAK=reflect|rotate|shift|outside|wedge|nopin|nogzpin|nosize|nocell|nopayload|noreserved|nohibit|top|bottom|oldscale|nostart|thresh|edge|interp|thou|nohi|noprecision|
  *       late|leak|nosave|norestore|noleavecancel|deadline|noice must each fail. */
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path'); const crypto = require('crypto'); const zlib = require('zlib');
 const BASE = process.argv[2] || 'http://127.0.0.1:8899'; const BREAK = process.env.BREAK || '';
@@ -51,7 +52,7 @@ const pixLL = (I, J) => { const x = (I - 1251) * S, y = (J - 1251) * S; return [
 const inside = i => { const c = i % C, r = Math.floor(i / C); for (let dj = 0; dj < 4; dj++) for (let di = 0; di < 4; di++) { const I = 4 * c + di + 1, J = 4 * r + dj + 1; if (I > N || J > N) continue; const ll = pixLL(I, J); if (ll[0] <= -80) return ll; } return null; };
 const RAMP = ['#08306b', '#08519c', '#2171b5', '#4292c6', '#6baed6', '#9ecae1', '#c6dbef', '#deebf7'].map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
 const TOP = [253, 141, 60];
-const rampAt = v => { if (v >= 80) return TOP; const t = v / 79 * 7, k = Math.min(6, Math.floor(t)), f = t - k; return RAMP[k].map((c, j) => Math.round(c + (RAMP[k + 1][j] - c) * f)); };
+const rampAt = v => { if (v >= 60) return TOP; if (v <= 20) return RAMP[0]; const t = (v - 20) / 39 * 7, k = Math.min(6, Math.floor(t)), f = t - k; return RAMP[k].map((c, j) => Math.round(c + (RAMP[k + 1][j] - c) * f)); };
 const HA = [[46, 46, 46], [107, 107, 107]], HB = [[230, 230, 230], [154, 154, 154]];
 const near = (a, b, tol = 3) => a.every((v, k) => Math.abs(v - b[k]) <= tol);
 const thouOracle = v => { const s = String(v).padStart(4, '0'); return s.slice(0, -3) + '.' + s.slice(-3); };
@@ -82,6 +83,9 @@ const firstCell = f => { for (let i = 0; i < NN; i++) if (f(i)) return i; return
       if (BREAK === 'noreserved') B("if ((b & 0x60) || nq > n", "if (nq > n");
       if (BREAK === 'nohibit') B("|| (hi && nq === 0) ||", "||");
       if (BREAK === 'top') B('if (v >= UTOP) return UTOPC;', 'if (v > UTOP) return UTOPC;');
+      if (BREAK === 'bottom') B('if (v <= UBOT) return URAMP[0]; ', 'if (v <= UBOT) return URAMP[1]; ');   // the clipped low end drawn in the wrong colour (removing the clamp outright crashes the draw, a weaker catch)
+      if (BREAK === 'oldscale') { B('if (v <= UBOT) return URAMP[0]; ', ''); B('const t = (v - UBOT) / (UTOP - 1 - UBOT) * (URAMP.length - 1),', 'const t = v / 79 * (URAMP.length - 1),'); B('if (v >= UTOP) return UTOPC;', 'if (v >= 80) return UTOPC;'); }   // the preview's 0-0.080 colours under the new header
+      if (BREAK === 'nostart') B(', [52, UBOT]];', '];');
       if (BREAK === 'thresh') B("const uState = (g, i) => g.nq[i] >= UMIN ?", "const uState = (g, i) => g.nq[i] >= 7 ?");
       if (BREAK === 'edge') B("rgb = st === 'S0' ? uRgb(g.val[i]) : st === 'S3' ? HATCH_B[h2] : HATCH_A[h]; }", "rgb = st === 'S0' ? uRgb(g.val[i]) : HATCH_A[h]; }");
       if (BREAK === 'interp') B("rgb = st === 'S0' ? uRgb(g.val[i])", "rgb = st === 'S0' ? uRgb(i % UC < UC - 1 && uState(g, i + 1) === 'S0' ? Math.round((g.val[i] + g.val[i + 1]) / 2) : g.val[i])");
@@ -139,9 +143,9 @@ const firstCell = f => { for (let i = 0; i < NN; i++) if (f(i)) return i; return
     const dec = await p.evaluate(() => { const out = { val: [], nq: [], nin: [], hi: [] }; for (let i = 0; i < 626 * 626; i++) { const c = MoonLamp.cell(i); out.val.push(c.val); out.nq.push(c.nq); out.nin.push(c.nin); out.hi.push(c.hi); } return out; });
     let bad = 0; for (let i = 0; i < NN; i++) if (dec.val[i] !== VAL(i) || dec.nq[i] !== NQ(i) || dec.nin[i] !== NIN(i) || dec.hi[i] !== HI(i)) bad++;
     ok('A all 391,876 cells decoded losslessly', bad === 0, bad);
-    const cnt = { S0: 0, S1: 0, S2: 0, S3: 0 }; let cons = 0, flag = 0, top = 0;
-    for (let i = 0; i < NN; i++) { if (NIN(i)) { cnt[state(i)]++; cons++; } if (NQ(i) >= 8) { flag += HI(i); top += VAL(i) >= 80; } }
-    ok('A state counts S0 311,803 / S1 1,779 / S2 366 / S3 935; 9 flagged; 56 in the top bin', cnt.S0 === 311803 && cnt.S1 === 1779 && cnt.S2 === 366 && cnt.S3 === 935 && cons === 314883 && flag === 9 && top === 56, { cnt, cons, flag, top });
+    const cnt = { S0: 0, S1: 0, S2: 0, S3: 0 }; let cons = 0, flag = 0, top = 0, bot = 0;
+    for (let i = 0; i < NN; i++) { if (NIN(i)) { cnt[state(i)]++; cons++; } if (NQ(i) >= 8) { flag += HI(i); top += VAL(i) >= 60; bot += VAL(i) <= 20; } }
+    ok('A state counts S0 311,803 / S1 1,779 / S2 366 / S3 935; 9 flagged; 579 at or above 60 and 42 at or below 20', cnt.S0 === 311803 && cnt.S1 === 1779 && cnt.S2 === 366 && cnt.S3 === 935 && cons === 314883 && flag === 9 && top === 579 && bot === 42, { cnt, cons, flag, top });
     // states at chosen points
     const pole = locate(-90, 0);
     ok('K pole reads cell (312, 312)', pole.i === 312 * C + 312, pole);
@@ -163,22 +167,26 @@ const firstCell = f => { for (let i = 0; i < NN; i++) if (f(i)) return i; return
     const north = await pageLoc([[-79.999, 10], [-80, 10]]);
     ok('K north of 80 S is S4; 80 S itself is inside', north[0].s === 'S4' && north[1].s !== 'S4', north);
     const want = { S1: firstCell(i => NIN(i) && state(i) === 'S1'), S2: firstCell(i => NIN(i) && state(i) === 'S2'), S3: firstCell(i => NIN(i) && state(i) === 'S3' && inside(i)),
-      hi: firstCell(i => NQ(i) >= 8 && HI(i)), top: firstCell(i => NQ(i) >= 8 && VAL(i) >= 80 && !HI(i)), v79: firstCell(i => NQ(i) >= 8 && VAL(i) === 79), plain: firstCell(i => NQ(i) >= 8 && !HI(i) && VAL(i) < 80) };
+      hi: firstCell(i => NQ(i) >= 8 && HI(i)), top: firstCell(i => NQ(i) >= 8 && VAL(i) === 60 && !HI(i)), v79: firstCell(i => NQ(i) >= 8 && VAL(i) === 59), plain: firstCell(i => NQ(i) >= 8 && !HI(i) && VAL(i) > 20 && VAL(i) < 60),
+      b20: firstCell(i => NQ(i) >= 8 && VAL(i) === 20), b21: firstCell(i => NQ(i) >= 8 && VAL(i) === 21) };
     const wpts = Object.fromEntries(Object.entries(want).map(([k, i]) => [k, inside(i)]));
     const wl = await pageLoc(Object.values(wpts));
     ok('K edge (S3), too few (S1), no usable (S2) cells read their states', Object.keys(wpts).every((k, n) => wl[n].i === want[k] && wl[n].s === state(want[k])), { wl, want });
     // readout sentences
-    const tx = await p.evaluate(pts => pts.map(([a, b]) => MoonLamp.text(a, b)), [wpts.plain, wpts.S1, wpts.S2, wpts.S3, [-80.01, 0], [-79, 0], wpts.hi, wpts.top, wpts.v79]);
+    const tx = await p.evaluate(pts => pts.map(([a, b]) => MoonLamp.text(a, b)), [wpts.plain, wpts.S1, wpts.S2, wpts.S3, [-80.01, 0], [-79, 0], wpts.hi, wpts.top, wpts.v79, wpts.b20, wpts.b21]);
     ok('A S0 sentence', new RegExp('^here: Lyman-α albedo estimate ' + thouOracle(VAL(want.plain)).replace('.', '\\.') + ' · Mother Earth’s 960 m average of \\d+ of \\d+ archive pixels; LAMP night side, Sept 2009 – Sept 2010; measured far-UV brightness ÷ modelled night-time illumination').test(tx[0]), tx[0]);
     ok('A S0 precision note', /The third decimal is our rounding, not the estimate’s accuracy\./.test(tx[0]), tx[0]);
-    ok('A S1 sentence', /no value here\. Only \d of this 960 m cell centred .*’s \d+ archive pixels pass the quality and finiteness rules \(8 needed\)/.test(tx[1]) && !/estimate \d/.test(tx[1]), tx[1]);
+    ok('A S1 sentence', /no value here\. Only \d of this 960 m cell centred .*’s \d+ archive pixels pass the quality and finiteness rules; a value needs at least 8 of the cell’s 16 pixel slots/.test(tx[1]) && !/estimate \d/.test(tx[1]), tx[1]);
     ok('A S2 sentence', /no value here\. The archive has no usable value in this 960 m cell/.test(tx[2]), tx[2]);
     ok('A S3 sentence', /edge of the map\. Fewer than half of this 960 m cell/.test(tx[3]), tx[3]);
     ok('A S5 sentence', /inside 80°S but beyond the edge of LAMP’s map square; nothing is filled in/.test(tx[4]), tx[4]);
     ok('A S4 sentence', /outside this map\. LAMP’s map covers 80–90°S/.test(tx[5]), tx[5]);
     ok('A outlier sentence on a flagged cell', /includes archive values above 1; they are shown as archived, and their cause has not been assessed here/.test(tx[6]), tx[6]);
-    ok('A top-bin wording at or above 80', /at or above the top of the colour scale: displayed estimate 0\.080 or higher after rounding/.test(tx[7]) && !/above 1;/.test(tx[7]), tx[7]);
-    ok('A no top-bin wording at 79', /estimate 0\.079 ·/.test(tx[8]) && !/top of the colour scale/.test(tx[8]), tx[8]);
+    ok('A top-end wording at 60 (tie: stored exactly 60)', /estimate 0\.060 \(at or above the top of the colour scale: displayed estimate 0\.060 or higher after rounding\)/.test(tx[7]) && !/above 1;/.test(tx[7]), tx[7]);
+    ok('A no end wording at 59', /estimate 0\.059 ·/.test(tx[8]) && !/colour scale/.test(tx[8]), tx[8]);
+    ok('A bottom-end wording at 20 (tie: stored exactly 20)', /estimate 0\.020 \(at or below the bottom of the colour scale: displayed estimate 0\.020 or lower after rounding\)/.test(tx[9]), tx[9]);
+    ok('A no end wording at 21', /estimate 0\.021 ·/.test(tx[10]) && !/colour scale/.test(tx[10]), tx[10]);
+    ok('A S1 sentence keeps the fixed 8-of-16 rule', /a value needs at least 8 of the cell’s 16 pixel slots/.test(tx[1]), tx[1]);
     ok('A no ice, frost, water or photograph claim in a readout', tx.every(t => !/\bice\b|frost|water|photograph/i.test(t)));
     // every flagged cell carries the sentence; no other shown cell does; every distinct shown value prints from its integer
     const flagged = [], others = []; for (let i = 0; i < NN; i++) if (NQ(i) >= 8) (HI(i) ? flagged : others).push(i);
@@ -188,24 +196,24 @@ const firstCell = f => { for (let i = 0; i < NN; i++) if (f(i)) return i; return
     const ot = await p.evaluate(pts => pts.map(([a, b]) => MoonLamp.text(a, b)), rnd.map(inside));
     ok('A 300 unflagged cells carry no outlier sentence and read their stored value', ot.every((t, k) => !/archive values above 1/.test(t) && (t.includes('estimate ' + thouOracle(VAL(rnd[k])) + ' ·') || t.includes('estimate ' + thouOracle(VAL(rnd[k])) + ' ('))), ot.slice(0, 2));
     const vals = [...new Set(others.concat(flagged).map(VAL))].sort((a, b) => a - b);
-    const tv = await p.evaluate(vs => vs.map(v => MoonLamp.thou(v)), vals.concat([0, 5, 79, 80, 999, 1000, 31069]));
-    ok(`A every distinct shown value (${vals.length}) and 0, 5, 79, 80, 999, 1000, 31069 print as three decimals from the integer`, tv.every((t, k) => t === thouOracle(vals.concat([0, 5, 79, 80, 999, 1000, 31069])[k])), tv.slice(-7));
-    const rg = await p.evaluate(() => [MoonLamp.rgb(79), MoonLamp.rgb(80), MoonLamp.rgb(0), MoonLamp.rgb(31069)]);
-    ok('A colour: 79 on the ramp, 80 and above the top colour, 0 the ramp start', near(rg[0], RAMP[7], 0) && near(rg[1], TOP, 0) && near(rg[3], TOP, 0) && near(rg[2], RAMP[0], 0) && !near(rg[0], TOP, 30), rg);
+    const tv = await p.evaluate(vs => vs.map(v => MoonLamp.thou(v)), vals.concat([0, 5, 19, 20, 21, 59, 60, 61, 79, 80, 999, 1000, 31069]));
+    ok(`A every distinct shown value (${vals.length}) and 0, 5, 19-21, 59-61, 79, 80, 999, 1000, 31069 print as three decimals from the integer`, tv.every((t, k) => t === thouOracle(vals.concat([0, 5, 19, 20, 21, 59, 60, 61, 79, 80, 999, 1000, 31069])[k])), tv.slice(-7));
+    const rgv = [0, 19, 20, 21, 30, 40, 50, 58, 59, 60, 61, 80, 31069], rg = await p.evaluate(vs => vs.map(v => MoonLamp.rgb(v)), rgv);
+    ok('A colour at the scale ends and ties: 0-20 the first colour, 21 just above it, 59 the last ramp colour, 60 and above orange; every value equals this test’s own ramp', rgv.every((v, k) => near(rg[k], rampAt(v), 0)) && near(rg[2], RAMP[0], 0) && near(rg[1], RAMP[0], 0) && !near(rg[3], RAMP[0], 0) && near(rg[8], RAMP[7], 0) && near(rg[9], TOP, 0) && near(rg[12], TOP, 0), rg);
 
     // B texture: every pixel of the 80 rows south of 80 S, exact
     const T = await p.evaluate(async () => { const url = MoonGlobe.globe().globeImageUrl(); const img = new Image(); img.src = url; await img.decode();
       const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; const x = c.getContext('2d'); x.drawImage(img, 0, 0);
       return { w: c.width, h: c.height, band: Array.from(x.getImageData(0, c.height - 80, c.width, 80).data), north: [[...x.getImageData(100, 1300, 1, 1).data.slice(0, 3)], [...x.getImageData(2000, 200, 1, 1).data.slice(0, 3)], [...x.getImageData(1500, 1359, 1, 1).data.slice(0, 3)]] }; });
     ok('B texture is 2880 x 1440', T.w === 2880 && T.h === 1440, [T.w, T.h]);
-    let mis = 0, firstMis = null, nTop = 0, nState = { S0: 0, S1: 0, S2: 0, S3: 0, S5: 0 };
+    let mis = 0, firstMis = null, nTop = 0, nBot = 0, nState = { S0: 0, S1: 0, S2: 0, S3: 0, S5: 0 };
     for (let y = 0; y < 80; y++) { const lat = 90 - (1360 + y + 0.5) / 8;
       for (let X = 0; X < 2880; X++) { const lng = (X + 0.5) / 8 - 180, l = locate(lat, lng), h = ((X + y) & 3) === 0 ? 1 : 0, h2 = ((X - y) & 3) === 0 ? 1 : 0;
-        const w = l.s === 'S5' || l.s === 'S3' ? HB[h2] : l.s === 'S0' ? rampAt(VAL(l.i)) : HA[h]; nState[l.s]++; if (l.s === 'S0' && VAL(l.i) >= 80) nTop++;
+        const w = l.s === 'S5' || l.s === 'S3' ? HB[h2] : l.s === 'S0' ? rampAt(VAL(l.i)) : HA[h]; nState[l.s]++; if (l.s === 'S0' && VAL(l.i) >= 60) nTop++; if (l.s === 'S0' && VAL(l.i) <= 20) nBot++;
         const k = 4 * (y * 2880 + X), g = [T.band[k], T.band[k + 1], T.band[k + 2]];
         if (g[0] !== w[0] || g[1] !== w[1] || g[2] !== w[2]) { mis++; if (!firstMis) firstMis = { X, y, g, w, s: l.s, i: l.i }; } } }
     ok('B every one of the 230,400 texture pixels south of 80 S is the nearest cell’s exact colour or hatch under reading B', mis === 0, { mis, firstMis });
-    ok('B the texture band samples every state (the comparison is not vacuous)', Object.values(nState).every(n => n > 0), { nState, nTop });
+    ok('B the texture band samples every state and both clipped ends (the comparison is not vacuous)', Object.values(nState).every(n => n > 0) && nTop > 0 && nBot > 0, { nState, nTop, nBot });
     const pic = await p.evaluate(async () => { const r = await fetch('assets/moon/lroc_color_2k.jpg?v=1'); const b = await r.blob(); const im = await createImageBitmap(b);
       const c = document.createElement('canvas'); c.width = 2880; c.height = 1440; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 2880, 1440); return [[100, 1300], [2000, 200], [1500, 1359]].map(([a, b]) => [...x.getImageData(a, b, 1, 1).data.slice(0, 3)]); });
     ok('B north of 80 S (including the last row above it) equals the plain picture', T.north.every((g, k) => near(g, pic[k], 2)), { got: T.north, want: pic });
@@ -227,10 +235,13 @@ const firstCell = f => { for (let i = 0; i < NN; i++) if (f(i)) return i; return
     ok('F not a photograph; light our eyes cannot see', /This is not a photograph/.test(leg) && /light our eyes cannot see/.test(leg) && /121\.6 nm/.test(leg));
     ok('F modelled illumination, model-dependent estimate', /divided by a modelled night-time illumination/.test(leg) && /model-dependent estimate/.test(leg));
     ok('F no ice, frost or water; no cause', /does not identify ice, frost or water/.test(leg) && /no cause is given/.test(leg));
-    ok('F top bin, precision, rendering and registration notes', /Displayed estimate 0\.080 or higher after rounding/.test(leg) && /rounding is not the accuracy/.test(leg) && /graphics card may blend/.test(leg) && /fine positional error is not quantified and no shift is applied/.test(leg));
-    ok('F four map keys', /No value:/.test(leg) && /Edge of the map/.test(leg) && /Outside this map/.test(leg));
+    ok('F top bin, precision, rendering and registration notes', /≥ 0\.060: displayed estimate 0\.060 or higher after rounding/.test(leg) && /≤ 0\.020/.test(leg) && /fixed scale 0\.020 to 0\.060/.test(leg) && /42 shown cells read 0\.020 or lower/.test(leg) && /579 read 0\.060 or higher/.test(leg) && /does not identify a material or a significant feature/.test(leg) && /rounding is not the accuracy/.test(leg) && /graphics card may blend/.test(leg) && /fine positional error is not quantified and no shift is applied/.test(leg));
+    ok('F four map keys', /No value: fewer than 8 of the cell’s 16 pixel slots/.test(leg) && /Edge of the map/.test(leg) && /Outside this map/.test(leg));
     const src = await p.evaluate(() => [...document.querySelectorAll('li')].map(l => l.textContent).find(t => /South-polar far-UV albedo/.test(t)) || '');
     ok('F Sources entry carries the replacement registration statement', /The documented map orientation is supported by landmark and terrain comparisons\. A later exploratory albedo\/slope diagnostic shows a small-lag cluster that follows artificial shifts, but the declared fine-registration test was inconclusive\. Fine positional error is not quantified\. No shift is applied\./.test(src), src.slice(0, 120));
+    ok('F two Details links to sources.html#moonlamp (legend and Sources line)', await p.evaluate(() => document.querySelectorAll('a[href="sources.html#moonlamp"]').length) === 2);
+    const det = await p.evaluate(async () => { const t = await (await fetch('sources.html')).text(); const m = /<h2 id="moonlamp">[\s\S]*?(?=<h2 id="sunglobe">)/.exec(t); return { sec: m ? m[0] : '', short: t.includes(' · <a href="#moonlend">Moon neutron record</a> · <a href="#moonlamp">Moon far-UV albedo</a> · <a href="#tides">Tides</a>') }; });
+    ok('F sources.html#moonlamp: one section before the Sun globe, shortcut after Moon neutron record; both periods, both band edges, model dependence, SNR, 8 of 16, outliers, clipping, registration, hashes', det.short && ['1 September 2009 to 1 October 2010', '16 September 2009 to 14 September 2010', '119.57–123.57 nm', '119.57–125.57 nm', 'model-dependent estimate', 'we show no ± and no error bar', 'at least 8 of its 16 pixel slots', 'kept as archived', 'The readout always gives the stored value', 'Fine positional error is not quantified. No shift is applied.', '10.17189/1520244', '896aa35d377c46b68cc774047638b28451106e28e8a6aa67eb4aeca0358af2e2', 'cba80b893f2fb8c0723a4d0facaf3880ca12b669f7f861cf8a6498eb2e7d2e22', 'f2a12abd6778d2f15238c865f1b6da4cbd59ad60be786fcb468aff38f959b21d', 'not a photograph'].every(x => det.sec.includes(x)) && !/240\s*[–-]\s*480\s*m/.test(det.sec), det.sec.slice(0, 80));
     ok('F no 240–480 m bound anywhere on the page', !/240\s*[–-]\s*480\s*m/.test(await p.evaluate(() => document.body.textContent)));
     await press(p, '#mg-lamp-pole'); await p.waitForTimeout(300);
     ok('F pole button turns to -85', Math.abs((await p.evaluate(() => MoonGlobe.view())).lat + 85) < 0.01);
@@ -318,11 +329,13 @@ const firstCell = f => { for (let i = 0; i < NN; i++) if (f(i)) return i; return
   const s0 = firstCell(i => NQ(i) >= 8 && NIN(i) === 16 && !HI(i)), s1 = firstCell(i => NIN(i) && state(i) === 'S1');
   const cases = [
     ['magic', craft(b => { b[0] = 0x58; }), /header is not the expected one/],
-    ['version', craft(b => { b.writeUInt16LE(2, 8); }), /header is not the expected one/],
+    ['version (format 1)', craft(b => { b.writeUInt16LE(1, 8); }), /header is not the expected one/],
     ['orientation constant (reading A)', craft(b => { b.writeUInt16LE(1, 32); }), /header is not the expected one/],
     ['origin (pole pixel 1250)', craft(b => { b.writeUInt16LE(1250, 28); }), /header is not the expected one/],
     ['sentinel', craft(b => { b.writeUInt16LE(65534, 36); }), /header is not the expected one/],
-    ['colour end', craft(b => { b.writeUInt16LE(100, 38); }), /header is not the expected one/],
+    ['colour end (format 1’s 80)', craft(b => { b.writeUInt16LE(80, 38); }), /header is not the expected one/],
+    ['colour start (0)', craft(b => { b.writeUInt16LE(0, 52); }), /header is not the expected one/],
+    ['format-1 header on the same planes (version 1, end 80, start 0)', craft(b => { b.writeUInt16LE(1, 8); b.writeUInt16LE(80, 38); b.writeUInt16LE(0, 52); }), /header is not the expected one/],
     ['reserved header byte', craft(b => { b[57] = 1; }), /header is not the expected one/],
     ['source hash', craft(b => { b[70] ^= 1; }), /header is not the expected one/],
     ['payload hash', craft(b => { b.writeUInt16LE(VAL(s0) + 1, H0 + 2 * s0); }, { keepHash: true }), /payload check/],
