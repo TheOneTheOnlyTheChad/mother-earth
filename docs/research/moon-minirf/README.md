@@ -16,8 +16,12 @@ Docs only. Nothing here is served or drawn. Proposal: `docs/concepts/MOON-MINIRF
   - F. measured gzip sizes of candidate served grids.
 
   Output: `outputs/assess_minirf_1.out.json` (sha256 `420f109ab35bd29b6e037d11d0489424452c9df839654749e12a5493bc7389a4`; the script is deterministic).
-- **Reference reads (text extracted on the Mac; the PDFs are not kept: research stays text only):**
+- **Rev 2 (28 Nov 2026, for GPT's rev 1 review R2–R3):**
+  - `assess_minirf_2.py`: Spearman with average ranks for ties (results unchanged to four decimals); every hash, MD5, length and layout check stops the script (`FAIL (closed): …`), with the one documented S1 label conflict accepted only exactly; the slope smoothing comment corrected (5 × 5, 1.2 km); the global negative and >10 counts reported as a descriptive screening threshold; §F the single-rounding hundredths contract (plane 1,031,969 B gzip; two-stage rounding would change 63,920 readouts; 0.25–0.85 clipped counts 3,148 and 13,724); §G the geographic contract (round trip 9 × 10⁻¹³ px; pole pixels; seam; 70°S boundary). Output `outputs/assess_minirf_2.out.json` (sha256 `5266314214eda243cd7239bdc49fa314b2984902db7b943d66dfa4bb99ac28d0`; deterministic). `--selftest` checks the rank code against `scipy.stats.spearmanr` on a tied example.
+  - `test_assess_minirf_2.py`: nine focused checks (altered and truncated inputs fail closed, a missing file stops, rank self-test, two intact runs byte-identical): 9/9, `outputs/test_assess_minirf_2.out.txt`. The MD5 and label-layout stops sit behind the sha256 pins and are not reached by these altered inputs.
+  - `assess_minirf_1.py` and its output are kept unchanged as the rev 1 record.
+- **Reference reads (text extracted on the Mac or read in the browser pane; no PDFs kept: research stays text only):**
   - Spudis et al. (2013), JGR Planets 118, 2016–2029, doi:10.1002/jgre.20156 (NTRS 20150000268 PDF, sha256 `3053c258…5e3fa`): §1–5 read directly.
   - Eke et al. (2014), Icarus 241, 66–78 (arXiv:1312.4749v2 PDF, sha256 `22210957…c3706`): abstract, §1–2 read directly.
-  - Fa & Eke (2018), JGR Planets, doi:10.1029/2018JE005668: **not read directly.** The Durham repository was behind a bot check in the browser pane; in Chrome the PDF was fetched (5,731,642 B, sha256 `7d0088ee…caa53a`) but the download did not reach Downloads. Only a fetch tool's extraction (discovery material) was seen.
-  - Campbell et al. (2006), Nature 443, 835–837: abstract and publisher summary only (search results).
+  - Fa & Eke (2018), JGR Planets, doi:10.1029/2018JE005668: abstract, plain-language summary, §2.1, §2.4, §3.2.2, §4.1 opening and §5 read directly on the publisher's full-text page (browser pane, 28 Nov 2026, rev 2). Rev 1: Durham repository blocked by a bot check; rev 2: the UCF-hosted PDF (5,577,477 B, sha256 `ee1f948d…b0882`) fetched but its download did not land.
+  - Campbell et al. (2006), Nature 443, 835–837: abstract and publisher summary only.

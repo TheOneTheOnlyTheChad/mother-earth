@@ -1,0 +1,10 @@
+PASS CPR one bit flipped | rc=1 | FAIL (closed): sha256 lsz_xxxxx_3cp_pfu_90s000_v1.img
+PASS S1 one bit flipped | rc=1 | FAIL (closed): sha256 lsz_xxxxx_3s1_pfu_90s000_v1.img
+PASS global sample truncated by 4 bytes | rc=1 | FAIL (closed): sha256 global_cpr_32ppd_lines-16-every-32.bin
+PASS documents package altered | rc=1 | FAIL (closed): sha256 minirf-docs-labels-2026-11-28.json
+PASS documents package not JSON | rc=1 | FAIL (closed): sha256 minirf-docs-labels-2026-11-28.json
+PASS LOLA DEM truncated | rc=1 | FAIL (closed): ldem_75s_240m.img length or sha256
+PASS CPR file missing | rc=1 | FileNotFoundError: [Errno 2] No such file or directory: '/root/claude-science-work/claude-042486f3/.tmp/tmp31c69vd_/lsz_
+PASS rank selftest | rc=0 | selftest PASS
+PASS intact twice, identical output | rc=0 | 5266314214eda243cd7239bdc49fa314b2984902db7b943d66dfa4bb99ac28d0
+9 checks, 0 failed

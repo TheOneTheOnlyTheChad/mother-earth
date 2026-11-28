@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 28 Nov 2026
 
+## 28 Nov 18:49 UTC (clock reading) — **Moon item 8 (Mini-RF): GPT's rev 1 review filed (REVISE BEFORE BUILD); proposal rev 2 with GPT for recheck. Docs and focused evidence only; no new acquisition, build, merge, deployment or hub change** (Moon spec, Mini-RF thread)
+- GPT's review filed unchanged: `reviews/2026-11-28-moon-minirf-proposal-rev1-gpt-review.md` (`f02656d4…964303`, equal to the Mac copy). Chad: docs-only rev 2 with the focused corrections, then GPT's recheck; no further radar downloads or broad testing.
+- **R1:** wording on the quantity (a ratio, values above 1 kept), mosaicking (per-pixel dates, contributions and weights not established), grid spacing (about 948 m; effective resolution not established), label dates with the transmitter caveat, position ("fine positional error is not quantified"), global screening counts, attributed interpretation.
+- **R2:** native grid with one rounding to integer hundredths (two-stage would change 63,920 readouts); numeric plane 1,031,969 B gzip; header, states, validation, clipping, coordinates, pole, seam, 70°S boundary and controller frozen in the proposal.
+- **R3:** `assess_minirf_2.py` (average ranks, Spearman unchanged to 4 d.p.; fail-closed) and `test_assess_minirf_2.py` 9/9; Fa & Eke (2018) read in full text on the publisher's page.
+- Proposal rev 2 `docs/concepts/MOON-MINIRF-PROPOSAL.md`; checklist rev 46; Mac `_review/moon-minirf-rev2/`. Next: GPT's recheck, then Chad's D1–D8. Live page unchanged (`bc657d0`).
+
 ## 28 Nov 18:35 UTC (clock reading) — **Moon item 8 (Mini-RF): assessed; proposal rev 1 with GPT. Docs and a bounded sample only; no page build, bulk acquisition, merge, deployment or hub change** (Moon spec, Mini-RF thread)
 - New thread read in at 18:07 UTC: main `bf84323`, clean; `served_manifest.mjs --check` 56 files; repo attached with push; Mac folders connected; browser pane signed in to GitHub and Cloudflare. Chad's go for item 8 as recorded in the checklist.
 - **Product:** PDS Geosciences Node, `LRO-L-MRFLRO-5-CDR-MOSAIC-V1.0` (DOI 10.17189/1520645), south polar CPR mosaic at 32 ppd `LSZ_XXXXX_3CP_PFU_90S000_V1`: 12.6 cm S-band, 70–90°S polar stereographic, 947 m pixels, 2009–2011 compilation.
