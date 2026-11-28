@@ -15,6 +15,7 @@
 - **Chad's decision (28 Nov):** "Accept D6 as assessed but inconclusive for fine positional accuracy, with reading B retained and no shift applied."
 - **Execution-rule note:** the script permits a PASS on one feature (at least 5 tiles in at least 3 quadrants), reporting two-feature agreement rather than requiring it, whereas proposal §5.4 said both features agreeing. This refinement was set when the script was written (28 Nov, before the run). It has no effect on this result, because zero tiles passed either feature.
 - The withdrawn sentences below are struck through and kept as history.
+- **Close-out addendum (28 Nov 2026, 17:41 UTC):** §1's incident line says the two later packages "never landed". One did: `~/Downloads/lola-ldem75s240m-docs-2026-11-28.json` (207,410 B, sha256 `4c1b9000…ed783ca8`, fetched 06:53 UTC). Its 7 inner documents are byte-identical to the retained package `989d0ef6…` (only the fetch timestamps differ), so the retained source and every result here are unaffected. The copy is staged in `~/Downloads/_to_delete-moon-20261128/` with a README.
 
 ## 0. Bottom line
 

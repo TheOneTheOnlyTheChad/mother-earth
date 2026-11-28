@@ -1,6 +1,6 @@
 # Moon globe and LRO science — spec checklist
 
-Rev 43 · 28 Nov 2026, 17:36 UTC (clock reading; rev 42 17:08, rev 41 11:25, rev 40 10:11, rev 39 10:00, rev 38 06:33, rev 37 05:58, rev 36 05:21, rev 35 04:37, rev 34 04:09, rev 33 01:50, rev 32 27 Nov 21:02, rev 31 18:20, rev 30 16:37, rev 29 16:21, rev 28 14:50, rev 27 14:24, rev 26 11:52, rev 25 10:34, rev 24 10:18, rev 23 09:52, rev 22 09:34, rev 21 09:20, rev 20 06:43, rev 19 04:58, rev 18 03:25, rev 17 27 Nov 02:48, rev 16 26 Nov 21:05, rev 15 18:58, rev 14 17:49, rev 13 16:07, rev 12 15:54, rev 11 15:34, rev 10 15:07, rev 9 14:42, rev 8 13:07, rev 7 11:58, rev 6 10:22, rev 5 09:54, rev 4 09:42, rev 3 09:20, rev 2 08:59, rev 1 08:31 UTC) · written by Claude on Chad's instruction (26 Nov) · **persistent record; update it as each item moves** · docs only.
+Rev 44 · 28 Nov 2026, 17:41 UTC (clock reading; rev 43 17:36, rev 42 17:08, rev 41 11:25, rev 40 10:11, rev 39 10:00, rev 38 06:33, rev 37 05:58, rev 36 05:21, rev 35 04:37, rev 34 04:09, rev 33 01:50, rev 32 27 Nov 21:02, rev 31 18:20, rev 30 16:37, rev 29 16:21, rev 28 14:50, rev 27 14:24, rev 26 11:52, rev 25 10:34, rev 24 10:18, rev 23 09:52, rev 22 09:34, rev 21 09:20, rev 20 06:43, rev 19 04:58, rev 18 03:25, rev 17 27 Nov 02:48, rev 16 26 Nov 21:05, rev 15 18:58, rev 14 17:49, rev 13 16:07, rev 12 15:54, rev 11 15:34, rev 10 15:07, rev 9 14:42, rev 8 13:07, rev 7 11:58, rev 6 10:22, rev 5 09:54, rev 4 09:42, rev 3 09:20, rev 2 08:59, rev 1 08:31 UTC) · written by Claude on Chad's instruction (26 Nov) · **persistent record; update it as each item moves** · docs only.
 
 **What this is.** The record of every item in GPT's original brief, `docs/concepts/MOON-LRO-SCIENCE-BRIEF-GPT-2026-11-25.md`. It also covers the scope Chad added on 26 Nov: every page that shows the Moon. It is **not** the narrowed height proposal (`docs/concepts/MOON-LRO-SCIENCE-PROPOSAL.md` rev 2.1), which covered only the first release.
 
@@ -23,7 +23,7 @@ Rev 43 · 28 Nov 2026, 17:36 UTC (clock reading; rev 42 17:08, rev 41 11:25, rev
 | 4 | LROC regional detailed imagery | **done: released and closed** (merge `8e7d262`; Apollo 11) |
 | 5 | CRaTER radiation | **done: released and closed** (merge `ba41c8a`; 10 June 2026 event-count chart) |
 | 6 | LEND neutron and hydrogen products | **done: released and closed** (merge `25993bf`; south-polar archived-field record, 2011–2016) |
-| 7 | LAMP far-ultraviolet products | **assessed: feasible; D1–D8 accepted; D6 inconclusive for fine registration (B retained, no shift); RELEASED 28 Nov (merge `bc657d0` of `83fff72`; 56/56 served; live check passed)** |
+| 7 | LAMP far-ultraviolet products | **done: released and closed** (merge `bc657d0`; south-polar far-UV albedo estimates, Sept 2009 – Sept 2010; one carried Sources wording note) |
 | 8 | Mini-RF radar products | to assess |
 | 9 | Science and trajectory pairing; observation footprints (requirements 5–7) | to assess, only where a selected example benefits |
 | 10a | Sky zoom-out textured Moon (Chad's wider scope) | **done and live** (release commit `1280c0d`, 27 Nov 2026; 51/51 served files match the reviewed manifest `15e96c52…`; later main has records only) |
@@ -377,10 +377,14 @@ Rev 43 · 28 Nov 2026, 17:36 UTC (clock reading; rev 42 17:08, rev 41 11:25, rev
   - Served: 55/55 against the reviewed manifest file (`4764f405…`) at 01:47:03 UTC. Live: off by default, open with one file request, pole and centre readouts, all five readout states, height switch and re-entry without a second request, prior lighting restored, Details reaches the section.
   - REGISTER marked live. Branch `moon-lend-ui` deleted after verification. Raw sources and provenance kept.
 
-## 7. LAMP far-ultraviolet products — assessed: feasible; D1–D8 accepted; D6 inconclusive (B, no shift); preview with GPT (28 Nov 2026)
+## 7. LAMP far-ultraviolet products — done: released and closed (28 Nov 2026)
 
 - **Brief asked:** far-ultraviolet observations, including shadowed regions. A different spectral view, not ordinary visible-light photography.
-- **Status:** assessed, docs only. Proposal `docs/concepts/MOON-LAMP-PROPOSAL.md` rev 1 is with GPT for review. No page build, bulk acquisition, merge, deployment or hub change.
+- **Status: done: released and closed.** Merge `bc657d0` of candidate `83fff72` (28 Nov 2026), on Chad's own Approve line; page only, no hub change. 56 of 56 files of the reviewed manifest (`05d9d795…`) matched live at 17:34:37 UTC and again at close-out at 17:40:50 UTC (manifest read from GitHub at `bc657d0`, hash checked first); live check passed 17:35–17:36 UTC. Release record `reviews/2026-11-28-moon-lamp-release.md`; rollback `git revert -m 1 bc657d0`. The history below is kept as it was written.
+  - **Records:** REGISTER entry "NASA PDS — LRO LAMP Gridded Data Record…" (live); `sources.html#moonlamp`; builder `phase1/moonsci/build_lamp.py` (`--check`; format 2); asset `assets/moon/lamp/lamp-lya-albedo-s-2009-2010-R1.bin.gz` (233,360 B, `cba80b89…`; planes `7e85bbdf…`); tests `phase1/moon-lamp-ui.test.cjs` (107; 29 breaks), `phase1/moonsci/lamp/test_build_lamp.py` (27) and `break_build_lamp.py` (9 mutants); Animals pins `LA_MAIN` `24b4082` / `LA_PARENT` `eb3ae1c` (13e, 13ag, 13ah); served manifest `reviews/evidence/2026-11-28-moon-lamp-manifest.json` (56 files, the comparison in force); evidence `docs/research/moon-lamp/`; review logs `reviews/evidence/2026-11-28-moon-lamp-review-logs.tgz`; retained inputs on the Mac `_source-data/moon-lro-science-lamp/` (rechecked at close-out).
+  - **Decisions:** D1–D8 (proposal rev 2: L1 globe layer from the 960 m grid; reading B; 8-of-16 support; uint16 thousandths; P1 retain and disclose outliers); D6 inconclusive for fine registration, B retained, no shift; display scale fixed 0.020–0.060 with labelled clipped ends (42 cells ≤ 0.020, 579 ≥ 0.060), numeric readout unchanged.
+  - **Carried wording note (GPT's release review):** in the next edit that touches `sources.html`, describe the projection algebra as "included in the LAMP volume", not "copied into the LAMP volume" (provenance not demonstrated). It does not change the method.
+  - **Not pursued now, with revisit conditions (proposal §6 and §9):** the off/on ratio ("H2O absorption feature depth") maps (Chad asks, with its own assessment); the north pole (Chad's go for one more bounded file); other bands, brightness and monthly maps (Chad asks); 240 m on the globe (after an L2 polar panel, if wanted; L2 itself is an option); later LAMP maps (a citable map release appears); day-side maps (archived).
 - **Chad's go (28 Nov):** "Continue with Moon item 7: LAMP. Start with archive documentation, then assess one suitable product and a small, bounded sample. … No page build, bulk acquisition, merge, deployment or hub change."
 - **Product:**
   - PDS Imaging Node, LRO-L-LAMP-5-GDR-V1.0 (volume LROLAM_2001, released 15 Mar 2011, DOI 10.17189/1520244). This is the only archived map volume; the 2024 PDS4 bundle is raw and calibrated data only;
@@ -422,7 +426,8 @@ Rev 43 · 28 Nov 2026, 17:36 UTC (clock reading; rev 42 17:08, rev 41 11:25, rev
 - **Release candidate (17:08 UTC):** branch `moon-lamp-ui`, candidate `83fff725b20ae764469e01b35638a101d95eb4b7` (payload `24b4082`); packet `reviews/2026-11-28-moon-lamp-release-rc.md`; manifest `reviews/evidence/2026-11-28-moon-lamp-manifest.json` (56 files); logs `reviews/evidence/2026-11-28-moon-lamp-review-logs.tgz`. Data file format 2 (scale in the header; planes byte-identical to the preview). moon-lamp-ui 107/0, 29/29 page breaks, animals-tab-ui 315/0, moon-height-ui 110/0 with the retained LOLA source; exceptions identical to main.
 - **GPT's release review:** `reviews/2026-11-28-moon-lamp-release-rc-gpt-review.md`: PASS for `83fff72`, page only; one editorial note for a later Sources edit ("included in" rather than "copied into" the LAMP volume).
 - **Released (28 Nov, Chad's Approve line):** merge `bc657d0`; 56/56 of the reviewed manifest live at 17:34:37 UTC; live check passed; record `reviews/2026-11-28-moon-lamp-release.md`. Rollback `git revert -m 1 bc657d0`.
-- **Open follow-up:** the editorial note above (its own small reviewed change, when Chad wants it).
+- **Open follow-up:** the editorial note above, carried into the next Sources edit (recorded under Status).
+- **Close-out (17:41 UTC):** 56/56 served again; branch `moon-lamp-ui` deleted on GitHub (fully contained); Mac review copies and Downloads copies staged in `_to_delete` for Chad's Trash; handover `reviews/2026-11-28-moon-lamp-handover.md`.
 
 ## 8. Mini-RF radar products — to assess
 
@@ -497,6 +502,7 @@ Rev 43 · 28 Nov 2026, 17:36 UTC (clock reading; rev 42 17:08, rev 41 11:25, rev
 - **Sky zoom-out Moon picture (10a, 27 Nov):** the same four checks are still not done. Used instead: headless Chrome with SwiftShader (360–1920 px; DPR 1 and 2), the browser pane on the live site for one bounded functional check. GPU memory (≈10.7 MiB) is an estimate; heap figures are script heap only; rendered brightness (+19–21%) is an image statistic in that environment; free-orbit Moon sizes not measured. `smoke-fixes` is an unresolved baseline exception on main (not caused by Moon work).
 - **CRaTER release (5, 27 Nov):** the same four checks are still not done. Used instead: headless Chrome with SwiftShader (desktop and narrow widths, keyboard toggle), the browser pane on the live site for one bounded functional check. No chart performance measurement was made or claimed (an SVG of 145 groups). Failure paths are covered by the suite only.
 - **LEND release (6, 28 Nov):** the same four checks are still not done. Used instead: headless Chrome with SwiftShader (desktop and 360 px, keyboard path), and the browser pane on the live site for one bounded functional check in the foreground tab. No performance measurement of the layer is claimed; "no second request on re-entry" is for the LEND file only. osmc-reliability-ui remains an incomplete test (missing fixture history), not a pass.
+- **LAMP release (7, 28 Nov):** the same four checks are still not done. Used instead: headless Chrome with SwiftShader (desktop and 360 px, keyboard path), and the browser pane on the live site for one bounded functional check. No performance measurement is claimed (pane decode 110 ms and draw 156 ms are indicative only). The globe shows the 960 m grid through a 2880 × 1440 texture (about 3.8 km rows) and the graphics card may blend pixels on screen; low contrast at normal zoom is a display limit, recorded. "No second request on re-entry" is for the LAMP file only.
 - **Next:** record real-device checks separately whenever they are done. Every later item reports its own limits.
 
 ## 12. Options to classify — not automatic builds
@@ -517,11 +523,11 @@ Each stays `option` until Chad classifies it as "assess" or "not pursued", with 
 ## Order of work (Chad, 26 Nov)
 
 1. **Diviner:** assessment and proposal first, not a build. *(26 Nov: released, merge `0622e80`; item 3 done and closed.)*
-2. Then the remaining items **one at a time**, in the order Chad chooses. *(27 Nov: item 4, LROC Apollo 11, released, merge `8e7d262`; item 5, CRaTER, released, merge `ba41c8a`. 28 Nov: item 6, LEND, released, merge `25993bf`.)*
+2. Then the remaining items **one at a time**, in the order Chad chooses. *(27 Nov: item 4, LROC Apollo 11, released, merge `8e7d262`; item 5, CRaTER, released, merge `ba41c8a`. 28 Nov: item 6, LEND, released, merge `25993bf`; item 7, LAMP, released, merge `bc657d0`.)*
 
-**Current handover:** `reviews/2026-11-28-moon-lend-handover.md` (Project `claude/HANDOVER-MOON-AFTER-LEND.md`).
+**Current handover:** `reviews/2026-11-28-moon-lamp-handover.md` (Project `claude/HANDOVER-MOON-AFTER-LAMP.md`).
 
-**Remaining open items after 6 (28 Nov):** 7 released (editorial follow-up open), 8 (to assess); 9 (only inside the item it serves); 12a–c (options to classify); 11 (carried). Done: 1, 2, 3, 4, 5, 6, 10a; 10b closed decision; 13 outside scope. Chad names the next item; suggested order (Claude's suggestion only): LAMP (7), Mini-RF (8). The LEND readout-rounding follow-up is released and closed (merge `4b646ea`). Pairing (9) and the options (12) are taken up only inside the item they serve or when Chad classifies them.
+**Remaining open items after 7 (28 Nov):** 8 Mini-RF (to assess; **next**, as agreed by Chad and GPT); 9 (only inside the item it serves); 12a–c (options for Chad to classify); 11 (carried, summarised at close-out). Done: 1, 2, 3, 4, 5, 6, 7, 10a; 10b closed decision; 13 outside scope. After 8: classify 12a–c, then reconcile this whole checklist against the brief in a Moon close-out record for Chad's acceptance. Sun and Parker wait until then. Carried: the LAMP Sources wording note (next `sources.html` edit).
 
 ## Change log
 
@@ -564,7 +570,8 @@ Each stays `option` until Chad classifies it as "assess" or "not pursued", with 
 - Rev 37 (28 Nov 2026, 05:58 UTC): §7 assessed (LAMP GDR south-polar Lyman-α albedo; feasible; orientation finding); proposal rev 1 with GPT. No other item moved.
 - Rev 38 (28 Nov 2026, 06:33 UTC): §7: GPT's rev 1 review filed; proposal rev 2 (R1–R4) with GPT for recheck. No other item moved.
 - Rev 39 (28 Nov 2026, 10:00 UTC): §7: rev 2 recheck PASS filed; D1–D8 accepted; D6 acquisition (checkpoints 5–6) and registration evidence with GPT. No other item moved.
-- Rev 43 (28 Nov 2026, 17:36 UTC): §7 released (merge `bc657d0`). No other item moved.
-- Rev 42 (28 Nov 2026, 17:08 UTC): §7: GPT's preview review filed; Chad's scale choice; release candidate `83fff72` with GPT. No other item moved.
-- Rev 41 (28 Nov 2026, 11:25 UTC): §7: page-only preview built; candidate `7e98a56` with GPT. No other item moved.
 - Rev 40 (28 Nov 2026, 10:11 UTC): §7: GPT's D6 review filed; the unsupported 240–480 m registration bound withdrawn; Chad's D6 decision recorded; preview started. No other item moved.
+- Rev 41 (28 Nov 2026, 11:25 UTC): §7: page-only preview built; candidate `7e98a56` with GPT. No other item moved.
+- Rev 42 (28 Nov 2026, 17:08 UTC): §7: GPT's preview review filed; Chad's scale choice; release candidate `83fff72` with GPT. No other item moved.
+- Rev 43 (28 Nov 2026, 17:36 UTC): §7 released (merge `bc657d0`). No other item moved.
+- Rev 44 (28 Nov 2026, 17:41 UTC): §7 closed (status, records, decisions, carried wording note, not-pursued list); §11 limits for 7; summary row, order of work, current handover and remaining-items line updated; change log put back in order (revs 40–43 had been entered newest first). No other item moved.

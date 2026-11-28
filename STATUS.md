@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 28 Nov 2026
 
+## 28 Nov 17:41 UTC (clock reading) — **Moon item 7 (LAMP) closed out; handover written** (Moon spec, LAMP thread)
+- Close-out served check: 56/56 at 17:40:50 UTC (manifest read from GitHub at `bc657d0`, hash `05d9d795…` checked first).
+- Checklist rev 44 (§7 closed, §11 LAMP limits, change log in order); Project copy updated to the same text.
+- Carried: GPT's Sources wording note ("included in the LAMP volume") goes into the next `sources.html` edit.
+- Cleanup: branch `moon-lamp-ui` deleted (contained); retained sources rechecked; Mac review copies and transfer tars staged in `_to_delete/moon-programme-to-trash-20261128/`; Downloads copies in `~/Downloads/_to_delete-moon-20261128/` (hash-matched). D6 report addendum: one LOLA documents package thought lost had landed in Downloads (inner documents identical).
+- Handover `reviews/2026-11-28-moon-lamp-handover.md` (Project `claude/HANDOVER-MOON-AFTER-LAMP.md`). Next: Moon item 8 (Mini-RF) on Chad's word.
+
 ## 28 Nov 17:36 UTC (clock reading) — **Moon item 7 (LAMP) RELEASED: merge `bc657d0` of `83fff72`, page only; 56/56 served; live check passed. No hub deployment** (Moon spec, LAMP thread)
 - Chad's Approve line named `83fff725b20ae764469e01b35638a101d95eb4b7`; GPT's release review PASS filed unchanged.
 - Served check from the reviewed manifest (`05d9d795…`): 56 of 56 at 17:34:37 UTC. Live: off by default with no eager request; legend 0.020–0.060; end wording and outlier sentence; lighting restored; cached reopening; Details links.
