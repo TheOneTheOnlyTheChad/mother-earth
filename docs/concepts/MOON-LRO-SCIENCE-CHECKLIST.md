@@ -24,7 +24,7 @@ Rev 44 · 28 Nov 2026, 17:41 UTC (clock reading; rev 43 17:36, rev 42 17:08, rev
 | 5 | CRaTER radiation | **done: released and closed** (merge `ba41c8a`; 10 June 2026 event-count chart) |
 | 6 | LEND neutron and hydrogen products | **done: released and closed** (merge `25993bf`; south-polar archived-field record, 2011–2016) |
 | 7 | LAMP far-ultraviolet products | **done: released and closed** (merge `bc657d0`; south-polar far-UV albedo estimates, Sept 2009 – Sept 2010; one carried Sources wording note) |
-| 8 | Mini-RF radar products | to assess |
+| 8 | Mini-RF radar products | **next** (to assess; agreed 28 Nov) |
 | 9 | Science and trajectory pairing; observation footprints (requirements 5–7) | to assess, only where a selected example benefits |
 | 10a | Sky zoom-out textured Moon (Chad's wider scope) | **done and live** (release commit `1280c0d`, 27 Nov 2026; 51/51 served files match the reviewed manifest `15e96c52…`; later main has records only) |
 | 10b | Tides Moon (Chad's wider scope) | **closed decision: unchanged** |
@@ -429,7 +429,7 @@ Rev 44 · 28 Nov 2026, 17:41 UTC (clock reading; rev 43 17:36, rev 42 17:08, rev
 - **Open follow-up:** the editorial note above, carried into the next Sources edit (recorded under Status).
 - **Close-out (17:41 UTC):** 56/56 served again; branch `moon-lamp-ui` deleted on GitHub (fully contained); Mac review copies and Downloads copies staged in `_to_delete` for Chad's Trash; handover `reviews/2026-11-28-moon-lamp-handover.md`.
 
-## 8. Mini-RF radar products — to assess
+## 8. Mini-RF radar products — next (to assess)
 
 - **Brief asked:** radar observations and derived products. Signatures need product-specific interpretation: not every signal is ice.
 - **Status:** not assessed.
