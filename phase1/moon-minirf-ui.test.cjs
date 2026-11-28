@@ -92,7 +92,7 @@ const SLof = i => [i % NP + 1, Math.floor(i / NP) + 1];
       if (BREAK === 'nopad') B("const two = v => Math.floor(v / 100) + '.' + String(v % 100).padStart(2, '0');", "const two = v => Math.floor(v / 100) + '.' + String(v % 100);");
       if (BREAK === 'nohi') B("+ (v > 100 ? ' CPR is a ratio, not a fraction: values above 1 are possible and are shown as archived.' : '')", '');
       if (BREAK === 'noprecision') B("+ ' Rounded once to 0.01; the rounding is not the accuracy. This ratio alone does not identify the material.';", ';');
-      if (BREAK === 'interp') B('const k = 4 * (y * TW + X), v = g.val[loc.i];', 'const k = 4 * (y * TW + X), v0 = g.val[loc.i], v1 = g.val[loc.i + 1], v = (v0 !== RSENT && v1 !== RSENT) ? Math.round((v0 + v1) / 2) : v0;');
+      if (BREAK === 'interp') B('const k = 4 * (y * TW + X), v = g.val[i];', 'const k = 4 * (y * TW + X), v0 = g.val[i], v1 = g.val[i + 1], v = (v0 !== RSENT && v1 !== RSENT) ? Math.round((v0 + v1) / 2) : v0;');
       if (BREAK === 'late') B('if (tok !== MS.tok || !MS.pend || MS.pend.tok !== tok) { if (res) res.drop(); return; }', '');
       if (BREAK === 'leak') B('const drop = () => { for (const u of made) { URL.revokeObjectURL(u); RF_.revoked++; } };', 'const drop = () => {};');
       if (BREAK === 'nosave') B('if (!from) { MS.saved = h.lit();', 'MS.saved = h.lit(); if (!from) {');

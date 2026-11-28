@@ -571,12 +571,20 @@
     const cv = document.createElement('canvas'); cv.width = TW; cv.height = TH;
     const cx = cv.getContext('2d'); cx.drawImage(img, 0, 0, TW, TH);
     const ROWS = 160, y0 = TH - ROWS, im = cx.getImageData(0, y0, TW, ROWS), d = im.data;   // texture rows 1280..1439: centres 70.0625 S .. 89.9375 S
+    // the same arithmetic as rLocate (wrapped longitude, then (r * sin) / scale), with the trigonometry done once per column and per row and the
+    // cell-centre cap test taken from the checked grid; the texture test compares every pixel with an independent lookup
+    const sn = new Float64Array(TW), cs = new Float64Array(TW);
+    for (let X = 0; X < TW; X++) { const t = ((((X + 0.5) / 8 - 180) % 360 + 360) % 360) * Math.PI / 180; sn[X] = Math.sin(t); cs[X] = Math.cos(t); }
     for (let y = 0; y < ROWS; y++) {
       const lat = 90 - (y0 + y + 0.5) / 8;
+      if (!(lat <= RCAP)) continue;
+      const r = 2 * RRK * Math.tan((90 + lat) * Math.PI / 360);
       for (let X = 0; X < TW; X++) {
-        const loc = rLocate(lat, (X + 0.5) / 8 - 180);
-        if (loc.s) continue;                                               // outside: the usual picture stays
-        const k = 4 * (y * TW + X), v = g.val[loc.i];
+        const S = Math.floor(r * sn[X] / RSC + RS0 + 0.5), L = Math.floor(RL0 - r * cs[X] / RSC + 0.5);
+        if (!(S >= 1 && S <= RN && L >= 1 && L <= RN)) continue;           // outside: the usual picture stays
+        const i = (L - 1) * RN + S - 1;
+        if (!g.inside[i]) continue;
+        const k = 4 * (y * TW + X), v = g.val[i];
         const rgb = v !== RSENT ? rRgb(v) : HATCH_A[(((X + y) & 3) === 0) ? 1 : 0];
         d[k] = rgb[0]; d[k + 1] = rgb[1]; d[k + 2] = rgb[2]; d[k + 3] = 255; } }
     cx.putImageData(im, 0, y0);
