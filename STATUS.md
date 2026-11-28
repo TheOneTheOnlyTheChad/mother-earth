@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 28 Nov 2026
 
+## 28 Nov 17:08 UTC (clock reading) — **Moon item 7 (LAMP): release candidate `83fff72` with GPT for release review. Branch only: no merge, deployment, hub change or acquisition** (Moon spec, LAMP thread)
+- GPT's preview review filed unchanged (`reviews/2026-11-28-moon-lamp-ui-gpt-review.md`, PASS for an RC). Chad chose the fixed 0.020–0.060 scale.
+- Candidate `83fff725b20ae764469e01b35638a101d95eb4b7` (payload `24b4082`, Animals pins on top), pushed. Packet `reviews/2026-11-28-moon-lamp-release-rc.md`; manifest 56 files; Mac `_review/moon-lamp-rc/`.
+- Validation on the frozen tree: builder byte-identical, 27/0, 9/9 mutants; moon-lamp-ui 107/0, 29/29 breaks; animals-tab-ui 315/0 and tamper breaks caught; all Moon/Sky/Sun and Sources-reading suites 0 failed (moon-height-ui 110/0 with the retained LOLA source); six known exceptions identical to main.
+- Two earlier local RC builds discarded and disclosed (a crash-type break; a "NaN" token caught by quakes-ships-status-ui).
+- Live page unchanged (`4b646ea`).
+
 ## 28 Nov 11:25 UTC (clock reading) — **Moon item 7 (LAMP): page-only preview built; candidate `7e98a56` with GPT. Branch only: no merge, deployment, hub change or acquisition** (Moon spec, LAMP thread)
 - Branch `moon-lamp-ui` (from main `6a33d1e`), candidate `7e98a563cbfe3ff6fe6d7ec95849d2fbf972d691`, pushed. Packet `reviews/2026-11-28-moon-lamp-ui-rc.md`; Mac `_review/moon-lamp-ui/`.
 - Evidence: builder `--check` byte-identical; builder tests 24/24; mutants 9/9; page suite 100/100 (all 230,400 cap texture pixels exact against an independent nearest-cell oracle); 26/26 page BREAKs fail; LEND 89/89, Diviner 178/178, globe 67/67; height 101/102 (only the LOLA-source prerequisite, not in this container).
