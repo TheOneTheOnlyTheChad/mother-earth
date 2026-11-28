@@ -7,7 +7,7 @@
 <meta name="description" content="Lunar Reconnaissance Orbiter: where its published trajectory places it, with the source and time beside every position.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css?v=202612250800">
-<link rel="stylesheet" href="moonsci.css?v=202612281200">
+<link rel="stylesheet" href="moonsci.css?v=202612282100">
 <link rel="stylesheet" href="moonlroc.css?v=202612261700">
 <link rel="stylesheet" href="mooncrater.css?v=202612271200">
 </head>
@@ -74,6 +74,9 @@
       <button type="button" id="mg-lamp" aria-pressed="false">Show south-polar far-UV albedo (LAMP)</button>
       <button type="button" id="mg-lamp-pole" hidden>Turn to the south pole</button>
       <button type="button" id="mg-lamp-centre" hidden>Read far-UV albedo at centre</button>
+      <button type="button" id="mg-minirf" aria-pressed="false">Show south-polar radar CPR (Mini-RF)</button>
+      <button type="button" id="mg-minirf-pole" hidden>Turn to the south pole</button>
+      <button type="button" id="mg-minirf-centre" hidden>Read radar CPR at centre</button>
     </div>
     <p id="mg-lit-read" class="mglro" aria-live="off" hidden></p>
     <div id="mg-height-leg" class="mgh" hidden>
@@ -124,6 +127,18 @@
       <p class="dim">This layer does not identify ice, frost or water, and no cause is given for darker or brighter areas. A few cells include archive values above 1; they are kept as archived and the readout says so. Values are rounded to 0.001; the rounding is not the accuracy. The globe draws these colours into its usual picture (about 3.8 km per row near the pole) and the graphics card may blend neighbouring pixels on screen; the readout reads the 960 m cell itself. The documented map orientation is supported by landmark and terrain comparisons; fine positional error is not quantified and no shift is applied. Archived record (NASA PDS), not live. <a href="#craft-sources">Sources</a> · <a href="sources.html#moonlamp">Details</a></p>
     </div>
     <p id="mg-lamp-read" class="mglro" aria-live="polite" hidden></p>
+    <div id="mg-minirf-leg" class="mgh mgr" hidden>
+      <p><b>Radar polarization ratio near the south pole — Mini-RF, 12.6 cm (archived)</b> <span class="ev">Measured</span></p>
+      <p>Archived south-polar radar mosaic (Mini-RF, 12.6 cm). CPR compares same-sense with opposite-sense echo power. Roughness and viewing geometry affect it; ice can also produce high CPR. This ratio alone does not identify the material. <b>Not an ice map.</b> Grid spacing is about 948 m at the pole; fine positional error is not quantified.</p>
+      <p class="mgt-scale">Circular polarization ratio (CPR), fixed scale 0.25 to 0.85</p>
+      <div class="mgh-bar mgr-bar" role="img" aria-label="Colour scale from dark purple at 0.25 or lower through blue and green to yellow at 0.85 or higher"></div>
+      <div class="mgh-ticks" aria-hidden="true"><span style="left:0">≤ 0.25</span><span style="left:25%">0.40</span><span style="left:50%">0.55</span><span style="left:75%">0.70</span><span style="left:100%">≥ 0.85</span></div>
+      <p>Colours stop at the scale’s ends: 3,148 cells read 0.25 or lower and take the first colour, and 13,724 read 0.85 or higher and take the last (0.2% and 1.1% of the 1,284,859 archive cells with a value, not of area). The readout always gives the stored value. The scale is a display choice, not an ice threshold; an end colour does not identify a material.</p>
+      <p><span class="mgt-key mgn-miss" aria-hidden="true"></span>No value in the archive mosaic: nothing is filled in</p>
+      <p><span class="mgt-key mgn-out" aria-hidden="true"></span>Outside this map (north of 70°S): the usual picture is shown</p>
+      <p class="dim">The mosaic was assembled from multiple acquisitions (label dates 19 July 2009 to 11 January 2011; the radar’s transmitter stopped in December 2010). Per-pixel dates, contributions and weights are not established, so this is not an average over time. CPR is a ratio, not a fraction: values above 1 occur and are kept as archived. Values are rounded once to 0.01; the rounding is not the accuracy. The effective resolution is not established. The globe draws these colours into its usual picture (about 3.8 km per row near the pole) and the graphics card may blend neighbouring pixels on screen; the readout reads the archive grid cell itself. The documented map orientation is supported by a comparison with LOLA slopes. Longitude wraps at 0°/360°: the zero-longitude meridian lies between two columns of archive cells, so points on either side read adjacent cells, and a difference between them is not a wrap error. Data: NASA/JHU APL Mini-RF team, NASA PDS Geosciences Node, LRO Mini-RF Calibrated Level 3 Data Set (LRO-L-MRFLRO-5-CDR-MOSAIC-V1.0, DOI 10.17189/1520645); public domain. Archived record, not live.</p>
+    </div>
+    <p id="mg-minirf-read" class="mglro" aria-live="polite" hidden></p>
     <p id="mg-both" class="mgboth" role="note" hidden>Lighting uses the current UTC minute. The LRO path is a dated example from 10–11 June 2026.</p>
     <p id="mg-lro-read" class="mglro" aria-live="polite" hidden></p>
     <div id="mg-lroc-ctl" class="mgctl">
@@ -156,6 +171,7 @@
     <span>“Show temperature (Diviner)” replaces it with a map of brightness temperature around each place’s own local noon or midnight (2009–2015 data), also with sunlight off. Only one map is shown at a time.</span>
     <span>“Show south-polar neutron record (LEND)” draws archived neutron-detector values on the region south of 80°S (2011–2016 average), with the usual picture elsewhere and sunlight off. “Turn to the south pole” brings that region into view.</span>
     <span>“Show south-polar far-UV albedo (LAMP)” draws archived far-ultraviolet albedo estimates on the region south of 80°S (night side, Sept 2009 – Sept 2010), with the usual picture elsewhere and sunlight off.</span>
+    <span>“Show south-polar radar CPR (Mini-RF)” draws an archived radar polarization ratio on the region south of 70°S, with the usual picture elsewhere and sunlight off. It is not an ice map.</span>
     <span>Appearance map from NASA’s Scientific Visualization Studio, made from Lunar Reconnaissance Orbiter data: tuned for looks, not measurement. Poleward of 70° it is filled from a lower-resolution map.</span>
     <span>“Show a detailed site: Apollo 11 (LROC)” turns the globe to the Apollo 11 landing site, marks it with a ring and shows one dated LRO camera picture of it below, at two scales. The globe itself stays at about 5 km a pixel.</span>
     <span>Drawn to fill the view. Sizes are not comparable between the Earth, Moon and Sun pages. The globe and the spacecraft drawing below are separate views. “Show LRO’s dated path” puts the 10–11 June 2026 example on the globe, at the time chosen in the drawing; no current position is shown.</span></p>
@@ -231,7 +247,7 @@
 <script src="craft.js?v=202612071000"></script>
 <script src="moonlight.js?v=202612071100"></script>
 <script src="moonglobe.js?v=202612260500"></script>
-<script src="moonsci.js?v=202612281200"></script>
+<script src="moonsci.js?v=202612282100"></script>
 <script src="moonlroc.js?v=202612261700"></script>
 <script src="mooncrater.js?v=202612271200"></script>
 </body>
