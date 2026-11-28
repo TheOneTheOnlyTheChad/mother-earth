@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 28 Nov 2026
 
+## 28 Nov 17:58 UTC (clock reading) — **Moon close-out finished; handover final** (Moon spec, LAMP thread)
+- Trash: Finder was granted, but "Move to Bin" stayed disabled (Chad's full-screen Space). The four Moon staging folders stay for Chad; nothing was deleted.
+- Project full: `claude/HANDOVER-MOON-AFTER-LAMP.md` refused for size; the handover is in the repo and on the Mac. The checklist's Project copy is current (rev 44, same hash as the repo).
+- Handover carries Chad's access authorization verbatim, the tool-discovery rule and the disclosed preserve-first lapse.
+
 ## 28 Nov 17:41 UTC (clock reading) — **Moon item 7 (LAMP) closed out; handover written** (Moon spec, LAMP thread)
 - Close-out served check: 56/56 at 17:40:50 UTC (manifest read from GitHub at `bc657d0`, hash `05d9d795…` checked first).
 - Checklist rev 44 (§7 closed, §11 LAMP limits, change log in order); Project copy updated to the same text.

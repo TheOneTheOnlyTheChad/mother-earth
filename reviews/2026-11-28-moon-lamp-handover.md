@@ -135,12 +135,32 @@ Written 28 Nov 2026, 19:41 SAST / 17:41 UTC (clock reading), at the close of the
 
 ## 7. Access, tools and surfaces
 
-As in the LEND handover §7, with these notes:
-- **Branches:** the GitHub branches page in the browser pane works for deletes (narrow table: scroll right, click the row's bin icon; confirm with `git ls-remote`).
-- **`gh api` Pages endpoints are refused by the proxy.** Confirm a publish from the live page itself (the new `?v=` keys) in the browser pane.
-- **Project writes:** `project_write` with `local_path` needs the local file read in this session and the current Project text seen first (a `project_read`).
-- **Chad's authorization (28 Nov)** covers the Mac folders, the Chrome extension, the browser pane, GitHub and Cloudflare, including create, edit and delete within the agreed scope. It does not cover an unapproved production release or unrelated changes.
+**Chad's authorization (28 Nov, carry it forward verbatim):** "You have my explicit authorization to use the Mac files and folders, Chrome extension, browser pane, GitHub and Cloudflare as needed for this project, including creating, editing and deleting within the agreed scope."
+- It does **not** authorize an unapproved production release or unrelated changes.
+- Production actions still need his own approval naming the exact candidate commit.
+
+**Discover before assuming access is missing.** At the start of a thread:
+- check the tool list, including deferred tools via ToolSearch;
+- check the browser surfaces. GitHub and Cloudflare are usually already signed in in the browser pane.
+- If a session-specific permission genuinely needs renewing, say exactly which one (list below).
+
+| Surface | How | Notes |
+|---|---|---|
+| Repo (push) | `add_repo` (owner TheOneTheOnlyTheChad, repo mother-earth, access push); clone to `/home/claude/mother-earth`; `register_repo_root` | **Fetch with `--depth=400` or more.** `git push` works. Branch deletes and GitHub API writes do not work through the proxy: delete branches on the GitHub branches page in the browser pane (scroll the narrow table right, click the bin icon, confirm with `git ls-remote`). `gh api …/pages` is refused: confirm a publish from the live page's `?v=` keys. |
+| Mac folders | device bridge: `~/Documents/Mother Earth` → `$HOME/mnt/Documents--Mother Earth`; `~/Documents/ChatGPT/Mother Earth` → `$HOME/mnt/ChatGPT--Mother Earth`; `~/Downloads` → `$HOME/mnt/Downloads` | They may need connecting in a new session: ask once with `device_request_folder_access` (Chad approves the prompt). The Mac folder is a plain mirror, not git. `rm` is blocked: move to `_to_delete/`. Send files as tars, write with `cat >`, verify hashes. Preserve existing copies in `_sync-preserved/<date>-<name>/` before overwriting (see §8 for a lapse this thread). |
+| Browser pane (preferred browser) | `mcp__remote-devices__Claude_Browser__*` | Signed in to GitHub (and Cloudflare). Reaches the live site, GitHub, raw.githubusercontent.com and PDS (the container and the Mac shell cannot reach PDS). Run served checks from a tab on the live site. Use a fresh page load for behaviour checks. |
+| Chrome extension | `mcp__claude-in-chrome__*` | Available when Chad's Chrome is open; not needed this thread. |
+| Cloudflare | browser pane (signed in); read-only connector (Worker `mother-earth`, hub 0.6.25) | Not used this thread. No Moon work touches the hub. |
+| Computer use (Finder) | `computer_resolve_access` / `computer_request_access` (Finder granted again on 28 Nov, background mode) | The only route to the recoverable Trash. **Blocked while Chad is in a full-screen Space:** "Move to Bin" is disabled for off-Space windows (again at this close-out). Finder's File menu acts on its key window (here the Downloads window), so check the selection named in the menu before pressing anything. |
+| Claude Science | `mcp__plugin_claude-science_code__*` | Available for analysis runs. |
+| Project | `Projects` tool | The repo is authoritative. `project_write` with `local_path` needs the local file read in full this session and the current Project text seen first. **Blocker: the Project is at its size limit.** The write of `claude/HANDOVER-MOON-AFTER-LAMP.md` was refused; nothing was deleted to make room. Chad must remove docs or files he no longer needs. |
+
+- **Renew in a new thread:** the repo attachment (`add_repo` with push), the three Mac folder connections, and the Finder grant if the Trash is needed.
 - **Secrets** live in `KEYS.md`: never type, print or paste them.
+- **Actual blockers:**
+  - none for a docs-only assessment;
+  - the Trash step needs Chad on a normal desktop Space (or Chad moving the folders himself);
+  - the Project is full (Chad to free space).
 
 ## 8. Cleanup state at handover
 
@@ -157,6 +177,12 @@ As in the LEND handover §7, with these notes:
   - `~/Documents/Mother Earth/_to_delete/moon-programme-to-trash-20261128/` (22 MB). It now also holds the LAMP Mac review copies (`moon-lamp-ui/`, `moon-lamp-rc/`) and three transfer tars; the README is updated.
   - `~/Downloads/_to_delete-moon-20261128/` (102 MB): the six browser-download copies of the LAMP and D6 sources, each hash-matched to its retained original. The one later LOLA documents package has byte-identical inner documents, recorded in the README and in the D6 report addendum.
   - Earlier staging folders (`…-20261127`) are still there.
+- **Trash attempt (19:58 SAST):**
+  - Finder was granted and opened the staging folders, but "Move to Bin" stayed disabled because Chad's screen is in a full-screen Space.
+  - Nothing was moved and nothing was deleted. The four staging folders above stay for Chad to move to the Trash; do not empty the Trash.
+- **Preserve-first lapse, disclosed:** this thread's Mac syncs overwrote the mirror's record files (`STATUS.md`, `HANDOVER.md`, `START-HERE.md`, the checklist, REGISTER, page files and LAMP reviews) without first copying the old versions to `_sync-preserved/`.
+  - Those files are mirrors of main, and the earlier versions are all in git history. A Mac-only edit, if one existed, would not be recoverable from git; none was expected.
+  - The next thread preserves first, as the rule says.
 - **Container:** worktrees and transfer files removed. `/home/claude/spike`, `/home/claude/lampdata` and `/home/claude/lolasrc` are disposable copies.
 
 ## 9. Next agreed action and its boundaries
