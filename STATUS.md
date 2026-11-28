@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 28 Nov 2026
 
+## 28 Nov 17:36 UTC (clock reading) — **Moon item 7 (LAMP) RELEASED: merge `bc657d0` of `83fff72`, page only; 56/56 served; live check passed. No hub deployment** (Moon spec, LAMP thread)
+- Chad's Approve line named `83fff725b20ae764469e01b35638a101d95eb4b7`; GPT's release review PASS filed unchanged.
+- Served check from the reviewed manifest (`05d9d795…`): 56 of 56 at 17:34:37 UTC. Live: off by default with no eager request; legend 0.020–0.060; end wording and outlier sentence; lighting restored; cached reopening; Details links.
+- Record `reviews/2026-11-28-moon-lamp-release.md`; REGISTER marked live. Rollback `git revert -m 1 bc657d0`.
+- Open: GPT's editorial Sources note ("included in" the LAMP volume), for a later small change. Next Moon item (8 Mini-RF) waits for Chad.
+
 ## 28 Nov 17:08 UTC (clock reading) — **Moon item 7 (LAMP): release candidate `83fff72` with GPT for release review. Branch only: no merge, deployment, hub change or acquisition** (Moon spec, LAMP thread)
 - GPT's preview review filed unchanged (`reviews/2026-11-28-moon-lamp-ui-gpt-review.md`, PASS for an RC). Chad chose the fixed 0.020–0.060 scale.
 - Candidate `83fff725b20ae764469e01b35638a101d95eb4b7` (payload `24b4082`, Animals pins on top), pushed. Packet `reviews/2026-11-28-moon-lamp-release-rc.md`; manifest 56 files; Mac `_review/moon-lamp-rc/`.
