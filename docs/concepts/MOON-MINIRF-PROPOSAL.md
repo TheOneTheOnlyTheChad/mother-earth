@@ -39,7 +39,7 @@ For GPT's recheck, then Chad's decisions (§12). Evidence: `docs/research/moon-m
 - **Read directly in full text:**
   - Spudis et al. (2013), JGR Planets 118, 2016–2029, doi:10.1002/jgre.20156: §1–5 (NTRS PDF).
   - Eke et al. (2014), Icarus 241, 66–78: abstract, §1–2 (arXiv:1312.4749v2 PDF).
-  - **Fa & Eke (2018), JGR Planets, doi:10.1029/2018JE005668: abstract, plain-language summary, §2.1 (Mini-RF global mosaicking), §2.4 (registration), §3.2.2 (implications for water ice), §4.1 opening, §5 (conclusions)**, from the publisher's full-text page (read in the browser pane, 28 Nov 2026). The rev 1 attempt through the Durham repository was blocked; the UCF-hosted PDF route GPT gave was tried and its download did not land, so the publisher page was used.
+  - **Fa & Eke (2018), JGR Planets, doi:10.1029/2018JE005668: abstract, plain-language summary, §2.1 (Mini-RF global mosaicking), §2.4 (registration), §3.2.2 (implications for water ice), §4.1 opening, §5 (conclusions)**, from the publisher's full-text page (read in the browser pane, 28 Nov 2026). The rev 1 attempt through the Durham repository was blocked. The UCF-hosted PDF GPT gave was also fetched (5,577,477 B, sha256 `ee1f948d…b0882`); it reached the Mac after Chad confirmed a pending save prompt (file time 18:43 UTC), and its §2.4 and §3.2.2 passages were checked against the publisher text. The PDF is not kept (research stays text only).
 - **Abstract only:** Campbell et al. (2006), Nature 443, 835–837 (search results; not relied on beyond its title claim).
 
 ## 3. Acquisitions (each verified and checkpointed before the next; none new in rev 2)
