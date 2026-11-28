@@ -1,0 +1,23 @@
+# Moon item 8 (Mini-RF) — assessment evidence
+
+Docs only. Nothing here is served or drawn. Proposal: `docs/concepts/MOON-MINIRF-PROPOSAL.md`.
+
+- `checkpoints.jsonl`: copy of the Mac checkpoint file (`~/Documents/Mother Earth/_source-data/moon-lro-science-minirf/checkpoints.jsonl`, sha256 `f8aa3eeba1c3d9ee2d35616b16a92f1b1269891724ac989be3e6b92699fa4e48`). One line per acquisition, each written after that file was verified and retained and before the next acquisition started (28 Nov 2026, 18:18:55–18:24:50 UTC):
+  1. `minirf-docs-labels-2026-11-28.json` (4,206,478 B): 46 archive documents and labels as exact bytes.
+  2. `lsz_xxxxx_3cp_pfu_90s000_v1.img` (6,697,744 B): south polar CPR mosaic; MD5 equals the volume's own list.
+  3. `lsz_xxxxx_3s1_pfu_90s000_v1.img` (6,697,744 B): south polar S1 mosaic; MD5 equals the volume's own list.
+  4. `global_cpr_32ppd_lines-16-every-32.bin` (8,294,400 B): 180 whole lines (one per degree of latitude) of the 32 ppd global CPR mosaic, by byte range; no archive checksum exists, so three reads were compared (identical). The 265,420,800 B file itself was not fetched.
+- `assess_minirf_1.py`: reads every layout from the retained labels and the documented equations, so no sizes are hand-typed. Run: `python3 -I assess_minirf_1.py <minirf source dir> <ldem_75s_240m.img> <output json>`. Sections:
+  - A. integrity (inner hashes; image MD5s; the volume's document MD5s against its list; label fields; the S1 label's record layout against the file);
+  - B. pixel classes (ISIS special pixels by bit pattern, NaN, infinities) and value distributions;
+  - C. geometry (DSMAP rev 1.6 south polar stereographic), coverage by 1° ring, the central gap, ground pixel size, sector medians;
+  - D. orientation against LOLA `LDEM_75S_240M` slope under eight readings of the array (declared statistic and pass rule in the script header), then a labelled lag diagnostic with a known-shift and a shuffled control;
+  - E. the global line sample (special pixels, coverage, the label's missing constant against the bytes, distribution) and its agreement with the polar mosaic on co-located pixels;
+  - F. measured gzip sizes of candidate served grids.
+
+  Output: `outputs/assess_minirf_1.out.json` (sha256 `420f109ab35bd29b6e037d11d0489424452c9df839654749e12a5493bc7389a4`; the script is deterministic).
+- **Reference reads (text extracted on the Mac; the PDFs are not kept: research stays text only):**
+  - Spudis et al. (2013), JGR Planets 118, 2016–2029, doi:10.1002/jgre.20156 (NTRS 20150000268 PDF, sha256 `3053c258…5e3fa`): §1–5 read directly.
+  - Eke et al. (2014), Icarus 241, 66–78 (arXiv:1312.4749v2 PDF, sha256 `22210957…c3706`): abstract, §1–2 read directly.
+  - Fa & Eke (2018), JGR Planets, doi:10.1029/2018JE005668: **not read directly.** The Durham repository was behind a bot check in the browser pane; in Chrome the PDF was fetched (5,731,642 B, sha256 `7d0088ee…caa53a`) but the download did not reach Downloads. Only a fetch tool's extraction (discovery material) was seen.
+  - Campbell et al. (2006), Nature 443, 835–837: abstract and publisher summary only (search results).

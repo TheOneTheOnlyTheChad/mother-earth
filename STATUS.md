@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 28 Nov 2026
 
+## 28 Nov 18:35 UTC (clock reading) — **Moon item 8 (Mini-RF): assessed; proposal rev 1 with GPT. Docs and a bounded sample only; no page build, bulk acquisition, merge, deployment or hub change** (Moon spec, Mini-RF thread)
+- New thread read in at 18:07 UTC: main `bf84323`, clean; `served_manifest.mjs --check` 56 files; repo attached with push; Mac folders connected; browser pane signed in to GitHub and Cloudflare. Chad's go for item 8 as recorded in the checklist.
+- **Product:** PDS Geosciences Node, `LRO-L-MRFLRO-5-CDR-MOSAIC-V1.0` (DOI 10.17189/1520645), south polar CPR mosaic at 32 ppd `LSZ_XXXXX_3CP_PFU_90S000_V1`: 12.6 cm S-band, 70–90°S polar stereographic, 947 m pixels, 2009–2011 compilation.
+- **Acquired (4 files, 25,896,366 B, each verified and checkpointed before the next, 18:18:55–18:24:50 UTC):** documents package (46 items), south CPR and S1 mosaics (MD5 = volume list), 180 lines of the 32 ppd global CPR (byte ranges; no archive checksum; three identical reads). Mac `_source-data/moon-lro-science-minirf/`; evidence `docs/research/moon-minirf/`.
+- **Findings:** CPR valid at 97.8% of pixel centres 70–90°S; median 0.480, max 1.205, no impossible values; documented orientation first of eight against LOLA slope (0.144 vs 0.040), lag diagnostic at zero; global sample has impossible values (negative, up to 9,633) and about 57% coverage, and agrees weakly with the polar mosaic. Archive disagreements recorded (LOLA tie vs Eke et al. 2014, ME/PA, look direction, S1 label layout, dates, typos).
+- **Interpretation:** CPR measured; roughness or ice could raise it and the radar cannot tell which (Spudis et al. 2013 and Eke et al. 2014 read directly; Fa & Eke 2018 discovery only, its PDF did not reach the Mac).
+- **Proposal:** `docs/concepts/MOON-MINIRF-PROPOSAL.md` rev 1: M1 south-polar CPR layer from 70°S (recommended), M0 legitimate; D1–D8 for Chad after GPT. Checklist rev 45. Live page unchanged (`bc657d0`); hub untouched.
+
 ## 28 Nov 18:05 UTC (clock reading) — **Project space freed by Chad; handover saved to the Project** (Moon spec, LAMP thread)
 - Chad removed 11 superseded Project docs (stale STATUS/START-HERE/HANDOVER copies and the older Moon handovers; all still in the repo). `claude/HANDOVER-MOON-AFTER-LAMP.md` written (same text as `reviews/2026-11-28-moon-lamp-handover.md`, hash `8e62cf08…`).
 
