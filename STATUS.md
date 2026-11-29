@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 29 Nov 2026
 
+## 29 Nov 05:31 UTC (clock reading) — **Moon 12a assessment rev 2 with GPT for recheck (docs only)** — Mini-RF thread
+- GPT's 12a review filed unchanged: `reviews/2026-11-29-moon-12a-assessment-rev1-gpt-review.md` (`9ac896a0…aaad31`, equal to the Mac copy). Calculations PASS; conclusions and acquisition/cost wording revised.
+- `docs/concepts/MOON-LOLA-HIRES-ASSESSMENT.md` rev 2: no universal screen limit; polar square-block proxy kept apart from the live grid; 156 m incremental RMS beyond 3.84 km; bounded two-product acquisition plan for B (labels first; nothing fetched); numeric-plane estimate separated from page cost. Checklist rev 51. 12b and 12c queued. Live page unchanged.
+
 ## 29 Nov 05:19 UTC (clock reading) — **Mini-RF release review filed; Moon item 12a assessed (docs only), with GPT** — Mini-RF thread
 - GPT's release review filed unchanged: `reviews/2026-11-29-moon-minirf-release-rc-gpt-review.md` (`82a3e38b…396c83`, equal to the Mac copy); release record, REGISTER and checklist updated.
 - Chad (relaying GPT): assess 12a–c one at a time, 12a first, docs only; then reconcile the full Moon checklist for his acceptance before Sun/Parker.
