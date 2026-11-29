@@ -7,7 +7,7 @@
 <meta name="description" content="Lunar Reconnaissance Orbiter: where its published trajectory places it, with the source and time beside every position.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css?v=202612250800">
-<link rel="stylesheet" href="moonsci.css?v=202612282100">
+<link rel="stylesheet" href="moonsci.css?v=202612291900">
 <link rel="stylesheet" href="moonlroc.css?v=202612261700">
 <link rel="stylesheet" href="mooncrater.css?v=202612271200">
 </head>
@@ -165,6 +165,24 @@
         </figcaption>
       </figure>
     </section>
+    <div id="mg-pts-ctl" class="mgctl">
+      <button type="button" id="mg-pts" aria-pressed="false">Show one pass of laser returns (LOLA, 4 Aug 2013)</button>
+      <button type="button" id="mg-pts-prev" hidden>◀ Previous frame</button>
+      <button type="button" id="mg-pts-next" hidden>Next frame ▶</button>
+      <button type="button" id="mg-pts-ret" hidden>Next return in this frame</button>
+      <button type="button" id="mg-pts-centre" hidden>Read laser return nearest the centre</button>
+      <button type="button" id="mg-pts-turn" hidden>Turn to the 2013 pass</button>
+      <span id="mg-pts-wait" class="dim">Available once the globe has started.</span>
+    </div>
+    <p id="mg-pts-both" class="mgboth" role="note" hidden>The laser returns are from 4 August 2013. The LRO path is a dated example from 10–11 June 2026. The two are unrelated in time.</p>
+    <div id="mg-pts-leg" class="mgh" hidden>
+      <p><b>What LRO measured: individual laser returns on one pass</b> <span class="ev">Measured</span></p>
+      <p>LOLA detector returns from one orbit (18700) on 4 August 2013, about 16:12–16:58 UTC (times decoded from the records). Only every 28th laser frame is eligible (about one each 1.6 km along the track); each can give up to five detector returns, and only returns that pass our quality and position checks are drawn, so a lack of points reflects both thinning and the checks. 5,813 returns in 2,070 frames.</p>
+      <div class="mgh-bar" role="img" aria-label="Colour scale from dark blue at minus 9 kilometres to pale blue at plus 11 kilometres, the same as the height map"></div>
+      <div class="mgh-ticks" aria-hidden="true"><span style="left:0">−9 km</span><span style="left:20%">−5</span><span style="left:45%">0</span><span style="left:70%">+5</span><span style="left:100%">+11 km</span></div>
+      <p class="dim">Markers are enlarged positions drawn slightly above the globe, not footprint size or coverage; height is shown by colour (the height map’s scale) above or below a 1,737.4 km sphere, rounded to the metre, which is not the accuracy. The selected frame is ringed in white. Select a marker, or use Previous and Next frame. Differences from our height map (V3.1 0.125° grid, as of 29 Nov 2026) are consistency between two LOLA products, not accuracy. Archived record (NASA PDS), not live, and not where LRO is now. <a href="#craft-sources">Sources</a></p>
+    </div>
+    <div id="mg-pts-read" class="mglro mgpts" aria-live="polite" hidden></div>
     <p class="cscale"><span>Use Zoom in and Zoom out, or pinch on supported devices, to look closer: the Moon grows inside its box. The appearance picture holds about 5 km to a pixel at the equator, so it blurs up close. The temperature map’s cells are 0.5° (about 15 km north–south and at the equator, narrower east–west towards the poles).</span>
     <span>Opens evenly lit so the whole surface can be seen: that is not how the Moon is lit today. “Lit as now” shades it from the calculated direction of the Sun at this device’s current UTC minute.</span>
     <span>“Show height (LOLA)” replaces the picture with a colour map of measured height (2009–2016 laser data) and switches sunlight off while it is shown.</span>
@@ -174,7 +192,8 @@
     <span>“Show south-polar radar CPR (Mini-RF)” draws an archived radar polarization ratio on the region south of 70°S, with the usual picture elsewhere and sunlight off. It is not an ice map.</span>
     <span>Appearance map from NASA’s Scientific Visualization Studio, made from Lunar Reconnaissance Orbiter data: tuned for looks, not measurement. Poleward of 70° it is filled from a lower-resolution map.</span>
     <span>“Show a detailed site: Apollo 11 (LROC)” turns the globe to the Apollo 11 landing site, marks it with a ring and shows one dated LRO camera picture of it below, at two scales. The globe itself stays at about 5 km a pixel.</span>
-    <span>Drawn to fill the view. Sizes are not comparable between the Earth, Moon and Sun pages. The globe and the spacecraft drawing below are separate views. “Show LRO’s dated path” puts the 10–11 June 2026 example on the globe, at the time chosen in the drawing; no current position is shown.</span></p>
+    <span>Drawn to fill the view. Sizes are not comparable between the Earth, Moon and Sun pages. The globe and the spacecraft drawing below are separate views. “Show LRO’s dated path” puts the 10–11 June 2026 example on the globe, at the time chosen in the drawing; no current position is shown.</span>
+    <span>“Show one pass of laser returns (LOLA, 4 Aug 2013)” draws the individual LOLA laser returns recorded on one orbit in August 2013 (every 28th laser frame) as small markers in the height map’s colours. It changes nothing else on the globe; “Turn to the 2013 pass” moves the view to it.</span></p>
     <noscript><p class="cunavail">The globe needs JavaScript.</p></noscript>
   </section>
 
@@ -240,6 +259,8 @@
       <li><b>South-polar far-UV albedo (optional):</b> LRO LAMP (Lyman Alpha Mapping Project) Gridded Data Record V1.0, NASA PDS Imaging Node, volume LROLAM_2001: south-polar cumulative Lyman-α albedo <code>LAMP_80s_240mpp_lya_albed_01</code> and its quality map <code>LAMP_80s_240mpp_lya_dqual_01</code>, 240 m polar stereographic, 80–90°S, night side, September 2009 – September 2010. PDS data are in the public domain. Albedo is the archive’s measured far-UV brightness divided by a modelled night-time illumination (Gladstone et al. 2012, JGR Planets, doi:10.1029/2011JE003913, describe the method; whether this archived file used the same model version is not stated in the archive). Shown: <b>our</b> arithmetic mean of the qualifying 240 m values (finite, quality code 0) in each 960 m block of 4 × 4 pixels, where at least 8 of its 16 pixel slots qualify, rounded to 0.001; colours on a fixed 0.020–0.060 scale, ends clipped, readout unclipped; values above 1 are kept as archived and disclosed. The documented map orientation is supported by landmark and terrain comparisons. A later exploratory albedo/slope diagnostic shows a small-lag cluster that follows artificial shifts, but the declared fine-registration test was inconclusive. Fine positional error is not quantified. No shift is applied. Not a photograph; no ice, frost or water is identified. <a href="sources.html#moonlamp">Details</a>.</li>
       <li><b>South-polar radar CPR (optional):</b> LRO Mini-RF (Miniature Radio Frequency) south polar circular polarization ratio mosaic <code>LSZ_XXXXX_3CP_PFU_90S000_V1</code>, 32 pixels per degree, data set LRO-L-MRFLRO-5-CDR-MOSAIC-V1.0 (volume LROMRF_0005), NASA PDS Geosciences Node, DOI <a href="https://doi.org/10.17189/1520645" target="_blank" rel="noopener">10.17189/1520645</a>; NASA/JHU APL Mini-RF team. S band, 12.6 cm; polar stereographic, about 948 m grid spacing at the pole, 70–90°S. PDS data are in the public domain. CPR compares same-sense with opposite-sense echo power; roughness and viewing geometry affect it, ice can also produce high CPR, and this ratio alone does not identify the material. Shown: the archived value of each grid cell, rounded once to 0.01, on a fixed scale from 0.25 to 0.85 with labelled ends. Not an ice map. <a href="sources.html#moonminirf">Details</a></li>
       <li><b>CRaTER event counts (optional):</b> LRO’s Cosmic Ray Telescope for the Effects of Radiation, NASA PDS (Planetary Plasma Interactions Node), Level 2 secondary science collection <code>urn:nasa:pds:lro-crater:data-der-sec</code> v2.4, release 67; Spence, H.E. (2026), DOI <a href="https://doi.org/10.17189/2c1t-ph72" target="_blank" rel="noopener">10.17189/2c1t-ph72</a>. Field <code>GOOD</code> (“Good Events Counter”), one record per readout of about a second, files <code>CRAT_L2_SEC_2026161_V01.TAB</code> and <code>…2026162…</code>. PDS data are in the public domain. Shown: <b>our</b> sums in 10-minute groups by UTC record time, as events a second, with an approximate counting benchmark; incomplete or non-nominal groups are withheld. Instrument counts at the spacecraft, not a dose, a flux or a surface value. <a href="sources.html#mooncrater">Details</a></li>
+      <li><b>Laser returns on one pass (optional):</b> LOLA Reduced Data Record <code>LOLARDR_132161507.DAT</code> (orbit 18700, 4 August 2013, product version V1.04), data set LRO-L-LOLA-3-RDR-V1.0, LOLA Science Team, NASA GSFC; NASA PDS Geosciences Node; public domain. We keep every 28th laser frame and only detector returns that pass our quality checks (all flag bits that mark invalid or edited returns clear, and a valid position and radius), and give each its cell of our V3.1 0.125° height map. Over all 163,481 accepted returns of that orbit (not only the 5,813 shown), return height minus cell height has median +0.4 m, standard deviation 140 m and 5th–95th percentiles −214 to +237 m; relief within a 3.8 km cell and processing differences may contribute, and their contributions have not been separated. Times come from each record’s decoded transmit time; the product label’s stop time is 0.964 s earlier than the file’s last record, we have not resolved the label’s convention, and second-resolution times here are not a statement of absolute timing accuracy (the returns shown end at 16:58:18 UTC, well before the file’s end).</li>
+      <li><b>The June 2026 dated example and LOLA:</b> the archive labels mark the orbits of 10–11 June 2026 NOFIRE; data have been checked only for orbit 76313. For that orbit (10 June 2026, 00:04–02:01 UTC) we read the archived laser record directly: under our checks it holds no usable geolocated height returns (0 of 981,400 spot slots), and its transmit record shows no detected laser fire on any frame. This is the archive’s own record for one orbit; the other thirteen orbits of that day were not checked.</li>
       <li><b>Moon radius:</b> 1,737.4 km (NASA/JPL Horizons, “Radius (IAU)”).</li>
     </ul>
     <p class="dim">Full register of sources: <a href="sources.html">Sources &amp; Details</a>.</p>
@@ -247,8 +268,9 @@
 </main>
 <script src="craft.js?v=202612071000"></script>
 <script src="moonlight.js?v=202612071100"></script>
-<script src="moonglobe.js?v=202612291000"></script>
+<script src="moonglobe.js?v=202612291900"></script>
 <script src="moonsci.js?v=202612291000"></script>
+<script src="moonpts.js?v=202612291900"></script>
 <script src="moonlroc.js?v=202612261700"></script>
 <script src="mooncrater.js?v=202612271200"></script>
 </body>

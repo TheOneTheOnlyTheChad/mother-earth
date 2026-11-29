@@ -270,11 +270,16 @@
   if (earthB) earthB.addEventListener('click', () => { if (lit.state !== 'on' || earthB.disabled) return; if (lit.earth) leaveEarth(); else enterEarth(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden && lit.on) tickLit(); });
   // ---------- Height layer hook (moonsci.js; MOON-LRO-SCIENCE-PROPOSAL rev 2.1 §4.3): texture swap, lighting lock, clicks. Nothing else.
-  const hgt = { click: null };
+  // Clicks are shared (12b, GPT's rev 2 recheck note 2): an ordered list of subscribers, highest priority first, then in the order they
+  // subscribed. A subscriber returning exactly true has used the click and later ones are skipped; anything else (the science layers'
+  // ordinary undefined) passes it on. Subscribers without anyPoint are only called for a click on the globe itself. Unsubscribe is idempotent.
+  const hgt = { subs: [], seq: 0 };
   const height = { ready: () => !!globe, texture: url => { if (globe) globe.globeImageUrl(url || TEX); },
     lit: () => ({ on: lit.on, earth: lit.earth }), litOff: () => { if (lit.earth) leaveEarth(); if (lit.on) litTo(false); },
     litRestore: on => { if (on && !lit.on) litTo(true); }, lock: on => { for (const b of [litB, earthB]) if (b) b.disabled = !!on; },
-    onClick: cb => { hgt.click = cb; }, centre: () => globe ? globe.pointOfView() : null,
+    onClick: (cb, o = {}) => { const s = { cb, pri: o.priority || 0, any: !!o.anyPoint, n: hgt.seq++ }; hgt.subs.push(s);
+      hgt.subs.sort((a, b) => b.pri - a.pri || a.n - b.n); return () => { const k = hgt.subs.indexOf(s); if (k >= 0) hgt.subs.splice(k, 1); }; },
+    subscribers: () => hgt.subs.length, centre: () => globe ? globe.pointOfView() : null,
     maxTex: () => globe ? globe.renderer().capabilities.maxTextureSize : null,   // largest texture side this device's graphics accept (12a: checked before the height picture loads)
     // the withheld cap north of 89.5 N, drawn on top in plain grey (the only use of the polygon layer on this page); top only, no sides or
     // outline, so it costs one small extra draw per frame while height is shown
@@ -285,9 +290,12 @@
     // which is updated once per frame and can still hold the previous position when a tap or quick click arrives. A press that
     // moved more than 6 px (a drag) is not a click.
     let down = null;
-    el.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY }; });
-    el.addEventListener('click', e => { if (!hgt.click || !globe) return; if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return;
-      const r = el.getBoundingClientRect(), q = globe.toGlobeCoords(e.clientX - r.left, e.clientY - r.top); if (q) hgt.click(q.lat, q.lng); }); };   // a drag or pinch begins: ordinary camera first
+    el.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch' }; });
+    el.addEventListener('click', e => { if (!hgt.subs.length || !globe) return; if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return;
+      const r = el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, q = globe.toGlobeCoords(x, y), info = { x, y, touch: !!(down && down.touch) };
+      for (const s of hgt.subs.slice()) { if (!s.any && !q) continue; let used = false;
+        try { used = s.cb(q ? q.lat : null, q ? q.lng : null, info) === true; } catch (err) { console.error('globe click subscriber failed', err); }   // one failing optional layer cannot stop the others
+        if (used) break; } }); };   // a drag or pinch begins: ordinary camera first
   const startedLit = setInterval(() => { if (globe) { clearInterval(startedLit); hookLit(); } else if (dead) clearInterval(startedLit); }, 200);
 
   window.MoonGlobe = { view: () => globe ? globe.pointOfView() : null, point: (lat, lng) => set(lat, lng, alt()), lights: () => globe ? globe.lights().map(l => l.type) : null,   // test aids

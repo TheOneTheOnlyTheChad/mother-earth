@@ -1,0 +1,1 @@
+{"renderer":"SwiftShader (software) in headless Chromium, 1000x900","off":{"median_ms":0.1,"p90_ms":0.4,"calls":1,"points":0},"on":{"median_ms":0.2,"p90_ms":1.9,"calls":132,"points":11626},"first_use":{"load":148,"apply":12},"reentry_toggle_ms":[618,728,721,696,657]}

@@ -1,0 +1,55 @@
+{
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "zlib": "1.3"
+ },
+ "verify": {
+  "points": 5813,
+  "segments": 3297,
+  "cells_checked": 5813,
+  "native_cell_index_differs": 0,
+  "native_cell_value_differs": 0,
+  "withheld_cells": 0
+ },
+ "raw_bytes": 113418,
+ "raw_sha256": "18927bba7f4ccfcdd682056d0f6260bed67069bda30c44d029038ec614553163",
+ "gz_bytes": 81554,
+ "gz_sha256": "649accc363d99bd318684c83dda4931cd5f093458873360f4d8b84f773083d1a",
+ "header": {
+  "schema": "LOLAPTS2",
+  "revision": "lolapts2-132161507-s28-R1",
+  "step": 28,
+  "points": 5813,
+  "segments": 3297,
+  "source_file": "lolardr_132161507.dat",
+  "source_bytes": 50971648,
+  "source_sha256": "0dc7f7f1a3ad5fdc41fa753e29abdc962a725b09a5e92c81b7cc092832ec5d0b",
+  "label_sha256": "b588175a75e04f12f324e3a9501f37aa985bd1046a77c6cb991f44a4e250a93c",
+  "fmt_sha256": "62855a2463d09e53a198cf06ccb22726d20ca5999a872da02bb93e290688505f",
+  "rule_sha256": "b21bfad047926a82ad949dd2a1353a97e8481799010d15c91f78073d4afc502d",
+  "orbit": 18700,
+  "product_version": "V1.04",
+  "data_set": "LRO-L-LOLA-3-RDR-V1.0",
+  "t0_tt_s": 428900897.55763763,
+  "t0_utc": "2013-08-04T15:07:10.373638Z",
+  "period_ms": [
+   3888000,
+   6668000
+  ],
+  "height_ref_m": 1737400,
+  "withheld": -32768,
+  "comparison_grid": {
+   "file": "ldem8-v31-m-R1.i16.gz",
+   "gz_bytes": 6933600,
+   "gz_sha256": "d38d9a9f3d76a7f36f01e70f12089d0adefab1115372e0e736300488598fa38c",
+   "raw_bytes": 8294400,
+   "raw_sha256": "80decf67aaa0dea0b62db44ec56a6fdcbfa3de2391a101952ed6d74bf81971ce",
+   "name": "LOLA LDEM_16_FLOAT V3.1 averaged to 0.125 deg (Mother Earth height layer, 29 Nov 2026)"
+  },
+  "cell_rule": "containing 0.125 deg cell of the stored 1e-6 deg coordinates (longitude mod 360); -32768 = withheld",
+  "difference_rule": "h_m - cell_m, whole metres as stored; not defined for a withheld cell",
+  "endpoint_note": "label stop time is 0.964 s before the last decoded record; endpoint convention unresolved; times shown are decoded record times"
+ },
+ "check": "committed asset equals the rebuild byte for byte"
+}
