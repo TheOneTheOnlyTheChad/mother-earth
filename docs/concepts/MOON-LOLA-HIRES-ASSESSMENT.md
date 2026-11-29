@@ -50,7 +50,7 @@ Over 9,240 blocks of 7.68 km wholly inside 76–88°S on the 240 m DEM (block me
 
 - **A — not pursued.** The live 0.25° layer stays; reason recorded: the gain is modest on a colour ramp.
 - **B — global 8 px/deg (recommended to assess further).** From `LDEM_16_FLOAT` by 2 × 2 block means (our averaging, stated), a 2880 × 1440 colour texture like the other science layers, and a readout grid at 0.125° (int16 whole metres, 2880 × 1440, raw 8,294,400 B, about 7.1 MB gzip estimated). Replaces the 0.25° grid in the same coordinator, or sits beside it (a decision). Needs: one acquisition of LDEM_16 (66 MB) and its count grid, checkpointed; the count grid read to disclose interpolated cells; GPT's review before the acquisition.
-- **C — global 16 px/deg.** Not recommended: a 5760 × 2880 texture exceeds the 4096 limit of some phone graphics; about 28 MB gzip estimated; visible only at the closest zoom.
+- **C — global 16 px/deg.** Not recommended: a 5760 × 2880 texture is larger than 4096 px, which some phone graphics may not accept (the devices' limits are not checked here); about 28 MB gzip estimated; visible only at the closest zoom.
 - **D — south-polar height cap from the retained 240 m DEM.** No acquisition. Drawn like the LEND and LAMP caps (75–90°S), with a readout at a stated grid. Duplicates part of B's gain for the pole only; joins the existing polar layers.
 - **E — regional panels (like LROC Apollo 11).** Covered by item 4's "other sites only if Chad asks"; not proposed here.
 
@@ -61,7 +61,7 @@ Over 9,240 blocks of 7.68 km wholly inside 76–88°S on the 240 m DEM (block me
 
 ## 6. Verification limits
 
-- Proxy on polar terrain only; sizes for B and C are estimates; the closest-zoom screen figure is from 26 Nov and depends on the box size; no device testing.
+- Proxy on polar terrain only; no device's maximum texture size was read; sizes for B and C are estimates; the closest-zoom screen figure is from 26 Nov and depends on the box size; no device testing.
 
 ## Change log
 
