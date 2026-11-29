@@ -84,3 +84,6 @@ Pane read of the PDS4 labels' sha256: `ldem_16_float.xml` `a933f3f23d93aeb9ac6da
 ## 7. Not done
 - No image fetched; no PDS4 label, errata or listing retained (read in the pane only); no build, page, hub, REGISTER or Animals change.
 - Verification limits unchanged (no phone, Safari, screen reader or hardware renderer; not relevant to a metadata step).
+
+## Correction (29 Nov, after GPT's step-1 review)
+GPT's review (`reviews/2026-11-29-moon-12a-step1-metadata-gpt-review.md`) narrows §3: the V3.0 count label reports some zero-count cells, and the V3.1 height label describes gap compensation; **exact correspondence between those zero cells and V3.1 interpolation or support is not established**. Positive counts likewise do not prove no smoothing or a specific effective resolution. Read "a zero-count cell's height is interpolated" above in that narrower sense. In §4, read "no published checksum found in the locations checked".

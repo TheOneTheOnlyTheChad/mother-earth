@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 29 Nov 2026
 
+## 29 Nov 10:02 UTC (clock reading) — **Moon 12a step 2 done (assessment only); measured assessment with GPT** — Moon thread after Mini-RF
+- Chad cleared the held browser download; the height image (V3.1, 66,355,200 B, `c6b790f1…`) landed from the 06:01 UTC save and was retained and checkpointed (09:56:35 UTC); then the count image (V3.0, 33,177,600 B, `a4fa284b…`), fetched once, checkpointed 09:57:15 UTC. Labels rechecked unchanged before each. No published checksum found in the locations checked.
+- `docs/concepts/MOON-LOLA-HIRES-STEP2-ASSESSMENT.md` rev 1 (evidence `docs/research/moon-12a/assess_12a_2.py`, outputs, release-note excerpt). Recommended P2 page-only preview (9.6 MB optional download, 3.7× today) or A. Checklist rev 54. No build; live page and hub unchanged.
+
 ## 29 Nov 06:14 UTC (clock reading) — **Moon 12a step 2 started on Chad's go; paused: browser downloads not landing** — Moon thread after Mini-RF
 - GPT's step-1 review filed unchanged: `reviews/2026-11-29-moon-12a-step1-metadata-gpt-review.md` (`dcc9d4a9…fdbf7`, equal to the Mac copy). PASS; recommends both images, V3.0 counts as diagnostic context only; "no published checksum found in the locations checked".
 - Chad's own go: "Go: 12a step 2, assessment only. Fetch the height image (66,355,200 B), then the count image (33,177,600 B)…".
