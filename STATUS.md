@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 29 Nov 2026
 
+## 29 Nov 06:14 UTC (clock reading) — **Moon 12a step 2 started on Chad's go; paused: browser downloads not landing** — Moon thread after Mini-RF
+- GPT's step-1 review filed unchanged: `reviews/2026-11-29-moon-12a-step1-metadata-gpt-review.md` (`dcc9d4a9…fdbf7`, equal to the Mac copy). PASS; recommends both images, V3.0 counts as diagnostic context only; "no published checksum found in the locations checked".
+- Chad's own go: "Go: 12a step 2, assessment only. Fetch the height image (66,355,200 B), then the count image (33,177,600 B)…".
+- Height file: label rechecked unchanged (`b39b1e1e…`); listed and fetched size 66,355,200 B; pane sha256 `c6b790f14409f0a74d6640b69ddb0c48b8cd3e330117366162669f85f567a432` on every read. **Not retained:** saves from the browser pane (script, the archive link, 8 MB parts, a 4-byte test) and one from Chad's Chrome did not reach `~/Downloads` (likely a held browser download prompt). The file was read about five times (four pane, one Chrome); nothing kept, nothing checkpointed. Count file not fetched. Paused until Chad is home to clear the download prompt.
+
 ## 29 Nov 05:57 UTC (clock reading) — **Moon 12a: B step 1 (metadata only) done; stopped for GPT on a version finding** — Moon thread after Mini-RF
 - Chad's own go: "go on step 1". Listings read in the browser pane; both labels retained and checkpointed one at a time (`_source-data/moon-lro-science-12a/`; `docs/research/moon-12a/checkpoints.jsonl`, 2 lines).
 - Layouts equal the listed sizes (LDEM_16_FLOAT 66,355,200 B; LDEC_16 33,177,600 B, now verified). Heights V3.1 (2019), counts V3.0 (2017); live LDEM_4 V3.0. No archive checksum found. Report `reviews/2026-11-29-moon-12a-step1-metadata.md`; checklist rev 53. No image fetched; live page and hub unchanged.
