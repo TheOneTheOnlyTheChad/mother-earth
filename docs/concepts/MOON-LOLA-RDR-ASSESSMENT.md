@@ -124,7 +124,7 @@ Rev 1 · 29 Nov 2026, 14:40 UTC (16:40 SAST; clock reading) · Claude · **Docs 
 ## 6. Cost and effort wording
 
 - **Measured:** sizes from the archive listings and labels.
-- **Estimated, not measured:** one 2013 orbit thinned to one frame in 28 (about 1.6 km along track) × 5 spots is at most about 35,000 points. Stored as three int32 values that is about 0.42 MB raw, before compression and before removing invalid shots. Rendering cost on the globe is unmeasured.
+- **Estimated, not measured:** one 2013 orbit thinned to one frame in 28 (about 1.6 km along track) × 5 spots is at most about 35,600 points (199,108 frames ÷ 28 × 5). Stored as three int32 values that is about 0.43 MB raw, before compression and before removing invalid shots. Rendering cost on the globe is unmeasured.
 
 ## 7. Verification limits
 
