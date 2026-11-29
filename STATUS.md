@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 29 Nov 2026
 
+## 29 Nov 13:46 UTC (clock reading) — **MOON 12a / P2 RELEASED** (page only; no hub change) — Moon thread after Mini-RF
+- GPT's release review: PASS for exactly `1db31a8`, filed unchanged. Chad's own line: "Approve: release Moon 12a P2 finer height from moon-lola8-ui at 1db31a8d2ea195e51efba9e55e3a7193d23a5eb3 to main, page only; no hub deployment."
+- Merge `33b5c3c` (`--no-ff`; main held records only since the candidate's base), pushed 13:40:40 UTC. 59 of 59 served files match the reviewed manifest (`a57bff95…`) at 13:43:39 UTC. Live check passed: off with no request; two requests on entry (exact sizes); named cells equal the approved file; 2880 × 1440 picture; temperature and back with no new request; lighting restored; Sources section live.
+- Records: `reviews/2026-11-29-moon-lola8-release.md`; REGISTER V3.1 live, V3.0 superseded (kept); checklist rev 57 (12a done); START-HERE live line and lessons. Rollback `git revert -m 1 33b5c3c`. Next: 12b, then 12c, then the Moon close-out record; Sun/Parker wait.
+
 ## 29 Nov 13:21 UTC (clock reading) — **Moon 12a / P2: release candidate `1db31a8` with GPT for release review. Branch only: no merge, deployment, hub change or new acquisition**
 - Payload `1975b34` (`L8_MAIN`, on fresh main `62eae0c`): `sources.html#moonheight` to V3.1 at 0.125°, REGISTER V3.1 entry (RC), `SOURCE.json` V3.1 block, served manifest 59 files; Animals pin maintenance `1db31a8` (13e ×2 new, 13q re-pointed, 13ak, 13al).
 - Validation on frozen `1db31a8` (12:09–13:16 UTC): height 120/0 with 13/13 breaks; Animals 323/0 with 24/24 tamper; Moon, Sky, Sun and Sources-reading suites 0 failed; five exceptions identical on main `62eae0c`; tides-ui T1a by design. Packet `reviews/2026-11-29-moon-lola8-release-rc.md`; logs; checklist rev 56; Mac `_review/moon-lola8-rc/`. Live unchanged (`ad0dff9`); hub untouched.
