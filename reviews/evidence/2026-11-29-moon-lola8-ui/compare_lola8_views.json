@@ -1,0 +1,210 @@
+{
+ "live": {
+  "ready": {
+   "commitToTextureMs": 240,
+   "clickToPaintedMs": 536,
+   "imgW": 2048,
+   "info": {
+    "textures": 2,
+    "geometries": 2
+   },
+   "st": {
+    "on": true,
+    "phase": "on",
+    "token": 1,
+    "cached": {
+     "grid": true,
+     "tex": true
+    },
+    "prev": {
+     "on": false,
+     "earth": false
+    },
+    "revoked": 0
+   }
+  },
+  "heapMB": 68,
+  "views": {
+   "near_side_whole": {
+    "file": "near_side_whole_live.png",
+    "pov": {
+     "lat": 0,
+     "lng": 0,
+     "altitude": 2.2
+    }
+   },
+   "tycho": {
+    "file": "tycho_live.png",
+    "pov": {
+     "lat": -43.30000000000001,
+     "lng": -11.200000000000017,
+     "altitude": 0.5
+    }
+   },
+   "copernicus": {
+    "file": "copernicus_live.png",
+    "pov": {
+     "lat": 9.599999999999994,
+     "lng": -20.10000000000001,
+     "altitude": 0.5
+    }
+   },
+   "far_side_korolev": {
+    "file": "far_side_korolev_live.png",
+    "pov": {
+     "lat": -4.400000000000006,
+     "lng": -157.40000000000003,
+     "altitude": 0.5
+    }
+   },
+   "south_80S_30E": {
+    "file": "south_80S_30E_live.png",
+    "pov": {
+     "lat": -80.00000000000003,
+     "lng": 30.000000000000007,
+     "altitude": 0.5
+    }
+   }
+  }
+ },
+ "c2880": {
+  "ready": {
+   "commitToTextureMs": 182,
+   "clickToPaintedMs": 728,
+   "imgW": 2880,
+   "info": {
+    "textures": 2,
+    "geometries": 2
+   },
+   "st": {
+    "on": true,
+    "phase": "on",
+    "token": 1,
+    "cached": {
+     "grid": true,
+     "tex": true
+    },
+    "prev": {
+     "on": false,
+     "earth": false
+    },
+    "revoked": 0,
+    "decodeMs": 424,
+    "texMs": 329
+   }
+  },
+  "heapMB": 77,
+  "views": {
+   "near_side_whole": {
+    "file": "near_side_whole_c2880.png",
+    "pov": {
+     "lat": 0,
+     "lng": 0,
+     "altitude": 2.2
+    }
+   },
+   "tycho": {
+    "file": "tycho_c2880.png",
+    "pov": {
+     "lat": -43.30000000000001,
+     "lng": -11.200000000000017,
+     "altitude": 0.5
+    }
+   },
+   "copernicus": {
+    "file": "copernicus_c2880.png",
+    "pov": {
+     "lat": 9.599999999999994,
+     "lng": -20.10000000000001,
+     "altitude": 0.5
+    }
+   },
+   "far_side_korolev": {
+    "file": "far_side_korolev_c2880.png",
+    "pov": {
+     "lat": -4.400000000000006,
+     "lng": -157.40000000000003,
+     "altitude": 0.5
+    }
+   },
+   "south_80S_30E": {
+    "file": "south_80S_30E_c2880.png",
+    "pov": {
+     "lat": -80.00000000000003,
+     "lng": 30.000000000000007,
+     "altitude": 0.5
+    }
+   }
+  }
+ },
+ "c4096": {
+  "ready": {
+   "commitToTextureMs": 392,
+   "clickToPaintedMs": 862,
+   "imgW": 4096,
+   "info": {
+    "textures": 2,
+    "geometries": 2
+   },
+   "st": {
+    "on": true,
+    "phase": "on",
+    "token": 1,
+    "cached": {
+     "grid": true,
+     "tex": true
+    },
+    "prev": {
+     "on": false,
+     "earth": false
+    },
+    "revoked": 0,
+    "decodeMs": 403,
+    "texMs": 337
+   }
+  },
+  "heapMB": 72,
+  "views": {
+   "near_side_whole": {
+    "file": "near_side_whole_c4096.png",
+    "pov": {
+     "lat": 0,
+     "lng": 0,
+     "altitude": 2.2
+    }
+   },
+   "tycho": {
+    "file": "tycho_c4096.png",
+    "pov": {
+     "lat": -43.30000000000001,
+     "lng": -11.200000000000017,
+     "altitude": 0.5
+    }
+   },
+   "copernicus": {
+    "file": "copernicus_c4096.png",
+    "pov": {
+     "lat": 9.599999999999994,
+     "lng": -20.10000000000001,
+     "altitude": 0.5
+    }
+   },
+   "far_side_korolev": {
+    "file": "far_side_korolev_c4096.png",
+    "pov": {
+     "lat": -4.400000000000006,
+     "lng": -157.40000000000003,
+     "altitude": 0.5
+    }
+   },
+   "south_80S_30E": {
+    "file": "south_80S_30E_c4096.png",
+    "pov": {
+     "lat": -80.00000000000003,
+     "lng": 30.000000000000007,
+     "altitude": 0.5
+    }
+   }
+  }
+ }
+}

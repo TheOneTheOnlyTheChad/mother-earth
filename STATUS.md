@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 29 Nov 2026
 
+## 29 Nov 11:37 UTC (clock reading) — **Moon 12a / P2: page preview `a615d80` with GPT for review. Branch only: no merge, deployment, hub change or new acquisition**
+- GPT's step-2 review filed unchanged (PASS for P2, four build notes). Chad's own go for the preview.
+- Branch `moon-lola8-ui`: LDEM_16_FLOAT V3.1 → 8 px/deg (raw plane equals GPT's independent target), 2880 × 1440 texture (chosen over 4096 on five fixed views), device texture-size check, `moon.html` legend and source line; download when switched on 9,061,137 B (today 2,578,646 B).
+- Frozen-tree validation 11:08–11:36 UTC: height 115/0 (13/13 breaks), all Moon, Sky and Tides suites green, Animals 15 pin-only failures (RC), tides-ui T1a by design. Packet `reviews/2026-11-29-moon-lola8-ui-rc.md`; checklist rev 55; Mac `_review/moon-lola8-ui/`. Live page unchanged (`ad0dff9`); hub untouched.
+
 ## 29 Nov 10:02 UTC (clock reading) — **Moon 12a step 2 done (assessment only); measured assessment with GPT** — Moon thread after Mini-RF
 - Chad cleared the held browser download; the height image (V3.1, 66,355,200 B, `c6b790f1…`) landed from the 06:01 UTC save and was retained and checkpointed (09:56:35 UTC); then the count image (V3.0, 33,177,600 B, `a4fa284b…`), fetched once, checkpointed 09:57:15 UTC. Labels rechecked unchanged before each. No published checksum found in the locations checked.
 - `docs/concepts/MOON-LOLA-HIRES-STEP2-ASSESSMENT.md` rev 1 (evidence `docs/research/moon-12a/assess_12a_2.py`, outputs, release-note excerpt). Recommended P2 page-only preview (9.6 MB optional download, 3.7× today) or A. Checklist rev 54. No build; live page and hub unchanged.
