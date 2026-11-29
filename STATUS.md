@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 29 Nov 2026
 
+## 29 Nov 05:04 UTC (clock reading) — **MOON ITEM 8 (MINI-RF) RELEASED** (page only; no hub change) — Mini-RF thread
+- GPT's release review: PASS for `0930fa7`, relayed by Chad (file to be filed unchanged when it reaches the Mac). Chad's own line: "Approve: release Moon Mini-RF from moon-minirf-ui at 0930fa74b3c5210eac4d2ed55af240b4eff9cd6a to main, page only; no hub deployment." The candidate's thread stood down; this thread released.
+- Merge `ad0dff9` (`--no-ff`; main held records only since the candidate's base). 57 of 57 served files match the reviewed manifest (`2b7c5b8f…`) at 05:02:14 UTC. Live check passed: off by default with no request; one request on entry; readout equals the archive cell; LAMP switch without a second request; lighting restored; Sources section and LAMP "included in" wording live.
+- Records: `reviews/2026-11-29-moon-minirf-release.md`; REGISTER live; checklist rev 49 (item 8 done). Rollback `git revert -m 1 ad0dff9`. Next: Chad classifies 12a–c, then the Moon close-out record.
+
 ## 29 Nov 04:50 UTC (clock reading) — **Moon item 8 (Mini-RF): release candidate `0930fa7` with GPT for release review. Branch only: no merge, deployment, hub change or new acquisition**
 - GPT's preview review (PASS on `a78fb50`, one wording correction) filed unchanged on main `94f4ecb`.
 - Chad's go for the RC. Payload `0d543c2`: "not a known average over time"; Sources line and Details; `sources.html#moonminirf` and shortcut; carried LAMP "included in" wording; REGISTER (RC); served manifest 57 files (`2b7c5b8f…`); narrow LAMP/Diviner maintenance. Animals pins `0930fa7`.
