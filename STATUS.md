@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 29 Nov 2026
 
+## 29 Nov 12:02 UTC (clock reading) — **Moon 12a / P2: GPT's preview review filed (PASS for an RC); Chad's go for the release candidate** — Moon thread after Mini-RF
+- `reviews/2026-11-29-moon-lola8-ui-gpt-review.md` (`a9acc91d…f1dc4`, equal to the Mac copy): PASS for preparing an RC from `a615d80`; GPT independently re-derived all 4,147,200 integers and all PNG indices. Chad's own go: "Go: prepare the P2 release candidate from a615d80, keeping the 2880 design and accepting the 9,061,137 B optional download…".
+- Correction to the preview packet: with full Git history Animals on `a615d80` gives 311/8 (the 8 byte pins on `moon.html` and `moonglobe.js`); the other 7 of the 15 reported were maintenance-chain checks failing on a shallow clone, not the candidate.
+
 ## 29 Nov 11:37 UTC (clock reading) — **Moon 12a / P2: page preview `a615d80` with GPT for review. Branch only: no merge, deployment, hub change or new acquisition**
 - GPT's step-2 review filed unchanged (PASS for P2, four build notes). Chad's own go for the preview.
 - Branch `moon-lola8-ui`: LDEM_16_FLOAT V3.1 → 8 px/deg (raw plane equals GPT's independent target), 2880 × 1440 texture (chosen over 4096 on five fixed views), device texture-size check, `moon.html` legend and source line; download when switched on 9,061,137 B (today 2,578,646 B).
