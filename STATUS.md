@@ -4,7 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 29 Nov 2026
 
-## 29 Nov 14:40 UTC (clock reading) — **Moon 12b assessed (reading only); assessment with GPT. No download, build, merge, deployment or hub change** — Moon thread after 12a
+## 29 Nov 14:44 UTC (clock reading) — **Moon 12b rev 2 with GPT for recheck (docs only; no acquisition)** — Moon thread after 12a
+- GPT's rev 1 review filed unchanged: `reviews/2026-11-29-moon-12b-assessment-rev1-gpt-review.md` (sha256 `d317b6b5…71de69`, equal to the Mac copy `MOON-12B-LOLA-RDR-ASSESSMENT-REVIEW-2026-11-29.md`). REVISE before step 2 (R1 flag word, R2 evidence wording, R3 one orbit); B sensible; no larger download.
+- Chad: "Revise before step 2 … Claude can correct the plan and return rev 2."
+- Rev 2: `docs/concepts/MOON-LOLA-RDR-ASSESSMENT.md`; frozen contract `docs/research/moon-12b/rdr_diag.py`; `selftest.log` 24/24 with breaks (whole-word, low-byte-only, range-or-radius) each failing as intended. Checklist rev 60.
+- Correction: rev 1's records said "14:40 UTC, clock reading"; that was an estimate. The commit time was 14:32 UTC (`af09892`); corrected in the assessment, checklist, STATUS and HANDOVER.
+- Next: GPT's recheck, then Chad's classification (A, B with the two-file step 2, or C).
+
+## 29 Nov 14:32 UTC (commit time; first recorded as "14:40, clock reading", an estimate) — **Moon 12b assessed (reading only); assessment with GPT. No download, build, merge, deployment or hub change** — Moon thread after 12a
 - Oriented at 14:12 UTC: main `4daa7ff`, clean; served-manifest `--check` 59 files; three Mac folders connected after Chad's confirmation in chat (first request refused by the session's safety check); browser pane signed in to GitHub; Chrome extension connected; Cloudflare connector reads Worker `mother-earth` (not used).
 - Chad's go: "You can go" (step 1 = reading the archive only).
 - `docs/concepts/MOON-LOLA-RDR-ASSESSMENT.md` rev 1; evidence `docs/research/moon-12b/` (`READ-LOG.md`, `mode-scan-es20-es166.txt`, four PDS browse screenshots). No `.dat` bytes requested; only two Range reads of the index table.
