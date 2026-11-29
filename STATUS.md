@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 29 Nov 2026
 
+## 29 Nov 13:21 UTC (clock reading) — **Moon 12a / P2: release candidate `1db31a8` with GPT for release review. Branch only: no merge, deployment, hub change or new acquisition**
+- Payload `1975b34` (`L8_MAIN`, on fresh main `62eae0c`): `sources.html#moonheight` to V3.1 at 0.125°, REGISTER V3.1 entry (RC), `SOURCE.json` V3.1 block, served manifest 59 files; Animals pin maintenance `1db31a8` (13e ×2 new, 13q re-pointed, 13ak, 13al).
+- Validation on frozen `1db31a8` (12:09–13:16 UTC): height 120/0 with 13/13 breaks; Animals 323/0 with 24/24 tamper; Moon, Sky, Sun and Sources-reading suites 0 failed; five exceptions identical on main `62eae0c`; tides-ui T1a by design. Packet `reviews/2026-11-29-moon-lola8-release-rc.md`; logs; checklist rev 56; Mac `_review/moon-lola8-rc/`. Live unchanged (`ad0dff9`); hub untouched.
+- Next: GPT's release review, then Chad's own Approve line naming `1db31a8d2ea195e51efba9e55e3a7193d23a5eb3`.
+
 ## 29 Nov 12:02 UTC (clock reading) — **Moon 12a / P2: GPT's preview review filed (PASS for an RC); Chad's go for the release candidate** — Moon thread after Mini-RF
 - `reviews/2026-11-29-moon-lola8-ui-gpt-review.md` (`a9acc91d…f1dc4`, equal to the Mac copy): PASS for preparing an RC from `a615d80`; GPT independently re-derived all 4,147,200 integers and all PNG indices. Chad's own go: "Go: prepare the P2 release candidate from a615d80, keeping the 2880 design and accepting the 9,061,137 B optional download…".
 - Correction to the preview packet: with full Git history Animals on `a615d80` gives 311/8 (the 8 byte pins on `moon.html` and `moonglobe.js`); the other 7 of the 15 reported were maintenance-chain checks failing on a shallow clone, not the candidate.
