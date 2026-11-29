@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 29 Nov 2026
 
+## 29 Nov 05:57 UTC (clock reading) — **Moon 12a: B step 1 (metadata only) done; stopped for GPT on a version finding** — Moon thread after Mini-RF
+- Chad's own go: "go on step 1". Listings read in the browser pane; both labels retained and checkpointed one at a time (`_source-data/moon-lro-science-12a/`; `docs/research/moon-12a/checkpoints.jsonl`, 2 lines).
+- Layouts equal the listed sizes (LDEM_16_FLOAT 66,355,200 B; LDEC_16 33,177,600 B, now verified). Heights V3.1 (2019), counts V3.0 (2017); live LDEM_4 V3.0. No archive checksum found. Report `reviews/2026-11-29-moon-12a-step1-metadata.md`; checklist rev 53. No image fetched; live page and hub unchanged.
+
 ## 29 Nov 05:39 UTC (clock reading) — **Thread close-out: Mini-RF live and closed; 12a rev 2 PASS, paused awaiting Chad's go for B step 1; handover written** — Mini-RF thread
 - GPT's 12a rev 2 recheck filed unchanged: `reviews/2026-11-29-moon-12a-assessment-rev2-gpt-recheck.md` (`d5485459…b49cd2`, equal to the Mac copy). PASS; recommends B with §5 step 1 (metadata only) next, step 2 on a separate go. Nothing acquired.
 - Mini-RF live check at close-out: 57/57 of the reviewed manifest (`2b7c5b8f…`, fetched from the live site and hash-checked first) at 05:38:50 UTC in the browser pane.
