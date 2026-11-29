@@ -4,6 +4,15 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 29 Nov 2026
 
+## 29 Nov 20:40 UTC (clock reading) — **Moon 12b page-only preview built; with GPT. No merge, deployment, hub change or new acquisition** — Moon thread after 12a
+- GPT's proposal rev 2 recheck filed unchanged: `reviews/2026-11-29-moon-12b-proposal-rev2-gpt-recheck.md` (sha256 `1be59fa1…`, equal to the Mac copy). PASS with four implementation notes.
+- Chad's go: "Go: build the page-only 12b preview under proposal rev 2, using recommended D1–D9 and GPT's four implementation notes. Return the exact candidate and evidence. No new acquisition, merge, deployment or hub change; keep 12c queued."
+- Candidate: branch `moon-lolapts-ui` @ **`e3ae57eb510364fdb87601583a30c9f24ab79778`** (commit time 20:03 UTC), pushed, not merged. Asset `lolapts2-132161507-s28-R1.bin.gz` 81,554 B `649accc3…` (raw 113,418 B `18927bba…`); builder `--check` byte-identical, `--negative` 7/7 rejected.
+- Preview suite 101/101; 11/11 breaks caught; affected Moon and Sky suites all green (lroc 78/0); animals-tab-ui 314/9 = the expected byte pins (13q, 8× 13e), deferred to RC.
+- Measured (SwiftShader only): first use 148 ms load, 12 ms apply; draw calls 1 → 132; repeated toggles 618–728 ms.
+- Deviations: dark outline set for legibility on the height map; stacking by draw order, not altitude; header +305 B for pins; control block after the LROC panel.
+- Record: `reviews/2026-11-29-moon-lolapts-ui-preview.md`. Checklist rev 64. Next: GPT's preview review, then Chad's go for the RC stage.
+
 ## 29 Nov 17:46 UTC (clock reading) — **Moon 12b proposal rev 2 with GPT for recheck (docs only; no acquisition or build)** — Moon thread after 12a
 - GPT's proposal review filed unchanged: `reviews/2026-11-29-moon-12b-proposal-rev1-gpt-review.md` (sha256 `527158e8…a08b0c`, equal to the Mac copy). REVISE before UI build; payload passes (raw hashes reproduced).
 - Chad: "Revise before build, bro … Three contracts need finishing … No new acquisition is needed."
