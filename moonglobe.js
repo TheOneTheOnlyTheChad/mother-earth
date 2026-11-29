@@ -275,6 +275,7 @@
     lit: () => ({ on: lit.on, earth: lit.earth }), litOff: () => { if (lit.earth) leaveEarth(); if (lit.on) litTo(false); },
     litRestore: on => { if (on && !lit.on) litTo(true); }, lock: on => { for (const b of [litB, earthB]) if (b) b.disabled = !!on; },
     onClick: cb => { hgt.click = cb; }, centre: () => globe ? globe.pointOfView() : null,
+    maxTex: () => globe ? globe.renderer().capabilities.maxTextureSize : null,   // largest texture side this device's graphics accept (12a: checked before the height picture loads)
     // the withheld cap north of 89.5 N, drawn on top in plain grey (the only use of the polygon layer on this page); top only, no sides or
     // outline, so it costs one small extra draw per frame while height is shown
     cap: on => { if (!globe) return; globe.polygonsData(on ? [{ type: 'Feature', geometry: { type: 'Polygon', coordinates: [[[-180, 89.5], [-180, 90], [180, 90]].concat(Array.from({ length: 37 }, (_, k) => [180 - 10 * k, 89.5]))] } }] : [])

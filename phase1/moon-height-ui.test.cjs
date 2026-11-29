@@ -1,26 +1,33 @@
 /* Moon height layer (moon.html, moonsci.js, the moonglobe.js hook) — real globe.gl 2.45.0 under SwiftShader.
+ *  12a / P2 preview: LDEM_16_FLOAT V3.1 reduced to 8 px/deg (1440 x 2880 cells of 0.125 deg; texture 2880 x 1440). Expected values are
+ *  recomputed here from the PDS float (unweighted 2 x 2 block means, round half to even), independently of the builder.
  *  A. lossless: every decoded value in the page equals the build's integers; named cells against the PDS float
  *  B. texture and click mapping: landmarks, both sides of 0/360 and 180, cell boundaries, near the north pole; colour under
  *     the click matches the texture's colour for that point; withheld cap visible as grey stripes
  *  C. state contract (proposal rev 2.1 §4.3): unchanged while loading, success, switch off, failures, late answers, LRO untouched
  *  D. network and rendering: no requests while off, one per file on first use, none later; idle draw calls height off/on
  *  E. keyboard, narrow layout, behaviour with height never used
- * Run: LOLA_SRC=<dir with ldem_4_float.img> node phase1/moon-height-ui.test.cjs [base-url]   (static server on the repo, default 127.0.0.1:8899)
- * BREAK=be|late|nolock|norestore|early|nocache|row|col|noraw|nopin|nofirst|norevoke must each fail. */
+ * Run: LOLA_SRC=<dir with ldem_16_float.img> node phase1/moon-height-ui.test.cjs [base-url]   (static server on the repo, default 127.0.0.1:8899)
+ * BREAK=be|late|nolock|norestore|early|nocache|row|col|noraw|nopin|nofirst|norevoke|nomax must each fail. */
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path'); const zlib = require('zlib');
 const { PNG } = require('/home/claude/spike/node_modules/pngjs');
 const BASE = process.argv[2] || 'http://127.0.0.1:8899'; const BREAK = process.env.BREAK || '';
 const ROOT = path.join(__dirname, '..');
 const GLOBE_JS = fs.readFileSync('/home/claude/spike/node_modules/globe.gl/dist/globe.gl.min.js', 'utf8');
-const SRC = path.join(process.env.LOLA_SRC || '', 'ldem_4_float.img');
+const SRC = path.join(process.env.LOLA_SRC || '', 'ldem_16_float.img');
 let pass = 0, fail = 0;
 const ok = (name, cond, info) => { if (cond) pass++; else { fail++; console.log('FAIL', name, info !== undefined ? JSON.stringify(info).slice(0, 300) : ''); } };
-const GZ = fs.readFileSync(path.join(ROOT, 'assets/moon/lola/ldem4-m-R1.i16.gz')), RAW = zlib.gunzipSync(GZ);
+const GZ = fs.readFileSync(path.join(ROOT, 'assets/moon/lola/ldem8-v31-m-R1.i16.gz')), RAW = zlib.gunzipSync(GZ);
 const EXP = new Int16Array(RAW.length / 2); for (let i = 0; i < EXP.length; i++) EXP[i] = RAW.readInt16LE(2 * i);
-const FLOAT = fs.existsSync(SRC) ? new Float32Array(fs.readFileSync(SRC).buffer.slice(0)) : null;
-const TEX = PNG.sync.read(fs.readFileSync(path.join(ROOT, 'assets/moon/lola/ldem4-colour-R1.png')));
-const texAt = (lat, lng) => { const x = Math.min(2047, Math.floor((((lng + 180) % 360 + 360) % 360) / 360 * 2048)), y = Math.min(1023, Math.floor((90 - lat) / 180 * 1024)); const k = 4 * (y * 2048 + x); return [TEX.data[k], TEX.data[k + 1], TEX.data[k + 2]]; };
-const idx = (lat, lng) => Math.min(719, Math.max(0, Math.floor((90 - lat) * 4))) * 1440 + Math.floor((((lng % 360) + 360) % 360) * 4) % 1440;
+const F16 = fs.existsSync(SRC) ? new Float32Array(fs.readFileSync(SRC).buffer.slice(0)) : null;
+// independent expected 8 px/deg field: unweighted mean of each 2 x 2 block of the 16 px/deg float, in metres (float64)
+const FLOAT = F16 ? (() => { const o = new Float64Array(1440 * 2880); for (let r = 0; r < 1440; r++) for (let c = 0; c < 2880; c++) {
+  const a = 2 * r * 5760 + 2 * c; o[r * 2880 + c] = ((F16[a] + F16[a + 1]) + (F16[a + 5760] + F16[a + 5761])) / 4; } return o; })() : null;
+const rhe = x => { const f = Math.floor(x), d = x - f; return d > 0.5 ? f + 1 : d < 0.5 ? f : (f % 2 === 0 ? f : f + 1); };   // round half to even (numpy)
+const WH = 4 * 2880;   // withheld: rows 0-3 (centres north of 89.5 N)
+const TEX = PNG.sync.read(fs.readFileSync(path.join(ROOT, 'assets/moon/lola/ldem8-v31-colour-R1.png')));
+const texAt = (lat, lng) => { const x = Math.min(2879, Math.floor((((lng + 180) % 360 + 360) % 360) / 360 * 2880)), y = Math.min(1439, Math.floor((90 - lat) / 180 * 1440)); const k = 4 * (y * 2880 + x); return [TEX.data[k], TEX.data[k + 1], TEX.data[k + 2]]; };
+const idx = (lat, lng) => Math.min(1439, Math.max(0, Math.floor((90 - lat) * 8))) * 2880 + Math.floor((((lng % 360) + 360) % 360) * 8) % 2880;
 const near = (a, b, tol = 30) => a.every((v, k) => Math.abs(v - b[k]) <= tol);
 
 (async () => {
@@ -39,22 +46,23 @@ const near = (a, b, tol = 30) => a.every((v, k) => Math.abs(v - b[k]) <= tol);
       if (BREAK === 'norestore') B('if (MS.saved && MS.saved.on) h.litRestore(true);', '');
       if (BREAK === 'early') B('const tok = ++MS.tok, ctl = new AbortController();', 'MG().litOff(); const tok = ++MS.tok, ctl = new AbortController();');
       if (BREAK === 'nocache') { B('H.grid ? Promise.resolve(H.grid) : first(loadGrid(ctl.signal))', 'first(loadGrid(ctl.signal))'); B('H.texUrl ? Promise.resolve(H.texUrl) : first(loadTex(ctl.signal))', 'first(loadTex(ctl.signal))'); }
-      if (BREAK === 'row') B('Math.floor((90 - lat) * 4)', 'Math.round((90 - lat) * 4)');
-      if (BREAK === 'col') B('Math.floor((((lng % 360) + 360) % 360) * 4) % HCOLS', 'Math.floor((((lng + 180) % 360 + 360) % 360) * 4) % HCOLS');
+      if (BREAK === 'row') B('Math.floor((90 - lat) * HPPD)', 'Math.round((90 - lat) * HPPD)');
+      if (BREAK === 'col') B('Math.floor((((lng % 360) + 360) % 360) * HPPD) % HCOLS', 'Math.floor((((lng + 180) % 360 + 360) % 360) * HPPD) % HCOLS');
+      if (BREAK === 'nomax') B("if (!(max >= HF.tex.w)) throw", 'if (false) throw');
       if (BREAK === 'noraw') B('return buf;   // a server', "throw new Why('not gzip');   // a server");
       if (BREAK === 'nofirst') B('if (!firstErr) firstErr = e; ctl.abort(); throw e;', 'if (!firstErr) firstErr = e; throw e;');
       if (BREAK === 'norevoke') B('if (madeTex) { URL.revokeObjectURL(madeTex); H.revoked++; }', '');
       if (BREAK === 'nopin') B('if (raw.byteLength !== HF.grid.rawBytes || await hex(raw) !== HF.grid.rawSha) throw', 'if (false) throw');
       if (BREAK && !globalThis.__brkLogged) { globalThis.__brkLogged = 1; console.log('BREAK applied (pattern found): ' + BREAK); }
       r.fulfill({ status: 200, contentType: 'application/javascript', body: s }); });
-    await ctx.route('**/assets/moon/lola/ldem4-m-R1.i16.gz*', async r => { hits.grid++;
+    await ctx.route('**/assets/moon/lola/ldem8-v31-m-R1.i16.gz*', async r => { hits.grid++;
       if (opt.gridDelay) await new Promise(res => setTimeout(res, opt.gridDelay));
       if (opt.gridHang) return;   // never answers
       if (opt.grid404) return r.fulfill({ status: 404, body: '' });
       let body = GZ; if (opt.gridRaw) body = RAW; if (opt.gridBad) { body = Buffer.from(opt.gridRaw ? RAW : GZ); body[body.length >> 1] ^= 1; } if (opt.gridShort) body = GZ.subarray(0, GZ.length - 10);
       r.fulfill({ status: 200, contentType: 'application/octet-stream', body }); });
-    const PNGB = fs.readFileSync(path.join(ROOT, 'assets/moon/lola/ldem4-colour-R1.png'));
-    await ctx.route('**/assets/moon/lola/ldem4-colour-R1.png*', async r => { hits.tex++;
+    const PNGB = fs.readFileSync(path.join(ROOT, 'assets/moon/lola/ldem8-v31-colour-R1.png'));
+    await ctx.route('**/assets/moon/lola/ldem8-v31-colour-R1.png*', async r => { hits.tex++;
       if (opt.texDelay) await new Promise(res => setTimeout(res, opt.texDelay));
       if (opt.texHang) return;
       if (opt.tex404) return r.fulfill({ status: 404, body: '' }).catch(() => {});
@@ -94,16 +102,22 @@ const near = (a, b, tol = 30) => a.every((v, k) => Math.abs(v - b[k]) <= tol);
     let diff = 0, first = -1;
     for (let s = 0; s < EXP.length; s += 86400) { const got = await p.evaluate(([s, n]) => Array.from(MoonHeight.grid().subarray(s, s + n)), [s, 86400]);
       for (let k = 0; k < got.length; k++) if (got[k] !== EXP[s + k]) { diff++; if (first < 0) first = s + k; } }
-    ok('A all 1,036,800 decoded values equal the build file (explicit little-endian)', diff === 0, { diff, first });
-    ok('A withheld marker exactly on rows 0-1 (2,880 cells)', (() => { let n = 0, wrong = 0; for (let i = 0; i < EXP.length; i++) { if (EXP[i] === -32768) { n++; if (i >= 2880) wrong++; } } return n === 2880 && wrong === 0; })());
-    if (FLOAT) { let worst = 0; for (let i = 2880; i < EXP.length; i++) worst = Math.max(worst, Math.abs(EXP[i] - FLOAT[i] * 1000)); ok('A every kept cell within 0.5 m of the PDS float', worst <= 0.5 + 1e-6, worst);
-      const named = [['highest', 5.4125, 201.3665, 10504], ['lowest', -70.4, 187.6, -8879], ['first kept row', 89.49, 100, null], ['zero-metre cell', null, null, 0]];
-      for (const [n, la, lo, want] of named) { if (la === null) { const i = EXP.findIndex((v, k) => k >= 2880 && v === 0); const got = await p.evaluate(i => MoonHeight.grid()[i], i); ok('A named: ' + n, got === 0 && Math.abs(FLOAT[i] * 1000) <= 0.5, { got, f: FLOAT[i] }); continue; }
+    ok('A all 4,147,200 decoded values equal the build file (explicit little-endian)', diff === 0, { diff, first });
+    ok('A withheld marker exactly on rows 0-3 (11,520 cells)', (() => { let n = 0, wrong = 0; for (let i = 0; i < EXP.length; i++) { if (EXP[i] === -32768) { n++; if (i >= WH) wrong++; } } return n === WH && wrong === 0; })());
+    if (FLOAT) { let worst = 0, notRhe = 0; for (let i = WH; i < EXP.length; i++) { worst = Math.max(worst, Math.abs(EXP[i] - FLOAT[i] * 1000)); if (EXP[i] !== rhe(FLOAT[i] * 1000)) notRhe++; }
+      ok('A every kept cell within 0.5 m of the 2 x 2 block mean of the PDS float', worst <= 0.5 + 1e-6, worst);
+      ok('A every kept cell equals the block mean rounded half to even (independent of the builder)', notRhe === 0, notRhe);
+      let hi = WH, lo = WH; for (let i = WH; i < EXP.length; i++) { if (EXP[i] > EXP[hi]) hi = i; if (EXP[i] < EXP[lo]) lo = i; }
+      const cen = i => [90 - (Math.floor(i / 2880) + 0.5) / 8, ((i % 2880) + 0.5) / 8];
+      const named = [['highest', ...cen(hi), EXP[hi]], ['lowest', ...cen(lo), EXP[lo]], ['first kept row', 89.49, 100, null], ['zero-metre cell', null, null, 0]];
+      for (const [n, la, lo, want] of named) { if (la === null) { const i = EXP.findIndex((v, k) => k >= WH && v === 0); const got = await p.evaluate(i => MoonHeight.grid()[i], i); ok('A named: ' + n, got === 0 && Math.abs(FLOAT[i] * 1000) <= 0.5, { got, f: FLOAT[i] }); continue; }
         const got = await p.evaluate(([a, o]) => MoonHeight.value(a, o), [la, lo]), i = idx(la, lo);
-        ok('A named: ' + n, got === Math.round(FLOAT[i] * 1000) && (want === null || got === want), { got, f: FLOAT[i] * 1000 }); }
-      const neg = EXP.findIndex((v, k) => k >= 2880 && v < 0); ok('A named: a negative cell', (await p.evaluate(i => MoonHeight.grid()[i], neg)) === Math.round(FLOAT[neg] * 1000));
+        ok('A named: ' + n, got === rhe(FLOAT[i] * 1000) && (want === null || got === want), { got, f: FLOAT[i] * 1000 }); }
+      const neg = EXP.findIndex((v, k) => k >= WH && v < 0); ok('A named: a negative cell', (await p.evaluate(i => MoonHeight.grid()[i], neg)) === rhe(FLOAT[neg] * 1000));
       ok('A named: withheld (89.9N)', (await p.evaluate(() => MoonHeight.value(89.9, 10))) === -32768);
-      let rnd = 0; for (let k = 0; k < 50; k++) { const i = 2880 + ((k * 7919 * 131) % (EXP.length - 2880)); if ((await p.evaluate(i => MoonHeight.grid()[i], i)) !== Math.round(FLOAT[i] * 1000)) rnd++; } ok('A 50 spread cells equal the PDS float rounded', rnd === 0, rnd); }
+      let rnd = 0; for (let k = 0; k < 50; k++) { const i = WH + ((k * 7919 * 131) % (EXP.length - WH)); if ((await p.evaluate(i => MoonHeight.grid()[i], i)) !== rhe(FLOAT[i] * 1000)) rnd++; } ok('A 50 spread cells equal the block mean rounded', rnd === 0, rnd); }
+    { const st = await hstate(p); console.log(`MEASURED first load: grid fetch+gunzip+check+decode ${st.decodeMs} ms, texture fetch+check+decode ${st.texMs} ms (SwiftShader container; not a phone)`);
+      ok('D load timings recorded (grid and texture)', Number.isFinite(st.decodeMs) && Number.isFinite(st.texMs), st); }
     // later toggles: no requests
     await press(p, '#mg-height'); await waitPhase(p, 'off'); await press(p, '#mg-height'); await waitPhase(p, 'on'); await press(p, '#mg-height'); await waitPhase(p, 'off');
     ok('D no requests on later toggles', hits.grid === 1 && hits.tex === 1, hits);
@@ -185,6 +199,17 @@ const near = (a, b, tol = 30) => a.every((v, k) => Math.abs(v - b[k]) <= tol);
     if (opt.grid404) await p.waitForTimeout(1500);   // let the texture finish, then it must have been dropped
     ok(`C failure (${name}): no object URL left behind`, (await live(p)) === 0, await p.evaluate(() => window.__u));
     await ctx.close(); }
+  { // the device's graphics cannot hold a 2880-wide texture: refused before the picture is fetched; nothing changes; a later attempt on a capable device still works
+    const { ctx, p, hits } = await mk();
+    await p.evaluate(() => { const h = MoonGlobe.height; h.__max = h.maxTex; h.maxTex = () => 2048; });
+    await press(p, '#mg-height'); await waitPhase(p, 'off', 15000); await p.waitForTimeout(500);
+    const t = await text(p, '#mg-height-read');
+    ok('C texture limit: refused with the reason, globe unchanged, picture never fetched, no object URL', /graphics cannot hold the height map picture/.test(t) && /could not be loaded/.test(t)
+      && /lroc_color_2k/.test(await texUrl(p)) && hits.tex === 0 && (await live(p)) === 0 && (await attr(p, '#mg-height', 'aria-pressed')) === 'false', { t, hits });
+    await p.evaluate(() => { const h = MoonGlobe.height; h.maxTex = h.__max; });
+    ok('C texture limit: the real limit here accepts it', (await p.evaluate(() => MoonGlobe.height.maxTex())) >= 2880);
+    await press(p, '#mg-height'); ok('C texture limit: a later attempt succeeds', await waitPhase(p, 'on'));
+    await ctx.close(); }
   { // cancelled while the grid is still loading but after the texture arrived: the texture URL made by that attempt is revoked
     const { ctx, p } = await mk({ gridDelay: 3000 });
     await press(p, '#mg-height'); await p.waitForTimeout(1200); await press(p, '#mg-height'); await p.waitForTimeout(3000);
@@ -197,7 +222,7 @@ const near = (a, b, tol = 30) => a.every((v, k) => Math.abs(v - b[k]) <= tol);
     await ctx.close(); }
   { // the grid fails at once while the texture is still on its way: the texture request is aborted, not left running
     const { ctx, p } = await mk({ grid404: true, texDelay: 4000 }); const failed = [];
-    p.on('requestfailed', rq => { if (/ldem4-colour-R1\.png/.test(rq.url())) failed.push(rq.failure() && rq.failure().errorText); });
+    p.on('requestfailed', rq => { if (/ldem8-v31-colour-R1\.png/.test(rq.url())) failed.push(rq.failure() && rq.failure().errorText); });
     await press(p, '#mg-height'); await waitPhase(p, 'off', 8000); await p.waitForTimeout(800);
     const t = await text(p, '#mg-height-read');
     ok('C first failure aborts the sibling: texture request cancelled, the grid\'s reason shown, nothing changed', failed.some(e => /ABORTED/i.test(e || '')) && /HTTP 404/.test(t) && /lroc_color_2k/.test(await texUrl(p)), { failed, t });
@@ -205,7 +230,7 @@ const near = (a, b, tol = 30) => a.every((v, k) => Math.abs(v - b[k]) <= tol);
     await ctx.close(); }
   { const { ctx, p } = await mk({ gridRaw: true });   // a server that already removed the gzip layer
     await press(p, '#mg-height'); ok('C already-decompressed answer accepted on its own pin', await waitPhase(p, 'on'));
-    { const g = await p.evaluate(() => MoonHeight.grid() ? Array.from(MoonHeight.grid().subarray(400000, 400100)) : []); ok('C already-decompressed values equal the build', g.length === 100 && g.every((v, k) => v === EXP[400000 + k])); }
+    { const g = await p.evaluate(() => MoonHeight.grid() ? Array.from(MoonHeight.grid().subarray(2400000, 2400100)) : []); ok('C already-decompressed values equal the build', g.length === 100 && g.every((v, k) => v === EXP[2400000 + k])); }
     await ctx.close(); }
   { // LRO overlay untouched
     const { ctx, p } = await mk();
