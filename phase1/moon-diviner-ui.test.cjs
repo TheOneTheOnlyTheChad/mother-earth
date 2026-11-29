@@ -77,9 +77,9 @@ const setCell = (b, m, i, v, n, r) => { b.writeUInt16LE(v, OFF.value[m] + 2 * i)
       if (opt.tempBad) { body = Buffer.from(body); body[body.length >> 1] ^= 1; }
       if (opt.tempShort) body = body.subarray(0, body.length - 10);
       r.fulfill({ status: 200, contentType: 'application/octet-stream', body }).catch(() => {}); });
-    await ctx.route('**/assets/moon/lola/ldem4-m-R1.i16.gz*', async r => { hits.hgrid++; if (opt.height404) return r.fulfill({ status: 404, body: '' }).catch(() => {});
+    await ctx.route('**/assets/moon/lola/ldem8-v31-m-R1.i16.gz*', async r => { hits.hgrid++; if (opt.height404) return r.fulfill({ status: 404, body: '' }).catch(() => {});
       if (opt.heightDelay) await new Promise(res => setTimeout(res, opt.heightDelay)); r.continue().catch(() => {}); });
-    await ctx.route('**/assets/moon/lola/ldem4-colour-R1.png*', r => { hits.htex++; r.continue().catch(() => {}); });
+    await ctx.route('**/assets/moon/lola/ldem8-v31-colour-R1.png*', r => { hits.htex++; r.continue().catch(() => {}); });
     await ctx.addInitScript(() => { window.__u = { made: [], revoked: [] }; const mk = URL.createObjectURL.bind(URL), rv = URL.revokeObjectURL.bind(URL);
       URL.createObjectURL = b => { const u = mk(b); window.__u.made.push(u); return u; }; URL.revokeObjectURL = u => { window.__u.revoked.push(u); rv(u); }; });
     if (opt.hold) await ctx.addInitScript(() => {   // R1: hold the PNG callback and the picture decode until released (stages the deadline cannot abort)

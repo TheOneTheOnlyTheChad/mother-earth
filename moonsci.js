@@ -2,11 +2,13 @@
  * south-polar neutron record (LEND), the south-polar far-UV albedo (LAMP) and the south-polar radar CPR (Mini-RF). All five optional, off by default, not live. One coordinator (MoonScience) owns what is on the
  * globe; each layer owns its own data; only one is shown at a time.
  *
- * Height (MOON-LRO-SCIENCE-PROPOSAL rev 2.1; released 26 Nov 2026). Source: LOLA LDEM_4_FLOAT V3.0 (NASA PDS, DOI 10.17189/tnyt-7007):
- * height relative to a 1737.4 km reference sphere on a 0.25 degree grid, laser data 13 Jul 2009 - 29 Nov 2016. Two files, each checked
- * before use (phase1/moonsci/build_lola.py): the readout grid (int16 LE whole metres, 720 x 1440, row 0 at 90 N, column 0 at 0 E,
- * -32768 = withheld north of 89.5 N, gzip; decoded with an explicit little-endian read, two pins) and the colour texture (2048 x 1024
- * PNG). The withheld cap is also drawn on top as a grey polygon.
+ * Height (MOON-LRO-SCIENCE-PROPOSAL rev 2.1, released 26 Nov 2026 from LDEM_4_FLOAT V3.0; 12a / P2 preview: MOON-LOLA-HIRES-STEP2-ASSESSMENT
+ * with GPT's step-2 build notes). Source: LOLA LDEM_16_FLOAT V3.1 (NASA PDS, DOI 10.17189/tnyt-7007): height relative to a 1737.4 km
+ * reference sphere, laser data 13 Jul 2009 - 29 Nov 2016, reduced by us to 8 px/deg (unweighted 2 x 2 block means; counts not used).
+ * Two files, each checked before use (phase1/moonsci/build_lola8.py): the readout grid (int16 LE whole metres, 1440 x 2880 cells of
+ * 0.125 deg, row 0 centred 89.9375 N, column 0 centred 0.0625 E, -32768 = withheld north of 89.5 N, gzip; explicit little-endian read,
+ * two pins) and the colour texture (2880 x 1440 PNG, one pixel per cell, 0 deg at the centre; refused before decode if the device's
+ * graphics cannot hold a texture that wide). The withheld cap is also drawn on top as a grey polygon. No terrain displacement.
  *
  * Temperature (MOON-DIVINER-PROPOSAL rev 2 with GPT's review notes; masks and scales frozen by Chad, 26 Nov 2026). Source: Diviner
  * Global Cumulative Product (GCP), LRO-L-DLRE-5-GCP-V1.0, field tbol, bundle DOI 10.17189/wj0s-w188, nadir observations
@@ -94,31 +96,37 @@
 
   // ============================== height layer ==============================
   const HF = {
-    grid: { url: 'assets/moon/lola/ldem4-m-R1.i16.gz?v=1', gzBytes: 1776231, gzSha: 'af4450019840918da4a62812f4969ad07a0c77bf3f878ef59ca7e8961cc7d43d',
-      rawBytes: 2073600, rawSha: '392bceff7827ceb8cf6a8e9292f3903d317d4da590765f5152cda8587db4c155' },
-    tex: { url: 'assets/moon/lola/ldem4-colour-R1.png?v=1', bytes: 802415, sha: 'e9281ca2a92cec0deb93e3f46837d6a0053056f4f14fd1f3ed945be8d4e63a58' },
+    grid: { url: 'assets/moon/lola/ldem8-v31-m-R1.i16.gz?v=1', gzBytes: 6933600, gzSha: 'd38d9a9f3d76a7f36f01e70f12089d0adefab1115372e0e736300488598fa38c',
+      rawBytes: 8294400, rawSha: '80decf67aaa0dea0b62db44ec56a6fdcbfa3de2391a101952ed6d74bf81971ce' },
+    tex: { url: 'assets/moon/lola/ldem8-v31-colour-R1.png?v=1', bytes: 2127537, sha: 'ec9294644236832fcbac9540dded41d89ba5a6c5f817377ff5e9489971f18952', w: 2880, h: 1440 },
   };
-  const HROWS = 720, HCOLS = 1440, HWITHHELD = -32768;
+  const HROWS = 1440, HCOLS = 2880, HPPD = 8, HWITHHELD = -32768;
   const WITHHELD_TEXT = 'Values north of 89.5°N are withheld because inconsistencies were found in the source products.';
-  const H = { grid: null, texUrl: null, revoked: 0 };
+  const H = { grid: null, texUrl: null, revoked: 0, decodeMs: null, texMs: null };
   async function loadGrid(signal) {
+    const t0 = performance.now();
     const buf = await get(HF.grid.url, signal);
     const raw = await gunzipIfNeeded(buf, HF.grid.gzBytes, HF.grid.gzSha, 'height');
     if (raw.byteLength !== HF.grid.rawBytes || await hex(raw) !== HF.grid.rawSha) throw new Why('the height values failed their integrity check');
     const dv = new DataView(raw), a = new Int16Array(HROWS * HCOLS);
     for (let i = 0; i < a.length; i++) a[i] = dv.getInt16(2 * i, true);
+    H.decodeMs = Math.round(performance.now() - t0);
     return a;
   }
   async function loadTex(signal) {
+    const t0 = performance.now();
+    const max = MG() && MG().maxTex ? MG().maxTex() : null;
+    if (!(max >= HF.tex.w)) throw new Why('this device’s graphics cannot hold the height map picture at its size');
     const buf = await get(HF.tex.url, signal);
     if (buf.byteLength !== HF.tex.bytes || await hex(buf) !== HF.tex.sha) throw new Why('the height map picture failed its integrity check');
     const url = URL.createObjectURL(new Blob([buf], { type: 'image/png' }));
     const img = new Image(); img.src = url;
     try { await img.decode(); } catch (e) { URL.revokeObjectURL(url); throw new Why('the height map picture could not be decoded'); }
-    if (img.naturalWidth !== 2048 || img.naturalHeight !== 1024) { URL.revokeObjectURL(url); throw new Why('the height map picture is not the expected size'); }
+    if (img.naturalWidth !== HF.tex.w || img.naturalHeight !== HF.tex.h) { URL.revokeObjectURL(url); throw new Why('the height map picture is not the expected size'); }
+    H.texMs = Math.round(performance.now() - t0);
     return url;
   }
-  const hIndex = (lat, lng) => { const r = Math.min(HROWS - 1, Math.max(0, Math.floor((90 - lat) * 4))); const c = Math.floor((((lng % 360) + 360) % 360) * 4) % HCOLS; return r * HCOLS + c; };
+  const hIndex = (lat, lng) => { const r = Math.min(HROWS - 1, Math.max(0, Math.floor((90 - lat) * HPPD))); const c = Math.floor((((lng % 360) + 360) % 360) * HPPD) % HCOLS; return r * HCOLS + c; };
   const metres = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toLocaleString('en-GB') + ' m';
   const height = {
     name: 'height',
@@ -139,7 +147,7 @@
       if (MS.active !== 'height' || !H.grid) return;
       const v = H.grid[hIndex(lat, lng)], where = deg(lat, 'N', 'S') + ', ' + deg(norm(lng), 'E', 'W');
       rdSet(hrd, v === HWITHHELD ? `${where}: no value. ${WITHHELD_TEXT}`
-        : `${where} (${how}): ${metres(v)} relative to the 1,737.4 km reference sphere · value of the 0.25° cell containing this point (no interpolation).`, { value: String(v), lat: String(lat), lng: String(lng) });
+        : `${where} (${how}): ${metres(v)} relative to the 1,737.4 km reference sphere · value of the 0.125° cell containing this point (no interpolation).`, { value: String(v), lat: String(lat), lng: String(lng) });
     },
   };
   function rdSet(el, t, data) { say(el, t); for (const [k, v] of Object.entries(data || {})) el.dataset[k] = v; }
@@ -720,7 +728,7 @@
   // test aids
   window.MoonScience = { state: () => ({ active: MS.active, saved: MS.saved, entry: MS.entry, pending: MS.pend && MS.pend.target, token: MS.tok, commits: MS.commits }) };
   window.MoonHeight = { state: () => ({ on: MS.active === 'height' || (MS.pend && MS.pend.target === 'height') || false, phase: MS.pend && MS.pend.target === 'height' ? 'loading' : MS.active === 'height' ? 'on' : 'off',
-      token: MS.tok, cached: { grid: !!H.grid, tex: !!H.texUrl }, prev: MS.saved, revoked: H.revoked }),
+      token: MS.tok, cached: { grid: !!H.grid, tex: !!H.texUrl }, prev: MS.saved, revoked: H.revoked, decodeMs: H.decodeMs, texMs: H.texMs }),
     value: (lat, lng) => H.grid ? H.grid[hIndex(lat, lng)] : null, index: hIndex, grid: () => H.grid };
   window.MoonTemp = { state: () => ({ cached: { grid: !!T.grid, noon: !!T.tex.noon, mid: !!T.tex.mid }, revoked: T.revoked, decodeMs: T.decodeMs, drawMs: T.drawMs }),
     cell: (lat, lng, m) => { if (!T.grid) return null; const i = tIndex(lat, lng); return { i, value: T.grid.value[m][i], n: T.grid.n[m][i], range: T.grid.range[m][i] }; },

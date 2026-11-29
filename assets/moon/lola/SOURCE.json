@@ -59,5 +59,51 @@
  },
  "review_cadence": "check for a newer version yearly and at each build (PDS errata, LOLA Data Node listing)",
  "last_checked": "2026-11-26",
- "page_rules": "fetched only when the user switches height on; both files checked (compressed and decompressed pins) before use; readout gives the containing cell's value, no interpolation; rounding to the metre is precision, not accuracy"
+ "page_rules": "fetched only when the user switches height on; both files checked (compressed and decompressed pins) before use; readout gives the containing cell's value, no interpolation; rounding to the metre is precision, not accuracy",
+ "v31_8ppd_release_candidate": {
+  "status": "release candidate 29 Nov 2026 (12a / P2); if released, the height layer uses these files and the V3.0 entries above stay as the record of the 26 Nov release",
+  "source": {
+   "product_id": "LDEM_16_FLOAT",
+   "product_version": "V3.1",
+   "data_set_id": "LRO-L-LOLA-4-GDR-V1.0",
+   "lidvid": "urn:nasa:pds:lro_lola_rdr:data_gridded:ldem_16_float::1.0",
+   "bundle_doi": "10.17189/tnyt-7007",
+   "url": "https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/data/lola_gdr/cylindrical/float_img/ldem_16_float.img",
+   "bytes": 66355200,
+   "sha256": "c6b790f14409f0a74d6640b69ddb0c48b8cd3e330117366162669f85f567a432",
+   "last_modified": "Mon, 04 Mar 2019 20:54:50 GMT",
+   "label": {
+    "bytes": 5139,
+    "sha256": "b39b1e1ec3d7dbd0ec451f1d4df0304ab383f6ebbc52601b8bf819e0a8d5111a"
+   },
+   "published_checksum": "none found in the locations checked (PDS3 and PDS4 labels, volume root, index/)",
+   "data_period": "2009-07-13T17:33:17 to 2016-11-29T05:48:19 (through LRO_ES_52); product created 2019-03-15 (archive release 37)",
+   "label_extremes_note": "label MINIMUM/MAXIMUM -9.075/10.790 km do not match the data (-8.981698/10.685740 km); cause unknown; not adjusted",
+   "fetched": "29 Nov 2026, browser pane, checkpoint docs/research/moon-12a/checkpoints.jsonl"
+  },
+  "companion_counts": "LDEC_16 V3.0 (2017; sha256 a4fa284b0ef567dce6694644348069e0b0d5818d40204e12fa819cd516f1765d) retained as diagnostic context only; not V3.1 per-cell support; not used",
+  "build": {
+   "script": "phase1/moonsci/build_lola8.py",
+   "reduction": "unweighted 2 x 2 block means in float64 to 0.125 deg (1440 x 2880; row 0 centred 89.9375 N, column 0 centred 0.0625 E)",
+   "rounding": "whole metres, round half to even; zero kept as a height",
+   "withheld": "rows 0-3 (centres north of 89.5 N) = -32768",
+   "independent_target": "raw plane sha256 80decf67aaa0dea0b62db44ec56a6fdcbfa3de2391a101952ed6d74bf81971ce (GPT, 12a step-2 review)",
+   "environment": "Python 3.13.18, numpy 2.5.3, Pillow 12.3.0, zlib-ng 1.3.1"
+  },
+  "files": {
+   "assets/moon/lola/ldem8-v31-m-R1.i16.gz": {
+    "bytes": 6933600,
+    "sha256": "d38d9a9f3d76a7f36f01e70f12089d0adefab1115372e0e736300488598fa38c",
+    "raw_bytes": 8294400,
+    "raw_sha256": "80decf67aaa0dea0b62db44ec56a6fdcbfa3de2391a101952ed6d74bf81971ce"
+   },
+   "assets/moon/lola/ldem8-v31-colour-R1.png": {
+    "bytes": 2127537,
+    "sha256": "ec9294644236832fcbac9540dded41d89ba5a6c5f817377ff5e9489971f18952",
+    "size": "2880 x 1440, one pixel per cell, 0 deg at the centre"
+   }
+  },
+  "download_when_switched_on_bytes": 9061137,
+  "last_checked": "29 Nov 2026"
+ }
 }
