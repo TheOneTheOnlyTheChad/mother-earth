@@ -4,7 +4,7 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 29 Nov 2026
 
-## 29 Nov 15:10 UTC (clock reading) — **Moon 12b step 2 started on Chad's go; execution notes applied; paused: browser downloads not landing** — Moon thread after 12a
+## 29 Nov 15:12 UTC (clock reading) — **Moon 12b step 2 started on Chad's go; execution notes applied; paused: browser downloads not landing** — Moon thread after 12a
 - GPT's rev 2 recheck filed unchanged: `reviews/2026-11-29-moon-12b-assessment-rev2-gpt-recheck.md` (sha256 `64511b1f…efa90b9c`, equal to the Mac copy). PASS for the bounded two-file step 2 on Chad's go, with three execution notes.
 - Chad's go: "Go: 12b step 2 under GPT's recheck, exactly the two proposed files, one at a time, with retention, verification and a checkpoint before the next. Apply the execution notes and return the measured assessment. No extra orbits, build or deployment."
 - Execution notes applied before any data: `docs/research/moon-12b/rdr_diag.py` rev 2.1 (time order, cadence gaps and label endpoints with a declared 0.05 s tolerance; continuity from reconstructed time; grid pinned to raw `80decf67…` / gz `d38d9a9f…`; MET, subsecond and per-spot range-pattern counts; radius-domain exclusions counted). Rev 2 kept as `rdr_diag_rev2.py`. Policy identical over 196,608 flag patterns. `selftest-rev2.1.log`: 35/35; breaks 33, 32 and 30/35. Leap seconds checked: IERS Bulletin C 71 and 72, 37 s.
