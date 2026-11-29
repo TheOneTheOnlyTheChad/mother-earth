@@ -147,3 +147,10 @@ North-south spacing is fixed at 1.90 / 3.79 / 7.58 km.
 - No page, builder, hub, REGISTER, Animals or Sources change. 12b and 12c stay queued.
 - Not verified: rendering on the globe, phone texture limits, Safari, a screen reader, hardware rendering or performance.
 - The cause of the V3.0/V3.1 differences and of the label-extremes mismatch is not established.
+
+## Corrections after GPT's step-2 review (29 Nov; recorded, not silently rewritten above)
+GPT's review (`reviews/2026-11-29-moon-12a-step2-assessment-gpt-review.md`, PASS for a P2 preview) narrows four statements here:
+1. **Texture size is a choice.** §0 says the page "can only show that if its texture grows" to 4096 × 2048. A 2880 × 1440 texture already gives one sample per 8 px/deg cell, the size the other science layers use. The 9,617,079 B figure is a measured estimate for the 4096 design under this encoder, not a minimum or a final size. The preview compares both (`reviews/2026-11-29-moon-lola8-ui-rc.md`).
+2. **Artefact wording.** §0 and §5E should read: these summary tests did not detect an anomalous mean step at the 45° boundaries, the equator or the 0/360° seam. They do not prove there are no local band artefacts, offsets, stripes, interpolation issues or polar defects.
+3. **Crops.** These are synthetic hillshades of reduced fields, not the displayed colour map. Their gradients use north–south spacing on both axes, so the east–west metric is distorted at Tycho too, not only near the pole. They are illustrative only.
+4. **Internal-relief shares (§4 table).** These are the max−min of the native 16 px/deg values within each 4 px/deg parent block, not of the 8 px/deg means.
