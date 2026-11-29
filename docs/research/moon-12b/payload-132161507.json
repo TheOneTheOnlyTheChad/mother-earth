@@ -21,5 +21,47 @@
   "gzip9_bytes": 74922,
   "raw_sha256": "6f14621813aad8040b6627d69447bee8d7260eab46cb280cd3a06529e46cc8b0",
   "header_bytes": 650
+ },
+ "rev 2 full (every frame)": {
+  "points": 163481,
+  "segments": 28226,
+  "round_trip": "ok",
+  "cell_native_equals_stored": 163479,
+  "cell_native_differs": 2,
+  "cell_withheld": 0,
+  "difference_m": {
+   "n": 163481,
+   "min": -1152.0,
+   "p1": -387.0,
+   "median": 0.0,
+   "p99": 384.0,
+   "max": 1034.0
+  },
+  "raw_bytes": 2893187,
+  "gzip9_bytes": 1954456,
+  "raw_sha256": "5d1463227b6febed94f6086de4fb9726a0e86a8ddf5da4d4b095f8909844942e",
+  "gzip_sha256": "1f985ea2062acf4e6cd84a225de2bc6e03ecfc24e780213f34655cb409595371",
+  "header_bytes": 1094
+ },
+ "rev 2 thinned (frames i % 28 == 0)": {
+  "points": 5813,
+  "segments": 3297,
+  "round_trip": "ok",
+  "cell_native_equals_stored": 5813,
+  "cell_native_differs": 0,
+  "cell_withheld": 0,
+  "difference_m": {
+   "n": 5813,
+   "min": -734.0,
+   "p1": -373.76,
+   "median": 0.0,
+   "p99": 386.0,
+   "max": 732.0
+  },
+  "raw_bytes": 113113,
+  "gzip9_bytes": 81329,
+  "raw_sha256": "f56c5281b48961a45b54713ddf54525a6014823edb17e34ad7dbf291c967f73a",
+  "gzip_sha256": "41bdfe57435f31c6ac598f0fcbc0bdab4caaf19f66022661b4377a31f7a6d9b8",
+  "header_bytes": 1092
  }
 }

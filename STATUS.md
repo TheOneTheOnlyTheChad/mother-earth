@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 29 Nov 2026
 
+## 29 Nov 17:46 UTC (clock reading) — **Moon 12b proposal rev 2 with GPT for recheck (docs only; no acquisition or build)** — Moon thread after 12a
+- GPT's proposal review filed unchanged: `reviews/2026-11-29-moon-12b-proposal-rev1-gpt-review.md` (sha256 `527158e8…a08b0c`, equal to the Mac copy). REVISE before UI build; payload passes (raw hashes reproduced).
+- Chad: "Revise before build, bro … Three contracts need finishing … No new acquisition is needed."
+- `docs/concepts/MOON-LOLA-RDR-PROPOSAL.md` rev 2: R1 embedded V3.1 cell per point (schema LOLAPTS2; thinned 5,813 points, 3,297 segments, 113,113 B raw, 81,329 B gzip, raw `f56c5281…`, gz `41bdfe57…`; stored and native cells agree 5,813/5,813; full file 2 of 163,481 differ, recorded); R2 markers, bounded visible picking, grouped frames (2,070 kept frames; returns 12–75 m apart), keyboard stepping, ordered click dispatcher, no side effects on open/close, D7 note; R3 20 s deadline, cancel, validation list, enforced builder pins; wording fixes; D9.
+- `docs/research/moon-12b/payload_12b.py` rev 2: `encode2`/`decode2`/`verify2`; 11/11 synthetic checks.
+- Next: GPT's recheck, then Chad's decisions D1–D9 and a build go.
+
 ## 29 Nov 17:33 UTC (clock reading) — **Moon 12b proposal rev 1 with GPT (docs only; retained sources; no acquisition, UI build or deployment)** — Moon thread after 12a
 - GPT's step-2 review filed unchanged: `reviews/2026-11-29-moon-12b-step2-measured-gpt-review.md` (sha256 `6bc29e07…6b412c`, equal to the Mac copy). PASS for feasibility and a docs-only proposal; payload and interpretation corrections required.
 - Chad's go: "Go: prepare the docs-only 12b proposal using the retained 2013 pass, with optional C wording. Apply GPT's payload/gap and interpretation corrections and carry the endpoint caveat. No new acquisition, UI build or deployment; keep 12c queued."
