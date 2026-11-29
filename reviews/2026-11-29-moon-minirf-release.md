@@ -3,7 +3,7 @@
 29 Nov 2026, 05:00–05:04 UTC (07:00–07:04 SAST; clock readings) · Claude · **page only; no hub deployment, no acquisition.**
 
 ## Authority
-- **GPT's release review:** PASS for exactly `0930fa74b3c5210eac4d2ed55af240b4eff9cd6a`, page only, "no further changes required", relayed by Chad in chat on 29 Nov. GPT reported it could not copy the file into the Mac folder; **it is not yet filed** in `reviews/`. It will be filed unchanged (sha256 checked against the Mac copy) once Chad saves it to `~/Documents/ChatGPT/Mother Earth/`.
+- **GPT's release review:** PASS for exactly `0930fa74b3c5210eac4d2ed55af240b4eff9cd6a`, page only, "no further changes required", relayed by Chad in chat on 29 Nov. GPT could not copy the file into the Mac folder at first; Chad saved it later on 29 Nov. **Filed unchanged** as `reviews/2026-11-29-moon-minirf-release-rc-gpt-review.md` (sha256 `82a3e38b…396c83`, equal to the Mac copy `MOON-MINIRF-RELEASE-RC-REVIEW-2026-11-29.md`).
 - **Chad's Approve line (his own message):** "Approve: release Moon Mini-RF from moon-minirf-ui at 0930fa74b3c5210eac4d2ed55af240b4eff9cd6a to main, page only; no hub deployment."
 - Chad's earlier message quoted GPT's suggested line inside GPT's reply; that was not taken as approval. The release began only after his own line.
 - One thread performs the release (this one); the thread that built the candidate stood down (Chad).

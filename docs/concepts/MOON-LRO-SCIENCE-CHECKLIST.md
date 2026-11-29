@@ -1,6 +1,6 @@
 # Moon globe and LRO science — spec checklist
 
-Rev 49 · 29 Nov 2026, 05:04 UTC (clock reading; rev 48 04:50, rev 47 28 Nov 23:08, rev 46 18:47, rev 45 18:35, rev 44 17:41, rev 43 17:36, rev 42 17:08, rev 41 11:25, rev 40 10:11, rev 39 10:00, rev 38 06:33, rev 37 05:58, rev 36 05:21, rev 35 04:37, rev 34 04:09, rev 33 01:50, rev 32 27 Nov 21:02, rev 31 18:20, rev 30 16:37, rev 29 16:21, rev 28 14:50, rev 27 14:24, rev 26 11:52, rev 25 10:34, rev 24 10:18, rev 23 09:52, rev 22 09:34, rev 21 09:20, rev 20 06:43, rev 19 04:58, rev 18 03:25, rev 17 27 Nov 02:48, rev 16 26 Nov 21:05, rev 15 18:58, rev 14 17:49, rev 13 16:07, rev 12 15:54, rev 11 15:34, rev 10 15:07, rev 9 14:42, rev 8 13:07, rev 7 11:58, rev 6 10:22, rev 5 09:54, rev 4 09:42, rev 3 09:20, rev 2 08:59, rev 1 08:31 UTC) · written by Claude on Chad's instruction (26 Nov) · **persistent record; update it as each item moves** · docs only.
+Rev 50 · 29 Nov 2026, 05:19 UTC (clock reading; rev 49 05:04, rev 48 04:50, rev 47 28 Nov 23:08, rev 46 18:47, rev 45 18:35, rev 44 17:41, rev 43 17:36, rev 42 17:08, rev 41 11:25, rev 40 10:11, rev 39 10:00, rev 38 06:33, rev 37 05:58, rev 36 05:21, rev 35 04:37, rev 34 04:09, rev 33 01:50, rev 32 27 Nov 21:02, rev 31 18:20, rev 30 16:37, rev 29 16:21, rev 28 14:50, rev 27 14:24, rev 26 11:52, rev 25 10:34, rev 24 10:18, rev 23 09:52, rev 22 09:34, rev 21 09:20, rev 20 06:43, rev 19 04:58, rev 18 03:25, rev 17 27 Nov 02:48, rev 16 26 Nov 21:05, rev 15 18:58, rev 14 17:49, rev 13 16:07, rev 12 15:54, rev 11 15:34, rev 10 15:07, rev 9 14:42, rev 8 13:07, rev 7 11:58, rev 6 10:22, rev 5 09:54, rev 4 09:42, rev 3 09:20, rev 2 08:59, rev 1 08:31 UTC) · written by Claude on Chad's instruction (26 Nov) · **persistent record; update it as each item moves** · docs only.
 
 **What this is.** The record of every item in GPT's original brief, `docs/concepts/MOON-LRO-SCIENCE-BRIEF-GPT-2026-11-25.md`. It also covers the scope Chad added on 26 Nov: every page that shows the Moon. It is **not** the narrowed height proposal (`docs/concepts/MOON-LRO-SCIENCE-PROPOSAL.md` rev 2.1), which covered only the first release.
 
@@ -24,12 +24,12 @@ Rev 49 · 29 Nov 2026, 05:04 UTC (clock reading; rev 48 04:50, rev 47 28 Nov 23:
 | 5 | CRaTER radiation | **done: released and closed** (merge `ba41c8a`; 10 June 2026 event-count chart) |
 | 6 | LEND neutron and hydrogen products | **done: released and closed** (merge `25993bf`; south-polar archived-field record, 2011–2016) |
 | 7 | LAMP far-ultraviolet products | **done: released and closed** (merge `bc657d0`; south-polar far-UV albedo estimates, Sept 2009 – Sept 2010; one carried Sources wording note) |
-| 8 | Mini-RF radar products | **done: released and closed** (merge `ad0dff9`; south-polar CPR mosaic, 70–90°S; GPT's release review to be filed when it reaches the Mac) |
+| 8 | Mini-RF radar products | **done: released and closed** (merge `ad0dff9`; south-polar CPR mosaic, 70–90°S) |
 | 9 | Science and trajectory pairing; observation footprints (requirements 5–7) | to assess, only where a selected example benefits |
 | 10a | Sky zoom-out textured Moon (Chad's wider scope) | **done and live** (release commit `1280c0d`, 27 Nov 2026; 51/51 served files match the reviewed manifest `15e96c52…`; later main has records only) |
 | 10b | Tides Moon (Chad's wider scope) | **closed decision: unchanged** |
 | 11 | Verification limits (requirement 8) | open record; carried with every item |
-| 12a | Higher-resolution LOLA grids | option |
+| 12a | Higher-resolution LOLA grids | **assessed (docs only), with GPT**: `docs/concepts/MOON-LOLA-HIRES-ASSESSMENT.md`; 12b and 12c queued |
 | 12b | Individual LOLA laser-return views | option |
 | 12c | Terrain displacement (requirement 4) | option |
 | 13 | Current LRO prediction or position | outside scope |
@@ -432,7 +432,7 @@ Rev 49 · 29 Nov 2026, 05:04 UTC (clock reading; rev 48 04:50, rev 47 28 Nov 23:
 ## 8. Mini-RF radar products — done: released and closed (29 Nov 2026)
 
 - **Status: done: released and closed.** Merge `ad0dff9` of candidate `0930fa7` (29 Nov 2026), on Chad's own Approve line ("Approve: release Moon Mini-RF from moon-minirf-ui at 0930fa74b3c5210eac4d2ed55af240b4eff9cd6a to main, page only; no hub deployment."); page only, no hub change. 57 of 57 files of the reviewed manifest (`2b7c5b8f…`) matched live at 05:02:14 UTC; bounded live check passed 05:02–05:03 UTC (off by default with no request; one request on entry; legend and help text; readout 0.62 at S 648, L 391 equals the archive file; switch to LAMP and back with no second request; lighting restored; Details reaches `sources.html#moonminirf`; LAMP "included in" wording live). Release record `reviews/2026-11-29-moon-minirf-release.md`; rollback `git revert -m 1 ad0dff9`. The history below is kept as it was written.
-  - **Open record item:** GPT's release review (PASS for `0930fa7`, relayed by Chad) is to be filed unchanged in `reviews/` once its file reaches the Mac.
+  - GPT's release review (PASS for `0930fa7`) filed unchanged: `reviews/2026-11-29-moon-minirf-release-rc-gpt-review.md` (sha256 `82a3e38b…396c83`, equal to the Mac copy).
   - **Carried LAMP wording note: closed** (released with this item's `sources.html` edit).
 
 - **Brief asked:** radar observations and derived products. Signatures need product-specific interpretation: not every signal is ice.
@@ -548,6 +548,11 @@ Rev 49 · 29 Nov 2026, 05:04 UTC (clock reading; rev 48 04:50, rev 47 28 Nov 23:
 
 Each stays `option` until Chad classifies it as "assess" or "not pursued", with a reason.
 
+
+**Update (29 Nov 2026, 05:19 UTC, clock reading).** Chad, relaying GPT's recommendation: assess all three, one at a time, 12a first; assessment does not commit to a build; 12b and 12c queued for their own bounded assessments; then the full checklist reconciliation for his acceptance before Sun/Parker.
+- **12a assessed (docs only, retained sources):** `docs/concepts/MOON-LOLA-HIRES-ASSESSMENT.md` rev 1, evidence `docs/research/moon-12a/`. The globe's limits are its textures (height colour picture 2048 × 1024; science textures 2880 × 1440, about 3.8 km rows) and the screen (about 1.45 km a pixel at the closest zoom), against the live 0.25° (7.6 km) grid. On the retained 240 m polar DEM, 7.68 → 3.84 km adds 266 m RMS of relief (308 m by 1.92 km). Recommended to Chad: B, a global 8 px/deg grid from `LDEM_16_FLOAT` (one bounded acquisition on his go, after GPT); D (polar cap from the retained DEM) and A (not pursued) legitimate. With GPT for review.
+- **12b, 12c:** queued, not started.
+
 ## 13. Current LRO prediction or position — outside scope
 
 - The brief keeps current prediction out of scope "unless separately requested and validated". The page shows no current LRO position.
@@ -613,3 +618,4 @@ Each stays `option` until Chad classifies it as "assess" or "not pursued", with 
 - Rev 47 (28 Nov 2026, 23:08 UTC): §8: GPT's rev 2 recheck filed (PASS for a preview); Chad's D1–D8 and build go; seam wording corrected; page preview `a78fb50` with GPT. No other item moved.
 - Rev 48 (29 Nov 2026, 04:50 UTC): §8: GPT's preview review filed (PASS); release candidate `0930fa7` with GPT for release review. No other item moved.
 - Rev 49 (29 Nov 2026, 05:04 UTC): §8 released and closed (merge `ad0dff9`, 57/57 served, live check); summary row and remaining-items line updated; LAMP wording note closed. No other item moved.
+- Rev 50 (29 Nov 2026, 05:19 UTC): §8 GPT's release review filed; §12 12a assessed (docs only) and with GPT; 12b and 12c queued. No other item moved.
