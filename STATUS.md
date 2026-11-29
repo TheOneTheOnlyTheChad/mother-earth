@@ -4,6 +4,16 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 29 Nov 2026
 
+## 29 Nov 17:21 UTC (clock reading) — **Moon 12b step 2 measured; assessment rev 3 with GPT. No build, merge, deployment or hub change; no extra orbit** — Moon thread after 12a
+- Chad saved the browser prompts at the Mac (small-file bundle; file 1). File 2 landed without a prompt.
+- Retained in `_source-data/moon-lro-science-12b/` with a checkpoint per file (`checkpoints.jsonl`, 2 lines, `0693156f…`): `lolardr_261610003.dat` 50,247,680 B `1366533c…f528d7` (seq 1, 17:14 UTC); `lolardr_132161507.dat` 50,971,648 B `0dc7f7f1…ec5d0b` (seq 2, after file 1 was rehashed). Pane, Mac download and retained copy agree for each. No publisher checksum.
+- Results (`docs/concepts/MOON-LOLA-RDR-ASSESSMENT.md` §M; evidence `docs/research/moon-12b/step2-*`):
+  - orbit 76313: 0 usable mapped returns of 981,400; all frames have SUBSECONDS at T0, width 0 and transmit-edge flags set; the "ranges" read about 1,560 km with the spacecraft 65–115 km up;
+  - 2013 orbit 18700: 163,481 usable; spacing ≈59 m; point minus cell median +0.4 m, SD 140 m, 5–95 % −214/+237 m; payload 1,764,876 B gzip full, 69,631 B thinned 1 in 28.
+- Label-end check: +0.964 s in both files (26 frames in the label's clock-stop MET second); fails the declared 0.05 s tolerance, reported as is; nothing depends on it.
+- Downloads copies moved to `~/Downloads/_to_delete-moon-12b/` (byte-identical to the retained copies).
+- Next: GPT's review of rev 3, then Chad's classification (A, B proposal, C wording).
+
 ## 29 Nov 15:12 UTC (clock reading) — **Moon 12b step 2 started on Chad's go; execution notes applied; paused: browser downloads not landing** — Moon thread after 12a
 - GPT's rev 2 recheck filed unchanged: `reviews/2026-11-29-moon-12b-assessment-rev2-gpt-recheck.md` (sha256 `64511b1f…efa90b9c`, equal to the Mac copy). PASS for the bounded two-file step 2 on Chad's go, with three execution notes.
 - Chad's go: "Go: 12b step 2 under GPT's recheck, exactly the two proposed files, one at a time, with retention, verification and a checkpoint before the next. Apply the execution notes and return the measured assessment. No extra orbits, build or deployment."

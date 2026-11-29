@@ -1,0 +1,429 @@
+{
+ "records": 199108,
+ "laser_energy": {
+  "missing": 0,
+  "n": 199108,
+  "min": 0.0,
+  "p1": 39302.0,
+  "median": 1934676.0,
+  "p99": 2109821.0,
+  "max": 2260534.0
+ },
+ "transmit_width": {
+  "missing": 0,
+  "n": 199108,
+  "min": 0.0,
+  "p1": 0.0,
+  "median": 12413.0,
+  "p99": 13708.0,
+  "max": 14440.0
+ },
+ "tt_first_utc": "2013-08-04T15:07:10.373638Z",
+ "tt_last_utc": "2013-08-04T17:05:41.338397Z",
+ "time_checks": {
+  "n": 199108,
+  "finite": true,
+  "reversals_or_repeats (dt<=0)": 0,
+  "gaps (dt>1.5 frames)": 0,
+  "max_dt_s": 0.045422494411468506,
+  "median_dt_s": 0.03571420907974243,
+  "first_minus_label_start_s": -0.000362396240234375,
+  "last_minus_label_stop_s": 0.9643966555595398,
+  "outside_label_interval": 26,
+  "tolerance_s": 0.05,
+  "temporal_interpretation_ok": false
+ },
+ "met_seconds": {
+  "missing": 0,
+  "n": 199108,
+  "min": 109811336.0,
+  "p1": 109811407.0,
+  "median": 109814891.0,
+  "p99": 109818375.0,
+  "max": 109818446.0
+ },
+ "subseconds_fraction": {
+  "n": 199108,
+  "min": 0.0,
+  "p1": 0.0,
+  "median": 0.4869956721086055,
+  "p99": 0.9739660413516685,
+  "max": 0.9739920464344323
+ },
+ "subseconds_distinct_values": 111337,
+ "tt_fraction_minus_frame_phase_note": "SUBSECONDS: transmit time ~9.4872 ms after T0; set to T0 if no fire detected (lolardr.fmt)",
+ "range_patterns": {
+  "1": {
+   "type": "u",
+   "published_missing": "4294967295",
+   "count_eq_4294967295": 0,
+   "count_eq_minus1": 0,
+   "count_zero_or_negative": 0
+  },
+  "2": {
+   "type": "u",
+   "published_missing": null,
+   "count_eq_4294967295": 171145,
+   "count_eq_minus1": 0,
+   "count_zero_or_negative": 0
+  },
+  "3": {
+   "type": "i",
+   "published_missing": "-1",
+   "count_eq_4294967295": 0,
+   "count_eq_minus1": 152260,
+   "count_zero_or_negative": 152260
+  },
+  "4": {
+   "type": "u",
+   "published_missing": "4294967295",
+   "count_eq_4294967295": 162450,
+   "count_eq_minus1": 0,
+   "count_zero_or_negative": 0
+  },
+  "5": {
+   "type": "u",
+   "published_missing": "4294967295",
+   "count_eq_4294967295": 166542,
+   "count_eq_minus1": 0,
+   "count_zero_or_negative": 0
+  },
+  "note": "RANGE_2: 4294967295 has no published meaning; counted and excluded by our diagnostic choice only"
+ },
+ "detectors": {
+  "1": {
+   "whole_word_zero_strict_subset": 1,
+   "low_byte_zero": 42409,
+   "bit_counts": {
+    "0": 156201,
+    "1": 78262,
+    "2": 78262,
+    "3": 154335,
+    "4": 154240,
+    "5": 36,
+    "6": 156695,
+    "7": 0,
+    "8": 22725,
+    "9": 194400,
+    "10": 0,
+    "11": 124432,
+    "12": 0,
+    "13": 156201,
+    "14": 0,
+    "15": 0
+   },
+   "state_bits_set": 194538,
+   "invalid_status_set": 124432,
+   "edit_set": 156201,
+   "uncert_upper16": {
+    "n": 199108,
+    "min": 0.0,
+    "p1": 0.0,
+    "median": 0.0,
+    "p99": 0.0,
+    "max": 0.0
+   },
+   "policy_pass": 42202,
+   "geometry_valid": 43206,
+   "range_valid": 199108,
+   "usable_mapped (policy AND geometry)": 42202,
+   "height_m": {
+    "n": 42202,
+    "min": -4267.22,
+    "p1": -3823.32021,
+    "median": -305.119,
+    "p99": 5547.5842699999985,
+    "max": 6066.7
+   },
+   "spacing_m": {
+    "n": 39176,
+    "min": 54.997611078318606,
+    "p1": 55.75079278599714,
+    "median": 58.71061183537718,
+    "p99": 59.58797332731314,
+    "max": 65.66495717134536
+   },
+   "segments (runs of usable points in ordinary frame steps)": 3026,
+   "point_minus_cell_m (consistency, not accuracy)": {
+    "n": 42202,
+    "min": -1146.307,
+    "p1": -419.6681599999999,
+    "median": -0.515999999999849,
+    "p99": 410.68385999999924,
+    "max": 1021.175
+   },
+   "withheld_cap_skipped": 0,
+   "policy_pass_but_radius_outside_our_domain": 0
+  },
+  "2": {
+   "whole_word_zero_strict_subset": 0,
+   "low_byte_zero": 22850,
+   "bit_counts": {
+    "0": 176249,
+    "1": 78262,
+    "2": 78262,
+    "3": 171104,
+    "4": 171146,
+    "5": 36,
+    "6": 176255,
+    "7": 0,
+    "8": 15257,
+    "9": 194400,
+    "10": 0,
+    "11": 124432,
+    "12": 0,
+    "13": 176249,
+    "14": 0,
+    "15": 0
+   },
+   "state_bits_set": 194490,
+   "invalid_status_set": 124432,
+   "edit_set": 176249,
+   "uncert_upper16": {
+    "n": 199108,
+    "min": 0.0,
+    "p1": 0.0,
+    "median": 0.0,
+    "p99": 0.0,
+    "max": 0.0
+   },
+   "policy_pass": 22848,
+   "geometry_valid": 24009,
+   "range_valid": 27963,
+   "usable_mapped (policy AND geometry)": 22848,
+   "height_m": {
+    "n": 22848,
+    "min": -3991.505,
+    "p1": -3671.36209,
+    "median": -1810.4385,
+    "p99": 4188.76681,
+    "max": 5761.672
+   },
+   "spacing_m": {
+    "n": 19282,
+    "min": 55.836685445316505,
+    "p1": 57.181207108013645,
+    "median": 58.994230274892644,
+    "p99": 59.51469014306495,
+    "max": 59.58238333069482
+   },
+   "segments (runs of usable points in ordinary frame steps)": 3566,
+   "point_minus_cell_m (consistency, not accuracy)": {
+    "n": 22848,
+    "min": -1111.521,
+    "p1": -370.89326000000017,
+    "median": 0.0645000000000664,
+    "p99": 369.232119999999,
+    "max": 872.3399999999999
+   },
+   "withheld_cap_skipped": 0,
+   "policy_pass_but_radius_outside_our_domain": 0
+  },
+  "3": {
+   "whole_word_zero_strict_subset": 1,
+   "low_byte_zero": 41166,
+   "bit_counts": {
+    "0": 157688,
+    "1": 78262,
+    "2": 78262,
+    "3": 152261,
+    "4": 152250,
+    "5": 36,
+    "6": 157936,
+    "7": 0,
+    "8": 24791,
+    "9": 194400,
+    "10": 0,
+    "11": 124432,
+    "12": 0,
+    "13": 157688,
+    "14": 0,
+    "15": 0
+   },
+   "state_bits_set": 194487,
+   "invalid_status_set": 124432,
+   "edit_set": 157688,
+   "uncert_upper16": {
+    "n": 199108,
+    "min": 0.0,
+    "p1": 0.0,
+    "median": 0.0,
+    "p99": 0.0,
+    "max": 0.0
+   },
+   "policy_pass": 40995,
+   "geometry_valid": 42508,
+   "range_valid": 46848,
+   "usable_mapped (policy AND geometry)": 40995,
+   "height_m": {
+    "n": 40995,
+    "min": -4279.221,
+    "p1": -3924.9519999999998,
+    "median": -1129.777,
+    "p99": 5487.030479999999,
+    "max": 6068.882
+   },
+   "spacing_m": {
+    "n": 31302,
+    "min": 55.86774698304971,
+    "p1": 57.07621594566256,
+    "median": 59.10583856735008,
+    "p99": 59.58259068438634,
+    "max": 59.6254734958651
+   },
+   "segments (runs of usable points in ordinary frame steps)": 9693,
+   "point_minus_cell_m (consistency, not accuracy)": {
+    "n": 40995,
+    "min": -1126.896,
+    "p1": -371.49592,
+    "median": 1.3610000000001037,
+    "p99": 388.52345999999983,
+    "max": 1033.855
+   },
+   "withheld_cap_skipped": 0,
+   "policy_pass_but_radius_outside_our_domain": 0
+  },
+  "4": {
+   "whole_word_zero_strict_subset": 0,
+   "low_byte_zero": 30484,
+   "bit_counts": {
+    "0": 168479,
+    "1": 78262,
+    "2": 78262,
+    "3": 162451,
+    "4": 162449,
+    "5": 36,
+    "6": 168622,
+    "7": 0,
+    "8": 20077,
+    "9": 194400,
+    "10": 0,
+    "11": 124432,
+    "12": 0,
+    "13": 168479,
+    "14": 0,
+    "15": 0
+   },
+   "state_bits_set": 194489,
+   "invalid_status_set": 124432,
+   "edit_set": 168479,
+   "uncert_upper16": {
+    "n": 199108,
+    "min": 0.0,
+    "p1": 0.0,
+    "median": 0.0,
+    "p99": 0.0,
+    "max": 0.0
+   },
+   "policy_pass": 30381,
+   "geometry_valid": 31901,
+   "range_valid": 36658,
+   "usable_mapped (policy AND geometry)": 30381,
+   "height_m": {
+    "n": 30381,
+    "min": -4274.349,
+    "p1": -3707.5317999999997,
+    "median": -1425.752,
+    "p99": 4225.445800000002,
+    "max": 6046.596
+   },
+   "spacing_m": {
+    "n": 21923,
+    "min": 55.81402057176232,
+    "p1": 57.29136172817674,
+    "median": 59.08254502477475,
+    "p99": 59.5283294109895,
+    "max": 59.59163048416291
+   },
+   "segments (runs of usable points in ordinary frame steps)": 8458,
+   "point_minus_cell_m (consistency, not accuracy)": {
+    "n": 30381,
+    "min": -1015.998,
+    "p1": -353.559,
+    "median": 0.9650000000001455,
+    "p99": 367.43580000000014,
+    "max": 880.89
+   },
+   "withheld_cap_skipped": 0,
+   "policy_pass_but_radius_outside_our_domain": 0
+  },
+  "5": {
+   "whole_word_zero_strict_subset": 0,
+   "low_byte_zero": 27077,
+   "bit_counts": {
+    "0": 172003,
+    "1": 78262,
+    "2": 78262,
+    "3": 166542,
+    "4": 166529,
+    "5": 36,
+    "6": 172029,
+    "7": 0,
+    "8": 17438,
+    "9": 194400,
+    "10": 0,
+    "11": 124432,
+    "12": 0,
+    "13": 172003,
+    "14": 0,
+    "15": 0
+   },
+   "state_bits_set": 194482,
+   "invalid_status_set": 124432,
+   "edit_set": 172003,
+   "uncert_upper16": {
+    "n": 199108,
+    "min": 0.0,
+    "p1": 0.0,
+    "median": 0.0,
+    "p99": 0.0,
+    "max": 0.0
+   },
+   "policy_pass": 27055,
+   "geometry_valid": 28268,
+   "range_valid": 32566,
+   "usable_mapped (policy AND geometry)": 27055,
+   "height_m": {
+    "n": 27055,
+    "min": -4238.355,
+    "p1": -3666.5064199999997,
+    "median": -1412.901,
+    "p99": 4559.475439999999,
+    "max": 5925.396
+   },
+   "spacing_m": {
+    "n": 23572,
+    "min": 55.24979589588383,
+    "p1": 56.788658696401164,
+    "median": 58.842472546116426,
+    "p99": 59.5193976784801,
+    "max": 59.58678863346739
+   },
+   "segments (runs of usable points in ordinary frame steps)": 3483,
+   "point_minus_cell_m (consistency, not accuracy)": {
+    "n": 27055,
+    "min": -1151.884,
+    "p1": -394.7579,
+    "median": -0.6149999999997817,
+    "p99": 379.3526799999997,
+    "max": 944.299
+   },
+   "withheld_cap_skipped": 0,
+   "policy_pass_but_radius_outside_our_domain": 0
+  }
+ },
+ "grid_identity": {
+  "path": "assets/moon/lola/ldem8-v31-m-R1.i16.gz",
+  "gz_bytes": 6933600,
+  "gz_sha256": "d38d9a9f3d76a7f36f01e70f12089d0adefab1115372e0e736300488598fa38c",
+  "raw_bytes": 8294400,
+  "raw_sha256": "80decf67aaa0dea0b62db44ec56a6fdcbfa3de2391a101952ed6d74bf81971ce"
+ },
+ "identity": {
+  "dat_sha256": "0dc7f7f1a3ad5fdc41fa753e29abdc962a725b09a5e92c81b7cc092832ec5d0b",
+  "label_sha256": "b588175a75e04f12f324e3a9501f37aa985bd1046a77c6cb991f44a4e250a93c",
+  "fmt_sha256": "62855a2463d09e53a198cf06ccb22726d20ca5999a872da02bb93e290688505f",
+  "label_start": "2013-08-04T15:07:10.374",
+  "label_stop": "2013-08-04T17:05:40.374"
+ }
+}

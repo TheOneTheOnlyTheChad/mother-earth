@@ -1,0 +1,8 @@
+lolardr_132161507.dat: usable point height minus served 0.125 deg cell (m); consistency between LOLA products, not accuracy
+grid 80decf67aaa0dea0b62db44ec56a6fdcbfa3de2391a101952ed6d74bf81971ce d38d9a9f3d76a7f36f01e70f12089d0adefab1115372e0e736300488598fa38c
+pooled n 163481 p1,p5,p25,p50,p75,p95,p99 [-386.9, -213.8, -59.6, 0.4, 71.8, 237.0, 384.2] mean 5.7 sd 140.3 |d|>500 1344 |d|>1000 29
+lat -90..-80: n 26808 median 0.6 p5 -193.0 p95 192.3
+lat -80..-60: n 62503 median -0.8 p5 -182.3 p95 204.2
+lat -60..-30: n 64980 median 1.5 p5 -241.3 p95 272.0
+lat -30..0: n 9189 median -2.3 p5 -246.9 p95 246.4
+lat 0..10: n 1 median -41.0 p5 -41.0 p95 -41.0

@@ -1,15 +1,135 @@
 # Moon item 12b: individual LOLA laser returns (assessment)
 
-Rev 2 · 29 Nov 2026, 14:44 UTC (16:44 SAST; clock reading; rev 1 14:32 UTC, commit time of `af09892`) · Claude · **Docs only. No data bytes requested, nothing saved from the archive, no build, merge, deployment or hub change.** For GPT's recheck, then Chad's classification.
+Rev 3 (measured) · 29 Nov 2026, 17:21 UTC (19:21 SAST; clock reading; rev 2 14:44, rev 1 14:32 commit time) · Claude · **Two bounded data files acquired and measured on Chad's go. No build, merge, deployment or hub change; no other orbit fetched.** For GPT's review, then Chad's classification.
 
-**Chad's go (29 Nov):** "You can go" (step 1 = reading the archive only).
-**Chad, relaying GPT's rev 1 review:** "Revise before step 2 … B still makes sense, but three points need tightening … No larger download is needed. Claude can correct the plan and return rev 2."
-**GPT's rev 1 review:** filed unchanged as `reviews/2026-11-29-moon-12b-assessment-rev1-gpt-review.md` (sha256 `d317b6b5…71de69`, equal to the Mac copy). REVISE before step 2 (R1–R3); B still sensible; no change to the two-file budget.
-**Evidence** (`docs/research/moon-12b/`):
-- `READ-LOG.md`: the step-1 reads
-- `mode-scan-es20-es166.txt`
-- four PDS browse screenshots
-- **new in rev 2:** `rdr_diag.py` (the frozen diagnostic contract) and `selftest.log` (24 synthetic checks plus three deliberate breaks)
+**Chad's go (29 Nov):** "Go: 12b step 2 under GPT's recheck, exactly the two proposed files, one at a time, with retention, verification and a checkpoint before the next. Apply the execution notes and return the measured assessment. No extra orbits, build or deployment."
+**GPT's rev 2 recheck:** filed unchanged as `reviews/2026-11-29-moon-12b-assessment-rev2-gpt-recheck.md` (sha256 `64511b1f…efa90b9c`, equal to the Mac copy). PASS for the bounded two-file step 2, with three execution notes.
+
+## M. Measured results (rev 3; §0–§8 below are rev 2's plan, kept as the record)
+
+### M1. Acquisition (both files; `docs/research/moon-12b/checkpoints.jsonl`)
+
+| | File 1 | File 2 |
+|---|---|---|
+| Product | `lro_es_166/lolardr_261610003.dat` (orbit 76313, V2.0, label mode `NOFIRE`) | `lro_es_10/lolardr_132161507.dat` (orbit 18700, V1.04, label mode `FIRING`) |
+| Bytes (label rows × 256) | 50,247,680 = 196,280 × 256 | 50,971,648 = 199,108 × 256 |
+| sha256 (pane = Mac download = retained copy) | `1366533ca2ee44e24ada67b47734c43c16e8ed6140bd3dc548a1701c56f528d7` | `0dc7f7f1a3ad5fdc41fa753e29abdc962a725b09a5e92c81b7cc092832ec5d0b` |
+| Labels | PDS3 `c73fcdcb…`, PDS4 `ac206b2b…` (`urn:…:lolardr_261610003_dat` v1.0) | PDS3 `b588175a…`, PDS4 `7056cf57…` (`urn:…:lolardr_132161507_dat` v1.0) |
+| Checkpoint | seq 1, 17:14 UTC | seq 2, after file 1's retained copy was rehashed |
+
+- **Retained:** the Mac's `_source-data/moon-lro-science-12b/`: both `.dat` files, both labels in each form, and `lolardr.fmt` (`62855a24…`).
+- **No publisher checksum** was found in the PDS3 labels, the PDS4 labels or the volume root. Hash agreement shows transfer identity only.
+- **Order:** the labels and format were rechecked before each data fetch. File 2 was fetched only after file 1's checkpoint.
+- **Saving:** the small-file bundle and file 1 needed Chad's save prompt at the Mac. File 2 landed without one.
+
+### M2. Execution notes applied before interpreting data
+
+`rdr_diag.py` rev 2.1 (`b21bfad0…`), with rev 2 kept as `rdr_diag_rev2.py` (`db8dc013…`):
+- the policy is identical over 196,608 flag patterns;
+- `selftest-rev2.1.log`: 35/35 checks pass, and the breaks score 33, 32 and 30 out of 35;
+- the grid is pinned (raw `80decf67…`, gz `d38d9a9f…`; a same-shaped alternative is refused);
+- leap seconds are checked: 37 s, per IERS Bulletin C 71 and 72.
+
+The supplementary script `step2_extra.py` (`bb6b280e…`) imports the frozen rule and does not change it.
+
+### M3. Time checks (execution note 1)
+
+- **Inside each file:** both files are finite and strictly ordered, with **no gaps**.
+  - 2026: median step 35.714 ms, max 35.715 ms.
+  - 2013: median 35.714 ms, max 45.4 ms, within the 1.5-frame limit.
+- **First record against the label START:** −0.19 ms (2026) and −0.36 ms (2013).
+- **Last record against the label STOP: +0.964 s in both files**, so 26 records fall outside the declared 0.05 s tolerance. The script therefore reports `temporal_interpretation_ok: false`, and **that result stands as declared: the tolerance was not changed and no times were shifted.**
+- **What the records show:**
+  - all 26 late records sit in the MET second equal to the label's `SPACECRAFT_CLOCK_STOP_COUNT` (515239326 and 109818446);
+  - each of those MET seconds holds 28 frames.
+  - That is consistent with `STOP_TIME` marking the start of the last MET second rather than the last frame.
+  - This explanation is offered for GPT's judgement; it is not adopted as a rule.
+- Nothing below depends on the label STOP. Continuity and spacing use only the internal time steps, which pass.
+
+### M4. File 1: orbit 76313, 10 Jun 2026 00:03:53 → 02:00:43 UTC (this orbit only)
+
+- **No usable mapped returns: 0 of 981,400 spot slots** (196,280 frames × 5) under the frozen rule. The whole-word-zero count is also 0, as are the low-byte-zero and policy-pass counts.
+- **Every flag word**, all five detectors, has bits 0, 1, 2, 11, 12, 13 and 15 set, and bit 6 on all but one frame. Phase-state bits (8) are set on 23 to 21,768 frames per detector. The upper 16 bits read a constant 45,493.
+- **About 420 records per detector** (none for detector 3) pass the geometry test alone. They spread uniformly over our ±12.5 km radius domain, and every one is flag-rejected. No point passes the policy but falls outside our radius domain.
+- **The "range" values are not surface ranges:** for spots 1, 2, 4 and 5 they are about **1,558–1,580 km** on every frame, while the spacecraft was **65–115 km** up. A value passing the sentinel check is not therefore physical.
+- `RANGE_3` holds its published missing value (−1) on 196,233 frames. The undocumented `RANGE_2` 4294967295 pattern does not occur.
+- **Transmit fields** (reported beside the flags; execution note 3):
+  - `SUBSECONDS` sits exactly at a frame tick (k/28 s, within 1.4 µs) on **all 196,280** frames. The format says this is set to T0 "if no fire is detected".
+  - `TRANSMIT_WIDTH` = 0 on all frames.
+  - The transmit-edge flag bits 1 and 2 are set on all frames.
+  - `LASER_ENERGY` reads a median 79,206 nJ (about 0.08 mJ), against 1.93 mJ while firing in 2013. The release notes record an upward bias of about 0.082 mJ in this conversion. The value is reported, not interpreted.
+- **What can be said:** on orbit 76313 the RDR holds no usable geolocated topographic returns under our rule, and its transmit fields record no detected laser fire on any frame. This is the instrument's own record for one orbit. It is not a separate measurement of physical emission, and it says nothing about the other 13 orbits in the window.
+
+### M5. File 2: orbit 18700, 4 Aug 2013 15:07:10 → 17:05:41 UTC (FIRING)
+
+- **Usable mapped returns: 163,481** in 58,324 frames.
+
+| Detector | Usable | Height range (m, 1,737.4 km sphere) | Spacing median (m) |
+|---|---:|---|---:|
+| 1 | 42,202 | −4,267 to +6,067 | 58.7 |
+| 2 | 22,848 | −3,992 to +5,762 | 59.0 |
+| 3 | 40,995 | −4,279 to +6,069 | 59.1 |
+| 4 | 30,381 | −4,274 to +6,047 | 59.1 |
+| 5 | 27,055 | −4,238 to +5,925 | 58.8 |
+
+- **Spacing** is measured within continuous segments only (3,026 to 9,693 segments per detector). It runs 55.0–65.7 m, consistent with about 57 m per frame.
+- **Extent:** 87.7°S to 4.3°N. No point falls in the withheld north cap.
+- **Transmit fields:**
+  - 120,846 frames show a transmit offset of 9.67–9.71 ms after T0. The format's text says "roughly 9.4872 ms"; the measured value is about 0.2 ms later.
+  - The other 78,262 frames sit at T0 with width 0 and the transmit-edge bits set.
+  - Energy median 1.93 mJ; width median 12.4 ns.
+- **Point height minus our served 0.125° cell** (`step2-pooled-differences.txt`; consistency between LOLA products that share instrument data, **not accuracy**):
+  - pooled n = 163,481;
+  - **median +0.4 m**, mean +5.7 m, SD 140 m;
+  - 5th–95th percentile −214 to +237 m; 1st–99th −387 to +384 m;
+  - 1,344 points differ by more than 500 m and 29 by more than 1 km.
+  - The spread is what one sample point against a 3.8 km cell average would show on rough terrain. Processing versions, point-versus-cell support and relief within a cell all differ.
+  - By latitude band the medians run −2.3 to +1.5 m.
+- **Payload** (measured; `step2-extra.json`). Each point is time offset, detector, latitude and longitude at 10⁻⁶°, and height in metres, at 15 B per point, plus a segment-start list:
+  - **all usable:** 163,481 points, 28,226 segments, 2,565,119 B raw, **1,764,876 B gzip**;
+  - **one frame in 28 (about 1.6 km):** 5,813 points, 1,106 segments, 91,619 B raw, **69,631 B gzip**.
+  - Rendering cost on the globe is not measured.
+
+### M6. What this means for the options
+
+- **The June pairing (item 9):**
+  - For orbit 76313 the data now confirm the label hypothesis, under our rule and on the instrument's transmit record.
+  - The other 13 orbits remain unchecked, so only the metadata wording can cover the whole window.
+- **A separate dated example is feasible and small.** A thinned 2013 pass is about 70 KB compressed; the full pass about 1.8 MB.
+  - Points sit within about ±240 m of our grid for 90% of the pass, with a median offset under 1 m.
+  - It would be a different date, about 13 years before the June path, with its own ground track from the RDR's spacecraft fields, and would need its own clear labelling.
+- **Options now:**
+  - **A, not pursued:** a separate older pass is not wanted. Fully legitimate.
+  - **B, proposal for a page preview** of one thinned dated pass (this 2013 orbit or another firing orbit) as a separate, labelled "individual laser returns" example.
+  - **C, wording on the existing dated path:**
+    - metadata only, for the window: "The archive labels for these orbits say NOFIRE; usable returns have not been checked across this window";
+    - and/or the measured line for one orbit: "On orbit 76313 (10 Jun 2026, 00:04–02:01 UTC) the archive holds no usable geolocated topographic returns, and its transmit record shows no detected laser fire on any frame."
+    - Either needs reviewed wording and Chad's go.
+  - **D:** unchanged, not recommended.
+- **My recommendation:**
+  - **B (a docs-only proposal next, then the usual path) together with C's metadata wording**, if Chad wants the Moon tab to show real laser shots beside the map. The cost is small and the measurement supports it.
+  - **A plus C is equally defensible** if a second dated example would clutter the tab.
+
+### M7. Verification limits (step 2)
+
+- Two orbits only.
+- The label-end check fails as declared (explanation offered in M3, not adopted).
+- The mode meaning is still our reading; orbit 76313's transmit record agrees with it.
+- The radius domain is ours.
+- The point-minus-cell figures are consistency, not accuracy.
+- No rendering test; no phone, Safari or screen-reader testing.
+
+### M8. Evidence (`docs/research/moon-12b/`)
+
+- `step2-diag-261610003.json` (`f97c7c00…`) and `step2-diag-132161507.json` (`181ba530…`): the frozen `rdr_diag.py` output, with identities for the data, label, format and grid
+- `step2-extra.json` (`e09d3926…`)
+- `step2-pooled-differences.txt`
+- `checkpoints.jsonl` (`0693156f…`; Mac copy in `_source-data`)
+- `rdr_diag.py`, `rdr_diag_rev2.py`, `step2_extra.py`, `selftest-rev2.1.log`
+
+---
+
+# Rev 2 record (plan before measurement)
 
 ## 0. Bottom line
 
@@ -202,3 +322,4 @@ Then a measured assessment goes to GPT and Chad. No build go before that.
   - R2: categorical wording replaced by the evidence and its limits; "14 of 735 sampled labels"; "consistency, not agreement".
   - R3: the June result narrowed to orbit 76313; two kinds of C wording.
   - Step-2 files and budget unchanged.
+- Rev 3 (29 Nov 2026, 17:21 UTC): step 2 acquired and measured (two files, retained, checkpointed); execution notes applied (`rdr_diag.py` rev 2.1); GPT's rev 2 recheck filed. Results in §M. Rev 2 text kept below §M as the record.
