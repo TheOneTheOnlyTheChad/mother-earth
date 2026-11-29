@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 29 Nov 2026
 
+## 29 Nov 15:10 UTC (clock reading) — **Moon 12b step 2 started on Chad's go; execution notes applied; paused: browser downloads not landing** — Moon thread after 12a
+- GPT's rev 2 recheck filed unchanged: `reviews/2026-11-29-moon-12b-assessment-rev2-gpt-recheck.md` (sha256 `64511b1f…efa90b9c`, equal to the Mac copy). PASS for the bounded two-file step 2 on Chad's go, with three execution notes.
+- Chad's go: "Go: 12b step 2 under GPT's recheck, exactly the two proposed files, one at a time, with retention, verification and a checkpoint before the next. Apply the execution notes and return the measured assessment. No extra orbits, build or deployment."
+- Execution notes applied before any data: `docs/research/moon-12b/rdr_diag.py` rev 2.1 (time order, cadence gaps and label endpoints with a declared 0.05 s tolerance; continuity from reconstructed time; grid pinned to raw `80decf67…` / gz `d38d9a9f…`; MET, subsecond and per-spot range-pattern counts; radius-domain exclusions counted). Rev 2 kept as `rdr_diag_rev2.py`. Policy identical over 196,608 flag patterns. `selftest-rev2.1.log`: 35/35; breaks 33, 32 and 30/35. Leap seconds checked: IERS Bulletin C 71 and 72, 37 s.
+- Small files read and hashed in the pane (no publisher checksum in the PDS3 labels, the PDS4 labels or the volume root): `lolardr.fmt` `62855a24…`, `lolardr_261610003.lbl` 5,920 B `c73fcdcb…`, `.xml` 46,025 B `ac206b2b…`, `lolardr_132161507.lbl` 6,242 B `b588175a…`, `.xml` 46,470 B `7056cf57…`. PDS4 labels: version 1.0, 67 fields (the PDS3 TRANSMIT_TIME pair counted as two), records 196,280 and 199,108.
+- **Paused before any data file:** a one-file bundle of those five small files was saved from the browser pane and then from Chrome; neither reached `~/Downloads` (the 12a download-hold pattern). The Mac and workspace shells cannot reach PDS (proxy 403). Chad is needed at the Mac to allow downloads. No `.dat` bytes fetched yet.
+
 ## 29 Nov 14:44 UTC (clock reading) — **Moon 12b rev 2 with GPT for recheck (docs only; no acquisition)** — Moon thread after 12a
 - GPT's rev 1 review filed unchanged: `reviews/2026-11-29-moon-12b-assessment-rev1-gpt-review.md` (sha256 `d317b6b5…71de69`, equal to the Mac copy `MOON-12B-LOLA-RDR-ASSESSMENT-REVIEW-2026-11-29.md`). REVISE before step 2 (R1 flag word, R2 evidence wording, R3 one orbit); B sensible; no larger download.
 - Chad: "Revise before step 2 … Claude can correct the plan and return rev 2."

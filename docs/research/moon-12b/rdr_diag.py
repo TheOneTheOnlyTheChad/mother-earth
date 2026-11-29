@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Moon 12b: LOLA RDR diagnostic contract (frozen in rev 2, before any data file is read).
+"""Moon 12b: LOLA RDR diagnostic contract (flag/geometry policy frozen in rev 2; GPT's three
+execution notes added in rev 2.1, before any data file is read; rev 2 kept as rdr_diag_rev2.py).
 
 Usage
   python3 -I rdr_diag.py --selftest            synthetic-record checks (no data needed)
@@ -17,7 +18,13 @@ import numpy as np
 FMT_SHA256 = "62855a2463d09e53a198cf06ccb22726d20ca5999a872da02bb93e290688505f"
 RECORD_BYTES = 256
 R_REF_MM = 1_737_400_000          # 1,737.4 km reference sphere (same as the served grid)
-RADIUS_DOMAIN_MM = (1_725_000_000, 1_750_000_000)  # physical domain check (about -12.4 / +12.6 km)
+RADIUS_DOMAIN_MM = (1_725_000_000, 1_750_000_000)  # OUR conservative diagnostic domain, not an archive bound
+FRAME_DT = 1.0 / 28.0             # nominal 28 Hz minor frame
+GAP_FACTOR = 1.5                  # a frame-to-frame step > 1.5 frames, or <= 0, breaks continuity
+LABEL_TOL_S = 0.05                # declared tolerance: record time vs label START/STOP (frame 35.7 ms; transmit offset ~9.5 ms)
+GRID_RAW_SHA256 = "80decf67aaa0dea0b62db44ec56a6fdcbfa3de2391a101952ed6d74bf81971ce"
+GRID_RAW_BYTES = 8_294_400
+GRID_GZ_SHA256 = "d38d9a9f3d76a7f36f01e70f12089d0adefab1115372e0e736300488598fa38c"
 
 # name, START_BYTE (1-based), BYTES, DATA_TYPE, MISSING_CONSTANT (None = none documented)
 COLS = [
@@ -91,7 +98,8 @@ def lon360(lon_e7):
     return np.where(d < 0, d + 360.0, d)
 
 # ---- time: TT = seconds + fraction/2^32 from J2000 (2000-01-01T12:00:00 TT) ----
-LEAP = [  # (UTC date from which TAI-UTC applies, TAI-UTC s). Recheck IERS Bulletin C before step 2.
+LEAP = [  # (UTC date from which TAI-UTC applies, TAI-UTC s). Checked 29 Nov 2026: IERS Bulletin C 71
+          # (no leap second end Jun 2026) and 72 (none end Dec 2026); UTC-TAI = -37 s since 2017-01-01.
  ("2009-01-01",34),("2012-07-01",35),("2015-07-01",36),("2017-01-01",37)]
 def tt_seconds(sec, frac):
     return np.asarray(sec, np.float64) + np.asarray(frac, np.float64) / 4294967296.0
@@ -100,22 +108,66 @@ def tt_to_utc_iso(tt):
     from datetime import datetime, timedelta, timezone
     j2000_tt = datetime(2000,1,1,12,0,0,tzinfo=timezone.utc)
     approx = j2000_tt + timedelta(seconds=float(tt) - 32.184 - 37)
-    dtai = [v for d,v in LEAP if approx.strftime("%Y-%m-%d") >= d][-1]
+    dl = [v for d,v in LEAP if approx.strftime("%Y-%m-%d") >= d]
+    if not dl: raise ValueError("time before the leap-second table (2009): not interpreted")
+    dtai = dl[-1]
     return (j2000_tt + timedelta(seconds=float(tt) - 32.184 - dtai)).isoformat().replace("+00:00","Z")
 
+def utc_iso_to_tt(iso):
+    from datetime import datetime, timezone
+    d = datetime.fromisoformat(iso.replace("Z","")).replace(tzinfo=timezone.utc)
+    dtai = [v for k,v in LEAP if d.strftime("%Y-%m-%d") >= k][-1]
+    return (d - datetime(2000,1,1,12,0,0,tzinfo=timezone.utc)).total_seconds() + dtai + 32.184
+
+def time_checks(tt, label_start=None, label_stop=None):
+    """Execution note 1: finiteness, ordering, cadence breaks and label endpoints, reported with
+    actual deltas. Nothing is shifted to force agreement; a failure stops temporal interpretation."""
+    tt = np.asarray(tt, np.float64); out = {"n": int(tt.size), "finite": bool(np.isfinite(tt).all())}
+    dt = np.diff(tt)
+    out["reversals_or_repeats (dt<=0)"] = int((dt <= 0).sum())
+    out["gaps (dt>1.5 frames)"] = int((dt > GAP_FACTOR*FRAME_DT).sum())
+    out["max_dt_s"] = float(dt.max()) if dt.size else None
+    out["median_dt_s"] = float(np.median(dt)) if dt.size else None
+    ok = out["finite"] and out["reversals_or_repeats (dt<=0)"] == 0
+    if label_start and label_stop:
+        a, b = utc_iso_to_tt(label_start), utc_iso_to_tt(label_stop)
+        out["first_minus_label_start_s"] = float(tt[0] - a); out["last_minus_label_stop_s"] = float(tt[-1] - b)
+        out["outside_label_interval"] = int(((tt < a - LABEL_TOL_S) | (tt > b + LABEL_TOL_S)).sum())
+        ok = ok and abs(tt[0]-a) <= LABEL_TOL_S and abs(tt[-1]-b) <= LABEL_TOL_S and out["outside_label_interval"] == 0
+    out["tolerance_s"] = LABEL_TOL_S; out["temporal_interpretation_ok"] = bool(ok)
+    return out
+
+def continuous(tt):
+    """True where row i-1 -> i is one ordinary frame step (by reconstructed time, not row index)."""
+    dt = np.diff(np.asarray(tt, np.float64))
+    return np.concatenate([[False], (dt > 0) & (dt <= GAP_FACTOR*FRAME_DT)])
+
 # ---- spacing within continuous segments (separate per detector) ----
-def spacing_m(frame_idx, lat_e7, lon_e7, usable):
-    """Great-circle distance on the reference sphere between consecutive usable points of ONE
-    detector, only where the frames are consecutive (a gap breaks the segment)."""
-    i = np.asarray(frame_idx)[usable]
-    la = np.radians(np.asarray(lat_e7)[usable] / 1e7); lo = np.radians(np.asarray(lon_e7)[usable] / 1e7)
-    if len(i) < 2: return np.array([])
-    cont = np.diff(i) == 1
-    a = np.sin(np.diff(la)/2)**2 + np.cos(la[:-1])*np.cos(la[1:])*np.sin(np.diff(lo)/2)**2
-    d = 2 * (R_REF_MM/1000.0) * np.arcsin(np.sqrt(np.clip(a,0,1)))
-    return d[cont]
+def spacing_m(tt, lat_e7, lon_e7, usable):
+    """Great-circle distance on the reference sphere between usable points of ONE detector in
+    adjacent rows, only where the time step between those rows is one ordinary frame
+    (execution note 1: continuity from reconstructed time, never from row indices alone)."""
+    usable = np.asarray(usable, bool); step = continuous(tt)
+    pair = usable[1:] & usable[:-1] & step[1:]
+    la = np.radians(np.asarray(lat_e7) / 1e7); lo = np.radians(np.asarray(lon_e7) / 1e7)
+    if pair.sum() == 0: return np.array([])
+    i = np.nonzero(pair)[0]
+    a = np.sin((la[i+1]-la[i])/2)**2 + np.cos(la[i])*np.cos(la[i+1])*np.sin((lo[i+1]-lo[i])/2)**2
+    return 2 * (R_REF_MM/1000.0) * np.arcsin(np.sqrt(np.clip(a,0,1)))
 
 # ---- the served 0.125 deg grid (assets/moon/lola/ldem8-v31-m-R1.i16.gz) ----
+def load_grid(path):
+    """Execution note 2: only the reviewed 8 ppd plane is accepted."""
+    raw_gz = open(path,"rb").read(); raw = gzip.decompress(raw_gz)
+    ident = {"path": path, "gz_bytes": len(raw_gz), "gz_sha256": hashlib.sha256(raw_gz).hexdigest(),
+             "raw_bytes": len(raw), "raw_sha256": hashlib.sha256(raw).hexdigest()}
+    check_grid_raw(raw)
+    return np.frombuffer(raw, "<i2").reshape(1440, 2880), ident
+
+def check_grid_raw(raw):
+    if len(raw) != GRID_RAW_BYTES or hashlib.sha256(raw).hexdigest() != GRID_RAW_SHA256:
+        raise SystemExit("STOP: grid is not the reviewed 8 ppd plane (80decf67...)")
+
 def grid_lookup(grid, lat_deg, lon360_deg):
     row = np.floor((90.0 - lat_deg) / 0.125).astype(int).clip(0, 1439)
     col = np.floor(lon360_deg / 0.125).astype(int) % 2880
@@ -123,19 +175,36 @@ def grid_lookup(grid, lat_deg, lon360_deg):
     return np.where(v == -32768, np.iinfo(np.int64).min, v)   # withheld cap (north of 89.5N) stays out
 
 # ---- report for one file (step 2 only) ----
-def report(recs, grid=None):
+def report(recs, grid=None, label_start=None, label_stop=None):
     out = {"records": int(len(recs))}
     out["laser_energy"] = _dist(recs["LASER_ENERGY"], -1)
     out["transmit_width"] = _dist(recs["TRANSMIT_WIDTH"], -1)
     tt = tt_seconds(recs["TT_SEC"], recs["TT_FRAC"])
     out["tt_first_utc"] = tt_to_utc_iso(tt[0]); out["tt_last_utc"] = tt_to_utc_iso(tt[-1])
-    fi = np.arange(len(recs)); det = {}
+    out["time_checks"] = time_checks(tt, label_start, label_stop)
+    out["met_seconds"] = _dist(recs["MET_SECONDS"], -1)
+    sub = recs["SUBSECONDS"].astype(np.float64) / 4294967296.0
+    out["subseconds_fraction"] = _dist(sub)
+    out["subseconds_distinct_values"] = int(np.unique(recs["SUBSECONDS"]).size)
+    out["tt_fraction_minus_frame_phase_note"] = "SUBSECONDS: transmit time ~9.4872 ms after T0; set to T0 if no fire detected (lolardr.fmt)"
+    rp = {}
+    for n in range(1,6):
+        r = recs[f"RANGE_{n}"].astype(np.int64)
+        rp[str(n)] = {"type": _RANGE[n][0], "published_missing": _RANGE[n][1],
+                      "count_eq_4294967295": int((r == 4294967295).sum()), "count_eq_minus1": int((r == -1).sum()),
+                      "count_zero_or_negative": int((r <= 0).sum())}
+    rp["note"] = "RANGE_2: 4294967295 has no published meaning; counted and excluded by our diagnostic choice only"
+    out["range_patterns"] = rp
+    det = {}
     for n in range(1,6):
         f = recs[f"SHOT_FLAG_{n}"]; p = flag_parts(f)
         pol = policy_usable(f)
         geo = geometry_valid(recs[f"LONGITUDE_{n}"], recs[f"LATITUDE_{n}"], recs[f"RADIUS_{n}"])
         rng = range_valid(recs[f"RANGE_{n}"], n)
         use = pol & geo
+        polgeo_out = pol & ~geo & (np.asarray(recs[f"RADIUS_{n}"],np.int64) != -1) & \
+            ((np.asarray(recs[f"RADIUS_{n}"],np.int64) < RADIUS_DOMAIN_MM[0]) | (np.asarray(recs[f"RADIUS_{n}"],np.int64) > RADIUS_DOMAIN_MM[1]))
+        d0 = {"policy_pass_but_radius_outside_our_domain": int(polgeo_out.sum())}
         d = {"whole_word_zero_strict_subset": int(whole_word_zero(f).sum()),
              "low_byte_zero": int((p["low"]==0).sum()),
              "bit_counts": {str(b): int(((np.asarray(f,np.uint64)>>b)&1).sum()) for b in range(16)},
@@ -146,13 +215,15 @@ def report(recs, grid=None):
              "usable_mapped (policy AND geometry)": int(use.sum())}
         if use.any():
             h = height_m(recs[f"RADIUS_{n}"][use]); d["height_m"] = _dist(h)
-            s = spacing_m(fi, recs[f"LATITUDE_{n}"], recs[f"LONGITUDE_{n}"], use); d["spacing_m"] = _dist(s)
+            s = spacing_m(tt, recs[f"LATITUDE_{n}"], recs[f"LONGITUDE_{n}"], use); d["spacing_m"] = _dist(s)
+            step = continuous(tt); seg_break = use[1:] & ~(use[:-1] & step[1:])
+            d["segments (runs of usable points in ordinary frame steps)"] = int(use[0]) + int(seg_break.sum())
             if grid is not None:
                 g = grid_lookup(grid, recs[f"LATITUDE_{n}"][use]/1e7, lon360(recs[f"LONGITUDE_{n}"][use]))
                 keep = g != np.iinfo(np.int64).min
                 d["point_minus_cell_m (consistency, not accuracy)"] = _dist(h[keep] - g[keep])
                 d["withheld_cap_skipped"] = int((~keep).sum())
-        det[str(n)] = d
+        d.update(d0); det[str(n)] = d
     out["detectors"] = det
     return out
 
@@ -167,7 +238,7 @@ def _dist(x, missing=None):
 
 # ---- synthetic checks ----
 def _rec(**kw):
-    r = np.zeros(1, dtype=DTYPE)
+    r = np.zeros(1, dtype=DTYPE); r["TT_SEC"] = 834_000_000   # synthetic default time (June 2026)
     for n in range(1,6):   # a good default spot: on the reference sphere at 10N 20E, range 50 km
         r[f"LONGITUDE_{n}"] = 200_000_000; r[f"LATITUDE_{n}"] = 100_000_000
         r[f"RADIUS_{n}"] = R_REF_MM + 1000; r[f"RANGE_{n}"] = 50_000_000
@@ -213,11 +284,45 @@ def selftest(broken=None):
        tt_to_utc_iso(834_000_000.5).startswith("2026-06-06T"))
     lat = np.array([100_000_000,100_005_000,100_010_000,100_015_000]); lon = np.full(4, 200_000_000)
     use = np.array([True,True,False,True])
-    s = spacing_m(np.arange(4), lat, lon, use)
+    tt4 = 834_000_000 + np.arange(4) * FRAME_DT
+    s = spacing_m(tt4, lat, lon, use)
     ck("23 spacing uses consecutive valid frames only (gap breaks the segment)", len(s) == 1)
     ck("24 policy and whole-word counts differ on a mixed sample",
        int(policy_usable(np.array([0,0x10000,0x100],np.uint32)).sum()) == 3 and
        int(whole_word_zero(np.array([0,0x10000,0x100],np.uint32)).sum()) == 1)
+    # execution note 1
+    t3 = 834_000_000 + np.array([0.0, FRAME_DT, FRAME_DT + 10.0])      # a 10 s jump between adjacent rows
+    s3 = spacing_m(t3, lat[:3], lon[:3], np.array([True,True,True]))
+    ck("25 a timestamp jump between adjacent rows breaks spacing (one spacing, not two)", len(s3) == 1)
+    ck("26 the jump is counted as a gap", time_checks(t3)["gaps (dt>1.5 frames)"] == 1)
+    tr = 834_000_000 + np.array([0.0, 2*FRAME_DT, FRAME_DT])          # out of order
+    ck("27 an out-of-order time is counted and fails temporal checks",
+       time_checks(tr)["reversals_or_repeats (dt<=0)"] == 1 and not time_checks(tr)["temporal_interpretation_ok"])
+    tb = 834_000_000 + np.array([0.0, FRAME_DT, 0.5*FRAME_DT])      # second step goes backwards
+    ck("28 a backwards step breaks spacing (one spacing, not two)", len(spacing_m(tb, lat[:3], lon[:3], np.array([True,True,True]))) == 1)
+    st = "2026-06-10T00:03:53.204"; a = utc_iso_to_tt(st)
+    good = a + np.arange(3) * FRAME_DT; stop = tt_to_utc_iso(good[-1]).replace("Z","")
+    ck("29 times inside the label interval pass", time_checks(good, st, stop)["temporal_interpretation_ok"])
+    bad = good.copy(); bad[-1] += 5.0
+    tc = time_checks(bad, st, stop)
+    ck("30 an endpoint outside the label interval fails and is reported",
+       (not tc["temporal_interpretation_ok"]) and tc["outside_label_interval"] == 1 and abs(tc["last_minus_label_stop_s"]-5.0) < 1e-3)
+    ck("31 label UTC -> TT -> UTC round-trips (37 s in 2026)", tt_to_utc_iso(a).startswith("2026-06-10T00:03:53.204"))
+    ck("32 label UTC -> TT uses 35 s in 2013",
+       abs(utc_iso_to_tt("2013-08-04T15:07:10.374") - utc_iso_to_tt("2013-08-04T15:07:09.374") - 1.0) < 1e-9 and
+       tt_to_utc_iso(utc_iso_to_tt("2013-08-04T15:07:10.374")).startswith("2013-08-04T15:07:10.374"))
+    # execution note 2
+    try:
+        check_grid_raw(np.zeros(1440*2880, "<i2").tobytes()); ok = False
+    except SystemExit: ok = True
+    ck("33 a same-shaped alternative grid is refused", ok)
+    # radius-domain exclusions are reported, not hidden
+    rr = _rec(RADIUS_1=1_760_000_000)
+    ck("34 a policy-passing point outside our radius domain is excluded but counted",
+       report(rr)["detectors"]["1"]["policy_pass_but_radius_outside_our_domain"] == 1)
+    # execution note 3
+    r2 = _rec(RANGE_2=4294967295)
+    ck("35 RANGE_2 4294967295 counted as an undocumented pattern", report(r2)["range_patterns"]["2"]["count_eq_4294967295"] == 1)
     fails = [n for n,ok in checks if not ok]
     for n,ok in checks: print(("PASS  " if ok else "FAIL  ") + n)
     print(f"{len(checks)-len(fails)}/{len(checks)} passed" + (f" (break: {broken})" if broken else ""))
@@ -237,9 +342,11 @@ def main():
     raw = open(a.dat,"rb").read()
     if len(raw) != rows*RECORD_BYTES: sys.exit(f"STOP: size {len(raw)} != {rows}*{RECORD_BYTES}")
     recs = np.frombuffer(raw, dtype=DTYPE)
-    grid = None
-    if a.grid: grid = np.frombuffer(gzip.open(a.grid).read(), "<i2").reshape(1440, 2880)
-    out = report(recs, grid)
+    grid = None; gident = None
+    if a.grid: grid, gident = load_grid(a.grid)
+    ls = re.search(r"START_TIME\s*=\s*(\S+)", lbl).group(1); le = re.search(r"STOP_TIME\s*=\s*(\S+)", lbl).group(1)
+    out = report(recs, grid, ls, le)
+    out["grid_identity"] = gident
     out["identity"] = {"dat_sha256": hashlib.sha256(raw).hexdigest(), "label_sha256": hashlib.sha256(lblb).hexdigest(),
                        "fmt_sha256": FMT_SHA256, "label_start": re.search(r"START_TIME\s*=\s*(\S+)", lbl).group(1),
                        "label_stop": re.search(r"STOP_TIME\s*=\s*(\S+)", lbl).group(1)}

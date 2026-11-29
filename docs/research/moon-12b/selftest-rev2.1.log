@@ -1,0 +1,150 @@
+PASS  01 flag 0x00010000 (upper uncertainty only) is usable
+PASS  02 flag 0x00010000 fails whole-word zero (strict subset)
+PASS  03 flag 0x00000100 (phase state bit) is usable
+PASS  04 flag 0x00000400 (TDC invalid) is not usable
+PASS  05 flag 0x00000800 (signal not acquired) is not usable
+PASS  06 flag 0x00001000 (manual n-sigma edit) is not usable
+PASS  07 flag 0x00000001 (low byte) is not usable
+PASS  08 uncertainty field is reported, never converted
+PASS  09 missing longitude rejects geometry
+PASS  10 missing latitude rejects geometry
+PASS  11 missing radius (-1) rejects geometry
+PASS  12 radius outside physical domain rejects geometry
+PASS  13 missing range: mapped point still usable
+PASS  14 missing range: range recorded invalid separately
+PASS  15 RANGE_3 signed -1 is missing
+PASS  16 RANGE_4 unsigned 4294967295 is missing
+PASS  17 a range alone cannot locate a point
+PASS  18 real zero height is usable and equals 0 m
+PASS  19 longitude -10 deg normalises to 350
+PASS  20 TT decodes as seconds + fraction/2^32
+PASS  21 a float64 read of the same 8 bytes is not the time
+PASS  22 TT->UTC uses 37 s in 2026 (J2000 + 834,000,000.5 s TT)
+PASS  23 spacing uses consecutive valid frames only (gap breaks the segment)
+PASS  24 policy and whole-word counts differ on a mixed sample
+PASS  25 a timestamp jump between adjacent rows breaks spacing (one spacing, not two)
+PASS  26 the jump is counted as a gap
+PASS  27 an out-of-order time is counted and fails temporal checks
+PASS  28 a backwards step breaks spacing (one spacing, not two)
+PASS  29 times inside the label interval pass
+PASS  30 an endpoint outside the label interval fails and is reported
+PASS  31 label UTC -> TT -> UTC round-trips (37 s in 2026)
+PASS  32 label UTC -> TT uses 35 s in 2013
+PASS  33 a same-shaped alternative grid is refused
+PASS  34 a policy-passing point outside our radius domain is excluded but counted
+PASS  35 RANGE_2 4294967295 counted as an undocumented pattern
+35/35 passed
+--- break whole-word
+FAIL  01 flag 0x00010000 (upper uncertainty only) is usable
+PASS  02 flag 0x00010000 fails whole-word zero (strict subset)
+FAIL  03 flag 0x00000100 (phase state bit) is usable
+PASS  04 flag 0x00000400 (TDC invalid) is not usable
+PASS  05 flag 0x00000800 (signal not acquired) is not usable
+PASS  06 flag 0x00001000 (manual n-sigma edit) is not usable
+PASS  07 flag 0x00000001 (low byte) is not usable
+PASS  08 uncertainty field is reported, never converted
+PASS  09 missing longitude rejects geometry
+PASS  10 missing latitude rejects geometry
+PASS  11 missing radius (-1) rejects geometry
+PASS  12 radius outside physical domain rejects geometry
+PASS  13 missing range: mapped point still usable
+PASS  14 missing range: range recorded invalid separately
+PASS  15 RANGE_3 signed -1 is missing
+PASS  16 RANGE_4 unsigned 4294967295 is missing
+PASS  17 a range alone cannot locate a point
+PASS  18 real zero height is usable and equals 0 m
+PASS  19 longitude -10 deg normalises to 350
+PASS  20 TT decodes as seconds + fraction/2^32
+PASS  21 a float64 read of the same 8 bytes is not the time
+PASS  22 TT->UTC uses 37 s in 2026 (J2000 + 834,000,000.5 s TT)
+PASS  23 spacing uses consecutive valid frames only (gap breaks the segment)
+PASS  24 policy and whole-word counts differ on a mixed sample
+PASS  25 a timestamp jump between adjacent rows breaks spacing (one spacing, not two)
+PASS  26 the jump is counted as a gap
+PASS  27 an out-of-order time is counted and fails temporal checks
+PASS  28 a backwards step breaks spacing (one spacing, not two)
+PASS  29 times inside the label interval pass
+PASS  30 an endpoint outside the label interval fails and is reported
+PASS  31 label UTC -> TT -> UTC round-trips (37 s in 2026)
+PASS  32 label UTC -> TT uses 35 s in 2013
+PASS  33 a same-shaped alternative grid is refused
+PASS  34 a policy-passing point outside our radius domain is excluded but counted
+PASS  35 RANGE_2 4294967295 counted as an undocumented pattern
+33/35 passed (break: whole-word)
+rc=1
+--- break low-byte-only
+PASS  01 flag 0x00010000 (upper uncertainty only) is usable
+PASS  02 flag 0x00010000 fails whole-word zero (strict subset)
+PASS  03 flag 0x00000100 (phase state bit) is usable
+FAIL  04 flag 0x00000400 (TDC invalid) is not usable
+FAIL  05 flag 0x00000800 (signal not acquired) is not usable
+FAIL  06 flag 0x00001000 (manual n-sigma edit) is not usable
+PASS  07 flag 0x00000001 (low byte) is not usable
+PASS  08 uncertainty field is reported, never converted
+PASS  09 missing longitude rejects geometry
+PASS  10 missing latitude rejects geometry
+PASS  11 missing radius (-1) rejects geometry
+PASS  12 radius outside physical domain rejects geometry
+PASS  13 missing range: mapped point still usable
+PASS  14 missing range: range recorded invalid separately
+PASS  15 RANGE_3 signed -1 is missing
+PASS  16 RANGE_4 unsigned 4294967295 is missing
+PASS  17 a range alone cannot locate a point
+PASS  18 real zero height is usable and equals 0 m
+PASS  19 longitude -10 deg normalises to 350
+PASS  20 TT decodes as seconds + fraction/2^32
+PASS  21 a float64 read of the same 8 bytes is not the time
+PASS  22 TT->UTC uses 37 s in 2026 (J2000 + 834,000,000.5 s TT)
+PASS  23 spacing uses consecutive valid frames only (gap breaks the segment)
+PASS  24 policy and whole-word counts differ on a mixed sample
+PASS  25 a timestamp jump between adjacent rows breaks spacing (one spacing, not two)
+PASS  26 the jump is counted as a gap
+PASS  27 an out-of-order time is counted and fails temporal checks
+PASS  28 a backwards step breaks spacing (one spacing, not two)
+PASS  29 times inside the label interval pass
+PASS  30 an endpoint outside the label interval fails and is reported
+PASS  31 label UTC -> TT -> UTC round-trips (37 s in 2026)
+PASS  32 label UTC -> TT uses 35 s in 2013
+PASS  33 a same-shaped alternative grid is refused
+PASS  34 a policy-passing point outside our radius domain is excluded but counted
+PASS  35 RANGE_2 4294967295 counted as an undocumented pattern
+32/35 passed (break: low-byte-only)
+rc=1
+--- break range-or-radius
+PASS  01 flag 0x00010000 (upper uncertainty only) is usable
+PASS  02 flag 0x00010000 fails whole-word zero (strict subset)
+PASS  03 flag 0x00000100 (phase state bit) is usable
+PASS  04 flag 0x00000400 (TDC invalid) is not usable
+PASS  05 flag 0x00000800 (signal not acquired) is not usable
+PASS  06 flag 0x00001000 (manual n-sigma edit) is not usable
+PASS  07 flag 0x00000001 (low byte) is not usable
+PASS  08 uncertainty field is reported, never converted
+FAIL  09 missing longitude rejects geometry
+FAIL  10 missing latitude rejects geometry
+FAIL  11 missing radius (-1) rejects geometry
+FAIL  12 radius outside physical domain rejects geometry
+PASS  13 missing range: mapped point still usable
+PASS  14 missing range: range recorded invalid separately
+PASS  15 RANGE_3 signed -1 is missing
+PASS  16 RANGE_4 unsigned 4294967295 is missing
+FAIL  17 a range alone cannot locate a point
+PASS  18 real zero height is usable and equals 0 m
+PASS  19 longitude -10 deg normalises to 350
+PASS  20 TT decodes as seconds + fraction/2^32
+PASS  21 a float64 read of the same 8 bytes is not the time
+PASS  22 TT->UTC uses 37 s in 2026 (J2000 + 834,000,000.5 s TT)
+PASS  23 spacing uses consecutive valid frames only (gap breaks the segment)
+PASS  24 policy and whole-word counts differ on a mixed sample
+PASS  25 a timestamp jump between adjacent rows breaks spacing (one spacing, not two)
+PASS  26 the jump is counted as a gap
+PASS  27 an out-of-order time is counted and fails temporal checks
+PASS  28 a backwards step breaks spacing (one spacing, not two)
+PASS  29 times inside the label interval pass
+PASS  30 an endpoint outside the label interval fails and is reported
+PASS  31 label UTC -> TT -> UTC round-trips (37 s in 2026)
+PASS  32 label UTC -> TT uses 35 s in 2013
+PASS  33 a same-shaped alternative grid is refused
+PASS  34 a policy-passing point outside our radius domain is excluded but counted
+PASS  35 RANGE_2 4294967295 counted as an undocumented pattern
+30/35 passed (break: range-or-radius)
+rc=1
