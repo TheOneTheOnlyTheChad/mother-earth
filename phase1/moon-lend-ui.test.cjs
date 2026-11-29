@@ -78,7 +78,7 @@ const setRec = (b, i, r) => { const o = 160 + 10 * i; b[o] = r.state; b[o + 1] =
       r.fulfill({ status: 200, contentType: 'application/octet-stream', body: opt.body || FILE }).catch(() => {}); });
     await ctx.route('**/assets/moon/lroc_color_2k.jpg*', r => { hits.pic++; r.continue().catch(() => {}); });
     await ctx.route('**/assets/moon/diviner/gcp-tbol-nm-R1.bin.gz*', r => { hits.temp++; r.continue().catch(() => {}); });
-    await ctx.route('**/assets/moon/lola/ldem4-m-R1.i16.gz*', r => { hits.hgrid++; r.continue().catch(() => {}); });
+    await ctx.route('**/assets/moon/lola/ldem8-v31-m-R1.i16.gz*', r => { hits.hgrid++; r.continue().catch(() => {}); });
     await ctx.addInitScript(() => { window.__u = { made: [], revoked: [] }; const mk = URL.createObjectURL.bind(URL), rv = URL.revokeObjectURL.bind(URL);
       URL.createObjectURL = b => { const u = mk(b); window.__u.made.push(u); return u; }; URL.revokeObjectURL = u => { window.__u.revoked.push(u); rv(u); }; });
     if (opt.noAbort) await ctx.addInitScript(() => { AbortController.prototype.abort = function () {}; });   // only the token gate can stop a late commit
