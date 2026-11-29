@@ -2,6 +2,15 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 29 Nov 2026
+
+## 29 Nov 04:50 UTC (clock reading) — **Moon item 8 (Mini-RF): release candidate `0930fa7` with GPT for release review. Branch only: no merge, deployment, hub change or new acquisition**
+- GPT's preview review (PASS on `a78fb50`, one wording correction) filed unchanged on main `94f4ecb`.
+- Chad's go for the RC. Payload `0d543c2`: "not a known average over time"; Sources line and Details; `sources.html#moonminirf` and shortcut; carried LAMP "included in" wording; REGISTER (RC); served manifest 57 files (`2b7c5b8f…`); narrow LAMP/Diviner maintenance. Animals pins `0930fa7`.
+- Validation on frozen `0930fa7` (03:09–04:45 UTC): builder check, 38/0, 11/11; manifest 57 match; moon-minirf-ui 118/0, 29/29 breaks; Animals 319/0, 18/18 tamper breaks; all Moon, Sky, craft, Sun and Sources-reading suites green; six exceptions identical on main `94f4ecb` (tides-ui T1a by design).
+- Packet `reviews/2026-11-29-moon-minirf-release-rc.md`; logs `reviews/evidence/2026-11-29-moon-minirf-rc-logs.tgz`; checklist rev 48; Mac `_review/moon-minirf-rc/`. Live page unchanged (`bc657d0`); hub untouched (0.6.25).
+- Note: this work ran in the LAMP close-out thread (Chad noticed; he chose to finish here and will update GPT and the other thread).
+
 # 28 Nov 2026
 
 ## 28 Nov 23:08 UTC (clock reading) — **Moon item 8 (Mini-RF): D1–D8 accepted; page preview `moon-minirf-ui` at `a78fb50` with GPT. Branch only: no merge, deployment, hub change or new acquisition** (Moon spec, Mini-RF thread)
