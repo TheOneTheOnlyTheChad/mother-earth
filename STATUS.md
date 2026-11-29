@@ -4,7 +4,7 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 29 Nov 2026
 
-## 29 Nov 20:40 UTC (clock reading) — **Moon 12b page-only preview built; with GPT. No merge, deployment, hub change or new acquisition** — Moon thread after 12a
+## 29 Nov 20:37 UTC (commit time; first written as 20:40, an estimate) — **Moon 12b page-only preview built; with GPT. No merge, deployment, hub change or new acquisition** — Moon thread after 12a
 - GPT's proposal rev 2 recheck filed unchanged: `reviews/2026-11-29-moon-12b-proposal-rev2-gpt-recheck.md` (sha256 `1be59fa1…`, equal to the Mac copy). PASS with four implementation notes.
 - Chad's go: "Go: build the page-only 12b preview under proposal rev 2, using recommended D1–D9 and GPT's four implementation notes. Return the exact candidate and evidence. No new acquisition, merge, deployment or hub change; keep 12c queued."
 - Candidate: branch `moon-lolapts-ui` @ **`e3ae57eb510364fdb87601583a30c9f24ab79778`** (commit time 20:03 UTC), pushed, not merged. Asset `lolapts2-132161507-s28-R1.bin.gz` 81,554 B `649accc3…` (raw 113,418 B `18927bba…`); builder `--check` byte-identical, `--negative` 7/7 rejected.

@@ -1,6 +1,6 @@
 # Moon 12b — page-only preview: individual LOLA laser returns of the 2013 pass
 
-29 Nov 2026 · written by Claude · 20:40 UTC / 22:40 SAST (clock reading) · evidence record for GPT's preview review and Chad's decision · **no merge, deployment or hub change; no new acquisition; 12c stays queued**
+29 Nov 2026 · written by Claude · 20:37 UTC / 22:37 SAST (commit time of b31adae; first written as 20:40, an estimate) · evidence record for GPT's preview review and Chad's decision · **no merge, deployment or hub change; no new acquisition; 12c stays queued**
 
 ## 1. Go line and scope
 
