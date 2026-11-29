@@ -567,7 +567,7 @@ Each stays `option` until Chad classifies it as "assess" or "not pursued", with 
 
 **Current handover:** `reviews/2026-11-29-moon-handover-after-minirf.md` (Project `claude/HANDOVER-MOON-AFTER-MINIRF.md`); it supersedes `reviews/2026-11-28-moon-lamp-handover.md`.
 
-**Remaining open items after 8 (29 Nov):** 9 (only inside the item it serves); 12a–c (options for Chad to classify); 11 (carried, summarised at close-out). Done: 1, 2, 3, 4, 5, 6, 7, 8, 10a; 10b closed decision; 13 outside scope. 12a: assessed, rev 2 PASS, B step 1 recommended and awaiting Chad's go (paused 29 Nov). 12b and 12c: queued for their own bounded assessments. Then this whole checklist is reconciled against the brief in a Moon close-out record for Chad's acceptance. Sun and Parker wait until then. The LAMP Sources wording note is closed (released with item 8).
+**Remaining open items after 8 (29 Nov):** 9 (only inside the item it serves); 12a–c (below); 11 (carried, summarised at close-out). Done: 1, 2, 3, 4, 5, 6, 7, 8, 10a; 10b closed decision; 13 outside scope. 12a: assessed, rev 2 PASS, B step 1 recommended and awaiting Chad's go (paused 29 Nov). 12b and 12c: queued for their own bounded assessments. Then this whole checklist is reconciled against the brief in a Moon close-out record for Chad's acceptance. Sun and Parker wait until then. The LAMP Sources wording note is closed (released with item 8).
 
 ## Change log
 
