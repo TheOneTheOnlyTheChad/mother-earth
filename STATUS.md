@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 29 Nov 2026
 
+## 29 Nov 14:40 UTC (clock reading) — **Moon 12b assessed (reading only); assessment with GPT. No download, build, merge, deployment or hub change** — Moon thread after 12a
+- Oriented at 14:12 UTC: main `4daa7ff`, clean; served-manifest `--check` 59 files; three Mac folders connected after Chad's confirmation in chat (first request refused by the session's safety check); browser pane signed in to GitHub; Chrome extension connected; Cloudflare connector reads Worker `mother-earth` (not used).
+- Chad's go: "You can go" (step 1 = reading the archive only).
+- `docs/concepts/MOON-LOLA-RDR-ASSESSMENT.md` rev 1; evidence `docs/research/moon-12b/` (`READ-LOG.md`, `mode-scan-es20-es166.txt`, four PDS browse screenshots). No `.dat` bytes requested; only two Range reads of the index table.
+- **Finding:** all 14 RDR labels covering the 10–11 Jun 2026 dated LRO path read `NOFIRE`; PDS previews for two of those orbits show no points. The item-9 pairing is very probably empty (not yet confirmed from the data). Sparse scan (735 labels): `FIRING` only in May 2014, Dec 2015–Mar 2016 and 19 Nov 2021 (one 10-minute file).
+- Recommends B (bounded step 2: `lolardr_261610003.dat` 50,247,680 B to confirm zero valid returns, then `lolardr_132161507.dat` 50,971,648 B, a 2013 firing pass, to measure), A legitimate, C possible alongside. Checklist rev 59. Next: GPT's review, then Chad's classification.
+
 ## 29 Nov 13:54 UTC (clock reading) — **Thread close-out after 12a: handover written** — Moon thread after Mini-RF
 - Live = merge `33b5c3c` (12a), 59/59 served at 13:43:39 UTC; hub untouched (0.6.25).
 - Branch `moon-lola8-ui` deleted on GitHub (contained in main); other workstreams' 7 branches untouched; local `main` only, clean.
