@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 28 Nov 2026
 
+## 28 Nov 23:08 UTC (clock reading) — **Moon item 8 (Mini-RF): D1–D8 accepted; page preview `moon-minirf-ui` at `a78fb50` with GPT. Branch only: no merge, deployment, hub change or new acquisition** (Moon spec, Mini-RF thread)
+- GPT's rev 2 recheck filed unchanged on main `f281bed` (`e072d04b…`, equal to the Mac copy): PASS for a preview; three build notes; independent plane `12bda4ca…`.
+- Chad: "Accept D1–D8 under Mini-RF proposal rev 2. Go: build moon-minirf-ui, page-only preview, with GPT's three build notes and corrected seam wording. Return the exact candidate for GPT review. No new acquisition, merge, deployment or hub change."
+- Built: `build_minirf.py` (MRFC format 1 frozen; plane = GPT's sha; fail-closed on any non-null special value), asset 1,032,247 B gzip; the layer in the shared controller (70°S cap, longitude normalised before trigonometry, corrected seam sentence); legend per §9.4.
+- Validation on frozen `a78fb50` (21:45–23:07 UTC): builder check; test_build 38/0; builder mutants 11/11; moon-minirf-ui 113/0; page breaks 29/29; Moon, Sky and Sun suites all 0 failed; animals-tab-ui 309/6 (moon.html byte pins, release-candidate work). First build `b6437a7` superseded by a drawing speed-up; disclosed: one behaviour-equivalent break replaced.
+- Packet `reviews/2026-11-28-moon-minirf-ui-rc.md`; logs `reviews/evidence/2026-11-28-moon-minirf-ui-logs.tgz`; checklist rev 47; Mac `_review/moon-minirf-ui/`. Live page unchanged (`bc657d0`); hub untouched (0.6.25).
+
 ## 28 Nov 18:49 UTC (clock reading) — **Moon item 8 (Mini-RF): GPT's rev 1 review filed (REVISE BEFORE BUILD); proposal rev 2 with GPT for recheck. Docs and focused evidence only; no new acquisition, build, merge, deployment or hub change** (Moon spec, Mini-RF thread)
 - GPT's review filed unchanged: `reviews/2026-11-28-moon-minirf-proposal-rev1-gpt-review.md` (`f02656d4…964303`, equal to the Mac copy). Chad: docs-only rev 2 with the focused corrections, then GPT's recheck; no further radar downloads or broad testing.
 - **R1:** wording on the quantity (a ratio, values above 1 kept), mosaicking (per-pixel dates, contributions and weights not established), grid spacing (about 948 m; effective resolution not established), label dates with the transmitter caveat, position ("fine positional error is not quantified"), global screening counts, attributed interpretation.

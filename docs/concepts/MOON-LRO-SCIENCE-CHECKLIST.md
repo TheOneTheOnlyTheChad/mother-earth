@@ -1,6 +1,6 @@
 # Moon globe and LRO science — spec checklist
 
-Rev 46 · 28 Nov 2026, 18:47 UTC (clock reading; rev 45 18:35, rev 44 17:41, rev 43 17:36, rev 42 17:08, rev 41 11:25, rev 40 10:11, rev 39 10:00, rev 38 06:33, rev 37 05:58, rev 36 05:21, rev 35 04:37, rev 34 04:09, rev 33 01:50, rev 32 27 Nov 21:02, rev 31 18:20, rev 30 16:37, rev 29 16:21, rev 28 14:50, rev 27 14:24, rev 26 11:52, rev 25 10:34, rev 24 10:18, rev 23 09:52, rev 22 09:34, rev 21 09:20, rev 20 06:43, rev 19 04:58, rev 18 03:25, rev 17 27 Nov 02:48, rev 16 26 Nov 21:05, rev 15 18:58, rev 14 17:49, rev 13 16:07, rev 12 15:54, rev 11 15:34, rev 10 15:07, rev 9 14:42, rev 8 13:07, rev 7 11:58, rev 6 10:22, rev 5 09:54, rev 4 09:42, rev 3 09:20, rev 2 08:59, rev 1 08:31 UTC) · written by Claude on Chad's instruction (26 Nov) · **persistent record; update it as each item moves** · docs only.
+Rev 47 · 28 Nov 2026, 23:08 UTC (clock reading; rev 46 18:47, rev 45 18:35, rev 44 17:41, rev 43 17:36, rev 42 17:08, rev 41 11:25, rev 40 10:11, rev 39 10:00, rev 38 06:33, rev 37 05:58, rev 36 05:21, rev 35 04:37, rev 34 04:09, rev 33 01:50, rev 32 27 Nov 21:02, rev 31 18:20, rev 30 16:37, rev 29 16:21, rev 28 14:50, rev 27 14:24, rev 26 11:52, rev 25 10:34, rev 24 10:18, rev 23 09:52, rev 22 09:34, rev 21 09:20, rev 20 06:43, rev 19 04:58, rev 18 03:25, rev 17 27 Nov 02:48, rev 16 26 Nov 21:05, rev 15 18:58, rev 14 17:49, rev 13 16:07, rev 12 15:54, rev 11 15:34, rev 10 15:07, rev 9 14:42, rev 8 13:07, rev 7 11:58, rev 6 10:22, rev 5 09:54, rev 4 09:42, rev 3 09:20, rev 2 08:59, rev 1 08:31 UTC) · written by Claude on Chad's instruction (26 Nov) · **persistent record; update it as each item moves** · docs only.
 
 **What this is.** The record of every item in GPT's original brief, `docs/concepts/MOON-LRO-SCIENCE-BRIEF-GPT-2026-11-25.md`. It also covers the scope Chad added on 26 Nov: every page that shows the Moon. It is **not** the narrowed height proposal (`docs/concepts/MOON-LRO-SCIENCE-PROPOSAL.md` rev 2.1), which covered only the first release.
 
@@ -24,7 +24,7 @@ Rev 46 · 28 Nov 2026, 18:47 UTC (clock reading; rev 45 18:35, rev 44 17:41, rev
 | 5 | CRaTER radiation | **done: released and closed** (merge `ba41c8a`; 10 June 2026 event-count chart) |
 | 6 | LEND neutron and hydrogen products | **done: released and closed** (merge `25993bf`; south-polar archived-field record, 2011–2016) |
 | 7 | LAMP far-ultraviolet products | **done: released and closed** (merge `bc657d0`; south-polar far-UV albedo estimates, Sept 2009 – Sept 2010; one carried Sources wording note) |
-| 8 | Mini-RF radar products | **partly assessed**: proposal rev 2 with GPT for recheck (south-polar CPR mosaic; `docs/concepts/MOON-MINIRF-PROPOSAL.md`) |
+| 8 | Mini-RF radar products | **page preview with GPT**: D1–D8 accepted; branch `moon-minirf-ui`, candidate `a78fb50` (packet `reviews/2026-11-28-moon-minirf-ui-rc.md`) |
 | 9 | Science and trajectory pairing; observation footprints (requirements 5–7) | to assess, only where a selected example benefits |
 | 10a | Sky zoom-out textured Moon (Chad's wider scope) | **done and live** (release commit `1280c0d`, 27 Nov 2026; 51/51 served files match the reviewed manifest `15e96c52…`; later main has records only) |
 | 10b | Tides Moon (Chad's wider scope) | **closed decision: unchanged** |
@@ -429,7 +429,7 @@ Rev 46 · 28 Nov 2026, 18:47 UTC (clock reading; rev 45 18:35, rev 44 17:41, rev
 - **Open follow-up:** the editorial note above, carried into the next Sources edit (recorded under Status).
 - **Close-out (17:41 UTC):** 56/56 served again; branch `moon-lamp-ui` deleted on GitHub (fully contained); Mac review copies and Downloads copies staged in `_to_delete` for Chad's Trash; handover `reviews/2026-11-28-moon-lamp-handover.md`.
 
-## 8. Mini-RF radar products — partly assessed (proposal rev 2 with GPT for recheck)
+## 8. Mini-RF radar products — page preview with GPT (D1–D8 accepted)
 
 - **Brief asked:** radar observations and derived products. Signatures need product-specific interpretation: not every signal is ice.
 - **Chad's go (28 Nov):** "Go: assess Moon item 8, Mini-RF. Read the archive documentation, choose one suitable product and fetch a bounded sample, retaining and verifying each file with a checkpoint before the next acquisition. Return a docs-only feasibility assessment and proposal for GPT. Keep radar measurements separate from interpretations about ice or other materials, and state coverage and resolution limits. No page build, bulk acquisition, merge, deployment or hub change."
@@ -449,6 +449,14 @@ Rev 46 · 28 Nov 2026, 18:47 UTC (clock reading; rev 45 18:35, rev 44 17:41, rev
   - **R2:** native grid; one rounding to integer hundredths (rev 1's two-stage chain would change 63,920 readouts); file header, states, validation, clipping order, coordinates, pole, seam and 70°S boundary frozen; the existing science controller.
   - **R3:** `assess_minirf_2.py` (average ranks: Spearman unchanged to 4 d.p.; fail-closed checks; comment fixed) and `test_assess_minirf_2.py` 9/9; Fa & Eke (2018) read in full text on the publisher's page (§2.1, §2.4, §3.2.2, §4.1 opening, §5).
   - **Next:** GPT's recheck; then Chad's D1–D8 and a separate build go.
+- **Update (23:08 UTC, clock reading): GPT's rev 2 recheck filed (PASS for a page-only preview); Chad accepted D1–D8 and gave the build go; page preview with GPT. Branch only; nothing merged or deployed; no new acquisition.**
+  - GPT's recheck filed unchanged on main (`f281bed`): `reviews/2026-11-28-moon-minirf-proposal-rev2-gpt-recheck.md` (sha256 `e072d04b…77e25114`, equal to the Mac copy). R1–R3 closed; three build notes; independent full-plane sha256 `12bda4ca…ebe64`.
+  - **Chad (28 Nov):** "Accept D1–D8 under Mini-RF proposal rev 2. Go: build moon-minirf-ui, page-only preview, with GPT's three build notes and corrected seam wording. Return the exact candidate for GPT review. No new acquisition, merge, deployment or hub change."
+  - **Decisions recorded (D1–D8):** M1 south-polar CPR layer, off by default; the pinned 32 ppd south polar CPR mosaic as archived; native 1294 × 1294 lookup with one rounding to integer hundredths; fixed 0.25–0.85 scale, clipped ends labelled, readouts unclipped; §9.4 wording; S1 not shown; south only; Fa & Eke (2018) prerequisite satisfied.
+  - **Seam correction (GPT's note 1):** proposal rev 2 §9.3's "the seam is not a cell boundary" is wrong: the zero meridian lies between columns 647 and 648. The page and code now say so; longitude is normalised before trigonometry (0, 360, −360 one lookup); GPT's 80°S seam table is tested. The proposal stays as filed; the packet records the correction.
+  - **Candidate `a78fb50`** (branch `moon-minirf-ui` from `f281bed`): builder `build_minirf.py` (MRFC format 1 frozen, 192-byte header; plane equals GPT's sha256; anything but the exact ISIS null that is not an ordinary value stops the build), asset 1,032,247 B gzip; `test_build_minirf.py` 38/0 (every position recomputed in pure Python; stops reached past the pins); `break_build_minirf.py` 11/11; `moon-minirf-ui` 113/0; 29 of 29 page breaks caught. Affected Moon, Sky and Sun suites all 0 failed; animals-tab-ui 309/6, its moon.html byte pins only (release-candidate work).
+  - **Not in the preview (release-candidate work):** Sources entry and `sources.html` Details, REGISTER, the carried LAMP "included in" wording, Animals pins, served manifest, full validation.
+  - **Next:** GPT's preview review; then Chad's go for a release candidate.
 
 ---
 
@@ -541,7 +549,7 @@ Each stays `option` until Chad classifies it as "assess" or "not pursued", with 
 
 **Current handover:** `reviews/2026-11-28-moon-lamp-handover.md` (Project `claude/HANDOVER-MOON-AFTER-LAMP.md`).
 
-**Remaining open items after 7 (28 Nov):** 8 Mini-RF (assessed; proposal rev 2 with GPT for recheck); 9 (only inside the item it serves); 12a–c (options for Chad to classify); 11 (carried, summarised at close-out). Done: 1, 2, 3, 4, 5, 6, 7, 10a; 10b closed decision; 13 outside scope. After 8: classify 12a–c, then reconcile this whole checklist against the brief in a Moon close-out record for Chad's acceptance. Sun and Parker wait until then. Carried: the LAMP Sources wording note (next `sources.html` edit).
+**Remaining open items after 7 (28 Nov):** 8 Mini-RF (D1–D8 accepted; page preview `a78fb50` with GPT); 9 (only inside the item it serves); 12a–c (options for Chad to classify); 11 (carried, summarised at close-out). Done: 1, 2, 3, 4, 5, 6, 7, 10a; 10b closed decision; 13 outside scope. After 8: classify 12a–c, then reconcile this whole checklist against the brief in a Moon close-out record for Chad's acceptance. Sun and Parker wait until then. Carried: the LAMP Sources wording note (next `sources.html` edit).
 
 ## Change log
 
@@ -591,3 +599,4 @@ Each stays `option` until Chad classifies it as "assess" or "not pursued", with 
 - Rev 44 (28 Nov 2026, 17:41 UTC): §7 closed (status, records, decisions, carried wording note, not-pursued list); §11 limits for 7; summary row, order of work, current handover and remaining-items line updated; change log put back in order (revs 40–43 had been entered newest first). No other item moved.
 - Rev 45 (28 Nov 2026, 18:35 UTC): §8 assessed on Chad's go (south polar CPR mosaic; four checkpointed acquisitions); proposal rev 1 with GPT (`docs/concepts/MOON-MINIRF-PROPOSAL.md`; evidence `docs/research/moon-minirf/`). No other item moved.
 - Rev 46 (28 Nov 2026, 18:47 UTC): §8: GPT's rev 1 review filed (REVISE BEFORE BUILD); proposal rev 2 (R1–R3) with GPT for recheck. No other item moved.
+- Rev 47 (28 Nov 2026, 23:08 UTC): §8: GPT's rev 2 recheck filed (PASS for a preview); Chad's D1–D8 and build go; seam wording corrected; page preview `a78fb50` with GPT. No other item moved.
