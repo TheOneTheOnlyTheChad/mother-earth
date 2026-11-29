@@ -1,6 +1,6 @@
 # Moon globe and LRO science — spec checklist
 
-Rev 51 · 29 Nov 2026, 05:31 UTC (clock reading; rev 50 05:19, rev 49 05:04, rev 48 04:50, rev 47 28 Nov 23:08, rev 46 18:47, rev 45 18:35, rev 44 17:41, rev 43 17:36, rev 42 17:08, rev 41 11:25, rev 40 10:11, rev 39 10:00, rev 38 06:33, rev 37 05:58, rev 36 05:21, rev 35 04:37, rev 34 04:09, rev 33 01:50, rev 32 27 Nov 21:02, rev 31 18:20, rev 30 16:37, rev 29 16:21, rev 28 14:50, rev 27 14:24, rev 26 11:52, rev 25 10:34, rev 24 10:18, rev 23 09:52, rev 22 09:34, rev 21 09:20, rev 20 06:43, rev 19 04:58, rev 18 03:25, rev 17 27 Nov 02:48, rev 16 26 Nov 21:05, rev 15 18:58, rev 14 17:49, rev 13 16:07, rev 12 15:54, rev 11 15:34, rev 10 15:07, rev 9 14:42, rev 8 13:07, rev 7 11:58, rev 6 10:22, rev 5 09:54, rev 4 09:42, rev 3 09:20, rev 2 08:59, rev 1 08:31 UTC) · written by Claude on Chad's instruction (26 Nov) · **persistent record; update it as each item moves** · docs only.
+Rev 52 · 29 Nov 2026, 05:39 UTC (clock reading; rev 51 05:31, rev 50 05:19, rev 49 05:04, rev 48 04:50, rev 47 28 Nov 23:08, rev 46 18:47, rev 45 18:35, rev 44 17:41, rev 43 17:36, rev 42 17:08, rev 41 11:25, rev 40 10:11, rev 39 10:00, rev 38 06:33, rev 37 05:58, rev 36 05:21, rev 35 04:37, rev 34 04:09, rev 33 01:50, rev 32 27 Nov 21:02, rev 31 18:20, rev 30 16:37, rev 29 16:21, rev 28 14:50, rev 27 14:24, rev 26 11:52, rev 25 10:34, rev 24 10:18, rev 23 09:52, rev 22 09:34, rev 21 09:20, rev 20 06:43, rev 19 04:58, rev 18 03:25, rev 17 27 Nov 02:48, rev 16 26 Nov 21:05, rev 15 18:58, rev 14 17:49, rev 13 16:07, rev 12 15:54, rev 11 15:34, rev 10 15:07, rev 9 14:42, rev 8 13:07, rev 7 11:58, rev 6 10:22, rev 5 09:54, rev 4 09:42, rev 3 09:20, rev 2 08:59, rev 1 08:31 UTC) · written by Claude on Chad's instruction (26 Nov) · **persistent record; update it as each item moves** · docs only.
 
 **What this is.** The record of every item in GPT's original brief, `docs/concepts/MOON-LRO-SCIENCE-BRIEF-GPT-2026-11-25.md`. It also covers the scope Chad added on 26 Nov: every page that shows the Moon. It is **not** the narrowed height proposal (`docs/concepts/MOON-LRO-SCIENCE-PROPOSAL.md` rev 2.1), which covered only the first release.
 
@@ -29,9 +29,9 @@ Rev 51 · 29 Nov 2026, 05:31 UTC (clock reading; rev 50 05:19, rev 49 05:04, rev
 | 10a | Sky zoom-out textured Moon (Chad's wider scope) | **done and live** (release commit `1280c0d`, 27 Nov 2026; 51/51 served files match the reviewed manifest `15e96c52…`; later main has records only) |
 | 10b | Tides Moon (Chad's wider scope) | **closed decision: unchanged** |
 | 11 | Verification limits (requirement 8) | open record; carried with every item |
-| 12a | Higher-resolution LOLA grids | **assessed (docs only), rev 2 with GPT for recheck**: `docs/concepts/MOON-LOLA-HIRES-ASSESSMENT.md`; 12b and 12c queued |
-| 12b | Individual LOLA laser-return views | option |
-| 12c | Terrain displacement (requirement 4) | option |
+| 12a | Higher-resolution LOLA grids | **assessed (docs only); rev 2 PASS (GPT recheck); recommended B "assess further", §5 step 1 (metadata only) next, awaiting Chad's go; paused; no height or count image fetched** (`docs/concepts/MOON-LOLA-HIRES-ASSESSMENT.md`) |
+| 12b | Individual LOLA laser-return views | option; queued for its own bounded assessment |
+| 12c | Terrain displacement (requirement 4) | option; queued for its own bounded assessment |
 | 13 | Current LRO prediction or position | outside scope |
 
 ## 1. Existing appearance, orientation, polar disclosure, lighting, dated LRO path — done: preserved
@@ -552,6 +552,7 @@ Each stays `option` until Chad classifies it as "assess" or "not pursued", with 
 **Update (29 Nov 2026, 05:19 UTC, clock reading).** Chad, relaying GPT's recommendation: assess all three, one at a time, 12a first; assessment does not commit to a build; 12b and 12c queued for their own bounded assessments; then the full checklist reconciliation for his acceptance before Sun/Parker.
 - **12a assessed (docs only, retained sources):** `docs/concepts/MOON-LOLA-HIRES-ASSESSMENT.md` rev 1, evidence `docs/research/moon-12a/`. The globe's limits are its textures (height colour picture 2048 × 1024; science textures 2880 × 1440, about 3.8 km rows) and the screen (about 1.45 km a pixel at the closest zoom), against the live 0.25° (7.6 km) grid. On the retained 240 m polar DEM, 7.68 → 3.84 km adds 266 m RMS of relief (308 m by 1.92 km). Recommended to Chad: B, a global 8 px/deg grid from `LDEM_16_FLOAT` (one bounded acquisition on his go, after GPT); D (polar cap from the retained DEM) and A (not pursued) legitimate. With GPT for review.
 - **Update (05:31 UTC, clock reading): rev 2 with GPT for recheck. Docs only; no acquisition.** GPT's rev 1 review filed unchanged (`reviews/2026-11-29-moon-12a-assessment-rev1-gpt-review.md`, sha256 `9ac896a0…aaad31`, equal to the Mac copy): calculations PASS (polar RMS and relief counts reproduced independently); revise the interpretation and the acquisition/cost wording; favours B "assess further" after the corrections. Chad: revise docs only, no acquisition or build; 12b and 12c stay queued. Rev 2: no universal screen limit (1.45 km tied to one setup); the square polar proxy kept apart from the live 0.25° cells; nested RMS in quadrature (about 156 m beyond 3.84 km); visibility stated as a hypothesis; a bounded plan for B (labels first, then `ldem_16_float.img` 66,355,200 B and `ldec_16.img`, inferred 33,177,600 B, one at a time with per-file checkpoints and a stop rule); the 7.1 MB figure is the numeric plane only.
+- **Update (05:39 UTC, clock reading): rev 2 PASS; 12a paused at the thread close-out.** GPT's rev 2 recheck filed unchanged (`reviews/2026-11-29-moon-12a-assessment-rev2-gpt-recheck.md`, sha256 `d5485459…b49cd2`, equal to the Mac copy): all four points closed; no further docs revision needed; **recommends B, assess further, with §5 step 1 only authorised next** and a separate owner go for step 2 after the metadata report (the 33,177,600 B count-file size and the ~99.5 MB total are not verified facts yet). D and A stay legitimate. GPT's suggested owner line (not Chad's approval): "Classify 12a as B, assess further. Go for §5 step 1 only…". Chad (relaying GPT): pause 12a; close out and hand over; no further assessment or acquisition in this thread. **No height or count image has been fetched.** Assessment rev 2 unchanged (sha256 `c5359cac…9b23a3`).
 - **12b, 12c:** queued, not started.
 
 ## 13. Current LRO prediction or position — outside scope
@@ -564,9 +565,9 @@ Each stays `option` until Chad classifies it as "assess" or "not pursued", with 
 1. **Diviner:** assessment and proposal first, not a build. *(26 Nov: released, merge `0622e80`; item 3 done and closed.)*
 2. Then the remaining items **one at a time**, in the order Chad chooses. *(27 Nov: item 4, LROC Apollo 11, released, merge `8e7d262`; item 5, CRaTER, released, merge `ba41c8a`. 28 Nov: item 6, LEND, released, merge `25993bf`; item 7, LAMP, released, merge `bc657d0`.)*
 
-**Current handover:** `reviews/2026-11-28-moon-lamp-handover.md` (Project `claude/HANDOVER-MOON-AFTER-LAMP.md`).
+**Current handover:** `reviews/2026-11-29-moon-handover-after-minirf.md` (Project `claude/HANDOVER-MOON-AFTER-MINIRF.md`); it supersedes `reviews/2026-11-28-moon-lamp-handover.md`.
 
-**Remaining open items after 8 (29 Nov):** 9 (only inside the item it serves); 12a–c (options for Chad to classify); 11 (carried, summarised at close-out). Done: 1, 2, 3, 4, 5, 6, 7, 8, 10a; 10b closed decision; 13 outside scope. Next: Chad classifies 12a–c, then this whole checklist is reconciled against the brief in a Moon close-out record for Chad's acceptance. Sun and Parker wait until then. The LAMP Sources wording note is closed (released with item 8).
+**Remaining open items after 8 (29 Nov):** 9 (only inside the item it serves); 12a–c (options for Chad to classify); 11 (carried, summarised at close-out). Done: 1, 2, 3, 4, 5, 6, 7, 8, 10a; 10b closed decision; 13 outside scope. 12a: assessed, rev 2 PASS, B step 1 recommended and awaiting Chad's go (paused 29 Nov). 12b and 12c: queued for their own bounded assessments. Then this whole checklist is reconciled against the brief in a Moon close-out record for Chad's acceptance. Sun and Parker wait until then. The LAMP Sources wording note is closed (released with item 8).
 
 ## Change log
 
@@ -621,3 +622,4 @@ Each stays `option` until Chad classifies it as "assess" or "not pursued", with 
 - Rev 49 (29 Nov 2026, 05:04 UTC): §8 released and closed (merge `ad0dff9`, 57/57 served, live check); summary row and remaining-items line updated; LAMP wording note closed. No other item moved.
 - Rev 50 (29 Nov 2026, 05:19 UTC): §8 GPT's release review filed; §12 12a assessed (docs only) and with GPT; 12b and 12c queued. No other item moved.
 - Rev 51 (29 Nov 2026, 05:31 UTC): §12 GPT's 12a review filed; assessment rev 2 with GPT for recheck. No other item moved.
+- Rev 52 (29 Nov 2026, 05:39 UTC): §12 GPT's 12a rev 2 recheck filed (PASS); 12a paused awaiting Chad's go for B step 1; 12b, 12c queued; current handover and remaining-items line updated (thread close-out). No other item moved.

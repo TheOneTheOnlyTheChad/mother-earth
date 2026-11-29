@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 29 Nov 2026
 
+## 29 Nov 05:39 UTC (clock reading) — **Thread close-out: Mini-RF live and closed; 12a rev 2 PASS, paused awaiting Chad's go for B step 1; handover written** — Mini-RF thread
+- GPT's 12a rev 2 recheck filed unchanged: `reviews/2026-11-29-moon-12a-assessment-rev2-gpt-recheck.md` (`d5485459…b49cd2`, equal to the Mac copy). PASS; recommends B with §5 step 1 (metadata only) next, step 2 on a separate go. Nothing acquired.
+- Mini-RF live check at close-out: 57/57 of the reviewed manifest (`2b7c5b8f…`, fetched from the live site and hash-checked first) at 05:38:50 UTC in the browser pane.
+- Branch `moon-minirf-ui`: gone from GitHub (`git ls-remote`); stale local tracking ref removed. Other workstreams' 7 branches untouched.
+- Checklist rev 52; START-HERE live line and lessons; HANDOVER line; handover `reviews/2026-11-29-moon-handover-after-minirf.md` (Project `claude/HANDOVER-MOON-AFTER-MINIRF.md`). Mac synced preserve-first (`_sync-preserved/moon-closeout-20261129T0542Z/`); transfer files and superseded review copies staged for Chad's Trash (handover §8).
+
 ## 29 Nov 05:31 UTC (clock reading) — **Moon 12a assessment rev 2 with GPT for recheck (docs only)** — Mini-RF thread
 - GPT's 12a review filed unchanged: `reviews/2026-11-29-moon-12a-assessment-rev1-gpt-review.md` (`9ac896a0…aaad31`, equal to the Mac copy). Calculations PASS; conclusions and acquisition/cost wording revised.
 - `docs/concepts/MOON-LOLA-HIRES-ASSESSMENT.md` rev 2: no universal screen limit; polar square-block proxy kept apart from the live grid; 156 m incremental RMS beyond 3.84 km; bounded two-product acquisition plan for B (labels first; nothing fetched); numeric-plane estimate separated from page cost. Checklist rev 51. 12b and 12c queued. Live page unchanged.
