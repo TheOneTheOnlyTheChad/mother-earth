@@ -1,0 +1,25 @@
+{
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "zlib": "1.3"
+ },
+ "full (every frame)": {
+  "points": 163481,
+  "segments": 28226,
+  "round_trip": "ok",
+  "raw_bytes": 2565783,
+  "gzip9_bytes": 1805555,
+  "raw_sha256": "b6ae7f8cc5bfe8e6b7986513a2e4db3ab048a61cc6339e71f64190ad201e6bc6",
+  "header_bytes": 652
+ },
+ "thinned (frames i % 28 == 0)": {
+  "points": 5813,
+  "segments": 3297,
+  "round_trip": "ok",
+  "raw_bytes": 101045,
+  "gzip9_bytes": 74922,
+  "raw_sha256": "6f14621813aad8040b6627d69447bee8d7260eab46cb280cd3a06529e46cc8b0",
+  "header_bytes": 650
+ }
+}

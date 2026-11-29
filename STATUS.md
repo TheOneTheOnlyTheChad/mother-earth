@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 29 Nov 2026
 
+## 29 Nov 17:33 UTC (clock reading) — **Moon 12b proposal rev 1 with GPT (docs only; retained sources; no acquisition, UI build or deployment)** — Moon thread after 12a
+- GPT's step-2 review filed unchanged: `reviews/2026-11-29-moon-12b-step2-measured-gpt-review.md` (sha256 `6bc29e07…6b412c`, equal to the Mac copy). PASS for feasibility and a docs-only proposal; payload and interpretation corrections required.
+- Chad's go: "Go: prepare the docs-only 12b proposal using the retained 2013 pass, with optional C wording. Apply GPT's payload/gap and interpretation corrections and carry the endpoint caveat. No new acquisition, UI build or deployment; keep 12c queued."
+- `docs/concepts/MOON-LOLA-RDR-PROPOSAL.md` rev 1: off-by-default points for orbit 18700 (4 Aug 2013, 16:12–16:58 UTC), one frame in 28, no lines, height colours, nearest-shot readout, June-path note, C in Sources only; D1–D8.
+- `docs/research/moon-12b/payload_12b.py` + `payload-132161507.json`: thinned 5,813 points, 3,297 segments, 101,045 B raw, 74,922 B gzip (Python 3.13.18, zlib 1.3); full 1,805,555 B gzip; exact round trip against an independent reference; 8/8 synthetic checks, including the review's two faults rejected.
+- Assessment rev 3.1: checkpoint times as recorded (17:15:03Z, 17:19:10Z); differences without assigned cause; bounding extent; prototype payload figures marked superseded.
+- Next: GPT's review, then Chad's decisions D1–D8.
+
 ## 29 Nov 17:21 UTC (clock reading) — **Moon 12b step 2 measured; assessment rev 3 with GPT. No build, merge, deployment or hub change; no extra orbit** — Moon thread after 12a
 - Chad saved the browser prompts at the Mac (small-file bundle; file 1). File 2 landed without a prompt.
 - Retained in `_source-data/moon-lro-science-12b/` with a checkpoint per file (`checkpoints.jsonl`, 2 lines, `0693156f…`): `lolardr_261610003.dat` 50,247,680 B `1366533c…f528d7` (seq 1, 17:14 UTC); `lolardr_132161507.dat` 50,971,648 B `0dc7f7f1…ec5d0b` (seq 2, after file 1 was rehashed). Pane, Mac download and retained copy agree for each. No publisher checksum.

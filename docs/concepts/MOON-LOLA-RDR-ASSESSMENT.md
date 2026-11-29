@@ -15,7 +15,7 @@ Rev 3 (measured) · 29 Nov 2026, 17:21 UTC (19:21 SAST; clock reading; rev 2 14:
 | Bytes (label rows × 256) | 50,247,680 = 196,280 × 256 | 50,971,648 = 199,108 × 256 |
 | sha256 (pane = Mac download = retained copy) | `1366533ca2ee44e24ada67b47734c43c16e8ed6140bd3dc548a1701c56f528d7` | `0dc7f7f1a3ad5fdc41fa753e29abdc962a725b09a5e92c81b7cc092832ec5d0b` |
 | Labels | PDS3 `c73fcdcb…`, PDS4 `ac206b2b…` (`urn:…:lolardr_261610003_dat` v1.0) | PDS3 `b588175a…`, PDS4 `7056cf57…` (`urn:…:lolardr_132161507_dat` v1.0) |
-| Checkpoint | seq 1, 17:14 UTC | seq 2, after file 1's retained copy was rehashed |
+| Checkpoint | seq 1, recorded 17:15:03Z | seq 2, recorded 17:19:10Z, after file 1's retained copy was rehashed |
 
 - **Retained:** the Mac's `_source-data/moon-lro-science-12b/`: both `.dat` files, both labels in each form, and `lolardr.fmt` (`62855a24…`).
 - **No publisher checksum** was found in the PDS3 labels, the PDS4 labels or the volume root. Hash agreement shows transfer identity only.
@@ -73,7 +73,7 @@ The supplementary script `step2_extra.py` (`bb6b280e…`) imports the frozen rul
 | 5 | 27,055 | −4,238 to +5,925 | 58.8 |
 
 - **Spacing** is measured within continuous segments only (3,026 to 9,693 segments per detector). It runs 55.0–65.7 m, consistent with about 57 m per frame.
-- **Extent:** 87.7°S to 4.3°N. No point falls in the withheld north cap.
+- **Extent:** a bounding range of 87.7°S to 4.3°N, with one point north of the equator; not continuous coverage. No point falls in the withheld north cap.
 - **Transmit fields:**
   - 120,846 frames show a transmit offset of 9.67–9.71 ms after T0. The format's text says "roughly 9.4872 ms"; the measured value is about 0.2 ms later.
   - The other 78,262 frames sit at T0 with width 0 and the transmit-edge bits set.
@@ -83,11 +83,11 @@ The supplementary script `step2_extra.py` (`bb6b280e…`) imports the frozen rul
   - **median +0.4 m**, mean +5.7 m, SD 140 m;
   - 5th–95th percentile −214 to +237 m; 1st–99th −387 to +384 m;
   - 1,344 points differ by more than 500 m and 29 by more than 1 km.
-  - The spread is what one sample point against a 3.8 km cell average would show on rough terrain. Processing versions, point-versus-cell support and relief within a cell all differ.
-  - By latitude band the medians run −2.3 to +1.5 m.
-- **Payload** (measured; `step2-extra.json`). Each point is time offset, detector, latitude and longitude at 10⁻⁶°, and height in metres, at 15 B per point, plus a segment-start list:
+  - These are the measured differences. Relief within a cell and processing differences may contribute; their individual contributions have not been separated, and no accuracy bound or "normal" spread is claimed. Point heights are not adjusted.
+  - In the well-populated southern bands the medians run −2.3 to +1.5 m. One usable point lies north of the equator (−41 m); the extent 87.7°S–4.3°N is a bounding range, not continuous coverage.
+- **Payload (prototype estimates with placeholder segment lists; superseded).** GPT found that `step2_extra.py` wrote zeros for the segment list and broke thinned segments only on index steps. The round-trippable measurement is in the proposal (`MOON-LOLA-RDR-PROPOSAL.md` §4): thinned 101,045 B raw, 74,922 B gzip, 3,297 segments; full 2,565,783 B raw, 1,805,555 B gzip. The original figures (`step2-extra.json`): Each point is time offset, detector, latitude and longitude at 10⁻⁶°, and height in metres, at 15 B per point, plus a segment-start list:
   - **all usable:** 163,481 points, 28,226 segments, 2,565,119 B raw, **1,764,876 B gzip**;
-  - **one frame in 28 (about 1.6 km):** 5,813 points, 1,106 segments, 91,619 B raw, **69,631 B gzip**.
+  - **one frame in 28 (about 1.6 km; up to five detector returns at each kept frame):** 5,813 points, 1,106 segments, 91,619 B raw, **69,631 B gzip**.
   - Rendering cost on the globe is not measured.
 
 ### M6. What this means for the options
@@ -323,3 +323,4 @@ Then a measured assessment goes to GPT and Chad. No build go before that.
   - R3: the June result narrowed to orbit 76313; two kinds of C wording.
   - Step-2 files and budget unchanged.
 - Rev 3 (29 Nov 2026, 17:21 UTC): step 2 acquired and measured (two files, retained, checkpointed); execution notes applied (`rdr_diag.py` rev 2.1); GPT's rev 2 recheck filed. Results in §M. Rev 2 text kept below §M as the record.
+- Rev 3.1 (29 Nov 2026): GPT's step-2 review filed; corrections applied in §M: checkpoint times as recorded, measured differences without an assigned cause, bounding extent, payload figures marked as placeholder prototypes and superseded by the proposal's round-trip measurement.
