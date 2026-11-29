@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 29 Nov 2026
 
+## 29 Nov 13:54 UTC (clock reading) — **Thread close-out after 12a: handover written** — Moon thread after Mini-RF
+- Live = merge `33b5c3c` (12a), 59/59 served at 13:43:39 UTC; hub untouched (0.6.25).
+- Branch `moon-lola8-ui` deleted on GitHub (contained in main); other workstreams' 7 branches untouched; local `main` only, clean.
+- Mac: synced preserve-first; this thread's review copies and transfer files staged in `_to_delete/moon-12a-lola8-to-trash-20261129/`; Downloads copies (each equal to the retained originals in `_source-data/moon-lro-science-12a/`) in `~/Downloads/_to_delete-moon-12a/`. Not emptied.
+- Handover `reviews/2026-11-29-moon-handover-after-12a.md` (Project `claude/HANDOVER-MOON-AFTER-12A.md`); checklist rev 58. Next on Chad's go: 12b (docs-only assessment), then 12c, then the Moon close-out.
+
 ## 29 Nov 13:46 UTC (clock reading) — **MOON 12a / P2 RELEASED** (page only; no hub change) — Moon thread after Mini-RF
 - GPT's release review: PASS for exactly `1db31a8`, filed unchanged. Chad's own line: "Approve: release Moon 12a P2 finer height from moon-lola8-ui at 1db31a8d2ea195e51efba9e55e3a7193d23a5eb3 to main, page only; no hub deployment."
 - Merge `33b5c3c` (`--no-ff`; main held records only since the candidate's base), pushed 13:40:40 UTC. 59 of 59 served files match the reviewed manifest (`a57bff95…`) at 13:43:39 UTC. Live check passed: off with no request; two requests on entry (exact sizes); named cells equal the approved file; 2880 × 1440 picture; temperature and back with no new request; lighting restored; Sources section live.
