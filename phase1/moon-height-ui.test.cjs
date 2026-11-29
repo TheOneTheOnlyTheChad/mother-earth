@@ -269,6 +269,23 @@ const near = (a, b, tol = 30) => a.every((v, k) => Math.abs(v - b[k]) <= tol);
     ok(`E narrow ${w} px: nothing past the right edge with height on`, o.worst === 0 && o.sw <= o.W, o);
     await ctx.close(); }
 
+  // ---- F (release candidate): the Sources section and the Moon page's source line say what is shown, and nothing more
+  { const { ctx, p } = await mk();
+    await p.goto(BASE + '/sources.html', { waitUntil: 'domcontentloaded' });
+    const sec = await p.evaluate(() => { const h = document.getElementById('moonheight'); if (!h) return null; let t = h.textContent, n = h.nextElementSibling; while (n && n.tagName !== 'H2') { t += '\n' + n.textContent; n = n.nextElementSibling; } return t; });
+    ok('F sources.html#moonheight exists once', !!sec && (await p.evaluate(() => document.querySelectorAll('#moonheight').length)) === 1);
+    const need = ['LDEM_16_FLOAT', 'V3.1', 'ldem_16_float::1.0', '0.125° cell', '2 × 2 block', 'A finer grid is not a measure of accuracy', 'count grid for this resolution is product version V3.0', 'nothing on this page uses it',
+      'LDEM_4_FLOAT</code> V3.0', 'about 89 m', 'Individual readouts can change by more', 'Neither product is shown here to be more accurate', 'not been re-examined for V3.1', 'c6b790f1…a432', '6,933,600 bytes', '2,127,537 bytes', '2880 × 1440', 'rounded half to even', 'device’s graphics'];
+    const html = await p.evaluate(() => { const h = document.getElementById('moonheight'); let t = h.outerHTML, n = h.nextElementSibling; while (n && n.tagName !== 'H2') { t += n.outerHTML; n = n.nextElementSibling; } return t; });
+    const miss = need.filter(x => !html.includes(x) && !(sec || '').includes(x));
+    ok('F sources.html#moonheight names V3.1, the reduction, the changed scale and version, the counts as unused, the V3.0 reason for withholding, the hashes, sizes and device check', miss.length === 0, miss);
+    ok('F sources.html#moonheight makes no accuracy or ice claim and has no NaN/undefined', !/more accurate than|improved accuracy|higher accuracy|\bNaN\b|undefined/i.test(sec.replace('Neither product is shown here to be more accurate', '')), sec.slice(0, 200));
+    await p.goto(BASE + '/moon.html', { waitUntil: 'domcontentloaded' });
+    const li = await p.evaluate(() => [...document.querySelectorAll('li')].map(l => l.textContent).find(t => /^Height \(optional\)/.test(t)) || '');
+    ok('F moon.html source line names LDEM_16_FLOAT V3.1 and the 0.125° averaging, not V3.0', /LDEM_16_FLOAT/.test(li) && /V3\.1/.test(li) && /0\.125° cell/.test(li) && !/LDEM_4_FLOAT/.test(li), li.slice(0, 200));
+    ok('F moon.html links Details to sources.html#moonheight', (await p.evaluate(() => document.querySelectorAll('a[href="sources.html#moonheight"]').length)) >= 1);
+    await ctx.close(); }
+
   await b.close();
   console.log(`moon-height-ui: ${pass} passed, ${fail} failed${BREAK ? ' (BREAK=' + BREAK + ')' : ''}`);
   process.exit(fail ? 1 : 0);
