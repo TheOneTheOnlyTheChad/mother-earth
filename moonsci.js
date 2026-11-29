@@ -1,5 +1,5 @@
 /* Moon science layers (moon.html): "What LRO measured: height" (LOLA), "What LRO measured: brightness temperature" (Diviner), the
- * south-polar neutron record (LEND) and the south-polar far-UV albedo (LAMP). All four optional, off by default, not live. One coordinator (MoonScience) owns what is on the
+ * south-polar neutron record (LEND), the south-polar far-UV albedo (LAMP) and the south-polar radar CPR (Mini-RF). All five optional, off by default, not live. One coordinator (MoonScience) owns what is on the
  * globe; each layer owns its own data; only one is shown at a time.
  *
  * Height (MOON-LRO-SCIENCE-PROPOSAL rev 2.1; released 26 Nov 2026). Source: LOLA LDEM_4_FLOAT V3.0 (NASA PDS, DOI 10.17189/tnyt-7007):
@@ -19,7 +19,7 @@
  * the checked grid: one fixed ramp, one fixed scale per mode (noon 281-395 K, midnight 70-105 K), no valid data in a dark neutral
  * hatch, withheld in a flat light neutral.
  *
- * Transitions (proposal §5, GPT's note 2). active is none, height, temp-noon, temp-mid, lend or lamp. The lighting state is saved ONCE, on
+ * Transitions (proposal §5, GPT's note 2). active is none, height, temp-noon, temp-mid, lend, lamp or minirf. The lighting state is saved ONCE, on
  * entering science mode, and kept across any switch between height, temperature (noon <-> midnight), the neutron record and the far-UV albedo. While a new map loads and is checked, the shown map stays.
  * On success the texture is swapped in one call. On failure or cancel nothing changes (a radio button that asked for the failed mode
  * goes back to the mode shown). Leaving science mode (the active layer's own button) brings the picture back and restores "Lit as now"
@@ -47,6 +47,19 @@
  * not quantified and no shift is applied. The whole file is checked before anything is shown: gzip and raw pins, every header field,
  * the source hashes, the payload hash and every cell. Each texture pixel south of 80 S takes its centre's latitude and longitude, the
  * reading-B inverse and the nearest 960 m cell; no interpolation. */
+/* South-polar radar circular polarization ratio (MOON-MINIRF-PROPOSAL rev 2 §9, Chad's D1-D8, GPT's rev 2 recheck build notes 1-3). Source:
+ * LRO Mini-RF south polar CPR mosaic, 32 pixels per degree (LROMRF_0005 lsz_xxxxx_3cp_pfu_90s000_v1, LRO-L-MRFLRO-5-CDR-MOSAIC-V1.0, DOI
+ * 10.17189/1520645), 12.6 cm (S band), polar stereographic, about 948 m grid spacing at the pole, 70-90 S. CPR compares same-sense with
+ * opposite-sense echo power; a ratio, not a fraction (values above 1 are kept). The mosaic was assembled from multiple acquisitions (label
+ * dates 2009-07-19 to 2011-01-11); per-pixel dates, contributions and weights are not established. Nothing here names ice, rock or any other
+ * material as the cause of a value. One file (phase1/moonsci/build_minirf.py), MRFC format 1: a 192-byte header and the native 1294 x 1294
+ * grid as u16 integer hundredths rounded ONCE from the archive value (65535 = no value in the archive mosaic). The whole file is checked
+ * before anything is shown: gzip and raw pins, every header field against this version's known values (the five float64 fields finite
+ * first), reserved bytes, both source hashes, the payload hash (in the header and pinned to GPT's independent plane) and every cell (the
+ * sentinel or 2..120; the sentinel everywhere centred north of 70 S; the count). Geometry: DSMAP rev 1.6 as printed, 1-based sample S and
+ * line L, x = (S - 647.5) * 0.9476 km, y = (647.5 - L) * 0.9476 km, longitude = atan2(x, y). Longitude wraps at 0/360; the zero meridian lies
+ * between columns 647 and 648, so points either side read adjacent cells (a difference there is not a wrap error). Each texture pixel south of
+ * 70 S takes the nearest archive cell; no interpolation. Only this layer's cap reaches 70 S; the other layers keep theirs. */
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -54,6 +67,7 @@
   const tbtn = $('mg-temp'), tcbtn = $('mg-temp-centre'), tleg = $('mg-temp-leg'), trd = $('mg-temp-read'), tmode = $('mg-temp-mode');
   const nbtn = $('mg-lend'), npbtn = $('mg-lend-pole'), ncbtn = $('mg-lend-centre'), nleg = $('mg-lend-leg'), nrd = $('mg-lend-read');
   const ubtn = $('mg-lamp'), upbtn = $('mg-lamp-pole'), ucbtn = $('mg-lamp-centre'), uleg = $('mg-lamp-leg'), urd = $('mg-lamp-read');
+  const rbtn = $('mg-minirf'), rpbtn = $('mg-minirf-pole'), rcbtn = $('mg-minirf-centre'), rleg = $('mg-minirf-leg'), rrd = $('mg-minirf-read');
   if (!hbtn || !hleg || !hrd) return;
   const TIMEOUT_MS = 15000;
   const hex = async buf => [...new Uint8Array(await crypto.subtle.digest('SHA-256', buf))].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -485,8 +499,138 @@
     },
   };
 
+  // ============================== south-polar radar CPR (Mini-RF) ==============================
+  const RF = { url: 'assets/moon/minirf/minirf-cpr-s-32ppd-R1.bin.gz?v=1', gzBytes: 1032247, gzSha: '7d5a09c89e2529e5e30987ef3f3530fe93a533df3056ce4adea957a5ed7d4f1f',
+    bytes: 3349064, sha: '1762a5b4b6029b38f2ad58116fc35f5e3666233489b4f336b1f2e37332cd9889' };
+  const RN = 1294, RNN = RN * RN, RHDR = 192, RSENT = 65535, RLO = 25, RHI = 85, RMIN = 2, RMAX = 120, RCOUNT = 1284859;
+  const RSC = 0.94760470075467, RS0 = 647.5, RL0 = 647.5, RRK = 1737.4, RCAP = -70;
+  const RSRC_I = 'bacf596e90c1cd9ede8f0fc78003189336738a09f7cb28b793fba54840897131', RSRC_L = '20fb269c86710761722c368165dee3265a67155c6ab1989845ef0210f29bb592';
+  const RPLANE = '12bda4ca6e9f065b9a514a07824f62d7a3a1a2430e0c3aeb8940ad03252ebe64';   // GPT's independent plane (rev 2 recheck)
+  // Fixed display scale 0.25-0.85 (Chad's D4): one perceptually ordered ramp (viridis, 9 stops), from the stored integer; stored <= 25 takes the
+  // first colour, stored >= 85 the last. Colour only, after the one rounding; the readout is never clipped. A display choice, not an ice threshold.
+  const RRAMP = ['#440154', '#472d7b', '#3b528b', '#2c728e', '#21918c', '#28ae80', '#5ec962', '#addc30', '#fde725'].map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
+  const RF_ = { grid: null, tex: null, revoked: 0, decodeMs: null, drawMs: null };
+  const rRgb = v => { if (v <= RLO) return RRAMP[0]; if (v >= RHI) return RRAMP[RRAMP.length - 1];
+    const t = (v - RLO) / (RHI - RLO) * (RRAMP.length - 1), k = Math.min(RRAMP.length - 2, Math.floor(t)), f = t - k;
+    return RRAMP[k].map((c, j) => Math.round(c + (RRAMP[k + 1][j] - c) * f)); };
+  /** Centre latitude and longitude (0..360) of archive cell (S, L), 1-based, by DSMAP rev 1.6 as printed. */
+  const rCentreLL = (S, L) => { const x = (S - RS0) * RSC, y = (RL0 - L) * RSC;
+    return [-90 + 2 * Math.atan(Math.hypot(x, y) / (2 * RRK)) * 180 / Math.PI, ((Math.atan2(x, y) * 180 / Math.PI) % 360 + 360) % 360]; };
+  /** Parse and check the page file (exported for the tests' malformed-file cases). Throws Why on anything unexpected. The page enforces the
+   *  known format-1 geometry and source range; it does not accept whatever the header says (GPT's build note 2). */
+  async function parseMinirf(raw) {
+    if (raw.byteLength !== RF.bytes || await hex(raw) !== RF.sha) throw new Why('the radar file failed its integrity check');
+    if (raw.byteLength !== RHDR + 2 * RNN) throw new Why('the radar file is not the expected size');
+    const dv = new DataView(raw), u8 = new Uint8Array(raw);
+    const want16 = [[4, 1], [6, RHDR], [8, RN], [10, RN], [12, 100], [14, RSENT], [16, RLO], [18, RHI], [20, RMIN], [22, RMAX]];
+    const want32 = [[24, RCOUNT], [28, 2 * RNN]];
+    // the five float64 fields are read once and must be finite before they are compared (a NaN fails every comparison)
+    const f64 = [32, 40, 48, 56, 64].map(o => dv.getFloat64(o, true)), wantF = [RSC, RS0, RL0, RRK, RCAP];
+    const fOk = f64.every(Number.isFinite) && f64.every((v, k) => v === wantF[k]);
+    if (String.fromCharCode(...u8.subarray(0, 4)) !== 'MRFC' || want16.some(([o, v]) => dv.getUint16(o, true) !== v) || want32.some(([o, v]) => dv.getUint32(o, true) !== v)
+      || !fOk || u8.subarray(72, 96).some(b => b !== 0) || shaAt(u8, 96) !== RSRC_I || shaAt(u8, 128) !== RSRC_L)
+      throw new Why('the radar file header is not the expected one');
+    const ph = await hex(raw.slice(RHDR));
+    if (ph !== shaAt(u8, 160) || ph !== RPLANE) throw new Why('the radar file failed its payload check');
+    const val = new Uint16Array(RNN), inside = new Uint8Array(RNN);
+    let n = 0;
+    for (let L = 1; L <= RN; L++) for (let S = 1; S <= RN; S++) {
+      const i = (L - 1) * RN + S - 1, v = dv.getUint16(RHDR + 2 * i, true), inCap = rCentreLL(S, L)[0] <= RCAP;
+      // every cell: the sentinel, or a stored value inside this version's source range; and nothing outside the 70 S cap
+      if (v !== RSENT && (!inCap || v < RMIN || v > RMAX)) throw new Why(`the radar file failed its cell check (line ${L}, sample ${S})`);
+      val[i] = v; inside[i] = inCap ? 1 : 0; n += v !== RSENT;
+    }
+    if (n !== RCOUNT) throw new Why('the radar file failed its cell count');
+    return { val, inside, n };
+  }
+  async function loadMinirf(signal) {
+    const t0 = performance.now();
+    const raw = await gunzipIfNeeded(await get(RF.url, signal), RF.gzBytes, RF.gzSha, 'radar');
+    if (signal.aborted) throw new Why('it took too long or was cancelled');
+    const g = await parseMinirf(raw);
+    RF_.decodeMs = Math.round(performance.now() - t0);
+    return g;
+  }
+  /** Nearest archive cell (proposal §9.3, GPT's build note 1). The longitude is wrapped to 0..360 BEFORE any trigonometry, so 0, 360 and -360
+   *  give one lookup (raw sin(2 pi) is not exactly 0 and would fall on the other side of the S = 647.5 tie). Under the adopted coordinates the
+   *  zero-longitude meridian lies between columns 647 and 648: points either side select adjacent cells, and a difference in their values is
+   *  not a wrap error. Ties go half up in S and L (the pole itself picks (648, 648)). No half-pixel shift. Returns { s: 'out' } north of 70 S,
+   *  off the grid, or in a cell centred north of 70 S; else { i, S, L, Sf, Lf }. */
+  function rLocate(lat, lng) {
+    if (!(lat <= RCAP)) return { s: 'out' };
+    const w = ((lng % 360) + 360) % 360, t = w * Math.PI / 180, r = 2 * RRK * Math.tan((90 + lat) * Math.PI / 360);
+    const Sf = r * Math.sin(t) / RSC + RS0, Lf = RL0 - r * Math.cos(t) / RSC, S = Math.floor(Sf + 0.5), L = Math.floor(Lf + 0.5);
+    if (!(S >= 1 && S <= RN && L >= 1 && L <= RN)) return { s: 'out' };
+    const i = (L - 1) * RN + S - 1;
+    if (rCentreLL(S, L)[0] > RCAP) return { s: 'out', S, L };
+    return { i, S, L, Sf, Lf };
+  }
+  const rState = (g, i) => g.val[i] === RSENT ? 'none' : 'shown';
+  async function drawMinirf(g, img) {
+    const t0 = performance.now();
+    const cv = document.createElement('canvas'); cv.width = TW; cv.height = TH;
+    const cx = cv.getContext('2d'); cx.drawImage(img, 0, 0, TW, TH);
+    const ROWS = 160, y0 = TH - ROWS, im = cx.getImageData(0, y0, TW, ROWS), d = im.data;   // texture rows 1280..1439: centres 70.0625 S .. 89.9375 S
+    // the same arithmetic as rLocate (wrapped longitude, then (r * sin) / scale), with the trigonometry done once per column and per row and the
+    // cell-centre cap test taken from the checked grid; the texture test compares every pixel with an independent lookup
+    const sn = new Float64Array(TW), cs = new Float64Array(TW);
+    for (let X = 0; X < TW; X++) { const t = ((((X + 0.5) / 8 - 180) % 360 + 360) % 360) * Math.PI / 180; sn[X] = Math.sin(t); cs[X] = Math.cos(t); }
+    for (let y = 0; y < ROWS; y++) {
+      const lat = 90 - (y0 + y + 0.5) / 8;
+      if (!(lat <= RCAP)) continue;
+      const r = 2 * RRK * Math.tan((90 + lat) * Math.PI / 360);
+      for (let X = 0; X < TW; X++) {
+        const S = Math.floor(r * sn[X] / RSC + RS0 + 0.5), L = Math.floor(RL0 - r * cs[X] / RSC + 0.5);
+        if (!(S >= 1 && S <= RN && L >= 1 && L <= RN)) continue;           // outside: the usual picture stays
+        const i = (L - 1) * RN + S - 1;
+        if (!g.inside[i]) continue;
+        const k = 4 * (y * TW + X), v = g.val[i];
+        const rgb = v !== RSENT ? rRgb(v) : HATCH_A[(((X + y) & 3) === 0) ? 1 : 0];
+        d[k] = rgb[0]; d[k + 1] = rgb[1]; d[k + 2] = rgb[2]; d[k + 3] = 255; } }
+    cx.putImageData(im, 0, y0);
+    const blob = await new Promise(res => cv.toBlob(res, 'image/png'));
+    cv.width = cv.height = 0;
+    if (!blob) throw new Why('the radar map could not be drawn');
+    RF_.drawMs = Math.round(performance.now() - t0);
+    return URL.createObjectURL(blob);
+  }
+  const two = v => Math.floor(v / 100) + '.' + String(v % 100).padStart(2, '0');   // integer hundredths -> "a.bc", as a string
+  const rCentre = (S, L) => { const [la, lo] = rCentreLL(S, L); return deg(la, 'N', 'S') + ', ' + deg(norm(lo), 'E', 'W'); };
+  function rText(loc, where) {
+    if (loc.s) return `${where}: outside this map. The Mini-RF south-polar mosaic covers 70–90°S; north of that the usual picture is shown.`;
+    const v = RF_.grid.val[loc.i], cell = `archive grid cell at sample ${loc.S}, line ${loc.L}, centred ${rCentre(loc.S, loc.L)}`;
+    if (v === RSENT) return `${where}: no value in the archive mosaic for this ${cell}; nothing is filled in.`;
+    return `${where}: circular polarization ratio (CPR) ${two(v)}`
+      + (v >= RHI ? ' (at or above the top of the colour scale: 0.85 or higher after rounding)' : v <= RLO ? ' (at or below the bottom of the colour scale: 0.25 or lower after rounding)' : '')
+      + ` · archived Mini-RF south-polar mosaic, 12.6 cm radar · ${cell}.`
+      + (v > 100 ? ' CPR is a ratio, not a fraction: values above 1 are possible and are shown as archived.' : '')
+      + ' Rounded once to 0.01; the rounding is not the accuracy. This ratio alone does not identify the material.';
+  }
+  const minirf = {
+    name: 'radar CPR',
+    async prepare(target, ctl) {
+      const made = [];
+      let g = RF_.grid;
+      if (!g) g = await loadMinirf(ctl.signal);
+      if (ctl.signal.aborted) throw new Why('it took too long or was cancelled');
+      let url = RF_.tex;
+      if (!url) { const img = await loadAppearance(ctl.signal); if (ctl.signal.aborted) throw new Why('it took too long or was cancelled'); url = await drawMinirf(g, img); made.push(url); }
+      const drop = () => { for (const u of made) { URL.revokeObjectURL(u); RF_.revoked++; } };
+      return { url, drop, keep: () => { RF_.grid = g; RF_.tex = url; } };
+    },
+    shown() { say(rrd, 'Sunlight is not drawn on the radar map, so “Lit as now” is off while it is shown. Use “Turn to the south pole” to bring the region into view; click it, or use “Read radar CPR at centre”, to read a value.'); },
+    hidden() { say(rrd, ''); },
+    failed(e) { say(rrd, 'Radar map could not be loaded: ' + (e instanceof Why ? e.message : 'an unexpected error') + '. ' + (MS.active ? 'The map shown is unchanged.' : 'The globe is unchanged.')); },
+    readAt(lat, lng, how) {
+      if (MS.active !== 'minirf' || !RF_.grid) return;
+      const loc = rLocate(lat, lng), where = deg(lat, 'N', 'S') + ', ' + deg(norm(lng), 'E', 'W') + ` (${how})`;
+      rdSet(rrd, rText(loc, where), loc.s ? { state: 'out', lat: String(lat), lng: String(lng), value: '', cell: '' }
+        : { state: rState(RF_.grid, loc.i), value: String(RF_.grid.val[loc.i]), cell: String(loc.i), s: String(loc.S), l: String(loc.L), lat: String(lat), lng: String(lng) });
+    },
+  };
+
   // ============================== the coordinator ==============================
-  const LAYER = { height, 'temp-noon': temp, 'temp-mid': temp, lend, lamp };
+  const LAYER = { height, 'temp-noon': temp, 'temp-mid': temp, lend, lamp, minirf };
   const MS = { active: null, saved: null, entry: null, pend: null, tok: 0, commits: 0 };
   /** Ask for a map. Pressing a layer's button while that map is shown leaves science mode; pressing it while it is loading cancels. */
   async function request(target) {
@@ -522,7 +666,7 @@
     const wasEarth = MS.saved && MS.saved.earth, entry = MS.entry;
     MS.active = null; MS.saved = null; MS.entry = null; paint();
     for (const L of new Set(Object.values(LAYER))) L.hidden();
-    if (wasEarth) say(LAYER[was] === height ? hrd : LAYER[was] === lend ? nrd : LAYER[was] === lamp ? urd : trd, `Earth view was closed while ${entry === 'height' ? 'height' : entry === 'lend' ? 'the neutron record map' : entry === 'lamp' ? 'the far-UV albedo map' : 'the temperature map'} was shown; “As seen from Earth now” can reopen it.`);
+    if (wasEarth) say(LAYER[was] === height ? hrd : LAYER[was] === lend ? nrd : LAYER[was] === lamp ? urd : LAYER[was] === minirf ? rrd : trd, `Earth view was closed while ${entry === 'height' ? 'height' : entry === 'lend' ? 'the neutron record map' : entry === 'lamp' ? 'the far-UV albedo map' : entry === 'minirf' ? 'the radar map' : 'the temperature map'} was shown; “As seen from Earth now” can reopen it.`);
   }
   const isTemp = t => t === 'temp-noon' || t === 'temp-mid';
   const radioMode = () => { const r = tmode && tmode.querySelector('input:checked'); return r && r.value === 'midnight' ? 'temp-mid' : 'temp-noon'; };
@@ -549,6 +693,10 @@
       ubtn.setAttribute('aria-pressed', String(a === 'lamp' || uLoad)); ubtn.setAttribute('aria-busy', String(uLoad));
       ubtn.textContent = uLoad ? 'Far-UV albedo: loading…' : a === 'lamp' ? 'Hide south-polar far-UV albedo (LAMP)' : 'Show south-polar far-UV albedo (LAMP)';
       uleg.hidden = a !== 'lamp'; if (upbtn) upbtn.hidden = a !== 'lamp'; if (ucbtn) ucbtn.hidden = a !== 'lamp'; }
+    if (rbtn) { const rLoad = pend === 'minirf';
+      rbtn.setAttribute('aria-pressed', String(a === 'minirf' || rLoad)); rbtn.setAttribute('aria-busy', String(rLoad));
+      rbtn.textContent = rLoad ? 'Radar CPR: loading…' : a === 'minirf' ? 'Hide south-polar radar CPR (Mini-RF)' : 'Show south-polar radar CPR (Mini-RF)';
+      rleg.hidden = a !== 'minirf'; if (rpbtn) rpbtn.hidden = a !== 'minirf'; if (rcbtn) rcbtn.hidden = a !== 'minirf'; }
     const g = $('mg-globe'); g.dataset.height = hLoad ? 'loading' : a === 'height' ? 'on' : 'off';
     g.dataset.science = a || 'none'; g.dataset.pending = pend || '';
   }
@@ -562,6 +710,9 @@
   if (ubtn) ubtn.addEventListener('click', () => { if (MS.active === 'lamp') leave(); else if (MS.pend && MS.pend.target === 'lamp') cancel(); else request('lamp'); });
   if (upbtn) upbtn.addEventListener('click', () => { const v = window.MoonGlobe && window.MoonGlobe.view(); if (v && window.MoonGlobe.point) window.MoonGlobe.point(-85, v.lng); });
   if (ucbtn) ucbtn.addEventListener('click', () => { const h = MG(), v = h && h.centre(); if (v) lamp.readAt(v.lat, v.lng, 'centre of view'); });
+  if (rbtn) rbtn.addEventListener('click', () => { if (MS.active === 'minirf') leave(); else if (MS.pend && MS.pend.target === 'minirf') cancel(); else request('minirf'); });
+  if (rpbtn) rpbtn.addEventListener('click', () => { const v = window.MoonGlobe && window.MoonGlobe.view(); if (v && window.MoonGlobe.point) window.MoonGlobe.point(-82, v.lng); });
+  if (rcbtn) rcbtn.addEventListener('click', () => { const h = MG(), v = h && h.centre(); if (v) minirf.readAt(v.lat, v.lng, 'centre of view'); });
   if (hcbtn) hcbtn.addEventListener('click', () => { const h = MG(), v = h && h.centre(); if (v) height.readAt(v.lat, v.lng, 'centre of view'); });
   if (tcbtn) tcbtn.addEventListener('click', () => { const h = MG(), v = h && h.centre(); if (v) temp.readAt(v.lat, v.lng, 'centre of view'); });
   const hookUp = setInterval(() => { const h = MG(); if (h) { clearInterval(hookUp); h.onClick((lat, lng) => { if (MS.active) LAYER[MS.active].readAt(lat, lng, 'clicked'); }); } }, 200);
@@ -581,4 +732,7 @@
     locate: uLocate, cellState: i => U.grid ? uState(U.grid, i) : null, text: (lat, lng) => U.grid ? uText(uLocate(lat, lng), 'here') : null,
     cell: i => U.grid ? { val: U.grid.val[i], nq: U.grid.nq[i], nin: U.grid.nin[i], hi: U.grid.hi[i] } : null,
     rgb: uRgb, thou, parse: buf => parseLamp(buf).then(g => g.shown), centre: uCentre };
+  window.MoonMinirf = { state: () => ({ cached: { grid: !!RF_.grid, tex: !!RF_.tex }, revoked: RF_.revoked, decodeMs: RF_.decodeMs, drawMs: RF_.drawMs }),
+    locate: rLocate, text: (lat, lng) => RF_.grid ? rText(rLocate(lat, lng), 'here') : null, val: i => RF_.grid ? RF_.grid.val[i] : null,
+    vals: () => RF_.grid ? Array.from(RF_.grid.val) : null, rgb: rRgb, two, centreLL: rCentreLL, parse: buf => parseMinirf(buf).then(g => g.n) };
 })();
