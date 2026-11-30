@@ -471,7 +471,9 @@ Rev 72 · 30 Nov 2026, 07:39 UTC (clock reading; rev 71 07:10, rev 70 06:32, rev
 
 ---
 
-## 9. Science and trajectory pairing; observation footprints — to assess, only where a selected example benefits
+## 9. Science and trajectory pairing; observation footprints — summarised at close-out
+
+- **Close-out summary (30 Nov 2026):** applied only inside the items it served. CRaTER (item 5) was paired and verified against the definitive ephemeris. LOLA June 2026 (12b) was found to have no usable returns for orbit 76313, so the displayed pass is dated 2013, with no synchronised marker. No footprint is shown or inferred anywhere. Diviner RDR footprints for 10–11 June 2026 were never assessed (a lead, not a finding). See `docs/concepts/MOON-LRO-SCIENCE-CLOSEOUT.md` §4. The text below is kept as written.
 
 - **Brief asked (requirements 5–7):**
   - Spacecraft position, nadir point and detector footprint are different things. Use source footprints or enough pointing metadata, and never infer a footprint from the drawn marker.
@@ -520,7 +522,9 @@ Rev 72 · 30 Nov 2026, 07:39 UTC (clock reading; rev 71 07:10, rev 70 06:32, rev
 - **Status:** deliberately left unchanged (proposal §0 and §7). On Tides the Moon is a reference picture in a computed model of the tide mechanism.
 - This is a closed decision, not an unfinished task. It reopens only if Chad asks.
 
-## 11. Verification limits — open record, carried with every item
+## 11. Verification limits — summarised at close-out; unresolved findings stay carried
+
+- **Close-out summary (30 Nov 2026):** `docs/concepts/MOON-LRO-SCIENCE-CLOSEOUT.md` §6 lists the limits common to every release and the unresolved findings carried beyond the Moon spec. Those findings are startup picking during the intro spin; moon-lit test flakiness; the 12b label-end convention; the 12a label extremes; Mini-RF archive observations; the 12c harness texture count; the idle render loop; the baseline exception suites; and 12a allocation and peak memory. The per-release text below is kept as written.
 
 - **Not verified for the height release:** a real phone, Safari, a screen reader, and a verified hardware graphics renderer.
 - **What was used instead:** headless Chrome with SwiftShader, at narrow widths 360, 390 and 721 px.
@@ -544,11 +548,11 @@ Rev 72 · 30 Nov 2026, 07:39 UTC (clock reading; rev 71 07:10, rev 70 06:32, rev
 
 | Option | What it is | Known facts | Decision needed |
 |---|---|---|---|
-| 12a Higher-resolution LOLA | finer gridded heights | `LDEM_16_FLOAT` V3.1 is 66,355,200 B; `LDEM_64_FLOAT` is 1,061,683,200 B (directory listing, SAMPLES §4); same data period | whether a finer grid is worth assessing (perhaps regionally, with item 4) |
+| 12a Higher-resolution LOLA | finer gridded heights | `LDEM_16_FLOAT` V3.1 is 66,355,200 B; `LDEM_64_FLOAT` is 1,061,683,200 B (directory listing, SAMPLES §4); same data period | **done: released and closed 29 Nov 2026** (B → P2: V3.1 at 0.125°, merge `33b5c3c`; `LDEM_64` not fetched) |
 | 12b Individual LOLA laser returns | point records (RDR) rather than a grid | **released and closed 30 Nov 2026** (merge `3685c6f` of `f7584e5`): one 2013 pass (orbit 18700), 5,813 returns in 2,070 frames (one frame in 28), embedded V3.1 comparison cell, LOLAPTS2 81,554 B gzip; June 2026 orbit 76313 has 0 usable returns of 981,400 slots (Sources wording C). Trail: assessment `docs/concepts/MOON-LOLA-RDR-ASSESSMENT.md` rev 3.1 → proposal `docs/concepts/MOON-LOLA-RDR-PROPOSAL.md` rev 2 → preview `reviews/2026-11-29-moon-lolapts-ui-preview.md` (GPT HOLD R1/R2) → fix `reviews/2026-11-30-moon-lolapts-ui-fix.md` (PASS) → RC `reviews/2026-11-30-moon-lolapts-release-rc.md` (PASS) → release `reviews/2026-11-30-moon-lolapts-release.md` | done; carried: startup picking during the intro spin, the unresolved 0.964 s label-end convention, moon-lit test flakiness |
 | 12c Terrain displacement | raising the sphere's surface by height | brief: state the exaggeration and measure performance; excluded from the height release (proposal §9) | **closed: assessed, not pursued for this release** (Chad, A, 30 Nov; B-1 offline evidence `reviews/2026-11-30-moon-12c-b1-results.md` with GPT's corrections; not a finding of technical infeasibility) — feasible with the pinned library from the released grid; under even lighting it shows relief only at the limb; true-scale changes difficult to see; stronger exaggeration chiefly altered the outline and shifted the texture; existing height colours remain the delivered height representation; no acquisition or build (`docs/concepts/MOON-TERRAIN-DISPLACEMENT-ASSESSMENT.md`) |
 
-Each stays `option` until Chad classifies it as "assess" or "not pursued", with a reason.
+Each stayed `option` until Chad classified it as "assess" or "not pursued", with a reason. All three are now classified: 12a and 12b released, 12c not pursued for this release.
 
 
 **Update (29 Nov 2026, 05:19 UTC, clock reading).** Chad, relaying GPT's recommendation: assess all three, one at a time, 12a first; assessment does not commit to a build; 12b and 12c queued for their own bounded assessments; then the full checklist reconciliation for his acceptance before Sun/Parker.
@@ -583,11 +587,11 @@ Each stays `option` until Chad classifies it as "assess" or "not pursued", with 
 1. **Diviner:** assessment and proposal first, not a build. *(26 Nov: released, merge `0622e80`; item 3 done and closed.)*
 2. Then the remaining items **one at a time**, in the order Chad chooses. *(27 Nov: item 4, LROC Apollo 11, released, merge `8e7d262`; item 5, CRaTER, released, merge `ba41c8a`. 28 Nov: item 6, LEND, released, merge `25993bf`; item 7, LAMP, released, merge `bc657d0`.)*
 
-**Current handover:** `reviews/2026-11-30-moon-handover-after-12b.md` (Project `claude/HANDOVER-MOON-AFTER-12B.md`); it supersedes `reviews/2026-11-29-moon-handover-after-12a.md`. Next: 12c, a docs-only feasibility assessment for GPT, on Chad's go; then the Moon close-out record.
+**Current handover:** `reviews/2026-11-30-moon-handover-after-12b.md` (Project `claude/HANDOVER-MOON-AFTER-12B.md`); it supersedes `reviews/2026-11-29-moon-handover-after-12a.md`. *(Since then, 30 Nov: 12c assessed, B-1 run and closed (A); the Moon close-out record is with GPT. See the next line.)*
 
 **Moon close-out (30 Nov 2026, 07:39 UTC):** every item has a recorded outcome. The reconciliation against the brief is `docs/concepts/MOON-LRO-SCIENCE-CLOSEOUT.md` rev 1, with GPT for review, then Chad's acceptance. Sun and Parker wait for that acceptance.
 
-**Remaining open items after 8 (29 Nov):** 9 (only inside the item it serves); 12a–c (below); 11 (carried, summarised at close-out). Done: 1, 2, 3, 4, 5, 6, 7, 8, 10a; 10b closed decision; 13 outside scope. 12a: done, released 29 Nov (merge `33b5c3c`, V3.1 8 px/deg height). 12b: done, released 30 Nov (merge `3685c6f`, one 2013 pass of laser returns). 12c: next, a docs-only feasibility assessment. Then this whole checklist is reconciled against the brief in a Moon close-out record for Chad's acceptance. Sun and Parker wait until then. The LAMP Sources wording note is closed (released with item 8).
+**Remaining open items after 8 (29 Nov):** 9 (only inside the item it serves); 12a–c (below); 11 (carried, summarised at close-out). Done: 1, 2, 3, 4, 5, 6, 7, 8, 10a; 10b closed decision; 13 outside scope. 12a: done, released 29 Nov (merge `33b5c3c`, V3.1 8 px/deg height). 12b: done, released 30 Nov (merge `3685c6f`, one 2013 pass of laser returns). 12c: closed 30 Nov (A, assessed, not pursued for this release). The whole checklist is reconciled against the brief in `docs/concepts/MOON-LRO-SCIENCE-CLOSEOUT.md` for GPT's review and Chad's acceptance. Sun and Parker wait until then. The LAMP Sources wording note is closed (released with item 8).
 
 ## Change log
 
@@ -662,4 +666,4 @@ Each stays `option` until Chad classifies it as "assess" or "not pursued", with 
 - Rev 69 (30 Nov 2026, 06:16 UTC, clock reading): §12 and summary: 12c assessed (docs only), rev 1 with GPT for review. No other item moved.
 - Rev 70 (30 Nov 2026, 06:32 UTC, clock reading): §12 and summary: GPT's 12c rev 1 review filed; assessment rev 2 with GPT for recheck. No other item moved.
 - Rev 71 (30 Nov 2026, 07:10 UTC, clock reading): §12 and summary: GPT's 12c rev 2 recheck filed; B-1 run, results with GPT. No other item moved.
-- Rev 72 (30 Nov 2026, 07:39 UTC, clock reading): §12 and summary: 12c closed (A) with GPT's B-1 review filed and its corrections appended; close-out pointer added (`MOON-LRO-SCIENCE-CLOSEOUT.md`). No other item moved. Project copy brought level with this revision.
+- Rev 72 (30 Nov 2026, 07:39 UTC, clock reading): §12 and summary: 12c closed (A) with GPT's B-1 review filed and its corrections appended; close-out pointer added (`MOON-LRO-SCIENCE-CLOSEOUT.md`); summary rows 9 and 11, §9 and §11 headings and close-out summaries, the 12a and 12c rows, the current-handover and remaining-items lines brought up to date. No other item moved. Project copy brought level with this revision.
