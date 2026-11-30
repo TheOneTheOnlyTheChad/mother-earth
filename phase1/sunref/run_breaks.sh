@@ -51,5 +51,6 @@ if [ "$WHICH" != reference ]; then
   run $P q-as-p        'G 22 Dec 12:00 reads the q wording'
   run $P q-joined      'G temperature chart: two lines, one dashed q hour'
   run $P no-temp-note  'G temperature chart carries its note'
+  run $P cursor-property 'B the chart cursor covers the selected hour'
 fi
 echo "caught $(grep -c '^CAUGHT' "$OUT/summary.tsv") of $(wc -l < "$OUT/summary.tsv")"

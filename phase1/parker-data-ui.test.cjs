@@ -42,6 +42,8 @@ const BREAKS = {
   'q-as-p': ["(c === 'p' || c === 'q' ? ` <span class=\"pdst\">— ${WORDS[c]}</span>` : '')", "(c === 'p' || c === 'q' ? ` <span class=\"pdst\">— ${WORDS.p}</span>` : '')"],
   'q-joined': ["if (c === 'p' || c === 'q') { flush();", "if (c === 'p') { flush();"],
   'no-temp-note': ["(note ? `<p class=\"pdnote\">${note}</p>` : '')", "''"],
+  // GPT A1: the released code set the hidden PROPERTY on an SVG rect, which leaves the hidden attribute (display: none) in place
+  'cursor-property': ["if (row < 0) { c.toggleAttribute('hidden', true); continue; }", 'if (row < 0) { c.hidden = true; continue; }', "c.toggleAttribute('hidden', false); c.setAttribute('x'", "c.hidden = false; c.setAttribute('x'"],
 };
 if (BREAK && !(BREAK in BREAKS)) { console.log('FAIL unknown break ' + BREAK); process.exit(1); }
 let pass = 0, fail = 0;
@@ -112,9 +114,9 @@ const T0 = Date.UTC(2024, 11, 22), HOUR = 3600000;
     ok('B both ends: 22 Dec 00:00 → row 0, arc 0–6; 27 Dec 00:00 → row 120, a point labelled "hour continues beyond the checked path"', res[0][3] === '0' && res[0][4] === '0-6' && res[720][3] === '120' && res[720][4] === '720-720' && res[720][7] === 'hour continues beyond the checked path');
     ok('B the stop before the end (26 Dec 23:50) → row 119, arc 714–720', res[719][3] === '119' && res[719][4] === '714-720');
     // cursor on the charts follows the row
-    const cur = await o.p.evaluate(() => { const r = document.getElementById('craft-range'); r.value = 75; r.dispatchEvent(new Event('input')); return [...document.querySelectorAll('.pdcur')].map(c => [c.hidden, +c.getAttribute('x'), +c.getAttribute('width')]); });
+    const cur = await o.p.evaluate(() => { const r = document.getElementById('craft-range'); r.value = 75; r.dispatchEvent(new Event('input')); return [...document.querySelectorAll('.pdcur')].map(c => [c.hasAttribute('hidden') || getComputedStyle(c).display === 'none', +c.getAttribute('x'), +c.getAttribute('width')]); });
     const X = ms => 52 + (ms - T0) / (121 * HOUR) * (600 - 52 - 8);
-    ok('B the chart cursor covers the selected hour (12:00–13:00 on 22 Dec for stop 75; drawn to 0.1 unit)', cur.every(([h, x, w]) => !h && Math.abs(x - X(T0 + 12 * HOUR)) < 0.12 && Math.abs(x + w - X(T0 + 13 * HOUR)) < 0.12), cur);
+    ok('B the chart cursor covers the selected hour (12:00–13:00 on 22 Dec for stop 75; drawn to 0.1 unit) and is actually displayed on all four charts (no hidden attribute; computed display not none)', cur.length === 4 && cur.every(([h, x, w]) => !h && Math.abs(x - X(T0 + 12 * HOUR)) < 0.12 && Math.abs(x + w - X(T0 + 13 * HOUR)) < 0.12), cur);
     // the arc lies on the drawn path: its points are the path's own samples
     const on = await o.p.evaluate(() => { const r = document.getElementById('craft-range'); r.value = 400; r.dispatchEvent(new Event('input'));
       const arc = document.querySelector('#craft-svg .parc').getAttribute('points').split(' '), path = [...document.querySelectorAll('#craft-svg .cp')].flatMap(p => p.getAttribute('points').split(' '));
@@ -178,7 +180,7 @@ const T0 = Date.UTC(2024, 11, 22), HOUR = 3600000;
     const o = await mk(); await open(o, '?t=2026-11-13T06:00:00Z');
     const st = await o.p.evaluate(() => ME.craftState()), d = await D(o);
     ok('D a current (hub) position is drawn …', st.kind === 'hub' && st.i >= 0, st);
-    ok('D … and no measurement is attached to it: no row, no arc, cursors hidden, words say so', d.row === '-1' && !d.arc && (await o.p.locator('#craft-svg .parc, #craft-svg .parcpt').count()) === 0 && (await o.p.evaluate(() => [...document.querySelectorAll('.pdcur')].every(c => c.hidden))) && /not attached to it/.test(await o.p.textContent('#pd-read')) && /^Historical example: 22–27 Dec 2024$/.test(await o.p.textContent('#pd-state')), { d, r: await o.p.textContent('#pd-read') });
+    ok('D … and no measurement is attached to it: no row, no arc, cursors hidden, words say so', d.row === '-1' && !d.arc && (await o.p.locator('#craft-svg .parc, #craft-svg .parcpt').count()) === 0 && (await o.p.evaluate(() => [...document.querySelectorAll('.pdcur')].every(c => c.hasAttribute('hidden') && getComputedStyle(c).display === 'none'))) && /not attached to it/.test(await o.p.textContent('#pd-read')) && /^Historical example: 22–27 Dec 2024$/.test(await o.p.textContent('#pd-state')), { d, r: await o.p.textContent('#pd-read') });
     // moving to the dated example attaches the hour again
     await o.p.evaluate(() => { const b = document.getElementById('craft-example'); if (b) b.click(); });
     await o.ctx.close();
@@ -192,6 +194,11 @@ const T0 = Date.UTC(2024, 11, 22), HOUR = 3600000;
     ok('D a time outside the example with no position: no row, no arc', d2.row === '-1' && !d2.arc && (await q.p.locator('#craft-svg .parc').count()) === 0, d2);
     const b2 = await q.p.$('#craft-example'); if (b2) { await b2.click(); await q.p.waitForTimeout(200); }
     ok('D "View a dated example" brings the hour back (row 60)', (await D(q)).row === '60');
+    const vis = () => q.p.evaluate(() => [...document.querySelectorAll('.pdcur')].map(c => !c.hasAttribute('hidden') && getComputedStyle(c).display !== 'none'));
+    const v1 = await vis();
+    await q.p.evaluate(() => document.dispatchEvent(new CustomEvent('me:craft-select', { detail: { kind: 'hub', t: '2026-11-13T06:00:00Z', i: 0 } })));
+    const v2 = await vis();
+    ok('D (A1) the four cursors are displayed for the dated hour, and hidden again (attribute and display) when the selection becomes a current position', v1.length === 4 && v1.every(Boolean) && v2.length === 4 && v2.every(x => !x), { v1, v2 });
     await q.ctx.close();
   }
 

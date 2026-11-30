@@ -117,8 +117,9 @@
     if (data === null) return;
     if (data === false) return;
     for (const f of charts.querySelectorAll('.pdchart')) { const c = f.querySelector('.pdcur');
-      if (row < 0) { c.hidden = true; continue; }
-      const a = X(T0 + row * HOUR), b = X(T0 + (row + 1) * HOUR); c.hidden = false; c.setAttribute('x', a.toFixed(1)); c.setAttribute('width', Math.max(2, b - a).toFixed(1)); }
+      // an SVG element has no hidden PROPERTY: the hidden ATTRIBUTE is what hides it (GPT A1, 30 Nov 2026)
+      if (row < 0) { c.toggleAttribute('hidden', true); continue; }
+      const a = X(T0 + row * HOUR), b = X(T0 + (row + 1) * HOUR); c.toggleAttribute('hidden', false); c.setAttribute('x', a.toFixed(1)); c.setAttribute('width', Math.max(2, b - a).toFixed(1)); }
     if (row < 0) {
       state.textContent = 'Historical example: 22–27 Dec 2024';
       read.innerHTML = sel ? '<span class="pds">The drawing above shows a position outside 22–27 December 2024, so no measurement is attached to it. These charts are a historical example.</span>'
