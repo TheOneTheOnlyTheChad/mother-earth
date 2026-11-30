@@ -4,7 +4,7 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
-## 30 Nov 10:47 UTC (clock reading) — **Sun step 1 closed for assessment: GPT recheck A PASS, B PASS (bounded). Next is Chad's choice**
+## 30 Nov 10:42 UTC (clock reading) — **Sun step 1 closed for assessment: GPT recheck A PASS, B PASS (bounded). Next is Chad's choice**
 - `reviews/2026-11-30-sun-step1-rev2-gpt-recheck.md` filed unchanged (Mac sha `26d9e248…c05f`, equal). A1–A4 and B1–B4 closed. GPT verified the package 20/20 and the Parker inputs 4/4, and reran the field check on Python 3.9 with a scratch parser fix (max difference 4.55e-13 nT). Commit authentication against `a4e0f88` and a SunPy rerun were not claimed.
 - Filing notes applied (B rev 2.1): "consistent with rounding" wording, and a Python 3.9-compatible parser in `field_hourly_check_2.py` (output byte-identical on 3.13; 4.5e-13 nT on 3.9.25). No result changed.
 - Next, on Chad's word only:
