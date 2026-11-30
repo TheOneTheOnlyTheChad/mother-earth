@@ -51,8 +51,8 @@
     if (!data) return;
     const sel = d && d.kind === 'example' ? d : null, row = sel && window.ParkerData ? window.ParkerData.rowOf(Date.parse(sel.t)) : -1, cur = chartBox.querySelector('.pdcur');
     box.dataset.row = String(row);
-    if (row < 0) { cur.hidden = true; read.innerHTML = '<span class="pds">No IS☉IS value is attached to this position.</span>'; return; }
-    cur.hidden = false; cur.setAttribute('x', X(T0 + row * HOUR).toFixed(1)); cur.setAttribute('width', (X(T0 + (row + 1) * HOUR) - X(T0 + row * HOUR)).toFixed(1));
+    if (row < 0) { cur.toggleAttribute('hidden', true); read.innerHTML = '<span class="pds">No IS☉IS value is attached to this position.</span>'; return; }
+    cur.toggleAttribute('hidden', false); cur.setAttribute('x', X(T0 + row * HOUR).toFixed(1)); cur.setAttribute('width', (X(T0 + (row + 1) * HOUR) - X(T0 + row * HOUR)).toFixed(1));
     const x = row < data.rows.length ? data.rows[row] : null;
     if (!x) { read.innerHTML = `<span class="pds" data-status="-">Energetic protons: <span class="pdst">${WORDS['-']}</span></span>`; return; }
     const mid = Date.parse(x.mid), off = x.offset_s, head = `IS☉IS hour centred ${hms(mid)} UTC (${Math.abs(off).toFixed(0)} s ${off >= 0 ? 'after' : 'before'} the selected hour’s middle)`;
