@@ -4,6 +4,8 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
+## 30 Nov 13:51 UTC (clock reading) — **Chad's order of work: Sun stays the sole active implementation and release stream until completed. Then Animals: the assessment card first, then the IWC whale summary. Cape Vidal (Chris's call and data) does not block Animals: parked independently, with alternative sources considered when needed. After Animals: a review and tidy of the control centre overall, before the next major feature, in bounded chunks.** (page: none; Animals thread)
+
 ## 30 Nov 13:42 UTC (clock reading) — **Animals: Chad's whale-summary choices: W-D1 A, W-D2 A, W-D3 A, W-D4 A. Design choices only; building waits for his go and a slot. Animals stays parked.** (page: none; Animals thread)
 - **Record:** `docs/concepts/ANIMALS-WHALE-SUMMARY-BRIEF.md` on `animals-prep` `3760549f`.
 

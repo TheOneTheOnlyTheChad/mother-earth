@@ -211,6 +211,8 @@
 
 **Chad's message about the call, 25 Nov 2026.** Chad told Claude on 25 Nov 2026 that he has emailed to ask whether the call tomorrow (Thursday 26 Nov 2026) is still on, and that any time suits him. Its text and send time are not on record; the workspace clock read 12:35 UTC when this was written. Claude did not send or see it. **SENT. Not a follow-up on the questions; no duplicate. No reply reported.**
 
+**Parked independently (Chad, 30 Nov 2026 13:51 UTC):** the call and any Cape Vidal data do not block any Animals work; the item stays parked on its own, and alternative sources will be considered when it is needed.
+
 **Still open for E:** the fairness of the reading; corrections or limitations; uncertainty for those cells; reuse terms and the right permission contact; any non-commercial or other condition.
 
 ## Other enquiries, unchanged
