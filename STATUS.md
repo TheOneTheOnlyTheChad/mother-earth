@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
+## 30 Nov 16:45 UTC (clock reading) — **Sun release close-out records; overall Sun close-out HELD for three addition assessments; handover written**
+- Chad sent his close-out template and GPT's relay: hold the overall Sun close-out; the next thread runs three bounded feasibility assessments (radial proton temperature, one IS☉IS series, WISPR stills/clip) and reports three findings plus a bounded recommendation for GPT; Animals follows Sun.
+- Filed unchanged (sha equal to the Mac copies): GPT's live release check `reviews/2026-11-30-sun-live-release-check-gpt.md` (`4a71d7e3…ec8e`, PASS), GPT's next-thread handover `reviews/2026-11-30-sun-additions-next-thread-handover-gpt.md` (`57848b24…4d8c`), the brief `docs/concepts/SUN-OPTIONAL-ADDITIONS-ASSESSMENT-BRIEF-2026-11-30.md` (`f3baa85c…7f4f`).
+- Settled served check 16:32:10–16:32:45 UTC: live manifest sha `ca098af3…` equal; 68/68 per file (status, bytes, sha); GPT's verifier 68/68 in the same pass; hub `collector_version` 0.6.25 at 16:32:50 UTC. `reviews/evidence/2026-11-30-sun-ref-closeout-served-check.json`.
+- Release record `reviews/2026-11-30-sun-release-record.md`; checklist `docs/concepts/SUN-CHECKLIST.md` rev 1; handover `reviews/2026-11-30-sun-handover-after-release.md`. START-HERE §1 live line and lessons, HANDOVER top line.
+- Mac cleanup (delete permission granted by Chad this session): 142 files, 81,940,065 B removed — Sun `_review/` copies identical to git blobs, transfer archives whose members are all in git, diffs derivable from git, the ten re-encoded PNGs, 13 `_sync-preserved` files identical to git, and 6 Sun downloads identical to `_source-data`. Kept: the ten `MESSAGE-FOR-GPT.md`/`SHA256SUMS` files in `_review/sun-*`, every other `_sync-preserved` file (not in git), `_source-data`, `_preserved`.
+
 ## 30 Nov 16:10 UTC (clock reading) — **RELEASED: Sun reference globe and Parker measurements live (merge `6e2e41a` of `9dac16c`); live check 68/68**
 - Chad: "Accept: the carried limits in Sun RC packet §5 and the unchanged baseline verification gaps recorded in GPT's release review." and "Approve: release Sun reference globe and Parker measurements from sun-ref-ui at 9dac16c653d23c032f1cc79d5ea447c4867538b4 to main, page only; no hub deployment. Merge that exact candidate, file the verified records-only follow-up, and verify live using GPT's pinned 68-file verifier."
 - GPT's release review (PASS on `9dac16c`) and its verifier filed unchanged on main `729fb2c` (shas `6d70f503…6a96`, `b456884c…1dec`, equal to the Mac copies). Main was still `a7bb315` before the merge.
