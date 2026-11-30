@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
+## 30 Nov 11:02 UTC (clock reading) — **Sun step 2: release-input validation and implementation proposal for GPT's review. Docs only**
+- Chad: "Go: Sun step 2. Pursue C1 with the provisional 193/195 Å, 1 June 2012 and μ ≥ 0.25 choices. Complete gates 1–4 for the actual intended release inputs … Pursue B as P2. Check O1 … investigate O2 … Assessment and proposal only; no production feature build, merge, deployment, hub change, bulk acquisition or new spending. Sky and Tides remain unchanged."
+- `docs/concepts/SUN-STEP2-VALIDATION-AND-PROPOSAL.md` rev 1, with evidence in `docs/research/sun-a/step2/` and `docs/research/sun-b/step2/`.
+- A: release inputs are the JSOC AIA synoptic 193 at 00:06:09 (level 1.5) and the SSC EUVI-A/B 195 at 00:05:30/52 (level 0.5, pixel-identical to the step-1 samples); 38.4 s span. NOAA SRS 153 check: no mirror or flip. Join offsets ≤ 1.6°. Rights: SDO credit line; SECCHI acknowledgement. Four brightness and join examples made.
+- B: O1, plasma is the start-of-hour mean of good records; temperature is the mean of per-record m·w²/2k (0.13 %). O2, no SPC L3/L2 records in the gap (last at 22 Dec 12:13:00 UTC); cause not established. The 22 Dec 12:00 hour is about 13 min.
+- Retained on the Mac `_source-data/sun-reference-a/step2-release-inputs/` and `_source-data/sun-parker-b/step2/` (sums OK). Chad saved the browser downloads; copies in `~/Downloads/_to_delete/`.
+
 ## 30 Nov 10:42 UTC (clock reading) — **Sun step 1 closed for assessment: GPT recheck A PASS, B PASS (bounded). Next is Chad's choice**
 - `reviews/2026-11-30-sun-step1-rev2-gpt-recheck.md` filed unchanged (Mac sha `26d9e248…c05f`, equal). A1–A4 and B1–B4 closed. GPT verified the package 20/20 and the Parker inputs 4/4, and reran the field check on Python 3.9 with a scratch parser fix (max difference 4.55e-13 nT). Commit authentication against `a4e0f88` and a SunPy rerun were not claimed.
 - Filing notes applied (B rev 2.1): "consistent with rounding" wording, and a Python 3.9-compatible parser in `field_hourly_check_2.py` (output byte-identical on 3.13; 4.5e-13 nT on 3.9.25). No result changed.
