@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
+## 30 Nov 14:31 UTC (clock reading) — **GPT's recheck of Sun preview rev 2: REVISE narrowly (one R1 message path); the rest passes; filed unchanged**
+- `reviews/2026-11-30-sun-ref-ui-preview-rev2-gpt-recheck.md` (Mac sha `a4f274b3…581d`, equal). 8/8 package and 23/23 archive sums; 25 caught-break logs read; Parker builder rerun byte-identical. R2, R3 (page and Sources), R4 (preview evidence), R5 pass.
+- R1a: on switching to Recent, a texture failure makes the globe plain at once, but the words keep the success text and times until the next tick (up to 15 s); H3 ticked by hand before checking and hid it. Fix with the next authorised RC preparation: update the words as part of the failed transition, and assert before any tick. Also at RC: include the exact final REGISTER text for checking, Animals pins, main integration, the frozen manifest, carried limits.
+- No release approval. Next: Chad's word for RC preparation.
+
 ## 30 Nov 14:15 UTC (clock reading) — **Sun preview rev 2 for GPT's recheck (R1–R5); frozen candidate `db39325`. Branch only**
 - Chad: "Go: Sun preview rev 2: fix R1–R4; R5 …. Branch only." then "go halo + label inside".
 - R1: map placement contained (plain globe, failed state with reason, textures freed once, no unhandled rejection); `texFrom` owns from construction. R2: a failed file aborts its sibling (loader's own controller, plus `loadRef` aborts in finally). R3: adopted-sphere and coronal line-of-sight wording; gap rows "through 13:00 inclusive, values resume 14:00"; partial hour from sampled records only. R5: halo + locating ring + end label kept inside.
