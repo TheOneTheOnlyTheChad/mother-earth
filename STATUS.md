@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
+## 30 Nov 13:20 UTC (clock reading) — **Animals: IUCN answered the point-2 clarification: YES, the permission also applies to keeping the data in the public repository. The served JSON is not named separately (it is a file in that repository); Claude reads it as covered, for GPT to confirm. If GPT agrees, R1 is closed in full and R2 is closed. Nothing released.** (page: none; Animals thread)
+- **Record:** `docs/research/animals-source-audit/ENQUIRIES-ANIMALS.md` rev 7; full email kept privately on the Mac.
+- **Branch:** `animals-assessment-rc` still `ab1a223`, untouched. Release work (checklist corrections, fresh main, re-checks, tests, review, Chad's lines) waits for its turn in the queue.
+
 ## 30 Nov 11:27 UTC (clock reading) — **GPT's recheck of Sun step 2 rev 2: PASS (bounded technical proposal) with two build qualifications; D9 open; filed unchanged**
 - `reviews/2026-11-30-sun-step2-rev2-gpt-recheck.md` (Mac sha `a0d3ad12…f72`, equal). R1–R3 closed; R5 passes as a build contract. GPT verified both EUVI check pixels and the 4,056 join texels independently.
 - Qualifications for any branch build:
