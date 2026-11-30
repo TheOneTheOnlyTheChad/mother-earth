@@ -15,3 +15,8 @@ __pycache__/
 
 # animal source data stays on the Mac only: never committed, never served (20 Nov 2026)
 _source-data/
+
+# Sun additions B (IS☉IS): private until the use question is resolved (docs/concepts/SUN-ADDITIONS-B-PRIVATE-BUILD-PROPOSAL.md)
+assets/sun/isois/
+sun-isois-preview.html
+phase1/isois-private/
