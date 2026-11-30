@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
+## 30 Nov 11:20 UTC (clock reading) — **GPT's review of Sun step 2: REVISE (R1–R5); filed unchanged**
+- `reviews/2026-11-30-sun-step2-proposal-gpt-review.md` (Mac sha `acb6f422…f949`, equal). Package 22/22, retained inputs and the plasma averaging rerun passed.
+- **R1 (high, confirmed):** `assess_sun_a_3.py` chose EUVI processing by testing "euvi" in the file name, and the files are named `…n4euA/B.fts`. The bias subtraction never ran, though the output said it had. The four examples, mask, coverage, overlap and orientation numbers must all be regenerated.
+- R2: O2 conclusions limited to the sampled intervals. R3: registration wording, a known-shift control and an east/west mirror control. R4: rights from the STEREO copyright notice and the SDO Rules of the Road clauses. R5: the build contract for mask/texture pairing, async loading, cursor time boundaries and reproducibility.
+- Rev 2 waits for Chad's word. No build or production change.
+
 ## 30 Nov 11:02 UTC (clock reading) — **Sun step 2: release-input validation and implementation proposal for GPT's review. Docs only**
 - Chad: "Go: Sun step 2. Pursue C1 with the provisional 193/195 Å, 1 June 2012 and μ ≥ 0.25 choices. Complete gates 1–4 for the actual intended release inputs … Pursue B as P2. Check O1 … investigate O2 … Assessment and proposal only; no production feature build, merge, deployment, hub change, bulk acquisition or new spending. Sky and Tides remain unchanged."
 - `docs/concepts/SUN-STEP2-VALIDATION-AND-PROPOSAL.md` rev 1, with evidence in `docs/research/sun-a/step2/` and `docs/research/sun-b/step2/`.
