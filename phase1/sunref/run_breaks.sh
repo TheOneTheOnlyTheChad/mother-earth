@@ -35,6 +35,7 @@ if [ "$WHICH" != parker ]; then
   run $S no-inner-abort   'H4 SunRef.prepare called with no signal'
   run $S no-sibling-abort 'H4 picture fails, mask pending: the sibling request is cancelled'
   run $S no-bitmap-close  'bitmaps closed'
+  run $S r1a-late-words   'H3 (R1a) straight after the failed switch, before any tick'
 fi
 if [ "$WHICH" != reference ]; then
   P=parker-data-ui

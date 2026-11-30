@@ -321,7 +321,7 @@
     const moved = m !== mode; mode = m; el.dataset.mode = m;
     for (const r of document.querySelectorAll('input[name="sg-mode"]')) r.checked = r.value === m;
     $('sg-near').textContent = m === 'reference' ? 'Earth-facing side on 1 June 2012' : 'Earth-facing side';
-    if (m === 'recent') { if (!ref && refState === 'loading') refState = 'idle'; const cr = $('sg-craftrow'); if (cr) cr.hidden = true; tick(); applyMap(); }   // tick() first: the age rule before anything is shown
+    if (m === 'recent') { if (!ref && refState === 'loading') refState = 'idle'; const cr = $('sg-craftrow'); if (cr) cr.hidden = true; tick(); if (!applyMap()) tick(); }   // tick() first: the age rule before anything is shown; a failed placement rewrites the words at once (R1a)
     else if (ref) { refState = 'ready'; applyMap(); tick(); }
     else loadRef(gen);
     if (moved && globe && !keepView) { globe.pointOfView({ ...home(), altitude: alt() }, 0); show(); }
@@ -330,12 +330,12 @@
     r.addEventListener('change', () => { if (r.checked && r.value !== mode) setMode(r.value); });   // mouse, touch and arrow keys
     r.addEventListener('click', () => { if (r.value === 'reference' && mode === 'reference' && refState === 'failed') setMode('reference'); });   // retry: only on the reader's next selection
   }
-  if ($('sg-craft')) $('sg-craft').addEventListener('change', e => { craftOn = e.target.checked; $('sg-key').hidden = !craftOn; applyMap(); });
+  if ($('sg-craft')) $('sg-craft').addEventListener('change', e => { craftOn = e.target.checked; $('sg-key').hidden = !craftOn; if (!applyMap()) tick(); });
   if ($('sg-reset')) $('sg-reset').addEventListener('click', () => {
     if ($('sg-craft')) { $('sg-craft').checked = false; craftOn = false; $('sg-key').hidden = true; }
     const d = REF ? 'reference' : 'recent';
     if (mode !== d || (d === 'reference' && refState === 'failed')) setMode(d, true);
-    applyMap(); if (globe) { globe.pointOfView(home(), 0); show(); } });
+    if (!applyMap()) tick(); if (globe) { globe.pointOfView(home(), 0); show(); } });
   el.dataset.mode = mode;
   if (mode === 'reference') $('sg-near').textContent = 'Earth-facing side on 1 June 2012';
   Object.assign(window.SunGlobe, { mode: () => mode, setMode, refState: () => refState, craft: () => craftOn, home, REF_LNG, REF_B0,

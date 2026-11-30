@@ -44,6 +44,8 @@ const BREAKS = {
   'no-inner-abort': ['sunref.js', "      inner.abort(); if (signal) signal.removeEventListener('abort', relay);", "      if (signal) signal.removeEventListener('abort', relay);"],
   'no-sibling-abort': ['sunref.js', "      inner.abort(); if (signal) signal.removeEventListener('abort', relay);", "      if (signal) signal.removeEventListener('abort', relay);", ''],
   'no-bitmap-close': ['sunref.js', "try { b.close(); st.closed++; } catch (_) {}", "try { st.closed += 0; } catch (_) {}"],
+  // RC (GPT rev 2 recheck, R1a): the words were left until the next tick after a failed switch to Recent
+  'r1a-late-words': ['sunglobe.js', "tick(); if (!applyMap()) tick(); }   // tick() first", "tick(); applyMap(); }   // tick() first"],
 };
 if (BREAK && !(BREAK in BREAKS)) { console.log('FAIL unknown break ' + BREAK); process.exit(1); }
 let pass = 0, fail = 0;
@@ -409,7 +411,12 @@ const PLAIN = [38, 43, 51], CRAFT = { 1: [240, 170, 60], 2: [90, 160, 255], 3: [
     await open(o); await settled(o); await hooked(o);
     await o.p.waitForFunction(() => document.getElementById('sg-globe').dataset.image === 'A', null, { timeout: 25000 }).catch(() => {});
     const before = await o.p.evaluate(() => ({ ...window.__tx }));
-    await o.p.evaluate(() => { window.__fail.cfg = true; }); await o.p.click('input[name="sg-mode"][value="recent"]'); await o.p.waitForTimeout(400);
+    // R1a: the page's timers are paused before the switch, so no periodic or deadline tick can run; the words must be right at once
+    await o.p.clock.pauseAt(new Date((await o.p.evaluate(() => Date.now())) + 1000));
+    await o.p.evaluate(() => { window.__fail.cfg = true; }); await o.p.click('input[name="sg-mode"][value="recent"]');
+    const now0 = await o.p.evaluate(() => ({ map: document.getElementById('sg-globe').dataset.map, st: document.getElementById('sg-state').textContent, t: document.getElementById('sg-times').textContent }));
+    ok('H3 (R1a) straight after the failed switch, before any tick: plain globe and "No recent picture" with the reason, never the picture\'s file time', now0.map === 'plain' && now0.st === 'No recent picture' && /could not be placed on the globe here: injected colour-space failure/.test(now0.t) && !/^File updated at /.test(now0.t), now0);
+    await o.p.clock.resume();
     await o.p.evaluate(() => SunGlobe.tick()); await o.p.evaluate(() => SunGlobe.tick());
     const r = await o.p.evaluate(() => ({ tx: { ...window.__tx }, map: document.getElementById('sg-globe').dataset.map, live: SunGlobe.recentTexLive(), st: document.getElementById('sg-state').textContent, t: document.getElementById('sg-times').textContent, un: window.__unhandled }));
     ok('H3 recent texture fails while being configured: plain globe, "No recent picture" with the reason, the texture freed (made = freed), tried once only', r.map === 'plain' && !r.live && r.st === 'No recent picture' && /could not be placed on the globe here: injected colour-space failure/.test(r.t) && r.tx.made - before.made === 1 && r.tx.freed - before.freed === 1 && r.un.length === 0, { before, r });
