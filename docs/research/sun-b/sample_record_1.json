@@ -1,0 +1,66 @@
+{
+ "note": "Sun spec assessment B, 30 Nov 2026. Every request below was made from the browser pane on Chad's Mac (cdaweb.gsfc.nasa.gov origin; the container and the Mac shell cannot reach CDAWeb). Results were computed in the page and copied here; the raw responses are identified by size and sha256. Retention of the first CSV on the Mac is pending: the browser held the download behind its prompt.",
+ "requests": [
+  {
+   "id": "S1",
+   "what": "the starter product, ten days around the December 2024 example",
+   "url": "https://cdaweb.gsfc.nasa.gov/hapi/data?id=PSP_COHO1HR_MERGED_MAG_PLASMA&time.min=2024-12-20T00:00:00Z&time.max=2024-12-30T00:00:00Z&format=csv",
+   "http": 200, "bytes": 28993, "sha256": "68ead111c2e90e47818c313f4cba8c76adac3e4e9bb349a02fe27742f74d05fd", "rows": 240, "fetch_ms": 1082,
+   "fill_value": "-1.0E31",
+   "fill_counts": {"radialDistance": 0, "heliographicLatitude": 0, "heliographicLongitude": 0, "BR": 0, "BT": 0, "BN": 0, "B": 0, "VR": 106, "VT": 106, "VN": 106, "ProtonSpeed": 106, "flow_theta": 106, "flow_lon": 106, "protonDensity": 106, "protonTemp": 106},
+   "plasma_missing": [["2024-12-22T13:00:00Z", "2024-12-26T13:00:00Z"], ["2024-12-29T14:00:00Z", "2024-12-29T22:00:00Z"]],
+   "printed_decimals": {"radialDistance_AU": 2, "lat_lon_deg": 1, "B_components_nT": 2, "velocity_km_s": 1, "density_per_cm3": 1, "temperature_K": 0},
+   "ranges_valid": {"B_nT": [11.11, 1592.35], "ProtonSpeed_km_s": [183.4, 798.1], "protonDensity_cm3": [12, 2305], "protonTemp_K": [70228, 1713190], "radialDistance_AU": [0.05, 0.27]},
+   "B_over_magnitude_of_mean_components": {"min": 0.99975, "median": 0.999999, "max": 1.00015},
+   "ProtonSpeed_over_magnitude_of_VR_VT_VN": {"min": 0.99962, "median": 1.0000037, "max": 1.00029}
+  },
+  {
+   "id": "S2",
+   "what": "the field source named in the product notes, one-minute RTN vectors, to reproduce four hourly rows",
+   "url": "https://cdaweb.gsfc.nasa.gov/hapi/data?id=PSP_FLD_L2_MAG_RTN_1MIN&parameters=psp_fld_l2_mag_RTN_1min&time.min=2024-12-19T23:00:00Z&time.max=2024-12-20T04:00:00Z&format=csv",
+   "http": 200, "bytes": 18100, "sha256": "b9af5aa8d653bf5ecf11f5392c397c3b0ada87cfcccffa6a4e0e0559a74b76d4", "rows": 300,
+   "time_tags": "HH:MM:30 (minute centres)",
+   "result": {
+    "rule_tested": "mean of the 60 one-minute vectors in [HH:00, HH+1:00) versus [HH-0:30, HH+0:30)",
+    "rows": {
+     "2024-12-20T00": {"coho": [54.06, -16.38, -6.80, 56.90], "bin_start": [54.07, -16.37, -6.80, 56.90], "bin_centred": [52.10, -23.31, -7.78, 57.61], "mean_of_magnitudes_bin_start": 67.35},
+     "2024-12-20T01": {"coho": [57.00, -4.41, -8.29, 57.77], "bin_start": [57.01, -4.41, -8.29, 57.77], "bin_centred": [54.41, -6.81, -8.83, 55.54], "mean_of_magnitudes_bin_start": 65.58},
+     "2024-12-20T02": {"coho": [52.65, -22.45, -0.75, 57.24], "bin_start": [52.66, -22.45, -0.75, 57.25], "bin_centred": [51.06, -20.97, -5.16, 55.44], "mean_of_magnitudes_bin_start": 67.62},
+     "2024-12-20T03": {"coho": [52.31, -25.18, -2.93, 58.13], "bin_start": [52.31, -25.18, -2.93, 58.12], "bin_centred": [59.71, -16.51, -0.67, 61.95], "mean_of_magnitudes_bin_start": 66.19}
+    },
+    "finding": "Each hourly row is the plain mean of the hour that STARTS at its time tag (agreement within 0.01 nT, the rounding of the source's printed values); B is the magnitude of that mean vector, 12-16 % below (15.5, 11.9, 15.3 and 12.2 % for hours 00-03) the mean of the one-minute magnitudes in these four hours."
+   }
+  },
+  {
+   "id": "S3",
+   "what": "per-variable coverage over the whole product, around each perihelion (five parameters only)",
+   "url": "https://cdaweb.gsfc.nasa.gov/hapi/data?id=PSP_COHO1HR_MERGED_MAG_PLASMA&parameters=radialDistance,B,ProtonSpeed,protonDensity,protonTemp&time.min=2018-08-12T00:00:00Z&time.max=2026-12-31T23:00:00Z&format=csv",
+   "http": 200, "bytes": 4375492, "sha256": "f94837fcfc32ea8fcc597e509579e5fa5b93edadb8fc749c1d8babe72790aa30", "rows": 73535, "fetch_ms": 5687,
+   "last_non_fill_row": {"B": "2026-04-30T23:00:00Z", "ProtonSpeed": "2026-05-30T23:00:00Z", "protonDensity": "2026-05-30T23:00:00Z", "protonTemp": "2026-05-30T23:00:00Z", "radialDistance": "2026-12-31T22:00:00Z (position continues past the measurements; it is not a measurement)"},
+   "encounter_method": "groups of rows with radialDistance <= 0.10 AU; the row with the smallest rounded distance (first, if tied); coverage counted over +/- 2 days (97 rows)",
+   "encounters_B_pct_V_pct": [["2020-09-27", 100, 15], ["2021-01-17", 100, 2], ["2021-04-29", 100, 8], ["2021-08-09", 100, 0], ["2021-11-21", 100, 0], ["2022-02-25", 100, 37], ["2022-06-01", 100, 33], ["2022-09-05", 100, 36], ["2022-12-11", 100, 0], ["2023-03-17", 100, 39], ["2023-06-21", 100, 24], ["2023-09-27", 100, 19], ["2023-12-28", 100, 11], ["2024-03-29", 100, 7], ["2024-06-30", 100, 0], ["2024-09-30", 100, 0], ["2024-12-24", 100, 10], ["2025-03-22", 100, 15], ["2025-06-19", 100, 0], ["2025-09-15", 100, 0], ["2025-12-12", 100, 0], ["2026-03-11", 100, 2], ["2026-06-07", 0, 0], ["2026-09-04", 0, 0], ["2026-12-01", 0, 0]],
+   "limits": "Perihelion rows found from 2-decimal distances are approximate; 2018-2020 encounters above 0.10 AU are not listed."
+  },
+  {
+   "id": "S4",
+   "what": "SPAN-I partial moments (the other SWEAP ion product) for three hours at the December 2024 perihelion, to see whether anything covers the hours the starter product leaves empty",
+   "url": "https://cdaweb.gsfc.nasa.gov/hapi/data?id=PSP_SWP_SPI_SF00_L3_MOM&parameters=QUALITY_FLAG,DENS,VEL_RTN_SUN,TEMP&time.min=2024-12-24T10:00:00Z&time.max=2024-12-24T13:00:00Z&format=csv",
+   "http": 200, "bytes": 576128, "sha256": "920888dc1856b5b5353e408705de07a7711491e742087276e95c195aa8e0f864", "rows": 6179,
+   "median_cadence_s": 1.748, "quality_flag_values": {"4336": 6179},
+   "finding": "Data exist at perihelion at about 1.75 s, but every record carries QUALITY_FLAG 4336 (non-zero). The flag's bits were not decoded here; the product's own label calls its density, velocity and temperature 'partial moments'. Not usable until both are understood."
+  }
+ ],
+ "product_metadata_read": {
+  "hapi_info": "https://cdaweb.gsfc.nasa.gov/hapi/info?id=PSP_COHO1HR_MERGED_MAG_PLASMA (HAPI 2.0; startDate 2018-01-01, stopDate 2026-12-31; contact Natalia Papitashvili @ NASA/GSFC)",
+  "notes": "https://cdaweb.gsfc.nasa.gov/misc/NotesP.html#PSP_COHO1HR_MERGED_MAG_PLASMA (read 30 Nov 2026)",
+  "notes_say": [
+   "plasma from PSP_SWP_SPC_L3I: proton bulk velocity, density and radial thermal speed from 1-D Maxwellian fitting, 'Only Good Quality'",
+   "field from PSP_FLD_L2_MAG_RTN_1MIN",
+   "trajectory from HELIOWeb",
+   "temperatures are 'scalar (radial component) temperatures' measured by the Solar Probe Cup",
+   "B is described as 'Magnitude, Avg. B field(Vr)'"
+  ],
+  "not_stated": ["time-tag convention (measured above for the field)", "minimum number of source samples per hour", "conversion from radial thermal speed to temperature", "product version"],
+  "doi": "10.48322/19ed-kz70"
+ }
+}

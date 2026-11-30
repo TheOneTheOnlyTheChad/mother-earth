@@ -1,0 +1,150 @@
+{
+ "inputs": {
+  "AIA20120601_000007_0193_lowres.fits": {
+   "bytes": 996480,
+   "sha256": "cab4f6d3014b4d02bebf79ada2edd9884433a2ec30a656122d1d5f2c22a41ce8",
+   "instrument": "SDO AIA 2",
+   "wavelength": "193.0 Angstrom",
+   "date_obs": "2012-06-01T00:00:07.840",
+   "exposure_s": 1.999822,
+   "unit": "DN",
+   "pixels": [
+    1024,
+    1024
+   ],
+   "arcsec_per_px": [
+    2.403032,
+    2.403032
+   ],
+   "observer_stonyhurst_lon_deg": -0.014,
+   "observer_lat_deg": -0.639,
+   "observer_carrington_lon_deg": 272.835,
+   "observer_dist_au": 1.014
+  },
+  "20120601_000530_n4eua.fits": {
+   "bytes": 2064960,
+   "sha256": "a68d03c62ac8a3ee42612b368c519a7dfc5b43f743274d1004d4814fb64095e3",
+   "instrument": "STEREO A SECCHI",
+   "wavelength": "195.0 Angstrom",
+   "date_obs": "2012-06-01T00:05:30.831",
+   "exposure_s": 8.00386,
+   "unit": "DN",
+   "pixels": [
+    2048,
+    2048
+   ],
+   "arcsec_per_px": [
+    1.58777403831,
+    1.58777403831
+   ],
+   "observer_stonyhurst_lon_deg": 116.294,
+   "observer_lat_deg": 6.818,
+   "observer_carrington_lon_deg": 29.089,
+   "observer_dist_au": 0.959
+  },
+  "20120601_000530_n4eub.fits": {
+   "bytes": 1909440,
+   "sha256": "7030b57c4dc7ec7f1782fd26dbaff78765e8bbb4c9a811dee10b6cfcc24df525",
+   "instrument": "STEREO B SECCHI",
+   "wavelength": "195.0 Angstrom",
+   "date_obs": "2012-06-01T00:05:52.218",
+   "exposure_s": 8.00764,
+   "unit": "DN",
+   "pixels": [
+    2048,
+    2048
+   ],
+   "arcsec_per_px": [
+    1.59000003338,
+    1.59000003338
+   ],
+   "observer_stonyhurst_lon_deg": -117.206,
+   "observer_lat_deg": -6.033,
+   "observer_carrington_lon_deg": 155.589,
+   "observer_dist_au": 1.0004
+  }
+ },
+ "grid": {
+  "projection": "plate carree (CAR), Carrington longitude 0..360 east, latitude -90..90",
+  "deg_per_px": 0.25,
+  "w": 1440,
+  "h": 720
+ },
+ "coverage": {
+  "mu>=0.1": {
+   "angle_from_disc_centre_max_deg": 84.3,
+   "sphere_covered_area_pct": 99.16,
+   "all_longitudes_seen_between_lat": [
+    -72.625,
+    72.125
+   ],
+   "pixels_by_source_area_pct": {
+    "AIA20120601_000007_0193_lowres.fits": 32.12,
+    "20120601_000530_n4eua.fits": 33.46,
+    "20120601_000530_n4eub.fits": 33.58
+   },
+   "overlap_two_or_more_area_pct": 35.84
+  },
+  "mu>=0.25": {
+   "angle_from_disc_centre_max_deg": 75.5,
+   "sphere_covered_area_pct": 94.61,
+   "all_longitudes_seen_between_lat": [
+    -54.375,
+    54.875
+   ],
+   "pixels_by_source_area_pct": {
+    "AIA20120601_000007_0193_lowres.fits": 30.72,
+    "20120601_000530_n4eua.fits": 31.89,
+    "20120601_000530_n4eub.fits": 32.0
+   },
+   "overlap_two_or_more_area_pct": 17.89
+  },
+  "mu>=0.4": {
+   "angle_from_disc_centre_max_deg": 66.4,
+   "sphere_covered_area_pct": 85.24,
+   "all_longitudes_seen_between_lat": [
+    -25.375,
+    27.375
+   ],
+   "pixels_by_source_area_pct": {
+    "AIA20120601_000007_0193_lowres.fits": 27.88,
+    "20120601_000530_n4eua.fits": 28.64,
+    "20120601_000530_n4eub.fits": 28.72
+   },
+   "overlap_two_or_more_area_pct": 4.76
+  }
+ },
+ "overlap_intensity_ratios": {
+  "AIA20120601_000007_0193_lowres.fits / 20120601_000530_n4eua.fits": {
+   "pixels": 52555,
+   "median": 0.32291735511222885,
+   "p10": 0.12896334359519088,
+   "p90": 0.698880435401508
+  },
+  "AIA20120601_000007_0193_lowres.fits / 20120601_000530_n4eub.fits": {
+   "pixels": 51002,
+   "median": 0.297940033260547,
+   "p10": 0.11735288535398777,
+   "p90": 0.575792395509953
+  },
+  "20120601_000530_n4eua.fits / 20120601_000530_n4eub.fits": {
+   "pixels": 31819,
+   "median": 1.0515233454012947,
+   "p10": 0.5153060090535045,
+   "p90": 1.7017605935619124
+  }
+ },
+ "preview": {
+  "note": "preview only, not a release texture; per-image scale = median overlap ratio to AIA",
+  "scale": [
+   1.0,
+   0.32291735511222885,
+   0.297940033260547
+  ],
+  "files": {
+   "preview_mu025_not_for_release.png": "60ee56d31035082580d2643402395f9722d6a88ddc26b8053b85c8e65a1fb61d",
+   "sources_mu025.png": "b6e74f5966527b6fa8fbf25f7c7c51fd74e34d15f3a3a2d668909b3429c93a18"
+  }
+ },
+ "time_spread_s": 344.3779999999995
+}
