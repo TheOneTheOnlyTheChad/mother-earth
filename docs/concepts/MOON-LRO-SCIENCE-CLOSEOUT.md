@@ -1,13 +1,13 @@
 # Moon globe and LRO science — programme close-out
 
-Rev 2 · 30 Nov 2026, 07:52 UTC (clock reading; rev 1 07:39) · Claude · **docs only: no page, served-file, hub or data change.** For GPT's review, then Chad's acceptance. **Sun and Parker do not start until Chad accepts this close-out.**
+Rev 2.1 · 30 Nov 2026, 07:58 UTC (clock reading; rev 2 07:52, rev 1 07:39) · **ACCEPTED by Chad, 30 Nov 2026 (§10): the Moon spec is closed** · Claude · **docs only: no page, served-file, hub or data change.** For GPT's review, then Chad's acceptance. **Sun and Parker do not start until Chad accepts this close-out.**
 
 **Chad (30 Nov, his own line):** "Now reconcile the complete Moon checklist against the original brief: delivered items, explicit decisions not to pursue, deviations and carried limitations. Update the Project checklist and return the full close-out for GPT's review and my acceptance. Sun/Parker still wait."
 
 **Reconciled against:**
 - the original brief `docs/concepts/MOON-LRO-SCIENCE-BRIEF-GPT-2026-11-25.md` (GPT, 25 Nov), every section and requirements 1–9;
 - Chad's 26 Nov widening: every page that shows the Moon;
-- the programme record `docs/concepts/MOON-LRO-SCIENCE-CHECKLIST.md`, rev 72 (Project copy `claude/concepts/MOON-LRO-SCIENCE-CHECKLIST.md`, brought level with it at this close-out).
+- the programme record `docs/concepts/MOON-LRO-SCIENCE-CHECKLIST.md`, rev 73 at review, rev 74 at acceptance (Project copy `claude/concepts/MOON-LRO-SCIENCE-CHECKLIST.md`, brought level with it at this close-out).
 
 **GPT's close-out review (rev 1):** REVISE THE RECORDS before programme acceptance. Filed unchanged as `reviews/2026-11-30-moon-closeout-gpt-review.md` (sha256 `dd21fe077776dbe0e67cb38e0cd7a114f901b150edb3556c2c41a2d80aee0649`, equal to the Mac copy `MOON-LRO-SCIENCE-CLOSEOUT-REVIEW-2026-11-30.md`). R1–R3 are answered in this revision (§9). Chad: "Correct R1–R3 in the close-out and current checklist summaries. Preserve historical records and update the Mac/Project copies. Docs only…"
 
@@ -157,10 +157,10 @@ All are on `moon.html` unless stated, off by default, and page only.
 
 ## 7. Records and live state
 
-- **Programme record:** `docs/concepts/MOON-LRO-SCIENCE-CHECKLIST.md` rev 72; brief; first proposal `docs/concepts/MOON-LRO-SCIENCE-PROPOSAL.md` rev 2.1; per-item proposals and assessments in `docs/concepts/MOON-*`.
+- **Programme record:** `docs/concepts/MOON-LRO-SCIENCE-CHECKLIST.md` rev 73 at review (rev 74 records the acceptance); brief; first proposal `docs/concepts/MOON-LRO-SCIENCE-PROPOSAL.md` rev 2.1; per-item proposals and assessments in `docs/concepts/MOON-*`.
 - **Reviews:** every GPT review filed unchanged in `reviews/` with its sha256 checked against the Mac copy.
 - **Served comparison in force:** `reviews/evidence/2026-11-30-moon-lolapts-manifest.json`, 61 files (40 root page files, 21 assets), sha256 `dec135c9…`. `node phase1/moonsci/served_manifest.mjs --check` matches at close-out. Earlier manifests stay as release records.
-- **Retained sources:** on the Mac under `_source-data/moon-lro-science-*` (12b re-verified this morning: all pins equal).
+- **Retained sources:** on the Mac under `_source-data/moon-lro-science-*` (12b re-verified this morning: all pins equal). The 381 lossless B-1 captures for 12c are retained as `_source-data/moon-lro-science-12c/b1-caps.tgz` (sha256 `d8056587…bf19`, with `b1-caps-SHA256SUMS`), moved there at close-out from the review folder named in the B-1 record.
 - **REGISTER:** an entry per product, marked live.
 - **Hub:** 0.6.25, untouched by all Moon work.
 - **Release history and rollback (rev 2, corrected on GPT's R1; read as history, not as a verified executable procedure):**
@@ -174,12 +174,23 @@ All are on `moon.html` unless stated, off by default, and page only.
 
 - **The open owner decision (requirement 8):** idle render pausing was not delivered. Chad may accept the delivered scope with it explicitly deferred, or ask for a bounded assessment first. Physical-device tests are not required for closure (GPT), but they stay recorded as not done.
 - **A suitable acceptance line, if Chad chooses it** (GPT's wording; not Chad's acceptance until he sends it himself): "I accept the delivered Moon scope, with idle render pausing deferred and the listed verification gaps and unresolved findings carried, not resolved."
-- **If Chad accepts this close-out** (after GPT's recheck):
+- **Chad accepted this close-out on 30 Nov (§10).** As stated before acceptance:
   - the Moon spec is closed;
   - the items in §3 stay closed decisions with their revisit conditions;
   - the findings in §6.2 stay carried as open records, not resolved;
   - the reviewer handover for a fresh Sun thread is prepared; Sun and Parker begin only on Chad's separate word, under their own spec. Programme acceptance is not implementation authority.
 - **If GPT or Chad finds a gap:** it is corrected here and returned, and the Moon spec stays open.
+
+## 10. Acceptance (30 Nov 2026)
+
+- **GPT's rev 2 recheck:** PASS for Chad's programme acceptance; R1–R3 closed. Filed unchanged as `reviews/2026-11-30-moon-closeout-rev2-gpt-recheck.md` (sha256 `601a20f8621e52a7abbbee44051e36157f5533e49d30c8d4933198a56002c1ee`, equal to the Mac copy). Its one editorial note (two references to checklist rev 72, current rev 73) is applied in this rev 2.1, with no further review gate, as GPT stated.
+- **Chad's acceptance (his own message, 30 Nov):** "I accept the Moon programme close-out rev 2 and the delivered Moon scope, with idle render pausing deferred and the listed verification gaps and unresolved findings carried, not resolved."
+- **What it means:**
+  - the Moon spec (GPT's 25 Nov brief, widened by Chad on 26 Nov to every page showing the Moon) is **closed**;
+  - requirement 8 stays **partly met**: **idle render pausing is deferred** by Chad's decision, and the verification gaps and unresolved findings in §6 are **carried, not resolved**;
+  - the decisions in §3 stay closed, with their revisit conditions;
+  - **Sun and Parker are separate work and start only on Chad's word**, under their own spec. Acceptance is not authority to build or deploy anything.
+- **Live at acceptance:** page merge `3685c6f` (12b); 61/61 local served files match the reviewed manifest (`dec135c9…`); hub 0.6.25. No page, served-file or hub change since.
 
 ## 9. GPT's close-out review (rev 1): where each point is answered
 
@@ -197,3 +208,4 @@ All are on `moon.html` unless stated, off by default, and page only.
 
 - Rev 1 (30 Nov 2026, 07:39 UTC, clock reading): first issue, on Chad's close-out instruction after choosing A for 12c. Docs only.
 - Rev 2 (30 Nov 2026, 07:52 UTC, clock reading): answers GPT's close-out review R1–R3 (filed unchanged): 10a rollback corrected after a read-only dry run; CRaTER rationale; per-product caveats row; eleven release events and qualified routine; requirement 8 partly met with idle pausing an open owner decision; acceptance line offered. Docs only; no page, served-file or hub change.
+- Rev 2.1 (30 Nov 2026, 07:58 UTC, clock reading): GPT's rev 2 recheck (PASS) filed unchanged; its editorial note applied (checklist rev references); Chad's acceptance recorded (§10); B-1 captures' retained location added (§7). No change to the reviewed substance.

@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
+## 30 Nov 07:58 UTC (clock reading) — **MOON SPEC CLOSED: Chad accepted the close-out rev 2 with idle render pausing deferred and the gaps and findings carried. Records, cleanup and handover done. Sun/Parker only on Chad's word**
+- GPT's rev 2 recheck filed unchanged: `reviews/2026-11-30-moon-closeout-rev2-gpt-recheck.md` (sha256 `601a20f8…c1ee`, equal to the Mac copy): PASS for acceptance; R1–R3 closed; editorial note (two checklist rev references) applied in close-out rev 2.1.
+- Chad: "I accept the Moon programme close-out rev 2 and the delivered Moon scope, with idle render pausing deferred and the listed verification gaps and unresolved findings carried, not resolved." "File GPT's recheck unchanged, correct the two checklist revision references, record my acceptance, finish close-out and prepare the full handover. Sun and Parker remain separate work, starting only on my word."
+- Records: close-out rev 2.1 (§10 acceptance), checklist rev 74 (spec closed; idle pausing deferred), START-HERE (closed line, handover pointer, lessons), HANDOVER; Project copies of the close-out, checklist and handover.
+- Cleanup: Mac review folders (12c assessment, B-1, close-out, the duplicate) moved to `_to_delete/moon-closeout-to-trash-20261130/` (209 MB) for Chad to empty; the 381 lossless B-1 captures kept first as `_source-data/moon-lro-science-12c/b1-caps.tgz` (`d8056587…`). No branch of this thread exists on GitHub; the 7 other workstream branches untouched. Container scratch removed.
+- Live unchanged: page `3685c6f`; 61/61 local served files match the reviewed manifest; hub 0.6.25.
+- Handover: `reviews/2026-11-30-moon-handover-after-closeout.md` (Project `claude/HANDOVER-MOON-CLOSEOUT.md`).
+
 ## 30 Nov 07:52 UTC (clock reading) — **Moon close-out rev 2: GPT's close-out review (REVISE THE RECORDS) filed and R1–R3 answered; with GPT for a short recheck. Docs only; Sun/Parker wait**
 - GPT's review filed unchanged: `reviews/2026-11-30-moon-closeout-gpt-review.md` (sha256 `dd21fe07…0649`, equal to the Mac copy). GPT matched 61/61 local mirror files with the reviewed manifest; substantive coverage supported.
 - Chad: "Correct R1–R3 in the close-out and current checklist summaries. Preserve historical records and update the Mac/Project copies. Docs only: no production rollback, feature work, acquisition or broad testing."
