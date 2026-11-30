@@ -24,6 +24,7 @@
 - `settled()` checks the generation token, cancellation and absolute elapsed time on every look, every 16 ms.
 - After settling, `open()` checks the token, cancellation and elapsed time again. Only then does it set `shown` and subscribe.
 - If any check fails, the attempt rolls back through `undraw()` before the failure is shown.
+  - **Correction (30 Nov, GPT's recheck):** more exactly, the attempt's sets are *withdrawn* from the globe (`undraw()`) before the failure is shown. Their removal from the scene and the disposal of their GPU resources finish asynchronously afterwards; the L1–L4 counts below were read 0.6–0.8 s later. A synchronous stall cannot be interrupted at exactly 20 s; the guarantee is that an overdue attempt is rejected when control returns, never committed as shown.
 - The existing check before `draw()` stays, so a load that is already late never hands anything to the globe. A new test aid counts how many drawings were handed over, and B10 now asserts that count is 0. With that guard removed (break `noelapsed`), B10 fails.
 
 ## 4. R2: the layer owns its objects from hand-over to disposal

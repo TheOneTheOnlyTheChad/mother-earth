@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
+## 30 Nov 05:30 UTC (clock reading) — **Moon 12b release candidate `f7584e5`, with GPT for release review. Not merged, not deployed; no hub change or new acquisition**
+- GPT's lifecycle-fix recheck filed unchanged (main `32ba17a`, sha256 `12c04bd0…`): PASS on `1ff8b9d`; RC on Chad's go.
+- Chad relayed the recheck and the RC notes ("Proceed to RC on Chad's go"); taken as the go for the RC stage only. Release still needs his own Approve line.
+- Candidate `f7584e54741021845d39663cec4b44b7685e89f7` on `moon-lolapts-ui`: payload `7d41ab8` (Sources/Details `sources.html#moonlolapts`, REGISTER RC entry, manifest 61 files `dec135c9…`, narrow LAMP, Mini-RF and Diviner maintenance), Animals pins `6ace024`, LROC harness fix `f7584e5`.
+- LROC B2 explained: globe.gl's 1.2 s intro spin of the globe group; `getScreenCoords` ignores it, and the page's ready flag can precede the intro. The harness now waits for the intro to start and finish; tolerance unchanged; `nospinwait` control fails B2; 5/5 on the candidate and 5/5 on main with the final harness.
+- Final validation on the frozen tree: lifecycle 41/41, preview 125/125, 11/11 and 3/3 breaks, Animals 327/0 with 31/31 tamper breaks, all Moon/Sky/Sun and Sources-reading suites 0 failed; the six known exceptions match main. moon-lit picture checks failed on main in this container (and once on an earlier candidate tree); cause not established.
+- Record: `reviews/2026-11-30-moon-lolapts-release-rc.md`; logs `reviews/evidence/2026-11-30-moon-lolapts-rc-logs.tgz`. Checklist rev 66. Next: GPT's release review, then Chad's own Approve line; 12c queued.
+
 ## 30 Nov 02:44 UTC (candidate commit time) — **Moon 12b preview: R1/R2 lifecycle fixes, with GPT for recheck. No merge, deployment, hub change or new acquisition**
 - GPT's preview review filed unchanged: `reviews/2026-11-30-moon-lolapts-ui-preview-gpt-review.md` (sha256 `c9695f79…`, equal to the Mac copy). HOLD: R1 deadline not covering drawing preparation; R2 cleanup on partial registration and delayed removal. Data, outline, header and placement accepted.
 - Chad: "HOLD for two focused fixes… Claude should fix these and return targeted tests—no new acquisition or broad test sweep needed."
