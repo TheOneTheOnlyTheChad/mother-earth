@@ -2,6 +2,8 @@
 
 **Rev 1.1, 30 Nov 2026 13:40 UTC (clock reading):** GPT's preparation review of 30 Nov (`reviews/2026-11-30-animals-preparation-gpt-review.md`) passes the scope and the five permitted items, answers the four open points, and asks for the maintenance behaviour (§5a) and the release manifest (§6) before the brief is used to build. All made below. **GPT recommends W-D1 A, W-D2 A, W-D3 A and W-D4 A; Chad's own choices are not yet recorded.** No build or release clearance.
 
+**Chad's choices, 30 Nov 2026 13:42 UTC (his own message, "my choice: W-D1 A, W-D2 A, W-D3 A, W-D4 A"): W-D1 A, W-D2 A, W-D3 A, W-D4 A.** A card in the "Population counts and status" section; a hand-kept record built into a pinned file; checks every six months and on IWC updates, with the §5a behaviour; the IWC's earlier survey estimates not shown. These are design choices, not an implementation go: building waits for Chad's go and a slot in the queue.
+
 30 Nov 2026, Claude ("Animals 5" thread), on Chad's line of 30 Nov 2026: "Go: Animals preparation only. … prepare the IWC-only whale-summary brief." **A brief for review, not authority to build.** Implementation waits for GPT's review of this brief, Chad's choices below, his implementation go and a slot in the queue (Sun is the active stream).
 
 Sources: `docs/research/animals-source-audit/WHALE-RECOVERY.md` (audit B, rev 1.1, and §5 as updated 25–26 Nov), `docs/research/animals-source-audit/ENQUIRIES-EXPANSION.md` rev 1.14 (IWC, under D), `docs/concepts/ANIMALS-EXPANSION-PROPOSAL.md` §4. The IWC correspondence itself is kept privately.
