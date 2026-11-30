@@ -2,12 +2,13 @@
 # Named-break runner for the Sun reference and Parker suites (Sun preview rev 2, GPT R4).
 # For each break: run the suite with BREAK=<name>; require (1) the break applied (the suite exits with
 # "break did not apply" otherwise), (2) a non-zero exit, and (3) the intended assertion among the FAIL lines.
-# Usage: phase1/sunref/run_breaks.sh <base-url> <out-dir> [reference|parker|all]
+# Usage: [ONLY="break ..."] phase1/sunref/run_breaks.sh <base-url> <out-dir> [reference|parker|all]
 # Run from the repository root of a frozen tree; the suites read their page files from that tree.
 set -u
 BASE="${1:-http://127.0.0.1:8899}"; OUT="${2:-/tmp/sun-breaks}"; WHICH="${3:-all}"
 mkdir -p "$OUT"; : > "$OUT/summary.tsv"
 run() {  # suite break expected-substring
+  if [ -n "${ONLY:-}" ] && [[ " $ONLY " != *" $2 "* ]]; then return; fi   # ONLY="a b": run just these breaks
   local suite="$1" brk="$2" want="$3" log="$OUT/$1--$2.log"
   local t0; t0=$(date -u +%H:%M:%S)
   BREAK="$brk" timeout 1800 node "phase1/$suite.test.cjs" "$BASE" > "$log" 2>&1; local ex=$?

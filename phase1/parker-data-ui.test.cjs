@@ -32,7 +32,9 @@ const BREAKS = {
   'no-integrity': ["if (sha !== SHA) throw new Error('integrity');", ''],
   // rev 2 (R5, Chad: halo + label inside)
   'no-halo': ["if (i1 > i0) { mk('polyline', { class: 'parch', points: P }); mk('polyline', { class: 'parc', points: P });", "if (i1 > i0) { mk('polyline', { class: 'parc', points: P });"],
-  'label-out': ["      try { const b = lab.getBBox();", "      lab.setAttribute('x', (pts[0][0] + 14).toFixed(1)); lab.setAttribute('text-anchor', 'start'); try { const b = { x: 0, width: 0 };"],
+  // label-out restores the old placement exactly (end-anchored 14 left of the point, 26 below, no clamp)
+  'label-out': ["x: (pts[0][0] + (left ? -22 : 22)).toFixed(1), y: Math.min(Hh - 40, Math.max(18, pts[0][1] + 34)).toFixed(1), 'text-anchor': left ? 'end' : 'start' });", "x: (pts[0][0] - 14).toFixed(1), y: (pts[0][1] + 26).toFixed(1), 'text-anchor': 'end' });",
+    "      try { const b = lab.getBBox();", "      try { const b = { x: 0, width: 0 };"],
   'long-ring-arc': ['const i1 = Math.min(i0 + HOUR / STEP, last), pts = [];', 'const i1 = Math.min(i0 + 2 * HOUR / STEP, last), pts = [];'],
 };
 if (BREAK && !(BREAK in BREAKS)) { console.log('FAIL unknown break ' + BREAK); process.exit(1); }
@@ -47,7 +49,7 @@ const T0 = Date.UTC(2024, 11, 22), HOUR = 3600000;
     const errs = [];
     await ctx.route(/fonts\.googleapis/, r => r.abort());
     await ctx.route('**/unpkg.com/globe.gl**', r => r.fulfill({ status: 200, contentType: 'application/javascript', body: GLOBE_JS }));
-    await ctx.route('**/parkerdata.js*', r => { let s = fs.readFileSync(path.join(ROOT, 'parkerdata.js'), 'utf8'); if (BREAK) { const [a, c] = BREAKS[BREAK]; if (!s.includes(a)) { console.log('FAIL break did not apply: ' + BREAK); process.exit(1); } s = s.replace(a, c); } r.fulfill({ status: 200, contentType: 'application/javascript', body: s }); });
+    await ctx.route('**/parkerdata.js*', r => { let s = fs.readFileSync(path.join(ROOT, 'parkerdata.js'), 'utf8'); if (BREAK) { const B = BREAKS[BREAK]; for (let k = 0; k + 1 < B.length; k += 2) { const a = B[k], c = B[k + 1]; if (!s.includes(a)) { console.log('FAIL break did not apply: ' + BREAK); process.exit(1); } s = s.replace(a, c); } } r.fulfill({ status: 200, contentType: 'application/javascript', body: s }); });
     if (opt.data) await ctx.route('**/assets/sun/parker-coho-2024-12-22_27.json', r => opt.data.status ? r.fulfill({ status: opt.data.status, body: 'no' }) : r.fulfill({ status: 200, contentType: 'application/json', body: opt.data.body }));
     await ctx.route(/workers\.dev/, r => { const p = new URL(r.request().url()).pathname, H = { 'access-control-allow-origin': '*' }, J = (s, body) => r.fulfill({ status: s, contentType: 'application/json', headers: H, body });
       if (p === '/catalogue/skycraft/craft-sun-2024-12-R1') return J(200, CAT);

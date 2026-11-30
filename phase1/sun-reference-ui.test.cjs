@@ -36,7 +36,7 @@ const BREAKS = {
   'no-abort': ['sunglobe.js', 'if (refCtl) { refCtl.abort(); refCtl = null; }   // leaving', 'if (false) { refCtl.abort(); refCtl = null; }   // leaving'],
   'no-deadline': ['sunglobe.js', 'const REF_WAIT_MS = 15000;', 'const REF_WAIT_MS = 600000;'],
   'hidden-no-expiry': ['sunglobe.js', '    if (shown && !valid(shown.image)) {', "    if (mode === 'recent' && shown && !valid(shown.image)) {"],
-  'recent-paints': ['sunglobe.js', "    if (mode === 'recent') {\n      if (shown) {", "    if (mode === 'recent' || shown) {\n      if (shown) {"],
+  'recent-paints': ['sunglobe.js', "      if (mode === 'recent') {\n        if (shown && badRecent !== shown.image.id) {", "      if (mode === 'recent' || shown) {\n        if (shown && badRecent !== shown.image.id) {"],   // rev 2: re-pointed after R1 rewrote applyMap
   'reset-default': ['sunglobe.js', "const d = REF ? 'reference' : 'recent';", "const d = 'recent';"],
   // rev 2 (GPT R1, R2): the old faults, restored
   'no-contain': ['sunglobe.js', "    } catch (e) {\n      try { place(plainTex, stubTex, 0); } catch (_) {}", "    } catch (e) {\n      throw e;\n      try { place(plainTex, stubTex, 0); } catch (_) {}"],
