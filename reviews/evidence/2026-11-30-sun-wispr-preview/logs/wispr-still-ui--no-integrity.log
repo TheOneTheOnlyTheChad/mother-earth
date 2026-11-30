@@ -1,0 +1,2 @@
+FAIL W4 image corrupted (one byte changed): "Image unavailable", the figure hidden {"state":"A dated view from Parker: 24 Dec 2024, 11:50:47 UTC","hidden":false,"ready":"1","pd":"1"}
+wispr-still-ui: 17 passed, 1 failed (BREAK=no-integrity)

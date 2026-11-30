@@ -1,0 +1,75 @@
+{
+ "schema": 1,
+ "kind": "wispr-still",
+ "title": "What Parker saw",
+ "camera": "WISPR inner camera (InnerFFV, DETECTOR=1)",
+ "level": "L3",
+ "bunit": "MSB",
+ "version": 1,
+ "vers_cal": "20240215",
+ "date_obs": "2024-12-24T11:50:29.843Z",
+ "date_avg": "2024-12-24T11:50:47.507Z",
+ "date_end": "2024-12-24T11:51:05.172Z",
+ "source": {
+  "file": "psp_L3_wispr_20241224T115014_V1_1211.fits",
+  "sha256": "c076f062427580c0872eb2a0144f7c736d79ab94e4568403c1539c046a4a2794",
+  "bytes": 3954240,
+  "archive": "NASA Solar Data Analysis Center (SDAC)",
+  "url": "https://vso1.nascom.nasa.gov/data/psp/wispr/L3/orbit22/inner/20241224/psp_L3_wispr_20241224T115014_V1_1211.fits",
+  "product_doi": "10.48322/4hzk-mn18",
+  "licence": "https://www.usa.gov/government-works (NASA product record, read 30 Nov 2026)",
+  "release_note": "Pinned NASA SDAC release input chosen by Chad (30 Nov 2026); equivalence to NRL's current release is unverified."
+ },
+ "provider_processing": [
+  "make_wispr_hdr.pro,v 1.63",
+  "wincs-gse.nrl.navy.mil",
+  "FSW version 932",
+  "wispr_reduce.pro,v 1.75",
+  "wispr_readrawsci.pro,v 1.17",
+  "Id: get_wispr_pointing.pro,v 1.34 2021/03/30 16:51:47 wispr Exp",
+  "Id: wispr_correction.pro,v 1.13 2019/10/29 13:59:51 phess Exp",
+  "IMAGE DIVIDED BY       4.00000 FOR BINNING",
+  "EXPOSURE NORMALIZED TO 1 SECOND",
+  "CALIBRATION FACTOR   2.65000e-13 APPLIED",
+  "Using WISPR_FredVignettingFitted_inner_20180809_01.fits",
+  "SUBTRACTED       1532.00 FROM IMAGE FOR BIAS OFFSET",
+  "shi_putin_array.pro,v 1.8 2024/10/11 19:42:,CHANGED IMAGE SIZE",
+  "Id: get_wispr_pointing.pro,v 1.34 2021/03/30 16:51:47 wispr Exp",
+  "BKG MODEL Stage 1 processed vith WISPR_mk_l2b_V30.pro Revision 3.0",
+  "L3 file processed with WISPR_mk_L3.pro 3.0",
+  "Grand Minimum Model ( 0.10 perc.) created from Orbits: 020-021-022-",
+  "Image brightness corrected by (S/C distance)^2.3, normalized at 0.200 AU",
+  "Remnant Bias: Correction applied."
+ ],
+ "display_processing": {
+  "stretch": "1.0th-99.5th percentile of finite non-zero pixels, then square root, then 8-bit",
+  "percentile_values_msb": [
+   -2.970675e-14,
+   4.729346e-12
+  ],
+  "black_pixels_nonfinite_or_zero": 3964,
+  "orientation": "rows flipped: FITS row 1 at the bottom; no rotation, no resampling",
+  "encoder": "WebP quality 82, method 6 (Pillow 12.3.0, libwebp 1.6.0)"
+ },
+ "north_at_centre_deg_from_up": -9.62,
+ "north_note": "projected solar north (+HPLT) at the image centre; + = clockwise",
+ "mirrored": false,
+ "sun_side": "left",
+ "sun_row_from_top": 514.4,
+ "sun_centre_fits_px": [
+  -448.6,
+  508.6
+ ],
+ "width": 960,
+ "height": 1024,
+ "image": "assets/sun/wispr/wispr-inner-20241224T115047.webp",
+ "image_bytes": 36106,
+ "image_sha256": "48c1046b2728a2dedf9d2a69983bf4426e21ad732af084a0bcc5c5dcb2a02c66",
+ "credit": "NASA/NRL/JHUAPL · display processing: Mother Earth",
+ "references": [
+  "WISPR L3 data, DOI 10.48322/4hzk-mn18",
+  "Vourlidas et al. (2016), Space Sci. Rev. 204, doi:10.1007/s11214-014-0114-y",
+  "Hess et al. (2021), Solar Phys., doi:10.1007/s11207-021-01847-9"
+ ],
+ "builder": "phase1/sunref/build_wispr_still.py"
+}

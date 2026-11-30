@@ -1,0 +1,2 @@
+FAIL W1 not fetched at first paint (the panel is far below on a 1000x900 screen) ["http://127.0.0.1:8896/wisprstill.js?v=202612302200","http://127.0.0.1:8896/assets/sun/wispr/wispr-inner-20241224T115047.json","http://127.0.0.1:8896/assets/sun/wispr/wispr-inner-20241224T115047.webp"]
+wispr-still-ui: 17 passed, 1 failed (BREAK=eager)
