@@ -1,0 +1,44 @@
+Traceback (most recent call last):
+  File "/home/claude/mother-earth/phase1/moonsci/build_lolapts.py", line 205, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/mother-earth/phase1/moonsci/build_lolapts.py", line 187, in main
+    d, r, grid = load_inputs(a.src)
+                 ~~~~~~~~~~~^^^^^^^
+  File "/home/claude/mother-earth/phase1/moonsci/build_lolapts.py", line 53, in load_inputs
+    dat = pinned(os.path.join(src, PINS['dat'][0]), PINS['dat'][1], PINS['dat'][2], 'source .dat')
+  File "/home/claude/mother-earth/phase1/moonsci/build_lolapts.py", line 44, in pinned
+    b = open(path, 'rb').read()
+        ~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/user-data/uploads/Documents--Mother Earth/_source-data/moon-lro-science-12b/lolardr_132161507.dat'
+Error: Command failed: python3 -I /home/claude/mother-earth/phase1/moonsci/build_lolapts.py --src /mnt/user-data/uploads/Documents--Mother Earth/_source-data/moon-lro-science-12b --check --negative
+Traceback (most recent call last):
+  File "/home/claude/mother-earth/phase1/moonsci/build_lolapts.py", line 205, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/mother-earth/phase1/moonsci/build_lolapts.py", line 187, in main
+    d, r, grid = load_inputs(a.src)
+                 ~~~~~~~~~~~^^^^^^^
+  File "/home/claude/mother-earth/phase1/moonsci/build_lolapts.py", line 53, in load_inputs
+    dat = pinned(os.path.join(src, PINS['dat'][0]), PINS['dat'][1], PINS['dat'][2], 'source .dat')
+  File "/home/claude/mother-earth/phase1/moonsci/build_lolapts.py", line 44, in pinned
+    b = open(path, 'rb').read()
+        ~~~~^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/mnt/user-data/uploads/Documents--Mother Earth/_source-data/moon-lro-science-12b/lolardr_132161507.dat'
+
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at checkExecSyncError (node:child_process:916:11)
+    at execFileSync (node:child_process:952:15)
+    at /home/claude/mother-earth/phase1/moon-lolapts-ui.test.cjs:105:28 {
+  status: 1,
+  signal: null,
+  output: [
+    null,
+    <Buffer >,
+    <Buffer 54 72 61 63 65 62 61 63 6b 20 28 6d 6f 73 74 20 72 65 63 65 6e 74 20 63 61 6c 6c 20 6c 61 73 74 29 3a 0a 20 20 46 69 6c 65 20 22 2f 68 6f 6d 65 2f 63 ... 751 more bytes>
+  ],
+  pid: 27942,
+  stdout: <Buffer >,
+  stderr: <Buffer 54 72 61 63 65 62 61 63 6b 20 28 6d 6f 73 74 20 72 65 63 65 6e 74 20 63 61 6c 6c 20 6c 61 73 74 29 3a 0a 20 20 46 69 6c 65 20 22 2f 68 6f 6d 65 2f 63 ... 751 more bytes>
+}

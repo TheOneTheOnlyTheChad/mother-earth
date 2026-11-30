@@ -1,0 +1,4 @@
+FAIL source float file present (LOLA_SRC) "ldem_16_float.img"
+MEASURED first load: grid fetch+gunzip+check+decode 1716 ms, texture fetch+check+decode 1596 ms (SwiftShader container; not a phone)
+MEASURED idle 5 s draw calls: height off 278, height on 564
+moon-height-ui: 110 passed, 1 failed

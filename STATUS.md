@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
+## 30 Nov 12:58 UTC (clock reading) — **Sun branch preview on `sun-ref-ui` for GPT's review; D9 (b) chosen. Not merged, not deployed**
+- Chad: "Go: Sun branch build per SUN-STEP2-VALIDATION-AND-PROPOSAL rev 2 with GPT's two qualifications. D3a ex2, D3b which-spacecraft toggle, D7 Reference default, D8 arc. … Branch preview only; no merge, deployment or hub change."
+- Built: reference composite globe (default), which-spacecraft toggle, Reset, recent mode unchanged in behaviour; "What Parker measured" charts with the hour arc. Builders reproduce byte for byte; builder tests 14/14.
+- Tests: sun-reference-ui 107/107 (11 breaks caught; rendered gap test reads the texel the GPU used, no texel bound); parker-data-ui 42/42 (6 breaks); regressions clean (tides-ui T1a by design; Animals 11 expected pins for RC). Tides Sun texture rebuilds byte-identical.
+- Findings for review: the hour arc is mostly hidden under the marker at the drawing's scale; a test aid `SunGlobe._probe()` is in page code; COHO rights citation (O3) still to do.
+- **D9:** Chad chose (b) — he sends a Rule 9 note himself. Draft and record in `docs/concepts/SUN-D9-SDO-RULE9-NOTIFICATION.md`, kept separate from technical approval; recipient not verified (AIA Contact Us names Meng Jin for general information, no PI named); not sent; terms require no reply.
+- Packet: `reviews/2026-11-30-sun-ref-ui-preview.md`, evidence `reviews/evidence/2026-11-30-sun-ref-ui-preview/`. Live unchanged (`3685c6f`; hub 0.6.25).
+
 ## 30 Nov 11:27 UTC (clock reading) — **GPT's recheck of Sun step 2 rev 2: PASS (bounded technical proposal) with two build qualifications; D9 open; filed unchanged**
 - `reviews/2026-11-30-sun-step2-rev2-gpt-recheck.md` (Mac sha `a0d3ad12…f72`, equal). R1–R3 closed; R5 passes as a build contract. GPT verified both EUVI check pixels and the 4,056 join texels independently.
 - Qualifications for any branch build:
