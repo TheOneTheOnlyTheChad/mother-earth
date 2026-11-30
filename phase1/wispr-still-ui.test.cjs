@@ -7,7 +7,9 @@
  *  W5. 360 px: no sideways scroll; the picture fits
  *  W6. the page never contacts NRL or SDAC
  * Run: node phase1/wispr-still-ui.test.cjs [base-url]
- * BREAK=no-integrity|arrow-sign|eager|caption-latest must each fail. */
+ *  W7. (GPT C1) one deadline covers decoding; decode error and never-completing decode settle to "Image unavailable"; a late load cannot
+ *      reveal the picture; the object URL is released on success and on every failure
+ * BREAK=no-integrity|arrow-sign|eager|caption-latest|decode-outside-deadline|no-revoke must each fail (late reveal is guarded by the shared deadline: decode-outside-deadline). */
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const BASE = process.argv[2] || 'http://127.0.0.1:8899'; const BREAK = process.env.BREAK || '';
 const ROOT = path.join(__dirname, '..');
@@ -19,6 +21,8 @@ const BREAKS = {
   'no-integrity': ['wisprstill.js', "if (await sha(buf) !== want) throw new Error('integrity'); return buf;", 'return buf;'],
   'arrow-sign': ['wisprstill.js', 'const W = j.width, H = j.height, cx = (W - 1) / 2, cy = (H - 1) / 2, a = j.north_at_centre_deg_from_up * Math.PI / 180', 'const W = j.width, H = j.height, cx = (W - 1) / 2, cy = (H - 1) / 2, a = -j.north_at_centre_deg_from_up * Math.PI / 180'],
   eager: ['wisprstill.js', "if ('IntersectionObserver' in window) {", "if (false) {"],
+  'decode-outside-deadline': ['wisprstill.js', 'const j = await Promise.race([work, deadline]);', 'const j = await work;'],
+  'no-revoke': ['wisprstill.js', 'if (url) { URL.revokeObjectURL(url); url = null; }', 'if (url) { url = null; }'],
   'caption-latest': ['sun.html', 'WISPR inner camera, 24 Dec 2024 11:50:47 UTC (mid-exposure).', 'Latest WISPR inner camera view, 24 Dec 2024 11:50:47 UTC (mid-exposure).'],
 };
 if (BREAK && !(BREAK in BREAKS)) { console.log('FAIL unknown break ' + BREAK); process.exit(1); }
@@ -81,6 +85,33 @@ const CAPTION = 'WISPR inner camera, 24 Dec 2024 11:50:47 UTC (mid-exposure). Pr
     await o.p.evaluate(() => { const s = document.getElementById('craft-range'); s.value = 500; s.dispatchEvent(new Event('input')); });
     ok(`W4 ${name}: the Parker charts and the slider are unaffected`, r.pd === '1' && (await o.p.evaluate(() => ME.craftState().i)) === 500 && (await o.p.locator('.pdchart').count()) === 4);
     await o.ctx.close();
+  }
+  // ---------- W7 (GPT C1): one deadline covers decoding; no late reveal; the object URL is always released
+  {
+    const stub = mode => `(() => { window.ME_WISPR_WAIT_MS = 1500; window.__made = 0; window.__revoked = 0;
+      const c = URL.createObjectURL.bind(URL), r = URL.revokeObjectURL.bind(URL); URL.createObjectURL = b => { window.__made++; return c(b); }; URL.revokeObjectURL = u => { window.__revoked++; return r(u); };
+      if ('${mode}' === 'real') return;
+      const d = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+      Object.defineProperty(HTMLImageElement.prototype, 'src', { configurable: true, get() { return d.get.call(this); }, set(v) {
+        if (this.id !== 'ws-img') return d.set.call(this, v);
+        window.__late = () => { if (this.onload) this.onload(); d.set.call(this, v); };   // what a late decode would do
+        if ('${mode}' === 'error') setTimeout(() => this.onerror && this.onerror(), 50);   // decode fails
+        /* 'stall': neither event arrives */ } });
+    })();`;
+    const run = async mode => { const o = await mk(); await o.ctx.addInitScript(stub(mode)); await open(o);
+      await o.p.evaluate(() => document.getElementById('wispr-still').scrollIntoView());
+      await o.p.waitForFunction(() => document.getElementById('wispr-still').dataset.ready, null, { timeout: 8000 }).catch(() => {});
+      const r = await o.p.evaluate(() => ({ ready: document.getElementById('wispr-still').dataset.ready, url: document.getElementById('wispr-still').dataset.url, state: document.getElementById('ws-state').textContent, hidden: document.getElementById('ws-fig').hidden, made: window.__made, revoked: window.__revoked, src: document.getElementById('ws-img').getAttribute('src'), nw: document.getElementById('ws-img').naturalWidth }));
+      let late = null; if (mode === 'stall') { await o.p.evaluate(() => window.__late && window.__late()); await o.p.waitForTimeout(400);
+        late = await o.p.evaluate(() => ({ ready: document.getElementById('wispr-still').dataset.ready, state: document.getElementById('ws-state').textContent, hidden: document.getElementById('ws-fig').hidden })); }
+      const pd = await o.p.evaluate(() => document.getElementById('parker-data').dataset.ready); await o.ctx.close(); return { r, late, pd }; };
+    const ok1 = await run('real');
+    ok('W7 success: the picture decodes and is shown, and its object URL is released once decoded (made 1, revoked 1); the decoded picture stays on screen', ok1.r.ready === '1' && !ok1.r.hidden && ok1.r.made === 1 && ok1.r.revoked === 1 && ok1.r.url === 'released' && ok1.r.nw === 960, ok1);
+    const er = await run('error');
+    ok('W7 decode error: "Image unavailable", figure hidden, URL released; Parker charts unaffected', er.r.ready === 'failed' && er.r.state === 'Image unavailable' && er.r.hidden && er.r.made === 1 && er.r.revoked === 1 && er.pd === '1', er);
+    const st = await run('stall');
+    ok('W7 decode never completes: the deadline settles it ("Image unavailable", not "loading…"), URL released', st.r.ready === 'failed' && st.r.state === 'Image unavailable' && st.r.hidden && st.r.made === 1 && st.r.revoked === 1 && st.pd === '1', st);
+    ok('W7 a late load after the deadline does not reveal the picture or change the outcome', st.late && st.late.ready === 'failed' && st.late.state === 'Image unavailable' && st.late.hidden, st.late);
   }
   // ---------- W5
   {

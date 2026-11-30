@@ -2,7 +2,9 @@
 
 30 Nov 2026 · Claude · rev 1 · docs only, for GPT's review. **Not a build or acquisition go:** fetching the four further day files and building need Chad's own go. Basis: assessment rev 2 §4 (`docs/concepts/SUN-ADDITIONS-ASSESSMENT.md`) and GPT's rev 2 recheck (`reviews/2026-11-30-sun-additions-rev2-recheck-gpt.md`, `77a0b57d…a2a8`), which answered B1–B4 and raised B5.
 
-**Use question:** Chad and GPT are preparing a note to Colin Joyce (IS☉IS SOC contact for use questions), which Chad sends himself (30 Nov; not yet confirmed sent when this was written). The note covers the hourly chart, the small derived JSON in the public repo and its served copy, the credit, and that the raw CDF is never redistributed. Until the answer is recorded, B is **private**: nothing numeric from IS☉IS goes into a public commit or the live site.
+**Use question:** Chad and GPT are preparing a note to Colin Joyce (IS☉IS SOC contact for use questions), which Chad sent himself (30 Nov); reply pending. The note covers the hourly chart, the small derived JSON in the public repo and its served copy, the credit, and that the raw CDF is never redistributed. Until the answer is recorded, B is **private**: nothing numeric from IS☉IS goes into a public commit or the live site.
+
+**Decision recorded (Chad, 30 Nov 2026, after GPT's candidates review B1):** for B's first public version, the **disclosed hour-level context** is accepted: each IS☉IS record is shown against the matched COHO hour's arc, its own midpoint and offset are stated, and Parker's position at that exact moment is not computed. Exact measurement-epoch positioning may follow later. This is not described as exact synchronisation. The public-use question (Chad's note to the IS☉IS team, sent; reply pending) and a release approval remain separate gates. Private prototype: `sun-isois-proto` (code only); GPT matched all 120 private readings against the five CDFs.
 
 ## 1. What "private" means in this repo
 
