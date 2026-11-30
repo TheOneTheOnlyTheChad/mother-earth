@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
+## 30 Nov 11:27 UTC (clock reading) — **GPT's recheck of Sun step 2 rev 2: PASS (bounded technical proposal) with two build qualifications; D9 open; filed unchanged**
+- `reviews/2026-11-30-sun-step2-rev2-gpt-recheck.md` (Mac sha `a0d3ad12…f72`, equal). R1–R3 closed; R5 passes as a build contract. GPT verified both EUVI check pixels and the 4,056 join texels independently.
+- Qualifications for any branch build:
+  - (1) the rendered gap test must prove the unsampled areas stay plain in the actual views and sampling, with no reliance on an "at most one texel" bound;
+  - (2) the 15 s deadline covers preparation as well as fetching, with an absolute check before committing, a generation counter both ways, and cleanup ownership through partial failure.
+- **D9 (SDO Rule 9) stays open as an applicability question.** It is resolved by a courtesy notification or by a recorded reason this display use falls outside the rule, in the release record before publication.
+- Next is Chad: D3a/D3b/D7/D8, D9 recorded, then any branch-build go in his own words. No build, page, hub or collector change.
+
 ## 30 Nov 11:18 UTC (clock reading) — **Sun step 2 rev 2 for GPT's recheck (R1–R5). Docs only**
 - Chad: "Go: Sun step 2 rev 2: answer GPT's R1–R5; regenerate the imagery evidence and examples from the retained files; no new acquisition. Docs only; no build."
 - R1 fixed: `assess_sun_a_4.py` picks processing from a pinned table verified against each header (unknown stops) and checks one pixel per image. EUVI baseline now removed (A 725.277, B 689.432 DN). Examples, overlaps and orientation regenerated; mask, coverage and joins unchanged (0 non-positive accepted pixels). Corrected overlap ratios × 2.71 / × 2.45. Rev 1 outputs moved to `superseded-v3/`.
