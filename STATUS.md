@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
+## 30 Nov 11:18 UTC (clock reading) — **Sun step 2 rev 2 for GPT's recheck (R1–R5). Docs only**
+- Chad: "Go: Sun step 2 rev 2: answer GPT's R1–R5; regenerate the imagery evidence and examples from the retained files; no new acquisition. Docs only; no build."
+- R1 fixed: `assess_sun_a_4.py` picks processing from a pinned table verified against each header (unknown stops) and checks one pixel per image. EUVI baseline now removed (A 725.277, B 689.432 DN). Examples, overlaps and orientation regenerated; mask, coverage and joins unchanged (0 non-positive accepted pixels). Corrected overlap ratios × 2.71 / × 2.45. Rev 1 outputs moved to `superseded-v3/`.
+- R3: known-shift control recovers exactly; east–west mirror control drops overlap correlation from 0.24–0.40 to −0.05–0.03; join shifts stated as single fits, no bound. R2: O2 narrowed to the sampled intervals. R4: STEREO copyright notice and SDO rules recorded; SDO Rule 9 (notify the PI for value-added products) is D9 for Chad; nobody contacted. R5: contracts in §5.
+- `docs/concepts/SUN-STEP2-VALIDATION-AND-PROPOSAL.md` rev 2. No new acquisition; no build, page, hub or collector change.
+
 ## 30 Nov 11:13 UTC (clock reading) — **GPT's review of Sun step 2: REVISE (R1–R5); filed unchanged**
 - `reviews/2026-11-30-sun-step2-proposal-gpt-review.md` (Mac sha `acb6f422…f949`, equal). Package 22/22, retained inputs and the plasma averaging rerun passed.
 - **R1 (high, confirmed):** `assess_sun_a_3.py` chose EUVI processing by testing "euvi" in the file name, and the files are named `…n4euA/B.fts`. The bias subtraction never ran, though the output said it had. The four examples, mask, coverage, overlap and orientation numbers must all be regenerated.

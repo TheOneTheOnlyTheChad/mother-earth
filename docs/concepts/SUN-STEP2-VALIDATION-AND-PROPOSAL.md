@@ -1,248 +1,320 @@
 # Sun step 2 — release-input validation and bounded implementation proposal
 
-Rev 1 · 30 Nov 2026 · Claude · **docs only, for GPT's review.** No production feature build, merge, deployment, hub change, bulk acquisition or new spending. Sky and Tides stay unchanged.
+Rev 2 · 30 Nov 2026 · Claude · **docs only, for GPT's recheck.** No production feature build, merge, deployment, hub change, bulk acquisition or new spending. Sky and Tides stay unchanged.
 
 **Builds on:**
 - GPT's spec rev 1 (filed unchanged);
 - Chad's scope (`SUN-SCOPE-AND-SEQUENCE.md`);
-- assessments A rev 2 and B rev 2.1, both passed by GPT's recheck (`reviews/2026-11-30-sun-step1-rev2-gpt-recheck.md`).
+- assessments A rev 2 and B rev 2.1, passed (`reviews/2026-11-30-sun-step1-rev2-gpt-recheck.md`).
 
-**Chad's go (30 Nov 2026, his own words):**
+**Answers** GPT's review of rev 1, `reviews/2026-11-30-sun-step2-proposal-gpt-review.md` (R1–R5); the map is in §8.
 
-> "Go: Sun step 2. Pursue C1 with the provisional 193/195 Å, 1 June 2012 and μ ≥ 0.25 choices. Complete gates 1–4 for the actual intended release inputs, using bounded fetches with a durable checkpoint per file. Bring brightness and seam-treatment examples into the proposal. Pursue B as P2. Check O1 plasma timing/averaging and investigate O2 through source documentation. If the gap cause remains unestablished, record that explicitly without guessing. Return the validation evidence and a bounded implementation proposal for GPT review. Assessment and proposal only; no production feature build, merge, deployment, hub change, bulk acquisition or new spending. Sky and Tides remain unchanged."
+**Chad's goes, in his own words:**
+- step 2: "Go: Sun step 2. Pursue C1 with the provisional 193/195 Å, 1 June 2012 and μ ≥ 0.25 choices. Complete gates 1–4 for the actual intended release inputs, using bounded fetches with a durable checkpoint per file. Bring brightness and seam-treatment examples into the proposal. Pursue B as P2. Check O1 plasma timing/averaging and investigate O2 through source documentation. If the gap cause remains unestablished, record that explicitly without guessing. Return the validation evidence and a bounded implementation proposal for GPT review. Assessment and proposal only; no production feature build, merge, deployment, hub change, bulk acquisition or new spending. Sky and Tides remain unchanged."
+- rev 2: "Go: Sun step 2 rev 2: answer GPT's R1–R5; regenerate the imagery evidence and examples from the retained files; no new acquisition. Docs only; no build."
 
-**Evidence:** `docs/research/sun-a/step2/` and `docs/research/sun-b/step2/`.
+**Evidence:**
+- `docs/research/sun-a/step2/`: the corrected `assess_sun_a_4.py` and its outputs. Rev 1's outputs are kept in `superseded-v3/` as history.
+- `docs/research/sun-b/step2/`.
 
 **Retained on the Mac:**
 - `_source-data/sun-reference-a/step2-release-inputs/` (SHA256SUMS);
 - `_source-data/sun-parker-b/step2/` (SHA256SUMS).
 
-**Fetching:** every fetch went through the browser pane on Chad's Mac. Each file was hashed in the page, saved, re-hashed on the Mac and listed in a sums file before use. Downloads copies are in `~/Downloads/_to_delete/`.
+No new acquisition was made in rev 2.
 
 ## 0. Bottom line
 
-- **A: the four gates are met for the intended release inputs, with limits stated.**
-  - The release inputs are mission-archive files of the trialled moment, spanning **38.4 s**:
-    - the JSOC AIA 193 Å synoptic image of 00:06:09 (level 1.5, 1024²);
-    - the STEREO Science Center EUVI-A and -B 195 Å files of 00:05:30 and 00:05:52. These are **pixel-identical** to the sunpy samples trialled in step 1.
-  - Orientation and joins check out against NOAA's region list and the image overlaps: no mirror, no flip, no gross misplacement, apparent offsets within 1.6° at the joins.
-  - **Calibration level:** EUVI is level 0.5 with a disclosed bias and exposure step, not level 1. AIA is level 1.5.
-  - **Rights:** SDO images are not copyrighted, with a requested credit line, and the SECCHI acknowledgement is published.
-- **Brightness and joins:** four 2048 × 1024 examples are attached for Chad to compare: own stretch, disclosed normalisation, normalisation with join lines, and a which-spacecraft key. As JPEG they are 213–248 kB.
-- **B, O1 settled:** plasma hours are also **the plain mean of the hour starting at the tag**, over the SPC records with all good-quality values present.
-  - ProtonSpeed is |mean velocity|, and density is the mean density.
-  - Temperature is the **mean of per-record m_p·w²/(2k)**, within 0.13 %; computing it from the mean w misses by 4–6 %.
-  - Four hours were reproduced. Worst start-rule residuals: 0.046 km/s, 0.027 cm⁻³. Centred-rule residuals run to 38.7 km/s and 5.7 cm⁻³.
-- **B, O2 not established.**
-  - Across the gap, the SPC level-3 product has **no records at all**; the archive answers "no data for time range". It is not a case of records rejected as bad.
-  - SPC's level-3 and level-2 records on 22 Dec end at **12:13:00 UTC**.
-  - SPC's documentation says its level-2 product covers periods when the instrument was on and taking ion data in the solar wind. Nothing read says **why** those hours are absent (instrument mode, power, downlink or processing).
-  - So the page says "no Solar Probe Cup data in the released archive for these hours", with no cause given.
-- **New honesty point:** the last plasma hour before the gap, 22 Dec 12:00, is built from only **13 minutes** of records. The product publishes no minimum-sample rule, so the chart must show this.
-- **Proposal (§4):**
-  - a pinned reference texture and its mask, built offline;
-  - a two-mode switch in `sun.html`, with no change to the `sunglobe.js` functions Tides uses;
-  - three linked historical charts (field, speed, density) from a pinned file of under 20 kB;
-  - no hub, collector or retention change.
-  
-  Chad's decisions are listed in §5.
+- **R1, a real defect, fixed.**
+  - **Cause:** rev 1's script chose STEREO processing by looking for "euvi" in the file name. The files are `…n4euA/B.fts`, so the baseline subtraction never ran, even though the output said it had.
+  - **Fix:** `assess_sun_a_4.py` takes processing from a pinned table that must also match each file's own header (`INSTRUME` SECCHI, `DETECTOR` EUVI, `OBSRVTRY` STEREO_A/B, `WAVELNTH` 195; or `TELESCOP` SDO/AIA, 193). Anything unknown stops the run, and one pixel per image is checked numerically.
+  - **Regenerated:** all four examples, the overlap figures and the orientation evidence.
+  - **Corrected overlap ratios:** EUVI-A and EUVI-B now need × 2.71 and × 2.45 to match AIA (rev 1: × 1.30 and × 1.20).
+  - **Unchanged:** the mask, coverage and join positions are byte- or value-identical. Selection is geometric, and no accepted pixel is zero or below after the correction (0 in each image).
+- **Choosing an appearance (D3):** do it from the corrected examples (`sun-reference-examples-rev2.png`, 2048 × 1024 each), not rev 1's.
+- **Orientation (R3):**
+  - **Region list:** checked against NOAA's region list (SRS 153).
+  - **Mirror control:** a copy of each image mirrored east–west no longer lines up with its neighbour. The correlation drops from 0.24–0.40 to −0.05–0.03, so no image is mirrored.
+  - **Join shifts** are reported as single fitted shifts per overlap (largest component 1.58°). They are not a bound on local registration error, which this check does not measure.
+  - **Known-shift control:** shifts of known size are recovered exactly, which fixes the sign convention.
+- **Rights (R4), from the direct sources:**
+  - **STEREO:** non-commercial use needs no authorisation, with the credit "Courtesy of STEREO/SECCHI consortium".
+  - **SDO:** images are not copyrighted, non-commercial use needs no formal permission, and the credit line is requested.
+  - **SDO Rule 9:** says producers of value-added data products must notify the PI and label them as distinct. Whether our display texture counts, and whether to notify, is **Chad's decision (D9)**. Nobody has been contacted.
+- **B (R2):** conclusions are narrowed to the sampled intervals. The chart wording for every missing row is "SPC plasma values unavailable in this hourly product". The cause is still not established (Chad allowed this).
+- **Build contract (R5):** now covers:
+  - texture and mask loading as a pair;
+  - no colour bleed into gaps;
+  - mode-switch deadlines and late results;
+  - the cursor's hour for every slider stop, including 27 Dec 00:00;
+  - pinned build versions and a reviewed served manifest.
 
 ## 1. A — the intended release inputs (gates 2 and 3)
 
-| File (archive) | Size / sha256 | Time (UTC) | What it is | Processing for the map |
+| File (archive) | Size / sha256 | Time used (DATE-OBS) | What it is | Processing (pinned table, header-verified) |
 |---|---|---|---|---|
-| `AIA20120601_0006_0193.fits` (JSOC, `jsoc1.stanford.edu/data/aia/synoptic/2012/06/01/H0000/`) | 1,166,400 B, `99450a21…de34` | T_OBS 00:06:09.72; EXPTIME 0.992 s; QUALITY 0 | JSOC's README: level 1.5 made from definitive level 1, reduced to 1024² at 2.4″/px by averaging 4×4 cells; values are DN per original 0.6″ pixel | ÷ EXPTIME → DN/s |
-| `20120601_000530_n4euA.fts` (SSC, `stereo-ssc.nascom.nasa.gov/data/ins_data/secchi/L0/a/img/euvi/20120601/`) | 8,409,600 B, `78e22175…c5a0` | DATE-OBS 00:05:30.831; EXPTIME 8.004 s | SECCHI level 0.5 (history: `secchi_reduce`, `euvi_point`; BIASMEAN 725.3 DN, DATAMIN 686): pointing set, bias not removed, no flat field | (DN − BIASMEAN) ÷ EXPTIME → DN/s |
-| `20120601_000530_n4euB.fts` (SSC, `…/L0/b/…`) | 8,409,600 B, `2c6c760f…35bf` | DATE-OBS 00:05:52.218; EXPTIME 8.008 s | as A | as A |
+| `AIA20120601_0006_0193.fits` (JSOC `jsoc1.stanford.edu/data/aia/synoptic/2012/06/01/H0000/`) | 1,166,400 B, `99450a21…de34` | 00:06:09.22 (T_OBS 00:06:09.72, not used) | JSOC README: level 1.5 from definitive level 1, 1024² at 2.4″/px, values in DN per original 0.6″ pixel | ÷ EXPTIME 0.992236 s → DN/s |
+| `20120601_000530_n4euA.fts` (SSC `…/secchi/L0/a/img/euvi/20120601/`) | 8,409,600 B, `78e22175…c5a0` | 00:05:30.831 | SECCHI level 0.5 (`secchi_reduce`, `euvi_point`), bias not removed | (DN − BIASMEAN 725.277) ÷ 8.00386 s |
+| `20120601_000530_n4euB.fts` (SSC `…/L0/b/…`) | 8,409,600 B, `2c6c760f…35bf` | 00:05:52.218 | as A | (DN − BIASMEAN 689.432) ÷ 8.00764 s |
 
-Both EUVI files are retained in one tar (16,822,272 B, `f88ca219…c4e3`) with their sums. Both EUVI files' pixels equal the step-1 sunpy samples exactly (`np.array_equal`), so the samples were compressed copies of these archive files.
+**Time span:** 38.39 s, using DATE-OBS throughout. Both EUVI files sit in one retained tar (16,822,272 B, `f88ca219…c4e3`) with their sums. Their pixels equal the step-1 sunpy samples exactly.
 
-**Gate 3, calibration level, stated plainly:**
-- **EUVI** is level 0.5. Level 1 needs `secchi_prep` (SolarSoft IDL), which this project does not run. We remove the stated bias and divide by exposure, and do no flat-field, vignetting or degradation correction.
-- **AIA** is the archive's own level 1.5 synoptic product; the 4096² level-1 export is not used.
+**Numerical check, one fixed on-disc pixel per image:**
 
-Both are disclosed on the page as "EUV pictures for viewing; not calibrated brightness". **No physical value is read from these pixels.**
+| Image | Raw DN | Calculation | Result (DN/s) |
+|---|---|---|---|
+| AIA | 127.5 | ÷ 0.992236 | 128.498 |
+| EUVI-A | 1982.0 | (1982 − 725.277) ÷ 8.00386 | 157.015 |
+| EUVI-B | 1004.0 | (1004 − 689.432) ÷ 8.00764 | 39.283 |
 
-**AIA resolution versus the texture:**
-- AIA's disc radius is about 394 px (946″ at 2.4″/px), about 6.9 px per degree at disc centre;
-- the 2048-wide texture is 5.7 px per degree at the equator.
+**Zero or below after processing:**
+- whole images: AIA 2.0 %, EUVI-A 8.1 %, EUVI-B 7.9 % of pixels, essentially the off-disc sky;
+- accepted map pixels (μ ≥ 0.25 on the adopted sphere): 0 in each image.
 
-The synoptic product therefore does not limit a 2048 × 1024 texture. A 4096² level-1 export is not needed, and would need a JSOC export registration, which the spec asks us not to seek.
+**R1's gap rule:** such samples would be **kept** and shown at the display floor, because they are measurements, not unseen directions. Only geometric non-coverage is a gap. The mask therefore carries only "unsampled" and "source image".
 
-**Saturation:** pixels at 16383 DN are below 1 × 10⁻⁵ of each image (EUVI-A 8.1 × 10⁻⁶, EUVI-B 6.7 × 10⁻⁶, AIA 0).
+**Gate 3, calibration level:**
+- EUVI is level 0.5, with the stated bias removed and divided by exposure. No flat field, vignetting or degradation correction is applied, because those live in SolarSoft IDL's `secchi_prep`, which is not used.
+- AIA is the archive's level 1.5 synoptic product.
+- The page says "EUV pictures for viewing; not calibrated brightness", and no physical value is read from these pixels.
 
-## 2. A — orientation and joins (gate 1), from the release inputs (`assess_sun_a_3.py`)
+**Resolution:**
+- AIA's disc radius is about 394 px, about 6.9 px per degree at disc centre.
+- The 2048-wide texture is 5.7 px per degree at the equator.
+- Away from disc centre, foreshortening lowers the real resolution, and the μ ≥ 0.25 cut does not remove that.
 
-The map is 2048 × 1024 (0.176°/px) on the adopted 695,700 km sphere, with μ ≥ 0.25 and the largest-μ image per pixel; nothing is blended or filled.
-- **Coverage:** 94.61 % of the sphere (AIA 30.72, A 31.89, B 32.00), with partial high-latitude bands as in step 1 (3.6 / 43.1 / 88.5 / 100 / 89.4 / 41.4 / 6.5 %).
-- **Equatorial joins:** at Carrington longitude 92.4°, 214.2° and 331.3°.
+A 2048 texture is a reasonable display size; it creates no new detail.
 
-**1a. NOAA regions.** The check is against NOAA/USAF Solar Region Summary 153 (issued 1 Jun 00:30 UTC, valid 31 May 24:00 UTC, 5–6 min before the images; NCEI archive copy, 831 B, `551bc4e9…ed0f`, in the evidence). For each listed region the script finds the brightest smoothed EUV point within ±8° of its stated Carrington position.
+## 2. A — orientation and joins (gate 1), from the corrected arrays
 
-| Region | Kind | SRS lat, Lo | Seen by | Offset (lon, lat) | Peak above band median (log₁₀) | Same search, latitude flipped | Same search, longitude + 180° |
-|---|---|---|---|---|---|---|---|
-| 1490 | spots | S13, 309 | AIA | +3.45°, +1.84° | 1.00 | 0.31 | 0.36 |
-| 1492 | spots | S13, 284 | AIA | +0.68°, +3.07° | 0.98 | 0.29 | 0.50 |
-| 1495 | spots | S12, 254 | AIA | −0.96°, −1.80° | 1.05 | 0.41 | 0.19 |
-| 1493 | spots | N15, 208 | EUVI-B | +4.26°, −0.85° | 0.90 | 0.56 | 0.60 |
-| 1494 | spots | S16, 204 | EUVI-B | −4.40°, −2.02° | 0.55 | 0.87² | 0.04 |
-| 1488 | plage | N12, 346 | EUVI-A | −5.42°, −0.84° | 0.71 | 0.33 | 0.09 |
-| 1489 | plage | S30, 345 | EUVI-A | −7.94°, +7.76° (search-box edge) | 0.34 | 0.25 | 0.15 |
+**Map:** 2048 × 1024 (0.176°/px), with the adopted 695,700 km sphere, μ ≥ 0.25 and the largest-μ image per pixel. Nothing is blended or filled.
+- **Coverage:** 94.61 % of the sphere (AIA 30.72 %, A 31.89 %, B 32.00 %).
+- **Bands** (90–80° S to 80–90° N): 3.61 / 43.08 / 88.51 / 100 / 89.41 / 41.42 / 6.49 %.
+- **Equatorial joins:** 92.37°, 214.19° and 331.26° Carrington.
 
-² 1494's latitude-flipped position (N16, 204) lies 4° from region 1493 (N15, 208), so that control lands on a real region.
+**2a. NOAA regions** (SRS 153, valid 31 May 24:00 UTC, NCEI copy, `551bc4e9…ed0f`). For each region: the brightest smoothed EUV point within ±8° of its listed Carrington position, with the same search run at three controls.
 
-**What 1a shows:**
-- Six of seven listed positions are brighter than their latitude-flipped controls, and all seven are brighter than the 180°-shifted controls.
-- The five spot regions are found within 4.4° in longitude and 3.1° in latitude.
-- The two plage-only regions are weaker and further off; 1489's maximum sits at the search-box edge, so it is not located.
+| Region | Kind | SRS lat, Lo | Seen by | Offset (lon, lat) | Peak above band median (log₁₀) | E–W mirrored about the viewing image's centre | Latitude flipped | Lon + 180° |
+|---|---|---|---|---|---|---|---|---|
+| 1490 | spots | S13, 309 | AIA | +3.45°, +1.84° | 1.26 | 0.54 | 0.48 | 0.50 |
+| 1492 | spots | S13, 284 | AIA | +0.68°, +3.07° | 1.24 | 1.26 | 0.46 | 0.68 |
+| 1495 | spots | S12, 254 | AIA | −0.96°, −1.80° | 1.31 | 1.25 | 0.59 | 0.25 |
+| 1493 | spots | N15, 208 | EUVI-B | +4.26°, −0.85° | 1.04 | 0.97 | 0.76 | 0.71 |
+| 1494 | spots | S16, 204 | EUVI-B | −4.40°, −2.02° | 0.73 | 0.94 | 1.02 | −0.05 |
+| 1488 | plage | N12, 346 | EUVI-A | −5.42°, −0.84° | 0.83 | 0.88 | 0.45 | 0.01 |
+| 1489 | plage | S30, 345 | EUVI-A | −7.94°, +7.76° (box edge: not located) | 0.48 | 0.18 | 0.32 | 0.21 |
 
-EUV loops stand above and beside sunspots, so offsets of a few degrees are expected. **This shows no mirror, flip or gross misplacement in any of the three images. It is not a positional-accuracy measurement.**
+**What 2a shows:**
+- Five spot regions sit near listed positions, and all seven listed positions beat the 180° control.
+- Six beat the latitude flip. 1494's flipped point lands 4° from region 1493.
+- The region-by-region east–west control is **not decisive**: mirroring about a disc centre moves a region near that centre only a little, and here onto other active regions (1492 mirrors to 261.7°, near 1495 at 254°).
 
-**1b. Joins.** In each overlap (both μ ≥ 0.25, |lat| < 60°), I took the phase correlation of high-pass log images:
+East–west orientation is therefore shown by **2c** below, not by 2a. 2a is a coarse consistency check, not a precision measurement.
 
-| Pair | Best shift (lon, lat) | Correlation at zero shift → at best shift |
+**2b. One fitted shift per overlap** (phase correlation of high-pass log maps; both images μ ≥ 0.25; |lat| < 60°).
+
+The convention is fixed by a **known-shift control**: a copy of the AIA panel moved by (+6, 0), (−9, +3) and (0, −4) pixels is recovered as exactly minus each applied shift (−1.055° / 0; +1.582° / −0.527°; 0 / +0.703°), at correlation 0.995–0.998. So a reported shift of (dlon, dlat) means the second image's structures lie at (−dlon, −dlat) relative to the first.
+
+| Pair | Fitted shift (lon, lat) | Correlation at zero → at fitted shift |
 |---|---|---|
-| AIA vs EUVI-A | +0.70°, +0.35° | 0.113 → 0.312 |
-| AIA vs EUVI-B | −1.58°, −0.53° | 0.161 → 0.414 |
-| EUVI-A vs EUVI-B | 0.00°, −0.35° | 0.216 → 0.290 |
+| AIA vs EUVI-A | +0.879°, +0.352° | 0.131 → 0.370 |
+| AIA vs EUVI-B | −1.582°, −0.527° (magnitude ≈ 1.67°) | 0.154 → 0.399 |
+| EUVI-A vs EUVI-B | 0.000°, −0.352° | 0.184 → 0.237 |
 
-The apparent offsets at the joins are at most 1.6°. The correlations are low, as expected when coronal structure is seen from viewpoints about 117° apart: emission above the adopted sphere projects to different places. **No correction is proposed.** The offsets are stated as a limit of the adopted-sphere convention.
+Each row is **one estimated shift over a whole overlap**, at low correlation. It does not bound the displacement of individual structures, any particular stretch of a join, or the physical registration error, and none of those are measured. No image is shifted to force agreement.
 
-The contact sheet (`ex1`–`ex4`) shows structures continuing across the joins, with no visible tears beyond the brightness step.
+**2c. East–west mirror control for the overlaps.** Each second image is reflected about its own observer's central meridian and the correlation is repeated:
+
+| Pair | Correlation at best shift: true orientation | Mirrored |
+|---|---|---|
+| AIA vs EUVI-A | 0.370 | 0.030 |
+| AIA vs EUVI-B | 0.399 | −0.013 |
+| EUVI-A vs EUVI-B | 0.237 | −0.054 |
+
+Mirrored, the pairs stop matching. With 2a's latitude and 180° controls, this supports **no mirror, flip or 180° error in any image**.
 
 ## 3. A — rights and credits (gate 4)
 
-- **SDO/AIA:** SDO's rules page says SDO images are not copyrighted unless noted, and asks for the credit "Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams." (`sdo.gsfc.nasa.gov/data/rules.php`).
-- **STEREO/SECCHI:** the published SECCHI acknowledgement reads "The SECCHI data are produced by an international consortium of the NRL, LMSAL and NASA GSFC (USA), RAL and University of Birmingham (UK), MPS (Germany), CSL (Belgium), and IOTA and IAS (France)." This is the wording used in SECCHI's SPASE records and its published papers. I found no restriction on public reuse with credit. The STEREO project data management plan was not read in full.
-- **NOAA SRS:** used only as a check, not shown.
-- **Retention:** the files are pinned and kept on the Mac. A page would serve only our derived texture and mask, not the FITS files.
+| Source | Direct terms (read 30 Nov 2026) | Applies to us as |
+|---|---|---|
+| **STEREO** (`stereo-ssc.nascom.nasa.gov/gallery/copyright.shtml`) | STEREO images or data for public education and non-commercial purposes are strongly encouraged and need no expressed authorisation; credit "Courtesy of STEREO/[instrument] consortium." or the short form "STEREO (NASA)" | A non-commercial personal control centre; credit "Courtesy of STEREO/SECCHI consortium". The original FITS stay on Chad's Mac; the page serves only our derived texture and mask |
+| **SDO** (`sdo.gsfc.nasa.gov/data/rules.php`) | SDO images and movies are not copyrighted unless noted; non-commercial and public-education uses need no formal permission; credit "Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams." | Same use, same credit |
+| SDO Rule 4 | Browse products are not for science analysis or publication without the PI's permission | Not a browse product (a JSOC level 1.5 synoptic image), and our use is display, not analysis. It does not endorse the picture's calibration |
+| SDO Rules 5–7 | Acknowledge sources in publications and reports; give access information; send manuscripts to the PI | Not a publication. Sources and access details are on the Sources page anyway |
+| **SDO Rule 9** | Users producing value-added data products must notify the PI and clearly label them as distinct from the PI's original product | Our texture is a reprojected, joined display image, labelled as ours and distinct. Whether it counts as a "value-added data product" needing PI notification is **open (D9)**. Not contacted |
+| SECCHI acknowledgement | The published consortium acknowledgement (NRL, LMSAL, NASA GSFC, RAL, Univ. of Birmingham, MPS, CSL, IOTA, IAS) | Shown on Sources alongside the STEREO credit |
 
-## 4. B — O1 and O2 (`docs/research/sun-b/step2/`)
+Permission to display is not a scientific endorsement of the calibration, and the page says so (§1).
 
-**Request bundle:** one saved tar, `sun-step2-b-o1-o2-responses.tar` (4,927,488 B, `a0762e9d…2252`), holding five exact HAPI response bodies with a MANIFEST of URLs, server dates, sizes and shas. Each body re-hashes equal to its in-page fetch, and four were fetched twice with identical bytes.
+## 4. B — O1 and O2, as supported (R2)
 
-**O1, plasma timing and averaging** (`plasma_hourly_check_3.py`; standard library; pinned inputs; Python 3.13 and 3.9.25 agree to 4 × 10⁻¹³ relative):
-- **Inputs:** SPC L3i `general_flag`, `vp_fit_RTN_gd`, `np_fit_gd`, `wp_fit_gd`, 19 Dec 23:00 – 20 Dec 04:00 (62,725 records, 4,846,724 B), against COHO S1.
+**Request bundle** (unchanged): `sun-step2-b-o1-o2-responses.tar`, 4,927,488 B, `a0762e9d…2252`, holding five response bodies and a MANIFEST.
 
-| Hour (20 Dec) | Records / flag 0 / used | Start rule: worst residual | Centred rule |
-|---|---|---|---|
-| 00:00 | 11,235 / 5,066 / 5,058 | VT 0.024 km/s; N 0.003 cm⁻³ | VR +9.3 km/s, N −5.74 |
-| 01:00 | 8,240 / 8,135 / 8,120 | VR 0.044; N 0.027 | VR +1.0, N −3.58 |
-| 02:00 | 8,239 / 8,103 / 8,092 | VT 0.037; N 0.027 | VR +3.0, N −0.05 |
-| 03:00 | 8,240 / 8,125 / 8,109 | VR 0.046; N 0.007 | VR −14.0, N −0.73 |
+**O1, supported for the four tested hours on 20 Dec 2024** (`plasma_hourly_check_3.py`; GPT reran it on Python 3.9 to ≤ 2 × 10⁻⁹):
+- **Start-of-hour mean** over records whose good-quality velocity, density and thermal-speed values are all present reproduces COHO. Worst residuals: 0.046 km/s (velocity component) and 0.027 cm⁻³ (density).
+- **ProtonSpeed** is |mean velocity|.
+- **Temperature:** the mean of per-record m_p·w²/(2k) is closer to COHO (0.11–0.13 %) than the value from the hour's mean w (3.9–5.8 % low). This does not prove the exact constants, the per-variable population or the global pipeline. For example, hour 02:00 has 8,095 valid thermal speeds against 8,092 jointly valid records.
 
-- **Speed:** COHO ProtonSpeed is |mean (VR, VT, VN)|, within 0.046 km/s.
-- **Temperature:** the mean over records of m_p·w²/(2k_B) (CODATA 2018 constants) agrees within **0.11–0.13 %**. The value from the hour's mean w is 3.9–5.8 % low. So COHO's temperature is the hour-mean of per-record radial temperatures. The remaining 0.12 % is consistent with a difference in constants or rounding, cause not shown. Temperature stays out of the page.
-- **Records used:** all four hours used records whose good-quality values were present. Hour 00 used 5,058 of 11,235 records, so the source has many records without good-quality values.
+None of this is claimed as the rule for every hour of the archive. Temperature stays off the page.
 
-**O2, the gap:**
-- `PSP_SWP_SPC_L3I` for 24 Dec 11:00–12:00 returned HAPI status 1201, "OK - no data for time range" (86 B, `5d71c138…`).
-- For 22 Dec 12:00–14:00 it returned 1,013 records, **the last at 12:13:00.41 UTC**, with flags 0 (875) and 1 (138).
-- `PSP_SWP_SPC_L2I` (the level-2 currents) for 24 Dec 11:00–11:10 returned one row timed 22 Dec 12:13:00.41. That row lies **outside the requested range**, as a server quirk, and there are no rows inside it. Level-2 SPC also has no records in the sampled gap hour.
+**O2, what the sampled responses establish, and only that:**
+- **24 Dec 11:00–12:00:** SPC level 3 returned HAPI status 1201, "no data for time range".
+- **22 Dec 12:00–14:00:** 1,013 level-3 records, the last at 12:13:00.41 UTC (that row has flag 1 and fill densities).
+- **24 Dec 11:00–11:10:** level 2 returned one row timed 22 Dec 12:13:00.41, outside the requested range, and no row inside it.
 
-What the documentation says:
-- the L2 product description states that the data set covers all periods when the instrument was turned on and taking data in the solar wind in ion mode;
-- L3 describes fill during maneuvers and in other listed conditions.
+**Not established:**
+- that the whole 97-hour gap has no level-3 records;
+- that quality rejection plays no part anywhere in it;
+- that level 2 ends on 22 Dec;
+- when records restart, or whether 26 Dec 14:00 is a full hour (not sampled).
 
-Nothing read says why there are no records from 22 Dec 12:13 to 26 Dec about 13:00. The SWEAP encounter-specific release notes were not found for this period.
+The cause of the gap is not established.
 
-**Recorded:** the cause is **not established**. The page says "No Solar Probe Cup data in the released archive for these hours", and gives no reason.
+**Page wording for every missing COHO plasma row:** "SPC plasma values unavailable in this hourly product."
 
-**Consequence for the edge hours:**
-- COHO's 22 Dec 12:00 row averages only about 13 minutes of records (12:00–12:13).
-- At the far end, 26 Dec 14:00 is the first full valid hour after the gap. Where the records restart was not sampled.
-
-The chart marks edge hours as "partial hour" where known. The product publishes no minimum-sample rule (O6 stays open).
+**Edge-hour note:** in the sampled density and flag fields, records before the gap run from 12:00:00 to 12:13:00 on 22 Dec. So the 22 Dec 12:00 hourly value is labelled "partial hour (about 13 min of records sampled)". This is an observation of that query, not a verified exposure for every variable. The minimum-sample rule (O6) is unknown and stated as such.
 
 **Credits for B:**
-- SWEAP's published acknowledgement: "We acknowledge the NASA Parker Solar Probe Mission and the SWEAP team led by J. Kasper…", in the SPC data records;
+- SWEAP's acknowledgement in the SPC data records: "We acknowledge the NASA Parker Solar Probe Mission and the SWEAP team led by J. Kasper…";
 - FIELDS (PI Bale), with its exact line to be read at build;
-- N.E. Papitashvili, CDAWeb and the DOI with access date (SPASE, per GPT's reading).
+- N.E. Papitashvili, CDAWeb, and the DOI with access date (SPASE, per GPT's reading).
 
-## 5. Bounded implementation proposal (for GPT's review; build only on Chad's go)
+## 5. Bounded implementation proposal (for GPT's recheck; build only on Chad's go)
 
 **Scope:** `sun.html` and its Parker panel. Sky and Tides are unchanged. No hub, collector, retention or spending change.
 
 ### 5.1 Reference Sun (A)
 
-- **Offline build (not served):** `phase1/sunref/build_sun_reference_2012.py`, which is `assess_sun_a_3.py` reduced to the build. It:
-  - takes the four pinned inputs;
-  - writes `assets/sun/sun-ref-2012-06-01-euv193-195.jpg` (2048 × 1024, JPEG q88, about 213–248 kB depending on D3a);
-  - writes `assets/sun/sun-ref-2012-06-01-mask.png`, the source ID and unsampled mask (about 14 kB);
-  - writes `assets/sun/SOURCE.json`: inputs, shas, processing, credits, time span, observer longitudes, μ, coverage, and the gate results by reference.
+**Offline build:** `phase1/sunref/build_sun_reference_2012.py`, which is `assess_sun_a_4.py` reduced to the build.
+- **Pinned environment** (recorded in the builder and checked at start): Python 3.13, sunpy 7.0.3, reproject 0.21.0, astropy 8.0.3, numpy, scipy, Pillow. Exact versions are written to `SOURCE.json`, and `--check` refuses a different set.
+- **Inputs:** the four pinned files, plus the processing table and header assertions above.
+- **Outputs:**
+  - `assets/sun/sun-ref-2012-06-01-euv.jpg` (2048 × 1024, JPEG q88; 269–274 kB at the corrected D3a options);
+  - `assets/sun/sun-ref-2012-06-01-mask.png` (2048 × 1024, 8-bit indexed: 0 unsampled, 1 AIA, 2 EUVI-A, 3 EUVI-B);
+  - `assets/sun/SOURCE.json` (inputs, shas, processing, credits, time convention, observers, μ, coverage, gate evidence references, environment).
+- **`--check`:** rebuilds and compares bytes.
+- **Builder tests:**
+  - a wrong-sha input → refuse;
+  - a header that does not match the table → refuse;
+  - an unknown instrument → refuse;
+  - a mask of the wrong size or with unknown values → refuse;
+  - an output gap must be exactly the geometric non-coverage.
+
+**Page** (`sun.html`, plus a new `sunref.js`; `sunglobe.js`'s `sunB0`/`fitDisc`/`buildTexture` untouched, and the Tides builder must reproduce `assets/tides/sun-2026-11-25.jpg` byte for byte):
+- **Mode switch:** two radio buttons, "Reference (EUV, 1 June 2012)" and "Recent Earth-facing picture". The default is D7.
+- **Pair validation:** the texture and mask load together and are checked as a pair (both 2048 × 1024; mask values in {0, 1, 2, 3}; mask sha as listed in `SOURCE.json`) before anything is shown. If either is missing, corrupt or the wrong size: plain body plus "Reference picture unavailable", with explanatory text kept.
+- **Gaps cannot bleed:** the mask is read as categories (nearest-neighbour; never filtered), and the composite is made on a canvas where every unsampled texel is set to the plain colour **after** JPEG decoding. The globe texture is then built from that canvas. Colour cannot reach a gap through JPEG or bilinear filtering, because gap texels are rewritten after decoding. At the gap boundary the GPU's own filtering blends at most one texel, which the test measures.
+- **Join marking (D3b):** drawn only where two **sampled** neighbours come from different images (corrected `ex3`; 4,056 join texels), never into gaps. Coverage boundaries are not drawn as joins. The optional "which spacecraft" overlay uses the mask colours.
+- **Mode changes are asynchronous:**
+  - one in-flight load per mode, with a total deadline of 15 s for load, validation and preparation;
+  - a generation counter: any result that arrives after the user has switched away is discarded and its objects disposed by the loader that created them;
+  - retry only on the user's next selection.
   
-  sunpy and reproject are needed only for this build, on the container, and never on the page. `--check` rebuilds and compares bytes.
-- **Page (`sun.html`, `sunglobe.js`):**
-  - **Mode switch** with two radio buttons, "Reference (EUV, 1 June 2012)" and "Recent Earth-facing picture". The default is **Chad's choice (D7)**: the spec proposes Reference.
-  - **Reference mode** loads the pinned texture. Unsampled pixels are plain from the mask, and no stripes are drawn. A label and readout give:
-    - "Reference composite — not the Sun now";
-    - instruments and passbands, the date and the 38-s span;
-    - "joined from three spacecraft", the brightness note and false colour;
-    - "the corona at about 1.5 million K; the recent mode shows the visible surface".
-  - **Recent mode** is exactly today's: freshness, mask, stripes, "file updated", 3-h expiry.
-  - "Earth-facing side" in reference mode turns to Carrington longitude 272.86°, Earth's view on 1 June 2012 at 00:06 UTC, and is labelled so.
-  - Reset restores the documented default mode and camera, and the mode switch never touches the Parker slider.
-  - **New code only:** `sunB0`, `fitDisc` and `buildTexture` are not edited. The Tides builder must reproduce `assets/tides/sun-2026-11-25.jpg` byte for byte.
-  - **Failure paths:** reference fails → plain body with explanation; recent expired → as today; no WebGL → text.
-- **Join treatment (D3):** chosen from the four examples (§6), with an optional "which spacecraft" toggle using the mask.
+  Recent mode keeps its existing 3-hour expiry, measured against file time with the page's existing wall-clock guard. It expires correctly even while hidden or loading, and showing it re-checks expiry first.
+- **Labels and readout:**
+  - "Reference composite — not the Sun now";
+  - instruments and passbands, 1 June 2012, a 38-s span (DATE-OBS);
+  - joined from three spacecraft;
+  - the brightness treatment (D3a), false colour;
+  - "corona at about 1.5 million K; the recent mode shows the visible surface";
+  - "EUV pictures for viewing; not calibrated brightness".
+- **Orientation control:** "Earth-facing side" in reference mode turns to Carrington longitude 272.86°, Earth's view at 00:06 UTC on 1 June 2012, and is labelled so. Reset restores the documented default mode and camera, and never moves the Parker slider.
+- **Without WebGL:** text only.
 
 ### 5.2 What Parker measured (B, P2)
 
-- **Pinned data:** `assets/sun/parker-coho-2024-12-22_27.json` (about 10–15 kB).
-  - Built by `phase1/sunref/build_parker_coho.py` from retained S1.
-  - Hours from 22 Dec 00:00 to 26 Dec 23:00 (120 rows, the example's window).
-  - Fields: B (|mean vector|, nT), ProtonSpeed (km/s), protonDensity (cm⁻³), and a status per row: `ok`, `no SPC data in released archive`, or `partial hour (≈13 min)` for 22 Dec 12:00.
-  - Records the DOI, request URL, sha, access date and credits.
-- **Page (`sun.html`, a new small `parkerdata.js`; `craft.js` unchanged unless the slider hook needs one exported function, which the build would report):**
-  - three small SVG charts sharing a cursor tied to the existing slider;
-  - gaps drawn as breaks, never zero or bridged;
-  - labels:
-    - "Strength of the hour's average field (nT) · FIELDS · hourly";
-    - "Proton speed (km/s) · SPC · hourly";
-    - "Proton density (cm⁻³) · SPC · hourly".
-- **Hour on the orbit (D8):** (i) an arc from the start to the end of the hour, or (ii) a point at the start labelled "start of hour", with the hour in the readout. Archived values never attach to the current-position marker. Outside 22–27 Dec, "position unavailable".
+**Pinned data:** `assets/sun/parker-coho-2024-12-22_27.json`, built by `phase1/sunref/build_parker_coho.py` from retained S1.
+- **Rows:** hourly, **22 Dec 00:00 to 27 Dec 00:00 inclusive (121 rows)**, so the slider's endpoint has a row.
+- **Per row:**
+  - B (|mean vector|, nT), ProtonSpeed (km/s) and protonDensity (cm⁻³), each with its own status: `value`, `unavailable in this hourly product` or `partial hour (about 13 min of records sampled)` for 22 Dec 12:00 plasma;
+  - the bin start and end (UTC).
+- **Metadata:** DOI, request URL, sha, access date, credits.
+- **Display window:** the display covers 22–27 Dec only, so it **excludes the 29 Dec gap** in the retained ten-day input. The builder's tests still exercise that gap as input, and nothing on the page claims to show it.
+- **Builder tests:** a wrong sha → refuse; a fill value → gap status; a missing row → refuse; the partial-hour flag is present.
+
+**Cursor contract** (`parkerdata.js`; `craft.js` unchanged unless one export is needed, which the build reports):
+- For slider time t (10-minute stops, UTC), the bin is **floor(t to the hour)**, so 22 Dec 00:00 to 27 Dec 00:00 maps to rows 0–120, and 27 Dec 00:00 maps to its own row.
+- **The hour on the orbit (D8):**
+  - (i) **arc:** from bin start to bin end, clipped at the trajectory's last sample (27 Dec 00:00). For the final row the arc collapses to that point, labelled "hour continues beyond the checked path".
+  - (ii) **start point:** labelled "start of hour".
+- **Readout:** each series shows its own status (value, unavailable, partial), and missing values are breaks, never zero or bridged.
+- **Current-position mode:** archived values are never attached to the current marker, and the charts say "historical example: 22–27 Dec 2024".
+- **If the data file fails:** the orbit and slider stay, and the charts show "Measurements unavailable". Nothing is extrapolated beyond 22–27 Dec.
 
 ### 5.3 Records, tests and release path
 
-- **Sources:** three new entries (reference imagery, recent imagery unchanged, Parker data) kept apart from calculated positions. **REGISTER:** new entries for JSOC AIA synoptic, SSC SECCHI EUVI and COHO hourly. Animals pin maintenance for `sun.html` and `sources.html`.
-- **Tests:** new `sun-reference-ui` and `parker-data-ui` suites. They cover:
-  - modes, labels and mask;
-  - rotation through 0/360;
-  - keyboard and focus;
-  - reduced motion and 360 px width;
-  - no WebGL, gaps and the partial hour;
-  - cursor sync, never on the current marker.
+- **Sources:**
+  - reference imagery with STEREO/SECCHI and SDO credits and the display-not-calibration note;
+  - recent imagery unchanged;
+  - Parker data with the SWEAP, FIELDS and COHO credits;
+  - all kept apart from calculated positions.
   
-  Also rerun: existing sunglobe, Moon (shared `craft.js`), Sky, Tides (byte rebuild) and Animals. The carried baseline exceptions are compared the same day on main.
-- **Cost:** about 230 kB texture + 14 kB mask + about 15 kB data, loaded only on `sun.html`. Render cost is measured, and the carried idle-loop limit still applies.
-- **Path:** branch preview → GPT review → release candidate → GPT → Chad's own Approve line naming the commit → merge, served-file manifest check and records.
+  **REGISTER** gets new entries for the JSOC AIA synoptic, SSC SECCHI EUVI and COHO hourly products. Narrow Animals pin maintenance for `sun.html` and `sources.html` goes in its own commit.
+- **New suites:**
+  - **`sun-reference-ui`:**
+    - modes, labels and pair validation (missing, corrupt or wrong-sized mask);
+    - no gap bleed (sampled at gap texels after render);
+    - rotation through 0/360;
+    - join marking clipped to sampled pixels;
+    - delayed image or mask in both switch directions;
+    - late result discarded, one failing of the pair;
+    - recent expiry while hidden or loading;
+    - keyboard and focus, reduced motion, 360 px width, no WebGL.
+  - **`parker-data-ui`:**
+    - bin selection at all 721 slider stops, including both ends;
+    - per-series statuses and breaks, and the partial hour;
+    - never on the current marker;
+    - data-file failure.
+- **Reruns:** existing sunglobe, Moon (shared `craft.js`), Sky, Tides (byte rebuild) and Animals. Carried baseline exceptions are compared on main the same day, and testing is on the frozen candidate.
+- **Release:** branch preview → GPT → release candidate with a **reviewed served-file manifest** (live expected hashes come only from that manifest) → GPT → Chad's own Approve line naming the commit → merge, manifest check and records.
+- **Measured and reported at build:** actual bytes and request counts on `sun.html`, texture and graphics allocations, and render observations with their platform limits. The idle render loop stays as is (deferred by Chad). No real-device, Safari or screen-reader claim unless done.
 
-## 6. Decisions for Chad (after GPT's review)
+## 6. Decisions for Chad (after GPT's recheck)
 
 - **D3a, brightness:**
-  - `ex1` (each image on its own stretch: contrast is honest per instrument, brightness steps at the joins);
-  - `ex2` (a disclosed normalisation: one stretch, EUVI × 1.30 and × 1.20, the median overlap ratios to AIA, with the EUVI panels flatter).
-- **D3b, joins:** none; thin lines (`ex3`); or a which-spacecraft toggle (`ex4` key).
+  - `ex1`: each image on its own stretch;
+  - `ex2`: disclosed normalisation, EUVI × 2.71 and × 2.45, the corrected median overlap ratios to AIA.
+  
+  Corrected sheet: `sun-reference-examples-rev2.png`.
+- **D3b, joins:** none; thin lines (`ex3`); or a which-spacecraft toggle (`ex4`).
 - **D7, default mode:** Reference (the spec's proposal) or Recent (today's behaviour).
 - **D8, the hour on the orbit:** arc or start point.
+- **D9 (new), SDO Rule 9:**
+  - (a) treat the texture as a labelled display image, not a distributed data product, and do not notify;
+  - (b) Chad sends the AIA PI a short courtesy note himself.
+  
+  Rule 9's wording: "must notify the PI" for value-added data products.
 
-**My lean:** `ex1` with the which-spacecraft toggle, the Reference default, and the arc. These are Chad's calls.
+**My lean:** `ex2` now that the correction makes the panels match well, with the which-spacecraft toggle; the Reference default; the arc; and D9 (a) with clear labelling, or (b) if Chad prefers to be safe. These are Chad's calls.
 
 ## 7. Still open (stated, not resolved)
 
 - **A:**
-  - not level 1 for EUVI;
-  - apparent offsets up to 1.6° at the joins;
-  - the plage region 1489 not located;
-  - the trialled date and wavelength only. 304 Å and 6 Feb 2011 are unassessed.
+  - EUVI not level 1;
+  - local registration accuracy not measured (single fitted shifts only);
+  - plage 1489 not located;
+  - only the trialled date and wavelength;
+  - D9 open.
 - **B:**
-  - O2 cause not established;
+  - O2 cause not established, and conclusions limited to the sampled intervals;
+  - restart not sampled;
   - O6 minimum-sample rule unknown;
-  - the restart time inside 26 Dec 13:00–14:00 not sampled;
-  - the 0.12 % temperature constant difference not explained (temperature not shown);
-  - the position-longitude offset unexplained (step 1).
+  - temperature reduction not proven (temperature not shown);
+  - the position-longitude offset unexplained.
 - **Carried from the Moon:** idle render loop, startup picking, intermittent picture checks, and no real-device, Safari or screen-reader verification.
+
+## 8. GPT's findings and where they are answered
+
+| Finding | Answer |
+|---|---|
+| R1, EUVI bias never ran | §0, §1: header-verified pinned table, unknown instruments stop, numerical pixel check; all dependent evidence regenerated (`assess_sun_a_4.py`); non-positive samples kept, not masked (0 on the map); mask and coverage unchanged and stated |
+| R2, O2 beyond sampled intervals | §4: sampled facts only; "not rejected as bad" and "first full hour" withdrawn; chart wording; partial hour as an observation of the query |
+| R3, registration wording | §2: one fitted shift per overlap, no bound claimed; known-shift control; east–west mirror control (overlaps); the region-by-region east–west control reported as not decisive |
+| R4, rights | §3: STEREO copyright notice and SDO rules quoted, with applicability; Rule 9 put to Chad as D9; no contact |
+| R5, contracts | §5: texture/mask pair, post-decode gap rewrite, joins clipped, async deadline and generation counter, expiry while hidden, 121 rows to 27 Dec 00:00, 29 Dec gap scoped out, data-file failure, pinned build environment, reviewed manifest |
+| Minor | DATE-OBS named as the time used; the resolution statement qualified; cross-references fixed |
 
 ## Change log
 
-- Rev 1 (30 Nov 2026): first issue, for GPT's review.
+- Rev 2 (30 Nov 2026): answers R1–R5. `assess_sun_a_4.py` replaces `assess_sun_a_3.py`, whose outputs are moved to `superseded-v3/`.
+- Rev 1 (30 Nov 2026): first issue.
