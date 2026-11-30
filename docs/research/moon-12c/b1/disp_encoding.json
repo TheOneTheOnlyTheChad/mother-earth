@@ -1,0 +1,21 @@
+{
+ "grid_raw_sha256": "80decf67aaa0dea0b62db44ec56a6fdcbfa3de2391a101952ed6d74bf81971ce",
+ "out_bytes": 4147200,
+ "out_sha256": "705b64b4ab05797a4202dc84e9850fbc4893996224a31ad49994a0a4b2ef4aa1",
+ "HMIN_m": -8729,
+ "HMAX_m": 10553,
+ "step_m": 75.616,
+ "zero_m_byte": 115,
+ "zero_m_decodes_to_m": -33.196,
+ "south_pole_row_mean_m": 809.78,
+ "south_pole_row_byte": 126,
+ "quantisation_abs_error_m": {
+  "max": 37.808,
+  "mean": 18.904
+ },
+ "withheld_cells": 11520,
+ "byte_histogram_min_max": [
+  0,
+  255
+ ]
+}

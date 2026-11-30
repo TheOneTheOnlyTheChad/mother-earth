@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
+## 30 Nov 07:10 UTC (clock reading) — **Moon 12c B-1 offline comparison run; results with GPT. No page change, acquisition, merge, deployment or hub change**
+- GPT's rev 2 recheck filed unchanged: `reviews/2026-11-30-moon-12c-assessment-rev2-gpt-recheck.md` (sha256 `58fee3a5…1e5b`, equal to the Mac copy): PASS with three execution notes.
+- Chad: "Go: Moon 12c B-1 offline comparison under proposal rev 2 and GPT's recheck notes. File the recheck unchanged first. Include true scale ×1, both poles, the undisplaced mesh controls and the declared timing comparisons. Refresh the review folder. No new acquisition, production feature, merge, deployment or hub change."
+- Review folder refreshed: `_review/moon-12c-assessment/` holds rev 2 (SHA256SUMS verifies), rev 1 kept in `rev1/`.
+- Run 06:45:37–07:07:47 UTC (run stamps): unchanged `moon.html`, displacement applied from outside via `MoonGlobe.globe()`; texture from the released grid (`705b64b4…`; zero = byte 115 = −33.196 m); calibration PASS; 9 conditions × desktop and phone-width views incl. both poles and the cropped close-up; 378 captures.
+- Findings: ×1 not visible to the eye (measurable outline ring); ×5 marginal; ×10 a rough outline, no relief across the face; 1° ≈ 0.5° visually. SwiftShader frames 16.7 ms (4°), 66.6 (1°), 150 (0.5°); displacement adds up to 25% / 33% at ×10. Payloads 2,864,192 / 14,532,512 B. Cleanup back to the 4° mesh, no map.
+- Record `reviews/2026-11-30-moon-12c-b1-results.md`; evidence `docs/research/moon-12c/b1/`; full captures on the Mac (`_review/moon-12c-b1/`). Recommendation: A (or B at ×10 on 1° via a full proposal). Checklist rev 71. Next: GPT's review, then Chad.
+
 ## 30 Nov 06:32 UTC (clock reading) — **Moon 12c: GPT's rev 1 review filed (REVISE); assessment rev 2 with GPT for recheck. Docs only; no acquisition, build or deployment**
 - GPT's review filed unchanged: `reviews/2026-11-30-moon-12c-assessment-rev1-gpt-review.md` (sha256 `17494e6d…2e2e`, equal to the Mac copy). GPT reproduced the rev 1 output byte for byte; asked for R1–R3.
 - Chad: "Address R1–R3, update the script/output, and return for recheck… No new acquisition or production build."
