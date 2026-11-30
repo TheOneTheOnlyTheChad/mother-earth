@@ -30,6 +30,10 @@ const BREAKS = {
   'on-current': ["sel = d && d.kind === 'example' ? d : null;", 'sel = d || null;'],
   'no-clip': ['const i1 = Math.min(i0 + HOUR / STEP, last), pts = [];', 'const i1 = i0 + HOUR / STEP, pts = [];'],
   'no-integrity': ["if (sha !== SHA) throw new Error('integrity');", ''],
+  // rev 2 (R5, Chad: halo + label inside)
+  'no-halo': ["if (i1 > i0) { mk('polyline', { class: 'parch', points: P }); mk('polyline', { class: 'parc', points: P });", "if (i1 > i0) { mk('polyline', { class: 'parc', points: P });"],
+  'label-out': ["      try { const b = lab.getBBox();", "      lab.setAttribute('x', (pts[0][0] + 14).toFixed(1)); lab.setAttribute('text-anchor', 'start'); try { const b = { x: 0, width: 0 };"],
+  'long-ring-arc': ['const i1 = Math.min(i0 + HOUR / STEP, last), pts = [];', 'const i1 = Math.min(i0 + 2 * HOUR / STEP, last), pts = [];'],
 };
 if (BREAK && !(BREAK in BREAKS)) { console.log('FAIL unknown break ' + BREAK); process.exit(1); }
 let pass = 0, fail = 0;
@@ -81,19 +85,22 @@ const T0 = Date.UTC(2024, 11, 22), HOUR = 3600000;
     const res = await o.p.evaluate(() => { const r = document.getElementById('craft-range'), box = document.getElementById('parker-data'), svg = document.getElementById('craft-svg'), out = [];
       for (let i = 0; i <= 720; i++) { r.value = i; r.dispatchEvent(new Event('input'));
         const pl = svg.querySelector('.parc'), pt = svg.querySelector('.parcpt'), lab = svg.querySelector('.parcl');
+        const halo = svg.querySelector('.parch'), rings = svg.querySelectorAll('.parcring').length, vb = svg.viewBox.baseVal, lb = lab ? lab.getBBox() : null;
         out.push([i, ME.craftState().i, ME.craftState().t, box.dataset.row, box.dataset.arc, pl ? pl.getAttribute('points').split(' ').length : 0, !!pt, lab ? lab.textContent : '', document.querySelector('#pd-read .pdh') ? document.querySelector('#pd-read .pdh').textContent : '',
-          svg.lastElementChild.classList.contains('cm')]); }
+          svg.lastElementChild.classList.contains('cm'), pl ? !!halo && halo.getAttribute('points') === pl.getAttribute('points') : !halo, rings,
+          lb ? lb.x >= 0 && lb.y >= 0 && lb.x + lb.width <= vb.width && lb.y + lb.height <= vb.height : true]); }
       return out; });
     let bad = [];
-    for (const [i, ci, t, row, arc, npts, pt, lab, head, top] of res) {
+    for (const [i, ci, t, row, arc, npts, pt, lab, head, top, haloSame, rings, inside] of res) {
       const ms = T0 + i * 600000, wantRow = Math.floor((ms - T0) / HOUR), i0 = wantRow * 6, i1 = Math.min(i0 + 6, 720);
       const d = new Date(T0 + wantRow * HOUR), hh = String(d.getUTCHours()).padStart(2, '0');
       const okRow = ci === i && t === new Date(ms).toISOString().replace('.000Z', 'Z') && row === String(wantRow) && arc === `${i0}-${i1}`;
       const okDraw = i1 > i0 ? npts === i1 - i0 + 1 && !pt && !lab : npts === 0 && pt && lab === 'hour continues beyond the checked path';
       const okHead = head.startsWith(`${d.getUTCDate()} Dec 2024, ${hh}:00 to `) && (wantRow === 120 ? / 01:00 on 27 Dec UTC$/.test(head) : head.endsWith(`${String((d.getUTCHours() + 1) % 24).padStart(2, '0')}:00 UTC`));
-      if (!(okRow && okDraw && okHead && top)) bad.push({ i, ci, row, arc, npts, pt, lab, head, top });
+      if (!(okRow && okDraw && okHead && top && haloSame && rings === 1 && inside)) bad.push({ i, ci, row, arc, npts, pt, lab, head, top, haloSame, rings, inside });
     }
     ok('B all 721 stops: row = floor to the hour, arc = the hour (7 points), clipped at 27 Dec 00:00, the marker drawn on top', res.length === 721 && bad.length === 0, bad.slice(0, 4));
+    ok('B (R5) at every stop: a dark halo under the arc on exactly the arc\'s points (never longer), one locating ring, and any label wholly inside the drawing', res.every(r => r[10] && r[11] === 1 && r[12]), res.filter(r => !(r[10] && r[11] === 1 && r[12])).slice(0, 3));
     ok('B both ends: 22 Dec 00:00 → row 0, arc 0–6; 27 Dec 00:00 → row 120, a point labelled "hour continues beyond the checked path"', res[0][3] === '0' && res[0][4] === '0-6' && res[720][3] === '120' && res[720][4] === '720-720' && res[720][7] === 'hour continues beyond the checked path');
     ok('B the stop before the end (26 Dec 23:50) → row 119, arc 714–720', res[719][3] === '119' && res[719][4] === '714-720');
     // cursor on the charts follows the row

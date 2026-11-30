@@ -79,7 +79,7 @@
   // ---------- the hour on the orbit (D8: arc)
   function arc() {
     const svg = $('craft-svg'); if (!svg) return;
-    for (const e of svg.querySelectorAll('.parc,.parcpt,.parcl')) e.remove();
+    for (const e of svg.querySelectorAll('.parc,.parch,.parcring,.parcpt,.parcl')) e.remove();
     if (row < 0 || !sel || !window.ME || typeof window.ME.craftXY !== 'function') { box.dataset.arc = ''; return; }
     const t = Date.parse(sel.t), start = T0 + row * HOUR, i0 = sel.i - Math.round((t - start) / STEP);
     const st = window.ME.craftState ? window.ME.craftState() : null, last = st ? st.n - 1 : sel.i;
@@ -87,9 +87,19 @@
     for (let i = i0; i <= i1; i++) { const p = window.ME.craftXY(i); if (p) pts.push(p); }
     if (!pts.length) { box.dataset.arc = ''; return; }
     const ns = 'http://www.w3.org/2000/svg', mk = (n, a) => { const e = document.createElementNS(ns, n); for (const k in a) e.setAttribute(k, a[k]); svg.appendChild(e); return e; };
-    if (i1 > i0) mk('polyline', { class: 'parc', points: pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ') });
-    else { mk('circle', { class: 'parcpt', cx: pts[0][0].toFixed(1), cy: pts[0][1].toFixed(1), r: 11 });
-      mk('text', { class: 'parcl', x: (pts[0][0] - 14).toFixed(1), y: (pts[0][1] + 26).toFixed(1), 'text-anchor': 'end' }).textContent = 'hour continues beyond the checked path'; }
+    // D8 with R5 (Chad, 30 Nov: "halo + label inside"): the hour's own samples only, drawn over a wide dark halo, with a ring around the
+    // hour's middle so the cue can be found even where the hour is a few pixels long. The ring marks a place, not a span: it is fixed in
+    // size and the arc itself is never lengthened.
+    const P = pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' '), mid = pts[Math.floor((pts.length - 1) / 2)];
+    if (i1 > i0) { mk('polyline', { class: 'parch', points: P }); mk('polyline', { class: 'parc', points: P });
+      mk('circle', { class: 'parcring', cx: mid[0].toFixed(1), cy: mid[1].toFixed(1), r: 17 }); }
+    else { mk('circle', { class: 'parcring', cx: pts[0][0].toFixed(1), cy: pts[0][1].toFixed(1), r: 17 });
+      mk('circle', { class: 'parcpt', cx: pts[0][0].toFixed(1), cy: pts[0][1].toFixed(1), r: 11 });
+      // the label is kept inside the drawing: placed on the side of the point that faces the centre, and clamped to the edges
+      const vb = (svg.getAttribute('viewBox') || '0 0 600 600').split(/\s+/).map(Number), W = vb[2], Hh = vb[3], left = pts[0][0] > W / 2;
+      const lab = mk('text', { class: 'parcl', x: (pts[0][0] + (left ? -22 : 22)).toFixed(1), y: Math.min(Hh - 40, Math.max(18, pts[0][1] + 34)).toFixed(1), 'text-anchor': left ? 'end' : 'start' });
+      lab.textContent = 'hour continues beyond the checked path';
+      try { const b = lab.getBBox(); let dx = 0; if (b.x < 4) dx = 4 - b.x; else if (b.x + b.width > W - 4) dx = W - 4 - (b.x + b.width); if (dx) lab.setAttribute('x', (+lab.getAttribute('x') + dx).toFixed(1)); } catch (_) {} }
     // the marker stays on top of the arc
     const m = svg.querySelector('.cm'); if (m) svg.appendChild(m);
     box.dataset.arc = `${i0}-${i1}`;

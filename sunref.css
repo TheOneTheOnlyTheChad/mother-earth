@@ -29,6 +29,8 @@ body.craft .pdchart .pdax{stroke:var(--line-strong);stroke-width:1}
 body.craft .pdchart .pdtk{font:400 10.5px var(--mono);fill:var(--dim)}
 body.craft .pdchart .pdcur{fill:rgba(255,179,71,.22);stroke:var(--accent);stroke-width:1}
 body.craft .pdchart .pdcur[hidden]{display:none}
-body.craft .csvg .parc{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+body.craft .csvg .parch{fill:none;stroke:#070a0f;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+body.craft .csvg .parc{fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+body.craft .csvg .parcring{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:4 3;opacity:.9}
 body.craft .csvg .parcpt{fill:none;stroke:var(--accent);stroke-width:2.5}
 body.craft .csvg .parcl{font:500 12px var(--mono);fill:var(--accent)}
