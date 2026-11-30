@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
+## 30 Nov close-out (records commit time; served check 06:00:07 UTC clock reading) — **Moon 12b CLOSED; handover for the next thread written. Next: 12c docs-only feasibility assessment on Chad's go**
+- Live confirmed at close-out: merge `3685c6f` (of reviewed and approved `f7584e5`); 61/61 against the reviewed manifest `dec135c9…`, live manifest sha checked first.
+- Records: checklist rev 68 (12b done; 12c next as docs-only feasibility → GPT before any acquisition or build); START-HERE live line, "Current Moon handover" pointer and Moon 12b lessons (1–7); REGISTER live (merge `3685c6f`); handover `reviews/2026-11-30-moon-handover-after-12b.md` (Project `claude/HANDOVER-MOON-AFTER-12B.md`).
+- Carried: picking during globe.gl's ~1.2 s intro spin (not gated or measured); moon-lit G10/G15 intermittent in the test container (on main too; cause not established); 12b label-end convention unresolved; phones, Safari, screen readers, hardware graphics unverified.
+- Cleanup: `moon-lolapts-ui` deleted (GitHub branches page and locally); the 7 other workstream branches left. Mac review copies and transfer tars staged in `~/Documents/Mother Earth/_to_delete/moon-12b-to-trash-20261130/` (12 MB); download duplicates in `~/Downloads/_to_delete-moon-12b/` (97 MB, byte-identical to the retained originals). Moving them to the recoverable Trash through Finder was blocked (Chad's Space was a full-screen app); left for Chad. Retained sources re-verified. Container scratch removed.
+
 ## 30 Nov 05:48 UTC (clock reading) — **Moon 12b RELEASED: one pass of LOLA laser returns live on moon.html (merge `3685c6f`, page only, no hub)**
 - GPT's release review PASS on `f7584e5` filed unchanged (`reviews/2026-11-30-moon-lolapts-release-rc-gpt-review.md`, sha256 `ed51c97b…`).
 - Chad: "Approve: release Moon 12b LOLA detector returns from moon-lolapts-ui at f7584e54741021845d39663cec4b44b7685e89f7 to main, page only; no hub deployment."
