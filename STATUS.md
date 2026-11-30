@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
+## 30 Nov 06:16 UTC (clock reading) — **Moon 12c: docs-only feasibility assessment rev 1, with GPT for review. No acquisition, prototype, build, merge, deployment or hub change**
+- Chad's own line: "Go: 12c".
+- `docs/concepts/MOON-TERRAIN-DISPLACEMENT-ASSESSMENT.md` rev 1; evidence `docs/research/moon-12c/assess_12c_1.py` and `.out.json` (released files only: the 12a grid, raw `80decf67…`, and LRO's dated path; nothing downloaded). Library facts read from the pinned build's source (globe.gl 2.45.0, three-globe 2.45.6, three.js 0.187.0, npm in the container).
+- Findings: feasible with the built-in displacement map; under the page's ambient-only lighting it shows relief only at the limb and in parallax; true relief 1.11% of the radius (about 2 px on the default view); LRO path never below 64.9 km (peaks cross it above ×6.15); 12b markers fixed at 5.21 km; clicks ray-cast the undisplaced sphere; mesh 1° / 0.5° estimated 3.6 / 14.5 MB. All screen, memory and cost figures calculated, not measured.
+- Recommendation: B "assess further" via one offline measurement step B-1, then B or A; A legitimate now. Checklist rev 69. Next: GPT's review, then Chad's D1–D7.
+
 ## 30 Nov 06:01 UTC close-out (records commit time; served check 06:00:07 UTC clock reading) — **Moon 12b CLOSED; handover for the next thread written. Next: 12c docs-only feasibility assessment on Chad's go**
 - Live confirmed at close-out: merge `3685c6f` (of reviewed and approved `f7584e5`); 61/61 against the reviewed manifest `dec135c9…`, live manifest sha checked first.
 - Records: checklist rev 68 (12b done; 12c next as docs-only feasibility → GPT before any acquisition or build); START-HERE live line, "Current Moon handover" pointer and Moon 12b lessons (1–7); REGISTER live (merge `3685c6f`); handover `reviews/2026-11-30-moon-handover-after-12b.md` (Project `claude/HANDOVER-MOON-AFTER-12B.md`).
