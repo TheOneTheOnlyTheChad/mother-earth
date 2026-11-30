@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
+## 30 Nov 05:48 UTC (clock reading) — **Moon 12b RELEASED: one pass of LOLA laser returns live on moon.html (merge `3685c6f`, page only, no hub)**
+- GPT's release review PASS on `f7584e5` filed unchanged (`reviews/2026-11-30-moon-lolapts-release-rc-gpt-review.md`, sha256 `ed51c97b…`).
+- Chad: "Approve: release Moon 12b LOLA detector returns from moon-lolapts-ui at f7584e54741021845d39663cec4b44b7685e89f7 to main, page only; no hub deployment."
+- Merge `3685c6ffbef5e2ec5397babe2d16a87793c9b41d` pushed 05:42:30 UTC; served files identical to `f7584e5`. Served check against the reviewed manifest (`dec135c9…`): 61 of 61 at 05:44:49 UTC.
+- Live check (after the intro settled): off by default with no request; one 81,554 B request on first use; a real marker click gave the 16:32:44 UTC frame, all five returns equal to the reviewed file; stepping, coexistence (LRO note, height), closing (all freed), cached reopening with no request, Details live.
+- REGISTER marked live. Rollback `git revert -m 1 3685c6f`. Carried: startup picking during the ~1.2 s intro spin (not gated or measured); moon-lit picture checks intermittent in the test environment (cause not established).
+- Record: `reviews/2026-11-30-moon-lolapts-release.md`. Checklist rev 67. Branch `moon-lolapts-ui` deleted after confirming it is on main. Next: Moon 12c (queued, on Chad's go).
+
 ## 30 Nov 05:28 UTC (records commit time) — **Moon 12b release candidate `f7584e5`, with GPT for release review. Not merged, not deployed; no hub change or new acquisition**
 - GPT's lifecycle-fix recheck filed unchanged (main `32ba17a`, sha256 `12c04bd0…`): PASS on `1ff8b9d`; RC on Chad's go.
 - Chad relayed the recheck and the RC notes ("Proceed to RC on Chad's go"); taken as the go for the RC stage only. Release still needs his own Approve line.
