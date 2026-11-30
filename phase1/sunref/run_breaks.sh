@@ -43,5 +43,8 @@ if [ "$WHICH" != reference ]; then
   run $P on-current   '… and even at that time no measurement is attached to it'
   run $P no-clip      'B both ends'
   run $P no-integrity 'E data file corrupt (one byte changed)'
+  run $P no-halo       'B (R5) at every stop'
+  run $P label-out     'B (R5) at every stop'
+  run $P long-ring-arc 'B all 721 stops'
 fi
 echo "caught $(grep -c '^CAUGHT' "$OUT/summary.tsv") of $(wc -l < "$OUT/summary.tsv")"
