@@ -4,7 +4,7 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
-## 30 Nov 05:30 UTC (clock reading) — **Moon 12b release candidate `f7584e5`, with GPT for release review. Not merged, not deployed; no hub change or new acquisition**
+## 30 Nov 05:28 UTC (records commit time) — **Moon 12b release candidate `f7584e5`, with GPT for release review. Not merged, not deployed; no hub change or new acquisition**
 - GPT's lifecycle-fix recheck filed unchanged (main `32ba17a`, sha256 `12c04bd0…`): PASS on `1ff8b9d`; RC on Chad's go.
 - Chad relayed the recheck and the RC notes ("Proceed to RC on Chad's go"); taken as the go for the RC stage only. Release still needs his own Approve line.
 - Candidate `f7584e54741021845d39663cec4b44b7685e89f7` on `moon-lolapts-ui`: payload `7d41ab8` (Sources/Details `sources.html#moonlolapts`, REGISTER RC entry, manifest 61 files `dec135c9…`, narrow LAMP, Mini-RF and Diviner maintenance), Animals pins `6ace024`, LROC harness fix `f7584e5`.
