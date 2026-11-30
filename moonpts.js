@@ -28,13 +28,16 @@
   const DEADLINE_MS = 20000, ALT = 0.003, PICK_PX = 12, PICK_TOUCH_PX = 20, CENTRE_PX = 24;
   // the live height colours: 254 OKLab steps from -9 to +11 km (phase1/moonsci/build_lola.py ramp_lut), index = round((h + 9000) / 20000 * 253)
   const LUT = ('0e3d7e0e3e7f0e3e800e3f810e3f820e40840e41850e41860e42870f42880f43890f448a0f448c0f458d0f468e0f468f0f47900f47910f48920f49940f49950f4a960f4b97104b98104c99114c9a114d9b114e9c124e9d124f9e124f9f1350a01351a11451a21452a31453a41553a61554a71554a81655a91656aa1756ab1757ac1758ad1758ae1859ae1859af185ab0185bb1185bb2185cb3195cb4195db4195eb5195eb6195fb71a60b81a60b91a61b91a61ba1a62bb1b63bc1b63bd1b64be1b64bf1c65bf1c66c01c66c11d67c11d67c21e68c31e68c31e69c41f6ac51f6ac61f6bc6206bc7206cc8216cc8216dc9216eca226ecb226fcb226fcc2370cd2370ce2371ce2372cf2372d02373d12473d22474d32475d42475d52476d62477d72477d72478d82478d92479da257adb257adc257bdd257bde257cdf257de0257de0267ee1277fe22780e22880e32981e32982e42a82e52b83e52b84e62c85e72d85e72d86e82e87e82f87e92f88ea3089ea318aeb318aeb328bec338ced348ced358ded378eed388fed3a8fed3b90ed3d91ed3e92ed4093ed4193ed4394ed4495ed4596ed4796ed4897ed4a98ed4b99ed4c99ed4e9aed4f9bed509ced529ced539ded549eed559eee569fee58a0ee59a1ee5aa1ee5ba2ef5ca3ef5ea3ef5fa4ef60a5ef61a6f062a6f063a7f065a8f066a8f067a9f168aaf169abf16aabf16cacf16dadf16eadf16faef171aff272aff273b0f274b1f276b1f277b2f278b3f279b3f27bb4f27cb5f27db5f27eb6f37fb7f381b7f382b8f383b9f384b9f385baf387bbf388bbf489bcf48abdf48bbdf48dbef48ebff58fc0f590c0f591c1f593c2f594c2f695c3f696c4f697c5f698c5f69ac6f69bc7f79cc7f79dc8f79ec9f7a0c9f7a1caf7a2cbf7a3cbf7a4ccf7a6ccf7a7cdf7a8cef7a9cef8aacff8abd0f8add0f8aed1f8afd1f8b0d2f8b1d3f8b3d3f8b4d4f8b5d4f8b6d5f8b7d6f8b8d6f9b9d7f9bad8f9bbd8f9bcd9f9bddafabedafabfdbfac1dcfac2dcfbc3ddfbc4defbc5defbc6dffcc7e0fcc8e0fcc9e1fccae2fdcbe2fdcce3fd').match(/.{6}/g);
-  const lutIndex = h => Math.max(0, Math.min(253, Math.round((h + 9000) / 20000 * 253)));
+  // the height texture's builder rounds half to even (numpy); the same rule here, so a bin tie (e.g. +1,000 m) gets the same colour
+  const half = x => { const f = Math.floor(x), d = x - f; return d > 0.5 ? f + 1 : d < 0.5 ? f : (f % 2 === 0 ? f : f + 1); };
+  const lutIndex = h => Math.max(0, Math.min(253, half((h + 9000) / 20000 * 253)));
 
   const MG = () => window.MoonGlobe && window.MoonGlobe.height;
   const G = () => (window.MoonGlobe && window.MoonGlobe.globe && window.MoonGlobe.globe()) || null;
-  const S = { on: false, state: 'off', why: '', gen: 0, ctl: null, data: null, sel: null, cur: 0, unsub: null, drawn: false, ms: {}, sets: 0 };
+  const S = { on: false, state: 'off', why: '', gen: 0, ctl: null, data: null, sel: null, cur: 0, unsub: null, drawn: false, ms: {}, sets: 0, live: [], reapT: null, freed: 0, draws: 0 };
 
   class Why extends Error {}
+  class Superseded extends Error {}
   const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
   async function sha256(buf) { return hex(await crypto.subtle.digest('SHA-256', buf)); }
   async function gunzip(buf, signal) {
@@ -101,23 +104,44 @@
     for (const [k, pts] of [...by.entries()].sort((a, b) => a[0] - b[0])) out.push({ pts, size: big * px, color: '#' + LUT[k], order: 3 });
     return out;
   }
-  // globe.gl removes replaced particle objects from the scene but, in this build, does not free their GPU buffers (measured: renderer
-  // geometries kept growing). The layer frees its own: every particle object this layer made and the scene no longer holds is disposed.
-  const own = () => { const g = G(), out = []; if (g) g.scene().traverse(o => { if (o.__globeObjType === 'particles') out.push(o); }); return out; };
-  // the library applies data changes on its next tick, so the check runs after it: anything this layer made that has left the scene is freed
-  function free(before, tries = 0) { setTimeout(() => { const now = new Set(own()), left = before.filter(o => now.has(o));
-    for (const o of before) if (!now.has(o)) { if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); }
-    if (left.length && tries < 20) free(left, tries + 1); }, 30); }
-  // Stacking: all sets sit at the same offset; the outline, the selection rings and the coloured markers are drawn in that order, and the
-  // first three do not write depth, so each later layer shows over the earlier ones. The globe still hides markers behind it (depth test on).
-  // Depth alone cannot separate them: points this close together are within the depth buffer's resolution at globe distance.
-  function order(sets, tries = 0) { setTimeout(() => { let missing = 0;
-    for (const s of sets) { const o = s.__threeObjParticles; if (!o) { missing++; continue; } o.renderOrder = 10 + s.order; o.material.depthWrite = s.order === 3; }
-    if (missing && tries < 20 && S.drawn) order(sets, tries + 1); }, 0); }
-  function draw() { const g = G(); if (!g) return; const s = sets(), before = own(); S.sets = s.length; order(s);
-    g.particlesData(s).particlesList('pts').particleLat(p => p[0]).particleLng(p => p[1]).particleAltitude(p => p[2])
-      .particlesSize('size').particlesSizeAttenuation(false).particlesColor('color'); free(before); S.drawn = true; }
-  function undraw() { const g = G(); if (g && S.drawn) { const before = own(); g.particlesData([]); free(before); } S.drawn = false; S.sets = 0; }
+  // ---------------- drawing and the resources it owns (GPT preview review R1, R2)
+  // globe.gl makes and removes particle objects on its own later tick, and on removal does not free their GPU buffers. This layer therefore
+  // owns every particle object made from its own sets (each set is tagged MINE), from the moment it hands the sets over, and frees each
+  // one exactly once when it has left the scene and is not part of the current drawing, however late the library removes it. Sets that
+  // belong to anything else on the globe are passed through untouched.
+  const MINE = '__mgpts', OWN = new Set(), REAP_MS = 50;
+  const objOf = d => d.__threeObjParticles;
+  const others = g => (g.particlesData() || []).filter(d => !d[MINE]);
+  function learn() { for (const d of S.live) { const o = objOf(d); if (o) OWN.add(o); } }
+  /** One pass: learn new objects, stack the current ones (outline, ring, halo, colours; only colours write depth), free what has left. */
+  function reap() {
+    S.reapT = null; learn(); const cur = new Set(S.live);
+    for (const d of S.live) { const o = objOf(d); if (o) { o.renderOrder = 10 + d.order; if (o.material) o.material.depthWrite = d.order === 3; } }
+    let waiting = 0;
+    for (const o of OWN) {
+      if (cur.has(o.__data)) continue;
+      if (o.parent) { waiting++; continue; }   // removal pending: keep it, and keep looking (no give-up horizon)
+      if (!o[MINE + 'Freed']) { o[MINE + 'Freed'] = true; if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); S.freed++; }
+      OWN.delete(o);
+    }
+    if (waiting || S.live.some(d => !objOf(d))) S.reapT = setTimeout(reap, REAP_MS);
+  }
+  const kick = () => { if (!S.reapT) S.reapT = setTimeout(reap, 0); };
+  /** Hand the layer's sets to the library. S.live is set before the library is touched, so any failure after it can be rolled back. */
+  function draw() { const g = G(); if (!g) return; learn(); const s = sets(); for (const d of s) d[MINE] = true;
+    S.draws++; S.live = s; S.sets = s.length; S.drawn = true;
+    g.particlesData(others(g).concat(s)).particlesList('pts').particleLat(p => p[0]).particleLng(p => p[1]).particleAltitude(p => p[2])
+      .particlesSize('size').particlesSizeAttenuation(false).particlesColor('color'); kick(); }
+  /** Take the layer's sets back, whatever state a drawing reached (partial or failed included); other sets on the globe stay. */
+  function undraw() { const g = G(); learn(); const had = S.live.length > 0 || (g && (g.particlesData() || []).some(d => d[MINE]));
+    S.live = []; S.drawn = false; S.sets = 0; if (g && had) g.particlesData(others(g)); kick(); }
+  /** The drawing is committed only when the library has made every current set's object and put it in the scene; checked against the
+   *  attempt's token, cancellation and absolute elapsed time on every look, so preparation counts inside the bounded attempt (R1). */
+  function settled(gen, ctl, t0) { return new Promise((ok, no) => { const look = () => {
+      if (gen !== S.gen) return no(new Superseded());
+      if (ctl.signal.aborted || performance.now() - t0 > DEADLINE_MS) return no(new Why('it took longer than ' + DEADLINE_MS / 1000 + ' seconds'));
+      if (S.live.length && S.live.every(d => { const o = objOf(d); return o && o.parent; })) { reap(); return ok(); }
+      setTimeout(look, 16); }; look(); }); }
 
   // ---------------- picking (note 2)
   const facing = i => { const g = G(); if (!g) return false; const c = g.camera().position, p = g.getCoords(S.data.lat[i], S.data.lng[i], ALT);
@@ -189,11 +213,13 @@
       if (!G()) throw new Why('the globe is not running');
       S.ms.load = Math.round(performance.now() - t0);
       S.data = data; S.sel = null; S.cur = 0;
-      const a = performance.now(); draw(); S.ms.apply = Math.round(performance.now() - a);
+      const a = performance.now(); draw(); await Promise.race([settled(gen, ctl, t0), deadline]); S.ms.apply = Math.round(performance.now() - a);
+      // commitment: the drawing exists; the token, cancellation and elapsed time are checked again after all preparation (R1)
       if (gen !== S.gen) { undraw(); return; }
+      if (ctl.signal.aborted || performance.now() - t0 > DEADLINE_MS) throw new Why('it took longer than ' + DEADLINE_MS / 1000 + ' seconds');
       S.state = 'shown'; subscribe(); paint(); say();
     } catch (e) {
-      if (gen !== S.gen) return;   // superseded or closed: a late failure is ignored
+      if (gen !== S.gen) return;   // superseded or closed: close() or the newer attempt has already taken the sets back
       undraw(); unsubscribe(); S.state = 'failed'; S.why = e instanceof Why ? e.message : 'the file could not be loaded'; paint();
     } finally { clearTimeout(timer); if (S.ctl === ctl) S.ctl = null; }
   }
@@ -219,6 +245,6 @@
     if (m && m.ready()) { clearInterval(poll); btn.disabled = false; if (why0) why0.hidden = true; return; }
     const ctl = $('mg-ctl'); if (ctl && ctl.hidden) { clearInterval(poll); row.hidden = true; if (why0) why0.hidden = true; } }, 200);
   paint();
-  window.MoonPts = { state: () => ({ on: S.on, state: S.state, why: S.why, sel: S.sel, cur: S.cur, drawn: S.drawn, sets: S.sets, subscribed: !!S.unsub, cached: !!S.data, ms: { ...S.ms } }),
+  window.MoonPts = { state: () => ({ on: S.on, state: S.state, why: S.why, sel: S.sel, cur: S.cur, drawn: S.drawn, sets: S.sets, owned: OWN.size, freed: S.freed, draws: S.draws, subscribed: !!S.unsub, cached: !!S.data, ms: { ...S.ms } }),
     data: () => S.data, nearest, facing, lutIndex, LUT, F };   // test aids
 })();

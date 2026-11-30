@@ -68,7 +68,7 @@ function craftRaw({ hdr, pts, seg, magic, hlen } = {}) {
       if (BREAK === 'noface') B('return (p.x * (c.x - p.x) + p.y * (c.y - p.y) + p.z * (c.z - p.z)) / l > 0;', 'return true;');
       if (BREAK === 'consume') B("if (!hit) { say('No laser return within reach of that point.'); return false; }", "if (!hit) { say('No laser return within reach of that point.'); return true; }");
       if (BREAK === 'nogen') { B('if (gen !== S.gen || ctl.signal.aborted) return;', ''); B('if (gen !== S.gen) { undraw(); return; }', ''); }
-      if (BREAK === 'nodispose') B('for (const o of before) if (!now.has(o)) {', 'for (const o of []) if (!now.has(o)) {');
+      if (BREAK === 'nodispose') B('if (o.geometry) o.geometry.dispose(); if (o.material) o.material.dispose(); S.freed++;', 'S.freed++;');
       if (BREAK === 'nohdr') B('for (const [k, v] of Object.entries(HDR)) if (h[k] !== v)', 'for (const [k, v] of Object.entries({})) if (h[k] !== v)');
       if (BREAK === 'noorder') B("if (i > 0 && (det[i] < det[i - 1] || (det[i] === det[i - 1] && t[i] <= t[i - 1]))) throw new Why('the returns are not in detector and time order');", '');
       if (BREAK === 'noseg') B("for (let k = 1; k < ns; k++) if (!(seg[k] > seg[k - 1] && seg[k] < n)) throw new Why('the segment starts are not in order');", '');
@@ -261,7 +261,7 @@ function craftRaw({ hdr, pts, seg, magic, hlen } = {}) {
     await ctx.close(); }
   { const { ctx, p } = await mk({ slowValidate: 2500, deadline: 1500 });
     await p.click('#mg-pts'); await p.waitForFunction(() => window.MoonPts.state().state !== 'loading', null, { timeout: 20000 }); const s = await st(p);
-    ok('B10 a synchronous stage past the deadline is not published (elapsed check)', s.state === 'failed' && !s.drawn, s); await ctx.close(); }
+    ok('B10 a synchronous stage past the deadline is not published (elapsed check) and nothing is handed to the globe', s.state === 'failed' && !s.drawn && s.draws === 0, s); await ctx.close(); }
   { const { ctx, p, hits, opt } = await mk({ status: 404 });
     await openPts(p); let s = await st(p);
     ok('B11 a failed load says so; everything else works', s.state === 'failed' && /HTTP 404/.test(s.why) && (await p.textContent('#mg-pts-read')).includes('Everything else works as before'), s);

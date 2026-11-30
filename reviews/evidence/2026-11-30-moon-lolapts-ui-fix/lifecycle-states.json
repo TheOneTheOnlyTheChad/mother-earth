@@ -1,0 +1,80 @@
+[
+ {
+  "L1": {
+   "on": true,
+   "state": "failed",
+   "why": "it took longer than 20 seconds",
+   "sel": null,
+   "cur": 0,
+   "drawn": false,
+   "sets": 0,
+   "owned": 131,
+   "freed": 0,
+   "draws": 1,
+   "subscribed": false,
+   "cached": true,
+   "ms": {
+    "load": 52
+   }
+  }
+ },
+ {
+  "L2": {
+   "on": true,
+   "state": "failed",
+   "why": "it took longer than 20 seconds",
+   "sel": null,
+   "cur": 0,
+   "drawn": false,
+   "sets": 0,
+   "owned": 131,
+   "freed": 131,
+   "draws": 2,
+   "subscribed": false,
+   "cached": true,
+   "ms": {
+    "load": 0,
+    "apply": 78
+   }
+  }
+ },
+ {
+  "L3": {
+   "on": true,
+   "state": "failed",
+   "why": "it took longer than 3 seconds",
+   "sel": null,
+   "cur": 0,
+   "drawn": false,
+   "sets": 0,
+   "owned": 40,
+   "freed": 1,
+   "draws": 1,
+   "subscribed": false,
+   "cached": true,
+   "ms": {
+    "load": 86
+   }
+  },
+  "took": 3200
+ },
+ {
+  "L4": {
+   "on": true,
+   "state": "failed",
+   "why": "the file could not be loaded",
+   "sel": null,
+   "cur": 0,
+   "drawn": false,
+   "sets": 0,
+   "owned": 0,
+   "freed": 0,
+   "draws": 1,
+   "subscribed": false,
+   "cached": true,
+   "ms": {
+    "load": 130
+   }
+  }
+ }
+]

@@ -38,5 +38,6 @@ body.craft #mg-minirf-pole[hidden],body.craft #mg-minirf-centre[hidden]{display:
 /* 12b: one pass of LOLA laser returns */
 body.craft #mg-pts-ctl button[hidden],body.craft #mg-pts-wait[hidden]{display:none}
 body.craft .mgpts{display:block}
+body.craft .mgpts[hidden]{display:none}
 body.craft .mgpts ul{margin:4px 0;padding-left:18px}
 body.craft .mgpts li.cur{font-weight:600}
