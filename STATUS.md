@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
+## 30 Nov 16:05 UTC (clock reading) — **Sun release candidate on `sun-ref-ui`: `9dac16c` frozen and validated, for GPT's release review. Branch only**
+- Chad: "Go: Sun RC preparation on `sun-ref-ui`, including R1a. Branch only."
+- R1a (`5aaf8bd`): a failed switch to Recent, the toggle or Reset rewrites the words at once; H3 asserts with timers paused; break `r1a-late-words` caught. Main `a7bb315` merged (`c71b3b4`). Payload `ec0dfc6` (SR_MAIN): manifest 68 files, REGISTER final (COHO rights read: CC0-1.0, acknowledgement verbatim). Animals pins `9dac16c` (this suite only).
+- Validation on the frozen tree: Sun 120/0, Parker 43/0, Sun breaks 26/26; Animals 332/0 and tamper 69/71 (two stale definitions fail to apply identically on main); every Moon, Sky, craft and shared-page suite 0 failed; exceptions identical to main; builders, manifest and Tides rebuild byte-identical.
+- The earlier "12 carried Animals failures" were a shallow-clone artefact; after unshallowing they pass.
+- Packet `reviews/2026-11-30-sun-ref-ui-release-rc.md`; Mac `_review/sun-ref-rc/`. No release approval. Next: GPT's release review, Chad's acceptance of the carried limits (§5), then his Approve line.
+
 ## 30 Nov 14:31 UTC (clock reading) — **GPT's recheck of Sun preview rev 2: REVISE narrowly (one R1 message path); the rest passes; filed unchanged**
 - `reviews/2026-11-30-sun-ref-ui-preview-rev2-gpt-recheck.md` (Mac sha `a4f274b3…581d`, equal). 8/8 package and 23/23 archive sums; 25 caught-break logs read; Parker builder rerun byte-identical. R2, R3 (page and Sources), R4 (preview evidence), R5 pass.
 - R1a: on switching to Recent, a texture failure makes the globe plain at once, but the words keep the success text and times until the next tick (up to 15 s); H3 ticked by hand before checking and hid it. Fix with the next authorised RC preparation: update the words as part of the failed transition, and assert before any tick. Also at RC: include the exact final REGISTER text for checking, Animals pins, main integration, the frozen manifest, carried limits.
