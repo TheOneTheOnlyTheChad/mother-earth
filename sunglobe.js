@@ -256,13 +256,13 @@
   function applyMap() {
     if (!shown && recentTex) { recentTex.tex.dispose(); recentTex = null; }   // an expired picture leaves the GPU too
     if (!globe || !Tex) return;
-    let map = plainTex, on = 0;
+    let map = plainTex, on = 0, what = 'plain';   // what: the name of the texture actually put on the globe (data-map)
     if (mode === 'recent') {
-      if (shown) { if (!recentTex || recentTex.id !== shown.image.id) { if (recentTex) recentTex.tex.dispose(); recentTex = { id: shown.image.id, tex: texFrom(shown.canvas) }; } map = recentTex.tex; }
-    } else if (ref) { map = ref.tex; on = 1; U.meMask.value = ref.maskTex; }
+      if (shown) { if (!recentTex || recentTex.id !== shown.image.id) { if (recentTex) recentTex.tex.dispose(); recentTex = { id: shown.image.id, tex: texFrom(shown.canvas) }; } map = recentTex.tex; what = 'recent:' + shown.image.id; }
+    } else if (ref) { map = ref.tex; on = 1; U.meMask.value = ref.maskTex; what = 'reference'; }
     U.meOn.value = on; U.meCraft.value = on && craftOn ? 1 : 0;
     if (mat.map !== map) { mat.map = map; mat.needsUpdate = true; }
-    el.dataset.map = mode === 'recent' ? (shown ? 'recent:' + shown.image.id : 'plain') : (ref ? 'reference' : 'plain');
+    el.dataset.map = what;
     el.dataset.craft = U.meCraft.value ? '1' : '0';
   }
   function refWords() {
