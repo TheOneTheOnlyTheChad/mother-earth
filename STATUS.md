@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
+## 30 Nov 06:32 UTC (clock reading) — **Moon 12c: GPT's rev 1 review filed (REVISE); assessment rev 2 with GPT for recheck. Docs only; no acquisition, build or deployment**
+- GPT's review filed unchanged: `reviews/2026-11-30-moon-12c-assessment-rev1-gpt-review.md` (sha256 `17494e6d…2e2e`, equal to the Mac copy). GPT reproduced the rev 1 output byte for byte; asked for R1–R3.
+- Chad: "Address R1–R3, update the script/output, and return for recheck… No new acquisition or production build."
+- Rev 2: visibility wording (no directional relief shading; silhouette, projection/parallax and occlusion untested; ×1 included); perspective-correct scale (0.126 px/km default; envelope spans 2.43 / 12.16 / 24.34 px at ×1/×5/×10); limb-visible intermediate views (one Zoom in); ×6.15 as an envelope threshold; picking agreement contract; payloads 2,864,192 B (1°) and 14,532,512 B (0.5°); B-1 contract with undisplaced controls per mesh. Decisions reduced to D1 (A, or authorise B-1). Evidence `assess_12c_2.py` / `.out.json`; rev 1 kept. Checklist rev 70.
+
 ## 30 Nov 06:16 UTC (clock reading) — **Moon 12c: docs-only feasibility assessment rev 1, with GPT for review. No acquisition, prototype, build, merge, deployment or hub change**
 - Chad's own line: "Go: 12c".
 - `docs/concepts/MOON-TERRAIN-DISPLACEMENT-ASSESSMENT.md` rev 1; evidence `docs/research/moon-12c/assess_12c_1.py` and `.out.json` (released files only: the 12a grid, raw `80decf67…`, and LRO's dated path; nothing downloaded). Library facts read from the pinned build's source (globe.gl 2.45.0, three-globe 2.45.6, three.js 0.187.0, npm in the container).
