@@ -1,0 +1,25 @@
+FAIL  13n the Animals-suite maintenance after the organic-soil payload changes only this suite, on top of SOIL_MAIN (before it is committed: the working tree differs from SOIL_MAIN in this suite only)
+      got: {"uncommitted":"phase1/animals-tab-ui.test.cjs"}
+FAIL  13p the Animals-suite maintenance after the Tides navigation payload changes only this suite, on top of TIDES_MAIN (before it is committed: the working tree differs from TIDES_MAIN in this suite only)
+      got: {"uncommitted":"phase1/animals-tab-ui.test.cjs"}
+FAIL  13s the Animals-suite maintenance after the Moon height payload changes only this suite, on top of MH_MAIN (before it is committed: the working tree differs from MH_MAIN in this suite only)
+      got: {"uncommitted":"phase1/animals-tab-ui.test.cjs"}
+FAIL  13u the Animals-suite maintenance after the Moon temperature payload changes only this suite, on top of DV_MAIN (before it is committed: the working tree differs from DV_MAIN in this suite only)
+      got: {"uncommitted":"phase1/animals-tab-ui.test.cjs"}
+FAIL  13w the Animals-suite maintenance after the Moon LROC payload changes only this suite, on top of LR_MAIN (before it is committed: the working tree differs from LR_MAIN in this suite only)
+      got: {"uncommitted":"phase1/animals-tab-ui.test.cjs"}
+FAIL  13z the Animals-suite maintenance after the Sky zoom-out Moon picture payload changes only this suite, on top of SK_MAIN (before it is committed: the working tree differs from SK_MAIN in this suite only)
+      got: {"uncommitted":"phase1/animals-tab-ui.test.cjs"}
+FAIL  13ab the Animals-suite maintenance after the Moon CRaTER event-count payload changes only this suite, on top of CR_MAIN (before it is committed: the working tree differs from CR_MAIN in this suite only)
+      got: {"uncommitted":"phase1/animals-tab-ui.test.cjs"}
+FAIL  13ad the Animals-suite maintenance after the Moon neutron-record payload changes only this suite, on top of LE_MAIN (before it is committed: the working tree differs from LE_MAIN in this suite only)
+      got: {"uncommitted":"phase1/animals-tab-ui.test.cjs"}
+FAIL  13af the Animals-suite maintenance after the LEND readout-rounding payload changes only this suite, on top of RD_MAIN (before it is committed: the working tree differs from RD_MAIN in this suite only)
+      got: {"uncommitted":"phase1/animals-tab-ui.test.cjs"}
+FAIL  13ah the Animals-suite maintenance after the Moon far-UV albedo payload changes only this suite, on top of LA_MAIN (before it is committed: the working tree differs from LA_MAIN in this suite only)
+      got: {"uncommitted":"phase1/animals-tab-ui.test.cjs"}
+NOT RUN  13ai: 94f4ecb4ec38495c95eebc8d1f16fab98d35925c..0d543c2939c2a95db4d9bf4ba1c77cb5eb51484c cannot be read from Git (or 94f4ecb4ec38495c95eebc8d1f16fab98d35925c is not an ancestor). The scope check was not made.
+FAIL  13aj the Animals-suite maintenance after the Moon radar CPR payload changes only this suite, on top of MR_MAIN (before it is committed: the working tree differs from MR_MAIN in this suite only)
+      got: {"uncommitted":"phase1/animals-tab-ui.test.cjs"}
+
+animals-tab-ui: 315 passed, 12 failed

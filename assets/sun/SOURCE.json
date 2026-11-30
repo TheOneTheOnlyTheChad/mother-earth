@@ -1,0 +1,123 @@
+{
+ "schema": 1,
+ "kind": "sun-reference",
+ "title": "Reference Sun — observed composite (EUV, 1 June 2012)",
+ "label": "Reference composite — not the Sun now",
+ "texture": {
+  "file": "sun-ref-2012-06-01-euv.jpg",
+  "w": 2048,
+  "h": 1024,
+  "sha256": "6773829ee33c0132e634cc87040fc765148d01272b2b18fc8412554cfeb48fd1",
+  "bytes": 268968,
+  "projection": "plate carree; column i centre = Carrington longitude (i + 0.5) * 360/2048, increasing to solar west; row 0 = north",
+  "plain_rgb": [
+   38,
+   43,
+   51
+  ]
+ },
+ "mask": {
+  "file": "sun-ref-2012-06-01-mask.png",
+  "w": 2048,
+  "h": 1024,
+  "sha256": "9034140a8e6fa7e27bec839b573002a06a82abf36b87df5e368d33baa55a7c09",
+  "bytes": 6334,
+  "values": {
+   "0": "unsampled (not seen by any of the three images at mu >= 0.25)",
+   "1": "SDO/AIA 193 A",
+   "2": "STEREO-A/EUVI 195 A",
+   "3": "STEREO-B/EUVI 195 A"
+  }
+ },
+ "inputs": {
+  "AIA20120601_0006_0193.fits": {
+   "sha256": "99450a210e1e702d759d3e5d6066ee2443c1c5083534c2800ea68d01b29ade34",
+   "bytes": 1166400,
+   "archive_url": "http://jsoc1.stanford.edu/data/aia/synoptic/2012/06/01/H0000/AIA20120601_0006_0193.fits",
+   "instrument": "SDO AIA 2",
+   "wavelength_A": 193,
+   "date_obs": "2012-06-01T00:06:09.220",
+   "exptime_s": 0.992236,
+   "bias_DN": 0.0,
+   "processing": "DN / EXPTIME",
+   "observer_carrington_lon_deg": 272.861,
+   "observer_lat_deg": -0.638
+  },
+  "20120601_000530_n4euA.fts": {
+   "sha256": "78e221759c5e70203cfe7c7d0b67e3c2d34ad368211cb8ae90f9142d94cbc5a0",
+   "bytes": 8409600,
+   "archive_url": "https://stereo-ssc.nascom.nasa.gov/data/ins_data/secchi/L0/a/img/euvi/20120601/20120601_000530_n4euA.fts",
+   "instrument": "STEREO A SECCHI",
+   "wavelength_A": 195,
+   "date_obs": "2012-06-01T00:05:30.831",
+   "exptime_s": 8.00386,
+   "bias_DN": 725.277,
+   "processing": "(DN - BIASMEAN) / EXPTIME",
+   "observer_carrington_lon_deg": 29.089,
+   "observer_lat_deg": 6.818
+  },
+  "20120601_000530_n4euB.fts": {
+   "sha256": "2c6c760f0dbb6a133af5afb05470ce342e93826e62d0e6ed1de9603ccb7d35bf",
+   "bytes": 8409600,
+   "archive_url": "https://stereo-ssc.nascom.nasa.gov/data/ins_data/secchi/L0/b/img/euvi/20120601/20120601_000530_n4euB.fts",
+   "instrument": "STEREO B SECCHI",
+   "wavelength_A": 195,
+   "date_obs": "2012-06-01T00:05:52.218",
+   "exptime_s": 8.00764,
+   "bias_DN": 689.432,
+   "processing": "(DN - BIASMEAN) / EXPTIME",
+   "observer_carrington_lon_deg": 155.589,
+   "observer_lat_deg": -6.033
+  }
+ },
+ "time": {
+  "convention": "DATE-OBS of each file",
+  "first": "2012-06-01T00:05:30.831",
+  "last": "2012-06-01T00:06:09.220",
+  "span_s": 38.39
+ },
+ "earth_view": {
+  "carrington_lon_deg": 272.861,
+  "lat_deg": -0.64,
+  "note": "SDO (near Earth) disc centre at 00:06 UTC; latitude = Earth B0 on that date (page computes it with sunB0)"
+ },
+ "method": {
+  "sphere_km": 695700,
+  "mu_min": 0.25,
+  "selection": "largest mu per pixel; no blending; no filling",
+  "brightness": {
+   "choice": "D3a ex2: disclosed visual normalisation",
+   "euvi_scale_to_aia": {
+    "EUVI-A": 2.713745,
+    "EUVI-B": 2.450329
+   },
+   "stretch": "log10, 1st..99.7th percentile of sampled pixels",
+   "false_colour": "copper (r, 0.78 r, 0.47 r)",
+   "note": "visual processing, not cross-calibration; no brightness or temperature is read from these pixels"
+  },
+  "calibration": "EUVI level 0.5 with BIASMEAN removed and divided by exposure (no flat field, vignetting or degradation correction; secchi_prep not used); AIA synoptic level 1.5 divided by exposure",
+  "evidence": "docs/research/sun-a/step2/assess_sun_a_4.py and assess_sun_a_4.out.json; docs/concepts/SUN-STEP2-VALIDATION-AND-PROPOSAL.md rev 2"
+ },
+ "coverage": {
+  "sphere_pct": 94.61,
+  "by_source_pct": {
+   "1": 30.72,
+   "2": 31.89,
+   "3": 32.0
+  }
+ },
+ "credits": [
+  "Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams.",
+  "Courtesy of STEREO/SECCHI consortium. The SECCHI data are produced by an international consortium of the NRL, LMSAL and NASA GSFC (USA), RAL and University of Birmingham (UK), MPS (Germany), CSL (Belgium), and IOTA and IAS (France)."
+ ],
+ "environment": {
+  "python": "3.13",
+  "sunpy": "7.0.3",
+  "reproject": "0.21.0",
+  "astropy": "8.0.3",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "Pillow": "12.3.0"
+ },
+ "builder": "phase1/sunref/build_sun_reference_2012.py"
+}

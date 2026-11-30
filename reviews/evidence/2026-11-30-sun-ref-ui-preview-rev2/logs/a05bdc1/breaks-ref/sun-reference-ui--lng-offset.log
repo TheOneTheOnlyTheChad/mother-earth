@@ -1,0 +1,6 @@
+FAIL A readout names the source under the centre (SDO from Earth's side) and Carrington longitude 273° "Centre of view: 1°S, Carrington longitude 3° · from STEREO-A/EUVI 195 Å"
+FAIL A Reset: back to Reference at its home view (Earth-facing side on 1 June 2012) {"lat":-0.6320699555842424,"lng":-177.14,"altitude":2.2}
+FAIL D "Earth-facing side on 1 June 2012" turns to Carrington 272.86° (globe 92.86°) at B0 of that date, at once {"lat":-0.6320699555842424,"lng":-177.14,"altitude":2.2}
+FAIL D "Far side" turns to Carrington 92.86° {"lat":0.6320699555842424,"lng":2.8600000000000136,"altitude":2.2}
+FAIL G reduced motion (and always): the view jumps, no animation 
+sun-reference-ui: 114 passed, 5 failed (BREAK=lng-offset)

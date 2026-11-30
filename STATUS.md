@@ -4,6 +4,17 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
+## 30 Nov 14:31 UTC (clock reading) — **GPT's recheck of Sun preview rev 2: REVISE narrowly (one R1 message path); the rest passes; filed unchanged**
+- `reviews/2026-11-30-sun-ref-ui-preview-rev2-gpt-recheck.md` (Mac sha `a4f274b3…581d`, equal). 8/8 package and 23/23 archive sums; 25 caught-break logs read; Parker builder rerun byte-identical. R2, R3 (page and Sources), R4 (preview evidence), R5 pass.
+- R1a: on switching to Recent, a texture failure makes the globe plain at once, but the words keep the success text and times until the next tick (up to 15 s); H3 ticked by hand before checking and hid it. Fix with the next authorised RC preparation: update the words as part of the failed transition, and assert before any tick. Also at RC: include the exact final REGISTER text for checking, Animals pins, main integration, the frozen manifest, carried limits.
+- No release approval. Next: Chad's word for RC preparation.
+
+## 30 Nov 14:15 UTC (clock reading) — **Sun preview rev 2 for GPT's recheck (R1–R5); frozen candidate `db39325`. Branch only**
+- Chad: "Go: Sun preview rev 2: fix R1–R4; R5 …. Branch only." then "go halo + label inside".
+- R1: map placement contained (plain globe, failed state with reason, textures freed once, no unhandled rejection); `texFrom` owns from construction. R2: a failed file aborts its sibling (loader's own controller, plus `loadRef` aborts in finally). R3: adopted-sphere and coronal line-of-sight wording; gap rows "through 13:00 inclusive, values resume 14:00"; partial hour from sampled records only. R5: halo + locating ring + end label kept inside.
+- Evidence: reference 119/119, Parker 43/43; breaks 16/16 and 9/9 caught at their intended assertions (runner checks applied / non-zero / intended); builders `--check` OK, 14/14; Tides byte-identical. Two break definitions were wrong on `a05bdc1` (one no longer applied, one not the old fault) and were corrected in `db39325` (test files only).
+- Packet `reviews/2026-11-30-sun-ref-ui-preview-rev2.md`; Mac `_review/sun-ref-ui-preview-rev2/`. Not merged; live unchanged.
+
 ## 30 Nov 13:51 UTC (clock reading) — **Chad's order of work: Sun stays the sole active implementation and release stream until completed. Then Animals: the assessment card first, then the IWC whale summary. Cape Vidal (Chris's call and data) does not block Animals: parked independently, with alternative sources considered when needed. After Animals: a review and tidy of the control centre overall, before the next major feature, in bounded chunks.** (page: none; Animals thread)
 
 ## 30 Nov 13:42 UTC (clock reading) — **Animals: Chad's whale-summary choices: W-D1 A, W-D2 A, W-D3 A, W-D4 A. Design choices only; building waits for his go and a slot. Animals stays parked.** (page: none; Animals thread)
@@ -23,9 +34,24 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 - **Record:** `docs/research/animals-source-audit/ENQUIRIES-ANIMALS.md` rev 8. GPT's review kept privately on the Mac.
 - **Next:** draft corrections, audit and brief on a separate docs-only branch; Sun stays the active implementation stream.
 
+## 30 Nov 13:20 UTC (clock reading) — **GPT's preview review of `sun-ref-ui`: REVISE (R1–R5); filed unchanged; D9 sent**
+- `reviews/2026-11-30-sun-ref-ui-preview-gpt-review.md` (Mac sha `08e93721…bcdc`, equal). Package 7/7 sums passed.
+- R1 (high): a failure while placing the reference map escapes `loadRef` — unhandled rejection, `refState` "ready" with a plain globe, textures kept; `texFrom` ownership too. R2 (medium): a failed picture or mask leaves its sibling fetch running (controller dropped without abort). R3: wording — adopted sphere and coronal line-of-sight caveat; plasma gap rows 13:00 22 Dec through 13:00 26 Dec inclusive, values resume 14:00; partial hour checked in sampled records only. R4: package the exact tested suites, builders, builder tests, assets, final break logs. R5: arc legibility and the clipped final-stop label — improve or Chad accepts.
+- D9: Chad's note went to `jinmeng@lmsal.com` at 12:37:11 UTC (GPT read the sent message); recorded in the D9 file. Separate from the technical verdict.
+- Next: Chad's go for rev 2 and his R5 call. Nothing merged or deployed.
+
 ## 30 Nov 13:20 UTC (clock reading) — **Animals: IUCN answered the point-2 clarification: YES, the permission also applies to keeping the data in the public repository. The served JSON is not named separately (it is a file in that repository); Claude reads it as covered, for GPT to confirm. If GPT agrees, R1 is closed in full and R2 is closed. Nothing released.** (page: none; Animals thread)
 - **Record:** `docs/research/animals-source-audit/ENQUIRIES-ANIMALS.md` rev 7; full email kept privately on the Mac.
 - **Branch:** `animals-assessment-rc` still `ab1a223`, untouched. Release work (checklist corrections, fresh main, re-checks, tests, review, Chad's lines) waits for its turn in the queue.
+
+## 30 Nov 12:58 UTC (clock reading) — **Sun branch preview on `sun-ref-ui` for GPT's review; D9 (b) chosen. Not merged, not deployed**
+- Chad: "Go: Sun branch build per SUN-STEP2-VALIDATION-AND-PROPOSAL rev 2 with GPT's two qualifications. D3a ex2, D3b which-spacecraft toggle, D7 Reference default, D8 arc. … Branch preview only; no merge, deployment or hub change."
+- Built: reference composite globe (default), which-spacecraft toggle, Reset, recent mode unchanged in behaviour; "What Parker measured" charts with the hour arc. Builders reproduce byte for byte; builder tests 14/14.
+- Tests: sun-reference-ui 107/107 (11 breaks caught; rendered gap test reads the texel the GPU used, no texel bound); parker-data-ui 42/42 (6 breaks); regressions clean (tides-ui T1a by design; Animals 11 expected pins for RC). Tides Sun texture rebuilds byte-identical.
+- Findings for review: the hour arc is mostly hidden under the marker at the drawing's scale; a test aid `SunGlobe._probe()` is in page code; COHO rights citation (O3) still to do.
+- **D9:** Chad chose (b) — he sends a Rule 9 note himself. Draft and record in `docs/concepts/SUN-D9-SDO-RULE9-NOTIFICATION.md`, kept separate from technical approval; recipient not verified (AIA Contact Us names Meng Jin for general information, no PI named); not sent; terms require no reply.
+- Packet: `reviews/2026-11-30-sun-ref-ui-preview.md`, evidence `reviews/evidence/2026-11-30-sun-ref-ui-preview/`. Live unchanged (`3685c6f`; hub 0.6.25).
+
 
 ## 30 Nov 11:27 UTC (clock reading) — **GPT's recheck of Sun step 2 rev 2: PASS (bounded technical proposal) with two build qualifications; D9 open; filed unchanged**
 - `reviews/2026-11-30-sun-step2-rev2-gpt-recheck.md` (Mac sha `a0d3ad12…f72`, equal). R1–R3 closed; R5 passes as a build contract. GPT verified both EUVI check pixels and the 4,056 join texels independently.

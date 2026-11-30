@@ -1,0 +1,36 @@
+/* Sun page additions (sun.html only; style.css is unchanged): the globe's picture choice (sunglobe.js, sunref.js) and the
+ * "What Parker measured" charts (parkerdata.js). Sun step 2 rev 2 §5; branch preview 30 Nov 2026. */
+body.craft .sgopts{max-width:560px;margin:4px auto 8px;font-size:14px}
+body.craft .sgopts[hidden]{display:none}
+body.craft .sgmode{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;border:0;margin:0;padding:0}
+body.craft .sgmode legend{float:left;margin-right:8px;padding:0;color:var(--dim)}
+body.craft .sgmode label,body.craft .sgcraft label{display:inline-flex;align-items:center;gap:6px;min-height:40px;cursor:pointer}
+body.craft .sgmode input,body.craft .sgcraft input{width:18px;height:18px;accent-color:var(--accent)}
+body.craft .sgcraft{margin:2px 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+body.craft .sgcraft[hidden],body.craft .sgkey[hidden]{display:none}
+body.craft .sgkey{display:inline-flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--dim)}
+body.craft .sgkey i{display:inline-block;width:14px;height:12px;margin-right:5px;vertical-align:-1px;border-radius:2px;box-shadow:inset 0 0 0 1px #5a5a5a}
+body.craft .sgkey .k1{background:rgb(240,170,60)} body.craft .sgkey .k2{background:rgb(90,160,255)}
+body.craft .sgkey .k3{background:rgb(120,220,140)} body.craft .sgkey .k0{background:rgb(38,43,51)}
+body.craft .cscale b{color:var(--fg);font-weight:600}
+/* What Parker measured */
+body.craft .pdata .pdread{max-width:560px;margin:6px auto;font-size:14px}
+body.craft .pdread .pdh{display:block;font:600 16px/1.3 var(--display);letter-spacing:.03em}
+body.craft .pdread .pds{display:block}
+body.craft .pdread .pdst{color:var(--warn)}
+body.craft .pdchart{display:block;width:100%;max-width:560px;margin:8px auto 0}
+body.craft .pdchart svg{display:block;width:100%;height:auto;border:1px solid var(--line);background:#05070b}
+body.craft .pdchart figcaption{font-size:13px;color:var(--fg);margin:0 0 2px}
+body.craft .pdchart .pdl{fill:none;stroke:var(--plane);stroke-width:1.6}
+body.craft .pdchart .pdp{fill:none;stroke:var(--warn);stroke-width:1.6;stroke-dasharray:3 2}
+body.craft .pdchart .pdgap{fill:rgba(140,170,200,.08)}
+body.craft .pdchart .pdgt{font:500 11px var(--mono);fill:var(--dim)}
+body.craft .pdchart .pdax{stroke:var(--line-strong);stroke-width:1}
+body.craft .pdchart .pdtk{font:400 10.5px var(--mono);fill:var(--dim)}
+body.craft .pdchart .pdcur{fill:rgba(255,179,71,.22);stroke:var(--accent);stroke-width:1}
+body.craft .pdchart .pdcur[hidden]{display:none}
+body.craft .csvg .parch{fill:none;stroke:#070a0f;stroke-width:13;stroke-linecap:round;stroke-linejoin:round}
+body.craft .csvg .parc{fill:none;stroke:var(--accent);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+body.craft .csvg .parcring{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:4 3;opacity:.9}
+body.craft .csvg .parcpt{fill:none;stroke:var(--accent);stroke-width:2.5}
+body.craft .csvg .parcl{font:500 12px var(--mono);fill:var(--accent)}

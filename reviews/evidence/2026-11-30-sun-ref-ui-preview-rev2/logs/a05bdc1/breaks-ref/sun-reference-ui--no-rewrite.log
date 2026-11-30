@@ -1,0 +1,2 @@
+FAIL C the composite handed to the globe has every unsampled texel set to the plain colour after decoding {"gaps":411132,"bad":411132}
+sun-reference-ui: 118 passed, 1 failed (BREAK=no-rewrite)

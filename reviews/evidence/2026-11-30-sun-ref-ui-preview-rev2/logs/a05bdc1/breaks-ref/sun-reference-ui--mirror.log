@@ -1,0 +1,9 @@
+FAIL C north pole region, default distance: sampled pixels show the picture (within 70 of the file's texel, filtering allowed, for 97%) {"sampled":82812,"picBad":14116}
+FAIL C south pole region, default distance: sampled pixels show the picture (within 70 of the file's texel, filtering allowed, for 97%) {"sampled":84258,"picBad":8189}
+FAIL C across Carrington 0/360, high latitude: sampled pixels show the picture (within 70 of the file's texel, filtering allowed, for 97%) {"sampled":262461,"picBad":12616}
+FAIL C far zoom (mipmapped picture): sampled pixels show the picture (within 70 of the file's texel, filtering allowed, for 97%) {"sampled":90738,"picBad":26190}
+FAIL D centre at Carrington 272.86°, 0°: drawn colour matches the file's texels there {"drawn":[152,119,71],"file":[48,39,22]}
+FAIL D centre at Carrington 30°, 10°: drawn colour matches the file's texels there {"drawn":[132,104,58],"file":[207,162,99]}
+FAIL D centre at Carrington 150°, -20°: drawn colour matches the file's texels there {"drawn":[158,124,78],"file":[86,66,41]}
+FAIL D centre at Carrington 214°, 30°: drawn colour matches the file's texels there {"drawn":[38,29,18],"file":[113,89,57]}
+sun-reference-ui: 111 passed, 8 failed (BREAK=mirror)

@@ -243,4 +243,7 @@
   window.ME = window.ME || {};
   window.ME.craftState = () => ({ body: BODY, status: st.status, problem: st.problem, hubNote: st.hubNote, t: st.t === null ? null : iso(st.t), tRaw: st.tRaw, kind: st.active ? st.active.kind : null, i: st.i,
     n: st.active ? st.active.n : 0, geo: st.geo || null, hasExample: !!st.example, hasToday: !!st.today, rev: CFG.rev });
+  /** Drawing coordinates (SVG user units) of sample i of the dataset now drawn, or null. Read-only; used by parkerdata.js (Sun step 2 rev 2 §5.2) to draw the selected hour on the orbit. */
+  window.ME.craftXY = i => { const d = st.active, g = st.geo; if (!d || !g || !Number.isInteger(i) || i < 0 || i >= d.n || (d.ok && !d.ok[i])) return null;
+    const s = 1 / g.scale_km_per_px; return [SIZE / 2 + d.P[3 * i] * s, SIZE / 2 - d.P[3 * i + 1] * s]; };
 })();
