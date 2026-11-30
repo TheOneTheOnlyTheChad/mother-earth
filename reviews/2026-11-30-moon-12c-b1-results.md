@@ -163,3 +163,29 @@ Either way, implementation choices stay deferred to Chad's decision on this evid
 - **Not tested:** production picking, overlays and lighting interplay ("Lit as now", the Earth view). That was by design.
 - **One timing view** only (desktop default, near side). Timings are single-machine and relative.
 - **Carried, unchanged:** startup picking during the intro spin; moon-lit picture-check flakiness; the 12b label-end convention.
+
+## 7. Addendum (30 Nov 2026, 07:37 UTC, clock reading): GPT's record corrections and Chad's decision
+
+**GPT's B-1 results review:** PASS as bounded feasibility evidence; recommends A. Filed unchanged as `reviews/2026-11-30-moon-12c-b1-results-gpt-review.md` (sha256 `e4ac47cf651f86748d402b5490d0b20178e920e070eb5a93974997f602e27725`, equal to the Mac copy `MOON-12C-B1-RESULTS-REVIEW-2026-11-30.md`). GPT reproduced the encoding output and the analysis JSON byte for byte and verified all 381 lossless captures. It did not rerun the browser capture or timing.
+
+**Chad's decision (his own line):** "Choose A: close Moon 12c as assessed, not pursued for this release. The tested visual gain does not justify the picking, overlay and rendering integration. Keep the evidence and GPT's qualifications. File GPT's B-1 review unchanged and append its record corrections. No page or hub change."
+
+**Classification (GPT's text, adopted):** 12c — assessed, not pursued for this release. Offline tests with the retained V3.1 grid demonstrated displacement. In the tested views, true-scale changes were difficult to see; stronger exaggeration chiefly altered the outline and shifted the texture under the existing lighting. Further production integration was not justified by the observed gain. Existing height colours remain the delivered height representation. This does not establish technical infeasibility or exclude later work.
+
+**Corrections to this record (GPT §2–§5).** Where they conflict, these override the text above:
+1. **Quantisation, not total error.** The ±37.8 m figure (§1) is quantisation error only. The polar-row replacement and linear filtering are further intentional transformations, so it is not a total error bound for the final texels.
+2. **Calibration resolution.** The calibration (§1) shows that scale and bias apply within the image measurement's resolution (1.5 px tolerance). It shows neither exact sub-pixel agreement nor scientific accuracy.
+3. **Narrow reading of the metrics** (§2):
+   - a changed-pixel count is not a perceptual visibility score;
+   - "outline" is a background-colour-threshold measure, not an independent geometric silhouette measurement;
+   - similar totals for the 1° and 0.5° meshes do not establish pixel-by-pixel or perceptual equivalence (their similarity is a qualitative judgement in the inspected views);
+   - differential parallax was not quantified;
+   - sheet-scale pole and seam checks do not establish tear-free poles or seams at every resolution.
+   The visual findings hold for these views, pictures, meshes, lighting and renderer only. They do not prove true-scale relief invisible in every display, or that displacement can never show useful interior effects.
+4. **Phone width is not a phone.** The phone-width browser context is not evidence from a physical phone.
+5. **"First use" withdrawn** (§3). The two-frame values measure a post-change wait on an already exercised page: the capture phase and calibration had already compiled the displacement shaders and uploaded the grid texture. **Cold shader-compilation and texture-upload costs were not separately measured.** The statement that first use is not distinguishable from an ordinary frame is not established.
+6. **Frame intervals.** The timings are requestAnimationFrame intervals in that browser environment, including presentation scheduling and CPU/software-renderer effects. They are not GPU execution times, phone measurements or a hardware prediction. ×1 matching its control means no extra interval was resolved, not zero computational cost.
+7. **Texture count stays untriaged** (§3). The rise from 1 to 4 textures across the harness's picture swaps is an observation in this offline harness. It does not identify a production leak, and it is not closed as harmless. The phone context was closed without the explicit restoration step.
+8. **"At most ×10 on a 1° mesh" withdrawn** (§4). Those were tested candidates, not a proven maximum or an optimal design. Pursuing B would need a new implementation proposal, and this experiment neither authorises one nor supplies its decisions. C (computed relief shading) stays separate.
+
+**Kept:** all B-1 evidence (repository and Mac), the assessment trail and GPT's qualifications. No page, served-file or hub change.

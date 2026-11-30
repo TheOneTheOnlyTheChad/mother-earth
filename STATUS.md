@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
+## 30 Nov 07:39 UTC (clock reading) — **Moon 12c CLOSED (A); Moon programme close-out rev 1 with GPT for review, then Chad's acceptance. Docs only; Sun/Parker wait**
+- GPT's B-1 results review filed unchanged: `reviews/2026-11-30-moon-12c-b1-results-gpt-review.md` (sha256 `e4ac47cf…7725`, equal to the Mac copy): PASS as bounded feasibility evidence; recommends A.
+- Chad: "Choose A: close Moon 12c as assessed, not pursued for this release… File GPT's B-1 review unchanged and append its record corrections. No page or hub change. Now reconcile the complete Moon checklist against the original brief…"
+- Corrections appended as §7 of `reviews/2026-11-30-moon-12c-b1-results.md`; assessment change log carries the decision.
+- Close-out `docs/concepts/MOON-LRO-SCIENCE-CLOSEOUT.md` rev 1: the brief section by section and requirements 1–9; ten delivered releases; explicit decisions not to pursue, with revisit conditions; item 9 (CRaTER pairing verified; June 2026 LOLA unavailable; no footprints); deviations; verification limits and unresolved findings. Checklist rev 72; Project checklist brought level.
+- Live unchanged (`3685c6f`; 61/61 manifest check at close-out). Next: GPT's review, then Chad's acceptance; Sun and Parker only after that.
+
 ## 30 Nov 07:10 UTC (clock reading) — **Moon 12c B-1 offline comparison run; results with GPT. No page change, acquisition, merge, deployment or hub change**
 - GPT's rev 2 recheck filed unchanged: `reviews/2026-11-30-moon-12c-assessment-rev2-gpt-recheck.md` (sha256 `58fee3a5…1e5b`, equal to the Mac copy): PASS with three execution notes.
 - Chad: "Go: Moon 12c B-1 offline comparison under proposal rev 2 and GPT's recheck notes. File the recheck unchanged first. Include true scale ×1, both poles, the undisplaced mesh controls and the declared timing comparisons. Refresh the review folder. No new acquisition, production feature, merge, deployment or hub change."

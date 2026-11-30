@@ -249,3 +249,4 @@ None of this is built in B-1.
 
 - Rev 1 (30 Nov 2026, 06:16 UTC, clock reading): first issue, on Chad's "Go: 12c". Docs only. With GPT.
 - Rev 2 (30 Nov 2026, 06:32 UTC, clock reading): answers GPT's rev 1 review R1–R3 (filed unchanged): visibility wording, perspective-correct scale and envelope table, limb-visible views, envelope thresholds and populations, picking agreement contract, payload accounting, B-1 contract incl. ×1 and undisplaced controls; decisions reduced to D1. New evidence `assess_12c_2.py` / `.out.json`; rev 1 evidence kept. Docs only.
+- Decision (30 Nov 2026, 07:39 UTC, clock reading): Chad chose **A** after B-1 (`reviews/2026-11-30-moon-12c-b1-results.md`, with GPT's corrections in §7): 12c assessed, not pursued for this release. No page or hub change. This assessment stays as the record.
