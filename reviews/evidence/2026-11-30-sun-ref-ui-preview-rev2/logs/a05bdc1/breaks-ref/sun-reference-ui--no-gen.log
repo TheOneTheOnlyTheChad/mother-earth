@@ -1,0 +1,4 @@
+FAIL E1 …and nothing of it is left (cancelled or disposed; no live texture) {"started":1,"ok":1,"failed":0,"made":2,"freed":0,"bitmaps":2,"closed":2,"live":2,"openBitmaps":0}
+FAIL E2 Recent → Reference → Recent with a slow picture: the late result is discarded and freed {"started":2,"ok":2,"failed":0,"made":4,"freed":0,"bitmaps":4,"closed":4,"live":4,"openBitmaps":0}
+FAIL E2 rapid switching: every earlier load cancelled, only the last completes, two textures live {"started":2,"ok":2,"failed":0,"made":4,"freed":0,"bitmaps":4,"closed":4,"live":4,"openBitmaps":0}
+sun-reference-ui: 116 passed, 3 failed (BREAK=no-gen)

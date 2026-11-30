@@ -1,0 +1,9 @@
+CAUGHT	parker-data-ui	round-bin	exit=1	applied=yes	intended=yes	parker-data-ui: 33 passed, 10 failed (BREAK=round-bin)	14:05:05–14:05:15	B all 721 stops
+CAUGHT	parker-data-ui	bridge	exit=1	applied=yes	intended=yes	parker-data-ui: 41 passed, 2 failed (BREAK=bridge)	14:05:15–14:05:24	no line crosses the gap or the partial hour
+CAUGHT	parker-data-ui	zero-fill	exit=1	applied=yes	intended=yes	parker-data-ui: 39 passed, 4 failed (BREAK=zero-fill)	14:05:24–14:05:34	each series reads its own value and status from the file
+CAUGHT	parker-data-ui	on-current	exit=1	applied=yes	intended=yes	parker-data-ui: 42 passed, 1 failed (BREAK=on-current)	14:05:34–14:05:43	… and even at that time no measurement is attached to it
+CAUGHT	parker-data-ui	no-clip	exit=1	applied=yes	intended=yes	parker-data-ui: 41 passed, 2 failed (BREAK=no-clip)	14:05:43–14:05:53	B both ends
+CAUGHT	parker-data-ui	no-integrity	exit=1	applied=yes	intended=yes	parker-data-ui: 41 passed, 2 failed (BREAK=no-integrity)	14:05:53–14:06:03	E data file corrupt (one byte changed)
+CAUGHT	parker-data-ui	no-halo	exit=1	applied=yes	intended=yes	parker-data-ui: 41 passed, 2 failed (BREAK=no-halo)	14:06:03–14:06:12	B (R5) at every stop
+CAUGHT	parker-data-ui	label-out	exit=1	applied=yes	intended=yes	parker-data-ui: 41 passed, 2 failed (BREAK=label-out)	14:06:12–14:06:22	B (R5) at every stop
+CAUGHT	parker-data-ui	long-ring-arc	exit=1	applied=yes	intended=yes	parker-data-ui: 39 passed, 4 failed (BREAK=long-ring-arc)	14:06:22–14:06:31	B all 721 stops

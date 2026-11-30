@@ -1,0 +1,13 @@
+sun-reference-ui exit=0 13:31:14-13:33:24 :: sun-reference-ui: 119 passed, 0 failed
+parker-data-ui exit=0 13:33:24-13:33:36 :: parker-data-ui: 43 passed, 0 failed
+sun-globe exit=0 13:33:36-13:39:21 :: sun-globe: 103 passed, 0 failed
+skycraft-ui exit=0 13:39:21-13:39:50 :: PASS  skycraft-ui: 77 passed, 0 failed
+moon-minirf-ui exit=0 13:39:50-13:42:38 :: moon-minirf-ui: 118 passed, 0 failed
+moon-lamp-ui exit=0 13:42:38-13:44:50 :: moon-lamp-ui: 108 passed, 0 failed
+moon-diviner-ui exit=0 13:44:50-13:51:25 :: moon-diviner-ui: 178 passed, 0 failed
+moon-lolapts-ui exit=0 13:51:25-13:53:24 :: 125/125 passed
+test_builders exit=0 :: builders: 0 failed
+build_sun_reference --check exit=0 :: check: OK, sun-ref-2012-06-01-euv.jpg 268968 B, sun-ref-2012-06-01-mask.png 6334 B, SOURCE.json 4312 B
+build_parker_coho --check exit=0 :: check: OK 3702 B
+tides rebuild :: BYTE-IDENTICAL 62857fae83f7d1c6cfc203970e6da9d55c853501ed36a56e90c78e698ed5d5bc
+ALLDONE

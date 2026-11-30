@@ -1,0 +1,2 @@
+FAIL D … and even at that time no measurement is attached to it {"kind":"hub","row":"60","ready":"1","arc":"60-66"}
+parker-data-ui: 42 passed, 1 failed (BREAK=on-current)

@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
+## 30 Nov 14:15 UTC (clock reading) — **Sun preview rev 2 for GPT's recheck (R1–R5); frozen candidate `db39325`. Branch only**
+- Chad: "Go: Sun preview rev 2: fix R1–R4; R5 …. Branch only." then "go halo + label inside".
+- R1: map placement contained (plain globe, failed state with reason, textures freed once, no unhandled rejection); `texFrom` owns from construction. R2: a failed file aborts its sibling (loader's own controller, plus `loadRef` aborts in finally). R3: adopted-sphere and coronal line-of-sight wording; gap rows "through 13:00 inclusive, values resume 14:00"; partial hour from sampled records only. R5: halo + locating ring + end label kept inside.
+- Evidence: reference 119/119, Parker 43/43; breaks 16/16 and 9/9 caught at their intended assertions (runner checks applied / non-zero / intended); builders `--check` OK, 14/14; Tides byte-identical. Two break definitions were wrong on `a05bdc1` (one no longer applied, one not the old fault) and were corrected in `db39325` (test files only).
+- Packet `reviews/2026-11-30-sun-ref-ui-preview-rev2.md`; Mac `_review/sun-ref-ui-preview-rev2/`. Not merged; live unchanged.
+
 ## 30 Nov 13:20 UTC (clock reading) — **GPT's preview review of `sun-ref-ui`: REVISE (R1–R5); filed unchanged; D9 sent**
 - `reviews/2026-11-30-sun-ref-ui-preview-gpt-review.md` (Mac sha `08e93721…bcdc`, equal). Package 7/7 sums passed.
 - R1 (high): a failure while placing the reference map escapes `loadRef` — unhandled rejection, `refState` "ready" with a plain globe, textures kept; `texFrom` ownership too. R2 (medium): a failed picture or mask leaves its sibling fetch running (controller dropped without abort). R3: wording — adopted sphere and coronal line-of-sight caveat; plasma gap rows 13:00 22 Dec through 13:00 26 Dec inclusive, values resume 14:00; partial hour checked in sampled records only. R4: package the exact tested suites, builders, builder tests, assets, final break logs. R5: arc legibility and the clipped final-stop label — improve or Chad accepts.
