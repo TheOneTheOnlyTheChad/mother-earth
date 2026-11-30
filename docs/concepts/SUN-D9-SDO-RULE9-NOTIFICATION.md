@@ -77,5 +77,6 @@ Cape Town
 
 ## Record of sending (Chad fills in, or tells Claude)
 
-- Sent to: ______ · Date (UTC): ______ · Reply: none needed (not required by the terms).
+- **Sent by Chad, 30 Nov 2026** (his word in chat: "email has been sent already"; GPT found the contact details for him). Recipient and exact send time: not yet given to Claude; to be filled from Chad's sent mail. Reply: none needed (not required by the terms).
+- The release record can cite this as D9 done; it remains separate from the technical review and from any Approve line.
 - Release records will cite this file for D9. The release itself still needs its own technical review and Chad's Approve line.
