@@ -96,11 +96,12 @@ let br = null;
     await p.goto(BASE + '/moon.html', opt.noReady ? { waitUntil: 'domcontentloaded' } : undefined);
     if (opt.noReady) { await p.waitForFunction(() => !!window.MoonLroc); return { ctx, p, hits, errs, close: () => ctx.close() }; }
     await p.waitForFunction(() => document.getElementById('mg-globe').dataset.ready === '1', null, { timeout: 30000 });
-    // globe.gl's intro (animateIn) spins the whole globe group from 2π to 0 over 1.2 s after the globe is ready (Quintic.Out) and scales it
-    // in over 0.6 s; getScreenCoords does not include that spin, so a locator measured before it ends is sampled on a turning globe. Wait
-    // for the intro to finish (rotation exactly 0, scale exactly 1: the tween's end values), then the old pause. BREAK=nospinwait skips it.
-    if (!opt.noPause && BREAK !== 'nospinwait') await p.waitForFunction(() => { const s = MoonGlobe.globe().scene();
-      return s.children.filter(c => c.type === 'Group').every(c => c.rotation.y === 0 && c.scale.x === 1); }, null, { timeout: 10000 });
+    // globe.gl's intro (animateIn) spins the whole globe group from 2π to 0 over 1.2 s after its globe layer is ready (Quintic.Out) and
+    // scales it in over 0.6 s; getScreenCoords does not include that spin, so a locator measured before it ends is sampled on a turning
+    // globe. The page's ready flag can come before the intro starts, when the group is still hidden at rotation 0 and scale 1, so wait for
+    // the group to be shown AND at the tween's exact end values (rotation 0, scale 1), then the old pause. BREAK=nospinwait skips the wait.
+    if (!opt.noPause && BREAK !== 'nospinwait') await p.waitForFunction(() => { const g = MoonGlobe.globe().scene().children.filter(c => c.type === 'Group');
+      return g.length > 0 && g.every(c => c.visible && c.rotation.y === 0 && c.scale.x === 1); }, null, { timeout: 10000 });
     if (!opt.noPause) await p.waitForTimeout(BREAK === 'nospinwait' ? 0 : 300);
     if (BREAK === 'nospinwait') brkSeen = true;
     return { ctx, p, hits, errs, close: () => ctx.close() };
