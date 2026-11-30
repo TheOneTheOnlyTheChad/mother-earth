@@ -2,6 +2,8 @@
 
 **Rev 2, 30 Nov 2026 13:28 UTC (clock reading), Claude ("Animals 5" thread), on Chad's line of 30 Nov 2026** ("Go: Animals preparation only. Record R1/R2 closed under GPT's review, correct the release drafts, audit the parked assessment branch against current main without changing it, and prepare the IWC-only whale-summary brief. Return a readiness list. No implementation, heavy test runs, release integration, merge or deployment yet."). **R1 and R2 are closed** (IUCN's written replies of 27 and 30 Nov 2026; GPT's reviews of 27 and 30 Nov). Rev 2 corrects the stale instructions GPT listed on 27 Nov (steps 2, 5 and 12, the opening and Part C) and points to today's read-only audit. History below is kept as written. **This file supersedes rev 1.1, which stays unchanged on branch `animals-assessment-rc` (`ab1a223`); at integration this text replaces it.** Read with `reviews/2026-11-30-animals-assessment-branch-audit.md`.
 
+**Rev 2.1, 30 Nov 2026 13:40 UTC (clock reading):** GPT's preparation review of 30 Nov (filed unchanged as `reviews/2026-11-30-animals-preparation-gpt-review.md`) asked for three corrections here: a frozen Animals release manifest pinned before approval (step 3a, step 9); exact paths and candidate anchors in the approval lines (steps 6 and 8); release hashes and dates that follow the final successful source check (steps 3, 9 and 13). Made below, each marked "rev 2.1". GPT's verdict: permissions stay cleared; no build or release clearance.
+
 **STILL A DRAFT. NOTHING IS RELEASED.** The permission gate is closed; the release steps (3 onward) are not started, and the integration recorded in Part A is stale.
 
 ---
@@ -77,13 +79,17 @@ Order matters. Each step names who does it. Steps 5, 6 and 8 need Chad's own wor
    - Merge current main into the branch. Report every non-docs file it brings.
    - Rerun the six checks above, one at a time. If any page file changed since `70aeb62`, also rerun the 18 breaks.
    - If main brought changes to `style.css`, `sources.html` or the header, run the suites that cover them (`desktop-overflow`, `smoke-fixes`, and any header suite main carries by then) with the right local server.
+   - **Source re-check (rev 2.1).** Read the Red List's assessment-updates page and the five assessment pages in the browser; confirm the terms are still version 3.1. Only a successful check moves the record's check date, access date and next due date. If it moves them, update together, in one reviewed change: the hand-kept record, the built `assets/animals/assessments-R1.json`, its pin in `animals-assessment.js`, the citation's access date, the next due date, the script's `?v=` and the REGISTER draft. If nothing moves, 22 Nov 2026 and 22 May 2027 stay, and say so.
+   - **3a. Freeze the candidate and its release manifest (rev 2.1).** From the exact frozen candidate commit, write a new Animals release manifest: every path, size and sha256 the release must serve, carrying forward the currently protected files and assets with each change listed and reviewed, plus the Animals data. It is a new file (for example `reviews/evidence/<date>-animals-assessment-manifest.json`), written by an Animals script or one that takes its output path as an argument. **Never run `phase1/moonsci/served_manifest.mjs` for this**: run without an option it overwrites the Moon 12b record, and its `--pane` mode derives expected values from the current tree. The Moon manifests stay unchanged as closed historical release records; a later legitimate difference from them does not reopen Moon. Record the manifest's own sha256; it goes to GPT with the candidate and is pinned before Chad's lines are asked for.
    - Sync a review copy to the Mac for GPT.
 4. **GPT's release review** of the final tree and documents. *Chad relays it; filed unchanged.* A relayed review is not Chad's approval.
 5. **Chad's decisions, in his own words.** *Chad.*
    - That the card is released with phone, Safari, screen reader and print untested, or that one of them is tested first.
    - ~~That R2 follows after release.~~ **(rev 2: removed. R2 is closed: no copy is required, IUCN's reply of 27 Nov 2026. There is nothing to follow after release.)**
 6. **Chad's line to file REGISTER.** *Chad, then Claude.* Proposed wording, not valid until R1 is resolved and the draft completed:
-   `Approve: file the IUCN Red List entry in REGISTER as written in reviews/2026-11-22-animals-assessment-register-draft.md rev <n>`
+   *(23 Nov wording, history:)* `Approve: file the IUCN Red List entry in REGISTER as written in reviews/2026-11-22-animals-assessment-register-draft.md rev <n>`
+   **Rev 2.1 wording, completed before it is put to Chad** (the bracketed parts are filled from the frozen candidate; this review supplies no approval):
+   `Approve: file the IUCN Red List entry in REGISTER as written in reviews/2026-11-30-animals-assessment-register-draft.md rev <final rev> at animals-assessment-rc <candidate commit> (sha256 <draft file hash>)`
    - Pull main, add the entry after the Dryad penguin entry, commit, push. Docs only. REGISTER is filed before the release merge, as its own commit.
 7. **Check again after the REGISTER commit.** *Claude.* That commit moves main, so before the merge line is used:
    - Merge the new main into the branch. Confirm it brings `REGISTER.md` and nothing unexpected; list every file.
@@ -92,11 +98,13 @@ Order matters. Each step names who does it. Steps 5, 6 and 8 need Chad's own wor
    - Give Chad the exact commit for his merge line.
 8. **Chad's line to merge.** *Chad, then Claude.* Proposed wording, same condition:
    `Approve: merge animals-assessment-rc <commit> into main (Animals conservation assessment card goes live)`
+   **(rev 2.1)** `<commit>` is the exact frozen candidate reviewed by GPT with its release manifest (sha256 stated in the line), filled before the line is put to Chad.
    - No-ff merge. No force-push. Push with `git -c push.negotiate=true push`.
 9. **Served-file check.** *Claude, in Chrome; the workspace cannot reach the live site.*
-   - Hash every `.html`, `.js` and `.css` at the site root as served, with `no-store`, against the merge commit. The set now includes `animals-assessment.js`.
-   - Hash `assets/animals/assessments-R1.json` as served: `b1c7afa9…8265`.
-   - Open the Animals page with a fresh query string. Read all five blocks: category, dates, citation ending "Accessed on 22 November 2026.", both links.
+   - *(23 Nov, history:)* ~~Hash every `.html`, `.js` and `.css` at the site root as served, with `no-store`, against the merge commit.~~
+   - **(rev 2.1)** Fetch every path in the frozen, reviewed Animals release manifest (step 3a) as served, with `no-store`, and compare bytes and sha256 with that manifest's expected values. The expected values are never regenerated from the tree after the merge. The set includes `animals-assessment.js`.
+   - Hash `assets/animals/assessments-R1.json` as served against the final reviewed payload pin in the manifest. **(rev 2.1: `b1c7afa9…8265` is that pin only if the source re-check in step 3 moved nothing.)**
+   - Open the Animals page with a fresh query string. Read all five blocks: category, dates, citation ending "Accessed on <the last successful check date in the final record>." (22 November 2026 only if step 3's re-check moved nothing; rev 2.1), both links.
    - Confirm the page makes no request to `iucnredlist.org`.
 10. **Record.** *Claude.* STATUS entry with the clock time; this thread's HANDOVER line; Project copies; Mac main synced, old files preserved first.
 11. **GPT's live smoke**, if Chad wants one. *Chad's call.*
@@ -104,7 +112,7 @@ Order matters. Each step names who does it. Steps 5, 6 and 8 need Chad's own wor
 **After release:**
 
 12. **R2: the copy to IUCN under section 5 of the terms.** **[CLOSED, not required (rev 2).** IUCN's reply of 27 Nov 2026: no copy of the materials is required in this case. Nothing is sent after release.**]** *(23 Nov text, kept:)* Chad sends; Claude tracks. Stays open in REGISTER until a copy or link in the form IUCN accepts has been sent, with its date, or IUCN has said it is not needed.
-13. **Upkeep.** Next check of the five records due **22 May 2027**, and whenever IUCN announces an update naming one of the five. **(rev 2: IUCN says new assessments are released one to three times a year, dates on its assessment updates page; read that page at each check.)** Nothing reminds anyone. A citation caught by the "ccessed" rule needs review, not an edit of the rule.
+13. **Upkeep.** Next check of the five records due **22 May 2027** **(rev 2.1: or six months after the last successful check, if step 3's re-check succeeds with a later date; never moved by integration or release alone)**, and whenever IUCN announces an update naming one of the five. **(rev 2: IUCN says new assessments are released one to three times a year, dates on its assessment updates page; read that page at each check.)** Nothing reminds anyone. A citation caught by the "ccessed" rule needs review, not an edit of the rule.
 14. **Close-out.** Delete the merged branch on GitHub; move the Mac review copies to `_to_delete/`.
 
 **Rollback.** Revert the merge commit on main, on Chad's own line. That restores the four journey cards' placeholder ("Not available yet. No assessment source has been reviewed for display on Mother Earth.") and removes the separate African penguin assessment section, which does not exist on the page before release. REGISTER is corrected to match in the same step. No hub change is involved, so there is nothing to roll back on Cloudflare.
