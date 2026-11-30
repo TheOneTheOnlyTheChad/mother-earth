@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
+## 30 Nov 13:26 UTC (clock reading) — **Animals: R1 and R2 CLOSED under GPT's review (page, public repository and served JSON for the exact bounded use; no copy required). Permission gate only, not release clearance. Chad's go: Animals preparation only (records, drafts, read-only branch audit, IWC-only whale brief); no implementation, heavy tests, integration, merge or deployment.** (page: none; Animals thread)
+- **Record:** `docs/research/animals-source-audit/ENQUIRIES-ANIMALS.md` rev 8. GPT's review kept privately on the Mac.
+- **Next:** draft corrections, audit and brief on a separate docs-only branch; Sun stays the active implementation stream.
+
 ## 30 Nov 13:20 UTC (clock reading) — **Animals: IUCN answered the point-2 clarification: YES, the permission also applies to keeping the data in the public repository. The served JSON is not named separately (it is a file in that repository); Claude reads it as covered, for GPT to confirm. If GPT agrees, R1 is closed in full and R2 is closed. Nothing released.** (page: none; Animals thread)
 - **Record:** `docs/research/animals-source-audit/ENQUIRIES-ANIMALS.md` rev 7; full email kept privately on the Mac.
 - **Branch:** `animals-assessment-rc` still `ab1a223`, untouched. Release work (checklist corrections, fresh main, re-checks, tests, review, Chad's lines) waits for its turn in the queue.
