@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
+## 30 Nov 16:10 UTC (clock reading) — **RELEASED: Sun reference globe and Parker measurements live (merge `6e2e41a` of `9dac16c`); live check 68/68**
+- Chad: "Accept: the carried limits in Sun RC packet §5 and the unchanged baseline verification gaps recorded in GPT's release review." and "Approve: release Sun reference globe and Parker measurements from sun-ref-ui at 9dac16c653d23c032f1cc79d5ea447c4867538b4 to main, page only; no hub deployment. Merge that exact candidate, file the verified records-only follow-up, and verify live using GPT's pinned 68-file verifier."
+- GPT's release review (PASS on `9dac16c`) and its verifier filed unchanged on main `729fb2c` (shas `6d70f503…6a96`, `b456884c…1dec`, equal to the Mac copies). Main was still `a7bb315` before the merge.
+- Merge `6e2e41abe0940d710c83548dfc369b766fb33086` (`--no-ff`, tree identical to the candidate), pushed 15:57:42 UTC. No hub deployment.
+- Live check with GPT's verifier (bytes fetched at `729fb2c`, sha checked, run unchanged in the browser pane): first run 67/68 at 16:03:40 — `tides-model.js` HTTP 503 error page during the Pages rebuild from the records push; rerun 16:05:47–16:06:13 UTC **68/68**. Functional: Reference default with words; polar gap plain; Recent shows the hub's picture; back to Reference (2 textures); Parker hour 12 partial; end stop label inside. `reviews/evidence/2026-11-30-sun-ref-live-verification.json`.
+- Records-only follow-up: branch records `eb77342` merged; REGISTER entries marked live. Carried: the two stale Animals tamper definitions; the exception suites as on main; no phone, Safari or screen-reader check.
+
 ## 30 Nov 16:05 UTC (clock reading) — **Sun release candidate on `sun-ref-ui`: `9dac16c` frozen and validated, for GPT's release review. Branch only**
 - Chad: "Go: Sun RC preparation on `sun-ref-ui`, including R1a. Branch only."
 - R1a (`5aaf8bd`): a failed switch to Recent, the toggle or Reset rewrites the words at once; H3 asserts with timers paused; break `r1a-late-words` caught. Main `a7bb315` merged (`c71b3b4`). Payload `ec0dfc6` (SR_MAIN): manifest 68 files, REGISTER final (COHO rights read: CC0-1.0, acknowledgement verbatim). Animals pins `9dac16c` (this suite only).
