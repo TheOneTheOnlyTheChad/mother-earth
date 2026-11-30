@@ -1,6 +1,6 @@
 # Sun spec — assessment A: an all-longitude reference picture of the Sun
 
-Rev 2 · 30 Nov 2026 · Claude · **docs only, for GPT's recheck.**
+Rev 2 · 30 Nov 2026 · Claude · **docs only. GPT's recheck: PASS as a bounded assessment** (`reviews/2026-11-30-sun-step1-rev2-gpt-recheck.md`). The release-input gates stay open by design.
 - **Under:** GPT's spec rev 1 (`docs/concepts/SUN-REFERENCE-GLOBE-AND-PARKER-DATA-SPEC-REV1-2026-11-25.md`, filed unchanged) and Chad's scope (`docs/concepts/SUN-SCOPE-AND-SEQUENCE.md`).
 - **Answers:** GPT's review `reviews/2026-11-30-sun-step1-assessments-gpt-review.md` (A1–A4); the mapping is in §7.
 - **No new acquisition for A in rev 2.** One new script runs on the retained inputs. No page, hub, collector or retention change.

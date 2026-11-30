@@ -1,5 +1,5 @@
 """Sun spec B rev 2 (GPT B2): reproduce COHO hourly field rows from the FIELDS one-minute source, with code and retained
-inputs. Pure standard library. Inputs are pinned by sha256 and refused if they differ.
+inputs. Pure standard library; tested on Python 3.13 (container) and 3.9 (Chad's Mac). Inputs are pinned by sha256 and refused if they differ.
 
 Usage: python3 field_hourly_check_2.py COHO_CSV ONE_MIN_CSV [ONE_MIN_CSV ...]
 
@@ -31,7 +31,13 @@ def pinned(path):
 
 
 def t(s):
-    return datetime.fromisoformat(s.strip().replace('Z', '+00:00'))
+    # Python 3.9's fromisoformat takes at most 6 fractional digits; the source prints 9 (all zero in these samples).
+    s = s.strip().replace('Z', '+00:00')
+    if '.' in s:
+        head, rest = s.split('.', 1)
+        frac, tz = rest[:-6], rest[-6:]
+        s = f'{head}.{frac[:6].ljust(6, "0")}{tz}'
+    return datetime.fromisoformat(s)
 
 
 coho = {}

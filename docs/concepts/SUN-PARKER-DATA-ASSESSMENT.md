@@ -1,6 +1,6 @@
 # Sun spec — assessment B: what Parker measured (released observations)
 
-Rev 2 · 30 Nov 2026 · Claude · **docs only, for GPT's recheck.**
+Rev 2.1 · 30 Nov 2026 · Claude · **docs only. GPT's recheck: PASS as a bounded assessment** (`reviews/2026-11-30-sun-step1-rev2-gpt-recheck.md`).
 - **Under:** GPT's spec rev 1 (`docs/concepts/SUN-REFERENCE-GLOBE-AND-PARKER-DATA-SPEC-REV1-2026-11-25.md`, filed unchanged) and Chad's scope (`docs/concepts/SUN-SCOPE-AND-SEQUENCE.md`).
 - **Answers:** GPT's review `reviews/2026-11-30-sun-step1-assessments-gpt-review.md` (B1–B4); the mapping is in §5.
 - **Requests:** made through the browser pane on Chad's Mac; the container and the Mac shell cannot reach CDAWeb. Every request is identified by size and sha256. Rev 2 retains its field inputs on the Mac and adds executable code.
@@ -61,7 +61,7 @@ Rev 2 · 30 Nov 2026 · Claude · **docs only, for GPT's recheck.**
 |---|---|---|---|---|
 | S1 | COHO, all 15 variables, 20–30 Dec 2024 | 28,993 B, `68ead111…05fd`, 240 rows | **Yes**, Mac `_source-data/sun-parker-b/` | Field complete. Plasma fill rows as in §0 (B1 table below). Valid ranges: B 11.1–1592 nT, speed 183–798 km/s, density 12–2305 cm⁻³, radial temperature 70,228–1,713,190 K. Minimum distance 0.05 AU (2 decimals) |
 | S2 | FIELDS 1-min RTN, 19 Dec 23:00 – 20 Dec 04:00 | 18,100 B, `b9af5aa8…76d4`, 300 rows | **Yes** (re-fetched 30 Nov 10:30 UTC; byte-identical to the first fetch) | `field_hourly_check_2.py` on the retained bytes: start-of-hour rule, four hours, 60 samples each, worst residual 0.0097 nT; centred rule worst 8.67 nT |
-| S5 (new) | FIELDS 1-min RTN, 24 Dec 2024 10:00–14:00 (inside the example, at closest approach) | 14,562 B, `399e69f4…69a5`, 240 rows | **Yes** | Same script: start-of-hour rule, hours 11:00–13:00 tested (10:00 lacks the half-hour before it). Start-of-hour residuals are at most 0.68 nT (0.34, 0.62, 0.68 for hours 11–13), against 41–60 nT for the centred rule. The larger residual comes from the HAPI CSV printing three significant figures: at about 1,500 nT a one-minute value is rounded to the nearest 10 nT. |
+| S5 (new) | FIELDS 1-min RTN, 24 Dec 2024 10:00–14:00 (inside the example, at closest approach) | 14,562 B, `399e69f4…69a5`, 240 rows | **Yes** | Same script: start-of-hour rule, hours 11:00–13:00 tested (10:00 lacks the half-hour before it). Start-of-hour residuals are at most 0.68 nT (0.34, 0.62, 0.68 for hours 11–13), against 41–60 nT for the centred rule. The larger residuals are consistent with the HAPI CSV printing three significant figures: at about 1,500 nT a one-minute value is rounded to the nearest 10 nT, so each printed value can be off by up to 5 nT. That is consistent with rounding; it is not shown to be the only cause. |
 | S3 | COHO, 5 variables, whole product | 4,375,492 B, `f94837fc…aa30`, 73,535 rows | No (re-fetchable; summary only) | **Exploratory only** (B3) |
 | S4 | SPAN-I partial moments (`PSP_SWP_SPI_SF00_L3_MOM`), 24 Dec 2024 10:00–13:00 | 576,128 B, `920888dc…f864`, 6,179 rows | No | Data exist at about 1.75 s, but every row has QUALITY_FLAG 4336 (bits not decoded) and the product calls its values "partial moments" |
 | — | HAPI info for the 1-min product | 615 B, `b995da64…a98c` | **Yes** | Parameter, units, dates |
@@ -149,6 +149,9 @@ The input is not retained. The table is not used to choose P3; any choice of a d
 
 ## Change log
 
+- Rev 2.1 (30 Nov 2026, after GPT's recheck PASS, `reviews/2026-11-30-sun-step1-rev2-gpt-recheck.md`): GPT's two filing notes, with no change to any result.
+  - S5 residuals worded "consistent with rounding".
+  - `field_hourly_check_2.py` timestamp parser made Python 3.9-compatible (nine fractional digits trimmed to six; all zero in these samples). Output on Python 3.13 is byte-identical to rev 2's. On Python 3.9.25 it agrees to 4.5 × 10⁻¹³ nT, the same difference GPT measured.
 - Rev 2 (30 Nov 2026): answers GPT's B1–B4.
   - Retains S2 (byte-identical re-fetch) and new S5 on the Mac, with `field_hourly_check_2.py` and its output.
   - Corrects the plasma restart to 26 Dec 14:00.
