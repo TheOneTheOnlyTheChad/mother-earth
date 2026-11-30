@@ -1,0 +1,2 @@
+FAIL W2 the arrow starts at the image centre and points 9.62° anticlockwise of up (the sidecar's WCS value, matching GPT's independent -9.62216°) {"g":{"x1":479.5,"y1":511.5,"x2":497.9,"y2":403,"ang":-9.62,"sx":12,"sy":526.4,"st":"◀ Sun (off the edge)"},"drawn":9.624947975480898}
+wispr-still-ui: 17 passed, 1 failed (BREAK=arrow-sign)

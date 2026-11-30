@@ -35,3 +35,10 @@ body.craft .csvg .parc{fill:none;stroke:var(--accent);stroke-width:7;stroke-line
 body.craft .csvg .parcring{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:4 3;opacity:.9}
 body.craft .csvg .parcpt{fill:none;stroke:var(--accent);stroke-width:2.5}
 body.craft .csvg .parcl{font:500 12px var(--mono);fill:var(--accent)}
+body.craft .wstill .wsfig{margin:8px auto 0;max-width:560px}
+body.craft .wstill .wsframe{position:relative;border:1px solid var(--line);background:#000;line-height:0}
+body.craft .wstill .wsframe img{display:block;width:100%;height:auto}
+body.craft .wstill .wsover{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+body.craft .wstill .wsover .wsn line,body.craft .wstill .wsover .wsn path{stroke:var(--accent);stroke-width:5;fill:none;stroke-linecap:round}
+body.craft .wstill .wsover text{font:600 34px var(--mono);fill:var(--accent);paint-order:stroke;stroke:#000;stroke-width:6}
+body.craft .wstill figcaption{font-size:12.5px;color:var(--dim);margin:4px 0 0;line-height:1.4}
