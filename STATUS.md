@@ -4,7 +4,7 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
-## 30 Nov close-out (records commit time; served check 06:00:07 UTC clock reading) — **Moon 12b CLOSED; handover for the next thread written. Next: 12c docs-only feasibility assessment on Chad's go**
+## 30 Nov 06:01 UTC close-out (records commit time; served check 06:00:07 UTC clock reading) — **Moon 12b CLOSED; handover for the next thread written. Next: 12c docs-only feasibility assessment on Chad's go**
 - Live confirmed at close-out: merge `3685c6f` (of reviewed and approved `f7584e5`); 61/61 against the reviewed manifest `dec135c9…`, live manifest sha checked first.
 - Records: checklist rev 68 (12b done; 12c next as docs-only feasibility → GPT before any acquisition or build); START-HERE live line, "Current Moon handover" pointer and Moon 12b lessons (1–7); REGISTER live (merge `3685c6f`); handover `reviews/2026-11-30-moon-handover-after-12b.md` (Project `claude/HANDOVER-MOON-AFTER-12B.md`).
 - Carried: picking during globe.gl's ~1.2 s intro spin (not gated or measured); moon-lit G10/G15 intermittent in the test container (on main too; cause not established); 12b label-end convention unresolved; phones, Safari, screen readers, hardware graphics unverified.
