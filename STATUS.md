@@ -15,11 +15,34 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 - Evidence: reference 119/119, Parker 43/43; breaks 16/16 and 9/9 caught at their intended assertions (runner checks applied / non-zero / intended); builders `--check` OK, 14/14; Tides byte-identical. Two break definitions were wrong on `a05bdc1` (one no longer applied, one not the old fault) and were corrected in `db39325` (test files only).
 - Packet `reviews/2026-11-30-sun-ref-ui-preview-rev2.md`; Mac `_review/sun-ref-ui-preview-rev2/`. Not merged; live unchanged.
 
+## 30 Nov 13:51 UTC (clock reading) — **Chad's order of work: Sun stays the sole active implementation and release stream until completed. Then Animals: the assessment card first, then the IWC whale summary. Cape Vidal (Chris's call and data) does not block Animals: parked independently, with alternative sources considered when needed. After Animals: a review and tidy of the control centre overall, before the next major feature, in bounded chunks.** (page: none; Animals thread)
+
+## 30 Nov 13:42 UTC (clock reading) — **Animals: Chad's whale-summary choices: W-D1 A, W-D2 A, W-D3 A, W-D4 A. Design choices only; building waits for his go and a slot. Animals stays parked.** (page: none; Animals thread)
+- **Record:** `docs/concepts/ANIMALS-WHALE-SUMMARY-BRIEF.md` on `animals-prep` `3760549f`.
+
+## 30 Nov 13:41 UTC (clock reading) — **Animals: GPT's preparation review (REVISE in four bounded places; permissions stay cleared) applied on `animals-prep` `80f7f47`. ANIMALS PARKED while Sun continues.** (page: none; Animals thread)
+- **Corrections:** a frozen Animals release manifest written from the exact candidate and pinned before Chad's lines, Moon manifests left closed and unchanged (checklist 3a and 9, audit §5); exact approval anchors and full review paths (checklist 6 and 8, REGISTER draft); release payload hash, access date and due date follow the final successful source check (checklist 3, 9, 13, REGISTER); the whale card's upkeep and failure behaviour (brief §5a). GPT's review filed unchanged as `reviews/2026-11-30-animals-preparation-gpt-review.md` on the branch. Mac copies refreshed, 8/8 equal; earlier copies kept in `_superseded-fa7186b/`.
+- **Whale brief:** scope passes; GPT recommends W-D1 A, W-D2 A, W-D3 A, W-D4 A. **Chad's own choices not yet recorded.**
+- **Parked state:** `animals-assessment-rc` `ab1a223` unchanged; `animals-prep` unmerged; nearest release is the assessment card, on a release slot with fresh main, final source check, its own manifest, independent review and Chad's own lines.
+
+## 30 Nov 13:30 UTC (clock reading) — **Animals preparation done (docs only, branch `animals-prep` `fa7186b`): corrected release checklist (rev 2) and REGISTER draft (rev 4) with R1/R2 closed; read-only audit of `animals-assessment-rc` against main; IWC-only whale-summary brief for GPT. Parked branch unchanged at `ab1a223`. No code, tests beyond two light builder checks, integration, merge or deployment.** (page: none; Animals thread)
+- **Audit:** 558 main commits since the branch's base; trial merge (in memory) has one conflicted file, `animals.html`, two mechanical hunks (stylesheet key: take a fresh key on the day; keep both last script lines). Builder tests 86/0 and `--check` identical on the branch. At integration: six checks and 18 breaks, `animals-context-ui`, a second reviewed Sources allowance in `animals-tab-ui` 13e, the Moon stream's served-file manifest refreshed by that stream after an Animals release slot, source re-check (IUCN updates page not readable by fetch today).
+- **Files:** `reviews/2026-11-30-animals-assessment-release-checklist-draft.md`, `…-register-draft.md`, `…-branch-audit.md` (with the Animals queue), `docs/concepts/ANIMALS-WHALE-SUMMARY-BRIEF.md`. Mac copies for GPT: `ChatGPT/Mother Earth/animals-prep-2026-11-30/` (read/ .txt, SHA256SUMS).
+- **Next:** GPT reviews the four files; Chad's choices W-D1 to W-D4; Sun stays the active stream.
+
+## 30 Nov 13:26 UTC (clock reading) — **Animals: R1 and R2 CLOSED under GPT's review (page, public repository and served JSON for the exact bounded use; no copy required). Permission gate only, not release clearance. Chad's go: Animals preparation only (records, drafts, read-only branch audit, IWC-only whale brief); no implementation, heavy tests, integration, merge or deployment.** (page: none; Animals thread)
+- **Record:** `docs/research/animals-source-audit/ENQUIRIES-ANIMALS.md` rev 8. GPT's review kept privately on the Mac.
+- **Next:** draft corrections, audit and brief on a separate docs-only branch; Sun stays the active implementation stream.
+
 ## 30 Nov 13:20 UTC (clock reading) — **GPT's preview review of `sun-ref-ui`: REVISE (R1–R5); filed unchanged; D9 sent**
 - `reviews/2026-11-30-sun-ref-ui-preview-gpt-review.md` (Mac sha `08e93721…bcdc`, equal). Package 7/7 sums passed.
 - R1 (high): a failure while placing the reference map escapes `loadRef` — unhandled rejection, `refState` "ready" with a plain globe, textures kept; `texFrom` ownership too. R2 (medium): a failed picture or mask leaves its sibling fetch running (controller dropped without abort). R3: wording — adopted sphere and coronal line-of-sight caveat; plasma gap rows 13:00 22 Dec through 13:00 26 Dec inclusive, values resume 14:00; partial hour checked in sampled records only. R4: package the exact tested suites, builders, builder tests, assets, final break logs. R5: arc legibility and the clipped final-stop label — improve or Chad accepts.
 - D9: Chad's note went to `jinmeng@lmsal.com` at 12:37:11 UTC (GPT read the sent message); recorded in the D9 file. Separate from the technical verdict.
 - Next: Chad's go for rev 2 and his R5 call. Nothing merged or deployed.
+
+## 30 Nov 13:20 UTC (clock reading) — **Animals: IUCN answered the point-2 clarification: YES, the permission also applies to keeping the data in the public repository. The served JSON is not named separately (it is a file in that repository); Claude reads it as covered, for GPT to confirm. If GPT agrees, R1 is closed in full and R2 is closed. Nothing released.** (page: none; Animals thread)
+- **Record:** `docs/research/animals-source-audit/ENQUIRIES-ANIMALS.md` rev 7; full email kept privately on the Mac.
+- **Branch:** `animals-assessment-rc` still `ab1a223`, untouched. Release work (checklist corrections, fresh main, re-checks, tests, review, Chad's lines) waits for its turn in the queue.
 
 ## 30 Nov 12:58 UTC (clock reading) — **Sun branch preview on `sun-ref-ui` for GPT's review; D9 (b) chosen. Not merged, not deployed**
 - Chad: "Go: Sun branch build per SUN-STEP2-VALIDATION-AND-PROPOSAL rev 2 with GPT's two qualifications. D3a ex2, D3b which-spacecraft toggle, D7 Reference default, D8 arc. … Branch preview only; no merge, deployment or hub change."
@@ -28,6 +51,7 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 - Findings for review: the hour arc is mostly hidden under the marker at the drawing's scale; a test aid `SunGlobe._probe()` is in page code; COHO rights citation (O3) still to do.
 - **D9:** Chad chose (b) — he sends a Rule 9 note himself. Draft and record in `docs/concepts/SUN-D9-SDO-RULE9-NOTIFICATION.md`, kept separate from technical approval; recipient not verified (AIA Contact Us names Meng Jin for general information, no PI named); not sent; terms require no reply.
 - Packet: `reviews/2026-11-30-sun-ref-ui-preview.md`, evidence `reviews/evidence/2026-11-30-sun-ref-ui-preview/`. Live unchanged (`3685c6f`; hub 0.6.25).
+
 
 ## 30 Nov 11:27 UTC (clock reading) — **GPT's recheck of Sun step 2 rev 2: PASS (bounded technical proposal) with two build qualifications; D9 open; filed unchanged**
 - `reviews/2026-11-30-sun-step2-rev2-gpt-recheck.md` (Mac sha `a0d3ad12…f72`, equal). R1–R3 closed; R5 passes as a build contract. GPT verified both EUVI check pixels and the 4,056 join texels independently.
