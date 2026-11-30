@@ -1,0 +1,14 @@
+FAIL L1 R1 cold: preparation past the limit is not shown {"on":true,"state":"shown","why":"","sel":null,"cur":0,"drawn":true,"sets":131,"owned":0,"freed":0,"draws":1,"subscribed":true,"cached":true,"ms":{"load":89,"apply":8}}
+FAIL L1 no particle object of ours left in the scene or the data {"made":131,"inScene":131,"live":131,"freedOnce":0,"twice":0,"currentFreed":0,"stale":0,"ourData":131,"geoms":132,"subs":2,"otherData":0,"depthTest":true}
+FAIL L1 every object made was freed exactly once {"made":131,"inScene":131,"live":131,"freedOnce":0,"twice":0,"currentFreed":0,"stale":0,"ourData":131,"geoms":132,"subs":2,"otherData":0,"depthTest":true}
+FAIL L1 subscribers back to the height layer alone {"made":131,"inScene":131,"live":131,"freedOnce":0,"twice":0,"currentFreed":0,"stale":0,"ourData":131,"geoms":132,"subs":2,"otherData":0,"depthTest":true}
+FAIL L1 renderer geometries back to before {"g0":1,"now":132}
+FAIL L2 R1 cached: preparation past the limit is not shown {"on":true,"state":"shown","why":"","sel":null,"cur":0,"drawn":true,"sets":131,"owned":131,"freed":131,"draws":2,"subscribed":true,"cached":true,"ms":{"load":0,"apply":1}}
+FAIL L2 no particle object of ours left in the scene or the data {"made":262,"inScene":131,"live":131,"freedOnce":131,"twice":0,"currentFreed":0,"stale":0,"ourData":131,"geoms":132,"subs":2,"otherData":0,"depthTest":true}
+FAIL L2 every object made was freed exactly once {"made":262,"inScene":131,"live":131,"freedOnce":131,"twice":0,"currentFreed":0,"stale":0,"ourData":131,"geoms":132,"subs":2,"otherData":0,"depthTest":true}
+FAIL L2 geometries back to the closed level {"g0":1,"now":132}
+FAIL L3 held preparation: settled by the deadline, not shown {"s":{"on":true,"state":"shown","why":"","sel":null,"cur":0,"drawn":true,"sets":131,"owned":0,"freed":0,"draws":1,"subscribed":true,"cached":true,"ms":{"load":123,"apply":3}},"took":353}
+FAIL L3 no particle object of ours left in the scene or the data {"made":40,"inScene":40,"live":41,"freedOnce":0,"twice":0,"currentFreed":0,"stale":0,"ourData":131,"geoms":41,"subs":2,"otherData":0,"depthTest":true}
+FAIL L3 every object made was freed exactly once {"made":40,"inScene":40,"live":41,"freedOnce":0,"twice":0,"currentFreed":0,"stale":0,"ourData":131,"geoms":41,"subs":2,"otherData":0,"depthTest":true}
+FAIL L3 geometries back to before {"g0":1,"now":41}
+28/41 passed

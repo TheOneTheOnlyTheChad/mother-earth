@@ -1,0 +1,3 @@
+MEASURED {"first_use_load_ms":66,"apply_ms":71,"draw_calls_off":1,"draw_calls_on":132,"particle_sets":131}
+FAIL F4 geometries back to the baseline after repeated open/close {"g0":1,"g1":1585}
+100/101 passed (BREAK=nodispose)

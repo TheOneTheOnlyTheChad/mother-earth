@@ -1,0 +1,3 @@
+MEASURED {"first_use_load_ms":27,"apply_ms":74,"draw_calls_off":1,"draw_calls_on":132,"particle_sets":131}
+FAIL B6b with abort disabled, a late answer after close is still dropped (generation token) {"on":false,"state":"off","why":"","sel":null,"cur":0,"drawn":true,"sets":131,"owned":131,"freed":0,"draws":1,"subscribed":false,"cached":true,"ms":{"load":451}}
+100/101 passed (BREAK=nogen)

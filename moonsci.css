@@ -35,3 +35,9 @@ body.craft #mg-lamp-pole[hidden],body.craft #mg-lamp-centre[hidden]{display:none
 /* Moon south-polar Mini-RF layer (moonsci.js): one fixed perceptual ramp (viridis, 9 stops), clipped at 0.25 and 0.85 */
 body.craft .mgr-bar{background:linear-gradient(90deg,#440154,#472d7b,#3b528b,#2c728e,#21918c,#28ae80,#5ec962,#addc30,#fde725)}
 body.craft #mg-minirf-pole[hidden],body.craft #mg-minirf-centre[hidden]{display:none}
+/* 12b: one pass of LOLA laser returns */
+body.craft #mg-pts-ctl button[hidden],body.craft #mg-pts-wait[hidden]{display:none}
+body.craft .mgpts{display:block}
+body.craft .mgpts[hidden]{display:none}
+body.craft .mgpts ul{margin:4px 0;padding-left:18px}
+body.craft .mgpts li.cur{font-weight:600}
