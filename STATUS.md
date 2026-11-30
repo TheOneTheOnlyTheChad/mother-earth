@@ -4,6 +4,9 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
+## 30 Nov 13:42 UTC (clock reading) — **Animals: Chad's whale-summary choices: W-D1 A, W-D2 A, W-D3 A, W-D4 A. Design choices only; building waits for his go and a slot. Animals stays parked.** (page: none; Animals thread)
+- **Record:** `docs/concepts/ANIMALS-WHALE-SUMMARY-BRIEF.md` on `animals-prep` `3760549f`.
+
 ## 30 Nov 13:41 UTC (clock reading) — **Animals: GPT's preparation review (REVISE in four bounded places; permissions stay cleared) applied on `animals-prep` `80f7f47`. ANIMALS PARKED while Sun continues.** (page: none; Animals thread)
 - **Corrections:** a frozen Animals release manifest written from the exact candidate and pinned before Chad's lines, Moon manifests left closed and unchanged (checklist 3a and 9, audit §5); exact approval anchors and full review paths (checklist 6 and 8, REGISTER draft); release payload hash, access date and due date follow the final successful source check (checklist 3, 9, 13, REGISTER); the whale card's upkeep and failure behaviour (brief §5a). GPT's review filed unchanged as `reviews/2026-11-30-animals-preparation-gpt-review.md` on the branch. Mac copies refreshed, 8/8 equal; earlier copies kept in `_superseded-fa7186b/`.
 - **Whale brief:** scope passes; GPT recommends W-D1 A, W-D2 A, W-D3 A, W-D4 A. **Chad's own choices not yet recorded.**
