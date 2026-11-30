@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
+## 30 Nov 13:30 UTC (clock reading) — **Animals preparation done (docs only, branch `animals-prep` `fa7186b`): corrected release checklist (rev 2) and REGISTER draft (rev 4) with R1/R2 closed; read-only audit of `animals-assessment-rc` against main; IWC-only whale-summary brief for GPT. Parked branch unchanged at `ab1a223`. No code, tests beyond two light builder checks, integration, merge or deployment.** (page: none; Animals thread)
+- **Audit:** 558 main commits since the branch's base; trial merge (in memory) has one conflicted file, `animals.html`, two mechanical hunks (stylesheet key: take a fresh key on the day; keep both last script lines). Builder tests 86/0 and `--check` identical on the branch. At integration: six checks and 18 breaks, `animals-context-ui`, a second reviewed Sources allowance in `animals-tab-ui` 13e, the Moon stream's served-file manifest refreshed by that stream after an Animals release slot, source re-check (IUCN updates page not readable by fetch today).
+- **Files:** `reviews/2026-11-30-animals-assessment-release-checklist-draft.md`, `…-register-draft.md`, `…-branch-audit.md` (with the Animals queue), `docs/concepts/ANIMALS-WHALE-SUMMARY-BRIEF.md`. Mac copies for GPT: `ChatGPT/Mother Earth/animals-prep-2026-11-30/` (read/ .txt, SHA256SUMS).
+- **Next:** GPT reviews the four files; Chad's choices W-D1 to W-D4; Sun stays the active stream.
+
 ## 30 Nov 13:26 UTC (clock reading) — **Animals: R1 and R2 CLOSED under GPT's review (page, public repository and served JSON for the exact bounded use; no copy required). Permission gate only, not release clearance. Chad's go: Animals preparation only (records, drafts, read-only branch audit, IWC-only whale brief); no implementation, heavy tests, integration, merge or deployment.** (page: none; Animals thread)
 - **Record:** `docs/research/animals-source-audit/ENQUIRIES-ANIMALS.md` rev 8. GPT's review kept privately on the Mac.
 - **Next:** draft corrections, audit and brief on a separate docs-only branch; Sun stays the active implementation stream.
