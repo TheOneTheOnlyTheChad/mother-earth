@@ -124,7 +124,7 @@ From `docs/concepts/SUN-CHECKLIST.md` rev 1:
   - Push to GitHub goes through the proxy with git.
   - The proxy refuses `gh` API writes and `git push --delete`.
   - Use `git fetch --unshallow` before any Animals history check.
-- **Project tool:** `claude/` copies of STATUS, START-HERE, this handover (`claude/HANDOVER-SUN.md`), the checklist and the brief.
+- **Project tool:** `claude/` copies of this handover (`claude/HANDOVER-SUN.md`), the checklist, the brief, GPT's handover and the release record. The repo copies are authoritative.
 
 ## 8. Fresh-container test setup and baseline exceptions
 
@@ -169,8 +169,17 @@ Only needed if a test is run. The assessment itself needs none.
     - ten small `MESSAGE-FOR-GPT.md` and `SHA256SUMS` files in `_review/sun-*`;
     - every `_sync-preserved` file not in git;
     - all of `_source-data` (Sun inputs in `sun-parker-b/` and the step-2 folders), `_preserved` and `Claude outputs`.
-- **Mac mirror:** synced from main at this close-out, preserve-first, then hash-checked. STATUS records the count.
-- **Project:** the superseded Moon handover copies were removed after reading. STATUS records the size before and after.
+- **Mac mirror:** synced from main `8684648` at 16:38:39 UTC (clone in the Mac VM, then copy).
+  - 2,352 tracked files: 2,157 already equal, 13 updated, 182 new; **0 mismatches after**.
+  - The 13 old copies were preserved first; every one matched an earlier git blob (no local edits), so the preserve folder was then pruned.
+  - The retained COHO CSV on the Mac rechecked at `68ead111…`.
+- **Project:**
+  - Knowledge was 1,542,145 of 2,000,000 B before.
+  - Superseded handovers were read and then removed: `HANDOVER-MOON-CLOSEOUT`, `HANDOVER-ANIMALS-PARKED`, `-ASSESSMENT`, `-SATELLITE`, `-NEXT`, `-CONTINUED`, `HANDOVER-EARTH-FROM-SPACE-NEXT`.
+  - Kept: `HANDOVER-ANIMALS-WAITING` (the latest Animals note, for the work after Sun), `CLOSEOUT-PROMPT`, `THREAD-OPENER`.
+  - New: `HANDOVER-SUN`, `concepts/SUN-CHECKLIST`, `concepts/SUN-OPTIONAL-ADDITIONS-ASSESSMENT-BRIEF-2026-11-30`, `reviews/2026-11-30-sun-additions-next-thread-handover-gpt`, `reviews/2026-11-30-sun-release-record`.
+  - Knowledge after: 1,526,540 B.
+  - The Project holds no STATUS or START-HERE copy (the repo is authoritative; STATUS is over 1 MB).
 - **Container:** scratch, outputs and the clone's working files are cleaned; the tree is clean.
 
 ## 10. Next action and boundaries
@@ -197,7 +206,7 @@ Only needed if a test is run. The assessment itself needs none.
 ## 11. Opening message for the next thread (copy and paste as one block)
 
 ```
-Bro here. Mother Earth, continuing Sun. Read START-HERE.md, then STATUS.md (newest first), then reviews/2026-11-30-sun-handover-after-release.md (Project copy claude/HANDOVER-SUN.md), then GPT's reviews/2026-11-30-sun-additions-next-thread-handover-gpt.md (sha 57848b24…4d8c, unchanged) and docs/concepts/SUN-OPTIONAL-ADDITIONS-ASSESSMENT-BRIEF-2026-11-30.md (sha f3baa85c…7f4f) in full.
+Mother Earth, continuing Sun (new thread). Read START-HERE.md, then STATUS.md (newest first), then reviews/2026-11-30-sun-handover-after-release.md (Project copy claude/HANDOVER-SUN.md), then GPT's reviews/2026-11-30-sun-additions-next-thread-handover-gpt.md (sha 57848b24…4d8c, unchanged) and docs/concepts/SUN-OPTIONAL-ADDITIONS-ASSESSMENT-BRIEF-2026-11-30.md (sha f3baa85c…7f4f) in full.
 
 State: Sun reference globe + Parker measurements are live (merge 6e2e41a of 9dac16c; manifest reviews/evidence/2026-11-30-sun-ref-manifest.json, 68 files, sha ca098af3…458c; verified 68/68). Hub 0.6.25 untouched. The overall Sun close-out is HELD.
 
