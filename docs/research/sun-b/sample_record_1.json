@@ -1,5 +1,5 @@
 {
- "note": "Sun spec assessment B, 30 Nov 2026. Every request below was made from the browser pane on Chad's Mac (cdaweb.gsfc.nasa.gov origin; the container and the Mac shell cannot reach CDAWeb). Results were computed in the page and copied here; the raw responses are identified by size and sha256. Retention of the first CSV on the Mac is pending: the browser held the download behind its prompt.",
+ "note": "Sun spec assessment B, 30 Nov 2026. Every request below was made from the browser pane on Chad's Mac (cdaweb.gsfc.nasa.gov origin; the container and the Mac shell cannot reach CDAWeb). Results were computed in the page and copied here; the raw responses are identified by size and sha256. S1 is retained on the Mac at _source-data/sun-parker-b/ (sha256 checked equal, 30 Nov 10:20 UTC); S2-S4 are recorded by size and sha256 only.",
  "requests": [
   {
    "id": "S1",

@@ -66,7 +66,7 @@ All read 30 Nov 2026.
 So the position, like the field, refers to the start of the hour. The remaining longitude offset matches the page's recorded cross-product note (HGI epoch and frame), whose cause is not established.
 
 **Retention:**
-- S1 was saved by the browser for the Mac's Downloads, but the download is **held behind the browser's prompt**. Chad needs to allow it at the Mac; then it is moved to `_source-data/sun-parker-b/` and its sha checked.
+- S1 is retained on the Mac at `~/Documents/Mother Earth/_source-data/sun-parker-b/PSP_COHO1HR_MERGED_MAG_PLASMA_20241220_20241230_hapi.csv` with `SHA256SUMS`. Its sha256 equals the in-page value (`68ead111…05fd`, 28,993 B). Chad allowed the held download, and it was filed 30 Nov 10:20 UTC (clock reading).
 - S2–S4 are kept as size + sha + computed results only, because they are re-fetchable. The archive can be re-versioned, so a proposal pins the exact file it ships.
 
 ## 3. What this means for "What Parker measured"
@@ -117,9 +117,9 @@ Temperature is left out unless Chad asks, and then it is labelled "radial proton
 - **O1:** the SPC time-tag and averaging convention, measured as S2 was for the field (one hour of `PSP_SWP_SPC_L3I`).
 - **O2:** the cause of the perihelion plasma gaps. Is it an instrument mode, or the "good quality" rule? Read SPC documentation, don't guess.
 - **O3:** the SPASE rights field and CDAWeb's acknowledgement wording, read directly.
-- **O4:** retention of S1 on the Mac (Chad to allow the held download).
+- **O4:** closed. S1 is retained on the Mac and its sha checked (§2).
 - **O5:** whether a source plot or readout can be reproduced beyond S2 (e.g. CDAWeb's own plot for the window), as the spec asks "where feasible".
 
 ## Change log
 
-- Rev 1 (30 Nov 2026): first issue, for GPT's review.
+- Rev 1 (30 Nov 2026): first issue, for GPT's review. Same day, before GPT received it: S1 retention recorded (§2, O4); no other change.
