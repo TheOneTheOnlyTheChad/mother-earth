@@ -315,7 +315,22 @@ function craftRaw({ hdr, pts, seg, magic, hlen } = {}) {
       'Over all 163,481 accepted returns of that orbit (not only the 5,813 shown)', 'their contributions have not been separated', 'we have not resolved the label’s convention',
       'the archive labels mark the orbits of 10–11 June 2026 NOFIRE; data have been checked only for orbit 76313', '0 of 981,400 spot slots', 'The two are unrelated in time.'])
       ok('H ' + w.slice(0, 50), html.includes(w));
-    ok('H no "shots per frame" claim', !/five shots per frame|shots per frame/.test(html)); }
+    ok('H no "shots per frame" claim', !/five shots per frame|shots per frame/.test(html));
+    // RC: Details links, the outline caveat, and the Sources section (sources.html#moonlolapts) with its shortcut and caveats
+    ok('H RC two Details links to sources.html#moonlolapts', html.split('href="sources.html#moonlolapts"').length === 3);
+    ok('H RC legend: outline is for legibility, not strip width or continuous coverage', html.includes('The dark outline around each marker is only for legibility; where markers overlap they do not show a surveyed strip width or continuous coverage.'));
+    const src = fs.readFileSync(path.join(ROOT, 'sources.html'), 'utf8'), sec = (src.match(/  <h2 id="moonlolapts">[\s\S]*?\n(?=  <h2 id="sunglobe">)/) || [''])[0];
+    ok('H RC one Moon laser returns section, after Moon radar CPR and before the Sun globe', src.split('<h2 id="moonlolapts">').length === 2 && sec.length > 2000 && src.indexOf('<h2 id="moonminirf">') < src.indexOf('<h2 id="moonlolapts">'));
+    ok('H RC shortcut after Moon radar CPR', src.includes('<a href="#moonminirf">Moon radar CPR</a> · <a href="#moonlolapts">Moon laser returns</a> · <a href="#tides">Tides</a>'));
+    for (const w of ['They are not the laser footprint', 'do not show a surveyed strip width or continuous coverage', 'consistency between two LOLA products, not accuracy',
+      'as of 29 November 2026', 'd38d9a9f…8fa38c', 'We have not resolved the label’s convention, and that check was not passed', 'TT − UTC = 67.184 s',
+      '0 of 981,400 spot slots', 'the other thirteen orbits of that day were not checked', '131 particle sets', 'about 132 draw calls against 1',
+      'Real phones, Safari, screen readers and hardware graphics have not been verified', 'it is withdrawn before the failure is shown',
+      'their removal from the scene and the freeing of graphics memory can finish a moment afterwards', '0dc7f7f1a3ad5fdc41fa753e29abdc962a725b09a5e92c81b7cc092832ec5d0b',
+      '649accc363d99bd318684c83dda4931cd5f093458873360f4d8b84f773083d1a', '18927bba7f4ccfcdd682056d0f6260bed67069bda30c44d029038ec614553163', 'doi:10.17189/tnyt-7007'])
+      ok('H RC Sources: ' + w.slice(0, 50), sec.includes(w));
+    ok('H RC Sources: no claim that all memory is freed before the message, no accuracy claim', !/freed before the failure|all (GPU|graphics) (resources|memory) (are )?freed/.test(sec) && !/accurate to|accuracy of [0-9]/.test(sec));
+    ok('H RC no NaN or undefined on either page', !/NaN|undefined/.test(sec) && !/\bNaN\b|>undefined</.test(html)); }
   { const { ctx, p } = await mk({ w: 360, h: 760 }); await openPts(p);
     const ov = await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1); ok('H 360 px: no sideways scroll with the layer open', ov);
     ok('H 360 px: controls visible', await p.isVisible('#mg-pts-next') && await p.isVisible('#mg-pts-centre')); await ctx.close(); }

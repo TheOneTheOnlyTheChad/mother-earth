@@ -14,7 +14,7 @@
  *  H. startup readiness (GPT preview review R1): opened before the globe is ready (delayed library), off before ready, on/off/on before
  *     ready, library failure, and a deadline passed before a late start: one turn exactly when ready, none after off or the deadline,
  *     no endless polling, the picture panel working throughout
- * BREAK=turn|late|offlate|pe|novis|earthloc|stale|fp|ptr|bar|nd|retry|offcam|eager|size|noready|nodeadline|latestart|offwait|inctl must each fail.
+ * BREAK=turn|late|offlate|pe|novis|earthloc|stale|fp|ptr|bar|nd|retry|offcam|eager|size|noready|nodeadline|latestart|offwait|inctl|nospinwait must each fail.
  *  J. control availability (GPT's rev 3 recheck): the toggle sits outside the globe controls (#mg-ctl), so it stays usable when the globe fails
  *     before or after opening; closing clears the locator and the wait and returns focus to the toggle. Break inctl serves moon.html with the
  *     toggle put back inside #mg-ctl (the pre-RC layout). Focus: the toggle is the only off control, and activating it focuses it, so
@@ -96,7 +96,13 @@ let br = null;
     await p.goto(BASE + '/moon.html', opt.noReady ? { waitUntil: 'domcontentloaded' } : undefined);
     if (opt.noReady) { await p.waitForFunction(() => !!window.MoonLroc); return { ctx, p, hits, errs, close: () => ctx.close() }; }
     await p.waitForFunction(() => document.getElementById('mg-globe').dataset.ready === '1', null, { timeout: 30000 });
-    if (!opt.noPause) await p.waitForTimeout(300);
+    // globe.gl's intro (animateIn) spins the whole globe group from 2π to 0 over 1.2 s after the globe is ready (Quintic.Out) and scales it
+    // in over 0.6 s; getScreenCoords does not include that spin, so a locator measured before it ends is sampled on a turning globe. Wait
+    // for the intro to finish (rotation exactly 0, scale exactly 1: the tween's end values), then the old pause. BREAK=nospinwait skips it.
+    if (!opt.noPause && BREAK !== 'nospinwait') await p.waitForFunction(() => { const s = MoonGlobe.globe().scene();
+      return s.children.filter(c => c.type === 'Group').every(c => c.rotation.y === 0 && c.scale.x === 1); }, null, { timeout: 10000 });
+    if (!opt.noPause) await p.waitForTimeout(BREAK === 'nospinwait' ? 0 : 300);
+    if (BREAK === 'nospinwait') brkSeen = true;
     return { ctx, p, hits, errs, close: () => ctx.close() };
   };
   const st = p => p.evaluate(() => MoonLroc.state());
@@ -297,6 +303,9 @@ let br = null;
     await T.close(); }
   { const T = await mk({ assets: { area: { status: 404 } } });
     await T.p.click('#mg-lroc'); await waitState(T.p, 'failed');
+    // a fast 404 can settle before the library's next tick adds the locator element (its html layer applies data on a later tick):
+    // wait for the element to exist before measuring it, rather than sampling a state the library has not drawn yet
+    await T.p.waitForFunction(() => !!document.querySelector('.mgl-ring'), null, { timeout: 2000 }).catch(() => {});
     const txt = await T.p.textContent('#mg-lroc-state'), rb = await ringBox(T.p);
     ok('D3 failure: plain message, Retry shown, figure hidden, locator kept', /Detailed image unavailable/.test(txt) && await T.p.isVisible('#mg-lroc-retry') && await T.p.evaluate(() => document.getElementById('mg-lroc-fig').hidden) && rb && rb.disp !== 'none', { txt, rb });
     await T.ctx.unroute('**/assets/moon/lroc/a11-area-4m.jpg*');
