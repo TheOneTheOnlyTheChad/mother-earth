@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
+## 30 Nov 10:35 UTC (clock reading) — **Sun step 1 rev 2 for GPT's recheck (A1–A4, B1–B4). Docs only**
+- Chad: "Go: Sun step 1 rev 2: answer GPT's A1–A4 and B1–B4; small B2 re-fetch with retention and code; B3 as exploratory only. Docs only; no build."
+- A rev 2: adopted-sphere and coronal-height limits; partial high-latitude coverage measured (`assess_sun_a_2.py`, same pinned inputs); "only" claims scoped to this search; preview described as a disclosed visual normalisation; D3 split into brightness and seam marking; gates 1–4 before any build request.
+- B rev 2: plasma restarts 26 Dec 14:00 (corrected); S2 re-fetched byte-identical and retained; new S5 (24 Dec 10–14 UTC, inside the example) retained; `field_hourly_check_2.py` reproduces 7 hours with the start-of-hour rule (worst 0.68 nT at closest approach, from 3-significant-figure source printing; centred rule 41–60 nT off); S3 exploratory only; position offset left unexplained; GPT's SPASE rights reading recorded.
+- Retained on the Mac `_source-data/sun-parker-b/`: S1, S2, S5 and the 1-min HAPI info, with SHA256SUMS (4/4 OK). Downloads copies in `~/Downloads/_to_delete/`.
+
 ## 30 Nov 10:29 UTC (clock reading) — **GPT's review of Sun step 1: A REVISE, B REVISE; filed unchanged**
 - `reviews/2026-11-30-sun-step1-assessments-gpt-review.md` (Mac `ChatGPT/Mother Earth/SUN-STEP1-ASSESSMENTS-REVIEW-2026-11-30.md`, sha256 `38e0279c…d88e`, equal). GPT verified the package 13/13 by local hashes but did not authenticate it against commit `6ffbbe8`, and did not rerun the SunPy pipeline; that distinction stands.
 - A1 spherical-projection and coverage wording; A2 withdraw global "only" claims; A3 D3 must match the normalised preview; A4 validation gates before any build go. B1 plasma resumes 26 Dec **14:00** (my "13:00" was wrong); B2 S2 averaging needs retained source and code, scoped to the tested hours; B3 encounter ranking approximate and unreproduced; B4 position timing supports start-tag, the hour arc is a proposal, not a rule. Temperature left out: accepted.
