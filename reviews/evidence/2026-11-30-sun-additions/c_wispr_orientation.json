@@ -1,0 +1,15 @@
+{
+  "file": "psp_L3_wispr_20241224T115014_V1_1211.fits",
+  "file_sha256": "c076f062427580c0872eb2a0144f7c736d79ab94e4568403c1539c046a4a2794",
+  "tool": "astropy 8.0.3 WCS (HPLN-ZPN / HPLT-ZPN with PC and PV2_0..5 from the header)",
+  "render_transform": "rows flipped (numpy.flipud): FITS row 1 at the bottom; screen-up = +FITS y",
+  "centre_world_deg": {"HPLN": 31.5878, "HPLT": -5.8306},
+  "step_plus_HPLT_0p5deg_fits_px": [-1.997, 11.780],
+  "step_plus_HPLN_0p5deg_fits_px": [11.710, 1.969],
+  "solar_north_from_screen_up_deg": -9.6,
+  "solar_north_note": "negative = anticlockwise (toward screen-left)",
+  "mirrored": false,
+  "sun_centre_fits_px": [-448.6, 508.6],
+  "sun_centre_note": "about 449 px off the left edge, mid-height",
+  "corners_fits_px_to_world_deg": {"(0,0)": [9.37, -21.01], "(959,0)": [47.80, -27.51], "(0,1023)": [16.86, 16.00], "(959,1023)": [52.76, 10.24]}
+}
