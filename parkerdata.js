@@ -3,7 +3,9 @@
  * Data: assets/sun/parker-coho-2024-12-22_27.json (sha256 pinned below), built offline by phase1/sunref/build_parker_coho.py from the
  *   NASA SPDF COHOWeb hourly product PSP_COHO1HR_MERGED_MAG_PLASMA (DOI 10.48322/19ed-kz70). 121 rows, 22 Dec 00:00 to 27 Dec 00:00 UTC.
  *   A row's time is the START of its hour; its values are that hour's averages. Each series carries its own status per row:
- *   v value · u unavailable in this hourly product · p partial hour (about 13 min of records sampled).
+ *   v value · u unavailable in this hourly product · p partial hour (about 13 min of records sampled) ·
+ *   q (temperature only) partial hour whose within-hour support for that quantity was not verified (Sun additions A,
+ *   docs/concepts/SUN-ADDITIONS-AC-IMPLEMENTATION-BRIEF.md). Temperature is the PUBLISHED hourly radial (1-D fit) value.
  * Cursor contract: for the slider's time t (10-minute stops), the row is floor(t to the hour). On the orbit the hour is drawn as an arc
  *   from the hour's start to its end, clipped at the drawing's last sample (27 Dec 00:00); for the last row it collapses to that point,
  *   labelled "hour continues beyond the checked path". Values are attached only to the dated example: when the drawing shows a
@@ -12,14 +14,18 @@
  *   the orbit and slider are unaffected. Uses one read-only export from craft.js (window.ME.craftXY). */
 (() => {
   'use strict';
-  const FILE = 'assets/sun/parker-coho-2024-12-22_27.json', SHA = '84947a786b726fb03f9f3583f9479c4c09a1a7705cbb6cb602d5a00a110c5e5c';
+  const FILE = 'assets/sun/parker-coho-2024-12-22_27.json', SHA = 'e5c73e5971164b60c67f7db2725b5f870b0118a68bc367f90991e26b1ea998dd';
   const T0 = Date.UTC(2024, 11, 22), N = 121, HOUR = 3600000, STEP = 600000, WAIT_MS = 10000;
   const SERIES = [
     ['field', 'Strength of the hour’s average field (nT) · FIELDS · hourly', 'Field', 'nT', 2],
     ['speed', 'Proton speed (km/s) · SPC · hourly', 'Proton speed', 'km/s', 1],
     ['density', 'Proton density (cm⁻³) · SPC · hourly', 'Proton density', 'cm⁻³', 1],
+    ['temp', 'Radial proton temperature (K) · SPC 1-D fit · hourly (published)', 'Radial proton temperature', 'K', 0,
+      'The protons’ radial temperature at the spacecraft, from the published hourly product — not the Sun’s surface or corona, and not the spacecraft.'],
   ];
-  const WORDS = { u: 'unavailable in this hourly product', p: 'partial hour (about 13 min of records sampled)' };
+  const ALLOWED = { field: /^[vup]+$/, speed: /^[vup]+$/, density: /^[vup]+$/, temp: /^[vuq]+$/ };
+  const WORDS = { u: 'unavailable in this hourly product', p: 'partial hour (about 13 min of records sampled)',
+    q: 'published hourly value; temperature’s within-hour support not verified' };
   const $ = id => document.getElementById(id);
   const box = $('parker-data'); if (!box) return;
   const state = $('pd-state'), read = $('pd-read'), charts = $('pd-charts');
@@ -41,7 +47,7 @@
       const j = JSON.parse(new TextDecoder().decode(buf));
       if (!j || j.schema !== 1 || !j.time || j.time.n !== N || j.time.step_s !== 3600 || Date.parse(j.time.start) !== T0 || !j.series) throw new Error('shape');
       for (const [k] of SERIES) { const s = j.series[k];
-        if (!s || !Array.isArray(s.values) || s.values.length !== N || typeof s.status !== 'string' || s.status.length !== N || !/^[vup]+$/.test(s.status)) throw new Error('shape');
+        if (!s || !Array.isArray(s.values) || s.values.length !== N || typeof s.status !== 'string' || s.status.length !== N || !ALLOWED[k].test(s.status)) throw new Error('shape');
         for (let i = 0; i < N; i++) { const v = s.values[i], c = s.status[i]; if (c === 'u' ? v !== null : !(typeof v === 'number' && isFinite(v))) throw new Error('shape'); } }
       return j;
     } finally { clearTimeout(timer); }
@@ -50,7 +56,7 @@
   // ---------- charts (drawn once; only the cursor moves)
   const CW = 600, CH = 132, L = 52, R = 8, TOP = 10, BOT = 24, X = ms => L + (ms - T0) / (N * HOUR) * (CW - L - R);
   function niceMax(v) { const p = Math.pow(10, Math.floor(Math.log10(v))), m = v / p; return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p; }
-  function chart([k, title, , unit]) {
+  function chart([k, title, , unit, , note]) {
     const s = data.series[k], vals = s.values.filter(v => v !== null), top = niceMax(Math.max(...vals) * 1.05), Y = v => TOP + (1 - v / top) * (CH - TOP - BOT);
     let segs = '', part = '', gaps = '', run = [];
     const flush = () => { if (run.length) segs += `<path class="pdl" d="${run.join(' ')}"/>`; run = []; };
@@ -58,7 +64,7 @@
       const c = s.status[i], x0 = X(T0 + i * HOUR), x1 = X(T0 + (i + 1) * HOUR);
       if (c === 'u') { flush(); continue; }
       const y = Y(s.values[i]).toFixed(1);
-      if (c === 'p') { flush(); part += `<path class="pdp" d="M${x0.toFixed(1)} ${y}H${x1.toFixed(1)}"/>`; continue; }
+      if (c === 'p' || c === 'q') { flush(); part += `<path class="pdp" data-status="${c}" d="M${x0.toFixed(1)} ${y}H${x1.toFixed(1)}"/>`; continue; }
       run.push(run.length ? `V${y}H${x1.toFixed(1)}` : `M${x0.toFixed(1)} ${y}H${x1.toFixed(1)}`);
     }
     flush();
@@ -73,7 +79,8 @@
     for (let d = 0; d <= 5; d++) { const ms = T0 + d * 24 * HOUR; axes += `<text class="pdtk" x="${X(ms).toFixed(1)}" y="${CH - 8}" text-anchor="middle">${new Date(ms).getUTCDate()} Dec</text>`; }
     return `<figure class="pdchart" data-series="${k}"><figcaption>${title}</figcaption>`
       + `<svg viewBox="0 0 ${CW} ${CH}" role="img" aria-label="${title}: hourly values, 22 to 27 December 2024 (UTC); unit ${unit}" focusable="false">`
-      + gaps + axes + segs + part + `<rect class="pdcur" hidden x="0" y="${TOP}" width="0" height="${CH - TOP - BOT}"/></svg></figure>`;
+      + gaps + axes + segs + part + `<rect class="pdcur" hidden x="0" y="${TOP}" width="0" height="${CH - TOP - BOT}"/></svg>`
+      + (note ? `<p class="pdnote">${note}</p>` : '') + '</figure>';
   }
 
   // ---------- the hour on the orbit (D8: arc)
@@ -123,7 +130,7 @@
         + `<span class="pds dim">The hour that contains the slider’s time (${hm(t)} UTC); ${row === N - 1 ? 'this hour continues beyond the checked path, so the orbit shows only its start.' : 'it is drawn as an arc on the orbit above.'}</span>`;
       for (const [k, , name, unit, dp] of SERIES) { const s = data.series[k], c = s.status[row], v = s.values[row];
         h += `<span class="pds" data-series="${k}" data-status="${c}">${name}: ` + (c === 'u' ? `<span class="pdst">${WORDS.u}</span>`
-          : `<b>${v.toLocaleString('en-GB', { minimumFractionDigits: dp, maximumFractionDigits: dp })} ${unit}</b>` + (c === 'p' ? ` <span class="pdst">— ${WORDS.p}</span>` : '')) + '</span>'; }
+          : `<b>${v.toLocaleString('en-GB', { minimumFractionDigits: dp, maximumFractionDigits: dp })} ${unit}</b>` + (c === 'p' || c === 'q' ? ` <span class="pdst">— ${WORDS[c]}</span>` : '')) + '</span>'; }
       read.innerHTML = h;
     }
     arc();

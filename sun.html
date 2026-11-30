@@ -7,7 +7,7 @@
 <meta name="description" content="Parker Solar Probe: where its published trajectory places it, with the source and time beside every position.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css?v=202612250800">
-<link rel="stylesheet" href="sunref.css?v=202612302000">
+<link rel="stylesheet" href="sunref.css?v=202612302101">
 </head>
 <body class="doc craft" data-body="sun">
 <header class="top">
@@ -101,8 +101,8 @@
     <p id="pd-state" class="cstate" role="status">loading…</p>
     <p id="pd-read" class="pdread" aria-live="polite"></p>
     <div id="pd-charts"></div>
-    <p class="cscale"><span>Hourly averages from the spacecraft’s own instruments, 22 to 27 December 2024 (UTC), around its closest approach on 24 December. Each value belongs to the hour that starts at its time. Field: the strength of the hour’s average magnetic field (FIELDS). Proton speed and density: the solar wind’s protons, measured by SPC (Solar Probe Cup, part of SWEAP).</span>
-    <span>The hourly rows from 13:00 on 22 December through 13:00 on 26 December (inclusive) have no SPC values; values resume with the 14:00 row on 26 December. The reason is not stated in the product. Gaps are left as gaps. In the SPC records we sampled (density and quality flags), the 12:00 hour on 22 December holds only about 13 minutes of data, so it is marked as a partial hour; we did not check every plasma quantity for that hour.</span>
+    <p class="cscale"><span>Hourly averages from the spacecraft’s own instruments, 22 to 27 December 2024 (UTC), around its closest approach on 24 December. Each value belongs to the hour that starts at its time. Field: the strength of the hour’s average magnetic field (FIELDS). Proton speed and density: the solar wind’s protons, measured by SPC (Solar Probe Cup, part of SWEAP). Radial proton temperature: the published hourly value of the protons’ temperature along the Sun–spacecraft line, from SPC’s one-dimensional fit; the product does not state its exact averaging rule or conversion.</span>
+    <span>The hourly rows from 13:00 on 22 December through 13:00 on 26 December (inclusive) have no SPC values; values resume with the 14:00 row on 26 December. The reason is not stated in the product. Gaps are left as gaps. In the SPC records we sampled (density and quality flags), the 12:00 hour on 22 December holds only about 13 minutes of data, so it is marked as a partial hour; we did not check every plasma quantity for that hour, and for temperature that hour’s support is not verified.</span>
     <span>These are measurements made at the spacecraft, not by Mother Earth, and they belong only to the dated example: no value is attached to a current position.</span></p>
     <noscript><p class="cunavail">The charts need JavaScript.</p></noscript>
   </section>
@@ -135,6 +135,6 @@
 <script src="craft.js?v=202612031000"></script>
 <script src="sunref.js?v=202612301800"></script>
 <script src="sunglobe.js?v=202612301800"></script>
-<script src="parkerdata.js?v=202612302000"></script>
+<script src="parkerdata.js?v=202612302101"></script>
 </body>
 </html>

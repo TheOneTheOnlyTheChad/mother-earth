@@ -7,8 +7,10 @@
  *  D. never on the current marker; nothing for a time outside the example
  *  E. data-file failure: "Measurements unavailable"; the orbit and slider keep working
  *  F. 360 px
+ *  G. (Sun additions A) the fourth chart: published radial proton temperature; 'q' at 22 Dec 12:00 (never density's 'p' wording),
+ *     gaps identical to density, the explanatory note, the q hour drawn as its own dashed segment
  * Run: node phase1/parker-data-ui.test.cjs [base-url]
- * BREAK=round-bin|bridge|zero-fill|on-current|no-clip|no-integrity must each fail. */
+ * BREAK=round-bin|bridge|zero-fill|on-current|no-clip|no-integrity|q-as-p|q-joined|no-temp-note must each fail. */
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path'); const cp = require('child_process');
 const BASE = process.argv[2] || 'http://127.0.0.1:8899'; const BREAK = process.env.BREAK || '';
 const ROOT = path.join(__dirname, '..');
@@ -36,6 +38,10 @@ const BREAKS = {
   'label-out': ["x: (pts[0][0] + (left ? -22 : 22)).toFixed(1), y: Math.min(Hh - 40, Math.max(18, pts[0][1] + 34)).toFixed(1), 'text-anchor': left ? 'end' : 'start' });", "x: (pts[0][0] - 14).toFixed(1), y: (pts[0][1] + 26).toFixed(1), 'text-anchor': 'end' });",
     "      try { const b = lab.getBBox();", "      try { const b = { x: 0, width: 0 };"],
   'long-ring-arc': ['const i1 = Math.min(i0 + HOUR / STEP, last), pts = [];', 'const i1 = Math.min(i0 + 2 * HOUR / STEP, last), pts = [];'],
+  // Sun additions A
+  'q-as-p': ["(c === 'p' || c === 'q' ? ` <span class=\"pdst\">— ${WORDS[c]}</span>` : '')", "(c === 'p' || c === 'q' ? ` <span class=\"pdst\">— ${WORDS.p}</span>` : '')"],
+  'q-joined': ["if (c === 'p' || c === 'q') { flush();", "if (c === 'p') { flush();"],
+  'no-temp-note': ["(note ? `<p class=\"pdnote\">${note}</p>` : '')", "''"],
 };
 if (BREAK && !(BREAK in BREAKS)) { console.log('FAIL unknown break ' + BREAK); process.exit(1); }
 let pass = 0, fail = 0;
@@ -67,11 +73,11 @@ const T0 = Date.UTC(2024, 11, 22), HOUR = 3600000;
   // ---------- A
   {
     const o = await mk(); await open(o);
-    ok('A data loaded; three charts', (await D(o)).ready === '1' && (await o.p.locator('.pdchart').count()) === 3);
+    ok('A data loaded; four charts', (await D(o)).ready === '1' && (await o.p.locator('.pdchart').count()) === 4);
     const caps = await o.p.evaluate(() => [...document.querySelectorAll('.pdchart figcaption')].map(f => f.textContent));
-    ok('A chart captions, exactly', caps.join('|') === 'Strength of the hour’s average field (nT) · FIELDS · hourly|Proton speed (km/s) · SPC · hourly|Proton density (cm⁻³) · SPC · hourly', caps);
-    ok('A the long plasma gap is labelled "SPC plasma values unavailable in this hourly product" on both plasma charts, not on the field chart',
-      (await o.p.evaluate(() => [...document.querySelectorAll('.pdchart')].map(f => f.querySelectorAll('.pdgt').length).join(','))) === '0,1,1');
+    ok('A chart captions, exactly', caps.join('|') === 'Strength of the hour’s average field (nT) · FIELDS · hourly|Proton speed (km/s) · SPC · hourly|Proton density (cm⁻³) · SPC · hourly|Radial proton temperature (K) · SPC 1-D fit · hourly (published)', caps);
+    ok('A the long plasma gap is labelled "SPC plasma values unavailable in this hourly product" on all three plasma charts, not on the field chart',
+      (await o.p.evaluate(() => [...document.querySelectorAll('.pdchart')].map(f => f.querySelectorAll('.pdgt').length).join(','))) === '0,1,1,1');
     const st = await o.p.evaluate(() => ME.craftState()), d = await D(o);
     ok('A opens at the drawing\'s own default time (24 Dec 12:00): row 60, arc 360–366', st.kind === 'example' && st.i === 360 && d.row === '60' && d.arc === '360-366', { st, d });
     ok('A state says "Historical example: 22–27 Dec 2024"', /^Historical example: 22–27 Dec 2024/.test(await o.p.textContent('#pd-state')));
@@ -125,8 +131,8 @@ const T0 = Date.UTC(2024, 11, 22), HOUR = 3600000;
     const fmt = (v, dp) => v.toLocaleString('en-GB', { minimumFractionDigits: dp, maximumFractionDigits: dp });
     for (const row of [0, 11, 12, 13, 60, 109, 110, 120]) {
       const got = await at(row * 6 + (row === 120 ? 0 : 3));
-      const want = ['field', 'speed', 'density'].map(k => { const s = DATA.series[k], c = s.status[row], v = s.values[row], dp = k === 'field' ? 2 : 1, unit = s.unit, name = { field: 'Field', speed: 'Proton speed', density: 'Proton density' }[k];
-        return [k, c, c === 'u' ? `${name}: unavailable in this hourly product` : `${name}: ${fmt(v, dp)} ${unit}` + (c === 'p' ? ' — partial hour (about 13 min of records sampled)' : '')]; });
+      const want = ['field', 'speed', 'density', 'temp'].map(k => { const s = DATA.series[k], c = s.status[row], v = s.values[row], dp = { field: 2, speed: 1, density: 1, temp: 0 }[k], unit = s.unit, name = { field: 'Field', speed: 'Proton speed', density: 'Proton density', temp: 'Radial proton temperature' }[k];
+        return [k, c, c === 'u' ? `${name}: unavailable in this hourly product` : `${name}: ${fmt(v, dp)} ${unit}` + (c === 'p' ? ' — partial hour (about 13 min of records sampled)' : c === 'q' ? ' — published hourly value; temperature’s within-hour support not verified' : '')]; });
       ok(`C row ${row}: each series reads its own value and status from the file`, JSON.stringify(got) === JSON.stringify(want), { got, want });
     }
     ok('C the file: 22 Dec 12:00 is the partial hour; 13:00 on 22 Dec to 13:00 on 26 Dec unavailable (97 rows); field complete', DATA.series.speed.status.slice(12, 14) === 'pu' && DATA.series.speed.status.slice(13, 110) === 'u'.repeat(97) && DATA.series.speed.status[110] === 'v' && !DATA.series.field.status.includes('u'));
@@ -142,7 +148,28 @@ const T0 = Date.UTC(2024, 11, 22), HOUR = 3600000;
       ok(`C ${k}: no point drawn at zero`, ys.every(y => y < 132 - 24 - 0.5), ys.filter(y => y >= 132 - 24 - 0.5));
     }
     const ugap = await at(50 * 6);
-    ok('C an unavailable hour shows words, never a number', ugap.filter(x => x[1] === 'u').every(x => !/\d/.test(x[2])) && ugap.filter(x => x[1] === 'u').length === 2, ugap);
+    ok('C an unavailable hour shows words, never a number', ugap.filter(x => x[1] === 'u').every(x => !/\d/.test(x[2])) && ugap.filter(x => x[1] === 'u').length === 3, ugap);
+    await o.ctx.close();
+  }
+
+  // ---------- G. the temperature chart (Sun additions A)
+  {
+    const o = await mk(); await open(o);
+    const T = DATA.series.temp, Dn = DATA.series.density;
+    ok('G the file: temperature status has v/u/q only; q exactly at row 12; 97 gaps, identical rows to density; values as published (182,754 K at 22 Dec 12:00; 198,392 K at 26 Dec 14:00)',
+      /^[vuq]+$/.test(T.status) && T.status.indexOf('q') === 12 && T.status.lastIndexOf('q') === 12 && T.status.split('').filter(c => c === 'u').length === 97
+      && [...T.status].every((c, i) => (c === 'u') === (Dn.status[i] === 'u')) && T.values[12] === 182754 && T.values[110] === 198392 && T.unit === 'K' && DATA.status_codes.q && DATA.hapi_info_sha256, { st: T.status.slice(0, 15) });
+    ok('G the three earlier series never carry q', ['field', 'speed', 'density'].every(k => !DATA.series[k].status.includes('q')));
+    const g = await o.p.evaluate(() => { const f = document.querySelector('.pdchart[data-series="temp"]');
+      return { lines: [...f.querySelectorAll('.pdl')].length, part: [...f.querySelectorAll('.pdp')].map(p => p.dataset.status), note: (f.querySelector('.pdnote') || {}).textContent || '', aria: f.querySelector('svg').getAttribute('aria-label') }; });
+    ok('G temperature chart: two lines, one dashed q hour (its own segment), never joined across the gap', g.lines === 2 && g.part.join() === 'q', g);
+    ok('G temperature chart carries its note (radial temperature at the spacecraft; not the Sun’s surface or corona, not the spacecraft)', g.note === 'The protons’ radial temperature at the spacecraft, from the published hourly product — not the Sun’s surface or corona, and not the spacecraft.', g.note);
+    ok('G temperature chart names its unit for screen readers', /unit K$/.test(g.aria), g.aria);
+    const r12 = await o.p.evaluate(() => { const r = document.getElementById('craft-range'); r.value = 75; r.dispatchEvent(new Event('input')); const e = document.querySelector('#pd-read .pds[data-series="temp"]'); return [e.dataset.status, e.textContent]; });
+    ok('G 22 Dec 12:00 reads the q wording, never density’s "about 13 min" wording', r12[0] === 'q' && r12[1] === 'Radial proton temperature: 182,754 K — published hourly value; temperature’s within-hour support not verified' && !/13 min/.test(r12[1]), r12);
+    const help = await o.p.textContent('#parker-data .cscale');
+    ok('G help text explains the radial temperature and that its averaging rule and conversion are not stated, and that its partial hour support is not verified', /Radial proton temperature: the published hourly value/.test(help) && /does not state its exact averaging rule or conversion/.test(help) && /for temperature that hour’s support is not verified/.test(help));
+    ok('G no page errors', o.errs.length === 0, o.errs);
     await o.ctx.close();
   }
 

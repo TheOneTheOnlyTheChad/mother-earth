@@ -1,0 +1,12 @@
+CAUGHT	parker-data-ui	round-bin	exit=1	applied=yes	intended=yes	parker-data-ui: 40 passed, 11 failed (BREAK=round-bin)	17:39:18–17:39:26	B all 721 stops
+CAUGHT	parker-data-ui	bridge	exit=1	applied=yes	intended=yes	parker-data-ui: 49 passed, 2 failed (BREAK=bridge)	17:39:26–17:39:34	no line crosses the gap or the partial hour
+CAUGHT	parker-data-ui	zero-fill	exit=1	applied=yes	intended=yes	parker-data-ui: 47 passed, 4 failed (BREAK=zero-fill)	17:39:34–17:39:41	each series reads its own value and status from the file
+CAUGHT	parker-data-ui	on-current	exit=1	applied=yes	intended=yes	parker-data-ui: 50 passed, 1 failed (BREAK=on-current)	17:39:41–17:39:50	… and even at that time no measurement is attached to it
+CAUGHT	parker-data-ui	no-clip	exit=1	applied=yes	intended=yes	parker-data-ui: 49 passed, 2 failed (BREAK=no-clip)	17:39:50–17:39:58	B both ends
+CAUGHT	parker-data-ui	no-integrity	exit=1	applied=yes	intended=yes	parker-data-ui: 49 passed, 2 failed (BREAK=no-integrity)	17:39:58–17:40:06	E data file corrupt (one byte changed)
+CAUGHT	parker-data-ui	no-halo	exit=1	applied=yes	intended=yes	parker-data-ui: 49 passed, 2 failed (BREAK=no-halo)	17:40:06–17:40:14	B (R5) at every stop
+CAUGHT	parker-data-ui	label-out	exit=1	applied=yes	intended=yes	parker-data-ui: 49 passed, 2 failed (BREAK=label-out)	17:40:14–17:40:22	B (R5) at every stop
+CAUGHT	parker-data-ui	long-ring-arc	exit=1	applied=yes	intended=yes	parker-data-ui: 47 passed, 4 failed (BREAK=long-ring-arc)	17:40:22–17:40:30	B all 721 stops
+CAUGHT	parker-data-ui	q-as-p	exit=1	applied=yes	intended=yes	parker-data-ui: 49 passed, 2 failed (BREAK=q-as-p)	17:40:30–17:40:38	G 22 Dec 12:00 reads the q wording
+CAUGHT	parker-data-ui	q-joined	exit=1	applied=yes	intended=yes	parker-data-ui: 50 passed, 1 failed (BREAK=q-joined)	17:40:38–17:40:47	G temperature chart: two lines, one dashed q hour
+CAUGHT	parker-data-ui	no-temp-note	exit=1	applied=yes	intended=yes	parker-data-ui: 50 passed, 1 failed (BREAK=no-temp-note)	17:40:47–17:40:54	G temperature chart carries its note

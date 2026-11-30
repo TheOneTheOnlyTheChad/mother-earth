@@ -1,0 +1,19 @@
+PASS R wrong-sha input is refused
+PASS R header not matching the table is refused (EUVI-B labelled STEREO_A)
+PASS R unknown instrument (no processing entry) is refused
+PASS R unknown processing kind is refused
+PASS R a correct mask passes check_mask
+PASS R mask of the wrong size is refused
+PASS R mask with an unknown value (7) is refused
+PASS R mask whose gaps differ from the geometric non-coverage by one texel is refused
+PASS R real build: gaps equal the geometric non-coverage and --check bytes match the committed assets
+PASS P wrong sha is refused
+PASS P a missing row is refused
+PASS P fill values become "unavailable"; the 29 Dec 14:00-22:00 gap in the retained input is exercised (9 rows u)
+PASS P the released window: 121 rows, partial-hour flag at 22 Dec 12:00 for speed and density, 97 u each, field all values
+PASS P (A) a HAPI info file that is not the pinned one is refused
+PASS P (A) a HAPI order with protonTemp not at column 15 is refused (even when its sha is accepted)
+PASS P (A) a temperature column shift (speed column read as temperature) is caught: the output differs from the committed file and the 22 Dec 12:00 value is not 182,754 K
+PASS P (A) temperature: published integers; q only at 22 Dec 12:00; 97 u in the same rows as density; 182,754 K and 198,392 K
+PASS P real build equals the committed file
+builders: 0 failed
