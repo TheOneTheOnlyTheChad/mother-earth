@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
+## 30 Nov 07:52 UTC (clock reading) — **Moon close-out rev 2: GPT's close-out review (REVISE THE RECORDS) filed and R1–R3 answered; with GPT for a short recheck. Docs only; Sun/Parker wait**
+- GPT's review filed unchanged: `reviews/2026-11-30-moon-closeout-gpt-review.md` (sha256 `dd21fe07…0649`, equal to the Mac copy). GPT matched 61/61 local mirror files with the reviewed manifest; substantive coverage supported.
+- Chad: "Correct R1–R3 in the close-out and current checklist summaries. Preserve historical records and update the Mac/Project copies. Docs only: no production rollback, feature work, acquisition or broad testing."
+- R1: 10a was a fast-forward; `1280c0d` holds records only, so the rev 1 instruction to revert it is withdrawn. Feature commits `a391ed8`, `eaf7e81`, `6ba15ac`, `09a5056`. Read-only dry run in a discarded worktree: whole-commit reverts conflict (REGISTER, the 10a suite) and would delete a filed review; a path-limited reverse patch applies cleanly (skyscene.js and index.html byte-identical to `018102c`). A functional rollback still needs a reviewed plan; none is authorised.
+- R2: CRaTER rationale corrected; 12c scoped wording in the checklist; per-product caveats row; wording notes marked closed; eleven release events; routine qualified. R3: requirement 8 partly met; idle pausing not delivered and an open owner decision; GPT's acceptance line offered.
+- Close-out rev 2, checklist rev 73; Project copies updated. Live unchanged (`3685c6f`; 61/61 manifest check). Next: GPT's short recheck, then Chad's acceptance and idle-pausing decision.
+
 ## 30 Nov 07:39 UTC (clock reading) — **Moon 12c CLOSED (A); Moon programme close-out rev 1 with GPT for review, then Chad's acceptance. Docs only; Sun/Parker wait**
 - GPT's B-1 results review filed unchanged: `reviews/2026-11-30-moon-12c-b1-results-gpt-review.md` (sha256 `e4ac47cf…7725`, equal to the Mac copy): PASS as bounded feasibility evidence; recommends A.
 - Chad: "Choose A: close Moon 12c as assessed, not pursued for this release… File GPT's B-1 review unchanged and append its record corrections. No page or hub change. Now reconcile the complete Moon checklist against the original brief…"
