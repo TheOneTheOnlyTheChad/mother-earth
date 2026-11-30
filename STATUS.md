@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
+## 30 Nov 10:29 UTC (clock reading) — **GPT's review of Sun step 1: A REVISE, B REVISE; filed unchanged**
+- `reviews/2026-11-30-sun-step1-assessments-gpt-review.md` (Mac `ChatGPT/Mother Earth/SUN-STEP1-ASSESSMENTS-REVIEW-2026-11-30.md`, sha256 `38e0279c…d88e`, equal). GPT verified the package 13/13 by local hashes but did not authenticate it against commit `6ffbbe8`, and did not rerun the SunPy pipeline; that distinction stands.
+- A1 spherical-projection and coverage wording; A2 withdraw global "only" claims; A3 D3 must match the normalised preview; A4 validation gates before any build go. B1 plasma resumes 26 Dec **14:00** (my "13:00" was wrong); B2 S2 averaging needs retained source and code, scoped to the tested hours; B3 encounter ranking approximate and unreproduced; B4 position timing supports start-tag, the hour arc is a proposal, not a rule. Temperature left out: accepted.
+- Rev 2 waits for Chad's word. No page, hub or collector change.
+
 ## 30 Nov 08:55 UTC (clock reading) — **Sun spec step 1: GPT's spec filed unchanged; Chad's scope recorded; assessments A (reference imagery) and B (Parker data) with GPT for review. Docs only; no build, merge, deployment or hub change**
 - Chad: "Go: Sun spec step 1: file GPT's spec unchanged, record the scope (assess Sun page, Sky and Tides; first build sun.html + Parker panel only; Sky and Tides unchanged unless I include them), then docs-only assessments A and B for GPT review, small samples only. No build, merge, deployment or hub change."
 - Spec filed: `docs/concepts/SUN-REFERENCE-GLOBE-AND-PARKER-DATA-SPEC-REV1-2026-11-25.md` (sha256 `b106d2d7…37a3`, 12,056 B, equal to the Mac copy; commit `332295b`). Scope: `docs/concepts/SUN-SCOPE-AND-SEQUENCE.md`.
