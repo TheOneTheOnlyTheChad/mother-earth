@@ -1,4 +1,5 @@
 /* Sun globe (sun.html, sunglobe.js) — real globe.gl 2.45.0 under SwiftShader; the hub's sunface routes are answered by this test.
+ * Recent-picture mode (since 30 Nov 2026 the page opens in Reference mode; open() chooses Recent first — see sun-reference-ui for Reference).
  *  A. projection: a synthetic "SDO" picture is painted here, by this file's OWN forward formula, with coloured spots at known
  *     heliographic places for a date with a known tilt (B0); the globe must show each spot where it says it is looking
  *  B. mask: limb band, sky, corner caption and the far side never come from the picture
@@ -79,7 +80,10 @@ const PLAINS = [[38, 43, 51], [58, 64, 74]], isPlain = c => PLAINS.some(p => nea
   };
   const img = (id, fileMs, extra = {}) => ({ id, file: 'sun.jpg', path: `/snapshot/sunface/${id}/sun.jpg`, type: 'image/jpeg', bytes: 1, sha256: 'x', w: 1024, h: 1024, observed_at: null, file_updated: iso(fileMs), retrieved_at: iso(fileMs + 8 * 60000), ...extra });
   const meta = (hubNowMs, image, previous = null, extra = {}) => ({ schema: 1, layer: 'sunface', image, previous, last_checked: iso(hubNowMs), last_attempt: null, age_limit_s: 10800, now: iso(hubNowMs), ...extra });
-  const open = async (o, sel = '#sg-globe[data-ready="1"]') => { await o.p.goto(BASE + '/sun.html', { waitUntil: 'domcontentloaded' }); await o.p.waitForSelector(sel, { timeout: 25000 }).catch(() => {}); };
+  // 30 Nov 2026 (Sun reference branch): Reference is now the page's default picture (D7); this suite tests the recent picture, so it
+  // chooses "Recent Earth-facing picture" as a reader would, once the globe is up. Reference mode has its own suite (sun-reference-ui).
+  const open = async (o, sel = '#sg-globe[data-ready="1"]') => { await o.p.goto(BASE + '/sun.html', { waitUntil: 'domcontentloaded' }); await o.p.waitForSelector(sel, { timeout: 25000 }).catch(() => {});
+    if (await o.p.isVisible('#sg-opts').catch(() => false)) await o.p.check('input[name="sg-mode"][value="recent"]').catch(() => {}); };
   const upWith = async (o, id) => { await o.p.waitForFunction(i => document.getElementById('sg-globe').dataset.image === i, id, { timeout: 25000 }).catch(() => {}); await o.p.waitForTimeout(900); };
   const centre = async p => { const sh = await p.locator('#sg-globe').screenshot(); return p.evaluate(async b64 => { const i = new Image(); i.src = 'data:image/png;base64,' + b64; await i.decode(); const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(c.width / 2 - 3, c.height / 2 - 3, 6, 6).data; let s = [0, 0, 0]; for (let k = 0; k < d.length; k += 4) { s[0] += d[k]; s[1] += d[k + 1]; s[2] += d[k + 2]; } return s.map(v => Math.round(v / 36)); }, sh.toString('base64')); };
   const count = async (p, rgb, tol = 40) => { const sh = await p.locator('#sg-globe').screenshot(); return p.evaluate(async ({ b64, rgb, tol }) => { const i = new Image(); i.src = 'data:image/png;base64,' + b64; await i.decode(); const c = document.createElement('canvas'); c.width = i.naturalWidth; c.height = i.naturalHeight; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data; let n = 0; for (let k = 0; k < d.length; k += 4) if (Math.abs(d[k] - rgb[0]) <= tol && Math.abs(d[k + 1] - rgb[1]) <= tol && Math.abs(d[k + 2] - rgb[2]) <= tol) n++; return n; }, { b64: sh.toString('base64'), rgb, tol }); };
@@ -289,7 +293,8 @@ const PLAINS = [[38, 43, 51], [58, 64, 74]], isPlain = c => PLAINS.some(p => nea
     await o.p.locator('#sg-globe').scrollIntoViewIfNeeded(); const bb = await o.p.locator('#sg-globe').boundingBox(); await o.p.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2);
     const y0 = await o.p.evaluate(() => scrollY); await o.p.mouse.wheel(0, 240); await o.p.waitForTimeout(400);
     ok('G plain wheel scrolls the page, not the globe', (await o.p.evaluate(() => scrollY)) > y0 && Math.abs((await A()) - 2.2) < .01);
-    ok('G eight ordinary buttons; the globe box is an image, not a tab stop', (await o.p.locator('#sg-ctl button').count()) === 8 && await o.p.getAttribute('#sg-globe', 'role') === 'img' && await o.p.getAttribute('#sg-globe', 'tabindex') === null);
+    // nine since 30 Nov 2026: Reset (Sun step 2 rev 2 §5.1) joined the eight
+    ok('G nine ordinary buttons (the eight plus Reset); the globe box is an image, not a tab stop', (await o.p.locator('#sg-ctl button').count()) === 9 && (await o.p.locator('#sg-ctl #sg-reset').count()) === 1 && await o.p.getAttribute('#sg-globe', 'role') === 'img' && await o.p.getAttribute('#sg-globe', 'tabindex') === null);
     ok('G no blocking library tag; spacecraft drawing present', await o.p.evaluate(() => ![...document.querySelectorAll('script[src*="unpkg"]')].some(x => !x.async)) && await o.p.locator('#craft-view').count() === 1);
     ok('G no sideways overflow', await o.p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await o.ctx.close(); }

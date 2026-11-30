@@ -23,13 +23,23 @@
  *   picture's life; a sleep (where the monotonic timer may stand still) or a clock set forward can only shorten it.
  *   Expiry is SCHEDULED for the picture's own deadline (a timer set for that instant), and also checked every 15 s and on resume,
  *   so the picture goes at the limit, not at the next poll. At the limit the picture is removed: "No recent picture".
- *   A newer pointer whose picture cannot be loaded or placed never displaces a picture that is still valid. */
+ *   A newer pointer whose picture cannot be loaded or placed never displaces a picture that is still valid.
+ *
+ * MODES (Sun step 2 rev 2 §5.1; Chad's go 30 Nov 2026: D7 Reference is the default)
+ *   "Reference (EUV, 1 June 2012)": the whole-Sun composite loaded and checked by sunref.js. Globe longitude = Carrington − 180, so
+ *   Earth's view on 1 June 2012 (Carrington 272.86°) is globe longitude 92.86°. Unsampled texels are forced to the plain colour in the
+ *   globe's shader from the categorical mask (nearest filtering), so no colour reaches them by filtering at any distance.
+ *   "Recent Earth-facing picture": everything above, unchanged. Its age rule runs in both modes (expiry happens while hidden), and
+ *   switching to it runs tick() first. Every selection is a new generation; leaving Reference cancels its load; a result that arrives
+ *   for an old generation, or after 15 s, is disposed by this file and never shown. This file owns the globe's map texture in both
+ *   modes (globe.gl's own loader is used once, at start, for the plain body). */
 (() => {
   'use strict';
   const HUB = 'https://mother-earth.chadoberholzer.workers.dev';
   const LIB = 'https://unpkg.com/globe.gl@2.45.0/dist/globe.gl.min.js', LIB_WAIT_MS = 12000, IMG_WAIT_MS = 20000, META_WAIT_MS = 12000;
   const TICK_MS = 15000, REFETCH_MS = 10 * 60000, MASK_RHO = 0.97, TW = 2048, TH = 1024, DEG = Math.PI / 180;
   const PLAIN = [38, 43, 51], HATCH = [58, 64, 74];
+  const REF_WAIT_MS = 15000;
   const $ = id => document.getElementById(id);
   const el = $('sg-globe'), state = $('sg-state'), read = $('sg-read'), times = $('sg-times'), why = $('sg-why');
   if (!el) return;
@@ -105,12 +115,16 @@
 
   // ---------- state
   let globe = null, dead = false, libOk = false, shown = null /* { image, geom, b0 } */, limitS = 10800, lastMeta = 0, busy = false, plainUrl = null, note = '', deadline = 0;
+  // Modes
+  const REF = window.SunRef || null, REF_LNG = REF ? REF.EARTH_CARRINGTON - 180 : 0;
+  let mode = REF ? 'reference' : 'recent', craftOn = false, Tex = null, mat = null, plainTex = null, U = null, recentTex = null;
+  let ref = null /* committed reference: { tex, maskTex, mask, src, dispose } */, refGen = 0, refCtl = null, refState = REF ? 'loading' : 'none', refWhy = '';
   // Clock: the hub's time at the last pointer read, plus elapsed time here (see the header). Before any read: the device clock.
   let sync = null /* { hub, perf, wall } */;
   const now = () => sync ? sync.hub + Math.max(performance.now() - sync.perf, Date.now() - sync.wall, 0) : Date.now();
   const ALT = () => innerWidth <= 720 ? 2.6 : 2.2, ALT_MIN = 0.5;
   const alt = () => globe ? Math.max(ALT_MIN, Math.min(ALT(), globe.pointOfView().altitude)) : ALT();
-  const fail = msg => { if (dead) return; dead = true; el.hidden = true; $('sg-ctl').hidden = true; read.hidden = true; times.hidden = true; state.textContent = 'Sun globe unavailable'; why.hidden = false; why.textContent = msg + ' The spacecraft drawing below does not need it.'; };
+  const fail = msg => { if (dead) return; dead = true; el.hidden = true; $('sg-ctl').hidden = true; if ($('sg-opts')) $('sg-opts').hidden = true; read.hidden = true; times.hidden = true; state.textContent = 'Sun globe unavailable'; why.hidden = false; why.textContent = msg + ' The spacecraft drawing below does not need it.'; };
   const webgl = () => { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } };
   const toUrl = px => { const c = document.createElement('canvas'); c.width = TW; c.height = TH; c.getContext('2d').putImageData(new ImageData(px, TW, TH), 0, 0); return c.toDataURL('image/png'); };
   const ageS = im => (now() - Date.parse(im.file_updated)) / 1000;
@@ -120,6 +134,9 @@
   function show() {
     if (!globe) return;
     const v = globe.pointOfView(), lng = norm(v.lng);
+    if (mode === 'reference') { const c = ref ? REF.categoryAt(ref.mask, v.lat, lng) : -1, carr = Math.round(((lng + 180) % 360 + 360) % 360) % 360;
+      read.textContent = 'Centre of view: ' + fmt(v.lat, 'N', 'S') + ', Carrington longitude ' + carr + '° · ' + (c > 0 ? 'from ' + REF.NAMES[c] : c === 0 ? 'not seen by any of the three spacecraft (drawn plain)' : 'no picture');
+      el.dataset.cat = String(c); return; }
     read.textContent = 'Centre of view: ' + fmt(v.lat, 'N', 'S') + ' ' + fmt(lng, 'W', 'E') + ' · ' + (!shown ? 'no picture' : seen(v.lat, lng, shown.b0) ? 'in this picture' : 'outside this image’s view');
   }
   /** Everything the reader is told about time, and the age rule itself. Runs on a timer, on resume, and after every pointer read. */
@@ -128,9 +145,10 @@
     clearTimeout(deadline); deadline = 0;
     if (shown && !valid(shown.image)) {   // the picture has reached its limit: remove it, whether or not the hub answers
       const im = shown.image; shown = null; note = `The last picture’s file was updated at ${utc(Date.parse(im.file_updated))}, more than ${Math.round(limitS / 3600)} hours ago.`;
-      if (globe) globe.globeImageUrl(plainUrl);
+      applyMap();
     }
-    if (shown) { const im = shown.image;
+    if (mode === 'reference') { refWords(); el.dataset.image = shown ? shown.image.id : ''; }
+    else if (shown) { const im = shown.image;
       state.textContent = 'The Sun · drag to turn, or use the buttons';
       times.textContent = `File updated at ${utc(Date.parse(im.file_updated))} (${ageText(Math.max(0, ageS(im)))}). Retrieved by our hub at ${utc(Date.parse(im.retrieved_at))}. The file does not state when the Sun was observed.`;
       el.dataset.image = im.id; }
@@ -148,7 +166,8 @@
     const px = g.getImageData(0, 0, c.width, c.height).data, geom = fitDisc(px, c.width, c.height);
     if (!geom) throw new Error('the Sun’s disc could not be located in the picture');
     const b0 = sunB0(Date.parse(im.file_updated));
-    return { image: im, geom, b0, url: toUrl(buildTexture(px, c.width, c.height, geom, b0)) };
+    const out = document.createElement('canvas'); out.width = TW; out.height = TH; out.getContext('2d').putImageData(new ImageData(buildTexture(px, c.width, c.height, geom, b0), TW, TH), 0, 0);
+    return { image: im, geom, b0, canvas: out };
   }
   /** Read the pointer and, if it names a valid picture that is not the one on screen, try to put it up. Failure leaves the screen as it is. */
   async function refresh() {
@@ -162,7 +181,7 @@
         if (!valid(im)) continue;
         if (shown && shown.image.id === im.id) break;                                          // already up
         if (shown && Date.parse(im.file_updated) <= Date.parse(shown.image.file_updated)) break;   // never step back to an older picture
-        try { const p = await prepare(im); if (!valid(im)) continue; shown = p; note = ''; if (globe) { globe.globeImageUrl(p.url); globe.pointOfView({ lat: p.b0, lng: 0, altitude: alt() }, 0); } break; }
+        try { const p = await prepare(im); if (!valid(im)) continue; shown = p; note = ''; applyMap(); if (globe && mode === 'recent') globe.pointOfView({ lat: p.b0, lng: 0, altitude: alt() }, 0); break; }
         catch (e) { if (!shown) note = 'A picture is on the hub but could not be shown here: ' + e.message + '.'; }
       }
     } catch (e) { if (!shown && !note) note = 'The hub could not be reached for the Sun’s picture.'; }
@@ -172,11 +191,12 @@
     if (dead || globe || !libOk) return;
     try {
       plainUrl = toUrl(buildTexture(null, 0, 0, null, 0));
-      globe = Globe()(el).width(el.clientWidth).height(el.clientHeight).globeImageUrl(shown ? shown.url : plainUrl).backgroundColor('#05070b').showAtmosphere(false);
+      globe = Globe()(el).width(el.clientWidth).height(el.clientHeight).globeImageUrl(plainUrl).backgroundColor('#05070b').showAtmosphere(false)
+        .onGlobeReady(() => { try { hook(); } catch (e) { fail('The globe could not start on this device.'); return; } if (mode === 'reference' && !ref) loadRef(refGen); });
       const amb = globe.lights().filter(l => l.isAmbientLight); amb.forEach(l => { l.intensity = Math.PI; l.color.set(0xffffff); }); globe.lights(amb);   // the picture supplies its own shading (limb darkening); no lamp
       const mat = globe.globeMaterial(); if (mat && mat.shininess !== undefined) { mat.shininess = 0; if (mat.specular) mat.specular.set(0x000000); }
       const c = globe.controls(); c.autoRotate = false; c.enablePan = false; c.enableZoom = true; c.minDistance = 100 * (1 + ALT_MIN); c.maxDistance = 100 * (1 + ALT());
-      globe.pointOfView({ lat: shown ? shown.b0 : 0, lng: 0, altitude: ALT() }, 0);
+      globe.pointOfView(home(), 0);
       c.addEventListener('change', show);
       el.dataset.ready = '1'; tick();
     } catch (e) { globe = null; fail('The globe could not start on this device.'); }
@@ -195,12 +215,110 @@
   // ---------- controls: every button moves the view at once
   const set = (lat, lng, a) => { if (!globe) return; globe.pointOfView({ lat: Math.max(-85, Math.min(85, lat)), lng: norm(lng), altitude: Math.max(ALT_MIN, Math.min(ALT(), a)) }, 0); show(); };
   const turn = (dlat, dlng) => { if (!globe) return; const v = globe.pointOfView(); set(v.lat + dlat, v.lng + dlng, alt()); };
-  $('sg-near').addEventListener('click', () => set(shown ? shown.b0 : 0, 0, alt()));
-  $('sg-far').addEventListener('click', () => set(shown ? -shown.b0 : 0, 180, alt()));
+  $('sg-near').addEventListener('click', () => { if (mode === 'reference') set(REF_B0, REF_LNG, alt()); else set(shown ? shown.b0 : 0, 0, alt()); });
+  $('sg-far').addEventListener('click', () => { if (mode === 'reference') set(-REF_B0, REF_LNG + 180, alt()); else set(shown ? -shown.b0 : 0, 180, alt()); });
   for (const [id, dlat, dlng] of [['sg-east', 0, -15], ['sg-west', 0, 15], ['sg-north', 15, 0], ['sg-south', -15, 0]]) $(id).addEventListener('click', () => turn(dlat, dlng));
   $('sg-zin').addEventListener('click', () => { if (globe) { const v = globe.pointOfView(); set(v.lat, v.lng, alt() * 0.75); } });
   $('sg-zout').addEventListener('click', () => { if (globe) { const v = globe.pointOfView(); set(v.lat, v.lng, alt() / 0.75); } });
   el.addEventListener('wheel', e => { if (!e.ctrlKey) e.stopPropagation(); }, { capture: true, passive: true });
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (globe) { globe.width(el.clientWidth).height(el.clientHeight); globe.controls().maxDistance = 100 * (1 + ALT()); } }, 120); });
+  // ---------- modes
+  const REF_B0 = REF ? sunB0(REF.EARTH_MS) : 0;
+  const lin = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+  const vec = rgb => rgb.map(lin);
+  /** Where each mode opens: its own Earth-facing side. */
+  function home() { return mode === 'reference' ? { lat: REF_B0, lng: REF_LNG, altitude: ALT() } : { lat: shown ? shown.b0 : 0, lng: 0, altitude: ALT() }; }
+  /** Once globe.gl has its first (plain) texture: take its Texture class, and teach the globe's material the categorical mask. */
+  function hook() {
+    mat = globe.globeMaterial(); plainTex = mat.map; Tex = plainTex.constructor;
+    const one = document.createElement('canvas'); one.width = one.height = 1; const stub = new Tex(one); stub.needsUpdate = true;
+    const C = REF ? REF.CRAFT : { 1: [0, 0, 0], 2: [0, 0, 0], 3: [0, 0, 0] };
+    U = { meOn: { value: 0 }, meCraft: { value: 0 }, meMask: { value: stub }, mePlain: { value: vec(PLAIN) }, mePal1: { value: vec(C[1]) }, mePal2: { value: vec(C[2]) }, mePal3: { value: vec(C[3]) } };
+    mat.onBeforeCompile = sh => {
+      Object.assign(sh.uniforms, U);
+      sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'uniform sampler2D meMask;\nuniform float meOn, meCraft;\nuniform vec3 mePlain, mePal1, mePal2, mePal3;\nvoid main() {')
+        .replace('#include <map_fragment>', [
+          '#include <map_fragment>',
+          '#ifdef USE_MAP',
+          '  if (meOn > 0.5) {',
+          '    float meC = floor(texture2D(meMask, vMapUv).r * 255.0 / 64.0 + 0.5);',   // the texel's category, never interpolated
+          '    if (meC < 0.5) diffuseColor.rgb = mePlain;',
+          '    else if (meCraft > 0.5) diffuseColor.rgb = meC < 1.5 ? mePal1 : (meC < 2.5 ? mePal2 : mePal3);',
+          '  }',
+          '#endif'].join('\n'));
+      el.dataset.shader = '1';
+    };
+    mat.customProgramCacheKey = () => 'me-sunref-1'; mat.needsUpdate = true;
+    applyMap();
+  }
+  const texFrom = cv => { const t = new Tex(cv); t.colorSpace = 'srgb'; t.needsUpdate = true; return t; };
+  /** Put on the globe what the current mode should show. The only place the globe's map changes after start. */
+  function applyMap() {
+    if (!shown && recentTex) { recentTex.tex.dispose(); recentTex = null; }   // an expired picture leaves the GPU too
+    if (!globe || !Tex) return;
+    let map = plainTex, on = 0;
+    if (mode === 'recent') {
+      if (shown) { if (!recentTex || recentTex.id !== shown.image.id) { if (recentTex) recentTex.tex.dispose(); recentTex = { id: shown.image.id, tex: texFrom(shown.canvas) }; } map = recentTex.tex; }
+    } else if (ref) { map = ref.tex; on = 1; U.meMask.value = ref.maskTex; }
+    U.meOn.value = on; U.meCraft.value = on && craftOn ? 1 : 0;
+    if (mat.map !== map) { mat.map = map; mat.needsUpdate = true; }
+    el.dataset.map = mode === 'recent' ? (shown ? 'recent:' + shown.image.id : 'plain') : (ref ? 'reference' : 'plain');
+    el.dataset.craft = U.meCraft.value ? '1' : '0';
+  }
+  function refWords() {
+    const s = refState;
+    state.textContent = s === 'ready' ? 'Reference composite — not the Sun now' : s === 'loading' ? 'Loading the reference picture…' : 'Reference picture unavailable';
+    if (s === 'ready') { const t = ref.src.time, a = t.first.slice(11, 19), b = t.last.slice(11, 19);
+      times.textContent = `Observed 1 June 2012, ${a} to ${b} UTC (a ${Math.round(t.span_s)}-second span between the three files’ start times), joined from three spacecraft. Not today’s Sun.`; }
+    else times.textContent = s === 'failed' ? refWhy : '';
+    const k = $('sg-craftrow'); if (k) k.hidden = s !== 'ready';
+  }
+  /** Load the reference pair for selection gen. One load at a time; 15 s for load, checks and preparation together. */
+  async function loadRef(gen) {
+    if (!REF || dead) return;
+    if (!Tex) { refState = 'loading'; tick(); return; }   // the globe is not ready yet; it calls again when it is
+    const ctl = new AbortController(); refCtl = ctl;
+    const t0 = performance.now(), timer = setTimeout(() => ctl.abort(), REF_WAIT_MS);
+    refState = 'loading'; refWhy = ''; applyMap(); tick();
+    try {
+      const res = await REF.prepare({ signal: ctl.signal, deadline: t0 + REF_WAIT_MS, Tex });
+      if (gen !== refGen || mode !== 'reference') { res.dispose(); return; }   // the reader has moved on: discard, never show
+      if (performance.now() - t0 > REF_WAIT_MS) { res.dispose(); throw new Error('it took longer than 15 seconds'); }
+      ref = res; refState = 'ready';
+    } catch (e) {
+      if (gen !== refGen) return;   // a newer selection owns the screen and the words
+      refState = 'failed';
+      refWhy = 'The reference picture could not be shown: ' + (ctl.signal.aborted ? 'it took longer than 15 seconds' : e.message) + '. Choose “Reference” again to retry, or choose the recent picture.';
+    } finally { clearTimeout(timer); if (refCtl === ctl) refCtl = null; }
+    if (gen === refGen) { applyMap(); tick(); }
+  }
+  /** A reader's selection. Every call is a new generation, in both directions. */
+  function setMode(m, keepView) {
+    if (dead || (m !== 'reference' && m !== 'recent') || (m === 'reference' && !REF)) return;
+    const gen = ++refGen;
+    if (refCtl) { refCtl.abort(); refCtl = null; }   // leaving (or re-choosing) cancels the load in flight
+    const moved = m !== mode; mode = m; el.dataset.mode = m;
+    for (const r of document.querySelectorAll('input[name="sg-mode"]')) r.checked = r.value === m;
+    $('sg-near').textContent = m === 'reference' ? 'Earth-facing side on 1 June 2012' : 'Earth-facing side';
+    if (m === 'recent') { if (!ref && refState === 'loading') refState = 'idle'; const cr = $('sg-craftrow'); if (cr) cr.hidden = true; tick(); applyMap(); }   // tick() first: the age rule before anything is shown
+    else if (ref) { refState = 'ready'; applyMap(); tick(); }
+    else loadRef(gen);
+    if (moved && globe && !keepView) { globe.pointOfView({ ...home(), altitude: alt() }, 0); show(); }
+  }
+  for (const r of document.querySelectorAll('input[name="sg-mode"]')) {
+    r.addEventListener('change', () => { if (r.checked && r.value !== mode) setMode(r.value); });   // mouse, touch and arrow keys
+    r.addEventListener('click', () => { if (r.value === 'reference' && mode === 'reference' && refState === 'failed') setMode('reference'); });   // retry: only on the reader's next selection
+  }
+  if ($('sg-craft')) $('sg-craft').addEventListener('change', e => { craftOn = e.target.checked; $('sg-key').hidden = !craftOn; applyMap(); });
+  if ($('sg-reset')) $('sg-reset').addEventListener('click', () => {
+    if ($('sg-craft')) { $('sg-craft').checked = false; craftOn = false; $('sg-key').hidden = true; }
+    const d = REF ? 'reference' : 'recent';
+    if (mode !== d || (d === 'reference' && refState === 'failed')) setMode(d, true);
+    applyMap(); if (globe) { globe.pointOfView(home(), 0); show(); } });
+  el.dataset.mode = mode;
+  if (mode === 'reference') $('sg-near').textContent = 'Earth-facing side on 1 June 2012';
+  Object.assign(window.SunGlobe, { mode: () => mode, setMode, refState: () => refState, craft: () => craftOn, home, REF_LNG, REF_B0,
+    mapOn: () => (U ? U.meOn.value : null), recentTexLive: () => !!recentTex, toGlobe: (x, y) => (globe ? globe.toGlobeCoords(x, y) : null),
+    _probe: () => (globe && U ? { globe, uniforms: U } : null) });   // test aid only (phase1/sun-reference-ui.test.cjs renders texel-index passes with it)
   Object.assign(window.SunGlobe, { view: () => globe ? globe.pointOfView() : null, point: (lat, lng) => set(lat, lng, alt()), shown: () => shown && { id: shown.image.id, geom: shown.geom, b0: shown.b0 }, tick, refresh, lights: () => globe ? globe.lights().map(l => l.type) : null, limit: () => limitS, offset: () => now() - Date.now(), now });
 })();
