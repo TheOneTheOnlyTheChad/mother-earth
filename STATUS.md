@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 30 Nov 2026
 
+## 30 Nov 13:20 UTC (clock reading) — **GPT's preview review of `sun-ref-ui`: REVISE (R1–R5); filed unchanged; D9 sent**
+- `reviews/2026-11-30-sun-ref-ui-preview-gpt-review.md` (Mac sha `08e93721…bcdc`, equal). Package 7/7 sums passed.
+- R1 (high): a failure while placing the reference map escapes `loadRef` — unhandled rejection, `refState` "ready" with a plain globe, textures kept; `texFrom` ownership too. R2 (medium): a failed picture or mask leaves its sibling fetch running (controller dropped without abort). R3: wording — adopted sphere and coronal line-of-sight caveat; plasma gap rows 13:00 22 Dec through 13:00 26 Dec inclusive, values resume 14:00; partial hour checked in sampled records only. R4: package the exact tested suites, builders, builder tests, assets, final break logs. R5: arc legibility and the clipped final-stop label — improve or Chad accepts.
+- D9: Chad's note went to `jinmeng@lmsal.com` at 12:37:11 UTC (GPT read the sent message); recorded in the D9 file. Separate from the technical verdict.
+- Next: Chad's go for rev 2 and his R5 call. Nothing merged or deployed.
+
 ## 30 Nov 12:58 UTC (clock reading) — **Sun branch preview on `sun-ref-ui` for GPT's review; D9 (b) chosen. Not merged, not deployed**
 - Chad: "Go: Sun branch build per SUN-STEP2-VALIDATION-AND-PROPOSAL rev 2 with GPT's two qualifications. D3a ex2, D3b which-spacecraft toggle, D7 Reference default, D8 arc. … Branch preview only; no merge, deployment or hub change."
 - Built: reference composite globe (default), which-spacecraft toggle, Reset, recent mode unchanged in behaviour; "What Parker measured" charts with the hour arc. Builders reproduce byte for byte; builder tests 14/14.

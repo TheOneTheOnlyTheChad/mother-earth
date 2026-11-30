@@ -77,6 +77,6 @@ Cape Town
 
 ## Record of sending (Chad fills in, or tells Claude)
 
-- **Sent by Chad, 30 Nov 2026** (his word in chat: "email has been sent already"; GPT found the contact details for him). Recipient and exact send time: not yet given to Claude; to be filled from Chad's sent mail. Reply: none needed (not required by the terms).
+- **Sent by Chad:** to `jinmeng@lmsal.com` (the AIA program's general-information contact named on the AIA Contact Us page), 30 Nov 2026 14:37:11 SAST = 12:37:11 UTC, subject "SDO/AIA Rule 9 notice — reprojected AIA 193 Å image in a personal, non-commercial visualisation". Recipient and time as GPT read them from the sent Gmail message (`reviews/2026-11-30-sun-ref-ui-preview-gpt-review.md`, "Separate D9 record"); Chad confirmed sending in chat. This records notification only — not a reply, not endorsement. Reply: none needed (not required by the terms).
 - The release record can cite this as D9 done; it remains separate from the technical review and from any Approve line.
 - Release records will cite this file for D9. The release itself still needs its own technical review and Chad's Approve line.
