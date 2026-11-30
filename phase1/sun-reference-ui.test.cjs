@@ -12,7 +12,9 @@
  *  F. recent picture: its age rule runs while Reference is shown or loading; a recent load never changes the reference globe
  *  G. keyboard, focus, reduced motion, 360 px, no WebGL
  * Run: node phase1/sun-reference-ui.test.cjs [base-url]   (the site served at base-url)
- * BREAK=no-shader|linear-mask|no-rewrite|mirror|lng-offset|no-gen|no-abort|no-deadline|hidden-no-expiry|recent-paints|reset-default must each fail
+ *  H. failure paths (rev 2): map placement and texture configuration failures contained and freed once; a failed file cancels its sibling
+ * BREAK=no-shader|linear-mask|no-rewrite|mirror|lng-offset|no-gen|no-abort|no-deadline|hidden-no-expiry|recent-paints|reset-default|
+ *   no-contain|old-texfrom|no-inner-abort|no-sibling-abort|no-bitmap-close must each fail
  * (no-gen takes away the cancel as well; see BREAKS). */
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path'); const crypto = require('crypto');
 const BASE = process.argv[2] || 'http://127.0.0.1:8899'; const BREAK = process.env.BREAK || '';
@@ -36,6 +38,12 @@ const BREAKS = {
   'hidden-no-expiry': ['sunglobe.js', '    if (shown && !valid(shown.image)) {', "    if (mode === 'recent' && shown && !valid(shown.image)) {"],
   'recent-paints': ['sunglobe.js', "    if (mode === 'recent') {\n      if (shown) {", "    if (mode === 'recent' || shown) {\n      if (shown) {"],
   'reset-default': ['sunglobe.js', "const d = REF ? 'reference' : 'recent';", "const d = 'recent';"],
+  // rev 2 (GPT R1, R2): the old faults, restored
+  'no-contain': ['sunglobe.js', "    } catch (e) {\n      try { place(plainTex, stubTex, 0); } catch (_) {}", "    } catch (e) {\n      throw e;\n      try { place(plainTex, stubTex, 0); } catch (_) {}"],
+  'old-texfrom': ['sunglobe.js', "const texFrom = cv => { const t = new Tex(cv); try { t.colorSpace = 'srgb'; t.needsUpdate = true; return t; } catch (e) { t.dispose(); throw e; } };", "const texFrom = cv => { const t = new Tex(cv); t.colorSpace = 'srgb'; t.needsUpdate = true; return t; };"],
+  'no-inner-abort': ['sunref.js', "      inner.abort(); if (signal) signal.removeEventListener('abort', relay);", "      if (signal) signal.removeEventListener('abort', relay);"],
+  'no-sibling-abort': ['sunref.js', "      inner.abort(); if (signal) signal.removeEventListener('abort', relay);", "      if (signal) signal.removeEventListener('abort', relay);", ''],
+  'no-bitmap-close': ['sunref.js', "try { b.close(); st.closed++; } catch (_) {}", "try { st.closed += 0; } catch (_) {}"],
 };
 if (BREAK && !(BREAK in BREAKS)) { console.log('FAIL unknown break ' + BREAK); process.exit(1); }
 let pass = 0, fail = 0;
@@ -45,8 +53,12 @@ const PLAIN = [38, 43, 51], CRAFT = { 1: [240, 170, 60], 2: [90, 160, 255], 3: [
 
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const js = name => { let s = fs.readFileSync(path.join(ROOT, name), 'utf8'); if (BREAK && BREAKS[BREAK][0] === name) { const [, ...pairs] = BREAKS[BREAK];
-    for (let k = 0; k < pairs.length; k += 2) { const a = pairs[k], c = pairs[k + 1]; if (!s.includes(a)) { console.log('FAIL break did not apply: ' + BREAK); process.exit(1); } s = s.split(a).join(c); } } return s; };
+  const EXTRA = { 'no-sibling-abort': ['sunglobe.js', 'finally { clearTimeout(timer); if (!ctl.signal.aborted) ctl.abort();', 'finally { clearTimeout(timer);'] };   // a second file for one break
+  const applied = new Set();
+  const js = name => { let s = fs.readFileSync(path.join(ROOT, name), 'utf8');
+    for (const spec of [BREAK && BREAKS[BREAK], BREAK && EXTRA[BREAK]]) { if (!spec || spec[0] !== name) continue; const [, ...pairs] = spec;
+      for (let k = 0; k + 1 < pairs.length; k += 2) { const a = pairs[k], c = pairs[k + 1]; if (!s.includes(a)) { console.log('FAIL break did not apply: ' + BREAK); process.exit(1); } s = s.split(a).join(c); applied.add(name + ':' + k); } }
+    return s; };
   /** opt: w, noGL, clock, asset: { name: { delay, status, body } }, srcSha (pinned SOURCE sha override), hubImage */
   const mk = async (opt = {}) => {
     const ctx = await b.newContext({ viewport: { width: opt.w || 1000, height: 1000 }, reducedMotion: 'reduce' });
@@ -147,7 +159,7 @@ const PLAIN = [38, 43, 51], CRAFT = { 1: [240, 170, 60], 2: [90, 160, 255], 3: [
     const times = await T(o, '#sg-times');
     ok('A times: 1 June 2012, 00:05:30 to 00:06:09 UTC, a 38-second span, three spacecraft, not today', /1 June 2012, 00:05:30 to 00:06:09 UTC/.test(times) && /38-second span/.test(times) && /three spacecraft/.test(times) && /Not today’s Sun/.test(times), times);
     const notes = await o.p.evaluate(() => document.querySelector('#sun-globe').textContent.replace(/\s+/g, ' '));
-    for (const w of ['Reference composite — not the Sun now.', 'SDO/AIA, 193 Å', 'EUVI, 195 Å', 'corona at about 1.5 million K; the recent mode shows the visible surface', 'EUV pictures for viewing; not calibrated brightness', '× 2.71 and × 2.45', 'false colour', 'drawn plain', '272.86°'])
+    for (const w of ['Reference composite — not the Sun now.', 'SDO/AIA, 193 Å', 'EUVI, 195 Å', 'corona at about 1.5 million K; the recent mode shows the visible surface', 'EUV pictures for viewing; not calibrated brightness', '× 2.71 and × 2.45', 'false colour', 'drawn plain', '272.86°', 'viewing convention: not a reconstructed surface and not a temperature map', 'left as gaps'])
       ok('A help text says: ' + w, notes.includes(w));
     ok('A readout names the source under the centre (SDO from Earth\'s side) and Carrington longitude 273°', /Carrington longitude 273° · from SDO\/AIA 193 Å/.test(await T(o, '#sg-read')), await T(o, '#sg-read'));
     ok('A the which-spacecraft toggle is offered, off by default, key hidden', await o.p.isVisible('#sg-craft') && !(await o.p.isChecked('#sg-craft')) && await o.p.isHidden('#sg-key'));
@@ -353,6 +365,73 @@ const PLAIN = [38, 43, 51], CRAFT = { 1: [240, 170, 60], 2: [90, 160, 255], 3: [
     ok('F2 a recent picture that lands while Reference is loading does not paint the globe', f2.st === 'loading' && f2.map === 'plain' && f2.img === 'A', f2);
     o.hub.meta = null; await o.p.clock.fastForward(2 * 3600000 + 60000); await o.p.waitForTimeout(300);
     ok('F2 its limit passes while Reference is loading: dropped', (await o.p.evaluate(() => SunGlobe.shown())) === null);
+    await o.ctx.close();
+  }
+
+  // ---------- H. failure paths at the boundaries this code controls (rev 2: GPT R1, R2)
+  /** In-page fault hooks, installed before the page's scripts: texture constructions and disposals counted on the library's own
+   * Texture class; window.__fail.cfg makes setting an sRGB colour space throw; window.__fail.map makes binding a 2048-wide canvas
+   * texture to the globe's material throw; unhandled rejections and errors are recorded. */
+  const FAULTS = () => { window.__fail = { cfg: false, map: false }; window.__tx = { made: 0, freed: 0 }; window.__unhandled = [];
+    addEventListener('unhandledrejection', e => window.__unhandled.push(String(e.reason && e.reason.message || e.reason)));
+    addEventListener('error', e => window.__unhandled.push(String(e.message)));
+    const iv = setInterval(() => { const P = window.SunGlobe && SunGlobe._probe && SunGlobe._probe(); if (!P) return; clearInterval(iv);
+      const mat = P.globe.globeMaterial(), Tex = mat.map.constructor, proto = Tex.prototype;
+      if (!proto.__hooked) { proto.__hooked = true; const d = proto.dispose; proto.dispose = function () { if (!this.__gone) { this.__gone = true; window.__tx.freed++; } return d.call(this); };
+        Object.defineProperty(proto, 'colorSpace', { configurable: true, get() { return this.__cs; }, set(v) { if (this.__cs === undefined) window.__tx.made++; if (v === 'srgb' && window.__fail.cfg) { this.__cs = this.__cs || ''; throw new Error('injected colour-space failure'); } this.__cs = v; } }); }
+      let m = mat.map; Object.defineProperty(mat, 'map', { configurable: true, get() { return m; }, set(v) { if (window.__fail.map && v && v.image && v.image.width === 2048 && v.image.tagName === 'CANVAS') throw new Error('injected map placement failure'); m = v; } });
+      window.__hooked = true; }, 5); };
+  const mkF = async opt => { const o = await mk(opt); await o.p.addInitScript(FAULTS); return o; };
+  const hooked = o => o.p.waitForFunction(() => window.__hooked === true, null, { timeout: 30000 }).catch(() => {});
+  { // H1 reference placement fails: contained, coherent, freed once, no unhandled rejection; retry works
+    const A = { [SRC.mask.file]: { delay: 2500 } }, o = await mkF({ asset: A }); await open(o); await hooked(o);
+    await o.p.evaluate(() => { window.__fail.map = true; });
+    await settled(o); await o.p.waitForTimeout(400);
+    const r = await o.p.evaluate(() => ({ st: SunGlobe.refState(), words: document.getElementById('sg-state').textContent, why: document.getElementById('sg-times').textContent, map: document.getElementById('sg-globe').dataset.map, on: SunGlobe.mapOn(), stats: SunRef.stats(), un: window.__unhandled }));
+    ok('H1 placement failure: state "failed", "Reference picture unavailable" with the reason, plain globe, mask off', r.st === 'failed' && r.words === 'Reference picture unavailable' && /could not be placed on the globe: injected map placement failure/.test(r.why) && r.map === 'plain' && r.on === 0, r);
+    ok('H1 …both prepared textures freed exactly once (made 2, freed 2), bitmaps closed, and no unhandled rejection', r.stats.made === 2 && r.stats.freed === 2 && r.stats.live === 0 && r.stats.openBitmaps === 0 && r.un.length === 0, r);
+    await o.p.evaluate(() => { window.__fail.map = false; }); A[SRC.mask.file].delay = 0;
+    await o.p.click('input[name="sg-mode"][value="reference"]'); await settled(o); await o.p.waitForTimeout(300);
+    ok('H1 the next selection retries and shows the reference', (await o.p.evaluate(() => SunGlobe.refState())) === 'ready' && (await o.p.evaluate(() => document.getElementById('sg-globe').dataset.map)) === 'reference' && (await stats(o)).live === 2);
+    await o.ctx.close();
+  }
+  { // H2 texture configuration fails inside the loader: textures made are freed, bitmaps closed
+    const A = { [SRC.mask.file]: { delay: 2500 } }, o = await mkF({ asset: A }); await open(o); await hooked(o);
+    await o.p.evaluate(() => { window.__fail.cfg = true; });
+    await settled(o); await o.p.waitForTimeout(300);
+    const r = await o.p.evaluate(() => ({ st: SunGlobe.refState(), why: document.getElementById('sg-times').textContent, stats: SunRef.stats(), un: window.__unhandled }));
+    ok('H2 a texture that fails while being configured: "failed" with the reason, and the loader frees what it made (live 0, bitmaps closed)', r.st === 'failed' && /injected colour-space failure/.test(r.why) && r.stats.made >= 1 && r.stats.live === 0 && r.stats.openBitmaps === 0 && r.un.length === 0, r);
+    await o.ctx.close();
+  }
+  { // H3 the recent picture's texture fails while being configured: freed from construction; plain globe; not retried every tick
+    const SEP = Date.UTC(2026, 8, 8, 11, 0, 0), o = await mkF({ clock: SEP + 3600000 });
+    await o.p.goto(BASE + '/sources.html', { waitUntil: 'domcontentloaded' }); o.hub.image = await paintSun(o.p); o.hub.meta = recentMeta('A', SEP);
+    await open(o); await settled(o); await hooked(o);
+    await o.p.waitForFunction(() => document.getElementById('sg-globe').dataset.image === 'A', null, { timeout: 25000 }).catch(() => {});
+    const before = await o.p.evaluate(() => ({ ...window.__tx }));
+    await o.p.evaluate(() => { window.__fail.cfg = true; }); await o.p.click('input[name="sg-mode"][value="recent"]'); await o.p.waitForTimeout(400);
+    await o.p.evaluate(() => SunGlobe.tick()); await o.p.evaluate(() => SunGlobe.tick());
+    const r = await o.p.evaluate(() => ({ tx: { ...window.__tx }, map: document.getElementById('sg-globe').dataset.map, live: SunGlobe.recentTexLive(), st: document.getElementById('sg-state').textContent, t: document.getElementById('sg-times').textContent, un: window.__unhandled }));
+    ok('H3 recent texture fails while being configured: plain globe, "No recent picture" with the reason, the texture freed (made = freed), tried once only', r.map === 'plain' && !r.live && r.st === 'No recent picture' && /could not be placed on the globe here: injected colour-space failure/.test(r.t) && r.tx.made - before.made === 1 && r.tx.freed - before.freed === 1 && r.un.length === 0, { before, r });
+    await o.ctx.close();
+  }
+  { // H4 one file of the pair fails: its sibling request is cancelled, in both orders; late responses change nothing
+    for (const [name, fast, slow] of [['picture fails, mask pending', SRC.texture.file, SRC.mask.file], ['mask fails, picture pending', SRC.mask.file, SRC.texture.file]]) {
+      const A = { [fast]: { status: 404 }, [slow]: { delay: 5000 } }, o = await mk({ asset: A }); const aborted = []; o.ctx.on('requestfailed', q => { if (q.url().includes(slow)) aborted.push(q.failure() && q.failure().errorText); });
+      await open(o); await settled(o); await o.p.waitForTimeout(700);
+      const r1 = { aborted: [...aborted], st: await o.p.evaluate(() => SunGlobe.refState()), stats: await stats(o) };
+      await o.p.waitForTimeout(5000);
+      ok(`H4 ${name}: the sibling request is cancelled at once (net::ERR_ABORTED) and nothing is left (live 0, bitmaps closed)`, r1.st === 'failed' && r1.aborted.length === 1 && /ABORTED/.test(r1.aborted[0]) && r1.stats.live === 0 && r1.stats.openBitmaps === 0, r1);
+      ok(`H4 ${name}: after the sibling's would-be arrival nothing changed`, (await o.p.evaluate(() => SunGlobe.refState())) === 'failed' && (await stats(o)).live === 0 && (await T(o, '#sg-state')) === 'Reference picture unavailable');
+      await o.ctx.close();
+    }
+    // the loader on its own (no caller signal): its own controller cancels the sibling
+    const A = { [SRC.texture.file]: { status: 404 }, [SRC.mask.file]: { delay: 5000 } }, o = await mk({ asset: A }); const aborted = [];
+    o.ctx.on('requestfailed', q => { if (q.url().includes(SRC.mask.file)) aborted.push(q.failure() && q.failure().errorText); });
+    await open(o); await settled(o); await o.p.waitForTimeout(700); aborted.length = 0;
+    const r = await o.p.evaluate(async () => { const Tex = SunGlobe._probe().globe.globeMaterial().map.constructor; try { await SunRef.prepare({ deadline: performance.now() + 15000, Tex }); return 'resolved'; } catch (e) { return e.message; } });
+    await o.p.waitForTimeout(700);
+    ok('H4 SunRef.prepare called with no signal: the failed pair still cancels its sibling', /could not be loaded/.test(r) && aborted.length === 1 && /ABORTED/.test(aborted[0]) && (await stats(o)).openBitmaps === 0, { r, aborted });
     await o.ctx.close();
   }
 

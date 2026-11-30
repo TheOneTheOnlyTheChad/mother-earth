@@ -70,7 +70,7 @@ const T0 = Date.UTC(2024, 11, 22), HOUR = 3600000;
     ok('A opens at the drawing\'s own default time (24 Dec 12:00): row 60, arc 360–366', st.kind === 'example' && st.i === 360 && d.row === '60' && d.arc === '360-366', { st, d });
     ok('A state says "Historical example: 22–27 Dec 2024"', /^Historical example: 22–27 Dec 2024/.test(await o.p.textContent('#pd-state')));
     const help = await o.p.textContent('#parker-data .cscale');
-    ok('A help text: hourly averages, hour starts at its time, gap reason not stated, partial hour, not attached to a current position', /Each value belongs to the hour that starts at its time/.test(help) && /reason is not stated in the product/.test(help) && /about 13 minutes/.test(help) && /no value is attached to a current position/.test(help));
+    ok('A help text: hourly averages, hour starts at its time, gap reason not stated, partial hour, not attached to a current position', /Each value belongs to the hour that starts at its time/.test(help) && /reason is not stated in the product/.test(help) && /about 13 minutes of data/.test(help) && /through 13:00 on 26 December \(inclusive\)/.test(help) && /values resume with the 14:00 row on 26 December/.test(help) && /we did not check every plasma quantity/.test(help) && /no value is attached to a current position/.test(help));
     ok('A no page errors', o.errs.length === 0, o.errs);
     await o.ctx.close();
   }

@@ -119,6 +119,7 @@
   const REF = window.SunRef || null, REF_LNG = REF ? REF.EARTH_CARRINGTON - 180 : 0;
   let mode = REF ? 'reference' : 'recent', craftOn = false, Tex = null, mat = null, plainTex = null, U = null, recentTex = null;
   let ref = null /* committed reference: { tex, maskTex, mask, src, dispose } */, refGen = 0, refCtl = null, refState = REF ? 'loading' : 'none', refWhy = '';
+  let stubTex = null /* the mask uniform's 1 x 1 placeholder */, badRecent = null /* id of a recent picture that could not be placed */;
   // Clock: the hub's time at the last pointer read, plus elapsed time here (see the header). Before any read: the device clock.
   let sync = null /* { hub, perf, wall } */;
   const now = () => sync ? sync.hub + Math.max(performance.now() - sync.perf, Date.now() - sync.wall, 0) : Date.now();
@@ -148,7 +149,7 @@
       applyMap();
     }
     if (mode === 'reference') { refWords(); el.dataset.image = shown ? shown.image.id : ''; }
-    else if (shown) { const im = shown.image;
+    else if (shown && badRecent !== shown.image.id) { const im = shown.image;
       state.textContent = 'The Sun · drag to turn, or use the buttons';
       times.textContent = `File updated at ${utc(Date.parse(im.file_updated))} (${ageText(Math.max(0, ageS(im)))}). Retrieved by our hub at ${utc(Date.parse(im.retrieved_at))}. The file does not state when the Sun was observed.`;
       el.dataset.image = im.id; }
@@ -231,7 +232,7 @@
   /** Once globe.gl has its first (plain) texture: take its Texture class, and teach the globe's material the categorical mask. */
   function hook() {
     mat = globe.globeMaterial(); plainTex = mat.map; Tex = plainTex.constructor;
-    const one = document.createElement('canvas'); one.width = one.height = 1; const stub = new Tex(one); stub.needsUpdate = true;
+    const one = document.createElement('canvas'); one.width = one.height = 1; const stub = new Tex(one); stub.needsUpdate = true; stubTex = stub;
     const C = REF ? REF.CRAFT : { 1: [0, 0, 0], 2: [0, 0, 0], 3: [0, 0, 0] };
     U = { meOn: { value: 0 }, meCraft: { value: 0 }, meMask: { value: stub }, mePlain: { value: vec(PLAIN) }, mePal1: { value: vec(C[1]) }, mePal2: { value: vec(C[2]) }, mePal3: { value: vec(C[3]) } };
     mat.onBeforeCompile = sh => {
@@ -251,19 +252,38 @@
     mat.customProgramCacheKey = () => 'me-sunref-1'; mat.needsUpdate = true;
     applyMap();
   }
-  const texFrom = cv => { const t = new Tex(cv); t.colorSpace = 'srgb'; t.needsUpdate = true; return t; };
-  /** Put on the globe what the current mode should show. The only place the globe's map changes after start. */
+  /** A texture this file owns from the moment it is constructed: if configuring it fails, it is freed before the error goes on. */
+  const texFrom = cv => { const t = new Tex(cv); try { t.colorSpace = 'srgb'; t.needsUpdate = true; return t; } catch (e) { t.dispose(); throw e; } };
+  /** Bind map, mask and switches on the globe's material. */
+  function place(map, mask, on) { U.meMask.value = mask; U.meOn.value = on; U.meCraft.value = on && craftOn ? 1 : 0; if (mat.map !== map) { mat.map = map; mat.needsUpdate = true; } }
+  /** Put on the globe what the current mode should show. The only place the globe's map changes after start. Never throws: if making or
+   * binding a texture fails, the globe is put back to the plain body with the mask off, and only then is the failed picture withdrawn
+   * (reference: state "failed" with the reason; recent: that picture is not tried again) and its textures freed, once. Returns true when
+   * what the mode asks for is on the globe. (A setter returning is not a measured GPU upload; the upload happens at the next render.) */
   function applyMap() {
     if (!shown && recentTex) { recentTex.tex.dispose(); recentTex = null; }   // an expired picture leaves the GPU too
-    if (!globe || !Tex) return;
-    let map = plainTex, on = 0, what = 'plain';   // what: the name of the texture actually put on the globe (data-map)
-    if (mode === 'recent') {
-      if (shown) { if (!recentTex || recentTex.id !== shown.image.id) { if (recentTex) recentTex.tex.dispose(); recentTex = { id: shown.image.id, tex: texFrom(shown.canvas) }; } map = recentTex.tex; what = 'recent:' + shown.image.id; }
-    } else if (ref) { map = ref.tex; on = 1; U.meMask.value = ref.maskTex; what = 'reference'; }
-    U.meOn.value = on; U.meCraft.value = on && craftOn ? 1 : 0;
-    if (mat.map !== map) { mat.map = map; mat.needsUpdate = true; }
-    el.dataset.map = what;
-    el.dataset.craft = U.meCraft.value ? '1' : '0';
+    if (!globe || !Tex) return true;
+    let map = plainTex, on = 0, what = 'plain', mask = stubTex;   // what: the name of the texture actually put on the globe (data-map)
+    try {
+      if (mode === 'recent') {
+        if (shown && badRecent !== shown.image.id) {
+          if (!recentTex || recentTex.id !== shown.image.id) { if (recentTex) { recentTex.tex.dispose(); recentTex = null; } recentTex = { id: shown.image.id, tex: texFrom(shown.canvas) }; }
+          map = recentTex.tex; what = 'recent:' + shown.image.id; }
+      } else if (ref) { map = ref.tex; mask = ref.maskTex; on = 1; what = 'reference'; }
+      place(map, mask, on);
+      el.dataset.map = what; el.dataset.craft = U.meCraft.value ? '1' : '0';
+      return true;
+    } catch (e) {
+      try { place(plainTex, stubTex, 0); } catch (_) {}   // a coherent plain globe first
+      el.dataset.map = 'plain'; el.dataset.craft = '0';
+      const why = e && e.message ? e.message : String(e);
+      if (mode === 'reference' && ref) { const r = ref; ref = null; refState = 'failed';
+        refWhy = 'The reference picture could not be placed on the globe: ' + why + '. Choose “Reference” again to retry, or choose the recent picture.';
+        r.dispose(); }   // detached above; freed once (dispose is idempotent)
+      else if (mode === 'recent' && shown) { badRecent = shown.image.id; if (recentTex) { recentTex.tex.dispose(); recentTex = null; }
+        note = 'A picture is on the hub but could not be placed on the globe here: ' + why + '.'; }
+      return false;
+    }
   }
   function refWords() {
     const s = refState;
@@ -284,13 +304,14 @@
       const res = await REF.prepare({ signal: ctl.signal, deadline: t0 + REF_WAIT_MS, Tex });
       if (gen !== refGen || mode !== 'reference') { res.dispose(); return; }   // the reader has moved on: discard, never show
       if (performance.now() - t0 > REF_WAIT_MS) { res.dispose(); throw new Error('it took longer than 15 seconds'); }
-      ref = res; refState = 'ready';
+      ref = res; refState = 'ready';   // provisional: placement is part of the load, and applyMap withdraws both on failure
+      applyMap();
     } catch (e) {
       if (gen !== refGen) return;   // a newer selection owns the screen and the words
       refState = 'failed';
       refWhy = 'The reference picture could not be shown: ' + (ctl.signal.aborted ? 'it took longer than 15 seconds' : e.message) + '. Choose “Reference” again to retry, or choose the recent picture.';
-    } finally { clearTimeout(timer); if (refCtl === ctl) refCtl = null; }
-    if (gen === refGen) { applyMap(); tick(); }
+    } finally { clearTimeout(timer); if (!ctl.signal.aborted) ctl.abort(); if (refCtl === ctl) refCtl = null; }   // whatever happened, nothing of this load is left running
+    if (gen === refGen) { if (refState !== 'ready') applyMap(); tick(); }
   }
   /** A reader's selection. Every call is a new generation, in both directions. */
   function setMode(m, keepView) {

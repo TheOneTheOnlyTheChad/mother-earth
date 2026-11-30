@@ -17,7 +17,7 @@
   const NAMES = { 1: 'SDO/AIA 193 Å', 2: 'STEREO-A/EUVI 195 Å', 3: 'STEREO-B/EUVI 195 Å' };
   const CRAFT = { 1: [240, 170, 60], 2: [90, 160, 255], 3: [120, 220, 140] };   // the which-spacecraft colours (ex4)
   const EARTH_CARRINGTON = 272.86, EARTH_MS = Date.UTC(2012, 5, 1, 0, 6, 0);    // SDO's disc centre at 00:06 UTC (SOURCE.json earth_view)
-  const st = { started: 0, ok: 0, failed: 0, made: 0, freed: 0 };
+  const st = { started: 0, ok: 0, failed: 0, made: 0, freed: 0, bitmaps: 0, closed: 0 };
 
   const hex = buf => crypto.subtle.digest('SHA-256', buf).then(d => [...new Uint8Array(d)].map(b => b.toString(16).padStart(2, '0')).join(''));
   const canvas = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; };
@@ -27,24 +27,28 @@
   async function prepare({ signal, deadline, Tex }) {
     st.started++;
     const bitmaps = [], made = []; let handed = false;
+    // this load's own controller, tied to the caller's: aborted in finally, so when one file of the pair fails (or anything else does),
+    // its sibling request is cancelled too and nothing of this load stays in flight
+    const inner = new AbortController(), relay = () => inner.abort();
+    if (signal) { if (signal.aborted) inner.abort(); else signal.addEventListener('abort', relay, { once: true }); }
     const step = () => {
-      if (signal && signal.aborted) throw new Error('cancelled');
+      if (inner.signal.aborted) throw new Error('cancelled');
       if (performance.now() > deadline) throw new Error('it took longer than 15 seconds');
     };
     const tex = img => { const t = new Tex(img); made.push(t); st.made++; return t; };
     try {
       step();
-      const sb = await get('SOURCE.json', signal); step();
+      const sb = await get('SOURCE.json', inner.signal); step();
       if (await hex(sb) !== SOURCE_SHA) throw new Error('its description file failed its integrity check');
       const src = JSON.parse(new TextDecoder().decode(sb));
       if (!src || src.schema !== 1 || src.kind !== 'sun-reference' || !src.texture || !src.mask || src.texture.w !== W || src.texture.h !== H || src.mask.w !== W || src.mask.h !== H) throw new Error('its description file is not in the expected form');
-      const [tb, mb] = await Promise.all([get(src.texture.file, signal), get(src.mask.file, signal)]); step();
+      const [tb, mb] = await Promise.all([get(src.texture.file, inner.signal), get(src.mask.file, inner.signal)]); step();
       if (await hex(tb) !== src.texture.sha256) throw new Error('the picture failed its integrity check');
       if (await hex(mb) !== src.mask.sha256) throw new Error('the source mask failed its integrity check');
       step();
       const opt = { colorSpaceConversion: 'none', premultiplyAlpha: 'none' };
-      const pic = await createImageBitmap(new Blob([tb], { type: 'image/jpeg' }), opt); bitmaps.push(pic); step();
-      const msk = await createImageBitmap(new Blob([mb], { type: 'image/png' }), opt); bitmaps.push(msk); step();
+      const pic = await createImageBitmap(new Blob([tb], { type: 'image/jpeg' }), opt); bitmaps.push(pic); st.bitmaps++; step();
+      const msk = await createImageBitmap(new Blob([mb], { type: 'image/png' }), opt); bitmaps.push(msk); st.bitmaps++; step();
       if (pic.width !== W || pic.height !== H || msk.width !== W || msk.height !== H) throw new Error('the picture or its mask is not 2048 × 1024');
       // the mask, read exactly: one value per texel, 0..3, grey and opaque
       const mc = canvas(), mg = mc.getContext('2d', { willReadFrequently: true }); mg.drawImage(msk, 0, 0);
@@ -75,7 +79,8 @@
       st.failed++;
       throw e;
     } finally {
-      for (const b of bitmaps) { try { b.close(); } catch (_) {} }
+      inner.abort(); if (signal) signal.removeEventListener('abort', relay);
+      for (const b of bitmaps) { try { b.close(); st.closed++; } catch (_) {} }
     }
   }
 
@@ -85,5 +90,5 @@
     const c = ((lng + 180) % 360 + 360) % 360, i = Math.min(W - 1, Math.floor(c / 360 * W)), j = Math.min(H - 1, Math.max(0, Math.floor((90 - lat) / 180 * H)));
     return mask[j * W + i];
   }
-  window.SunRef = { prepare, categoryAt, NAMES, CRAFT, PLAIN, W, H, EARTH_CARRINGTON, EARTH_MS, SOURCE_SHA, stats: () => ({ ...st, live: st.made - st.freed }) };
+  window.SunRef = { prepare, categoryAt, NAMES, CRAFT, PLAIN, W, H, EARTH_CARRINGTON, EARTH_MS, SOURCE_SHA, stats: () => ({ ...st, live: st.made - st.freed, openBitmaps: st.bitmaps - st.closed }) };
 })();
