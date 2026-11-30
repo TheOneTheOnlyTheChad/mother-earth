@@ -17,7 +17,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 PINS = {  # filled in from _source-data/sun-additions-b/CHECKPOINTS.md as each file passes its checkpoint
+    'psp_isois-epihi_l2-het-rates3600_20241222_v27.cdf': '8c7a58da6999cc8b7e537cee194d767bd4501ecfc29f01f46c652024930ea8b1',
+    'psp_isois-epihi_l2-het-rates3600_20241223_v27.cdf': 'd9567facc45b53a57e9581f3db7bde259ea49bf1cc874c709528ef09a28dc5cc',
     'psp_isois-epihi_l2-het-rates3600_20241224_v27.cdf': '798fb161084bc750275e8e16a588762cef26f36933c6ceb298be93d18d435496',
+    'psp_isois-epihi_l2-het-rates3600_20241225_v27.cdf': 'b0959826bad0345402cd952facb39e818fc6c60c7344acca0e4347be4f7f1fd5',
+    'psp_isois-epihi_l2-het-rates3600_20241226_v27.cdf': '48a556d5da97872b8a45a2f43b4a369365e0c6c1fa8cc8706d93acdaac8a3075',
 }
 BIN, EDGES = 3, (11.3137, 13.4544)                 # product metadata (H_ENERGY ± deltas), MeV
 T0 = datetime(2024, 12, 22, tzinfo=timezone.utc)   # first COHO hour

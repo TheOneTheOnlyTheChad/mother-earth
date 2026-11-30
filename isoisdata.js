@@ -16,7 +16,7 @@
   const WORDS = { u: 'unavailable (fill, or a team flag of 64 or more)', '-': 'no IS☉IS record for this hour in the files used', i: 'team flag (informational)', c: 'caution (team flag)',
     z: '0 counts', n: 'not plottable on this scale (nonpositive value)' };
   let data = null;
-  const fmt = v => v.toExponential(2).replace('e', '×10^').replace(/\^\+?(-?\d+)/, (m, e) => '<sup>' + e + '</sup>');
+  const fmt = v => { const [m, e] = v.toExponential(2).split('e'); return +e === 0 ? m : `${m}×10<sup>${+e}</sup>`; };
   async function load() {
     const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), WAIT_MS);
     try { const r = await fetch(FILE, { signal: ctl.signal, cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status);
