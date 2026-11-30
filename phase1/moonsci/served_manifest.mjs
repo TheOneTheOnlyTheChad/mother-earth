@@ -1,4 +1,9 @@
-/* Sun reference globe and Parker measurements (release candidate, sun-ref-ui, 30 Nov 2026): the current served-file manifest, pinned path by
+/* Sun additions A, radial proton temperature (release candidate, sun-temp-rc, 30 Nov 2026): the same 68 paths as the released Sun reference
+ * manifest (reviews/evidence/2026-11-30-sun-ref-manifest.json, kept unchanged as its own record), with parkerdata.js, sun.html, sunref.css,
+ * sources.html and assets/sun/parker-coho-2024-12-22_27.json changed.
+ *   node phase1/moonsci/served_manifest.mjs           write reviews/evidence/2026-11-30-sun-temp-manifest.json from this tree
+ *   node phase1/moonsci/served_manifest.mjs --check   exit 1 unless the manifest equals this tree exactly
+ * Earlier header, kept: Sun reference globe and Parker measurements (release candidate, sun-ref-ui, 30 Nov 2026): the current served-file manifest, pinned path by
  * path: the 61 paths of the Moon 12b manifest (reviews/evidence/2026-11-30-moon-lolapts-manifest.json, kept unchanged as its own record) plus
  * three new root page files (sunref.js, sunref.css, parkerdata.js) and the four files of assets/sun/, with sun.html, sunglobe.js, craft.js
  * and sources.html changed.
@@ -31,7 +36,7 @@
  * assets/moon/lola/ldem8-v31-m-R1.i16.gz and ldem8-v31-colour-R1.png (the released V3.0 ldem4-* files stay listed: they remain served), and
  * (12b) the laser-return file assets/moon/lola/lolapts2-132161507-s28-R1.bin.gz (drawn by moonpts.js, a root file). */
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url';
-const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..'), OUT = path.join(root, 'reviews/evidence/2026-11-30-sun-ref-manifest.json');
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..'), OUT = path.join(root, 'reviews/evidence/2026-11-30-sun-temp-manifest.json');
 const roots = fs.readdirSync(root).filter(f => /\.(html|js|css)$/.test(f) && fs.statSync(path.join(root, f)).isFile()).sort();
 const extra = ['assets/tides/SOURCE.json', 'assets/tides/earth-2026-06-22.jpg', 'assets/tides/sun-2026-11-25.jpg', 'assets/moon/lroc_color_2k.jpg',
   'assets/moon/lola/SOURCE.json', 'assets/moon/lola/ldem4-colour-R1.png', 'assets/moon/lola/ldem4-m-R1.i16.gz', 'assets/moon/lola/ldem8-v31-colour-R1.png', 'assets/moon/lola/ldem8-v31-m-R1.i16.gz', 'assets/moon/lola/lolapts2-132161507-s28-R1.bin.gz',
@@ -41,13 +46,13 @@ const extra = ['assets/tides/SOURCE.json', 'assets/tides/earth-2026-06-22.jpg', 
   'assets/moon/lend/lend-alds-2011-2016-R1.bin', 'assets/moon/lamp/lamp-lya-albedo-s-2009-2010-R1.bin.gz', 'assets/moon/minirf/minirf-cpr-s-32ppd-R1.bin.gz',
   'assets/sun/SOURCE.json', 'assets/sun/sun-ref-2012-06-01-euv.jpg', 'assets/sun/sun-ref-2012-06-01-mask.png', 'assets/sun/parker-coho-2024-12-22_27.json'];
 const files = [...roots, ...extra].map(p => { const b = fs.readFileSync(path.join(root, p)); return { path: p, bytes: b.length, sha256: crypto.createHash('sha256').update(b).digest('hex') }; });
-const man = { note: 'Served-file manifest for the Sun reference globe and Parker measurements release candidate (sun-ref-ui). Every path is fetched from the live site after release and must match byte for byte. The Moon 12b manifest and every earlier manifest are kept unchanged as their own records.',
+const man = { note: 'Served-file manifest for the Sun additions A release candidate (sun-temp-rc: radial proton temperature as a fourth Parker chart). Every path is fetched from the live site after release and must match byte for byte. The Sun reference manifest (2026-11-30-sun-ref-manifest.json) and every earlier manifest are kept unchanged as their own records.',
   site: 'https://theonetheonlythechad.github.io/mother-earth/', root_page_files: roots.length, files };
 if (process.argv.includes('--check')) {
   const have = JSON.parse(fs.readFileSync(OUT, 'utf8')); const a = JSON.stringify(have.files), b = JSON.stringify(files);
   if (a !== b) { const hp = new Map(have.files.map(f => [f.path, f.sha256])); for (const f of files) if (hp.get(f.path) !== f.sha256) console.error('DIFFERENT  ' + f.path);
     for (const f of have.files) if (!files.some(x => x.path === f.path)) console.error('MISSING    ' + f.path); process.exit(1); }
-  console.log(`sun reference manifest: ${files.length} files (${roots.length} root page files + ${extra.length} assets) match this tree`);
+  console.log(`sun temperature manifest: ${files.length} files (${roots.length} root page files + ${extra.length} assets) match this tree`);
 } else if (process.argv.includes('--pane')) {
   console.log(`(async()=>{const M=${JSON.stringify(files.map(f => [f.path, f.bytes, f.sha256]))},B=${JSON.stringify(man.site)},bad=[];for(const[p,n,h]of M){const r=await fetch(B+p+'?served-check='+Date.now(),{cache:'no-store'});const u=new Uint8Array(await r.arrayBuffer());const d=[...new Uint8Array(await crypto.subtle.digest('SHA-256',u))].map(x=>x.toString(16).padStart(2,'0')).join('');if(!r.ok||u.length!==n||d!==h)bad.push([p,r.status,u.length,d.slice(0,12)]);}return {checked:M.length,ok:M.length-bad.length,bad,at:new Date().toISOString()};})()`);
 } else { fs.writeFileSync(OUT, JSON.stringify(man, null, 1) + '\n'); console.log(`wrote ${path.relative(root, OUT)}: ${files.length} files`); }
