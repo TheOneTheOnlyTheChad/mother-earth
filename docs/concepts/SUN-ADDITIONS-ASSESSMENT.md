@@ -193,7 +193,7 @@ Each file was checkpointed before the next. Records are on the Mac at `_source-d
   - **No 121st value is invented, and epochs are not shifted to round hours.**
   - The hour arc's selected COHO hour H (start-of-hour) is shown against the IS☉IS record whose interval covers most of [H, H+1h), here the one centred at H+0:30:12. The readout states that record's own midpoint time.
   - At the window's last COHO stamp (27 Dec 00:00), no IS☉IS record is shown: "no IS☉IS record in this window", not a gap fill.
-  - Position for that record is the existing historical trajectory at its midpoint (interpolated as Parker's track already is). The file's own `HCI_R` is a cross-check (0.0459–0.0580 AU on 24 Dec), not a replacement. The trajectory is not extended.
+  - ~~Position for that record is the existing historical trajectory at its midpoint (interpolated as Parker's track already is).~~ **Corrected after GPT's rev 2 recheck (B5):** `craft.js` selects exact samples only and never interpolates. The record is shown against the COHO hour's existing arc, and its own midpoint and offset are stated; no new position is computed (see `docs/concepts/SUN-ADDITIONS-B-PRIVATE-BUILD-PROPOSAL.md` §4). The file's own `HCI_R` is a cross-check (0.0459–0.0580 AU on 24 Dec), not a replacement. The trajectory is not extended.
 
 **B3. Quality rule (category-aware; replaces rev 1's blanket rule):**
 - **The four used categories** (`Quality_Flag_LABL`): 0 Warmup, 1 Livetime, 2 Pitch angle or pointing, 3 Testing periods. Indices 4–9 are unused and ignored.
@@ -239,7 +239,7 @@ Each file was checkpointed before the next. Records are on the Mac at `_source-d
 2. **C:** build one retained inner-camera still as a fixed dated panel, after gate C2.2 closes.
 3. **B:** private and unbuilt until Chad decides whether to send the enquiry (§4 B1).
 
-A and C go ahead independently of B. Each build gets its own branch, GPT review, Chad's Approve line naming the commit, and a reviewed served manifest. Sky, Tides and the hub stay unchanged. The overall Sun close-out stays **held**.
+A and C go ahead independently of B. Each build gets its own reviewed candidate (one branch with separable commits, or separate branches), GPT review, Chad's Approve line naming the commit, and a reviewed served manifest. Sky, Tides and the hub stay unchanged. The overall Sun close-out stays **held**.
 
 ## 6. Unresolved and carried
 
