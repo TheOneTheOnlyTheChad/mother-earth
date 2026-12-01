@@ -1,0 +1,3 @@
+BREAK applied (pattern found): no-nocell
+FAIL 5a click at 0.02 s: "no spectrogram cell here" "Clip time -0.0512–0.0512 s (nominal UTC 12:06:00.0) · 139.2–144.0 Hz · ≈ 65.5 dB re 1 µPa²/Hz (0.5 dB steps)"
+signals-sound-ui: 61 passed, 1 failed

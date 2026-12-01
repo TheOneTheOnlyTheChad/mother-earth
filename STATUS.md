@@ -4,6 +4,76 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 1 Dec 2026
 
+## 1 Dec 14:20 UTC (clock reading) — **SIGNALS section 4: GPT preview review REVISE (R1–R4) filed unchanged; preview R1 frozen at `1d35092` for GPT's recheck. Page only; not merged, not deployed; no hub change.** (page: none live; SIGNALS thread)
+- GPT review: `reviews/2026-12-01-signals-sound-ui-preview-review-gpt.md` (12,570 B, sha256 `0aeadba5…f46d`, equal to the Mac original).
+- **Fixes:**
+  - **R1:** audio readiness and the commit check the absolute 20 s clock; late audio becomes visual-only and is released.
+  - **R2:** the panel is prepared out of sight with its controls disabled, and exposed only at commit.
+  - **R3:** leaving the page resets to a truthful "Show the recording again", and the loader handles leaving mid-load.
+  - **R4:** a canvas-free text-only state built from the builder's 1 s summary, which is pinned in the module and checked against the grid.
+- **Checks at `1d35092`:** builder 69/0; `signals-sound-ui` 86/0 with 19 breaks caught; `signals-ui` 66/0; `signals-nav` 3,886/0; optional load 540,397 B (≤ 541,241).
+- **Module 27,851 B: over its 25,000 B budget;** a new module budget of ≤ 28,000 B is proposed and disclosed.
+- **Not exercised here:** a real back/forward-cache restore (headless Chromium reloads instead); covered deterministically, with a real recheck asked of GPT in Mac Chrome. GPT's 67/1 builder rerun differed only in `SOURCE.json` `build_environment`.
+- **Record:** `reviews/2026-12-01-signals-sound-ui-preview-r1.md`; evidence `reviews/evidence/2026-12-01-signals-sound-ui-preview-r1/`.
+
+## 1 Dec 13:24 UTC (clock reading) — **SIGNALS section 4 (Underwater sound) branch preview ready for GPT review: `signals-sound-ui`, code frozen at `e1438cd`. Page only; not merged, not deployed; no hub change.** (page: none live; SIGNALS thread)
+- **Chad's go (1 Dec, his own line):** build the section 4 branch preview per assessment rev 2 with his D1–D8 and GPT's recheck build notes; branch from fresh main; page only; return the frozen preview for GPT review.
+- **Built:**
+  - `signals.html` gets the section-4 shell and a pinned-SRI loader (+2,324 B).
+  - New `signals-sound.js` (24,988 B, lazy).
+  - Assets: FLAC excerpt 344,241 B, grid PNG 168,305 B, `SOURCE.json`.
+  - Builder `phase1/signals/build_sound.py` (`--check` reproduces) and its tests.
+  - `signals.js`, `signals.css` and `style.css` byte-identical to main.
+- **Checks:**
+  - builder tests 68/0 (36 independent fixed cells, worst 0.248 dB; 16 refusals);
+  - `signals-sound-ui` 62/0 with 14 breaks caught;
+  - `signals-ui` 66/0 (1e widened to §3 + §4);
+  - `signals-nav` 3,886/0;
+  - Animals 354/1 (13aw pin, RC work).
+- **Real Chromium:** three optional requests, 537,534 B; Open to ready 530 ms; cursor within 0.31 px of `currentTime` over 10 s; plays to the end.
+- **Second desktop engine not tested** (Firefox unavailable in the container; githack mirror blocked in the pane). Chad played the exact clip file: "Comfortably audible".
+- **For GPT:**
+  - Max pooling where cells share a pixel is a new rule.
+  - Without a 2D canvas the panel fails cleanly; no text alternative in that case.
+  - Assessment correction: the MANTA curve has values only to 2,497.47 Hz (1,195 points), not to 256 kHz.
+- **Record:** `reviews/2026-12-01-signals-sound-ui-preview.md`; evidence `reviews/evidence/2026-12-01-signals-sound-ui-preview/`.
+
+## 1 Dec 12:34 UTC (clock reading) — **SIGNALS section 4: GPT's recheck of assessment rev 2 PASS (R1–R6 closed) filed unchanged; Chad's D1–D8 recorded. No build started: waiting for Chad's own build go.** (page: none; SIGNALS thread)
+- GPT recheck: `reviews/2026-12-01-signals-section4-assessment-rev2-recheck-gpt.md` (9,916 B, sha256 `c529b563…50eb`, equal to the Mac original). PASS for the bounded assessment and proposal; not a preview pass or a production approval. It carries five build notes (budget total, the audio-only state machine, encoding thresholds, semantic metadata checks, record accuracy).
+- **Correction to the 12:28 entry above** (kept as written): it says GPT's rev 1 review "found no build blocker". GPT's rev 1 verdict was **REVISE before a build go**: the source was feasible, but the proposal needed correction (R1–R6). Rev 2 answered it, and this recheck passes.
+- **Correction to assessment rev 2 §0** (the doc is corrected in the build, per GPT note 1): the optional-load budget is **≤ 541,241 B** (§10 table), not "≤ 540,000 B". Measured FLAC + PNG + a 25,000 B module = 537,546 B.
+- **Chad's decisions (1 Dec, his own table, with his reasons):**
+  - D1 NRS11, NOAA. "We already have the recording, calibration and comparison evidence."
+  - D2 full 60 s clip.
+  - D3 logarithmic 10–2000 Hz on the actual bin edges.
+  - D4 fixed 40–120 dB with separate below, above and masked states.
+  - D5 original speed and digital level, with a volume control. Labelled gain and speed changes can follow if the preview shows they would help.
+  - D6 a separate, lazy-loaded sound module.
+  - D7 FLAC, subject to actual playback checks; WAV if supported-browser testing shows a need.
+  - D8 the 1 s maxima summary plus the keyboard readout; the minute-mean table can wait.
+  - Chad: "The most useful preview question is whether the original-level clip is comfortably audible."
+
+## 1 Dec 12:28 UTC (clock reading) — **SIGNALS section 4: GPT review of rev 1 REVISE (R1–R6) filed unchanged; assessment rev 2 for GPT's recheck, on `signals-sound-assess`. Docs only; nothing built, merged or deployed; no hub change.** (page: none; SIGNALS thread)
+- GPT review: `reviews/2026-12-01-signals-section4-assessment-review-gpt.md` (13,878 B, sha256 `a1ef0cc4…2cb6`, equal to the Mac original). It reproduced all seven inputs and the full script output, and found no build blocker.
+- **Corrections to the 12:10 entry above** (kept as written): "calibration reproduced" is now **strong consistency with NOAA's HMD over 10–435 Hz only**. 0.81 % of bin-minutes exceed ±0.05 dB, so rounding does not explain every residual; 119 windows here against NOAA's 120. **"Timing holds to about 1 s" is withdrawn**: the filename timeline agrees with NOAA's product, and absolute UTC accuracy is not established.
+- **Rights:** NOAA's PAD fair-use policy was read in full and retained (`pad_fair_use.pdf`, 98,194 B, sha256 `1e758b76…1efc`, fetched 12:23:49 UTC into `_source-data/signals-sound/`). Its PAD Open Data Policy says the data are "nonproprietary, publicly available, and with no restrictions placed upon their use". It is not a Creative Commons licence, and no permission email is needed.
+- **Rev 2 adds:** the cell-edge convention and empty regions, real frequency-bin edges, explicit byte codes (masked 0, below 1, valid 2–162, above 255), a three-request/≤ 541,241 B optional budget with a lazy module and embedded metadata, an extended failure contract, and the self-noise and volume limits.
+- **Script:** `sound_step1_check.py` rev 2 pins all eight inputs and validates NOAA's method and quality fields. Output `reviews/evidence/2026-12-01-signals-sound-step1-check-rev2.json` (`2f013a94…bc3d`); shared numbers are identical to rev 1.
+
+## 1 Dec 12:10 UTC (clock reading) — **SIGNALS section 4 (Underwater sound): docs-only assessment rev 1 for GPT review, on branch `signals-sound-assess`. Nothing built, merged or deployed; no hub change.** (page: none; SIGNALS thread)
+- **Chad's go (1 Dec, his own line):** assess section 4 docs only; CDIP stays parked; one deployment and one short real clip, preferably via NOAA's anonymous route; small sample acquisition authorised with per-file checkpoints and hashes; no accounts, enquiries, purchases, build, merge, deployment or hub change.
+- **CDIP (section 3, D9):** reachable through Chad's Netherlands VPN on 1 Dec. The browser pane's egress was checked first (Cloudflare trace `loc=NL`, colo AMS, 11:47:53 UTC), then `cdip.ucsd.edu` and `thredds.cdip.ucsd.edu/thredds/catalog.html` both returned 200 (11:48:21 and 11:48:37 UTC). Nothing was downloaded. Last thread both returned 403 from Chad's normal network. **The cause of that refusal is unestablished.** CDIP stays parked and is not a dependency; the VPN is off again.
+- **Section 4 findings** (`docs/concepts/SIGNALS-SECTION4-ASSESSMENT-AND-PROPOSAL.md` rev 1):
+  - **Access:** NOAA's bucket `noaa-passive-bioacoustic` serves listings and objects anonymously over HTTPS.
+  - **Deployment:** NRS11 (Cordell Bank, 500 m) 2019–2021.
+  - **Proposed clip:** 60 s, 15 Nov 2020 12:06:00 UTC.
+  - **Calibration:** our use of NOAA's MANTA calibration reproduces NOAA's published per-minute levels (HMD v3) over 239 minutes × 426 bins: median 0.00 dB, 5–95 % ±0.045 dB, worst 0.18 dB. The deployment text file's "+12 dB" note is rejected by the same test.
+  - **Timing:** the file-name start time holds to about 1 s.
+  - **Rights:** no licence or use restriction stated by NCEI, citation requested.
+  - **Sizes:** excerpt 344,241 B (FLAC, lossless) plus a grid of 168,174 B (PNG). Decisions D1–D8.
+- **Retained sample:** Mac `_source-data/signals-sound/` (7 files, 85,291,279 B, fetched 12:00:59–12:01:31 UTC in the pane; provider MD5 and sha256 checked; `CHECKPOINTS.md`, `SHA256SUMS`). Not in git. The Downloads copies stay until cleanup.
+- **Reproduction:** `phase1/signals/sound_step1_check.py`; output `reviews/evidence/2026-12-01-signals-sound-step1-check.json` (`2db35711…dab9`).
+
 ## 1 Dec 11:10 UTC (clock reading) — **SIGNALS close-out cleanup done.** (records only; page unchanged)
 - **Branches** (tips confirmed against main on full history first): deleted on GitHub via the branches page, then confirmed with `git ls-remote`:
   - `signals-ui` (`be9defb`, in main);

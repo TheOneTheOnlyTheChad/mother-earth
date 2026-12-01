@@ -1,0 +1,5 @@
+BREAK applied (pattern found): no-hash
+FAIL 9 FLAC wrong bytes: fails cleanly {"st":"ready","why":"","audio":"ready","hidden":false,"empty":false,"btn":"Show the recording (3 files, about 0.54 MB)","btnHidden":true,"status":"Loaded: 60 s of sound and its spectrogram. Nothing plays until you press Play.","audios":1,"urls":{"made":1,"revoked":0}}
+FAIL 13e no canvas + FLAC wrong bytes: still a clean failure (no invented numbers) {"st":"text-only","why":"","audio":"ready","hidden":false,"empty":false,"btn":"Show the recording (3 files, about 0.54 MB)","btnHidden":true,"status":"Loaded the sound and a text summary. The spectrogram can’t be drawn in this browser (no 2D canvas).","audios":1,"urls":{"made":1,"revoked":0}}
+note: 17a Back restored from the history cache: false
+signals-sound-ui: 84 passed, 2 failed

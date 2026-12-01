@@ -1,0 +1,7 @@
+BREAK applied (pattern found): no-revoke
+FAIL 7c pagehide: audio released, every object URL revoked {"made":1,"revoked":0}
+FAIL 11e audio ready after its generation was retired: not adopted, nothing kept {"st":"idle","why":"","audio":"none","hidden":true,"empty":true,"btn":"Show the recording again","btnHidden":false,"status":"Released when you left the page. Nothing is loaded or playing; open it again to reload.","audios":0,"urls":{"made":1,"revoked":0}}
+note: 17a Back restored from the history cache: false
+FAIL 17d ready: after pagehide/pageshow (persisted) the page offers a working Open again and holds nothing {"st":"idle","why":"","audio":"none","hidden":true,"empty":true,"btn":"Show the recording again","btnHidden":false,"status":"Released when you left the page. Nothing is loaded or playing; open it again to reload.","audios":0,"urls":{"made":1,"revoked":0}}
+FAIL 17d loading: after pagehide/pageshow (persisted) the page offers a working Open again and holds nothing {"st":"idle","why":"","audio":"none","hidden":true,"empty":true,"btn":"Show the recording again","btnHidden":false,"status":"Released when you left the page. Nothing is loaded or playing; open it again to reload.","audios":0,"urls":{"made":1,"revoked":0}}
+signals-sound-ui: 82 passed, 4 failed

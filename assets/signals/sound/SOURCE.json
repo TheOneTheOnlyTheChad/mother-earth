@@ -1,0 +1,406 @@
+{
+ "format": 1,
+ "id": "sig-04-nrs11-20201115T120600Z-60s",
+ "section": "4. Underwater sound: the ocean as an acoustic environment",
+ "producer": "NOAA OAR PMEL, NMFS, NOS ONMS and DOI NPS (NOAA Ocean Noise Reference Station Network, NRS)",
+ "archive": "NOAA NCEI Passive Acoustic Data, Google Cloud bucket noaa-passive-bioacoustic (anonymous HTTPS)",
+ "source_file": "nrs/audio/11/nrs_11_2019-2021/audio/NRS11_20201115_111523.flac",
+ "source_sha256": "788375681c1cbedec8b4c75f25f9a354cbb3beb337e9e402160b209ee2de608e",
+ "source_bytes": 76833975,
+ "source_provider_md5_b64": "og8nFpqbpzjkZTUBOMg/3w==",
+ "retrieved_utc": "2026-12-01T12:01:17Z",
+ "station": {
+  "id": "NRS11",
+  "name": "Cordell Bank, off California",
+  "platform": "mooring",
+  "hydrophone": "H23/1004, preamp H5R6, gain setting 0",
+  "nominal_depth_m": 500,
+  "seafloor_m": 550,
+  "position_shown": "37.88 N, 123.44 W",
+  "position_note": "Three NOAA files differ: 37.884 N 123.430 W (deployment text), 37.88 N 123.45 W (deployment JSON), 37.881 N 123.4353 W (MANTA sheet); up to about 1.8 km apart. This is the recorder, not the source of any sound."
+ },
+ "interval": {
+  "nominal_start_utc": "2020-11-15T12:06:00Z",
+  "duration_s": 60,
+  "first_sample_in_file": 15185000,
+  "samples": 300000,
+  "time_note": "Nominal UTC from the source file name; it agrees with NOAA’s minute product, but absolute UTC accuracy is not established. Clip time is exact by sample count."
+ },
+ "audio": {
+  "sample_rate_Hz": 5000,
+  "bits": 16,
+  "channels": 1,
+  "pcm_sha256": "6e9df7d238678256b98274726304087207e7f4b08800591dc399d98e2de4610e",
+  "peak_dBFS": -16.7,
+  "rms_dBFS": -35.6,
+  "playback": "original speed, recorded digital level (D5); volume control only attenuates"
+ },
+ "calibration": {
+  "curve": "MANTA sheet H5R6.1.5000_calCurves (sensor -192.3 dB re 1 V/µPa plus preamp curve), 2.5 V 0-to-peak, 16 bits",
+  "state": "NOAA: calibrated post-deployment (CAL_DATE 2010-01-01 in the raw metadata, unresolved); HMD: calibration applied before processing",
+  "consistency_gate_clip_minute": {
+   "median_abs_dB": 0.022,
+   "max_abs_dB": 0.065,
+   "bins": 426,
+   "welch_windows": 119
+  },
+  "statement": "Computed by Mother Earth from NOAA’s calibrated recording using NOAA’s calibration curve; checked against NOAA’s published per-minute levels for 10–435 Hz only. Absolute calibration accuracy is NOAA’s and not independently established."
+ },
+ "quality": [
+  {
+   "band_Hz": "0 to 2000",
+   "quality": "Good",
+   "details": "Reviewed by Navy. Data include Navy redactions."
+  },
+  {
+   "band_Hz": "2000 to 2500",
+   "quality": "Unusable",
+   "details": "Reviewed by Navy. Data include Navy redactions."
+  },
+  {
+   "band_Hz": "0 to 10",
+   "quality": "Unusable",
+   "details": "Reviewed by Navy. Data include Navy redactions."
+  }
+ ],
+ "grid": {
+  "columns": 584,
+  "rows": 407,
+  "nperseg": 1024,
+  "hop": 512,
+  "window": "hann",
+  "scaling": "one-sided density",
+  "detrend": "none",
+  "cell_s": 0.1024,
+  "first_centre_s": 0.1024,
+  "centre_step_s": 0.1024,
+  "time_edges_s": [
+   0.0512,
+   59.8528
+  ],
+  "analysis_window_s": 0.2048,
+  "row_Hz": 4.8828125,
+  "first_row_centre_Hz": 14.6484375,
+  "last_row_centre_Hz": 1997.0703125,
+  "freq_edges_Hz": [
+   12.20703125,
+   1999.51171875
+  ],
+  "axis_Hz": [
+   10.0,
+   2000.0
+  ],
+  "orientation": "row 0 = highest frequency, column 0 = earliest",
+  "encoding": {
+   "floor_dB": 40.0,
+   "ceil_dB": 120.0,
+   "step_dB": 0.5,
+   "rounding": "nearest 0.5 dB, halves up, before classifying",
+   "codes": {
+    "masked": 0,
+    "below_scale": 1,
+    "valid": [
+     2,
+     162
+    ],
+    "above_scale": 255,
+    "reserved_refused": [
+     163,
+     254
+    ]
+   },
+   "below_threshold_dB": 39.75,
+   "above_threshold_dB": 120.25
+  },
+  "counts": {
+   "valid": 234674,
+   "below_scale": 3014,
+   "above_scale": 0,
+   "masked": 0
+  },
+  "codes_sha256": "4d9a4b04efa6acfd21328f1873e1ab2e810272b45400f2bfb58a140e7ff31fd6",
+  "summary_1s": {
+   "rule": "per second s: loudest cell whose centre time is in [s, s+1); [row (0 = highest frequency), code]; [-1, 1] = only below scale",
+   "rows": [
+    [
+     341,
+     122
+    ],
+    [
+     405,
+     131
+    ],
+    [
+     405,
+     129
+    ],
+    [
+     405,
+     124
+    ],
+    [
+     405,
+     124
+    ],
+    [
+     336,
+     140
+    ],
+    [
+     188,
+     129
+    ],
+    [
+     187,
+     135
+    ],
+    [
+     406,
+     124
+    ],
+    [
+     405,
+     130
+    ],
+    [
+     345,
+     137
+    ],
+    [
+     344,
+     131
+    ],
+    [
+     405,
+     131
+    ],
+    [
+     405,
+     134
+    ],
+    [
+     405,
+     130
+    ],
+    [
+     343,
+     139
+    ],
+    [
+     342,
+     137
+    ],
+    [
+     405,
+     126
+    ],
+    [
+     189,
+     131
+    ],
+    [
+     404,
+     132
+    ],
+    [
+     342,
+     136
+    ],
+    [
+     342,
+     144
+    ],
+    [
+     162,
+     137
+    ],
+    [
+     173,
+     137
+    ],
+    [
+     404,
+     130
+    ],
+    [
+     405,
+     130
+    ],
+    [
+     404,
+     129
+    ],
+    [
+     405,
+     124
+    ],
+    [
+     188,
+     123
+    ],
+    [
+     187,
+     126
+    ],
+    [
+     405,
+     127
+    ],
+    [
+     343,
+     136
+    ],
+    [
+     336,
+     126
+    ],
+    [
+     405,
+     126
+    ],
+    [
+     184,
+     133
+    ],
+    [
+     405,
+     129
+    ],
+    [
+     405,
+     124
+    ],
+    [
+     338,
+     148
+    ],
+    [
+     338,
+     118
+    ],
+    [
+     404,
+     132
+    ],
+    [
+     405,
+     135
+    ],
+    [
+     405,
+     130
+    ],
+    [
+     330,
+     159
+    ],
+    [
+     330,
+     130
+    ],
+    [
+     177,
+     137
+    ],
+    [
+     174,
+     131
+    ],
+    [
+     404,
+     122
+    ],
+    [
+     330,
+     149
+    ],
+    [
+     330,
+     129
+    ],
+    [
+     405,
+     130
+    ],
+    [
+     404,
+     129
+    ],
+    [
+     405,
+     128
+    ],
+    [
+     335,
+     158
+    ],
+    [
+     333,
+     144
+    ],
+    [
+     404,
+     131
+    ],
+    [
+     405,
+     130
+    ],
+    [
+     405,
+     128
+    ],
+    [
+     329,
+     153
+    ],
+    [
+     330,
+     151
+    ],
+    [
+     405,
+     122
+    ]
+   ]
+  },
+  "max_cell": {
+   "dB": 118.5,
+   "Hz": 385.7,
+   "centre_s": 42.7008
+  }
+ },
+ "assets": {
+  "flac": {
+   "path": "nrs11-20201115T120600Z-60s-R1.flac",
+   "bytes": 344241,
+   "sha256": "1903d76800cb0c4e62beb7d4dc0a9ca9c5963a8cd611a3f5901ca117a07cd1fc"
+  },
+  "grid_png": {
+   "path": "nrs11-20201115T120600Z-60s-grid-R1.png",
+   "bytes": 168305,
+   "sha256": "40d91b495ded2216da7bff8b7a730d41cfb3871c06ab82409d8f2a6d86f8ab0f"
+  }
+ },
+ "unit": "dB re 1 µPa²/Hz (sound pressure spectral density)",
+ "description": "Repeated downward-sweeping tones near 300–1,200 Hz; source not identified.",
+ "limits": [
+  "Includes any noise of the recording system and mooring; not a separated animal, vessel or environmental sound level.",
+  "NOAA: \"Data include Navy redactions\"; how they appear is not documented in what was read, and this clip is not shown to be free of them.",
+  "Shown for 10–2000 Hz only; 0–10 Hz and 2000–2500 Hz are unusable per NOAA. Above 435 Hz no provider-value comparison was made.",
+  "Recorder position is not the position of any sound source. Not comparable with in-air dB.",
+  "Playback volume is set by the listener’s device and does not reproduce the underwater sound pressure."
+ ],
+ "rights": "NOAA PAD Open Data Policy: \"the PAD are nonproprietary, publicly available, and with no restrictions placed upon their use\" (Fair Use of NOAA’s Passive Acoustic Data, Algorithms and Documentation). Not a Creative Commons licence. NCEI use and distribution liability disclaimers apply. No endorsement by NOAA is implied.",
+ "credit_raw": "NOAA OAR Pacific Marine Environmental Laboratory, National Marine Fisheries Service, NOS Office of National Marine Sanctuaries, and DOI NPS Natural Resource Stewardship and Science Directorate. 2014. NOAA Ocean Noise Reference Station Network Raw Passive Acoustic Data. NOAA National Centers for Environmental Information. https://doi.org/10.7289/V5M32T0D. Accessed 1 Dec 2026.",
+ "credit_hmd": "NOAA OAR Pacific Marine Environmental Laboratory and Cooperative Institute for Marine Ecosystem and Resources Studies, National Marine Fisheries Service, NOS Office of National Marine Sanctuaries, and DOI NPS Natural Resource Stewardship and Science Directorate. (2023) Hybrid Millidecade Spectra at 1 Minute Resolution Recorded at the Ocean Noise Reference Station Network (NRS). NOAA National Centers for Environmental Information. https://doi.org/10.25921/tr4q-xa94. Accessed 1 Dec 2026.",
+ "derivative": "Excerpt (lossless, unaltered samples) and spectrogram grid made by Mother Earth (phase1/signals/build_sound.py).",
+ "build_environment": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "soundfile": "0.14.0",
+  "libsndfile": "1.2.2",
+  "pillow": "13.0.0",
+  "note": "FLAC and PNG bytes are reproducible in this environment; another libFLAC/zlib build may differ"
+ }
+}

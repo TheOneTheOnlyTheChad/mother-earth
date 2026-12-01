@@ -1,0 +1,4 @@
+BREAK applied (pattern found): stop-no-reset
+FAIL 6a real playback advances (Chromium decodes and plays the FLAC) {"ct":32.12558,"paused":false,"loop":true,"cur":590.065,"w":1104}
+FAIL 6d Stop resets to 0:00.0 {"ct":32.165303,"clock":"0:32.2 / 1:00.0"}
+signals-sound-ui: 60 passed, 2 failed

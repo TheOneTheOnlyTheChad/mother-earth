@@ -1,0 +1,170 @@
+{
+ "files": {
+  "NRS11_20201115_111523.flac": {
+   "sha256_ok": true
+  },
+  "NRS11_H5R6.1.5000_20201115_DAILY_MILLIDEC_MinRes_v3.csv": {
+   "sha256_ok": true
+  },
+  "NRS11_1921_MANTA_Metadata_v3.xlsx": {
+   "sha256_ok": true
+  },
+  "NRS11Yr2019-2021-calibration.txt": {
+   "sha256_ok": true
+  },
+  "NRS_11_2019-2021.json": {
+   "sha256_ok": true
+  },
+  "nrs-README.pdf": {
+   "sha256_ok": true
+  }
+ },
+ "audio": {
+  "samplerate": 5000,
+  "channels": 1,
+  "subtype": "PCM_16",
+  "samples": 72000000,
+  "duration_s": 14400.0,
+  "min": -24665,
+  "max": 18101,
+  "clipped_samples": 0,
+  "streaminfo_md5_matches_decoded": true,
+  "flat_runs_ge_0p5s": 0
+ },
+ "manta_sheet": {
+  "Latitude_ddeg": 37.881,
+  "Longitude_ddeg": -123.4353,
+  "Depth_m": 500,
+  "MaxInputVoltage_V_0toPeak": 2.5,
+  "ADCBits": 16,
+  "SamplingRate": 5000,
+  "PreampFixedGain_dB": 0,
+  "AnalysisStartDate": "2021-01-01 00:00:00"
+ },
+ "hmd_crosscheck": {
+  "minutes": 239,
+  "first": "2020-11-15 11:16:00",
+  "last": "2020-11-15 15:14:00",
+  "bins_10_435Hz": 426,
+  "readings": {
+   "MANTA: 2.5 V 0-peak, sheet curve": {
+    "median": -0.0,
+    "p05": -0.045,
+    "p95": 0.045,
+    "max_abs": 0.179
+   },
+   "1.25 V 0-peak": {
+    "median": -6.021,
+    "p05": -6.066,
+    "p95": -5.976,
+    "max_abs": 6.107
+   },
+   "2.5 V + 12 dB (txt gain note)": {
+    "median": -12.0,
+    "p05": -12.045,
+    "p95": -11.955,
+    "max_abs": 12.086
+   },
+   "1.25 V + 12 dB": {
+    "median": -18.021,
+    "p05": -18.066,
+    "p95": -17.976,
+    "max_abs": 18.107
+   }
+  },
+  "mean_abs_dB_by_time_shift_s": {
+   "-60": 3.532,
+   "-5": 0.497,
+   "-1": 0.116,
+   "0": 0.025,
+   "1": 0.119,
+   "5": 0.466,
+   "60": 3.544
+  }
+ },
+ "hmd_effort_lt_60_today": [
+  [
+   "2020-11-15 03:14:00",
+   "57"
+  ],
+  [
+   "2020-11-15 03:15:06",
+   "54"
+  ],
+  [
+   "2020-11-15 06:53:00",
+   "59"
+  ],
+  [
+   "2020-11-15 07:15:00",
+   "52"
+  ],
+  [
+   "2020-11-15 11:15:00",
+   "51"
+  ],
+  [
+   "2020-11-15 11:19:00",
+   "59"
+  ],
+  [
+   "2020-11-15 14:23:00",
+   "59"
+  ],
+  [
+   "2020-11-15 15:15:00",
+   "51"
+  ],
+  [
+   "2020-11-15 19:15:00",
+   "52"
+  ],
+  [
+   "2020-11-15 23:15:00",
+   "51"
+  ]
+ ],
+ "clip": {
+  "start_utc": "2020-11-15T12:06:00Z",
+  "offset_s": 3037.0,
+  "first_sample": 15185000,
+  "samples": 300000,
+  "pcm_sha256": "6e9df7d238678256b98274726304087207e7f4b08800591dc399d98e2de4610e",
+  "hmd_effort": 60,
+  "noaa_method_vs_hmd": {
+   "median": 0.0,
+   "max_abs": 0.065
+  },
+  "bytes": {
+   "wav_pcm16": 600044,
+   "flac_pcm16": 344241,
+   "flac_roundtrip_identical": true
+  },
+  "display_stft": {
+   "nperseg": 1024,
+   "hop": 512,
+   "window": "hann",
+   "df_Hz": 4.8828125,
+   "dt_s": 0.1024,
+   "columns": 584,
+   "rows_10_2000Hz": 407,
+   "first_centre_s": 0.1024,
+   "last_centre_s": 59.8016,
+   "uint8_cells": 237688,
+   "png_bytes_this_build": 168174,
+   "minute_mean_vs_hmd_binned": {
+    "bins": 86,
+    "median": 0.09,
+    "p05": -0.82,
+    "p95": 1.47,
+    "max_abs": 4.93
+   },
+   "max_cell": {
+    "dB": 118.5,
+    "Hz": 385.7,
+    "t_s": 42.7008
+   },
+   "cells_below_40dB_floor_fraction": 0.01351
+  }
+ }
+}
