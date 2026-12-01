@@ -31,7 +31,7 @@
 | § | Section | Status |
 |---|---|---|
 | 3 | Ocean swell | **done, live** (G0–G8) |
-| 4 | Underwater sound | **assessment rev 1 for GPT review** (`docs/concepts/SIGNALS-SECTION4-ASSESSMENT-AND-PROPOSAL.md`, branch `signals-sound-assess`): NRS11 via NOAA's anonymous bucket, 60 s clip, calibration reproduced against NOAA's HMD; decisions D1–D8 open. No build. |
+| 4 | Underwater sound | **assessment rev 2 for GPT recheck** (`docs/concepts/SIGNALS-SECTION4-ASSESSMENT-AND-PROPOSAL.md`, branch `signals-sound-assess`; rev 1 REVISE R1–R6 answered): NRS11 via NOAA's anonymous bucket, 60 s clip, consistency with NOAA's HMD over 10–435 Hz; NOAA PAD Open Data Policy; decisions D1–D8 open. No build. |
 | 5 | Animal calls | remaining (may reuse §4's player) |
 | 6 | Seismic | remaining (EarthScope login required from 15 Dec 2026) |
 | 1 | Electromagnetic bands | remaining |
