@@ -48,5 +48,9 @@ if [ "$WHICH" != reference ]; then
   run $P no-halo       'B (R5) at every stop'
   run $P label-out     'B (R5) at every stop'
   run $P long-ring-arc 'B all 721 stops'
+  run $P q-as-p        'G 22 Dec 12:00 reads the q wording'
+  run $P q-joined      'G temperature chart: two lines, one dashed q hour'
+  run $P no-temp-note  'G temperature chart carries its note'
+  run $P cursor-property 'B the chart cursor covers the selected hour'
 fi
 echo "caught $(grep -c '^CAUGHT' "$OUT/summary.tsv") of $(wc -l < "$OUT/summary.tsv")"

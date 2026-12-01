@@ -7,7 +7,7 @@
 <meta name="description" content="Parker Solar Probe: where its published trajectory places it, with the source and time beside every position.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css?v=202612250800">
-<link rel="stylesheet" href="sunref.css?v=202612302000">
+<link rel="stylesheet" href="sunref.css?v=202612302200">
 </head>
 <body class="doc craft" data-body="sun">
 <header class="top">
@@ -101,10 +101,21 @@
     <p id="pd-state" class="cstate" role="status">loading…</p>
     <p id="pd-read" class="pdread" aria-live="polite"></p>
     <div id="pd-charts"></div>
-    <p class="cscale"><span>Hourly averages from the spacecraft’s own instruments, 22 to 27 December 2024 (UTC), around its closest approach on 24 December. Each value belongs to the hour that starts at its time. Field: the strength of the hour’s average magnetic field (FIELDS). Proton speed and density: the solar wind’s protons, measured by SPC (Solar Probe Cup, part of SWEAP).</span>
-    <span>The hourly rows from 13:00 on 22 December through 13:00 on 26 December (inclusive) have no SPC values; values resume with the 14:00 row on 26 December. The reason is not stated in the product. Gaps are left as gaps. In the SPC records we sampled (density and quality flags), the 12:00 hour on 22 December holds only about 13 minutes of data, so it is marked as a partial hour; we did not check every plasma quantity for that hour.</span>
+    <p class="cscale"><span>Hourly averages from the spacecraft’s own instruments, 22 to 27 December 2024 (UTC), around its closest approach on 24 December. Each value belongs to the hour that starts at its time. Field: the strength of the hour’s average magnetic field (FIELDS). Proton speed and density: the solar wind’s protons, measured by SPC (Solar Probe Cup, part of SWEAP). Radial proton temperature: the published hourly value of the protons’ temperature along the Sun–spacecraft line, from SPC’s one-dimensional fit; the product does not state its exact averaging rule or conversion.</span>
+    <span>The hourly rows from 13:00 on 22 December through 13:00 on 26 December (inclusive) have no SPC values; values resume with the 14:00 row on 26 December. The reason is not stated in the product. Gaps are left as gaps. In the SPC records we sampled (density and quality flags), the 12:00 hour on 22 December holds only about 13 minutes of data, so it is marked as a partial hour; we did not check every plasma quantity for that hour, and for temperature that hour’s support is not verified.</span>
     <span>These are measurements made at the spacecraft, not by Mother Earth, and they belong only to the dated example: no value is attached to a current position.</span></p>
     <noscript><p class="cunavail">The charts need JavaScript.</p></noscript>
+  </section>
+
+  <section id="wispr-still" class="wstill" aria-labelledby="ws-h">
+    <h3 id="ws-h">What Parker saw</h3>
+    <p id="ws-state" class="cstate" role="status">loading…</p>
+    <figure id="ws-fig" class="wsfig" hidden>
+      <div class="wsframe"><img id="ws-img" alt="WISPR inner camera view from Parker Solar Probe on 24 December 2024 at 11:50 UTC: bright streamers of the Sun's outer atmosphere fan out from the left edge, where the Sun lies just out of frame; the rest of the field is dark with faint rays and a few stars." decoding="async"><svg id="ws-over" class="wsover" viewBox="0 0 960 1024" aria-hidden="true" focusable="false"></svg></div>
+      <figcaption>WISPR inner camera, 24 Dec 2024 11:50:47 UTC (mid-exposure). Processed, background-subtracted white-light image of the corona beside the Sun; the Sun is off the left edge. Arrow: solar north, as seen at the image centre. NASA/NRL/JHUAPL · display processing: Mother Earth.</figcaption>
+    </figure>
+    <p class="cscale"><span>A single dated view; it does not change with the hour above. It shows sunlight scattered by electrons around the Sun, as seen from beside it by Parker’s wide-field imager, with a slowly changing background removed by the WISPR team; we set its contrast for viewing. It is not a measurement at the spacecraft, not a temperature map and not part of the Sun globe. The image is NASA’s archived copy; whether it matches the WISPR team’s current release was not verified.</span></p>
+    <noscript><p class="cunavail">The picture needs JavaScript.</p></noscript>
   </section>
 
   <section id="craft-missions" aria-labelledby="craft-mh">
@@ -128,6 +139,7 @@
       <li><b>Sun globe:</b> one picture, NASA/SDO HMI continuum (<code>latest_1024_HMIIC.jpg</code>), fetched hourly by our hub and served unchanged; wrapped on the globe by us. Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams.</li>
       <li><b>Sun globe, reference composite:</b> SDO/AIA 193 Å synoptic image (level 1.5, JSOC, Stanford) and STEREO/SECCHI EUVI 195 Å images from STEREO-A and STEREO-B (Stereo Science Center), 1 June 2012. Reprojected by us onto one Carrington map with sunpy and reproject, each point from the image that saw it most directly; brightness scaled and false-coloured by us for viewing, not calibrated. Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams. Courtesy of STEREO/SECCHI consortium. <a href="sources.html#sunreference">Details</a></li>
       <li><b>What Parker measured:</b> NASA SPDF COHOWeb hourly merged product PSP_COHO1HR_MERGED_MAG_PLASMA (DOI 10.48322/19ed-kz70), from the Parker Solar Probe FIELDS and SWEAP/SPC teams; data provided by N. E. Papitashvili and CDAWeb; values as published, rounded as published. These are measurements, kept apart from the calculated positions above. <a href="sources.html#sunparkerdata">Details</a></li>
+      <li><b>What Parker saw:</b> WISPR (Wide-field Imager for Parker Solar Probe) inner camera, level 3, 24 Dec 2024 11:50:47 UTC (DOI 10.48322/4hzk-mn18), NASA’s archived copy from the Solar Data Analysis Center; contrast set by us for viewing. NASA/NRL/JHUAPL. <a href="sources.html#sunwispr">Details</a></li>
     </ul>
     <p class="dim">Full register of sources: <a href="sources.html">Sources &amp; Details</a>.</p>
   </section>
@@ -135,6 +147,7 @@
 <script src="craft.js?v=202612031000"></script>
 <script src="sunref.js?v=202612301800"></script>
 <script src="sunglobe.js?v=202612301800"></script>
-<script src="parkerdata.js?v=202612302000"></script>
+<script src="parkerdata.js?v=202612302101"></script>
+<script src="wisprstill.js?v=202612302200"></script>
 </body>
 </html>

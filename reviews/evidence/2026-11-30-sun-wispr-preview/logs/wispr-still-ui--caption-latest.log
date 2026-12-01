@@ -1,0 +1,2 @@
+FAIL W1 caption exactly (camera, mid-exposure UTC time, processed and background-subtracted, Sun off the left edge, arrow meaning, credit); never "latest" "Latest WISPR inner camera view, 24 Dec 2024 11:50:47 UTC (mid-exposure). Processed, background-subtracted white-light image of the corona beside the Sun; the Sun is off the left edge. Arrow: solar north, as seen at the image centre. NASA/NRL/JHUAPL · display processing: Mother Earth."
+wispr-still-ui: 17 passed, 1 failed (BREAK=caption-latest)

@@ -64,6 +64,22 @@ case('P the released window: 121 rows, partial-hour flag at 22 Dec 12:00 for spe
      lambda: P.build(COHO), want_refuse=False,
      check=lambda b: all(ser(b)[k]['status'][12] == 'p' and ser(b)[k]['status'].count('u') == 97 and len(ser(b)[k]['values']) == 121 for k in ('speed', 'density'))
      and ser(b)['field']['status'] == 'v' * 121 and json.loads(b)['time']['n'] == 121)
+# Sun additions A: the HAPI parameter-order evidence and the temperature series
+info = Path(P.INFO).read_bytes()
+bi = tmp / 'info_bad_sha.json'; bi.write_bytes(info + b' ')
+case('P (A) a HAPI info file that is not the pinned one is refused', lambda: P.build(COHO, info=str(bi)))
+j = json.loads(info); j['parameters'][15], j['parameters'][14] = j['parameters'][14], j['parameters'][15]
+sw = tmp / 'info_swapped.json'; sw.write_bytes(json.dumps(j).encode())
+case('P (A) a HAPI order with protonTemp not at column 15 is refused (even when its sha is accepted)',
+     lambda: P.build(COHO, info=str(sw), info_pin=hashlib.sha256(sw.read_bytes()).hexdigest()))
+case('P (A) a temperature column shift (speed column read as temperature) is caught: the output differs from the committed file and the 22 Dec 12:00 value is not 182,754 K',
+     lambda: P.build(COHO, col={'temp': (11, 0)}), want_refuse=False,
+     check=lambda b: b != (Path(__file__).parents[2] / 'assets/sun/parker-coho-2024-12-22_27.json').read_bytes() and ser(b)['temp']['values'][12] != 182754)
+case('P (A) temperature: published integers; q only at 22 Dec 12:00; 97 u in the same rows as density; 182,754 K and 198,392 K',
+     lambda: P.build(COHO), want_refuse=False,
+     check=lambda b: ser(b)['temp']['status'][12] == 'q' and ser(b)['temp']['status'].count('q') == 1 and ser(b)['temp']['status'].count('u') == 97
+     and [c == 'u' for c in ser(b)['temp']['status']] == [c == 'u' for c in ser(b)['density']['status']]
+     and ser(b)['temp']['values'][12] == 182754 and ser(b)['temp']['values'][110] == 198392 and all(isinstance(v, int) for v in ser(b)['temp']['values'] if v is not None))
 case('P real build equals the committed file', lambda: P.build(COHO), want_refuse=False,
      check=lambda b: (Path(__file__).parents[2] / 'assets/sun/parker-coho-2024-12-22_27.json').read_bytes() == b)
 print(f'builders: {fails} failed')

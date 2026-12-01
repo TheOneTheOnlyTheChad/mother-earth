@@ -1,0 +1,6 @@
+PASS C a FITS that is not the pinned file is refused
+PASS C a sidecar date that is not the header's is refused (DATE-AVG expected one second later)
+PASS C the outer camera is refused (DETECTOR expected 2)
+PASS C a different calibration identifier is refused (the older VERS_CAL=20200915)
+PASS C real build: north -9.62 deg at the centre, not mirrored, Sun to the left, and the committed WebP and sidecar reproduced byte for byte
+wispr builder: 0 failed
