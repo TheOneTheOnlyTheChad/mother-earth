@@ -83,3 +83,7 @@ Second browser engine untested (Firefox unavailable here); no real phone, Safari
 - **Mechanics:** `git merge --no-ff` of the candidate into main (main still `1d16544`, so no conflict expected), push, wait for the Pages build. Then fetch the live manifest (sha `00cf2804…89cf`) and run the verifier for 80 paths, plus a live functional look (open section 4, play/stop at original level, readout, text summary).
 - **Records:** release record, START-HERE live line, STATUS, the REGISTER header's live line, checklist, close-out.
 - **Rollback:** `git revert -m 1 <merge>`.
+
+## Correction (appended 1 Dec 2026, after GPT's release review)
+
+§6 described `smoke-fixes` as stopping "at its harness wait". Its logs show **ten failed assertions before the harness timeout**, on the candidate and on main `1d16544` alike (identical FAIL lines). It is a baseline exception, not a pass and not only a timeout. GPT's release review (PASS): `reviews/2026-12-01-signals-sound-release-rc-review-gpt.md`.
