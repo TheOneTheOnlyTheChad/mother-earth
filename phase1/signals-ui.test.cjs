@@ -4,25 +4,32 @@
  * Expected values come from the committed asset read here with Node, and from the source facts in the proposal
  * (19 Oct 19:10 maximum, 20 Oct 14:10 missing), not from the page's own code. Colours are recomputed here independently.
  * BREAK=<name> edits the served signals.js; the edit must apply (else exit 2) and the suite must fail:
- *   eager-load  no-hash  fill-gap (missing half-hour turned into zeros)  no-gap-draw  colour-scale  period-peak  late-wins (no abort at the deadline and no token guards)  raf-loop */
+ *   eager-load  no-hash  fill-gap  no-gap-draw  colour-scale  period-peak  late-prep  timer-only  commit-first  loose-meta  loose-grid  raf-loop
+ *   (late-prep and commit-first put back the two faults GPT reproduced on 1 Dec 2026: R1 and R2) */
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const BASE = process.argv[2] || 'http://127.0.0.1:8899', ROOT = path.join(__dirname, '..'), BREAK = process.env.BREAK || '';
 const ASSET_PATH = 'assets/signals/swell/ndbc41025-2026-10-18_24-R1.json';
 const RAW = fs.readFileSync(path.join(ROOT, ASSET_PATH)), A = JSON.parse(RAW), PIN = crypto.createHash('sha256').update(RAW).digest('hex');
 const JS = fs.readFileSync(path.join(ROOT, 'signals.js'), 'utf8');
-const BREAKS = {
-  'eager-load': ["openBtn.addEventListener('click', load);", "openBtn.addEventListener('click', load); load();"],
-  'no-hash': ["if (await hex(buf) !== PIN) throw new Error('the file does not match its fingerprint');", ''],
-  'fill-gap': ["S.data = a; S.state = 'ready';", "a.s = a.s.map(r => r || new Array(46).fill(0)); S.data = a; S.state = 'ready';"],
-  'no-gap-draw': ["S.data.s.forEach((r, i) => { if (r !== null) return;", "S.data.s.forEach((r, i) => { if (true) return;"],
-  'colour-scale': ['const LO = 0.01, HI = 50;', 'const LO = 0.1, HI = 20;'],
-  'period-peak': ["row.forEach((v, j) => { m0 += v * S.data.bw[j]; if (v > best)", "row.forEach((v, j) => { m0 += v * S.data.bw[j]; if (S.axis === 'T') v = v * S.data.freq[j] * S.data.freq[j] * 1e6; if (v > best)"],
-  'late-wins': [/let timer = setTimeout\(\(\) => \{ ctl\.abort\(\); (fail[^\n]*)\n([\s\S]*?)if \(token !== S\.token\) return;\n([\s\S]*?)if \(token !== S\.token\) return;\n/, 'let timer = setTimeout(() => { $1\n$2$3'],   // no abort at the deadline and no token guards: the late body would draw
-  'raf-loop': ["window.__signals = S;", "window.__signals = S; (function spin() { requestAnimationFrame(spin); })();"],
+const BREAKS = {   // each: one or more [pattern, replacement] edits of the served signals.js
+  'eager-load': [["openBtn.addEventListener('click', load);", "openBtn.addEventListener('click', load); load();"]],
+  'no-hash': [["if (digest !== PIN) throw new Error('the file does not match its fingerprint');", '']],
+  'fill-gap': [["      S.data = a;\n", "      a.s = a.s.map(r => r || new Array(46).fill(0)); S.data = a;\n"]],   // missing half-hour turned into zeros
+  'no-gap-draw': [["S.data.s.forEach((r, i) => { if (r !== null) return;", "S.data.s.forEach((r, i) => { if (true) return;"]],
+  'colour-scale': [['const LO = 0.01, HI = 50;', 'const LO = 0.1, HI = 20;']],
+  'period-peak': [["row.forEach((v, j) => { m0 += v * S.data.bw[j]; if (v > best)", "row.forEach((v, j) => { m0 += v * S.data.bw[j]; if (S.axis === 'T') v = v * S.data.freq[j] * S.data.freq[j] * 1e6; if (v > best)"]],
+  // R1's original fault: expiry does not retire the load, and later steps only check the token
+  'late-prep': [["    S.token++; S.state = 'failed';", "    S.state = 'failed';"], ["const gate = () => { if (!alive()) return false; if (!inTime()) { fail(token, LATE); return false; } return true; };", "const gate = () => token === S.token;"]],
+  'timer-only': [["const inTime = () => performance.now() - t0 <= DEADLINE_MS;", "const inTime = () => true;"]],   // no elapsed-clock check before commit
+  // R2's original fault: ready is set before presentation, and a presentation error is swallowed
+  'commit-first': [["      view.hidden = false;\n      try { renderCard(); drawNow(); }", "      S.state = 'ready'; view.hidden = false; openBtn.hidden = true;\n      try { renderCard(); drawNow(); }"]],
+  'loose-meta': [["bad('the source details are incomplete');", '0;']],
+  'loose-grid': [["bad('band grid differs from the supported NDBC bands');", '0;']],
+  'raf-loop': [["const S = { state: 'idle',", "(function spin() { requestAnimationFrame(spin); })(); const S = { state: 'idle',"]],
 };
 if (BREAK && !BREAKS[BREAK]) { console.log('unknown BREAK ' + BREAK); process.exit(2); }
 let jsServed = JS;
-if (BREAK) { const [a, z] = BREAKS[BREAK]; jsServed = JS.replace(a, z); if (jsServed === JS) { console.log(`BREAK ${BREAK} did not apply`); process.exit(2); } console.log(`BREAK applied (pattern found): ${BREAK}`); }
+if (BREAK) { for (const [a, z] of BREAKS[BREAK]) { const before = jsServed; jsServed = jsServed.replace(a, z); if (jsServed === before) { console.log(`BREAK ${BREAK} did not apply: ${String(a).slice(0, 60)}`); process.exit(2); } } console.log(`BREAK applied (pattern found): ${BREAK}`); }
 let pass = 0, fail = 0; const ok = (name, cond, info) => { if (cond) pass++; else { fail++; console.log('FAIL', name, info !== undefined ? JSON.stringify(info).slice(0, 300) : ''); } };
 
 // independent expectations
@@ -36,7 +43,7 @@ const near = (a, b, tol = 3) => a && b && a.every((v, k) => Math.abs(v - b[k]) <
 
 async function page(b, opts = {}) {
   const ctx = await b.newContext({ viewport: { width: opts.w || 1280, height: 900 }, reducedMotion: opts.reduced ? 'reduce' : 'no-preference' });
-  const p = await ctx.newPage(); const log = { asset: 0, raf: 0 };
+  const p = await ctx.newPage(); const log = { asset: 0, raf: 0, errs: [] }; p.on('pageerror', e => log.errs.push(String(e)));
   await p.route(/fonts\.googleapis|fonts\.gstatic|workers\.dev|unpkg|jsdelivr|ndbc|weather\.gov/, r => r.abort());
   await p.route(/signals\.js(\?|$)/, r => r.fulfill({ contentType: 'application/javascript', body: opts.js ? opts.js(jsServed) : jsServed }));
   await p.route(/ndbc41025-2026-10-18_24-R1\.json/, async r => { log.asset++; if (opts.asset) return opts.asset(r, log); r.fulfill({ contentType: 'application/json', body: RAW }); });
@@ -110,11 +117,14 @@ const pix = (p, i, f) => p.evaluate(([i, f]) => { const cv = document.getElement
     ok('2t no audio or video element after loading', (await p.evaluate(() => document.querySelectorAll('audio,video').length)) === 0);
     await ctx.close(); }
   // 3. failures leave nothing drawn
-  const failCase = async (name, opts, re) => { const { p, ctx } = await page(b, opts); await p.click('#sw-open'); await ready(p);
-    const m = await p.evaluate(() => ({ st: window.__signals.state, why: window.__signals.why, hidden: document.getElementById('sw-view').hidden, rows: document.querySelectorAll('#sw-tbody tr').length,
-      status: document.getElementById('sw-status').textContent, btn: document.getElementById('sw-open').textContent, read: document.getElementById('sw-read').textContent }));
-    ok(`3 ${name}: failed state, nothing shown, retry offered`, m.st === 'failed' && m.hidden && m.rows === 0 && !m.read && /Nothing is shown/.test(m.status) && m.btn === 'Try again' && re.test(m.why), m);
-    return { p, ctx }; };
+  const failedView = p => p.evaluate(() => ({ st: window.__signals.state, why: window.__signals.why, hidden: document.getElementById('sw-view').hidden, rows: document.querySelectorAll('#sw-tbody tr').length,
+      status: document.getElementById('sw-status').textContent, btn: document.getElementById('sw-open').textContent, btnHidden: document.getElementById('sw-open').hidden, btnOff: document.getElementById('sw-open').disabled,
+      read: document.getElementById('sw-read').textContent, card: document.getElementById('sw-card').textContent }));
+  const isClean = m => m.st === 'failed' && m.hidden && m.rows === 0 && !m.read && /Nothing is shown/.test(m.status) && m.btn === 'Try again' && !m.btnHidden && !m.btnOff && /Loaded with the observation/.test(m.card);
+  const failCase = async (name, opts, re, tag = '3') => { const { p, ctx, log } = await page(b, opts); await p.click('#sw-open'); await ready(p); await p.waitForTimeout(opts.settle || 0);
+    const m = await failedView(p);
+    ok(`${tag} ${name}: failed state, nothing shown, retry offered and enabled, no page error`, isClean(m) && re.test(m.why) && log.errs.length === 0, [m, log.errs]);
+    return { p, ctx, log }; };
   { const { ctx } = await failCase('HTTP 404', { asset: r => r.fulfill({ status: 404, body: 'no' }) }, /HTTP 404/); await ctx.close(); }
   { const { ctx } = await failCase('wrong fingerprint', { asset: r => r.fulfill({ contentType: 'application/json', body: RAW.toString().replace('46.47', '46.48') }) }, /fingerprint/); await ctx.close(); }
   for (const [nm, mut, re] of [['a missing record row', a => { a.s.pop(); }, /record count/], ['a negative value', a => { a.s[0][3] = -1; }, /bad value/], ['a string value', a => { a.s[1][2] = '1'; }, /bad value/], ['a broken band edge', a => { a.bw[5] = 0.006; }, /edges/], ['another observation id', a => { a.id = 'x'; }, /wrong observation/]]) {
@@ -127,6 +137,38 @@ const pix = (p, i, f) => p.evaluate(([i, f]) => { const cv = document.getElement
     ok('4a a late response after the deadline draws nothing', (await p.evaluate(() => window.__signals.state)) === 'failed' && (await p.evaluate(() => document.getElementById('sw-view').hidden)));
     await p.click('#sw-open'); await ready(p);
     ok('4b retry after a failure loads and draws', (await p.evaluate(() => window.__signals.state)) === 'ready' && !(await p.evaluate(() => document.getElementById('sw-view').hidden)));
+    await ctx.close(); }
+  // 7. R1: the deadline covers the hash, parse and preparation; a stale load never changes the page
+  const SHORT = s => s.replace('const DEADLINE_MS = 20000;', 'const DEADLINE_MS = 1000;');
+  const slowDigest = ms => `(() => { const sub = crypto.subtle, d = sub.digest.bind(sub); let n = 0; sub.digest = (alg, buf) => { n++; const r = d(alg, buf); return ${ms} && n === 1 ? new Promise(res => setTimeout(() => res(r), ${ms})) : r; }; })()`;
+  { const { p, ctx, log } = await page(b, { js: SHORT, init: slowDigest(2500) }); await p.click('#sw-open');
+    await p.waitForTimeout(1500); const m1 = await failedView(p);
+    ok('7a delayed hash: the deadline fails the load cleanly', isClean(m1) && /longer than 20 seconds/.test(m1.why), m1);
+    await p.waitForTimeout(2200); const m2 = await failedView(p), dr = await p.evaluate(() => window.__signals.draws);
+    ok('7b the late hash result afterwards changes nothing (no chart, retry still offered)', isClean(m2) && /longer than 20 seconds/.test(m2.why) && dr === 0 && log.errs.length === 0, [m2, dr, log.errs]);
+    await ctx.close(); }
+  { const busy = `(() => { const P = JSON.parse; JSON.parse = function (s, r) { if (typeof s === 'string' && s.length > 50000) { const t = performance.now(); while (performance.now() - t < 1600) {} } return P.call(this, s, r); }; })()`;
+    const { p, ctx, log } = await page(b, { js: SHORT, init: busy }); await p.click('#sw-open'); await p.waitForTimeout(2500); const m = await failedView(p);
+    ok('7c synchronous work running past the deadline is caught by the clock check before commit', isClean(m) && /longer than 20 seconds/.test(m.why) && log.errs.length === 0, [m, log.errs]);
+    await ctx.close(); }
+  { const { p, ctx, log } = await page(b, { js: SHORT, init: slowDigest(3000) }); await p.click('#sw-open');
+    await p.waitForTimeout(1300); ok('7d first load failed at the deadline', (await p.evaluate(() => window.__signals.state)) === 'failed');
+    await p.click('#sw-open'); await ready(p); const s1 = await p.evaluate(() => ({ st: window.__signals.state, draws: window.__signals.draws, status: document.getElementById('sw-status').textContent, btn: document.getElementById('sw-open').hidden }));
+    ok('7e retry while the first preparation is unresolved loads and draws', s1.st === 'ready' && s1.btn && /^Loaded/.test(s1.status), s1);
+    await p.waitForTimeout(2500); const s2 = await p.evaluate(() => ({ st: window.__signals.state, draws: window.__signals.draws, status: document.getElementById('sw-status').textContent, btn: document.getElementById('sw-open').hidden, hidden: document.getElementById('sw-view').hidden }));
+    ok('7f the first load completing late leaves the retry\'s page alone', s2.st === 'ready' && s2.draws === s1.draws && s2.status === s1.status && s2.btn && !s2.hidden && log.errs.length === 0, [s1, s2, log.errs]);
+    await ctx.close(); }
+  // 8. R2: bad metadata, an unsupported grid or unit, or a drawing error fail cleanly with a working retry
+  const pinned = mut => { const a = JSON.parse(RAW); mut(a); const body = JSON.stringify(a); return { js: s => s.replace(PIN, crypto.createHash('sha256').update(body).digest('hex')), asset: r => r.fulfill({ contentType: 'application/json', body }) }; };
+  { const { ctx } = await failCase('station missing (null) with a matching pin', pinned(a => { a.source.station = null; }), /source details/, '8a'); await ctx.close(); }
+  { const { ctx } = await failCase('licence missing with a matching pin', pinned(a => { delete a.source.licence; }), /source details/, '8b'); await ctx.close(); }
+  { const { ctx } = await failCase('band grid shifted by 0.005 Hz (still contiguous) with a matching pin', pinned(a => { a.freq = a.freq.map(f => f + 0.005); }), /band grid/, '8c'); await ctx.close(); }
+  { const { ctx } = await failCase('unit changed with a matching pin', pinned(a => { a.unit = 'm2/s'; }), /unit/, '8d'); await ctx.close(); }
+  { const { ctx } = await failCase('a drawing exception during the first presentation', { init: () => { CanvasRenderingContext2D.prototype.fillRect = function () { throw new Error('injected draw failure'); }; } }, /could not be shown/, '8e'); await ctx.close(); }
+  { const { p, ctx, log } = await page(b); await p.click('#sw-open'); await ready(p);
+    await p.evaluate(() => { CanvasRenderingContext2D.prototype.fillRect = function () { throw new Error('injected redraw failure'); }; });
+    await p.setViewportSize({ width: 900, height: 900 }); await p.waitForTimeout(600); const m = await failedView(p);
+    ok('8f a drawing exception on a later redraw fails cleanly too', isClean(m) && /could not be shown/.test(m.why) && log.errs.length === 0, [m, log.errs]);
     await ctx.close(); }
   // 5. without canvas the meaning stays
   { const { p, ctx } = await page(b, { init: () => { HTMLCanvasElement.prototype.getContext = () => null; } }); await p.click('#sw-open'); await ready(p);
