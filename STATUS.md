@@ -4,6 +4,9 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 1 Dec 2026
 
+## 1 Dec 2026 (filing; time = this commit's commit time) — **SIGNALS step 1 rev 2: GPT recheck PASS filed unchanged.** (page: none; SIGNALS thread)
+- `reviews/2026-12-01-signals-step1-rev2-recheck-gpt.md` (5,705 B, `4927747e…d59e`, = Mac original). R1–R5 closed at `0a3f3c3`; build notes: SOURCE metadata inside the one-request budget, the 20 Oct 14:10 slot kept on the time axis, roundoff-tolerant period test, gzip sizes are estimates. Not a build approval. Next: Chad's D1–D9 choices and branch-preview go.
+
 ## 1 Dec 05:48 UTC (commit time of the rev 2 commit) — **SIGNALS step 1 rev 2: GPT's review filed unchanged; R1–R5 answered (docs and check script only). Branch `signals-assess`.** (page: none; SIGNALS thread)
 - **GPT review:** `reviews/2026-12-01-signals-step1-independent-review-gpt.md` (12,355 B, `643607c7…6e4e`, = Mac original). Feasibility PASS, proposal REVISE (R1–R5); supports 41025 and 18–25 Oct.
 - **Rev 2:** `docs/concepts/SIGNALS-STEP1-ASSESSMENT-AND-PROPOSAL.md` (changes table at its top). Printed zero kept as reported 0.00 with no threshold; no density fill value demonstrated, builder refuses unrecognised input; band 1 centre 0.020 Hz. Separation-frequency line dropped (archive has no such field). Period axis keeps m²/Hz in the first release; variance-preserving contract checked on all 1,481 records (≤ 1.1e-15). New §5.6 build and acceptance plan.
