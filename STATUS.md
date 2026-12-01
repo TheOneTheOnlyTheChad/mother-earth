@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 1 Dec 2026
 
+## 1 Dec 2026 (time = this commit's commit time) — **SIGNALS section 3 (Ocean swell) branch preview ready for GPT review: `signals-ui`. Page only; not merged, not deployed, no hub change.** (page: none live; SIGNALS thread)
+- **Chad's go (1 Dec):** branch preview per proposal rev 2 with D1(a) seventh tab, D2(a), D3(a), D4 18–25 Oct, D5(a), D6 show, D7 omit, D8 fixed log + zero/missing, D9 park CDIP, and GPT's recheck build notes.
+- **Built:** `signals.html/js/css`; Signals tab and Menu item on all seven pages; `SIGNALS-NAV` block in `style.css` (key `?v=202612311100`); asset `assets/signals/swell/ndbc41025-2026-10-18_24-R1.json` (79,960 B, `1fb5fd1b…6bb`) from the strict builder `phase1/signals/build_swell.py` (`--check` reproduces).
+- **Checks:** builder 33/0 (11 refusal breaks); `signals-ui` 54/0 alone (8 breaks caught); `signals-nav` 3,886/0 (3 breaks caught); desktop-overflow 286/0; timeline-ui pass; tides-ui T1a (baseline exception) only; animals-tab-ui 27 byte-identity pins to move at RC; timeline-mixed-assets one new mixed-cache case (old stylesheet with new page, prevented by the new key). One `signals-ui` run under nine parallel browsers failed scenario 2; passes alone.
+- **Packet:** `reviews/2026-12-01-signals-ui-preview.md`; evidence `reviews/evidence/2026-12-01-signals-ui-preview/` (screenshots, measurements, logs).
+
 ## 1 Dec 2026 (filing; time = this commit's commit time) — **SIGNALS step 1 rev 2: GPT recheck PASS filed unchanged.** (page: none; SIGNALS thread)
 - `reviews/2026-12-01-signals-step1-rev2-recheck-gpt.md` (5,705 B, `4927747e…d59e`, = Mac original). R1–R5 closed at `0a3f3c3`; build notes: SOURCE metadata inside the one-request budget, the 20 Oct 14:10 slot kept on the time axis, roundoff-tolerant period test, gzip sizes are estimates. Not a build approval. Next: Chad's D1–D9 choices and branch-preview go.
 
