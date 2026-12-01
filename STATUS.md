@@ -4,6 +4,21 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 1 Dec 2026
 
+## 1 Dec 12:34 UTC (clock reading) — **SIGNALS section 4: GPT's recheck of assessment rev 2 PASS (R1–R6 closed) filed unchanged; Chad's D1–D8 recorded. No build started: waiting for Chad's own build go.** (page: none; SIGNALS thread)
+- GPT recheck: `reviews/2026-12-01-signals-section4-assessment-rev2-recheck-gpt.md` (9,916 B, sha256 `c529b563…50eb`, equal to the Mac original). PASS for the bounded assessment and proposal; not a preview pass or a production approval. It carries five build notes (budget total, the audio-only state machine, encoding thresholds, semantic metadata checks, record accuracy).
+- **Correction to the 12:28 entry above** (kept as written): it says GPT's rev 1 review "found no build blocker". GPT's rev 1 verdict was **REVISE before a build go**: the source was feasible, but the proposal needed correction (R1–R6). Rev 2 answered it, and this recheck passes.
+- **Correction to assessment rev 2 §0** (the doc is corrected in the build, per GPT note 1): the optional-load budget is **≤ 541,241 B** (§10 table), not "≤ 540,000 B". Measured FLAC + PNG + a 25,000 B module = 537,546 B.
+- **Chad's decisions (1 Dec, his own table, with his reasons):**
+  - D1 NRS11, NOAA. "We already have the recording, calibration and comparison evidence."
+  - D2 full 60 s clip.
+  - D3 logarithmic 10–2000 Hz on the actual bin edges.
+  - D4 fixed 40–120 dB with separate below, above and masked states.
+  - D5 original speed and digital level, with a volume control. Labelled gain and speed changes can follow if the preview shows they would help.
+  - D6 a separate, lazy-loaded sound module.
+  - D7 FLAC, subject to actual playback checks; WAV if supported-browser testing shows a need.
+  - D8 the 1 s maxima summary plus the keyboard readout; the minute-mean table can wait.
+  - Chad: "The most useful preview question is whether the original-level clip is comfortably audible."
+
 ## 1 Dec 12:28 UTC (clock reading) — **SIGNALS section 4: GPT review of rev 1 REVISE (R1–R6) filed unchanged; assessment rev 2 for GPT's recheck, on `signals-sound-assess`. Docs only; nothing built, merged or deployed; no hub change.** (page: none; SIGNALS thread)
 - GPT review: `reviews/2026-12-01-signals-section4-assessment-review-gpt.md` (13,878 B, sha256 `a1ef0cc4…2cb6`, equal to the Mac original). It reproduced all seven inputs and the full script output, and found no build blocker.
 - **Corrections to the 12:10 entry above** (kept as written): "calibration reproduced" is now **strong consistency with NOAA's HMD over 10–435 Hz only**. 0.81 % of bin-minutes exceed ±0.05 dB, so rounding does not explain every residual; 119 windows here against NOAA's 120. **"Timing holds to about 1 s" is withdrawn**: the filename timeline agrees with NOAA's product, and absolute UTC accuracy is not established.
