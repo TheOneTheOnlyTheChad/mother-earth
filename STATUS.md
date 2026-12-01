@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 1 Dec 2026
 
+## 1 Dec 07:42 UTC (clock reading, end of the serial runs) — **SIGNALS preview R1/R2 fixed on `signals-ui` (code frozen at `c963d56`); for GPT recheck. Page only; not merged, not deployed.** (page: none live; SIGNALS thread)
+- GPT's preview review filed unchanged: `reviews/2026-12-01-signals-ui-preview-review-gpt.md` (`2c7b7858…bee1`): REVISE, R1 (deadline did not retire late preparation) and R2 (a presentation error after "ready" left a partial panel without retry).
+- Fix in `signals.js`: terminal `fail()` that retires the load's token; a gate after every async step and before commit, including an elapsed-clock check; prepare → commit order; guarded redraws; metadata, unit and exact WPM grid validated; read-only `window.__signals`.
+- `signals-ui` 66/0 twice; 12 mutations caught, including `late-prep` and `commit-first`, which put back R1 and R2. Builder 33/0. Packet `reviews/2026-12-01-signals-ui-r1r2-fix.md`; logs `reviews/evidence/2026-12-01-signals-ui-r1r2/`.
+
 ## 1 Dec 2026 (time = this commit's commit time) — **SIGNALS section 3 (Ocean swell) branch preview ready for GPT review: `signals-ui`. Page only; not merged, not deployed, no hub change.** (page: none live; SIGNALS thread)
 - **Chad's go (1 Dec):** branch preview per proposal rev 2 with D1(a) seventh tab, D2(a), D3(a), D4 18–25 Oct, D5(a), D6 show, D7 omit, D8 fixed log + zero/missing, D9 park CDIP, and GPT's recheck build notes.
 - **Built:** `signals.html/js/css`; Signals tab and Menu item on all seven pages; `SIGNALS-NAV` block in `style.css` (key `?v=202612311100`); asset `assets/signals/swell/ndbc41025-2026-10-18_24-R1.json` (79,960 B, `1fb5fd1b…6bb`) from the strict builder `phase1/signals/build_swell.py` (`--check` reproduces).
