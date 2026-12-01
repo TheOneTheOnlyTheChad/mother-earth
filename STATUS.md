@@ -4,6 +4,20 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 1 Dec 2026
 
+## 1 Dec 12:10 UTC (clock reading) — **SIGNALS section 4 (Underwater sound): docs-only assessment rev 1 for GPT review, on branch `signals-sound-assess`. Nothing built, merged or deployed; no hub change.** (page: none; SIGNALS thread)
+- **Chad's go (1 Dec, his own line):** assess section 4 docs only; CDIP stays parked; one deployment and one short real clip, preferably via NOAA's anonymous route; small sample acquisition authorised with per-file checkpoints and hashes; no accounts, enquiries, purchases, build, merge, deployment or hub change.
+- **CDIP (section 3, D9):** reachable through Chad's Netherlands VPN on 1 Dec. The browser pane's egress was checked first (Cloudflare trace `loc=NL`, colo AMS, 11:47:53 UTC), then `cdip.ucsd.edu` and `thredds.cdip.ucsd.edu/thredds/catalog.html` both returned 200 (11:48:21 and 11:48:37 UTC). Nothing was downloaded. Last thread both returned 403 from Chad's normal network. **The cause of that refusal is unestablished.** CDIP stays parked and is not a dependency; the VPN is off again.
+- **Section 4 findings** (`docs/concepts/SIGNALS-SECTION4-ASSESSMENT-AND-PROPOSAL.md` rev 1):
+  - **Access:** NOAA's bucket `noaa-passive-bioacoustic` serves listings and objects anonymously over HTTPS.
+  - **Deployment:** NRS11 (Cordell Bank, 500 m) 2019–2021.
+  - **Proposed clip:** 60 s, 15 Nov 2020 12:06:00 UTC.
+  - **Calibration:** our use of NOAA's MANTA calibration reproduces NOAA's published per-minute levels (HMD v3) over 239 minutes × 426 bins: median 0.00 dB, 5–95 % ±0.045 dB, worst 0.18 dB. The deployment text file's "+12 dB" note is rejected by the same test.
+  - **Timing:** the file-name start time holds to about 1 s.
+  - **Rights:** no licence or use restriction stated by NCEI, citation requested.
+  - **Sizes:** excerpt 344,241 B (FLAC, lossless) plus a grid of 168,174 B (PNG). Decisions D1–D8.
+- **Retained sample:** Mac `_source-data/signals-sound/` (7 files, 85,291,279 B, fetched 12:00:59–12:01:31 UTC in the pane; provider MD5 and sha256 checked; `CHECKPOINTS.md`, `SHA256SUMS`). Not in git. The Downloads copies stay until cleanup.
+- **Reproduction:** `phase1/signals/sound_step1_check.py`; output `reviews/evidence/2026-12-01-signals-sound-step1-check.json` (`2db35711…dab9`).
+
 ## 1 Dec 11:10 UTC (clock reading) — **SIGNALS close-out cleanup done.** (records only; page unchanged)
 - **Branches** (tips confirmed against main on full history first): deleted on GitHub via the branches page, then confirmed with `git ls-remote`:
   - `signals-ui` (`be9defb`, in main);
