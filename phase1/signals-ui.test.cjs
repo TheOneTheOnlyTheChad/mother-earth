@@ -64,7 +64,7 @@ const pix = (p, i, f) => p.evaluate(([i, f]) => { const cv = document.getElement
   { const { p, ctx, log } = await page(b); await p.waitForTimeout(800);
     const m = await p.evaluate(() => ({ st: window.__signals.state, hidden: document.getElementById('sw-view').hidden, status: document.getElementById('sw-status').textContent,
       items: [...document.querySelectorAll('#sg-list > li')].map(li => li.firstChild.nextSibling ? li.textContent.replace(/\s+/g, ' ').trim() : ''), sub: [...document.querySelectorAll('.sg-sub li')].map(l => l.textContent.trim()),
-      ctrls: [...document.querySelectorAll('#sg-list a, #sg-list button, #sg-list input')].length, audio: document.querySelectorAll('audio,video').length,
+      ctrls: [...document.querySelectorAll('#sg-list a, #sg-list button, #sg-list input')].map(a => a.getAttribute('href')), audio: document.querySelectorAll('audio,video').length,
       cur: document.querySelector('.tabs a[aria-current="page"]').getAttribute('href'), clock: !!document.querySelector('.top .clock') }));
     ok('1a no asset request before the visitor asks', log.asset === 0, log.asset);
     ok('1b state idle, view hidden, status says nothing fetched', m.st === 'idle' && m.hidden && /Nothing is fetched/.test(m.status), m);
@@ -72,8 +72,8 @@ const pix = (p, i, f) => p.evaluate(([i, f]) => { const cv = document.getElement
     const heads = [...spec.matchAll(/^## (\d+)\. (.+)$/gm)].map(x => [x[1], x[2]]);
     ok('1c twelve catalogue labels equal the spec headings, in order', heads.length === 12 && heads.every(([n, t], k) => m.items[k].startsWith(`${n}. ${t}`)), [heads.length, m.items.slice(0, 2)]);
     ok('1d 12A and 12B listed separately, unavailable', m.sub.length === 2 && m.sub[0].startsWith('12A. Radio astronomy') && m.sub[1].startsWith('12B. Gravitational waves') && m.sub.every(s => /not yet assessed/.test(s)), m.sub);
-    ok('1e only section 3 has a control in the catalogue', m.ctrls === 1, m.ctrls);
-    ok('1f no audio or video element', m.audio === 0);
+    ok('1e catalogue controls: section 3 and (since the section 4 preview, 1 Dec 2026) section 4 only', JSON.stringify(m.ctrls) === '["#swell","#sound"]', m.ctrls);
+    ok('1f no audio or video element before anything is opened', m.audio === 0);
     ok('1g Signals tab marked current; no clock on this page', m.cur === 'signals.html' && !m.clock, m);
     await ctx.close(); }
   // 2. load, values, colours, selection, gap, period axis, no loop

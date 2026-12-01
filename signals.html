@@ -47,7 +47,7 @@
       <li><span class="sg-n">1.</span> Electromagnetic frequencies: seeing Earth beyond human vision <span class="sg-state">not yet assessed</span></li>
       <li><span class="sg-n">2.</span> Spectral fingerprints: identifying materials through their interaction with light <span class="sg-state">not yet assessed</span></li>
       <li class="live"><span class="sg-n">3.</span> <a href="#swell">Ocean swell: frequency that connects directly to your time in the water</a> <span class="sg-state on">available: historical replay</span></li>
-      <li><span class="sg-n">4.</span> Underwater sound: the ocean as an acoustic environment <span class="sg-state">not yet assessed</span></li>
+      <li class="live"><span class="sg-n">4.</span> <a href="#sound">Underwater sound: the ocean as an acoustic environment</a> <span class="sg-state on">available: historical recording</span></li>
       <li><span class="sg-n">5.</span> Animal calls: hearing different ecological worlds <span class="sg-state">not yet assessed</span></li>
       <li><span class="sg-n">6.</span> Seismic frequencies: what Earth’s motion looks like <span class="sg-state">not yet assessed</span></li>
       <li><span class="sg-n">7.</span> Infrasound: atmospheric signals below ordinary hearing <span class="sg-state">not yet assessed</span></li>
@@ -129,7 +129,27 @@
 
     <p class="dim">Credit: NOAA NDBC. Display and calculations by Mother Earth. Public domain data (NWS); no endorsement by NOAA is implied. <a href="sources.html#signals-swell">Sources &amp; Details</a></p>
   </section>
+
+  <section id="sound" class="sg-obs" aria-labelledby="sd-h">
+    <h3 id="sd-h">4. Underwater sound: the ocean as an acoustic environment</h3>
+    <p class="sg-tags"><span class="ev obs">Observed</span> Historical recording, 15 November 2020 (nominal UTC) · 60 seconds · Not live</p>
+    <p>One minute of sound from a NOAA hydrophone on the sea floor mooring at Cordell Bank, with a spectrogram of how its sound level is spread over frequency. You can hear it at its original speed and recorded level.</p>
+    <p class="sg-where"><b>Where:</b> NOAA Ocean Noise Reference Station NRS11, Cordell Bank, off California; hydrophone at a nominal 500 m depth (sea floor 550 m), about 37.88 N 123.44 W. That is where the recorder was, not where any sound came from.</p>
+    <div class="sg-load" id="sd-load">
+      <button type="button" id="sd-open">Show the recording (three files, about 0.54 MB)</button>
+      <p class="sg-status" id="sd-status" role="status" aria-live="polite">Not loaded. Nothing is fetched and nothing plays until you ask.</p>
+    </div>
+    <div class="sg-view" id="sd-view" hidden></div>
+    <p class="dim">Credit: NOAA NCEI Passive Acoustic Data, NOAA Ocean Noise Reference Station Network (doi:10.7289/V5M32T0D). Spectrogram and excerpt by Mother Earth; no endorsement by NOAA is implied.</p>
+  </section>
 </main>
 <script src="signals.js?v=202612311000"></script>
+<script>(()=>{const b=document.getElementById('sd-open'),st=document.getElementById('sd-status');let g=0;
+b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSound){window.__sgSound.open(t0);return}const k=++g;
+b.disabled=true;st.textContent='Loading…';const s=document.createElement('script');s.src='signals-sound.js?v=202612011520';s.integrity='sha384-r8Ug4Bdq0vbbIhc+yBNlqDve3fITorP+T8dCzzOxCwwvshLC2AAubcAkEPyCaImg';
+const f=w=>{if(k!==g)return;g++;s.remove();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the sound panel ('+w+'). Nothing is shown.'};
+const tm=setTimeout(()=>f('it took longer than 20 seconds'),20000);
+s.onload=()=>{clearTimeout(tm);if(k!==g)return;if(!window.__sgSound)return f('its code is not usable');g++;window.__sgSound.open(t0)};
+s.onerror=()=>{clearTimeout(tm);f('its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)})})();</script>
 </body>
 </html>
