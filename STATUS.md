@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 1 Dec 2026
 
+## 1 Dec 05:30 UTC (clock reading) — **SIGNALS step 1: spec filed unchanged, scope recorded, shell + section 3 assessed; proposal for GPT review. Branch `signals-assess` only; nothing built, merged or deployed.** (page: none; SIGNALS thread)
+- **Programme:** SIGNALS is the active programme (Chad, 1 Dec). Animals parked for the IUCN 2026-2 update (`animals-assessment-rc` `dbc6c30`, `animals-prep` untouched); Sun B private.
+- **Spec:** `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md` (36,905 B, `dfc2acc4…6f1`, Chad's attachment, unchanged). Scope: `docs/concepts/SIGNALS-SCOPE-AND-SEQUENCE.md`.
+- **Assessment:** `docs/concepts/SIGNALS-STEP1-ASSESSMENT-AND-PROPOSAL.md` rev 1. Recommends NDBC 41025 (NDBC-owned) QC October 2026 file, 18–25 Oct, over the spec's 41120 (CDIP Waverider: no NDBC spectral archive, CDIP 403 to Chad's network). Rolling vs archive on 41025: same acquisitions 10 min apart, archive Hm0 median +1.8 %; cause not documented. Derivative 21,673 B gzip. Decisions D1–D9.
+- **Sources retained:** Mac `_source-data/signals-ndbc/` (3 files, 2.93 MB, CHECKPOINTS.md, SHA256SUMS); check script `phase1/signals/ndbc_step1_check.py`, output `reviews/evidence/2026-12-01-signals-step1-check.json` (rerun identical).
+- Live check at read-in: manifest `be759658…` then 71/71 at 05:15:50–05:16:19 UTC; hub 0.6.25.
+
 ## 1 Dec 04:44 UTC (clock reading) — **Animals: assessment card release candidate prepared on `animals-assessment-rc`, head `6f618e4` (served tree `68337e1`), for GPT's independent release review. Not merged, not deployed.** (page: none; Animals thread)
 - **Integration:** main `634374d` merged (`6fc43d4`); one conflict in `animals.html`, resolved with a never-used stylesheet key `202612251000` and both last scripts kept. Corrected drafts carried from `animals-prep`; the whale brief not carried.
 - **Sources:** five records re-checked on the Red List 1 Dec 03:10–03:18 UTC: all match, edition 2026-1, terms 3.1. **Edition 2026-2 publishes 3 Dec 2026**: the candidate stays on the reviewed 22 Nov data; one final check and one reviewed data update follow after 3 Dec, before any Approve line (option B, told to Chad). R1, R2 closed.
