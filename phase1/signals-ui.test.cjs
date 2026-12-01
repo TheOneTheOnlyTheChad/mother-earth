@@ -49,6 +49,9 @@ async function page(b, opts = {}) {
   await p.route(/ndbc41025-2026-10-18_24-R1\.json/, async r => { log.asset++; if (opts.asset) return opts.asset(r, log); r.fulfill({ contentType: 'application/json', body: RAW }); });
   if (opts.init) await p.addInitScript(opts.init);
   await p.addInitScript(() => { const o = window.requestAnimationFrame.bind(window); window.__raf = 0; window.requestAnimationFrame = f => { window.__raf++; return o(f); }; });
+  // record whether the load button was ever hidden (it is hidden only on a committed success): a failure must never pass through "ready"
+  await p.addInitScript(() => { window.__btnHiddenSeen = false; addEventListener('DOMContentLoaded', () => { const bt = document.getElementById('sw-open');
+    new MutationObserver(() => { if (bt.hidden) window.__btnHiddenSeen = true; }).observe(bt, { attributes: true, attributeFilter: ['hidden'] }); }); });
   await p.goto(`${BASE}/signals.html`); return { p, ctx, log };
 }
 const ready = p => p.waitForFunction(() => window.__signals && window.__signals.state !== 'loading' && window.__signals.state !== 'idle', null, { timeout: 30000 });
@@ -122,8 +125,8 @@ const pix = (p, i, f) => p.evaluate(([i, f]) => { const cv = document.getElement
       read: document.getElementById('sw-read').textContent, card: document.getElementById('sw-card').textContent }));
   const isClean = m => m.st === 'failed' && m.hidden && m.rows === 0 && !m.read && /Nothing is shown/.test(m.status) && m.btn === 'Try again' && !m.btnHidden && !m.btnOff && /Loaded with the observation/.test(m.card);
   const failCase = async (name, opts, re, tag = '3') => { const { p, ctx, log } = await page(b, opts); await p.click('#sw-open'); await ready(p); await p.waitForTimeout(opts.settle || 0);
-    const m = await failedView(p);
-    ok(`${tag} ${name}: failed state, nothing shown, retry offered and enabled, no page error`, isClean(m) && re.test(m.why) && log.errs.length === 0, [m, log.errs]);
+    const m = await failedView(p), seen = await p.evaluate(() => window.__btnHiddenSeen);
+    ok(`${tag} ${name}: failed state, nothing shown, retry offered and enabled, never shown as loaded, no page error`, isClean(m) && re.test(m.why) && !seen && log.errs.length === 0, [m, seen, log.errs]);
     return { p, ctx, log }; };
   { const { ctx } = await failCase('HTTP 404', { asset: r => r.fulfill({ status: 404, body: 'no' }) }, /HTTP 404/); await ctx.close(); }
   { const { ctx } = await failCase('wrong fingerprint', { asset: r => r.fulfill({ contentType: 'application/json', body: RAW.toString().replace('46.47', '46.48') }) }, /fingerprint/); await ctx.close(); }
@@ -153,7 +156,7 @@ const pix = (p, i, f) => p.evaluate(([i, f]) => { const cv = document.getElement
     await ctx.close(); }
   { const { p, ctx, log } = await page(b, { js: SHORT, init: slowDigest(3000) }); await p.click('#sw-open');
     await p.waitForTimeout(1300); ok('7d first load failed at the deadline', (await p.evaluate(() => window.__signals.state)) === 'failed');
-    await p.click('#sw-open'); await ready(p); const s1 = await p.evaluate(() => ({ st: window.__signals.state, draws: window.__signals.draws, status: document.getElementById('sw-status').textContent, btn: document.getElementById('sw-open').hidden }));
+    await p.click('#sw-open'); await ready(p); await p.waitForTimeout(500); const s1 = await p.evaluate(() => ({ st: window.__signals.state, draws: window.__signals.draws, status: document.getElementById('sw-status').textContent, btn: document.getElementById('sw-open').hidden }));
     ok('7e retry while the first preparation is unresolved loads and draws', s1.st === 'ready' && s1.btn && /^Loaded/.test(s1.status), s1);
     await p.waitForTimeout(2500); const s2 = await p.evaluate(() => ({ st: window.__signals.state, draws: window.__signals.draws, status: document.getElementById('sw-status').textContent, btn: document.getElementById('sw-open').hidden, hidden: document.getElementById('sw-view').hidden }));
     ok('7f the first load completing late leaves the retry\'s page alone', s2.st === 'ready' && s2.draws === s1.draws && s2.status === s1.status && s2.btn && !s2.hidden && log.errs.length === 0, [s1, s2, log.errs]);
