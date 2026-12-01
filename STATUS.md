@@ -4,6 +4,15 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 1 Dec 2026
 
+## 1 Dec 16:45 UTC (clock reading) — **SIGNALS section 4 CLOSED OUT; handover written. Next: section 5 Animal calls (docs-only assessment), on Chad's go only.** (page: signals.html unchanged since release; records only)
+- **Release confirmed:** reviewed = approved = merged = deployed (merge `7e2cc53` tree `c2a616bd…` = candidate `437a362` tree). **Close-out live check 16:31:30–16:33:10 UTC: reviewed verifier (`35041c99…`) fetched live and run unchanged; manifest gate true (`00cf2804…`); 80/80, 0 bad.** Hub `collector_version` 0.6.25 at 16:33:33 UTC (untouched).
+- **GPT's independent live check** (relayed by Chad): manifest gate and all 80 live files verified; keep the recorded scientific and device-testing limits. No review file was provided, so none is filed. All five section 4 GPT review files rechecked against the Mac copies: 5/5 sha256 equal.
+- **Records:** checklist **rev 2** (section 4 table S0–S12; G9 closed; section 5 next; GPT's order after it); START-HERE pointer and section 4 lessons; HANDOVER top line; handover `reviews/2026-12-01-signals-handover-after-section4.md` (Project `claude/HANDOVER-SIGNALS.md`, replaced in place). Project memory updated.
+- **Branches:** `signals-sound-ui` (`db64d77`) and `signals-sound-assess` (`ac1d82e`) confirmed in main on depth-1000 history and deleted on GitHub (branches page) and locally. Nine other-workstream branches kept (handover §9).
+- **Mac cleanup** (delete permission granted this session for the Mother Earth, ChatGPT and Downloads folders): Downloads **8 `sig4-*` files, 85,389,473 B** removed (each sha256-equal to `_source-data/signals-sound/`, whose SHA256SUMS passes 8/8). GPT folder: **11 Signals packet folders, 84 files, 8,608 KB** removed; the 26 of 188 files/archive members not in git were first archived to `_preserved/gpt-packets-signals-2026-12-01-unique-files.tgz` (51,024 B, `f12a59e3…037d`, verified). GPT's own review files kept. `_sync-preserved`: 103 files, none in git (6,365 blobs checked), all kept.
+- **Project:** removed `claude/reviews/2026-12-01-signals-sound-ui-preview.md`, `…-preview-r1.md`, `…-preview-review-gpt.md` (each read first; all in git). Knowledge before: 1,600,789 of 2,000,000 B. After, and the Mac mirror result: next entry.
+- **Container:** worktrees `/tmp/rcsd` and `/tmp/mainsd` removed earlier; scratch removed; tree clean.
+
 ## 1 Dec 16:15 UTC (clock reading) — **SIGNALS section 4 (Underwater sound) RELEASED: merge `7e2cc53` of `437a362` on Chad's own Approve line. Live 80/80. Page only; hub unchanged.** (page: signals.html section 4 live; SIGNALS thread)
 - GPT release review PASS filed unchanged (`reviews/2026-12-01-signals-sound-release-rc-review-gpt.md`, `dca13549…63a4`); its smoke-fixes records correction appended to the RC record.
 - Merge tree `c2a616bd…` = candidate tree. Verifier (`35041c99…`) fetched live and run unchanged: manifest gate true, **80/80** at 16:09:50–16:10:23 UTC.
