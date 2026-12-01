@@ -17,7 +17,7 @@ The first two Sun additions are live and verified as one combined release:
 | Merged | `c9c565a910539006de0768cce1699b747e91ef91`. `--no-ff`, parents `684f03f` + `bd81e54`. **Its tree equals the candidate's tree.** Push completed at 02:23:29 UTC (read just after the push). |
 | Main before | `684f03f298b3d52f51d00bd087e15acfaa9d04e2`, rechecked against the remote immediately before the merge |
 | Contains | A candidate `752eb0c` (TP_MAIN `7f2f1b6`) and WI_MAIN `c6a3251` |
-| Deployed (GitHub Pages from `main`) | Merge `c9c565a`. Later commits are records only: `7a5cd07` (GPT's recheck and verifier, filed unchanged) and this records commit. **No page file changed after the merge.** |
+| Deployed (GitHub Pages from `main`) | Merge `c9c565a`. Later commits are records only: `7a5cd07` (GPT's recheck and verifier, filed unchanged), `b458855` (release records), `a85b761` (close-out records, GPT's live check), `1d35856` (review-log archive), `e088f13` (handover) and the commit that last changed this file. **No page file changed after the merge** (checked with `git diff --name-only c9c565a` at each push). |
 
 ## 2. Owner decision
 
