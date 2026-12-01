@@ -4,6 +4,9 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 1 Dec 2026
 
+## 1 Dec 2026 (filing; time = this commit's commit time) — **SIGNALS preview: GPT's R1/R2 recheck PASS filed unchanged.** (page: none; SIGNALS thread)
+- `reviews/2026-12-01-signals-ui-r1r2-recheck-gpt.md` (4,895 B, `7a31c254…cd34`, = Mac original). R1 and R2 closed at `c963d56`. RC gates: Sources, REGISTER, fresh served-file manifest and verifier, narrow Animals pins, a frozen and pushed candidate with affected checks; re-measure page size (39,569 B of 40,000 B). Not an RC or production approval: the RC starts on Chad's go.
+
 ## 1 Dec 07:42 UTC (clock reading, end of the serial runs) — **SIGNALS preview R1/R2 fixed on `signals-ui` (code frozen at `c963d56`); for GPT recheck. Page only; not merged, not deployed.** (page: none live; SIGNALS thread)
 - GPT's preview review filed unchanged: `reviews/2026-12-01-signals-ui-preview-review-gpt.md` (`2c7b7858…bee1`): REVISE, R1 (deadline did not retire late preparation) and R2 (a presentation error after "ready" left a partial panel without retry).
 - Fix in `signals.js`: terminal `fail()` that retires the load's token; a gate after every async step and before commit, including an elapsed-clock check; prepare → commit order; guarded redraws; metadata, unit and exact WPM grid validated; read-only `window.__signals`.
