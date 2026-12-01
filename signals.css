@@ -44,6 +44,7 @@ body.signals .sg-slider:focus-visible{outline:2px solid var(--accent);outline-of
 body.signals .sg-xax{position:relative;height:18px;margin-left:114px;font-size:11px;color:var(--dim)}
 body.signals .sg-xax span{position:absolute;top:2px;white-space:nowrap}
 body.signals .sg-xax span.end{transform:translateX(-100%)}
+body.signals .sg-xax em{font-style:normal}
 body.signals .sg-keys{font-size:12px;margin:4px 0 8px}
 body.signals .sg-legend{font-size:12px}
 body.signals .sg-bar{position:relative;max-width:420px;height:30px}
@@ -75,9 +76,9 @@ body.signals .sg-spec .g{stroke:var(--line);stroke-width:1}
 body.signals .sg-spec .b{fill:#21908d;stroke:#5cc863;stroke-width:.5}
 body.signals .sg-spec .z{fill:#5a6372}
 body.signals .sg-spec .m{stroke:rgba(255,255,255,.55);stroke-dasharray:3 4}
-body.signals .sg-spec .ml{fill:#fff;font-size:10px}
+body.signals .sg-spec .ml{fill:#fff;font-size:10px;stroke:#05070b;stroke-width:3px;paint-order:stroke}
 body.signals .sg-tablebox{margin-top:8px}
-body.signals .sg-tablebox summary,body.signals .sg-about summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
+body.signals .sg-tablebox summary,body.signals .sg-about summary{cursor:pointer;padding:6px 0;display:list-item}
 body.signals .sg-table{border-collapse:collapse;font-size:12px;margin-top:6px}
 body.signals .sg-table caption{text-align:left;color:var(--dim);padding-bottom:4px}
 body.signals .sg-table th,body.signals .sg-table td{border:1px solid var(--line);padding:3px 8px;text-align:right}
@@ -91,6 +92,7 @@ body.signals .sg-card dd{margin:0;overflow-wrap:anywhere}
   body.signals .sg-yax{width:60px}
   body.signals .sg-yax span{font-size:10px}
   body.signals .sg-yax em{display:none}
+  body.signals .sg-xax em{display:none}
   body.signals .sg-xax{margin-left:66px}
   body.signals .sg-canvasbox{height:220px}
   body.signals .sg-read,body.signals .sg-card{grid-template-columns:minmax(0,1fr)}

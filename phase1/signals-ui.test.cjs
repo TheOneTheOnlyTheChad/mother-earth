@@ -86,7 +86,7 @@ const pix = (p, i, f) => p.evaluate(([i, f]) => { const cv = document.getElement
     ok('2j reported-zero cell drawn in its own grey', near(cZero, [0x5a, 0x63, 0x72]), [zi, zf, cZero]);
     const mid = A.freq[20]; const lowC = await pix(p, 3, mid); const lowV = A.s[3][20];
     ok('2k another positive cell matches the fixed scale', lowV > 0 ? near(lowC, rgb(lowV)) : near(lowC, [0x5a, 0x63, 0x72]), [lowV, lowC, rgb(lowV || 1)]);
-    const gapC = [await pix(p, GAP_I, 0.2), await pix(p, GAP_I, 0.21)];
+    const gapC = [await pix(p, GAP_I, 0.25), await pix(p, GAP_I, 0.27)];
     ok('2l the missing half-hour is drawn as the missing pattern, not data', gapC.every(c => near(c, [0x11, 0x16, 0x1f]) || near(c, [0x2b, 0x34, 0x42])), gapC);
     // keyboard to the gap: Home, PageUp x2, ArrowRight x28
     await p.focus('#sw-slider'); await p.keyboard.press('Home'); await p.keyboard.press('PageUp'); await p.keyboard.press('PageUp'); for (let k = 0; k < 28; k++) await p.keyboard.press('ArrowRight');
@@ -134,6 +134,8 @@ const pix = (p, i, f) => p.evaluate(([i, f]) => { const cv = document.getElement
     await ctx.close(); }
   // 6. widths: no sideways scroll with everything open
   for (const w of [320, 360, 390, 600, 768, 1024, 1280, 1440]) { const { p, ctx } = await page(b, { w, reduced: w === 390 }); await p.click('#sw-open'); await ready(p);
+    const gp = [await pix(p, GAP_I, 0.25), await pix(p, GAP_I, 0.27)];
+    ok(`6 ${w}px: the missing half-hour stays visible`, gp.every(c => near(c, [0x11, 0x16, 0x1f]) || near(c, [0x2b, 0x34, 0x42])), gp);
     await p.evaluate(() => { document.getElementById('sw-tablebox').open = true; document.querySelector('.sg-about').open = true; }); await p.waitForTimeout(150);
     const m = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, W: innerWidth, anim: document.getAnimations().length, cv: document.getElementById('sw-canvas').getBoundingClientRect().width }));
     ok(`6 ${w}px: no sideways scroll, chart drawn, no running animations`, m.sw <= m.W && m.cv > 150 && m.anim === 0, m);

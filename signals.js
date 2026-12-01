@@ -135,12 +135,14 @@
     if (!cx) { $('sw-cvnote').textContent = 'The picture can’t be drawn in this browser; the readings and the table below hold the same values.'; return; }
     cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, w, h);
     const n = S.data.nslots, colW = w / n, fy = f => h - (f - F0) / (F1 - F0) * h;
-    S.data.s.forEach((r, i) => {
-      const x0 = Math.floor(i * colW), x1 = Math.floor((i + 1) * colW);
-      if (r === null) { for (let y = 0; y < h; y += 6) { cx.fillStyle = (y / 6) % 2 ? C_MISS_A : C_MISS_B; cx.fillRect(x0, y, x1 - x0, 6); } return; }
+    // every column at least 1 px wide; missing half-hours drawn last and at least 2 px wide, so a gap never disappears on a narrow screen
+    const span = i => { const x0 = Math.floor(i * colW); return [x0, Math.max(x0 + 1, Math.floor((i + 1) * colW))]; };
+    S.data.s.forEach((r, i) => { if (r === null) return; const [x0, x1] = span(i);
       r.forEach((v, j) => { const [lo, hi] = edges(j), y0 = Math.round(fy(hi)), y1 = Math.round(fy(lo));
         cx.fillStyle = v > 0 ? rampColour(v) : C_ZERO; cx.fillRect(x0, y0, x1 - x0, y1 - y0); });
     });
+    S.data.s.forEach((r, i) => { if (r !== null) return; const [x0, x1] = span(i), wd = Math.max(2, x1 - x0);
+      for (let y = 0; y < h; y += 6) { cx.fillStyle = (y / 6) % 2 ? C_MISS_A : C_MISS_B; cx.fillRect(x0, y, wd, 6); } });
     cx.strokeStyle = 'rgba(255,255,255,.55)'; cx.setLineDash([3, 4]); cx.lineWidth = 1;
     for (const [f] of MARKS) { const y = Math.round(fy(f)) + 0.5; cx.beginPath(); cx.moveTo(0, y); cx.lineTo(w, y); cx.stroke(); }
     cx.setLineDash([]);
@@ -152,7 +154,7 @@
     const n = S.data.nslots;
     // day starts (00:00 UTC) fall 10 minutes before each day's first slot (00:10); label each day at its start, the last one right-aligned
     $('sw-xax').innerHTML = Array.from({ length: 8 }, (_, d) => { const t = new Date(Date.parse('2026-10-18T00:00Z') + d * 86400000), x = Math.min(100, Math.max(0, ((t - Date.parse(S.data.slot0)) / 1800000) / n * 100));
-      return `<span class="${d === 7 ? 'end' : ''}" style="left:${x.toFixed(3)}%">${p2(t.getUTCDate())} Oct</span>`; }).join('');
+      return `<span class="${d === 7 ? 'end' : ''}" style="left:${x.toFixed(3)}%">${p2(t.getUTCDate())}<em> Oct</em></span>`; }).join('');
   }
   function drawLegend() {
     const stops = [0.01, 0.1, 1, 10, 50];
@@ -188,9 +190,9 @@
     const x = per ? (f => L + (1 / f - 1 / F1) / (1 / F0 - 1 / F1) * iw) : (f => L + (f - F0) / (F1 - F0) * iw);
     const y = v => T + ih - v / top * ih;
     const steps = r.map((v, j) => { const [lo, hi] = edges(j), xa = Math.min(x(lo), x(hi)), xb = Math.max(x(lo), x(hi)); return `<rect x="${xa.toFixed(1)}" y="${y(v).toFixed(1)}" width="${(xb - xa).toFixed(1)}" height="${(T + ih - y(v)).toFixed(1)}" class="${v > 0 ? 'b' : 'z'}"/>`; }).join('');
-    const ticks = per ? [5, 10, 15, 20, 25, 30].map(T_ => [x(1 / T_), `${T_} s`]) : [0.05, 0.1, 0.2, 0.3, 0.4].map(f => [x(f), `${f.toFixed(2)}`]);
+    const narrow = W < 480, ticks = per ? (narrow ? [5, 10, 20, 30] : [5, 10, 15, 20, 25, 30]).map(T_ => [x(1 / T_), `${T_} s`]) : (narrow ? [0.1, 0.2, 0.3, 0.4] : [0.05, 0.1, 0.2, 0.3, 0.4]).map(f => [x(f), `${f.toFixed(2)}`]);
     const yt = [0, top / 2, top].map(v => `<text x="${L - 6}" y="${(y(v) + 4).toFixed(1)}" text-anchor="end">${v.toFixed(v < 10 ? 1 : 0)}</text><line x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" class="g"/>`).join('');
-    const marks = MARKS.map(([f, lab]) => `<line x1="${x(f).toFixed(1)}" x2="${x(f).toFixed(1)}" y1="${T}" y2="${T + ih}" class="m"/><text x="${(x(f) + 3).toFixed(1)}" y="${T + 10}" class="ml">${lab}</text>`).join('');
+    const marks = MARKS.map(([f, lab], k) => `<line x1="${x(f).toFixed(1)}" x2="${x(f).toFixed(1)}" y1="${T}" y2="${T + ih}" class="m"/><text x="${(x(f) + 3).toFixed(1)}" y="${T + 10 + (narrow ? k * 12 : 0)}" class="ml">${lab}</text>`).join('');
     svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H);
     svg.innerHTML = `<title id="sw-spec-t">Spectrum at ${esc(fmtTime(slotTime(S.sel)))}; ${per ? 'per-Hz density on a period axis' : 'density against frequency'}; axis top ${top} m²/Hz</title>`
       + yt + steps + marks
