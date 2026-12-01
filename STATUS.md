@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 1 Dec 2026
 
+## 1 Dec 16:50 UTC (clock reading) — SIGNALS section 4 close-out: Mac mirror and Project results (records only)
+- **Mac mirror** from main `945279d`, preserve-first: 2,537 tracked files (2,441 equal, 10 updated, 86 new); **0 mismatches after**. The 10 preserved old copies all matched git blobs, so their preserve folder (2,592,826 B) was pruned. `_sync-preserved` holds 103 unique files. `_source-data/signals-sound/` SHA256SUMS 8/8 and `signals-ndbc/` 3/3 pass. This commit's STATUS is mirrored after it.
+- **Project:** `claude/HANDOVER-SIGNALS.md` replaced by the section 4 handover; checklist rev 2 written. Knowledge 1,600,789 B before (of 2,000,000); after ≈ 1,568,402 B, computed from the sizes of the docs removed, replaced and added (not re-read from the Project).
+
 ## 1 Dec 16:45 UTC (clock reading) — **SIGNALS section 4 CLOSED OUT; handover written. Next: section 5 Animal calls (docs-only assessment), on Chad's go only.** (page: signals.html unchanged since release; records only)
 - **Release confirmed:** reviewed = approved = merged = deployed (merge `7e2cc53` tree `c2a616bd…` = candidate `437a362` tree). **Close-out live check 16:31:30–16:33:10 UTC: reviewed verifier (`35041c99…`) fetched live and run unchanged; manifest gate true (`00cf2804…`); 80/80, 0 bad.** Hub `collector_version` 0.6.25 at 16:33:33 UTC (untouched).
 - **GPT's independent live check** (relayed by Chad): manifest gate and all 80 live files verified; keep the recorded scientific and device-testing limits. No review file was provided, so none is filed. All five section 4 GPT review files rechecked against the Mac copies: 5/5 sha256 equal.
