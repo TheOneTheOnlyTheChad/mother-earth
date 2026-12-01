@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 1 Dec 2026
 
+## 1 Dec 10:15 UTC (clock reading) — **SIGNALS section 3 (Ocean swell) LIVE: merge `2dc0942` of candidate `c7a4016` on Chad's own Approve line (page only, no hub). Verified 76/76.** (page: signals.html; SIGNALS thread)
+- Chad: "I accept the carried limits recorded in the Signals RC packet. Approve: release SIGNALS section 3 (Ocean swell) from signals-ui at c7a40168cdafd2a3ee74601ab77b4d00827c90e9 to main, page only; no hub deployment."
+- Main rechecked `c05744c` before; merge tree = candidate tree `a5e2c7d7…`; pushed 09:58:52 UTC. Reviewed verifier fetched live (sha pin matched), run unchanged 10:06:56–10:07:27 UTC: manifest gate true, 76/76. Functional look: default readout 19 Oct 19:10 UTC Hm0 4.9 m / 12.9 s, missing 20 Oct 14:10 shown empty, period axis per-Hz note, Sources section, tabs on all seven pages.
+- GPT's R1 recheck was not yet relayed when Chad approved; file it unchanged when it comes. Rollback `git revert -m 1 2dc0942`. Record `reviews/2026-12-01-signals-release-record.md`.
+
 ## 1 Dec 09:53 UTC (clock reading; main still `c05744c`) — **SIGNALS RC: GPT release review REVISE on R1 only (provenance of freeze `300efc0`); R1 answered, for GPT's bounded recheck. Candidate `c7a4016` unchanged; not merged, not deployed.** (page: none live; SIGNALS thread)
 - GPT review filed unchanged: `reviews/2026-12-01-signals-release-rc-review-gpt.md` (sha256 `d6828973…e498`). No application defect; content, Animals maintenance, 76-path manifest and verifier pass.
 - R1: `300efc03028c77d70f0dc1cdf0f24af922df4369` was the pre-amend maintenance commit (never pushed). Now on origin as `review/signals-rc-freeze-300efc0`, plus a bundle in the Mac packet. Diff to `c7a4016`: one break-definition line in `phase1/animals-tab-ui.test.cjs`.

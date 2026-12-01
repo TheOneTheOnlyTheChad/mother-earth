@@ -1,0 +1,8 @@
+{
+  "verifier": {"path": "reviews/2026-12-01-signals-live-verify.js", "status": 200, "bytes": 10087, "sha256": "409f24fea7d8ffb60c676b44e90109b69e932983803a83f2d66e6bea4de90ac1", "matches_pin": true},
+  "manifest": {"path": "reviews/evidence/2026-12-01-signals-manifest.json", "status": 200, "bytes": 11477, "sha256": "26265457cdea957f681a7fa7318111c61385fe3ca2493f906aff708b105aeb27", "ok": true},
+  "expected": 76, "checked": 76, "ok": 76, "bad": [],
+  "started_utc": "2026-12-01T10:06:56.716Z", "ended_utc": "2026-12-01T10:07:27.400Z",
+  "started_sast": "2026/12/01, 12:06:56 SAST", "ended_sast": "2026/12/01, 12:07:27 SAST",
+  "note": "Summary transcribed from the verifier's report read in the browser pane (tab on theonetheonlythechad.github.io). Every result had status 200 and ok true; per-path bytes and sha256 equal the manifest entries. The full per-path array was read but is not filed byte-for-byte."
+}
