@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 1 Dec 2026
 
+## 1 Dec 15:55 UTC (clock reading) — **SIGNALS section 4 (Underwater sound) release candidate for GPT release review: `437a362`. Page only; not merged, not deployed; no hub change.** (page: none live; SIGNALS thread)
+- **Chad's go (1 Dec, his own line):** prepare the RC from the passed preview at `1d35092`; accept the 28,000 B module budget; retain 541,241 B optional load; file GPT's recheck unchanged; Sources, REGISTER, Animals pins, manifest and final checks; no merge, deployment or hub change.
+- GPT's preview R1 recheck (PASS) filed unchanged: `reviews/2026-12-01-signals-sound-ui-preview-r1-recheck-gpt.md` (`380a16ac…1aec`).
+- **Payload `b8e6ab5`:** `sources.html#signals-sound` (six paragraphs) and shortcut; the section-4 credit line shortened and linked to Sources (flagged for GPT); REGISTER NOAA NCEI NRS11 entry; served manifest 80 paths (`00cf2804…89cf`); live verifier (`35041c99…7337`).
+- **Candidate `437a362`:** Animals-suite maintenance only (`sdOff`, 13az/13ba/13bb, five breaks).
+- **Checks on the frozen candidate:** `signals-sound-ui` 86/0 with 19/19 breaks; builder 69/0 and `--check` byte for byte; `animals-tab-ui` 363/0; section-13 breaks 88/90 caught (the same two stale ones as before); every other affected suite passes or matches main `1d16544` exactly; tides-ui T1a by design. Sizes: `signals.html` +2,492 B; module 27,851 B; optional load 540,397 B.
+- **Record:** `reviews/2026-12-01-signals-sound-release-rc.md`; logs `reviews/evidence/2026-12-01-signals-sound-rc/review-logs.tgz`.
+
 ## 1 Dec 14:20 UTC (clock reading) — **SIGNALS section 4: GPT preview review REVISE (R1–R4) filed unchanged; preview R1 frozen at `1d35092` for GPT's recheck. Page only; not merged, not deployed; no hub change.** (page: none live; SIGNALS thread)
 - GPT review: `reviews/2026-12-01-signals-sound-ui-preview-review-gpt.md` (12,570 B, sha256 `0aeadba5…f46d`, equal to the Mac original).
 - **Fixes:**
