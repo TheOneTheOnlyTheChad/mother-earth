@@ -4,7 +4,7 @@
  * Expected values come from the committed asset read here with Node, and from the source facts in the proposal
  * (19 Oct 19:10 maximum, 20 Oct 14:10 missing), not from the page's own code. Colours are recomputed here independently.
  * BREAK=<name> edits the served signals.js; the edit must apply (else exit 2) and the suite must fail:
- *   eager-load  no-hash  fill-gap  colour-scale  period-peak  late-wins (no abort at the deadline and no token guards)  raf-loop */
+ *   eager-load  no-hash  fill-gap (gap drawn as zeros)  no-gap-draw  colour-scale  period-peak  late-wins (no abort at the deadline and no token guards)  raf-loop */
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const BASE = process.argv[2] || 'http://127.0.0.1:8899', ROOT = path.join(__dirname, '..'), BREAK = process.env.BREAK || '';
 const ASSET_PATH = 'assets/signals/swell/ndbc41025-2026-10-18_24-R1.json';
@@ -13,7 +13,8 @@ const JS = fs.readFileSync(path.join(ROOT, 'signals.js'), 'utf8');
 const BREAKS = {
   'eager-load': ["openBtn.addEventListener('click', load);", "openBtn.addEventListener('click', load); load();"],
   'no-hash': ["if (await hex(buf) !== PIN) throw new Error('the file does not match its fingerprint');", ''],
-  'fill-gap': ["if (r === null) { for (let y = 0;", "if (r === null) r = new Array(46).fill(0); if (false) { for (let y = 0;"],
+  'fill-gap': ["S.data.s.forEach((r, i) => { if (r === null) return; const [x0, x1] = span(i);", "S.data.s.forEach((r, i) => { if (r === null) r = new Array(46).fill(0); const [x0, x1] = span(i);"],
+  'no-gap-draw': ["S.data.s.forEach((r, i) => { if (r !== null) return;", "S.data.s.forEach((r, i) => { if (true) return;"],
   'colour-scale': ['const LO = 0.01, HI = 50;', 'const LO = 0.1, HI = 20;'],
   'period-peak': ["row.forEach((v, j) => { m0 += v * S.data.bw[j]; if (v > best)", "row.forEach((v, j) => { m0 += v * S.data.bw[j]; if (S.axis === 'T') v = v * S.data.freq[j] * S.data.freq[j] * 1e6; if (v > best)"],
   'late-wins': [/let timer = setTimeout\(\(\) => \{ ctl\.abort\(\); (fail[^\n]*)\n([\s\S]*?)if \(token !== S\.token\) return;\n([\s\S]*?)if \(token !== S\.token\) return;\n/, 'let timer = setTimeout(() => { $1\n$2$3'],   // no abort at the deadline and no token guards: the late body would draw
@@ -67,9 +68,9 @@ const pix = (p, i, f) => p.evaluate(([i, f]) => { const cv = document.getElement
     await ctx.close(); }
   // 2. load, values, colours, selection, gap, period axis, no loop
   { const { p, ctx, log } = await page(b); await p.click('#sw-open'); await ready(p);
-    const m = await p.evaluate(() => ({ st: window.__signals.state, sel: window.__signals.sel, read: document.getElementById('sw-read').textContent, time: document.getElementById('sw-time').textContent,
+    const m = await p.evaluate(() => ({ st: window.__signals.state, why: window.__signals.why, sel: window.__signals.sel, read: document.getElementById('sw-read').textContent, time: document.getElementById('sw-time').textContent,
       rows: document.querySelectorAll('#sw-tbody tr').length, btnHidden: document.getElementById('sw-open').hidden, vt: document.getElementById('sw-slider').getAttribute('aria-valuetext'), card: document.getElementById('sw-card').textContent }));
-    ok('2a ready after one request', m.st === 'ready' && log.asset === 1, [m.st, log.asset]);
+    ok('2a ready after one request', m.st === 'ready' && log.asset === 1, [m.st, m.why, log.asset]);
     ok('2b default selection is the computed maximum, 19 Oct 19:10 UTC', m.sel === MAX_I && /19 Oct 2026, 19:10 UTC/.test(m.time), [m.sel, m.time]);
     ok('2c readouts: Hm0 4.9 m and peak period 12.9 s, labelled computed', /4\.9 m/.test(m.read) && /12\.9 s/.test(m.read) && /0\.0775 Hz/.test(m.read) && /computed by Mother Earth/.test(m.read), m.read);
     ok('2d independent Hm0 at the maximum rounds to 4.9', hm0(A.s[MAX_I]).toFixed(1) === '4.9');
