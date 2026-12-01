@@ -1,0 +1,23 @@
+HEAD bd81e5453e026dd1b1ee4b0279ef7721687128bf
+animals-tab-ui exit=0 20:26:45-20:31:54: animals-tab-ui: 340 passed, 0 failed
+break wi-sun-latest exit=0 20:31:54-20:36:55: BREAK CAUGHT  wi-sun-latest (at "13e sun.html (WISPR)"; 1 checks failed)
+break wi-sun-tag-gone exit=0 20:36:55-20:41:54: BREAK CAUGHT  wi-sun-tag-gone (at "13e sun.html (WISPR)"; 1 checks failed)
+break wi-sources-release-claim exit=0 20:41:54-20:46:42: BREAK CAUGHT  wi-sources-release-claim (at "13e sources.html (WISPR)"; 1 checks failed)
+break tp-sun-help-edited exit=0 20:46:42-20:51:25: BREAK CAUGHT  tp-sun-help-edited (at "13e sun.html (temperature)"; 3 checks failed)
+break sr-sun-tag-gone exit=0 20:51:25-20:56:23: BREAK CAUGHT  sr-sun-tag-gone (at "13e sun.html (Sun reference)"; 3 checks failed)
+wispr-still-ui exit=0 20:56:23-20:56:35: wispr-still-ui: 22 passed, 0 failed
+parker-data-ui exit=0 20:56:35-20:56:48: parker-data-ui: 52 passed, 0 failed
+sun-reference-ui exit=0 20:56:48-20:58:49: sun-reference-ui: 120 passed, 0 failed
+sun-globe exit=0 20:58:49-21:04:01: sun-globe: 103 passed, 0 failed
+builders: builders: 0 failed
+sun wispr manifest: 71 files (44 root page files + 27 assets) match this tree
+caught 13 of 13
+DONE 21:07:23
+wispr builder: wispr builder: 0 failed
+wispr break no-integrity exit=1 1 FAIL lines
+wispr break arrow-sign exit=1 1 FAIL lines
+wispr break eager exit=1 1 FAIL lines
+wispr break caption-latest exit=1 1 FAIL lines
+wispr break decode-outside-deadline exit=1 2 FAIL lines
+wispr break no-revoke exit=1 3 FAIL lines
+ALLDONE 21:08:27

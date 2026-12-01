@@ -13,7 +13,7 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
   - GPT's verifier was run unchanged: 71/71 at 02:28:11–02:28:37, and 71/71 again at 02:30:17–02:30:42 UTC. The run 2 report is filed byte-equal (`472bd68c…`).
   - Functional checks passed: four highlights shown at stop 75 and hidden after a hub selection; temperature 182,754 K with the `q` wording; WISPR still dated with arrow −9.62° and independent of the slider; Reference/Recent switching works; hub 0.6.25.
   - Records: `reviews/2026-12-01-sun-additions-ac-release-record.md`, `reviews/evidence/2026-12-01-sun-additions-ac-live-verification.json`.
-- **B enquiry corrected:** the first enquiry bounced ("User unknown"), which is failed delivery and not a pending reply. Chad (1 Dec) sent a replacement with the same details to `cjjoyce@princeton.edu`; reply pending. GPT's recheck names that same address as the bounced one, so the address is to be confirmed by Chad. No permission inferred; B stays private.
+- **B enquiry corrected** (superseded detail fixed in the 1 Dec close-out entry): original to `cjjoyce@princeton.edu` sent 30 Nov 19:36:30 SAST and bounced ("User unknown"); replacement to `dmccomas@princeton.edu` (Prof. David McComas, IS☉IS PI) sent 30 Nov 22:18:21 SAST (Gmail Sent headers, read by GPT 1 Dec). Sent status is not delivery or permission; no reply recorded. B stays private.
 - REGISTER: COHO temperature extension and WISPR marked live. **Overall Sun close-out still HELD** (B needs a disposition).
 
 # 30 Nov 2026

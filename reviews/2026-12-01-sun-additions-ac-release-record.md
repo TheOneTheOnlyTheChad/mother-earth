@@ -6,7 +6,7 @@ The first two Sun additions are live and verified as one combined release:
 - **A:** the radial proton temperature chart, and the fix that makes the selected-hour highlight show on the Parker charts.
 - **C:** the dated WISPR still, "What Parker saw".
 
-**B (IS☉IS) is excluded.** It stays private, and its use enquiry is corrected in §5. **The overall Sun close-out is still held** until B has a disposition.
+**B (IS☉IS) is excluded.** It stays private; its use enquiry is recorded in §5. **The overall Sun close-out is still held** until B has a disposition.
 
 ## 1. Identities (they match)
 
@@ -41,6 +41,10 @@ The route is GPT's recommendation of one combined release, since C contains the 
   - Neither the workspace nor the Mac VM can reach github.io, so the file was rebuilt from the verifier's own expected table and the run's timestamps.
   - Its sha equals the sha of `JSON.stringify(report)` computed in the page, so it is the live report byte-for-byte.
 - **Summary:** `reviews/evidence/2026-12-01-sun-additions-ac-live-verification.json`.
+- **GPT's independent live check** (`reviews/2026-12-01-sun-additions-ac-independent-live-check-gpt.md`, sha `fd09adf6…f608`, PASS, no rollback recommended):
+  - The same unchanged verifier, run in Chrome: **71/71** at 04:43:26.987–04:43:52.567 SAST (02:43 UTC).
+  - GPT confirmed the merge tree equals `bd81e54`, and that all 71 served blobs are unchanged through main `b458855`.
+  - GPT inspected the WISPR still by eye on desktop Chrome: the image, north arrow, "Sun (off the edge)" label and caption are readable.
 
 ## 4. Live functional checks (about 02:29 UTC, fresh load)
 
@@ -60,7 +64,7 @@ The route is GPT's recommendation of one combined release, since C contains the 
 - **Hub:** untouched. `/status` reads `collector_version` "0.6.25".
 
 **Not done this pass:**
-- No screenshot. The pane was hidden, so the still's readability was not judged by eye here; the reviewed candidate screenshots stand.
+- No screenshot by Claude (pane hidden). GPT has since judged the still readable by eye on desktop Chrome; no screenshot is filed.
 - No phone, Safari or screen-reader check.
 - The spacecraft-drawing suite was not rerun on C's tree, as recorded at the candidate.
 
@@ -68,14 +72,18 @@ The route is GPT's recommendation of one combined release, since C contains the 
 
 ## 5. B (IS☉IS) enquiry: corrected record
 
-- The first enquiry **bounced ("User unknown")**. That is failed delivery, not a message awaiting a reply. The earlier "sent; reply pending" wording is withdrawn and is not evidence of delivery or permission.
-- **Chad, 1 Dec:** another contact was found, and a replacement with the same details as the first was sent to `cjjoyce@princeton.edu`. No reply yet.
-- **Unresolved discrepancy:** GPT's recheck names `cjjoyce@princeton.edu` as the address that bounced, and says David McComas's address was supplied afterwards. Chad's message names the same address for the replacement. Which address bounced and which received the replacement is **to be confirmed by Chad**.
-- No permission is inferred from sending or from silence. B stays private: no IS☉IS numbers in any public commit or on the live site.
+Corrected 1 Dec from GPT's independent live check (`reviews/2026-12-01-sun-additions-ac-independent-live-check-gpt.md`), which read the Gmail Sent messages' To, Date and Subject headers. This replaces an earlier version of this section that recorded the replacement as sent 1 Dec to `cjjoyce@princeton.edu` and flagged an address discrepancy; that discrepancy is resolved.
+
+| Message | Recipient | Sent (SAST) | Status |
+|---|---|---|---|
+| Original enquiry | `cjjoyce@princeton.edu` (Colin Joyce, the contact on the IS☉IS terms page) | 30 Nov 2026, 19:36:30 | **Bounced ("User unknown"): delivery failed** |
+| Replacement enquiry | `dmccomas@princeton.edu` (Prof. David McComas, IS☉IS PI) | 30 Nov 2026, 22:18:21 | Sent; no reply recorded |
+
+Both carry the subject "IS☉IS hourly proton data — small chart and derived JSON on a personal site". The earlier "sent; reply pending" wording for the first message is withdrawn. Sent status is not proof of delivery or permission. **B stays private**: no IS☉IS numbers in any public commit or on the live site.
 
 ## 6. Carried, not resolved
 
 - **C:** equivalence of the pinned NASA SDAC file to NRL's current release is **unverified**. The still is a fixed dated picture, never "latest".
 - **A:** the provider states neither its conversion constant nor its record-selection rule. Four sampled hours agree with averaging per-record temperatures, which is consistent but not proof. The 97-row gap cause is still not established.
-- **Test evidence:** the clean-tree guard belongs to the outer test runner, not to the individual suite scripts, and GPT has not independently tested that it rejects a dirty tree. The two dropped WISPR mutations are not claimed as coverage.
+- **Test evidence:** the clean-tree guard belongs to the outer test runner, not to the individual suite scripts, and GPT has not independently tested that it rejects a dirty tree. The runners and their summaries are filed in `reviews/evidence/2026-12-01-sun-additions-ac-runners/`. The two dropped WISPR mutations are not claimed as coverage.
 - **Earlier limits:** the first Sun release's limits stand (`reviews/2026-11-30-sun-release-record.md` §4). So do the real-phone, Safari, screen-reader, hardware-graphics and idle-rendering limits.

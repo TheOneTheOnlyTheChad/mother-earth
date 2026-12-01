@@ -1,0 +1,15 @@
+HEAD 752eb0c351d94b65e6c40cfa7ac594789d64b624
+animals-tab-ui exit=0 20:26:45-20:31:56: animals-tab-ui: 336 passed, 0 failed
+break tp-sun-help-edited exit=0 20:31:56-20:36:57: BREAK CAUGHT  tp-sun-help-edited (at "13e sun.html (temperature)"; 2 checks failed)
+break tp-sun-key-old exit=0 20:36:57-20:41:58: BREAK CAUGHT  tp-sun-key-old (at "13e sun.html (temperature)"; 1 checks failed)
+break tp-sources-proof-claim exit=0 20:41:58-20:46:47: BREAK CAUGHT  tp-sources-proof-claim (at "13e sources.html (temperature)"; 1 checks failed)
+break tp-sources-date-claim exit=0 20:46:47-20:51:26: BREAK CAUGHT  tp-sources-date-claim (at "13e sources.html (temperature)"; 2 checks failed)
+break sr-sun-tag-gone exit=0 20:51:26-20:56:19: BREAK CAUGHT  sr-sun-tag-gone (at "13e sun.html (Sun reference)"; 2 checks failed)
+parker-data-ui exit=0 20:56:19-20:56:32: parker-data-ui: 52 passed, 0 failed
+sun-reference-ui exit=0 20:56:32-20:58:34: sun-reference-ui: 120 passed, 0 failed
+skycraft-ui exit=0 20:58:34-20:59:00: PASS  skycraft-ui: 77 passed, 0 failed
+sun-globe exit=0 20:59:00-21:04:10: sun-globe: 103 passed, 0 failed
+builders: builders: 0 failed
+sun temperature manifest: 68 files (43 root page files + 25 assets) match this tree
+caught 13 of 13
+DONE 21:07:21
