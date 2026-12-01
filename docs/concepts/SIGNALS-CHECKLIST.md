@@ -19,7 +19,7 @@
 | G6 | Release on Chad's own Approve line (page only, no hub) | **done, live**: merge `2dc0942` of `c7a4016`; 76/76 (Claude, 10:06:56–10:07:27 UTC) | `reviews/2026-12-01-signals-release-record.md` |
 | G7 | GPT independent live check | done: PASS, 76/76 at 12:19:40–12:20:19 SAST; no rollback | `reviews/2026-12-01-signals-section3-independent-live-check-gpt.md` |
 | G8 | Close-out: records, Mac mirror, cleanup, handover | done (this revision) | `reviews/2026-12-01-signals-handover-after-section3.md` |
-| G9 | CDIP (wave buoys) access | **remaining**: 403 from Chad's network; retry with his VPN on in the next thread, on his go. Not a dependency. | release record §7 |
+| G9 | CDIP (wave buoys) access | **parked**: 403 from Chad's network; reachable through a Netherlands VPN on 1 Dec (200 on the site and THREDDS catalogue); cause of the refusal unestablished. Not a dependency. | STATUS 1 Dec 12:10 |
 | G10 | Real phone, Safari, screen reader, hardware GPU; 10 px tabs at 320–340 px | deferred, carried | release record §7 |
 | G11 | Forced mixed-stylesheet case (old cached `style.css`) | carried (disclosed limit) | release record §7 |
 | G12 | Unexplained earlier parallel-run failure of `signals-ui` | carried | release record §7 |
@@ -31,7 +31,7 @@
 | § | Section | Status |
 |---|---|---|
 | 3 | Ocean swell | **done, live** (G0–G8) |
-| 4 | Underwater sound | **remaining — next, on Chad's go**: docs-only assessment of one deployment and one short hydrophone recording. Test NOAA's anonymous object route first. Cover rights, calibration, costs and a reproducible spectrogram. No account, correspondence or build. |
+| 4 | Underwater sound | **assessment PASS** (rev 2; GPT recheck `reviews/2026-12-01-signals-section4-assessment-rev2-recheck-gpt.md`); Chad's D1–D8 recorded (all as recommended). **Next: branch preview on Chad's own build go.** |
 | 5 | Animal calls | remaining (may reuse §4's player) |
 | 6 | Seismic | remaining (EarthScope login required from 15 Dec 2026) |
 | 1 | Electromagnetic bands | remaining |
