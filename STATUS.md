@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 1 Dec 2026
 
+## 1 Dec 16:15 UTC (clock reading) — **SIGNALS section 4 (Underwater sound) RELEASED: merge `7e2cc53` of `437a362` on Chad's own Approve line. Live 80/80. Page only; hub unchanged.** (page: signals.html section 4 live; SIGNALS thread)
+- GPT release review PASS filed unchanged (`reviews/2026-12-01-signals-sound-release-rc-review-gpt.md`, `dca13549…63a4`); its smoke-fixes records correction appended to the RC record.
+- Merge tree `c2a616bd…` = candidate tree. Verifier (`35041c99…`) fetched live and run unchanged: manifest gate true, **80/80** at 16:09:50–16:10:23 UTC.
+- Functional look: nothing loads until asked (then 3 requests); Play at original speed and level; Stop resets; readout and summary; leaving stops and resets; Sources section; section 3 still works.
+- Record: `reviews/2026-12-01-signals-sound-release-record.md`. Rollback `git revert -m 1 7e2cc53`. Next: GPT independent live check, then close-out.
+
 ## 1 Dec 15:55 UTC (clock reading) — **SIGNALS section 4 (Underwater sound) release candidate for GPT release review: `437a362`. Page only; not merged, not deployed; no hub change.** (page: none live; SIGNALS thread)
 - **Chad's go (1 Dec, his own line):** prepare the RC from the passed preview at `1d35092`; accept the 28,000 B module budget; retain 541,241 B optional load; file GPT's recheck unchanged; Sources, REGISTER, Animals pins, manifest and final checks; no merge, deployment or hub change.
 - GPT's preview R1 recheck (PASS) filed unchanged: `reviews/2026-12-01-signals-sound-ui-preview-r1-recheck-gpt.md` (`380a16ac…1aec`).

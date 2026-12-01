@@ -31,7 +31,7 @@
 | § | Section | Status |
 |---|---|---|
 | 3 | Ocean swell | **done, live** (G0–G8) |
-| 4 | Underwater sound | **release candidate for GPT release review** (`signals-sound-ui`, candidate `437a362`; `reviews/2026-12-01-signals-sound-release-rc.md`; preview R1 recheck PASS filed). Next: GPT release review, then Chad's own Approve line naming `437a362`. |
+| 4 | Underwater sound | **done, live**: merge `7e2cc53` of `437a362` on Chad's Approve line; 80/80 live (16:09:50–16:10:23 UTC); `reviews/2026-12-01-signals-sound-release-record.md`. Remaining: GPT independent live check, close-out. |
 | 5 | Animal calls | remaining (may reuse §4's player) |
 | 6 | Seismic | remaining (EarthScope login required from 15 Dec 2026) |
 | 1 | Electromagnetic bands | remaining |
