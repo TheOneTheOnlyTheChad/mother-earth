@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 1 Dec 2026
 
+## 1 Dec 05:48 UTC (commit time of the rev 2 commit) — **SIGNALS step 1 rev 2: GPT's review filed unchanged; R1–R5 answered (docs and check script only). Branch `signals-assess`.** (page: none; SIGNALS thread)
+- **GPT review:** `reviews/2026-12-01-signals-step1-independent-review-gpt.md` (12,355 B, `643607c7…6e4e`, = Mac original). Feasibility PASS, proposal REVISE (R1–R5); supports 41025 and 18–25 Oct.
+- **Rev 2:** `docs/concepts/SIGNALS-STEP1-ASSESSMENT-AND-PROPOSAL.md` (changes table at its top). Printed zero kept as reported 0.00 with no threshold; no density fill value demonstrated, builder refuses unrecognised input; band 1 centre 0.020 Hz. Separation-frequency line dropped (archive has no such field). Period axis keeps m²/Hz in the first release; variance-preserving contract checked on all 1,481 records (≤ 1.1e-15). New §5.6 build and acceptance plan.
+- **Correction to the 05:30 entry (R5):** "same acquisitions 10 min apart" overstated it. Records paired at a +10-minute offset show closely matching spectral structure; acquisition equivalence is inferred. "Derivative 21,673 B gzip" is a local estimate (container zlib-ng 1.3.1; 21,683 B on GPT's Mac); the uncompressed 80,585 B is the measured figure.
+- **Evidence:** rev 2 output `reviews/evidence/2026-12-01-signals-step1-check-rev2.json`; rev 1 output kept unchanged.
+
 ## 1 Dec 05:30 UTC (clock reading) — **SIGNALS step 1: spec filed unchanged, scope recorded, shell + section 3 assessed; proposal for GPT review. Branch `signals-assess` only; nothing built, merged or deployed.** (page: none; SIGNALS thread)
 - **Programme:** SIGNALS is the active programme (Chad, 1 Dec). Animals parked for the IUCN 2026-2 update (`animals-assessment-rc` `dbc6c30`, `animals-prep` untouched); Sun B private.
 - **Spec:** `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md` (36,905 B, `dfc2acc4…6f1`, Chad's attachment, unchanged). Scope: `docs/concepts/SIGNALS-SCOPE-AND-SEQUENCE.md`.
