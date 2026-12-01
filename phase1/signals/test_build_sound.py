@@ -60,6 +60,19 @@ ok('1m SOURCE.json carries rights, both credits, limits, nominal-time note; no p
    'no restrictions placed upon their use' in src['rights'] and '10.7289/V5M32T0D' in src['credit_raw'] and '10.25921/tr4q-xa94' in src['credit_hmd']
    and 'absolute UTC accuracy is not established' in src['interval']['time_note'] and not any(t in json.dumps(src) for t in ('@noaa.gov', 'PHONE', '541-', '503-')))
 
+# 1n. the 1 s summary, recomputed here with NumPy (column centres 0.1024 (c + 1) s; loudest valid, above beats valid)
+exp = []
+for s_ in range(60):
+    cols = [c for c in range(584) if s_ <= 0.1024 * (c + 1) < s_ + 1]
+    sub = img[:, cols].astype(int)
+    rank = np.where(sub == 255, 10_000, np.where((sub >= 2) & (sub <= 162), sub, -1))
+    if rank.max() < 0:
+        exp.append([-1, 1 if (sub == 1).any() else 0]); continue
+    order = np.argwhere(rank.T == rank.max())[0]          # first in column-then-row order
+    c_, r_ = order[0], order[1]
+    exp.append([int(r_), int(sub[r_, c_])])
+ok('1n SOURCE.json 1 s summary equals an independent recomputation (60 rows)', src['grid']['summary_1s']['rows'] == exp, (src['grid']['summary_1s']['rows'][:3], exp[:3]))
+
 # --- 2. independent spectral values at fixed cells across 10-2000 Hz
 wb = openpyxl.load_workbook(pathlib.Path(SRC) / 'NRS11_1921_MANTA_Metadata_v3.xlsx', data_only=True)
 rows = [r for r in wb.worksheets[1].iter_rows(min_row=2, values_only=True) if r[2] is not None and r[3] is not None]

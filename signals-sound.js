@@ -10,6 +10,7 @@ const PIN_CODES = '4d9a4b04efa6acfd21328f1873e1ab2e810272b45400f2bfb58a140e7ff31
 const COLS = 584, ROWS = 407, HOP = 0.1024, C0 = 0.1024, DF = 5000 / 1024, K0 = 3;   // row 0 = bin K0 + ROWS - 1 (highest)
 const T_EDGE = [C0 - HOP / 2, C0 + (COLS - 1) * HOP + HOP / 2], DUR = 60, FA = 10, FB = 2000;
 const FLOOR = 40, STEP = 0.5, V0 = 2, V1 = 162, BELOW = 1, ABOVE = 255, MASKED = 0;
+const SUMMARY = [[341,122],[405,131],[405,129],[405,124],[405,124],[336,140],[188,129],[187,135],[406,124],[405,130],[345,137],[344,131],[405,131],[405,134],[405,130],[343,139],[342,137],[405,126],[189,131],[404,132],[342,136],[342,144],[162,137],[173,137],[404,130],[405,130],[404,129],[405,124],[188,123],[187,126],[405,127],[343,136],[336,126],[405,126],[184,133],[405,129],[405,124],[338,148],[338,118],[404,132],[405,135],[405,130],[330,159],[330,130],[177,137],[174,131],[404,122],[330,149],[330,129],[405,130],[404,129],[405,128],[335,158],[333,144],[404,131],[405,130],[405,128],[329,153],[330,151],[405,122]];   // builder's 1 s summary, pinned with this module (SRI)
 const DEADLINE_MS = 20000, UTC0 = Date.UTC(2020, 10, 15, 12, 6, 0);
 const RAMP = ['#440154', '#472c7a', '#3b518b', '#2c718e', '#21908d', '#27ad81', '#5cc863', '#aadc32', '#fde725'];
 const C_BELOW = [42, 47, 56], C_ABOVE = [255, 255, 255], C_MASK = [120, 40, 40];
@@ -27,10 +28,10 @@ const CARD = [
   ['Data citation', 'NOAA OAR Pacific Marine Environmental Laboratory, National Marine Fisheries Service, NOS Office of National Marine Sanctuaries, and DOI NPS Natural Resource Stewardship and Science Directorate. 2014. NOAA Ocean Noise Reference Station Network Raw Passive Acoustic Data. NOAA NCEI. doi:10.7289/V5M32T0D. Accessed 1 Dec 2026.']];
 
 const S = { state: 'idle', why: '', audio: 'none', gen: 0, ctl: null, urls: [], el: null, codes: null, sel: { col: 416, row: ROWS - 1 - (79 - K0), nocell: '' },
-  raf: 0, loopOn: false };
+  raf: 0, loopOn: false, mode: '' };
 window.__sgSoundState = Object.freeze({ get state() { return S.state; }, get why() { return S.why; }, get audio() { return S.audio; }, get gen() { return S.gen; },
   get sel() { return Object.freeze({ ...S.sel }); }, get loopOn() { return S.loopOn; },
-  get urls() { return S.urls.length; }, get hasAudio() { return !!S.el; } });
+  get urls() { return S.urls.length; }, get hasAudio() { return !!S.el; }, get mode() { return S.mode; } });
 
 const btn = $('sd-open'), status = $('sd-status'), view = $('sd-view');
 const hex = async buf => [...new Uint8Array(await crypto.subtle.digest('SHA-256', buf))].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -72,7 +73,7 @@ function release() {
   for (const u of S.urls) URL.revokeObjectURL(u); S.urls = [];
 }
 function retire() { S.gen++; if (S.ctl) { S.ctl.abort(); S.ctl = null; } release(); }
-function clearView() { view.hidden = true; view.innerHTML = ''; S.codes = null; }
+function clearView() { view.hidden = true; view.style.visibility = ''; view.inert = false; view.innerHTML = ''; S.codes = null; }
 function fail(gen, why) {
   if (gen !== S.gen) return;
   retire(); clearView(); S.state = 'failed'; S.why = why; S.audio = 'none';
@@ -96,24 +97,30 @@ async function open(t0) {
     if (!gate()) return;
     if (hf !== PIN_FLAC) throw new Error('the audio file does not match its fingerprint');
     if (hg !== PIN_GRID) throw new Error('the spectrogram file does not match its fingerprint');
-    let codes;
-    try { codes = await decodeGrid(gb); } catch (e) { throw new Error('the spectrogram image could not be decoded'); }
+    let codes = null;
+    const plot = canPlot();   // no 2D canvas: the pinned text summary instead of the picture (not for a bad asset)
+    if (plot) {
+      try { codes = await decodeGrid(gb); } catch (e) { throw new Error('the spectrogram image could not be decoded'); }
+      if (!gate()) return;
+      if (await hex(codes.buffer) !== PIN_CODES) throw new Error('the decoded spectrogram does not match its fingerprint');
+      for (let i = 0; i < codes.length; i++) { const c = codes[i]; if (c > V1 && c < ABOVE) throw new Error('the spectrogram holds an undeclared code'); }
+      if (JSON.stringify(summarise(codes)) !== JSON.stringify(SUMMARY)) throw new Error('the spectrogram does not match its summary');
+      if (!gate()) return;
+    }
+    // prepare out of sight (laid out for measuring, hidden and inert, controls disabled); exposed only at commit
+    S.codes = codes; S.mode = plot ? 'plot' : 'text';
+    try { view.style.visibility = 'hidden'; view.inert = true; view.hidden = false; build(); if (plot) drawAll(); } catch (e) { throw new Error('the observation could not be shown'); }
     if (!gate()) return;
-    if (await hex(codes.buffer) !== PIN_CODES) throw new Error('the decoded spectrogram does not match its fingerprint');
-    for (let i = 0; i < codes.length; i++) { const c = codes[i]; if (c > V1 && c < ABOVE) throw new Error('the spectrogram holds an undeclared code'); }
-    if (!gate()) return;
-    // prepare while "loading"; an exception fails cleanly
-    S.codes = codes;
-    try { build(); view.hidden = false; drawAll(); } catch (e) { throw new Error('the observation could not be shown'); }
-    if (!gate()) return;
-    clearTimeout(timer);   // only audio can be late now: it degrades
-    const aud = await prepareAudio(fb, gen, left);
+    clearTimeout(timer);   // only audio can be late now: it degrades, never adopts after the deadline
+    let aud = await prepareAudio(fb, gen, left);
     if (!alive()) return;
+    if (aud.ok && left() < 0) { release(); aud = { ok: false, why: LATE_AUDIO }; }
     S.ctl = null;
-    S.state = aud.ok ? 'ready' : 'visual-only'; S.audio = aud.ok ? 'ready' : 'unavailable';
+    S.state = plot ? (aud.ok ? 'ready' : 'visual-only') : 'text-only'; S.audio = aud.ok ? 'ready' : 'unavailable';
     setPlayer(aud.ok, aud.why);
-    btn.hidden = true;
-    status.textContent = aud.ok ? 'Loaded: 60 s of sound and its spectrogram. Nothing plays until you press Play.'
+    view.style.visibility = ''; view.inert = false; btn.hidden = true;   // commit
+    status.textContent = !plot ? `Loaded the sound and a text summary. The spectrogram can’t be drawn in this browser (no 2D canvas).${aud.ok ? '' : ` Audio unavailable (${aud.why}).`}`
+      : aud.ok ? 'Loaded: 60 s of sound and its spectrogram. Nothing plays until you press Play.'
       : `Loaded the spectrogram. Audio unavailable (${aud.why}); picture, readout and table are complete.`;
   } catch (e) {
     clearTimeout(timer);
@@ -122,6 +129,16 @@ async function open(t0) {
   }
 }
 
+const LATE_AUDIO = 'the audio did not become ready within 20 seconds';
+function canPlot() { try { const c = document.createElement('canvas'); return !!(c.getContext && c.getContext('2d')) && typeof createImageBitmap === 'function'; } catch (e) { return false; } }
+function summarise(codes) {   // the builder's rule: loudest cell whose centre is in [s, s+1)
+  const out = [];
+  for (let s = 0; s < DUR; s++) { let best = -1, br = -1, bc = -1, below = false;
+    for (let c = 0; c < COLS; c++) { const tc = C0 + c * HOP; if (tc < s || tc >= s + 1) continue;
+      for (let r = 0; r < ROWS; r++) { const k = codes[r * COLS + c]; if (k === BELOW) below = true; const lv = k === ABOVE ? 1e9 : level(k); if (lv !== null && lv > best) { best = lv; br = r; bc = c; } } }
+    out.push(bc >= 0 ? [br, codes[br * COLS + bc]] : [-1, below ? BELOW : MASKED]); }
+  return out;
+}
 async function decodeGrid(buf) {
   const blob = new Blob([buf], { type: 'image/png' });
   const bmp = await createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
@@ -142,8 +159,8 @@ function prepareAudio(fb, gen, left) {
       if (gen !== S.gen) { a.removeAttribute('src'); try { a.load(); } catch (e) { /* ignore */ } a.remove(); return resolve(r); }   // retired meanwhile: released; the caller's gate stops it
       if (!r.ok) { a.removeAttribute('src'); try { a.load(); } catch (e) { /* ignore */ } a.remove(); S.urls = S.urls.filter(u => u !== url); URL.revokeObjectURL(url); } else S.el = a;
       resolve(r); };
-    const tm = setTimeout(() => finish({ ok: false, why: 'the audio did not become ready within 20 seconds' }), Math.max(0, left()));
-    a.preload = 'auto'; a.oncanplay = () => finish(Math.abs(a.duration - DUR) < 0.05 ? { ok: true } : { ok: false, why: 'the decoded audio has an unexpected length' });
+    const tm = setTimeout(() => finish({ ok: false, why: LATE_AUDIO }), Math.max(0, left()));
+    a.preload = 'auto'; a.oncanplay = () => finish(left() < 0 ? { ok: false, why: LATE_AUDIO } : Math.abs(a.duration - DUR) < 0.05 ? { ok: true } : { ok: false, why: 'the decoded audio has an unexpected length' });
     a.onerror = () => finish({ ok: false, why: 'the audio could not be decoded' });
     a.addEventListener('play', startLoop); a.addEventListener('pause', () => { stopLoop(); drawCursor(); }); a.addEventListener('ended', () => { stopLoop(); drawCursor(); });
     a.addEventListener('seeked', drawCursor);
@@ -155,17 +172,17 @@ function prepareAudio(fb, gen, left) {
 function build() {
   view.innerHTML = `
 <div class="sg-fig"><p class="sg-figh">Spectrogram: sound level by frequency (up, logarithmic) and time (across), 60 s, computed by Mother Earth</p>
-<div class="sd-player" id="sd-player"><button type="button" id="sd-play">Play</button><button type="button" id="sd-stop">Stop</button>
-<label>Volume <input type="range" id="sd-vol" min="0" max="1" step="0.05" value="1"></label><span class="sd-clock" id="sd-clock">0:00.0 / 1:00.0</span>
+<div class="sd-player" id="sd-player"><button type="button" id="sd-play" disabled>Play</button><button type="button" id="sd-stop" disabled>Stop</button>
+<label>Volume <input type="range" id="sd-vol" min="0" max="1" step="0.05" value="1" disabled></label><span class="sd-clock" id="sd-clock">0:00.0 / 1:00.0</span>
 <span class="dim" id="sd-pmsg">Original recording, original speed, recorded level. Volume only turns it down; it is not the underwater sound pressure.</span></div>
-<div class="sd-wrap"><div class="sd-yax" id="sd-yax" aria-hidden="true"></div>
+${S.mode === 'plot' ? `<div class="sd-wrap"><div class="sd-yax" id="sd-yax" aria-hidden="true"></div>
 <div class="sd-box" id="sd-box"><canvas id="sd-canvas" tabindex="0" role="application" aria-label="Spectrogram: arrow keys move the selected cell in time (left, right) and frequency (up, down); Page Up/Down ten rows; Home/End first/last cell." aria-describedby="sd-read"></canvas>
 <div class="sd-sel" id="sd-sel"></div><div class="sd-cur" id="sd-cur"></div></div></div>
 <div class="sd-xax" id="sd-xax" aria-hidden="true"></div>
 <p class="sd-read" id="sd-read" aria-live="polite"></p>
 <div id="sd-legend"></div>
 <p class="dim">Click the picture or use its arrow keys to read a cell; a click also moves playback to that time. Striped edges: no spectrogram cell.</p></div>
-<details class="sg-tablebox"><summary>Table: loudest cell in each second (a summary, not every detail)</summary><div class="sd-tbl"><table class="sg-table" id="sd-table"><caption>Loudest cell in each second of the clip (cells by their centre time), from the 0.5 dB grid</caption>
+` : `<p class="sd-read" id="sd-read">The spectrogram can’t be drawn in this browser (no 2D canvas), so individual cells can’t be read here. The table below gives the loudest cell in each second, from the same verified data.</p>`}<details class="sg-tablebox"><summary>Table: loudest cell in each second (a summary, not every detail)</summary><div class="sd-tbl"><table class="sg-table" id="sd-table"><caption>Loudest cell in each second of the clip (cells by their centre time), from the 0.5 dB grid</caption>
 <thead><tr><th scope="col">Clip time (s)</th><th scope="col">Nominal UTC</th><th scope="col">Frequency (Hz)</th><th scope="col">Level</th></tr></thead><tbody id="sd-tbody"></tbody></table></div></details>
 <details class="sg-about"><summary>What this is, and what it isn’t</summary><ul>
 <li><b>It is</b> one minute of a NOAA hydrophone recording and Mother Earth’s spectrogram of it.</li>
@@ -176,14 +193,14 @@ function build() {
 <li><b>Hearing it:</b> small speakers reproduce little below ~100–150 Hz; headphones help. The low tones (15–45 Hz) may be inaudible.</li></ul>
 <dl class="sg-card">${CARD.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></details>`;
   const cv = $('sd-canvas');
-  cv.addEventListener('keydown', onKey); cv.addEventListener('pointerdown', onPointer);
+  if (cv) { cv.addEventListener('keydown', onKey); cv.addEventListener('pointerdown', onPointer); }
   $('sd-play').addEventListener('click', play); $('sd-stop').addEventListener('click', stop);
   $('sd-vol').addEventListener('input', ev => { if (S.el) S.el.volume = Math.max(0, Math.min(1, +ev.target.value)); });
-  fillTable(); legend();
+  fillTable(); if (S.mode === 'plot') legend();
 }
 function setPlayer(ok, why) {
   $('sd-play').disabled = !ok; $('sd-stop').disabled = !ok; $('sd-vol').disabled = !ok;
-  if (!ok) $('sd-pmsg').textContent = `Audio unavailable in this browser (${why}). The spectrogram, readout and table hold the observation.`;
+  if (!ok) $('sd-pmsg').textContent = `Audio unavailable in this browser (${why}). ${S.mode === 'plot' ? 'The spectrogram, readout and table' : 'The table'} hold the observation.`;
 }
 
 // ---------- drawing (on events only; a loop runs only while sound plays)
@@ -248,39 +265,35 @@ function onPointer(ev) {
   else S.sel = { col, row, nocell: '' };
   drawSel(); $('sd-canvas').focus();
 }
-function fillTable() {
-  const rows = [];
-  for (let s = 0; s < DUR; s++) {
-    let best = -1, bc = -1, br = -1, below = false;
-    for (let c = 0; c < COLS; c++) { const tc = C0 + c * HOP; if (tc < s || tc >= s + 1) continue;
-      for (let r = 0; r < ROWS; r++) { const code = S.codes[r * COLS + c]; if (code === BELOW) below = true;
-        const lv = code === ABOVE ? 1e9 : level(code); if (lv !== null && lv > best) { best = lv; bc = c; br = r; } } }
-    const t = `${s}–${s + 1}`;
-    if (bc < 0) { rows.push(`<tr><td>${t}</td><td>12:06:${p2(s)}</td><td>—</td><td>${below ? 'below 40.0 dB' : 'no cell'}</td></tr>`); continue; }
-    const [f0, f1] = rowEdges(br);
-    rows.push(`<tr><td>${t}</td><td>12:06:${p2(s)}</td><td>${f0.toFixed(1)}–${f1.toFixed(1)}</td><td>${describe(S.codes[br * COLS + bc])}</td></tr>`);
-  }
-  $('sd-tbody').innerHTML = rows.join('');
+function fillTable() {   // from the pinned summary (checked against the decoded grid when there is one)
+  $('sd-tbody').innerHTML = SUMMARY.map(([r, c], s) => { const t = `${s}–${s + 1}`, u = `12:06:${p2(s)}`;
+    if (r < 0) return `<tr><td>${t}</td><td>${u}</td><td>—</td><td>${c === BELOW ? 'below 40.0 dB' : 'no cell'}</td></tr>`;
+    const [f0, f1] = rowEdges(r); return `<tr><td>${t}</td><td>${u}</td><td>${f0.toFixed(1)}–${f1.toFixed(1)}</td><td>${describe(c)}</td></tr>`; }).join('');
 }
 
 // ---------- playback
 function drawCursor() {
-  if (!$('sd-cur')) return;
+  if (!$('sd-clock')) return;
   const t = S.el ? S.el.currentTime : 0, shown = reduced() && S.el && !S.el.paused ? Math.floor(t) : t;
-  $('sd-cur').style.left = (xOf(shown, $('sd-box').clientWidth) - 1) + 'px';
+  if ($('sd-cur')) $('sd-cur').style.left = (xOf(shown, $('sd-box').clientWidth) - 1) + 'px';
   $('sd-clock').textContent = `${ftime(t)} / 1:00.0`;
 }
 function tick() { S.raf = 0; if (!S.loopOn) return; drawCursor(); S.raf = requestAnimationFrame(tick); }
 function startLoop() { if (S.loopOn) return; S.loopOn = true; S.raf = requestAnimationFrame(tick); }
 function stopLoop() { S.loopOn = false; if (S.raf) cancelAnimationFrame(S.raf); S.raf = 0; }
 function play() {
-  if (S.state !== 'ready' || !S.el) return;
+  if ((S.state !== 'ready' && S.state !== 'text-only') || !S.el) return;
   const p = S.el.play(); $('sd-pmsg').textContent = 'Playing: original recording, original speed, recorded digital level.';
   if (p && p.catch) p.catch(e => { $('sd-pmsg').textContent = `Playback was blocked by the browser (${e && e.name || 'unknown'}). Press Play again.`; });
 }
 function stop() { if (!S.el) return; S.el.pause(); stopLoop(); S.el.currentTime = 0; drawCursor(); $('sd-pmsg').textContent = 'Stopped.'; }
 document.addEventListener('visibilitychange', () => { if (document.hidden && S.el && !S.el.paused) { S.el.pause(); if ($('sd-pmsg')) $('sd-pmsg').textContent = 'Paused because the page was hidden. Press Play to continue.'; } });
-addEventListener('pagehide', () => { retire(); });
+addEventListener('pagehide', () => {   // leave nothing that looks ready: release everything, offer a working Open again
+  if (S.state === 'idle') return;
+  retire(); clearView(); S.state = 'idle'; S.audio = 'none'; S.why = '';
+  btn.hidden = false; btn.disabled = false; btn.textContent = 'Show the recording again';
+  status.textContent = 'Released when you left the page. Nothing is loaded or playing; open it again to reload.';
+});
 let rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || !S.codes) return; rz = requestAnimationFrame(() => { rz = 0; if (S.codes) { try { drawAll(); } catch (e) { fail(S.gen, 'the observation could not be shown'); } } }); }).observe(view);
 
 window.__sgSound = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); } });

@@ -134,9 +134,9 @@
     <h3 id="sd-h">4. Underwater sound: the ocean as an acoustic environment</h3>
     <p class="sg-tags"><span class="ev obs">Observed</span> Historical recording, 15 November 2020 (nominal UTC) · 60 seconds · Not live</p>
     <p>One minute of sound from a NOAA hydrophone on a mooring at Cordell Bank, with a spectrogram of how its sound level is spread over frequency. You can hear it at its original speed and recorded level.</p>
-    <p class="sg-where"><b>Where:</b> NOAA Ocean Noise Reference Station NRS11, Cordell Bank, off California; hydrophone at a nominal 500 m depth (sea floor 550 m), about 37.88 N 123.44 W. That is where the recorder was, not where any sound came from.</p>
+    <p class="sg-where"><b>Where:</b> NOAA Ocean Noise Reference Station NRS11, Cordell Bank, off California; hydrophone at a nominal 500 m depth (sea floor 550 m), about 37.88 N 123.44 W. This is the recorder, not the source of any sound.</p>
     <div class="sg-load" id="sd-load">
-      <button type="button" id="sd-open">Show the recording (three files, about 0.54 MB)</button>
+      <button type="button" id="sd-open">Show the recording (3 files, about 0.54 MB)</button>
       <p class="sg-status" id="sd-status" role="status" aria-live="polite">Not loaded. Nothing is fetched and nothing plays until you ask.</p>
     </div>
     <div class="sg-view" id="sd-view" hidden></div>
@@ -146,10 +146,11 @@
 <script src="signals.js?v=202612311000"></script>
 <script>(()=>{const b=document.getElementById('sd-open'),st=document.getElementById('sd-status');let g=0;
 b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSound){window.__sgSound.open(t0);return}const k=++g;
-b.disabled=true;st.textContent='Loading…';const s=document.createElement('script');s.src='signals-sound.js?v=202612011530';s.integrity='sha384-9mkL6LRwTgPE1TINyuxBjBi5K7ejul5iIPC8xvSSzvNISWsYKJFiFGJATO0JFPb6';
+b.disabled=true;st.textContent='Loading…';const s=document.createElement('script');s.src='signals-sound.js?v=202612011600';s.integrity='sha384-xqDhq0s5UBCzM9FwbRTYuPALp3eS5Vn4Whwksk72RCJZc6BipanU3uHGV31HAsIC';
 const f=w=>{if(k!==g)return;g++;s.remove();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the sound panel ('+w+'). Nothing is shown.'};
 const tm=setTimeout(()=>f('it took longer than 20 seconds'),20000);
 s.onload=()=>{clearTimeout(tm);if(k!==g)return;if(!window.__sgSound)return f('its code is not usable');g++;window.__sgSound.open(t0)};
-s.onerror=()=>{clearTimeout(tm);f('its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)})})();</script>
+s.onerror=()=>{clearTimeout(tm);f('its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+addEventListener('pageshow',e=>{if(e.persisted&&!window.__sgSound&&b.disabled){g++;b.disabled=false;b.textContent='Try again';st.textContent='Stopped when you left. Nothing is shown.'}})})();</script>
 </body>
 </html>

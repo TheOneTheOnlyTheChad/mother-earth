@@ -6,7 +6,8 @@
  * signals.html's integrity hash is restamped for the served module so the break is what is tested. The edit must
  * apply (else exit 2) and the suite must fail:
  *   eager-load  no-hash  no-codes-hash  allow-reserved  raf-loop  no-hidden-pause  cursor-offset  audio-fails-all
- *   late-revive  no-revoke  linear-axis  stop-no-reset  no-nocell  shared-deadline */
+ *   late-revive  no-revoke  linear-axis  stop-no-reset  no-nocell  shared-deadline
+ *   late-adopt  early-unhide  no-leave-reset  no-text-fallback  no-summary-check   (GPT preview review R1-R4, 1 Dec 2026) */
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), crypto = require('crypto'); const { PNG } = require('pngjs');
 const BASE = process.argv[2] || 'http://127.0.0.1:8899', ROOT = path.join(__dirname, '..'), BREAK = process.env.BREAK || '';
 const DIR = 'assets/signals/sound/', FLAC = DIR + 'nrs11-20201115T120600Z-60s-R1.flac', GRID = DIR + 'nrs11-20201115T120600Z-60s-grid-R1.png';
@@ -21,7 +22,16 @@ const BREAKS = {
   'raf-loop': [["const S = { state: 'idle',", "(function spin() { requestAnimationFrame(spin); })(); const S = { state: 'idle',"]],
   'no-hidden-pause': [["if (document.hidden && S.el && !S.el.paused)", "if (false)"]],
   'cursor-offset': [["$('sd-cur').style.left = (xOf(shown, $('sd-box').clientWidth) - 1) + 'px';", "$('sd-cur').style.left = (xOf(shown, $('sd-box').clientWidth) + 12) + 'px';"]],
-  'audio-fails-all': [["S.state = aud.ok ? 'ready' : 'visual-only';", "if (!aud.ok) { fail(gen, aud.why); return; } S.state = aud.ok ? 'ready' : 'visual-only';"]],
+  'audio-fails-all': [["S.state = plot ? (aud.ok ? 'ready' : 'visual-only') : 'text-only';", "if (!aud.ok) { fail(gen, aud.why); return; } S.state = plot ? (aud.ok ? 'ready' : 'visual-only') : 'text-only';"]],
+  // R1: the readiness callback and the commit without the absolute-clock check
+  'late-adopt': [["a.oncanplay = () => finish(left() < 0 ? { ok: false, why: LATE_AUDIO } : Math.abs", "a.oncanplay = () => finish(Math.abs"], ["if (aud.ok && left() < 0) { release(); aud = { ok: false, why: LATE_AUDIO }; }", ""]],
+  // R2: the panel unhidden before the commit
+  'early-unhide': [["view.style.visibility = 'hidden'; view.inert = true; view.hidden = false;", "view.hidden = false;"]],
+  // R3: leaving only releases; the page keeps a ready-looking panel
+  'no-leave-reset': [["  if (S.state === 'idle') return;\n  retire(); clearView();", "  retire(); return; clearView();"]],
+  // R4: no text fallback: without a canvas the panel fails
+  'no-text-fallback': [["const plot = canPlot();", "const plot = true;"]],
+  'no-summary-check': [["if (JSON.stringify(summarise(codes)) !== JSON.stringify(SUMMARY)) throw new Error('the spectrogram does not match its summary');", ""]],
   'late-revive': [["if (gen !== S.gen) { a.removeAttribute('src');", "if (false) { a.removeAttribute('src');"]],
   'no-revoke': [["for (const u of S.urls) URL.revokeObjectURL(u); S.urls = [];", "S.urls = [];"]],
   'linear-axis': [["yOf = (f, h) => h * (1 - (lg(f) - lg(FA)) / (lg(FB) - lg(FA)))", "yOf = (f, h) => h * (1 - (f - FA) / (FB - FA))"]],
@@ -60,7 +70,9 @@ async function page(b, opts = {}) {
   await p.route(/60s-grid-R1\.png/, async r => { log.grid++; if (opts.grid) return opts.grid(r, log); r.fulfill({ contentType: 'image/png', body: GRID_B }); });
   await p.addInitScript(() => { const o = window.requestAnimationFrame.bind(window); window.__raf = 0; window.requestAnimationFrame = f => { window.__raf++; return o(f); };
     const c = URL.createObjectURL, v = URL.revokeObjectURL; window.__urls = { made: 0, revoked: 0 };
-    URL.createObjectURL = x => { window.__urls.made++; return c(x); }; URL.revokeObjectURL = u => { window.__urls.revoked++; return v(u); }; });
+    URL.createObjectURL = x => { window.__urls.made++; return c(x); }; URL.revokeObjectURL = u => { window.__urls.revoked++; return v(u); };
+    const pn = performance.now.bind(performance); window.__skew = 0; performance.now = () => pn() + window.__skew;
+    window.__ps = []; addEventListener('pageshow', e => window.__ps.push(e.persisted)); });
   if (opts.init) await p.addInitScript(opts.init);
   await p.goto(`${BASE}/signals.html`); return { p, ctx, log };
 }
@@ -105,6 +117,8 @@ const codesSha = buf => { const q = PNG.sync.read(buf), out = Buffer.alloc(q.wid
       for (let c = 0; c < COLS; c++) { const tc = C0 + c * HOP; if (tc < s_ || tc >= s_ + 1) continue; for (let r = 0; r < ROWS; r++) { const k = code(r, c); if (k === 1) below = true; const L = k === 255 ? 1e9 : lvl(k); if (L !== null && L > best) { best = L; br = r; bc = c; } } }
       exp.push(bc < 0 ? (below ? 'below 40.0 dB' : 'no cell') : `${freqEdges(br)[0].toFixed(1)}–${freqEdges(br)[1].toFixed(1)}|≈ ${lvl(code(br, bc)).toFixed(1)} dB re 1 µPa²/Hz (0.5 dB steps)`); }
     ok('2e table: 60 seconds, loudest cell each, equal to the independent recomputation', m.rows.length === 60 && m.rows.every((row, i) => exp[i].includes('|') ? `${row[2]}|${row[3]}` === exp[i] : row[3] === exp[i]), [m.rows[0], exp[0]]);
+    const SUMROWS = SRC.grid.summary_1s.rows;
+    ok('2e+ the builder\'s summary equals the independent per-second recomputation', SUMROWS.every(([r, c], i) => r < 0 ? exp[i] === (c === 1 ? 'below 40.0 dB' : 'no cell') : exp[i] === `${freqEdges(r)[0].toFixed(1)}–${freqEdges(r)[1].toFixed(1)}|≈ ${lvl(c).toFixed(1)} dB re 1 µPa²/Hz (0.5 dB steps)`), SUMROWS.slice(0, 2));
     ok('2f table labelled a summary', /a summary, not every detail/.test(await p.evaluate(() => document.querySelector('#sd-view details summary').textContent)));
     ok('2g card: rights, nominal time, not established, Navy, 10–435 Hz only, citation', /no restrictions placed upon their use/.test(m.card) && /absolute UTC accuracy not established/.test(m.card) && /Navy redactions/.test(m.card) && /10–435 Hz only/.test(m.card) && /10\.7289\/V5M32T0D/.test(m.card) && /not a sound source/i.test(m.card), m.card.slice(0, 200));
     const r0 = await p.evaluate(() => window.__raf); await p.waitForTimeout(1500); const r1 = await p.evaluate(() => window.__raf);
@@ -224,9 +238,71 @@ const codesSha = buf => { const q = PNG.sync.read(buf), out = Buffer.alloc(q.wid
     await p.click('#sd-play'); await p.waitForTimeout(300);
     const m = await p.evaluate(() => ({ st: window.__sgSoundState.state, msg: document.getElementById('sd-pmsg').textContent }));
     ok('12a playback denied: still ready, message says blocked, Press Play again', m.st === 'ready' && /blocked by the browser \(NotAllowedError\)/.test(m.msg), m); await ctx.close(); }
-  // 13. no 2D canvas: fails cleanly (the spectrogram cannot be decoded in-browser without it)
-  { const { p, ctx } = await page(b, { init: () => { HTMLCanvasElement.prototype.getContext = () => null; } }); await p.click('#sd-open'); await settle(p); const s = await st(p);
-    ok('13a without a 2D canvas: clean failure with reason, shell text kept', failed(s, /could not be decoded/) && /Cordell Bank/.test(await p.evaluate(() => document.getElementById('sound').textContent)), s); await ctx.close(); }
+  // 13. no 2D canvas (R4): the pinned text summary, the card and the sound; quantities only from verified data
+  const noCanvas = () => { HTMLCanvasElement.prototype.getContext = () => null; };
+  { const { p, ctx } = await page(b, { init: noCanvas }); await p.click('#sd-open'); await settle(p); const s = await st(p);
+    const m = await p.evaluate(() => ({ rows: [...document.querySelectorAll('#sd-tbody tr')].map(tr => [...tr.children].map(td => td.textContent)), canv: document.querySelectorAll('#sd-view canvas').length,
+      read: document.getElementById('sd-read')?.textContent || '', play: document.getElementById('sd-play')?.disabled, paused: (document.querySelector('#sd-view audio') || {}).paused, card: document.querySelector('#sd-view .sg-card')?.textContent || '',
+      vis: getComputedStyle(document.getElementById('sd-view')).visibility }));
+    const want = SRC.grid.summary_1s.rows.map(([r, c]) => r < 0 ? ['—', c === 1 ? 'below 40.0 dB' : 'no cell'] : [`${freqEdges(r)[0].toFixed(1)}–${freqEdges(r)[1].toFixed(1)}`, `≈ ${lvl(c).toFixed(1)} dB re 1 µPa²/Hz (0.5 dB steps)`]);
+    ok('13a no canvas: text-only state, shown, no canvas element, honest unavailable-plot message', s.st === 'text-only' && !s.hidden && m.vis === 'visible' && m.canv === 0 && /can’t be drawn in this browser \(no 2D canvas\)/.test(m.read) && /text summary/.test(s.status), [s, m.read]);
+    ok('13b no canvas: the 60-row summary equals the pinned summary (time, UTC, frequency, level)', m.rows.length === 60 && m.rows.every((row, i) => row[0] === `${i}–${i + 1}` && row[2] === want[i][0] && row[3] === want[i][1]), m.rows[0]);
+    ok('13c no canvas: card, credit and limits present; sound playable but not playing', /10\.7289\/V5M32T0D/.test(m.card) && /Navy redactions/.test(m.card) && m.play === false && m.paused === true && s.audio === 'ready', m);
+    await p.click('#sd-play', { timeout: 3000 }).catch(() => 0); await p.waitForTimeout(1200);
+    ok('13d no canvas: Play plays the verified clip', await p.evaluate(() => { const a = document.querySelector('#sd-view audio'); return !!a && !a.paused && a.currentTime > 0.5; }));
+    await ctx.close(); }
+  for (const [name, opts, re] of [['FLAC wrong bytes', { flac: r => r.fulfill({ contentType: 'audio/flac', body: Buffer.concat([FLAC_B, Buffer.from([0])]) }) }, /audio file does not match/],
+    ['PNG wrong bytes', { grid: r => r.fulfill({ contentType: 'image/png', body: pngWith(() => 50) }) }, /spectrogram file does not match/]]) {
+    const { p, ctx } = await page(b, { ...opts, init: noCanvas }); await p.click('#sd-open'); await settle(p); const s = await st(p);
+    ok(`13e no canvas + ${name}: still a clean failure (no invented numbers)`, failed(s, re), s); await ctx.close(); }
+  { const { p, ctx } = await page(b, { js: js => modJS(js, [['const SUMMARY = [[341,122]', 'const SUMMARY = [[341,123]']]) }); await p.click('#sd-open'); await settle(p); const s = await st(p);
+    ok('13f a summary that disagrees with the decoded grid fails cleanly', failed(s, /does not match its summary/), s); await ctx.close(); }
+  // 15. R2: nothing exposed and nothing operable before the commit (audio readiness held)
+  const hold = () => { window.__held = []; Object.defineProperty(HTMLMediaElement.prototype, 'oncanplay', { configurable: true, set(f) { this.__cp = f; if (f) window.__held.push(this); }, get() { return this.__cp; } }); };
+  { const { p, ctx } = await page(b, { init: hold }); await p.click('#sd-open'); await p.waitForFunction(() => window.__held && window.__held.length > 0, null, { timeout: 15000 });
+    const before = await p.evaluate(() => { const v = document.getElementById('sd-view'), r = v.getBoundingClientRect(); const top = document.elementFromPoint(r.left + 20, r.top + 40);
+      return { st: window.__sgSoundState.state, hidden: v.hidden, vis: getComputedStyle(v).visibility, inert: v.inert, play: document.getElementById('sd-play')?.disabled, stop: document.getElementById('sd-stop')?.disabled, vol: document.getElementById('sd-vol')?.disabled,
+        hit: !!(top && v.contains(top)), btnHidden: document.getElementById('sd-open').hidden }; });
+    ok('15a while loading: the view is not exposed (hidden or invisible and inert), controls disabled, not hit-testable', before.st === 'loading' && (before.hidden || (before.vis === 'hidden' && before.inert)) && before.play && before.stop && before.vol && !before.hit && !before.btnHidden, before);
+    await p.waitForFunction(() => window.__held.every(a => a.readyState >= 2), null, { timeout: 15000 });
+    await p.evaluate(() => window.__held.forEach(a => a.__cp && a.__cp())); await settle(p);
+    const after = await p.evaluate(() => ({ st: window.__sgSoundState.state, vis: getComputedStyle(document.getElementById('sd-view')).visibility, inert: document.getElementById('sd-view').inert, play: document.getElementById('sd-play').disabled }));
+    ok('15b at the commit: exposed, operable, ready', after.st === 'ready' && after.vis === 'visible' && !after.inert && !after.play, after);
+    await ctx.close(); }
+  // 16. R1: audio readiness arriving after the absolute deadline, before the timer callback, is not adopted
+  { const { p, ctx } = await page(b, { init: hold }); await p.click('#sd-open'); await p.waitForFunction(() => window.__held && window.__held.length > 0, null, { timeout: 15000 });
+    await p.evaluate(() => { window.__skew = 30000; window.__held.forEach(a => a.__cp && a.__cp()); }); await settle(p);
+    const s = await st(p); const ha = await p.evaluate(() => window.__sgSoundState.hasAudio);
+    ok('16a late readiness (clock past 20 s, timer not yet run): visual-only, audio not adopted, released', s.st === 'visual-only' && s.audio === 'unavailable' && !ha && s.audios === 0 && s.urls.made === s.urls.revoked && /did not become ready within 20 seconds/.test(s.status), s);
+    await ctx.close(); }
+  // 17. R3: leaving and coming back
+  const leftOK = s => s.st === 'idle' && s.hidden && s.empty && !s.btnHidden && s.btn === 'Show the recording again' && /Released when you left/.test(s.status) && s.audios === 0 && s.urls.made === s.urls.revoked;
+  { const { p, ctx } = await page(b); await p.route(/blank-away\.html/, r => r.fulfill({ contentType: 'text/html', body: '<!doctype html><title>away</title><p>away</p>' }));
+    await p.click('#sd-open'); await settle(p); await p.click('#sd-play'); await p.waitForTimeout(500);
+    await p.goto(`${BASE}/blank-away.html`); await p.goBack(); await p.waitForTimeout(800);
+    const persisted = await p.evaluate(() => (window.__ps || []).includes(true)); const s = await st(p);
+    const playing = await p.evaluate(() => [...document.querySelectorAll('audio')].some(a => !a.paused));
+    ok(`17a real navigation away and Back (restored from history cache: ${persisted}): truthful, nothing playing, Open works`, (persisted ? leftOK(s) : (s.st === undefined && /Nothing is fetched/.test(s.status))) && !playing, [persisted, s]);
+    console.log(`note: 17a Back restored from the history cache: ${persisted}`);
+    await p.click('#sd-open'); await settle(p); ok('17b after Back, opening again reaches ready', (await st(p)).st === 'ready'); await ctx.close(); }
+  for (const kind of ['ready', 'visual-only', 'loading']) {
+    const { p, ctx } = await page(b, { init: kind === 'loading' ? hold : kind === 'visual-only' ? () => { HTMLMediaElement.prototype.canPlayType = () => ''; } : undefined });
+    await p.click('#sd-open'); if (kind === 'loading') await p.waitForFunction(() => window.__held && window.__held.length > 0, null, { timeout: 15000 }); else await settle(p);
+    ok(`17c ${kind}: state before leaving`, (await st(p)).st === kind);
+    await p.evaluate(() => { dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })); dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })); });
+    if (kind === 'loading') await p.evaluate(() => window.__held.forEach(a => a.__cp && a.__cp()));
+    await p.waitForTimeout(400); const s = await st(p);
+    ok(`17d ${kind}: after pagehide/pageshow (persisted) the page offers a working Open again and holds nothing`, leftOK(s), s);
+    await p.click('#sd-open'); if (kind === 'loading') await p.evaluate(() => { const t = setInterval(() => window.__held.forEach(a => a.__cp && a.__cp()), 100); setTimeout(() => clearInterval(t), 8000); });
+    await settle(p); ok(`17e ${kind}: Open again settles`, ['ready', 'visual-only'].includes((await st(p)).st)); await ctx.close(); }
+  { let go = null; const { p, ctx } = await page(b, { mod: r => { go = () => r.fulfill({ contentType: 'application/javascript', body: jsServed }).catch(() => 0); } });
+    await p.click('#sd-open'); await p.waitForTimeout(300);
+    await p.evaluate(() => { dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })); dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })); });
+    const m = await p.evaluate(() => ({ dis: document.getElementById('sd-open').disabled, txt: document.getElementById('sd-open').textContent, st: document.getElementById('sd-status').textContent }));
+    ok('17f left while the module was loading: Try again enabled, says it stopped', !m.dis && m.txt === 'Try again' && /Stopped when you left/.test(m.st), m);
+    go && go(); await p.waitForTimeout(800);
+    ok('17g the late module does not open the panel by itself', await p.evaluate(() => !window.__sgSoundState || window.__sgSoundState.state === 'idle'));
+    await p.click('#sd-open'); await settle(p); ok('17h Try again then reaches ready', (await st(p)).st === 'ready'); await ctx.close(); }
   // 14. widths
   for (const w of [360, 768, 1365]) { const { p, ctx } = await page(b, { w }); await p.click('#sd-open'); await settle(p);
     await p.evaluate(() => document.querySelectorAll('#sd-view details').forEach(d => d.open = true));

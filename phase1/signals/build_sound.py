@@ -122,6 +122,27 @@ def decode(code):
     return np.where(v, FLOOR + (code.astype(float) - CODE_VALID0) * STEP, np.nan)
 
 
+def summary_1s(code, ncols):
+    """Per second s = 0..59: among cells whose centre time lies in [s, s+1), the loudest: [row, code] (above scale beats
+    any valid code; ties go to the first cell in column-then-row order). [-1, 1] if only below-scale cells; [-1, 0] if none."""
+    out = []
+    for s_ in range(60):
+        best, br, bc, below = -1.0, -1, -1, False
+        for c in range(ncols):
+            tc = (c + 1) * HOP / FS                       # centre of column c = 0.1024 * (c + 1) s
+            if not (s_ <= tc < s_ + 1):
+                continue
+            for r in range(code.shape[0]):
+                k = int(code[r, c])
+                if k == CODE_BELOW:
+                    below = True
+                lv = 1e9 if k == CODE_ABOVE else (FLOOR + (k - CODE_VALID0) * STEP if CODE_VALID0 <= k < CODE_VALID0 + NVALID else None)
+                if lv is not None and lv > best:
+                    best, br, bc = lv, r, c
+        out.append([br, int(code[br, bc])] if bc >= 0 else [-1, CODE_BELOW if below else CODE_MASKED])
+    return out
+
+
 def db(p_counts, cal_f):
     return 10 * np.log10(p_counts) + 20 * np.log10(2.5 / 32768) - cal_f
 
@@ -213,6 +234,7 @@ def build(d):
                                        'codes': {'masked': CODE_MASKED, 'below_scale': CODE_BELOW, 'valid': [CODE_VALID0, CODE_VALID0 + NVALID - 1], 'above_scale': CODE_ABOVE, 'reserved_refused': [CODE_VALID0 + NVALID, CODE_ABOVE - 1]},
                                        'below_threshold_dB': FLOOR - STEP / 2, 'above_threshold_dB': CEIL + STEP / 2},
                  'counts': counts, 'codes_sha256': sha(img.tobytes()),
+                 'summary_1s': {'rule': 'per second s: loudest cell whose centre time is in [s, s+1); [row (0 = highest frequency), code]; [-1, 1] = only below scale', 'rows': summary_1s(img, int(S.shape[1]))},
                  'max_cell': {'dB': round(float(L[ii]), 1), 'Hz': round(float(fk[ii[0]]), 1), 'centre_s': round(float(tt[ii[1]]), 4)}},
         'assets': {'flac': {'path': FLAC_OUT, 'bytes': len(flac_out), 'sha256': sha(flac_out)}, 'grid_png': {'path': GRID_OUT, 'bytes': len(png_b), 'sha256': sha(png_b)}},
         'unit': 'dB re 1 µPa²/Hz (sound pressure spectral density)',
