@@ -4,6 +4,28 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 1 Dec 2026
 
+## 1 Dec 13:24 UTC (clock reading) — **SIGNALS section 4 (Underwater sound) branch preview ready for GPT review: `signals-sound-ui`, code frozen at `e1438cd`. Page only; not merged, not deployed; no hub change.** (page: none live; SIGNALS thread)
+- **Chad's go (1 Dec, his own line):** build the section 4 branch preview per assessment rev 2 with his D1–D8 and GPT's recheck build notes; branch from fresh main; page only; return the frozen preview for GPT review.
+- **Built:**
+  - `signals.html` gets the section-4 shell and a pinned-SRI loader (+2,324 B).
+  - New `signals-sound.js` (24,988 B, lazy).
+  - Assets: FLAC excerpt 344,241 B, grid PNG 168,305 B, `SOURCE.json`.
+  - Builder `phase1/signals/build_sound.py` (`--check` reproduces) and its tests.
+  - `signals.js`, `signals.css` and `style.css` byte-identical to main.
+- **Checks:**
+  - builder tests 68/0 (36 independent fixed cells, worst 0.248 dB; 16 refusals);
+  - `signals-sound-ui` 62/0 with 14 breaks caught;
+  - `signals-ui` 66/0 (1e widened to §3 + §4);
+  - `signals-nav` 3,886/0;
+  - Animals 354/1 (13aw pin, RC work).
+- **Real Chromium:** three optional requests, 537,534 B; Open to ready 530 ms; cursor within 0.31 px of `currentTime` over 10 s; plays to the end.
+- **Second desktop engine not tested** (Firefox unavailable in the container; githack mirror blocked in the pane). Chad played the exact clip file: "Comfortably audible".
+- **For GPT:**
+  - Max pooling where cells share a pixel is a new rule.
+  - Without a 2D canvas the panel fails cleanly; no text alternative in that case.
+  - Assessment correction: the MANTA curve has values only to 2,497.47 Hz (1,195 points), not to 256 kHz.
+- **Record:** `reviews/2026-12-01-signals-sound-ui-preview.md`; evidence `reviews/evidence/2026-12-01-signals-sound-ui-preview/`.
+
 ## 1 Dec 12:34 UTC (clock reading) — **SIGNALS section 4: GPT's recheck of assessment rev 2 PASS (R1–R6 closed) filed unchanged; Chad's D1–D8 recorded. No build started: waiting for Chad's own build go.** (page: none; SIGNALS thread)
 - GPT recheck: `reviews/2026-12-01-signals-section4-assessment-rev2-recheck-gpt.md` (9,916 B, sha256 `c529b563…50eb`, equal to the Mac original). PASS for the bounded assessment and proposal; not a preview pass or a production approval. It carries five build notes (budget total, the audio-only state machine, encoding thresholds, semantic metadata checks, record accuracy).
 - **Correction to the 12:28 entry above** (kept as written): it says GPT's rev 1 review "found no build blocker". GPT's rev 1 verdict was **REVISE before a build go**: the source was feasible, but the proposal needed correction (R1–R6). Rev 2 answered it, and this recheck passes.

@@ -31,7 +31,7 @@
 | § | Section | Status |
 |---|---|---|
 | 3 | Ocean swell | **done, live** (G0–G8) |
-| 4 | Underwater sound | **assessment PASS** (rev 2; GPT recheck `reviews/2026-12-01-signals-section4-assessment-rev2-recheck-gpt.md`); Chad's D1–D8 recorded (all as recommended). **Next: branch preview on Chad's own build go.** |
+| 4 | Underwater sound | **branch preview for GPT review** (`signals-sound-ui`, code `e1438cd`; `reviews/2026-12-01-signals-sound-ui-preview.md`). Assessment PASS (rev 2); Chad's D1–D8 built. Next: GPT preview review, then RC on Chad's go. |
 | 5 | Animal calls | remaining (may reuse §4's player) |
 | 6 | Seismic | remaining (EarthScope login required from 15 Dec 2026) |
 | 1 | Electromagnetic bands | remaining |
