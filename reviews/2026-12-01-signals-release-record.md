@@ -8,7 +8,7 @@ SIGNALS section 3, Ocean swell, is live on `signals.html`. It shows one week of 
 
 | | Commit |
 |---|---|
-| Reviewed | `c7a40168cdafd2a3ee74601ab77b4d00827c90e9`. GPT's release review (`reviews/2026-12-01-signals-release-rc-review-gpt.md`, sha `d6828973…e498`) passed content, Animals maintenance, manifest and verifier, with R1 (provenance of freeze `300efc0`) open. R1 was answered in `reviews/2026-12-01-signals-release-rc-r1.md`. **GPT's recheck of R1 had not been relayed when Chad approved**; see §2. |
+| Reviewed | `c7a40168cdafd2a3ee74601ab77b4d00827c90e9`. GPT's release review (`reviews/2026-12-01-signals-release-rc-review-gpt.md`, sha `d6828973…e498`) passed content, Animals maintenance, manifest and verifier, with R1 (provenance of freeze `300efc0`) open. R1 was answered in `reviews/2026-12-01-signals-release-rc-r1.md`. **GPT's R1 recheck: PASS, R1 closed** (`reviews/2026-12-01-signals-release-rc-r1-recheck-gpt.md`, sha `245f46dc…c17d`; Mac file time 09:57:11 UTC). It was relayed to this thread only after the release; see §2. |
 | Approved | `c7a40168cdafd2a3ee74601ab77b4d00827c90e9` (Chad's own line, §2) |
 | Merged | `2dc09429978f664e005905e04bbce3f10af22b94`, `--no-ff`, parents `c05744c` and `c7a4016`. **Its tree `a5e2c7d7…` equals the candidate's tree.** Push completed at 09:58:52 UTC. |
 | Main before | `c05744cdac7b9abb2f9595491a33dc7f44aea196`, rechecked against the remote immediately before the push |
@@ -20,7 +20,10 @@ SIGNALS section 3, Ocean swell, is live on `signals.html`. It shows one week of 
 > "I accept the carried limits recorded in the Signals RC packet.
 > Approve: release SIGNALS section 3 (Ocean swell) from signals-ui at c7a40168cdafd2a3ee74601ab77b4d00827c90e9 to main, page only; no hub deployment."
 
-GPT's review said to hold the Approve line until its bounded R1 recheck closed. Chad gave his line before any recheck result reached this thread. The release went ahead on his line, because the decision is his. R1 was about evidence provenance only, and it does not affect the candidate's content. The R1 answer stays open for GPT's recheck. When that recheck arrives, it is filed unchanged; if it finds a problem, the fix or a rollback (§5) follows.
+Chronology, as recorded at the time:
+- GPT's R1 recheck (PASS) is saved on the Mac at 09:57:11 UTC (file time).
+- Chad's Approve line reached this thread with no recheck result relayed. The release went ahead on his line; the push completed at 09:58:52 UTC.
+- GPT's PASS was relayed after the release, at close-out. So **R1 is closed**, and the candidate was the one GPT passed. The original wording of this record ("had not been relayed when Chad approved") stays true as a statement of what this thread knew; nothing is rewritten.
 
 **Limits accepted by Chad:**
 - 10 px tabs at 320–340 px.
@@ -64,14 +67,54 @@ GPT's review said to hold the Approve line until its bounded R1 recheck closed. 
   - On `index.html` (588 px pane) the seven tabs fit without overflow.
   - Clicking the Signals tab opens `signals.html`.
 
+## 4a. GPT's independent live check
+
+**PASS, no rollback recommended** (`reviews/2026-12-01-signals-section3-independent-live-check-gpt.md`, sha `03daa5e2…5a54`).
+- **Byte check:** GPT ran the same verifier bytes (sha confirmed first) from a local runner in Chrome, 12:19:40–12:20:19 SAST. The manifest gate was true and **76/76** files matched.
+- **Release identity:** the merge tree equals the candidate tree.
+- **Functional:** on-demand load, 4.9 m / 12.9 s at 0.0775 Hz, the missing 20 Oct 14:10 half-hour, period-axis units, the Sources link, and seven tabs on all pages, including the Animals page's Signals tab.
+- **Hub:** `/status` read at about 12:21 SAST showed 0.6.25. The latest fires run was ok; ships were degraded.
+- **Scope:** a desktop smoke and byte check only. It was not a phone, Safari, screen-reader or performance test.
+
 ## 5. Rollback
 
 `git revert -m 1 2dc0942`, then push, and verify against the Sun additions C manifest (`reviews/evidence/2026-11-30-sun-wispr-manifest.json`, 71 files). Records commits need no revert.
 
 ## 6. Housekeeping and carried items
 
-- **Review ref.** `review/signals-rc-freeze-300efc0` stays on origin for GPT's R1 recheck. Delete it afterwards, on Chad's say.
+- **Review ref.** `review/signals-rc-freeze-300efc0` served GPT's R1 recheck (PASS). It is an unmerged evidence ref. It is removed at close-out once its bundle (sha `8b4a5c68…8c34`) and hash evidence are preserved; see the close-out handover.
 - **Still not done:**
   - The NDBC copies in the Mac `~/Downloads` (deleting them needs Chad's delete permission).
   - CDIP retry with the VPN (not a dependency).
 - **Animals.** The later Animals assessment refresh must integrate the then-current main, which now includes Signals navigation and Sources.
+
+## 7. Carried, not resolved
+
+- **Display and devices:**
+  - Tabs are 10 px at 320–340 px wide, with no real-device readability check.
+  - No check on a real phone, Safari, a screen reader or a hardware GPU.
+  - No measured live transfer, compression or phone performance.
+- **Compatibility:** the forced mixed-stylesheet case. A new `timeline.html` with the old cached `style.css` at 390 px overflows (timeline-mixed-assets 15/3 against 16/2 on main).
+- **Testing:**
+  - One earlier `signals-ui` run failed under parallel load. The cause is unproven and its log is kept; later runs were serial.
+  - Baseline lanes that fail identically on main:
+    - kept-ui 18/3;
+    - osmc-reliability-ui 40/1;
+    - quakes-ships-status-ui 123/1;
+    - ux-round1 33/1;
+    - smoke-fixes: 10 failing assertions, then a harness timeout;
+    - moon-height-ui: incomplete source-input check (`LOLA_SRC` not staged).
+  - moon-lolapts-ui passes only with its retained input staged.
+  - tides-ui T1a is a historical branch-scope mismatch.
+  - Two stale Animals tamper definitions remain: `mh-sources-section-edited` and `tl-script-edited`.
+- **Science** (stated on the Sources page):
+  - It is one buoy and one week of non-directional spectra; there is no wave direction.
+  - The archive's computed Hm0 is about +1.8 % (median) above the realtime file's. Pairing the records at a +10-minute offset is inferred, and the cause is not established.
+  - Timestamp uncertainty is ±10 minutes.
+  - Printed zeros show as 0.00 m²/Hz.
+  - Band 1 (0.020 Hz) is dropped.
+  - Hm0 and peak period are computed by Mother Earth, not taken from NDBC.
+- **Sources:**
+  - **CDIP:** HTTP 403 from Chad's network on every surface. Parked; retry with Chad's VPN on in the next thread. Not a dependency.
+  - **41120:** no spectral archive.
+- **Housekeeping:** the freeze bundle is now kept in git at `reviews/evidence/2026-12-01-signals-rc-r1/signals-rc-freeze-300efc0.bundle` (sha `8b4a5c68…8c34`, prerequisite `c05744c`).

@@ -4,6 +4,16 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 1 Dec 2026
 
+## 1 Dec 10:58 UTC (clock reading) — **SIGNALS section 3 CLOSED OUT; handover written. Next: section 4 Underwater sound (docs-only assessment) and a CDIP retry with Chad's VPN on, each only on his go.** (page: signals.html unchanged; records only)
+- GPT reviews filed unchanged, sha equal to the Mac copies:
+  - R1 recheck **PASS, R1 closed** (`reviews/2026-12-01-signals-release-rc-r1-recheck-gpt.md`, `245f46dc…c17d`; Mac file time 09:57:11 UTC, relayed after the release);
+  - independent live check **PASS, no rollback** (`reviews/2026-12-01-signals-section3-independent-live-check-gpt.md`, `03daa5e2…5a54`; 76/76 at 12:19:40–12:20:19 SAST).
+- Release record updated: §1 R1 closed, §2 chronology (appended, not rewritten), §4a GPT live check, §7 full carried list. The freeze bundle is now in git (`reviews/evidence/2026-12-01-signals-rc-r1/signals-rc-freeze-300efc0.bundle`, `8b4a5c68…8c34`).
+- Close-out live check: the reviewed verifier was fetched live (sha `409f24fe…90ac1` confirmed in the page) and run unchanged 10:55:10–10:55:38 UTC. Manifest gate true, **76/76**; report string sha256 `ca769d66…264c` (11,524 B, read in the pane, not filed byte-for-byte). Hub `/status` 0.6.25.
+- New checklist `docs/concepts/SIGNALS-CHECKLIST.md` **rev 1**. Handover `reviews/2026-12-01-signals-handover-after-section3.md` (Project `claude/HANDOVER-SIGNALS.md`) supersedes `reviews/2026-12-01-sun-handover-after-additions.md`. START-HERE pointer, live line and lessons (1 Dec, SIGNALS) updated; HANDOVER.md pointer added.
+- Mac Downloads: 12 files byte-identical to retained copies removed (31,532,579 B). `_sync-preserved`: 103 files checked against every git object; none in git, all kept.
+- Branch deletes, Mac mirror and Project cleanup results: next entry.
+
 ## 1 Dec 10:15 UTC (clock reading) — **SIGNALS section 3 (Ocean swell) LIVE: merge `2dc0942` of candidate `c7a4016` on Chad's own Approve line (page only, no hub). Verified 76/76.** (page: signals.html; SIGNALS thread)
 - Chad: "I accept the carried limits recorded in the Signals RC packet. Approve: release SIGNALS section 3 (Ocean swell) from signals-ui at c7a40168cdafd2a3ee74601ab77b4d00827c90e9 to main, page only; no hub deployment."
 - Main rechecked `c05744c` before; merge tree = candidate tree `a5e2c7d7…`; pushed 09:58:52 UTC. Reviewed verifier fetched live (sha pin matched), run unchanged 10:06:56–10:07:27 UTC: manifest gate true, 76/76. Functional look: default readout 19 Oct 19:10 UTC Hm0 4.9 m / 12.9 s, missing 20 Oct 14:10 shown empty, period axis per-Hz note, Sources section, tabs on all seven pages.
