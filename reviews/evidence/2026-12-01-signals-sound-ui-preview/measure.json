@@ -1,0 +1,121 @@
+{
+ "browser": "chromium 158.0.8127.88",
+ "w1280": {
+  "width": 1280,
+  "initial_requests": [
+   "signals.html",
+   "signals.css?v=202612311000",
+   "style.css?v=202612311100",
+   "signals.js?v=202612311000"
+  ],
+  "initial_bytes": 133273,
+  "optional": [
+   [
+    "signals-sound.js?v=202612011530",
+    200,
+    24988,
+    ""
+   ],
+   [
+    "assets/signals/sound/nrs11-20201115T120600Z-60s-R1.flac",
+    200,
+    344241,
+    ""
+   ],
+   [
+    "assets/signals/sound/nrs11-20201115T120600Z-60s-grid-R1.png",
+    200,
+    168305,
+    ""
+   ]
+  ],
+  "optional_bytes": 537534,
+  "click_to_ready_ms": 530,
+  "redraw_ms": 30,
+  "playback_10s": [
+   {
+    "ct": 0.916,
+    "cursor_err_px": -0.31
+   },
+   {
+    "ct": 1.919,
+    "cursor_err_px": -0.07
+   },
+   {
+    "ct": 2.922,
+    "cursor_err_px": -0.12
+   },
+   {
+    "ct": 3.925,
+    "cursor_err_px": -0.19
+   },
+   {
+    "ct": 4.929,
+    "cursor_err_px": -0.26
+   },
+   {
+    "ct": 5.935,
+    "cursor_err_px": -0.06
+   },
+   {
+    "ct": 6.941,
+    "cursor_err_px": -0.16
+   },
+   {
+    "ct": 7.945,
+    "cursor_err_px": -0.25
+   },
+   {
+    "ct": 8.963,
+    "cursor_err_px": -0.04
+   },
+   {
+    "ct": 9.98,
+    "cursor_err_px": -0.28
+   }
+  ],
+  "seek_45_5": {
+   "ct": 45.5,
+   "clock": "0:45.5 / 1:00.0",
+   "cursor_err_px": 0
+  },
+  "end": {
+   "ended": true,
+   "ct": 60,
+   "loop": false
+  }
+ },
+ "w390": {
+  "width": 390,
+  "initial_requests": [
+   "signals.html",
+   "style.css?v=202612311100",
+   "signals.css?v=202612311000",
+   "signals.js?v=202612311000"
+  ],
+  "initial_bytes": 133273,
+  "optional": [
+   [
+    "signals-sound.js?v=202612011530",
+    200,
+    24988,
+    ""
+   ],
+   [
+    "assets/signals/sound/nrs11-20201115T120600Z-60s-R1.flac",
+    200,
+    344241,
+    ""
+   ],
+   [
+    "assets/signals/sound/nrs11-20201115T120600Z-60s-grid-R1.png",
+    200,
+    168305,
+    ""
+   ]
+  ],
+  "optional_bytes": 537534,
+  "click_to_ready_ms": 300,
+  "redraw_ms": 31
+ }
+}

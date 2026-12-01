@@ -1,0 +1,4 @@
+BREAK applied (pattern found): eager-load
+FAIL 2a exactly three requests on Open: module, FLAC, PNG ["signals-sound.js?v=202612011530","assets/signals/sound/nrs11-20201115T120600Z-60s-R1.flac","assets/signals/sound/nrs11-20201115T120600Z-60s-grid-R1.png","assets/signals/sound/nrs11-20201115T120600Z-60s-R1.flac","assets/signals/sound/nrs11-20201115T120600Z-60s-grid-R1.png"]
+FAIL 10e module 1.1 s + grid 0.7 s exceeds a 1.5 s deadline counted from the click {"st":"ready","why":"","audio":"ready","hidden":false,"empty":false,"btn":"Show the recording (three files, about 0.54 MB)","btnHidden":true,"status":"Loaded: 60 s of sound and its spectrogram. Nothing plays until you press Play.","audios":1,"urls":{"made":1,"revoked":0}}
+signals-sound-ui: 60 passed, 2 failed

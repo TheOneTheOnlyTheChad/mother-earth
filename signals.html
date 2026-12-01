@@ -133,7 +133,7 @@
   <section id="sound" class="sg-obs" aria-labelledby="sd-h">
     <h3 id="sd-h">4. Underwater sound: the ocean as an acoustic environment</h3>
     <p class="sg-tags"><span class="ev obs">Observed</span> Historical recording, 15 November 2020 (nominal UTC) · 60 seconds · Not live</p>
-    <p>One minute of sound from a NOAA hydrophone on the sea floor mooring at Cordell Bank, with a spectrogram of how its sound level is spread over frequency. You can hear it at its original speed and recorded level.</p>
+    <p>One minute of sound from a NOAA hydrophone on a mooring at Cordell Bank, with a spectrogram of how its sound level is spread over frequency. You can hear it at its original speed and recorded level.</p>
     <p class="sg-where"><b>Where:</b> NOAA Ocean Noise Reference Station NRS11, Cordell Bank, off California; hydrophone at a nominal 500 m depth (sea floor 550 m), about 37.88 N 123.44 W. That is where the recorder was, not where any sound came from.</p>
     <div class="sg-load" id="sd-load">
       <button type="button" id="sd-open">Show the recording (three files, about 0.54 MB)</button>
@@ -146,7 +146,7 @@
 <script src="signals.js?v=202612311000"></script>
 <script>(()=>{const b=document.getElementById('sd-open'),st=document.getElementById('sd-status');let g=0;
 b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSound){window.__sgSound.open(t0);return}const k=++g;
-b.disabled=true;st.textContent='Loading…';const s=document.createElement('script');s.src='signals-sound.js?v=202612011520';s.integrity='sha384-r8Ug4Bdq0vbbIhc+yBNlqDve3fITorP+T8dCzzOxCwwvshLC2AAubcAkEPyCaImg';
+b.disabled=true;st.textContent='Loading…';const s=document.createElement('script');s.src='signals-sound.js?v=202612011530';s.integrity='sha384-9mkL6LRwTgPE1TINyuxBjBi5K7ejul5iIPC8xvSSzvNISWsYKJFiFGJATO0JFPb6';
 const f=w=>{if(k!==g)return;g++;s.remove();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the sound panel ('+w+'). Nothing is shown.'};
 const tm=setTimeout(()=>f('it took longer than 20 seconds'),20000);
 s.onload=()=>{clearTimeout(tm);if(k!==g)return;if(!window.__sgSound)return f('its code is not usable');g++;window.__sgSound.open(t0)};

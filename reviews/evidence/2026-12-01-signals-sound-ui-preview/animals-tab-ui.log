@@ -1,0 +1,3 @@
+FAIL  13aw signals.html is byte-identical to the file at the SIGNALS baseline 3c68a96
+
+animals-tab-ui: 354 passed, 1 failed

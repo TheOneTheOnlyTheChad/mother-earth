@@ -57,7 +57,7 @@ if (!$('sd-style')) { const st = document.createElement('style'); st.id = 'sd-st
 #sound .sd-player label{font-size:13px;color:var(--dim)}
 #sound .sd-clock{font:500 14px var(--mono,monospace)}
 #sound .sd-xax{position:relative;height:18px;font-size:11px;color:var(--dim);margin-left:62px}
-#sound .sd-xax span{position:absolute;transform:translateX(-50%)}
+#sound .sd-xax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 #sound .sd-wrap{display:grid;grid-template-columns:56px minmax(0,1fr);gap:6px}
 #sound .sd-yax{position:relative;font-size:11px;color:var(--dim)}
 #sound .sd-yax span{position:absolute;right:0;transform:translateY(-50%);white-space:nowrap}

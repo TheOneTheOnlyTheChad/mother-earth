@@ -1,0 +1,4 @@
+BREAK applied (pattern found): no-revoke
+FAIL 7c pagehide: audio released, every object URL revoked {"made":1,"revoked":0}
+FAIL 11e audio ready after its generation was retired: not adopted, nothing kept {"st":"loading","why":"","audio":"none","hidden":false,"empty":false,"btn":"Show the recording (three files, about 0.54 MB)","btnHidden":false,"status":"Loading the recording and its spectrogram…","audios":0,"urls":{"made":1,"revoked":0}}
+signals-sound-ui: 60 passed, 2 failed
