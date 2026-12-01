@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 1 Dec 2026
 
+## 1 Dec 04:44 UTC (clock reading) — **Animals: assessment card release candidate prepared on `animals-assessment-rc`, head `6f618e4` (served tree `68337e1`), for GPT's independent release review. Not merged, not deployed.** (page: none; Animals thread)
+- **Integration:** main `634374d` merged (`6fc43d4`); one conflict in `animals.html`, resolved with a never-used stylesheet key `202612251000` and both last scripts kept. Corrected drafts carried from `animals-prep`; the whale brief not carried.
+- **Sources:** five records re-checked on the Red List 1 Dec 03:10–03:18 UTC: all match, edition 2026-1, terms 3.1. **Edition 2026-2 publishes 3 Dec 2026**: the candidate stays on the reviewed 22 Nov data; one final check and one reviewed data update follow after 3 Dec, before any Approve line (option B, told to Chad). R1, R2 closed.
+- **Checks:** Animals all pass (86; identical rebuild; 51; 18/18 breaks; census 71; context 30; corridor 102; tab 341 with a new reviewed 13e Sources allowance and its breaks caught). Sun, Moon, Tides, Timeline and World View suites pass apart from known baseline exceptions (tides-ui T1a, timeline-mixed-assets 16/2, osmc 40/1), one ships Sources check that fails identically on main (live hub data), and one Moon height input-only check.
+- **Manifest:** `reviews/evidence/2026-12-01-animals-assessment-manifest.json` (89 paths, `e3da66da…eb3b`); verifier `reviews/2026-12-01-animals-assessment-live-verify.js` (`03c1d046…7da9`). Moon, Sun and Tides manifests untouched.
+- **Packet:** `reviews/2026-12-01-animals-assessment-release-rc.md` on the branch; Mac copy for GPT `ChatGPT/Mother Earth/animals-assessment-release-rc-2026-12-01/` (read/, SHA256SUMS).
+
 ## 1 Dec 03:05 UTC (clock reading) — **Sun additions close-out: records, cleanup and handover; next programme Animals; overall Sun close-out still HELD for B**
 - GPT's independent live check filed unchanged: `reviews/2026-12-01-sun-additions-ac-independent-live-check-gpt.md` (`fd09adf6…f608`, PASS, 71/71 at 04:43:26–04:43:52 SAST; WISPR judged readable by eye; no rollback).
 - **B enquiry corrected from Gmail Sent headers (read by GPT):** original to `cjjoyce@princeton.edu` 30 Nov 19:36:30 SAST, bounced; replacement to `dmccomas@princeton.edu` 30 Nov 22:18:21 SAST, no reply recorded. The 02:31 entry's "Chad (1 Dec) … cjjoyce" wording was wrong and is superseded. Fixed in the release record §5, the B proposal and HANDOVER.
