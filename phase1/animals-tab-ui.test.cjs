@@ -684,7 +684,7 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
       assets.filter(n => /catalog/.test(n)).length >= 1 && assets.filter(n => /manifest/.test(n) && !/census|corridor/.test(n)).length === IDS.length && assets.filter(n => /census|populations/.test(n)).length === 3 && assets.filter(n => /corridor/.test(n)).sort().join() === 'corridors-R1.catalog.json,mule-deer-east-walker-corridor-R1.manifest.json' && !assets.some(n => IDS.some(id => n === JOUR[id].j.file)) && !assets.includes('coast-50m.bin') && ctx._img.length === 1 && !reqs.some(u => u.includes(HUB)) && reqs.every(allowed), { assets, img: ctx._img.length, other: reqs.filter(u => !allowed(u)) });
     ok('1g the globe is ready, still (no auto-rotation), showing the whole Earth; the backdrop line gives the picture\'s own date and says it is not the journey dates',
       s.g.globe === 'ok' && s.g.autoRotate === false && Math.abs(s.g.view.altitude - 2.2) < 0.01 && s.g.backdrop === 'imagery' && /^Backdrop: NASA satellite imagery for \d{2} [A-Z][a-z]{2} \d{4} \(NASA GIBS, VIIRS NOAA-21\), not the journey dates\./.test(s.g.note) && /Dark areas/.test(s.g.note), s.g);
-    ok('1h the header has the six tabs with Animals current (Tides added after Sun, 25 Nov 2026)', dom.tabs.map(t => t[0]).join() === 'Earth now,Timeline,Moon,Sun,Tides,Animals' && dom.tabs[5][1] === 'page' && dom.tabs.slice(0, 5).every(t => !t[1]), dom.tabs);
+    ok('1h the header has the seven tabs with Animals current (Tides added after Sun, 25 Nov 2026; Signals after Animals, 1 Dec 2026)', dom.tabs.map(t => t[0]).join() === 'Earth now,Timeline,Moon,Sun,Tides,Animals,Signals' && dom.tabs[5][1] === 'page' && dom.tabs.filter((t, i) => i !== 5).every(t => !t[1]), dom.tabs);
     const img = await page.evaluate(() => ({ url: ME.animalsGlobe.IMG_URL, day: ME.animalsGlobe.IMG_DAY, G: ME.animalsGlobe.G }));
     const app = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8'), idx = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
     const wantDay = new Date(Date.now() - 36 * 3600e3).toISOString().slice(0, 10);
@@ -695,7 +695,7 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
     ok('1k the globe library served by this suite is the version the page pins (2.45.0)', GLOBE_VER === '2.45.0' && /unpkg\.com\/globe\.gl@2\.45\.0\//.test(fs.readFileSync(path.join(ROOT, 'animals.html'), 'utf8')), GLOBE_VER);
     // the tabs on every page
     for (const pg of ['index.html', 'timeline.html', 'moon.html', 'sun.html', 'sources.html', 'tides.html']) { const p2 = await ctx.newPage(); await p2.goto(BASE + '/' + pg, { waitUntil: 'domcontentloaded' }); await p2.waitForTimeout(300);
-      const t = await p2.evaluate(() => [...document.querySelectorAll('nav.tabs a')].map(a => a.getAttribute('href'))); ok(`1j ${pg}: one Animals tab, last, after Moon, Sun and Tides`, t.join() === 'index.html,timeline.html,moon.html,sun.html,tides.html,animals.html', t); await p2.close(); }
+      const t = await p2.evaluate(() => [...document.querySelectorAll('nav.tabs a')].map(a => a.getAttribute('href'))); ok(`1j ${pg}: one Animals tab, after Moon, Sun and Tides, followed only by Signals`, t.join() === 'index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html', t); await p2.close(); }
     await ctx.close(); }
 
   // ===== 2. One journey on (T4, T18): the zebra

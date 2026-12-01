@@ -98,7 +98,7 @@ async function sceneXY(p, x, y, z) { return p.evaluate(([x, y, z]) => { const s 
     const A = await open(browser), p = A.page;
     let s = await st(p);
     ok('T1c page loads at its address, scene built, no page errors', s.three === 'ok' && A.errors.length === 0, { three: s.three, errors: A.errors });
-    ok('T1d shared header: title, six view tabs and seven Menu items; only Tides marked current', await p.evaluate(() => document.querySelectorAll('.top .tabs a').length === 6 && document.querySelectorAll('#menu-list a').length === 7 && [...document.querySelectorAll('.top [aria-current]')].map(a => a.getAttribute('href')).join() === 'tides.html,tides.html' && /Mother Earth/.test(document.querySelector('.top h1').textContent)));
+    ok('T1d shared header: title, seven view tabs and eight Menu items (Signals added 1 Dec 2026); only Tides marked current', await p.evaluate(() => document.querySelectorAll('.top .tabs a').length === 7 && document.querySelectorAll('#menu-list a').length === 8 && [...document.querySelectorAll('.top [aria-current]')].map(a => a.getAttribute('href')).join() === 'tides.html,tides.html' && /Mother Earth/.test(document.querySelector('.top h1').textContent)));
 
     // ---------- T8: model labels; no clock, no live, no dates or metres in the model area
     ok('T8a no clock element on this page', await p.evaluate(() => !document.getElementById('clock') && !document.querySelector('.top .clock')));
