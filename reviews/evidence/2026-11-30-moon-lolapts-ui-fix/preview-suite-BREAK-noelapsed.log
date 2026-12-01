@@ -1,0 +1,3 @@
+MEASURED {"first_use_load_ms":66,"apply_ms":75,"draw_calls_off":1,"draw_calls_on":132,"particle_sets":131}
+FAIL B10 a synchronous stage past the deadline is not published (elapsed check) and nothing is handed to the globe {"on":true,"state":"failed","why":"it took longer than 1.5 seconds","sel":null,"cur":0,"drawn":false,"sets":0,"owned":0,"freed":0,"draws":1,"subscribed":false,"cached":true,"ms":{"load":2538}}
+100/101 passed (BREAK=noelapsed)

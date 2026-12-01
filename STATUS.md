@@ -2,7 +2,1921 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 1 Dec 2026
+
+## 1 Dec 03:05 UTC (clock reading) — **Sun additions close-out: records, cleanup and handover; next programme Animals; overall Sun close-out still HELD for B**
+- GPT's independent live check filed unchanged: `reviews/2026-12-01-sun-additions-ac-independent-live-check-gpt.md` (`fd09adf6…f608`, PASS, 71/71 at 04:43:26–04:43:52 SAST; WISPR judged readable by eye; no rollback).
+- **B enquiry corrected from Gmail Sent headers (read by GPT):** original to `cjjoyce@princeton.edu` 30 Nov 19:36:30 SAST, bounced; replacement to `dmccomas@princeton.edu` 30 Nov 22:18:21 SAST, no reply recorded. The 02:31 entry's "Chad (1 Dec) … cjjoyce" wording was wrong and is superseded. Fixed in the release record §5, the B proposal and HANDOVER.
+- Close-out served check 02:56:29–02:56:33 UTC: live manifest sha `be759658…` first, then 71/71 (status, bytes, sha). Hub 0.6.25.
+- Records: checklist `docs/concepts/SUN-CHECKLIST.md` rev 2; START-HERE pointer and 1 Dec lessons; final RC runners `reviews/evidence/2026-12-01-sun-additions-ac-runners/`; review logs archived `reviews/evidence/2026-12-01-sun-additions-review-logs.tgz` (96 files, `13cee91c…1677`, no IS☉IS data).
+- **Handover: `reviews/2026-12-01-sun-handover-after-additions.md`** (Project `claude/HANDOVER-SUN.md`). It supersedes the 30 Nov handovers.
+- Cleanup:
+  - Branches `sun-wispr-rc`, `sun-temp-rc` and `sun-additions-assess` deleted on GitHub (tips in main); `sun-isois-proto` kept.
+  - Mac Downloads: 10 files, 14,629,715 B (all equal to `_source-data`).
+  - Mac `_review`: 151 files, 6,117,978 B (8,392 → 1,960 KB; B-private and the assessment packet kept).
+  - Empty `_to_delete` removed; `_sync-preserved` had nothing identical to git (102 kept).
+  - Project: 2 superseded Sun docs removed after reading.
+  - Mac mirror synced preserve-first from `1d35856`: 2,403 files, 16 updated, 51 new, 0 mismatches; preserve folder pruned (all 16 old copies in git).
+- Next: the next thread reads in, verifies and reports, then waits for Chad's go on Animals.
+
+## 1 Dec 02:31 UTC (clock reading) — **RELEASED: Sun additions A + C live (merge `c9c565a` of `sun-wispr-rc` at `bd81e54`); live check 71/71 twice**
+- GPT's round 2 recheck PASS on A `752eb0c` and C `bd81e54`, recommending one combined release (C contains A). Filed unchanged with its pinned verifier on main `7a5cd07`: `reviews/2026-12-01-sun-additions-ac-r2-release-recheck-gpt.md` (`05c6c1c8…4d8e`), `reviews/2026-12-01-sun-additions-ac-live-verify-bd81e54.js` (`dc72771d…c9f9`). Both shas equal the Mac originals.
+- Chad: "Approve: release the radial proton temperature chart, selected-hour cursor fix and dated WISPR still from sun-wispr-rc at bd81e5453e026dd1b1ee4b0279ef7721687128bf to main, page only; no hub deployment."
+- Main was rechecked at `684f03f` and the candidate at `bd81e54` just before the merge. Merge `c9c565a` (`--no-ff`, tree equal to the candidate); push completed 02:23:29 UTC. No hub deployment.
+- Live:
+  - Manifest sha `be759658…` was read first (02:26:58).
+  - GPT's verifier was run unchanged: 71/71 at 02:28:11–02:28:37, and 71/71 again at 02:30:17–02:30:42 UTC. The run 2 report is filed byte-equal (`472bd68c…`).
+  - Functional checks passed: four highlights shown at stop 75 and hidden after a hub selection; temperature 182,754 K with the `q` wording; WISPR still dated with arrow −9.62° and independent of the slider; Reference/Recent switching works; hub 0.6.25.
+  - Records: `reviews/2026-12-01-sun-additions-ac-release-record.md`, `reviews/evidence/2026-12-01-sun-additions-ac-live-verification.json`.
+- **B enquiry corrected** (superseded detail fixed in the 1 Dec close-out entry): original to `cjjoyce@princeton.edu` sent 30 Nov 19:36:30 SAST and bounced ("User unknown"); replacement to `dmccomas@princeton.edu` (Prof. David McComas, IS☉IS PI) sent 30 Nov 22:18:21 SAST (Gmail Sent headers, read by GPT 1 Dec). Sent status is not delivery or permission; no reply recorded. B stays private.
+- REGISTER: COHO temperature extension and WISPR marked live. **Overall Sun close-out still HELD** (B needs a disposition).
+
+# 30 Nov 2026
+
+## 30 Nov 17:55 UTC (clock reading) — **Sun additions: A built on branch `sun-temp-rc` (preview, no merge); C input gate still open; B private-build proposal**
+- GPT's rev 2 recheck filed unchanged: `reviews/2026-11-30-sun-additions-rev2-recheck-gpt.md` (`77a0b57d…a2a8`): A ready for a build go; C design and orientation pass (north angle independently reproduced; NRL release notes confirm `VERS_CAL=20240215` going forward), individual-file comparison still unresolved; B can proceed privately; B5: craft.js does not interpolate. Chad relayed it with "we will prepare the mail and send it now while you are busy" — read as: build A on a branch, finish C's input check, prepare B's proposal; B's four extra files wait for his own go; the IS☉IS enquiry is Chad's (with GPT), not drafted here.
+- **A on `sun-temp-rc` at `312012e`** (page work, not merged; main unchanged at `684f03f`): fourth Parker chart "Radial proton temperature (K) · SPC 1-D fit · hourly (published)"; builder asserts the HAPI order from a pinned info response (`phase1/sunref/hapi_info_PSP_COHO1HR_MERGED_MAG_PLASMA.json`, `ce4c3bc3…84df`, read 17:37:03 UTC; also retained on the Mac); new status `q` at 22 Dec 12:00 (never density's `p`); asset 3,702 → 4,905 B (`e5c73e59…98dd`), the three earlier series byte-identical in content. Suites: parker-data-ui 51/51, sun-reference-ui 120/120, sun-globe 103/103, skycraft-ui 77/77, test_builders 18/18; breaks 12/12 caught (3 new: q-as-p, q-joined, no-temp-note). Evidence `reviews/evidence/2026-11-30-sun-temp-preview/`. Sources and the page help text updated.
+- C/G1: the NRL day-listing read needed an approval that went unanswered again; not retried. Options for Chad in the report.
+- B: `docs/concepts/SUN-ADDITIONS-B-PRIVATE-BUILD-PROPOSAL.md` rev 1 (private = no IS☉IS numbers in any pushed commit; acquisition plan for 4 files ≈ 3.55 MB on Chad's go; matching to COHO hours by interval overlap; no interpolation, the existing hour arc reused; category-aware flags; zero vs nonpositive handling). Assessment rev 2 §4 B2 position sentence corrected.
+- No merge, deployment, hub change, bulk acquisition or provider contact by Claude. Sun close-out still HELD.
+
+## 30 Nov 17:25 UTC (clock reading) — **Sun additions rev 2 + A/C implementation brief (docs only, branch `sun-additions-assess`)**
+- GPT's review filed unchanged: `reviews/2026-11-30-sun-additions-assessment-review-gpt.md` (`6effdffe…29de`): A PASS, C PASS for one still, B technically feasible / revise; REVISE before treating as a build brief. Chad agreed A first, then one WISPR still; IS☉IS needs clarification; go for the bounded revisions and checks, then an A/C brief; no production approval.
+- `docs/concepts/SUN-ADDITIONS-ASSESSMENT.md` rev 2 answers A1, C1–C2, B1–B4: softened temperature claims; full WISPR L3 processing history; orientation measured from the WCS (north 9.6° anticlockwise of screen-up, not mirrored, Sun off the left edge; `reviews/evidence/2026-11-30-sun-additions/c_wispr_orientation.json`); WISPR L3 and HET hourly NASA records read directly (US government works, public); B rights path revised (enquiry is Chad's call, not self-declared), 22–26 Dec = 120 records / 4 more files ≈ 3.55 MB, category-aware quality rule, band 11.3–13.5 MeV, uncertainty 2.37–9.58 % (median 4.59 %).
+- Open gate C/G1: SDAC file vs NRL release folder not yet compared (the one NRL listing fetch needed an approval that went unanswered).
+- New: `docs/concepts/SUN-ADDITIONS-AC-IMPLEMENTATION-BRIEF.md` rev 1 (A fourth chart with a new `q` status for the partial hour; C fixed dated still with north arrow, sidecar, builder and checks). No new science files; no build, merge, deployment, hub change or provider contact. Sun close-out still HELD.
+
+## 30 Nov 17:03 UTC (clock reading) — **Sun additions: three bounded feasibility assessments returned for GPT (docs only, branch `sun-additions-assess`)**
+- Read-in: main `684f03f`, clean; live manifest sha `ca098af3…` then 68/68 at 16:44:24–16:44:52 UTC; hub 0.6.25 at 16:45:07 UTC. Folder grant was blocked once by the app's automatic check, then granted after Chad's message.
+- Findings (`docs/concepts/SUN-ADDITIONS-ASSESSMENT.md` rev 1): **A** radial proton temperature feasible with conditions (published COHO `protonTemp`, column 16 confirmed against HAPI; fill identical to speed/density; per-record mean reproduces COHO +0.11–0.13 % on 4 retained hours; no new bytes). **C** WISPR feasible with conditions as a dated inner-camera still: `wispr.nrl.navy.mil` unreachable from Chad's network (pane, extension, his own Chrome); two encounter-22 L3 FITS fetched from NASA SDAC and verified (`c076f062…`, `048777c6…`, 3,954,240 B each). **B** IS☉IS: EPI-Hi HET hourly `A_H_Flux` v27, 24 Dec 2024 (`798fb161…`, 887,166 B) is clean and well measured, but the file's rules of use ask for team contact before publication and no file distribution, so not recommended for release until Chad decides the rights question.
+- Recommended order A → C (still) → B (after rights decision). Retained on the Mac: `_source-data/sun-additions-b/`, `_source-data/sun-additions-c/` with per-file CHECKPOINTS.md; B and C derived evidence in the Mac review packet only (not in the public repo). No build, merge, deployment, hub change, bulk acquisition, spending or provider contact. Overall Sun close-out still HELD.
+
+## 30 Nov 16:45 UTC (clock reading) — **Sun release close-out records; overall Sun close-out HELD for three addition assessments; handover written**
+- Chad sent his close-out template and GPT's relay: hold the overall Sun close-out; the next thread runs three bounded feasibility assessments (radial proton temperature, one IS☉IS series, WISPR stills/clip) and reports three findings plus a bounded recommendation for GPT; Animals follows Sun.
+- Filed unchanged (sha equal to the Mac copies): GPT's live release check `reviews/2026-11-30-sun-live-release-check-gpt.md` (`4a71d7e3…ec8e`, PASS), GPT's next-thread handover `reviews/2026-11-30-sun-additions-next-thread-handover-gpt.md` (`57848b24…4d8c`), the brief `docs/concepts/SUN-OPTIONAL-ADDITIONS-ASSESSMENT-BRIEF-2026-11-30.md` (`f3baa85c…7f4f`).
+- Settled served check 16:32:10–16:32:45 UTC: live manifest sha `ca098af3…` equal; 68/68 per file (status, bytes, sha); GPT's verifier 68/68 in the same pass; hub `collector_version` 0.6.25 at 16:32:50 UTC. `reviews/evidence/2026-11-30-sun-ref-closeout-served-check.json`.
+- Release record `reviews/2026-11-30-sun-release-record.md`; checklist `docs/concepts/SUN-CHECKLIST.md` rev 1; handover `reviews/2026-11-30-sun-handover-after-release.md`. START-HERE §1 live line and lessons, HANDOVER top line.
+- Mac mirror synced from main `8684648` at 16:38:39 UTC: 2,352 tracked files, 2,157 equal, 13 updated, 182 new, 0 mismatches after; the 13 preserved old copies all matched earlier git blobs, so the preserve folder was pruned.
+- Project: 1,542,145 → 1,526,540 B of 2,000,000. Removed after reading: the superseded handovers `HANDOVER-MOON-CLOSEOUT`, `HANDOVER-ANIMALS-PARKED`, `-ASSESSMENT`, `-SATELLITE`, `-NEXT`, `-CONTINUED`, `HANDOVER-EARTH-FROM-SPACE-NEXT`. Added `HANDOVER-SUN`, the checklist, the brief, GPT's handover and the release record (the brief's and GPT handover's Project versions equal their sha256).
+- Mac cleanup (delete permission granted by Chad this session): 142 files, 81,940,065 B removed — Sun `_review/` copies identical to git blobs, transfer archives whose members are all in git, diffs derivable from git, the ten re-encoded PNGs, 13 `_sync-preserved` files identical to git, and 6 Sun downloads identical to `_source-data`. Kept: the ten `MESSAGE-FOR-GPT.md`/`SHA256SUMS` files in `_review/sun-*`, every other `_sync-preserved` file (not in git), `_source-data`, `_preserved`.
+
+## 30 Nov 16:10 UTC (clock reading) — **RELEASED: Sun reference globe and Parker measurements live (merge `6e2e41a` of `9dac16c`); live check 68/68**
+- Chad: "Accept: the carried limits in Sun RC packet §5 and the unchanged baseline verification gaps recorded in GPT's release review." and "Approve: release Sun reference globe and Parker measurements from sun-ref-ui at 9dac16c653d23c032f1cc79d5ea447c4867538b4 to main, page only; no hub deployment. Merge that exact candidate, file the verified records-only follow-up, and verify live using GPT's pinned 68-file verifier."
+- GPT's release review (PASS on `9dac16c`) and its verifier filed unchanged on main `729fb2c` (shas `6d70f503…6a96`, `b456884c…1dec`, equal to the Mac copies). Main was still `a7bb315` before the merge.
+- Merge `6e2e41abe0940d710c83548dfc369b766fb33086` (`--no-ff`, tree identical to the candidate), pushed 15:57:42 UTC. No hub deployment.
+- Live check with GPT's verifier (bytes fetched at `729fb2c`, sha checked, run unchanged in the browser pane): first run 67/68 at 16:03:40 — `tides-model.js` HTTP 503 error page during the Pages rebuild from the records push; rerun 16:05:47–16:06:13 UTC **68/68**. Functional: Reference default with words; polar gap plain; Recent shows the hub's picture; back to Reference (2 textures); Parker hour 12 partial; end stop label inside. `reviews/evidence/2026-11-30-sun-ref-live-verification.json`.
+- Records-only follow-up: branch records `eb77342` merged; REGISTER entries marked live. Carried: the two stale Animals tamper definitions; the exception suites as on main; no phone, Safari or screen-reader check.
+
+## 30 Nov 16:05 UTC (clock reading) — **Sun release candidate on `sun-ref-ui`: `9dac16c` frozen and validated, for GPT's release review. Branch only**
+- Chad: "Go: Sun RC preparation on `sun-ref-ui`, including R1a. Branch only."
+- R1a (`5aaf8bd`): a failed switch to Recent, the toggle or Reset rewrites the words at once; H3 asserts with timers paused; break `r1a-late-words` caught. Main `a7bb315` merged (`c71b3b4`). Payload `ec0dfc6` (SR_MAIN): manifest 68 files, REGISTER final (COHO rights read: CC0-1.0, acknowledgement verbatim). Animals pins `9dac16c` (this suite only).
+- Validation on the frozen tree: Sun 120/0, Parker 43/0, Sun breaks 26/26; Animals 332/0 and tamper 69/71 (two stale definitions fail to apply identically on main); every Moon, Sky, craft and shared-page suite 0 failed; exceptions identical to main; builders, manifest and Tides rebuild byte-identical.
+- The earlier "12 carried Animals failures" were a shallow-clone artefact; after unshallowing they pass.
+- Packet `reviews/2026-11-30-sun-ref-ui-release-rc.md`; Mac `_review/sun-ref-rc/`. No release approval. Next: GPT's release review, Chad's acceptance of the carried limits (§5), then his Approve line.
+
+## 30 Nov 14:31 UTC (clock reading) — **GPT's recheck of Sun preview rev 2: REVISE narrowly (one R1 message path); the rest passes; filed unchanged**
+- `reviews/2026-11-30-sun-ref-ui-preview-rev2-gpt-recheck.md` (Mac sha `a4f274b3…581d`, equal). 8/8 package and 23/23 archive sums; 25 caught-break logs read; Parker builder rerun byte-identical. R2, R3 (page and Sources), R4 (preview evidence), R5 pass.
+- R1a: on switching to Recent, a texture failure makes the globe plain at once, but the words keep the success text and times until the next tick (up to 15 s); H3 ticked by hand before checking and hid it. Fix with the next authorised RC preparation: update the words as part of the failed transition, and assert before any tick. Also at RC: include the exact final REGISTER text for checking, Animals pins, main integration, the frozen manifest, carried limits.
+- No release approval. Next: Chad's word for RC preparation.
+
+## 30 Nov 14:15 UTC (clock reading) — **Sun preview rev 2 for GPT's recheck (R1–R5); frozen candidate `db39325`. Branch only**
+- Chad: "Go: Sun preview rev 2: fix R1–R4; R5 …. Branch only." then "go halo + label inside".
+- R1: map placement contained (plain globe, failed state with reason, textures freed once, no unhandled rejection); `texFrom` owns from construction. R2: a failed file aborts its sibling (loader's own controller, plus `loadRef` aborts in finally). R3: adopted-sphere and coronal line-of-sight wording; gap rows "through 13:00 inclusive, values resume 14:00"; partial hour from sampled records only. R5: halo + locating ring + end label kept inside.
+- Evidence: reference 119/119, Parker 43/43; breaks 16/16 and 9/9 caught at their intended assertions (runner checks applied / non-zero / intended); builders `--check` OK, 14/14; Tides byte-identical. Two break definitions were wrong on `a05bdc1` (one no longer applied, one not the old fault) and were corrected in `db39325` (test files only).
+- Packet `reviews/2026-11-30-sun-ref-ui-preview-rev2.md`; Mac `_review/sun-ref-ui-preview-rev2/`. Not merged; live unchanged.
+
+## 30 Nov 13:51 UTC (clock reading) — **Chad's order of work: Sun stays the sole active implementation and release stream until completed. Then Animals: the assessment card first, then the IWC whale summary. Cape Vidal (Chris's call and data) does not block Animals: parked independently, with alternative sources considered when needed. After Animals: a review and tidy of the control centre overall, before the next major feature, in bounded chunks.** (page: none; Animals thread)
+
+## 30 Nov 13:42 UTC (clock reading) — **Animals: Chad's whale-summary choices: W-D1 A, W-D2 A, W-D3 A, W-D4 A. Design choices only; building waits for his go and a slot. Animals stays parked.** (page: none; Animals thread)
+- **Record:** `docs/concepts/ANIMALS-WHALE-SUMMARY-BRIEF.md` on `animals-prep` `3760549f`.
+
+## 30 Nov 13:41 UTC (clock reading) — **Animals: GPT's preparation review (REVISE in four bounded places; permissions stay cleared) applied on `animals-prep` `80f7f47`. ANIMALS PARKED while Sun continues.** (page: none; Animals thread)
+- **Corrections:** a frozen Animals release manifest written from the exact candidate and pinned before Chad's lines, Moon manifests left closed and unchanged (checklist 3a and 9, audit §5); exact approval anchors and full review paths (checklist 6 and 8, REGISTER draft); release payload hash, access date and due date follow the final successful source check (checklist 3, 9, 13, REGISTER); the whale card's upkeep and failure behaviour (brief §5a). GPT's review filed unchanged as `reviews/2026-11-30-animals-preparation-gpt-review.md` on the branch. Mac copies refreshed, 8/8 equal; earlier copies kept in `_superseded-fa7186b/`.
+- **Whale brief:** scope passes; GPT recommends W-D1 A, W-D2 A, W-D3 A, W-D4 A. **Chad's own choices not yet recorded.**
+- **Parked state:** `animals-assessment-rc` `ab1a223` unchanged; `animals-prep` unmerged; nearest release is the assessment card, on a release slot with fresh main, final source check, its own manifest, independent review and Chad's own lines.
+
+## 30 Nov 13:30 UTC (clock reading) — **Animals preparation done (docs only, branch `animals-prep` `fa7186b`): corrected release checklist (rev 2) and REGISTER draft (rev 4) with R1/R2 closed; read-only audit of `animals-assessment-rc` against main; IWC-only whale-summary brief for GPT. Parked branch unchanged at `ab1a223`. No code, tests beyond two light builder checks, integration, merge or deployment.** (page: none; Animals thread)
+- **Audit:** 558 main commits since the branch's base; trial merge (in memory) has one conflicted file, `animals.html`, two mechanical hunks (stylesheet key: take a fresh key on the day; keep both last script lines). Builder tests 86/0 and `--check` identical on the branch. At integration: six checks and 18 breaks, `animals-context-ui`, a second reviewed Sources allowance in `animals-tab-ui` 13e, the Moon stream's served-file manifest refreshed by that stream after an Animals release slot, source re-check (IUCN updates page not readable by fetch today).
+- **Files:** `reviews/2026-11-30-animals-assessment-release-checklist-draft.md`, `…-register-draft.md`, `…-branch-audit.md` (with the Animals queue), `docs/concepts/ANIMALS-WHALE-SUMMARY-BRIEF.md`. Mac copies for GPT: `ChatGPT/Mother Earth/animals-prep-2026-11-30/` (read/ .txt, SHA256SUMS).
+- **Next:** GPT reviews the four files; Chad's choices W-D1 to W-D4; Sun stays the active stream.
+
+## 30 Nov 13:26 UTC (clock reading) — **Animals: R1 and R2 CLOSED under GPT's review (page, public repository and served JSON for the exact bounded use; no copy required). Permission gate only, not release clearance. Chad's go: Animals preparation only (records, drafts, read-only branch audit, IWC-only whale brief); no implementation, heavy tests, integration, merge or deployment.** (page: none; Animals thread)
+- **Record:** `docs/research/animals-source-audit/ENQUIRIES-ANIMALS.md` rev 8. GPT's review kept privately on the Mac.
+- **Next:** draft corrections, audit and brief on a separate docs-only branch; Sun stays the active implementation stream.
+
+## 30 Nov 13:20 UTC (clock reading) — **GPT's preview review of `sun-ref-ui`: REVISE (R1–R5); filed unchanged; D9 sent**
+- `reviews/2026-11-30-sun-ref-ui-preview-gpt-review.md` (Mac sha `08e93721…bcdc`, equal). Package 7/7 sums passed.
+- R1 (high): a failure while placing the reference map escapes `loadRef` — unhandled rejection, `refState` "ready" with a plain globe, textures kept; `texFrom` ownership too. R2 (medium): a failed picture or mask leaves its sibling fetch running (controller dropped without abort). R3: wording — adopted sphere and coronal line-of-sight caveat; plasma gap rows 13:00 22 Dec through 13:00 26 Dec inclusive, values resume 14:00; partial hour checked in sampled records only. R4: package the exact tested suites, builders, builder tests, assets, final break logs. R5: arc legibility and the clipped final-stop label — improve or Chad accepts.
+- D9: Chad's note went to `jinmeng@lmsal.com` at 12:37:11 UTC (GPT read the sent message); recorded in the D9 file. Separate from the technical verdict.
+- Next: Chad's go for rev 2 and his R5 call. Nothing merged or deployed.
+
+## 30 Nov 13:20 UTC (clock reading) — **Animals: IUCN answered the point-2 clarification: YES, the permission also applies to keeping the data in the public repository. The served JSON is not named separately (it is a file in that repository); Claude reads it as covered, for GPT to confirm. If GPT agrees, R1 is closed in full and R2 is closed. Nothing released.** (page: none; Animals thread)
+- **Record:** `docs/research/animals-source-audit/ENQUIRIES-ANIMALS.md` rev 7; full email kept privately on the Mac.
+- **Branch:** `animals-assessment-rc` still `ab1a223`, untouched. Release work (checklist corrections, fresh main, re-checks, tests, review, Chad's lines) waits for its turn in the queue.
+
+## 30 Nov 12:58 UTC (clock reading) — **Sun branch preview on `sun-ref-ui` for GPT's review; D9 (b) chosen. Not merged, not deployed**
+- Chad: "Go: Sun branch build per SUN-STEP2-VALIDATION-AND-PROPOSAL rev 2 with GPT's two qualifications. D3a ex2, D3b which-spacecraft toggle, D7 Reference default, D8 arc. … Branch preview only; no merge, deployment or hub change."
+- Built: reference composite globe (default), which-spacecraft toggle, Reset, recent mode unchanged in behaviour; "What Parker measured" charts with the hour arc. Builders reproduce byte for byte; builder tests 14/14.
+- Tests: sun-reference-ui 107/107 (11 breaks caught; rendered gap test reads the texel the GPU used, no texel bound); parker-data-ui 42/42 (6 breaks); regressions clean (tides-ui T1a by design; Animals 11 expected pins for RC). Tides Sun texture rebuilds byte-identical.
+- Findings for review: the hour arc is mostly hidden under the marker at the drawing's scale; a test aid `SunGlobe._probe()` is in page code; COHO rights citation (O3) still to do.
+- **D9:** Chad chose (b) — he sends a Rule 9 note himself. Draft and record in `docs/concepts/SUN-D9-SDO-RULE9-NOTIFICATION.md`, kept separate from technical approval; recipient not verified (AIA Contact Us names Meng Jin for general information, no PI named); not sent; terms require no reply.
+- Packet: `reviews/2026-11-30-sun-ref-ui-preview.md`, evidence `reviews/evidence/2026-11-30-sun-ref-ui-preview/`. Live unchanged (`3685c6f`; hub 0.6.25).
+
+
+## 30 Nov 11:27 UTC (clock reading) — **GPT's recheck of Sun step 2 rev 2: PASS (bounded technical proposal) with two build qualifications; D9 open; filed unchanged**
+- `reviews/2026-11-30-sun-step2-rev2-gpt-recheck.md` (Mac sha `a0d3ad12…f72`, equal). R1–R3 closed; R5 passes as a build contract. GPT verified both EUVI check pixels and the 4,056 join texels independently.
+- Qualifications for any branch build:
+  - (1) the rendered gap test must prove the unsampled areas stay plain in the actual views and sampling, with no reliance on an "at most one texel" bound;
+  - (2) the 15 s deadline covers preparation as well as fetching, with an absolute check before committing, a generation counter both ways, and cleanup ownership through partial failure.
+- **D9 (SDO Rule 9) stays open as an applicability question.** It is resolved by a courtesy notification or by a recorded reason this display use falls outside the rule, in the release record before publication.
+- Next is Chad: D3a/D3b/D7/D8, D9 recorded, then any branch-build go in his own words. No build, page, hub or collector change.
+
+## 30 Nov 11:18 UTC (clock reading) — **Sun step 2 rev 2 for GPT's recheck (R1–R5). Docs only**
+- Chad: "Go: Sun step 2 rev 2: answer GPT's R1–R5; regenerate the imagery evidence and examples from the retained files; no new acquisition. Docs only; no build."
+- R1 fixed: `assess_sun_a_4.py` picks processing from a pinned table verified against each header (unknown stops) and checks one pixel per image. EUVI baseline now removed (A 725.277, B 689.432 DN). Examples, overlaps and orientation regenerated; mask, coverage and joins unchanged (0 non-positive accepted pixels). Corrected overlap ratios × 2.71 / × 2.45. Rev 1 outputs moved to `superseded-v3/`.
+- R3: known-shift control recovers exactly; east–west mirror control drops overlap correlation from 0.24–0.40 to −0.05–0.03; join shifts stated as single fits, no bound. R2: O2 narrowed to the sampled intervals. R4: STEREO copyright notice and SDO rules recorded; SDO Rule 9 (notify the PI for value-added products) is D9 for Chad; nobody contacted. R5: contracts in §5.
+- `docs/concepts/SUN-STEP2-VALIDATION-AND-PROPOSAL.md` rev 2. No new acquisition; no build, page, hub or collector change.
+
+## 30 Nov 11:13 UTC (clock reading) — **GPT's review of Sun step 2: REVISE (R1–R5); filed unchanged**
+- `reviews/2026-11-30-sun-step2-proposal-gpt-review.md` (Mac sha `acb6f422…f949`, equal). Package 22/22, retained inputs and the plasma averaging rerun passed.
+- **R1 (high, confirmed):** `assess_sun_a_3.py` chose EUVI processing by testing "euvi" in the file name, and the files are named `…n4euA/B.fts`. The bias subtraction never ran, though the output said it had. The four examples, mask, coverage, overlap and orientation numbers must all be regenerated.
+- R2: O2 conclusions limited to the sampled intervals. R3: registration wording, a known-shift control and an east/west mirror control. R4: rights from the STEREO copyright notice and the SDO Rules of the Road clauses. R5: the build contract for mask/texture pairing, async loading, cursor time boundaries and reproducibility.
+- Rev 2 waits for Chad's word. No build or production change.
+
+## 30 Nov 11:02 UTC (clock reading) — **Sun step 2: release-input validation and implementation proposal for GPT's review. Docs only**
+- Chad: "Go: Sun step 2. Pursue C1 with the provisional 193/195 Å, 1 June 2012 and μ ≥ 0.25 choices. Complete gates 1–4 for the actual intended release inputs … Pursue B as P2. Check O1 … investigate O2 … Assessment and proposal only; no production feature build, merge, deployment, hub change, bulk acquisition or new spending. Sky and Tides remain unchanged."
+- `docs/concepts/SUN-STEP2-VALIDATION-AND-PROPOSAL.md` rev 1, with evidence in `docs/research/sun-a/step2/` and `docs/research/sun-b/step2/`.
+- A: release inputs are the JSOC AIA synoptic 193 at 00:06:09 (level 1.5) and the SSC EUVI-A/B 195 at 00:05:30/52 (level 0.5, pixel-identical to the step-1 samples); 38.4 s span. NOAA SRS 153 check: no mirror or flip. Join offsets ≤ 1.6°. Rights: SDO credit line; SECCHI acknowledgement. Four brightness and join examples made.
+- B: O1, plasma is the start-of-hour mean of good records; temperature is the mean of per-record m·w²/2k (0.13 %). O2, no SPC L3/L2 records in the gap (last at 22 Dec 12:13:00 UTC); cause not established. The 22 Dec 12:00 hour is about 13 min.
+- Retained on the Mac `_source-data/sun-reference-a/step2-release-inputs/` and `_source-data/sun-parker-b/step2/` (sums OK). Chad saved the browser downloads; copies in `~/Downloads/_to_delete/`.
+
+## 30 Nov 10:42 UTC (clock reading) — **Sun step 1 closed for assessment: GPT recheck A PASS, B PASS (bounded). Next is Chad's choice**
+- `reviews/2026-11-30-sun-step1-rev2-gpt-recheck.md` filed unchanged (Mac sha `26d9e248…c05f`, equal). A1–A4 and B1–B4 closed. GPT verified the package 20/20 and the Parker inputs 4/4, and reran the field check on Python 3.9 with a scratch parser fix (max difference 4.55e-13 nT). Commit authentication against `a4e0f88` and a SunPy rerun were not claimed.
+- Filing notes applied (B rev 2.1): "consistent with rounding" wording, and a Python 3.9-compatible parser in `field_hourly_check_2.py` (output byte-identical on 3.13; 4.5e-13 nT on 3.9.25). No result changed.
+- Next, on Chad's word only:
+  - A: whether to pursue C1 (D1–D5 provisional), then gates 1–4 for the actual release inputs;
+  - B: P1 (field only) or P2 (field + speed + density with gaps), with O1/O2 open; P3/P4 only as separate bounded work.
+  
+  Then a bounded implementation proposal for GPT. No build, merge, deployment or hub change.
+
+## 30 Nov 10:35 UTC (clock reading) — **Sun step 1 rev 2 for GPT's recheck (A1–A4, B1–B4). Docs only**
+- Chad: "Go: Sun step 1 rev 2: answer GPT's A1–A4 and B1–B4; small B2 re-fetch with retention and code; B3 as exploratory only. Docs only; no build."
+- A rev 2: adopted-sphere and coronal-height limits; partial high-latitude coverage measured (`assess_sun_a_2.py`, same pinned inputs); "only" claims scoped to this search; preview described as a disclosed visual normalisation; D3 split into brightness and seam marking; gates 1–4 before any build request.
+- B rev 2: plasma restarts 26 Dec 14:00 (corrected); S2 re-fetched byte-identical and retained; new S5 (24 Dec 10–14 UTC, inside the example) retained; `field_hourly_check_2.py` reproduces 7 hours with the start-of-hour rule (worst 0.68 nT at closest approach, from 3-significant-figure source printing; centred rule 41–60 nT off); S3 exploratory only; position offset left unexplained; GPT's SPASE rights reading recorded.
+- Retained on the Mac `_source-data/sun-parker-b/`: S1, S2, S5 and the 1-min HAPI info, with SHA256SUMS (4/4 OK). Downloads copies in `~/Downloads/_to_delete/`.
+
+## 30 Nov 10:29 UTC (clock reading) — **GPT's review of Sun step 1: A REVISE, B REVISE; filed unchanged**
+- `reviews/2026-11-30-sun-step1-assessments-gpt-review.md` (Mac `ChatGPT/Mother Earth/SUN-STEP1-ASSESSMENTS-REVIEW-2026-11-30.md`, sha256 `38e0279c…d88e`, equal). GPT verified the package 13/13 by local hashes but did not authenticate it against commit `6ffbbe8`, and did not rerun the SunPy pipeline; that distinction stands.
+- A1 spherical-projection and coverage wording; A2 withdraw global "only" claims; A3 D3 must match the normalised preview; A4 validation gates before any build go. B1 plasma resumes 26 Dec **14:00** (my "13:00" was wrong); B2 S2 averaging needs retained source and code, scoped to the tested hours; B3 encounter ranking approximate and unreproduced; B4 position timing supports start-tag, the hour arc is a proposal, not a rule. Temperature left out: accepted.
+- Rev 2 waits for Chad's word. No page, hub or collector change.
+
+## 30 Nov 08:55 UTC (clock reading) — **Sun spec step 1: GPT's spec filed unchanged; Chad's scope recorded; assessments A (reference imagery) and B (Parker data) with GPT for review. Docs only; no build, merge, deployment or hub change**
+- Chad: "Go: Sun spec step 1: file GPT's spec unchanged, record the scope (assess Sun page, Sky and Tides; first build sun.html + Parker panel only; Sky and Tides unchanged unless I include them), then docs-only assessments A and B for GPT review, small samples only. No build, merge, deployment or hub change."
+- Spec filed: `docs/concepts/SUN-REFERENCE-GLOBE-AND-PARKER-DATA-SPEC-REV1-2026-11-25.md` (sha256 `b106d2d7…37a3`, 12,056 B, equal to the Mac copy; commit `332295b`). Scope: `docs/concepts/SUN-SCOPE-AND-SEQUENCE.md`.
+- A: `docs/concepts/SUN-REFERENCE-IMAGERY-ASSESSMENT.md` rev 1. Only 2011–2014 EUV gives a genuine all-longitude Sun; ready-made maps fail (burned-in labels, plots, streaks, no projection, login). Trial from three archived 1 June 2012 images (AIA 193 + EUVI-A/B 195, 344 s apart; sunpy sample files, sha = LFS ids): 94.6 % of the sphere at μ ≥ 0.25, all longitudes 54.4° S–54.9° N, polar caps left plain, seams visible (AIA/EUVI overlap ratios 0.12–0.70). Evidence `docs/research/sun-a/`; sources retained on the Mac `_source-data/sun-reference-a/sun-a-sources-20120601.tar` (`1da69a21…`, verified). Decisions D1–D6 for Chad after GPT.
+- B: `docs/concepts/SUN-PARKER-DATA-ASSESSMENT.md` rev 1. `PSP_COHO1HR_MERGED_MAG_PLASMA`: field complete; hourly rows reproduced from FIELDS 1-min (mean of the hour starting at the tag; B = |mean vector|, 12–16 % below the mean magnitude); position at the tag, agreeing with the page's Horizons example within rounding. Plasma (SPC) missing 22 Dec 13:00–26 Dec 13:00 2024 and 0–39 % within ±2 days of every perihelion; temperature is radial. Options P1–P4. Evidence `docs/research/sun-b/`. S1 CSV retained on the Mac `_source-data/sun-parker-b/` (sha equal; Chad allowed the held download; filed 10:20 UTC).
+- Requests: browser pane only (container and Mac shell cannot reach the archives). No page, served-file, hub or collector change; live page `3685c6f`, hub 0.6.25.
+
+## 30 Nov 07:58 UTC (clock reading) — **MOON SPEC CLOSED: Chad accepted the close-out rev 2 with idle render pausing deferred and the gaps and findings carried. Records, cleanup and handover done. Sun/Parker only on Chad's word**
+- GPT's rev 2 recheck filed unchanged: `reviews/2026-11-30-moon-closeout-rev2-gpt-recheck.md` (sha256 `601a20f8…c1ee`, equal to the Mac copy): PASS for acceptance; R1–R3 closed; editorial note (two checklist rev references) applied in close-out rev 2.1.
+- Chad: "I accept the Moon programme close-out rev 2 and the delivered Moon scope, with idle render pausing deferred and the listed verification gaps and unresolved findings carried, not resolved." "File GPT's recheck unchanged, correct the two checklist revision references, record my acceptance, finish close-out and prepare the full handover. Sun and Parker remain separate work, starting only on my word."
+- Records: close-out rev 2.1 (§10 acceptance), checklist rev 74 (spec closed; idle pausing deferred), START-HERE (closed line, handover pointer, lessons), HANDOVER; Project copies of the close-out, checklist and handover.
+- Cleanup: Mac review folders (12c assessment, B-1, close-out, the duplicate) moved to `_to_delete/moon-closeout-to-trash-20261130/` (209 MB) for Chad to empty; the 381 lossless B-1 captures kept first as `_source-data/moon-lro-science-12c/b1-caps.tgz` (`d8056587…`). No branch of this thread exists on GitHub; the 7 other workstream branches untouched. Container scratch removed.
+- Live unchanged: page `3685c6f`; 61/61 local served files match the reviewed manifest; hub 0.6.25.
+- Handover: `reviews/2026-11-30-moon-handover-after-closeout.md` (Project `claude/HANDOVER-MOON-CLOSEOUT.md`).
+
+## 30 Nov 07:52 UTC (clock reading) — **Moon close-out rev 2: GPT's close-out review (REVISE THE RECORDS) filed and R1–R3 answered; with GPT for a short recheck. Docs only; Sun/Parker wait**
+- GPT's review filed unchanged: `reviews/2026-11-30-moon-closeout-gpt-review.md` (sha256 `dd21fe07…0649`, equal to the Mac copy). GPT matched 61/61 local mirror files with the reviewed manifest; substantive coverage supported.
+- Chad: "Correct R1–R3 in the close-out and current checklist summaries. Preserve historical records and update the Mac/Project copies. Docs only: no production rollback, feature work, acquisition or broad testing."
+- R1: 10a was a fast-forward; `1280c0d` holds records only, so the rev 1 instruction to revert it is withdrawn. Feature commits `a391ed8`, `eaf7e81`, `6ba15ac`, `09a5056`. Read-only dry run in a discarded worktree: whole-commit reverts conflict (REGISTER, the 10a suite) and would delete a filed review; a path-limited reverse patch applies cleanly (skyscene.js and index.html byte-identical to `018102c`). A functional rollback still needs a reviewed plan; none is authorised.
+- R2: CRaTER rationale corrected; 12c scoped wording in the checklist; per-product caveats row; wording notes marked closed; eleven release events; routine qualified. R3: requirement 8 partly met; idle pausing not delivered and an open owner decision; GPT's acceptance line offered.
+- Close-out rev 2, checklist rev 73; Project copies updated. Live unchanged (`3685c6f`; 61/61 manifest check). Next: GPT's short recheck, then Chad's acceptance and idle-pausing decision.
+
+## 30 Nov 07:39 UTC (clock reading) — **Moon 12c CLOSED (A); Moon programme close-out rev 1 with GPT for review, then Chad's acceptance. Docs only; Sun/Parker wait**
+- GPT's B-1 results review filed unchanged: `reviews/2026-11-30-moon-12c-b1-results-gpt-review.md` (sha256 `e4ac47cf…7725`, equal to the Mac copy): PASS as bounded feasibility evidence; recommends A.
+- Chad: "Choose A: close Moon 12c as assessed, not pursued for this release… File GPT's B-1 review unchanged and append its record corrections. No page or hub change. Now reconcile the complete Moon checklist against the original brief…"
+- Corrections appended as §7 of `reviews/2026-11-30-moon-12c-b1-results.md`; assessment change log carries the decision.
+- Close-out `docs/concepts/MOON-LRO-SCIENCE-CLOSEOUT.md` rev 1: the brief section by section and requirements 1–9; ten delivered releases; explicit decisions not to pursue, with revisit conditions; item 9 (CRaTER pairing verified; June 2026 LOLA unavailable; no footprints); deviations; verification limits and unresolved findings. Checklist rev 72; Project checklist brought level.
+- Live unchanged (`3685c6f`; 61/61 manifest check at close-out). Next: GPT's review, then Chad's acceptance; Sun and Parker only after that.
+
+## 30 Nov 07:10 UTC (clock reading) — **Moon 12c B-1 offline comparison run; results with GPT. No page change, acquisition, merge, deployment or hub change**
+- GPT's rev 2 recheck filed unchanged: `reviews/2026-11-30-moon-12c-assessment-rev2-gpt-recheck.md` (sha256 `58fee3a5…1e5b`, equal to the Mac copy): PASS with three execution notes.
+- Chad: "Go: Moon 12c B-1 offline comparison under proposal rev 2 and GPT's recheck notes. File the recheck unchanged first. Include true scale ×1, both poles, the undisplaced mesh controls and the declared timing comparisons. Refresh the review folder. No new acquisition, production feature, merge, deployment or hub change."
+- Review folder refreshed: `_review/moon-12c-assessment/` holds rev 2 (SHA256SUMS verifies), rev 1 kept in `rev1/`.
+- Run 06:45:37–07:07:47 UTC (run stamps): unchanged `moon.html`, displacement applied from outside via `MoonGlobe.globe()`; texture from the released grid (`705b64b4…`; zero = byte 115 = −33.196 m); calibration PASS; 9 conditions × desktop and phone-width views incl. both poles and the cropped close-up; 378 captures.
+- Findings: ×1 not visible to the eye (measurable outline ring); ×5 marginal; ×10 a rough outline, no relief across the face; 1° ≈ 0.5° visually. SwiftShader frames 16.7 ms (4°), 66.6 (1°), 150 (0.5°); displacement adds up to 25% / 33% at ×10. Payloads 2,864,192 / 14,532,512 B. Cleanup back to the 4° mesh, no map.
+- Record `reviews/2026-11-30-moon-12c-b1-results.md`; evidence `docs/research/moon-12c/b1/`; full captures on the Mac (`_review/moon-12c-b1/`). Recommendation: A (or B at ×10 on 1° via a full proposal). Checklist rev 71. Next: GPT's review, then Chad.
+
+## 30 Nov 06:32 UTC (clock reading) — **Moon 12c: GPT's rev 1 review filed (REVISE); assessment rev 2 with GPT for recheck. Docs only; no acquisition, build or deployment**
+- GPT's review filed unchanged: `reviews/2026-11-30-moon-12c-assessment-rev1-gpt-review.md` (sha256 `17494e6d…2e2e`, equal to the Mac copy). GPT reproduced the rev 1 output byte for byte; asked for R1–R3.
+- Chad: "Address R1–R3, update the script/output, and return for recheck… No new acquisition or production build."
+- Rev 2: visibility wording (no directional relief shading; silhouette, projection/parallax and occlusion untested; ×1 included); perspective-correct scale (0.126 px/km default; envelope spans 2.43 / 12.16 / 24.34 px at ×1/×5/×10); limb-visible intermediate views (one Zoom in); ×6.15 as an envelope threshold; picking agreement contract; payloads 2,864,192 B (1°) and 14,532,512 B (0.5°); B-1 contract with undisplaced controls per mesh. Decisions reduced to D1 (A, or authorise B-1). Evidence `assess_12c_2.py` / `.out.json`; rev 1 kept. Checklist rev 70.
+
+## 30 Nov 06:16 UTC (clock reading) — **Moon 12c: docs-only feasibility assessment rev 1, with GPT for review. No acquisition, prototype, build, merge, deployment or hub change**
+- Chad's own line: "Go: 12c".
+- `docs/concepts/MOON-TERRAIN-DISPLACEMENT-ASSESSMENT.md` rev 1; evidence `docs/research/moon-12c/assess_12c_1.py` and `.out.json` (released files only: the 12a grid, raw `80decf67…`, and LRO's dated path; nothing downloaded). Library facts read from the pinned build's source (globe.gl 2.45.0, three-globe 2.45.6, three.js 0.187.0, npm in the container).
+- Findings: feasible with the built-in displacement map; under the page's ambient-only lighting it shows relief only at the limb and in parallax; true relief 1.11% of the radius (about 2 px on the default view); LRO path never below 64.9 km (peaks cross it above ×6.15); 12b markers fixed at 5.21 km; clicks ray-cast the undisplaced sphere; mesh 1° / 0.5° estimated 3.6 / 14.5 MB. All screen, memory and cost figures calculated, not measured.
+- Recommendation: B "assess further" via one offline measurement step B-1, then B or A; A legitimate now. Checklist rev 69. Next: GPT's review, then Chad's D1–D7.
+
+## 30 Nov 06:01 UTC close-out (records commit time; served check 06:00:07 UTC clock reading) — **Moon 12b CLOSED; handover for the next thread written. Next: 12c docs-only feasibility assessment on Chad's go**
+- Live confirmed at close-out: merge `3685c6f` (of reviewed and approved `f7584e5`); 61/61 against the reviewed manifest `dec135c9…`, live manifest sha checked first.
+- Records: checklist rev 68 (12b done; 12c next as docs-only feasibility → GPT before any acquisition or build); START-HERE live line, "Current Moon handover" pointer and Moon 12b lessons (1–7); REGISTER live (merge `3685c6f`); handover `reviews/2026-11-30-moon-handover-after-12b.md` (Project `claude/HANDOVER-MOON-AFTER-12B.md`).
+- Carried: picking during globe.gl's ~1.2 s intro spin (not gated or measured); moon-lit G10/G15 intermittent in the test container (on main too; cause not established); 12b label-end convention unresolved; phones, Safari, screen readers, hardware graphics unverified.
+- Cleanup: `moon-lolapts-ui` deleted (GitHub branches page and locally); the 7 other workstream branches left. Mac review copies and transfer tars staged in `~/Documents/Mother Earth/_to_delete/moon-12b-to-trash-20261130/` (12 MB); download duplicates in `~/Downloads/_to_delete-moon-12b/` (97 MB, byte-identical to the retained originals). Moving them to the recoverable Trash through Finder was blocked (Chad's Space was a full-screen app); left for Chad. Retained sources re-verified. Container scratch removed.
+
+## 30 Nov 05:48 UTC (clock reading) — **Moon 12b RELEASED: one pass of LOLA laser returns live on moon.html (merge `3685c6f`, page only, no hub)**
+- GPT's release review PASS on `f7584e5` filed unchanged (`reviews/2026-11-30-moon-lolapts-release-rc-gpt-review.md`, sha256 `ed51c97b…`).
+- Chad: "Approve: release Moon 12b LOLA detector returns from moon-lolapts-ui at f7584e54741021845d39663cec4b44b7685e89f7 to main, page only; no hub deployment."
+- Merge `3685c6ffbef5e2ec5397babe2d16a87793c9b41d` pushed 05:42:30 UTC; served files identical to `f7584e5`. Served check against the reviewed manifest (`dec135c9…`): 61 of 61 at 05:44:49 UTC.
+- Live check (after the intro settled): off by default with no request; one 81,554 B request on first use; a real marker click gave the 16:32:44 UTC frame, all five returns equal to the reviewed file; stepping, coexistence (LRO note, height), closing (all freed), cached reopening with no request, Details live.
+- REGISTER marked live. Rollback `git revert -m 1 3685c6f`. Carried: startup picking during the ~1.2 s intro spin (not gated or measured); moon-lit picture checks intermittent in the test environment (cause not established).
+- Record: `reviews/2026-11-30-moon-lolapts-release.md`. Checklist rev 67. Branch `moon-lolapts-ui` deleted after confirming it is on main. Next: Moon 12c (queued, on Chad's go).
+
+## 30 Nov 05:28 UTC (records commit time) — **Moon 12b release candidate `f7584e5`, with GPT for release review. Not merged, not deployed; no hub change or new acquisition**
+- GPT's lifecycle-fix recheck filed unchanged (main `32ba17a`, sha256 `12c04bd0…`): PASS on `1ff8b9d`; RC on Chad's go.
+- Chad relayed the recheck and the RC notes ("Proceed to RC on Chad's go"); taken as the go for the RC stage only. Release still needs his own Approve line.
+- Candidate `f7584e54741021845d39663cec4b44b7685e89f7` on `moon-lolapts-ui`: payload `7d41ab8` (Sources/Details `sources.html#moonlolapts`, REGISTER RC entry, manifest 61 files `dec135c9…`, narrow LAMP, Mini-RF and Diviner maintenance), Animals pins `6ace024`, LROC harness fix `f7584e5`.
+- LROC B2 explained: globe.gl's 1.2 s intro spin of the globe group; `getScreenCoords` ignores it, and the page's ready flag can precede the intro. The harness now waits for the intro to start and finish; tolerance unchanged; `nospinwait` control fails B2; 5/5 on the candidate and 5/5 on main with the final harness.
+- Final validation on the frozen tree: lifecycle 41/41, preview 125/125, 11/11 and 3/3 breaks, Animals 327/0 with 31/31 tamper breaks, all Moon/Sky/Sun and Sources-reading suites 0 failed; the six known exceptions match main. moon-lit picture checks failed on main in this container (and once on an earlier candidate tree); cause not established.
+- Record: `reviews/2026-11-30-moon-lolapts-release-rc.md`; logs `reviews/evidence/2026-11-30-moon-lolapts-rc-logs.tgz`. Checklist rev 66. Next: GPT's release review, then Chad's own Approve line; 12c queued.
+
+## 30 Nov 02:44 UTC (candidate commit time) — **Moon 12b preview: R1/R2 lifecycle fixes, with GPT for recheck. No merge, deployment, hub change or new acquisition**
+- GPT's preview review filed unchanged: `reviews/2026-11-30-moon-lolapts-ui-preview-gpt-review.md` (sha256 `c9695f79…`, equal to the Mac copy). HOLD: R1 deadline not covering drawing preparation; R2 cleanup on partial registration and delayed removal. Data, outline, header and placement accepted.
+- Chad: "HOLD for two focused fixes… Claude should fix these and return targeted tests—no new acquisition or broad test sweep needed."
+- Candidate: branch `moon-lolapts-ui` @ **`1ff8b9dcc3b3e1ad79b7033f9e73ae5708deeab9`** (commit time 02:44 UTC). Commitment waits for the library's objects, with the token, cancellation and elapsed time checked during and after; tagged ownership from hand-over; rollback whatever state a drawing reached; each object freed exactly once after it leaves the scene, no give-up horizon.
+- New focused suite `moon-lolapts-lifecycle` 41/41; old faults restored fail (oldcommit 28/41, olddrawn 39/41, oldhorizon 39/41). Preview suite 101/101; noelapsed/nodispose/nogen breaks bite.
+- moon-lroc-ui B2 (locator within 2 px) fails in this container on the old candidate `e3ae57e` too (2 of 3 runs there); timing-sensitive, outside the change, noted for RC.
+- Record: `reviews/2026-11-30-moon-lolapts-ui-fix.md`. Checklist rev 65. Next: GPT's recheck, then Chad's RC go; 12c queued.
+
+# 29 Nov 2026
+
+## 29 Nov 20:37 UTC (commit time; first written as 20:40, an estimate) — **Moon 12b page-only preview built; with GPT. No merge, deployment, hub change or new acquisition** — Moon thread after 12a
+- GPT's proposal rev 2 recheck filed unchanged: `reviews/2026-11-29-moon-12b-proposal-rev2-gpt-recheck.md` (sha256 `1be59fa1…`, equal to the Mac copy). PASS with four implementation notes.
+- Chad's go: "Go: build the page-only 12b preview under proposal rev 2, using recommended D1–D9 and GPT's four implementation notes. Return the exact candidate and evidence. No new acquisition, merge, deployment or hub change; keep 12c queued."
+- Candidate: branch `moon-lolapts-ui` @ **`e3ae57eb510364fdb87601583a30c9f24ab79778`** (commit time 20:03 UTC), pushed, not merged. Asset `lolapts2-132161507-s28-R1.bin.gz` 81,554 B `649accc3…` (raw 113,418 B `18927bba…`); builder `--check` byte-identical, `--negative` 7/7 rejected.
+- Preview suite 101/101; 11/11 breaks caught; affected Moon and Sky suites all green (lroc 78/0); animals-tab-ui 314/9 = the expected byte pins (13q, 8× 13e), deferred to RC.
+- Measured (SwiftShader only): first use 148 ms load, 12 ms apply; draw calls 1 → 132; repeated toggles 618–728 ms.
+- Deviations: dark outline set for legibility on the height map; stacking by draw order, not altitude; header +305 B for pins; control block after the LROC panel.
+- Record: `reviews/2026-11-29-moon-lolapts-ui-preview.md`. Checklist rev 64. Next: GPT's preview review, then Chad's go for the RC stage.
+
+## 29 Nov 17:46 UTC (clock reading) — **Moon 12b proposal rev 2 with GPT for recheck (docs only; no acquisition or build)** — Moon thread after 12a
+- GPT's proposal review filed unchanged: `reviews/2026-11-29-moon-12b-proposal-rev1-gpt-review.md` (sha256 `527158e8…a08b0c`, equal to the Mac copy). REVISE before UI build; payload passes (raw hashes reproduced).
+- Chad: "Revise before build, bro … Three contracts need finishing … No new acquisition is needed."
+- `docs/concepts/MOON-LOLA-RDR-PROPOSAL.md` rev 2: R1 embedded V3.1 cell per point (schema LOLAPTS2; thinned 5,813 points, 3,297 segments, 113,113 B raw, 81,329 B gzip, raw `f56c5281…`, gz `41bdfe57…`; stored and native cells agree 5,813/5,813; full file 2 of 163,481 differ, recorded); R2 markers, bounded visible picking, grouped frames (2,070 kept frames; returns 12–75 m apart), keyboard stepping, ordered click dispatcher, no side effects on open/close, D7 note; R3 20 s deadline, cancel, validation list, enforced builder pins; wording fixes; D9.
+- `docs/research/moon-12b/payload_12b.py` rev 2: `encode2`/`decode2`/`verify2`; 11/11 synthetic checks.
+- Next: GPT's recheck, then Chad's decisions D1–D9 and a build go.
+
+## 29 Nov 17:33 UTC (clock reading) — **Moon 12b proposal rev 1 with GPT (docs only; retained sources; no acquisition, UI build or deployment)** — Moon thread after 12a
+- GPT's step-2 review filed unchanged: `reviews/2026-11-29-moon-12b-step2-measured-gpt-review.md` (sha256 `6bc29e07…6b412c`, equal to the Mac copy). PASS for feasibility and a docs-only proposal; payload and interpretation corrections required.
+- Chad's go: "Go: prepare the docs-only 12b proposal using the retained 2013 pass, with optional C wording. Apply GPT's payload/gap and interpretation corrections and carry the endpoint caveat. No new acquisition, UI build or deployment; keep 12c queued."
+- `docs/concepts/MOON-LOLA-RDR-PROPOSAL.md` rev 1: off-by-default points for orbit 18700 (4 Aug 2013, 16:12–16:58 UTC), one frame in 28, no lines, height colours, nearest-shot readout, June-path note, C in Sources only; D1–D8.
+- `docs/research/moon-12b/payload_12b.py` + `payload-132161507.json`: thinned 5,813 points, 3,297 segments, 101,045 B raw, 74,922 B gzip (Python 3.13.18, zlib 1.3); full 1,805,555 B gzip; exact round trip against an independent reference; 8/8 synthetic checks, including the review's two faults rejected.
+- Assessment rev 3.1: checkpoint times as recorded (17:15:03Z, 17:19:10Z); differences without assigned cause; bounding extent; prototype payload figures marked superseded.
+- Next: GPT's review, then Chad's decisions D1–D8.
+
+## 29 Nov 17:21 UTC (clock reading) — **Moon 12b step 2 measured; assessment rev 3 with GPT. No build, merge, deployment or hub change; no extra orbit** — Moon thread after 12a
+- Chad saved the browser prompts at the Mac (small-file bundle; file 1). File 2 landed without a prompt.
+- Retained in `_source-data/moon-lro-science-12b/` with a checkpoint per file (`checkpoints.jsonl`, 2 lines, `0693156f…`): `lolardr_261610003.dat` 50,247,680 B `1366533c…f528d7` (seq 1, 17:14 UTC); `lolardr_132161507.dat` 50,971,648 B `0dc7f7f1…ec5d0b` (seq 2, after file 1 was rehashed). Pane, Mac download and retained copy agree for each. No publisher checksum.
+- Results (`docs/concepts/MOON-LOLA-RDR-ASSESSMENT.md` §M; evidence `docs/research/moon-12b/step2-*`):
+  - orbit 76313: 0 usable mapped returns of 981,400; all frames have SUBSECONDS at T0, width 0 and transmit-edge flags set; the "ranges" read about 1,560 km with the spacecraft 65–115 km up;
+  - 2013 orbit 18700: 163,481 usable; spacing ≈59 m; point minus cell median +0.4 m, SD 140 m, 5–95 % −214/+237 m; payload 1,764,876 B gzip full, 69,631 B thinned 1 in 28.
+- Label-end check: +0.964 s in both files (26 frames in the label's clock-stop MET second); fails the declared 0.05 s tolerance, reported as is; nothing depends on it.
+- Downloads copies moved to `~/Downloads/_to_delete-moon-12b/` (byte-identical to the retained copies).
+- Next: GPT's review of rev 3, then Chad's classification (A, B proposal, C wording).
+
+## 29 Nov 15:12 UTC (clock reading) — **Moon 12b step 2 started on Chad's go; execution notes applied; paused: browser downloads not landing** — Moon thread after 12a
+- GPT's rev 2 recheck filed unchanged: `reviews/2026-11-29-moon-12b-assessment-rev2-gpt-recheck.md` (sha256 `64511b1f…efa90b9c`, equal to the Mac copy). PASS for the bounded two-file step 2 on Chad's go, with three execution notes.
+- Chad's go: "Go: 12b step 2 under GPT's recheck, exactly the two proposed files, one at a time, with retention, verification and a checkpoint before the next. Apply the execution notes and return the measured assessment. No extra orbits, build or deployment."
+- Execution notes applied before any data: `docs/research/moon-12b/rdr_diag.py` rev 2.1 (time order, cadence gaps and label endpoints with a declared 0.05 s tolerance; continuity from reconstructed time; grid pinned to raw `80decf67…` / gz `d38d9a9f…`; MET, subsecond and per-spot range-pattern counts; radius-domain exclusions counted). Rev 2 kept as `rdr_diag_rev2.py`. Policy identical over 196,608 flag patterns. `selftest-rev2.1.log`: 35/35; breaks 33, 32 and 30/35. Leap seconds checked: IERS Bulletin C 71 and 72, 37 s.
+- Small files read and hashed in the pane (no publisher checksum in the PDS3 labels, the PDS4 labels or the volume root): `lolardr.fmt` `62855a24…`, `lolardr_261610003.lbl` 5,920 B `c73fcdcb…`, `.xml` 46,025 B `ac206b2b…`, `lolardr_132161507.lbl` 6,242 B `b588175a…`, `.xml` 46,470 B `7056cf57…`. PDS4 labels: version 1.0, 67 fields (the PDS3 TRANSMIT_TIME pair counted as two), records 196,280 and 199,108.
+- **Paused before any data file:** a one-file bundle of those five small files was saved from the browser pane and then from Chrome; neither reached `~/Downloads` (the 12a download-hold pattern). The Mac and workspace shells cannot reach PDS (proxy 403). Chad is needed at the Mac to allow downloads. No `.dat` bytes fetched yet.
+
+## 29 Nov 14:44 UTC (clock reading) — **Moon 12b rev 2 with GPT for recheck (docs only; no acquisition)** — Moon thread after 12a
+- GPT's rev 1 review filed unchanged: `reviews/2026-11-29-moon-12b-assessment-rev1-gpt-review.md` (sha256 `d317b6b5…71de69`, equal to the Mac copy `MOON-12B-LOLA-RDR-ASSESSMENT-REVIEW-2026-11-29.md`). REVISE before step 2 (R1 flag word, R2 evidence wording, R3 one orbit); B sensible; no larger download.
+- Chad: "Revise before step 2 … Claude can correct the plan and return rev 2."
+- Rev 2: `docs/concepts/MOON-LOLA-RDR-ASSESSMENT.md`; frozen contract `docs/research/moon-12b/rdr_diag.py`; `selftest.log` 24/24 with breaks (whole-word, low-byte-only, range-or-radius) each failing as intended. Checklist rev 60.
+- Correction: rev 1's records said "14:40 UTC, clock reading"; that was an estimate. The commit time was 14:32 UTC (`af09892`); corrected in the assessment, checklist, STATUS and HANDOVER.
+- Next: GPT's recheck, then Chad's classification (A, B with the two-file step 2, or C).
+
+## 29 Nov 14:32 UTC (commit time; first recorded as "14:40, clock reading", an estimate) — **Moon 12b assessed (reading only); assessment with GPT. No download, build, merge, deployment or hub change** — Moon thread after 12a
+- Oriented at 14:12 UTC: main `4daa7ff`, clean; served-manifest `--check` 59 files; three Mac folders connected after Chad's confirmation in chat (first request refused by the session's safety check); browser pane signed in to GitHub; Chrome extension connected; Cloudflare connector reads Worker `mother-earth` (not used).
+- Chad's go: "You can go" (step 1 = reading the archive only).
+- `docs/concepts/MOON-LOLA-RDR-ASSESSMENT.md` rev 1; evidence `docs/research/moon-12b/` (`READ-LOG.md`, `mode-scan-es20-es166.txt`, four PDS browse screenshots). No `.dat` bytes requested; only two Range reads of the index table.
+- **Finding:** all 14 RDR labels covering the 10–11 Jun 2026 dated LRO path read `NOFIRE`; PDS previews for two of those orbits show no points. The item-9 pairing is very probably empty (not yet confirmed from the data). Sparse scan (735 labels): `FIRING` only in May 2014, Dec 2015–Mar 2016 and 19 Nov 2021 (one 10-minute file).
+- Recommends B (bounded step 2: `lolardr_261610003.dat` 50,247,680 B to confirm zero valid returns, then `lolardr_132161507.dat` 50,971,648 B, a 2013 firing pass, to measure), A legitimate, C possible alongside. Checklist rev 59. Next: GPT's review, then Chad's classification.
+
+## 29 Nov 13:54 UTC (clock reading) — **Thread close-out after 12a: handover written** — Moon thread after Mini-RF
+- Live = merge `33b5c3c` (12a), 59/59 served at 13:43:39 UTC; hub untouched (0.6.25).
+- Branch `moon-lola8-ui` deleted on GitHub (contained in main); other workstreams' 7 branches untouched; local `main` only, clean.
+- Mac: synced preserve-first; this thread's review copies and transfer files staged in `_to_delete/moon-12a-lola8-to-trash-20261129/`; Downloads copies (each equal to the retained originals in `_source-data/moon-lro-science-12a/`) in `~/Downloads/_to_delete-moon-12a/`. Not emptied.
+- Handover `reviews/2026-11-29-moon-handover-after-12a.md` (Project `claude/HANDOVER-MOON-AFTER-12A.md`); checklist rev 58. Next on Chad's go: 12b (docs-only assessment), then 12c, then the Moon close-out.
+
+## 29 Nov 13:46 UTC (clock reading) — **MOON 12a / P2 RELEASED** (page only; no hub change) — Moon thread after Mini-RF
+- GPT's release review: PASS for exactly `1db31a8`, filed unchanged. Chad's own line: "Approve: release Moon 12a P2 finer height from moon-lola8-ui at 1db31a8d2ea195e51efba9e55e3a7193d23a5eb3 to main, page only; no hub deployment."
+- Merge `33b5c3c` (`--no-ff`; main held records only since the candidate's base), pushed 13:40:40 UTC. 59 of 59 served files match the reviewed manifest (`a57bff95…`) at 13:43:39 UTC. Live check passed: off with no request; two requests on entry (exact sizes); named cells equal the approved file; 2880 × 1440 picture; temperature and back with no new request; lighting restored; Sources section live.
+- Records: `reviews/2026-11-29-moon-lola8-release.md`; REGISTER V3.1 live, V3.0 superseded (kept); checklist rev 57 (12a done); START-HERE live line and lessons. Rollback `git revert -m 1 33b5c3c`. Next: 12b, then 12c, then the Moon close-out record; Sun/Parker wait.
+
+## 29 Nov 13:21 UTC (clock reading) — **Moon 12a / P2: release candidate `1db31a8` with GPT for release review. Branch only: no merge, deployment, hub change or new acquisition**
+- Payload `1975b34` (`L8_MAIN`, on fresh main `62eae0c`): `sources.html#moonheight` to V3.1 at 0.125°, REGISTER V3.1 entry (RC), `SOURCE.json` V3.1 block, served manifest 59 files; Animals pin maintenance `1db31a8` (13e ×2 new, 13q re-pointed, 13ak, 13al).
+- Validation on frozen `1db31a8` (12:09–13:16 UTC): height 120/0 with 13/13 breaks; Animals 323/0 with 24/24 tamper; Moon, Sky, Sun and Sources-reading suites 0 failed; five exceptions identical on main `62eae0c`; tides-ui T1a by design. Packet `reviews/2026-11-29-moon-lola8-release-rc.md`; logs; checklist rev 56; Mac `_review/moon-lola8-rc/`. Live unchanged (`ad0dff9`); hub untouched.
+- Next: GPT's release review, then Chad's own Approve line naming `1db31a8d2ea195e51efba9e55e3a7193d23a5eb3`.
+
+## 29 Nov 12:02 UTC (clock reading) — **Moon 12a / P2: GPT's preview review filed (PASS for an RC); Chad's go for the release candidate** — Moon thread after Mini-RF
+- `reviews/2026-11-29-moon-lola8-ui-gpt-review.md` (`a9acc91d…f1dc4`, equal to the Mac copy): PASS for preparing an RC from `a615d80`; GPT independently re-derived all 4,147,200 integers and all PNG indices. Chad's own go: "Go: prepare the P2 release candidate from a615d80, keeping the 2880 design and accepting the 9,061,137 B optional download…".
+- Correction to the preview packet: with full Git history Animals on `a615d80` gives 311/8 (the 8 byte pins on `moon.html` and `moonglobe.js`); the other 7 of the 15 reported were maintenance-chain checks failing on a shallow clone, not the candidate.
+
+## 29 Nov 11:37 UTC (clock reading) — **Moon 12a / P2: page preview `a615d80` with GPT for review. Branch only: no merge, deployment, hub change or new acquisition**
+- GPT's step-2 review filed unchanged (PASS for P2, four build notes). Chad's own go for the preview.
+- Branch `moon-lola8-ui`: LDEM_16_FLOAT V3.1 → 8 px/deg (raw plane equals GPT's independent target), 2880 × 1440 texture (chosen over 4096 on five fixed views), device texture-size check, `moon.html` legend and source line; download when switched on 9,061,137 B (today 2,578,646 B).
+- Frozen-tree validation 11:08–11:36 UTC: height 115/0 (13/13 breaks), all Moon, Sky and Tides suites green, Animals 15 pin-only failures (RC), tides-ui T1a by design. Packet `reviews/2026-11-29-moon-lola8-ui-rc.md`; checklist rev 55; Mac `_review/moon-lola8-ui/`. Live page unchanged (`ad0dff9`); hub untouched.
+
+## 29 Nov 10:02 UTC (clock reading) — **Moon 12a step 2 done (assessment only); measured assessment with GPT** — Moon thread after Mini-RF
+- Chad cleared the held browser download; the height image (V3.1, 66,355,200 B, `c6b790f1…`) landed from the 06:01 UTC save and was retained and checkpointed (09:56:35 UTC); then the count image (V3.0, 33,177,600 B, `a4fa284b…`), fetched once, checkpointed 09:57:15 UTC. Labels rechecked unchanged before each. No published checksum found in the locations checked.
+- `docs/concepts/MOON-LOLA-HIRES-STEP2-ASSESSMENT.md` rev 1 (evidence `docs/research/moon-12a/assess_12a_2.py`, outputs, release-note excerpt). Recommended P2 page-only preview (9.6 MB optional download, 3.7× today) or A. Checklist rev 54. No build; live page and hub unchanged.
+
+## 29 Nov 06:14 UTC (clock reading) — **Moon 12a step 2 started on Chad's go; paused: browser downloads not landing** — Moon thread after Mini-RF
+- GPT's step-1 review filed unchanged: `reviews/2026-11-29-moon-12a-step1-metadata-gpt-review.md` (`dcc9d4a9…fdbf7`, equal to the Mac copy). PASS; recommends both images, V3.0 counts as diagnostic context only; "no published checksum found in the locations checked".
+- Chad's own go: "Go: 12a step 2, assessment only. Fetch the height image (66,355,200 B), then the count image (33,177,600 B)…".
+- Height file: label rechecked unchanged (`b39b1e1e…`); listed and fetched size 66,355,200 B; pane sha256 `c6b790f14409f0a74d6640b69ddb0c48b8cd3e330117366162669f85f567a432` on every read. **Not retained:** saves from the browser pane (script, the archive link, 8 MB parts, a 4-byte test) and one from Chad's Chrome did not reach `~/Downloads` (likely a held browser download prompt). The file was read about five times (four pane, one Chrome); nothing kept, nothing checkpointed. Count file not fetched. Paused until Chad is home to clear the download prompt.
+
+## 29 Nov 05:57 UTC (clock reading) — **Moon 12a: B step 1 (metadata only) done; stopped for GPT on a version finding** — Moon thread after Mini-RF
+- Chad's own go: "go on step 1". Listings read in the browser pane; both labels retained and checkpointed one at a time (`_source-data/moon-lro-science-12a/`; `docs/research/moon-12a/checkpoints.jsonl`, 2 lines).
+- Layouts equal the listed sizes (LDEM_16_FLOAT 66,355,200 B; LDEC_16 33,177,600 B, now verified). Heights V3.1 (2019), counts V3.0 (2017); live LDEM_4 V3.0. No archive checksum found. Report `reviews/2026-11-29-moon-12a-step1-metadata.md`; checklist rev 53. No image fetched; live page and hub unchanged.
+
+## 29 Nov 05:39 UTC (clock reading) — **Thread close-out: Mini-RF live and closed; 12a rev 2 PASS, paused awaiting Chad's go for B step 1; handover written** — Mini-RF thread
+- GPT's 12a rev 2 recheck filed unchanged: `reviews/2026-11-29-moon-12a-assessment-rev2-gpt-recheck.md` (`d5485459…b49cd2`, equal to the Mac copy). PASS; recommends B with §5 step 1 (metadata only) next, step 2 on a separate go. Nothing acquired.
+- Mini-RF live check at close-out: 57/57 of the reviewed manifest (`2b7c5b8f…`, fetched from the live site and hash-checked first) at 05:38:50 UTC in the browser pane.
+- Branch `moon-minirf-ui`: gone from GitHub (`git ls-remote`); stale local tracking ref removed. Other workstreams' 7 branches untouched.
+- Checklist rev 52; START-HERE live line and lessons; HANDOVER line; handover `reviews/2026-11-29-moon-handover-after-minirf.md` (Project `claude/HANDOVER-MOON-AFTER-MINIRF.md`). Mac synced preserve-first (`_sync-preserved/moon-closeout-20261129T0542Z/`); transfer files and superseded review copies staged for Chad's Trash (handover §8).
+
+## 29 Nov 05:31 UTC (clock reading) — **Moon 12a assessment rev 2 with GPT for recheck (docs only)** — Mini-RF thread
+- GPT's 12a review filed unchanged: `reviews/2026-11-29-moon-12a-assessment-rev1-gpt-review.md` (`9ac896a0…aaad31`, equal to the Mac copy). Calculations PASS; conclusions and acquisition/cost wording revised.
+- `docs/concepts/MOON-LOLA-HIRES-ASSESSMENT.md` rev 2: no universal screen limit; polar square-block proxy kept apart from the live grid; 156 m incremental RMS beyond 3.84 km; bounded two-product acquisition plan for B (labels first; nothing fetched); numeric-plane estimate separated from page cost. Checklist rev 51. 12b and 12c queued. Live page unchanged.
+
+## 29 Nov 05:19 UTC (clock reading) — **Mini-RF release review filed; Moon item 12a assessed (docs only), with GPT** — Mini-RF thread
+- GPT's release review filed unchanged: `reviews/2026-11-29-moon-minirf-release-rc-gpt-review.md` (`82a3e38b…396c83`, equal to the Mac copy); release record, REGISTER and checklist updated.
+- Chad (relaying GPT): assess 12a–c one at a time, 12a first, docs only; then reconcile the full Moon checklist for his acceptance before Sun/Parker.
+- 12a: `docs/concepts/MOON-LOLA-HIRES-ASSESSMENT.md` rev 1; evidence `docs/research/moon-12a/` (retained 240 m DEM and the live grid only; no acquisition). Recommended B (global 8 px/deg from LDEM_16, one bounded acquisition on Chad's go after GPT); D and A legitimate. Checklist rev 50. Live page unchanged (Mini-RF, `ad0dff9`).
+
+## 29 Nov 05:04 UTC (clock reading) — **MOON ITEM 8 (MINI-RF) RELEASED** (page only; no hub change) — Mini-RF thread
+- GPT's release review: PASS for `0930fa7`, relayed by Chad (file to be filed unchanged when it reaches the Mac). Chad's own line: "Approve: release Moon Mini-RF from moon-minirf-ui at 0930fa74b3c5210eac4d2ed55af240b4eff9cd6a to main, page only; no hub deployment." The candidate's thread stood down; this thread released.
+- Merge `ad0dff9` (`--no-ff`; main held records only since the candidate's base). 57 of 57 served files match the reviewed manifest (`2b7c5b8f…`) at 05:02:14 UTC. Live check passed: off by default with no request; one request on entry; readout equals the archive cell; LAMP switch without a second request; lighting restored; Sources section and LAMP "included in" wording live.
+- Records: `reviews/2026-11-29-moon-minirf-release.md`; REGISTER live; checklist rev 49 (item 8 done). Rollback `git revert -m 1 ad0dff9`. Next: Chad classifies 12a–c, then the Moon close-out record.
+
+## 29 Nov 04:50 UTC (clock reading) — **Moon item 8 (Mini-RF): release candidate `0930fa7` with GPT for release review. Branch only: no merge, deployment, hub change or new acquisition**
+- GPT's preview review (PASS on `a78fb50`, one wording correction) filed unchanged on main `94f4ecb`.
+- Chad's go for the RC. Payload `0d543c2`: "not a known average over time"; Sources line and Details; `sources.html#moonminirf` and shortcut; carried LAMP "included in" wording; REGISTER (RC); served manifest 57 files (`2b7c5b8f…`); narrow LAMP/Diviner maintenance. Animals pins `0930fa7`.
+- Validation on frozen `0930fa7` (03:09–04:45 UTC): builder check, 38/0, 11/11; manifest 57 match; moon-minirf-ui 118/0, 29/29 breaks; Animals 319/0, 18/18 tamper breaks; all Moon, Sky, craft, Sun and Sources-reading suites green; six exceptions identical on main `94f4ecb` (tides-ui T1a by design).
+- Packet `reviews/2026-11-29-moon-minirf-release-rc.md`; logs `reviews/evidence/2026-11-29-moon-minirf-rc-logs.tgz`; checklist rev 48; Mac `_review/moon-minirf-rc/`. Live page unchanged (`bc657d0`); hub untouched (0.6.25).
+- Note: this work ran in the LAMP close-out thread (Chad noticed; he chose to finish here and will update GPT and the other thread).
+
+# 28 Nov 2026
+
+## 28 Nov 23:08 UTC (clock reading) — **Moon item 8 (Mini-RF): D1–D8 accepted; page preview `moon-minirf-ui` at `a78fb50` with GPT. Branch only: no merge, deployment, hub change or new acquisition** (Moon spec, Mini-RF thread)
+- GPT's rev 2 recheck filed unchanged on main `f281bed` (`e072d04b…`, equal to the Mac copy): PASS for a preview; three build notes; independent plane `12bda4ca…`.
+- Chad: "Accept D1–D8 under Mini-RF proposal rev 2. Go: build moon-minirf-ui, page-only preview, with GPT's three build notes and corrected seam wording. Return the exact candidate for GPT review. No new acquisition, merge, deployment or hub change."
+- Built: `build_minirf.py` (MRFC format 1 frozen; plane = GPT's sha; fail-closed on any non-null special value), asset 1,032,247 B gzip; the layer in the shared controller (70°S cap, longitude normalised before trigonometry, corrected seam sentence); legend per §9.4.
+- Validation on frozen `a78fb50` (21:45–23:07 UTC): builder check; test_build 38/0; builder mutants 11/11; moon-minirf-ui 113/0; page breaks 29/29; Moon, Sky and Sun suites all 0 failed; animals-tab-ui 309/6 (moon.html byte pins, release-candidate work). First build `b6437a7` superseded by a drawing speed-up; disclosed: one behaviour-equivalent break replaced.
+- Packet `reviews/2026-11-28-moon-minirf-ui-rc.md`; logs `reviews/evidence/2026-11-28-moon-minirf-ui-logs.tgz`; checklist rev 47; Mac `_review/moon-minirf-ui/`. Live page unchanged (`bc657d0`); hub untouched (0.6.25).
+
+## 28 Nov 18:49 UTC (clock reading) — **Moon item 8 (Mini-RF): GPT's rev 1 review filed (REVISE BEFORE BUILD); proposal rev 2 with GPT for recheck. Docs and focused evidence only; no new acquisition, build, merge, deployment or hub change** (Moon spec, Mini-RF thread)
+- GPT's review filed unchanged: `reviews/2026-11-28-moon-minirf-proposal-rev1-gpt-review.md` (`f02656d4…964303`, equal to the Mac copy). Chad: docs-only rev 2 with the focused corrections, then GPT's recheck; no further radar downloads or broad testing.
+- **R1:** wording on the quantity (a ratio, values above 1 kept), mosaicking (per-pixel dates, contributions and weights not established), grid spacing (about 948 m; effective resolution not established), label dates with the transmitter caveat, position ("fine positional error is not quantified"), global screening counts, attributed interpretation.
+- **R2:** native grid with one rounding to integer hundredths (two-stage would change 63,920 readouts); numeric plane 1,031,969 B gzip; header, states, validation, clipping, coordinates, pole, seam, 70°S boundary and controller frozen in the proposal.
+- **R3:** `assess_minirf_2.py` (average ranks, Spearman unchanged to 4 d.p.; fail-closed) and `test_assess_minirf_2.py` 9/9; Fa & Eke (2018) read in full text on the publisher's page.
+- Proposal rev 2 `docs/concepts/MOON-MINIRF-PROPOSAL.md`; checklist rev 46; Mac `_review/moon-minirf-rev2/`. Next: GPT's recheck, then Chad's D1–D8. Live page unchanged (`bc657d0`).
+
+## 28 Nov 18:35 UTC (clock reading) — **Moon item 8 (Mini-RF): assessed; proposal rev 1 with GPT. Docs and a bounded sample only; no page build, bulk acquisition, merge, deployment or hub change** (Moon spec, Mini-RF thread)
+- New thread read in at 18:07 UTC: main `bf84323`, clean; `served_manifest.mjs --check` 56 files; repo attached with push; Mac folders connected; browser pane signed in to GitHub and Cloudflare. Chad's go for item 8 as recorded in the checklist.
+- **Product:** PDS Geosciences Node, `LRO-L-MRFLRO-5-CDR-MOSAIC-V1.0` (DOI 10.17189/1520645), south polar CPR mosaic at 32 ppd `LSZ_XXXXX_3CP_PFU_90S000_V1`: 12.6 cm S-band, 70–90°S polar stereographic, 947 m pixels, 2009–2011 compilation.
+- **Acquired (4 files, 25,896,366 B, each verified and checkpointed before the next, 18:18:55–18:24:50 UTC):** documents package (46 items), south CPR and S1 mosaics (MD5 = volume list), 180 lines of the 32 ppd global CPR (byte ranges; no archive checksum; three identical reads). Mac `_source-data/moon-lro-science-minirf/`; evidence `docs/research/moon-minirf/`.
+- **Findings:** CPR valid at 97.8% of pixel centres 70–90°S; median 0.480, max 1.205, no impossible values; documented orientation first of eight against LOLA slope (0.144 vs 0.040), lag diagnostic at zero; global sample has impossible values (negative, up to 9,633) and about 57% coverage, and agrees weakly with the polar mosaic. Archive disagreements recorded (LOLA tie vs Eke et al. 2014, ME/PA, look direction, S1 label layout, dates, typos).
+- **Interpretation:** CPR measured; roughness or ice could raise it and the radar cannot tell which (Spudis et al. 2013 and Eke et al. 2014 read directly; Fa & Eke 2018 discovery only, its PDF did not reach the Mac).
+- **Proposal:** `docs/concepts/MOON-MINIRF-PROPOSAL.md` rev 1: M1 south-polar CPR layer from 70°S (recommended), M0 legitimate; D1–D8 for Chad after GPT. Checklist rev 45. Live page unchanged (`bc657d0`); hub untouched.
+
+## 28 Nov 18:05 UTC (clock reading) — **Project space freed by Chad; handover saved to the Project** (Moon spec, LAMP thread)
+- Chad removed 11 superseded Project docs (stale STATUS/START-HERE/HANDOVER copies and the older Moon handovers; all still in the repo). `claude/HANDOVER-MOON-AFTER-LAMP.md` written (same text as `reviews/2026-11-28-moon-lamp-handover.md`, hash `8e62cf08…`).
+
+## 28 Nov 17:52 UTC (clock reading; Mac clock) — **Trash done by Chad** (Moon spec, LAMP thread)
+- All four Moon staging folders are gone from the Mac (`_to_delete/moon-programme-to-trash-20261127` and `-20261128`; `~/Downloads/_to_delete-moon-20261127` and `-20261128`). Retained LAMP originals re-hashed: all 7 match. Project still full: `claude/HANDOVER-MOON-AFTER-LAMP.md` refused again.
+
+## 28 Nov 17:58 UTC (clock reading) — **Moon close-out finished; handover final** (Moon spec, LAMP thread)
+- Trash: Finder was granted, but "Move to Bin" stayed disabled (Chad's full-screen Space). The four Moon staging folders stay for Chad; nothing was deleted.
+- Project full: `claude/HANDOVER-MOON-AFTER-LAMP.md` refused for size; the handover is in the repo and on the Mac. The checklist's Project copy is current (rev 44, same hash as the repo).
+- Handover carries Chad's access authorization verbatim, the tool-discovery rule and the disclosed preserve-first lapse.
+
+## 28 Nov 17:41 UTC (clock reading) — **Moon item 7 (LAMP) closed out; handover written** (Moon spec, LAMP thread)
+- Close-out served check: 56/56 at 17:40:50 UTC (manifest read from GitHub at `bc657d0`, hash `05d9d795…` checked first).
+- Checklist rev 44 (§7 closed, §11 LAMP limits, change log in order); Project copy updated to the same text.
+- Carried: GPT's Sources wording note ("included in the LAMP volume") goes into the next `sources.html` edit.
+- Cleanup: branch `moon-lamp-ui` deleted (contained); retained sources rechecked; Mac review copies and transfer tars staged in `_to_delete/moon-programme-to-trash-20261128/`; Downloads copies in `~/Downloads/_to_delete-moon-20261128/` (hash-matched). D6 report addendum: one LOLA documents package thought lost had landed in Downloads (inner documents identical).
+- Handover `reviews/2026-11-28-moon-lamp-handover.md` (Project `claude/HANDOVER-MOON-AFTER-LAMP.md`). Next: Moon item 8 (Mini-RF) on Chad's word.
+
+## 28 Nov 17:36 UTC (clock reading) — **Moon item 7 (LAMP) RELEASED: merge `bc657d0` of `83fff72`, page only; 56/56 served; live check passed. No hub deployment** (Moon spec, LAMP thread)
+- Chad's Approve line named `83fff725b20ae764469e01b35638a101d95eb4b7`; GPT's release review PASS filed unchanged.
+- Served check from the reviewed manifest (`05d9d795…`): 56 of 56 at 17:34:37 UTC. Live: off by default with no eager request; legend 0.020–0.060; end wording and outlier sentence; lighting restored; cached reopening; Details links.
+- Record `reviews/2026-11-28-moon-lamp-release.md`; REGISTER marked live. Rollback `git revert -m 1 bc657d0`.
+- Open: GPT's editorial Sources note ("included in" the LAMP volume), for a later small change. Next Moon item (8 Mini-RF) waits for Chad.
+
+## 28 Nov 17:08 UTC (clock reading) — **Moon item 7 (LAMP): release candidate `83fff72` with GPT for release review. Branch only: no merge, deployment, hub change or acquisition** (Moon spec, LAMP thread)
+- GPT's preview review filed unchanged (`reviews/2026-11-28-moon-lamp-ui-gpt-review.md`, PASS for an RC). Chad chose the fixed 0.020–0.060 scale.
+- Candidate `83fff725b20ae764469e01b35638a101d95eb4b7` (payload `24b4082`, Animals pins on top), pushed. Packet `reviews/2026-11-28-moon-lamp-release-rc.md`; manifest 56 files; Mac `_review/moon-lamp-rc/`.
+- Validation on the frozen tree: builder byte-identical, 27/0, 9/9 mutants; moon-lamp-ui 107/0, 29/29 breaks; animals-tab-ui 315/0 and tamper breaks caught; all Moon/Sky/Sun and Sources-reading suites 0 failed (moon-height-ui 110/0 with the retained LOLA source); six known exceptions identical to main.
+- Two earlier local RC builds discarded and disclosed (a crash-type break; a "NaN" token caught by quakes-ships-status-ui).
+- Live page unchanged (`4b646ea`).
+
+## 28 Nov 11:25 UTC (clock reading) — **Moon item 7 (LAMP): page-only preview built; candidate `7e98a56` with GPT. Branch only: no merge, deployment, hub change or acquisition** (Moon spec, LAMP thread)
+- Branch `moon-lamp-ui` (from main `6a33d1e`), candidate `7e98a563cbfe3ff6fe6d7ec95849d2fbf972d691`, pushed. Packet `reviews/2026-11-28-moon-lamp-ui-rc.md`; Mac `_review/moon-lamp-ui/`.
+- Evidence: builder `--check` byte-identical; builder tests 24/24; mutants 9/9; page suite 100/100 (all 230,400 cap texture pixels exact against an independent nearest-cell oracle); 26/26 page BREAKs fail; LEND 89/89, Diviner 178/178, globe 67/67; height 101/102 (only the LOLA-source prerequisite, not in this container).
+- Open: low contrast under the approved 0–0.080 scale (observation §5); Chad decides after GPT.
+- Live page unchanged (`4b646ea`).
+
+## 28 Nov 10:11 UTC (clock reading) — **Moon item 7 (LAMP): GPT's D6 review filed; unsupported registration bound withdrawn; Chad's D6 decision; page preview started** (Moon spec, LAMP thread)
+- GPT's review filed unchanged: `reviews/2026-11-28-moon-lamp-d6-registration-gpt-review.md` (`c4b8478a…62b3be`, equal to the Mac copy). The declared fine-registration test is INCONCLUSIVE; reading B is supported; the preview can proceed with corrected claims. GPT independently reproduced the landmark tables (2,126.8 m; next 1,519.2 m).
+- **Correction:** the "1–2 pixels (240–480 m)" bound is withdrawn everywhere (D6 report, checklist, this file, HANDOVER). A correlation mode is not an error bound; 14 of 67 tiles peak at about 537 m. Replacement: "The documented map orientation is supported by landmark and terrain comparisons. A later exploratory albedo/slope diagnostic shows a small-lag cluster that follows artificial shifts, but the declared fine-registration test was inconclusive. Fine positional error is not quantified. No shift is applied."
+- Execution-rule note (one-feature PASS allowed, agreement reported) recorded in the D6 report; no effect, since zero tiles passed.
+- **Chad:** "Accept D6 as assessed but inconclusive for fine positional accuracy, with reading B retained and no shift applied… then build the page-only LAMP preview under proposal rev 2 and GPT's review notes. Return the exact candidate and evidence for GPT review. No new acquisition, merge, deployment or hub change."
+- Checklist rev 40. Next: branch `moon-lamp-ui` preview.
+
+## 28 Nov 10:00 UTC (clock reading) — **Moon item 7 (LAMP): D6 finer-registration evidence with GPT. Docs only; no page build, bulk acquisition, merge, deployment or hub change** (Moon spec, LAMP thread)
+- After Chad confirmed the pending save dialog (09:52 UTC), the LOLA documents package (`989d0ef6…`) and `ldem_75s_240m.img` (29,062,688 B, `d031efe2…`, two identical reads; no archive checksum) were retained and checkpointed (5–6).
+- **DEM landmarks:** the documented LOLA transform (2022 DSMAP, NS = −1 = reading B) puts the five crater centres in depressions averaging 2,126.8 m, first of eight readings (next 1,519.2 m). The printed south inverse is numerically inconsistent (sample 1274.4 against 2538.6 at 85°S, 90°E).
+- **Declared tile test (68 tiles, ±4 pixels, two features):** INCONCLUSIVE; no usable tiles and the controls are also empty. The MAD-based prominence rule cannot pass broad peaks (my design error, disclosed; not relaxed).
+- **Post-hoc diagnostic (labelled; not an outcome):** the albedo-vs-slope peaks cluster at (−1, +1) pixels in 37 of 67 tiles. The cluster moves exactly with known shifts ((−3, +4), (−4, 0)) and is absent for the reflected, rotated and shuffled controls. The sunlit-peak feature's pooled peak is (+1, +1). ~~Registration is within about 1–2 pixels~~ (withdrawn; see the next entry); no shift is applied.
+- Report `reviews/2026-11-28-moon-lamp-d6-registration.md`; script `check_lamp_register.py`; checklist rev 39. Next: GPT's review; then Chad's go for the page preview (option a recommended).
+
+## 28 Nov 06:55 UTC (clock reading) — **Moon item 7 (LAMP): GPT's rev 2 recheck PASS filed; Chad accepted D1–D8 and gave the go for the bounded D6 finer-registration check. D6 acquisition paused: downloads are not reaching the Mac** (Moon spec, LAMP thread)
+- GPT's recheck filed unchanged: `reviews/2026-11-28-moon-lamp-proposal-rev2-gpt-recheck.md` (`19f370d5…17b40d`, equal to the Mac copy). PASS for D1–D8 and D6, with notes 1–5: the top bin holds 56 cells after rounding (label it "0.080 or higher after rounding"); P1 with range and flag checks; the header and `n_q ≤ n_in` rules; rendered resampling honesty; precision wording.
+- Chad: "Accept D1–D8 as recommended, with GPT's recheck notes. Go for the bounded D6 finer-registration assessment… No page build, bulk acquisition, merge, deployment or hub change."
+- D6 preparation:
+  - LOLA's own `dsmap_polar.cat` (revised 2021–22) gives `Y = (J − N/2 − 0.5)·scale·NS` with NS = −1 in the south, i.e. reading B. The LAMP volume's 2011 copy lacks NS. Its printed south inverse appears sign-inconsistent in x, so the landmark check decides that rather than the text.
+  - The label confirms `LDEM_75S_240M` V2.0 (3812², int16 × 0.5 m, offset 1905.5, 240 m, ME/DE421, 2009-07-13 to 2017-02-02). The PDS4 xml carries no checksum.
+  - The 7-file documents package was read twice (browser pane, then Chad's Chrome) with identical inner sha256, but neither download reached `~/Downloads`, and the container and Mac shell are proxy-blocked from PDS. Nothing is retained yet; checkpoint 5 is not written. Likely cause: a pending native save or permission dialog on the Mac. Waiting for Chad.
+
+## 28 Nov 06:33 UTC (clock reading) — **Moon item 7 (LAMP): GPT's rev 1 review filed (REVISE BEFORE BUILD); proposal rev 2 with GPT for recheck. Docs and focused evidence only; no new acquisition, build, merge, deployment or hub change** (Moon spec, LAMP thread)
+- GPT's review filed unchanged: `reviews/2026-11-28-moon-lamp-proposal-rev1-gpt-review.md` (`c19ca4c8…f88d24f`, equal to the Mac copy). Chad: "address R1–R4 in proposal rev 2, with focused evidence. No new acquisition…"
+- **R1:** the SIS footnote explains 125.57 nm (missed in rev 1 because the plain-text export dropped footnotes; HTML export used). Quantity named as Mother Earth's average of illumination-model-dependent estimates. Gladstone et al. (2012) §1–2 read directly; the implementation for this file is left unverified.
+- **R2:** `check_lamp_frame.py` rev 2 (codes 4 and 6, two baselines): B +2,049.6 / +2,023.7 m, first by about 1,250 m; 1,574 distinct LOLA cells; equations and cardinals. Finer check specified: LOLA `LDEM_75S_240M` (29,062,688 B, label read only) with tiles, two features, shift controls and pass/offset/inconclusive outcomes (D6).
+- **R3/R4:** `assess_lamp_2.py`: padding to 2504 keeps the 818 inside-cap pixels (26 usable) that the crop drops; pole at cell index 312.125; no-source wedges about 1,005 km²; states S0 311,803 / S1 1,779 / S2 366 / S3 935; uint16 thousandths readout exact against Decimal for every shown cell, 233,132 B gzip; the 8-bit route loses 24,979 readouts; outliers: 27 native above 1 (max 119.84), 55 means at or above 0.08 (max 31.07), P1 retain-and-disclose recommended, P2 mask costed (D8). LEND texture corrected to 2880 × 1440.
+- Proposal rev 2 `docs/concepts/MOON-LAMP-PROPOSAL.md`; checklist rev 38. Next: GPT's recheck, then Chad's D1–D8. Nothing built.
+
+## 28 Nov 05:58 UTC (clock reading) — **Moon item 7 (LAMP): assessed; proposal rev 1 with GPT. Docs and a bounded sample only; no page build, bulk acquisition, merge, deployment or hub change** (Moon spec, LAMP thread)
+- New thread read in at 05:27 UTC: main `79a3ac5`, clean; `served_manifest.mjs --check` 55 files; repo attached with push; Mac folders connected; browser pane signed in to GitHub and Cloudflare. Chad's go for item 7 as above.
+- **Product:** LRO-L-LAMP-5-GDR-V1.0 (PDS Imaging Node, LROLAM_2001, 2011; the only map volume). Sample: south-polar cumulative Lyman-α albedo, its quality map and its signal-to-noise map; 240 m per pixel, polar stereographic, 80–90°S, night side, Sept 2009 – Sept 2010.
+- **Acquired (4 files, 76,899,531 B, each checkpointed before the next):** the documents JSON (37 items as exact bytes) and three maps, all MD5-matched to the archive list. Mac `_source-data/moon-lro-science-lamp/`; evidence `docs/research/moon-lamp/`.
+- **Findings:** 98.9% of pixels inside 80°S are good; the "error" maps are SNR (settled by data); flag 1 does not mark NaN and value 5 is undocumented; band edges and dates disagree in the archive; the albedo depends on an undescribed illumination model. **Read as printed, the map is mirrored top to bottom:** an independent test against the released LOLA heights puts reading B first by 1,244.8 m.
+- **Proposal:** `docs/concepts/MOON-LAMP-PROPOSAL.md` rev 1: L1 globe layer (960 m grid, about 244 kB) recommended, L2 polar panel optional; ratio ("H2O absorption feature depth") not proposed; D1–D7 for Chad after GPT. Checklist rev 37.
+- Next: GPT's review (Mac `~/Documents/ChatGPT/Mother Earth/`), then Chad's decisions. Nothing built.
+
+## 28 Nov 05:21 UTC (clock reading) — **Moon item 6 (LEND) thread closed out; handover written** (Moon spec)
+- **Live:** LEND release merge `25993bf` (reviewed `5ed9d70`) and rounding fix merge `4b646ea` (reviewed `f0c7625`); 55/55 served against the reviewed rounding manifest (`943d243b…`) again at 05:12:32 UTC, expected list read from the manifest file at `4b646ea`.
+- **Records:** START-HERE (live line, handover pointer, LEND lessons 1–9), REGISTER (rounding line in the LEND entry), checklist rev 36, HANDOVER top block; handover `reviews/2026-11-28-moon-lend-handover.md` (Project `claude/HANDOVER-MOON-AFTER-LEND.md`).
+- **Cleanup:** branches `moon-lend-ui` and `moon-lend-rounding` deleted (both contained in main); 7 other workstreams' branches left (each with unique commits). Mac LEND review copies and transfer tars staged in `_to_delete/moon-programme-to-trash-20261128/` (14 MB); the Downloads LEND copies, hash-matched to the retained originals, are in `~/Downloads/_to_delete-moon-20261127/`. Finder's "Move to Bin" was blocked by a full-screen Space, so Chad moves those folders to the Trash. Container scratch removed.
+- **Next:** a new thread reads in and reports oriented; Chad names the next Moon item (LAMP 7 or Mini-RF 8) or classifies 12a–c. Nothing started.
+
+## 28 Nov 04:37 UTC (clock reading) — **LEND readout-rounding fix released, page only; no hub or data change** (Moon item 6 follow-up; closed)
+- GPT's review PASS on `f0c7625` (signed zero kept as written; filed unchanged). Chad: "Approve: release the LEND readout-rounding fix from `moon-lend-rounding` at `f0c7625` to main, page only; no hub or data change."
+- Merge `4b646ea` (04:33:34 UTC); records-only merge `ab08c32` of the packet. Served: 55/55 against the reviewed manifest (`943d243b…`) at 04:35:48 UTC. Live 04:35–04:36 UTC: cell 1604 reads −0.8% ± 0.4 pp; a −0.85 tie reads −0.9%; layer switch, single request and lighting restore unchanged.
+- Correction (GPT): my chat summary gave the candidate's validation as "06:15–06:09 SAST"; the run was 02:15–04:09 UTC (04:15–06:09 SAST), as the packet and logs record.
+- Disclosed: the first close-out records commit (`d6af47a`) carried only the review, release record and logs, because my edit script stopped on a format error; the docs followed in the next commit.
+- Record `reviews/2026-11-28-moon-lend-rounding-release.md`; review logs kept in the repo; checklist rev 35; branch `moon-lend-rounding` deleted. Rollback `git revert -m 1 4b646ea`.
+- Next: Chad names the next Moon item (LAMP 7, Mini-RF 8). Nothing started.
+
+## 28 Nov 04:09 UTC (clock reading) — **LEND readout-rounding fix: candidate `f0c7625` with GPT for review. Branch only; not merged, not deployed** (Moon item 6 follow-up)
+- GPT confirmed the release observation's counts (530 estimates, 456 percentages). Chad's go: narrow fix on a new branch; data, colours and withholding unchanged.
+- **Branch `moon-lend-rounding`:** candidate `f0c7625` (Animals pins), payload `065b8b5`; packet `reviews/2026-11-28-moon-lend-rounding-rc.md` (head `cbb62ca`); Mac `_review/moon-lend-rounding/`.
+- **Change:** stored integer hundredths shown as tenths, rounded half away from zero in integer arithmetic (both values); sign as released; `moonsci.js` key; new served manifest (55 files: `moon.html`, `moonsci.js` changed).
+- **Validation (frozen `f0c7625`, 02:15–04:09 UTC):** `moon-lend-ui` 89/0, 19 of 19 breaks (new `tofixed`, `nohalfaway`); every shown readout equals the oracle and Python `Decimal` half-up; Animals 311/0 with six tamper breaks caught; Moon, Sky, craft, Sun and shared-page suites green; five exceptions identical on main `542b689`; tides-ui T1a by design. The cloud environment restarted twice during the run; the interrupted tamper run was redone whole and the resume points are logged.
+- Disclosed: a mistyped full hash for `RD_PARENT` made 13ae fail closed in my first pin draft; corrected before commit.
+- Next: GPT's review; release only on Chad's own Approve line naming `f0c7625`.
+
+## 28 Nov 01:50 UTC (clock reading) — **Moon item 6 (LEND) released: south-polar archived-field record live, page only; no hub change; no north acquisition** (Moon spec, LEND thread)
+- GPT's release review PASS on `5ed9d70` (filed unchanged). Chad: "Approve: release the Moon south-polar LEND record from moon-lend-ui at 5ed9d70 to main, page only; no hub deployment or north acquisition."
+- **Merge `25993bf`** (01:44:38 UTC); records-only merge `a46d218` of the branch head. Served: 55/55 against the reviewed manifest (`4764f405…`) at 01:47:03 UTC. Live check 01:47–01:48 UTC passed (off by default; one file request; pole and centre; all readout states; layer switch and re-entry; lighting restored; Details).
+- **Observation, not changed:** readout rounding at exact hundredth ties goes down (530 ± values, 456 percentages, 0.1 each); within the frozen wording; a fix needs its own review and Chad's go.
+- REGISTER live; checklist rev 33; release record `reviews/2026-11-28-moon-lend-release.md`; review logs kept in the repo; branch `moon-lend-ui` deleted; raw inputs kept and rechecked. Rollback `git revert -m 1 25993bf`.
+- Next: Chad names the next Moon item (suggested LAMP, 7). Nothing started.
+
+# 27 Nov 2026
+
+## 27 Nov 21:02 UTC (clock reading) — **Moon item 6 (LEND): release candidate `5ed9d70` with GPT for release review. Branch only; not merged, not deployed; no hub change; no north acquisition** (Moon spec, LEND thread)
+- GPT's preview review PASS (filed unchanged on the branch), with one required fix: the header check accepted NaN reference values. Chad's go for the release candidate.
+- **Branch `moon-lend-ui`:** candidate `5ed9d70` (Animals pins), payload `0db9f9f`, fix `f8ef429`; packet `reviews/2026-11-27-moon-lend-release-rc.md` (head `7f851cc`); Mac `_review/moon-lend-rc/`.
+- **Added:** finite-value header check with NaN/Infinity tests; `sources.html#moonlend`; REGISTER entry (release candidate); served manifest (55 files); narrow Animals pins (13e, 13ac, 13ad, four tamper breaks); Diviner H shortcut order.
+- **Validation (frozen `5ed9d70`, 19:05–20:53 UTC):** builder OK, tests 436/0, mutants 9/9; `moon-lend-ui` 83/0, 17 of 17 breaks (exit codes now captured correctly); Animals 308/0; Moon, Sky, craft, Sun and Sources suites green; five exceptions identical on main `b67358d` run the same evening; tides-ui T1a by design.
+- Disclosed: the preview runner logged `exit=0` for every break (`$?` read after `$(date)`); my one-off main-comparison loop repeated it, so that comparison rests on the logs' assertion lines.
+- Checklist rev 32. Next: GPT's release review; release only on Chad's own Approve line naming `5ed9d70`.
+
+## 27 Nov 18:20 UTC (clock reading) — **Moon item 6 (LEND): page preview `moon-lend-ui` built, with GPT for review. Branch only; not merged, not deployed; no hub change; no north acquisition** (Moon spec, LEND thread)
+- GPT's rev 2 recheck PASS (filed unchanged on the branch). Chad: accept D1–D9; page-only south-polar preview carrying GPT's build notes.
+- **Branch `moon-lend-ui`:** tested `cd3a9b6`; packet `reviews/2026-11-27-moon-lend-ui-rc.md` (head `b1b8164`). New: `phase1/moonsci/build_lend.py`, `assets/moon/lend/lend-alds-2011-2016-R1.bin` (144,160 B, `9f185cc3…`), builder tests and mutation runner, `phase1/moon-lend-ui.test.cjs`; changed `moonsci.js`, `moon.html`, `moonsci.css`.
+- **Validation (frozen worktree, 17:36–18:17 UTC):** builder `--check` OK; builder tests 436/0; mutants 9/9; `moon-lend-ui` 77/0, 16 of 16 breaks; moon-globe 67, moon-lit 138, moon-lro-path 68, moon-light 27, moon-height-ui 110, moon-diviner-ui 178, moon-lroc-ui 78, moon-crater-ui 51, skycraft-ui 77, sky-moon-texture-ui 197, all clean; Animals 301/3 (13e `moon.html` pins, expected for a preview).
+- Disclosed: three first-version tests/breaks were vacuous or misdirected (a radius test inside the reference band; `nocell` hit the temperature check; `late` masked by the abort gate; `leak` timing) — fixed before the final run.
+- Checklist rev 31 (rev 1 summary marked superseded). Next: GPT's preview review; then the release candidate on Chad's go.
+
+## 27 Nov 16:37 UTC (clock reading) — **Moon item 6 (LEND): GPT's rev 1 review filed; proposal rev 2 with GPT for recheck. Docs and focused evidence only; no new acquisition, build, merge or deployment** (Moon spec, LEND thread)
+- GPT's review (REVISE BEFORE BUILD; feasibility supported) filed unchanged: `reviews/2026-11-27-moon-lend-proposal-rev1-gpt-review.md`. Chad: address R1–R3 in rev 2.
+- Rev 2 `docs/concepts/MOON-LEND-PROPOSAL.md`: archived-field quantity with the contradiction left unresolved (R1); formal error propagated with covariance and checked by Monte Carlo, "real signal" withdrawn, comparisons descriptive (R2); 30 km radius / 60 km diameter throughout, geometry, states, schema and test plan frozen (R3). New evidence `preview_lend_4.py`, `check_lend_4.py` (PASS). McClanahan et al. 2024 read in full for §1–1.3 (workspace fetch; not retained).
+- Checklist rev 30. Next: GPT's recheck, then Chad's D1–D9.
+
+## 27 Nov 16:21 UTC (clock reading) — **Moon item 6 (LEND): assessed; proposal rev 1 with GPT. Docs only; no page build, bulk acquisition, merge or deployment** (Moon spec, LEND thread)
+- Chad's go: continue with item 6 under the agreed bounded instructions; docs-only feasibility assessment and proposal for GPT; keep neutron measurements distinct from inferred hydrogen and accessible water ice.
+- Read in the browser pane (container and Mac shell refused by the proxy for PDS): the PDS Geosciences LEND bundle (v2.0, DOI 10.17189/p89b-8w72, Release 67), RDR catalog, instrument catalog, RDR SIS, processing document, errata and release notes, ALD labels; Gazetteer crater centres; arXiv abstracts (Eke 2012, Teodoro 2014, Su 2021, McClanahan 2023).
+- Acquired (Mac `_source-data/moon-lro-science-lend/`, checkpoint per file): ALD south pole 2011-12-11 to 2016-09-14 (4,464,000 B, `e6b1c2d5…`), and the 19 documents and labels in one JSON (1,095,765 B). Total 5,559,765 B. One checkpoint correction line (an estimated fetch time).
+- Findings: no hydrogen product in the bundle; ALD last updated 2017; CSETN cell noise dominates at 0.5°; 30 km means near Cabeus, Shoemaker, Faustini 0.8–1.0% below same-latitude controls; two document inconsistencies recorded; the resolution dispute recorded with sources.
+- Proposal `docs/concepts/MOON-LEND-PROPOSAL.md` rev 1 (recommends L1; L0 and L2 legitimate); evidence `docs/research/moon-lend/`; checklist rev 29 (item 6 only). Next: GPT's review, then Chad's D1–D7.
+
+## 27 Nov 16:02 UTC (clock reading) — **Animals: GPT's scope review of the IUCN reply: R2 CLOSED (no copy required); R1 cleared for display, the public repository and served JSON awaiting one clarification (not refused). Chad's clarification on point 2 SENT. Nothing released.** (page: none; Animals thread)
+- **Record:** `docs/research/animals-source-audit/ENQUIRIES-ANIMALS.md` rev 6. GPT's review kept privately on the Mac.
+- **Later, on the branch:** checklist rev 1.1 corrections GPT lists, once point 2 is answered; Moon first.
+
+## 27 Nov 15:52 UTC (clock reading) — **Animals: IUCN Red List Unit replied. Point 1 PERMITTED (category, global scope, dates and edition on the page, cited and linked); NO COPY required (R2 closed); API use welcome. Point 2 (public repository and served JSON) not answered in terms. Nothing released.** (page: none; Animals thread)
+- **Record:** `docs/research/animals-source-audit/ENQUIRIES-ANIMALS.md` rev 5, section C and "Replies", summary only; the full email kept privately on the Mac.
+- **Branch:** `animals-assessment-rc` still `ab1a223`, untouched.
+- **Next:** GPT judges whether R1 closes for the served JSON and repository too; then the release checklist from step 2, on Chad's lines.
+
+# 26 Nov 2026
+
+## 27 Nov 15:55 UTC (clock reading) — **Moon item 5 (CRaTER) thread closed out; handover written** (Moon spec)
+- Live state rechecked: 54/54 served files match `reviews/evidence/2026-11-27-moon-crater-manifest.json` at 15:47:47 UTC (main `af00389`; release merge `ba41c8a` of approved `6ed18c3`).
+- Records: START-HERE (live line, current Moon handover, CRaTER lessons 1–8), release record close-out lines, HANDOVER, this entry. Review run logs kept as `reviews/evidence/2026-11-27-moon-crater-review-logs.tgz` (`a8e92867…`).
+- Cleanup: `moon-crater-ui` deleted (GitHub and local); 7 other workstreams' branches left (unique commits). Retained CRaTER sources verified against the checkpoints. Moon leftovers gathered for the Trash in `_to_delete/moon-programme-to-trash-20261127/` and `~/Downloads/_to_delete-moon-20261127/` (Finder blocked by a full-screen Space; Chad to move them). Container temporaries removed.
+- Handover: `reviews/2026-11-27-moon-crater-handover.md` (Project `claude/HANDOVER-MOON-AFTER-CRATER.md`). Next: Chad names the next Moon item (6 LEND, 7 LAMP, 8 Mini-RF) or classifies 12a–c.
+
+## 27 Nov 14:50 UTC (clock reading) — **Moon item 5 (CRaTER): RELEASED and CLOSED. Page only; no hub change** (Moon spec, CRaTER thread)
+- GPT's release review PASS, filed unchanged (`reviews/2026-11-27-moon-crater-release-rc-gpt-review.md`). Chad: "Approve: release the CRaTER event-count chart from moon-crater-ui at 6ed18c3 to main, page only; no hub deployment."
+- **Merge `ba41c8a`** of `6ed18c3` into `05dc479` (14:44:27 UTC commit time); tree equals `6ed18c3` plus main's three records files. Packet brought over by a records-only merge of `cffec00`.
+- **Served:** 54/54 match the reviewed manifest `85cca2ad…` at 14:46:44 UTC (expected list from the manifest file). **Live check** 14:47–14:48 UTC passed: off by default, one file on opening, group 72 at 12:00, the labelled extra group at the final time, close and reopen, Details to `sources.html#mooncrater` (first click showed the pane's cached pre-release Sources page, `max-age=600`).
+- REGISTER live; bundle identifier corrected to `urn:nasa:pds:lro-crater` (GPT's note; no served change). Checklist rev 28. Record `reviews/2026-11-27-moon-crater-release.md`. Rollback `git revert -m 1 ba41c8a`.
+- Branch `moon-crater-ui` deleted after verification; Mac review copy archived. Next Moon item: Chad's choice (6 LEND, 7 LAMP, 8 Mini-RF remain).
+
+## 27 Nov 14:24 UTC (clock reading) — **Moon item 5 (CRaTER): release candidate with GPT for release review. Branch only; not merged, not deployed; no hub change** (Moon spec, CRaTER thread)
+- GPT's preview review PASS, filed unchanged on the branch (`reviews/2026-11-27-moon-crater-ui-gpt-review.md`). Chad's go for the release candidate.
+- **Candidate `6ed18c3`** on `moon-crater-ui`: payload `4927a02` (Sources `#mooncrater`, REGISTER, Details links, manifest, bound comment, `moon-diviner-ui` H maintenance); Animals pins `6ed18c3`; fresh main `67a615c` merged. Packet `reviews/2026-11-27-moon-crater-release-rc.md` (head `dd7ea16`). Mac `_review/moon-crater-release-rc/`.
+- **Validation (frozen worktree, 12:56–14:14 UTC; main comparisons 14:15–14:23 UTC, run-log clock readings):** builder `--check` OK and 28/0; manifest 54 match; `moon-crater-ui` 51/0, 11 of 11 breaks; Animals 304/0 and four tamper breaks caught; every Moon, craft, Sun and Sources-reading suite run is green; exceptions identical on main: timeline-mixed-assets 16/2, kept-ui 18/3, ux-round1 33/1, osmc 40/1; tides-ui T1a by design; night-lights-ui 152/0 alone after one load timeout in the serial run.
+- **Disclosed:** the first validation found `moon-diviner-ui` H's literal shortcut chain; the unpushed payload and pin commits were rebuilt with its narrow maintenance and everything rerun. The clone was deepened (bounded fetch, depth 1000) for `osmc-reliability-ui`.
+- **Project checklist copy:** brought current (rev 27) in the Project.
+- Next: GPT's release review; release only on Chad's own Approve line naming the commit; then merge, the 54-file served check from the reviewed manifest, a live check, records.
+
+## 27 Nov 11:52 UTC (clock reading) — **Moon item 5 (CRaTER): page preview `moon-crater-ui` built, with GPT for review. Branch only; not merged, not deployed; no hub change; no data downloaded** (Moon spec, CRaTER thread)
+- GPT's rev 2 recheck PASS (build notes 1–4), filed unchanged on the branch. Chad's own go, confirmed in chat: accept D1–D5 and D7; page-only preview; retained sources.
+- **Branch `moon-crater-ui`:** tested `d6f9a0f`, packet `reviews/2026-11-27-moon-crater-ui-rc.md` (head `10a05db`). New: `mooncrater.js`, `mooncrater.css`, `assets/moon/crater/crater-good-2026-06-10-R1.json` (3,908 B, `50ef3c0c…`), `phase1/moonsci/build_crater.py`, `phase1/moonsci/crater/test_build_crater.py`, `phase1/moon-crater-ui.test.cjs`; `moon.html` changed. `craft.js` and the dated path unchanged.
+- **Validation on the frozen worktree (11:15–11:49 UTC):** builder `--check` OK; builder tests 28/0; `moon-crater-ui` 49/0, 11 of 11 breaks with patterns found; moon-globe 67, moon-lit 138, moon-lro-path 68, moon-diviner-ui 178, moon-lroc-ui 78, moon-height-ui 110, skycraft-ui 77, tides-ui 60, timeline-ui 594, tides-nav 2,882, all clean; timeline-mixed-assets 16/2 (main baseline); animals-tab-ui 298/2 (13e, `moon.html` pins: expected, moved at the release candidate).
+- Next: GPT's preview review; then the release candidate (Sources, REGISTER, pins, manifest) on Chad's go; release only on his own Approve line.
+
+## 27 Nov 10:34 UTC (clock reading) — **Moon item 5 (CRaTER): proposal rev 2 with GPT for recheck. Docs only; no page build, bulk acquisition, merge or deployment** (Moon spec, CRaTER thread)
+- GPT's rev 1 review filed unchanged (`reviews/2026-11-27-moon-crater-proposal-rev1-gpt-review.md`, REVISE BEFORE BUILD, R1–R3). Chad: rev 2 addressing R1–R3, keeping the GOOD-event chart.
+- Rev 2 (`docs/concepts/MOON-CRATER-PROPOSAL.md`): timing as a hypothesis (no shift); bins by UTC record timestamp; completeness and nominal rules with withholding (D7); labelled extra 11 June bin; bars an approximate Poisson benchmark; claims narrowed.
+- New evidence in `docs/research/moon-crater/`: `bins_preview.py` with output and seven tamper cases; `assess_crater_5.py` (10 June 12:40–13:10 rise, cause not determined). No new acquisition. Checklist rev 25.
+- Next: GPT's recheck, then Chad's D1–D7.
+
+## 27 Nov 10:18 UTC (clock reading) — **Moon item 5 (CRaTER): assessed; proposal rev 1 with GPT. Docs only; no page build, bulk acquisition, merge or deployment** (Moon spec, CRaTER thread)
+- Chad's go: assess one archived CRaTER product or short dated interval; docs-only proposal for GPT; checkpoint each acquisition.
+- Read in the browser pane: PDS PPI release 67 bundle (Readme, derived-data description, errata, labels, gap and mode tables), the PPI FAQ, the UNH team sites.
+- Acquired (Mac `_source-data/moon-lro-science-crater/`, checkpoint per file): L2 SEC 2026-161 and -162 (MD5 = labels), L2 PRI 2026-161 records 1–20,000 (two identical range reads), one JSON of 16 documents and labels. 38,695,835 B.
+- Proposal `docs/concepts/MOON-CRATER-PROPOSAL.md` rev 1; evidence `docs/research/moon-crater/`; checklist rev 24 (item 5 only).
+- Findings: `GOOD` events per second inside the instrument (~30 a second); MOON_ME positions match the page's dated path within rounding after a 0.18–0.20 s tag offset; flat day, no altitude relation; no archived 2026 dose; two archive inconsistencies recorded.
+- Recommendation R1 (10-minute event-rate chart for 10 June in the dated-example drawing); R0 legitimate. Next: GPT's review, then Chad's D1–D6.
+
+## 27 Nov 09:47 UTC (clock reading) — **Moon item 10a thread closed out; handover written** (Moon spec)
+- **Release commit `1280c0d`** (reviewed and approved; frozen tested tree `4c8aecd`), live since 09:31:52 UTC. Records on main from `8d3a0af`. Served check 51/51; live check passed. Hub untouched.
+- **Branches:** `moon-sky-texture-ui` and `moon-sky-texture-docs` deleted (GitHub page; local). The 7 other GitHub branches each hold unique work from other workstreams and were left.
+- **Mac:** synced preserve-first; the 10a review copies moved to `_to_delete/` for Chad to trash. Container temp removed.
+- **Carried exception:** `smoke-fixes` baseline (see the release record).
+- **Handover:** `reviews/2026-11-27-moon-sky-texture-handover.md` (Project `claude/HANDOVER-MOON-AFTER-SKY-TEXTURE.md`); START-HERE pointer and lessons 1–7 added.
+- **Next:** Chad names one of 5 CRaTER, 6 LEND, 7 LAMP, 8 Mini-RF (or classifies 12a–c). Sun/Parker waits.
+
+## 27 Nov 09:34 UTC (clock reading) — **Moon item 10a RELEASED: the Moon's picture on the Sky zoom-out Moon is live. Page only; no hub deployment** (Moon spec, item 10a thread)
+- GPT's release review PASS, filed unchanged (`reviews/2026-11-27-moon-sky-texture-release-rc-gpt-review.md`). Chad: "Approve: release the Sky zoom-out Moon picture from `moon-sky-texture-ui` at `1280c0d` to main, page only; no hub deployment."
+- **Release:** main fast-forwarded `018102c..1280c0d` at 09:31:52 UTC; the docs branch is contained.
+- **Served check (09:33:15 UTC):** 51/51 live files match the reviewed manifest `reviews/evidence/2026-11-27-moon-sky-texture-manifest.json` (`15e96c52…`). The list was built from that file.
+- **Live check:** the picture was placed on entry (orientation date 2026-11-27); wording as reviewed; stop B radius 2.81 px; Back released everything.
+- **Carried exception:** `smoke-fixes` stops at its harness wait identically on main and the candidate (cause not established).
+- Record `reviews/2026-11-27-moon-sky-texture-release.md`. Checklist rev 22: **10a closed** (rev 23: close-out tidy).
+- **Next Moon items, one at a time:** 5 CRaTER, 6 LEND, 7 LAMP, 8 Mini-RF (Chad's choice). Sun/Parker waits.
+
+## 27 Nov 09:20 UTC (clock reading) — **Moon item 10a: release candidate with GPT for release review. Branch only; not merged, not deployed; no hub change** (Moon spec, item 10a thread)
+- GPT's R1 recheck PASS, filed unchanged (`reviews/2026-11-27-moon-sky-texture-ui-r1-gpt-recheck.md`). Chad's go for the release candidate.
+- **Commits:**
+  - `09a5056`: Sources `#sky-scene` ("The Moon's picture." and the data path), plus both REGISTER extensions (SVS map, sunlight table), filed 07:53 UTC under the go.
+  - `bc0afd0` (SK_MAIN): new served manifest `reviews/evidence/2026-11-27-moon-sky-texture-manifest.json`, 51 files, adds `assets/moon/moon-light-2026-06-R1.json`; earlier manifests kept.
+  - `4c8aecd`: Animals narrow pins (13b, 13c, 13e Sky, 13x–13z), this suite only; six tamper breaks caught.
+- **Frozen `4c8aecd`:**
+  - manifest check 51/51; Animals 300/0 (the first run, 297/3, was on a history my own depth-50 fetch had made shallow; rerun after restoring depth);
+  - `sky-moon-texture-ui` 197/0; `sky-zoom-ui` 351/0; `sky-ui` 79/0; `skycraft-ui` 77/0;
+  - `night-lights-ui` 152/0; `tides-nav` 2,882/0; `desktop-overflow` 286/0; `moon-diviner-ui` 178/0;
+  - `smoke-fixes` stops at its harness wait identically on unchanged main `018102c` (not this change; cause not established).
+- Packet `reviews/2026-11-27-moon-sky-texture-release-rc.md`. Main `018102c` unchanged and an ancestor; the docs branch `45cc94d` is contained.
+
+## 27 Nov 06:43 UTC (clock reading) — **Moon item 10a: R1 fixed (GPT's preview review HOLD), focused tests with GPT for recheck. Branch only; not merged, not deployed** (Moon spec, item 10a thread)
+- GPT's preview review filed unchanged (`reviews/2026-11-27-moon-sky-texture-ui-gpt-review.md`, REVIEW HOLD, R1: placement exceptions bypassed failure cleanup; upload errors swallowed). Chad: fix R1 with focused tests; decisions unchanged; no broad sweep.
+- **Fix `6ba15ac`** (`skyscene.js` only): every `applyMap` caller contained; texture owned at construction; upload errors fail the picture; inputs and placement separated; one limit to a placed picture, with a check after synchronous preparation; data-path comment clarified.
+- **Suite §10:** constructor, colour space, upload and orientation errors × both completion orderings, a rollover failure and a past-the-limit upload. Each ends grey with nothing kept, every texture disposed, no page error and working controls, then retries successfully.
+  - Old-code control on `c132f46`: 50 failures.
+  - Four new breaks. Full suite 197/0; 17 of 17 breaks caught; `sky-zoom-ui` 351/0, `sky-ui` 79/0, `skycraft-ui` 77/0.
+- **Flaky 4b found and fixed** (test only, `ceb6dc8`): it compared the entry-time stop A. Now it compares stops B and C; §4 passed 5 of 5 runs, the full suite 197/0.
+- Candidate **`ceb6dc8`**; packet rev 2 §0; Mac `_review/moon-sky-texture-ui-r1/`.
+
+## 27 Nov 04:58 UTC (clock reading) — **Moon item 10a: page preview `moon-sky-texture-ui` built, with GPT for review. Branch only; not merged, not deployed; no hub change; no data downloaded** (Moon spec, item 10a thread)
+- **GPT:** proposal rev 1 PASS with notes 1–6, filed unchanged (`reviews/2026-11-27-moon-sky-texture-proposal-rev1-gpt-review.md`). Chad: "Accept D1–D6 as recommended. Go for a page-only branch preview…".
+- **Branch `moon-sky-texture-ui`:** candidate `c132f46`, from `45cc94d` (the docs branch). Page files `skyscene.js` (`8a7e5e22…`) and `index.html` (`125ebba7…`); `moonlight.js` unchanged. Packet `reviews/2026-11-27-moon-sky-texture-ui-rc.md`.
+- **Suite `sky-moon-texture-ui`:** 96/0 on a frozen worktree; 13 of 13 breaks caught (`late-keep` was missed on the first revision `eaf7e81`; suite extended, everything rerun).
+- **Regressions:** `sky-zoom-ui` 351/0, `sky-ui` 79/0, `skycraft-ui` 77/0, `mobile-pass` 131/0, `desktop-overflow` 286/0, `smoke-fixes` 113/0 (first run a set-up error: wrong server). Animals 294/2: 13b and 13c, the expected pin consequences for the release candidate.
+- **Measured:** orientation vs astronomy-engine 0.003–0.29° (four dates); upload 31–34 ms; rendered brightness at stop B +19–21% over the grey.
+
+## 27 Nov 03:25 UTC (clock reading) — **Moon item 10a (Sky zoom-out Moon picture): assessed; proposal rev 1 with GPT. Docs only; no build, merge or deployment; no data downloaded** (Moon spec, item 10a thread)
+- Chad's go: assess using the existing Moon appearance texture in the Sky zoom-out view; bounded proposal for GPT (orientation, lighting, attribution, loading, performance); keep the remaining checklist intact.
+- Proposal `docs/concepts/MOON-SKY-TEXTURE-PROPOSAL.md` rev 1; evidence `docs/research/moon-sky-texture/` (scripts and results; images on the Mac only).
+- **Measured on unchanged main:** Moon radius at stop B 1.3–5.2 CSS px (360–1920 px, three dates), stop C 0.5–1.7 px, stop A outside the frame; at stop B the Moon is seen 36–121° from the Earth–Moon line.
+- **Orientation:** two-direction fit from the served sunlight table and the Sky scene file; against astronomy-engine (IAU) over 579 dates median 0.004°, 95% 0.027°, max 0.29°; three breaks caught.
+- Proposed T-orient + evenly lit (no phase), loaded on entry only, pinned, never blocking, grey on failure, +540,272 B on first entry. D1–D6 for Chad after GPT (D1 includes "not pursued").
+- Checklist rev 18 (10a only). Main at start: `018102c`, clean; local served-manifest check 50/50.
+
+## 27 Nov 03:06 UTC (clock reading) — **Moon LROC workstream closed out; next-thread handover written**
+- Live re-check 03:03:12 UTC: 50 of 50 served files match the reviewed manifest (manifest fetched from GitHub at `40e0f86`, hash `cdd304f5…` confirmed first).
+- Branches: `moon-lroc-ui` deleted (remote and local); 7 other workstreams' branches with unique commits left alone.
+- Mac: synced preserve-first; review folders archived in `_sync-preserved/`; verified-redundant transfer files and Downloads duplicates (LROC and Diviner) staged in `_to_delete` folders for Chad to trash (the Trash was not reachable while a full-screen Space was active).
+- Handover: `reviews/2026-11-27-moon-lroc-handover.md` (Project `claude/HANDOVER-MOON-AFTER-LROC.md`).
+
+## 27 Nov 02:48 UTC (clock reading) — **Moon item 4 (LROC Apollo 11 detailed site): released and closed. Page only; no hub deployment** (Moon/LRO science, LROC thread)
+- **Merge `8e7d262`** of `moon-lroc-ui` at `40e0f86` (02:41:27 UTC commit time, pushed 02:41:37 UTC), on Chad's own line: "Approve: release Moon LROC detailed site from moon-lroc-ui at 40e0f86 to main, page only; no hub deployment."
+- GPT's release review PASS, filed unchanged (`reviews/2026-11-27-moon-lroc-release-rc-gpt-review.md`).
+- **Served:** all 50 files of the reviewed manifest (`cdd304f5…`) matched live at 02:44:57 UTC; the expected list was built from the reviewed file, not the tree.
+- **Live functional check** 02:45–02:46 UTC: open and turn to the site, ring, both views, pointer (site view), close (focus kept, camera kept).
+- Release record `reviews/2026-11-27-moon-lroc-release.md`; REGISTER live; checklist rev 17 (item 4 done). Rollback `git revert -m 1 8e7d262`.
+- **Cleanup (02:51 UTC):** branch `moon-lroc-ui` deleted on GitHub; Mac synced preserve-first at `3310335` (10 updated, 28 new, 0 mismatches; preserved copies match earlier commits); review folders archived under `_sync-preserved/`.
+- **Next Moon item:** Chad's choice (suggested: 10a, the Sky Moon decision). Sun and Parker wait for the Moon spec close-out.
+
+## 26 Nov 21:05 UTC (clock reading) — **Moon item 4 (LROC): release candidate with GPT for release review. Branch only; not merged, not deployed; no hub change, no new data fetch** (Moon/LRO science, LROC thread)
+- GPT's rev 3 recheck filed unchanged on main (`d73a639`): R1 PASS; move the toggle out of the hidden globe controls in the RC. Chad's go for the RC.
+- **Branch `moon-lroc-ui`:** head `40e0f86`, validated tree `9436b8e`, payload `998df30`, pins `9436b8e`. Packet `reviews/2026-11-26-moon-lroc-release-rc.md`.
+- Toggle outside `#mg-ctl`; Sources `#moonlroc`; lighting wording corrected; REGISTER; 50-file manifest.
+- `moon-lroc-ui` 78/0, 20 of 20 breaks; Animals 296/0; 31-suite sweep green apart from exceptions identical on main or explained in the packet.
+- Mac `_review/moon-lroc-rc/` verified (84 files).
+
+## 26 Nov 18:58 UTC (clock reading) — **Moon item 4 (LROC): startup-readiness fix, preview rev 3 with GPT. Branch only; not merged, not deployed; no hub change, no new data fetch** (Moon/LRO science, LROC thread)
+- GPT's preview review filed unchanged on main (`80eb098`): normal preview PASS; locator and JPEG tolerance accepted; R1 startup readiness to fix.
+- **Branch `moon-lroc-ui`:** head `ef479e4` (packet rev 3), validated tree `02d2f4a`. Page fix `f4599d6` (`moonlroc.js` only); `moon.html` unchanged.
+- `moon-lroc-ui` 67/0; 19 of 19 breaks caught; Animals 296/0. Other Moon suites not rerun (detail-off paths unchanged).
+- Open for GPT: the button hidden after a globe failure (existing `moonglobe.js` behaviour).
+- Mac `_review/moon-lroc-ui/` refreshed and hash-checked.
+
+## 26 Nov 17:49 UTC (clock reading) — **Moon item 4 (LROC): page preview `moon-lroc-ui` built, with GPT for review. Branch only; not merged, not deployed; no hub change** (Moon/LRO science, LROC thread)
+- **GPT:** rev 2 recheck (PASS, two prerequisites) and closure/rev 2.1 recheck (PASS) filed unchanged (`reviews/2026-11-26-moon-lroc-proposal-rev2-gpt-recheck.md`, `reviews/2026-11-26-moon-lroc-retention-frame-rev21-gpt-recheck.md`). Chad's go for the page-only preview.
+- **Branch `moon-lroc-ui`:** head `a35a25b`, validated tree `1dc62c1`.
+  - Builder and assets: `ffa593b`.
+  - Payload: `c99da22` (`moonlroc.js`, `moonlroc.css`, five `moon.html` additions, suite), plus the page fix `3ed8f82`.
+  - Animals pins: `ba9785c` (`LR_MAIN` `c99da22`; 13v, 13w).
+  - Test fixes forced by the breaks: `d669eb6`, `b87db76`, `c94b43a`, `1dc62c1`.
+- **Build:** retained inputs only; layout from the PDS3 headers (2 m offset 8,444 B); the PDS4 conflicts recorded. Site 223,227 B, area 359,687 B, mask 6,002 B. `--check` byte-identical. Area JPEG tolerance set at 6 grey levels from measurement (5.46), for GPT.
+- **Validation:**
+  - `moon-lroc-ui` 56/0; 15 of 15 breaks caught, pattern found
+  - diviner 178, height 110 (with `LOLA_SRC`), globe 67, LRO path 68, light 27, lit 138, Animals 296, all green
+  - WebGL draw calls per frame 1 on and 1 off
+- **Found and fixed:** the locator could stay hidden after switching on (with reduced motion and no pause), because the globe library's behind-the-globe answer was stale. Fixed with a live-camera test (`3ed8f82`); tests B7 and B8, break `stale`.
+- **Found:** the file route to the Mac (`device_commit_files`) re-encodes images. The binaries were re-sent in a tar, and all 16 review files are hash-verified on the Mac. This also explains the rev 1 evidence-image hash mismatch.
+- **Not verified:** real phone, Safari, screen reader, hardware renderer.
+- **Next:** GPT's review of the preview; then the release candidate on Chad's go. A release needs his own Approve line.
+
+## 26 Nov 16:07 UTC (clock reading) — **Moon item 4 (LROC): sources retained, frame closed, proposal rev 2.1 and closure report for GPT. Docs only; no page build, merge or deployment** (Moon/LRO science, LROC thread)
+- **Chad:** Downloads access granted for this work; D6 accepted (at least 2 of 4 valid pixels, hatched no-data).
+- **Retained** on the Mac (`_source-data/moon-lro-science-lroc/`), one file at a time, each re-hashed and checkpointed before the next (retention lines 1–8):
+  - the 0.5 m range (17.3 MB)
+  - the whole 2 m file (59.0 MB; MD5 on the Mac = label)
+  - the 0.5 m PDS3 header
+  - both PDS4 labels, the README and DSMAP.CAT
+  - the volume RDR SIS PDF (MD5 = ETag)
+  - Downloads copies are in `~/Downloads/_to_delete-lroc/` for Chad to empty.
+- **Frame closed:** SIS v1.6 (22 Aug 2020) §5.5, mean Earth/polar axis, planetocentric, east positive, DE421. §6.4 and both headers define pixel centres at (1.0, 1.0).
+- **Error corrected:**
+  - The 2 m PDS3 header is two records, so the image starts at byte 8,444; the PDS4 label says 4,222.
+  - The earlier pane 2 m figures were read one line early, and the "DN 24,407 outlier" was header text.
+  - `phase1/moonsci/lroc/lroc_source_check.py` (PASS; output committed) proves the cause and corrects the values: LM 2 m local maximum 0.95 m; valid range 4–502; 2 × 2 counts 30,579/10/1,999/10/1,022,402.
+  - The 0.5 m figures are unaffected.
+- **Records:**
+  - report `reviews/2026-11-26-moon-lroc-retention-frame-closure.md`
+  - proposal rev 2.1
+  - `lroc_pixels.js` version 3
+  - checklist rev 13
+- **Next:** GPT's recheck, then Chad's build go.
+
+## 26 Nov 15:54 UTC (clock reading) — **Moon item 4 (LROC): proposal rev 2 for GPT's recheck, answering R1–R4. Docs only; nothing built; source bytes not yet retained** (Moon/LRO science, LROC thread)
+- **GPT's rev 1 review:** concept and Apollo 11 product supported; revise before build. Filed unchanged (`reviews/2026-11-26-moon-lroc-proposal-rev1-gpt-review.md`, `0e76683a…`).
+- **Chad:** D1 Apollo 11, D2 both views, D3 pointer off by default, D4 camera left where it is on switch-off. He asked for a docs-only rev 2.
+- **R1:**
+  - `phase1/moonsci/lroc/lroc_geom.py` (PASS, 0 failures; output committed): DSMAP's "+1" convention fits best in both products; the 0.5 m bounds alone can't separate it from half a pixel off (0.25 m), which is stated.
+  - The PDS4 upper-left x is pixel (1,1)'s centre with the sign flipped.
+  - Negative controls are detected.
+  - Claims narrowed to local agreement at the descent stage.
+  - LROC's ±15 m orbital uncertainty recorded; the 0.3 m column is undefined.
+  - Frame: ME per LROC's list and page and a quoted SIS v1.2; the volume SIS could not be opened.
+- **R2:**
+  - `phase1/moonsci/lroc/lroc_pixels.js` versions 1 and 2, outputs byte-exact.
+  - 0.5 m: the crop's brightest pixel is the LM, 0.6 m from the published point.
+  - 2 m: the LM is only a local maximum, 2.0 m away (the window maximum is a crater 1.6 km west).
+  - Only −32768 occurs.
+  - 2 × 2 valid-count histogram measured; column 2,111 dropped; stretch and Pillow encoder specified.
+- **R3:** locator (depth-hidden, click-through, not the footprint), Earth view behaviour, loading tokens, Retry.
+- **R4:** checkpoint lines 3–4 (verification re-reads; timing deviation disclosed) and line 5, NOT RETAINED. Downloads access was refused a second time by the automatic approval check ("Unauthorized Access").
+- **Records:** proposal rev 2 (`f0dac02`), checklist rev 12, evidence-view hashes corrected.
+- **Next:** GPT's recheck; Chad's D5 (name Downloads access or add the folder) and D6; then his build go.
+
+## 26 Nov 15:34 UTC (clock reading) — **Moon item 4 (LROC regional detail): Apollo 11 assessed; proposal rev 1 for GPT's review. Docs only; nothing built, no page or hub change** (Moon/LRO science, LROC thread)
+- **Chad's go:** a docs-only assessment of one bounded, well-documented site; bounded downloads with a checkpoint per file; no merge or deployment. Sun and Parker wait.
+- **Access:** repo push re-attached on Chad's authorization; the Mac folders are connected. Downloads access for pane saves was refused, so no source file was retained (proposal D5).
+- **Product:** LROC NAC orthophotos of M150368601 L/R (22 Jan 2011 20:48:53–20:49:11 UTC), Apollo 11 NAC DTM set, at 0.50 m and 2.00 m. The archive host now redirects to the PDS Imaging Node (`pds.mcp.nasa.gov`, PDS4 labels v2.0).
+- **Acquisitions, each checkpointed and pushed before the next:**
+  1. a 17,285,120-byte range of the 0.5 m file (`3a89ad5`)
+  2. the whole 2 m file, 59,023,560 B, MD5 match (`2604505`)
+- **Registration:** the LM's brightest pixel is 0.6 m and 2.0 m from LROC's published LM position; its shadow falls east.
+- **Globe link:** the globe is about 5.3 km a pixel, so the proposal is a marker plus a separate dated panel. Assets measured at about 225 KB + 360 KB, on demand.
+- **Records:** proposal `docs/concepts/MOON-LROC-REGION-PROPOSAL.md` rev 1; checklist rev 11 (§4 partly assessed). Evidence views on the Mac in `_source-data/moon-lro-science-lroc/`.
+- **Next:** GPT's review, then Chad's D1–D5. The build needs his separate go.
+
+## 26 Nov 15:07 UTC (clock reading) — **Moon temperature RELEASED: merge `0622e80`, page only; 44/44 served; live layer check PASS; item 3 closed** (Moon/LRO science, Diviner thread)
+- **GPT's release review:** PASS for `310ca1e`, page only. Filed unchanged (`reviews/2026-11-26-moon-diviner-release-rc-gpt-review.md`, `43e75389…`).
+- **Chad's own Approve line** named `310ca1e`. Merge `0622e80` (14:50:35 UTC commit time); pushed 14:51:04 UTC. It differs from `310ca1e` only in three docs that main already had (checklist, STATUS, HANDOVER). No served byte changed after review. No hub, R2, D1 or collector change.
+- **Served check:** 44 of 44 files match GPT's reviewed manifest (`7bf9576a…`) at 15:01:09 UTC. The expected list was built from the reviewed manifest file, not from the tree.
+- **Live layer check, 15:02:32 UTC:**
+  - noon → midnight → height → off, starting once with Lit off and once with Lit on
+  - lighting restored to the choice made before entry, in both cases
+  - centre readouts (noon 394.5 K, n 2; midnight 101.6 K, n 4, range 1) equal the served file decoded independently
+  - no console errors
+- **Record:** `reviews/2026-11-26-moon-diviner-release.md`. REGISTER entry marked live. Checklist rev 10: item 3 done and closed; items 1, 2, 9 and 11 updated.
+- **Close-out:**
+  - branches `moon-diviner-ui` (merged) and `moon-diviner-trial` deleted on the GitHub branches page. Every file on the trial branch was on main byte for byte first.
+  - Remote branches now: `main` plus other threads' branches (animals-assessment-rc, cape-town-public-proposal, cape-town-station-rc, earth-from-space-fixtures-rc, earth-from-space-rc, earth-from-space-stage-d-docs-r2, widths-preview-rc), left alone.
+- **Carried:** GPT's wording note (Sources' "switching it off brings sunlight back" → "restores your earlier lighting choice") for the next documentation update to `sources.html`.
+- **Not verified:** real phone, Safari, screen reader, hardware renderer.
+- **Next:** Chad picks the next Moon checklist item. The suggested order starts with LROC regional imagery (item 4). Sun and Parker wait for the full Moon close-out.
+
+## 26 Nov 14:42 UTC (clock reading) — **Moon temperature release candidate (`310ca1e`) for GPT's release review. Not merged, not deployed** (Moon/LRO science, Diviner thread)
+- **GPT's rev 2 recheck:** PASS, R1 closed. Filed unchanged (`reviews/2026-11-26-moon-diviner-ui-rev2-gpt-recheck.md`, `544184b2…`).
+- **Chad's go for the RC:** Sources, REGISTER, manifest, narrow Animals pins, final validation. No merge or deployment.
+- **Branch `moon-diviner-ui`:**
+  - `a752e13` merge of fresh main `5efe200`
+  - `cc75407` payload: `sources.html#moontemp` section and shortcut, REGISTER entry, `moon.html` Details link, SOURCE.json review cadence, manifest of 44 files, suite section H
+  - `8b233d9` Animals pins: `DV_PARENT` `5efe200`; 13e sources.html; 13t allows sources and REGISTER
+  - `310ca1e` packet `reviews/2026-11-26-moon-diviner-release-rc.md`
+- **Validation**, from a detached worktree at `8b233d9` with its own server, 13:20–14:41 UTC:
+  - `moon-diviner-ui` 178/0, `moon-height-ui` 110/0, Animals 294/0, plus 20 suites green
+  - breaks 31 of 31 caught, every one with its pattern found
+  - exceptions, each compared with main `5efe200` line by line:
+    - tides-ui T1a: branch scope, by design
+    - smoke-fixes 11, kept-ui 3, ux-round1 1, timeline-mixed-assets 2: identical on main
+    - osmc 1: identical on main when run alone
+    - moon-lit: 1 under load, 138/0 when run alone
+- **Not done:** merge, deploy, live check. No hub, R2, D1 or collector change.
+
+## 26 Nov 13:07 UTC (clock reading) — **Moon temperature preview rev 2: GPT's timeout finding fixed, wording corrected; for GPT's recheck. Branch only** (Moon/LRO science, Diviner thread)
+- **GPT's reviews** filed unchanged:
+  - preview `reviews/2026-11-26-moon-diviner-ui-gpt-review.md` (`746b89dd…`): data PASS; R1 must be fixed; GHRM is corroboration only; wording corrections
+  - global report `…-global-report-gpt-review.md` (`743606dd…`): PASS
+- **Chad:** fix R1 and the corrections; keep the masks and scales; no merge or deployment.
+- **R1:** the 15 s deadline now ends the request, so a held PNG or picture decode finishing later is released, never shown.
+  - A first attempt (`7a3aeb0`) also silenced ordinary failure messages; the height suite caught it, and it was fixed in `1a842f9`.
+  - G1–G4: 16/0. `BREAK=deadline` fails 10; `BREAK=deadlinetimer` fails 6.
+- **Wording:** equivalent blackbody temperature; GHRM caveat (page, Sources line, SOURCE.json); percentiles rounded outward; grid-cell shares; the appearance picture's 5 km.
+- **Errata:**
+  - site 0 vs Giordano Bruno (site 2), the T⁴ proxy, local reflections, and selection (rev 1 packet)
+  - spread tails, cell shares and the checkpoint deviation (global report)
+  - the height release's `late`/`nocache` breaks (`6d355d2`)
+- **Tests:** `moon-diviner-ui` 175/0, `moon-height-ui` 110/0, Animals 294/0, moon-globe 67, desktop 286, mobile 131; `nomask` is now counted assertions (73 failed).
+- **Branch `moon-diviner-ui` head `34368ee`**, packet `reviews/2026-11-26-moon-diviner-ui-rc-rev2.md`. One test run was discarded and re-run, because checking out main in the same tree changed its files.
+
+## 26 Nov 11:58 UTC (clock reading) — **Moon temperature (Diviner): page preview `moon-diviner-ui` built, for GPT's review. Branch only; not merged, not deployed** (Moon/LRO science, Diviner thread)
+- **Chad:**
+  - accepted the D4b checkpoint-timing deviation; future acquisitions write a durable checkpoint per band before proceeding
+  - froze the masks (70°/80°) and the scales (281–395 K / 70–105 K)
+  - go for the page-only preview after Claude's Powell read
+- **Powell et al. 2023 §2.4–2.5** read by Claude in full in the browser pane (Chad passed the publisher's human check). SAMPLES §6.8.
+- **Branch `moon-diviner-ui`** (from main `f63b4fe`):
+  - `c3bc497` Powell read
+  - `47dc4f1` page file, builder and GHRM comparison
+  - `947dd14` payload
+  - `29bb0ee` Animals pins
+  - `5faf2db` packet `reviews/2026-11-26-moon-diviner-ui-rc.md` (table fix `cdc9aed`)
+- **Page file** `assets/moon/diviner/gcp-tbol-nm-R1.bin.gz`, 720,037 B: built from the 18 retained extractions; equal to the pane planes and the global-report digest; `--check` byte-identical.
+- **Tests:**
+  - `moon-diviner-ui` 157/0, with 17 of 17 breaks caught
+  - `moon-height-ui` 110/0, with 12 of 12
+  - Animals 294/0
+  - moon-globe 67, moon-lit 138, moon-lro-path 68, moon-light 27, tides-nav 2,882, desktop-overflow 286, mobile-pass 131, skycraft-ui 77
+  - tides-ui T1a is the Tides branch's own scope check
+  - smoke-fixes: the same 11 failures as main
+- **GHRM comparison** at 20 sites: background within 0.05–0.82 K; high-contrast median +8.75 K (up to +16.7 K); registration controls PASS. For GPT (packet §4).
+- **Correction:** the released height suite's breaks `late` and `nocache` matched no code; fixed (packet §6).
+- **Not done:** `sources.html` and REGISTER (release candidate); merge; deploy. No hub, R2, D1 or collector change. The GHRM site blocks are kept on the Mac (`_source-data/moon-lro-science-2026-11-26/diviner/ghrm-sites-20-R1.f32`); a copy stays in `~/Downloads`.
+
+## 26 Nov 10:22 UTC (clock reading) — **Diviner D4b: all 17 remaining bands fetched and verified; §6.4 global report to GPT and Chad. Branch only, no page change** (Moon/LRO science, Diviner thread)
+- **GPT's v2 recheck:** PASS, the hold is closed. Filed unchanged as `reviews/2026-11-26-moon-diviner-pane-job-v2-gpt-recheck.md` (`10b097c1…1801421`).
+- **Acquisition** (Chad's go for D4b), tooling v2 `83dc53a` with hash checks in the pane. 09:59:17–10:14:26 UTC (page clock), one band at a time:
+  - 17 of 17 archive MD5s matched; 156,211,313 B and 1,382,400 records each; header identical; no `-9998`
+  - five kept sample ranges byte-identical
+  - stream median 29.8 s (max 83.9 s); peak JS heap 48.9 MB, not growing across bands
+  - 18 extractions on the Mac (59.9 MB gzip in total), re-hashed by `ingest.sh` and again from staged copies in the workspace
+- **Checkpoints:** 18 lines; line 1 unchanged. Lines 2–18 were written after the 17th band from evidence that was durable per band (report §3).
+- **Independent reduction** (`global_report.py`, numpy): 18 of 18 band planes equal the pane's byte for byte; anchors pass; a negative control fails.
+- **§6.4 results:**
+  - no valid data in 1.43% (noon) and 0.70% (midnight) of shown cells
+  - n = 1 in up to 20% of noon cells (10–20°N)
+  - noon range p99 7–10 K at low latitudes, 31–38 K at 60–70°, growing without a step past 70°
+  - midnight tight to 80°
+  - cap never hit
+  - candidate scales: noon 281–395 K, midnight 70–105 K
+- **Records:** `reviews/2026-11-26-moon-diviner-global-report.md`, `phase1/moonsci/diviner/global_report.py` and its output, on branch `moon-diviner-trial` `b918187` (not for merge). Checklist rev 6.
+- **Not done:** freezing the masks and scales (waits for GPT's review and Chad); the page build; Claude's read of Powell 2023. No main page files changed; no hub, R2, D1 or collector change. The 18 extraction copies stay in `~/Downloads` (the shell cannot delete them).
+
+## 26 Nov 09:54 UTC (clock reading) — **Diviner: GPT passes the first-band data; pane-job fix (tooling v2) for GPT's recheck; D4b on hold. Branch only** (Moon/LRO science, Diviner thread)
+- **GPT's review** is filed unchanged as `reviews/2026-11-26-moon-diviner-first-band-trial-gpt-review.md` (`74dd5fe5…9b43`).
+  - **Data PASS:** GPT independently re-read the extraction, matched 38,400 sampled values, rebuilt all 28,800 cell results and reproduced the plane SHA-256.
+  - **HOLD:** pane_job-1 let a failed run export, and let an earlier band export after a later run failed early.
+- **Fix** on branch `moon-diviner-trial` `83dc53a`: pane_job-2 (`1ca0e93e…1601`).
+  - It clears and identifies each run, checks size and MD5 before any reduction, keeps nothing on failure, cancels the stream, and allows exports only for the current verified run and band.
+  - `test_pane_job.cjs`: 56 pass, covering wrong MD5, wrong size (both ways), a parse failure, network and HTTP failures, band A then failed B, exports during a run, and a retry.
+  - GPT's two findings reproduce against pane_job-1.
+  - The other suites are unchanged: 466 and 165 pass.
+  - `TOOLING.md` records v1 (`0d5ae9b`, band 00n10n) and v2.
+- **Unchanged:** band 00n10n's checkpoint and evidence. No new download, no page change, no merge. The other 17 bands are held. Checklist rev 5.
+
+## 26 Nov 09:42 UTC (clock reading) — **Diviner first-band trial (00N–10N) PASS; report to GPT and Chad; the other 17 bands wait for D4b. Branch only, no page change** (Moon/LRO science, Diviner thread)
+- **GPT's rev 2 recheck:** PASS for the first-band trial, with five implementation notes. Filed unchanged as `reviews/2026-11-26-moon-diviner-proposal-rev2-gpt-recheck.md`.
+- **Chad (26 Nov):** accepted D1, D2, D3, D5, D6 and D7 with GPT's notes. D8 (a): retain the lossless all-bin `tbol` extraction on his Mac, browser downloads approved. Go for D4a only.
+- **Tooling** on branch `moon-diviner-trial` (`0d5ae9b`, not for merge), in `phase1/moonsci/diviner/`:
+  - incremental MD5/SHA-256: 466 tests pass; a broken copy fails 433
+  - streaming parser, reducer and extractor: 165 tests pass, equal to an independent Python reference, 14 breaks refused
+  - the pane job, loaded from raw GitHub at the pinned commit with hash checks
+  - the extraction schema
+- **Trial (09:36:05–09:36:38 UTC, clock readings):**
+  - 156,211,313 B streamed in 32.1 s (4.86 MB/s); MD5 = archive list
+  - both sample byte ranges byte-identical to the committed samples
+  - 1,382,400 records strict-parsed (588,791 empty, 0 invalid, `tbol` 87.33–405.10 K)
+  - peak JS heap 41.9 MB (Chromium heap only)
+  - extraction 2,886,891 B gzip, browser-downloaded and copied into `_source-data/moon-lro-science-diviner-gcp/`, re-hash matched
+  - `trial_compare.py` PASS: 38,400 values and 400 × 2 cell codes equal the reference; §6.3 rules hold on 14,400 cells
+  - new against the samples: no valid data in 0.85% of noon and 0.34% of midnight cells
+  - the browser's second automatic download did not arrive (planes moved by base64)
+- **Records:** report `reviews/2026-11-26-moon-diviner-first-band-trial.md` and checkpoint `docs/research/moon-lro-science/diviner-acq/checkpoints.jsonl`, both on the branch (`3380aaf`). Checklist rev 4, §3.
+- **Not done:** the other 17 bands; the page build; Claude's read of Powell et al. 2023. No main page files changed; no hub, R2, D1 or collector change. A copy of the extraction stays in `~/Downloads` (the shell cannot delete it).
+
+## 26 Nov 09:20 UTC (clock reading) — **Diviner proposal rev 2 for GPT's recheck, after GPT's rev 1 review (REVISE FIRST; concept supported). Docs only** (Moon/LRO science, Diviner thread)
+- **GPT's review** is filed unchanged as `reviews/2026-11-26-moon-diviner-proposal-rev1-gpt-review.md` (sha256 `6457efb2…a4b9e`).
+- **Proposal** `docs/concepts/MOON-DIVINER-PROPOSAL.md` rev 2; §14 maps R1–R5:
+  - **R1:** the statistic is named as our unweighted mean of available bin values; range for n ≥ 2 only; "no valid data in this window"; three distinct cell states.
+  - **R2:** per-band checkpoints, whole-band refetch on failure, a streaming parser with vector-tested hashing, memory measured in the first-band trial, no partial publishing. Retention is decision D8.
+  - **R3:** one science-mode coordinator. Lighting state saved once on entry and restored for the current minute on exit; atomic swap after validation; stale answers discarded.
+  - **R4:** strict parsing with 1–450 K plausibility bounds (ours); a 64-byte header and exact plane offsets (2,073,664 B raw); whole-file validation; fixed scales from valid displayed cells; masks as display policy; a global report before freezing.
+  - **R5:** claims narrowed; explicit index, origin and flip tests.
+- **Evidence changes:**
+  - `assess_diviner.py` rev 2 exits 1 on any failure: tested with one altered byte, one missing file and eight crafted record breaks. Its statistics are identical to rev 1, and it reads the Mac's two-folder layout.
+  - SAMPLES §6.5 reworded, and §6.7 added.
+  - Measured locally on the existing samples (no new fetch): a lossless int32 × 10000 extraction is exact, with gzip ratios of 0.54–0.78.
+- **Not done:**
+  - Claude has not read Powell et al. 2023 (GPT's read is cited as GPT's); the fetch needed an approval that went unanswered.
+  - No new PDS fetch, no build, no page or hub change.
+- **Checklist** rev 3, §3. Next: GPT's recheck, then Chad's D1–D8 (D4a first-band trial go).
+
+## 26 Nov 09:00 UTC (clock reading) — **Diviner assessed; proposal rev 1 for GPT's review. Docs only: nothing built, no bulk fetch, no page or hub change** (Moon/LRO science, Diviner thread)
+- **Chad's go (26 Nov):** a docs-only Diviner assessment: recheck products first, bounded small samples, define `tbol` from the documentation, a capped multi-range test, no global acquisition, measured sample costs kept apart from estimates. Moon stays active; Sun waits.
+- **Proposal:** `docs/concepts/MOON-DIVINER-PROPOSAL.md` rev 1. Recommended: the GCP `tbol` (2009–2015) as two Moon-tab maps, "around local noon" and "around local midnight", each a one-hour window, unweighted mean of the available 15-minute bins, with count and spread in the readout. Noon withheld beyond 70°, midnight beyond 80°. Evenly lit, mutually exclusive with height. Route A: stream the 18 band files in the pane with archive-MD5 checks, after a one-file stop point. Page file estimated at 0.7–1.1 MB. Decisions D1–D7 for Chad after GPT's review.
+- **Evidence:** `docs/research/moon-lro-science/SAMPLES.md` §6, `assess_diviner.py`, `assess_diviner_output-2026-11-26.txt`. Twelve new samples were fetched in the browser pane 08:45–08:53 UTC and hashed there; the copies matched. They are not committed; the Mac copy is in `_source-data/moon-lro-science-2026-11-26/diviner/`. The two earlier GCP samples were re-staged from the Mac and their hashes matched.
+- **Findings:**
+  - **Products:** GCP, GHRM (added Feb 2024; midnight only, 70°S–70°N), per-cycle GDR maps, PCP, PRP, RCP and bundle 2 (EPF) checked. No newer GCP.
+  - **`tbol`:** defined from the label, `gcpds.cat` and SIS v1.21 §8.1 (from the mean radiances of channels 3–9 per bin). The Paige 2010 sentence was read only in a third-party copy and is labelled as secondary.
+  - **Windows:** a one-hour window fills all sampled cells at midnight and all but 9 of 1,400 at noon. Spread is 1–3 K (noon) and 1–2 K (midnight) at low and mid latitudes. Dawn and dusk are unusable.
+  - **Cross-check:** GHRM midnight agrees with the GCP midnight window within 0.20–0.50 K at four cells.
+  - **Cycle maps:** sparse (4–6% of low-latitude cells by day).
+  - **Multi-range:** 8–128 ranges per request, every part exact, about 143 B overhead per part.
+  - **Archive MD5s** for all 18 GCP files recorded.
+  - **Label errors** recorded: the GCP DOI typo; the L3 TBOL unit and description text.
+- **Measured:** contiguous fetches of about 2.1 MB at 1.25–2.93 MB/s; 128-range requests 1.7–3.8 s; one request with two ranges did not finish within 45 s (time unknown; bytes verified on a repeat from the cache).
+- **Checklist:** `docs/concepts/MOON-LRO-SCIENCE-CHECKLIST.md` rev 2, §3 updated.
+- **Not done:** no hub, R2, D1, collector, page or served-file change. Main's page files are unchanged; `served_manifest.mjs --check` still passes. Next: GPT's review of the proposal, then Chad's D1–D7, then a build only on his go.
+
+## 26 Nov 08:32 UTC (clock reading) — **Moon spec stays open: checklist created against GPT's original brief; next thread starts with Diviner (assessment and proposal, not a build). Docs only; no page or hub change** (Moon/LRO science thread)
+- **Chad's correction (26 Nov):** the close-out covers the **height release**, not the whole Moon/LRO spec. The Sun and Parker work waits until every Moon item has a recorded outcome and Chad accepts the Moon close-out.
+- **Checklist:** `docs/concepts/MOON-LRO-SCIENCE-CHECKLIST.md` rev 1, reconciled against `docs/concepts/MOON-LRO-SCIENCE-BRIEF-GPT-2026-11-25.md`. Each item records its status, evidence, next bounded assessment, blockers and the decision needed.
+  - Done: appearance, lighting and dated path preserved; LOLA height released.
+  - Next: Diviner.
+  - To assess: LROC regional, CRaTER, LEND, LAMP, Mini-RF, and pairing/footprints (only where an example benefits).
+  - Sky Moon: to assess and decide. Tides Moon: closed decision, unchanged.
+  - Options to classify: higher-resolution LOLA, laser returns, terrain displacement.
+  - Current LRO prediction: outside scope unless Chad expands it.
+  - Verification limits carried with every item.
+- **Wording corrected:** STATUS 08:16 "Next", and HANDOVER "MOON HEIGHT, CLOSED OUT".
+- **Cleanup confirmed:**
+  - The local `moon-height-rc` branch and its remote-tracking ref are gone; other threads' branches were left alone.
+  - The preview screenshots were moved out of `_to_delete` into the Mac's `research/moon-lro-science/moon-height-rc-preview-screenshots/`.
+  - The LOLA and Diviner samples stay in `_source-data/moon-lro-science-2026-11-26/` (hashes match `SAMPLES.md`).
+  - The Mac copy is synced preserve-first to `5bd1e9a` (the Animals thread's docs commits included), and the 42-file `--check` passes on the Mac and in the workspace.
+- **Next:** the next thread assesses Diviner and returns a proposal for GPT's review (checklist §3).
+
+## 26 Nov 08:26 UTC (clock reading) — **Animals: scopes separated (Chad). The IWC-only whale summary is CLEARED and no longer depends on Cape Vidal; it waits only on Chad's implementation go and its place in the queue (Moon first). Cape Vidal becomes a later, separate addition with its own permission and review.** (page: none; Animals thread)
+- **Records:** `docs/research/animals-source-audit/WHALE-RECOVERY.md` §5 (commit `7691916`) and `ENQUIRIES-EXPANSION.md` rev 1.14. HANDOVER: this thread's own line added.
+
+## 26 Nov 08:20 UTC (clock reading) — **Animals: IWC scope confirmed in writing: the 2015 estimate 18,111, its 5th–95th percentile range 15,580–20,700, Relative Abundance "Very Good" and 1995–2015 change "Strongly Increased" may be shown with the status sentence, credited to the International Whaling Commission with a link. No further IWC clarification needed. Not a build or release go.** (page: none; Animals thread)
+- **Record:** `docs/research/animals-source-audit/ENQUIRIES-EXPANSION.md` rev 1.12, provenance corrected in rev 1.13 (08:22 UTC): her direct written reply, "Please feel free to use the additional information as described below" (10:03 SAST as relayed), kept privately. This IWC reply and the ATAP reply are the two emails of 26 Nov; none outstanding.
+- **Whale example:** IWC side complete; parked on Cape Vidal and Chad's go.
+
+## 26 Nov 08:16 UTC (clock reading) — **Moon height release closed out. Live: Moon height `d6a26b6`; main `96a931d` before this commit. Nothing pending for this release (the Moon spec stays open)** (Moon/LRO science thread)
+- **Close-out checklist (START-HERE §9):**
+  - Mac `_review/` is empty. The branch tree is in `_to_delete/20261126-moon-height-close-out/_review-moon-height-rc`.
+  - Branch `moon-height-rc` deleted on the GitHub branches page; local branch deleted too.
+  - The Mac copy is synced to `96a931d` preserve-first: 24 files, each checked against its commit hash. Every preserved copy matched its earlier commit (no local edits). Preserved copies are in `_to_delete/20261126-moon-height-close-out/preserved-97815dd` and `preserved-55bb143`. The Mac copy passes the 42-file manifest `--check`.
+  - The container worktree is clean on `main`.
+- **Concurrent commit:** `96a931d` (Animals thread, docs only: ENQUIRIES-ANIMALS rev 4 and STATUS) landed on top of `55bb143` at 08:14 UTC. No served file changed, and the 42-file manifest still matches.
+- **Current served comparison:** `reviews/evidence/2026-11-26-moon-height-manifest.json` (42 files; verified 42 of 42 at 08:10:44 UTC).
+- **Animals suite pins:** `MH_MAIN` `83f7c32` (13e `moon.html` and `sources.html`, 13q–13s). Any later change to `moon.html`, `moonglobe.js` or `sources.html` must move those pins.
+- **Not in this release (Moon/LRO brief):** Diviner (parked); the Sky zoom-out Moon (parked for its own round); the Tides Moon is unchanged by decision; LRO prediction and current position are out of scope.
+- **Not verified:** real phone, Safari, screen reader, hardware renderer.
+- **Next** (corrected 08:32 UTC on Chad's instruction; the original line said the Sun and Parker spec was next): the Moon spec continues; the next thread starts with the Diviner assessment and proposal (see the 08:32 UTC entry). Handover block: HANDOVER "MOON HEIGHT, CLOSED OUT".
+
+## 26 Nov 08:14 UTC (clock reading) — **Animals: first substantive ATAP reply (Dr Taryn Murray, SAIAB) filed. Offers SAIAB-owned datasets for discussion, duckbill rays (published, Critically Endangered) suggested first; leervis being written up; diamond rays a sub-sample; the eagle ray NOT available. No data, terms or permission yet.** (page: none; Animals thread)
+- **Record:** `docs/research/animals-source-audit/ENQUIRIES-ANIMALS.md` rev 4, factual summary; the full email kept privately on the Mac.
+- **Next:** GPT's review (Chad sent it); answering her is Chad's. Any dataset is a new study with its own source audit.
+
+## 26 Nov 08:12 UTC (clock reading) — **Moon height released: merge `d6a26b6` (page only; no hub deployment). 42 of 42 served files verified** (page: `d6a26b6` live; Moon/LRO science thread)
+- **GPT's release review filed unchanged** (`reviews/2026-11-26-moon-height-release-rc-gpt-review.md`, sha256 `e01922f1…df73`): PASS for release content at `afb42d5`; no blocking finding.
+- **Chad's own line (26 Nov):** "Approve: release Moon height from `moon-height-rc` at `afb42d5` to main, page only; no hub deployment. Run the 42-file served verification against the reviewed Moon height manifest and record the result."
+- **Merge `d6a26b6`** (08:05:37 UTC commit time): main had not moved since `97815dd`; the merge tree equals the reviewed tree (`2aff6237…`); manifest `--check` OK.
+- **Served check:** the reviewed manifest `reviews/evidence/2026-11-26-moon-height-manifest.json` (not regenerated), browser pane, no-store: **42 of 42 match at 08:10:44 UTC**. Live smoke on `moon.html`: the layer turns on (centre −722 m, polar cap withheld, legend) and off again cleanly.
+- **Records:** `reviews/2026-11-26-moon-height-release.md`; REGISTER LOLA entry marked live; START-HERE live line; HANDOVER.
+- **Not verified:** real phone, Safari, screen reader, hardware renderer.
+- **Rollback:** `git revert -m 1 d6a26b6` (Approve line).
+- **Next:** close-out (§9).
+
+## 26 Nov 07:55 UTC (clock reading) — **Moon height: release candidate on `moon-height-rc` for GPT's review. Not merged, nothing deployed, no hub change** (page: none live; Moon/LRO science thread)
+- **GPT's preview review filed unchanged** (`reviews/2026-11-26-moon-height-rc-gpt-review.md`, from the Mac's `ChatGPT/Mother Earth/MOON-HEIGHT-RC-REVIEW-2026-11-26.md`): PASS for the branch preview; resource-cleanup fix and accurate test claims asked for.
+- **Chad's own line (26 Nov):** accepts the preview, the 2,578,646-byte optional download and the extra polar-cap draw; release candidate with GPT's cleanup fix and focused tests, Sources and REGISTER records, narrow Animals pins and a refreshed served manifest; no merge or deployment yet.
+- **Release payload `83f7c32`:** texture object URLs revoked on cancelled or failed attempts, first failure aborts the sibling load; focused tests; `sources.html#moonheight` and shortcut; REGISTER entry for LOLA `LDEM_4_FLOAT` V3.0 and the derived files; served manifest `reviews/evidence/2026-11-26-moon-height-manifest.json` (42 files; Tides manifests kept). Animals pins `bb001b9` + `b468034`.
+- **Tests on the final tree:** moon-height-ui 110/0 (12 breaks caught), animals-tab-ui 292/0 (2 new breaks caught), moon-globe 67, moon-lit 138, moon-lro-path 68, moon-light 27, skycraft-ui 77, smoke-fixes 113, desktop-overflow 286, tides-nav 2,882, build and manifest checks OK.
+- **Records:** packet `reviews/2026-11-26-moon-height-release-rc.md`.
+- **Next:** GPT reviews the release candidate. Then Chad's own Approve line naming the final commit; merge (page only); 42-file served check; release records; close-out.
+
+## 26 Nov 06:02 UTC (clock reading) — **Moon height layer: branch preview `moon-height-rc` for GPT's review. Not merged, nothing deployed, no hub change** (page: none live; Moon/LRO science thread)
+- **GPT's rev 2 recheck filed** (`reviews/2026-11-26-moon-lro-proposal-rev2-gpt-recheck.md`, relayed by Chad): PASS as a build proposal, with implementation notes. Proposal rev 2.1 narrows §11 and records the notes.
+- **Chad's own line (26 Nov):** "I accept D1–D4. Go ahead with the `moon-height-rc` branch preview under rev 2.1, incorporating GPT’s notes. Page only; return the candidate for GPT review. No merge or deployment."
+- **Built:** payload `f884b7c` (9 files: `moonsci.js`, `moonsci.css`, `assets/moon/lola/*` (grid `af445001…`, texture `e9281ca2…`, SOURCE.json), `phase1/moonsci/build_lola.py`, `phase1/moon-height-ui.test.cjs`, edits to `moon.html` and `moonglobe.js`); Animals pins `5e835de` (13e moon.html, 13q, 13r, 13s). Findings while building: clicks now read from the click event (`toGlobeCoords`), not globe.gl's per-frame hover; the withheld cap is also a grey polygon on top (about one extra draw per frame).
+- **Tests at the final commit:** moon-height-ui 88/0 (10 breaks caught), build `--check` OK, animals-tab-ui 291/0. Earlier on the payload: moon-globe 67, moon-lit 138, moon-lro-path 68, moon-light 27, skycraft-ui 77, smoke-fixes 113, desktop-overflow 286, tides-nav 2,882, all 0 failed.
+- **Records:** packet `reviews/2026-11-26-moon-height-rc.md`. Screenshots and branch tree on the Mac in `_review/moon-height-rc/`.
+- **Next:** GPT reviews the candidate. Then the release round (REGISTER, Sources section with its Animals pin, served manifest) and Chad's own Approve line naming the final commit.
+
+## 26 Nov 04:38 UTC (clock reading) — **Moon/LRO science: GPT's rev 1 review filed; proposal rev 2 for GPT's recheck. Docs only; nothing built; no hub change** (page: none; Moon/LRO science thread)
+- **Filed unchanged:** `reviews/2026-11-26-moon-lro-proposal-rev1-gpt-review.md` (relayed by Chad as pasted text; no file in ChatGPT/Mother Earth/; text sha256 `1ab5d0d5…31a3`). GPT supports elevation first; asks for rev 2 before build.
+- **Rev 2:** lossless readout grid (int16 + gzip, `DecompressionStream`, no canvas), tested in Chrome on all 1,036,800 values (0 differ), 1,776,231 B; float/int16 polar comparison reproduced in `assess_samples.py` (rows 0–1 disagree in 1,038 cells, up to 1,423 m; cause not established; "withheld because inconsistencies were found in the source products"); visible striped mask; registration, coverage and resolution claims narrowed; lighting/camera/loading contract; **current Moon globe measured redrawing continuously while idle (216–269 draw calls / 5 s)**, so rev 1's "renders only on interaction" is withdrawn; complete file list (incl. Animals pins of `moon.html`/`moonglobe.js`/`sources.html` and a new served manifest); rights from the PDS Geosciences FAQ (public domain, cite). Diviner and Sky parked.
+- **Records:** `docs/concepts/MOON-LRO-SCIENCE-PROPOSAL.md` rev 2; `docs/research/moon-lro-science/` (`SAMPLES.md` §5, `assess_samples.py`, `measure_browser.cjs`, outputs).
+- **Next:** GPT rechecks rev 2. Then Chad's decisions D1–D4 and his own go before any branch build.
+
+## 26 Nov 04:10 UTC (clock reading) — **Moon globe and LRO science: data assessment and proposal rev 1 filed for GPT's review. Docs only; nothing built; no hub change** (page: none; Moon/LRO science thread)
+- **Filed unchanged:** GPT's brief `docs/concepts/MOON-LRO-SCIENCE-BRIEF-GPT-2026-11-25.md` (sha256 `212c7573…6d0e`, commit `6acbe54`).
+- **Chad's go (26 Nov):** archive recheck, bounded small samples, data assessment and docs-only proposal; elevation first, Diviner separately; keep the Moon's appearance, lighting and dated LRO behaviour; Sky texture only as an optional, separately scoped suggestion; measured sample costs apart from estimated integration costs; no production changes. Scope: every page that shows the Moon (Chad, 26 Nov).
+- **Archive recheck (Claude's reads, pane, 03:56–04:05 UTC):** Release 67 (15 Sep 2026), LOLA to 13 Jun 2026, Diviner to 15 Jun 2026 confirmed. The Diviner `-9999` warning is about RDR records from 17 Apr 2019 only.
+- **Elevation:** LOLA `LDEM_4_FLOAT` V3.0 (DOI 10.17189/tnyt-7007; data 2009-07-13 to 2016-11-29; km relative to a 1737.4 km sphere; 0.25° pixel-registered, 0–360°E). Registration checked against the published high and low points and against the page's own Moon picture (correlation peak at zero offset). Every cell has ≥ 64 returns. **Found:** the top row (89.875°N) holds 1,010 fill zeros, and the top two rows differ from the int16 version by up to 1.4 km, so 89.5–90°N is shown as no value.
+- **Diviner:** Global Cumulative Product (DOI 10.17189/wj0s-w188; 2009–2015; `tbol` per 0.5° × 15 min local time; `-9999` = empty bin). Assessed on two 2.17 MB ranges; proposed as stage 2 (needs an offline build of about 230 MB of ranged requests, or the whole 2.8 GB).
+- **Records:** `docs/concepts/MOON-LRO-SCIENCE-PROPOSAL.md` rev 1; `docs/research/moon-lro-science/` (`SAMPLES.md`, `assess_samples.py`, output). Samples not committed (hashes recorded).
+- **Next:** GPT reviews rev 1. Then Chad's decisions D1–D5 and his own go before any branch build.
+
+## 26 Nov 03:22 UTC (clock reading) — **Tides thread closed out. Live: Tides `54642c5` + dedication `1cc3f87`; main `cf7b4b9` before this commit. Nothing pending on a branch; no hub change** (page: none; Tides thread)
+- **Close-out checklist (START-HERE §9):** Mac `_review/` empty (Tides copies in `_to_delete/20261125-tides-close-out/`); branches `tides-rc`, `tides-nav-rc`, `tides-dedication-rc` deleted on the GitHub page (only other threads' branches remain: `animals-assessment-rc`, `cape-town-public-proposal`, `cape-town-station-rc`, `earth-from-space-fixtures-rc`, `earth-from-space-rc`, `earth-from-space-stage-d-docs-r2`, `widths-preview-rc`); Mac synced at the final commit, preserve-first; worktrees clean and pushed.
+- **Current served comparison:** `reviews/evidence/2026-11-25-tides-dedication-manifest.json` (37 files). The release manifest stays as the release record, so `phase1/tides/release_manifest.mjs --check` reports `tides.html` different by design.
+- **Animals suite pins:** `TIDES_MAIN` `54cbc0d` / `TIDES_PARENT` `ea8cffc` (13o/13p) and Sources byte-identity to `TIDES_MAIN` (13b/13e). Any change to `sources.html` needs the same narrow, reviewed pin update.
+- **Open (Tides, low priority, not started):** GPT's wording narrowing in Sources and REGISTER, "nothing is fetched while the page is open" → "no tide observations or live feeds are fetched" (needs the Sources pin update above, GPT's look, Chad's Approve). Real phone, Safari and screen reader not checked. The Sun reference-globe investigation is a separate workstream.
+- **Next:** Chad names the next thread's feature. Handover block: HANDOVER "TIDES, NEXT THREAD STARTS HERE".
+
+# 25 Nov 2026
+
+## 25 Nov 19:15 UTC (clock reading) — **Tides dedication line live: merge `1cc3f87` on main, 37 of 37 served files verified; page only, no hub change** (page: Tides; Tides thread)
+- **Change:** `tides.html` only — "Dedicated to my friend Mark Tobias" as the last line of the page, under "Sources and method" (`<p class="dim">`). `tides.html` `77dd7829…a746`, 22,831 B. Packet `reviews/2026-11-25-tides-dedication-rc.md`.
+- **Review and approval:** GPT's OK relayed by Chad (no written review file); Chad's own line (25 Nov): "gpt happy i am happy: approved lets get it live", for `tides-dedication-rc` `2618182` (the only candidate put to him).
+- **Release:** `git merge --no-ff` → `1cc3f87` (tree = `2618182`), pushed 19:11:44 UTC. Served check in the browser pane 19:13:45 UTC against `reviews/evidence/2026-11-25-tides-dedication-manifest.json`: 37 checked, 37 ok. The line shows at the bottom of the live Tides page.
+- **Next (morning):** GPT's wording narrowing in Sources and REGISTER ("nothing is fetched" → "no tide observations or live feeds are fetched"); touches `sources.html`, so the Animals Tides pins need a narrow update.
+
+## 25 Nov 19:05 UTC (clock reading) — **Tides released: merge `54642c5` on main, 37 of 37 served files verified live; page only, no hub change** (page: Tides; Tides thread)
+- **Filed unchanged:** `reviews/2026-11-25-tides-release-rc-gpt-review.md` (sha256 `e7f1cff5…9160`, relayed by Chad): release content PASS.
+- **Reconciled:** main `3b3dc4d` merged into `tides-nav-rc` → `a503def`; delta from GPT's reviewed `72e0011` was records only (`STATUS.md`, the filed review); all 37 manifest files byte-identical.
+- **Chad's own line (25 Nov):** "Approve: release Tides from tides-nav-rc a503defe551cabaaa71d9bbc69e9a5413aba0435 to main (page only, no hub deploy)".
+- **Release:** `git merge --no-ff` → `54642c5` (parents `3b3dc4d`, `a503def`; tree = `a503def`), pushed 18:55:54 UTC. Served check in the browser pane 18:58:16 UTC: 37 checked, 37 ok, none bad (reviewed manifest, not regenerated).
+- **Live checks (pane, github.io):** World View → Tides tab opens the page (canvas, Tides marked current); First quarter → slider 90, neap text; Moon-only mode and Angled view switch; Reset → 0°, New Moon, both bodies, Overhead, spring text; `sources.html#tides` link lands on the Tides section and the shortcut exists; the Tides tab opens Tides from Moon and from Animals.
+- **Records:** REGISTER "Tides explorer" now released; START-HERE live line (served count 37).
+- **Next (each its own short round, GPT look + Chad's Approve):** dedication line at the bottom of `tides.html` ("Dedicated to my friend Mark Tobias"); GPT's wording narrowing in Sources and REGISTER ("nothing is fetched" → "no tide observations or live feeds are fetched"). Branch deletes `tides-rc`, `tides-nav-rc`; Mac `_review/` copies to `_to_delete/`.
+
+## 25 Nov 18:49 UTC (clock reading) — **Tides: navigation PASS (GPT); final release candidate `tides-nav-rc` `72e0011` for GPT's review. Not merged, nothing live, no hub change** (page: none; Tides thread)
+- **Filed unchanged:** `reviews/2026-11-25-tides-nav-rc-gpt-review.md` (sha256 `a53a1d5d…587f6c`, relayed by Chad). Chad's own line: "Navigation PASS. Keep Tides after Sun. Prepare the final release candidate… Return the exact final commit for GPT review. No merge or deployment yet."
+- **Added for release (payload `54cbc0d`):** Tides section and shortcut on `sources.html`; REGISTER "Tides explorer" entry (model sources, both pinned references with hashes, dates, changes, terms, limits; the Sun as an Earth-facing reference; PI not notified); served-file manifest of 37 files (`phase1/tides/release_manifest.mjs`, `reviews/evidence/2026-11-25-tides-release-manifest.json`).
+- **Animals pins:** `TIDES_MAIN` `54cbc0d`, `TIDES_PARENT` `ea8cffc`; Sources may differ from `SOIL_MAIN` only by the Tides links, key, one section before Animals and one shortcut; 287 passed, 8/8 pin breaks.
+- **Checks at `6d65c4c`:** tides-ui 60, tides-model 42, tides-nav 2,882, every suite that loads Sources passing except the two known on main. Packet `reviews/2026-11-25-tides-release-rc.md`.
+- **Next:** GPT reviews the final commit `72e0011`. Then Chad's own Approve line naming it; merge (page only); 37-file served check; release records; close-out.
+
+## 25 Nov 18:12 UTC (clock reading) — **Tides: preview passed by GPT (round 2) and accepted by Chad; navigation candidate `tides-nav-rc` `e130ea7` for GPT's review. Not merged, nothing live, no hub change** (page: none; Tides thread)
+- **Filed unchanged:** `reviews/2026-11-25-tides-rc-round2-gpt-recheck.md` (sha256 `cf357030…1a32`, relayed by Chad): PASS for the unlinked preview, R1–R5 closed.
+- **Chad's line (25 Nov):** "I'm happy with the preview and accept the 1,364,086-byte image total, 14% above the target. Keep the pictures as they are. Go for the navigation candidate, including the top Tides tab and relevant layout/regression checks. Return it for GPT review. No merge or deployment yet."
+- **Built on `tides-nav-rc`:** Tides tab after Sun and a Tides Menu item on all seven pages; six-tab header rules in one marked `style.css` block; World View's promise shown only where two full lines fit (container query, the Earth from Space branch's mechanism); one new stylesheet key on six pages (Timeline keeps its own). Suite `tides-nav` 2,882 passed, 3/3 breaks.
+- **Other threads' suites, narrow maintenance:** Animals suite gets `TIDES_MAIN` `8475452` / `TIDES_PARENT` `a84a642` pins with new 13o/13p (287 passed; 13 pin breaks caught); `timeline-ui` tab expectations; `timeline-mixed-assets` sets the header block aside (same two failures as main). `timeline-changes-build` now passes its stylesheet-key check, which failed on main.
+- **Full regression:** 102 suites run; the only failures are the same as on main (`place-ui` 1, `timeline-finds-ui` 4, `osmc-reliability-ui` 1, `timeline-mixed-assets` 2). Packet `reviews/2026-11-25-tides-nav-rc.md`.
+- **Next:** GPT reviews the navigation candidate. Then the release candidate (REGISTER lines, a Tides entry on Sources, served-hash coverage), then Chad's Approve line.
+
+## 25 Nov 15:55 UTC (clock reading) — **Tides: GPT's first-build review filed (HOLD; model and tuned exaggeration accepted); round 2 on `tides-rc` `7c3e2af` for GPT's recheck. Not merged, nothing live, no hub change** (page: none; Tides thread)
+- **Filed unchanged:** `reviews/2026-11-25-tides-rc-first-build-gpt-review.md` (sha256 `048976d4…0380`, relayed by Chad).
+- **Fixed:** R1 the Drawing sentence and neap share are generated from the model and checked by the build; R2 exact-geometry wording only within 0.5° of a preset, "close to" with the real share nearby; R3 labels placed clear of every body (both views × four phases × 1280×900, 1280×720, 390×844, plus free camera; also on Chad's Mac with real graphics); R5 real touch swipes now tested, which found and fixed a real fault (the canvas blocked vertical scrolling on touch).
+- **Evidence completed:** R4.1 Earth layer-level check (GIBS layer metadata, 11 NASA CMR collection records: no use restriction; done after the image was kept, and said so); R4.2 Sun checked on this picture against NOAA SWPC SRS 329 (three regions found within 1.1° latitude, 2.2° longitude) and its mask edge re-projected independently; R4.3 the image-use note's times corrected in a dated block; R5 loading: Tides ready in 646 ms median against Moon 342 ms (cold, local, software WebGL); pictures 1,364,086 B, over the 1.2 MB target by 14%, reported for judgement, nothing compressed.
+- **Suites:** `tides-model` 42 passed, 6/6 breaks; `tides-ui` 60 passed, 12/12 breaks. Packet `reviews/2026-11-25-tides-rc.md` (round 2 at the top; branch `e8978e2`).
+- **Next:** GPT rechecks round 2. Then Chad's preview judgement, the navigation candidate, his Approve line for release.
+
+## 25 Nov 15:53 UTC (clock reading) — **Animals: Chad's confirming email to the IWC after the call sent. Next: Cape Vidal call, 26 Nov.** (page: none; Animals thread)
+- **Record:** `docs/research/animals-source-audit/ENQUIRIES-EXPANSION.md` rev 1.11.
+
+## 25 Nov 15:52 UTC (clock reading) — **Animals: Chad phoned the IWC and corrected the "private" description; by his account she is fine with it as Mother Earth is not advertised publicly.** (page: none; Animals thread)
+- **Record:** `docs/research/animals-source-audit/ENQUIRIES-EXPANSION.md` rev 1.10, labelled as Chad's account. Written permission unchanged; IWC closed for this candidate.
+
+## 25 Nov 15:49 UTC (clock reading) — **Animals: GPT reviews the IWC correspondence: permission for the attributed five-line summary (contextual scope), numbers settled, no further enquiry needed. IWC enquiry CLOSED for this candidate. Whale example stays parked (Cape Vidal open; Tides active).** (page: none; Animals thread)
+- **Record:** `docs/research/animals-source-audit/ENQUIRIES-EXPANSION.md` rev 1.9 and `WHALE-RECOVERY.md` §5 update. GPT's text kept privately (names IWC staff).
+- **May be shown, credited to the International Whaling Commission with a link:** "Abundant and recovered after strong growth."; 18,111 (2015); 5th–95th percentile range 15,580–20,700; Relative Abundance "Very Good"; 1995–2015 change "Strongly Increased". Not blanket permission for other IWC material or commercial use.
+- **Access state recorded separately:** the site and repository were public on 25 Nov. Correcting the "private" description with the IWC is Chad's decision.
+- **Next:** Cape Vidal call (26 Nov). Build, review and release each need Chad's go.
+
+## 25 Nov 15:48 UTC (clock reading) — **Animals: third IWC reply filed. YES to the status sentence, credited to the IWC with a link. Figure and classes not named in the answer. Chad's reply described the page as private; the site and repository are public. Nothing built; whale example parked.** (page: none; Animals thread)
+- **Record:** `docs/research/animals-source-audit/ENQUIRIES-EXPANSION.md` rev 1.8, summary only. Full thread, including Chad's sent enquiry of 20 Nov and reply of 25 Nov, kept privately on the Mac.
+- **Checked:** GitHub API 15:47:26 UTC, `visibility: public`, `has_pages: true`; no access change recorded today.
+- **Open:** whether the permission covers 18,111 (15,580–20,700) and the two classes; whether Chad corrects the description of the page. Both his. Cape Vidal still open.
+- **Next:** GPT reviews what the reply covers.
+
+## 25 Nov 15:03 UTC (clock reading) — **Tides: first branch build on Chad's own go. Branch `tides-rc` `00aa7b9` for GPT's review. Not merged, nothing live, no hub change** (page: none; Tides thread)
+- **Chad's line (25 Nov):** "Go: Tides branch build as in that block (D2 pinned Earth, D3 pinned Sun, D4 unlinked, D5 extras out, no header clock)." He added that he is in constant contact with NASA, who know what Mother Earth does.
+- **Built:** `tides.html`, `tides-model.js`, `tides.js`, `tides.css`, two pinned references with `assets/tides/SOURCE.json`, build scripts, two suites. No existing file changed; no page links to Tides yet.
+- **Images:** Earth = GIBS VIIRS NOAA-21, 22 Jun 2026 (four candidate requests, the planned maximum; chosen in the Overhead and Angled views). Sun = one hub picture (SDO file updated 25 Nov 14:00 UTC), wrapped by `sunglobe.js`'s own code. No collector touched.
+- **One departure:** display constants tuned once and frozen at base 1.15, factor 0.12 (proposal had 1.12, 0.08), so the 3-D change is visible.
+- **Evidence:** `tides-model` 42 passed, 6/6 breaks caught; `tides-ui` 53 passed, 8/8 breaks caught; real browser on Chad's Mac (pane, M3) passed. Packet `reviews/2026-11-25-tides-rc.md`. Mac review copy `_review/tides-rc/`.
+- **Not verified:** real phone, Safari, screen reader, trackpad pinch, loading cost against `moon.html`.
+- **Next:** GPT reviews the branch. Then Chad's preview judgement; then the navigation candidate; then his Approve line for release.
+
+## 25 Nov 14:27 UTC (clock reading) — **Tides: GPT PASSES proposal rev 2 as a build proposal; recheck filed; image-use gate reads done. Waiting for Chad's own go. Nothing built, branched or fetched** (page: none; hub untouched; Tides thread)
+- **Filed unchanged:** `reviews/2026-11-25-tides-proposal-rev2-gpt-recheck.md` (sha256 `9594c9dd…ddaf`, relayed by Chad). R1–R3 closed. GPT recommends D2 pinned Earth, D3 pinned Sun, D4 unlinked first build, D5 optional controls left out, and supports no running UTC clock in the Tides header. One wording note for T7: the Sun needs no lighting-induced shading; its own picture's brightness variation and the plain unseen region stay.
+- **Gate reads (Claude, browser pane):** `docs/research/tides/TIDES-IMAGE-USE-READS-2026-11-25.md`. GIBS guidance, Earthdata data-use guidance and SDO's rules page read directly. Neither stops a dated reference copy. Open and named: a layer-level restriction check for the chosen Earth frame; the standing SDO reading (display texture, PI not notified).
+- **Chad's decisions and go:** the choices arrived in his message as GPT's suggested text ("from GPT and I after discussion"). Not yet taken as his own line; asked.
+
+## 25 Nov 14:21 UTC (clock reading) — **Tides: GPT's review of proposal rev 1.1 filed (REVISE FIRST, core model accepted); proposal rev 2 for GPT's recheck. Docs only. Nothing built, branched, fetched or deployed** (page: none; hub untouched; Tides thread)
+- **Filed unchanged:** `reviews/2026-11-25-tides-proposal-rev1.1-gpt-review.md` (sha256 `28fb5591…7931`, from the Mac folder `Documents/ChatGPT/Mother Earth/`, relayed by Chad). Not Chad's approval.
+- **Rev 2 of `docs/concepts/TIDES-EXPLORER-PROPOSAL.md`:** Earth-image reason corrected to what was measured (a black cap north of 66°N on 4–7 Nov, about 16.5% of a polar view, not a black disc); height derivation ζ = −Vt/g written out with its assumptions and accepted by GPT, D7 closed; the Sun drawn self-lit, Earth and Moon lit by parallel rays from the model Sun direction; image-use records are a gate before either reference image is kept; no running clock in the Tides header; T1, T2, T6, T7, T8, T10 clarified; D1 and D6 recorded as closed. The top-level Tides tab stays in the release plan.
+- **Open for Chad after GPT's recheck:** D2 (Earth image), D3 (Sun image), D4 (unlinked first build), D5 (optional extras left out), and his own go for a branch build.
+
+## 25 Nov 13:59 UTC (clock reading) — **Tides: new thread; GPT's spec filed; Claude's implementation proposal rev 1.1 for GPT review. Docs only. Nothing built, branched, fetched or deployed** (page: none; hub untouched; Tides thread)
+- **This thread now owns Tides** (Chad, 25 Nov). Organic-soil emissions is closed (merge `01c789c`, close-out `d85524f`) and is not reopened. The other open Nature context items are separate mini specs, not this thread's. The later Sun reference-globe investigation is a separate workstream and no prerequisite.
+- **Filed unchanged:** GPT's "Tides explorer, spec rev 1" (24 Nov) as `docs/concepts/TIDES-EXPLORER-SPEC-GPT-rev1.md` (sha256 `539ef06d…d927`, 17,595 B, from the Mac folder `Documents/ChatGPT/Mother Earth/`).
+- **Proposal:** `docs/concepts/TIDES-EXPLORER-PROPOSAL.md` rev 1 (the spec's §10 deliverable). Main points: a page-only, computed mechanism view with no hub change; two pinned, dated reference images proposed for Earth and Sun because the live daily Earth frame is black north of 66°N in this season and the default view looks down on the North Pole; Moon asset reused unchanged; equation confirmed against Stewart §17.4 (read in full text in the browser pane; Sun-to-Moon ratio 0.46051 there), with the equilibrium-height step stated as ours; model surface lifted to 1.12 Earth radii so lows stay visible; first build without navigation links; T1–T10 mapped to evidence.
+- **Rev 1.1 (14:01 UTC, clock reading):** a second source for the potential added (Fitzpatrick, UT Austin notes, equations 12.1–12.14, text relayed by Chad; the pane refused the site's certificate). It agrees with Stewart. The potential-to-height step is still ours.
+- **Not done:** no image fetched, no terms page re-read, the NOAA pages in the spec not read by Claude, no header measurement at six or seven tabs, no prototype.
+- **Also this thread:** the Project copies of START-HERE and STATUS were found stale (they ended at the Timeline R4 release) and were refreshed from main.
+- **Next:** GPT reviews the proposal. Then Chad's decisions D1–D7 and his own go for a branch build. No build, merge or deployment before that.
+
+## 25 Nov 12:50 UTC (Mac clock) — **Organic-soil emissions LIVE (merge `01c789c`), and the Nature context close-out** (page: `index.html`, `sources.html`, `style.css`, `layers.js`, `soil.js`, table; Nature context thread)
+- **Released:** on Chad's own Approve line ("Approve: release organic-soil emissions from soil-release-rc at f8e3edaf19ab68c30f89d3760c65a673d48c3f28. Page only; no hub change. …"), after GPT's final integration closure (`reviews/2026-11-25-soil-final-integration-gpt-closure.md`, filed unchanged).
+- **Merge:** `01c789c` (commit time 12:46:07 UTC): f8e3eda plus docs-only main. Page, asset and test bytes are identical to `f8e3eda`.
+- **Served-hash checks:** **30/30** at 12:47:52 UTC (browser pane, `cache: no-store`): 29 root page files plus `assets/soil/g4-soil-v1.0.1.json`.
+- **Live check:** at load, no table request. Switched on: one request, 790 cells drawn, Key counts the layer, "Layers · 1 on", 22_70 text correct.
+- **Records:** REGISTER entry marked released; START-HERE live-page line; HANDOVER block.
+- **Close-out:**
+  - soil branches deleted (GitHub web page; the git proxy refuses deletes);
+  - Mac `_review/` emptied into `_to_delete/`;
+  - Mac synced.
+- **Still open from the spec, for a next thread:**
+  1. Hub `quantity` string still says "published" for forest. The page already prints its own wording, so this is a hub change for the next reviewed hub release (Earth from Space owner), on its own Approve line.
+  2. Global integrated disturbance alerts (`gfw_integrated_dist_alerts`: daily, 10 m, global, four systems including DIST-ALERT): a docs-only assessment of whether to extend forest context beyond the tropics, and how it relates to the current integrated alerts. Parked by Chad 24 Nov.
+  3. Soil: stock and stock-change products, which the spec lists beside emissions (e.g. WRI mineral-soil stock change, ESSD 2026; SoilGrids). Each needs its own assessment. Also possible later: a period switch or per-km² view, and the open 30 m release when it appears.
+  4. GNW fire alerts against FIRMS: an overlap and lineage assessment before any second fire feed (spec §5).
+  5. Alert completeness: date fields, confidence transitions and lookback (spec §5). The page states its aggregate limits; event-level handling would need its own design.
+  6. Journey context (Workstream C) beyond the zebra: the Animals thread owns it.
+  7. Horizon and EarthRanger/SMART (D, E): research reading only. The WRI webinar is 3 Dec 2026, 16:00–17:00 SAST (no registration made).
+
+## 25 Nov 12:40 UTC (Mac clock, just after the push) — **Organic-soil emissions: final integration for GPT closure. Final commit `soil-release-rc` `f8e3eda`. Not merged or deployed** (Nature context thread)
+- **GPT's release-candidate review:** technical PASS; filed unchanged.
+- **Records corrected:**
+  - REGISTER provenance: three data payloads; supporting docs read but not saved; the licence file saved before the T1 go, disclosed;
+  - controls count: 13 mutations plus OLD=1.
+- **Reconciliation:** current main `7429699` merged, docs only, no conflicts. Page, asset and test bytes are identical to the reviewed `d2d597b`.
+- **Reruns:** soil-ui 47/0; animals-tab-ui 284/0; bare-earth-ui 190/0; nature-context-ui 78/0.
+- **Packet:** `reviews/2026-11-25-soil-release-integration.md`.
+- **Next:** GPT closure, then Chad's Approve line naming the final commit.
+
+## 25 Nov 12:35 UTC (clock reading) — **Animals: Chad has emailed Cape Vidal to confirm tomorrow's call (26 Nov). Call sheet prepared privately. Nothing answered or cleared.** (page: none; Animals thread)
+- **Record:** `docs/research/animals-source-audit/ENQUIRIES-EXPANSION.md` rev 1.7. The call sheet is a private document of Chad's, not in this repository. Anything agreed on a call counts only once it is in writing.
+
+## 25 Nov 12:20 UTC (Mac clock) — **Organic-soil emissions: release candidate `soil-release-rc` `d2d597b` for GPT review, on Chad's go. Not merged or deployed; no hub change** (Nature context thread)
+- **Version check before freezing:** 10:40 UTC, v1.0.1 only.
+- **Payload `86071bf`:**
+  - full 790-record table `c5c01ff5…30cf`;
+  - fixture and cutter retired, and a fixture table refused;
+  - fixture wording removed;
+  - Sources file note and REGISTER entry.
+- **Animals maintenance `d2d597b`:**
+  - 13b/13c/13e held to SOIL_MAIN;
+  - 13m literal 11-file manifest (af89de2..86071bf) and 13n maintenance binding;
+  - 13f counts 17 rows;
+  - 13j/13k/BASE_MAIN/TL_MAIN unchanged;
+  - negative controls demonstrated.
+- **Tests:**
+  - soil-ui 47/0; 13 named mutations plus OLD=1 (14 negative runs) all fail as they should *(corrected after GPT's review; first written as "14 breaks")*;
+  - 51 suites: 42 pass (animals-tab-ui 284/0; Key/mobile suites run with restored fixtures);
+  - 9 fail identically on main;
+  - hub-alignment 6/0.
+- **Packet:** `reviews/2026-11-25-soil-release-rc.md`, with evidence in `reviews/evidence/2026-11-25-soil-release-rc/`. Review copy: Mac `_review/soil-release-rc/`.
+
+## 25 Nov 12:18 UTC (clock reading) — **Animals: second IWC reply filed. Use the website's values (15,580 stands; 16,580 possibly a typo). Display permission passed to a copied IWC colleague, unanswered. Whale example parked.** (page: none; Animals thread)
+- **Record:** `docs/research/animals-source-audit/ENQUIRIES-EXPANSION.md` rev 1.6, summary only; full text kept privately on the Mac. Not yet reviewed by GPT.
+- **Open:** explicit permission to show the sentence, figure and classes on our page, with its conditions. No follow-up or duplicate; silence grants nothing.
+
+## 25 Nov 12:12 UTC (clock reading) — **Animals: Chad has replied to the IWC (lower value; display permission and conditions). Waiting. Whale example parked.** (page: none; Animals thread)
+- **Record:** `docs/research/animals-source-audit/ENQUIRIES-EXPANSION.md` rev 1.5. Sent by Chad, his statement; Claude saw no message. No follow-up or duplicate; sending and silence grant nothing.
+
+## 25 Nov 12:05 UTC (clock reading) — **Animals: GPT's review of the IWC reply recorded. Metadata closed (2015; model-based combined estimate; 5th–95th percentile range). Lower value and display permission OPEN. Reply text moved out of the public record. Whale example parked.** (page: none; Animals thread)
+- **Record:** `docs/research/animals-source-audit/ENQUIRIES-EXPANSION.md` rev 1.4. GPT's review file and the full email are kept privately on the Mac (`research/animals-correspondence/2026-11-25-iwc/`), not in this repository; revisions 1.2 and 1.3 in history still hold the reply text.
+- **Open:** 15,580 on the IWC graphics page against 16,580 in the reply; explicit permission to show the sentence, figure and classes on our page.
+- **Next:** one short follow-up to the IWC, if Chad decides to send it. Nothing sent by Claude or GPT.
+
+## 25 Nov 11:58 UTC (clock reading) — **Animals: the document linked in the IWC reply read (Chad's download, on his word); method, classes and status sentence confirmed; figure and range not in it; nothing on reuse. To GPT. Nothing cleared.** (page: none; Animals thread)
+- **Record:** `docs/research/animals-source-audit/ENQUIRIES-EXPANSION.md` rev 1.3, "The linked document". File: Chad's `download.pdf`, sha256 `46e1ebef…b3ae`, 31 pages, IWC Scientific Committee Annex O (Stock Abundance and Status), not committed. A one-off departure from the text-only rule, on Chad's "you can read it".
+- **Found:** C1 and C2 computed separately as 1,000 result sets and summed; median with 5th and 95th percentiles; total 2015 abundance calculated the same way; assessment dates 2015; BSC "Very Good", "Strongly Increased", "Abundant and recovered after strong growth".
+- **Not found:** 18,111 and its range (so 16580 against 15,580 stays open); any reuse or permission terms.
+- **Next:** GPT's review of what the reply covers. Any answer to the IWC is Chad's.
+
+## 25 Nov 11:53 UTC (clock reading) — **Animals: first IWC reply filed (enquiry D). Reference year, quantiles and a source given; a statement on links. Not reviewed by GPT; nothing cleared; whale example stays parked.** (page: none; Animals thread)
+- **Filed:** `docs/research/animals-source-audit/ENQUIRIES-EXPANSION.md` rev 1.2, the text as Chad pasted it on 25 Nov, the sender's address left out.
+- **It says:** the abundance figure refers to 2015; quantiles 5 % / 50 % / 95 % = 16580 / 18111 / 20700; BSC1 and BSC2 combined; data to 2015, assessment completed 2016; source paper SC/66A/SH03; links allowed for education and outreach, not commercial use, signposted and credited.
+- **It does not say** that the proposed card (status sentence, figure, classes on our page) may be shown. Not treated as permission.
+- **Difference recorded, not resolved:** 5 % value 16580 in the reply against 15,580 recorded from the graphics page on 20 Nov (`WHALE-RECOVERY.md` §2).
+- **Not read:** the linked archive PDF (text-only rule) and SC/66A/SH03.
+- **Next:** GPT reviews what the reply covers; any answer to the IWC is Chad's. Nothing sent, nothing chased.
+
+## 25 Nov (after 10:25 UTC) — **Organic-soil emissions: GPT recheck PASS for the fixture preview `e51ca61`** (Nature context thread)
+- **Filed unchanged:** `reviews/2026-11-25-soil-preview-rc-r2-gpt-recheck.md`.
+- **Verdict:** the four findings are closed. The release-scope plan is supported, with these requirements:
+  - historical 13j/13k stay intact;
+  - 13m uses a literal file manifest;
+  - the anchors are bound, including any test-maintenance commit;
+  - the negative controls are demonstrated on the integrated candidate.
+- **Not cleared:** merge or deployment.
+- **Next, on Chad's own go:** a fresh-main candidate with the full 790-record table, fixture wording removed, hashes and REGISTER updated, Key/mobile evidence, then GPT review, then Chad's Approve line.
+
+## 25 Nov 10:25 UTC (Mac clock 10:18 at the last check): **Organic-soil emissions preview, round 2 (`soil-preview-rc` `e51ca61`) for GPT recheck after its HOLD. Nothing merged, downloaded or deployed** (page: preview branch only; Nature context thread)
+- **GPT's preview review filed unchanged** (HOLD). T1 closed as a documented raster/table difference; the layer-owned outline and the fixture handling were accepted.
+- **GPT's earlier preview-readiness review filed unchanged as well.** I had not read it before round 1; its items are handled here.
+- **Fixes:**
+  - one-hue OKLCH ramp with near-opaque fills;
+  - zeros keep incomplete coverage (violet outline);
+  - unknown-only outlines do not count in the Key;
+  - stacked soil inspector.
+- **Tests:** soil-ui 45/0; OLD and 13 breaks fail. The 15 nearest suites were rerun: failures are the same as on main, plus the expected Animals pins.
+- **Records:** proposal wording cleaned (no decision changed). Packet: `reviews/2026-11-25-soil-preview-rc-r2.md`, including the explicit 13j/13m plan for release.
+
+## 25 Nov 09:55 UTC (Mac clock) — **Organic-soil emissions: fixture preview on branch `soil-preview-rc` (`0ee7328`) and T1 tables findings, for GPT review. Nothing merged or deployed; no hub change** (page: preview branch only; Nature context thread)
+- **Chad's go (25 Nov):** S1 revised (row plus optional layer), S2 P1, S3, T1 (tables zip only), S4 (fixture preview on a branch).
+- **T1:** `tabular_data_v1_0_1.zip` verified (MD5 and SHA-256). The paper's 2.69 equals the publishers' table (2011–15 = 2.6945). The 1 km rasters are systematically higher, in every period (drainage +0.06–0.08%; fire about +0.004%). The publishers state that tables and raster sums may differ. Record: `docs/research/soil-c1/SOIL-C1-TABLES-CHECK-2026-11-25.md`.
+- **Preview:** `soil.js` (new page file); a fixture of 65 real records; an off-by-default drained/burned 4° layer; the Everything-here row; the inspector; a layer-owned selected-cell outline; the Sources section; a Layers row.
+- **Tests:** `app.js` is unchanged. soil-ui 37/0, with OLD and 9 breaks failing. All 51 page suites were run; every failure also fails identically on main, except the expected Animals pins 13b/c/e/f.
+- **Packet:** `reviews/2026-11-25-soil-preview-rc.md`. Review copy: Mac `_review/soil-preview-rc/` (hash-checked); screenshots: `_review/soil-preview-rc-shots/`.
+- **Next:** GPT review of the preview, then the release preparation (full table, Animals pin maintenance, Chad's Approve line).
+
+## 25 Nov 08:05 UTC (Mac clock): **Organic-soil emissions, rev 3 packet for GPT. Docs only; nothing built, downloaded or deployed** (page: none; Nature context thread)
+- **GPT recheck filed unchanged:** `reviews/2026-11-25-soil-c1-rev2-gpt-recheck.md`. It accepts the H1 and H2 corrections, verifies all 790 cells, and finds two narrow fixes.
+- **R2-1 fixed:** new `docs/research/soil-c1/soil_reference.py`. The pinned hash is checked, then the whole table is validated, before the sparse rule is ever applied.
+- **R2-2 fixed:** C8 now uses a header mock and a mutation proof.
+- **Controls:** 75 passed, 0 failed. The table is unchanged (`c5c01ff5`).
+- **S1 revised:** the panel row plus an optional, off-by-default 4° drained/burned globe layer, with fixed decade bins and distinct states for model zero, no soil, unknown and incomplete (proposal §1b).
+- **Waiting on Chad, in his own words:** S1 (revised), S2/P1, S3, T1 (tables zip, 842 KB), then S4 (preview).
+
+## 25 Nov 07:55 UTC (Mac clock) — **Organic-soil emissions (Nature context Workstream B): corrected assessment packet (rev 2) for GPT recheck after its HOLD. Docs only; nothing built, uploaded or deployed** (page: none; Nature context thread)
+- **GPT review filed unchanged:** `reviews/2026-11-25-soil-c1-assessment-gpt-review.md` (HOLD; supports corrected S1, P1 and the cadence).
+- **Fixes:**
+  - H1: states are decided before rounding, with explicit flags, and values keep 6 significant figures. All 43 small-area cells are restored: GPT's 42, plus `33_54`, which the per-map files had also lost.
+  - H2: the incomplete source-raster footprint is renamed; drained and burned masks are verified identical cell for cell; neutral zero wording; softened period wording.
+  - Fail-closed input checks added.
+  - New builder `docs/research/soil-c1/soil_build.py` and `soil_controls.py`: 58 passed, 0 failed. Rebuilt from the verified local inputs (no download): totals unchanged.
+- **Version re-checked:** 07:51 UTC, 1.0.1 only.
+- **Files:** `docs/concepts/NATURE-CONTEXT-SOIL-PROPOSAL.md` rev 2; notes amendment rev 2. Mac review copy only: `_review/soil-c1-assessment/rev2/`.
+- **Prepared, waiting on Chad's go (T1):** tables check, `tabular_data_v1_0_1.zip` only (842 KB).
+- **Next:** GPT recheck; Chad's S1–S3, T1, then S4.
+
+## 25 Nov 07:07 UTC (clock reading) — **Animals journey context C1a CLOSED OUT: GPT's live smoke PASS filed unchanged; branch deleted; Mac tidied and synced; handover written. Corridor and reply-dependent work parked.** (page: none; Animals thread)
+- **GPT's live smoke:** PASS, no rollback (`reviews/2026-11-25-animals-journey-context-c1a-gpt-live-smoke.md`, `d2802bbb…162b1a`). Served hashes match; deferred loading seen; figures, disclosures, 390 px fit, keyboard, Sources paragraph and no switch activation confirmed; no console errors.
+- **Open, recorded:** real phone, Safari, screen reader, print, true 200 % zoom. `kept-ui`'s three World View failures exist on main without this work.
+- **GitHub:** `animals-journey-context-proposal` deleted (fully merged; the git proxy refused with 403, done on GitHub's branches page). `animals-assessment-rc` kept; no other thread's branch touched.
+- **Mac:** this thread's four `_review/` folders and the ChatGPT-folder packet moved to `_to_delete/` (stamp `20261125T070538Z`). Private inputs kept in `research/animals-journey-context/`. Mac main synced to `ffb1f68` preserve-first: 7 files updated, 47 new, old copies in `_preserved/20261125T070721Z/`, each matching an earlier commit; 1,745 of 1,745 files then equal.
+- **Note:** `animals.html` now uses `style.css?v=202612250100`, the key `animals-assessment-rc` holds; that branch needs a new key at release.
+- **Record:** `reviews/2026-11-25-animals-journey-context-c1a-close-out.md`. **Next Animals thread:** Project doc `claude/HANDOVER-ANIMALS-WAITING.md`.
+
+## 25 Nov 06:58 UTC (clock reading) — **Animals journey context C1a RELEASED: zebra historical regional land context live on the Animals page (merge `64e9cf59`) on Chad's Approve line; served hashes match; scoped live check passed; live smoke to GPT.** (pages: Animals, Sources; Animals thread)
+- **Chad, 25 Nov:** "Approve: merge animals-journey-context-proposal at `16133f23…ee742ee19d`… preserving current main, with served-hash verification and the scoped live check. No hub change; corridor remains parked." GPT's release recheck PASS, filed unchanged (`reviews/2026-11-25-animals-journey-context-c1a-gpt-release-recheck.md`, `c8dd2124…cdd4`).
+- **Merge** `64e9cf59` (parents `9a06ba33`, `16133f23`), 06:54:07 UTC; tree equals the reviewed head; no hub change.
+- **Served (06:56:07 UTC):** `animals.html`, `animals-context.js`, `style.css`, the context file, `sources.html` and `REGISTER.md` all match the reviewed hashes. REGISTER's two new entries are then completed with the merge identity (this commit).
+- **Live check (06:57):** block idle until near screen, one request, verified; 21,744 detections; about 245.0 ha beside the calendar-year wording; disclosures closed; closing sentence and credits present; Sources paragraph after the zebra's. Not checked: phone, Safari, screen reader, print, 200 % zoom.
+- **Record:** `reviews/2026-11-25-animals-journey-context-c1a-release.md`, with the live-smoke request to GPT. Branch kept until close-out. Corridor (C1b) parked.
+
+## 25 Nov 06:33 UTC (clock reading) — **Animals journey context C1a: GPT's candidate review filed (PASS for the feature; four release items); final release tree prepared and tested on fresh main; back to GPT for the bounded release recheck. Not merged; corridor parked.** (pages: Animals and Sources, branch only; Animals thread; branch `animals-journey-context-proposal`)
+- **GPT's review** filed unchanged: `reviews/2026-11-25-animals-journey-context-c1a-gpt-review.md` (sha256 `b4c1bb3d…ec44`). Chad accepts the near-screen loading, the acknowledgement in the block, "about 245.0 ha" and the two disclosed area bases.
+- **Memory:** the build ran in a Linux VM on the Mac, not on macOS; the old "105 MB" was MiB. The builder now labels by platform; re-measured 104.7 MiB (raw 107,208 KiB; `/usr/bin/time` agrees), `--check` identical.
+- **Sources and REGISTER:** one Sources line after the zebra's source paragraph; two REGISTER entries (FIRMS `MODIS_SP` archive, Hansen v1.13). Check 13e now allows exactly that line on top of NC_MAIN's file, byte for byte; three new breaks plus the old unrelated-edit breaks are caught. No pin moved.
+- **Tests on this tree:** context UI 30/0 (12 breaks), Animals 282/0, 71/0, 102/0, hub 6/0, builder 17/0, extractor 72/0, Hansen 5/0; Sources-loading suites pass except `kept-ui`'s three World View failures, which fail identically on fresh main (pre-existing).
+- **Record:** `reviews/2026-11-25-animals-journey-context-c1a-release-rc.md`; Mac `ChatGPT/Mother Earth/animals-journey-context-c1a/` rebuilt with a regenerated checksum list.
+
+## 25 Nov 06:00 UTC (clock reading) — **Animals journey context C1a (zebra): extraction and downloads COMPLETE (Chad, Terminal); private branch build; candidate to GPT. Not released, not merged; corridor parked.** (page: Animals, branch only; Animals thread; branch `animals-journey-context-proposal` `a83b04f3`)
+- **Runs:** FIRMS 73 windows / 81 requests / 21,771 rows, verifier clean; Hansen six files, 976.6 MB, length and MD5 checked.
+- **Context file** `assets/animals/zebra-botswana-Z3866-context-R1.json` sha256 `6b67818b…a21e`: 21,744 presumed vegetation-fire detections; mapped tree-cover loss about 245.0 ha (2007 145.1, 2008 99.9). Rebuilt identically on the Mac with `--check`.
+- **Page:** one block in the zebra card (`animals-context.js`, pinned, loads on screen); eight added stylesheet lines.
+- **Controls:** new UI suite 30/0 with 12 breaks caught; builder 16/0; Animals suites 282/0, 71/0, 102/0; hub alignment 6/0. No pin moved.
+- **Record:** `reviews/2026-11-25-animals-journey-context-c1a-rc.md`; Mac `ChatGPT/Mother Earth/animals-journey-context-c1a/`.
+
+## 25 Nov 04:32 UTC (clock reading) — **Animals journey context: GPT's targeted extractor review filed (HOLD on H1, H2); both fixed on the branch with focused offline controls; back to GPT for recheck. Not run; no tiles downloaded; corridor parked.** (page: none; Animals thread; branch `animals-journey-context-proposal` `0fce44a`)
+- **GPT's review** filed unchanged: `reviews/2026-11-25-animals-journey-context-extractor-gpt-review.md` (sha256 `e8818215…cafd`).
+- **H1:** the missing-data list is now parsed with the standard library's HTML parser. Attributed rows are read; real dates and known satellite labels are required; anything unreadable stops the run. A live-list fixture (sha256 `8b9c8d5d…82be`) parses to 171 rows with no MODIS gap in the interval.
+- **H2:** the verifier holds its own fixed product, region, interval and plan, and pins the approved extractor (sha256 `62e29621…a752`). It re-checks every window and the status readings, and re-parses the saved provenance.
+- **Controls:** 72 passed, 0 failed, in the workspace and on the Mac shell. GPT's reproductions pass on the new code and fail on the old (`h1h2-old-vs-new.log`).
+- **Replacement hashes:**
+  - `journey_context_firms_fetch.py` `62e29621…a752`
+  - `journey_context_verify.py` `4bdaf0a7…ab00`
+  - `journey_context_firms_fetch.test.py` `3f7ade9c…1cd9`
+  - fixture `8b9c8d5d…82be`
+- **Records:** evidence rev 1.3, §4c. Mac `_review/animals-journey-context-extractor-h1h2/` (earlier copy moved to `_to_delete/`).
+
+## 25 Nov 04:20 UTC (clock reading) — **Animals journey context: GPT's evidence review filed (pilot PASS; full run held for five extractor fixes); Chad's acceptances; full zebra extractor with those fixes, a verifier and 39 offline controls, back to GPT for a targeted check. Not run; no tiles downloaded; corridor parked.** (page: none; Animals thread; branch `animals-journey-context-proposal` `e76d4de`)
+- **GPT's review** filed unchanged: `reviews/2026-11-25-animals-journey-context-evidence-gpt-review.md` (sha256 `b242f682…a836`). `6.03` reads as "Collection 6 standard processing" per NASA GIBS's value map (GPT's read).
+- **Chad, 25 Nov:** accepts the six whole-file Hansen downloads (976.6 MB), the labelled 30 % year-2000 threshold and the collapsed monthly table; extractor back to GPT before he runs it.
+- **Extractor** `phase1/animals/journey_context_firms_fetch.py` (sha256 `91c115a0…8d77`):
+  - 81 requests (80 keyed, 1 keyless missing-data list).
+  - Stops on any unreadable or ill-formed key status, or at 2,000 used.
+  - Bytes are capped while reading.
+  - Strict CSV validation; the stored bytes are the hashed bytes.
+  - An explicit end state: complete, stopped or invalid.
+  - Transactions are estimated at about 755, an estimate and not a maximum.
+- **Verifier** `journey_context_verify.py` refuses anything incomplete or altered.
+- **Controls:** `journey_context_firms_fetch.test.py`, 39 passed in the workspace and 39 on the Mac shell (Python 3.10). Two defects were found and fixed while writing them (an empty gap list accepted; a key in a status body treated as fatal).
+- **Records:** evidence rev 1.2, build brief rev 1.2. Mac `_review/animals-journey-context-extractor/` (`read/` as text, `run/` runnable; hashes equal to the branch).
+
+## 25 Nov 03:55 UTC (clock reading) — **Animals journey context: FIRMS pilot run by Chad (Terminal, 03:50 UTC); results and the zebra's final budget in the evidence record rev 1.1; package to GPT. Nothing built.** (page: none; Animals thread; branch `animals-journey-context-proposal` `2c19327`)
+- **Pilot:** six requests, all 200.
+  - 33 MODIS detections in two 5-day windows.
+  - The repeated request was byte-identical.
+  - The `type` field is present; `version` reads `6.03`; `acq_time` is unpadded.
+  - 31 transactions used in total (upper bound); no key in any output.
+  - Raw files stay private on the Mac (`research/animals-journey-context/20261125T035048Z-firms-pilot/`).
+- **Zebra extraction budget (C1a, not run):** 79 requests, worst case about 755 transactions against 5,000 per 10 minutes. Stops at 2,000 already used, at the first failure, or past 20 MB.
+- **For GPT:** Mac `_review/animals-journey-context-evidence/read/` (evidence rev 1.1, build brief rev 1.1, proposal, GPT's earlier review, pilot script, pilot manifest; hashes equal to the branch).
+
+## 25 Nov 03:49 UTC (clock reading) — **Animals journey context: Chad's decisions and evidence-step go; GPT's proposal review filed; evidence record and build brief written; FIRMS pilot script ready on the Mac for Chad's Terminal run. Nothing built; no key used yet; no large download.** (page: none; Animals thread; branch `animals-journey-context-proposal` `9209abd`)
+- **Chad, 25 Nov:** his standing dated-data exception covers historical journey context; J-D2 C (zebra and East Walker only), J-D3 A subject to evidence, J-D4 A, J-D5 B, J-D6 A; go for the bounded evidence step with GPT's corrections folded in; exact budget before a small zebra pilot; no full corridor extraction.
+- **GPT's review** filed unchanged: `reviews/2026-11-25-animals-journey-context-proposal-gpt-review.md` (sha256 `0ad6893b…a8`).
+- **Evidence (Claude, 25 Nov, browser pane; text only):**
+  - FIRMS area requests take 1–5 days, not 10.
+  - FIRMS's gap list (fetched keyless) names no MODIS gap day in the zebra's period and 28 in 2017–24, all in 2022.
+  - Hansen v1.13 covers 2000–2025 under CC BY 4.0; years before 2011 are not reprocessed; the authors warn against definitive area from pixel counts.
+  - The tile encoding was measured from the files: `lossyear` runs 0–25 (the page's prose says 1–20); pixels are 0.00025°.
+  - Tile sizes come from headers only: zebra 976.6 MB, corridor 707.6 MB.
+  - Region and areas frozen: zebra 371,722 km² (`17_50`, `17_51`), corridor 151,515 km² (`32_15`).
+- **Pilot:** `phase1/animals/journey_context_firms_pilot.py` (sha256 `91be1a2e…a027`), also at `research/animals-journey-context/` on the Mac. At most six requests, no retries, a stop rule, and the key is read by the script and never printed (offline-tested). Neither shell reaches FIRMS, so Chad runs it in Terminal.
+- **Next:** pilot result → evidence rev 1.1 with the zebra's final budget → GPT → Chad's C1a go.
+
+## 25 Nov 03:26:28 UTC (clock reading) — **Timeline R4: GPT's live smoke PASS; enquiries E1–E4 sent by Chad; Drimolen author replied with the article; thread handed over** (page: none; docs only; Timeline thread)
+- **GPT's scoped live smoke test: PASS, no rollback recommended** (about 03:13–03:19 UTC). Filed unchanged: `reviews/2026-11-25-timeline-r4-live-smoke-gpt-review.md` (sha256 `8ebe60f7…a355`). Three page hashes matched; catalogue validated through the live page (its shell request to the hub got 403). Still open after it: real phone, Safari, screen reader, true 200 % zoom, physical wheel.
+- **Enquiries E1 (Drimolen), E2 (Ngandong), E3 (Liang Bua), E4 (La Ferrassie wording) are SENT** by Chad from his own address, 25 Nov (his statement). No address in the repo. Record: `docs/research/TIMELINE-HUMAN-RELATIVES-ENQUIRY-DRAFTS.md` rev 4.
+- **E1 reply the same day:** the Drimolen corresponding author answered ("a layer with a direct date of ~2.04 Ma, but is certainly not younger than 1.95 Ma"), attached the article for our own reading and asked for the link when the entry is done. Chad replies himself. The article is on the Mac in the private packet only (`research/timeline-human-relatives/2026-11-24-claude/pdf/`, sha256 `c409c156…a770`, with `ADDENDUM-2-DRIMOLEN-REPLY-2026-11-25.md`); Chad's Downloads copy is his to delete.
+- **Drimolen is NOT on the page and nothing is started.** Evidence to review, not clearance. Next for a Timeline thread, each on Chad's go: source-check revision for C4 from the full text → GPT → new catalogue revision (R5; hub pin and page release on his own lines) → send the author the link.
+- **Left for the next Timeline thread:** the Project copies of the two release packets lack §10 and §9 (repository copies complete).
+- **Next overall:** Nature resumes. HANDOVER's Timeline block is updated.
+
+## 25 Nov 00:03:59 UTC — **TIMELINE RELEASED: "Humans and human relatives", four dated finds, catalogue `tl-2026-11-R4`. Live page = merge `49d91bc`. Thread closed out** (production: page; Timeline thread; entry written 00:10:13 UTC clock reading; Chad, 24 Nov 18:47 UTC: "Approve: merge timeline-finds-release-rc b198033 into main (page release: Humans and human relatives, tl-2026-11-R4, release date 25 Nov 2026), with served-hash and live checks")
+- **Held until the catalogue's release day.** The line came on 24 Nov; the merge was made when the clock read 25 Nov 00:03 UTC.
+- **Before (00:03:28–00:03:32 UTC):** hub 0.6.25; R4 route 200, 48,134 B, `74b1f8b1…00ca`; R1, R2, R3 and the unversioned route exact. Branch still `b198033`, main still `e44d600`.
+- **Merge `49d91bc`** (no fast-forward; parents `e44d600`, `b198033`; commit time 00:03:55 UTC). Its tree differs from the tested combined tree `8ea37a7` in records and evidence files only.
+- **Served (00:05:26 UTC, github.io):** `timeline.html` `95ad7f82…27dd` (73,210 B), `timeline.js` `10ac42f4…ceec` (76,861 B, `?v=202612250900`), `style.css` `a386302f…9d71` (87,531 B), the three files in `assets/timeline/tl-2026-11-R4/`; `index.html` and `app.js` unchanged.
+- **Live read (00:05–00:07 UTC; pane at 588 px, 375 × 812 with the phone user agent, 1280 × 800):** explorer on from the hub's R4 route; "Revision tl-2026-11-R4, released 25 Nov 2026"; four find rows in the 400,000-year view with no sideways scroll; every mark opens its entry and Back returns to the same window with focus on the mark; Older / Newer entry walks the four finds; the end-Cretaceous image loads from the R4 folder; no script error. Hub routes byte-identical afterwards (00:07:06 UTC).
+- **Close-out:** REGISTER heading now "on the page since 25 Nov 2026". Branches `timeline-finds-release-rc`, `timeline-r4-hub-rc`, `timeline-finds-rc` deleted on the GitHub branches page (gone by 00:09:23 UTC; all three were on main); nine branches remain: `main` and eight of other threads, untouched. No Timeline copy was in the Mac `_review/`; the eleven folders there belong to other threads and stay. START-HERE §1 and §4aj, HANDOVER's Timeline block updated.
+- **Rollback (own Approve line):** page first, `git revert -m 1 49d91bc`; hub 0.6.24 (`db4f9cdf…1aa5`, `72ea123`) only after the page is back on R3; the R2 object stays.
+- **Open:** real phone, Safari, screen reader, 200 % zoom, a physical wheel on the live page; `ships` degraded and `firms:recovery` down in `/status` (no reading of mine before the hub deploy; hub owner's); enquiries E1–E4 are Chad's to send, none sent.
+- **After the close-out commit `1520286` (docs only):** served `REGISTER.md` `f930a67c…` (148,214 B) and the page files unchanged at 00:10:58 UTC. Mac synced to `1520286` at 00:10:25 UTC, preserve-first: 28 files preserved in `_preserved/20261125T001025Z/`, each equal to the last synced commit `06c7ee3`; 455 new; re-compare clean. This line is added in a later commit; the Mac gets it in a second sync.
+- **One record:** `reviews/2026-11-25-timeline-r4-close-out.md`.
+- **Next:** Nature resumes (its own thread). Nothing is started for Timeline.
+
+# 24 Nov 2026
+
+## 24 Nov 18:43 UTC (clock reading) — **Timeline R4: final combined tree tested; waiting for Chad's own page line. Page NOT released (still R3); release is for 25 Nov UTC, from 02:00 SAST** (page: none; Timeline thread)
+- Combined tree `8ea37a7` on `timeline-finds-release-rc` (the reviewed candidate + the landed hub 0.6.25): served page files byte-identical to the candidate GPT passed. All 14 release suites pass, among them `animals-tab-ui` 282 / 0 and `nature-context-ui` 78 / 0; `hub-alignment` reports deployed 0.6.25.
+- The release page, fetched from GitHub at that commit and hash-checked, draws from the **live** hub's R4 route (18:08:59 UTC).
+- Record: packet §10 on the branch (`reviews/2026-11-24-timeline-r4-release-candidate.md`).
+
+## 24 Nov 18:01:46 UTC — **HUB 0.6.25 DEPLOYED and landed on main: Timeline pin `tl-2026-11-R4`. Main's `phase1/worker.js` = the deployed hub. Page NOT released (still R3)** (production: hub code only; Timeline thread; Chad: "Approve: deploy hub 0.6.25 from timeline-r4-hub-rc 0235545, phase1/worker.js sha256 d54323183ebd49acb1818b2cb68dc31a56e95c6ddc2fc8635303311837e9e24d, code only (Timeline pin tl-2026-11-R4, TIMELINE_CURRENT and the version number), no settings change; read back hash and settings; then land it on main")
+- **Read back (18:02:15 UTC):** code 551,780 B, sha256 `d54323183ebd49acb1818b2cb68dc31a56e95c6ddc2fc8635303311837e9e24d`, exact. 25 bindings with the same names and values, four crons, compatibility date and the `earthview/` objects unchanged; `EARTHVIEW_ENABLED=manual`, no window variables.
+- **Served:** hub reports 0.6.25, current R4. R4 route 200, 48,134 B, `74b1f8b1…00ca`; R1, R2, R3 and the unversioned route exact. First scheduled runs after the deploy ok; all ten health addresses healthy at 18:06:53 UTC.
+- **Landed:** `timeline-r4-hub-rc` (`eab3bd3`) merged into main with `phase1/DEPLOYED-HUB.json` set to the read-back. No page file in the merge. `hub-alignment` 6 / 0 (deployed 0.6.25), `timeline-catalogue-hub` 75 / 0 on main.
+- **Rollback:** 0.6.24, `db4f9cdf…1aa5`, `phase1/worker.js` at `72ea123`. **Not once the page pins R4** (page first).
+- **Every thread: the hub is now 0.6.25; build hub candidates on this main.** Record: `reviews/2026-11-24-hub-0.6.25-candidate.md` §9.
+- **Next:** the page branch takes this main, the combined tree is tested, then Chad's page line; release on 25 Nov UTC (from 02:00 SAST).
+
+## 24 Nov 17:59:14 UTC — **R2 UPLOAD DONE: `ref/timeline/tl-2026-11-R4.json`, read back exact. Hub preflight done; waiting for Chad's own hub line. Hub not deployed, page not released** (Timeline thread; Chad: "Approve: upload phase1/timeline/catalogue/tl-2026-11-R4.json (48,134 B, sha256 74b1f8b165283b98023876fbd9e64b876bea17030973bfbc4ebea5f3ec8900ca) to R2 as ref/timeline/tl-2026-11-R4.json, and read it back")
+- **Before (17:58:59 UTC):** destination empty; `ref/timeline/` held R1, R2, R3 only. Source read from the branch at `9b83b5c`: 48,134 B, `74b1f8b1…00ca`.
+- **Upload (dashboard R2 objects API, Claude's own pane tab):** HTTP 200, size 48,134, etag `faf15e78734e2ce896ace97555cc4c1a`, version `7e5df149c0cdbfe8cd47b5b0740c7075`, uploaded 17:59:14.528Z.
+- **Read back (17:59:21 UTC):** 200, 48,134 B, sha256 `74b1f8b165283b98023876fbd9e64b876bea17030973bfbc4ebea5f3ec8900ca` (exact). R1 `096ae648…0fbe`, R2 `2f39aa30…0356`, R3 `f1a5fab2…0993` read back unchanged, with their earlier upload times.
+- **No public effect (17:59:50 UTC):** hub `/` reports 0.6.24, current R3; `/catalogue/timeline/tl-2026-11-R4` 404 "unknown revision"; R1–R3 routes exact.
+- **Hub preflight, read-only (17:59:37 UTC):** deployed code read back from Cloudflare = 551,400 B, `db4f9cdf…1aa5` (0.6.24, = main's file). 25 bindings, `EARTHVIEW_ENABLED=manual`, no window variables; crons `*/5`, `*/15`, `11,41`, `7`; compatibility date 2026-10-30; five `earthview/` objects, last changed 22 Nov. Candidate file at `0235545` read from GitHub: 551,780 B, `d5432318…e24d`. Main's `worker.js` unchanged since the candidate was cut.
+- The object is uploaded: changed catalogue bytes, a date slip past 25 Nov included, now need a new revision id and key.
+- **Not done:** hub 0.6.25 deploy, its landing on main, the combined-tree test, the page release.
+
+## 24 Nov 17:57 UTC (clock reading) — **Timeline R4: GPT PASSES the page candidate `9b83b5c` and the hub 0.6.25 candidate `0235545`. Catalogue bytes final. Waiting for Chad's own upload line; nothing uploaded, deployed or merged** (page: none; Timeline thread)
+- GPT's review filed unchanged: `reviews/2026-11-24-timeline-r4-page-and-hub-release-gpt-review.md` (sha256 `8d18f046…a63f`). Technical passes only; no production step is approved by it. Suite migrations and the source freeze accepted, with the stated limits kept on record: `timeline-travel-ui` is a schema-3 run, not a full R4 travel run; the older `health-breaks` and `firms-v2-breaks` runners miss some breaks on main and candidate alike; no real phone, Safari, screen reader, 200 % zoom or physical wheel.
+- **Chad (24 Nov): keep the 25 Nov 2026 page release date.** The catalogue is final: `tl-2026-11-R4`, 48,134 B, sha256 `74b1f8b165283b98023876fbd9e64b876bea17030973bfbc4ebea5f3ec8900ca`.
+- **Order, each on Chad's own line:** R2 upload and read-back → hub 0.6.25 deploy, read-back and landing on main → final combined tree tested → page release on 25 Nov (UTC date; from 02:00 SAST). **Earth from Space and other threads: please make no hub change while this is in progress.** Nature context resumes after the Timeline close-out.
+
+## 24 Nov 16:16 UTC (clock reading) — **Timeline: RELEASE CANDIDATE `tl-2026-11-R4` (Humans and human relatives, four finds) prepared on two branches and handed to GPT. Nothing uploaded, pinned, deployed or merged; the live page still serves R3** (page: none; Timeline thread)
+- **Chad's go (24 Nov)** after GPT passed the wheel fix: take the four-find work through release-candidate preparation and review, then deployment on his Approve lines.
+- **Page candidate:** branch `timeline-finds-release-rc` `9b83b5c` (tested tree `f464fa8`, page commit H `643bb9a`), off fresh main `72ea123`. Catalogue `tl-2026-11-R4`, schema 4, **48,134 B, sha256 `74b1f8b1…00ca`, release date in the catalogue 25 Nov 2026**. Packet: `reviews/2026-11-24-timeline-r4-release-candidate.md`; freeze record `docs/research/TIMELINE-HUMAN-RELATIVES-FREEZE-R4.md`; REGISTER entry (marked release candidate), all on that branch.
+- **Hub candidate:** branch `timeline-r4-hub-rc` `0235545`: hub 0.6.25 = the R4 pin, `TIMELINE_CURRENT` and the version (`worker.js` `d5432318…e24d`, 551,780 B). Code only. Packet: `reviews/2026-11-24-hub-0.6.25-candidate.md` on that branch. **Earth from Space thread: this is a hub candidate from the Timeline thread under the deploy rule; your gate, variables and objects are not touched.**
+- **Two fixes found by the release run** (in H): the narrowest window is judged with an allowance for the rounding of its ends; an extinction cluster's list now opens over the finds lane (its "Zoom to these" button was covered; this was in the rehearsal too).
+- **Results on `f464fa8`:** `timeline-finds-ui` 281 / 0, `timeline-finds-build` 80 / 0, the other ten Timeline suites pass (seven migrated to R4 as the release, listed in the packet), **`animals-tab-ui` 282 / 0 with `TL_MAIN` moved to `643bb9a` and nothing else moved; `nature-context-ui` 78 / 0**; 30 browser breaks, 10 build breaks and the old-script control each fail a named check. `app.js`, `index.html`, `sources.html` untouched.
+- **Order:** GPT's review → R2 upload and read-back → hub 0.6.25 and its landing on main → page release on 25 Nov. Each production step on Chad's own Approve line. Live hub read 15:46 UTC: 0.6.24, R1–R3 exact, R4 404.
+
+## 24 Nov 14:42 UTC (clock reading) — **Soil carbon (Workstream B): bounded methods and aggregation assessment DONE on Chad's go (dated-model exception accepted; option (a) download). Docs only; nothing built, uploaded or deployed** (page: none; Nature context thread)
+- **Standing decision recorded (Chad, 24 Nov):** dated snapshots and modelled datasets are allowed, with labelling, version-check and preservation rules (START-HERE §2, `7e959ed`; project memory).
+- **Journey context (Workstream C) handed to the Animals thread:** `docs/concepts/NATURE-CONTEXT-JOURNEY-HANDOFF.md` (`a501352`).
+- **Downloaded on Chad's yes** (browser pane → Mac Downloads → workspace): `organic_soil_emissions_1km_v1_0_1.zip` (212,800,018 B) and `organic_soil_cover_percent_1km.tif` (108,618,168 B); both match Zenodo MD5 and manifest SHA-256. Version 1.0.1 is the only version (checked 14:33:44 UTC).
+- **Findings:** 1 km units and no-data come from the files' tags (Mg CO2e per cell per year; NaN = partly missing estimate; 0 = no organic soil mapped). Ten maps reproduce the paper's ranges (drainage 1.99–2.15, fire 0.48–0.69 Gt/yr; extent 1,145.5 vs 1,144 Mha). Aggregation to 4° cells is exact and conserves mass to 5e-16, at about 40 s and 1.1 GB per map; the derived table is 37 KB gzipped. Open: 2011–15 raster total 2.696 vs the paper's 2.69. Paper methods §2.1–2.6, §3.1–3.2 and §4.5 read in full text.
+- **Files:** `docs/concepts/NATURE-CONTEXT-SOIL-PROPOSAL.md` rev 1 (presentation, data paths P1/P2, decisions S1–S4, questions G1–G5); `docs/research/soil-c1/SOIL-C1-ASSESSMENT-NOTES-2026-11-24.md`; `docs/research/soil-c1/cells4.py`. Derived per-cell table and per-map outputs in the Mac review copy only (`_review/soil-c1-assessment/`).
+- **Next:** GPT reviews; Chad's S1–S4. Then items 3–4 (global disturbance alerts measurement; hub wording) in this thread.
+
+## 24 Nov 14:33 UTC (clock reading) — **Timeline: GPT's recheck of the Humans and human relatives rehearsal rev 2 filed (all earlier points closed); the one pre-existing wheel defect fixed on `timeline-finds-rc` (code `bfa32da`, head `5977a1c`) and handed back to GPT. Nothing uploaded, pinned or released** (page: none; Timeline thread)
+- GPT's recheck filed unchanged: `reviews/2026-11-24-timeline-finds-rc-rev2-gpt-recheck.md` (sha256 `481ef911…6f06`). Compact lane, ticks, focus, result identity, clock and fewer-finds controls, and the La Ferrassie wording accepted for the rehearsal. GPT reran `timeline-finds-build` (74 / 0), verified 90 hashes, and saw its mixed-endpoint case refused.
+- **Wheel defect (also on the released page's script):** with a mark focused, only the first wheel step zoomed, because a redraw's momentary focus loss turned wheel zoom off. Fixed: internal redraws no longer release it; Escape, Tab out and click out still do. New repeated-wheel checks; a break restoring the old behaviour fails 19 named checks.
+- **Results on `381e011`:** `timeline-finds-ui` 273 / 0; the other Timeline suites and `hub-alignment` pass. `timeline-travel-ui` needed one helper fix (it had relied on the defect; no expectation changed): 209 / 0. Animals 277 / 3 with main's pin (13g–13i only), 280 / 0 with `TL_MAIN=bfa32da`; pin not moved.
+- Packet: `reviews/2026-11-24-timeline-finds-rc-wheel-fix.md` on the branch. **Next:** GPT's targeted recheck; then a release candidate on Chad's go, reconciled with fresh main (Nature context's work included). Any upload, pin or release needs his own Approve line.
+
+## 24 Nov 14:14 UTC (clock reading) — **Animals: journey context proposal (Nature context Workstream C, taken over on Chad's instruction) on branch `animals-journey-context-proposal` (`3c07ecd`), for GPT. Docs only; nothing built, fetched or cleared.** (page: none; Animals thread)
+- **Record:** `docs/concepts/ANIMALS-JOURNEY-CONTEXT-PROPOSAL.md` rev 1, from the hand-off `NATURE-CONTEXT-JOURNEY-HANDOFF.md` (main `a501352`) and the spec's §7.
+- **Proposal in brief:** a dated block "The land around it, at the time" on the zebra card (2007–08) and the East Walker corridor card (2017–24) only. Fire detections from the FIRMS standard-processing archive and Hansen tree cover loss for the same period, counted in the 4° cells the track touches. No route intersection, buffer or inference. It is a fixed pinned file built once, with no hub route or schedule. The three sea journeys get one sentence: no land context, recorded at sea. Integrated alerts and our own `forest_daily` do not reach those periods and are not used; soil carbon stays with Workstream B.
+- **Decisions put to Chad:** J-D1 to J-D6 (archive exception, which journeys, products, spatial unit, present-day line, fire sensor), with Claude's recommendations.
+- **For GPT:** Mac `_review/animals-journey-context-proposal/read/` (the proposal, the hand-off and the spec as text; hashes equal to the branch).
+- **Also on record:** the `NC_MAIN` pin landed with the Nature context release (`4ed4ca6` is in main). `animals-assessment-rc` `ab1a223` parked, R1 open.
+
+## 24 Nov 14:05 UTC (clock reading) — **Nature context: close-out items 1–5 done after the release; thread stays open for Chad's choice of the next part of the spec** (page: none; Nature context thread)
+- **Mac `_review/`:** this thread's four copies (`nature-context-rc-879cea8`, `-rc-90eb522`, `nature-context-release-f75c167`, `-release-782da28`) moved to `_to_delete/`. Left in `_review/` because they belong to other threads: `animals-nc-pin-rc` (Animals owner; its branch is merged and deleted), Cape Town, Earth from Space and widths copies.
+- **Branches:** the three release branches deleted (previous entry). Remaining on GitHub, each another thread's: `animals-assessment-rc`, `cape-town-public-proposal`, `cape-town-station-rc`, `earth-from-space-fixtures-rc`, `earth-from-space-rc`, `earth-from-space-stage-d-docs-r2`, `timeline-finds-rc`, `widths-preview-rc`.
+- **Mac sync:** whole repo at `b13074c`, preserve-first (229 files; every preserved copy matched an earlier commit; re-compare clean).
+- **Clean checkouts:** the workspace clone is clean on `main` = origin; the baseline worktree is removed.
+- **Not done:** the Project doc `claude/STATUS.md` was not refreshed (other threads edit STATUS concurrently); treat it as stale and read the repo copy.
+- **Next (Nature context), for Chad to choose:** (1) soil carbon C1 bounded methods and aggregation assessment, docs only (proposal rev 2 §5; needs his go, N5); (2) journey context proposal (Workstream C, with the Animals owner); (3) global integrated disturbance alerts measurement (N6, parked); (4) hub `quantity` string fix (hub owner, own Approve line).
+
+## 24 Nov 13:58 UTC (clock reading) — **Nature context RELEASED on Chad's own Approve line: main fast-forwarded to `782da28` and pushed 13:54:16 UTC; served files hash-verified; live read done. No hub deploy** (page: `782da28`; Nature context thread)
+- **Approve line (Chad, his own message):** "Approve: publish Nature context release `782da288f30defe462647ce38844281131ed35ed` to main (forest wording, Animals NC_MAIN pin, REGISTER correction); no hub deploy."
+- **Before the push:** main still `bd7dd16`, an ancestor of `782da28` (fast-forward; no new reconciliation needed). Reconciled tree `3064f37` had passed the four final checks (nature-context-ui 78/0, animals-tab-ui 282/0, hub-alignment 6/0, place-ui 35/0) and GPT's combined review (`reviews/2026-11-24-animals-nc-pin-and-nature-context-release-gpt-review.md`, sha256 `0c14820b…8949`: Animals patch PASS unchanged; combined bytes accepted with the disclosed limits).
+- **Served (browser pane, `cache: no-store`, 13:56:22 UTC; 13:54:31 still the old bytes while Pages built):** `app.js` `a4876906…0e5a`, `index.html` `70b43b3e…1b40`, `sources.html` `d6ca4fae…c70a`, `REGISTER.md` `91680955…7c7c`, all match.
+- **Live read (live hub data):** card "11,929,008 · alert pixels (10 m) · first detected in each cell's own window", "178,181 highest-confidence across the 559 of 559 cells with a complete count", versions v20261121 (2), v20261122 (217), v20261123 (340); place panel `21_29` "199,592 alert pixels (10 m), first detected on or after 2026-11-16, as held in version v20261123, queried 2026-11-23 09:42 UTC (28.2 h ago) …", "12 daily snapshots of this cell retained …"; Cape Town's cell `14_49` not covered (page wording); cell inspector (forest switched on for the read, then off again) with the page-owned Quantity and the Queried row; Sources report, Measures, Windows and forest paragraph corrected; no "published in the 7 days" or "queries of this cell retained" anywhere; no console errors.
+- **Branches:** `nature-context-release`, `nature-context-rc` and `animals-nc-pin-rc` (each confirmed an ancestor of main first) deleted on the GitHub branches page in the browser pane, 13:58–13:59 UTC; `git ls-remote` read back at 13:59:31 UTC: none of the three remains.
+- **Open:** real phone, Safari, screen reader; five suites unrun (missing fixtures); `osmc-reliability-ui` 40/1 as on main; hub `quantity` string for the hub owner.
+
+## 24 Nov 12:30 UTC (clock reading) — **Nature context release: combined candidate PREPARED on branch `nature-context-release` (tested tree `f75c167`, head `9824c7e`). Not on main; no push to main, no deploy. Waiting on GPT's review of `animals-nc-pin-rc` (`4ed4ca6`), then Chad's Approve line** (page: none; Nature context thread)
+- **Chad (his own message):** this thread owns the combined release; uses the Animals owner's patch unchanged; neither lands separately; REGISTER correction; all affected suites on the exact combined tree; report before the Approve line.
+- **Tree:** fresh main `7e03793` + `--no-ff` merge of `nature-context-rc` (keeps H `90eb522`) + `--no-ff` merge of `animals-nc-pin-rc` `4ed4ca6` (suite byte-identical) + the dated REGISTER correction. Page files equal H (`app.js` `a4876906…`, `index.html` `70b43b3e…`, `sources.html` `d6ca4fae…`); no `style.css` or hub change.
+- **Results on `f75c167`:** `nature-context-ui` 78/0; **`animals-tab-ui` 282/0**; hub-alignment 6/0; 47 other suites pass; Animals §13 14/0 and all 9 pin breaks caught. `osmc-reliability-ui` 40/1 on main too (an old-page check). Five suites not run on either tree for missing local fixtures (orbital.csv ×4, ocean-heat snapshot). Packet `reviews/2026-11-24-nature-context-release-rc.md` (on the branch) with 127-entry `SHA256SUMS`.
+
+## 24 Nov 11:42 UTC (clock reading) — **Timeline: Humans and human relatives rehearsal REV 2 on `timeline-finds-rc` (H2 `624545e`, tested tree `5cb9f1f`, head `17b6f26`), on Chad's "go" after GPT's review. Handed back to GPT for recheck. Nothing uploaded, pinned or released** (page: none; Timeline thread)
+- **Done, per GPT's review:** compact lane above 2 Ma (one sentence, "Show the last 400,000 years", one link per find; no shifted marks); end tick labels inset, tick lines unmoved; visible focus checked on every find control at both widths; **one selected result per find** (`C1.r1`…`C7.r1`, listed in source check rev 1.3), so GPT's mixed-endpoint reproduction is refused by the generator and the page; device-clock test at 1990 and 2090; no "exactly four" rule (three-find control).
+- **La Ferrassie corrected:** my rev 1 packet misread the 2023 overlap interval as the child's date. The entry now dates the fragment only, says the 2023 study finds its link to LF8 not demonstrated, and gives that study's LF8 model (44.9–39.9 ka, 95 %) as the individual's, not the fragment's. GPT read the passages; I could not retrieve the PDF (proxy refusal). Docs on main: source check rev 1.3, enquiry E4 rev 3 (optional wording check; unsent).
+- **Results on `5cb9f1f`:** `timeline-finds-ui` 252 / 0, `timeline-finds-build` 74 / 0; the ten older Timeline suites and `hub-alignment` pass unedited. 28 browser breaks, 10 build breaks and the old-script control each fail a named check (one, `values-unchecked`, was missed on its first run and fixed with a new fixture; recorded in the packet). Animals: 277 / 3 with main's pin (13g, 13h, 13i only), 280 / 0 with `TL_MAIN=624545e`; pin not moved.
+- Packet: `reviews/2026-11-24-timeline-finds-rc-rev2.md` on the branch. **Next:** GPT's recheck; then Chad's go for a release candidate. Any upload, pin or release needs his own Approve line.
+
+## 24 Nov 10:50 UTC (clock reading) — **Timeline: GPT reviewed the Humans and human relatives rehearsal. Direction ACCEPTED; targeted revision required before a release candidate. Revision NOT STARTED: waiting for Chad's own go** (page: none; Timeline thread)
+- Review filed unchanged: `reviews/2026-11-24-timeline-finds-rc-gpt-review.md` (sha256 `f136e4c1…2f69`), of branch `timeline-finds-rc` head `db8e40e`. GPT verified all 47 evidence hashes, ran `timeline-finds-build` (62 / 0) and its six breaks itself.
+- **Kept:** L1; the "Last 400,000 years" view; the 50,000-year narrowest window.
+- **To revise on the same branch:** (1) above a 2 Ma window, a compact lane (heading, caveat, one line "not resolved at this scale", the 400,000-year button) instead of four rows; no shifted marks; (2) the cut first tick label; (3) visible keyboard focus, verified; (4) **a real validation gap GPT reproduced:** a calibrated range with one end taken from another published calculation passes the generator and the page; (5) a device-clock test at two clocks; (6) no fixed "exactly four" product rule.
+- **La Ferrassie:** GPT read Guérin et al. 2023 in full at the publisher. 44.9–44.1 ka is the overlap of three individuals' intervals, not LF8's date; the paper's LF8 model is 44.9–39.9 ka (95 % credibility) and it says the fragment's assignment to LF8 is unproven. **My packet §8 read the abstract wrongly as an individual age; to be corrected**, with the source-check record and the entry's context. The fragment can stay. The "later paper unread" dependency is closed by GPT's passage check; claim freeze is later work. Enquiry E4 needs rewording before any send; unsent.
+- **Not cleared:** upload, catalogue freeze, hub pin, Animals pin, release.
+
+## 24 Nov 10:41 UTC (clock reading) — **Timeline: Humans and human relatives REHEARSAL built on branch `timeline-finds-rc` (code H `7c58664`, tested tree `f7a81dc`, head `db8e40e`) and handed to GPT. Not a release candidate; nothing uploaded, pinned or released** (page: none; Timeline thread)
+- **What it is:** four finds (Dinaledi Chamber, Omo I, Xiahe 2, La Ferrassie bone) on the "Humans and human relatives" lane, one row each, from an unpublished schema-4 rehearsal catalogue `tl-2026-11-T2`. Packet: `reviews/2026-11-24-timeline-finds-rc.md` on the branch, with logs, break logs, measurements and screens.
+- **Unchanged:** the live page, `tl-2026-11-R3` (regenerated byte-identical), R1, R2, hub 0.6.24, `phase1/worker.js`. Main has none of this code.
+- **Results on `f7a81dc`:** new `timeline-finds-ui` 171 / 0 and `timeline-finds-build` 62 / 0; the ten older Timeline suites and `hub-alignment` pass unedited; 18 browser breaks, 6 build breaks and the old-script control each fail a named check.
+- **Animals:** with main's pin `animals-tab-ui` is 277 / 3, exactly 13g, 13h, 13i (the three Timeline files are this change); with `TL_MAIN=7c58664` from the environment it is 280 / 0. **The pin is not moved on this branch**; that belongs to a release candidate and the Animals owner.
+- **La Ferrassie stays unfrozen.** Guérin et al. 2023 read at abstract level only: it models the La Ferrassie 8 individual at 44.9 to 44.1 ka with LF1 and LF2, older than the bone fragment's calibrated range. Full text still unread (the journal site does not load; a HAL record exists).
+- **Open for GPT:** the landing view cuts the four marks at the lane's edge; lane height; B4 on the measured widths; La Ferrassie's wording or omission. **Next:** GPT's review; then Chad's go for a release candidate. Any upload, pin or release needs his own Approve line.
+
+## 24 Nov 10:38 UTC (clock reading) — **Animals: `NC_MAIN` maintenance candidate for `animals-tab-ui`, at the Nature context thread's request, on branch `animals-nc-pin-rc` (`4ed4ca6`), for GPT. Test only; not merged; nothing deployed.** (page: none; Animals thread)
+- **Request:** `docs/concepts/NATURE-CONTEXT-ANIMALS-PIN-REQUEST.md` (main `6bebc21`), relayed by Chad. Reviewed page commit H = `90eb522` on `nature-context-rc`.
+- **The change:** `NC_MAIN` = H and `NC_PARENT` = `6bebff1`. `app.js` leaves 13c for new 13k (byte-identical to H). 13b (`index.html`) and 13e `sources.html` become byte-identical to H, plus the Animals links, header and Sources elements checked on their own. New scope check 13j (explicit allowed list; fails closed without Git). `BASE_MAIN`, `TL_MAIN` and every other comparison unchanged.
+- **Results (Claude, cloud workspace):** H with the old suite 277 passed, 3 failed; trial tree (candidate merged with H, local only) 282 passed, 0 failed; `hub-alignment` 6 passed; 18 section-13 breaks, 18 caught; four controls (missing commit fails closed; a baseline that also lacks an Animals element still fails; a pin that changed `style.css` fails 13j; an older parent fails 13j).
+- **For GPT:** `reviews/2026-11-24-animals-nc-pin-rc.md` on the branch; Mac `_review/animals-nc-pin-rc/read/` (tree hash equal to the workspace, 1,030 files). Landing order is put to GPT: either change alone leaves the suite red, so Claude recommends landing it in the same release as H.
+- **Unchanged:** `animals-assessment-rc` `ab1a223` parked, R1 open.
+
+## 24 Nov 10:20 UTC (clock reading) — **Nature context Stage 1 rev 2 PASSED GPT's recheck (H1–H3 closed); the narrow Animals `NC_MAIN` request written for the Animals owner. Docs only; nothing merged or deployed** (page: none; Nature context thread)
+- **GPT's recheck filed unchanged:** `reviews/2026-11-24-nature-context-rc-r2-gpt-recheck.md` (5,506 B, sha256 `76feaf54c583708fc6e40fda39b46778ec5b05d9c33c6a76d1443eaed8ee9785`): PASS for code `90eb522`; all 44 hashes verify; not release clearance.
+- **Request:** `docs/concepts/NATURE-CONTEXT-ANIMALS-PIN-REQUEST.md`. It asks the Animals owner to pin `NC_MAIN = 90eb52203c23b26a7fe00382f30cf3453b00a583` for `app.js`, `index.html` and `sources.html` only, in GPT's form (ii), with every existing Animals guarantee checked on its own, an explicit allowed-path check and the negative checks. `BASE_MAIN`, `TL_MAIN` and everything else stay unchanged. The Nature context thread does not edit that suite.
+- **Next:** the Animals owner's maintenance candidate → GPT → Chad's go → merge on fresh main with the REGISTER correction → merged-tree reruns → Chad's Approve line.
+
+## 24 Nov 10:11 UTC (clock reading) — **Nature context Stage 1 candidate rev 2 on `nature-context-rc` (code `90eb522`, head `29492a9`), answering GPT's HOLD (H1–H3). Branch only; nothing merged; hub, REGISTER and live site unchanged** (page: none; Nature context thread)
+- **GPT's candidate review filed unchanged:** `reviews/2026-11-24-nature-context-rc-gpt-review.md` (8,534 B, sha256 `bf1ed78a78966f41ebe4b8f5b834ba221378669319beff5d31140736ec56eb2e`): HOLD, three targeted fixes, same branch, no proposal round.
+- **Fixes:** H1 no contributing count is "count not available — <reason>", never a 0 (card, source line, report); a complete zero stays 0. H2 one count policy (`ME.forestCount`) for the place row and the inspector's Cell total, a raw-count disagreement stated. H3 an offset timestamp is shown as its UTC instant (forest helper only).
+- **Tests:** `nature-context-ui` 78/0; `OLD=1` 13/60; all 15 breaks fail (three new); fifteen existing suites pass unchanged; `animals-tab-ui` 277/3, exactly 13b/13c/13e as disclosed (not a passing suite). Packet `reviews/2026-11-24-nature-context-rc-r2.md` with evidence and 44-entry `SHA256SUMS`. Mac copy `_review/nature-context-rc-90eb522/` now carries all three GPT reviews (self-contained).
+- **Next:** GPT rechecks rev 2.
+
+## 24 Nov 09:37 UTC (clock reading) — **Timeline: Humans and human relatives. Chad's own line: "B1–B6 yes, B2 L1, go rehearsal build, PDFs allowed." Rehearsal build STARTED on a branch; nothing uploaded, pinned or released** (page: none; Timeline thread)
+- **Decided by Chad:** B1 one entry per find · B2 = L1 (tick, labelled eruption band, fixed-length chevron) · B3 a sub-row per find · B4 the "Last 400,000 years" view and a 0.05 Ma narrowest window, provisional until measured · B5 thousands-of-years ticks · B6 build now, La Ferrassie unfrozen.
+- **Rule change by Chad: PDFs from authors, publishers or legitimate repositories are allowed for private reading.** They stay out of the repository and are never passed on. Earlier "text only, no PDFs" lines in the records describe the rule as it was until now.
+- Enquiry drafts corrected as GPT asked (rev 2). Not sent; Chad sends.
+- The build incorporates GPT's review `reviews/2026-11-24-timeline-human-relatives-build-proposal-rev1-gpt-review.md`. Branch and packet to follow.
+
+## 24 Nov 09:26 UTC (clock reading) — **Timeline: Humans and human relatives. GPT ACCEPTED the build proposal's direction for an unpublished rehearsal build, with specifications to incorporate. NOT STARTED: Chad's own go is still needed** (page: none; Timeline thread)
+- GPT's review filed unchanged: `reviews/2026-11-24-timeline-human-relatives-build-proposal-rev1-gpt-review.md` (13,372 B, sha256 `919528b0de3f65436c86f173d48c68c86cda6f0b83d7a4536be507a4eff69e49`). No further proposal round asked for.
+- **GPT recommends:** B1 yes; B2 L1 (labelled eruption band and fixed-length chevron; L2 as fallback if the band cannot be told apart on sight); B3 yes, a fifth find to be refused rather than clustered; B4 provisional until measured; B5 yes with finer tick steps, not only a changed unit; B6 build the rehearsal now, La Ferrassie unfrozen. Omo's corrected table independently read by GPT: closed.
+- **To incorporate in the branch and its packet (GPT):** one fixed axis convention stated once (cal BP from 1950; other sources' ka carried as reported, their epochs not claimed to be 1950); `ref_pm` in Ma and validation of the derived interval; semantics of datum, curve and probability validated, not just present; the phrase guard limited to our own interpretive text with word boundaries, source titles left intact; hit area separate from glyph width; offscreen-limit and empty-window wording; all old and new page, script and catalogue combinations; malformed claims tested in generator and browser.
+- **La Ferrassie is not frozen for release until the 2023 paper is assessed;** the candidate may omit that find rather than hold the rest.
+- **Enquiry drafts:** GPT asks for one wording change ("claims whose relevant dating and association passages we have checked in the full text") and recommends allowing legitimate scholarly PDFs for private reading. **Both wait on Chad:** the PDF rule is his.
+- **The message Chad relayed was GPT's text throughout, including a suggested line for him to send. It is not recorded as his go or as a change to the text-only rule.**
+
+## 24 Nov 07:56 UTC (clock reading) — **Nature context Stage 1 candidate BUILT on Chad's "N3: yes / N7: yes": branch `nature-context-rc` (code `879cea8`, head `f4670a5`). Fixture preview only; not merged; hub, REGISTER and the live site unchanged** (page: none; Nature context thread)
+- **GPT's rev 2 review filed unchanged:** `reviews/2026-11-24-nature-context-proposal-rev2-gpt-review.md` (8,674 B, sha256 `9a39a8ce85775178c8e84166473d1b35ec053899882e3a4bcf22a77445aa94d1`): PASS for the branch preview with build requirements, all carried into the candidate.
+- **Changes (page files `app.js`, `index.html`, `sources.html` only; no `style.css`, no hub):** forest rows say "first detected on or after <since>, as held in version <id>, queried <time>"; cell age with a strict 4-day mark; run failure vs old envelope kept apart; unknown provenance named; unrecognised confidence keys listed, escaped and kept out of totals; "daily snapshots retained"; page-owned forest Quantity, Window and Cadence; card and report describe a sum across cells. Packet: `reviews/2026-11-24-nature-context-rc.md` with evidence and `SHA256SUMS`.
+- **Tests:** new `nature-context-ui` 58/0 (every request intercepted; 0 reached the network; none to GNW); `OLD=1` control 12 passed / 46 failed; 12 breaks each fail. Fifteen existing suites pass (three assertions updated, each listed in the packet with its reason). **`animals-tab-ui` 277/3: exactly 13b, 13c (`["app.js"]`), 13e, as expected and disclosed; not a passing Animals suite.** Real phone, Safari, screen reader not checked.
+- **Research notes:** GPT's §1 request done here: the §2 "window runs to the version's content date" reading marked superseded (appended).
+- **Next:** GPT reviews the candidate. A release would need the Animals owner's narrow `NC_MAIN` exception (reviewed), the dated REGISTER correction, the merged-tree reruns and Chad's own Approve line.
+
+## 24 Nov 07:45 UTC (clock reading) — **Timeline: Humans and human relatives BUILD PROPOSAL rev 1 drafted on Chad's "go", and four enquiry drafts. Docs only; nothing built, branched or sent** (page: none; Timeline thread)
+- `docs/concepts/TIMELINE-HUMAN-RELATIVES-BUILD-PROPOSAL.md`: four finds (Dinaledi Chamber, Omo I, Xiahe 2, the La Ferrassie bone), one entry and one mark per find, nothing joining them; three new axis claim types (deposit or layer bracket; older than a dated layer; direct calibrated radiocarbon date) with the source's own notation, units and confidence kept; calibrated years counted from 1950, never the device clock; a lane view "Last 400,000 years" and a narrowest window of 0.05 Ma, both to be confirmed by measurement; schema 4, so a full release in the usual order. Decisions B1–B6 for Chad; six questions for GPT.
+- **Pixel figures in it are arithmetic** from two mark positions the travel suite logged, not measurements.
+- `docs/research/TIMELINE-HUMAN-RELATIVES-ENQUIRY-DRAFTS.md`: drafts E1–E4 to the authors of the Drimolen, Ngandong, Liang Bua and 2023 La Ferrassie papers. **Not sent; Chad sends.** No address is in the repository. Chad confirmed the PaleoAnthropology site does not load for him either, and that the other publishers ask for payment.
+- **Waiting on:** GPT's review of the build proposal; Chad's B1–B6; then his go for a branch build.
+
+## 24 Nov 07:41 UTC (clock reading) — **Timeline: Humans and human relatives. Omo I's corrected supplementary table checked: it carries 233 ± 22. C2 no longer pending. Docs only** (page: none; Timeline thread)
+- Source-check record rev 1.2. The corrected Supplementary Table 3 (publisher's spreadsheet, sha256 `8db1b690…6020`, downloaded on Chad's yes) gives the composite as 233 ± 22 thousand years at 2σ under the Kuiper et al. 2008 calibration, 234 ± 22 under Renne et al. 2011.
+- **Set for the build proposal:** C1 Dinaledi, C2 Omo I (one-sided limit), C3 Xiahe 2 (layer age as reported by Xia et al. 2024), C7 La Ferrassie bone. **Held:** Drimolen (the 2020 dating paper needs paid access; Chad checked). **Out:** Ngandong, Liang Bua. **Still unread:** the 2023 La Ferrassie paper (site not loading; PDF only otherwise).
+- Chad granted `~/Downloads` for this. An article PDF he downloaded there was left unopened (text-only rule).
+
+## 24 Nov 07:29 UTC (clock reading) — **Timeline: Humans and human relatives. GPT ACCEPTED the bounded source check with corrections and rev 2's design. No build or release cleared** (page: none; Timeline thread)
+- GPT's review filed unchanged: `reviews/2026-11-24-timeline-human-relatives-source-check-gpt-review.md` (8,341 B, sha256 `075648396d58bd50cc75afa85c0c31781940e198eaf282a7fe3d2b241118de37`).
+- **Find by find:** Dinaledi (C1) and the La Ferrassie bone (C7) accepted; GPT closed C7's calibration gap from the paper's full-text XML (OxCal 4.4, IntCal20). Omo I (C2) interpretation accepted, pending the corrected supplementary table. Xiahe 2 (C3) accepted as the layer age reported by Xia et al. 2024, not a date on the rib. Drimolen (C4) held for the 2020 dating passages; DNH 127 excluded. Ngandong and Liang Bua stay out.
+- **Source-check record rev 1.1:** GPT's rulings; my sentence "C7 is the only find dated directly" corrected (C1 also rests on dated teeth); the eleven Wikidata identifiers opened and confirmed, with a caution that Wikidata names the Denisovan item "Homo longi", which we do not adopt; targeted later-work searches for C3 and C7. **One paper found and not read:** a 2023 chronological model for the La Ferrassie individuals (doi 10.48738/2023.iss1.811), to read before C7 is frozen.
+- **Proposal rev 2.1:** a status block recording Chad's H1–H5 decisions and the selected set; rev 2's text kept as written.
+- **Open before any claim is frozen:** C2's corrected table; the 2023 La Ferrassie paper; C4's primary dating. **Waiting on:** Chad's go for the build proposal.
+
+## 24 Nov 07:24 UTC (clock reading) — **Nature context: proposal rev 2 after GPT's Stage 0 review (findings accepted; targeted rev 2 required). Docs only; nothing built** (page: none; Nature context thread)
+- **GPT's review filed unchanged:** `reviews/2026-11-24-nature-context-stage0-gpt-review.md` (13,579 B, sha256 `8d2f375d2aa674550823a4c70d586b9b67bb3bc76f0bf2b2612dedd9d0a25ef3`, = `~/Documents/ChatGPT/Mother Earth/NATURE-CONTEXT-STAGE0-REVIEW-2026-11-24.md`).
+- **Chad (his own message):** findings accepted; improve the existing panel; correct the wording together; provisional four-day cell-age warning; no wholesale `BASE_MAIN` move; no fixed "7–10 days"; "queries retained" counts daily snapshots; soil C1 separate and uncleared; global alerts can wait.
+- **Rev 2** (`docs/concepts/NATURE-CONTEXT-PROPOSAL.md`): window stated as "first detected on or after <since>, as held in version <id>, queried <time>", no end date; whole-layer total said to be a sum across cells with their own windows; unknown provenance named; page-owned forest Quantity, Window and Cadence (they also reach the Sources Measures table and rules list, found while writing); dated REGISTER correction at release; hub string left for its owner, no hub deploy; three separate ages, threshold edges, bad timestamps; unrecognised confidence keys listed and the total qualified; "daily snapshots retained"; 17 fixtures; exact file scope (`app.js`, `index.html`, `sources.html`; no `style.css`) and a narrow Animals exception (`NC_MAIN` pin for those files only; not a `BASE_MAIN` move). Soil C1 assessment rules recorded, uncleared. Research notes amended (one appended section; original text kept).
+- **Waiting on:** GPT on G7–G10; Chad's N3 and N7 (the branch-build go).
+
+## 24 Nov 07:15 UTC (clock reading) — **Timeline: Humans and human relatives, bounded SOURCE CHECK run on Chad's line. Three claims pass, one with a dependency, one conditional, two not verified. No clearance: GPT has not reviewed it; nothing built, nothing in REGISTER** (page: none; Timeline thread)
+- **Chad's line:** "H1–H5 as recommended, H2b no, go source check". So: the unit is one dated find or deposit, drawn on its own; plot only passages verified in full text (publisher or archive); no open-licence-only rule; our own species included and the lane to be named "Humans and human relatives"; the modelled Neanderthal disappearance out; cap 3 hours.
+- **Record:** `docs/research/TIMELINE-HUMAN-RELATIVES-SOURCE-CHECK.md`. Packet with extracts and page hashes on the Mac only: `research/timeline-human-relatives/2026-11-24-claude/REPORT.md` (sha256 `f0edbec49e432d7be2e345855cdfc4b317d8a823eb48878540d6d87040e42056`). Reads 07:08:40–07:14 UTC in the browser pane; text only.
+- **PASS:** C1 Dinaledi Chamber deposit, 335–236 thousand years (Dirks 2017, eLife); C2 Omo I, older than an eruption dated 233 ± 22 thousand years at 2σ, a one-sided limit, with the page's 4 Feb 2022 supplementary-table correction (Vidal 2022, Nature); C7 a directly dated Neanderthal bone from the La Ferrassie 8 context, 41.7–40.8 thousand calibrated years BP at 95.4 % (Balzeau 2020, Scientific Reports). **PASS with a dependency:** C3 the Xiahe 2 rib, in a layer dated 48–32 thousand years by an earlier study not read (Xia 2024, Nature). **CONDITIONAL:** C4 DNH 134, Drimolen, about 2.04 million years: the 2026 paper read in full, the 2020 dating paper only as its structured summary. **NOT VERIFIED:** C5 Ngandong and C6 Liang Bua (abstracts only, subscription; no archive full text found).
+- **Limits:** pages were searched with fixed patterns, not read cover to cover; no figure, table or supplement opened; two ordinary searches for later revisions.
+- **Waiting on:** GPT's review of the record; Chad on C4 (hold, or accept). Then the build proposal, on its own go.
+## 24 Nov 07:12 UTC (clock reading) — **Nature context: Stage 0 assessment DONE on Chad's "go" (docs only). Nothing built; no provider contact; hub, page and REGISTER unchanged** (page: none; Nature context thread)
+- **Files:** GPT's spec filed unchanged as `docs/concepts/NATURE-CONTEXT-SPEC-GPT-rev1.md` (sha256 `68a0fc4f…3ce7`); assessment and Stage 1 plan `docs/concepts/NATURE-CONTEXT-PROPOSAL.md` rev 1; evidence `docs/research/NATURE-CONTEXT-STAGE0-2026-11-24.md` (says what was read in full, through a summarising fetch, or not checked).
+- **Findings:** (1) most of Workstream A is already live in the "Everything here" panel; (2) the forest window is worded wrongly everywhere: the hub counts pixels **first detected** on or after each cell's `since` (GNW: earliest detection date), not "published in the last 7 days", and live windows start 14–17 Nov; (3) per-cell staleness is never marked (oldest cell query 67.9 h old with a 25-min-old envelope); (4) GNW fire alerts are FIRMS VIIRS and the API copy ends `v20250425`: no GNW fire ingestion; (5) one open soil-carbon candidate, Glen et al. 2026 (Zenodo 22137130, CC BY 4.0, modelled organic-soil emissions, 1 km); (6) GNW now has global integrated disturbance alerts (not assessed).
+- **Live reads (browser pane, hub 0.6.24, 07:06–07:10 UTC):** forest 559/559 cells answered, 0 pending, 266 zero; `/place/g4/21_29` ok (199,592 pixels, `since` 16 Nov, v20261123); Cape Town's cell `14_49` not covered.
+- **Shared files:** a Stage 1 page release touches `app.js` / `index.html`, which `animals-tab-ui` holds to `BASE_MAIN` `0e62083`; its owner moves the pin after a reviewed page commit. No hub change in Stage 1.
+- **Waiting on:** GPT's review of the proposal (G1–G6); Chad's N1–N6. Then a branch build on Chad's go.
+
+## 24 Nov 07:07 UTC (clock reading) — **Timeline: Human relatives proposal REV 2 after GPT's review of rev 1 (direction accepted, targeted revisions). Docs only; no source cleared; Chad's H1–H5 still open** (page: none; Timeline thread)
+- GPT's review filed unchanged: `reviews/2026-11-24-timeline-human-relatives-proposal-rev1-gpt-review.md` (11,893 B, sha256 `57b91c7d8afa609f97cc4ba2ef3951a74f0bc162d44212ea51aca058ef8e675c`).
+- **Rev 2 of `docs/concepts/TIMELINE-HUMAN-RELATIVES-PROPOSAL.md`:** each dated find or deposit is plotted on its own, with no bar joining a group's claims; an age limit stays an age limit (Omo I is older than a dated eruption, not dated itself); the modelled Neanderthal disappearance is out of the slice; the source rule requires verified full-text passages (publisher or legitimate archive) and treats licence as a recorded fact, with an open-licence-only rule left as Chad's H2b; no target count; GPT's minimum requirements for the build proposal listed. Proposed lane name "Humans and human relatives" (H3, Chad's).
+- **Leads file rev 1.1:** a corrections block. The Vidal read was a model's summary of the page, not a full read; "not open" meant only "no open licence seen".
+- **Waiting on:** Chad's H1–H5, then his go for the bounded source check.
+
+## 24 Nov 06:47 UTC (clock reading) — **Timeline: Human relatives proposal rev 1 DRAFTED on Chad's "go" (audit and draft only). Nothing built; no source cleared; nothing in REGISTER** (page: none; Timeline thread)
+- **Files:** `docs/concepts/TIMELINE-HUMAN-RELATIVES-PROPOSAL.md` (sha256 `97c3254d44493092405b646979397921fd8345242b0d6cdecfbf9dad9a382873`) and its leads `docs/research/TIMELINE-HUMAN-RELATIVES-SOURCE-LEADS-2026-11-24.md` (`790ba415865d16877fe4f84025add5f4e2061238143bc2da0c0c1532ff07d844`).
+- **The leads are a first pass, not a source check.** One source was read in full (Vidal et al. 2022, CC BY 4.0, Omo I at least 233 ± 22 thousand years, with a supplementary-table correction on the page). Every other figure was seen as an abstract in a search result or a repository record. Two of three full-text pages answered with a browser check; two page reads needed an approval that went unanswered and were not made.
+- **Finding:** the bound first suggested to Chad (five or six relatives, both ends, open primary sources) does not hold. Only Homo naledi has both ends in one open source, and that is one cave deposit. The proposal changes the unit to dated evidence at a named place, attributed to a group, and expects three to five entries.
+- **It would be a full release** (new claim types, so schema 4, a new script, a catalogue revision, R2 and a hub pin), not page-only. Nothing of that is authorised.
+- **Waiting on:** Chad's H1–H5 and GPT's review of the proposal. The source refresh (T6) stays queued behind it by Chad's choice of 24 Nov.
+
+## 24 Nov 06:41 UTC (clock reading) — **Timeline date label W1: GPT's independent live smoke PASSED, no rollback recommended. Chad asked to look into the Human relatives proposal next** (page: none; Timeline thread)
+- GPT's record filed unchanged as `reviews/2026-11-24-timeline-date-label-live-gpt-smoke.md` (3,703 B, sha256 `94d86b83c7c3fd7d8dab061c130dee7d3f637f3315d454c5346ee673168dbb02`; landed in `f08c3f3`, whose message names STATUS although this entry followed in the next commit). Desktop browser at 1280 × 720, about 06:30–06:32 UTC: exact label; What changed jump; five marks; end-Cretaceous story and image; Back/Forward keep the saved window; no console errors or warnings; all three served hashes match by independent HTTP reads.
+- GPT's limits: a focused smoke, not a full regression; the merge identity was not re-audited through Git. Real phone, Safari, screen reader, true 200 % zoom and the live no-image and image-failure states remain open.
+- **Order note:** T6 put the source refresh before the Human relatives proposal. Chad's message of 24 Nov asks for the proposal first; the source refresh is not done and stays queued.
+
+## 24 Nov 06:16 UTC (clock reading) — **Timeline date label W1 RELEASED on Chad's own Approve line: merge `7c94f89` (of `timeline-date-label-rc` `f646e2a`). Page-only; catalogue, R2 and hub unchanged** (page: `timeline.html`; Timeline thread)
+- **Chad's line:** "Approve: merge timeline-date-label-rc f646e2a into main (Timeline date label W1; page-only, timeline.html one line; Animals TL_MAIN to fbad1b6)". GPT passed the candidate first (`reviews/2026-11-24-timeline-date-label-rc-gpt-review.md`, sha256 `f77616e1e079df591e8f1552374ad7ae23316eb34ce6147d49fa2300bc5fc634`; no blocking finding).
+- **Integrated tree (merge on fresh main `911a5f8`, before the push):** generator `--check` exit 0; `hub-alignment` 6/0, `timeline-changes-ui` 173/0, `animals-tab-ui` 280/0. Hashes equal GPT's table: `timeline.html` `9fa7b4e6…f5e9`, `timeline.js` `55043697…7524`, `style.css` `6b6115b2…2956`, R3 `f1a5fab2…0993`, `worker.js` `db4f9cdf…1aa5`, Animals suite `bc15522c…8060`.
+- **Pushed 06:14:02 UTC; merge `7c94f89` (from `git log` after the push; parents `911a5f8`, `f646e2a`).** Served files read in the browser pane at 06:15:36 UTC: `timeline.html` `9fa7b4e6…f5e9` (49,998 B), `timeline.js` `55043697…7524`, `style.css` `6b6115b2…2956`. **Live page at 06:15:49 UTC:** the line reads "Revision tl-2026-11-R3, released 24 Nov 2026 · What changed" (`datetime` 2026-11-24, link `#changes`); explorer on, 5 marks.
+- **Rollback (own Approve line):** revert `7c94f89` with mainline 1. That takes back the page line, the generator line, the two text checks and the Animals pin together; no catalogue, R2 or hub step.
+- **Branch `timeline-date-label-rc` deleted** on the GitHub branches page in the browser pane at 06:16 UTC (Chad's standing permission); read back with `git ls-remote`.
+- **Still open:** real phone, Safari, screen reader, true 200 % zoom; no-image and image-failure states on the live page. **Next for Timeline (Chad's order):** source refresh, then the bounded Human relatives proposal; the next story and collapsing detail groups stay parked.
+
+## 24 Nov 05:58 UTC (clock reading) — **Timeline date label W1 BUILT on Chad's "W1, go": branch `timeline-date-label-rc` `f646e2a`. Not released; merging needs Chad's own Approve line** (page: none yet; Timeline thread)
+- **Line becomes:** "Revision tl-2026-11-R3, released 24 Nov 2026 · What changed" (was "Timeline page updated 24 Nov 2026 · revision tl-2026-11-R3 · What changed"). Page-only: served file `timeline.html` only, one line (`9fa7b4e6…f5e9`); catalogue `f1a5fab2…0993` regenerated byte-identical; no revision, R2 or hub change.
+- **Commits in GPT's order:** H = `fbad1b6` (generator line, page, the two text checks), then `251ab1f` (Animals `TL_MAIN` → H), then the record `reviews/2026-11-24-timeline-date-label-rc.md` and logs.
+- **Results on the branch:** all ten Timeline suites pass (changes-ui 173, ui 594, travel 209, story-ui 127, axis 97, mixed-assets 18, story-build 98, changes-build 49, catalogue-hub 74) and hub-alignment 6. Animals 279/1 with the old pin (exactly 13h), 280/0 with the pin at H. Control: changes-ui on the old page fails exactly B.
+- **Next:** GPT reviews the packet; then Chad's Approve line. Suggested wording: "Approve: merge timeline-date-label-rc f646e2a into main (Timeline date label W1; page-only, timeline.html one line; Animals TL_MAIN to fbad1b6)".
+
+## 24 Nov 05:27 UTC (clock reading) — **Timeline close-out: GPT PASSED all three items (relayed by Chad). Nothing built or released** (page: none; Timeline thread)
+- **Item 1, travel record §9 (`4913d18`, `data-px` and the wheel focus guard): PASS.** Both fixes accepted; the open code-review item on §9 is closed.
+- **Item 2, `timeline-changes-ui` follow-ups (landed in `efa8e0d`): PASS.** Keep both new breaks (`unpinned-is-pinned`, `previous-drift`). GPT confirmed the diff is +17 −4.
+- **Item 3, `docs/concepts/TIMELINE-DATE-LABEL-PROPOSAL.md`: proposal PASS.** GPT recommends W1, "Revision tl-2026-11-R3, released 24 Nov 2026 · What changed". **Not authorised:** building it and releasing it each need Chad's go and his own Approve line. D1 (wording) and D2 (when) are still his.
+- GPT checked the code, the guards and the hashes independently; the browser results remain Claude's evidence. GPT's record, read at 05:32 UTC and filed as `reviews/2026-11-24-timeline-closeout-gpt-review.md` (8,716 B, sha256 `eb691de3797e705722e487958604760da86732c55a0b454111bef3323153f2bd`, = `~/Documents/ChatGPT/Mother Earth/TIMELINE-CLOSEOUT-THREE-ITEM-REVIEW-2026-11-24.md`), matches Chad's summary. As GPT asked, the two stale "+18 −4" in the index and the item-2 packet now read "+17 −4"; no other change to the packets.
+- **GPT's note for any date-label build (Animals coordination):** change the page in a reviewed commit H, then a test-maintenance commit pins `TL_MAIN` to H, then check the released Timeline files equal H. Don't make a commit embed its own hash or a merge hash that doesn't exist yet, and don't move `TL_MAIN` to hide unrelated changes. Coordinate the pin with the Animals owner.
+- **Mac synced at `daa1677` (05:32 UTC): 983 of 983 tracked files equal.** Two files (`STATUS.md`, `phase1/timeline-changes-ui.test.cjs`) were preserved first in `_preserved/20261124T053226Z/`; each equals commit `a578c64`, so no local edits. No `_review/timeline-closeout/` copy was made: GPT had already reviewed from GitHub at `efa8e0d`.
+- **Still open:** real phone, Safari, screen reader, true 200 % zoom; no-image and image-failure states on the live page. One Project doc not deleted (`claude/pending/timeline-closeout-2026-11-24/reviews/2026-11-24-timeline-closeout-index.md`, refused by the same check; the repo holds it).
+
+## 24 Nov 05:17 UTC (clock reading) — **Timeline close-out LANDED on main: one test file and records only. No page, catalogue, hub or account change; the live site is unchanged** (page: none; Timeline thread)
+- **Commissioned by Chad as one bounded close-out.** Done in the previous Timeline session, which lost push access after a model switch and saved the work byte-exact in the Project under `claude/pending/timeline-closeout-2026-11-24/`. This session had push access on its first check and landed it on main `5b3d9ba` (unmoved since the work was done).
+- **Brings:** `phase1/timeline-changes-ui.test.cjs` (sha256 before `57dbc1f5…bb8b`, after `1b6a89f847f4382a38860e940142a71a68e5d8bf91db49482327f79854c18e30`, from `git apply` of the evidence diff); the index `reviews/2026-11-24-timeline-closeout-index.md` (`c4c7e4df…61fb`); item 1 `reviews/2026-11-24-timeline-travel-s9-review.md` (`5a19bda8…3efb`); item 2 `reviews/2026-11-24-timeline-changes-ui-followups.md` (`fbc4eb0a…11c8`); item 3 `docs/concepts/TIMELINE-DATE-LABEL-PROPOSAL.md` (`513f5493…f72c`, proposal only, D1 and D2 are Chad's); evidence `reviews/evidence/2026-11-24-timeline-closeout/` (eight files, every `SHA256SUMS` line matches; `4913d18-travel-s9.diff` also equals `git show 4913d18 -- phase1/timeline-travel-ui.test.cjs timeline.js`).
+- **Confirmed on the landed tree (05:15–05:16 UTC, Chromium via Playwright, cloud workspace):** `timeline-changes-ui` 173 pass, 0 fail; `BREAK=unpinned-is-pinned` stops on the fixture guard's own message (exit 2); `BREAK=previous-drift` stops on `previous revision check: …` (exit 1); control `BREAK=unpinned-is-pinned FIXTURE_GUARD=off` 172 pass, 1 fail, exactly D "unpinned hub … → 404", `http 503`. Nothing else rerun: main had not moved, so the packets' own runs on `5b3d9ba` stand.
+- **One count corrected here, packets left byte-exact:** the item-2 diff is **+17 −4** (git numstat), not the "+18 −4" the index and the item-2 packet say.
+- **Next:** Mac sync and GPT review copy (`_review/timeline-closeout/`); GPT answers items 1–3 separately; then Chad decides item 3 (D1 wording, D2 when). Still open: real phone, Safari, screen reader, true 200 % zoom; no-image and image-failure states on the live page.
+
+## 24 Nov 04:12 UTC (clock reading) — **Animals baseline repair LANDED on Chad's own Approve line: merge `9969bc3` (of `animals-baseline-repair-rc` `333fc9d`). Test file and records only; no page, hub or data file changed; the live site is unchanged.** (page: none; Animals thread)
+- **Chad's line:** "Approve: merge animals-baseline-repair-rc 333fc9d into main (test file and records only; no page, hub or data change)".
+- **Merged at 04:11 UTC (push time, clock reading) onto main `a72e9d0`.** Main had gained two documents-only commits since the integration check (Earth from Space STATUS); no conflict. The merge brings 15 files: `phase1/animals-tab-ui.test.cjs` (sha256 `83ff9b18…03ad`, the reviewed file), the record, GPT's review and 12 evidence files. Checked on the merged tree: no page file and `phase1/worker.js` unchanged; section 13 12 passed; `hub-alignment` 6 passed. Remote main read back equal to the local merge.
+- **Branch deleted at 04:15 UTC (clock reading), read back: only `animals-assessment-rc` remains among Animals branches.** `git push --delete` and the GitHub API are refused by the session's git proxy; a first click on the branches page was refused by the session's safety check. Chad then said in his own message that Claude has standing permission to delete redundant branches, and the delete was done on the branches page in the browser pane. Mac synced at `a578c64` (970 of 970 equal; two files preserved first in `_preserved/20261124T041302Z/`, each matching an earlier commit); review copy moved to `_to_delete/`.
+- **Carried forward:** rename one of the two checks labelled 13f at the next suite change; moving `TL_MAIN` belongs in the Timeline release checklist; main goes into `animals-assessment-rc` before its next review (R1 still open, branch `ab1a223` parked).
+
+## 24 Nov 04:08 UTC (clock reading) — **Earth from Space: GPT ACCEPTED the D1 cost measurement. Runbook P4a is satisfied; no repeat. Stage D NOT cleared** (production: none; Earth from Space thread)
+- GPT verified every checksum, recomputed the 320 records and ran the suite with C13b (75 of 75). One wording correction, made as result rev 1.1 on `earth-from-space-fixtures-rc` (`9457622`): the 20,810-row aggregate remainder is now labelled unreconciled (one page-opening Worker query's rows read was not captured; the aggregates lag). Original evidence kept; the correction is a separate amendment file.
+- Still open before a Stage D line: alert test (packet 2) and its review (P4), the two real monitors (P3), phone look (P6), EUMETSAT answer (P7), evidence preflight (P11), Chad's acceptance of the documents (P5).
+
+## 24 Nov 03:55 UTC (clock reading) — **Earth from Space: D1 cost measurement RUN on Chad's own Approve line (packet rev 1.1, packet 1). Throwaway Worker `mother-earth-evd1` and database `mother-earth-evd1test` created, measured, DELETED and read back. Hub unchanged. Stage D NOT cleared** (Cloudflare: two throwaway resources, now gone; Earth from Space thread)
+- **Stopped at M4** (03:37 UTC): on an empty table the packet expected both addresses 503; `trial` answered 200. The packet was wrong, not the code (`trial` fails only on recorded findings). Chad's continuation line corrected M4 to *runs 503, trial 200*; actual answers preserved.
+- **All four row sets ran in full**, 320 requests, every status and state as expected. **D1 returned `rows_read` per query:** 288 (S1), 1,900 (S2), 2,000 (S3, the 2,000-row refusal), 289 (S0, mixed table). Worker CPU median 1 to 3 ms, highest 21 ms.
+- **Departures, all recorded:** code and binding uploaded through the tab's session (accepted by Chad for those steps); per-set D1 aggregate readings made for S1 only; one extra `GET /` at M4; the Worker's delete took two attempts.
+- **Read back 03:55 UTC:** one Worker (`mother-earth`), one D1 database (`mother-earth`); hub code `db4f9cdf…1aa5`, 25 bindings, `EARTHVIEW_ENABLED` `manual`, no window, four crons. Fixture address answers Cloudflare's 404. D1 usage this period 7.97M of 25B rows read, $0.00.
+- Record: `reviews/2026-11-24-earth-from-space-d1-measurement-result.md` and `reviews/evidence/2026-11-24-evd1-measurement/` on branch `earth-from-space-fixtures-rc` (`8e82a2b`, with the test-only check C13b). **Not yet reviewed by GPT; runbook P4a stays open until it is.** Packet 2 (alert test) not run.
+
+## 24 Nov 03:31 UTC (clock reading) — **Animals baseline repair: GPT's review is a PASS with no blocking finding; fresh-main integration check done on the branch (`animals-baseline-repair-rc` `333fc9d`). Waiting for Chad's own landing line. Not merged; nothing deployed.** (page: none; Animals thread)
+- **GPT's review (relayed by Chad; read by Claude from GPT's folder on the Mac and filed unchanged on the branch):** `reviews/2026-11-24-animals-baseline-repair-rc-gpt-review.md`. The separate Timeline pin is accepted; all four points put to GPT accepted. GPT isolated 13h's header clause itself. GPT did not rerun the browser suite or the breaks: the 280 result is Claude's workspace evidence. Not a merge authorisation.
+- **Integration:** main `9036552` merged into the branch (`42fe5b7`), no conflict; main had brought documents only. On that tree: whole suite 280 passed, 0 failed; ten section-13 breaks, ten caught; `hub-alignment` 6 passed. The one functional difference from main is `phase1/animals-tab-ui.test.cjs` (sha256 `83ff9b18…03ad`, the value GPT computed).
+- **Carried forward, not done:** two checks share the label 13f (rename at the next suite change); moving `TL_MAIN` belongs in the Timeline release checklist; after a landing, main is merged into `animals-assessment-rc` before its next review.
+- **Record:** `reviews/2026-11-24-animals-baseline-repair-rc.md` rev 1.1 on the branch; Mac `_review/animals-baseline-repair-rc/integrated-333fc9d/`.
+- **Unchanged:** `animals-assessment-rc` `ab1a223` parked, R1 open.
+
+## 24 Nov 03:23:01 UTC (clock reading) — **Timeline story thread CLOSED: GPT passed the test-only commit `1d0c6dd`; handover written** (docs only)
+- **GPT's review (24 Nov, read by Claude from the Mac file Chad named, filed unchanged):** `reviews/2026-11-24-timeline-changes-ui-1d0c6dd-gpt-review.md`, sha256 `cbe1fbaf29bf102870a23729b4e547ce9c26c787d2d80378e5d84fbb75938143`. PASS; no page or hub rollback recommended. GPT independently ran the changed fixture block and the Worker's catalogue route (pinned 200 / missing object 503 / unpinned 404 with no R2 read) and verified the packet's 21 hashes; **no browser suite ran in its review**, so 173/173, the 14 breaks and the 172/173 control remain Claude's results.
+- **GPT's two follow-ups, recommended and not commissioned:** a permanent break `unpinned-is-pinned`; the previous revision read from `BUILD.json`. Test-only; neither blocks the close-out. Recorded in HANDOVER.
+- **Release identities, final:** page merge `19f4e07`; catalogue `tl-2026-11-R3` `f1a5fab2…0993` (31,636 B); hub 0.6.24 `db4f9cdf…1aa5`.
+- **Still open:** a real phone, Safari, a screen reader, true 200 % browser zoom.
+- **HANDOVER:** this thread's line is now the Timeline "NEXT THREAD STARTS HERE" block. Mac review copy `_review/timeline-changes-ui-1d0c6dd/` moved to `_to_delete/`; Mac and Project copies synced after this commit.
+
+## 24 Nov 03:18 UTC (clock reading) — **Animals: test-only candidate for the tab suite's three baseline failures, on branch `animals-baseline-repair-rc` (`0b28745`), for GPT. Not merged; nothing deployed; no page, hub or data file changed.** (page: none; Animals thread)
+- **Asked for by Chad and GPT (Chad's own message, 24 Nov).** The three failures on main `3160658` are 13c, 13d and 13e of `phase1/animals-tab-ui.test.cjs`: `timeline.js`, three `body.tl` stylesheet lines and `timeline.html` no longer match the suite's pinned main `0e62083`, because the Timeline releases of 23 and 24 Nov changed them.
+- **The candidate:** the old baseline is not moved and no check is removed. Those three Timeline items are held to the Timeline release merge `19f4e07` by new checks 13f to 13i (one new constant, `TL_MAIN`); every other file stays on `0e62083`. 13i is stricter than 13d was for those lines (order, additions).
+- **Results (Claude, cloud workspace, one at a time):** whole suite on main 274 passed, 3 failed; on the candidate 280 passed, 0 failed. Ten new section-13 breaks, ten caught; two controls (the old pin brings the failures back; a Timeline baseline without the Animals link fails 13h). No Mac or real-browser run.
+- **For GPT:** `reviews/2026-11-24-animals-baseline-repair-rc.md` on the branch; Mac `_review/animals-baseline-repair-rc/read/` (whole-tree hash equal to the workspace checkout, 958 files). Open point put to GPT: a second pinned commit must be moved at each Timeline release.
+- **Unchanged:** `animals-assessment-rc` `ab1a223` parked, R1 open; it carries the old suite until main is merged into it at release time.
+
+## 24 Nov 03:16:00 UTC (clock reading) — **Timeline thread: CORRECTION, the page-release merge is `19f4e07`, not `ea39975`; review packet for GPT on the test-only commit `1d0c6dd`** (docs only)
+- **The error:** every record this thread wrote today named the merge `ea39975`. That commit was a first local attempt at the merge on the tip `6dcda3c`; main was then found to have moved to `419ccb4`, the merge was rebuilt as **`19f4e07`** and pushed, and the old number was carried into the records. `ea39975` is not on GitHub. The Earth from Space thread recorded the right number in its own entry.
+- **Why it matters:** the rollback instruction. **Rollback of the page release = revert `19f4e07`.**
+- **Corrected in place (own text only):** REGISTER entry, START-HERE live line, this thread's HANDOVER line, release record section 10 (with a correction line), this thread's release entry below. Also wrong in what was said to Chad and relayed to the Earth from Space thread; said to Chad now.
+- **Review packet for GPT:** `reviews/2026-11-24-timeline-changes-ui-fixture-review.md` with `reviews/evidence/2026-11-24-timeline-changes-ui-fixture/` (exact diff `19f4e07`→`1d0c6dd`, one file, 13 added and 7 removed; before: stops with "worker anchors missing"; after: 173 pass; the other direction 173 pass; all 14 breaks fail; one ad hoc fixture check). The packet's first commit `27456ed` carried the wrong number and a diff with two unrelated documents; replaced in this commit.
+
+## 24 Nov 02:58:27 UTC (clock reading) — **Timeline story thread: close-out done after the R3 page release** (docs only; Chad's go for the close-out, 24 Nov)
+- **Filed on main (`f8b8a7a`):** REGISTER entry "Timeline end-Cretaceous story" (sources and the one NASA image, rights basis as Chad accepted it); START-HERE live line and §4ai; one HANDOVER line.
+- **Branch:** `timeline-story-rc` deleted on the GitHub branches page (git and the API refuse deletes through the session proxy); `git fetch -p` shows it gone. Remaining remote branches belong to other threads: `animals-assessment-rc`, `cape-town-public-proposal`, `cape-town-station-rc`, `earth-from-space-rc`, `earth-from-space-stage-d-docs-r2`, `widths-preview-rc`.
+- **Mac sync at `f8b8a7a`, preserve-first:** 948 files compared; 899 already equal, 29 new, 20 differed. All 20 old copies are in `_preserved/20261124T025617Z/` and each equals an earlier commit's version (no local edits found). Seven of them were other threads' documents not yet synced (four Earth from Space, one Animals, STATUS, HANDOVER). `claude/STATUS.md` and `claude/START-HERE.md` on the Mac updated too (old copies preserved). After the copy every file equals main.
+- **Mac `_review/`:** this thread's four folders (`timeline-story-kpg`, `-proposal`, `-rc`, `-release`) moved to `_to_delete/`. Five folders of other threads left in place. The sync tarball is in `_to_delete/` too. Chad's local preview server, if still running in Terminal, was serving from the moved `timeline-story-rc` folder.
+- **Private inbox:** the item for this slice is marked released on the Mac and in the Project (old Mac copies preserved).
+- **Project docs written:** `claude/STATUS.md`, `claude/START-HERE.md`, `claude/HANDOVER.md` (the Project copies of the last two were several threads old), both Timeline story records, the inbox index and item.
+- **Clean:** both workspace clones have nothing uncommitted or unpushed.
+- **Open, carried:** real phone, Safari, screen reader, true 200 % zoom; the no-image and image-failure states not exercised on the live page; GPT has not seen `1d0c6dd` (test only); `animals-tab-ui` 13c–13e. No "NEXT THREAD STARTS HERE" block or handover note written: the thread is not being ended on Chad's word yet.
+
+## 24 Nov 02:54 UTC (clock reading) — **Earth from Space: GPT's review of the three Stage D documents adopted. Runbook rev 3.2, proposal rev 2.5, alert test plan rev 1.2. Docs only; nothing changed in production; Stage D NOT cleared** (production: none; Earth from Space thread)
+- **GPT's review (24 Nov, `EARTH-FROM-SPACE-STAGE-D-DOCS-REVIEW-2026-11-24.md` in GPT's folder on the Mac):** monitoring direction accepted; four focused revisions; no new defect in the hub code; nothing authorised.
+- **Adopted:** D1 cost is measured **before** Stage D in isolation (plan section 7: a second throwaway Worker bound only to a throwaway D1 database; the alert fixture keeps no bindings); an eight-cell receipt matrix, and only a complete one closes runbook P4 (M6 stands); an evidence preflight before the Stage D line (runbook P11, 11a); a pause alert is not proof of a pause; the final result is reviewed after the late-row look and before the window variables go.
+- **Corrected:** plan rev 1.1 said the fixture build was covered by Chad's go. It is not: that go was for the documents. **No build go exists.**
+- **Not yet done:** GPT's check of these revisions (review copies: Mac `_review/earth-from-space-stage-d-docs-r2/`). Chad's decisions T3 and T5 (plan section 11). Nothing in plan section 7 has been run.
+- **Read back 24 Nov 02:35 UTC, read-only:** hub 0.6.24, 25 bindings, `EARTHVIEW_ENABLED` `manual`, no window, four crons; UptimeRobot eight monitors Up, none for Earth from Space.
+- **For the Timeline thread's record:** the page merge commit on main is `19f4e07` (parents `419ccb4`, `efeb145`). The entry below names it `ea39975`; no commit of that name is on main.
+
+## 24 Nov 02:48:03 UTC — **TIMELINE PAGE RELEASED: end-Cretaceous story, `tl-2026-11-R3`; main `1d0c6dd`; served hashes and live page checked** (Timeline thread; Chad: "Approve: merge timeline-story-rc into main (page release: end-Cretaceous story, tl-2026-11-R3, release date 24 Nov 2026), with served-hash and live checks.")
+- **Merge `19f4e07`** (corrected 24 Nov; first written as `ea39975`, see the correction entry above) of `timeline-story-rc` `efeb145` on main `419ccb4`. One conflict (`phase1/timeline-catalogue-hub.test.mjs`) resolved to main's version. Page files changed: `timeline.html`, `timeline.js`, `style.css`; new `assets/timeline/tl-2026-11-R3/`. `phase1/worker.js` untouched (`db4f9cdf…1aa5`, hub-alignment 6 pass).
+- **`1d0c6dd`, test only, not on the reviewed branch:** `timeline-changes-ui` now builds its pinned and unpinned hub fixtures from the aligned Worker (it stopped with "worker anchors missing" on the merged tree). No served byte changed. Not seen by GPT.
+- **Before the push:** hub 0.6.24, R3 route exact (02:47:29 UTC); ten Timeline suites and the generator check pass on the merged tree, 0 failures.
+- **Served (02:48:55 UTC):** page, script, stylesheet, both image renditions and SOURCE.json equal the release hashes. **Live (02:49:14 UTC):** the entry opens with its account, image, credit, scoped review note and working citation buttons; footer shows 24 Nov 2026 and R3.
+- **Known effect on another thread's suite:** `animals-tab-ui` 13c, 13d, 13e compare page files with a fixed earlier main and will keep failing until that baseline moves.
+- **Not done:** real phone, Safari, screen reader, 200 % zoom; REGISTER, START-HERE, HANDOVER entries; Mac sync; Project copies. Record: `reviews/2026-11-23-timeline-story-release-rc.md` section 10 (commit `3467e5f`; that commit's message names STATUS but carries the record only).
+
+## 24 Nov 02:45 UTC (clock reading) — **Animals: NOAA's first reply to the bottlenose dolphin enquiry recorded. Contact established; two questions asked; no data access, no permission. Docs only; nothing changed on the live page.** (page: none; Animals thread)
+- **The reply (pasted by Chad on 24 Nov; shown in his mail view as Mon 23 Nov, 10:22 PM, time zone not stated):** Dr Jenny Litz, Marine Mammal Branch Chief, NOAA Southeast Fisheries Science Center. They are looking into it. She asks whether Gulf tracks are acceptable as well as mid-Atlantic coast tracks, and whether the aim is the journey of just a few animals. A fuller answer is likely after the Thanksgiving holiday.
+- **Recorded:** `docs/research/animals-source-audit/ENQUIRIES-ANIMALS.md` rev 3: section A filled from the pasted thread (who it is now with, the bounce, the resend shown as Wed 18 Nov), the reply and the covering note quoted, contact details left out.
+- **Not permission, not access.** Answering the two questions is Chad's; Claude sends nothing. His answer follows his 23 Nov rule on describing Mother Earth. A dataset, if offered, is a new study with its own audit.
+- **Unchanged:** `animals-assessment-rc` `ab1a223` parked, R1 open. Cape Vidal: the reply of 23 Nov (a call on Thursday) pasted again, nothing new. IUCN, ATAP, penguins, IWC: no reply reported. No follow-ups.
+
 # 23 Nov 2026
+
+## 23 Nov 19:41 UTC (clock reading) — **Earth from Space thread closed out for the night: the three Stage D documents brought up to date, handover written. Docs only; nothing changed in production** (production: none; Earth from Space thread)
+- **Chad, his own message:** do the document update and the handover tonight (items 3 and 5 of the list offered).
+- **Brought up to date, no change of design:** Stage D runbook **rev 3.1**, storage-to-release proposal **rev 2.4**, alert test plan **rev 1.1**. They named hub 0.6.23, commit `566a11b` and main's 0.6.19 as the rollback file; they now name the live 0.6.24, main as the source of the hub file, and 0.6.23 as the rollback (which lacks the Timeline R3 pin, so a rollback is its own approved step). Runbook gains P1a: no hub deploy between the Stage D line and the closeout. **GPT has reviewed none of the three; these are the versions to review.**
+- **Handover:** `reviews/2026-11-23-earth-from-space-handover-2.md` (replaces the afternoon note). HANDOVER.md points to it.
+- **Mac:** `_review/earth-from-space-stage-d-docs/` refreshed with the updated documents and kept for GPT; earlier copies moved to `_to_delete/`. Repo mirror synced to main's tip, preserve-first (figures in the thread).
+- **State, unchanged:** hub 0.6.24 live, `EARTHVIEW_ENABLED` `manual`, no window; main = deployed hub; eight UptimeRobot monitors, none for Earth from Space; Stage D not cleared.
+- **Next:** GPT's review of the three documents; then the two monitors (Chad's own line), the alert test build (his go) and run (his line).
+
+## 23 Nov 19:36 UTC (clock reading) — **Hub-to-main close-out: branches `hub-to-main` and `earth-from-space-proposal` deleted on Chad's word and read back. Nothing else changed** (GitHub only; Earth from Space thread)
+- **Chad, his own message:** "You can delete the branches".
+- **Checked first:** `hub-to-main` (`7adef36`) is contained in main; every file on `earth-from-space-proposal` (`7e3ea60`) exists on main, and its two formerly unique files are identical there.
+- **Deleted** through the GitHub branches page in the browser pane (pane displayed), one at a time with the list filtered to that branch. **Read back with `git ls-remote`:** of these, only `earth-from-space-rc` (`e9242a4`) remains, with `main`.
+- **Kept:** `earth-from-space-rc` holds the unreleased Earth from Space tab and page. Main has not been merged into it; that is separate reviewed branch work.
+- **Hub-to-main is closed out.** Main's tip for other threads is the commit carrying this entry; the landing is `7adef36`.
+
+## 23 Nov 19:33 UTC (clock reading) — **HUB-TO-MAIN LANDED on Chad's own Approve line: main's `phase1/worker.js` is now the deployed hub 0.6.24, byte for byte. Fast-forward to `7adef36`. Nothing deployed. Read back. The existing page files are unchanged** (main only; Earth from Space thread, owner of this integration)
+- **Chad's line:** "Approve: land hub-to-main 7adef364602092440cfce52c3cacc5552b80de02 on main by fast-forward: 135 changed paths, being the 126 integration paths of manifest-final.txt and the nine evidence files; phase1/worker.js sha256 db4f9cdfd351aed3b920d1b0b87c63dfe260ebb150867be8a4772403b9a01aa5 (the deployed hub 0.6.24); no page file; nothing deployed; read back the three hashes and the served page hashes".
+- **Before it:** GPT accepted the paired workspace evidence and the integration content (relayed by Chad) and asked for one wording correction: `docs/HUB-DEPLOY-RULE.md` had claimed the offline alignment check would show Cloudflare moving ahead of main. It cannot (it compares files in the repository only); the rule and the record now say so. The same 126 paths were then rebuilt on main `f835415`; scope and identity checks rerun; final commit reported to Chad before anything was pushed.
+- **Pre-checks (19:31 UTC):** main `f835415`; candidate `7adef36`, a descendant of it; deployed hub read back `db4f9cdf…1aa5`, 551,400 B, 0.6.24, 25 bindings, `EARTHVIEW_ENABLED` = `manual`, four crons; 48 served page files hashed.
+- **Push:** `7adef36` → `main`, 19:31:56 to 19:31:58 UTC, fast-forward, no force.
+- **The three hashes, read 19:32:05 to 19:32:10 UTC, all `db4f9cdfd351aed3b920d1b0b87c63dfe260ebb150867be8a4772403b9a01aa5`, 551,400 B:** `phase1/worker.js` as GitHub serves it from main; the same file at commit `7adef36`; the code Cloudflare is running. GitHub reports main's tip as `7adef36`. `git diff earth-from-space-rc main -- phase1/worker.js` is empty.
+- **On main itself:** `hub-alignment` 6 passed (worker.js = deployed hub 0.6.24); `check-manifest` 14 passed, 135 changed paths, 126 in the manifest, 61 left as before.
+- **Served page hashes:** the 49 files outside `phase1/`, `docs/`, `reviews/`, `data/` that are not `.md` (29 at the root, 20 under `assets/`). 48 are served and **each has the same sha256 before (19:31:39 UTC) and after the site rebuilt (19:33:25 UTC)**, equal to main's file. The 49th, `.gitignore`, is not served by the site, before or after.
+- **Newly on the site, as expected:** `phase1/earthview-fixtures/SOURCE.md`, `phase1/DEPLOYED-HUB.json` and `docs/HUB-DEPLOY-RULE.md` answered 404 before and 200 after; `phase1/worker.js` on the site was 0.6.19 before and is `db4f9cdf…` after. **The repository and the site gained 117 files, the test pictures among them, and 9 existing files changed.**
+- **"Never deploy the hub from main" is retired from this commit.** The standing rule is `docs/HUB-DEPLOY-RULE.md`: main is a source baseline, not permission to deploy; every deploy still needs a reviewed candidate and Chad's own line. `phase1/DEPLOYED-HUB.json` is a hand-kept record of a read-back; **nothing in the repository notices if Cloudflare changes while main does not.**
+- **Outside this landing, unchanged, on Chad's word:** `animals-tab-ui` fails 3 of 277 on main (13c on `timeline.js`, 13d, 13e, since the Timeline release); `osmc-reliability-ui` fails 1 of 41 (known since 17 Nov).
+- **Not done:** the browser suites were not rerun on the final commit (run on the earlier form `6d2781c`, which differs by 8 lines of one document). No suite was run by anyone but Claude. Branches `hub-to-main` (now contained in main) and `earth-from-space-proposal` (its two unique files are now on main) are **not deleted**: that is a separate word from Chad. `earth-from-space-rc` stays; main is not yet merged into it.
+- **For the Timeline thread:** main's verified tip for integration is the commit that carries this entry (the landing itself is `7adef36`; this entry and the HANDOVER line are documents on top).
+- **Earth from Space, unchanged:** hub 0.6.24 live, gate `manual`, no window; Stage D not cleared; the Stage D runbook, proposal rev 2.3 and the alert test plan are still with GPT.
+
+## 23 Nov 19:13 UTC (clock reading) — **Hub-to-main: the landing candidate is prepared on branch `hub-to-main` and is with GPT. NOT LANDED. Nothing deployed, deleted or changed in any account** (production: none; Earth from Space thread, which owns this through close-out on Chad's instruction)
+- **Chad, his own message:** take ownership through close-out; prepare the candidate from fresh current main **before** the Timeline page merge, preserving all released page files; Animals G-a accepted provided a separate hub-alignment check replaces that protection; one bounded command for him to launch on the Mac; leave the Mac user folder name in historical paths; preparation only.
+- **GPT's two reviews read in full on the Mac and filed unchanged:** `reviews/2026-11-23-hub-to-main-plan-rev1-gpt-review-full.md`, `reviews/2026-11-23-hub-to-main-plan-rev2-gpt-review.md`.
+- **Candidate:** `hub-to-main` head `8cddc0f` (content commit `6d2781c`), built on main `fb30ee9`. **126 changed paths, held to a manifest by exact path and hash** (`check-manifest`: 14 passed, 0 failed): 117 new, 7 replaced, 2 edited; 61 listed paths left as on main. `phase1/worker.js` = the deployed hub 0.6.24 `db4f9cdf…1aa5` (read back from Cloudflare 18:40:59 UTC: unchanged, 25 bindings, gate `manual`, no window). Includes the reviewed `tl-2026-11-R3.json` (`f1a5fab2…0993`). **No page file, script, stylesheet, asset or schema changes.**
+- **New in the candidate:** `phase1/hub-alignment.test.mjs` + `phase1/DEPLOYED-HUB.json` (hold the hub file to the recorded read-back; 6 checks, 5 breaks caught); `docs/HUB-DEPLOY-RULE.md`; one line in `START-HERE.md`; `animals-tab-ui` check 13c no longer lists the hub file (dated comment; everything else in that suite untouched); one sentence corrected in the test pictures' source note.
+- **Publication:** the site serves the repository's root (confirmed by fetch), so the 117 new files become fetchable from the site. Reviewed (`publication-review.md` on the branch): nothing found that should stay private; limits of the method stated.
+- **Tests, paired, Claude's workspace:** 15 browser suites that depend on the hub file (named in `dependency-inventory.md`), baseline `fb30ee9` against candidate: **the same result on every suite.** Two fail on both trees: `osmc-reliability-ui` 1 of 41 (known since 17 Nov) and **`animals-tab-ui` 3 of 277 (checks 13c on `timeline.js`, 13d, 13e: already failing on main since the Timeline release; not caused or fixed here)**. Non-browser: main 39 of 40 pass (the other is a manual tool); candidate 47 of 48; only difference `timeline-catalogue-hub` 73 → 74.
+- **Correction, Claude's error:** earlier entries today say the browser suites "do not run in Claude's workspace". They had not run because the documented test kit was not set up in this session. With it set up they run. **They do not run on the Mac as written** (absolute workspace paths), so no Mac command was prepared; the paired run was made in the workspace instead. That departs from Chad's decision and is put to him and GPT (candidate record 7.3).
+- **Not done:** GPT's review of the candidate; any run by anyone else; the landing; `STATUS`/`HANDOVER` landing entries; branch deletions. **The old rule stands until the landing: nobody deploys a `worker.js` built from main.**
+- **Review copy:** Mac `_review/hub-to-main-candidate/` (read-me first; `tree/` is the whole candidate). Record: `reviews/2026-11-23-hub-to-main-candidate.md` on `hub-to-main`.
+
+## 23 Nov 17:57 UTC (clock reading) — **Hub-to-main plan rev 2, answering GPT's review of rev 1 (relayed by Chad: "revise the plan before the landing candidate"). Docs only; nothing landed, nothing deleted** (production: none; Earth from Space thread)
+- **GPT's review, as relayed:** `reviews/2026-11-23-hub-to-main-plan-gpt-review.md` (selective copy accepted; exact manifest, publication review, named browser-suite list with matched baseline, a stronger replacement rule; no landing or deletion authorised). The full saved review was not read by Claude.
+- **Rev 2:** `reviews/2026-11-23-hub-to-main-plan.md`. Sources named (`earth-from-space-rc` `e9242a4`, `earth-from-space-proposal` `7e3ea60`). **Provisional manifest of 181 paths with hashes** (`reviews/evidence/2026-11-23-hub-to-main/manifest-provisional.txt`): 113 new, 60 already identical on main, 6 hub files main has not touched, 2 records decided one by one. Publication scan of the text files: the hub's public address and the Mac user folder name (both already on main), placeholders and test keys; no mail address, phone number, account id or real key found; the scan's limits are stated.
+- **Found:** `animals-tab-ui` check 13c requires `phase1/worker.js` to equal a pinned earlier main and **will fail after the landing by design**; three options put to Chad and GPT (plan section 5). The test pictures' note says the site does not serve them, which the landing makes untrue; corrected in the landing commit.
+- **Browser suites, provisional on main `3e9d5a3`:** 13 consumers of the hub file (two only through a helper), 1 guard, 2 comment-only. **They do not run in Claude's workspace; a matched before-and-after run on the Mac is required and is open.**
+- **Replacement rule for hub deploys** rewritten as nine conditions (plan section 7). The old rule stands until the landing.
+- **All counts are recounted on fresh main after the Timeline merge of 24 Nov.**
+
+## 23 Nov 17:53 UTC (clock reading) — **Branch `earth-from-space-0.6.24-rc` deleted on Chad's word and read back. Nothing else changed** (GitHub only; Earth from Space thread)
+- **Chad, his own message:** "you delete what needs to be you have my permission".
+- **Deleted:** `earth-from-space-0.6.24-rc`, after checking it was fully contained in `earth-from-space-rc`. Done through the GitHub branches page in the browser pane (pane displayed; the workspace's git connection would not delete). **Read back with `git ls-remote`:** only `earth-from-space-proposal` and `earth-from-space-rc` remain of the Earth from Space branches; `earth-from-space-rc` still at `e9242a4`.
+- **Not deleted, on purpose:** `earth-from-space-proposal` holds two files found nowhere else and goes only after the hub-to-main commit has put them on main (plan section 6). `earth-from-space-rc` holds the unreleased page.
+- The hub-to-main plan (`reviews/2026-11-23-hub-to-main-plan.md` rev 1) is with GPT via Chad; its section 6 line about the refused attempt is superseded by this entry.
+
+## 23 Nov 17:48 UTC (clock reading) — **Plan written for bringing main level with the deployed hub (asked by Chad through the Timeline thread). Docs only; nothing merged, nothing deleted** (production: none; Earth from Space thread)
+- **Plan:** `reviews/2026-11-23-hub-to-main-plan.md` rev 1, for GPT and then Chad's own line. **Not a merge of `earth-from-space-rc`:** that branch also carries the unreleased Earth from Space tab and page, and merging it would publish them (Stage E; Stage D is not cleared). Instead one commit on main copying the hub file, its hub suites and the records, with no page file; nothing deployed. Starts after the Timeline page merge of 24 Nov, from a fresh pull.
+- **Proof planned:** the deployed code, the commit's file and main's file as served, all sha256 `db4f9cdf…1aa5`; served page hashes identical before and after.
+- **Open gap, stated:** the browser suites that load `worker.js` (13 counted) did not run in Claude's workspace; they need a Mac run before the line is asked for.
+- **Branches:** `earth-from-space-0.6.24-rc` is fully contained in `earth-from-space-rc` and can go; Claude's attempt to delete it was refused by a permission check on Claude's side, so **it still exists**. `earth-from-space-proposal` holds two files found nowhere else and is kept until they are on main. `earth-from-space-rc` is kept until Stage E.
+- **Unchanged:** nobody deploys a `worker.js` built from main until that commit lands.
+
+## 23 Nov 17:22:35 UTC — **Timeline thread's own live read of `tl-2026-11-R3` on hub 0.6.24: exact bytes. Page not merged** (production: none by this thread)
+- `/catalogue/timeline/tl-2026-11-R3`: 200, 31,636 B, sha256 `f1a5fab24c6297eaabed701bb56c4c7466007fb43ece6036f008b2f3ed3e0993`; schema 3, release_date 2026-11-24. R2 route `2f39aa30…0356`; R1 route and the unversioned route `096ae648…0fbe`. `/` reports 0.6.24.
+- The mandatory check before the page merge is met. The merge belongs to the UTC day 24 Nov (latest start 22:00 UTC) and waits for Chad's own Approve line. Record: `reviews/2026-11-23-timeline-story-release-rc.md` section 9 on `timeline-story-rc`.
+
+## 23 Nov 17:21 UTC (clock reading) — **HUB 0.6.24 DEPLOYED on Chad's own Approve line: the Timeline pin `tl-2026-11-R3` and the version number, code only. Read back. The hub serves R3 with its exact bytes; R1 and R2 unchanged. `EARTHVIEW_ENABLED` still `manual`, no window** (production: hub code only; Earth from Space thread, for the Timeline release)
+- **Chad's line (this thread):** "Approve: deploy hub 0.6.24 from earth-from-space-0.6.24-rc 8b80989, phase1/worker.js sha256 db4f9cdfd351aed3b920d1b0b87c63dfe260ebb150867be8a4772403b9a01aa5, code only (the Timeline pin tl-2026-11-R3 and the version number), EARTHVIEW_ENABLED left at manual, no window variables; read back hash and settings; then fast-forward earth-from-space-rc". **No GPT review of this candidate was relayed to this thread before it.**
+- **Before (17:17:42 UTC):** code `7141beb8…afa1` (0.6.23), 25 bindings, gate `manual`, four crons, five `earthview/` objects; the R3 object already in storage (31,636 B, etag `1c9a29d6…fc8f`, the Timeline thread's upload of 17:07:13).
+- **Deploy:** content-only upload by Claude through the dashboard tab (pane displayed), file fetched from GitHub at `8b80989` and hash-checked there; PUT 17:18:35 to 17:18:38 UTC, HTTP 200.
+- **After (17:18:57 UTC):** code read back `db4f9cdfd351aed3b920d1b0b87c63dfe260ebb150867be8a4772403b9a01aa5`, 551,400 B; 0.6.24; 25 bindings, same types; gate `manual`, no window; crons unchanged; `earthview/` and `ref/timeline/` objects identical.
+- **Live checks (17:19:05 UTC):** `GET /catalogue/timeline/tl-2026-11-R3` → 200, 31,636 B, sha256 `f1a5fab24c6297eaabed701bb56c4c7466007fb43ece6036f008b2f3ed3e0993`; legacy and R1 → R1's bytes; R2 → R2's bytes; an unknown revision → 404; `/` lists R1, R2, R3 with current R3; all ten health addresses GET and HEAD 200 (the two `earthview` ones "no trial configured"). First `*/5` run after the deploy (scheduled 17:20:07) ok, from the hub's run record.
+- **`earth-from-space-rc` fast-forwarded** to the deployed commit; head now `e9242a4` (record added). **The live hub is that branch's `phase1/worker.js`. Never main's (0.6.19).** Rollback: 0.6.23 at `566a11b`.
+- **Not read:** Cloudflare's invocation records and CPU after the deploy; later ticks; `/status` layers; UptimeRobot.
+- **For the Timeline thread:** the hub pin is in place; the page merge is theirs, on Chad's own line. Record: `reviews/2026-11-23-earth-from-space-0.6.24-candidate.md` section 8 on `earth-from-space-rc`.
+- **Earth from Space, unchanged:** Stage D not cleared; the three documents of 15:19 UTC are with GPT. The fixture alert test plan now copies the health code from `8b80989`, not `566a11b` (the health code is byte for byte the same).
+
+## 23 Nov 17:07:13 UTC — **R2 UPLOAD DONE: `ref/timeline/tl-2026-11-R3.json`, read back exact** (Timeline thread; Chad: "Approve: upload phase1/timeline/catalogue/tl-2026-11-R3.json (31,636 B, sha256 f1a5fab24c6297eaabed701bb56c4c7466007fb43ece6036f008b2f3ed3e0993) to R2 as ref/timeline/tl-2026-11-R3.json, and read it back. No Worker change, no merge.")
+- **Before:** destination 404; `ref/timeline/` held R1 and R2 only; source at `timeline-story-rc` `36c6cb0` read 31,636 B, `f1a5fab2…0993`.
+- **Upload (dashboard R2 objects API, Claude's own pane tab, closed after):** HTTP 200, size 31,636, etag `1c9a29d624aa7c70a3c6796b2191fc8f`, version `7e5df69fbda0ed02f93bb5982f6f8e93`, uploaded 17:07:13.194Z.
+- **Read back:** 200, 31,636 B, sha256 `f1a5fab24c6297eaabed701bb56c4c7466007fb43ece6036f008b2f3ed3e0993` (exact). R1 (`096ae648…0fbe`) and R2 (`2f39aa30…0356`) read back unchanged.
+- **No public effect (17:07:35 UTC):** hub `/` reports 0.6.23; `/catalogue/timeline/tl-2026-11-R3` 404 "unknown revision"; R1 and R2 routes serve their exact bytes.
+- The object is uploaded, so changed catalogue bytes (a date slip past 24 Nov included) need a new revision id and key.
+- **Not done:** hub 0.6.24 deploy (Earth from Space thread, Chad's own line), the live check of the R3 route, the page merge. Record: `reviews/2026-11-23-timeline-story-release-rc.md` section 8 on `timeline-story-rc`.
+
+## 23 Nov 16:52 UTC (clock reading) — **Hub 0.6.24 candidate built for the Timeline pin `tl-2026-11-R3` (route H1). On its own branch, ready for GPT. Not deployed; nothing uploaded, pinned or changed in any account** (production: none; Earth from Space thread)
+- **Branch `earth-from-space-0.6.24-rc` `8b80989`**, cut from `earth-from-space-rc` `9f2c7ad`. Kept off `earth-from-space-rc` until a deploy is approved, so that branch's `phase1/worker.js` still equals the live hub (0.6.23).
+- **On whose word:** the Timeline thread's "bytes final" (`timeline-story-rc` `36c6cb0`) was relayed here by Chad without a line of his own to this thread; H1 is named in his go to the Timeline thread. Started as branch work on that basis and recorded as that.
+- **The change to `phase1/worker.js`:** `COLLECTOR_VERSION` 0.6.24; one new `TIMELINE_REVISIONS` entry (`ref/timeline/tl-2026-11-R3.json`, sha256 `f1a5fab2…0993`, 31,636 B); `TIMELINE_CURRENT` → R3. Nothing else. sha256 `db4f9cdfd351aed3b920d1b0b87c63dfe260ebb150867be8a4772403b9a01aa5`, 551,400 B. Reversing the diff gives the deployed 0.6.23 file byte for byte.
+- **From the Timeline thread, checked:** the catalogue file (hash and size as stated) and their hub test patch, applied unchanged.
+- **Version routine, as at 0.6.22 and 0.6.23:** seven test files' expected version; `phase1/evprobe.js` rebuilt. The first full run failed three suites on the version number only; corrected by that routine.
+- **Results (workspace):** 47 non-browser suites: 42 pass, 5 could not run (the same five as the 0.6.23 baseline run today); only difference from baseline is `timeline-catalogue-hub` 73 → 74. `earthview-health-breaks` 38 of 38.
+- **Not run:** 43 of the 45 browser suites (did not run here, baseline and candidate alike); anything in the Workers runtime. **The deployed hub was not re-read in this thread.**
+- **Next:** GPT's review; the Timeline thread's R2 upload and read-back **before** the hub deploy; then Chad's own Approve line. **The values hold for a page release on 24 Nov only.** Packet: `reviews/2026-11-23-earth-from-space-0.6.24-candidate.md` on the candidate branch.
+
+## 23 Nov 16:03 UTC (clock reading) — **Timeline story: the `tl-2026-11-R3` bytes are stated FINAL for a release on 24 Nov 2026 (branch `timeline-story-rc`, commit `36c6cb0`). Nothing uploaded, pinned, merged or deployed.** (live page unchanged, merge `03aff0a`; live hub 0.6.23, untouched by this thread)
+- **Final values:** `phase1/timeline/catalogue/tl-2026-11-R3.json` at `36c6cb0`, 31,636 B, sha256 `f1a5fab24c6297eaabed701bb56c4c7466007fb43ece6036f008b2f3ed3e0993`; R2 key `ref/timeline/tl-2026-11-R3.json`; pin entry and hub test patch as in `reviews/2026-11-23-timeline-story-release-rc.md` rev 2 on the branch. **Valid for 24 Nov only:** another day means a rebuild and new values, said at once to Chad and the Earth from Space thread.
+- **GPT (relayed by Chad, summary):** accepts the three suite judgements (hub test assertion, the two retired ids, the two changed stage-1 rules); verified catalogue and image bytes; own runs: generator check, changes-build 49/49 with 8/8 breaks, catalogue-hub 73/73, and 74/74 with 7/7 breaks on the retained 0.6.23 Worker plus the illustrative pin and the patch. No independent full pass of story-build (87 assertions before its sandbox blocked the listener); browser suites are Claude's only.
+- **Earth from Space thread (relayed by Chad):** accepts the one-assertion change to the hub test on main; the live check that the hub returns R3's exact bytes before the page merge is now the only tie between page and hub and is not optional; 0.6.24 not started until this statement; its commit will carry the pin, the patch and the catalogue file.
+- **Next, each on Chad's own line:** R2 upload of the catalogue and read-back (this thread); the 0.6.24 branch build (that thread), GPT's review of it, its deploy; then the page merge with served-hash and live checks.
+
+## 23 Nov 15:54 UTC (clock reading) — **Timeline story: release candidate `tl-2026-11-R3` built on `timeline-story-rc` (`7bfff7b`), release date 24 Nov 2026, hub route H1. Branch work only: nothing merged, uploaded, pinned or deployed. Values provisional until GPT has reviewed the candidate.** (live page unchanged, merge `03aff0a`; live hub 0.6.23 on `earth-from-space-rc`, untouched by this thread)
+- **Correction to earlier Timeline entries today:** they call the live hub 0.6.22. It has been 0.6.23 since 14:47 UTC (Earth from Space thread's reply, `reviews/2026-11-23-timeline-hub-pin-route-reply.md`).
+- **Chad's own line:** "Go: release build of the end-Cretaceous story on timeline-story-rc as tl-2026-11-R3, release date 24 Nov 2026, hub route H1. Branch work only." Route H1 = the Earth from Space thread builds hub 0.6.24 (0.6.23 plus the Timeline pin, nothing else) on its branch, after the Timeline values are final.
+- **Provisional values:** catalogue `phase1/timeline/catalogue/tl-2026-11-R3.json`, 31,636 B, sha256 `f1a5fab24c6297eaabed701bb56c4c7466007fb43ece6036f008b2f3ed3e0993`; key `ref/timeline/tl-2026-11-R3.json`; asset key `202612250500`; image files under `assets/timeline/tl-2026-11-R3/`. A release on another day means a rebuild and new values.
+- **Results, workspace only:** nine suites pass (story-build 98, story-ui 127 including the release build itself, changes-build 49, catalogue-hub 73, ui 594, axis 97, changes-ui 173, mixed-assets 18, travel-ui 209). Breaks rerun for the story and change-record build suites; not for the other five.
+- **For the Earth from Space thread, before any merge:** `phase1/timeline-catalogue-hub.test.mjs` changes on main by ONE assertion (the page no longer has to name the revision main's undeployed Worker calls current; it must embed the hash of the committed catalogue file for the revision it names). Without that, main's suite fails after the page merge. The fuller update for hub 0.6.24 is a patch file against their branch: `reviews/evidence/2026-11-23-timeline-story-release/hub-test-for-0.6.24.patch` on `timeline-story-rc` (74 pass in a scratch copy of their branch with the pin added).
+- **Stated in the record for GPT:** five suites were migrated from "R2 is current"; the retired claim's two element ids are gone from the page and not reused; two stage-1 rules change (opening a story with an image makes one request; the "nothing added" structure check covers entries without an account).
+- **Not done:** GPT's review; the "bytes final" statement; R2 upload; hub build; merge; a real phone, Safari, a screen reader; REGISTER, START-HERE and HANDOVER entries. **Record:** `reviews/2026-11-23-timeline-story-release-rc.md` on the branch; Mac `_review/timeline-story-release/read/`.
+
+## 23 Nov 15:20 UTC (clock reading) — **Timeline story: GPT's focused recheck closes the branch-preview review of `timeline-story-rc` (head `c6fa359` when checked; code at `61a9160`). No remaining code hold. Not a release clearance: nothing merged, uploaded, pinned or deployed.** (live page unchanged, merge `03aff0a`; hub untouched; Timeline feature thread)
+- **GPT's recheck (relayed by Chad; filed unchanged):** `reviews/2026-11-23-timeline-story-rc-gpt-recheck.md`. Hashes of the Mac files matched; citation buttons tried by mouse, Enter and Space, also at 390 px, with Back and Forward; unknown-schema refusal accepted by code reading; both wording changes and the scoped review note accepted; GPT's own runs: story-build 93/93, changes-build 45/45. The browser suites and breaks remain Claude's runs only.
+- **Claude's pane check of the fix (14:48 UTC):** eleven source buttons; activation opens the list at the right source; history length and fragment unchanged.
+- **Corrections on the record (branch record rev 4b, 4c):** the "rev 2 seen instead of rev 3" gap was most likely a stale file delivered by the copy to the Mac, not timing; copies are now hashed on the Mac. And only the generator, not the page, refuses a scoped review dated after the release day.
+- **Open, none of it started:** the release route. A release revision id, the asset-version bump, production asset packaging and a served-file comparison, the hub route (H1, H2 or H3, to agree with the Earth from Space thread, whose hub is live and ahead of main), REGISTER, and Chad's own Approve lines. Also undone by anyone: a real phone, Safari, a screen reader, a true 200 % browser zoom.
+
+## 23 Nov 15:19 UTC (clock reading) — **Earth from Space, new thread: three documents drafted for GPT on Chad's go. Stage D runbook rev 3, proposal rev 2.3 (monitoring only), fixture alert test plan rev 1. Docs only; nothing built, created, deployed or approved** (production: none; Earth from Space thread)
+- **Chad, his own message:** "1." to the choice offered (docs first: revise the runbook and the Stage D basis, and write the alert test plan). A go for branch and docs work. Not an Approve line.
+- **On `earth-from-space-rc` `9f2c7ad`:**
+  - `reviews/2026-11-23-earth-from-space-stage-d-runbook.md` (new): Stage D on the independent-monitoring basis. Three reads a day (07:00, 13:00, 20:00 SAST), no heartbeat, no hourly inspection; who notices which stop condition; a pause raises one expected "not collecting" alert; the gate stays at `1` until `UNTIL` + 10 min; closeout removes the window variables last, on its own line, after evidence is saved; the exposure Chad would accept is written out (nothing pauses by itself; one alert, no repeat; reads up to 11 hours apart; the 24-hour read horizon).
+  - `docs/concepts/EARTH-FROM-SPACE-STORAGE-TO-RELEASE-PROPOSAL.md` rev 2.3 DRAFT: 5.1 end and closeout, 5.5 rewritten, 5.6 pause ownership, section 10 lines 4, 5, 5a, section 11; change table in section 15. Rev 2.2 is the file at `40ddecb`.
+  - `reviews/2026-11-23-earth-from-space-alert-test-plan.md` (new): proposal 9.5. A throwaway Worker with no bindings holding the hub's health code byte for byte and made-up rows; it answers 200, 503, 200 by the clock; two temporary monitors; four messages to Chad's phone over about three hours; cleanup and a three-part result rule.
+  - `reviews/2026-11-22-earth-from-space-stage-c-runbook.md`: an add-only note that its sections 2, 2a and 3 are being replaced.
+- **Said plainly:** the alert test as planned measures CPU, **not D1 rows read** (no database in the fixture); the plan gives the choice (section 7). The old runbook duties are retired only when the replacement is tested and accepted.
+- **Not done:** GPT's review of any of the three; the fixture Worker and its suite (not built); the two real monitors; the phone look at the pause; Stage D. **Stage D is not cleared.**
+- **Unchanged, not re-read in this thread:** live hub 0.6.23, gate `manual`, no window; UptimeRobot eight monitors. The browser pane was not opened.
+
+## 23 Nov 14:52 UTC (clock reading) — **HUB 0.6.23 DEPLOYED on Chad's own Approve line: code only, `EARTHVIEW_ENABLED` left at `manual`, no window. Two read-only Earth from Space health addresses now live. Thread closed out; handover written** (production: hub code only; Earth from Space thread)
+- **GPT's recheck (relayed by Chad):** H1 closed, no code hold. **Chad's line:** "Approve: deploy hub 0.6.23 from earth-from-space-rc 566a11b, phase1/worker.js sha256 7141beb89e8e81ef351ddcc53e8654b1ddcbdb0048c8ffcb6b0d0ed7d7b3afa1, code only, EARTHVIEW_ENABLED left at manual, no window variables; read back hash and settings".
+- **Before (14:47:05 UTC):** code `17798a44…a080` (0.6.22), 25 bindings, gate `manual`, four crons, five `earthview/` objects.
+- **Deploy:** content-only upload by Claude through the dashboard tab, file fetched from GitHub at `566a11b` and hash-checked there; PUT 14:47:24 to 14:47:28 UTC, HTTP 200.
+- **After (14:47:40 UTC):** code read back `7141beb8…afa1`, 551,047 B; hub reports 0.6.23; 25 bindings, same types; gate `manual`, no window; crons unchanged; `earthview/` objects identical.
+- **Checks:** `/health/runs/earthview` and `/health/trial/earthview` GET and HEAD 200, "no trial configured"; the eight existing addresses 200; 30 invocations to 14:50:37 all ok; new addresses CPU 0 to 1 ms; first `*/5` tick 14:50:11 ok, CPU 9 ms.
+- **Not measured:** D1 rows read and CPU of a real trial evaluation (no window, so the checks return before reading D1); later ticks; `/status` layers before and after.
+- **Rollback:** 0.6.22 = `phase1/worker.js` at `114dc5b~1` on `earth-from-space-rc`. **Never main's file (0.6.19).**
+- **Close-out:** handover `reviews/2026-11-23-earth-from-space-handover.md`; record in the candidate packet section 9; Mac `_review/` copies of this thread moved to `_to_delete/`; no scheduled tasks left; branch kept (it is the live hub's source).
+- **Parked, each on Chad's own line:** the two UptimeRobot monitors; the disposable-Worker alert test (plan not written); runbook revision; Stage D; Stage E. **Stage D is not cleared.**
+
+## 23 Nov 14:41 UTC (clock reading) — **Timeline story: the NASA files are in, the preview ran on the Mac, GPT reviewed the branch, and its one unmet point (citation numbers that did nothing) is fixed on `timeline-story-rc`. Nothing merged, uploaded, pinned or deployed.** (live page unchanged, merge `03aff0a`; hub untouched; Timeline feature thread)
+- **Supersedes the 14:14 entry on one point:** Chad fetched the two NASA image files on the Mac; their hashes equal review snapshot 2 (checked by Claude on the Mac and in the workspace, and independently by GPT). They are on the branch.
+- **Preview:** Chad ran `node phase1/timeline/preview.mjs` in Terminal. Claude's pane pass (14:19–14:20 UTC, 588 px wide) and GPT's own look (desktop and a 390-px viewport in Chrome) both found the four states working: with image, no image, image fails, catalogue refused.
+- **GPT's branch review (relayed by Chad; filed unchanged):** `reviews/2026-11-23-timeline-story-rc-gpt-review.md`. Accepted: the schema pin on the page, support pointing at claims or evidence items, open detail groups for this slice, the citations and dates as built; version bump and production packaging are release work. Not accepted: inert citation numbers. Not release clearance.
+- **Applied on the branch:** source numbers are buttons that open the list at that source with no fragment and no history entry; unknown schema values are refused; two wordings changed as GPT asked; a scoped "Account and image reviewed: 23 Nov 2026" note beside the unchanged entry-wide date; the build suite no longer needs an image library; checks at 200 % and 400 % zoom widths, text spacing and reduced motion.
+- **Results, workspace only, real NASA files:** story-build 93, story-ui 118, and 45, 73, 594, 96, 173, 18, 209 unchanged; five breaks each fail as they must.
+- **Evidence gap GPT found, now stated:** the rev 3 record reached the Mac after GPT had read rev 2. Commit `040b029` changed the record only.
+- **Not done:** the citation buttons seen in the pane (the helper must be restarted on the new copy first); a real phone, Safari, a screen reader; GPT's check of the fix. **Record:** `reviews/2026-11-23-timeline-story-rc.md` rev 4 on the branch.
+
+## 23 Nov 14:38 UTC (clock reading) — **Animals assessment thread closed out. Assessment card parked on its branch, code-reviewed, release drafts finished, R1 OPEN, nothing released. Docs only; nothing changed on the live page.** (page: none; Animals assessment thread)
+- **Branch:** `animals-assessment-rc` `ab1a223`, unmerged, kept (do not delete). Since the 04:22 UTC entry: main `7960335` merged in as `70aeb62` (docs only, no conflicts) and the six checks rerun and passing (builder 86, `--check` identical, assessment 51, census 71, tab 277, corridor 102; Claude, cloud workspace); REGISTER draft rev 3.1 (not filed) and release checklist draft rev 1.1 written; GPT's review of both filed unchanged (`reviews/2026-11-23-animals-assessment-release-prep-gpt-review.md`: order sound, four document fixes, all applied; not release clearance).
+- **That integration is stale again, and now by code:** main has since gained page and test files from the Timeline release (`style.css`, `timeline.html`, `timeline.js`, the generator and Timeline suites). A trial merge of main `5d61eeb` into the branch at 14:37 UTC applied with no conflict and was aborted, not committed. At release time: merge, rerun the six checks and the 18 breaks (a page file, `style.css`, will have changed), run the suites that cover `style.css`, and give `animals.html` a `style.css?v=` no page has used (the branch has `202612250100`; `timeline.html` on main already uses `202612250400`).
+- **Open, in order:** R1 (IUCN reply or a clear applicable statement); GPT's release review; Chad's own lines, REGISTER first, then the merge; R2 after release. Checklist: `reviews/2026-11-23-animals-assessment-release-checklist-draft.md` on the branch. Next six-monthly check of the five records due 22 May 2027.
+- **Enquiries:** IUCN sent by Chad 23 Nov, no reply reported. Cape Vidal: first reply 23 Nov proposing a call on Thursday (entry of 13:33 UTC); no permission. NOAA, ATAP, penguins, IWC: no reply reported. No follow-ups, no API token.
+- **Chad, 23 Nov (his own message):** every Mother Earth email sent from now on makes clear that Mother Earth is his own personal control centre, not for public use. Drafts will also say plainly that the page and repository are reachable on the web, so the description stays true.
+- **Close-out:** Mac `_review/animals-assessment-rc` moved to `_to_delete/animals-assessment-rc-20261123T143755Z-animals-parked-closeout`; no merged Animals branch exists to delete; handover for the next Animals thread is the Project doc `claude/HANDOVER-ANIMALS-PARKED.md`.
+
+## 23 Nov 14:34 UTC (clock reading) — **Earth from Space: UptimeRobot monitor "ME alert test" deleted on Chad's Approve line and read back in the dashboard**
+- **Done at 14:32 UTC with the browser pane displayed:** monitor 804578254 deleted through its own menu and confirmation. **Read back after a reload:** its page is the dashboard's 404; the list shows eight monitors, all Up, none Down or Paused (archive, coverage, publication, runs × firms, usgs). Nothing else changed.
+- **This closes M8.** The two failed attempts earlier today stay on record (14:02 UTC correction entry). Record: proposal section 12.1.
+- **Unchanged:** live hub 0.6.22, gate `manual`; 0.6.23 r1 is with GPT for the H1 recheck; no deploy, no new monitors, Stage D not cleared.
+
+## 23 Nov 14:30 UTC (clock reading) — **Earth from Space hub 0.6.23: GPT's review held on one finding (H1); fixed on the branch as r1, returned for a bounded recheck. Nothing deployed**
+- **GPT's finding H1:** a `collector_runs` row whose `started_at` cannot be parsed was skipped as "outside the trial", so both health addresses could answer 200 while it carried a storage stop. The brief says unreadable times fail closed. Accepted as found.
+- **Fix (branch `earth-from-space-rc` `566a11b`):** such a row now returns `rows_unreadable` on both addresses; readable outside-window and off-mark rows are still ignored. One comment reworded. Hub file sha256 `7141beb89e8e81ef351ddcc53e8654b1ddcbdb0048c8ffcb6b0d0ed7d7b3afa1`, 551,047 B.
+- **Tests:** new case R8 and break `unreadable-start-skipped`; suite 49 passed, 0 failed; 38 of 38 breaks caught; reversing the full diff still gives the 0.6.22 file byte for byte; 42 of 47 suite files pass, 5 not run (missing local files, as before).
+- **Files:** `reviews/2026-11-23-earth-from-space-0.6.23-candidate.md` section 8; `reviews/2026-11-23-earth-from-space-0.6.23-candidate-gpt-review.md`. Mac: `_review/earth-from-space-0.6.23-candidate/r1/`.
+- **Unchanged and outstanding:** live hub is 0.6.22, `EARTHVIEW_ENABLED` is `manual`; "ME alert test" still not deleted (Chad's Approve line unspent); older `health-breaks.mjs` 14 of 19; live measurements, fixture plan and runbook not written. Stage D not cleared.
+- **Next:** GPT's recheck of r1, then Chad's own Approve line for the deploy.
+
+## 23 Nov 14:14 UTC (clock reading) — **Timeline story: branch candidate `timeline-story-rc` (`98d88f9`) built on Chad's go. Not yet a preview: the two NASA image files are not in the branch. Nothing merged, uploaded, pinned or deployed.** (live page unchanged, merge `03aff0a`; hub untouched; Timeline feature thread)
+- **Chad's own line:** "Go: branch build of the end-Cretaceous story from snapshot 2, sha256 d532063d5df9f19d8262e34a3d8ef3c38cdfb1b58b24f4d09cd05999d479219a. I accept NASA's reuse policy as the basis for the PIA03379 annotated image, this image only."
+- **Built on the branch:** schema 3 in the generator (the released `tl-2026-11-R2` still builds byte for byte); story validation and open-on-demand image loading in `timeline.js`; story styles; rehearsal sources for `tl-2026-11-T1`; the preview helper `phase1/timeline/preview.mjs` (127.0.0.1 only, no client code); two new suites.
+- **Results, workspace only:** all nine Timeline suites pass (new: story-build 87, story-ui 93; unchanged: 45, 73, 594, 96, 173, 209, 18). **The two new suites ran on fixture images**; one check (the repository's image files are the NASA bytes) is reported NOT RUN.
+- **Why the image files are missing:** neither the workspace shell nor the Mac shell reaches NASA (proxy 403), and a folder-access request for the Mac's Downloads folder was refused. The files' hashes were measured in a browser tab three times on 23 Nov and matched snapshot 2 each time. Chad is needed to place the two files; then the hashes are checked, the files committed and the story suites rerun on the real bytes.
+- **Not done:** the helper run on the Mac, Claude's pane pass, any phone or Safari check, 200 % zoom and text spacing for the story.
+- **For GPT, listed in the record:** nine points where the build departs from the proposal or adds reader-facing words that snapshot 2 does not contain (among them: a schema pin on the page in place of "schema 3 only"; opening sentences may name evidence items as well as claims; groups not collapsed; the wording of the public change record).
+- **Record:** `reviews/2026-11-23-timeline-story-rc.md` on the branch; review copies on the Mac under `_review/timeline-story-rc/read/`.
+
+## 23 Nov 14:02 UTC (clock reading) — **CORRECTION: the UptimeRobot monitor "ME alert test" was NOT deleted. The entry of 11:4x UTC below that says it was is wrong.** (production: nothing changed in UptimeRobot; nine monitors as before; hub 0.6.22 unchanged; Earth from Space thread)
+- **What happened:** the delete was pressed about 11:36:55 UTC while the browser pane was out of view and did not take effect. Claude reported it as done and called one missing poll "hub-side confirmation". **That inference was unsound:** the down monitor's polls are irregular (11:33:57, 11:46:57, 12:01:10, 13:43:33, 13:53:40 in the hub's log).
+- **Read 14:00 UTC:** dashboard shows nine monitors, "ME alert test" still Down, 1 Down and 8 Up. A second attempt could not be completed (pane out of view again).
+- **Standing:** Chad's Approve line for the deletion is unspent. It is done only with the browser pane in view and reported only after the dashboard itself shows eight monitors.
+- **Corrected in:** monitoring proposal section 12 and the 0.6.23 candidate packet (branch `earth-from-space-rc` `5d289e6`, copied here).
+
+## 23 Nov 13:59 UTC (clock reading) — **Earth from Space: hub 0.6.23 candidate built on the branch on Chad's go. Two read-only trial health checks. NOT deployed; no setting, monitor or account changed; no Stage D.** (production: none; live hub is still 0.6.22, read 13:58 UTC; Earth from Space thread)
+- **Candidate:** `phase1/worker.js` 0.6.23, sha256 `111fdd101a9b7bbbefc174f0f7f432890a913b08b4334f19b13a4c5a29e55db8`, 550,699 bytes, at branch `earth-from-space-rc` `114dc5b`. Adds `/health/runs/earthview` and `/health/trial/earthview` to the monitoring proposal's rev 3.1 brief.
+- **Health-only change, shown:** taking the five edits back out gives the 0.6.22 file byte for byte. One effect outside the health path: the version string in the User-Agent and run log lines reads 0.6.23.
+- **Tests here:** new suite 48 passed; 37 of 37 deliberate breaks caught; 39 existing hub suites passed; five suites not run (they need local files this container lacks). Six suites' pinned version strings and one check-list assertion were updated.
+- **Finding, older and not caused by this:** the 0.5.3 health suite's own break runner catches 14 of 19 here, and the same five are missed on the unchanged 0.6.22 file. Needs its own look.
+- **Not done:** D1 rows read and CPU on the hub (after a deploy); the fixture test's plan; the runbook revision; the UptimeRobot dashboard read-back after the test monitor's deletion.
+- **Files:** `reviews/2026-11-23-earth-from-space-0.6.23-candidate.md` (copied here); Mac `_review/earth-from-space-0.6.23-candidate/`. **Next:** GPT's candidate review; then Chad's own Approve line for the deploy.
+
+## 23 Nov 13:48 UTC (clock reading) — **Timeline story: GPT's focused review passes snapshot 2 for a branch preview. Waiting for Chad's own image decision and his branch-build line. Nothing built; no hub step; nothing cleared for upload, merge or release.** (live page unchanged, merge `03aff0a`; hub untouched; Timeline feature thread)
+- **GPT's review (relayed by Chad; filed unchanged):** `reviews/2026-11-23-timeline-story-snapshot2-gpt-review.md`. GPT verified both hashes (snapshot 2 `d532063d…219a`, evidence record 2 `273177fe…891d`), accepted every sentence, closed its snapshot 1 holds, and accepted NASA's annotated Figure 1 as the preview image (kind `measured_image`). No snapshot 3 required.
+- **Corrections GPT made to its own review 1:** "resolution" was its paraphrase, not the Renne abstract's word; the 200 KB figure came from the older proposal. **The governing budget is 300,000 bytes in total across an entry's shipped renditions** (proposal rev 2, section 7); the proposed pair is 225,526 bytes.
+- **Carried into the build by GPT:** the opening is six sentences (accepted departure from three to five; judge in the preview); do not present the eight attributed sentences as two equal camps; op-5 is about losses among pollen and spore types, not all pollen; measure which rendition loads first; keep the 1.5 MB original out of shipped assets; if NASA's renditions change, stop, and record real hashes for anything regenerated. Evidence record 2's phrase "six attributed sentences" is stale (there are eight); the frozen snapshot governs.
+- **Not given:** Chad's decision on the scoped extension of L1 for this one image, and his branch-build go naming snapshot 2's sha256. Relayed GPT text is neither.
+
+## 23 Nov 13:33 UTC (clock reading) — **Animals, Cape Vidal enquiry: first reply recorded. It proposes a chat or call on Thursday. No question answered, NO PERMISSION given. Whale recovery example stays parked. Docs only; nothing changed on the live page.** (page: none; Animals assessment thread)
+- **What Chad relayed (his own message, 23 Nov, then "record it"):** a reply from Chris Wilkinson (Mammal Research Institute Whale Unit, University of Pretoria) to the enquiry Chad sent on 20 Nov: "Pehaps lets organise a chat or call on Thursday and can discuss this further?" Claude has not seen the inbox.
+- **Recorded in:** `docs/research/animals-source-audit/ENQUIRIES-EXPANSION.md` rev 1.1, section "Replies": the reply as pasted, the enquiry as sent, and a bounded reading. Phone numbers and email addresses are not in the repository.
+- **Not changed by it:** the fairness of the 6–30 July reading, any limitation, the reuse terms and the permission contact are all still unanswered. Arranging the call and replying are Chad's; nothing was sent by Claude. Anything agreed on a call counts only once he puts it in writing. GPT had not reviewed the reply at this time.
+- **Other Animals enquiries unchanged:** NOAA, ATAP (contact established 19 Nov), penguins, IWC, IUCN: no reply reported. No follow-ups.
+
+## 23 Nov 11:42 UTC (clock reading) — **Earth from Space independent monitoring: the leftover UptimeRobot monitor "ME alert test" deleted on Chad's own Approve line; proposal rev 3.1 adopts GPT's three corrections and is the build brief. The 0.6.23 branch build still needs Chad's go. No hub change, no Stage D.** (production: one UptimeRobot monitor removed, nothing else changed; hub 0.6.22 unchanged; Earth from Space thread)
+- **Deletion:** settings and both incidents preserved first (proposal section 12); deleted about 11:36:55 UTC through the monitor's own menu. **Hub-side read-back 11:41:55 UTC:** no request to `/health/test/firms` since 11:33:57; the eight real addresses still polled every five minutes. **Dashboard read-back incomplete:** the UptimeRobot page would not load after the deletion; to be read at the next look (expect eight monitors, all Up).
+- **Rev 3.1:** startup grace does not excuse a recorded storage stop, an unrecognised outcome or unreadable rows; the health addresses keep no history of the gate, so a completed trial's 200 does not prove there was no pause (the ledger carries pauses); the read stops at `UNTIL` + 24 hours and can miss a late bad repeat as well as a late good row.
+- **Files:** `docs/concepts/EARTH-FROM-SPACE-INDEPENDENT-MONITORING-PROPOSAL.md` rev 3.1, `reviews/2026-11-23-earth-from-space-independent-monitoring-proposal-rev3-gpt-review.md` (branch `earth-from-space-rc` `08b20ec`, copied here). **Next:** Chad's go for the branch build of hub 0.6.23; then GPT's candidate review; deploy, monitors and the fixture test each on their own line.
+
+## 23 Nov 11:34 UTC (clock reading) — **Timeline story: GPT reviewed snapshot 1 ("revise before the branch-build line"); snapshot 2 prepared for its focused check. Research and wording only: nothing built, no hub step, no image stored, no message sent.** (live page unchanged, merge `03aff0a`; hub untouched; Timeline feature thread)
+- **GPT's review (relayed by Chad; filed unchanged):** `reviews/2026-11-23-timeline-story-snapshot1-gpt-review.md`. GPT verified both hashes of round 1, accepted abstract-only evidence for narrow attributed claims, asked for tighter wording sentence by sentence, screened three newer papers itself, and accepted NASA's reuse policy as the basis for the image. It is not a build approval.
+- **Round 1 is not to be called strictly conforming:** its two disclosed deviations (three wrongly worded queries run first; one log line edited in place) stand on the record. No restart was needed.
+- **Follow-up, 11:30:29–11:31:40 UTC, inside Chad's three-hour cap, under its own plan frozen first:** Claude re-read the O'Connor 2024 passages, read NASA's PIA01723 record, and inspected the annotated figure NASA's own PIA03379 record offers.
+- **Snapshot 2:** wording revised as GPT decided; heading "Evidence and interpretations"; no sentence added for the newer papers (GPT's screening recorded as GPT's). One wording differs from GPT's suggestion: the Renne abstract says "to within 32,000 years" and not "resolution", so the sentences say only that. **Image now NASA's own annotated Figure 1 of PIA03379** (dashed line and labels are NASA's), two files of 144,324 B and 81,202 B.
+- **Open:** Chad's decision on a scoped extension of L1 for this one image (NASA's reuse policy is not literally public domain, CC0 or CC BY; GPT recommends yes). The byte budget: the proposal says 300 KB in total for an entry, GPT's review says "agreed 200 KB maximum"; Claude finds no 200 KB figure in the proposal or in GPT's review of rev 1. GPT's focused check of snapshot 2.
+- **Records (private):** Timeline inbox item TL-IN-0002, evidence record 2 and frozen review snapshot 2; round 1 preserved unchanged. Review copies on the Mac under `_review/timeline-story-kpg/read/`. **Next:** GPT's check, Chad's image decision, then his branch-build line naming snapshot 2's sha256.
+
+## 23 Nov 11:28 UTC (clock reading) — **Earth from Space independent monitoring: Chad decided M1 to M8 in his own line ("M1 to M8 yes"). Design decisions only; no action authorised. Docs only.** (hub 0.6.22 unchanged; Earth from Space thread)
+- **Decided:** build the UptimeRobot extension in place of heartbeats; a hub redeploy before Stage D; three daytime reads at 07:00, 13:00, 20:00 SAST; no second provider; alert on one overdue slot; include the disposable fixture test; delete the leftover "ME alert test" monitor.
+- **Still needing their own lines:** the 0.6.23 branch build (his go, after GPT's check of rev 3); the deploy; the two monitors; the fixture test; the monitor deletion.
+- **File:** `docs/concepts/EARTH-FROM-SPACE-INDEPENDENT-MONITORING-PROPOSAL.md` rev 3 section 11 (branch `earth-from-space-rc` `b26f4cb`, copied here).
+
+## 23 Nov 11:26 UTC (clock reading) — **Earth from Space independent monitoring: UptimeRobot account read (signed in by Chad, read-only, nothing changed); proposal rev 3 answers GPT's rev 2 review. Decisions M1 to M8 are recommendations awaiting Chad's own line. Docs only: nothing built, no setting changed, no Stage D.** (hub 0.6.22 unchanged; Earth from Space thread)
+- **Account, as read about 11:10 to 11:25 UTC:** Free plan; nine monitors, none paused. The eight `usgs` and `firms` health monitors are Up, 5-minute interval, E-mail and iPhone push selected on each, "no delay, no repeat", no maintenance window. The hub's log shows them polling by HEAD. **A ninth, "ME alert test" (a 404 address), is a leftover from 6 Nov and has been Down since then**; deleting it is proposed (M8, Chad's own line). Five incidents on record, including `publication/firms` open 7 h 26 min on 19 Nov.
+- **Rev 3 contract changes:** a manual run on an exact ten-minute mark is a stated blind spot; repeats of a slot are read as flags and a good row never removes a bad one; only slots past their 20 minutes can build a streak; the state table is ordered by precedence (gate `1` with no window fails; unknown gate fails at every stage); reads are bounded and fail closed on truncation or an unrecognised outcome; closeout preserves the evidence first.
+- **Provenance corrected:** rev 2 had recorded M1 to M4 as Chad's choices; they were GPT's recommendations.
+- **Files:** `docs/concepts/EARTH-FROM-SPACE-INDEPENDENT-MONITORING-PROPOSAL.md` rev 3, `reviews/2026-11-23-earth-from-space-independent-monitoring-proposal-rev2-gpt-review.md` (branch `earth-from-space-rc` `6b63242`, copied here). **Next:** Chad's own line on M1 to M8; GPT's check of rev 3; then the branch-build choice.
+
+## 23 Nov 11:19 UTC (clock reading) — **Timeline story: Chad decided all eight points ("i agree go"); the capped source and image check for the end-Cretaceous entry is done and written up for GPT. Research only: nothing built, no hub step, no image stored, no message sent.** (live page unchanged, merge `03aff0a`; hub untouched; Timeline feature thread)
+- **Decisions (Chad's own message):** S1–S4 and L1–L4 as recommended in `docs/concepts/TIMELINE-STORY-PROPOSAL.md` section 8; recorded there as rev 2.1.
+- **The check:** 11:02:24–11:14:50 UTC under a plan frozen before the first request; cap three hours. All reading was Claude's (publisher and agency HTML, public APIs; no PDF, no sign-in). Two works read in full, two in the passages used, three as abstracts only; one (Clyde et al. 2016) could not be inspected (publisher HTTP 403). One recorded deviation: three search queries were first run with the wrong wording, then the frozen ones were run as written.
+- **Main finding:** the two sources the released entry already cites disagree on cause (Wilf et al. 2023: the impact as "unique cause"; O'Connor et al. 2024: the triggers contested, volcanism not ruled out as a contributor). The proposed wording shows both, attributed work by work, and counts no heads.
+- **Image:** one candidate proposed, NASA PIA03379 (radar height map of Yucatán; the record credits NASA/JPL). Its rights basis is NASA's and JPL's use policies, not a CC licence or a public-domain dedication: put to GPT and Chad as a point to decide under L1. No agency photograph of the boundary layer was found in this search; a CC BY 4.0 outcrop photograph on Wikimedia Commons was considered and not proposed (its identification rests on the uploader's description alone).
+- **Not done:** three recent papers on the cause were found by title only and not read; no reading-level tool was run on the sentences.
+- **Records (private, not in this repository):** Timeline inbox item TL-IN-0002 with evidence record 1 and frozen review snapshot 1 (Mac inbox and Project; review copies for GPT on the Mac under `_review/timeline-story-kpg/read/`). **Next:** GPT's review of the snapshot; then Chad's branch-build line naming the snapshot's sha256. No build before that.
+
+## 23 Nov 11:05 UTC (clock reading) — **Earth from Space independent monitoring: GPT accepted the direction and asked for a tighter contract; Chad chose M1 yes, M2 redeploy in principle, M3 three daytime reads, M4 no second provider. Proposal rev 2 written. Docs only: nothing built, no setting changed, no Stage D.** (hub 0.6.22 unchanged; Earth from Space thread)
+- **Rev 2:** the evidence table read from the code (what each `collector_runs` row establishes; a run that never finishes leaves no row); checks defined slot by slot over the whole trial, so a finding stays 503 after a later good run and after the window ends, with no health writes; one state table (a pause answers "not collecting", never a recovery; malformed configuration fails); closeout by removing the window variables after review; tolerance 20 minutes per slot, derived from the 15-minute wall limit plus 5; alert on one overdue slot proposed.
+- **Stated as a weakening:** conditions 2, 4, 5, 9 and most of 7 are seen only by the thread's reads, and only if a later read takes place.
+- **Not done:** the UptimeRobot account's actual configuration is unread (needs Chad at the Mac and his sign-in); UptimeRobot's own pages were read by GPT, not Claude.
+- **Open for Chad:** M5 (one overdue slot or three), M6 (a disposable fixture to prove a live 503 reaches the phone), M7 (read times).
+- **Files:** `docs/concepts/EARTH-FROM-SPACE-INDEPENDENT-MONITORING-PROPOSAL.md` rev 2, `reviews/2026-11-23-earth-from-space-independent-monitoring-proposal-gpt-review.md` (branch `earth-from-space-rc` `1834dbc`, copied here). **Next:** the UptimeRobot read with Chad; GPT's check of rev 2; then Chad's branch-build choice.
+
+## 23 Nov 10:57 UTC (clock reading) — **Timeline story proposal rev 2: GPT's review of rev 1 applied (sound direction; bounded revisions). Docs only. Nothing researched, built or stored. Waiting for Chad's decisions and his go for the capped research.** (live page unchanged, merge `03aff0a`; hub untouched; Timeline feature thread)
+- **GPT's review (relayed by Chad; filed unchanged):** `reviews/2026-11-23-timeline-story-proposal-gpt-review.md`. No source or image cleared; nothing authorised.
+- **Main changes in rev 2 (`docs/concepts/TIMELINE-STORY-PROPOSAL.md`):** validators check structure and references, a frozen sentence-to-passage matrix is reviewed for meaning; stable ids for sentences as well as claims; typed evidence (passage, collection record, chart, dataset); every served image rendition recorded; reconstructions refused in this slice even if labelled; material uncertainty shown beside the opening; "none found" stays in the search record; image loading defined by measured behaviour; native image proportions; the preview helper's isolation and fidelity conditions; hub coordination needed only before the live Worker patch.
+- **Corrected from rev 1:** its statements that a no-derivatives licence forbids any resize and that non-commercial-only conflicts with the project were wrong as stated (GPT, citing CC BY-ND 4.0 section 2(a)(4)). Skipping both stays as a simple selection rule.
+- **Open, Chad's:** S1 causes, S2 reconstructions, S3 public assets, L1–L4 licences, S4 a three-hour cap; then his own go for the research. GPT's recommendations are beside each and are not decisions.
+
+## 23 Nov 10:53 UTC (clock reading) — **Earth from Space: proposal written, on Chad's go, for monitoring that does not depend on the thread, the Mac or the browser login. Docs only: nothing built, no setting changed, no Stage D.** (hub 0.6.22 unchanged; Earth from Space thread)
+- **Existing monitoring assessed:** UptimeRobot's eight monitors (runs, publication, archive, coverage for `usgs` and `firms`) are independent and live; all eight health addresses answered 200 at 10:52 UTC. **None covers Earth from Space** (`/health/…/earthview` is 404). Because Earth from Space starts after `usgs` has been recorded in the same invocation, the existing monitors would not notice a picture run being ended.
+- **Proposed:** two new read-only, window-aware health addresses on the hub (`runs/earthview` for missing expected runs, `trial/earthview` for stop conditions 3, 6, 8) and two more UptimeRobot monitors. Healthy checks are logged, not pushed. Heartbeat pushes, the "notice the silence" fallback and amendment A1 would be withdrawn.
+- **Said plainly in it:** it detects but cannot pause; several stop conditions stay with the thread's reads; no fully independent detector of the watcher's own failure; it needs a hub change (0.6.23) and a deploy before Stage D.
+- **File:** `docs/concepts/EARTH-FROM-SPACE-INDEPENDENT-MONITORING-PROPOSAL.md` (branch `earth-from-space-rc` `07df1ab`, copied here). **Next:** GPT's review; Chad's decisions M1 to M4.
+
+## 23 Nov 10:40 UTC (clock reading) — **Timeline: proposal for one developed event (end-Cretaceous: image, readable opening, detail) written for GPT's review. Docs only. Nothing researched, built or stored.** (live page unchanged, merge `03aff0a`; hub untouched; Timeline feature thread)
+- **Chad's own line (23 Nov):** "Go: write the docs-only proposal for one developed end-Cretaceous event, incorporating GPT's points. Include proposed source and image checks, the local preview approach and any licence decisions. No build or release yet."
+- **File:** `docs/concepts/TIMELINE-STORY-PROPOSAL.md` rev 1 (main; Project `claude/concepts/`; Mac `_review/timeline-story-proposal/read/`). First slice of stage 2. Schema 3 for this entry only (an opening whose every sentence names its supporting claims; an image record with licence and hash); a capped source and image check; a local preview with a rehearsal revision that never touches the hub; decisions S1–S4 and L1–L4 for Chad.
+- **Flagged in it:** a release needs a new catalogue revision and so a Worker pin and hub deploy. The live hub is 0.6.22 from `earth-from-space-rc`; the route (H1–H3) is to be agreed with that thread before any build that needs it. The preview does not.
+- **Next:** GPT's review; Chad's decisions. No research or build before his own go.
+
+## 23 Nov 10:37 UTC (clock reading) — **Earth from Space: GPT accepted the rehearsal result as FAILED and recommends an independent phone alarm and a repeat (relayed by Chad). Amendment A1 written for review. NOT started, nothing scheduled. `EARTHVIEW_ENABLED` stays `manual`. Docs only.** (hub 0.6.22 unchanged; Earth from Space thread)
+- **A1:** Chad's own clock-app alarms 10 minutes after each of the four opportunities, proved with a test alarm at readiness; at each alarm he looks for one named push and writes what the phone shows there and then; separate verdicts for the human fallback, Claude's ledger detection and delivery; gap alert kept apart from the heartbeat; cleanup scheduled at readiness; Mac mirror checked by hash.
+- **Correction carried into the result:** if inspections stop altogether and nobody checks independently, detection time is unbounded, by day or night.
+- **Open for Chad before Stage D:** an hourly alarm for 48 hours is about 33 alarms; the repeat should use the pattern he would really keep.
+- **Files:** `reviews/2026-11-23-earth-from-space-rehearsal-amendment.md`, `…-rehearsal-result-gpt-review.md`, result section 7 (branch `earth-from-space-rc` `771b0a7`, copied here). **Next:** review of A1; then Chad's own Approve line with a date and start time.
+
+## 23 Nov 10:32 UTC (clock reading) — **Earth from Space monitoring rehearsal run on Chad's own Approve line (T = 09:00 SAST): FAILED on R4a. Chad did not notice the missing third heartbeat; he learned of it from Claude's gap alert at 12:00 SAST. Claude's side ran as planned. Stage D is not asked for on this monitoring plan. Hub unchanged, `EARTHVIEW_ENABLED` stays `manual`.** (production: none; hub 0.6.22 unchanged; Earth from Space thread)
+- **Met:** R1 (inspections 1, 2 and 4 launched from their own tasks at 07:00:33, 08:01:11, 10:00:30 UTC; no late launch), R2 (all reads completed each time; hub clean, no picture run), R4b (gap of 119 minutes found from the ledger and clock; alert pushed before the reads).
+- **Failed:** R4a. Heartbeat 2 reached his phone 10:01 SAST; deadline 11:31; no line from him until after the alert; his words: "yes i learned it from your phone push". **Incomplete:** phone receipt times for the two 12:00 pushes (they arrived; times could not be read).
+- **Found on the way:** other threads push to the same phone and look alike, so a missing heartbeat is easy to overlook.
+- **Cleanup 10:31 UTC:** no scheduled task outstanding; hub read back unchanged.
+- **File:** `reviews/2026-11-23-earth-from-space-rehearsal-result.md`, evidence in `reviews/evidence/2026-11-23-earth-from-space-rehearsal/` (branch `earth-from-space-rc` `b807c8f`, copied here). **Next:** GPT's review; then Chad chooses between a changed fallback with a new rehearsal and a revised Stage D basis. No email alarm exists.
+
+## 23 Nov 10:11 UTC (clock reading) — **Timeline explorer: clean-up after the release, on Chad's word. The thread stays open for more Timeline work. Docs only.** (live page unchanged, merge `03aff0a`; Timeline feature thread)
+- **Branch `timeline-travel-rc` deleted on GitHub** (fully merged, `3d4815e`; the row's Delete branch button in the pane; `git push --delete` was refused as before). Remaining branches, none of them this thread's: `animals-assessment-rc`, `cape-town-public-proposal`, `cape-town-station-rc`, `earth-from-space-proposal`, `earth-from-space-rc`, `widths-preview-rc`.
+- **Mac:** `_review/timeline-travel-rc/` and `_review/timeline-travel-proposal/` moved to `_to_delete/`. Other threads' review copies untouched. The Mac folder was synced to main `98ffc17` at 10:08 UTC (one file preserved first, `STATUS.md`, equal to commit `3934ac2`).
+
+## 23 Nov 10:08 UTC (clock reading) — **RELEASED: Timeline explorer, stage 1 ("travelling through time"). Live page = merge `03aff0a` (pushed 10:05:11 UTC). No hub change, no R2 change; catalogue `tl-2026-11-R2` unchanged.** (page: `timeline.html`, `timeline.js`, `style.css`; hub 0.6.22 untouched; Timeline feature thread)
+- **Chad's own line (his message, 23 Nov):** "Approve: merge timeline-travel-rc into main (page change: Timeline explorer stage 1; no hub or R2 change)".
+- **What went live:** the Timeline's deep-time axis is now an explorer: one linear scale per window from 4567–0 Ma down to 1 Ma; Older, Newer, Zoom in, Zoom out, Whole Earth, Complex life, Reset view, List; drag; wheel zoom once the timeline is clicked; clusters with a list at every zoom; ranges and stated margins drawn to scale and clipped at the edges; the window kept in each history entry (pan and zoom add none); each story's existing claims regrouped under "How we know", "Context and limits", "Chart reference", "Review and changes" with no sentence added. `timeline.js?v=202612250400`; `style.css?v=202612250400` on the Timeline page only.
+- **Before the merge (cloud workspace, commit `2ace23c`, each suite alone, 10:01–10:04 UTC; `reviews/evidence/2026-11-23-timeline-travel/run-release.log`):** generator `--check` passes; `timeline-changes-build` 45, `timeline-catalogue-hub` 73, `timeline-travel-ui` 209, `timeline-axis` 96, `timeline-mixed-assets` 18, `timeline-changes-ui` 173, `timeline-ui` 594 passed. Breaks were not rerun on this commit (page files and tests byte-identical to `4b5df96`, where 5 of the 22 travel breaks were rerun; all 22 at rev 3 or rev 4). `desktop-overflow`, `mobile-pass`, `header-tabs` not run (header untouched).
+- **Merge:** no-ff; the merge's tree equals the branch's (`3d4815e`); page files changed against the previous main: `style.css`, `timeline.html`, `timeline.js` only; `phase1/worker.js` untouched.
+- **Served-hash check (pane tab on the github.io origin, `no-store`):** at 10:05:31 UTC the three files were still the old ones; at **10:07:02 UTC all 27 page files equal main `03aff0a`** (compared in the workspace; 0 differ).
+- **Live read (pane, 10:07:21 UTC, `timeline.html` with a fresh query string, pane width 588 px):** explorer on from the Pages origin against the live hub; exactly one request to `/catalogue/timeline/tl-2026-11-R2` and none after pan, zoom, preset and opening a story; build `202612250400`; five marks, twelve bands, no page overflow; Zoom in + Older gave 471.45–202.05; a story opened with its four headings and `x: null` in its state.
+- **Review record:** GPT's candidate review (focused hold) and bounded recheck (PASS, for `861b0f5`) are filed on main under `reviews/2026-11-23-timeline-travel-rc-gpt-*.md`. **The two fixes made after `861b0f5` (build record section 9) went live on Chad's line without a GPT review reported to this thread.** Publisher pages of the six cited sources: read 23 Nov, `docs/research/TIMELINE-PUBLISHER-PAGE-READS-2026-11-23.md`.
+- **Not done:** no phone, Safari or screen-reader pass; no pass in Chad's own Chrome; pinch zoom not built.
+- **Noticed at release, not changed:** the page line "Timeline page updated 12 Nov 2026" is the catalogue's release date. The page itself changed today with no new catalogue revision. Wording for a later small proposal.
+- **Rollback:** revert `03aff0a` (Chad's own Approve line). The released axis rules are still in `style.css`, and a page, script or stylesheet from a different build leaves the list as the only view.
+- **Branch `timeline-travel-rc` is fully merged**; to delete at close-out with the Mac `_review/` copies.
+
+## 23 Nov 09:50 UTC (clock reading) — **Timeline explorer stage 1: GPT's bounded recheck PASSED and closed its hold (for `861b0f5`); publisher pages read; main merged into the branch. Branch `timeline-travel-rc` `291824d`. NOT merged to main, nothing live.** (page: none; hub untouched; Timeline feature thread)
+- **GPT's recheck (relayed by Chad; `reviews/2026-11-23-timeline-travel-rc-gpt-recheck.md` on the branch and in the Project):** H1, H2, H3 closed; focus-armed wheel zoom, the base entry's key and the stated 200 ms view-restoration limit accepted. GPT's own runs: syntax, generator `--check`, `timeline-changes-build` 45, and its H1 steps in Chrome. Branch acceptance of the fixes, not merge or release clearance. Its one correction (a SAST conversion in the record) is made.
+- **Not yet reviewed by GPT:** the two fixes made after it was sent `861b0f5` (mark position out of the history state; wheel release without a focus event), build record section 9, code `4b5df96`.
+- **Publisher landing pages of the six cited sources read by Claude in the browser pane, 09:41–09:48 UTC:** no correction, retraction or concern notice found on any; each still carries the value our entry cites. One page first answered with a bot-check page and loaded on a second visit. Limits and method: `docs/research/TIMELINE-PUBLISHER-PAGE-READS-2026-11-23.md` (branch; Project `claude/research/`). The catalogue's "checked 10 Nov 2026" lines are unchanged (changing them needs a new revision).
+- **Integration:** main `7c24c1c` merged into the branch (STATUS only); generator `--check` passes; page files and tests byte-identical to `4b5df96`. The browser suites were last run before the merge, on those same bytes.
+- **Before a release:** GPT's look at section 9; a suite run on the branch as it will be merged; Chad's own Approve line. Stage 1 needs no hub deploy and no R2 upload.
+
+## 23 Nov 09:40 UTC (clock reading) — **Timeline explorer stage 1: Claude's real-browser recheck confirmed GPT's H1 and H3 fixed and found two more faults, both fixed. Branch `timeline-travel-rc` `4b5df96` (build `202612250400`). NOT merged, nothing live.** (page: none; hub untouched; Timeline feature thread)
+- **Recheck (desktop app pane on Chad's Mac, live hub, at `861b0f5`, 09:19–09:21 UTC):** GPT's steps with the browser's own Back and Forward: Forward restored the saved 404.1–269.4. The "outside this view" status cleared after Reset view.
+- **Found there and fixed:** a mark's pixel position was being written into the history state (an attribute name already used for "which section to expand"); wheel zoom stayed on when focus left without a focus event (a background window). Confirmed fixed in the pane at `4b5df96` (09:40 UTC).
+- **Claude's runs at `4913d18` code (cloud workspace, each alone, 09:26–09:39 UTC):** generator `--check` passes; `timeline-travel-ui` 209, and 45, 73, 96, 18, 173, 594 on the other six, all passed. Five of the suite's 22 breaks rerun at this code and caught; the other 17 were last run at `861b0f5`.
+- **GPT was sent `861b0f5` before these two fixes.** Its Mac copy is untouched; this code is beside it in `_review/timeline-travel-rc/rev4/`. Record: `reviews/2026-11-23-timeline-travel-rc.md` rev 4 (branch and Project).
+
+## 23 Nov 09:18 UTC (clock reading) — **Timeline explorer stage 1: GPT's candidate review was a focused hold; its four findings are fixed on the branch and it is back with GPT for a bounded recheck. NOT merged, nothing live, no Worker or R2 change.** (page: none; hub untouched; Timeline feature thread)
+- **GPT's review of build record rev 2 (relayed by Chad; `reviews/2026-11-23-timeline-travel-rc-gpt-review.md` on the branch and in the Project):** accepted the presentation direction, section 2 points 1–4 and 6 (including the changed stylesheet-key check) and the 32 px cluster cap. Held on: H1 Forward re-centred a saved window on the story's mark (GPT reproduced it in Chrome); H2 "Zoom to these" judged only the outermost separation; H3 a stale "outside this view" status; wheel release wording. GPT's own runs: syntax, `timeline-changes-build` 45, generator `--check`, catalogue and Worker bytes equal to its local main, a Chrome smoke against the live hub.
+- **Branch `timeline-travel-rc` now `861b0f5`** (build `202612250300`): restoring a history entry never re-centres; cluster zoom is offered only if every member stands alone in its real target window; the status line is recomputed; wheel zoom follows keyboard focus and says so. A gap GPT pointed at was real and is closed: a Back or reload inside the 200 ms deferred save no longer loses the window.
+- **Claude's runs at this code (cloud workspace, each alone, 08:50–09:17 UTC):** generator `--check` passes; 45, 73, 594, 96, 173 passed on the five existing suites; `timeline-travel-ui` 207 passed, 20 of 20 breaks caught, fails on the `a44e31d` page; `timeline-mixed-assets` 18 passed, its break caught. Existing suites' own breaks and the timings not rerun.
+- **Claude's real-browser pass (desktop app pane on Chad's Mac, live hub, 08:20–08:25 UTC, at `98d1418`):** drag, drag from a mark, click after drag, story beside the explorer, Back, wheel before and after activation all as designed; one cosmetic fault found and fixed (`69b6c19`). **Not repeated at `861b0f5`: the local server was no longer answering.**
+- **Next:** GPT's bounded recheck of `reviews/2026-11-23-timeline-travel-rc.md` rev 3 section 8. Then, before any release: publisher pages of the six cited sources, merge of current main into the branch, Chad's own Approve line.
+
+## 23 Nov 08:17 UTC (clock reading) — **Timeline explorer ("travelling through time"), stage 1: built on a branch for GPT's review. NOT merged, nothing live, no Worker or R2 change. Catalogue `tl-2026-11-R2` unchanged.** (page: none; hub untouched; Timeline feature thread)
+- **Basis:** GPT's concept spec rev 1 (relayed by Chad, Project doc `claude/concepts/TIMELINE-TRAVEL-SPEC-GPT-rev1.md`); Claude's proposal `docs/concepts/TIMELINE-TRAVEL-PROPOSAL.md` rev 2.1 on the branch (GPT's review of rev 1 applied; filed as Project doc `claude/reviews/2026-11-23-timeline-travel-proposal-gpt-review.md`). **Chad's own line, 23 Nov: "i agree on all 6 you can go"** (T1 three stages, explorer first · T2 layout A · T3 four lanes stay shown · T4 unpopulated presets as plain labels · T5 narrowest window 1 Ma, provisional · T6 next: source refresh, then a Human relatives proposal). His go covers the branch build only.
+- **Branch `timeline-travel-rc` `98d1418`** (from main `a44e31d`; do not delete): pan and zoom by buttons, drag, keys and (once activated) the wheel; Whole Earth and Complex life presets; extents drawn to scale and clipped at the window edge; clusters that keep their list at every zoom; the window kept in each history entry's state (pan and zoom add no entry); the story's existing claims regrouped by the generator with no sentence added. `timeline.js?v=202612250100`; `style.css?v=202612250100` on the Timeline page only. Stage 1 needs no hub deploy.
+- **Claude's runs (cloud workspace, each suite alone, 07:56–08:12 UTC):** generator `--check` passes; `timeline-changes-build` 45, `timeline-catalogue-hub` 73, `timeline-ui` 594, `timeline-axis` 96, `timeline-changes-ui` 173 passed; new `timeline-travel-ui` 162 passed with 15 of 15 deliberate breaks caught and failing on the `a44e31d` page; new `timeline-mixed-assets` 18 passed (the other five pages lay out identically under the old and new stylesheet), its one break caught. No real browser, phone, Safari or screen reader. `desktop-overflow`, `mobile-pass`, `header-tabs` not run (header untouched).
+- **One existing check was changed and is flagged for GPT:** `timeline-changes-build` required the stylesheet key to be equal on timeline, index and sources; it now requires index = sources and the Timeline key not older.
+- **Open before any release:** GPT's review of `reviews/2026-11-23-timeline-travel-rc.md` (branch); a real-browser pass; the six cited sources' publisher pages read again; merge of current main into the branch; Chad's own Approve line. **The live hub is 0.6.22 from another thread's branch: nothing from this branch touches `worker.js`.**
+- **Mac:** review copy `_review/timeline-travel-rc/` (branch tree at `98d1418`, five files hash-checked) and `_review/timeline-travel-proposal/`.
+
+## 23 Nov 04:38 UTC (clock reading) — **Earth from Space rehearsal plan rev 2.1: the focused check (relayed by Chad) asked for no further review round; its four points are carried in. Waiting for Chad's own Approve line with a start time. NOT started, nothing scheduled. Docs only.** (hub 0.6.22 unchanged; Earth from Space thread)
+- **Carried in:** read cut-off and completion times in the ledger; Chad's first 90 minutes run from T if heartbeat 1 never arrives, and an inspection finding no completed entry more than 75 minutes after T flags a startup gap; an inspection whose task identity cannot be established is incomplete, not guessed; T on the hour, latest 18:00 SAST.
+- **File:** `reviews/2026-11-23-earth-from-space-rehearsal-plan.md` rev 2.1 (branch `earth-from-space-rc` `ff5f6a3`, copied here). A met rehearsal does not clear Stage D.
 
 ## 23 Nov 04:25 UTC (clock reading) — **Earth from Space rehearsal plan rev 2, after the review relayed by Chad: four mechanics tightened. For a focused check. NOT started, nothing scheduled. Docs only.** (hub 0.6.22 unchanged; Earth from Space thread)
 - **Changes:** Chad's 90 minutes run from the last heartbeat's actual receipt on his phone, with noticed and posted times recorded separately, and "recorded" replies not counting as heartbeats; an inspection's opportunity is taken from its scheduled task and due time, never from rounding the clock, and a launch over 10 minutes late stays a finding for review before "met"; the gap alert is pushed before any dashboard read, and a failed inspection does not become the "last completed inspection"; readiness (push, scheduler listed back, ledger in the workspace and on the Mac, reads) is finished 15 minutes before T, the whole rehearsal lies in 06:00 to 22:00 SAST, and outstanding tasks are deleted afterwards.

@@ -1,0 +1,299 @@
+{
+ "records": 196280,
+ "laser_energy": {
+  "missing": 0,
+  "n": 196280,
+  "min": 0.0,
+  "p1": 39302.0,
+  "median": 79206.0,
+  "p99": 120635.0,
+  "max": 161258.0
+ },
+ "transmit_width": {
+  "missing": 0,
+  "n": 196280,
+  "min": 0.0,
+  "p1": 0.0,
+  "median": 0.0,
+  "p99": 0.0,
+  "max": 0.0
+ },
+ "tt_first_utc": "2026-06-10T00:03:53.203805Z",
+ "tt_last_utc": "2026-06-10T02:00:43.168454Z",
+ "time_checks": {
+  "n": 196280,
+  "finite": true,
+  "reversals_or_repeats (dt<=0)": 0,
+  "gaps (dt>1.5 frames)": 0,
+  "max_dt_s": 0.03571450710296631,
+  "median_dt_s": 0.03571426868438721,
+  "first_minus_label_start_s": -0.00019478797912597656,
+  "last_minus_label_stop_s": 0.964454174041748,
+  "outside_label_interval": 26,
+  "tolerance_s": 0.05,
+  "temporal_interpretation_ok": false
+ },
+ "met_seconds": {
+  "missing": 0,
+  "n": 196280,
+  "min": 515232317.0,
+  "p1": 515232387.0,
+  "median": 515235821.5,
+  "p99": 515239256.0,
+  "max": 515239326.0
+ },
+ "subseconds_fraction": {
+  "n": 196280,
+  "min": 0.0,
+  "p1": 0.0,
+  "median": 0.48214169999118894,
+  "p99": 0.9642855999991298,
+  "max": 0.9642855999991298
+ },
+ "subseconds_distinct_values": 28,
+ "tt_fraction_minus_frame_phase_note": "SUBSECONDS: transmit time ~9.4872 ms after T0; set to T0 if no fire detected (lolardr.fmt)",
+ "range_patterns": {
+  "1": {
+   "type": "u",
+   "published_missing": "4294967295",
+   "count_eq_4294967295": 0,
+   "count_eq_minus1": 0,
+   "count_zero_or_negative": 0
+  },
+  "2": {
+   "type": "u",
+   "published_missing": null,
+   "count_eq_4294967295": 0,
+   "count_eq_minus1": 0,
+   "count_zero_or_negative": 0
+  },
+  "3": {
+   "type": "i",
+   "published_missing": "-1",
+   "count_eq_4294967295": 0,
+   "count_eq_minus1": 196233,
+   "count_zero_or_negative": 196233
+  },
+  "4": {
+   "type": "u",
+   "published_missing": "4294967295",
+   "count_eq_4294967295": 0,
+   "count_eq_minus1": 0,
+   "count_zero_or_negative": 0
+  },
+  "5": {
+   "type": "u",
+   "published_missing": "4294967295",
+   "count_eq_4294967295": 0,
+   "count_eq_minus1": 0,
+   "count_zero_or_negative": 0
+  },
+  "note": "RANGE_2: 4294967295 has no published meaning; counted and excluded by our diagnostic choice only"
+ },
+ "detectors": {
+  "1": {
+   "whole_word_zero_strict_subset": 0,
+   "low_byte_zero": 0,
+   "bit_counts": {
+    "0": 196280,
+    "1": 196280,
+    "2": 196280,
+    "3": 1199,
+    "4": 1199,
+    "5": 110,
+    "6": 196279,
+    "7": 0,
+    "8": 21768,
+    "9": 0,
+    "10": 0,
+    "11": 196280,
+    "12": 196280,
+    "13": 196280,
+    "14": 0,
+    "15": 196280
+   },
+   "state_bits_set": 21768,
+   "invalid_status_set": 196280,
+   "edit_set": 196280,
+   "uncert_upper16": {
+    "n": 196280,
+    "min": 45493.0,
+    "p1": 45493.0,
+    "median": 45493.0,
+    "p99": 45493.0,
+    "max": 45493.0
+   },
+   "policy_pass": 0,
+   "geometry_valid": 422,
+   "range_valid": 196280,
+   "usable_mapped (policy AND geometry)": 0,
+   "policy_pass_but_radius_outside_our_domain": 0
+  },
+  "2": {
+   "whole_word_zero_strict_subset": 0,
+   "low_byte_zero": 0,
+   "bit_counts": {
+    "0": 196280,
+    "1": 196280,
+    "2": 196280,
+    "3": 398,
+    "4": 398,
+    "5": 110,
+    "6": 196279,
+    "7": 0,
+    "8": 12125,
+    "9": 0,
+    "10": 0,
+    "11": 196280,
+    "12": 196280,
+    "13": 196280,
+    "14": 0,
+    "15": 196280
+   },
+   "state_bits_set": 12125,
+   "invalid_status_set": 196280,
+   "edit_set": 196280,
+   "uncert_upper16": {
+    "n": 196280,
+    "min": 45493.0,
+    "p1": 45493.0,
+    "median": 45493.0,
+    "p99": 45493.0,
+    "max": 45493.0
+   },
+   "policy_pass": 0,
+   "geometry_valid": 419,
+   "range_valid": 196280,
+   "usable_mapped (policy AND geometry)": 0,
+   "policy_pass_but_radius_outside_our_domain": 0
+  },
+  "3": {
+   "whole_word_zero_strict_subset": 0,
+   "low_byte_zero": 0,
+   "bit_counts": {
+    "0": 196280,
+    "1": 196280,
+    "2": 196280,
+    "3": 196233,
+    "4": 196233,
+    "5": 110,
+    "6": 196279,
+    "7": 0,
+    "8": 23,
+    "9": 0,
+    "10": 0,
+    "11": 196280,
+    "12": 196280,
+    "13": 196280,
+    "14": 0,
+    "15": 196280
+   },
+   "state_bits_set": 23,
+   "invalid_status_set": 196280,
+   "edit_set": 196280,
+   "uncert_upper16": {
+    "n": 196280,
+    "min": 45493.0,
+    "p1": 45493.0,
+    "median": 45493.0,
+    "p99": 45493.0,
+    "max": 45493.0
+   },
+   "policy_pass": 0,
+   "geometry_valid": 0,
+   "range_valid": 47,
+   "usable_mapped (policy AND geometry)": 0,
+   "policy_pass_but_radius_outside_our_domain": 0
+  },
+  "4": {
+   "whole_word_zero_strict_subset": 0,
+   "low_byte_zero": 0,
+   "bit_counts": {
+    "0": 196280,
+    "1": 196280,
+    "2": 196280,
+    "3": 262,
+    "4": 262,
+    "5": 110,
+    "6": 196279,
+    "7": 0,
+    "8": 17104,
+    "9": 0,
+    "10": 0,
+    "11": 196280,
+    "12": 196280,
+    "13": 196280,
+    "14": 0,
+    "15": 196280
+   },
+   "state_bits_set": 17104,
+   "invalid_status_set": 196280,
+   "edit_set": 196280,
+   "uncert_upper16": {
+    "n": 196280,
+    "min": 45493.0,
+    "p1": 45493.0,
+    "median": 45493.0,
+    "p99": 45493.0,
+    "max": 45493.0
+   },
+   "policy_pass": 0,
+   "geometry_valid": 420,
+   "range_valid": 196280,
+   "usable_mapped (policy AND geometry)": 0,
+   "policy_pass_but_radius_outside_our_domain": 0
+  },
+  "5": {
+   "whole_word_zero_strict_subset": 0,
+   "low_byte_zero": 0,
+   "bit_counts": {
+    "0": 196280,
+    "1": 196280,
+    "2": 196280,
+    "3": 336,
+    "4": 336,
+    "5": 110,
+    "6": 196279,
+    "7": 0,
+    "8": 13188,
+    "9": 0,
+    "10": 0,
+    "11": 196280,
+    "12": 196280,
+    "13": 196280,
+    "14": 0,
+    "15": 196280
+   },
+   "state_bits_set": 13188,
+   "invalid_status_set": 196280,
+   "edit_set": 196280,
+   "uncert_upper16": {
+    "n": 196280,
+    "min": 45493.0,
+    "p1": 45493.0,
+    "median": 45493.0,
+    "p99": 45493.0,
+    "max": 45493.0
+   },
+   "policy_pass": 0,
+   "geometry_valid": 422,
+   "range_valid": 196280,
+   "usable_mapped (policy AND geometry)": 0,
+   "policy_pass_but_radius_outside_our_domain": 0
+  }
+ },
+ "grid_identity": {
+  "path": "assets/moon/lola/ldem8-v31-m-R1.i16.gz",
+  "gz_bytes": 6933600,
+  "gz_sha256": "d38d9a9f3d76a7f36f01e70f12089d0adefab1115372e0e736300488598fa38c",
+  "raw_bytes": 8294400,
+  "raw_sha256": "80decf67aaa0dea0b62db44ec56a6fdcbfa3de2391a101952ed6d74bf81971ce"
+ },
+ "identity": {
+  "dat_sha256": "1366533ca2ee44e24ada67b47734c43c16e8ed6140bd3dc548a1701c56f528d7",
+  "label_sha256": "c73fcdcbcd5d064e44724899b8070effce9027cd4341711a489caf932e2313e0",
+  "fmt_sha256": "62855a2463d09e53a198cf06ccb22726d20ca5999a872da02bb93e290688505f",
+  "label_start": "2026-06-10T00:03:53.204",
+  "label_stop": "2026-06-10T02:00:42.204"
+ }
+}

@@ -1,0 +1,3 @@
+FAIL F the three-hour limit passes while Reference is shown: the recent picture is dropped (and its texture freed) without being shown {"id":"A","geom":{"cx":511.4993011849036,"cy":511.50290519343764,"R":480.22322706232234,"rms":0.24738334885957883,"n":1820},"b0":7.24989206839067}
+FAIL F2 its limit passes while Reference is loading: dropped 
+sun-reference-ui: 117 passed, 2 failed (BREAK=hidden-no-expiry)

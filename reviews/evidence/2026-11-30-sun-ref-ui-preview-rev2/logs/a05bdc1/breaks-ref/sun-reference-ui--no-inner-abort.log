@@ -1,0 +1,4 @@
+FAIL H4 picture fails, mask pending: the sibling request is cancelled at once (net::ERR_ABORTED) and nothing is left (live 0, bitmaps closed) {"aborted":[],"st":"failed","stats":{"started":1,"ok":0,"failed":1,"made":0,"freed":0,"bitmaps":0,"closed":0,"live":0,"openBitmaps":0}}
+FAIL H4 mask fails, picture pending: the sibling request is cancelled at once (net::ERR_ABORTED) and nothing is left (live 0, bitmaps closed) {"aborted":[],"st":"failed","stats":{"started":1,"ok":0,"failed":1,"made":0,"freed":0,"bitmaps":0,"closed":0,"live":0,"openBitmaps":0}}
+FAIL H4 SunRef.prepare called with no signal: the failed pair still cancels its sibling {"r":"sun-ref-2012-06-01-euv.jpg could not be loaded (HTTP 404)","aborted":[]}
+sun-reference-ui: 116 passed, 3 failed (BREAK=no-inner-abort)

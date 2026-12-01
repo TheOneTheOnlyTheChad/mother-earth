@@ -104,11 +104,13 @@ From the IWC's "Copyright disclaimer" page (`iwc.int/disclaimer`), read in full:
 ## 5. What this means for the module
 
 - The whale recovery card can be designed now: stock, wording, fields and the second panel are fixed.
-- It cannot be shown until two things are settled:
+- **Scopes separated, 26 Nov 2026 (Chad's decision):** the whale recovery example is now two candidates. **(a) IWC-only whale summary:** cleared by the IWC's written permission (below and `ENQUIRIES-EXPANSION.md` rev 1.13). It does not depend on Cape Vidal. It waits only on Chad's implementation go and its place in the queue (Moon first). **(b) Cape Vidal panel:** assessed and added later, with its own permission and review. The two-item list that follows is kept as history; item 2 no longer blocks (a).
+- It cannot be shown until two things are settled (history; superseded for the IWC-only summary on 26 Nov):
   1. **IWC permission** to display the status sentence, the figure with its range, the growth class and period, with the IWC's display guidelines and acknowledgement; and, in the same message, what year the figure refers to and what the range is.
   2. **Cape Vidal:** the values are verified by GPT. What is open is reuse of five attributed values in a newly drawn chart (§4). IWC permission would not clear this separate material.
 - If the IWC's answer on the figure is slow or negative, GPT's point applies: the dated status statement could still be used with permission, and the number left unavailable.
 - **For Chad's decision:** one enquiry to the IWC Secretariat. GPT judged it warranted and a draft justified; the draft is `docs/research/animals-source-audit/ENQUIRY-DRAFT-IWC.md`. **Update, 20 Nov: Chad has SENT an IWC enquiry and a separate Cape Vidal enquiry (GPT's wording); see `ENQUIRIES-EXPANSION.md`. No reply reported; sending is not permission.** Sending is a separate instruction from Chad. It is a new enquiry and changes nothing about NOAA (sent) or ATAP (contact established, response pending).
+- **Update, 25 Nov 2026 (item 1 settled for this candidate):** the IWC replied, and GPT's review of the correspondence reads it as permission for the attributed summary of the status sentence, 18,111 (2015), the 5th–95th percentile range 15,580–20,700, Relative Abundance "Very Good" and 1995–2015 change "Strongly Increased", credited to the International Whaling Commission with a link to the status graphics page. The figure is a 2015 model-based estimate for BSC1 and BSC2 combined; the assessment was completed in 2016. Contextual scope only. Record: `ENQUIRIES-EXPANSION.md` rev 1.9, under D. Item 2 (Cape Vidal) is still open.
 - An unread lead: the Scientific Committee's assessment is published in the IWC's journal. Its licence and whether it states the reference year were not checked.
 
 ## 6. Not done, not claimed

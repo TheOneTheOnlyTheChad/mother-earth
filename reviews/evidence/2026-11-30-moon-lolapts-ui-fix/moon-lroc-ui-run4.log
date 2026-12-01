@@ -1,0 +1,3 @@
+FAIL B2 locator at the site screen position (within 2 px) {"rb":{"x":284.4176940917969,"y":279.99957275390625,"w":14,"disp":"shown","pe":"none","cx":504.4176940917969,"cy":-249.01605224609375},"scr":{"x":278.9999999999997,"y":279}}
+measure: WebGL draw calls per frame, detail on 1 off 1
+moon-lroc-ui: 77 passed, 1 failed

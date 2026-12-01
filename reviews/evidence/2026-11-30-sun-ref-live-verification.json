@@ -1,0 +1,19 @@
+{
+ "release": { "candidate": "9dac16c653d23c032f1cc79d5ea447c4867538b4", "merge": "6e2e41abe0940d710c83548dfc369b766fb33086", "merge_tree_equals_candidate_tree": true, "pushed_utc": "2026-11-30T15:57:42Z", "main_before": "a7bb315b6bc119ee245efc31fa5a025a8c8ff191" },
+ "verifier": { "file": "reviews/evidence/2026-11-30-sun-ref-rc-live-verify-9dac16c.js", "sha256": "b456884ce64e62dabfec01cae45a45071a28a1763e73245050ed857f191d1dec", "embedded_manifest_equals": "reviews/evidence/2026-11-30-sun-ref-manifest.json (sha256 ca098af3b4c5c4242c2e002bb111d45bb9b81715b8e84a7f208b708eb506458c)", "how_run": "in the Claude browser pane on https://theonetheonlythechad.github.io/mother-earth/sun.html: the file's bytes fetched from raw.githubusercontent.com at commit 729fb2c, sha256 checked equal to the value above, then evaluated unchanged" },
+ "runs": [
+  { "started": "2026-11-30T16:03:40.669Z", "finished": "2026-11-30T16:04:08.728Z", "checked": 68, "matched": 67, "ok": false, "bad": [ { "path": "tides-model.js", "status": 503, "actualBytes": 54887, "expectedBytes": 7761 } ], "note": "HTTP 503 with an error page body, during the Pages rebuild started by the records push 729fb2c; not a content difference. Investigated by rerunning after 90 s" },
+  { "started": "2026-11-30T16:05:47.257Z", "finished": "2026-11-30T16:06:13.396Z", "checked": 68, "matched": 68, "ok": true, "bad": [] }
+ ],
+ "functional_live_check_utc": "2026-11-30T16:06:28.688Z",
+ "functional": {
+  "reference_default": { "mode": "reference", "map": "reference", "state": "Reference composite — not the Sun now", "read": "Centre of view: 1°S, Carrington longitude 273° · from SDO/AIA 193 Å", "textures_live": 2, "bitmaps_open": 0 },
+  "gap_kept": { "at": "85°N, Carrington 180°", "category": 0, "read": "not seen by any of the three spacecraft (drawn plain)" },
+  "recent": { "map": "recent:20261130T150005Z-eb8ad2d945d10469", "state": "The Sun · drag to turn, or use the buttons", "times": "File updated at 30 Nov 2026, 15:00 UTC (1 h 6 min ago). Retrieved by our hub at 30 Nov 2026, 15:08 UTC." },
+  "back_to_reference": { "map": "reference", "textures_live": 2 },
+  "parker_stop_75": { "row": 12, "arc": "72-78", "head": "22 Dec 2024, 12:00 to 13:00 UTC", "speed": "214.9 km/s — partial hour (about 13 min of records sampled)" },
+  "parker_end_stop_720": { "row": 120, "arc": "720-720", "label": "hour continues beyond the checked path", "label_inside_drawing": true, "rings": 1 },
+  "visual": "screenshot at 16:06:38 UTC, 60°N Carrington 214°: polar gap plain, spacecraft joins visible, words correct (browser pane, Chad's Mac)"
+ },
+ "not_verified": "real phones, Safari, screen readers; only the browser pane on Chad's Mac and SwiftShader in tests"
+}

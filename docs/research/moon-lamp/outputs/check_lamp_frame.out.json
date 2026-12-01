@@ -1,0 +1,73 @@
+{
+ "flagged_peak_pixels_codes_4_6_80_88S": 8153,
+ "readings": {
+  "A as printed: LON=atan2(X,Y)": {
+   "above_same_row_quality0_m": -68.0,
+   "above_full_lola_row_m": -68.8,
+   "distinct_lola_cells": 1575
+  },
+  "A mirrored E-W: LON=atan2(-X,Y)": {
+   "above_same_row_quality0_m": -621.9,
+   "above_full_lola_row_m": -613.3,
+   "distinct_lola_cells": 1574
+  },
+  "B adopted: LON=atan2(X,-Y)": {
+   "above_same_row_quality0_m": 2049.6,
+   "above_full_lola_row_m": 2023.7,
+   "distinct_lola_cells": 1574
+  },
+  "B mirrored E-W (= A rotated 180)": {
+   "above_same_row_quality0_m": 158.5,
+   "above_full_lola_row_m": 159.2,
+   "distinct_lola_cells": 1575
+  },
+  "A rotated +90": {
+   "above_same_row_quality0_m": -469.3,
+   "above_full_lola_row_m": -461.3,
+   "distinct_lola_cells": 1575
+  },
+  "A rotated -90": {
+   "above_same_row_quality0_m": 793.9,
+   "above_full_lola_row_m": 775.5,
+   "distinct_lola_cells": 1575
+  },
+  "transpose: LON=atan2(Y,X)": {
+   "above_same_row_quality0_m": 487.6,
+   "above_full_lola_row_m": 478.4,
+   "distinct_lola_cells": 1574
+  },
+  "anti-transpose: LON=atan2(-Y,-X)": {
+   "above_same_row_quality0_m": -384.4,
+   "above_full_lola_row_m": -382.2,
+   "distinct_lola_cells": 1574
+  }
+ },
+ "rank_above_same_row_quality0_m": [
+  "B adopted: LON=atan2(X,-Y)",
+  "A rotated -90",
+  "transpose: LON=atan2(Y,X)",
+  "B mirrored E-W (= A rotated 180)",
+  "A as printed: LON=atan2(X,Y)",
+  "anti-transpose: LON=atan2(-Y,-X)",
+  "A rotated +90",
+  "A mirrored E-W: LON=atan2(-X,Y)"
+ ],
+ "margin_above_same_row_quality0_m": 1255.7,
+ "rank_above_full_lola_row_m": [
+  "B adopted: LON=atan2(X,-Y)",
+  "A rotated -90",
+  "transpose: LON=atan2(Y,X)",
+  "B mirrored E-W (= A rotated 180)",
+  "A as printed: LON=atan2(X,Y)",
+  "anti-transpose: LON=atan2(-Y,-X)",
+  "A rotated +90",
+  "A mirrored E-W: LON=atan2(-X,Y)"
+ ],
+ "margin_above_full_lola_row_m": 1248.2,
+ "reading_B_cardinals (I,J 1-based)": {
+  "(1251,1) first record centre": 0.0,
+  "(2501,1251) last sample": 90.0,
+  "(1251,2501) last record": 180.0,
+  "(1,1251) first sample": 270.0
+ }
+}

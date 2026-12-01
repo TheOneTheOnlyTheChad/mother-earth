@@ -1,0 +1,16 @@
+CAUGHT	sun-reference-ui	no-shader	exit=1	applied=yes	intended=yes	sun-reference-ui: 110 passed, 9 failed (BREAK=no-shader)	13:31:14–13:33:25	C north pole region, default distance: every rendered pixel on an unsampled texel
+CAUGHT	sun-reference-ui	linear-mask	exit=1	applied=yes	intended=yes	sun-reference-ui: 110 passed, 9 failed (BREAK=linear-mask)	13:33:25–13:35:33	every rendered pixel on an unsampled texel is the plain colour
+CAUGHT	sun-reference-ui	no-rewrite	exit=1	applied=yes	intended=yes	sun-reference-ui: 118 passed, 1 failed (BREAK=no-rewrite)	13:35:33–13:37:33	C the composite handed to the globe
+CAUGHT	sun-reference-ui	mirror	exit=1	applied=yes	intended=yes	sun-reference-ui: 111 passed, 8 failed (BREAK=mirror)	13:37:33–13:39:35	D centre at Carrington
+CAUGHT	sun-reference-ui	lng-offset	exit=1	applied=yes	intended=yes	sun-reference-ui: 114 passed, 5 failed (BREAK=lng-offset)	13:39:35–13:41:44	A readout names the source under the centre
+CAUGHT	sun-reference-ui	no-gen	exit=1	applied=yes	intended=yes	sun-reference-ui: 116 passed, 3 failed (BREAK=no-gen)	13:41:44–13:43:54	E1 …and nothing of it is left
+CAUGHT	sun-reference-ui	no-abort	exit=1	applied=yes	intended=yes	sun-reference-ui: 117 passed, 2 failed (BREAK=no-abort)	13:43:54–13:46:02	E1 …and nothing of it is left
+CAUGHT	sun-reference-ui	no-deadline	exit=1	applied=yes	intended=yes	sun-reference-ui: 117 passed, 2 failed (BREAK=no-deadline)	13:46:02–13:48:12	E3 a mask that takes 17 s
+CAUGHT	sun-reference-ui	hidden-no-expiry	exit=1	applied=yes	intended=yes	sun-reference-ui: 117 passed, 2 failed (BREAK=hidden-no-expiry)	13:48:12–13:50:20	F the three-hour limit passes while Reference is shown
+NOT-CAUGHT	sun-reference-ui	recent-paints	exit=1	applied=NO	intended=no	FAIL break did not apply: recent-paints	13:50:20–13:50:21	F in Reference mode a recent picture is held
+CAUGHT	sun-reference-ui	reset-default	exit=1	applied=yes	intended=yes	sun-reference-ui: 117 passed, 2 failed (BREAK=reset-default)	13:50:21–13:52:26	A Reset: back to Reference
+CAUGHT	sun-reference-ui	no-contain	exit=1	applied=yes	intended=yes	sun-reference-ui: 116 passed, 3 failed (BREAK=no-contain)	13:52:26–13:54:32	H1 …both prepared textures freed exactly once
+CAUGHT	sun-reference-ui	old-texfrom	exit=1	applied=yes	intended=yes	sun-reference-ui: 118 passed, 1 failed (BREAK=old-texfrom)	13:54:32–13:56:36	H3 recent texture fails while being configured
+CAUGHT	sun-reference-ui	no-inner-abort	exit=1	applied=yes	intended=yes	sun-reference-ui: 116 passed, 3 failed (BREAK=no-inner-abort)	13:56:36–13:58:30	H4 SunRef.prepare called with no signal
+CAUGHT	sun-reference-ui	no-sibling-abort	exit=1	applied=yes	intended=yes	sun-reference-ui: 116 passed, 3 failed (BREAK=no-sibling-abort)	13:58:30–14:00:24	H4 picture fails, mask pending: the sibling request is cancelled
+CAUGHT	sun-reference-ui	no-bitmap-close	exit=1	applied=yes	intended=yes	sun-reference-ui: 117 passed, 2 failed (BREAK=no-bitmap-close)	14:00:24–14:02:18	bitmaps closed

@@ -1,0 +1,193 @@
+[
+ {
+  "file": "lolardr_261610003.dat",
+  "sha256": "1366533ca2ee44e24ada67b47734c43c16e8ed6140bd3dc548a1701c56f528d7",
+  "mode": "NOFIRE",
+  "subseconds_at_T0 (|frac-k/28| < 1e-5 s)": 196280,
+  "subseconds_offset_from_T0_ms": {
+   "n": 0
+  },
+  "transmit_width_zero": 196280,
+  "laser_energy_nJ": {
+   "missing": 0,
+   "n": 196280,
+   "min": 0.0,
+   "p1": 39302.0,
+   "median": 79206.0,
+   "p99": 120635.0,
+   "max": 161258.0
+  },
+  "xmt_LE_bit1_set": 196280,
+  "xmt_TE_bit2_set": 196280,
+  "label_end": {
+   "records_after_stop_plus_tol": 26,
+   "their_MET_seconds": [
+    515239326
+   ],
+   "label_SPACECRAFT_CLOCK_STOP_COUNT": 515239326,
+   "records_in_that_MET_second": 28,
+   "max_after_stop_s": 0.964454174041748
+  },
+  "spacecraft_altitude_km": {
+   "n": 196280,
+   "min": 64.850448,
+   "p1": 64.86349279000001,
+   "median": 90.4788115,
+   "p99": 115.11907589,
+   "max": 115.130677
+  },
+  "range_km_where_sentinel_valid": {
+   "1": {
+    "n": 196280,
+    "min": 1558.310241,
+    "p1": 1560.15291558,
+    "median": 1560.7001169999999,
+    "p99": 1567.22113055,
+    "max": 1579.883407
+   },
+   "2": {
+    "n": 196280,
+    "min": 1560.147849,
+    "p1": 1560.15653179,
+    "median": 1560.744561,
+    "p99": 1564.51874407,
+    "max": 1574.762513
+   },
+   "3": {
+    "n": 47,
+    "min": 1560.214954,
+    "p1": 1560.4175044200001,
+    "median": 1571.744741,
+    "p99": 1579.70269808,
+    "max": 1579.918784
+   },
+   "4": {
+    "n": 196280,
+    "min": 1558.144022,
+    "p1": 1560.1584625799999,
+    "median": 1560.837427,
+    "p99": 1565.25109652,
+    "max": 1575.39867
+   },
+   "5": {
+    "n": 196280,
+    "min": 1560.148347,
+    "p1": 1560.157788,
+    "median": 1560.7807105000002,
+    "p99": 1564.60704738,
+    "max": 1572.334194
+   }
+  },
+  "usable_mapped_total": 0,
+  "frames_with_any_usable": 0
+ },
+ {
+  "file": "lolardr_132161507.dat",
+  "sha256": "0dc7f7f1a3ad5fdc41fa753e29abdc962a725b09a5e92c81b7cc092832ec5d0b",
+  "mode": "FIRING",
+  "subseconds_at_T0 (|frac-k/28| < 1e-5 s)": 78262,
+  "subseconds_offset_from_T0_ms": {
+   "n": 120846,
+   "min": 9.674663588936872,
+   "p1": 9.675779950339347,
+   "median": 9.67955910268109,
+   "p99": 9.683066057706526,
+   "max": 9.707758768594699
+  },
+  "transmit_width_zero": 78262,
+  "laser_energy_nJ": {
+   "missing": 0,
+   "n": 199108,
+   "min": 0.0,
+   "p1": 39302.0,
+   "median": 1934676.0,
+   "p99": 2109821.0,
+   "max": 2260534.0
+  },
+  "xmt_LE_bit1_set": 78262,
+  "xmt_TE_bit2_set": 78262,
+  "label_end": {
+   "records_after_stop_plus_tol": 26,
+   "their_MET_seconds": [
+    109818446
+   ],
+   "label_SPACECRAFT_CLOCK_STOP_COUNT": 109818446,
+   "records_in_that_MET_second": 28,
+   "max_after_stop_s": 0.9643966555595398
+  },
+  "spacecraft_altitude_km": {
+   "n": 199108,
+   "min": 31.49895,
+   "p1": 31.53908187,
+   "median": 110.823519,
+   "p99": 183.35412961999998,
+   "max": 183.388492
+  },
+  "range_km_where_sentinel_valid": {
+   "1": {
+    "n": 199108,
+    "min": 15.086656,
+    "p1": 28.42946267,
+    "median": 110.4699295,
+    "p99": 183.38501704,
+    "max": 1601.28412
+   },
+   "2": {
+    "n": 27963,
+    "min": 15.045351,
+    "p1": 29.04509974,
+    "median": 45.177294,
+    "p99": 1585.96558256,
+    "max": 1603.790581
+   },
+   "3": {
+    "n": 46848,
+    "min": 15.097425,
+    "p1": 25.983204519999997,
+    "median": 43.428373500000006,
+    "p99": 1580.56526272,
+    "max": 1602.784875
+   },
+   "4": {
+    "n": 36658,
+    "min": 15.273715,
+    "p1": 26.52498951,
+    "median": 43.7515365,
+    "p99": 1584.5694769,
+    "max": 1600.913435
+   },
+   "5": {
+    "n": 32566,
+    "min": 15.135119,
+    "p1": 30.53081505,
+    "median": 47.405930999999995,
+    "p99": 1586.2592387999998,
+    "max": 1600.937616
+   }
+  },
+  "usable_mapped_total": 163481,
+  "frames_with_any_usable": 58324,
+  "payload": {
+   "all usable": {
+    "points": 163481,
+    "segments": 28226,
+    "bytes_per_point": 15,
+    "raw_bytes": 2565119,
+    "gzip9_bytes": 1764876
+   },
+   "one frame in 28 (about 1.6 km)": {
+    "points": 5813,
+    "segments": 1106,
+    "bytes_per_point": 15,
+    "raw_bytes": 91619,
+    "gzip9_bytes": 69631
+   }
+  },
+  "usable_extent": {
+   "lat_min": -87.6856235,
+   "lat_max": 4.263358,
+   "lon360_min": 0.0102585,
+   "lon360_max": 359.9741174
+  }
+ }
+]

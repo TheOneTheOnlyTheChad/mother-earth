@@ -1,0 +1,63 @@
+FAIL  T1a besides new files, this branch changes only the navigation files (headers, stylesheet, the suites that count tabs)  ["M\tcraft.js","M\tphase1/sun-globe.test.cjs","M\tsunglobe.js"]
+PASS  T1b every other page links to tides.html with one tab and one Menu item (Sources also once from its Tides section)
+PASS  T1c page loads at its address, scene built, no page errors
+PASS  T1d shared header: title, six view tabs and seven Menu items; only Tides marked current
+PASS  T8a no clock element on this page
+PASS  T8b fixed model line present
+PASS  T8c model area: no "live", "now", "today", UTC, year, clock time or metres
+PASS  T8d all-ocean label and the lifted-surface note are visible beside the scene
+PASS  T8h Sources prints the drawing constants the model uses, and How this works the model's neap share
+PASS  T8e reference dates only inside the closed "Sources and method" disclosure
+PASS  T2a all three pictures loaded from this checkout
+PASS  T2b image hashes and sizes equal assets/tides/SOURCE.json; pre-rendered cross-section equals the model
+PASS  T2c the Moon keeps its near side (map longitude 0) toward Earth at four angles
+PASS  T2d Sun: the picture faces Earth (Earth side bright, far side plain); B0 tilt recorded 1.605°
+PASS  T2e Sun reference checked on this picture: three SWPC regions found where north-up predicts; no pixel past the 0.97 mask; stored evidence reproduces
+PASS  T7a Earth: the side toward the Sun is brighter
+PASS  T7b Moon at new Moon: lit on the Sun side, dark on the side facing Earth
+PASS  T7c Moon at full Moon: lit on the Sun side, which is the side facing Earth
+PASS  T7d Sun is self-lit: switching the light off changes Earth but not the Sun
+PASS  T7e one directional light, in the scene, along the Sun direction (parallel rays, not a point light at the drawn Sun)
+PASS  T7f dragging the empty scene turns the camera
+PASS  T7g …and leaves the Moon angle, the mode and the drawn surface exactly as they were
+PASS  T6a preset, slider keys and Moon-handle keys all reach exactly 90° with identical surfaces
+PASS  T6b dragging the Moon handle reaches the angle under the pointer (135° ± 1.5°)
+PASS  T7h dragging the Moon does not move the camera (within 1e-6 scene units) or scroll the page
+PASS  T6c after the drag the drawn surface is the model at the new angle (float32 tolerance)
+PASS  T6d Play moves the Moon; Pause stops it; the drawn surface is the model at the stopped angle
+PASS  T6e playback position reads as an illustrative cycle, not a date
+PASS  T6f keys wrap 0° → 359° → 0° and come back to the identical surface
+PASS  T6g Reset restores angle, mode, paused playback and the Overhead camera
+PASS  T6h Reset is deterministic: the surface after Reset equals the start surface
+PASS  T9a keyboard focus is visible on the controls
+PASS  T9b a preset chosen by keyboard sets the state and the status line says so
+PASS  T9c no status announcement per frame: at most one while playing 2.5 s and stopping
+PASS  T9d the slider and the Moon handle have readable names and values
+PASS  T6i at the presets the explanation names the exact geometry (spring at new and full, neap at the quarters)
+PASS  T6j 10° from a preset the explanation says "close to", gives the actual share, and claims no exact geometry
+PASS  T6k the explanation and the phase readout agree (no exact claim where the phase is named "between")
+PASS  T9e a hidden tab pauses playback, and it stays paused on return
+PASS  T9f a cancelled pointer ends the drag and leaves a valid angle
+PASS  T9g the wheel is never captured by the scene (no zoom in this slice)
+PASS  T10a requests: only this site, the globe library and the font stylesheet (no hub, no GIBS, no SDO)
+PASS  T10b no timers left running by the page (no setInterval)
+PASS  T10c settled and paused: no frames drawn for 5 s
+PASS  T10d a resize while paused draws its final frame, then stops again
+PASS  T10e after deformation the surface has finite normals and a bounding sphere that fits it
+PASS  T10f a picture that arrives late, while paused, is drawn, and the loop stops again
+PASS  T2f Earth picture failing: scene stays on, Earth named as a plain body, model still follows the controls
+PASS  T2f Moon picture failing: scene stays on, Moon named as a plain body, model still follows the controls
+PASS  T2f Sun picture failing: scene stays on, Sun named as a plain body, model still follows the controls
+PASS  T9h no WebGL: says why, hides the scene, and the cross-section follows presets and modes
+PASS  T9h library blocked: says why, hides the scene, and the cross-section follows presets and modes
+PASS  T9i reduced motion: starts paused and draws nothing on its own
+PASS  T7i no label sits on another body or label: Overhead and Angled × four phases × 1280×900, 1280×720, 390×844, plus three free-camera positions each
+PASS  T8f 390 px: no sideways overflow; scene full width; controls under the scene; model line shown; no clock
+PASS  T8g 390 px: the explanation does not cover the scene
+PASS  T9j touch: a vertical swipe on the scene scrolls the page; the Moon angle stays
+PASS  T9l touch: a sideways swipe on the scene turns the camera and does not scroll
+PASS  T9m touch: a swipe that starts on the Moon moves the Moon and does not scroll
+PASS  T9k 390 px: page errors none
+
+59 passed, 1 failed
+failed: T1a besides new files, this branch changes only the navigation files (headers, stylesheet, the suites that count tabs)

@@ -1,0 +1,495 @@
+{
+ "inputs": {
+  "AIA20120601_0006_0193.fits": {
+   "sha256": "99450a210e1e702d759d3e5d6066ee2443c1c5083534c2800ea68d01b29ade34",
+   "bytes": 1166400,
+   "instrument": "SDO AIA 2",
+   "wavelength": "193.0 Angstrom",
+   "date_obs_DATE-OBS": "2012-06-01T00:06:09.220",
+   "exptime_s": 0.992236,
+   "pixels": [
+    1024,
+    1024
+   ],
+   "arcsec_per_px": 2.4,
+   "observer_carrington_lon": 272.861,
+   "observer_lat": -0.638,
+   "observer_stonyhurst_lon": 0.068,
+   "raw_at_16383_fraction": 0.0
+  },
+  "20120601_000530_n4euA.fts": {
+   "sha256": "78e221759c5e70203cfe7c7d0b67e3c2d34ad368211cb8ae90f9142d94cbc5a0",
+   "bytes": 8409600,
+   "instrument": "STEREO A SECCHI",
+   "wavelength": "195.0 Angstrom",
+   "date_obs_DATE-OBS": "2012-06-01T00:05:30.831",
+   "exptime_s": 8.00386,
+   "pixels": [
+    2048,
+    2048
+   ],
+   "arcsec_per_px": 1.58777403831,
+   "observer_carrington_lon": 29.089,
+   "observer_lat": 6.818,
+   "observer_stonyhurst_lon": 116.294,
+   "raw_at_16383_fraction": 8.106231689453125e-06
+  },
+  "20120601_000530_n4euB.fts": {
+   "sha256": "2c6c760f0dbb6a133af5afb05470ce342e93826e62d0e6ed1de9603ccb7d35bf",
+   "bytes": 8409600,
+   "instrument": "STEREO B SECCHI",
+   "wavelength": "195.0 Angstrom",
+   "date_obs_DATE-OBS": "2012-06-01T00:05:52.218",
+   "exptime_s": 8.00764,
+   "pixels": [
+    2048,
+    2048
+   ],
+   "arcsec_per_px": 1.59000003338,
+   "observer_carrington_lon": 155.589,
+   "observer_lat": -6.033,
+   "observer_stonyhurst_lon": -117.206,
+   "raw_at_16383_fraction": 6.67572021484375e-06
+  }
+ },
+ "grid": {
+  "projection": "plate carree, Carrington longitude 0..360, latitude -90..90",
+  "w": 2048,
+  "h": 1024,
+  "deg_per_px": 0.17578125
+ },
+ "processing": {
+  "EUVI": "(DN - BIASMEAN) / EXPTIME, DN/s; no flat/vignetting/degradation (secchi_prep not used)",
+  "AIA": "DN / EXPTIME, DN/s per original 0.6 arcsec pixel (synoptic level 1.5)"
+ },
+ "processing_checks": {
+  "AIA20120601_0006_0193.fits": {
+   "kind": "AIA",
+   "header_matched": {
+    "TELESCOP": "SDO/AIA",
+    "WAVELNTH": 193
+   },
+   "pixel": [
+    459,
+    549
+   ],
+   "raw_DN": 127.5,
+   "bias_DN": 0.0,
+   "exptime_s": 0.992236,
+   "processed_DN_per_s": 128.49765579962832,
+   "nonpositive_fraction_on_image": 0.020417213439941406
+  },
+  "20120601_000530_n4euA.fts": {
+   "kind": "EUVI",
+   "header_matched": {
+    "INSTRUME": "SECCHI",
+    "DETECTOR": "EUVI",
+    "OBSRVTRY": "STEREO_A",
+    "WAVELNTH": 195
+   },
+   "pixel": [
+    971,
+    1061
+   ],
+   "raw_DN": 1982.0,
+   "bias_DN": 725.277,
+   "exptime_s": 8.00386,
+   "processed_DN_per_s": 157.01461544804633,
+   "nonpositive_fraction_on_image": 0.08112120628356934
+  },
+  "20120601_000530_n4euB.fts": {
+   "kind": "EUVI",
+   "header_matched": {
+    "INSTRUME": "SECCHI",
+    "DETECTOR": "EUVI",
+    "OBSRVTRY": "STEREO_B",
+    "WAVELNTH": 195
+   },
+   "pixel": [
+    971,
+    1061
+   ],
+   "raw_DN": 1004.0,
+   "bias_DN": 689.432,
+   "exptime_s": 8.00764,
+   "processed_DN_per_s": 39.28348427251974,
+   "nonpositive_fraction_on_image": 0.07902646064758301
+  }
+ },
+ "time_convention": "DATE-OBS from each header (AIA T_OBS is 0.5 s later and is not used)",
+ "time_span_s": 38.39,
+ "nonpositive_after_processing": {
+  "AIA20120601_0006_0193.fits": 0,
+  "20120601_000530_n4euA.fts": 0,
+  "20120601_000530_n4euB.fts": 0
+ },
+ "coverage": {
+  "sphere_pct": 94.61,
+  "by_source_pct": {
+   "AIA20120601_0006_0193.fits": 30.72,
+   "20120601_000530_n4euA.fts": 31.89,
+   "20120601_000530_n4euB.fts": 32.0
+  },
+  "overlap_2plus_pct": 17.89,
+  "bands": [
+   {
+    "lat": [
+     -90,
+     -80
+    ],
+    "pct": 3.61
+   },
+   {
+    "lat": [
+     -80,
+     -70
+    ],
+    "pct": 43.08
+   },
+   {
+    "lat": [
+     -70,
+     -55
+    ],
+    "pct": 88.51
+   },
+   {
+    "lat": [
+     -55,
+     55
+    ],
+    "pct": 100.0
+   },
+   {
+    "lat": [
+     55,
+     70
+    ],
+    "pct": 89.41
+   },
+   {
+    "lat": [
+     70,
+     80
+    ],
+    "pct": 41.42
+   },
+   {
+    "lat": [
+     80,
+     90
+    ],
+    "pct": 6.49
+   }
+  ],
+  "equator_joins_lon": [
+   92.37,
+   214.19,
+   331.26
+  ]
+ },
+ "gate1_overlap_registration": {
+  "AIA20120601_0006_0193.fits vs 20120601_000530_n4euA.fts": {
+   "dlon_deg": 0.879,
+   "dlat_deg": 0.352,
+   "pixels": 104463,
+   "corr_at_zero_shift": 0.131,
+   "corr_at_best_shift": 0.37
+  },
+  "AIA20120601_0006_0193.fits vs 20120601_000530_n4euB.fts": {
+   "dlon_deg": -1.582,
+   "dlat_deg": -0.527,
+   "pixels": 100872,
+   "corr_at_zero_shift": 0.154,
+   "corr_at_best_shift": 0.399
+  },
+  "20120601_000530_n4euA.fts vs 20120601_000530_n4euB.fts": {
+   "dlon_deg": 0.0,
+   "dlat_deg": -0.352,
+   "pixels": 64369,
+   "corr_at_zero_shift": 0.184,
+   "corr_at_best_shift": 0.237
+  }
+ },
+ "gate1_registration_known_shift_control": {
+  "note": "a copy of the AIA panel moved by a known number of pixels; the routine should return minus that shift if its sign convention is (a moved onto b) = -(b offset)",
+  "cases": [
+   {
+    "applied_px": [
+     6,
+     0
+    ],
+    "applied_deg": [
+     1.055,
+     0.0
+    ],
+    "recovered_deg": [
+     -1.055,
+     0.0
+    ],
+    "corr_at_best_shift": 0.997
+   },
+   {
+    "applied_px": [
+     -9,
+     3
+    ],
+    "applied_deg": [
+     -1.582,
+     0.527
+    ],
+    "recovered_deg": [
+     1.582,
+     -0.527
+    ],
+    "corr_at_best_shift": 0.995
+   },
+   {
+    "applied_px": [
+     0,
+     -4
+    ],
+    "applied_deg": [
+     0.0,
+     -0.703
+    ],
+    "recovered_deg": [
+     0.0,
+     0.703
+    ],
+    "corr_at_best_shift": 0.998
+   }
+  ]
+ },
+ "gate1_registration_mirror_control": {
+  "AIA20120601_0006_0193.fits vs mirrored 20120601_000530_n4euA.fts": {
+   "pixels": 104450,
+   "corr_at_best_shift": 0.03,
+   "best_shift_deg": [
+    0.0,
+    -0.176
+   ]
+  },
+  "AIA20120601_0006_0193.fits vs mirrored 20120601_000530_n4euB.fts": {
+   "pixels": 100719,
+   "corr_at_best_shift": -0.013,
+   "best_shift_deg": [
+    1.406,
+    -9.844
+   ]
+  },
+  "20120601_000530_n4euA.fts vs mirrored 20120601_000530_n4euB.fts": {
+   "pixels": 64516,
+   "corr_at_best_shift": -0.054,
+   "best_shift_deg": [
+    0.527,
+    9.316
+   ]
+  }
+ },
+ "gate1_noaa_regions": [
+  {
+   "region": "1490",
+   "kind": "spots",
+   "lat": -13,
+   "carr_lon": 309.0,
+   "source": "AIA20120601_0006_0193.fits",
+   "brightest_within_8deg": {
+    "carr_lon": 312.45,
+    "lat": -11.16
+   },
+   "offset_deg": {
+    "dlon": 3.45,
+    "dlat": 1.84
+   },
+   "peak_over_band_median_log10": 1.257
+  },
+  {
+   "region": "1492",
+   "kind": "spots",
+   "lat": -13,
+   "carr_lon": 284.0,
+   "source": "AIA20120601_0006_0193.fits",
+   "brightest_within_8deg": {
+    "carr_lon": 284.68,
+    "lat": -9.93
+   },
+   "offset_deg": {
+    "dlon": 0.68,
+    "dlat": 3.07
+   },
+   "peak_over_band_median_log10": 1.239
+  },
+  {
+   "region": "1493",
+   "kind": "spots",
+   "lat": 15,
+   "carr_lon": 208.0,
+   "source": "20120601_000530_n4euB.fts",
+   "brightest_within_8deg": {
+    "carr_lon": 212.26,
+    "lat": 14.15
+   },
+   "offset_deg": {
+    "dlon": 4.26,
+    "dlat": -0.85
+   },
+   "peak_over_band_median_log10": 1.038
+  },
+  {
+   "region": "1494",
+   "kind": "spots",
+   "lat": -16,
+   "carr_lon": 204.0,
+   "source": "20120601_000530_n4euB.fts",
+   "brightest_within_8deg": {
+    "carr_lon": 199.6,
+    "lat": -18.02
+   },
+   "offset_deg": {
+    "dlon": -4.4,
+    "dlat": -2.02
+   },
+   "peak_over_band_median_log10": 0.726
+  },
+  {
+   "region": "1495",
+   "kind": "spots",
+   "lat": -12,
+   "carr_lon": 254.0,
+   "source": "AIA20120601_0006_0193.fits",
+   "brightest_within_8deg": {
+    "carr_lon": 253.04,
+    "lat": -13.8
+   },
+   "offset_deg": {
+    "dlon": -0.96,
+    "dlat": -1.8
+   },
+   "peak_over_band_median_log10": 1.313
+  },
+  {
+   "region": "1488",
+   "kind": "plage",
+   "lat": 12,
+   "carr_lon": 346.0,
+   "source": "20120601_000530_n4euA.fts",
+   "brightest_within_8deg": {
+    "carr_lon": 340.58,
+    "lat": 11.16
+   },
+   "offset_deg": {
+    "dlon": -5.42,
+    "dlat": -0.84
+   },
+   "peak_over_band_median_log10": 0.829
+  },
+  {
+   "region": "1489",
+   "kind": "plage",
+   "lat": -30,
+   "carr_lon": 345.0,
+   "source": "20120601_000530_n4euA.fts",
+   "brightest_within_8deg": {
+    "carr_lon": 337.06,
+    "lat": -22.24
+   },
+   "offset_deg": {
+    "dlon": -7.94,
+    "dlat": 7.76
+   },
+   "peak_over_band_median_log10": 0.48
+  }
+ ],
+ "gate1_noaa_regions_controls": [
+  {
+   "region": "1490",
+   "as_listed": 1.257,
+   "east_west_mirrored_about_viewing_image_centre": 0.543,
+   "lat_flipped": 0.479,
+   "lon_plus_180": 0.503
+  },
+  {
+   "region": "1492",
+   "as_listed": 1.239,
+   "east_west_mirrored_about_viewing_image_centre": 1.256,
+   "lat_flipped": 0.458,
+   "lon_plus_180": 0.678
+  },
+  {
+   "region": "1493",
+   "as_listed": 1.038,
+   "east_west_mirrored_about_viewing_image_centre": 0.965,
+   "lat_flipped": 0.759,
+   "lon_plus_180": 0.707
+  },
+  {
+   "region": "1494",
+   "as_listed": 0.726,
+   "east_west_mirrored_about_viewing_image_centre": 0.937,
+   "lat_flipped": 1.016,
+   "lon_plus_180": -0.052
+  },
+  {
+   "region": "1495",
+   "as_listed": 1.313,
+   "east_west_mirrored_about_viewing_image_centre": 1.25,
+   "lat_flipped": 0.587,
+   "lon_plus_180": 0.254
+  },
+  {
+   "region": "1488",
+   "as_listed": 0.829,
+   "east_west_mirrored_about_viewing_image_centre": 0.882,
+   "lat_flipped": 0.45,
+   "lon_plus_180": 0.009
+  },
+  {
+   "region": "1489",
+   "as_listed": 0.48,
+   "east_west_mirrored_about_viewing_image_centre": 0.177,
+   "lat_flipped": 0.323,
+   "lon_plus_180": 0.213
+  }
+ ],
+ "examples": {
+  "normalisation_ratios": {
+   "20120601_000530_n4euA.fts": {
+    "median_AIA_over_EUVI": 2.7137447848457055,
+    "p10": 1.3147541368317381,
+    "p90": 5.410289280478772,
+    "pixels": 106487
+   },
+   "20120601_000530_n4euB.fts": {
+    "median_AIA_over_EUVI": 2.4503292020755802,
+    "p10": 0.8260088842010529,
+    "p90": 4.7572087465881525,
+    "pixels": 103010
+   }
+  },
+  "files": {
+   "ex1_own_stretch.png": {
+    "png_sha256": "39d577952cf98f96513fb69e8d7becad3d9b6157ed792f5687b8f1c1dbb4dc66",
+    "jpeg_q88_bytes": 274292
+   },
+   "ex2_disclosed_normalisation.png": {
+    "png_sha256": "406d178a47b41eab495c95a203d9a2b5ec951bb5c4d3445fe2141e5a37831d38",
+    "jpeg_q88_bytes": 268968
+   },
+   "ex3_normalisation_with_seam_lines.png": {
+    "png_sha256": "73b79428bad660a370cd6fe62d37243e21e5a2b41b2ab1a25c24d50acac55616",
+    "jpeg_q88_bytes": 276024
+   },
+   "ex4_which_spacecraft.png": {
+    "png_sha256": "d25263bc99838d38854a43342d6dfaeb9dd978dee0690370f9651adb143bdf3e",
+    "jpeg_q88_bytes": 62082
+   }
+  },
+  "source_id_mask": {
+   "file": "source_id_and_mask_2048x1024.npy",
+   "meaning": "-1 unsampled; 0 AIA; 1 EUVI-A; 2 EUVI-B; row 0 = north",
+   "sha256": "1c075e599ff8e1adf959f6598e9608f252c1e3a60f97aa9a4c608720302a65b9"
+  }
+ },
+ "examples_join_pixels": 4056
+}

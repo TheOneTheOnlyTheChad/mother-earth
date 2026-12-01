@@ -1,0 +1,24 @@
+Excerpt (short citation for provenance) from the LRO LOLA archive release notes:
+https://pds-geosciences.wustl.edu/lro/lro-l-lola-3-rdr-v1/lrolol_1xxx/errata.txt
+Read in the browser pane 29 Nov 2026 10:00:09 UTC; 113,976 B; sha256 of the text (UTF-8)
+1d2f07489fe98dccdc9070cb734add1a058ad966df52a77f7bc8f404282ab4aa (same as the 05:5x UTC read). File header:
+PUBLICATION_DATE = 2022-12-15. Line numbers as in that file.
+
+394: RELEASE NUMBER: 37
+395: RELEASE DATE: 2019-03-15
+408: Global maps in cylindrical projection have been recreated at resolutions
+409: of 16 and 64 pixels per degree, true at the equator. LOLA data through
+410: mission phase LRO_ES_52 were used to make these maps, produced using the
+411: GMT program suite, version 5.4.2, in pixel registration.
+
+519: RELEASE NUMBER: 31
+520: RELEASE DATE: 2017-09-15
+533: Previous versions of the LOLA global topographic grids in cylindrical
+534: projection were created using data through mission phase LRO_ES_21.
+535: With this release, we have improved these grids significantly with the
+536: addition of approximately 500 million data points.  These, along with corres-
+537: ponding grids of data counts, are available in resolutions of 4, 16, 64,
+538: 128, 256 and 512 pixels per degree.
+
+Note (Claude): Release 37 names the 16 and 64 px/deg maps as recreated and does not mention count grids;
+ldec_16 and ldec_64 keep their 2017 file dates and V3.0 labels. No text found ties the V3.0 counts to the V3.1 heights.

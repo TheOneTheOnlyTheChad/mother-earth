@@ -1,0 +1,3 @@
+FAIL E data file corrupt (one byte changed): "Measurements unavailable", no charts 
+FAIL E data file corrupt (one byte changed): the slider and orbit still work, and no arc is drawn 
+parker-data-ui: 41 passed, 2 failed (BREAK=no-integrity)

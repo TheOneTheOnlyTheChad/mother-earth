@@ -1,0 +1,3 @@
+FAIL A Reset: back to Reference at its home view (Earth-facing side on 1 June 2012) {"lat":0,"lng":0,"altitude":2.2}
+FAIL G reduced motion (and always): the view jumps, no animation 
+sun-reference-ui: 117 passed, 2 failed (BREAK=reset-default)

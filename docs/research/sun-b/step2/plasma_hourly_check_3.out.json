@@ -1,0 +1,252 @@
+{
+ "inputs": {
+  "PSP_COHO1HR_MERGED_MAG_PLASMA_20241220_20241230_hapi.csv": "68ead111c2e90e47818c313f4cba8c76adac3e4e9bb349a02fe27742f74d05fd",
+  "spc_l3i_20241219T23_20241220T04_flag_vp_np_wp.csv": "4e4a0d9253cd9f8c8a888b10003d6ed12092f8c25448c599a7ee64873075ccda"
+ },
+ "constants": {
+  "m_p_kg": 1.67262192369e-27,
+  "k_B_J_per_K": 1.380649e-23,
+  "T_rule": "T = m_p w^2 / (2 k_B), w = radial most-probable thermal speed"
+ },
+ "hours": [
+  {
+   "tag": "2024-12-20T00:00Z",
+   "coho": {
+    "VR": 451.7,
+    "VT": -17.7,
+    "VN": 47.8,
+    "ProtonSpeed": 454.6,
+    "protonDensity": 66.9,
+    "protonTemp": 384899.0
+   },
+   "start": {
+    "records": 11235,
+    "flag0": 5066,
+    "used": 5058,
+    "VR": 451.70739422696715,
+    "VT": -17.675772619612495,
+    "VN": 47.793005035587186,
+    "speed_of_mean": 454.5725181611275,
+    "mean_of_speeds": 463.4251459797471,
+    "density": 66.90312376433373,
+    "T_mean_of_records": 385352.0615878462,
+    "T_from_mean_w": 362432.30369066383,
+    "residual": {
+     "VR": 0.007394226967164741,
+     "VT": 0.024227380387504382,
+     "VN": -0.006994964412811555,
+     "ProtonSpeed": -0.027481838872517983,
+     "protonDensity": 0.003123764333722079,
+     "protonTemp_rel_mean_of_records": 0.0011770921406555335,
+     "protonTemp_rel_from_mean_w": -0.05837036809484086
+    }
+   },
+   "centred": {
+    "records": 29766,
+    "flag0": 2483,
+    "used": 2481,
+    "VR": 460.9770253929867,
+    "VT": 20.986946017734784,
+    "VN": 41.92089903264812,
+    "speed_of_mean": 463.35475784653715,
+    "mean_of_speeds": 470.1727314276515,
+    "density": 61.163804917372026,
+    "T_mean_of_records": 411842.3220377516,
+    "T_from_mean_w": 394917.2010908276,
+    "residual": {
+     "VR": 9.27702539298673,
+     "VT": 38.68694601773478,
+     "VN": -5.879100967351874,
+     "ProtonSpeed": 8.754757846537132,
+     "protonDensity": -5.7361950826279795,
+     "protonTemp_rel_mean_of_records": 0.07000101854707763,
+     "protonTemp_rel_from_mean_w": 0.026028129693315805
+    }
+   }
+  },
+  {
+   "tag": "2024-12-20T01:00Z",
+   "coho": {
+    "VR": 447.3,
+    "VT": -37.9,
+    "VN": 42.9,
+    "ProtonSpeed": 451.0,
+    "protonDensity": 74.6,
+    "protonTemp": 361005.0
+   },
+   "start": {
+    "records": 8240,
+    "flag0": 8135,
+    "used": 8120,
+    "VR": 447.343842364532,
+    "VT": -37.88415678571429,
+    "VN": 42.898648834975376,
+    "speed_of_mean": 450.99004058703383,
+    "mean_of_speeds": 459.90332680703114,
+    "density": 74.57270935960591,
+    "T_mean_of_records": 361417.2101784615,
+    "T_from_mean_w": 342827.56206304434,
+    "residual": {
+     "VR": 0.04384236453199719,
+     "VT": 0.01584321428570945,
+     "VN": -0.0013511650246229578,
+     "ProtonSpeed": -0.009959412966168202,
+     "protonDensity": -0.02729064039408513,
+     "protonTemp_rel_mean_of_records": 0.001141840635064728,
+     "protonTemp_rel_from_mean_w": -0.05035231627527503
+    }
+   },
+   "centred": {
+    "records": 8240,
+    "flag0": 8014,
+    "used": 8001,
+    "VR": 448.2877140357455,
+    "VT": -33.75230892513436,
+    "VN": 43.45083761654793,
+    "speed_of_mean": 451.65148976035897,
+    "mean_of_speeds": 461.83943120954154,
+    "density": 71.01719785026872,
+    "T_mean_of_records": 381733.4898221484,
+    "T_from_mean_w": 360812.4914348546,
+    "residual": {
+     "VR": 0.9877140357455119,
+     "VT": 4.147691074865641,
+     "VN": 0.5508376165479305,
+     "ProtonSpeed": 0.6514897603589702,
+     "protonDensity": -3.582802149731279,
+     "protonTemp_rel_mean_of_records": 0.05741884412168363,
+     "protonTemp_rel_from_mean_w": -0.0005332573375588234
+    }
+   }
+  },
+  {
+   "tag": "2024-12-20T02:00Z",
+   "coho": {
+    "VR": 463.1,
+    "VT": -7.5,
+    "VN": 19.0,
+    "ProtonSpeed": 463.6,
+    "protonDensity": 76.2,
+    "protonTemp": 380135.0
+   },
+   "start": {
+    "records": 8239,
+    "flag0": 8103,
+    "used": 8092,
+    "VR": 463.1339594661394,
+    "VT": -7.46282450321305,
+    "VN": 18.982145650024716,
+    "speed_of_mean": 463.58287286506624,
+    "mean_of_speeds": 469.4825068452689,
+    "density": 76.17302273850717,
+    "T_mean_of_records": 380609.2912052032,
+    "T_from_mean_w": 360841.40292484045,
+    "residual": {
+     "VR": 0.03395946613937895,
+     "VT": 0.03717549678694976,
+     "VN": -0.017854349975284123,
+     "ProtonSpeed": -0.017127134933787147,
+     "protonDensity": -0.026977261492831417,
+     "protonTemp_rel_mean_of_records": 0.0012476914917154414,
+     "protonTemp_rel_from_mean_w": -0.05075459264513804
+    }
+   },
+   "centred": {
+    "records": 8239,
+    "flag0": 8081,
+    "used": 8066,
+    "VR": 466.13587899826433,
+    "VT": -6.820400101661295,
+    "VN": 33.20682842053062,
+    "speed_of_mean": 467.36695326133383,
+    "mean_of_speeds": 474.4220782357894,
+    "density": 76.14562360525663,
+    "T_mean_of_records": 406197.39120693266,
+    "T_from_mean_w": 385515.60042227834,
+    "residual": {
+     "VR": 3.035878998264309,
+     "VT": 0.6795998983387053,
+     "VN": 14.20682842053062,
+     "ProtonSpeed": 3.7669532613338106,
+     "protonDensity": -0.05437639474337175,
+     "protonTemp_rel_mean_of_records": 0.06856088286248996,
+     "protonTemp_rel_from_mean_w": 0.01415444624219897
+    }
+   }
+  },
+  {
+   "tag": "2024-12-20T03:00Z",
+   "coho": {
+    "VR": 457.5,
+    "VT": 3.8,
+    "VN": 24.9,
+    "ProtonSpeed": 458.1,
+    "protonDensity": 75.4,
+    "protonTemp": 361999.0
+   },
+   "start": {
+    "records": 8240,
+    "flag0": 8125,
+    "used": 8109,
+    "VR": 457.4540633863608,
+    "VT": 3.82948954248366,
+    "VN": 24.87383253175484,
+    "speed_of_mean": 458.14582028396416,
+    "mean_of_speeds": 463.3223403753466,
+    "density": 75.40678258724873,
+    "T_mean_of_records": 362438.2084953649,
+    "T_from_mean_w": 347900.1367462653,
+    "residual": {
+     "VR": -0.045936613639185,
+     "VT": 0.02948954248366009,
+     "VN": -0.026167468245159142,
+     "ProtonSpeed": 0.04582028396413307,
+     "protonDensity": 0.0067825872487219385,
+     "protonTemp_rel_mean_of_records": 0.0012132864879872418,
+     "protonTemp_rel_from_mean_w": -0.03894724364911151
+    }
+   },
+   "centred": {
+    "records": 8240,
+    "flag0": 8174,
+    "used": 8161,
+    "VR": 443.46513907609364,
+    "VT": -15.287851814728587,
+    "VN": 18.356691324592575,
+    "speed_of_mean": 444.10811308202256,
+    "mean_of_speeds": 448.3791226516605,
+    "density": 74.66546991790221,
+    "T_mean_of_records": 305618.3910072305,
+    "T_from_mean_w": 293046.9150598726,
+    "residual": {
+     "VR": -14.034860923906365,
+     "VT": -19.087851814728587,
+     "VN": -6.543308675407424,
+     "ProtonSpeed": -13.991886917977467,
+     "protonDensity": -0.7345300820977911,
+     "protonTemp_rel_mean_of_records": -0.15574796889706743,
+     "protonTemp_rel_from_mean_w": -0.19047589893929928
+    }
+   }
+  }
+ ],
+ "worst_start": {
+  "VR": 0.045936613639185,
+  "VT": 0.03717549678694976,
+  "VN": 0.026167468245159142,
+  "ProtonSpeed": 0.04582028396413307,
+  "protonDensity": 0.02729064039408513,
+  "protonTemp_rel_mean_of_records": 0.0012476914917154414,
+  "protonTemp_rel_from_mean_w": 0.05837036809484086
+ },
+ "worst_centred": {
+  "VR": 14.034860923906365,
+  "VT": 38.68694601773478,
+  "VN": 14.20682842053062,
+  "ProtonSpeed": 13.991886917977467,
+  "protonDensity": 5.7361950826279795,
+  "protonTemp_rel_mean_of_records": 0.15574796889706743,
+  "protonTemp_rel_from_mean_w": 0.19047589893929928
+ },
+ "hours_tested": 4
+}

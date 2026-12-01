@@ -1,0 +1,6172 @@
+{
+ "started_utc": "2026-11-30T06:45:36.932Z",
+ "disp_sha256": "705b64b4ab05797a4202dc84e9850fbc4893996224a31ad49994a0a4b2ef4aa1",
+ "encoding": {
+  "HMIN": -8729,
+  "HMAX": 10553,
+  "R_M": 1737400
+ },
+ "viewports": {
+  "desktop": {
+   "viewport": [
+    1000,
+    900
+   ],
+   "box": {
+    "w": 560,
+    "h": 560
+   },
+   "info_start": {
+    "geometries": 1,
+    "textures": 1,
+    "programs": 1
+   },
+   "info_end": {
+    "geometries": 1,
+    "textures": 4,
+    "programs": 2
+   }
+  },
+  "phone": {
+   "viewport": [
+    366,
+    800
+   ],
+   "box": {
+    "w": 300.109375,
+    "h": 300.109375
+   },
+   "info_start": {
+    "geometries": 1,
+    "textures": 1,
+    "programs": 1
+   },
+   "info_end": {
+    "geometries": 1,
+    "textures": 4,
+    "programs": 2
+   }
+  }
+ },
+ "calibration": {
+  "mesh": {
+   "segments": [
+    360,
+    180
+   ],
+   "attributes": 2090912,
+   "index": 773280,
+   "total": 2864192,
+   "index_type": "Uint16Array",
+   "vertices": 65341,
+   "triangles": 128880
+  },
+  "view": {
+   "lat": 0,
+   "lng": 0,
+   "alt": 2.2,
+   "fov": 50,
+   "dist": 320
+  },
+  "control": {
+   "shot": "cal-control",
+   "horizontal_px": 197,
+   "vertical_px": 197,
+   "box": [
+    560,
+    561
+   ]
+  },
+  "plus10": {
+   "set": {
+    "scale": 10,
+    "bias": 0,
+    "first_two_frames_ms": 113
+   },
+   "shot": "cal-plus10",
+   "horizontal_px": 219,
+   "vertical_px": 219,
+   "box": [
+    560,
+    561
+   ]
+  },
+  "plus5bias": {
+   "set": {
+    "scale": 10,
+    "bias": 5,
+    "first_two_frames_ms": 63
+   },
+   "shot": "cal-plus5bias",
+   "horizontal_px": 208,
+   "vertical_px": 208,
+   "box": [
+    560,
+    561
+   ]
+  },
+  "expected_px": {
+   "control": 197.54,
+   "plus10": 219.8,
+   "plus5bias": 208.57
+  },
+  "pass": true
+ },
+ "timing": {
+  "base4": {
+   "construct": {
+    "runs_ms": [
+     1.4,
+     1.4,
+     1.7
+    ],
+    "median_ms": 1.4
+   },
+   "first_use": null,
+   "repeats": [
+    {
+     "frames": 292,
+     "median_ms": 16.7,
+     "p95_ms": 16.8,
+     "calls": 1,
+     "triangles": 7920
+    },
+    {
+     "frames": 272,
+     "median_ms": 16.7,
+     "p95_ms": 33.3,
+     "calls": 1,
+     "triangles": 7920
+    },
+    {
+     "frames": 278,
+     "median_ms": 16.7,
+     "p95_ms": 33.3,
+     "calls": 1,
+     "triangles": 7920
+    }
+   ]
+  },
+  "ctl1": {
+   "construct": {
+    "runs_ms": [
+     17.3,
+     21.4,
+     22.9
+    ],
+    "median_ms": 21.4
+   },
+   "first_use": null,
+   "repeats": [
+    {
+     "frames": 80,
+     "median_ms": 66.6,
+     "p95_ms": 83.4,
+     "calls": 1,
+     "triangles": 128880
+    },
+    {
+     "frames": 83,
+     "median_ms": 66.6,
+     "p95_ms": 83.3,
+     "calls": 1,
+     "triangles": 128880
+    },
+    {
+     "frames": 89,
+     "median_ms": 50.1,
+     "p95_ms": 66.7,
+     "calls": 1,
+     "triangles": 128880
+    }
+   ]
+  },
+  "ctl05": {
+   "construct": {
+    "runs_ms": [
+     67.2,
+     79.7,
+     84.7
+    ],
+    "median_ms": 79.7
+   },
+   "first_use": null,
+   "repeats": [
+    {
+     "frames": 32,
+     "median_ms": 150,
+     "p95_ms": 183.4,
+     "calls": 1,
+     "triangles": 516960
+    },
+    {
+     "frames": 32,
+     "median_ms": 150.1,
+     "p95_ms": 183.4,
+     "calls": 1,
+     "triangles": 516960
+    },
+    {
+     "frames": 31,
+     "median_ms": 166.6,
+     "p95_ms": 200,
+     "calls": 1,
+     "triangles": 516960
+    }
+   ]
+  },
+  "d1x1": {
+   "construct": {
+    "runs_ms": [
+     20.9,
+     21.6,
+     23.2
+    ],
+    "median_ms": 21.6
+   },
+   "first_use": {
+    "scale": 1.109819270173823,
+    "bias": -0.5024174053182917,
+    "first_two_frames_ms": 65
+   },
+   "repeats": [
+    {
+     "frames": 82,
+     "median_ms": 66.6,
+     "p95_ms": 66.8,
+     "calls": 1,
+     "triangles": 128880
+    },
+    {
+     "frames": 86,
+     "median_ms": 66.6,
+     "p95_ms": 66.8,
+     "calls": 1,
+     "triangles": 128880
+    },
+    {
+     "frames": 85,
+     "median_ms": 66.6,
+     "p95_ms": 66.8,
+     "calls": 1,
+     "triangles": 128880
+    }
+   ]
+  },
+  "d1x5": {
+   "construct": {
+    "runs_ms": [
+     16.6,
+     17.7,
+     28.8
+    ],
+    "median_ms": 17.7
+   },
+   "first_use": {
+    "scale": 5.549096350869115,
+    "bias": -2.5120870265914585,
+    "first_two_frames_ms": 74
+   },
+   "repeats": [
+    {
+     "frames": 71,
+     "median_ms": 66.7,
+     "p95_ms": 83.4,
+     "calls": 1,
+     "triangles": 128880
+    },
+    {
+     "frames": 74,
+     "median_ms": 66.7,
+     "p95_ms": 83.4,
+     "calls": 1,
+     "triangles": 128880
+    },
+    {
+     "frames": 75,
+     "median_ms": 66.7,
+     "p95_ms": 83.4,
+     "calls": 1,
+     "triangles": 128880
+    }
+   ]
+  },
+  "d1x10": {
+   "construct": {
+    "runs_ms": [
+     17.1,
+     22.3,
+     32.2
+    ],
+    "median_ms": 22.3
+   },
+   "first_use": {
+    "scale": 11.09819270173823,
+    "bias": -5.024174053182917,
+    "first_two_frames_ms": 75
+   },
+   "repeats": [
+    {
+     "frames": 65,
+     "median_ms": 83.2,
+     "p95_ms": 100,
+     "calls": 1,
+     "triangles": 128880
+    },
+    {
+     "frames": 61,
+     "median_ms": 83.3,
+     "p95_ms": 116.5,
+     "calls": 1,
+     "triangles": 128880
+    },
+    {
+     "frames": 61,
+     "median_ms": 83.3,
+     "p95_ms": 100,
+     "calls": 1,
+     "triangles": 128880
+    }
+   ]
+  },
+  "d05x1": {
+   "construct": {
+    "runs_ms": [
+     63.2,
+     70.4,
+     84.2
+    ],
+    "median_ms": 70.4
+   },
+   "first_use": {
+    "scale": 1.109819270173823,
+    "bias": -0.5024174053182917,
+    "first_two_frames_ms": 164
+   },
+   "repeats": [
+    {
+     "frames": 31,
+     "median_ms": 150.1,
+     "p95_ms": 250,
+     "calls": 1,
+     "triangles": 516960
+    },
+    {
+     "frames": 32,
+     "median_ms": 150.1,
+     "p95_ms": 200,
+     "calls": 1,
+     "triangles": 516960
+    },
+    {
+     "frames": 31,
+     "median_ms": 166.6,
+     "p95_ms": 216.7,
+     "calls": 1,
+     "triangles": 516960
+    }
+   ]
+  },
+  "d05x5": {
+   "construct": {
+    "runs_ms": [
+     62,
+     68.6,
+     91.8
+    ],
+    "median_ms": 68.6
+   },
+   "first_use": {
+    "scale": 5.549096350869115,
+    "bias": -2.5120870265914585,
+    "first_two_frames_ms": 212
+   },
+   "repeats": [
+    {
+     "frames": 27,
+     "median_ms": 183.4,
+     "p95_ms": 216.8,
+     "calls": 1,
+     "triangles": 516960
+    },
+    {
+     "frames": 30,
+     "median_ms": 166.7,
+     "p95_ms": 200,
+     "calls": 1,
+     "triangles": 516960
+    },
+    {
+     "frames": 28,
+     "median_ms": 183.4,
+     "p95_ms": 216.7,
+     "calls": 1,
+     "triangles": 516960
+    }
+   ]
+  },
+  "d05x10": {
+   "construct": {
+    "runs_ms": [
+     56.3,
+     61.9,
+     82.9
+    ],
+    "median_ms": 61.9
+   },
+   "first_use": {
+    "scale": 11.09819270173823,
+    "bias": -5.024174053182917,
+    "first_two_frames_ms": 179
+   },
+   "repeats": [
+    {
+     "frames": 23,
+     "median_ms": 216.6,
+     "p95_ms": 300.1,
+     "calls": 1,
+     "triangles": 516960
+    },
+    {
+     "frames": 25,
+     "median_ms": 200.1,
+     "p95_ms": 233.3,
+     "calls": 1,
+     "triangles": 516960
+    },
+    {
+     "frames": 25,
+     "median_ms": 200,
+     "p95_ms": 233.3,
+     "calls": 1,
+     "triangles": 516960
+    }
+   ]
+  }
+ },
+ "cleanup": {
+  "during": {
+   "geometries": 1,
+   "textures": 5,
+   "programs": 2
+  },
+  "after": {
+   "geometries": 1,
+   "textures": 4,
+   "programs": 2
+  },
+  "mesh_after": {
+   "segments": [
+    90,
+    45
+   ],
+   "vertices": 4186,
+   "displacementMap": false
+  }
+ },
+ "payload": {
+  "desktop:base4": {
+   "mesh": {
+    "segments": [
+     90,
+     45
+    ],
+    "attributes": 133952,
+    "index": 47520,
+    "total": 181472,
+    "index_type": "Uint16Array",
+    "vertices": 4186,
+    "triangles": 7920
+   },
+   "disp": null,
+   "info": {
+    "geometries": 1,
+    "textures": 2,
+    "programs": 2
+   }
+  },
+  "desktop:ctl1": {
+   "mesh": {
+    "segments": [
+     360,
+     180
+    ],
+    "attributes": 2090912,
+    "index": 773280,
+    "total": 2864192,
+    "index_type": "Uint16Array",
+    "vertices": 65341,
+    "triangles": 128880
+   },
+   "disp": null,
+   "info": {
+    "geometries": 1,
+    "textures": 2,
+    "programs": 2
+   }
+  },
+  "desktop:ctl05": {
+   "mesh": {
+    "segments": [
+     720,
+     360
+    ],
+    "attributes": 8328992,
+    "index": 6203520,
+    "total": 14532512,
+    "index_type": "Uint32Array",
+    "vertices": 260281,
+    "triangles": 516960
+   },
+   "disp": null,
+   "info": {
+    "geometries": 1,
+    "textures": 2,
+    "programs": 2
+   }
+  },
+  "desktop:d1x1": {
+   "mesh": {
+    "segments": [
+     360,
+     180
+    ],
+    "attributes": 2090912,
+    "index": 773280,
+    "total": 2864192,
+    "index_type": "Uint16Array",
+    "vertices": 65341,
+    "triangles": 128880
+   },
+   "disp": {
+    "scale": 1.109819270173823,
+    "bias": -0.5024174053182917,
+    "first_two_frames_ms": 65
+   },
+   "info": {
+    "geometries": 1,
+    "textures": 3,
+    "programs": 2
+   }
+  },
+  "desktop:d1x5": {
+   "mesh": {
+    "segments": [
+     360,
+     180
+    ],
+    "attributes": 2090912,
+    "index": 773280,
+    "total": 2864192,
+    "index_type": "Uint16Array",
+    "vertices": 65341,
+    "triangles": 128880
+   },
+   "disp": {
+    "scale": 5.549096350869115,
+    "bias": -2.5120870265914585,
+    "first_two_frames_ms": 78
+   },
+   "info": {
+    "geometries": 1,
+    "textures": 3,
+    "programs": 2
+   }
+  },
+  "desktop:d1x10": {
+   "mesh": {
+    "segments": [
+     360,
+     180
+    ],
+    "attributes": 2090912,
+    "index": 773280,
+    "total": 2864192,
+    "index_type": "Uint16Array",
+    "vertices": 65341,
+    "triangles": 128880
+   },
+   "disp": {
+    "scale": 11.09819270173823,
+    "bias": -5.024174053182917,
+    "first_two_frames_ms": 79
+   },
+   "info": {
+    "geometries": 1,
+    "textures": 3,
+    "programs": 2
+   }
+  },
+  "desktop:d05x1": {
+   "mesh": {
+    "segments": [
+     720,
+     360
+    ],
+    "attributes": 8328992,
+    "index": 6203520,
+    "total": 14532512,
+    "index_type": "Uint32Array",
+    "vertices": 260281,
+    "triangles": 516960
+   },
+   "disp": {
+    "scale": 1.109819270173823,
+    "bias": -0.5024174053182917,
+    "first_two_frames_ms": 178
+   },
+   "info": {
+    "geometries": 1,
+    "textures": 3,
+    "programs": 2
+   }
+  },
+  "desktop:d05x5": {
+   "mesh": {
+    "segments": [
+     720,
+     360
+    ],
+    "attributes": 8328992,
+    "index": 6203520,
+    "total": 14532512,
+    "index_type": "Uint32Array",
+    "vertices": 260281,
+    "triangles": 516960
+   },
+   "disp": {
+    "scale": 5.549096350869115,
+    "bias": -2.5120870265914585,
+    "first_two_frames_ms": 173
+   },
+   "info": {
+    "geometries": 1,
+    "textures": 3,
+    "programs": 2
+   }
+  },
+  "desktop:d05x10": {
+   "mesh": {
+    "segments": [
+     720,
+     360
+    ],
+    "attributes": 8328992,
+    "index": 6203520,
+    "total": 14532512,
+    "index_type": "Uint32Array",
+    "vertices": 260281,
+    "triangles": 516960
+   },
+   "disp": {
+    "scale": 11.09819270173823,
+    "bias": -5.024174053182917,
+    "first_two_frames_ms": 298
+   },
+   "info": {
+    "geometries": 1,
+    "textures": 3,
+    "programs": 2
+   }
+  },
+  "phone:base4": {
+   "mesh": {
+    "segments": [
+     90,
+     45
+    ],
+    "attributes": 133952,
+    "index": 47520,
+    "total": 181472,
+    "index_type": "Uint16Array",
+    "vertices": 4186,
+    "triangles": 7920
+   },
+   "disp": null,
+   "info": {
+    "geometries": 1,
+    "textures": 2,
+    "programs": 1
+   }
+  },
+  "phone:ctl1": {
+   "mesh": {
+    "segments": [
+     360,
+     180
+    ],
+    "attributes": 2090912,
+    "index": 773280,
+    "total": 2864192,
+    "index_type": "Uint16Array",
+    "vertices": 65341,
+    "triangles": 128880
+   },
+   "disp": null,
+   "info": {
+    "geometries": 1,
+    "textures": 2,
+    "programs": 1
+   }
+  },
+  "phone:ctl05": {
+   "mesh": {
+    "segments": [
+     720,
+     360
+    ],
+    "attributes": 8328992,
+    "index": 6203520,
+    "total": 14532512,
+    "index_type": "Uint32Array",
+    "vertices": 260281,
+    "triangles": 516960
+   },
+   "disp": null,
+   "info": {
+    "geometries": 1,
+    "textures": 2,
+    "programs": 1
+   }
+  },
+  "phone:d1x1": {
+   "mesh": {
+    "segments": [
+     360,
+     180
+    ],
+    "attributes": 2090912,
+    "index": 773280,
+    "total": 2864192,
+    "index_type": "Uint16Array",
+    "vertices": 65341,
+    "triangles": 128880
+   },
+   "disp": {
+    "scale": 1.109819270173823,
+    "bias": -0.5024174053182917,
+    "first_two_frames_ms": 87
+   },
+   "info": {
+    "geometries": 1,
+    "textures": 3,
+    "programs": 2
+   }
+  },
+  "phone:d1x5": {
+   "mesh": {
+    "segments": [
+     360,
+     180
+    ],
+    "attributes": 2090912,
+    "index": 773280,
+    "total": 2864192,
+    "index_type": "Uint16Array",
+    "vertices": 65341,
+    "triangles": 128880
+   },
+   "disp": {
+    "scale": 5.549096350869115,
+    "bias": -2.5120870265914585,
+    "first_two_frames_ms": 55
+   },
+   "info": {
+    "geometries": 1,
+    "textures": 3,
+    "programs": 2
+   }
+  },
+  "phone:d1x10": {
+   "mesh": {
+    "segments": [
+     360,
+     180
+    ],
+    "attributes": 2090912,
+    "index": 773280,
+    "total": 2864192,
+    "index_type": "Uint16Array",
+    "vertices": 65341,
+    "triangles": 128880
+   },
+   "disp": {
+    "scale": 11.09819270173823,
+    "bias": -5.024174053182917,
+    "first_two_frames_ms": 59
+   },
+   "info": {
+    "geometries": 1,
+    "textures": 3,
+    "programs": 2
+   }
+  },
+  "phone:d05x1": {
+   "mesh": {
+    "segments": [
+     720,
+     360
+    ],
+    "attributes": 8328992,
+    "index": 6203520,
+    "total": 14532512,
+    "index_type": "Uint32Array",
+    "vertices": 260281,
+    "triangles": 516960
+   },
+   "disp": {
+    "scale": 1.109819270173823,
+    "bias": -0.5024174053182917,
+    "first_two_frames_ms": 146
+   },
+   "info": {
+    "geometries": 1,
+    "textures": 3,
+    "programs": 2
+   }
+  },
+  "phone:d05x5": {
+   "mesh": {
+    "segments": [
+     720,
+     360
+    ],
+    "attributes": 8328992,
+    "index": 6203520,
+    "total": 14532512,
+    "index_type": "Uint32Array",
+    "vertices": 260281,
+    "triangles": 516960
+   },
+   "disp": {
+    "scale": 5.549096350869115,
+    "bias": -2.5120870265914585,
+    "first_two_frames_ms": 160
+   },
+   "info": {
+    "geometries": 1,
+    "textures": 3,
+    "programs": 2
+   }
+  },
+  "phone:d05x10": {
+   "mesh": {
+    "segments": [
+     720,
+     360
+    ],
+    "attributes": 8328992,
+    "index": 6203520,
+    "total": 14532512,
+    "index_type": "Uint32Array",
+    "vertices": 260281,
+    "triangles": 516960
+   },
+   "disp": {
+    "scale": 11.09819270173823,
+    "bias": -5.024174053182917,
+    "first_two_frames_ms": 168
+   },
+   "info": {
+    "geometries": 1,
+    "textures": 3,
+    "programs": 2
+   }
+  }
+ },
+ "captures": [
+  {
+   "name": "desktop_appearance_base4_default-near",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "base4",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_base4_default-far",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "base4",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_base4_default-south",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "base4",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_base4_default-north",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "base4",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_base4_intermediate-near",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "base4",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_base4_intermediate-far",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "base4",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_base4_intermediate-south",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "base4",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_base4_intermediate-north",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "base4",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_base4_closest-near",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "base4",
+   "view": "closest-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_base4_closest-far",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "base4",
+   "view": "closest-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_base4_closest-south",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "base4",
+   "view": "closest-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_base4_closest-north",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "base4",
+   "view": "closest-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_base4_intermediate-near-rot5",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "base4",
+   "view": "intermediate-near-rot5",
+   "cam": {
+    "lat": 0,
+    "lng": 5,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_ctl1_default-near",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "ctl1",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_ctl1_default-far",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "ctl1",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_ctl1_default-south",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "ctl1",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_ctl1_default-north",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "ctl1",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_ctl1_intermediate-near",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "ctl1",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_ctl1_intermediate-far",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "ctl1",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_ctl1_intermediate-south",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "ctl1",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_ctl1_intermediate-north",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "ctl1",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_ctl1_closest-near",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "ctl1",
+   "view": "closest-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_ctl1_closest-far",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "ctl1",
+   "view": "closest-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_ctl1_closest-south",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "ctl1",
+   "view": "closest-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_ctl1_closest-north",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "ctl1",
+   "view": "closest-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_ctl1_intermediate-near-rot5",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "ctl1",
+   "view": "intermediate-near-rot5",
+   "cam": {
+    "lat": 0,
+    "lng": 5,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_ctl05_default-near",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "ctl05",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_ctl05_default-far",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "ctl05",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_ctl05_default-south",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "ctl05",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_ctl05_default-north",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "ctl05",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_ctl05_intermediate-near",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "ctl05",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_ctl05_intermediate-far",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "ctl05",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_ctl05_intermediate-south",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "ctl05",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_ctl05_intermediate-north",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "ctl05",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_ctl05_closest-near",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "ctl05",
+   "view": "closest-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_ctl05_closest-far",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "ctl05",
+   "view": "closest-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_ctl05_closest-south",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "ctl05",
+   "view": "closest-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_ctl05_closest-north",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "ctl05",
+   "view": "closest-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_ctl05_intermediate-near-rot5",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "ctl05",
+   "view": "intermediate-near-rot5",
+   "cam": {
+    "lat": 0,
+    "lng": 5,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x1_default-near",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x1",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x1_default-far",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x1",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x1_default-south",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x1",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x1_default-north",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x1",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x1_intermediate-near",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x1",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x1_intermediate-far",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x1",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x1_intermediate-south",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x1",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x1_intermediate-north",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x1",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x1_closest-near",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x1",
+   "view": "closest-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x1_closest-far",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x1",
+   "view": "closest-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x1_closest-south",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x1",
+   "view": "closest-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x1_closest-north",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x1",
+   "view": "closest-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x1_intermediate-near-rot5",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x1",
+   "view": "intermediate-near-rot5",
+   "cam": {
+    "lat": 0,
+    "lng": 5,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x5_default-near",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x5",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x5_default-far",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x5",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x5_default-south",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x5",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x5_default-north",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x5",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x5_intermediate-near",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x5",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x5_intermediate-far",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x5",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x5_intermediate-south",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x5",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x5_intermediate-north",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x5",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x5_closest-near",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x5",
+   "view": "closest-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x5_closest-far",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x5",
+   "view": "closest-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x5_closest-south",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x5",
+   "view": "closest-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x5_closest-north",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x5",
+   "view": "closest-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x5_intermediate-near-rot5",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x5",
+   "view": "intermediate-near-rot5",
+   "cam": {
+    "lat": 0,
+    "lng": 5,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x10_default-near",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x10",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x10_default-far",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x10",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x10_default-south",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x10",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x10_default-north",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x10",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x10_intermediate-near",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x10",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x10_intermediate-far",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x10",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x10_intermediate-south",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x10",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x10_intermediate-north",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x10",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x10_closest-near",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x10",
+   "view": "closest-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x10_closest-far",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x10",
+   "view": "closest-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x10_closest-south",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x10",
+   "view": "closest-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x10_closest-north",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x10",
+   "view": "closest-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_d1x10_intermediate-near-rot5",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d1x10",
+   "view": "intermediate-near-rot5",
+   "cam": {
+    "lat": 0,
+    "lng": 5,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x1_default-near",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x1",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x1_default-far",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x1",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x1_default-south",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x1",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x1_default-north",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x1",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x1_intermediate-near",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x1",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x1_intermediate-far",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x1",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x1_intermediate-south",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x1",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x1_intermediate-north",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x1",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x1_closest-near",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x1",
+   "view": "closest-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x1_closest-far",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x1",
+   "view": "closest-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x1_closest-south",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x1",
+   "view": "closest-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x1_closest-north",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x1",
+   "view": "closest-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x1_intermediate-near-rot5",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x1",
+   "view": "intermediate-near-rot5",
+   "cam": {
+    "lat": 0,
+    "lng": 5,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x5_default-near",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x5",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x5_default-far",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x5",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x5_default-south",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x5",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x5_default-north",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x5",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x5_intermediate-near",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x5",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x5_intermediate-far",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x5",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x5_intermediate-south",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x5",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x5_intermediate-north",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x5",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x5_closest-near",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x5",
+   "view": "closest-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x5_closest-far",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x5",
+   "view": "closest-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x5_closest-south",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x5",
+   "view": "closest-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x5_closest-north",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x5",
+   "view": "closest-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x5_intermediate-near-rot5",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x5",
+   "view": "intermediate-near-rot5",
+   "cam": {
+    "lat": 0,
+    "lng": 5,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x10_default-near",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x10",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x10_default-far",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x10",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x10_default-south",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x10",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x10_default-north",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x10",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x10_intermediate-near",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x10",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x10_intermediate-far",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x10",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x10_intermediate-south",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x10",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x10_intermediate-north",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x10",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x10_closest-near",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x10",
+   "view": "closest-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x10_closest-far",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x10",
+   "view": "closest-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x10_closest-south",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x10",
+   "view": "closest-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x10_closest-north",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x10",
+   "view": "closest-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_appearance_d05x10_intermediate-near-rot5",
+   "vp": "desktop",
+   "pic": "appearance",
+   "cond": "d05x10",
+   "view": "intermediate-near-rot5",
+   "cam": {
+    "lat": 0,
+    "lng": 5,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_base4_default-near",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "base4",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_base4_default-far",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "base4",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_base4_default-south",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "base4",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_base4_default-north",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "base4",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_base4_intermediate-near",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "base4",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_base4_intermediate-far",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "base4",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_base4_intermediate-south",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "base4",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_base4_intermediate-north",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "base4",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_base4_closest-near",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "base4",
+   "view": "closest-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_base4_closest-far",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "base4",
+   "view": "closest-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_base4_closest-south",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "base4",
+   "view": "closest-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_base4_closest-north",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "base4",
+   "view": "closest-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_base4_intermediate-near-rot5",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "base4",
+   "view": "intermediate-near-rot5",
+   "cam": {
+    "lat": 0,
+    "lng": 5,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_ctl1_default-near",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "ctl1",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_ctl1_default-far",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "ctl1",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_ctl1_default-south",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "ctl1",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_ctl1_default-north",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "ctl1",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_ctl1_intermediate-near",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "ctl1",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_ctl1_intermediate-far",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "ctl1",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_ctl1_intermediate-south",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "ctl1",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_ctl1_intermediate-north",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "ctl1",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_ctl1_closest-near",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "ctl1",
+   "view": "closest-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_ctl1_closest-far",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "ctl1",
+   "view": "closest-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_ctl1_closest-south",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "ctl1",
+   "view": "closest-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_ctl1_closest-north",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "ctl1",
+   "view": "closest-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_ctl1_intermediate-near-rot5",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "ctl1",
+   "view": "intermediate-near-rot5",
+   "cam": {
+    "lat": 0,
+    "lng": 5,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_ctl05_default-near",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "ctl05",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_ctl05_default-far",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "ctl05",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_ctl05_default-south",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "ctl05",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_ctl05_default-north",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "ctl05",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_ctl05_intermediate-near",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "ctl05",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_ctl05_intermediate-far",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "ctl05",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_ctl05_intermediate-south",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "ctl05",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_ctl05_intermediate-north",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "ctl05",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_ctl05_closest-near",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "ctl05",
+   "view": "closest-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_ctl05_closest-far",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "ctl05",
+   "view": "closest-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_ctl05_closest-south",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "ctl05",
+   "view": "closest-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_ctl05_closest-north",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "ctl05",
+   "view": "closest-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_ctl05_intermediate-near-rot5",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "ctl05",
+   "view": "intermediate-near-rot5",
+   "cam": {
+    "lat": 0,
+    "lng": 5,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d1x1_default-near",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x1",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_d1x1_default-far",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x1",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_d1x1_default-south",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x1",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_d1x1_default-north",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x1",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_d1x1_intermediate-near",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x1",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d1x1_intermediate-far",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x1",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d1x1_intermediate-south",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x1",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d1x1_intermediate-north",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x1",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d1x1_closest-near",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x1",
+   "view": "closest-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_d1x1_closest-far",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x1",
+   "view": "closest-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_d1x1_closest-south",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x1",
+   "view": "closest-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_d1x1_closest-north",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x1",
+   "view": "closest-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_d1x1_intermediate-near-rot5",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x1",
+   "view": "intermediate-near-rot5",
+   "cam": {
+    "lat": 0,
+    "lng": 5,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d1x5_default-near",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x5",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_d1x5_default-far",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x5",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_d1x5_default-south",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x5",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_d1x5_default-north",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x5",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_d1x5_intermediate-near",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x5",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d1x5_intermediate-far",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x5",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d1x5_intermediate-south",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x5",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d1x5_intermediate-north",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x5",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d1x5_closest-near",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x5",
+   "view": "closest-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_d1x5_closest-far",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x5",
+   "view": "closest-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_d1x5_closest-south",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x5",
+   "view": "closest-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_d1x5_closest-north",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x5",
+   "view": "closest-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_d1x5_intermediate-near-rot5",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x5",
+   "view": "intermediate-near-rot5",
+   "cam": {
+    "lat": 0,
+    "lng": 5,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d1x10_default-near",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x10",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_d1x10_default-far",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x10",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_d1x10_default-south",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x10",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_d1x10_default-north",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x10",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_d1x10_intermediate-near",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x10",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d1x10_intermediate-far",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x10",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d1x10_intermediate-south",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x10",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d1x10_intermediate-north",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x10",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d1x10_closest-near",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x10",
+   "view": "closest-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_d1x10_closest-far",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x10",
+   "view": "closest-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_d1x10_closest-south",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x10",
+   "view": "closest-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_d1x10_closest-north",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x10",
+   "view": "closest-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_d1x10_intermediate-near-rot5",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d1x10",
+   "view": "intermediate-near-rot5",
+   "cam": {
+    "lat": 0,
+    "lng": 5,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d05x1_default-near",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x1",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_d05x1_default-far",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x1",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_d05x1_default-south",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x1",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_d05x1_default-north",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x1",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_d05x1_intermediate-near",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x1",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d05x1_intermediate-far",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x1",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d05x1_intermediate-south",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x1",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d05x1_intermediate-north",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x1",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d05x1_closest-near",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x1",
+   "view": "closest-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_d05x1_closest-far",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x1",
+   "view": "closest-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_d05x1_closest-south",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x1",
+   "view": "closest-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_d05x1_closest-north",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x1",
+   "view": "closest-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_d05x1_intermediate-near-rot5",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x1",
+   "view": "intermediate-near-rot5",
+   "cam": {
+    "lat": 0,
+    "lng": 5,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d05x5_default-near",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x5",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_d05x5_default-far",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x5",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_d05x5_default-south",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x5",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_d05x5_default-north",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x5",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_d05x5_intermediate-near",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x5",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d05x5_intermediate-far",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x5",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d05x5_intermediate-south",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x5",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d05x5_intermediate-north",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x5",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d05x5_closest-near",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x5",
+   "view": "closest-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_d05x5_closest-far",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x5",
+   "view": "closest-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_d05x5_closest-south",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x5",
+   "view": "closest-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_d05x5_closest-north",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x5",
+   "view": "closest-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_d05x5_intermediate-near-rot5",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x5",
+   "view": "intermediate-near-rot5",
+   "cam": {
+    "lat": 0,
+    "lng": 5,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d05x10_default-near",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x10",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_d05x10_default-far",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x10",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_d05x10_default-south",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x10",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_d05x10_default-north",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x10",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.2,
+    "fov": 50,
+    "dist": 320
+   }
+  },
+  {
+   "name": "desktop_height_d05x10_intermediate-near",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x10",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d05x10_intermediate-far",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x10",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d05x10_intermediate-south",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x10",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d05x10_intermediate-north",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x10",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "desktop_height_d05x10_closest-near",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x10",
+   "view": "closest-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_d05x10_closest-far",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x10",
+   "view": "closest-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_d05x10_closest-south",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x10",
+   "view": "closest-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_d05x10_closest-north",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x10",
+   "view": "closest-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 0.5,
+    "fov": 50,
+    "dist": 150
+   }
+  },
+  {
+   "name": "desktop_height_d05x10_intermediate-near-rot5",
+   "vp": "desktop",
+   "pic": "height",
+   "cond": "d05x10",
+   "view": "intermediate-near-rot5",
+   "cam": {
+    "lat": 0,
+    "lng": 5,
+    "alt": 1.65,
+    "fov": 50,
+    "dist": 265
+   }
+  },
+  {
+   "name": "phone_appearance_base4_default-near",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "base4",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_base4_default-far",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "base4",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_base4_default-south",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "base4",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_base4_default-north",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "base4",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_base4_intermediate-near",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "base4",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_base4_intermediate-far",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "base4",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_base4_intermediate-south",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "base4",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_base4_intermediate-north",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "base4",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_ctl1_default-near",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "ctl1",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_ctl1_default-far",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "ctl1",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_ctl1_default-south",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "ctl1",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_ctl1_default-north",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "ctl1",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_ctl1_intermediate-near",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "ctl1",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_ctl1_intermediate-far",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "ctl1",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_ctl1_intermediate-south",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "ctl1",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_ctl1_intermediate-north",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "ctl1",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_ctl05_default-near",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "ctl05",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_ctl05_default-far",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "ctl05",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_ctl05_default-south",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "ctl05",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_ctl05_default-north",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "ctl05",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_ctl05_intermediate-near",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "ctl05",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_ctl05_intermediate-far",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "ctl05",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_ctl05_intermediate-south",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "ctl05",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_ctl05_intermediate-north",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "ctl05",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_d1x1_default-near",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d1x1",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_d1x1_default-far",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d1x1",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_d1x1_default-south",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d1x1",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_d1x1_default-north",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d1x1",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_d1x1_intermediate-near",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d1x1",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_d1x1_intermediate-far",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d1x1",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_d1x1_intermediate-south",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d1x1",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_d1x1_intermediate-north",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d1x1",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_d1x5_default-near",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d1x5",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_d1x5_default-far",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d1x5",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_d1x5_default-south",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d1x5",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_d1x5_default-north",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d1x5",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_d1x5_intermediate-near",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d1x5",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_d1x5_intermediate-far",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d1x5",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_d1x5_intermediate-south",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d1x5",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_d1x5_intermediate-north",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d1x5",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_d1x10_default-near",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d1x10",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_d1x10_default-far",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d1x10",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_d1x10_default-south",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d1x10",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_d1x10_default-north",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d1x10",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_d1x10_intermediate-near",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d1x10",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_d1x10_intermediate-far",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d1x10",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_d1x10_intermediate-south",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d1x10",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_d1x10_intermediate-north",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d1x10",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_d05x1_default-near",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d05x1",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_d05x1_default-far",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d05x1",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_d05x1_default-south",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d05x1",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_d05x1_default-north",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d05x1",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_d05x1_intermediate-near",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d05x1",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_d05x1_intermediate-far",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d05x1",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_d05x1_intermediate-south",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d05x1",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_d05x1_intermediate-north",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d05x1",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_d05x5_default-near",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d05x5",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_d05x5_default-far",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d05x5",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_d05x5_default-south",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d05x5",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_d05x5_default-north",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d05x5",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_d05x5_intermediate-near",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d05x5",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_d05x5_intermediate-far",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d05x5",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_d05x5_intermediate-south",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d05x5",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_d05x5_intermediate-north",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d05x5",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_d05x10_default-near",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d05x10",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_d05x10_default-far",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d05x10",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_d05x10_default-south",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d05x10",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_d05x10_default-north",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d05x10",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_appearance_d05x10_intermediate-near",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d05x10",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_d05x10_intermediate-far",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d05x10",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_d05x10_intermediate-south",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d05x10",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_appearance_d05x10_intermediate-north",
+   "vp": "phone",
+   "pic": "appearance",
+   "cond": "d05x10",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_base4_default-near",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "base4",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_base4_default-far",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "base4",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_base4_default-south",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "base4",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_base4_default-north",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "base4",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_base4_intermediate-near",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "base4",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_base4_intermediate-far",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "base4",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_base4_intermediate-south",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "base4",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_base4_intermediate-north",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "base4",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_ctl1_default-near",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "ctl1",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_ctl1_default-far",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "ctl1",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_ctl1_default-south",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "ctl1",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_ctl1_default-north",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "ctl1",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_ctl1_intermediate-near",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "ctl1",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_ctl1_intermediate-far",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "ctl1",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_ctl1_intermediate-south",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "ctl1",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_ctl1_intermediate-north",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "ctl1",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_ctl05_default-near",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "ctl05",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_ctl05_default-far",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "ctl05",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_ctl05_default-south",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "ctl05",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_ctl05_default-north",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "ctl05",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_ctl05_intermediate-near",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "ctl05",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_ctl05_intermediate-far",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "ctl05",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_ctl05_intermediate-south",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "ctl05",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_ctl05_intermediate-north",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "ctl05",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_d1x1_default-near",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d1x1",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_d1x1_default-far",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d1x1",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_d1x1_default-south",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d1x1",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_d1x1_default-north",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d1x1",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_d1x1_intermediate-near",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d1x1",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_d1x1_intermediate-far",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d1x1",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_d1x1_intermediate-south",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d1x1",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_d1x1_intermediate-north",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d1x1",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_d1x5_default-near",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d1x5",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_d1x5_default-far",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d1x5",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_d1x5_default-south",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d1x5",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_d1x5_default-north",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d1x5",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_d1x5_intermediate-near",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d1x5",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_d1x5_intermediate-far",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d1x5",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_d1x5_intermediate-south",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d1x5",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_d1x5_intermediate-north",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d1x5",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_d1x10_default-near",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d1x10",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_d1x10_default-far",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d1x10",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_d1x10_default-south",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d1x10",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_d1x10_default-north",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d1x10",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_d1x10_intermediate-near",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d1x10",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_d1x10_intermediate-far",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d1x10",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_d1x10_intermediate-south",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d1x10",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_d1x10_intermediate-north",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d1x10",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_d05x1_default-near",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d05x1",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_d05x1_default-far",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d05x1",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_d05x1_default-south",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d05x1",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_d05x1_default-north",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d05x1",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_d05x1_intermediate-near",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d05x1",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_d05x1_intermediate-far",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d05x1",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_d05x1_intermediate-south",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d05x1",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_d05x1_intermediate-north",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d05x1",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_d05x5_default-near",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d05x5",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_d05x5_default-far",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d05x5",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_d05x5_default-south",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d05x5",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_d05x5_default-north",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d05x5",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_d05x5_intermediate-near",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d05x5",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_d05x5_intermediate-far",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d05x5",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_d05x5_intermediate-south",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d05x5",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_d05x5_intermediate-north",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d05x5",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_d05x10_default-near",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d05x10",
+   "view": "default-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_d05x10_default-far",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d05x10",
+   "view": "default-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_d05x10_default-south",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d05x10",
+   "view": "default-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_d05x10_default-north",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d05x10",
+   "view": "default-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 2.6,
+    "fov": 50,
+    "dist": 360
+   }
+  },
+  {
+   "name": "phone_height_d05x10_intermediate-near",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d05x10",
+   "view": "intermediate-near",
+   "cam": {
+    "lat": 0,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_d05x10_intermediate-far",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d05x10",
+   "view": "intermediate-far",
+   "cam": {
+    "lat": 0,
+    "lng": 180,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_d05x10_intermediate-south",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d05x10",
+   "view": "intermediate-south",
+   "cam": {
+    "lat": -89.00000000000011,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  },
+  {
+   "name": "phone_height_d05x10_intermediate-north",
+   "vp": "phone",
+   "pic": "height",
+   "cond": "d05x10",
+   "view": "intermediate-north",
+   "cam": {
+    "lat": 89.0000000000001,
+    "lng": 0,
+    "alt": 1.9500000000000002,
+    "fov": 50,
+    "dist": 295
+   }
+  }
+ ],
+ "finished_utc": "2026-11-30T07:07:46.947Z"
+}

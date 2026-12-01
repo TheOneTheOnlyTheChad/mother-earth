@@ -6,7 +6,8 @@
 <title>The Sun · spacecraft · Mother Earth</title>
 <meta name="description" content="Parker Solar Probe: where its published trajectory places it, with the source and time beside every position.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=202612210400">
+<link rel="stylesheet" href="style.css?v=202612250800">
+<link rel="stylesheet" href="sunref.css?v=202612302200">
 </head>
 <body class="doc craft" data-body="sun">
 <header class="top">
@@ -17,6 +18,7 @@
     <a href="timeline.html" data-view="timeline">Timeline</a>
     <a href="moon.html" data-view="moon">Moon</a>
     <a href="sun.html" data-view="sun" aria-current="page">Sun</a>
+    <a href="tides.html" data-view="tides">Tides</a>
     <a href="animals.html" data-view="animals">Animals</a>
   </nav>
   <div class="clock" id="clock">--:--:--<span>UTC</span></div>
@@ -27,6 +29,7 @@
       <li role="none"><a role="menuitem" href="timeline.html" data-page="timeline">Timeline</a></li>
       <li role="none"><a role="menuitem" href="moon.html" data-page="moon">Moon</a></li>
       <li role="none"><a role="menuitem" href="sun.html" data-page="sun" aria-current="page">Sun</a></li>
+      <li role="none"><a role="menuitem" href="tides.html" data-page="tides">Tides</a></li>
       <li role="none"><a role="menuitem" href="animals.html" data-page="animals">Animals</a></li>
       <li role="none"><a role="menuitem" href="sources.html" data-page="sources">Sources &amp; Details</a></li>
     </ul>
@@ -39,6 +42,14 @@
 
   <section id="sun-globe" class="mg" aria-labelledby="sg-h">
     <h3 id="sg-h">The Sun</h3>
+    <div id="sg-opts" class="sgopts">
+      <fieldset class="sgmode"><legend>Picture on the globe:</legend>
+        <label><input type="radio" name="sg-mode" value="reference" checked> Reference (EUV, 1 June 2012)</label>
+        <label><input type="radio" name="sg-mode" value="recent"> Recent Earth-facing picture</label>
+      </fieldset>
+      <p id="sg-craftrow" class="sgcraft" hidden><label><input type="checkbox" id="sg-craft"> Show which spacecraft</label>
+        <span id="sg-key" class="sgkey" hidden><span><i class="k1"></i>SDO (from near Earth)</span><span><i class="k2"></i>STEREO-A</span><span><i class="k3"></i>STEREO-B</span><span><i class="k0"></i>not seen</span></span></p>
+    </div>
     <p id="sg-state" class="cstate" role="status">loading…</p>
     <p id="sg-why" class="cunavail" hidden></p>
     <div id="sg-globe" class="mgglobe" role="img" aria-label="Globe of the Sun" aria-describedby="sg-read sg-times"></div>
@@ -53,8 +64,14 @@
       <button type="button" id="sg-south" aria-label="Turn the view 15 degrees south">▼ South</button>
       <button type="button" id="sg-zin" aria-label="Zoom in on the Sun">Zoom in</button>
       <button type="button" id="sg-zout" aria-label="Zoom out">Zoom out</button>
+      <button type="button" id="sg-reset" aria-label="Reset the picture choice and the view">Reset</button>
     </div>
-    <p class="cscale"><span>One picture of the Sun in visible light, taken by NASA’s Solar Dynamics Observatory from near Earth and fetched by our hub once an hour. It shows only the side facing Earth. The rest of the globe is drawn plain, with stripes: <b>outside this image’s view</b>.</span>
+    <p class="cscale"><span><b>Reference composite — not the Sun now.</b> Three pictures taken within 38 seconds on 1 June 2012 (their start times, 00:05:30 to 00:06:09 UTC), projected together onto one map: NASA’s Solar Dynamics Observatory (SDO/AIA, 193 Å) from near Earth, and the two STEREO spacecraft (EUVI, 195 Å), then on either side of the Sun.</span>
+    <span>These extreme-ultraviolet pictures show the corona at about 1.5 million K; the recent mode shows the visible surface. Their light comes from the extended corona along each line of sight, so wrapping them on a sphere of the Sun’s radius is a viewing convention: not a reconstructed surface and not a temperature map.</span>
+    <span>Brightness: each STEREO picture is scaled by its median ratio to SDO’s where they overlap (× 2.71 and × 2.45), then one logarithmic stretch and one copper false colour are applied to all three. EUV pictures for viewing; not calibrated brightness.</span>
+    <span>Each point comes from the spacecraft that saw it most directly; nothing is blended or filled in. Parts of that sphere none of the three saw well (about 5%, nearest the poles) are left as gaps and drawn plain. “Show which spacecraft” colours each point by its source, so the joins can be seen.</span>
+    <span>Turning this globe follows Carrington longitude, the Sun’s own map grid. “Earth-facing side on 1 June 2012” turns to longitude 272.86°, the side SDO saw at 00:06 UTC that day.</span></p>
+    <p class="cscale"><span><b>Recent Earth-facing picture.</b> One picture of the Sun in visible light, taken by NASA’s Solar Dynamics Observatory from near Earth and fetched by our hub once an hour. It shows only the side facing Earth. The rest of the globe is drawn plain, with stripes: <b>outside this image’s view</b>.</span>
     <span>The picture is wrapped on the globe from the disc’s measured centre and size and the Sun’s tilt on that date. Its outermost edge (beyond about 76° from the centre of the disc) is left blank: there one pixel covers too long a strip of surface. On the Sun, as on a sky map, east is to the left.</span>
     <span>A picture is shown for at most three hours after its file was updated; after that this globe says “No recent picture”.</span>
     <span>Use Zoom in and Zoom out, or pinch on supported devices, to look closer. Drawn to fill the view: sizes are not comparable between the Earth, Moon and Sun pages, and the spacecraft drawing below is a separate view at its own scale.</span></p>
@@ -79,6 +96,28 @@
     <noscript><p class="cunavail">The drawing needs JavaScript. The mission and its sources are described below.</p></noscript>
   </section>
 
+  <section id="parker-data" class="pdata" aria-labelledby="pd-h">
+    <h3 id="pd-h">What Parker measured</h3>
+    <p id="pd-state" class="cstate" role="status">loading…</p>
+    <p id="pd-read" class="pdread" aria-live="polite"></p>
+    <div id="pd-charts"></div>
+    <p class="cscale"><span>Hourly averages from the spacecraft’s own instruments, 22 to 27 December 2024 (UTC), around its closest approach on 24 December. Each value belongs to the hour that starts at its time. Field: the strength of the hour’s average magnetic field (FIELDS). Proton speed and density: the solar wind’s protons, measured by SPC (Solar Probe Cup, part of SWEAP). Radial proton temperature: the published hourly value of the protons’ temperature along the Sun–spacecraft line, from SPC’s one-dimensional fit; the product does not state its exact averaging rule or conversion.</span>
+    <span>The hourly rows from 13:00 on 22 December through 13:00 on 26 December (inclusive) have no SPC values; values resume with the 14:00 row on 26 December. The reason is not stated in the product. Gaps are left as gaps. In the SPC records we sampled (density and quality flags), the 12:00 hour on 22 December holds only about 13 minutes of data, so it is marked as a partial hour; we did not check every plasma quantity for that hour, and for temperature that hour’s support is not verified.</span>
+    <span>These are measurements made at the spacecraft, not by Mother Earth, and they belong only to the dated example: no value is attached to a current position.</span></p>
+    <noscript><p class="cunavail">The charts need JavaScript.</p></noscript>
+  </section>
+
+  <section id="wispr-still" class="wstill" aria-labelledby="ws-h">
+    <h3 id="ws-h">What Parker saw</h3>
+    <p id="ws-state" class="cstate" role="status">loading…</p>
+    <figure id="ws-fig" class="wsfig" hidden>
+      <div class="wsframe"><img id="ws-img" alt="WISPR inner camera view from Parker Solar Probe on 24 December 2024 at 11:50 UTC: bright streamers of the Sun's outer atmosphere fan out from the left edge, where the Sun lies just out of frame; the rest of the field is dark with faint rays and a few stars." decoding="async"><svg id="ws-over" class="wsover" viewBox="0 0 960 1024" aria-hidden="true" focusable="false"></svg></div>
+      <figcaption>WISPR inner camera, 24 Dec 2024 11:50:47 UTC (mid-exposure). Processed, background-subtracted white-light image of the corona beside the Sun; the Sun is off the left edge. Arrow: solar north, as seen at the image centre. NASA/NRL/JHUAPL · display processing: Mother Earth.</figcaption>
+    </figure>
+    <p class="cscale"><span>A single dated view; it does not change with the hour above. It shows sunlight scattered by electrons around the Sun, as seen from beside it by Parker’s wide-field imager, with a slowly changing background removed by the WISPR team; we set its contrast for viewing. It is not a measurement at the spacecraft, not a temperature map and not part of the Sun globe. The image is NASA’s archived copy; whether it matches the WISPR team’s current release was not verified.</span></p>
+    <noscript><p class="cunavail">The picture needs JavaScript.</p></noscript>
+  </section>
+
   <section id="craft-missions" aria-labelledby="craft-mh">
     <h3 id="craft-mh">Mission on this page</h3>
     <ul class="cmissions">
@@ -98,11 +137,17 @@
       <li><b>Sun radius:</b> 695,700 km (NASA/JPL Horizons, “Solar radius (IAU2015)”). Heights above the surface are our subtraction.</li>
       <li><b>Our changes:</b> positions rotated by us to a view from above the Sun’s north pole, and rounded to 1 km.</li>
       <li><b>Sun globe:</b> one picture, NASA/SDO HMI continuum (<code>latest_1024_HMIIC.jpg</code>), fetched hourly by our hub and served unchanged; wrapped on the globe by us. Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams.</li>
+      <li><b>Sun globe, reference composite:</b> SDO/AIA 193 Å synoptic image (level 1.5, JSOC, Stanford) and STEREO/SECCHI EUVI 195 Å images from STEREO-A and STEREO-B (Stereo Science Center), 1 June 2012. Reprojected by us onto one Carrington map with sunpy and reproject, each point from the image that saw it most directly; brightness scaled and false-coloured by us for viewing, not calibrated. Courtesy of NASA/SDO and the AIA, EVE, and HMI science teams. Courtesy of STEREO/SECCHI consortium. <a href="sources.html#sunreference">Details</a></li>
+      <li><b>What Parker measured:</b> NASA SPDF COHOWeb hourly merged product PSP_COHO1HR_MERGED_MAG_PLASMA (DOI 10.48322/19ed-kz70), from the Parker Solar Probe FIELDS and SWEAP/SPC teams; data provided by N. E. Papitashvili and CDAWeb; values as published, rounded as published. These are measurements, kept apart from the calculated positions above. <a href="sources.html#sunparkerdata">Details</a></li>
+      <li><b>What Parker saw:</b> WISPR (Wide-field Imager for Parker Solar Probe) inner camera, level 3, 24 Dec 2024 11:50:47 UTC (DOI 10.48322/4hzk-mn18), NASA’s archived copy from the Solar Data Analysis Center; contrast set by us for viewing. NASA/NRL/JHUAPL. <a href="sources.html#sunwispr">Details</a></li>
     </ul>
     <p class="dim">Full register of sources: <a href="sources.html">Sources &amp; Details</a>.</p>
   </section>
 </main>
 <script src="craft.js?v=202612031000"></script>
-<script src="sunglobe.js?v=202612051100"></script>
+<script src="sunref.js?v=202612301800"></script>
+<script src="sunglobe.js?v=202612301800"></script>
+<script src="parkerdata.js?v=202612302101"></script>
+<script src="wisprstill.js?v=202612302200"></script>
 </body>
 </html>

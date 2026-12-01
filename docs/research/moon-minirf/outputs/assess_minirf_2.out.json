@@ -1,0 +1,815 @@
+{
+ "inputs": {
+  "minirf-docs-labels-2026-11-28.json": "e769bfb340fb5e6d0423cea330ffaf894bc57db2f7a43cc3229adabd6ee2d24b",
+  "lsz_xxxxx_3cp_pfu_90s000_v1.img": "bacf596e90c1cd9ede8f0fc78003189336738a09f7cb28b793fba54840897131",
+  "lsz_xxxxx_3s1_pfu_90s000_v1.img": "a4f40bf1a8147503287645586e25a6929cdd72cf7d4a0b51a260d973403926ae",
+  "global_cpr_32ppd_lines-16-every-32.bin": "076aa1b73f83431cc28a61962da04bf1d65538ee0e702755860fa7b2d9888d60",
+  "ldem_75s_240m.img": "d031efe2611b17dfbf3c158f5e15dc04cd5719349dcbf6384bb21fd97697c490"
+ },
+ "A_integrity": {
+  "documents": 46,
+  "inner_hash_failures": 0,
+  "image_md5": {
+   "lsz_xxxxx_3cp_pfu_90s000_v1.img": {
+    "md5": "b00bbb3ec13e10d35d34263ce484cc2e",
+    "archive_list": "b00bbb3ec13e10d35d34263ce484cc2e",
+    "match": true
+   },
+   "lsz_xxxxx_3s1_pfu_90s000_v1.img": {
+    "md5": "47698064ec4747501d9482d89835b3c1",
+    "archive_list": "47698064ec4747501d9482d89835b3c1",
+    "match": true
+   }
+  },
+  "volume_document_md5_vs_list": {
+   "aareadme.txt": "match",
+   "errata.txt": "differs",
+   "voldesc.cat": "differs",
+   "catalog/catinfo.txt": "match",
+   "catalog/dsmap.cat": "differs",
+   "catalog/mrf_inst.cat": "differs",
+   "catalog/mrf_ref.cat": "match",
+   "catalog/mrflro_5_cdr_mosaic_v1_0_ds.cat": "differs",
+   "catalog/mrflro_5_cdr_map_v1_0_ds.cat": "differs",
+   "index/indxinfo.txt": "match",
+   "index/lromrf_0005_md5.lbl": "match",
+   "index/lromrf_0005_md5.txt": "differs",
+   "extras/extrinfo.txt": "differs",
+   "extras/processing_parms.txt": "match",
+   "document/dp_sis/mrflro_dp_sis.htm": "match",
+   "document/dp_sis/mrflro_dp_sis.lbl": "match",
+   "data/sar/mosaics/lsz_xxxxx_3cp_pfu_90s000_v1.lbl": "match",
+   "data/sar/mosaics/lsz_xxxxx_3s1_pfu_90s000_v1.lbl": "match",
+   "data/sar/mosaics/lsz_xxxxx_3cp_pfu_90n000_v1.lbl": "match",
+   "data/sar/mosaics/lsz_xxxxx_3s1_pfu_90n000_v1.lbl": "differs",
+   "data/sar/mosaics/lsz_xxxxx_3cp_piu_90s000_v1.lbl": "match",
+   "data/sar/mosaics/lsz_xxxxx_3s1_piu_90s000_v1.lbl": "match",
+   "data/sar/mosaics/lsz_04790_3cp_phu_90s000_e_v1.lbl": "not listed",
+   "data/sar/mosaics/lsz_05034_3cp_phu_90s000_w_v1.lbl": "not listed",
+   "data/sar/mosaics/lsz_04790_3cp_pju_90s000_e_v1.lbl": "not listed"
+  },
+  "documents_differing": [
+   "catalog/dsmap.cat",
+   "catalog/mrf_inst.cat",
+   "catalog/mrflro_5_cdr_map_v1_0_ds.cat",
+   "catalog/mrflro_5_cdr_mosaic_v1_0_ds.cat",
+   "data/sar/mosaics/lsz_xxxxx_3s1_pfu_90n000_v1.lbl",
+   "errata.txt",
+   "extras/extrinfo.txt",
+   "index/lromrf_0005_md5.txt",
+   "voldesc.cat"
+  ]
+ },
+ "A_labels": {
+  "lsz_xxxxx_3cp_pfu_90s000_v1": {
+   "RECORD_BYTES": "5176",
+   "FILE_RECORDS": "1294",
+   "LINES": "1294",
+   "LINE_SAMPLES": "1294",
+   "SAMPLE_TYPE": "PC_REAL",
+   "SAMPLE_BITS": "32",
+   "CORE_NULL": "16#FF7FFFFB#",
+   "START_TIME": "2009-07-19T12:27:42.785399",
+   "STOP_TIME": "2011-01-11T01:32:11.7200",
+   "CENTER_FREQUENCY": "2379.99968158 <GHz>",
+   "INSTRUMENT_MODE_ID": "\"ZOOM_S\"",
+   "MAP_PROJECTION_TYPE": "\"POLAR STEREOGRAPHIC\"",
+   "MAP_RESOLUTION": "32.0 <pix/deg>",
+   "MAP_SCALE": "0.94760470075467 <km/pix>",
+   "MAXIMUM_LATITUDE": "-70.0 <deg>",
+   "MINIMUM_LATITUDE": "-90.0 <deg>",
+   "LINE_PROJECTION_OFFSET": "647.5 <pixel>",
+   "SAMPLE_PROJECTION_OFFSET": "647.5 <pixel>",
+   "CENTER_LATITUDE": "-90.0 <deg>",
+   "CENTER_LONGITUDE": "0.0 <deg>",
+   "A_AXIS_RADIUS": "1737.4 <km>",
+   "PRODUCT_CREATION_TIME": "2012-05-07",
+   "label_layout_bytes": 6697744,
+   "file_bytes": 6697744,
+   "label_layout_matches_file": true,
+   "image_object_bytes": 6697744,
+   "image_object_matches_file": true
+  },
+  "lsz_xxxxx_3s1_pfu_90s000_v1": {
+   "RECORD_BYTES": "7936",
+   "FILE_RECORDS": "1984",
+   "LINES": "1294",
+   "LINE_SAMPLES": "1294",
+   "SAMPLE_TYPE": "PC_REAL",
+   "SAMPLE_BITS": "32",
+   "CORE_NULL": "16#FF7FFFFB#",
+   "START_TIME": "2009-07-19T12:27:42.785399",
+   "STOP_TIME": "2011-01-11T01:32:11.7200",
+   "CENTER_FREQUENCY": "2379.99968158 <GHz>",
+   "INSTRUMENT_MODE_ID": "\"ZOOM_S\"",
+   "MAP_PROJECTION_TYPE": "\"POLAR STEREOGRAPHIC\"",
+   "MAP_RESOLUTION": "32.0 <pix/deg>",
+   "MAP_SCALE": "0.94760470075467 <km/pix>",
+   "MAXIMUM_LATITUDE": "-70.0 <deg>",
+   "MINIMUM_LATITUDE": "-90.0 <deg>",
+   "LINE_PROJECTION_OFFSET": "647.5 <pixel>",
+   "SAMPLE_PROJECTION_OFFSET": "647.5 <pixel>",
+   "CENTER_LATITUDE": "-90.0 <deg>",
+   "CENTER_LONGITUDE": "0.0 <deg>",
+   "A_AXIS_RADIUS": "1737.4 <km>",
+   "PRODUCT_CREATION_TIME": "2012-05-08",
+   "label_layout_bytes": 15745024,
+   "file_bytes": 6697744,
+   "label_layout_matches_file": false,
+   "image_object_bytes": 6697744,
+   "image_object_matches_file": true,
+   "documented_exception": "S1 record layout conflict; image object used"
+  }
+ },
+ "A_global_label": {
+  "MISSING_CONSTANT": "-1.7976931E+308",
+  "SAMPLE_TYPE": "PC_REAL",
+  "LINES": "5760",
+  "LINE_SAMPLES": "11520",
+  "RECORD_BYTES": "46080",
+  "MAP_SCALE": "0.94760470075467 <km/pixel>",
+  "LINE_PROJECTION_OFFSET": "2880.5 <PIXEL>",
+  "SAMPLE_PROJECTION_OFFSET": "5760.5 <PIXEL>",
+  "CENTER_FREQUENCY": "2380000439.72767878 <Hz>",
+  "INSTRUMENT_MODE_ID": "\"ZOOM_S\"",
+  "START_TIME": "2009-07-19T12:27:42.785399",
+  "STOP_TIME": "2010-12-26T09:17:27.6068"
+ },
+ "B_classes": {
+  "CPR": {
+   "NULL": 389577,
+   "LOW_REPR_SAT": 0,
+   "LOW_INSTR_SAT": 0,
+   "HIGH_INSTR_SAT": 0,
+   "HIGH_REPR_SAT": 0,
+   "nan": 0,
+   "inf": 0,
+   "other_below_-1e30": 0,
+   "valid": 1284859
+  },
+  "S1": {
+   "NULL": 389577,
+   "LOW_REPR_SAT": 0,
+   "LOW_INSTR_SAT": 0,
+   "HIGH_INSTR_SAT": 0,
+   "HIGH_REPR_SAT": 0,
+   "nan": 0,
+   "inf": 0,
+   "other_below_-1e30": 0,
+   "valid": 1284859
+  },
+  "masks": {
+   "both_valid": 1284859,
+   "cpr_only": 0,
+   "s1_only": 0
+  }
+ },
+ "B_CPR_distribution": {
+  "n": 1284859,
+  "percentiles": {
+   "0": 0.02366,
+   "0.1": 0.23742,
+   "1": 0.28495,
+   "5": 0.33117,
+   "25": 0.41103,
+   "50": 0.47993,
+   "75": 0.56155,
+   "95": 0.71576,
+   "99": 0.8503,
+   "99.9": 0.98132,
+   "100": 1.20481
+  },
+  "mean": 0.49527,
+  "sd": 0.11851,
+  "fraction_lt0": 0.0,
+  "fraction_eq0": 0.0,
+  "fraction_gt1": 0.000462,
+  "fraction_gt2": 0.0
+ },
+ "B_S1_distribution": {
+  "n": 1284859,
+  "percentiles": {
+   "0": 0.00391,
+   "0.1": 0.01799,
+   "1": 0.02978,
+   "5": 0.0439,
+   "25": 0.06802,
+   "50": 0.08932,
+   "75": 0.11762,
+   "95": 0.19454,
+   "99": 0.32389,
+   "99.9": 0.6465,
+   "100": 2.37023
+  },
+  "mean": 0.10129,
+  "sd": 0.05961,
+  "fraction_lt0": 0.0,
+  "fraction_eq0": 0.0,
+  "fraction_gt1": 0.000167,
+  "fraction_gt2": 5e-06
+ },
+ "B_S1_log10_distribution": {
+  "n": 1284859,
+  "percentiles": {
+   "0": -2.40828,
+   "0.1": -1.74497,
+   "1": -1.5261,
+   "5": -1.35758,
+   "25": -1.16734,
+   "50": -1.04907,
+   "75": -0.92952,
+   "95": -0.71098,
+   "99": -0.4896,
+   "99.9": -0.18943,
+   "100": 0.37479
+  },
+  "mean": -1.04415,
+  "sd": 0.20041,
+  "fraction_lt0": 0.999833,
+  "fraction_eq0": 0.0,
+  "fraction_gt1": 0.0,
+  "fraction_gt2": 0.0
+ },
+ "C_sector_medians_76_86S": {
+  "medians": {
+   "0-10E": 0.4886,
+   "10-20E": 0.4689,
+   "20-30E": 0.5309,
+   "30-40E": 0.4365,
+   "40-50E": 0.3844,
+   "50-60E": 0.4054,
+   "60-70E": 0.418,
+   "70-80E": 0.4365,
+   "80-90E": 0.4655,
+   "90-100E": 0.4144,
+   "100-110E": 0.4335,
+   "110-120E": 0.4406,
+   "120-130E": 0.4938,
+   "130-140E": 0.5028,
+   "140-150E": 0.472,
+   "150-160E": 0.4149,
+   "160-170E": 0.4027,
+   "170-180E": 0.4174,
+   "180-190E": 0.4423,
+   "190-200E": 0.4636,
+   "200-210E": 0.4442,
+   "210-220E": 0.4812,
+   "220-230E": 0.5372,
+   "230-240E": 0.5542,
+   "240-250E": 0.5403,
+   "250-260E": 0.5494,
+   "260-270E": 0.567,
+   "270-280E": 0.5308,
+   "280-290E": 0.522,
+   "290-300E": 0.4655,
+   "300-310E": 0.4354,
+   "310-320E": 0.4553,
+   "320-330E": 0.4752,
+   "330-340E": 0.5078,
+   "340-350E": 0.5112,
+   "350-360E": 0.5213
+  },
+  "min": 0.3844,
+  "max": 0.567,
+  "note": "descriptive only: sector differences mix terrain, look direction and any processing pattern; not separated here"
+ },
+ "C_geometry": {
+  "equations": "x=(S-S0)*scale, y=(L0-L)*scale, lat=-90+2*atan(rho/2R), lon=atan2(x,y) (LROMRF_0005 DSMAP.CAT rev 1.6, south)",
+  "S0": 647.5,
+  "L0": 647.5,
+  "scale_km": 0.94760470075467,
+  "R_km": 1737.4,
+  "latitude_of_edge_pixel_centre_on_centre_row_deg": -70.0024,
+  "pixel_centres_poleward_of_70S": 1313436,
+  "pixel_centres_outside_70S": 361000,
+  "cpr_valid_outside_70S": 0,
+  "cpr_valid_fraction_70_90S": 0.9782,
+  "cpr_valid_fraction_80_90S": 0.9965,
+  "rings": {
+   "70-71S": {
+    "pixels": 130500,
+    "cpr_valid_fraction": 0.914
+   },
+   "71-72S": {
+    "pixels": 123156,
+    "cpr_valid_fraction": 0.9521
+   },
+   "72-73S": {
+    "pixels": 116252,
+    "cpr_valid_fraction": 0.9668
+   },
+   "73-74S": {
+    "pixels": 109216,
+    "cpr_valid_fraction": 0.9755
+   },
+   "74-75S": {
+    "pixels": 102148,
+    "cpr_valid_fraction": 0.9855
+   },
+   "75-76S": {
+    "pixels": 95316,
+    "cpr_valid_fraction": 0.9901
+   },
+   "76-77S": {
+    "pixels": 88468,
+    "cpr_valid_fraction": 0.9933
+   },
+   "77-78S": {
+    "pixels": 81760,
+    "cpr_valid_fraction": 0.9954
+   },
+   "78-79S": {
+    "pixels": 74956,
+    "cpr_valid_fraction": 0.9966
+   },
+   "79-80S": {
+    "pixels": 68324,
+    "cpr_valid_fraction": 0.9979
+   },
+   "80-81S": {
+    "pixels": 61684,
+    "cpr_valid_fraction": 1.0
+   },
+   "81-82S": {
+    "pixels": 55132,
+    "cpr_valid_fraction": 1.0
+   },
+   "82-83S": {
+    "pixels": 48488,
+    "cpr_valid_fraction": 1.0
+   },
+   "83-84S": {
+    "pixels": 42004,
+    "cpr_valid_fraction": 1.0
+   },
+   "84-85S": {
+    "pixels": 35468,
+    "cpr_valid_fraction": 1.0
+   },
+   "85-86S": {
+    "pixels": 29056,
+    "cpr_valid_fraction": 1.0
+   },
+   "86-87S": {
+    "pixels": 22532,
+    "cpr_valid_fraction": 1.0
+   },
+   "87-88S": {
+    "pixels": 16084,
+    "cpr_valid_fraction": 1.0
+   },
+   "88-89S": {
+    "pixels": 9664,
+    "cpr_valid_fraction": 0.9543
+   },
+   "89-90S": {
+    "pixels": 3228,
+    "cpr_valid_fraction": 0.7884
+   }
+  },
+  "central_gap": {
+   "within_0.25_deg_of_pole": {
+    "pixels": 208,
+    "cpr_valid_fraction": 0.8558
+   },
+   "within_0.5_deg_of_pole": {
+    "pixels": 812,
+    "cpr_valid_fraction": 0.9089
+   },
+   "within_1.0_deg_of_pole": {
+    "pixels": 3228,
+    "cpr_valid_fraction": 0.7884
+   },
+   "within_1.5_deg_of_pole": {
+    "pixels": 7232,
+    "cpr_valid_fraction": 0.8508
+   },
+   "within_2.0_deg_of_pole": {
+    "pixels": 12892,
+    "cpr_valid_fraction": 0.9127
+   },
+   "within_3.0_deg_of_pole": {
+    "pixels": 28976,
+    "cpr_valid_fraction": 0.9612
+   }
+  },
+  "ground_pixel_m": {
+   "at_pole": 947.6,
+   "at_70S (scale factor k=2/(1+sin70))": 919.0
+  },
+  "note": "the pole lies at S=L=647.5 under these equations, the shared corner of four pixels; whether ISIS pixel centres follow this or a half-pixel shift is not stated beyond DSMAP; 0.47 km"
+ },
+ "D_readings": {
+  "documented (DSMAP rev 1.6)": {
+   "n": 716961,
+   "spearman_cpr_vs_slope": 0.1439,
+   "spearman_logS1_vs_slope": 0.0244
+  },
+  "mirror lines": {
+   "n": 716961,
+   "spearman_cpr_vs_slope": 0.0132,
+   "spearman_logS1_vs_slope": 0.0127
+  },
+  "mirror samples": {
+   "n": 716961,
+   "spearman_cpr_vs_slope": -0.0117,
+   "spearman_logS1_vs_slope": -0.0259
+  },
+  "rotate 180": {
+   "n": 716961,
+   "spearman_cpr_vs_slope": -0.0037,
+   "spearman_logS1_vs_slope": 0.0142
+  },
+  "rotate +90": {
+   "n": 716961,
+   "spearman_cpr_vs_slope": 0.0347,
+   "spearman_logS1_vs_slope": 0.0569
+  },
+  "rotate -90": {
+   "n": 716961,
+   "spearman_cpr_vs_slope": -0.0352,
+   "spearman_logS1_vs_slope": -0.0395
+  },
+  "transpose": {
+   "n": 716961,
+   "spearman_cpr_vs_slope": -0.0435,
+   "spearman_logS1_vs_slope": -0.047
+  },
+  "anti-transpose": {
+   "n": 716961,
+   "spearman_cpr_vs_slope": 0.0398,
+   "spearman_logS1_vs_slope": 0.0607
+  }
+ },
+ "D_declared_outcome": {
+  "ranking_by_cpr_vs_slope": [
+   "documented (DSMAP rev 1.6)",
+   "anti-transpose",
+   "rotate +90",
+   "mirror lines",
+   "rotate 180",
+   "mirror samples",
+   "rotate -90",
+   "transpose"
+  ],
+  "first_minus_second": 0.1041,
+  "outcome": "PASS: documented reading first by >= 0.05"
+ },
+ "D_lag_diagnostic (labelled, not an outcome; Pearson of CPR clipped 0-3 vs LOLA slope; slope field rolled)": {
+  "as_archived": {
+   "peak_shift_px (dx, dy)": [
+    0,
+    0
+   ],
+   "peak_r": 0.2345,
+   "r_at_zero": 0.2345,
+   "median_r_over_window": 0.1401
+  },
+  "control_known_shift_(+3,-2)": {
+   "peak_shift_px (dx, dy)": [
+    3,
+    -2
+   ],
+   "peak_r": 0.234,
+   "r_at_zero": 0.1585,
+   "median_r_over_window": 0.1234
+  },
+  "control_shuffled": {
+   "peak_shift_px (dx, dy)": [
+    -3,
+    1
+   ],
+   "peak_r": 0.0015,
+   "r_at_zero": -0.0001,
+   "median_r_over_window": -0.0005
+  }
+ },
+ "A_global_dsmap_inverse_check": {
+  "line1_centre_by_stated_rule": 89.984375,
+  "line1_by_printed_inverse": 90.015625,
+  "difference_deg": 0.03125,
+  "difference_km": 0.948
+ },
+ "E_global": {
+  "line_latitudes_first_last": [
+   89.51562,
+   -89.48438
+  ],
+  "classes": {
+   "NULL": 758192,
+   "LOW_REPR_SAT": 0,
+   "LOW_INSTR_SAT": 0,
+   "HIGH_INSTR_SAT": 0,
+   "HIGH_REPR_SAT": 0,
+   "nan": 0,
+   "inf": 0,
+   "other_below_-1e30": 0,
+   "valid": 1315408
+  },
+  "label_MISSING_CONSTANT": "-1.7976931E+308",
+  "MISSING_CONSTANT_representable_as_float32": false,
+  "pixels_equal_to_label_missing_constant": 0,
+  "area_weighted_valid_fraction_all_lines": 0.5707,
+  "area_weighted_valid_fraction_70N_70S": 0.5456,
+  "valid_fraction_lines_poleward_70S": 0.9631,
+  "valid_fraction_lines_poleward_70N": 0.9363,
+  "cpr_distribution": {
+   "n": 1315408,
+   "percentiles": {
+    "0": -2701.92334,
+    "0.1": 0.04895,
+    "1": 0.19419,
+    "5": 0.27113,
+    "25": 0.40329,
+    "50": 0.5255,
+    "75": 0.68705,
+    "95": 1.022,
+    "99": 1.37435,
+    "99.9": 2.10397,
+    "100": 9633.25391
+   },
+   "mean": 0.57567,
+   "sd": 8.82279,
+   "fraction_lt0": 0.000797,
+   "fraction_eq0": 0.0,
+   "fraction_gt1": 0.055627,
+   "fraction_gt2": 0.001257
+  },
+  "per_line_valid_fraction (lat: fraction)": {
+   "89.516": 0.4183,
+   "88.516": 0.8944,
+   "87.516": 0.9638,
+   "86.516": 1.0,
+   "85.516": 1.0,
+   "84.516": 1.0,
+   "83.516": 1.0,
+   "82.516": 0.9975,
+   "81.516": 0.9957,
+   "80.516": 0.9987,
+   "79.516": 0.9924,
+   "78.516": 0.9891,
+   "77.516": 0.9804,
+   "76.516": 0.9809,
+   "75.516": 0.9754,
+   "74.516": 0.9557,
+   "73.516": 0.9288,
+   "72.516": 0.9109,
+   "71.516": 0.8851,
+   "70.516": 0.8591,
+   "69.516": 0.7786,
+   "68.516": 0.7609,
+   "67.516": 0.75,
+   "66.516": 0.7421,
+   "65.516": 0.7404,
+   "64.516": 0.7385,
+   "63.516": 0.7227,
+   "62.516": 0.7255,
+   "61.516": 0.7118,
+   "60.516": 0.6967,
+   "59.516": 0.6845,
+   "58.516": 0.674,
+   "57.516": 0.6753,
+   "56.516": 0.666,
+   "55.516": 0.6569,
+   "54.516": 0.6524,
+   "53.516": 0.6433,
+   "52.516": 0.6358,
+   "51.516": 0.6282,
+   "50.516": 0.6246,
+   "49.516": 0.6194,
+   "48.516": 0.6061,
+   "47.516": 0.5963,
+   "46.516": 0.5877,
+   "45.516": 0.5748,
+   "44.516": 0.539,
+   "43.516": 0.5219,
+   "42.516": 0.5156,
+   "41.516": 0.5103,
+   "40.516": 0.5128,
+   "39.516": 0.5797,
+   "38.516": 0.5738,
+   "37.516": 0.5744,
+   "36.516": 0.574,
+   "35.516": 0.5706,
+   "34.516": 0.5731,
+   "33.516": 0.5699,
+   "32.516": 0.5726,
+   "31.516": 0.5714,
+   "30.516": 0.5714,
+   "29.516": 0.5713,
+   "28.516": 0.568,
+   "27.516": 0.566,
+   "26.516": 0.5511,
+   "25.516": 0.4837,
+   "24.516": 0.4874,
+   "23.516": 0.5026,
+   "22.516": 0.5043,
+   "21.516": 0.5157,
+   "20.516": 0.512,
+   "19.516": 0.5114,
+   "18.516": 0.5121,
+   "17.516": 0.5101,
+   "16.516": 0.5122,
+   "15.516": 0.5171,
+   "14.516": 0.526,
+   "13.516": 0.5268,
+   "12.516": 0.5262,
+   "11.516": 0.5265,
+   "10.516": 0.5285,
+   "9.516": 0.5204,
+   "8.516": 0.5271,
+   "7.516": 0.5316,
+   "6.516": 0.5325,
+   "5.516": 0.5352,
+   "4.516": 0.5383,
+   "3.516": 0.5477,
+   "2.516": 0.5739,
+   "1.516": 0.5703,
+   "0.516": 0.5712,
+   "-0.484": 0.5853,
+   "-1.484": 0.5808,
+   "-2.484": 0.5816,
+   "-3.484": 0.5825,
+   "-4.484": 0.584,
+   "-5.484": 0.5909,
+   "-6.484": 0.5853,
+   "-7.484": 0.5831,
+   "-8.484": 0.5739,
+   "-9.484": 0.5775,
+   "-10.484": 0.5741,
+   "-11.484": 0.5687,
+   "-12.484": 0.5786,
+   "-13.484": 0.585,
+   "-14.484": 0.5868,
+   "-15.484": 0.5888,
+   "-16.484": 0.5876,
+   "-17.484": 0.5944,
+   "-18.484": 0.5981,
+   "-19.484": 0.6007,
+   "-20.484": 0.6133,
+   "-21.484": 0.6133,
+   "-22.484": 0.6149,
+   "-23.484": 0.5908,
+   "-24.484": 0.5579,
+   "-25.484": 0.5185,
+   "-26.484": 0.5154,
+   "-27.484": 0.5297,
+   "-28.484": 0.5252,
+   "-29.484": 0.5293,
+   "-30.484": 0.533,
+   "-31.484": 0.5291,
+   "-32.484": 0.5207,
+   "-33.484": 0.5201,
+   "-34.484": 0.5097,
+   "-35.484": 0.5133,
+   "-36.484": 0.5147,
+   "-37.484": 0.5161,
+   "-38.484": 0.5173,
+   "-39.484": 0.5174,
+   "-40.484": 0.4905,
+   "-41.484": 0.4839,
+   "-42.484": 0.4748,
+   "-43.484": 0.4692,
+   "-44.484": 0.4724,
+   "-45.484": 0.4504,
+   "-46.484": 0.4558,
+   "-47.484": 0.4642,
+   "-48.484": 0.453,
+   "-49.484": 0.4527,
+   "-50.484": 0.4516,
+   "-51.484": 0.4527,
+   "-52.484": 0.4565,
+   "-53.484": 0.4497,
+   "-54.484": 0.45,
+   "-55.484": 0.4523,
+   "-56.484": 0.4446,
+   "-57.484": 0.45,
+   "-58.484": 0.465,
+   "-59.484": 0.4602,
+   "-60.484": 0.3718,
+   "-61.484": 0.3465,
+   "-62.484": 0.3539,
+   "-63.484": 0.2865,
+   "-64.484": 0.2957,
+   "-65.484": 0.3015,
+   "-66.484": 0.3117,
+   "-67.484": 0.3267,
+   "-68.484": 0.3571,
+   "-69.484": 0.4286,
+   "-70.484": 0.8991,
+   "-71.484": 0.9411,
+   "-72.484": 0.9557,
+   "-73.484": 0.9677,
+   "-74.484": 0.9756,
+   "-75.484": 0.9892,
+   "-76.484": 0.993,
+   "-77.484": 0.9937,
+   "-78.484": 0.9932,
+   "-79.484": 0.996,
+   "-80.484": 0.9998,
+   "-81.484": 0.9995,
+   "-82.484": 1.0,
+   "-83.484": 1.0,
+   "-84.484": 1.0,
+   "-85.484": 1.0,
+   "-86.484": 1.0,
+   "-87.484": 1.0,
+   "-88.484": 0.9069,
+   "-89.484": 0.6512
+  }
+ },
+ "E_global_vs_polar_colocated": {
+  "pairs": 220436,
+  "identical_fraction": 0.0,
+  "median_abs_difference": 0.1426,
+  "spearman_as_stated": 0.1299,
+  "spearman_by_longitude_reading": {
+   "as stated": 0.1299,
+   "longitude negated": 0.0423,
+   "longitude + 180": -0.0101,
+   "longitude + 90": 0.017,
+   "longitude - 90": -0.0182,
+   "180 - longitude": -0.0282
+  },
+  "lag_search_polar_pixels (labelled diagnostic)": {
+   "peak (dx, dy)": [
+    1,
+    2
+   ],
+   "peak_spearman": 0.138,
+   "at_zero": 0.1299
+  },
+  "median_global": 0.51,
+  "median_polar": 0.4761,
+  "screening_threshold_counts (descriptive; not a validity test)": {
+   "negative": 1048,
+   "above_10": 74
+  },
+  "note": "nearest polar pixel to each global pixel centre on the 20 sampled lines poleward of 70 S. Different products (global: uncontrolled, from Level 2 strips, 128 ppd downsampled; polar: from Level 1 per its label), so differences are expected; this shows whether they are the same numbers and whether they line up"
+ },
+ "F_numeric": {
+  "rule": "integer hundredths = floor(|x| * 100 + 0.5) * sign(x), x = archive float32 as float64; uint16 little-endian; 65535 = no value",
+  "values_stored": 1284859,
+  "plane_bytes": 3348872,
+  "plane_gzip9_bytes (numeric plane only; no header)": 1031969,
+  "plane_sha256": "12bda4ca6e9f065b9a514a07824f62d7a3a1a2430e0c3aeb8940ad03252ebe64",
+  "hundredths_range": [
+   2,
+   120
+  ],
+  "values_above_100 (CPR > 1.00 after rounding)": 416,
+  "two_stage_rounding_would_change": 63920,
+  "display_scale_0.25_0.85": {
+   "at_or_below_25 (first colour)": 3148,
+   "at_or_above_85 (last colour)": 13724,
+   "inside": 1267987,
+   "note": "clipping is applied to colour only, after the one rounding; readouts are unclipped"
+  }
+ },
+ "F_block4_trim_loss": {
+  "valid_pixels_in_last_2_rows_or_columns": 181,
+  "note": "1294 = 4 x 323 + 2; a 4 x 4 grid needs padding to 1296 or loses these"
+ },
+ "G_geometry_contract": {
+  "round_trip_max_error_pixels (implementation self-consistency, not external alignment)": 8.658131612109979e-13,
+  "pole_shared_by_pixels (S, L)": [
+   [
+    647,
+    647
+   ],
+   [
+    647,
+    648
+   ],
+   [
+    648,
+    647
+   ],
+   [
+    648,
+    648
+   ]
+  ],
+  "their_centre_latitudes": [
+   -89.977903,
+   -89.977903,
+   -89.977903,
+   -89.977903
+  ],
+  "their_centre_longitudes": [
+   315.0,
+   225.0,
+   45.0,
+   135.0
+  ],
+  "pole_pixels_valid": [
+   false,
+   false,
+   false,
+   false
+  ],
+  "valid_pixels_within_0.5_deg_of_the_0_360_seam": 3111,
+  "boundary": "a pixel is inside the cap when its centre latitude <= -70.0; centres outside: 361000, valid outside: 0",
+  "null_inside_cap": 28577
+ }
+}

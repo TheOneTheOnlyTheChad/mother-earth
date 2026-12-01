@@ -1,0 +1,78 @@
+{
+ "inputs": {
+  "ldem_75s_240m.img": "d031efe2\u2026c490 (full sha256 pinned in the script)",
+  "ldem4-m-R1.i16.gz": "af445001\u2026d43d"
+ },
+ "proxy_76_88S": {
+  "blocks_7.68km_in_band": 9240,
+  "by_scale": {
+   "0.24 km (k=1)": {
+    "rms_added_over_7.68km_m": 324.0,
+    "p99_abs_added_m": 1069.1,
+    "share_of_7.68km_blocks_with_internal_relief_gt_100m": 0.9983,
+    "share_gt_500m": 0.865,
+    "slope_deg_median": 7.52,
+    "slope_deg_p95": 21.26,
+    "slope_share_gt_10deg": 0.3585
+   },
+   "0.96 km (k=4)": {
+    "rms_added_over_7.68km_m": 319.8,
+    "p99_abs_added_m": 1057.0,
+    "share_of_7.68km_blocks_with_internal_relief_gt_100m": 0.9892,
+    "share_gt_500m": 0.7989,
+    "slope_deg_median": 6.32,
+    "slope_deg_p95": 19.28,
+    "slope_share_gt_10deg": 0.2857
+   },
+   "1.92 km (k=8)": {
+    "rms_added_over_7.68km_m": 307.9,
+    "p99_abs_added_m": 1011.3,
+    "share_of_7.68km_blocks_with_internal_relief_gt_100m": 0.9737,
+    "share_gt_500m": 0.7014,
+    "slope_deg_median": 5.53,
+    "slope_deg_p95": 17.01,
+    "slope_share_gt_10deg": 0.2288
+   },
+   "3.84 km (k=16)": {
+    "rms_added_over_7.68km_m": 265.5,
+    "p99_abs_added_m": 828.1,
+    "share_of_7.68km_blocks_with_internal_relief_gt_100m": 0.9102,
+    "share_gt_500m": 0.4442,
+    "slope_deg_median": 4.68,
+    "slope_deg_p95": 14.26,
+    "slope_share_gt_10deg": 0.1609
+   },
+   "7.68 km (k=32)": {
+    "rms_added_over_7.68km_m": 0.0,
+    "p99_abs_added_m": 0.0,
+    "share_of_7.68km_blocks_with_internal_relief_gt_100m": 0.0,
+    "share_gt_500m": 0.0,
+    "slope_deg_median": 3.82,
+    "slope_deg_p95": 11.05,
+    "slope_share_gt_10deg": 0.0768
+   }
+  }
+ },
+ "live_grid_0.25deg": {
+  "cells": 1033920,
+  "neighbour_abs_diff_m_median": 136.0,
+  "p95": 1101.0,
+  "gzip_bytes": 1776231,
+  "raw_bytes": 2073600,
+  "gzip_ratio": 0.8566
+ },
+ "estimated_global_sizes": {
+  "8 ppd": {
+   "raw_bytes": 8294400,
+   "estimated_gzip_bytes_at_live_ratio": 7104924
+  },
+  "16 ppd": {
+   "raw_bytes": 33177600,
+   "estimated_gzip_bytes_at_live_ratio": 28419696
+  },
+  "64 ppd": {
+   "raw_bytes": 530841600,
+   "estimated_gzip_bytes_at_live_ratio": 454715136
+  }
+ }
+}

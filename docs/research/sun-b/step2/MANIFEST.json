@@ -1,0 +1,45 @@
+{
+ "note": "Sun step 2, assessment B O1/O2: exact HAPI response bodies (text) with their own size and sha256 as fetched in the browser pane on Chad's Mac, 30 Nov 2026.",
+ "members": [
+  {
+   "file": "hapi_info_PSP_SWP_SPC_L3I.json",
+   "url": "https://cdaweb.gsfc.nasa.gov/hapi/info?id=PSP_SWP_SPC_L3I",
+   "http": 200,
+   "server_date": "Mon, 30 Nov 2026 10:51:34 GMT",
+   "bytes": 18738,
+   "sha256": "c3331d76bfff7163ea329fa293d92ec1839a1eb5933dfeeba4f642a089f71635"
+  },
+  {
+   "file": "spc_l3i_20241219T23_20241220T04_flag_vp_np_wp.csv",
+   "url": "https://cdaweb.gsfc.nasa.gov/hapi/data?id=PSP_SWP_SPC_L3I&format=csv&parameters=general_flag,vp_fit_RTN_gd,np_fit_gd,wp_fit_gd&time.min=2024-12-19T23:00:00Z&time.max=2024-12-20T04:00:00Z",
+   "http": 200,
+   "server_date": "Mon, 30 Nov 2026 10:51:35 GMT",
+   "bytes": 4846724,
+   "sha256": "4e4a0d9253cd9f8c8a888b10003d6ed12092f8c25448c599a7ee64873075ccda"
+  },
+  {
+   "file": "spc_l3i_20241224T11_20241224T12_flag_np.csv",
+   "url": "https://cdaweb.gsfc.nasa.gov/hapi/data?id=PSP_SWP_SPC_L3I&format=csv&parameters=general_flag,np_fit_gd,np_fit&time.min=2024-12-24T11:00:00Z&time.max=2024-12-24T12:00:00Z",
+   "http": 200,
+   "server_date": "Mon, 30 Nov 2026 10:51:41 GMT",
+   "bytes": 86,
+   "sha256": "5d71c13876468ab4ec2bd19cdaf5617a4e91b89623859273c7e5816e984f2f8f"
+  },
+  {
+   "file": "spc_l3i_20241222T12_20241222T14_flag_np.csv",
+   "url": "https://cdaweb.gsfc.nasa.gov/hapi/data?id=PSP_SWP_SPC_L3I&format=csv&parameters=general_flag,np_fit_gd,np_fit&time.min=2024-12-22T12:00:00Z&time.max=2024-12-22T14:00:00Z",
+   "http": 200,
+   "server_date": "Mon, 30 Nov 2026 10:51:42 GMT",
+   "bytes": 52507,
+   "sha256": "8714ea37e74ab5a97178c91c48bb7dad0b4de349103823f68b0ee597ba5ab5a8"
+  },
+  {
+   "file": "spc_l2i_20241224T1100_1110_a_current.csv",
+   "url": "https://cdaweb.gsfc.nasa.gov/hapi/data?id=PSP_SWP_SPC_L2I&format=csv&parameters=a_current&time.min=2024-12-24T11:00:00Z&time.max=2024-12-24T11:10:00Z",
+   "http": 200,
+   "server_date": "Mon, 30 Nov 2026 10:51:44 GMT",
+   "bytes": 1056,
+   "sha256": "30b350604e36031f73b5989d80d0f271ff57b05556ae7ab2420b85de137d2ed2"
+  }
+ ]
+}

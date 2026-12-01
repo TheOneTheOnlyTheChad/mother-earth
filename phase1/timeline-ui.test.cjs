@@ -26,8 +26,8 @@ const must = (s, a, b) => { if (!s.includes(a)) throw new Error('break anchor mi
 function brokenJs() {
   if (BREAK === 'no-focus-return') return must(JS, '(focusEl || pageHeading()).focus();', 'pageHeading().focus();');
   if (BREAK === 'close-keeps-fragment') return must(JS, "swap(null, location.pathname + location.search);   // clears the fragment", '');
-  if (BREAK === 'shortcut-fragment') return must(must(JS, "put({ entry: id, x, opener, oid: a.id || null, k, p: at ? at.k : 0 }, '#' + id);", "put({ entry: id, x, opener, oid: a.id || null, k, p: at ? at.k : 0 }, '#' + id + (x ? '-' + x : ''));"),
-    "swap({ entry: id, x, opener, oid: a.id || null, direct: cur.direct, k: cur.k, p: history.state.p || 0 }, '#' + id);", "swap({ entry: id, x, opener, oid: a.id || null, direct: cur.direct, k: cur.k, p: history.state.p || 0 }, '#' + id + (x ? '-' + x : ''));");
+  if (BREAK === 'shortcut-fragment') return must(must(JS, "put({ entry: id, x, opener, oid: a.id || null, k, p: keyOf(at) }, '#' + id);", "put({ entry: id, x, opener, oid: a.id || null, k, p: keyOf(at) }, '#' + id + (x ? '-' + x : ''));"),
+    "swap({ entry: id, x, opener, oid: (a && a.id) || null, direct: cur.direct, k: cur.k, p: (history.state && history.state.p) || 0 }, '#' + id);", "swap({ entry: id, x, opener, oid: (a && a.id) || null, direct: cur.direct, k: cur.k, p: (history.state && history.state.p) || 0 }, '#' + id + (x ? '-' + x : ''));");
   if (BREAK === 'no-inert') return must(JS, 'others().forEach(n => { n.inert = phone; });', 'others().forEach(n => { n.inert = false; });');
   if (BREAK === 'switch-pushes') return must(JS, 'if (cur && !detail.hidden && history.state && history.state.entry === cur.id) {', 'if (false) {');
   if (BREAK === 'whole-card') return JS + "\ndocument.querySelectorAll('.card').forEach(c => c.addEventListener('click', ev => { if (!ev.target.closest('a')) c.querySelector('.ctitle a').click(); }));";
@@ -113,10 +113,10 @@ const st = p => p.evaluate(id => {
     for (const [pg, want] of [['timeline.html', 'timeline'], ['index.html', 'earth'], ['sources.html', null], ['moon.html', 'moon'], ['sun.html', 'sun'], ['animals.html', 'animals']]) {
       await p.goto(BASE + '/' + pg).catch(() => {});
       const t = await p.evaluate(() => [...document.querySelectorAll('nav.tabs a')].map(a => [a.dataset.view, a.getAttribute('aria-current'), a.getAttribute('href')]));
-      ok(`tabs: ${pg} has Earth now · Timeline · Moon · Sun · Animals`, t.length === 5 && t.map(x => x[2]).join() === 'index.html,timeline.html,moon.html,sun.html,animals.html', t);
+      ok(`tabs: ${pg} has Earth now · Timeline · Moon · Sun · Tides · Animals`, t.length === 6 && t.map(x => x[2]).join() === 'index.html,timeline.html,moon.html,sun.html,tides.html,animals.html', t);   // Tides added after Sun (tides-nav-rc, 25 Nov 2026)
       ok(`tabs: ${pg} aria-current`, want ? t.filter(x => x[1] === 'page').map(x => x[0]).join() === want : t.every(x => !x[1]), t);
       const menu = await p.evaluate(() => [...document.querySelectorAll('#menu-list a')].map(a => a.dataset.page).join());
-      ok(`menu: ${pg} lists World View · Timeline · Moon · Sun · Animals · Sources`, menu === 'world,timeline,moon,sun,animals,sources', menu);
+      ok(`menu: ${pg} lists World View · Timeline · Moon · Sun · Tides · Animals · Sources`, menu === 'world,timeline,moon,sun,tides,animals,sources', menu);
     }
     await c.close();
   }

@@ -1,0 +1,77 @@
+{
+ "measured_utc": "2026-11-30T12:51:01.269Z",
+ "base": "http://127.0.0.1:8899",
+ "renderer": "SwiftShader (software), headless Chromium",
+ "viewport": "1000x1000",
+ "ms_to_reference_ready": 1000,
+ "requests_by_host": {
+  "127.0.0.1:8899": {
+   "n": 11,
+   "bytes": 457828
+  },
+  "mother-earth.chadoberholzer.workers.dev": {
+   "n": 3,
+   "bytes": 26078
+  },
+  "unpkg.com": {
+   "n": 1,
+   "bytes": 1774253
+  }
+ },
+ "same_origin": [
+  "/sun.html 200 13244",
+  "/sunref.css 200 2810",
+  "/style.css 200 90153",
+  "/sunglobe.js 200 28890",
+  "/sunref.js 200 6926",
+  "/craft.js 200 21326",
+  "/parkerdata.js 200 11163",
+  "/assets/sun/parker-coho-2024-12-22_27.json 200 3702",
+  "/assets/sun/SOURCE.json 200 4312",
+  "/assets/sun/sun-ref-2012-06-01-mask.png 200 6334",
+  "/assets/sun/sun-ref-2012-06-01-euv.jpg 200 268968"
+ ],
+ "renderer_info_reference": {
+  "textures": 4,
+  "geometries": 1,
+  "programs": 1,
+  "calls": 1,
+  "stats": {
+   "started": 1,
+   "ok": 1,
+   "failed": 0,
+   "made": 2,
+   "freed": 0,
+   "live": 2
+  }
+ },
+ "renderer_after_recent_switch": {
+  "textures": 4,
+  "stats": {
+   "started": 1,
+   "ok": 1,
+   "failed": 0,
+   "made": 2,
+   "freed": 0,
+   "live": 2
+  }
+ },
+ "gpu_bytes_estimate": {
+  "reference_picture_2048x1024_rgba_with_mipmaps": 11184811,
+  "reference_mask_no_mipmaps": 8388608,
+  "plain_body_with_mipmaps": 11184811,
+  "note": "texture bytes as uploaded (RGBA8); the GPU may store them differently"
+ },
+ "screenshots": [
+  "ref-default.png",
+  "ref-which-spacecraft.png",
+  "ref-which-spacecraft-join.png",
+  "ref-north-gap-close.png",
+  "sun-globe-section.png",
+  "parker-partial-hour.png",
+  "craft-arc-26dec.png",
+  "craft-last-row.png",
+  "recent-mode-no-picture.png",
+  "phone-360.png"
+ ]
+}
