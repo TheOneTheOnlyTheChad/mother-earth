@@ -2,6 +2,20 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 1 Dec 2026
+
+## 1 Dec 02:31 UTC (clock reading) — **RELEASED: Sun additions A + C live (merge `c9c565a` of `sun-wispr-rc` at `bd81e54`); live check 71/71 twice**
+- GPT's round 2 recheck PASS on A `752eb0c` and C `bd81e54`, recommending one combined release (C contains A). Filed unchanged with its pinned verifier on main `7a5cd07`: `reviews/2026-12-01-sun-additions-ac-r2-release-recheck-gpt.md` (`05c6c1c8…4d8e`), `reviews/2026-12-01-sun-additions-ac-live-verify-bd81e54.js` (`dc72771d…c9f9`). Both shas equal the Mac originals.
+- Chad: "Approve: release the radial proton temperature chart, selected-hour cursor fix and dated WISPR still from sun-wispr-rc at bd81e5453e026dd1b1ee4b0279ef7721687128bf to main, page only; no hub deployment."
+- Main was rechecked at `684f03f` and the candidate at `bd81e54` just before the merge. Merge `c9c565a` (`--no-ff`, tree equal to the candidate); push completed 02:23:29 UTC. No hub deployment.
+- Live:
+  - Manifest sha `be759658…` was read first (02:26:58).
+  - GPT's verifier was run unchanged: 71/71 at 02:28:11–02:28:37, and 71/71 again at 02:30:17–02:30:42 UTC. The run 2 report is filed byte-equal (`472bd68c…`).
+  - Functional checks passed: four highlights shown at stop 75 and hidden after a hub selection; temperature 182,754 K with the `q` wording; WISPR still dated with arrow −9.62° and independent of the slider; Reference/Recent switching works; hub 0.6.25.
+  - Records: `reviews/2026-12-01-sun-additions-ac-release-record.md`, `reviews/evidence/2026-12-01-sun-additions-ac-live-verification.json`.
+- **B enquiry corrected:** the first enquiry bounced ("User unknown"), which is failed delivery and not a pending reply. Chad (1 Dec) sent a replacement with the same details to `cjjoyce@princeton.edu`; reply pending. GPT's recheck names that same address as the bounced one, so the address is to be confirmed by Chad. No permission inferred; B stays private.
+- REGISTER: COHO temperature extension and WISPR marked live. **Overall Sun close-out still HELD** (B needs a disposition).
+
 # 30 Nov 2026
 
 ## 30 Nov 17:55 UTC (clock reading) — **Sun additions: A built on branch `sun-temp-rc` (preview, no merge); C input gate still open; B private-build proposal**

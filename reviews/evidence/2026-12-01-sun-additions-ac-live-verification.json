@@ -1,0 +1,101 @@
+{
+ "what": "Sun additions A+C release (merge c9c565a of sun-wispr-rc bd81e54): live verification, 1 Dec 2026. Times UTC clock readings from the browser pane.",
+ "merge": {
+  "commit": "c9c565a910539006de0768cce1699b747e91ef91",
+  "parents": [
+   "684f03f298b3d52f51d00bd087e15acfaa9d04e2",
+   "bd81e5453e026dd1b1ee4b0279ef7721687128bf"
+  ],
+  "tree_equals_candidate": true,
+  "pushed_utc": "2026-12-01T02:23:29Z (push completed; date read just after)"
+ },
+ "manifest_first": {
+  "path": "reviews/evidence/2026-11-30-sun-wispr-manifest.json",
+  "live_status": 200,
+  "bytes": 10729,
+  "sha256": "be759658fbcbeefcd1e37ed9cbcf509d0e6ed383fdf2ae59072934a127cb4692",
+  "equal_to_reviewed": true,
+  "read_utc": "2026-12-01T02:26:58.974Z"
+ },
+ "verifier": {
+  "path": "reviews/2026-12-01-sun-additions-ac-live-verify-bd81e54.js",
+  "sha256": "dc72771df70175278c7f3a598189cf438c87da9ab213103b5d16cbcfa75bc9f9",
+  "how": "bytes fetched from the live site at records commit 7a5cd07, sha checked in the page, run unchanged with eval; default target C"
+ },
+ "runs": [
+  {
+   "run": 1,
+   "started_utc": "2026-12-01T02:28:11.383Z",
+   "ended_utc": "2026-12-01T02:28:37.976Z",
+   "checked": 71,
+   "ok": 71,
+   "bad": [],
+   "report_file": null,
+   "note": "full report seen in the pane; lost on page reload before its bytes could be hashed, so not filed byte-for-byte"
+  },
+  {
+   "run": 2,
+   "started_utc": "2026-12-01T02:30:17.524Z",
+   "ended_utc": "2026-12-01T02:30:42.976Z",
+   "checked": 71,
+   "ok": 71,
+   "bad": [],
+   "report_file": "reviews/evidence/2026-12-01-sun-additions-ac-live-verify-run2.json",
+   "report_sha256_in_page": "472bd68c77e9f2adbaead6e9c4887f6e85b2026d57b19abe5cd9da8350d6a091",
+   "note": "the file was rebuilt from the verifier's expected table and the run's timestamps (neither the workspace nor the Mac VM can reach github.io); its sha256 equals the sha256 of JSON.stringify(report) computed in the page"
+  }
+ ],
+ "functional_utc": "2026-12-01T02:29:35Z (approx; page loaded ?fresh=20261201)",
+ "functional": {
+  "keys": {
+   "sunref.css": "?v=202612302200",
+   "parkerdata.js": "?v=202612302101",
+   "wisprstill.js": "?v=202612302200"
+  },
+  "parker": {
+   "state": "Historical example: 22–27 Dec 2024 · one hour selected",
+   "stop": 75,
+   "cursors_displayed_4_of_4": true,
+   "read": "Field 176.80 nT; speed 214.9 km/s partial (about 13 min); density 1,858.0 cm⁻³ partial (about 13 min); Radial proton temperature: 182,754 K — published hourly value; temperature’s within-hour support not verified",
+   "temp_chart_status_at_hour": "q",
+   "temp_note_present": true,
+   "after_hub_selection_cursors_displayed": [
+    false,
+    false,
+    false,
+    false
+   ],
+   "after_hub_selection_words": "…historical example (22–27 December 2024) and are not attached to it."
+  },
+  "wispr": {
+   "ready": "1",
+   "state": "A dated view from Parker: 24 Dec 2024, 11:50:47 UTC",
+   "figure_hidden": false,
+   "natural_px": [
+    960,
+    1024
+   ],
+   "object_url": "released",
+   "north_angle_deg": -9.62,
+   "overlay": [
+    "N",
+    "◀ Sun (off the edge)"
+   ],
+   "caption_starts": "WISPR inner camera, 24 Dec 2024 11:50:47 UTC (mid-exposure).",
+   "credit": "NASA/NRL/JHUAPL · display processing: Mother Earth.",
+   "slider_to_stop_300_leaves_panel_unchanged": true
+  },
+  "globe_mode": {
+   "recent_selected": true,
+   "recent_state": "The Sun · drag to turn, or use the buttons",
+   "back_to_reference": true,
+   "reference_state": "Reference composite — not the Sun now"
+  },
+  "hub_collector_version": "0.6.25"
+ },
+ "not_done": [
+  "no screenshot (pane hidden); readability of the still not judged by eye this pass",
+  "no phone, Safari or screen-reader check",
+  "spacecraft-drawing suite not rerun on C's tree (as recorded at candidate)"
+ ]
+}
