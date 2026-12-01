@@ -1,0 +1,3 @@
+#!/bin/bash
+while ! grep -q DONE /home/claude/runs/A/SUMMARY.txt 2>/dev/null; do sleep 20; done
+/home/claude/runs/run.sh /home/claude/runs/B desktop-overflow tides-ui tides-nav sun-reference-ui sun-globe wispr-still-ui parker-data-ui moon-globe moon-height-ui moon-diviner-ui moon-crater-ui moon-lamp-ui moon-minirf-ui moon-lolapts-ui timeline-mixed-assets timeline-ui timeline-travel-ui nature-context-ui soil-ui kept-ui smoke-fixes ux-round1 bare-earth-ui layer-switches-ui fire-status-ui freshness-wording-ui quakes-ships-status-ui optional-layers-status-ui ships-retain-ui night-lights-ui dustrgb-ui arts-ui backdrop-layer osmc-reliability-ui header-tabs sky-zoom-ui

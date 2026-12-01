@@ -1,0 +1,3 @@
+FAIL  4e failed AND overdue: both notices are shown, neither hides the other, and the successful-check date has not moved
+      got: ["failed","The latest check on 30 May 2027 could not be completed.",null,"Extinction-risk category: Critically Endangered. IUCN Red List, global assessment of African penguin (Spheniscus demersus), assessed 4 July 2024. Published 2024. Red List edition 2026-1. Checked by Mother Earth on 22 November 2026."]
+BREAK CAUGHT  overdue-hides-failed (at "4e"; 1 checks failed)

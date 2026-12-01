@@ -1,0 +1,5 @@
+animals-tab-ui plain | exit 0 | caught 0 | animals-tab-ui: 341 passed, 0 failed | 04:18:27-04:22:24 UTC
+animals-tab-ui as-sources-edited | exit 0 | caught 1 | BREAK CAUGHT  as-sources-edited (at "13e sources.html (assessment card)"; 13 che | 04:22:24-04:26:25 UTC
+animals-tab-ui as-sources-half-reverted | exit 0 | caught 1 | BREAK CAUGHT  as-sources-half-reverted (at "13e sources.html (assessment card)"; | 04:26:25-04:30:28 UTC
+animals-tab-ui ctx-sources-dropped | exit 0 | caught 1 | BREAK CAUGHT  ctx-sources-dropped (at "13e sources.html"; 12 checks failed) | 04:30:28-04:34:33 UTC
+DONE

@@ -1,0 +1,4 @@
+moon-lolapts-ui candidate | exit 0 | 125/125 passed | 04:34:44-04:36:13
+quakes-ships-status-ui candidate rerun | exit 1 | quakes-ships-status-ui: 123 passed, 1 failed | 04:36:13-04:36:41
+quakes-ships-status-ui MAIN 634374d | exit 1 | quakes-ships-status-ui: 123 passed, 1 failed | 04:36:44-04:37:10
+DONE

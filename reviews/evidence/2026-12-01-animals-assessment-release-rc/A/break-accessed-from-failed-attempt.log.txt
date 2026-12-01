@@ -1,0 +1,5 @@
+FAIL  4f after a failed attempt the citation still ends "Accessed on 22 November 2026", once: the failed attempt's date is not an access date
+      got: "Citation: King, S.R.B. & Moehlman, P.D. 2016. Equus quagga. The IUCN Red List of Threatened Species 2016: e.T41013A45172424. https://dx.doi.org/10.2305/IUCN.UK.2016-2.RLTS.T41013A45172424.en. Accessed on 1 March 2027. Assessment page."
+FAIL  4e failed AND overdue: both notices are shown, neither hides the other, and the successful-check date has not moved
+      got: ["failed overdue","The latest check on 30 May 2027 could not be completed.","This record’s check is overdue. It was due on 22 May 2027.","Extinction-risk category: Critically Endangered. IUCN Red List, global assessment of African penguin (Spheniscus demersus), assessed 4 July 2024. Published 2024. Red List edition 2026-1. Checked by Mother Earth on 22 November 2026."]
+BREAK CAUGHT  accessed-from-failed-attempt (at "4f"; 2 checks failed)

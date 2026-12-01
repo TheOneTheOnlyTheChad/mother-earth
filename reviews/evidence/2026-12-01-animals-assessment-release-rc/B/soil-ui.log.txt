@@ -1,0 +1,4 @@
+timing (SwiftShader, this container): switch on → drawn 117 ms; redraw ×5 10, 6, 7, 17, 7 ms; polygons 791
+isolation: 10 other requests aborted (gibs.earthdata.nasa.gov)
+
+soil-ui: 47 passed, 0 failed

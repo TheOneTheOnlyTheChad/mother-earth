@@ -1,0 +1,10 @@
+FAIL  2a false-killer-whale-hawaii-98364: the category sentence is the reviewed category, species, assessment date, publication wording, edition and check date, word for word
+      got: "Extinction-risk category: Near Threatened. IUCN Red List, global assessment of false killer whale (Pseudorca crassidens), assessed 23 July 2018. This version published 2018. Red List edition 2026-1. Checked by Mother Earth on 22 November 2026."
+FAIL  4c overdue: the day after the due date every block keeps its category and adds "This record’s check is overdue. It was due on 22 May 2027."
+      got: [["african-penguin-census","overdue","This record’s check is overdue. It was due on 22 May 2027."],["zebra-botswana-Z3866","overdue","This record’s check is overdue. It was due on 22 May 2027."],["white-shark-sa-118845","overdue","This record’s check is overdue. It was due on 22 May 2027."],["false-killer-whale-hawaii-98364","overdue","This record’s check is overdue. It was due on 22 May 2027."],["waved-albatross-galapagos-3275-30662","overdue","This record’s check is overdue. It was due on 22 May 2027."]]
+FAIL  5b the other four blocks are unaffected
+FAIL  6b a malformed record in a correctly pinned file (a category code, not the word): that block reads "Not available" with no category; the other four are shown
+      got: ["unavailable","Not available. This card’s assessment record could not be verified."]
+FAIL  6e a card with no record, and a card with two records, each read "Not available. No assessment record is filed for this card."; the rest are shown
+      got: ["Not available. No assessment record is filed for this card.","Not available. No assessment record is filed for this card."]
+BREAK CAUGHT  whale-this-version-2018 (at "2a"; 5 checks failed)

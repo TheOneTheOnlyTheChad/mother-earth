@@ -1,0 +1,84 @@
+/* Mother Earth — Animals release served-file manifest (animals-assessment-rc; release checklist rev 2.1 step 3a).
+ *
+ *   node phase1/animals/release_manifest.mjs --base <in-force manifest> --out <new manifest> [--candidate <commit>] [--verifier <file>]
+ *   node phase1/animals/release_manifest.mjs --base <in-force manifest> --out <new manifest> --check
+ *
+ * Run from the root of a clean export of the exact frozen candidate commit.
+ * Paths covered: every path of the in-force manifest (the reviewed Sun additions C manifest), every .html, .js and .css
+ * at the site root, and every file under assets/animals/. Expected values are read from this tree only.
+ * The output records, against the in-force manifest, which paths are added and which changed (old and new sha256).
+ * It never writes over the in-force manifest or any Moon or Sun record: --out must be a new path, and the script refuses
+ * an --out that equals --base or any existing file (except with --check, which only reads it).
+ * --check: exit 0 when --out equals this tree exactly (same paths, sizes, sha256, same changes), 1 otherwise.
+ * --verifier: also write a browser verifier that embeds the expected values from this manifest (not from the live site).
+ * No network, no writes outside --out and --verifier. */
+import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto';
+
+const arg = k => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
+const CHECK = process.argv.includes('--check');
+const BASE = arg('--base'), OUT = arg('--out'), CAND = arg('--candidate'), VER = arg('--verifier');
+if (!BASE || !OUT) { console.error('usage: --base <in-force manifest> --out <new manifest> [--candidate <commit>] [--verifier <file>] [--check]'); process.exit(2); }
+const root = process.cwd();
+if (path.resolve(OUT) === path.resolve(BASE)) { console.error('REFUSED: --out is the in-force manifest'); process.exit(2); }
+if (!CHECK && fs.existsSync(OUT)) { console.error('REFUSED: --out already exists; a manifest is written once, to a new path'); process.exit(2); }
+if (VER && fs.existsSync(VER)) { console.error('REFUSED: --verifier already exists'); process.exit(2); }
+
+const base = JSON.parse(fs.readFileSync(BASE, 'utf8'));
+const sha = b => crypto.createHash('sha256').update(b).digest('hex');
+const roots = fs.readdirSync(root).filter(f => /\.(html|js|css)$/.test(f) && fs.statSync(path.join(root, f)).isFile()).sort();
+const animals = fs.readdirSync(path.join(root, 'assets/animals')).filter(f => fs.statSync(path.join(root, 'assets/animals', f)).isFile()).sort().map(f => 'assets/animals/' + f);
+const order = [...base.files.map(f => f.path)];
+for (const p of [...roots, ...animals]) if (!order.includes(p)) order.push(p);
+const files = order.map(p => { const b = fs.readFileSync(path.join(root, p)); return { path: p, bytes: b.length, sha256: sha(b) }; });
+const was = new Map(base.files.map(f => [f.path, f]));
+const changes = {
+  added: files.filter(f => !was.has(f.path)).map(f => f.path),
+  changed: files.filter(f => was.has(f.path) && was.get(f.path).sha256 !== f.sha256).map(f => ({ path: f.path, was_sha256: was.get(f.path).sha256, now_sha256: f.sha256 })),
+  removed: base.files.filter(f => !order.includes(f.path)).map(f => f.path),
+};
+const man = {
+  note: 'Served-file manifest for the Animals conservation assessment card release candidate (animals-assessment-rc). Every path is fetched from the live site after release and must match byte for byte. It carries forward every path of the in-force manifest named in "base", adds the site-root files and the Animals data files, and lists every difference from the in-force manifest. The in-force manifest and every earlier Moon, Sun and Tides manifest are kept unchanged as their own records.',
+  site: base.site, candidate: CAND || null,
+  base: { path: BASE, sha256: sha(fs.readFileSync(BASE)), files: base.files.length },
+  root_page_files: roots.length, animals_data_files: animals.length, changes, files,
+};
+const text = JSON.stringify(man, null, 1) + '\n';
+if (CHECK) {
+  const have = JSON.parse(fs.readFileSync(OUT, 'utf8'));
+  const same = JSON.stringify(have.files) === JSON.stringify(files) && JSON.stringify(have.changes) === JSON.stringify(changes);
+  if (!same) { const hp = new Map(have.files.map(f => [f.path, f.sha256])); for (const f of files) if (hp.get(f.path) !== f.sha256) console.error('DIFFERENT  ' + f.path); console.log('NOT EQUAL'); process.exit(1); }
+  console.log(`equal: ${files.length} paths; added ${changes.added.length}, changed ${changes.changed.length}, removed ${changes.removed.length}`); process.exit(0);
+}
+fs.writeFileSync(OUT, text);
+const msha = sha(Buffer.from(text));
+console.log(`wrote ${OUT}: ${files.length} paths (${roots.length} root files, ${animals.length} Animals data files); added ${changes.added.length}, changed ${changes.changed.length}, removed ${changes.removed.length}; sha256 ${msha}`);
+if (VER) {
+  const exp = JSON.stringify(files.map(f => [f.path, f.bytes, f.sha256]));
+  const v = `/* Animals assessment card live verifier, written by phase1/animals/release_manifest.mjs from ${path.basename(OUT)} (sha256 ${msha}).
+ * Expected values come ONLY from that manifest, embedded below; nothing on the live site is used to choose or regenerate them.
+ * Run unchanged in a browser tab on ${base.site} after an approved deployment. No writes, no requests except the listed paths.
+ * It first fetches the manifest itself from the site and compares its sha256, then every path (bytes and sha256). */
+(async () => {
+  'use strict';
+  const SITE = ${JSON.stringify(base.site)}, MANIFEST = ${JSON.stringify(OUT)}, MANIFEST_SHA256 = ${JSON.stringify(msha)}, CANDIDATE = ${JSON.stringify(CAND || null)};
+  const FILES = ${exp};
+  const hex = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join('');
+  const started = new Date(), stamp = String(started.getTime()), results = [];
+  const get = async p => { const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 20000); try { const u = new URL(p, SITE); u.searchParams.set('animals-served-check', stamp); const r = await fetch(u.href, { cache: 'no-store', signal: ctl.signal }); return { status: r.status, ok: r.ok, b: new Uint8Array(await r.arrayBuffer()) }; } finally { clearTimeout(t); } };
+  let manifest_ok = false, manifest_error = null;
+  try { const m = await get(MANIFEST); manifest_ok = m.ok && (await hex(m.b)) === MANIFEST_SHA256; } catch (e) { manifest_error = String(e && e.message || e); }
+  for (const [p, bytes, expected] of FILES) {
+    try { const r = await get(p); const s = await hex(r.b); results.push({ path: p, status: r.status, bytes: r.b.length, sha256: s, ok: r.ok && r.b.length === bytes && s === expected }); }
+    catch (e) { results.push({ path: p, ok: false, error: String(e && e.message || e) }); }
+  }
+  const ended = new Date(), bad = results.filter(x => !x.ok);
+  const sast = d => new Intl.DateTimeFormat('en-ZA', { timeZone: 'Africa/Johannesburg', dateStyle: 'short', timeStyle: 'medium', hour12: false }).format(d) + ' SAST';
+  const report = { candidate: CANDIDATE, manifest: MANIFEST, manifest_sha256: MANIFEST_SHA256, manifest_ok, manifest_error, checked: results.length, ok: results.length - bad.length, bad,
+    started_sast: sast(started), ended_sast: sast(ended), started_utc: started.toISOString(), ended_utc: ended.toISOString(), results };
+  console.log(JSON.stringify(report, null, 2));
+  return report;
+})();
+`;
+  fs.writeFileSync(VER, v);
+  console.log(`wrote ${VER}: sha256 ${sha(Buffer.from(v))}`);
+}

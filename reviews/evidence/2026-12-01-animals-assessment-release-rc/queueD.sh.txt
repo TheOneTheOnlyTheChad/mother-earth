@@ -1,0 +1,11 @@
+#!/bin/bash
+while ! grep -q DONE /home/claude/runs/C/SUMMARY.txt 2>/dev/null; do sleep 20; done
+OUT=/home/claude/runs/D; mkdir -p $OUT
+export NODE_PATH=/opt/npm-tools/node_modules:/home/claude/spike/node_modules
+cd /home/claude/mother-earth
+st=$(date -u +%H:%M:%S); timeout 1800 node --no-warnings phase1/moon-lolapts-ui.test.cjs > $OUT/moon-lolapts-ui.candidate.log 2>&1; echo "moon-lolapts-ui candidate | exit $? | $(tail -n1 $OUT/moon-lolapts-ui.candidate.log|cut -c1-80) | $st-$(date -u +%H:%M:%S)" >> $OUT/SUMMARY.txt
+st=$(date -u +%H:%M:%S); timeout 1800 node --no-warnings phase1/quakes-ships-status-ui.test.cjs > $OUT/quakes-ships-status-ui.candidate-rerun.log 2>&1; echo "quakes-ships-status-ui candidate rerun | exit $? | $(tail -n1 $OUT/quakes-ships-status-ui.candidate-rerun.log|cut -c1-80) | $st-$(date -u +%H:%M:%S)" >> $OUT/SUMMARY.txt
+pkill -f "phase1/serve-core-on.py"; sleep 1; (cd /tmp/main-wt && python3 phase1/serve-core-on.py >/dev/null 2>&1 &); sleep 2
+st=$(date -u +%H:%M:%S); (cd /tmp/main-wt && timeout 1800 node --no-warnings phase1/quakes-ships-status-ui.test.cjs > $OUT/quakes-ships-status-ui.main.log 2>&1); echo "quakes-ships-status-ui MAIN 634374d | exit $? | $(tail -n1 $OUT/quakes-ships-status-ui.main.log|cut -c1-80) | $st-$(date -u +%H:%M:%S)" >> $OUT/SUMMARY.txt
+pkill -f "phase1/serve-core-on.py"; sleep 1; (cd /home/claude/mother-earth && python3 phase1/serve-core-on.py >/dev/null 2>&1 &)
+echo DONE >> $OUT/SUMMARY.txt

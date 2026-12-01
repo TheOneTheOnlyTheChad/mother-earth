@@ -1,0 +1,5 @@
+FAIL  2c false-killer-whale-hawaii-98364: the "what is shown" sentence is as reviewed
+      got: "This is not about the animal shown. The assessment covers the species worldwide; the journey is one tagged whale tracked in Hawaiian waters and the North Pacific to the east, 2013 to 2014. No assessment of this animal’s own stock exists."
+FAIL  2d false-killer-whale-hawaii-98364: the trend line says trend is not shown, and nothing in the block gives a trend, criteria, a regional or Green Status value, or says a stock assessment does not exist
+      got: ["Population trend: not shown here; see the assessment.",["No assessment of this animal’s own stock exists","of"]]
+BREAK CAUGHT  claims-no-stock-assessment (at "2c"; 2 checks failed)
