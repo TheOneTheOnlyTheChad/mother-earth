@@ -18,7 +18,7 @@
 
 | File | Change |
 |---|---|
-| `signals.html` | 10,683 → **13,007 B** (+2,324 B, budget ≤ 2,500 B). The catalogue entry 4 becomes a live link (`#sound`, "available: historical recording"). A section-4 shell: heading, tag, two short paragraphs, where-text, Open button, status line, credit. A ~760 B inline loader inserts `signals-sound.js?v=202612011530` with a **subresource-integrity pin** (`sha384-9mkL6LRw…Pb6`) only on Open. |
+| `signals.html` | 10,683 → **13,007 B** (+2,324 B, budget ≤ 2,500 B). The catalogue entry 4 becomes a live link (`#sound`, "available: historical recording"). A section-4 shell: heading, tag, two short paragraphs, where-text, Open button, status line, credit. A 956 B inline loader inserts `signals-sound.js?v=202612011530` with a **subresource-integrity pin** (`sha384-9mkL6LRw…Pb6`) only on Open. |
 | `signals-sound.js` | **new, 24,988 B** (budget ≤ 25,000 B). It is the whole section-4 panel; its styles are injected on load, so the initial CSS is unchanged. |
 | `signals.js`, `signals.css`, `style.css`, other pages | **byte-identical to main** |
 | `assets/signals/sound/` | `nrs11-20201115T120600Z-60s-R1.flac` (344,241 B, `1903d768…cd1fc`), `nrs11-20201115T120600Z-60s-grid-R1.png` (168,305 B, `40d91b49…ab0f`), `SOURCE.json` (6,794 B, `3c3186a7…f0ff`; a record, never fetched by the page) |
