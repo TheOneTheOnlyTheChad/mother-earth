@@ -41,6 +41,7 @@ The route is GPT's recommendation of one combined release, since C contains the 
   - Neither the workspace nor the Mac VM can reach github.io, so the file was rebuilt from the verifier's own expected table and the run's timestamps.
   - Its sha equals the sha of `JSON.stringify(report)` computed in the page, so it is the live report byte-for-byte.
 - **Summary:** `reviews/evidence/2026-12-01-sun-additions-ac-live-verification.json`.
+- **Close-out check** (02:56:29–02:56:33 UTC, after the page settled): live manifest fetched first, HTTP 200, 10,729 B, sha `be759658…4692` equal; then each of its 71 paths with no-store: **71/71 status 200 with bytes and sha equal**. Hub `collector_version` 0.6.25.
 - **GPT's independent live check** (`reviews/2026-12-01-sun-additions-ac-independent-live-check-gpt.md`, sha `fd09adf6…f608`, PASS, no rollback recommended):
   - The same unchanged verifier, run in Chrome: **71/71** at 04:43:26.987–04:43:52.567 SAST (02:43 UTC).
   - GPT confirmed the merge tree equals `bd81e54`, and that all 71 served blobs are unchanged through main `b458855`.

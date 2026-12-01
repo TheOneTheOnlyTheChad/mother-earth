@@ -4,6 +4,21 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 1 Dec 2026
 
+## 1 Dec 03:05 UTC (clock reading) — **Sun additions close-out: records, cleanup and handover; next programme Animals; overall Sun close-out still HELD for B**
+- GPT's independent live check filed unchanged: `reviews/2026-12-01-sun-additions-ac-independent-live-check-gpt.md` (`fd09adf6…f608`, PASS, 71/71 at 04:43:26–04:43:52 SAST; WISPR judged readable by eye; no rollback).
+- **B enquiry corrected from Gmail Sent headers (read by GPT):** original to `cjjoyce@princeton.edu` 30 Nov 19:36:30 SAST, bounced; replacement to `dmccomas@princeton.edu` 30 Nov 22:18:21 SAST, no reply recorded. The 02:31 entry's "Chad (1 Dec) … cjjoyce" wording was wrong and is superseded. Fixed in the release record §5, the B proposal and HANDOVER.
+- Close-out served check 02:56:29–02:56:33 UTC: live manifest sha `be759658…` first, then 71/71 (status, bytes, sha). Hub 0.6.25.
+- Records: checklist `docs/concepts/SUN-CHECKLIST.md` rev 2; START-HERE pointer and 1 Dec lessons; final RC runners `reviews/evidence/2026-12-01-sun-additions-ac-runners/`; review logs archived `reviews/evidence/2026-12-01-sun-additions-review-logs.tgz` (96 files, `13cee91c…1677`, no IS☉IS data).
+- **Handover: `reviews/2026-12-01-sun-handover-after-additions.md`** (Project `claude/HANDOVER-SUN.md`). It supersedes the 30 Nov handovers.
+- Cleanup:
+  - Branches `sun-wispr-rc`, `sun-temp-rc` and `sun-additions-assess` deleted on GitHub (tips in main); `sun-isois-proto` kept.
+  - Mac Downloads: 10 files, 14,629,715 B (all equal to `_source-data`).
+  - Mac `_review`: 151 files, 6,117,978 B (8,392 → 1,960 KB; B-private and the assessment packet kept).
+  - Empty `_to_delete` removed; `_sync-preserved` had nothing identical to git (102 kept).
+  - Project: 2 superseded Sun docs removed after reading.
+  - Mac mirror synced preserve-first from `1d35856`: 2,403 files, 16 updated, 51 new, 0 mismatches; preserve folder pruned (all 16 old copies in git).
+- Next: the next thread reads in, verifies and reports, then waits for Chad's go on Animals.
+
 ## 1 Dec 02:31 UTC (clock reading) — **RELEASED: Sun additions A + C live (merge `c9c565a` of `sun-wispr-rc` at `bd81e54`); live check 71/71 twice**
 - GPT's round 2 recheck PASS on A `752eb0c` and C `bd81e54`, recommending one combined release (C contains A). Filed unchanged with its pinned verifier on main `7a5cd07`: `reviews/2026-12-01-sun-additions-ac-r2-release-recheck-gpt.md` (`05c6c1c8…4d8e`), `reviews/2026-12-01-sun-additions-ac-live-verify-bd81e54.js` (`dc72771d…c9f9`). Both shas equal the Mac originals.
 - Chad: "Approve: release the radial proton temperature chart, selected-hour cursor fix and dated WISPR still from sun-wispr-rc at bd81e5453e026dd1b1ee4b0279ef7721687128bf to main, page only; no hub deployment."
