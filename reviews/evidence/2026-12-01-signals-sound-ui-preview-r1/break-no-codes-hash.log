@@ -1,0 +1,4 @@
+BREAK applied (pattern found): no-codes-hash
+FAIL 9 PNG decodes to other codes: fails cleanly {"st":"ready","why":"","audio":"ready","hidden":false,"empty":false,"btn":"Show the recording (3 files, about 0.54 MB)","btnHidden":true,"status":"Loaded: 60 s of sound and its spectrogram. Nothing plays until you press Play.","audios":1,"urls":{"made":1,"revoked":0}}
+note: 17a Back restored from the history cache: false
+signals-sound-ui: 85 passed, 1 failed

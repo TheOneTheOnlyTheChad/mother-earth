@@ -1,0 +1,4 @@
+BREAK applied (pattern found): early-unhide
+FAIL 15a while loading: the view is not exposed (hidden or invisible and inert), controls disabled, not hit-testable {"st":"loading","hidden":false,"vis":"visible","inert":false,"play":true,"stop":true,"vol":true,"hit":true,"btnHidden":false}
+note: 17a Back restored from the history cache: false
+signals-sound-ui: 85 passed, 1 failed

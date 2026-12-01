@@ -1,0 +1,5 @@
+BREAK applied (pattern found): no-hidden-pause
+FAIL 7a hidden page pauses playback and says so {"paused":false,"msg":"Playing: original recording, original speed, recorded digital level.","loop":true}
+FAIL 7b visible again: does not resume by itself 
+note: 17a Back restored from the history cache: false
+signals-sound-ui: 84 passed, 2 failed

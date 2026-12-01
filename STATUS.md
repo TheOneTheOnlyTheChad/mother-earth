@@ -4,6 +4,18 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 1 Dec 2026
 
+## 1 Dec 14:20 UTC (clock reading) — **SIGNALS section 4: GPT preview review REVISE (R1–R4) filed unchanged; preview R1 frozen at `1d35092` for GPT's recheck. Page only; not merged, not deployed; no hub change.** (page: none live; SIGNALS thread)
+- GPT review: `reviews/2026-12-01-signals-sound-ui-preview-review-gpt.md` (12,570 B, sha256 `0aeadba5…f46d`, equal to the Mac original).
+- **Fixes:**
+  - **R1:** audio readiness and the commit check the absolute 20 s clock; late audio becomes visual-only and is released.
+  - **R2:** the panel is prepared out of sight with its controls disabled, and exposed only at commit.
+  - **R3:** leaving the page resets to a truthful "Show the recording again", and the loader handles leaving mid-load.
+  - **R4:** a canvas-free text-only state built from the builder's 1 s summary, which is pinned in the module and checked against the grid.
+- **Checks at `1d35092`:** builder 69/0; `signals-sound-ui` 86/0 with 19 breaks caught; `signals-ui` 66/0; `signals-nav` 3,886/0; optional load 540,397 B (≤ 541,241).
+- **Module 27,851 B: over its 25,000 B budget;** a new module budget of ≤ 28,000 B is proposed and disclosed.
+- **Not exercised here:** a real back/forward-cache restore (headless Chromium reloads instead); covered deterministically, with a real recheck asked of GPT in Mac Chrome. GPT's 67/1 builder rerun differed only in `SOURCE.json` `build_environment`.
+- **Record:** `reviews/2026-12-01-signals-sound-ui-preview-r1.md`; evidence `reviews/evidence/2026-12-01-signals-sound-ui-preview-r1/`.
+
 ## 1 Dec 13:24 UTC (clock reading) — **SIGNALS section 4 (Underwater sound) branch preview ready for GPT review: `signals-sound-ui`, code frozen at `e1438cd`. Page only; not merged, not deployed; no hub change.** (page: none live; SIGNALS thread)
 - **Chad's go (1 Dec, his own line):** build the section 4 branch preview per assessment rev 2 with his D1–D8 and GPT's recheck build notes; branch from fresh main; page only; return the frozen preview for GPT review.
 - **Built:**

@@ -1,0 +1,121 @@
+{
+ "browser": "chromium 158.0.8127.88",
+ "w1280": {
+  "width": 1280,
+  "initial_requests": [
+   "signals.html",
+   "style.css?v=202612311100",
+   "signals.css?v=202612311000",
+   "signals.js?v=202612311000"
+  ],
+  "initial_bytes": 133445,
+  "optional": [
+   [
+    "signals-sound.js?v=202612011600",
+    200,
+    27851,
+    ""
+   ],
+   [
+    "assets/signals/sound/nrs11-20201115T120600Z-60s-R1.flac",
+    200,
+    344241,
+    ""
+   ],
+   [
+    "assets/signals/sound/nrs11-20201115T120600Z-60s-grid-R1.png",
+    200,
+    168305,
+    ""
+   ]
+  ],
+  "optional_bytes": 540397,
+  "click_to_ready_ms": 687,
+  "redraw_ms": 30,
+  "playback_10s": [
+   {
+    "ct": 0.923,
+    "cursor_err_px": -0.03
+   },
+   {
+    "ct": 1.926,
+    "cursor_err_px": -0.12
+   },
+   {
+    "ct": 2.93,
+    "cursor_err_px": -0.18
+   },
+   {
+    "ct": 3.934,
+    "cursor_err_px": -0.26
+   },
+   {
+    "ct": 4.939,
+    "cursor_err_px": -0.03
+   },
+   {
+    "ct": 5.945,
+    "cursor_err_px": -0.16
+   },
+   {
+    "ct": 6.949,
+    "cursor_err_px": -0.23
+   },
+   {
+    "ct": 7.953,
+    "cursor_err_px": -0.3
+   },
+   {
+    "ct": 8.957,
+    "cursor_err_px": -0.07
+   },
+   {
+    "ct": 9.96,
+    "cursor_err_px": -0.12
+   }
+  ],
+  "seek_45_5": {
+   "ct": 45.5,
+   "clock": "0:45.5 / 1:00.0",
+   "cursor_err_px": 0
+  },
+  "end": {
+   "ended": true,
+   "ct": 60,
+   "loop": false
+  }
+ },
+ "w390": {
+  "width": 390,
+  "initial_requests": [
+   "signals.html",
+   "style.css?v=202612311100",
+   "signals.css?v=202612311000",
+   "signals.js?v=202612311000"
+  ],
+  "initial_bytes": 133445,
+  "optional": [
+   [
+    "signals-sound.js?v=202612011600",
+    200,
+    27851,
+    ""
+   ],
+   [
+    "assets/signals/sound/nrs11-20201115T120600Z-60s-R1.flac",
+    200,
+    344241,
+    ""
+   ],
+   [
+    "assets/signals/sound/nrs11-20201115T120600Z-60s-grid-R1.png",
+    200,
+    168305,
+    ""
+   ]
+  ],
+  "optional_bytes": 540397,
+  "click_to_ready_ms": 429,
+  "redraw_ms": 29
+ }
+}

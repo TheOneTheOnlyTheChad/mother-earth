@@ -1,0 +1,25 @@
+sound-ui rc=0
+eager-load rc=1 fails=3
+no-hash rc=1 fails=2
+no-codes-hash rc=1 fails=1
+allow-reserved rc=1 fails=1
+raf-loop rc=1 fails=2
+no-hidden-pause rc=1 fails=2
+cursor-offset rc=1 fails=2
+audio-fails-all rc=1 fails=8
+late-revive rc=1 fails=1
+no-revoke rc=1 fails=4
+linear-axis rc=1 fails=9
+stop-no-reset rc=1 fails=2
+no-nocell rc=1 fails=1
+shared-deadline rc=1 fails=2
+late-adopt rc=1 fails=1
+early-unhide rc=1 fails=1
+no-leave-reset rc=1 fails=1
+no-text-fallback rc=1 fails=4
+no-summary-check rc=1 fails=1
+signals-ui rc=0
+signals-nav rc=0
+measure rc=0
+shots rc=0
+DONE

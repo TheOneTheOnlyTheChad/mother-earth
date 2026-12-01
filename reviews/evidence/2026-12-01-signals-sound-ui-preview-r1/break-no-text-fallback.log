@@ -1,0 +1,7 @@
+BREAK applied (pattern found): no-text-fallback
+FAIL 13a no canvas: text-only state, shown, no canvas element, honest unavailable-plot message [{"st":"failed","why":"the spectrogram image could not be decoded","audio":"none","hidden":true,"empty":true,"btn":"Try again","btnHidden":false,"status":"Couldn’t load the recording (the spectrogram image could not be decoded). Nothing is shown.","audios":0,"urls":{"made":0,"revoked":0}},""]
+FAIL 13b no canvas: the 60-row summary equals the pinned summary (time, UTC, frequency, level) 
+FAIL 13c no canvas: card, credit and limits present; sound playable but not playing {"rows":[],"canv":0,"read":"","card":"","vis":"visible"}
+FAIL 13d no canvas: Play plays the verified clip 
+note: 17a Back restored from the history cache: false
+signals-sound-ui: 82 passed, 4 failed

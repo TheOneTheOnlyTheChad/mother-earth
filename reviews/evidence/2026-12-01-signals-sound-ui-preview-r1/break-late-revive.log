@@ -1,0 +1,4 @@
+BREAK applied (pattern found): late-revive
+FAIL 11e audio ready after its generation was retired: not adopted, nothing kept {"st":"idle","why":"","audio":"none","hidden":true,"empty":true,"btn":"Show the recording again","btnHidden":false,"status":"Released when you left the page. Nothing is loaded or playing; open it again to reload.","audios":0,"urls":{"made":1,"revoked":2}}
+note: 17a Back restored from the history cache: false
+signals-sound-ui: 85 passed, 1 failed

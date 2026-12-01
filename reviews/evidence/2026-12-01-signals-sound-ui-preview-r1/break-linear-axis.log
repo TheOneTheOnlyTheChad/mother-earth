@@ -1,0 +1,12 @@
+BREAK applied (pattern found): linear-axis
+FAIL 3a pixel at cell r330 c416: the loudest overlapping code (159) in its colour [[62,72,135],[241,229,39],159]
+FAIL 3a pixel at cell r384 c448: the loudest overlapping code (63) in its colour [[49,102,141],[43,115,142],1]
+FAIL 3a pixel at cell r200 c100: the loudest overlapping code (43) in its colour [[71,40,118],[58,83,139],43]
+FAIL 3a pixel at cell r406 c0: the loudest overlapping code (84) in its colour [[46,110,142],[34,147,140],84]
+FAIL 3a pixel at cell r0 c583: the loudest overlapping code (36) in its colour [[65,63,131],[63,70,134],32]
+FAIL 3a pixel at cell r380 c300: the loudest overlapping code (84) in its colour [[61,75,136],[34,147,140],84]
+FAIL 3b time edges: a pixel no cell touches shows the no-cell stripes; a partly covered pixel shows its cell [[0,54,[42,119,142]],[1,54,[42,119,142]],[1102,-1,[17,22,31]],[1103,-1,[17,22,31]]]
+FAIL 3c no-cell strip below 12.2 Hz 
+FAIL 3d log axis: the 102.5 Hz row at its log position [167.09847737500434,78]
+note: 17a Back restored from the history cache: false
+signals-sound-ui: 77 passed, 9 failed

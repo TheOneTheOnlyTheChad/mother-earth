@@ -1,0 +1,5 @@
+BREAK applied (pattern found): raf-loop
+FAIL 2h no animation loop while idle 91
+FAIL 6c paused: loop off, no rAF [404,464]
+note: 17a Back restored from the history cache: false
+signals-sound-ui: 84 passed, 2 failed

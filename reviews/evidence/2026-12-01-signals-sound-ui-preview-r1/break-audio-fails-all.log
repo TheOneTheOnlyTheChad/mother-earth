@@ -1,0 +1,11 @@
+BREAK applied (pattern found): audio-fails-all
+FAIL 11a FLAC unsupported: visual-only, Play disabled, picture and table kept [{"st":"failed","why":"FLAC is not supported","audio":"none","hidden":true,"empty":true,"btn":"Try again","btnHidden":false,"status":"Couldn’t load the recording (FLAC is not supported). Nothing is shown.","audios":0,"urls":{"made":0,"revoked":0}},{"msg":"","rows":0}]
+FAIL 11b audio decode error: visual-only with reason {"st":"failed","why":"the audio could not be decoded","audio":"none","hidden":true,"empty":true,"btn":"Try again","btnHidden":false,"status":"Couldn’t load the recording (the audio could not be decoded). Nothing is shown.","audios":0,"urls":{"made":1,"revoked":1}}
+FAIL 11c stalled audio readiness: visual-only at the deadline (picture kept, not failed) {"st":"failed","why":"the audio did not become ready within 20 seconds","audio":"none","hidden":true,"empty":true,"btn":"Try again","btnHidden":false,"status":"Couldn’t load the recording (the audio did not become ready within 20 seconds). Nothing is shown.","audios":0,"urls":{"made":1,"revoked":1}}
+FAIL 11d a late canplay afterwards cannot revive audio {"st":"failed","why":"the audio did not become ready within 20 seconds","audio":"none","hidden":true,"empty":true,"btn":"Try again","btnHidden":false,"status":"Couldn’t load the recording (the audio did not become ready within 20 seconds). Nothing is shown.","audios":0,"urls":{"made":1,"revoked":1}}
+FAIL 16a late readiness (clock past 20 s, timer not yet run): visual-only, audio not adopted, released {"st":"failed","why":"the audio did not become ready within 20 seconds","audio":"none","hidden":true,"empty":true,"btn":"Try again","btnHidden":false,"status":"Couldn’t load the recording (the audio did not become ready within 20 seconds). Nothing is shown.","audios":0,"urls":{"made":1,"revoked":1}}
+note: 17a Back restored from the history cache: false
+FAIL 17c visual-only: state before leaving 
+FAIL 17e visual-only: Open again settles 
+FAIL 17e loading: Open again settles 
+signals-sound-ui: 78 passed, 8 failed
