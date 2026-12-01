@@ -4,7 +4,7 @@
  * Expected values come from the committed asset read here with Node, and from the source facts in the proposal
  * (19 Oct 19:10 maximum, 20 Oct 14:10 missing), not from the page's own code. Colours are recomputed here independently.
  * BREAK=<name> edits the served signals.js; the edit must apply (else exit 2) and the suite must fail:
- *   eager-load  no-hash  fill-gap (gap drawn as zeros)  no-gap-draw  colour-scale  period-peak  late-wins (no abort at the deadline and no token guards)  raf-loop */
+ *   eager-load  no-hash  fill-gap (missing half-hour turned into zeros)  no-gap-draw  colour-scale  period-peak  late-wins (no abort at the deadline and no token guards)  raf-loop */
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const BASE = process.argv[2] || 'http://127.0.0.1:8899', ROOT = path.join(__dirname, '..'), BREAK = process.env.BREAK || '';
 const ASSET_PATH = 'assets/signals/swell/ndbc41025-2026-10-18_24-R1.json';
@@ -13,7 +13,7 @@ const JS = fs.readFileSync(path.join(ROOT, 'signals.js'), 'utf8');
 const BREAKS = {
   'eager-load': ["openBtn.addEventListener('click', load);", "openBtn.addEventListener('click', load); load();"],
   'no-hash': ["if (await hex(buf) !== PIN) throw new Error('the file does not match its fingerprint');", ''],
-  'fill-gap': ["S.data.s.forEach((r, i) => { if (r === null) return; const [x0, x1] = span(i);", "S.data.s.forEach((r, i) => { if (r === null) r = new Array(46).fill(0); const [x0, x1] = span(i);"],
+  'fill-gap': ["S.data = a; S.state = 'ready';", "a.s = a.s.map(r => r || new Array(46).fill(0)); S.data = a; S.state = 'ready';"],
   'no-gap-draw': ["S.data.s.forEach((r, i) => { if (r !== null) return;", "S.data.s.forEach((r, i) => { if (true) return;"],
   'colour-scale': ['const LO = 0.01, HI = 50;', 'const LO = 0.1, HI = 20;'],
   'period-peak': ["row.forEach((v, j) => { m0 += v * S.data.bw[j]; if (v > best)", "row.forEach((v, j) => { m0 += v * S.data.bw[j]; if (S.axis === 'T') v = v * S.data.freq[j] * S.data.freq[j] * 1e6; if (v > best)"],
