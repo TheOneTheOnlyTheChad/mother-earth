@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 1 Dec 2026
 
+## 1 Dec 09:53 UTC (clock reading; main still `c05744c`) — **SIGNALS RC: GPT release review REVISE on R1 only (provenance of freeze `300efc0`); R1 answered, for GPT's bounded recheck. Candidate `c7a4016` unchanged; not merged, not deployed.** (page: none live; SIGNALS thread)
+- GPT review filed unchanged: `reviews/2026-12-01-signals-release-rc-review-gpt.md` (sha256 `d6828973…e498`). No application defect; content, Animals maintenance, 76-path manifest and verifier pass.
+- R1: `300efc03028c77d70f0dc1cdf0f24af922df4369` was the pre-amend maintenance commit (never pushed). Now on origin as `review/signals-rc-freeze-300efc0`, plus a bundle in the Mac packet. Diff to `c7a4016`: one break-definition line in `phase1/animals-tab-ui.test.cjs`.
+- Hash-stamped Animals rerun on detached clean `c7a4016`: 355/0; section-13 breaks 83/85 (same two stale as main). Record wording corrected (smoke-fixes assertions, moon-height input, lolapts staged-only, T1a/forced-CSS not clean). Record: `reviews/2026-12-01-signals-release-rc-r1.md`.
+
 ## 1 Dec 09:25 UTC (clock reading; main still `c05744c`) — **SIGNALS section 3 release candidate `c7a4016` on `signals-ui`, for GPT release review. Page only; not merged, not deployed.** (page: none live; SIGNALS thread)
 - **Chad's go (1 Dec):** prepare the RC (Sources section, REGISTER entry, narrow Animals pins, served-file manifest and verifier, final affected validation).
 - **Payload `3c68a96`:** `sources.html#signals-swell` and its shortcut; a Sources link on the Signals page; REGISTER NOAA NDBC 41025 entry (commercial use yes, public domain; review yearly); manifest `reviews/evidence/2026-12-01-signals-manifest.json` (76 paths, `26265457…7b27`); verifier `reviews/2026-12-01-signals-live-verify.js` (`409f24fe…90ac1`).
