@@ -199,6 +199,7 @@ Only needed if Chad asks for a test run.
   - tides-ui T1a, by design on any branch that edits `tides.html`;
   - tides-nav, superseded by signals-nav.
 - **Run alone:** `nature-context-ui` and `osmc-reliability-ui`.
+- **Sun suites and their pip setup** (sunpy, reproject, astropy, scipy, cdflib; staged `_source-data/sun-*` inputs): `reviews/2026-12-01-sun-handover-after-additions.md` §8.
 
 ## 9. Cleanup done at this close-out
 

@@ -4,6 +4,20 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 1 Dec 2026
 
+## 1 Dec 11:10 UTC (clock reading) — **SIGNALS close-out cleanup done.** (records only; page unchanged)
+- **Branches** (tips confirmed against main on full history first): deleted on GitHub via the branches page, then confirmed with `git ls-remote`:
+  - `signals-ui` (`be9defb`, in main);
+  - `signals-assess` (`8f14b0f`, in main);
+  - `review/signals-rc-freeze-300efc0` (`300efc0`, unmerged evidence ref; bundle in git at `217251d`).
+  - Local copies deleted too. The remote now has `main` plus the nine kept branches listed in the handover §9.
+- **Mac mirror** from main `217251d`, preserve-first: 2,451 tracked files (2,387 equal, 17 updated, 47 new); **0 mismatches after**. All 17 preserved old copies matched git blobs, so their preserve folder (3,021,451 B) was pruned. `_sync-preserved` holds 103 unique files. The `_source-data/signals-ndbc/` SHA256SUMS check passes (3 files). This commit's files are mirrored after it.
+- **Project:** 1,568,199 B before (limit 2,000,000). Removed after reading, each identical to its repo copy:
+  - the four preview-stage Signals docs (`claude/reviews/2026-12-01-signals-ui-preview.md`, `…-ui-r1r2-fix.md`, `…-ui-preview-review-gpt.md`, `…-ui-r1r2-recheck-gpt.md`);
+  - `claude/HANDOVER-SUN.md`, superseded by `claude/HANDOVER-SIGNALS.md`.
+
+  Added or updated: `claude/HANDOVER-SIGNALS.md`, `claude/concepts/SIGNALS-CHECKLIST.md`, the release record and the two new GPT reviews. Size after: in the close-out report to Chad.
+- Container: worktrees and scratch removed; tree clean.
+
 ## 1 Dec 10:58 UTC (clock reading) — **SIGNALS section 3 CLOSED OUT; handover written. Next: section 4 Underwater sound (docs-only assessment) and a CDIP retry with Chad's VPN on, each only on his go.** (page: signals.html unchanged; records only)
 - GPT reviews filed unchanged, sha equal to the Mac copies:
   - R1 recheck **PASS, R1 closed** (`reviews/2026-12-01-signals-release-rc-r1-recheck-gpt.md`, `245f46dc…c17d`; Mac file time 09:57:11 UTC, relayed after the release);

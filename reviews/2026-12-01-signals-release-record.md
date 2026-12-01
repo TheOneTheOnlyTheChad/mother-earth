@@ -83,8 +83,8 @@ Chronology, as recorded at the time:
 ## 6. Housekeeping and carried items
 
 - **Review ref.** `review/signals-rc-freeze-300efc0` served GPT's R1 recheck (PASS). It is an unmerged evidence ref. It is removed at close-out once its bundle (sha `8b4a5c68…8c34`) and hash evidence are preserved; see the close-out handover.
-- **Still not done:**
-  - The NDBC copies in the Mac `~/Downloads` (deleting them needs Chad's delete permission).
+- **Housekeeping status at close-out:**
+  - ~~The NDBC copies in the Mac `~/Downloads`~~: removed at close-out after hash checks against `_source-data/signals-ndbc/` (handover §9).
   - CDIP retry with the VPN (not a dependency).
 - **Animals.** The later Animals assessment refresh must integrate the then-current main, which now includes Signals navigation and Sources.
 
