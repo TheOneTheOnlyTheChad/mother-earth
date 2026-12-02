@@ -1,0 +1,4 @@
+BREAK applied (pattern found): budget-over
+FAIL 19a module within the preview budget (≤ 55,000 B; assessment estimate was 30,000 B) 64538
+signals-animals-ui: 97 passed, 1 failed (BREAK budget-over)
+rc=1

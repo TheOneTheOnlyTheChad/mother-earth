@@ -915,3 +915,54 @@ Common to all six: **licence CC BY 4.0**; **commercial use: with attribution** (
 - **Review cadence:** once a year (and before any rebuild), check that the source object's MD5 and the HMD files are unchanged and whether NCEI has published a newer calibration or version; keep the pinned bytes either way. Last checked: 1 Dec 2026.
 - **Not used:** Ocean Networks Canada (free account and API token required; a separate action, not taken); SanctSound and SoundCoop (not assessed further).
 - **Commercial use:** yes — NOAA's PAD Open Data Policy places no restrictions on use; not a Creative Commons licence; NCEI liability disclaimers apply; citation given as requested; no endorsement implied.
+
+## NOAA NCEI Passive Acoustic Data — SanctSound (NOAA ONMS and U.S. Navy) example sound clips: blue whale MB01_01 (and NOAA's 6× version), humpback whale song CI02_04, plainfin midshipman CI01_05, dolphins CI01_03 — SIGNALS section 5 "Animal calls" on `signals.html` — **observed; dated example clips, nominal 2018–2020 UTC (historical); release candidate, not live**
+- **Filed:** 2 Dec 2026, with the release candidate. Chad's go (2 Dec): "Accept P1: corrected 4 kHz blue-whale playback, and P2: a 55,000-byte module cap. Go: prepare the SIGNALS section 5 release candidate from passed preview 21d7d7c. Complete Sources, REGISTER, narrow Animals pins, frozen manifest, pinned verifier and affected checks. File GPT's recheck unchanged and return the exact candidate for release review. No merge, deployment or hub change."
+  - Assessment: `docs/concepts/SIGNALS-SECTION5-ASSESSMENT-AND-PROPOSAL.md` rev 2 (GPT recheck PASS: `reviews/2026-12-02-signals-section5-assessment-rev2-recheck-gpt.md`).
+  - Preview: `reviews/2026-12-02-signals-animals-ui-preview.md` and r1 (GPT recheck PASS: `reviews/2026-12-02-signals-animals-ui-preview-r1-recheck-gpt.md`).
+- **Source:** `https://storage.googleapis.com/storage/v1/b/noaa-passive-bioacoustic/o/<path>?alt=media&generation=<generation>` (anonymous). Fetched 2 Dec 2026, 03:10:13–03:11:36 UTC, in the browser pane; each object's provider MD5 and generation were read first and matched. 29 objects, 5,456,858 B in total, retained on the Mac at `_source-data/signals-animals/` with `CHECKPOINTS.md`, `SHA256SUMS` and `fetch-log.json`, and pinned in `phase1/signals/animals_step1_check.py`. The clips (under `sanctsound/products/sound_clips/`):
+  - `mb01/sanctsound_mb01_01_sound_clips/data/SanctSound_MB01_01_bluewhale_20181123T203257Z.wav`: 240,044 B, sha256 `bd7034562b6aa70cfc58f7438b3778c498653075ef3ed625a1408a857f4ede4f`, MD5 `Vm2wGPBa8atRo4CGksecew==`, generation 1685132354538573.
+  - The same folder's `…_6xSpeed.wav`: 40,224 B, `45e8ac4e16c60791fa3dbb49d7c0888fdb368b51c555b068cefe2c6541c613d1`, `bjrjtas+Y8xxNmUpxCROmA==`, generation 1685132354712069.
+  - `ci02/sanctsound_ci02_04_sound_clips/data/SanctSound_CI02_04_humpbackwhalesong_20200225T123154Z.wav`: 3,392,148 B, `f5eb549f196b57b34be0578474735d90b70e2ee89e9d81b94af83a38444a8d25`, `9LwhIseUEZW2sO4IgW477w==`, generation 1685132885715599.
+  - `ci01/sanctsound_ci01_05_sound_clips/data/SanctSound_CI01_05_plainfinmidshipman_20200607T041302Z.wav`: 496,886 B, `355fa7f24553b1c6b6434e8170dab7995fc42ea0029a044aa0f9b2c222bbb4d4`, `Y7c/bvh9BztUHcTGtq6APA==`, generation 1685132955579552.
+  - `ci01/sanctsound_ci01_03_sound_clips/data/SanctSound_CI01_03_dolphins_20190904T064203Z.wav`: 484,196 B, `2055b830dee23cf29b6e2400605f3b2277ab57b36e5a506d2920262479aa94db`, `Pfm5UeAL0LHWVZiCmjNu3A==`, generation 1685132974403375.
+  - Also retained and pinned: each deployment's clip metadata; the detection products for the same recorders (CSV, XML, metadata; context only); the deployment records (position, depth, quality); four calibration PDFs (read, not used); and the PAD policy PDF (`pad_fair_use.pdf`, sha256 `1e758b7672962c1497252f48f0340e32a94219a0a8fa5fb5f62e1c834d871efc`).
+- **Deployments (recorder positions, not animal positions):**
+  - MB01_01, Monterey Bay: hydrophone 115.5 m, sea floor 119 m, about 36.8 N 122.0 W.
+  - CI02_04, Channel Islands, west of San Miguel Island: 74 m, sea floor 77.5 m, about 34.1 N 120.5 W.
+  - CI01_05, off north Santa Rosa Island: 14.5 m, sea floor 18 m, about 34.0 N 120.1 W.
+  - CI01_03, the same site: 15.5 m, sea floor 19 m, about 34.0 N 120.1 W. NOAA's portal caption says Santa Barbara Island; the deployment record is used.
+  - Positions are rounded to 0.1° on the page.
+- **Labels and evidence:** labels are NOAA's, from the clip file names. Mother Earth identifies nothing. Same-recorder context, asserted by the builder but never drawn on the page:
+  - A: detector calls at −0.864 s and +51.36 s; the offset to the clip's strongest energy (39–50 s) is unresolved.
+  - B: analyst day-level presence on 25 Feb 2020.
+  - C: inside one hand-logged chorus interval.
+  - D: the automatic whistle detector marked hour 06 only; species not identified.
+- **Terms (verbatim):** NOAA "Fair Use of NOAA's Passive Acoustic Data, Algorithms and Documentation", PAD Open Data Policy (`https://www.ngdc.noaa.gov/mgg/pad/docs/pad_fair_use.pdf`, read in full and pinned): "In line with these policies, the PAD are nonproprietary, publicly available, and with no restrictions placed upon their use." The NCEI dataset pages carry use and distribution liability disclaimers and requested citations. This is not a Creative Commons licence, and none is claimed. The same policy as section 4's register entry.
+- **Credit (as requested):**
+  - "NOAA Office of National Marine Sanctuaries and U.S Navy. 2021. SanctSound Raw Passive Acoustic Data. NOAA National Centers for Environmental Information. https://doi.org/10.25921/saca-sp25".
+  - The four product citations: doi:10.25921/djfa-qy42, doi:10.25921/vnsq-1029, doi:10.25921/2tcn-qk55 and doi:10.25921/sr6c-cg03.
+  - All in full on the Sources page (`sources.html#signals-animals`) and in each recording's card on the page. The page credit line names SanctSound and links Sources & Details.
+  - No NOAA logo; derivatives labelled as Mother Earth's; no endorsement implied.
+- **Access:** public HTTPS (anonymous); no account, key, token, fee or contact. Visitors load only Mother Earth's static derivatives, lazily, on choosing a recording. There is no collector, schedule or hub route, and the page never fetches NOAA.
+- **Built:** by `phase1/signals/build_animals.py` (strict; `--check` reproduces the nine FLAC/PNG files and the module data block byte for byte, and `SOURCE.json` in its recorded environment), into `assets/signals/animals/`:
+  - `sa-a-bluewhale-mb01-20181123T203257Z-60s-play4k-R1.flac`: 121,976 B, `fc062c9527aeb0903f360ac4873a2f5c00fc30dc17142065222fd47a53a1e87d`.
+  - `sa-a6-bluewhale-mb01-20181123T203257Z-noaa6x-play4k-R1.flac`: 30,241 B, `099d0311bed32113049dd8b56dcc8ac135438b3a950d5288266b45cc21bfe293`.
+  - `sa-b-humpback-ci02-20200225T123154Z-35s-8k-R1.flac`: 383,639 B, `6c2cd4f92c75514e92cbb33d608d16e16f04f9f5045296b3afcea0b9c123dc05`.
+  - `sa-c-midshipman-ci01-20200607T041302Z-5s-R1.flac`: 121,262 B, `dcb66d4c6ddc0cfbb86dc9b8bbd985f99ea8736228adf86ec6eabff48ddcf20c`.
+  - `sa-d-dolphins-ci01-20190904T064203Z-5s-R1.flac`: 327,791 B, `14663e4bdfdd532a88f38bdb32170400635ebeada4e1f0383efd651296064ddb`.
+  - The grids: A 41,787 B `d99a257a…a1f7`, B 53,753 B `fd7e79b8…a923a2b`, C 12,046 B `b2c553ce…d0de6`, D 48,618 B `47bd1a13…62b`. Full hashes are on the Sources page and in `SOURCE.json`.
+  - `SOURCE.json`: a record, not read by the page.
+  - The module `signals-animals.js` (54,829 B; accepted cap 55,000 B, Chad 2 Dec), SRI-pinned in `signals.html`.
+  - Derivatives: B resampled 48 kHz → 8 kHz (gated filter; content above 4 kHz, about 0.07 % of the energy, removed). A and A6 doubled to 4 kHz for playback only (accepted P1, Chad 2 Dec; the tested Chromium refused 2 kHz; end-to-end level within 0.0001 dB of NOAA's files). C and D are lossless.
+- **Limits:**
+  - Relative levels only: NOAA's processing is undocumented, and peaks of −10 dBFS are consistent with normalisation. Not calibrated; not comparable between recordings or with section 4.
+  - Nominal UTC from the file names; absolute accuracy not established.
+  - Labels are NOAA's, with differing levels of context; dolphin species not identified; the animals' positions, numbers and distances are unknown.
+  - The blue whale recorder's 20–50 Hz band is "Compromised"; below 20 Hz, quality not stated.
+  - The 6× version carries content only to about 166.7 Hz, and its 21.45 dB loudness is an RMS estimate, not a NOAA setting.
+  - Other browser engines, phones, Safari and screen readers are not checked.
+- **Coverage:** four short clips from three recorders in two sanctuaries; not a regional picture, an abundance record or live.
+- **Review cadence:** once a year (and before any rebuild), check that the clip objects' MD5 and generations are unchanged and whether NCEI has replaced the products; keep the pinned bytes either way. Last checked: 2 Dec 2026.
+- **Not used:** the Watkins Marine Mammal Sound Database and Orcasound (enquiries sent by Chad; replies pending; no permission assumed); SanctSound detection times as page overlays (they do not align with the clips to the second).
+- **Commercial use:** yes. NOAA's PAD Open Data Policy places no restrictions on use; not a Creative Commons licence; NCEI liability disclaimers apply; citations given as requested; no endorsement implied.

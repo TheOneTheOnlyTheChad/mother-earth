@@ -1,0 +1,9 @@
+BREAK applied (pattern found): no-revoke
+FAIL 8a B: ready with its own two files; no second module request {"st":"ready","why":"","audio":"ready","rec":"B","variant":"orig","hidden":false,"empty":false,"status":"Loaded humpback whale song: 35.3 s of sound and its spectrogram. Nothing plays until you press Play.","audios":1,"urls":{"made":3,"revoked":0},"title":"Humpback whale song"}
+FAIL 8a C: ready with its own two files; no second module request {"st":"ready","why":"","audio":"ready","rec":"C","variant":"orig","hidden":false,"empty":false,"status":"Loaded plainfin midshipman (a fish chorus): 5.2 s of sound and its spectrogram. Nothing plays until you press Play.","audios":1,"urls":{"made":4,"revoked":0},"title":"Plainfin midshipman (a fish chorus)"}
+FAIL 8a D: ready with its own two files; no second module request {"st":"ready","why":"","audio":"ready","rec":"D","variant":"orig","hidden":false,"empty":false,"status":"Loaded dolphins (species not identified): 5.0 s of sound and its spectrogram. Nothing plays until you press Play.","audios":1,"urls":{"made":5,"revoked":0},"title":"Dolphins (species not identified)"}
+FAIL 9a pagehide: idle, nothing shown, no audio, every object URL revoked {"st":"idle","why":"","audio":"none","rec":null,"variant":"orig","hidden":true,"empty":true,"status":"Released when you left the page. Nothing is loaded or playing; choose a recording to load it again.","audios":0,"urls":{"made":6,"revoked":0}}
+FAIL 10c only B’s object URL alive {"made":2,"revoked":0}
+FAIL 11b A shown, then C fails: nothing of A or C left visible {"st":"failed","why":"spectrogram file: HTTP 500","audio":"none","rec":"C","variant":"orig","hidden":true,"empty":true,"status":"Couldn’t load plainfin midshipman (a fish chorus) (spectrogram file: HTTP 500). Nothing is shown. Choose it again to retry.","audios":0,"urls":{"made":1,"revoked":0}}
+signals-animals-ui: 92 passed, 6 failed (BREAK no-revoke)
+rc=1

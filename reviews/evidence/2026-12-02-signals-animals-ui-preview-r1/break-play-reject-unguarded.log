@@ -1,0 +1,3 @@
+BREAK applied (pattern found): play-reject-unguarded
+FAIL 20h a play() rejection from C that arrives after D opened does not write into D’s message {"msg":"Playback was blocked by the browser (NotAllowedError). Press Play again.","rec":"D"}
+signals-animals-ui: 107 passed, 1 failed (BREAK play-reject-unguarded)

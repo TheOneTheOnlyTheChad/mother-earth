@@ -1,0 +1,4 @@
+BREAK applied (pattern found): partial-panel
+FAIL 11c deadline passes while the panel is being prepared: failed, view hidden and empty {"st":"failed","why":"it took longer than 20 seconds","audio":"none","rec":"C","variant":"orig","hidden":false,"empty":false,"status":"Couldn’t load plainfin midshipman (a fish chorus) (it took longer than 20 seconds). Nothing is shown. Choose it again to retry.","audios":0,"urls":{"made":0,"revoked":0},"title":"Plainfin midshipman (a fish chorus)"}
+signals-animals-ui: 97 passed, 1 failed (BREAK partial-panel)
+rc=1

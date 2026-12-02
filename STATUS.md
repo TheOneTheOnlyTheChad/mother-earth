@@ -2,6 +2,51 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 2 Dec 2026
+
+## 2 Dec 05:50 UTC (clock reading) — **SIGNALS section 5: branch preview r1 for GPT recheck (answers GPT's preview REVISE R1–R4 and wording corrections). `signals-animals-ui`. Page only; not merged, not deployed; no hub change; no acquisition.** (page: none live; SIGNALS thread)
+- GPT preview review (REVISE) filed unchanged: `reviews/2026-12-02-signals-animals-ui-preview-review-gpt.md` (sha256 15aa2d05…, equal to the Mac copy). Chad relayed it with his REVISE.
+- Fixed:
+  - R1: the duplicate ×2 interpolation gain (+6.02 dB) is removed, with end-to-end gain, image, length and clipping gates; both blue whale playback files rebuilt.
+  - R2: the volume is applied to every audio element at creation and at every switch.
+  - R3: the 6× load is owned, cancellable and intent-checked; a stale play() rejection is silenced.
+  - R4: summary winners are chosen by unquantized PSD, pinned, and checked in the browser.
+  - The wording corrections (normalisation, the tested-Chromium scope, image suppression, shell costs).
+- Module 54,829 B (GPT's suggested cap is 55,000 B); all four + 6× + module 1,195,942 B.
+- Tests: suite 108/0, 23/23 breaks, builder 25/0. Record: `reviews/2026-12-02-signals-animals-ui-preview-r1.md`.
+- **P1/P2 remain Chad's decisions** (GPT recommends yes to both, with a 55 KB cap). The listening check is offered.
+
+## 2 Dec 04:48 UTC (clock reading) — **SIGNALS section 5 (Animal calls) branch preview ready for GPT review: `signals-animals-ui`. Page only; not merged, not deployed; no hub change; no additional acquisition.** (page: none live; SIGNALS thread)
+- **Chad's go (2 Dec, his own line):** build the section 5 branch preview per assessment rev 2, adopting GPT's D1–D9 recommendations and recheck build notes; all four recordings; relative levels; original plus NOAA's 6×; the specified 8 kHz humpback derivative; no detection overlays; separate lazy module; preserve section 4; one player across both; branch from fresh main.
+- **GPT's rev 2 recheck** (PASS for the assessment; three build notes) filed unchanged: `reviews/2026-12-02-signals-section5-assessment-rev2-recheck-gpt.md` (`33e3dec5…bf71`, equal to the Mac copy).
+- **Built:** `signals-animals.js` (52,533 B, lazy, SRI key 202612020600), ten assets in `assets/signals/animals/` (`build_animals.py`, `--check` byte-identical), section 5 shell + loader in `signals.html` (+3,145 B). Section 4 code, shared CSS and other pages unchanged.
+- **Tests:** `signals-animals-ui` 98/0 with 18/18 breaks caught (stale-adopt via the abort check; see record §6); `test_build_animals.py` 17/0; regressions `signals-sound-ui` 86/0, `signals-ui` 66/0, `signals-nav` 3,886/0 (catalogue checks 1c/1e maintained to include `#calls`). Animals suite pin move is RC work.
+- **Measured and flagged for Chad:** **P1** Chromium refuses audio at 2,000 samples/s (FLAC, WAV, Web Audio); blue-whale and NOAA 6× playback copies are doubled to 4,000 samples/s with a gated filter (flat to 950 Hz, ≤ −89.7 dB from 1 kHz), spectrogram still from NOAA's 2 kHz; +45,756 B. **P2** module 52,533 B vs the 30,000 B estimate. All four + 6× + module: 1,217,861 B, 10 requests.
+- **Record:** `reviews/2026-12-02-signals-animals-ui-preview.md`; evidence `reviews/evidence/2026-12-02-signals-animals-ui-preview/` (logs, screenshots, python-env). Not verified: other engines, phones, Safari/iOS, screen readers, listening by a person.
+
+## 2 Dec 03:38 UTC (clock reading) — **SIGNALS section 5: assessment rev 2 for GPT recheck (answers GPT's REVISE R1–R4, N1–N3). Branch `signals-animals-assess`. Nothing built, merged or deployed; no new download.** (page: none; SIGNALS thread)
+- **GPT review of rev 1** filed unchanged: `reviews/2026-12-02-signals-section5-assessment-review-gpt.md` (sha256 `5b50c23c241b029ed40b2d134a1c91fa8da79e189478d7da69504672e0e1fb8f`, equal to the Mac copy). REVISE before a build go; NOAA route viable; GPT reproduced every numerical result and verified 29/29. Chad relayed GPT's D1–D9 recommendations (all four recordings; relative levels; NOAA 6×; 8 kHz humpback; no marks; rounded location; separate module; shared axis); choices remain Chad's after the recheck.
+- **R1:** rev 1's size estimator (time filling, invented rows) withdrawn; display contract defined (real STFT cells, bin-union rows with max-pooling, no-cell edges, band states incl. "not in NOAA's clip" vs "removed by Mother Earth's resampling", quality indicators, codes 0/1/2–162/255, 163–254 refused); honest grids measured 156,210 B.
+- **R2:** peaks −9.997/−9.999/−9.999 dBFS reported as consistent with normalisation (procedure undocumented); 6× gain an estimated RMS ratio (21.45/21.20 dB); 6× represents original ≤ ~166.7 Hz; humpback filter specified (601-tap Kaiser β 8.6, fc 3.8 kHz; −61.3 dB at 4 kHz; ripple 0.0004 dB) and measured (mean-square −0.091 %; FLAC 383,639 B); scipy default (−6 dB at 4 kHz) not proposed.
+- **R3:** check script rev 2 pins all 29 objects + PAD policy and asserts the metadata relied on; evidence `reviews/evidence/2026-12-02-signals-animals-step1-check-rev2.json` (`4e6c2930…9c99`); rev 1 evidence kept.
+- **R4:** exact files, assets, builder, module/loader (one player across sections 4 and 5 with no change to `signals-sound.js`), Sources, REGISTER, Animals maintenance, manifest; budgets (all four + 6× + module 1,149,578 B, 10 requests); acceptance and 18 deliberate breaks.
+- **N1:** Mac verification of all 29 ran once after all fetches (03:14:05 UTC), not per file before each next fetch; appended to the Mac `CHECKPOINTS.md` (now sha256 `434f1679…4c19`). **N2:** Watkins and Orcasound enquiries sent by Chad (relayed in GPT's review), replies pending, no permission assumed. **N3:** wording.
+
+## 2 Dec 03:19 UTC (clock reading) — **SIGNALS section 5 (Animal calls): docs-only assessment rev 1 for GPT review, branch `signals-animals-assess`. Nothing built, merged or deployed; no hub change.** (page: none; SIGNALS thread)
+- **Chad's go (2 Dec, his own line):** "Go: download the bounded 29-file NOAA assessment set, approximately 5.5 MB, with exact paths, per-file checkpoints and hash checks. Address GPT's timing, identification, playback/bandwidth and location qualifications in the assessment. No build, merge, deployment or additional acquisition." GPT's four qualifications reached Claude only as this relay; **no GPT file was provided** (GPT folder checked).
+- **Source:** NOAA SanctSound exemplar sound clips (`noaa-passive-bioacoustic/sanctsound/products/sound_clips/`, 288 WAV), anonymous, NOAA PAD open-data policy (as section 4). Clip names carry NOAA's label; no per-clip method is published, so each label is checked against NOAA's detection product for the same deployment.
+- **Recommended:** A blue whale (MB01_01, 23 Nov 2018, 60 s; NOAA call detections at −0.864 s and +51.36 s), B humpback song (CI02_04, 25 Feb 2020, 35.3 s; analyst day present), C plainfin midshipman chorus (CI01_05, 7 Jun 2020, 5.2 s; inside the logged chorus 03:48–11:10), D dolphins, species not identified (CI01_03, 4 Sep 2019, 5.0 s; automated detector hour 06 present; optional).
+- **Findings:** NOAA normalised B, C, D to −10.00 dBFS peak and added +21.45 dB to its 6× blue whale file (resample 1/6, r 0.9945), so **levels are relative only**. Blue whale call energy 39–50 s vs detection at 51.36 s: **offset unexplained**. Portal places the dolphin clip at Santa Barbara Island; NCEI metadata puts CI01 off north Santa Rosa Island. Watkins excluded (no reposting); Orcasound CC BY-NC-SA not proposed; MBARI CC BY fallback.
+- **Retained sample:** Mac `_source-data/signals-animals/` (29 files, 5,456,858 B, fetched 03:10:13–03:11:36 UTC in the pane; NOAA MD5 and sha256 checked for every file; re-saves of two files recorded; `CHECKPOINTS.md`, `SHA256SUMS`, `fetch-log.json`). Not in git. Downloads copies (`sig5-*`) stay until close-out cleanup.
+- **Costs (not built):** audio 963,735 B lossless (A + NOAA 6× + B at 8 kHz + C + D); grids ≈ 216 KB estimated; per-recording lazy load, largest opening ≈ 482 KB.
+- **Reproduction:** `phase1/signals/animals_step1_check.py`; output `reviews/evidence/2026-12-02-signals-animals-step1-check.json` (`8e582a8f…01f8`).
+
+## 2 Dec 02:57 UTC (clock reading) — **SIGNALS section 5 (Animal calls): docs-only assessment started on Chad's go, branch `signals-animals-assess` from main `aae04b0`.** (page: none; SIGNALS thread)
+- **Orientation (1 Dec, this thread):** main `aae04b0` by `git ls-remote` at 16:43 UTC, clean tree; `7e2cc53` in its history and nothing served changed after it. Reviewed verifier (`35041c99…7337`, 10,725 B) fetched live and run unchanged in the browser pane 16:44:28–16:45:47 UTC: manifest gate true (12,149 B, `00cf2804…89cf`), **80/80, 0 bad**. Hub `/status` `collector_version` 0.6.25 at 16:44 UTC. Mac folders (Mother Earth, ChatGPT/Mother Earth, Downloads, ~/mother-earth) granted this session on Chad's approval.
+- **Records correction (appended, not rewritten):** the previous entry "1 Dec 16:50 UTC (clock reading)" sits in commit `aae04b0`, whose commit time is 16:40:49 UTC; the 16:50 label cannot be a reading taken before that commit.
+- **Chad's go (2 Dec, his own words after the brief):** "ok lets start" — for the section 5 docs-only assessment as briefed: a few source-identified, appropriately licensed marine recordings reusing section 4's player and spectrogram; exact recordings, identification evidence, rights, processing, costs and a bounded proposal for GPT review. **Tell Chad before any sample download.** No accounts, correspondence, purchases, hardware change, build, merge, deployment or hub change. The section 4 clip is never presented as a named species.
+- **VPN approach (Chad, 2 Dec):** VPN off; refused sites are listed for one retry through his VPN, recorded as such.
+
 # 1 Dec 2026
 
 ## 1 Dec 16:50 UTC (clock reading) — SIGNALS section 4 close-out: Mac mirror and Project results (records only)

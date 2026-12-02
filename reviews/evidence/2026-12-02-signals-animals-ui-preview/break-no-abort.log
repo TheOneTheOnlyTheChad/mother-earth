@@ -1,0 +1,4 @@
+BREAK applied (pattern found): no-abort
+FAIL 10b A’s in-flight requests were aborted [["https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap","net::ERR_FAILED"]]
+signals-animals-ui: 97 passed, 1 failed (BREAK no-abort)
+rc=1

@@ -1,0 +1,3 @@
+BREAK applied (pattern found): no-volume-inherit
+FAIL 20b 6× arrives: selected (still wanted); both elements at the slider’s 0.15, not 1.0 {"slider":0.15,"els":[0.15,1],"v":"x6","x6":"ready","orig":false,"clock":"0:00.0 / 0:10.0 played (original 0:00.0)","msg":"NOAA’s version: about 6× faster and 6× higher (a 42 Hz tone is heard near 253 Hz; 60 s play in 10 s). It carries the original’s content up to about 166.7 Hz only. It is also louder than the original (about 21 dB by an RMS estimate, not a known NOAA setting; NOAA’s processing i
+signals-animals-ui: 107 passed, 1 failed (BREAK no-volume-inherit)

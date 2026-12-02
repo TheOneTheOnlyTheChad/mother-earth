@@ -51,7 +51,7 @@
 |---|---|---|
 | 3 | Ocean swell | **done, live** (G0–G8) |
 | 4 | Underwater sound | **done, live** (S0–S9): merge `7e2cc53` of `437a362` |
-| 5 | Animal calls | **remaining — next, on Chad's go**: docs-only assessment of a few source-identified, appropriately licensed marine recordings, reusing section 4's player and spectrogram; the section 4 clip must not be presented as a named species (GPT, after the section 4 live check) |
+| 5 | Animal calls | **branch preview r1 for GPT recheck** (`signals-animals-ui`, record `reviews/2026-12-02-signals-animals-ui-preview-r1.md`): GPT's preview review REVISE (R1 gain +6 dB, R2 6× volume, R3 6× ownership, R4 summary winners) filed and fixed; suite 108/0, 23/23 breaks, builder 25/0. **P1 (4 kHz blue-whale playback) and P2 (module 54,829 B; GPT suggests a 55 KB cap) await Chad.** Not merged. |
 | 6 | Seismic | remaining; GPT's suggested order after §5: earthquake replay (EarthScope login required from 15 Dec 2026) |
 | 1 | Electromagnetic bands | remaining |
 | 10 | Solar frequencies | remaining |

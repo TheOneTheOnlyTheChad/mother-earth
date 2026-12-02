@@ -1,0 +1,4 @@
+BREAK applied (pattern found): allow-unused-code
+FAIL 11 grid holds unused code 200 (both pins moved): fails cleanly {"st":"failed","why":"the spectrogram does not match its summary","audio":"none","rec":"A","variant":"orig","hidden":true,"empty":true,"status":"Couldn’t load blue whale (the spectrogram does not match its summary). Nothing is shown. Choose it again to retry.","audios":0,"urls":{"made":0,"revoked":0}}
+FAIL 11 grid holds code 0 (both pins moved): fails cleanly {"st":"ready","why":"","audio":"ready","rec":"A","variant":"orig","hidden":false,"empty":false,"status":"Loaded blue whale: 60.0 s of sound and its spectrogram. Nothing plays until you press Play.","audios":1,"urls":{"made":1,"revoked":0},"title":"Blue whale"}
+signals-animals-ui: 106 passed, 2 failed (BREAK allow-unused-code)

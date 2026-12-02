@@ -1,0 +1,5 @@
+BREAK applied (pattern found): x6-unmapped
+FAIL 7b 6× playback: 10 s file; cursor at original time = played time × 6 {"ct":1.406154,"dur":10,"cur":24.4557,"w":1098,"clock":"0:01.4 / 1:00.0"}
+FAIL 7d a click in 6× mode seeks the 6× file to original time ÷ 6 [0,10]
+signals-animals-ui: 96 passed, 2 failed (BREAK x6-unmapped)
+rc=1
