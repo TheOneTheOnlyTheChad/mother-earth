@@ -4,6 +4,15 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 2 Dec 2026
 
+## 2 Dec 16:07 UTC (clock reading) — **SIGNALS section 6 close-out: records, branches, Mac cleanup** (records only)
+- **Live re-verified** 99/99 at 15:59:06–15:59:50 UTC (pinned verifier, run unchanged); hub 0.6.25 at 16:00:14 UTC. GPT files: 5/5 section 6 reviews sha-equal to the Mac copies.
+- **Records:** handover `reviews/2026-12-02-signals-handover-after-section6.md` (supersedes the section 5 handover, kept); checklist rev 10 (E15–E18); START-HERE section 6 pointer and nine lessons; release record §6 close-out addendum.
+- **Pre-amend sweep commit `e3fb685`** (never pushed) preserved: `~/Documents/Mother Earth/_preserved/signals-seismic-sweep-e3fb685.bundle` (`e069e323…42b8`, verified on the Mac).
+- **Branches:** `signals-seismic-ui` (`f5d77c5`) and `signals-seismic-assess` (`51fb612`) deleted on GitHub (branches page) and locally, both in main. Nine other-workstream branches kept (handover §9).
+- **Mac Downloads:** 7 files (633,558 B) removed, each sha-equal to `_source-data/signals-seismic/SHA256SUMS` (6/6 pass).
+- **GPT folder:** 5 section 6 packet folders (114 files, 5,272,530 B) removed; 104 matched git blobs; the 10 unique notes archived in `_preserved/gpt-packets-signals6-2026-12-02-unique-files.tgz` (7,685 B, `96663d9e…a1dd`, verified 10/10). GPT's 5 review files kept.
+- Mac mirror, `_sync-preserved`, Project and container results: next entry.
+
 ## 2 Dec 16:01 UTC (clock reading) — **SIGNALS section 6 (Seismic frequencies) LIVE: merge `6b6ec58` of candidate `6aa7ce4` on Chad's Approve line; page only; hub unchanged (0.6.25).**
 - **GPT release review: PASS**, filed unchanged: `reviews/2026-12-02-signals-seismic-release-rc-review-gpt.md` (`9b427cf4…6a3f`, equal to the Mac copy).
 - **Chad (his own line):** "Approve: release SIGNALS section 6, page only, by merging candidate 6aa7ce4718e30cebb9e7710578adb8430e03ec27 and pushing main." No hub deployment; no further blanket sweeps.

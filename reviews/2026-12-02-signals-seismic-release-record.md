@@ -79,3 +79,12 @@ The page was loaded fresh with a cache-busting query after Pages had published. 
 ## 5. Rollback
 
 `git revert -m 1 6b6ec58`, push, then verify against section 5's manifest (`reviews/evidence/2026-12-02-signals-animals-manifest.json`, 91 files, `54f9ac44…2ae0`) with `reviews/2026-12-02-signals-animals-live-verify.js`. Records commits need no revert.
+
+## 6. Close-out addendum (2 Dec 2026, appended; nothing above rewritten)
+
+- **Reviewed = approved = merged = deployed:** candidate `6aa7ce4` (tree `d3157bca…71ca`) = Chad's Approve line = merge `6b6ec58` (same tree) = the deployed page files (99/99 against the reviewed manifest, twice: 15:53:50 and 15:59:06 UTC). Hub 0.6.25 untouched (16:00:14 UTC).
+- **GPT files:** all five section 6 reviews are filed, each sha-equal to the Mac copy (checked at close-out).
+- **Pre-amend sweep commit:** `e3fb685` (never pushed; differs from `6aa7ce4` only in `phase1/animals-tab-ui.test.cjs`) is preserved as `~/Documents/Mother Earth/_preserved/signals-seismic-sweep-e3fb685.bundle` (2,640,040 B, sha256 `e069e32314763a1a07e705921c17e19da0bda8f80f01487879999d55e94642b8`, prerequisite `48dd5a8`), verified on the Mac.
+- **Branches:** `signals-seismic-ui` (`f5d77c5`) and `signals-seismic-assess` (`51fb612`) deleted on GitHub and locally after confirming both in main (0 ahead).
+- **Independent GPT live check:** not done (optional, checklist E17).
+- **Carried, not resolved:** everything in §4.

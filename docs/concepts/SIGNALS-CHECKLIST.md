@@ -1,6 +1,6 @@
 # SIGNALS programme checklist
 
-**Rev 9, 2 Dec 2026** (section 6 live; rev 8 was the release candidate; rev 7 was preview r1; rev 6 was the first preview; rev 5 was assessment rev 2; rev 4 was assessment rev 1; rev 3 was the section 5 close-out; rev 2 was the section 4 close-out, rev 1 the section 3 close-out). Statuses: done, closed, deferred, remaining, carried.
+**Rev 10, 2 Dec 2026** (section 6 closed out; rev 9 was section 6 live; rev 8 was the release candidate; rev 7 was preview r1; rev 6 was the first preview; rev 5 was assessment rev 2; rev 4 was assessment rev 1; rev 3 was the section 5 close-out; rev 2 was the section 4 close-out, rev 1 the section 3 close-out). Statuses: done, closed, deferred, remaining, carried.
 
 - Spec: `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md` (GPT, rev 1, filed unchanged).
 - Scope and order: `docs/concepts/SIGNALS-SCOPE-AND-SEQUENCE.md`.
@@ -86,6 +86,10 @@
 | E12 | Chad's Approve line (`6aa7ce4`); merge `6b6ec58` (tree equals the candidate's); pushed 15:51:37 UTC; verified 99/99 live twice; short live functional check | done | `reviews/2026-12-02-signals-seismic-release-record.md`; report `reviews/evidence/2026-12-02-signals-seismic-live-verify-report.json` |
 | E13 | Live finding: after a natural end the status line keeps "Playing the …" (the `ended` handler does not update `ss-pmsg`); wording only | **carried** (a fix changes the module: needs its own review and Approve) | release record §3 |
 | E14 | GPT's nonblocking `S.pool` retention after `clearView` | **carried** | GPT preview r1 recheck |
+| E15 | Close-out: live re-verified 99/99 (15:59 UTC); hub 0.6.25; branches deleted; Mac and Project cleanup; handover | done | `reviews/2026-12-02-signals-handover-after-section6.md` |
+| E16 | The pre-amend sweep commit `e3fb685` (never pushed) | **closed**: bundle in Mac `_preserved/` (`e069e323…42b8`, verified) | handover §2 |
+| E17 | Independent GPT live check of section 6 | **not done** (optional) | — |
+| E18 | Second engine, phones, Safari/iOS, screen readers, bfcache | **deferred** | release record §4 |
 | E4 | Authentication: EarthScope dataselect needs an account from 15 Dec 2026 (not a feature deadline; the build uses retained bytes; the anonymous AWS route may remain) | carried | assessment §3 |
 
 ## Programme sections (each chunk: assess → proposal → GPT → Chad's go → preview → GPT → RC → Chad's Approve line → release → records)
@@ -95,7 +99,7 @@
 | 3 | Ocean swell | **done, live** (G0–G8) |
 | 4 | Underwater sound | **done, live** (S0–S9): merge `7e2cc53` of `437a362` |
 | 5 | Animal calls | **done, live** (A0–A9): merge `42fe011` of `302a370` |
-| 6 | Seismic frequencies | **done, live** (E0–E12): merge `6b6ec58` of `6aa7ce4`; findings E13–E14 carried |
+| 6 | Seismic frequencies | **done, live, closed out** (E0–E16): merge `6b6ec58` of `6aa7ce4`; E13–E14 carried; E17 optional; E18 deferred |
 | 1 | Electromagnetic bands | remaining |
 | 10 | Solar frequencies | remaining |
 | 2 | Spectral fingerprints | remaining |
