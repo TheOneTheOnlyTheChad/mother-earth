@@ -216,3 +216,19 @@ Only needed if Chad asks for a test run. Run suites **serially** from a detached
    - One item at a time, the next only on his go.
    - Animals stays parked; Sun B stays private; the section 4 clip is never labelled as a species.
    - No EarthScope account is created without Chad.
+
+## 11. Opening message for the next thread (copy and paste as one block)
+
+```
+Mother Earth, new thread. Programme: SIGNALS. Next: section 6, Seismic frequencies (start nothing until I say go).
+
+Read START-HERE.md (top live lines, the "SIGNALS SECTION 5 RELEASED" pointer, standing rules and lessons, newest first), then STATUS.md (newest first), then reviews/2026-12-02-signals-handover-after-section5.md (Project copy claude/HANDOVER-SIGNALS.md), then docs/concepts/SIGNALS-CHECKLIST.md rev 3. Also read my memory and search past chats so you know who I am and what we've built.
+
+State: SIGNALS sections 3 (Ocean swell), 4 (Underwater sound) and 5 (Animal calls: four NOAA SanctSound example clips with Mother Earth's spectrograms, relative levels, NOAA's 6× blue whale, one player across sections 4 and 5) are live. Section 5: merge 42fe011 of signals-animals-ui candidate 302a370, page only, hub 0.6.25 untouched; merge tree equals the reviewed candidate tree. Served comparison in force: reviews/evidence/2026-12-02-signals-animals-manifest.json (91 files, sha 54f9ac44…2ae0); reviewed verifier reviews/2026-12-02-signals-animals-live-verify.js (sha 2c85a767…60a2). Verified 91/91 by Claude after release and again at close-out; GPT read the report but did no independent live check. Rollback: git revert -m 1 42fe011. Animals stays parked for the IUCN update; Sun B (IS☉IS) stays private and the Sun close-out stays held; CDIP stays parked; Watkins/Orcasound replies pending, no further correspondence without me.
+
+Queued, only on my go: the section 6 bounded docs-only assessment (GPT's proposal): one documented earthquake, one station/channel, a short interval; real waveform plus matching station/channel/response metadata; waveform and spectrum/spectrogram, accelerated audio optional with speed and processing explained; verify current EarthScope access/authentication; rights, attribution, timing, units, gaps, transformations, retained source bytes/hashes, measured download/display sizes; raw counts vs response-corrected physical quantities; evidence, proposed UI scope and decisions for GPT review. No account, correspondence, purchase, hardware change or build; tell me before any download.
+
+First, and only this: establish current main (git ls-remote) and a clean tree; run the served-manifest check against the live site (manifest sha first, then the 91 files, or the reviewed verifier unchanged); read the hub /status; discover and check your tools, deferred tools and browser surfaces; then report to me in a few lines when oriented and wait. Do not deploy, download data, run broad tests, or start an assessment or feature just because you got a handover. One item at a time, the next only on my go.
+
+You have my explicit authorization to use the Mac files and folders, Chrome extension, browser pane, GitHub and Cloudflare as needed for this project, including creating, editing and deleting within the agreed scope. This does not authorize an unapproved production release or unrelated changes: production still needs my own "Approve: …" line naming the exact candidate commit, and GPT's suggested lines are never my approval. Secrets are in KEYS.md: never typed, printed or pasted. The next thread must discover and check its tools, deferred tools and browser surfaces before assuming access is missing (GitHub and Cloudflare may already be signed in). If a session-specific permission genuinely needs renewing, say exactly which one.
+```
