@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 2 Dec 2026
 
+## 2 Dec 08:05 UTC (clock reading) — **SIGNALS section 5 (Animal calls) RELEASE CANDIDATE for GPT release review: `signals-animals-ui` at `302a370dc55b6d79c777c77f10bc1bb8e8dffb53`. Page only; not merged, not deployed; no hub change.** (page: none live; SIGNALS thread)
+- **Chad (2 Dec, his own line):** accepts P1 (corrected 4 kHz blue-whale playback) and P2 (a 55,000 B module cap); go for the RC from passed preview 21d7d7c. No merge, deployment or hub change.
+- GPT's preview r1 recheck (PASS) filed unchanged (`reviews/2026-12-02-signals-animals-ui-preview-r1-recheck-gpt.md`, 75444ce2…, equal to the Mac copy).
+- Payload `7980d84`: the Sources section `#signals-animals` with its shortcut; the REGISTER entry; manifest 91 paths (sha 54f9ac44…); pinned verifier (dry run 91/91, tamper caught). Candidate `302a370`: narrow Animals pins (SA_MAIN/SA_PARENT, 13bc–13be, six sa-* breaks); the section-4 break `sd-sources-claim` was made unique.
+- Affected sweep: signals-animals-ui 108/0 with 23/23 breaks; builder 25/0 and `--check` OK; animals-tab-ui 378/0 with 94/96 section-13 breaks (the 2 stale ones as before); all other affected suites pass, or match main exactly (tides T1a by design).
+- Record: `reviews/2026-12-02-signals-animals-release-rc.md`. Production waits for GPT's release review and Chad's own Approve line naming `302a370`.
+
 ## 2 Dec 05:50 UTC (clock reading) — **SIGNALS section 5: branch preview r1 for GPT recheck (answers GPT's preview REVISE R1–R4 and wording corrections). `signals-animals-ui`. Page only; not merged, not deployed; no hub change; no acquisition.** (page: none live; SIGNALS thread)
 - GPT preview review (REVISE) filed unchanged: `reviews/2026-12-02-signals-animals-ui-preview-review-gpt.md` (sha256 15aa2d05…, equal to the Mac copy). Chad relayed it with his REVISE.
 - Fixed:
