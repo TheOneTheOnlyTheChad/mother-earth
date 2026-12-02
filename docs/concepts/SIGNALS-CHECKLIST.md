@@ -51,7 +51,7 @@
 |---|---|---|
 | 3 | Ocean swell | **done, live** (G0–G8) |
 | 4 | Underwater sound | **done, live** (S0–S9): merge `7e2cc53` of `437a362` |
-| 5 | Animal calls | **remaining — next, on Chad's go**: docs-only assessment of a few source-identified, appropriately licensed marine recordings, reusing section 4's player and spectrogram; the section 4 clip must not be presented as a named species (GPT, after the section 4 live check) |
+| 5 | Animal calls | **assessment rev 1 for GPT review** (`docs/concepts/SIGNALS-SECTION5-ASSESSMENT-AND-PROPOSAL.md`, branch `signals-animals-assess`): four NOAA SanctSound exemplar clips (blue whale, humpback song, plainfin midshipman, dolphins species not identified), each backed by NOAA's own detection product; relative levels (clips normalised by NOAA); 29-file sample retained on the Mac; decisions D1–D9 open. No build. |
 | 6 | Seismic | remaining; GPT's suggested order after §5: earthquake replay (EarthScope login required from 15 Dec 2026) |
 | 1 | Electromagnetic bands | remaining |
 | 10 | Solar frequencies | remaining |

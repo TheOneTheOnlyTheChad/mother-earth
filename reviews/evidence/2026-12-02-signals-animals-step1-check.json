@@ -1,0 +1,375 @@
+{
+ "inputs": {
+  "SanctSound_MB01_01_bluewhale_20181123T203257Z.wav": "bd7034562b6aa70cfc58f7438b3778c498653075ef3ed625a1408a857f4ede4f",
+  "SanctSound_MB01_01_bluewhale_20181123T203257Z_6xSpeed.wav": "45e8ac4e16c60791fa3dbb49d7c0888fdb368b51c555b068cefe2c6541c613d1",
+  "SanctSound_CI02_04_humpbackwhalesong_20200225T123154Z.wav": "f5eb549f196b57b34be0578474735d90b70e2ee89e9d81b94af83a38444a8d25",
+  "SanctSound_CI01_05_plainfinmidshipman_20200607T041302Z.wav": "355fa7f24553b1c6b6434e8170dab7995fc42ea0029a044aa0f9b2c222bbb4d4",
+  "SanctSound_CI01_03_dolphins_20190904T064203Z.wav": "2055b830dee23cf29b6e2400605f3b2277ab57b36e5a506d2920262479aa94db",
+  "SanctSound_MB01_01_bluewhale.csv": "1238b894ec31acff20b8f5765d2be628120b339fdccf947ff5cd5ba188d52971",
+  "SanctSound_CI02_04_humpbackwhale_1d.csv": "2b80c8ed606abef0611842de9ead48cca378aca1cad1d9f4289072012c44dc63",
+  "SanctSound_CI01_05_plainfinmidshipman.csv": "d3268656c96090f89f1f282ec5b59681825e2a517c61e432a9804883163904ee",
+  "SanctSound_CI01_03_dolphins_1h.csv": "12aea59a78dcfa313d8ad315d6b1dd08e169100f5137974a9b0683c611f9f3c1"
+ },
+ "clips": {
+  "blue": {
+   "file": "SanctSound_MB01_01_bluewhale_20181123T203257Z.wav",
+   "nominal_start_utc": "2018-11-23T20:32:57+00:00",
+   "subtype": "PCM_16",
+   "sample_rate": 2000,
+   "samples": 120000,
+   "seconds": 60.0,
+   "peak_dbfs": -33.42,
+   "rms_dbfs": -44.1,
+   "dc_offset": 0.00537,
+   "clipped_samples": 0,
+   "welch_peak_hz": 42.0,
+   "band_energy_percent": {
+    "0-10": 2.12,
+    "10-50": 90.28,
+    "50-200": 2.28,
+    "200-1000": 5.32
+   },
+   "flac_bytes_native": 105487,
+   "grid_png_bytes_estimate": 50580,
+   "per_second_max_db_12_60hz": [
+    -64.5,
+    -67.1,
+    -61.2,
+    -63.3,
+    -64.2,
+    -64.8,
+    -66.0,
+    -67.0,
+    -67.5,
+    -69.1,
+    -69.5,
+    -69.5,
+    -68.6,
+    -70.1,
+    -66.2,
+    -67.4,
+    -69.3,
+    -67.9,
+    -69.8,
+    -70.5,
+    -69.7,
+    -70.3,
+    -69.2,
+    -70.5,
+    -69.6,
+    -67.7,
+    -66.1,
+    -68.9,
+    -66.9,
+    -66.0,
+    -64.6,
+    -66.9,
+    -63.7,
+    -69.0,
+    -67.1,
+    -68.0,
+    -67.7,
+    -67.8,
+    -68.2,
+    -53.7,
+    -46.5,
+    -46.4,
+    -46.8,
+    -46.3,
+    -45.5,
+    -44.5,
+    -44.5,
+    -44.8,
+    -44.8,
+    -45.7,
+    -48.0,
+    -64.0,
+    -62.8,
+    -64.2,
+    -67.9,
+    -69.0,
+    -67.7,
+    -69.1,
+    -70.1,
+    -68.1
+   ],
+   "noaa_detection_offsets_s": [
+    -0.864,
+    51.36
+   ],
+   "spectral_peaks_hz_below_120": [
+    0.5,
+    3.9,
+    14.4,
+    20.8,
+    28.1,
+    42.2,
+    56.2,
+    57.4
+   ],
+   "noaa_6x_file": {
+    "sample_rate": 2000,
+    "samples": 20000,
+    "seconds": 10.0,
+    "peak_dbfs": -12.41,
+    "relation_to_original": {
+     "every_6th_sample": {
+      "r": 0.9667,
+      "gain_db": 21.2
+     },
+     "resample_poly_1_6": {
+      "r": 0.9945,
+      "gain_db": 21.45
+     }
+    },
+    "flac_bytes": 25189
+   }
+  },
+  "humpback": {
+   "file": "SanctSound_CI02_04_humpbackwhalesong_20200225T123154Z.wav",
+   "nominal_start_utc": "2020-02-25T12:31:54+00:00",
+   "subtype": "PCM_16",
+   "sample_rate": 48000,
+   "samples": 1695915,
+   "seconds": 35.3316,
+   "peak_dbfs": -10.0,
+   "rms_dbfs": -27.41,
+   "dc_offset": -0.00175,
+   "clipped_samples": 0,
+   "welch_peak_hz": 243.0,
+   "band_energy_percent": {
+    "0-10": 0.0,
+    "10-50": 0.0,
+    "50-200": 1.86,
+    "200-1000": 92.2,
+    "1000-4000": 5.87,
+    "4000-12000": 0.03,
+    "12000-24000": 0.03
+   },
+   "flac_bytes_native": 1754004,
+   "grid_png_bytes_estimate": 70183,
+   "per_second_max_db_100_1000hz": [
+    -44.6,
+    -40.2,
+    -34.9,
+    -33.3,
+    -37.9,
+    -41.9,
+    -33.5,
+    -37.7,
+    -43.7,
+    -42.0,
+    -34.0,
+    -29.3,
+    -30.5,
+    -43.8,
+    -44.9,
+    -44.7,
+    -40.0,
+    -39.4,
+    -46.9,
+    -46.0,
+    -44.2,
+    -44.0,
+    -46.2,
+    -47.1,
+    -31.3,
+    -31.9,
+    -44.6,
+    -47.4,
+    -46.4,
+    -43.7,
+    -29.7,
+    -25.1,
+    -26.8,
+    -39.5,
+    -32.2,
+    -41.2
+   ],
+   "noaa_day_row": [
+    [
+     "2020-02-25T00:00:00",
+     1
+    ]
+   ],
+   "flac_bytes_8khz": 384006,
+   "flac_bytes_16khz": 639488
+  },
+  "midshipman": {
+   "file": "SanctSound_CI01_05_plainfinmidshipman_20200607T041302Z.wav",
+   "nominal_start_utc": "2020-06-07T04:13:02+00:00",
+   "subtype": "PCM_16",
+   "sample_rate": 48000,
+   "samples": 248276,
+   "seconds": 5.1724,
+   "peak_dbfs": -10.0,
+   "rms_dbfs": -26.5,
+   "dc_offset": -0.00217,
+   "clipped_samples": 0,
+   "welch_peak_hz": 98.0,
+   "band_energy_percent": {
+    "0-10": 0.0,
+    "10-50": 0.0,
+    "50-200": 43.03,
+    "200-1000": 52.97,
+    "1000-4000": 4.0,
+    "4000-12000": 0.0,
+    "12000-24000": 0.0
+   },
+   "flac_bytes_native": 121262,
+   "grid_png_bytes_estimate": 47022,
+   "spectral_peaks_hz_below_1200": [
+    98.0,
+    199.0,
+    293.0,
+    402.0,
+    487.0
+   ],
+   "noaa_interval_containing_clip": [
+    [
+     "2020-06-07 03:48:17.500000+00:00",
+     "2020-06-07 11:09:43.500000+00:00",
+     1
+    ]
+   ]
+  },
+  "dolphins": {
+   "file": "SanctSound_CI01_03_dolphins_20190904T064203Z.wav",
+   "nominal_start_utc": "2019-09-04T06:42:03+00:00",
+   "subtype": "PCM_16",
+   "sample_rate": 48000,
+   "samples": 241984,
+   "seconds": 5.0413,
+   "peak_dbfs": -10.0,
+   "rms_dbfs": -25.88,
+   "dc_offset": 0.02995,
+   "clipped_samples": 0,
+   "welch_peak_hz": 6058.0,
+   "band_energy_percent": {
+    "0-10": 0.0,
+    "10-50": 0.02,
+    "50-200": 0.01,
+    "200-1000": 0.05,
+    "1000-4000": 0.5,
+    "4000-12000": 71.26,
+    "12000-24000": 28.16
+   },
+   "flac_bytes_native": 327791,
+   "grid_png_bytes_estimate": 47954,
+   "frames": 471,
+   "frames_peak_15db_above_frame_median": 471,
+   "peak_freq_range_hz_strong_frames": [
+    3703,
+    17437
+   ],
+   "persistent_lines_hz": [],
+   "median_abs_peak_step_hz_between_strong_frames": 46.875,
+   "noaa_hour_rows_2019_09_04": [
+    [
+     "2019-09-04T00:00:00.000Z",
+     0
+    ],
+    [
+     "2019-09-04T01:00:00.000Z",
+     0
+    ],
+    [
+     "2019-09-04T02:00:00.000Z",
+     0
+    ],
+    [
+     "2019-09-04T03:00:00.000Z",
+     0
+    ],
+    [
+     "2019-09-04T04:00:00.000Z",
+     0
+    ],
+    [
+     "2019-09-04T05:00:00.000Z",
+     0
+    ],
+    [
+     "2019-09-04T06:00:00.000Z",
+     1
+    ],
+    [
+     "2019-09-04T07:00:00.000Z",
+     0
+    ],
+    [
+     "2019-09-04T08:00:00.000Z",
+     0
+    ],
+    [
+     "2019-09-04T09:00:00.000Z",
+     0
+    ],
+    [
+     "2019-09-04T10:00:00.000Z",
+     0
+    ],
+    [
+     "2019-09-04T11:00:00.000Z",
+     0
+    ],
+    [
+     "2019-09-04T12:00:00.000Z",
+     0
+    ],
+    [
+     "2019-09-04T13:00:00.000Z",
+     0
+    ],
+    [
+     "2019-09-04T14:00:00.000Z",
+     0
+    ],
+    [
+     "2019-09-04T15:00:00.000Z",
+     0
+    ],
+    [
+     "2019-09-04T16:00:00.000Z",
+     0
+    ],
+    [
+     "2019-09-04T17:00:00.000Z",
+     0
+    ],
+    [
+     "2019-09-04T18:00:00.000Z",
+     0
+    ],
+    [
+     "2019-09-04T19:00:00.000Z",
+     0
+    ],
+    [
+     "2019-09-04T20:00:00.000Z",
+     0
+    ],
+    [
+     "2019-09-04T21:00:00.000Z",
+     0
+    ],
+    [
+     "2019-09-04T22:00:00.000Z",
+     0
+    ],
+    [
+     "2019-09-04T23:00:00.000Z",
+     0
+    ]
+   ]
+  }
+ },
+ "environment": {
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pandas": "3.0.5",
+  "soundfile": "0.14.0",
+  "libsndfile": "1.2.2",
+  "Pillow": "13.0.0"
+ }
+}
