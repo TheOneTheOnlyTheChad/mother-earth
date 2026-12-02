@@ -4,6 +4,15 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 2 Dec 2026
 
+## 2 Dec 16:01 UTC (clock reading) — **SIGNALS section 6 (Seismic frequencies) LIVE: merge `6b6ec58` of candidate `6aa7ce4` on Chad's Approve line; page only; hub unchanged (0.6.25).**
+- **GPT release review: PASS**, filed unchanged: `reviews/2026-12-02-signals-seismic-release-rc-review-gpt.md` (`9b427cf4…6a3f`, equal to the Mac copy).
+- **Chad (his own line):** "Approve: release SIGNALS section 6, page only, by merging candidate 6aa7ce4718e30cebb9e7710578adb8430e03ec27 and pushing main." No hub deployment; no further blanket sweeps.
+- **Merge:** main reconfirmed `48dd5a8` at 15:51:30; merge `6b6ec58` (`--no-ff`, parents `48dd5a8` + `6aa7ce4`), **tree `d3157bca…` equal to the candidate's**; pushed, seen at 15:51:37. Records merge `b2c3e07` (branch records `f5d77c5`; no page file).
+- **Live:** pinned verifier fetched live (200, 13,348 B, `719bdb7d…5916`) and run unchanged: **99/99** at 15:53:50–15:54:28 and again **99/99** at 15:59:06–15:59:50; manifest gate true (`d66b56a2…9619`). Report `reviews/evidence/2026-12-02-signals-seismic-live-verify-report.json`.
+- **Functional (real clicks):** nothing fetched before Open; Open = 5 requests, ready; full ×800 Play/Stop; excerpt +1 request, volume 0.3 inherited, 01:28:40 → 01:38:00; counts +1 request, labelled; −200 to −60 dB legend and pooled-pixel readout; one player across sections 4/5/6; Sources `#signals-seismic`.
+- **Live finding (carried, checklist E13):** after a natural end the status line keeps "Playing the …" (wording only).
+- **Record:** `reviews/2026-12-02-signals-seismic-release-record.md`; checklist rev 9; START-HERE live line; REGISTER header live. Rollback `git revert -m 1 6b6ec58`.
+
 ## 2 Dec 15:39 UTC (clock reading) — **SIGNALS section 6 release candidate for GPT release review: `6aa7ce4` (payload `9ccf1f4` + Animals-suite maintenance). `signals-seismic-ui`. Page only; not merged, not deployed; no hub change; no acquisition.**
 - **GPT preview r1 recheck** (PASS; R1–R3 closed, P1 complete) filed unchanged: `reviews/2026-12-02-signals-seismic-ui-preview-r1-recheck-gpt.md` (`856c8ece…8593`, equal to the Mac copy). **Chad (his own lines):** P2 accepts the 55,000 B module cap; the 210,000 B first-open cap retained; go: RC with Animals pins, manifest, pinned verifier and full affected checks; no merge or deployment.
 - **Payload `9ccf1f4`:** REGISTER entry completed (release candidate, not live; inputs and derivatives with full sha256; CC BY 4.0; yearly review); Sources Files paragraph; served manifest **99 paths** (`d66b56a2…9619`); pinned verifier (`719bdb7d…5916`; dry run 99/99, one-byte tamper caught). Module, assets, `signals.html` and builder byte-identical to the passed preview.

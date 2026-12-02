@@ -1,6 +1,6 @@
 # SIGNALS programme checklist
 
-**Rev 8, 2 Dec 2026** (section 6 release candidate for GPT release review; rev 7 was preview r1; rev 6 was the first preview; rev 5 was assessment rev 2; rev 4 was assessment rev 1; rev 3 was the section 5 close-out; rev 2 was the section 4 close-out, rev 1 the section 3 close-out). Statuses: done, closed, deferred, remaining, carried.
+**Rev 9, 2 Dec 2026** (section 6 live; rev 8 was the release candidate; rev 7 was preview r1; rev 6 was the first preview; rev 5 was assessment rev 2; rev 4 was assessment rev 1; rev 3 was the section 5 close-out; rev 2 was the section 4 close-out, rev 1 the section 3 close-out). Statuses: done, closed, deferred, remaining, carried.
 
 - Spec: `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md` (GPT, rev 1, filed unchanged).
 - Scope and order: `docs/concepts/SIGNALS-SCOPE-AND-SEQUENCE.md`.
@@ -81,8 +81,11 @@
 | E9 | Preview r1 (targeted tests failing on `f526aff`: 23/53; r1 53/53; UI 71/71; breaks 24/24 + 7 targeted; builder 23/23; regressions pass) | done | `reviews/2026-12-02-signals-seismic-ui-preview-r1.md` |
 | E9a | GPT preview r1 recheck: PASS, R1–R3 closed, P1 complete | done; filed unchanged | `reviews/2026-12-02-signals-seismic-ui-preview-r1-recheck-gpt.md` (`856c8ece…8593`) |
 | E10 | P2 module cap | done: Chad accepted 55,000 B and retained the 210,000 B first-open cap (2 Dec) | RC record §7 |
-| E11 | Release candidate `6aa7ce4` (payload `9ccf1f4`: REGISTER, Sources Files paragraph, manifest 99 paths, pinned verifier; Animals pins 13bf–13bh, 390/0, breaks 100/102; full affected sweep with main baselines) | done, **for GPT release review** | `reviews/2026-12-02-signals-seismic-release-rc.md` |
-| E12 | Chad's own Approve line naming the exact candidate; merge, deploy, live verification | **Chad** | — |
+| E11 | Release candidate `6aa7ce4` (payload `9ccf1f4`: REGISTER, Sources Files paragraph, manifest 99 paths, pinned verifier; Animals pins 13bf–13bh, 390/0, breaks 100/102; full affected sweep with main baselines) | done | `reviews/2026-12-02-signals-seismic-release-rc.md` |
+| E11a | GPT release review: PASS | done; filed unchanged | `reviews/2026-12-02-signals-seismic-release-rc-review-gpt.md` (`9b427cf4…6a3f`) |
+| E12 | Chad's Approve line (`6aa7ce4`); merge `6b6ec58` (tree equals the candidate's); pushed 15:51:37 UTC; verified 99/99 live twice; short live functional check | done | `reviews/2026-12-02-signals-seismic-release-record.md`; report `reviews/evidence/2026-12-02-signals-seismic-live-verify-report.json` |
+| E13 | Live finding: after a natural end the status line keeps "Playing the …" (the `ended` handler does not update `ss-pmsg`); wording only | **carried** (a fix changes the module: needs its own review and Approve) | release record §3 |
+| E14 | GPT's nonblocking `S.pool` retention after `clearView` | **carried** | GPT preview r1 recheck |
 | E4 | Authentication: EarthScope dataselect needs an account from 15 Dec 2026 (not a feature deadline; the build uses retained bytes; the anonymous AWS route may remain) | carried | assessment §3 |
 
 ## Programme sections (each chunk: assess → proposal → GPT → Chad's go → preview → GPT → RC → Chad's Approve line → release → records)
@@ -92,7 +95,7 @@
 | 3 | Ocean swell | **done, live** (G0–G8) |
 | 4 | Underwater sound | **done, live** (S0–S9): merge `7e2cc53` of `437a362` |
 | 5 | Animal calls | **done, live** (A0–A9): merge `42fe011` of `302a370` |
-| 6 | Seismic frequencies | **branch preview for GPT review** (E0–E7 above); RC and release only on Chad's go |
+| 6 | Seismic frequencies | **done, live** (E0–E12): merge `6b6ec58` of `6aa7ce4`; findings E13–E14 carried |
 | 1 | Electromagnetic bands | remaining |
 | 10 | Solar frequencies | remaining |
 | 2 | Spectral fingerprints | remaining |
