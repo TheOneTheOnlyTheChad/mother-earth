@@ -1,0 +1,759 @@
+{
+ "script": "phase1/signals/seismic_step1_check.py rev 2",
+ "break": null,
+ "environment": {
+  "python": "3.13.18",
+  "obspy": "1.5.2",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "soundfile": "0.14.0",
+  "libsndfile": "1.2.2",
+  "pillow": "13.0.0"
+ },
+ "inputs": {
+  "II.SUR.00.BHZ.2023-02-06T011500-021500.mseed": {
+   "bytes": 155648,
+   "sha256": "07935432701eef7db110e112cc560a1262fab3c84508c07ccf71fe28143cae4b"
+  },
+  "II.SUR.00.BHZ.2023-02-06.response.xml": {
+   "bytes": 12238,
+   "sha256": "9133d27edd058a091245c6e6543b562ca946ac847dc527033e3631701373127a"
+  },
+  "usgs-us6000jllz.geojson": {
+   "bytes": 90716,
+   "sha256": "13361ad7cd54e6df126be8aa82030e7bf823e2175a7502c1aee0e687e2925baa"
+  },
+  "usgs-sequence-M5-20230206T0100-0330.geojson": {
+   "bytes": 6366,
+   "sha256": "9691c567aaead3544e192bb90b38896880ef65aba35e16794185bbd4c239391d"
+  }
+ },
+ "miniseed_records": {
+  "count": 38,
+  "record_length": [
+   "4096"
+  ],
+  "encoding": [
+   "11"
+  ],
+  "byteorder": [
+   ">"
+  ],
+  "reported_timing_quality": [
+   "100"
+  ],
+  "activity_flags": [
+   "0"
+  ],
+  "io_and_clock_flags": [
+   "32"
+  ],
+  "data_quality_flags": [
+   "0"
+  ],
+  "samples_total": 72000,
+  "sample_rate": [
+   "20.0"
+  ],
+  "first_record_start": "2023-02-06T01:15:00.019536Z",
+  "last_record_end": "2023-02-06T02:14:59.969536Z",
+  "max_abs_record_boundary_misfit_s": 0.0
+ },
+ "trace": {
+  "id": "II.SUR.00.BHZ",
+  "traces_in_file": 1,
+  "gaps_overlaps": [],
+  "start": "2023-02-06T01:15:00.019536Z",
+  "end": "2023-02-06T02:14:59.969536Z",
+  "npts": 72000,
+  "sampling_rate": 20.0,
+  "first_sample_offset_from_request_s": 0.019536,
+  "mseed_header": {
+   "dataquality": "M",
+   "encoding": "STEIM2",
+   "byteorder": ">",
+   "record_length": "4096",
+   "number_of_records": "38",
+   "filesize": "155648"
+  },
+  "counts_min": -5095362,
+  "counts_max": 5349667,
+  "counts_mean": 1979.674486,
+  "counts_absmax_fraction_of_2^23": 0.63773,
+  "longest_identical_run": 3,
+  "samples_within_0.1pct_of_extremes": 10
+ },
+ "response": {
+  "network": "II Global Seismograph Network - II (GSN/II)",
+  "station": "SUR Sutherland, South Africa",
+  "channel_epoch": [
+   "2020-08-12T15:00:00.000000Z",
+   "None"
+  ],
+  "lat": -32.3797,
+  "lon": 20.8117,
+  "elev_m": 1770.0,
+  "depth_m": 0.0,
+  "azimuth": 0.0,
+  "dip": -90.0,
+  "sample_rate": 20.0,
+  "sensor": "Streckeisen STS-1 Seismometer with Metrozet E300",
+  "datalogger": null,
+  "sensitivity": 5692510000.0,
+  "sensitivity_freq": 0.05,
+  "input_units": "m/s",
+  "output_units": "counts",
+  "stage_gain_product": 5692118849.900001,
+  "stage_product_vs_sensitivity": 0.999931,
+  "evalresp_vs_sensitivity": 1.000001,
+  "vel_passband_minus3dB_hz": [
+   0.00277,
+   8.6163
+  ],
+  "stages": [
+   {
+    "n": 1,
+    "type": "PolesZerosResponseStage",
+    "in": "m/s",
+    "out": "V",
+    "gain": 3595.03,
+    "gain_freq": 0.05,
+    "decim_input_rate": null,
+    "decim_factor": null,
+    "decim_delay": null,
+    "decim_correction": null
+   },
+   {
+    "n": 2,
+    "type": "PolesZerosResponseStage",
+    "in": "V",
+    "out": "V",
+    "gain": 1.0,
+    "gain_freq": 0.05,
+    "decim_input_rate": null,
+    "decim_factor": null,
+    "decim_delay": null,
+    "decim_correction": null
+   },
+   {
+    "n": 3,
+    "type": "CoefficientsTypeResponseStage",
+    "in": "V",
+    "out": "counts",
+    "gain": 1583330.0,
+    "gain_freq": 0.0,
+    "decim_input_rate": 20.0,
+    "decim_factor": 1,
+    "decim_delay": 0.0,
+    "decim_correction": 0.0,
+    "cf_transfer_function_type": "DIGITAL",
+    "numerators": 0,
+    "denominators": 0
+   },
+   {
+    "n": 4,
+    "type": "CoefficientsTypeResponseStage",
+    "in": "counts",
+    "out": "counts",
+    "gain": 1.0,
+    "gain_freq": 0.0,
+    "decim_input_rate": 20.0,
+    "decim_factor": 1,
+    "decim_delay": 1.6305,
+    "decim_correction": 1.6305,
+    "cf_transfer_function_type": "DIGITAL",
+    "numerators": 67,
+    "denominators": 0
+   }
+  ],
+  "network_doi": [
+   "DOI:10.7914/SN/II"
+  ],
+  "network_restricted": "None",
+  "channel_restricted": "None"
+ },
+ "corrected": {
+  "pre_filt_hz": [
+   0.004,
+   0.008,
+   8.0,
+   9.5
+  ],
+  "pre_filt_zones_hz": {
+   "rejected": "<0.004 and 9.5-10 (Nyquist)",
+   "transition_up": "0.004-0.008",
+   "unity": "0.008-8.0",
+   "transition_down": "8.0-9.5"
+  },
+  "processing": "demean, linear detrend, Hann time taper (fraction each end), then ObsPy remove_response with the frequency taper above, no water level",
+  "wording": "peaks of the processed (response-corrected, band-limited) recording; not total or permanent ground displacement",
+  "vel_m_s": {
+   "abs_peak": 0.0009351515853344589,
+   "time": "2023-02-06T02:01:12.169536Z"
+  },
+  "disp_m": {
+   "abs_peak": 0.00272564357239458,
+   "time": "2023-02-06T02:01:08.019536Z"
+  },
+  "acc_m_s2": {
+   "abs_peak": 0.0003419787714007469,
+   "time": "2023-02-06T02:01:08.019536Z"
+  },
+  "sensitivity_only_vel_peak_m_s": 0.0009394251965326172
+ },
+ "taper_sensitivity": {
+  "interior": [
+   "2023-02-06T01:20:00.000000Z",
+   "2023-02-06T02:10:00.000000Z"
+  ],
+  "taper_s_each_end": {
+   "0.05": 180.0,
+   "0.02": 72.0,
+   "0.01": 36.0
+  },
+  "peaks": {
+   "0.05": {
+    "vel": 0.0009351515853344589,
+    "disp": 0.00272564357239458,
+    "acc": 0.0003419787714007469
+   },
+   "0.02": {
+    "vel": 0.000935151601953772,
+    "disp": 0.00272564580282834,
+    "acc": 0.0003419787739076581
+   },
+   "0.01": {
+    "vel": 0.0009351516074719844,
+    "disp": 0.002725643945307429,
+    "acc": 0.0003419787724168291
+   }
+  },
+  "max_peak_change_pct_vs_5pct": 0.0001,
+  "max_band_power_change_db_vs_5pct": 0.0023
+ },
+ "psd_checks": {
+  "validation_signal": "seeded (20261202) white noise 1e-6 + sines 5e-6 at 0.0586 Hz and 1e-6 at 1.7 Hz; validation only, never displayed",
+  "tolerance": 1e-09,
+  "validation_1024": {
+   "max_rel_err_integral_vs_weighted_mean_square": 2.9976021664879227e-15,
+   "max_rel_err_vs_manual_rfft": 9.992007221626409e-16,
+   "interior_ratio_to_raw_stft_power": 2.0
+  },
+  "validation_2048": {
+   "max_rel_err_integral_vs_weighted_mean_square": 4.3298697960381105e-15,
+   "max_rel_err_vs_manual_rfft": 1.1102230246251565e-15,
+   "interior_ratio_to_raw_stft_power": 2.0
+  },
+  "velocity_1024": {
+   "max_rel_err_integral_vs_weighted_mean_square": 3.3306690738754696e-15,
+   "max_rel_err_vs_manual_rfft": 9.992007221626409e-16,
+   "interior_ratio_to_raw_stft_power": 2.0
+  },
+  "velocity_2048": {
+   "max_rel_err_integral_vs_weighted_mean_square": 4.440892098500626e-15,
+   "max_rel_err_vs_manual_rfft": 9.992007221626409e-16,
+   "interior_ratio_to_raw_stft_power": 2.0
+  },
+  "pass": true,
+  "welch_vs_manual_max_rel_err_0_to_8Hz": 1.1893541707053146e-10,
+  "welch_vs_manual_max_rel_err_all_bins": 1.149698381497366e-06,
+  "welch_note": "all-bins maximum falls in the rejection band near Nyquist, where power is ~1e-22 of the peak (floating-point roundoff)"
+ },
+ "spectra": {
+  "quantity": "ground velocity PSD, (m/s)^2/Hz, one-sided (conventional; Welch)",
+  "window": "hann",
+  "nperseg": 2048,
+  "segment_s": 102.4,
+  "overlap": 0.5,
+  "detrend": "linear",
+  "bin_spacing_hz": 0.009765625,
+  "nyquist_hz": 10.0,
+  "windows": {
+   "pre_event_noise_in_taper": [
+    "2023-02-06T01:15:30",
+    "2023-02-06T01:28:30"
+   ],
+   "pre_event_noise": [
+    "2023-02-06T01:18:00",
+    "2023-02-06T01:28:30"
+   ],
+   "P_to_S": [
+    "2023-02-06T01:28:45",
+    "2023-02-06T01:38:00"
+   ],
+   "surface_waves": [
+    "2023-02-06T01:45:00",
+    "2023-02-06T02:05:00"
+   ]
+  },
+  "peak_freq_hz": {
+   "pre_event_noise_in_taper": 0.21484375,
+   "pre_event_noise": 0.1953125,
+   "P_to_S": 0.078125,
+   "surface_waves": 0.05859375
+  },
+  "band_power_ratio_db_vs_noise": {
+   "P_to_S": {
+    "0.01-0.05": 56.3,
+    "0.05-0.1": 49.5,
+    "0.1-1.0": 16.7,
+    "1.0-4.0": 28.7,
+    "4.0-8.0": -0.0
+   },
+   "surface_waves": {
+    "0.01-0.05": 89.5,
+    "0.05-0.1": 77.5,
+    "0.1-1.0": 23.2,
+    "1.0-4.0": 3.3,
+    "4.0-8.0": 2.3
+   }
+  },
+  "baseline_in_taper_vs_outside_db": {
+   "0.01-0.05": -0.7,
+   "0.05-0.1": -0.54,
+   "0.1-1.0": -0.42,
+   "1.0-4.0": -0.46,
+   "4.0-8.0": -0.4
+  }
+ },
+ "spectrogram": {
+  "conventional_one_sided": true,
+  "w51_2s": {
+   "nperseg": 1024,
+   "window_s": 51.2,
+   "hop": 256,
+   "hop_s": 12.8,
+   "bin_spacing_hz": 0.01953125,
+   "hann_enbw_bins": 1.5,
+   "hann_enbw_hz": 0.029297,
+   "rows": 409,
+   "row_centres_hz": [
+    0.01953125,
+    7.98828125
+   ],
+   "displayed_freq_edges_hz": [
+    0.009765625,
+    7.998046875
+   ],
+   "unresolved_lower_band_hz": [
+    0.008,
+    0.009765625
+   ],
+   "bottom_cell_extends_into_transition_hz": null,
+   "top_cell_extends_into_transition_hz": null,
+   "time_cells": 278,
+   "cell_centres_s": [
+    25.6,
+    3571.2
+   ],
+   "time_edges_s_from_first_sample": [
+    19.200000000000003,
+    3577.6
+   ],
+   "no_cell_lead_s": 19.200000000000003,
+   "no_cell_trail_s": 22.40000000000009,
+   "cells_touching_5pct_taper": 29,
+   "db_ref": "1 (m/s)^2/Hz, conventional one-sided PSD",
+   "percentiles_db": {
+    "1": -207.25,
+    "5": -197.36,
+    "50": -182.7,
+    "95": -125.49,
+    "99": -96.2,
+    "99.9": -65.46
+   },
+   "shares_-200_-80": {
+    "below": 0.03223,
+    "above": 0.0038
+   },
+   "shares_-197_-77": {
+    "below": 0.05322,
+    "above": 0.00313
+   }
+  },
+  "w102_4s": {
+   "nperseg": 2048,
+   "window_s": 102.4,
+   "hop": 512,
+   "hop_s": 25.6,
+   "bin_spacing_hz": 0.009765625,
+   "hann_enbw_bins": 1.5,
+   "hann_enbw_hz": 0.014648,
+   "rows": 819,
+   "row_centres_hz": [
+    0.009765625,
+    7.998046875
+   ],
+   "displayed_freq_edges_hz": [
+    0.0048828125,
+    8.0029296875
+   ],
+   "unresolved_lower_band_hz": null,
+   "bottom_cell_extends_into_transition_hz": [
+    0.0048828125,
+    0.008
+   ],
+   "top_cell_extends_into_transition_hz": [
+    8.0,
+    8.0029296875
+   ],
+   "time_cells": 137,
+   "cell_centres_s": [
+    51.2,
+    3532.8
+   ],
+   "time_edges_s_from_first_sample": [
+    38.400000000000006,
+    3545.6000000000004
+   ],
+   "no_cell_lead_s": 38.400000000000006,
+   "no_cell_trail_s": 54.399999999999636,
+   "cells_touching_5pct_taper": 15,
+   "db_ref": "1 (m/s)^2/Hz, conventional one-sided PSD",
+   "percentiles_db": {
+    "1": -203.69,
+    "5": -196.05,
+    "50": -182.52,
+    "95": -125.14,
+    "99": -96.19,
+    "99.9": -65.74
+   },
+   "shares_-200_-80": {
+    "below": 0.022,
+    "above": 0.00333
+   },
+   "shares_-197_-77": {
+    "below": 0.0405,
+    "above": 0.00275
+   }
+  },
+  "states": [
+   "measured (in colour range)",
+   "below range",
+   "above range",
+   "no cell (lead/trail)",
+   "unresolved by this window length (lower band)",
+   "pre-filter transition (0.004-0.008 and 8-9.5 Hz; not displayed)",
+   "pre-filter rejection (<0.004 and 9.5-10 Hz; not displayed)",
+   "tapered-edge cells (only if the retained hour is kept)"
+  ],
+  "trial_encoding": {
+   "dtype": "uint8 PNG, row 0 = highest frequency",
+   "codes": {
+    "0": "below range",
+    "1-254": "linear -200.0 to -80.0 dB",
+    "255": "above range"
+   },
+   "range_db": [
+    -200.0,
+    -80.0
+   ]
+  }
+ },
+ "event": {
+  "id": "us6000jllz",
+  "time": "2023-02-06T01:17:34.342000Z",
+  "lat": 37.2256,
+  "lon": 37.0143,
+  "depth_km": 10,
+  "mag": 7.8,
+  "magType": "mww",
+  "status": "reviewed",
+  "updated": "2026-04-13T23:32:30.032000Z",
+  "title": "M 7.8 - Pazarcik earthquake, Kahramanmaras earthquake sequence",
+  "distance_km": 7887.4,
+  "distance_deg": 70.933,
+  "iasp91": {
+   "P": "2023-02-06T01:28:51.830535Z",
+   "PcP": "2023-02-06T01:29:12.046655Z",
+   "PP": "2023-02-06T01:31:28.775993Z",
+   "PKiKP": "2023-02-06T01:35:00.387416Z",
+   "S": "2023-02-06T01:38:08.190603Z",
+   "SKS": "2023-02-06T01:38:54.119328Z",
+   "SS": "2023-02-06T01:42:41.884355Z"
+  },
+  "surface_wave_group_times": {
+   "4.4 km/s": "2023-02-06T01:47:26.932909Z",
+   "3.9 km/s": "2023-02-06T01:51:16.752257Z",
+   "3.0 km/s": "2023-02-06T02:01:23.475333Z"
+  }
+ },
+ "sequence": [
+  {
+   "id": "us6000jllz",
+   "time": "2023-02-06T01:17:34.342000Z",
+   "mag": 7.8,
+   "magType": "mww",
+   "P_at_SUR_iasp91": "2023-02-06T01:28:51.830535Z",
+   "S_at_SUR_iasp91": "2023-02-06T01:38:08.190603Z",
+   "P_in_window": true
+  },
+  {
+   "id": "us6000jlnn",
+   "time": "2023-02-06T01:26:50.869000Z",
+   "mag": 5.7,
+   "magType": "mb",
+   "P_at_SUR_iasp91": "2023-02-06T01:38:08.337966Z",
+   "S_at_SUR_iasp91": "2023-02-06T01:47:24.680212Z",
+   "P_in_window": true
+  },
+  {
+   "id": "us6000jlm1",
+   "time": "2023-02-06T01:28:15.784000Z",
+   "mag": 6.7,
+   "magType": "mww",
+   "P_at_SUR_iasp91": "2023-02-06T01:39:32.945528Z",
+   "S_at_SUR_iasp91": "2023-02-06T01:48:49.001004Z",
+   "P_in_window": true
+  },
+  {
+   "id": "us6000jlm9",
+   "time": "2023-02-06T01:36:27.357000Z",
+   "mag": 5.6,
+   "magType": "mb",
+   "P_at_SUR_iasp91": "2023-02-06T01:47:43.071358Z",
+   "S_at_SUR_iasp91": "2023-02-06T01:56:57.816989Z",
+   "P_in_window": true
+  },
+  {
+   "id": "us6000jlmf",
+   "time": "2023-02-06T01:58:23.118000Z",
+   "mag": 5.1,
+   "magType": "mb",
+   "P_at_SUR_iasp91": "2023-02-06T02:09:38.982570Z",
+   "S_at_SUR_iasp91": "2023-02-06T02:18:53.864796Z",
+   "P_in_window": true
+  },
+  {
+   "id": "us6000jlmh",
+   "time": "2023-02-06T02:03:37.341000Z",
+   "mag": 5.3,
+   "magType": "mb",
+   "P_at_SUR_iasp91": "2023-02-06T02:14:57.991458Z",
+   "S_at_SUR_iasp91": "2023-02-06T02:24:17.469953Z",
+   "P_in_window": true
+  },
+  {
+   "id": "us6000jmn0",
+   "time": "2023-02-06T02:06:23.457000Z",
+   "mag": 5,
+   "magType": "mb",
+   "P_at_SUR_iasp91": "2023-02-06T02:17:46.304377Z",
+   "S_at_SUR_iasp91": "2023-02-06T02:27:07.552307Z",
+   "P_in_window": false
+  },
+  {
+   "id": "us6000jlmn",
+   "time": "2023-02-06T02:23:14.336000Z",
+   "mag": 5.3,
+   "magType": "mb",
+   "P_at_SUR_iasp91": "2023-02-06T02:34:31.285030Z",
+   "S_at_SUR_iasp91": "2023-02-06T02:43:47.199685Z",
+   "P_in_window": false
+  }
+ ],
+ "sequence_metadata": {
+  "generated": 1796207469000,
+  "api": "2.8.4",
+  "count": 8
+ },
+ "association_check": {
+  "purpose": "event association only: is an automatic trigger close to the predicted P? It does not establish absolute UTC accuracy.",
+  "filter": "0.5-4 Hz zero-phase Butterworth 4 on velocity",
+  "sta_s": 2,
+  "lta_s": 60,
+  "on": 4.0,
+  "off": 1.5,
+  "search_from_s": 300,
+  "triggers_before_02:00": [
+   {
+    "on": "2023-02-06T01:22:25.619536Z",
+    "peak": 4.51
+   },
+   {
+    "on": "2023-02-06T01:26:15.469536Z",
+    "peak": 4.36
+   },
+   {
+    "on": "2023-02-06T01:28:52.919536Z",
+    "peak": 15.45
+   },
+   {
+    "on": "2023-02-06T01:29:45.569536Z",
+    "peak": 4.01
+   },
+   {
+    "on": "2023-02-06T01:29:56.269536Z",
+    "peak": 8.44
+   },
+   {
+    "on": "2023-02-06T01:39:36.819536Z",
+    "peak": 13.92
+   },
+   {
+    "on": "2023-02-06T01:47:46.119536Z",
+    "peak": 4.3
+   },
+   {
+    "on": "2023-02-06T01:57:05.069536Z",
+    "peak": 4.87
+   },
+   {
+    "on": "2023-02-06T01:57:54.469536Z",
+    "peak": 5.58
+   }
+  ],
+  "predicted_P_iasp91": "2023-02-06T01:28:51.830535Z",
+  "nearest_trigger": "2023-02-06T01:28:52.919536Z",
+  "nearest_trigger_minus_predicted_s": 1.09
+ },
+ "audio_trials": [
+  {
+   "file": "trial-sur-bhz-x200.flac",
+   "speed": 200,
+   "playback_rate_hz": 4000,
+   "duration_s": 18.0,
+   "bytes": 20305,
+   "samples": 72000,
+   "gain_db_full_scale_per_1_m_s": 59.582,
+   "peak_dbfs": -1.0,
+   "decoded_rate_ok": true,
+   "decoded_samples_ok": true,
+   "max_abs_decode_vs_expected_pcm16_lsb": 0.0,
+   "max_abs_quantisation_error_lsb": 0.4999986170005286,
+   "clipped_samples": 0,
+   "time_map": "original UTC = 2023-02-06T01:15:00.019536Z + n/20 s; playback s = n/4000",
+   "heard_band_hz": [
+    1.6,
+    1600.0
+   ]
+  },
+  {
+   "file": "trial-sur-bhz-x400.flac",
+   "speed": 400,
+   "playback_rate_hz": 8000,
+   "duration_s": 9.0,
+   "bytes": 20287,
+   "samples": 72000,
+   "gain_db_full_scale_per_1_m_s": 59.582,
+   "peak_dbfs": -1.0,
+   "decoded_rate_ok": true,
+   "decoded_samples_ok": true,
+   "max_abs_decode_vs_expected_pcm16_lsb": 0.0,
+   "max_abs_quantisation_error_lsb": 0.4999986170005286,
+   "clipped_samples": 0,
+   "time_map": "original UTC = 2023-02-06T01:15:00.019536Z + n/20 s; playback s = n/8000",
+   "heard_band_hz": [
+    3.2,
+    3200.0
+   ]
+  },
+  {
+   "file": "trial-sur-bhz-x800.flac",
+   "speed": 800,
+   "playback_rate_hz": 16000,
+   "duration_s": 4.5,
+   "bytes": 20287,
+   "samples": 72000,
+   "gain_db_full_scale_per_1_m_s": 59.582,
+   "peak_dbfs": -1.0,
+   "decoded_rate_ok": true,
+   "decoded_samples_ok": true,
+   "max_abs_decode_vs_expected_pcm16_lsb": 0.0,
+   "max_abs_quantisation_error_lsb": 0.4999986170005286,
+   "clipped_samples": 0,
+   "time_map": "original UTC = 2023-02-06T01:15:00.019536Z + n/20 s; playback s = n/16000",
+   "heard_band_hz": [
+    6.4,
+    6400.0
+   ]
+  },
+  {
+   "file": "trial-sur-bhz-x1600.flac",
+   "speed": 1600,
+   "playback_rate_hz": 32000,
+   "duration_s": 2.25,
+   "bytes": 20287,
+   "samples": 72000,
+   "gain_db_full_scale_per_1_m_s": 59.582,
+   "peak_dbfs": -1.0,
+   "decoded_rate_ok": true,
+   "decoded_samples_ok": true,
+   "max_abs_decode_vs_expected_pcm16_lsb": 0.0,
+   "max_abs_quantisation_error_lsb": 0.4999986170005286,
+   "clipped_samples": 0,
+   "time_map": "original UTC = 2023-02-06T01:15:00.019536Z + n/20 s; playback s = n/32000",
+   "heard_band_hz": [
+    12.8,
+    12800.0
+   ]
+  },
+  {
+   "file": "trial-sur-bhz-P-excerpt-x800.flac",
+   "speed": 800,
+   "playback_rate_hz": 16000,
+   "duration_s": 0.7,
+   "bytes": 7721,
+   "samples": 11200,
+   "gain_db_full_scale_per_1_m_s": 90.467,
+   "peak_dbfs": -1.0,
+   "decoded_rate_ok": true,
+   "decoded_samples_ok": true,
+   "max_abs_decode_vs_expected_pcm16_lsb": 0.0,
+   "max_abs_quantisation_error_lsb": 0.49993832004292926,
+   "clipped_samples": 0,
+   "time_map": "original UTC = 2023-02-06T01:28:40.019536Z + n/20 s; playback s = n/16000",
+   "heard_band_hz": [
+    6.4,
+    6400.0
+   ],
+   "excerpt": {
+    "interval_utc": [
+     "2023-02-06T01:28:40.019536Z",
+     "2023-02-06T01:37:59.969536Z"
+    ],
+    "gain_vs_full_file_db": 30.89
+   }
+  }
+ ],
+ "audio_levels_full_file": {
+  "pre_event_noise": {
+   "rms_dbfs": -63.5,
+   "peak_dbfs": -52.93
+  },
+  "P_to_S": {
+   "rms_dbfs": -44.49,
+   "peak_dbfs": -31.89
+  },
+  "surface_waves": {
+   "rms_dbfs": -16.34,
+   "peak_dbfs": -1.0
+  }
+ },
+ "trial_sizes_bytes": {
+  "grid_png_w51": 78082,
+  "grid_png_w102": 77666,
+  "waveform_vel_minmax_1s_f32le": 28800,
+  "waveform_counts_minmax_1s_i32le": 28800,
+  "psd_3windows_json": 44045,
+  "event_arrivals_json": 900,
+  "trial-sur-bhz-x200.flac": 20305,
+  "trial-sur-bhz-x400.flac": 20287,
+  "trial-sur-bhz-x800.flac": 20287,
+  "trial-sur-bhz-x1600.flac": 20287,
+  "trial-sur-bhz-P-excerpt-x800.flac": 7721
+ },
+ "trial_sha256": {
+  "trial-sur-bhz-P-excerpt-x800.flac": "30a0d75e89dce6a9ffc6ca9b2ec2aed2f2e423e03c720c94795d4673dc0ba04f",
+  "trial-sur-bhz-counts-minmax-1s.i32": "456e795a8ead9575eec7746222471f7bec7f6f8c174d3c03992af902d40b4a5a",
+  "trial-sur-bhz-event-arrivals.json": "da4ed2894aa404ad4d2e07c4d221736f571aece2adc59a052e3c78508370fa46",
+  "trial-sur-bhz-grid-w102.png": "069a8a1f70cc17aef11803a95042aacc3f65ebfb1e401630f925b58e503cfe1e",
+  "trial-sur-bhz-grid-w51.png": "b50fd42c283a4684fbf85bd916c351633b55668659a10600181ea42a5369aa79",
+  "trial-sur-bhz-psd3.json": "73229720af19ab987c1490891ddb7943291fcb664793281d3a3e8dff87bff785",
+  "trial-sur-bhz-vel-minmax-1s.f32": "fee616419c0890e0fdd6c2691b2ed5c001b1c84773565daf46e36448391dca1e",
+  "trial-sur-bhz-x1600.flac": "dfb6b017de6e9187b80ec40fbb7c958ec4bceb2d392a7f384467870f8b6467d8",
+  "trial-sur-bhz-x200.flac": "20831929e7256c28f0baa72d4f83c33107597d9f1d64c2a6d82d9789faa9f7ba",
+  "trial-sur-bhz-x400.flac": "ac876bd1e6df60d82ab70f8216ad264d970bc5fc60c8a283280abc32cfe0c6c5",
+  "trial-sur-bhz-x800.flac": "a2eedf2e0de2bcfa98c1302711e0e606e7d836257a8500f727381f148b8998aa"
+ }
+}

@@ -1,0 +1,12 @@
+b8981a5b9313f91edacd7dcb2afb993d99544a21f5341f9cdefe56c456c324bc  seismic-step1-check-rev2.json
+32115517e4f82528582808eb71c6266b929a89731348d25f6b0aaedd9d1d60ab  seismic-step1-check-rev2-break-missing-psd-factor.json
+f3cab9fc279ac98673c3d305ad811c81e39b4596449a15c1bc69f9740201c2a1  check-figure-sur-bhz-rev2.png
+30a0d75e89dce6a9ffc6ca9b2ec2aed2f2e423e03c720c94795d4673dc0ba04f  trials/trial-sur-bhz-P-excerpt-x800.flac
+da4ed2894aa404ad4d2e07c4d221736f571aece2adc59a052e3c78508370fa46  trials/trial-sur-bhz-event-arrivals.json
+069a8a1f70cc17aef11803a95042aacc3f65ebfb1e401630f925b58e503cfe1e  trials/trial-sur-bhz-grid-w102.png
+b50fd42c283a4684fbf85bd916c351633b55668659a10600181ea42a5369aa79  trials/trial-sur-bhz-grid-w51.png
+73229720af19ab987c1490891ddb7943291fcb664793281d3a3e8dff87bff785  trials/trial-sur-bhz-psd3.json
+dfb6b017de6e9187b80ec40fbb7c958ec4bceb2d392a7f384467870f8b6467d8  trials/trial-sur-bhz-x1600.flac
+20831929e7256c28f0baa72d4f83c33107597d9f1d64c2a6d82d9789faa9f7ba  trials/trial-sur-bhz-x200.flac
+ac876bd1e6df60d82ab70f8216ad264d970bc5fc60c8a283280abc32cfe0c6c5  trials/trial-sur-bhz-x400.flac
+a2eedf2e0de2bcfa98c1302711e0e606e7d836257a8500f727381f148b8998aa  trials/trial-sur-bhz-x800.flac
