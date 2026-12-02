@@ -49,7 +49,7 @@
       <li class="live"><span class="sg-n">3.</span> <a href="#swell">Ocean swell: frequency that connects directly to your time in the water</a> <span class="sg-state on">available: historical replay</span></li>
       <li class="live"><span class="sg-n">4.</span> <a href="#sound">Underwater sound: the ocean as an acoustic environment</a> <span class="sg-state on">available: historical recording</span></li>
       <li class="live"><span class="sg-n">5.</span> <a href="#calls">Animal calls: hearing different ecological worlds</a> <span class="sg-state on">available: historical recordings</span></li>
-      <li><span class="sg-n">6.</span> Seismic frequencies: what Earth’s motion looks like <span class="sg-state">not yet assessed</span></li>
+      <li class="live"><span class="sg-n">6.</span> <a href="#seismic">Seismic frequencies: what Earth’s motion looks like</a> <span class="sg-state on">available: historical recording</span></li>
       <li><span class="sg-n">7.</span> Infrasound: atmospheric signals below ordinary hearing <span class="sg-state">not yet assessed</span></li>
       <li><span class="sg-n">8.</span> Schumann resonances: a genuine phenomenon we can explain properly <span class="sg-state">not yet assessed</span></li>
       <li><span class="sg-n">9.</span> Earth’s magnetic field and the ionosphere <span class="sg-state">not yet assessed</span></li>
@@ -158,6 +158,18 @@
     <div class="sg-view" id="sa-view" hidden></div>
     <p class="dim">Credit: NOAA Office of National Marine Sanctuaries and U.S. Navy, SanctSound (doi:10.25921/saca-sp25), via NOAA NCEI. Spectrograms and derivatives by Mother Earth; no NOAA endorsement implied. <a href="sources.html#signals-animals">Sources &amp; Details</a></p>
   </section>
+  <section id="seismic" class="sg-obs" aria-labelledby="ss-h">
+    <h3 id="ss-h">6. Seismic frequencies: what Earth’s motion looks like</h3>
+    <p class="sg-tags"><span class="ev obs">Observed</span> Historical recording, 6 February 2023, 01:15–02:15 UTC · One station · Not live</p>
+    <p>One hour of real ground motion recorded at Sutherland, South Africa, as the waves of the magnitude 7.8 earthquake in Türkiye arrived 7,887 km away: the waveform, a spectrogram, three spectra and the recording sped up 800× so you can hear it.</p>
+    <p class="sg-where"><b>Where:</b> Global Seismograph Network station SUR, Sutherland, Northern Cape (vertical broadband seismometer, about 32.38 S 20.81 E). This is the sensor, not the earthquake.</p>
+    <div class="sg-load" id="ss-load">
+      <button type="button" id="ss-open">Show the earthquake recording (5 files, about 0.2 MB)</button>
+      <p class="sg-status" id="ss-status" role="status" aria-live="polite">Not loaded. Nothing is fetched and nothing plays until you ask.</p>
+    </div>
+    <div class="sg-view" id="ss-view" hidden></div>
+    <p class="dim">Credit: EarthScope Consortium, Global Seismograph Network II (doi:10.7914/SN/II), via the NSF NGF data archive operated by EarthScope Consortium (NSF award 2435260); CC BY 4.0. Earthquake: USGS ComCat. Processing and pictures by Mother Earth. <a href="sources.html#signals-seismic">Sources &amp; Details</a></p>
+  </section>
 </main>
 <script src="signals.js?v=202612311000"></script>
 <script>(()=>{const b=document.getElementById('sd-open'),st=document.getElementById('sd-status');let g=0;
@@ -177,5 +189,13 @@ s.onload=()=>{clearTimeout(tm);if(k!==g)return;if(!window.__sgAnimals)return f(k
 s.onerror=()=>{clearTimeout(tm);f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)};
 for(const b of bs)b.addEventListener('click',()=>go(b.dataset.rec,performance.now()));
 addEventListener('pageshow',e=>{if(e.persisted&&!window.__sgAnimals&&s){g++;clearTimeout(tm);s.remove();s=null;st.textContent='Stopped when you left. Nothing is shown.'}})})();</script>
+<script>(()=>{const b=document.getElementById('ss-open'),st=document.getElementById('ss-status');let g=0;
+b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSeismic){window.__sgSeismic.open(t0);return}const k=++g;
+b.disabled=true;st.textContent='Loading…';const s=document.createElement('script');s.src='signals-seismic.js?v=202612021600';s.integrity='sha384-DDARaJnx7OQEUJSUOG7d9CosLh/J9cAvQDtpoBtJDSM6sKrAwQnD/OXwK+lTxK0e';
+const f=w=>{if(k!==g)return;g++;s.remove();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the earthquake panel ('+w+'). Nothing is shown.'};
+const tm=setTimeout(()=>f('it took longer than 20 seconds'),20000);
+s.onload=()=>{clearTimeout(tm);if(k!==g)return;if(!window.__sgSeismic)return f('its code is not usable');g++;window.__sgSeismic.open(t0)};
+s.onerror=()=>{clearTimeout(tm);f('its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+addEventListener('pageshow',e=>{if(e.persisted&&!window.__sgSeismic&&b.disabled){g++;b.disabled=false;b.textContent='Try again';st.textContent='Stopped when you left. Nothing is shown.'}})})();</script>
 </body>
 </html>

@@ -1,0 +1,4 @@
+signals-ui rc=0 25s :: signals-ui: 66 passed, 0 failed :: 
+signals-sound-ui rc=0 41s :: signals-sound-ui: 86 passed, 0 failed :: 
+signals-animals-ui rc=0 43s :: signals-animals-ui: 108 passed, 0 failed :: 
+signals-nav rc=0 143s :: signals-nav: 3886 passed, 0 failed :: 

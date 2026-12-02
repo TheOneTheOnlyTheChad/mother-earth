@@ -1,0 +1,14 @@
+before open requests 0
+{"s":"ready","why":"","status":"Loaded: one hour at Sutherland, its spectrogram, spectra and sound. Nothing plays until you press Play."} [
+  'signals-seismic.js?v=202612021510',
+  'sur-bhz-20230206T0115-vel-minmax-1s-R1.f32',
+  'sur-bhz-20230206T0115-grid-w102-R1.png',
+  'sur-bhz-20230206T0115-data-R1.json',
+  'sur-bhz-20230206T0115-x800-R1.flac'
+]
+Displayed cell 02:00:52.0–02:01:17.6 UTC (its 25.6 s step; the value comes from the 102.4 s window centred at 02:01:04.8) · 0.0537–0.0635 Hz (bin centre 0.0586 Hz, period 17.1 s) · above −80 dB
+02:01:12–02:01:13 UTC (second 2772 of the hour) · velocity min 893.6, max 935.2 µm/s (processed recording, 0.008–8 Hz)
+playing { t: 1.406817, paused: false, rate: 4.5 } 1.4 / 4.5 s · 01:33:35 UTC
+qty counts 02:01:12–02:01:13 UTC (second 2772 of the hour) · raw counts min 5 008 460, max 5 349 667 (not ground motion)
+variant pexc P-wave excerpt, 01:28:40–01:38:00 UTC, 800× faster (0.7 s). Separately levelled: 30.89 dB louder than the full recording, so its loudness can’t be compared with it.
+errors [ 'Failed to load resource: net::ERR_FAILED' ]

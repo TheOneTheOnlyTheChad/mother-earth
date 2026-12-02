@@ -1,0 +1,171 @@
+{
+ "schema": "me-signals-seismic-source-1",
+ "built_by": "phase1/signals/build_seismic.py",
+ "environment": {
+  "python": "3.13.18",
+  "obspy": "1.5.2",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "soundfile": "0.14.0",
+  "libsndfile": "1.2.2",
+  "pillow": "13.0.0"
+ },
+ "inputs": {
+  "padded": {
+   "file": "II.SUR.00.BHZ.2023-02-06T010500-022500.mseed",
+   "bytes": 200704,
+   "sha256": "0ca4c4b8ce8b2b272e8a8d113b723bd5ec3982180adc4d4669ae9a8d5e4ccc79"
+  },
+  "padded_xml": {
+   "file": "II.SUR.00.BHZ.2023-02-06.padded.response.xml",
+   "bytes": 12238,
+   "sha256": "a604ba5bf2901aa15dbcfd550cde6d8fc9d5cfe3891227f008bb90a1de78dfda"
+  },
+  "hour": {
+   "file": "II.SUR.00.BHZ.2023-02-06T011500-021500.mseed",
+   "bytes": 155648,
+   "sha256": "07935432701eef7db110e112cc560a1262fab3c84508c07ccf71fe28143cae4b"
+  },
+  "hour_xml": {
+   "file": "II.SUR.00.BHZ.2023-02-06.response.xml",
+   "bytes": 12238,
+   "sha256": "9133d27edd058a091245c6e6543b562ca946ac847dc527033e3631701373127a"
+  },
+  "event": {
+   "file": "usgs-us6000jllz.geojson",
+   "bytes": 90716,
+   "sha256": "13361ad7cd54e6df126be8aa82030e7bf823e2175a7502c1aee0e687e2925baa"
+  },
+  "sequence": {
+   "file": "usgs-sequence-M5-20230206T0100-0330.geojson",
+   "bytes": 6366,
+   "sha256": "9691c567aaead3544e192bb90b38896880ef65aba35e16794185bbd4c239391d"
+  }
+ },
+ "acquisition": {
+  "waveform": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=BHZ&starttime=2023-02-06T01:05:00&endtime=2023-02-06T02:25:00&nodata=404 (anonymous, retrieved 2 Dec 2026 11:19:50 UTC)",
+  "response": "https://service.earthscope.org/fdsnws/station/1/query?...&level=response (retrieved 2 Dec 2026)",
+  "event": "https://earthquake.usgs.gov/fdsnws/event/1/query?eventid=us6000jllz&format=geojson"
+ },
+ "station": {
+  "id": "II.SUR.00.BHZ",
+  "site": "Sutherland, South Africa",
+  "lat": -32.3797,
+  "lon": 20.8117,
+  "elev_m": 1770.0,
+  "depth_m": 0.0,
+  "sensor": "Streckeisen STS-1 Seismometer with Metrozet E300",
+  "sensitivity_counts_per_m_s": 5692510000.0,
+  "sensitivity_hz": 0.05,
+  "quality_indicator": "M"
+ },
+ "processing": {
+  "steps": "demean, linear detrend, 5% Hann time taper on the padded 80 min, ObsPy remove_response to velocity (no water level), crop to 01:15:00.019536 + 72,000 samples by sample time",
+  "pre_filt_hz": [
+   0.004,
+   0.008,
+   8.0,
+   9.5
+  ],
+  "zones": {
+   "rejected": "<0.004 and 9.5-10 Hz",
+   "transition": "0.004-0.008 and 8-9.5 Hz",
+   "unity": "0.008-8 Hz"
+  },
+  "spectrogram": {
+   "nperseg": 2048,
+   "hop": 512,
+   "window": "hann",
+   "scaling": "one-sided PSD (interior bins doubled)",
+   "rows": "bins with centres in 0.008-8 Hz",
+   "parseval_max_rel_err": 5.440092820663267e-15,
+   "independent_rfft_max_rel_err": 1.1102230246251565e-15
+  },
+  "spectra": "Welch, Hann 2048, 50% overlap, linear detrend, one-sided; cross-checked against a manual average"
+ },
+ "padded_comparison": {
+  "central_samples_equal": true,
+  "crop_first_sample": "2023-02-06T01:15:00.019536Z",
+  "crop_samples": 72000,
+  "padded_taper_s_each_end": 240.0,
+  "retained_hour_taper_s_each_end": 180.0,
+  "vel_rms_difference_over_rms": {
+   "first_180_s": 1.077,
+   "interior_180_3420_s": 2.73e-05,
+   "last_180_s": 0.6892
+  },
+  "vel_peak_padded_m_s": 0.000935152,
+  "vel_peak_retained_hour_m_s": 0.000935152
+ },
+ "assets": {
+  "vel": {
+   "file": "sur-bhz-20230206T0115-vel-minmax-1s-R1.f32",
+   "bytes": 28800,
+   "sha256": "2ed0c84342cdea12cf83cc71995605bdf1c6b205f8956d2be38304c3aea4d2ad",
+   "dtype": "float32 little-endian",
+   "shape": [
+    3600,
+    2
+   ],
+   "content": "min, max ground velocity (m/s) per 1 s of the processed recording"
+  },
+  "counts": {
+   "file": "sur-bhz-20230206T0115-counts-minmax-1s-R1.i32",
+   "bytes": 28800,
+   "sha256": "456e795a8ead9575eec7746222471f7bec7f6f8c174d3c03992af902d40b4a5a",
+   "dtype": "int32 little-endian",
+   "shape": [
+    3600,
+    2
+   ],
+   "content": "min, max raw digitiser counts per 1 s"
+  },
+  "grid": {
+   "file": "sur-bhz-20230206T0115-grid-w102-R1.png",
+   "bytes": 74997,
+   "sha256": "23428355fee0e6e069d92a5d84e0af27d37fdd3ad56e4cd4661567a8538d171a",
+   "dtype": "8-bit greyscale PNG",
+   "shape": [
+    819,
+    137
+   ],
+   "decoded_codes_sha256": "234c9b96cbf4f53b64808f7291361cad8e73caedc7da68ad6450c8613e3e7770"
+  },
+  "data": {
+   "file": "sur-bhz-20230206T0115-data-R1.json",
+   "bytes": 23712,
+   "sha256": "86151f02ca1c05d28f25ec082b9c096d59ec1b3be0d868ab6cfe3699144c4fca"
+  },
+  "audio": {
+   "file": "sur-bhz-20230206T0115-x800-R1.flac",
+   "bytes": 20502,
+   "sha256": "22413d7e08a76d7fcbf7b87d13c0b411fcff7d6b25d37de4a9fb1624509abe77",
+   "rate_hz": 16000,
+   "samples": 72000,
+   "seconds": 4.5
+  },
+  "pexc": {
+   "file": "sur-bhz-20230206T0128-P-x800-R1.flac",
+   "bytes": 7741,
+   "sha256": "4726e3de5d1f2ff5b92353a448cec9b1b03b85abb0a612a750e3762999d3589d",
+   "rate_hz": 16000,
+   "samples": 11200,
+   "seconds": 0.7
+  }
+ },
+ "rights": {
+  "waveform": "CC BY 4.0 (EarthScope licence for NSF facility data; no network-specific licence found for II)",
+  "citation": "EarthScope Consortium. (1986). Global Seismograph Network - II [Data set]. International Federation of Digital Seismograph Networks. https://doi.org/10.7914/SN/II",
+  "acknowledgement": "Data were accessed from the NSF NGF data archive operated by EarthScope Consortium (NSF award 2435260).",
+  "operator_history": "GSN code II operated by UCSD/Project IDA until September 2024, then EarthScope",
+  "event": "U.S. Geological Survey, ComCat (US Government work)",
+  "changes": "response removal, band-limiting, 1 s min/max envelopes, spectrogram and spectra, peak normalisation and 800x speed-up of audio"
+ },
+ "limits": [
+  "Absolute UTC accuracy not independently established; timing quality 100 and clock-locked are reported metadata.",
+  "Predicted arrivals are iasp91 model times from USGS origins, not picks; aftershock association is tentative.",
+  "From about 01:38 UTC the record mixes mainshock and aftershock arrivals.",
+  "Peaks are of the processed (0.008-8 Hz) recording, not total or permanent ground motion; magnitude is not station amplitude.",
+  "No evidence of clipping in these checks; the digitiser full scale is not documented in the metadata."
+ ]
+}

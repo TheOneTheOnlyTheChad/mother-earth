@@ -1,0 +1,9 @@
+build_seismic --check rc=0
+build_seismic --check: OK 7 files byte-identical
+
+test_build_seismic rc=0
+test_build_seismic: 21 passed, 0 failed
+
+BREAK=missing-psd-factor rc=1
+build_seismic: PSD normalisation check failed (Parseval 0.5, independent 0.5)
+

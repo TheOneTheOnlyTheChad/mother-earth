@@ -1,6 +1,6 @@
 # SIGNALS programme checklist
 
-**Rev 3, 2 Dec 2026** (section 5 close-out; rev 2 was the section 4 close-out, rev 1 the section 3 close-out). Statuses: done, closed, deferred, remaining, carried.
+**Rev 7, 2 Dec 2026** (section 6 preview r1 for GPT recheck; rev 6 was the first preview; rev 5 was assessment rev 2; rev 4 was assessment rev 1; rev 3 was the section 5 close-out; rev 2 was the section 4 close-out, rev 1 the section 3 close-out). Statuses: done, closed, deferred, remaining, carried.
 
 - Spec: `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md` (GPT, rev 1, filed unchanged).
 - Scope and order: `docs/concepts/SIGNALS-SCOPE-AND-SEQUENCE.md`.
@@ -64,6 +64,24 @@
 | A12 | Chad's listening ("sounded good"): subjective, not tied to an exact freeze | carried (note only) | GPT preview r1 recheck |
 | A13 | Temporary review ref `review-signals-animals-sweep-1d01688` | closed: deleted at close-out; bundle retained in `_preserved/` | handover §9 |
 
+## Section 6 — Seismic frequencies (assessment)
+
+| # | Item | Status | Record |
+|---|---|---|---|
+| E0 | Chad's go: docs-only assessment with small sample acquisition (told before each download) | done: 4 files, 264,968 B, retained in Mac `_source-data/signals-seismic/` with checkpoints | STATUS 2 Dec |
+| E1 | Assessment rev 1 (us6000jllz at II.SUR.00.BHZ, 01:15–02:15 UTC; access, rights, timing, response, spectra, audio, sizes, bounded proposal, D1–D10) | done, **for GPT review** | `docs/concepts/SIGNALS-SECTION6-ASSESSMENT-AND-PROPOSAL.md`; evidence `reviews/evidence/2026-12-02-signals-seismic-step1/` |
+| E2 | GPT review of rev 1: feasibility PASS, REVISE (R1 PSD scale, R2 filter zones, R3 timing wording, R4 contract) | done; filed unchanged | `reviews/2026-12-02-signals-section6-assessment-review-gpt.md` (`e5792237…943f`) |
+| E2a | Rev 2 answering R1–R4 (corrected script, evidence, figure, response) | done, **for GPT recheck** | assessment rev 2; evidence `reviews/evidence/2026-12-02-signals-seismic-step1-rev2/` |
+| E2b | GPT recheck of rev 2: PASS, R1–R4 closed | done; filed unchanged | `reviews/2026-12-02-signals-section6-assessment-rev2-recheck-gpt.md` (`e3f0c144…fb93`) |
+| E3 | Chad's decisions: the recommended choices (padded window, velocity + counts toggle, filter, 102.4 s/25.6 s, three spectra, predicted marks, ×800 + P excerpt, lazy module, one player); sound level accepted | done (his go, 2 Dec) | STATUS 2 Dec |
+| E5 | Padded acquisition (200,704 B + 12,238 B), central 72,000 samples identical, processing differences reported | done | preview record §2 |
+| E6 | Branch preview `signals-seismic-ui` (builder 21/21, UI 68/68, 24 breaks, regressions pass) | done, **for GPT review** | `reviews/2026-12-02-signals-seismic-ui-preview.md` |
+| E7 | P1 colour range | done: Chad chose −200 to −60 dB (2 Dec) | preview r1 |
+| E8 | GPT preview review: REVISE (R1 excerpt ownership, R2 per-minute winner from unrounded PSD, R3 pooled readout; UTC carry, read cap, Sources wording) | done; filed unchanged | `reviews/2026-12-02-signals-seismic-ui-preview-review-gpt.md` (`767ded4b…d14d`) |
+| E9 | Preview r1 (targeted tests failing on `f526aff`: 23/53; r1 53/53; UI 71/71; breaks 24/24 + 7 targeted; builder 23/23; regressions pass) | done, **for GPT recheck** | `reviews/2026-12-02-signals-seismic-ui-preview-r1.md` |
+| E10 | P2 module cap (51,657 B; provisional 55,000 B) | **Chad's decision at RC** | preview r1 §0 |
+| E4 | Authentication: EarthScope dataselect needs an account from 15 Dec 2026 (not a feature deadline; the build uses retained bytes; the anonymous AWS route may remain) | carried | assessment §3 |
+
 ## Programme sections (each chunk: assess → proposal → GPT → Chad's go → preview → GPT → RC → Chad's Approve line → release → records)
 
 | § | Section | Status |
@@ -71,7 +89,7 @@
 | 3 | Ocean swell | **done, live** (G0–G8) |
 | 4 | Underwater sound | **done, live** (S0–S9): merge `7e2cc53` of `437a362` |
 | 5 | Animal calls | **done, live** (A0–A9): merge `42fe011` of `302a370` |
-| 6 | Seismic frequencies | **next, on Chad's go only**: GPT's proposal (2 Dec, relayed): a bounded docs-only assessment of one documented earthquake, one station/channel and a short interval (real waveform plus matching station/channel/response metadata; waveform and spectrum/spectrogram; accelerated audio optional; current EarthScope access/authentication, which requires login from 15 Dec 2026; rights, timing, units, gaps, transformations, retained bytes/hashes, sizes; raw counts vs response-corrected quantities) |
+| 6 | Seismic frequencies | **branch preview for GPT review** (E0–E7 above); RC and release only on Chad's go |
 | 1 | Electromagnetic bands | remaining |
 | 10 | Solar frequencies | remaining |
 | 2 | Spectral fingerprints | remaining |
