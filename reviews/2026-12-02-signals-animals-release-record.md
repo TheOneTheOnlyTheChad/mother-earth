@@ -68,3 +68,12 @@ The page was loaded fresh with a cache-busting query. A first look showed the co
 - The merged `signals-animals-ui` and `signals-animals-assess` branches are deleted with this record (standing rule). Both heads are in main.
 - The temporary review ref `review-signals-animals-sweep-1d01688` (the original broad-sweep freeze) is kept until close-out, then deleted, as GPT allowed. Its bundle is retained in GPT's packet folder on the Mac.
 - Still to do: GPT's independent live check (optional, as for section 4); the Mac mirror and Project copies; the close-out and handover on Chad's word.
+
+## 7. Close-out addendum (2 Dec 2026, appended; nothing above rewritten)
+
+- **Live re-verification after the page settled:** the same pinned verifier (fetched live: 200, 12,305 B, sha `2c85a767…60a2`) ran unchanged in the browser pane at 09:50:30–09:51:08 UTC (11:50:30–11:51:08 SAST). Manifest gate true (sha `54f9ac44…2ae0`); **expected 91, checked 91, ok 91, bad none.**
+- **Hub:** `collector_version` **0.6.25**, read from `https://mother-earth.chadoberholzer.workers.dev/status` at 09:51:35 UTC. **Untouched** by this release.
+- **Reviewed = approved = merged = deployed:** candidate `302a370` (tree `9471859d…e047`) = Chad's Approve line = merge `42fe011` (same tree) = the deployed page files (91/91 against the reviewed manifest, twice).
+- **GPT after release** (relayed by Chad in chat at close-out): GPT "has read this report but has not independently verified the live release." No live-check file was provided, and none is filed. An independent GPT live check is therefore **not done**, and is carried as optional (checklist A8).
+- **Temporary review ref:** `review-signals-animals-sweep-1d01688` was deleted at close-out, after its bundle (`signals-animals-sweep-1d01688.bundle`, 6,653,153 B, sha256 `bd0895bc9925b3e1ce1374fe69695c6674a9c31b262f6bfa8dc2bd8a662dc884`, prerequisite main `aae04b0`) was moved into `~/Documents/Mother Earth/_preserved/` with its hash rechecked. See the handover §9.
+- **Carried, not resolved:** everything in §4. Also: Chad's listening ("sounded good") is subjective feedback that does not identify the exact freeze; there is no second engine, phone, Safari/iOS, screen-reader or hardware-timing check; the leave-page and delayed-6× orderings are covered by the suite only.

@@ -1,11 +1,11 @@
 # SIGNALS programme checklist
 
-**Rev 2, 1 Dec 2026** (section 4 close-out; rev 1 was the section 3 close-out). Statuses: done, closed, deferred, remaining, carried.
+**Rev 3, 2 Dec 2026** (section 5 close-out; rev 2 was the section 4 close-out, rev 1 the section 3 close-out). Statuses: done, closed, deferred, remaining, carried.
 
 - Spec: `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md` (GPT, rev 1, filed unchanged).
 - Scope and order: `docs/concepts/SIGNALS-SCOPE-AND-SEQUENCE.md`.
-- Live releases: section 3 `reviews/2026-12-01-signals-release-record.md` (merge `2dc0942` of `c7a4016`); **section 4 `reviews/2026-12-01-signals-sound-release-record.md` (merge `7e2cc53` of `437a362`)**.
-- Current handover: `reviews/2026-12-01-signals-handover-after-section4.md` (Project `claude/HANDOVER-SIGNALS.md`).
+- Live releases: section 3 `reviews/2026-12-01-signals-release-record.md` (merge `2dc0942` of `c7a4016`); section 4 `reviews/2026-12-01-signals-sound-release-record.md` (merge `7e2cc53` of `437a362`); **section 5 `reviews/2026-12-02-signals-animals-release-record.md` (merge `42fe011` of `302a370`)**.
+- Current handover: `reviews/2026-12-02-signals-handover-after-section5.md` (Project `claude/HANDOVER-SIGNALS.md`).
 
 ## Section 3 — Ocean swell (first chunk, with the shared shell)
 
@@ -19,7 +19,7 @@
 | G5 | Release candidate: Sources section, REGISTER entry, Animals pins (SG_*), 76-path manifest and verifier, final affected validation | done (GPT release review: R1 provenance only; R1 PASS) | `reviews/2026-12-01-signals-release-rc.md`, `…-rc-review-gpt.md`, `…-rc-r1.md`, `…-rc-r1-recheck-gpt.md` |
 | G6 | Release on Chad's own Approve line (page only, no hub) | **done, live**: merge `2dc0942` of `c7a4016`; 76/76 (Claude, 10:06:56–10:07:27 UTC) | `reviews/2026-12-01-signals-release-record.md` |
 | G7 | GPT independent live check | done: PASS, 76/76 at 12:19:40–12:20:19 SAST; no rollback | `reviews/2026-12-01-signals-section3-independent-live-check-gpt.md` |
-| G8 | Close-out: records, Mac mirror, cleanup, handover | done (this revision) | `reviews/2026-12-01-signals-handover-after-section3.md` |
+| G8 | Close-out: records, Mac mirror, cleanup, handover | done (rev 1) | `reviews/2026-12-01-signals-handover-after-section3.md` |
 | G9 | CDIP (wave buoys) access | **closed as access check (1 Dec)**: reachable (HTTP 200, site and THREDDS) through Chad's Netherlands VPN; the cause of the earlier 403 is unestablished. CDIP stays parked; not a dependency. | section 4 assessment rev 2 (header and §9); STATUS 1 Dec |
 | G10 | Real phone, Safari, screen reader, hardware GPU; 10 px tabs at 320–340 px | deferred, carried | release record §7 |
 | G11 | Forced mixed-stylesheet case (old cached `style.css`) | carried (disclosed limit) | release record §7 |
@@ -40,10 +40,29 @@
 | S6 | Release candidate `437a362` (payload `b8e6ab5`): Sources `#signals-sound`, REGISTER, Animals SD_* pins, 80-path manifest and verifier, serial validation; module budget 28,000 B accepted by Chad | done (GPT PASS; smoke-fixes wording corrected by appendix) | `reviews/2026-12-01-signals-sound-release-rc.md`; `…-release-rc-review-gpt.md` |
 | S7 | Release on Chad's own Approve line (page only, no hub) | **done, live**: merge `7e2cc53` of `437a362`; 80/80 at 16:09:50–16:10:23 UTC | `reviews/2026-12-01-signals-sound-release-record.md` |
 | S8 | GPT independent live check | done: manifest gate and all 80 live files (relayed by Chad in chat; no review file was provided) | release record; STATUS |
-| S9 | Close-out: re-verify 80/80 (16:31:30–16:33:10 UTC), records, Mac mirror, cleanup, handover | done (this revision) | `reviews/2026-12-01-signals-handover-after-section4.md` |
+| S9 | Close-out: re-verify 80/80 (16:31:30–16:33:10 UTC), records, Mac mirror, cleanup, handover | done (rev 2) | `reviews/2026-12-01-signals-handover-after-section4.md` |
 | S10 | Second browser engine, real phone, Safari, screen reader | deferred, carried | release record §4 |
 | S11 | Science limits: nominal UTC (absolute accuracy not established); HMD agreement 10–435 Hz only; recorder/mooring self-noise; Navy redactions' appearance undocumented; tone sources unidentified | carried (shown on the page and in Sources) | Sources `#signals-sound`; REGISTER |
 | S12 | `smoke-fixes`: ten failed assertions before its harness timeout, identically on main | carried (baseline exception) | RC record appendix |
+
+## Section 5 — Animal calls (four NOAA SanctSound example clips)
+
+| # | Item | Status | Record |
+|---|---|---|---|
+| A0 | Chad's go: docs-only assessment; then the bounded 29-file NOAA sample (5,456,858 B) with per-file checkpoints | done | STATUS 2 Dec |
+| A1 | Assessment rev 1 → GPT REVISE (four revisions) → rev 2 → GPT PASS | done | `docs/concepts/SIGNALS-SECTION5-ASSESSMENT-AND-PROPOSAL.md` rev 2; `reviews/2026-12-02-signals-section5-assessment-review-gpt.md`, `…-assessment-rev2-recheck-gpt.md` |
+| A2 | Decisions D1–D9 (GPT's recommendations, adopted in Chad's build go): NOAA SanctSound; recordings A–D (dolphins "species not identified"); relative levels only; original plus NOAA's 6×; 8 kHz humpback with gated anti-alias filter; no detection marks; sanctuary/site/depth/rounded position; separate lazy module with one player across §4/§5; shared 10 Hz–24 kHz log axis | done | STATUS 2 Dec; assessment rev 2 |
+| A3 | Sample retained on the Mac (`_source-data/signals-animals/`, 29 files, `CHECKPOINTS.md`, `SHA256SUMS`, `fetch-log.json`) | done | assessment rev 2; REGISTER |
+| A4 | Branch preview `cae6ab5` → GPT REVISE (R1 +6.02 dB playback gain, R2 6× volume, R3 6× intent/ownership, R4 summary winners by code) | done | `reviews/2026-12-02-signals-animals-ui-preview.md`; `…-ui-preview-review-gpt.md` |
+| A5 | R1–R4 fixes, preview r1 `21d7d7c` → GPT PASS. Chad accepted **P1** (corrected 4 kHz blue-whale playback) and **P2** (55,000 B module cap) | done | `reviews/2026-12-02-signals-animals-ui-preview-r1.md`; `…-ui-preview-r1-recheck-gpt.md` |
+| A6 | Release candidate `302a370` (payload `7980d84`): Sources `#signals-animals`, REGISTER, Animals SA_* pins (13bc–13be, 378 checks), 91-path manifest and verifier, serial validation. GPT REVISE R1 (broad-sweep freeze `1d01688` not retrievable: amended away) → published as a review ref plus bundle → GPT PASS | done | `reviews/2026-12-02-signals-animals-release-rc.md`, `…-rc-review-gpt.md`, `…-rc-r1.md`, `…-rc-r1-recheck-gpt.md` |
+| A7 | Release on Chad's own Approve line (page only, no hub) | **done, live**: merge `42fe011` of `302a370`; 91/91 at 08:34:10–08:34:51 UTC | `reviews/2026-12-02-signals-animals-release-record.md` |
+| A8 | GPT independent live check | **not done**: GPT read Claude's report only (relayed by Chad; no file); optional, carried | release record §7 |
+| A9 | Close-out: re-verify 91/91 (09:50:30–09:51:08 UTC), records, Mac mirror, cleanup, handover | done (this revision) | `reviews/2026-12-02-signals-handover-after-section5.md` |
+| A10 | Second browser engine, real phone, Safari/iOS unlock, screen reader, hardware audio timing | deferred, carried | release record §4 |
+| A11 | Science limits: nominal UTC; labels are NOAA's with differing same-recorder context; dolphin species not identified; animal positions/numbers unknown; relative, uncalibrated levels (NOAA processing undocumented); blue-whale detector offset unresolved; 6× content ≤ 166.7 Hz, 21.45 dB an RMS estimate; quality bands (A 20–50 Hz Compromised; below 20 Hz unstated) | carried (shown on the page and in Sources) | Sources `#signals-animals`; REGISTER |
+| A12 | Chad's listening ("sounded good"): subjective, not tied to an exact freeze | carried (note only) | GPT preview r1 recheck |
+| A13 | Temporary review ref `review-signals-animals-sweep-1d01688` | closed: deleted at close-out; bundle retained in `_preserved/` | handover §9 |
 
 ## Programme sections (each chunk: assess → proposal → GPT → Chad's go → preview → GPT → RC → Chad's Approve line → release → records)
 
@@ -51,8 +70,8 @@
 |---|---|---|
 | 3 | Ocean swell | **done, live** (G0–G8) |
 | 4 | Underwater sound | **done, live** (S0–S9): merge `7e2cc53` of `437a362` |
-| 5 | Animal calls | **LIVE 2 Dec 2026**: merge `42fe011` of `302a370` (Chad's Approve line; page only). Verified 91/91 live; record `reviews/2026-12-02-signals-animals-release-record.md`. Four NOAA SanctSound clips, relative levels, NOAA 6×, 8 kHz humpback, lazy module (54,829 B, cap 55,000), one player across §4/§5. Close-out pending. |
-| 6 | Seismic | remaining; GPT's suggested order after §5: earthquake replay (EarthScope login required from 15 Dec 2026) |
+| 5 | Animal calls | **done, live** (A0–A9): merge `42fe011` of `302a370` |
+| 6 | Seismic frequencies | **next, on Chad's go only**: GPT's proposal (2 Dec, relayed): a bounded docs-only assessment of one documented earthquake, one station/channel and a short interval (real waveform plus matching station/channel/response metadata; waveform and spectrum/spectrogram; accelerated audio optional; current EarthScope access/authentication, which requires login from 15 Dec 2026; rights, timing, units, gaps, transformations, retained bytes/hashes, sizes; raw counts vs response-corrected quantities) |
 | 1 | Electromagnetic bands | remaining |
 | 10 | Solar frequencies | remaining |
 | 2 | Spectral fingerprints | remaining |
@@ -61,4 +80,4 @@
 
 GPT's recommended sequence after section 4 (1 Dec; each only on Chad's go, each a separate proposal): §5 animal calls; §6 earthquake replay; §§1/10 imagery bands or GOES; §§2/8 reference spectra and Schumann resonances; the rest stay independent proposals. Preserve all twelve catalogue names and keep 12A/12B separate.
 
-Animals stays parked pending the IUCN Red List 2026-2 update (3 Dec). Sun B (IS☉IS) stays private. Neither was touched.
+Animals stays parked pending the IUCN Red List 2026-2 update (3 Dec). Sun B (IS☉IS) stays private. Neither was touched in sections 3–5.

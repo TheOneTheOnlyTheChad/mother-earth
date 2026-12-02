@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 2 Dec 2026
 
+## 2 Dec 09:51 UTC (clock reading) — **SIGNALS section 5 close-out: live re-verified 91/91; records; hub 0.6.25 untouched** (records only)
+- **Live re-verification:** the pinned verifier, fetched live and run unchanged, 09:50:30–09:51:08 UTC: manifest gate true (`54f9ac44…2ae0`), 91/91, bad none. Hub `collector_version` 0.6.25 at 09:51:35 UTC.
+- **GPT after release** (relayed by Chad, no file): read the release report, but did not verify the live release independently. Its next-work proposal: the section 6 seismic assessment (handover §10).
+- **GPT files:** all six section 5 reviews are filed, and each sha is equal to the Mac copy (checked at close-out).
+- **Records:** checklist rev 3 (section 5 rows A0–A13); START-HERE section 5 pointer and nine lessons; release record §7 addendum; handover `reviews/2026-12-02-signals-handover-after-section5.md`.
+- Cleanup and Mac mirror results: next entry.
+
 ## 2 Dec 08:46 UTC (clock reading) — **SIGNALS section 5 (Animal calls) RELEASED: merge `42fe011` of `302a370` on Chad's own Approve line; page only; hub unchanged. Verified 91/91 live.** (page: signals.html, sources.html; SIGNALS thread)
 - GPT's release review (REVISE, one reproducibility hold) was answered by publishing the original sweep freeze (`review-signals-animals-sweep-1d01688`) and a bundle. GPT's R1 recheck PASS is filed unchanged (`7bca18c1…3892`).
 - Main `aae04b0` was unchanged before the merge, and the merge tree equals the candidate's. Live verifier (fetched, pin-checked, run unchanged): manifest gate true, 91/91, at 08:34:10–08:34:51 UTC.
