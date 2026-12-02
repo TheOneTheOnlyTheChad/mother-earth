@@ -1,0 +1,529 @@
+{
+ "script": "phase1/signals/seismic_step1_check.py",
+ "inputs": {
+  "II.SUR.00.BHZ.2023-02-06T011500-021500.mseed": {
+   "bytes": 155648,
+   "sha256": "07935432701eef7db110e112cc560a1262fab3c84508c07ccf71fe28143cae4b"
+  },
+  "II.SUR.00.BHZ.2023-02-06.response.xml": {
+   "bytes": 12238,
+   "sha256": "9133d27edd058a091245c6e6543b562ca946ac847dc527033e3631701373127a"
+  },
+  "usgs-us6000jllz.geojson": {
+   "bytes": 90716,
+   "sha256": "13361ad7cd54e6df126be8aa82030e7bf823e2175a7502c1aee0e687e2925baa"
+  },
+  "usgs-sequence-M5-20230206T0100-0330.geojson": {
+   "bytes": 6366,
+   "sha256": "9691c567aaead3544e192bb90b38896880ef65aba35e16794185bbd4c239391d"
+  }
+ },
+ "miniseed_records": {
+  "count": 38,
+  "record_length": [
+   "4096"
+  ],
+  "encoding": [
+   "11"
+  ],
+  "byteorder": [
+   ">"
+  ],
+  "quality": null,
+  "dataquality_code": [
+   "None"
+  ],
+  "timing_quality": [
+   "100"
+  ],
+  "activity_flags": [
+   "0"
+  ],
+  "io_and_clock_flags": [
+   "32"
+  ],
+  "data_quality_flags": [
+   "0"
+  ],
+  "samples_total": 72000,
+  "first_record_start": "2023-02-06T01:15:00.019536Z",
+  "last_record_end": "2023-02-06T02:14:59.969536Z",
+  "sample_rate": [
+   "20.0"
+  ]
+ },
+ "trace": {
+  "traces": 1,
+  "ids": [
+   "II.SUR.00.BHZ"
+  ],
+  "gaps_overlaps": [],
+  "mseed_header": {
+   "dataquality": "M",
+   "encoding": "STEIM2",
+   "byteorder": ">",
+   "record_length": "4096",
+   "number_of_records": "38",
+   "filesize": "155648"
+  },
+  "id": "II.SUR.00.BHZ",
+  "start": "2023-02-06T01:15:00.019536Z",
+  "end": "2023-02-06T02:14:59.969536Z",
+  "npts": 72000,
+  "sampling_rate": 20.0,
+  "delta": 0.05,
+  "requested": [
+   "2023-02-06T01:15:00.000000Z",
+   "2023-02-06T02:15:00.000000Z"
+  ],
+  "start_offset_s": 0.019536,
+  "end_offset_s": -0.030464,
+  "counts_min": -5095362,
+  "counts_max": 5349667,
+  "counts_mean": 1979.67,
+  "counts_absmax_fraction_of_2^23": 0.63773,
+  "longest_identical_run": 3,
+  "samples_within_0.1pct_of_extremes": 10
+ },
+ "response": {
+  "network": "II Global Seismograph Network - II (GSN/II)",
+  "station": "SUR Sutherland, South Africa",
+  "station_epoch": [
+   "1990-10-30T00:00:00.000000Z",
+   "None"
+  ],
+  "channel_epoch": [
+   "2020-08-12T15:00:00.000000Z",
+   "None"
+  ],
+  "lat": -32.3797,
+  "lon": 20.8117,
+  "elev_m": 1770.0,
+  "depth_m": 0.0,
+  "azimuth": 0.0,
+  "dip": -90.0,
+  "sample_rate": 20.0,
+  "sensor": "Streckeisen STS-1 Seismometer with Metrozet E300",
+  "datalogger": null,
+  "sensitivity": 5692510000.0,
+  "sensitivity_freq": 0.05,
+  "input_units": "m/s",
+  "output_units": "counts",
+  "stage_gain_product": 5692118849.900001,
+  "stage_product_vs_sensitivity": 0.999931,
+  "evalresp_mag_at_sensitivity_freq": 5692514413.62084,
+  "evalresp_vs_sensitivity": 1.000001,
+  "stages": [
+   {
+    "n": 1,
+    "type": "PolesZerosResponseStage",
+    "in": "m/s",
+    "out": "V",
+    "gain": 3595.03,
+    "gain_freq": 0.05,
+    "decim_input_rate": null,
+    "decim_factor": null,
+    "decim_delay": null,
+    "decim_correction": null
+   },
+   {
+    "n": 2,
+    "type": "PolesZerosResponseStage",
+    "in": "V",
+    "out": "V",
+    "gain": 1.0,
+    "gain_freq": 0.05,
+    "decim_input_rate": null,
+    "decim_factor": null,
+    "decim_delay": null,
+    "decim_correction": null
+   },
+   {
+    "n": 3,
+    "type": "CoefficientsTypeResponseStage",
+    "in": "V",
+    "out": "counts",
+    "gain": 1583330.0,
+    "gain_freq": 0.0,
+    "decim_input_rate": 20.0,
+    "decim_factor": 1,
+    "decim_delay": 0.0,
+    "decim_correction": 0.0
+   },
+   {
+    "n": 4,
+    "type": "CoefficientsTypeResponseStage",
+    "in": "counts",
+    "out": "counts",
+    "gain": 1.0,
+    "gain_freq": 0.0,
+    "decim_input_rate": 20.0,
+    "decim_factor": 1,
+    "decim_delay": 1.6305,
+    "decim_correction": 1.6305
+   }
+  ],
+  "network_restricted": "None",
+  "channel_restricted": "None",
+  "network_doi": [
+   "DOI:10.7914/SN/II"
+  ],
+  "vel_passband_minus3dB_hz": [
+   0.00277,
+   8.6163
+  ]
+ },
+ "corrected": {
+  "pre_filt_hz": [
+   0.004,
+   0.008,
+   8.0,
+   9.5
+  ],
+  "taper": "5% Hann each end after demean+linear detrend",
+  "water_level": null,
+  "vel_m_s": {
+   "abs_peak": 0.0009351515853344589,
+   "time": "2023-02-06T02:01:12.169536Z"
+  },
+  "disp_m": {
+   "abs_peak": 0.00272564357239458,
+   "time": "2023-02-06T02:01:08.019536Z"
+  },
+  "acc_m_s2": {
+   "abs_peak": 0.0003419787714007469,
+   "time": "2023-02-06T02:01:08.019536Z"
+  },
+  "sensitivity_only_vel_peak_m_s": 0.0009394251965326172
+ },
+ "event": {
+  "id": "us6000jllz",
+  "time": "2023-02-06T01:17:34.342000Z",
+  "lat": 37.2256,
+  "lon": 37.0143,
+  "depth_km": 10,
+  "mag": 7.8,
+  "magType": "mww",
+  "status": "reviewed",
+  "updated": "2026-04-13T23:32:30.032000Z",
+  "title": "M 7.8 - Pazarcik earthquake, Kahramanmaras earthquake sequence",
+  "distance_km": 7887.4,
+  "distance_deg": 70.933,
+  "iasp91": {
+   "P": "2023-02-06T01:28:51.830535Z",
+   "PcP": "2023-02-06T01:29:12.046655Z",
+   "PP": "2023-02-06T01:31:28.775993Z",
+   "PKiKP": "2023-02-06T01:35:00.387416Z",
+   "S": "2023-02-06T01:38:08.190603Z",
+   "SKS": "2023-02-06T01:38:54.119328Z",
+   "SS": "2023-02-06T01:42:41.884355Z"
+  },
+  "surface_wave_group_times": {
+   "4.4 km/s": "2023-02-06T01:47:26.932909Z",
+   "3.9 km/s": "2023-02-06T01:51:16.752257Z",
+   "3.0 km/s": "2023-02-06T02:01:23.475333Z"
+  }
+ },
+ "sequence_in_window": [
+  {
+   "id": "us6000jllz",
+   "time": "2023-02-06T01:17:34.342000Z",
+   "mag": 7.8,
+   "magType": "mww",
+   "P_at_SUR": "2023-02-06T01:28:51.830535Z",
+   "S_at_SUR": "2023-02-06T01:38:08.190603Z",
+   "P_in_window": true
+  },
+  {
+   "id": "us6000jlnn",
+   "time": "2023-02-06T01:26:50.869000Z",
+   "mag": 5.7,
+   "magType": "mb",
+   "P_at_SUR": "2023-02-06T01:38:08.337966Z",
+   "S_at_SUR": "2023-02-06T01:47:24.680212Z",
+   "P_in_window": true
+  },
+  {
+   "id": "us6000jlm1",
+   "time": "2023-02-06T01:28:15.784000Z",
+   "mag": 6.7,
+   "magType": "mww",
+   "P_at_SUR": "2023-02-06T01:39:32.945528Z",
+   "S_at_SUR": "2023-02-06T01:48:49.001004Z",
+   "P_in_window": true
+  },
+  {
+   "id": "us6000jlm9",
+   "time": "2023-02-06T01:36:27.357000Z",
+   "mag": 5.6,
+   "magType": "mb",
+   "P_at_SUR": "2023-02-06T01:47:43.071358Z",
+   "S_at_SUR": "2023-02-06T01:56:57.816989Z",
+   "P_in_window": true
+  },
+  {
+   "id": "us6000jlmf",
+   "time": "2023-02-06T01:58:23.118000Z",
+   "mag": 5.1,
+   "magType": "mb",
+   "P_at_SUR": "2023-02-06T02:09:38.982570Z",
+   "S_at_SUR": "2023-02-06T02:18:53.864796Z",
+   "P_in_window": true
+  },
+  {
+   "id": "us6000jlmh",
+   "time": "2023-02-06T02:03:37.341000Z",
+   "mag": 5.3,
+   "magType": "mb",
+   "P_at_SUR": "2023-02-06T02:14:57.991458Z",
+   "S_at_SUR": "2023-02-06T02:24:17.469953Z",
+   "P_in_window": true
+  },
+  {
+   "id": "us6000jmn0",
+   "time": "2023-02-06T02:06:23.457000Z",
+   "mag": 5,
+   "magType": "mb",
+   "P_at_SUR": "2023-02-06T02:17:46.304377Z",
+   "S_at_SUR": "2023-02-06T02:27:07.552307Z",
+   "P_in_window": false
+  },
+  {
+   "id": "us6000jlmn",
+   "time": "2023-02-06T02:23:14.336000Z",
+   "mag": 5.3,
+   "magType": "mb",
+   "P_at_SUR": "2023-02-06T02:34:31.285030Z",
+   "S_at_SUR": "2023-02-06T02:43:47.199685Z",
+   "P_in_window": false
+  }
+ ],
+ "sequence_metadata": {
+  "generated": 1796207469000,
+  "url": "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson&starttime=2023-02-06T01:00:00&endtime=2023-02-06T03:30:00&minmagnitude=5&latitude=37.2&longitude=37.0&maxradiuskm=400&orderby=time-asc",
+  "api": "2.8.4",
+  "count": 8
+ },
+ "onset_check": {
+  "filter": "0.5-4 Hz zero-phase Butterworth 4 on velocity",
+  "sta_s": 2,
+  "lta_s": 60,
+  "on": 4.0,
+  "off": 1.5,
+  "search_from_s": 300,
+  "peak_sta_lta_near_P": 15.45,
+  "triggers_before_02:00": [
+   {
+    "on": "2023-02-06T01:22:25.619536Z",
+    "peak": 4.51
+   },
+   {
+    "on": "2023-02-06T01:26:15.469536Z",
+    "peak": 4.36
+   },
+   {
+    "on": "2023-02-06T01:28:52.919536Z",
+    "peak": 15.45
+   },
+   {
+    "on": "2023-02-06T01:29:45.569536Z",
+    "peak": 4.01
+   },
+   {
+    "on": "2023-02-06T01:29:56.269536Z",
+    "peak": 8.44
+   },
+   {
+    "on": "2023-02-06T01:39:36.819536Z",
+    "peak": 13.92
+   },
+   {
+    "on": "2023-02-06T01:47:46.119536Z",
+    "peak": 4.3
+   },
+   {
+    "on": "2023-02-06T01:57:05.069536Z",
+    "peak": 4.87
+   },
+   {
+    "on": "2023-02-06T01:57:54.469536Z",
+    "peak": 5.58
+   }
+  ],
+  "predicted_P_iasp91": "2023-02-06T01:28:51.830535Z",
+  "nearest_trigger_to_P": "2023-02-06T01:28:52.919536Z",
+  "nearest_trigger_minus_predicted_s": 1.09
+ },
+ "spectra": {
+  "quantity": "ground velocity PSD, (m/s)^2/Hz, one-sided",
+  "window": "hann",
+  "nperseg": 2048,
+  "segment_s": 102.4,
+  "overlap": 0.5,
+  "detrend": "linear",
+  "df_hz": 0.009765625,
+  "nyquist_hz": 10.0,
+  "windows": {
+   "pre_event_noise": [
+    "2023-02-06T01:15:30",
+    "2023-02-06T01:28:30"
+   ],
+   "P_to_S": [
+    "2023-02-06T01:28:45",
+    "2023-02-06T01:38:00"
+   ],
+   "surface_waves": [
+    "2023-02-06T01:45:00",
+    "2023-02-06T02:05:00"
+   ]
+  },
+  "peak_freq_hz": {
+   "pre_event_noise": 0.21484375,
+   "P_to_S": 0.078125,
+   "surface_waves": 0.05859375
+  },
+  "band_power_ratio_db_vs_noise": {
+   "P_to_S": {
+    "0.01-0.05": 57.0,
+    "0.05-0.1": 50.1,
+    "0.1-1.0": 17.1,
+    "1.0-4.0": 29.2,
+    "4.0-8.0": 0.4
+   },
+   "surface_waves": {
+    "0.01-0.05": 90.2,
+    "0.05-0.1": 78.0,
+    "0.1-1.0": 23.6,
+    "1.0-4.0": 3.7,
+    "4.0-8.0": 2.7
+   }
+  }
+ },
+ "spectrogram_trial": {
+  "nperseg": 1024,
+  "window_s": 51.2,
+  "hop": 256,
+  "hop_s": 12.8,
+  "freq_bins": 513,
+  "time_cells": 278,
+  "first_centre_s": 25.6,
+  "last_centre_s": 3571.2,
+  "df_hz": 0.01953125,
+  "rows_0.02_to_8Hz": 408,
+  "row_freqs_hz": [
+   0.0390625,
+   7.98828125
+  ],
+  "db_ref": "1 (m/s)^2/Hz",
+  "p1_db": -210.3,
+  "p99.9_db": -69.1,
+  "trial_db_range": [
+   -200.0,
+   -80.0
+  ],
+  "share_below_range": 0.05342,
+  "share_above_range": 0.00258
+ },
+ "audio_trials": [
+  {
+   "speed": 100,
+   "playback_rate_hz": 2000,
+   "duration_s": 36.0,
+   "bytes": 20305,
+   "original_band_hz_after_prefilt": [
+    0.008,
+    8.0
+   ],
+   "heard_band_hz": [
+    0.8,
+    800.0
+   ],
+   "surface_wave_peak_heard_hz": 5.86,
+   "chromium_min_rate_note": "Chromium refused 2,000 samples/s in section 5; 3,000 and above played"
+  },
+  {
+   "speed": 200,
+   "playback_rate_hz": 4000,
+   "duration_s": 18.0,
+   "bytes": 20305,
+   "original_band_hz_after_prefilt": [
+    0.008,
+    8.0
+   ],
+   "heard_band_hz": [
+    1.6,
+    1600.0
+   ],
+   "surface_wave_peak_heard_hz": 11.72,
+   "chromium_min_rate_note": null
+  },
+  {
+   "speed": 400,
+   "playback_rate_hz": 8000,
+   "duration_s": 9.0,
+   "bytes": 20287,
+   "original_band_hz_after_prefilt": [
+    0.008,
+    8.0
+   ],
+   "heard_band_hz": [
+    3.2,
+    3200.0
+   ],
+   "surface_wave_peak_heard_hz": 23.44,
+   "chromium_min_rate_note": null
+  },
+  {
+   "speed": 800,
+   "playback_rate_hz": 16000,
+   "duration_s": 4.5,
+   "bytes": 20287,
+   "original_band_hz_after_prefilt": [
+    0.008,
+    8.0
+   ],
+   "heard_band_hz": [
+    6.4,
+    6400.0
+   ],
+   "surface_wave_peak_heard_hz": 46.88,
+   "chromium_min_rate_note": null
+  },
+  {
+   "speed": 1600,
+   "playback_rate_hz": 32000,
+   "duration_s": 2.25,
+   "bytes": 20287,
+   "original_band_hz_after_prefilt": [
+    0.008,
+    8.0
+   ],
+   "heard_band_hz": [
+    12.8,
+    12800.0
+   ],
+   "surface_wave_peak_heard_hz": 93.75,
+   "chromium_min_rate_note": null
+  }
+ ],
+ "trial_sizes_bytes": {
+  "grid_png": 77029,
+  "waveform_minmax_1s_f32": 28800,
+  "waveform_minmax_1s_json": 81949,
+  "velocity_20sps_f32": 288000,
+  "velocity_20sps_f32_gzip9": 268398,
+  "psd_3windows_json": 36922
+ },
+ "trial_sha256": {
+  "trial-sur-bhz-grid.png": "924097e7f5b345edd09babcee7f5f02153ff76a92ced5ec753441cc2a91b9c1b",
+  "trial-sur-bhz-psd3.json": "82c30ca2fece30d9c04a1f7fb0046341264367b69ccf9cc85030e8e4ae4b1aae",
+  "trial-sur-bhz-vel-20sps.f32": "e88a64e8ae937f5dad2e1f922fddc776861ee3fdfdd7ce25bcbe3cdc983d0759",
+  "trial-sur-bhz-vel-minmax-1s.f32": "fee616419c0890e0fdd6c2691b2ed5c001b1c84773565daf46e36448391dca1e",
+  "trial-sur-bhz-vel-minmax-1s.json": "2fab856c1fa40b092fb6da7a48706be480c39fe5494bf9c3676c54a1a8778611",
+  "trial-sur-bhz-x100.flac": "c64730142feb1acb8f77034fd53ca818e848043dbf3b2392e6dc192de6294eac",
+  "trial-sur-bhz-x1600.flac": "dfb6b017de6e9187b80ec40fbb7c958ec4bceb2d392a7f384467870f8b6467d8",
+  "trial-sur-bhz-x200.flac": "20831929e7256c28f0baa72d4f83c33107597d9f1d64c2a6d82d9789faa9f7ba",
+  "trial-sur-bhz-x400.flac": "ac876bd1e6df60d82ab70f8216ad264d970bc5fc60c8a283280abc32cfe0c6c5",
+  "trial-sur-bhz-x800.flac": "a2eedf2e0de2bcfa98c1302711e0e606e7d836257a8500f727381f148b8998aa"
+ }
+}
