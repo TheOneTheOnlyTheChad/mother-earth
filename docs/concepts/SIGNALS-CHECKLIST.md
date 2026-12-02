@@ -1,6 +1,6 @@
 # SIGNALS programme checklist
 
-**Rev 7, 2 Dec 2026** (section 6 preview r1 for GPT recheck; rev 6 was the first preview; rev 5 was assessment rev 2; rev 4 was assessment rev 1; rev 3 was the section 5 close-out; rev 2 was the section 4 close-out, rev 1 the section 3 close-out). Statuses: done, closed, deferred, remaining, carried.
+**Rev 8, 2 Dec 2026** (section 6 release candidate for GPT release review; rev 7 was preview r1; rev 6 was the first preview; rev 5 was assessment rev 2; rev 4 was assessment rev 1; rev 3 was the section 5 close-out; rev 2 was the section 4 close-out, rev 1 the section 3 close-out). Statuses: done, closed, deferred, remaining, carried.
 
 - Spec: `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md` (GPT, rev 1, filed unchanged).
 - Scope and order: `docs/concepts/SIGNALS-SCOPE-AND-SEQUENCE.md`.
@@ -78,8 +78,11 @@
 | E6 | Branch preview `signals-seismic-ui` (builder 21/21, UI 68/68, 24 breaks, regressions pass) | done, **for GPT review** | `reviews/2026-12-02-signals-seismic-ui-preview.md` |
 | E7 | P1 colour range | done: Chad chose −200 to −60 dB (2 Dec) | preview r1 |
 | E8 | GPT preview review: REVISE (R1 excerpt ownership, R2 per-minute winner from unrounded PSD, R3 pooled readout; UTC carry, read cap, Sources wording) | done; filed unchanged | `reviews/2026-12-02-signals-seismic-ui-preview-review-gpt.md` (`767ded4b…d14d`) |
-| E9 | Preview r1 (targeted tests failing on `f526aff`: 23/53; r1 53/53; UI 71/71; breaks 24/24 + 7 targeted; builder 23/23; regressions pass) | done, **for GPT recheck** | `reviews/2026-12-02-signals-seismic-ui-preview-r1.md` |
-| E10 | P2 module cap (51,657 B; provisional 55,000 B) | **Chad's decision at RC** | preview r1 §0 |
+| E9 | Preview r1 (targeted tests failing on `f526aff`: 23/53; r1 53/53; UI 71/71; breaks 24/24 + 7 targeted; builder 23/23; regressions pass) | done | `reviews/2026-12-02-signals-seismic-ui-preview-r1.md` |
+| E9a | GPT preview r1 recheck: PASS, R1–R3 closed, P1 complete | done; filed unchanged | `reviews/2026-12-02-signals-seismic-ui-preview-r1-recheck-gpt.md` (`856c8ece…8593`) |
+| E10 | P2 module cap | done: Chad accepted 55,000 B and retained the 210,000 B first-open cap (2 Dec) | RC record §7 |
+| E11 | Release candidate `6aa7ce4` (payload `9ccf1f4`: REGISTER, Sources Files paragraph, manifest 99 paths, pinned verifier; Animals pins 13bf–13bh, 390/0, breaks 100/102; full affected sweep with main baselines) | done, **for GPT release review** | `reviews/2026-12-02-signals-seismic-release-rc.md` |
+| E12 | Chad's own Approve line naming the exact candidate; merge, deploy, live verification | **Chad** | — |
 | E4 | Authentication: EarthScope dataselect needs an account from 15 Dec 2026 (not a feature deadline; the build uses retained bytes; the anonymous AWS route may remain) | carried | assessment §3 |
 
 ## Programme sections (each chunk: assess → proposal → GPT → Chad's go → preview → GPT → RC → Chad's Approve line → release → records)
