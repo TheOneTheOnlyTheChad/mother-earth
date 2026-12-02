@@ -4,6 +4,16 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 2 Dec 2026
 
+## 2 Dec 16:14 UTC (clock reading) — **SIGNALS section 6 close-out completed against Chad's close-out note; GPT's closing additions folded in** (records only)
+- **Check against Chad's close-out note:** all items done. One gap found and fixed: the root `HANDOVER.md` pointer list stopped at section 4 (section 5's close-out also missed it); a section 6 pointer (which also records section 5) is added.
+- **GPT's closing additions** (relayed by Chad in chat; no file provided, none filed):
+  - Claude's live checks are distinguished from GPT's pre-release review; GPT has not checked this release live.
+  - Next SIGNALS work: section 1 and/or section 10, the better verified first. The new thread recommends a bounded assessment and starts nothing.
+  - **Testing workflow change** (Chad raised the time and thread-space cost; GPT agrees): selected tests, not blanket sweeps. Animals functional checks only when Animals or its dependencies change. No automatic extension of the Animals preservation pins. Reuse unchanged evidence. Broader packs only with a stated reason. Keep tests and disclose carried failures. A small test-only separation may be proposed later; it is not a prerequisite.
+  - The Animals branches stay parked for the separate IUCN decision, unrelated to Signals testing; private Sun B stays out of scope.
+  - GPT's reviewer-thread handover follows after the new Claude thread confirms its starting state.
+- **Records:** START-HERE §2 standing testing rule and the section 6 pointer's Next; the handover's bottom line, §4, §8, §10 and §11 (opening message rewritten); checklist rev 10 marks sections 1 and 10 as next candidates; root `HANDOVER.md` pointer.
+
 ## 2 Dec 16:08 UTC (clock reading) — SIGNALS section 6 close-out: Mac mirror, cleanup and Project results (records only)
 - **Mac mirror** from main `01fe413`, preserve-first: 2,719 tracked files (2,640 equal, 10 updated, 69 new); **0 mismatches after**. The 10 preserved old copies all matched git blobs, so their preserve folder (2,444 KB) was pruned. `_sync-preserved`: 112 files checked against all 6,626 git blobs; only those 10 matched; **102 unique kept**. This commit's STATUS is mirrored after it.
 - **Project:** added the section 6 release record and GPT's release review; replaced `claude/HANDOVER-SIGNALS.md` (now the section 6 handover) and `claude/concepts/SIGNALS-CHECKLIST.md` (rev 10); removed `claude/reviews/2026-12-02-signals-seismic-ui-preview.md`, `…-ui-preview-r1.md` and `…-ui-preview-review-gpt.md` (each read first; all in git). Knowledge **1,658,526 → 1,653,907 B** of 2,000,000.

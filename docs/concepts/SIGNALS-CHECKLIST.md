@@ -100,8 +100,8 @@
 | 4 | Underwater sound | **done, live** (S0–S9): merge `7e2cc53` of `437a362` |
 | 5 | Animal calls | **done, live** (A0–A9): merge `42fe011` of `302a370` |
 | 6 | Seismic frequencies | **done, live, closed out** (E0–E16): merge `6b6ec58` of `6aa7ce4`; E13–E14 carried; E17 optional; E18 deferred |
-| 1 | Electromagnetic bands | remaining |
-| 10 | Solar frequencies | remaining |
+| 1 | Electromagnetic bands | **next candidate** (with §10; the better verified first; the new thread recommends a bounded assessment; Chad's go only) |
+| 10 | Solar frequencies | **next candidate** (with §1) |
 | 2 | Spectral fingerprints | remaining |
 | 8 | Schumann resonances | remaining |
 | 7, 9, 11, 12A, 12B | Infrasound; magnetic field/ionosphere; human-made radio; radio astronomy; gravitational waves | remaining (independent proposals) |
