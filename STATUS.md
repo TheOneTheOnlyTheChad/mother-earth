@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 2 Dec 2026
 
+## 2 Dec 16:08 UTC (clock reading) — SIGNALS section 6 close-out: Mac mirror, cleanup and Project results (records only)
+- **Mac mirror** from main `01fe413`, preserve-first: 2,719 tracked files (2,640 equal, 10 updated, 69 new); **0 mismatches after**. The 10 preserved old copies all matched git blobs, so their preserve folder (2,444 KB) was pruned. `_sync-preserved`: 112 files checked against all 6,626 git blobs; only those 10 matched; **102 unique kept**. This commit's STATUS is mirrored after it.
+- **Project:** added the section 6 release record and GPT's release review; replaced `claude/HANDOVER-SIGNALS.md` (now the section 6 handover) and `claude/concepts/SIGNALS-CHECKLIST.md` (rev 10); removed `claude/reviews/2026-12-02-signals-seismic-ui-preview.md`, `…-ui-preview-r1.md` and `…-ui-preview-review-gpt.md` (each read first; all in git). Knowledge **1,658,526 → 1,653,907 B** of 2,000,000.
+- **Memory:** the SIGNALS area note records section 6 live and closed (P1, P2, Approve line, no blanket sweeps, no next chunk named).
+- **Container:** worktrees (`/tmp/rc6tree`, `/tmp/rc6am`, `/tmp/rc6main`), logs, scripts and staged uploads (116 MB) removed; the static server stopped; the tree clean. **Mac VM:** the clones and temporary lists removed.
+- **Kept on purpose:** all `_source-data` (including `signals-seismic/`), `_preserved` (new: the `e3fb685` bundle and the section 6 packet-notes archive), GPT's five section 6 review files, and nine other-workstream branches.
+
 ## 2 Dec 16:07 UTC (clock reading) — **SIGNALS section 6 close-out: records, branches, Mac cleanup** (records only)
 - **Live re-verified** 99/99 at 15:59:06–15:59:50 UTC (pinned verifier, run unchanged); hub 0.6.25 at 16:00:14 UTC. GPT files: 5/5 section 6 reviews sha-equal to the Mac copies.
 - **Records:** handover `reviews/2026-12-02-signals-handover-after-section6.md` (supersedes the section 5 handover, kept); checklist rev 10 (E15–E18); START-HERE section 6 pointer and nine lessons; release record §6 close-out addendum.
