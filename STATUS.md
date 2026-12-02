@@ -2,6 +2,14 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 2 Dec 2026
+
+## 2 Dec 02:57 UTC (clock reading) — **SIGNALS section 5 (Animal calls): docs-only assessment started on Chad's go, branch `signals-animals-assess` from main `aae04b0`.** (page: none; SIGNALS thread)
+- **Orientation (1 Dec, this thread):** main `aae04b0` by `git ls-remote` at 16:43 UTC, clean tree; `7e2cc53` in its history and nothing served changed after it. Reviewed verifier (`35041c99…7337`, 10,725 B) fetched live and run unchanged in the browser pane 16:44:28–16:45:47 UTC: manifest gate true (12,149 B, `00cf2804…89cf`), **80/80, 0 bad**. Hub `/status` `collector_version` 0.6.25 at 16:44 UTC. Mac folders (Mother Earth, ChatGPT/Mother Earth, Downloads, ~/mother-earth) granted this session on Chad's approval.
+- **Records correction (appended, not rewritten):** the previous entry "1 Dec 16:50 UTC (clock reading)" sits in commit `aae04b0`, whose commit time is 16:40:49 UTC; the 16:50 label cannot be a reading taken before that commit.
+- **Chad's go (2 Dec, his own words after the brief):** "ok lets start" — for the section 5 docs-only assessment as briefed: a few source-identified, appropriately licensed marine recordings reusing section 4's player and spectrogram; exact recordings, identification evidence, rights, processing, costs and a bounded proposal for GPT review. **Tell Chad before any sample download.** No accounts, correspondence, purchases, hardware change, build, merge, deployment or hub change. The section 4 clip is never presented as a named species.
+- **VPN approach (Chad, 2 Dec):** VPN off; refused sites are listed for one retry through his VPN, recorded as such.
+
 # 1 Dec 2026
 
 ## 1 Dec 16:50 UTC (clock reading) — SIGNALS section 4 close-out: Mac mirror and Project results (records only)
