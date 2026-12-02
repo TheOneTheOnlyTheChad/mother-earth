@@ -1,0 +1,4 @@
+BREAK applied (pattern found): x6-stale-select
+FAIL 20d 6× then Original while 6× is pending: stays Original (radio, variant, clock, message, one 60 s element) {"slider":1,"els":[1,1],"v":"x6","x6":"ready","orig":true,"clock":"0:00.0 / 0:10.0 played (original 0:00.0)","msg":"NOAA’s version: about 6× faster and 6× higher (a 42 Hz tone is heard near 253 Hz; 60 s play in 10 s). It carries the original’s content up to about 166.7 Hz only. It is also louder than the original (about 21 dB by an RMS estimate, not a known NOAA setting; NOAA’s processing is not d
+FAIL 20e the pending 6× request was aborted; only the original’s object URL alive; no page error [[["https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap","net::ERR_FAILED"]],{"made":2,"revoked":0},[]]
+signals-animals-ui: 106 passed, 2 failed (BREAK x6-stale-select)

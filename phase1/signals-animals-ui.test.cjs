@@ -6,7 +6,8 @@
  * page's code. BREAK=<name> edits the served signals-animals.js (signals.html's integrity hash is restamped for it); the edit
  * must apply (else exit 2) and the suite must fail:
  *   eager-load no-hash allow-unused-code fill-time fake-row no-band-states removed-as-unrecorded stale-adopt no-abort
- *   no-revoke no-hidden-pause no-leave-reset two-players x6-unmapped readout-overprecise no-text-fallback partial-panel budget-over */
+ *   no-revoke no-hidden-pause no-leave-reset two-players x6-unmapped readout-overprecise no-text-fallback partial-panel budget-over
+ *   (recheck, GPT preview review R2–R4) no-volume-inherit x6-no-cancel x6-stale-select play-reject-unguarded summary-unchecked */
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), crypto = require('crypto'); const { PNG } = require('pngjs');
 const { execSync } = require('child_process');
 const BASE = process.argv[2] || 'http://127.0.0.1:8899', ROOT = path.join(__dirname, '..'), BREAK = process.env.BREAK || '';
@@ -34,6 +35,11 @@ const BREAKS = {
   'readout-overprecise': [["· ${fmtHz(f0)}–${fmtHz(f1)} (${nb} FFT bin", "· ${fmtHz((f0 + f1) / 2)} (${nb} FFT bin"]],
   'no-text-fallback': [["let codes = null; const plot = canPlot();", "let codes = null; const plot = true;"]],
   'partial-panel': [["  retire(); clearView(); S.state = 'failed';", "  retire(); S.state = 'failed';"]],
+  'no-volume-inherit': [["a.volume = vol(); a.src = url;", "a.src = url;"], ["if (a) { if (!a.paused) a.pause(); a.volume = vol(); }", "if (a) { if (!a.paused) a.pause(); }"]],
+  'x6-no-cancel': [["if (j) { j.cancelled = true; clearTimeout(j.tm); j.ctl.abort(); }", "if (j) { j.cancelled = true; }"]],
+  'x6-stale-select': [["{ cancelX6(); setVariant('orig'); }", "{ setVariant('orig'); }"], ["if ($('sa-v-x6').checked) setVariant('x6');", "setVariant('x6');"]],
+  'play-reject-unguarded': [["if (g !== S.gen || cur() !== a || !$('sa-pmsg')) return;", "if (!$('sa-pmsg')) return;"]],
+  'summary-unchecked': [["if (!summaryOK(codes)) throw", "if (false) throw"]],
   'budget-over': [["(() => {\n'use strict';", "(() => {\n'use strict';\n/*" + 'x'.repeat(12000) + "*/"]],
 };
 if (BREAK && !BREAKS[BREAK]) { console.log('unknown BREAK ' + BREAK); process.exit(2); }
@@ -62,6 +68,10 @@ const rgbOf = c => { if (c === 1) return [42, 47, 56]; if (c === 255) return [25
   return [1, 3, 5].map(k => Math.round(h(VIR[i], k) + (h(VIR[i + 1], k) - h(VIR[i], k)) * f)); };
 const near = (a, b, tol = 3) => a && b && a.every((v, k) => Math.abs(v - b[k]) <= tol);
 const fmtHz = f => f >= 1000 ? `${(f / 1000).toFixed(f >= 10000 ? 2 : 3)} kHz` : `${f.toFixed(f < 100 ? 2 : 1)} Hz`;
+const consistent = k => { const q = REC[k], sm = DATA.recs[k].summary; if (sm.length !== Math.ceil(dur(k))) return false;
+  return sm.every(([row, c, col], s) => { const cols = []; for (let x = 0; x < q.cols; x++) { const tc = q.st.c0 + x * q.st.cell; if (tc >= s && tc < s + 1) cols.push(x); }
+    if (row < 0) return !cols.length && col === -1; if (!cols.includes(col) || code(k, row, col) !== c) return false;
+    for (const x of cols) for (let r = 0; r < q.nrows; r++) if (code(k, r, x) > c) return false; return true; }); };
 const summary = k => { const q = REC[k], out = []; for (let s = 0; s < Math.ceil(dur(k)); s++) { let best = -1, br = -1, bc = 0;
   for (let row = 0; row < q.nrows; row++) for (let c = 0; c < q.cols; c++) { const tc = q.st.c0 + c * q.st.cell; if (tc < s || tc >= s + 1) continue; const v = code(k, row, c); if (v > best) { best = v; br = row; bc = v; } }
   out.push(br >= 0 ? [br, bc] : [-1, 0]); } return out; };
@@ -112,11 +122,14 @@ const repin = (js, k, field, from, to) => modJS(js, [[`"${field}":"${from}"`, `"
   // 0. builder data embedded in the module = independent recomputation
   for (const k of 'ABCD') {
     ok(`0a ${k}: module row table equals the contract's row rule`, JSON.stringify(DATA.recs[k].rowbins) === JSON.stringify(REC[k].rows) && REC[k].rows.length === REC[k].nrows, [DATA.recs[k].rowbins.length, REC[k].rows.length]);
-    ok(`0b ${k}: module summary equals the independent per-second recomputation`, JSON.stringify(DATA.recs[k].summary) === JSON.stringify(summary(k)));
+    ok(`0b ${k}: each second's pinned winner [row, code, column] lies in that second, has that code, and no cell there shows a higher code; equals the build record`, consistent(k) && JSON.stringify(DATA.recs[k].summary) === JSON.stringify(SRC.summaries[k].map(e => e.slice(0, 3))), DATA.recs[k].summary.slice(0, 3));
     ok(`0c ${k}: pins equal the committed files`, DATA.recs[k].audio.sha256 === sha256(REC[k].flac) && DATA.recs[k].grid.sha256 === sha256(REC[k].buf) && DATA.recs[k].grid.codes_sha256 === codesSha(REC[k].buf));
     for (let i = 0; i < REC[k].png.data.length; i += 4) { const v = REC[k].png.data[i]; if (v === 0 || (v > 162 && v < 255)) { ok(`0d ${k}: grid holds only declared codes`, false, v); break; } }
   }
   ok('0e NOAA 6x pin equals the committed file', DATA.recs.A.x6.sha256 === sha256(X6));
+  { const C = DATA.recs.C.summary, e2 = rowEdges('C', C[2][0]), e4 = rowEdges('C', C[4][0]), byCode = summary('C');
+    ok('0g midshipman winners match GPT\'s independent reproduction (s2 96.680–102.539 Hz; s4 196.289–202.148 Hz), where choosing by code would not',
+      e2[0].toFixed(3) === '96.680' && e2[1].toFixed(3) === '102.539' && e4[0].toFixed(3) === '196.289' && e4[1].toFixed(3) === '202.148' && byCode[2][0] !== C[2][0] && byCode[4][0] !== C[4][0], [e2, e4]); }
   ok('0f band states: A not-in-clip above 1 kHz, B removed above 4 kHz, B attenuated 3.6–4 kHz', JSON.stringify(DATA.recs.A.bands.map(b => b[2])) === '["nocell","nocell","notinclip"]' && DATA.recs.A.bands[2][0] === 1000
     && DATA.recs.B.bands.some(b => b[2] === 'removed' && b[0] === 4000) && JSON.stringify(DATA.recs.B.attenuated) === '[3600,4000]' && !DATA.recs.C.bands.some(b => b[2] !== 'nocell') && !DATA.recs.D.bands.some(b => b[2] !== 'nocell'), DATA.recs.A.bands);
 
@@ -136,12 +149,12 @@ const repin = (js, k, field, from, to) => modJS(js, [[`"${field}":"${from}"`, `"
     const m = await p.evaluate(() => ({ card: document.querySelector('#sa-view .sg-card').textContent, about: document.querySelector('#sa-view .sg-about').textContent, dur: document.querySelector('#sa-view audio').duration,
       rows: [...document.querySelectorAll('#sa-tbody tr')].map(tr => [...tr.children].map(td => td.textContent)), q: document.querySelectorAll('#sa-yax i').length, legend: document.getElementById('sa-legend').textContent, x6: !!document.getElementById('sa-v-x6') }));
     ok('2c A card: NOAA label, unresolved offset, position unknown, relative levels, playback resampling disclosed, PAD quote, DOIs',
-      /NOAA’s label for this clip/.test(m.card) && /unresolved/.test(m.card) && /animal’s position is unknown/.test(m.card) && /Not calibrated/.test(m.card) && /4,000 samples\/s/.test(m.card) && /browsers do not play 2,000/.test(m.card)
+      /NOAA’s label for this clip/.test(m.card) && /unresolved/.test(m.card) && /animal’s position is unknown/.test(m.card) && /Not calibrated/.test(m.card) && /4,000 samples\/s/.test(m.card) && /Chromium browser we tested refused audio at 2,000 samples\/s \(other browsers not checked\)/.test(m.card) && /not NOAA’s own/.test(m.card) && !/adding nothing above/.test(m.card)
       && /no restrictions placed upon their use/.test(m.card) && /10\.25921\/djfa-qy42/.test(m.card) && /10\.25921\/saca-sp25/.test(m.card) && /represents the original up to about 166\.7 Hz/.test(m.card), m.card.slice(0, 300));
-    ok('2d about: identifies nothing; not this animal on a map; relative only; no detection marks', /identifies nothing/.test(m.about) && /Not this animal on a map/.test(m.about) && /Relative levels only/.test(m.about) && /No detection marks/.test(m.about));
+    ok('2d about: identifies nothing; not this animal on a map; relative only, normalisation not asserted; no detection marks', /identifies nothing/.test(m.about) && /Not this animal on a map/.test(m.about) && /Relative levels only/.test(m.about) && /consistent with normalisation; NOAA’s processing is not documented/.test(m.about) && !/NOAA adjusted/.test(m.about) && /No detection marks/.test(m.about));
     ok('2e A audio 60.0 s (4,000 samples/s playback copy plays in Chromium)', Math.abs(m.dur - 60) < 0.05, m.dur);
-    const ex = summary('A');
-    ok('2f A table: 60 rows, loudest cell per second as recomputed', m.rows.length === 60 && m.rows.every((row, i) => { const [r, c] = ex[i]; const [f0, f1] = rowEdges('A', r); return row[2] === `${fmtHz(f0)}–${fmtHz(f1)}` && (lvl(c) === null ? /above|below/.test(row[3]) : row[3].includes(lvl(c).toFixed(1))); }), [m.rows[30], ex[30]]);
+    const ex = DATA.recs.A.summary;
+    ok('2f A table: 60 rows, each second\'s pinned winner at its real row bounds and displayed level', m.rows.length === 60 && m.rows.every((row, i) => { const [r, c] = ex[i]; const [f0, f1] = rowEdges('A', r); return row[2] === `${fmtHz(f0)}–${fmtHz(f1)}` && (lvl(c) === null ? /above|below/.test(row[3]) : row[3].includes(lvl(c).toFixed(1))); }), [m.rows[30], ex[30]]);
     ok('2g A quality indicators beside the axis (below 20 Hz unstated; 20–50 Hz compromised); legend says "Not in NOAA’s clip", not "Removed"', m.q === 2 && /Not in NOAA’s clip/.test(m.legend) && !/Removed by/.test(m.legend) && /Compromised/.test(m.legend), m);
     ok('2h A offers NOAA’s 6× version', m.x6);
     ok('2i the default readout of a fresh opening makes no pooling claim', !/covers \d+ cells/.test(await read(p)), await read(p));
@@ -238,6 +251,8 @@ const repin = (js, k, field, from, to) => modJS(js, [[`"${field}":"${from}"`, `"
   ];
   const pinnedBad = (name, buf, re, codesToo) => cases.push([name, { asset: async (r, f) => f === A.grid.file ? (await r.fulfill({ contentType: 'image/png', body: buf }), true) : false,
     js: js => { let o = repin(js, 'A', 'sha256', A.grid.sha256, sha256(buf)); if (codesToo) o = repin(o, 'A', 'codes_sha256', A.grid.codes_sha256, codesSha(buf)); return o; } }, s => failed(s, re)]);
+  { const sm = DATA.recs.A.summary, k2 = sm.findIndex(e => e[0] > 0), bad = sm.map((e, i) => i === k2 ? [e[0] - 1, e[1], e[2]] : e);
+    cases.push(['summary moved to another row (module data edited)', { js: js => modJS(js, [[`"summary":${JSON.stringify(sm)}`, `"summary":${JSON.stringify(bad)}`]]) }, s => failed(s, /does not match its summary/)]); }
   pinnedBad('grid not a PNG (pinned)', Buffer.from('not a png'), /could not be decoded/, false);
   pinnedBad('grid wrong size (pinned)', pngWith('A', (r, c) => code('A', r, c), REC.A.cols - 1), /could not be decoded/, false);
   pinnedBad('grid decodes to other codes (pinned file, codes pin kept)', pngWith('A', (r, c) => (r === 5 && c === 5 ? 3 : code('A', r, c))), /decoded spectrogram does not match its fingerprint/, false);
@@ -300,6 +315,39 @@ const repin = (js, k, field, from, to) => modJS(js, [[`"${field}":"${from}"`, `"
   for (const W of [390, 320]) { const { p, ctx } = await page(b, { w: W }); await open(p, 'A');
     const m = await p.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: innerWidth, btns: [...document.querySelectorAll('.sa-open, #sa-play, #sa-stop')].every(x => { const r = x.getBoundingClientRect(); return r.right <= innerWidth + 1 && r.height >= 40; }) }));
     ok(`18 ${W} px: no horizontal overflow; controls on screen and at least 40 px tall`, m.sw <= m.iw + 1 && m.btns, m); await ctx.close(); }
+
+  // 20. GPT preview review R2/R3: 6× volume, intent and ownership, with the 6× file delayed 2 s
+  const X6F = SRC.recordings.A.x6.file;
+  const slow6 = (ms = 2000) => ({ asset: async (r, f) => { if (f !== X6F || !slow6.on) return false; await new Promise(z => setTimeout(z, ms)); try { await r.fulfill({ contentType: 'audio/flac', body: X6 }); } catch (e) { /* aborted */ } return true; } });
+  const vols = p => p.evaluate(() => ({ slider: +document.getElementById('sa-vol').value, els: [...document.querySelectorAll('#sa-view audio')].map(a => +a.volume.toFixed(3)), v: window.__sgAnimalsState.variant, x6: window.__sgAnimalsState.x6,
+    orig: document.getElementById('sa-v-orig').checked, clock: document.getElementById('sa-clock').textContent, msg: document.getElementById('sa-pmsg').textContent, n: document.querySelectorAll('#sa-view audio').length,
+    dur: (() => { const a = [...document.querySelectorAll('#sa-view audio')]; return a.map(x => x.duration); })() }));
+  const setVol = (p, v) => p.evaluate(v => { const e = document.getElementById('sa-vol'); e.value = String(v); e.dispatchEvent(new Event('input', { bubbles: true })); }, v);
+  { slow6.on = true; const { p, ctx, log } = await page(b, slow6()); await open(p, 'A'); await setVol(p, 0.15);
+    await p.check('#sa-v-x6'); await p.waitForTimeout(600); let m = await vols(p);
+    ok('20a volume 0.15 set before 6×: while 6× loads, the original element is at 0.15', m.x6 === 'loading' && m.slider === 0.15 && m.els.length === 1 && m.els[0] === 0.15, m);
+    await p.waitForFunction(() => window.__sgAnimalsState.x6 !== 'loading', null, { timeout: 20000 }); m = await vols(p);
+    ok('20b 6× arrives: selected (still wanted); both elements at the slider’s 0.15, not 1.0', m.v === 'x6' && !m.orig && m.n === 2 && m.els.every(v => v === 0.15) && m.slider === 0.15, m);
+    await p.check('#sa-v-orig'); await setVol(p, 0.4); await p.check('#sa-v-x6'); m = await vols(p);
+    ok('20c switching back and forth keeps every element at the slider (0.4)', m.v === 'x6' && m.els.every(v => v === 0.4), m);
+    await ctx.close(); }
+  { slow6.on = true; const { p, ctx, log } = await page(b, slow6()); await open(p, 'A');
+    await p.check('#sa-v-x6'); await p.waitForTimeout(250); await p.check('#sa-v-orig'); await p.waitForTimeout(2600); let m = await vols(p); const s = await st(p);
+    ok('20d 6× then Original while 6× is pending: stays Original (radio, variant, clock, message, one 60 s element)', m.v === 'orig' && m.orig && !/played/.test(m.clock) && /0:00\.0 \/ 1:00\.0/.test(m.clock) && /^Original recording/.test(m.msg) && m.n === 1 && Math.abs(m.dur[0] - 60) < 0.05 && m.x6 === 'none', m);
+    ok('20e the pending 6× request was aborted; only the original’s object URL alive; no page error', log.failed.some(([u, e]) => u.endsWith(X6F) && /ABORT/i.test(e || '')) && s.urls.made - s.urls.revoked === 1 && log.errs.length === 0, [log.failed, s.urls, log.errs]);
+    slow6.on = false; await p.check('#sa-v-x6'); await p.waitForFunction(() => window.__sgAnimalsState.x6 !== 'loading', null, { timeout: 20000 }); m = await vols(p);
+    ok('20f choosing 6× again loads it afresh and selects it', m.v === 'x6' && m.x6 === 'ready' && !m.orig && /played \(original/.test(m.clock) && m.n === 2, m);
+    await ctx.close(); }
+  { slow6.on = true; const { p, ctx, log } = await page(b, slow6()); await open(p, 'A');
+    await p.check('#sa-v-x6'); await p.waitForTimeout(250); await open(p, 'B'); await p.waitForTimeout(2600); const s = await st(p);
+    const m = await p.evaluate(() => ({ msg: document.getElementById('sa-pmsg').textContent, n: document.querySelectorAll('#sa-view audio').length, x6: window.__sgAnimalsState.x6, v: window.__sgAnimalsState.variant }));
+    ok('20g recording switched while 6× pending: the 6× request aborted; B shown with only its own audio and message', s.rec === 'B' && s.st === 'ready' && m.n === 1 && m.x6 === 'none' && m.v === 'orig' && !/6×/.test(m.msg)
+      && log.failed.some(([u, e]) => u.endsWith(X6F) && /ABORT/i.test(e || '')) && s.urls.made - s.urls.revoked === 1 && log.errs.length === 0, [s, m, log.failed]);
+    await ctx.close(); }
+  { const { p, ctx } = await page(b, { init: () => { const o = HTMLMediaElement.prototype.play; let first = true; HTMLMediaElement.prototype.play = function () { if (first) { first = false; return new Promise((_, no) => setTimeout(() => no(new DOMException('blocked', 'NotAllowedError')), 1500)); } return o.call(this); }; } });
+    await open(p, 'C'); await p.click('#sa-play'); await open(p, 'D'); await p.waitForTimeout(1600);
+    const m = await p.evaluate(() => ({ msg: document.getElementById('sa-pmsg').textContent, rec: window.__sgAnimalsState.rec }));
+    ok('20h a play() rejection from C that arrives after D opened does not write into D’s message', m.rec === 'D' && !/blocked/.test(m.msg), m); await ctx.close(); }
 
   // 19. budgets (preview measurements; the RC fixes the final numbers)
   { const main = execSync('git show origin/main:signals.html', { cwd: ROOT }).length, mod = Buffer.byteLength(jsServed);

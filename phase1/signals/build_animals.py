@@ -81,10 +81,42 @@ def up_filter_and_gates():
 
 
 def up2(pcm16, h):
-    """Playback-only: NOAA's 2 kHz PCM to 4 kHz, polyphase x2 with the gated anti-imaging filter; no content above 1 kHz is added."""
-    y = signal.resample_poly(pcm16.astype(np.float64) / 32768.0, UP['up'], 1, window=h * UP['up'])
+    """Playback-only: NOAA's 2 kHz PCM to 4 kHz, polyphase x2 with the gated anti-imaging filter.
+    resample_poly applies the interpolation gain (x up) to the supplied coefficients itself; h is passed unscaled
+    (GPT preview review R1: the preview passed h * up and so doubled the amplitude, +6.02 dB)."""
+    y = signal.resample_poly(pcm16.astype(np.float64) / 32768.0, UP['up'], 1, window=h)
     if np.max(np.abs(y)) >= 1.0: die('upsampled audio clips')
     return np.clip(np.round(y * 32768.0), -32768, 32767).astype(np.int16)
+
+
+UP_E2E = dict(tone_hz=(20, 50, 100, 300, 600, 900), tone_gain_db_max=0.01, real_gain_db_max=0.05, image_db_max=-80.0, edge_s=0.5)
+
+
+def _rms(v): return float(np.sqrt(np.mean(np.square(v.astype(np.float64)))))
+
+
+def up_e2e_gates(h, src, fn=None):
+    """End-to-end gates on the playback conversion itself (R1): synthetic tones through the real PCM path, the real NOAA
+    material, image suppression, length and clipping. Edges (edge_s each end) are excluded from the tone checks.
+    fn defaults to up2; the builder test passes a deliberately broken conversion to prove this refuses it."""
+    fn = fn or up2; fs = 2000; n = 20000; e = int(UP_E2E['edge_s'] * UP['fs_out']); tg = {}; img = {}
+    for f in UP_E2E['tone_hz']:
+        x = np.round(0.25 * 32767 * np.sin(2 * np.pi * f * np.arange(n) / fs)).astype(np.int16)
+        y = fn(x, h)
+        if len(y) != 2 * len(x): die(f'up2 length {len(y)} for {len(x)}')
+        g = 20 * np.log10(_rms(y[e:-e]) / _rms(x[e // 2:-e // 2])); tg[str(f)] = round(g, 5)
+        if abs(g) > UP_E2E['tone_gain_db_max']: die(f'up2 end-to-end tone gain {g:.4f} dB at {f} Hz')
+        Y = np.abs(np.fft.rfft(y[e:-e].astype(np.float64) * np.hanning(len(y) - 2 * e))) ** 2; fr = np.fft.rfftfreq(len(y) - 2 * e, 1 / UP['fs_out'])
+        im = 10 * np.log10(Y[fr >= 1000].max() / Y.max()); img[str(f)] = round(float(im), 2)
+        if im > UP_E2E['image_db_max']: die(f'up2 image {im:.1f} dB above 1 kHz for a {f} Hz tone')
+    real = {}
+    for name, x in src.items():
+        y = fn(x, h)
+        if len(y) != 2 * len(x): die(f'up2 length on {name}')
+        if np.max(np.abs(y.astype(np.int32))) >= 32767: die(f'up2 clips on {name}')
+        g = 20 * np.log10(_rms(y) / _rms(x)); real[name] = round(g, 5)
+        if abs(g) > UP_E2E['real_gain_db_max']: die(f'up2 end-to-end gain {g:.4f} dB on {name}')
+    return dict(gates=UP_E2E, tone_gain_db=tg, tone_image_peak_db_above_1000=img, real_rms_gain_db=real)
 
 
 def cell_grid(pcm16, sr, nper, hop):
@@ -107,17 +139,22 @@ def cell_grid(pcm16, sr, nper, hop):
     if np.any((C >= 163) & (C <= 254)) or np.any(C == 0): die('unused or no-cell code inside the grid')
     top = C[::-1].copy()                                    # image row 0 = highest frequency
     bio = io.BytesIO(); Image.fromarray(top, 'L').save(bio, format='PNG', optimize=True)
-    return dict(codes_top=top, rows=rows, df=df, t=t, png=bio.getvalue(), dur=len(x) / sr)
+    return dict(codes_top=top, V=V, rows=rows, df=df, t=t, png=bio.getvalue(), dur=len(x) / sr)
 
 
-def summary(G, hop, sr):
-    """Loudest cell (by code; above-scale highest) whose centre time lies in [s, s+1), per whole second."""
-    top = G['codes_top']; R, Ncol = top.shape; out = []
+def summary(G, hop=None, sr=None):
+    """Per whole second, the cell with the highest UNQUANTIZED level (before the 0.5 dB steps and the -40 dB cap) among
+    cells whose centre lies in [s, s+1); exact ties go to the first in row-major order of the picture (top row first).
+    Entry: [row (0 = top), its display code, column, level dB rounded to 0.01 (record only)]; [-1, 0, -1, null] if no cell.
+    GPT preview review R4: the preview chose by display code, so cells above -40 dB (code 255) or tied after rounding
+    could be called the loudest when they were not."""
+    top = G['codes_top']; V = G['V'][::-1]; R_, Ncol = top.shape; out = []
     for s in range(int(np.ceil(G['dur']))):
         cols = [c for c in range(Ncol) if s <= G['t'][c] < s + 1]
-        if not cols: out.append([-1, 0]); continue
-        sub = top[:, cols].astype(int); sub = np.where(sub == 255, 1000, sub)
-        r, c = np.unravel_index(np.argmax(sub), sub.shape); out.append([int(r), int(top[r, cols[c]])])
+        if not cols: out.append([-1, 0, -1, None]); continue
+        sub = V[:, cols]; r, c = np.unravel_index(np.argmax(sub), sub.shape)
+        if top[r, cols[c]] != top[:, cols].max(): die('summary: unquantized winner is not at the highest display code')
+        out.append([int(r), int(top[r, cols[c]]), int(cols[c]), round(float(sub[r, c]), 2)])
     return out
 
 
@@ -152,7 +189,7 @@ def build(dA, dS):
 
     h, fgates = filter_and_gates()
     hu, ugates = up_filter_and_gates()
-    files, recs = {}, {}
+    files, recs, sums = {}, {}, {}
     pcm = {k: sf.read(io.BytesIO(B[CK.REC[k]['clip']]), dtype='int16') for k in 'ABCD'}
     for k in 'ABCD':
         x, sr = pcm[k]
@@ -175,15 +212,24 @@ def build(dA, dS):
                        grid=dict(file=gn, sha256=hashlib.sha256(G['png']).hexdigest(), bytes=len(G['png']), codes_sha256=hashlib.sha256(G['codes_top'].tobytes()).hexdigest(),
                                  cols=int(G['codes_top'].shape[1]), rows=int(G['codes_top'].shape[0])),
                        stft=dict(rate=rate, nperseg=nper, hop=hop, df=df, c0=float(t[0]), cell=hop / rate),
-                       rowbins=[[int(a), int(b)] for a, b in rows], summary=summary(G, hop, rate))
+                       rowbins=[[int(a), int(b)] for a, b in rows], summary=[e[:3] for e in summary(G)])
+        sums[k] = summary(G)
     # NOAA's 6x version: NOAA's PCM, losslessly
     y6, sr6 = sf.read(io.BytesIO(B[A6_SRC]), dtype='int16')
     if sr6 != 2000 or len(y6) != 20000: die('A6 format')
     y6p = up2(y6, hu); f6 = flac_bytes(y6p, UP['fs_out'])
+    e2e = up_e2e_gates(hu, {'A_original': pcm['A'][0], 'A_noaa6x': y6})
+    served = {'A_original': (pcm['A'][0], sf.read(io.BytesIO(files[NAMES['A'][0]]), dtype='int16')[0]), 'A_noaa6x': (y6, sf.read(io.BytesIO(f6), dtype='int16')[0])}
+    e2e['served_flac_vs_noaa_rms_db'] = {n: round(20 * np.log10(_rms(b) / _rms(a)), 5) for n, (a, b) in served.items()}
+    if any(abs(v) > UP_E2E['real_gain_db_max'] for v in e2e['served_flac_vs_noaa_rms_db'].values()): die('served FLAC level differs from NOAA')
+    # assessment rev 2 definition: RMS (mean removed) of NOAA's 6x file against the original resampled by 1/6 (scipy default); an estimate, not a NOAA setting
+    xa6 = signal.resample_poly(pcm['A'][0].astype(np.float64) / 32768.0, 1, 6); y6f = y6.astype(np.float64) / 32768.0; n6 = min(len(xa6), len(y6f))
+    rms6 = round(float(20 * np.log10(np.std(y6f[:n6]) / np.std(xa6[:n6]))), 2)   # as animals_step1_check.py: mean-removed (std) ratio
+    if rms6 != 21.45: die(f'6x RMS estimate {rms6} differs from the assessed 21.45 dB')
     if len(f6) > BUDGET['A6']: die('A6 over budget')
     files[A6_NAME] = f6
     recs['A']['x6'] = dict(file=A6_NAME, sha256=hashlib.sha256(f6).hexdigest(), bytes=len(f6), rate=UP['fs_out'], samples=int(len(y6p)), seconds=10.0, source_rate=sr6,
-                           factor=6, represented_hz=round(sr6 / 2 / 6, 1), rms_ratio_db_estimate=21.45)
+                           factor=6, represented_hz=round(sr6 / 2 / 6, 1), rms_ratio_db_estimate=rms6)
     # band states (assessment rev 2 §7.1) on the shared 10 Hz - 24 kHz axis
     def lo_hi(k):
         rb = recs[k]['rowbins']; df = recs[k]['stft']['df']; return (rb[0][0] - 0.5) * df, (rb[-1][1] - 0.5) * df
@@ -209,7 +255,9 @@ def build(dA, dS):
                   route='https://storage.googleapis.com/storage/v1/b/noaa-passive-bioacoustic/o/<path>?alt=media&generation=<generation> (anonymous)',
                   policy='NOAA PAD Open Data Policy: "the PAD are nonproprietary, publicly available, and with no restrictions placed upon their use." Not a Creative Commons licence; NCEI liability disclaimers apply.',
                   filter=dict(spec=CK.B_FILTER, gates=FILTER_GATES, measured=fgates),
-                  playback_upsampling_A=dict(spec=UP, gates=UP_GATES, measured=ugates, why='Chromium refuses audio below 3,000 samples/s (measured 2 Dec 2026); the spectrogram uses NOAA\'s 2,000 samples/s PCM'),
+                  playback_upsampling_A=dict(spec=UP, gates=UP_GATES, measured=ugates, end_to_end=e2e, why='The tested Chromium (Playwright Chromium, 2 Dec 2026) refused NOAA\'s 2,000 samples/s audio as FLAC, WAV and Web Audio, and played 3,000 and above; other engines not verified. The spectrogram uses NOAA\'s 2,000 samples/s PCM. The playback PCM is a filtered, requantized derivative, not NOAA\'s PCM.'),
+                  summary_rule='per whole second, the highest unquantized level among cells centred in [s, s+1); entries [row, code, column, level dB]',
+                  summaries=sums,
                   contract=dict(lo_db=CK.LO_DB, hi_db=CK.HI_DB, step_db=CK.STEP, codes={'1': 'below', '2-162': 'valid', '255': 'above', '0,163-254': 'refused'},
                                 axis_hz=[10, 24000], row_ratio=CK.ROW_RATIO, pixel_rule='each screen pixel shows the highest code among the cells it intersects'),
                   corroboration=dict(A_detection_offsets_s=offs, B_day='2020-02-25 present', C_interval='inside one logged interval', D_hour='06:00 only'),

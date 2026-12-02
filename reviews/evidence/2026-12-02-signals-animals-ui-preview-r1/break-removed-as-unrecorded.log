@@ -1,0 +1,3 @@
+BREAK applied (pattern found): removed-as-unrecorded
+FAIL 8d B at 10 kHz: the "removed by resampling" hatch, not the not-in-clip one [29,24,40]
+signals-animals-ui: 107 passed, 1 failed (BREAK removed-as-unrecorded)

@@ -73,4 +73,38 @@ try: BA.main(); code = 0
 except SystemExit as e: code = e.code
 ok('17 --check: an edited data block differs', code == 1)
 
+# 18-21. R1 (GPT preview review): the playback conversion's end-to-end level
+import numpy as np, soundfile as sf
+BA = fresh(); hu, _ = BA.up_filter_and_gates()
+broken = lambda x, h: np.clip(np.round(BA.signal.resample_poly(x.astype(np.float64) / 32768.0, 2, 1, window=h * 2) * 32768.0), -32768, 32767).astype(np.int16)
+res = refuses(lambda: BA.up_e2e_gates(hu, {}, fn=broken), 'end-to-end tone gain'); ok('18 break: the preview\'s doubled interpolation gain (+6.02 dB) is refused by the tone gate', res[0], res[1])
+BA = fresh(); BA.up2 = broken; res = refuses(lambda: BA.build(A, S), 'end-to-end'); ok('19 break: a build with the doubled gain is refused', res[0], res[1])
+e2e = src['playback_upsampling_A']['end_to_end']
+ok('20 tone gains within ±0.01 dB (20–900 Hz, edges excluded); images above 1 kHz ≤ −80 dB',
+   len(e2e['tone_gain_db']) == 6 and all(abs(v) <= 0.01 for v in e2e['tone_gain_db'].values()) and all(v <= -80 for v in e2e['tone_image_peak_db_above_1000'].values()), e2e)
+rms = lambda v: float(np.sqrt(np.mean(np.square(v.astype(np.float64)))))
+noaa = {n: sf.read(os.path.join(A, n), dtype='int16')[0] for n in ('SanctSound_MB01_01_bluewhale_20181123T203257Z.wav', 'SanctSound_MB01_01_bluewhale_20181123T203257Z_6xSpeed.wav')}
+srv = [sf.read(io.BytesIO(files[n]), dtype='int16') for n in (BA.NAMES['A'][0], BA.A6_NAME)]
+g = [20 * np.log10(rms(y) / rms(x)) for (y, _), x in zip(srv, noaa.values())]
+ok('21 served A and 6× FLAC: 4,000 samples/s, twice NOAA\'s length, RMS within ±0.05 dB of NOAA\'s file (independent decode)',
+   all(sr == 4000 for _, sr in srv) and all(len(y) == 2 * len(x) for (y, _), x in zip(srv, noaa.values())) and all(abs(v) <= 0.05 for v in g), g)
+
+# 22-25. R4: summary winners by unquantized level
+BA = fresh(); CK = BA.CK
+def codes(V): return np.where(V < CK.LO_DB, 1, np.where(V > CK.HI_DB, 255, np.clip(np.round((V - CK.LO_DB) / CK.STEP).astype(int) + 2, 2, 162))).astype(np.uint8)
+V = np.full((4, 2), -100.0)                       # row 0 = lowest frequency; two columns, one per second
+V[3, 0] = -39.0; V[1, 0] = -35.0                  # second 0: two unequal above-scale cells; by code the top one (−39) would win
+V[3, 1] = -60.2; V[2, 1] = -60.1                  # second 1: one quantization tie (both code 122); by code the top one (−60.2) would win
+G = dict(codes_top=codes(V)[::-1], V=V, t=np.array([0.5, 1.5]), dur=2.0)
+sm = BA.summary(G)
+ok('22 two unequal above-scale cells: the louder (−35 dB, lower row) wins, shown as code 255', sm[0][:3] == [2, 255, 0] and sm[0][3] == -35.0, sm)
+ok('23 a finite quantization tie: the louder (−60.1 dB) wins', sm[1][:3] == [1, codes(np.array([-60.1]))[0], 1] and codes(np.array([-60.1]))[0] == codes(np.array([-60.2]))[0], sm)
+C = json.loads(files['SOURCE.json'])['summaries']['C']; rc = src['recordings']['C']; df = rc['stft']['df']; rb = json.loads(block.split('const DATA = ', 1)[1].rsplit(';', 1)[0])['recs']['C']['rowbins']
+edges = lambda r: tuple(round((v - 0.5) * df, 3) for v in rb[len(rb) - 1 - r])
+ok('24 midshipman (GPT\'s reproduction): s2 winner −39.07 dB at 96.680–102.539 Hz; s4 −36.35 dB at 196.289–202.148 Hz',
+   C[2][3] == -39.07 and edges(C[2][0]) == (96.68, 102.539) and C[4][3] == -36.35 and edges(C[4][0]) == (196.289, 202.148), (C[2], edges(C[2][0]), C[4], edges(C[4][0])))
+recs = json.loads(block.split('const DATA = ', 1)[1].rsplit(';', 1)[0])['recs']
+ok('25 the module carries [row, code, column] for every second; matching the build record (the builder refuses a winner below the highest code in that second)',
+   all(len(e) == 3 for k in 'ABCD' for e in recs[k]['summary']) and all(recs[k]['summary'][i][:3] == e[:3] for k in 'ABCD' for i, e in enumerate(json.loads(files['SOURCE.json'])['summaries'][k])))
+
 print(f'test_build_animals: {passed} passed, {failed} failed'); sys.exit(1 if failed else 0)

@@ -4,6 +4,18 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 2 Dec 2026
 
+## 2 Dec 05:50 UTC (clock reading) — **SIGNALS section 5: branch preview r1 for GPT recheck (answers GPT's preview REVISE R1–R4 and wording corrections). `signals-animals-ui`. Page only; not merged, not deployed; no hub change; no acquisition.** (page: none live; SIGNALS thread)
+- GPT preview review (REVISE) filed unchanged: `reviews/2026-12-02-signals-animals-ui-preview-review-gpt.md` (sha256 15aa2d05…, equal to the Mac copy). Chad relayed it with his REVISE.
+- Fixed:
+  - R1: the duplicate ×2 interpolation gain (+6.02 dB) is removed, with end-to-end gain, image, length and clipping gates; both blue whale playback files rebuilt.
+  - R2: the volume is applied to every audio element at creation and at every switch.
+  - R3: the 6× load is owned, cancellable and intent-checked; a stale play() rejection is silenced.
+  - R4: summary winners are chosen by unquantized PSD, pinned, and checked in the browser.
+  - The wording corrections (normalisation, the tested-Chromium scope, image suppression, shell costs).
+- Module 54,829 B (GPT's suggested cap is 55,000 B); all four + 6× + module 1,195,942 B.
+- Tests: suite 108/0, 23/23 breaks, builder 25/0. Record: `reviews/2026-12-02-signals-animals-ui-preview-r1.md`.
+- **P1/P2 remain Chad's decisions** (GPT recommends yes to both, with a 55 KB cap). The listening check is offered.
+
 ## 2 Dec 04:48 UTC (clock reading) — **SIGNALS section 5 (Animal calls) branch preview ready for GPT review: `signals-animals-ui`. Page only; not merged, not deployed; no hub change; no additional acquisition.** (page: none live; SIGNALS thread)
 - **Chad's go (2 Dec, his own line):** build the section 5 branch preview per assessment rev 2, adopting GPT's D1–D9 recommendations and recheck build notes; all four recordings; relative levels; original plus NOAA's 6×; the specified 8 kHz humpback derivative; no detection overlays; separate lazy module; preserve section 4; one player across both; branch from fresh main.
 - **GPT's rev 2 recheck** (PASS for the assessment; three build notes) filed unchanged: `reviews/2026-12-02-signals-section5-assessment-rev2-recheck-gpt.md` (`33e3dec5…bf71`, equal to the Mac copy).

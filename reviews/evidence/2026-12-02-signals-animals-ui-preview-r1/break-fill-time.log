@@ -1,0 +1,7 @@
+BREAK applied (pattern found): fill-time
+FAIL 3d A at 0.1 s (before the first cell, 0.192 s): no-cell stripes, no filled time [38,167,131]
+FAIL 4a Home: first cell 0.192–0.320 s "Clip time 0.000–0.320 s (nominal UTC 20:32:57.2) · 20.51 Hz–22.46 Hz (1 FFT bin) · ≈ -85.5 dB re FS²/Hz (relative, 0.5 dB steps)"
+FAIL 4b End: last cell 59.584–59.712 s "Clip time 59.584–60.000 s (nominal UTC 20:33:56.6) · 20.51 Hz–22.46 Hz (1 FFT bin) · ≈ -82.0 dB re FS²/Hz (relative, 0.5 dB steps)"
+FAIL 5a click at 44.5 s, 42.5 Hz: the cell containing that point; readout states its real bounds [{"col":347,"row":128,"nocell":""},"Clip time 44.608–44.736 s (nominal UTC 20:33:41.6) · 41.99 Hz–43.95 Hz (1 FFT bin) · ≈ -48.0 dB re FS²/Hz (relative, 0.5 dB steps)"]
+FAIL 5d click at 0.1 s: no cell (cells cover 0.192–59.712 s) "Clip time 0.000–0.320 s (nominal UTC 20:32:57.2) · 41.99 Hz–43.95 Hz (1 FFT bin) · ≈ -72.0 dB re FS²/Hz (relative, 0.5 dB steps) · this screen pixel covers 2 cells and shows the highest"
+signals-animals-ui: 103 passed, 5 failed (BREAK fill-time)
