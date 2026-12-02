@@ -46,11 +46,24 @@ cols = []
 for i in range(0, len(vel) - n + 1, hop):
     X = np.fft.rfft(vel[i:i + n] * w); pp = np.abs(X) ** 2 / (fs * (w ** 2).sum()); pp[1:-1] *= 2; cols.append(pp)
 G = np.array(cols).T; df = fs / n; k = np.arange(G.shape[0]); rows = np.flatnonzero((k * df >= 0.008) & (k * df <= 8) & (k > 0))
-dB = 10 * np.log10(G[rows]); exp = np.clip(np.round(1 + (dB + 200) / 120 * 253), 1, 254); exp[dB < -200] = 0; exp[dB > -80] = 255; exp = exp[::-1].astype(int)
+dB = 10 * np.log10(G[rows]); exp = np.clip(np.round(1 + (dB + 200) / 140 * 253), 1, 254); exp[dB < -200] = 0; exp[dB > -60] = 255; exp = exp[::-1].astype(int)
 img = np.array(Image.open(io.BytesIO(rd("grid"))))
 ok("4b grid shape", img.shape == exp.shape == (819, 137), (img.shape, exp.shape))
 diff = np.abs(img.astype(int) - exp)
 ok("4c codes equal the independent periodogram (max 1 code, >=99.99% exact)", diff.max() <= 1 and (diff == 0).mean() >= 0.9999, (int(diff.max()), float((diff == 0).mean())))
+# R2: each minute's strongest cell from independent unrounded values (not from capped/rounded codes)
+dBg = dB[::-1]; tcs = 51.2 + 25.6 * np.arange(G.shape[1]); wrong = 0; codewin_differs = 0
+for mnt in range(60):
+    cs = [c for c in range(len(tcs)) if mnt * 60 <= tcs[c] < (mnt + 1) * 60]; sm = D["summary_grid"][mnt]
+    if not cs:
+        wrong += sm[0] != -1; continue
+    best = max(((dBg[r, c], -c, -r) for c in cs for r in range(dBg.shape[0])))   # highest value; ties: earliest column, top row
+    br, bc = -best[2], -best[1]
+    if (sm[0], sm[1]) != (br, bc) or len(sm) < 4 or abs(sm[3] - round(float(best[0]), 1)) > 0.051: wrong += 1
+    sub = img[:, cs]; r0, c0 = np.unravel_index(int(np.argmax(sub)), sub.shape)
+    if (int(r0), cs[int(c0)]) != (br, bc): codewin_differs += 1
+ok("4e per-minute strongest cell equals the independent unrounded winner (all 60)", wrong == 0, wrong)
+ok("4f the test discriminates: choosing by encoded codes would differ in some minutes", codewin_differs > 0, codewin_differs)
 ok("4d Parseval and independent checks recorded", S["processing"]["spectrogram"]["parseval_max_rel_err"] < 1e-9 and S["processing"]["spectrogram"]["independent_rfft_max_rel_err"] < 1e-9)
 # 5. audio: decode, rate, samples, peak, gain, proportionality to velocity
 a, ra = sf.read(io.BytesIO(rd("audio")), dtype="float64"); e, re_ = sf.read(io.BytesIO(rd("pexc")), dtype="float64")

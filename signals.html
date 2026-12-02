@@ -191,7 +191,7 @@ for(const b of bs)b.addEventListener('click',()=>go(b.dataset.rec,performance.no
 addEventListener('pageshow',e=>{if(e.persisted&&!window.__sgAnimals&&s){g++;clearTimeout(tm);s.remove();s=null;st.textContent='Stopped when you left. Nothing is shown.'}})})();</script>
 <script>(()=>{const b=document.getElementById('ss-open'),st=document.getElementById('ss-status');let g=0;
 b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSeismic){window.__sgSeismic.open(t0);return}const k=++g;
-b.disabled=true;st.textContent='Loading…';const s=document.createElement('script');s.src='signals-seismic.js?v=202612021510';s.integrity='sha384-I+FgNqYyj/oTDroVfICsmNRuCkcLpzi7Y0jPf7I56w/tGDS/ZiPhVOZ9JgZo54IJ';
+b.disabled=true;st.textContent='Loading…';const s=document.createElement('script');s.src='signals-seismic.js?v=202612021600';s.integrity='sha384-DDARaJnx7OQEUJSUOG7d9CosLh/J9cAvQDtpoBtJDSM6sKrAwQnD/OXwK+lTxK0e';
 const f=w=>{if(k!==g)return;g++;s.remove();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the earthquake panel ('+w+'). Nothing is shown.'};
 const tm=setTimeout(()=>f('it took longer than 20 seconds'),20000);
 s.onload=()=>{clearTimeout(tm);if(k!==g)return;if(!window.__sgSeismic)return f('its code is not usable');g++;window.__sgSeismic.open(t0)};

@@ -11,7 +11,7 @@ const DIR = 'assets/signals/seismic/', SRC = JSON.parse(fs.readFileSync(path.joi
 const JS = fs.readFileSync(path.join(ROOT, 'signals-seismic.js'), 'utf8'), HTML = fs.readFileSync(path.join(ROOT, 'signals.html'), 'utf8');
 const A = SRC.assets, file = k => fs.readFileSync(path.join(ROOT, DIR + A[k].file));
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex'), sri = t => 'sha384-' + crypto.createHash('sha384').update(t).digest('base64');
-const BUDGET = { module: 50000, firstOpen: 210000 };   // provisional preview caps (bytes); fixed from measurements at RC
+const BUDGET = { module: 55000, firstOpen: 210000 };   // provisional preview caps (bytes); module cap raised from 50,000 in preview r1 (Chad's decision P2 at RC); fixed at RC
 const BREAKS = {
   'eager-load': [["window.__sgSeismic = Object.freeze({", "setTimeout(() => open(performance.now()), 0); window.__sgSeismic = Object.freeze({"]],
   'no-hash': [["['vel', 'grid', 'data', 'audio'].forEach((k, i) => { if (hs[i] !== PINS.files[k][2])", "['vel', 'grid', 'data', 'audio'].forEach((k, i) => { if (false)"]],
@@ -25,7 +25,7 @@ const BREAKS = {
   'timing-claim': [["Absolute UTC accuracy is not independently established; the record’s “timing quality 100” and clock-locked flag are reported metadata.", "Timing verified to within one second (timing quality 100)."]],
   'readout-overprecise': [["· ${fHz(f0)}–${fHz(f1)} Hz (bin centre ${fHz(fc)} Hz, period", "· ${fc.toFixed(6)} Hz (period"]],
   'two-players': [["function pauseOthers(mine) { for (const a of document.querySelectorAll('audio'))", "function pauseOthers(mine) { for (const a of [])"], ["  for (const a of [S.el, S.elx]) if (a && ev.target !== a && !a.paused) {", "  for (const a of []) if (a && ev.target !== a && !a.paused) {"]],
-  'no-volume-inherit': [["for (const a of [S.el, S.elx]) if (a) { if (!a.paused) a.pause(); a.volume = vol(); }", "for (const a of [S.el, S.elx]) if (a) { if (!a.paused) a.pause(); }"], ["a.volume = vol(); a.src = u;", "a.src = u;"], ["a.volume = vol(); const p = a.play();", "const p = a.play();"]],
+  'no-volume-inherit': [["for (const a of [S.el, S.elx]) if (a) { if (!a.paused) a.pause(); a.volume = vol(); }", "for (const a of [S.el, S.elx]) if (a) { if (!a.paused) a.pause(); }"], ["a.volume = vol(); a.src = u;", "a.src = u;"], ["a.volume = vol(); a.src = u;", "a.src = u;"], ["a.volume = vol(); const p = a.play();", "const p = a.play();"]],
   'autoplay': [["S.state = plot ? (aud.ok ? 'ready' : 'visual-only') : 'text-only';", "S.state = plot ? (aud.ok ? 'ready' : 'visual-only') : 'text-only'; if (S.el) S.el.play().catch(() => {});"]],
   'no-hidden-pause': [["document.addEventListener('visibilitychange', () => { if (!document.hidden) return;", "document.addEventListener('visibilitychange', () => { return;"]],
   'no-leave-reset': [["  if (S.state === 'idle') return;\n  retire(); clearView();", "  return;\n  retire(); clearView();"]],
@@ -33,7 +33,7 @@ const BREAKS = {
   'gain-undeclared': [["Separately levelled: ${A.excerpt.gain_vs_full_db.toFixed(2)} dB louder than the full recording, so its loudness can’t be compared with it.", "Enjoy."]],
   'partial-panel': [["  retire(); clearView(); S.state = 'failed';", "  retire(); S.state = 'failed';"]],
   'summary-unchecked': [["if (!gridSummaryOK(D, codes)) throw", "if (false) throw"], ["if (!waveSummaryOK(D, vel)) throw", "if (false) throw"]],
-  'opt-no-cancel': [["function cancelJob(j) { if (j) { j.cancelled = true; clearTimeout(j.tm); j.ctl.abort(); } }", "function cancelJob(j) { }"]],
+  'opt-no-cancel': [["  if (!j) return; j.cancelled = true; clearTimeout(j.tm); j.ctl.abort();", "  return;"]],
   'no-text-fallback': [["let codes = null; const plot = canPlot();", "let codes = null; const plot = true;"]],
   'live-wording': [["<li><b>Not live</b>: a fixed historical hour, 6 February 2023.</li>", "<li><b>Live</b>: updated continuously.</li>"]],
   'budget-over': [["(() => {\n'use strict';", "(() => {\n'use strict';\n/*" + 'x'.repeat(6000) + "*/"]],
@@ -108,7 +108,7 @@ const St = p => p.evaluate(() => ({ ...window.__sgSeismicState, sel: window.__sg
       const s0 = (await St(p)).sel; for (let i = 0; i < Math.abs(c - s0.col); i++) await p.keyboard.press(c > s0.col ? 'ArrowRight' : 'ArrowLeft');
       for (let i = 0; i < Math.abs(r - s0.row); i++) await p.keyboard.press(r > s0.row ? 'ArrowDown' : 'ArrowUp');
       const sel = (await St(p)).sel, rd = await p.textContent('#ss-gread'), v = code(r, c), [f0, f1] = rowEdges(r), fmt = f => f < 0.1 ? f.toFixed(4) : f < 1 ? f.toFixed(3) : f.toFixed(2);
-      const lvl = v === 0 ? 'below −200 dB' : v === 255 ? 'above −80 dB' : `≈ ${(-200 + (v - 1) * 120 / 253).toFixed(1).replace('-', '−')} dB`;
+      const lvl = v === 0 ? 'below −200 dB' : v === 255 ? 'above −60 dB' : `≈ ${(-200 + (v - 1) * 140 / 253).toFixed(1).replace('-', '−')} dB`;
       const tc = C0 + c * CELL;
       ok(`4 cell ${c},${r} readout`, sel.col === c && sel.row === r && rd.includes(`${fmt(f0)}–${fmt(f1)} Hz`) && rd.includes(lvl) && rd.includes(`window centred at ${utc0(tc)}`) && rd.includes('102.4 s window'), [sel, rd, lvl]);
       if (r === 818) ok('4b bottom cell transition stated', /reaches into the 0\.004–0\.008 Hz filter transition/.test(rd), rd);
@@ -121,7 +121,7 @@ const St = p => p.evaluate(() => ({ ...window.__sgSeismicState, sel: window.__sg
     const col = await p.evaluate(() => { const cv = document.getElementById('ss-gcv'), b = cv.getBoundingClientRect(), cx = cv.getContext('2d'); const x = Math.round(cv.width * (1800 / 3600)), y = Math.round(cv.height * 0.985); return [...cx.getImageData(x, y, 1, 1).data]; });
     const t = 1800, cc = Math.round((t - C0) / CELL), rr = ROWS - 1, vv = code(rr, cc);
     const RAMP = ['#000004', '#1b0c41', '#4a0c6b', '#781c6d', '#a52c60', '#cf4446', '#ed6925', '#fb9b06', '#f7d13d', '#fcffa4'];
-    const exp = vv === 0 ? [30, 34, 44] : vv === 255 ? [255, 255, 255] : (() => { const L = -200 + (vv - 1) * 120 / 253, q = Math.min(1, Math.max(0, (L + 200) / 120)), xx = q * 9, i = Math.min(8, Math.floor(xx)), fr = xx - i, h = (s, k) => parseInt(s.substr(k, 2), 16); return [1, 3, 5].map(k => Math.round(h(RAMP[i], k) + (h(RAMP[i + 1], k) - h(RAMP[i], k)) * fr)); })();
+    const exp = vv === 0 ? [30, 34, 44] : vv === 255 ? [255, 255, 255] : (() => { const L = -200 + (vv - 1) * 140 / 253, q = Math.min(1, Math.max(0, (L + 200) / 140)), xx = q * 9, i = Math.min(8, Math.floor(xx)), fr = xx - i, h = (s, k) => parseInt(s.substr(k, 2), 16); return [1, 3, 5].map(k => Math.round(h(RAMP[i], k) + (h(RAMP[i + 1], k) - h(RAMP[i], k)) * fr)); })();
     ok('6 pixel colour of a bottom-row cell', exp.every((v2, k) => Math.abs(v2 - col[k]) <= 3), [col, exp, vv]);
     // 7. marks positions
     const marks = await p.evaluate(() => [...document.querySelectorAll('#ss-marks .ss-mark')].map(e => parseFloat(e.style.left)));
@@ -182,10 +182,11 @@ const St = p => p.evaluate(() => ({ ...window.__sgSeismicState, sel: window.__sg
     ok('14c the in-flight request was aborted', log.failed.some(([f, e]) => f === A.grid.file && /ABORT/i.test(e || '')), log.failed);
     ok('14b generation retired (counter advanced)', s.gen >= 2, s.gen); await b.close(); }
   // 15. optional job cancel: switch back before counts arrive
-  { const { b, p } = await page({ delay: { counts: 2500 } }); await p.click('#ss-open'); await settle(p);
+  { const { b, p, log } = await page({ delay: { counts: 2500 } }); await p.click('#ss-open'); await settle(p);
     await p.check('#ss-q-counts'); await p.waitForTimeout(200); ok('15a counts job running', (await St(p)).cjob);
     await p.check('#ss-q-vel'); await p.waitForTimeout(3000); const s = await St(p);
-    ok('15b cancelled job never adopts', !s.cjob && !s.hasCounts && s.qty === 'vel', s); await b.close(); }
+    ok('15b cancelled job never adopts', !s.cjob && !s.hasCounts && s.qty === 'vel', s);
+    ok('15c cancelling the optional job aborts its request', log.failed.some(([f, e]) => f === A.counts.file && /ABORT/i.test(e || '')), log.failed); await b.close(); }
   // 16. text fallback without 2D canvas
   { const { b, p } = await page({ init: () => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, o) { return t === '2d' ? null : g.call(this, t, o); }; } });
     await p.click('#ss-open'); await settle(p); const s = await St(p);
@@ -196,7 +197,9 @@ const St = p => p.evaluate(() => ({ ...window.__sgSeismicState, sel: window.__sg
   // 18. table checks against files
   { const D = JSON.parse(file('data'));
     let good = true; for (let mn = 0; mn < 60; mn++) { let best = 0; for (let s = mn * 60; s < mn * 60 + 60; s++) best = Math.max(best, -vel[2 * s], vel[2 * s + 1]); if (Math.abs(best * 1e6 - D.summary_wave[mn][0]) > 0.002) good = false; }
-    ok('18 per-minute velocity table matches the envelope', good); }
+    ok('18 per-minute velocity table matches the envelope', good);
+    ok('18b colour range is Chad’s P1 (−200 to −60 dB)', D.grid.lo_db === -200 && D.grid.hi_db === -60);
+    ok('18c every minute names a strongest cell with an unrounded dB that encodes to its code', D.summary_grid.every(([r, c, v, db], mn) => (r === -1 && !Array.from({ length: COLS }, (_, x) => C0 + x * CELL).some(t => t >= mn * 60 && t < mn * 60 + 60)) || r >= 0 && code(r, c) === v && Number.isFinite(db) && (db > -60 ? v === 255 : db < -200 ? v === 0 : Math.abs(1 + (db + 200) / 140 * 253 - v) <= 0.62))); }
   // 19. a hash-valid data file whose summary disagrees with the waveform is refused
   { const D = JSON.parse(file('data')); D.summary_wave[10][0] += 5; const body = JSON.stringify(D);
     const { b, p } = await page({ dataOver: body }); await p.click('#ss-open'); await settle(p); const s = await St(p);

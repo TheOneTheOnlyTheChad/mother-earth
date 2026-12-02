@@ -10,7 +10,9 @@ Contract: docs/concepts/SIGNALS-SECTION6-ASSESSMENT-AND-PROPOSAL.md rev 2 (GPT P
 - The padded 01:05-02:25 source is corrected first, then cropped by real sample times to 01:15:00.019536 + 72,000 samples; the crop
   must equal the retained hour's raw samples exactly.
 - Spectrogram: conventional one-sided PSD (interior bins doubled), 2048-sample (102.4 s) Hann windows, 512-sample (25.6 s) hop, rows
-  whose bin centres lie in 0.008-8 Hz; codes 0 = below -200 dB, 1-254 linear -200..-80 dB, 255 = above. Checked by Parseval and an
+  whose bin centres lie in 0.008-8 Hz; codes 0 = below -200 dB, 1-254 linear -200..-60 dB, 255 = above (Chad's P1).
+- Per-minute "strongest cell" is chosen from the unrounded PSD (dB) before encoding (GPT preview review R2); exact ties go to the
+  earliest column, then the highest-frequency row. Checked by Parseval and an
   independent rfft periodogram; BREAK=missing-psd-factor must fail.
 - Audio: response-corrected velocity, peak-normalised to -1 dBFS (full file and, separately, the P excerpt), 16-bit FLAC; the build
   fails unless rate, sample count, exact PCM decode, quantisation (<= 0.5 LSB), finite values and no clipping all hold.
@@ -43,7 +45,7 @@ HOUR_START, HOUR_N = UTCDateTime("2023-02-06T01:15:00.019536"), 72000
 PRE = [0.004, 0.008, 8.0, 9.5]
 TAPER = 0.05
 NPS, HOP = 2048, 512
-LO_DB, HI_DB = -200.0, -80.0
+LO_DB, HI_DB = -200.0, -60.0   # Chad's P1 (2 Dec 2026): fixed -200 to -60 dB re 1 (m/s)^2/Hz
 SPEED = 800
 P_EXCERPT = (UTCDateTime("2023-02-06T01:28:40.019536"), 11200)   # 560 s at 20 Hz
 WIN = {"before_p": ("2023-02-06T01:15:30", "2023-02-06T01:28:30", "Before P (13 min)"),
@@ -185,12 +187,16 @@ def build(out):
     for mnt in range(60):
         seg = vel[mnt * 1200:(mnt + 1) * 1200]; i = int(np.argmax(np.abs(seg)))
         wsum.append([round(float(np.abs(seg[i]) * 1e6), 3), round(mnt * 60 + i / FS, 2)])
-    gsum = []
+    gsum = []; dBg = dB[::-1]                 # same orientation as the grid (row 0 = highest frequency)
     for mnt in range(60):
         cols = [c for c in range(len(tc)) if mnt * 60 <= tc[c] < (mnt + 1) * 60]
-        if not cols: gsum.append([-1, -1, -1]); continue
-        sub = grid[:, cols]; r, c = np.unravel_index(int(np.argmax(sub)), sub.shape)
-        gsum.append([int(r), int(cols[c]), int(sub[r, c])])
+        if not cols: gsum.append([-1, -1, -1, None]); continue
+        best = None
+        for c in cols:                        # earliest column first, then highest row: strict > keeps the first of exact ties
+            for r in range(dBg.shape[0]):
+                if best is None or dBg[r, c] > best[2]: best = (r, c, dBg[r, c])
+        r, c, v = best
+        gsum.append([int(r), int(c), int(grid[r, c]), round(float(v), 1)])
     # ---- audio
     def audio(y, rate, name):
         need(np.all(np.isfinite(y)), f"{name}: non-finite audio")

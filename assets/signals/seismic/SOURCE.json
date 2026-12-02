@@ -122,19 +122,19 @@
   },
   "grid": {
    "file": "sur-bhz-20230206T0115-grid-w102-R1.png",
-   "bytes": 77968,
-   "sha256": "74a68d19228185ccc9b32ee58155440d977f886e2b67dba5dcf09e155871e203",
+   "bytes": 74997,
+   "sha256": "23428355fee0e6e069d92a5d84e0af27d37fdd3ad56e4cd4661567a8538d171a",
    "dtype": "8-bit greyscale PNG",
    "shape": [
     819,
     137
    ],
-   "decoded_codes_sha256": "720912afc2d7234b8835cea1f6230352784c442e991ae433277e3ba0a630a049"
+   "decoded_codes_sha256": "234c9b96cbf4f53b64808f7291361cad8e73caedc7da68ad6450c8613e3e7770"
   },
   "data": {
    "file": "sur-bhz-20230206T0115-data-R1.json",
-   "bytes": 23340,
-   "sha256": "7f8cf490362bb58b9cdb434559cafd4201eddd1ac57d7ef1a5d09bf4b2d42869"
+   "bytes": 23712,
+   "sha256": "86151f02ca1c05d28f25ec082b9c096d59ec1b3be0d868ab6cfe3699144c4fca"
   },
   "audio": {
    "file": "sur-bhz-20230206T0115-x800-R1.flac",

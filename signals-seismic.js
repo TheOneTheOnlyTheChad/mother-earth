@@ -1,11 +1,12 @@
 /* Mother Earth · Signals §6 Seismic frequencies (branch preview). Loaded on Open only (pinned SRI); assessment rev 2 (GPT PASS), Chad's build go 2 Dec 2026.
  * One generation, one 20 s deadline; every asset hash-checked and schema-checked before anything is shown; optional files (raw counts,
- * P-wave excerpt) are owned, cancellable jobs. One player across Signals sections 4, 5 and 6. */
+ * P-wave excerpt) are owned, cancellable jobs whose pending media belong to the job (GPT preview review R1). The pointer readout
+ * reports the pixel as drawn (max pooling; R3). One player across Signals sections 4, 5 and 6. */
 (() => {
 'use strict';
 const $ = id => document.getElementById(id);
 /* BEGIN BUILDER DATA */
-const PINS = {"files":{"vel":["sur-bhz-20230206T0115-vel-minmax-1s-R1.f32",28800,"2ed0c84342cdea12cf83cc71995605bdf1c6b205f8956d2be38304c3aea4d2ad"],"counts":["sur-bhz-20230206T0115-counts-minmax-1s-R1.i32",28800,"456e795a8ead9575eec7746222471f7bec7f6f8c174d3c03992af902d40b4a5a"],"grid":["sur-bhz-20230206T0115-grid-w102-R1.png",77968,"74a68d19228185ccc9b32ee58155440d977f886e2b67dba5dcf09e155871e203"],"data":["sur-bhz-20230206T0115-data-R1.json",23340,"7f8cf490362bb58b9cdb434559cafd4201eddd1ac57d7ef1a5d09bf4b2d42869"],"audio":["sur-bhz-20230206T0115-x800-R1.flac",20502,"22413d7e08a76d7fcbf7b87d13c0b411fcff7d6b25d37de4a9fb1624509abe77"],"pexc":["sur-bhz-20230206T0128-P-x800-R1.flac",7741,"4726e3de5d1f2ff5b92353a448cec9b1b03b85abb0a612a750e3762999d3589d"]},"codes_sha256":"720912afc2d7234b8835cea1f6230352784c442e991ae433277e3ba0a630a049","rows":819,"cols":137};
+const PINS = {"files":{"vel":["sur-bhz-20230206T0115-vel-minmax-1s-R1.f32",28800,"2ed0c84342cdea12cf83cc71995605bdf1c6b205f8956d2be38304c3aea4d2ad"],"counts":["sur-bhz-20230206T0115-counts-minmax-1s-R1.i32",28800,"456e795a8ead9575eec7746222471f7bec7f6f8c174d3c03992af902d40b4a5a"],"grid":["sur-bhz-20230206T0115-grid-w102-R1.png",74997,"23428355fee0e6e069d92a5d84e0af27d37fdd3ad56e4cd4661567a8538d171a"],"data":["sur-bhz-20230206T0115-data-R1.json",23712,"86151f02ca1c05d28f25ec082b9c096d59ec1b3be0d868ab6cfe3699144c4fca"],"audio":["sur-bhz-20230206T0115-x800-R1.flac",20502,"22413d7e08a76d7fcbf7b87d13c0b411fcff7d6b25d37de4a9fb1624509abe77"],"pexc":["sur-bhz-20230206T0128-P-x800-R1.flac",7741,"4726e3de5d1f2ff5b92353a448cec9b1b03b85abb0a612a750e3762999d3589d"]},"codes_sha256":"234c9b96cbf4f53b64808f7291361cad8e73caedc7da68ad6450c8613e3e7770","rows":819,"cols":137};
 /* END BUILDER DATA */
 const DIR = 'assets/signals/seismic/', DEADLINE_MS = 20000, OPT_MS = 20000;
 const RAMP = ['#000004', '#1b0c41', '#4a0c6b', '#781c6d', '#a52c60', '#cf4446', '#ed6925', '#fb9b06', '#f7d13d', '#fcffa4'];
@@ -28,15 +29,16 @@ const S = { state: 'idle', why: '', gen: 0, ctl: null, urls: [], D: null, vel: n
 window.__sgSeismicState = Object.freeze({ get state() { return S.state; }, get why() { return S.why; }, get gen() { return S.gen; }, get qty() { return S.qty; },
   get variant() { return S.variant; }, get sel() { return Object.freeze({ ...S.sel }); }, get wsel() { return S.wsel; }, get loopOn() { return S.loopOn; },
   get urls() { return S.urls.length; }, get hasAudio() { return !!S.el; }, get hasExcerpt() { return !!S.elx; }, get hasCounts() { return !!S.cnt; },
-  get cjob() { return !!S.cjob; }, get xjob() { return !!S.xjob; }, get mode() { return S.mode; } });
+  get cjob() { return !!S.cjob; }, get xjob() { return !!S.xjob; }, get mode() { return S.mode; }, get utc() { return utc; } });
 
 const btn = $('ss-open'), status = $('ss-status'), view = $('ss-view');
 const hex = async buf => [...new Uint8Array(await crypto.subtle.digest('SHA-256', buf))].map(b => b.toString(16).padStart(2, '0')).join('');
 const reduced = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const p2 = n => String(n).padStart(2, '0');
 const T0 = Date.UTC(2023, 1, 6, 1, 15, 0) + 19.536;   // first sample, ms
-const utc = (t, dp = 1) => { const ms = T0 + t * 1000, d = new Date(Math.floor(ms)), s = d.getUTCSeconds() + (ms - Math.floor(ms / 1000) * 1000) / 1000;
-  return `${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}:${s.toFixed(dp).padStart(dp ? 3 + dp : 2, '0')}`; };
+const utc = (t, dp = 1) => { const step = 1000 / 10 ** dp, ms = Math.round((T0 + t * 1000) / step) * step, d = new Date(ms);   // round first, so carries reach minutes and hours
+  const s = (d.getUTCSeconds() + d.getUTCMilliseconds() / 1000).toFixed(dp);
+  return `${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}:${s.padStart(dp ? 3 + dp : 2, '0')}`; };
 const url = k => DIR + PINS.files[k][0];
 const G = () => S.D.grid;
 const rowBin = r => G().k0 + G().rows - 1 - r;                 // row 0 = highest frequency
@@ -78,7 +80,11 @@ if (!$('ss-style')) { const st = document.createElement('style'); st.id = 'ss-st
 
 // ---------- generation control
 function dropAudio(a) { if (!a) return; try { a.pause(); } catch (e) { /* ignore */ } a.removeAttribute('src'); try { a.load(); } catch (e) { /* ignore */ } a.remove(); }
-function cancelJob(j) { if (j) { j.cancelled = true; clearTimeout(j.tm); j.ctl.abort(); } }
+function cancelJob(j) {   // synchronous: the job's timer, request and any pending media/URL it still owns are retired here
+  if (!j) return; j.cancelled = true; clearTimeout(j.tm); j.ctl.abort();
+  if (j.media) { const a = j.media; j.media = null; a.oncanplay = a.onerror = null; dropAudio(a); }
+  if (j.url) { URL.revokeObjectURL(j.url); S.urls = S.urls.filter(u => u !== j.url); j.url = null; }
+}
 function release() {
   stopLoop(); cancelJob(S.cjob); S.cjob = null; cancelJob(S.xjob); S.xjob = null;
   dropAudio(S.el); S.el = null; dropAudio(S.elx); S.elx = null;
@@ -93,6 +99,14 @@ function fail(gen, why) {
   btn.hidden = false; btn.disabled = false; btn.textContent = 'Try again';
 }
 
+async function readCapped(r, cap, kind) {   // stop reading (and cancel the transfer) as soon as the body exceeds its cap
+  const n = +r.headers.get('content-length'); if (n > cap) { try { await r.body.cancel(); } catch (e) { /* ignore */ } throw new Error(`stopped reading the ${kind}: larger than expected`); }
+  if (!r.body || !r.body.getReader) { const b = await r.arrayBuffer(); if (b.byteLength > cap) throw new Error(`stopped reading the ${kind}: larger than expected`); return b; }
+  const rd = r.body.getReader(), parts = []; let tot = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; tot += value.byteLength;
+    if (tot > cap) { try { await rd.cancel(); } catch (e) { /* ignore */ } throw new Error(`stopped reading the ${kind}: larger than expected`); } parts.push(value); }
+  const out = new Uint8Array(tot); let o = 0; for (const v of parts) { out.set(v, o); o += v.byteLength; } return out.buffer;
+}
 async function open(t0) {
   retire(); clearView();
   const gen = S.gen, ctl = new AbortController(); S.ctl = ctl; S.state = 'loading'; S.why = '';
@@ -103,7 +117,7 @@ async function open(t0) {
   const gate = () => { if (!alive()) return false; if (left() < 0) { fail(gen, LATE); return false; } return true; };
   try {
     const get = async (k, kind) => { const r = await fetch(url(k), { signal: ctl.signal, cache: 'no-cache' }); if (!r.ok) throw new Error(`${kind}: HTTP ${r.status}`);
-      const b = await r.arrayBuffer(); if (b.byteLength > PINS.files[k][1] * 1.25) throw new Error(`the ${kind} is larger than expected`); return b; };
+      return readCapped(r, Math.floor(PINS.files[k][1] * 1.25), kind); };
     const [vb, gb, db, ab] = await Promise.all([get('vel', 'waveform file'), get('grid', 'spectrogram file'), get('data', 'data file'), get('audio', 'audio file')]);
     if (!gate()) return;
     const hs = await Promise.all([hex(vb), hex(gb), hex(db), hex(ab)]);
@@ -161,12 +175,15 @@ function waveSummaryOK(D, vel) {   // the builder's rule: peak |velocity| in eac
     const [um, t] = D.summary_wave[m]; if (Math.abs(best * 1e6 - um) > 0.0015 + um * 1e-6 || Math.floor(t) !== bs) return false; }
   return true;
 }
-function gridSummaryOK(D, codes) {   // loudest cell per minute (by cell centre), first in row-major order on ties
-  const g = D.grid;
-  for (let m = 0; m < 60; m++) { let best = -1, br = -1, bc = -1;
-    for (let r = 0; r < g.rows; r++) for (let c = 0; c < g.cols; c++) { const tc = g.c0 + c * g.cell; if (tc < m * 60 || tc >= (m + 1) * 60) continue;
-      const v = codes[r * g.cols + c]; if (v > best) { best = v; br = r; bc = c; } }
-    const [sr, sc, sv] = D.summary_grid[m]; if (br < 0 ? sr !== -1 : (sr !== br || sc !== bc || sv !== best)) return false; }
+function gridSummaryOK(D, codes) {   // the builder chose each minute's strongest cell from unrounded PSD; here: consistency only
+  const g = D.grid, enc = db => db < g.lo_db ? 0 : db > g.hi_db ? 255 : 1 + (db - g.lo_db) / (g.hi_db - g.lo_db) * 253;
+  for (let m = 0; m < 60; m++) { let mx = -1, any = false;
+    for (let r = 0; r < g.rows; r++) for (let c = 0; c < g.cols; c++) { const tc = g.c0 + c * g.cell; if (tc < m * 60 || tc >= (m + 1) * 60) continue; any = true; mx = Math.max(mx, codes[r * g.cols + c]); }
+    const [sr, sc, sv, sdb] = D.summary_grid[m];
+    if (!any) { if (sr !== -1) return false; continue; }
+    const tc = g.c0 + sc * g.cell; if (!(sr >= 0 && sr < g.rows && tc >= m * 60 && tc < (m + 1) * 60)) return false;
+    if (codes[sr * g.cols + sc] !== sv || sv !== mx || !Number.isFinite(sdb)) return false;   // the true winner has the minute's highest code
+    const e = enc(sdb); if (sv === 0 ? e !== 0 : sv === 255 ? e !== 255 : Math.abs(e - sv) > 0.62) return false; }
   return true;
 }
 function canPlot() { try { const c = document.createElement('canvas'); return !!(c.getContext && c.getContext('2d')) && typeof createImageBitmap === 'function'; } catch (e) { return false; } }
@@ -205,52 +222,71 @@ document.addEventListener('play', ev => {
   for (const a of [S.el, S.elx]) if (a && ev.target !== a && !a.paused) { a.pause(); if ($('ss-pmsg')) $('ss-pmsg').textContent = 'Paused because another recording started.'; }
 }, true);
 
-// ---------- optional files: raw counts, P-wave excerpt (owned, cancellable, generation-checked)
-function optJob(k, onOk, onFail) {
-  const gen = S.gen, ctl = new AbortController(), j = { ctl, cancelled: false, tm: 0 };
-  j.tm = setTimeout(() => { if (!j.cancelled) { j.cancelled = true; ctl.abort(); onFail('it took longer than 20 seconds'); } }, OPT_MS);
+// ---------- optional files: raw counts, P-wave excerpt (owned, cancellable, generation-checked; pending media belong to the job)
+const live = (j, gen) => !j.cancelled && gen === S.gen;
+function optJob(k, onBytes, onFail) {
+  const gen = S.gen, ctl = new AbortController(), j = { ctl, cancelled: false, tm: 0, deadline: performance.now() + OPT_MS, media: null, url: null };
+  j.tm = setTimeout(() => { if (j.cancelled) return; cancelJob(j); onFail(j, 'it took longer than 20 seconds'); }, OPT_MS);
   (async () => {
     try {
       const r = await fetch(url(k), { signal: ctl.signal, cache: 'no-cache' }); if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      const b = await r.arrayBuffer(); if (j.cancelled || gen !== S.gen) return;
-      if (b.byteLength > PINS.files[k][1] * 1.25) throw new Error('the file is larger than expected');
+      const b = await readCapped(r, Math.floor(PINS.files[k][1] * 1.25), 'file'); if (!live(j, gen)) return;
       if (await hex(b) !== PINS.files[k][2]) throw new Error('the file does not match its fingerprint');
-      if (j.cancelled || gen !== S.gen) return;
-      await onOk(b, j, gen);
-    } catch (e) { if (!j.cancelled && gen === S.gen) { j.cancelled = true; clearTimeout(j.tm); onFail(e.name === 'AbortError' ? 'the request was cancelled' : e.message); } }
+      if (!live(j, gen)) return;
+      await onBytes(b, j, gen);
+    } catch (e) { if (live(j, gen)) { cancelJob(j); onFail(j, e.name === 'AbortError' ? 'the request was cancelled' : e.message); } }
   })();
   return j;
+}
+function jobAudio(buf, j, secs) {   // the element and URL are the job's until adopted; resolves within the job's remaining time
+  return new Promise(resolve => {
+    const a = document.createElement('audio');
+    if (!a.canPlayType || !a.canPlayType('audio/flac')) return resolve({ ok: false, why: 'FLAC is not supported' });
+    const u = URL.createObjectURL(new Blob([buf], { type: 'audio/flac' })); S.urls.push(u); j.media = a; j.url = u;
+    let done = false; const tm = setTimeout(() => finish({ ok: false, why: 'it took longer than 20 seconds' }), Math.max(0, j.deadline - performance.now()));
+    function finish(r) { if (done) return; done = true; clearTimeout(tm); if (j.media === a) { a.oncanplay = a.onerror = null; } resolve(r); }
+    a.preload = 'auto';
+    a.oncanplay = () => { if (j.media !== a) return; finish(Math.abs(a.duration - secs) < 0.05 ? { ok: true } : { ok: false, why: 'the decoded sound has an unexpected length' }); };
+    a.onerror = () => { if (j.media === a) finish({ ok: false, why: 'the sound could not be decoded' }); };
+    a.addEventListener('play', () => { pauseOthers(a); startLoop(); }); a.addEventListener('pause', () => { stopLoop(); drawCursor(); });
+    a.addEventListener('ended', () => { stopLoop(); drawCursor(); }); a.addEventListener('seeked', drawCursor);
+    a.volume = vol(); a.src = u; a.load(); a.hidden = true; view.appendChild(a);
+  });
 }
 function setQty(q) {
   if (q === 'counts' && !S.cnt) {
     if (S.cjob) return;
     $('ss-qmsg').textContent = 'Loading the raw counts (1 file, 0.03 MB)…';
-    S.cjob = optJob('counts', async (b, j) => {
+    const j = optJob('counts', async (b, jj) => {
+      if (S.cjob !== jj) return;
       const c = new Int32Array(b); if (c.length !== 7200) throw new Error('the counts file has an unexpected length');
-      clearTimeout(j.tm); S.cjob = null; S.cnt = c; if ($('ss-q-counts').checked) { S.qty = 'counts'; drawWave(); readWave(); } $('ss-qmsg').textContent = qtyNote();
-    }, why => { S.cjob = null; $('ss-q-vel').checked = true; S.qty = 'vel'; drawWave(); readWave(); $('ss-qmsg').textContent = `Raw counts unavailable (${why}). Showing velocity.`; });
-    return;
+      clearTimeout(jj.tm); S.cjob = null; S.cnt = c; if ($('ss-q-counts').checked) { S.qty = 'counts'; drawWave(); readWave(); } $('ss-qmsg').textContent = qtyNote();
+    }, (jj, why) => { if (S.cjob !== jj) return; S.cjob = null; $('ss-q-vel').checked = true; S.qty = 'vel'; drawWave(); readWave(); $('ss-qmsg').textContent = `Raw counts unavailable (${why}). Showing velocity.`; });
+    S.cjob = j; return;
   }
   if (q === 'vel') { cancelJob(S.cjob); S.cjob = null; }
   S.qty = q === 'counts' && S.cnt ? 'counts' : 'vel'; $('ss-qmsg').textContent = qtyNote(); drawWave(); readWave();
 }
 const qtyNote = () => S.qty === 'counts' ? 'Raw digitiser output in counts, as recorded: not ground motion and not corrected for the instrument.' : 'Vertical ground velocity after instrument correction, 0.008–8 Hz (the processed recording).';
+function playable(on) { for (const id of ['ss-play', 'ss-stop']) if ($(id)) $(id).disabled = !on || !S.el; }
 function setVariant(v) {
   for (const a of [S.el, S.elx]) if (a) { if (!a.paused) a.pause(); a.volume = vol(); }
   if (v === 'pexc' && !S.elx) {
     if (S.xjob) return;
+    playable(false);   // while the chosen excerpt is pending, nothing else can be played from this panel
     $('ss-pmsg').textContent = 'Loading the P-wave excerpt (1 file, 0.01 MB)…';
-    S.xjob = optJob('pexc', async (b, j, gen) => {
-      const r = await prepareAudio(b, gen, () => OPT_MS, S.D.audio.excerpt.seconds, true);
-      if (j.cancelled || gen !== S.gen) { if (S.elx) { dropAudio(S.elx); S.elx = null; } return; }
-      clearTimeout(j.tm); S.xjob = null;
-      if (!r.ok) { $('ss-v-full').checked = true; setVariant('full'); $('ss-pmsg').textContent = `The excerpt is unavailable (${r.why}). The full recording still plays.`; return; }
-      if ($('ss-v-pexc').checked) setVariant('pexc');
-    }, why => { S.xjob = null; $('ss-v-full').checked = true; setVariant('full'); $('ss-pmsg').textContent = `The excerpt is unavailable (${why}). The full recording still plays.`; });
-    return;
+    const j = optJob('pexc', async (b, jj, gen) => {
+      if (S.xjob !== jj) return;
+      const r = await jobAudio(b, jj, S.D.audio.excerpt.seconds);
+      if (!live(jj, gen) || S.xjob !== jj) return;   // cancelled meanwhile: cancelJob already disposed its media
+      if (!r.ok) { cancelJob(jj); S.xjob = null; $('ss-v-full').checked = true; setVariant('full'); $('ss-pmsg').textContent = `The excerpt is unavailable (${r.why}). The full recording still plays.`; return; }
+      clearTimeout(jj.tm); S.elx = jj.media; jj.media = null; jj.url = null; S.xjob = null;   // adopt
+      if ($('ss-v-pexc').checked) setVariant('pexc'); else playable(true);
+    }, (jj, why) => { if (S.xjob !== jj) return; S.xjob = null; $('ss-v-full').checked = true; setVariant('full'); $('ss-pmsg').textContent = `The excerpt is unavailable (${why}). The full recording still plays.`; });
+    S.xjob = j; return;
   }
   if (v !== 'pexc') { cancelJob(S.xjob); S.xjob = null; }
-  S.variant = v === 'pexc' && S.elx ? 'pexc' : 'full'; drawCursor();
+  S.variant = v === 'pexc' && S.elx ? 'pexc' : 'full'; playable(true); drawCursor();
   const A = S.D.audio;
   $('ss-pmsg').textContent = S.variant === 'pexc'
     ? `P-wave excerpt, ${utc(A.excerpt.offset_s, 0)}–${utc(A.excerpt.offset_s + A.excerpt.samples / 20, 0)} UTC, 800× faster (${A.excerpt.seconds} s). Separately levelled: ${A.excerpt.gain_vs_full_db.toFixed(2)} dB louder than the full recording, so its loudness can’t be compared with it.`
@@ -286,8 +322,8 @@ ${plot ? `<div class="ss-wrap"><div class="ss-yax" id="ss-py" aria-hidden="true"
 <p class="sg-sw" id="ss-plegend"></p>` : ''}
 <table class="sg-table" id="ss-ptable"><caption>Strongest frequency in each window (velocity power spectral density, one-sided)</caption>
 <thead><tr><th scope="col">Window (UTC)</th><th scope="col">Peak frequency</th><th scope="col">Period</th><th scope="col">Level</th></tr></thead><tbody id="ss-ptbody"></tbody></table></div>
-<details class="sg-tablebox"><summary>Table: each minute (a summary, not every detail)</summary><div class="ss-tbl"><table class="sg-table" id="ss-table"><caption>Largest velocity and loudest spectrogram cell in each minute (cells by their centre time)</caption>
-<thead><tr><th scope="col">Minute (UTC)</th><th scope="col">Largest |velocity|</th><th scope="col">At (UTC)</th><th scope="col">Loudest cell</th></tr></thead><tbody id="ss-tbody"></tbody></table></div></details>
+<details class="sg-tablebox"><summary>Table: each minute (a summary, not every detail)</summary><div class="ss-tbl"><table class="sg-table" id="ss-table"><caption>Largest velocity, and the strongest spectrogram cell by its unrounded power, in each minute (cells by their centre time)</caption>
+<thead><tr><th scope="col">Minute (UTC)</th><th scope="col">Largest |velocity|</th><th scope="col">At (UTC)</th><th scope="col">Strongest cell</th></tr></thead><tbody id="ss-tbody"></tbody></table></div></details>
 <details class="sg-about"><summary>What this is, and what it isn’t</summary><ul>
 <li><b>It is</b> one hour of real ground motion at Sutherland, South Africa, as the M7.8 Türkiye earthquake’s waves arrived 7,887 km away, with Mother Earth’s pictures of it.</li>
 <li><b>Peaks are of the processed recording</b> (0.008–8 Hz): the largest velocity was ${D.peaks_processed.vel_um_s.toFixed(1)} µm/s at ${utc(D.peaks_processed.vel_t, 0)} UTC. Not the total or permanent ground motion, and not the earthquake’s size.</li>
@@ -304,7 +340,7 @@ ${plot ? `<div class="ss-wrap"><div class="ss-yax" id="ss-py" aria-hidden="true"
   $('ss-vol').addEventListener('input', () => { for (const a of [S.el, S.elx]) if (a) a.volume = vol(); });
   $('ss-q-vel').addEventListener('change', () => setQty('vel')); $('ss-q-counts').addEventListener('change', () => setQty('counts'));
   $('ss-v-full').addEventListener('change', () => setVariant('full')); $('ss-v-pexc').addEventListener('change', () => setVariant('pexc'));
-  fillTables(); if (plot) { legend(); S.sel = { col: Math.round((S.D.peaks_processed.vel_t - g.c0) / g.cell), row: g.rows - 1 - Math.round(0.0586 / g.df - g.k0), nocell: '' }; }
+  fillTables(); if (plot) { legend(); S.sel = { col: Math.round((S.D.peaks_processed.vel_t - g.c0) / g.cell), row: g.rows - 1 - Math.round(0.0586 / g.df - g.k0), nocell: '', px: null }; }
 }
 function setPlayer(ok, why) {
   for (const id of ['ss-play', 'ss-stop', 'ss-vol', 'ss-v-full', 'ss-v-pexc']) $(id).disabled = !ok;
@@ -348,21 +384,28 @@ function readWave() {
     : `velocity min ${(a[2 * s] * 1e6).toFixed(1)}, max ${(a[2 * s + 1] * 1e6).toFixed(1)} µm/s (processed recording, 0.008–8 Hz)`;
   $('ss-wread').textContent = `${utc(s, 0)}–${utc(s + 1, 0)} UTC (second ${s} of the hour) · ${v}`;
 }
-function drawGrid() {   // device-pixel max pooling: where cells share a pixel, the highest code is drawn; no cell = stripes
+function gridGeom() { const b = $('ss-gbox'), w = Math.max(240, Math.round(b.clientWidth)), h = Math.round(b.clientHeight), d = Math.min(2, window.devicePixelRatio || 1); return { w, h, d }; }
+const span = (a, b) => [Math.max(0, Math.floor(a)), Math.ceil(b) - 1];
+function rowSpan(r, h, d) { const [lo, hi] = rowEdges(r); return span(yOf(hi, h) * d, yOf(lo, h) * d); }
+function colSpan(c, w, d) { const [t0, t1] = colEdges(c); return span(xOf(t0, w) * d, xOf(t1, w) * d); }
+function drawGrid() {   // device-pixel max pooling: each pixel shows the highest code among the cells overlapping it
+  // (ties: earliest column, then highest-frequency row); no cell = stripes. The pointer readout uses the same winners (S.pool).
   const { cv, cx, w, h, d } = canvasFor('ss-gcv', 'ss-gbox'), W = cv.width, H = cv.height, g = G();
   for (let y = 0; y < H; y += 6 * d) { cx.fillStyle = (y / 6 / d) % 2 ? '#11161f' : '#2b3442'; cx.fillRect(0, y, W, 6 * d); }
-  const span = (a, b) => [Math.max(0, Math.floor(a)), Math.ceil(b) - 1];
-  const rm = new Int16Array(H * g.cols).fill(-1);
-  for (let r = 0; r < g.rows; r++) { const [lo, hi] = rowEdges(r), [y0, y1] = span(yOf(hi, h) * d, yOf(lo, h) * d);
-    for (let y = Math.max(0, y0); y <= Math.min(y1, H - 1); y++) for (let c = 0; c < g.cols; c++) { const v = S.codes[r * g.cols + c], i = y * g.cols + c; if (v > rm[i]) rm[i] = v; } }
+  const rm = new Int16Array(H * g.cols).fill(-1), rr = new Int16Array(H * g.cols).fill(-1);
+  for (let r = 0; r < g.rows; r++) { const [y0, y1] = rowSpan(r, h, d);
+    for (let y = y0; y <= Math.min(y1, H - 1); y++) for (let c = 0; c < g.cols; c++) { const v = S.codes[r * g.cols + c], i = y * g.cols + c; if (v > rm[i]) { rm[i] = v; rr[i] = r; } } }
+  const pc = new Int16Array(W * H).fill(-1), pr = new Int16Array(W * H).fill(-1), pcol = new Int16Array(W * H).fill(-1);
+  for (let c = 0; c < g.cols; c++) { const [x0, x1] = colSpan(c, w, d);
+    for (let y = 0; y < H; y++) { const i = y * g.cols + c, v = rm[i]; if (v < 0) continue;
+      for (let x = x0; x <= Math.min(x1, W - 1); x++) { const j = y * W + x; if (v > pc[j]) { pc[j] = v; pr[j] = rr[i]; pcol[j] = c; } } } }
   const off = document.createElement('canvas'); off.width = W; off.height = H; const ox = off.getContext('2d'), id = ox.createImageData(W, H);
-  for (let c = 0; c < g.cols; c++) { const [t0, t1] = colEdges(c), [x0, x1] = span(xOf(t0, w) * d, xOf(t1, w) * d);
-    for (let y = 0; y < H; y++) { const v = rm[y * g.cols + c]; if (v < 0) continue; const k = colourOf(v);
-      for (let x = Math.max(0, x0); x <= Math.min(x1, W - 1); x++) { const j = 4 * (y * W + x); id.data[j] = k[0]; id.data[j + 1] = k[1]; id.data[j + 2] = k[2]; id.data[j + 3] = 255; } } }
+  for (let j = 0; j < W * H; j++) { const v = pc[j]; if (v < 0) continue; const k = colourOf(v); id.data[4 * j] = k[0]; id.data[4 * j + 1] = k[1]; id.data[4 * j + 2] = k[2]; id.data[4 * j + 3] = 255; }
   ox.putImageData(id, 0, 0); cx.drawImage(off, 0, 0);
   cx.setLineDash([4 * d, 4 * d]); cx.strokeStyle = 'rgba(255,255,255,.55)';
   for (const f of g.unity) { const y = yOf(f, h) * d; cx.beginPath(); cx.moveTo(0, y); cx.lineTo(W, y); cx.stroke(); }
   cx.setLineDash([]);
+  S.pool = { W, H, w, h, d, pc, pr, pcol };
 }
 function drawSpec() {
   const { cx, w, h, d } = canvasFor('ss-pcv', 'ss-pbox'), sp = S.D.spectra, df = sp.df, f0 = df, f1 = 8;
@@ -385,23 +428,32 @@ function axes() {
 }
 function legend() {
   const g = G(), grad = RAMP.map((c, i) => `${c} ${(i / (RAMP.length - 1) * 100).toFixed(1)}%`).join(',');
-  const tv = [-200, -170, -140, -110, -80];
-  $('ss-legend').innerHTML = `<div class="sg-bar"><span class="sg-grad" style="background:linear-gradient(90deg,${grad})"></span><span class="sg-ticks">${tv.map(v => `<i style="left:${((v - g.lo_db) / (g.hi_db - g.lo_db) * 100).toFixed(1)}%">${v}</i>`).join('')}</span></div>
-<p class="sg-lt">Ground-velocity power spectral density, dB re 1 (m/s)²/Hz, one-sided, fixed ${g.lo_db} to ${g.hi_db} dB (${STEP().toFixed(2)} dB steps). Where several cells share a screen pixel, the highest is drawn; the readout gives the selected cell.</p>
-<p class="sg-sw"><span class="ss-chip" style="background:rgb(${C_BELOW})"></span>Below ${g.lo_db} dB <span class="ss-chip" style="background:rgb(${C_ABOVE})"></span>Above ${g.hi_db} dB <span class="ss-chip" style="background:repeating-linear-gradient(0deg,#11161f 0 3px,#2b3442 3px 6px)"></span>No spectrogram cell <span class="ss-chip" style="border-top:2px dashed #fff;height:0"></span>Filter unity band edges (0.008 and 8 Hz) <span class="ss-chip" style="background:#ff5ea8"></span>Playback position</p>`;
+  const tv = []; for (let v = g.lo_db; v <= g.hi_db + 1e-9; v += 20) tv.push(v);
+  $('ss-legend').innerHTML = `<div class="sg-bar"><span class="sg-grad" style="background:linear-gradient(90deg,${grad})"></span><span class="sg-ticks">${tv.map(v => `<i style="left:${((v - g.lo_db) / (g.hi_db - g.lo_db) * 100).toFixed(1)}%">${mn(v)}</i>`).join('')}</span></div>
+<p class="sg-lt">Ground-velocity power spectral density, dB re 1 (m/s)²/Hz, one-sided, fixed ${mn(g.lo_db)} to ${mn(g.hi_db)} dB (${STEP().toFixed(2)} dB steps). Where several cells share a screen pixel, the highest is drawn; clicking reads that drawn value and its cell, and the arrow keys step through single cells.</p>
+<p class="sg-sw"><span class="ss-chip" style="background:rgb(${C_BELOW})"></span>Below ${mn(g.lo_db)} dB <span class="ss-chip" style="background:rgb(${C_ABOVE})"></span>Above ${mn(g.hi_db)} dB <span class="ss-chip" style="background:repeating-linear-gradient(0deg,#11161f 0 3px,#2b3442 3px 6px)"></span>No spectrogram cell <span class="ss-chip" style="border-top:2px dashed #fff;height:0"></span>Filter unity band edges (0.008 and 8 Hz) <span class="ss-chip" style="background:#ff5ea8"></span>Playback position</p>`;
+}
+function cellText(r, c) {
+  const [t0, t1] = colEdges(c), [f0, f1] = rowEdges(r), g = G(), fc = rowBin(r) * g.df, tc = g.c0 + c * g.cell;
+  const edge = f0 < 0.008 ? ' · this bottom cell reaches into the 0.004–0.008 Hz filter transition' : f1 > 8 ? ' · this top cell reaches into the 8–9.5 Hz filter transition' : '';
+  return `displayed ${utc(t0, 1)}–${utc(t1, 1)} UTC (its ${g.cell} s step; the value comes from the ${g.window_s} s window centred at ${utc(tc, 1)}) · ${fHz(f0)}–${fHz(f1)} Hz (bin centre ${fHz(fc)} Hz, period ${(1 / fc).toFixed(1)} s)${edge}`;
 }
 function drawSel() {
   if (S.mode !== 'plot') return;
   const box = $('ss-gbox'), w = box.clientWidth, h = box.clientHeight, s = S.sel, el = $('ss-gsel');
   if (s.nocell) { el.style.display = 'none'; $('ss-gread').textContent = s.nocell; return; }
-  const [t0, t1] = colEdges(s.col), [f0, f1] = rowEdges(s.row), g = G(), fc = rowBin(s.row) * g.df;
+  const [t0, t1] = colEdges(s.col), [f0, f1] = rowEdges(s.row), g = G();
   el.style.display = ''; el.style.left = xOf(t0, w) + 'px'; el.style.width = Math.max(3, xOf(t1, w) - xOf(t0, w)) + 'px';
   el.style.top = yOf(f1, h) + 'px'; el.style.height = Math.max(3, yOf(f0, h) - yOf(f1, h)) + 'px';
-  const code = S.codes[s.row * g.cols + s.col], tc = g.c0 + s.col * g.cell;
-  const edge = f0 < 0.008 ? ' · this bottom cell reaches into the 0.004–0.008 Hz filter transition' : f1 > 8 ? ' · this top cell reaches into the 8–9.5 Hz filter transition' : '';
-  $('ss-gread').textContent = `Displayed cell ${utc(t0, 1)}–${utc(t1, 1)} UTC (its ${g.cell} s step; the value comes from the ${g.window_s} s window centred at ${utc(tc, 1)}) · ${fHz(f0)}–${fHz(f1)} Hz (bin centre ${fHz(fc)} Hz, period ${(1 / fc).toFixed(1)} s) · ${describe(code)}${edge}`;
+  const code = S.codes[s.row * g.cols + s.col];
+  if (s.px) {   // pointer: the pixel as drawn (its highest overlapping cell), with the pixel's own extent
+    const p = s.px;
+    $('ss-gread').textContent = `Pixel: the highest of ${p.n} cell${p.n === 1 ? '' : 's'} drawn here (${fHz(p.fa)}–${fHz(p.fb)} Hz, ${utc(p.ta, 1)}–${utc(p.tb, 1)} UTC): ${describe(code)} · that cell: ${cellText(s.row, s.col)}`;
+  } else {      // keyboard: one cell (one frequency bin); on screen it may share a pixel with others
+    $('ss-gread').textContent = `Selected cell (keyboard, one frequency bin; on screen it may share a pixel with others, and the pixel shows the highest): ${describe(code)} · ${cellText(s.row, s.col)}`;
+  }
 }
-function select(col, row) { S.sel = { col: Math.max(0, Math.min(G().cols - 1, col)), row: Math.max(0, Math.min(G().rows - 1, row)), nocell: '' }; drawSel(); }
+function select(col, row) { S.sel = { col: Math.max(0, Math.min(G().cols - 1, col)), row: Math.max(0, Math.min(G().rows - 1, row)), nocell: '', px: null }; drawSel(); }
 function onKey(ev) {
   if (!S.codes) return;
   const s = S.sel.nocell ? { col: 60, row: 400 } : S.sel, k = ev.key;
@@ -410,14 +462,24 @@ function onKey(ev) {
   else if (k === 'Home') { ev.preventDefault(); select(0, s.row); } else if (k === 'End') { ev.preventDefault(); select(G().cols - 1, s.row); }
 }
 function onPointer(ev) {
-  if (!S.codes) return;
-  const g = G(), b = $('ss-gcv').getBoundingClientRect(), t = (ev.clientX - b.left) / b.width * DUR, y = ev.clientY - b.top;
-  const f = 10 ** (lg(FA()) + (1 - y / b.height) * (lg(FB()) - lg(FA())));
+  if (!S.codes || !S.pool) return;
+  const P = S.pool, g = G(), b = $('ss-gcv').getBoundingClientRect();
+  const x = Math.min(P.W - 1, Math.max(0, Math.floor((ev.clientX - b.left) / b.width * P.W))), y = Math.min(P.H - 1, Math.max(0, Math.floor((ev.clientY - b.top) / b.height * P.H)));
+  const t = (x + 0.5) / P.W * DUR, j = y * P.W + x;
   seekTo(t);
-  const tA = g.c0 - g.cell / 2, tB = g.c0 + (g.cols - 1) * g.cell + g.cell / 2, col = Math.floor((t - tA) / g.cell), row = g.rows - 1 - (Math.round(f / g.df) - g.k0);
-  if (t < tA || t >= tB || col < 0 || col >= g.cols) S.sel = { ...S.sel, nocell: `${utc(Math.max(0, Math.min(DUR, t)), 0)} UTC: no spectrogram cell here (cells cover ${utc(tA, 1)}–${utc(tB, 1)}). The waveform and sound still cover it.` };
-  else if (row < 0 || row >= g.rows) S.sel = { ...S.sel, nocell: `${fHz(f)} Hz: no spectrogram cell here (${fHz(FA())}–${fHz(FB())} Hz).` };
-  else S.sel = { col, row, nocell: '' };
+  if (P.pc[j] < 0) {
+    const f = 10 ** (lg(FA()) + (1 - (y + 0.5) / P.H) * (lg(FB()) - lg(FA())));
+    S.sel = { ...S.sel, px: null, nocell: `${utc(Math.max(0, Math.min(DUR, t)), 0)} UTC, ${fHz(f)} Hz: no spectrogram cell here (cells cover ${utc(g.c0 - g.cell / 2, 1)}–${utc(g.c0 + (g.cols - 1) * g.cell + g.cell / 2, 1)}). The waveform and sound still cover it.` };
+  } else {
+    let n = 0, fa = Infinity, fb = 0, ta = Infinity, tb = 0;
+    const rows = [], cols = [];
+    for (let r = 0; r < g.rows; r++) { const [y0, y1] = rowSpan(r, P.h, P.d); if (y >= y0 && y <= y1) rows.push(r); }
+    for (let c = 0; c < g.cols; c++) { const [x0, x1] = colSpan(c, P.w, P.d); if (x >= x0 && x <= x1) cols.push(c); }
+    n = rows.length * cols.length;
+    for (const r of rows) { const [lo, hi] = rowEdges(r); fa = Math.min(fa, lo); fb = Math.max(fb, hi); }
+    for (const c of cols) { const [t0, t1] = colEdges(c); ta = Math.min(ta, t0); tb = Math.max(tb, t1); }
+    S.sel = { col: P.pcol[j], row: P.pr[j], nocell: '', px: { n, fa, fb, ta, tb } };
+  }
   drawSel(); $('ss-gcv').focus();
 }
 function onWaveKey(ev) {
@@ -435,7 +497,8 @@ function fillTables() {
     const f = (s.k0 + bi) * sp.df; return `<tr><td>${s.label}: ${s.t0.slice(11, 19)}–${s.t1.slice(11, 19)}</td><td>${fHz(f)} Hz (bins ${sp.df.toFixed(4)} Hz apart)</td><td>${(1 / f).toFixed(1)} s</td><td>${s.db[bi].toFixed(1)} dB re 1 (m/s)²/Hz</td></tr>`; }).join('');
   const g = D.grid;
   $('ss-tbody').innerHTML = D.summary_wave.map(([um, t], m) => { const [r, c, v] = D.summary_grid[m];
-    const cell = r < 0 ? 'no cell centred in this minute' : (() => { const k = g.k0 + g.rows - 1 - r; return `${fHz((k - 0.5) * g.df)}–${fHz((k + 0.5) * g.df)} Hz, ${v === 0 ? 'below range' : v === 255 ? `above ${g.hi_db} dB` : `≈ ${(g.lo_db + (v - 1) * (g.hi_db - g.lo_db) / 253).toFixed(1)} dB`}`; })();
+    const db = D.summary_grid[m][3];
+    const cell = r < 0 ? 'no cell centred in this minute' : (() => { const k = g.k0 + g.rows - 1 - r; return `${fHz((k - 0.5) * g.df)}–${fHz((k + 0.5) * g.df)} Hz, ${mn(db.toFixed(1))} dB${v === 0 ? ' (below the colour range)' : v === 255 ? ' (above the colour range)' : ''}`; })();
     return `<tr><td>${utc(m * 60, 0).slice(0, 5)}</td><td>${um.toFixed(1)} µm/s</td><td>${utc(t, 1)}</td><td>${cell}</td></tr>`; }).join('');
 }
 
