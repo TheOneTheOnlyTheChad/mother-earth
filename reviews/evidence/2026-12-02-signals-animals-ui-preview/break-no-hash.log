@@ -1,0 +1,4 @@
+BREAK applied (pattern found): no-hash
+FAIL 11 audio wrong bytes (fingerprint): fails cleanly {"st":"ready","why":"","audio":"ready","rec":"A","variant":"orig","hidden":false,"empty":false,"status":"Loaded blue whale: 60.0 s of sound and its spectrogram. Nothing plays until you press Play.","audios":1,"urls":{"made":1,"revoked":0},"title":"Blue whale"}
+signals-animals-ui: 97 passed, 1 failed (BREAK no-hash)
+rc=1

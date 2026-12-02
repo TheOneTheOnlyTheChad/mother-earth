@@ -1,0 +1,4 @@
+BREAK applied (pattern found): no-leave-reset
+FAIL 9a pagehide: idle, nothing shown, no audio, every object URL revoked {"st":"ready","why":"","audio":"ready","rec":"B","variant":"orig","hidden":false,"empty":false,"status":"Loaded humpback whale song: 35.3 s of sound and its spectrogram. Nothing plays until you press Play.","audios":0,"urls":{"made":6,"revoked":6},"title":"Humpback whale song"}
+signals-animals-ui: 97 passed, 1 failed (BREAK no-leave-reset)
+rc=1

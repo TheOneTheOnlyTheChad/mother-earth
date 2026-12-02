@@ -1,0 +1,5 @@
+BREAK applied (pattern found): no-band-states
+FAIL 3b A at 5 kHz: the "not in NOAA’s clip" hatch [43,52,66]
+FAIL 8d B at 10 kHz: the "removed by resampling" hatch, not the not-in-clip one [17,22,31]
+signals-animals-ui: 96 passed, 2 failed (BREAK no-band-states)
+rc=1

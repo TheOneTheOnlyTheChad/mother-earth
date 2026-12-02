@@ -51,7 +51,7 @@
 |---|---|---|
 | 3 | Ocean swell | **done, live** (G0–G8) |
 | 4 | Underwater sound | **done, live** (S0–S9): merge `7e2cc53` of `437a362` |
-| 5 | Animal calls | **assessment rev 2 for GPT recheck** (`docs/concepts/SIGNALS-SECTION5-ASSESSMENT-AND-PROPOSAL.md`, branch `signals-animals-assess`): rev 1 REVISE (R1 honest cells, R2 measured vs inferred, R3 pinned metadata, R4 build contract; N1–N3) answered; four NOAA SanctSound exemplar clips; relative levels; D1–D9 recommendations recorded, choices Chad's after the recheck. No build. |
+| 5 | Animal calls | **branch preview for GPT review** (`signals-animals-ui`, record `reviews/2026-12-02-signals-animals-ui-preview.md`): assessment rev 2 PASS (GPT recheck filed); four NOAA SanctSound recordings, relative levels, NOAA 6×, 8 kHz humpback, separate lazy module, one player across §4/§5; suite 98/0, 18/18 breaks, builder 17/0; regressions 86/66/3,886 all 0 failed. **P1 (4 kHz blue-whale playback) and P2 (module 52,533 B) await Chad.** Not merged. |
 | 6 | Seismic | remaining; GPT's suggested order after §5: earthquake replay (EarthScope login required from 15 Dec 2026) |
 | 1 | Electromagnetic bands | remaining |
 | 10 | Solar frequencies | remaining |

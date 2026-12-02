@@ -1,0 +1,4 @@
+BREAK applied (pattern found): no-text-fallback
+FAIL 17a no canvas: text-only; table and sound present; no picture [{"st":"failed","why":"the spectrogram image could not be decoded","audio":"none","rec":"D","variant":"orig","hidden":true,"empty":true,"status":"Couldn’t load dolphins (species not identified) (the spectrogram image could not be decoded). Nothing is shown. Choose it again to retry.","audios":0,"urls":{"made":0,"revoked":0}},{"canvas":false,"rows":0,"read":""}]
+signals-animals-ui: 97 passed, 1 failed (BREAK no-text-fallback)
+rc=1

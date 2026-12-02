@@ -48,7 +48,7 @@
       <li><span class="sg-n">2.</span> Spectral fingerprints: identifying materials through their interaction with light <span class="sg-state">not yet assessed</span></li>
       <li class="live"><span class="sg-n">3.</span> <a href="#swell">Ocean swell: frequency that connects directly to your time in the water</a> <span class="sg-state on">available: historical replay</span></li>
       <li class="live"><span class="sg-n">4.</span> <a href="#sound">Underwater sound: the ocean as an acoustic environment</a> <span class="sg-state on">available: historical recording</span></li>
-      <li><span class="sg-n">5.</span> Animal calls: hearing different ecological worlds <span class="sg-state">not yet assessed</span></li>
+      <li class="live"><span class="sg-n">5.</span> <a href="#calls">Animal calls: hearing different ecological worlds</a> <span class="sg-state on">available: historical recordings</span></li>
       <li><span class="sg-n">6.</span> Seismic frequencies: what Earth’s motion looks like <span class="sg-state">not yet assessed</span></li>
       <li><span class="sg-n">7.</span> Infrasound: atmospheric signals below ordinary hearing <span class="sg-state">not yet assessed</span></li>
       <li><span class="sg-n">8.</span> Schumann resonances: a genuine phenomenon we can explain properly <span class="sg-state">not yet assessed</span></li>
@@ -142,6 +142,22 @@
     <div class="sg-view" id="sd-view" hidden></div>
     <p class="dim">Credit: NOAA NCEI, NRS (doi:10.7289/V5M32T0D). Spectrogram and excerpt by Mother Earth; no NOAA endorsement implied. <a href="sources.html#signals-sound">Sources &amp; Details</a></p>
   </section>
+  <section id="calls" class="sg-obs" aria-labelledby="sa-h">
+    <h3 id="sa-h">5. Animal calls: hearing different ecological worlds</h3>
+    <p class="sg-tags"><span class="ev obs">Observed</span> Four historical recordings, 2018–2020 (nominal UTC) · NOAA’s example clips · Not live</p>
+    <p>Four short recordings from NOAA hydrophones in U.S. national marine sanctuaries, each labelled by NOAA: a blue whale, humpback whale song, a chorus of plainfin midshipman fish, and dolphins (species not identified). Their spectrograms share one frequency axis, so you can see where each sound sits. Levels are relative only.</p>
+    <div class="sg-load" id="sa-load">
+      <div class="sa-pick" role="group" aria-label="Choose a recording">
+        <button type="button" class="sa-open" data-rec="A" aria-pressed="false">Blue whale · 60 s</button>
+        <button type="button" class="sa-open" data-rec="B" aria-pressed="false">Humpback song · 35 s</button>
+        <button type="button" class="sa-open" data-rec="C" aria-pressed="false">Midshipman fish · 5 s</button>
+        <button type="button" class="sa-open" data-rec="D" aria-pressed="false">Dolphins · 5 s</button>
+      </div>
+      <p class="sg-status" id="sa-status" role="status" aria-live="polite">Not loaded. Nothing is fetched and nothing plays until you choose a recording (2–3 files, 0.13–0.47 MB each).</p>
+    </div>
+    <div class="sg-view" id="sa-view" hidden></div>
+    <p class="dim">Credit: NOAA Office of National Marine Sanctuaries and U.S. Navy, SanctSound (doi:10.25921/saca-sp25), via NOAA NCEI. Spectrograms and derivatives by Mother Earth; no NOAA endorsement implied. <a href="sources.html#signals-animals">Sources &amp; Details</a></p>
+  </section>
 </main>
 <script src="signals.js?v=202612311000"></script>
 <script>(()=>{const b=document.getElementById('sd-open'),st=document.getElementById('sd-status');let g=0;
@@ -152,5 +168,14 @@ const tm=setTimeout(()=>f('it took longer than 20 seconds'),20000);
 s.onload=()=>{clearTimeout(tm);if(k!==g)return;if(!window.__sgSound)return f('its code is not usable');g++;window.__sgSound.open(t0)};
 s.onerror=()=>{clearTimeout(tm);f('its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
 addEventListener('pageshow',e=>{if(e.persisted&&!window.__sgSound&&b.disabled){g++;b.disabled=false;b.textContent='Try again';st.textContent='Stopped when you left. Nothing is shown.'}})})();</script>
+<script>(()=>{const bs=[...document.querySelectorAll('.sa-open')],st=document.getElementById('sa-status');let g=0,s=null,tm=0,want='',t0=0;
+const f=(k,w)=>{if(k!==g)return;g++;clearTimeout(tm);if(s){s.remove();s=null}st.textContent='Couldn’t load the animal-calls panel ('+w+'). Nothing is shown. Choose a recording to try again.'};
+const arm=k=>{clearTimeout(tm);tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)))};
+const go=(rec,t)=>{if(window.__sgAnimals){window.__sgAnimals.open(rec,t);return}want=rec;t0=t;st.textContent='Loading…';if(s){arm(g);return}const k=++g;
+s=document.createElement('script');s.src='signals-animals.js?v=202612020600';s.integrity='sha384-tUAUFoml9QbSyM89olKrHKgs9rY+3mCZ1ZpG0olGl6+ZFMHhp/8DbUxPGPJwJDse';arm(k);
+s.onload=()=>{clearTimeout(tm);if(k!==g)return;if(!window.__sgAnimals)return f(k,'its code is not usable');g++;s=null;window.__sgAnimals.open(want,t0)};
+s.onerror=()=>{clearTimeout(tm);f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)};
+for(const b of bs)b.addEventListener('click',()=>go(b.dataset.rec,performance.now()));
+addEventListener('pageshow',e=>{if(e.persisted&&!window.__sgAnimals&&s){g++;clearTimeout(tm);s.remove();s=null;st.textContent='Stopped when you left. Nothing is shown.'}})})();</script>
 </body>
 </html>
