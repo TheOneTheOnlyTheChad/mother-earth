@@ -1,4 +1,11 @@
-/* SIGNALS section 5, Animal calls (release candidate, signals-animals-ui, 2 Dec 2026): the 80 paths of the SIGNALS section 4 manifest
+/* SIGNALS section 6, Seismic frequencies (release candidate, signals-seismic-ui, 2 Dec 2026): the 91 paths of the SIGNALS section 5 manifest
+ * (reviews/evidence/2026-12-02-signals-animals-manifest.json, kept unchanged as its own record) plus signals-seismic.js (a new root page file,
+ * loaded only when section 6 is opened, pinned by SRI in signals.html) and the seven files of assets/signals/seismic/ (four read on Open, the
+ * raw-counts envelope and the P-wave excerpt read only if chosen, and SOURCE.json, served but not read by the page), with signals.html and
+ * sources.html changed: 99 paths.
+ *   node phase1/moonsci/served_manifest.mjs           write reviews/evidence/2026-12-02-signals-seismic-manifest.json from this tree
+ *   node phase1/moonsci/served_manifest.mjs --check   exit 1 unless the manifest equals this tree exactly
+ * Earlier header, kept: SIGNALS section 5, Animal calls (release candidate, signals-animals-ui, 2 Dec 2026): the 80 paths of the SIGNALS section 4 manifest
  * (reviews/evidence/2026-12-01-signals-sound-manifest.json, kept unchanged as its own record) plus signals-animals.js (a new root page file,
  * loaded only when a section 5 recording is chosen, pinned by SRI in signals.html) and the ten files of assets/signals/animals/ (five FLAC
  * files and four grid PNGs, read on demand, and SOURCE.json, served but not read by the page), with signals.html and sources.html changed:
@@ -60,7 +67,7 @@
  * assets/moon/lola/ldem8-v31-m-R1.i16.gz and ldem8-v31-colour-R1.png (the released V3.0 ldem4-* files stay listed: they remain served), and
  * (12b) the laser-return file assets/moon/lola/lolapts2-132161507-s28-R1.bin.gz (drawn by moonpts.js, a root file). */
 import fs from 'node:fs'; import path from 'node:path'; import crypto from 'node:crypto'; import { fileURLToPath } from 'node:url';
-const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..'), OUT = path.join(root, 'reviews/evidence/2026-12-02-signals-animals-manifest.json');
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..'), OUT = path.join(root, 'reviews/evidence/2026-12-02-signals-seismic-manifest.json');
 const roots = fs.readdirSync(root).filter(f => /\.(html|js|css)$/.test(f) && fs.statSync(path.join(root, f)).isFile()).sort();
 const extra = ['assets/tides/SOURCE.json', 'assets/tides/earth-2026-06-22.jpg', 'assets/tides/sun-2026-11-25.jpg', 'assets/moon/lroc_color_2k.jpg',
   'assets/moon/lola/SOURCE.json', 'assets/moon/lola/ldem4-colour-R1.png', 'assets/moon/lola/ldem4-m-R1.i16.gz', 'assets/moon/lola/ldem8-v31-colour-R1.png', 'assets/moon/lola/ldem8-v31-m-R1.i16.gz', 'assets/moon/lola/lolapts2-132161507-s28-R1.bin.gz',
@@ -76,15 +83,18 @@ const extra = ['assets/tides/SOURCE.json', 'assets/tides/earth-2026-06-22.jpg', 
   'assets/signals/animals/sa-a6-bluewhale-mb01-20181123T203257Z-noaa6x-play4k-R1.flac', 'assets/signals/animals/sa-b-humpback-ci02-20200225T123154Z-35s-8k-R1.flac',
   'assets/signals/animals/sa-b-humpback-ci02-20200225T123154Z-grid-R1.png', 'assets/signals/animals/sa-c-midshipman-ci01-20200607T041302Z-5s-R1.flac',
   'assets/signals/animals/sa-c-midshipman-ci01-20200607T041302Z-grid-R1.png', 'assets/signals/animals/sa-d-dolphins-ci01-20190904T064203Z-5s-R1.flac',
-  'assets/signals/animals/sa-d-dolphins-ci01-20190904T064203Z-grid-R1.png'];
+  'assets/signals/animals/sa-d-dolphins-ci01-20190904T064203Z-grid-R1.png',
+  'assets/signals/seismic/SOURCE.json', 'assets/signals/seismic/sur-bhz-20230206T0115-counts-minmax-1s-R1.i32', 'assets/signals/seismic/sur-bhz-20230206T0115-data-R1.json',
+  'assets/signals/seismic/sur-bhz-20230206T0115-grid-w102-R1.png', 'assets/signals/seismic/sur-bhz-20230206T0115-vel-minmax-1s-R1.f32',
+  'assets/signals/seismic/sur-bhz-20230206T0115-x800-R1.flac', 'assets/signals/seismic/sur-bhz-20230206T0128-P-x800-R1.flac'];
 const files = [...roots, ...extra].map(p => { const b = fs.readFileSync(path.join(root, p)); return { path: p, bytes: b.length, sha256: crypto.createHash('sha256').update(b).digest('hex') }; });
-const man = { note: 'Served-file manifest for the SIGNALS section 5 release candidate (signals-animals-ui: Animal calls, four NOAA SanctSound example clips, the lazily loaded signals-animals.js and its nine data files). Every path is fetched from the live site after release and must match byte for byte. The SIGNALS section 4 manifest (2026-12-01-signals-sound-manifest.json) and every earlier manifest are kept unchanged as their own records.',
+const man = { note: 'Served-file manifest for the SIGNALS section 6 release candidate (signals-seismic-ui: Seismic frequencies, one hour at GSN station SUR as the M7.8 Türkiye earthquake waves arrived, the lazily loaded signals-seismic.js and its seven data files). Every path is fetched from the live site after release and must match byte for byte. The SIGNALS section 5 manifest (2026-12-02-signals-animals-manifest.json) and every earlier manifest are kept unchanged as their own records.',
   site: 'https://theonetheonlythechad.github.io/mother-earth/', root_page_files: roots.length, files };
 if (process.argv.includes('--check')) {
   const have = JSON.parse(fs.readFileSync(OUT, 'utf8')); const a = JSON.stringify(have.files), b = JSON.stringify(files);
   if (a !== b) { const hp = new Map(have.files.map(f => [f.path, f.sha256])); for (const f of files) if (hp.get(f.path) !== f.sha256) console.error('DIFFERENT  ' + f.path);
     for (const f of have.files) if (!files.some(x => x.path === f.path)) console.error('MISSING    ' + f.path); process.exit(1); }
-  console.log(`signals-animals manifest: ${files.length} files (${roots.length} root page files + ${extra.length} assets) match this tree`);
+  console.log(`signals-seismic manifest: ${files.length} files (${roots.length} root page files + ${extra.length} assets) match this tree`);
 } else if (process.argv.includes('--pane')) {
   console.log(`(async()=>{const M=${JSON.stringify(files.map(f => [f.path, f.bytes, f.sha256]))},B=${JSON.stringify(man.site)},bad=[];for(const[p,n,h]of M){const r=await fetch(B+p+'?served-check='+Date.now(),{cache:'no-store'});const u=new Uint8Array(await r.arrayBuffer());const d=[...new Uint8Array(await crypto.subtle.digest('SHA-256',u))].map(x=>x.toString(16).padStart(2,'0')).join('');if(!r.ok||u.length!==n||d!==h)bad.push([p,r.status,u.length,d.slice(0,12)]);}return {checked:M.length,ok:M.length-bad.length,bad,at:new Date().toISOString()};})()`);
 } else { fs.writeFileSync(OUT, JSON.stringify(man, null, 1) + '\n'); console.log(`wrote ${path.relative(root, OUT)}: ${files.length} files`); }

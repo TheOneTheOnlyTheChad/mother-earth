@@ -11,7 +11,7 @@ const DIR = 'assets/signals/seismic/', SRC = JSON.parse(fs.readFileSync(path.joi
 const JS = fs.readFileSync(path.join(ROOT, 'signals-seismic.js'), 'utf8'), HTML = fs.readFileSync(path.join(ROOT, 'signals.html'), 'utf8');
 const A = SRC.assets, file = k => fs.readFileSync(path.join(ROOT, DIR + A[k].file));
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex'), sri = t => 'sha384-' + crypto.createHash('sha384').update(t).digest('base64');
-const BUDGET = { module: 55000, firstOpen: 210000 };   // provisional preview caps (bytes); module cap raised from 50,000 in preview r1 (Chad's decision P2 at RC); fixed at RC
+const BUDGET = { module: 55000, firstOpen: 210000 };   // release caps (bytes), Chad 2 Dec 2026: P2 accepts the 55,000 B module cap (raised from the preview's 50,000 in r1); the 210,000 B first-open cap retained
 const BREAKS = {
   'eager-load': [["window.__sgSeismic = Object.freeze({", "setTimeout(() => open(performance.now()), 0); window.__sgSeismic = Object.freeze({"]],
   'no-hash': [["['vel', 'grid', 'data', 'audio'].forEach((k, i) => { if (hs[i] !== PINS.files[k][2])", "['vel', 'grid', 'data', 'audio'].forEach((k, i) => { if (false)"]],
