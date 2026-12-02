@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 2 Dec 2026
 
+## 2 Dec 10:10 UTC (clock reading) — SIGNALS section 5 close-out: Mac mirror, cleanup and Project results (records only)
+- **Mac mirror** from main `6bfd970`, preserve-first: 2,650 tracked files (2,527 equal, 10 updated, 113 new); **0 mismatches after**. The 10 preserved old copies all matched git blobs, so their preserve folder (2,376 KB) was pruned. `_sync-preserved`: 103 files checked against all 6,517 git blobs; 1 (an empty log) matched and was removed; **102 unique kept**. This commit's STATUS is mirrored after it.
+- **Branches:** deleted on GitHub (branches page) and locally: `signals-animals-ui` (`89e5fb6`) and `signals-animals-assess` (`bb1ecf0`), both in main; the review ref `review-signals-animals-sweep-1d01688` (`1d01688`) after its bundle was retained in `_preserved/` (sha `bd0895bc…c884`, rechecked). Nine other-workstream branches kept (handover §9).
+- **Mac Downloads:** 29 `sig5-*` files (5,456,858 B) removed, each sha-equal to `_source-data/signals-animals/SHA256SUMS` (29/29 pass).
+- **GPT folder:** 6 section 5 packet folders (28 files, 12,472 KB) removed. The 12 unique notes are archived in `_preserved/gpt-packets-signals-2026-12-02-unique-files.tgz` (4,700 B, `e393fb82…7886`, verified). GPT's 6 review files kept.
+- **Project:** removed `claude/reviews/2026-12-02-signals-animals-ui-preview.md`, `…-ui-preview-r1.md`, `…-ui-preview-review-gpt.md` and `…-release-rc-r1.md` (each read first; all in git). `claude/HANDOVER-SIGNALS.md` and `claude/concepts/SIGNALS-CHECKLIST.md` were replaced, and the release record updated. Knowledge **1,633,329 → 1,623,268 B** of 2,000,000.
+- **Container:** worktrees and scratch removed; the static server stopped; the tree clean. **Mac VM:** the mirror clone and temporary lists removed.
+
 ## 2 Dec 09:51 UTC (clock reading) — **SIGNALS section 5 close-out: live re-verified 91/91; records; hub 0.6.25 untouched** (records only)
 - **Live re-verification:** the pinned verifier, fetched live and run unchanged, 09:50:30–09:51:08 UTC: manifest gate true (`54f9ac44…2ae0`), 91/91, bad none. Hub `collector_version` 0.6.25 at 09:51:35 UTC.
 - **GPT after release** (relayed by Chad, no file): read the release report, but did not verify the live release independently. Its next-work proposal: the section 6 seismic assessment (handover §10).
