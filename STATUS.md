@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 2 Dec 2026
 
+## 2 Dec 08:46 UTC (clock reading) — **SIGNALS section 5 (Animal calls) RELEASED: merge `42fe011` of `302a370` on Chad's own Approve line; page only; hub unchanged. Verified 91/91 live.** (page: signals.html, sources.html; SIGNALS thread)
+- GPT's release review (REVISE, one reproducibility hold) was answered by publishing the original sweep freeze (`review-signals-animals-sweep-1d01688`) and a bundle. GPT's R1 recheck PASS is filed unchanged (`7bca18c1…3892`).
+- Main `aae04b0` was unchanged before the merge, and the merge tree equals the candidate's. Live verifier (fetched, pin-checked, run unchanged): manifest gate true, 91/91, at 08:34:10–08:34:51 UTC.
+- Live functional look: nothing loads before a choice; 3 requests on the first choice; Play and Stop; the 6× version with the volume carried (0.3); one player both ways with section 4; B, C and D load (C's corrected winner); the Sources section and its link.
+- Record: `reviews/2026-12-02-signals-animals-release-record.md`. Merged branches `signals-animals-ui` and `signals-animals-assess` deleted; the review ref is kept until close-out.
+
 ## 2 Dec 08:05 UTC (clock reading) — **SIGNALS section 5 (Animal calls) RELEASE CANDIDATE for GPT release review: `signals-animals-ui` at `302a370dc55b6d79c777c77f10bc1bb8e8dffb53`. Page only; not merged, not deployed; no hub change.** (page: none live; SIGNALS thread)
 - **Chad (2 Dec, his own line):** accepts P1 (corrected 4 kHz blue-whale playback) and P2 (a 55,000 B module cap); go for the RC from passed preview 21d7d7c. No merge, deployment or hub change.
 - GPT's preview r1 recheck (PASS) filed unchanged (`reviews/2026-12-02-signals-animals-ui-preview-r1-recheck-gpt.md`, 75444ce2…, equal to the Mac copy).
