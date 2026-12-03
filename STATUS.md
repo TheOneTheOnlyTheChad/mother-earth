@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 3 Dec 2026
 
+## 3 Dec 18:26 UTC (clock reading) — **SIGNALS section 1 live** (Electromagnetic frequencies: one Landsat 9 overpass of Cape Town, four views)
+- Chad's Approve line on `272413f`; merge `049d1a3` (tree equal to the approved head), pushed 18:15:58 UTC.
+- Pinned verifier run unchanged on the live site (its sha checked first): manifest_ok true, 133/133, 18:24:14–18:25:12 UTC. Live inspection: four views, aerosol marking and toggle, thermal unmarked, eight-place table. Record: `reviews/2026-12-03-signals-landsat-release-record.md`.
+
 ## 3 Dec 18:14:34 UTC (clock reading; corrected from a mistyped 18:19) — **SIGNALS section 1 RC passed by GPT; records-only head frozen for Chad's approval** (`signals-landsat-rc`; not merged or deployed)
 - Filed unchanged: GPT preview PASS (R1B) and RC review PASS for `85da331` with their zips; the rev 2.3 R5 recheck and three assessment zips not filed earlier. Checklist rev 22 (summary row, L2a/L2c, L3d, L6, L7).
 - Identity: 133 payload files byte-identical to `85da331`/`25e67bb`; manifest `61bffef2…` and verifier `da35dd60…` unchanged; main `b447251` an ancestor.
