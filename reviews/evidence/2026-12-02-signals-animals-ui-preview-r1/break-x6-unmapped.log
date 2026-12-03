@@ -1,0 +1,5 @@
+BREAK applied (pattern found): x6-unmapped
+FAIL 7b 6× playback: 10 s file; cursor at original time = played time × 6 {"ct":1.395348,"dur":10,"cur":24.3044,"w":1098,"clock":"0:01.4 / 1:00.0"}
+FAIL 7d a click in 6× mode seeks the 6× file to original time ÷ 6 [0,10]
+FAIL 20f choosing 6× again loads it afresh and selects it {"slider":1,"els":[1,1],"v":"x6","x6":"ready","orig":false,"clock":"0:00.0 / 1:00.0","msg":"NOAA’s version: about 6× faster and 6× higher (a 42 Hz tone is heard near 253 Hz; 60 s play in 10 s). It carries the original’s content up to about 166.7 Hz only. It is also louder than the original (about 21 dB by an RMS estimate, not a known NOAA setting; NOAA’s processing is not documented).","n":2,"dur"
+signals-animals-ui: 105 passed, 3 failed (BREAK x6-unmapped)

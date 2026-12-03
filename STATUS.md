@@ -2,7 +2,438 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 3 Dec 2026
+
+## 3 Dec 13:20 UTC (clock reading) — **SIGNALS section 1 rev 2.3: GPT R1–R4 closed; R5 (aerosol integration) answered** (docs only; no new source bytes)
+- GPT's rev 2.2 focused recheck filed unchanged: `reviews/2026-12-03-signals-section1-assessment-rev22-recheck-gpt.md` (`7eda7062…b3f5`, equal to the Mac original). R1–R4 closed, 131 comparisons passed; REVISE R5. GPT recommends D11 Mark and D8 300,000 B first open (30,000 B module), still Chad's decisions.
+- **R5 (assessment §8.6):** separate 1-bit aerosol overlay (20,578 B) drawn only over opaque optical pixels (source-atop), never on thermal; reasons underlay unchanged; declared tint and hatch with a legend; optical views withheld until picture and overlay both load and pass their hashes, and withheld with an explicit message if the overlay fails; aerosol-bearing table `places-rev23.json` (4,385 B; Mitchells Plain cautioned).
+- **Offline check** (`r5-check.json`): marked = high ∧ opaque in all three optical views (55,453 / 55,480 / 55,470); 0 pixels changed outside marked cells; 0 high ∧ opaque cells unmarked; every transparent cell has a reason underneath; Mitchells Plain cell marked.
+- **First open (Mark):** ≤ 284,057 B with the module at its cap (15,943 B under 300,000 B).
+- Wording softened (bright-target explanation is a possibility; validity bit unsuitable as a per-pixel acceptance mask); older cap and count sentences labelled by revision.
+- Evidence: `places-rev23.json`, `r5-check.json` in the section 1 evidence folder; Mac `check-rev2/` (overlay, demo composite; `SHA256SUMS` 19/19). Checklist rev 16.
+- Next: GPT focused recheck of R5; then Chad's D-decisions and build go.
+
+## 3 Dec 13:09 UTC (clock reading) — **SIGNALS section 1 rev 2.2: aerosol QA acquired (D10) and analysed** (docs plus one approved 3.46 MB source file; nothing built)
+- Chad at the Mac: "go ahead and donwload it". `SR_QA_AEROSOL.TIF` (3,455,079 B) fetched 13:06:31–13:06:37 UTC via Planetary Computer in Chrome; USGS SHA-512 match in the page and on the Mac; `fetch-log-aerosol.json` (no token); source `SHA256SUMS` 15/15; pin added to `source-SHA512-usgs-pins.txt` (12 files).
+- **Findings (assessment §7.4):** the validity bit is unusable per pixel (88.9 % of pixels are interpolated; 31.4 % of the 418,209 retrieval centres invalid). High aerosol covers 4.6 % of pixels (8.13 % of land), mostly the bright Cape Flats (61.5 % of high-only cells east of 18.55° E). 93 of 97 DN-0 pixels are high. Eight places: Mitchells Plain high, Sea off Cape Point medium, six low.
+- **New D11 (Mark vs Exclude), measured:** Mark keeps the pictures and adds a yellow mask class (mask 33,350 B; first open ≈ 287,293 B); Exclude hides 7.81 % of cells (natural 235,740 B; ≈ 302,173 B). Both exceed the 260,000 B provisional target, so D8 needs Chad's word. Claude recommends Mark.
+- Evidence: `aerosol-rev2.json`, `sample-points-aerosol.csv`, `fetch-log-aerosol.json` in `reviews/evidence/2026-12-03-signals-section1-assessment/`; Mac `check-rev2/` (`SHA256SUMS` 15/15). Checklist rev 15.
+- Next: send rev 2.2 to GPT for the focused recheck.
+
+## 3 Dec 13:04 UTC (clock reading) — **SIGNALS section 1 assessment rev 2.1: USGS Known Issues, SR and ST pages read in full** (docs only; no new source bytes)
+- On Chad's instruction ("read the USGS Known Issues page and then we reply to GPT … review everything"): all three USGS pages read in full text in the browser pane; their caveats now replace the summary-level and second-hand wording (assessment §6.3, §7.1, §8.2).
+- **Corrected:** rev 2 called the flagged cells "mostly a thin band of cloud-shadow flags"; measured, the cloud class is larger (9,297 vs 8,602 cells). 64.0 % of all QA-flagged cells lie within 120 m of the shoreline (cloud 67.2 %, shadow 61.0 %). Cause of the slip: a visual check on a white background hid the white cloud class.
+- **New measurements:** DN-0 "NoData" pixels match USGS's documented mechanism (55 of 97 carry the clear bit); negative red reflectance over water is widespread (median 2,147 m from land; 26.1 % within 1 km).
+- **Recorded:** LaSRC version difference (MTL 1.6.0; the USGS pages describe 1.5.0).
+- **D10 (aerosol QA, 3,455,079 B)** now recommended, per USGS's own advice; needs Chad's word before any download.
+- Next: GPT focused recheck of rev 2.1.
+
+## 3 Dec 12:59 UTC (clock reading) — **SIGNALS section 1: GPT review filed; assessment rev 2 for focused recheck** (docs only; no new source bytes; nothing built or deployed)
+- **GPT review** of rev 1 (relayed by Chad): feasibility PASS, proposal REVISE R1–R4; filed unchanged `reviews/2026-12-03-signals-section1-assessment-review-gpt.md` (`507cfb8e…5bf5`, equal to the Mac original). GPT's D1–D8 recommendations recorded as GPT's, not Chad's decisions.
+- **Rev 2** (`docs/concepts/SIGNALS-SECTION1-ASSESSMENT-AND-PROPOSAL.md`):
+  - R1: validity rules per view (per-band DN 0, QA bits 0–5, terrain occlusion, saturation of the view's own bands; ST_QA = 0 valid), conservative 2 × 2 aggregation, exclusion on by default with a reasons mask, mask-failure state; 17,938 of 939,988 60 m cells excluded by QA bits (mostly coastline shadow flags); eight places all clean; aerosol band not acquired (optional D10, 3,455,079 B, needs Chad's word); USGS SR caveats (high aerosol, small-land coastal areas, bands 1–2 unreliable for analysis).
+  - R2: crop pinned on the native grid (cols 3135–4786, rows 724–2999; 1,652 × 2,276), whole Robben Island; 60 m grid 826 × 1,138 with the same edges, no dropped pixels; PixelIsPoint tiepoint read; marker placement checked for all eight places.
+  - R3: representative RGBA views 220,860 / 204,140 / 231,258 B, cividis thermal 80,406 B, mask 8,234 B, table 3,083 B; first open ≤ 262,177 B with the module at its full 30,000 B cap (2,177 B over the 260,000 B provisional target unless the module is ≤ 27,823 B); measured at preview.
+  - R4: `check-rev1/SHA256SUMS` repaired (self-listed copy preserved, `caffdfaa…f440`; new 8/8, `2783e17c…b2b6`); USGS SHA-512 pins filed.
+  - Also: USGS centre wavelengths (B5 0.86, B6 1.60 µm), MTL compared by group path (324/324, 0 differences), "Sea off Cape Point", Muizenberg beach sand (land).
+- **Evidence:** `reviews/evidence/2026-12-03-signals-section1-assessment/` (+ `measurements-rev2.json`, `sample-points-rev2.csv`, `places-rev2.json`, `source-SHA512-usgs-pins.txt`); Mac `_source-data/signals-landsat/check-rev2/` (pictures, mask, run record; `SHA256SUMS` 11/11). Checklist rev 13.
+- **Next:** GPT focused recheck of rev 2; then Chad's decisions D1–D10. No build without his go.
+
+## 3 Dec 12:27 UTC (clock reading) — **SIGNALS section 1 (Electromagnetic bands): assessment rev 1 filed for GPT's review** (docs only; nothing built, merged or deployed; hub unchanged)
+- **Chad's go:** "Go: section 1 — Electromagnetic bands … one Cape Town-area band comparison using real dated products … Tell me before source downloads … No feature build yet."
+- **Proposed product:** Landsat 9 Collection 2 Level-2, path 175 / row 084, 25 Nov 2025, scene centre 08:35:57.99 UTC: visible, near-infrared, shortwave-infrared and thermal (surface temperature with uncertainty) from one overpass. Area 18.30–18.82° E, 33.80–34.38° S (1,651 × 2,183 px at 30 m).
+- **Sample:** Chad approved the download at the Mac after source, purpose and size (562,694,329 B) were stated. 12 files fetched in Chrome from the Planetary Computer mirror 12:15:16–12:17:31 UTC; **11/11 data files byte-identical to USGS's published SHA-512** (checked in the page and again on the Mac). The mirror's MTL.json does not match USGS's bytes (values equal to MTL.txt); kept labelled, not used. Retained in Mac `_source-data/signals-landsat/` with `SHA256SUMS`, `fetch-log.json` (no tokens) and `check-rev1/` (trial pictures, run record).
+- **Measured:** one grid for all ten rasters; area has no fill or snow, 0.19 % cloud, 0.96 % shadow, 56 saturated pixels; surface temperature 283.4–334.0 K, median uncertainty 2.09 K; four 60 m WebP views 684,022 B in total; per-pixel numeric grids rejected (2.7 MB even at 120 m) in favour of eight named places from native 30 m values.
+- **Access:** no account, enquiry, purchase or recurring cost. USGS EROS login route not used; requester-pays AWS not used; the cloud workspace and the Mac's shell cannot reach these hosts, the browser can.
+- **Records:** `docs/concepts/SIGNALS-SECTION1-ASSESSMENT-AND-PROPOSAL.md` rev 1; evidence `reviews/evidence/2026-12-03-signals-section1-assessment/`; checklist rev 12 (L0–L5).
+- **Next:** GPT reviews rev 1; then Chad's decisions D1–D8. No build without his go.
+
+## 3 Dec 11:05 UTC (clock reading) — **Section 10 close-out: Mac mirror, Project and container** (records only)
+- **Mac mirror** (`~/Documents/Mother Earth`):
+  - synced to main `4534880` from a fresh GitHub clone in the Mac VM, preserve-first: 10 changed files preserved to `_sync-preserved/20261203T110057Z-signals10-closeout/`, then 63 files copied (10 changed, 53 new);
+  - **all 2,795 tracked files byte-equal** to main, checked with `cmp` after copying.
+  - The Mac checklist copy now reads rev 11. Only this STATUS.md changes after that, and it is re-mirrored the same way.
+- **Project:**
+  - knowledge **1,654,594 → 1,648,565 B** of 2,000,000;
+  - `claude/HANDOVER-SIGNALS.md` and `claude/concepts/SIGNALS-CHECKLIST.md` replaced in place;
+  - added `claude/reviews/2026-12-03-signals-solar-release-record.md` and `…-release-rc-review-gpt.md`;
+  - removed `claude/concepts/SIGNALS-SECTION4-ASSESSMENT-AND-PROPOSAL.md` (read first; rev 2, as in the repo).
+  - The current handover, checklist and close-out prompt are kept.
+- **Container:**
+  - no worktrees;
+  - scratch removed (`/home/claude/wk`, `results/s10`, `/tmp` test and RC logs, the outputs staging folders);
+  - static server stopped; working tree clean on main.
+  - `outputs/brand` and `outputs/watkins` are kept, because they back files sent in chat (their originals are on the Mac).
+- **Mac `_review/`:** only the Sun packets remain (Sun close-out held). The temporary `git-blob-sha256.txt` was removed.
+
+## 3 Dec 11:10 UTC (clock reading) — **SIGNALS section 10 closed out** (records only)
+- **Release confirmed live:**
+  - reviewed = approved = merged = deployed: `ece7f0f` → merge `112731a`, tree `640015fe…` equal;
+  - pinned verifier 106/106 again at close-out, 10:52:41–10:53:28 UTC (report `reviews/evidence/2026-12-03-signals-solar-live-verify-report-closeout.json`, `3bb04362…561e`);
+  - hub 0.6.25 untouched (10:52:42 UTC).
+- **GPT reviews filed unchanged at close-out, each sha-equal to its Mac original:**
+  - section 10 final RC review (PASS, completed before release; `cdf136c1…e935`). The release record and the earlier STATUS line are corrected;
+  - the logo preview review (`8b17ad26…5abf`) and preview r1 recheck (`981b35bd…924b`).
+- **GPT has checked both saved release reports** against the frozen manifest: consistent 106/106. That is a review of Claude's evidence, not a live check.
+- **Records updated:** checklist rev 11 (new section 10 table X0–X17; live-releases and current-handover lines corrected); START-HERE (pointer, lessons 3 Dec); HANDOVER.md pointer; release record §6; memory.
+- **Handover:** `reviews/2026-12-03-signals-handover-after-section10.md` (Project `claude/HANDOVER-SIGNALS.md`), superseding the section 6 handover.
+- **Cleanup so far** (details in the handover §9):
+  - branches `brand-ui` and `signals-solar-ui` deleted on GitHub and locally;
+  - Mac `_review/`: 9 packets, 44 files, 1,331,041 B removed (21 unique files archived first, verified);
+  - Downloads: 20 files, 4,713,602 B;
+  - `_sync-preserved`: 11 git-identical files, 2,259,564 B, pruned.
+  - The Mac mirror, Project and container results follow in the next entry.
+- **Next, on Chad's go only:** section 1 (Electromagnetic bands), a bounded Cape Town-area band comparison assessment; no build.
+
+## 3 Dec 10:39 UTC (clock reading) — **SIGNALS section 10, Solar frequencies, LIVE: merge `112731a` of candidate `ece7f0f` on Chad's Approve line; page only; hub unchanged**
+- Four hours of GOES-18 X-rays (NOAA NCEI science-quality XRS 1-minute v2-2-2) around the X5.1 flare of 11 Nov 2025, 08:00–12:00 UTC; both bands; five flare markers; GOES-19 in Sources only; imagery later (D5).
+- Chad accepted the caps: module 30,000 B (released 24,991 B), first open 50,000 B (released 41,246 B, 2 requests).
+- Reviews: assessment rev 1 REVISE → rev 2 PASS; preview `f2dacab` REVISE R1 (late module load after leave) → r1 `048040c` PASS; RC `ece7f0f` GPT final review **PASS, completed before release** (filed afterwards at close-out, unchanged: `reviews/2026-12-03-signals-solar-release-rc-review-gpt.md`, `cdf136c1…e935`); Chad approved the exact candidate. *(This line first said no final review existed; corrected at close-out.)*
+- Pre-freeze NOAA recheck 10:18 UTC: all three source files byte-identical, v2-2-2 only.
+- Release: main `3a1f4e9` confirmed; merge tree equals the candidate's; pushed at 10:33:43 UTC.
+- Live: pinned verifier (`a65c21f4…b579`, loaded from the live site and sha-checked in the page) **106/106** at 10:35:16–10:36:01 and again at 10:36:15–10:36:54 UTC; **both full reports filed** byte-identical to the in-page JSON (run 1 `45423c85…a218`, run 2 `9128faae…79c4`). Live functional check: section 10 opens to ready, five markers, 10:04 readout X5.1.
+- Served comparison in force: `reviews/evidence/2026-12-03-signals-solar-manifest.json` (106 files). Rollback `git revert -m 1 112731a`.
+- Record: `reviews/2026-12-03-signals-solar-release-record.md`.
+
+## 3 Dec 04:54 UTC (clock reading) — **Mother Earth logo and favicon LIVE: merge `3b92cf5` of candidate `c1bd7fa` on Chad's Approve line; page only; hub unchanged**
+- Day and night mark beside the heading on all eight pages: 32 px; the heavier small mark at 24 px up to 480 px; hidden at 721–960 px (D1) and below 430 px on the six clocked pages (R1). Plus `favicon.ico`, an SVG favicon and an Apple touch icon in `assets/brand/`. `style.css?v=202612311200`.
+- Reviews:
+  - GPT preview `a838e60`: REVISE R1 (fallback-font heading clipping on narrow clocked pages);
+  - revised `b3dbcd1`: PASS;
+  - RC `c1bd7fa`: PASS, filed unchanged as `reviews/2026-12-03-brand-ui-release-rc-review-gpt.md` (`47643885…45b7`, equal to the Mac copy).
+- Release: main `0172b2d` reconfirmed at 04:49:14 UTC; merge tree `f3b1da7d…` equals the candidate's tree; pushed at 04:49:22 UTC.
+- Live checks with the pinned verifier (`82c2c4ed…a6b1`, sha checked in the page): **103/103** at 04:50:48–04:51:29 and again at 04:52:05–04:52:36 UTC. Run 2's full report is filed byte-identical (`f877c731…5084`); run 1's full report was not kept, only its summary. Short live functional check passed.
+- Served comparison in force: `reviews/evidence/2026-12-03-brand-ui-manifest.json` (103 files, `646a8048…daf8`). Rollback `git revert -m 1 3b92cf5`.
+- Record: `reviews/2026-12-03-brand-ui-release-record.md`.
+- Same day, outside the repo (private, Mac): Watkins application sent by Chad to the New Bedford Whaling Museum at 05:42 SAST, for seven cuts for SIGNALS section 5. Awaiting a reply; no permission assumed. Log: `research/signals-correspondence/2026-12-03-watkins/CORRESPONDENCE-LOG.md` on the Mac (not in this repository).
+
+# 2 Dec 2026
+
+## 2 Dec 16:14 UTC (clock reading) — **SIGNALS section 6 close-out completed against Chad's close-out note; GPT's closing additions folded in** (records only)
+- **Check against Chad's close-out note:** all items done. One gap found and fixed: the root `HANDOVER.md` pointer list stopped at section 4 (section 5's close-out also missed it); a section 6 pointer (which also records section 5) is added.
+- **GPT's closing additions** (relayed by Chad in chat; no file provided, none filed):
+  - Claude's live checks are distinguished from GPT's pre-release review; GPT has not checked this release live.
+  - Next SIGNALS work: section 1 and/or section 10, the better verified first. The new thread recommends a bounded assessment and starts nothing.
+  - **Testing workflow change** (Chad raised the time and thread-space cost; GPT agrees): selected tests, not blanket sweeps. Animals functional checks only when Animals or its dependencies change. No automatic extension of the Animals preservation pins. Reuse unchanged evidence. Broader packs only with a stated reason. Keep tests and disclose carried failures. A small test-only separation may be proposed later; it is not a prerequisite.
+  - The Animals branches stay parked for the separate IUCN decision, unrelated to Signals testing; private Sun B stays out of scope.
+  - GPT's reviewer-thread handover follows after the new Claude thread confirms its starting state.
+- **Records:** START-HERE §2 standing testing rule and the section 6 pointer's Next; the handover's bottom line, §4, §8, §10 and §11 (opening message rewritten); checklist rev 10 marks sections 1 and 10 as next candidates; root `HANDOVER.md` pointer.
+
+## 2 Dec 16:08 UTC (clock reading) — SIGNALS section 6 close-out: Mac mirror, cleanup and Project results (records only)
+- **Mac mirror** from main `01fe413`, preserve-first: 2,719 tracked files (2,640 equal, 10 updated, 69 new); **0 mismatches after**. The 10 preserved old copies all matched git blobs, so their preserve folder (2,444 KB) was pruned. `_sync-preserved`: 112 files checked against all 6,626 git blobs; only those 10 matched; **102 unique kept**. This commit's STATUS is mirrored after it.
+- **Project:** added the section 6 release record and GPT's release review; replaced `claude/HANDOVER-SIGNALS.md` (now the section 6 handover) and `claude/concepts/SIGNALS-CHECKLIST.md` (rev 10); removed `claude/reviews/2026-12-02-signals-seismic-ui-preview.md`, `…-ui-preview-r1.md` and `…-ui-preview-review-gpt.md` (each read first; all in git). Knowledge **1,658,526 → 1,653,907 B** of 2,000,000.
+- **Memory:** the SIGNALS area note records section 6 live and closed (P1, P2, Approve line, no blanket sweeps, no next chunk named).
+- **Container:** worktrees (`/tmp/rc6tree`, `/tmp/rc6am`, `/tmp/rc6main`), logs, scripts and staged uploads (116 MB) removed; the static server stopped; the tree clean. **Mac VM:** the clones and temporary lists removed.
+- **Kept on purpose:** all `_source-data` (including `signals-seismic/`), `_preserved` (new: the `e3fb685` bundle and the section 6 packet-notes archive), GPT's five section 6 review files, and nine other-workstream branches.
+
+## 2 Dec 16:07 UTC (clock reading) — **SIGNALS section 6 close-out: records, branches, Mac cleanup** (records only)
+- **Live re-verified** 99/99 at 15:59:06–15:59:50 UTC (pinned verifier, run unchanged); hub 0.6.25 at 16:00:14 UTC. GPT files: 5/5 section 6 reviews sha-equal to the Mac copies.
+- **Records:** handover `reviews/2026-12-02-signals-handover-after-section6.md` (supersedes the section 5 handover, kept); checklist rev 10 (E15–E18); START-HERE section 6 pointer and nine lessons; release record §6 close-out addendum.
+- **Pre-amend sweep commit `e3fb685`** (never pushed) preserved: `~/Documents/Mother Earth/_preserved/signals-seismic-sweep-e3fb685.bundle` (`e069e323…42b8`, verified on the Mac).
+- **Branches:** `signals-seismic-ui` (`f5d77c5`) and `signals-seismic-assess` (`51fb612`) deleted on GitHub (branches page) and locally, both in main. Nine other-workstream branches kept (handover §9).
+- **Mac Downloads:** 7 files (633,558 B) removed, each sha-equal to `_source-data/signals-seismic/SHA256SUMS` (6/6 pass).
+- **GPT folder:** 5 section 6 packet folders (114 files, 5,272,530 B) removed; 104 matched git blobs; the 10 unique notes archived in `_preserved/gpt-packets-signals6-2026-12-02-unique-files.tgz` (7,685 B, `96663d9e…a1dd`, verified 10/10). GPT's 5 review files kept.
+- Mac mirror, `_sync-preserved`, Project and container results: next entry.
+
+## 2 Dec 16:01 UTC (clock reading) — **SIGNALS section 6 (Seismic frequencies) LIVE: merge `6b6ec58` of candidate `6aa7ce4` on Chad's Approve line; page only; hub unchanged (0.6.25).**
+- **GPT release review: PASS**, filed unchanged: `reviews/2026-12-02-signals-seismic-release-rc-review-gpt.md` (`9b427cf4…6a3f`, equal to the Mac copy).
+- **Chad (his own line):** "Approve: release SIGNALS section 6, page only, by merging candidate 6aa7ce4718e30cebb9e7710578adb8430e03ec27 and pushing main." No hub deployment; no further blanket sweeps.
+- **Merge:** main reconfirmed `48dd5a8` at 15:51:30; merge `6b6ec58` (`--no-ff`, parents `48dd5a8` + `6aa7ce4`), **tree `d3157bca…` equal to the candidate's**; pushed, seen at 15:51:37. Records merge `b2c3e07` (branch records `f5d77c5`; no page file).
+- **Live:** pinned verifier fetched live (200, 13,348 B, `719bdb7d…5916`) and run unchanged: **99/99** at 15:53:50–15:54:28 and again **99/99** at 15:59:06–15:59:50; manifest gate true (`d66b56a2…9619`). Report `reviews/evidence/2026-12-02-signals-seismic-live-verify-report.json`.
+- **Functional (real clicks):** nothing fetched before Open; Open = 5 requests, ready; full ×800 Play/Stop; excerpt +1 request, volume 0.3 inherited, 01:28:40 → 01:38:00; counts +1 request, labelled; −200 to −60 dB legend and pooled-pixel readout; one player across sections 4/5/6; Sources `#signals-seismic`.
+- **Live finding (carried, checklist E13):** after a natural end the status line keeps "Playing the …" (wording only).
+- **Record:** `reviews/2026-12-02-signals-seismic-release-record.md`; checklist rev 9; START-HERE live line; REGISTER header live. Rollback `git revert -m 1 6b6ec58`.
+
+## 2 Dec 15:39 UTC (clock reading) — **SIGNALS section 6 release candidate for GPT release review: `6aa7ce4` (payload `9ccf1f4` + Animals-suite maintenance). `signals-seismic-ui`. Page only; not merged, not deployed; no hub change; no acquisition.**
+- **GPT preview r1 recheck** (PASS; R1–R3 closed, P1 complete) filed unchanged: `reviews/2026-12-02-signals-seismic-ui-preview-r1-recheck-gpt.md` (`856c8ece…8593`, equal to the Mac copy). **Chad (his own lines):** P2 accepts the 55,000 B module cap; the 210,000 B first-open cap retained; go: RC with Animals pins, manifest, pinned verifier and full affected checks; no merge or deployment.
+- **Payload `9ccf1f4`:** REGISTER entry completed (release candidate, not live; inputs and derivatives with full sha256; CC BY 4.0; yearly review); Sources Files paragraph; served manifest **99 paths** (`d66b56a2…9619`); pinned verifier (`719bdb7d…5916`; dry run 99/99, one-byte tamper caught). Module, assets, `signals.html` and builder byte-identical to the passed preview.
+- **Animals suite `6aa7ce4`:** `seOff` applied first; 13bf/13bg/13bh; six `se-` breaks; `sd-signals-shell-edited` made unique (amended once from `e3fb685`). On `6aa7ce4`: **390/0**; section-13 breaks **100/102** (the two stale definitions carried since S14).
+- **Sweep** (frozen tree, 13:58–15:16; amended re-run 15:18–15:30; main baselines 15:31–15:36): section 6 UI 71/0 with 24/24 breaks, targeted 53/0 with 7/7; builder `--check` OK and 23/0; all other affected suites pass except the six baseline exceptions with FAIL lines identical on main and tides-ui T1a by design. Logs `reviews/evidence/2026-12-02-signals-seismic-rc/review-logs.tgz` (`bd9e45ac…0e3b`).
+- **Sizes:** module 51,657 B (≤ 55,000); first open 199,668 B (≤ 210,000); `signals.html` +2,660 B.
+- **Record:** `reviews/2026-12-02-signals-seismic-release-rc.md`; checklist rev 8. Production needs Chad's own Approve line naming `6aa7ce4`.
+
+## 2 Dec 13:41:50 UTC (commit time of `fe304c4`; the heading first said 13:50, not a clock reading — corrected) — **SIGNALS section 6 preview r1 for GPT recheck (answers GPT's preview REVISE R1–R3 and small corrections; Chad's P1 −200 to −60 dB). `signals-seismic-ui`. Page only; not merged, not deployed; no hub change; no acquisition.**
+- **GPT preview review** (REVISE) filed unchanged: `reviews/2026-12-02-signals-seismic-ui-preview-review-gpt.md` (`767ded4b…d14d`, equal to the Mac copy). **Chad (his own lines):** P1 −200 to −60 dB; rebuild from underlying PSD; keep measurements and audio; address R1–R3 and the small corrections with targeted tests failing on the current preview; no production action.
+- **Targeted tests first:** `phase1/signals-seismic-targeted.test.cjs` on preview `f526aff`: 23 of 53 fail (T1 excerpt ownership, T6 pending Play, T2 pooled readout/colour at DPR 1/2 and 600 px, T3 UTC carry, T4 read cap); builder R2 check fails on `f526aff` assets (25 minutes' winners differ). Evidence `reviews/evidence/2026-12-02-signals-seismic-ui-preview-r1/`.
+- **Fixed:** R1 jobs own pending media (synchronous cancel, adopt only if current, remaining deadline; Play disabled while an excerpt is pending); R2 per-minute winner from unrounded PSD (summary carries dB; page checks consistency only); R3 drawing max-pools rows and columns and the pointer reads the drawn pixel's winner with its extent (keyboard stays per cell, labelled); UTC rounding with carries; streamed body cap; Sources/REGISTER dataselect vs AWS wording; legend ticks from the range.
+- **Results:** targeted 53/53 (7 targeted breaks fail it); `signals-seismic-ui` 71/71 (final sweep 24/24; first r1 sweep missed `no-volume-inherit` (pattern now twice) and `opt-no-cancel` (ownership masked it) — break pattern fixed and check 15c added, then full re-run); builder tests 23/23; `--check` byte-identical; regressions 66/86/108/3,886 pass; SRI key 202612021600. Audio byte-identical. Grid 74,997 B, data 23,712 B; first open 199,668 B in 5 requests.
+- **For Chad (P2 at RC):** module 51,657 B; provisional cap raised 50,000 → 55,000 B.
+- **Record:** `reviews/2026-12-02-signals-seismic-ui-preview-r1.md`; checklist rev 7.
+
+## 2 Dec 12:18:50 UTC (commit time of `f526aff`; the heading first said 12:40, which was not a clock reading — corrected) — **SIGNALS section 6 (Seismic frequencies) branch preview for GPT review: `signals-seismic-ui`. Page only; not merged, not deployed; no hub change; no account or provider contact.** (page: none live; SIGNALS thread)
+- **GPT's assessment rev 2 recheck** (PASS, R1–R4 closed) filed unchanged: `reviews/2026-12-02-signals-section6-assessment-rev2-recheck-gpt.md` (`e3f0c144…fb93`, equal to the Mac copy).
+- **Chad's go (2 Dec, his own lines):** section 6 branch preview with the recommended choices (padded 01:05–02:25 window announced first; central samples verified; velocity default + labelled counts; specified filter; 102.4 s / 25.6 s; three spectra; labelled predicted arrivals; full ×800 + separately labelled P excerpt; sound level accepted; separate lazy module; one player across 4/5/6). No merge, deployment, hub change, account or contact.
+- **Padded acquisition** (announced): 200,704 B miniSEED (`0ca4c4b8…cc79`) and 12,238 B StationXML, 11:19:50–11:20:01 UTC, retained in Mac `_source-data/signals-seismic/` (SHA256SUMS 6/6). **Central 72,000 samples identical to the retained hour**; StationXML equal apart from Created/ModuleURI. Interior processing difference 2.7e-5 (RMS ratio); peaks ≤ 0.0002 %; the 24 of 99,918 interior grid cells differing > 0.1 dB are low-frequency edge ringing of the unpadded hour. No material discrepancy.
+- **Built:** `phase1/signals/build_seismic.py` (strict pins and checks; audio checks fail the build; `--check` byte-identical), `test_build_seismic.py` 21/21, `signals-seismic.js` (45,661 B, SRI key 202612021510), `assets/signals/seismic/` (6 assets + SOURCE), `signals.html` (entry 6 live, section, loader), `sources.html #signals-seismic`, REGISTER; `signals-ui` 1e and `signals-sound-ui` 1c maintained for `#seismic`.
+- **Tests:** `signals-seismic-ui` 68/68; final sweep 24/24 breaks fail it (first sweep found 5 uncaught; checks 1h, 9f, 14c, 19, 20 added and the not-live check narrowed, then the full sweep re-run); regressions signals-ui 66, signals-sound-ui 86, signals-animals-ui 108, signals-nav 3,886 — all pass. First open 196,271 B in 5 requests.
+- **For Chad (P1, display):** at −200 to −80 dB the above-range cells cover 8.0 % of the displayed area (the surface-wave band); −200 to −60 measured at 0.64 %. Preview keeps the reviewed range pending his choice after GPT.
+- **Record:** `reviews/2026-12-02-signals-seismic-ui-preview.md`; evidence `reviews/evidence/2026-12-02-signals-seismic-ui-preview/`; checklist rev 6. Animals pins, manifest and verifier are RC work.
+
+## 2 Dec 11:10 UTC (clock reading) — **SIGNALS section 6: assessment rev 2 for GPT recheck (answers GPT's REVISE R1–R4). Branch `signals-seismic-assess`. Nothing built, merged or deployed; no hub change; no new acquisition.** (page: none; SIGNALS thread)
+- **GPT review of rev 1** filed unchanged: `reviews/2026-12-02-signals-section6-assessment-review-gpt.md` (`e5792237…943f`, equal to the Mac copy). Feasibility PASS; REVISE. Its independent Steim-2 decode agrees on all 72,000 samples, times, continuity and flags; it could not rerun ObsPy. Chad relayed: keep the event and station; address R1–R4; no build; audio stays his choice after listening.
+- **R1:** spectrogram corrected to conventional one-sided PSD (rev 1 was 3.01 dB low); checked by Parseval (≤ 4.4e-15) and an independent rfft (≤ 1.1e-15) at both window lengths, on velocity and a seeded validation signal; Welch vs manual ≤ 1.2e-10 in 0–8 Hz; deliberate break `missing-psd-factor` exits non-zero.
+- **R2:** pre-filter zones stated (rejected / transition / unity); real displayed edges for 51.2 s (0.00977–7.998 Hz; 0.008–0.00977 unresolved) and 102.4 s (0.00488–8.0029 Hz; edge cells into transitions); peaks worded as peaks of the processed recording.
+- **R3:** +1.09 s is an association check only; absolute UTC accuracy not established; timing quality 100 is a reported field; M = merged.
+- **R4:** strict input assertions in the script; baseline moved outside the taper (in-taper was 0.40–0.70 dB lower); taper-length sensitivity ≤ 0.0001 % (peaks), ≤ 0.0023 dB (bands); padded-window contract, asset, failure/lifecycle and audio contract specified; P excerpt measured (0.70 s at ×800, 7,721 B, +30.89 dB vs full file); FLAC decode exact, ≤ 0.5 LSB, no clipping.
+- **Record corrections:** authentication scoped to dataselect (AWS bucket lists II, anonymous); NSF NGF acknowledgement wording; primary URLs; stage 4 described as a DIGITAL Coefficients stage (67 numerators); request inventory reconciled (first open 6 requests).
+- **Records:** assessment rev 2 (decisions D1–D10; D5 now recommends 102.4 s windows); script rev 2; evidence `reviews/evidence/2026-12-02-signals-seismic-step1-rev2/` (JSON `b8981a5b…24bc`; two runs byte-identical; figure; 11 trials; break JSON); rev 1 evidence kept; checklist rev 5.
+
+## 2 Dec 10:40 UTC (clock reading) — **SIGNALS section 6 (Seismic frequencies): assessment rev 1 for GPT review. Branch `signals-seismic-assess`. Nothing built, merged or deployed; no hub change; no account, token or provider contact.** (page: none; SIGNALS thread)
+- **Orientation (10:07–10:09 UTC):** main `48dd5a8`, clean tree; reviewed verifier (`2c85a767…60a2`) fetched live, pin-checked, run unchanged: manifest gate true (`54f9ac44…2ae0`), **91/91**, 10:07:21–10:07:58 UTC. Hub `collector_version` 0.6.25 at 10:08:40 UTC; `/status` shows `opensky-bbox` and `firms:recovery` down and `ships` degraded, as in earlier readings (untouched).
+- **Chad's go (2 Dec, his own line):** the section 6 docs-only assessment with small sample acquisition (state source, purpose and size before each download); no build, account, provider contact, merge, deployment or hub change.
+- **Sample** (Chad told before acquisition): EarthScope dataselect miniSEED II.SUR.00.BHZ 2023-02-06 01:15–02:15 UTC (155,648 B, `07935432…ae4b`; a repeat fetch was byte-identical), StationXML response (12,238 B), USGS ComCat us6000jllz (90,716 B) and the M≥5 sequence list (6,366 B); retained in Mac `_source-data/signals-seismic/` with `SHA256SUMS`, `fetch-log.json`, `CHECKPOINTS.md`.
+- **Findings:** anonymous access works today; EarthScope requires an account for data from 15 Dec 2026 (metadata stays anonymous); irisws-audio/timeseries and fdsnws-availability are retired. Network II: CC BY 4.0 under EarthScope's 12 Jun 2025 licence (no II-specific licence found). Trace: no gaps, timing quality 100, clock locked, peak 64 % of 2^23; response stages consistent with the sensitivity (0.99993; evalresp 1.000001). Corrected velocity peak 0.94 mm/s at 02:01:12. STA/LTA P +1.09 s against iasp91. The M6.7 aftershock P (predicted 01:39:32.9; trigger 01:39:36.8) overlaps 1.4 min after the mainshock's S.
+- **Trial costs:** grid PNG 77,029 B; waveform envelope 28,800 B; spectrum 36,922 B; FLAC about 20.3 KB per speed. With one gain the P waves sit at −44.5 dBFS RMS vs −16.3 for the surface waves (audio decision D7).
+- **Records:** `docs/concepts/SIGNALS-SECTION6-ASSESSMENT-AND-PROPOSAL.md` rev 1 (decisions D1–D10); `phase1/signals/seismic_step1_check.py`; evidence `reviews/evidence/2026-12-02-signals-seismic-step1/` (check JSON `c52f08c2…d829`, figure, trials; re-run byte-identical); checklist rev 4 (E0–E4).
+- **Mac Downloads:** four `sig6-*` files and one duplicate miniSEED kept until close-out (all sha-equal to the retained copies).
+
+## 2 Dec 10:10 UTC (clock reading) — SIGNALS section 5 close-out: Mac mirror, cleanup and Project results (records only)
+- **Mac mirror** from main `6bfd970`, preserve-first: 2,650 tracked files (2,527 equal, 10 updated, 113 new); **0 mismatches after**. The 10 preserved old copies all matched git blobs, so their preserve folder (2,376 KB) was pruned. `_sync-preserved`: 103 files checked against all 6,517 git blobs; 1 (an empty log) matched and was removed; **102 unique kept**. This commit's STATUS is mirrored after it.
+- **Branches:** deleted on GitHub (branches page) and locally: `signals-animals-ui` (`89e5fb6`) and `signals-animals-assess` (`bb1ecf0`), both in main; the review ref `review-signals-animals-sweep-1d01688` (`1d01688`) after its bundle was retained in `_preserved/` (sha `bd0895bc…c884`, rechecked). Nine other-workstream branches kept (handover §9).
+- **Mac Downloads:** 29 `sig5-*` files (5,456,858 B) removed, each sha-equal to `_source-data/signals-animals/SHA256SUMS` (29/29 pass).
+- **GPT folder:** 6 section 5 packet folders (28 files, 12,472 KB) removed. The 12 unique notes are archived in `_preserved/gpt-packets-signals-2026-12-02-unique-files.tgz` (4,700 B, `e393fb82…7886`, verified). GPT's 6 review files kept.
+- **Project:** removed `claude/reviews/2026-12-02-signals-animals-ui-preview.md`, `…-ui-preview-r1.md`, `…-ui-preview-review-gpt.md` and `…-release-rc-r1.md` (each read first; all in git). `claude/HANDOVER-SIGNALS.md` and `claude/concepts/SIGNALS-CHECKLIST.md` were replaced, and the release record updated. Knowledge **1,633,329 → 1,623,268 B** of 2,000,000.
+- **Container:** worktrees and scratch removed; the static server stopped; the tree clean. **Mac VM:** the mirror clone and temporary lists removed.
+
+## 2 Dec 09:51 UTC (clock reading) — **SIGNALS section 5 close-out: live re-verified 91/91; records; hub 0.6.25 untouched** (records only)
+- **Live re-verification:** the pinned verifier, fetched live and run unchanged, 09:50:30–09:51:08 UTC: manifest gate true (`54f9ac44…2ae0`), 91/91, bad none. Hub `collector_version` 0.6.25 at 09:51:35 UTC.
+- **GPT after release** (relayed by Chad, no file): read the release report, but did not verify the live release independently. Its next-work proposal: the section 6 seismic assessment (handover §10).
+- **GPT files:** all six section 5 reviews are filed, and each sha is equal to the Mac copy (checked at close-out).
+- **Records:** checklist rev 3 (section 5 rows A0–A13); START-HERE section 5 pointer and nine lessons; release record §7 addendum; handover `reviews/2026-12-02-signals-handover-after-section5.md`.
+- Cleanup and Mac mirror results: next entry.
+
+## 2 Dec 08:46 UTC (clock reading) — **SIGNALS section 5 (Animal calls) RELEASED: merge `42fe011` of `302a370` on Chad's own Approve line; page only; hub unchanged. Verified 91/91 live.** (page: signals.html, sources.html; SIGNALS thread)
+- GPT's release review (REVISE, one reproducibility hold) was answered by publishing the original sweep freeze (`review-signals-animals-sweep-1d01688`) and a bundle. GPT's R1 recheck PASS is filed unchanged (`7bca18c1…3892`).
+- Main `aae04b0` was unchanged before the merge, and the merge tree equals the candidate's. Live verifier (fetched, pin-checked, run unchanged): manifest gate true, 91/91, at 08:34:10–08:34:51 UTC.
+- Live functional look: nothing loads before a choice; 3 requests on the first choice; Play and Stop; the 6× version with the volume carried (0.3); one player both ways with section 4; B, C and D load (C's corrected winner); the Sources section and its link.
+- Record: `reviews/2026-12-02-signals-animals-release-record.md`. Merged branches `signals-animals-ui` and `signals-animals-assess` deleted; the review ref is kept until close-out.
+
+## 2 Dec 08:05 UTC (clock reading) — **SIGNALS section 5 (Animal calls) RELEASE CANDIDATE for GPT release review: `signals-animals-ui` at `302a370dc55b6d79c777c77f10bc1bb8e8dffb53`. Page only; not merged, not deployed; no hub change.** (page: none live; SIGNALS thread)
+- **Chad (2 Dec, his own line):** accepts P1 (corrected 4 kHz blue-whale playback) and P2 (a 55,000 B module cap); go for the RC from passed preview 21d7d7c. No merge, deployment or hub change.
+- GPT's preview r1 recheck (PASS) filed unchanged (`reviews/2026-12-02-signals-animals-ui-preview-r1-recheck-gpt.md`, 75444ce2…, equal to the Mac copy).
+- Payload `7980d84`: the Sources section `#signals-animals` with its shortcut; the REGISTER entry; manifest 91 paths (sha 54f9ac44…); pinned verifier (dry run 91/91, tamper caught). Candidate `302a370`: narrow Animals pins (SA_MAIN/SA_PARENT, 13bc–13be, six sa-* breaks); the section-4 break `sd-sources-claim` was made unique.
+- Affected sweep: signals-animals-ui 108/0 with 23/23 breaks; builder 25/0 and `--check` OK; animals-tab-ui 378/0 with 94/96 section-13 breaks (the 2 stale ones as before); all other affected suites pass, or match main exactly (tides T1a by design).
+- Record: `reviews/2026-12-02-signals-animals-release-rc.md`. Production waits for GPT's release review and Chad's own Approve line naming `302a370`.
+
+## 2 Dec 05:50 UTC (clock reading) — **SIGNALS section 5: branch preview r1 for GPT recheck (answers GPT's preview REVISE R1–R4 and wording corrections). `signals-animals-ui`. Page only; not merged, not deployed; no hub change; no acquisition.** (page: none live; SIGNALS thread)
+- GPT preview review (REVISE) filed unchanged: `reviews/2026-12-02-signals-animals-ui-preview-review-gpt.md` (sha256 15aa2d05…, equal to the Mac copy). Chad relayed it with his REVISE.
+- Fixed:
+  - R1: the duplicate ×2 interpolation gain (+6.02 dB) is removed, with end-to-end gain, image, length and clipping gates; both blue whale playback files rebuilt.
+  - R2: the volume is applied to every audio element at creation and at every switch.
+  - R3: the 6× load is owned, cancellable and intent-checked; a stale play() rejection is silenced.
+  - R4: summary winners are chosen by unquantized PSD, pinned, and checked in the browser.
+  - The wording corrections (normalisation, the tested-Chromium scope, image suppression, shell costs).
+- Module 54,829 B (GPT's suggested cap is 55,000 B); all four + 6× + module 1,195,942 B.
+- Tests: suite 108/0, 23/23 breaks, builder 25/0. Record: `reviews/2026-12-02-signals-animals-ui-preview-r1.md`.
+- **P1/P2 remain Chad's decisions** (GPT recommends yes to both, with a 55 KB cap). The listening check is offered.
+
+## 2 Dec 04:48 UTC (clock reading) — **SIGNALS section 5 (Animal calls) branch preview ready for GPT review: `signals-animals-ui`. Page only; not merged, not deployed; no hub change; no additional acquisition.** (page: none live; SIGNALS thread)
+- **Chad's go (2 Dec, his own line):** build the section 5 branch preview per assessment rev 2, adopting GPT's D1–D9 recommendations and recheck build notes; all four recordings; relative levels; original plus NOAA's 6×; the specified 8 kHz humpback derivative; no detection overlays; separate lazy module; preserve section 4; one player across both; branch from fresh main.
+- **GPT's rev 2 recheck** (PASS for the assessment; three build notes) filed unchanged: `reviews/2026-12-02-signals-section5-assessment-rev2-recheck-gpt.md` (`33e3dec5…bf71`, equal to the Mac copy).
+- **Built:** `signals-animals.js` (52,533 B, lazy, SRI key 202612020600), ten assets in `assets/signals/animals/` (`build_animals.py`, `--check` byte-identical), section 5 shell + loader in `signals.html` (+3,145 B). Section 4 code, shared CSS and other pages unchanged.
+- **Tests:** `signals-animals-ui` 98/0 with 18/18 breaks caught (stale-adopt via the abort check; see record §6); `test_build_animals.py` 17/0; regressions `signals-sound-ui` 86/0, `signals-ui` 66/0, `signals-nav` 3,886/0 (catalogue checks 1c/1e maintained to include `#calls`). Animals suite pin move is RC work.
+- **Measured and flagged for Chad:** **P1** Chromium refuses audio at 2,000 samples/s (FLAC, WAV, Web Audio); blue-whale and NOAA 6× playback copies are doubled to 4,000 samples/s with a gated filter (flat to 950 Hz, ≤ −89.7 dB from 1 kHz), spectrogram still from NOAA's 2 kHz; +45,756 B. **P2** module 52,533 B vs the 30,000 B estimate. All four + 6× + module: 1,217,861 B, 10 requests.
+- **Record:** `reviews/2026-12-02-signals-animals-ui-preview.md`; evidence `reviews/evidence/2026-12-02-signals-animals-ui-preview/` (logs, screenshots, python-env). Not verified: other engines, phones, Safari/iOS, screen readers, listening by a person.
+
+## 2 Dec 03:38 UTC (clock reading) — **SIGNALS section 5: assessment rev 2 for GPT recheck (answers GPT's REVISE R1–R4, N1–N3). Branch `signals-animals-assess`. Nothing built, merged or deployed; no new download.** (page: none; SIGNALS thread)
+- **GPT review of rev 1** filed unchanged: `reviews/2026-12-02-signals-section5-assessment-review-gpt.md` (sha256 `5b50c23c241b029ed40b2d134a1c91fa8da79e189478d7da69504672e0e1fb8f`, equal to the Mac copy). REVISE before a build go; NOAA route viable; GPT reproduced every numerical result and verified 29/29. Chad relayed GPT's D1–D9 recommendations (all four recordings; relative levels; NOAA 6×; 8 kHz humpback; no marks; rounded location; separate module; shared axis); choices remain Chad's after the recheck.
+- **R1:** rev 1's size estimator (time filling, invented rows) withdrawn; display contract defined (real STFT cells, bin-union rows with max-pooling, no-cell edges, band states incl. "not in NOAA's clip" vs "removed by Mother Earth's resampling", quality indicators, codes 0/1/2–162/255, 163–254 refused); honest grids measured 156,210 B.
+- **R2:** peaks −9.997/−9.999/−9.999 dBFS reported as consistent with normalisation (procedure undocumented); 6× gain an estimated RMS ratio (21.45/21.20 dB); 6× represents original ≤ ~166.7 Hz; humpback filter specified (601-tap Kaiser β 8.6, fc 3.8 kHz; −61.3 dB at 4 kHz; ripple 0.0004 dB) and measured (mean-square −0.091 %; FLAC 383,639 B); scipy default (−6 dB at 4 kHz) not proposed.
+- **R3:** check script rev 2 pins all 29 objects + PAD policy and asserts the metadata relied on; evidence `reviews/evidence/2026-12-02-signals-animals-step1-check-rev2.json` (`4e6c2930…9c99`); rev 1 evidence kept.
+- **R4:** exact files, assets, builder, module/loader (one player across sections 4 and 5 with no change to `signals-sound.js`), Sources, REGISTER, Animals maintenance, manifest; budgets (all four + 6× + module 1,149,578 B, 10 requests); acceptance and 18 deliberate breaks.
+- **N1:** Mac verification of all 29 ran once after all fetches (03:14:05 UTC), not per file before each next fetch; appended to the Mac `CHECKPOINTS.md` (now sha256 `434f1679…4c19`). **N2:** Watkins and Orcasound enquiries sent by Chad (relayed in GPT's review), replies pending, no permission assumed. **N3:** wording.
+
+## 2 Dec 03:19 UTC (clock reading) — **SIGNALS section 5 (Animal calls): docs-only assessment rev 1 for GPT review, branch `signals-animals-assess`. Nothing built, merged or deployed; no hub change.** (page: none; SIGNALS thread)
+- **Chad's go (2 Dec, his own line):** "Go: download the bounded 29-file NOAA assessment set, approximately 5.5 MB, with exact paths, per-file checkpoints and hash checks. Address GPT's timing, identification, playback/bandwidth and location qualifications in the assessment. No build, merge, deployment or additional acquisition." GPT's four qualifications reached Claude only as this relay; **no GPT file was provided** (GPT folder checked).
+- **Source:** NOAA SanctSound exemplar sound clips (`noaa-passive-bioacoustic/sanctsound/products/sound_clips/`, 288 WAV), anonymous, NOAA PAD open-data policy (as section 4). Clip names carry NOAA's label; no per-clip method is published, so each label is checked against NOAA's detection product for the same deployment.
+- **Recommended:** A blue whale (MB01_01, 23 Nov 2018, 60 s; NOAA call detections at −0.864 s and +51.36 s), B humpback song (CI02_04, 25 Feb 2020, 35.3 s; analyst day present), C plainfin midshipman chorus (CI01_05, 7 Jun 2020, 5.2 s; inside the logged chorus 03:48–11:10), D dolphins, species not identified (CI01_03, 4 Sep 2019, 5.0 s; automated detector hour 06 present; optional).
+- **Findings:** NOAA normalised B, C, D to −10.00 dBFS peak and added +21.45 dB to its 6× blue whale file (resample 1/6, r 0.9945), so **levels are relative only**. Blue whale call energy 39–50 s vs detection at 51.36 s: **offset unexplained**. Portal places the dolphin clip at Santa Barbara Island; NCEI metadata puts CI01 off north Santa Rosa Island. Watkins excluded (no reposting); Orcasound CC BY-NC-SA not proposed; MBARI CC BY fallback.
+- **Retained sample:** Mac `_source-data/signals-animals/` (29 files, 5,456,858 B, fetched 03:10:13–03:11:36 UTC in the pane; NOAA MD5 and sha256 checked for every file; re-saves of two files recorded; `CHECKPOINTS.md`, `SHA256SUMS`, `fetch-log.json`). Not in git. Downloads copies (`sig5-*`) stay until close-out cleanup.
+- **Costs (not built):** audio 963,735 B lossless (A + NOAA 6× + B at 8 kHz + C + D); grids ≈ 216 KB estimated; per-recording lazy load, largest opening ≈ 482 KB.
+- **Reproduction:** `phase1/signals/animals_step1_check.py`; output `reviews/evidence/2026-12-02-signals-animals-step1-check.json` (`8e582a8f…01f8`).
+
+## 2 Dec 02:57 UTC (clock reading) — **SIGNALS section 5 (Animal calls): docs-only assessment started on Chad's go, branch `signals-animals-assess` from main `aae04b0`.** (page: none; SIGNALS thread)
+- **Orientation (1 Dec, this thread):** main `aae04b0` by `git ls-remote` at 16:43 UTC, clean tree; `7e2cc53` in its history and nothing served changed after it. Reviewed verifier (`35041c99…7337`, 10,725 B) fetched live and run unchanged in the browser pane 16:44:28–16:45:47 UTC: manifest gate true (12,149 B, `00cf2804…89cf`), **80/80, 0 bad**. Hub `/status` `collector_version` 0.6.25 at 16:44 UTC. Mac folders (Mother Earth, ChatGPT/Mother Earth, Downloads, ~/mother-earth) granted this session on Chad's approval.
+- **Records correction (appended, not rewritten):** the previous entry "1 Dec 16:50 UTC (clock reading)" sits in commit `aae04b0`, whose commit time is 16:40:49 UTC; the 16:50 label cannot be a reading taken before that commit.
+- **Chad's go (2 Dec, his own words after the brief):** "ok lets start" — for the section 5 docs-only assessment as briefed: a few source-identified, appropriately licensed marine recordings reusing section 4's player and spectrogram; exact recordings, identification evidence, rights, processing, costs and a bounded proposal for GPT review. **Tell Chad before any sample download.** No accounts, correspondence, purchases, hardware change, build, merge, deployment or hub change. The section 4 clip is never presented as a named species.
+- **VPN approach (Chad, 2 Dec):** VPN off; refused sites are listed for one retry through his VPN, recorded as such.
+
 # 1 Dec 2026
+
+## 1 Dec 16:50 UTC (clock reading) — SIGNALS section 4 close-out: Mac mirror and Project results (records only)
+- **Mac mirror** from main `945279d`, preserve-first: 2,537 tracked files (2,441 equal, 10 updated, 86 new); **0 mismatches after**. The 10 preserved old copies all matched git blobs, so their preserve folder (2,592,826 B) was pruned. `_sync-preserved` holds 103 unique files. `_source-data/signals-sound/` SHA256SUMS 8/8 and `signals-ndbc/` 3/3 pass. This commit's STATUS is mirrored after it.
+- **Project:** `claude/HANDOVER-SIGNALS.md` replaced by the section 4 handover; checklist rev 2 written. Knowledge 1,600,789 B before (of 2,000,000); after ≈ 1,568,402 B, computed from the sizes of the docs removed, replaced and added (not re-read from the Project).
+
+## 1 Dec 16:45 UTC (clock reading) — **SIGNALS section 4 CLOSED OUT; handover written. Next: section 5 Animal calls (docs-only assessment), on Chad's go only.** (page: signals.html unchanged since release; records only)
+- **Release confirmed:** reviewed = approved = merged = deployed (merge `7e2cc53` tree `c2a616bd…` = candidate `437a362` tree). **Close-out live check 16:31:30–16:33:10 UTC: reviewed verifier (`35041c99…`) fetched live and run unchanged; manifest gate true (`00cf2804…`); 80/80, 0 bad.** Hub `collector_version` 0.6.25 at 16:33:33 UTC (untouched).
+- **GPT's independent live check** (relayed by Chad): manifest gate and all 80 live files verified; keep the recorded scientific and device-testing limits. No review file was provided, so none is filed. All five section 4 GPT review files rechecked against the Mac copies: 5/5 sha256 equal.
+- **Records:** checklist **rev 2** (section 4 table S0–S12; G9 closed; section 5 next; GPT's order after it); START-HERE pointer and section 4 lessons; HANDOVER top line; handover `reviews/2026-12-01-signals-handover-after-section4.md` (Project `claude/HANDOVER-SIGNALS.md`, replaced in place). Project memory updated.
+- **Branches:** `signals-sound-ui` (`db64d77`) and `signals-sound-assess` (`ac1d82e`) confirmed in main on depth-1000 history and deleted on GitHub (branches page) and locally. Nine other-workstream branches kept (handover §9).
+- **Mac cleanup** (delete permission granted this session for the Mother Earth, ChatGPT and Downloads folders): Downloads **8 `sig4-*` files, 85,389,473 B** removed (each sha256-equal to `_source-data/signals-sound/`, whose SHA256SUMS passes 8/8). GPT folder: **11 Signals packet folders, 84 files, 8,608 KB** removed; the 26 of 188 files/archive members not in git were first archived to `_preserved/gpt-packets-signals-2026-12-01-unique-files.tgz` (51,024 B, `f12a59e3…037d`, verified). GPT's own review files kept. `_sync-preserved`: 103 files, none in git (6,365 blobs checked), all kept.
+- **Project:** removed `claude/reviews/2026-12-01-signals-sound-ui-preview.md`, `…-preview-r1.md`, `…-preview-review-gpt.md` (each read first; all in git). Knowledge before: 1,600,789 of 2,000,000 B. After, and the Mac mirror result: next entry.
+- **Container:** worktrees `/tmp/rcsd` and `/tmp/mainsd` removed earlier; scratch removed; tree clean.
+
+## 1 Dec 16:15 UTC (clock reading) — **SIGNALS section 4 (Underwater sound) RELEASED: merge `7e2cc53` of `437a362` on Chad's own Approve line. Live 80/80. Page only; hub unchanged.** (page: signals.html section 4 live; SIGNALS thread)
+- GPT release review PASS filed unchanged (`reviews/2026-12-01-signals-sound-release-rc-review-gpt.md`, `dca13549…63a4`); its smoke-fixes records correction appended to the RC record.
+- Merge tree `c2a616bd…` = candidate tree. Verifier (`35041c99…`) fetched live and run unchanged: manifest gate true, **80/80** at 16:09:50–16:10:23 UTC.
+- Functional look: nothing loads until asked (then 3 requests); Play at original speed and level; Stop resets; readout and summary; leaving stops and resets; Sources section; section 3 still works.
+- Record: `reviews/2026-12-01-signals-sound-release-record.md`. Rollback `git revert -m 1 7e2cc53`. Next: GPT independent live check, then close-out.
+
+## 1 Dec 15:55 UTC (clock reading) — **SIGNALS section 4 (Underwater sound) release candidate for GPT release review: `437a362`. Page only; not merged, not deployed; no hub change.** (page: none live; SIGNALS thread)
+- **Chad's go (1 Dec, his own line):** prepare the RC from the passed preview at `1d35092`; accept the 28,000 B module budget; retain 541,241 B optional load; file GPT's recheck unchanged; Sources, REGISTER, Animals pins, manifest and final checks; no merge, deployment or hub change.
+- GPT's preview R1 recheck (PASS) filed unchanged: `reviews/2026-12-01-signals-sound-ui-preview-r1-recheck-gpt.md` (`380a16ac…1aec`).
+- **Payload `b8e6ab5`:** `sources.html#signals-sound` (six paragraphs) and shortcut; the section-4 credit line shortened and linked to Sources (flagged for GPT); REGISTER NOAA NCEI NRS11 entry; served manifest 80 paths (`00cf2804…89cf`); live verifier (`35041c99…7337`).
+- **Candidate `437a362`:** Animals-suite maintenance only (`sdOff`, 13az/13ba/13bb, five breaks).
+- **Checks on the frozen candidate:** `signals-sound-ui` 86/0 with 19/19 breaks; builder 69/0 and `--check` byte for byte; `animals-tab-ui` 363/0; section-13 breaks 88/90 caught (the same two stale ones as before); every other affected suite passes or matches main `1d16544` exactly; tides-ui T1a by design. Sizes: `signals.html` +2,492 B; module 27,851 B; optional load 540,397 B.
+- **Record:** `reviews/2026-12-01-signals-sound-release-rc.md`; logs `reviews/evidence/2026-12-01-signals-sound-rc/review-logs.tgz`.
+
+## 1 Dec 14:20 UTC (clock reading) — **SIGNALS section 4: GPT preview review REVISE (R1–R4) filed unchanged; preview R1 frozen at `1d35092` for GPT's recheck. Page only; not merged, not deployed; no hub change.** (page: none live; SIGNALS thread)
+- GPT review: `reviews/2026-12-01-signals-sound-ui-preview-review-gpt.md` (12,570 B, sha256 `0aeadba5…f46d`, equal to the Mac original).
+- **Fixes:**
+  - **R1:** audio readiness and the commit check the absolute 20 s clock; late audio becomes visual-only and is released.
+  - **R2:** the panel is prepared out of sight with its controls disabled, and exposed only at commit.
+  - **R3:** leaving the page resets to a truthful "Show the recording again", and the loader handles leaving mid-load.
+  - **R4:** a canvas-free text-only state built from the builder's 1 s summary, which is pinned in the module and checked against the grid.
+- **Checks at `1d35092`:** builder 69/0; `signals-sound-ui` 86/0 with 19 breaks caught; `signals-ui` 66/0; `signals-nav` 3,886/0; optional load 540,397 B (≤ 541,241).
+- **Module 27,851 B: over its 25,000 B budget;** a new module budget of ≤ 28,000 B is proposed and disclosed.
+- **Not exercised here:** a real back/forward-cache restore (headless Chromium reloads instead); covered deterministically, with a real recheck asked of GPT in Mac Chrome. GPT's 67/1 builder rerun differed only in `SOURCE.json` `build_environment`.
+- **Record:** `reviews/2026-12-01-signals-sound-ui-preview-r1.md`; evidence `reviews/evidence/2026-12-01-signals-sound-ui-preview-r1/`.
+
+## 1 Dec 13:24 UTC (clock reading) — **SIGNALS section 4 (Underwater sound) branch preview ready for GPT review: `signals-sound-ui`, code frozen at `e1438cd`. Page only; not merged, not deployed; no hub change.** (page: none live; SIGNALS thread)
+- **Chad's go (1 Dec, his own line):** build the section 4 branch preview per assessment rev 2 with his D1–D8 and GPT's recheck build notes; branch from fresh main; page only; return the frozen preview for GPT review.
+- **Built:**
+  - `signals.html` gets the section-4 shell and a pinned-SRI loader (+2,324 B).
+  - New `signals-sound.js` (24,988 B, lazy).
+  - Assets: FLAC excerpt 344,241 B, grid PNG 168,305 B, `SOURCE.json`.
+  - Builder `phase1/signals/build_sound.py` (`--check` reproduces) and its tests.
+  - `signals.js`, `signals.css` and `style.css` byte-identical to main.
+- **Checks:**
+  - builder tests 68/0 (36 independent fixed cells, worst 0.248 dB; 16 refusals);
+  - `signals-sound-ui` 62/0 with 14 breaks caught;
+  - `signals-ui` 66/0 (1e widened to §3 + §4);
+  - `signals-nav` 3,886/0;
+  - Animals 354/1 (13aw pin, RC work).
+- **Real Chromium:** three optional requests, 537,534 B; Open to ready 530 ms; cursor within 0.31 px of `currentTime` over 10 s; plays to the end.
+- **Second desktop engine not tested** (Firefox unavailable in the container; githack mirror blocked in the pane). Chad played the exact clip file: "Comfortably audible".
+- **For GPT:**
+  - Max pooling where cells share a pixel is a new rule.
+  - Without a 2D canvas the panel fails cleanly; no text alternative in that case.
+  - Assessment correction: the MANTA curve has values only to 2,497.47 Hz (1,195 points), not to 256 kHz.
+- **Record:** `reviews/2026-12-01-signals-sound-ui-preview.md`; evidence `reviews/evidence/2026-12-01-signals-sound-ui-preview/`.
+
+## 1 Dec 12:34 UTC (clock reading) — **SIGNALS section 4: GPT's recheck of assessment rev 2 PASS (R1–R6 closed) filed unchanged; Chad's D1–D8 recorded. No build started: waiting for Chad's own build go.** (page: none; SIGNALS thread)
+- GPT recheck: `reviews/2026-12-01-signals-section4-assessment-rev2-recheck-gpt.md` (9,916 B, sha256 `c529b563…50eb`, equal to the Mac original). PASS for the bounded assessment and proposal; not a preview pass or a production approval. It carries five build notes (budget total, the audio-only state machine, encoding thresholds, semantic metadata checks, record accuracy).
+- **Correction to the 12:28 entry above** (kept as written): it says GPT's rev 1 review "found no build blocker". GPT's rev 1 verdict was **REVISE before a build go**: the source was feasible, but the proposal needed correction (R1–R6). Rev 2 answered it, and this recheck passes.
+- **Correction to assessment rev 2 §0** (the doc is corrected in the build, per GPT note 1): the optional-load budget is **≤ 541,241 B** (§10 table), not "≤ 540,000 B". Measured FLAC + PNG + a 25,000 B module = 537,546 B.
+- **Chad's decisions (1 Dec, his own table, with his reasons):**
+  - D1 NRS11, NOAA. "We already have the recording, calibration and comparison evidence."
+  - D2 full 60 s clip.
+  - D3 logarithmic 10–2000 Hz on the actual bin edges.
+  - D4 fixed 40–120 dB with separate below, above and masked states.
+  - D5 original speed and digital level, with a volume control. Labelled gain and speed changes can follow if the preview shows they would help.
+  - D6 a separate, lazy-loaded sound module.
+  - D7 FLAC, subject to actual playback checks; WAV if supported-browser testing shows a need.
+  - D8 the 1 s maxima summary plus the keyboard readout; the minute-mean table can wait.
+  - Chad: "The most useful preview question is whether the original-level clip is comfortably audible."
+
+## 1 Dec 12:28 UTC (clock reading) — **SIGNALS section 4: GPT review of rev 1 REVISE (R1–R6) filed unchanged; assessment rev 2 for GPT's recheck, on `signals-sound-assess`. Docs only; nothing built, merged or deployed; no hub change.** (page: none; SIGNALS thread)
+- GPT review: `reviews/2026-12-01-signals-section4-assessment-review-gpt.md` (13,878 B, sha256 `a1ef0cc4…2cb6`, equal to the Mac original). It reproduced all seven inputs and the full script output, and found no build blocker.
+- **Corrections to the 12:10 entry above** (kept as written): "calibration reproduced" is now **strong consistency with NOAA's HMD over 10–435 Hz only**. 0.81 % of bin-minutes exceed ±0.05 dB, so rounding does not explain every residual; 119 windows here against NOAA's 120. **"Timing holds to about 1 s" is withdrawn**: the filename timeline agrees with NOAA's product, and absolute UTC accuracy is not established.
+- **Rights:** NOAA's PAD fair-use policy was read in full and retained (`pad_fair_use.pdf`, 98,194 B, sha256 `1e758b76…1efc`, fetched 12:23:49 UTC into `_source-data/signals-sound/`). Its PAD Open Data Policy says the data are "nonproprietary, publicly available, and with no restrictions placed upon their use". It is not a Creative Commons licence, and no permission email is needed.
+- **Rev 2 adds:** the cell-edge convention and empty regions, real frequency-bin edges, explicit byte codes (masked 0, below 1, valid 2–162, above 255), a three-request/≤ 541,241 B optional budget with a lazy module and embedded metadata, an extended failure contract, and the self-noise and volume limits.
+- **Script:** `sound_step1_check.py` rev 2 pins all eight inputs and validates NOAA's method and quality fields. Output `reviews/evidence/2026-12-01-signals-sound-step1-check-rev2.json` (`2f013a94…bc3d`); shared numbers are identical to rev 1.
+
+## 1 Dec 12:10 UTC (clock reading) — **SIGNALS section 4 (Underwater sound): docs-only assessment rev 1 for GPT review, on branch `signals-sound-assess`. Nothing built, merged or deployed; no hub change.** (page: none; SIGNALS thread)
+- **Chad's go (1 Dec, his own line):** assess section 4 docs only; CDIP stays parked; one deployment and one short real clip, preferably via NOAA's anonymous route; small sample acquisition authorised with per-file checkpoints and hashes; no accounts, enquiries, purchases, build, merge, deployment or hub change.
+- **CDIP (section 3, D9):** reachable through Chad's Netherlands VPN on 1 Dec. The browser pane's egress was checked first (Cloudflare trace `loc=NL`, colo AMS, 11:47:53 UTC), then `cdip.ucsd.edu` and `thredds.cdip.ucsd.edu/thredds/catalog.html` both returned 200 (11:48:21 and 11:48:37 UTC). Nothing was downloaded. Last thread both returned 403 from Chad's normal network. **The cause of that refusal is unestablished.** CDIP stays parked and is not a dependency; the VPN is off again.
+- **Section 4 findings** (`docs/concepts/SIGNALS-SECTION4-ASSESSMENT-AND-PROPOSAL.md` rev 1):
+  - **Access:** NOAA's bucket `noaa-passive-bioacoustic` serves listings and objects anonymously over HTTPS.
+  - **Deployment:** NRS11 (Cordell Bank, 500 m) 2019–2021.
+  - **Proposed clip:** 60 s, 15 Nov 2020 12:06:00 UTC.
+  - **Calibration:** our use of NOAA's MANTA calibration reproduces NOAA's published per-minute levels (HMD v3) over 239 minutes × 426 bins: median 0.00 dB, 5–95 % ±0.045 dB, worst 0.18 dB. The deployment text file's "+12 dB" note is rejected by the same test.
+  - **Timing:** the file-name start time holds to about 1 s.
+  - **Rights:** no licence or use restriction stated by NCEI, citation requested.
+  - **Sizes:** excerpt 344,241 B (FLAC, lossless) plus a grid of 168,174 B (PNG). Decisions D1–D8.
+- **Retained sample:** Mac `_source-data/signals-sound/` (7 files, 85,291,279 B, fetched 12:00:59–12:01:31 UTC in the pane; provider MD5 and sha256 checked; `CHECKPOINTS.md`, `SHA256SUMS`). Not in git. The Downloads copies stay until cleanup.
+- **Reproduction:** `phase1/signals/sound_step1_check.py`; output `reviews/evidence/2026-12-01-signals-sound-step1-check.json` (`2db35711…dab9`).
+
+## 1 Dec 11:10 UTC (clock reading) — **SIGNALS close-out cleanup done.** (records only; page unchanged)
+- **Branches** (tips confirmed against main on full history first): deleted on GitHub via the branches page, then confirmed with `git ls-remote`:
+  - `signals-ui` (`be9defb`, in main);
+  - `signals-assess` (`8f14b0f`, in main);
+  - `review/signals-rc-freeze-300efc0` (`300efc0`, unmerged evidence ref; bundle in git at `217251d`).
+  - Local copies deleted too. The remote now has `main` plus the nine kept branches listed in the handover §9.
+- **Mac mirror** from main `217251d`, preserve-first: 2,451 tracked files (2,387 equal, 17 updated, 47 new); **0 mismatches after**. All 17 preserved old copies matched git blobs, so their preserve folder (3,021,451 B) was pruned. `_sync-preserved` holds 103 unique files. The `_source-data/signals-ndbc/` SHA256SUMS check passes (3 files). This commit's files are mirrored after it.
+- **Project:** 1,568,199 B before (limit 2,000,000). Removed after reading, each identical to its repo copy:
+  - the four preview-stage Signals docs (`claude/reviews/2026-12-01-signals-ui-preview.md`, `…-ui-r1r2-fix.md`, `…-ui-preview-review-gpt.md`, `…-ui-r1r2-recheck-gpt.md`);
+  - `claude/HANDOVER-SUN.md`, superseded by `claude/HANDOVER-SIGNALS.md`.
+
+  Added or updated: `claude/HANDOVER-SIGNALS.md`, `claude/concepts/SIGNALS-CHECKLIST.md`, the release record and the two new GPT reviews. Size after: in the close-out report to Chad.
+- Container: worktrees and scratch removed; tree clean.
+
+## 1 Dec 10:58 UTC (clock reading) — **SIGNALS section 3 CLOSED OUT; handover written. Next: section 4 Underwater sound (docs-only assessment) and a CDIP retry with Chad's VPN on, each only on his go.** (page: signals.html unchanged; records only)
+- GPT reviews filed unchanged, sha equal to the Mac copies:
+  - R1 recheck **PASS, R1 closed** (`reviews/2026-12-01-signals-release-rc-r1-recheck-gpt.md`, `245f46dc…c17d`; Mac file time 09:57:11 UTC, relayed after the release);
+  - independent live check **PASS, no rollback** (`reviews/2026-12-01-signals-section3-independent-live-check-gpt.md`, `03daa5e2…5a54`; 76/76 at 12:19:40–12:20:19 SAST).
+- Release record updated: §1 R1 closed, §2 chronology (appended, not rewritten), §4a GPT live check, §7 full carried list. The freeze bundle is now in git (`reviews/evidence/2026-12-01-signals-rc-r1/signals-rc-freeze-300efc0.bundle`, `8b4a5c68…8c34`).
+- Close-out live check: the reviewed verifier was fetched live (sha `409f24fe…90ac1` confirmed in the page) and run unchanged 10:55:10–10:55:38 UTC. Manifest gate true, **76/76**; report string sha256 `ca769d66…264c` (11,524 B, read in the pane, not filed byte-for-byte). Hub `/status` 0.6.25.
+- New checklist `docs/concepts/SIGNALS-CHECKLIST.md` **rev 1**. Handover `reviews/2026-12-01-signals-handover-after-section3.md` (Project `claude/HANDOVER-SIGNALS.md`) supersedes `reviews/2026-12-01-sun-handover-after-additions.md`. START-HERE pointer, live line and lessons (1 Dec, SIGNALS) updated; HANDOVER.md pointer added.
+- Mac Downloads: 12 files byte-identical to retained copies removed (31,532,579 B). `_sync-preserved`: 103 files checked against every git object; none in git, all kept.
+- Branch deletes, Mac mirror and Project cleanup results: next entry.
+
+## 1 Dec 10:15 UTC (clock reading) — **SIGNALS section 3 (Ocean swell) LIVE: merge `2dc0942` of candidate `c7a4016` on Chad's own Approve line (page only, no hub). Verified 76/76.** (page: signals.html; SIGNALS thread)
+- Chad: "I accept the carried limits recorded in the Signals RC packet. Approve: release SIGNALS section 3 (Ocean swell) from signals-ui at c7a40168cdafd2a3ee74601ab77b4d00827c90e9 to main, page only; no hub deployment."
+- Main rechecked `c05744c` before; merge tree = candidate tree `a5e2c7d7…`; pushed 09:58:52 UTC. Reviewed verifier fetched live (sha pin matched), run unchanged 10:06:56–10:07:27 UTC: manifest gate true, 76/76. Functional look: default readout 19 Oct 19:10 UTC Hm0 4.9 m / 12.9 s, missing 20 Oct 14:10 shown empty, period axis per-Hz note, Sources section, tabs on all seven pages.
+- GPT's R1 recheck was not yet relayed when Chad approved; file it unchanged when it comes. Rollback `git revert -m 1 2dc0942`. Record `reviews/2026-12-01-signals-release-record.md`.
+
+## 1 Dec 09:53 UTC (clock reading; main still `c05744c`) — **SIGNALS RC: GPT release review REVISE on R1 only (provenance of freeze `300efc0`); R1 answered, for GPT's bounded recheck. Candidate `c7a4016` unchanged; not merged, not deployed.** (page: none live; SIGNALS thread)
+- GPT review filed unchanged: `reviews/2026-12-01-signals-release-rc-review-gpt.md` (sha256 `d6828973…e498`). No application defect; content, Animals maintenance, 76-path manifest and verifier pass.
+- R1: `300efc03028c77d70f0dc1cdf0f24af922df4369` was the pre-amend maintenance commit (never pushed). Now on origin as `review/signals-rc-freeze-300efc0`, plus a bundle in the Mac packet. Diff to `c7a4016`: one break-definition line in `phase1/animals-tab-ui.test.cjs`.
+- Hash-stamped Animals rerun on detached clean `c7a4016`: 355/0; section-13 breaks 83/85 (same two stale as main). Record wording corrected (smoke-fixes assertions, moon-height input, lolapts staged-only, T1a/forced-CSS not clean). Record: `reviews/2026-12-01-signals-release-rc-r1.md`.
+
+## 1 Dec 09:25 UTC (clock reading; main still `c05744c`) — **SIGNALS section 3 release candidate `c7a4016` on `signals-ui`, for GPT release review. Page only; not merged, not deployed.** (page: none live; SIGNALS thread)
+- **Chad's go (1 Dec):** prepare the RC (Sources section, REGISTER entry, narrow Animals pins, served-file manifest and verifier, final affected validation).
+- **Payload `3c68a96`:** `sources.html#signals-swell` and its shortcut; a Sources link on the Signals page; REGISTER NOAA NDBC 41025 entry (commercial use yes, public domain; review yearly); manifest `reviews/evidence/2026-12-01-signals-manifest.json` (76 paths, `26265457…7b27`); verifier `reviews/2026-12-01-signals-live-verify.js` (`409f24fe…90ac1`).
+- **Animals maintenance `c7a4016`:** section 13 sets aside exactly the Signals additions; 13aw/13ax/13ay; 7 new breaks; `nc-sources-shortcut-gone` re-anchored. Suite 355/0; section-13 breaks 83/85 caught (the two stale definitions, S14, as on main).
+- **Validation (serial):** 26 suites pass; baseline exceptions identical to main (kept-ui, osmc, quakes-ships, ux-round1, smoke-fixes, moon-height input); tides-ui T1a and the forced old-stylesheet case in timeline-mixed-assets by design; moon-lolapts-ui 125/125 after staging its retained input. Own page files 39,632 B; initial load 130,949 B.
+- **Packet:** `reviews/2026-12-01-signals-release-rc.md`; logs `reviews/evidence/2026-12-01-signals-rc/`.
+
+## 1 Dec 2026 (filing; time = this commit's commit time) — **SIGNALS preview: GPT's R1/R2 recheck PASS filed unchanged.** (page: none; SIGNALS thread)
+- `reviews/2026-12-01-signals-ui-r1r2-recheck-gpt.md` (4,895 B, `7a31c254…cd34`, = Mac original). R1 and R2 closed at `c963d56`. RC gates: Sources, REGISTER, fresh served-file manifest and verifier, narrow Animals pins, a frozen and pushed candidate with affected checks; re-measure page size (39,569 B of 40,000 B). Not an RC or production approval: the RC starts on Chad's go.
+
+## 1 Dec 07:42 UTC (clock reading, end of the serial runs) — **SIGNALS preview R1/R2 fixed on `signals-ui` (code frozen at `c963d56`); for GPT recheck. Page only; not merged, not deployed.** (page: none live; SIGNALS thread)
+- GPT's preview review filed unchanged: `reviews/2026-12-01-signals-ui-preview-review-gpt.md` (`2c7b7858…bee1`): REVISE, R1 (deadline did not retire late preparation) and R2 (a presentation error after "ready" left a partial panel without retry).
+- Fix in `signals.js`: terminal `fail()` that retires the load's token; a gate after every async step and before commit, including an elapsed-clock check; prepare → commit order; guarded redraws; metadata, unit and exact WPM grid validated; read-only `window.__signals`.
+- `signals-ui` 66/0 twice; 12 mutations caught, including `late-prep` and `commit-first`, which put back R1 and R2. Builder 33/0. Packet `reviews/2026-12-01-signals-ui-r1r2-fix.md`; logs `reviews/evidence/2026-12-01-signals-ui-r1r2/`.
+
+## 1 Dec 2026 (time = this commit's commit time) — **SIGNALS section 3 (Ocean swell) branch preview ready for GPT review: `signals-ui`. Page only; not merged, not deployed, no hub change.** (page: none live; SIGNALS thread)
+- **Chad's go (1 Dec):** branch preview per proposal rev 2 with D1(a) seventh tab, D2(a), D3(a), D4 18–25 Oct, D5(a), D6 show, D7 omit, D8 fixed log + zero/missing, D9 park CDIP, and GPT's recheck build notes.
+- **Built:** `signals.html/js/css`; Signals tab and Menu item on all seven pages; `SIGNALS-NAV` block in `style.css` (key `?v=202612311100`); asset `assets/signals/swell/ndbc41025-2026-10-18_24-R1.json` (79,960 B, `1fb5fd1b…6bb`) from the strict builder `phase1/signals/build_swell.py` (`--check` reproduces).
+- **Checks:** builder 33/0 (11 refusal breaks); `signals-ui` 54/0 alone (8 breaks caught); `signals-nav` 3,886/0 (3 breaks caught); desktop-overflow 286/0; timeline-ui pass; tides-ui T1a (baseline exception) only; animals-tab-ui 27 byte-identity pins to move at RC; timeline-mixed-assets one new mixed-cache case (old stylesheet with new page, prevented by the new key). One `signals-ui` run under nine parallel browsers failed scenario 2; passes alone.
+- **Packet:** `reviews/2026-12-01-signals-ui-preview.md`; evidence `reviews/evidence/2026-12-01-signals-ui-preview/` (screenshots, measurements, logs).
+
+## 1 Dec 2026 (filing; time = this commit's commit time) — **SIGNALS step 1 rev 2: GPT recheck PASS filed unchanged.** (page: none; SIGNALS thread)
+- `reviews/2026-12-01-signals-step1-rev2-recheck-gpt.md` (5,705 B, `4927747e…d59e`, = Mac original). R1–R5 closed at `0a3f3c3`; build notes: SOURCE metadata inside the one-request budget, the 20 Oct 14:10 slot kept on the time axis, roundoff-tolerant period test, gzip sizes are estimates. Not a build approval. Next: Chad's D1–D9 choices and branch-preview go.
+
+## 1 Dec 05:48 UTC (commit time of the rev 2 commit) — **SIGNALS step 1 rev 2: GPT's review filed unchanged; R1–R5 answered (docs and check script only). Branch `signals-assess`.** (page: none; SIGNALS thread)
+- **GPT review:** `reviews/2026-12-01-signals-step1-independent-review-gpt.md` (12,355 B, `643607c7…6e4e`, = Mac original). Feasibility PASS, proposal REVISE (R1–R5); supports 41025 and 18–25 Oct.
+- **Rev 2:** `docs/concepts/SIGNALS-STEP1-ASSESSMENT-AND-PROPOSAL.md` (changes table at its top). Printed zero kept as reported 0.00 with no threshold; no density fill value demonstrated, builder refuses unrecognised input; band 1 centre 0.020 Hz. Separation-frequency line dropped (archive has no such field). Period axis keeps m²/Hz in the first release; variance-preserving contract checked on all 1,481 records (≤ 1.1e-15). New §5.6 build and acceptance plan.
+- **Correction to the 05:30 entry (R5):** "same acquisitions 10 min apart" overstated it. Records paired at a +10-minute offset show closely matching spectral structure; acquisition equivalence is inferred. "Derivative 21,673 B gzip" is a local estimate (container zlib-ng 1.3.1; 21,683 B on GPT's Mac); the uncompressed 80,585 B is the measured figure.
+- **Evidence:** rev 2 output `reviews/evidence/2026-12-01-signals-step1-check-rev2.json`; rev 1 output kept unchanged.
+
+## 1 Dec 05:30 UTC (clock reading) — **SIGNALS step 1: spec filed unchanged, scope recorded, shell + section 3 assessed; proposal for GPT review. Branch `signals-assess` only; nothing built, merged or deployed.** (page: none; SIGNALS thread)
+- **Programme:** SIGNALS is the active programme (Chad, 1 Dec). Animals parked for the IUCN 2026-2 update (`animals-assessment-rc` `dbc6c30`, `animals-prep` untouched); Sun B private.
+- **Spec:** `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md` (36,905 B, `dfc2acc4…6f1`, Chad's attachment, unchanged). Scope: `docs/concepts/SIGNALS-SCOPE-AND-SEQUENCE.md`.
+- **Assessment:** `docs/concepts/SIGNALS-STEP1-ASSESSMENT-AND-PROPOSAL.md` rev 1. Recommends NDBC 41025 (NDBC-owned) QC October 2026 file, 18–25 Oct, over the spec's 41120 (CDIP Waverider: no NDBC spectral archive, CDIP 403 to Chad's network). Rolling vs archive on 41025: same acquisitions 10 min apart, archive Hm0 median +1.8 %; cause not documented. Derivative 21,673 B gzip. Decisions D1–D9.
+- **Sources retained:** Mac `_source-data/signals-ndbc/` (3 files, 2.93 MB, CHECKPOINTS.md, SHA256SUMS); check script `phase1/signals/ndbc_step1_check.py`, output `reviews/evidence/2026-12-01-signals-step1-check.json` (rerun identical).
+- Live check at read-in: manifest `be759658…` then 71/71 at 05:15:50–05:16:19 UTC; hub 0.6.25.
+
+## 1 Dec 04:44 UTC (clock reading) — **Animals: assessment card release candidate prepared on `animals-assessment-rc`, head `6f618e4` (served tree `68337e1`), for GPT's independent release review. Not merged, not deployed.** (page: none; Animals thread)
+- **Integration:** main `634374d` merged (`6fc43d4`); one conflict in `animals.html`, resolved with a never-used stylesheet key `202612251000` and both last scripts kept. Corrected drafts carried from `animals-prep`; the whale brief not carried.
+- **Sources:** five records re-checked on the Red List 1 Dec 03:10–03:18 UTC: all match, edition 2026-1, terms 3.1. **Edition 2026-2 publishes 3 Dec 2026**: the candidate stays on the reviewed 22 Nov data; one final check and one reviewed data update follow after 3 Dec, before any Approve line (option B, told to Chad). R1, R2 closed.
+- **Checks:** Animals all pass (86; identical rebuild; 51; 18/18 breaks; census 71; context 30; corridor 102; tab 341 with a new reviewed 13e Sources allowance and its breaks caught). Sun, Moon, Tides, Timeline and World View suites pass apart from known baseline exceptions (tides-ui T1a, timeline-mixed-assets 16/2, osmc 40/1), one ships Sources check that fails identically on main (live hub data), and one Moon height input-only check.
+- **Manifest:** `reviews/evidence/2026-12-01-animals-assessment-manifest.json` (89 paths, `e3da66da…eb3b`); verifier `reviews/2026-12-01-animals-assessment-live-verify.js` (`03c1d046…7da9`). Moon, Sun and Tides manifests untouched.
+- **Packet:** `reviews/2026-12-01-animals-assessment-release-rc.md` on the branch; Mac copy for GPT `ChatGPT/Mother Earth/animals-assessment-release-rc-2026-12-01/` (read/, SHA256SUMS).
 
 ## 1 Dec 03:05 UTC (clock reading) — **Sun additions close-out: records, cleanup and handover; next programme Animals; overall Sun close-out still HELD for B**
 - GPT's independent live check filed unchanged: `reviews/2026-12-01-sun-additions-ac-independent-live-check-gpt.md` (`fd09adf6…f608`, PASS, 71/71 at 04:43:26–04:43:52 SAST; WISPR judged readable by eye; no rollback).

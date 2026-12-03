@@ -1,0 +1,63 @@
+{
+ "file": "LC09_L2SP_175084_20251125_20251126_02_T1_SR_QA_AEROSOL.TIF",
+ "crop_pixels": 3759952,
+ "fill": 0,
+ "interpolated": 3341743,
+ "retrieval_centres_non_interpolated": 418209,
+ "valid_retrievals": 286756,
+ "invalid_retrievals_at_centres": 131453,
+ "aerosol_water_bit": 1257885,
+ "level_px": {
+  "climatology": 0,
+  "low": 2237477,
+  "medium": 1349510,
+  "high": 172965
+ },
+ "high_land_px": 147808,
+ "high_water_px": 25157,
+ "land": {
+  "px": 1818608,
+  "high_pct": 8.13,
+  "medium_pct": 12.48
+ },
+ "water": {
+  "px": 1941344,
+  "high_pct": 1.3,
+  "medium_pct": 57.82
+ },
+ "neg_red_px": 323640,
+ "neg_red_level_px": [
+  0,
+  189154,
+  124352,
+  10134
+ ],
+ "dn0_px": 97,
+ "dn0_high": 93,
+ "sr_gt1_px": 83,
+ "sr_gt1_high": 18,
+ "excluded_cells_if_high_excluded": {
+  "natural": 73428,
+  "nir": 73428,
+  "swir": 73461
+ },
+ "excluded_cells_rev2": {
+  "natural": 17975,
+  "nir": 17948,
+  "swir": 17991
+ },
+ "high_only_cells": 56132,
+ "high_only_cells_east_of_18p55E_pct": 61.5,
+ "sizes": {
+  "natural_with_high_excluded": 235740,
+  "mask_with_aerosol_class": 33350
+ },
+ "mask_class_cells": {
+  "0": 866526,
+  "1": 72,
+  "2": 9297,
+  "3": 8602,
+  "5": 50,
+  "7": 55441
+ }
+}

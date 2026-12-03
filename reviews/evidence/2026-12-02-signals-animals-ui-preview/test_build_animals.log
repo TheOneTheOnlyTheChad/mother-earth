@@ -1,0 +1,3 @@
+CHECK DIFFERS: signals-animals.js data block
+test_build_animals: 17 passed, 0 failed
+rc=0

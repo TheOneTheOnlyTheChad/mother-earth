@@ -1,0 +1,1118 @@
+{
+ "record": "SIGNALS section 5 (Animal calls) build record; never fetched by the page.",
+ "builder": "phase1/signals/build_animals.py",
+ "inputs": {
+  "objects": {
+   "SanctSound_MB01_01_sound_clips-metadata.json": "8481969865b5646aa031b43902579554afdfa269c353bde7c64f8742d13c4cd6",
+   "SanctSound_MB01_01_bluewhale_20181123T203257Z.wav": "bd7034562b6aa70cfc58f7438b3778c498653075ef3ed625a1408a857f4ede4f",
+   "SanctSound_MB01_01_bluewhale_20181123T203257Z_6xSpeed.wav": "45e8ac4e16c60791fa3dbb49d7c0888fdb368b51c555b068cefe2c6541c613d1",
+   "SanctSound_CI02_04_humpbackwhalesong_20200225T123154Z.wav": "f5eb549f196b57b34be0578474735d90b70e2ee89e9d81b94af83a38444a8d25",
+   "SanctSound_CI02_04_sound_clips-metadata.json": "861bd619cc31916e6d7c32e6ea933784a724d61739eec8f155810cb5769bcb01",
+   "SanctSound_CI01_05_plainfinmidshipman_20200607T041302Z.wav": "355fa7f24553b1c6b6434e8170dab7995fc42ea0029a044aa0f9b2c222bbb4d4",
+   "SanctSound_CI01_05_sound_clips-metadata.json": "babf68a285cad12336dc7f4f20b05a589228f570251268dab9dc74535913985d",
+   "SanctSound_CI01_03_dolphins_20190904T064203Z.wav": "2055b830dee23cf29b6e2400605f3b2277ab57b36e5a506d2920262479aa94db",
+   "SanctSound_CI01_03_sound_clips-metadata.json": "2e858694f3056b2485b9128d4a3dec80ddadfcfc17cb7cb6b24c465a31f9508f",
+   "SanctSound_MB01_01_bluewhale.csv": "1238b894ec31acff20b8f5765d2be628120b339fdccf947ff5cd5ba188d52971",
+   "NOAA-Navy-SanctSound_MB01_01_bluewhale.xml": "12588a029f83186d472cdd23ece55fd5f4532fd2bad332571a87dff7d7457dfb",
+   "SanctSound_MB01_01_bluewhale-metadata.json": "e28fcdc452ad66ff8e567428c428513bf528f219ead1e7e63fb735966a61137d",
+   "SanctSound_CI02_04_humpbackwhale_1d.csv": "2b80c8ed606abef0611842de9ead48cca378aca1cad1d9f4289072012c44dc63",
+   "NOAA-Navy-SanctSound_CI02_04_humpbackwhale_1d.xml": "e20dd16568dadabe6333085d50060637a6aaaf10c588e2d248d915c09e2b9421",
+   "SanctSound_CI02_04_humpbackwhale_1d-metadata.json": "234b907031ea30025a182a200eb0ffacc84157387168824bda3d24879134902b",
+   "SanctSound_CI01_05_plainfinmidshipman.csv": "d3268656c96090f89f1f282ec5b59681825e2a517c61e432a9804883163904ee",
+   "NOAA-Navy-SanctSound_CI01_05_plainfinmidshipman.xml": "9b8e7e00c22ca9fb1a72262dbe9a07be3955c641e63d0b0da4a623ba113bff13",
+   "SanctSound_CI01_05_plainfinmidshipman-metadata.json": "8848a0769f328d093fc7b53cc82aeb91c634594f06bdada3affd082c767e16d4",
+   "SanctSound_CI01_03_dolphins_1h.csv": "12aea59a78dcfa313d8ad315d6b1dd08e169100f5137974a9b0683c611f9f3c1",
+   "NOAA-Navy-SanctSound_CI01_03_dolphins_1h.xml": "c700f81d1aaf42be063ada4166fa1d3e73616af3ecf5858d5c43a5a30454d9d1",
+   "SanctSound_CI01_03_dolphins_1h-metadata.json": "8bfd5c7bd40d57cc10e589f2796d6093d3a509b101100321925765079ea1ace9",
+   "SoundTrap_SN1059_Calibration.pdf": "840462cb7873a2bd2515be81958f82577f6c30f3f2e380fb98ff023bad83231b",
+   "SanctSound_CI02_04_671883305_CalibrationTestResults_1188.pdf": "8a4acaa0d5e52914f49d1e9852a0977aefeaa26b18856355457032efc31a8a11",
+   "SanctSound_CI01_05_CalibrationTestResults_1059.pdf": "41c52c769b949ccf9dc0644b0ce12b66d320a0d819e1ffca729d373d8a5856b1",
+   "CalibrationTestResults_CI01_03_1208512537_1053.pdf": "117123980623406361292737ff92c124d6ce01aa4ca933034d3780574e404404",
+   "SanctSound_MB01_01.json": "af3277aacfaf421a19addb1ec77ed6c55f93b16f3936735caee7048d958de10c",
+   "SanctSound_CI02_04.json": "105a9d57ca81a273757db20539ecc4ba5cf75d513fd02546df6b4154797e95f9",
+   "SanctSound_CI01_05.json": "a8093fda387c6c41136510f2b7472dc1abb55b6260b9657a05270bf74bf38df5",
+   "SanctSound_CI01_03.json": "9abc8343ca6d574f4b8c37be5d242b65d79adbdef43a23bc7d8f77576701df72"
+  },
+  "pad_policy": {
+   "file": "pad_fair_use.pdf",
+   "sha256": "1e758b7672962c1497252f48f0340e32a94219a0a8fa5fb5f62e1c834d871efc"
+  }
+ },
+ "route": "https://storage.googleapis.com/storage/v1/b/noaa-passive-bioacoustic/o/<path>?alt=media&generation=<generation> (anonymous)",
+ "policy": "NOAA PAD Open Data Policy: \"the PAD are nonproprietary, publicly available, and with no restrictions placed upon their use.\" Not a Creative Commons licence; NCEI liability disclaimers apply.",
+ "filter": {
+  "spec": {
+   "numtaps": 601,
+   "cutoff_hz": 3800.0,
+   "window": [
+    "kaiser",
+    8.6
+   ],
+   "fs_in": 48000,
+   "down": 6
+  },
+  "gates": {
+   "passband_hz": 3400.0,
+   "ripple_db_max": 0.001,
+   "stop_hz": 4000.0,
+   "stop_db_max": -60.0
+  },
+  "measured": {
+   "ripple_db_0_3400": 0.00042,
+   "max_gain_db_4000_24000_dense": -61.273,
+   "gain_db_at_4000": -61.273,
+   "sweep_points_passband": 20001,
+   "sweep_points_stopband": 200001,
+   "gain_db": {
+    "1000": 0.0,
+    "3000": -0.0,
+    "3400": -0.0,
+    "3600": -0.008,
+    "3800": -6.021,
+    "4000": -61.273,
+    "4500": -102.642
+   }
+  }
+ },
+ "playback_upsampling_A": {
+  "spec": {
+   "numtaps": 601,
+   "cutoff_hz": 975.0,
+   "window": [
+    "kaiser",
+    8.6
+   ],
+   "fs_out": 4000,
+   "up": 2
+  },
+  "gates": {
+   "passband_hz": 900.0,
+   "ripple_db_max": 0.001,
+   "stop_hz": 1000.0,
+   "stop_db_max": -60.0
+  },
+  "measured": {
+   "ripple_db_0_900": 0.00018,
+   "max_gain_db_1000_2000_dense": -89.737,
+   "gain_db": {
+    "100": 0.0,
+    "500": 0.0,
+    "900": 0.0,
+    "950": 0.0,
+    "975": -6.021,
+    "1000": -107.88,
+    "1100": -114.17
+   }
+  },
+  "end_to_end": {
+   "gates": {
+    "tone_hz": [
+     20,
+     50,
+     100,
+     300,
+     600,
+     900
+    ],
+    "tone_gain_db_max": 0.01,
+    "real_gain_db_max": 0.05,
+    "image_db_max": -80.0,
+    "edge_s": 0.5
+   },
+   "tone_gain_db": {
+    "20": -1e-05,
+    "50": 0.00012,
+    "100": -3e-05,
+    "300": 0.0,
+    "600": -0.00017,
+    "900": 0.0
+   },
+   "tone_image_peak_db_above_1000": {
+    "20": -98.55,
+    "50": -95.37,
+    "100": -99.42,
+    "300": -95.26,
+    "600": -90.38,
+    "900": -94.43
+   },
+   "real_rms_gain_db": {
+    "A_original": -4e-05,
+    "A_noaa6x": -0.0
+   },
+   "served_flac_vs_noaa_rms_db": {
+    "A_original": -4e-05,
+    "A_noaa6x": -0.0
+   }
+  },
+  "why": "The tested Chromium (Playwright Chromium, 2 Dec 2026) refused NOAA's 2,000 samples/s audio as FLAC, WAV and Web Audio, and played 3,000 and above; other engines not verified. The spectrogram uses NOAA's 2,000 samples/s PCM. The playback PCM is a filtered, requantized derivative, not NOAA's PCM."
+ },
+ "summary_rule": "per whole second, the highest unquantized level among cells centred in [s, s+1); entries [row, code, column, level dB]",
+ "summaries": {
+  "A": [
+   [
+    128,
+    108,
+    2,
+    -67.1
+   ],
+   [
+    128,
+    99,
+    13,
+    -71.26
+   ],
+   [
+    139,
+    112,
+    18,
+    -64.85
+   ],
+   [
+    139,
+    110,
+    22,
+    -66.09
+   ],
+   [
+    139,
+    108,
+    35,
+    -66.82
+   ],
+   [
+    128,
+    105,
+    38,
+    -68.48
+   ],
+   [
+    139,
+    103,
+    47,
+    -69.36
+   ],
+   [
+    138,
+    94,
+    55,
+    -73.96
+   ],
+   [
+    139,
+    99,
+    64,
+    -71.7
+   ],
+   [
+    128,
+    91,
+    76,
+    -75.38
+   ],
+   [
+    141,
+    94,
+    81,
+    -74.13
+   ],
+   [
+    142,
+    95,
+    91,
+    -73.37
+   ],
+   [
+    140,
+    96,
+    96,
+    -72.79
+   ],
+   [
+    140,
+    91,
+    102,
+    -75.71
+   ],
+   [
+    138,
+    94,
+    114,
+    -73.8
+   ],
+   [
+    142,
+    86,
+    116,
+    -77.9
+   ],
+   [
+    143,
+    86,
+    127,
+    -78.04
+   ],
+   [
+    139,
+    94,
+    137,
+    -74.09
+   ],
+   [
+    140,
+    89,
+    139,
+    -76.41
+   ],
+   [
+    137,
+    88,
+    154,
+    -77.12
+   ],
+   [
+    142,
+    91,
+    158,
+    -75.34
+   ],
+   [
+    142,
+    89,
+    167,
+    -76.71
+   ],
+   [
+    142,
+    91,
+    170,
+    -75.42
+   ],
+   [
+    140,
+    86,
+    179,
+    -78.16
+   ],
+   [
+    139,
+    92,
+    187,
+    -75.19
+   ],
+   [
+    141,
+    97,
+    198,
+    -72.27
+   ],
+   [
+    134,
+    96,
+    207,
+    -72.79
+   ],
+   [
+    140,
+    94,
+    212,
+    -73.84
+   ],
+   [
+    141,
+    99,
+    224,
+    -71.49
+   ],
+   [
+    139,
+    99,
+    231,
+    -71.3
+   ],
+   [
+    139,
+    107,
+    238,
+    -67.43
+   ],
+   [
+    139,
+    104,
+    247,
+    -68.94
+   ],
+   [
+    139,
+    111,
+    248,
+    -65.51
+   ],
+   [
+    137,
+    93,
+    261,
+    -74.58
+   ],
+   [
+    139,
+    99,
+    265,
+    -71.68
+   ],
+   [
+    127,
+    95,
+    273,
+    -73.35
+   ],
+   [
+    138,
+    97,
+    285,
+    -72.39
+   ],
+   [
+    139,
+    94,
+    294,
+    -73.92
+   ],
+   [
+    138,
+    92,
+    301,
+    -75.13
+   ],
+   [
+    128,
+    129,
+    310,
+    -56.49
+   ],
+   [
+    128,
+    145,
+    317,
+    -48.46
+   ],
+   [
+    128,
+    146,
+    320,
+    -48.25
+   ],
+   [
+    128,
+    145,
+    332,
+    -48.55
+   ],
+   [
+    128,
+    146,
+    339,
+    -48.14
+   ],
+   [
+    128,
+    147,
+    349,
+    -47.71
+   ],
+   [
+    128,
+    147,
+    353,
+    -47.35
+   ],
+   [
+    128,
+    148,
+    360,
+    -47.19
+   ],
+   [
+    128,
+    147,
+    366,
+    -47.73
+   ],
+   [
+    129,
+    147,
+    379,
+    -47.65
+   ],
+   [
+    129,
+    147,
+    385,
+    -47.56
+   ],
+   [
+    129,
+    142,
+    391,
+    -50.03
+   ],
+   [
+    128,
+    105,
+    397,
+    -68.53
+   ],
+   [
+    128,
+    110,
+    411,
+    -65.96
+   ],
+   [
+    129,
+    109,
+    413,
+    -66.36
+   ],
+   [
+    128,
+    97,
+    421,
+    -72.4
+   ],
+   [
+    128,
+    96,
+    435,
+    -73.12
+   ],
+   [
+    128,
+    97,
+    441,
+    -72.28
+   ],
+   [
+    129,
+    92,
+    449,
+    -75.11
+   ],
+   [
+    128,
+    87,
+    457,
+    -77.57
+   ],
+   [
+    129,
+    93,
+    463,
+    -74.32
+   ]
+  ],
+  "B": [
+   [
+    98,
+    142,
+    13,
+    -49.87
+   ],
+   [
+    107,
+    153,
+    21,
+    -44.54
+   ],
+   [
+    111,
+    255,
+    41,
+    -38.71
+   ],
+   [
+    111,
+    255,
+    51,
+    -37.24
+   ],
+   [
+    110,
+    152,
+    62,
+    -44.88
+   ],
+   [
+    93,
+    146,
+    80,
+    -47.94
+   ],
+   [
+    127,
+    255,
+    104,
+    -39.86
+   ],
+   [
+    85,
+    133,
+    109,
+    -54.43
+   ],
+   [
+    119,
+    145,
+    138,
+    -48.56
+   ],
+   [
+    111,
+    149,
+    153,
+    -46.69
+   ],
+   [
+    120,
+    255,
+    170,
+    -36.61
+   ],
+   [
+    118,
+    255,
+    181,
+    -31.27
+   ],
+   [
+    118,
+    255,
+    187,
+    -32.51
+   ],
+   [
+    91,
+    142,
+    215,
+    -49.98
+   ],
+   [
+    93,
+    141,
+    219,
+    -50.34
+   ],
+   [
+    75,
+    145,
+    248,
+    -48.69
+   ],
+   [
+    76,
+    159,
+    264,
+    -41.29
+   ],
+   [
+    76,
+    160,
+    265,
+    -40.85
+   ],
+   [
+    76,
+    134,
+    289,
+    -53.8
+   ],
+   [
+    76,
+    139,
+    310,
+    -51.28
+   ],
+   [
+    78,
+    150,
+    327,
+    -46.15
+   ],
+   [
+    78,
+    145,
+    328,
+    -48.43
+   ],
+   [
+    113,
+    128,
+    355,
+    -57.14
+   ],
+   [
+    115,
+    124,
+    365,
+    -58.79
+   ],
+   [
+    90,
+    255,
+    386,
+    -31.83
+   ],
+   [
+    92,
+    255,
+    394,
+    -33.1
+   ],
+   [
+    90,
+    142,
+    410,
+    -50.21
+   ],
+   [
+    90,
+    128,
+    425,
+    -57.19
+   ],
+   [
+    120,
+    140,
+    452,
+    -51.01
+   ],
+   [
+    107,
+    143,
+    467,
+    -49.27
+   ],
+   [
+    121,
+    255,
+    483,
+    -31.17
+   ],
+   [
+    119,
+    255,
+    489,
+    -26.67
+   ],
+   [
+    119,
+    255,
+    503,
+    -28.63
+   ],
+   [
+    93,
+    151,
+    517,
+    -45.67
+   ],
+   [
+    121,
+    255,
+    542,
+    -36.31
+   ],
+   [
+    91,
+    137,
+    546,
+    -52.72
+   ]
+  ],
+  "C": [
+   [
+    221,
+    255,
+    8,
+    -37.86
+   ],
+   [
+    221,
+    255,
+    29,
+    -36.4
+   ],
+   [
+    238,
+    255,
+    56,
+    -39.07
+   ],
+   [
+    238,
+    255,
+    75,
+    -38.04
+   ],
+   [
+    221,
+    255,
+    94,
+    -36.35
+   ],
+   [
+    221,
+    155,
+    117,
+    -43.51
+   ]
+  ],
+  "D": [
+   [
+    64,
+    156,
+    40,
+    -42.94
+   ],
+   [
+    32,
+    155,
+    157,
+    -43.64
+   ],
+   [
+    47,
+    151,
+    267,
+    -45.53
+   ],
+   [
+    64,
+    255,
+    339,
+    -38.23
+   ],
+   [
+    34,
+    147,
+    374,
+    -47.7
+   ],
+   [
+    22,
+    118,
+    470,
+    -61.79
+   ]
+  ]
+ },
+ "contract": {
+  "lo_db": -120.0,
+  "hi_db": -40.0,
+  "step_db": 0.5,
+  "codes": {
+   "1": "below",
+   "2-162": "valid",
+   "255": "above",
+   "0,163-254": "refused"
+  },
+  "axis_hz": [
+   10,
+   24000
+  ],
+  "row_ratio": 1.0196486019431623,
+  "pixel_rule": "each screen pixel shows the highest code among the cells it intersects"
+ },
+ "corroboration": {
+  "A_detection_offsets_s": [
+   -0.864,
+   51.36
+  ],
+  "B_day": "2020-02-25 present",
+  "C_interval": "inside one logged interval",
+  "D_hour": "06:00 only"
+ },
+ "recordings": {
+  "A": {
+   "label": "blue whale",
+   "clip": "SanctSound_MB01_01_bluewhale_20181123T203257Z.wav",
+   "nominal_start_utc": "2018-11-23T20:32:57+00:00",
+   "doi": "10.25921/djfa-qy42",
+   "cite": "NOAA Office of National Marine Sanctuaries and U.S Navy. 2021. Blue Whale Sound Production Recorded at SanctSound Site MB01_01, SanctSound Data Products. NOAA National Centers for Environmental Information. https://doi.org/10.25921/djfa-qy42.",
+   "position_rounded": [
+    36.8,
+    -122.0
+   ],
+   "depth_m": [
+    115.5,
+    119.0
+   ],
+   "quality": [
+    [
+     "Compromised",
+     "20",
+     "50",
+     "2018-11-15T19:00:09 to 2019-03-28T06:44:09"
+    ],
+    [
+     "Good",
+     "50",
+     "24000",
+     "2018-11-15T19:00:09 to 2019-03-28T06:44:09"
+    ]
+   ],
+   "audio": {
+    "file": "sa-a-bluewhale-mb01-20181123T203257Z-60s-play4k-R1.flac",
+    "sha256": "fc062c9527aeb0903f360ac4873a2f5c00fc30dc17142065222fd47a53a1e87d",
+    "bytes": 121976,
+    "rate": 4000,
+    "samples": 240000,
+    "seconds": 60.0,
+    "source_rate": 2000
+   },
+   "grid": {
+    "file": "sa-a-bluewhale-mb01-20181123T203257Z-grid-R1.png",
+    "sha256": "d99a257a70261d47958187ad82b96ad4a3635f8a30c7973e31c0cfb4b00ca1f7",
+    "bytes": 41787,
+    "codes_sha256": "baa3dfd612287fb86412b97771f98dbbe17e71f01fa365bfb46950bc6666d115",
+    "cols": 465,
+    "rows": 145
+   },
+   "stft": {
+    "rate": 2000,
+    "nperseg": 1024,
+    "hop": 256,
+    "df": 1.953125,
+    "c0": 0.256,
+    "cell": 0.128
+   },
+   "bands": [
+    [
+     10,
+     10.7421875,
+     "nocell"
+    ],
+    [
+     999.0234375,
+     1000.0,
+     "nocell"
+    ],
+    [
+     1000.0,
+     24000,
+     "notinclip"
+    ]
+   ],
+   "x6": {
+    "file": "sa-a6-bluewhale-mb01-20181123T203257Z-noaa6x-play4k-R1.flac",
+    "sha256": "099d0311bed32113049dd8b56dcc8ac135438b3a950d5288266b45cc21bfe293",
+    "bytes": 30241,
+    "rate": 4000,
+    "samples": 40000,
+    "seconds": 10.0,
+    "source_rate": 2000,
+    "factor": 6,
+    "represented_hz": 166.7,
+    "rms_ratio_db_estimate": 21.45
+   }
+  },
+  "B": {
+   "label": "humpback whale song",
+   "clip": "SanctSound_CI02_04_humpbackwhalesong_20200225T123154Z.wav",
+   "nominal_start_utc": "2020-02-25T12:31:54+00:00",
+   "doi": "10.25921/vnsq-1029",
+   "cite": "NOAA Office of National Marine Sanctuaries and U.S Navy. 2022. Humpback Whale Sound Production Recorded at SanctSound Site CI02_04, SanctSound Data Products. NOAA National Centers for Environmental Information. https://doi.org/10.25921/vnsq-1029.",
+   "position_rounded": [
+    34.1,
+    -120.5
+   ],
+   "depth_m": [
+    74.0,
+    77.5
+   ],
+   "quality": [
+    [
+     "Good",
+     "20",
+     "24000",
+     "2020-02-05T21:00:09 to 2020-06-04T15:00:09"
+    ]
+   ],
+   "audio": {
+    "file": "sa-b-humpback-ci02-20200225T123154Z-35s-8k-R1.flac",
+    "sha256": "6c2cd4f92c75514e92cbb33d608d16e16f04f9f5045296b3afcea0b9c123dc05",
+    "bytes": 383639,
+    "rate": 8000,
+    "samples": 282653,
+    "seconds": 35.331625,
+    "source_rate": 8000
+   },
+   "grid": {
+    "file": "sa-b-humpback-ci02-20200225T123154Z-grid-R1.png",
+    "sha256": "fd7e79b80b80659656e6b1fbbe73a873142b6f6e192bf28630e8dde08a923a2b",
+    "bytes": 53753,
+    "codes_sha256": "58d5762389bb335577763acf30c9ae92625d4d731950ab4d7cf6c2596b3b9503",
+    "cols": 551,
+    "rows": 149
+   },
+   "stft": {
+    "rate": 8000,
+    "nperseg": 1024,
+    "hop": 512,
+    "df": 7.8125,
+    "c0": 0.064,
+    "cell": 0.064
+   },
+   "bands": [
+    [
+     10,
+     11.71875,
+     "nocell"
+    ],
+    [
+     3996.09375,
+     4000.0,
+     "nocell"
+    ],
+    [
+     4000.0,
+     24000,
+     "removed"
+    ]
+   ]
+  },
+  "C": {
+   "label": "plainfin midshipman chorus",
+   "clip": "SanctSound_CI01_05_plainfinmidshipman_20200607T041302Z.wav",
+   "nominal_start_utc": "2020-06-07T04:13:02+00:00",
+   "doi": "10.25921/2tcn-qk55",
+   "cite": "NOAA Office of National Marine Sanctuaries and U.S Navy. 2021. Plainfin Midshipman Sound Production Recorded at SanctSoundSite CI01_05, SanctSound Data Products. NOAA National Centers for Environmental Information. https://doi.org/10.25921/2tcn-qk55.",
+   "position_rounded": [
+    34.0,
+    -120.1
+   ],
+   "depth_m": [
+    14.5,
+    18.0
+   ],
+   "quality": [
+    [
+     "Good",
+     "20",
+     "24000",
+     "2020-06-04T23:00:09 to 2020-10-10T23:00:09"
+    ]
+   ],
+   "audio": {
+    "file": "sa-c-midshipman-ci01-20200607T041302Z-5s-R1.flac",
+    "sha256": "dcb66d4c6ddc0cfbb86dc9b8bbd985f99ea8736228adf86ec6eabff48ddcf20c",
+    "bytes": 121262,
+    "rate": 48000,
+    "samples": 248276,
+    "seconds": 5.172417,
+    "source_rate": 48000
+   },
+   "grid": {
+    "file": "sa-c-midshipman-ci01-20200607T041302Z-grid-R1.png",
+    "sha256": "b2c553ce5adfad8bafc78698fb843ae189bdc02fde8229d5fb7c66c5185d0de6",
+    "bytes": 12046,
+    "codes_sha256": "c841a62aa205d35ebc650f61d0898c48f346bed23e14293a8e46726a4ff06dff",
+    "cols": 118,
+    "rows": 253
+   },
+   "stft": {
+    "rate": 48000,
+    "nperseg": 8192,
+    "hop": 2048,
+    "df": 5.859375,
+    "c0": 0.08533333333333333,
+    "cell": 0.042666666666666665
+   },
+   "bands": [
+    [
+     10,
+     14.6484375,
+     "nocell"
+    ],
+    [
+     23997.0703125,
+     24000.0,
+     "nocell"
+    ]
+   ]
+  },
+  "D": {
+   "label": "dolphins (species not identified)",
+   "clip": "SanctSound_CI01_03_dolphins_20190904T064203Z.wav",
+   "nominal_start_utc": "2019-09-04T06:42:03+00:00",
+   "doi": "10.25921/sr6c-cg03",
+   "cite": "NOAA Office of National Marine Sanctuaries and U.S Navy. 2022. Dolphin Sound Production Recorded at SanctSound Site CI01_03, SanctSound Data Products. NOAA National Centers for Environmental Information. https://doi.org/10.25921/sr6c-cg03.",
+   "position_rounded": [
+    34.0,
+    -120.1
+   ],
+   "depth_m": [
+    15.5,
+    19.0
+   ],
+   "quality": [
+    [
+     "Good",
+     "20",
+     "24000",
+     "2019-08-14T23:00:09 to 2019-09-15T00:00:09"
+    ],
+    [
+     "Compromised",
+     "0",
+     "24000",
+     "2019-09-15T00:00:09 to 2019-10-09T09:00:09"
+    ]
+   ],
+   "audio": {
+    "file": "sa-d-dolphins-ci01-20190904T064203Z-5s-R1.flac",
+    "sha256": "14663e4bdfdd532a88f38bdb32170400635ebeada4e1f0383efd651296064ddb",
+    "bytes": 327791,
+    "rate": 48000,
+    "samples": 241984,
+    "seconds": 5.041333,
+    "source_rate": 48000
+   },
+   "grid": {
+    "file": "sa-d-dolphins-ci01-20190904T064203Z-grid-R1.png",
+    "sha256": "47bd1a13752fe7789465a267a97a0f13307fc4fffd2eb16b0d5941a8b3a4e62b",
+    "bytes": 48618,
+    "codes_sha256": "011a2718428b50a6b4030e80abbf3b150971e609a5360af26a9a8005551b4b4e",
+    "cols": 471,
+    "rows": 150
+   },
+   "stft": {
+    "rate": 48000,
+    "nperseg": 1024,
+    "hop": 512,
+    "df": 46.875,
+    "c0": 0.010666666666666666,
+    "cell": 0.010666666666666666
+   },
+   "bands": [
+    [
+     10,
+     23.4375,
+     "nocell"
+    ],
+    [
+     23976.5625,
+     24000.0,
+     "nocell"
+    ]
+   ]
+  }
+ },
+ "environment": {
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pandas": "3.0.5",
+  "soundfile": "0.14.0",
+  "libsndfile": "1.2.2",
+  "Pillow": "13.0.0"
+ }
+}

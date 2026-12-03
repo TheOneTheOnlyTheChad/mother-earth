@@ -1,0 +1,4 @@
+BREAK applied (pattern found): late-adopt
+FAIL 16a late readiness (clock past 20 s, timer not yet run): visual-only, audio not adopted, released {"st":"visual-only","why":"","audio":"unavailable","hidden":false,"empty":false,"btn":"Show the recording (3 files, about 0.54 MB)","btnHidden":true,"status":"Loaded the spectrogram. Audio unavailable (the decoded audio has an unexpected length); picture, readout and table are complete.","audios":0,
+note: 17a Back restored from the history cache: false
+signals-sound-ui: 85 passed, 1 failed

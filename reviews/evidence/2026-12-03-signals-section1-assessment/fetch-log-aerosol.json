@@ -1,0 +1,18 @@
+{
+  "purpose": "SIGNALS section 1 D10 aerosol QA (Chad yes at the Mac, 3 Dec 2026)",
+  "route": "Planetary Computer anonymous SAS token; Claude-in-Chrome page fetch; SHA-512 compared in-page with USGS LandsatLook STAC file:checksum before saving",
+  "files": [
+    {
+      "file": "LC09_L2SP_175084_20251125_20251126_02_T1_SR_QA_AEROSOL.TIF",
+      "status": 200,
+      "bytes": 3455079,
+      "sha256": "e3ace2c348e5b95f71d0ad77b7d855d176064b220f84f7075fa403006370e302",
+      "sha512": "f5864c45e9cfb74adac3f831265653c73e45943f4729ecdab7993852e6a53bfe2ede874b7310286ff9e56217b80a12dd78c39328ba977789682d3843c4d826a4",
+      "usgs_sha512_match": true,
+      "etag": "\"0x8DE2D32EFD3195A\"",
+      "last_modified": "Wed, 26 Nov 2025 21:29:52 GMT",
+      "fetch_start_utc": "2026-12-03T13:06:31.955Z",
+      "fetch_end_utc": "2026-12-03T13:06:37.842Z"
+    }
+  ]
+}

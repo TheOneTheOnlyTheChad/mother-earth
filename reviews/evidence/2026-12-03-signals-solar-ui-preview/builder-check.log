@@ -1,0 +1,5 @@
+build_solar --check: OK 2 files byte-identical
+build_solar: XRS-A encoding does not round-trip to the file's float32
+BREAK=sig4 exit 1
+build_solar: negative control 08:18
+BREAK=class-from-rounded exit 1

@@ -1,0 +1,273 @@
+{
+ "schema": "me-signals-solar-source-1",
+ "built_by": "phase1/signals/build_solar.py",
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "netCDF4": "1.7.5.1.post1"
+ },
+ "inputs": {
+  "g18": {
+   "file": "sci_xrsf-l2-avg1m_g18_d20251111_v2-2-2.nc",
+   "bytes": 300960,
+   "sha256": "81394ea3cb5c88ab79408c4517e626ab33a6a885ab9cac660418e16d8f87050a"
+  },
+  "g19": {
+   "file": "sci_xrsf-l2-avg1m_g19_d20251111_v2-2-2.nc",
+   "bytes": 301307,
+   "sha256": "010ac577e4770f37b4069c8fd12561c239f9455a664a939a8aa189bd4017ac7b"
+  },
+  "fls": {
+   "file": "sci_xrsf-l2-flsum_g18_d20251111_v2-2-2.nc",
+   "bytes": 45953,
+   "sha256": "cc36df6bb93f85f30cd31f94df111b630dc3ea0d11a1cb75d64800202411d47f"
+  }
+ },
+ "acquisition": {
+  "host": "https://data.ngdc.noaa.gov/platforms/solar-space-observing-satellites/goes/goes{18,19}/l2/data/",
+  "retrieved": "2026-12-03 08:16-08:18 UTC, anonymous HTTPS, saved through Chad's Chrome",
+  "server_last_modified": {
+   "g18": "16 Nov 2026 07:51:01 GMT",
+   "g19": "16 Nov 2026 08:35:43 GMT",
+   "fls": "16 Nov 2026 07:54:20 GMT"
+  },
+  "last_checked": "2026-12-03",
+  "version_note": "NCEI ReadMe (dated 16 Nov 2026) Table 4: v2-2-2 initial release 6 Oct 2026, re-release 18 Dec 2026. Recheck the server's bytes and version before a release freeze; the retained bytes are kept."
+ },
+ "file_attributes": {
+  "g18": {
+   "date_created": "2026-11-16T07:48:55.385Z",
+   "algorithm_date": "2025-08-13",
+   "license": "These data may be redistributed and used without restriction. "
+  },
+  "g19": {
+   "date_created": "2026-11-16T08:32:04.141Z",
+   "algorithm_date": "2025-08-13",
+   "license": "These data may be redistributed and used without restriction. "
+  }
+ },
+ "window": {
+  "start": "2025-11-11T08:00:00Z",
+  "end_exclusive": "2025-11-11T12:00:00Z",
+  "records": 240,
+  "time_epoch": "seconds since 2000-01-01 12:00:00 UTC (noon), leap seconds not counted; stamps are record starts"
+ },
+ "quantity": {
+  "units": "W m-2",
+  "what": "corrected 1-minute irradiance (observed minus electron estimate), received at GOES-18, integrated over each band",
+  "au_factor_window": [
+   "9.801629e-01",
+   "9.802372e-01"
+  ],
+  "au_normalised": false,
+  "bands": {
+   "xrsa": "0.05-0.4 nm (6.00e18-7.50e17 Hz; 24.8-3.10 keV)",
+   "xrsb": "0.1-0.8 nm (3.00e18-3.75e17 Hz; 12.4-1.55 keV)"
+  }
+ },
+ "encoding": {
+  "flux": "shortest decimal that rounds back to the file's float32 (up to 9 significant figures)",
+  "round_trip_exact": true,
+  "b_level": "B-band class-equivalent level, truncated, from the native float32 by exact decimal arithmetic; stored, never recomputed by the page",
+  "event_classes": "NOAA flare_class strings, verbatim",
+  "negative_controls": {
+   "08:18": {
+    "native": "3.5999244119011564e-06",
+    "level": "C3.5",
+    "four_significant_figures_would_give": "C3.6"
+   },
+   "10:14": {
+    "native": "0.0002999997232109308",
+    "level": "X2.9"
+   }
+  }
+ },
+ "quality_window_goes18": {
+  "flags_good": {
+   "xrsa": 240,
+   "xrsb": 240
+  },
+  "minutes_with_exclusions": {
+   "xrsa": [
+    {
+     "t": "09:15",
+     "mask": 2,
+     "flags": [
+      "particle_spike"
+     ],
+     "num": 59
+    },
+    {
+     "t": "11:19",
+     "mask": 2,
+     "flags": [
+      "particle_spike"
+     ],
+     "num": 59
+    },
+    {
+     "t": "11:24",
+     "mask": 2,
+     "flags": [
+      "particle_spike"
+     ],
+     "num": 59
+    },
+    {
+     "t": "11:26",
+     "mask": 2,
+     "flags": [
+      "particle_spike"
+     ],
+     "num": 59
+    },
+    {
+     "t": "11:27",
+     "mask": 2,
+     "flags": [
+      "particle_spike"
+     ],
+     "num": 59
+    },
+    {
+     "t": "11:38",
+     "mask": 2,
+     "flags": [
+      "particle_spike"
+     ],
+     "num": 59
+    },
+    {
+     "t": "11:41",
+     "mask": 2,
+     "flags": [
+      "particle_spike"
+     ],
+     "num": 59
+    },
+    {
+     "t": "11:58",
+     "mask": 2,
+     "flags": [
+      "particle_spike"
+     ],
+     "num": 59
+    }
+   ],
+   "xrsb": [
+    {
+     "t": "10:50",
+     "mask": 2,
+     "flags": [
+      "particle_spike"
+     ],
+     "num": 59
+    }
+   ]
+  },
+  "electron_correction_flag_counts": {
+   "0": 240
+  },
+  "xrs_primary_chan_counts": {
+   "5": 207,
+   "6": 5,
+   "10": 28
+  },
+  "fill": 0,
+  "at_or_below_floor": 0
+ },
+ "markers": {
+  "drawn": [
+   "X5.1 start 09:49",
+   "X5.1 peak 10:04",
+   "X5.1 end 10:17",
+   "M1.4 peak 08:09",
+   "C6.8 peak 08:38"
+  ],
+  "table_only": [
+   "M1.4 start/end",
+   "C6.8 start/end",
+   "POST_EVENT 09:25"
+  ],
+  "event_end": "NOAA's end threshold (XRS-B halfway back to the pre-flare background), not the end of all emission"
+ },
+ "cross_check": {
+  "spacecraft": "GOES-19",
+  "file": "sci_xrsf-l2-avg1m_g19_d20251111_v2-2-2.nc",
+  "sha256": "010ac577e4770f37b4069c8fd12561c239f9455a664a939a8aa189bd4017ac7b",
+  "shown_on_page": false,
+  "ratio_goes18_over_goes19": {
+   "xrsb": {
+    "median": 0.987565,
+    "p05": 0.980695,
+    "p95": 0.991949,
+    "min": 0.974187,
+    "max": 0.99821
+   },
+   "xrsa": {
+    "median": 1.004357,
+    "p05": 0.955437,
+    "p95": 1.032536,
+    "min": 0.885179,
+    "max": 1.074374
+   },
+   "percentile_method": "numpy linear"
+  },
+  "peak_b": {
+   "t": "10:04",
+   "value": "5.2864535e-04",
+   "level": "X5.2"
+  },
+  "peak_a": {
+   "t": "10:03",
+   "value": "1.7614604e-04"
+  },
+  "flags_good_all": true,
+  "minutes_with_exclusions": {
+   "xrsa": 32,
+   "xrsb": 3
+  },
+  "mask_137_minutes": [
+   {
+    "t": "09:37",
+    "mask": 137,
+    "flags": [
+     "eclipse",
+     "off_point",
+     "invalid_mode"
+    ],
+    "num": 48
+   },
+   {
+    "t": "09:38",
+    "mask": 137,
+    "flags": [
+     "eclipse",
+     "off_point",
+     "invalid_mode"
+    ],
+    "num": 51
+   }
+  ],
+  "note": "Mask 137 = flags on the excluded one-second points (eclipse, off_point, invalid_mode); NOAA's minute flag stays good_data. Not a statement that the spacecraft was in eclipse."
+ },
+ "rights": "Each NetCDF file's global attribute: license = 'These data may be redistributed and used without restriction.' Creator NOAA NCEI STP Solar Irradiance Team; publisher NOAA NCEI.",
+ "references": [
+  "Woods et al. (2024) doi:10.1029/2024JA032925",
+  "Machol et al. (2026) doi:10.1029/2026JA035181"
+ ],
+ "caveats": [
+  "A good flag is NOAA's processing status, not proof of perfect accuracy.",
+  "Electron contamination is estimated and removed; no dark-radiation correction for solar energetic particle events (ReadMe caveats 3-4).",
+  "GOES-R XRS-A is not comparable to pre-2017 GOES values without adjustment (ReadMe caveat 1).",
+  "Science-quality data differ from SWPC's operational real-time values (ReadMe caveat 9)."
+ ],
+ "assets": {
+  "data": {
+   "file": "goes18-xrs-20251111T0800-240m-R1.json",
+   "bytes": 16255,
+   "sha256": "119e0586557610016713a3cae954c35ce625b41e502a9bb966dfc25270cd35ca",
+   "loaded": "on Open"
+  }
+ }
+}

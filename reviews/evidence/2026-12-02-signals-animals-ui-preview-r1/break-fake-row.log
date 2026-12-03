@@ -1,0 +1,5 @@
+BREAK applied (pattern found): fake-row
+FAIL 3c A at 10.3 Hz (below the first row, 10.74 Hz): no-cell stripes [36,135,141]
+FAIL 4c arrows/PageDown: readout gives the real cell interval, row range, bin count and decoded level [{"col":3,"row":144,"nocell":""},"Clip time 0.576–0.704 s (nominal UTC 20:32:57.6) · 10.00 Hz–12.70 Hz (1 FFT bin) · ≈ -91.0 dB re FS²/Hz (relative, 0.5 dB steps)"]
+FAIL 7b 6× playback: 10 s file; cursor at original time = played time × 6 {"ct":1.41094,"dur":10,"cur":145.475,"w":1098,"clock":"0:01.3 / 0:10.0 played (original 0:08.0)"}
+signals-animals-ui: 105 passed, 3 failed (BREAK fake-row)

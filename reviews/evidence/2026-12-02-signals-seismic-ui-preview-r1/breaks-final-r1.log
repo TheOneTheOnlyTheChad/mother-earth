@@ -1,0 +1,25 @@
+eager-load rc=1 fails=1 :: signals-seismic-ui: 70 passed, 1 failed :: FAIL 1d exactly module + 4 assets on Open {"mod":1,"a":{"sur-bhz-20230206T0115-vel-minmax-1s-R1.f32":2,"sur-bh|
+no-hash rc=1 fails=4 :: signals-seismic-ui: 67 passed, 4 failed :: FAIL 13 tampered grid: failed, nothing shown {"state":"ready","why":"","gen":1,"qty":"vel","variant":"full","s|FAIL 13 tampered data: failed, nothing shown {"state":"failed","why":"Expected ',' or '}' after property value|
+stale-adopt rc=1 fails=3 :: signals-seismic-ui: 68 passed, 3 failed :: FAIL 14 no adoption after leaving {"state":"ready","why":"","gen":0,"qty":"vel","variant":"full","sel":{"col":|FAIL 14c the in-flight request was aborted [["css2","net::ERR_FAILED"]]|
+no-abort rc=1 fails=1 :: signals-seismic-ui: 70 passed, 1 failed :: FAIL 14c the in-flight request was aborted [["css2","net::ERR_FAILED"]]|
+counts-labelled-as-velocity rc=1 fails=1 :: signals-seismic-ui: 70 passed, 1 failed :: FAIL 8a counts readout from the counts file, labelled "02:00:13–02:00:14 UTC (second 2713 of the hour) · ve|
+peak-as-total rc=1 fails=1 :: signals-seismic-ui: 70 passed, 1 failed :: FAIL 2 wording: processed peak |
+missing-prefilter-note rc=1 fails=1 :: signals-seismic-ui: 70 passed, 1 failed :: FAIL 2 wording: filter corners |
+transition-unstated rc=1 fails=2 :: signals-seismic-ui: 69 passed, 2 failed :: FAIL 4b bottom cell transition stated "Selected cell (keyboard, one frequency bin; on screen it may share a pi|FAIL 4c top cell transition stated "Selected cell (keyboard, one frequency bin; on screen it may share a pixel|
+predicted-shown-as-pick rc=1 fails=1 :: signals-seismic-ui: 70 passed, 1 failed :: FAIL 2 wording: predicted marks |
+timing-claim rc=1 fails=1 :: signals-seismic-ui: 70 passed, 1 failed :: FAIL 2 wording: timing |
+readout-overprecise rc=1 fails=4 :: signals-seismic-ui: 67 passed, 4 failed :: FAIL 4 cell 60,813 readout [{"col":60,"row":813,"nocell":"","px":null},"Selected cell (keyboard, one frequency|FAIL 4 cell 10,400 readout [{"col":10,"row":400,"nocell":"","px":null},"Selected cell (keyboard, one frequency|
+two-players rc=1 fails=2 :: signals-seismic-ui: 69 passed, 2 failed :: FAIL 10a section 4 Play pauses section 6 {"s6":false,"s4":true}|FAIL 10b section 6 Play pauses section 4 {"s6":true,"s4":false}|
+no-volume-inherit rc=1 fails=1 :: signals-seismic-ui: 70 passed, 1 failed :: FAIL 9c excerpt loaded once, 0.7 s, inherits volume, full paused [{"d":4.5,"v":0.3,"paused":true},{"d":0.7,"v"|
+autoplay rc=1 fails=1 :: signals-seismic-ui: 70 passed, 1 failed :: FAIL 1g nothing playing after load |
+no-hidden-pause rc=1 fails=1 :: signals-seismic-ui: 70 passed, 1 failed :: FAIL 11 hidden page pauses |
+no-leave-reset rc=1 fails=4 :: signals-seismic-ui: 67 passed, 4 failed :: FAIL 12 pagehide releases everything {"state":"ready","why":"","gen":1,"qty":"vel","variant":"full","sel":{"co|FAIL 14 no adoption after leaving {"state":"ready","why":"","gen":1,"qty":"vel","variant":"full","sel":{"col":|
+speed-undeclared rc=1 fails=2 :: signals-seismic-ui: 69 passed, 2 failed :: FAIL 1h player declares the 800× transformation "Listen to the earthquake. Nothing plays until you press Play|FAIL 9f full variant message declares 800× and one gain "Full hour (4.5 s). One gain for the whole file, so r|
+gain-undeclared rc=1 fails=1 :: signals-seismic-ui: 70 passed, 1 failed :: FAIL 9d excerpt gain declared |
+partial-panel rc=1 fails=1 :: signals-seismic-ui: 70 passed, 1 failed :: FAIL 20 failure after reveal clears the view {"state":"failed","why":"the observation could not be shown","gen|
+summary-unchecked rc=1 fails=1 :: signals-seismic-ui: 70 passed, 1 failed :: FAIL 19 summary checked against the waveform {"state":"ready","why":"","gen":1,"qty":"vel","variant":"full","s|
+opt-no-cancel rc=1 fails=1 :: signals-seismic-ui: 70 passed, 1 failed :: FAIL 15c cancelling the optional job aborts its request [["css2","net::ERR_FAILED"]]|
+no-text-fallback rc=1 fails=1 :: signals-seismic-ui: 70 passed, 1 failed :: FAIL 16 text-only with tables {"state":"failed","why":"the spectrogram image could not be decoded","gen":2,"qt|
+live-wording rc=1 fails=1 :: signals-seismic-ui: 70 passed, 1 failed :: FAIL 2 wording: not live (panel) |
+budget-over rc=1 fails=1 :: signals-seismic-ui: 70 passed, 1 failed :: FAIL 1e module within budget 57662|
+DONE

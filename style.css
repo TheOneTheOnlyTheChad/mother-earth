@@ -397,6 +397,15 @@ details.cd>.cav{margin-top:2px}
 .top .promise.fit>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 @container (max-width:63ch){.top .promise.fit>span{display:none}}
 /* TIDES-NAV:END */
+/* SIGNALS-NAV:BEGIN — seven tabs (Signals added after Animals, signals-ui preview, 1 Dec 2026). Measured by
+   phase1/signals-nav.test.cjs with the real fonts and with fallback fonts. Earlier rules are kept; these only tighten where
+   seven tabs did not fit (fallback fonts overflowed at 320–600 and 721–761 px; real fonts at 481 px). */
+@media (min-width:481px) and (max-width:720px){.tabs a{padding:0 3px;letter-spacing:0;font-size:13px}}   /* phone/tablet two-row header: full-size tabs needed 604 px at 600 px (fallback), 472 px at 481 px (real) */
+@media (min-width:721px) and (max-width:800px){.top h1{font-size:18px}.tabs a{padding:0 1px;letter-spacing:0;font-size:12px}}   /* one-row header: fallback fonts were 52 px too wide at 721 px, 32 px at 761 px */
+@media (max-width:400px){.tabs a{padding:0 1px;letter-spacing:0;font-size:11px}}   /* fallback fonts: 32 px too wide at 360 px */
+@media (max-width:350px){.tabs a{font-size:10.5px}}   /* 341–350 px: fallback fonts 9 px too wide at 11 px */
+@media (max-width:340px){.tabs a{padding:0 .5px;font-size:10px}}   /* 320 px: fallback fonts needed 344 px for a 300 px row */
+/* SIGNALS-NAV:END */
 body.tl .top{position:sticky;top:0;z-index:40}
 body.tl .tlmain{max-width:1400px;margin:0 auto;padding:16px}
 body.tl .tlmain h2{font:700 26px/1.1 var(--display);letter-spacing:.03em;text-transform:uppercase;margin:4px 0 6px}
@@ -1079,3 +1088,13 @@ body.sky-zoom #layers-btn,body.sky-zoom #bare-hint,body.sky-zoom #layers-panel{v
 .soilsw{display:inline-block;flex:0 0 auto;width:14px;height:10px;border:1.5px solid transparent;border-radius:1px}
 .soilper summary{cursor:pointer}
 .inspector.soilview dl{grid-template-columns:minmax(0,1fr);gap:0 0}.inspector.soilview dt{margin-top:8px;color:var(--dim)}.inspector.soilview dd{margin:0}   /* soil inspector: stacked like the place view, so the figures get the panel's width (GPT preview review H3) */
+/* BRAND-MARK:BEGIN — Day and night mark beside the heading on every page (brand-ui preview, 3 Dec 2026). Regular mark at 32 px;
+   the heavier small version at 24 px up to 480 px. Not shown at 721–960 px, where the one-row header has no room for it with
+   fallback fonts (the Menu would be pushed off screen). Also not shown below 430 px on pages with a clock, where with fallback
+   fonts the mark would clip the heading (R1, 3 Dec 2026). Decorative (alt=""): the heading names Mother Earth. */
+.top h1 picture{display:inline-flex;vertical-align:middle;margin:-3px 8px 0 0}
+.top h1 .brand-mark{display:block;width:32px;height:32px}
+@media (max-width:480px){.top h1 picture{margin:-2px 6px 0 0}.top h1 .brand-mark{width:24px;height:24px}}
+@media (min-width:721px) and (max-width:960px){.top h1 picture{display:none}}
+@media (max-width:429px){.top:has(.clock) h1 picture{display:none}}
+/* BRAND-MARK:END */

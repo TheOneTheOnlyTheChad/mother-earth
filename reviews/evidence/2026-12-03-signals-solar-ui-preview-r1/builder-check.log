@@ -1,0 +1,1 @@
+build_solar --check: OK 2 files byte-identical

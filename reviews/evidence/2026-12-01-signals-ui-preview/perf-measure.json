@@ -1,0 +1,60 @@
+{
+ "390": {
+  "initial": [
+   [
+    "signals.html",
+    10620
+   ],
+   [
+    "signals.css?v=202612311000",
+    7068
+   ],
+   [
+    "style.css?v=202612311100",
+    91317
+   ],
+   [
+    "signals.js?v=202612311000",
+    18662
+   ]
+  ],
+  "initialBytes": 127667,
+  "onDemand": [
+   [
+    "assets/signals/swell/ndbc41025-2026-10-18_24-R1.json",
+    79960
+   ]
+  ],
+  "clickToDrawnMs": 176,
+  "perSelectionMs": 1.41
+ },
+ "1280": {
+  "initial": [
+   [
+    "signals.html",
+    10620
+   ],
+   [
+    "style.css?v=202612311100",
+    91317
+   ],
+   [
+    "signals.css?v=202612311000",
+    7068
+   ],
+   [
+    "signals.js?v=202612311000",
+    18662
+   ]
+  ],
+  "initialBytes": 127667,
+  "onDemand": [
+   [
+    "assets/signals/swell/ndbc41025-2026-10-18_24-R1.json",
+    79960
+   ]
+  ],
+  "clickToDrawnMs": 192,
+  "perSelectionMs": 1.46
+ }
+}

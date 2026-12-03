@@ -1,0 +1,4 @@
+BREAK applied (pattern found): x6-no-cancel
+FAIL 20e the pending 6× request was aborted; only the original’s object URL alive; no page error [[["https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap","net::ERR_FAILED"]],{"made":1,"revoked":0},[]]
+FAIL 20g recording switched while 6× pending: the 6× request aborted; B shown with only its own audio and message [{"st":"ready","why":"","audio":"ready","rec":"B","variant":"orig","hidden":false,"empty":false,"status":"Loaded humpback whale song: 35.3 s of sound and its spectrogram. Nothing plays until you press Play.","audios":1,"urls":{"made":2,"revoked":1},"title":"Humpback whale song"},{"msg":"Original recording, original speed, NOAA’s clip level. Volume only turns it down.","n":1,"x6":"none","v":"orig"}
+signals-animals-ui: 106 passed, 2 failed (BREAK x6-no-cancel)

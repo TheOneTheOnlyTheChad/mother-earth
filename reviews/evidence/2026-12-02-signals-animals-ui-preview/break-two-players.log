@@ -1,0 +1,5 @@
+BREAK applied (pattern found): two-players
+FAIL 14a section 4 starts: section 5 pauses and says why {"s5":true,"s4":true,"msg":"Playing: original recording, original speed, NOAA’s clip level."}
+FAIL 14b section 5 starts: section 4 pauses; its own pause handling stops its loop {"s5":true,"s4":true,"loop4":true}
+signals-animals-ui: 96 passed, 2 failed (BREAK two-players)
+rc=1

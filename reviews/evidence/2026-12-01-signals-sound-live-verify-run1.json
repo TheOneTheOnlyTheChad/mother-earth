@@ -1,0 +1,24 @@
+{
+ "verifier": "reviews/2026-12-01-signals-sound-live-verify.js",
+ "verifier_sha256": "35041c9997502830abe002609f65c834b2045bc83a4fe0203b9ea4e6354f7337",
+ "verifier_fetched": {
+  "status": 200,
+  "bytes": 10725,
+  "utc": "2026-12-01T16:09:44.158Z"
+ },
+ "run_by": "Claude, browser pane (Chad's Mac desktop app), the exact fetched bytes evaluated after their sha256 was checked",
+ "manifest": {
+  "path": "reviews/evidence/2026-12-01-signals-sound-manifest.json",
+  "status": 200,
+  "bytes": 12149,
+  "sha256": "00cf280408e2f73c4a37ab14fcf432435eda1937bfeaf16ca14290df5d0289cf",
+  "ok": true
+ },
+ "expected": 80,
+ "checked": 80,
+ "ok": 80,
+ "bad": [],
+ "started_utc": "2026-12-01T16:09:50.229Z",
+ "ended_utc": "2026-12-01T16:10:23.172Z",
+ "note": "Every path 200 with the manifest's bytes and sha256; the full per-path report was read in the pane. Section-4 and changed paths: signals-sound.js 27851 a4d13e7da612\u2026, signals.html 13175 2d6f53f9fe06\u2026, sources.html 175493 6aa70ee7be32\u2026, SOURCE.json 8893 79f10a8bf6e5\u2026, FLAC 344241 1903d76800cb\u2026, PNG 168305 40d91b495ded\u2026"
+}

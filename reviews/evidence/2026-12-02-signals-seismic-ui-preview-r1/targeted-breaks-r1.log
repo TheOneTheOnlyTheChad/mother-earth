@@ -1,0 +1,8 @@
+adopt-unowned rc=1 :: signals-seismic-targeted: 52 passed, 1 failed :: FAIL T1a late cancelled decode does not unset the current excerpt {"nq":2,"s":{"state":"ready","why":"","gen":|
+cancel-keeps-media rc=1 :: signals-seismic-targeted: 51 passed, 2 failed :: FAIL T1b exactly two owned audio elements (full + current excerpt) 3|FAIL T1e cancelling during decode disposes the pending element {"n":2,"s":{"state":"ready","why":"","gen":1,"q|
+pending-play-enabled rc=1 :: signals-seismic-targeted: 52 passed, 1 failed :: FAIL T6 Play disabled while the chosen excerpt is pending false|
+pointer-unpooled rc=1 :: signals-seismic-targeted: 42 passed, 11 failed :: FAIL T2 dpr1 w1200 pixel 55,4: readout = drawn pooled value and its winning cell {"e":{"best":35,"br":82,"bc":|FAIL T2 dpr1 w1200 pixel 67,5: readout = drawn pooled value and its winning cell {"e":{"best":42,"br":101,"bc"|
+pool-no-colmax rc=1 :: signals-seismic-targeted: 47 passed, 6 failed :: FAIL T2 dpr1 w1200 pixel 822,119: drawn colour = colour of the independently pooled code {"px":[207,69,69,255]|FAIL T2 dpr1 w1200 pixel 822,119: readout = drawn pooled value and its winning cell {"e":{"best":145,"br":776,|
+utc-no-round rc=1 :: signals-seismic-targeted: 52 passed, 1 failed :: FAIL T3 UTC formatting carries rounding (01:16:00, 01:16:00.0, 02:00:00, 02:00:00.0) ["01:15:60","01:15:60.0",|
+cap-after-read rc=1 :: signals-seismic-targeted: 52 passed, 1 failed :: FAIL T4 oversized body: stopped while reading, nothing shown {"state":"failed","why":"the file is larger than |
+DONE

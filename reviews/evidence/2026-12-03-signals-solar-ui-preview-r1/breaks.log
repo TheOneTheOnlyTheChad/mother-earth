@@ -1,0 +1,70 @@
+== BREAK eager-load exit 1: 7 FAIL lines; signals-solar-ui: 67 passed, 7 failed (BREAK eager-load)
+FAIL 1c ready, one generation for one Open {"state":"ready","why":"","sel":124,"marks":["M1.4 peak 08:09","C6.8 peak 08:38","X5.1 start 09:49","X5.1 peak 10:04","X5.1 end 10:17"],"retries":0,"gen":2}
+FAIL 1d exactly module + 1 asset on Open {"mod":1,"a":2,"bytes":{"mod":25037,"data":16255},"failed":[["css2","net::ERR_FAILED"],["goes18-xrs-20251111T0800-240m-R1.json","net::ERR_ABORTED"]],"reqs":2}
+FAIL 12 network failure retried once, then ready [{"state":"ready","why":"","sel":124,"marks":["M1.4 peak 08:09","C6.8 peak 08:38","X5.1 start 09:49","X5.1 peak 10:04","X5.1 end 10:17"],"retries":0,"gen":2},2]
+FAIL 16c before-return: the late module neither fetches data nor shows the panel [{"dis":true,"hid":true,"txt":"Show the X-ray record (one file, about 16 KB)","st":"Loaded: four hours of GOES-18 X-ray measurements around
+== BREAK no-hash exit 1: 1 FAIL lines; signals-solar-ui: 75 passed, 1 failed (BREAK no-hash)
+FAIL 9 tampered file fails cleanly {"state":"ready","why":"","sel":124,"marks":["M1.4 peak 08:09","C6.8 peak 08:38","X5.1 start 09:49","X5.1 peak 10:04","X5.1 end 10:17"],"retries":0,"gen":1}
+== BREAK schema-mismatch exit 1: 1 FAIL lines; signals-solar-ui: 75 passed, 1 failed (BREAK schema-mismatch)
+FAIL 10a schema mismatch fails cleanly {"state":"ready","why":"","sel":124,"marks":["M1.4 peak 08:09","C6.8 peak 08:38","X5.1 start 09:49","X5.1 peak 10:04","X5.1 end 10:17"],"retries":0,"gen":1}
+== BREAK stale-adopt exit 1: 3 FAIL lines; signals-solar-ui: 73 passed, 3 failed (BREAK stale-adopt)
+FAIL 1c ready, one generation for one Open {"state":"ready","why":"","sel":124,"marks":["M1.4 peak 08:09","C6.8 peak 08:38","X5.1 start 09:49","X5.1 peak 10:04","X5.1 end 10:17"],"retries":0,"gen":0}
+FAIL 13a not adopted after leaving {"state":"ready","why":"","sel":124,"marks":["M1.4 peak 08:09","C6.8 peak 08:38","X5.1 start 09:49","X5.1 peak 10:04","X5.1 end 10:17"],"retries":0,"gen":0}
+FAIL 13b in-flight request aborted [["css2","net::ERR_FAILED"]]
+== BREAK no-abort exit 1: 1 FAIL lines; signals-solar-ui: 75 passed, 1 failed (BREAK no-abort)
+FAIL 13b in-flight request aborted [["css2","net::ERR_FAILED"]]
+== BREAK no-cap exit 1: 1 FAIL lines; signals-solar-ui: 75 passed, 1 failed (BREAK no-cap)
+FAIL 11 oversized body stopped, not retried {"state":"failed","why":"the data file does not match its fingerprint","sel":124,"marks":[],"retries":0,"gen":2}
+== BREAK retry-on-any exit 1: 2 FAIL lines; signals-solar-ui: 74 passed, 2 failed (BREAK retry-on-any)
+FAIL 11 oversized body stopped, not retried {"state":"failed","why":"stopped reading the data file: larger than expected","sel":124,"marks":[],"retries":1,"gen":2}
+FAIL 11b HTTP error fails, not retried [{"state":"failed","why":"data file: HTTP 503","sel":124,"marks":[],"retries":1,"gen":2},2]
+== BREAK class-from-rounded exit 1: 2 FAIL lines; signals-solar-ui: 74 passed, 2 failed (BREAK class-from-rounded)
+FAIL 3b 08:18: stored level C3.5 beside a rounded readout 3.600 × 10⁻⁶ "Minute starting 08:18 UTC (10:18 SAST) · XRS-B ≈ 3.600 × 10⁻⁶ W m⁻² · XRS-B level C3.6 · XRS-A ≈ 1.791 × 10⁻⁷ W m⁻² · X
+FAIL 3b 10:14: stored level X2.9 beside a rounded readout 3.000 × 10⁻⁴ "Minute starting 10:14 UTC (12:14 SAST) · XRS-B ≈ 3.000 × 10⁻⁴ W m⁻² · XRS-B level X3.0 · XRS-A ≈ 6.327 × 10⁻⁵ W m⁻² · X
+== BREAK ladder-on-A exit 1: 2 FAIL lines; signals-solar-ui: 74 passed, 2 failed (BREAK ladder-on-A)
+FAIL 2 wording: B-only ladder "B-only ladder"
+FAIL 6c ladder letters and "XRS-B class" heading ["10⁻⁹","10⁻⁸","10⁻⁷","10⁻⁶","10⁻⁵","10⁻⁴","10⁻³","W m⁻²","A","B","C","M","X","Flare class","08:00","08:30","09:00","09:30","10:00","10:30","
+== BREAK excluded-minute-dropped exit 1: 3 FAIL lines; signals-solar-ui: 73 passed, 3 failed (BREAK excluded-minute-dropped)
+FAIL 4a both lines, 239 solid segments each [224,237]
+FAIL 14b B solid segments exclude bad, floor and interpolated joins 231
+FAIL 14c A unknown minute is a gap 222
+== BREAK loader-no-pagehide exit 1: 4 FAIL lines; signals-solar-ui: 70 passed, 4 failed (BREAK loader-no-pagehide)
+FAIL 16c before-return: the late module neither fetches data nor shows the panel [{"dis":true,"hid":true,"txt":"Show the X-ray record (one file, about 16 KB)","st":"Loaded: four hours of GOES-18 X-ray measurements around
+FAIL 16 before-return block completed "page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#sx-open')\u001b[22m\n\u001b[2m    - locator resolved to <button disabled hidden=\"\" id=\"sx-ope
+FAIL 16c after-return: the late module neither fetches data nor shows the panel [{"dis":true,"hid":true,"txt":"Show the X-ray record (one file, about 16 KB)","st":"Loaded: four hours of GOES-18 X-ray measurements around 
+FAIL 16 after-return block completed "page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#sx-open')\u001b[22m\n\u001b[2m    - locator resolved to <button disabled hidden=\"\" id=\"sx-open
+== BREAK loader-no-gen-check exit 1: 4 FAIL lines; signals-solar-ui: 70 passed, 4 failed (BREAK loader-no-gen-check)
+FAIL 16c before-return: the late module neither fetches data nor shows the panel [{"dis":true,"hid":true,"txt":"Show the X-ray record (one file, about 16 KB)","st":"Loaded: four hours of GOES-18 X-ray measurements around
+FAIL 16 before-return block completed "page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#sx-open')\u001b[22m\n\u001b[2m    - locator resolved to <button disabled hidden=\"\" id=\"sx-ope
+FAIL 16c after-return: the late module neither fetches data nor shows the panel [{"dis":true,"hid":true,"txt":"Show the X-ray record (one file, about 16 KB)","st":"Loaded: four hours of GOES-18 X-ray measurements around 
+FAIL 16 after-return block completed "page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#sx-open')\u001b[22m\n\u001b[2m    - locator resolved to <button disabled hidden=\"\" id=\"sx-open
+== BREAK join-gaps exit 1: 2 FAIL lines; signals-solar-ui: 74 passed, 2 failed (BREAK join-gaps)
+FAIL 14b B solid segments exclude bad, floor and interpolated joins 237
+FAIL 14c A unknown minute is a gap 239
+== BREAK interp-solid exit 1: 2 FAIL lines; signals-solar-ui: 74 passed, 2 failed (BREAK interp-solid)
+FAIL 14a interpolated minute: two dashed segments 0
+FAIL 14b B solid segments exclude bad, floor and interpolated joins 235
+== BREAK auto-axis exit 1: 2 FAIL lines; signals-solar-ui: 74 passed, 2 failed (BREAK auto-axis)
+FAIL 6a seven decade labels 10⁻⁹..10⁻³ 
+FAIL 6b log axis linear in decades [38,null,204.8]
+== BREAK nine-markers exit 1: 20 FAIL lines;     at /home/claude/mother-earth/phase1/signals-solar-ui.test.cjs:180:56
+FAIL 1c ready, one generation for one Open {"state":"failed","why":"the flare list does not give the expected five markers","sel":124,"marks":[],"retries":0,"gen":2}
+FAIL 1g open button hidden, view shown 
+FAIL 2 wording: B-only ladder "B-only ladder"
+FAIL 2 wording: level not a flare "level not a flare"
+== BREAK end-as-emission-over exit 1: 1 FAIL lines; signals-solar-ui: 75 passed, 1 failed (BREAK end-as-emission-over)
+FAIL 2 wording: end threshold "end threshold"
+== BREAK primary-wording exit 1: 1 FAIL lines; signals-solar-ui: 75 passed, 1 failed (BREAK primary-wording)
+FAIL 2 wording: never "primary" for the spacecraft 
+== BREAK au-normalised-claim exit 1: 1 FAIL lines; signals-solar-ui: 75 passed, 1 failed (BREAK au-normalised-claim)
+FAIL 2 wording: not 1 AU "not 1 AU"
+== BREAK partial-panel exit 1: 1 FAIL lines; signals-solar-ui: 75 passed, 1 failed (BREAK partial-panel)
+FAIL 11c failure while drawing: failed, view hidden and empty {"state":"failed","why":"the observation could not be shown","sel":124,"marks":["M1.4 peak 08:09","C6.8 peak 08:38","X5.1 start 09:49","X5.1 peak 10:04","X5.1
+== BREAK no-leave-reset exit 1: 3 FAIL lines; signals-solar-ui: 73 passed, 3 failed (BREAK no-leave-reset)
+FAIL 8 pagehide releases the panel {"state":"ready","why":"","sel":124,"marks":["M1.4 peak 08:09","C6.8 peak 08:38","X5.1 start 09:49","X5.1 peak 10:04","X5.1 end 10:17"],"retries":0,"gen":1}
+FAIL 13a not adopted after leaving {"state":"ready","why":"","sel":124,"marks":["M1.4 peak 08:09","C6.8 peak 08:38","X5.1 start 09:49","X5.1 peak 10:04","X5.1 end 10:17"],"retries":0,"gen":1}
+FAIL 13b in-flight request aborted [["css2","net::ERR_FAILED"]]
+== BREAK live-wording exit 1: 1 FAIL lines; signals-solar-ui: 75 passed, 1 failed (BREAK live-wording)
+FAIL 2 wording: not live "not live"
+== BREAK budget-over exit 1: 1 FAIL lines; signals-solar-ui: 75 passed, 1 failed (BREAK budget-over)
+FAIL 1e module within budget 30996

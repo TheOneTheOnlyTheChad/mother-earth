@@ -1,0 +1,4 @@
+BREAK applied (pattern found): cursor-offset
+FAIL 6b cursor at currentTime within 3 px; loop on while playing {"ct":2.112817,"paused":false,"loop":true,"cur":50.8068,"w":1104}
+FAIL 8a reduced motion: cursor at the whole second {"ct":1.605782,"cur":30.4,"w":1104}
+signals-sound-ui: 60 passed, 2 failed

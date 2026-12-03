@@ -1,0 +1,135 @@
+diff --git a/signals.js b/signals.js
+index e6006a4..545c88c 100644
+--- a/signals.js
++++ b/signals.js
+@@ -31,7 +31,9 @@
+   })();
+ 
+   const S = { state: 'idle', why: '', data: null, sel: 0, axis: 'f', token: 0, ctl: null, draws: 0 };
+-  window.__signals = S;   // read-only window for tests
++  // a read-only view of the state for tests and debugging (the state itself is not exposed)
++  window.__signals = Object.freeze({ get state() { return S.state; }, get why() { return S.why; }, get sel() { return S.sel; }, get draws() { return S.draws; },
++    get data() { return S.data ? Object.freeze({ nslots: S.data.nslots }) : null; } });
+   const openBtn = $('sw-open'), status = $('sw-status'), view = $('sw-view');
+ 
+   // ---------- helpers
+@@ -57,14 +59,26 @@
+   }
+ 
+   // ---------- validation: refuse, never guess
++  // the supported band grid: NDBC WPM bands 2–47 (faq/wavespectra.shtml); drawing uses the fixed edges F0/F1
++  const GRID_F = [...Array.from({ length: 13 }, (_, i) => 0.0325 + 0.005 * i), ...Array.from({ length: 26 }, (_, i) => 0.10 + 0.01 * i), ...Array.from({ length: 7 }, (_, i) => 0.365 + 0.02 * i)];
++  const GRID_W = [...Array(13).fill(0.005), ...Array(26).fill(0.010), ...Array(7).fill(0.020)];
++  const STR = ['id', 'producer', 'product', 'source_url', 'source_last_modified', 'source_sha256', 'retrieved', 'cadence', 'quantity', 'unit', 'bands', 'precision', 'missing', 'processing', 'version_note', 'access', 'licence', 'licence_source', 'credit'];
++  const STATION_STR = ['id', 'name', 'operator', 'platform', 'reference_position', 'position_note'];
+   function validate(a) {
+     const bad = m => { throw new Error(m); };
++    const str = v => typeof v === 'string' && v.length > 0;
+     if (!a || a.format !== 1) bad('unknown format');
+     if (a.id !== 'sig-03-ndbc41025-2026-10-18' || !a.source || a.source.id !== a.id) bad('wrong observation');
++    const m = a.source;
++    if (!STR.every(k => str(m[k])) || !/^https:\/\//.test(m.source_url) || !/^https:\/\//.test(m.licence_source) || !/^[0-9a-f]{64}$/.test(m.source_sha256)
++      || !Number.isInteger(m.source_bytes) || !m.station || typeof m.station !== 'object' || !STATION_STR.every(k => str(m.station[k]))
++      || typeof m.station.water_depth_m !== 'number' || !Array.isArray(m.interval_utc) || m.interval_utc.length !== 2 || !m.interval_utc.every(str)) bad('the source details are incomplete');
++    if (a.unit !== 'm2/Hz') bad('unexpected unit');
+     if (a.slot0 !== '2026-10-18T00:10Z' || a.step_min !== 30 || a.nslots !== 336) bad('unexpected time axis');
+     if (!Array.isArray(a.freq) || a.freq.length !== 46 || !Array.isArray(a.bw) || a.bw.length !== 46) bad('unexpected band list');
+     for (let j = 0; j < 46; j++) { if (!(a.bw[j] > 0) || !Number.isFinite(a.freq[j])) bad('bad band');
+-      if (j && Math.abs((a.freq[j - 1] + a.bw[j - 1] / 2) - (a.freq[j] - a.bw[j] / 2)) > 1e-9) bad('band edges not contiguous'); }
++      if (j && Math.abs((a.freq[j - 1] + a.bw[j - 1] / 2) - (a.freq[j] - a.bw[j] / 2)) > 1e-9) bad('band edges not contiguous');
++      if (Math.abs(a.freq[j] - GRID_F[j]) > 1e-9 || Math.abs(a.bw[j] - GRID_W[j]) > 1e-12) bad('band grid differs from the supported NDBC bands'); }
+     if (!Array.isArray(a.s) || a.s.length !== 336) bad('unexpected record count');
+     for (const r of a.s) { if (r === null) continue;
+       if (!Array.isArray(r) || r.length !== 46) bad('bad record');
+@@ -80,35 +94,50 @@
+     $('sw-spec').innerHTML = '<title id="sw-spec-t">Spectrum of the selected record</title>';
+     $('sw-card').innerHTML = '<dt>Source</dt><dd>Loaded with the observation.</dd>';
+   }
++  /** Failure is terminal for its load: it clears everything, offers a retry, and retires the load's token so no later
++   *  step of that load (a late body, hash, parse or draw) can change the page. A stale token (a newer load, a cancel) is ignored. */
+   function fail(token, why) {
+-    if (token !== S.token) return;   // late: a newer load or a cancel owns the page
+-    S.state = 'failed'; S.why = why; clearView();
++    if (token !== S.token) return;
++    if (S.ctl) { S.ctl.abort(); S.ctl = null; }
++    S.token++; S.state = 'failed'; S.why = why; clearView();
+     status.textContent = `Couldn’t load the observation (${why}). Nothing is shown.`;
+-    openBtn.textContent = 'Try again'; openBtn.disabled = false;
++    openBtn.hidden = false; openBtn.textContent = 'Try again'; openBtn.disabled = false;
+   }
+   async function load() {
+     const token = ++S.token; if (S.ctl) S.ctl.abort();
+-    const ctl = new AbortController(); S.ctl = ctl; S.state = 'loading'; S.why = ''; clearView();
++    const ctl = new AbortController(), t0 = performance.now(); S.ctl = ctl; S.state = 'loading'; S.why = ''; clearView();
+     openBtn.disabled = true; status.textContent = 'Loading the observation…';
+-    let timer = setTimeout(() => { ctl.abort(); fail(token, 'it took longer than 20 seconds'); }, DEADLINE_MS);
++    const LATE = 'it took longer than 20 seconds';
++    const timer = setTimeout(() => fail(token, LATE), DEADLINE_MS);
++    // after every asynchronous step and before commit: still this load, still loading, not aborted, and inside the
++    // deadline measured from the start (a timer can be held back by synchronous work, so the clock is checked too)
++    const alive = () => token === S.token && S.state === 'loading' && !ctl.signal.aborted;
++    const inTime = () => performance.now() - t0 <= DEADLINE_MS;
++    const gate = () => { if (!alive()) return false; if (!inTime()) { fail(token, LATE); return false; } return true; };
+     try {
+       const r = await fetch(ASSET, { signal: ctl.signal, cache: 'no-cache' });
++      if (!gate()) return;
+       if (!r.ok) throw new Error(`HTTP ${r.status}`);
+       const buf = await r.arrayBuffer();
+-      if (token !== S.token) return;
+-      if (await hex(buf) !== PIN) throw new Error('the file does not match its fingerprint');
++      if (!gate()) return;
++      const digest = await hex(buf);
++      if (!gate()) return;
++      if (digest !== PIN) throw new Error('the file does not match its fingerprint');
+       const a = validate(JSON.parse(new TextDecoder().decode(buf)));
+-      if (token !== S.token) return;
+-      clearTimeout(timer); timer = 0;
+-      S.data = a; S.state = 'ready'; S.ctl = null;
+-      S.sel = S.data.s.findIndex(r => r !== null && computed(r).hm0 === Math.max(...S.data.s.filter(Boolean).map(x => computed(x).hm0)));
+-      view.hidden = false; openBtn.hidden = true;
++      if (!gate()) return;
++      // prepare: draw while the state is still "loading"; any exception here fails cleanly (nothing half-shown)
++      S.data = a;
++      S.sel = a.s.findIndex(r => r !== null && computed(r).hm0 === Math.max(...a.s.filter(Boolean).map(x => computed(x).hm0)));
++      view.hidden = false;
++      try { renderCard(); drawNow(); } catch (e) { throw new Error('the observation could not be shown'); }
++      if (!gate()) return;
++      // commit
++      clearTimeout(timer); S.ctl = null; S.state = 'ready'; openBtn.hidden = true;
+       status.textContent = 'Loaded: 335 half-hourly records and one missing half-hour, 18–25 October 2026 (UTC).';
+-      renderCard(); drawAll();
+     } catch (e) {
+       clearTimeout(timer);
+-      if (token !== S.token || S.state !== 'loading') return;   // already failed (deadline) or superseded
+-      fail(token, e.name === 'AbortError' ? 'the request was cancelled' : (e.message || 'unknown error'));
++      if (!alive()) return;   // already failed (deadline), cancelled or superseded: leave the page to its owner
++      fail(token, e.name === 'AbortError' ? 'the request was cancelled' : (e.message || 'the observation could not be shown'));
+     }
+   }
+   openBtn.addEventListener('click', load);
+@@ -127,7 +156,10 @@
+ 
+   // ---------- drawing (only on events)
+   let pending = 0;
+-  function drawAll() { if (pending) return; pending = requestAnimationFrame(() => { pending = 0; if (S.state !== 'ready') return; S.draws++; drawSpectrogram(); drawAxes(); drawLegend(); drawSelection(); }); }
++  function drawNow() { S.draws++; drawSpectrogram(); drawAxes(); drawLegend(); drawSelection(); }
++  // later redraws (resize, selection, axis): a drawing error fails cleanly instead of leaving a half-drawn panel
++  const guarded = f => { try { f(); } catch (e) { fail(S.token, 'the observation could not be shown'); } };
++  function drawAll() { if (pending) return; pending = requestAnimationFrame(() => { pending = 0; if (S.state !== 'ready') return; guarded(drawNow); }); }
+   function drawSpectrogram() {
+     const cv = $('sw-canvas'), box = cv.parentElement, w = Math.max(200, Math.round(box.clientWidth)), h = Math.round(box.clientHeight), dpr = Math.min(2, window.devicePixelRatio || 1);
+     cv.width = w * dpr; cv.height = h * dpr; cv.style.width = w + 'px'; cv.style.height = h + 'px';
+@@ -206,11 +238,11 @@
+ 
+   // ---------- interaction
+   const sl = $('sw-slider');
+-  function select(i) { if (S.state !== 'ready') return; S.sel = Math.max(0, Math.min(S.data.nslots - 1, i)); drawSelection(); }
++  function select(i) { if (S.state !== 'ready') return; S.sel = Math.max(0, Math.min(S.data.nslots - 1, i)); guarded(drawSelection); }
+   sl.addEventListener('keydown', ev => { if (S.state !== 'ready') return; const k = ev.key, i = S.sel;
+     const to = { ArrowRight: i + 1, ArrowUp: i + 1, ArrowLeft: i - 1, ArrowDown: i - 1, PageUp: i + 48, PageDown: i - 48, Home: 0, End: S.data.nslots - 1 }[k];
+     if (to !== undefined) { ev.preventDefault(); select(to); } });
+   sl.addEventListener('pointerdown', ev => { if (S.state !== 'ready') return; const b = sl.getBoundingClientRect(); select(Math.floor((ev.clientX - b.left) / b.width * S.data.nslots)); sl.focus(); });
+-  document.querySelectorAll('input[name="sw-axis"]').forEach(el => el.addEventListener('change', () => { S.axis = el.value; if (S.state === 'ready') drawSelection(); }));
++  document.querySelectorAll('input[name="sw-axis"]').forEach(el => el.addEventListener('change', () => { S.axis = el.value; if (S.state === 'ready') guarded(drawSelection); }));
+   if (window.ResizeObserver) new ResizeObserver(() => { if (S.state === 'ready') drawAll(); }).observe($('sw-canvas').parentElement);
+ })();

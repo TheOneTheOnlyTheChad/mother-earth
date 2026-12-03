@@ -1,0 +1,48 @@
+{
+ "overlay_bytes": 20578,
+ "high_cells": 58996,
+ "per_view": {
+  "natural": {
+   "marked_cells": 55453,
+   "high_and_transparent(not marked, reason shown)": 3543,
+   "changed_outside_mark": 0,
+   "unmarked_high_opaque": 0,
+   "transparent_cells_with_reason": 17975,
+   "transparent_cells": 17975
+  },
+  "nir": {
+   "marked_cells": 55480,
+   "high_and_transparent(not marked, reason shown)": 3516,
+   "changed_outside_mark": 0,
+   "unmarked_high_opaque": 0,
+   "transparent_cells_with_reason": 17948,
+   "transparent_cells": 17948
+  },
+  "swir": {
+   "marked_cells": 55470,
+   "high_and_transparent(not marked, reason shown)": 3526,
+   "changed_outside_mark": 0,
+   "unmarked_high_opaque": 0,
+   "transparent_cells_with_reason": 17991,
+   "transparent_cells": 17991
+  }
+ },
+ "table_bytes": 4385,
+ "first_open_mark": 284057,
+ "margin_to_300000": 15943,
+ "mitchells_plain_cell": [
+  497,
+  504
+ ],
+ "mp_before": [
+  196,
+  165,
+  118
+ ],
+ "mp_after": [
+  223,
+  194,
+  65
+ ],
+ "overlay_style": "tint #FFE600 at 0.45 plus 2-of-6 diagonal hatch at 1.0, source-atop over opaque optical pixels only; never thermal"
+}

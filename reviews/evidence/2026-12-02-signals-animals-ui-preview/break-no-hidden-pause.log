@@ -1,0 +1,5 @@
+BREAK applied (pattern found): no-hidden-pause
+FAIL 15a hidden page pauses section 5 and says so {"s5":true,"msg":"Playing: original recording, original speed, NOAA’s clip level."}
+FAIL 15b visible again: no auto-resume 
+signals-animals-ui: 96 passed, 2 failed (BREAK no-hidden-pause)
+rc=1
