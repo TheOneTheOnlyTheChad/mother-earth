@@ -225,7 +225,7 @@ Approved by Chad at the Mac on 3 Dec 2026 ("yes download"). All files came anony
 So rev 1's five-figure trial would also have changed one GOES-18 minute (10:14, during the X5.1 decay).
 
 **Chosen encoding:**
-- each flux value is written as the **shortest decimal that rounds back to the file's float32** (up to 8 significant figures); `Math.fround` of the parsed value equals the native float32 for all 960 values (both channels, both spacecraft);
+- each flux value is written as the **shortest decimal that rounds back to the file's float32** (up to 9 significant figures; corrected from "8" at GPT's rev 2 PASS, 3 Dec 2026); `Math.fround` of the parsed value equals the native float32 for all 960 values (both channels, both spacecraft);
 - the **B-band class-equivalent level** of each minute is computed by the builder from the native float32 with exact decimal arithmetic and stored as a string (`b_level`). The page displays it and **never recomputes a class** from a displayed or decoded number;
 - NOAA's event classes are copied **verbatim** from the flare summary (`flare_class`), never derived;
 - display readouts may round (for example to 4 significant figures), labelled approximate; rounding never feeds a decision.
@@ -292,7 +292,7 @@ Section 10 reuses the **section 6 lifecycle contract** as released in `signals-s
 
 ### 8.5 Text everywhere
 
-- "GOES-18", never "primary"; "Historical replay: 11 Nov 2025"; "integrated over the band", not a spectrum; "received at the spacecraft, not normalised to 1 AU"; "not comparable to pre-2017 GOES values without adjustment".
+- "GOES-18", never "primary"; "Historical replay: 11 Nov 2025"; "integrated over the band", not a spectrum; "received at the spacecraft, not normalised to 1 AU"; "XRS-A not comparable to pre-2017 GOES values without adjustment".
 - **Accessibility:** the text table (240 rows, downsampled view with the full table available) keeps the panel usable without graphics.
 - **No audio** in this chunk. A sonification would be a parameter-to-sound mapping, which the spec separates from recordings; it is left as a later idea, not proposed.
 
