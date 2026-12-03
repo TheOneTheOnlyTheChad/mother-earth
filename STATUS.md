@@ -2,6 +2,20 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 3 Dec 2026
+
+## 3 Dec 04:54 UTC (clock reading) — **Mother Earth logo and favicon LIVE: merge `3b92cf5` of candidate `c1bd7fa` on Chad's Approve line; page only; hub unchanged**
+- Day and night mark beside the heading on all eight pages: 32 px; the heavier small mark at 24 px up to 480 px; hidden at 721–960 px (D1) and below 430 px on the six clocked pages (R1). Plus `favicon.ico`, an SVG favicon and an Apple touch icon in `assets/brand/`. `style.css?v=202612311200`.
+- Reviews:
+  - GPT preview `a838e60`: REVISE R1 (fallback-font heading clipping on narrow clocked pages);
+  - revised `b3dbcd1`: PASS;
+  - RC `c1bd7fa`: PASS, filed unchanged as `reviews/2026-12-03-brand-ui-release-rc-review-gpt.md` (`47643885…45b7`, equal to the Mac copy).
+- Release: main `0172b2d` reconfirmed at 04:49:14 UTC; merge tree `f3b1da7d…` equals the candidate's tree; pushed at 04:49:22 UTC.
+- Live checks with the pinned verifier (`82c2c4ed…a6b1`, sha checked in the page): **103/103** at 04:50:48–04:51:29 and again at 04:52:05–04:52:36 UTC. Run 2's full report is filed byte-identical (`f877c731…5084`); run 1's full report was not kept, only its summary. Short live functional check passed.
+- Served comparison in force: `reviews/evidence/2026-12-03-brand-ui-manifest.json` (103 files, `646a8048…daf8`). Rollback `git revert -m 1 3b92cf5`.
+- Record: `reviews/2026-12-03-brand-ui-release-record.md`.
+- Same day, outside the repo (private, Mac): Watkins application sent by Chad to the New Bedford Whaling Museum at 05:42 SAST, for seven cuts for SIGNALS section 5. Awaiting a reply; no permission assumed. Log: `research/signals-correspondence/2026-12-03-watkins/CORRESPONDENCE-LOG.md` on the Mac (not in this repository).
+
 # 2 Dec 2026
 
 ## 2 Dec 16:14 UTC (clock reading) — **SIGNALS section 6 close-out completed against Chad's close-out note; GPT's closing additions folded in** (records only)
