@@ -123,3 +123,61 @@ The logo kit's README sets 32 px as the regular mark's minimum, so smaller sizes
 - Release manifest: the section 6 manifest's 99 paths, plus the four `assets/brand/` files (103), with the eight pages and `style.css` at their new hashes.
 - A live verifier made from the reviewed section 6 verifier, with only the header, manifest identity and list changed.
 - Rollback: `git revert -m 1 <release merge>`, then verify against the section 6 manifest.
+
+## 6. Revision r1 (GPT's preview review: REVISE, R1)
+
+**GPT's verdict, relayed by Chad in chat on 3 Dec 2026** (no review file was provided; the text below is condensed from the relay):
+- D1 accepted: keep the mark hidden at 721–960 px.
+- R1: fix the logo's fallback-font title clipping on narrow pages with a clock, at minimum restoring main's behaviour without new clipped widths. A small responsive adjustment, including omitting the decorative mark, is acceptable.
+- Add a focused assertion at 320, 340, 360, 390 and 420 px, show that it fails on `a838e60` and passes on the revision, and check the real-font path, clock and Menu alongside it.
+- GPT reconstructed the nine changed files from the diff; all matched this record's sizes and hash prefixes.
+
+**Measured first.** Fallback fonts, clocked pages, a838e60 against main `0172b2d`:
+- the mark (24 px plus 6 px) clipped the heading at every width up to 410 px;
+- 4 px were left at 420 px and 10 px at 430 px;
+- main clips only at 320 px (21 px) and 340 px (1 px);
+- the real fonts never clip.
+
+**Fix:** one rule in the BRAND-MARK block of `style.css`:
+
+```css
+@media (max-width:429px){.top:has(.clock) h1 picture{display:none}}
+```
+
+- Below 430 px the decorative mark is not shown on the six pages with a clock (World View, Timeline, Moon, Sun, Animals, Sources).
+- Tides and Signals, which have no clock, keep it down to 320 px.
+- No page file changes.
+- Browsers without `:has()` (before Chrome 105, Safari 15.4, Firefox 121) ignore the rule and show the mark, as `a838e60` did.
+
+**Suite changes** (`phase1/brand-ui.test.cjs`):
+- widths 340, 429 and 430 added;
+- the expected-hidden rule now includes clocked pages below 430 px;
+- **new R1 assertions** at 320, 340, 360, 390 and 420 px, with real and with fallback fonts, on all eight pages:
+  - the heading clips no more than on main (fallback: 21 px at 320, 1 px at 340, 0 elsewhere; real: 0);
+  - the clock and the Menu are on screen;
+- a fifth break, `no-phone-hide`, which removes the new rule;
+- `ALLFAILS=1` prints every failure.
+
+**Results:**
+
+| Run | Result |
+|---|---|
+| Revised suite against **a838e60** (served from a worktree) | **96 failures**: 24 R1 clipping failures (fallback; six clocked pages × 320, 340, 360, 390; e.g. 51 px vs main's 21 at 320), the rest the new expected-hidden checks. No clock/Menu failures. At 420 px a838e60 did not clip. |
+| Revised suite against the **revision** | **2,204 passed, 0 failed**. The fallback clipping report now shows exactly main's: 21 px at 320, 1 px at 340, on the six clocked pages. |
+| Breaks on the revision | `no-icons` 38, `alt-text` 38, `no-hide` 64, `big-small` 56, `no-phone-hide` 96 failures (each fails) |
+| Header suite `signals-nav` on the revision | **3,886 passed, 0 failed** (= main) |
+| Not re-run, unchanged by R1 | `desktop-overflow` (the new rule applies only below 430 px; 286/0 on a838e60 stands) |
+
+**New evidence** (real fonts), in `reviews/evidence/2026-12-03-brand-ui-preview/`:
+- `r1-header-index-430.png`: mark shown
+- `r1-header-index-390.png`: mark hidden
+- `r1-header-tides-320.png`: untimed page, mark shown
+
+**Files changed by r1:**
+
+| Path | Bytes | sha256 (first 12) |
+|---|---|---|
+| `style.css` | 92,229 | `f80d1fab2acf` |
+| `phase1/brand-ui.test.cjs` | 9,076 | `6f6e6577fbab` |
+
+The style key stays `202612311200` because `style.css` has not been released since `a838e60`.

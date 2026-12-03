@@ -2,13 +2,16 @@
  * and with fallback fonts:
  * - the page links favicon.ico, the SVG favicon and the Apple touch icon, and each file loads (200, bytes and sha256 as pinned);
  * - the heading still reads "Mother Earth" and holds one decorative mark (alt="", width and height 32, inside <picture>);
- * - the mark loads; it shows the heavier small file up to 480 px and the regular file above; it is hidden at 721–960 px;
+ * - the mark loads; it shows the heavier small file up to 480 px and the regular file above; it is hidden at 721–960 px,
+ *   and below 430 px on the six pages with a clock (R1);
  * - the shown mark sits inside the heading and the header and overlaps neither the tab row, the clock nor the Menu button;
- * - with the real fonts the heading text is never clipped. With fallback fonts, clipping is REPORTED, not failed
- *   (main already clips the fallback heading at 320 and 340 px; see the preview record).
+ * - with the real fonts the heading text is never clipped;
+ * - R1 (GPT's preview review): at 320, 340, 360, 390 and 420 px, with real and with fallback fonts, the heading clips no more
+ *   than on main 0172b2d (fallback: 21 px at 320, 1 px at 340, none elsewhere; real: none), and the clock and Menu stay on screen.
  *   NODE_PATH=/opt/npm-tools/node_modules:/home/claude/spike/node_modules node phase1/brand-ui.test.cjs [base-url]
  * BREAK=<name>, each must fail: no-icons (index.html loses its icon links), alt-text (the mark gets alt text),
- *   no-hide (the 721–960 px rule is removed from style.css), big-small (the 480 px source is dropped). */
+ *   no-hide (the 721–960 px rule is removed from style.css), big-small (the 480 px source is dropped),
+ *   no-phone-hide (the R1 rule for clocked pages below 430 px is removed). */
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const BASE = process.argv[2] || 'http://127.0.0.1:8899', BREAK = process.env.BREAK || '', ROOT = path.join(__dirname, '..');
 const F = '/home/claude/spike/node_modules/@fontsource/';
@@ -20,11 +23,14 @@ const BREAKS = {
   'alt-text': ['index.html', 'class="brand-mark" src="assets/brand/me-mark.svg" width="32" height="32" alt=""', 'class="brand-mark" src="assets/brand/me-mark.svg" width="32" height="32" alt="Mother Earth logo"'],
   'no-hide': ['style.css', '@media (min-width:721px) and (max-width:960px){.top h1 picture{display:none}}', ''],
   'big-small': ['*.html', '<source media="(max-width:480px)" srcset="assets/brand/me-mark-small.svg">', ''],
+  'no-phone-hide': ['style.css', '@media (max-width:429px){.top:has(.clock) h1 picture{display:none}}', ''],
 };
 if (BREAK && !BREAKS[BREAK]) { console.log('unknown BREAK ' + BREAK); process.exit(2); }
-let pass = 0, fail = 0; const ok = (name, cond, info) => { if (cond) pass++; else { fail++; if (fail <= 30) console.log('FAIL', name, info !== undefined ? JSON.stringify(info).slice(0, 400) : ''); } };
+let pass = 0, fail = 0; const ok = (name, cond, info) => { if (cond) pass++; else { fail++; if (fail <= (process.env.ALLFAILS ? 1e9 : 30)) console.log('FAIL', name, info !== undefined ? JSON.stringify(info).slice(0, 400) : ''); } };
 const PAGES = ['index.html', 'timeline.html', 'moon.html', 'sun.html', 'tides.html', 'animals.html', 'sources.html', 'signals.html'];
-const W = [320, 360, 390, 420, 480, 481, 600, 720, 721, 800, 901, 960, 961, 1024, 1280, 1440];
+const W = [320, 340, 360, 390, 420, 429, 430, 480, 481, 600, 720, 721, 800, 901, 960, 961, 1024, 1280, 1440];
+const CLOCKED = ['index.html', 'timeline.html', 'moon.html', 'sun.html', 'animals.html', 'sources.html'];
+const R1W = [320, 340, 360, 390, 420], MAIN_CLIP = { real: {}, fallback: { 320: 21, 340: 1 } };   // measured on main 0172b2d, 3 Dec 2026
 const fallbackClips = [];
 (async () => {
   const b = await chromium.launch();
@@ -47,12 +53,14 @@ const fallbackClips = [];
         icons: icons.join('|'), shown, src: img ? (img.currentSrc.split('/').pop() || '') : '', nat: img ? img.naturalWidth : 0, size: ir ? [Math.round(ir.width), Math.round(ir.height)] : null,
         inside: !!ir && (!shown || (ir.left >= hr.left - 0.5 && ir.right <= hr.right + 0.5 && ir.top >= hd.top - 0.5 && ir.bottom <= hd.bottom + 0.5)),
         overlap: !shown ? '' : [q('.tabs'), c && getComputedStyle(c).display !== 'none' ? c : null, q('.menu>button')].filter(Boolean).filter(e => hit(R(e), ir)).map(e => e.className || e.tagName).join(),
-        clip: h.scrollWidth - h.clientWidth }; });
+        clip: h.scrollWidth - h.clientWidth, clockOn: !c || getComputedStyle(c).display === 'none' || (R(c).right <= innerWidth + 0.5 && R(c).left >= -0.5), menuOn: R(q('.menu>button')).right <= innerWidth + 0.5 }; });
     ok(`${tag}: heading still reads Mother Earth`, m.text === 'Mother Earth', m.text);
     ok(`${tag}: one decorative mark in <picture>, alt="" and 32×32 attributes`, m.marks === 1 && m.pic && m.alt === '' && m.wa === '32' && m.ha === '32', [m.marks, m.pic, m.alt, m.wa, m.ha]);
     ok(`${tag}: favicon, SVG favicon and Apple touch icon linked`, m.icons === 'icon assets/brand/favicon.ico|icon assets/brand/me-mark-small.svg|apple-touch-icon assets/brand/apple-touch-icon.png', m.icons);
-    const hidden = w >= 721 && w <= 960;
-    ok(`${tag}: mark ${hidden ? 'hidden (721–960 px)' : 'shown'}`, m.shown === !hidden, m.shown);
+    const hidden = (w >= 721 && w <= 960) || (CLOCKED.includes(file) && w <= 429);
+    ok(`${tag}: mark ${hidden ? 'hidden' : 'shown'}`, m.shown === !hidden, m.shown);
+    if (R1W.includes(w)) { ok(`${tag}: R1 heading clips no more than on main`, m.clip <= (MAIN_CLIP[fonts][w] || 0), [m.clip, MAIN_CLIP[fonts][w] || 0]);
+      ok(`${tag}: R1 clock and Menu on screen`, m.clockOn && m.menuOn, [m.clockOn, m.menuOn]); }
     if (!hidden) { ok(`${tag}: mark file loaded (${w <= 480 ? 'small' : 'regular'})`, m.nat > 0 && m.src === (w <= 480 ? 'me-mark-small.svg' : 'me-mark.svg'), [m.src, m.nat]);
       ok(`${tag}: mark size`, JSON.stringify(m.size) === JSON.stringify(w <= 480 ? [24, 24] : [32, 32]), m.size);
       ok(`${tag}: mark inside the heading and header`, m.inside, m.size);
