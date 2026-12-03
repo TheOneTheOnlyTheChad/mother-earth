@@ -1,0 +1,2 @@
+MEASURED idle 5 s draw calls: temperature off 301, on 300; decode+check 84 ms, draw noon 468 ms (SwiftShader, headless)
+moon-diviner-ui: 178 passed, 0 failed

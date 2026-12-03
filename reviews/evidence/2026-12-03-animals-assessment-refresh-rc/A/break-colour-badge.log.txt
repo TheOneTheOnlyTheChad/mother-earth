@@ -1,0 +1,11 @@
+FAIL  2e zebra-botswana-Z3866: words only: no picture, no inline style, no background colour, one text colour, the species name in italics
+      got: [1,["rgb(200, 30, 30)"],["rgb(201, 211, 224)"],["Equus quagga"]]
+FAIL  2e white-shark-sa-118845: words only: no picture, no inline style, no background colour, one text colour, the species name in italics
+      got: [1,["rgb(200, 30, 30)"],["rgb(201, 211, 224)"],["Carcharodon carcharias"]]
+FAIL  2e false-killer-whale-hawaii-98364: words only: no picture, no inline style, no background colour, one text colour, the species name in italics
+      got: [1,["rgb(200, 30, 30)"],["rgb(201, 211, 224)"],["Pseudorca crassidens"]]
+FAIL  2e waved-albatross-galapagos-3275-30662: words only: no picture, no inline style, no background colour, one text colour, the species name in italics
+      got: [1,["rgb(200, 30, 30)"],["rgb(201, 211, 224)"],["Phoebastria irrorata"]]
+FAIL  2e african-penguin-census: words only: no picture, no inline style, no background colour, one text colour, the species name in italics
+      got: [1,["rgb(200, 30, 30)"],["rgb(201, 211, 224)"],["Spheniscus demersus"]]
+BREAK CAUGHT  colour-badge (at "2e"; 5 checks failed)

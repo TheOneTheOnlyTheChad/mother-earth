@@ -1,0 +1,5 @@
+FAIL  4b after a failed attempt the "Checked by Mother Earth on" date is still the last SUCCESSFUL check, 3 December 2026
+      got: "Extinction-risk category: Near Threatened. IUCN Red List, global assessment of plains zebra (Equus quagga), assessed 20 June 2016. Published 2016. Red List edition 2026-2. Checked by Mother Earth on 1 March 2027."
+FAIL  4e failed AND overdue: both notices are shown, neither hides the other, and the successful-check date has not moved
+      got: ["failed overdue","The latest check on 11 June 2027 could not be completed.","This record’s check is overdue. It was due on 3 June 2027.","Extinction-risk category: Critically Endangered. IUCN Red List, global assessment of African penguin (Spheniscus demersus), assessed 4 July 2024. Published 2024. Red List edition 2026-2. Checked by Mother Earth on 11 June 2027."]
+BREAK CAUGHT  failed-advances-check-date (at "4b"; 2 checks failed)

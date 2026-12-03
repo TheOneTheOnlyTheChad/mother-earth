@@ -1,0 +1,11 @@
+#!/bin/bash
+while ! grep -q DONE /home/claude/runs/B/SUMMARY.txt 2>/dev/null; do sleep 20; done
+cd /home/claude/mother-earth
+OUT=/home/claude/runs/C; mkdir -p $OUT
+export NODE_PATH=/opt/npm-tools/node_modules:/home/claude/spike/node_modules
+for b in "" as-sources-edited as-sources-half-reverted ctx-sources-dropped; do
+  st=$(date -u +%H:%M:%S); n=${b:-plain}
+  BREAK=$b timeout 2400 node --no-warnings phase1/animals-tab-ui.test.cjs > $OUT/animals-tab-ui.$n.log 2>&1; rc=$?
+  echo "animals-tab-ui $n | exit $rc | caught $(grep -c 'BREAK CAUGHT' $OUT/animals-tab-ui.$n.log) | $(tail -n 1 $OUT/animals-tab-ui.$n.log | cut -c1-80) | $st-$(date -u +%H:%M:%S) UTC" >> $OUT/SUMMARY.txt
+done
+echo DONE >> $OUT/SUMMARY.txt

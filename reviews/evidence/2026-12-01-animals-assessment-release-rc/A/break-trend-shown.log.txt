@@ -1,0 +1,11 @@
+FAIL  2d zebra-botswana-Z3866: the trend line says trend is not shown, and nothing in the block gives a trend, criteria, a regional or Green Status value, or says a stock assessment does not exist
+      got: ["Population trend: decreasing.",["decreas",null]]
+FAIL  2d white-shark-sa-118845: the trend line says trend is not shown, and nothing in the block gives a trend, criteria, a regional or Green Status value, or says a stock assessment does not exist
+      got: ["Population trend: decreasing.",["decreas",null]]
+FAIL  2d false-killer-whale-hawaii-98364: the trend line says trend is not shown, and nothing in the block gives a trend, criteria, a regional or Green Status value, or says a stock assessment does not exist
+      got: ["Population trend: decreasing.",["decreas",null]]
+FAIL  2d waved-albatross-galapagos-3275-30662: the trend line says trend is not shown, and nothing in the block gives a trend, criteria, a regional or Green Status value, or says a stock assessment does not exist
+      got: ["Population trend: decreasing.",["decreas",null]]
+FAIL  2d african-penguin-census: the trend line says trend is not shown, and nothing in the block gives a trend, criteria, a regional or Green Status value, or says a stock assessment does not exist
+      got: ["Population trend: decreasing.",["decreas",null]]
+BREAK CAUGHT  trend-shown (at "2d"; 5 checks failed)

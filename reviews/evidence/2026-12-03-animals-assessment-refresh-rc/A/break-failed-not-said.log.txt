@@ -1,0 +1,5 @@
+FAIL  4a latest check failed: the category is still shown, with the notice naming the failed attempt's own date, and no overdue notice
+      got: ["shown","",null,null]
+FAIL  4e failed AND overdue: both notices are shown, neither hides the other, and the successful-check date has not moved
+      got: ["overdue",null,"This record’s check is overdue. It was due on 3 June 2027.","Extinction-risk category: Critically Endangered. IUCN Red List, global assessment of African penguin (Spheniscus demersus), assessed 4 July 2024. Published 2024. Red List edition 2026-2. Checked by Mother Earth on 3 December 2026."]
+BREAK CAUGHT  failed-not-said (at "4a"; 2 checks failed)
