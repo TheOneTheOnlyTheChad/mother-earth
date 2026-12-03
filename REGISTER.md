@@ -995,7 +995,7 @@ Common to all six: **licence CC BY 4.0**; **commercial use: with attribution** (
 - **Not used:** EarthScope's AWS sponsored-data route; other stations or channels; live data; any account.
 - **Commercial use:** yes, under CC BY 4.0 with the attribution above; USGS ComCat is a US Government work; no endorsement implied.
 
-## NOAA NCEI — GOES-R XRS Level 2 science-quality data v2-2-2: GOES-18 1-minute averages and flare summary, 11 Nov 2025 (GOES-19 1-minute averages as a cross-check) — SIGNALS section 10 "Solar frequencies" on `signals.html` — **observed; dated record, 11 Nov 2025 08:00–12:00 UTC (historical replay); branch preview, not live**
+## NOAA NCEI — GOES-R XRS Level 2 science-quality data v2-2-2: GOES-18 1-minute averages and flare summary, 11 Nov 2025 (GOES-19 1-minute averages as a cross-check) — SIGNALS section 10 "Solar frequencies" on `signals.html` — **observed; dated record, 11 Nov 2025 08:00–12:00 UTC (historical replay); release candidate, not live**
 - **Filed:** 3 Dec 2026 with the branch preview (Chad's go 3 Dec: "Go: build the section 10 branch preview using the recommended D1–D5: GOES-18 science-quality data; 11 Nov 2025, 08:00–12:00 UTC; both bands; five flare markers; GOES-19 documented in Sources only; imagery later."). Assessment `docs/concepts/SIGNALS-SECTION10-ASSESSMENT-AND-PROPOSAL.md` rev 2 (GPT: rev 1 review `reviews/2026-12-03-signals-section10-assessment-review-gpt.md`; rev 2 PASS, R1–R2 closed).
 - **Source:** `https://data.ngdc.noaa.gov/platforms/solar-space-observing-satellites/goes/goes{18,19}/l2/data/`, anonymous HTTPS, retrieved 3 Dec 2026 08:16–08:18 UTC (Chad approved the download; retained on the Mac in `_source-data/signals-goes/` with `SHA256SUMS`, `fetch-log.json`, `CHECKPOINTS.md`):
   - `sci_xrsf-l2-avg1m_g18_d20251111_v2-2-2.nc`: 300,960 B, `81394ea3cb5c88ab79408c4517e626ab33a6a885ab9cac660418e16d8f87050a`.
@@ -1010,6 +1010,6 @@ Common to all six: **licence CC BY 4.0**; **commercial use: with attribution** (
   - `SOURCE.json`: a record, not read by the page.
 - **Limits:** a good flag is NOAA's processing status, not proof of accuracy; electron contamination estimated and removed; no dark-radiation correction for proton contamination during solar energetic particle events; XRS-A not comparable to pre-2017 GOES without adjustment; flare end is NOAA's threshold. The ReadMe (16 Nov 2026) lists v2-2-2 as initially released 6 Oct 2026 with a re-release on 18 Dec 2026.
 - **Coverage:** four hours from one spacecraft for one event; not live; no solar imagery yet (a later, separate step).
-- **Review cadence:** before any release freeze or rebuild, recheck the server's bytes and data version for the three files and record the date; then once a year.
+- **Review cadence:** before any release freeze or rebuild, recheck the server's bytes and data version for the three files and record the date; then once a year. **Last checked 3 Dec 2026 10:18 UTC** (pre-freeze): all three byte-identical to the retained sample, v2-2-2 only, ReadMe unchanged (`reviews/evidence/2026-12-03-signals-solar-rc/noaa-recheck-2026-12-03.json`).
 - **Not used:** SWPC real-time JSON (operational product); GOES-16/17; the flare-report CSV (read, not retained); imagery; any account.
 - **Commercial use:** yes, as stated in the files ("redistributed and used without restriction"); no endorsement implied.

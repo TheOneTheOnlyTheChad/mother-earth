@@ -1,0 +1,11 @@
+{
+ "what": "Pre-freeze NOAA server recheck for SIGNALS section 10 (planned; GPT rev 2 and preview reviews). Each file fetched in the browser pane with cache no-store and hashed in the page; nothing saved to disk. Directory listings read for the same day.",
+ "checked_utc": "2026-12-03T10:18:53Z",
+ "files": {
+  "sci_xrsf-l2-avg1m_g18_d20251111_v2-2-2.nc": {"url": "https://data.ngdc.noaa.gov/platforms/solar-space-observing-satellites/goes/goes18/l2/data/xrsf-l2-avg1m_science/2025/11/sci_xrsf-l2-avg1m_g18_d20251111_v2-2-2.nc", "status": 200, "last_modified": "Mon, 16 Nov 2026 07:51:01 GMT", "bytes": 300960, "sha256": "81394ea3cb5c88ab79408c4517e626ab33a6a885ab9cac660418e16d8f87050a", "listing_entries_for_day": ["sci_xrsf-l2-avg1m_g18_d20251111_v2-2-2.nc"], "equals_retained": true},
+  "sci_xrsf-l2-avg1m_g19_d20251111_v2-2-2.nc": {"url": "https://data.ngdc.noaa.gov/platforms/solar-space-observing-satellites/goes/goes19/l2/data/xrsf-l2-avg1m_science/2025/11/sci_xrsf-l2-avg1m_g19_d20251111_v2-2-2.nc", "status": 200, "last_modified": "Mon, 16 Nov 2026 08:35:43 GMT", "bytes": 301307, "sha256": "010ac577e4770f37b4069c8fd12561c239f9455a664a939a8aa189bd4017ac7b", "listing_entries_for_day": ["sci_xrsf-l2-avg1m_g19_d20251111_v2-2-2.nc"], "equals_retained": true},
+  "sci_xrsf-l2-flsum_g18_d20251111_v2-2-2.nc": {"url": "https://data.ngdc.noaa.gov/platforms/solar-space-observing-satellites/goes/goes18/l2/data/xrsf-l2-flsum_science/2025/11/sci_xrsf-l2-flsum_g18_d20251111_v2-2-2.nc", "status": 200, "last_modified": "Mon, 16 Nov 2026 07:54:20 GMT", "bytes": 45953, "sha256": "cc36df6bb93f85f30cd31f94df111b630dc3ea0d11a1cb75d64800202411d47f", "listing_entries_for_day": ["sci_xrsf-l2-flsum_g18_d20251111_v2-2-2.nc"], "equals_retained": true}
+ },
+ "readme": {"url": "https://data.ngdc.noaa.gov/platforms/solar-space-observing-satellites/goes/goes16/l2/docs/GOES-R_XRS_L2_Data_ReadMe.pdf", "status": 200, "last_modified": "Tue, 24 Nov 2026 16:54:17 GMT", "bytes": 157280, "sha256": "878a88b909d0ead032ff0968fd676600178a161e172ff9a5272f2f1e8968d623", "equals_gpt_retrieved_copy": true},
+ "result": "All three source files byte-identical to the retained, pinned sample; only data version 2-2-2 listed for the day; ReadMe unchanged (still lists the 18 Dec 2026 re-release). No reconciliation needed; no rebuild."
+}
