@@ -1,6 +1,6 @@
 # Animals — handover after the conservation assessment card (3 Dec 2026)
 
-Written by Claude at the Animals thread's close-out, 3 Dec 2026. Project copy: `claude/HANDOVER-ANIMALS.md`. It supersedes the Animals handovers before it (`claude/HANDOVER-ANIMALS-WAITING.md` and earlier Project copies; the repository keeps every earlier version).
+Written by Claude at the Animals thread's close-out, 3 Dec 2026. Project copy: `claude/HANDOVER-ANIMALS.md`. It supersedes the Animals handovers before it. The last one, the Project doc `claude/HANDOVER-ANIMALS-WAITING.md` of 25 Nov (never in the repository), is preserved unchanged as `reviews/2026-11-25-animals-handover-waiting-project-copy.md` before its removal from the Project.
 
 **Programme: ANIMALS — STANDBY.** The assessment card is live and closed out. This handover authorises nothing: no assessment, build, download, provider contact, test sweep or deployment. One item at a time, and only on Chad's go.
 
@@ -75,6 +75,8 @@ Written by Claude at the Animals thread's close-out, 3 Dec 2026. Project copy: `
 - **NOAA (Dr Jenny Litz, bottlenose dolphins, InPort 26479):** first reply 24 Nov; a fuller answer was expected after Thanksgiving. No later reply recorded. Answering is Chad's.
 - **ATAP / SAIAB (Dr Taryn Murray):** substantive reply of 26 Nov offering SAIAB-owned datasets (duckbill rays first). A reply was drafted for Chad to send; whether he sent it is not on record.
 - **African penguins (Dr Richard Sherley):** enquiry sent 20 Nov; no reply recorded.
+- **C1b, journey context for the East Walker corridor (parked since 25 Nov):** cell 32_15, data years 2017–2024; budget in `docs/concepts/ANIMALS-JOURNEY-CONTEXT-BUILD-BRIEF.md` §1 (585 FIRMS requests, about 708 MB of tiles); evidence `ANIMALS-JOURNEY-CONTEXT-EVIDENCE.md` §7. Starts only on Chad's go for that budget. The C1a extractor and verifier hold zebra-only expectations by design. Private inputs of C1a stay on the Mac in `research/animals-journey-context/` (never committed).
+- **Earlier recorded Animals items, unchanged:** the satellite picture's 562 ms deviation stays accepted (the slow following-page load is an open issue, parked unless it recurs); `kept-ui`'s three World View checks fail on main without any Animals change (not an Animals item).
 - **Watkins (New Bedford Whaling Museum; Signals):** permission pending. No permission is assumed; no audio acquisition or provider correspondence is authorised. The form and paperwork stay private (`research/signals-correspondence/2026-12-03-watkins/`).
 - **Never** send, chase or duplicate an enquiry; emails go to Chad as copy-and-paste blocks (address, subject, body), signed "Ta", saying Mother Earth is his personal control centre, not for public use, reachable by anyone with the link.
 
