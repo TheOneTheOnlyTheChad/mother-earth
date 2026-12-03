@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 3 Dec 2026
 
+## 3 Dec 18:19 UTC (clock reading) — **SIGNALS section 1 RC passed by GPT; records-only head frozen for Chad's approval** (`signals-landsat-rc`; not merged or deployed)
+- Filed unchanged: GPT preview PASS (R1B) and RC review PASS for `85da331` with their zips; the rev 2.3 R5 recheck and three assessment zips not filed earlier. Checklist rev 22 (summary row, L2a/L2c, L3d, L6, L7).
+- Identity: 133 payload files byte-identical to `85da331`/`25e67bb`; manifest `61bffef2…` and verifier `da35dd60…` unchanged; main `b447251` an ancestor.
+
 ## 3 Dec 18:05 UTC (clock reading) — **SIGNALS section 1 release candidate prepared** (`signals-landsat-rc`; not merged or deployed)
 - GPT passed the preview at `25e67bb` (relayed by Chad; PASS file not yet on the Mac). L5: USGS STAC checksums 12/12 equal (18:02:48 UTC, metadata only).
 - Manifest 133 paths extending Animals' 124-path base (added 9, changed 2: signals.html, sources.html); pinned verifier (local mechanics trial 133/133, negative control caught). Packet: `reviews/2026-12-03-signals-landsat-release-rc.md`.
