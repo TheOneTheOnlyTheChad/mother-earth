@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 3 Dec 2026
 
+## 3 Dec 16:22:36 UTC (clock reading, `git ls-remote` after the delete) — **Animals standby thread opened; `animals-assessment-rc` deleted on GitHub** (records only; nothing served changed)
+- **Orientation:** main `35b1438` (= GitHub, clean tree); no served file changed since release merge `e0de2e5`. The 3 Dec live verification (manifest_ok true, 124/124, report `d676fc08…7ffe`) reused, not rerun. GPT reviews `baee0c74…` and `2b2ab3f7…` match their recorded hashes.
+- **Access checked:** GitHub (push), browser pane, Chrome extension, Cloudflare connector (worker `mother-earth` last changed 24 Nov 18:01:46 UTC; hub not read), Projects, memory. Mac folders `~/Documents/Mother Earth`, `~/Documents/ChatGPT/Mother Earth`, `~/Downloads` granted for this session on Chad's word.
+- **Branch:** `animals-assessment-rc` (`4ef860f`, ancestor of main, 0 ahead) deleted on Chad's word via the GitHub branches page in the pane (`git push --delete` again failed with a disconnect). Checklist rev 2.3: step 14 done.
+- Animals stays on STANDBY. Nothing deployed, downloaded, tested or contacted.
+
 ## 3 Dec 16:17:21 UTC (clock reading) — **Animals close-out: Mac mirror, Project, container** (records only)
 - **Mac mirror:** the 181 files changed on main by the Animals work since `dc30bed` (through `0942daa`) copied from GitHub at that commit and hash-checked, 181/181 equal; the 10 that already existed (all equal to `dc30bed`, no local edits) preserved first in `_sync-preserved/20261203T161500Z-animals-closeout/`. Sync scratch lists moved to `_to_delete/animals-closeout-2026-12-03/` (deleting is off in that folder). This entry and the checklist row it adds are mirrored after this commit.
 - **Project:** `claude/HANDOVER-ANIMALS.md` written from the repository handover and read back; removed after reading them and confirming their repository copies: `claude/HANDOVER-ANIMALS-WAITING.md` (now `reviews/2026-11-25-animals-handover-waiting-project-copy.md`), `claude/reviews/2026-11-23-animals-assessment-release-checklist-draft.md`, `claude/reviews/2026-11-22-animals-assessment-register-draft.md`. Added: the release record and the current checklist. Knowledge size before close-out 1,676,882 of 2,000,000 B (measured by the Project tool).

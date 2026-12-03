@@ -1,6 +1,6 @@
 # Animals assessment card: integration with current main, and release checklist (draft)
 
-**Rev 2.2, 3 Dec 2026 (Claude, Animals thread, close-out): RELEASED AND CLOSED OUT.** The card went live on Chad's merge line of 3 Dec 2026 (merge `e0de2e5`). Step status at close-out, against Part B below:
+**Rev 2.3, 3 Dec 2026: step 14 complete (GitHub branch deleted).** **Rev 2.2, 3 Dec 2026 (Claude, Animals thread, close-out): RELEASED AND CLOSED OUT.** The card went live on Chad's merge line of 3 Dec 2026 (merge `e0de2e5`). Step status at close-out, against Part B below:
 
 | Step | Status | Where |
 |---|---|---|
@@ -18,7 +18,7 @@
 | 11. GPT live smoke | **NOT DONE**: Chad's call; no independent GPT live check of this release | — |
 | 12. R2 copy to IUCN | **CLOSED**, not required (IUCN, 27 Nov) | — |
 | 13. Upkeep | **REMAINING**: next successful check due **3 Jun 2027**, or when IUCN announces an update naming one of the five; nothing reminds anyone; the card shows its overdue state | REGISTER entry |
-| 14. Close-out | **DONE except one item**: Mac review copies cleaned; `animals-assessment-rc` deleted locally, but its **GitHub delete is REMAINING** (refused in the close-out session by the automatic action check, by git and on the branches page; fully merged, safe to delete) | handover §7, §10 |
+| 14. Close-out | **DONE** 3 Dec: Mac review copies cleaned; `animals-assessment-rc` deleted locally at close-out and **on GitHub at about 16:22 UTC** by the new Animals standby thread on Chad's word (branches page in the browser pane; `git push --delete` again failed; confirmed gone by `git ls-remote`; it was an ancestor of main, 0 ahead) | handover §7, §10; STATUS 3 Dec |
 | Rollback (Part B text below) | **Superseded** by the release record's rollback section (narrow restore recommended; whole-merge revert trial-run) | `reviews/2026-12-03-animals-assessment-release-record.md` |
 
 Everything below is the checklist's earlier text, kept as history. Its "NOTHING IS RELEASED" lines describe the state when they were written.
