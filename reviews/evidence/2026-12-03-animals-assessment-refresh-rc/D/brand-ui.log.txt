@@ -1,0 +1,2 @@
+fallback-font heading clipping (reported, not failed): index.html 320: 21 px; index.html 340: 1 px; timeline.html 320: 21 px; timeline.html 340: 1 px; moon.html 320: 21 px; moon.html 340: 1 px; sun.html 320: 21 px; sun.html 340: 1 px; animals.html 320: 21 px; animals.html 340: 1 px; sources.html 320: 21 px; sources.html 340: 1 px
+brand-ui: 2204 passed, 0 failed

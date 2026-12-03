@@ -1,0 +1,19 @@
+#!/bin/bash
+# Animals assessment RC check runner. Usage: run.sh <outdir> <suite...>; each suite alone, one after another.
+OUT=$1; shift; mkdir -p "$OUT"; cd /home/claude/mother-earth
+export NODE_PATH=/opt/npm-tools/node_modules:/home/claude/spike/node_modules
+if ! curl -s -o /dev/null http://127.0.0.1:8899/; then (python3 phase1/serve-core-on.py >/dev/null 2>&1 &); sleep 2; fi
+for s in "$@"; do
+  st=$(date -u +%H:%M:%S)
+  case "$s" in
+    py:*) f=${s#py:}; timeout 1800 python3 -I $f > "$OUT/$(basename $f).log" 2>&1; rc=$?; log="$OUT/$(basename $f).log";;
+    check) timeout 600 python3 -I phase1/animals/build_assessments.py --check > "$OUT/build_assessments.check.log" 2>&1; rc=$?; log="$OUT/build_assessments.check.log";;
+    tbreak:*) b=${s#tbreak:}; BREAK=$b timeout 2400 node --no-warnings phase1/animals-tab-ui.test.cjs > "$OUT/tbreak-$b.log" 2>&1; rc=$?; log="$OUT/tbreak-$b.log";;
+    break:*) b=${s#break:}; BREAK=$b timeout 900 node --no-warnings phase1/animals-assessment-ui.test.cjs > "$OUT/break-$b.log" 2>&1; rc=$?; log="$OUT/break-$b.log";;
+    *) timeout 2400 node --no-warnings phase1/$s.test.cjs > "$OUT/$s.log" 2>&1; rc=$?; log="$OUT/$s.log";;
+  esac
+  en=$(date -u +%H:%M:%S)
+  p=$(grep -c -E '^(ok|PASS)' "$log"); f=$(grep -c -E '^(FAIL|not ok)' "$log"); bc=$(grep -c 'BREAK CAUGHT' "$log")
+  echo "$s | exit $rc | pass $p | fail $f | caught $bc | $st-$en UTC" >> "$OUT/SUMMARY.txt"
+done
+echo DONE >> "$OUT/SUMMARY.txt"

@@ -1,0 +1,5 @@
+FAIL  2a waved-albatross-galapagos-3275-30662: the category sentence is the reviewed category, species, assessment date, publication wording, edition and check date, word for word
+      got: "Extinction-risk category: Endangered. IUCN Red List, global assessment of waved albatross (Phoebastria irrorata), assessed 7 August 2018. Published 2018. Red List edition 2026-2. Checked by Mother Earth on 3 December 2026."
+FAIL  4c overdue: the day after the due date every block keeps its category and adds "This record’s check is overdue. It was due on 3 June 2027."
+      got: [["african-penguin-census","overdue","This record’s check is overdue. It was due on 3 June 2027."],["zebra-botswana-Z3866","overdue","This record’s check is overdue. It was due on 3 June 2027."],["white-shark-sa-118845","overdue","This record’s check is overdue. It was due on 3 June 2027."],["false-killer-whale-hawaii-98364","overdue","This record’s check is overdue. It was due on 3 June 2027."],["waved-albatross-galapagos-3275-30662","overdue","This record’s check is overdue. It was due on 3 June 2027."]]
+BREAK CAUGHT  wrong-category (at "2a"; 2 checks failed)

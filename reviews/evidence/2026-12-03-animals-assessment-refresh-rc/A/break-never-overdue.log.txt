@@ -1,0 +1,5 @@
+FAIL  4c overdue: the day after the due date every block keeps its category and adds "This record’s check is overdue. It was due on 3 June 2027."
+      got: [["african-penguin-census","",null],["zebra-botswana-Z3866","",null],["white-shark-sa-118845","",null],["false-killer-whale-hawaii-98364","",null],["waved-albatross-galapagos-3275-30662","",null]]
+FAIL  4e failed AND overdue: both notices are shown, neither hides the other, and the successful-check date has not moved
+      got: ["failed","The latest check on 11 June 2027 could not be completed.",null,"Extinction-risk category: Critically Endangered. IUCN Red List, global assessment of African penguin (Spheniscus demersus), assessed 4 July 2024. Published 2024. Red List edition 2026-2. Checked by Mother Earth on 3 December 2026."]
+BREAK CAUGHT  never-overdue (at "4c"; 2 checks failed)

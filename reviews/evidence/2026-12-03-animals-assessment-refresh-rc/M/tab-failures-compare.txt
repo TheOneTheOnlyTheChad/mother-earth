@@ -1,0 +1,45 @@
+Animals tab suite: candidate vs main dc30bed failure sets (first 90 chars of each FAIL/NOT RUN line, sorted)
+main dc30bed: 348 passed, 42 failed; candidate: 349 passed, 42 failed
+diff: none (identical 42-line sets)
+FAIL  13aw animals.html is byte-identical to the file at the SIGNALS baseline 3c68a96; it 
+FAIL  13aw index.html is byte-identical to the file at the SIGNALS baseline 3c68a96; it ca
+FAIL  13aw moon.html is byte-identical to the file at the SIGNALS baseline 3c68a96; it car
+FAIL  13aw signals.html is byte-identical to the file at the SIGNALS baseline 3c68a96 (sec
+FAIL  13aw sources.html is byte-identical to the file at the SIGNALS baseline 3c68a96; it 
+FAIL  13aw style.css is byte-identical to the file at the SIGNALS baseline 3c68a96; it car
+FAIL  13aw sun.html is byte-identical to the file at the SIGNALS baseline 3c68a96; it carr
+FAIL  13aw tides.html is byte-identical to the file at the SIGNALS baseline 3c68a96; it ca
+FAIL  13aw timeline.html is byte-identical to the file at the SIGNALS baseline 3c68a96; it
+FAIL  13az signals.html is byte-identical to the file at the SIGNALS section 4 baseline b8
+FAIL  13az sources.html is byte-identical to the file at the SIGNALS section 4 baseline b8
+FAIL  13b index.html is byte-identical to the file at the Sky zoom-out Moon picture baseli
+FAIL  13bc signals.html is byte-identical to the file at the SIGNALS section 5 baseline 79
+FAIL  13bc sources.html is byte-identical to the file at the SIGNALS section 5 baseline 79
+FAIL  13bf signals.html is byte-identical to the file at the SIGNALS section 6 baseline 9c
+FAIL  13bf sources.html is byte-identical to the file at the SIGNALS section 6 baseline 9c
+FAIL  13e moon.html (12b) is byte-identical to the file at the Moon 12b baseline 7d41ab8, 
+FAIL  13e moon.html (CRaTER), with the Moon neutron-record additions set aside and the two
+FAIL  13e moon.html (LAMP), with the radar CPR additions set aside and the two LAMP keys p
+FAIL  13e moon.html (LEND rounding), with the far-UV albedo additions set aside and the tw
+FAIL  13e moon.html (LEND) is byte-identical to the file at the Moon neutron-record baseli
+FAIL  13e moon.html (Mini-RF) is byte-identical to the file at the Moon radar CPR baseline
+FAIL  13e moon.html (V3.1 height), with the 12b additions set aside and the two keys put b
+FAIL  13e moon.html equals main's except the Animals links and the stylesheet version (and
+FAIL  13e moon.html with the LEND rounding key put back and the Moon neutron-record and CR
+FAIL  13e sources.html (12b) is byte-identical to the file at the Moon 12b baseline 7d41ab
+FAIL  13e sources.html (CRaTER), with the Moon neutron-record additions set aside, is byte
+FAIL  13e sources.html (LAMP), with the Moon radar CPR additions set aside and the carried
+FAIL  13e sources.html (LEND), with the Moon far-UV albedo additions set aside, is byte-id
+FAIL  13e sources.html (Mini-RF) is byte-identical to the file at the Moon radar CPR basel
+FAIL  13e sources.html (Sky), with the Moon CRaTER additions set aside, is byte-identical 
+FAIL  13e sources.html (Sun reference) is byte-identical to the file at the Sun reference 
+FAIL  13e sources.html (V3.1 height), with the Moon laser returns section and shortcut set
+FAIL  13e sources.html (WISPR) is byte-identical to the file at the Sun additions C baseli
+FAIL  13e sources.html (temperature) is byte-identical to the file at the Sun additions A 
+FAIL  13e sources.html with the Sky zoom-out Moon picture additions set aside is byte-iden
+FAIL  13e sources.html, with the Moon height section and shortcut set aside, is byte-ident
+FAIL  13e sun.html (Sun reference) is byte-identical to the file at the Sun reference base
+FAIL  13e sun.html (WISPR) is byte-identical to the file at the Sun additions C baseline c
+FAIL  13e sun.html (temperature), with the WISPR additions set aside and the old sunref.cs
+FAIL  13e sun.html equals main's except the Animals links and the stylesheet version
+FAIL  13h timeline.html is byte-identical to main's at the Timeline baseline except the Ti
