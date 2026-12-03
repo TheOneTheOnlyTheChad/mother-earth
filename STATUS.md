@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 3 Dec 2026
 
+## 3 Dec 15:44 UTC (clock reading) — **Animals conservation assessment card released** (page only; hub unchanged)
+- Chad's line: "Approve: merge animals-assessment-rc 4ef860f6326a947d3261d745d905afc9908f4e5d into main (Animals conservation assessment card goes live; served files equal to GPT-reviewed 357c6a6; release manifest sha256 277b086ddd078eddffd0c6e3c409f6a237fe07cf57a45630dc078ef88e852361)".
+- Merge `e0de2e5` (no-ff, commit time 15:36:00 UTC). Live verifier, run unchanged (served sha `4dc93520…63c5`): manifest_ok true, 124/124 (15:41:35–15:42:31 UTC); report `reviews/evidence/2026-12-03-animals-assessment-live-verify-report.json` (`d676fc08…7ffe`).
+- Five cards read live: edition 2026-2, checked and accessed 3 December 2026; no request to iucnredlist.org. REGISTER header set to live.
+- Record: `reviews/2026-12-03-animals-assessment-release-record.md`. Next check due 3 Jun 2027. Signals may resume from this main (Chad's order).
+
 ## 3 Dec 15:20 UTC (clock reading) — **Animals assessment card: IUCN Red List entry filed in REGISTER on Chad's Approve line** (docs only; nothing released)
 - Chad's decision (checklist step 5), his own words: "I accept releasing the Animals conservation assessment card with real phones, Safari, screen readers, print and true 200% zoom untested."
 - Chad's line (step 6): "Approve: file the IUCN Red List entry in REGISTER as written in reviews/2026-11-30-animals-assessment-register-draft.md rev 4.2 at animals-assessment-rc 357c6a6aa3cba5f0348fd1c9f539f800b05d024a (sha256 56746f11c6012bb6a962391f6ff563881a3aa14b471d75463684b2d1b9698ec1)".
