@@ -47,7 +47,7 @@
     <h3 id="sg-cat-h">Catalogue</h3>
     <p class="dim">Each section is assessed and released on its own. Only a section with checked evidence has controls.</p>
     <ol class="sg-list" id="sg-list">
-      <li><span class="sg-n">1.</span> Electromagnetic frequencies: seeing Earth beyond human vision <span class="sg-state">not yet assessed</span></li>
+      <li class="live"><span class="sg-n">1.</span> <a href="#em">Electromagnetic frequencies: seeing Earth beyond human vision</a> <span class="sg-state on">available: historical image (one overpass)</span></li>
       <li><span class="sg-n">2.</span> Spectral fingerprints: identifying materials through their interaction with light <span class="sg-state">not yet assessed</span></li>
       <li class="live"><span class="sg-n">3.</span> <a href="#swell">Ocean swell: frequency that connects directly to your time in the water</a> <span class="sg-state on">available: historical replay</span></li>
       <li class="live"><span class="sg-n">4.</span> <a href="#sound">Underwater sound: the ocean as an acoustic environment</a> <span class="sg-state on">available: historical recording</span></li>
@@ -65,6 +65,19 @@
         </ul>
       </li>
     </ol>
+  </section>
+
+  <section id="em" class="sg-obs" aria-labelledby="em-h">
+    <h3 id="em-h">1. Electromagnetic frequencies: seeing Earth beyond human vision</h3>
+    <p class="sg-tags"><span class="ev obs">Observed</span> Historical image, 25 November 2025, 08:35:58 UTC · One overpass · Not live</p>
+    <p>Cape Town seen by one satellite at one moment in four ways: the colours your eyes see, near infrared, shortwave infrared and emitted heat. Light at these wavelengths is electromagnetic radiation of about 27–666 THz (frequency = speed of light ÷ wavelength); the instrument measures narrow bands with gaps between them, so nothing is shown for the gaps. The first three views are reflected sunlight; the fourth is heat the surface gives off.</p>
+    <p class="sg-where"><b>Where:</b> the area shown is the ground, from Robben Island and the city to Cape Point and False Bay. The instruments were on Landsat 9, about 705 km up, passing over at 10:36 South African time.</p>
+    <div class="sg-load" id="em-load">
+      <button type="button" id="em-open">Show the band comparison (four files, about 254 KB)</button>
+      <p class="sg-status" id="em-status" role="status" aria-live="polite">Not loaded. Nothing is fetched until you ask; the first time also loads this section’s code, about 22 KB. Other views are fetched when you choose them.</p>
+    </div>
+    <div class="sg-view" id="em-view" hidden></div>
+    <p class="dim">Credit: Landsat 9 Collection 2 Level-2 image courtesy of the U.S. Geological Survey (dataset DOI 10.5066/P9OGBGM6). Pictures, readouts and tables by Mother Earth; no USGS endorsement implied. <a href="sources.html#signals-em">Sources &amp; Details</a></p>
   </section>
 
   <section id="swell" class="sg-obs" aria-labelledby="sw-h">
@@ -219,6 +232,15 @@ b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSolar){
 b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-solar.js?v=202612031200';s.integrity='sha384-ZbEPW35/4jbNMmZF9vOet+DYbM6tvPnIQ0pjQrDWTCWaOQxC9ET0Gt+MFXifDCco';
 tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgSolar)return f(k,'its code is not usable');g++;window.__sgSolar.open(t0)};
+s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
+<script>(()=>{const b=document.getElementById('em-open'),st=document.getElementById('em-status'),L=b.textContent;let g=0,s=null,tm=0;
+const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
+const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the band comparison ('+w+'). Nothing is shown.'};
+b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgLandsat){window.__sgLandsat.open(t0);return}if(s)return;const k=++g;
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-landsat.js?v=202612032000';s.integrity='sha384-x8DAEz8/z7HmJOTNgiBhKTNmZ3ISUxL1esPNmKQvnt731L0l4mxCKgcnAB5x1quW';
+tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));
+s.onload=()=>{if(k!==g)return;drop();if(!window.__sgLandsat)return f(k,'its code is not usable');g++;window.__sgLandsat.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
 </body>

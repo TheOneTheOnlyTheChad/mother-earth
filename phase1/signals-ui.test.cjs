@@ -72,7 +72,7 @@ const pix = (p, i, f) => p.evaluate(([i, f]) => { const cv = document.getElement
     const heads = [...spec.matchAll(/^## (\d+)\. (.+)$/gm)].map(x => [x[1], x[2]]);
     ok('1c twelve catalogue labels equal the spec headings, in order', heads.length === 12 && heads.every(([n, t], k) => m.items[k].startsWith(`${n}. ${t}`)), [heads.length, m.items.slice(0, 2)]);
     ok('1d 12A and 12B listed separately, unavailable', m.sub.length === 2 && m.sub[0].startsWith('12A. Radio astronomy') && m.sub[1].startsWith('12B. Gravitational waves') && m.sub.every(s => /not yet assessed/.test(s)), m.sub);
-    ok('1e catalogue controls: section 3, (since the section 4 preview, 1 Dec 2026) section 4, (since the section 5 preview, 2 Dec 2026) section 5, (since the section 6 preview, 2 Dec 2026) section 6 and (since the section 10 preview, 3 Dec 2026) section 10 only', JSON.stringify(m.ctrls) === '["#swell","#sound","#calls","#seismic","#solar"]', m.ctrls);
+    ok('1e catalogue controls: (since the section 1 preview, 3 Dec 2026) section 1, section 3, (since the section 4 preview, 1 Dec 2026) section 4, (since the section 5 preview, 2 Dec 2026) section 5, (since the section 6 preview, 2 Dec 2026) section 6 and (since the section 10 preview, 3 Dec 2026) section 10 only', JSON.stringify(m.ctrls) === '["#em","#swell","#sound","#calls","#seismic","#solar"]', m.ctrls);
     ok('1f no audio or video element before anything is opened', m.audio === 0);
     ok('1g Signals tab marked current; no clock on this page', m.cur === 'signals.html' && !m.clock, m);
     await ctx.close(); }

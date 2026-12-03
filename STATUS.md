@@ -4,6 +4,25 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 3 Dec 2026
 
+## 3 Dec 18:14:34 UTC (clock reading; corrected from a mistyped 18:19) — **SIGNALS section 1 RC passed by GPT; records-only head frozen for Chad's approval** (`signals-landsat-rc`; not merged or deployed)
+- Filed unchanged: GPT preview PASS (R1B) and RC review PASS for `85da331` with their zips; the rev 2.3 R5 recheck and three assessment zips not filed earlier. Checklist rev 22 (summary row, L2a/L2c, L3d, L6, L7).
+- Identity: 133 payload files byte-identical to `85da331`/`25e67bb`; manifest `61bffef2…` and verifier `da35dd60…` unchanged; main `b447251` an ancestor.
+
+## 3 Dec 18:05 UTC (clock reading) — **SIGNALS section 1 release candidate prepared** (`signals-landsat-rc`; not merged or deployed)
+- GPT passed the preview at `25e67bb` (relayed by Chad; PASS file not yet on the Mac). L5: USGS STAC checksums 12/12 equal (18:02:48 UTC, metadata only).
+- Manifest 133 paths extending Animals' 124-path base (added 9, changed 2: signals.html, sources.html); pinned verifier (local mechanics trial 133/133, negative control caught). Packet: `reviews/2026-12-03-signals-landsat-release-rc.md`.
+
+## 3 Dec 17:52 UTC (clock reading) — **SIGNALS section 1: GPT recheck filed (R2, R3, C1 closed); R1 drawing boundary fixed** (`signals-landsat-ui-r2`; not merged or deployed)
+- Later-view deadline now rechecked after drawing; new test 14j fails on `62242cd`, control 14i passes. Suite 95/95; module 24,231 B, first open 278,392 B. Record: preview record addendum 3.
+
+## 3 Dec 17:37 UTC (clock reading) — **SIGNALS section 1: GPT integrated-preview review filed; R1–R3 and C1 fixed** (`signals-landsat-ui-r2`; not merged or deployed)
+- GPT REVISE (60352c18…778f, filed unchanged). Deadlines terminal through preparation and later views; aerosol marking resets on each open with a truthful checkbox; later drawing failures contained per view; reasons and late aerosol bitmaps closed.
+- Suite 91/91; 25/25 breaks; module 23,878 B, first open 278,039 B; shared Signals suites pass; Animals tab 349/42 baseline. Record: preview record addendum 2.
+
+## 3 Dec 16:47 UTC (clock reading) — **SIGNALS section 1 preview integrated onto main `b447251`** (branch `signals-landsat-ui-r2`; not merged or deployed)
+- Old preview preserved at `7084b18`. One conflict (STATUS.md); combined diff identical to the preview's 28 paths; module 21,846 B, first open 276,007 B; screenshots pixel-identical.
+- Signals suites all pass; Animals assessment and census pass; Animals tab 349/42 = main's baseline. Record: preview record addendum. Next: GPT review of the frozen commit.
+
 ## 3 Dec 16:22:36 UTC (clock reading, `git ls-remote` after the delete) — **Animals standby thread opened; `animals-assessment-rc` deleted on GitHub** (records only; nothing served changed)
 - **Orientation:** main `35b1438` (= GitHub, clean tree); no served file changed since release merge `e0de2e5`. The 3 Dec live verification (manifest_ok true, 124/124, report `d676fc08…7ffe`) reused, not rerun. GPT reviews `baee0c74…` and `2b2ab3f7…` match their recorded hashes.
 - **Access checked:** GitHub (push), browser pane, Chrome extension, Cloudflare connector (worker `mother-earth` last changed 24 Nov 18:01:46 UTC; hub not read), Projects, memory. Mac folders `~/Documents/Mother Earth`, `~/Documents/ChatGPT/Mother Earth`, `~/Downloads` granted for this session on Chad's word.
@@ -36,6 +55,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 - Filed: the draft's entry text (everything after its "---" line), unchanged, as a new REGISTER section after the Dryad penguin entry and before the U.S. Geological Survey corridor entry. The draft at 357c6a6 hashes `56746f11…98ec1`, as named.
 - Basis: GPT's PASS of the refreshed candidate (`reviews/2026-12-03-animals-assessment-refresh-rc-gpt-review.md` on `animals-assessment-rc`, `baee0c74…2a66`), which accepts REGISTER rev 4.2 for this candidate. Red List edition 2026-2; last check 3 Dec 2026; next due 3 Jun 2027.
 - Not released: the card goes live only on Chad's separate merge line naming the final frozen commit (checklist steps 7–8). Next: merge this main into the branch, confirm it brings only REGISTER.md and STATUS.md, and confirm served-file identity with the reviewed 124-path manifest.
+
+## 3 Dec 14:02 UTC (clock reading) — **SIGNALS section 1 branch preview built for GPT review** (`signals-landsat-ui`; page only; not merged or deployed; no new source bytes)
+- Chad's go (D1–D9, D11, caps 30,000 / 300,000 B). Four 60 m Landsat 9 views of Cape Town (25 Nov 2025), reasons underlay, D11 aerosol Mark (optical only), eight-place table.
+- Measured: module 21,846 B; first open 276,007 B. Page suite 72/72 with an independent per-pixel composition check; 17/17 breaks; builder 21/21; shared Signals suites pass.
+- Record: `reviews/2026-12-03-signals-landsat-ui-preview.md`. Next: GPT review; RC (manifest, verifier, USGS checksum recheck) only on Chad's word.
 
 ## 3 Dec 13:20 UTC (clock reading) — **SIGNALS section 1 rev 2.3: GPT R1–R4 closed; R5 (aerosol integration) answered** (docs only; no new source bytes)
 - GPT's rev 2.2 focused recheck filed unchanged: `reviews/2026-12-03-signals-section1-assessment-rev22-recheck-gpt.md` (`7eda7062…b3f5`, equal to the Mac original). R1–R4 closed, 131 comparisons passed; REVISE R5. GPT recommends D11 Mark and D8 300,000 B first open (30,000 B module), still Chad's decisions.
