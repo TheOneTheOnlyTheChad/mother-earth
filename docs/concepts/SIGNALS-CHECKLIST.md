@@ -101,7 +101,7 @@
 | 5 | Animal calls | **done, live** (A0–A9): merge `42fe011` of `302a370` |
 | 6 | Seismic frequencies | **done, live, closed out** (E0–E16): merge `6b6ec58` of `6aa7ce4`; E13–E14 carried; E17 optional; E18 deferred |
 | 1 | Electromagnetic bands | remaining (§10 taken first by Chad's go of 3 Dec 2026) |
-| 10 | Solar frequencies | **assessment rev 1 for GPT's review** (3 Dec 2026, on Chad's go): NCEI science-quality GOES-18 XRS 1-minute v2-2-2, 11 Nov 2025 X5.1, 08:00–12:00 UTC; sample retained on the Mac (`_source-data/signals-goes/`); `docs/concepts/SIGNALS-SECTION10-ASSESSMENT-AND-PROPOSAL.md`; no build |
+| 10 | Solar frequencies | **assessment rev 2 for GPT's recheck** (3 Dec 2026; rev 1 GPT: feasibility PASS, proposal REVISE R1–R2, `reviews/2026-12-03-signals-section10-assessment-review-gpt.md`; rev 2 evidence on the Mac `_source-data/signals-goes/check-rev2/`): NCEI science-quality GOES-18 XRS 1-minute v2-2-2, 11 Nov 2025 X5.1, 08:00–12:00 UTC; sample retained on the Mac (`_source-data/signals-goes/`); `docs/concepts/SIGNALS-SECTION10-ASSESSMENT-AND-PROPOSAL.md`; no build |
 | 2 | Spectral fingerprints | remaining |
 | 8 | Schumann resonances | remaining |
 | 7, 9, 11, 12A, 12B | Infrasound; magnetic field/ionosphere; human-made radio; radio astronomy; gravitational waves | remaining (independent proposals) |
