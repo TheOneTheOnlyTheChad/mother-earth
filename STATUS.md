@@ -4,6 +4,16 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 3 Dec 2026
 
+## 3 Dec 10:39 UTC (clock reading) — **SIGNALS section 10, Solar frequencies, LIVE: merge `112731a` of candidate `ece7f0f` on Chad's Approve line; page only; hub unchanged**
+- Four hours of GOES-18 X-rays (NOAA NCEI science-quality XRS 1-minute v2-2-2) around the X5.1 flare of 11 Nov 2025, 08:00–12:00 UTC; both bands; five flare markers; GOES-19 in Sources only; imagery later (D5).
+- Chad accepted the caps: module 30,000 B (released 24,991 B), first open 50,000 B (released 41,246 B, 2 requests).
+- Reviews: assessment rev 1 REVISE → rev 2 PASS; preview `f2dacab` REVISE R1 (late module load after leave) → r1 `048040c` PASS; RC `ece7f0f` returned for GPT's final review; Chad approved the exact candidate. No GPT final RC review was relayed, so none is filed.
+- Pre-freeze NOAA recheck 10:18 UTC: all three source files byte-identical, v2-2-2 only.
+- Release: main `3a1f4e9` confirmed; merge tree equals the candidate's; pushed at 10:33:43 UTC.
+- Live: pinned verifier (`a65c21f4…b579`, loaded from the live site and sha-checked in the page) **106/106** at 10:35:16–10:36:01 and again at 10:36:15–10:36:54 UTC; **both full reports filed** byte-identical to the in-page JSON (run 1 `45423c85…a218`, run 2 `9128faae…79c4`). Live functional check: section 10 opens to ready, five markers, 10:04 readout X5.1.
+- Served comparison in force: `reviews/evidence/2026-12-03-signals-solar-manifest.json` (106 files). Rollback `git revert -m 1 112731a`.
+- Record: `reviews/2026-12-03-signals-solar-release-record.md`.
+
 ## 3 Dec 04:54 UTC (clock reading) — **Mother Earth logo and favicon LIVE: merge `3b92cf5` of candidate `c1bd7fa` on Chad's Approve line; page only; hub unchanged**
 - Day and night mark beside the heading on all eight pages: 32 px; the heavier small mark at 24 px up to 480 px; hidden at 721–960 px (D1) and below 430 px on the six clocked pages (R1). Plus `favicon.ico`, an SVG favicon and an Apple touch icon in `assets/brand/`. `style.css?v=202612311200`.
 - Reviews:

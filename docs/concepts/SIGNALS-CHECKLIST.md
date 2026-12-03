@@ -101,7 +101,7 @@
 | 5 | Animal calls | **done, live** (A0–A9): merge `42fe011` of `302a370` |
 | 6 | Seismic frequencies | **done, live, closed out** (E0–E16): merge `6b6ec58` of `6aa7ce4`; E13–E14 carried; E17 optional; E18 deferred |
 | 1 | Electromagnetic bands | remaining (§10 taken first by Chad's go of 3 Dec 2026) |
-| 10 | Solar frequencies | **branch preview for GPT's review** (3 Dec 2026, Chad's go after GPT's rev 2 PASS): branch `signals-solar-ui`; GOES-18 science-quality XRS 1-minute v2-2-2, 11 Nov 2025 08:00–12:00 UTC, both bands, five flare markers, GOES-19 in Sources only, imagery later; `reviews/2026-12-03-signals-solar-ui-preview.md`; GPT preview review REVISE R1 (late module load after leave) → r1 `reviews/2026-12-03-signals-solar-ui-preview-r1.md`, GPT recheck PASS `reviews/2026-12-03-signals-solar-ui-preview-r1-recheck-gpt.md` → **release candidate for GPT's final review** `reviews/2026-12-03-signals-solar-release-rc.md` (NOAA recheck 3 Dec: unchanged); not merged, not deployed |
+| 10 | Solar frequencies | **live** (3 Dec 2026): merge `112731a` of candidate `ece7f0f` on Chad's Approve line; GOES-18 science-quality XRS 1-minute v2-2-2, 11 Nov 2025 08:00–12:00 UTC, both bands, five flare markers, GOES-19 in Sources only; caps 30,000 / 50,000 B accepted; verified 106/106 live twice; record `reviews/2026-12-03-signals-solar-release-record.md`; imagery (D5) a later separate step |
 | 2 | Spectral fingerprints | remaining |
 | 8 | Schumann resonances | remaining |
 | 7, 9, 11, 12A, 12B | Infrasound; magnetic field/ionosphere; human-made radio; radio astronomy; gravitational waves | remaining (independent proposals) |

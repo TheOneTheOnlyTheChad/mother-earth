@@ -13,7 +13,7 @@ const DIR = 'assets/signals/solar/', SRC = JSON.parse(fs.readFileSync(path.join(
 const RAW = fs.readFileSync(path.join(ROOT, DIR + A.file)), D = JSON.parse(RAW);
 const JS = fs.readFileSync(path.join(ROOT, 'signals-solar.js'), 'utf8'), HTML = fs.readFileSync(path.join(ROOT, 'signals.html'), 'utf8');
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex'), sri = t => 'sha384-' + crypto.createHash('sha384').update(t).digest('base64');
-const BUDGET = { module: 30000, firstOpen: 50000 };   // preview caps (bytes), proposed for Chad's decision at RC
+const BUDGET = { module: 30000, firstOpen: 50000 };   // release caps (bytes), accepted by Chad 3 Dec 2026: module 30,000 B, first open 50,000 B
 const BREAKS = {
   'eager-load': [["window.__sgSolar = Object.freeze({", "setTimeout(() => open(performance.now()), 0); window.__sgSolar = Object.freeze({"]],
   'no-hash': [["if (await hex(buf) !== PINS.data[2])", "if (false)"]],
