@@ -1,11 +1,13 @@
-# SIGNALS section 1, Electromagnetic frequencies: assessment and bounded proposal (rev 2, for GPT's focused recheck)
+# SIGNALS section 1, Electromagnetic frequencies: assessment and bounded proposal (rev 2.1, for GPT's focused recheck)
 
 3 Dec 2026, Claude. Docs-only assessment, on Chad's go of 3 Dec 2026 ("Go: section 1 — Electromagnetic bands … one Cape Town-area band comparison using real dated products … Tell me before source downloads … No feature build yet."). Times are UTC unless marked SAST (UTC + 2). **Nothing is built, merged or deployed, and the hub is unchanged.**
 
 > **Rev 2 (3 Dec 2026)** answers GPT's review `SIGNALS-SECTION1-ASSESSMENT-REVIEW-2026-12-03.md` (feasibility PASS; proposal REVISE R1–R4, plus other corrections), relayed by Chad with GPT's D1–D8 recommendations. Those recommendations are GPT's, not Chad's decisions or a build go.
 > - **No new source bytes were fetched.** Rev 2 reuses the retained sample; all new numbers are computed from it (Claude Science runs in the cloud workspace; run record in Mac `check-rev2/`).
 > - **Changes:** R1 is answered in §8.1–§8.2 and §7.2; R2 in §5; R3 in §7.3 and §8.4; R4 in §2.3. The other corrections are in §6.1, §7.1 and §2.2. The full list is in §12.
-> - Rev 1 was main `70ccb7a` (sha256 `9ab87204…8462`).
+> - Rev 1 was main `70ccb7a` (sha256 `9ab87204…8462`). Rev 2 was main `d09f2f6` (`77ec1103…0b56`).
+
+> **Rev 2.1 (3 Dec 2026, on Chad's instruction to read the USGS Known Issues page and review everything before replying to GPT):** USGS's Known Issues, Surface Reflectance and Surface Temperature pages were read **in full text** in the browser pane. Their caveats now replace the summary-level wording (§6.3). One rev 2 statement was corrected: the flagged cells are not "mostly shadow"; cloud-class flags are the larger share, and both sit mainly along the shoreline (§7.2). Three new measurements were added. D10 is strengthened (§10). No new source bytes. Changes are listed in §12.
 
 > **Sample:** Chad approved the download on 3 Dec 2026 ("you have my full and explicit access … i am at the screen for the donwloads", replying to the stated source, purpose and size).
 > - Eleven files were saved after each matched USGS's published SHA-512, and one metadata file was saved under a separate, labelled name (§2.2).
@@ -29,7 +31,8 @@
   - Pixels with any quality problem in the bands a view uses are **excluded by default** (transparent). That covers missing data, cloud, dilated cloud, cirrus, cloud shadow, snow, terrain occlusion and saturation.
   - The exclusion is **conservative at 60 m**: a cell is excluded if any of its four 30 m pixels is.
   - A small **quality-mask picture loads with the view**, so excluded areas are shown by reason, not left blank.
-  - Measured: 17,938 of 939,988 cells (1.91 %) are excluded by quality bits, much of it a thin band of cloud-shadow flags along the coastline. The aerosol-quality band was not acquired and is named as a limit.
+  - Measured: 17,938 of 939,988 cells (1.91 %) are excluded by quality bits. 64.0 % of the flagged cells lie within 120 m of the shoreline, in both the cloud-class and the shadow flags, on a 0.16 %-cloud scene. USGS notes that its cloud and shadow indicators can report erroneous conditions (§6.3); Mother Earth shows the flags without reinterpreting them.
+  - The aerosol-quality band, which USGS's Known Issues recommend for exactly the water and aerosol problems seen here, was not acquired (D10).
 - **Representative measured costs (rev 2):**
   - views at 60 m WebP q90 with transparency: natural colour 220,860 B, near infrared 204,140 B, shortwave infrared 231,258 B, thermal (fixed `cividis` palette) 80,406 B;
   - quality mask 8,234 B; place table 3,083 B;
@@ -217,6 +220,20 @@ Rev 1 quoted the mirror's STAC centres for B5/B6 (0.87/1.61 µm). **Rev 2 uses U
 - **QA_RADSAT bits:** 0–6 saturation in bands 1–7, 8 band 9, 11 terrain occlusion. **Band 10 has no saturation bit.**
 - **SR_QA_AEROSOL** was **not acquired** (3,455,079 B; §11).
 
+### 6.3 USGS caveats read in full (rev 2.1)
+
+- **Pages read** (full page text in the browser pane, 3 Dec 2026): Landsat Collection 2 Known Issues; Collection 2 Surface Reflectance; Collection 2 Surface Temperature. Rev 2's summary-level wording is replaced by what these pages state (§7.1, §7.2, §8.2).
+- **Relevant to this scene:**
+  - SR overcorrection over water and bright surfaces (negative and > 1 values);
+  - SR "NoData" pixels not flagged in QA;
+  - bands 1–2 not for analysis;
+  - high aerosol;
+  - coastal small-land conditions;
+  - erroneous cloud and shadow indicators;
+  - ST blockiness, the vegetation-adjustment anomaly, ASTER GED gaps (none here), and the ST error near clouds.
+- **Not relevant:** the MSS calibration file, Landsat 4–7 LEDAPS opacity, the 2021 OMI ozone files (Landsat 7), and the Landsat 4–7 QA clear-bit discrepancy (USGS says it does not affect Landsat 8; Landsat 9 is not named).
+- **Version note:** the SR page names LaSRC 1.5.0 and the Known Issues text describes 1.5.0, while this product's MTL states `ALGORITHM_SOURCE_SURFACE_REFLECTANCE = LaSRC_1.6.0`. The product metadata is recorded as stated. Whether 1.6.0 changes any described behaviour is not documented on these pages.
+
 ## 7. Measured values (from the retained files; Claude Science runs)
 
 ### 7.1 Rev 1 crop (kept; reproduced by GPT)
@@ -236,8 +253,12 @@ Rev 1 quoted the mirror's STAC centres for B5/B6 (0.87/1.61 µm). **Rev 2 uses U
 
 - **Negative reflectance (wording corrected in rev 2):** 96.48 % (red) and 97.60 % (NIR) of the negative values fall on pixels flagged water (GPT: 96.4794 % / 97.6002 %).
   - Negative outputs are **non-physical results of the atmospheric correction**: there is no negative reflection.
-  - USGS's surface-reflectance page (read 3 Dec 2026 via a summarising fetch; discovery level) cautions against pixels flagged as high aerosol. It lists "coastal regions where land area is small relative to adjacent water" among conditions that can hurt Landsat 8 SR retrievals, which describes a peninsula like this one. It says a separate routine handles water pixels. It does not mention negative values.
-  - **The same page advises against analysis with OLI bands 1 and 2 (coastal aerosol and blue), as they may be unreliable.** Band 2 is used here only as the blue channel of the natural-colour picture and as a listed table value labelled accordingly. No analysis is built on it.
+  - **USGS Known Issues (read in full, 3 Dec 2026)** describe exactly this:
+    - Collection 2 LaSRC attempts aerosol retrieval on every non-fill pixel. Over water the retrieval "frequently fail[s]", and high aerosol values from land or cloud can be propagated into water by the gap-filling. The resulting overcorrection usually gives surface reflectance < 0, especially over shadowed water.
+    - Values > 1 can come from overcorrection over bright, non-Lambertian surfaces.
+    - USGS recommends using the Aerosol QA band (retrieval validity bit 1, aerosol level bits 6–7) to exclude invalid or high-aerosol retrievals (D10).
+  - **Measured (rev 2.1, new crop):** the 312,165 water pixels with negative red reflectance have a median distance of 2,147 m to the nearest non-water pixel; 26.1 % are within 1 km. So the negatives are widespread over open water, not only at the coast. Claude does not attribute them to a specific mechanism without the aerosol band.
+  - **Per-band "NoData" (DN 0):** Known Issues explain that dark targets whose computed reflectance falls below the −0.2 minimum are scaled to 0, the fill value, while QA_PIXEL does not flag them. Here 97 such pixels: 61 on water, 16 shadow-flagged, 42 cloud or dilated cloud, and **55 carrying the QA "clear" bit**. This is why §8.1 treats DN 0 per band, independently of QA_PIXEL.
   - That water is dark in NIR/SWIR is general physics. **It does not validate the correction at these pixels.**
   - Signed values are kept in the numbers; the pictures clip them, and the page says so.
 - **Surface temperature:** 283.44–333.99 K, median 291.86. Water median 288.27 K, land 317.45 K. ST_QA median 2.09 K, p90 3.44, p99 5.59, max 6.31.
@@ -255,9 +276,12 @@ Rev 1 quoted the mirror's STAC centres for B5/B6 (0.87/1.61 µm). **Rev 2 uses U
 | Shortwave infrared (7, 6, 4) | 3 / 3 | 62,525 / 17,938 | 99 / 51 | **17,991** |
 | Thermal (10) | 0 / 0 | 62,525 / 17,938 | n/a | **17,938 (1.91 %)** |
 
-- **The flagged cells are mostly a thin band along the coastline:**
+- **Where the flagged cells are (corrected in rev 2.1):**
   - quality-mask classes in cells: cloud/dilated/cirrus 9,297; shadow 8,602; missing 72; saturated 50; snow 0; occluded 0.
-  - In the pictures the shadow flags follow much of the shoreline, as the mask image shows (`check-rev2/quality-mask-60m.png`). **Rev 2 does not reinterpret USGS's flags.** They are shown as flagged, and the page says the flags may include surf or shoreline effects as well as true shadow.
+  - **64.0 % of all QA-flagged cells lie within 120 m of the land/water boundary:** cloud-class 67.2 % (67.1 % on land-only cells), shadow 61.0 % (82.5 % land-only, none water-only).
+  - Rev 2's "mostly a thin band of cloud-shadow flags" was wrong about the class. A visual check on a white background hid the white cloud class; the class counts were right.
+  - USGS's SR page states that its cloud and cloud-shadow indicators are known to report erroneous conditions where temperature differentials are too large or too small. On a 0.16 %-cloud scene, many of these shoreline flags may be such cases.
+  - **Mother Earth does not reinterpret the flags:** they are excluded and shown by reason, and the page says that USGS notes the masks can be wrong.
 - **Eight places** (`sample-points-rev2.csv`, the same 30 m pixels as rev 1: scene rows/columns unchanged):
   - fill, dilated, cirrus, cloud, shadow, snow: all **0**;
   - terrain occlusion **0**; saturation in bands 2–7 **0**;
@@ -334,12 +358,20 @@ Rev 1 quoted the mirror's STAC centres for B5/B6 (0.87/1.61 µm). **Rev 2 uses U
   - reflected or emitted;
   - its fixed stretch;
   - that pictures clip values outside it (including negative reflectance), while numbers do not.
-- **Reflectance caveats** (USGS SR page): band 2 (blue) is marked "may be unreliable for analysis" in the table and used only for the natural-colour picture. Coastal pixels next to large water areas and high-aerosol conditions can degrade the correction (aerosol not assessed, D10). Negative values are correction artefacts.
-- **Thermal caveats** (USGS ST guidance as cited in GPT's review; Claude has not re-read the ST caveat text):
-  - TIRS-2 measures at **100 m**; the product is resampled to 30 m and the picture shown at 60 m, so **neither grid creates independent 30 m or 60 m thermal observations**, and small targets look blocky or smeared;
-  - the retrieval depends on emissivity (adjusted for vegetation) and atmosphere, and is less reliable near clouds and shadows;
-  - "± x K" is **USGS's estimated uncertainty**, not a proven error bound or independent accuracy test.
-  - Before the preview, Claude reads the USGS ST and Known Issues pages in full text and quotes the exact caveat wording (24 Nov rule: summaries are discovery only).
+- **Reflectance caveats** (USGS SR page and Known Issues, read in full):
+  - corrections from bands 1 and 2 should not be used for analysis, so band 2 is shown only as the blue of natural colour and is marked so in the table;
+  - high-aerosol pixels are cautioned against (not assessed without D10);
+  - coastal regions with small land next to water are listed as adverse;
+  - water retrievals can be overcorrected (negative values);
+  - the cloud and shadow masks can be erroneous.
+- **Thermal caveats** (USGS ST page and Known Issues, read in full):
+  - TIRS-2 measures at **100 m**; the product is resampled to 30 m and shown at 60 m, so **neither grid creates independent 30 m or 60 m thermal observations**.
+  - **Blockiness:** the emissivity input comes from 100 m ASTER GED and ASTER NDVI interpolated nearest-neighbour to 30 m, so small targets with contrasting temperature can look blocky.
+  - **Vegetation-adjustment anomaly:** ASTER GED is a 2000–2008 average adjusted for vegetation at overpass. USGS reports erroneous ST where NDVI has changed strongly since then, to be refined in Collection 3. Not quantified for this scene: the EMIS band was not acquired.
+  - **ASTER GED gaps** cause missing ST. **None here** (ST fill 0 in the crop).
+  - **Clouds:** a known error exists in ST retrievals relative to clouds and possibly cloud shadows (USGS citing Cook et al., 2014). Flagged cells are excluded, but neighbours of flags are not.
+  - **"± x K" is USGS's estimated uncertainty** (`ST_QA`), not a proven error bound or independent accuracy test.
+  - The page calls it "surface temperature (skin)" for land and water alike, as the product does; no sea-temperature claim beyond that.
 - **Shared extent:** all views use the §5.1 grid and edges; switching views keeps the same place under the cursor.
   - Visible at all times: product ID, "scene centre 08:35:58 UTC (10:35:58 SAST), 25 Nov 2025, historical", "map grid UTM 34 S (grid north 1.4° from true north)".
 - **Readout:** the eight-place table (§7.2) with all band values, temperature ± estimated uncertainty, surface type and flags. Selecting a place marks its **30 m pixel** on the picture (§5.3).
@@ -400,7 +432,10 @@ GPT's recommendations are shown for each; they are not Chad's decisions.
 - **D7 Sentinel-2 and radar:** defer both. *GPT: same.*
 - **D8 Caps:** module 30,000 B, first open 260,000 B, provisional, counting the mask and table. Rev 2's estimate is 262,177 B with the module at its full cap (§7.3), to be measured at preview. *GPT: provisional targets.*
 - **D9 (new, from R1):** quality exclusion on by default with the reasons mask, and no raw rendering in this chunk (§8.1). Recommended.
-- **D10 (new, optional):** acquire `SR_QA_AEROSOL` (3,455,079 B, same route, checked against its USGS SHA-512) so that aerosol quality can be assessed for the eight places and, if Chad wants, used in the optical views. Without it, the limit stays stated. Needs Chad's word before the download.
+- **D10 (recommended in rev 2.1):** acquire `SR_QA_AEROSOL` (3,455,079 B, same route, checked against its USGS SHA-512).
+  - USGS's Known Issues recommend exactly this band (retrieval validity bit 1, aerosol level bits 6–7) for the water overcorrection and high-aerosol problems documented in §7.1.
+  - With it, the eight readouts can be screened for aerosol, and the optical views can exclude invalid or high-aerosol pixels under the §8.1 rules. It costs one small download and no page bytes beyond the mask.
+  - Without it, the limit stays stated. **Needs Chad's word before the download.**
 
 ## 11. Open items
 
@@ -441,13 +476,22 @@ GPT's recommendations are shown for each; they are not Chad's decisions.
   - "Sea off Cape Point" and Muizenberg beach sand (land);
   - the numeric-grid result stated as one design's cost.
 
+### Rev 2.1
+
+- USGS Known Issues, SR and ST pages read in full; caveats in §6.3, §7.1 and §8.2 now follow their text. The previous summary-level and second-hand wording is removed.
+- Flag location measured: 64.0 % of QA-flagged cells within 120 m of the shoreline. Rev 2's "mostly cloud-shadow" corrected (the cloud class is larger).
+- DN-0 "NoData" pixels tied to the documented mechanism: 55 of 97 carry the clear bit.
+- Negative red reflectance over water measured as widespread (median 2,147 m from land), not attributed without the aerosol band.
+- LaSRC version difference recorded (MTL 1.6.0 against 1.5.0 on the pages).
+- D10 recommended.
+
 ## 13. Sources
 
 - USGS, Landsat Collection 2 Level-2 Science Products: https://www.usgs.gov/landsat-missions/landsat-collection-2-level-2-science-products
 - USGS, Landsat Collection 2 Quality Assessment Bands: https://www.usgs.gov/landsat-missions/landsat-collection-2-quality-assessment-bands
-- USGS, Landsat Collection 2 Surface Temperature: https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature
-- USGS, Landsat Collection 2 Surface Reflectance (rev 2; read via a summarising fetch, discovery level): https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-reflectance
-- USGS, Landsat Collection 2 Known Issues (cited by GPT's review; not read by Claude): https://www.usgs.gov/landsat-missions/landsat-collection-2-known-issues
+- USGS, Landsat Collection 2 Surface Temperature (read in full, rev 2.1): https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature
+- USGS, Landsat Collection 2 Surface Reflectance (read in full, rev 2.1): https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-reflectance
+- USGS, Landsat Collection 2 Known Issues (read in full, rev 2.1): https://www.usgs.gov/landsat-missions/landsat-collection-2-known-issues
 - USGS FAQs, restrictions on Landsat data and Landsat data in the cloud: https://www.usgs.gov/faqs/are-there-any-restrictions-use-or-redistribution-landsat-data, https://usgs.gov/faqs/are-landsat-data-cloud-still-considered-be-within-public-domain
 - NASA, Landsat spectral bands: https://science.nasa.gov/mission/landsat/spectral-bands-and-applications/
 - USGS LandsatLook STAC items: `https://landsatlook.usgs.gov/stac-server/collections/landsat-c2l2-sr/items/LC09_L2SP_175084_20251125_20251126_02_T1_SR` and `…/landsat-c2l2-st/items/…_ST`

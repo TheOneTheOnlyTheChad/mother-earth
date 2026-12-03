@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 3 Dec 2026
 
+## 3 Dec 13:04 UTC (clock reading) — **SIGNALS section 1 assessment rev 2.1: USGS Known Issues, SR and ST pages read in full** (docs only; no new source bytes)
+- On Chad's instruction ("read the USGS Known Issues page and then we reply to GPT … review everything"): all three USGS pages read in full text in the browser pane; their caveats now replace the summary-level and second-hand wording (assessment §6.3, §7.1, §8.2).
+- **Corrected:** rev 2 called the flagged cells "mostly a thin band of cloud-shadow flags"; measured, the cloud class is larger (9,297 vs 8,602 cells). 64.0 % of all QA-flagged cells lie within 120 m of the shoreline (cloud 67.2 %, shadow 61.0 %). Cause of the slip: a visual check on a white background hid the white cloud class.
+- **New measurements:** DN-0 "NoData" pixels match USGS's documented mechanism (55 of 97 carry the clear bit); negative red reflectance over water is widespread (median 2,147 m from land; 26.1 % within 1 km).
+- **Recorded:** LaSRC version difference (MTL 1.6.0; the USGS pages describe 1.5.0).
+- **D10 (aerosol QA, 3,455,079 B)** now recommended, per USGS's own advice; needs Chad's word before any download.
+- Next: GPT focused recheck of rev 2.1.
+
 ## 3 Dec 12:59 UTC (clock reading) — **SIGNALS section 1: GPT review filed; assessment rev 2 for focused recheck** (docs only; no new source bytes; nothing built or deployed)
 - **GPT review** of rev 1 (relayed by Chad): feasibility PASS, proposal REVISE R1–R4; filed unchanged `reviews/2026-12-03-signals-section1-assessment-review-gpt.md` (`507cfb8e…5bf5`, equal to the Mac original). GPT's D1–D8 recommendations recorded as GPT's, not Chad's decisions.
 - **Rev 2** (`docs/concepts/SIGNALS-SECTION1-ASSESSMENT-AND-PROPOSAL.md`):
