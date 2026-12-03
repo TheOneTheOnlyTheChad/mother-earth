@@ -1,0 +1,196 @@
+{
+ "product": "LC09_L2SP_175084_20251125_20251126_02_T1",
+ "inputs": {
+  "LC09_L2SP_175084_20251125_20251126_02_T1_MTL.txt": {
+   "bytes": 15293,
+   "sha256": "2b736af6007abda1ad94c2341d9a89fe063337932a618161b328f6afa65ea7f6",
+   "usgs_sha512": "72bac62b3a5deef3948354167c0143f0d0d4acc01cd12c42476d4edae4a4e14a184d7b236cbe95780d340e05dd5ef13c0419d9da50524c93e396509c0e009db1"
+  },
+  "LC09_L2SP_175084_20251125_20251126_02_T1_QA_PIXEL.TIF": {
+   "bytes": 600949,
+   "sha256": "350d6f24ba64f34c36f39f8d3830eb2df98043e8107140a431d77e9585cb6131",
+   "usgs_sha512": "063a2220ef2a0eec499af5263a82c783ea54ac90a8b0f531ca5fcf9765b3441a24b2cb52eb9733d656a3a10e73b4e2be62c2608e0577bf35b93da387901736b5"
+  },
+  "LC09_L2SP_175084_20251125_20251126_02_T1_QA_RADSAT.TIF": {
+   "bytes": 223369,
+   "sha256": "9025ff8952b47d5347ec56bd9e01429983afba9c5f4442f1da902d34c3da6b41",
+   "usgs_sha512": "eeb67f9136332afad04e1bd8029dabc6ebf1f62356b76cdaaf43b2d740b801a2aca1969e61137cc3fcca32240ec960c7bce05ec68453f70184f8b7d54fbec9b6"
+  },
+  "LC09_L2SP_175084_20251125_20251126_02_T1_ST_QA.TIF": {
+   "bytes": 10955457,
+   "sha256": "522f4fa082c59011ccfc68583b2ee103922f350a7466db2cf913c38506961671",
+   "usgs_sha512": "15da452d0fd6ad306c8d0861b451c3adf2941d7756bf035619f53f21430e6c2c91856c607dcf6f69fbec46e9769e0c8b16c831c81e79ecc7cfd8692e8d8322b9"
+  },
+  "LC09_L2SP_175084_20251125_20251126_02_T1_ST_B10.TIF": {
+   "bytes": 63302065,
+   "sha256": "669bcaacda2a67116c589c7fd011eba642a8365c8009c9e073ac859fd12ce8ab",
+   "usgs_sha512": "38b33576c4573db2c1663406db5529239692807b6c5378ea915477653d4eba82b18b137a0c750813d1d7611a32c81bb2c3d109c90c4b4340ad47486659bdd4bd"
+  },
+  "LC09_L2SP_175084_20251125_20251126_02_T1_SR_B2.TIF": {
+   "bytes": 81447840,
+   "sha256": "20c4f489ab853af0909a3310b470478e8677c04ce4ff90a51553f16e0c0630a6",
+   "usgs_sha512": "f23925818adfa34aed13a65668ee3378ae5f742708d476b7ed83824f720068a7399912fe7de5d9e8a42852f8f6e81983ead7398b564686b834377bd1569ebc2c"
+  },
+  "LC09_L2SP_175084_20251125_20251126_02_T1_SR_B3.TIF": {
+   "bytes": 81193238,
+   "sha256": "867041436b9883825ad8b922c497c6ff3883ba37af0a6b6d322197c1698cd2e4",
+   "usgs_sha512": "cb989c31fcf054d9ec30ba3fe42e09612db98072a5be67e13c0d05beba709890baedae49070dba49fb6d3a30c904f3a9a87355b57a53fbb54996935015529c09"
+  },
+  "LC09_L2SP_175084_20251125_20251126_02_T1_SR_B4.TIF": {
+   "bytes": 81701632,
+   "sha256": "e15586ec33578bf353560def7c6b89d0dfaddef01453ce9e8a0026ebc6cb9351",
+   "usgs_sha512": "e4cf0a8f4dfbf64a5df28b3e602ce50bce50831ff415568b830f68148e66ee67eb60d9db91af2b8cfd5d6f2470e3b1223525096736e8335974608203906649e5"
+  },
+  "LC09_L2SP_175084_20251125_20251126_02_T1_SR_B5.TIF": {
+   "bytes": 81926917,
+   "sha256": "8054bd67219b240a2c7092307f8cbc73626b19d8393cbd09fb6aec94dc8dd2fa",
+   "usgs_sha512": "9a15dc63b072312f75a40493841067c385990ebc952838feb73fd3e48da79d121a30434c93fb6ccaa2a06e4259d542b9fff127e20ddf96241c8a5bd369fc1434"
+  },
+  "LC09_L2SP_175084_20251125_20251126_02_T1_SR_B6.TIF": {
+   "bytes": 81273434,
+   "sha256": "4db8c57f17eca671f99df9cd938172340c64a74511c6870c637951125ad38dff",
+   "usgs_sha512": "c2bb2439707a8d8e30174f569988f364192178c6e7e399e1eb9c51143fbda678af8f291a2b1239dcf0c0381cae67bef6203e10f8c2cd4ac85d5420616d57e8c4"
+  },
+  "LC09_L2SP_175084_20251125_20251126_02_T1_SR_B7.TIF": {
+   "bytes": 80039711,
+   "sha256": "793950e6d8c66b34387f009965eda68cf66ddfed69b23a6ebf995c4cd6969199",
+   "usgs_sha512": "d4a4133ea35d9fd7fbbfac94d471a2c370fe3eac55af07c537b05ba642bc44aade95d05a1eabb66026ea220ecbe00fa8df5f4ec52460219138540abc25c05856"
+  },
+  "LC09_L2SP_175084_20251125_20251126_02_T1_SR_QA_AEROSOL.TIF": {
+   "bytes": 3455079,
+   "sha256": "e3ace2c348e5b95f71d0ad77b7d855d176064b220f84f7075fa403006370e302",
+   "usgs_sha512": "f5864c45e9cfb74adac3f831265653c73e45943f4729ecdab7993852e6a53bfe2ede874b7310286ff9e56217b80a12dd78c39328ba977789682d3843c4d826a4"
+  }
+ },
+ "crop": {
+  "scene_col_off": 3135,
+  "scene_row_off": 724,
+  "width": 1652,
+  "height": 2276,
+  "crs": "EPSG:32634",
+  "transform_30m": [
+   30,
+   0,
+   250035.0,
+   0,
+   -30,
+   -3739305.0
+  ],
+  "transform_60m": [
+   60,
+   0,
+   250035.0,
+   0,
+   -60,
+   -3739305.0
+  ],
+  "display_cells": [
+   826,
+   1138
+  ]
+ },
+ "constants": {
+  "sr_mult": 2.75e-05,
+  "sr_add": -0.2,
+  "st_mult": 0.00341802,
+  "st_add": 149.0,
+  "st_qa_scale": 0.01
+ },
+ "views": {
+  "natural": {
+   "bands": [
+    "B4",
+    "B3",
+    "B2"
+   ],
+   "stretch": [
+    0.0,
+    0.3
+   ]
+  },
+  "nir": {
+   "bands": [
+    "B5",
+    "B4",
+    "B3"
+   ],
+   "stretch": [
+    0.0,
+    0.45
+   ]
+  },
+  "swir": {
+   "bands": [
+    "B7",
+    "B6",
+    "B4"
+   ],
+   "stretch": [
+    0.0,
+    0.45
+   ]
+  },
+  "thermal": {
+   "band": "ST_B10",
+   "stretch_k": [
+    280.0,
+    335.0
+   ],
+   "palette": "matplotlib cividis, 256 steps"
+  }
+ },
+ "excluded_cells": {
+  "natural": 17975,
+  "nir": 17948,
+  "swir": 17991,
+  "thermal": 17938
+ },
+ "aerosol_high_cells": 58996,
+ "reasons_classes": [
+  "none",
+  "missing",
+  "cloud/dilated/cirrus",
+  "shadow",
+  "snow",
+  "saturated (bands 2-7)",
+  "terrain occlusion"
+ ],
+ "assets": {
+  "natural-60m.webp": {
+   "bytes": 220860,
+   "sha256": "364bca11883aa46c4d9e424ac1bba2c7a5072397e4836030c8531f3e2b45373b"
+  },
+  "nir-60m.webp": {
+   "bytes": 204140,
+   "sha256": "f590d4a9956af053f44612b3ce1d676c4ea1cfad77c2fe0a14e9bae75f08a8db"
+  },
+  "swir-60m.webp": {
+   "bytes": 231258,
+   "sha256": "b265994fa61a88405092026f79d768d245b859d024308de1532c364b6d9df9b7"
+  },
+  "thermal-60m.webp": {
+   "bytes": 80406,
+   "sha256": "f84077bbd13181553b6c68237d407bd5e3eac44d4aebf97c034aaa478009f3af"
+  },
+  "reasons-60m.png": {
+   "bytes": 8234,
+   "sha256": "a964119733fb52caddf98e2e169c1020069c81eaff4f45b6fc88eef24080ab7f"
+  },
+  "aerosol-high-60m.png": {
+   "bytes": 20578,
+   "sha256": "748c132c59464ba36a546805605258cf38dd5b1f95e16db7267c231e45b3481c"
+  },
+  "places.json": {
+   "bytes": 4489,
+   "sha256": "6575c8b74f70073659bb2eca46d08014edb85d39a051693994d94c9918d1b8ab"
+  }
+ },
+ "encoder": {
+  "pillow": "13.0.0",
+  "numpy": "2.5.3",
+  "rasterio": "1.5.2",
+  "matplotlib": "3.11.2"
+ },
+ "last_checked": "2026-12-03",
+ "licence": "USGS: no restrictions on Landsat data; cite DOI 10.5066/P9OGBGM6"
+}
