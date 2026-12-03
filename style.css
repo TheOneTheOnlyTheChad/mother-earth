@@ -1084,3 +1084,11 @@ body.sky-zoom #layers-btn,body.sky-zoom #bare-hint,body.sky-zoom #layers-panel{v
 .soilsw{display:inline-block;flex:0 0 auto;width:14px;height:10px;border:1.5px solid transparent;border-radius:1px}
 .soilper summary{cursor:pointer}
 .inspector.soilview dl{grid-template-columns:minmax(0,1fr);gap:0 0}.inspector.soilview dt{margin-top:8px;color:var(--dim)}.inspector.soilview dd{margin:0}   /* soil inspector: stacked like the place view, so the figures get the panel's width (GPT preview review H3) */
+/* BRAND-MARK:BEGIN — Day and night mark beside the heading on every page (brand-ui preview, 3 Dec 2026). Regular mark at 32 px;
+   the heavier small version at 24 px up to 480 px. Not shown at 721–960 px, where the one-row header has no room for it with
+   fallback fonts (the Menu would be pushed off screen). Decorative (alt=""): the heading names Mother Earth. */
+.top h1 picture{display:inline-flex;vertical-align:middle;margin:-3px 8px 0 0}
+.top h1 .brand-mark{display:block;width:32px;height:32px}
+@media (max-width:480px){.top h1 picture{margin:-2px 6px 0 0}.top h1 .brand-mark{width:24px;height:24px}}
+@media (min-width:721px) and (max-width:960px){.top h1 picture{display:none}}
+/* BRAND-MARK:END */
