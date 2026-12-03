@@ -1,0 +1,5 @@
+no-draw-deadline | BREAK no-draw-deadline: 94 passed, 1 failed
+no-view-deadline | BREAK no-view-deadline: 87 passed, 2 failed
+late-adopt | BREAK late-adopt: 94 passed, 1 failed
+no-final-deadline | BREAK no-final-deadline: 94 passed, 1 failed
+no-paint-guard | BREAK no-paint-guard: 91 passed, 4 failed

@@ -4,6 +4,9 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 3 Dec 2026
 
+## 3 Dec 17:52 UTC (clock reading) — **SIGNALS section 1: GPT recheck filed (R2, R3, C1 closed); R1 drawing boundary fixed** (`signals-landsat-ui-r2`; not merged or deployed)
+- Later-view deadline now rechecked after drawing; new test 14j fails on `62242cd`, control 14i passes. Suite 95/95; module 24,231 B, first open 278,392 B. Record: preview record addendum 3.
+
 ## 3 Dec 17:37 UTC (clock reading) — **SIGNALS section 1: GPT integrated-preview review filed; R1–R3 and C1 fixed** (`signals-landsat-ui-r2`; not merged or deployed)
 - GPT REVISE (60352c18…778f, filed unchanged). Deadlines terminal through preparation and later views; aerosol marking resets on each open with a truthful checkbox; later drawing failures contained per view; reasons and late aerosol bitmaps closed.
 - Suite 91/91; 25/25 breaks; module 23,878 B, first open 278,039 B; shared Signals suites pass; Animals tab 349/42 baseline. Record: preview record addendum 2.

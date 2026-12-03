@@ -264,3 +264,45 @@ Before the change, `signals-sound-ui` was confirmed 86/86 with this branch's edi
 **Still untested:** Safari, real phones, screen readers, a real bfcache restore, slow real networks, and hardware performance.
 
 **Status:** not merged, not deployed. Neither `7084b18`, `4e56b25` nor this commit is approved for release.
+
+---
+
+## Addendum 3, 17:52 UTC (clock reading): GPT R1–R3/C1 recheck — remaining R1 drawing boundary fixed
+
+- **GPT recheck:** `SIGNALS-SECTION1-PREVIEW-R1-FIXES-RECHECK-2026-12-03.md`, filed unchanged as `reviews/2026-12-03-signals-landsat-r1-fixes-recheck-gpt.md` (sha256 `590ade82…567b`, equal to Chad's relayed sha).
+  - R2, R3 and C1 are closed.
+  - REVISE only R1's later-view presentation: the timer was cleared before `paint()`, so a drawing that crossed 20 s could still leave the view revealed.
+- **Fix (`loadView`):** after drawing a newly loaded current view, the absolute deadline from that load's start is checked again, in the same synchronous run, so no frame is shown in between. If drawing crossed it:
+  - the bitmap is closed;
+  - the view is recorded failed ("it took longer than 20 seconds") and redrawn as failed, with picture and legend hidden;
+  - the table and other views stay usable;
+  - choosing the view again retries.
+- **Tests (block 11b):**
+  - 14i: negative control. The same later-view path without crossing the deadline shows the view.
+  - 14j: decode in time, drawing crosses 20 s with the timer delayed. The view fails, picture and legend hidden, table kept.
+  - 14k: other views still usable.
+  - 14l: no page errors.
+- **Proof against the old commit:** the new suite run against the actual `62242cd` module (separate worktree) gives **94 passed, 1 failed: only 14j** (`vstate: ready`, picture shown). The control 14i passes there too.
+- **Breaks (affected only):** new `no-draw-deadline` caught (94/1). Rerun because they touch this code, all caught:
+
+| Break | Result |
+|---|---|
+| `no-view-deadline` | 87/2 |
+| `late-adopt` | 94/1 |
+| `no-final-deadline` | 94/1 |
+| `no-paint-guard` | 91/4 |
+
+  - Evidence: `reviews/evidence/2026-12-03-signals-landsat-r1-fixes/break-rerun-r1b.txt`.
+  - The other 20 breaks touch unchanged code; their addendum 2 results stand.
+- **Measured:**
+  - module **24,231 B** (gzip 9,748; cap 30,000);
+  - first open **278,392 B** (cap 300,000);
+  - module sha256 `3996622b…d590`, SRI `sha384-x8DAEz8/…1quW`, cache key `202612032000`;
+  - `signals.html` sha256 `2f593ee6…aa1c`, with only the loader key and integrity changed.
+- **Checks:**
+  - `signals-landsat-ui` **95/95**;
+  - builder `--check` byte-identical;
+  - SRI OK for sections 1, 4, 5, 6 and 10;
+  - loader neighbours `signals-ui` 66/66 and `signals-solar-ui` 76/76.
+- **Reused unchanged:** data, assets, builder, composition and screenshot evidence, and the other shared-suite and Animals results from addendum 2.
+- **Status:** not merged, not deployed, not approved for release.

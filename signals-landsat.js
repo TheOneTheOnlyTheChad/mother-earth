@@ -199,7 +199,13 @@ async function loadView(k, gen, outer, t0) {
     S.bmp[k] = b;
   } catch (e) { if (!mine()) return; S.bmp[k] = null; S.vwhy = e.message || 'the picture could not be loaded'; }
   finally { clearTimeout(timer); outer.removeEventListener('abort', stop); if (S.fly[k] === tok) delete S.fly[k]; }
-  if (gen === S.gen && S.state === 'ready' && S.view === k) paint();
+  if (gen === S.gen && S.state === 'ready' && S.view === k) {
+    paint();
+    // the deadline covers drawing too: if presenting crossed it (the timer could not run meanwhile), fail the view before it can stay revealed
+    if (gen === S.gen && S.view === k && S.bmp[k] && performance.now() - t0 > DEADLINE_MS) {
+      try { S.bmp[k].close(); } catch (e) { /* ignore */ } S.bmp[k] = null; S.vwhy = LATE; paint();
+    }
+  }
 }
 function show(k) {
   if (!VIEWS[k] || S.state !== 'ready') return; S.view = k;

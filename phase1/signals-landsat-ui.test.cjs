@@ -31,6 +31,7 @@ const BREAKS = {
   'legend-on-withheld': [["$('em-leg').hidden = !shown;", "$('em-leg').hidden = false;"]],
   'no-final-deadline': [["    if (left() < 0) { S.state = 'loading'; throw new Error(LATE); }", ""]],
   'no-view-deadline': [["    if (!mine()) return;\n    delete S.fly[k]; vc.abort();", "    return;\n    delete S.fly[k]; vc.abort();"]],   // the timer fires but does nothing
+  'no-draw-deadline': [["S.view === k && S.bmp[k] && performance.now() - t0 > DEADLINE_MS)", "S.view === k && S.bmp[k] && false)"]],
   'late-adopt': [["    if (!mine()) { b.close(); return; }\n    if (performance.now() - t0 > DEADLINE_MS)", "    if (gen !== S.gen) { b.close(); return; }\n    if (false)"]],
   'overlay-flag-kept': [["S.view = 'natural'; S.overlayOn = true;", "S.view = 'natural';"]],
   // the reported defect restored whole: flag kept across opens and a checkbox hard-coded on (either alone is masked by the other's fix)
@@ -263,6 +264,15 @@ const EXP_MARKED = { natural: 55453, nir: 55480, swir: 55470 };   // r5-check.js
     const q = await p.evaluate(() => ({ s: window.__sgLandsatState.state, open: window.__bm.filter(x => !x.closed).length }));
     ok('14h leaving during a later load: idle, every bitmap closed, no errors', q.s === 'idle' && q.open === 0 && log.errs.length === 0, { q, e: log.errs });
     await b.close(); });
+  // 14i-j. R1 (GPT recheck): a later view whose decode is in time but whose drawing crosses 20 s fails; control: same path without the jump
+  await blk('block 11b', async () => { const { b, p, log } = await page({ init: CTRL }); await p.click('#em-open'); await waitOpen(p);
+    const look = () => p.evaluate(() => ({ v: window.__sgLandsatState.vstate, fig: document.getElementById('em-fig').hidden, leg: document.getElementById('em-leg').hidden, vs: document.getElementById('em-vs').textContent, rows: document.querySelectorAll('.em-tab tbody tr').length }));
+    await p.click('.em-vb[data-v="nir"]'); await waitView(p, 'nir');
+    let s = await look(); ok('14i control: the same later-view path without crossing the deadline shows the view', s.v === 'ready' && !s.fig && !s.leg, s);
+    await p.evaluate(() => { window.__jumpOnDraw = true; }); await p.click('.em-vb[data-v="swir"]'); await waitView(p, 'swir'); await p.waitForTimeout(200);
+    s = await look(); ok('14j later view whose drawing crosses 20 s (timer delayed): failed, picture and legend hidden, table kept', s.v === 'failed' && s.fig && s.leg && /longer than 20 seconds/.test(s.vs) && s.rows === 8, s);
+    await p.click('.em-vb[data-v="thermal"]'); await waitView(p, 'thermal'); ok('14k other views still usable', (await look()).v === 'ready');
+    ok('14l no page errors', log.errs.length === 0, log.errs); await b.close(); });
   // 15. R2: a new open starts with marking on; the control always matches the picture and legend
   await blk('block 12', async () => { const { b, p } = await page({ init: CTRL }); await p.click('#em-open'); await waitOpen(p);
     await p.click('#em-ovt'); await p.click('.em-vb[data-v="nir"]'); await waitView(p, 'nir'); await p.click('.em-vb[data-v="natural"]'); await waitView(p, 'natural');
