@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 3 Dec 2026
 
+## 3 Dec 16:17:21 UTC (clock reading) — **Animals close-out: Mac mirror, Project, container** (records only)
+- **Mac mirror:** the 181 files changed on main by the Animals work since `dc30bed` (through `0942daa`) copied from GitHub at that commit and hash-checked, 181/181 equal; the 10 that already existed (all equal to `dc30bed`, no local edits) preserved first in `_sync-preserved/20261203T161500Z-animals-closeout/`. Sync scratch lists moved to `_to_delete/animals-closeout-2026-12-03/` (deleting is off in that folder). This entry and the checklist row it adds are mirrored after this commit.
+- **Project:** `claude/HANDOVER-ANIMALS.md` written from the repository handover and read back; removed after reading them and confirming their repository copies: `claude/HANDOVER-ANIMALS-WAITING.md` (now `reviews/2026-11-25-animals-handover-waiting-project-copy.md`), `claude/reviews/2026-11-23-animals-assessment-release-checklist-draft.md`, `claude/reviews/2026-11-22-animals-assessment-register-draft.md`. Added: the release record and the current checklist. Knowledge size before close-out 1,676,882 of 2,000,000 B (measured by the Project tool).
+- **Checklist rev 2.2:** step 14 row added (the GitHub delete of `animals-assessment-rc` remains) and the old rollback text marked superseded by the release record.
+- **Container:** Animals runs, worktrees, exports and staging copies removed; clone clean on `main`.
+
 ## 3 Dec 16:11:04 UTC (clock reading) — **Animals close-out: assessment card released and closed; Animals on STANDBY** (records only; nothing served changed)
 - **Identities (full hashes in the release record):** reviewed snapshot `357c6a6`, final candidate `4ef860f`, release merge `e0de2e5` (tree equal to `4ef860f`'s, `7f4d9990…1a99`), REGISTER filing `9f700b92`, main into the candidate `49bb2110`. Main before close-out `6193657`; the commits after the merge (`352fbf7`, `bd2bf14`, `6193657`, this one) are records only.
 - **Served identity re-proved at close-out without a new live run:** `release_manifest.mjs --check` on an export of `6193657`: equal, 124 paths. Live evidence of 15:41:35–15:42:31 UTC reused.

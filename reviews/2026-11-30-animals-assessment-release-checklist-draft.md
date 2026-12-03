@@ -18,6 +18,8 @@
 | 11. GPT live smoke | **NOT DONE**: Chad's call; no independent GPT live check of this release | — |
 | 12. R2 copy to IUCN | **CLOSED**, not required (IUCN, 27 Nov) | — |
 | 13. Upkeep | **REMAINING**: next successful check due **3 Jun 2027**, or when IUCN announces an update naming one of the five; nothing reminds anyone; the card shows its overdue state | REGISTER entry |
+| 14. Close-out | **DONE except one item**: Mac review copies cleaned; `animals-assessment-rc` deleted locally, but its **GitHub delete is REMAINING** (refused in the close-out session by the automatic action check, by git and on the branches page; fully merged, safe to delete) | handover §7, §10 |
+| Rollback (Part B text below) | **Superseded** by the release record's rollback section (narrow restore recommended; whole-merge revert trial-run) | `reviews/2026-12-03-animals-assessment-release-record.md` |
 
 Everything below is the checklist's earlier text, kept as history. Its "NOTHING IS RELEASED" lines describe the state when they were written.
 
