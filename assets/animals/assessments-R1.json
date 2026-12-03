@@ -31,13 +31,13 @@
     "last_year": 2008
    },
    "status": "usable",
-   "edition_at_check": "2026-1",
-   "last_successful_check": "2026-11-22",
+   "edition_at_check": "2026-2",
+   "last_successful_check": "2026-12-03",
    "last_attempt": {
-    "date": "2026-11-22",
+    "date": "2026-12-03",
     "result": "ok"
    },
-   "next_check_due": "2027-05-22"
+   "next_check_due": "2027-06-03"
   },
   {
    "card": "white-shark-sa-118845",
@@ -63,13 +63,13 @@
     "last_year": 2013
    },
    "status": "usable",
-   "edition_at_check": "2026-1",
-   "last_successful_check": "2026-11-22",
+   "edition_at_check": "2026-2",
+   "last_successful_check": "2026-12-03",
    "last_attempt": {
-    "date": "2026-11-22",
+    "date": "2026-12-03",
     "result": "ok"
    },
-   "next_check_due": "2027-05-22"
+   "next_check_due": "2027-06-03"
   },
   {
    "card": "false-killer-whale-hawaii-98364",
@@ -96,13 +96,13 @@
     "stock_not_verified": true
    },
    "status": "usable",
-   "edition_at_check": "2026-1",
-   "last_successful_check": "2026-11-22",
+   "edition_at_check": "2026-2",
+   "last_successful_check": "2026-12-03",
    "last_attempt": {
-    "date": "2026-11-22",
+    "date": "2026-12-03",
     "result": "ok"
    },
-   "next_check_due": "2027-05-22"
+   "next_check_due": "2027-06-03"
   },
   {
    "card": "waved-albatross-galapagos-3275-30662",
@@ -125,13 +125,13 @@
     "last_year": 2008
    },
    "status": "usable",
-   "edition_at_check": "2026-1",
-   "last_successful_check": "2026-11-22",
+   "edition_at_check": "2026-2",
+   "last_successful_check": "2026-12-03",
    "last_attempt": {
-    "date": "2026-11-22",
+    "date": "2026-12-03",
     "result": "ok"
    },
-   "next_check_due": "2027-05-22"
+   "next_check_due": "2027-06-03"
   },
   {
    "card": "african-penguin-census",
@@ -152,13 +152,13 @@
     "last_year": 2019
    },
    "status": "usable",
-   "edition_at_check": "2026-1",
-   "last_successful_check": "2026-11-22",
+   "edition_at_check": "2026-2",
+   "last_successful_check": "2026-12-03",
    "last_attempt": {
-    "date": "2026-11-22",
+    "date": "2026-12-03",
     "result": "ok"
    },
-   "next_check_due": "2027-05-22"
+   "next_check_due": "2027-06-03"
   }
  ]
 }

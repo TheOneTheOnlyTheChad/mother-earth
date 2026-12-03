@@ -4,7 +4,8 @@ Part 1: every refusal rule of build_assessments.py, each on a changed copy of th
   leaves the successful check and the due date where they were.
 Part 2: SOURCE ACCURACY, from independent expectations. EXPECTED below is typed here from the reviewed evidence record
   (reviews/2026-11-22-animals-assessment-evidence.md section 2: read on the Red List's own pages by Claude on 22 Nov 2026 and
-  matched by GPT's own read the same day). The committed record file and the shipped file must both equal it. A wrong value
+  matched by GPT's own read the same day; edition, check and due dates from the re-check of 3 Dec 2026,
+  reviews/2026-12-03-animals-assessment-source-check.md). The committed record file and the shipped file must both equal it. A wrong value
   that is correctly built and hashed fails here.
 Part 3: the shipped file is what a fresh build gives, and its checksum is the one pinned in animals-assessment.js.
 Run: python3 -I phase1/animals/build_assessments.test.py"""
@@ -20,7 +21,7 @@ def ok(name, cond, got=None):
 
 SRC = os.path.join(HERE, 'red-list-assessments.json')
 CFG = json.load(open(SRC, encoding='utf-8'))
-TODAY = datetime.date(2026, 11, 22)
+TODAY = datetime.date(2026, 12, 3)
 def stops(mutate, needle, today=TODAY):
     c = copy.deepcopy(CFG); mutate(c)
     try: b.build(c, today)
@@ -64,14 +65,14 @@ T = [
  ('6a an unknown status', lambda c: R(c).update(status='checked'), 'status must be'),
  ('6b suppressed without a reason', lambda c: R(c).update(status='suppressed'), 'suppressed_reason'),
  ('6c usable with a suppression reason', lambda c: R(c).update(suppressed_reason='x'), 'carries no suppressed_reason'),
- ('7a a successful check dated after today', lambda c: R(c).update(last_successful_check='2026-11-23', last_attempt={'date': '2026-11-23', 'result': 'ok'}, next_check_due='2027-05-23'), 'after today'),
+ ('7a a successful check dated after today', lambda c: R(c).update(last_successful_check='2026-12-04', last_attempt={'date': '2026-12-04', 'result': 'ok'}, next_check_due='2027-06-04'), 'after today'),
  ('7b a successful check before the assessment', lambda c: R(c).update(last_successful_check='2016-01-01', last_attempt={'date': '2016-01-01', 'result': 'ok'}, next_check_due='2016-07-01', edition_at_check='2016-1'), 'before the assessment date'),
  ('7c an edition later than the check', lambda c: R(c).update(edition_at_check='2027-1'), 'edition_at_check'),
  ('7d an edition not of the form YYYY-N', lambda c: R(c).update(edition_at_check='2026'), 'edition_at_check'),
  ('8a an attempt before the successful check', lambda c: R(c).update(last_attempt={'date': '2026-11-01', 'result': 'failed'}), 'before the last successful check'),
- ('8b an attempt after today', lambda c: R(c).update(last_attempt={'date': '2026-12-01', 'result': 'failed'}), 'after today'),
+ ('8b an attempt after today', lambda c: R(c).update(last_attempt={'date': '2026-12-04', 'result': 'failed'}), 'after today'),
  ('8c a successful attempt on another date than the successful check', lambda c: R(c).update(last_successful_check='2026-11-01', next_check_due='2027-05-01'), 'the two dates differ'),
- ('8d an attempt with an unknown result', lambda c: R(c).update(last_attempt={'date': '2026-11-22', 'result': 'partial'}), 'last_attempt holds exactly'),
+ ('8d an attempt with an unknown result', lambda c: R(c).update(last_attempt={'date': '2026-12-03', 'result': 'partial'}), 'last_attempt holds exactly'),
  ('9a a due date that is not check plus six months', lambda c: R(c).update(next_check_due='2027-06-22'), 'next_check_due must be'),
  ('10a a census with a place', lambda c: R(c, 4)['shown'].update(place='x'), 'shown holds exactly'),
  ('10b a journey with no place', lambda c: R(c)['shown'].pop('place'), 'shown holds exactly'),
@@ -114,7 +115,7 @@ for label, recs in (('record file', CFG['records']), ('shipped file', SHIPPED['r
     for r in recs:
         e = EXPECTED[r['card']]
         ok(f'S3 {label}: {r["card"]} cites the reviewed authors and year and the reviewed DOI edition', r['citation'].startswith(e[6]) and f'IUCN.UK.{EXPECTED_DOI[r["card"]]}.RLTS.' in r['doi_url'], (r['citation'][:60], r['doi_url']))
-        ok(f'S4 {label}: {r["card"]} is global, usable, checked 22 Nov 2026 against edition 2026-1, due 22 May 2027', (r['scope'], r['status'], r['last_successful_check'], r['edition_at_check'], r['next_check_due'], r['last_attempt']) == ('global', 'usable', '2026-11-22', '2026-1', '2027-05-22', {'date': '2026-11-22', 'result': 'ok'}), r)
+        ok(f'S4 {label}: {r["card"]} is global, usable, checked 3 Dec 2026 against edition 2026-2, due 3 Jun 2027', (r['scope'], r['status'], r['last_successful_check'], r['edition_at_check'], r['next_check_due'], r['last_attempt']) == ('global', 'usable', '2026-12-03', '2026-2', '2027-06-03', {'date': '2026-12-03', 'result': 'ok'}), r)
 # the Green Status dates on the white shark and penguin pages are not these dates: the assessment dates above are the Red List ones
 ok('S5 only the false killer whale carries the stock-not-verified line; no record carries a claim that no stock assessment exists', [r['card'] for r in SHIPPED['records'] if r['shown'].get('stock_not_verified')] == ['false-killer-whale-hawaii-98364'] and 'no assessment exists' not in SHIPPED_RAW.decode('utf-8').lower())
 ok('S6 no mule deer, no trend, criteria, regional or Green Status wording anywhere in the shipped file', not re.search(r'mule|trend|criteria|A2bd|B2ab|A3bce|regional|green status|decreasing|increasing', SHIPPED_RAW.decode('utf-8'), re.I))

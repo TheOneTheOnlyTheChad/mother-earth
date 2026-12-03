@@ -15,7 +15,7 @@
  * Every sentence is built here from the record's fields; the page holds no category of its own. It does not load app.js. */
 (() => {
   const ME = window.ME = window.ME || {};
-  const A = { FILE: 'assets/animals/assessments-R1.json', SHA256: 'b1c7afa961875ab302eff3556110d78fe60b7422fdd015178214cd9fe5d58265', WAIT_MS: 20000,
+  const A = { FILE: 'assets/animals/assessments-R1.json', SHA256: 'a7a4fb0bc0a9ac37df48df75faf01e055306416c7291309b150b1c78098b43c2', WAIT_MS: 20000,
     CATEGORIES: ['Least Concern', 'Near Threatened', 'Vulnerable', 'Endangered', 'Critically Endangered', 'Extinct in the Wild', 'Extinct', 'Data Deficient'],
     T: { failed: 'Not available. The assessment record could not be loaded.', unverified: 'Not available. The assessment record could not be verified.',
       none: 'Not available. No assessment record is filed for this card.', malformed: 'Not available. This card’s assessment record could not be verified.',

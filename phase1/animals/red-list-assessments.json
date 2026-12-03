@@ -24,10 +24,10 @@
    "version_note": null,
    "shown": { "kind": "journey", "animal": "collared zebra", "place": "northern Botswana", "first_year": 2007, "last_year": 2008 },
    "status": "usable",
-   "edition_at_check": "2026-1",
-   "last_successful_check": "2026-11-22",
-   "last_attempt": { "date": "2026-11-22", "result": "ok" },
-   "next_check_due": "2027-05-22"
+   "edition_at_check": "2026-2",
+   "last_successful_check": "2026-12-03",
+   "last_attempt": { "date": "2026-12-03", "result": "ok" },
+   "next_check_due": "2027-06-03"
   },
   {
    "card": "white-shark-sa-118845",
@@ -44,10 +44,10 @@
    "version_note": { "kind": "amended", "of_year": 2019 },
    "shown": { "kind": "journey", "animal": "tagged shark", "place": "the waters off South Africa and southern Mozambique", "first_year": 2012, "last_year": 2013 },
    "status": "usable",
-   "edition_at_check": "2026-1",
-   "last_successful_check": "2026-11-22",
-   "last_attempt": { "date": "2026-11-22", "result": "ok" },
-   "next_check_due": "2027-05-22"
+   "edition_at_check": "2026-2",
+   "last_successful_check": "2026-12-03",
+   "last_attempt": { "date": "2026-12-03", "result": "ok" },
+   "next_check_due": "2027-06-03"
   },
   {
    "card": "false-killer-whale-hawaii-98364",
@@ -64,10 +64,10 @@
    "version_note": { "kind": "errata", "year": 2019 },
    "shown": { "kind": "journey", "animal": "tagged whale", "place": "Hawaiian waters and the North Pacific to the east", "first_year": 2013, "last_year": 2014, "stock_not_verified": true },
    "status": "usable",
-   "edition_at_check": "2026-1",
-   "last_successful_check": "2026-11-22",
-   "last_attempt": { "date": "2026-11-22", "result": "ok" },
-   "next_check_due": "2027-05-22"
+   "edition_at_check": "2026-2",
+   "last_successful_check": "2026-12-03",
+   "last_attempt": { "date": "2026-12-03", "result": "ok" },
+   "next_check_due": "2027-06-03"
   },
   {
    "card": "waved-albatross-galapagos-3275-30662",
@@ -84,10 +84,10 @@
    "version_note": null,
    "shown": { "kind": "journey", "animal": "tagged bird", "place": "the Galápagos and the eastern Pacific", "first_year": 2008, "last_year": 2008 },
    "status": "usable",
-   "edition_at_check": "2026-1",
-   "last_successful_check": "2026-11-22",
-   "last_attempt": { "date": "2026-11-22", "result": "ok" },
-   "next_check_due": "2027-05-22"
+   "edition_at_check": "2026-2",
+   "last_successful_check": "2026-12-03",
+   "last_attempt": { "date": "2026-12-03", "result": "ok" },
+   "next_check_due": "2027-06-03"
   },
   {
    "card": "african-penguin-census",
@@ -104,10 +104,10 @@
    "version_note": null,
    "shown": { "kind": "census", "first_year": 1979, "last_year": 2019 },
    "status": "usable",
-   "edition_at_check": "2026-1",
-   "last_successful_check": "2026-11-22",
-   "last_attempt": { "date": "2026-11-22", "result": "ok" },
-   "next_check_due": "2027-05-22"
+   "edition_at_check": "2026-2",
+   "last_successful_check": "2026-12-03",
+   "last_attempt": { "date": "2026-12-03", "result": "ok" },
+   "next_check_due": "2027-06-03"
   }
  ]
 }

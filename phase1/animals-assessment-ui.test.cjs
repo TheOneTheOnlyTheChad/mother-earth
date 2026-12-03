@@ -2,7 +2,8 @@
  * with GPT's three clarifications of 22 Nov 2026).
  * The REAL page files in Chromium, served by this suite's own server, with the committed assessment file.
  * INDEPENDENT EXPECTATIONS: the sentences in WANT below are typed here from the reviewed evidence record
- * (reviews/2026-11-22-animals-assessment-evidence.md section 2), not read from the assessment file the page uses. A wrong
+ * (reviews/2026-11-22-animals-assessment-evidence.md section 2; the edition, check and access dates and due date from the
+ * re-check of 3 Dec 2026, reviews/2026-12-03-animals-assessment-source-check.md), not read from the assessment file the page uses. A wrong
  * category, identifier, date or scope that is correctly built and pinned fails section 2.
  * Fixtures: a changed assessment file is re-pinned in the served script (harness substitution, stated here), so the page's
  * own rules are what is tested, not the checksum; 6a serves changed bytes WITHOUT re-pinning, to test the checksum.
@@ -30,26 +31,26 @@ const REAL = fs.readFileSync(path.join(ROOT, 'assets/animals', FILE)), REALJ = J
 const Z = 'zebra-botswana-Z3866', SH = 'white-shark-sa-118845', WH = 'false-killer-whale-hawaii-98364', AL = 'waved-albatross-galapagos-3275-30662', PE = 'african-penguin-census';
 const CARDS = [Z, SH, WH, AL, PE];
 // ---------- typed from the reviewed evidence record; the check date and edition are that record's too
-const TAIL = ' Red List edition 2026-1. Checked by Mother Earth on 22 November 2026.';
+const TAIL = ' Red List edition 2026-2. Checked by Mother Earth on 3 December 2026.';
 const WANT = {
   [Z]: { cat: 'Extinction-risk category: Near Threatened. IUCN Red List, global assessment of plains zebra (Equus quagga), assessed 20 June 2016. Published 2016.' + TAIL,
-    cite: 'Citation: King, S.R.B. & Moehlman, P.D. 2016. Equus quagga. The IUCN Red List of Threatened Species 2016: e.T41013A45172424. https://dx.doi.org/10.2305/IUCN.UK.2016-2.RLTS.T41013A45172424.en. Accessed on 22 November 2026. Assessment page.',
+    cite: 'Citation: King, S.R.B. & Moehlman, P.D. 2016. Equus quagga. The IUCN Red List of Threatened Species 2016: e.T41013A45172424. https://dx.doi.org/10.2305/IUCN.UK.2016-2.RLTS.T41013A45172424.en. Accessed on 3 December 2026. Assessment page.',
     page: 'https://www.iucnredlist.org/species/41013/45172424', years: [2007, 2008],
     unit: 'This is not about the animal shown. The assessment covers the species worldwide; the journey is one collared zebra tracked in northern Botswana, 2007 to 2008.' },
   [SH]: { cat: 'Extinction-risk category: Vulnerable. IUCN Red List, global assessment of white shark (Carcharodon carcharias), assessed 7 November 2018. This version published 2022, an amended version of the 2019 assessment.' + TAIL,
-    cite: 'Citation: Rigby, C.L., Barreto, R., Carlson, J., Fernando, D., Fordham, S., Francis, M.P., Herman, K., Jabado, R.W., Jones, G.C.A., Liu, K.M., Lowe, C.G, Marshall, A., Pacoureau, N., Romanov, E., Sherley, R.B. & Winker, H. 2022. Carcharodon carcharias (amended version of 2019 assessment). The IUCN Red List of Threatened Species 2022: e.T3855A212629880. https://dx.doi.org/10.2305/IUCN.UK.2022-1.RLTS.T3855A212629880.en. Accessed on 22 November 2026. Assessment page.',
+    cite: 'Citation: Rigby, C.L., Barreto, R., Carlson, J., Fernando, D., Fordham, S., Francis, M.P., Herman, K., Jabado, R.W., Jones, G.C.A., Liu, K.M., Lowe, C.G, Marshall, A., Pacoureau, N., Romanov, E., Sherley, R.B. & Winker, H. 2022. Carcharodon carcharias (amended version of 2019 assessment). The IUCN Red List of Threatened Species 2022: e.T3855A212629880. https://dx.doi.org/10.2305/IUCN.UK.2022-1.RLTS.T3855A212629880.en. Accessed on 3 December 2026. Assessment page.',
     page: 'https://www.iucnredlist.org/species/3855/212629880', years: [2012, 2013],
     unit: 'This is not about the animal shown. The assessment covers the species worldwide; the journey is one tagged shark tracked in the waters off South Africa and southern Mozambique, 2012 to 2013.' },
   [WH]: { cat: 'Extinction-risk category: Near Threatened. IUCN Red List, global assessment of false killer whale (Pseudorca crassidens), assessed 23 July 2018. Published 2018; errata version published in 2019.' + TAIL,
-    cite: 'Citation: Baird, R.W. 2018. Pseudorca crassidens (errata version published in 2019). The IUCN Red List of Threatened Species 2018: e.T18596A145357488. https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T18596A145357488.en. Accessed on 22 November 2026. Assessment page.',
+    cite: 'Citation: Baird, R.W. 2018. Pseudorca crassidens (errata version published in 2019). The IUCN Red List of Threatened Species 2018: e.T18596A145357488. https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T18596A145357488.en. Accessed on 3 December 2026. Assessment page.',
     page: 'https://www.iucnredlist.org/species/18596/145357488', years: [2013, 2014],
     unit: 'This is not about the animal shown. The assessment covers the species worldwide; the journey is one tagged whale tracked in Hawaiian waters and the North Pacific to the east, 2013 to 2014. No assessment of this animal’s own stock was verified for this card.' },
   [AL]: { cat: 'Extinction-risk category: Critically Endangered. IUCN Red List, global assessment of waved albatross (Phoebastria irrorata), assessed 7 August 2018. Published 2018.' + TAIL,
-    cite: 'Citation: BirdLife International 2018. Phoebastria irrorata. The IUCN Red List of Threatened Species 2018: e.T22698320A132641638. https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T22698320A132641638.en. Accessed on 22 November 2026. Assessment page.',
+    cite: 'Citation: BirdLife International 2018. Phoebastria irrorata. The IUCN Red List of Threatened Species 2018: e.T22698320A132641638. https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T22698320A132641638.en. Accessed on 3 December 2026. Assessment page.',
     page: 'https://www.iucnredlist.org/species/22698320/132641638', years: [2008, 2008],
     unit: 'This is not about the animal shown. The assessment covers the species worldwide; the journey is one tagged bird tracked in the Galápagos and the eastern Pacific, 2008.' },
   [PE]: { cat: 'Extinction-risk category: Critically Endangered. IUCN Red List, global assessment of African penguin (Spheniscus demersus), assessed 4 July 2024. Published 2024.' + TAIL,
-    cite: 'Citation: BirdLife International 2024. Spheniscus demersus. The IUCN Red List of Threatened Species 2024: e.T22697810A256021744. https://dx.doi.org/10.2305/IUCN.UK.2024-2.RLTS.T22697810A256021744.en. Accessed on 22 November 2026. Assessment page.',
+    cite: 'Citation: BirdLife International 2024. Spheniscus demersus. The IUCN Red List of Threatened Species 2024: e.T22697810A256021744. https://dx.doi.org/10.2305/IUCN.UK.2024-2.RLTS.T22697810A256021744.en. Accessed on 3 December 2026. Assessment page.',
     page: 'https://www.iucnredlist.org/species/22697810/256021744',
     unit: 'The assessment covers the species as a whole at its date. The charts above are counts of occupied nest sites at named colonies, 1979 to 2019, from a different source.' } };
 const TREND = 'Population trend: not shown here; see the assessment.';
@@ -102,7 +103,7 @@ const srv = http.createServer((q, s) => {
   send(200, TYPES[ext] || 'application/octet-stream', fs.readFileSync(path.join(ROOT, f)));
 });
 let BASE;
-async function open(browser, now = '2026-11-23T10:00:00Z', vp = { width: 1280, height: 860 }) {
+async function open(browser, now = '2026-12-04T10:00:00Z', vp = { width: 1280, height: 860 }) {
   const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, reducedMotion: 'reduce' }), outside = [];
   await ctx.route('**/unpkg.com/**', r => r.fulfill({ status: 200, contentType: 'application/javascript', body: GLOBE_JS }));
   await ctx.route('**/fonts.googleapis.com/**', r => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
@@ -138,7 +139,7 @@ const by = (r, card) => r.blocks.find(b => b.card === card);
     if (want(2)) { reset(); const o = await open(browser), r = await read(o.page);
       for (const c of CARDS) { const b = by(r, c) || {};
         ok(`2a ${c}: the category sentence is the reviewed category, species, assessment date, publication wording, edition and check date, word for word`, b.cat === WANT[c].cat, b.cat);
-        ok(`2b ${c}: the citation is the reviewed one, with a link to its DOI and a link to its own assessment page, ending with exactly one "Accessed on" date, which is our successful check (22 November 2026)`, b.cite === WANT[c].cite && ((b.text || '').match(/Accessed on/g) || []).length === 1 && / Accessed on 22 November 2026\. Assessment page\.$/.test(b.cite || '') && b.links && b.links.length === 2 && b.links[0][1] === WANT[c].cite.match(/https:\S+\.en/)[0] && b.links[1][1] === WANT[c].page && b.links.every(l => l[2] === '_blank' && l[3] === 'noopener'), [b.cite, b.links]);
+        ok(`2b ${c}: the citation is the reviewed one, with a link to its DOI and a link to its own assessment page, ending with exactly one "Accessed on" date, which is our successful check (3 December 2026)`, b.cite === WANT[c].cite && ((b.text || '').match(/Accessed on/g) || []).length === 1 && / Accessed on 3 December 2026\. Assessment page\.$/.test(b.cite || '') && b.links && b.links.length === 2 && b.links[0][1] === WANT[c].cite.match(/https:\S+\.en/)[0] && b.links[1][1] === WANT[c].page && b.links.every(l => l[2] === '_blank' && l[3] === 'noopener'), [b.cite, b.links]);
         ok(`2c ${c}: the "what is shown" sentence is as reviewed`, b.unit === WANT[c].unit, b.unit);
         ok(`2d ${c}: the trend line says trend is not shown, and nothing in the block gives a trend, criteria, a regional or Green Status value, or says a stock assessment does not exist`, b.trend === TREND && !FORBID.test(b.text || ''), [b.trend, (b.text || '').match(FORBID)]);
         ok(`2e ${c}: words only: no picture, no inline style, no background colour, one text colour, the species name in italics`, b.pictures === 0 && b.bg && b.bg.length === 0 && b.colours.length === 1 && b.italics.length === 1 && WANT[c].cat.includes(`(${b.italics[0]})`), [b.pictures, b.bg, b.colours, b.italics]); }
@@ -150,18 +151,18 @@ const by = (r, card) => r.blocks.find(b => b.card === card);
     if (want(4)) {
       { reset(); S.fx = fx(d => { rec(d, Z).last_attempt = { date: '2027-03-01', result: 'failed' }; }); const o = await open(browser, '2027-03-02T10:00:00Z'), r = await read(o.page), b = by(r, Z);
         ok('4a latest check failed: the category is still shown, with the notice naming the failed attempt\'s own date, and no overdue notice', b.state === 'shown' && b.notices === 'failed' && b.failed === 'The latest check on 1 March 2027 could not be completed.' && !b.overdue && CATWORDS.test(b.cat || ''), [b.state, b.notices, b.failed, b.overdue]);
-        ok('4b after a failed attempt the "Checked by Mother Earth on" date is still the last SUCCESSFUL check, 22 November 2026', b.cat === WANT[Z].cat, b.cat);
-        ok('4f after a failed attempt the citation still ends "Accessed on 22 November 2026", once: the failed attempt\'s date is not an access date', b.cite === WANT[Z].cite && (b.text.match(/Accessed on/g) || []).length === 1, b.cite);
+        ok('4b after a failed attempt the "Checked by Mother Earth on" date is still the last SUCCESSFUL check, 3 December 2026', b.cat === WANT[Z].cat, b.cat);
+        ok('4f after a failed attempt the citation still ends "Accessed on 3 December 2026", once: the failed attempt\'s date is not an access date', b.cite === WANT[Z].cite && (b.text.match(/Accessed on/g) || []).length === 1, b.cite);
         ok('4a the other four blocks carry no notice', CARDS.filter(c => c !== Z).every(c => by(r, c).notices === '' && by(r, c).state === 'shown'));
         await o.ctx.close(); }
-      { reset(); const o = await open(browser, '2027-05-23T00:30:00Z'), r = await read(o.page);
-        ok('4c overdue: the day after the due date every block keeps its category and adds "This record’s check is overdue. It was due on 22 May 2027."', r.blocks.every(b => b.state === 'shown' && b.notices === 'overdue' && b.overdue === 'This record’s check is overdue. It was due on 22 May 2027.' && b.cat === WANT[b.card].cat && b.cite === WANT[b.card].cite), r.blocks.map(b => [b.card, b.notices, b.overdue]));
+      { reset(); const o = await open(browser, '2027-06-04T00:30:00Z'), r = await read(o.page);
+        ok('4c overdue: the day after the due date every block keeps its category and adds "This record’s check is overdue. It was due on 3 June 2027."', r.blocks.every(b => b.state === 'shown' && b.notices === 'overdue' && b.overdue === 'This record’s check is overdue. It was due on 3 June 2027.' && b.cat === WANT[b.card].cat && b.cite === WANT[b.card].cite), r.blocks.map(b => [b.card, b.notices, b.overdue]));
         await o.ctx.close(); }
-      { reset(); const o = await open(browser, '2027-05-22T23:30:00Z'), r = await read(o.page);
+      { reset(); const o = await open(browser, '2027-06-03T23:30:00Z'), r = await read(o.page);
         ok('4d on the due date itself (UTC) nothing is overdue', r.blocks.every(b => b.state === 'shown' && b.notices === '' && !b.overdue), r.blocks.map(b => [b.card, b.notices]));
         await o.ctx.close(); }
-      { reset(); S.fx = fx(d => { rec(d, PE).last_attempt = { date: '2027-05-30', result: 'failed' }; }); const o = await open(browser, '2027-06-01T10:00:00Z'), r = await read(o.page), b = by(r, PE);
-        ok('4e failed AND overdue: both notices are shown, neither hides the other, and the successful-check date has not moved', b.state === 'shown' && b.notices === 'failed overdue' && b.failed === 'The latest check on 30 May 2027 could not be completed.' && /It was due on 22 May 2027\.$/.test(b.overdue || '') && b.cat === WANT[PE].cat && b.cite === WANT[PE].cite, [b.notices, b.failed, b.overdue, b.cat]);
+      { reset(); S.fx = fx(d => { rec(d, PE).last_attempt = { date: '2027-06-11', result: 'failed' }; }); const o = await open(browser, '2027-06-13T10:00:00Z'), r = await read(o.page), b = by(r, PE);
+        ok('4e failed AND overdue: both notices are shown, neither hides the other, and the successful-check date has not moved', b.state === 'shown' && b.notices === 'failed overdue' && b.failed === 'The latest check on 11 June 2027 could not be completed.' && /It was due on 3 June 2027\.$/.test(b.overdue || '') && b.cat === WANT[PE].cat && b.cite === WANT[PE].cite, [b.notices, b.failed, b.overdue, b.cat]);
         await o.ctx.close(); } }
     // ---------- 5. suppression
     if (want(5)) { const WHY = 'The assessment was replaced and the new one has not been reviewed.';
@@ -169,7 +170,7 @@ const by = (r, card) => r.blocks.find(b => b.card === card);
         ok('5a a suppressed record shows no category, whatever its check dates: the block reads "Not available." and the reason, and nothing else', b.state === 'unavailable' && b.text === 'Not available. ' + WHY && !CATWORDS.test(b.text) && b.links.length === 0 && r.cards[SH].why === 'suppressed', [b.state, b.text]);
         ok('5b the other four blocks are unaffected', CARDS.filter(c => c !== SH).every(c => by(r, c).cat === WANT[c].cat));
         await o.ctx.close(); }
-      { reset(); S.fx = fx(d => { Object.assign(rec(d, SH), { status: 'suppressed', suppressed_reason: WHY, last_attempt: { date: '2027-05-30', result: 'failed' } }); }); const o = await open(browser, '2027-06-01T10:00:00Z'), r = await read(o.page), b = by(r, SH);
+      { reset(); S.fx = fx(d => { Object.assign(rec(d, SH), { status: 'suppressed', suppressed_reason: WHY, last_attempt: { date: '2027-06-11', result: 'failed' } }); }); const o = await open(browser, '2027-06-13T10:00:00Z'), r = await read(o.page), b = by(r, SH);
         ok('5c suppressed, failed and overdue together: still no category and no notice; suppression comes first', b.state === 'unavailable' && b.text === 'Not available. ' + WHY && b.notices === '' && !b.failed && !b.overdue, [b.text, b.notices]);
         await o.ctx.close(); } }
     // ---------- 6. a file that cannot be used
@@ -203,7 +204,7 @@ const by = (r, card) => r.blocks.find(b => b.card === card);
       const cor = await o.page.evaluate(() => ({ blocks: document.querySelectorAll('#cor-panel [data-assess], #cor-panel .an-assess').length, text: /Extinction-risk|Red List/.test(document.getElementById('cor-panel').textContent), deer: /mule deer/i.test([...document.querySelectorAll('[data-assess]')].map(b => b.textContent).join(' ')) }));
       ok('7b the corridor panel has no assessment block and no Red List wording; no block mentions mule deer', cor.blocks === 0 && !cor.text && !cor.deer, cor);
       await o.ctx.close();
-      const n = await open(browser, '2026-11-23T10:00:00Z', { width: 360, height: 740 }), rn = await read(n.page);
+      const n = await open(browser, '2026-12-04T10:00:00Z', { width: 360, height: 740 }), rn = await read(n.page);
       ok('7c at 360 px wide every block is shown and none is wider than its box', rn.blocks.every(b => b.state === 'shown' && b.over <= 1), rn.blocks.map(b => [b.card, b.over]));
       await n.ctx.close(); }
   } catch (e) { fail++; console.log('FAIL  suite error: ' + (e && e.stack || e).toString().slice(0, 900)); }
