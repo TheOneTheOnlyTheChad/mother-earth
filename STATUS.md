@@ -4,7 +4,7 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 3 Dec 2026
 
-## 3 Dec 15:44 UTC (clock reading) — **Animals conservation assessment card released** (page only; hub unchanged)
+## 3 Dec 15:43:52 UTC (commit time of the records commit) — **Animals conservation assessment card released** (page only; hub unchanged)
 - Chad's line: "Approve: merge animals-assessment-rc 4ef860f6326a947d3261d745d905afc9908f4e5d into main (Animals conservation assessment card goes live; served files equal to GPT-reviewed 357c6a6; release manifest sha256 277b086ddd078eddffd0c6e3c409f6a237fe07cf57a45630dc078ef88e852361)".
 - Merge `e0de2e5` (no-ff, commit time 15:36:00 UTC). Live verifier, run unchanged (served sha `4dc93520…63c5`): manifest_ok true, 124/124 (15:41:35–15:42:31 UTC); report `reviews/evidence/2026-12-03-animals-assessment-live-verify-report.json` (`d676fc08…7ffe`).
 - Five cards read live: edition 2026-2, checked and accessed 3 December 2026; no request to iucnredlist.org. REGISTER header set to live.
