@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 3 Dec 2026
 
+## 3 Dec 13:09 UTC (clock reading) — **SIGNALS section 1 rev 2.2: aerosol QA acquired (D10) and analysed** (docs plus one approved 3.46 MB source file; nothing built)
+- Chad at the Mac: "go ahead and donwload it". `SR_QA_AEROSOL.TIF` (3,455,079 B) fetched 13:06:31–13:06:37 UTC via Planetary Computer in Chrome; USGS SHA-512 match in the page and on the Mac; `fetch-log-aerosol.json` (no token); source `SHA256SUMS` 15/15; pin added to `source-SHA512-usgs-pins.txt` (12 files).
+- **Findings (assessment §7.4):** the validity bit is unusable per pixel (88.9 % of pixels are interpolated; 31.4 % of the 418,209 retrieval centres invalid). High aerosol covers 4.6 % of pixels (8.13 % of land), mostly the bright Cape Flats (61.5 % of high-only cells east of 18.55° E). 93 of 97 DN-0 pixels are high. Eight places: Mitchells Plain high, Sea off Cape Point medium, six low.
+- **New D11 (Mark vs Exclude), measured:** Mark keeps the pictures and adds a yellow mask class (mask 33,350 B; first open ≈ 287,293 B); Exclude hides 7.81 % of cells (natural 235,740 B; ≈ 302,173 B). Both exceed the 260,000 B provisional target, so D8 needs Chad's word. Claude recommends Mark.
+- Evidence: `aerosol-rev2.json`, `sample-points-aerosol.csv`, `fetch-log-aerosol.json` in `reviews/evidence/2026-12-03-signals-section1-assessment/`; Mac `check-rev2/` (`SHA256SUMS` 15/15). Checklist rev 15.
+- Next: send rev 2.2 to GPT for the focused recheck.
+
 ## 3 Dec 13:04 UTC (clock reading) — **SIGNALS section 1 assessment rev 2.1: USGS Known Issues, SR and ST pages read in full** (docs only; no new source bytes)
 - On Chad's instruction ("read the USGS Known Issues page and then we reply to GPT … review everything"): all three USGS pages read in full text in the browser pane; their caveats now replace the summary-level and second-hand wording (assessment §6.3, §7.1, §8.2).
 - **Corrected:** rev 2 called the flagged cells "mostly a thin band of cloud-shadow flags"; measured, the cloud class is larger (9,297 vs 8,602 cells). 64.0 % of all QA-flagged cells lie within 120 m of the shoreline (cloud 67.2 %, shadow 61.0 %). Cause of the slip: a visual check on a white background hid the white cloud class.

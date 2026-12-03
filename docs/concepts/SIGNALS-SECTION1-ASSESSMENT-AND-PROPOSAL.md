@@ -1,4 +1,4 @@
-# SIGNALS section 1, Electromagnetic frequencies: assessment and bounded proposal (rev 2.1, for GPT's focused recheck)
+# SIGNALS section 1, Electromagnetic frequencies: assessment and bounded proposal (rev 2.2, for GPT's focused recheck)
 
 3 Dec 2026, Claude. Docs-only assessment, on Chad's go of 3 Dec 2026 ("Go: section 1 — Electromagnetic bands … one Cape Town-area band comparison using real dated products … Tell me before source downloads … No feature build yet."). Times are UTC unless marked SAST (UTC + 2). **Nothing is built, merged or deployed, and the hub is unchanged.**
 
@@ -8,6 +8,11 @@
 > - Rev 1 was main `70ccb7a` (sha256 `9ab87204…8462`). Rev 2 was main `d09f2f6` (`77ec1103…0b56`).
 
 > **Rev 2.1 (3 Dec 2026, on Chad's instruction to read the USGS Known Issues page and review everything before replying to GPT):** USGS's Known Issues, Surface Reflectance and Surface Temperature pages were read **in full text** in the browser pane. Their caveats now replace the summary-level wording (§6.3). One rev 2 statement was corrected: the flagged cells are not "mostly shadow"; cloud-class flags are the larger share, and both sit mainly along the shoreline (§7.2). Three new measurements were added. D10 is strengthened (§10). No new source bytes. Changes are listed in §12.
+
+> **Rev 2.2 (3 Dec 2026):** Chad approved D10 at the Mac ("go ahead and donwload it i am at the mac").
+> - `SR_QA_AEROSOL.TIF` (3,455,079 B) was fetched 13:06:31–13:06:37 UTC by the same route. It matches USGS's SHA-512 (checked in the page and on the Mac) and is retained with `fetch-log-aerosol.json`; the source `SHA256SUMS` passes 15/15.
+> - It is now analysed (§7.4). That changes the quality picture: the bright Cape Flats carry USGS's "high aerosol" level.
+> - **New decision D11:** hide or mark those pixels. **D8 is affected:** both options exceed the 260,000 B first-open target (§7.4).
 
 > **Sample:** Chad approved the download on 3 Dec 2026 ("you have my full and explicit access … i am at the screen for the donwloads", replying to the stated source, purpose and size).
 > - Eleven files were saved after each matched USGS's published SHA-512, and one metadata file was saved under a separate, labelled name (§2.2).
@@ -32,11 +37,11 @@
   - The exclusion is **conservative at 60 m**: a cell is excluded if any of its four 30 m pixels is.
   - A small **quality-mask picture loads with the view**, so excluded areas are shown by reason, not left blank.
   - Measured: 17,938 of 939,988 cells (1.91 %) are excluded by quality bits. 64.0 % of the flagged cells lie within 120 m of the shoreline, in both the cloud-class and the shadow flags, on a 0.16 %-cloud scene. USGS notes that its cloud and shadow indicators can report erroneous conditions (§6.3); Mother Earth shows the flags without reinterpreting them.
-  - The aerosol-quality band, which USGS's Known Issues recommend for exactly the water and aerosol problems seen here, was not acquired (D10).
+  - The aerosol-quality band (USGS's recommendation for these water and aerosol problems) was acquired in rev 2.2 (D10). "High aerosol" covers 4.6 % of pixels, mostly the bright Cape Flats, and Mitchells Plain is among them. Whether to mark or hide those pixels is D11 (§7.4).
 - **Representative measured costs (rev 2):**
   - views at 60 m WebP q90 with transparency: natural colour 220,860 B, near infrared 204,140 B, shortwave infrared 231,258 B, thermal (fixed `cividis` palette) 80,406 B;
   - quality mask 8,234 B; place table 3,083 B;
-  - **first open ≈ 262,177 B if the module uses its full 30,000 B**. That is 2,177 B over the 260,000 B provisional target, and it fits if the module is ≤ 27,823 B (section 10's was 24,991 B). The final figure is measured at preview (§8.4).
+  - **first open ≈ 262,177 B if the module uses its full 30,000 B** (rev 2). With the rev 2.2 aerosol class in the mask it becomes ≈ 287,293 B (Mark) or ≈ 302,173 B (Exclude); see §7.4. That is 2,177 B over the 260,000 B provisional target, and it fits if the module is ≤ 27,823 B (section 10's was 24,991 B). The final figure is measured at preview (§8.4).
 - **Rights:** USGS states no restrictions on Landsat data and asks for a source statement and the dataset DOI `10.5066/P9OGBGM6` (§4).
 - **Not in this chunk:** Sentinel-2 (no thermal band; §3.4), radar/microwave, NASA GIBS (true-colour pictures only), any live feed or hub collector.
 
@@ -68,6 +73,7 @@
 | `QA_RADSAT.TIF` (saturation, terrain occlusion) | 223,369 | match |
 | `MTL.txt` (product metadata) | 15,293 | match |
 | `MTL.planetarycomputer-copy.json` | 14,424 | **no match** (§2.2) |
+| `SR_QA_AEROSOL.TIF` (aerosol quality; rev 2.2, D10) | 3,455,079 | match |
 
 - `SHA256SUMS` covers the 12 files plus `fetch-log.json`: 13/13 OK, again at rev 2.
 - `fetch-log.json` records per file: HTTP status, bytes, SHA-256, SHA-512, the match result, the mirror's ETag and Last-Modified, and fetch times. It holds **no access token**.
@@ -218,7 +224,7 @@ Rev 1 quoted the mirror's STAC centres for B5/B6 (0.87/1.61 µm). **Rev 2 uses U
   - 8–15 confidence pairs.
   - **Bit 6 ("clear") only means not cloud or dilated cloud.** It is not a general good-pixel flag: 32,114 pixels in the rev 2 crop (30,227 in rev 1's crop, matching GPT) are both "clear" and flagged cloud shadow.
 - **QA_RADSAT bits:** 0–6 saturation in bands 1–7, 8 band 9, 11 terrain occlusion. **Band 10 has no saturation bit.**
-- **SR_QA_AEROSOL** was **not acquired** (3,455,079 B; §11).
+- **SR_QA_AEROSOL** was acquired in rev 2.2 (§7.4).
 
 ### 6.3 USGS caveats read in full (rev 2.1)
 
@@ -286,7 +292,7 @@ Rev 1 quoted the mirror's STAC centres for B5/B6 (0.87/1.61 µm). **Rev 2 uses U
   - fill, dilated, cirrus, cloud, shadow, snow: all **0**;
   - terrain occlusion **0**; saturation in bands 2–7 **0**;
   - their 60 m cells are **not excluded** in any view.
-  - **Aerosol quality not assessed** (§6.2): the readouts are screened for cloud, shadow, snow, fill, saturation and occlusion only.
+  - **Aerosol quality (rev 2.2, §7.4):** six places low; Sea off Cape Point medium; **Mitchells Plain high**, so its optical values carry USGS's caution.
 
 | Place (30 m pixel) | Surface | Red B4 | NIR B5 | SWIR1 B6 | Surface temperature ± estimated uncertainty |
 |---|---|---|---|---|---|
@@ -328,6 +334,43 @@ Rev 1 quoted the mirror's STAC centres for B5/B6 (0.87/1.61 µm). **Rev 2 uses U
 - **Largest single view:** 231,258 B (SWIR). The rev 1 figures (684,022 B for four RGB trials without transparency, grey thermal) were trials, not the proposed deliverable. Rev 1's "about 214 KB per view" was an average and is withdrawn.
 - **Per-pixel numeric grids:** rev 1 measured nine complete layers sampled by stride (2.73 MB at 120 m). That does not rule out every per-pixel design; it only shows that this one is heavy. The place table stays the first-chunk choice. GPT reproduced the same order of magnitude (2,735,178 B in its environment).
 
+### 7.4 Aerosol quality (rev 2.2; `SR_QA_AEROSOL`, same grid as the other files: checked)
+
+- **Bits (USGS STAC classification):**
+  - 0 fill; 1 retrieval valid; 2 water (the aerosol routine's own water flag); 5 interpolated;
+  - 6–7 aerosol level (0 climatology, 1 low, 2 medium, 3 high).
+- **The validity bit cannot be used as a per-pixel mask.**
+  - LaSRC retrieves aerosol at the centre of 3 × 3 windows and interpolates the other pixels (Known Issues). 3,341,743 of the 3,759,952 crop pixels (88.9 %) are marked interpolated, and none of them carries the validity bit.
+  - Among the 418,209 retrieval centres, 286,756 are valid and 131,453 (31.4 %) invalid. Their values were gap-filled.
+  - Excluding "not valid" would therefore remove about 92 % of the scene. **It is not proposed.**
+- **Aerosol level** (pixels):
+  - climatology 0; low 2,237,477; medium 1,349,510; **high 172,965 (4.6 %)**;
+  - land: 8.13 % high, 12.48 % medium; water: 1.30 % high, 57.82 % medium.
+- **How it relates to the problem pixels:**
+  - **DN-0 "NoData":** 93 of 97 are high aerosol, consistent with Known Issues' overcorrection mechanism.
+  - **Reflectance > 1:** 83 pixels, of which 18 are high.
+  - **Negative red reflectance:** 323,640 pixels; levels low 189,154, medium 124,352, high 10,134. Most negatives are **not** at high level, so the aerosol band does not by itself explain or mark them. They stay signed in numbers and clipped in pictures, with the Known Issues caveat.
+- **Where high aerosol sits:**
+  - In 60 m cells not already QA-flagged, 56,132 cells carry high aerosol; 61.5 % of them are east of 18.55° E.
+  - They are mainly the bright urban and sandy Cape Flats (Mitchells Plain, Philippi, the False Bay dune belt), with smaller patches in the city bowl and northern suburbs.
+  - This matches the Known Issue that high aerosol is "inappropriately retrieved" over bright targets, with overcorrection (too-dark reflectance) as the result.
+  - Picture: `check-rev2/quality-mask-60m-with-aerosol.png`, high aerosol in yellow.
+- **Eight places** (`sample-points-aerosol.csv`):
+  - **Mitchells Plain: high.** Its optical values carry USGS's caution and are not shown as clean.
+  - **Sea off Cape Point: medium**, with the aerosol routine's water bit 0 although QA_PIXEL flags water.
+  - The other six: low.
+  - All eight are interpolated (not retrieval centres). The thermal values are not affected: the aerosol QA belongs to surface reflectance only.
+- **Two options for the optical views (D11), measured** (excluded cells per view / first-open estimate with the module at its 30,000 B cap and the 3,083 B table):
+
+| Option | Natural / NIR / SWIR excluded cells | Natural view | Mask | First open |
+|---|---|---|---|---|
+| Rev 2 (aerosol ignored) | 17,975 / 17,948 / 17,991 (1.91 %) | 220,860 | 8,234 | 262,177 |
+| **Mark:** high-aerosol cells drawn, covered by a default-on yellow mask class (8th class) | same as rev 2 | 220,860 | 33,350 | **287,293** |
+| **Exclude:** high-aerosol cells transparent, reason shown by the mask | 73,428 / 73,428 / 73,461 (7.81 %) | 235,740 | 33,350 | **302,173** |
+
+  - **Both options exceed the 260,000 B provisional first-open target.** D8 needs Chad's word either way: a higher cap, or a lighter mask/table/picture.
+  - Untried savings: a 120 m mask; or loading the aerosol class only when an optical view is shown.
+
 ## 8. Display contract (proposal; revised in rev 2)
 
 ### 8.1 Validity rules (answers R1.1–R1.3)
@@ -339,6 +382,7 @@ Rev 1 quoted the mirror's STAC centres for B5/B6 (0.87/1.61 µm). **Rev 2 uses U
   - QA_PIXEL fill, dilated cloud, cirrus, cloud, cloud shadow or snow;
   - QA_RADSAT terrain occlusion;
   - QA_RADSAT saturation **in a band the view uses** (natural: bands 4, 3, 2; NIR: 5, 4, 3; SWIR: 7, 6, 4).
+- **Aerosol (rev 2.2, D11):** high aerosol level (bits 6–7 = 3) in an optical view's pixel is either marked (overlay on by default) or excluded, per D11. The validity bit is not used (§7.4). The thermal view ignores aerosol QA.
 - **Thermal view:** excluded if surface temperature is missing or QA_PIXEL bits 0–5 or terrain occlusion are set. There is no TIRS saturation bit, and that is stated.
 - **60 m aggregation (conservative):** a cell is excluded if **any** of its four pixels is excluded, so a single flagged pixel survives downsampling. For an RGB view, one missing component band excludes the cell.
 - **Default:** exclusion **on**. Excluded cells are transparent and the quality-mask picture underneath shows why, in colours not used by any view: missing magenta, cloud white, shadow grey, saturated orange, snow and occlusion reserved.
@@ -432,14 +476,16 @@ GPT's recommendations are shown for each; they are not Chad's decisions.
 - **D7 Sentinel-2 and radar:** defer both. *GPT: same.*
 - **D8 Caps:** module 30,000 B, first open 260,000 B, provisional, counting the mask and table. Rev 2's estimate is 262,177 B with the module at its full cap (§7.3), to be measured at preview. *GPT: provisional targets.*
 - **D9 (new, from R1):** quality exclusion on by default with the reasons mask, and no raw rendering in this chunk (§8.1). Recommended.
-- **D10 (recommended in rev 2.1):** acquire `SR_QA_AEROSOL` (3,455,079 B, same route, checked against its USGS SHA-512).
-  - USGS's Known Issues recommend exactly this band (retrieval validity bit 1, aerosol level bits 6–7) for the water overcorrection and high-aerosol problems documented in §7.1.
-  - With it, the eight readouts can be screened for aerosol, and the optical views can exclude invalid or high-aerosol pixels under the §8.1 rules. It costs one small download and no page bytes beyond the mask.
-  - Without it, the limit stays stated. **Needs Chad's word before the download.**
+- **D10 (done, rev 2.2):** `SR_QA_AEROSOL` acquired on Chad's word and analysed (§7.4).
+- **D11 (new, rev 2.2): high-aerosol pixels in the optical views:**
+  - **Mark** (recommended): pixels kept and covered by a default-on yellow class in the mask, so they are never presented as clean, with the USGS caution in the legend. Mitchells Plain's readout is flagged "high aerosol (USGS cautions against analysis)".
+  - **Exclude:** about 7.8 % of cells, mostly the Cape Flats, transparent.
+  - Claude recommends Mark: the flag is itself partly an artefact over bright targets (Known Issues). Hiding large parts of the Cape Flats would remove the area's appearance, not just its doubtful numbers. Marking keeps the caution visible without a click. Exclusion stays available if Chad or GPT prefers strictness.
+- **D8 consequence:** either option needs a first-open cap above 260,000 B (about 290,000 B for Mark, 305,000 B for Exclude, with the module at its full cap), or a lighter design. Final figures are measured at preview.
 
 ## 11. Open items
 
-- **Aerosol quality:** not acquired; the readouts are not fully quality-screened (§7.2, D10).
+- **Aerosol quality:** acquired and analysed (§7.4). The validity bit is unusable per pixel (interpolation), so screening relies on the aerosol level.
 - **MTL.json:** the mirror's bytes differ from USGS's; values equal MTL.txt by group path (§2.2). Not used.
 - **Collection 2 changes:** recheck the USGS STAC checksums against `source-SHA512-usgs-pins.txt` before freezing any candidate (metadata only). Proposed review cadence: yearly, and at any Collection 2 notice.
 - **Accuracy:** no independent validation; the page uses USGS's estimated uncertainty and says so.
@@ -484,6 +530,12 @@ GPT's recommendations are shown for each; they are not Chad's decisions.
 - Negative red reflectance over water measured as widespread (median 2,147 m from land), not attributed without the aerosol band.
 - LaSRC version difference recorded (MTL 1.6.0 against 1.5.0 on the pages).
 - D10 recommended.
+
+### Rev 2.2
+
+- D10 done: aerosol QA fetched on Chad's word, USGS SHA-512 match, source manifest 15/15.
+- §7.4: aerosol analysis. The validity bit is unusable per pixel; the high level covers 4.6 % of pixels, mostly the bright Cape Flats; 93 of 97 DN-0 pixels are high; Mitchells Plain is high.
+- D11 (Mark vs Exclude) measured. D8 affected: both exceed 260,000 B.
 
 ## 13. Sources
 

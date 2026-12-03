@@ -1,0 +1,9 @@
+place,SR_QA_AEROSOL,aer_fill,aer_retrieval_valid,aer_water,aer_interpolated,aer_level
+Table Mountain plateau,96,0,0,0,1,low
+Atlantic off Sea Point,100,0,0,1,1,low
+False Bay centre,100,0,0,1,1,low
+Cape Town CBD,96,0,0,0,1,low
+Mitchells Plain (Cape Flats),224,0,0,0,1,high
+Sea off Cape Point,160,0,0,0,1,medium
+Kirstenbosch Garden,96,0,0,0,1,low
+"Muizenberg (beach sand, land pixel)",96,0,0,0,1,low

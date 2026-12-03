@@ -1,6 +1,6 @@
 # SIGNALS programme checklist
 
-**Rev 14, 3 Dec 2026** (section 1 assessment rev 2.1, USGS caveats read in full, for GPT's focused recheck; rev 13: rev 2; rev 12: section 1 rev 1; rev 11: section 10 live and closed out; the section 10 assessment, preview, RC and release rows were updated in place during the thread; rev 10 was the section 6 close-out; rev 9 section 6 live; rev 8 its release candidate; rev 7 its preview r1; rev 6 its first preview; rev 5 its assessment rev 2; rev 4 its assessment rev 1; rev 3 the section 5 close-out; rev 2 the section 4 close-out; rev 1 the section 3 close-out). Statuses: done, closed, deferred, remaining, carried.
+**Rev 15, 3 Dec 2026** (section 1 rev 2.2: aerosol QA acquired on Chad's word and analysed, D11 added; rev 14: rev 2.1, USGS caveats read in full; rev 13: rev 2; rev 12: section 1 rev 1; rev 11: section 10 live and closed out; the section 10 assessment, preview, RC and release rows were updated in place during the thread; rev 10 was the section 6 close-out; rev 9 section 6 live; rev 8 its release candidate; rev 7 its preview r1; rev 6 its first preview; rev 5 its assessment rev 2; rev 4 its assessment rev 1; rev 3 the section 5 close-out; rev 2 the section 4 close-out; rev 1 the section 3 close-out). Statuses: done, closed, deferred, remaining, carried.
 
 - Spec: `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md` (GPT, rev 1, filed unchanged).
 - Scope and order: `docs/concepts/SIGNALS-SCOPE-AND-SEQUENCE.md`.
@@ -100,7 +100,8 @@
 | L1 | Sample: 11 Landsat C2 L2 files saved after each matched USGS's published SHA-512 (11/11); mirror MTL.json kept labelled (bytes differ, values equal MTL.txt); Mac `_source-data/signals-landsat/` (`SHA256SUMS`, `fetch-log.json`, `check-rev1/`) | done | assessment §2; `reviews/evidence/2026-12-03-signals-section1-assessment/` |
 | L2 | Assessment and proposal rev 1 (`70ccb7a`) → GPT feasibility PASS, proposal REVISE R1 (quality contract), R2 (display grid/crop), R3 (representative sizes), R4 (trial manifest) | done | `reviews/2026-12-03-signals-section1-assessment-review-gpt.md` (`507cfb8e…5bf5`) |
 | L2a | Rev 2 (`d09f2f6`) and rev 2.1 (USGS Known Issues/SR/ST read in full; flag-location correction; D10 recommended) (no new source bytes): quality policy and counts, crop pinned and extended for Robben Island, PixelIsPoint convention, marker check, RGBA/palette/mask/table sizes, manifest repaired, USGS SHA-512 pins filed, USGS centre wavelengths, MTL group-path compare, D9–D10 | **for GPT focused recheck** | assessment rev 2; evidence `…-rev2` files; Mac `check-rev2/` |
-| L3 | Chad's decisions D1–D10 (D10: optional aerosol-QA download) and build go | open | — |
+| L2b | D10 done: `SR_QA_AEROSOL` acquired (USGS SHA-512 match; manifest 15/15) and analysed; D11 Mark/Exclude measured | done | assessment rev 2.2 §7.4; `aerosol-rev2.json` |
+| L3 | Chad's decisions D1–D9, D11 (and D8 caps) and build go | open | — |
 | L4 | Sentinel-2 pairing; radar/microwave | deferred (D7) | assessment §3.4 |
 | L5 | USGS checksum recheck before freezing any candidate (metadata only) | open | assessment §11 |
 
