@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 3 Dec 2026
 
+## 3 Dec 14:02 UTC (clock reading) — **SIGNALS section 1 branch preview built for GPT review** (`signals-landsat-ui`; page only; not merged or deployed; no new source bytes)
+- Chad's go (D1–D9, D11, caps 30,000 / 300,000 B). Four 60 m Landsat 9 views of Cape Town (25 Nov 2025), reasons underlay, D11 aerosol Mark (optical only), eight-place table.
+- Measured: module 21,846 B; first open 276,007 B. Page suite 72/72 with an independent per-pixel composition check; 17/17 breaks; builder 21/21; shared Signals suites pass.
+- Record: `reviews/2026-12-03-signals-landsat-ui-preview.md`. Next: GPT review; RC (manifest, verifier, USGS checksum recheck) only on Chad's word.
+
 ## 3 Dec 13:20 UTC (clock reading) — **SIGNALS section 1 rev 2.3: GPT R1–R4 closed; R5 (aerosol integration) answered** (docs only; no new source bytes)
 - GPT's rev 2.2 focused recheck filed unchanged: `reviews/2026-12-03-signals-section1-assessment-rev22-recheck-gpt.md` (`7eda7062…b3f5`, equal to the Mac original). R1–R4 closed, 131 comparisons passed; REVISE R5. GPT recommends D11 Mark and D8 300,000 B first open (30,000 B module), still Chad's decisions.
 - **R5 (assessment §8.6):** separate 1-bit aerosol overlay (20,578 B) drawn only over opaque optical pixels (source-atop), never on thermal; reasons underlay unchanged; declared tint and hatch with a legend; optical views withheld until picture and overlay both load and pass their hashes, and withheld with an explicit message if the overlay fails; aerosol-bearing table `places-rev23.json` (4,385 B; Mitchells Plain cautioned).

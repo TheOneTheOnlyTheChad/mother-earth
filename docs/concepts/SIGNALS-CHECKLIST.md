@@ -1,6 +1,6 @@
 # SIGNALS programme checklist
 
-**Rev 16, 3 Dec 2026** (section 1 rev 2.3: GPT R1–R4 closed, R5 answered; rev 15: rev 2.2: aerosol QA acquired on Chad's word and analysed, D11 added; rev 14: rev 2.1, USGS caveats read in full; rev 13: rev 2; rev 12: section 1 rev 1; rev 11: section 10 live and closed out; the section 10 assessment, preview, RC and release rows were updated in place during the thread; rev 10 was the section 6 close-out; rev 9 section 6 live; rev 8 its release candidate; rev 7 its preview r1; rev 6 its first preview; rev 5 its assessment rev 2; rev 4 its assessment rev 1; rev 3 the section 5 close-out; rev 2 the section 4 close-out; rev 1 the section 3 close-out). Statuses: done, closed, deferred, remaining, carried.
+**Rev 17, 3 Dec 2026** (section 1 branch preview built for GPT review; rev 16: section 1 rev 2.3: GPT R1–R4 closed, R5 answered; rev 15: rev 2.2: aerosol QA acquired on Chad's word and analysed, D11 added; rev 14: rev 2.1, USGS caveats read in full; rev 13: rev 2; rev 12: section 1 rev 1; rev 11: section 10 live and closed out; the section 10 assessment, preview, RC and release rows were updated in place during the thread; rev 10 was the section 6 close-out; rev 9 section 6 live; rev 8 its release candidate; rev 7 its preview r1; rev 6 its first preview; rev 5 its assessment rev 2; rev 4 its assessment rev 1; rev 3 the section 5 close-out; rev 2 the section 4 close-out; rev 1 the section 3 close-out). Statuses: done, closed, deferred, remaining, carried.
 
 - Spec: `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md` (GPT, rev 1, filed unchanged).
 - Scope and order: `docs/concepts/SIGNALS-SCOPE-AND-SEQUENCE.md`.
@@ -102,7 +102,8 @@
 | L2a | Rev 2 (`d09f2f6`) and rev 2.1 (USGS Known Issues/SR/ST read in full; flag-location correction; D10 recommended) (no new source bytes): quality policy and counts, crop pinned and extended for Robben Island, PixelIsPoint convention, marker check, RGBA/palette/mask/table sizes, manifest repaired, USGS SHA-512 pins filed, USGS centre wavelengths, MTL group-path compare, D9–D10 | **for GPT focused recheck** | assessment rev 2; evidence `…-rev2` files; Mac `check-rev2/` |
 | L2b | D10 done: `SR_QA_AEROSOL` acquired (USGS SHA-512 match; manifest 15/15) and analysed; D11 Mark/Exclude measured | done | assessment rev 2.2 §7.4; `aerosol-rev2.json` |
 | L2c | GPT rev 2.2 recheck: R1–R4 closed (131 comparisons), REVISE R5 → rev 2.3 (§8.6 overlay contract, aerosol table, pending/failure states, offline check) | **for GPT focused recheck of R5** | `reviews/2026-12-03-signals-section1-assessment-rev22-recheck-gpt.md` (`7eda7062…b3f5`); `r5-check.json` |
-| L3 | Chad's decisions D1–D9, D11 (and D8 caps) and build go | open | — |
+| L3 | Chad's decisions D1–D9, D11 (and D8 caps) and build go | done (3 Dec: "I accept D1–D9 and D11 as stated in rev 2.3 … Go: build the bounded section 1 branch preview") | assessment rev 2.3 §10 |
+| L3a | Branch preview `signals-landsat-ui`: module 21,846 B, first open 276,007 B; page suite 72/72, 17/17 breaks; builder 21/21; shared suites pass (two catalogue pins updated) | **for GPT review** | `reviews/2026-12-03-signals-landsat-ui-preview.md` |
 | L4 | Sentinel-2 pairing; radar/microwave | deferred (D7) | assessment §3.4 |
 | L5 | USGS checksum recheck before freezing any candidate (metadata only) | open | assessment §11 |
 
