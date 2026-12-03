@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 3 Dec 2026
 
+## 3 Dec 18:40:27 UTC (clock reading) — **SIGNALS section 1 closed out; handover written** (records only)
+- Identity recorded separately (release record §7): payload `25e67bb` = approved `272413f` = merge `049d1a3` (tree `b0f8df95…`) = main `1c4bf52` on all 133 served paths. Pins: manifest `61bffef2…`, verifier `da35dd60…`, report `11e1b2a0…` (reconstruction, noted). Hub 0.6.25 untouched, fresh read 18:33:48 UTC.
+- Cleanup: 3 section 1 branches deleted (GitHub and local; tips in main); Mac Downloads 7 files / 82,666,619 B; `_sync-preserved` 24 files / 8,272,028 B (103 unique kept); Project 5 superseded section 1 docs removed (before 1,699,401 / 2,000,000 B).
+- Checklist rev 24; START-HERE (live line, pointer, lessons), HANDOVER, REGISTER cadence. **Current handover: `reviews/2026-12-03-signals-handover-after-section1.md`** (Project `claude/HANDOVER-SIGNALS.md`). Next proposed: section 2 (Spectral fingerprints), on Chad's go only.
+
 ## 3 Dec 18:26 UTC (clock reading) — **SIGNALS section 1 live** (Electromagnetic frequencies: one Landsat 9 overpass of Cape Town, four views)
 - Chad's Approve line on `272413f`; merge `049d1a3` (tree equal to the approved head), pushed 18:15:58 UTC.
 - Pinned verifier run unchanged on the live site (its sha checked first): manifest_ok true, 133/133, 18:24:14–18:25:12 UTC. Live inspection: four views, aerosol marking and toggle, thermal unmarked, eight-place table. Record: `reviews/2026-12-03-signals-landsat-release-record.md`.

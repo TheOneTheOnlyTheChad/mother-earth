@@ -17,6 +17,11 @@ Read `START-HERE.md` (§2 constitution · §4 deploy · §4d D1 · §5a testing)
 | **Mac copies** | **Synced 10 Nov end of the Sky thread (see STATUS), preserve-first. All review copies moved to `_to_delete/` (Chad empties it); `_review/` empty; the rehearsal packet `research/sky-two-clocks/2026-11-10-claude-rehearsal-T1/` stays.** Earlier: **Synced 9 Nov 16:37 UTC and 10 Nov (end of the Timeline build thread)** by the raw.githubusercontent route, preserve-first; every preserved copy matched an earlier commit (no local edits). Review copies `_review/timeline-rc/` (`c3498bc`) and `_review/timeline-rc-31fab7d/` can be removed by Chad. Next thread: grant `~/Documents/Mother Earth` again to sync. |
 
 ## 0a. Smoke testing, 8 Nov (GPT + Claude)
+- **SIGNALS SECTION 1 RELEASED AND CLOSED OUT (3 Dec 2026):**
+  - **Release:** merge `049d1a3` of approved head `272413f` (GPT-passed payload `25e67bb`, RC `85da331`), pushed 18:15:58 UTC. Page only; hub 0.6.25 untouched (read 18:33:48 UTC).
+  - **Live check:** Claude: the pinned verifier was sha-checked live and run unchanged, manifest_ok true and 133/133 (18:24:14–18:25:12 UTC); live inspection of the four views, aerosol marking and table. **No independent GPT live check.**
+  - **Record:** `reviews/2026-12-03-signals-landsat-release-record.md` (§7 close-out).
+  - **NEXT SIGNALS THREAD STARTS HERE:** `reviews/2026-12-03-signals-handover-after-section1.md` (Project `claude/HANDOVER-SIGNALS.md`). The section 10 Signals block below is history.
 - **ANIMALS ASSESSMENT CARD RELEASED AND CLOSED OUT (3 Dec 2026):**
   - **Release:** merge `e0de2e5` of `4ef860f` (served files equal to GPT-reviewed `357c6a6`), commit time 15:36:00 UTC. Page only; hub untouched.
   - **Live check:** Claude, verifier run unchanged, manifest_ok true and 124/124 (15:41:35–15:42:31 UTC); five cards read live. **No independent GPT live check.**

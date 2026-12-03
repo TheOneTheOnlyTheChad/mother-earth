@@ -1055,6 +1055,6 @@ Common to all six: **licence CC BY 4.0**; **commercial use: with attribution** (
 - **Assets:** `assets/signals/landsat/` (769,965 bytes, 7 files + SOURCE.json), rebuilt byte for byte by `phase1/signals/build_landsat.py`.
 - **Limits:** USGS SR/ST caveats (band 2 not for analysis; over-water and high-aerosol overcorrection; erroneous cloud/shadow flags; ST blockiness, vegetation-adjustment anomaly, cloud proximity; ST_QA is estimated uncertainty); no independent validation.
 - **Coverage:** one overpass of one area; not live.
-- **Review cadence:** before any release freeze, recheck the 12 USGS checksums in LandsatLook STAC (metadata only); then once a year and at any Collection 2 notice. **Last checked 3 Dec 2026.**
+- **Review cadence:** before any release freeze, recheck the 12 USGS checksums in LandsatLook STAC (metadata only); then once a year and at any Collection 2 notice. **Last checked 3 Dec 2026 18:02:48 UTC (12/12 equal; RC packet §3).**
 - **Not used:** USGS EROS login route and requester-pays AWS; Sentinel-2 (deferred); NASA GIBS (no band layers); the mirror MTL.json.
 - **Commercial use:** yes (USGS: no restrictions); no endorsement implied.
