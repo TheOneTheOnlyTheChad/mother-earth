@@ -1,0 +1,153 @@
+{
+ "generated_by": "Claude, SIGNALS section 1 assessment rev 2, 3 Dec 2026",
+ "crop": {
+  "scene_col_off": 3135,
+  "scene_row_off": 724,
+  "width": 1652,
+  "height": 2276,
+  "crs": "EPSG:32634 (UTM 34, WGS84, negative northings as in the product)",
+  "pixel_edge_transform_30m": [
+   30.0,
+   0.0,
+   250035.0,
+   0.0,
+   -30.0,
+   -3739305.0
+  ],
+  "edges_x": [
+   250035.0,
+   299595.0
+  ],
+  "edges_y": [
+   -3807585.0,
+   -3739305.0
+  ],
+  "display_60m": {
+   "width": 826,
+   "height": 1138,
+   "pixel_edge_transform": [
+    60.0,
+    0.0,
+    250035.0,
+    0.0,
+    -60.0,
+    -3739305.0
+   ],
+   "edges_x": [
+    250035.0,
+    299595.0
+   ],
+   "edges_y": [
+    -3807585.0,
+    -3739305.0
+   ],
+   "dropped_native_pixels": 0
+  },
+  "geotiff_raster_type": "PixelIsPoint tiepoint; rasterio reports the pixel-edge transform (origin shifted half a pixel)",
+  "corner_lonlat": {
+   "NW": [
+    18.301037502008406,
+    -33.76438047405676
+   ],
+   "NE": [
+    18.835779529265352,
+    -33.7749220457754
+   ],
+   "SW": [
+    18.281444811082494,
+    -34.37949489064203
+   ],
+   "SE": [
+    18.820060319560707,
+    -34.390281773113784
+   ]
+  },
+  "robben_island_first_land_row": 85
+ },
+ "policy_counts": {
+  "native_pixels": 3759952,
+  "blocks_60m": 939988,
+  "per_view": {
+   "natural": {
+    "px_missing": 96,
+    "px_qaflag": 62525,
+    "px_saturated": 7,
+    "px_invalid": 62581,
+    "blocks_missing": 71,
+    "blocks_qa": 17938,
+    "blocks_sat": 5,
+    "blocks_invalid": 17975
+   },
+   "nir": {
+    "px_missing": 9,
+    "px_qaflag": 62525,
+    "px_saturated": 4,
+    "px_invalid": 62536,
+    "blocks_missing": 8,
+    "blocks_qa": 17938,
+    "blocks_sat": 4,
+    "blocks_invalid": 17948
+   },
+   "swir": {
+    "px_missing": 3,
+    "px_qaflag": 62525,
+    "px_saturated": 99,
+    "px_invalid": 62627,
+    "blocks_missing": 3,
+    "blocks_qa": 17938,
+    "blocks_sat": 51,
+    "blocks_invalid": 17991
+   },
+   "thermal": {
+    "px_missing": 0,
+    "px_qaflag": 62525,
+    "px_invalid": 62525,
+    "blocks_missing": 0,
+    "blocks_qa": 17938,
+    "blocks_invalid": 17938
+   }
+  },
+  "qa_bits_px": {
+   "fill": 0,
+   "dilated": 23189,
+   "cirrus": 0,
+   "cloud": 7222,
+   "shadow": 36651,
+   "snow": 0
+  },
+  "terrain_occluded_px": 0,
+  "clear_and_shadow_px": 32114,
+  "clear_and_shadow_px_rev1_crop": 30227,
+  "st_qa_zero_px": 0,
+  "saturated_any_b1_b7_px": 101,
+  "quality_mask_class_blocks": {
+   "0_none": 921967,
+   "1_missing": 72,
+   "2_cloud_dilated_cirrus": 9297,
+   "3_shadow": 8602,
+   "4_snow": 0,
+   "5_saturated_b2_b7": 50,
+   "6_occluded": 0
+  }
+ },
+ "representative_sizes_bytes": {
+  "natural": 220860,
+  "nir": 204140,
+  "swir": 231258,
+  "thermal": 80406,
+  "quality_mask": 8234,
+  "places_json": 3083
+ },
+ "first_open_estimate_bytes": {
+  "module_at_cap": 30000,
+  "natural": 220860,
+  "quality_mask": 8234,
+  "places_json": 3083,
+  "total": 262177
+ },
+ "mtl_group_path_compare": {
+  "paths": 324,
+  "value_diffs": 0,
+  "leaf_names_repeated_across_groups": 70
+ }
+}

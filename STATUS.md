@@ -4,6 +4,17 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 3 Dec 2026
 
+## 3 Dec 12:59 UTC (clock reading) — **SIGNALS section 1: GPT review filed; assessment rev 2 for focused recheck** (docs only; no new source bytes; nothing built or deployed)
+- **GPT review** of rev 1 (relayed by Chad): feasibility PASS, proposal REVISE R1–R4; filed unchanged `reviews/2026-12-03-signals-section1-assessment-review-gpt.md` (`507cfb8e…5bf5`, equal to the Mac original). GPT's D1–D8 recommendations recorded as GPT's, not Chad's decisions.
+- **Rev 2** (`docs/concepts/SIGNALS-SECTION1-ASSESSMENT-AND-PROPOSAL.md`):
+  - R1: validity rules per view (per-band DN 0, QA bits 0–5, terrain occlusion, saturation of the view's own bands; ST_QA = 0 valid), conservative 2 × 2 aggregation, exclusion on by default with a reasons mask, mask-failure state; 17,938 of 939,988 60 m cells excluded by QA bits (mostly coastline shadow flags); eight places all clean; aerosol band not acquired (optional D10, 3,455,079 B, needs Chad's word); USGS SR caveats (high aerosol, small-land coastal areas, bands 1–2 unreliable for analysis).
+  - R2: crop pinned on the native grid (cols 3135–4786, rows 724–2999; 1,652 × 2,276), whole Robben Island; 60 m grid 826 × 1,138 with the same edges, no dropped pixels; PixelIsPoint tiepoint read; marker placement checked for all eight places.
+  - R3: representative RGBA views 220,860 / 204,140 / 231,258 B, cividis thermal 80,406 B, mask 8,234 B, table 3,083 B; first open ≤ 262,177 B with the module at its full 30,000 B cap (2,177 B over the 260,000 B provisional target unless the module is ≤ 27,823 B); measured at preview.
+  - R4: `check-rev1/SHA256SUMS` repaired (self-listed copy preserved, `caffdfaa…f440`; new 8/8, `2783e17c…b2b6`); USGS SHA-512 pins filed.
+  - Also: USGS centre wavelengths (B5 0.86, B6 1.60 µm), MTL compared by group path (324/324, 0 differences), "Sea off Cape Point", Muizenberg beach sand (land).
+- **Evidence:** `reviews/evidence/2026-12-03-signals-section1-assessment/` (+ `measurements-rev2.json`, `sample-points-rev2.csv`, `places-rev2.json`, `source-SHA512-usgs-pins.txt`); Mac `_source-data/signals-landsat/check-rev2/` (pictures, mask, run record; `SHA256SUMS` 11/11). Checklist rev 13.
+- **Next:** GPT focused recheck of rev 2; then Chad's decisions D1–D10. No build without his go.
+
 ## 3 Dec 12:27 UTC (clock reading) — **SIGNALS section 1 (Electromagnetic bands): assessment rev 1 filed for GPT's review** (docs only; nothing built, merged or deployed; hub unchanged)
 - **Chad's go:** "Go: section 1 — Electromagnetic bands … one Cape Town-area band comparison using real dated products … Tell me before source downloads … No feature build yet."
 - **Proposed product:** Landsat 9 Collection 2 Level-2, path 175 / row 084, 25 Nov 2025, scene centre 08:35:57.99 UTC: visible, near-infrared, shortwave-infrared and thermal (surface temperature with uncertainty) from one overpass. Area 18.30–18.82° E, 33.80–34.38° S (1,651 × 2,183 px at 30 m).

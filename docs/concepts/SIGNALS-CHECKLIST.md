@@ -1,6 +1,6 @@
 # SIGNALS programme checklist
 
-**Rev 12, 3 Dec 2026** (section 1 assessment rev 1 filed for GPT's review; rev 11: section 10 live and closed out; the section 10 assessment, preview, RC and release rows were updated in place during the thread; rev 10 was the section 6 close-out; rev 9 section 6 live; rev 8 its release candidate; rev 7 its preview r1; rev 6 its first preview; rev 5 its assessment rev 2; rev 4 its assessment rev 1; rev 3 the section 5 close-out; rev 2 the section 4 close-out; rev 1 the section 3 close-out). Statuses: done, closed, deferred, remaining, carried.
+**Rev 13, 3 Dec 2026** (section 1 assessment rev 2 for GPT's focused recheck; rev 12: section 1 rev 1; rev 11: section 10 live and closed out; the section 10 assessment, preview, RC and release rows were updated in place during the thread; rev 10 was the section 6 close-out; rev 9 section 6 live; rev 8 its release candidate; rev 7 its preview r1; rev 6 its first preview; rev 5 its assessment rev 2; rev 4 its assessment rev 1; rev 3 the section 5 close-out; rev 2 the section 4 close-out; rev 1 the section 3 close-out). Statuses: done, closed, deferred, remaining, carried.
 
 - Spec: `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md` (GPT, rev 1, filed unchanged).
 - Scope and order: `docs/concepts/SIGNALS-SCOPE-AND-SEQUENCE.md`.
@@ -98,8 +98,9 @@
 |---|---|---|---|
 | L0 | Chad's go: docs-only assessment of one Cape Town-area band comparison; download approved at the Mac (12 files, 562,694,329 B stated before fetching) | done | assessment header |
 | L1 | Sample: 11 Landsat C2 L2 files saved after each matched USGS's published SHA-512 (11/11); mirror MTL.json kept labelled (bytes differ, values equal MTL.txt); Mac `_source-data/signals-landsat/` (`SHA256SUMS`, `fetch-log.json`, `check-rev1/`) | done | assessment §2; `reviews/evidence/2026-12-03-signals-section1-assessment/` |
-| L2 | Assessment and proposal rev 1 (product, area, registration, masks, bands, calibration, measured sizes, decisions D1–D8) | **for GPT review** | `docs/concepts/SIGNALS-SECTION1-ASSESSMENT-AND-PROPOSAL.md` |
-| L3 | Chad's decisions D1–D8 and build go | open | — |
+| L2 | Assessment and proposal rev 1 (`70ccb7a`) → GPT feasibility PASS, proposal REVISE R1 (quality contract), R2 (display grid/crop), R3 (representative sizes), R4 (trial manifest) | done | `reviews/2026-12-03-signals-section1-assessment-review-gpt.md` (`507cfb8e…5bf5`) |
+| L2a | Rev 2 (no new source bytes): quality policy and counts, crop pinned and extended for Robben Island, PixelIsPoint convention, marker check, RGBA/palette/mask/table sizes, manifest repaired, USGS SHA-512 pins filed, USGS centre wavelengths, MTL group-path compare, D9–D10 | **for GPT focused recheck** | assessment rev 2; evidence `…-rev2` files; Mac `check-rev2/` |
+| L3 | Chad's decisions D1–D10 (D10: optional aerosol-QA download) and build go | open | — |
 | L4 | Sentinel-2 pairing; radar/microwave | deferred (D7) | assessment §3.4 |
 | L5 | USGS checksum recheck before freezing any candidate (metadata only) | open | assessment §11 |
 
@@ -134,7 +135,7 @@
 | 4 | Underwater sound | **done, live** (S0–S9): merge `7e2cc53` of `437a362` |
 | 5 | Animal calls | **done, live** (A0–A9): merge `42fe011` of `302a370` |
 | 6 | Seismic frequencies | **done, live, closed out** (E0–E16): merge `6b6ec58` of `6aa7ce4`; E13–E14 carried; E17 optional; E18 deferred |
-| 1 | Electromagnetic bands | **assessment rev 1 for GPT review** (L0–L2); Chad's go 3 Dec; no build |
+| 1 | Electromagnetic bands | **assessment rev 2 for GPT focused recheck** (L0–L2a); Chad's go 3 Dec; no build |
 | 10 | Solar frequencies | **done, live, closed out** (X0–X10): merge `112731a` of `ece7f0f`; X11 optional; X12 deferred; X13–X16 carried; X17 imagery deferred |
 | 2 | Spectral fingerprints | remaining |
 | 8 | Schumann resonances | remaining |
