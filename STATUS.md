@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 3 Dec 2026
 
+## 3 Dec 17:37 UTC (clock reading) — **SIGNALS section 1: GPT integrated-preview review filed; R1–R3 and C1 fixed** (`signals-landsat-ui-r2`; not merged or deployed)
+- GPT REVISE (60352c18…778f, filed unchanged). Deadlines terminal through preparation and later views; aerosol marking resets on each open with a truthful checkbox; later drawing failures contained per view; reasons and late aerosol bitmaps closed.
+- Suite 91/91; 25/25 breaks; module 23,878 B, first open 278,039 B; shared Signals suites pass; Animals tab 349/42 baseline. Record: preview record addendum 2.
+
 ## 3 Dec 16:47 UTC (clock reading) — **SIGNALS section 1 preview integrated onto main `b447251`** (branch `signals-landsat-ui-r2`; not merged or deployed)
 - Old preview preserved at `7084b18`. One conflict (STATUS.md); combined diff identical to the preview's 28 paths; module 21,846 B, first open 276,007 B; screenshots pixel-identical.
 - Signals suites all pass; Animals assessment and census pass; Animals tab 349/42 = main's baseline. Record: preview record addendum. Next: GPT review of the frozen commit.

@@ -37,6 +37,7 @@ const CARD = [
   ['Caveats', 'Surface reflectance: corrections from band 2 should not be used for analysis (USGS); negative values over water are correction artefacts, not negative reflection; coastal areas next to large water and high aerosol can degrade the correction. Surface temperature: blocky over small targets, can be wrong where vegetation changed since 2000–2008, less reliable near clouds; ± values are USGS’s estimated uncertainty, not a proven error bound.'],
   ['Rights', 'Landsat data courtesy of the U.S. Geological Survey; no restrictions on use (dataset DOI 10.5066/P9OGBGM6). Pictures, readouts and tables by Mother Earth; no USGS endorsement implied.']];
 
+const LATE = 'it took longer than 20 seconds';
 const S = { state: 'idle', why: '', gen: 0, ctl: null, view: 'natural', vstate: 'idle', vwhy: '', ov: 'idle', ovWhy: '', un: 'idle', overlayOn: true,
   sel: -1, P: null, bmp: {}, fly: {}, ctl2: null, ovCanvas: null, underBmp: null, mark: null, retries: 0, bytes: {} };
 window.__sgLandsatState = Object.freeze({ get state() { return S.state; }, get why() { return S.why; }, get view() { return S.view; }, get vstate() { return S.vstate; },
@@ -80,6 +81,8 @@ function overlayFrom(bmp) {   // 1-bit cells -> yellow tint (alpha 115) with a 2
 function retire() { S.gen++; if (S.ctl) { S.ctl.abort(); S.ctl = null; } if (S.ctl2) { S.ctl2.abort(); S.ctl2 = null; } }
 function clearView() { root.hidden = true; root.inert = false; root.style.visibility = ''; root.innerHTML = '';
   for (const b of Object.values(S.bmp)) { try { b.close(); } catch (e) { /* ignore */ } }
+  if (S.underBmp) { try { S.underBmp.close(); } catch (e) { /* ignore */ } }
+  for (const f of Object.values(S.fly)) if (f && f.stop) f.stop();
   S.bmp = {}; S.fly = {}; S.P = null; S.ovCanvas = null; S.underBmp = null; S.mark = null; S.sel = -1; S.vstate = 'idle'; S.ov = 'idle'; S.un = 'idle'; S.ovWhy = ''; S.vwhy = ''; }
 function fail(gen, why) {
   if (gen !== S.gen) return;
@@ -111,7 +114,7 @@ function build() {
 <div class="em-leg" id="em-leg">
  <p id="em-vtext"></p>
  <p id="em-cbar" hidden><span class="em-bar" style="background:linear-gradient(to right,${cb})"></span><span class="em-cbl"><span>280 K (6.9 °C)</span><span>307.5 K</span><span>335 K (61.9 °C)</span></span></p>
- <p id="em-aero"><label><input type="checkbox" id="em-ovt" checked> Mark high-aerosol areas</label> — <span id="em-aerot"></span></p>
+ <p id="em-aero"><label><input type="checkbox" id="em-ovt"${S.overlayOn ? ' checked' : ''}> Mark high-aerosol areas</label> — <span id="em-aerot"></span></p>
  <ul class="em-rs">${REASONS.map(([c, t, col]) => `<li><span class="em-sw" style="background:${col}"></span>${t}</li>`).join('')}</ul>
  <p id="em-ex"></p><p id="em-un"></p>
 </div>
@@ -121,7 +124,7 @@ function build() {
 <dl class="em-card">${CARD.map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>`;
   for (const b of root.querySelectorAll('.em-vb')) b.addEventListener('click', () => show(b.dataset.v));
   for (const b of root.querySelectorAll('.em-pl')) b.addEventListener('click', () => select(+b.dataset.i));
-  $('em-ovt').addEventListener('change', e => { S.overlayOn = e.target.checked; render(); });
+  $('em-ovt').addEventListener('change', e => { S.overlayOn = e.target.checked; paint(); });
 }
 
 function legend() {
@@ -130,6 +133,7 @@ function legend() {
   $('em-vtext').textContent = `${v.label}. ${v.kind}. ${v.bands} ${v.stretch}`;
   const shown = S.vstate === 'ready';
   $('em-cbar').hidden = v.optical; $('em-aero').hidden = !v.optical; $('em-leg').hidden = !shown; // the legend describes a picture: none while loading, failed or withheld
+  $('em-ovt').checked = S.overlayOn;   // the control always shows the state the picture is drawn from
   $('em-aerot').textContent = !v.optical ? '' : S.ov !== 'ok' ? '' : S.overlayOn ? AERO_LEGEND : 'High-aerosol marking hidden: those areas are not marked now.';
   $('em-ex').textContent = `${(ex / CELLS * 100).toFixed(2)} % of cells excluded in this view (${ex.toLocaleString('en-GB')} of ${CELLS.toLocaleString('en-GB')}); excluded areas show their reason underneath.`;
   $('em-un').textContent = S.un === 'failed' ? 'Quality reasons not loaded: excluded areas are shown without reasons.' : '';
@@ -145,6 +149,7 @@ function render() {
       : `Loading ${v.label.toLowerCase()}${v.optical ? ' and aerosol marking' : ''}…`;
     legend(); return;
   }
+  fig.hidden = true; S.vstate = 'drawing';   // shown again only after a complete draw
   const x = cv.getContext('2d'); x.clearRect(0, 0, CW, CH);
   if (S.underBmp) x.drawImage(S.underBmp, 0, 0);
   const L = document.createElement('canvas'); L.width = CW; L.height = CH; const lx = L.getContext('2d');
@@ -152,6 +157,14 @@ function render() {
   if (v.optical && S.overlayOn) { lx.globalCompositeOperation = 'source-atop'; lx.drawImage(S.ovCanvas, 0, 0); lx.globalCompositeOperation = 'source-over'; }
   x.drawImage(L, 0, 0);
   fig.hidden = false; S.vstate = 'ready'; $('em-vs').textContent = `Showing ${v.label.toLowerCase()}.`; legend(); drawMark();
+}
+// later draws (view loads, view switches, the aerosol toggle): a drawing failure fails this view only, never escapes
+function paint() {
+  try { render(); return; } catch (e) {
+    const k = S.view, b = S.bmp[k]; if (b) { try { b.close(); } catch (e2) { /* ignore */ } }
+    S.bmp[k] = null; S.vwhy = 'this view could not be drawn';
+  }
+  try { render(); } catch (e) { const f = $('em-fig'); if (f) f.hidden = true; S.vstate = 'failed'; }
 }
 function drawMark() {
   const m = $('em-mk'); if (!m) return; const x = m.getContext('2d'); x.clearRect(0, 0, CW, CH); S.mark = null;
@@ -166,33 +179,46 @@ function select(i) {
   $('em-selt').textContent = `Marked: ${p.place}, the 30 m pixel at scene row ${p.scene_row}, column ${p.scene_col} (${Math.abs(p.lat).toFixed(4)}° S, ${p.lon.toFixed(4)}° E).${p.optical_caution ? ' Caution — ' + p.optical_caution + '.' : ''}`;
   drawMark();
 }
-async function loadView(k, gen, signal) {
+// One view's picture: its own controller (also aborted with the panel's) and a 20 s deadline from t0. Expiry is final:
+// the load is aborted and recorded as failed, and a late answer is closed, never adopted. Choosing the view again starts afresh.
+async function loadView(k, gen, outer, t0) {
   if (S.bmp[k] || S.fly[k]) return;
-  S.fly[k] = 1; delete S.bmp[k];
-  try { const b = await decode(await getFile(VIEWS[k].file, signal), 'image/webp', 'the picture');
-    if (gen !== S.gen) { b.close(); return; } S.bmp[k] = b; }
-  catch (e) { if (gen !== S.gen || signal.aborted) return; S.bmp[k] = null; S.vwhy = e.message; }
-  finally { if (gen === S.gen) delete S.fly[k]; }
-  if (gen === S.gen && S.state === 'ready' && S.view === k) render();
+  const vc = new AbortController(), stop = () => vc.abort(), tok = { stop };
+  outer.addEventListener('abort', stop, { once: true });
+  S.fly[k] = tok; delete S.bmp[k];
+  const mine = () => gen === S.gen && S.fly[k] === tok && !vc.signal.aborted;
+  const timer = setTimeout(() => {
+    if (!mine()) return;
+    delete S.fly[k]; vc.abort(); S.bmp[k] = null; S.vwhy = LATE;
+    if (S.state === 'ready' && S.view === k) paint();
+  }, Math.max(0, DEADLINE_MS - (performance.now() - t0)));
+  try {
+    const b = await decode(await getFile(VIEWS[k].file, vc.signal), 'image/webp', 'the picture');
+    if (!mine()) { b.close(); return; }
+    if (performance.now() - t0 > DEADLINE_MS) { b.close(); throw new Error(LATE); }
+    S.bmp[k] = b;
+  } catch (e) { if (!mine()) return; S.bmp[k] = null; S.vwhy = e.message || 'the picture could not be loaded'; }
+  finally { clearTimeout(timer); outer.removeEventListener('abort', stop); if (S.fly[k] === tok) delete S.fly[k]; }
+  if (gen === S.gen && S.state === 'ready' && S.view === k) paint();
 }
 function show(k) {
   if (!VIEWS[k] || S.state !== 'ready') return; S.view = k;
   if (S.bmp[k] === null) delete S.bmp[k];
-  render(); if (!S.bmp[k]) loadView(k, S.gen, S.ctl2.signal);
+  paint(); if (!S.bmp[k] && !S.fly[k]) loadView(k, S.gen, S.ctl2.signal, performance.now()).catch(() => { /* contained inside */ });
 }
 async function open(t0) {
   retire(); clearView();
-  const gen = S.gen, ctl = new AbortController(); S.ctl = ctl; S.state = 'loading'; S.why = ''; S.retries = 0; S.bytes = {}; S.view = 'natural';
+  const gen = S.gen, ctl = new AbortController(); S.ctl = ctl; S.state = 'loading'; S.why = ''; S.retries = 0; S.bytes = {}; S.view = 'natural'; S.overlayOn = true;
   btn.disabled = true; status.textContent = 'Loading the band comparison (four files, about 254 KB)…';
-  const LATE = 'it took longer than 20 seconds', left = () => DEADLINE_MS - (performance.now() - t0);
+  const left = () => DEADLINE_MS - (performance.now() - t0);
   const timer = setTimeout(() => fail(gen, LATE), Math.max(0, left()));
   const alive = () => gen === S.gen && !ctl.signal.aborted;
   S.ov = 'pending'; S.un = 'pending';
-  const ovP = getFile('aerosol-high-60m.png', ctl.signal).then(b => decode(b, 'image/png', 'the aerosol marking')).then(bm => { if (!alive()) return; S.ovCanvas = overlayFrom(bm); bm.close(); S.ov = 'ok'; },
-    e => { if (!alive()) return; S.ov = 'failed'; S.ovWhy = e.message; });
+  const ovP = getFile('aerosol-high-60m.png', ctl.signal).then(b => decode(b, 'image/png', 'the aerosol marking')).then(bm => { try { if (!alive()) return; S.ovCanvas = overlayFrom(bm); S.ov = 'ok'; } finally { bm.close(); } })
+    .catch(e => { if (!alive()) return; S.ovCanvas = null; S.ov = 'failed'; S.ovWhy = e.message || 'the aerosol marking could not be prepared'; });
   const unP = getFile('reasons-60m.png', ctl.signal).then(b => decode(b, 'image/png', 'the quality reasons')).then(bm => { if (!alive()) { bm.close(); return; } S.underBmp = bm; S.un = 'ok'; },
     () => { if (!alive()) return; S.un = 'failed'; });
-  const vP = loadView('natural', gen, ctl.signal);
+  const vP = loadView('natural', gen, ctl.signal, t0);
   try {
     const buf = await getFile('places.json', ctl.signal); if (!alive()) return;
     const P = JSON.parse(new TextDecoder().decode(buf));
@@ -202,6 +228,8 @@ async function open(t0) {
     if (left() < 0) throw new Error(LATE);
     S.P = P; root.style.visibility = 'hidden'; root.inert = true; root.hidden = false;
     try { build(); S.state = 'ready'; render(); } catch (e) { S.state = 'loading'; throw new Error('the observation could not be shown'); }
+    if (!alive()) return;
+    if (left() < 0) { S.state = 'loading'; throw new Error(LATE); }   // preparation itself may cross the deadline while the timer cannot run
     clearTimeout(timer); S.ctl = null; S.ctl2 = new AbortController();
     root.style.visibility = ''; root.inert = false; btn.hidden = true;   // commit
     status.textContent = 'Loaded: one Landsat 9 overpass of Cape Town, 25 November 2025, in four views, with values at eight places.';

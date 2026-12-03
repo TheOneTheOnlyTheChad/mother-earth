@@ -29,7 +29,16 @@ const BREAKS = {
   'no-caution': [["${p.optical_caution ? ` — ${p.optical_caution}` : ''}", ""]],
   'mark-misplaced': [["cx = (p.col + 0.5) / 2, cy = (p.row + 0.5) / 2;", "cx = p.col / 2, cy = p.row / 2;"]],
   'legend-on-withheld': [["$('em-leg').hidden = !shown;", "$('em-leg').hidden = false;"]],
-  'legend-stale': [["$('em-ovt').addEventListener('change', e => { S.overlayOn = e.target.checked; render(); });", "$('em-ovt').addEventListener('change', e => { S.overlayOn = e.target.checked; const k = $('em-aerot').textContent; render(); $('em-aerot').textContent = k; });"]],
+  'no-final-deadline': [["    if (left() < 0) { S.state = 'loading'; throw new Error(LATE); }", ""]],
+  'no-view-deadline': [["    if (!mine()) return;\n    delete S.fly[k]; vc.abort();", "    return;\n    delete S.fly[k]; vc.abort();"]],   // the timer fires but does nothing
+  'late-adopt': [["    if (!mine()) { b.close(); return; }\n    if (performance.now() - t0 > DEADLINE_MS)", "    if (gen !== S.gen) { b.close(); return; }\n    if (false)"]],
+  'overlay-flag-kept': [["S.view = 'natural'; S.overlayOn = true;", "S.view = 'natural';"]],
+  // the reported defect restored whole: flag kept across opens and a checkbox hard-coded on (either alone is masked by the other's fix)
+  'checkbox-hardcoded': [["S.view = 'natural'; S.overlayOn = true;", "S.view = 'natural';"], ["id=\"em-ovt\"${S.overlayOn ? ' checked' : ''}>", "id=\"em-ovt\" checked>"], ["  $('em-ovt').checked = S.overlayOn;", ""]],
+  'no-paint-guard': [["function paint() {\n  try { render(); return; } catch (e) {", "function paint() {\n  try { render(); return; } catch (e) { throw e;"]],
+  'c1-under-leak': [["if (S.underBmp) { try { S.underBmp.close(); } catch (e) { /* ignore */ } }", ""]],
+  'c1-aero-leak': [["finally { bm.close(); } })", "finally { if (alive()) bm.close(); } })"]],
+  'legend-stale': [["$('em-ovt').addEventListener('change', e => { S.overlayOn = e.target.checked; paint(); });", "$('em-ovt').addEventListener('change', e => { S.overlayOn = e.target.checked; const k = $('em-aerot').textContent; paint(); $('em-aerot').textContent = k; });"]],
   'no-under-note': [["$('em-un').textContent = S.un === 'failed' ?", "$('em-un').textContent = false ?"]],
   'no-leave-reset': [["  if (S.state === 'idle') return;\n  retire(); clearView();", "  return;\n  retire(); clearView();"]],
   'live-wording': [["Historical, one overpass: all four views are the same moment. Not live.", "Live: updated every pass."]],
@@ -60,6 +69,7 @@ async function page(opts = {}) {
   const p = await b.newPage({ viewport: { width: opts.w || 1200, height: 900 } });
   const log = { mod: 0, a: [], bytes: {}, errs: [] };
   p.on('pageerror', e => log.errs.push(e.message));
+  if (opts.init) await p.addInitScript(opts.init);
   await p.route(/fonts\.googleapis|fonts\.gstatic|workers\.dev|storage\.googleapis/, r => r.abort());
   let js = opts.js || jsServed;
   const over = opts.over || {};   // file -> Buffer served instead (pin rewritten in the module unless keepPin)
@@ -104,6 +114,21 @@ const COMPOSE = async ({ view, optical, overlayOn }) => {
     }
   }
   return r;
+};
+const CTRL = () => {
+  window.__shift = 0; const pn = performance.now.bind(performance); performance.now = () => pn() + window.__shift;
+  const st0 = window.setTimeout; window.setTimeout = (f, d, ...a) => st0(f, window.__fast && d >= 15000 ? 300 : d, ...a);
+  const cib = window.createImageBitmap.bind(window); window.__bm = [];
+  window.createImageBitmap = async (src, o) => { const bm = await cib(src, o); const rec = { t: src && src.type, closed: false }; window.__bm.push(rec);
+    const c = bm.close.bind(bm); bm.close = () => { rec.closed = true; c(); };
+    const h = rec.t === 'image/png' ? window.__holdPng : rec.t === 'image/webp' ? window.__holdWebp : null; if (h) await h; return bm; };
+  const di = CanvasRenderingContext2D.prototype.drawImage;
+  CanvasRenderingContext2D.prototype.drawImage = function (...a) {
+    if (this.canvas && this.canvas.id === 'em-cv') { if (window.__jumpOnDraw) { window.__jumpOnDraw = false; window.__shift += 20001; } if (window.__drawFail) throw new Error('injected draw failure'); }
+    return di.apply(this, a); };
+  const gc = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (...a) { return window.__ctxNull && this.id === 'em-cv' ? null : gc.apply(this, a); };
+  window.__hold = (k) => { let r; window[k] = new Promise(z => { r = z; }); window[k + 'Rel'] = () => { window[k] = null; r(); }; };
 };
 const EXP_MARKED = { natural: 55453, nir: 55480, swir: 55470 };   // r5-check.json (assessment rev 2.3 §8.6)
 
@@ -210,6 +235,68 @@ const EXP_MARKED = { natural: 55453, nir: 55480, swir: 55470 };   // r5-check.js
   await blk('block 8', async () => { const { b, p } = await page({ w: 360 }); await p.click('#em-open'); await waitOpen(p);
     const o = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     ok('12 narrow (360 px): no horizontal page overflow', o <= 0, o); await b.close(); })
+  // 13. R1 (GPT integrated-preview review): the 20 s bound holds through synchronous preparation, with the timer unable to run
+  await blk('block 9', async () => { const { b, p } = await page({ init: CTRL });
+    await p.evaluate(() => { window.__jumpOnDraw = true; }); await p.click('#em-open'); await waitOpen(p);
+    const s = await st(p), d = await p.evaluate(() => ({ hidden: document.getElementById('em-view').hidden, t: document.getElementById('em-status').textContent }));
+    ok('13a initial drawing that crosses 20 s fails the open (not revealed late)', s.state === 'failed' && /longer than 20 seconds/.test(s.why) && d.hidden && /Couldn’t load/.test(d.t), { s, d });
+    await b.close(); });
+  // 14. R1: a later view's load has its own terminal deadline (controlled timers; no slow real-network wait)
+  await blk('block 10', async () => { let rel; const hold = new Promise(z => { rel = z; });
+    const { b, p, log } = await page({ init: CTRL, hold: { 'nir-60m.webp': hold } }); await p.click('#em-open'); await waitOpen(p);
+    await p.evaluate(() => { window.__fast = true; }); await p.click('.em-vb[data-v="nir"]'); await waitView(p, 'nir');
+    let s = await p.evaluate(() => ({ v: window.__sgLandsatState.vstate, fig: document.getElementById('em-fig').hidden, leg: document.getElementById('em-leg').hidden, vs: document.getElementById('em-vs').textContent, rows: document.querySelectorAll('.em-tab tbody tr').length }));
+    ok('14a held later view: fails at its deadline with the reason, no picture or legend, table kept', s.v === 'failed' && s.fig && s.leg && /longer than 20 seconds/.test(s.vs) && s.rows === 8, s);
+    rel(); await p.waitForTimeout(800);
+    s = await st(p); ok('14b the late response after expiry is not adopted', s.view === 'nir' && s.vstate === 'failed', s);
+    await p.click('.em-vb[data-v="thermal"]'); await waitView(p, 'thermal'); ok('14c another view still loads', (await st(p)).vstate === 'ready');
+    await p.click('.em-vb[data-v="nir"]'); await waitView(p, 'nir'); ok('14d choosing the view again retries and succeeds', (await st(p)).vstate === 'ready');
+    ok('14e no page errors', log.errs.length === 0, log.errs); await b.close(); });
+  await blk('block 11', async () => { const { b, p, log } = await page({ init: CTRL }); await p.click('#em-open'); await waitOpen(p);
+    await p.evaluate(() => { window.__fast = true; window.__hold('__holdWebp'); }); await p.click('.em-vb[data-v="swir"]'); await waitView(p, 'swir');
+    ok('14f held decoder: the view fails at its deadline', (await st(p)).vstate === 'failed');
+    await p.evaluate(() => window.__holdWebpRel()); await p.waitForTimeout(600);
+    const r = await p.evaluate(() => ({ v: window.__sgLandsatState.vstate, open: window.__bm.filter(x => x.t === 'image/webp' && !x.closed).length }));
+    ok('14g late decoded bitmap is closed, not adopted', r.v === 'failed' && r.open === 1, r);   // 1 = the natural picture in use
+    await p.evaluate(() => window.__hold('__holdWebp')); await p.click('.em-vb[data-v="nir"]');
+    await p.evaluate(() => dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }))); await p.evaluate(() => window.__holdWebpRel()); await p.waitForTimeout(600);
+    const q = await p.evaluate(() => ({ s: window.__sgLandsatState.state, open: window.__bm.filter(x => !x.closed).length }));
+    ok('14h leaving during a later load: idle, every bitmap closed, no errors', q.s === 'idle' && q.open === 0 && log.errs.length === 0, { q, e: log.errs });
+    await b.close(); });
+  // 15. R2: a new open starts with marking on; the control always matches the picture and legend
+  await blk('block 12', async () => { const { b, p } = await page({ init: CTRL }); await p.click('#em-open'); await waitOpen(p);
+    await p.click('#em-ovt'); await p.click('.em-vb[data-v="nir"]'); await waitView(p, 'nir'); await p.click('.em-vb[data-v="natural"]'); await waitView(p, 'natural');
+    let c = await p.evaluate(() => ({ on: window.__sgLandsatState.overlayOn, cb: document.getElementById('em-ovt').checked, t: document.getElementById('em-aerot').textContent }));
+    let r = await p.evaluate(COMPOSE, { view: 'natural', optical: true, overlayOn: false });
+    ok('15a off survives view switches within the open: unchecked, unmarked, legend says hidden', !c.on && !c.cb && /hidden/.test(c.t) && r.badExact === 0 && r.badBlend === 0 && r.marked === 0, { c, r });
+    await p.evaluate(() => dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }))); await p.click('#em-open'); await waitOpen(p);
+    c = await p.evaluate(() => ({ on: window.__sgLandsatState.overlayOn, cb: document.getElementById('em-ovt').checked, t: document.getElementById('em-aerot').textContent }));
+    r = await p.evaluate(COMPOSE, { view: 'natural', optical: true, overlayOn: true });
+    ok('15b new open after leaving (synthetic pagehide, not a real bfcache restore): marking on, checked, legend and pixels agree', c.on && c.cb && !/hidden/.test(c.t) && r.badExact === 0 && r.badBlend === 0 && r.marked === EXP_MARKED.natural, { c, r });
+    await b.close(); });
+  // 16. R3: drawing failures after the first open fail the view only, never escape
+  await blk('block 13', async () => { const { b, p, log } = await page({ init: CTRL }); await p.click('#em-open'); await waitOpen(p);
+    const look = () => p.evaluate(() => ({ v: window.__sgLandsatState.vstate, view: window.__sgLandsatState.view, fig: document.getElementById('em-fig').hidden, leg: document.getElementById('em-leg').hidden, vs: document.getElementById('em-vs').textContent, rows: document.querySelectorAll('.em-tab tbody tr').length }));
+    await p.evaluate(() => { window.__drawFail = true; }); await p.click('.em-vb[data-v="nir"]'); await waitView(p, 'nir'); await p.waitForTimeout(200);
+    let s = await look(); ok('16a draw failure on a newly loaded view: failed with a reason, no picture or legend, table kept', s.v === 'failed' && s.fig && s.leg && /could not be drawn/.test(s.vs) && s.rows === 8, s);
+    await p.evaluate(() => { window.__drawFail = false; }); await p.click('.em-vb[data-v="natural"]'); await waitView(p, 'natural');
+    ok('16b another (cached) view still shows', (await look()).v === 'ready');
+    await p.evaluate(() => { window.__ctxNull = true; }); await p.click('#em-ovt'); await p.waitForTimeout(200);
+    s = await look(); ok('16c missing canvas context on a toggle redraw: view failed, picture and legend hidden', s.v === 'failed' && s.fig && s.leg && /could not be drawn/.test(s.vs), s);
+    await p.evaluate(() => { window.__ctxNull = false; }); await p.click('.em-vb[data-v="thermal"]'); await waitView(p, 'thermal');
+    ok('16d thermal still shows afterwards', (await look()).v === 'ready');
+    await p.evaluate(() => { window.__drawFail = true; }); await p.click('.em-vb[data-v="thermal"]'); await p.click('.em-vb[data-v="swir"]'); await waitView(p, 'swir'); await p.waitForTimeout(200);
+    s = await look(); ok('16e draw failure on a view switch: failed, not shown', s.view === 'swir' && s.v === 'failed' && s.fig, s);
+    ok('16f no unhandled errors from any drawing failure', log.errs.length === 0, log.errs); await b.close(); });
+  // 17. C1: bitmaps are closed on leaving, including the reasons underlay and an aerosol bitmap decoded after cancellation
+  await blk('block 14', async () => { const { b, p } = await page({ init: CTRL }); await p.click('#em-open'); await waitOpen(p);
+    await p.evaluate(() => dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
+    const n = await p.evaluate(() => window.__bm.filter(x => !x.closed).map(x => x.t));
+    ok('17a after leaving, no bitmap is left open (reasons underlay included)', n.length === 0, n);
+    await p.evaluate(() => window.__hold('__holdPng')); await p.click('#em-open'); await p.waitForTimeout(500);
+    await p.evaluate(() => dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }))); await p.evaluate(() => window.__holdPngRel()); await p.waitForTimeout(500);
+    const m = await p.evaluate(() => window.__bm.filter(x => !x.closed).map(x => x.t));
+    ok('17b aerosol and reasons bitmaps decoded after cancellation are closed', m.length === 0, m); await b.close(); });
   console.log(`${BREAK ? 'BREAK ' + BREAK + ': ' : ''}${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);
 })().catch(e => { console.log('ERROR', e.message); process.exit(3); });

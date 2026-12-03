@@ -129,7 +129,7 @@ Before the change, `signals-sound-ui` was confirmed 86/86 with this branch's edi
   - Safari, a real phone, a screen reader;
   - a real back/forward-cache restore (pagehide is exercised in Chromium only);
   - a slow-network run beyond the held-response tests.
-- **Served-file manifest** (`phase1/moonsci/served_manifest.mjs`) not extended. As for sections 3–10, the manifest and live verifier belong to the release candidate. `--check` against the section 10 manifest now reports three expected differences: the new module, `signals.html` and `sources.html`.
+- **Served-file manifest** not extended at preview. *(Corrected 3 Dec, per GPT's integrated-preview review: the in-force base is Animals' reviewed **124-path** release manifest, not the older 106-path section 10 manifest. An eventual RC extends that base, keeps all its paths, adds the section 1 module and assets, and gets a fresh pinned verifier.)*
 - **USGS checksum recheck** (checklist L5) before freezing any candidate.
 - **No production release.** A release needs Chad's own "Approve: …" line naming the exact candidate commit.
 
@@ -181,3 +181,86 @@ Before the change, `signals-sound-ui` was confirmed 86/86 with this branch's edi
   - they are preserved and disclosed, not extended.
 - **Test tools added to scratch only:** `globe.gl@2.45.0` and `pngjs` (npm, test harness). There were no source downloads.
 - **Status:** not merged to main, not deployed. Neither `7084b18` nor this candidate is approved for release.
+
+---
+
+## Addendum 2, 17:37 UTC (clock reading): GPT integrated-preview review R1–R3 and C1 fixed
+
+- **GPT's review:** `SIGNALS-SECTION1-INTEGRATED-PREVIEW-REVIEW-2026-12-03.md`, filed unchanged as `reviews/2026-12-03-signals-landsat-integrated-preview-review-gpt.md`.
+  - sha256 `60352c18…778f`, equal to the Mac copy and to the sha Chad relayed.
+  - Its evidence zip is filed unchanged (`2902104a…3f05`).
+  - Verdict: REVISE R1–R3, plus C1.
+- **What changed:** `signals-landsat.js` (lifecycle only), the loader's cache key and integrity in `signals.html`, and the section 1 page suite. Nothing else changed: data, assets, builder, stretches, layering, wording and the failure rules for withheld views all stay as they were.
+
+**Fixes**
+
+- **R1, deadlines:**
+  - The initial open checks the absolute 20 s deadline again after synchronous preparation, immediately before reveal. Preparation that crosses it fails the open, even while the timer cannot run.
+  - Each view load now owns an AbortController, linked to the panel's, and a deadline from its own start (initial natural: from the open's start).
+  - Expiry is final: the request is aborted, and the view is recorded as failed ("it took longer than 20 seconds") with no picture or legend. A late response is closed, never adopted, because ownership and the deadline are checked after decode.
+  - Choosing the view again starts a fresh load. Leaving the page aborts and closes everything.
+- **R2, aerosol checkbox:**
+  - Each explicit open resets marking on.
+  - The checkbox is built from, and re-synced on every draw to, the same state that composes the picture and the legend.
+  - A toggle persists across view switches within one open.
+- **R3, drawing failures:**
+  - Every draw after the first open (view loads, view switches, the toggle) goes through a guard.
+  - The picture is hidden for the whole draw and shown only after a complete one.
+  - A drawing or context failure fails that view only, with the reason "this view could not be drawn". It closes that view's bitmap, so choosing it again retries.
+  - The table and the other views stay usable, and nothing escapes as an unhandled error.
+  - The first open still fails the whole panel on a drawing error, as before.
+- **C1, bitmaps:**
+  - Leaving the page now closes the reasons bitmap.
+  - An aerosol bitmap that arrives after cancellation is closed.
+  - An error while preparing the overlay closes its bitmap, and counts as an overlay failure (withheld views) rather than escaping.
+
+**New tests** (controlled clock, timers and decoder injected before the page's scripts; no slow real-network waits)
+
+| Test | What it covers |
+|---|---|
+| 13a | Initial drawing crossing 20 s with the timer delayed: open fails, not revealed |
+| 14a–e | Held later view: fails at its deadline, no picture or legend, table kept; late response not adopted; another view loads; reselection retries and succeeds; no page errors |
+| 14f–h | Held decoder: fails at its deadline; the late bitmap is closed, not adopted; leaving during a later load leaves the panel idle with every bitmap closed |
+| 15a–b | Off survives view switches (checkbox, legend, pixels); off → leave → reopen gives marking on, checked, with legend and per-pixel composition agreeing (synthetic pagehide, **not** a real bfcache restore) |
+| 16a–f | Draw failure on a new view; missing canvas context on a toggle redraw; draw failure on a view switch; other views still usable; no unhandled errors |
+| 17a–b | No bitmap left open after leaving, including one decoded after cancellation |
+
+**Breaks**
+
+- 8 new: `no-final-deadline`, `no-view-deadline`, `late-adopt`, `overlay-flag-kept`, `checkbox-hardcoded`, `no-paint-guard`, `c1-under-leak`, `c1-aero-leak`. The `legend-stale` target was updated for `paint()`.
+- **Full sweep: 25/25 caught** (24 module, 1 loader): `reviews/evidence/2026-12-03-signals-landsat-r1-fixes/break-sweep.txt`.
+- Three of my break edits were faulty on the first sweep, so those runs proved nothing. They were rewritten and rerun:
+  - `no-view-deadline` and `no-paint-guard` produced a syntax error; they are now valid mutations.
+  - `checkbox-hardcoded` alone was masked by the R2 reset. It now restores the reported defect whole: flag kept plus hard-coded checkbox.
+
+**Measured**
+
+- Module **23,878 B** (cap 30,000; gzip 9,650).
+- First open **278,039 B** (cap 300,000).
+- Assets unchanged.
+- Builder `--check`: 8 files plus module block byte-identical.
+- New module sha256 `518c4db2…7382`, SRI `sha384-GQrxWW9t…OEos`, cache key `202612031900`.
+- `signals.html` sha256 `95511eda…c45a`; only the loader's key and integrity changed.
+
+**Checks**
+
+| Suite | Result |
+|---|---|
+| `signals-landsat-ui` | 91/91 |
+| `signals-ui` | 66/66 |
+| `signals-sound-ui` | 86/86 |
+| `signals-animals-ui` | 108/108 |
+| `signals-seismic-ui` | 71/71 |
+| `signals-seismic-targeted` | 53/53 |
+| `signals-solar-ui` | 76/76 |
+| `signals-nav` | 3,886/0 |
+| `animals-tab-ui` (only because `signals.html` is in Animals' manifest) | 349/42, the disclosed baseline count, unchanged |
+
+- SRI checks OK for sections 1, 4, 5, 6 and 10.
+- Screenshots re-taken on the fixed module are pixel-identical to the filed evidence, so they are reused.
+
+**Reused unchanged:** source data and pins, builder tests (21/21, builder untouched), assets and composition evidence.
+
+**Still untested:** Safari, real phones, screen readers, a real bfcache restore, slow real networks, and hardware performance.
+
+**Status:** not merged, not deployed. Neither `7084b18`, `4e56b25` nor this commit is approved for release.

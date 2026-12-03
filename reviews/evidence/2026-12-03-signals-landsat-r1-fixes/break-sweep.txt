@@ -1,0 +1,25 @@
+eager-load | BREAK eager-load: 90 passed, 1 failed
+no-hash | BREAK no-hash: 90 passed, 1 failed
+overlay-below | BREAK overlay-below: 85 passed, 6 failed
+union-on-top | BREAK union-on-top: 83 passed, 8 failed
+overlay-on-thermal | BREAK overlay-on-thermal: 87 passed, 4 failed
+ready-before-overlay | BREAK ready-before-overlay: 79 passed, 12 failed
+overlay-fail-shows | BREAK overlay-fail-shows: 79 passed, 12 failed
+no-caution | BREAK no-caution: 87 passed, 4 failed
+mark-misplaced | BREAK mark-misplaced: 90 passed, 1 failed
+legend-on-withheld | BREAK legend-on-withheld: 85 passed, 6 failed
+no-final-deadline | BREAK no-final-deadline: 90 passed, 1 failed
+no-view-deadline | rerun after fix: 83 passed, 2 failed
+late-adopt | BREAK late-adopt: 90 passed, 1 failed
+overlay-flag-kept | BREAK overlay-flag-kept: 90 passed, 1 failed
+checkbox-hardcoded | rerun after fix: 90 passed, 1 failed
+no-paint-guard | rerun after fix: 87 passed, 4 failed
+c1-under-leak | BREAK c1-under-leak: 88 passed, 3 failed
+c1-aero-leak | BREAK c1-aero-leak: 90 passed, 1 failed
+legend-stale | BREAK legend-stale: 90 passed, 1 failed
+no-under-note | BREAK no-under-note: 90 passed, 1 failed
+no-leave-reset | BREAK no-leave-reset: 86 passed, 5 failed
+live-wording | BREAK live-wording: 90 passed, 1 failed
+band2-caveat-dropped | BREAK band2-caveat-dropped: 90 passed, 1 failed
+budget-over | BREAK budget-over: 90 passed, 1 failed
+loader-no-pagehide | BREAK loader-no-pagehide: 90 passed, 1 failed
