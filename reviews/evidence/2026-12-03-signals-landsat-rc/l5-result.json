@@ -1,0 +1,56 @@
+{
+ "read_utc": "2026-12-03T18:02:48.698Z",
+ "pins_file": "reviews/evidence/2026-12-03-signals-section1-assessment/source-SHA512-usgs-pins.txt",
+ "equal": 12,
+ "of": 12,
+ "results": [
+  {
+   "file": "LC09_L2SP_175084_20251125_20251126_02_T1_MTL.txt",
+   "equal": true
+  },
+  {
+   "file": "LC09_L2SP_175084_20251125_20251126_02_T1_QA_PIXEL.TIF",
+   "equal": true
+  },
+  {
+   "file": "LC09_L2SP_175084_20251125_20251126_02_T1_QA_RADSAT.TIF",
+   "equal": true
+  },
+  {
+   "file": "LC09_L2SP_175084_20251125_20251126_02_T1_ST_QA.TIF",
+   "equal": true
+  },
+  {
+   "file": "LC09_L2SP_175084_20251125_20251126_02_T1_ST_B10.TIF",
+   "equal": true
+  },
+  {
+   "file": "LC09_L2SP_175084_20251125_20251126_02_T1_SR_B2.TIF",
+   "equal": true
+  },
+  {
+   "file": "LC09_L2SP_175084_20251125_20251126_02_T1_SR_B3.TIF",
+   "equal": true
+  },
+  {
+   "file": "LC09_L2SP_175084_20251125_20251126_02_T1_SR_B4.TIF",
+   "equal": true
+  },
+  {
+   "file": "LC09_L2SP_175084_20251125_20251126_02_T1_SR_B5.TIF",
+   "equal": true
+  },
+  {
+   "file": "LC09_L2SP_175084_20251125_20251126_02_T1_SR_B6.TIF",
+   "equal": true
+  },
+  {
+   "file": "LC09_L2SP_175084_20251125_20251126_02_T1_SR_B7.TIF",
+   "equal": true
+  },
+  {
+   "file": "LC09_L2SP_175084_20251125_20251126_02_T1_SR_QA_AEROSOL.TIF",
+   "equal": true
+  }
+ ]
+}
