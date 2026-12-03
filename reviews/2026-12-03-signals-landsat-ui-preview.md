@@ -132,3 +132,52 @@ Before the change, `signals-sound-ui` was confirmed 86/86 with this branch's edi
 - **Served-file manifest** (`phase1/moonsci/served_manifest.mjs`) not extended. As for sections 3–10, the manifest and live verifier belong to the release candidate. `--check` against the section 10 manifest now reports three expected differences: the new module, `signals.html` and `sources.html`.
 - **USGS checksum recheck** (checklist L5) before freezing any candidate.
 - **No production release.** A release needs Chad's own "Approve: …" line naming the exact candidate commit.
+
+---
+
+## Addendum, 16:47 UTC (clock reading): integration onto main `b447251` (Chad's go; GPT's integration refinements)
+
+- **Base.** Main `b447251eef3bffbe703d8f84441633bbb28fa08f` was confirmed with `git ls-remote` before starting; it had no later commits.
+  - Animals is live and closed out (release merge `e0de2e5`).
+  - Main gained 182 changed paths since `dc30bed`. Its served-side changes are Animals files plus `sources.html` and `style.css`.
+- **Branch.** New branch `signals-landsat-ui-r2`: `origin/main` plus a `--no-ff` merge of `7084b18` (merge commit `b98ea3a`).
+  - `signals-landsat-ui` is preserved unchanged at `7084b1846e75eeb4ad4d088e8f74fb37211aee78`.
+- **Overlaps resolved:**
+  - `STATUS.md` was the one conflict. Both sides' entries were kept, newest first.
+  - `REGISTER.md` and `sources.html` merged cleanly.
+- **Combined diff against `b447251`:** the same 28 paths as `7084b18` against `dc30bed`. Each path's changed lines are identical, by a checksum of the `+`/`-` lines per file.
+- **Layout check on `style.css`:** main's `style.css` change only adds Animals card classes (`.an-assess`, `.as-sec`, `.as-h`, `.as-note`). None appears in `signals.html`, `signals-landsat.js` or `signals.css`.
+- **Reused, because unchanged:**
+  - source sample and USGS pins;
+  - builder and assets: `--check` byte-identical (8 files + module block), builder tests 21/21;
+  - the module and `signals.html`, byte-identical to `7084b18` (sha256 `3ce86cfa…6fc3`, `02626038…11bd`);
+  - the six screenshots. Fresh captures on the integrated tree match them pixel for pixel after the same JPEG step (max difference 0).
+- **Breaks not rerun:** no section 1 code, page, test or asset changed in the integration, so no break's code or assumptions changed. The 17/17 sweep of `7084b18` stands.
+- **Fresh measurements:**
+  - module **21,846 B**;
+  - first open **276,007 B** (measured in the page suite);
+  - SRI checks OK for sections 1, 4, 5, 6 and 10 (section 1 `sha384-4R67XWSi…fCTE`);
+  - `sources.html` is now sha256 `4494a8af…8f60`: Animals' and section 1's changes, each once.
+- **Checks run on the integrated tree:**
+
+| Suite | Result |
+|---|---|
+| `signals-landsat-ui` | 72/72 |
+| `signals-ui` | 66/66 |
+| `signals-sound-ui` | 86/86 |
+| `signals-animals-ui` | 108/108 |
+| `signals-seismic-ui` | 71/71 |
+| `signals-seismic-targeted` | 53/53 |
+| `signals-solar-ui` | 76/76 |
+| `signals-nav` | 3,886/0 |
+| `animals-assessment-ui` (warranted by `sources.html`) | 51/51 |
+| `animals-census-ui` | 71/71 |
+| `animals-tab-ui` | **349 passed, 42 failed** |
+
+- **The animals-tab-ui failures are a baseline, not a regression:**
+  - they are identical to plain main `b447251`, run in a separate worktree (349/42, same FAIL set by first 120 characters);
+  - they match the Animals release record (349/42);
+  - they are historical byte-identity pins (moon/sun/index/`sources.html`) that later releases had already moved past;
+  - they are preserved and disclosed, not extended.
+- **Test tools added to scratch only:** `globe.gl@2.45.0` and `pngjs` (npm, test harness). There were no source downloads.
+- **Status:** not merged to main, not deployed. Neither `7084b18` nor this candidate is approved for release.

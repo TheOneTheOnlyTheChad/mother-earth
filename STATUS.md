@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 3 Dec 2026
 
+## 3 Dec 16:47 UTC (clock reading) — **SIGNALS section 1 preview integrated onto main `b447251`** (branch `signals-landsat-ui-r2`; not merged or deployed)
+- Old preview preserved at `7084b18`. One conflict (STATUS.md); combined diff identical to the preview's 28 paths; module 21,846 B, first open 276,007 B; screenshots pixel-identical.
+- Signals suites all pass; Animals assessment and census pass; Animals tab 349/42 = main's baseline. Record: preview record addendum. Next: GPT review of the frozen commit.
+
 ## 3 Dec 16:22:36 UTC (clock reading, `git ls-remote` after the delete) — **Animals standby thread opened; `animals-assessment-rc` deleted on GitHub** (records only; nothing served changed)
 - **Orientation:** main `35b1438` (= GitHub, clean tree); no served file changed since release merge `e0de2e5`. The 3 Dec live verification (manifest_ok true, 124/124, report `d676fc08…7ffe`) reused, not rerun. GPT reviews `baee0c74…` and `2b2ab3f7…` match their recorded hashes.
 - **Access checked:** GitHub (push), browser pane, Chrome extension, Cloudflare connector (worker `mother-earth` last changed 24 Nov 18:01:46 UTC; hub not read), Projects, memory. Mac folders `~/Documents/Mother Earth`, `~/Documents/ChatGPT/Mother Earth`, `~/Downloads` granted for this session on Chad's word.
