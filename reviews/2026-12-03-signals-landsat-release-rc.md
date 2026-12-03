@@ -67,7 +67,7 @@
 
 ## 8. Release identity addendum (records-only head), 3 Dec 2026
 
-Written after GPT's RC review (PASS for `85da331`). Clock reading 18:19 UTC.
+Written after GPT’s RC review (PASS for `85da331`). Clock reading 18:14:34 UTC (corrected from a mistyped 18:19).
 
 - **Changes after `85da331`, records only:**
   - filed unchanged, each sha equal to the Mac copy:
