@@ -1,5 +1,26 @@
 # Animals assessment card: integration with current main, and release checklist (draft)
 
+**Rev 2.2, 3 Dec 2026 (Claude, Animals thread, close-out): RELEASED AND CLOSED OUT.** The card went live on Chad's merge line of 3 Dec 2026 (merge `e0de2e5`). Step status at close-out, against Part B below:
+
+| Step | Status | Where |
+|---|---|---|
+| 1. R1 resolved | **DONE** 30 Nov | `docs/research/animals-source-audit/ENQUIRIES-ANIMALS.md` rev 8 |
+| 2. Documents completed from R1 | **DONE** 30 Nov (REGISTER draft rev 4; later rev 4.1, rev 4.2) | `reviews/2026-11-30-animals-assessment-register-draft.md` |
+| 3. Integrate and test; source re-check | **DONE** twice: 1 Dec (main `634374d`, edition 2026-1, not applied) and 3 Dec (main `dc30bed`, edition 2026-2, applied) | `reviews/2026-12-01-animals-assessment-release-rc.md`, `reviews/2026-12-03-animals-assessment-refresh-rc.md`, `reviews/2026-12-03-animals-assessment-source-check.md` |
+| 3a. Frozen manifest | **DONE**: `reviews/evidence/2026-12-03-animals-assessment-refresh-manifest.json` (124 paths, `277b086d…2361`), verifier `4dc93520…63c5`; the 1 Dec manifest kept as a record of the intermediate candidate | same |
+| 4. GPT release review | **DONE**: integration PASS (1 Dec, `6f618e4`) and refreshed-RC PASS (3 Dec, `357c6a6`) | `reviews/2026-12-01-animals-assessment-integration-gpt-review.md`, `reviews/2026-12-03-animals-assessment-refresh-rc-gpt-review.md` |
+| 5. Chad's device decision | **DONE** 3 Dec: phones, Safari, screen readers, print, true 200 % zoom released untested, accepted | STATUS 3 Dec |
+| 6. REGISTER line and filing | **DONE** 3 Dec, main `9f700b92`, draft rev 4.2 (`56746f11…98ec1`) | REGISTER.md |
+| 7. Check after the REGISTER commit | **DONE**: main merged into the branch (`49bb2110`, REGISTER.md and STATUS.md only); served files equal to `357c6a6`; manifest `--check` equal | `reviews/2026-12-03-animals-assessment-release-identity.md` |
+| 8. Merge line and merge | **DONE** 3 Dec: `4ef860f` merged, `e0de2e5` (no-ff; tree equal to the candidate's) | release record |
+| 9. Served-file check | **DONE** 3 Dec 15:41:35–15:42:31 UTC: verifier run unchanged, manifest_ok true, 124/124; five cards read live; no Red List request | `reviews/2026-12-03-animals-assessment-release-record.md` |
+| 10. Record | **DONE** (release record, REGISTER live header, STATUS, START-HERE, HANDOVER, close-out handover) | close-out commit |
+| 11. GPT live smoke | **NOT DONE**: Chad's call; no independent GPT live check of this release | — |
+| 12. R2 copy to IUCN | **CLOSED**, not required (IUCN, 27 Nov) | — |
+| 13. Upkeep | **REMAINING**: next successful check due **3 Jun 2027**, or when IUCN announces an update naming one of the five; nothing reminds anyone; the card shows its overdue state | REGISTER entry |
+
+Everything below is the checklist's earlier text, kept as history. Its "NOTHING IS RELEASED" lines describe the state when they were written.
+
 **Rev 2, 30 Nov 2026 13:28 UTC (clock reading), Claude ("Animals 5" thread), on Chad's line of 30 Nov 2026** ("Go: Animals preparation only. Record R1/R2 closed under GPT's review, correct the release drafts, audit the parked assessment branch against current main without changing it, and prepare the IWC-only whale-summary brief. Return a readiness list. No implementation, heavy test runs, release integration, merge or deployment yet."). **R1 and R2 are closed** (IUCN's written replies of 27 and 30 Nov 2026; GPT's reviews of 27 and 30 Nov). Rev 2 corrects the stale instructions GPT listed on 27 Nov (steps 2, 5 and 12, the opening and Part C) and points to today's read-only audit. History below is kept as written. **This file supersedes rev 1.1, which stays unchanged on branch `animals-assessment-rc` (`ab1a223`); at integration this text replaces it.** Read with `reviews/2026-11-30-animals-assessment-branch-audit.md`.
 
 **Rev 2.1, 30 Nov 2026 13:40 UTC (clock reading):** GPT's preparation review of 30 Nov (filed unchanged as `reviews/2026-11-30-animals-preparation-gpt-review.md`) asked for three corrections here: a frozen Animals release manifest pinned before approval (step 3a, step 9); exact paths and candidate anchors in the approval lines (steps 6 and 8); release hashes and dates that follow the final successful source check (steps 3, 9 and 13). Made below, each marked "rev 2.1". GPT's verdict: permissions stay cleared; no build or release clearance.

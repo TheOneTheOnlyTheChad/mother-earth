@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 3 Dec 2026
 
+## 3 Dec 16:11:04 UTC (clock reading) — **Animals close-out: assessment card released and closed; Animals on STANDBY** (records only; nothing served changed)
+- **Identities (full hashes in the release record):** reviewed snapshot `357c6a6`, final candidate `4ef860f`, release merge `e0de2e5` (tree equal to `4ef860f`'s, `7f4d9990…1a99`), REGISTER filing `9f700b92`, main into the candidate `49bb2110`. Main before close-out `6193657`; the commits after the merge (`352fbf7`, `bd2bf14`, `6193657`, this one) are records only.
+- **Served identity re-proved at close-out without a new live run:** `release_manifest.mjs --check` on an export of `6193657`: equal, 124 paths. Live evidence of 15:41:35–15:42:31 UTC reused.
+- **Records:** release record close-out addendum (who verified what; no GPT identity text on file; no GPT live check; source-check chronology 14:01–14:20 UTC = 16:01–16:20 SAST; rollback, recorded only; hub 0.6.25 as last read by Signals at 10:52:42 UTC, untouched); checklist rev 2.2; START-HERE live line and pointer; HANDOVER pointer; handover `reviews/2026-12-03-animals-handover-after-assessment-card.md`.
+- **GPT reviews:** this thread's two (1 and 3 Dec) are filed byte-identical to the Mac originals.
+- **Branches:** `animals-assessment-rc` (fully merged) deleted locally; its remote delete was refused by the session's automatic action check (git and the GitHub page), so it stays on GitHub for Chad or a later thread to delete. Kept: `animals-prep` (queued), `signals-landsat-ui` at `7084b18`, `sun-isois-proto`, other workstreams.
+- **Mac cleanup:** 3 Downloads copies removed (43,838 B, byte-identical to Git); Claude's 3 Dec packet copy removed from GPT's folder; the 1 Dec packet copy emptied except one unique diff (18,390 B). GPT reviews and evidence, correspondence and the preparation packet kept.
+
 ## 3 Dec 15:43:49 UTC (commit time of the records commit `352fbf7`) — **Animals conservation assessment card released** (page only; hub unchanged)
 - Chad's line: "Approve: merge animals-assessment-rc 4ef860f6326a947d3261d745d905afc9908f4e5d into main (Animals conservation assessment card goes live; served files equal to GPT-reviewed 357c6a6; release manifest sha256 277b086ddd078eddffd0c6e3c409f6a237fe07cf57a45630dc078ef88e852361)".
 - Merge `e0de2e5` (no-ff, commit time 15:36:00 UTC). Live verifier, run unchanged (served sha `4dc93520…63c5`): manifest_ok true, 124/124 (15:41:35–15:42:31 UTC); report `reviews/evidence/2026-12-03-animals-assessment-live-verify-report.json` (`d676fc08…7ffe`).

@@ -17,6 +17,11 @@ Read `START-HERE.md` (§2 constitution · §4 deploy · §4d D1 · §5a testing)
 | **Mac copies** | **Synced 10 Nov end of the Sky thread (see STATUS), preserve-first. All review copies moved to `_to_delete/` (Chad empties it); `_review/` empty; the rehearsal packet `research/sky-two-clocks/2026-11-10-claude-rehearsal-T1/` stays.** Earlier: **Synced 9 Nov 16:37 UTC and 10 Nov (end of the Timeline build thread)** by the raw.githubusercontent route, preserve-first; every preserved copy matched an earlier commit (no local edits). Review copies `_review/timeline-rc/` (`c3498bc`) and `_review/timeline-rc-31fab7d/` can be removed by Chad. Next thread: grant `~/Documents/Mother Earth` again to sync. |
 
 ## 0a. Smoke testing, 8 Nov (GPT + Claude)
+- **ANIMALS ASSESSMENT CARD RELEASED AND CLOSED OUT (3 Dec 2026):**
+  - **Release:** merge `e0de2e5` of `4ef860f` (served files equal to GPT-reviewed `357c6a6`), commit time 15:36:00 UTC. Page only; hub untouched.
+  - **Live check:** Claude, verifier run unchanged, manifest_ok true and 124/124 (15:41:35–15:42:31 UTC); five cards read live. **No independent GPT live check.**
+  - **Record:** `reviews/2026-12-03-animals-assessment-release-record.md`.
+  - **NEXT ANIMALS THREAD STARTS HERE (STANDBY):** `reviews/2026-12-03-animals-handover-after-assessment-card.md` (Project `claude/HANDOVER-ANIMALS.md`). Earlier ANIMALS lines below are history.
 - **SIGNALS SECTION 10 RELEASED AND CLOSED OUT (3 Dec 2026):**
   - **Release:** merge `112731a` of `ece7f0f`, pushed 10:33:43 UTC. Page only; hub 0.6.25 untouched.
   - **Live checks:** verified 106/106 by Claude twice after release and again at close-out (10:52:41 UTC). GPT's final RC review was a pre-release PASS; GPT then reviewed Claude's saved reports. **No independent GPT live check.**
