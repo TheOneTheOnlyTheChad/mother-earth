@@ -56,7 +56,7 @@
       <li><span class="sg-n">7.</span> Infrasound: atmospheric signals below ordinary hearing <span class="sg-state">not yet assessed</span></li>
       <li><span class="sg-n">8.</span> Schumann resonances: a genuine phenomenon we can explain properly <span class="sg-state">not yet assessed</span></li>
       <li><span class="sg-n">9.</span> Earth’s magnetic field and the ionosphere <span class="sg-state">not yet assessed</span></li>
-      <li><span class="sg-n">10.</span> Solar frequencies: connect the Sun’s appearance with its activity <span class="sg-state">not yet assessed</span></li>
+      <li class="live"><span class="sg-n">10.</span> <a href="#solar">Solar frequencies: connect the Sun’s appearance with its activity</a> <span class="sg-state on">available: historical replay (X-rays)</span></li>
       <li><span class="sg-n">11.</span> Human-made radio: your receiver is already part of this <span class="sg-state">not yet assessed</span></li>
       <li><span class="sg-n">12.</span> Radio astronomy and gravitational waves: extend Signals into space
         <ul class="sg-sub">
@@ -173,6 +173,18 @@
     <div class="sg-view" id="ss-view" hidden></div>
     <p class="dim">Credit: EarthScope Consortium, Global Seismograph Network II (doi:10.7914/SN/II), via the NSF NGF data archive operated by EarthScope Consortium (NSF award 2435260); CC BY 4.0. Earthquake: USGS ComCat. Processing and pictures by Mother Earth. <a href="sources.html#signals-seismic">Sources &amp; Details</a></p>
   </section>
+  <section id="solar" class="sg-obs" aria-labelledby="sx-h">
+    <h3 id="sx-h">10. Solar frequencies: connect the Sun’s appearance with its activity</h3>
+    <p class="sg-tags"><span class="ev obs">Observed</span> Historical replay, 11 November 2025, 08:00–12:00 UTC · One spacecraft · Not live</p>
+    <p>Four hours of the Sun’s X-ray output measured by NOAA’s GOES-18 satellite as an X5.1 solar flare erupted, in two wavelength bands. X-rays at these wavelengths are light of very high frequency, about 10¹⁷–10¹⁸ Hz, absorbed high in the atmosphere, so they are measured from orbit. The Sun’s picture at the same minutes is not shown yet.</p>
+    <p class="sg-where"><b>Where:</b> the X-Ray Sensor on GOES-18, in geostationary orbit about 35,800 km above the equator (NOAA’s spacecraft named in every value). This is the instrument, not the flare, which was on the Sun near the centre of its disc.</p>
+    <div class="sg-load" id="sx-load">
+      <button type="button" id="sx-open">Show the X-ray record (one file, about 16 KB)</button>
+      <p class="sg-status" id="sx-status" role="status" aria-live="polite">Not loaded. Nothing is fetched until you ask; the first time also loads this section’s code, about 25 KB.</p>
+    </div>
+    <div class="sg-view" id="sx-view" hidden></div>
+    <p class="dim">Credit: NOAA NCEI, GOES-R XRS Level 2 science-quality 1-minute averages and flare summary, data version 2-2-2 (GOES-18). Display, readouts and tables by Mother Earth; no NOAA endorsement implied. <a href="sources.html#signals-solar">Sources &amp; Details</a></p>
+  </section>
 </main>
 <script src="signals.js?v=202612311000"></script>
 <script>(()=>{const b=document.getElementById('sd-open'),st=document.getElementById('sd-status');let g=0;
@@ -200,5 +212,13 @@ const tm=setTimeout(()=>f('it took longer than 20 seconds'),20000);
 s.onload=()=>{clearTimeout(tm);if(k!==g)return;if(!window.__sgSeismic)return f('its code is not usable');g++;window.__sgSeismic.open(t0)};
 s.onerror=()=>{clearTimeout(tm);f('its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
 addEventListener('pageshow',e=>{if(e.persisted&&!window.__sgSeismic&&b.disabled){g++;b.disabled=false;b.textContent='Try again';st.textContent='Stopped when you left. Nothing is shown.'}})})();</script>
+<script>(()=>{const b=document.getElementById('sx-open'),st=document.getElementById('sx-status');let g=0;
+b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSolar){window.__sgSolar.open(t0);return}const k=++g;
+b.disabled=true;st.textContent='Loading…';const s=document.createElement('script');s.src='signals-solar.js?v=202612031000';s.integrity='sha384-VTY6DE4D75gqL44CTlTkHBFuqXDK0CL7R7LuSifDRJuMwkbtYdRXhbCZxmD0pyRA';
+const f=w=>{if(k!==g)return;g++;s.remove();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the X-ray panel ('+w+'). Nothing is shown.'};
+const tm=setTimeout(()=>f('it took longer than 20 seconds'),20000);
+s.onload=()=>{clearTimeout(tm);if(k!==g)return;if(!window.__sgSolar)return f('its code is not usable');g++;window.__sgSolar.open(t0)};
+s.onerror=()=>{clearTimeout(tm);f('its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+addEventListener('pageshow',e=>{if(e.persisted&&!window.__sgSolar&&b.disabled){g++;b.disabled=false;b.textContent='Try again';st.textContent='Stopped when you left. Nothing is shown.'}})})();</script>
 </body>
 </html>
