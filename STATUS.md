@@ -4,6 +4,24 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 3 Dec 2026
 
+## 3 Dec 11:05 UTC (clock reading) — **Section 10 close-out: Mac mirror, Project and container** (records only)
+- **Mac mirror** (`~/Documents/Mother Earth`):
+  - synced to main `4534880` from a fresh GitHub clone in the Mac VM, preserve-first: 10 changed files preserved to `_sync-preserved/20261203T110057Z-signals10-closeout/`, then 63 files copied (10 changed, 53 new);
+  - **all 2,795 tracked files byte-equal** to main, checked with `cmp` after copying.
+  - The Mac checklist copy now reads rev 11. Only this STATUS.md changes after that, and it is re-mirrored the same way.
+- **Project:**
+  - knowledge **1,654,594 → 1,648,565 B** of 2,000,000;
+  - `claude/HANDOVER-SIGNALS.md` and `claude/concepts/SIGNALS-CHECKLIST.md` replaced in place;
+  - added `claude/reviews/2026-12-03-signals-solar-release-record.md` and `…-release-rc-review-gpt.md`;
+  - removed `claude/concepts/SIGNALS-SECTION4-ASSESSMENT-AND-PROPOSAL.md` (read first; rev 2, as in the repo).
+  - The current handover, checklist and close-out prompt are kept.
+- **Container:**
+  - no worktrees;
+  - scratch removed (`/home/claude/wk`, `results/s10`, `/tmp` test and RC logs, the outputs staging folders);
+  - static server stopped; working tree clean on main.
+  - `outputs/brand` and `outputs/watkins` are kept, because they back files sent in chat (their originals are on the Mac).
+- **Mac `_review/`:** only the Sun packets remain (Sun close-out held). The temporary `git-blob-sha256.txt` was removed.
+
 ## 3 Dec 11:10 UTC (clock reading) — **SIGNALS section 10 closed out** (records only)
 - **Release confirmed live:**
   - reviewed = approved = merged = deployed: `ece7f0f` → merge `112731a`, tree `640015fe…` equal;
