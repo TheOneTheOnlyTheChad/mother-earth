@@ -3,8 +3,10 @@
  *   (static server on the repo, default 127.0.0.1:8899; external hosts blocked; Chromium)
  * Expectations are recomputed here from the committed derivative and SOURCE.json (values formatted independently, markers from the
  * flare rows, axis positions from the fixed 10^-9..10^-3 rule), not taken from the page's code.
- * BREAK=<name> edits the served signals-solar.js (signals.html's integrity is restamped for it); the edit must apply (else exit 2) and
- * the suite must fail. Names: see BREAKS below. */
+ * BREAK=<name> edits the served signals-solar.js (signals.html's integrity is restamped for it), or, for HTML_BREAKS, the served
+ * signals.html loader; the edit must apply (else exit 2) and the suite must fail. Names: see BREAKS and HTML_BREAKS below.
+ * Revision r1 (GPT preview review R1, 3 Dec 2026): test 16 holds the module's own response, leaves the page while it is pending, and
+ * releases it before or after the return (synthetic pagehide/pageshow events, as GPT's harness; not a real bfcache run). */
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const BASE = process.argv[2] || 'http://127.0.0.1:8899', ROOT = path.join(__dirname, '..'), BREAK = process.env.BREAK || '';
 const DIR = 'assets/signals/solar/', SRC = JSON.parse(fs.readFileSync(path.join(ROOT, DIR + 'SOURCE.json'))), A = SRC.assets.data;
@@ -35,9 +37,14 @@ const BREAKS = {
   'live-wording': [["<li><b>Not live</b>: a fixed historical replay, 11 November 2025.", "<li><b>Live</b>: updated every minute."]],
   'budget-over': [["(() => {\n'use strict';", "(() => {\n'use strict';\n/*" + 'x'.repeat(6000) + "*/"]],
 };
-if (BREAK && !BREAKS[BREAK]) { console.log('unknown BREAK ' + BREAK); process.exit(2); }
-let jsServed = JS;
-if (BREAK) { for (const [a, z] of BREAKS[BREAK]) { const b4 = jsServed; jsServed = jsServed.replace(a, z); if (jsServed === b4) { console.log(`BREAK ${BREAK} did not apply: ${a.slice(0, 70)}`); process.exit(2); } } console.log(`BREAK applied (pattern found): ${BREAK}`); }
+const HTML_BREAKS = {   // the r1 loader fault, restored: no pagehide ownership of the pending module (the old-fault negative control)
+  'loader-no-pagehide': [["addEventListener('pagehide',()=>{if(!s)return;g++;drop();", "addEventListener('pagehide',()=>{if(!s)return;"]],
+  'loader-no-gen-check': [["s.onload=()=>{if(k!==g)return;drop();", "s.onload=()=>{drop();"], ["addEventListener('pagehide',()=>{if(!s)return;g++;drop();", "addEventListener('pagehide',()=>{if(!s)return;g++;clearTimeout(tm);"]],
+};
+if (BREAK && !BREAKS[BREAK] && !HTML_BREAKS[BREAK]) { console.log('unknown BREAK ' + BREAK); process.exit(2); }
+let jsServed = JS, htmlServed = HTML;
+if (BREAK && HTML_BREAKS[BREAK]) { for (const [a, z] of HTML_BREAKS[BREAK]) { const b4 = htmlServed; htmlServed = htmlServed.replace(a, z); if (htmlServed === b4) { console.log(`BREAK ${BREAK} did not apply: ${a.slice(0, 70)}`); process.exit(2); } } console.log(`BREAK applied to the loader (pattern found): ${BREAK}`); }
+else if (BREAK) { for (const [a, z] of BREAKS[BREAK]) { const b4 = jsServed; jsServed = jsServed.replace(a, z); if (jsServed === b4) { console.log(`BREAK ${BREAK} did not apply: ${a.slice(0, 70)}`); process.exit(2); } } console.log(`BREAK applied (pattern found): ${BREAK}`); }
 if (BREAK === 'budget-over') BUDGET.module = Math.min(BUDGET.module, Buffer.byteLength(JS) + 1000);   // the padded module must exceed a cap set 1,000 B above the real one
 let pass = 0, fail = 0; const ok = (name, cond, info) => { if (cond) pass++; else { fail++; console.log('FAIL', name, info !== undefined ? JSON.stringify(info).slice(0, 400) : ''); } };
 
@@ -61,8 +68,9 @@ async function page(opts = {}) {
   await p.route(/fonts\.googleapis|fonts\.gstatic|workers\.dev|storage\.googleapis|noaa\.gov/, r => r.abort());
   let js = opts.js || jsServed; const over = opts.dataOver ? Buffer.from(opts.dataOver) : null;
   if (over && !opts.keepPin) js = js.replace(A.sha256, sha256(over)).replace(`"${A.file}",${A.bytes},`, `"${A.file}",${over.length},`);
-  await p.route(/signals\.html(\?|$)/, r => r.fulfill({ contentType: 'text/html', body: HTML.replace(/(s\.src='signals-solar\.js\?v=[^']+';s\.integrity=')[^']+'/, `$1${sri(js)}'`) }));
-  await p.route(/signals-solar\.js(\?|$)/, r => { log.mod++; log.bytes.mod = Buffer.byteLength(js); r.fulfill({ contentType: 'application/javascript', body: js }); });
+  await p.route(/signals\.html(\?|$)/, r => r.fulfill({ contentType: 'text/html', body: htmlServed.replace(/(s\.src='signals-solar\.js\?v=[^']+';s\.integrity=')[^']+'/, `$1${sri(js)}'`) }));
+  await p.route(/signals-solar\.js(\?|$)/, async r => { log.mod++; log.bytes.mod = Buffer.byteLength(js); if (opts.hold) await opts.hold;
+    try { await r.fulfill({ contentType: 'application/javascript', body: js }); } catch (e) { log.modFulfil = String(e.message).slice(0, 80); } });
   await p.route(/assets\/signals\/solar\//, async r => { log.a++; log.reqs++; const n = log.reqs;
     if (opts.netFailFirst && n === 1) return r.abort('failed');
     if (opts.http) return r.fulfill({ status: opts.http, body: 'unavailable' });
@@ -97,7 +105,8 @@ const paths = p => p.evaluate(() => Object.fromEntries([...document.querySelecto
     for (const [name, re] of [['B-only ladder', /They apply to XRS-B \(0\.1–0\.8 nm\) only, never to XRS-A/], ['level not a flare', /it is not a separate flare/],
       ['not 1 AU', /Not normalised to 1 AU/], ['integrated', /Integrated over the band/], ['not a spectrum', /Not a spectrum/], ['not live', /Not live: a fixed historical replay/],
       ['pre-2017', /not comparable to pre-2017 GOES values/], ['end threshold', /not the end of all emission/], ['good flag caveat', /not proof of perfect accuracy/],
-      ['GOES-19 in Sources only', /described in Sources and not drawn here/], ['credit', /NOAA NCEI/], ['rights', /redistributed and used without restriction/],
+      ['GOES-19 in Sources only', /described in Sources and not drawn here/], ['cross-check range', /0\.974–0\.998 times GOES-19’s \(median 0\.988\)/],
+      ['proton caveat', /no dark-radiation correction for proton contamination during solar energetic particle events/], ['pre-2017 is XRS-A', /XRS-A \(0\.05–0\.4 nm\) is not comparable to pre-2017 GOES values/], ['credit', /NOAA NCEI/], ['rights', /redistributed and used without restriction/],
       ['units', /W m⁻²/], ['spacecraft named', /GOES-18/]]) ok('2 wording: ' + name, re.test(txt), name);
     ok('2 wording: never "primary" for the spacecraft', !/primary/i.test(txt));
     ok('2 wording: no XRS-A level/class', !/XRS-A (level|class)/.test(txt));
@@ -179,6 +188,27 @@ const paths = p => p.evaluate(() => Object.fromEntries([...document.querySelecto
     ok('15a no horizontal overflow at 390 px', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     const boxes = await p.evaluate(() => [...document.querySelectorAll('#sx-svg text')].filter(t => /^(M1\.4|C6\.8)/.test(t.textContent)).map(t => { const r = t.getBBox(); return [r.x, r.x + r.width]; }));
     ok('15b M1.4 and C6.8 labels apart', boxes.length === 2 && boxes[0][1] < boxes[1][0], boxes); await b.close(); }
+
+  // 16. (r1) leave while the module itself is pending; release it before / after the return; then a fresh Open must work
+  for (const when of ['before-return', 'after-return']) {
+    let release; const hold = new Promise(z => { release = z; });
+    const { b, p, log, errs } = await page({ hold }); try {
+      await p.click('#sx-open'); await p.waitForTimeout(300);
+      ok(`16a ${when}: module requested, still pending`, log.mod === 1 && log.a === 0 && await p.evaluate(() => !window.__sgSolar), log);
+      await p.evaluate(() => dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
+      const ui = () => p.evaluate(() => ({ dis: document.getElementById('sx-open').disabled, hid: document.getElementById('sx-open').hidden, txt: document.getElementById('sx-open').textContent,
+        st: document.getElementById('sx-status').textContent, view: document.getElementById('sx-view').hidden && document.getElementById('sx-view').innerHTML === '',
+        state: window.__sgSolarState ? window.__sgSolarState.state : 'no module' }));
+      const u0 = await ui(); ok(`16b ${when}: leaving retires the pending open (button usable, truthful status)`, !u0.dis && !u0.hid && /^Show the X-ray record/.test(u0.txt) && /Stopped when you left/.test(u0.st) && u0.view, u0);
+      if (when === 'before-return') { release(); await p.waitForTimeout(1500); await p.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }))); }
+      else { await p.evaluate(() => dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true }))); release(); }
+      await p.waitForTimeout(2000);
+      const u1 = await ui(); ok(`16c ${when}: the late module neither fetches data nor shows the panel`, log.a === 0 && u1.view && u1.state !== 'ready' && u1.state !== 'loading' && !u1.dis && !u1.hid, [u1, log.a]);
+      const before = log.mod; await p.click('#sx-open'); await settle(p); const s = await St(p);
+      ok(`16d ${when}: a fresh Open after return works`, s.state === 'ready' && log.a === 1 && (await p.evaluate(() => !document.getElementById('sx-view').hidden)), [s, log.a, log.mod - before]);
+      ok(`16e ${when}: no page errors`, errs.length === 0, errs);
+    } catch (e) { ok(`16 ${when} block completed`, false, String(e.message).slice(0, 200)); }
+    await b.close(); }
 
   console.log(`signals-solar-ui: ${pass} passed, ${fail} failed${BREAK ? ' (BREAK ' + BREAK + ')' : ''}`);
   process.exit(fail ? 1 : 0);

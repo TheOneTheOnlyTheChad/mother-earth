@@ -27,7 +27,7 @@
 | Builder `--check` (with the module block) | 2 files byte-identical |
 | Builder breaks `BREAK=sig4`, `BREAK=class-from-rounded` | both stop the build |
 | `test_build_solar.py` | **32/32** |
-| Page suite `signals-solar-ui` | **63/63**; **23/23** deliberate breaks fail it (§5) |
+| Page suite `signals-solar-ui` | **63/63**; **21/21** page mutations fail it (§5), plus the 2 builder controls above *(corrected in r1: this line first said 23 page breaks)* |
 | Shared dependencies: `signals-ui` · `signals-sound-ui` · `signals-animals-ui` · `signals-seismic-ui` · `signals-seismic-targeted` · `signals-nav` | **66/66 · 86/86 · 108/108 · 71/71 · 53/53 · 3,886/0** (§6) |
 | SRI checks, sections 4, 5, 6 and 10 | all OK |
 
@@ -36,7 +36,7 @@
 ## 1. Chad's go and GPT's recheck
 
 - **Chad (3 Dec, his own lines):** "GPT assessment rev 2 PASS; R1 and R2 closed. Go: build the section 10 branch preview using the recommended D1–D5: GOES-18 science-quality data; 11 Nov 2025, 08:00–12:00 UTC; both bands; five flare markers; GOES-19 documented in Sources only; imagery later. Use the existing retained inputs and revised display/lifecycle contract. Correct "up to 8" to "up to 9 significant figures." Measure actual module and first-open bytes. Run the feature and affected shared-dependency checks. No blanket sweep or automatic Animals pin extension. Return the exact preview commit and evidence for GPT review. No merge, deployment or hub change."
-- **GPT's rev 2 recheck (PASS)** was relayed by Chad in chat. No file copy was received, so none is filed; one can be filed at the RC if GPT saves one.
+- **GPT's rev 2 recheck (PASS)** *(corrected in r1)*: GPT had saved it, `SIGNALS-SECTION10-ASSESSMENT-REV2-RECHECK-2026-12-03.md` (6,876 B, `2c1f46a2…0ec6`); it is filed unchanged with r1 as `reviews/2026-12-03-signals-section10-assessment-rev2-recheck-gpt.md`.
 
 ## 2. Inputs
 
@@ -139,8 +139,7 @@
 - **Environment note:** the first runs of the sound, animal-calls and seismic suites stopped at `require('pngjs')`, which was missing from this workspace. `pngjs` was added to the test tooling folder (not the repository), and those four suites were run again. The logs are from the second runs.
 - **Not run:** `animals-tab-ui`.
   - This environment lacks `globe.gl@2.45.0`, so the suite stops before any check (no log kept).
-  - Its preservation pins list the exact changed files of each past Signals release. They will not include section 10's files until the RC's narrow pin step, which was not done here (Chad: "no automatic Animals pin extension").
-  - Expect its Signals pins to fail on this branch until then. This is a carried, disclosed failure, not a regression in Animals.
+  - Its historical preservation pins list the exact changed files of past Signals releases, so expect pin mismatches against this branch. That is a carried, disclosed condition, not a regression in Animals. *(Corrected in r1: no Animals pin step is planned for the RC; the standing rule does not require one.)*
 - **Not run (unaffected):** the hub, other pages' suites and a whole-site sweep.
 
 ## 7. Evidence
@@ -157,4 +156,4 @@ The rev 2 measurement script and trial stay on the Mac (`_source-data/signals-go
 
 - Chad: the module and first-open caps (proposed 30,000 / 50,000 B).
 - Before freezing: recheck NOAA's server bytes and version for the three files (the ReadMe's 18 Dec re-release note) and record the date.
-- The Animals pin step, the frozen manifest and the pinned live verifier, at the RC as usual.
+- The frozen manifest and the pinned live verifier, at the RC as usual. *(Corrected in r1: no Animals pin step.)*

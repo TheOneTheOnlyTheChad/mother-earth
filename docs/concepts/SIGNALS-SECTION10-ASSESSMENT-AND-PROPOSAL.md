@@ -292,7 +292,7 @@ Section 10 reuses the **section 6 lifecycle contract** as released in `signals-s
 
 ### 8.5 Text everywhere
 
-- "GOES-18", never "primary"; "Historical replay: 11 Nov 2025"; "integrated over the band", not a spectrum; "received at the spacecraft, not normalised to 1 AU"; "not comparable to pre-2017 GOES values without adjustment".
+- "GOES-18", never "primary"; "Historical replay: 11 Nov 2025"; "integrated over the band", not a spectrum; "received at the spacecraft, not normalised to 1 AU"; "XRS-A not comparable to pre-2017 GOES values without adjustment".
 - **Accessibility:** the text table (240 rows, downsampled view with the full table available) keeps the panel usable without graphics.
 - **No audio** in this chunk. A sonification would be a parameter-to-sound mapping, which the spec separates from recordings; it is left as a later idea, not proposed.
 

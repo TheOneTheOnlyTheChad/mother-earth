@@ -1008,7 +1008,7 @@ Common to all six: **licence CC BY 4.0**; **commercial use: with attribution** (
 - **Built:** by `phase1/signals/build_solar.py` (strict; `--check` reproduces both files and the module data block byte for byte; tests `phase1/signals/test_build_solar.py`), into `assets/signals/solar/`:
   - `goes18-xrs-20251111T0800-240m-R1.json`: 16,255 B, `119e0586557610016713a3cae954c35ce625b41e502a9bb966dfc25270cd35ca` (loaded on Open).
   - `SOURCE.json`: a record, not read by the page.
-- **Limits:** a good flag is NOAA's processing status, not proof of accuracy; electron contamination estimated and removed; no dark-radiation correction in solar energetic particle events; XRS-A not comparable to pre-2017 GOES without adjustment; flare end is NOAA's threshold. The ReadMe (16 Nov 2026) lists v2-2-2 as initially released 6 Oct 2026 with a re-release on 18 Dec 2026.
+- **Limits:** a good flag is NOAA's processing status, not proof of accuracy; electron contamination estimated and removed; no dark-radiation correction for proton contamination during solar energetic particle events; XRS-A not comparable to pre-2017 GOES without adjustment; flare end is NOAA's threshold. The ReadMe (16 Nov 2026) lists v2-2-2 as initially released 6 Oct 2026 with a re-release on 18 Dec 2026.
 - **Coverage:** four hours from one spacecraft for one event; not live; no solar imagery yet (a later, separate step).
 - **Review cadence:** before any release freeze or rebuild, recheck the server's bytes and data version for the three files and record the date; then once a year.
 - **Not used:** SWPC real-time JSON (operational product); GOES-16/17; the flare-report CSV (read, not retained); imagery; any account.

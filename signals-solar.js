@@ -23,7 +23,7 @@ const CARD = [
   ['Quantity', 'Corrected irradiance in W m⁻²: NOAA’s observed value minus its estimate of electron contamination, as received at GOES-18. Not normalised to 1 AU (the file’s 1-AU factor here is 0.980). True physical units, without the old “SWPC scaling factor”.'],
   ['Encoding', 'Every value is the shortest decimal (up to 9 significant figures) that reads back as the file’s own 32-bit number. The XRS-B level of each minute was computed by Mother Earth’s builder from that exact value and truncated (NOAA’s rule); this page never recomputes it from a rounded readout.'],
   ['Flares', 'Start, peak and end times and the classes M1.4, C6.8 and X5.1 are NOAA’s flare-detection algorithm’s, copied verbatim. “End” is NOAA’s threshold: XRS-B halfway back to the pre-flare background, not the end of all emission.'],
-  ['Cross-check', 'GOES-19 measured the same minutes: its XRS-B is within about 2 % of GOES-18’s (median ratio 0.988), with the same peak minute. It is described in Sources and not drawn here.'],
+  ['Cross-check', 'GOES-19 measured the same minutes: minute by minute, GOES-18’s XRS-B is 0.974–0.998 times GOES-19’s (median 0.988), so the two differ by up to about 2.6 %, with the same peak minute. That is a consistency check between two instruments with shared processing, not a measure of absolute accuracy. It is described in Sources and not drawn here.'],
   ['Rights', 'Each NOAA file states: “These data may be redistributed and used without restriction.” Display, readouts and tables by Mother Earth; no NOAA endorsement implied.'],
   ['References', 'Woods et al. (2024), GOES-R Series X-Ray Sensor (XRS): 1. Design and Pre-Flight Calibration, doi:10.1029/2024JA032925; Machol et al. (2026), 2. On-Orbit Measurements and Calibrations, doi:10.1029/2026JA035181.']];
 
@@ -173,8 +173,8 @@ function build() {
 <details class="sg-about"><summary>What this is, and what it isn’t</summary><ul>
 <li><b>It is</b> four hours of X-ray irradiance measured by GOES-18 as the Sun produced an X5.1 flare, with NOAA’s own quality fields and flare list.</li>
 <li><b>Integrated over the band</b>: each line is the total in its wavelength band, not a spectrum. The bands, as frequencies, are 3.75 × 10¹⁷–3.0 × 10¹⁸ Hz (XRS-B) and 7.5 × 10¹⁷–6.0 × 10¹⁸ Hz (XRS-A).</li>
-<li><b>Received at the spacecraft</b>, not normalised to 1 AU, and not comparable to pre-2017 GOES values without adjustment.</li>
-<li><b>Quality</b>: NOAA flags all 480 values here good. A good flag is NOAA’s processing status, not proof of perfect accuracy. Electron contamination has been estimated and removed; there is no correction for solar energetic particle events. Minutes where a second or more was dropped (for example a particle spike) are kept, and the readout says so.</li>
+<li><b>Received at the spacecraft</b>, not normalised to 1 AU. XRS-A (0.05–0.4 nm) is not comparable to pre-2017 GOES values without adjustment (GOES-R XRS-A reads about 1.41 times GOES-15’s); NOAA reports no such discrepancy for XRS-B.</li>
+<li><b>Quality</b>: NOAA flags all 480 values here good. A good flag is NOAA’s processing status, not proof of perfect accuracy. Electron contamination has been estimated and removed; there is no dark-radiation correction for proton contamination during solar energetic particle events. Minutes where a second or more was dropped (for example a particle spike) are kept, and the readout says so.</li>
 <li><b>Not live</b>: a fixed historical replay, 11 November 2025. Today’s values differ, and NOAA’s real-time values are a different (operational) product.</li></ul>
 <dl class="sg-card">${CARD.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl></details>`;
   $('sx-svg').addEventListener('keydown', onKey); $('sx-svg').addEventListener('pointerdown', onPointer);
