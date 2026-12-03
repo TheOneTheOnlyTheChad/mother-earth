@@ -1,11 +1,11 @@
 # SIGNALS programme checklist
 
-**Rev 10, 2 Dec 2026** (section 6 closed out; rev 9 was section 6 live; rev 8 was the release candidate; rev 7 was preview r1; rev 6 was the first preview; rev 5 was assessment rev 2; rev 4 was assessment rev 1; rev 3 was the section 5 close-out; rev 2 was the section 4 close-out, rev 1 the section 3 close-out). Statuses: done, closed, deferred, remaining, carried.
+**Rev 11, 3 Dec 2026** (section 10 live and closed out; the section 10 assessment, preview, RC and release rows were updated in place during the thread; rev 10 was the section 6 close-out; rev 9 section 6 live; rev 8 its release candidate; rev 7 its preview r1; rev 6 its first preview; rev 5 its assessment rev 2; rev 4 its assessment rev 1; rev 3 the section 5 close-out; rev 2 the section 4 close-out; rev 1 the section 3 close-out). Statuses: done, closed, deferred, remaining, carried.
 
 - Spec: `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md` (GPT, rev 1, filed unchanged).
 - Scope and order: `docs/concepts/SIGNALS-SCOPE-AND-SEQUENCE.md`.
-- Live releases: section 3 `reviews/2026-12-01-signals-release-record.md` (merge `2dc0942` of `c7a4016`); section 4 `reviews/2026-12-01-signals-sound-release-record.md` (merge `7e2cc53` of `437a362`); **section 5 `reviews/2026-12-02-signals-animals-release-record.md` (merge `42fe011` of `302a370`)**.
-- Current handover: `reviews/2026-12-02-signals-handover-after-section5.md` (Project `claude/HANDOVER-SIGNALS.md`).
+- Live releases: section 3 `reviews/2026-12-01-signals-release-record.md` (merge `2dc0942` of `c7a4016`); section 4 `reviews/2026-12-01-signals-sound-release-record.md` (merge `7e2cc53` of `437a362`); section 5 `reviews/2026-12-02-signals-animals-release-record.md` (merge `42fe011` of `302a370`); section 6 `reviews/2026-12-02-signals-seismic-release-record.md` (merge `6b6ec58` of `6aa7ce4`); **section 10 `reviews/2026-12-03-signals-solar-release-record.md` (merge `112731a` of `ece7f0f`)**.
+- Current handover: `reviews/2026-12-03-signals-handover-after-section10.md` (Project `claude/HANDOVER-SIGNALS.md`). *(Until rev 11 this line still named the section 5 handover; the section 6 close-out missed it.)*
 
 ## Section 3 — Ocean swell (first chunk, with the shared shell)
 
@@ -92,6 +92,29 @@
 | E18 | Second engine, phones, Safari/iOS, screen readers, bfcache | **deferred** | release record §4 |
 | E4 | Authentication: EarthScope dataselect needs an account from 15 Dec 2026 (not a feature deadline; the build uses retained bytes; the anonymous AWS route may remain) | carried | assessment §3 |
 
+## Section 10 — Solar frequencies (GOES-18 X-rays, 11 Nov 2025 X5.1)
+
+| # | Item | Status | Record |
+|---|---|---|---|
+| X0 | Chad's go: docs-only assessment; download approved at the Mac ("yes download"); 4 files retained in Mac `_source-data/signals-goes/` (`SHA256SUMS`, `fetch-log.json`, `CHECKPOINTS.md`); the flare-report CSV not retained (saved as .xlsx) | done | assessment §2 |
+| X1 | Assessment rev 1 (`dcd2df8`) → GPT feasibility PASS, proposal REVISE R1 (encoding/classification), R2 (quality, markers, lifecycle) → rev 2 (`3a1f4e9`; check script, results and trial derivative in `_source-data/signals-goes/check-rev2/`) → GPT PASS | done | `docs/concepts/SIGNALS-SECTION10-ASSESSMENT-AND-PROPOSAL.md` rev 2; `reviews/2026-12-03-signals-section10-assessment-review-gpt.md` (`9999cb79…86cd`), `…-assessment-rev2-recheck-gpt.md` (`2c1f46a2…0ec6`) |
+| X2 | Decisions D1–D5 (Chad's build go, GPT's recommendations): GOES-18 science-quality v2-2-2; 11 Nov 2025 08:00–12:00 UTC; both bands, B-only ladder; five markers; GOES-19 in Sources only; imagery later | done | STATUS 3 Dec |
+| X3 | Branch preview `f2dacab` → GPT REVISE R1 (loader did not own the pending module after leave), C1 wording, P1 (no Animals RC pin step), E1 (21 page + 2 builder mutations), E2 | done | `reviews/2026-12-03-signals-solar-ui-preview.md`; `…-ui-preview-review-gpt.md` (`3c29f568…f3a`) |
+| X4 | Preview r1 `048040c` (loader owns its generation; test 16; 23 page + 2 builder mutations) → GPT PASS | done | `reviews/2026-12-03-signals-solar-ui-preview-r1.md`; `…-ui-preview-r1-recheck-gpt.md` (`1199df05…25c2bd`) |
+| X5 | Pre-freeze NOAA recheck (10:18:53 UTC): three files byte-identical, v2-2-2 only, ReadMe unchanged | done | `reviews/evidence/2026-12-03-signals-solar-rc/noaa-recheck-2026-12-03.json` |
+| X6 | Release candidate `ece7f0f` (payload `2148dcd`): 106-path manifest, pinned verifier, focused frozen-tree checks → GPT final RC **PASS, completed before release; filed unchanged afterwards at close-out** | done | `reviews/2026-12-03-signals-solar-release-rc.md`; `…-release-rc-review-gpt.md` (`cdf136c1…e935`) |
+| X7 | Caps: module 30,000 B (released 24,991), first open 50,000 B (released 41,246, 2 requests) | done: accepted by Chad | REGISTER; suite budget comment |
+| X8 | Chad's Approve line on `ece7f0f`; merge `112731a` (tree equal, checked before push); pushed 10:33:43 UTC; pinned verifier 106/106 twice (both full reports filed); live functional check | **done, live** | `reviews/2026-12-03-signals-solar-release-record.md`; `…-live-verify-report-run1.json`, `…-run2.json` |
+| X9 | GPT's review of both saved live reports against the frozen manifest: consistent 106/106 (relayed by Chad; no file). A review of Claude's evidence, not an independent live check | done | release record §5 |
+| X10 | Close-out: re-verified 106/106 (10:52:41–10:53:28 UTC, report filed); hub 0.6.25; records, Mac mirror, cleanup, handover | done (rev 11) | `reviews/2026-12-03-signals-handover-after-section10.md` |
+| X11 | Independent GPT live check | **not done** (optional) | — |
+| X12 | Real bfcache (R1 tested with synthetic events only), Safari/iOS, phones, screen readers, second engine | **deferred** | release record §5 |
+| X13 | `animals-tab-ui` not run (`globe.gl` missing in that workspace); its historical Signals preservation pins are expected to mismatch; no pin step (standing rule) | **carried** | preview record §6 |
+| X14 | `nine-markers` mutation: detected (20 assertions), then a harness error; not a clean completed run | **carried** (test debt) | r1 record §5 |
+| X15 | NOAA lists a same-version v2-2-2 re-release on 18 Dec 2026; recheck the server's bytes before any rebuild, then yearly | **carried** | REGISTER |
+| X16 | Science limits shown on the page and in Sources: a good flag is processing status, not accuracy; electron estimate removed, no dark-radiation correction for proton contamination; XRS-A not comparable to pre-2017 GOES; flare end is NOAA's threshold; GOES-19 agreement is consistency, not accuracy | **carried** | Sources `#signals-solar` |
+| X17 | Solar imagery pairing (D5, e.g. GOES-18 SUVI, verified time overlap) | **deferred** (a separate later step, on Chad's go) | assessment §10 |
+
 ## Programme sections (each chunk: assess → proposal → GPT → Chad's go → preview → GPT → RC → Chad's Approve line → release → records)
 
 | § | Section | Status |
@@ -100,12 +123,12 @@
 | 4 | Underwater sound | **done, live** (S0–S9): merge `7e2cc53` of `437a362` |
 | 5 | Animal calls | **done, live** (A0–A9): merge `42fe011` of `302a370` |
 | 6 | Seismic frequencies | **done, live, closed out** (E0–E16): merge `6b6ec58` of `6aa7ce4`; E13–E14 carried; E17 optional; E18 deferred |
-| 1 | Electromagnetic bands | remaining (§10 taken first by Chad's go of 3 Dec 2026) |
-| 10 | Solar frequencies | **live** (3 Dec 2026): merge `112731a` of candidate `ece7f0f` on Chad's Approve line; GOES-18 science-quality XRS 1-minute v2-2-2, 11 Nov 2025 08:00–12:00 UTC, both bands, five flare markers, GOES-19 in Sources only; caps 30,000 / 50,000 B accepted; verified 106/106 live twice; record `reviews/2026-12-03-signals-solar-release-record.md`; imagery (D5) a later separate step |
+| 1 | Electromagnetic bands | remaining — **GPT's next recommendation (3 Dec close-out):** on Chad's go, a bounded docs-only assessment of one Cape Town-area band comparison using real dated products (access, rights, bands, registration, masks, calibration, measured costs); no build |
+| 10 | Solar frequencies | **done, live, closed out** (X0–X10): merge `112731a` of `ece7f0f`; X11 optional; X12 deferred; X13–X16 carried; X17 imagery deferred |
 | 2 | Spectral fingerprints | remaining |
 | 8 | Schumann resonances | remaining |
 | 7, 9, 11, 12A, 12B | Infrasound; magnetic field/ionosphere; human-made radio; radio astronomy; gravitational waves | remaining (independent proposals) |
 
 GPT's recommended sequence after section 4 (1 Dec; each only on Chad's go, each a separate proposal): §5 animal calls; §6 earthquake replay; §§1/10 imagery bands or GOES; §§2/8 reference spectra and Schumann resonances; the rest stay independent proposals. Preserve all twelve catalogue names and keep 12A/12B separate.
 
-Animals stays parked pending the IUCN Red List 2026-2 update (3 Dec). Sun B (IS☉IS) stays private. Neither was touched in sections 3–5.
+Animals stays parked pending the IUCN Red List 2026-2 update (3 Dec). Sun B (IS☉IS) stays private. Neither was touched in sections 3–6 or 10. Watkins (section 5 cuts): Chad's application sent 3 Dec 05:42 SAST; reply pending; no permission assumed.

@@ -9,7 +9,7 @@
   - assessment rev 1 REVISE, then rev 2 PASS;
   - preview `f2dacab` REVISE (R1), then r1 `048040c` PASS (`reviews/2026-12-03-signals-solar-ui-preview-r1-recheck-gpt.md`, `1199df05…25c2bd`);
   - RC `ece7f0f` returned for GPT's final review (`reviews/2026-12-03-signals-solar-release-rc.md`).
-  - **No GPT final RC review was relayed before Chad's Approve line, so none is filed.**
+  - ~~No GPT final RC review was relayed before Chad's Approve line, so none is filed.~~ **Corrected at close-out (3 Dec):** GPT's final RC review (**PASS** on `ece7f0f`) was completed and saved **before** the release. It had not been relayed for filing at approval time, so it was **filed afterwards**, unchanged, at close-out: `reviews/2026-12-03-signals-solar-release-rc-review-gpt.md`, 8,482 B, sha256 `cdf136c1f8f4cf60ec9b55fc5fbadfc288d23eafa08aac86aa82dd5085e2e935`, equal to the Mac original.
 
 ## 2. Release
 
@@ -55,7 +55,7 @@ The verifier was fetched from the live site and its sha256 checked in the page (
 
 ## 5. Limits carried forward
 
-- **Live checks are Claude's.** GPT has not checked this release live.
+- **Live checks are Claude's.** After release GPT checked both saved full reports and their hashes against the frozen manifest; each records 106/106 consistently (relayed by Chad at close-out). That is GPT's review of Claude's evidence, **not** an independent GPT live-site check.
 - **Not run:**
   - real bfcache, Safari/iOS and screen-reader checks;
   - `animals-tab-ui` (its historical Signals pins are expected to mismatch, and there is no Animals pin step, per Chad's rule).
@@ -63,3 +63,20 @@ The verifier was fetched from the live site and its sha256 checked in the page (
 - **Still to do:**
   - imagery pairing (D5), a later separate step;
   - the merged `signals-solar-ui` branch and the Mac `_review/` packets, handled at close-out under the usual rules.
+
+## 6. Close-out addendum (3 Dec 2026)
+
+- **Reviewed = approved = merged = deployed:**
+  - GPT's final RC PASS and Chad's Approve line name `ece7f0f75c2b1ebe3733cba4f136ddb246fb11ec`.
+  - The release merge `112731a` has tree `640015fe498d1254572046fbda3e0860bdfe6531`, equal to the candidate's.
+  - The live site serves the manifest's 106 files.
+- **Live re-check at close-out, after the page settled:**
+  - pinned verifier (sha checked in the page) at 10:52:41.403–10:53:28.724 UTC (12:52:41–12:53:28 SAST);
+  - manifest first (200, 16,722 B, `66390187…0c45`), then every file's status, bytes and sha256;
+  - result **106/106**, bad none.
+  - Full report filed: `reviews/evidence/2026-12-03-signals-solar-live-verify-report-closeout.json` (16,889 B, `3bb04362…561e`).
+- **Hub:** `collector_version` **0.6.25** (read 10:52:42 UTC), **untouched** by this release.
+- **GPT's final RC review** is filed unchanged at close-out (§1 correction).
+- **GPT has checked both saved release reports** against the frozen manifest (§5). That is a review of Claude's evidence, not a live check.
+- **Rollback:** unchanged (§4).
+- **Carried, not resolved:** §5, and checklist X11–X17 (`docs/concepts/SIGNALS-CHECKLIST.md` rev 11).
