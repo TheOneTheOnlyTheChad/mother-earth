@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 3 Dec 2026
 
+## 3 Dec 18:42:35 UTC (clock reading) — **SIGNALS section 1 close-out: sync and cleanup results** (records only)
+- **Mac mirror** (at main `0df5718`): 55 files synced (45 missing, 10 changed); the 10 old copies were preserved first, then pruned as byte-identical git blobs (2,520,247 B). All **3,027 tracked files** equal byte for byte. `_sync-preserved/`: 103 unique files, 6,436,355 B. Source data `_source-data/signals-landsat/` 15/15 OK.
+- **Project:** handover `claude/HANDOVER-SIGNALS.md` replaced in place (section 10 handover superseded), checklist rev 24 and release record updated; all three equal the repo files by sha. Size 1,699,401 → 1,686,608 / 2,000,000 B.
+- **Container:** no worktrees; `/tmp` scratch, transfer outputs and the test kit removed; working tree clean. The claude-science `results/` (assessment run records) kept.
+- **GPT's folder** was left for GPT's own close-out.
+
 ## 3 Dec 18:40:27 UTC (clock reading) — **SIGNALS section 1 closed out; handover written** (records only)
 - Identity recorded separately (release record §7): payload `25e67bb` = approved `272413f` = merge `049d1a3` (tree `b0f8df95…`) = main `1c4bf52` on all 133 served paths. Pins: manifest `61bffef2…`, verifier `da35dd60…`, report `11e1b2a0…` (reconstruction, noted). Hub 0.6.25 untouched, fresh read 18:33:48 UTC.
 - Cleanup: 3 section 1 branches deleted (GitHub and local; tips in main); Mac Downloads 7 files / 82,666,619 B; `_sync-preserved` 24 files / 8,272,028 B (103 unique kept); Project 5 superseded section 1 docs removed (before 1,699,401 / 2,000,000 B).
