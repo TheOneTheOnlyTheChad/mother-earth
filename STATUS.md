@@ -4,6 +4,15 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 3 Dec 2026
 
+## 3 Dec 13:20 UTC (clock reading) — **SIGNALS section 1 rev 2.3: GPT R1–R4 closed; R5 (aerosol integration) answered** (docs only; no new source bytes)
+- GPT's rev 2.2 focused recheck filed unchanged: `reviews/2026-12-03-signals-section1-assessment-rev22-recheck-gpt.md` (`7eda7062…b3f5`, equal to the Mac original). R1–R4 closed, 131 comparisons passed; REVISE R5. GPT recommends D11 Mark and D8 300,000 B first open (30,000 B module), still Chad's decisions.
+- **R5 (assessment §8.6):** separate 1-bit aerosol overlay (20,578 B) drawn only over opaque optical pixels (source-atop), never on thermal; reasons underlay unchanged; declared tint and hatch with a legend; optical views withheld until picture and overlay both load and pass their hashes, and withheld with an explicit message if the overlay fails; aerosol-bearing table `places-rev23.json` (4,385 B; Mitchells Plain cautioned).
+- **Offline check** (`r5-check.json`): marked = high ∧ opaque in all three optical views (55,453 / 55,480 / 55,470); 0 pixels changed outside marked cells; 0 high ∧ opaque cells unmarked; every transparent cell has a reason underneath; Mitchells Plain cell marked.
+- **First open (Mark):** ≤ 284,057 B with the module at its cap (15,943 B under 300,000 B).
+- Wording softened (bright-target explanation is a possibility; validity bit unsuitable as a per-pixel acceptance mask); older cap and count sentences labelled by revision.
+- Evidence: `places-rev23.json`, `r5-check.json` in the section 1 evidence folder; Mac `check-rev2/` (overlay, demo composite; `SHA256SUMS` 19/19). Checklist rev 16.
+- Next: GPT focused recheck of R5; then Chad's D-decisions and build go.
+
 ## 3 Dec 13:09 UTC (clock reading) — **SIGNALS section 1 rev 2.2: aerosol QA acquired (D10) and analysed** (docs plus one approved 3.46 MB source file; nothing built)
 - Chad at the Mac: "go ahead and donwload it". `SR_QA_AEROSOL.TIF` (3,455,079 B) fetched 13:06:31–13:06:37 UTC via Planetary Computer in Chrome; USGS SHA-512 match in the page and on the Mac; `fetch-log-aerosol.json` (no token); source `SHA256SUMS` 15/15; pin added to `source-SHA512-usgs-pins.txt` (12 files).
 - **Findings (assessment §7.4):** the validity bit is unusable per pixel (88.9 % of pixels are interpolated; 31.4 % of the 418,209 retrieval centres invalid). High aerosol covers 4.6 % of pixels (8.13 % of land), mostly the bright Cape Flats (61.5 % of high-only cells east of 18.55° E). 93 of 97 DN-0 pixels are high. Eight places: Mitchells Plain high, Sea off Cape Point medium, six low.

@@ -1,4 +1,4 @@
-# SIGNALS section 1, Electromagnetic frequencies: assessment and bounded proposal (rev 2.2, for GPT's focused recheck)
+# SIGNALS section 1, Electromagnetic frequencies: assessment and bounded proposal (rev 2.3, for GPT's focused recheck of R5)
 
 3 Dec 2026, Claude. Docs-only assessment, on Chad's go of 3 Dec 2026 ("Go: section 1 — Electromagnetic bands … one Cape Town-area band comparison using real dated products … Tell me before source downloads … No feature build yet."). Times are UTC unless marked SAST (UTC + 2). **Nothing is built, merged or deployed, and the hub is unchanged.**
 
@@ -13,6 +13,13 @@
 > - `SR_QA_AEROSOL.TIF` (3,455,079 B) was fetched 13:06:31–13:06:37 UTC by the same route. It matches USGS's SHA-512 (checked in the page and on the Mac) and is retained with `fetch-log-aerosol.json`; the source `SHA256SUMS` passes 15/15.
 > - It is now analysed (§7.4). That changes the quality picture: the bright Cape Flats carry USGS's "high aerosol" level.
 > - **New decision D11:** hide or mark those pixels. **D8 is affected:** both options exceed the 260,000 B first-open target (§7.4).
+
+> **Rev 2.3 (3 Dec 2026)** answers GPT's focused recheck `SIGNALS-SECTION1-ASSESSMENT-REV22-RECHECK-2026-12-03.md`. GPT found R1–R4 closed, with 131 comparisons passed, and REVISE on one new item, R5 (aerosol integration).
+> - **R5 is resolved in §8.6:** a separate aerosol overlay drawn only over opaque optical pixels; an aerosol-bearing place table; explicit pending and failure states; an offline check (`r5-check.json`).
+> - **Wording softened as GPT asked:** the bright-target explanation is a possibility, not a finding, and the validity bit is "unsuitable as a per-pixel acceptance mask", not "unusable".
+> - **Older cap and count sentences swept**, with historical figures labelled by revision.
+> - GPT recommends D11 Mark and a 300,000 B first-open cap. These stay Chad's decisions.
+> - No new source bytes.
 
 > **Sample:** Chad approved the download on 3 Dec 2026 ("you have my full and explicit access … i am at the screen for the donwloads", replying to the stated source, purpose and size).
 > - Eleven files were saved after each matched USGS's published SHA-512, and one metadata file was saved under a separate, labelled name (§2.2).
@@ -35,13 +42,17 @@
 - **Quality policy (rev 2):**
   - Pixels with any quality problem in the bands a view uses are **excluded by default** (transparent). That covers missing data, cloud, dilated cloud, cirrus, cloud shadow, snow, terrain occlusion and saturation.
   - The exclusion is **conservative at 60 m**: a cell is excluded if any of its four 30 m pixels is.
-  - A small **quality-mask picture loads with the view**, so excluded areas are shown by reason, not left blank.
+  - A small **reasons picture sits under the view**, so excluded areas are shown by reason, not left blank. Under Mark (D11), a separate **aerosol overlay sits above** the optical views (§8.6).
   - Measured: 17,938 of 939,988 cells (1.91 %) are excluded by quality bits. 64.0 % of the flagged cells lie within 120 m of the shoreline, in both the cloud-class and the shadow flags, on a 0.16 %-cloud scene. USGS notes that its cloud and shadow indicators can report erroneous conditions (§6.3); Mother Earth shows the flags without reinterpreting them.
   - The aerosol-quality band (USGS's recommendation for these water and aerosol problems) was acquired in rev 2.2 (D10). "High aerosol" covers 4.6 % of pixels, mostly the bright Cape Flats, and Mitchells Plain is among them. Whether to mark or hide those pixels is D11 (§7.4).
-- **Representative measured costs (rev 2):**
+- **Representative measured costs (current, rev 2.3, Mark):**
   - views at 60 m WebP q90 with transparency: natural colour 220,860 B, near infrared 204,140 B, shortwave infrared 231,258 B, thermal (fixed `cividis` palette) 80,406 B;
-  - quality mask 8,234 B; place table 3,083 B;
-  - **first open ≈ 262,177 B if the module uses its full 30,000 B** (rev 2). With the rev 2.2 aerosol class in the mask it becomes ≈ 287,293 B (Mark) or ≈ 302,173 B (Exclude); see §7.4. That is 2,177 B over the 260,000 B provisional target, and it fits if the module is ≤ 27,823 B (section 10's was 24,991 B). The final figure is measured at preview (§8.4).
+  - reasons underlay 8,234 B; aerosol overlay (1-bit) 20,578 B; aerosol-bearing place table 4,385 B;
+  - **first open ≤ 284,057 B** with the module at its 30,000 B cap: 15,943 B under GPT's recommended 300,000 B, over the earlier 260,000 B target (D8).
+- **Historical estimates** (superseded):
+  - rev 2: ≈ 262,177 B (no aerosol handling, 3,083 B table);
+  - rev 2.2: ≈ 287,293 B (Mark as one 8-class mask) and ≈ 302,173 B (Exclude).
+  - The final figure is measured at preview (§8.4).
 - **Rights:** USGS states no restrictions on Landsat data and asks for a source statement and the dataset DOI `10.5066/P9OGBGM6` (§4).
 - **Not in this chunk:** Sentinel-2 (no thermal band; §3.4), radar/microwave, NASA GIBS (true-colour pictures only), any live feed or hub collector.
 
@@ -328,7 +339,7 @@ Rev 1 quoted the mirror's STAC centres for B5/B6 (0.87/1.61 µm). **Rev 2 uses U
 | All six | 747,981 |
 
 - **First open (natural colour default; the mask and table load with it):** module ≤ 30,000 (cap, not yet written) + 220,860 + 8,234 + 3,083 = **≤ 262,177 B**.
-  - That is **2,177 B over the 260,000 B provisional target if the module uses its whole cap**, and within it if the module is ≤ 27,823 B (section 10's module was 24,991 B).
+  - *(Rev 2 figure, superseded by §8.6 and D8.)* That is **2,177 B over the 260,000 B provisional target if the module uses its whole cap**, and within it if the module is ≤ 27,823 B (section 10's module was 24,991 B).
   - Not measured yet: HTML/CSS growth and request overhead. The preview measures the real total.
   - Two levers if needed: natural colour at a lower WebP quality, or a slightly larger first-open cap. **Either needs Chad's word.**
 - **Largest single view:** 231,258 B (SWIR). The rev 1 figures (684,022 B for four RGB trials without transparency, grey thermal) were trials, not the proposed deliverable. Rev 1's "about 214 KB per view" was an average and is withdrawn.
@@ -339,10 +350,10 @@ Rev 1 quoted the mirror's STAC centres for B5/B6 (0.87/1.61 µm). **Rev 2 uses U
 - **Bits (USGS STAC classification):**
   - 0 fill; 1 retrieval valid; 2 water (the aerosol routine's own water flag); 5 interpolated;
   - 6–7 aerosol level (0 climatology, 1 low, 2 medium, 3 high).
-- **The validity bit cannot be used as a per-pixel mask.**
+- **The validity bit is unsuitable as a per-pixel acceptance mask** (it stays meaningful at retrieval centres):
   - LaSRC retrieves aerosol at the centre of 3 × 3 windows and interpolates the other pixels (Known Issues). 3,341,743 of the 3,759,952 crop pixels (88.9 %) are marked interpolated, and none of them carries the validity bit.
   - Among the 418,209 retrieval centres, 286,756 are valid and 131,453 (31.4 %) invalid. Their values were gap-filled.
-  - Excluding "not valid" would therefore remove about 92 % of the scene. **It is not proposed.**
+  - A `valid == 1` acceptance mask would therefore reject about 92 % of the scene, treating every interpolated pixel as a demonstrated failure, which they are not. **It is not proposed.**
 - **Aerosol level** (pixels):
   - climatology 0; low 2,237,477; medium 1,349,510; **high 172,965 (4.6 %)**;
   - land: 8.13 % high, 12.48 % medium; water: 1.30 % high, 57.82 % medium.
@@ -353,14 +364,15 @@ Rev 1 quoted the mirror's STAC centres for B5/B6 (0.87/1.61 µm). **Rev 2 uses U
 - **Where high aerosol sits:**
   - In 60 m cells not already QA-flagged, 56,132 cells carry high aerosol; 61.5 % of them are east of 18.55° E.
   - They are mainly the bright urban and sandy Cape Flats (Mitchells Plain, Philippi, the False Bay dune belt), with smaller patches in the city bowl and northern suburbs.
-  - This matches the Known Issue that high aerosol is "inappropriately retrieved" over bright targets, with overcorrection (too-dark reflectance) as the result.
+  - This pattern is **consistent with** the Known Issue that high aerosol can be inappropriately retrieved over bright targets, causing overcorrection. It is **a possible explanation, not a finding**: it does not show that these flags are false, that aerosol was physically absent, or how large any reflectance error is.
+  - Aerosol level is a qualitative category. Low or medium does not prove accurate reflectance, and it does not make a negative value valid.
   - Picture: `check-rev2/quality-mask-60m-with-aerosol.png`, high aerosol in yellow.
 - **Eight places** (`sample-points-aerosol.csv`):
   - **Mitchells Plain: high.** Its optical values carry USGS's caution and are not shown as clean.
   - **Sea off Cape Point: medium**, with the aerosol routine's water bit 0 although QA_PIXEL flags water.
   - The other six: low.
   - All eight are interpolated (not retrieval centres). The thermal values are not affected: the aerosol QA belongs to surface reflectance only.
-- **Two options for the optical views (D11), measured** (excluded cells per view / first-open estimate with the module at its 30,000 B cap and the 3,083 B table):
+- **Two options for the optical views (D11), measured in rev 2.2** (the single-mask Mark design below is superseded by the §8.6 overlay) (excluded cells per view / first-open estimate with the module at its 30,000 B cap and the 3,083 B table):
 
 | Option | Natural / NIR / SWIR excluded cells | Natural view | Mask | First open |
 |---|---|---|---|---|
@@ -368,7 +380,7 @@ Rev 1 quoted the mirror's STAC centres for B5/B6 (0.87/1.61 µm). **Rev 2 uses U
 | **Mark:** high-aerosol cells drawn, covered by a default-on yellow mask class (8th class) | same as rev 2 | 220,860 | 33,350 | **287,293** |
 | **Exclude:** high-aerosol cells transparent, reason shown by the mask | 73,428 / 73,428 / 73,461 (7.81 %) | 235,740 | 33,350 | **302,173** |
 
-  - **Both options exceed the 260,000 B provisional first-open target.** D8 needs Chad's word either way: a higher cap, or a lighter mask/table/picture.
+  - *(Rev 2.2; superseded by §8.6: Mark is now ≤ 284,057 B against GPT's recommended 300,000 B.)* **Both options exceed the 260,000 B provisional first-open target.** D8 needs Chad's word either way: a higher cap, or a lighter mask/table/picture.
   - Untried savings: a 120 m mask; or loading the aerosol class only when an optical view is shown.
 
 ## 8. Display contract (proposal; revised in rev 2)
@@ -376,18 +388,19 @@ Rev 1 quoted the mirror's STAC centres for B5/B6 (0.87/1.61 µm). **Rev 2 uses U
 ### 8.1 Validity rules (answers R1.1–R1.3)
 
 - **Source numbers (table):** a band value is missing if its DN is 0 (per band, independent of QA_PIXEL). Surface temperature is missing if `ST_B10` DN is 0 or `ST_QA` is −9999. **`ST_QA` = 0 is valid.**
-  - Each place row shows its flags. A row with any flag would say so; none of the eight has one.
+  - Each place row shows its flags. None of the eight has a QA_PIXEL or QA_RADSAT flag (cloud, shadow, snow, fill, saturation, occlusion). **Aerosol is separate:** Mitchells Plain is high (§7.4, §8.6).
 - **Optical views:** a 30 m pixel is excluded if any of the following holds:
   - any band the view uses is missing;
   - QA_PIXEL fill, dilated cloud, cirrus, cloud, cloud shadow or snow;
   - QA_RADSAT terrain occlusion;
   - QA_RADSAT saturation **in a band the view uses** (natural: bands 4, 3, 2; NIR: 5, 4, 3; SWIR: 7, 6, 4).
-- **Aerosol (rev 2.2, D11):** high aerosol level (bits 6–7 = 3) in an optical view's pixel is either marked (overlay on by default) or excluded, per D11. The validity bit is not used (§7.4). The thermal view ignores aerosol QA.
+- **Aerosol (D11):** high aerosol level (bits 6–7 = 3). Under **Mark** (recommended), the cells stay visible and are covered by the separate aerosol overlay above the optical picture (§8.6). Under **Exclude**, they become transparent and the reasons underlay gains an aerosol class. The validity bit is not used (§7.4).
+  - The thermal view ignores aerosol QA. This is a policy choice (the aerosol QA belongs to SR processing), not proof that the thermal retrieval is free of atmospheric error.
 - **Thermal view:** excluded if surface temperature is missing or QA_PIXEL bits 0–5 or terrain occlusion are set. There is no TIRS saturation bit, and that is stated.
 - **60 m aggregation (conservative):** a cell is excluded if **any** of its four pixels is excluded, so a single flagged pixel survives downsampling. For an RGB view, one missing component band excludes the cell.
 - **Default:** exclusion **on**. Excluded cells are transparent and the quality-mask picture underneath shows why, in colours not used by any view: missing magenta, cloud white, shadow grey, saturated orange, snow and occlusion reserved.
   - **No "raw" rendering in this chunk.** Showing flagged retrievals would need a second set of pictures; that is a later option, labelled "includes flagged pixels".
-- **Mask failure:** if the mask picture fails to load, the view still draws, and the panel says "quality mask not loaded; excluded areas shown without reasons". It is never silently the same as a clean mask.
+- **Reasons underlay failure:** if it fails, the view still draws, and the panel says "quality reasons not loaded; excluded areas shown without reasons". Aerosol overlay states are in §8.6.
 - **Counts on the page:** the panel states the excluded share for the current view (e.g. "1.91 % of cells excluded by quality flags").
 
 ### 8.2 What is shown and how it is labelled
@@ -434,9 +447,9 @@ Rev 1 quoted the mirror's STAC centres for B5/B6 (0.87/1.61 µm). **Rev 2 uses U
 ### 8.4 Lifecycle and caps (reuses the section 10 contract)
 
 - A separate lazy module (`signals-landsat.js`, SRI-pinned) loads on Show. The loader owns its pending script (generation check, `pagehide` cleanup).
-- First open fetches the module, the natural-colour view, the mask and the place table. Other views are fetched on selection.
-- **Provisional caps (D8):** module ≤ 30,000 B, first open ≤ 260,000 B counting every file fetched automatically. The preview measures the real total and **returns it before asking Chad to accept any increase**.
-- **Failure states:** module failed; view failed (per view); mask failed (§8.1); asset hash mismatch; WebP unsupported.
+- First open fetches the module, the natural-colour view, the reasons underlay, the aerosol overlay (Mark) and the place table. Other views are fetched on selection; the underlay and overlay are shared by all optical views.
+- **Caps (D8):** module ≤ 30,000 B; first open recommended by GPT at ≤ 300,000 B, counting every file fetched automatically. Current estimate for Mark: ≤ 284,057 B. The preview measures the real total and **returns it before asking Chad to accept any increase**.
+- **Failure states:** module failed; view failed (per view); reasons underlay failed (§8.1); aerosol overlay pending or failed (§8.6); asset hash mismatch; WebP unsupported.
 
 ### 8.5 Validation set for the later build (small, feature-bound)
 
@@ -450,13 +463,56 @@ Rev 1 quoted the mirror's STAC centres for B5/B6 (0.87/1.61 µm). **Rev 2 uses U
   - table values equal to `places-rev2.json`;
   - marker pixel placement;
   - failure states and loader ownership.
+  - the aerosol overlay tests listed in §8.6 (rev 2.3).
 - **Unchanged-section checks:** the shared Signals navigation and catalogue suites run, because `signals.html` changes. The other sections are covered by the selected-tests rule (START-HERE §2). The Animals suite is not run unless Animals changes.
+
+### 8.6 Aerosol marking contract (R5; Mark)
+
+- **Layers, bottom to top, for the optical views:**
+  1. **Reasons underlay:** `quality-mask-60m.png`, 8,234 B, classes 1–6, unchanged from rev 2. It is visible only where the view's picture is transparent.
+  2. **View picture:** RGBA WebP; excluded cells transparent.
+  3. **Aerosol overlay:** `aerosol-high-60m-1bit.png`, 20,578 B, 1-bit, a cell set if any of its four pixels is high aerosol. It is drawn **only over opaque pixels of the current optical picture** (canvas `source-atop`), so it never covers a transparent (excluded) cell or its reason.
+- **Style (declared):** tint #FFE600 at 0.45 opacity plus a 2-in-6 diagonal hatch at full opacity. That leaves the underlying colours readable while being unmistakable.
+  - A persistent legend line reads: "Yellow hatching: USGS rates aerosol 'high' here and cautions against using these reflectance values for analysis".
+  - The overlay is on by default and can be switched off. When it is off, the legend says "high-aerosol marking hidden".
+- **Never on thermal:** the thermal view draws no overlay and no aerosol legend.
+- **Why not the shared mask on top:** GPT showed that moving the union reasons mask above the picture would mark valid cells with irrelevant reasons (46 natural, 73 NIR, 30 SWIR, 83 thermal). The overlay carries the aerosol class only.
+- **Pending and failure states:**
+  - An optical view is **not shown as ready until its picture and the aerosol overlay have both loaded, decoded and passed their sha256 checks**. Until then the panel says "Loading view and aerosol marking…", with no interval that looks clean.
+  - **If the overlay fails** (network, decode or hash), the optical views are **not drawn**. The panel says "Aerosol marking could not be loaded, so this view is withheld: areas USGS rates high-aerosol would appear unmarked". The table, its aerosol column and the thermal view stay available.
+- **Table payload:** `places-rev23.json` (4,385 B, replacing `places-rev2.json` at 3,083 B). Each row carries:
+  - the raw `SR_QA_AEROSOL` byte; `aerosol_level`; `aerosol_interpolated`; `aerosol_retrieval_centre_valid`;
+  - `optical_caution` (fixed text when the level is high, otherwise null);
+  - `cell60_marked`.
+  - Mitchells Plain: byte 224, level high, caution set, cell marked. The others: null caution; Sea off Cape Point shows level medium.
+- **Offline check** (`r5-check.json`, Claude Science run; composition done in Python as the page would):
+
+| View | Marked cells (high ∧ opaque) | High but excluded (reason shown, not marked) | Pixels changed outside marked cells | High ∧ opaque left unmarked | Transparent cells with a reason underneath |
+|---|---|---|---|---|---|
+| Natural | 55,453 | 3,543 | 0 | 0 | 17,975 / 17,975 |
+| NIR | 55,480 | 3,516 | 0 | 0 | 17,948 / 17,948 |
+| SWIR | 55,470 | 3,526 | 0 | 0 | 17,991 / 17,991 |
+
+  - The overlay holds 58,996 cells (any high pixel). Rev 2.2's 55,441 "class 7" count was lower because the single mask gave other reasons priority.
+  - Mitchells Plain's cell (row 497, col 504) changes from RGB (196, 165, 118) to (223, 194, 65) in the natural composite. That cell is marked, and its table row is cautioned.
+  - Thermal is untouched (922,050 opaque cells, no overlay).
+  - Demo composite: `check-rev2/demo-natural-mark-composite.png` (evidence only, not an asset).
+- **First open (Mark):** 30,000 (module cap) + 220,860 + 8,234 + 20,578 + 4,385 = **284,057 B**.
+- **Preview tests (also referenced in §8.5):**
+  - overlay drawn only over opaque optical pixels;
+  - none on thermal;
+  - pending state with no clean interval;
+  - overlay network, decode and hash failure each withhold the optical views;
+  - legend when toggled off;
+  - Mitchells Plain row caution;
+  - break controls: overlay below the picture, the union mask on top, aerosol marking on thermal, a missing caution field.
+- **If Chad chooses Exclude instead:** the high cells become transparent with an aerosol reason class in the underlay (rev 2.2 measurements: natural 235,740 B, 7.81 % of cells). The table keeps the same aerosol fields and caution. That variant would be demonstrated then; both are not built.
 
 ## 9. Bounded build proposal (for a later go; nothing is authorised)
 
 - **New files:**
   - `signals-landsat.js`;
-  - `assets/signals/landsat/` (4 views, 1 mask, 1 table JSON: 747,981 B in the rev 2 representative set);
+  - `assets/signals/landsat/` (4 views, reasons underlay, aerosol overlay, table JSON; 769,861 B in the rev 2.3 representative set for Mark);
   - `phase1/signals/build_landsat.py` and its test;
   - `phase1/signals-landsat-ui.test.cjs`.
 - **Edited files:** `signals.html` (catalogue line, section, loader), `sources.html` (`#signals-em`), `REGISTER.md` (Landsat entry), `phase1/moonsci/served_manifest.mjs` (asset folder).
@@ -474,18 +530,18 @@ GPT's recommendations are shown for each; they are not Chad's decisions.
 - **D5 Readout:** eight places with pixel markers, one decimal on screen, records underneath; "Sea off Cape Point"; Muizenberg labelled beach sand (land). *GPT: same.*
 - **D6 Grid:** native UTM 34 S grid, exact transform, no reprojection. *GPT: same.*
 - **D7 Sentinel-2 and radar:** defer both. *GPT: same.*
-- **D8 Caps:** module 30,000 B, first open 260,000 B, provisional, counting the mask and table. Rev 2's estimate is 262,177 B with the module at its full cap (§7.3), to be measured at preview. *GPT: provisional targets.*
+- **D8 Caps:** module 30,000 B; first open **300,000 B** counting every automatic file (current Mark estimate ≤ 284,057 B; measured at preview, with any excess returned to Chad before asking). *GPT: 300,000 B first open, 30,000 B module.*
 - **D9 (new, from R1):** quality exclusion on by default with the reasons mask, and no raw rendering in this chunk (§8.1). Recommended.
 - **D10 (done, rev 2.2):** `SR_QA_AEROSOL` acquired on Chad's word and analysed (§7.4).
 - **D11 (new, rev 2.2): high-aerosol pixels in the optical views:**
-  - **Mark** (recommended): pixels kept and covered by a default-on yellow class in the mask, so they are never presented as clean, with the USGS caution in the legend. Mitchells Plain's readout is flagged "high aerosol (USGS cautions against analysis)".
+  - **Mark** (recommended by Claude and GPT): pixels kept and covered by the separate default-on aerosol overlay (§8.6), so they are never presented as clean. The USGS caution is in the legend, and Mitchells Plain's row is cautioned.
   - **Exclude:** about 7.8 % of cells, mostly the Cape Flats, transparent.
-  - Claude recommends Mark: the flag is itself partly an artefact over bright targets (Known Issues). Hiding large parts of the Cape Flats would remove the area's appearance, not just its doubtful numbers. Marking keeps the caution visible without a click. Exclusion stays available if Chad or GPT prefers strictness.
-- **D8 consequence:** either option needs a first-open cap above 260,000 B (about 290,000 B for Mark, 305,000 B for Exclude, with the module at its full cap), or a lighter design. Final figures are measured at preview.
+  - Why Mark: this is a dated visual band comparison with explicit QA. Marking keeps the Cape Flats visible while carrying the producer's warning, and it does not clear those values for analysis. **Not because the flags are proven wrong:** the bright-target explanation is only a possibility (§7.4). Exclude remains a defensible stricter choice.
+- **D8 consequence:** Mark fits the recommended 300,000 B (≤ 284,057 B); Exclude, at about 302,000 B, would not.
 
 ## 11. Open items
 
-- **Aerosol quality:** acquired and analysed (§7.4). The validity bit is unusable per pixel (interpolation), so screening relies on the aerosol level.
+- **Aerosol quality:** acquired and analysed (§7.4). The validity bit is unsuitable as a per-pixel acceptance mask, so marking uses the aerosol level. Aerosol level is qualitative.
 - **MTL.json:** the mirror's bytes differ from USGS's; values equal MTL.txt by group path (§2.2). Not used.
 - **Collection 2 changes:** recheck the USGS STAC checksums against `source-SHA512-usgs-pins.txt` before freezing any candidate (metadata only). Proposed review cadence: yearly, and at any Collection 2 notice.
 - **Accuracy:** no independent validation; the page uses USGS's estimated uncertainty and says so.
@@ -534,8 +590,14 @@ GPT's recommendations are shown for each; they are not Chad's decisions.
 ### Rev 2.2
 
 - D10 done: aerosol QA fetched on Chad's word, USGS SHA-512 match, source manifest 15/15.
-- §7.4: aerosol analysis. The validity bit is unusable per pixel; the high level covers 4.6 % of pixels, mostly the bright Cape Flats; 93 of 97 DN-0 pixels are high; Mitchells Plain is high.
+- §7.4: aerosol analysis. The validity bit is unsuitable as a per-pixel acceptance mask (worded so in rev 2.3); the high level covers 4.6 % of pixels, mostly the bright Cape Flats; 93 of 97 DN-0 pixels are high; Mitchells Plain is high.
 - D11 (Mark vs Exclude) measured. D8 affected: both exceed 260,000 B.
+
+### Rev 2.3
+
+- GPT's R1–R4 closed. R5 resolved in §8.6: overlay layer contract and style; pending and failure states that withhold optical views without the marking; aerosol-bearing table `places-rev23.json`; offline check `r5-check.json`; preview tests listed.
+- Bright-target explanation reworded as a possibility; validity-bit wording corrected; Mitchells Plain flag stated in §7.2.
+- Costs swept: current Mark first open ≤ 284,057 B; earlier estimates labelled by revision; D8 recommendation 300,000 B (GPT).
 
 ## 13. Sources
 
