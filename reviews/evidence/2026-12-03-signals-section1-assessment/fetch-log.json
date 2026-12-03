@@ -1,0 +1,152 @@
+{
+  "purpose": "SIGNALS section 1 assessment sample (Chad yes, 3 Dec 2026)",
+  "route": "Microsoft Planetary Computer anonymous SAS token; Claude-in-Chrome page fetch, SHA-512 compared in-page with USGS LandsatLook STAC file:checksum before saving",
+  "started_utc": "2026-12-03T12:15:16.703Z",
+  "ended_utc": "2026-12-03T12:17:31.733Z",
+  "files": [
+    {
+      "file": "LC09_L2SP_175084_20251125_20251126_02_T1_MTL.json",
+      "status": 200,
+      "bytes": 14424,
+      "sha256": "42dc4035b055ef73d0e101f860b147acb5ec834849a20c12e306afaca886f302",
+      "sha512": "894f1b2d1d4ab4051df7c52b51abc92ba4af61760903fd8739ea3b9b7a868442cbc01a5b4c14a646fe2c2426247790f5b058342f950b49a7989d4fa27476f356",
+      "usgs_sha512_match": false,
+      "etag": "\"0x8DE2D32EF6F975B\"",
+      "last_modified": "Wed, 26 Nov 2025 21:29:52 GMT",
+      "fetch_start_utc": "2026-12-03T12:15:16.938Z",
+      "fetch_end_utc": "2026-12-03T12:15:17.854Z"
+    },
+    {
+      "file": "LC09_L2SP_175084_20251125_20251126_02_T1_MTL.txt",
+      "status": 200,
+      "bytes": 15293,
+      "sha256": "2b736af6007abda1ad94c2341d9a89fe063337932a618161b328f6afa65ea7f6",
+      "sha512": "72bac62b3a5deef3948354167c0143f0d0d4acc01cd12c42476d4edae4a4e14a184d7b236cbe95780d340e05dd5ef13c0419d9da50524c93e396509c0e009db1",
+      "usgs_sha512_match": true,
+      "etag": "\"0x8DE2D32EF7B4A00\"",
+      "last_modified": "Wed, 26 Nov 2025 21:29:52 GMT",
+      "fetch_start_utc": "2026-12-03T12:15:17.854Z",
+      "fetch_end_utc": "2026-12-03T12:15:18.198Z"
+    },
+    {
+      "file": "LC09_L2SP_175084_20251125_20251126_02_T1_QA_PIXEL.TIF",
+      "status": 200,
+      "bytes": 600949,
+      "sha256": "350d6f24ba64f34c36f39f8d3830eb2df98043e8107140a431d77e9585cb6131",
+      "sha512": "063a2220ef2a0eec499af5263a82c783ea54ac90a8b0f531ca5fcf9765b3441a24b2cb52eb9733d656a3a10e73b4e2be62c2608e0577bf35b93da387901736b5",
+      "usgs_sha512_match": true,
+      "etag": "\"0x8DE2D32EF78B4DC\"",
+      "last_modified": "Wed, 26 Nov 2025 21:29:52 GMT",
+      "fetch_start_utc": "2026-12-03T12:15:19.713Z",
+      "fetch_end_utc": "2026-12-03T12:15:21.209Z"
+    },
+    {
+      "file": "LC09_L2SP_175084_20251125_20251126_02_T1_QA_RADSAT.TIF",
+      "status": 200,
+      "bytes": 223369,
+      "sha256": "9025ff8952b47d5347ec56bd9e01429983afba9c5f4442f1da902d34c3da6b41",
+      "sha512": "eeb67f9136332afad04e1bd8029dabc6ebf1f62356b76cdaaf43b2d740b801a2aca1969e61137cc3fcca32240ec960c7bce05ec68453f70184f8b7d54fbec9b6",
+      "usgs_sha512_match": true,
+      "etag": "\"0x8DE2D32EFC1A0CF\"",
+      "last_modified": "Wed, 26 Nov 2025 21:29:52 GMT",
+      "fetch_start_utc": "2026-12-03T12:15:22.717Z",
+      "fetch_end_utc": "2026-12-03T12:15:22.947Z"
+    },
+    {
+      "file": "LC09_L2SP_175084_20251125_20251126_02_T1_ST_QA.TIF",
+      "status": 200,
+      "bytes": 10955457,
+      "sha256": "522f4fa082c59011ccfc68583b2ee103922f350a7466db2cf913c38506961671",
+      "sha512": "15da452d0fd6ad306c8d0861b451c3adf2941d7756bf035619f53f21430e6c2c91856c607dcf6f69fbec46e9769e0c8b16c831c81e79ecc7cfd8692e8d8322b9",
+      "usgs_sha512_match": true,
+      "etag": "\"0x8DE2D32F4052CFE\"",
+      "last_modified": "Wed, 26 Nov 2025 21:29:59 GMT",
+      "fetch_start_utc": "2026-12-03T12:15:24.452Z",
+      "fetch_end_utc": "2026-12-03T12:15:27.617Z"
+    },
+    {
+      "file": "LC09_L2SP_175084_20251125_20251126_02_T1_ST_B10.TIF",
+      "status": 200,
+      "bytes": 63302065,
+      "sha256": "669bcaacda2a67116c589c7fd011eba642a8365c8009c9e073ac859fd12ce8ab",
+      "sha512": "38b33576c4573db2c1663406db5529239692807b6c5378ea915477653d4eba82b18b137a0c750813d1d7611a32c81bb2c3d109c90c4b4340ad47486659bdd4bd",
+      "usgs_sha512_match": true,
+      "etag": "\"0x8DE2D32F32DC0B4\"",
+      "last_modified": "Wed, 26 Nov 2025 21:29:58 GMT",
+      "fetch_start_utc": "2026-12-03T12:15:29.124Z",
+      "fetch_end_utc": "2026-12-03T12:15:44.871Z"
+    },
+    {
+      "file": "LC09_L2SP_175084_20251125_20251126_02_T1_SR_B2.TIF",
+      "status": 200,
+      "bytes": 81447840,
+      "sha256": "20c4f489ab853af0909a3310b470478e8677c04ce4ff90a51553f16e0c0630a6",
+      "sha512": "f23925818adfa34aed13a65668ee3378ae5f742708d476b7ed83824f720068a7399912fe7de5d9e8a42852f8f6e81983ead7398b564686b834377bd1569ebc2c",
+      "usgs_sha512_match": true,
+      "etag": "\"0x8DE2D32F08BD58B\"",
+      "last_modified": "Wed, 26 Nov 2025 21:29:54 GMT",
+      "fetch_start_utc": "2026-12-03T12:15:46.414Z",
+      "fetch_end_utc": "2026-12-03T12:16:01.651Z"
+    },
+    {
+      "file": "LC09_L2SP_175084_20251125_20251126_02_T1_SR_B3.TIF",
+      "status": 200,
+      "bytes": 81193238,
+      "sha256": "867041436b9883825ad8b922c497c6ff3883ba37af0a6b6d322197c1698cd2e4",
+      "sha512": "cb989c31fcf054d9ec30ba3fe42e09612db98072a5be67e13c0d05beba709890baedae49070dba49fb6d3a30c904f3a9a87355b57a53fbb54996935015529c09",
+      "usgs_sha512_match": true,
+      "etag": "\"0x8DE2D32F0D97727\"",
+      "last_modified": "Wed, 26 Nov 2025 21:29:54 GMT",
+      "fetch_start_utc": "2026-12-03T12:16:03.158Z",
+      "fetch_end_utc": "2026-12-03T12:16:18.041Z"
+    },
+    {
+      "file": "LC09_L2SP_175084_20251125_20251126_02_T1_SR_B4.TIF",
+      "status": 200,
+      "bytes": 81701632,
+      "sha256": "e15586ec33578bf353560def7c6b89d0dfaddef01453ce9e8a0026ebc6cb9351",
+      "sha512": "e4cf0a8f4dfbf64a5df28b3e602ce50bce50831ff415568b830f68148e66ee67eb60d9db91af2b8cfd5d6f2470e3b1223525096736e8335974608203906649e5",
+      "usgs_sha512_match": true,
+      "etag": "\"0x8DE2D32EFBE96FC\"",
+      "last_modified": "Wed, 26 Nov 2025 21:29:52 GMT",
+      "fetch_start_utc": "2026-12-03T12:16:19.550Z",
+      "fetch_end_utc": "2026-12-03T12:16:37.003Z"
+    },
+    {
+      "file": "LC09_L2SP_175084_20251125_20251126_02_T1_SR_B5.TIF",
+      "status": 200,
+      "bytes": 81926917,
+      "sha256": "8054bd67219b240a2c7092307f8cbc73626b19d8393cbd09fb6aec94dc8dd2fa",
+      "sha512": "9a15dc63b072312f75a40493841067c385990ebc952838feb73fd3e48da79d121a30434c93fb6ccaa2a06e4259d542b9fff127e20ddf96241c8a5bd369fc1434",
+      "usgs_sha512_match": true,
+      "etag": "\"0x8DE2D32F12A9747\"",
+      "last_modified": "Wed, 26 Nov 2025 21:29:55 GMT",
+      "fetch_start_utc": "2026-12-03T12:16:38.512Z",
+      "fetch_end_utc": "2026-12-03T12:16:58.262Z"
+    },
+    {
+      "file": "LC09_L2SP_175084_20251125_20251126_02_T1_SR_B6.TIF",
+      "status": 200,
+      "bytes": 81273434,
+      "sha256": "4db8c57f17eca671f99df9cd938172340c64a74511c6870c637951125ad38dff",
+      "sha512": "c2bb2439707a8d8e30174f569988f364192178c6e7e399e1eb9c51143fbda678af8f291a2b1239dcf0c0381cae67bef6203e10f8c2cd4ac85d5420616d57e8c4",
+      "usgs_sha512_match": true,
+      "etag": "\"0x8DE2D32F179700B\"",
+      "last_modified": "Wed, 26 Nov 2025 21:29:55 GMT",
+      "fetch_start_utc": "2026-12-03T12:16:59.770Z",
+      "fetch_end_utc": "2026-12-03T12:17:14.143Z"
+    },
+    {
+      "file": "LC09_L2SP_175084_20251125_20251126_02_T1_SR_B7.TIF",
+      "status": 200,
+      "bytes": 80039711,
+      "sha256": "793950e6d8c66b34387f009965eda68cf66ddfed69b23a6ebf995c4cd6969199",
+      "sha512": "d4a4133ea35d9fd7fbbfac94d471a2c370fe3eac55af07c537b05ba642bc44aade95d05a1eabb66026ea220ecbe00fa8df5f4ec52460219138540abc25c05856",
+      "usgs_sha512_match": true,
+      "etag": "\"0x8DE2D32F1C5B3A1\"",
+      "last_modified": "Wed, 26 Nov 2025 21:29:56 GMT",
+      "fetch_start_utc": "2026-12-03T12:17:15.651Z",
+      "fetch_end_utc": "2026-12-03T12:17:30.225Z"
+    }
+  ]
+}

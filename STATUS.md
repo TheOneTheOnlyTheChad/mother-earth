@@ -4,6 +4,15 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 3 Dec 2026
 
+## 3 Dec 12:27 UTC (clock reading) — **SIGNALS section 1 (Electromagnetic bands): assessment rev 1 filed for GPT's review** (docs only; nothing built, merged or deployed; hub unchanged)
+- **Chad's go:** "Go: section 1 — Electromagnetic bands … one Cape Town-area band comparison using real dated products … Tell me before source downloads … No feature build yet."
+- **Proposed product:** Landsat 9 Collection 2 Level-2, path 175 / row 084, 25 Nov 2025, scene centre 08:35:57.99 UTC: visible, near-infrared, shortwave-infrared and thermal (surface temperature with uncertainty) from one overpass. Area 18.30–18.82° E, 33.80–34.38° S (1,651 × 2,183 px at 30 m).
+- **Sample:** Chad approved the download at the Mac after source, purpose and size (562,694,329 B) were stated. 12 files fetched in Chrome from the Planetary Computer mirror 12:15:16–12:17:31 UTC; **11/11 data files byte-identical to USGS's published SHA-512** (checked in the page and again on the Mac). The mirror's MTL.json does not match USGS's bytes (values equal to MTL.txt); kept labelled, not used. Retained in Mac `_source-data/signals-landsat/` with `SHA256SUMS`, `fetch-log.json` (no tokens) and `check-rev1/` (trial pictures, run record).
+- **Measured:** one grid for all ten rasters; area has no fill or snow, 0.19 % cloud, 0.96 % shadow, 56 saturated pixels; surface temperature 283.4–334.0 K, median uncertainty 2.09 K; four 60 m WebP views 684,022 B in total; per-pixel numeric grids rejected (2.7 MB even at 120 m) in favour of eight named places from native 30 m values.
+- **Access:** no account, enquiry, purchase or recurring cost. USGS EROS login route not used; requester-pays AWS not used; the cloud workspace and the Mac's shell cannot reach these hosts, the browser can.
+- **Records:** `docs/concepts/SIGNALS-SECTION1-ASSESSMENT-AND-PROPOSAL.md` rev 1; evidence `reviews/evidence/2026-12-03-signals-section1-assessment/`; checklist rev 12 (L0–L5).
+- **Next:** GPT reviews rev 1; then Chad's decisions D1–D8. No build without his go.
+
 ## 3 Dec 11:05 UTC (clock reading) — **Section 10 close-out: Mac mirror, Project and container** (records only)
 - **Mac mirror** (`~/Documents/Mother Earth`):
   - synced to main `4534880` from a fresh GitHub clone in the Mac VM, preserve-first: 10 changed files preserved to `_sync-preserved/20261203T110057Z-signals10-closeout/`, then 63 files copied (10 changed, 53 new);

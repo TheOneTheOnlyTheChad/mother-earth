@@ -1,6 +1,6 @@
 # SIGNALS programme checklist
 
-**Rev 11, 3 Dec 2026** (section 10 live and closed out; the section 10 assessment, preview, RC and release rows were updated in place during the thread; rev 10 was the section 6 close-out; rev 9 section 6 live; rev 8 its release candidate; rev 7 its preview r1; rev 6 its first preview; rev 5 its assessment rev 2; rev 4 its assessment rev 1; rev 3 the section 5 close-out; rev 2 the section 4 close-out; rev 1 the section 3 close-out). Statuses: done, closed, deferred, remaining, carried.
+**Rev 12, 3 Dec 2026** (section 1 assessment rev 1 filed for GPT's review; rev 11: section 10 live and closed out; the section 10 assessment, preview, RC and release rows were updated in place during the thread; rev 10 was the section 6 close-out; rev 9 section 6 live; rev 8 its release candidate; rev 7 its preview r1; rev 6 its first preview; rev 5 its assessment rev 2; rev 4 its assessment rev 1; rev 3 the section 5 close-out; rev 2 the section 4 close-out; rev 1 the section 3 close-out). Statuses: done, closed, deferred, remaining, carried.
 
 - Spec: `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md` (GPT, rev 1, filed unchanged).
 - Scope and order: `docs/concepts/SIGNALS-SCOPE-AND-SEQUENCE.md`.
@@ -92,6 +92,17 @@
 | E18 | Second engine, phones, Safari/iOS, screen readers, bfcache | **deferred** | release record §4 |
 | E4 | Authentication: EarthScope dataselect needs an account from 15 Dec 2026 (not a feature deadline; the build uses retained bytes; the anonymous AWS route may remain) | carried | assessment §3 |
 
+## Section 1 — Electromagnetic frequencies (Landsat 9 band comparison, Cape Town, 25 Nov 2025)
+
+| # | Item | Status | Record |
+|---|---|---|---|
+| L0 | Chad's go: docs-only assessment of one Cape Town-area band comparison; download approved at the Mac (12 files, 562,694,329 B stated before fetching) | done | assessment header |
+| L1 | Sample: 11 Landsat C2 L2 files saved after each matched USGS's published SHA-512 (11/11); mirror MTL.json kept labelled (bytes differ, values equal MTL.txt); Mac `_source-data/signals-landsat/` (`SHA256SUMS`, `fetch-log.json`, `check-rev1/`) | done | assessment §2; `reviews/evidence/2026-12-03-signals-section1-assessment/` |
+| L2 | Assessment and proposal rev 1 (product, area, registration, masks, bands, calibration, measured sizes, decisions D1–D8) | **for GPT review** | `docs/concepts/SIGNALS-SECTION1-ASSESSMENT-AND-PROPOSAL.md` |
+| L3 | Chad's decisions D1–D8 and build go | open | — |
+| L4 | Sentinel-2 pairing; radar/microwave | deferred (D7) | assessment §3.4 |
+| L5 | USGS checksum recheck before freezing any candidate (metadata only) | open | assessment §11 |
+
 ## Section 10 — Solar frequencies (GOES-18 X-rays, 11 Nov 2025 X5.1)
 
 | # | Item | Status | Record |
@@ -123,7 +134,7 @@
 | 4 | Underwater sound | **done, live** (S0–S9): merge `7e2cc53` of `437a362` |
 | 5 | Animal calls | **done, live** (A0–A9): merge `42fe011` of `302a370` |
 | 6 | Seismic frequencies | **done, live, closed out** (E0–E16): merge `6b6ec58` of `6aa7ce4`; E13–E14 carried; E17 optional; E18 deferred |
-| 1 | Electromagnetic bands | remaining — **GPT's next recommendation (3 Dec close-out):** on Chad's go, a bounded docs-only assessment of one Cape Town-area band comparison using real dated products (access, rights, bands, registration, masks, calibration, measured costs); no build |
+| 1 | Electromagnetic bands | **assessment rev 1 for GPT review** (L0–L2); Chad's go 3 Dec; no build |
 | 10 | Solar frequencies | **done, live, closed out** (X0–X10): merge `112731a` of `ece7f0f`; X11 optional; X12 deferred; X13–X16 carried; X17 imagery deferred |
 | 2 | Spectral fingerprints | remaining |
 | 8 | Schumann resonances | remaining |

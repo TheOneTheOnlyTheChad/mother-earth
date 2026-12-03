@@ -1,0 +1,502 @@
+{
+ "generated_by": "Claude, SIGNALS section 1 docs-only assessment, 3 Dec 2026",
+ "product": "LC09_L2SP_175084_20251125_20251126_02_T1",
+ "mtl_txt_fields": {
+  "DATE_ACQUIRED": "2025-11-25",
+  "SCENE_CENTER_TIME": "08:35:57.9949510Z",
+  "SPACECRAFT_ID": "LANDSAT_9",
+  "SENSOR_ID": "OLI_TIRS",
+  "WRS_PATH": "175",
+  "WRS_ROW": "84",
+  "CLOUD_COVER": "0.16",
+  "CLOUD_COVER_LAND": "0.05",
+  "IMAGE_QUALITY_OLI": "9",
+  "IMAGE_QUALITY_TIRS": "9",
+  "PROCESSING_LEVEL": "L2SP",
+  "COLLECTION_NUMBER": "02",
+  "COLLECTION_CATEGORY": "T1",
+  "PROCESSING_SOFTWARE_VERSION": "LPGS_16.5.0",
+  "DATE_PRODUCT_GENERATED": "2025-11-26T15:16:02Z",
+  "ALGORITHM_SOURCE_SURFACE_REFLECTANCE": "LaSRC_1.6.0",
+  "ALGORITHM_SOURCE_SURFACE_TEMPERATURE": "st_1.5.0",
+  "DATA_SOURCE_ELEVATION": "GLS2000",
+  "DATA_SOURCE_REANALYSIS": "GEOS-5 IT",
+  "DATA_SOURCE_AIR_TEMPERATURE": "VIIRS",
+  "GEOMETRIC_RMSE_MODEL": "9.404",
+  "GEOMETRIC_RMSE_MODEL_X": "6.315",
+  "GEOMETRIC_RMSE_MODEL_Y": "6.969",
+  "GROUND_CONTROL_POINTS_MODEL": "408",
+  "GROUND_CONTROL_POINTS_VERSION": "5",
+  "TIRS_SSM_MODEL": null,
+  "TIRS_SSM_POSITION_STATUS": null,
+  "SUN_ELEVATION": "60.81054213",
+  "SUN_AZIMUTH": "69.51884523",
+  "EARTH_SUN_DISTANCE": "0.9871503",
+  "UTM_ZONE": "34",
+  "MAP_PROJECTION": "UTM",
+  "DATUM": "WGS84",
+  "GRID_CELL_SIZE_REFLECTIVE": "30.00",
+  "GRID_CELL_SIZE_THERMAL": "30.00",
+  "RESAMPLING_OPTION": "CUBIC_CONVOLUTION",
+  "REFLECTANCE_MULT_BAND_4": "2.75e-05",
+  "REFLECTANCE_ADD_BAND_4": "-0.2",
+  "REFLECTANCE_MAXIMUM_BAND_4": "1.602213",
+  "REFLECTANCE_MINIMUM_BAND_4": "-0.199972",
+  "TEMPERATURE_MULT_BAND_ST_B10": "0.00341802",
+  "TEMPERATURE_ADD_BAND_ST_B10": "149.0",
+  "TEMPERATURE_MAXIMUM_BAND_ST_B10": "372.999941",
+  "TEMPERATURE_MINIMUM_BAND_ST_B10": "149.003418",
+  "QUANTIZE_CAL_MAXIMUM_BAND_ST_B10": "65535",
+  "QUANTIZE_CAL_MINIMUM_BAND_ST_B10": "1"
+ },
+ "aoi_lonlat": {
+  "west": 18.3,
+  "east": 18.82,
+  "south": -34.38,
+  "north": -33.8
+ },
+ "aoi_window_in_scene": {
+  "col_off": 3135,
+  "row_off": 817,
+  "width": 1651,
+  "height": 2183
+ },
+ "aoi_window_transform": [
+  30.0,
+  0.0,
+  250035.0,
+  0.0,
+  -30.0,
+  -3742095.0
+ ],
+ "crs": "EPSG:32634",
+ "one_grid": "SR_B2-B7, ST_B10, ST_QA, QA_PIXEL, QA_RADSAT: identical CRS, transform and shape (7691 x 7651), checked",
+ "qa_pixel_counts": {
+  "fill": 0,
+  "dilated": 22361,
+  "cirrus": 0,
+  "cloud": 6948,
+  "shadow": 34593,
+  "snow": 0,
+  "clear": 3574824,
+  "water": 1899936,
+  "total": 3604133
+ },
+ "radsat_any_b1_b7": 56,
+ "terrain_occlusion": 0,
+ "reflectance": {
+  "B2": {
+   "fill0": 87,
+   "negative": 20176,
+   "above1": 1,
+   "p1_p50_p99": [
+    0.0009,
+    0.0197,
+    0.175
+   ]
+  },
+  "B3": {
+   "fill0": 5,
+   "negative": 1498,
+   "above1": 0,
+   "p1_p50_p99": [
+    0.005,
+    0.0222,
+    0.2242
+   ]
+  },
+  "B4": {
+   "fill0": 3,
+   "negative": 307247,
+   "above1": 1,
+   "p1_p50_p99": [
+    -0.0025,
+    0.0122,
+    0.2658
+   ]
+  },
+  "B5": {
+   "fill0": 1,
+   "negative": 655102,
+   "above1": 3,
+   "p1_p50_p99": [
+    -0.0025,
+    0.0125,
+    0.4264
+   ]
+  },
+  "B6": {
+   "fill0": 0,
+   "negative": 1981,
+   "above1": 27,
+   "p1_p50_p99": [
+    0.0004,
+    0.0186,
+    0.4418
+   ]
+  },
+  "B7": {
+   "fill0": 0,
+   "negative": 72,
+   "above1": 42,
+   "p1_p50_p99": [
+    0.0005,
+    0.0177,
+    0.3615
+   ]
+  }
+ },
+ "surface_temperature_K": {
+  "fill0": 0,
+  "min_p1_p50_p99_max": [
+   283.44,
+   283.8,
+   291.86,
+   324.18,
+   333.99
+  ],
+  "water_median": 288.27,
+  "land_median": 317.45
+ },
+ "st_qa_K": {
+  "fill": 0,
+  "p50_p90_p99_max": [
+   2.09,
+   3.44,
+   5.59,
+   6.31
+  ]
+ },
+ "trial_sizes_bytes": {
+  "composites_30_60_90m": [
+   [
+    "true_432",
+    30,
+    1651,
+    2183,
+    "PNG",
+    5457595
+   ],
+   [
+    "true_432",
+    30,
+    1651,
+    2183,
+    "WEBP",
+    4585930
+   ],
+   [
+    "true_432",
+    30,
+    1651,
+    2183,
+    "WEBP_q90",
+    801740
+   ],
+   [
+    "true_432",
+    60,
+    826,
+    1092,
+    "PNG",
+    1580570
+   ],
+   [
+    "true_432",
+    60,
+    826,
+    1092,
+    "WEBP",
+    1293432
+   ],
+   [
+    "true_432",
+    60,
+    826,
+    1092,
+    "WEBP_q90",
+    247418
+   ],
+   [
+    "true_432",
+    90,
+    551,
+    728,
+    "PNG",
+    739794
+   ],
+   [
+    "true_432",
+    90,
+    551,
+    728,
+    "WEBP",
+    598830
+   ],
+   [
+    "true_432",
+    90,
+    551,
+    728,
+    "WEBP_q90",
+    119380
+   ],
+   [
+    "nir_543",
+    30,
+    1651,
+    2183,
+    "PNG",
+    4934407
+   ],
+   [
+    "nir_543",
+    30,
+    1651,
+    2183,
+    "WEBP",
+    4382722
+   ],
+   [
+    "nir_543",
+    30,
+    1651,
+    2183,
+    "WEBP_q90",
+    699382
+   ],
+   [
+    "nir_543",
+    60,
+    826,
+    1092,
+    "PNG",
+    1426013
+   ],
+   [
+    "nir_543",
+    60,
+    826,
+    1092,
+    "WEBP",
+    1242282
+   ],
+   [
+    "nir_543",
+    60,
+    826,
+    1092,
+    "WEBP_q90",
+    222532
+   ],
+   [
+    "nir_543",
+    90,
+    551,
+    728,
+    "PNG",
+    667620
+   ],
+   [
+    "nir_543",
+    90,
+    551,
+    728,
+    "WEBP",
+    573354
+   ],
+   [
+    "nir_543",
+    90,
+    551,
+    728,
+    "WEBP_q90",
+    107612
+   ],
+   [
+    "swir_764",
+    30,
+    1651,
+    2183,
+    "PNG",
+    5084089
+   ],
+   [
+    "swir_764",
+    30,
+    1651,
+    2183,
+    "WEBP",
+    4458898
+   ],
+   [
+    "swir_764",
+    30,
+    1651,
+    2183,
+    "WEBP_q90",
+    797496
+   ],
+   [
+    "swir_764",
+    60,
+    826,
+    1092,
+    "PNG",
+    1467761
+   ],
+   [
+    "swir_764",
+    60,
+    826,
+    1092,
+    "WEBP",
+    1264458
+   ],
+   [
+    "swir_764",
+    60,
+    826,
+    1092,
+    "WEBP_q90",
+    243128
+   ],
+   [
+    "swir_764",
+    90,
+    551,
+    728,
+    "PNG",
+    685811
+   ],
+   [
+    "swir_764",
+    90,
+    551,
+    728,
+    "WEBP",
+    588350
+   ],
+   [
+    "swir_764",
+    90,
+    551,
+    728,
+    "WEBP_q90",
+    117044
+   ],
+   [
+    "thermal_K",
+    30,
+    1651,
+    2183,
+    "PNG",
+    816371
+   ],
+   [
+    "thermal_K",
+    30,
+    1651,
+    2183,
+    "WEBP",
+    683988
+   ],
+   [
+    "thermal_K",
+    30,
+    1651,
+    2183,
+    "WEBP_q90",
+    129106
+   ],
+   [
+    "thermal_K",
+    60,
+    826,
+    1092,
+    "PNG",
+    289447
+   ],
+   [
+    "thermal_K",
+    60,
+    826,
+    1092,
+    "WEBP",
+    258108
+   ],
+   [
+    "thermal_K",
+    60,
+    826,
+    1092,
+    "WEBP_q90",
+    57144
+   ],
+   [
+    "thermal_K",
+    90,
+    551,
+    728,
+    "PNG",
+    151796
+   ],
+   [
+    "thermal_K",
+    90,
+    551,
+    728,
+    "WEBP",
+    138210
+   ],
+   [
+    "thermal_K",
+    90,
+    551,
+    728,
+    "WEBP_q90",
+    36450
+   ]
+  ],
+  "numeric_grids_9layers_gzip9": [
+   [
+    30,
+    [
+     2183,
+     1651
+    ],
+    41205553
+   ],
+   [
+    60,
+    [
+     1092,
+     826
+    ],
+    10644421
+   ],
+   [
+    90,
+    [
+     728,
+     551
+    ],
+    4815808
+   ],
+   [
+    120,
+    [
+     546,
+     413
+    ],
+    2729494
+   ]
+  ],
+  "saved_60m_q90": {
+   "true-432": 213930,
+   "nir-543": 196170,
+   "swir-764": 219628,
+   "thermal": 54294
+  }
+ }
+}
