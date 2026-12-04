@@ -1,0 +1,8 @@
+RC payload checks after the C1 wording tidy (signals.html intro, sources.html #signals-magnetic):
+signals-magnetic-ui 17:17:27-17:18:23 UTC: signals-magnetic-ui: 110 passed, 0 failed  (measured: module 13635 data 38500 first open 52135)
+BREAK wording-accuracy-claim 17:18:23-17:19:17 UTC: signals-magnetic-ui: 108 passed, 2 failed (BREAK wording-accuracy-claim) :: 2 wording: C1 reporting precision, not accuracy (RC) "C1 reporting precisio;2 wording: no accuracy claim (RC C1) "no accuracy claim (RC C1)";
+signals-ui 17:19:17-17:19:43 UTC: signals-ui: 66 passed, 0 failed
+signals-animals-ui (section 5) 17:19:52-17:20:38 UTC: signals-animals-ui: 107 passed, 1 failed :: 19b signals.html grows by ≤ 3,500 B (shell + loader) 7814 (historical 19b, disclosed; not raised)
+magnetic_sri --check: OK key 202612041700 sha384-OL2JrhLl1nsrihLWZsbZlE5a1bljBATPy+JjbvDxieWzDbOTPuUah0HlZUEw++pv
+build_magnetic --check: build_magnetic --check: OK 2 files identical
+Not rerun (unchanged code or unaffected): the other 33 UI breaks, builder suite and builder breaks, other Signals page suites.

@@ -54,6 +54,7 @@ const HTML_BREAKS = {   // [pattern, replacement, inLoader]
   'wording-not-every-component': [[" That is not the lowest value of every component.</p>", "</p>", false]],
   'wording-review-claimed': [["the individual review record for this station and year was not separately checked.", "they have not yet been reviewed by INTERMAGNET.", false]],
   'wording-g5-computed': [["That rating is not computed from these values.", "Hermanus measured a G5 storm.", false]],
+  'wording-accuracy-claim': [["this record gives one-minute values reported to 0.1 nanotesla (nT). That is the reporting precision, not a statement of measurement accuracy.", "every minute, to a tenth of a nanotesla (nT).", false]],
   'catalogue-ionosphere-live': [["available: magnetic field, historical record (one station); ionosphere not yet assessed", "available: magnetic field and ionosphere", false]],
 };
 if (BREAK && !BREAKS[BREAK] && !HTML_BREAKS[BREAK]) { console.log('unknown BREAK ' + BREAK); process.exit(2); }
@@ -146,6 +147,7 @@ const mut = f => { const x = JSON.parse(RAW); f(x); return JSON.stringify(x); };
     // 2. wording
     const txt = (await p.textContent('#magnetic')).replace(/\s+/g, ' ');
     for (const [name, re] of [
+      ['C1 reporting precision, not accuracy (RC)', /this record gives one-minute values reported to 0\.1 nanotesla \(nT\)\. That is the reporting precision, not a statement of measurement accuracy\./],
       ['not live', /It is not live\./], ['tags', /Historical record, 10–12 May 2024 · One station · One-minute values · Not live/],
       ['components and Z sign', /X is the part of the field pointing north, Y the part pointing east and Z the part pointing straight down \(negative at Hermanus/],
       ['equal 600 nT', /Each trace is exactly 600 nT tall, so a change of the same size looks the same in all three; only the level differs\./],
@@ -158,7 +160,7 @@ const mut = f => { const x = JSON.parse(RAW); f(x); return JSON.stringify(x); };
       ['credit template 2', /the results presented rely on the data collected at Hermanus\. We thank the South African National Space Agency \(SANSA\) Space Science for supporting its operation and INTERMAGNET for promoting high standards of magnetic observatory practice \(www\.intermagnet\.org\)\. Data: INTERMAGNET data portal \(BGS Edinburgh GIN\), licence CC BY-NC 4\.0\./],
       ['not a map', /It is not a map, not a global storm index and nothing is interpolated between stations\./]])
       ok('2 wording: ' + name, re.test(txt), name);
-    for (const [name, re] of [['no "unreviewed"', /not (yet )?(been )?reviewed|unreviewed/i], ['no "Hermanus measured G5"', /measured a G5|G5 at Hermanus/i], ['no compliance claim', /(^|[^\d.])5 nT|quasi-definitive target|complian/i], ['no "live"', /live data|in real time/i]])
+    for (const [name, re] of [['no "unreviewed"', /not (yet )?(been )?reviewed|unreviewed/i], ['no "Hermanus measured G5"', /measured a G5|G5 at Hermanus/i], ['no accuracy claim (RC C1)', /to a tenth of a nanotesla|accurate to/i], ['no compliance claim', /(^|[^\d.])5 nT|quasi-definitive target|complian/i], ['no "live"', /live data|in real time/i]])
       ok('2 wording: ' + name, !re.test(txt), name);
     // 3. readouts: default is the H minimum; minutes against the raw file; keys
     ok('3a default selection: H minimum (index 1591, 11 May 02:31 UTC), exact readout', (await St(p)).sel === HMIN && (await St(p)).hmin === HMIN && await p.textContent('#sm-read') === readExp(HMIN), [await p.textContent('#sm-read'), readExp(HMIN)]);
