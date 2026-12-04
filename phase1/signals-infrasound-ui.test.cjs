@@ -6,8 +6,8 @@
  * Contract under test: assessment rev 2.1 §8 (data pin; schema incl. steps, spread availability by n_all, counts order, attribution;
  * size before parse; one 15 s deadline incl. a pre-reveal check; generation ownership and cancellation; retry rules; static
  * fallbacks; R1 meaning and R2 single-rounding wording; three window states; no audio, no amplitude).
- * Budgets: D9 (Chad, 4 Dec 2026) data 3,000 B; module 14,000 B (estimate) and first open 17,000 B. The preview measures the module
- * at about 17.2 KB, so the module/first-open checks use the proposed P1 figures (17,500 / 19,500 B), pending Chad's decision; the
+ * Budgets: D9 (Chad, 4 Dec 2026) data 3,000 B; module 14,000 B (estimate) and first open 17,000 B. Preview r1 measures the module
+ * at about 17.7 KB, so the module/first-open checks use the proposed P1 figures (18,000 / 20,000 B), pending Chad's decision; the
  * D9 comparison is printed.
  * BREAK=<name> edits the served signals-infrasound.js (the loader's integrity is restamped), or for HTML_BREAKS the served page (loader
  * edits only inside section 7's loader); the edit must apply (else exit 2) and the suite must fail.
@@ -19,7 +19,7 @@ const RAW = fs.readFileSync(path.join(ROOT, DIR + A.file)), D = JSON.parse(RAW);
 const EXP = JSON.parse(fs.readFileSync(path.join(ROOT, 'reviews/evidence/2026-12-04-signals-infrasound-assessment/infrasound-assessment-results-rev2.json'))).candidate_window;
 const JS = fs.readFileSync(path.join(ROOT, 'signals-infrasound.js'), 'utf8'), HTML = fs.readFileSync(path.join(ROOT, 'signals.html'), 'utf8');
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex'), sri = t => 'sha384-' + crypto.createHash('sha384').update(t).digest('base64');
-const BUDGET = { data: 3000, module: 17500, firstOpen: 19500 }, D9 = { module: 14000, firstOpen: 17000 };
+const BUDGET = { data: 3000, module: 18000, firstOpen: 20000 }, D9 = { module: 14000, firstOpen: 17000 };
 const LOADER_AT = "<script>(()=>{const b=document.getElementById('si-open')";
 const BREAKS = {
   'eager-load': [["window.__sgInfrasound = Object.freeze({", "setTimeout(() => open(performance.now()), 0); window.__sgInfrasound = Object.freeze({"]],
@@ -28,6 +28,9 @@ const BREAKS = {
   'step-unchecked': [["    for (const c in steps) if (e[c] !== null && (!fin(e[c]) || !onStep(e[c], steps[c]))) bad(e.t + ' ' + c + ' not at its step');\n", "\n"]],
   'spread-unchecked': [["    for (const c of ['baz_sd', 'f_sd', 'v_sd']) if ((e[c] === null) !== (e.n_all === 1)) bad(e.t + ' spread availability');\n", "\n"]],
   'counts-unchecked': [["e.n_dom < 1 || e.n_dom > e.n_all", "e.n_dom < 1"]],
+  'required-unchecked': [["    for (const c in RANGE) if (!fin(e[c]) || e[c] < RANGE[c][0] || e[c] > RANGE[c][1] || (c === 'baz' && e[c] >= 360)) bad(e.t + ' ' + c + ' missing or out of range');\n", "    if (!(e.baz >= 0 && e.baz < 360 && e.f >= 0.02 && e.f <= 0.07 && e.v >= 300 && e.v <= 500 && e.q >= 0 && e.q <= 1)) bad(e.t + ' range');\n"]],   // r1: the preview's weak check
+  'negative-spread-unchecked': [["    for (const c of ['baz_sd', 'f_sd', 'v_sd']) if (e[c] !== null && (!fin(e[c]) || e[c] < 0 || (c === 'baz_sd' && e[c] > 180))) bad(e.t + ' ' + c + ' negative or out of range');\n", "\n"]],
+  'sensors-unchecked': [["if (!Number.isSafeInteger(e.sens_max) || e.sens_array !== ARRAY || e.sens_max < 3 || e.sens_max > e.sens_array) bad", "if (!Number.isInteger(e.sens_max) || !Number.isInteger(e.sens_array) || e.sens_max > e.sens_array) bad"]],   // r1: the preview's weak check
   'attribution-unchecked': [["    if (e.attribution !== (e.t === PINS.published ? 'published' : 'unresolved')) bad(e.t + ' attribution');\n", "\n"]],
   'nodata-unchecked': [["    if (D.flag[i] === 3) bad('entry where there is no data');\n", "\n"]],
   'stale-adopt': [["const alive = () => gen === S.gen && S.state === 'loading' && !ctl.signal.aborted;", "const alive = () => true;"], ["function retire() { S.gen++; if (S.ctl) { S.ctl.abort(); S.ctl = null; } }", "function retire() { if (S.ctl) { S.ctl = null; } }"]],
@@ -216,6 +219,25 @@ const C = D.columns, col = c => C.indexOf(c), at = (x, t) => x.entries.find(e =>
     ['a spread withheld for a two-detection window (15 Feb 08:00)', mut(x => { at(x, '20130215T080000')[col('baz_sd')] = null; })],
     ['dominant count above the window count (columns swapped)', mut(x => { const e = at(x, '20130215T080000'); [e[col('n_dom')], e[col('n_all')]] = [e[col('n_all')], e[col('n_dom')]]; })],
     ['dominant count above the window count only (15 Feb 07:30: 6 of 5)', mut(x => { at(x, '20130215T073000')[col('n_dom')] = 6; })],
+    // r1 (GPT preview review R1): required numeric fields, physical ranges, nonnegative spreads, sensors
+    ['Q null (was a retryable drawing failure)', mut(x => { at(x, '20130215T073000')[col('q')] = null; })],
+    ['Q as a string', mut(x => { at(x, '20130215T073000')[col('q')] = '0.94'; })],
+    ['direction null', mut(x => { at(x, '20130215T073000')[col('baz')] = null; })],
+    ['frequency null', mut(x => { at(x, '20130215T073000')[col('f')] = null; })],
+    ['speed null', mut(x => { at(x, '20130215T073000')[col('v')] = null; })],
+    ['duration null', mut(x => { at(x, '20130215T073000')[col('dur')] = null; })],
+    ['period null', mut(x => { at(x, '20130215T073000')[col('period')] = null; })],
+    ['duration negative (−1 s)', mut(x => { at(x, '20130215T073000')[col('dur')] = -1; })],
+    ['duration zero', mut(x => { at(x, '20130215T073000')[col('dur')] = 0; })],
+    ['period negative (−1 s)', mut(x => { at(x, '20130215T073000')[col('period')] = -1; })],
+    ['period outside 1/f for 0.02–0.07 Hz (13 s)', mut(x => { at(x, '20130215T073000')[col('period')] = 13; })],
+    ['direction spread negative (−1°)', mut(x => { at(x, '20130215T073000')[col('baz_sd')] = -1; })],
+    ['frequency spread negative', mut(x => { at(x, '20130215T073000')[col('f_sd')] = -0.002; })],
+    ['speed spread negative', mut(x => { at(x, '20130215T073000')[col('v_sd')] = -4; })],
+    ['direction spread over 180°', mut(x => { at(x, '20130215T073000')[col('baz_sd')] = 181; })],
+    ['zero sensors (0 of 0)', mut(x => { const e = at(x, '20130215T073000'); e[col('sens_max')] = 0; e[col('sens_array')] = 0; })],
+    ['array size not IS26’s five (4 of 4)', mut(x => { const e = at(x, '20130215T073000'); e[col('sens_max')] = 4; e[col('sens_array')] = 4; })],
+    ['two contributing sensors (fewer than PMCC’s three)', mut(x => { at(x, '20130215T073000')[col('sens_max')] = 2; })],
     ['an attribution added at 15 Feb 08:00', mut(x => { at(x, '20130215T080000')[col('attribution')] = 'published'; })],
     ['the published attribution removed', mut(x => { at(x, '20130215T073000')[col('attribution')] = 'unresolved'; })],
     ['an entry in a no-data window', mut(x => { x.flag[LABS.indexOf('20130215T040000')] = 3; })],
@@ -228,6 +250,11 @@ const C = D.columns, col = c => C.indexOf(c), at = (x, t) => x.entries.find(e =>
     ['extra key (amplitude)', mut(x => { x.a_p2p = [1]; })]]) {
     const { b, p } = await page({ dataOver: data }); await p.click('#si-open'); await settle(p); const s = await St(p), u = await ui(p);
     ok(`9 schema: ${name} fails, nothing drawn, no retry`, s.state === 'failed' && s.kind === 'schema' && u.viewEmpty && u.btnHidden && u.staticOk, [s, u.btnHidden]); await b.close(); }
+  // 9p. r1 positive controls (re-pinned, valid): Q = 0 and a zero spread with two or more detections still load; single-detection nulls stay
+  for (const [name, data] of [['Q = 0', mut(x => { at(x, '20130215T073000')[col('q')] = 0; })], ['direction spread 0 with five detections', mut(x => { at(x, '20130215T073000')[col('baz_sd')] = 0; })]]) {
+    const { b, p } = await page({ dataOver: data }); await p.click('#si-open'); await settle(p); const s = await St(p);
+    ok(`9p valid: ${name} loads`, s.state === 'ready', s); if (s.state === 'ready' && /spread 0/.test(name)) ok('9p a zero spread with five detections reads "below 0.1°"', /spread below 0\.1°/.test(await p.textContent('#si-read')));
+    await b.close(); }
   // 9x. a no-data window without an entry (fixture, re-pinned): accepted, shown as "no data", never "no detection"
   { const { b, p } = await page({ dataOver: mut(x => { x.flag[0] = 3; }) }); try { await p.click('#si-open'); await settle(p); const r = await selectWin(p, 0);
     const cell = await p.evaluate(() => document.querySelector('#si-svg .si-state[data-k="0"]').dataset.s);

@@ -90,5 +90,27 @@ def flip(p): b = bytearray(open(p, "rb").read()); b[500000] ^= 1; open(p, "wb").
 r = tampered(flip); ok("20 one changed byte in the source file stops the build (sha256)", r.returncode != 0 and "sha256 differs" in r.stdout + r.stderr, r.stdout + r.stderr)
 def short(p): open(p, "wb").write(open(p, "rb").read()[:-1])
 r = tampered(short); ok("21 a truncated source file stops the build (size)", r.returncode != 0 and "expected 997890" in r.stdout + r.stderr, r.stdout + r.stderr)
+# r1 (GPT preview review R1): the builder's own output-schema rules reject malformed required fields, ranges, spreads and sensors
+sys.path.insert(0, HERE); import importlib; bi = importlib.import_module("build_infrasound")
+def rejects(edit):
+    x = json.loads(raw); e = next(r for r in x["entries"] if r[0] == "20130215T073000"); edit(e, x)
+    try: bi.check_schema(x); return False
+    except SystemExit: return True     # the builder's own schema failure
+    except Exception: return False     # a crash is not a schema rejection
+ci = {c: i for i, c in enumerate(C)}
+ok("22 builder schema accepts the committed data (positive control)", not rejects(lambda e, x: None))
+for name, edit in [("Q null", lambda e, x: e.__setitem__(ci["q"], None)), ("Q as a string", lambda e, x: e.__setitem__(ci["q"], "0.94")),
+                   ("direction null", lambda e, x: e.__setitem__(ci["baz"], None)), ("duration null", lambda e, x: e.__setitem__(ci["dur"], None)),
+                   ("period null", lambda e, x: e.__setitem__(ci["period"], None)), ("duration -1", lambda e, x: e.__setitem__(ci["dur"], -1)),
+                   ("duration 0", lambda e, x: e.__setitem__(ci["dur"], 0)), ("period -1", lambda e, x: e.__setitem__(ci["period"], -1)),
+                   ("period 13", lambda e, x: e.__setitem__(ci["period"], 13)), ("direction spread -1", lambda e, x: e.__setitem__(ci["baz_sd"], -1.0)),
+                   ("frequency spread negative", lambda e, x: e.__setitem__(ci["f_sd"], -0.002)), ("speed spread -4", lambda e, x: e.__setitem__(ci["v_sd"], -4)),
+                   ("direction spread 181", lambda e, x: e.__setitem__(ci["baz_sd"], 181.0)),
+                   ("sensors 0 of 0", lambda e, x: (e.__setitem__(ci["sens_max"], 0), e.__setitem__(ci["sens_array"], 0))),
+                   ("sensors 4 of 4", lambda e, x: (e.__setitem__(ci["sens_max"], 4), e.__setitem__(ci["sens_array"], 4))),
+                   ("sensors 2 of 5", lambda e, x: e.__setitem__(ci["sens_max"], 2))]:
+    ok(f"23 builder schema rejects: {name}", rejects(edit))
+for name, edit in [("Q 0", lambda e, x: e.__setitem__(ci["q"], 0)), ("direction spread 0 with five detections", lambda e, x: e.__setitem__(ci["baz_sd"], 0.0))]:
+    ok(f"24 builder schema accepts: {name} (positive control)", not rejects(edit))
 print(f"test_build_infrasound: {P} passed, {F} failed")
 sys.exit(1 if F else 0)

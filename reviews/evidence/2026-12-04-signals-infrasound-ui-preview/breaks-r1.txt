@@ -1,0 +1,29 @@
+# r1 (GPT preview review R1) affected controls, 2026-12-04 11:20:16-11:24:34 UTC, 3 in parallel: 3 new isolated breaks (each restores exactly one preview-era check), the 6 schema breaks whose code region changed, and budget-over (size changed). Each log shows 'BREAK applied'. The other 23 run-1 breaks are not rerun: their code is unchanged and adding checks cannot make a failing break pass.
+required-unchecked rc=1 8 signals-infrasound-ui: 114 passed, 8 failed (BREAK required-unchecked)
+negative-spread-unchecked rc=1 4 signals-infrasound-ui: 118 passed, 4 failed (BREAK negative-spread-unchecked)
+sensors-unchecked rc=1 3 signals-infrasound-ui: 119 passed, 3 failed (BREAK sensors-unchecked)
+no-schema rc=1 34 signals-infrasound-ui: 88 passed, 34 failed (BREAK no-schema)
+step-unchecked rc=1 2 signals-infrasound-ui: 120 passed, 2 failed (BREAK step-unchecked)
+spread-unchecked rc=1 2 signals-infrasound-ui: 120 passed, 2 failed (BREAK spread-unchecked)
+counts-unchecked rc=1 1 signals-infrasound-ui: 121 passed, 1 failed (BREAK counts-unchecked)
+attribution-unchecked rc=1 2 signals-infrasound-ui: 120 passed, 2 failed (BREAK attribution-unchecked)
+nodata-unchecked rc=1 1 signals-infrasound-ui: 121 passed, 1 failed (BREAK nodata-unchecked)
+budget-over rc=1 2 signals-infrasound-ui: 120 passed, 2 failed (BREAK budget-over)
+## required-unchecked failures:
+FAIL 9 schema: Q null (was a retryable drawing failure) fails, nothing drawn, no retry [{"state":"failed","why":"the chart could not be drawn","kind":"draw","gen":2,"sel":62},false]
+FAIL 9 schema: direction null fails, nothing drawn, no retry [{"state":"failed","why":"the chart could not be drawn","kind":"draw","gen":2,"sel":62},false]
+FAIL 9 schema: duration null fails, nothing drawn, no retry [{"state":"failed","why":"the chart could not be drawn","kind":"draw","gen":2,"sel":62},false]
+FAIL 9 schema: period null fails, nothing drawn, no retry [{"state":"failed","why":"the chart could not be drawn","kind":"draw","gen":2,"sel":62},false]
+FAIL 9 schema: duration negative (−1 s) fails, nothing drawn, no retry [{"state":"ready","why":"","kind":"","gen":1,"sel":62},true]
+FAIL 9 schema: duration zero fails, nothing drawn, no retry [{"state":"ready","why":"","kind":"","gen":1,"sel":62},true]
+FAIL 9 schema: period negative (−1 s) fails, nothing drawn, no retry [{"state":"ready","why":"","kind":"","gen":1,"sel":62},true]
+FAIL 9 schema: period outside 1/f for 0.02–0.07 Hz (13 s) fails, nothing drawn, no retry [{"state":"ready","why":"","kind":"","gen":1,"sel":62},true]
+## negative-spread-unchecked failures:
+FAIL 9 schema: direction spread negative (−1°) fails, nothing drawn, no retry [{"state":"ready","why":"","kind":"","gen":1,"sel":62},true]
+FAIL 9 schema: frequency spread negative fails, nothing drawn, no retry [{"state":"ready","why":"","kind":"","gen":1,"sel":62},true]
+FAIL 9 schema: speed spread negative fails, nothing drawn, no retry [{"state":"ready","why":"","kind":"","gen":1,"sel":62},true]
+FAIL 9 schema: direction spread over 180° fails, nothing drawn, no retry [{"state":"ready","why":"","kind":"","gen":1,"sel":62},true]
+## sensors-unchecked failures:
+FAIL 9 schema: zero sensors (0 of 0) fails, nothing drawn, no retry [{"state":"ready","why":"","kind":"","gen":1,"sel":62},true]
+FAIL 9 schema: array size not IS26’s five (4 of 4) fails, nothing drawn, no retry [{"state":"ready","why":"","kind":"","gen":1,"sel":62},true]
+FAIL 9 schema: two contributing sensors (fewer than PMCC’s three) fails, nothing drawn, no retry [{"state":"ready","why":"","kind":"","gen":1,"sel":62},true]

@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 4 Dec 2026
 
+## 4 Dec 11:28:43 UTC (clock reading) — **SIGNALS section 7 preview r1 for GPT's recheck** (`signals-infrasound-ui`; not merged or deployed)
+- GPT's preview review of `dc10163`: REVISE R1 (malformed required fields: negative duration/period/spread and zero sensors reached ready; null Q failed as a retryable draw). Data rows, packet 20/20 and the repaired `counts-unchecked`/`eager-load` controls accepted. Filed unchanged: `reviews/2026-12-04-signals-infrasound-ui-preview-review-gpt.md` (`0df89180…b2e1`), zip (`8f428d70…49e6`, 20/20 members); the completed assessment rev 2 recheck zip filed (`7c206fbf…0faf`, 6/6). All equal to the Mac copies.
+- r1: module and builder schema require finite fields in physical ranges, nonnegative spreads (null only at one detection) and sensors 3..5 of IS26's 5; malformed data ends as terminal schema. Data unchanged (`--check` identical). UI 122/122 (18 new schema cases, 2 positive controls); affected breaks 10/10 incl. 3 isolated new ones (`required-unchecked` reproduces GPT's set exactly); builder 145/145 (its 16 new cases fail on the preview builder). Record wording corrected (builder self-check is a consistency check; size-reduction claim softened).
+- P1 remeasured for Chad: module 17,652 B, first open 19,394 B (D9: 14,000 est. / 17,000); proposed 18,000 / 20,000 B. Preview record §9; checklist rev 46.
+
 ## 4 Dec 11:05:29 UTC (clock reading) — **SIGNALS section 7 branch preview built for GPT review** (`signals-infrasound-ui`; not merged or deployed)
 - Chad accepted D1–D11 (assessment rev 2.1) and gave the build go. Page only; no hub change; no new source bytes.
 - Built: `build_infrasound.py` (pins size, sha256 and the provider CRC-32; rounds each field once from source; never reads amplitude) → `assets/signals/infrasound/is26-2013-02-14-16-maw.json` 1,742 B (`9e139cdf…6d64`), equal to the GPT-passed rev 2 table; `signals-infrasound.js` 17,224 B; first open 18,966 B; catalogue entry 7 live; section 7 panel (chart, state strip, compass, readout; static table and wording) on `signals.html` (SRI key `202612041044`); `#signals-infrasound` in `sources.html`.

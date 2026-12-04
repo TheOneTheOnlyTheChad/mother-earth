@@ -21,8 +21,10 @@ station IS26, windows ending 14 Feb 2013 00:30 to 17 Feb 2013 00:00 UTC (144 win
   "unresolved".
 - Representation: UTF-8 JSON, compact separators, ASCII-escaped, fixed key order, no trailing newline; entries as arrays in the order
   of `columns`.
-- The builder applies the page's schema rules to its own output and checks every stored value against an independent single rounding
-  of the source value.
+- The builder applies the page's schema rules to its own output (required finite fields and physical ranges, nonnegative spreads,
+  sensors 3..5 of the pinned 5, counts) and re-derives every stored value from the source with the same round_once function: a
+  consistency check, not an independent rounding. The independent comparison is phase1/signals/test_build_infrasound.py (h5py reader,
+  exact-fraction rounding).
 --check rebuilds into a temporary directory and requires byte-identical assets (and, with --module, the module's builder block).
 BREAK=double-round | spread-by-ndom | attribute-0800 | num-swapped must make the build fail.
 """
@@ -41,6 +43,8 @@ BASIS = "end of 30-min window, UTC"
 ROUNDING = "once from the source value, half away from zero"
 STEPS = {"baz": "0.1", "baz_sd": "0.1", "f": "0.001", "f_sd": "0.001", "v": "1", "v_sd": "1", "dur": "1", "q": "0.01", "period": "1"}
 COLUMNS = ["t", "baz", "baz_sd", "f", "f_sd", "v", "v_sd", "dur", "q", "period", "n_dom", "n_all", "sens_max", "sens_array", "attribution"]
+RANGE = {"baz": (0, 360), "f": (0.02, 0.07), "v": (300, 500), "dur": (1, math.inf), "q": (0, 1), "period": (14, 50)}
+ARRAY = 5   # IS26 array size (pinned)
 DATA = "is26-2013-02-14-16-maw.json"
 DATA_CAP = 3000   # D9: data <= 3,000 B
 LAST_CHECKED = "2026-12-04"
@@ -98,10 +102,13 @@ def check_schema(D):
         r = dict(zip(COLUMNS, e)); need(len(e) == len(COLUMNS), "entry length")
         need(r["t"] in times, f"entry label {r['t']}"); i = times.index(r["t"]); need(i > prev, "entries not increasing"); prev = i
         need(D["flag"][i] in (1, 2), f"{r['t']}: entry where flag is {D['flag'][i]}")
-        need(0 <= r["baz"] < 360 and 0.02 <= r["f"] <= 0.07 and 300 <= r["v"] <= 500 and 0 <= r["q"] <= 1, f"{r['t']}: range")
-        need(isinstance(r["n_dom"], int) and isinstance(r["n_all"], int) and 1 <= r["n_dom"] <= r["n_all"], f"{r['t']}: counts {r['n_dom']}/{r['n_all']}")
+        for k, (lo, hi) in RANGE.items():   # required, finite, physical range (period = 1/f; duration is a sum, no upper limit)
+            v = r[k]; need(isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v) and lo <= v <= hi and not (k == "baz" and v >= 360), f"{r['t']}: {k}={v!r} missing or out of range")
+        need(all(isinstance(r[k], int) and not isinstance(r[k], bool) for k in ("n_dom", "n_all")) and 1 <= r["n_dom"] <= r["n_all"], f"{r['t']}: counts {r['n_dom']}/{r['n_all']}")
+        need(isinstance(r["sens_max"], int) and r["sens_array"] == ARRAY and 3 <= r["sens_max"] <= r["sens_array"], f"{r['t']}: sensors {r['sens_max']}/{r['sens_array']}")
         for k in ("baz_sd", "f_sd", "v_sd"):
             need((r[k] is None) == (r["n_all"] == 1), f"{r['t']}: {k} null must mean exactly one detection")
+            need(r[k] is None or (isinstance(r[k], (int, float)) and math.isfinite(r[k]) and r[k] >= 0 and not (k == "baz_sd" and r[k] > 180)), f"{r['t']}: {k}={r[k]!r} negative or out of range")
         for k, s in STEPS.items():
             if r[k] is not None: need(on_step(r[k], s), f"{r['t']}: {k}={r[k]} not on its {s} step")
         need(r["attribution"] in ("published", "unresolved"), "attribution value")
@@ -147,7 +154,7 @@ def build(out):
         entries.append([row[c] for c in COLUMNS])
         expect.append((t, src, int(num[1, j])))
     need(len(entries) == 10, f"{len(entries)} entries, expected 10")
-    for e, (t, src, n_all_src) in zip(entries, expect):   # every stored value against one rounding of its source value
+    for e, (t, src, n_all_src) in zip(entries, expect):   # consistency: stored values against round_once of the source (same function)
         r = dict(zip(COLUMNS, e))
         for key, v in src.items():
             want = None if key.endswith("_sd") and n_all_src == 1 else round_once(v, STEPS[key])

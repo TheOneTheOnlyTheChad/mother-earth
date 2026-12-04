@@ -1,4 +1,4 @@
-# SIGNALS section 7 (Infrasound, BGR maw detection summaries at IS26, 14–16 Feb 2013): branch preview for GPT review
+# SIGNALS section 7 (Infrasound, BGR maw detection summaries at IS26, 14–16 Feb 2013): branch preview for GPT review (r1: GPT R1 fixed; §9)
 
 4 Dec 2026 · Claude · branch `signals-infrasound-ui` from main `62bef71`. Page only. Not merged or deployed; no hub change; no new source bytes. Times are UTC clock readings from tool output (SAST = UTC + 2).
 
@@ -25,8 +25,8 @@
 
 - **P1 (Chad's decision):** the module and first open exceed D9.
   - **Why:** the full section 2/8 lifecycle plus the schema rules (steps, spread availability, counts, attribution), chart, strip, compass and the required readout wording.
-  - **Already trimmed:** comments, shortened caption and labels, and the section CSS moved to the page's static style (as section 8's table CSS is). Going further means removing a feature or the wording.
-  - **Options:** accept caps of module ≤ 17,500 B and first open ≤ 19,500 B (the suite uses these, pending your answer), or name what to cut.
+  - **Already tried:** shortening comments, the chart caption and labels, and moving the section CSS to the page's static style (as section 8's table CSS is). That move shifts bytes into the always-loaded page; it does not remove their cost. Further reduction was not attempted, so whether it would need a feature or wording cut is not established (corrected per GPT's review).
+  - **Options:** superseded by r1's remeasured figures (§9).
   - **Static growth** is an estimate overrun (the 10-row, 12-column table, its caption and the moved CSS), disclosed as in section 8.
 - **Tests:**
   - Section 7 suite: **101/101**.
@@ -52,7 +52,7 @@
 
 | File | What |
 |---|---|
-| `phase1/signals/build_infrasound.py` (new) | **Input checks:** pins the source (size, sha256, provider CRC-32) and checks `product_version` 1.0, the licence attribute and the station position.<br>**Reads** only time, time_p, azim, freq, vapp, t_dur, Q, num, sens, flag and position, never `a_p2p`, `a_rms` or `p_max`. Checks the `num` order (all ≥ dominant).<br>**Rounding:** each field once from the source float's shortest repr, half away from zero. The period is computed as 1 / source frequency, then rounded once. Spreads are null exactly at one detection. Attribution is "published" only at 15 Feb 07:30.<br>**Self-checks:** every stored value against an independent single rounding, and the page's schema rules on its own output. Cap 3,000 B. Writes `SOURCE.json`. Supports `--check` and `--stamp-module`.<br>**Breaks:** `double-round`, `spread-by-ndom`, `attribute-0800`, `num-swapped`. |
+| `phase1/signals/build_infrasound.py` (new) | **Input checks:** pins the source (size, sha256, provider CRC-32) and checks `product_version` 1.0, the licence attribute and the station position.<br>**Reads** only time, time_p, azim, freq, vapp, t_dur, Q, num, sens, flag and position, never `a_p2p`, `a_rms` or `p_max`. Checks the `num` order (all ≥ dominant).<br>**Rounding:** each field once from the source float's shortest repr, half away from zero. The period is computed as 1 / source frequency, then rounded once. Spreads are null exactly at one detection. Attribution is "published" only at 15 Feb 07:30.<br>**Self-checks:** stored values re-derived from the source with the same `round_once` function (a consistency check, not an independent rounding; corrected per GPT's review) and the page's schema rules on its own output. The independent comparison is `test_build_infrasound.py` (h5py reader, exact-fraction rounding). Cap 3,000 B. Writes `SOURCE.json`. Supports `--check` and `--stamp-module`.<br>**Breaks:** `double-round`, `spread-by-ndom`, `attribute-0800`, `num-swapped`. |
 | `phase1/signals/test_build_infrasound.py` (new) | 126 checks, using its own reader (h5py, not netCDF4) and its own rounding (exact fractions, not Decimal).<br>Covers every displayed field of all ten entries, the four premature-rounding cases (16 Feb 20:30 speed 491, not 492; 14 Feb 07:00 duration 229; periods 14 and 15), spread availability, window states 10/134/0, the published entry, pins and `--check`.<br>All 4 builder breaks fail. A one-byte change (sha256) and a truncated file (size) stop the build. |
 | `assets/signals/infrasound/is26-2013-02-14-16-maw.json`, `SOURCE.json` (new) | Data (1,742 B, sha256 `9e139cdf…6d64`) and its record (not fetched by the page). Entries are arrays in the order of `columns`. |
 | `signals-infrasound.js` (new) | Lazy module, 17,224 B (sha256 `995dedfc…5b57`).<br>**Schema checks:** keys, identity, time axis, rounding rule and steps, columns, flags, entry labels against the pinned list, ranges, counts (dominant ≤ all), sensors, spread availability by `n_all`, values on their steps, no entry in a no-data window, attribution.<br>**Lifecycle** as sections 2 and 8. Also the chart, state strip, compass and readout. |
@@ -137,3 +137,50 @@
   - the pinned verifier;
   - a BGR Last-Modified recheck before freezing (D11).
 - **Not tested:** real phones, Safari or a second engine, screen readers, real bfcache (leaving is synthetic `pagehide`/`pageshow`), slow networks.
+
+## 9. Revision r1 (GPT preview review: REVISE R1)
+
+- **GPT's review of `dc10163`:** REVISE R1. Malformed required fields reached `ready` or failed as a retryable drawing error:
+  - negative duration, period and spread, and zero sensors, reached `ready`;
+  - null Q became a retryable drawing failure;
+  - null direction, duration and period were not rejected by the schema.
+
+  The ten data rows were confirmed correct, the packet passed 20/20, and the repaired `counts-unchecked` and `eager-load` controls were accepted. Filed unchanged: `reviews/2026-12-04-signals-infrasound-ui-preview-review-gpt.md` (`0df89180…b2e1`), zip `reviews/evidence/2026-12-04-signals-infrasound-ui-preview-review-gpt/` (`8f428d70…49e6`, 20/20 members equal to its MANIFEST). The completed assessment rev 2 recheck zip was filed the same way: `reviews/evidence/2026-12-04-signals-section7-assessment-rev2-recheck-gpt/` (`7c206fbf…0faf`, 6/6).
+- **Fix, module `checkData`:**
+  - every mandatory physical field must be a finite number in its range: direction 0 ≤ d < 360; frequency 0.02–0.07 Hz; speed 300–500 m/s; duration ≥ 1 s, no upper limit (a summed quantity); Q 0–1; computed period 14–50 s (1/f for the product band);
+  - spreads are null only where the window holds one detection, otherwise finite and ≥ 0 (direction spread ≤ 180°); zero and sub-step spreads, and Q = 0, stay valid;
+  - counts are safe integers with 1 ≤ dominant ≤ all;
+  - sensors: a safe integer, array size exactly IS26's 5, and 3 ≤ contributing ≤ array size.
+
+  Malformed data now ends as a terminal `schema` failure: empty panel, no retry, static content intact. The builder's `check_schema` applies the same rules.
+- **Data unchanged:** `build_infrasound.py --check` is byte-identical (1,742 B, `9e139cdf…6d64`). No displayed value changed.
+- **New controls (UI suite):**
+  - 18 re-pinned schema cases:
+    - Q null and as a string;
+    - direction, frequency, speed, duration and period null;
+    - duration −1 and 0, period −1 and 13;
+    - direction, frequency and speed spread negative, direction spread 181;
+    - sensors 0 of 0, 4 of 4, 2 of 5;
+  - two positive controls (Q = 0; direction spread 0 with five detections reads "below 0.1°");
+  - three isolated breaks, each restoring exactly one preview-era check:
+    - `required-unchecked`: 8 failures, exactly GPT's set. Null Q, direction, duration and period become `draw` failures; negative or zero duration and out-of-range period reach `ready`. Null frequency and speed were already rejected by the old range check.
+    - `negative-spread-unchecked`: 4 failures.
+    - `sensors-unchecked`: 3 failures.
+- **New controls (builder test):** 16 rejection cases on the builder's own schema, plus 3 positive controls. Against the preview's builder (`dc10163`) the 16 fail, and a crash on null counts as a failure, not a rejection. Against r1 they pass (`builder-control-r1.txt`).
+- **Results:**
+  - UI suite **122/122** (11:26:53 UTC);
+  - affected breaks 10/10 caught (3 new, the 6 schema breaks around the changed code, `budget-over`; `breaks-r1.txt`);
+  - builder **145/145**.
+  - Not rerun: the other 23 module and page breaks (their code is unchanged; added checks cannot make a failing break pass) and the shared Signals suites (only section 7's SRI key changed in `signals.html`; GPT asked for no broad reruns).
+- **Remeasured (P1, Chad's decision):**
+
+| | r1 measured | D9 | Proposed P1 |
+|---|---|---|---|
+| Data | 1,742 B (683 B gzip) | ≤ 3,000 B | unchanged |
+| Module `signals-infrasound.js` | **17,652 B** (7,051 B gzip; sha256 `87bf11a2…0792`) | ≤ 14,000 B (estimate) | ≤ 18,000 B |
+| First open (module + data, decoded) | **19,394 B** | ≤ 17,000 B | ≤ 20,000 B |
+| Static `signals.html` growth | +10,607 B (SRI key only changed in r1) | ≤ 7,000 B (estimate) | overrun disclosed |
+
+  The suite's 1h/1i use the proposed P1 figures and print the D9 comparison; passing them does not show D9 compliance. Gzip figures are level 9, mtime 0, not measured transfers. SRI/cache key `202612041135`.
+- **Evidence (r1):** `breaks-r1.txt`, `infrasound-ui-r1.txt`, `builder-tests-r1.txt`, `builder-control-r1.txt` in `reviews/evidence/2026-12-04-signals-infrasound-ui-preview/`.
+- **Lesson (GPT):** hash manifests come only from measured bytes. A placeholder line with an invented hash was briefly written into the Mac packet's `SHA256SUMS` before the real file replaced it; it never reached a reviewed artifact.

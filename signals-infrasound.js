@@ -14,6 +14,7 @@ const KEYS = '["schema","source","label_basis","first_label","last_label","step_
 const COLS = '["t","baz","baz_sd","f","f_sd","v","v_sd","dur","q","period","n_dom","n_all","sens_max","sens_array","attribution"]';
 const STEPS = '{"baz":0.1,"baz_sd":0.1,"f":0.001,"f_sd":0.001,"v":1,"v_sd":1,"dur":1,"q":0.01,"period":1}';
 const DP = { baz: 1, baz_sd: 1, f: 3, f_sd: 3, v: 0, v_sd: 0, dur: 0, q: 2, period: 0 };
+const RANGE = { baz: [0, 360], f: [0.02, 0.07], v: [300, 500], dur: [1, Infinity], q: [0, 1], period: [14, 50] }, ARRAY = 5;   // required, finite; period = 1/f in s; duration is a sum, no upper limit
 const S = { state: 'idle', why: '', kind: '', gen: 0, ctl: null, D: null, E: null, sel: 0 };
 window.__sgInfrasoundState = Object.freeze({ get state() { return S.state; }, get why() { return S.why; }, get kind() { return S.kind; },
   get gen() { return S.gen; }, get sel() { return S.sel; } });
@@ -41,10 +42,11 @@ function checkData(D) {
     const e = Object.fromEntries(cols.map((c, j) => [c, a[j]])), k = PINS.entries.indexOf(e.t), i = LABS.indexOf(e.t);
     if (k < 0 || i <= prev) bad('entry label ' + e.t); prev = i; e.i = i;
     if (D.flag[i] === 3) bad('entry where there is no data');
-    if (!(e.baz >= 0 && e.baz < 360 && e.f >= 0.02 && e.f <= 0.07 && e.v >= 300 && e.v <= 500 && e.q >= 0 && e.q <= 1)) bad(e.t + ' range');
-    if (!Number.isInteger(e.n_dom) || !Number.isInteger(e.n_all) || e.n_dom < 1 || e.n_dom > e.n_all) bad(e.t + ' counts');
-    if (!Number.isInteger(e.sens_max) || !Number.isInteger(e.sens_array) || e.sens_max > e.sens_array) bad(e.t + ' sensors');
+    for (const c in RANGE) if (!fin(e[c]) || e[c] < RANGE[c][0] || e[c] > RANGE[c][1] || (c === 'baz' && e[c] >= 360)) bad(e.t + ' ' + c + ' missing or out of range');
+    if (!Number.isSafeInteger(e.n_dom) || !Number.isSafeInteger(e.n_all) || e.n_dom < 1 || e.n_dom > e.n_all) bad(e.t + ' counts');
+    if (!Number.isSafeInteger(e.sens_max) || e.sens_array !== ARRAY || e.sens_max < 3 || e.sens_max > e.sens_array) bad(e.t + ' sensors');
     for (const c of ['baz_sd', 'f_sd', 'v_sd']) if ((e[c] === null) !== (e.n_all === 1)) bad(e.t + ' spread availability');
+    for (const c of ['baz_sd', 'f_sd', 'v_sd']) if (e[c] !== null && (!fin(e[c]) || e[c] < 0 || (c === 'baz_sd' && e[c] > 180))) bad(e.t + ' ' + c + ' negative or out of range');
     for (const c in steps) if (e[c] !== null && (!fin(e[c]) || !onStep(e[c], steps[c]))) bad(e.t + ' ' + c + ' not at its step');
     if (e.attribution !== (e.t === PINS.published ? 'published' : 'unresolved')) bad(e.t + ' attribution');
     E.push(e);
