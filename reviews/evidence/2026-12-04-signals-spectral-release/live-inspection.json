@@ -1,0 +1,17 @@
+{
+ "page": "https://theonetheonlythechad.github.io/mother-earth/signals.html?live-check=20261204#spectral",
+ "route": "Claude desktop app browser pane (Chromium), pane hidden; values read with in-page JavaScript; times UTC",
+ "deployed": {"main": "7886f89c1f505f4e71ef4008d3542e822d4834a7", "pages_build": "success, headSha 7886f89, updated 2026-12-04T05:52:12Z (gh run list)"},
+ "before_open": {"spectral_requests": [], "state": null, "open_button": "sf-open: Show the spectra (one file, about 26 KB)", "static_tables": 2, "disclaimer_starts": "Reference only: these are laboratory reference spectra of three prepar"},
+ "after_open": {"state": "ready", "requests": ["signals-spectral.js?v=202612040700 transfer 6254 / decoded 14324", "assets/signals/spectral/usgs-splib07a-beck-3.json transfer 8334 / decoded 26115"], "line_runs_per_sample": [3, 1, 3], "dots_per_sample": [470, 474, 457], "band": false, "band_checked": false,
+   "default_readout": "Channel 442 of 480, 2.2050 µm (136.0 THz). Kaolinite CM9: 0.288 (± 0.0018 …); Hematite GDS27: 0.813 (± 0.0017 …); Lawn grass GDS91 (green): 0.165 (± 0.0018 …)."},
+ "readout_keyboard": {"focus": "sf-svg", "home": "Channel 1 of 480, 0.2051 µm (1461.7 THz). Kaolinite CM9: deleted by USGS (no measurement); …",
+   "channel_239": "Channel 239 of 480, 0.8350 µm (359.0 THz). Kaolinite CM9: deleted by USGS (no measurement); Hematite GDS27: 0.235 (± 0.0009 …); Lawn grass GDS91 (green): 0.703 (± 0.0010 …).",
+   "end": "Channel 480 of 480, 2.9760 µm (100.7 THz). Kaolinite CM9: 0.129 (± 0.0109 …"},
+ "band_toggle": {"band": true, "checked": true, "band_shapes": 7},
+ "leave_reopen_synthetic": {"events": "synthetic pagehide/pageshow (persisted:true); not a real bfcache restore", "before": {"gen": 1, "band": true}, "after_leave": {"state": "idle", "band": false}, "reopened": {"state": "ready", "gen": 3, "band": false, "checked": false, "band_shapes": 0, "lines": 3}, "static_tables_kept": 2},
+ "drawing_failure_retry": "not exercised live (would need fault injection into the live page); covered by suite checks 13/13b at 2f2bb09",
+ "sources": {"#signals-spectral": true, "contents_link": true, "catalogue_item": "Spectral fingerprints: identifying materials through their interaction with light"},
+ "screenshot": "live-section-band-on-channel239.jpg (band on, channel 239 selected; kaolinite gap visible at the cursor)",
+ "read_at_utc": "2026-12-04T05:58–05:59"
+}

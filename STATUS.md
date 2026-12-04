@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 4 Dec 2026
 
+## 4 Dec 05:59:48 UTC (clock reading) — **SIGNALS section 2 live** (merge `7886f89` of `ab5bb21`; payload `2f2bb09`)
+- Chad's Approve line named `ab5bb21`. `--no-ff` merge into main `58f6a8f`, tree equal to the approved head; pushed 05:51:14 UTC; Pages success 05:52:12.
+- Pinned verifier sha-checked on the site, run unchanged: **manifest_ok true, 136/136** (05:56:36–05:57:29 UTC). Report filed byte-identical to the verifier's output (`01ef88cc…6981`).
+- Live inspection: lazy (2 requests on Open), three curves with gaps, readout incl. channel 239 deleted, band toggle, synthetic leave/reopen resets the band. Record `reviews/2026-12-04-signals-spectral-release-record.md`. REGISTER now live. Close-out remaining.
+
 ## 4 Dec 05:47:12 UTC (clock reading) — **SIGNALS section 2 RC passed by GPT; awaiting Chad's Approve line** (`signals-spectral-rc`; not merged or deployed)
 - GPT's RC review **PASS for `5176ccf`** filed unchanged: `reviews/2026-12-04-signals-spectral-release-rc-review-gpt.md` (`2a431722…0dc4`), zip (`07913812…c6bf`).
 - Checklist F4 sha suffix corrected to `…03bd`; F6 done, F7 added. Final records-only head identity note: RC packet §8 (136/136 payload unchanged, manifest/verifier hashes unchanged, main integrated, tree clean). No release before Chad's Approve line.
