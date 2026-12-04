@@ -85,7 +85,7 @@
     <h3 id="sf-h">2. Spectral fingerprints: identifying materials through their interaction with light</h3>
     <p class="sg-tags"><span class="ev cat">Reference</span> Laboratory measurements · USGS Spectral Library Version 7 (2017) · Not live, not a place</p>
     <p>How much light three prepared samples reflect at each wavelength from the ultraviolet to the shortwave infrared, measured in a USGS laboratory: a clay mineral (kaolinite), an iron oxide (hematite) and freshly picked green grass. Each material absorbs at its own wavelengths, so the shapes differ: kaolinite’s paired dip near 2.2 µm, hematite’s ferric-iron dip near 0.87 µm, grass’s chlorophyll dip in the red and its steep rise near 0.73 µm.</p>
-    <p class="sg-where" id="sf-disclaimer"><b>What this is not:</b> laboratory reference spectra of three prepared samples. They show what each material’s reflectance looks like under lab conditions. They do not show what is on the ground anywhere, and nothing on this page identifies a material in a satellite image, including the Cape Town views in section 1.</p>
+    <p class="sg-where" id="sf-disclaimer"><b>Reference only:</b> these are laboratory reference spectra of three prepared samples. They show what each material’s reflectance looks like under lab conditions. They do not show what is on the ground anywhere, and nothing on this page identifies a material in a satellite image, including the Cape Town views in section 1.</p>
     <div class="sg-load" id="sf-load">
       <button type="button" id="sf-open">Show the spectra (one file, about 26 KB)</button>
       <p class="sg-status" id="sf-status" role="status" aria-live="polite">Not loaded. Nothing is fetched until you ask; the first time also loads this section’s code, about 15 KB. The samples and the feature table below are available without loading anything.</p>
@@ -298,7 +298,7 @@ addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.text
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the spectra viewer ('+w+'). The graph is not shown; the description, samples and feature table stay available.'};
 b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSpectral){window.__sgSpectral.open(t0);return}if(s)return;const k=++g;
-b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-spectral.js?v=202612040600';s.integrity='sha384-XtYuzNeHkpxOV2Fo4gMd7EKE9fiEtmNARk2TTOOEhG+e4b1OjGdCoqf/Mk7X97Ba';
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-spectral.js?v=202612040700';s.integrity='sha384-HFiiM2ewEvYeSog2I3uuH0VJ3IXomQR4X+UPcw/POTjNNQRSt29VAOLsKTg07KDq';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgSpectral)return f(k,'its code is not usable');g++;window.__sgSpectral.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});

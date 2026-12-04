@@ -49,7 +49,7 @@ function checkData(D) {
 
 // ---------- lifecycle
 function retire() { S.gen++; if (S.ctl) { S.ctl.abort(); S.ctl = null; } }
-function clearView() { view.hidden = true; view.inert = false; view.style.visibility = ''; view.innerHTML = ''; S.D = null; }
+function clearView() { view.hidden = true; view.inert = false; view.style.visibility = ''; view.innerHTML = ''; S.D = null; S.band = false; }   // R1: every fresh Open starts with the band off
 function fail(gen, why, kind) {
   if (gen !== S.gen) return;
   retire(); clearView(); S.state = 'failed'; S.why = why; S.kind = kind;
@@ -120,6 +120,7 @@ function build() {
 <div class="sf-box" id="sf-box"><svg id="sf-svg" tabindex="0" role="application" aria-label="Spectra chart: left and right arrows move the selected channel; Page Up and Page Down ten channels; Home and End the first and last." aria-describedby="sf-read"></svg></div>
 <p class="sf-read" id="sf-read" aria-live="polite"></p>
 <p class="dim">Hematite’s first valid channel (0.2481 µm) lies just left of the axis; the readout reaches it. No curve is extended past its own first or last channel.</p></div>`;
+  $('sf-band').checked = S.band;
   $('sf-band').addEventListener('change', e => { S.band = e.target.checked; try { draw(); } catch (x) { fail(S.gen, 'the graph could not be drawn', 'draw'); } });
   const svg = $('sf-svg'); svg.addEventListener('keydown', onKey); svg.addEventListener('pointerdown', onPointer);
 }

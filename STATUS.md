@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 4 Dec 2026
 
+## 4 Dec 05:17:37 UTC (clock reading) — **SIGNALS section 2 preview r1 for GPT's recheck** (`signals-spectral-ui`; not merged or deployed)
+- GPT's preview review (REVISE R1; C1, C2) filed unchanged: `reviews/2026-12-04-signals-spectral-ui-preview-review-gpt.md` (`23f86caa…024e`), zip `reviews/evidence/2026-12-04-signals-spectral-ui-preview-review-gpt/` (`2229683a…024e`).
+- R1: the error band now starts off on every fresh Open (reset in `clearView`, checkbox built from state). New checks 8c–8f and 13b fail on `e766d19` (84/87: 8e, 13b-2, C1) and pass now (87/87). Breaks `band-default-on` (retargeted) and `band-state-retained` (new) fail the suite; other 19 reused.
+- C1: disclaimer lead-in "Reference only:". C2: `signals-animals-ui` stays 107/108 (19b, +8,521 B; historical whole-page gate, not section 2's budget); "passes once main includes it" withdrawn as validation. Module 14,324 B, first open 40,439 B, static page +8,529 B; SRI key `202612040700`.
+
 ## 4 Dec 04:54:50 UTC (clock reading) — **SIGNALS section 2 branch preview built for GPT review** (`signals-spectral-ui`; not merged or deployed)
 - GPT's rev 2.1 recheck PASS filed unchanged (`reviews/2026-12-04-signals-section2-assessment-rev21-recheck-gpt.md`, `37f5fa54…7d70`). Chad accepted D1–D7 and gave the build go (4 Dec).
 - Built: `signals-spectral.js` (14,224 B), `assets/signals/spectral/` (data 26,115 B = the assessment's measurement; SOURCE.json), builder `build_spectral.py` (zip MD5/sha256 first), static section text and tables in `signals.html`, Sources `#signals-spectral`, REGISTER (preview). First open 40,339 B (caps 26,500 / 18,500 / 45,000).

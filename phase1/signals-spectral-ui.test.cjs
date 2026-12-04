@@ -5,7 +5,9 @@
  * Contract under test: assessment rev 2.1 §8.4 (data pin, schema, size before parse, one 15 s deadline incl. a pre-reveal check,
  * generation ownership and cancellation, retry rules, static fallbacks, caps 26,500 / 18,500 / 45,000 B).
  * BREAK=<name> edits the served signals-spectral.js (the loader's integrity is restamped), or for HTML_BREAKS the served loader;
- * the edit must apply (else exit 2) and the suite must fail. Leaving is exercised with synthetic pagehide/pageshow (not real bfcache). */
+ * the edit must apply (else exit 2) and the suite must fail. Leaving is exercised with synthetic pagehide/pageshow (not real bfcache).
+ * r1 (GPT preview review R1, 4 Dec 2026): 8c/8d (band on, leave, reopen; off control) and 13b (band on, drawing failure, Try again)
+ * check that each fresh Open starts with the band off and that checkbox, state and drawing agree. */
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const BASE = process.argv[2] || 'http://127.0.0.1:8899', ROOT = path.join(__dirname, '..'), BREAK = process.env.BREAK || '';
 const DIR = 'assets/signals/spectral/', SRC = JSON.parse(fs.readFileSync(path.join(ROOT, DIR + 'SOURCE.json'))), A = SRC.assets.data;
@@ -25,7 +27,8 @@ const BREAKS = {
   'no-prereveal-check': [["    if (left() < 0) throw Object.assign(new Error(LATE), { kind: 'timeout' });\n", "\n"]],
   'retry-after-integrity': [["const again = kind !== 'integrity' && kind !== 'schema';", "const again = true;"]],
   'join-gaps': [["      if (r[i] === null) continue;\n      d += (i > 0 && r[i - 1] !== null ? 'L' : 'M')", "      if (r[i] === null) continue;\n      d += (d ? 'L' : 'M')"]],
-  'band-default-on': [["const S = { state: 'idle', why: '', kind: '', gen: 0, ctl: null, D: null, sel: 0, band: false };", "const S = { state: 'idle', why: '', kind: '', gen: 0, ctl: null, D: null, sel: 0, band: true };"]],
+  'band-default-on': [["S.D = null; S.band = false; }", "S.D = null; S.band = true; }"]],   // r1: retargeted to the per-open reset (the old initial-value edit is now masked by it)
+  'band-state-retained': [["S.D = null; S.band = false; }", "S.D = null; }"], ["  $('sf-band').checked = S.band;\n", ""]],   // r1: restores GPT's R1 defect (state kept across Opens, checkbox built unchecked)
   'band-label-spread': [["Show the error band: USGS standard deviation of the mean; not total uncertainty", "Show the error band: spread of repeat measurements"]],
   'thz-off': [["(299.792458 / w).toFixed(1)", "(299792.458 / w).toFixed(1)"]],
   'partial-panel': [["  retire(); clearView(); S.state = 'failed';", "  retire(); S.state = 'failed';"]],
@@ -90,6 +93,7 @@ const ui = p => p.evaluate(() => ({ btnHidden: document.getElementById('sf-open'
   staticOk: ['sf-disclaimer', 'sf-samples', 'sf-features'].every(id => { const e = document.getElementById(id); return e && !e.hidden && e.textContent.trim().length > 100; }) && document.querySelectorAll('#sf-ftable tbody tr').length === 7 }));
 const readAt = async (p, i) => { await p.focus('#sf-svg'); await p.keyboard.press('Home'); for (let k = 0; k < Math.floor(i / 10); k++) await p.keyboard.press('PageUp'); for (let k = 0; k < i % 10; k++) await p.keyboard.press('ArrowRight'); return p.textContent('#sf-read'); };
 const leave = p => p.evaluate(() => dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
+const bandUi = p => p.evaluate(() => ({ state: window.__sgSpectralState.state, band: window.__sgSpectralState.band, box: document.getElementById('sf-band') ? document.getElementById('sf-band').checked : null, polys: document.querySelectorAll('.sf-band').length }));
 
 (async () => {
   // 1. before open; static content; open; requests; budgets
@@ -108,7 +112,8 @@ const leave = p => p.evaluate(() => dispatchEvent(new PageTransitionEvent('pageh
     console.log('measured: module', log.bytes.mod, 'data', log.bytes.data, 'first open', first);
     const u1 = await ui(p); ok('1i open button hidden, static text intact', u1.btnHidden && u1.staticOk, u1);
     // 2. wording
-    const txt = (await p.textContent('#spectral')).replace(/\s+/g, ' ');
+    const txt = (await p.textContent('#spectral')).replace(/\s+/g, ' '), txt0 = txt;
+    ok('2 wording: disclaimer lead-in "Reference only:" (C1)', /^Reference only: these are laboratory reference spectra/.test((await p.textContent('#sf-disclaimer')).trim()) && !/What this is not: laboratory/.test(txt0), (await p.textContent('#sf-disclaimer')).slice(0, 60));
     for (const [name, re] of [['not a place', /Not live, not a place/], ['identifies nothing', /nothing on this page identifies a material in a satellite image, including the Cape Town views in section 1/],
       ['band label', /Show the error band: USGS standard deviation of the mean; not total uncertainty/], ['not total uncertainty explained', /It is not total uncertainty: calibration, viewing geometry, sample variability and wavelength accuracy are not in it/],
       ['superseded 2003', /2003 description \(superseded in Version 7\)/], ['purity is spectral', /a spectral rating, not a chemical-purity guarantee/], ['grass geometry unknown', /how the grass was presented to the instrument is not stated/],
@@ -148,6 +153,12 @@ const leave = p => p.evaluate(() => dispatchEvent(new PageTransitionEvent('pageh
     await leave(p); const u2 = await ui(p), s2 = await St(p);
     ok('8a pagehide releases the panel; static text intact', s2.state === 'idle' && u2.viewEmpty && !u2.btnHidden && !u2.btnDis && /Released when you left/.test(u2.status) && u2.staticOk, [s2, u2]);
     await p.click('#sf-open'); await settle(p); ok('8b open again works', (await St(p)).state === 'ready' && log.a === 2, log);
+    // r1 (R1): off control, then band on, leave, reopen
+    const c0 = await bandUi(p); ok('8c control: band off after an Open with it off (state, checkbox, drawing agree)', c0.state === 'ready' && !c0.band && c0.box === false && c0.polys === 0, c0);
+    await p.check('#sf-band'); const c1 = await bandUi(p); ok('8d band on within an Open: state, checkbox and polygons agree', c1.band && c1.box === true && c1.polys > 0, c1);
+    await leave(p); await p.click('#sf-open'); await settle(p); const c2 = await bandUi(p);
+    ok('8e band on, leave, reopen: starts off again (state false, checkbox unchecked, no polygons)', c2.state === 'ready' && !c2.band && c2.box === false && c2.polys === 0, c2);
+    await p.check('#sf-band'); await p.uncheck('#sf-band'); const c3 = await bandUi(p); ok('8f toggling after reopen still works', !c3.band && c3.box === false && c3.polys === 0, c3);
   } catch (e) { ok('1-8 block completed', false, String(e.message).slice(0, 200)); }
   await b.close(); }
 
@@ -187,6 +198,14 @@ const leave = p => p.evaluate(() => dispatchEvent(new PageTransitionEvent('pageh
   { const init = "(() => { const o = Element.prototype.setAttribute; Element.prototype.setAttribute = function (k, v) { if (k === 'viewBox' && this.id === 'sf-svg') throw new Error('x'); return o.call(this, k, v); }; })();";
     const { b, p } = await page({ init }); await p.click('#sf-open'); await settle(p); const s = await St(p), u = await ui(p);
     ok('13 drawing failure: failed (draw), graph withdrawn, static text stays, Try again', s.state === 'failed' && s.kind === 'draw' && u.viewEmpty && /Drawing failed/.test(u.status) && u.staticOk && !u.btnHidden, [s, u]); await b.close(); }
+  // 13b (r1, R1): band on, then a drawing failure on redraw, then Try again: starts with the band off, everything consistent
+  { const init = "(() => { const o = Element.prototype.setAttribute; Element.prototype.setAttribute = function (k, v) { if (k === 'viewBox' && this.id === 'sf-svg' && window.__breakDraw) throw new Error('x'); return o.call(this, k, v); }; })();";
+    const { b, p } = await page({ init }); await p.click('#sf-open'); await settle(p); await p.check('#sf-band');
+    const c1 = await bandUi(p); await p.evaluate(() => { window.__breakDraw = true; }); await p.setViewportSize({ width: 1000, height: 900 }); await p.waitForTimeout(800);
+    const s1 = await St(p); await p.evaluate(() => { window.__breakDraw = false; });
+    ok('13b-1 band was on, then a redraw failed (draw)', c1.band && c1.polys > 0 && s1.state === 'failed' && s1.kind === 'draw', [c1, s1]);
+    await p.click('#sf-open'); await settle(p); const c2 = await bandUi(p);
+    ok('13b-2 Try again after the drawing failure: band off (state false, checkbox unchecked, no polygons)', c2.state === 'ready' && !c2.band && c2.box === false && c2.polys === 0, c2); await b.close(); }
   // 14. leave while the data is loading: aborted, never adopted
   { const { b, p, log } = await page({ delay: 1500 }); await p.click('#sf-open'); await p.waitForTimeout(300); await leave(p); await p.waitForTimeout(2500); const s = await St(p), u = await ui(p);
     ok('14a not adopted after leaving', s.state === 'idle' && u.viewEmpty && !u.btnHidden, [s, u]);

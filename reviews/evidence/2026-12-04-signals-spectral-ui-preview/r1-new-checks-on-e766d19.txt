@@ -1,0 +1,5 @@
+measured: module 14224 data 26115 first open 40339
+FAIL 2 wording: disclaimer lead-in "Reference only:" (C1) "What this is not: laboratory reference spectra of three prep"
+FAIL 8e band on, leave, reopen: starts off again (state false, checkbox unchecked, no polygons) {"state":"ready","band":true,"box":false,"polys":7}
+FAIL 13b-2 Try again after the drawing failure: band off (state false, checkbox unchecked, no polygons) {"state":"ready","band":true,"box":false,"polys":7}
+signals-spectral-ui: 84 passed, 3 failed

@@ -1,4 +1,12 @@
-# SIGNALS section 2 (Spectral fingerprints, three USGS laboratory spectra): branch preview for GPT review
+# SIGNALS section 2 (Spectral fingerprints, three USGS laboratory spectra): branch preview for GPT review (r1)
+
+> **r1 (4 Dec 2026)** answers GPT's preview review `reviews/2026-12-04-signals-spectral-ui-preview-review-gpt.md` (sha256 `23f86caa…024e`; REVISE R1 plus wording/record corrections C1, C2), relayed by Chad with his direction on test 19b. GPT's evidence zip is filed unchanged in `reviews/evidence/2026-12-04-signals-spectral-ui-preview-review-gpt/` (`2229683a…024e`). The first preview was `e766d19`.
+> - **R1 fixed:** the error band could be drawn while its checkbox was unchecked after leave → reopen, or after a drawing failure → Try again (the band state survived; the checkbox was rebuilt unchecked). `clearView()` now resets the band to off, so every fresh Open, failure and leave starts with it off, and `build()` sets the checkbox from that state. Normal on/off within one Open is unchanged.
+> - **Regressions added:** 8c (control: off after an Open with it off), 8d (on within an Open: state, checkbox and polygons agree), 8e (on → leave → reopen: off, unchecked, no polygons), 8f (toggling still works after reopen), 13b (on → drawing failure on redraw → Try again: off, unchecked, no polygons). **On the `e766d19` module and page the suite fails exactly 8e, 13b-2 and the new C1 wording check (84/87); the controls pass there** (`r1-new-checks-on-e766d19.txt`).
+> - **Breaks:** `band-default-on` retargeted to the per-open reset (its old edit of the initial value is masked by the reset); new `band-state-retained` restores R1's defect. Both fail the suite (4 and 2 FAIL lines). The other 19 break patterns still occur exactly once and are unaffected by the change, so their results are reused.
+> - **C1:** the disclaimer's lead-in is now "Reference only: these are laboratory reference spectra …" (it read "What this is not: laboratory reference spectra …", which reversed its meaning).
+> - **C2 (test 19b), corrected wording in §0 and §6:** the outcome stays **107/108** with its failure evidence; the earlier claim that it "passes again once main contains the change" is withdrawn as a validation argument.
+> - **Remeasured:** module 14,324 B (5,964 B gzip), data 26,115 B (unchanged), first open **40,439 B**; static `signals.html` growth against main `58f6a8f` **+8,529 B** (+8,521 B at `e766d19`; +8 B for the new lead-in). SRI/cache key `202612040700`. Section 2 suite **87/87**; builder 27/27 (rerun). Shared Signals suites not rerun: `signals.html` changed only in section 2's disclaimer text and loader stamp, so their results from `e766d19` are reused.
 
 4 Dec 2026 · Claude · branch `signals-spectral-ui` (from main `58f6a8f`, assessment rev 2.1). **Page only; not merged, not deployed; no hub change; no new source bytes; no provider contact.** Times are UTC unless marked SAST.
 
@@ -24,9 +32,9 @@
 | Builder `--check` (with the module block) | 2 files identical (data byte for byte; SOURCE.json except its environment line) |
 | Builder breaks `BREAK=zero-for-deleted`, `BREAK=err-on-deleted` | both stop the build |
 | `test_build_spectral.py` | **27/27** |
-| Page suite `signals-spectral-ui` | **80/80**; **21/21** page and loader breaks fail it (§5) |
+| Page suite `signals-spectral-ui` | **80/80**; **21/21** page and loader breaks fail it (§5). *r1: **87/87**; **23/23** breaks (two band breaks added/retargeted)* |
 | Shared Signals suites (`signals.html` changed): `signals-ui` · `signals-nav` · `signals-sound-ui` · `signals-solar-ui` · `signals-landsat-ui` · `signals-seismic-ui` · `signals-seismic-targeted` | **66/66 · 3,886/0 · 86/86 · 76/76 · 95/95 · 71/71 · 53/53** (two catalogue pins updated, §6) |
-| `signals-animals-ui` | **107/108**: test 19b (section 5's own gate on `signals.html` growth against main, ≤ 3,500 B) fails at +8,521 B because of section 2's agreed static text (§6). Disclosed; test kept |
+| `signals-animals-ui` | **107/108** (corrected wording in r1): the failed assertion is 19b, "signals.html grows by ≤ 3,500 B (shell + loader)", measured +8,521 B. It is a historical whole-page growth gate from the section 5 preview, compared against moving `origin/main`, and does not apply to section 2's incremental budget. Disclosed; test and failure evidence kept (§6) |
 | SRI checks, sections 1, 2, 4, 5, 6 and 10 | all OK |
 
 ## 1. Chad's go and GPT's recheck
@@ -81,7 +89,7 @@ Disclosed from the runs:
 
 - `signals.html` changed, so the shared Signals suites ran serially. Two catalogue pins were updated, as with every earlier section: `signals-ui` 1e and `signals-sound-ui` 1c now expect `#spectral` after `#em`. They fail on main, where section 2 has no link.
 - `signals-seismic-ui` and `signals-seismic-targeted` first errored because the local static server stopped (its 30-minute background limit); after a restart both passed (71/71, 53/53).
-- **`signals-animals-ui` 19b fails (107/108):** a section 5 preview gate that `signals.html` grows by at most 3,500 B against `origin/main`. Section 2 adds 8,521 B, mostly the static sample and feature tables that the contract (§8.4) puts in the page so they survive any failure. The test is kept, not edited; it compares against main and passes again once main contains section 2. Flagged for GPT and Chad.
+- **`signals-animals-ui` 19b fails (107/108)** *(wording corrected in r1)*. The failed assertion is 19b, "signals.html grows by ≤ 3,500 B (shell + loader)", measured **+8,521 B**. It is a historical whole-page growth gate written for the section 5 preview and compared against moving `origin/main`. It is not a section 5 functional failure, and it is not an applicable budget for section 2. The +8,521 B (now +8,529 B) is a real static-page cost, kept visible for GPT's review: mostly the sample and feature tables that the contract (§8.4) puts in the page so they survive any failure. The test, its allowance and its failure evidence are kept unchanged. No Animals-tab run or preservation-pin extension follows from it. ~~It compares against main and passes again once main contains section 2.~~ *(withdrawn in r1: a moving comparison target would make the gate disappear without establishing correctness.)* If 19b is repaired later, it should be scoped to the section 5 bytes it owns, with a deliberate section 5 size violation proving that the revised guard catches it.
 - The shared suites ran before the last module change (a wording fix in the drawing-failure message and a new cache key); that change touches only section 2's module string and loader stamp, so their results are reused. The section 2 suite and builder tests were rerun after it (80/80, 27/27).
 - Animals tab suite not run (Animals unchanged; standing rule).
 
