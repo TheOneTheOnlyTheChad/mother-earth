@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 4 Dec 2026
 
+## 4 Dec 16:59 UTC — **SIGNALS section 9: branch preview `signals-magnetic-ui` frozen for GPT's preview review** (page only; not merged or deployed)
+- Built from assessment rev 2 and D1–D11 with the retained A1 file only (no download): builder `phase1/signals/build_magnetic.py`, data `assets/signals/magnetic/her-2024-05-10-12-min.json` (38,500 B, `d413cb51…6fb9`), `SOURCE.json`, module `signals-magnetic.js` (13,635 B; loader key `202612041700`), `magnetic_sri.mjs`, catalogue entry 9 live for the magnetic field only (ionosphere marked not yet assessed), section text, Sources `#signals-magnetic`. No hub change, no REGISTER change (at RC).
+- Measured: first open 52,135 B (D9 60,000); data within 42,000; module within 18,000; static `signals.html` +7,718 B (estimate ≤ 8,000).
+- Tests: UI 108/108; 33 breaks all caught (two initially uncaught — `draw-failure-ready`, `unequal-heights` — tests fixed and rerun; disclosed); builder 38/38 and 4/4 builder breaks; shared Signals suites pass (signals-ui and signals-sound-ui catalogue pins extended); `signals-animals-ui` 19b historical growth gate fails at +7,718 B (disclosed, not raised). Record: `reviews/2026-12-04-signals-magnetic-ui-preview.md`. Next: GPT's preview review.
+
 ## 4 Dec 16:21 UTC — **SIGNALS section 9: GPT rev 2 recheck PASS filed; Chad's preview build go** (records only)
 - GPT focused recheck of assessment rev 2 (`fd4c73b`): **PASS**, R1–R3 and C1 closed, 72/72 focused checks; no blocking finding before the preview. Filed unchanged: `reviews/2026-12-04-signals-section9-assessment-rev2-recheck-gpt.md` (`6dcb8c76…8336`, = Mac copy); zip in `reviews/evidence/2026-12-04-signals-section9-assessment-rev2-recheck-gpt/` (`e561bbe2…662c`; 15/15 MANIFEST OK).
 - Chad's go: build the bounded `signals-magnetic-ui` branch preview from rev 2 and D1–D11 with the retained A1 file; focused builder/UI and affected shared Signals checks; measured sizes; frozen for GPT's preview review. No download, hub change, account, correspondence, merge or deploy; ionosphere separate; no Animals pin extension or automatic broad packs. Checklist rev 54 (M5, M6; M7 in progress).

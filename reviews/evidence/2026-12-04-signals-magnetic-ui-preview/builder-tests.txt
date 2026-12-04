@@ -1,0 +1,8 @@
+test_build_magnetic: 38 passed, 0 failed
+run 16:58:32-16:58:33 UTC
+build_magnetic --check: OK 2 files identical
+Builder breaks (each must make test_build_magnetic.py fail):
+no-sentinel exit=1 :: test_build_magnetic: 31 passed, 3 failed (BREAK no-sentinel) :: BREAK no-sentinel builder exit 0  "her-2024-05-10-12-min.json", "bytes": 38500, "sha256": "d413cb518d8c356ed13;FAIL 19 fixture: a sentinel X value (99999.00) fails the build build_magnetic: x: range 92174..999990 does not;FAIL 19 fixture: a sentinel Z value (88888.00) fails the build build_magnetic: z: range -230190..888880 does n;
+swap-xy exit=1 :: test_build_magnetic: 30 passed, 4 failed (BREAK swap-xy) :: BREAK swap-xy builder exit 0  "her-2024-05-10-12-min.json", "bytes": 38500, "sha256": "af9d64eeb88179527473082;FAIL 9 x: decoded values equal the source at all 4,320 minutes [0, 1, 2];FAIL 10 x: summary = first, last, min, max of the source [-49204, -49092, -49770, -46698];
+absolute exit=1 :: test_build_magnetic: 2 passed, 1 failed (BREAK absolute) :: BREAK absolute builder exit 1 build_magnetic: x: decoded summary [96388, 410713951, 96388, 410713951] vs [9638;FAIL B builder output exists under the break builder refused;
+header-unchecked exit=1 :: test_build_magnetic: 31 passed, 3 failed (BREAK header-unchecked) :: BREAK header-unchecked builder exit 0  "her-2024-05-10-12-min.json", "bytes": 38500, "sha256": "d413cb518d8c35;FAIL 19 fixture: header Data Type Quasi-definitive fails the build  "her-2024-05-10-12-min.json", "bytes": 385;FAIL 19 fixture: header IAGA Code HBK fails the build  "her-2024-05-10-12-min.json", "bytes": 38500, "sha256":;

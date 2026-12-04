@@ -1,0 +1,75 @@
+{
+ "schema": "me-signals-magnetic-source-1",
+ "built_by": "phase1/signals/build_magnetic.py",
+ "environment": {
+  "python": "3.13.18"
+ },
+ "input": {
+  "observatory": "Hermanus (HER), South Africa; operated by the South African National Space Agency (SANSA) Space Science; INTERMAGNET member since 1993",
+  "distributor": "INTERMAGNET data portal, Edinburgh GIN (British Geological Survey)",
+  "licence": "CC BY-NC 4.0 (INTERMAGNET conditions of use; HER is not on the list of institutes with different conditions). INTERMAGNET's HER record: 'South African National Space Agency (SANSA) Space Science (SSS). Permission must be obtained for commercial use.'",
+  "credit": "The results presented rely on the data collected at Hermanus. We thank the South African National Space Agency (SANSA) Space Science for supporting its operation and INTERMAGNET for promoting high standards of magnetic observatory practice (www.intermagnet.org). CC BY-NC 4.0; data via the INTERMAGNET data portal (BGS Edinburgh GIN).",
+  "state": "distributed as definitive by the INTERMAGNET portal, supplied by SANSA (header 'Definitive', publication date 2025-07-01); not included in the currently listed IRDS 2020 DOI; the individual HER 2024 review record was not separately verified",
+  "file": {
+   "name": "HER_20240510_3d_min_definitive.iaga2002.txt",
+   "bytes": 308637,
+   "sha256": "39a4fe09eb6810da6b8b8d14176ea467dc7144afc3802c0273f0c91b77b96376",
+   "request": "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetData&format=iaga2002&testObsys=0&observatoryIagaCode=HER&samplesPerDay=minute&orientation=Native&recordTermination=UNIX&dataStartDate=2024-05-10&dataDuration=3&publicationState=definitive",
+   "retrieval": "browser pane, 2026-12-04 14:25:33.330-14:25:34.498 UTC (hashed in the page and on the Mac)"
+  },
+  "header": {
+   "Format": "IAGA-2002",
+   "Source of Data": "SSS",
+   "Station Name": "Hermanus, South Africa",
+   "IAGA Code": "HER",
+   "Geodetic Latitude": "-34.425",
+   "Geodetic Longitude": "019.225",
+   "Elevation": "26",
+   "Reported": "XYZG",
+   "Sensor Orientation": "HDZF",
+   "Digital Sampling": "5.000000",
+   "Data Interval Type": "1-minute",
+   "Data Type": "Definitive",
+   "Publication Date": "2025-07-01"
+  },
+  "gin_modification_time": "2026-01-01T03:41:06Z",
+  "last_checked": "2026-12-04"
+ },
+ "selection": {
+  "interval": [
+   "2024-05-10T00:00Z",
+   "2024-05-12T23:59Z"
+  ],
+  "records": 4320,
+  "missing": 0,
+  "components": [
+   "X",
+   "Y",
+   "Z"
+  ],
+  "lowest_h_index": 1591,
+  "lowest_h_utc": "2024-05-11T02:31Z"
+ },
+ "encoding": {
+  "name": "delta-int-0.1nT",
+  "rule": "per component: first value in 0.1 nT units, then minute-to-minute differences; exact at the source precision"
+ },
+ "not_used": [
+  "fourth column (labelled G, defined as delta-F, but holding a total-field value): excluded (D3)",
+  "quasi-definitive file and the alternatives (assessment evidence only)",
+  "one-second data (reported state only)"
+ ],
+ "assets": {
+  "data": {
+   "file": "her-2024-05-10-12-min.json",
+   "bytes": 38500,
+   "sha256": "d413cb518d8c356ed135ae2757a3cc3ea8b23b7b268c5c1ca006446319596fb9"
+  }
+ },
+ "changes_from_source": [
+  "one station, three days and three components selected",
+  "values stored as integer tenths of a nanotesla, delta-coded (exact)",
+  "per-component first/last/min/max added for the page's consistency check",
+  "the fourth column dropped"
+ ]
+}
