@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 4 Dec 2026
 
+## 4 Dec 13:27:57 UTC (clock reading) — **SIGNALS section 7 RC passed by GPT; final records-only head for Chad's Approve line** (`signals-infrasound-rc`; not merged or deployed)
+- GPT's RC review: **PASS for `1051ae1`**, no technical blocker. Manifest and verifier reproduced byte-identically; offline verifier mechanics (142/142; data corruption 141; manifest corruption fails the gate); REGISTER, header comparison and P1 sizes confirmed. Filed unchanged: `reviews/2026-12-04-signals-infrasound-release-rc-review-gpt.md` (`78d574c4…ead8`), zip (`da12df71…29af7`, 18/18 members); both equal to the Mac copies.
+- Record tidies: C1 (ZIP header equality worded without a fresh byte-verification claim; RC packet §0/§3, REGISTER) and C2 (25 reused breaks, not 23; preview record §9). RC packet §9. Checklist rev 49 (I6 done; I7 awaiting Chad).
+- Final records-only head: this commit. Checked after commit: all 142 manifest paths byte-identical to the payload `88b368b` and to the manifest (0 differences). Production on Chad's own Approve line naming this head.
+
 ## 4 Dec 11:49:16 UTC (clock reading) — **SIGNALS section 7 release candidate prepared for GPT review** (`signals-infrasound-rc`; not merged or deployed)
 - Chad accepted P1 (module ≤ 18,000 B, first open ≤ 20,000 B) and the disclosed static growth (+10,607 B) and gave the RC go. Payload = GPT-passed preview r1 `88b368b` (served files unchanged; 142/142 checked).
 - REGISTER entry; BGR maw ZIP recheck 11:47:25 UTC equal (size, Last-Modified, ETag; NUMIS record 429, not reread); `release_manifest.mjs` covers `assets/signals/infrasound/`; manifest `reviews/evidence/2026-12-04-signals-infrasound-rc-manifest.json` 142 paths (`4be38879…8d2b`; added 3, changed 2); verifier `…-rc-live-verify.js` (`26b4634f…3197`), local 142/142, negative control 141. Packet `reviews/2026-12-04-signals-infrasound-release-rc.md`. Checklist rev 48. Production needs Chad's own Approve line after GPT's RC review.

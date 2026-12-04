@@ -171,7 +171,7 @@
   - UI suite **122/122** (11:26:53 UTC);
   - affected breaks 10/10 caught (3 new, the 6 schema breaks around the changed code, `budget-over`; `breaks-r1.txt`);
   - builder **145/145**.
-  - Not rerun: the other 23 module and page breaks (their code is unchanged; added checks cannot make a failing break pass) and the shared Signals suites (only section 7's SRI key changed in `signals.html`; GPT asked for no broad reruns).
+  - Not rerun: the other **25** breaks (corrected from "23" per GPT's RC review C2: the r1 suite defines 35 breaks, 32 original + 3 new; 10 were rerun, 3 new + 7 original; the header of `breaks-r1.txt` carries the same "23" and is corrected by this note). Their code is unchanged, and added checks cannot make a failing break pass and the shared Signals suites (only section 7's SRI key changed in `signals.html`; GPT asked for no broad reruns).
 - **Remeasured (P1, Chad's decision):**
 
 | | r1 measured | D9 | Proposed P1 |

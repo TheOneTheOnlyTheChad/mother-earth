@@ -20,7 +20,7 @@
   - **Changed 2:** `signals.html`, `sources.html`. Removed 0.
   - Candidate field = payload `88b368b`.
 - **Pinned verifier:** `reviews/evidence/2026-12-04-signals-infrasound-rc-live-verify.js`, 18,379 B, sha256 `26b4634fee94438b74385c24bd43d383f9ec2247515af1b10ed6110b758b3197`. Local trial 142/142 with `manifest_ok` true; negative control 141 (§4).
-- **BGR freshness recheck (metadata only, D11):** 11:47:25 UTC, the maw ZIP is equal. The NUMIS catalogue record answered 429 twice and was not reread (§3).
+- **BGR freshness recheck (metadata only, D11):** 11:47:25 UTC, the maw ZIP's size, Last-Modified and ETag match the acquisition reading; no change is indicated by those headers. No archive bytes were re-fetched or re-hashed. The NUMIS catalogue record answered 429 twice and was not reread (§3).
 
 ## 1. GPT's preview reviews (filed unchanged, on the branch before this RC)
 
@@ -46,9 +46,9 @@
 
 - **ZIP header read:** browser pane, same-origin page on `download.bgr.de`, `fetch(HEAD, no-store)` of `BGR_infrasound_maw_product.zip`, 11:47:25.544 UTC.
   - Result: HTTP 200; 135,729,707 B; Last-Modified Mon, 24 Nov 2025 11:54:28 GMT; ETag `"0322016395ddc1:0"`.
-  - **Equal to the acquisition reading** (09:40:17 UTC), so the archive behind the retained IS26 2013 member (CRC-32 `f554a88d`) is unchanged.
+  - **The size, Last-Modified and ETag match the acquisition reading** (09:40:17 UTC); no change is indicated by those headers (Claude's header read). No fresh archive or member digest was computed. Byte-level custody rests on the retained file's sha256 and the provider-index CRC-32 `f554a88d` (assessment §2).
 - **Catalogue record:** the maw-specific NUMIS record (read directly by GPT today) answered **HTTP 429 Too Many Requests** at 11:47 and again at 11:48:05 after a 30 s pause. It was not retried further.
-- File: `reviews/evidence/2026-12-04-signals-infrasound-rc/bgr-recheck-2026-12-04.json`. REGISTER "Last checked" set to this reading, with the 429 noted.
+- File: `reviews/evidence/2026-12-04-signals-infrasound-rc/bgr-recheck-2026-12-04.json`. Its `result` line ("the archive … is unchanged") is to be read as header equality only, per this paragraph (GPT RC review C1; the evidence file is left as recorded). REGISTER "Last checked" set to this reading, with the 429 noted.
 
 ## 4. Served-file manifest and pinned verifier
 
@@ -102,3 +102,16 @@
 
 - **This commit** (the one that adds this packet; see `git log -1 -- reviews/2026-12-04-signals-infrasound-release-rc.md`) is the frozen RC head for GPT's review. Its changes against the payload are records, evidence and `phase1/signals/release_manifest.mjs` only (§2).
 - If GPT passes it, any later records-only head (filing GPT's RC review) will be checked the same way and named for Chad's Approve line.
+
+## 9. GPT's RC review and the final records-only head
+
+- **GPT's RC review: PASS for `1051ae12568c692f4778a4d75e87673bb906ffa6`, no technical release blocker.**
+  - Filed unchanged: `reviews/2026-12-04-signals-infrasound-release-rc-review-gpt.md` (sha256 `78d574c422a29e84ac4d027c127b0d95b278d4ac85a81eced82f0f903809ead8`); zip `reviews/evidence/2026-12-04-signals-infrasound-release-rc-review-gpt/SIGNALS-INFRASOUND-RELEASE-RC-REVIEW-EVIDENCE-2026-12-04.zip` (`da12df7112f1504e2f09da977035a3f299a78e472a39285a6191022425729af7`). Both equal to the Mac copies; the zip's 18 members equal its MANIFEST.
+  - GPT checked 142/142 local files against the manifest and reproduced the manifest and verifier byte-identically.
+  - It ran the unchanged verifier offline: exact bytes give `manifest_ok` true and 142/142; a corrupted data byte gives 141 with that path flagged; a corrupted manifest byte gives `manifest_ok` false.
+  - It confirmed the REGISTER entry, the header comparison and the accepted P1 sizes.
+- **Record tidies (nonblocking):**
+  - **C1:** §0, §3 and the REGISTER cadence line now say the ZIP's size, Last-Modified and ETag match the acquisition reading, with no fresh byte verification.
+  - **C2:** the preview record §9 now says 25 breaks were reused, not 23.
+  - No test was repeated; no served file changed.
+- **Final records-only head:** the commit that adds this section (`git log -1 -- reviews/2026-12-04-signals-infrasound-release-rc.md`). Its changes against `1051ae1` are records only: GPT's review and zip, this section, the C1 and C2 wording, REGISTER, checklist and STATUS. All 142 manifest paths in it are byte-identical to the payload `88b368b` and to the manifest (checked after commit; result in STATUS).
