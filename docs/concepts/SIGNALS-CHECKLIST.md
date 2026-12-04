@@ -1,6 +1,6 @@
 # SIGNALS programme checklist
 
-**Rev 33, 4 Dec 2026** (section 2 closed out; next proposed section 8; rev 32: section 2 live; rev 31: section 2 RC passed by GPT, records filed; rev 30: section 2 RC prepared; rev 29: section 2 preview r1; rev 28: section 2 branch preview built; rev 27: section 2 rev 2.1 addendum; rev 26: section 2 rev 2 for GPT's focused recheck; rev 25: section 2 assessment rev 1 for GPT; rev 24: section 1 closed out; rev 23: section 1 live; rev 22: section 1 RC passed by GPT; records filed; summary row corrected; rev 21: section 1 RC prepared; L5 done; rev 20: section 1 R1 drawing boundary fixed; rev 19: section 1 R1–R3/C1 fixed for GPT recheck; rev 18: section 1 preview integrated onto main b447251; rev 17: section 1 branch preview built for GPT review; rev 16: section 1 rev 2.3: GPT R1–R4 closed, R5 answered; rev 15: rev 2.2: aerosol QA acquired on Chad's word and analysed, D11 added; rev 14: rev 2.1, USGS caveats read in full; rev 13: rev 2; rev 12: section 1 rev 1; rev 11: section 10 live and closed out; the section 10 assessment, preview, RC and release rows were updated in place during the thread; rev 10 was the section 6 close-out; rev 9 section 6 live; rev 8 its release candidate; rev 7 its preview r1; rev 6 its first preview; rev 5 its assessment rev 2; rev 4 its assessment rev 1; rev 3 the section 5 close-out; rev 2 the section 4 close-out; rev 1 the section 3 close-out). Statuses: done, closed, deferred, remaining, carried.
+**Rev 34, 4 Dec 2026** (section 8 assessment rev 1 for GPT; rev 33: section 2 closed out; next proposed section 8; rev 32: section 2 live; rev 31: section 2 RC passed by GPT, records filed; rev 30: section 2 RC prepared; rev 29: section 2 preview r1; rev 28: section 2 branch preview built; rev 27: section 2 rev 2.1 addendum; rev 26: section 2 rev 2 for GPT's focused recheck; rev 25: section 2 assessment rev 1 for GPT; rev 24: section 1 closed out; rev 23: section 1 live; rev 22: section 1 RC passed by GPT; records filed; summary row corrected; rev 21: section 1 RC prepared; L5 done; rev 20: section 1 R1 drawing boundary fixed; rev 19: section 1 R1–R3/C1 fixed for GPT recheck; rev 18: section 1 preview integrated onto main b447251; rev 17: section 1 branch preview built for GPT review; rev 16: section 1 rev 2.3: GPT R1–R4 closed, R5 answered; rev 15: rev 2.2: aerosol QA acquired on Chad's word and analysed, D11 added; rev 14: rev 2.1, USGS caveats read in full; rev 13: rev 2; rev 12: section 1 rev 1; rev 11: section 10 live and closed out; the section 10 assessment, preview, RC and release rows were updated in place during the thread; rev 10 was the section 6 close-out; rev 9 section 6 live; rev 8 its release candidate; rev 7 its preview r1; rev 6 its first preview; rev 5 its assessment rev 2; rev 4 its assessment rev 1; rev 3 the section 5 close-out; rev 2 the section 4 close-out; rev 1 the section 3 close-out). Statuses: done, closed, deferred, remaining, carried.
 
 - Spec: `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md` (GPT, rev 1, filed unchanged).
 - Scope and order: `docs/concepts/SIGNALS-SCOPE-AND-SEQUENCE.md`.
@@ -142,6 +142,15 @@
 | F9 | Independent GPT live check | **not done** (optional) | — |
 | F10 | Real phones, Safari/second engine, screen readers, real bfcache, slow networks, hardware | **deferred** | release record §5 |
 
+## Section 8 — Schumann resonances (Nagycenk, Zenodo 13220677 v2.0)
+
+| # | Item | Status | Evidence |
+|---|---|---|---|
+| R0 | Chad's go (4 Dec): docs-only assessment and bounded proposal; download approved at "yes download" (8 measured files 172,848 B + record export) | done | assessment header |
+| R1 | Sample: 8 measured files, MD5 equal to Zenodo, SHA-256 recorded; record export 22,180 B; model files not acquired; Mac `_source-data/signals-schumann/` | done | assessment §2; `reviews/evidence/2026-12-04-signals-schumann-assessment/` |
+| R2 | Assessment rev 1 for GPT's review (D1–D9) | done; **awaiting GPT** | `docs/concepts/SIGNALS-SECTION8-ASSESSMENT-AND-PROPOSAL.md` |
+| R3 | Paper (Sátori et al. 2024) full-text read of §2.1 and §7 | **open** (summarising fetch only) | assessment §11 |
+
 ## Section 10 — Solar frequencies (GOES-18 X-rays, 11 Nov 2025 X5.1)
 
 | # | Item | Status | Record |
@@ -176,7 +185,7 @@
 | 1 | Electromagnetic bands | **done, live, closed out** (L0–L8): merge `049d1a3` of `272413f`; L9 optional; L10 deferred; L4 deferred; L11–L13 carried |
 | 10 | Solar frequencies | **done, live, closed out** (X0–X10): merge `112731a` of `ece7f0f`; X11 optional; X12 deferred; X13–X16 carried; X17 imagery deferred |
 | 2 | Spectral fingerprints | **done, live, closed out** (F0–F8, 4 Dec): merge `7886f89` of `ab5bb21` (payload `2f2bb09`); 136/136; F9 optional; F10 deferred; F11–F14 carried. *(Corrected: the tail "recommended, not chosen; no build" was stale from rev 25.)* |
-| 8 | Schumann resonances | **next proposed (on Chad's go only):** docs-only assessment of historical Nagycenk measurements (master spec §8); no files selected or verified |
+| 8 | Schumann resonances | **assessment rev 1 with GPT** (R0–R2, 4 Dec): Zenodo 13220677 v2.0, CC BY 4.0; recommended example 10–20 Feb 2023 f1–f3 30-min UT peak frequencies; amplitude left out; no build |
 | 7, 9, 11, 12A, 12B | Infrasound; magnetic field/ionosphere; human-made radio; radio astronomy; gravitational waves | remaining (independent proposals) |
 
 GPT's recommended sequence after section 4 (1 Dec; each only on Chad's go, each a separate proposal): §5 animal calls; §6 earthquake replay; §§1/10 imagery bands or GOES; §§2/8 reference spectra and Schumann resonances; the rest stay independent proposals. Preserve all twelve catalogue names and keep 12A/12B separate.

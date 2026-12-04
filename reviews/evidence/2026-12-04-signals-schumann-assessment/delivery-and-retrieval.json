@@ -1,0 +1,44 @@
+{
+  "note": "SIGNALS section 8 assessment, 4 Dec 2026. Values copied from tool output in the thread (browser pane javascript, Mac device_bash). Times are tool clock readings in UTC.",
+  "record_metadata_read": {
+    "route": "browser pane, GET https://zenodo.org/api/records/13220677",
+    "read_utc": "2026-12-04T06:39:47.584Z",
+    "status": 200,
+    "findings": "id 13220677, conceptrecid 11064817, version 2.0 (is_last true), licence cc-by-4.0, 14 files with md5 checksums, created 2024-08-05T10:02:43Z, updated 2026-04-30T13:21:50Z; versions endpoint: 2 versions (v1.0 record 11064818, 2024-04-25, no files listed; v2.0 record 13220677)"
+  },
+  "acquisition": {
+    "approved_by_chad": "yes download (4 Dec 2026, after the exact file list, purpose and 172,848 B + ~15 KB estimate)",
+    "routes_tried": [
+      {"route": "cloud container curl", "result": "refused (HTTP code 000, no connection)"},
+      {"route": "Mac device_bash curl", "result": "refused (exit 56, no connection)"},
+      {"route": "Claude in Chrome extension navigate", "result": "tab stayed on chrome://newtab (navigation did not complete)"},
+      {"route": "browser pane fetch + blob download", "result": "fetch 200, 5,662 B, sha256 62b793fc25918a7f532e93c037cacc74446fac556cabecfb139f5bac1b5a6db6 at 06:43:14.584Z; the blob save did land in Downloads (06:43:14) though not seen at first check"},
+      {"route": "Control Chrome open_url ...?download=1 (Chad's Chrome)", "result": "used for all files; Downloads 06:43:33-06:44:19 UTC"}
+    ],
+    "downloads_folder_utc": {
+      "NCK_f1_2023_02_10-20.txt": "06:43:14 (pane) and 06:43:33 (Chrome, saved as '... (1).txt'; cmp identical)",
+      "NCK_f3_2023_02_10-20.txt": "06:43:41",
+      "NCK_a1_2023_02_10-20.txt": "06:44:09",
+      "NCK_f1_1994-2014.txt": "06:44:11",
+      "NCK_a2_2023_02_10-20.txt": "06:44:13",
+      "NCK_f2_2023_02_10-20.txt": "06:44:15",
+      "NCK_f1_1996_03_05-10.txt": "06:44:15",
+      "NCK_a3_2023_02_10-20.txt": "06:44:16",
+      "13220677.json (record export, retained as zenodo-13220677-export.json)": "06:44:19"
+    },
+    "retained": "Mac _source-data/signals-schumann/ (8 data files + export JSON + SHA256SUMS + MD5SUMS); 195,028 B data+metadata; all 8 MD5 equal to Zenodo's listed checksums (06:44:52 UTC)"
+  },
+  "delivery_measurement": {
+    "route": "browser pane, fetch cache no-store, sequential, started 2026-12-04T06:47:26.992Z, done 06:48:34.350Z",
+    "results": [
+      {"url": "/api/records/13220677/files/NCK_f1_2023_02_10-20.txt/content", "status": 200, "decoded_bytes": 5662, "encoded_bytes": 1282, "transfer_bytes": 1582, "ms": 17875, "sha256_prefix": "62b793fc25918a7f", "content_encoding": "gzip", "cors": "*", "cache_control": null},
+      {"url": "/api/records/13220677/files/NCK_f2_2023_02_10-20.txt/content", "status": 200, "decoded_bytes": 5662, "encoded_bytes": 1042, "transfer_bytes": 1342, "ms": 6179, "sha256_prefix": "20569ad6764b8318", "content_encoding": "gzip", "cors": "*", "cache_control": null},
+      {"url": "/api/records/13220677/files/NCK_f3_2023_02_10-20.txt/content", "status": 200, "decoded_bytes": 5662, "encoded_bytes": 1098, "transfer_bytes": 1398, "ms": 12377, "sha256_prefix": "b38c4174240ef9c4", "content_encoding": "gzip", "cors": "*", "cache_control": null},
+      {"url": "/api/records/13220677", "status": 500, "decoded_bytes": 228, "transfer_bytes": 528, "ms": 17643, "note": "same endpoint answered 200 at 06:39:47Z"},
+      {"url": "/records/13220677/export/json", "status": 200, "decoded_bytes": 22180, "encoded_bytes": 5424, "transfer_bytes": 5724, "ms": 13289, "sha256_prefix": "1268154b5b514fb5", "content_encoding": "gzip", "cors": null}
+    ],
+    "sha_equal_to_retained": "all four 200 responses equal the retained files' sha256 (prefixes above vs SHA256SUMS)",
+    "totals": "three frequency files 16,986 B decoded / 4,322 B transferred; with export metadata 39,166 B decoded / 10,046 B transferred; per-file latency 6.2-17.9 s",
+    "caveat": "one sequential run from one network (Cape Town, no VPN), pane possibly hidden; not a performance claim about Zenodo in general"
+  }
+}

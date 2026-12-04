@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 4 Dec 2026
 
+## 4 Dec 06:51:29 UTC (clock reading) — **SIGNALS section 8 assessment rev 1 for GPT's review** (docs only; no build)
+- Chad's go for the section 8 (Schumann resonances) docs-only assessment; read in at 06:31 UTC (main `9325e37`, served manifest 136/136, hub 0.6.25).
+- Zenodo record 13220677 v2.0 (latest; CC BY 4.0; 14 files 278,161 B). On Chad's "yes download": 8 measured files (172,848 B) + record export (22,180 B) via his Chrome, all MD5 = Zenodo, retained in Mac `_source-data/signals-schumann/`. Model files not acquired.
+- Assessment `docs/concepts/SIGNALS-SECTION8-ASSESSMENT-AND-PROPOSAL.md` rev 1; evidence `reviews/evidence/2026-12-04-signals-schumann-assessment/`. Recommended: 10–20 Feb 2023 f1–f3, 30-min UT, 3 source gaps (19 Feb); amplitude left out (units not stated); candidate derivative 9,563 B. Checklist rev 34 (R0–R3). Held for GPT.
+
 ## 4 Dec 06:23:12 UTC (clock reading) — **SIGNALS section 2 closed out; handover written** (records only; next proposed section 8, on Chad's go)
 - **Identity** (release record §6.1): payload `2f2bb09`, GPT RC `5176ccf`, approved `ab5bb21`, merge `7886f89` (tree `6d495188…` = approved head's), main `333a611`; 136/136 blobs identical across all five. Hub 0.6.25 untouched (read 06:16:09 UTC). Attribution and report saving method recorded (§6.2–6.3).
 - **Records:** release record §6 (identity, served check, attribution, hub, rollback, carried F11–F14); checklist **rev 33** (F8 done; F11–F14 carried; F2b status fixed); START-HERE live line, section 2 pointer and 8 lessons; HANDOVER.md pointer; handover `reviews/2026-12-04-signals-handover-after-section2.md` (Project `claude/HANDOVER-SIGNALS.md`).
