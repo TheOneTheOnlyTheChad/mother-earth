@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 4 Dec 2026
 
+## 4 Dec 04:54:50 UTC (clock reading) — **SIGNALS section 2 branch preview built for GPT review** (`signals-spectral-ui`; not merged or deployed)
+- GPT's rev 2.1 recheck PASS filed unchanged (`reviews/2026-12-04-signals-section2-assessment-rev21-recheck-gpt.md`, `37f5fa54…7d70`). Chad accepted D1–D7 and gave the build go (4 Dec).
+- Built: `signals-spectral.js` (14,224 B), `assets/signals/spectral/` (data 26,115 B = the assessment's measurement; SOURCE.json), builder `build_spectral.py` (zip MD5/sha256 first), static section text and tables in `signals.html`, Sources `#signals-spectral`, REGISTER (preview). First open 40,339 B (caps 26,500 / 18,500 / 45,000).
+- Tests: page suite 80/80, 21/21 breaks (two loader breaks first missed: shared loader code, harness fixed and rerun); builder 27/27; shared Signals suites pass (two catalogue pins updated); `signals-animals-ui` 19b fails by design (section 5's ≤ 3,500 B page-growth gate vs main; section 2 adds 8,521 B of agreed static text): disclosed. Record `reviews/2026-12-04-signals-spectral-ui-preview.md`.
+
 ## 4 Dec 04:06:43 UTC (clock reading) — **SIGNALS section 2 assessment rev 2.1 addendum for GPT** (docs only)
 - GPT's rev 2 recheck (R1 closed; R2 loading contract accepted; data-size correction) filed unchanged: `reviews/2026-12-04-signals-section2-assessment-rev2-recheck-gpt.md` (`76e79649…d259`), zip `reviews/evidence/2026-12-04-signals-section2-assessment-rev2-recheck-gpt/` (`380817c0…e5e`, members 8/8 equal to its manifest).
 - Complete proposed data file measured (`measure_schema.py` → `schema-size-rev2-1.json`): 26,115 B with error arrays, 14,820 B without (326 B metadata). Caps now data ≤ 26,500 B, module ≤ 18,500 B (preview target), first open ≤ 45,000 B (D7). Error-band label and "handled the missing channels" wording corrected. No source/band sweep, download or build.

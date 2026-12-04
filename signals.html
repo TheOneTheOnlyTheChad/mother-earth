@@ -11,6 +11,7 @@
 <link rel="icon" href="assets/brand/me-mark-small.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="signals.css?v=202612311000">
+<style>#spectral .sg-table th,#spectral .sg-table td{text-align:left;vertical-align:top}#spectral .sf-scroll{overflow-x:auto;max-width:100%}</style>
 </head>
 <body class="signals" data-body="signals">
 <header class="top">
@@ -48,7 +49,7 @@
     <p class="dim">Each section is assessed and released on its own. Only a section with checked evidence has controls.</p>
     <ol class="sg-list" id="sg-list">
       <li class="live"><span class="sg-n">1.</span> <a href="#em">Electromagnetic frequencies: seeing Earth beyond human vision</a> <span class="sg-state on">available: historical image (one overpass)</span></li>
-      <li><span class="sg-n">2.</span> Spectral fingerprints: identifying materials through their interaction with light <span class="sg-state">not yet assessed</span></li>
+      <li class="live"><span class="sg-n">2.</span> <a href="#spectral">Spectral fingerprints: identifying materials through their interaction with light</a> <span class="sg-state on">available: laboratory reference spectra</span></li>
       <li class="live"><span class="sg-n">3.</span> <a href="#swell">Ocean swell: frequency that connects directly to your time in the water</a> <span class="sg-state on">available: historical replay</span></li>
       <li class="live"><span class="sg-n">4.</span> <a href="#sound">Underwater sound: the ocean as an acoustic environment</a> <span class="sg-state on">available: historical recording</span></li>
       <li class="live"><span class="sg-n">5.</span> <a href="#calls">Animal calls: hearing different ecological worlds</a> <span class="sg-state on">available: historical recordings</span></li>
@@ -78,6 +79,56 @@
     </div>
     <div class="sg-view" id="em-view" hidden></div>
     <p class="dim">Credit: Landsat 9 Collection 2 Level-2 image courtesy of the U.S. Geological Survey (dataset DOI 10.5066/P9OGBGM6). Pictures, readouts and tables by Mother Earth; no USGS endorsement implied. <a href="sources.html#signals-em">Sources &amp; Details</a></p>
+  </section>
+
+  <section id="spectral" class="sg-obs" aria-labelledby="sf-h">
+    <h3 id="sf-h">2. Spectral fingerprints: identifying materials through their interaction with light</h3>
+    <p class="sg-tags"><span class="ev cat">Reference</span> Laboratory measurements · USGS Spectral Library Version 7 (2017) · Not live, not a place</p>
+    <p>How much light three prepared samples reflect at each wavelength from the ultraviolet to the shortwave infrared, measured in a USGS laboratory: a clay mineral (kaolinite), an iron oxide (hematite) and freshly picked green grass. Each material absorbs at its own wavelengths, so the shapes differ: kaolinite’s paired dip near 2.2 µm, hematite’s ferric-iron dip near 0.87 µm, grass’s chlorophyll dip in the red and its steep rise near 0.73 µm.</p>
+    <p class="sg-where" id="sf-disclaimer"><b>What this is not:</b> laboratory reference spectra of three prepared samples. They show what each material’s reflectance looks like under lab conditions. They do not show what is on the ground anywhere, and nothing on this page identifies a material in a satellite image, including the Cape Town views in section 1.</p>
+    <div class="sg-load" id="sf-load">
+      <button type="button" id="sf-open">Show the spectra (one file, about 26 KB)</button>
+      <p class="sg-status" id="sf-status" role="status" aria-live="polite">Not loaded. Nothing is fetched until you ask; the first time also loads this section’s code, about 15 KB. The samples and the feature table below are available without loading anything.</p>
+    </div>
+    <div class="sg-view" id="sf-view" hidden></div>
+    <details class="sg-tablebox" id="sf-samples" open>
+      <summary>The three samples</summary>
+      <div class="sf-scroll"><table class="sg-table sf-stable"><caption>Identity from each USGS record title; background from the 2003 descriptions (superseded in Version 7)</caption>
+        <thead><tr><th scope="col">Sample</th><th scope="col">USGS record</th><th scope="col">Spectral purity</th><th scope="col">How it was measured</th><th scope="col">2003 description (superseded in Version 7)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Kaolinite CM9 (clay mineral, Al₂Si₂O₅(OH)₄)</th><td>splib07a record 5976, “Kaolinite CM9 BECKb AREF”</td><td>b: the spectrum appears pure; other analyses show contaminants that may change reflectance levels without adding features (a small amount of quartz)</td><td>Powder in a 31.7 mm cup on the Beckman 5270 integrating sphere: biconical reflectance factor</td><td>Clay mineral standard from Ward’s Natural Science; locality given as Mesa Alta, New Mexico; X-ray diffraction: well-ordered kaolinite</td></tr>
+          <tr><th scope="row">Hematite GDS27 (iron oxide, α-Fe₂O₃)</th><td>splib07a record 4865, “Hematite GDS27 BECKa AREF”</td><td>a: USGS rates the spectrum pure; a spectral rating, not a chemical-purity guarantee</td><td>Powder in a 31.7 mm cup on the Beckman 5270 integrating sphere: biconical reflectance factor</td><td>Synthetic Baker Analyzed Reagent; X-ray diffraction: pure hematite; about 200 µm aggregates of 2–3 µm grains</td></tr>
+          <tr><th scope="row">Lawn grass GDS91, green</th><td>splib07a record 21373, “Lawn_Grass GDS91 green BECKa AREF”</td><td>a: USGS rates the spectrum pure; a spectral rating, not a chemical-purity guarantee</td><td>Beckman 5270; how the grass was presented to the instrument is not stated</td><td>Picked from the lawn outside the USGS offices, Golden, Colorado, 18 June 1991, and measured immediately; “probably Kentucky Bluegrass”</td></tr>
+        </tbody></table></div>
+    </details>
+    <details class="sg-tablebox" id="sf-features">
+      <summary>Table: where each sample absorbs most (seven features)</summary>
+      <div class="sf-scroll"><table class="sg-table" id="sf-ftable"><caption>Lowest valid channel in each window: a channel position, not a fitted band centre (precision is the local channel spacing)</caption>
+        <thead><tr><th scope="col">Sample</th><th scope="col">Feature</th><th scope="col">Window (µm)</th><th scope="col">Lowest at (µm)</th><th scope="col">Reflectance</th></tr></thead>
+        <tbody>
+          <tr><td>Kaolinite CM9</td><td>OH, short member of the pair</td><td>2.12–2.18</td><td>2.1650</td><td>0.342</td></tr>
+          <tr><td>Kaolinite CM9</td><td>OH, long member of the pair</td><td>2.19–2.23</td><td>2.2050</td><td>0.288</td></tr>
+          <tr><td>Kaolinite CM9</td><td>OH near 1.4 µm</td><td>1.38–1.42</td><td>1.4135</td><td>0.446</td></tr>
+          <tr><td>Hematite GDS27</td><td>Ferric iron</td><td>0.80–0.95</td><td>0.8710</td><td>0.231</td></tr>
+          <tr><td>Lawn grass GDS91</td><td>Chlorophyll (red)</td><td>0.62–0.70</td><td>0.6792</td><td>0.038</td></tr>
+          <tr><td>Lawn grass GDS91</td><td>Leaf water</td><td>1.40–1.50</td><td>1.4535</td><td>0.142</td></tr>
+          <tr><td>Lawn grass GDS91</td><td>Leaf water</td><td>1.88–2.00</td><td>1.9350</td><td>0.042</td></tr>
+        </tbody></table></div>
+    </details>
+    <details class="sg-about">
+      <summary>What this is, and what it isn’t</summary>
+      <ul>
+        <li><b>It is</b> three spectra from the USGS Spectral Library Version 7 (splib07a), measured on one laboratory spectrometer, the Beckman 5270, at its 480 channels from 0.2051 to 2.976 µm. The channels are not evenly spaced (about 0.002 µm apart in the visible, 0.01 µm near 2 µm, 0.03 µm above 2.5 µm).</li>
+        <li><b>The quantity</b> is a reflectance factor: absolute reflectance (USGS keyword AREF), dimensionless. The 0–1 axis is a display choice.</li>
+        <li><b>Gaps</b> are channels USGS deleted (kaolinite 10, hematite 6, grass 23). They are left empty, never filled in or joined.</li>
+        <li><b>The error band</b>, if you switch it on, is USGS’s standard deviation of the mean for each channel. It is not total uncertainty: calibration, viewing geometry, sample variability and wavelength accuracy are not in it.</li>
+        <li><b>Spectral purity</b> is USGS’s rating of the spectrum, not a guarantee that the sample is chemically pure.</li>
+        <li><b>Laboratory, not landscape:</b> the samples were measured in an integrating sphere, not seen from a satellite. A satellite band records an average over its whole band, not the value at one wavelength.</li>
+        <li><b>Not a detection:</b> a reference spectrum does not show that a material occurs anywhere on Earth or Mars.</li>
+        <li><b>Values</b> are the library’s, rounded to 5 decimals (wavelengths to 4); readouts show 3 or 4.</li>
+      </ul>
+    </details>
+    <p class="dim">Credit: U.S. Geological Survey, USGS Spectral Library Version 7 Data (Kokaly and others, 2017; doi:10.5066/F7RR1WDJ), public domain. Graph, readouts and tables by Mother Earth; no USGS endorsement implied. <a href="sources.html#signals-spectral">Sources &amp; Details</a></p>
   </section>
 
   <section id="swell" class="sg-obs" aria-labelledby="sw-h">
@@ -241,6 +292,15 @@ b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgLandsat
 b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-landsat.js?v=202612032000';s.integrity='sha384-x8DAEz8/z7HmJOTNgiBhKTNmZ3ISUxL1esPNmKQvnt731L0l4mxCKgcnAB5x1quW';
 tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgLandsat)return f(k,'its code is not usable');g++;window.__sgLandsat.open(t0)};
+s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
+<script>(()=>{const b=document.getElementById('sf-open'),st=document.getElementById('sf-status'),L=b.textContent;let g=0,s=null,tm=0;
+const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
+const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the spectra viewer ('+w+'). The graph is not shown; the description, samples and feature table stay available.'};
+b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSpectral){window.__sgSpectral.open(t0);return}if(s)return;const k=++g;
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-spectral.js?v=202612040600';s.integrity='sha384-XtYuzNeHkpxOV2Fo4gMd7EKE9fiEtmNARk2TTOOEhG+e4b1OjGdCoqf/Mk7X97Ba';
+tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
+s.onload=()=>{if(k!==g)return;drop();if(!window.__sgSpectral)return f(k,'its code is not usable');g++;window.__sgSpectral.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
 </body>

@@ -1,0 +1,27 @@
+# Deliberate breaks, signals-spectral-ui (4 Dec 2026, cloud workspace, Chromium 158). rc=1 means the suite failed as required; column 3 = FAIL lines.
+# Serial run 1 (harness before the last-occurrence fix):
+eager-load rc=1 2     at /home/claude/mother-earth/phase1/signals-spectral-ui.test.cjs:174:13
+no-hash rc=1 3 signals-spectral-ui: 77 passed, 3 failed (BREAK no-hash)
+no-schema rc=1 8 signals-spectral-ui: 72 passed, 8 failed (BREAK no-schema)
+err-on-deleted-allowed rc=1 1 signals-spectral-ui: 79 passed, 1 failed (BREAK err-on-deleted-allowed)
+null-count-unchecked rc=1 1 signals-spectral-ui: 79 passed, 1 failed (BREAK null-count-unchecked)
+stale-adopt rc=1 3 signals-spectral-ui: 77 passed, 3 failed (BREAK stale-adopt)
+no-abort rc=1 1 signals-spectral-ui: 79 passed, 1 failed (BREAK no-abort)
+no-cap rc=1 1 signals-spectral-ui: 79 passed, 1 failed (BREAK no-cap)
+no-prereveal-check rc=1 1 signals-spectral-ui: 79 passed, 1 failed (BREAK no-prereveal-check)
+retry-after-integrity rc=1 9 signals-spectral-ui: 71 passed, 9 failed (BREAK retry-after-integrity)
+join-gaps rc=1 2 signals-spectral-ui: 78 passed, 2 failed (BREAK join-gaps)
+band-default-on rc=1 1 signals-spectral-ui: 79 passed, 1 failed (BREAK band-default-on)
+band-label-spread rc=1 2 signals-spectral-ui: 78 passed, 2 failed (BREAK band-label-spread)
+thz-off rc=1 6 signals-spectral-ui: 74 passed, 6 failed (BREAK thz-off)
+partial-panel rc=1 2 signals-spectral-ui: 78 passed, 2 failed (BREAK partial-panel)
+draw-failure-ready rc=1 1 signals-spectral-ui: 79 passed, 1 failed (BREAK draw-failure-ready)
+no-leave-reset rc=1 4 signals-spectral-ui: 76 passed, 4 failed (BREAK no-leave-reset)
+budget-over rc=1 2 signals-spectral-ui: 78 passed, 2 failed (BREAK budget-over)
+loader-no-pagehide rc=0 0 signals-spectral-ui: 80 passed, 0 failed (BREAK loader-no-pagehide)
+loader-no-gen-check rc=0 0 signals-spectral-ui: 80 passed, 0 failed (BREAK loader-no-gen-check)
+static-table-in-module rc=1 14 signals-spectral-ui: 66 passed, 14 failed (BREAK static-table-in-module)
+done
+# Notes: eager-load run 1 detected the break (2 FAIL lines) and then hit a harness error; rerun on the final harness: rc=1, 71 passed, 7 failed.
+# loader-no-pagehide and loader-no-gen-check passed in run 1 because their patterns occur three times in signals.html (the section 10 and section 1 loaders share the code) and the edit hit the first loader, not section 2's. Harness fixed to edit the last occurrence (section 2's loader) with a guard; rerun: loader-no-pagehide rc=1 (72 passed, 6 failed), loader-no-gen-check rc=1 (74 passed, 4 failed).
+# Every module break pattern occurs exactly once in signals-spectral.js (checked), so run 1's module results are unchanged by the harness fix.
