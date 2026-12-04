@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 4 Dec 2026
 
+## 4 Dec 08:45:57 UTC (clock reading) — **SIGNALS section 8 RC passed by GPT; awaiting Chad's Approve line** (`signals-schumann-rc`; not merged or deployed)
+- GPT's RC review **PASS for `ea09be3`** filed unchanged: `reviews/2026-12-04-signals-schumann-release-rc-review-gpt.md` (`d6888be1…28e5`), zip (`bb8cc78a…d8b1`); both equal to the Mac copies; zip 12/12 members equal to its MANIFEST.
+- Clerical tidy: checklist section 8 summary row corrected (no longer "recommended example … no build"); rev 39 (R8 passed, R9 awaiting Chad). RC packet §9 added.
+- Final records-only head checked before commit: 139/139 manifest paths byte-identical to payload `8898ac5` and to the manifest (0 differences). No release before Chad's own Approve line.
+
 ## 4 Dec 08:32:36 UTC (clock reading) — **SIGNALS section 8 release candidate prepared for GPT review** (`signals-schumann-rc`; not merged or deployed)
 - GPT's preview review (PASS for RC preparation, no blocking revision) filed unchanged: `reviews/2026-12-04-signals-schumann-ui-preview-review-gpt.md` (`961bf4c7…d62d`), zip (`ca981094…1fc8`). Nonblocking 390 px x-axis caption clipping carried.
 - Chad accepted the static growth (+8,580 B) and gave the RC go. Payload = `8898ac5` (served files unchanged; 139/139 checked). REGISTER entry; Zenodo metadata recheck 08:30:20 UTC equal; manifest `reviews/evidence/2026-12-04-signals-schumann-rc-manifest.json` 139 paths (`e94e0791…70b3`); verifier `…-rc-live-verify.js` (`f52d15db…8929`), local 139/139, negative control 138. Packet `reviews/2026-12-04-signals-schumann-release-rc.md`. Checklist rev 38. Production needs Chad's own Approve line after GPT's RC review.
