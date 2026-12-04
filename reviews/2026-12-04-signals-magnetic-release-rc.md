@@ -4,7 +4,7 @@
 
 - **Authority:** Chad's go (4 Dec): "prepare the magnetic RC. Apply the small wording tidy: 'one-minute values reported to 0.1 nT,' distinguishing reporting precision from accuracy. File GPT's review/evidence unchanged with hash checks, add REGISTER, extend the reviewed 142-path manifest, and return the frozen RC for GPT review. Keep checks focused. No merge, deployment, hub work or new source download."
 - **Branch:** `signals-magnetic-rc`, from the GPT-passed preview `f07694e29badb2c127d2b0a0f337c373c1223c19`.
-- **The frozen RC head is the commit that carries this file** (`git log -1 -- reviews/2026-12-04-signals-magnetic-release-rc.md`). It is records only on top of the payload.
+- **The frozen RC head is the tip of `signals-magnetic-rc`** (records only on top of the payload): the records commit `23ea2a0` and a records-only correction to the STATUS time label (STATUS).
 
 ## 1. Identity
 
