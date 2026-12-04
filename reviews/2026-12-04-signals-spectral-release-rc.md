@@ -51,3 +51,11 @@
 1. Merge `signals-spectral-rc` into main (fast-forward possible).
 2. Change REGISTER's USGS Spectral Library entry from "branch preview, not released" to live, with the release time.
 3. After deployment, run the pinned verifier unchanged on the live site and file its report.
+
+## 8. GPT RC review and final records-only head (appended 05:47:12 UTC)
+
+- **GPT: PASS for `5176ccf900c9d562c73f0b4dd9da1024ce00bea6`.** Filed unchanged: `reviews/2026-12-04-signals-spectral-release-rc-review-gpt.md` (`2a431722a80854508ea848029fd3dedb5b0a8415b3c0d48055485380fe780dc4`) and zip `reviews/evidence/2026-12-04-signals-spectral-release-rc-review-gpt/` (`0791381299a56232c9d83b2869d999d6b228d92102c5922187e3bec10a9ec6bf`); both equal to GPT's Mac files.
+- Correction GPT asked for: checklist F4 now gives the preview review's sha as `23f86caa…03bd`.
+- 19b attribution, as GPT asked: **107/108 at +8,521 B** is the `e766d19` run; current static growth at `2f2bb09` is +8,529 B. No Animals run or pin update.
+- **Identity of the final records-only head** (the commit that adds this section; its hash is given to Chad for his Approve line and recorded in STATUS and the release record): it changes only this packet, the checklist, STATUS and the filed GPT review. Checked before commit: all 136 manifest paths byte-identical to the reviewed RC `5176ccf` and to payload `2f2bb09`; manifest sha256 `3825ca5f…7bc2` and verifier sha256 `3b1b2932…504d` unchanged; main `58f6a8f` is an ancestor (integrated, fast-forward possible); working tree clean after commit.
+- **At release:** merge without force-push; verify the deployed tree/payload identity; wait for Pages; fetch and sha-check the verifier, then run it unchanged; require `manifest_ok === true` **and** 136/136; save the full result; inspect the settled section (on-demand load, three curves with gaps, readout, band toggle, reopen/retry where practicable, synthetic vs real bfcache stated). Approved head, merge commit and payload `2f2bb09` recorded separately. Rollback: for a merge commit `git revert -m 1 <merge>`, then verify against the section 1 133-path manifest/verifier, on Chad's authorization; for a fast-forward, the actual release-range revert.

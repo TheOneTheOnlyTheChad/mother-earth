@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 4 Dec 2026
 
+## 4 Dec 05:47:12 UTC (clock reading) — **SIGNALS section 2 RC passed by GPT; awaiting Chad's Approve line** (`signals-spectral-rc`; not merged or deployed)
+- GPT's RC review **PASS for `5176ccf`** filed unchanged: `reviews/2026-12-04-signals-spectral-release-rc-review-gpt.md` (`2a431722…0dc4`), zip (`07913812…c6bf`).
+- Checklist F4 sha suffix corrected to `…03bd`; F6 done, F7 added. Final records-only head identity note: RC packet §8 (136/136 payload unchanged, manifest/verifier hashes unchanged, main integrated, tree clean). No release before Chad's Approve line.
+
 ## 4 Dec 05:33:43 UTC (clock reading) — **SIGNALS section 2 release candidate prepared for GPT review** (`signals-spectral-rc`; not merged or deployed)
 - GPT's preview r1 recheck (**PASS** at `2f2bb09`, R1 closed) filed unchanged: `reviews/2026-12-04-signals-spectral-ui-preview-r1-recheck-gpt.md` (`3c9a3dfd…e986`), zip (`55cccf0b…f8b3`).
 - **Correction** to the 05:17 and 04:54 entries: the preview review's sha256 ends `…03bd` (not `…024e`, the zip's); there are 22 break definitions (two band breaks rerun at r1, 20 reused), not 23; 14,224 B / 40,339 B were `e766d19` measurements (r1: 14,324 / 40,439). Preview record corrected with marked notes.
