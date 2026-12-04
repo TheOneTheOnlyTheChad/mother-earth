@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 4 Dec 2026
 
+## 4 Dec 11:49:16 UTC (clock reading) — **SIGNALS section 7 release candidate prepared for GPT review** (`signals-infrasound-rc`; not merged or deployed)
+- Chad accepted P1 (module ≤ 18,000 B, first open ≤ 20,000 B) and the disclosed static growth (+10,607 B) and gave the RC go. Payload = GPT-passed preview r1 `88b368b` (served files unchanged; 142/142 checked).
+- REGISTER entry; BGR maw ZIP recheck 11:47:25 UTC equal (size, Last-Modified, ETag; NUMIS record 429, not reread); `release_manifest.mjs` covers `assets/signals/infrasound/`; manifest `reviews/evidence/2026-12-04-signals-infrasound-rc-manifest.json` 142 paths (`4be38879…8d2b`; added 3, changed 2); verifier `…-rc-live-verify.js` (`26b4634f…3197`), local 142/142, negative control 141. Packet `reviews/2026-12-04-signals-infrasound-release-rc.md`. Checklist rev 48. Production needs Chad's own Approve line after GPT's RC review.
+
 ## 4 Dec 11:45:24 UTC (clock reading) — **SIGNALS section 7 preview r1 passed by GPT; awaiting Chad's P1 acceptance and RC go** (`signals-infrasound-ui`; not merged or deployed)
 - GPT's focused recheck of r1 at `88b368b`: **PASS, R1 closed**. 18 malformed fixtures end as terminal schema; positive controls (Q 0, zero multi-detection spread, 5,000 s duration) load; the three isolated breaks reproduce the original defects; data byte-identical; P1 figures confirmed (module 17,652 B, first open 19,394 B, static +10,607 B; proposed 18,000 / 20,000 B "reasonable", acceptance Chad's). Filed unchanged: `reviews/2026-12-04-signals-infrasound-ui-preview-r1-recheck-gpt.md` (`4a6612c7…dcd7`), zip (`f56495f9…e326`, 24/24 members); both equal to the Mac copies. Checklist rev 47 (I4a done; I5 awaiting Chad). Served files unchanged from `88b368b`.
 

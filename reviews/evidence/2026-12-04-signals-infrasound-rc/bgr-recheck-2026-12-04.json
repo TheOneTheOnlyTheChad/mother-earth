@@ -1,0 +1,19 @@
+{
+ "note": "Pre-freeze provider freshness recheck for the SIGNALS section 7 RC (assessment D11; metadata only, no data bytes fetched). Browser pane, same-origin page on download.bgr.de, fetch(method HEAD, cache no-store). Values copied from the tool output.",
+ "zip_head": {
+  "url": "https://download.bgr.de/bgr/geophysik/Infrasound_maw_product/netCDF/BGR_infrasound_maw_product.zip",
+  "read_utc": "2026-12-04T11:47:25.544Z",
+  "status": 200,
+  "content_length": 135729707,
+  "last_modified": "Mon, 24 Nov 2025 11:54:28 GMT",
+  "etag": "\"0322016395ddc1:0\"",
+  "accept_ranges": "bytes"
+ },
+ "compared_with": "the acquisition reading of 2026-12-04T09:40:17.223Z (reviews/evidence/2026-12-04-signals-infrasound-assessment/acquisition-and-retrieval.json): content length, Last-Modified and ETag",
+ "result": "equal: the archive from which the IS26 2013 member (CRC-32 f554a88d) was taken is unchanged",
+ "catalogue_record": {
+  "url": "https://numis.niedersachsen.de/trefferanzeige?docuuid=2c6e73de-ddf2-45bf-b049-aa127bd27769",
+  "attempts_utc": ["11:47 (HTTP 429 Too Many Requests)", "11:48:05 after a 30 s pause (HTTP 429)"],
+  "result": "not read in this recheck (rate-limited; not retried further). GPT read this record directly on 4 Dec 2026 (dataset revision 25 November 2025; review of assessment rev 1)."
+ }
+}
