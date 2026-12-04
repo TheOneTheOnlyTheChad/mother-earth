@@ -1,0 +1,69 @@
+{
+ "schema": "me-signals-infrasound-source-1",
+ "built_by": "phase1/signals/build_infrasound.py",
+ "environment": {
+  "python": "3.13.18"
+ },
+ "input": {
+  "product": "Very low frequency ('maw') data products of the International Monitoring System's infrasound stations, BGR, doi:10.25928/bgrseis_bblf-ifsd (Hupe, Ceranna, Le Pichon, Matoza, Mialle 2021); method: Hupe et al. 2022, ESSD 14, 4201-4230, doi:10.5194/essd-14-4201-2022",
+  "licence": "CC BY 4.0 (README, file attribute, BGR metadata)",
+  "station": "IS26 (Freyung, Germany), 48.85N 13.71E (provider-rounded), 1110 m",
+  "file": {
+   "name": "IS26_2013_maw_20-70mHz_30min.nc",
+   "bytes": 997890,
+   "sha256": "91c90098159d585040b74cb14710ea299fcd8224cecf99b3d2f494fa71a00d30",
+   "crc32_provider_index": "f554a88d",
+   "product_version": "1.0",
+   "zip_member": "2013/IS26_2013_maw_20-70mHz_30min.nc"
+  },
+  "zip": {
+   "url": "https://download.bgr.de/bgr/geophysik/Infrasound_maw_product/netCDF/BGR_infrasound_maw_product.zip",
+   "bytes": 135729707,
+   "last_modified": "Mon, 24 Nov 2025 11:54:28 GMT",
+   "retrieval": "byte ranges (index + member), 2026-12-04 09:44:08-09:44:48 UTC, Chad's Chrome"
+  },
+  "last_checked": "2026-12-04"
+ },
+ "selection": {
+  "first_label": "20130214T003000",
+  "last_label": "20130217T000000",
+  "windows": 144,
+  "entries": 10,
+  "windows_without_entry": 134,
+  "windows_without_data": 0
+ },
+ "rounding": {
+  "rule": "once from the source value, half away from zero",
+  "steps": {
+   "baz": "0.1",
+   "baz_sd": "0.1",
+   "f": "0.001",
+   "f_sd": "0.001",
+   "v": "1",
+   "v_sd": "1",
+   "dur": "1",
+   "q": "0.01",
+   "period": "1"
+  },
+  "period": "computed by Mother Earth as 1 / source centre frequency, then rounded once"
+ },
+ "not_used": [
+  "a_p2p, a_rms (amplitude excluded, D2)",
+  "p_max (period at maximum amplitude, not shown)",
+  "f_size, corr, fish (not shown)"
+ ],
+ "assets": {
+  "data": {
+   "file": "is26-2013-02-14-16-maw.json",
+   "bytes": 1742,
+   "sha256": "9e139cdf0234050231f0cc0ce2cc9365b97fd6f0325bdb41161a1e92c3156d64"
+  }
+ },
+ "changes_from_source": [
+  "one station and 144 windows selected",
+  "listed fields rounded once to the display precision",
+  "period computed from the centre frequency",
+  "spreads withheld (null) where the window holds one detection",
+  "attribution field added (published only at 15 Feb 2013 07:30 UTC)"
+ ]
+}

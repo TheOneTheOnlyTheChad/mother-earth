@@ -1,0 +1,18 @@
+# control: test_build_infrasound.py r1 run against the preview's builder (dc10163) schema rules: the 16 new rejection cases must fail, the positive controls must pass
+FAIL 23 builder schema rejects: Q null 
+FAIL 23 builder schema rejects: Q as a string 
+FAIL 23 builder schema rejects: direction null 
+FAIL 23 builder schema rejects: duration null 
+FAIL 23 builder schema rejects: period null 
+FAIL 23 builder schema rejects: duration -1 
+FAIL 23 builder schema rejects: duration 0 
+FAIL 23 builder schema rejects: period -1 
+FAIL 23 builder schema rejects: period 13 
+FAIL 23 builder schema rejects: direction spread -1 
+FAIL 23 builder schema rejects: frequency spread negative 
+FAIL 23 builder schema rejects: speed spread -4 
+FAIL 23 builder schema rejects: direction spread 181 
+FAIL 23 builder schema rejects: sensors 0 of 0 
+FAIL 23 builder schema rejects: sensors 4 of 4 
+FAIL 23 builder schema rejects: sensors 2 of 5 
+test_build_infrasound: 129 passed, 16 failed
