@@ -160,7 +160,7 @@
 | 6 | Seismic frequencies | **done, live, closed out** (E0–E16): merge `6b6ec58` of `6aa7ce4`; E13–E14 carried; E17 optional; E18 deferred |
 | 1 | Electromagnetic bands | **done, live, closed out** (L0–L8): merge `049d1a3` of `272413f`; L9 optional; L10 deferred; L4 deferred; L11–L13 carried |
 | 10 | Solar frequencies | **done, live, closed out** (X0–X10): merge `112731a` of `ece7f0f`; X11 optional; X12 deferred; X13–X16 carried; X17 imagery deferred |
-| 2 | Spectral fingerprints | remaining — **next proposed (GPT, 3 Dec close-out), on Chad's go only:** docs-only assessment of two or three documented USGS spectral-library samples for a bounded reference-spectra comparison; no samples selected or verified yet; no build |
+| 2 | Spectral fingerprints | **assessment rev 1 for GPT review** (F0–F2, 4 Dec): three USGS Spectral Library v7 Beckman spectra recommended, not chosen; no build |
 | 8 | Schumann resonances | remaining |
 | 7, 9, 11, 12A, 12B | Infrasound; magnetic field/ionosphere; human-made radio; radio astronomy; gravitational waves | remaining (independent proposals) |
 
