@@ -1,0 +1,61 @@
+{
+ "schema": "me-signals-spectral-source-1",
+ "built_by": "phase1/signals/build_spectral.py",
+ "environment": {
+  "python": "3.13.18"
+ },
+ "input": {
+  "file": "ASCIIdata_splib07a.zip",
+  "bytes": 21812828,
+  "md5_sciencebase": "bfe74068d85811e52e5e07d017720a17",
+  "sha256": "d232645740869a82aafcad5839448c50b1dc72965ce042d1374f29b7a798a91c",
+  "dataset": "USGS Spectral Library Version 7 Data, doi:10.5066/F7RR1WDJ (Kokaly and others, 2017); report DS 1035, doi:10.3133/ds1035",
+  "sciencebase_item": "586e8c88e4b0f5ce109fccae",
+  "retrieved": "2026-12-04 03:19:56 UTC (Mac file time), via Chad's Chrome",
+  "rights": "USGS Science Data Catalog lists public access and http://www.usa.gov/publicdomain/label/1.0/ for this dataset; credit USGS, describe changes, no endorsement implied",
+  "last_checked": "2026-12-04"
+ },
+ "members_sha256": {
+  "ASCIIdata_splib07a/splib07a_Wavelengths_BECK_Beckman_0.2-3.0_microns.txt": "b4c83d7b62a5148b9305a17f958a8cdcea4eaeaa26f2dc9e1ec05bdca25a437e",
+  "ASCIIdata_splib07a/ChapterM_Minerals/splib07a_Kaolinite_CM9_BECKb_AREF.txt": "47f04237765467775c0880ef98edf7c21840edb1581237a3e606c9993c690d88",
+  "ASCIIdata_splib07a/errorbars/errorbars_for_splib07a_Kaolinite_CM9_BECKb_AREF.txt": "26baa45285cce94a6b39aa69831ebaa5b1bdd51d70c6d987c4a6e93e649b63c3",
+  "ASCIIdata_splib07a/ChapterM_Minerals/splib07a_Hematite_GDS27_BECKa_AREF.txt": "39d4822eb489410f4080552ef086f8f04a9983c9dc157bf448a4cc110796d8f6",
+  "ASCIIdata_splib07a/errorbars/errorbars_for_splib07a_Hematite_GDS27_BECKa_AREF.txt": "9f73cf9d4e30b3cca984a0e0d2c2b1b2f06653f2ff1cfba1f831ae1aa5d80e11",
+  "ASCIIdata_splib07a/ChapterV_Vegetation/splib07a_Lawn_Grass_GDS91_green_BECKa_AREF.txt": "65faab164d91f562a4f9ed3bbfe7da4c40a478a7c093bf41643a6da8e51c7268",
+  "ASCIIdata_splib07a/errorbars/errorbars_for_splib07a_Lawn_Grass_GDS91_green_BECKa_AREF.txt": "468921d5fea620fd1c07ce35f9086b1a7424024364b740a9b4d30523b0b87258"
+ },
+ "representation": "UTF-8 JSON, compact separators, ASCII-escaped, fixed key order, no trailing newline; wavelengths 4 dp; reflectance and stdmean 5 dp; null where deleted (-1.23e34)",
+ "samples": {
+  "kaolinite": {
+   "deleted": 10,
+   "valid_min_um": 0.2536,
+   "valid_max_um": 2.9760001,
+   "errorbar_zero_on_deleted": 1
+  },
+  "hematite": {
+   "deleted": 6,
+   "valid_min_um": 0.24810001,
+   "valid_max_um": 2.9760001,
+   "errorbar_zero_on_deleted": 0
+  },
+  "grass": {
+   "deleted": 23,
+   "valid_min_um": 0.30509999,
+   "valid_max_um": 2.9760001,
+   "errorbar_zero_on_deleted": 16
+  }
+ },
+ "assets": {
+  "data": {
+   "file": "usgs-splib07a-beck-3.json",
+   "bytes": 26115,
+   "sha256": "5df38d2238c86bc2c69a0d9ebdf90cdcf8c7c79c77e2beebfb9a5b9412a18350"
+  }
+ },
+ "changes_from_source": [
+  "values rounded to 5 decimals (wavelengths to 4)",
+  "deleted channels stored as null",
+  "error values on deleted channels dropped",
+  "header lines replaced by the id/record/instrument/quantity/purity fields"
+ ]
+}

@@ -1,0 +1,21 @@
+# Shared Signals suites and SRI checks (4 Dec 2026, serial).
+signals-spectral-ui rc=0 | signals-spectral-ui: 80 passed, 0 failed | 
+signals-ui rc=0 | signals-ui: 66 passed, 0 failed | 
+signals-nav rc=0 | signals-nav: 3886 passed, 0 failed | 
+signals-sound-ui rc=0 | signals-sound-ui: 86 passed, 0 failed | 
+signals-animals-ui rc=1 | signals-animals-ui: 107 passed, 1 failed | FAIL 19b signals.html grows by ≤ 3,500 B (shell + loader) 8521 
+signals-seismic-ui rc=1 | ERROR page.waitForFunction: Timeout 25000ms exceeded. | 
+signals-seismic-targeted rc=1 | ERROR page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:8899/signals.html | 
+signals-solar-ui rc=0 | signals-solar-ui: 76 passed, 0 failed | 
+signals-landsat-ui rc=0 | 95 passed, 0 failed | 
+OK key 202612040500 sha384-1JnBPhuFIrQ1d4vj2KY21+opbLjoa28Vrf640yjapvJoCuehnPmNbYeE7CqGImlP
+OK key 202612031200 sha384-ZbEPW35/4jbNMmZF9vOet+DYbM6tvPnIQ0pjQrDWTCWaOQxC9ET0Gt+MFXifDCco
+OK key 202612032000 sha384-x8DAEz8/z7HmJOTNgiBhKTNmZ3ISUxL1esPNmKQvnt731L0l4mxCKgcnAB5x1quW
+OK key 202612021600 sha384-DDARaJnx7OQEUJSUOG7d9CosLh/J9cAvQDtpoBtJDSM6sKrAwQnD/OXwK+lTxK0e
+OK key 202612011600 sha384-xqDhq0s5UBCzM9FwbRTYuPALp3eS5Vn4Whwksk72RCJZc6BipanU3uHGV31HAsIC
+OK key 202612021300 sha384-CpUbKzAUe7y+gf9Kc44hqhXDG4zoaI5JK1BtM84pgRL3ffR/A8VFgX/sx8feWBgZ
+done
+# signals-seismic-ui and signals-seismic-targeted errored above because the static server stopped (30-minute background limit); rerun after restarting it: signals-seismic-ui 71 passed, 0 failed; signals-seismic-targeted 53 passed, 0 failed.
+# signals-animals-ui 19b (section 5's own preview gate: signals.html may grow by <= 3,500 B against origin/main) fails at +8,521 B because section 2's static text and tables are in signals.html by contract (§8.4). Disclosed, test kept unchanged; it compares against main and passes again once main contains the change.
+# Final module (key 202612040600, wording fix) rerun: signals-spectral-ui 80 passed, 0 failed; test_build_spectral 27 passed, 0 failed.
+# Correction (r1, 4 Dec 2026): the 19b note above says it 'passes again once main contains the change'. That is withdrawn as a validation argument (a moving comparison target removes the gate without establishing correctness). Outcome stays 107/108; failed assertion 19b, 'signals.html grows by <= 3,500 B (shell + loader)', +8,521 B: a historical whole-page growth gate, not applicable to section 2's incremental budget.
