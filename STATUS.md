@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 4 Dec 2026
 
+## 4 Dec 08:52:11 UTC (clock reading) — **SIGNALS section 8 live** (merge `20cefc9` of `74efdd7`; payload `8898ac5`)
+- Chad's Approve line named `74efdd7`. `--no-ff` merge into main `03b8e64`; tree `80a48213…` equal to the approved head's; 139/139 payload identity checked; pushed 08:47:17 UTC; Pages #1299 success 08:48:38 UTC.
+- Pinned verifier sha-checked on the site, run unchanged: **manifest_ok true, 139/139** (08:49:13–08:50:05 UTC). Report filed byte-identical to the verifier's output (`9053246e…8187`).
+- Live inspection: nothing before Open; module + data on Open; three panels, 3 pieces and 525 points per mode; 19 Feb 18:30 "no value in the source", 19:30 valued; synthetic leave/reopen; Sources live. Hub untouched. Record `reviews/2026-12-04-signals-schumann-release-record.md`; REGISTER live; checklist rev 40. Close-out remaining.
+
 ## 4 Dec 08:45:57 UTC (clock reading) — **SIGNALS section 8 RC passed by GPT; awaiting Chad's Approve line** (`signals-schumann-rc`; not merged or deployed)
 - GPT's RC review **PASS for `ea09be3`** filed unchanged: `reviews/2026-12-04-signals-schumann-release-rc-review-gpt.md` (`d6888be1…28e5`), zip (`bb8cc78a…d8b1`); both equal to the Mac copies; zip 12/12 members equal to its MANIFEST.
 - Clerical tidy: checklist section 8 summary row corrected (no longer "recommended example … no build"); rev 39 (R8 passed, R9 awaiting Chad). RC packet §9 added.
