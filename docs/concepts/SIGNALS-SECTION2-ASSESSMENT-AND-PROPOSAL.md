@@ -1,6 +1,11 @@
-# SIGNALS section 2, Spectral fingerprints: assessment and bounded proposal (rev 2, for GPT's focused recheck of R1/R2)
+# SIGNALS section 2, Spectral fingerprints: assessment and bounded proposal (rev 2.1, for GPT's check of the data-size addendum)
 
 4 Dec 2026, Claude. Docs-only assessment, on Chad's go of 4 Dec 2026 ("Go: section 2, Spectral fingerprints — docs-only assessment and bounded proposal for GPT review. Assess two or three documented USGS spectral-library samples … Before source downloads, tell me the exact files, purpose and expected total size. No whole-library download or build."). Times are UTC unless marked SAST (UTC + 2). **Nothing is built, merged or deployed. No samples are chosen: the three below are a recommendation (D1).**
+
+> **Rev 2.1 (4 Dec 2026), addendum** answers GPT's focused recheck `reviews/2026-12-04-signals-section2-assessment-rev2-recheck-gpt.md` (sha256 `76e79649…d259`; feasibility PASS, R1 closed, R2 loading contract accepted, one data-size correction), relayed by Chad. GPT's evidence zip is filed unchanged in `reviews/evidence/2026-12-04-signals-section2-assessment-rev2-recheck-gpt/` (`380817c0…e5e`).
+> - **Complete file measured:** `measure_schema.py` → `schema-size-rev2-1.json` builds the exact §8.4 representation in memory (fixed key order, schema value, sample IDs, records, metadata). **26,115 B with error arrays; 14,820 B without** (metadata adds 326 B to the 25,789 B arrays-only figure, which was not the complete file). That is over the 26,000 B data cap, so §7.4, §8.4 and D7 now use **data ≤ 26,500 B, module ≤ 18,500 B (preview target), first open ≤ 45,000 B**.
+> - **Wording:** error-band label is now "USGS standard deviation of the mean; not total uncertainty"; "how USGS bridged the gap" is now "how USGS handled the missing channels".
+> - No source, band or download work; R1's numbers are unchanged. Rev 2 was main `1c725e9` (assessment sha256 `a4d22931…7ad4`).
 
 > **Rev 2 (4 Dec 2026)** answers GPT's review `reviews/2026-12-04-signals-section2-assessment-review-gpt.md` (sha256 `4f2ecda0…6998`; feasibility PASS, proposal REVISE R1–R2 plus record corrections), relayed by Chad. GPT's evidence zip is filed unchanged in `reviews/evidence/2026-12-04-signals-section2-assessment-review-gpt/` (`ddc7ed2e…054f`).
 > - **No new source bytes.** Everything is recomputed from the retained files. Rev 1 was main `8d9dbf1` (assessment sha256 `d62e1b4c…ce4efe`); its script `assess_spectral.py` and `results.json` stay unchanged as history.
@@ -28,14 +33,14 @@
   Each has an error-bar file (standard deviation of the mean, per channel).
 - **Band values, corrected in rev 2 (R1).** Rev 1 bridged deleted channels and claimed 100 % coverage everywhere; that was wrong. With splines kept inside valid runs and coverage computed separately:
   - **57 of 60** sample/band pairs are fully supported. Their averages agree with USGS's published resampled values to ≤ 0.0000055 (Landsat 8 OLI) and ≤ 0.00000019 (Sentinel-2A). This is numerical consistency under one stated method. It does not show how USGS handled gaps, which is undocumented.
-  - **3 are withheld:** kaolinite in OLI band 5 (95.35 % covered), Sentinel-2A B8 (80.72 %) and B8A (99.67 %), because kaolinite's deleted run at 0.835–0.843 µm falls under those responses. USGS publishes numbers for them anyway; how it bridged the gap is not documented.
+  - **3 are withheld:** kaolinite in OLI band 5 (95.35 % covered), Sentinel-2A B8 (80.72 %) and B8A (99.67 %), because kaolinite's deleted run at 0.835–0.843 µm falls under those responses. USGS publishes numbers for them anyway; how USGS handled the missing channels is not documented.
 - **The "band value is not the centre value" rule survives:** kaolinite in Landsat 8 band 7 is **0.40712** band-averaged (USGS 0.40712222; rev 2 0.40712251), but the spectrum reads **0.3013** at the band's nominal centre (2.202 µm), because the band straddles kaolinite's 2.165/2.205 µm absorption pair (§7.3, figure).
 - **Access is the weak point, not the data.**
   - ScienceBase serves only whole zips. It ignored a 1-byte range request (HTTP 200, full length), so one spectrum cannot be fetched on its own through it. The smallest route to these three spectra is the 21.8 MB measured-spectra zip.
   - ScienceBase shows a bot check to the browser pane; Chad's Chrome passed it without any click from Claude.
 - **Rights are now settled for these spectra (§4):** USGS's catalogue entry for this dataset lists public access and the U.S. public-domain licence label, and USGS policy states that USGS-produced data are U.S. public domain. Credit, change disclosure and no-endorsement conditions still apply.
 - **Gap: Version 7 sample descriptions were not obtained through the routes assessed.** The downloaded ASCII archive has no HTML descriptions; the report's own website route was not tried. The superseded 2003 descriptions were read and are offered only as labelled fallback (§5, D6).
-- **Delivery cost (measured):** a display file with all three spectra and error bars is **25,789 B raw** (7,791 B gzip in this workspace; GPT measured 7,744 B with another zlib build). Without error bars 14,481 B raw. Under a 40,000 B first-open cap this leaves 14,211 B for the module and anything else (§8.4).
+- **Delivery cost (measured, rev 2.1):** the complete proposed data file (§8.4 schema, all metadata) is **26,115 B raw** with error arrays and **14,820 B** without. Proposed caps: data ≤ 26,500 B, module ≤ 18,500 B (a preview target), first open ≤ 45,000 B (§8.4, D7).
 - **Recommended: no band overlay in the first chunk (D5).** It avoids the gap policy, the response-curve bytes and the missing Landsat 9 response functions. If an overlay is wanted later, the rules are in §8.2.
 - **Never implies identification.** These stay laboratory references only: no link from a reference curve to any Cape Town pixel, place or Landsat view, and wording that says so (§8.3).
 
@@ -49,7 +54,7 @@
 | Data parsed | 3 spectra + 3 error-bar files + Beckman wavelength and bandpass; Landsat 8 and Sentinel-2A resampled values, error bars, centres, FWHMs and response functions |
 | Derivative validated | Candidate JSON built and measured; 5-decimal rounding error ≤ 0.000005 against the source values (now emitted by the script). Not built into the site |
 
-Compute: Claude Science runs in the cloud workspace (the Mac's compute VM could not see the staged files). `assess_spectral_rev2.py` is the rerunnable form of every §7 number except the §7.2 minima and the rev 1 history, which `assess_spectral.py` emits.
+Compute: Claude Science runs in the cloud workspace (the Mac's compute VM could not see the staged files). `assess_spectral_rev2.py` is the rerunnable form of every §7 number except the §7.2 minima and the rev 1 history (`assess_spectral.py`) and the complete-file sizes in §7.4 (`measure_schema.py`, rev 2.1).
 
 ## 2. Retained sample (Mac `_source-data/signals-spectral/`)
 
@@ -228,10 +233,11 @@ The grass red-edge slope is steepest at **0.730 µm** (central gradient over val
 |---|---|
 | Source zip that holds the spectra (one-off acquisition) | 21,812,828 |
 | One source spectrum file | 8,225–8,226 |
-| Candidate derivative, 3 spectra + error bars + wavelengths (JSON, 5 dp, null = deleted) | **25,789 raw** |
-| Same without error bars | **14,481 raw** |
-| gzip -9 of those (workspace: Python 3.13.18, zlib 1.3.1.zlib-ng) | 7,791 / 5,191 |
-| gzip -9 (GPT's run: Python 3.9, another zlib build) | 7,744 / 5,158 |
+| **Complete proposed data file** (§8.4 schema: `schema`, wavelengths, three sample blocks with id, record, instrument, quantity, purity, reflectance, stdmean; compact JSON; `measure_schema.py`, rev 2.1) | **26,115 raw** |
+| Same without the `stdmean` arrays (D4 omitted) | **14,820 raw** |
+| Arrays only, no metadata (rev 1 and rev 2 figure; not the complete file) | 25,789 / 14,481 raw |
+| gzip -9 of the arrays-only form (workspace: Python 3.13.18, zlib 1.3.1.zlib-ng) | 7,791 / 5,191 |
+| gzip -9 of the arrays-only form (GPT's run: Python 3.9, another zlib build) | 7,744 / 5,158 |
 | Landsat 8 response curves, if ever overlaid (7 files on a 1,941-point grid) | not measured; the source files are 33,060 B each. Not proposed (D5) |
 
 Raw sizes are environment-independent and are what the caps use. Compressed sizes depend on the zlib build.
@@ -241,7 +247,7 @@ Raw sizes are environment-independent and are what the caps use. Compressed size
 ### 8.1 What is shown
 
 - **One graph: reflectance factor (dimensionless) against wavelength in micrometres**, linear axes, displayed interval 0.25–3.0 µm (D3), the three curves together, each in its own colour with a text label. Points at the real channel positions; lines only between consecutive valid channels inside a run; gaps at every deleted channel; each curve starts and ends at its real valid endpoints, with nothing extrapolated to the axis limits. No smoothing, no interpolation.
-- **Optional error band** (±1 standard deviation of the mean), off by default (D4), with the label "spread of repeat measurements (standard deviation of the mean); not total uncertainty".
+- **Optional error band** (±1 standard deviation of the mean), off by default (D4), with the label "USGS standard deviation of the mean; not total uncertainty".
 - **Sample cards:** record title, record number, instrument (Beckman 5270), spectral-purity code with its DS 1035 meaning, keyword AREF with its meaning, measurement geometry (or "not stated" for the grass), and the description source per D6.
 - **Readout:** hover or keyboard steps through valid channels: wavelength (4 dp), reflectance (3 dp), error bar. Values are the source's to 5 dp in the data file.
 - **Text table** of the features in §7.2, so the content is available without the graph (§8.4 says where it lives).
@@ -254,7 +260,7 @@ Raw sizes are environment-independent and are what the caps use. Compressed size
   - A band value is drawn as a horizontal bar across the band's FWHM, **never a dot at the centre wavelength**.
   - **Affected bands:** a band whose response is not fully covered by valid channels (rev 2 rule) shows **no numeric band average**, only the coverage ("80.7 % of this band's response falls on measured channels; no average shown"). USGS's published number for such a band is not shown as a supported native-data average.
   - Fully supported bands may show the value computed by Mother Earth (rev 2 method) and say so; USGS's resampled value can be cited beside it as the provider's processed number.
-  - The response-curve bytes join the first-open budget (§8.4); they are not in the 25,789 B measured above.
+  - The response-curve bytes join the first-open budget (§8.4); they are not in the 26,115 B measured above.
 
 ### 8.3 Wording that prevents implied identification
 
@@ -291,10 +297,11 @@ Raw sizes are environment-independent and are what the caps use. Compressed size
 - Real bfcache restore is a contract requirement here, not a tested claim; tests use synthetic `pagehide`.
 
 **Caps (D7, revised):** the caps must add up.
-- Measured: data with error bars 25,789 B raw (14,481 B without).
-- Proposed: **data ≤ 26,000 B, module ≤ 19,000 B, first open ≤ 45,000 B** (module + data; the static text is part of `signals.html`, not first-open bytes). The two maxima fit the combined cap.
-- Alternative keeping GPT's arithmetic on the old figure: first open ≤ 40,000 B, which leaves **14,211 B** for the module with error bars, or 25,519 B without them (D4).
-- The section 1 module (24,231 B) did more (four pictures, masks, overlays); this module draws one graph with a readout, so 19,000 B is a target to be measured in the preview, not a measured figure.
+- **Measured (rev 2.1), complete file in the exact representation below:** 26,115 B raw with error arrays; 14,820 B without.
+- **Representation fixed for the builder:** UTF-8 JSON, compact separators, ASCII-escaped, no trailing newline; top-level keys in order `schema` ("me-signals-spectral-1"), `wavelength_um`, `kaolinite`, `hematite`, `grass`; each sample block in order `id` ("kaolinite-cm9", "hematite-gds27", "grass-gds91"), `record` (integer), `instrument` ("BECK"), `quantity` ("AREF"), `purity`, `reflectance`, `stdmean` (left out entirely if D4 omits error bars). A different encoding would need its own measurement.
+- **Proposed: data ≤ 26,500 B, module ≤ 18,500 B, first open ≤ 45,000 B** (module + data file; the static text is part of `signals.html`, not first-open bytes). The two maxima add up to the combined cap. The data file's exact length is pinned anyway, so the data cap only bounds a later revision.
+- **The module figure is a preview target, not a measurement.** The section 1 module (24,231 B) did more (four pictures, masks, overlays); this one draws one graph with a readout.
+- **Alternatives:** without error bars, data ≤ 15,000 B and the same 18,500 B module (33,500 B first open); or a 40,000 B first-open cap, which leaves **13,885 B** for the module with error bars (40,000 − 26,115).
 
 ### 8.5 Validation set for the later build
 
@@ -317,10 +324,10 @@ Raw sizes are environment-independent and are what the caps use. Compressed size
 - **D1 Samples:** Kaolinite CM9, Hematite GDS27, Lawn grass GDS91 green, all Beckman (recommended). Alternatives: two of the three; or swap one for a soil from chapter S (210 entries; **none checked here**, so a swap needs a short addendum).
 - **D2 Instrument:** Beckman for all three (recommended; one grid). Kaolinite also has ASD (hi-resNG) and Nicolet spectra, but hematite and the grass do not here, so mixing would mean different grids and geometries.
 - **D3 Displayed interval:** 0.25–3.0 µm (recommended), with each curve shown only between its real valid endpoints (0.2481/0.2536/0.3051 to 2.976 µm) and its gaps; or 0.35–2.5 µm to match satellite reflective bands.
-- **D4 Error band:** available, off by default, labelled as the standard deviation of the mean (recommended); or always on; or omitted (data 14,481 B instead of 25,789 B).
+- **D4 Error band:** available, off by default, labelled as the standard deviation of the mean (recommended); or always on; or omitted (data 14,820 B instead of 26,115 B).
 - **D5 Overlay:** **none in the first chunk (recommended)**; or later, Landsat 8 OLI or Sentinel-2A (ESA 2015) under §8.2's affected-band rule, with the response bytes added to the budget; or Landsat 9 after its own acquisition and check.
 - **D6 Descriptions:** record titles + DS 1035 definitions, plus the 2003 descriptions clearly labelled "2003 description (superseded in Version 7)" (recommended); or titles only; or try the report's website route for Version 7 text as a separate small step.
-- **D7 Caps:** data ≤ 26,000 B, module ≤ 19,000 B, first open ≤ 45,000 B (recommended); or first open ≤ 40,000 B with the module limited to what remains (14,211 B with error bars).
+- **D7 Caps (rev 2.1):** data ≤ 26,500 B, module ≤ 18,500 B as a preview target, first open ≤ 45,000 B (recommended); or, without error bars, data ≤ 15,000 B with the same module target; or first open ≤ 40,000 B with the module limited to 13,885 B (with error bars).
 
 ## 11. Open items
 
@@ -328,7 +335,7 @@ Raw sizes are environment-independent and are what the caps use. Compressed size
 - XML MD5 mismatch (§2.2), cause not established; the files are not claimed to match the publisher's pins.
 - How the grass sample was presented on the Beckman not established.
 - Cause of the 0.41, 0.84 and 2.848 µm deletions not established.
-- How USGS bridged kaolinite's gap in its resampled values for OLI band 5, Sentinel-2A B8 and B8A not documented (those values are withheld, §7.3).
+- How USGS handled the missing channels in its resampled values for kaolinite's OLI band 5, Sentinel-2A B8 and B8A is not documented (those values are withheld, §7.3).
 - Sentinel-2 responses are Sentinel-2A, ESA 2015; later versions and satellites not compared.
 - Landsat 9 OLI-2 response functions not acquired.
 - **Closed in rev 2:** licence wording (§4).
@@ -345,7 +352,11 @@ Raw sizes are environment-independent and are what the caps use. Compressed size
 - SIGNALS master spec rev 1, section 2, Access audit, Shared implementation contract, Chunk order; `SIGNALS-SCOPE-AND-SEQUENCE.md`.
 - GPT's review and evidence (filed, §header).
 
-## 13. Changes from rev 1
+## 13. Changes
+
+**Rev 2.1 (addendum):** complete data file measured (`measure_schema.py` → `schema-size-rev2-1.json`: 26,115 / 14,820 B); §0, §7.4, §8.2, §8.4 (representation fixed, caps), D4, D7 updated; error-band label; "handled the missing channels" wording (§0, §11). Nothing else changed.
+
+**Rev 2, from rev 1:**
 
 - **R1:** §0, §7.3, §8.2, §8.5, D5 and §11; new `assess_spectral_rev2.py` / `results-rev2.json` with per-run splines, independent coverage, full-grid integration, withholding and controls C1–C4. Rev 1's claims "21/21 ≤ 0.000008", "39/39 ≤ 0.00026" and "Response coverage 100 % in every band" are withdrawn; they remain in rev 1 (`8d9dbf1`) and `results.json` as history.
 - **R2:** §8.4 rewritten (identity pin, schema, size-before-parse, deadline, ownership, cancellation, retry, fallbacks, caps that add up); §8.5 data-contract and lifecycle breaks; §9 data file name; D7.

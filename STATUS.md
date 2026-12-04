@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 4 Dec 2026
 
+## 4 Dec 04:06:43 UTC (clock reading) — **SIGNALS section 2 assessment rev 2.1 addendum for GPT** (docs only)
+- GPT's rev 2 recheck (R1 closed; R2 loading contract accepted; data-size correction) filed unchanged: `reviews/2026-12-04-signals-section2-assessment-rev2-recheck-gpt.md` (`76e79649…d259`), zip `reviews/evidence/2026-12-04-signals-section2-assessment-rev2-recheck-gpt/` (`380817c0…e5e`, members 8/8 equal to its manifest).
+- Complete proposed data file measured (`measure_schema.py` → `schema-size-rev2-1.json`): 26,115 B with error arrays, 14,820 B without (326 B metadata). Caps now data ≤ 26,500 B, module ≤ 18,500 B (preview target), first open ≤ 45,000 B (D7). Error-band label and "handled the missing channels" wording corrected. No source/band sweep, download or build.
+
 ## 4 Dec 03:52:44 UTC (clock reading) — **SIGNALS section 2 assessment rev 2 for GPT's focused recheck** (docs only; no new source bytes)
 - GPT's review (feasibility PASS, REVISE R1 band integration, R2 data/failure contract) filed unchanged: `reviews/2026-12-04-signals-section2-assessment-review-gpt.md` (`4f2ecda0…6998`), evidence zip `reviews/evidence/2026-12-04-signals-section2-assessment-review-gpt/` (`ddc7ed2e…054f`); both equal to GPT's Mac files; zip members 9/9 equal to its manifest.
 - R1: `assess_spectral_rev2.py` → `results-rev2.json`: per-run splines, coverage independent of the interpolator, full-grid integration with zero-response nodes, averages withheld unless fully covered. Kaolinite OLI b5 (95.35 %), S2A B8 (80.72 %), B8A (99.67 %) withheld; 57/60 supported pairs within 0.0000055 (OLI) and 0.00000019 (S2A) of USGS. Controls C1–C4: rev 1 fails all, rev 2 passes all. Band-7 example kept (0.40712 vs 0.3013 at centre).

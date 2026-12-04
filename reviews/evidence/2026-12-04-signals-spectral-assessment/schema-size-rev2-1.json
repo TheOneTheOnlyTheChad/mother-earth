@@ -1,0 +1,8 @@
+{
+ "complete_schema_with_stdmean_bytes": 26115,
+ "complete_schema_without_stdmean_bytes": 14820,
+ "arrays_only_bytes_rev1_rev2": 25789,
+ "metadata_overhead_with_stdmean_bytes": 326,
+ "representation": "compact JSON, ensure_ascii, fixed key order, schema \"me-signals-spectral-1\", ids kaolinite-cm9 / hematite-gds27 / grass-gds91, integer records",
+ "scope": "assessment measurement in memory; no site asset written"
+}
