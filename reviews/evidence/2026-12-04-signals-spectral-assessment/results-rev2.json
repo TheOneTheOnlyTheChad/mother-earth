@@ -1,0 +1,872 @@
+{
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "zlib_runtime": "1.3.1.zlib-ng",
+  "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39"
+ },
+ "method": "per-run cubic spline; exact piecewise-linear response coverage over run spans; full-grid trapezoid incl. zero-response nodes; average withheld unless coverage complete",
+ "controls": {
+  "C1_internal_deleted_run": {
+   "rev1": {
+    "value": 5.0,
+    "coverage": 1.0
+   },
+   "rev2": {
+    "coverage": 0.5081967213114754,
+    "unsupported_fraction": 0.4918032786885246,
+    "status": "withheld",
+    "value": null
+   },
+   "rev1_fails": true,
+   "rev2_passes": true
+  },
+  "C2_internal_zero_nodes": {
+   "rev1": {
+    "value": 11.5,
+    "coverage": 1.0
+   },
+   "rev2": {
+    "coverage": 1.0,
+    "unsupported_fraction": 0.0,
+    "status": "full_support",
+    "value": 10.0
+   },
+   "expected": 10.0,
+   "rev1_fails": true,
+   "rev2_passes": true
+  },
+  "C3_edge_zero_nodes": {
+   "rev1": {
+    "value": 2.4285714285714284,
+    "coverage": 1.0
+   },
+   "rev2": {
+    "coverage": 1.0,
+    "unsupported_fraction": 0.0,
+    "status": "full_support",
+    "value": 2.5
+   },
+   "expected": 2.5,
+   "rev1_fails": true,
+   "rev2_passes": true
+  },
+  "C4_full_support_real_grass_S2A_B5": {
+   "usgs": 0.11850934,
+   "rev1": 0.11841632070315261,
+   "rev2": 0.1185094032989861,
+   "status": "full_support",
+   "rev1_fails": true,
+   "rev2_passes": true
+  }
+ },
+ "samples": {
+  "kaolinite": {
+   "header": "splib07a Record=5976: Kaolinite CM9                 BECKb AREF",
+   "n": 480,
+   "deleted": 10,
+   "valid_runs_um": [
+    [
+     0.2536,
+     0.40709999,
+     47
+    ],
+    [
+     0.41109997,
+     0.82800001,
+     183
+    ],
+    [
+     0.85100001,
+     2.9760001,
+     240
+    ]
+   ],
+   "reflectance_min_max": [
+    0.027382143,
+    0.79693753
+   ],
+   "errorbar_zero_valid": 0,
+   "errorbar_zero_deleted": 1,
+   "rounding_5dp_max_abs": 5.000000000032756e-06,
+   "bands": [
+    {
+     "sensor": "Landsat8 OLI (pre-launch RSR via ENVI 5.3)",
+     "file": "S07LSAT8_SRF_Band_1_Landsat8_Coastal_aerosol.txt",
+     "usgs": 0.68195909,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.6819590391210882,
+     "rev2_minus_usgs": -5.0878911750373845e-08,
+     "rev1_value": 0.6819589469011306,
+     "rev1_reported_coverage": 1.0,
+     "centre_um": 0.443,
+     "value_at_centre_linear": 0.679657490396668
+    },
+    {
+     "sensor": "Landsat8 OLI (pre-launch RSR via ENVI 5.3)",
+     "file": "S07LSAT8_SRF_Band_2_Landsat8_Blue.txt",
+     "usgs": 0.71235472,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.7123546776828081,
+     "rev2_minus_usgs": -4.231719186176264e-08,
+     "rev1_value": 0.7123546812148358,
+     "rev1_reported_coverage": 1.0,
+     "centre_um": 0.4833,
+     "value_at_centre_linear": 0.7132695541952
+    },
+    {
+     "sensor": "Landsat8 OLI (pre-launch RSR via ENVI 5.3)",
+     "file": "S07LSAT8_SRF_Band_3_Landsat8_Green.txt",
+     "usgs": 0.75719529,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.7571946630774642,
+     "rev2_minus_usgs": -6.269225357735664e-07,
+     "rev1_value": 0.757195039750016,
+     "rev1_reported_coverage": 1.0,
+     "centre_um": 0.5614,
+     "value_at_centre_linear": 0.7566513773518898
+    },
+    {
+     "sensor": "Landsat8 OLI (pre-launch RSR via ENVI 5.3)",
+     "file": "S07LSAT8_SRF_Band_4_Landsat8_Red.txt",
+     "usgs": 0.76858628,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.768585917309161,
+     "rev2_minus_usgs": -3.626908389176009e-07,
+     "rev1_value": 0.7685860496235398,
+     "rev1_reported_coverage": 1.0,
+     "centre_um": 0.6547,
+     "value_at_centre_linear": 0.7691990943305432
+    },
+    {
+     "sensor": "Landsat8 OLI (pre-launch RSR via ENVI 5.3)",
+     "file": "S07LSAT8_SRF_Band_5_Landsat8_NIR.txt",
+     "usgs": 0.79111445,
+     "status": "withheld",
+     "coverage": 0.953461,
+     "rev2_value": null,
+     "rev2_minus_usgs": null,
+     "rev1_value": 0.7911226568923209,
+     "rev1_reported_coverage": 1.0,
+     "centre_um": 0.8645,
+     "value_at_centre_linear": 0.7909498091770972
+    },
+    {
+     "sensor": "Landsat8 OLI (pre-launch RSR via ENVI 5.3)",
+     "file": "S07LSAT8_SRF_Band_6_Landsat8_SWIR-1.txt",
+     "usgs": 0.79305124,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.7930514932055908,
+     "rev2_minus_usgs": 2.532055907167319e-07,
+     "rev1_value": 0.7930514941024654,
+     "rev1_reported_coverage": 1.0,
+     "centre_um": 1.6096,
+     "value_at_centre_linear": 0.793482633486
+    },
+    {
+     "sensor": "Landsat8 OLI (pre-launch RSR via ENVI 5.3)",
+     "file": "S07LSAT8_SRF_Band_7_Landsat8_SWIR-2.txt",
+     "usgs": 0.40712222,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.4071225132903382,
+     "rev2_minus_usgs": 2.932903382379948e-07,
+     "rev1_value": 0.40712213270398095,
+     "rev1_reported_coverage": 1.0,
+     "centre_um": 2.202,
+     "value_at_centre_linear": 0.30127045756147425
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_1_Sentinel2_Band_B1.txt",
+     "usgs": 0.68333608,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.6833361418412988,
+     "rev2_minus_usgs": 6.184129874853284e-08,
+     "rev1_value": 0.6833447778442687,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_2_Sentinel2_Band_B2.txt",
+     "usgs": 0.72161955,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.721619431093556,
+     "rev2_minus_usgs": -1.1890644402434702e-07,
+     "rev1_value": 0.7216204291796667,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_3_Sentinel2_Band_B3.txt",
+     "usgs": 0.75716591,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.7571657308349357,
+     "rev2_minus_usgs": -1.7916506434012547e-07,
+     "rev1_value": 0.7571641918936998,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_4_Sentinel2_Band_B4.txt",
+     "usgs": 0.76882178,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.7688217947445345,
+     "rev2_minus_usgs": 1.4744534482247218e-08,
+     "rev1_value": 0.7688218053328432,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_5_Sentinel2_Band_B5.txt",
+     "usgs": 0.77203631,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.7720363572262748,
+     "rev2_minus_usgs": 4.722627489073261e-08,
+     "rev1_value": 0.772036824121127,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_6_Sentinel2_Band_B6.txt",
+     "usgs": 0.77871144,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.77871145512354,
+     "rev2_minus_usgs": 1.51235399759031e-08,
+     "rev1_value": 0.7787121367750895,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_7_Sentinel2_Band_B7.txt",
+     "usgs": 0.78693807,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.7869381140191343,
+     "rev2_minus_usgs": 4.401913422658055e-08,
+     "rev1_value": 0.7869376856078085,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_8_Sentinel2_Band_B8.txt",
+     "usgs": 0.79126179,
+     "status": "withheld",
+     "coverage": 0.807218,
+     "rev2_value": null,
+     "rev2_minus_usgs": null,
+     "rev1_value": 0.7915183430309587,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_9_Sentinel2_Band_B8A.txt",
+     "usgs": 0.79082572,
+     "status": "withheld",
+     "coverage": 0.996733,
+     "rev2_value": null,
+     "rev2_minus_usgs": null,
+     "rev1_value": 0.7908254895748945,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_10_Sentinel2_Band_B9.txt",
+     "usgs": 0.77562404,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.7756239102969772,
+     "rev2_minus_usgs": -1.2970302276649193e-07,
+     "rev1_value": 0.7756259049458828,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_11_Sentinel2_Band_B10.txt",
+     "usgs": 0.61550826,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.615508213115323,
+     "rev2_minus_usgs": -4.6884677029623845e-08,
+     "rev1_value": 0.615507936211152,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_12_Sentinel2_Band_B11.txt",
+     "usgs": 0.79321814,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.7932180188175169,
+     "rev2_minus_usgs": -1.211824831592878e-07,
+     "rev1_value": 0.7932180196049868,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_13_Sentinel2_Band_B12.txt",
+     "usgs": 0.40196103,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.4019610385244315,
+     "rev2_minus_usgs": 8.524431494016937e-09,
+     "rev1_value": 0.4019610119876314,
+     "rev1_reported_coverage": 1.0
+    }
+   ],
+   "n_full_support": 17,
+   "n_withheld": 3,
+   "max_abs_rev2_minus_usgs_full_support": 6.269225357735664e-07
+  },
+  "hematite": {
+   "header": "splib07a Record=4865: Hematite GDS27                BECKa AREF",
+   "n": 480,
+   "deleted": 6,
+   "valid_runs_um": [
+    [
+     0.24810001,
+     2.9760001,
+     474
+    ]
+   ],
+   "reflectance_min_max": [
+    0.017082067,
+    0.83912653
+   ],
+   "errorbar_zero_valid": 0,
+   "errorbar_zero_deleted": 0,
+   "rounding_5dp_max_abs": 4.999999999921734e-06,
+   "bands": [
+    {
+     "sensor": "Landsat8 OLI (pre-launch RSR via ENVI 5.3)",
+     "file": "S07LSAT8_SRF_Band_1_Landsat8_Coastal_aerosol.txt",
+     "usgs": 0.020519828,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.020519828891473604,
+     "rev2_minus_usgs": 8.914736032705761e-10,
+     "rev1_value": 0.020519834755997543,
+     "rev1_reported_coverage": 1.0,
+     "centre_um": 0.443,
+     "value_at_centre_linear": 0.02076097343089477
+    },
+    {
+     "sensor": "Landsat8 OLI (pre-launch RSR via ENVI 5.3)",
+     "file": "S07LSAT8_SRF_Band_2_Landsat8_Blue.txt",
+     "usgs": 0.020571986,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.02057198341597885,
+     "rev2_minus_usgs": -2.5840211498318055e-09,
+     "rev1_value": 0.020571983367420863,
+     "rev1_reported_coverage": 1.0,
+     "centre_um": 0.4833,
+     "value_at_centre_linear": 0.021055306350899992
+    },
+    {
+     "sensor": "Landsat8 OLI (pre-launch RSR via ENVI 5.3)",
+     "file": "S07LSAT8_SRF_Band_3_Landsat8_Green.txt",
+     "usgs": 0.048195481,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.04819002396226427,
+     "rev2_minus_usgs": -5.457037735731585e-06,
+     "rev1_value": 0.048195410320683585,
+     "rev1_reported_coverage": 1.0,
+     "centre_um": 0.5614,
+     "value_at_centre_linear": 0.036389374613835825
+    },
+    {
+     "sensor": "Landsat8 OLI (pre-launch RSR via ENVI 5.3)",
+     "file": "S07LSAT8_SRF_Band_4_Landsat8_Red.txt",
+     "usgs": 0.20064883,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.20064554171424342,
+     "rev2_minus_usgs": -3.288285756575249e-06,
+     "rev1_value": 0.2006488154871898,
+     "rev1_reported_coverage": 1.0,
+     "centre_um": 0.6547,
+     "value_at_centre_linear": 0.19964671253082536
+    },
+    {
+     "sensor": "Landsat8 OLI (pre-launch RSR via ENVI 5.3)",
+     "file": "S07LSAT8_SRF_Band_5_Landsat8_NIR.txt",
+     "usgs": 0.23192556,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.23192550659355407,
+     "rev2_minus_usgs": -5.3406445932324687e-08,
+     "rev1_value": 0.23192556875776174,
+     "rev1_reported_coverage": 1.0,
+     "centre_um": 0.8645,
+     "value_at_centre_linear": 0.23147822731615772
+    },
+    {
+     "sensor": "Landsat8 OLI (pre-launch RSR via ENVI 5.3)",
+     "file": "S07LSAT8_SRF_Band_6_Landsat8_SWIR-1.txt",
+     "usgs": 0.83414191,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.8341416221036639,
+     "rev2_minus_usgs": -2.878963361041542e-07,
+     "rev1_value": 0.8341416238734194,
+     "rev1_reported_coverage": 1.0,
+     "centre_um": 1.6096,
+     "value_at_centre_linear": 0.834878497954
+    },
+    {
+     "sensor": "Landsat8 OLI (pre-launch RSR via ENVI 5.3)",
+     "file": "S07LSAT8_SRF_Band_7_Landsat8_SWIR-2.txt",
+     "usgs": 0.81318635,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.8131860461076973,
+     "rev2_minus_usgs": -3.0389230265548406e-07,
+     "rev1_value": 0.8131858692340449,
+     "rev1_reported_coverage": 1.0,
+     "centre_um": 2.202,
+     "value_at_centre_linear": 0.8137088407882763
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_1_Sentinel2_Band_B1.txt",
+     "usgs": 0.020515548,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.020515547731004,
+     "rev2_minus_usgs": -2.6899600255592127e-10,
+     "rev1_value": 0.020515564976535013,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_2_Sentinel2_Band_B2.txt",
+     "usgs": 0.020994635,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.020994632467761808,
+     "rev2_minus_usgs": -2.532238193436731e-09,
+     "rev1_value": 0.02099468584326261,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_3_Sentinel2_Band_B3.txt",
+     "usgs": 0.039380599,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.03938059647122312,
+     "rev2_minus_usgs": -2.5287768823378798e-09,
+     "rev1_value": 0.039368729930481725,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_4_Sentinel2_Band_B4.txt",
+     "usgs": 0.20925842,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.20925841401917294,
+     "rev2_minus_usgs": -5.980827055829252e-09,
+     "rev1_value": 0.2092583187804253,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_5_Sentinel2_Band_B5.txt",
+     "usgs": 0.2641488,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.2641487707639621,
+     "rev2_minus_usgs": -2.9236037923929814e-08,
+     "rev1_value": 0.26412829612721594,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_6_Sentinel2_Band_B6.txt",
+     "usgs": 0.31016725,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.3101672532443303,
+     "rev2_minus_usgs": 3.244330304408294e-09,
+     "rev1_value": 0.31016758518328896,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_7_Sentinel2_Band_B7.txt",
+     "usgs": 0.28305882,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.28305883498577106,
+     "rev2_minus_usgs": 1.4985771068509735e-08,
+     "rev1_value": 0.28305965707933217,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_8_Sentinel2_Band_B8.txt",
+     "usgs": 0.2464201,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.2464200798801835,
+     "rev2_minus_usgs": -2.0119816507291333e-08,
+     "rev1_value": 0.24643553603584636,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_9_Sentinel2_Band_B8A.txt",
+     "usgs": 0.2314295,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.2314294972430723,
+     "rev2_minus_usgs": -2.7569277138983495e-09,
+     "rev1_value": 0.23142941395405042,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_10_Sentinel2_Band_B9.txt",
+     "usgs": 0.28215665,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.2821566242053106,
+     "rev2_minus_usgs": -2.5794689384461833e-08,
+     "rev1_value": 0.2821564567910385,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_11_Sentinel2_Band_B10.txt",
+     "usgs": 0.81998962,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.8199895514910639,
+     "rev2_minus_usgs": -6.850893607968089e-08,
+     "rev1_value": 0.8199895558812622,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_12_Sentinel2_Band_B11.txt",
+     "usgs": 0.83416986,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.8341698005578997,
+     "rev2_minus_usgs": -5.944210035302433e-08,
+     "rev1_value": 0.8341698009318832,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_13_Sentinel2_Band_B12.txt",
+     "usgs": 0.81339681,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.8133966281681448,
+     "rev2_minus_usgs": -1.8183185512832267e-07,
+     "rev1_value": 0.8133967282476244,
+     "rev1_reported_coverage": 1.0
+    }
+   ],
+   "n_full_support": 20,
+   "n_withheld": 0,
+   "max_abs_rev2_minus_usgs_full_support": 5.457037735731585e-06
+  },
+  "grass": {
+   "header": "splib07a Record=21373: Lawn_Grass GDS91 green        BECKa AREF",
+   "n": 480,
+   "deleted": 23,
+   "valid_runs_um": [
+    [
+     0.30509999,
+     0.40509999,
+     34
+    ],
+    [
+     0.41280001,
+     2.816,
+     419
+    ],
+    [
+     2.8799999,
+     2.9760001,
+     4
+    ]
+   ],
+   "reflectance_min_max": [
+    0.0013545633,
+    0.70788825
+   ],
+   "errorbar_zero_valid": 0,
+   "errorbar_zero_deleted": 16,
+   "rounding_5dp_max_abs": 4.999999999977245e-06,
+   "bands": [
+    {
+     "sensor": "Landsat8 OLI (pre-launch RSR via ENVI 5.3)",
+     "file": "S07LSAT8_SRF_Band_1_Landsat8_Coastal_aerosol.txt",
+     "usgs": 0.032467656,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.03246765605706844,
+     "rev2_minus_usgs": 5.706844025121782e-11,
+     "rev1_value": 0.032467628668735496,
+     "rev1_reported_coverage": 1.0,
+     "centre_um": 0.443,
+     "value_at_centre_linear": 0.03172748770385901
+    },
+    {
+     "sensor": "Landsat8 OLI (pre-launch RSR via ENVI 5.3)",
+     "file": "S07LSAT8_SRF_Band_2_Landsat8_Blue.txt",
+     "usgs": 0.038215254,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.03821525460721119,
+     "rev2_minus_usgs": 6.072111910504496e-10,
+     "rev1_value": 0.038215255769773845,
+     "rev1_reported_coverage": 1.0,
+     "centre_um": 0.4833,
+     "value_at_centre_linear": 0.0366680266541
+    },
+    {
+     "sensor": "Landsat8 OLI (pre-launch RSR via ENVI 5.3)",
+     "file": "S07LSAT8_SRF_Band_3_Landsat8_Green.txt",
+     "usgs": 0.086201496,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.08620274345375269,
+     "rev2_minus_usgs": 1.2474537526840912e-06,
+     "rev1_value": 0.08620150571044152,
+     "rev1_reported_coverage": 1.0,
+     "centre_um": 0.5614,
+     "value_at_centre_linear": 0.09488059644035336
+    },
+    {
+     "sensor": "Landsat8 OLI (pre-launch RSR via ENVI 5.3)",
+     "file": "S07LSAT8_SRF_Band_4_Landsat8_Red.txt",
+     "usgs": 0.044176515,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.044176573323136896,
+     "rev2_minus_usgs": 5.832313689640989e-08,
+     "rev1_value": 0.044176476767948905,
+     "rev1_reported_coverage": 1.0,
+     "centre_um": 0.6547,
+     "value_at_centre_linear": 0.043752153330543296
+    },
+    {
+     "sensor": "Landsat8 OLI (pre-launch RSR via ENVI 5.3)",
+     "file": "S07LSAT8_SRF_Band_5_Landsat8_NIR.txt",
+     "usgs": 0.70460784,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.7046079533069985,
+     "rev2_minus_usgs": 1.1330699856149096e-07,
+     "rev1_value": 0.7046079628278437,
+     "rev1_reported_coverage": 1.0,
+     "centre_um": 0.8645,
+     "value_at_centre_linear": 0.7043741504803016
+    },
+    {
+     "sensor": "Landsat8 OLI (pre-launch RSR via ENVI 5.3)",
+     "file": "S07LSAT8_SRF_Band_6_Landsat8_SWIR-1.txt",
+     "usgs": 0.31383911,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.31383905188315264,
+     "rev2_minus_usgs": -5.811684733458833e-08,
+     "rev1_value": 0.31383907787810567,
+     "rev1_reported_coverage": 1.0,
+     "centre_um": 1.6096,
+     "value_at_centre_linear": 0.3174067099
+    },
+    {
+     "sensor": "Landsat8 OLI (pre-launch RSR via ENVI 5.3)",
+     "file": "S07LSAT8_SRF_Band_7_Landsat8_SWIR-2.txt",
+     "usgs": 0.15416689,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.15416710094320166,
+     "rev2_minus_usgs": 2.109432016561552e-07,
+     "rev1_value": 0.15416683748449536,
+     "rev1_reported_coverage": 1.0,
+     "centre_um": 2.202,
+     "value_at_centre_linear": 0.1650863692635221
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_1_Sentinel2_Band_B1.txt",
+     "usgs": 0.032869894,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.0328698963029688,
+     "rev2_minus_usgs": 2.3029688017706107e-09,
+     "rev1_value": 0.032870798309088595,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_2_Sentinel2_Band_B2.txt",
+     "usgs": 0.044644471,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.0446444614371701,
+     "rev2_minus_usgs": -9.562829896003766e-09,
+     "rev1_value": 0.04464534917132483,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_3_Sentinel2_Band_B3.txt",
+     "usgs": 0.090749301,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.09074929126707594,
+     "rev2_minus_usgs": -9.732924063921011e-09,
+     "rev1_value": 0.09075463325806687,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_4_Sentinel2_Band_B4.txt",
+     "usgs": 0.041059934,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.04105994221818814,
+     "rev2_minus_usgs": 8.218188143893634e-09,
+     "rev1_value": 0.041059723563214946,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_5_Sentinel2_Band_B5.txt",
+     "usgs": 0.11850934,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.1185094032989861,
+     "rev2_minus_usgs": 6.329898609436224e-08,
+     "rev1_value": 0.11841632070315261,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_6_Sentinel2_Band_B6.txt",
+     "usgs": 0.49772781,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.49772787355365056,
+     "rev2_minus_usgs": 6.355365056442963e-08,
+     "rev1_value": 0.49770478034567767,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_7_Sentinel2_Band_B7.txt",
+     "usgs": 0.68821192,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.688211864750584,
+     "rev2_minus_usgs": -5.524941593115784e-08,
+     "rev1_value": 0.6882117528013558,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_8_Sentinel2_Band_B8.txt",
+     "usgs": 0.70127821,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.7012781634113172,
+     "rev2_minus_usgs": -4.6588682800496883e-08,
+     "rev1_value": 0.7012666052400943,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_9_Sentinel2_Band_B8A.txt",
+     "usgs": 0.70442069,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.7044208702062458,
+     "rev2_minus_usgs": 1.8020624581449596e-07,
+     "rev1_value": 0.7044207506685969,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_10_Sentinel2_Band_B9.txt",
+     "usgs": 0.68447512,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.6844750700453647,
+     "rev2_minus_usgs": -4.995463531720645e-08,
+     "rev1_value": 0.6844759201393856,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_11_Sentinel2_Band_B10.txt",
+     "usgs": 0.39770752,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.39770765114124196,
+     "rev2_minus_usgs": 1.3114124197688426e-07,
+     "rev1_value": 0.3977073385425017,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_12_Sentinel2_Band_B11.txt",
+     "usgs": 0.3174676,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.3174676518398151,
+     "rev2_minus_usgs": 5.1839815107257436e-08,
+     "rev1_value": 0.3174676531103576,
+     "rev1_reported_coverage": 1.0
+    },
+    {
+     "sensor": "Sentinel-2A MSI (ESA 2015 RSR)",
+     "file": "S07SNTL2_SRF_Band_13_Sentinel2_Band_B12.txt",
+     "usgs": 0.15602949,
+     "status": "full_support",
+     "coverage": 1.0,
+     "rev2_value": 0.15602952763516476,
+     "rev2_minus_usgs": 3.763516476240625e-08,
+     "rev1_value": 0.15602983309120722,
+     "rev1_reported_coverage": 1.0
+    }
+   ],
+   "n_full_support": 20,
+   "n_withheld": 0,
+   "max_abs_rev2_minus_usgs_full_support": 1.2474537526840912e-06,
+   "red_edge_steepest_um": 0.72999996,
+   "red_edge_window_um": [
+    0.68,
+    0.8
+   ]
+  }
+ },
+ "derivative_bytes": {
+  "with_errorbars_raw": 25789,
+  "without_errorbars_raw": 14481,
+  "with_errorbars_gzip9": 7791,
+  "without_errorbars_gzip9": 5191,
+  "note": "raw bytes are environment-independent; gzip size depends on the zlib build (see environment)"
+ }
+}
