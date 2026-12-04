@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 4 Dec 2026
 
+## 4 Dec 13:42 UTC — **SIGNALS section 7 closed out**: records, cleanup and handover (records only; no served change)
+- Settle check 13:42:17–13:42:19 UTC: live manifest sha `4be38879…8d2b` and the 5 added/changed files equal. Hub 0.6.25 untouched (read 13:42:06 UTC). Release record §8.
+- Branches `signals-infrasound-ui` (`ea41743`) and `signals-infrasound-rc` (`3304c7f`): in main on full history, deleted on GitHub (branches page) and locally.
+- Mac: Downloads 5 files / 1,190,161 B removed (byte-equal to `_source-data/signals-infrasound/`, 5/5 sha OK after); `_review/` 3 section 7 packets, 65 files / 7,241,807 B removed (4 unique packet indexes kept in `_preserved/2026-12-04-signals-infrasound-review-packet-indexes/`, 3,723 B); `_sync-preserved/` 103 checked, 0 pruned. Delete permission granted this session.
+- Project: 1,788,416 / 2,000,000 B before; deleted the section 7 and section 8 preview records and RC packets (51,052 B, each read first, equal to git).
+- Records: checklist rev 51 (I8 done; I2a zip note corrected; I10 deferred, I11 carried; next proposed §9); START-HERE live line, section 7 pointer and lessons; REGISTER BGR entry live; handover `reviews/2026-12-04-signals-handover-after-section7.md` (Project `claude/HANDOVER-SIGNALS.md`). GPT's close-out note relayed in chat (no file).
+- Next: section 9 (magnetic field), docs-only assessment, **on Chad's go only**.
+
 ## 4 Dec 13:34 UTC — **SIGNALS section 7 (Infrasound) live** (merge `75b27dd` of `3304c7f`; page only, hub untouched)
 - Chad's Approve line on `3304c7f` (used up). `--no-ff` merge `75b27dd` (tree = approved head's; 142 paths = payload `88b368b` and manifest), pushed 13:31:18 UTC, no force. Pages #1306 success 13:32:21 UTC.
 - Pinned verifier sha-checked live (`26b4634f…3197`) and run unchanged: **manifest_ok true, 142/142** (13:32:38–13:33:30 UTC); report saved, byte-identical to the pane's (`045387cd…5926`).

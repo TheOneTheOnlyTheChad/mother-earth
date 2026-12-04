@@ -46,3 +46,23 @@ Chad, verbatim: "Approve: release SIGNALS section 7 (Infrasound) from signals-in
 ## 7. Rollback
 
 `git revert -m 1 75b27dd`, on Chad's authority, reviewed against later main; then verify against the section 8 manifest (139 paths, `e94e0791…70b3`) with its verifier `…-schumann-rc-live-verify.js` (`f52d15db…8929`).
+
+## 8. Close-out (4 Dec 2026)
+
+- **Identity.** All 142 served paths are the same git blob at the payload `88b368b`, RC `1051ae1`, approved head `3304c7f`, release merge `75b27dd` and release-records commit `c747491` (checked in git). The close-out commit (the one that adds this section) changes records only; its served paths are checked after it is pushed and the result is recorded in STATUS.
+- **Live settle check (Claude), 13:42:17–13:42:19 UTC:** the live manifest returned 200 and its sha256 equals `4be38879…8d2b`. The five files this release added or changed (`signals-infrasound.js`, `assets/signals/infrasound/SOURCE.json`, `assets/signals/infrasound/is26-2013-02-14-16-maw.json`, `signals.html`, `sources.html`) each returned 200 with the manifest's bytes and sha256. The full 142-path sweep (§3) is reused per GPT's close-out note, not repeated.
+- **Hub: 0.6.25, untouched.** Read 13:42:06 UTC (`/status` `collector_version`).
+- **GPT close-out note** (relayed by Chad in chat; no file): it confirms the identity above. **Attribution:** Claude ran the live pinned-verifier sweep and the bounded live inspection. GPT independently checked the RC's local payload and the verifier's mechanics offline. **No independent GPT live smoke was performed** (checklist I9, optional). GPT's next proposal is recorded in the handover.
+- **Branches:** `signals-infrasound-ui` (`ea41743`) and `signals-infrasound-rc` (`3304c7f`) were confirmed in main on full history (0 ahead) and deleted on GitHub (branches page) and locally. `git ls-remote` shows neither.
+- **Carried, not resolved:**
+  - Real phones, Safari or a second engine, screen readers, real bfcache, slow real networks and hardware were not tested. Keys and leaving were checked with synthetic events only, in the suite and live.
+  - Science and source limits:
+    - Amplitude is excluded (implausible in 157 of 1,029 rows).
+    - The `num` order is file-specific (the file attribute is followed; the paper's prose reverses it).
+    - The paper's mean-period figure disagrees with the data.
+    - Coordinates are as rounded by the provider.
+    - Direction is arrival direction, not source location.
+    - The BGR freshness check rests on header equality only.
+  - `signals-animals-ui` 19b is a historical whole-page size gate (+10,607 B for this section). It is a disclosed failure; no Animals pin was extended.
+  - GPT could not rerun the headless browser suites. UI 122/122, the break results (10 rerun, 25 reused of 35), builder 145/145 and the shared-suite results are Claude's evidence.
+  - The three hub jobs reported "down" stay separate and uninvestigated: opensky-bbox (31 Oct), history:drifter-fixes (3 Dec 22:08 SAST) and firms:recovery (4 Dec 06:00 SAST).
