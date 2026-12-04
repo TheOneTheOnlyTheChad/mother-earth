@@ -11,7 +11,7 @@
 <link rel="icon" href="assets/brand/me-mark-small.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="signals.css?v=202612311000">
-<style>#spectral .sg-table th,#spectral .sg-table td{text-align:left;vertical-align:top}#spectral .sf-scroll{overflow-x:auto;max-width:100%}#schumann .sg-table th,#schumann .sg-table td{text-align:left;vertical-align:top}#schumann .sr-scroll{overflow-x:auto;max-width:100%}#schumann .sr-diagram{max-width:340px;width:100%;height:auto;display:block;margin:6px 0}#schumann .sr-diagram text{font:11px var(--mono,monospace);fill:#aab2bd}</style>
+<style>#spectral .sg-table th,#spectral .sg-table td{text-align:left;vertical-align:top}#spectral .sf-scroll{overflow-x:auto;max-width:100%}#schumann .sg-table th,#schumann .sg-table td{text-align:left;vertical-align:top}#schumann .sr-scroll{overflow-x:auto;max-width:100%}#schumann .sr-diagram{max-width:340px;width:100%;height:auto;display:block;margin:6px 0}#schumann .sr-diagram text{font:11px var(--mono,monospace);fill:#aab2bd}#infrasound .sg-table th,#infrasound .sg-table td{text-align:left;vertical-align:top}#infrasound .si-scroll{overflow-x:auto;max-width:100%}#infrasound .si-pub th,#infrasound .si-pub td{color:#e2b65e}#infrasound .si-wrap{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}#infrasound .si-box{position:relative;border:1px solid var(--line);background:#05070b;height:360px;flex:1 1 420px;min-width:0}#infrasound .si-box svg{position:absolute;inset:0;width:100%;height:100%;display:block}#infrasound svg:focus-visible{outline:2px solid var(--accent)}#infrasound svg text{font:11px var(--mono,monospace);fill:#aab2bd}#infrasound .si-comp{width:150px;flex:0 0 150px;margin:0}#infrasound .si-read{font-size:14px;margin:8px 0;padding:6px 10px;border:1px solid var(--line);background:var(--card)}</style>
 </head>
 <body class="signals" data-body="signals">
 <header class="top">
@@ -54,7 +54,7 @@
       <li class="live"><span class="sg-n">4.</span> <a href="#sound">Underwater sound: the ocean as an acoustic environment</a> <span class="sg-state on">available: historical recording</span></li>
       <li class="live"><span class="sg-n">5.</span> <a href="#calls">Animal calls: hearing different ecological worlds</a> <span class="sg-state on">available: historical recordings</span></li>
       <li class="live"><span class="sg-n">6.</span> <a href="#seismic">Seismic frequencies: what Earth’s motion looks like</a> <span class="sg-state on">available: historical recording</span></li>
-      <li><span class="sg-n">7.</span> Infrasound: atmospheric signals below ordinary hearing <span class="sg-state">not yet assessed</span></li>
+      <li class="live"><span class="sg-n">7.</span> <a href="#infrasound">Infrasound: atmospheric signals below ordinary hearing</a> <span class="sg-state on">available: historical detections (one station)</span></li>
       <li class="live"><span class="sg-n">8.</span> <a href="#schumann">Schumann resonances: a genuine phenomenon we can explain properly</a> <span class="sg-state on">available: historical record (one station)</span></li>
       <li><span class="sg-n">9.</span> Earth’s magnetic field and the ionosphere <span class="sg-state">not yet assessed</span></li>
       <li class="live"><span class="sg-n">10.</span> <a href="#solar">Solar frequencies: connect the Sun’s appearance with its activity</a> <span class="sg-state on">available: historical replay (X-rays)</span></li>
@@ -237,6 +237,50 @@
     <div class="sg-view" id="ss-view" hidden></div>
     <p class="dim">Credit: EarthScope Consortium, Global Seismograph Network II (doi:10.7914/SN/II), via the NSF NGF data archive operated by EarthScope Consortium (NSF award 2435260); CC BY 4.0. Earthquake: USGS ComCat. Processing and pictures by Mother Earth. <a href="sources.html#signals-seismic">Sources &amp; Details</a></p>
   </section>
+  <section id="infrasound" class="sg-obs" aria-labelledby="si-h">
+    <h3 id="si-h">7. Infrasound: atmospheric signals below ordinary hearing</h3>
+    <p class="sg-tags"><span class="ev obs">Observed</span> Historical detection summaries, 14–16 February 2013 · One station · 30-minute windows · Not live</p>
+    <p>Infrasound is sound in the air below the range of human hearing. An array of five microbarometers in Germany detects coherent infrasound arriving from many directions. For each half hour, this record summarises the detections between 0.02 and 0.07 Hz that arrived from the dominant direction (the direction with the most detected signal, not the loudest). It is a historical record from February 2013, not a live feed, and not a recording you can play.</p>
+    <p class="sg-where"><b>Where:</b> station IS26 at Freyung, Germany (48.85° N, 13.71° E as rounded by the provider; 1,110 m), an array of the International Monitoring System. The detections come from BGR’s array processing (PMCC) of its recordings; BGR is Germany’s National Data Centre.</p>
+    <p class="sg-where" id="si-explain"><b>How to read it:</b> each bar is the 30-minute window a summary covers, ending at its label; it does not mean a signal lasted the whole half hour. A vertical line shows how scattered the window’s detections were (weighted by detected signal), not an error range; with one detection in the window there is no spread. Direction is the bearing at which the infrasound arrived at the station. Winds and temperature layers bend its path, so the arrival bearing alone does not determine the source or its distance.</p>
+    <p class="sg-where" id="si-sources"><b>Sources:</b> only one entry here has a published source. Everything else is unattributed: infrasound has many sources (ocean storms, weather, volcanoes, industry, explosions, meteors), and the direction alone does not tell them apart. Each entry is a summary of detections, not a sound recording. There is nothing here to listen to.</p>
+    <div class="sg-load" id="si-load">
+      <button type="button" id="si-open">Show the detections (one file, about 2 KB)</button>
+      <p class="sg-status" id="si-status" role="status" aria-live="polite">Not loaded. Nothing is fetched until you ask; the first time also loads this section’s code, about 17 KB. The description and table are available without loading anything.</p>
+    </div>
+    <div class="sg-view" id="si-view" hidden></div>
+    <details class="sg-tablebox" id="si-summary" open>
+      <summary>The ten detection summaries in these three days</summary>
+      <div class="si-scroll"><table class="sg-table" id="si-table"><caption>Values as shown on the chart: each rounded once by Mother Earth from BGR’s value. Spread “not available”: one detection in the window. “Below …”: two or more detections, scattered less than the display step. Period computed by Mother Earth from the centre frequency.</caption>
+        <thead><tr><th scope="col">Window (UTC)</th><th scope="col">Arrived from</th><th scope="col">Spread</th><th scope="col">Centre frequency</th><th scope="col">Spread</th><th scope="col">Apparent speed</th><th scope="col">Spread</th><th scope="col">Total duration</th><th scope="col">Q (max)</th><th scope="col">Period</th><th scope="col">Detections (dominant / window)</th><th scope="col">Source</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">14 Feb, 06:00–06:30</th><td>305.2° (north-west)</td><td>not available</td><td>0.069 Hz</td><td>not available</td><td>451 m/s</td><td>not available</td><td>124 s</td><td>0.49</td><td>14 s</td><td>1 / 1</td><td>not identified</td></tr>
+          <tr><th scope="row">14 Feb, 06:30–07:00</th><td>303.1° (north-west)</td><td>not available</td><td>0.068 Hz</td><td>not available</td><td>444 m/s</td><td>not available</td><td>229 s</td><td>0.50</td><td>15 s</td><td>1 / 1</td><td>not identified</td></tr>
+          <tr><th scope="row">15 Feb, 03:30–04:00</th><td>286.9° (west)</td><td>not available</td><td>0.055 Hz</td><td>not available</td><td>476 m/s</td><td>not available</td><td>214 s</td><td>0.49</td><td>18 s</td><td>1 / 1</td><td>not identified</td></tr>
+          <tr class="si-pub"><th scope="row">15 Feb, 07:00–07:30</th><td>54.8° (north-east)</td><td>1.7°</td><td>0.066 Hz</td><td>0.002 Hz</td><td>331 m/s</td><td>4 m/s</td><td>585 s</td><td>0.94</td><td>15 s</td><td>5 / 5</td><td><b>published:</b> Chelyabinsk fireball (Hupe et al. 2022)</td></tr>
+          <tr><th scope="row">15 Feb, 07:30–08:00</th><td>46.6° (north-east)</td><td>6.4°</td><td>0.065 Hz</td><td>below 0.001 Hz</td><td>341 m/s</td><td>2 m/s</td><td>167 s</td><td>0.68</td><td>15 s</td><td>1 / 2</td><td>not identified</td></tr>
+          <tr><th scope="row">15 Feb, 16:00–16:30</th><td>309.3° (north-west)</td><td>not available</td><td>0.069 Hz</td><td>not available</td><td>476 m/s</td><td>not available</td><td>101 s</td><td>0.61</td><td>15 s</td><td>1 / 1</td><td>not identified</td></tr>
+          <tr><th scope="row">16 Feb, 19:30–20:00</th><td>158.6° (south)</td><td>23.0°</td><td>0.059 Hz</td><td>0.003 Hz</td><td>457 m/s</td><td>below 1 m/s</td><td>209 s</td><td>0.61</td><td>17 s</td><td>1 / 2</td><td>not identified</td></tr>
+          <tr><th scope="row">16 Feb, 20:00–20:30</th><td>153.4° (south-east)</td><td>not available</td><td>0.048 Hz</td><td>not available</td><td>491 m/s</td><td>not available</td><td>216 s</td><td>0.75</td><td>21 s</td><td>1 / 1</td><td>not identified</td></tr>
+          <tr><th scope="row">16 Feb, 21:00–21:30</th><td>152.8° (south-east)</td><td>not available</td><td>0.051 Hz</td><td>not available</td><td>498 m/s</td><td>not available</td><td>135 s</td><td>0.63</td><td>20 s</td><td>1 / 1</td><td>not identified</td></tr>
+          <tr><th scope="row">16 Feb, 22:00–22:30</th><td>143.1° (south-east)</td><td>not available</td><td>0.035 Hz</td><td>not available</td><td>454 m/s</td><td>not available</td><td>171 s</td><td>0.60</td><td>29 s</td><td>1 / 1</td><td>not identified</td></tr>
+        </tbody></table></div>
+      <p class="dim" id="si-states">Of the 144 half-hour windows from 14 February 00:00 to 17 February 00:00 UTC: 10 with a detection summary, 134 with no detection in this band, 0 with no data (fewer than three sensors).</p>
+    </details>
+    <details class="sg-about">
+      <summary>What this is, and what it isn’t</summary>
+      <ul>
+        <li><b>It is</b> BGR’s published “maw” detection summaries (0.02–0.07 Hz, 30-minute windows, version 1.0) for station IS26, 14–16 February 2013: for each window with detections, the direction they arrived from, their centre frequency, how fast they crossed the array, their total duration, the detection counts and a quality value.</li>
+        <li><b>Not a recording:</b> these are summaries from array processing, not the pressure waveform, not a spectrum and not audio. Raw station recordings are not openly available.</li>
+        <li><b>No amplitude:</b> about one in seven of this year’s peak-to-peak values in the file look implausible for a pressure, for a reason not established, so no amplitude is shown.</li>
+        <li><b>Q</b> combines correlation, sensor availability and signal-to-noise; it is the window’s maximum. BGR sets no threshold, and nothing here is filtered by it.</li>
+        <li><b>No detection</b> means none was found in this band, not silence; detection depends on noise, wind and how sound travelled that day.</li>
+        <li><b>Direction is not location:</b> the station gives the bearing of arrival, not where the source was or how far away.</li>
+        <li><b>The published source</b> for 15 February 07:30 UTC is from Hupe et al. (2022); Mother Earth identifies nothing itself.</li>
+      </ul>
+    </details>
+    <p class="dim">Credit: infrasound detection summaries: Hupe, P., Ceranna, L., Le Pichon, A., Matoza, R. S., Mialle, P., Very low frequency data products of the International Monitoring System’s infrasound stations, BGR, doi:10.25928/bgrseis_bblf-ifsd (station IS26, 2013, v1.0), CC BY 4.0; method: Hupe et al. (2022), Earth Syst. Sci. Data 14, 4201–4230, doi:10.5194/essd-14-4201-2022. Mother Earth selected one station and three days, kept the listed fields and rounded them to the stated display precision. <a href="sources.html#signals-infrasound">Sources &amp; Details</a></p>
+  </section>
   <section id="schumann" class="sg-obs" aria-labelledby="sr-h">
     <h3 id="sr-h">8. Schumann resonances: a genuine phenomenon we can explain properly</h3>
     <p class="sg-tags"><span class="ev obs">Observed</span> Historical record, 10–20 February 2023 · One station · 30-minute values · Not live</p>
@@ -346,6 +390,15 @@ b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgLandsat
 b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-landsat.js?v=202612032000';s.integrity='sha384-x8DAEz8/z7HmJOTNgiBhKTNmZ3ISUxL1esPNmKQvnt731L0l4mxCKgcnAB5x1quW';
 tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgLandsat)return f(k,'its code is not usable');g++;window.__sgLandsat.open(t0)};
+s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
+<script>(()=>{const b=document.getElementById('si-open'),st=document.getElementById('si-status'),L=b.textContent;let g=0,s=null,tm=0;
+const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
+const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the detection chart ('+w+'). The chart is not shown; the description and table stay available.'};
+b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgInfrasound){window.__sgInfrasound.open(t0);return}if(s)return;const k=++g;
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-infrasound.js?v=202612041044';s.integrity='sha384-iOdXPPpJWahCY6KTZVfZMdXxzhvvKM1nFuzAOpCYApD2Wgka9nBucgSqrY3Hzve6';
+tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
+s.onload=()=>{if(k!==g)return;drop();if(!window.__sgInfrasound)return f(k,'its code is not usable');g++;window.__sgInfrasound.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
 <script>(()=>{const b=document.getElementById('sr-open'),st=document.getElementById('sr-status'),L=b.textContent;let g=0,s=null,tm=0;

@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 4 Dec 2026
 
+## 4 Dec 11:05:29 UTC (clock reading) — **SIGNALS section 7 branch preview built for GPT review** (`signals-infrasound-ui`; not merged or deployed)
+- Chad accepted D1–D11 (assessment rev 2.1) and gave the build go. Page only; no hub change; no new source bytes.
+- Built: `build_infrasound.py` (pins size, sha256 and the provider CRC-32; rounds each field once from source; never reads amplitude) → `assets/signals/infrasound/is26-2013-02-14-16-maw.json` 1,742 B (`9e139cdf…6d64`), equal to the GPT-passed rev 2 table; `signals-infrasound.js` 17,224 B; first open 18,966 B; catalogue entry 7 live; section 7 panel (chart, state strip, compass, readout; static table and wording) on `signals.html` (SRI key `202612041044`); `#signals-infrasound` in `sources.html`.
+- **P1 for Chad:** module 17,224 B and first open 18,966 B exceed D9 (14,000 B estimate; 17,000 B cap); options in the preview record §0. Static `signals.html` +10,607 B over its ≤ 7,000 B estimate (disclosed).
+- Tests: section 7 suite 101/101; 32/32 deliberate breaks caught (`counts-unchecked` after an added count-only case; `eager-load` rerun after hardening 10b); builder 126/126 (4 breaks, 2 tamper controls); shared Signals suites pass (catalogue pins 1e/1c extended; `signals-nav` rerun after installing the documented test-kit fonts); `signals-animals-ui` 19b disclosed historical gate (+10,607 B). Record `reviews/2026-12-04-signals-infrasound-ui-preview.md`. Checklist rev 45 (I3 done, I4 for GPT).
+
 ## 4 Dec 10:27:36 UTC (clock reading) — **SIGNALS section 7 assessment passed by GPT** (docs only; awaiting Chad's D1–D11 and build go)
 - GPT's focused recheck of rev 2 at `1b0451e`: **PASS, R1 and R2 closed**; 269 assertions (all ten display rows, the four rounding cases, spread availability, the 2,621 B derivative reproduced byte for byte). Filed unchanged: `reviews/2026-12-04-signals-section7-assessment-rev2-recheck-gpt.md` (`e30130f0…bb0d`), equal to the Mac copy. GPT reports its evidence zip could not be finalised (workspace disconnected); none filed.
 - Nonblocking tidy applied (assessment rev 2.1): the §6.6 static table now reads "below 0.001" / "below 1" for the two sub-step spreads; §8.4 adds decimal validation of quantised values. Checklist rev 44 (I2a done; I3 awaiting Chad). Nothing built or deployed.
