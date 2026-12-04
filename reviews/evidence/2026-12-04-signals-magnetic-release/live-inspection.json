@@ -1,0 +1,13 @@
+{
+ "note": "SIGNALS section 9 live inspection, browser pane on https://theonetheonlythechad.github.io/mother-earth/signals.html#magnetic after merge 73d4b11 (Pages run 1313). Synthetic key and pagehide events; not real bfcache or devices.",
+ "t0": "2026-12-04T18:00:08.716Z", "t1": "2026-12-04T18:00:09.732Z",
+ "before_open": {"magnetic_requests": [], "module": "not loaded", "catalogue_9": "9. Earth’s magnetic field and the ionosphere available: magnetic field, historical record (one station); ionosphere not yet assessed", "static_table_rows": 3, "C1_precision_wording": true},
+ "after_open": {"state": "ready", "generation": 1, "requests": ["signals-magnetic.js?v=202612041700", "her-2024-05-10-12-min.json"], "selection": 1591, "hmin": 1591,
+   "readout": "11 May 2024, 02:31 UTC (04:31 SAST), minute 1592 of 4320. X (north) 9224.9 nT; Y (east) −4877.0 nT; Z (down) −22880.3 nT. Lowest horizontal intensity (H, computed from X and Y) in this interval.",
+   "panels": [["x", 120, 4320], ["y", 120, 4320], ["z", 120, 4320]], "audio_or_video": 0,
+   "status": "Loaded: three days of one-minute magnetic-field values at Hermanus (definitive, INTERMAGNET)."},
+ "keys": {"Home": [0, "10 May 2024, 00:00 UTC (02:00 SAST), minute 1 of 4320."], "End": [4319, "12 May 2024, 23:59 UTC (01:59 SAST, 13 May), minute 4320 of 4320."], "PageDown_from_end": 4259},
+ "pagehide": {"state": "idle", "view_empty": true, "open_button_back": true, "status": "Released when you left the page. Nothing is loaded; open it again to reload."},
+ "reopen": {"state": "ready", "selection": 1591},
+ "sources_html": {"signals-magnetic_section": true, "C1_precision_wording": true, "CC_BY_NC_4.0": true}
+}

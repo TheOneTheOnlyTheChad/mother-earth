@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 4 Dec 2026
 
+## 4 Dec 18:00 UTC — **SIGNALS section 9 (magnetic field) RELEASED: live, 145/145** (page only; hub untouched)
+- Chad's Approve line for `signals-magnetic-rc` at `1808aebef8b809383fc4c1df3e8f54acc28fed2e` (after GPT's RC PASS, filed unchanged: `5f226e61…4cb2`, zip `1d6a4a80…0c56`, 23/23 MANIFEST OK).
+- Merge `73d4b11` (`--no-ff`, parents `98aaa27` and `1808aeb`; tree `513f58c3…` = the approved head's), pushed 17:56:10 UTC as a fast-forward, no force; Pages #1313 success, completed 17:58:15 UTC.
+- Pinned verifier unchanged (manifest `3eef34aa…c8a4`, verifier `71894156…0935`, 18,712 B): **manifest_ok true, 145/145**, 17:58:47–17:59:43 UTC; report `…-signals-magnetic-live-verify-report.json` (`b05b865c…b2b8`, byte-identical to the pane's JSON). Live inspection 18:00:08–18:00:09 UTC (nothing before Open; module + data on Open; default 1591 readout exact; three 120 px panels; keys; leave/reopen; Sources). Hub 0.6.25 (read 18:00:22 UTC).
+- Records: release record `reviews/2026-12-04-signals-magnetic-release-record.md`; REGISTER entry now live; checklist rev 57 (M10, M11); GPT's timestamp tidy applied in the RC record; verifier size corrected there (18,712 B, not 18,626 B; sha pin unchanged). Rollback: `git revert -m 1 73d4b11`. Close-out on Chad's word.
+
 ## 4 Dec 17:24 UTC — **SIGNALS section 9: GPT preview PASS filed; release candidate `signals-magnetic-rc` frozen for GPT's RC review** (not merged or deployed)
 - GPT preview review of `f07694e`: PASS for bounded RC preparation, C1 wording tidy. Filed unchanged (`e1cec796…eb13e`; zip `0996140b…0107`, 26/26 MANIFEST OK; both equal to the Mac copies).
 - Payload `da51e97`: C1 applied ("one-minute values reported to 0.1 nT … reporting precision, not … measurement accuracy" in signals.html; Sources likewise); module and data unchanged. UI 110/110; new wording break caught; signals-ui 66/66; 19b historical gate at +7,814 B (disclosed).
