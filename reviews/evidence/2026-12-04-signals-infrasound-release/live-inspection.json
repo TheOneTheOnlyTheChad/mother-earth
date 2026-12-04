@@ -1,0 +1,20 @@
+{
+  "page": "https://theonetheonlythechad.github.io/mother-earth/signals.html#infrasound",
+  "browser": "Claude desktop browser pane (Chromium), hidden pane",
+  "window_utc": ["2026-12-04T13:33:51.208Z", "2026-12-04T13:34:09.858Z"],
+  "before_open": {"catalogue_entry_7": "7. Infrasound: atmospheric signals below ordinary hearing available: historical detections", "infrasound_requests": [], "view_empty": true, "open_label": "Show the detections (one file, about 2 KB)"},
+  "on_open": {
+    "requests": [
+      {"url": "signals-infrasound.js?v=202612041135", "decoded": 17652, "transferred": 7366},
+      {"url": "assets/signals/infrasound/is26-2013-02-14-16-maw.json", "decoded": 1742, "transferred": 983}
+    ],
+    "status": "Loaded: three days of infrasound detection summaries at IS26, Germany (BGR maw product v1.0).",
+    "states": "Of the 144 half-hour windows from 14 February 00:00 to 17 February 00:00 UTC: 10 with a detection summary, 134 with no detection in this band, 0 with no data (fewer than three sensors).",
+    "default_readout": "15 Feb 2013, 07:00–07:30 UTC (window 63 of 144). Arrived from 54.8° (north-east); spread 1.7°. Centre frequency 0.066 Hz; spread 0.002 Hz; period 15 s, computed by Mother Earth from the source frequency. Apparent speed 331 m/s; spread 4 m/s. Total duration of the dominant detections 585 s. Detections from the dominant direction 5, in the window 5. Q 0.94 (the window’s maximum). Up to 5 of 5 sensors contributed to the dominant detections. Published attribution: arrival from the Chelyabinsk fireball of 15 February 2013, about 3,280 km away (Hupe et al. 2022).",
+    "audio_or_video_elements": 0
+  },
+  "keys_synthetic_keydown": {"Home": "14 Feb 2013, 00:00–00:30 UTC (window 1 of 144). No detection in this band (0.02–0.07 Hz).", "End": "16 Feb 2013, 23:30–24:00 UTC (window 144 of 144). No detection in this band (0.02–0.07 Hz)."},
+  "leave_synthetic_pagehide": {"status": "Released when you left the page. Nothing is loaded; open it again to reload.", "open_visible": true, "readout_removed": true, "reopen_default_window": 63, "note": "synthetic pagehide/pageshow, not a real bfcache restore"},
+  "sources": {"anchor": "#signals-infrasound", "heading": "Signals: infrasound — three days of detection summaries at IS26, Germany (observed; historical record; own page)", "doi_present": true, "cc_by_4_0_present": true, "data_hash_9e139cdf_present": true, "hupe_citation_present": true},
+  "screenshot": "none saved (the cloud workspace cannot reach github.io)"
+}

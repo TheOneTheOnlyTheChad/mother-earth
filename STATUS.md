@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 4 Dec 2026
 
+## 4 Dec 13:34 UTC — **SIGNALS section 7 (Infrasound) live** (merge `75b27dd` of `3304c7f`; page only, hub untouched)
+- Chad's Approve line on `3304c7f` (used up). `--no-ff` merge `75b27dd` (tree = approved head's; 142 paths = payload `88b368b` and manifest), pushed 13:31:18 UTC, no force. Pages #1306 success 13:32:21 UTC.
+- Pinned verifier sha-checked live (`26b4634f…3197`) and run unchanged: **manifest_ok true, 142/142** (13:32:38–13:33:30 UTC); report saved, byte-identical to the pane's (`045387cd…5926`).
+- Live inspection: nothing before Open; 2 requests on Open; default = published Chelyabinsk entry; Home/End; synthetic leave and reopen; Sources live. Release record `reviews/2026-12-04-signals-infrasound-release-record.md`. Checklist rev 50. Close-out remaining.
+
 ## 4 Dec 13:27:57 UTC (clock reading) — **SIGNALS section 7 RC passed by GPT; final records-only head for Chad's Approve line** (`signals-infrasound-rc`; not merged or deployed)
 - GPT's RC review: **PASS for `1051ae1`**, no technical blocker. Manifest and verifier reproduced byte-identically; offline verifier mechanics (142/142; data corruption 141; manifest corruption fails the gate); REGISTER, header comparison and P1 sizes confirmed. Filed unchanged: `reviews/2026-12-04-signals-infrasound-release-rc-review-gpt.md` (`78d574c4…ead8`), zip (`da12df71…29af7`, 18/18 members); both equal to the Mac copies.
 - Record tidies: C1 (ZIP header equality worded without a fresh byte-verification claim; RC packet §0/§3, REGISTER) and C2 (25 reused breaks, not 23; preview record §9). RC packet §9. Checklist rev 49 (I6 done; I7 awaiting Chad).
