@@ -1,6 +1,6 @@
 # SIGNALS programme checklist
 
-**Rev 24, 3 Dec 2026** (section 1 closed out; rev 23: section 1 live; rev 22: section 1 RC passed by GPT; records filed; summary row corrected; rev 21: section 1 RC prepared; L5 done; rev 20: section 1 R1 drawing boundary fixed; rev 19: section 1 R1–R3/C1 fixed for GPT recheck; rev 18: section 1 preview integrated onto main b447251; rev 17: section 1 branch preview built for GPT review; rev 16: section 1 rev 2.3: GPT R1–R4 closed, R5 answered; rev 15: rev 2.2: aerosol QA acquired on Chad's word and analysed, D11 added; rev 14: rev 2.1, USGS caveats read in full; rev 13: rev 2; rev 12: section 1 rev 1; rev 11: section 10 live and closed out; the section 10 assessment, preview, RC and release rows were updated in place during the thread; rev 10 was the section 6 close-out; rev 9 section 6 live; rev 8 its release candidate; rev 7 its preview r1; rev 6 its first preview; rev 5 its assessment rev 2; rev 4 its assessment rev 1; rev 3 the section 5 close-out; rev 2 the section 4 close-out; rev 1 the section 3 close-out). Statuses: done, closed, deferred, remaining, carried.
+**Rev 25, 4 Dec 2026** (section 2 assessment rev 1 for GPT; rev 24: section 1 closed out; rev 23: section 1 live; rev 22: section 1 RC passed by GPT; records filed; summary row corrected; rev 21: section 1 RC prepared; L5 done; rev 20: section 1 R1 drawing boundary fixed; rev 19: section 1 R1–R3/C1 fixed for GPT recheck; rev 18: section 1 preview integrated onto main b447251; rev 17: section 1 branch preview built for GPT review; rev 16: section 1 rev 2.3: GPT R1–R4 closed, R5 answered; rev 15: rev 2.2: aerosol QA acquired on Chad's word and analysed, D11 added; rev 14: rev 2.1, USGS caveats read in full; rev 13: rev 2; rev 12: section 1 rev 1; rev 11: section 10 live and closed out; the section 10 assessment, preview, RC and release rows were updated in place during the thread; rev 10 was the section 6 close-out; rev 9 section 6 live; rev 8 its release candidate; rev 7 its preview r1; rev 6 its first preview; rev 5 its assessment rev 2; rev 4 its assessment rev 1; rev 3 the section 5 close-out; rev 2 the section 4 close-out; rev 1 the section 3 close-out). Statuses: done, closed, deferred, remaining, carried.
 
 - Spec: `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md` (GPT, rev 1, filed unchanged).
 - Scope and order: `docs/concepts/SIGNALS-SCOPE-AND-SEQUENCE.md`.
@@ -117,6 +117,15 @@
 | L11 | Animals tab suite baseline 349/42 (historical failures, identical on main); pins not extended | **carried** | preview record addendum 1 |
 | L12 | Science limits shown on the page and in Sources (USGS SR/ST caveats, qualitative aerosol rating, ST_QA as estimated uncertainty, no field validation); builder control `stqa-positive` not run (no ST_QA = 0 in the crop) | **carried** | Sources `#signals-em`; REGISTER |
 | L13 | Live report is a reconstruction (note in the file), not a browser export | **carried** (disclosed) | release record §7 |
+
+## Section 2 — Spectral fingerprints (USGS Spectral Library Version 7 reference spectra)
+
+| # | Item | Status | Evidence |
+|---|---|---|---|
+| F0 | Chad's go: docs-only assessment of two or three documented USGS samples; download approved at the Mac (stated list; fallback 29,429,110 B taken because partial reads were refused) | done | assessment header |
+| F1 | Sample: 3 zips (ScienceBase MD5 equal), 2 metadata XMLs (sizes equal, MD5s differ), DS 1035; 48 members extracted unchanged; Mac `_source-data/signals-spectral/` | done | `reviews/evidence/2026-12-04-signals-spectral-assessment/SOURCE-HASHES.txt` |
+| F2 | Assessment and proposal rev 1: three Beckman spectra recommended, values and band reproduction measured, derivative costs, display contract, D1–D7 | **for GPT review** | `docs/concepts/SIGNALS-SECTION2-ASSESSMENT-AND-PROPOSAL.md`; `results.json`; `assess_spectral.py` |
+| F3 | Chad's decisions D1–D7 and build go | not started | — |
 
 ## Section 10 — Solar frequencies (GOES-18 X-rays, 11 Nov 2025 X5.1)
 

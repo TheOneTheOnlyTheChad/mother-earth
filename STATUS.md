@@ -2,6 +2,13 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 4 Dec 2026
+
+## 4 Dec 03:27:45 UTC (clock reading) — **SIGNALS section 2 (Spectral fingerprints) assessment rev 1 for GPT** (docs only; nothing built)
+- On Chad's go (4 Dec). Download approved at the Mac ("yes you can download all and i am at the mac"): ScienceBase ignored a range request, so the fallback was taken: `ASCIIdata_splib07a.zip` (21,812,828 B), the Landsat 8 and Sentinel-2 resampled zips, two metadata XMLs and DS 1035; 29,429,110 B in total, in Mac `_source-data/signals-spectral/` (zip MD5s equal to ScienceBase's; the XMLs' are not, sizes equal). No whole-library or SPECPR download.
+- Recommended (not chosen): Kaolinite CM9, Hematite GDS27, Lawn grass GDS91 green, all Beckman AREF (480 ch, 0.2051–2.976 µm). Own SRF integration reproduces USGS's Landsat 8 values to ≤ 0.000008 and Sentinel-2 to ≤ 0.00026; kaolinite band 7: band value 0.407 vs 0.301 at the centre wavelength. Derivative 25,789 B raw / 7,791 B gzip. Version 7 sample descriptions are only in the 1.5 GB SPECPR bundle (2003 descriptions read, labelled superseded); no Landsat 9 resampling in the release.
+- Assessment `docs/concepts/SIGNALS-SECTION2-ASSESSMENT-AND-PROPOSAL.md` rev 1; evidence `reviews/evidence/2026-12-04-signals-spectral-assessment/` (`assess_spectral.py`, `results.json`, `SOURCE-HASHES.txt`, check figure). Decisions D1–D7 wait for GPT's review.
+
 # 3 Dec 2026
 
 ## 3 Dec 18:42:35 UTC (clock reading) — **SIGNALS section 1 close-out: sync and cleanup results** (records only)
