@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 4 Dec 2026
 
+## 4 Dec 16:21 UTC — **SIGNALS section 9: GPT rev 2 recheck PASS filed; Chad's preview build go** (records only)
+- GPT focused recheck of assessment rev 2 (`fd4c73b`): **PASS**, R1–R3 and C1 closed, 72/72 focused checks; no blocking finding before the preview. Filed unchanged: `reviews/2026-12-04-signals-section9-assessment-rev2-recheck-gpt.md` (`6dcb8c76…8336`, = Mac copy); zip in `reviews/evidence/2026-12-04-signals-section9-assessment-rev2-recheck-gpt/` (`e561bbe2…662c`; 15/15 MANIFEST OK).
+- Chad's go: build the bounded `signals-magnetic-ui` branch preview from rev 2 and D1–D11 with the retained A1 file; focused builder/UI and affected shared Signals checks; measured sizes; frozen for GPT's preview review. No download, hub change, account, correspondence, merge or deploy; ionosphere separate; no Animals pin extension or automatic broad packs. Checklist rev 54 (M5, M6; M7 in progress).
+
 ## 4 Dec 14:54 UTC — **SIGNALS section 9: GPT review filed (REVISE R1–R3); Chad accepted D1–D11; assessment rev 2 for GPT's focused recheck** (docs only; no download, no build, no served change)
 - GPT's review of rev 1 (`448c1b5`): feasibility PASS; REVISE R1 (baseline comparison), R2 (review vs annual DOI), R3 (loading contract), C1 (sizing reproducibility), source-link tidy. Filed unchanged: `reviews/2026-12-04-signals-section9-assessment-review-gpt.md` (`c82fee0c…8e6b`, = Mac copy); zip in `reviews/evidence/2026-12-04-signals-section9-assessment-review-gpt/` (`a07f9cf7…02d4`; 13/13 MANIFEST entries OK).
 - Chad accepted D1–D11 as recommended, including the H-minimum default (11 May 2024 02:31 UTC). Not a build go or candidate approval.
