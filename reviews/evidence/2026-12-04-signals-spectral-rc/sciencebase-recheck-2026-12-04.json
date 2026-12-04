@@ -1,0 +1,15 @@
+{
+ "purpose": "Pre-freeze metadata recheck of the retained source (REGISTER review cadence). Metadata only; no source bytes fetched.",
+ "route": "Chad's Chrome (extension), https://www.sciencebase.gov/catalog/item/586e8c88e4b0f5ce109fccae?format=json; values read in the page",
+ "checked_utc": "2026-12-04T05:31:38.692Z",
+ "item": "586e8c88e4b0f5ce109fccae",
+ "title": "Spectra of materials in ASCII format",
+ "file": "ASCIIdata_splib07a.zip",
+ "listed_size": 21812828,
+ "listed_md5": "bfe74068d85811e52e5e07d017720a17",
+ "listed_dateUploaded": "2017-03-03T14:14:56Z",
+ "item_lastUpdated": "2020-09-30T00:02:21Z",
+ "files_in_item": 30,
+ "retained": {"bytes": 21812828, "md5": "bfe74068d85811e52e5e07d017720a17", "sha256": "d232645740869a82aafcad5839448c50b1dc72965ce042d1374f29b7a798a91c"},
+ "result": "equal: listed size and MD5 match the retained file and the builder's pins"
+}

@@ -1055,7 +1055,7 @@ Common to all six: **licence CC BY 4.0**; **commercial use: with attribution** (
 - **Assets:** `assets/signals/spectral/` (`usgs-splib07a-beck-3.json` 26,115 B + SOURCE.json), rebuilt byte for byte by `phase1/signals/build_spectral.py`.
 - **Limits:** laboratory geometry (integrating sphere), not a satellite view; grass presentation not stated; Version 7 descriptions not obtained; error band excludes calibration, geometry, sample variability and wavelength uncertainty; a reference spectrum identifies nothing at any place.
 - **Coverage:** three samples; not live, not a place.
-- **Review cadence:** before any release freeze, confirm the ScienceBase file list still shows the same size and MD5 for `ASCIIdata_splib07a.zip` (metadata only); then once a year. **Last checked 4 Dec 2026** (download day).
+- **Review cadence:** before any release freeze, confirm the ScienceBase file list still shows the same size and MD5 for `ASCIIdata_splib07a.zip` (metadata only); then once a year. **Last checked 4 Dec 2026 05:31:38 UTC** (pre-freeze, metadata only: listed size 21,812,828 B and MD5 `bfe74068…0a17` equal to the retained file; `reviews/evidence/2026-12-04-signals-spectral-rc/sciencebase-recheck-2026-12-04.json`).
 - **Not used:** splib07b (interpolated), convolved and resampled products, the 1.5 GB SPECPR bundle, Landsat 9 response functions.
 - **Commercial use:** yes (public domain); no endorsement implied.
 

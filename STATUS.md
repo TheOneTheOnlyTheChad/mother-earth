@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 4 Dec 2026
 
+## 4 Dec 05:33:43 UTC (clock reading) — **SIGNALS section 2 release candidate prepared for GPT review** (`signals-spectral-rc`; not merged or deployed)
+- GPT's preview r1 recheck (**PASS** at `2f2bb09`, R1 closed) filed unchanged: `reviews/2026-12-04-signals-spectral-ui-preview-r1-recheck-gpt.md` (`3c9a3dfd…e986`), zip (`55cccf0b…f8b3`).
+- **Correction** to the 05:17 and 04:54 entries: the preview review's sha256 ends `…03bd` (not `…024e`, the zip's); there are 22 break definitions (two band breaks rerun at r1, 20 reused), not 23; 14,224 B / 40,339 B were `e766d19` measurements (r1: 14,324 / 40,439). Preview record corrected with marked notes.
+- ScienceBase metadata recheck 05:31:38 UTC: equal (21,812,828 B, MD5 `bfe74068…0a17`); REGISTER "Last checked" updated.
+- Manifest `reviews/evidence/2026-12-04-signals-spectral-rc-manifest.json`: 136 paths (133 base + 3 added, 2 changed), sha256 `3825ca5f…7bc2`, `--check` equal. Verifier `…-rc-live-verify.js` (`3b1b2932…504d`), local trial 136/136, negative control 135. Packet `reviews/2026-12-04-signals-spectral-release-rc.md`. Served files = `2f2bb09`; unchanged evidence reused.
+
 ## 4 Dec 05:17:37 UTC (clock reading) — **SIGNALS section 2 preview r1 for GPT's recheck** (`signals-spectral-ui`; not merged or deployed)
 - GPT's preview review (REVISE R1; C1, C2) filed unchanged: `reviews/2026-12-04-signals-spectral-ui-preview-review-gpt.md` (`23f86caa…024e`), zip `reviews/evidence/2026-12-04-signals-spectral-ui-preview-review-gpt/` (`2229683a…024e`).
 - R1: the error band now starts off on every fresh Open (reset in `clearView`, checkbox built from state). New checks 8c–8f and 13b fail on `e766d19` (84/87: 8e, 13b-2, C1) and pass now (87/87). Breaks `band-default-on` (retargeted) and `band-state-retained` (new) fail the suite; other 19 reused.
