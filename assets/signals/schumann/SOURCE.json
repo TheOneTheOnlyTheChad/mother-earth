@@ -1,0 +1,98 @@
+{
+ "schema": "me-signals-schumann-source-1",
+ "built_by": "phase1/signals/build_schumann.py",
+ "environment": {
+  "python": "3.13.18"
+ },
+ "input": {
+  "record": "Zenodo 13220677, version 2.0, doi:10.5281/zenodo.13220677 (Satori, Bozoki, Pracser 2024, 'Modeled and measured SR frequency data (Ez, NCK, Hungary)')",
+  "licence": "CC BY 4.0 (record rights id cc-by-4.0)",
+  "station": "Szechenyi Istvan (Nagycenk) Geophysical Observatory, HUN-REN EPSS, 47.6N 16.7E",
+  "files": {
+   "NCK_f1_2023_02_10-20.txt": {
+    "bytes": 5662,
+    "sha256": "62b793fc25918a7f532e93c037cacc74446fac556cabecfb139f5bac1b5a6db6",
+    "md5_zenodo": "1d2417b6146266aa4168aa4c71a11818"
+   },
+   "NCK_f2_2023_02_10-20.txt": {
+    "bytes": 5662,
+    "sha256": "20569ad6764b8318c7fc52e787e5e76d07c2a1223f6c91a72debf4d9ee76d2c8",
+    "md5_zenodo": "a440d20d0155a8a84637d5180972d7de"
+   },
+   "NCK_f3_2023_02_10-20.txt": {
+    "bytes": 5662,
+    "sha256": "b38c4174240ef9c4cf1a9d9a95bde25f46fec8173ee8bd7529c46a9558884c5e",
+    "md5_zenodo": "4dd4bf3f42fdfb1964ff869a177f65d9"
+   }
+  },
+  "metadata_export": {
+   "file": "zenodo-13220677-export.json",
+   "bytes": 22180,
+   "sha256": "1268154b5b514fb56c1780b27e6e870f2911d62456b6289f626288b8579a6e08"
+  },
+  "retrieved": "2026-12-04 06:43:14-06:44:19 UTC (Mac Downloads file times), via Chad's Chrome",
+  "last_checked": "2026-12-04"
+ },
+ "representation": "UTF-8 JSON, compact separators, ASCII-escaped, fixed key order, no trailing newline; day-major 528 slots per mode (11 days x 48 source UT labels); values exactly float(token); null where the source has nan",
+ "time": "start_utc is the origin of the nominal source-label axis; the position of each 30-minute averaging interval relative to its label is not documented",
+ "modes": {
+  "f1": {
+   "valid": 525,
+   "nulls": [
+    469,
+    470,
+    475
+   ],
+   "min": 7.725,
+   "max": 8.042,
+   "mean_of_valid": 7.8991,
+   "range_hz": [
+    7.0,
+    9.0
+   ]
+  },
+  "f2": {
+   "valid": 525,
+   "nulls": [
+    469,
+    470,
+    475
+   ],
+   "min": 13.81,
+   "max": 14.46,
+   "mean_of_valid": 14.1563,
+   "range_hz": [
+    13.0,
+    15.0
+   ]
+  },
+  "f3": {
+   "valid": 525,
+   "nulls": [
+    469,
+    470,
+    475
+   ],
+   "min": 19.33,
+   "max": 20.07,
+   "mean_of_valid": 19.8061,
+   "range_hz": [
+    19.0,
+    21.0
+   ]
+  }
+ },
+ "assets": {
+  "data": {
+   "file": "nck-2023-02-10-20-freq.json",
+   "bytes": 9655,
+   "sha256": "6ae49fab8d2e8803290b5d7726ad4538a559fbedcdb908290a5796374b00d6cd"
+  }
+ },
+ "changes_from_source": [
+  "text table (time x day) reshaped to one day-major array per mode",
+  "nan stored as null",
+  "identity and axis fields added",
+  "amplitude files not used"
+ ]
+}

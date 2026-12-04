@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 4 Dec 2026
 
+## 4 Dec 08:11:00 UTC (clock reading) — **SIGNALS section 8 branch preview built for GPT review** (`signals-schumann-ui`; not merged or deployed)
+- Chad accepted D1–D9 (assessment rev 2.1) and gave the build go. Page only; no hub change; no new source bytes.
+- Built: `build_schumann.py` (enforces size, sha256, Zenodo MD5) → `assets/signals/schumann/nck-2023-02-10-20-freq.json` 9,655 B (`6ae49fab…d6cd`); `signals-schumann.js` 13,195 B; first open 22,850 B (caps 11,000 / 16,000 est. / 27,000). Section 8 panel and catalogue entry on `signals.html` (SRI key `202612040932`), `#signals-schumann` in `sources.html`.
+- Tests: section 8 suite 98/98, 25/25 breaks; builder 32/32; shared Signals suites pass (catalogue pins 1e/1c extended); `signals-animals-ui` 19b disclosed historical gate (+8,580 B). Static `signals.html` +8,580 B, over its ≤ 7,000 B estimate (disclosed). Record `reviews/2026-12-04-signals-schumann-ui-preview.md`. Checklist rev 37 (R5 done, R6 for GPT).
+
 ## 4 Dec 07:20:34 UTC (clock reading) — **SIGNALS section 8 assessment passed by GPT** (docs only; awaiting Chad's D1–D9 and preview go)
 - GPT's focused recheck of rev 2 at `45f0500`: PASS, R1 and R2 closed. Filed unchanged: `reviews/2026-12-04-signals-section8-assessment-rev2-recheck-gpt.md` (`272a2678…c63c`), zip `reviews/evidence/2026-12-04-signals-section8-assessment-rev2-recheck-gpt/` (`f901f878…320e`); both equal to the Mac copies; zip 13/13 members equal to its MANIFEST.
 - Nonblocking tidy applied: assessment rev 2.1 D2 row now reads "paper reports a.u.; physical calibration/normalisation remains unverified". Checklist rev 36 (R4 done, R5 awaiting Chad). Nothing built or deployed.
