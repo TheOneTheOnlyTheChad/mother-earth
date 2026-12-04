@@ -2,6 +2,11 @@
 """SIGNALS section 8 assessment: reproducible checks of the retained Nagycenk (NCK)
 Schumann-resonance sample from Zenodo record 13220677 (version 2.0, CC BY 4.0).
 
+Rev 2 (answers GPT's review of rev 1): MD5s are now computed from the data bytes
+and compared with the Zenodo export (rev 1 compared the MD5SUMS text); the
+candidate derivative carries `time_label_basis` and the valid-run structure.
+Rev 1's output `schumann-assessment-results.json` is kept unchanged.
+
 Standard library only. Usage:
     python3 analyse_schumann.py <dir with retained files> <output json>
 
@@ -45,11 +50,13 @@ def main(d, out):
         h, n = line.split()
         got = hashlib.sha256(open(os.path.join(d, n), "rb").read()).hexdigest()
         res["sources"][n] = {"sha256": got, "bytes": os.path.getsize(os.path.join(d, n)), "sha256_ok": got == h}
-    md5 = dict(reversed(l.split()) for l in open(os.path.join(d, "MD5SUMS")))
+    md5_listed = dict(reversed(l.split()) for l in open(os.path.join(d, "MD5SUMS")))
     z = json.load(open(os.path.join(d, "zenodo-13220677-export.json")))
     ent = z["files"]["entries"]
-    for n, h in md5.items():
-        res["sources"][n]["md5"] = h
+    for n in md5_listed:
+        h = hashlib.md5(open(os.path.join(d, n), "rb").read()).hexdigest()  # actual bytes
+        res["sources"][n]["md5_of_bytes"] = h
+        res["sources"][n]["md5_equals_MD5SUMS"] = h == md5_listed[n]
         res["sources"][n]["md5_equals_zenodo"] = ent[n]["checksum"] == "md5:" + h
     md = z["metadata"]
     res["record"] = {
@@ -133,16 +140,31 @@ def main(d, out):
     deriv = {"schema": "signals-schumann-1",
              "source": {"doi": "10.5281/zenodo.13220677", "version": "2.0", "licence": "CC-BY-4.0",
                         "station": "NCK 47.6N 16.7E", "component": "Ez"},
-             "start_utc": "2023-02-10T00:00Z", "step_min": 30, "n": 528, "units": "Hz", "modes": modes}
+             "start_utc": "2023-02-10T00:00Z",
+             "time_label_basis": "nominal source UT label; averaging-interval position not documented",
+             "step_min": 30, "n": 528, "units": "Hz", "modes": modes}
     b = json.dumps(deriv, separators=(",", ":")).encode()
-    res["derivative_candidate"] = {"bytes": len(b), "gzip9_bytes": len(gzip.compress(b, 9)),
+    runs, start = [], None
+    for i, v in enumerate(modes["f1"]):
+        if v is not None and start is None:
+            start = i
+        if (v is None or i == len(modes["f1"]) - 1) and start is not None:
+            end = i if v is not None else i - 1
+            runs.append([start, end, end - start + 1])
+            start = None
+    res["derivative_candidate"] = {"bytes": len(b), "sha256": hashlib.sha256(b).hexdigest(),
+                                   "gzip9_bytes": len(gzip.compress(b, 9)),
+                                   "null_indices": [i for i, v in enumerate(modes["f1"]) if v is None],
+                                   "valid_runs": runs,
+                                   "same_nulls_all_modes": len({tuple(i for i, v in enumerate(modes[k]) if v is None) for k in modes}) == 1,
                                    "nulls": {k: sum(v is None for v in modes[k]) for k in modes},
                                    "note": "measured size of a candidate format only; not a build"}
 
     json.dump(res, open(out, "w"), indent=2, ensure_ascii=False)
     print(json.dumps({k: res[k] for k in ["record", "derivative_candidate"]}, indent=1))
+    data = [v for v in res["sources"].values() if "md5_of_bytes" in v]
     print("all sha256 ok:", all(v["sha256_ok"] for v in res["sources"].values()),
-          "| all md5 = zenodo:", all(v.get("md5_equals_zenodo", True) for v in res["sources"].values()))
+          "| data files md5 (bytes) = zenodo:", len(data), all(v["md5_equals_zenodo"] and v["md5_equals_MD5SUMS"] for v in data))
 
 
 if __name__ == "__main__":

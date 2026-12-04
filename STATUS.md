@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 4 Dec 2026
 
+## 4 Dec 07:11:50 UTC (clock reading) — **SIGNALS section 8 assessment rev 2 for GPT's focused recheck** (docs only; no build)
+- GPT's review of rev 1 (`edd82c5`): feasibility PASS, proposal REVISE R1 (time/uncertainty wording), R2 (cavity diagram, qualified lightning sentence), record corrections. Filed unchanged: `reviews/2026-12-04-signals-section8-assessment-review-gpt.md` (`781072a0…cb85`), zip `reviews/evidence/2026-12-04-signals-section8-assessment-review-gpt/` (`fa1ac9d4…a359`); both equal to the Mac copies; zip 10/10 members equal to its MANIFEST.
+- Rev 2: R1 caption ("averaging interval's position relative to each label is not documented"), `start_utc` as label-axis origin, `time_label_basis` (draft 9,652 B), hourly SDs qualified; R2 schematic path only, qualified wording; paper gap closed by GPT's direct publisher read (credited); amplitude "a.u."; author Herein, M.; Fig. 9 / 10e roles; article CC BY-NC-ND 4.0 noted; gap runs; full section 2 lifecycle; script rev 2 MD5s from bytes (`schumann-assessment-results-rev2.json`; data sections equal to rev 1). Checklist rev 35 (R3 done by GPT, R4). No new source bytes.
+
 ## 4 Dec 06:51:29 UTC (clock reading) — **SIGNALS section 8 assessment rev 1 for GPT's review** (docs only; no build)
 - Chad's go for the section 8 (Schumann resonances) docs-only assessment; read in at 06:31 UTC (main `9325e37`, served manifest 136/136, hub 0.6.25).
 - Zenodo record 13220677 v2.0 (latest; CC BY 4.0; 14 files 278,161 B). On Chad's "yes download": 8 measured files (172,848 B) + record export (22,180 B) via his Chrome, all MD5 = Zenodo, retained in Mac `_source-data/signals-schumann/`. Model files not acquired.

@@ -1,0 +1,446 @@
+{
+  "sources": {
+    "NCK_a1_2023_02_10-20.txt": {
+      "sha256": "c662474cebf80821da39dac77aff94b08a862c90ddcd76e119e8ec261af9a7b9",
+      "bytes": 5662,
+      "sha256_ok": true,
+      "md5_of_bytes": "bca33ac10b17a142fd6beeb4f3a25df5",
+      "md5_equals_MD5SUMS": true,
+      "md5_equals_zenodo": true
+    },
+    "NCK_a2_2023_02_10-20.txt": {
+      "sha256": "39e363bd2dcfcf90918de6b0942a7a3db40e9fc63b385a8a1e15d53528e4bfc3",
+      "bytes": 5662,
+      "sha256_ok": true,
+      "md5_of_bytes": "55d680eaafeb508d1c3792f9635dea84",
+      "md5_equals_MD5SUMS": true,
+      "md5_equals_zenodo": true
+    },
+    "NCK_a3_2023_02_10-20.txt": {
+      "sha256": "9a9592be42543c7bc8f55a5c184c35361c3b6477ac5bc85446a612c9808ab030",
+      "bytes": 5662,
+      "sha256_ok": true,
+      "md5_of_bytes": "978abb3c9181b654aa001ca0e29f210c",
+      "md5_equals_MD5SUMS": true,
+      "md5_equals_zenodo": true
+    },
+    "NCK_f1_1994-2014.txt": {
+      "sha256": "2e8bf7bfe41c5f7f470b33f178d415bb9e910c97ba59774f6caca5b811fad991",
+      "bytes": 62894,
+      "sha256_ok": true,
+      "md5_of_bytes": "32a11369a58ad42a5848176b6d11211d",
+      "md5_equals_MD5SUMS": true,
+      "md5_equals_zenodo": true
+    },
+    "NCK_f1_1996_03_05-10.txt": {
+      "sha256": "3a33385048e89fbf020308dfe85ea06b5d5b9d9d56e4d61c3b50bf28259c2116",
+      "bytes": 75982,
+      "sha256_ok": true,
+      "md5_of_bytes": "ad4c0cfc2ce929006b2a0448e41736a2",
+      "md5_equals_MD5SUMS": true,
+      "md5_equals_zenodo": true
+    },
+    "NCK_f1_2023_02_10-20.txt": {
+      "sha256": "62b793fc25918a7f532e93c037cacc74446fac556cabecfb139f5bac1b5a6db6",
+      "bytes": 5662,
+      "sha256_ok": true,
+      "md5_of_bytes": "1d2417b6146266aa4168aa4c71a11818",
+      "md5_equals_MD5SUMS": true,
+      "md5_equals_zenodo": true
+    },
+    "NCK_f2_2023_02_10-20.txt": {
+      "sha256": "20569ad6764b8318c7fc52e787e5e76d07c2a1223f6c91a72debf4d9ee76d2c8",
+      "bytes": 5662,
+      "sha256_ok": true,
+      "md5_of_bytes": "a440d20d0155a8a84637d5180972d7de",
+      "md5_equals_MD5SUMS": true,
+      "md5_equals_zenodo": true
+    },
+    "NCK_f3_2023_02_10-20.txt": {
+      "sha256": "b38c4174240ef9c4cf1a9d9a95bde25f46fec8173ee8bd7529c46a9558884c5e",
+      "bytes": 5662,
+      "sha256_ok": true,
+      "md5_of_bytes": "4dd4bf3f42fdfb1964ff869a177f65d9",
+      "md5_equals_MD5SUMS": true,
+      "md5_equals_zenodo": true
+    },
+    "zenodo-13220677-export.json": {
+      "sha256": "1268154b5b514fb56c1780b27e6e870f2911d62456b6289f626288b8579a6e08",
+      "bytes": 22180,
+      "sha256_ok": true
+    }
+  },
+  "feb2023": {
+    "f1": {
+      "days": [
+        "2023/02/10",
+        "2023/02/20",
+        11
+      ],
+      "times": [
+        0.0,
+        23.5,
+        48
+      ],
+      "step_h": [
+        0.5
+      ],
+      "values": 525,
+      "gaps": [
+        [
+          18.5,
+          "2023/02/19"
+        ],
+        [
+          19.0,
+          "2023/02/19"
+        ],
+        [
+          21.5,
+          "2023/02/19"
+        ]
+      ],
+      "min": 7.725,
+      "max": 8.042,
+      "mean": 7.8991,
+      "distinct": 208,
+      "outside_band": 0,
+      "mean_diurnal": {
+        "min": 7.815,
+        "min_ut": 8.5,
+        "max": 7.962,
+        "max_ut": 14.0
+      }
+    },
+    "f2": {
+      "days": [
+        "2023/02/10",
+        "2023/02/20",
+        11
+      ],
+      "times": [
+        0.0,
+        23.5,
+        48
+      ],
+      "step_h": [
+        0.5
+      ],
+      "values": 525,
+      "gaps": [
+        [
+          18.5,
+          "2023/02/19"
+        ],
+        [
+          19.0,
+          "2023/02/19"
+        ],
+        [
+          21.5,
+          "2023/02/19"
+        ]
+      ],
+      "min": 13.81,
+      "max": 14.46,
+      "mean": 14.1563,
+      "distinct": 65,
+      "outside_band": 0,
+      "mean_diurnal": {
+        "min": 13.88,
+        "min_ut": 14.0,
+        "max": 14.365,
+        "max_ut": 2.0
+      }
+    },
+    "f3": {
+      "days": [
+        "2023/02/10",
+        "2023/02/20",
+        11
+      ],
+      "times": [
+        0.0,
+        23.5,
+        48
+      ],
+      "step_h": [
+        0.5
+      ],
+      "values": 525,
+      "gaps": [
+        [
+          18.5,
+          "2023/02/19"
+        ],
+        [
+          19.0,
+          "2023/02/19"
+        ],
+        [
+          21.5,
+          "2023/02/19"
+        ]
+      ],
+      "min": 19.33,
+      "max": 20.07,
+      "mean": 19.8061,
+      "distinct": 63,
+      "outside_band": 0,
+      "mean_diurnal": {
+        "min": 19.611,
+        "min_ut": 0.5,
+        "max": 19.987,
+        "max_ut": 12.5
+      }
+    },
+    "a1": {
+      "days": [
+        "2023/02/10",
+        "2023/02/20",
+        11
+      ],
+      "times": [
+        0.0,
+        23.5,
+        48
+      ],
+      "step_h": [
+        0.5
+      ],
+      "values": 525,
+      "gaps": [
+        [
+          18.5,
+          "2023/02/19"
+        ],
+        [
+          19.0,
+          "2023/02/19"
+        ],
+        [
+          21.5,
+          "2023/02/19"
+        ]
+      ],
+      "min": 1.628,
+      "max": 6.273,
+      "mean": 2.6735,
+      "distinct": 468
+    },
+    "a2": {
+      "days": [
+        "2023/02/10",
+        "2023/02/20",
+        11
+      ],
+      "times": [
+        0.0,
+        23.5,
+        48
+      ],
+      "step_h": [
+        0.5
+      ],
+      "values": 525,
+      "gaps": [
+        [
+          18.5,
+          "2023/02/19"
+        ],
+        [
+          19.0,
+          "2023/02/19"
+        ],
+        [
+          21.5,
+          "2023/02/19"
+        ]
+      ],
+      "min": 1.731,
+      "max": 4.122,
+      "mean": 2.5024,
+      "distinct": 444
+    },
+    "a3": {
+      "days": [
+        "2023/02/10",
+        "2023/02/20",
+        11
+      ],
+      "times": [
+        0.0,
+        23.5,
+        48
+      ],
+      "step_h": [
+        0.5
+      ],
+      "values": 525,
+      "gaps": [
+        [
+          18.5,
+          "2023/02/19"
+        ],
+        [
+          19.0,
+          "2023/02/19"
+        ],
+        [
+          21.5,
+          "2023/02/19"
+        ]
+      ],
+      "min": 1.658,
+      "max": 4.0,
+      "mean": 2.4251,
+      "distinct": 441
+    },
+    "f3_15feb_minus_mean_00_09": {
+      "max": [
+        6.5,
+        0.146
+      ],
+      "min": [
+        8.0,
+        -0.063
+      ],
+      "mean": 0.035,
+      "note": "mean includes 15 Feb itself"
+    },
+    "spot_checks": [
+      {
+        "file": "f1",
+        "ut": 0.0,
+        "day": "2023/02/10",
+        "token": "7.967e+00",
+        "parsed": 7.967
+      },
+      {
+        "file": "f2",
+        "ut": 12.0,
+        "day": "2023/02/15",
+        "token": "1.391e+01",
+        "parsed": 13.91
+      },
+      {
+        "file": "f3",
+        "ut": 23.5,
+        "day": "2023/02/20",
+        "token": "1.984e+01",
+        "parsed": 19.84
+      },
+      {
+        "file": "a1",
+        "ut": 0.0,
+        "day": "2023/02/20",
+        "token": "3.952e+00",
+        "parsed": 3.952
+      }
+    ]
+  },
+  "long_term_f1": {
+    "header": [
+      "year/month",
+      "0 UT",
+      "23 UT"
+    ],
+    "hours": 24,
+    "months": 252,
+    "first": "1994/01",
+    "last": "2014/12",
+    "missing_months": [],
+    "gaps": 0,
+    "min": 7.747,
+    "max": 8.044,
+    "outside_band": 0,
+    "yearly_mean_of_monthly_means": {
+      "1994": 7.886,
+      "1995": 7.868,
+      "1996": 7.859,
+      "1997": 7.863,
+      "1998": 7.897,
+      "1999": 7.877,
+      "2000": 7.909,
+      "2001": 7.917,
+      "2002": 7.926,
+      "2003": 7.922,
+      "2004": 7.9,
+      "2005": 7.899,
+      "2006": 7.881,
+      "2007": 7.866,
+      "2008": 7.863,
+      "2009": 7.857,
+      "2010": 7.869,
+      "2011": 7.882,
+      "2012": 7.876,
+      "2013": 7.869,
+      "2014": 7.879
+    }
+  },
+  "march1996_f1": {
+    "header": [
+      "03/05",
+      "03/06",
+      "03/07",
+      "03/08",
+      "03/09",
+      "03/10"
+    ],
+    "rows": 1245,
+    "gaps": 0,
+    "implied_seconds_per_row_if_24h": 69.4,
+    "time_column": false
+  },
+  "derivative_candidate": {
+    "bytes": 9652,
+    "sha256": "d91ce6f9b9dabac8c049469372454cd42d736fe3aef761e33bb0bec955b65d3f",
+    "gzip9_bytes": 2487,
+    "null_indices": [
+      469,
+      470,
+      475
+    ],
+    "valid_runs": [
+      [
+        0,
+        468,
+        469
+      ],
+      [
+        471,
+        474,
+        4
+      ],
+      [
+        476,
+        527,
+        52
+      ]
+    ],
+    "same_nulls_all_modes": true,
+    "nulls": {
+      "f1": 3,
+      "f2": 3,
+      "f3": 3
+    },
+    "note": "measured size of a candidate format only; not a build"
+  },
+  "record": {
+    "id": "13220677",
+    "doi": "10.5281/zenodo.13220677",
+    "version": "2.0",
+    "rights": [
+      "cc-by-4.0"
+    ],
+    "publication_date": "2024",
+    "updated": "2026-04-30T13:21:50.726424+00:00",
+    "creators": [
+      "Sátori, Gabriella",
+      "Bozóki, Tamás",
+      "Prácser, Ernő"
+    ],
+    "files": 14,
+    "total_bytes": 278161
+  }
+}
