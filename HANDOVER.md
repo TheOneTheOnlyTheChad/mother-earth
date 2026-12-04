@@ -17,6 +17,11 @@ Read `START-HERE.md` (§2 constitution · §4 deploy · §4d D1 · §5a testing)
 | **Mac copies** | **Synced 10 Nov end of the Sky thread (see STATUS), preserve-first. All review copies moved to `_to_delete/` (Chad empties it); `_review/` empty; the rehearsal packet `research/sky-two-clocks/2026-11-10-claude-rehearsal-T1/` stays.** Earlier: **Synced 9 Nov 16:37 UTC and 10 Nov (end of the Timeline build thread)** by the raw.githubusercontent route, preserve-first; every preserved copy matched an earlier commit (no local edits). Review copies `_review/timeline-rc/` (`c3498bc`) and `_review/timeline-rc-31fab7d/` can be removed by Chad. Next thread: grant `~/Documents/Mother Earth` again to sync. |
 
 ## 0a. Smoke testing, 8 Nov (GPT + Claude)
+- **SIGNALS SECTION 2 RELEASED AND CLOSED OUT (4 Dec 2026):**
+  - **Release:** merge `7886f89` of approved head `ab5bb21` (GPT-passed payload `2f2bb09`, RC `5176ccf`), pushed 05:51:14 UTC. Page only; hub 0.6.25 untouched (read 06:16:09 UTC).
+  - **Live check:** Claude, pinned verifier sha-checked live and run unchanged, manifest_ok true and 136/136 (05:56:36–05:57:29 UTC); live inspection (lazy load, three curves with gaps, readout, band toggle, synthetic leave/reopen). **No independent GPT live check.**
+  - **Record:** `reviews/2026-12-04-signals-spectral-release-record.md` (§6 close-out).
+  - **NEXT SIGNALS THREAD STARTS HERE:** `reviews/2026-12-04-signals-handover-after-section2.md` (Project `claude/HANDOVER-SIGNALS.md`). Next proposed: section 8 (historical Nagycenk Schumann measurements), docs-only, on Chad's go. The section 1 Signals block below is history.
 - **SIGNALS SECTION 1 RELEASED AND CLOSED OUT (3 Dec 2026):**
   - **Release:** merge `049d1a3` of approved head `272413f` (GPT-passed payload `25e67bb`, RC `85da331`), pushed 18:15:58 UTC. Page only; hub 0.6.25 untouched (read 18:33:48 UTC).
   - **Live check:** Claude: the pinned verifier was sha-checked live and run unchanged, manifest_ok true and 133/133 (18:24:14–18:25:12 UTC); live inspection of the four views, aerosol marking and table. **No independent GPT live check.**

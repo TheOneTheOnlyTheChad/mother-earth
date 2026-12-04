@@ -40,7 +40,7 @@
 ## 1. Chad's go and GPT's recheck
 
 - **Chad (4 Dec, his own lines):** "I accept D1–D7 as recommended in assessment rev 2.1: the three Beckman samples, 0.25–3.0 µm display with real endpoints and gaps, error band available but off by default, no band overlay, clearly labelled 2003 descriptions, and caps of 26,500 B data / 18,500 B module / 45,000 B first open. Go: build the bounded section 2 branch preview from the retained sources. Follow the reviewed data and lifecycle contract, use focused checks, and return the frozen candidate and evidence for GPT review. Branch preview only; production remains separately approved."
-- **GPT's rev 2.1 recheck (PASS, R1 and R2 closed)** is filed unchanged: `reviews/2026-12-04-signals-section2-assessment-rev21-recheck-gpt.md` (3,747 B, `37f5fa54…7d70`), evidence zip `reviews/evidence/2026-12-04-signals-section2-assessment-rev21-recheck-gpt/` (`812906be…5b97`).
+- **GPT's rev 2.1 recheck (PASS, R1 and R2 closed)** is filed unchanged: `reviews/2026-12-04-signals-section2-assessment-rev21-recheck-gpt.md` (3,747 B, `37f5fa54…7b70` *(corrected at close-out: first written "…7d70")*), evidence zip `reviews/evidence/2026-12-04-signals-section2-assessment-rev21-recheck-gpt/` (`812906be…5b97`).
 
 ## 2. Inputs
 

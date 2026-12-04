@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 4 Dec 2026
 
+## 4 Dec 06:23:12 UTC (clock reading) — **SIGNALS section 2 closed out; handover written** (records only; next proposed section 8, on Chad's go)
+- **Identity** (release record §6.1): payload `2f2bb09`, GPT RC `5176ccf`, approved `ab5bb21`, merge `7886f89` (tree `6d495188…` = approved head's), main `333a611`; 136/136 blobs identical across all five. Hub 0.6.25 untouched (read 06:16:09 UTC). Attribution and report saving method recorded (§6.2–6.3).
+- **Records:** release record §6 (identity, served check, attribution, hub, rollback, carried F11–F14); checklist **rev 33** (F8 done; F11–F14 carried; F2b status fixed); START-HERE live line, section 2 pointer and 8 lessons; HANDOVER.md pointer; handover `reviews/2026-12-04-signals-handover-after-section2.md` (Project `claude/HANDOVER-SIGNALS.md`).
+- **Corrections (appended):** the rev 2.1 recheck sha ends `…7b70` (written `…7d70` in the 04:54 entry, the preview record and checklist F2c; the latter two corrected with notes); the preview r1 recheck zip ends `…8fb3` (written `…f8b3` in the 05:33 and 05:47 entries).
+- **Cleanup:** branches `signals-spectral-ui` (`2f2bb09`) and `signals-spectral-rc` (`ab5bb21`) deleted on GitHub (branches page) and locally after ancestry checks; 8 other-workstream branches kept. Mac: Downloads 6 files 29,428,556 B (section 2 source copies, each equal to `_source-data/signals-spectral/`); `_stage-extract.tgz` 80,099 B (members equal to retained files); 12 stray `*.pre-*` mirror copies 5,038,382 B (all equal to git blobs); `_sync-preserved` 8 files 4,467,153 B pruned, 103 unique kept (6,428,675 B). Project 1,724,816 → 1,720,089 / 2,000,000 B after removing the section 2 preview record and RC packet and writing this close-out (two GPT review copies could not be deleted: refused by the safety check). Container scratch cleared.
+
 ## 4 Dec 05:59:48 UTC (clock reading) — **SIGNALS section 2 live** (merge `7886f89` of `ab5bb21`; payload `2f2bb09`)
 - Chad's Approve line named `ab5bb21`. `--no-ff` merge into main `58f6a8f`, tree equal to the approved head; pushed 05:51:14 UTC; Pages success 05:52:12.
 - Pinned verifier sha-checked on the site, run unchanged: **manifest_ok true, 136/136** (05:56:36–05:57:29 UTC). Report filed byte-identical to the verifier's output (`01ef88cc…6981`).
