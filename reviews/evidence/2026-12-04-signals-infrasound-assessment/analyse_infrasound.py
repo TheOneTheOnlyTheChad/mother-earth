@@ -9,11 +9,22 @@ tests the num column order, flag behaviour and value ranges, flags implausible
 peak-to-peak amplitudes, and sizes a candidate display derivative in memory
 (never written to the site).
 
+Rev 2 (4 Dec 2026, GPT review R2 and clerical corrections): the sizing
+derivative now rounds each field once, from the source value, to the proposed
+display precision (round half away from zero, decimal arithmetic on the
+float's shortest repr); spreads are null when the window holds one detection
+(n_all == 1); a premature-rounding control compares single rounding with
+0.1-step pre-rounding followed by JavaScript-style Math.round; gzip size is
+measured with gzip (mtime 0) beside the zlib figure rev 1 reported.
+
 Usage: SIGNALS_INFRASOUND_SRC=<dir with IS26_2013_maw_20-70mHz_30min.nc> \
        python3 analyse_infrasound.py > infrasound-assessment-results.json
 Needs netCDF4 and numpy.
 """
 import datetime as dt
+import gzip
+import math
+from decimal import Decimal, ROUND_HALF_UP
 import hashlib
 import json
 import os
@@ -117,28 +128,80 @@ out["a_p2p_check"] = {"ratio_to_a_rms_max_histogram": dict(zip(["0-2", "2-5", "5
                       "published_entry_ratio": float(ratio[k])}
 
 # Candidate window and in-memory derivative (sizing only; not written to the site).
+# Rev 2: one rounding step from the source value to the display precision.
+STEP = {"baz": "0.1", "baz_sd": "0.1", "f": "0.001", "f_sd": "0.001", "v": "1", "v_sd": "1",
+        "dur": "1", "q": "0.01", "period_s": "1"}
+
+
+def round_once(x, step):
+    """Round half away from zero, once, on the float's shortest decimal repr."""
+    d = Decimal(repr(float(x)))
+    q = Decimal(step)
+    r = d.copy_abs().quantize(q, rounding=ROUND_HALF_UP)
+    r = -r if d < 0 else r
+    return int(r) if q == 1 else float(r)
+
+
+def is_tie(x, step):
+    d = Decimal(repr(float(x))) / Decimal(step)
+    return (d - d.to_integral_value(rounding="ROUND_FLOOR")) == Decimal("0.5")
+
+
+def js_round(x):  # JavaScript Math.round: floor(x + 0.5)
+    return math.floor(x + 0.5)
+
+
 w = [i for i, t in enumerate(T) if WINDOW[0] < t <= WINDOW[1]]
 e = [i for i, t in enumerate(TP) if WINDOW[0] < t <= WINDOW[1]]
-entries = []
+entries, src_rows, ties = [], [], []
 for i in e:
     t = TP[i]
-    entries.append({"t": t, "baz": round(float(P["azim"][0, i]), 1), "baz_sd": round(float(P["azim"][1, i]), 1),
-                    "f": round(float(P["freq"][0, i]), 4), "f_sd": round(float(P["freq"][1, i]), 4),
-                    "v": round(float(P["vapp"][0, i]), 1), "v_sd": round(float(P["vapp"][1, i]), 1),
-                    "dur": round(float(P["t_dur"][0, i]), 1), "q": round(float(P["Q"][0, i]), 2),
-                    "n_dom": int(num[0, idx_T[t]]), "n_all": int(num[1, idx_T[t]]),
-                    "sens": [int(x) for x in P["sens"][:, i]],
-                    "attribution": ("published" if t == PUBLISHED["label"] else "unresolved")})
+    n_all = int(num[1, idx_T[t]])
+    src = {"baz": P["azim"][0, i], "baz_sd": P["azim"][1, i], "f": P["freq"][0, i], "f_sd": P["freq"][1, i],
+           "v": P["vapp"][0, i], "v_sd": P["vapp"][1, i], "dur": P["t_dur"][0, i], "q": P["Q"][0, i],
+           "period_s": 1.0 / P["freq"][0, i]}
+    src_rows.append({"t": t, **{k: float(v) for k, v in src.items()}})
+    row = {"t": t}
+    for k, v in src.items():
+        if k.endswith("_sd") and n_all == 1:
+            row[k] = None  # one detection: spread not available
+        else:
+            row[k] = round_once(v, STEP[k])
+            if is_tie(v, STEP[k]):
+                ties.append([t, k, float(v)])
+    row.update({"n_dom": int(num[0, idx_T[t]]), "n_all": n_all, "sens": [int(x) for x in P["sens"][:, i]],
+                "attribution": ("published" if t == PUBLISHED["label"] else "unresolved")})
+    entries.append(row)
+
+# Premature-rounding control (GPT R2): 0.1-step pre-rounding then Math.round versus one rounding.
+control = []
+for r in src_rows:
+    for k in ("v", "v_sd", "dur", "period_s"):
+        direct = round_once(r[k], "1")
+        twice = js_round(round(r[k], 1))
+        if direct != twice:
+            control.append({"t": r["t"], "field": k, "source": r[k], "pre_rounded_0_1": round(r[k], 1),
+                            "direct": direct, "rounded_twice": twice})
 deriv = {"schema": "signals-infrasound-candidate (sizing only)", "station": "IS26", **station,
          "product": "maw 0.02-0.07 Hz, 30 min, v1.0", "label_basis": "end of 30-min window, UTC",
+         "rounding": "once from source, half away from zero; steps " + json.dumps(STEP, separators=(",", ":")),
          "first_label": T[w[0]], "last_label": T[w[-1]], "steps": len(w),
          "flag": [int(flag[i]) for i in w], "entries": entries}
 blob = json.dumps(deriv, separators=(",", ":")).encode()
+counts_all = [int(num[1, i]) for i in w]
 out["candidate_window"] = {"labels": [T[w[0]], T[w[-1]]], "steps": len(w), "entries": len(e),
+                           "windows_without_entry": sum(1 for c in counts_all if c == 0),
+                           "windows_without_data_flag3": int((flag[w] == 3).sum()),
                            "flag_counts": {str(int(v)): int((flag[w] == v).sum()) for v in np.unique(flag[w])},
-                           "entries_list": entries,
+                           "source_values": src_rows, "entries_list": entries,
+                           "exact_ties_at_display_precision": ties,
+                           "premature_rounding_control": control,
+                           "control_case_20130216T203000_speed": next(
+                               ({"source": c["source"], "direct": c["direct"], "rounded_twice": c["rounded_twice"]}
+                                for c in control if c["t"] == "20130216T203000" and c["field"] == "v"), None),
                            "derivative_bytes_minified": len(blob),
-                           "derivative_bytes_gzip": len(zlib.compress(blob, 9)),
+                           "derivative_bytes_zlib9": len(zlib.compress(blob, 9)),
+                           "derivative_bytes_gzip9_mtime0": len(gzip.compress(blob, 9, mtime=0)),
                            "derivative_sha256": hashlib.sha256(blob).hexdigest()}
 out["per_day_entries_feb_10_18"] = {d: sum(1 for t in TP if t.startswith(d))
                                     for d in [f"201302{x:02d}" for x in range(10, 19)]}
