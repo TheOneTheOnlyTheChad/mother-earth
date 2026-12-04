@@ -11,7 +11,7 @@
 <link rel="icon" href="assets/brand/me-mark-small.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="signals.css?v=202612311000">
-<style>#spectral .sg-table th,#spectral .sg-table td{text-align:left;vertical-align:top}#spectral .sf-scroll{overflow-x:auto;max-width:100%}</style>
+<style>#spectral .sg-table th,#spectral .sg-table td{text-align:left;vertical-align:top}#spectral .sf-scroll{overflow-x:auto;max-width:100%}#schumann .sg-table th,#schumann .sg-table td{text-align:left;vertical-align:top}#schumann .sr-scroll{overflow-x:auto;max-width:100%}#schumann .sr-diagram{max-width:340px;width:100%;height:auto;display:block;margin:6px 0}#schumann .sr-diagram text{font:11px var(--mono,monospace);fill:#aab2bd}</style>
 </head>
 <body class="signals" data-body="signals">
 <header class="top">
@@ -55,7 +55,7 @@
       <li class="live"><span class="sg-n">5.</span> <a href="#calls">Animal calls: hearing different ecological worlds</a> <span class="sg-state on">available: historical recordings</span></li>
       <li class="live"><span class="sg-n">6.</span> <a href="#seismic">Seismic frequencies: what Earth’s motion looks like</a> <span class="sg-state on">available: historical recording</span></li>
       <li><span class="sg-n">7.</span> Infrasound: atmospheric signals below ordinary hearing <span class="sg-state">not yet assessed</span></li>
-      <li><span class="sg-n">8.</span> Schumann resonances: a genuine phenomenon we can explain properly <span class="sg-state">not yet assessed</span></li>
+      <li class="live"><span class="sg-n">8.</span> <a href="#schumann">Schumann resonances: a genuine phenomenon we can explain properly</a> <span class="sg-state on">available: historical record (one station)</span></li>
       <li><span class="sg-n">9.</span> Earth’s magnetic field and the ionosphere <span class="sg-state">not yet assessed</span></li>
       <li class="live"><span class="sg-n">10.</span> <a href="#solar">Solar frequencies: connect the Sun’s appearance with its activity</a> <span class="sg-state on">available: historical replay (X-rays)</span></li>
       <li><span class="sg-n">11.</span> Human-made radio: your receiver is already part of this <span class="sg-state">not yet assessed</span></li>
@@ -237,6 +237,60 @@
     <div class="sg-view" id="ss-view" hidden></div>
     <p class="dim">Credit: EarthScope Consortium, Global Seismograph Network II (doi:10.7914/SN/II), via the NSF NGF data archive operated by EarthScope Consortium (NSF award 2435260); CC BY 4.0. Earthquake: USGS ComCat. Processing and pictures by Mother Earth. <a href="sources.html#signals-seismic">Sources &amp; Details</a></p>
   </section>
+  <section id="schumann" class="sg-obs" aria-labelledby="sr-h">
+    <h3 id="sr-h">8. Schumann resonances: a genuine phenomenon we can explain properly</h3>
+    <p class="sg-tags"><span class="ev obs">Observed</span> Historical record, 10–20 February 2023 · One station · 30-minute values · Not live</p>
+    <p>Lightning around the world rings the gap between the ground and the lower ionosphere at a few natural frequencies, near 8, 14 and 20 Hz. One observatory in Hungary measures where each of the first three resonances peaks, and how that peak frequency shifts through the day. This is a historical record, not a live feed.</p>
+    <p class="sg-where"><b>Where:</b> the Széchenyi István Geophysical Observatory at Nagycenk, Hungary (47.6° N, 16.7° E), which records the vertical electric field (Ez) with a ball antenna, sampled 100 times a second. The frequencies below are what that one station measured; they are not a global map.</p>
+    <p class="sg-where" id="sr-explain"><b>What shifts the peaks:</b> lightning excites the Earth–ionosphere cavity. The peak frequencies estimated at this station depend on the lightning-source distribution and on conditions in the cavity. Peak frequency is not loudness: these numbers say where each resonance peaks, not how strong it is.</p>
+    <figure id="sr-figure">
+      <svg class="sr-diagram" viewBox="0 0 340 210" role="img" aria-labelledby="sr-dcap">
+        <circle cx="170" cy="230" r="150" fill="#13324a" stroke="#4d7ea8"/>
+        <circle cx="170" cy="230" r="214" fill="none" stroke="#8c7ae6" stroke-dasharray="6 5"/>
+        <text x="170" y="11" text-anchor="middle">lower ionosphere</text>
+        <text x="170" y="112" text-anchor="middle">ground</text>
+        <path d="M104 62 l-6 16 l6 0 l-8 18" fill="none" stroke="#f4d35e" stroke-width="2"/>
+        <text x="30" y="104">lightning</text>
+        <path d="M112 74 Q170 56 238 82" fill="none" stroke="#d8dee6" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#sr-arrow)"/>
+        <defs><marker id="sr-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8z" fill="#d8dee6"/></marker></defs>
+        <text x="172" y="44" text-anchor="middle">schematic path</text>
+        <circle cx="250" cy="103" r="4" fill="#e2b65e"/>
+        <text x="258" y="118">station</text>
+      </svg>
+      <figcaption id="sr-dcap" class="dim">Illustrative diagram, not to scale and not data: lightning, the ground, the lower ionosphere and a schematic path between them. It does not show a wavelength or the shape of any resonance mode.</figcaption>
+    </figure>
+    <div class="sg-load" id="sr-load">
+      <button type="button" id="sr-open">Show the frequencies (one file, about 10 KB)</button>
+      <p class="sg-status" id="sr-status" role="status" aria-live="polite">Not loaded. Nothing is fetched until you ask; the first time also loads this section’s code, about 13 KB. The description, diagram and table are available without loading anything.</p>
+    </div>
+    <div class="sg-view" id="sr-view" hidden></div>
+    <details class="sg-tablebox" id="sr-summary" open>
+      <summary>The three modes in this record</summary>
+      <div class="sr-scroll"><table class="sg-table" id="sr-table"><caption>Minimum, maximum and mean calculated by Mother Earth from the 525 supplied values per mode (not added source precision)</caption>
+        <thead><tr><th scope="col">Mode</th><th scope="col">Station’s search range</th><th scope="col">Lowest</th><th scope="col">Highest</th><th scope="col">Mean</th><th scope="col">Values given to</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Mode 1</th><td>7–9 Hz</td><td>7.725 Hz</td><td>8.042 Hz</td><td>7.899 Hz</td><td>0.001 Hz</td></tr>
+          <tr><th scope="row">Mode 2</th><td>13–15 Hz</td><td>13.81 Hz</td><td>14.46 Hz</td><td>14.156 Hz</td><td>0.01 Hz</td></tr>
+          <tr><th scope="row">Mode 3</th><td>19–21 Hz</td><td>19.33 Hz</td><td>20.07 Hz</td><td>19.806 Hz</td><td>0.01 Hz</td></tr>
+        </tbody></table></div>
+      <p class="dim" id="sr-gaps">Missing in the source: three 30-minute labels on 19 February 2023, 18:30, 19:00 and 21:30 UT, for all three modes. The four labels from 19:30 to 21:00 have values and are drawn.</p>
+      <p class="dim" id="sr-sd">The observatory states standard deviations of <b>hourly</b> frequency averages under <b>locally undisturbed conditions</b> of ±0.008–0.012 Hz (mode 1), ±0.010–0.018 Hz (mode 2) and ±0.016–0.030 Hz (mode 3). They are not error bars for these 30-minute values and are not drawn on the chart. “Values given to” is the resolution of the numbers in the file, not their uncertainty.</p>
+    </details>
+    <details class="sg-about">
+      <summary>What this is, and what it isn’t</summary>
+      <ul>
+        <li><b>It is</b> the peak frequency of the first three Schumann-resonance modes in the vertical electric field at Nagycenk, one value per 30-minute UT label for 11 days, 10–20 February 2023, from the observatory’s published dataset (Zenodo record 13220677, version 2.0).</li>
+        <li><b>How the station estimates it:</b> complex demodulation of the 100 Hz recording in the ranges 7–9, 13–15 and 19–21 Hz, evaluated in 35.8-second windows (60 windows an hour since 2020) under locally undisturbed conditions.</li>
+        <li><b>Time:</b> thirty-minute mean values, plotted at the source’s UT labels. The averaging interval’s position relative to each label is not documented, so nothing is shifted.</li>
+        <li><b>Missing half hours</b> are missing records at this station, not a pause in the resonances. They are left as breaks, never filled in or joined.</li>
+        <li><b>Not a recording or a spectrum:</b> these are summary values of where each peak lies, not the electric-field waveform, not a spectrum and not a spectrogram. Nothing is played as sound.</li>
+        <li><b>Not strength:</b> the dataset also has amplitudes, in arbitrary units with no documented calibration, so they are not shown.</li>
+        <li><b>Not a health signal:</b> these values are not evidence of effects on health, mood or consciousness.</li>
+        <li><b>One station’s view:</b> other stations, and the magnetic field, show different peak frequencies at the same moment.</li>
+      </ul>
+    </details>
+    <p class="dim">Credit: Schumann-resonance peak frequencies measured at the Széchenyi István (Nagycenk) Geophysical Observatory, HUN-REN Institute of Earth Physics and Space Science. Data: Sátori, G., Bozóki, T., Prácser, E. (2024), Modeled and measured SR frequency data (Ez, NCK, Hungary), version 2.0, Zenodo, doi:10.5281/zenodo.13220677, licence CC BY 4.0. Values reformatted by Mother Earth (text to JSON); numbers unchanged. <a href="sources.html#signals-schumann">Sources &amp; Details</a></p>
+  </section>
   <section id="solar" class="sg-obs" aria-labelledby="sx-h">
     <h3 id="sx-h">10. Solar frequencies: connect the Sun’s appearance with its activity</h3>
     <p class="sg-tags"><span class="ev obs">Observed</span> Historical replay, 11 November 2025, 08:00–12:00 UTC · One spacecraft · Not live</p>
@@ -292,6 +346,15 @@ b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgLandsat
 b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-landsat.js?v=202612032000';s.integrity='sha384-x8DAEz8/z7HmJOTNgiBhKTNmZ3ISUxL1esPNmKQvnt731L0l4mxCKgcnAB5x1quW';
 tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgLandsat)return f(k,'its code is not usable');g++;window.__sgLandsat.open(t0)};
+s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
+<script>(()=>{const b=document.getElementById('sr-open'),st=document.getElementById('sr-status'),L=b.textContent;let g=0,s=null,tm=0;
+const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
+const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the frequency chart ('+w+'). The chart is not shown; the description, diagram and table stay available.'};
+b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSchumann){window.__sgSchumann.open(t0);return}if(s)return;const k=++g;
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-schumann.js?v=202612040932';s.integrity='sha384-xuEZApK+Za5BJhLqXbsK7Wi1KqIumjRkKVbLroPFL0iTI8mDDsjKWe6uJsY8B7sd';
+tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
+s.onload=()=>{if(k!==g)return;drop();if(!window.__sgSchumann)return f(k,'its code is not usable');g++;window.__sgSchumann.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
 <script>(()=>{const b=document.getElementById('sf-open'),st=document.getElementById('sf-status'),L=b.textContent;let g=0,s=null,tm=0;

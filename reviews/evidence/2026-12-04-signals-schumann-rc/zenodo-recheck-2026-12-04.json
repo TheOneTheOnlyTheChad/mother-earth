@@ -1,0 +1,17 @@
+{
+ "note": "Pre-freeze metadata recheck for the SIGNALS section 8 RC (metadata only; no data file fetched). Browser pane GET https://zenodo.org/api/records/13220677, cache no-store. Values copied from the tool output.",
+ "read_utc": "2026-12-04T08:30:20.609Z",
+ "status": 200,
+ "response_bytes": 12844,
+ "id": 13220677,
+ "version": "2.0",
+ "license": "cc-by-4.0",
+ "record_updated": "2026-04-30T13:21:50.726424+00:00",
+ "files_listed": 14,
+ "used_files": [
+  ["NCK_f1_2023_02_10-20.txt", 5662, "md5:1d2417b6146266aa4168aa4c71a11818"],
+  ["NCK_f2_2023_02_10-20.txt", 5662, "md5:a440d20d0155a8a84637d5180972d7de"],
+  ["NCK_f3_2023_02_10-20.txt", 5662, "md5:4dd4bf3f42fdfb1964ff869a177f65d9"]
+ ],
+ "result": "equal to the retained files and to build_schumann.py's pins (size and MD5 for all three); version, licence and record update time unchanged since the assessment read (06:39:47 UTC)"
+}
