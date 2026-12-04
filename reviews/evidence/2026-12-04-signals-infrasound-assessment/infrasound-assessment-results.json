@@ -1,0 +1,864 @@
+{
+ "file": "IS26_2013_maw_20-70mHz_30min.nc",
+ "bytes": 997890,
+ "sha256": "91c90098159d585040b74cb14710ea299fcd8224cecf99b3d2f494fa71a00d30",
+ "crc32": "f554a88d",
+ "magic": "89484446",
+ "index_match": true,
+ "data_model": "NETCDF4_CLASSIC",
+ "global_attributes": {
+  "title": "IMS infrasound detection list products: low-frequency (MAW) product for IS26, 2013",
+  "date_created": "20211201T131956",
+  "product_version": "1.0",
+  "history": "-",
+  "instrument": "IS26 of the International Monitoring System (IMS)",
+  "creator_name": "Patrick Hupe",
+  "creator_institution": "Federal Institute for Geosciences and Natural Resources (Bundesanstalt fuer Geowissenschaften und Rohstoffe, BGR), B4.3, Hannover, Germany",
+  "creator_url": "http://www.bgr.bund.de/EN",
+  "creator_email": "Patrick.Hupe@bgr.de, infrainfo@bgr.de",
+  "references": "Hupe et al. (2021)",
+  "license": "The data product is distributed under a CC BY 4.0 license: https://creativecommons.org/licenses/by/4.0/",
+  "comment": "Please cite the source of this dataset (DOI: https://www.doi.org/10.25928/bgrseis_bblf-ifsd) as well as the accompanying publication by Hupe et al."
+ },
+ "dimensions": {
+  "N_time": 17520,
+  "N_avail": 1029,
+  "N_parameters1": 1,
+  "N_parameters2": 2,
+  "N_parameters3": 3,
+  "char_width": 15
+ },
+ "variables": {
+  "lon": {
+   "dtype": "float64",
+   "dims": [
+    "N_parameters1",
+    "N_parameters1"
+   ],
+   "shape": [
+    1,
+    1
+   ],
+   "attrs": {
+    "standard_name": "longitude",
+    "long_name": "longitude of the station location",
+    "units": "°",
+    "valid_min": "-180.0",
+    "valid_max": "180.0",
+    "comment": "rounded to two decimals"
+   }
+  },
+  "lat": {
+   "dtype": "float64",
+   "dims": [
+    "N_parameters1",
+    "N_parameters1"
+   ],
+   "shape": [
+    1,
+    1
+   ],
+   "attrs": {
+    "standard_name": "latitude",
+    "long_name": "latitude of the station location",
+    "units": "°",
+    "valid_min": "-90.0",
+    "valid_max": "90.0",
+    "comment": "rounded to two decimals"
+   }
+  },
+  "elev": {
+   "dtype": "float64",
+   "dims": [
+    "N_parameters1",
+    "N_parameters1"
+   ],
+   "shape": [
+    1,
+    1
+   ],
+   "attrs": {
+    "standard_name": "elevation",
+    "long_name": "elevation of the station",
+    "units": "m"
+   }
+  },
+  "time": {
+   "dtype": "|S1",
+   "dims": [
+    "char_width",
+    "N_time"
+   ],
+   "shape": [
+    15,
+    17520
+   ],
+   "attrs": {
+    "standard_name": "time_datetime",
+    "long_name": "time step datetime string [yyyymmddTHHMMSS (ISO 8601)]",
+    "units": " ",
+    "valid_min": "20130101T000000",
+    "valid_max": "20140101T000000",
+    "comment": "resolution: 30 min"
+   }
+  },
+  "time_p": {
+   "dtype": "|S1",
+   "dims": [
+    "char_width",
+    "N_avail"
+   ],
+   "shape": [
+    15,
+    1029
+   ],
+   "attrs": {
+    "standard_name": "time_product",
+    "long_name": "time steps where products are available, datetime string [yyyymmddTHHMMSS (ISO 8601)]",
+    "units": " ",
+    "valid_min": "20130101T000000",
+    "valid_max": "20140101T000000",
+    "comment": "time steps with available parameters (i.e. num>0)"
+   }
+  },
+  "t_dur": {
+   "dtype": "float64",
+   "dims": [
+    "N_parameters1",
+    "N_avail"
+   ],
+   "shape": [
+    1,
+    1029
+   ],
+   "attrs": {
+    "standard_name": "duration",
+    "long_name": "signal duration [sum]",
+    "units": "s",
+    "source": "PMCC v5.7.4"
+   }
+  },
+  "azim": {
+   "dtype": "float64",
+   "dims": [
+    "N_parameters2",
+    "N_avail"
+   ],
+   "shape": [
+    2,
+    1029
+   ],
+   "attrs": {
+    "standard_name": "back_azimuth",
+    "long_name": "station back-azimuth angle [mean, std]",
+    "units": "°",
+    "valid_min": "0.0",
+    "valid_max": "360.0",
+    "source": "PMCC v5.7.4",
+    "comment": "back-azimuth clockwise from north (0Â°)"
+   }
+  },
+  "vapp": {
+   "dtype": "float64",
+   "dims": [
+    "N_parameters2",
+    "N_avail"
+   ],
+   "shape": [
+    2,
+    1029
+   ],
+   "attrs": {
+    "standard_name": "apparent_velocity",
+    "long_name": "apparent velocity [mean, std]",
+    "units": "m/s",
+    "valid_min": "300.0",
+    "valid_max": "500.0",
+    "source": "PMCC v5.7.4"
+   }
+  },
+  "a_rms": {
+   "dtype": "float64",
+   "dims": [
+    "N_parameters3",
+    "N_avail"
+   ],
+   "shape": [
+    3,
+    1029
+   ],
+   "attrs": {
+    "standard_name": "rms_amplitude",
+    "long_name": "root-mean-square amplitude [mean, std, max]",
+    "units": "Pa",
+    "source": "PMCC v5.7.4"
+   }
+  },
+  "freq": {
+   "dtype": "float64",
+   "dims": [
+    "N_parameters2",
+    "N_avail"
+   ],
+   "shape": [
+    2,
+    1029
+   ],
+   "attrs": {
+    "standard_name": "frequency",
+    "long_name": "center frequency [mean, std]",
+    "units": "Hz",
+    "valid_min": "0.02",
+    "valid_max": "0.07",
+    "source": "PMCC v5.7.4"
+   }
+  },
+  "f_size": {
+   "dtype": "float64",
+   "dims": [
+    "N_parameters3",
+    "N_avail"
+   ],
+   "shape": [
+    3,
+    1029
+   ],
+   "attrs": {
+    "standard_name": "family_size",
+    "long_name": "family size (number of pixels) [mean, std, sum]",
+    "units": " ",
+    "source": "PMCC v5.7.4"
+   }
+  },
+  "corr": {
+   "dtype": "float64",
+   "dims": [
+    "N_parameters3",
+    "N_avail"
+   ],
+   "shape": [
+    3,
+    1029
+   ],
+   "attrs": {
+    "standard_name": "correlation",
+    "long_name": "correlation [mean, min, max]",
+    "units": " ",
+    "valid_min": "0.0",
+    "valid_max": "1.0",
+    "source": "PMCC v5.7.4"
+   }
+  },
+  "fish": {
+   "dtype": "float64",
+   "dims": [
+    "N_parameters3",
+    "N_avail"
+   ],
+   "shape": [
+    3,
+    1029
+   ],
+   "attrs": {
+    "standard_name": "Fisher_ratio",
+    "long_name": "Fisher ratio [mean, min, max]",
+    "units": " ",
+    "valid_min": "1.0",
+    "source": "PMCC v5.7.4"
+   }
+  },
+  "a_p2p": {
+   "dtype": "float64",
+   "dims": [
+    "N_parameters1",
+    "N_avail"
+   ],
+   "shape": [
+    1,
+    1029
+   ],
+   "attrs": {
+    "standard_name": "p2p_amplitude",
+    "long_name": "peak-to-peak amplitude [max]",
+    "units": "Pa",
+    "source": "PMCC v5.7.4"
+   }
+  },
+  "p_max": {
+   "dtype": "float64",
+   "dims": [
+    "N_parameters3",
+    "N_avail"
+   ],
+   "shape": [
+    3,
+    1029
+   ],
+   "attrs": {
+    "standard_name": "period_at_max_amplitude",
+    "long_name": "period at the maximum peak-to-peak amplitude [mean, min, max]",
+    "units": "s",
+    "source": "PMCC v5.7.4"
+   }
+  },
+  "num": {
+   "dtype": "float64",
+   "dims": [
+    "N_parameters2",
+    "N_time"
+   ],
+   "shape": [
+    2,
+    17520
+   ],
+   "attrs": {
+    "standard_name": "number_of_detections",
+    "long_name": "number of detections [with the dominant azimuth +-5° | within time window (30 min)]",
+    "valid_min": "0.0",
+    "units": " "
+   }
+  },
+  "Q": {
+   "dtype": "float64",
+   "dims": [
+    "N_parameters1",
+    "N_avail"
+   ],
+   "shape": [
+    1,
+    1029
+   ],
+   "attrs": {
+    "standard_name": "quality_parameter",
+    "long_name": "quality parameter [max]",
+    "valid_min": "0.0",
+    "valid_max": "1.0",
+    "units": " ",
+    "comment": "quality parameter accounting for sensor (data) availability, fisher ratio, and mean correlation"
+   }
+  },
+  "flag": {
+   "dtype": "float64",
+   "dims": [
+    "N_parameters1",
+    "N_time"
+   ],
+   "shape": [
+    1,
+    17520
+   ],
+   "attrs": {
+    "standard_name": "sensor_flag",
+    "long_name": "flag for daily availability",
+    "valid_min": "1.0",
+    "valid_max": "3.0",
+    "units": " ",
+    "comment": "flag: 1 - all sensors available, 2 - fewer sensors available, but at least three; 3 - less than three sensors, no PMCC detection possible"
+   }
+  },
+  "sens": {
+   "dtype": "float64",
+   "dims": [
+    "N_parameters2",
+    "N_avail"
+   ],
+   "shape": [
+    2,
+    1029
+   ],
+   "attrs": {
+    "standard_name": "sensor_statistics",
+    "long_name": "sensor statistics [array size | #sensors contributing to PMCC detection [max]]",
+    "units": " ",
+    "source": "vDEC; PMCC v5.7.4"
+   }
+  }
+ },
+ "time": {
+  "n_time": 17520,
+  "first": "20130101T003000",
+  "last": "20140101T000000",
+  "n_avail": 1029,
+  "avail_first": "20130107T150000",
+  "avail_last": "20131231T173000",
+  "step_seconds": [
+   1800
+  ]
+ },
+ "station": {
+  "lat": 48.85,
+  "lon": 13.71,
+  "elev_m": 1110.0
+ },
+ "num": {
+  "col0_positive_steps": 1029,
+  "col1_positive_steps": 1029,
+  "col0_positive_equals_time_p": true,
+  "col1_positive_equals_time_p": true,
+  "col0_ge_col1_everywhere": false,
+  "col1_ge_col0_everywhere": true
+ },
+ "flag": {
+  "counts": {
+   "1": 17376,
+   "3": 144
+  },
+  "days_with_flag_changing_within_day": [
+   "20130308",
+   "20130311"
+  ],
+  "flag3_steps_with_num_positive": 0
+ },
+ "ranges": {
+  "t_dur": {
+   "nan": 0,
+   "min": [
+    45.0
+   ],
+   "max": [
+    1968.75
+   ]
+  },
+  "azim": {
+   "nan": 0,
+   "min": [
+    1.23723,
+    0.0
+   ],
+   "max": [
+    359.48851,
+    126.467356
+   ]
+  },
+  "vapp": {
+   "nan": 0,
+   "min": [
+    304.16251,
+    0.0
+   ],
+   "max": [
+    499.90218,
+    112.627586
+   ]
+  },
+  "a_rms": {
+   "nan": 0,
+   "min": [
+    0.001215,
+    0.0,
+    0.001215
+   ],
+   "max": [
+    0.347888,
+    0.186648,
+    0.347888
+   ]
+  },
+  "freq": {
+   "nan": 0,
+   "min": [
+    0.020027,
+    0.0
+   ],
+   "max": [
+    0.069988,
+    0.030371
+   ]
+  },
+  "f_size": {
+   "nan": 0,
+   "min": [
+    50.0,
+    0.0,
+    50.0
+   ],
+   "max": [
+    350.0,
+    138.357214,
+    2663.0
+   ]
+  },
+  "corr": {
+   "nan": 0,
+   "min": [
+    0.5122,
+    0.4789,
+    0.5122
+   ],
+   "max": [
+    0.9805,
+    0.9805,
+    0.9805
+   ]
+  },
+  "fish": {
+   "nan": 0,
+   "min": [
+    1.019496,
+    1.019496,
+    1.019496
+   ],
+   "max": [
+    4.849953,
+    4.849953,
+    4.905748
+   ]
+  },
+  "a_p2p": {
+   "nan": 0,
+   "min": [
+    0.004159
+   ],
+   "max": [
+    128.1
+   ]
+  },
+  "p_max": {
+   "nan": 0,
+   "min": [
+    3.7,
+    3.4,
+    3.7
+   ],
+   "max": [
+    128.1,
+    128.1,
+    128.1
+   ]
+  },
+  "Q": {
+   "nan": 0,
+   "min": [
+    0.127698
+   ],
+   "max": [
+    0.983303
+   ]
+  },
+  "sens": {
+   "nan": 0,
+   "min": [
+    5.0,
+    3.0
+   ],
+   "max": [
+    5.0,
+    5.0
+   ]
+  }
+ },
+ "published_check": {
+  "published": {
+   "label": "20130215T073000",
+   "back_azimuth_deg": 54.8,
+   "back_azimuth_sd_deg": 1.7,
+   "duration_sum_s": 585,
+   "detections": 5,
+   "Q": 0.94,
+   "p_max_min_s": 18.6,
+   "p_max_max_s": 30.0,
+   "p_max_mean_s": 24.8
+  },
+  "file": {
+   "back_azimuth_deg": 54.75637389380531,
+   "back_azimuth_sd_deg": 1.7059104752093799,
+   "duration_sum_s": 585.0000000000003,
+   "detections": [
+    5.0,
+    5.0
+   ],
+   "Q": 0.9387885363298245,
+   "p_max_mean_s": 24.87276302851524,
+   "p_max_min_s": 18.6,
+   "p_max_max_s": 30.0
+  },
+  "row": {
+   "t_dur": [
+    585.0000000000003
+   ],
+   "azim": [
+    54.75637389380531,
+    1.7059104752093799
+   ],
+   "vapp": [
+    331.0894040019666,
+    3.537859857120796
+   ],
+   "a_rms": [
+    0.08915263805309734,
+    0.014144241121382253,
+    0.1159833
+   ],
+   "freq": [
+    0.06618992232055064,
+    0.0023354438552123007
+   ],
+   "f_size": [
+    203.62733529990166,
+    6.9647066499900525,
+    1017.0
+   ],
+   "corr": [
+    0.8857327433628319,
+    0.8554,
+    0.9128
+   ],
+   "fish": [
+    3.453589829891839,
+    2.071945,
+    4.706923
+   ],
+   "a_p2p": [
+    0.387898
+   ],
+   "p_max": [
+    24.87276302851524,
+    18.6,
+    30.0
+   ],
+   "Q": [
+    0.9387885363298245
+   ],
+   "sens": [
+    5.0,
+    5.0
+   ]
+  },
+  "matches_at_published_precision": {
+   "back_azimuth_deg": true,
+   "back_azimuth_sd_deg": true,
+   "duration_sum_s": true,
+   "detections": true,
+   "Q": true,
+   "p_max_min_s": true,
+   "p_max_max_s": true,
+   "p_max_mean_s_truncated": true,
+   "p_max_mean_s_rounded": 24.9
+  }
+ },
+ "a_p2p_check": {
+  "ratio_to_a_rms_max_histogram": {
+   "0-2": 1,
+   "2-5": 854,
+   "5-10": 17,
+   "10-50": 0,
+   ">50": 157
+  },
+  "suspect_rows_ratio_gt_50": 157,
+  "rows": 1029,
+  "suspect_values_in_13_to_110": 152,
+  "suspect_equal_to_a_p_max_value": 53,
+  "non_suspect_range_pa": [
+   0.004159,
+   2.213989
+  ],
+  "published_entry_ratio": 3.344429758422118
+ },
+ "candidate_window": {
+  "labels": [
+   "20130214T003000",
+   "20130217T000000"
+  ],
+  "steps": 144,
+  "entries": 10,
+  "flag_counts": {
+   "1": 144
+  },
+  "entries_list": [
+   {
+    "t": "20130214T063000",
+    "baz": 305.2,
+    "baz_sd": 0.0,
+    "f": 0.0692,
+    "f_sd": 0.0,
+    "v": 450.6,
+    "v_sd": 0.0,
+    "dur": 123.8,
+    "q": 0.49,
+    "n_dom": 1,
+    "n_all": 1,
+    "sens": [
+     5,
+     4
+    ],
+    "attribution": "unresolved"
+   },
+   {
+    "t": "20130214T070000",
+    "baz": 303.1,
+    "baz_sd": 0.0,
+    "f": 0.0681,
+    "f_sd": 0.0,
+    "v": 444.4,
+    "v_sd": 0.0,
+    "dur": 229.5,
+    "q": 0.5,
+    "n_dom": 1,
+    "n_all": 1,
+    "sens": [
+     5,
+     4
+    ],
+    "attribution": "unresolved"
+   },
+   {
+    "t": "20130215T040000",
+    "baz": 286.9,
+    "baz_sd": 0.0,
+    "f": 0.0553,
+    "f_sd": 0.0,
+    "v": 476.1,
+    "v_sd": 0.0,
+    "dur": 213.7,
+    "q": 0.49,
+    "n_dom": 1,
+    "n_all": 1,
+    "sens": [
+     5,
+     5
+    ],
+    "attribution": "unresolved"
+   },
+   {
+    "t": "20130215T073000",
+    "baz": 54.8,
+    "baz_sd": 1.7,
+    "f": 0.0662,
+    "f_sd": 0.0023,
+    "v": 331.1,
+    "v_sd": 3.5,
+    "dur": 585.0,
+    "q": 0.94,
+    "n_dom": 5,
+    "n_all": 5,
+    "sens": [
+     5,
+     5
+    ],
+    "attribution": "published"
+   },
+   {
+    "t": "20130215T080000",
+    "baz": 46.6,
+    "baz_sd": 6.4,
+    "f": 0.0647,
+    "f_sd": 0.0003,
+    "v": 341.0,
+    "v_sd": 1.6,
+    "dur": 166.5,
+    "q": 0.68,
+    "n_dom": 1,
+    "n_all": 2,
+    "sens": [
+     5,
+     5
+    ],
+    "attribution": "unresolved"
+   },
+   {
+    "t": "20130215T163000",
+    "baz": 309.3,
+    "baz_sd": 0.0,
+    "f": 0.0688,
+    "f_sd": 0.0,
+    "v": 475.9,
+    "v_sd": 0.0,
+    "dur": 101.2,
+    "q": 0.61,
+    "n_dom": 1,
+    "n_all": 1,
+    "sens": [
+     5,
+     5
+    ],
+    "attribution": "unresolved"
+   },
+   {
+    "t": "20130216T200000",
+    "baz": 158.6,
+    "baz_sd": 23.0,
+    "f": 0.0588,
+    "f_sd": 0.0035,
+    "v": 457.2,
+    "v_sd": 0.1,
+    "dur": 209.3,
+    "q": 0.61,
+    "n_dom": 1,
+    "n_all": 2,
+    "sens": [
+     5,
+     5
+    ],
+    "attribution": "unresolved"
+   },
+   {
+    "t": "20130216T203000",
+    "baz": 153.4,
+    "baz_sd": 0.0,
+    "f": 0.0476,
+    "f_sd": 0.0,
+    "v": 491.5,
+    "v_sd": 0.0,
+    "dur": 216.0,
+    "q": 0.75,
+    "n_dom": 1,
+    "n_all": 1,
+    "sens": [
+     5,
+     5
+    ],
+    "attribution": "unresolved"
+   },
+   {
+    "t": "20130216T213000",
+    "baz": 152.8,
+    "baz_sd": 0.0,
+    "f": 0.0506,
+    "f_sd": 0.0,
+    "v": 498.3,
+    "v_sd": 0.0,
+    "dur": 135.0,
+    "q": 0.63,
+    "n_dom": 1,
+    "n_all": 1,
+    "sens": [
+     5,
+     5
+    ],
+    "attribution": "unresolved"
+   },
+   {
+    "t": "20130216T223000",
+    "baz": 143.1,
+    "baz_sd": 0.0,
+    "f": 0.0349,
+    "f_sd": 0.0,
+    "v": 453.8,
+    "v_sd": 0.0,
+    "dur": 171.0,
+    "q": 0.6,
+    "n_dom": 1,
+    "n_all": 1,
+    "sens": [
+     5,
+     3
+    ],
+    "attribution": "unresolved"
+   }
+  ],
+  "derivative_bytes_minified": 2316,
+  "derivative_bytes_gzip": 605,
+  "derivative_sha256": "4e80172311162d6a96e6945333f4f510eeb92127b8e7693cd17ed5d2faf9efac"
+ },
+ "per_day_entries_feb_10_18": {
+  "20130210": 14,
+  "20130211": 0,
+  "20130212": 3,
+  "20130213": 8,
+  "20130214": 2,
+  "20130215": 4,
+  "20130216": 4,
+  "20130217": 4,
+  "20130218": 21
+ }
+}

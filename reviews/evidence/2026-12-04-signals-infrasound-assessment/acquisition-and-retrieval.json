@@ -1,0 +1,54 @@
+{
+  "record": "SIGNALS section 7 assessment: source discovery, access checks and the bounded byte-range acquisition (4 Dec 2026). Times are clock readings from tool output, UTC.",
+  "approval": "Chad's download go for A (ZIP index, cap 1 MB) and B (README, MATLAB reader, IS26 2013 maw file; cap 5 MB), total cap 6 MB, given in chat after the proposal at 09:41:35 UTC.",
+  "discovery": {
+    "dataset_landing": "https://doi.org/10.25928/bgrseis_bblf-ifsd (maw); the mb_lf DOI landing was read in the browser pane: BGR Geoportal record 631a56af-24ca-4b15-8c86-538f618fa677, issued 08.11.2021, modified 25.11.2025, 'open data'",
+    "metadata_api": "https://geoportal.bgr.de/smartfindersdi-rest/resources/content/document/631a56af-24ca-4b15-8c86-538f618fa677 (200, JSON): access 'noLimitations'; use constraint 'Licence: CC BY 4.0; in the event of further use, both the data product source and the accompanying open-access publication (Hupe et al., 2022; doi:10.5194/essd-14-4201-2022) must be cited'",
+    "download_url_pattern": "https://download.bgr.de/bgr/geophysik/Infrasound_<product>_product/netCDF/BGR_infrasound_<product>_product.zip",
+    "directory_listing": "403 (listing refused; not a block on the files)",
+    "head_requests_at": "2026-12-04T09:40:17.223Z (browser pane, same origin)",
+    "zip_sizes_bytes": {"maw": 135729707, "mb_lf": 1262792190, "mb_hf": 491113701, "hf": 1526843441},
+    "zip_last_modified": {"maw": "Mon, 24 Nov 2025 11:54:28 GMT", "mb_lf": "Mon, 24 Nov 2025 12:37:46 GMT", "mb_hf": "Mon, 24 Nov 2025 12:29:58 GMT", "hf": "Mon, 24 Nov 2025 10:38:26 GMT"},
+    "zip_etag": {"maw": "\"0322016395ddc1:0\""},
+    "accept_ranges": "bytes (all four)",
+    "cloud_workspace_and_mac_shell": "download.bgr.de, geoportal.bgr.de and doi.org not reachable from either (proxy allowlists); all reads were made from the browser pane or Chad's Chrome"
+  },
+  "acquisition": {
+    "route": "Chad's Chrome (extension), page on https://download.bgr.de, fetch() with Range headers, bytes saved by the page to ~/Downloads, copied to _source-data/signals-infrasound/",
+    "step_A_index": {
+      "started": "2026-12-04T09:44:08.499Z",
+      "tail_range": "bytes 135664171-135729706/135729707", "tail_status": 206, "tail_bytes": 65536,
+      "eocd": {"offset_in_tail": 65514, "entries": 1018, "central_directory_offset": 135610009, "central_directory_size": 119676, "comment_length": 0, "zip64": false},
+      "central_directory_range": "bytes 135610009-135729684/135729707", "cd_status": 206, "cd_bytes": 119676,
+      "entries_parsed": 1018, "current_nc_files": 960, "years": "2003-2024", "stations": 53,
+      "archived_v1_0_files": 32, "archived_stations": ["IS07", "IS14", "IS31", "IS32", "IS56"],
+      "is26_2013_in_archive": false
+    },
+    "step_B_members": {
+      "finished": "2026-12-04T09:44:48.414Z",
+      "method": "30-byte local header read per member, then the compressed range; inflated in the page (deflate-raw); CRC-32 and size compared with the central directory",
+      "members": [
+        {"name": "README__BGR__bgrseis_bblf-ifsd.txt", "compressed_range": [133878766, 133880321], "compressed": 1556, "size": 4045, "crc32": "27402db5", "crc_ok": true},
+        {"name": "MATLAB_read_maw_products_netcdf.m", "compressed_range": [133877506, 133878701], "compressed": 1196, "size": 3014, "crc32": "ce48d0f4", "crc_ok": true},
+        {"name": "2013/IS26_2013_maw_20-70mHz_30min.nc", "compressed_range": [48818272, 48935892], "compressed": 117621, "size": 997890, "crc32": "f554a88d", "crc_ok": true}
+      ],
+      "bytes_fetched": 120463
+    },
+    "total_bytes_fetched": 305675,
+    "saved_to_downloads": "2026-12-04T09:45:00.594Z (5 files)",
+    "copied_and_hashed": "2026-12-04T09:45:23Z clock reading (Mac shell); CRC-32 rechecked on disk for the 3 members: all OK"
+  },
+  "retained": {
+    "folder": "~/Documents/Mother Earth/_source-data/signals-infrasound/",
+    "files": [
+      {"name": "IS26_2013_maw_20-70mHz_30min.nc", "bytes": 997890, "sha256": "91c90098159d585040b74cb14710ea299fcd8224cecf99b3d2f494fa71a00d30"},
+      {"name": "README__BGR__bgrseis_bblf-ifsd.txt", "bytes": 4045, "sha256": "70231e05fd2d3839a54ef66b34d7dae55c2625df5c9fcf1ae8b96c1f3f721211"},
+      {"name": "MATLAB_read_maw_products_netcdf.m", "bytes": 3014, "sha256": "221caa3bb0c17913244269e1fe07d3d6b1616549d79eca1103d74893ff4d4a45"},
+      {"name": "BGR_infrasound_maw_product.zip.central-directory.135610009-135729684.bin", "bytes": 119676, "sha256": "9bd8d30d13cea56123ce2fa420231576a167ff2d283ee423fda617cef84fae46"},
+      {"name": "BGR_infrasound_maw_product.zip.tail.135664171-135729706.bin", "bytes": 65536, "sha256": "67b8e66b6ac2bf6bb6a2bf4ea86dc8f26030d147aae53dd306d989b6bcc26a85"}
+    ],
+    "sums_file": "SHA256SUMS beside the files",
+    "downloads_copies": "still in ~/Downloads; to go at close-out after a byte comparison"
+  },
+  "not_acquired": "whole ZIPs; any other member; mb_lf, mb_hf, hf products; CTBTO raw waveforms (no vDEC application)"
+}

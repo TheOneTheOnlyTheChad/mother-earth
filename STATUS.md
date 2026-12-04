@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 4 Dec 2026
 
+## 4 Dec 09:50:54 UTC (clock reading) — **SIGNALS section 7 (Infrasound) assessment rev 1 for GPT's independent review** (docs only; no build)
+- Chad's go for the bounded docs-only assessment (master spec §7), then his download go for a ZIP index (≤ 1 MB) and three named members (≤ 5 MB). Orientation checks reused (main `8d51903`; live 139/139 with manifest_ok; hub 0.6.25; the three `/status` "down" jobs remain separate, uninvestigated observations).
+- Source: BGR "maw" product (0.02–0.07 Hz, 30 min, v1.0; DOI `10.25928/bgrseis_bblf-ifsd`; CC BY 4.0; no registration). BGR ships only whole-network ZIPs (maw 135,729,707 B; others 0.49–1.53 GB); the server accepts byte ranges, so the index and three members were fetched in Chad's Chrome: **305,675 B total**, CRC-32 and sizes equal to the provider's index; retained in Mac `_source-data/signals-infrasound/` (`SHA256SUMS`).
+- IS26 (Freyung, 48.85 N 13.71 E) 2013 parsed in full: the paper's published Chelyabinsk entry (15 Feb 07:30 UTC: 54.8° ± 1.7°, 585 s, 5 detections, Q 0.94, period 18.6/30 s) reproduced; label = window end; back azimuth clockwise from north; `num` column order settled from the data (file attribute, not paper text); peak-to-peak amplitude implausible in 157/1,029 rows (cause not established) → amplitude excluded. Proposed window 14–16 Feb 2013 (144 windows, 10 entries; only 07:30 attributed, as published). Candidate derivative 2,316 B (in memory only).
+- Records: `docs/concepts/SIGNALS-SECTION7-ASSESSMENT-AND-PROPOSAL.md` rev 1 (D1–D11); evidence `reviews/evidence/2026-12-04-signals-infrasound-assessment/` (script, results, acquisition record); checklist rev 42 (I0–I2; I3 after GPT). No served file, hub, account, CTBTO application or provider contact.
+
 ## 4 Dec 09:09:45 UTC (clock reading) — **SIGNALS section 8 closed out; handover written** (records only; next proposed section 7, on Chad's go)
 - **Identity** (release record §2, §8): payload `8898ac5`, GPT RC `ea09be3`, approved `74efdd7`, merge `20cefc9` (tree `80a48213…` = approved head's), records `3717194`; 139/139 blobs identical across all five. Hub 0.6.25 untouched (read 08:53:01 UTC).
 - **GPT independent live functional smoke PASS** (08:56:05–08:56:34 UTC, no rollback) filed unchanged: `reviews/2026-12-04-signals-schumann-live-smoke-gpt.md` (`cb397231…a788`), zip (`66e86d3a…a1a7`); both equal to the Mac copies; zip 4/4 members equal to its MANIFEST. Release record §5 attribution corrected; checklist R11 done.
