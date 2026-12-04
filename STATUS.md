@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 4 Dec 2026
 
+## 4 Dec 18:44 UTC — **SIGNALS section 9 CLOSED OUT; handover written; nothing selected next** (records only)
+- Close-out per Chad's prompt and GPT's carry-forward. Release record §7 appended; checklist rev 58 (M12 done; section 9 row "done, live, closed out"; ionosphere row added; §11/12A/12B options recorded, none selected); START-HERE: section 9 live line, "SIGNALS SECTION 9 (MAGNETIC FIELD) RELEASED AND CLOSED OUT" pointer (section 7 pointer now history), lessons (section 9).
+- **Current handover: `reviews/2026-12-04-signals-handover-after-section9.md`** (Project `claude/HANDOVER-SIGNALS.md`, replaced). Supersedes the section 7 handover (kept).
+- Settle check after the `9ef7dbd` deploy (Pages #1314): manifest sha and the 5 added/changed files equal, 18:03:06–18:03:08 UTC. Hub 0.6.25, untouched.
+- Cleanup: branches `signals-magnetic-ui` and `-rc` deleted (tips in main on full history); Mac Downloads 4 files (1,131,953 B) and the two section 9 `_review` packets (38 files, 5,303,674 B) removed after hash checks (indexes preserved); `_sync-preserved` 103 files all unique, kept; Project: section 9 preview and RC records removed (read, equal to git); Project size before 1,802,984 B. Size after, served-path check of this commit, Mac mirror and container cleanup: appended below.
+- Next: hold for Chad's choice among §9 ionosphere, §11, §12A, §12B (handover §4). No deploy, download, account, correspondence or build.
+
 ## 4 Dec 18:00 UTC — **SIGNALS section 9 (magnetic field) RELEASED: live, 145/145** (page only; hub untouched)
 - Chad's Approve line for `signals-magnetic-rc` at `1808aebef8b809383fc4c1df3e8f54acc28fed2e` (after GPT's RC PASS, filed unchanged: `5f226e61…4cb2`, zip `1d6a4a80…0c56`, 23/23 MANIFEST OK).
 - Merge `73d4b11` (`--no-ff`, parents `98aaa27` and `1808aeb`; tree `513f58c3…` = the approved head's), pushed 17:56:10 UTC as a fast-forward, no force; Pages #1313 success, completed 17:58:15 UTC.

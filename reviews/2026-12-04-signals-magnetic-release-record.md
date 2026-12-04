@@ -71,3 +71,14 @@ This line is used up by this release.
 - **Recheck cadence (D10):** yearly and before any rebuild.
 - **Scope:** the ionosphere stays a separate subchunk, not assessed.
 - **Close-out on Chad's word:** branches, Mac copies, mirror and handover.
+
+## 7. Close-out (4 Dec 2026)
+
+- **Identity:** preview `f07694e` → payload `da51e97` → approved `1808aeb` → merge `73d4b11` (tree `513f58c3…` = `1808aeb`'s) → records `9ef7dbd` → this close-out commit (records only). The 145 served paths are the same git blobs at `da51e97`, `1808aeb`, `73d4b11` and `9ef7dbd` (checked per path against the manifest's list); this close-out commit's served paths are checked after the push (STATUS).
+- **Settle check** after the `9ef7dbd` deploy (Pages #1314 success, completed 18:02:40 UTC): live manifest sha `3eef34aa…c8a4` and the 5 added or changed files (module, SOURCE, data, `signals.html`, `sources.html`) equal by bytes and sha256, 18:03:06.497–18:03:08.862 UTC.
+- **Hub:** 0.6.25, untouched (read 18:00:22.503 UTC). The three hub observations stay separate and uninvestigated.
+- **GPT's close-out note** (relayed by Chad in chat; no file): no blocking finding. It confirms the correct verifier size is 18,712 B, its original evidence zip contains that same file and hash, and its review prose repeated the wrong size; the filed review stays unchanged and this record carries the correction.
+- **Branches:** `signals-magnetic-ui` (`f07694e`) and `signals-magnetic-rc` (`1808aeb`) confirmed in main on full history (non-shallow fetch, 0 commits ahead each), deleted on GitHub (branches page; `git push --delete` refused) and locally; `git ls-remote` shows neither.
+- **Mac:** Downloads: the 4 HER files (1,131,953 B) removed after `cmp` against the retained `_source-data/signals-magnetic/` copies; retained set `SHA256SUMS` 4/4 OK after. `_review/`: the two section 9 packets removed (38 files, 5,303,674 B; 36 were git blobs; their 2 `INDEX.txt` files kept first in `_preserved/2026-12-04-signals-magnetic-review-packet-indexes/` with `SHA256SUMS.txt`). `_sync-preserved/`: 103 files checked against every git object; 0 byte-identical, all kept.
+- **Project:** before 1,802,984 / 2,000,000 B. Removed (each read first and equal to git): the section 9 preview record and RC record. The handover Project copy is replaced in place. Size after: see STATUS.
+- **Carried:** §6 above, unchanged.
