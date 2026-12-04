@@ -1,4 +1,4 @@
-# SIGNALS section 8, Schumann resonances: assessment and bounded proposal (rev 2, for GPT's focused recheck of R1/R2)
+# SIGNALS section 8, Schumann resonances: assessment and bounded proposal (rev 2.1: GPT recheck PASS; ready for Chad's decisions)
 
 4 Dec 2026 · Claude · docs only, nothing built. Rev 1 at `edd82c5`; rev 2 answers GPT's review (feasibility PASS, proposal REVISE R1–R2, source-record corrections), filed unchanged as `reviews/2026-12-04-signals-section8-assessment-review-gpt.md` (sha256 `781072a0f230d298ab3f3031f394e53a5b1cb78373cd165bfd47615f2c63cb85`) with its evidence zip `reviews/evidence/2026-12-04-signals-section8-assessment-review-gpt/SIGNALS-SECTION8-ASSESSMENT-REVIEW-EVIDENCE-2026-12-04.zip` (`fa1ac9d4049812d19738b092456be461622265631e0d4fad94b45cc8f619a359`; both equal to the Mac copies; 10/10 members equal to its MANIFEST). No new source bytes in rev 2. Times are UTC clock readings from tool output (SAST = UTC + 2).
 
@@ -173,7 +173,7 @@ From the record's own description (read in full, raw JSON), which the paper repe
 | # | Decision | Recommended | Alternatives |
 |---|---|---|---|
 | D1 | Example | **10–20 Feb 2023, f1–f3, 30-min UT, 528 slots** | 1994–2014 monthly f1 (no counts or gaps, §6.2); March 1996 (no time column, §6.3) |
-| D2 | Amplitude | **Leave out** (units and definition not stated) | Show as "relative amplitude, units not stated" (not recommended; the spec asks for verified definitions) |
+| D2 | Amplitude | **Leave amplitude out: the paper reports a.u.; physical calibration/normalisation remains unverified** | Show as "relative amplitude (a.u.), calibration not documented" (not recommended; the spec asks for verified definitions) |
 | D3 | Time label | **Plot at the supplied UT labels with the rev 2 caption ("averaging interval's position relative to each label is not documented")** | Shift by 15 min to an assumed centre (an assumption we can't verify) |
 | D4 | Daily-cycle view (11 days overlaid by UT hour, with a mean computed by Mother Earth) | **Not in the first chunk** | Add as a toggle, mean labelled "computed by Mother Earth from the source values" |
 | D5 | Cavity diagram | **Static inline SVG, labelled illustrative: Earth, lower ionosphere, lightning, schematic path; no wavelength count or mode shape** (rev 2) | None |
@@ -205,4 +205,5 @@ From the record's own description (read in full, raw JSON), which the paper repe
 ## 13. Changes
 
 - Rev 1, 4 Dec 2026 (`edd82c5`): first assessment for GPT's review.
+- Rev 2.1, 4 Dec 2026: GPT's focused recheck of rev 2 at `45f0500`: **PASS, R1 and R2 closed**, filed unchanged as `reviews/2026-12-04-signals-section8-assessment-rev2-recheck-gpt.md` (`272a2678a459b69b288004bd5b84bae6a26a6caa848812b0fe9899275c05c63c`) with zip (`f901f8789247bcc036456cb44aa588cb1c6e6d67d9b0e1c18d2bfc494629320e`). Its one nonblocking tidy applied: the D2 row now matches the body (a.u.; calibration/normalisation unverified). Nothing else changed.
 - Rev 2, 4 Dec 2026: answers GPT's review (feasibility PASS; REVISE R1–R2). **R1:** time caption no longer asserts a start-of-interval convention; `start_utc` defined as the nominal source-label axis origin; `time_label_basis` added (draft re-measured 9,652 B); hourly standard deviations kept with their "hourly" and "locally undisturbed" qualifications and never shown as per-point error bars; computed means labelled. **R2:** cavity diagram reduced to a schematic path with no wavelength count or mode shape; lightning sentence qualified (source distribution and cavity conditions). **Record corrections:** paper reading gap closed by GPT's direct publisher read (credited); amplitude "a.u." per Figure 9 (rev 1 "dimensionless/no units" withdrawn); fifth author Herein, M. (not Mátyás, H.); Figure 9 vs Figure 10e roles; article licence CC BY-NC-ND 4.0 noted separately from the dataset's CC BY 4.0; gap runs recorded (469/4/52); full section 2 lifecycle contract named; builder must enforce source checks; break-control scope; single-run Zenodo timing qualified. Script rev 2 computes MD5s from bytes. No new source bytes, no build.

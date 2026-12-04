@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 4 Dec 2026
 
+## 4 Dec 07:20:34 UTC (clock reading) — **SIGNALS section 8 assessment passed by GPT** (docs only; awaiting Chad's D1–D9 and preview go)
+- GPT's focused recheck of rev 2 at `45f0500`: PASS, R1 and R2 closed. Filed unchanged: `reviews/2026-12-04-signals-section8-assessment-rev2-recheck-gpt.md` (`272a2678…c63c`), zip `reviews/evidence/2026-12-04-signals-section8-assessment-rev2-recheck-gpt/` (`f901f878…320e`); both equal to the Mac copies; zip 13/13 members equal to its MANIFEST.
+- Nonblocking tidy applied: assessment rev 2.1 D2 row now reads "paper reports a.u.; physical calibration/normalisation remains unverified". Checklist rev 36 (R4 done, R5 awaiting Chad). Nothing built or deployed.
+
 ## 4 Dec 07:11:50 UTC (clock reading) — **SIGNALS section 8 assessment rev 2 for GPT's focused recheck** (docs only; no build)
 - GPT's review of rev 1 (`edd82c5`): feasibility PASS, proposal REVISE R1 (time/uncertainty wording), R2 (cavity diagram, qualified lightning sentence), record corrections. Filed unchanged: `reviews/2026-12-04-signals-section8-assessment-review-gpt.md` (`781072a0…cb85`), zip `reviews/evidence/2026-12-04-signals-section8-assessment-review-gpt/` (`fa1ac9d4…a359`); both equal to the Mac copies; zip 10/10 members equal to its MANIFEST.
 - Rev 2: R1 caption ("averaging interval's position relative to each label is not documented"), `start_utc` as label-axis origin, `time_label_basis` (draft 9,652 B), hourly SDs qualified; R2 schematic path only, qualified wording; paper gap closed by GPT's direct publisher read (credited); amplitude "a.u."; author Herein, M.; Fig. 9 / 10e roles; article CC BY-NC-ND 4.0 noted; gap runs; full section 2 lifecycle; script rev 2 MD5s from bytes (`schumann-assessment-results-rev2.json`; data sections equal to rev 1). Checklist rev 35 (R3 done by GPT, R4). No new source bytes.
