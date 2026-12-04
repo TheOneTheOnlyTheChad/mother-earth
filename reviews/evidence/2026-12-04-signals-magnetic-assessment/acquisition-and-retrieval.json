@@ -1,0 +1,28 @@
+{
+ "note": "SIGNALS section 9 (magnetic field) assessment: access checks and acquisition. Times are clock readings from tool output (UTC). Retrieval was in the Claude desktop app's browser pane (the container and Mac VM shells cannot reach imag-data.bgs.ac.uk: curl status 000). Hashes computed in the page (SHA-256 of the response bytes) and rechecked on the Mac after the pane saved the files to Downloads.",
+ "documentation_read_in_full_in_browser_pane": [
+  "https://intermagnet.org/data_conditions.html (default CC BY-NC 4.0; exceptions list BCMT and GA only; HER data embargo 31 days)",
+  "https://intermagnet.org/data_download.html (portal hosted by BGS; IRDS DOIs listed to 2020)",
+  "https://imag-data.bgs.ac.uk/GIN_V1/ (web service description: GetData, GetDataDirectory, GetDataModificationTime, publication states, best-available rule)",
+  "https://sandims.sansa.org.za/ (SANSA archive: free for academic research after registration; commercial use needs a contract) - not used",
+  "https://tech-man.intermagnet.org/stable/appendices/dataformats.html (IAGA-2002: Reported values DHIF/DHZF/XYZF or ...G where G = DF; data interval type; data type P/D/Q/V)"
+ ],
+ "metadata_responses": [
+  {"at": "2026-12-04T14:20:46.848Z", "request": "GetDataDirectory HER minute: definitive and quasi-def for 2024-05-09+5d and 2025-11-11+4d; definitive 2003-10-28+4d, 2024-12-01+31d, 2025-01-01+1d", "result": "all 200; every listed day 1440 points, 0 missing, 100%, embargo not applied"},
+  {"at": "2026-12-04T14:20:59.158Z", "request": "GetDataModificationTime HER minute", "result": {"definitive 2024-05-09..13": "2026-01-01T03:41:06Z", "quasi-def 2024-05-09..13": "2024-06-03T14:06:06Z..14:06:54Z", "definitive 2025-11-11..14": "2026-06-24T03:33:06Z", "quasi-def 2025-11-11..14": "2025-12-02T08:26:53Z..08:27:59Z"}, "capabilities": "HER Hermanus, South Africa, -34.430, 19.230, 26 m, PlotEmbargoHours 0, DataEmbargoHours 744"},
+  {"at": "2026-12-04T14:22:53.505Z", "request": "wdcapi.bgs.ac.uk/metadata/intermagnet-definitive-catalogue (the INTERMAGNET metadata app's own source)", "result": "catalogue years 1991-2020; HER present 1993-2020 (absent 1991, 1992); no 2021+ years"},
+  {"at": "2026-12-04T14:22:53Z (same session)", "request": "wdcapi.bgs.ac.uk/metadata/observatory-metadata?intermagnet=true", "result": {"HER acknowledgement": "South African National Space Agency (SANSA) Space Science (SSS). Permission must be obtained for commercial use.", "owner": "South African National Space Agency (SANSA)", "member_from": "1993-01-01", "gin": "Edinburgh", "personal contact entries": "present in the source; deliberately not recorded here"}},
+  {"at": "2026-12-04 (same session, pane)", "request": "api.datacite.org dois query doi:10.5880/INTERMAGNET*", "result": "9 DOIs; latest IRDS 2020 (10.5880/INTERMAGNET.1991.2020, published 2024); none for 2021+"},
+  {"at": "2026-12-04T14:23:11.693Z", "request": "HEAD on the four GetData URLs below; GetDataDirectory second-cadence", "result": {"sizes": [308637, 308282, 308637, 206397], "second 2024-05-10..11": "reported only (no baseline)", "second 2003-10-29": "none"}}
+ ],
+ "download_go": "Chad, in chat: 'yes download' (after the proposal of A1, A2, B1, C1; total 1,131,953 B; cap 1.5 MB)",
+ "acquisition": [
+  {"id": "A1", "file": "HER_20240510_3d_min_definitive.iaga2002.txt", "url": "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetData&format=iaga2002&testObsys=0&observatoryIagaCode=HER&samplesPerDay=minute&orientation=Native&recordTermination=UNIX&dataStartDate=2024-05-10&dataDuration=3&publicationState=definitive", "status": 200, "bytes": 308637, "sha256": "39a4fe09eb6810da6b8b8d14176ea467dc7144afc3802c0273f0c91b77b96376", "fetched": "2026-12-04T14:25:33.330Z..14:25:34.498Z"},
+  {"id": "A2", "file": "HER_20240510_3d_min_quasi-def.iaga2002.txt", "url": "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetData&format=iaga2002&testObsys=0&observatoryIagaCode=HER&samplesPerDay=minute&orientation=Native&recordTermination=UNIX&dataStartDate=2024-05-10&dataDuration=3&publicationState=quasi-def", "status": 200, "bytes": 308282, "sha256": "f7717c3422b0e3bb5464fd94bb5fa0d75abeb923f445e27f556e3b13fe84d7bc", "fetched": "2026-12-04T14:25:36.010Z..14:25:36.846Z", "save_note": "the pane's first save was skipped; re-saved at 14:25:51.393Z from the same in-page bytes (no second fetch)"},
+  {"id": "B1", "file": "HER_20031029_3d_min_definitive.iaga2002.txt", "url": "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetData&format=iaga2002&testObsys=0&observatoryIagaCode=HER&samplesPerDay=minute&orientation=Native&recordTermination=UNIX&dataStartDate=2003-10-29&dataDuration=3&publicationState=definitive", "status": 200, "bytes": 308637, "sha256": "5a35f5b6aa296a38789d012108b23ee1eaeeeb960494f686b427840fb337bac8", "fetched": "2026-12-04T14:25:38.357Z..14:25:39.043Z"},
+  {"id": "C1", "file": "HER_20251112_2d_min_definitive.iaga2002.txt", "url": "https://imag-data.bgs.ac.uk/GIN_V1/GINServices?Request=GetData&format=iaga2002&testObsys=0&observatoryIagaCode=HER&samplesPerDay=minute&orientation=Native&recordTermination=UNIX&dataStartDate=2025-11-12&dataDuration=2&publicationState=definitive", "status": 200, "bytes": 206397, "sha256": "096f2d9828c39dc1603ec6daae97fb06ab9cf8deb5122eb7613df1d80ad39b49", "fetched": "2026-12-04T14:25:40.546Z..14:25:41.244Z"}
+ ],
+ "total_bytes": 1131953,
+ "retained": "Mac ~/Documents/Mother Earth/_source-data/signals-magnetic/ (4 files + SHA256SUMS; sha256sum -c 4/4 OK on the Mac and again after staging into the container)",
+ "not_done": ["no account, login, embargo username or provider correspondence", "no one-second data", "no IRDS/annual archive download", "no SANDIMS registration"]
+}

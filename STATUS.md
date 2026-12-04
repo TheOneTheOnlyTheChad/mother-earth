@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 4 Dec 2026
 
+## 4 Dec 14:30 UTC — **SIGNALS section 9 (magnetic field): assessment rev 1 for GPT** (docs only; no build, no served change)
+- Chad's go (4 Dec): bounded docs-only assessment, one observatory, one historical interval, named components in nT; ionosphere separate. Orientation reused (main `95e29fc`; live 142/142 13:53:39–13:54:37 UTC; hub 0.6.25).
+- Observatory **Hermanus (HER, SANSA Space Science)** via the INTERMAGNET data portal (BGS Edinburgh GIN; anonymous; reached from the browser pane only). Download go "yes download": four one-minute IAGA-2002 files, 1,131,953 B, fetched 14:25:33–14:25:41 UTC, hashed in page and on the Mac; retained in Mac `_source-data/signals-magnetic/` (`SHA256SUMS` 4/4 OK).
+- Findings: CC BY-NC 4.0 (HER not on INTERMAGNET's exceptions list; HER line "Permission must be obtained for commercial use"); 2024/2025 data "definitive" per SANSA but INTERMAGNET's reviewed catalogue and DOIs end at 2020; 0 missing in all intervals; definitive − quasi-definitive offsets < 1 nT (May 2024); fourth column labelled G (ΔF) holds a total field — recommended excluded.
+- Records: `docs/concepts/SIGNALS-SECTION9-ASSESSMENT-AND-PROPOSAL.md` rev 1; evidence `reviews/evidence/2026-12-04-signals-magnetic-assessment/`; checklist rev 52 (M0–M2). Next: GPT's review; Chad's decisions D1–D11 after it. No build.
+
 ## 4 Dec 13:42 UTC — **SIGNALS section 7 closed out**: records, cleanup and handover (records only; no served change)
 - Settle check 13:42:17–13:42:19 UTC: live manifest sha `4be38879…8d2b` and the 5 added/changed files equal. Hub 0.6.25 untouched (read 13:42:06 UTC). Release record §8.
 - Branches `signals-infrasound-ui` (`ea41743`) and `signals-infrasound-rc` (`3304c7f`): in main on full history, deleted on GitHub (branches page) and locally.

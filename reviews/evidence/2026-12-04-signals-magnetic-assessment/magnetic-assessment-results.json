@@ -1,0 +1,550 @@
+{
+ "script": "analyse_magnetic.py",
+ "files": [
+  {
+   "file": "HER_20031029_3d_min_definitive.iaga2002.txt",
+   "bytes": 308637,
+   "sha256": "5a35f5b6aa296a38789d012108b23ee1eaeeeb960494f686b427840fb337bac8",
+   "line_ending": "LF",
+   "header": {
+    "Format": "IAGA-2002",
+    "Source of Data": "National Research Foundation",
+    "Station Name": "Hermanus",
+    "IAGA Code": "HER",
+    "Geodetic Latitude": "-34.425",
+    "Geodetic Longitude": "019.225",
+    "Elevation": "26",
+    "Reported": "XYZF",
+    "Sensor Orientation": "HDZF",
+    "Digital Sampling": "5.0 seconds",
+    "Data Interval Type": "Average 1-Minute (00:30-01:29)",
+    "Data Type": "Definitive",
+    "Publication Date": "2023-01-24"
+   },
+   "comments": [
+    " D-conversion factor",
+    " K9-limit             300",
+    " This data file was converted from INTERMAGNET CD-ROM",
+    " Format binary data.",
+    " A complete set is available on the INTERMAGNET CD-ROM.",
+    " Go to www.intermagnet.org for details on obtaining this product.",
+    " CONDITIONS OF USE: These data are for scientific/academic use",
+    " For any other applications see the 'Conditions of Use' published",
+    " on the INTERMAGNET web site - www.intermagnet.org",
+    " D conversion factor is a fixed value used to allow",
+    " Declination to be converted from minutes of arc to equivalent",
+    " nanoteslas. Set to H/3438*10000 where H is the annual mean",
+    " value of horizontal intensity."
+   ],
+   "columns": [
+    "DATE",
+    "TIME",
+    "DOY",
+    "HERX",
+    "HERY",
+    "HERZ",
+    "HERF"
+   ],
+   "first": "2003-10-29T00:00:00Z",
+   "last": "2003-10-31T23:59:00Z",
+   "records": 4320,
+   "expected_records": 4320,
+   "regular_1min": true,
+   "components": {
+    "HERX": {
+     "missing": 0,
+     "stats": {
+      "n": 4320,
+      "min": 9373.3,
+      "max": 9778.4,
+      "range": 405.1,
+      "mean": 9631.475,
+      "sd": 74.292
+     },
+     "min_at": "2003-10-30T23:36:00Z",
+     "max_at": "2003-10-29T06:13:00Z",
+     "max_1min_change": 65.5,
+     "max_1min_change_at": "2003-10-29T14:25:00Z"
+    },
+    "HERY": {
+     "missing": 0,
+     "stats": {
+      "n": 4320,
+      "min": -4539.9,
+      "max": -4081.4,
+      "range": 458.5,
+      "mean": -4401.309,
+      "sd": 45.169
+     },
+     "min_at": "2003-10-29T19:22:00Z",
+     "max_at": "2003-10-29T06:58:00Z",
+     "max_1min_change": 50.2,
+     "max_1min_change_at": "2003-10-29T06:46:00Z"
+    },
+    "HERZ": {
+     "missing": 0,
+     "stats": {
+      "n": 4320,
+      "min": -24094.9,
+      "max": -23658.3,
+      "range": 436.6,
+      "mean": -23850.826,
+      "sd": 64.2
+     },
+     "min_at": "2003-10-30T23:36:00Z",
+     "max_at": "2003-10-31T00:57:00Z",
+     "max_1min_change": 52.4,
+     "max_1min_change_at": "2003-10-29T14:25:00Z"
+    },
+    "HERF": {
+     "missing": 0,
+     "stats": {
+      "n": 4320,
+      "min": 25910.5,
+      "max": 26273.5,
+      "range": 363.0,
+      "mean": 26096.787,
+      "sd": 46.317
+     },
+     "min_at": "2003-10-31T00:58:00Z",
+     "max_at": "2003-10-29T19:21:00Z",
+     "max_1min_change": 27.5,
+     "max_1min_change_at": "2003-10-31T05:33:00Z"
+    }
+   },
+   "derived": {
+    "H_from_XY": {
+     "stats": {
+      "n": 4320,
+      "min": 10278.47,
+      "max": 10733.43,
+      "range": 454.97,
+      "mean": 10589.572,
+      "sd": 73.176
+     },
+     "min_at": "2003-10-29T06:58:00Z"
+    },
+    "fourth_minus_vector_F": {
+     "n": 4320,
+     "min": -6.23,
+     "max": 5.55,
+     "range": 11.78,
+     "mean": 0.652,
+     "sd": 1.129
+    },
+    "note": "H = sqrt(X^2+Y^2); vector F = sqrt(X^2+Y^2+Z^2); 4th column minus vector F tests what the 4th column holds"
+   }
+  },
+  {
+   "file": "HER_20240510_3d_min_definitive.iaga2002.txt",
+   "bytes": 308637,
+   "sha256": "39a4fe09eb6810da6b8b8d14176ea467dc7144afc3802c0273f0c91b77b96376",
+   "line_ending": "LF",
+   "header": {
+    "Format": "IAGA-2002",
+    "Source of Data": "SSS",
+    "Station Name": "Hermanus, South Africa",
+    "IAGA Code": "HER",
+    "Geodetic Latitude": "-34.425",
+    "Geodetic Longitude": "019.225",
+    "Elevation": "26",
+    "Reported": "XYZG",
+    "Sensor Orientation": "HDZF",
+    "Digital Sampling": "5.000000",
+    "Data Interval Type": "1-minute",
+    "Data Type": "Definitive",
+    "Publication Date": "2025-07-01"
+   },
+   "comments": [
+    " D-conversion factor 10000",
+    " K9-limit            300",
+    " This data file was converted from INTERMAGNET CD-ROM/DVD",
+    " Format binary data.",
+    " A complete set is available on the INTERMAGNET CD-ROM/DVD.",
+    " Go to www.intermagnet.org for details on obtaining this product.",
+    " CONDITIONS OF USE: The Conditions of Use for data provided",
+    " through INTERMAGNET and acknowledgement templates can be found",
+    " at www.intermagnet.org",
+    " D conversion factor is a fixed value used to allow",
+    " Declination to be converted from minutes of arc to equivalent",
+    " nanoteslas. Set to H/3438*10000 where H is the annual mean",
+    " value of horizontal intensity."
+   ],
+   "columns": [
+    "DATE",
+    "TIME",
+    "DOY",
+    "HERX",
+    "HERY",
+    "HERZ",
+    "HERG"
+   ],
+   "first": "2024-05-10T00:00:00Z",
+   "last": "2024-05-12T23:59:00Z",
+   "records": 4320,
+   "expected_records": 4320,
+   "regular_1min": true,
+   "components": {
+    "HERX": {
+     "missing": 0,
+     "stats": {
+      "n": 4320,
+      "min": 9217.4,
+      "max": 9724.6,
+      "range": 507.2,
+      "mean": 9507.267,
+      "sd": 107.712
+     },
+     "min_at": "2024-05-11T02:36:00Z",
+     "max_at": "2024-05-10T17:40:00Z",
+     "max_1min_change": 35.6,
+     "max_1min_change_at": "2024-05-10T17:07:00Z"
+    },
+    "HERY": {
+     "missing": 0,
+     "stats": {
+      "n": 4320,
+      "min": -4977.0,
+      "max": -4669.8,
+      "range": 307.2,
+      "mean": -4878.499,
+      "sd": 50.141
+     },
+     "min_at": "2024-05-11T20:51:00Z",
+     "max_at": "2024-05-11T07:36:00Z",
+     "max_1min_change": 25.4,
+     "max_1min_change_at": "2024-05-11T08:20:00Z"
+    },
+    "HERZ": {
+     "missing": 0,
+     "stats": {
+      "n": 4320,
+      "min": -23019.0,
+      "max": -22631.0,
+      "range": 388.0,
+      "mean": -22752.16,
+      "sd": 63.065
+     },
+     "min_at": "2024-05-10T22:45:00Z",
+     "max_at": "2024-05-12T01:46:00Z",
+     "max_1min_change": 27.5,
+     "max_1min_change_at": "2024-05-10T17:07:00Z"
+    },
+    "HERG": {
+     "missing": 0,
+     "stats": {
+      "n": 4320,
+      "min": 24987.25,
+      "max": 25334.16,
+      "range": 346.91,
+      "mean": 25137.393,
+      "sd": 51.825
+     },
+     "min_at": "2024-05-11T04:33:00Z",
+     "max_at": "2024-05-10T19:49:00Z",
+     "max_1min_change": 14.29,
+     "max_1min_change_at": "2024-05-10T22:41:00Z"
+    }
+   },
+   "derived": {
+    "H_from_XY": {
+     "stats": {
+      "n": 4320,
+      "min": 10434.75,
+      "max": 10892.54,
+      "range": 457.8,
+      "mean": 10685.952,
+      "sd": 111.482
+     },
+     "min_at": "2024-05-11T02:31:00Z"
+    },
+    "fourth_minus_vector_F": {
+     "n": 4320,
+     "min": -0.4,
+     "max": 2.3,
+     "range": 2.7,
+     "mean": 0.486,
+     "sd": 0.404
+    },
+    "note": "H = sqrt(X^2+Y^2); vector F = sqrt(X^2+Y^2+Z^2); 4th column minus vector F tests what the 4th column holds"
+   }
+  },
+  {
+   "file": "HER_20240510_3d_min_quasi-def.iaga2002.txt",
+   "bytes": 308282,
+   "sha256": "f7717c3422b0e3bb5464fd94bb5fa0d75abeb923f445e27f556e3b13fe84d7bc",
+   "line_ending": "LF",
+   "header": {
+    "Format": "IAGA-2002",
+    "Source of Data": "Hermanus Magnetic Observatory",
+    "Station Name": "Hermanus, South Africa",
+    "IAGA Code": "HER",
+    "Geodetic Latitude": "-34.400",
+    "Geodetic Longitude": "019.200",
+    "Elevation": "0",
+    "Reported": "HDZF",
+    "Sensor Orientation": "",
+    "Digital Sampling": "",
+    "Data Interval Type": "1-minute",
+    "Data Type": "quasi-definitive",
+    "Publication Date": "2024-06-03"
+   },
+   "comments": [
+    " This data file was created using INTERMAGNET data",
+    " from the Edinburgh GIN. These data were acquired",
+    " from an INTERMAGNET quasi-def data file.",
+    " Final data will be available on the INTERMAGNET CD-ROM",
+    " Go to www.intermagnet.org for details on obtaining this product.",
+    " CONDITIONS OF USE: These data are for scientific/academic use.",
+    " For any other applications see the 'Conditions of Use' published",
+    " on the INTERMAGNET web site - www.intermagnet.org"
+   ],
+   "columns": [
+    "DATE",
+    "TIME",
+    "DOY",
+    "HERH",
+    "HERD",
+    "HERZ",
+    "HERF"
+   ],
+   "first": "2024-05-10T00:00:00Z",
+   "last": "2024-05-12T23:59:00Z",
+   "records": 4320,
+   "expected_records": 4320,
+   "regular_1min": true,
+   "components": {
+    "HERH": {
+     "missing": 0,
+     "stats": {
+      "n": 4320,
+      "min": 10435.2,
+      "max": 10893.0,
+      "range": 457.8,
+      "mean": 10686.413,
+      "sd": 111.483
+     },
+     "min_at": "2024-05-11T02:31:00Z",
+     "max_at": "2024-05-10T17:40:00Z",
+     "max_1min_change": 33.3,
+     "max_1min_change_at": "2024-05-10T17:07:00Z"
+    },
+    "HERD": {
+     "missing": 0,
+     "stats": {
+      "n": 4320,
+      "min": -1679.81,
+      "max": -1583.59,
+      "range": 96.22,
+      "mean": -1630.359,
+      "sd": 13.257
+     },
+     "min_at": "2024-05-11T02:36:00Z",
+     "max_at": "2024-05-11T07:36:00Z",
+     "max_1min_change": 7.87,
+     "max_1min_change_at": "2024-05-11T09:51:00Z"
+    },
+    "HERZ": {
+     "missing": 0,
+     "stats": {
+      "n": 4320,
+      "min": -23019.8,
+      "max": -22631.8,
+      "range": 388.0,
+      "mean": -22752.98,
+      "sd": 63.065
+     },
+     "min_at": "2024-05-10T22:45:00Z",
+     "max_at": "2024-05-12T01:46:00Z",
+     "max_1min_change": 27.6,
+     "max_1min_change_at": "2024-05-10T17:07:00Z"
+    },
+    "HERF": {
+     "missing": 0,
+     "stats": {
+      "n": 4320,
+      "min": 24988.3,
+      "max": 25335.2,
+      "range": 346.9,
+      "mean": 25138.411,
+      "sd": 51.825
+     },
+     "min_at": "2024-05-11T04:33:00Z",
+     "max_at": "2024-05-10T19:49:00Z",
+     "max_1min_change": 14.3,
+     "max_1min_change_at": "2024-05-10T22:41:00Z"
+    }
+   }
+  },
+  {
+   "file": "HER_20251112_2d_min_definitive.iaga2002.txt",
+   "bytes": 206397,
+   "sha256": "096f2d9828c39dc1603ec6daae97fb06ab9cf8deb5122eb7613df1d80ad39b49",
+   "line_ending": "LF",
+   "header": {
+    "Format": "IAGA-2002",
+    "Source of Data": "SSS",
+    "Station Name": "Hermanus, South Africa",
+    "IAGA Code": "HER",
+    "Geodetic Latitude": "-34.425",
+    "Geodetic Longitude": "019.225",
+    "Elevation": "26",
+    "Reported": "XYZG",
+    "Sensor Orientation": "HDZF",
+    "Digital Sampling": "5.000000",
+    "Data Interval Type": "1-minute",
+    "Data Type": "Definitive",
+    "Publication Date": "2026-06-01"
+   },
+   "comments": [
+    " D-conversion factor 10000",
+    " K9-limit            300",
+    " This data file was converted from INTERMAGNET CD-ROM/DVD",
+    " Format binary data.",
+    " A complete set is available on the INTERMAGNET CD-ROM/DVD.",
+    " Go to www.intermagnet.org for details on obtaining this product.",
+    " CONDITIONS OF USE: The Conditions of Use for data provided",
+    " through INTERMAGNET and acknowledgement templates can be found",
+    " at www.intermagnet.org",
+    " D conversion factor is a fixed value used to allow",
+    " Declination to be converted from minutes of arc to equivalent",
+    " nanoteslas. Set to H/3438*10000 where H is the annual mean",
+    " value of horizontal intensity."
+   ],
+   "columns": [
+    "DATE",
+    "TIME",
+    "DOY",
+    "HERX",
+    "HERY",
+    "HERZ",
+    "HERG"
+   ],
+   "first": "2025-11-12T00:00:00Z",
+   "last": "2025-11-13T23:59:00Z",
+   "records": 2880,
+   "expected_records": 2880,
+   "regular_1min": true,
+   "components": {
+    "HERX": {
+     "missing": 0,
+     "stats": {
+      "n": 2880,
+      "min": 9390.9,
+      "max": 9865.6,
+      "range": 474.7,
+      "mean": 9560.413,
+      "sd": 63.978
+     },
+     "min_at": "2025-11-12T11:46:00Z",
+     "max_at": "2025-11-12T00:52:00Z",
+     "max_1min_change": 49.9,
+     "max_1min_change_at": "2025-11-12T03:05:00Z"
+    },
+    "HERY": {
+     "missing": 0,
+     "stats": {
+      "n": 2880,
+      "min": -5100.0,
+      "max": -4875.3,
+      "range": 224.7,
+      "mean": -4987.582,
+      "sd": 31.257
+     },
+     "min_at": "2025-11-12T03:40:00Z",
+     "max_at": "2025-11-12T11:31:00Z",
+     "max_1min_change": 17.6,
+     "max_1min_change_at": "2025-11-12T03:13:00Z"
+    },
+    "HERZ": {
+     "missing": 0,
+     "stats": {
+      "n": 2880,
+      "min": -22800.6,
+      "max": -22477.0,
+      "range": 323.6,
+      "mean": -22643.309,
+      "sd": 37.994
+     },
+     "min_at": "2025-11-12T02:46:00Z",
+     "max_at": "2025-11-12T00:53:00Z",
+     "max_1min_change": 36.5,
+     "max_1min_change_at": "2025-11-12T03:05:00Z"
+    },
+    "HERG": {
+     "missing": 0,
+     "stats": {
+      "n": 2880,
+      "min": 24981.85,
+      "max": 25236.36,
+      "range": 254.51,
+      "mean": 25079.921,
+      "sd": 36.021
+     },
+     "min_at": "2025-11-12T10:10:00Z",
+     "max_at": "2025-11-12T02:47:00Z",
+     "max_1min_change": 19.82,
+     "max_1min_change_at": "2025-11-12T03:04:00Z"
+    }
+   },
+   "derived": {
+    "H_from_XY": {
+     "stats": {
+      "n": 2880,
+      "min": 10616.81,
+      "max": 11065.77,
+      "range": 448.96,
+      "mean": 10783.243,
+      "sd": 64.875
+     },
+     "min_at": "2025-11-12T11:48:00Z"
+    },
+    "fourth_minus_vector_F": {
+     "n": 2880,
+     "min": -0.6,
+     "max": 0.7,
+     "range": 1.3,
+     "mean": 0.006,
+     "sd": 0.189
+    },
+    "note": "H = sqrt(X^2+Y^2); vector F = sqrt(X^2+Y^2+Z^2); 4th column minus vector F tests what the 4th column holds"
+   }
+  }
+ ],
+ "definitive_vs_quasidef_2024_05_10_12": {
+  "minutes_compared": 4320,
+  "H_def_minus_qd_nT": {
+   "n": 4320,
+   "min": -0.57,
+   "max": -0.34,
+   "range": 0.23,
+   "mean": -0.461,
+   "sd": 0.056
+  },
+  "D_def_minus_qd_arcmin": {
+   "n": 4320,
+   "min": 0.43,
+   "max": 0.51,
+   "range": 0.08,
+   "mean": 0.474,
+   "sd": 0.015
+  },
+  "Z_def_minus_qd_nT": {
+   "n": 4320,
+   "min": 0.8,
+   "max": 0.9,
+   "range": 0.1,
+   "mean": 0.82,
+   "sd": 0.04
+  },
+  "fourth_def_minus_F_qd_nT": {
+   "n": 4320,
+   "min": -1.16,
+   "max": -0.93,
+   "range": 0.23,
+   "mean": -1.018,
+   "sd": 0.047
+  },
+  "note": "definitive H and D derived from X,Y; QD D given in minutes of arc"
+ }
+}
