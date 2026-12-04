@@ -33,7 +33,8 @@ Chad, verbatim: "Approve: release SIGNALS section 8 (Schumann resonances) from s
 ## 5. Attribution and reviews
 
 - **Claude** sha-checked the live verifier, ran it unchanged (manifest_ok true, 139/139) and inspected the section live.
-- **GPT** reviewed the assessment (rev 1 REVISE, rev 2 PASS, rev 2.1 tidy), the preview (PASS for RC preparation) and the RC (PASS for `ea09be3`), reproduced the manifest and verifier, and compared all 1,584 values/nulls with the sources. **GPT has not inspected section 8 live.** GPT's headless suite rerun was not possible; 98/98 and the break/shared-suite results are Claude's evidence.
+- **GPT** reviewed the assessment (rev 1 REVISE, rev 2 PASS, rev 2.1 tidy), the preview (PASS for RC preparation) and the RC (PASS for `ea09be3`), reproduced the manifest and verifier, and compared all 1,584 values/nulls with the sources. GPT's headless suite rerun was not possible; 98/98 and the break/shared-suite results are Claude's evidence.
+- **GPT independent live functional smoke (close-out, corrected from "GPT has not inspected section 8 live"):** PASS, no rollback recommended, **08:56:05.304–08:56:34.220 UTC** in GPT's in-app browser on the live page: unloaded before Open (DOM observation, not a request count), three panels with 3 pieces and 525 points per mode, default readout 7.967 / 14.24 / 19.65 Hz, 19 Feb 18:30 "no value in the source", 19:30 7.744 / 13.95 / 19.62 Hz, static table, no audio/video, Sources link live with the data-hash line, Back navigation then Open again (not a real bfcache restore). GPT also checked Claude's saved report bytes and identities against the frozen manifest; it did not repeat the 139-path sweep or witness the export comparison. Filed unchanged: `reviews/2026-12-04-signals-schumann-live-smoke-gpt.md` (sha256 `cb397231826e8abaf24e2dd93b52b04d81a9bdefcdb9180952ec2c84145da788`), zip `reviews/evidence/2026-12-04-signals-schumann-live-smoke-gpt/SIGNALS-SCHUMANN-LIVE-SMOKE-EVIDENCE-2026-12-04.zip` (`66e86d3a67c3a670c8ddc551f19cd233d6038dc78cb4aa2d9b40ce343013a1a7`), both equal to the Mac copies; zip 4/4 members equal to its MANIFEST.
 - Reviews filed unchanged: `reviews/2026-12-04-signals-section8-assessment-review-gpt.md`, `…-section8-assessment-rev2-recheck-gpt.md`, `…-signals-schumann-ui-preview-review-gpt.md`, `…-signals-schumann-release-rc-review-gpt.md` (with evidence zips).
 
 ## 6. Rollback
@@ -46,4 +47,12 @@ Chad, verbatim: "Approve: release SIGNALS section 8 (Schumann resonances) from s
 - 390 px x-axis caption clipping (GPT, nonblocking; later polish with its own review).
 - `signals-animals-ui` 19b historical whole-page growth gate (+8,580 B): kept, not raised; no Animals cleanup or pin extension.
 - Source qualifications (REGISTER): averaging-interval position undocumented; amplitude calibration undocumented (not shown); no per-value quality flags; one station.
-- Close-out (branches, Mac Downloads copies, mirror, handover) on Chad's word.
+- Close-out: done 4 Dec 2026 on Chad's word (§8).
+
+## 8. Close-out (4 Dec 2026)
+
+- Identity: payload `8898ac5` → GPT RC `ea09be3` → approved `74efdd7` → merge `20cefc9` (tree `80a48213…` = approved head's) → records `3717194`; all 139 served paths identical across them (checked at each step; GPT confirmed at `3717194`). Served payload unchanged since; no fresh full sweep was needed for handover (GPT agreed).
+- Hub 0.6.25 untouched (Claude's read 08:53:01 UTC).
+- Branches `signals-schumann-ui` (`8898ac5`) and `signals-schumann-rc` (`74efdd7`) deleted on GitHub (branches page) and locally after ancestry checks on full history (0 commits ahead of main).
+- Mac cleanup, Project and container: see the handover `reviews/2026-12-04-signals-handover-after-section8.md` §9 and STATUS.
+- Next (GPT, on Chad's go only): section 7, Infrasound (handover §10).

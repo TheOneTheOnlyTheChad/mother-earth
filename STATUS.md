@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 4 Dec 2026
 
+## 4 Dec 09:09:45 UTC (clock reading) — **SIGNALS section 8 closed out; handover written** (records only; next proposed section 7, on Chad's go)
+- **Identity** (release record §2, §8): payload `8898ac5`, GPT RC `ea09be3`, approved `74efdd7`, merge `20cefc9` (tree `80a48213…` = approved head's), records `3717194`; 139/139 blobs identical across all five. Hub 0.6.25 untouched (read 08:53:01 UTC).
+- **GPT independent live functional smoke PASS** (08:56:05–08:56:34 UTC, no rollback) filed unchanged: `reviews/2026-12-04-signals-schumann-live-smoke-gpt.md` (`cb397231…a788`), zip (`66e86d3a…a1a7`); both equal to the Mac copies; zip 4/4 members equal to its MANIFEST. Release record §5 attribution corrected; checklist R11 done.
+- **Records:** release record §8; checklist **rev 41** (R10, R11 done; R12 deferred/carried; section 7 next proposed); START-HERE live line, section 8 pointer and 8 lessons; HANDOVER.md block; handover `reviews/2026-12-04-signals-handover-after-section8.md` (Project `claude/HANDOVER-SIGNALS.md`); project memory.
+- **Cleanup:** branches `signals-schumann-ui` (`8898ac5`) and `signals-schumann-rc` (`74efdd7`) deleted on GitHub (branches page) and locally after ancestry checks; 8 other-workstream branches kept. Mac: Downloads 10 files 200,690 B (each equal to `_source-data/signals-schumann/`; retained set 9/9 sha256, 8/8 MD5 OK); `_review` section 8 packets 30 files 4,563,443 B (all git blobs); `_sync-preserved` 103 checked, 0 pruned, 103 unique kept (6,428,675 B). Project before 1,748,632 / 2,000,000 B; deleting the section 8 preview record and RC packet was refused by the session's safety check (both identical to git; kept). Container scratch removed; tree clean after this commit.
+- **Next (GPT, on Chad's go only):** section 7, Infrasound — bounded docs-only assessment of one historical BGR derived detection product, one station, a small interval; tell Chad before downloads; no build.
+
 ## 4 Dec 08:52:11 UTC (clock reading) — **SIGNALS section 8 live** (merge `20cefc9` of `74efdd7`; payload `8898ac5`)
 - Chad's Approve line named `74efdd7`. `--no-ff` merge into main `03b8e64`; tree `80a48213…` equal to the approved head's; 139/139 payload identity checked; pushed 08:47:17 UTC; Pages #1299 success 08:48:38 UTC.
 - Pinned verifier sha-checked on the site, run unchanged: **manifest_ok true, 139/139** (08:49:13–08:50:05 UTC). Report filed byte-identical to the verifier's output (`9053246e…8187`).

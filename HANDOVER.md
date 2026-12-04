@@ -17,6 +17,11 @@ Read `START-HERE.md` (§2 constitution · §4 deploy · §4d D1 · §5a testing)
 | **Mac copies** | **Synced 10 Nov end of the Sky thread (see STATUS), preserve-first. All review copies moved to `_to_delete/` (Chad empties it); `_review/` empty; the rehearsal packet `research/sky-two-clocks/2026-11-10-claude-rehearsal-T1/` stays.** Earlier: **Synced 9 Nov 16:37 UTC and 10 Nov (end of the Timeline build thread)** by the raw.githubusercontent route, preserve-first; every preserved copy matched an earlier commit (no local edits). Review copies `_review/timeline-rc/` (`c3498bc`) and `_review/timeline-rc-31fab7d/` can be removed by Chad. Next thread: grant `~/Documents/Mother Earth` again to sync. |
 
 ## 0a. Smoke testing, 8 Nov (GPT + Claude)
+- **SIGNALS SECTION 8 RELEASED AND CLOSED OUT (4 Dec 2026):**
+  - **Release:** merge `20cefc9` of approved head `74efdd7` (GPT-passed payload `8898ac5`, RC `ea09be3`), pushed 08:47:17 UTC. Page only; hub 0.6.25 untouched (read 08:53:01 UTC).
+  - **Live check:** Claude, pinned verifier sha-checked live and run unchanged, manifest_ok true and 139/139 (08:49:13–08:50:05 UTC); live inspection. **GPT independent live functional smoke PASS** (08:56:05–08:56:34 UTC; `reviews/2026-12-04-signals-schumann-live-smoke-gpt.md`).
+  - **Record:** `reviews/2026-12-04-signals-schumann-release-record.md` (§8 close-out).
+  - **NEXT SIGNALS THREAD STARTS HERE:** `reviews/2026-12-04-signals-handover-after-section8.md` (Project `claude/HANDOVER-SIGNALS.md`). Next proposed: section 7 (Infrasound, one historical BGR detection product), docs-only, on Chad's go. The section 2 Signals block below is history.
 - **SIGNALS SECTION 2 RELEASED AND CLOSED OUT (4 Dec 2026):**
   - **Release:** merge `7886f89` of approved head `ab5bb21` (GPT-passed payload `2f2bb09`, RC `5176ccf`), pushed 05:51:14 UTC. Page only; hub 0.6.25 untouched (read 06:16:09 UTC).
   - **Live check:** Claude, pinned verifier sha-checked live and run unchanged, manifest_ok true and 136/136 (05:56:36–05:57:29 UTC); live inspection (lazy load, three curves with gaps, readout, band toggle, synthetic leave/reopen). **No independent GPT live check.**
