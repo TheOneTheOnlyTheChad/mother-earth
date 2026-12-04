@@ -1,0 +1,21 @@
+signals-magnetic-ui rc=0 16:45:14-16:46:08 UTC |  | signals-magnetic-ui: 108 passed, 0 failed
+signals-ui rc=0 16:46:08-16:46:33 UTC |  | signals-ui: 66 passed, 0 failed
+signals-nav rc=0 16:46:33-16:48:56 UTC |  | signals-nav: 3886 passed, 0 failed
+signals-sound-ui rc=0 16:48:56-16:49:37 UTC |  | signals-sound-ui: 86 passed, 0 failed
+signals-spectral-ui rc=0 16:49:37-16:50:17 UTC |  | signals-spectral-ui: 87 passed, 0 failed
+signals-landsat-ui rc=0 16:50:17-16:50:35 UTC |  | 95 passed, 0 failed
+signals-animals-ui rc=1 16:50:35-16:51:19 UTC | FAIL 19b signals.html grows by ≤ 3,500 B (shell + loader) 7718; | signals-animals-ui: 107 passed, 1 failed
+signals-seismic-ui rc=0 16:51:19-16:52:07 UTC |  | signals-seismic-ui: 71 passed, 0 failed
+signals-solar-ui rc=0 16:52:07-16:52:27 UTC |  | signals-solar-ui: 76 passed, 0 failed
+signals-schumann-ui rc=0 16:52:27-16:53:07 UTC |  | signals-schumann-ui: 98 passed, 0 failed
+signals-infrasound-ui rc=0 16:53:07-16:54:03 UTC |  | signals-infrasound-ui: 122 passed, 0 failed
+after the 390 px fix (final module): signals-ui: 66 passed, 0 failed; signals-sound-ui: 86 passed, 0 failed
+sri landsat: OK key 202612032000 sha384-x8DAEz8/z7HmJOTNgiBhKTNmZ3ISUxL1esPNmKQvnt731L0l4mxCKgcnAB5x1quW
+sri sound: OK key 202612011600 sha384-xqDhq0s5UBCzM9FwbRTYuPALp3eS5Vn4Whwksk72RCJZc6BipanU3uHGV31HAsIC
+sri animals: OK key 202612021300 sha384-CpUbKzAUe7y+gf9Kc44hqhXDG4zoaI5JK1BtM84pgRL3ffR/A8VFgX/sx8feWBgZ
+sri seismic: OK key 202612021600 sha384-DDARaJnx7OQEUJSUOG7d9CosLh/J9cAvQDtpoBtJDSM6sKrAwQnD/OXwK+lTxK0e
+sri solar: OK key 202612031200 sha384-ZbEPW35/4jbNMmZF9vOet+DYbM6tvPnIQ0pjQrDWTCWaOQxC9ET0Gt+MFXifDCco
+sri spectral: OK key 202612040700 sha384-HFiiM2ewEvYeSog2I3uuH0VJ3IXomQR4X+UPcw/POTjNNQRSt29VAOLsKTg07KDq
+sri schumann: OK key 202612040932 sha384-xuEZApK+Za5BJhLqXbsK7Wi1KqIumjRkKVbLroPFL0iTI8mDDsjKWe6uJsY8B7sd
+sri infrasound: OK key 202612041135 sha384-jkVMQDc8FB+QoVoMZaP73jwd+CyhwhcXxd/DDYEnQ9K3W/W7+OjFFSvaMEOnPRhd
+sri magnetic: OK key 202612041700 sha384-OL2JrhLl1nsrihLWZsbZlE5a1bljBATPy+JjbvDxieWzDbOTPuUah0HlZUEw++pv

@@ -1,0 +1,8 @@
+{
+ "note": "SIGNALS section 9 RC source/version recheck (metadata only; a change indicator, not a newly fetched data digest). Browser pane, public GIN web service and DataCite API; no data file requested.",
+ "at": "2026-12-04T17:20:50.996Z",
+ "GetDataModificationTime": {"request": "HER, minute, definitive, 2024-05-10 + 3 days", "result": {"2024-05-10": "2026-01-01T03:41:06Z", "2024-05-11": "2026-01-01T03:41:06Z", "2024-05-12": "2026-01-01T03:41:06Z"}, "equal_to_assessment": true},
+ "GetDataDirectory": {"request": "HER, minute, definitive, 2024-05-10 + 3 days", "result": "each day 1440 points, 0 missing, 100%, embargo not applied", "equal_to_assessment": true},
+ "DataCite": {"query": "doi:10.5880/INTERMAGNET*", "total": 9, "latest_IRDS": "10.5880/INTERMAGNET.1991.2020", "equal_to_assessment": true},
+ "raw_pin_unchanged": {"file": "HER_20240510_3d_min_definitive.iaga2002.txt", "bytes": 308637, "sha256": "39a4fe09eb6810da6b8b8d14176ea467dc7144afc3802c0273f0c91b77b96376", "basis": "retained copy, checked by build_magnetic.py --check"}
+}

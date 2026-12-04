@@ -1,0 +1,40 @@
+Deliberate breaks (BREAK=<name>; each must make phase1/signals-magnetic-ui.test.cjs fail). 33 defined (25 module, 8 page).
+Run 1: all 33, 16:30-16:44 UTC, four in parallel, against the first preview module (13,626 B) and suite. 30 caught on first application; 'autoscale' did not apply (exit 2: pattern error in the break) and was fixed and rerun (caught);
+  'draw-failure-ready' and 'unequal-heights' were NOT caught: the resize observer's redraw masked the broken catch, and the height break shifted a panel without changing its height.
+  Fixes (tests only): 12c records every state and requires that 'ready' never appears in a drawing failure; the height break now changes the third panel's height. Both rerun: caught.
+Run 2 (final module 13,635 B, after the 390 px axis-label fix in draw()): autoscale, unequal-heights, draw-failure-ready, budget-over rerun (the changed code and size): all caught. Other 29 reused (their code unchanged).
+
+name | exit | result | first failing checks
+eager-load | 95 passed, 10 failed (BREAK eager-load) | 1f ready, one generation for one Open {"state":"ready","why":"","kind":"","gen":2,"sel":1591,"h;1g exactly module + 1 asset on Open {"mod":1,"a":2,"bytes":{"mod":13672,"data":38500},"failed":;
+no-hash | 105 passed, 2 failed (BREAK no-hash) | 8a tampered file: integrity failure, nothing drawn {"state":"failed","why":"the data file is no;11b clock past 15 s after hashing: the pre-reveal check refuses to show it [{"state":"ready","w;
+no-cap | 106 passed, 1 failed (BREAK no-cap) | 8c a body longer than the pinned length is not read to the end {"state":"failed","why":"the dat;
+no-schema | 83 passed, 24 failed (BREAK no-schema) | 9 schema: extra key (the fourth column) fails, nothing drawn, no retry [{"state":"ready","why":;9 schema: schema changed fails, nothing drawn, no retry [{"state":"ready","why":"","kind":"","g;
+coerce-entries | 106 passed, 1 failed (BREAK coerce-entries) | 9 schema: a boolean delta fails, nothing drawn, no retry [{"state":"ready","why":"","kind":"",";
+no-summary-check | 105 passed, 2 failed (BREAK no-summary-check) | 9 schema: summary first value wrong fails, nothing drawn, no retry [{"state":"ready","why":"",";9 schema: summary minimum wrong fails, nothing drawn, no retry [{"state":"ready","why":"","kind;
+no-span-check | 106 passed, 1 failed (BREAK no-span-check) | 9 schema: a jump making a trace taller than 600 nT (summary adjusted) fails, nothing drawn, no ;
+no-identity-check | 102 passed, 5 failed (BREAK no-identity-check) | 9 schema: interval shifted fails, nothing drawn, no retry [{"state":"ready","why":"","kind":"",;9 schema: cadence 1 s fails, nothing drawn, no retry [{"state":"ready","why":"","kind":"","gen";
+no-count-check | 106 passed, 1 failed (BREAK no-count-check) | 9 schema: z one value extra fails, nothing drawn, no retry [{"state":"ready","why":"","kind":"";
+stale-adopt | 103 passed, 4 failed (BREAK stale-adopt) | 1f ready, one generation for one Open {"state":"ready","why":"","kind":"","gen":0,"sel":1591,"h;13a not adopted after leaving [{"state":"ready","why":"","kind":"","gen":0,"sel":1591,"hmin":15;
+no-abort | 105 passed, 2 failed (BREAK no-abort) | 13b in-flight request aborted [["css2","net::ERR_FAILED"]];15 a second Open cancels the first: ready once, generation 2, the first request aborted [{"stat;
+no-prereveal-check | 106 passed, 1 failed (BREAK no-prereveal-check) | 11b clock past 15 s after hashing: the pre-reveal check refuses to show it [{"state":"ready","w;
+retry-after-integrity | 81 passed, 26 failed (BREAK retry-after-integrity) | 8b no retry offered after an integrity failure; static text stays {"btnHidden":false,"btnText":;9 schema: not JSON fails, nothing drawn, no retry [{"state":"failed","why":"the data file is no;
+no-retry-network | 104 passed, 3 failed (BREAK no-retry-network) | 10a HTTP 503: failed, one request, Try again offered [{"state":"failed","why":"data file: HTTP ;10b Try again loads "no Try again button";
+partial-panel | 105 passed, 2 failed (BREAK partial-panel) | 11b clock past 15 s after hashing: the pre-reveal check refuses to show it [{"state":"failed",";12a drawing failure: failed (draw), chart withdrawn, static text stays, Try again [{"state":"fa;
+draw-failure-ready | 107 passed, 1 failed (BREAK draw-failure-ready) | 12c drawing failure: the state never passed through "ready" ["loading","ready","failed"];
+no-leave-reset | 103 passed, 4 failed (BREAK no-leave-reset) | 7a pagehide releases the panel; static text intact [{"state":"ready","why":"","kind":"","gen":1;1-7 block completed "page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for;
+autoscale | 107 passed, 1 failed (BREAK autoscale) | 4d every point at its minute and at its raw value on a 600 nT scale (±0.06 px) [[463.2,126.2],;
+unequal-heights | 107 passed, 1 failed (BREAK unequal-heights) | 4b equal plot heights (rect height = 120 each) [[8,120],[150,120],[292,140]];
+default-x-min | 104 passed, 3 failed (BREAK default-x-min) | 3a default selection: H minimum (index 1591, 11 May 02:31 UTC), exact readout ["11 May 2024, 02;3b minute 1596 readout equals the raw file ["11 May 2024, 02:36 UTC (04:36 SAST), minute 1597 o;
+readout-rounded | 98 passed, 9 failed (BREAK readout-rounded) | 3a default selection: H minimum (index 1591, 11 May 02:31 UTC), exact readout ["11 May 2024, 02;3b minute 0 readout equals the raw file ["10 May 2024, 00:00 UTC (02:00 SAST), minute 1 of 4320;
+readout-off-by-one | 99 passed, 8 failed (BREAK readout-off-by-one) | 3a default selection: H minimum (index 1591, 11 May 02:31 UTC), exact readout ["11 May 2024, 02;3b minute 0 readout equals the raw file ["10 May 2024, 00:00 UTC (02:00 SAST), minute 1 of 4320;
+hmin-label-everywhere | 99 passed, 8 failed (BREAK hmin-label-everywhere) | 3b minute 0 readout equals the raw file ["10 May 2024, 00:00 UTC (02:00 SAST), minute 1 of 4320;3b minute 1 readout equals the raw file ["10 May 2024, 00:01 UTC (02:01 SAST), minute 2 of 4320;
+pageup-day | 101 passed, 6 failed (BREAK pageup-day) | 3b minute 1020 readout equals the raw file ["12 May 2024, 23:59 UTC (01:59 SAST, 13 May), minut;3b minute 1596 readout equals the raw file ["12 May 2024, 23:59 UTC (01:59 SAST, 13 May), minut;
+budget-over | 107 passed, 1 failed (BREAK budget-over) | 1h module within 18000 B (D9) 18640;
+loader-no-pagehide | 99 passed, 6 failed (BREAK loader-no-pagehide) | 14b before-return: leaving retires the pending open {"btnHidden":false,"btnText":"Show the meas;14c before-return: the late module neither fetches data nor shows the panel [{"btnHidden":true,;
+loader-no-gen-check | 101 passed, 4 failed (BREAK loader-no-gen-check) | 14c before-return: the late module neither fetches data nor shows the panel [{"btnHidden":true,;14 before-return block completed "page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  ;
+static-table-hidden | 76 passed, 31 failed (BREAK static-table-hidden) | 1c static explanation, state note, three-row table and H line present before any load {"btnHidd;1j open button hidden, static text intact {"btnHidden":true,"btnText":"Show the measurements (o;
+static-wrong-value | 106 passed, 1 failed (BREAK static-wrong-value) | 1d static table equals the GPT-passed assessment results [[["X (north)","9217.0 nT (11 May, 02:;
+wording-not-every-component | 106 passed, 1 failed (BREAK wording-not-every-component) | 2 wording: default is H, not every component "default is H, not every component";
+wording-review-claimed | 105 passed, 2 failed (BREAK wording-review-claimed) | 2 wording: R2 state wording "R2 state wording";2 wording: no "unreviewed" "no \"unreviewed\"";
+wording-g5-computed | 105 passed, 2 failed (BREAK wording-g5-computed) | 2 wording: G5 context, not computed "G5 context, not computed";2 wording: no "Hermanus measured G5" "no \"Hermanus measured G5\"";
+catalogue-ionosphere-live | 106 passed, 1 failed (BREAK catalogue-ionosphere-live) | 1a catalogue entry 9 live and linked; ionosphere marked not yet assessed ;

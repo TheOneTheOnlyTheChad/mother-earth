@@ -11,7 +11,7 @@
 <link rel="icon" href="assets/brand/me-mark-small.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="signals.css?v=202612311000">
-<style>#spectral .sg-table th,#spectral .sg-table td{text-align:left;vertical-align:top}#spectral .sf-scroll{overflow-x:auto;max-width:100%}#schumann .sg-table th,#schumann .sg-table td{text-align:left;vertical-align:top}#schumann .sr-scroll{overflow-x:auto;max-width:100%}#schumann .sr-diagram{max-width:340px;width:100%;height:auto;display:block;margin:6px 0}#schumann .sr-diagram text{font:11px var(--mono,monospace);fill:#aab2bd}#infrasound .sg-table th,#infrasound .sg-table td{text-align:left;vertical-align:top}#infrasound .si-scroll{overflow-x:auto;max-width:100%}#infrasound .si-pub th,#infrasound .si-pub td{color:#e2b65e}#infrasound .si-wrap{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}#infrasound .si-box{position:relative;border:1px solid var(--line);background:#05070b;height:360px;flex:1 1 420px;min-width:0}#infrasound .si-box svg{position:absolute;inset:0;width:100%;height:100%;display:block}#infrasound svg:focus-visible{outline:2px solid var(--accent)}#infrasound svg text{font:11px var(--mono,monospace);fill:#aab2bd}#infrasound .si-comp{width:150px;flex:0 0 150px;margin:0}#infrasound .si-read{font-size:14px;margin:8px 0;padding:6px 10px;border:1px solid var(--line);background:var(--card)}</style>
+<style>#spectral .sg-table th,#spectral .sg-table td{text-align:left;vertical-align:top}#spectral .sf-scroll{overflow-x:auto;max-width:100%}#schumann .sg-table th,#schumann .sg-table td{text-align:left;vertical-align:top}#schumann .sr-scroll{overflow-x:auto;max-width:100%}#schumann .sr-diagram{max-width:340px;width:100%;height:auto;display:block;margin:6px 0}#schumann .sr-diagram text{font:11px var(--mono,monospace);fill:#aab2bd}#infrasound .sg-table th,#infrasound .sg-table td{text-align:left;vertical-align:top}#infrasound .si-scroll{overflow-x:auto;max-width:100%}#infrasound .si-pub th,#infrasound .si-pub td{color:#e2b65e}#infrasound .si-wrap{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}#infrasound .si-box{position:relative;border:1px solid var(--line);background:#05070b;height:360px;flex:1 1 420px;min-width:0}#infrasound .si-box svg{position:absolute;inset:0;width:100%;height:100%;display:block}#infrasound svg:focus-visible{outline:2px solid var(--accent)}#infrasound svg text{font:11px var(--mono,monospace);fill:#aab2bd}#infrasound .si-comp{width:150px;flex:0 0 150px;margin:0}#infrasound .si-read{font-size:14px;margin:8px 0;padding:6px 10px;border:1px solid var(--line);background:var(--card)}#magnetic .sg-table th,#magnetic .sg-table td{text-align:left;vertical-align:top}#magnetic .sm-scroll{overflow-x:auto;max-width:100%}#magnetic .sm-box{border:1px solid var(--line);background:#05070b}#magnetic .sm-box svg{width:100%;height:auto;display:block}#magnetic svg:focus-visible{outline:2px solid var(--accent)}#magnetic svg text{font:11px var(--mono,monospace);fill:#aab2bd}#magnetic .sm-read{font-size:14px;margin:8px 0;padding:6px 10px;border:1px solid var(--line);background:var(--card)}</style>
 </head>
 <body class="signals" data-body="signals">
 <header class="top">
@@ -56,7 +56,7 @@
       <li class="live"><span class="sg-n">6.</span> <a href="#seismic">Seismic frequencies: what Earth’s motion looks like</a> <span class="sg-state on">available: historical recording</span></li>
       <li class="live"><span class="sg-n">7.</span> <a href="#infrasound">Infrasound: atmospheric signals below ordinary hearing</a> <span class="sg-state on">available: historical detections (one station)</span></li>
       <li class="live"><span class="sg-n">8.</span> <a href="#schumann">Schumann resonances: a genuine phenomenon we can explain properly</a> <span class="sg-state on">available: historical record (one station)</span></li>
-      <li><span class="sg-n">9.</span> Earth’s magnetic field and the ionosphere <span class="sg-state">not yet assessed</span></li>
+      <li class="live"><span class="sg-n">9.</span> <a href="#magnetic">Earth’s magnetic field and the ionosphere</a> <span class="sg-state on">available: magnetic field, historical record (one station); ionosphere not yet assessed</span></li>
       <li class="live"><span class="sg-n">10.</span> <a href="#solar">Solar frequencies: connect the Sun’s appearance with its activity</a> <span class="sg-state on">available: historical replay (X-rays)</span></li>
       <li><span class="sg-n">11.</span> Human-made radio: your receiver is already part of this <span class="sg-state">not yet assessed</span></li>
       <li><span class="sg-n">12.</span> Radio astronomy and gravitational waves: extend Signals into space
@@ -335,6 +335,43 @@
     </details>
     <p class="dim">Credit: Schumann-resonance peak frequencies measured at the Széchenyi István (Nagycenk) Geophysical Observatory, HUN-REN Institute of Earth Physics and Space Science. Data: Sátori, G., Bozóki, T., Prácser, E. (2024), Modeled and measured SR frequency data (Ez, NCK, Hungary), version 2.0, Zenodo, doi:10.5281/zenodo.13220677, licence CC BY 4.0. Values reformatted by Mother Earth (text to JSON); numbers unchanged. <a href="sources.html#signals-schumann">Sources &amp; Details</a></p>
   </section>
+  <section id="magnetic" class="sg-obs" aria-labelledby="sm-h">
+    <h3 id="sm-h">9. Earth’s magnetic field and the ionosphere: the magnetic field at one observatory</h3>
+    <p class="sg-tags"><span class="ev obs">Observed</span> Historical record, 10–12 May 2024 · One station · One-minute values · Not live</p>
+    <p>Earth’s magnetic field is steady enough to steer a compass, but it never stands still. Electric currents high above the ground, in the ionosphere and further out in near-Earth space, push it around, most of all when the Sun sends a burst of charged particles our way. A magnetic observatory measures the field in three directions; this record gives one-minute values reported to 0.1 nanotesla (nT). That is the reporting precision, not a statement of measurement accuracy. This is a historical record of three days in May 2024, during the biggest magnetic storm in about twenty years. It is not live.</p>
+    <p class="sg-where"><b>Where:</b> the Hermanus Magnetic Observatory, South Africa (34.425° S, 19.225° E, 26 m, as reported in the provider’s file), about 100 km south-east of Cape Town, run by the South African National Space Agency (SANSA) Space Science and a member of INTERMAGNET, the worldwide network of magnetic observatories.</p>
+    <p class="sg-where" id="sm-explain"><b>How to read it:</b> three traces share one time axis. <b>X</b> is the part of the field pointing north, <b>Y</b> the part pointing east and <b>Z</b> the part pointing straight down (negative at Hermanus: there the field points upwards out of the ground). Each trace is exactly 600 nT tall, so a change of the same size looks the same in all three; only the level differs. The selection starts at the minute of the lowest horizontal intensity (H, computed from X and Y): 11 May 2024, 02:31 UTC. That is not the lowest value of every component.</p>
+    <p class="sg-where" id="sm-state"><b>Processing state:</b> definitive one-minute values, as distributed by INTERMAGNET and supplied by SANSA (published 1 July 2025). They are not part of the most recent INTERMAGNET reference data set with a DOI, which covers 1991–2020; the individual review record for this station and year was not separately checked.</p>
+    <div class="sg-load" id="sm-load">
+      <button type="button" id="sm-open">Show the measurements (one file, about 39 KB)</button>
+      <p class="sg-status" id="sm-status" role="status" aria-live="polite">Not loaded. Nothing is fetched until you ask; the first time also loads this section’s code, about 14 KB. The description and table are available without loading anything.</p>
+    </div>
+    <div class="sg-view" id="sm-view" hidden></div>
+    <details class="sg-tablebox" id="sm-summary" open>
+      <summary>The three days at a glance</summary>
+      <div class="sm-scroll"><table class="sg-table" id="sm-table"><caption>One-minute values, 10 May 2024 00:00 to 12 May 2024 23:59 UTC (4,320 minutes, none missing), as distributed, in nT.</caption>
+        <thead><tr><th scope="col">Component</th><th scope="col">Lowest (UTC)</th><th scope="col">Highest (UTC)</th><th scope="col">Range</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">X (north)</th><td>9217.4 nT (11 May, 02:36)</td><td>9724.6 nT (10 May, 17:40)</td><td>507.2 nT</td></tr>
+          <tr><th scope="row">Y (east)</th><td>−4977.0 nT (11 May, 20:51)</td><td>−4669.8 nT (11 May, 07:36)</td><td>307.2 nT</td></tr>
+          <tr><th scope="row">Z (down)</th><td>−23019.0 nT (10 May, 22:45)</td><td>−22631.0 nT (12 May, 01:46)</td><td>388.0 nT</td></tr>
+        </tbody></table></div>
+      <p class="dim" id="sm-hline">Horizontal intensity H, computed from X and Y: lowest 10434.75 nT at 11 May, 02:31 UTC; range 457.8 nT over the three days.</p>
+    </details>
+    <details class="sg-about">
+      <summary>What this is, and what it isn’t</summary>
+      <ul>
+        <li><b>It is</b> the field measured at one place: three components, one value a minute, as the observatory published them. It is not a map, not a global storm index and nothing is interpolated between stations.</li>
+        <li><b>Storm context:</b> the U.S. Geological Survey reports that NOAA’s Space Weather Prediction Center classified this storm as G5 (extreme). That rating is not computed from these values.</li>
+        <li><b>No sound and no spectrum:</b> one value a minute cannot show anything faster than a two-minute cycle (8.3 mHz is the ceiling, not a tested limit), so nothing here relates to the Schumann resonances or can be played as sound.</li>
+        <li><b>A fourth column left out:</b> the file’s fourth column is labelled as a small difference between two total-field measurements, but holds a total-field value; with the label and the content in conflict, it is not shown.</li>
+        <li><b>Complete, as published:</b> no minute is missing in the published series. That does not prove the instruments recorded without interruption; observatories can fill definitive data from a backup system.</li>
+        <li><b>Times:</b> each value is stamped at its minute in UTC; the file does not say how the minute is centred, so no finer timing is claimed.</li>
+        <li><b>The ionosphere</b> is a separate part of this section, not yet assessed.</li>
+      </ul>
+    </details>
+    <p class="dim">Credit: the results presented rely on the data collected at Hermanus. We thank the South African National Space Agency (SANSA) Space Science for supporting its operation and INTERMAGNET for promoting high standards of magnetic observatory practice (www.intermagnet.org). Data: INTERMAGNET data portal (BGS Edinburgh GIN), licence CC BY-NC 4.0. Mother Earth selected one station, three days and three components and stored the values in tenths of a nanotesla (exact). <a href="sources.html#signals-magnetic">Sources &amp; Details</a></p>
+  </section>
   <section id="solar" class="sg-obs" aria-labelledby="sx-h">
     <h3 id="sx-h">10. Solar frequencies: connect the Sun’s appearance with its activity</h3>
     <p class="sg-tags"><span class="ev obs">Observed</span> Historical replay, 11 November 2025, 08:00–12:00 UTC · One spacecraft · Not live</p>
@@ -408,6 +445,15 @@ b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSchuman
 b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-schumann.js?v=202612040932';s.integrity='sha384-xuEZApK+Za5BJhLqXbsK7Wi1KqIumjRkKVbLroPFL0iTI8mDDsjKWe6uJsY8B7sd';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgSchumann)return f(k,'its code is not usable');g++;window.__sgSchumann.open(t0)};
+s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
+<script>(()=>{const b=document.getElementById('sm-open'),st=document.getElementById('sm-status'),L=b.textContent;let g=0,s=null,tm=0;
+const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
+const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the magnetic-field chart ('+w+'). The chart is not shown; the description and table stay available.'};
+b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgMagnetic){window.__sgMagnetic.open(t0);return}if(s)return;const k=++g;
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-magnetic.js?v=202612041700';s.integrity='sha384-OL2JrhLl1nsrihLWZsbZlE5a1bljBATPy+JjbvDxieWzDbOTPuUah0HlZUEw++pv';
+tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
+s.onload=()=>{if(k!==g)return;drop();if(!window.__sgMagnetic)return f(k,'its code is not usable');g++;window.__sgMagnetic.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
 <script>(()=>{const b=document.getElementById('sf-open'),st=document.getElementById('sf-status'),L=b.textContent;let g=0,s=null,tm=0;
