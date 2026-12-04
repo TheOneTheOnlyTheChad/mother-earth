@@ -1,4 +1,4 @@
-# SIGNALS section 7, Infrasound: assessment and bounded proposal (rev 2: answers GPT's review R1–R2 and record corrections; for GPT's focused recheck)
+# SIGNALS section 7, Infrasound: assessment and bounded proposal (rev 2.1: GPT recheck PASS, R1 and R2 closed; ready for Chad's decisions)
 
 4 Dec 2026 · Claude · docs only. No build, no page or hub change, no account, no CTBTO application, no provider correspondence. Times are UTC clock readings from tool output (SAST = UTC + 2).
 
@@ -197,9 +197,9 @@
 | 14 Feb 07:00 | 303.1° | not available | 0.068 | not available | 444 | not available | 229 | 0.50 | 15 | 1/1 |
 | 15 Feb 04:00 | 286.9° | not available | 0.055 | not available | 476 | not available | 214 | 0.49 | 18 | 1/1 |
 | 15 Feb 07:30 | 54.8° | 1.7° | 0.066 | 0.002 | 331 | 4 | 585 | 0.94 | 15 | 5/5 |
-| 15 Feb 08:00 | 46.6° | 6.4° | 0.065 | 0.000 | 341 | 2 | 167 | 0.68 | 15 | 1/2 |
+| 15 Feb 08:00 | 46.6° | 6.4° | 0.065 | below 0.001 | 341 | 2 | 167 | 0.68 | 15 | 1/2 |
 | 15 Feb 16:30 | 309.3° | not available | 0.069 | not available | 476 | not available | 101 | 0.61 | 15 | 1/1 |
-| 16 Feb 20:00 | 158.6° | 23.0° | 0.059 | 0.003 | 457 | 0 | 209 | 0.61 | 17 | 1/2 |
+| 16 Feb 20:00 | 158.6° | 23.0° | 0.059 | 0.003 | 457 | below 1 | 209 | 0.61 | 17 | 1/2 |
 | 16 Feb 20:30 | 153.4° | not available | 0.048 | not available | 491 | not available | 216 | 0.75 | 21 | 1/1 |
 | 16 Feb 21:30 | 152.8° | not available | 0.051 | not available | 498 | not available | 135 | 0.63 | 20 | 1/1 |
 | 16 Feb 22:30 | 143.1° | not available | 0.035 | not available | 454 | not available | 171 | 0.60 | 29 | 1/1 |
@@ -210,7 +210,7 @@
   - The premature-rounding control in the script finds four such cases in this window: that speed, two computed periods (14 Feb 06:30: 14.455 s → 14, not 15; 15 Feb 08:00: 15.455 s → 15, not 16) and one duration (14 Feb 07:00: 229.4999999999975 s → 229, not 230).
   - The duration is rounded from the stored value as it stands. No "presumed exact" value is substituted for near-half source values.
 - No source value falls exactly on a half step at these precisions (`exact_ties_at_display_precision` is empty).
-- A rounded spread of 0.000 Hz (15 Feb 08:00) or 0 m/s (16 Feb 20:00) means a dispersion below half the display step with two detections. The readout shows it as "below 0.001 Hz" and "below 1 m/s", not as zero.
+- A spread that rounds to zero with two or more detections (15 Feb 08:00 frequency, 16 Feb 20:00 speed) is a dispersion below half the display step, not a physical zero. **Both the static table (above, rev 2.1) and the readout** show it as "below 0.001 Hz" and "below 1 m/s". This condition stays distinct from a null spread at one detection ("spread not available").
 - **Entries per day, 10–18 Feb:** 14, 0, 3, 8, 2, 4, 4, 4, 21. Wider windows remain possible (D1).
 
 ## 7. Delivery costs (measured or estimated)
@@ -284,6 +284,7 @@
 - Every entry equal to the file at display precision: the static table and the interactive readout both checked against **direct source-derived expectations** for all ten entries (the §6.6 rev 2 table), not against the derivative alone.
 - Rounding: 16 Feb 20:30 speed shows 491; a deliberate premature-rounding break (store 0.1 m/s, round again in the page) must fail on it (492), and on the 14 Feb 07:00 duration (230), the 14 Feb 06:30 and 15 Feb 08:00 computed periods (15, 16).
 - Spread availability: 15 Feb 08:00 (1/2) shows 6.4°; single-detection windows show "spread not available (one detection)"; the sub-step spreads (15 Feb 08:00 frequency, 16 Feb 20:00 speed) show "below …", never 0. A break that keys spread availability on `n_dom` instead of `n_all` must fail on 08:00.
+- Quantised values are validated as decimals (for example, each value times the step's inverse within 1e-9 of an integer, or a string check), not by exact binary floating-point remainder equality (GPT rev 2 recheck).
 - Meaning: the chart caption and the static explanation carry the window-span and dispersion wording of §8.1; a break that removes either must fail.
 - The `num` column order pinned, with a break test that swaps the columns.
 - Gap states: a deliberate-break `flag` 3 fixture must show "no data", never "no detection".
@@ -349,3 +350,4 @@
 ## 13. Changes
 - Rev 1 (4 Dec 2026, `937ca38`): first assessment for GPT's independent review.
 - Rev 2 (4 Dec 2026): answers GPT's review of rev 1. R1: "strongest detections" replaced by detections from the dominant arrival direction; aggregation-window spans and dispersion (not uncertainty) spread bars defined, with spread availability keyed on `n_all` (15 Feb 08:00 1/2 keeps 6.4°). R2: one rounding step from source (half away from zero), the display-precision table, the premature-rounding control (four cases, including the 16 Feb 20:30 speed 491 not 492), and the rounding contract and checks; the credit line no longer says values were unchanged. Record corrections: the 24.8 s period is a discrepancy of unverified cause; 605 B was zlib (rev 2 measures gzip); the maw-specific NUMIS record GPT read is added and the Geoportal statement corrected; direction wording no longer implies a source line; the `sens` meaning is stated. Script rev 2 and `infrasound-assessment-results-rev2.json`: every source-derived section is identical to rev 1. No new source bytes.
+- Rev 2.1 (4 Dec 2026): GPT's focused recheck of rev 2 (`1b0451e`): **PASS, R1 and R2 closed** (269 assertions; derivative reproduced byte for byte). Filed unchanged: `reviews/2026-12-04-signals-section7-assessment-rev2-recheck-gpt.md` (`e30130f0…bb0d`). GPT reports its evidence zip could not be finalised after its workspace disconnected; none is filed. Nonblocking tidy applied: the §6.6 table shows "below 0.001" and "below 1" for the two sub-step spreads; §8.4 adds decimal validation of quantised values.
