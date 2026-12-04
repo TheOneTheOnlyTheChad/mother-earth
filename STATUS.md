@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 4 Dec 2026
 
+## 4 Dec 17:24 UTC — **SIGNALS section 9: GPT preview PASS filed; release candidate `signals-magnetic-rc` frozen for GPT's RC review** (not merged or deployed)
+- GPT preview review of `f07694e`: PASS for bounded RC preparation, C1 wording tidy. Filed unchanged (`e1cec796…eb13e`; zip `0996140b…0107`, 26/26 MANIFEST OK; both equal to the Mac copies).
+- Payload `da51e97`: C1 applied ("one-minute values reported to 0.1 nT … reporting precision, not … measurement accuracy" in signals.html; Sources likewise); module and data unchanged. UI 110/110; new wording break caught; signals-ui 66/66; 19b historical gate at +7,814 B (disclosed).
+- RC records: REGISTER entry (INTERMAGNET — Hermanus); GIN/DataCite metadata recheck 17:20:50 UTC unchanged; `release_manifest.mjs` covers `assets/signals/magnetic/`; manifest 145 paths `3eef34aa…c8a4` (base 142 `4be38879…8d2b`; added 3, changed 2); verifier `71894156…0935` (first write had a /tmp manifest path, regenerated; local 145/145, negative control 144). Record `reviews/2026-12-04-signals-magnetic-release-rc.md`. Next: GPT's RC review, then Chad's own Approve line.
+
 ## 4 Dec 16:59 UTC — **SIGNALS section 9: branch preview `signals-magnetic-ui` frozen for GPT's preview review** (page only; not merged or deployed)
 - Built from assessment rev 2 and D1–D11 with the retained A1 file only (no download): builder `phase1/signals/build_magnetic.py`, data `assets/signals/magnetic/her-2024-05-10-12-min.json` (38,500 B, `d413cb51…6fb9`), `SOURCE.json`, module `signals-magnetic.js` (13,635 B; loader key `202612041700`), `magnetic_sri.mjs`, catalogue entry 9 live for the magnetic field only (ionosphere marked not yet assessed), section text, Sources `#signals-magnetic`. No hub change, no REGISTER change (at RC).
 - Measured: first open 52,135 B (D9 60,000); data within 42,000; module within 18,000; static `signals.html` +7,718 B (estimate ≤ 8,000).
