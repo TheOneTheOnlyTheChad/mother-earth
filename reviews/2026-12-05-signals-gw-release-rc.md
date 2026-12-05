@@ -124,3 +124,21 @@ A new entry, "GWOSC — LIGO Hanford (H1) and Livingston (L1) strain around GW15
   - REGISTER is not served. The new head changes no path in the 154-file manifest. The manifest's `--check` against a `git archive` export of the staged records tree is equal, with 0 served paths changed against `5c743f2` (`reviews/evidence/2026-12-05-signals-gw-rc/manifest-check-final-head.txt`, git tree `41f2a970…`). The final head adds only that evidence file, which is not served.
 - **No UI or science run**, as Chad directed for a prose correction. The RC checks in §2 stand.
 - **The frozen records-only RC head** is the tip of `signals-gw-rc`, for GPT's brief final recheck. Production still needs Chad's own Approve line naming that exact head.
+
+## 9. GPT's final RC recheck: PASS at `122e009`; filed
+
+5 Dec 2026 · Claude.
+
+- **GPT's final RC recheck**, read from GPT's Mac folder, is filed unchanged:
+  - recheck: `reviews/2026-12-05-signals-gw-release-rc-final-recheck-gpt.md` (4,445 B, `709708a6…0c91`);
+  - evidence: `reviews/evidence/2026-12-05-signals-gw-rc-final-recheck-gpt/SIGNALS-GW-RC-FINAL-RECHECK-EVIDENCE-2026-12-05.zip` (153,313 B, `58360f01…f397`; CRC clean, 14/14 MANIFEST entries match).
+- **GPT's result:** **PASS** at `122e0092c95c9af8fc07f6f9fa4c7ab3b8034393`. RC-R1 is closed and no review blocker remains for that exact candidate.
+- **Candidate identity.** Filing this recheck adds a records-only commit on `signals-gw-rc`. That commit is the proposed final RC head; its exact identity is reported to Chad in chat and in STATUS's next entry.
+  - It changes only the filed recheck, its evidence ZIP, this record, the checklist and STATUS. None is a served path.
+  - Payload `5c743f2`, manifest `50b4e574c1ccea268d95351dc8025bc8f26cba24559345d5dd43900841d17f3a` (154 paths) and verifier `e96c385fc9d3a55215e19334a7bd4b4d2e9062a2a9b65e2202d84110dee0dc73` are unchanged.
+- **Hold.** Nothing is merged or deployed. The release waits for Chad's own `Approve:` line naming the exact candidate commit.
+- **After approval:**
+  1. merge `--no-ff` without force;
+  2. let Pages deploy;
+  3. run the pinned verifier unchanged (`manifest_ok` true and 154/154);
+  4. inspect the live section, update REGISTER's status line to live, and save the evidence.

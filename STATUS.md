@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 5 Dec 2026
 
+## 5 Dec 11:50 UTC — **SIGNALS section 12B: GPT final RC recheck PASS at `122e009` filed; holding for Chad's Approve line** (not merged or deployed)
+- GPT's final RC recheck is filed unchanged (`709708a6…0c91`; ZIP `58360f01…f397`, 14/14 MANIFEST OK). RC-R1 is closed and no review blocker remains for `122e0092c95c9af8fc07f6f9fa4c7ab3b8034393`.
+- **Proposed final RC head:** the commit that files this recheck, the direct child of `122e009` on `signals-gw-rc`. It is records only, changing no served path. Its full hash is reported in chat.
+- **Unchanged:** payload `5c743f2`, manifest `50b4e574…7f3a` (154) and verifier `e96c385f…dc73`.
+- Checklist rev 68 (G7b2). **Holding for Chad's own `Approve:` line naming the exact candidate.**
+
 ## 5 Dec 11:45 UTC — **SIGNALS section 12B: GPT RC review REVISE (records only) filed; RC-R1 REGISTER wording corrected** (not merged or deployed)
 - GPT's RC review of `86670f4` is filed unchanged (`c4de2ead…7b7d`; ZIP `2bff05c2…bf06`, 37/37 MANIFEST OK). GPT found no payload, manifest or verifier defect.
 - **RC-R1:** REGISTER said the page and Sources both carry GWOSC's acknowledgement paragraph. Now: the Signals page carries the opening credit sentence; Sources carries the full paragraph verbatim; both identify the data DOI and licence. The review-history line is clarified (`63778ef` REVISE → `818d4c0` → `cff261a` PASS).
