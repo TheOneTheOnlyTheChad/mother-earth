@@ -8,8 +8,8 @@
  * by default and never on the whitened view; fixed-scale spectrogram; four clips fetched on first Play, one player; every asset capped
  * and hashed before use; data schema; 15 s deadline with a pre-reveal check; generation ownership; terminal integrity/schema/decode vs
  * retryable network/timeout/draw; grid and audio failures local; static text and tables without loading.
- * Caps: accepted D9 (data 30,000; module 20,000; grids 24,000; first open 70,000; audio 60,000 total / 20,000 per clip) are measured and
- * reported; the suite enforces them except where a measured excess is proposed for Chad's decision (P-items in the preview record).
+ * Caps: D9 as amended by Chad on 5 Dec 2026 (P1 and P2b accepted): data 30,000; module 30,000; grids 24,000; first open 80,000;
+ * audio 75,000 total / 22,000 per clip. The original D9 figures and the measured overruns are in the preview record §2.
  * BREAK=<name> edits the served module (integrity restamped) or, for HTML_BREAKS, the served page; the edit must apply (else exit 2) and
  * the suite must fail. Leaving is exercised with synthetic pagehide/pageshow (not real bfcache). */
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), crypto = require('crypto');
@@ -19,8 +19,8 @@ const BYTES = Object.fromEntries(Object.entries(A).map(([k, v]) => [k, fs.readFi
 const D = JSON.parse(BYTES.data), RES = JSON.parse(fs.readFileSync(path.join(ROOT, 'reviews/evidence/2026-12-05-signals-gw-assessment/gw-assessment-results-rev2.json')));
 const JS = fs.readFileSync(path.join(ROOT, 'signals-gw.js'), 'utf8'), HTML = fs.readFileSync(path.join(ROOT, 'signals.html'), 'utf8');
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex'), sri = t => 'sha384-' + crypto.createHash('sha384').update(t).digest('base64');
-const CAP = { data: 30000, module: 20000, grids: 24000, firstOpen: 70000, audio: 60000, clip: 20000 };          // accepted (D9)
-const PROPOSED = { module: 30000, firstOpen: 80000, audio: 75000, clip: 22000 };                                   // P1/P2 (preview record)
+const CAP = { data: 30000, module: 30000, grids: 24000, firstOpen: 80000, audio: 75000, clip: 22000 };          // D9 as amended by Chad, 5 Dec 2026 (P1, P2b accepted)
+const D9_ORIGINAL = { module: 20000, firstOpen: 70000, audio: 60000, clip: 20000 };                                // superseded; overruns recorded in the preview record
 const LOADER_AT = "<script>(()=>{const b=document.getElementById('gw-open')";
 const BREAKS = {
   'eager-load': [["window.__sgGw = Object.freeze({", "setTimeout(() => open(performance.now()), 0); window.__sgGw = Object.freeze({"]],
@@ -106,8 +106,8 @@ ok('0c window and peaks agree with the GPT-passed assessment (T_EVENT reference;
 ok('0d no autoplay attribute and no audio element in the static page section', !/autoplay\s*=\s*true|\.autoplay\b/.test(JS) && !/<audio/.test(HTML.slice(HTML.indexOf('<section id="gw"'), HTML.indexOf('</section>', HTML.indexOf('<section id="gw"')))));
 const grids = A.grid_H1.bytes + A.grid_L1.bytes, audio = ['H1_orig', 'L1_orig', 'H1_ssb400', 'L1_ssb400'].map(k => A[k].bytes);
 ok(`0e data within ${CAP.data} B and grids within ${CAP.grids} B (accepted D9)`, A.data.bytes <= CAP.data && grids <= CAP.grids, [A.data.bytes, grids]);
-ok(`0f audio within the proposed caps (P2: ${PROPOSED.audio} B total, ${PROPOSED.clip} B per clip); accepted D9 ${CAP.audio}/${CAP.clip} reported`, audio.reduce((a, b) => a + b) <= PROPOSED.audio && Math.max(...audio) <= PROPOSED.clip, audio);
-console.log('measured: data', A.data.bytes, 'grids', grids, 'audio', audio, 'total', audio.reduce((a, b) => a + b), `(accepted audio caps ${CAP.audio} total / ${CAP.clip} per clip: ${audio.reduce((a, b) => a + b) <= CAP.audio && Math.max(...audio) <= CAP.clip ? 'within' : 'EXCEEDED — P2'})`);
+ok(`0f audio within ${CAP.audio} B total and ${CAP.clip} B per clip (P2b, accepted 5 Dec)`, audio.reduce((a, b) => a + b) <= CAP.audio && Math.max(...audio) <= CAP.clip, audio);
+console.log('measured: data', A.data.bytes, 'grids', grids, 'audio', audio, 'total', audio.reduce((a, b) => a + b), `(caps ${CAP.audio} total / ${CAP.clip} per clip; original D9 ${D9_ORIGINAL.audio} / ${D9_ORIGINAL.clip})`);
 
 async function page(opts = {}) {
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'].filter(() => !opts.strictAutoplay) });
@@ -176,9 +176,9 @@ const panels = p => p.evaluate(() => { const v = document.getElementById('gw-svg
     ok('1f ready, one generation, both grids ready, no clip loaded', s.state === 'ready' && s.gen === 1 && s.grids.H1 === 'ready' && s.grids.L1 === 'ready' && Object.keys(s.clips).length === 0, s);
     ok('1g Open fetches module + data + two grids, and no audio', log.mod === 1 && log.a.data === 1 && log.a.grid_H1 === 1 && log.a.grid_L1 === 1 && Object.keys(log.a).length === 3, log.a);
     const first = log.bytes.mod + log.bytes.data + log.bytes.grid_H1 + log.bytes.grid_L1;
-    console.log('measured: module', log.bytes.mod, 'first open', first, `(accepted: module ${CAP.module}, first open ${CAP.firstOpen}; proposed P1: ${PROPOSED.module} / ${PROPOSED.firstOpen})`);
-    ok(`1h module within the proposed cap (P1 ${PROPOSED.module} B)`, log.bytes.mod <= PROPOSED.module, log.bytes.mod);
-    ok(`1i first open within the proposed cap (P1 ${PROPOSED.firstOpen} B)`, first <= PROPOSED.firstOpen, first);
+    console.log('measured: module', log.bytes.mod, 'first open', first, `(caps: module ${CAP.module}, first open ${CAP.firstOpen}; original D9 ${D9_ORIGINAL.module} / ${D9_ORIGINAL.firstOpen})`);
+    ok(`1h module within ${CAP.module} B (P1, accepted 5 Dec)`, log.bytes.mod <= CAP.module, log.bytes.mod);
+    ok(`1i first open within ${CAP.firstOpen} B (P1, accepted 5 Dec)`, first <= CAP.firstOpen, first);
     const u1 = await ui(p); ok('1j open button hidden, static text intact', u1.btnHidden && u1.staticOk, u1);
     // 2. default view, readout, drawing against the committed series
     ok('2a default: filtered strain, model off, align off, H1 spectrogram, selection at the H1 envelope peak', s.view === 'strain_filtered' && !s.model && !s.align && s.spec === 'H1' && s.sel === PEAK, s);

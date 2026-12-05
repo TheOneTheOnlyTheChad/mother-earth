@@ -24,7 +24,7 @@
 | `signals.html` | Catalogue 12B live and linked ("available: historical replay (one event, two detectors)"); 12A still "not yet assessed". `<section id="gw">` after section 10: static explanation, where, how to read it, Open button, an 8-row static table ("The event at a glance"), "What this is, and what it isn't", credit; loader. | 70,008 (+9,095 vs main) | `93ebd075…9860` |
 | `sources.html` | `#signals-gw`: source, processing, sound, files with sizes and shas, limits, credit with the full acknowledgement paragraph. | 230,562 (+7,602 vs main) | `46191f0c…74d1` |
 | `phase1/signals/test_build_gw.py` | Builder tests (§3.2). | — | `da3c201a…5062` |
-| `phase1/signals-gw-ui.test.cjs` | UI suite with 47 break definitions (38 module, 9 page) (§3.1). | — | `4775b727…f1d0` |
+| `phase1/signals-gw-ui.test.cjs` | UI suite with 47 break definitions (38 module, 9 page) (§3.1). | — | `e0e58fd0…7f9c` (cap update, 5 Dec; `4775b727…f1d0` at `50f0a91`) |
 | `phase1/signals-ui.test.cjs` 1d, 1e; `phase1/signals-sound-ui.test.cjs` 1c | 1d now pins 12B as available and 12A as not yet assessed; the catalogue-control pins extended by `#gw`, with dated wording as for sections 7–9. | — | — |
 
 **REGISTER:** not changed in the preview; written at the release candidate, as for sections 7–9.
@@ -81,37 +81,40 @@
 - **One player.** Starting a clip pauses every other `audio` element on the page (`pauseOthers`). A capture-phase `play` listener on `document` pauses this section's clips when anything else starts.
 - **Change during the build.** `signals-gw.js` lost a redundant model-window check. It could never fail, because the model start, its count and the window are pinned exactly on the line before, so no test could reach it. The model's containment is asserted in the builder.
 
-## 2. Measured sizes (against D9; rev 2 §6 estimates)
+## 2. Measured sizes, and the caps as amended by Chad (5 Dec 2026)
 
-| Item | Measured | Accepted cap (D9) | Status |
-|---|---:|---:|---|
-| Data JSON | 24,031 | 30,000 | within |
-| Grids (two) | 18,891 | 24,000 | within |
-| Module | **29,772** | 20,000 | **over by 9,772: P1** |
-| First open (module + data + 2 grids; 4 requests) | **72,694** | 70,000 | **over by 2,694: P1** |
-| Audio, four clips | **72,117** (15,106 / 16,044 / 19,469 / 21,498) | 60,000 total, 20,000 each | **over: P2** (total by 12,117; L1 +400 Hz by 1,498) |
-| Each clip | 1 request, only on its first Play | — | — |
-| `signals.html` | +9,095 vs main | — | Animals 19b historical gate (≤ 3,500) exceeded; disclosed, not raised (as for section 9 at +7,814) |
-| `sources.html` | +7,602 vs main | — | — |
+**Chad's decision (5 Dec):** "P1 and P2b accepted." Caps set to module 30,000 B, first open 80,000 B, audio total 75,000 B, each clip 22,000 B. The four 16-bit, 8 kHz clips are kept unchanged. This accepts the size budgets only; no merge or deployment. P2a (12-bit) is not taken.
+
+| Item | Measured | Original D9 cap | Overrun against D9 | Cap now | Status |
+|---|---:|---:|---:|---:|---|
+| Data JSON | 24,031 | 30,000 | — | 30,000 | within |
+| Grids (two) | 18,891 | 24,000 | — | 24,000 | within |
+| Module | 29,772 | 20,000 | +9,772 | **30,000** (P1) | within (228 B headroom) |
+| First open (module + data + 2 grids; 4 requests) | 72,694 | 70,000 | +2,694 | **80,000** (P1) | within |
+| Audio, four clips | 72,117 (15,106 / 16,044 / 19,469 / 21,498) | 60,000 total | +12,117 | **75,000** (P2b) | within |
+| Largest clip (L1 +400 Hz) | 21,498 | 20,000 each | +1,498 | **22,000** (P2b) | within (502 B headroom) |
+| Each clip | 1 request, only on its first Play | — | — | — | — |
+| `signals.html` | +9,095 vs main | — | — | — | Animals 19b historical gate (≤ 3,500) exceeded; disclosed, not raised (as for section 9 at +7,814) |
+| `sources.html` | +7,602 vs main | — | — | — | — |
 
 Measured with the UI suite's request log (bytes served) and `wc -c`; first open counted from the module request to the last grid.
 
-**Proposals for Chad (caps are kept until he decides):**
+**What the decision chose between (kept for the record):**
 
-- **P1: module and first open.** The module carries two views, the model, alignment, a spectrogram, a four-clip player with per-clip jobs, and the grid and clip failure paths, which is more than any earlier section.
-  - Proposed: module cap 30,000, first open 80,000.
-  - Alternative: keep 20,000 and 70,000 and move the spectrogram and player into a second module loaded on demand. That is more code and a second SRI pin, and adds no visible feature.
-- **P2: audio.** Two alternatives, both measured:
-  - **P2a: keep the caps and store the clips at 12 bits** (same 8 kHz, same 4.0 s, same pitch; samples rounded to multiples of 16). Measured: 12,289 / 12,508 / 12,842 / 13,213 B, total **50,852**. The rounding error is 57.9–59.1 dB below the signal (measured on all four clips). Not built; it would need a builder change and a check.
-  - **P2b: raise the caps** to 75,000 total and 22,000 per clip, keeping 16 bits as built.
+- **P1: module and first open.** The module carries two views, the model, alignment, a spectrogram, a four-clip player with per-clip jobs, and the grid and clip failure paths. The alternative, a second on-demand module, was not taken.
+- **P2: audio.**
+  - **P2a (not taken):** 12-bit clips, measured 50,852 B in total (`audio-12bit-measure.txt`).
+  - **P2b (accepted):** keep 16 bits and raise the caps.
 
-The suite enforces the accepted caps for data and grids. For module, first open and audio it enforces the proposed P1/P2b figures and prints the accepted-cap comparison (`EXCEEDED`), so the excess stays visible in every run.
+**Cap checks.** The suite now enforces the amended caps: 0e for data and grids, 0f for audio total and per clip, 1h for the module, 1i for first open. It prints the original D9 figures beside each measurement. Only the cap constants, these checks' labels and the header comment changed in `phase1/signals-gw-ui.test.cjs`. The module, assets, builder, processing and behaviour are byte-identical to `50f0a91`. Run with the amended caps: **143 passed, 0 failed** (`gw-ui-caps.txt`).
+
+**Headroom.** The module is 228 B under its cap and the largest clip 502 B under. A review fix that adds code would need a new size decision.
 
 ## 3. Tests (focused, by the testing rule)
 
 Local Playwright Chromium 158.0.8127.88; static server on 127.0.0.1:8899; fonts and external hosts blocked.
 
-### 3.1 UI suite `phase1/signals-gw-ui.test.cjs`: **143 passed, 0 failed**
+### 3.1 UI suite `phase1/signals-gw-ui.test.cjs`: **143 passed, 0 failed** (at `50f0a91`, and again with the amended caps)
 
 What it checks:
 
@@ -120,7 +123,7 @@ What it checks:
   - Loader SRI equals the module.
   - Window and peaks agree with `gw-assessment-results-rev2.json`, with containment PASS.
   - No autoplay, and no static audio element.
-  - Measured sizes against the caps (§2).
+  - Measured sizes against the caps as amended on 5 Dec (§2).
 - **1. Before and on Open.**
   - Catalogue: 12B live, 12A not yet assessed.
   - Nothing is fetched before Open.
@@ -201,7 +204,7 @@ What it checks:
   - `autoscale-spec`: added 5d (code-to-colour mapping).
   - `no-pause-others`: added 6h2.
   - `no-model-window-check`: the check was unreachable, so the check and its break were removed (see §1.2).
-- **Final full run against the frozen module (`7e2c7cda…2875`):** **47 of 47 caught**, every one applied and exited 1 (`breaks.txt`).
+- **Final full run against the frozen module (`7e2c7cda…2875`):** **47 of 47 caught**, every one applied and exited 1 (`breaks.txt`). None of the 47 touches the cap checks. The cap update changes no module or page code, so this evidence is reused unchanged.
 
 ### 3.2 Builder `phase1/signals/test_build_gw.py`: **55 passed, 0 failed** (incl. fixtures and `--check`)
 
@@ -252,14 +255,14 @@ What it checks:
   - the L1 continuous-wave injections are present (disclosed, far too weak to see);
   - the GWTC-2.1 parameters are labelled by event version and check date;
   - the acknowledgement custody is the 5 Dec snapshot (pinned, `e4383282…58e1`).
-- **Sizes:** P1 and P2 await Chad's decision (§2). Nothing has been raised.
+- **Sizes:** P1 and P2b accepted by Chad on 5 Dec (§2). The overruns against the original D9 caps are recorded there.
 - **Test debt (unchanged):** Animals 19b (historical); `smoke-fixes`; the two stale Animals tamper definitions.
 
 ## 6. For GPT
 
 Review the frozen candidate (this commit) against assessment rev 2 §7, §6 and D1–D12. Evidence:
 
-- `reviews/evidence/2026-12-05-signals-gw-ui-preview/`: `gw-ui.txt`, `breaks.txt`, `builder-tests.txt`, `builder-breaks.txt`, `suites.txt`, `audio-12bit-measure.txt` and four PNGs;
+- `reviews/evidence/2026-12-05-signals-gw-ui-preview/`: `gw-ui.txt`, `gw-ui-caps.txt`, `breaks.txt`, `builder-tests.txt`, `builder-breaks.txt`, `suites.txt`, `audio-12bit-measure.txt` and four PNGs;
 - the retained sources on the Mac: `~/Documents/Mother Earth/_source-data/signals-gw/` (`SHA256SUMS`, `SHA256SUMS-ack.txt`).
 
 No merge, deployment or release candidate is prepared. Production would need Chad's own Approve line, after GPT's preview and RC reviews.

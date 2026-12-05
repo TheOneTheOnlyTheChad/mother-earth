@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 5 Dec 2026
 
+## 5 Dec 07:05 UTC — **SIGNALS section 12B: Chad accepted P1 and P2b; preview caps amended** (tests and records only; branch `signals-gw-ui`)
+- Chad (5 Dec): "P1 and P2b accepted." Caps are now module 30,000 B, first open 80,000 B, audio 75,000 B total and 22,000 B per clip. The four 16-bit, 8 kHz clips are unchanged. The decision covers the size budgets only; no merge or deployment.
+- Overruns against the original D9 caps are recorded in the preview record §2: module +9,772, first open +2,694, audio +12,117, largest clip +1,498. Headroom under the new caps: module 228 B, largest clip 502 B.
+- `phase1/signals-gw-ui.test.cjs` now enforces the amended caps (143/143). Module, assets, builder, processing and behaviour are byte-identical to `50f0a91`; the break and suite evidence is reused unchanged. Checklist rev 62a (G5a). Next: GPT's preview review of the new head.
+
 ## 5 Dec 06:30 UTC — **SIGNALS section 12B: branch preview `signals-gw-ui` frozen for GPT's preview review** (page only; not merged, not deployed)
 - Chad's go (5 Dec): D1–D12 as recommended; D6 four clips at 8 kHz, fetched on first Play; D3 and D10 wording corrected; acknowledgement snapshot included (announced; saved by Chad 07:13 SAST; `e4383282…58e1`). No new scientific source download, account, correspondence, hub change, merge or deployment.
 - Built: `build_gw.py`, assets in `assets/signals/gw/`, `signals-gw.js` (SRI key `202612050700`), section `#gw` and catalogue 12B live in `signals.html`, `#signals-gw` in `sources.html`. 12A stays not yet assessed.
