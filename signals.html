@@ -404,7 +404,7 @@
           <tr><th scope="row">Strongest point of the processed signal (this display)</th><td>H1 09:50:45.424 UTC; L1 09:50:45.419 UTC</td></tr>
           <tr><th scope="row">Frequency</th><td>Rose from about 35 to 150 Hz over 0.2 s, then the signal faded (detection paper)</td></tr>
           <tr><th scope="row">Strain</th><td>Peak about 1.0 × 10⁻²¹ (detection paper); a pure number, not a sound level</td></tr>
-          <tr><th scope="row">Data</th><td>GWOSC strain release for GWTC-1 (event version GW150914-v3), 4096 samples a second, 32 s per detector; every data-quality check passes and no transient test signal was injected; Livingston carried continuous simulated pulsar signals, far too weak to see here</td></tr>
+          <tr><th scope="row">Data</th><td>GWOSC strain release for GWTC-1 (event version GW150914-v3), 4096 samples a second, 32 s per detector; every data-quality check passes and no transient test signal was injected; Livingston carried continuous simulated pulsar signals, which GWOSC describes as probably too weak to detect</td></tr>
           <tr><th scope="row">Source (inferred)</th><td>GWTC-2.1 values for GW150914, event version GW150914-v4, checked 5 December 2026: black holes of 34.6 (+4.4/−2.6) and 30.0 (+2.9/−4.6) solar masses merged into one of 61.5 (+3.4/−2.9); luminosity distance 470 (+140/−160) megaparsecs; network matched-filter signal-to-noise ratio 26.0 (90% credible intervals)</td></tr>
           <tr><th scope="row">Direction (inferred)</th><td>A long arc of sky, mostly in the southern hemisphere; the 90% credible area was about 600 square degrees in 2016 and is 250 square degrees in GWTC-2.1 (about 0.6% of the sky)</td></tr>
         </tbody></table></div>
@@ -508,7 +508,7 @@ addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.text
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the detector-data viewer ('+w+'). The chart is not shown; the description and tables stay available.'};
 b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgGw){window.__sgGw.open(t0);return}if(s)return;const k=++g;
-b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-gw.js?v=202612050700';s.integrity='sha384-p+cuw0RGozJlluWXqoeIhC4dCbTLgZunEt4q3aRU6VO+tIvXl3Mst9YLCs4PFExj';
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-gw.js?v=202612050915';s.integrity='sha384-fEE1zjiN3H5pLBEs/LTkV+V04VZga10tx4dfsqI6JRX4KiLW9/z7x6RbF7Xq0R5I';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgGw)return f(k,'its code is not usable');g++;window.__sgGw.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});

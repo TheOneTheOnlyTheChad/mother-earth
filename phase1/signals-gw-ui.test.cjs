@@ -39,9 +39,20 @@ const BREAKS = {
   'partial-panel': [["  retire(); clearView(); S.state = 'failed';", "  retire(); S.state = 'failed';"]],
   'draw-failure-ready': [["    catch (e) { throw E('the chart could not be drawn', 'draw'); }", "    catch (e) { /* ignore */ }"]],
   'no-leave-reset': [["  if (S.state === 'idle') return;\n  retire(); clearView();", "  return;\n  retire(); clearView();"]],
-  'grid-gates-panel': [["      S.gs[d] = st; if (ds.every(x => S.gs[x] !== 'loading')) clearTimeout(S.gtm);", "      S.gs[d] = st; if (st !== 'ready' && S.ctl) { fail(gen, 'grid', 'network'); return; } if (ds.every(x => S.gs[x] !== 'loading')) clearTimeout(S.gtm);"]],
+  'grid-gates-panel': [["delete S.gc[d]; S.gs[d] = st;", "delete S.gc[d]; S.gs[d] = st; if (st !== 'ready' && S.ctl) { fail(gen, 'grid', 'network'); return; }"]],
   'grid-unhashed': [["const buf = await readPinned(PINS['grid_' + d], ctl.signal);", "const buf = await (await fetch(DIR + PINS['grid_' + d][0], { signal: ctl.signal })).arrayBuffer();"]],
-  'grid-no-timeout': [["S.gtm = setTimeout(() => { if (gen !== S.gen) return;", "S.gtm = 0 && setTimeout(() => { if (gen !== S.gen) return;"]],
+  'grid-no-timeout': [["j.tm = setTimeout(() => end('failed:timeout'), Math.max(0, dl - performance.now()));", "j.tm = 0;"]],
+  // R1-R4, C1 (GPT preview review, 5 Dec 2026)
+  'readout-same-index': [["if (!(al && d === 'L1')) return sg(wh ? a[i] : a[i] * 1e21);", "if (!(al && d === 'L1')) return sg(wh ? a[i] : a[i] * 1e21); return sg(-a[i]);"]],
+  'readout-no-edge': [["if (f < 0) return 'no sample here", "if (false) return 'no sample here"]],
+  'hide-keeps-job': [["if (S.job) { cancelJob(); note('Stopped loading", "if (false) { cancelJob(); note('Stopped loading"]],
+  'start-ignores-hidden': [["if (document.hidden) return note('Loaded. Press Play to listen.');", ""]],
+  'grid-no-late': [["const late = () => { if (performance.now() > dl) throw E('', 'timeout'); };", "const late = () => {};"]],
+  'audio-no-late': [["if (performance.now() > j.dl) return bad(LATE, 'timeout');\n        if (Math.abs", "if (Math.abs"]],
+  'retry-aborts-sibling': [["const o = S.gc[d]; if (o) { clearTimeout(o.tm); o.ctl.abort(); }", "for (const x in S.gc) { clearTimeout(S.gc[x].tm); S.gc[x].ctl.abort(); }"]],
+  'leave-keeps-grids': [["for (const d in S.gc) { clearTimeout(S.gc[d].tm); S.gc[d].ctl.abort(); } S.gc = {};", "S.gc = {};"]],
+  'ticks-crowded': [["const nar = g.pw < 480;", "const nar = false;"]],
+  'caption-overflows': [["${nar ? '' : ' (GPS 1126259462.4)'}", " (GPS 1126259462.4)"]],
   'grid-no-retry': [["if (st.startsWith('failed:') && !term) {", "if (false) {"]],
   'autoscale-spec': [["const f = (v - 1) / 253 * 4,", "const f = Math.min(4, (v - 1) / 60 * 4),"]],
   'eager-audio': [["  loadGrids(gen, t0);\n", "  loadGrids(gen, t0); setTimeout(() => { if (S.state === 'ready') play(); }, 200);\n"]],
@@ -50,7 +61,7 @@ const BREAKS = {
   'audio-integrity-retries': [["if (S.cs[k] && /^failed:(integrity|decode)/.test(S.cs[k])) return note(", "if (false) return note("]],
   'audio-failure-panel': [["const bad = (why, kind) => { if (!live()) return; cancelJob();", "const bad = (why, kind) => { if (!live()) return; fail(gen, why, kind); cancelJob();"]],
   'no-pause-others': [["function pauseOthers(mine) { for (const a of document.querySelectorAll('audio'))", "function pauseOthers(mine) { for (const a of [])"]],
-  'audio-stale-adopt': [["const live = () => !j.dead && gen === S.gen && S.job === j;", "const live = () => true;"]],
+  'audio-stale-adopt': [["const live = () => !j.dead && gen === S.gen && S.job === j,", "const live = () => true,"]],
   'audio-wrong-duration': [["if (Math.abs(a.duration - 4) > 0.05) return bad(", "if (false) return bad("]],
   'model-default-on': [["S.model = false; S.align = false; S.spec = 'H1'; S.clip = 'H1_orig';", "S.model = true; S.align = false; S.spec = 'H1'; S.clip = 'H1_orig';"], ['<input type="checkbox" id="gw-model">', '<input type="checkbox" id="gw-model" checked>']],
   'model-on-whitened': [["if (!wh && S.model) { const m = V.m[d], q = [];", "if (S.model) { const m = V.m[d], q = [];"]],
@@ -92,11 +103,17 @@ const SER = { H1: { strain_filtered: dec(D.series.H1.strain_filtered), whitened:
 const MOD = { H1: dec(D.model.H1), L1: dec(D.model.L1) }, ST0 = D.series.H1.strain_filtered.t0_gps;
 const PEAK = Math.round((RES.envelope_peak.H1.gps - ST0) / DT);
 const sg = (x, d) => (x < 0 ? '−' : '') + Math.abs(x).toFixed(d);
+// R1 oracle (independent of the module): the aligned L1 trace is the polyline through (ST0 + k·DT + 0.0069 s, −L1[k]); the value under a cursor
+// at displayed time t is that polyline at t, found by searching the shifted sample times; before the first shifted sample there is none.
+const SHIFT_T = SER.L1.whitened.map((_, k) => ST0 + k * DT + 0.0069);
+const alignedL1 = t => { if (t < SHIFT_T[0]) return null; let k = 0; while (k + 1 < N && SHIFT_T[k + 1] <= t) k++;
+  if (k + 1 >= N) return -SER.L1.whitened[k]; const u = (t - SHIFT_T[k]) / (SHIFT_T[k + 1] - SHIFT_T[k]); return -(SER.L1.whitened[k] + (SER.L1.whitened[k + 1] - SER.L1.whitened[k]) * u); };
 const readExp = (i, view = 'strain_filtered', model = false, align = false) => {
-  const t = ST0 + i * DT, rel = t - TE, s = 45.4 + rel, wh = view === 'whitened';
-  const val = d => { const x = SER[d][view][i] * (wh && align && d === 'L1' ? -1 : 1); return wh ? sg(x, 1) + ' σ' : sg(x * 1e21, 2) + ' ×10⁻²¹'; };
+  const t = ST0 + i * DT, rel = t - TE, s = 45.4 + rel, wh = view === 'whitened', al = wh && align;
+  const val = d => { if (al && d === 'L1') { const x = alignedL1(t); return x === null ? 'no sample here (its record starts 6.9 ms later once shifted)' : sg(x, 1) + ' σ'; }
+    const x = SER[d][view][i]; return wh ? sg(x, 1) + ' σ' : sg(x * 1e21, 2) + ' ×10⁻²¹'; };
   let mod = ''; if (!wh && model) mod = ' Model: ' + ['H1', 'L1'].map(d => { const k = Math.round((t - D.model[d].t0_gps) / DT); return k < 0 || k >= D.model[d].n ? d + ' outside the model' : `${d} ${sg(MOD[d][k] * 1e21, 2)} ×10⁻²¹`; }).join('; ') + '.';
-  return `${rel < 0 ? '−' : '+'}${Math.abs(rel).toFixed(4)} s (09:50:${s < 10 ? '0' : ''}${s.toFixed(3)} UTC; GPS ${t.toFixed(4)}), sample ${i + 1} of ${N}. ${wh ? 'Whitened' : 'Filtered strain'}: H1 ${val('H1')}; L1 ${wh && align ? '(inverted) ' : ''}${val('L1')}.${mod}` + (wh ? ' σ here is the quiet-stretch noise level, not the detection significance.' : '');
+  return `${rel < 0 ? '−' : '+'}${Math.abs(rel).toFixed(4)} s (09:50:${s < 10 ? '0' : ''}${s.toFixed(3)} UTC; GPS ${t.toFixed(4)}), sample ${i + 1} of ${N}. ${wh ? 'Whitened' : 'Filtered strain'}: H1 ${val('H1')}; L1 ${al ? `(shifted 6.9 ms, inverted; detector time GPS ${(t - 0.0069).toFixed(4)}, interpolated) ` : ''}${val('L1')}.${mod}` + (wh ? ' σ here is the quiet-stretch noise level, not the detection significance.' : '');
 };
 
 ok('0a module pins equal every committed asset (bytes and sha256)', Object.entries(A).every(([k, v]) => JS.includes(`"${k}":["${v.file}",${v.bytes},"${v.sha256}"]`) && sha256(BYTES[k]) === v.sha256 && BYTES[k].length === v.bytes));
@@ -165,12 +182,12 @@ const panels = p => p.evaluate(() => { const v = document.getElementById('gw-svg
     for (const [name, re] of [['not live', /It is historical data, not a live feed/], ['tags', /Historical replay, 14 September 2015, 09:50:45\.4 UTC · Two detectors · Released data · Not live/],
       ['strain is a pure number', /a pure number of about 10⁻²¹/], ['sensor locations, not the source', /These are where the measurements were made, not where the source is\./], ['no map marker', /there is no map marker for it/],
       ['σ not significance', /that σ is not the detection significance/], ['model is a calculation', /it is a calculation, not a measurement/], ['sound not a recording', /plays detector strain as sound, which is not a recording/],
-      ['D10 wording', /GWTC-2\.1 values for GW150914, event version GW150914-v4, checked 5 December 2026:/], ['L1 CW injections disclosed', /Livingston carried continuous simulated pulsar signals, far too weak to see here/],
+      ['D10 wording', /GWTC-2\.1 values for GW150914, event version GW150914-v4, checked 5 December 2026:/], ['L1 CW injections disclosed, cautiously (C2)', /Livingston carried continuous simulated pulsar signals, which GWOSC describes as probably too weak to detect/],
       ['agreement not identity', /agrees closely with, but is not identical to, the detection paper’s Figure 1/], ['transformed audio labelled', /the “\+400 Hz” clips raise every frequency by 400 Hz to make it easier to hear, and are labelled as transformed/],
       ['calibration quoted as the paper’s', /the detection paper stated an uncertainty below 10% in amplitude and 10° in phase/], ['12A separate', /12A, radio astronomy, is a separate part of this section, not yet assessed/],
       ['credit', /this research has made use of data or software obtained from the Gravitational Wave Open Science Center \(gwosc\.org\), a service of the LIGO Scientific Collaboration, the Virgo Collaboration, and KAGRA\. Data: GWOSC strain release for GWTC-1, doi:10\.7935\/82H3-HH23, licence CC BY 4\.0/]])
       ok('1e wording: ' + name, re.test(txt), name);
-    for (const [name, re] of [['no "latest catalogue"', /latest catalogue/i], ['no "what it sounded like"', /sounded like|recording of the black holes/i], ['no coordinates for the source', /\d+(\.\d+)?° ?[NS],?\s*\d+(\.\d+)?° ?[EW]/], ['no "live feed" claim', /is a live feed|in real time/i]])
+    for (const [name, re] of [['no "latest catalogue"', /latest catalogue/i], ['no "what it sounded like"', /sounded like|recording of the black holes/i], ['no coordinates for the source', /\d+(\.\d+)?° ?[NS],?\s*\d+(\.\d+)?° ?[EW]/], ['no "live feed" claim', /is a live feed|in real time/i], ['no certainty about the injections (C2)', /far too weak to see/]])
       ok('1e wording: ' + name, !re.test(txt), name);
     await p.click('#gw-open'); await settle(p); await gridsSettle(p); const s = await St(p);
     ok('1f ready, one generation, both grids ready, no clip loaded', s.state === 'ready' && s.gen === 1 && s.grids.H1 === 'ready' && s.grids.L1 === 'ready' && Object.keys(s.clips).length === 0, s);
@@ -189,6 +206,7 @@ const panels = p => p.evaluate(() => { const v = document.getElementById('gw-svg
     const Y0f = Math.ceil(Math.max(...['H1', 'L1'].flatMap(d => SER[d].strain_filtered.map(Math.abs))) * 1e21 * 2) / 2 / 1e21;
     ok('2e equal panel heights and one shared scale', G.ps.every(q => q.h === G.ps[0].h && Math.abs(q.y0 - Y0f) < 1e-30), G.ps.map(q => [q.h, q.y0]));
     ok('2f every point at its sample time (T_EVENT reference) and committed value (±0.06 px)', G.ps.every(q => q.tr.every(([x, y], i) => Math.abs(x - X(ST0 + i * DT)) < 0.06 && Math.abs(y - (q.top + (0.5 - SER[q.d].strain_filtered[i] / (2 * Y0f)) * q.h)) < 0.06)));
+    ok('2g2 desktop: nine tick labels, each with its unit', await p.evaluate(() => { const t = [...document.querySelectorAll('#gw-svg .gw-tick')].map(e => e.textContent); return t.length === 9 && t.every(x => / s$/.test(x)); }));
     ok('2g the 0 s gridline is at T_EVENT and the axis says so', await p.evaluate(() => /seconds from 09:50:45\.4 UTC, 14 Sep 2015 \(GPS 1126259462\.4\)/.test(document.getElementById('gw-svg').textContent)));
     // keys
     await p.focus('#gw-svg'); await p.keyboard.press('Home'); ok('2h Home: first sample', (await St(p)).sel === 0 && await p.textContent('#gw-read') === readExp(0));
@@ -214,7 +232,15 @@ const panels = p => p.evaluate(() => { const v = document.getElementById('gw-svg
     const L1p = G.ps[1];
     ok('4d align: L1 drawn 6.9 ms later and inverted; H1 unchanged', L1p.tr.every(([x, y], i) => Math.abs(x - X(ST0 + i * DT + 0.0069)) < 0.06 && Math.abs(y - (L1p.top + (0.5 + SER.L1.whitened[i] / (2 * Y0w)) * L1p.h)) < 0.06)
       && G.ps[0].tr.every(([x], i) => Math.abs(x - X(ST0 + i * DT)) < 0.06));
-    ok('4e align readout says inverted', await p.textContent('#gw-read') === readExp(sel, 'whitened', false, true));
+    ok('4e align readout says shifted and inverted, at the cursor’s displayed time', await p.textContent('#gw-read') === readExp(sel, 'whitened', false, true), [await p.textContent('#gw-read'), readExp(sel, 'whitened', false, true)]);
+    ok('4f oracle check: at sample 1280 the shifted, inverted L1 trace reads −4.86262526085047 σ (GPT’s independent value)', Math.abs(alignedL1(ST0 + 1280 * DT) - (-4.86262526085047)) < 1e-9, alignedL1(ST0 + 1280 * DT));
+    const goto = async i => { await p.focus('#gw-svg'); await p.keyboard.press('Home'); for (let j = 0; j < Math.floor(i / 41); j++) await p.keyboard.press('PageUp'); for (let j = 0; j < i % 41; j++) await p.keyboard.press('ArrowRight'); };
+    for (const i of [0, 14, 15, 16, 900, 1280, N - 1]) { await goto(i);
+      ok(`4g aligned readout at sample ${i} equals the shifted trace at the cursor${i <= 14 ? ' (no L1 sample yet: unavailable, not wrapped or zero)' : ''}`, await p.textContent('#gw-read') === readExp(i, 'whitened', false, true), [await p.textContent('#gw-read'), readExp(i, 'whitened', false, true)]); }
+    await goto(1280); ok('4h at sample 1280 the aligned readout shows −4.9 σ at detector time GPS 1126259462.4181, not the same-index +1.4 σ', /L1 \(shifted 6\.9 ms, inverted; detector time GPS 1126259462\.4181, interpolated\) −4\.9 σ\./.test(await p.textContent('#gw-read')), await p.textContent('#gw-read'));
+    await p.uncheck('#gw-align');
+    for (const i of [0, 14, 1280]) { await goto(i); ok(`4i unaligned whitened at sample ${i}: same-time values, no shift wording`, await p.textContent('#gw-read') === readExp(i, 'whitened') && !/shifted/.test(await p.textContent('#gw-read'))); }
+    await goto(sel); await p.check('#gw-align');
     await p.uncheck('#gw-align'); await p.check('input[name=gw-view][value=strain_filtered]');
     // 5. spectrogram: fixed scale, codes from the committed PNG
     const spec = await p.evaluate(() => { const c = document.getElementById('gw-spec'), d = c.getContext('2d').getImageData(0, 0, 615, 32).data; let white = 0; for (let i = 0; i < d.length; i += 4) if (d[i] === 255 && d[i + 1] === 255 && d[i + 2] === 255) white++; return { d: c.dataset.d, white, px: [d[0], d[1], d[2]] }; });
@@ -314,8 +340,9 @@ const panels = p => p.evaluate(() => { const v = document.getElementById('gw-svg
     ok('13d grid HTTP 503: local network failure with a retry button; panel ready', s.state === 'ready' && s.grids.H1 === 'failed:network' && !!(await p.$('#gw-sretry')), s);
     if (await p.$('#gw-sretry')) { await p.click('#gw-sretry'); await gridsSettle(p); await p.waitForTimeout(200); ok('13e retry loads the grid; only the failed one refetched', (await St(p)).grids.H1 === 'ready' && log.a.grid_H1 === 2 && log.a.grid_L1 === 1, [await St(p), log.a]); }
     else ok('13e retry loads the grid; only the failed one refetched', false); await b.close(); }
-  { const { b, p } = await page({ delay: { grid_L1: 16500 } }); await p.click('#gw-open'); await settle(p); const s0 = await St(p); await gridsSettle(p); const s = await St(p);
-    ok('13f slow grid: panel ready without waiting; that grid times out locally at the deadline (retry offered)', s0.state === 'ready' && s.state === 'ready' && s.grids.L1 === 'failed:timeout' && s.grids.H1 === 'ready', [s0.grids, s.grids]); await b.close(); }
+  { const { b, p, log } = await page({ delay: { grid_L1: 16500 } }); await p.click('#gw-open'); await settle(p); const s0 = await St(p); await gridsSettle(p); const s = await St(p);
+    ok('13f slow grid: panel ready without waiting; that grid times out locally at the deadline (retry offered)', s0.state === 'ready' && s.state === 'ready' && s.grids.L1 === 'failed:timeout' && s.grids.H1 === 'ready', [s0.grids, s.grids]);
+    ok('13g the watchdog cancels the slow grid’s request at the deadline (does not wait for it)', log.failed.some(([f, e]) => f === A.grid_L1.file && /ABORTED/.test(e || '')), log.failed); await b.close(); }
   // 14. audio fails locally
   { const { b, p } = await page({ tamper: ['H1_orig'] }); await p.click('#gw-open'); await settle(p); await clip(p, 'H1_orig'); await clipSettle(p, 'H1_orig'); const s = await St(p);
     ok('14a tampered clip: local integrity failure; panel ready; no audio element; the same file would fail again', s.state === 'ready' && s.clips.H1_orig === 'failed:integrity' && s.urls === 0
@@ -359,10 +386,85 @@ const panels = p => p.evaluate(() => { const v = document.getElementById('gw-svg
   { const { b, p, log } = await page({ delay: { data: 1200 } }); await p.click('#gw-open'); await p.waitForTimeout(200); await p.evaluate(() => window.__sgGw.open(performance.now())); await settle(p); const s = await St(p);
     ok('16f a second Open cancels the first: ready once, generation 2, the first request aborted', s.state === 'ready' && s.gen === 2 && log.failed.some(([f, e]) => f === A.data.file && /ABORTED/.test(e || '')), [s, log.failed]); await b.close(); }
   // 17. narrow screen; reduced motion; no canvas
-  { const { b, p } = await page({ w: 390 }); await p.click('#gw-open'); await settle(p); ok('17a no horizontal overflow at 390 px', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); await b.close(); }
+  { const { b, p } = await page({ w: 390 }); await p.click('#gw-open'); await settle(p); ok('17a no horizontal overflow at 390 px', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    ok('17c 390 px: five tick labels (every 0.2 s), unit in the axis caption; readout keeps full precision (C1)', await p.evaluate(() => { const t = [...document.querySelectorAll('#gw-svg .gw-tick')].map(e => e.textContent); return t.join() === '−0.6,−0.4,−0.2,0,+0.2'; })
+      && await p.textContent('#gw-read') === readExp(PEAK));
+    const fit = await p.evaluate(() => { const v = document.getElementById('gw-svg').viewBox.baseVal.width; return [...document.querySelectorAll('#gw-svg text')].map(t => { const b = t.getBBox(); return [t.textContent, Math.round(b.x), Math.round(b.x + b.width), v]; }).filter(([, l, r, w]) => l < 0 || r > w); });
+    ok('17d 390 px: every chart label, including the axis caption, fits inside the chart (C1)', fit.length === 0, fit); await b.close(); }
   { const init = "HTMLCanvasElement.prototype.getContext = function () { return null; };";
     const { b, p } = await page({ init }); await p.click('#gw-open'); await settle(p); await gridsSettle(p).catch(() => {}); const s = await St(p);
     ok('17b no 2D canvas: the panel still opens (SVG chart), the spectrogram says it cannot be drawn', s.state === 'ready' && /can’t be drawn in this browser/.test(await p.textContent('#gw-smsg')), [s, await p.textContent('#gw-smsg')]); await b.close(); }
+
+  // 18. R2: hidden page. Visibility is simulated (document.hidden and visibilitychange), play() calls are logged with the hidden state, and
+  //     canplay can be held so the decode stage is pending when the page hides.
+  const HIDE = `(() => { let hid = false; Object.defineProperty(Document.prototype, 'hidden', { get() { return hid; }, configurable: true });
+    Object.defineProperty(Document.prototype, 'visibilityState', { get() { return hid ? 'hidden' : 'visible'; }, configurable: true });
+    window.__hide = (h, ev = true) => { hid = h; if (ev) document.dispatchEvent(new Event('visibilitychange')); };
+    window.__plays = []; const pl = HTMLMediaElement.prototype.play; HTMLMediaElement.prototype.play = function () { window.__plays.push(document.hidden); return pl.call(this); };
+    Object.defineProperty(HTMLMediaElement.prototype, 'oncanplay', { configurable: true, get() { return this.__cp || null; }, set(fn) { this.__cp = fn;
+      if (!this.__w) { this.__w = 1; this.addEventListener('canplay', ev => { const f = this.__cp; if (!f) return; if (window.__holdCp) window.__held = () => f.call(this, ev); else f.call(this, ev); }); } } }); })();`;
+  const hiddenPlays = p => p.evaluate(() => window.__plays.filter(Boolean).length);
+  { const { b, p, log } = await page({ init: HIDE, delay: { H1_orig: 1500 } }); try { await p.click('#gw-open'); await settle(p); await clip(p, 'H1_orig'); await p.waitForTimeout(300);
+    await p.evaluate(() => window.__hide(true)); await p.waitForTimeout(2200); const s = await St(p);
+    ok('18a hidden while the clip is being fetched: the job is cancelled, nothing adopted or played, the chart stays', !s.job && s.clips.H1_orig === 'none' && s.state === 'ready' && await p.evaluate(() => document.querySelectorAll('#gw audio').length === 0)
+      && await hiddenPlays(p) === 0 && /Stopped loading because the page was hidden/.test(await p.textContent('#gw-pmsg')) && log.failed.some(([f, e]) => f === A.H1_orig.file && /ABORTED/.test(e || '')), [s, log.failed]);
+    await p.evaluate(() => window.__hide(false)); await p.waitForTimeout(600);
+    ok('18b visible again: nothing starts by itself', (await playing(p)).every(a => a.paused) && log.a.H1_orig === 1);
+    await p.click('#gw-play'); await clipSettle(p, 'H1_orig'); await p.waitForTimeout(300);
+    ok('18c Play again loads and plays it', (await St(p)).clips.H1_orig === 'ready' && (await playing(p)).some(a => !a.paused) && await hiddenPlays(p) === 0);
+  } catch (e) { ok('18a-c block completed', false, String(e.message).slice(0, 200)); } await b.close(); }
+  { const { b, p } = await page({ init: HIDE }); try { await p.click('#gw-open'); await settle(p); await p.evaluate(() => { window.__holdCp = true; }); await clip(p, 'L1_orig');
+    await p.waitForFunction(() => window.__held, null, { timeout: 10000 }); await p.evaluate(() => window.__hide(true)); await p.evaluate(() => window.__held()); await p.waitForTimeout(500); const s = await St(p);
+    ok('18d hidden while the fetched clip is decoding: cancelled; the late canplay adopts and plays nothing', !s.job && s.clips.L1_orig === 'none' && s.urls === 0 && await hiddenPlays(p) === 0 && await p.evaluate(() => document.querySelectorAll('#gw audio').length === 0), s);
+  } catch (e) { ok('18d block completed', false, String(e.message).slice(0, 200)); } await b.close(); }
+  { const { b, p } = await page({ init: HIDE }); try { await p.click('#gw-open'); await settle(p); await p.evaluate(() => { window.__holdCp = true; }); await clip(p, 'H1_ssb400');
+    await p.waitForFunction(() => window.__held, null, { timeout: 10000 }); await p.evaluate(() => window.__hide(true, false)); await p.evaluate(() => window.__held()); await p.waitForTimeout(500);
+    ok('18e start guard: a clip adopted while the page is hidden (no event delivered) is not started; it asks for Play', (await St(p)).clips.H1_ssb400 === 'ready' && await hiddenPlays(p) === 0 && (await playing(p)).every(a => a.paused)
+      && /Loaded\. Press Play to listen\./.test(await p.textContent('#gw-pmsg')));
+    await p.evaluate(() => window.__hide(false, false)); await p.waitForTimeout(400); ok('18f visible again: still not playing until Play', (await playing(p)).every(a => a.paused));
+    await p.click('#gw-play'); await p.waitForTimeout(300); ok('18g Play starts it', (await playing(p)).some(a => !a.paused));
+    await p.evaluate(() => window.__hide(true)); await p.waitForTimeout(200);
+    ok('18h positive control: a playing clip pauses when the page hides, and does not resume when visible', (await playing(p)).every(a => a.paused) && (await p.evaluate(() => window.__hide(false)), await p.waitForTimeout(300), (await playing(p)).every(a => a.paused)));
+  } catch (e) { ok('18e-h block completed', false, String(e.message).slice(0, 200)); } await b.close(); }
+
+  // 19. R3: absolute deadlines for grids and clips, checked after each asynchronous stage. Watchdog timers of 5 s or more are held back
+  //     (deferred delivery), the page clock is advanced after the panel is ready, and bitmap/canplay completion is released before any watchdog.
+  const DEFER = `(() => { const st = window.setTimeout.bind(window), ct = window.clearTimeout.bind(window), held = new Map(); let id = 1e9;
+    window.setTimeout = (f, ms, ...a) => { if (ms >= 5000) { held.set(++id, () => f(...a)); return id; } return st(f, ms, ...a); };
+    window.clearTimeout = x => { if (!held.delete(x)) ct(x); };   // a cleared timer never fires, held or not
+    Object.defineProperty(window, '__dogs', { get() { const fs = [...held.values()]; held.clear(); return fs; } });
+    const pn = performance.now.bind(performance); window.__off = 0; performance.now = () => pn() + window.__off;
+    window.__bm = []; window.__closed = 0; const cib = window.createImageBitmap.bind(window); window.createImageBitmap = async (...a) => { const r = await cib(...a); const c = r.close.bind(r); r.close = () => { window.__closed++; c(); }; if (window.__holdBm) await new Promise(z => window.__bm.push(z)); return r; }; })();`;
+  for (const [off, inside] of [[20000, false], [14000, true]]) {
+    const { b, p } = await page({ init: DEFER }); try { await p.evaluate(() => { window.__holdBm = true; }); await p.click('#gw-open'); await settle(p);
+      await p.waitForFunction(() => window.__bm.length === 2, null, { timeout: 10000 }); await p.evaluate(o => { window.__off = o; window.__bm.forEach(z => z()); }, off); await gridsSettle(p); await p.waitForTimeout(200);
+      const s = await St(p), closed = await p.evaluate(() => window.__closed);
+      if (inside) ok('19b grids completing just inside the deadline (14 s) are drawn', s.grids.H1 === 'ready' && s.grids.L1 === 'ready' && s.state === 'ready', s.grids);
+      else { ok('19a grids completing after the deadline (20 s), before the deferred watchdog: local retryable timeout, bitmaps closed, panel stays ready', s.grids.H1 === 'failed:timeout' && s.grids.L1 === 'failed:timeout'
+          && closed === 2 && s.state === 'ready' && !!(await p.$('#gw-sretry')) && await p.evaluate(() => document.getElementById('gw-spec').dataset.d === undefined), [s, closed]);
+        await p.evaluate(() => window.__dogs.forEach(f => f())); await p.waitForTimeout(200);
+        ok('19a2 the late watchdog changes nothing', JSON.stringify((await St(p)).grids) === JSON.stringify(s.grids));
+        await p.evaluate(() => { window.__holdBm = false; }); await p.click('#gw-sretry'); await gridsSettle(p); ok('19a3 retry with a fresh deadline draws both', Object.values((await St(p)).grids).every(x => x === 'ready'), (await St(p)).grids); }
+    } catch (e) { ok(`19 grids ${off} block completed`, false, String(e.message).slice(0, 200)); } await b.close();
+    const c = await page({ init: DEFER + HIDE }); try { await c.p.click('#gw-open'); await settle(c.p); await c.p.evaluate(() => { window.__holdCp = true; }); await clip(c.p, 'L1_orig');
+      await c.p.waitForFunction(() => window.__held, null, { timeout: 10000 }); await c.p.evaluate(o => { window.__off = o; window.__held(); }, off); await c.p.waitForTimeout(400); const s = await St(c.p), au = await playing(c.p);
+      if (inside) ok('19d clip ready just inside its deadline (14 s): adopted and playing', s.clips.L1_orig === 'ready' && au.some(a => !a.paused), [s.clips, au]);
+      else { ok('19c clip ready after its deadline (20 s), before the deferred watchdog: local timeout; element and URL released; nothing played; chart stays', s.clips.L1_orig === 'failed:timeout' && !s.job && s.urls === 0 && au.length === 0
+          && await c.p.evaluate(() => window.__plays.length === 0) && s.state === 'ready' && /took longer than 15 seconds\)\. Press Play to try again/.test(await c.p.textContent('#gw-pmsg')), [s, au]);
+        await c.p.evaluate(() => window.__dogs.forEach(f => f())); await c.p.waitForTimeout(200); ok('19c2 the late watchdog changes nothing', (await St(c.p)).clips.L1_orig === 'failed:timeout' && (await playing(c.p)).length === 0); }
+    } catch (e) { ok(`19 clip ${off} block completed`, false, String(e.message).slice(0, 200)); } await c.b.close(); }
+
+  // 20. R4: a grid retry owns only its own slot; leaving cancels every outstanding grid request
+  { const { b, p, log } = await page({ http: { grid_H1: 503 }, httpOnce: true, delay: { grid_L1: 3000 } }); try { await p.click('#gw-open'); await settle(p);
+    await p.waitForFunction(() => window.__sgGwState.grids.H1 === 'failed:network', null, { timeout: 10000 }); const s0 = await St(p); await p.click('#gw-sretry'); await gridsSettle(p); await p.waitForTimeout(200); const s = await St(p);
+    ok('20a H1 failed while L1 still loading; retrying H1 leaves L1’s request alone: both ready, L1 fetched once, no fabricated L1 error', s0.grids.L1 === 'loading' && s.grids.H1 === 'ready' && s.grids.L1 === 'ready'
+      && log.a.grid_H1 === 2 && log.a.grid_L1 === 1 && !log.failed.some(([f]) => f === A.grid_L1.file), [s0.grids, s.grids, log.a, log.failed]);
+  } catch (e) { ok('20a block completed', false, String(e.message).slice(0, 200)); } await b.close(); }
+  { const { b, p, log } = await page({ http: { grid_H1: 503 }, httpOnce: true, delay: { grid_H1: 3000, grid_L1: 4000 } }); try { await p.click('#gw-open'); await settle(p);
+    await p.waitForFunction(() => window.__sgGwState.grids.H1 === 'failed:network', null, { timeout: 10000 }); await p.click('#gw-sretry'); await p.waitForTimeout(300); await leave(p); await p.waitForTimeout(4500); const s = await St(p);
+    ok('20b leaving with an H1 retry and the first L1 request both in flight cancels both; nothing is adopted', s.state === 'idle' && s.grids.H1 === 'none' && s.grids.L1 === 'none'
+      && [A.grid_H1.file, A.grid_L1.file].every(f => log.failed.some(([x, e]) => x === f && /ABORTED/.test(e || ''))), [s, log.failed]);
+  } catch (e) { ok('20b block completed', false, String(e.message).slice(0, 200)); } await b.close(); }
 
   console.log(`signals-gw-ui: ${pass} passed, ${fail} failed${BREAK ? ' (BREAK ' + BREAK + ')' : ''}`);
   process.exit(fail ? 1 : 0);

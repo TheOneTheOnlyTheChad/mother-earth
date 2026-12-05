@@ -21,7 +21,7 @@ const CLIP = { H1_orig: ['H1', 'none', 'H1 (Hanford), original pitch and speed',
   H1_ssb400: ['H1', 'ssb+400Hz', 'H1, every frequency raised by 400 Hz (transformed)', '35–350 Hz heard as 435–750 Hz; timing unchanged'],
   L1_ssb400: ['L1', 'ssb+400Hz', 'L1, every frequency raised by 400 Hz (transformed)', '35–350 Hz heard as 435–750 Hz; timing unchanged'] };
 const S = { state: 'idle', why: '', kind: '', gen: 0, ctl: null, V: null, sel: 0, view: 'strain_filtered', model: false, align: false, spec: 'H1',
-  gs: { H1: 'none', L1: 'none' }, gctl: null, gtm: 0, codes: {}, clip: 'H1_orig', el: {}, cs: {}, job: null, urls: [] };
+  gs: { H1: 'none', L1: 'none' }, gc: {}, codes: {}, clip: 'H1_orig', el: {}, cs: {}, job: null, urls: [] };
 window.__sgGwState = Object.freeze({ get state() { return S.state; }, get why() { return S.why; }, get kind() { return S.kind; }, get gen() { return S.gen; },
   get sel() { return S.sel; }, get view() { return S.view; }, get model() { return S.model; }, get align() { return S.align; }, get spec() { return S.spec; },
   get grids() { return { ...S.gs }; }, get clips() { return { ...S.cs }; }, get urls() { return S.urls.length; }, get job() { return !!S.job; } });
@@ -95,7 +95,7 @@ async function readPinned(pin, signal) {
 function dropEl(a) { if (!a) return; try { a.pause(); } catch (e) { /* ignore */ } a.removeAttribute('src'); try { a.load(); } catch (e) { /* ignore */ } a.remove(); }
 function cancelJob() { const j = S.job; if (!j) return; S.job = null; j.dead = true; clearTimeout(j.tm); j.ctl.abort(); dropEl(j.el); if (j.url) { URL.revokeObjectURL(j.url); S.urls = S.urls.filter(x => x !== j.url); } if (S.cs[j.k] === 'loading') S.cs[j.k] = 'none'; }
 function retire() {
-  S.gen++; if (S.ctl) { S.ctl.abort(); S.ctl = null; } if (S.gctl) { S.gctl.abort(); S.gctl = null; } clearTimeout(S.gtm); cancelJob();
+  S.gen++; if (S.ctl) { S.ctl.abort(); S.ctl = null; } for (const d in S.gc) { clearTimeout(S.gc[d].tm); S.gc[d].ctl.abort(); } S.gc = {}; cancelJob();
   for (const k in S.el) dropEl(S.el[k]); S.el = {}; for (const u of S.urls) URL.revokeObjectURL(u); S.urls = [];
   S.gs = { H1: 'none', L1: 'none' }; S.codes = {}; S.cs = {};
 }
@@ -137,30 +137,32 @@ async function open(t0) {
   }
 }
 
-// ---------- grids: alongside the data, same generation and deadline; failures stay local
+// ---------- grids: alongside the data; one job per grid (own controller, timer and absolute deadline); failures stay local
 function loadGrids(gen, t0, only) {
-  const ds = only || ['H1', 'L1'], ctl = new AbortController(); if (S.gctl) S.gctl.abort(); S.gctl = ctl; clearTimeout(S.gtm);
-  S.gtm = setTimeout(() => { if (gen !== S.gen) return; for (const d of ds) if (S.gs[d] === 'loading') S.gs[d] = 'failed:timeout'; ctl.abort(); drawSpec(); }, Math.max(0, MS - (performance.now() - t0)));
-  for (const d of ds) {
+  for (const d of only || ['H1', 'L1']) {
+    const o = S.gc[d]; if (o) { clearTimeout(o.tm); o.ctl.abort(); }
+    const ctl = new AbortController(), dl = t0 + MS, j = S.gc[d] = { ctl, tm: 0 }, mine = () => gen === S.gen && S.gc[d] === j;
+    const late = () => { if (performance.now() > dl) throw E('', 'timeout'); };
+    const end = st => { if (!mine()) return; clearTimeout(j.tm); ctl.abort(); delete S.gc[d]; S.gs[d] = st;
+      try { drawSpec(); } catch (e) { S.gs[d] = 'failed:draw'; drawSpec(); } };
+    j.tm = setTimeout(() => end('failed:timeout'), Math.max(0, dl - performance.now()));
     S.gs[d] = 'loading';
     (async () => {
       let st;
       try {
         const buf = await readPinned(PINS['grid_' + d], ctl.signal);
-        if (gen !== S.gen) return;
-        let bm; try { bm = await createImageBitmap(new Blob([buf], { type: 'image/png' })); } catch (e) { throw E('the picture could not be decoded', 'decode'); }
+        if (!mine()) return; late();
+        let bm; try { bm = await createImageBitmap(new Blob([buf], { type: 'image/png' })); } catch (e) { throw E('', 'decode'); }
         try {
-          if (gen !== S.gen) return;
-          if (bm.width !== 615 || bm.height !== 32) throw E('the picture has unexpected dimensions', 'decode');
+          if (!mine()) return; late();
+          if (bm.width !== 615 || bm.height !== 32) throw E('', 'decode');
           const c = document.createElement('canvas'); c.width = 615; c.height = 32; const cx = c.getContext('2d'); cx.drawImage(bm, 0, 0);
           const p = cx.getImageData(0, 0, 615, 32).data, out = new Uint8Array(615 * 32);
-          for (let i = 0; i < out.length; i++) { const r = p[4 * i]; if (p[4 * i + 1] !== r || p[4 * i + 2] !== r || p[4 * i + 3] !== 255) throw E('the picture is not a code grid', 'decode'); out[i] = r; }
-          S.codes[d] = out; st = 'ready';
+          for (let i = 0; i < out.length; i++) { const r = p[4 * i]; if (p[4 * i + 1] !== r || p[4 * i + 2] !== r || p[4 * i + 3] !== 255) throw E('', 'decode'); out[i] = r; }
+          late(); S.codes[d] = out; st = 'ready';
         } finally { bm.close(); }
-      } catch (e) { if (gen !== S.gen || S.gs[d] !== 'loading') return; st = 'failed:' + (e.kind || 'network'); }
-      if (gen !== S.gen || S.gs[d] !== 'loading') return;
-      S.gs[d] = st; if (ds.every(x => S.gs[x] !== 'loading')) clearTimeout(S.gtm);
-      try { drawSpec(); } catch (e) { S.gs[d] = 'failed:draw'; drawSpec(); }
+      } catch (e) { st = 'failed:' + (e.kind || 'network'); }
+      end(st);
     })();
   }
 }
@@ -213,8 +215,10 @@ function draw() {
       out.push(`<polyline class="gw-model" points="${q.join(' ')}" fill="none" stroke="#c38fe8" stroke-width="1.5" stroke-dasharray="4 3"/>`); }
     out.push(`<text x="${g.L + 6}" y="${top + 14}">${d === 'H1' ? 'H1 Hanford' : 'L1 Livingston' + (flip ? ' (shifted 6.9 ms later, inverted)' : '')}, ${wh ? 'σ' : 'strain ×10⁻²¹'}</text></g>`);
   });
-  for (let k = -6; k <= 2; k++) { const x = X(TE + k / 10); out.push(`<line x1="${f1(x)}" x2="${f1(x)}" y1="${g.T}" y2="${yb}" stroke="${k ? '#161d27' : '#2a3442'}"/><text x="${f1(x)}" y="${yb + 14}" text-anchor="${k === -6 ? 'start' : k === 2 ? 'end' : 'middle'}">${k ? (k > 0 ? '+' : '−') + Math.abs(k / 10).toFixed(1) : '0'} s</text>`); }
-  out.push(`<text x="${g.L}" y="${yb + 28}">seconds from 09:50:45.4 UTC, 14 Sep 2015 (GPS 1126259462.4)</text><line id="gw-cur" x1="0" x2="0" y1="${g.T}" y2="${yb}" stroke="#d8dee6" stroke-dasharray="3 3"/>`);
+  const nar = g.pw < 480;
+  for (let k = -6; k <= 2; k++) { const x = X(TE + k / 10); out.push(`<line x1="${f1(x)}" x2="${f1(x)}" y1="${g.T}" y2="${yb}" stroke="${k ? '#161d27' : '#2a3442'}"/>`);
+    if (!nar || k % 2 === 0) out.push(`<text class="gw-tick" x="${f1(x)}" y="${yb + 14}" text-anchor="${k === -6 ? 'start' : k === 2 ? 'end' : 'middle'}">${k ? (k > 0 ? '+' : '−') + Math.abs(k / 10).toFixed(1) : '0'}${nar ? '' : ' s'}</text>`); }
+  out.push(`<text x="${g.L}" y="${yb + 28}">seconds from 09:50:45.4 UTC, 14 Sep 2015${nar ? '' : ' (GPS 1126259462.4)'}</text><line id="gw-cur" x1="0" x2="0" y1="${g.T}" y2="${yb}" stroke="#d8dee6" stroke-dasharray="3 3"/>`);
   svg.innerHTML = out.join(''); select(S.sel);
 }
 const COL = [[68, 1, 84], [59, 82, 139], [33, 145, 140], [94, 201, 98], [253, 231, 37]];
@@ -240,9 +244,12 @@ function drawSpec() {
 const utc = t => { const s = 45.4 + (t - TE); return `09:50:${s < 10 ? '0' : ''}${s.toFixed(3)} UTC`; };
 function readout() {
   const V = S.V, i = S.sel, t = ST0 + i * DT, wh = S.view === 'whitened', rel = t - TE;
-  const val = d => { const x = V.s[d][S.view][i] * (wh && S.align && d === 'L1' ? -1 : 1); return wh ? (x < 0 ? '−' : '') + Math.abs(x).toFixed(1) + ' σ' : (x < 0 ? '−' : '') + Math.abs(x * 1e21).toFixed(2) + ' ×10⁻²¹'; };
+  const al = wh && S.align, f = i - 0.0069 / DT, sg = x => (x < 0 ? '−' : '') + Math.abs(x).toFixed(wh ? 1 : 2) + (wh ? ' σ' : ' ×10⁻²¹');
+  const val = d => { const a = V.s[d][S.view]; if (!(al && d === 'L1')) return sg(wh ? a[i] : a[i] * 1e21);
+    if (f < 0) return 'no sample here (its record starts 6.9 ms later once shifted)';
+    const k = Math.floor(f), u = f - k; return sg(-(a[k] + (k + 1 < N ? (a[k + 1] - a[k]) * u : 0))); };
   let mod = ''; if (!wh && S.model) mod = ' Model: ' + ['H1', 'L1'].map(d => { const m = V.m[d], k = Math.round((t - m.t0) / DT); return k < 0 || k >= m.v.length ? d + ' outside the model' : `${d} ${(m.v[k] < 0 ? '−' : '') + Math.abs(m.v[k] * 1e21).toFixed(2)} ×10⁻²¹`; }).join('; ') + '.';
-  $('gw-read').textContent = `${rel < 0 ? '−' : '+'}${Math.abs(rel).toFixed(4)} s (${utc(t)}; GPS ${t.toFixed(4)}), sample ${i + 1} of ${N}. ${wh ? 'Whitened' : 'Filtered strain'}: H1 ${val('H1')}; L1 ${wh && S.align ? '(inverted) ' : ''}${val('L1')}.${mod}`
+  $('gw-read').textContent = `${rel < 0 ? '−' : '+'}${Math.abs(rel).toFixed(4)} s (${utc(t)}; GPS ${t.toFixed(4)}), sample ${i + 1} of ${N}. ${wh ? 'Whitened' : 'Filtered strain'}: H1 ${val('H1')}; L1 ${al ? `(shifted 6.9 ms, inverted; detector time GPS ${(t - 0.0069).toFixed(4)}, interpolated) ` : ''}${val('L1')}.${mod}`
     + (wh ? ' σ here is the quiet-stretch noise level, not the detection significance.' : '');
 }
 function select(i) {
@@ -258,26 +265,27 @@ function onPointer(ev) { const b = $('gw-svg').getBoundingClientRect(), g = S.g,
 function note(msg) { const k = S.clip; $('gw-pmsg').textContent = msg || `${CLIP[k][2]}: ${CLIP[k][3]}. 4 s around the merger; detector strain rendered as sound, not a recording.`; }
 function pauseOthers(mine) { for (const a of document.querySelectorAll('audio')) if (a !== mine && !a.paused) { try { a.pause(); } catch (e) { /* ignore */ } } }
 document.addEventListener('play', ev => { for (const k in S.el) { const a = S.el[k]; if (ev.target !== a && !a.paused) { a.pause(); note('Paused because another recording started.'); } } }, true);
-function start(k) { const a = S.el[k]; pauseOthers(a); a.volume = +$('gw-vol').value; a.currentTime = 0; $('gw-stop').disabled = false;
+function start(k) { const a = S.el[k]; if (document.hidden) return note('Loaded. Press Play to listen.'); pauseOthers(a); a.volume = +$('gw-vol').value; a.currentTime = 0; $('gw-stop').disabled = false;
   const p = a.play(); note(`Playing: ${CLIP[k][2]} (${CLIP[k][3]}).`); if (p && p.catch) p.catch(e => note(`Loaded. The browser needs another press (${e && e.name || 'blocked'}): press Play again.`)); }
 function play() {
   if (S.state !== 'ready') return; const k = S.clip;
   if (S.el[k]) return start(k);
   if (S.cs[k] && /^failed:(integrity|decode)/.test(S.cs[k])) return note(`This clip is unavailable (${S.cs[k].slice(7)}); the same file would fail again. The chart and tables hold the observation.`);
   if (S.job) return;
-  const gen = S.gen, ctl = new AbortController(), j = { k, ctl, dead: false, el: null, url: null, tm: 0 }; S.job = j; S.cs[k] = 'loading';
+  const gen = S.gen, ctl = new AbortController(), j = { k, ctl, dead: false, el: null, url: null, tm: 0, dl: performance.now() + MS }; S.job = j; S.cs[k] = 'loading';
   note(`Loading ${CLIP[k][2]} (about ${Math.round(PINS[k][1] / 1000)} KB)…`);
-  const live = () => !j.dead && gen === S.gen && S.job === j;
+  const live = () => !j.dead && gen === S.gen && S.job === j, LATE = 'it took longer than 15 seconds';
   const bad = (why, kind) => { if (!live()) return; cancelJob(); S.cs[k] = 'failed:' + kind; note(`Sound unavailable (${why}).` + (/integrity|decode/.test(kind) ? ' The same file would fail again.' : ' Press Play to try again.')); };
-  j.tm = setTimeout(() => bad('it took longer than 15 seconds', 'timeout'), MS);
+  j.tm = setTimeout(() => bad(LATE, 'timeout'), MS);
   (async () => {
     try {
-      const buf = await readPinned(PINS[k], ctl.signal); if (!live()) return;
+      const buf = await readPinned(PINS[k], ctl.signal); if (!live()) return; if (performance.now() > j.dl) return bad(LATE, 'timeout');
       const a = document.createElement('audio');
       if (!a.canPlayType || !a.canPlayType('audio/flac')) return bad('this browser does not play FLAC', 'decode');
       const u = URL.createObjectURL(new Blob([buf], { type: 'audio/flac' })); j.url = u; j.el = a; S.urls.push(u);
       a.preload = 'auto'; a.hidden = true;
       a.oncanplay = () => { if (!live()) return; a.oncanplay = a.onerror = null;
+        if (performance.now() > j.dl) return bad(LATE, 'timeout');
         if (Math.abs(a.duration - 4) > 0.05) return bad('the decoded sound has an unexpected length', 'decode');
         clearTimeout(j.tm); S.el[k] = a; S.cs[k] = 'ready'; j.el = null; j.url = null; S.job = null;
         a.addEventListener('ended', () => note()); if (S.clip === k) start(k); };
@@ -287,7 +295,9 @@ function play() {
   })();
 }
 function stop() { const a = S.el[S.clip]; if (!a) return; a.pause(); a.currentTime = 0; note('Stopped.'); }
-document.addEventListener('visibilitychange', () => { if (document.hidden) for (const k in S.el) if (!S.el[k].paused) { S.el[k].pause(); note('Paused because the page was hidden. Press Play to continue.'); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) return;
+  if (S.job) { cancelJob(); note('Stopped loading because the page was hidden. Press Play to load it.'); }
+  for (const k in S.el) if (!S.el[k].paused) { S.el[k].pause(); note('Paused because the page was hidden. Press Play to continue.'); } });
 addEventListener('pagehide', () => {   // leave nothing that looks ready: release everything, offer a working Open again
   if (S.state === 'idle') return;
   retire(); clearView(); S.state = 'idle'; S.why = ''; S.kind = '';

@@ -1,0 +1,15 @@
+Affected shared Signals suites, revision r1, 08:47 UTC, Chromium 158.0.8127.88
+== signals-ui
+signals-ui: 66 passed, 0 failed
+== signals-sound-ui
+signals-sound-ui: 86 passed, 0 failed
+== signals-nav
+signals-nav: 3886 passed, 0 failed
+== signals-solar-ui
+signals-solar-ui: 76 passed, 0 failed
+== signals-animals-ui
+FAIL 19b signals.html grows by ≤ 3,500 B (shell + loader) 9123
+signals-animals-ui: 107 passed, 1 failed
+== signals-magnetic-ui (retained Hermanus files staged from the Mac)
+signals-magnetic-ui: 110 passed, 0 failed
+Animals 19b: historical page-growth gate; disclosed, not raised.

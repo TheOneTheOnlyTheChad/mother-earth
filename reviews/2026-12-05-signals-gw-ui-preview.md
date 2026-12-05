@@ -266,3 +266,106 @@ Review the frozen candidate (this commit) against assessment rev 2 §7, §6 and 
 - the retained sources on the Mac: `~/Documents/Mother Earth/_source-data/signals-gw/` (`SHA256SUMS`, `SHA256SUMS-ack.txt`).
 
 No merge, deployment or release candidate is prepared. Production would need Chad's own Approve line, after GPT's preview and RC reviews.
+
+## 7. Revision r1: GPT's preview review of `63778ef` (REVISE R1–R4; C1, C2)
+
+5 Dec 2026 · Claude.
+
+- **GPT's review**, relayed by Chad and read from GPT's folder on the Mac, is filed unchanged:
+  - review: `reviews/2026-12-05-signals-gw-ui-preview-review-gpt.md` (14,796 B, `0f107cf7…1526`);
+  - evidence: `reviews/evidence/2026-12-05-signals-gw-ui-preview-review-gpt/SIGNALS-GW-UI-PREVIEW-REVIEW-EVIDENCE-2026-12-05.zip` (6,990,954 B, `e7147f7b…c3cf`; CRC clean, 15/15 MANIFEST entries match).
+- **Unchanged:** the data file, both grids, the four 16-bit 8 kHz clips, `SOURCE.json`, the builder and its tests, the scientific processing, and Chad's accepted caps (P1, P2b).
+- **Changed:** `signals-gw.js`, one wording fix each in `signals.html` and `sources.html`, `phase1/signals-gw-ui.test.cjs`, and the records.
+
+### 7.1 Fixes
+
+- **R1: the aligned Livingston readout now reads the trace under the cursor.**
+  - The readout is defined at the cursor's displayed time t.
+  - With alignment on, L1 is looked up at detector time t − 6.9 ms, interpolated linearly between its two neighbouring samples (the same straight segments the chart draws), and inverted.
+  - The readout labels it: "L1 (shifted 6.9 ms, inverted; detector time GPS …, interpolated)". The displayed time stays first, so the two times are distinguished.
+  - Before the shifted record starts (samples 1–15, the first 6.9 ms), it says "no sample here (its record starts 6.9 ms later once shifted)". It never wraps, indexes outside the array or shows zero.
+  - Unaligned readouts are unchanged (same-time values).
+  - At zero-based sample 1280 it now reads −4.9 σ at detector time GPS 1126259462.4181, matching GPT's independent −4.86262526085047 σ. The old code showed +1.4 σ.
+- **R2: hiding the page cancels a clip that is still loading, and nothing starts while hidden.**
+  - `visibilitychange` to hidden cancels a pending clip job, whether it is still fetching or decoding. That aborts the request, drops the element and revokes its URL, and the note says "Stopped loading because the page was hidden. Press Play to load it."
+  - `start()` refuses to play while `document.hidden` and asks for Play. This covers a late callback even if no visibility event arrived.
+  - Becoming visible resumes nothing; Play is needed.
+  - Clips already playing still pause on hide, as before.
+  - Everything stays local to the sound: the chart, spectrogram and table stay ready.
+- **R3: grids and clips check an absolute deadline after every asynchronous stage, not only the timer.**
+  - **Each grid job** has `dl = t0 + 15 s` and checks it after the fetch, after the bitmap decode, and again before committing its codes.
+  - **Each clip job** has `dl = Play + 15 s` and checks it after the fetch and in `canplay` before adoption.
+  - **Expired results** become a local, retryable timeout. Late bitmaps are closed; late elements are dropped and their URLs revoked. The required panel stays ready.
+  - **The watchdog timers stay** as the second guard and still cancel slow requests at the deadline.
+- **R4: each grid is its own job.** Each has its own AbortController, timer and deadline.
+  - A retry replaces only the slot it retries, so a healthy request for the other grid is neither aborted nor refetched, and gets no invented error.
+  - Leaving (`pagehide`) and a new Open still cancel every outstanding grid request.
+- **C1: narrow-screen labels.**
+  - Below 480 px of plot width, the axis shows five tick labels (every 0.2 s) without the "s" unit, since the caption names seconds.
+  - The caption drops its "(GPS 1126259462.4)" part, so it is no longer cut off at 390 px. That clipping was also present at `63778ef`, and I found it in my own screenshot. The GPS time remains in every readout.
+  - Readout precision is unchanged.
+- **C2: injection wording follows the source.** The static table now says Livingston "carried continuous simulated pulsar signals, which GWOSC describes as probably too weak to detect". `sources.html` gains the same "probably". The source finding and masks are unchanged.
+
+### 7.2 Size (module over the accepted cap: decision needed)
+
+| Item | `63778ef` | Revised | Cap (accepted 5 Dec) | Status |
+|---|---:|---:|---:|---|
+| Module `signals-gw.js` | 29,772 | **30,456** | 30,000 | **over by 456** |
+| First open (module + data + 2 grids) | 72,694 | 73,378 | 80,000 | within |
+| Data, grids, four clips | unchanged | unchanged | — | within |
+| `signals.html` | +9,095 vs main | +9,123 vs main | — | Animals 19b historical gate, disclosed |
+| `sources.html` | +7,602 vs main | +7,611 vs main | — | — |
+
+- **Where the extra bytes go:** about 400 for the per-grid jobs and absolute deadlines (R3, R4), about 250 for the shifted lookup and its labels (R1), about 200 for the hide handling (R2), and about 150 for the narrow labels (C1). The fix also removed about 300 B of grid error strings that were never displayed, since the spectrogram message is chosen from the error kind.
+- **No other reduction tried.** I did not strip comments or minify to get under the cap. The cap check (1h) is left enforcing 30,000 B and fails at 30,456 B. That failure is the only one in the run, and it stays visible until Chad decides.
+
+### 7.3 Tests
+
+- **UI suite `phase1/signals-gw-ui.test.cjs` on the revised head: 176 passed, 1 failed.** The one failure is 1h, the module cap (§7.2); `gw-ui-r1.txt`.
+- **New and changed checks.**
+  - **R1:**
+    - 4e and 4g check the aligned readout at samples 0, 14, 15, 16, 900, 1280 and 1638 against an independent oracle. The oracle searches the shifted sample times of the drawn trace for the cursor time and interpolates there. It does not use the module's index formula.
+    - 4f reproduces GPT's −4.86262526085047 σ to 1e-9.
+    - 4h checks the exact −4.9 σ string at detector time GPS 1126259462.4181.
+    - 4i checks that the unaligned readouts are unchanged, with no shift wording.
+  - **R2** (visibility simulated through `document.hidden` and `visibilitychange`; every `play()` is logged with the hidden state; `canplay` can be held):
+    - 18a–c: hidden during the fetch; the request is cancelled and aborted; nothing starts when visible again; Play loads it.
+    - 18d: hidden during decode; the late `canplay` adopts and plays nothing.
+    - 18e–g: hidden with no event delivered; the start guard refuses, and Play starts it once visible.
+    - 18h: positive control; a playing clip pauses on hide and does not resume.
+  - **R3** (timers of 5 s or more are held back, as deferred watchdog delivery; a cleared timer never fires; the page clock is advanced after the panel is ready; bitmap and `canplay` completion are released before any watchdog):
+    - 19a–a3: grids completing at 20 s time out locally, both bitmaps are closed, the late watchdog changes nothing, and a retry with a fresh deadline draws both.
+    - 19b: grids completing just inside, at 14 s, are drawn.
+    - 19c–c2: a clip ready at 20 s times out locally, its element and URL are released, nothing plays, and the late watchdog changes nothing.
+    - 19d: a clip ready at 14 s plays.
+    - 13g: the watchdog cancels a slow grid's request at the deadline.
+    - Existing 13f and 14h are kept.
+  - **R4:**
+    - 20a: H1 fails while L1 is still loading. Retrying H1 leaves L1 alone: both end ready, L1 is fetched once, and no L1 error appears.
+    - 20b: leaving with an H1 retry and the first L1 request both in flight aborts both.
+  - **C1:**
+    - 2g2: at desktop width, nine tick labels with units.
+    - 17c: at 390 px, five labels and full readout precision.
+    - 17d: at 390 px, every chart label fits inside the chart.
+  - **C2:** 1e requires the cautious wording and forbids "far too weak to see".
+- **The new checks fail on `63778ef`.** Running this suite against an untouched checkout of `63778ef` gives **24 failures**, every one in the R1–R4, C1 and C2 checks (`r1-new-tests-on-63778ef.txt`). 17d was added after that run; its break control `caption-overflows` shows it catching the clipped caption.
+- **Break controls:** 57 in total, adding 10 new ones: `readout-same-index`, `readout-no-edge`, `hide-keeps-job`, `start-ignores-hidden`, `grid-no-late`, `audio-no-late`, `retry-aborts-sibling`, `leave-keeps-grids`, `ticks-crowded` and `caption-overflows`. `grid-gates-panel` and `grid-no-timeout` were re-anchored to the new grid code. Because 1h fails on every run while the module is over its cap, a break counts as caught only if it fails a check other than 1h. Results: `breaks-r1.txt`.
+- **Builder:** unchanged. `--check --module` is byte-identical, and its 55/55 and 8/8 evidence is reused.
+- **Shared Signals suites:** `suites-r1.txt`.
+- **Harness note (disclosed):**
+  - The first R3 run reported three failures. The cause was the test harness: held-back timers returned id 0, so `clearTimeout` couldn't cancel them, and releasing them later fired the panel timer that the module had already cleared. The harness now tracks ids, so a cleared timer never fires. The module was not changed for this.
+  - Separately, the local static server stopped during the first fault run. Those runs were discarded and every fault was rerun with a server check before and after each run (`server=200/200` in `breaks-r1.txt`).
+
+### 7.4 Revised files
+
+| File | Bytes | sha256 |
+|---|---:|---|
+| `signals-gw.js` | 30,456 | `100cd44b…7eee` |
+| `signals.html` | 70,036 | `ad66419e…7566` |
+| `sources.html` | 230,571 | `a11a197c…54b1` |
+| `phase1/signals-gw-ui.test.cjs` | 69,775 | `c156bcb3…aae8` |
+
+- Loader key `202612050915`, SRI `sha384-fEE1zjiN3H5pLBEs/LTkV+V04VZga10tx4dfsqI6JRX4KiLW9/z7x6RbF7Xq0R5I` (`gw_sri.mjs --check` OK). Builder `--check --module`: CHECK OK, PINS unchanged.
+- Assets are byte-identical to `63778ef`: data `950f8875…5842`, grids `9f9b5aab…1273` / `72be52a0…9d60`, clips `a429ff1a…be51`, `47dc49ff…4eca`, `3e92ed69…ddaa`, `5335de53…f7d0`.
+- New evidence files in `reviews/evidence/2026-12-05-signals-gw-ui-preview/`: `gw-ui-r1.txt`, `breaks-r1.txt`, `suites-r1.txt`, `r1-new-tests-on-63778ef.txt`, `gw-r1-w390-filtered-chart.png`, `gw-r1-desktop-whitened-aligned-chart.png`. The earlier evidence files are kept as the record of `50f0a91` and `63778ef`.
+- Shared Signals suites (`suites-r1.txt`): signals-ui 66/66, sound 86/86, nav 3,886/3,886, solar 76/76, magnetic 110/110; Animals 107/108, with 19b the disclosed historical gate at +9,123 B.

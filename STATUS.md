@@ -4,6 +4,30 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 5 Dec 2026
 
+## 5 Dec 08:55 UTC — **SIGNALS section 12B: GPT preview review REVISE filed; revision r1 fixes R1–R4, C1 and C2; module 456 B over its cap, for Chad** (branch `signals-gw-ui`; not merged, not deployed)
+- GPT's review of `63778ef`, relayed by Chad and read from GPT's Mac folder, is filed unchanged: `reviews/2026-12-05-signals-gw-ui-preview-review-gpt.md` (`0f107cf7…1526`) and its evidence ZIP (`e7147f7b…c3cf`, 15/15 MANIFEST OK).
+  - R1: the aligned L1 readout used the unshifted sample.
+  - R2: a pending clip could start after the page was hidden.
+  - R3: grid and clip deadlines relied on watchdog delivery.
+  - R4: a grid retry aborted the other grid's healthy request.
+  - Comments: C1 narrow tick labels; C2 injection wording.
+- **Revision r1.**
+  - The readout uses the displayed time, with L1 interpolated at detector time t − 6.9 ms, and says "unavailable" before the shifted record starts.
+  - Hiding the page cancels a pending clip, and nothing starts while hidden.
+  - Absolute deadlines are checked after each asynchronous stage.
+  - Each grid has its own job.
+  - Narrow-screen labels are thinned, and the caption no longer clips at 390 px.
+  - The injections wording is the cautious one.
+  - Data, grids, the four 16-bit clips, the builder and the processing are unchanged.
+- **Tests.**
+  - UI 176/177: the only failure is 1h, the module cap.
+  - The new checks fail on `63778ef` (24 failures).
+  - All 57 break controls caught by a check other than 1h.
+  - Shared suites as before (Animals 19b disclosed, +9,123 B).
+  - Harness and server problems found during the runs are disclosed in the preview record §7.3.
+- **Size: decision needed from Chad.** The module is 30,456 B against the accepted 30,000 B cap (over by 456 B). First open is 73,378 B, within 80,000 B. No minifying or comment stripping was done.
+- Checklist rev 63 (G6, G6a, G6b). Next: Chad's decision on the module cap, then GPT's recheck of the frozen r1 head.
+
 ## 5 Dec 07:05 UTC — **SIGNALS section 12B: Chad accepted P1 and P2b; preview caps amended** (tests and records only; branch `signals-gw-ui`)
 - Chad (5 Dec): "P1 and P2b accepted." Caps are now module 30,000 B, first open 80,000 B, audio 75,000 B total and 22,000 B per clip. The four 16-bit, 8 kHz clips are unchanged. The decision covers the size budgets only; no merge or deployment.
 - Overruns against the original D9 caps are recorded in the preview record §2: module +9,772, first open +2,694, audio +12,117, largest clip +1,498. Headroom under the new caps: module 228 B, largest clip 502 B.

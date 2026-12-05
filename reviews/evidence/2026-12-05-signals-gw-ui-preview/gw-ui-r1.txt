@@ -1,0 +1,4 @@
+measured: data 24031 grids 18891 audio [ 15106, 16044, 19469, 21498 ] total 72117 (caps 75000 total / 22000 per clip; original D9 60000 / 20000)
+measured: module 30456 first open 73378 (caps: module 30000, first open 80000; original D9 20000 / 70000)
+FAIL 1h module within 30000 B (P1, accepted 5 Dec) 30456
+signals-gw-ui: 176 passed, 1 failed
