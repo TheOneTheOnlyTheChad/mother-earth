@@ -1,0 +1,30 @@
+{
+ "schema": "me-signals-acquisition-1",
+ "section": "12B gravitational waves (assessment only)",
+ "route": "GWOSC public web/API (no account, no key); fetched in the browser pane with fetch(cache:'no-store'), sha256 computed in the page, saved by Chad via the save dialog, then re-hashed on the Mac (shasum -a 256) and after staging (sha256sum).",
+ "go": "Chad, 5 Dec 2026: bounded source sample authorised in his go message; each batch announced in chat with filenames, purpose and server-header sizes before it started.",
+ "batches": [
+  {"id": "A", "announced_and_started_utc_clock": "2026-12-05T03:45 (Mac file times 03:45:21-03:46)", "files": [
+   {"file": "H-H1_GWOSC_4KHZ_R1-1126259447-32.hdf5", "url": "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/H-H1_GWOSC_4KHZ_R1-1126259447-32.hdf5", "bytes": 1040781, "sha256": "c5ea87beced5094b56b4d694f3a36e6d59f74d3a46e546b980a6a199d1f252a9", "role": "display source H1 (GWTC-1 v3 strain release)"},
+   {"file": "L-L1_GWOSC_4KHZ_R1-1126259447-32.hdf5", "url": "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/L-L1_GWOSC_4KHZ_R1-1126259447-32.hdf5", "bytes": 1007262, "sha256": "9d65bde82f7ec035bea4c02228bce4acb3dcaae774c047edce71ef2ad64f1cc4", "role": "display source L1", "note": "first save dialog did not produce a file; refetched once, same bytes and sha256"},
+   {"file": "H-H1_LOSC_4_V2-1126259446-32.hdf5", "url": "https://gwosc.org/GW150914data/H-H1_LOSC_4_V2-1126259446-32.hdf5", "bytes": 1040592, "sha256": "6e6976e932074a3b4e4a398ed02c62e30fcaa2781811762caea04937133583f6", "md5": "50441a42c13fc1f14e5c4ea5527f1515", "md5_published_match": true, "role": "cross-check (2016 event-page release V2, DOI 10.7935/K5MW2F23)"},
+   {"file": "L-L1_LOSC_4_V2-1126259446-32.hdf5", "url": "https://gwosc.org/GW150914data/L-L1_LOSC_4_V2-1126259446-32.hdf5", "bytes": 1007420, "sha256": "56706e68c811b15548f1d7ed69d7c48d5fcc62aeb21fbaf131355f3cc5c07189", "md5": "361ae6a040a9fef7897b1e0124d5b0a1", "md5_published_match": true, "role": "cross-check"},
+   {"file": "fig1-observed-H.txt", "url": "https://gwosc.org/GW150914data/P150914/fig1-observed-H.txt", "bytes": 173833, "sha256": "3ce5475160fd6b39c41205c2055bfaf4e507981721a2eb4c5df0c99e2fa48d94", "role": "LIGO published Fig. 1 data (processing check)"},
+   {"file": "fig1-observed-L.txt", "url": "https://gwosc.org/GW150914data/P150914/fig1-observed-L.txt", "bytes": 173974, "sha256": "dc41302512f3e28336680030a255cc1f4fb3ec43ea5267cc044c9015051ecd85", "role": "processing check"},
+   {"file": "fig1-waveform-H.txt", "url": "https://gwosc.org/GW150914data/P150914/fig1-waveform-H.txt", "bytes": 173827, "sha256": "720a2ae7d4d0cfbe3af29ed42d1450ec8f312e4ec15e7fd1df80d5a3ca134c97", "role": "model candidate (NR waveform, filtered as Fig. 1)"},
+   {"file": "fig1-waveform-L.txt", "url": "https://gwosc.org/GW150914data/P150914/fig1-waveform-L.txt", "bytes": 173766, "sha256": "35615f652c9dda90a947ccf2c6e97835dd784b563ded5ebe4d6810de09db6e0c", "role": "model candidate"},
+   {"file": "fig1-residual-H.txt", "url": "https://gwosc.org/GW150914data/P150914/fig1-residual-H.txt", "bytes": 173808, "sha256": "ae379352f21dbdde9c3b1e582fb3614627df169cd6f28ea4508f5b6611c4b50c", "role": "consistency check (observed - waveform)"},
+   {"file": "fig1-residual-L.txt", "url": "https://gwosc.org/GW150914data/P150914/fig1-residual-L.txt", "bytes": 173942, "sha256": "59ea4081a678f7c376399d320e1d896afca9797b7a71f8b656452f2fa78e8234", "role": "consistency check"}
+  ], "total_bytes": 5139285},
+  {"id": "B", "files": [
+   {"file": "H-H1_GWOSC_4KHZ_R1-1126257415-4096.hdf5", "url": "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/H-H1_GWOSC_4KHZ_R1-1126257415-4096.hdf5", "bytes": 130158262, "sha256": "8ef8b762cff53b422429c474b1e35a6d9bfa86f3ed0c0d3e855f599781390a27", "fetch_utc": ["2026-12-05T03:47:36.859Z", "2026-12-05T03:48:07.714Z"], "role": "noise estimate (1024 s Welch) - assessment/build input only, never served"},
+   {"file": "L-L1_GWOSC_4KHZ_R1-1126257415-4096.hdf5", "url": "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/L-L1_GWOSC_4KHZ_R1-1126257415-4096.hdf5", "bytes": 125865927, "sha256": "bdd2dca270ad5205355b35d1a0da764c3927650917d971a10ecc6113efe4ebf4", "fetch_utc": ["2026-12-05T03:48:12.726Z", "2026-12-05T03:48:39.373Z"], "role": "noise estimate"}
+  ], "total_bytes": 256024189},
+  {"id": "E", "files": [
+   {"file": "gwosc-api-evidence-2026-12-05.json", "bytes": 76323, "sha256": "154593d31fc2be681d700a5647b6160f9ab0e50061064d1b5acecc544b6aec68", "captured_utc": ["2026-12-05T03:53:42.620Z", "2026-12-05T03:54:22.207Z"], "role": "44 API/eventapi/md5 responses captured byte for byte (composed in the page, not a source download)"}
+  ]}
+ ],
+ "retained_on_mac": "~/Documents/Mother Earth/_source-data/signals-gw/ (SHA256SUMS-batchA.txt 10/10, SHA256SUMS-batchB.txt 2/2)",
+ "not_downloaded": ["16 kHz files", "O1 bulk LOSC_4_V1 files (v4 links)", "sky maps (FITS / GWTC-2.1 tar)", "posterior samples", "calibration-uncertainty files (DCC T2100313)", "GWOSC audio WAVs", "GW150914_4_NR_waveform.txt (old tutorial)"],
+ "not_in_repo": "No source file is committed; research/source bytes stay on the Mac."
+}

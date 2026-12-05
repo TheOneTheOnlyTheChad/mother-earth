@@ -2,6 +2,15 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 5 Dec 2026
+
+## 5 Dec 03:59 UTC — **SIGNALS section 12B (gravitational waves): assessment rev 1 frozen for GPT's review** (docs only; branch `signals-gw-assess`)
+- Chad's go (5 Dec): bounded docs-only assessment of one short historical GW150914 example (detector strain, spectrogram, explicitly processed audio); 12A separate. Orientation reused from 4 Dec (main `8f9369f`, 145/145, hub 0.6.25); no new sweep.
+- Sample (each batch announced in chat first, saved by Chad, hashed in page, on the Mac and after staging): batch A, 10 files, 5,139,285 B (GWTC-1 v3 R1 32 s H1/L1; 2016 V2 32 s H1/L1 with published md5 match; LIGO Fig. 1 data ×6); batch B, 2 files, 256,024,189 B (R1 4096 s H1/L1, noise estimate only, never served); API evidence capture 76,323 B (03:53:42–03:54:22 UTC). Mac `_source-data/signals-gw/`. The container shell can't reach gwosc.org (proxy allowlist); the browser pane was used; no VPN needed.
+- Findings: CC BY 4.0, no authentication; v3 (GWTC-1, DOI 10.7935/82H3-HH23) is the event version whose strain the API links (v4 GWTC-2.1 lists none in API v2); R1 = 2016 V2 (C02) to 6.5e-11 of the noise; DQ 127 every second; L1 CW hardware injections active throughout (mask 23), no transient injections; 0 NaN; GPS−UTC 17 s (GWOSC's event-API HTML shows 09:50:44 for GPS …462.4; computed 09:50:45.4). The old worked example is unmaintained (recorded); the maintained guide (CQG 2020 and its notebook) was followed. My processing reproduces LIGO's Fig. 1 data (correlation 0.987 H1, 0.943 L1); L1 first by 7.3 ms, inverted (paper 6.9 ms).
+- Proposal (nothing built): filtered strain (default) with an off-by-default model overlay; whitened view; whitened spectrogram on a fixed scale; user-started audio of processed strain (original and +400 Hz, labelled transformed); text-only sky location; measured package ≈ 60 KB without audio, ≈ 113 KB with four clips; D1–D12 for Chad.
+- Records: assessment `docs/concepts/SIGNALS-SECTION12B-ASSESSMENT-AND-PROPOSAL.md` rev 1; evidence `reviews/evidence/2026-12-05-signals-gw-assessment/`; checklist rev 59 (G0–G2). Mac review packet `_review/signals-gw-assessment/` (check figure, grid PNGs, audio candidates). No hub, page, REGISTER, account, correspondence, merge or deployment. Heading time: clock reading 03:59:42 UTC before the commit.
+
 # 4 Dec 2026
 
 ## 4 Dec 18:44 UTC — **SIGNALS section 9 CLOSED OUT; handover written; nothing selected next** (records only)
