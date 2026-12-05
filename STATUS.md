@@ -4,6 +4,19 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 5 Dec 2026
 
+## 5 Dec 11:20 UTC — **SIGNALS section 12B: release candidate `signals-gw-rc` frozen for GPT's RC review** (not merged or deployed)
+- Chad: "GO" (the release-candidate stage, after GPT's records recheck PASS at `cff261a`).
+- **Payload `5c743f2`:** served bytes identical to the GPT-passed preview; no wording or code change.
+- **RC head (records only):** REGISTER entry, manifest tool extended to `assets/signals/gw/`, manifest, verifier, RC record and evidence.
+- **Manifest:** 154 paths (base: section 9's 145; added 9, changed 2, removed 0), `50b4e574…7f3a`.
+- **Verifier:** `e96c385f…dc73`. Local run `manifest_ok` and 154/154; with one byte of `signals-gw.js` flipped, 153/154.
+- **Payload checks:**
+  - gw-ui 178/178, signals-ui 66/66, Animals 107/108 (19b historical, +9,123 B);
+  - SRI check and builder `--check` OK.
+- **GWOSC metadata recheck** (no data files): the v3 and v4 event records and the acknowledgement page are byte-identical to the 5 Dec captures.
+- **Two discarded Animals attempts (disclosed in the RC record §2):** the export cannot run `git`, and the 8899 server had stopped.
+- Checklist rev 66 (G7a). Next: GPT's RC review, then Chad's own Approve line naming the exact RC head.
+
 ## 5 Dec — **SIGNALS section 12B: preview review complete (GPT records recheck PASS at `cff261a`)** (records only; no RC, merge or deployment)
 - GPT's records recheck of `cff261a` is PASS. N1 and N2 are closed, R1–R4 and C1/C2 stay closed, and no preview blocker remains.
 - Filed unchanged: `reviews/2026-12-05-signals-gw-ui-preview-records-recheck-gpt.md` (`fb201117…b1b5`) and its evidence ZIP (`5940a049…e40f`, 28/28 MANIFEST OK).

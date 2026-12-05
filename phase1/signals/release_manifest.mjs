@@ -3,13 +3,14 @@
  * also covers assets/signals/spectral/, with neutral SIGNALS wording. Section 8 (signals-schumann-rc, 4 Dec 2026): also covers
  * assets/signals/schumann/ and names section 8 in the note; nothing else changed. Section 7 (signals-infrasound-rc, 4 Dec 2026): also
  * covers assets/signals/infrasound/ and names section 7 in the note; nothing else changed. Section 9 (signals-magnetic-rc, 4 Dec 2026):
- * also covers assets/signals/magnetic/ and names section 9 in the note; nothing else changed. *
+ * also covers assets/signals/magnetic/ and names section 9 in the note; nothing else changed. Section 12B (signals-gw-rc, 5 Dec 2026):
+ * also covers assets/signals/gw/ and names section 12B in the note; nothing else changed. *
  *   node phase1/signals/release_manifest.mjs --base <in-force manifest> --out <new manifest> [--candidate <commit>] [--verifier <file>]
  *   node phase1/signals/release_manifest.mjs --base <in-force manifest> --out <new manifest> --check
  *
  * Run from the root of a clean export of the exact frozen candidate commit.
  * Paths covered: every path of the in-force manifest (the reviewed Animals assessment refresh manifest, 124 paths), every
- * .html, .js and .css at the site root, and every file under assets/signals/landsat/, assets/signals/spectral/, assets/signals/schumann/, assets/signals/infrasound/ and assets/signals/magnetic/. Expected values are read from this tree only.
+ * .html, .js and .css at the site root, and every file under assets/signals/landsat/, assets/signals/spectral/, assets/signals/schumann/, assets/signals/infrasound/, assets/signals/magnetic/ and assets/signals/gw/. Expected values are read from this tree only.
  * The output records, against the in-force manifest, which paths are added and which changed (old and new sha256).
  * It never writes over the in-force manifest or any Moon or Sun record: --out must be a new path, and the script refuses
  * an --out that equals --base or any existing file (except with --check, which only reads it).
@@ -31,7 +32,7 @@ const base = JSON.parse(fs.readFileSync(BASE, 'utf8'));
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 const roots = fs.readdirSync(root).filter(f => /\.(html|js|css)$/.test(f) && fs.statSync(path.join(root, f)).isFile()).sort();
 const dirFiles = d => fs.existsSync(path.join(root, d)) ? fs.readdirSync(path.join(root, d)).filter(f => fs.statSync(path.join(root, d, f)).isFile()).sort().map(f => d + '/' + f) : [];
-const landsat = [...dirFiles('assets/signals/landsat'), ...dirFiles('assets/signals/spectral'), ...dirFiles('assets/signals/schumann'), ...dirFiles('assets/signals/infrasound'), ...dirFiles('assets/signals/magnetic')];
+const landsat = [...dirFiles('assets/signals/landsat'), ...dirFiles('assets/signals/spectral'), ...dirFiles('assets/signals/schumann'), ...dirFiles('assets/signals/infrasound'), ...dirFiles('assets/signals/magnetic'), ...dirFiles('assets/signals/gw')];
 const order = [...base.files.map(f => f.path)];
 for (const p of [...roots, ...landsat]) if (!order.includes(p)) order.push(p);
 const files = order.map(p => { const b = fs.readFileSync(path.join(root, p)); return { path: p, bytes: b.length, sha256: sha(b) }; });
@@ -42,7 +43,7 @@ const changes = {
   removed: base.files.filter(f => !order.includes(f.path)).map(f => f.path),
 };
 const man = {
-  note: 'Served-file manifest for a SIGNALS release candidate (candidate commit below). Every path is fetched from the live site after an approved release and must match bytes and sha256 exactly. Section 9 (signals-magnetic-rc): Earth\'s magnetic field, Hermanus (HER) one-minute X, Y, Z, 10-12 May 2024',
+  note: 'Served-file manifest for a SIGNALS release candidate (candidate commit below). Every path is fetched from the live site after an approved release and must match bytes and sha256 exactly. Section 12B (signals-gw-rc): gravitational waves, GW150914, LIGO H1 and L1 strain (GWOSC GWTC-1 R1), historical replay',
   site: base.site, candidate: CAND || null,
   base: { path: BASE, sha256: sha(fs.readFileSync(BASE)), files: base.files.length },
   root_page_files: roots.length, signals_data_files: landsat.length, changes, files,
@@ -56,7 +57,7 @@ if (CHECK) {
 }
 fs.writeFileSync(OUT, text);
 const msha = sha(Buffer.from(text));
-console.log(`wrote ${OUT}: ${files.length} paths (${roots.length} root files, ${landsat.length} SIGNALS data files: assets/signals/landsat/, assets/signals/spectral/, assets/signals/schumann/, assets/signals/infrasound/ and assets/signals/magnetic/); added ${changes.added.length}, changed ${changes.changed.length}, removed ${changes.removed.length}; sha256 ${msha}`);
+console.log(`wrote ${OUT}: ${files.length} paths (${roots.length} root files, ${landsat.length} SIGNALS data files: assets/signals/landsat/, assets/signals/spectral/, assets/signals/schumann/, assets/signals/infrasound/, assets/signals/magnetic/ and assets/signals/gw/); added ${changes.added.length}, changed ${changes.changed.length}, removed ${changes.removed.length}; sha256 ${msha}`);
 if (VER) {
   const exp = JSON.stringify(files.map(f => [f.path, f.bytes, f.sha256]));
   const v = `/* SIGNALS live verifier, written by phase1/signals/release_manifest.mjs from ${path.basename(OUT)} (sha256 ${msha}).

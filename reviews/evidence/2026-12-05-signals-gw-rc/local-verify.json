@@ -1,0 +1,23 @@
+{
+ "site_in_verifier": "https://theonetheonlythechad.github.io/mother-earth/",
+ "local": {
+  "manifest_ok": true,
+  "manifest_error": null,
+  "checked": 154,
+  "ok": 154,
+  "bad": [],
+  "started_utc": "2026-12-05T11:10:24.737Z",
+  "ended_utc": "2026-12-05T11:10:25.173Z"
+ },
+ "negative_control_one_byte_in_signals-gw.js": {
+  "manifest_ok": true,
+  "manifest_error": null,
+  "checked": 154,
+  "ok": 153,
+  "bad": [
+   "signals-gw.js"
+  ],
+  "started_utc": "2026-12-05T11:10:26.198Z",
+  "ended_utc": "2026-12-05T11:10:26.936Z"
+ }
+}

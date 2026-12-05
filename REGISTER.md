@@ -1047,6 +1047,51 @@ Common to all six: **licence CC BY 4.0**; **commercial use: with attribution** (
 - **Not used:** SWPC real-time JSON (operational product); GOES-16/17; the flare-report CSV (read, not retained); imagery; any account.
 - **Commercial use:** yes, as stated in the files ("redistributed and used without restriction"); no endorsement implied.
 
+## GWOSC — LIGO Hanford (H1) and Livingston (L1) strain around GW150914, GWTC-1 strain release R1 (event version GW150914-v3, doi:10.7935/82H3-HH23), 4096 Hz — SIGNALS section 12B "Gravitational waves" (12A radio astronomy separate, not assessed) on `signals.html` — **observed; one dated event, 14 Sep 2015 09:50:45.4 UTC (GPS 1126259462.4), historical replay; release candidate `signals-gw-rc` (not live)**
+- **Filed:** 5 Dec 2026, with the release candidate.
+  - Chad (5 Dec): "D1–D12 accepted as recommended in assessment rev 2, with D6 settled below. Go: bounded §12B branch preview."
+  - He accepted P1 and P2b ("Set caps to … Keep the four current 16-bit, 8 kHz clips unchanged") and raised the module cap to 30,500 B after revision r1 ("we can raise the cap for this one").
+  - The RC go: "GO".
+  - Assessment `docs/concepts/SIGNALS-SECTION12B-ASSESSMENT-AND-PROPOSAL.md` rev 2: GPT PASS, `reviews/2026-12-05-signals-section12b-assessment-rev2-recheck-gpt.md`.
+  - Preview `cff261a`: GPT REVISE R1–R4, then PASS after revision r1 and the N1/N2 records corrections; `reviews/2026-12-05-signals-gw-ui-preview-records-recheck-gpt.md`.
+- **Source:** the GWOSC public event API (no account, no key).
+  - **Display strain:** `H-H1_GWOSC_4KHZ_R1-1126259447-32.hdf5` (1,040,781 B, `c5ea87be…52a9`) and `L-L1_GWOSC_4KHZ_R1-1126259447-32.hdf5` (1,007,262 B, `9d65bde8…1cc4`).
+  - **Noise estimate only:** the 4096 s files `H-H1_GWOSC_4KHZ_R1-1126257415-4096.hdf5` (130,158,262 B, `8ef8b762…0a27`) and `L-L1_…-4096.hdf5` (125,865,927 B, `bdd2dca2…ebf4`).
+  - **Processing check:** LIGO's published Fig. 1 files (`fig1-observed-H/L.txt`), plus the model `fig1-waveform-H/L.txt`.
+  - **How fetched:** in the browser pane, 5 Dec 2026 from 03:45 UTC, in announced batches on Chad's go. sha256 was computed in the page, Chad saved the files, and they were re-hashed on the Mac and after staging.
+  - **Where retained:** Mac `_source-data/signals-gw/` (`SHA256SUMS`, `acquisition-and-retrieval.json`). Never served; the builder enforces every size and sha256.
+- **Version state:**
+  - The strain is the GWTC-1 release, event version v3. GWOSC's v4 (GWTC-2.1-confident) lists no strain files, so v3 is the strain release used.
+  - The static table's parameters are labelled "GWTC-2.1 values for GW150914, event version GW150914-v4, checked 5 December 2026" (doi:10.7935/qf3a-3z67), with 90% credible intervals as published.
+- **Rights:** CC BY 4.0, per the GWOSC acknowledgement page, snapshot 5 Dec 2026 05:13:20 UTC (14,246 B, `e4383282…58e1`). The page and Sources carry GWOSC's acknowledgement paragraph verbatim, the data DOI and the licence. Both cite the detection paper (Abbott et al. 2016, PRL 116, 061102); Sources also cites the open-data paper (Abbott et al. 2021, SoftwareX 13, 100658).
+- **Shown:**
+  - **Traces:** H1 and L1, −0.6 to +0.2 s around T_EVENT, 1,639 samples each at 2048 Hz, on one time axis. The default view is filtered strain (35–350 Hz, narrow lines attenuated, ×10⁻²¹); the alternative is whitened (σ of the quiet stretch −12 to −4 s, stated as not the detection significance).
+  - **Alignment (whitened only):** L1 shifted 6.9 ms and inverted. The readout is interpolated at detector time t − 6.9 ms and labelled.
+  - **Model:** the published numerical-relativity waveform, optional, dashed, off by default, never on the whitened view, and labelled a calculation.
+  - **Spectrogram:** −2.0 to +0.4 s, 16–512 Hz, fixed scale 0–25.
+  - **Sound:** four 4 s clips at 8 kHz, 16-bit, fetched on first Play: H1 and L1 at original pitch, and each with every frequency raised by 400 Hz, labelled as transformed. Described as detector strain rendered as sound, not a recording.
+  - **Text alternatives:** a keyboard and pointer readout, and a static 8-row table and explanation that need no loading.
+- **Assets:**
+  - `assets/signals/gw/`: `gw150914-R1.json` 24,031 B; two spectrogram grids, 9,639 and 9,252 B; four FLAC clips, 15,106, 16,044, 19,469 and 21,498 B; `SOURCE.json`.
+  - Built byte for byte by `phase1/signals/build_gw.py` (`--check`), which also checks containment, Fig. 1 agreement (correlation H1 0.986, L1 0.943) and the H1–L1 lag.
+  - Module `signals-gw.js` (30,456 B; cap 30,500 B by Chad's decision), loaded on Open and SRI-pinned. First open 73,378 B (cap 80,000 B); audio 72,117 B (caps 75,000 B total, 22,000 B per clip).
+- **Limits:**
+  - One event, two detectors, about one second shown. Not live, not a map: there is no source marker, and the direction is a long arc of sky.
+  - The agreement with Figure 1 is close but not identical.
+  - The calibration uncertainty is quoted from the detection paper (below 10% in amplitude and 10° in phase, 1σ).
+  - L1 carried continuous-wave hardware injections, which GWOSC describes as probably too weak to detect; disclosed.
+  - The noise estimate is computed from the 4096 s files, which include the event.
+  - The +400 Hz clips are transformed.
+  - Not tested on Safari, real phones or screen readers.
+- **Coverage:** GW150914 only; historical; not live.
+- **Review cadence:** yearly and before any rebuild.
+  - Recheck the v3 and v4 event records, the acknowledgement page, and the retained sources' sha256.
+  - Review the credit and the parameter labels if GWOSC publishes a new version.
+  - Never silently replace the pinned source.
+  - **Last checked 5 Dec 2026 11:17:50–11:18:04 UTC:** both event records and the acknowledgement page byte-identical to the 5 Dec captures and snapshot; GWTC-2.1 values unchanged (`reviews/evidence/2026-12-05-signals-gw-rc/gwosc-recheck-2026-12-05.json`).
+- **Not used:** the 2016 event-page V2 files (cross-check only); the Fig. 1 residual files (consistency check only); other events; 12A radio astronomy; any account or key.
+- **Commercial use:** CC BY 4.0 permits it with attribution. Mother Earth is non-commercial, and no endorsement by LIGO, Virgo, KAGRA or GWOSC is implied.
+
 ## INTERMAGNET — Hermanus (HER) one-minute definitive magnetic-field values, 10–12 May 2024 (SANSA Space Science, via the INTERMAGNET data portal, BGS Edinburgh GIN) — SIGNALS section 9 "Earth's magnetic field" (magnetic part; the ionosphere part not assessed) on `signals.html` — **observed; dated one-minute values, 10 May 2024 00:00 – 12 May 2024 23:59 UTC (historical); live since 4 Dec 2026 17:58 UTC (merge `73d4b11` of `1808aeb`, payload `da51e97`; Pages #1313; pinned verifier 145/145 with manifest_ok; `reviews/2026-12-04-signals-magnetic-release-record.md`)**
 - **Filed:** 4 Dec 2026, with the release candidate. Chad (4 Dec) accepted D1–D11 as recommended in assessment rev 2 (incl. the H-minimum default), then: "Go: build the bounded SIGNALS section 9 branch preview on `signals-magnetic-ui` …"; then "Go: prepare the magnetic RC. Apply the small wording tidy …". Assessment `docs/concepts/SIGNALS-SECTION9-ASSESSMENT-AND-PROPOSAL.md` rev 2 (GPT PASS: `reviews/2026-12-04-signals-section9-assessment-rev2-recheck-gpt.md`); preview `f07694e` (GPT PASS: `reviews/2026-12-04-signals-magnetic-ui-preview-review-gpt.md`).
 - **Source:** INTERMAGNET data portal web service (public, anonymous; no account, no embargo login): `GINServices?Request=GetData&format=iaga2002&observatoryIagaCode=HER&samplesPerDay=minute&orientation=Native&dataStartDate=2024-05-10&dataDuration=3&publicationState=definitive`, fetched 4 Dec 2026 14:25:33 UTC in the browser pane (Chad's "yes download"); `HER_20240510_3d_min_definitive.iaga2002.txt`, 308,637 B, sha256 `39a4fe09…6376`; header Data Type Definitive, publication date 2025-07-01. Retained in Mac `_source-data/signals-magnetic/` with the quasi-definitive file and the 2003 and 2025 alternatives (assessment evidence only; `SHA256SUMS`).
