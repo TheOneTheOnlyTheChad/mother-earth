@@ -1,0 +1,7 @@
+RC payload checks, clean git-archive export of payload 5c743f2aa1dbd781df697260d517b17df43de850 (served bytes identical to the GPT-passed preview cff261a), Chromium 158.0.8127.88:
+signals-gw-ui 11:10:37-11:12:46 UTC: signals-gw-ui: 178 passed, 0 failed  (module 30456 first open 73378 (caps: module 30500, first open 80000; original D9 20000 / 70000))
+signals-ui 11:12:46-11:13:11 UTC: signals-ui: 66 passed, 0 failed
+signals-animals-ui (section 5) 11:16:53-11:17:33 UTC, run from the repository checkout against the export's server (its 19b gate reads git show origin/main, which a git-archive export cannot do; served files identical to the export, cmp-checked): signals-animals-ui: 107 passed, 1 failed :: FAIL 19b signals.html grows by ≤ 3,500 B (shell + loader) 9123 (historical 19b, disclosed; not raised)
+gw_sri --check: OK key 202612050915 sha384-fEE1zjiN3H5pLBEs/LTkV+V04VZga10tx4dfsqI6JRX4KiLW9/z7x6RbF7Xq0R5I
+build_gw --check --module: CHECK OK
+Not rerun (unchanged since the GPT-passed preview): the 57 UI breaks, builder suite and breaks, the other Signals page suites; evidence in reviews/evidence/2026-12-05-signals-gw-ui-preview/.

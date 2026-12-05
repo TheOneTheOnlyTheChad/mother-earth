@@ -11,7 +11,7 @@
 <link rel="icon" href="assets/brand/me-mark-small.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="signals.css?v=202612311000">
-<style>#spectral .sg-table th,#spectral .sg-table td{text-align:left;vertical-align:top}#spectral .sf-scroll{overflow-x:auto;max-width:100%}#schumann .sg-table th,#schumann .sg-table td{text-align:left;vertical-align:top}#schumann .sr-scroll{overflow-x:auto;max-width:100%}#schumann .sr-diagram{max-width:340px;width:100%;height:auto;display:block;margin:6px 0}#schumann .sr-diagram text{font:11px var(--mono,monospace);fill:#aab2bd}#infrasound .sg-table th,#infrasound .sg-table td{text-align:left;vertical-align:top}#infrasound .si-scroll{overflow-x:auto;max-width:100%}#infrasound .si-pub th,#infrasound .si-pub td{color:#e2b65e}#infrasound .si-wrap{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}#infrasound .si-box{position:relative;border:1px solid var(--line);background:#05070b;height:360px;flex:1 1 420px;min-width:0}#infrasound .si-box svg{position:absolute;inset:0;width:100%;height:100%;display:block}#infrasound svg:focus-visible{outline:2px solid var(--accent)}#infrasound svg text{font:11px var(--mono,monospace);fill:#aab2bd}#infrasound .si-comp{width:150px;flex:0 0 150px;margin:0}#infrasound .si-read{font-size:14px;margin:8px 0;padding:6px 10px;border:1px solid var(--line);background:var(--card)}#magnetic .sg-table th,#magnetic .sg-table td{text-align:left;vertical-align:top}#magnetic .sm-scroll{overflow-x:auto;max-width:100%}#magnetic .sm-box{border:1px solid var(--line);background:#05070b}#magnetic .sm-box svg{width:100%;height:auto;display:block}#magnetic svg:focus-visible{outline:2px solid var(--accent)}#magnetic svg text{font:11px var(--mono,monospace);fill:#aab2bd}#magnetic .sm-read{font-size:14px;margin:8px 0;padding:6px 10px;border:1px solid var(--line);background:var(--card)}</style>
+<style>#gw .sg-table th,#gw .sg-table td{text-align:left;vertical-align:top}#gw .gw-scroll{overflow-x:auto;max-width:100%}#gw .gw-box{border:1px solid var(--line);background:#05070b}#gw .gw-box svg{width:100%;height:auto;display:block}#gw svg:focus-visible{outline:2px solid var(--accent)}#gw svg text{font:11px var(--mono,monospace);fill:#aab2bd}#gw .gw-read{font-size:14px;margin:8px 0;padding:6px 10px;border:1px solid var(--line);background:var(--card)}#gw .gw-ctl{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0;font-size:14px}#gw canvas{width:100%;height:192px;display:block;image-rendering:pixelated;border:1px solid var(--line);background:#05070b}#gw .sd-player{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}#gw .sd-player button{min-height:44px;padding:0 14px;border:1px solid var(--accent);background:var(--card);color:var(--accent);font:600 14px/1 var(--display);letter-spacing:.05em;text-transform:uppercase;cursor:pointer}#gw .sd-player button[disabled]{opacity:.5}#spectral .sg-table th,#spectral .sg-table td{text-align:left;vertical-align:top}#spectral .sf-scroll{overflow-x:auto;max-width:100%}#schumann .sg-table th,#schumann .sg-table td{text-align:left;vertical-align:top}#schumann .sr-scroll{overflow-x:auto;max-width:100%}#schumann .sr-diagram{max-width:340px;width:100%;height:auto;display:block;margin:6px 0}#schumann .sr-diagram text{font:11px var(--mono,monospace);fill:#aab2bd}#infrasound .sg-table th,#infrasound .sg-table td{text-align:left;vertical-align:top}#infrasound .si-scroll{overflow-x:auto;max-width:100%}#infrasound .si-pub th,#infrasound .si-pub td{color:#e2b65e}#infrasound .si-wrap{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}#infrasound .si-box{position:relative;border:1px solid var(--line);background:#05070b;height:360px;flex:1 1 420px;min-width:0}#infrasound .si-box svg{position:absolute;inset:0;width:100%;height:100%;display:block}#infrasound svg:focus-visible{outline:2px solid var(--accent)}#infrasound svg text{font:11px var(--mono,monospace);fill:#aab2bd}#infrasound .si-comp{width:150px;flex:0 0 150px;margin:0}#infrasound .si-read{font-size:14px;margin:8px 0;padding:6px 10px;border:1px solid var(--line);background:var(--card)}#magnetic .sg-table th,#magnetic .sg-table td{text-align:left;vertical-align:top}#magnetic .sm-scroll{overflow-x:auto;max-width:100%}#magnetic .sm-box{border:1px solid var(--line);background:#05070b}#magnetic .sm-box svg{width:100%;height:auto;display:block}#magnetic svg:focus-visible{outline:2px solid var(--accent)}#magnetic svg text{font:11px var(--mono,monospace);fill:#aab2bd}#magnetic .sm-read{font-size:14px;margin:8px 0;padding:6px 10px;border:1px solid var(--line);background:var(--card)}</style>
 </head>
 <body class="signals" data-body="signals">
 <header class="top">
@@ -62,7 +62,7 @@
       <li><span class="sg-n">12.</span> Radio astronomy and gravitational waves: extend Signals into space
         <ul class="sg-sub">
           <li><span class="sg-n">12A.</span> Radio astronomy <span class="sg-state">not yet assessed</span></li>
-          <li><span class="sg-n">12B.</span> Gravitational waves <span class="sg-state">not yet assessed</span></li>
+          <li class="live"><span class="sg-n">12B.</span> <a href="#gw">Gravitational waves</a> <span class="sg-state on">available: historical replay (one event, two detectors)</span></li>
         </ul>
       </li>
     </ol>
@@ -384,6 +384,45 @@
     <div class="sg-view" id="sx-view" hidden></div>
     <p class="dim">Credit: NOAA NCEI, GOES-R XRS Level 2 science-quality 1-minute averages and flare summary, data version 2-2-2 (GOES-18). Display, readouts and tables by Mother Earth; no NOAA endorsement implied. <a href="sources.html#signals-solar">Sources &amp; Details</a></p>
   </section>
+  <section id="gw" class="sg-obs" aria-labelledby="gw-h">
+    <h3 id="gw-h">12B. Gravitational waves: GW150914 in the two LIGO detectors</h3>
+    <p class="sg-tags"><span class="ev obs">Observed</span> Historical replay, 14 September 2015, 09:50:45.4 UTC · Two detectors · Released data · Not live</p>
+    <p>On 14 September 2015 a gravitational wave from two merging black holes passed through Earth and was measured by both LIGO detectors in the United States: the first direct detection. A gravitational wave stretches and squeezes space by a tiny fraction; each detector records this as <b>strain</b>, the fractional change in the length of its 4 km arms, a pure number of about 10⁻²¹ here. This is the released, calibrated detector data for under a second around the event, processed so the signal can be seen. It is historical data, not a live feed: such data are published after an observing run ends.</p>
+    <p class="sg-where"><b>Where:</b> the detectors, LIGO Hanford (H1, Washington) and LIGO Livingston (L1, Louisiana). These are where the measurements were made, not where the source is. The source was about 1.3 billion light-years away, and with only two detectors its direction is known only as a long arc of sky (see below); there is no map marker for it.</p>
+    <p class="sg-where" id="gw-explain"><b>How to read it:</b> two traces share one time axis, in seconds from 09:50:45.4 UTC. The default view is the <b>measured strain, filtered</b> to 35–350 Hz with selected narrow spectral peaks attenuated, because the raw data are dominated by noise at other frequencies and the signal cannot be seen in them. The <b>whitened</b> view flattens each detector’s noise and shows the result in units of the noise in a quiet stretch (σ); that σ is not the detection significance. A <b>model</b> curve (numerical relativity, published with the detection paper) can be switched on; it is a calculation, not a measurement. The <b>spectrogram</b> shows the signal rising in frequency (a “chirp”); the <b>sound</b> plays detector strain as sound, which is not a recording.</p>
+    <div class="sg-load" id="gw-load">
+      <button type="button" id="gw-open">Show the detector data (three files, about 43 KB)</button>
+      <p class="sg-status" id="gw-status" role="status" aria-live="polite">Not loaded. Nothing is fetched until you ask; the first time also loads this section’s code, about 30 KB. Sound is fetched only when you press Play. The description and tables are available without loading anything.</p>
+    </div>
+    <div class="sg-view" id="gw-view" hidden></div>
+    <details class="sg-tablebox" id="gw-summary" open>
+      <summary>The event at a glance</summary>
+      <div class="gw-scroll"><table class="sg-table" id="gw-table"><caption>GW150914: what was measured and what was inferred, with where each value comes from.</caption>
+        <tbody>
+          <tr><th scope="row">When</th><td>14 September 2015, 09:50:45.4 UTC (GPS 1126259462.4; GPS time is 17 s ahead of UTC at this date)</td></tr>
+          <tr><th scope="row">Detectors</th><td>LIGO Hanford (H1) and LIGO Livingston (L1); the signal reached Livingston first and Hanford 6.9 ms later (+0.5/−0.4 ms), with opposite sign because the detectors face differently (detection paper)</td></tr>
+          <tr><th scope="row">Strongest point of the processed signal (this display)</th><td>H1 09:50:45.424 UTC; L1 09:50:45.419 UTC</td></tr>
+          <tr><th scope="row">Frequency</th><td>Rose from about 35 to 150 Hz over 0.2 s, then the signal faded (detection paper)</td></tr>
+          <tr><th scope="row">Strain</th><td>Peak about 1.0 × 10⁻²¹ (detection paper); a pure number, not a sound level</td></tr>
+          <tr><th scope="row">Data</th><td>GWOSC strain release for GWTC-1 (event version GW150914-v3), 4096 samples a second, 32 s per detector; every data-quality check passes and no transient test signal was injected; Livingston carried continuous simulated pulsar signals, which GWOSC describes as probably too weak to detect</td></tr>
+          <tr><th scope="row">Source (inferred)</th><td>GWTC-2.1 values for GW150914, event version GW150914-v4, checked 5 December 2026: black holes of 34.6 (+4.4/−2.6) and 30.0 (+2.9/−4.6) solar masses merged into one of 61.5 (+3.4/−2.9); luminosity distance 470 (+140/−160) megaparsecs; network matched-filter signal-to-noise ratio 26.0 (90% credible intervals)</td></tr>
+          <tr><th scope="row">Direction (inferred)</th><td>A long arc of sky, mostly in the southern hemisphere; the 90% credible area was about 600 square degrees in 2016 and is 250 square degrees in GWTC-2.1 (about 0.6% of the sky)</td></tr>
+        </tbody></table></div>
+    </details>
+    <details class="sg-about">
+      <summary>What this is, and what it isn’t</summary>
+      <ul>
+        <li><b>It is</b> released detector strain for about one second, processed for display. It is not live, not a sound recording and not a picture of the black holes.</li>
+        <li><b>Processing:</b> noise estimated from 1,024 s around the event; whitening; a 35–350 Hz zero-phase filter; in the filtered view, selected narrow spectral peaks attenuated. The filters also affect the signal; the display agrees closely with, but is not identical to, the detection paper’s Figure 1.</li>
+        <li><b>The model</b> is a numerical-relativity waveform published with the detection paper; it is off by default and never drawn on the whitened view.</li>
+        <li><b>The sound</b> is detector strain played as sound: the original-pitch clips keep the signal’s own frequencies (35–350 Hz, easier on headphones); the “+400 Hz” clips raise every frequency by 400 Hz to make it easier to hear, and are labelled as transformed. Each clip is levelled to its own peak, so loudness is relative only.</li>
+        <li><b>Calibration:</b> the detection paper stated an uncertainty below 10% in amplitude and 10° in phase; below 10 Hz the data are not calibrated and their offset has no meaning.</li>
+        <li><b>No map marker:</b> two detectors fix the direction only as an arc on the sky.</li>
+        <li><b>12A, radio astronomy,</b> is a separate part of this section, not yet assessed.</li>
+      </ul>
+    </details>
+    <p class="dim">Credit: this research has made use of data or software obtained from the Gravitational Wave Open Science Center (gwosc.org), a service of the LIGO Scientific Collaboration, the Virgo Collaboration, and KAGRA. Data: GWOSC strain release for GWTC-1, doi:10.7935/82H3-HH23, licence CC BY 4.0; model: Abbott et al. 2016, Physical Review Letters 116, 061102, Figure 1. Processed by Mother Earth. <a href="sources.html#signals-gw">Sources &amp; Details</a></p>
+  </section>
 </main>
 <script src="signals.js?v=202612311000"></script>
 <script>(()=>{const b=document.getElementById('sd-open'),st=document.getElementById('sd-status');let g=0;
@@ -463,6 +502,15 @@ b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSpectra
 b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-spectral.js?v=202612040700';s.integrity='sha384-HFiiM2ewEvYeSog2I3uuH0VJ3IXomQR4X+UPcw/POTjNNQRSt29VAOLsKTg07KDq';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgSpectral)return f(k,'its code is not usable');g++;window.__sgSpectral.open(t0)};
+s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
+<script>(()=>{const b=document.getElementById('gw-open'),st=document.getElementById('gw-status'),L=b.textContent;let g=0,s=null,tm=0;
+const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
+const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the detector-data viewer ('+w+'). The chart is not shown; the description and tables stay available.'};
+b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgGw){window.__sgGw.open(t0);return}if(s)return;const k=++g;
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-gw.js?v=202612050915';s.integrity='sha384-fEE1zjiN3H5pLBEs/LTkV+V04VZga10tx4dfsqI6JRX4KiLW9/z7x6RbF7Xq0R5I';
+tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
+s.onload=()=>{if(k!==g)return;drop();if(!window.__sgGw)return f(k,'its code is not usable');g++;window.__sgGw.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
 </body>

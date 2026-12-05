@@ -1,0 +1,60 @@
+signals-gw-ui break controls, revision r1: signals-gw.js 100cd44b9c94… (30,456 B, key 202612050915), Chromium 158.0.8127.88, 8 in parallel
+Each BREAK must apply (else exit 2). While the module is over its 30,000 B cap, check 1h fails on every run, so a break counts as caught only if it fails a check OTHER than 1h ('other' column). server = HTTP status of the local server before/after the run.
+audio-stale-adopt was re-anchored to the revised line (its first run exited 2: pattern not found) and rerun alone; the other 56 ran with the test file identical except that one break definition.
+eager-load                 exit=1 other=14  server=200/200 | first non-1h: FAIL 1f ready, one generation, both grids ready, no clip loaded {"state":"ready","why":"","kind":"",
+no-hash                    exit=1 other=5   server=200/200 | first non-1h: FAIL 8a tampered data: integrity failure, nothing drawn, no retry, static text stays [{"state":"read
+no-cap                     exit=1 other=2   server=200/200 | first non-1h: FAIL 1-7 block completed "page.check: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for
+no-schema                  exit=1 other=29  server=200/200 | first non-1h: FAIL 9 schema: extra key fails, nothing drawn, no retry ["ready","",""]
+coerce-counts              exit=1 other=2   server=200/200 | first non-1h: FAIL 1-7 block completed "page.check: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for
+no-length-check            exit=1 other=1   server=200/200 | first non-1h: FAIL 9 schema: decoded byte length short fails, nothing drawn, no retry ["ready","",""]
+no-identity-check          exit=1 other=3   server=200/200 | first non-1h: FAIL 9 schema: identity: event version v4 fails, nothing drawn, no retry ["ready","",""]
+no-source-check            exit=1 other=1   server=200/200 | first non-1h: FAIL 9 schema: sources: a different raw sha fails, nothing drawn, no retry ["ready","",""]
+no-audio-meta-check        exit=1 other=3   server=200/200 | first non-1h: FAIL 9 schema: audio rate 4096 fails, nothing drawn, no retry ["ready","",""]
+stale-adopt                exit=1 other=1   server=200/200 | first non-1h: FAIL 16g leaving after the data arrived but before it is checked: the late result is not adopted [{"
+no-abort                   exit=1 other=2   server=200/200 | first non-1h: FAIL 16a leaving while the data loads: not adopted, request aborted [{"state":"idle","why":"","kind"
+no-prereveal-check         exit=1 other=1   server=200/200 | first non-1h: FAIL 11b clock past 15 s after hashing the data: the pre-reveal check refuses to show it [{"state":"
+retry-after-integrity      exit=1 other=30  server=200/200 | first non-1h: FAIL 8a tampered data: integrity failure, nothing drawn, no retry, static text stays [{"state":"fail
+partial-panel              exit=1 other=2   server=200/200 | first non-1h: FAIL 11b clock past 15 s after hashing the data: the pre-reveal check refuses to show it [{"state":"
+draw-failure-ready         exit=1 other=2   server=200/200 | first non-1h: FAIL 12b never passed through ready ["loading","ready","failed"]
+no-leave-reset             exit=1 other=6   server=200/200 | first non-1h: FAIL 7a pagehide releases the panel, the clips and their object URLs; static text intact [{"state":"
+grid-gates-panel           exit=1 other=1   server=200/200 | first non-1h: FAIL 13a tampered H1 grid: local integrity failure; panel ready; L1 grid fine; no retry button for i
+grid-unhashed              exit=1 other=5   server=200/200 | first non-1h: FAIL 13a tampered H1 grid: local integrity failure; panel ready; L1 grid fine; no retry button for i
+grid-no-timeout            exit=1 other=1   server=200/200 | first non-1h: FAIL 13g the watchdog cancels the slow grid’s request at the deadline (does not wait for it) [["cs
+readout-same-index         exit=1 other=9   server=200/200 | first non-1h: FAIL 4e align readout says shifted and inverted, at the cursor’s displayed time ["−0.1605 s (09:
+readout-no-edge            exit=1 other=2   server=200/200 | first non-1h: FAIL 4g aligned readout at sample 0 equals the shifted trace at the cursor (no L1 sample yet: unavai
+hide-keeps-job             exit=1 other=2   server=200/200 | first non-1h: FAIL 18a hidden while the clip is being fetched: the job is cancelled, nothing adopted or played, th
+start-ignores-hidden       exit=1 other=2   server=200/200 | first non-1h: FAIL 18e start guard: a clip adopted while the page is hidden (no event delivered) is not started; i
+grid-no-late               exit=1 other=2   server=200/200 | first non-1h: FAIL 19a grids completing after the deadline (20 s), before the deferred watchdog: local retryable t
+audio-no-late              exit=1 other=2   server=200/200 | first non-1h: FAIL 19c clip ready after its deadline (20 s), before the deferred watchdog: local timeout; element 
+retry-aborts-sibling       exit=1 other=8   server=200/200 | first non-1h: FAIL 1f ready, one generation, both grids ready, no clip loaded {"state":"ready","why":"","kind":"",
+leave-keeps-grids          exit=1 other=1   server=200/200 | first non-1h: FAIL 20b leaving with an H1 retry and the first L1 request both in flight cancels both; nothing is a
+ticks-crowded              exit=1 other=2   server=200/200 | first non-1h: FAIL 17c 390 px: five tick labels (every 0.2 s), unit in the axis caption; readout keeps full precis
+caption-overflows          exit=1 other=1   server=200/200 | first non-1h: FAIL 17d 390 px: every chart label, including the axis caption, fits inside the chart (C1) [["second
+grid-no-retry              exit=1 other=6   server=200/200 | first non-1h: FAIL 13d grid HTTP 503: local network failure with a retry button; panel ready {"state":"ready","why
+autoscale-spec             exit=1 other=1   server=200/200 | first non-1h: FAIL 5d fixed linear scale: each code has one colour, and every distinct in-scale code (of 127) a di
+eager-audio                exit=1 other=3   server=200/200 | first non-1h: FAIL 1f ready, one generation, both grids ready, no clip loaded {"state":"ready","why":"","kind":"",
+autoplay                   exit=1 other=4   server=200/200 | first non-1h: FAIL 6c player note names the clip and its frequencies 
+audio-unhashed             exit=1 other=4   server=200/200 | first non-1h: FAIL 14a tampered clip: local integrity failure; panel ready; no audio element; the same file would 
+audio-integrity-retries    exit=1 other=1   server=200/200 | first non-1h: FAIL 14b pressing Play again does not refetch a clip that failed integrity 
+audio-failure-panel        exit=1 other=1   server=200/200 | first non-1h: FAIL 14a tampered clip: local integrity failure; panel ready; no audio element; the same file would 
+no-pause-others            exit=1 other=1   server=200/200 | first non-1h: FAIL 6h2 one player: pressing Play here pauses a recording elsewhere on the page 
+audio-stale-adopt          exit=1 other=4   server=200/200 | first non-1h: FAIL 14g choosing another clip while one loads cancels it (nothing adopted) {"H1_orig":"failed:netwo
+audio-wrong-duration       exit=1 other=1   server=200/200 | first non-1h: FAIL 14e a clip of the wrong length (re-pinned) is refused locally {"H1_ssb400":"ready"}
+model-default-on           exit=1 other=14  server=200/200 | first non-1h: FAIL 2a default: filtered strain, model off, align off, H1 spectrogram, selection at the H1 envelope
+model-on-whitened          exit=1 other=1   server=200/200 | first non-1h: FAIL 4a whitened: no model drawn even though it was switched on; model checkbox disabled; align enab
+model-nominal-start        exit=1 other=1   server=200/200 | first non-1h: FAIL 3b model points start at each model file’s own time (not a nominal +0.25 s) and carry its val
+event-ref-tref             exit=1 other=4   server=200/200 | first non-1h: FAIL 2f every point at its sample time (T_EVENT reference) and committed value (±0.06 px) 
+align-no-invert            exit=1 other=1   server=200/200 | first non-1h: FAIL 4d align: L1 drawn 6.9 ms later and inverted; H1 unchanged 
+sigma-as-significance      exit=1 other=1   server=200/200 | first non-1h: FAIL 4c note: σ is not the detection significance 
+readout-off-by-one         exit=1 other=23  server=200/200 | first non-1h: FAIL 2a default: filtered strain, model off, align off, H1 spectrogram, selection at the H1 envelope
+utc-off                    exit=1 other=24  server=200/200 | first non-1h: FAIL 2b default readout exact ["+0.0246 s (09:50:44.425 UTC; GPS 1126259462.4246), sample 1280 of 16
+pageup-wrong               exit=1 other=9   server=200/200 | first non-1h: FAIL 2i Page Up 41 samples (20 ms), right one 411
+loader-no-pagehide         exit=1 other=6   server=200/200 | first non-1h: FAIL 16b before-return: leaving retires the pending open {"btnHidden":false,"btnText":"Show the dete
+loader-no-gen-check        exit=1 other=4   server=200/200 | first non-1h: FAIL 16c before-return: the late module fetches nothing and shows nothing ["ready",{"grid_H1":1,"gri
+static-table-hidden        exit=1 other=35  server=200/200 | first non-1h: FAIL 1c static explanation and the 8-row table present before any load {"btnHidden":false,"btnText":
+static-wrong-peak          exit=1 other=1   server=200/200 | first non-1h: FAIL 1d static peak times equal the GPT-passed assessment peaks ["09:50:45.424 UTC","09:50:45.419 UT
+wording-latest-catalogue   exit=1 other=2   server=200/200 | first non-1h: FAIL 1e wording: D10 wording "D10 wording"
+wording-recording          exit=1 other=2   server=200/200 | first non-1h: FAIL 1e wording: sound not a recording "sound not a recording"
+wording-live               exit=1 other=2   server=200/200 | first non-1h: FAIL 1e wording: not live "not live"
+catalogue-12a-live         exit=1 other=1   server=200/200 | first non-1h: FAIL 1a catalogue: 12B live and linked; 12A not yet assessed 
+map-marker                 exit=1 other=1   server=200/200 | first non-1h: FAIL 1e wording: no coordinates for the source "no coordinates for the source"

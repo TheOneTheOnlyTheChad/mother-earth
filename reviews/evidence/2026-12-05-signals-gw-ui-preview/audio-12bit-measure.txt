@@ -1,0 +1,6 @@
+P2a measurement (not built): committed 16-bit 8 kHz clips re-encoded with samples rounded to multiples of 16 (12 significant bits); soundfile/libFLAC default level
+H1-orig: 8000 Hz, 32000 samples, 16-bit 15106 B -> 12-bit 12289 B, rounding error 58.2 dB below signal (source sha a429ff1aed2d)
+L1-orig: 8000 Hz, 32000 samples, 16-bit 16044 B -> 12-bit 12508 B, rounding error 59.1 dB below signal (source sha 47dc49ff6cf6)
+H1-ssb400: 8000 Hz, 32000 samples, 16-bit 19469 B -> 12-bit 12842 B, rounding error 57.9 dB below signal (source sha 3e92ed6971d2)
+L1-ssb400: 8000 Hz, 32000 samples, 16-bit 21498 B -> 12-bit 13213 B, rounding error 59.1 dB below signal (source sha 5335de53cb47)
+total 16-bit 72117 -> 12-bit 50852

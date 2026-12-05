@@ -2,6 +2,112 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 5 Dec 2026
+
+## 5 Dec 11:50 UTC — **SIGNALS section 12B: GPT final RC recheck PASS at `122e009` filed; holding for Chad's Approve line** (not merged or deployed)
+- GPT's final RC recheck is filed unchanged (`709708a6…0c91`; ZIP `58360f01…f397`, 14/14 MANIFEST OK). RC-R1 is closed and no review blocker remains for `122e0092c95c9af8fc07f6f9fa4c7ab3b8034393`.
+- **Proposed final RC head:** the commit that files this recheck, the direct child of `122e009` on `signals-gw-rc`. It is records only, changing no served path. Its full hash is reported in chat.
+- **Unchanged:** payload `5c743f2`, manifest `50b4e574…7f3a` (154) and verifier `e96c385f…dc73`.
+- Checklist rev 68 (G7b2). **Holding for Chad's own `Approve:` line naming the exact candidate.**
+
+## 5 Dec 11:45 UTC — **SIGNALS section 12B: GPT RC review REVISE (records only) filed; RC-R1 REGISTER wording corrected** (not merged or deployed)
+- GPT's RC review of `86670f4` is filed unchanged (`c4de2ead…7b7d`; ZIP `2bff05c2…bf06`, 37/37 MANIFEST OK). GPT found no payload, manifest or verifier defect.
+- **RC-R1:** REGISTER said the page and Sources both carry GWOSC's acknowledgement paragraph. Now: the Signals page carries the opening credit sentence; Sources carries the full paragraph verbatim; both identify the data DOI and licence. The review-history line is clarified (`63778ef` REVISE → `818d4c0` → `cff261a` PASS).
+- **Unchanged:** payload `5c743f2`, manifest `50b4e574…7f3a` (154) and verifier `e96c385f…dc73`. No UI or science run, as directed.
+- Checklist rev 67 (G7b). Next: GPT's brief final recheck of the records-only head, then Chad's own Approve line naming that exact head.
+
+## 5 Dec 11:20 UTC — **SIGNALS section 12B: release candidate `signals-gw-rc` frozen for GPT's RC review** (not merged or deployed)
+- Chad: "GO" (the release-candidate stage, after GPT's records recheck PASS at `cff261a`).
+- **Payload `5c743f2`:** served bytes identical to the GPT-passed preview; no wording or code change.
+- **RC head (records only):** REGISTER entry, manifest tool extended to `assets/signals/gw/`, manifest, verifier, RC record and evidence.
+- **Manifest:** 154 paths (base: section 9's 145; added 9, changed 2, removed 0), `50b4e574…7f3a`.
+- **Verifier:** `e96c385f…dc73`. Local run `manifest_ok` and 154/154; with one byte of `signals-gw.js` flipped, 153/154.
+- **Payload checks:**
+  - gw-ui 178/178, signals-ui 66/66, Animals 107/108 (19b historical, +9,123 B);
+  - SRI check and builder `--check` OK.
+- **GWOSC metadata recheck** (no data files): the v3 and v4 event records and the acknowledgement page are byte-identical to the 5 Dec captures.
+- **Two discarded Animals attempts (disclosed in the RC record §2):** the export cannot run `git`, and the 8899 server had stopped.
+- Checklist rev 66 (G7a). Next: GPT's RC review, then Chad's own Approve line naming the exact RC head.
+
+## 5 Dec — **SIGNALS section 12B: preview review complete (GPT records recheck PASS at `cff261a`)** (records only; no RC, merge or deployment)
+- GPT's records recheck of `cff261a` is PASS. N1 and N2 are closed, R1–R4 and C1/C2 stay closed, and no preview blocker remains.
+- Filed unchanged: `reviews/2026-12-05-signals-gw-ui-preview-records-recheck-gpt.md` (`fb201117…b1b5`) and its evidence ZIP (`5940a049…e40f`, 28/28 MANIFEST OK).
+- The release candidate is a separate stage and has not started. Production needs Chad's own Approve line naming the exact candidate; GPT's PASS is not that approval. Checklist rev 65 (G6e).
+
+## 5 Dec 10:55 UTC — **SIGNALS section 12B: GPT's r1 recheck closes R1–R4; N1 and N2 records corrections frozen for a brief recheck** (branch `signals-gw-ui`; no RC, merge or deployment)
+- GPT's recheck of `818d4c0` is filed unchanged (`c62ffa9d…7915`; ZIP `efa9e70d…88fb`, 23/23 MANIFEST OK). R1–R4 and C2 are closed and C1's implementation passes. GPT asked for two records corrections.
+- **N1:** Sources printed a stale sha256 for `gw150914-R1.json` (`6cedad7a…`, from an earlier build). It now prints the actual `950f8875…5842`. New check 0g derives all seven printed sizes and fingerprints from the committed bytes; it fails on `818d4c0` and passes now (178/178).
+- **N2:** a new 390 px capture from the final module shows the caption ending after the date and all text inside the chart. The pre-fix image is kept, labelled superseded.
+- The module, page, data and clips are unchanged, and the functional and scientific evidence is reused. Checklist rev 64 (G6c, G6d). Next: GPT's brief records recheck.
+
+## 5 Dec — **SIGNALS section 12B: Chad raised the module cap to 30,500 B** (tests and records only)
+- Chad: "we can raise the cap for this one i am happy with that." The module cap for section 12B is now 30,500 B; the module is 30,456 B, leaving 44 B of headroom.
+- Only the UI test's cap figure changed. The module, assets and page are unchanged from `ae60314`. UI 177/177. The break and suite evidence from revision r1 stands.
+- Checklist rev 63a (G6b done). Next: GPT's recheck of the frozen head.
+
+## 5 Dec 08:55 UTC — **SIGNALS section 12B: GPT preview review REVISE filed; revision r1 fixes R1–R4, C1 and C2; module 456 B over its cap, for Chad** (branch `signals-gw-ui`; not merged, not deployed)
+- GPT's review of `63778ef`, relayed by Chad and read from GPT's Mac folder, is filed unchanged: `reviews/2026-12-05-signals-gw-ui-preview-review-gpt.md` (`0f107cf7…1526`) and its evidence ZIP (`e7147f7b…c3cf`, 15/15 MANIFEST OK).
+  - R1: the aligned L1 readout used the unshifted sample.
+  - R2: a pending clip could start after the page was hidden.
+  - R3: grid and clip deadlines relied on watchdog delivery.
+  - R4: a grid retry aborted the other grid's healthy request.
+  - Comments: C1 narrow tick labels; C2 injection wording.
+- **Revision r1.**
+  - The readout uses the displayed time, with L1 interpolated at detector time t − 6.9 ms, and says "unavailable" before the shifted record starts.
+  - Hiding the page cancels a pending clip, and nothing starts while hidden.
+  - Absolute deadlines are checked after each asynchronous stage.
+  - Each grid has its own job.
+  - Narrow-screen labels are thinned, and the caption no longer clips at 390 px.
+  - The injections wording is the cautious one.
+  - Data, grids, the four 16-bit clips, the builder and the processing are unchanged.
+- **Tests.**
+  - UI 176/177: the only failure is 1h, the module cap.
+  - The new checks fail on `63778ef` (24 failures).
+  - All 57 break controls caught by a check other than 1h.
+  - Shared suites as before (Animals 19b disclosed, +9,123 B).
+  - Harness and server problems found during the runs are disclosed in the preview record §7.3.
+- **Size: decision needed from Chad.** The module is 30,456 B against the accepted 30,000 B cap (over by 456 B). First open is 73,378 B, within 80,000 B. No minifying or comment stripping was done.
+- Checklist rev 63 (G6, G6a, G6b). Next: Chad's decision on the module cap, then GPT's recheck of the frozen r1 head.
+
+## 5 Dec 07:05 UTC — **SIGNALS section 12B: Chad accepted P1 and P2b; preview caps amended** (tests and records only; branch `signals-gw-ui`)
+- Chad (5 Dec): "P1 and P2b accepted." Caps are now module 30,000 B, first open 80,000 B, audio 75,000 B total and 22,000 B per clip. The four 16-bit, 8 kHz clips are unchanged. The decision covers the size budgets only; no merge or deployment.
+- Overruns against the original D9 caps are recorded in the preview record §2: module +9,772, first open +2,694, audio +12,117, largest clip +1,498. Headroom under the new caps: module 228 B, largest clip 502 B.
+- `phase1/signals-gw-ui.test.cjs` now enforces the amended caps (143/143). Module, assets, builder, processing and behaviour are byte-identical to `50f0a91`; the break and suite evidence is reused unchanged. Checklist rev 62a (G5a). Next: GPT's preview review of the new head.
+
+## 5 Dec 06:30 UTC — **SIGNALS section 12B: branch preview `signals-gw-ui` frozen for GPT's preview review** (page only; not merged, not deployed)
+- Chad's go (5 Dec): D1–D12 as recommended; D6 four clips at 8 kHz, fetched on first Play; D3 and D10 wording corrected; acknowledgement snapshot included (announced; saved by Chad 07:13 SAST; `e4383282…58e1`). No new scientific source download, account, correspondence, hub change, merge or deployment.
+- Built: `build_gw.py`, assets in `assets/signals/gw/`, `signals-gw.js` (SRI key `202612050700`), section `#gw` and catalogue 12B live in `signals.html`, `#signals-gw` in `sources.html`. 12A stays not yet assessed.
+- Tests: builder 55/55 with 8/8 breaks caught; UI 143/143 with 47/47 breaks caught (first run caught 44/48: three gaps fixed with new checks, one unreachable check removed); shared suites signals-ui 66, sound 86, nav 3,886, magnetic 110, solar 76 all pass; Animals 19b historical gate disclosed (+9,095 B), not raised.
+- Measured against D9: data 24,031 and grids 18,891 within; module 29,772 (cap 20,000), first open 72,694 (70,000) and audio 72,117 (60,000; largest clip 21,498 vs 20,000) over. Proposed for Chad, caps not raised: P1 (module 30,000, first open 80,000) and P2a (12-bit clips, measured 50,852, within caps) or P2b (raise audio caps).
+- Next: GPT's preview review of the frozen commit. Record: `reviews/2026-12-05-signals-gw-ui-preview.md`. Checklist rev 62 (G4, G5).
+
+## 5 Dec 04:54 UTC — **SIGNALS section 12B: GPT focused recheck of assessment rev 2 PASS; holding for Chad's decisions** (records only; branch `signals-gw-assess`)
+- GPT's recheck of `cda0acd`, relayed by Chad, filed unchanged: `reviews/2026-12-05-signals-section12b-assessment-rev2-recheck-gpt.md` (`3218ef80…a8f6`) and its evidence zip (`503f2062…b3fe`, 19/19 MANIFEST OK). PASS: R1, R2 and C1 closed at assessment level; 162/162 focused checks (custody, code equivalence, package arrays, containment, proposal text); no blocking finding.
+- Limits carried (GPT): no independent DSP rerun, no listening, no browser or device decoding; the DSP results stay attributed to Claude.
+- Next: Chad's D1–D12 (D6 audio after listening) and a separate preview build go. The PASS authorises no implementation or production. Checklist rev 61 (G3b). Heading time: clock reading 04:54:47 UTC before the commit.
+
+## 5 Dec 04:21 UTC — **SIGNALS section 12B: GPT review of rev 1 filed (feasibility PASS; REVISE R1–R2); assessment rev 2 frozen for GPT's focused recheck** (docs only; branch `signals-gw-assess`)
+- GPT's review of `49e3f19`, relayed by Chad, filed unchanged: `reviews/2026-12-05-signals-section12b-assessment-review-gpt.md` (`6f825b14…7610`) and its evidence zip (`1eb83110…dcb0`, 19/19 MANIFEST OK).
+- **R1 (GPT's catch, correct):** rev 1's waveform package crop was −0.6 to +0.2 s around T_REF (09:50:45.0 UTC), i.e. GPS [1126259461.4, 1126259462.2). It missed the event (…462.4), both envelope peaks and the whole model. Rev 1's check figure did not draw that crop.
+  - **Rev 2:** one reference, T_EVENT = GPS 1126259462.4, for every window (series [1126259461.8, 1126259462.6); spectrogram −2.0 to +0.4 s; audio ±2 s). Each model keeps its own file time axis.
+  - The script asserts containment (event, both peaks and both models inside the encoded arrays; peaks inside the grid columns and audio; edge-safe), and a negative control applying the rev 1 crop fails all three checks as required.
+  - The check figure is now drawn only from the package arrays. Grids and audio are byte-identical (their windows were already correct); series sizes are unchanged.
+- **R2:** §7.3 now states the loader contract concretely:
+  - hash-before-use for JSON, PNG and FLAC (no element loads a network URL directly);
+  - capped reads; a 15 s panel deadline; generation and abort ownership;
+  - terminal vs retryable classes, with optional grid and audio failures kept local;
+  - audio fetched only on first Play, as its own job;
+  - a bounded schema with no coercion; positive and negative controls listed in §7.4.
+- **C1:** frequency precision (bin centre 96 Hz, 16 Hz spacing, Blackman ENBW 27.63 Hz; none an uncertainty); processing described as adapted (normalisation difference; the 1024 s PSD includes the event); "agreement" not "reproduces"; "selected narrow spectral peaks attenuated"; negligible rather than zero aliasing; the section 8 licence comparison removed; acknowledgement custody corrected (read, not stored; a snapshot is proposed at the build go); calibration quoted as the discovery paper's; the guide cited as currently linked.
+- Evidence: `assess_gw150914.py` rev 2 (`GW_REV=1` reproduces rev 1 byte for byte), `gw-assessment-results-rev2.json` (`1b49a79b…7f7e`), `check_figure_rev2.py`; rev 1 files kept unchanged. Mac packet `_review/signals-gw-assessment-rev2/`. Checklist rev 60 (G3, G2b, G3b). No new download, build, broad pack, Animals check, hub, page, merge or deployment. Heading time: clock reading 04:21:25 UTC before the commit.
+
+## 5 Dec 03:59 UTC — **SIGNALS section 12B (gravitational waves): assessment rev 1 frozen for GPT's review** (docs only; branch `signals-gw-assess`)
+- Chad's go (5 Dec): bounded docs-only assessment of one short historical GW150914 example (detector strain, spectrogram, explicitly processed audio); 12A separate. Orientation reused from 4 Dec (main `8f9369f`, 145/145, hub 0.6.25); no new sweep.
+- Sample (each batch announced in chat first, saved by Chad, hashed in page, on the Mac and after staging): batch A, 10 files, 5,139,285 B (GWTC-1 v3 R1 32 s H1/L1; 2016 V2 32 s H1/L1 with published md5 match; LIGO Fig. 1 data ×6); batch B, 2 files, 256,024,189 B (R1 4096 s H1/L1, noise estimate only, never served); API evidence capture 76,323 B (03:53:42–03:54:22 UTC). Mac `_source-data/signals-gw/`. The container shell can't reach gwosc.org (proxy allowlist); the browser pane was used; no VPN needed.
+- Findings: CC BY 4.0, no authentication; v3 (GWTC-1, DOI 10.7935/82H3-HH23) is the event version whose strain the API links (v4 GWTC-2.1 lists none in API v2); R1 = 2016 V2 (C02) to 6.5e-11 of the noise; DQ 127 every second; L1 CW hardware injections active throughout (mask 23), no transient injections; 0 NaN; GPS−UTC 17 s (GWOSC's event-API HTML shows 09:50:44 for GPS …462.4; computed 09:50:45.4). The old worked example is unmaintained (recorded); the maintained guide (CQG 2020 and its notebook) was followed. My processing reproduces LIGO's Fig. 1 data (correlation 0.987 H1, 0.943 L1); L1 first by 7.3 ms, inverted (paper 6.9 ms).
+- Proposal (nothing built): filtered strain (default) with an off-by-default model overlay; whitened view; whitened spectrogram on a fixed scale; user-started audio of processed strain (original and +400 Hz, labelled transformed); text-only sky location; measured package ≈ 60 KB without audio, ≈ 113 KB with four clips; D1–D12 for Chad.
+- Records: assessment `docs/concepts/SIGNALS-SECTION12B-ASSESSMENT-AND-PROPOSAL.md` rev 1; evidence `reviews/evidence/2026-12-05-signals-gw-assessment/`; checklist rev 59 (G0–G2). Mac review packet `_review/signals-gw-assessment/` (check figure, grid PNGs, audio candidates). No hub, page, REGISTER, account, correspondence, merge or deployment. Heading time: clock reading 03:59:42 UTC before the commit.
+
 # 4 Dec 2026
 
 ## 4 Dec 18:44 UTC — **SIGNALS section 9 CLOSED OUT; handover written; nothing selected next** (records only)

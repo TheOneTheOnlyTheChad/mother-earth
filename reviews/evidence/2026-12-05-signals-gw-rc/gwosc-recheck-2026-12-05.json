@@ -1,0 +1,18 @@
+{
+ "purpose": "RC source/version recheck for SIGNALS section 12B (metadata only; no strain or data file requested). Browser pane, public GWOSC pages, fetch(cache:'no-store'), sha256 computed in the page.",
+ "checked_utc": ["2026-12-05T11:17:50.507Z", "2026-12-05T11:18:04.537Z"],
+ "results": {
+  "eventapi_GWTC-1-confident_GW150914_v3": {"url": "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/", "status": 200, "bytes": 13903, "sha256": "1ce014e3277cc6ef491daa48250465eefda026f2b974d2a15bb8c6ea5596e37e",
+   "assessment_capture_sha256": "1ce014e3277cc6ef491daa48250465eefda026f2b974d2a15bb8c6ea5596e37e", "unchanged": true, "version": 3,
+   "strain_4khz_32s_hdf5": ["https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/H-H1_GWOSC_4KHZ_R1-1126259447-32.hdf5", "https://gwosc.org/eventapi/json/GWTC-1-confident/GW150914/v3/L-L1_GWOSC_4KHZ_R1-1126259447-32.hdf5"],
+   "note": "the listed 4 kHz 32 s files are the retained S1 and S2 by name; their bytes are pinned by the builder and were not refetched"},
+  "eventapi_GWTC-2.1-confident_GW150914_v4": {"url": "https://gwosc.org/eventapi/json/GWTC-2.1-confident/GW150914/v4/", "status": 200, "bytes": 6934, "sha256": "6fefd9719c8350eadae48c02e5e6a2a5151bd1d96c71bb00017a6b64f9614733",
+   "assessment_capture_sha256": "6fefd9719c8350eadae48c02e5e6a2a5151bd1d96c71bb00017a6b64f9614733", "unchanged": true,
+   "values": {"mass_1_source": [34.6, -2.6, 4.4], "mass_2_source": [30, -4.6, 2.9], "final_mass_source": [61.5, -2.9, 3.4], "luminosity_distance": [470, -160, 140], "network_matched_filter_snr": 26},
+   "page_table_agrees": true},
+  "eventapi_event_GW150914_all_versions": {"url": "https://gwosc.org/eventapi/json/event/GW150914/", "status": 200, "latest_listed": "GW150914-v4", "note": "the all-versions endpoint lists v4 as the current version; v3 (the strain release used) remains reachable at its own URL"},
+  "acknowledgement_page": {"url": "https://gwosc.org/acknowledgement/", "status": 200, "bytes": 14246, "sha256": "e4383282fc4a21c20ce51085f599ab4014ed4049bdf01a6c4dc9a4047b8b58e1",
+   "snapshot_sha256": "e4383282fc4a21c20ce51085f599ab4014ed4049bdf01a6c4dc9a4047b8b58e1", "unchanged": true, "paragraph_present": true}
+ },
+ "conclusion": "No change: both event records and the acknowledgement page are byte-identical to the 5 Dec 2026 assessment captures and snapshot; the GWTC-2.1 values on the page match."
+}

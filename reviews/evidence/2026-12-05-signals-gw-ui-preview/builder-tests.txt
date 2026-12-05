@@ -1,0 +1,2 @@
+test_build_gw (assets assets/signals/gw): 50 passed, 0 failed
+test_build_gw (incl. fixtures and --check): 55 passed, 0 failed
