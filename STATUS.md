@@ -4,6 +4,15 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 5 Dec 2026
 
+## 5 Dec 12:05 UTC — **SIGNALS section 12B (gravitational waves, GW150914) is LIVE** (page only; no hub change)
+- **Approval:** Chad's own Approve line naming `22b8809` (quoted in full in the release record).
+- **Merge:** `787b49b` (`--no-ff`, parents `8f9369f` and `22b8809`, tree identical to the candidate's), pushed 11:50:49 UTC with no force.
+- **Deploy:** observed on the live site at 11:57:54 UTC (module and manifest served with their pinned bytes). The `gh api` Actions query returned no data here, so no Pages run number is recorded.
+- **Pinned verifier:** run unchanged, detached, from the live manifest page. **manifest_ok true, 154/154**, all 200, 11:58:08–11:59:13 UTC; report `555c6aea…` (byte-identical to the page's).
+- **Live inspection:** nothing loads before Open. Open makes 4 requests and draws two 1,639-point panels; the readout is correct. The first Play fetches one FLAC (4.0 s) and plays it.
+- **Follow-up noted (not changed):** the Open button's "three files, about 43 KB" leaves out the 30 KB module.
+- REGISTER is now live. Checklist rev 69 (G7c, G8). Record: `reviews/2026-12-05-signals-gw-release-record.md`.
+
 ## 5 Dec 11:50 UTC — **SIGNALS section 12B: GPT final RC recheck PASS at `122e009` filed; holding for Chad's Approve line** (not merged or deployed)
 - GPT's final RC recheck is filed unchanged (`709708a6…0c91`; ZIP `58360f01…f397`, 14/14 MANIFEST OK). RC-R1 is closed and no review blocker remains for `122e0092c95c9af8fc07f6f9fa4c7ab3b8034393`.
 - **Proposed final RC head:** the commit that files this recheck, the direct child of `122e009` on `signals-gw-rc`. It is records only, changing no served path. Its full hash is reported in chat.

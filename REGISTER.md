@@ -1047,7 +1047,7 @@ Common to all six: **licence CC BY 4.0**; **commercial use: with attribution** (
 - **Not used:** SWPC real-time JSON (operational product); GOES-16/17; the flare-report CSV (read, not retained); imagery; any account.
 - **Commercial use:** yes, as stated in the files ("redistributed and used without restriction"); no endorsement implied.
 
-## GWOSC — LIGO Hanford (H1) and Livingston (L1) strain around GW150914, GWTC-1 strain release R1 (event version GW150914-v3, doi:10.7935/82H3-HH23), 4096 Hz — SIGNALS section 12B "Gravitational waves" (12A radio astronomy separate, not assessed) on `signals.html` — **observed; one dated event, 14 Sep 2015 09:50:45.4 UTC (GPS 1126259462.4), historical replay; release candidate `signals-gw-rc` (not live)**
+## GWOSC — LIGO Hanford (H1) and Livingston (L1) strain around GW150914, GWTC-1 strain release R1 (event version GW150914-v3, doi:10.7935/82H3-HH23), 4096 Hz — SIGNALS section 12B "Gravitational waves" (12A radio astronomy separate, not assessed) on `signals.html` — **observed; one dated event, 14 Sep 2015 09:50:45.4 UTC (GPS 1126259462.4), historical replay; live since 5 Dec 2026 11:50 UTC (merge `787b49b` of `22b8809`, payload `5c743f2`; pinned verifier 154/154 with manifest_ok; `reviews/2026-12-05-signals-gw-release-record.md`)**
 - **Filed:** 5 Dec 2026, with the release candidate.
   - Chad (5 Dec): "D1–D12 accepted as recommended in assessment rev 2, with D6 settled below. Go: bounded §12B branch preview."
   - He accepted P1 and P2b ("Set caps to … Keep the four current 16-bit, 8 kHz clips unchanged") and raised the module cap to 30,500 B after revision r1 ("we can raise the cap for this one").

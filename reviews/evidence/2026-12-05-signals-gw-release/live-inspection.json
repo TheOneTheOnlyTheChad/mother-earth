@@ -1,0 +1,18 @@
+{
+ "site": "https://theonetheonlythechad.github.io/mother-earth/signals.html#gw",
+ "browser": "Claude desktop browser pane (Mac, Chrome engine), pane hidden",
+ "inspected_utc": ["2026-12-05T12:00:10.659Z", "2026-12-05T12:00:22.399Z"],
+ "deploy_probe_utc": "2026-12-05T11:57:54.138Z",
+ "deploy_probe": {"signals-gw.js": {"status": 200, "bytes": 30456, "sha256_prefix": "100cd44b9c945032"}, "reviews/evidence/2026-12-05-signals-gw-rc-manifest.json": {"status": 200, "bytes": 25524, "sha256_prefix": "50b4e574c1ccea26"}},
+ "before_open": {"gw_requests": [], "module_loaded": false,
+  "catalogue": ["12A. Radio astronomy not yet assessed", "12B. Gravitational waves available: historical replay (one event, two detectors)"],
+  "static_table_rows": 8, "open_button": "Show the detector data (three files, about 43 KB)",
+  "wording": {"not_live": true, "not_a_recording": true, "gwtc21_label": true, "cautious_injections": true, "latest_catalogue_absent": true}},
+ "after_open": {"state": "ready", "generation": 1, "requests": ["signals-gw.js?v=202612050915", "assets/signals/gw/gw150914-grid-H1.png", "assets/signals/gw/gw150914-grid-L1.png", "assets/signals/gw/gw150914-R1.json"],
+  "grids": {"H1": "ready", "L1": "ready"}, "spectrogram": "H1", "view": "strain_filtered", "model": false, "align": false, "clips": {}, "audio_elements": 0,
+  "panels": [["H1", 1639], ["L1", 1639]], "selection_zero_based": 1279,
+  "readout": "+0.0246 s (09:50:45.425 UTC; GPS 1126259462.4246), sample 1280 of 1639. Filtered strain: H1 0.15 ×10⁻²¹; L1 −0.02 ×10⁻²¹."},
+ "first_play_H1_orig": {"clip": "ready", "flac_requests": ["assets/signals/gw/gw150914-H1-orig-8k.flac"], "audio": [{"duration_s": 4, "paused": false}],
+  "message": "Playing: H1 (Hanford), original pitch and speed (35–350 Hz, as processed).", "then": "Stop pressed"},
+ "observation": "The Open button's '(three files, about 43 KB)' counts the data file and the two grids (24,031 + 9,639 + 9,252 B = 42,922 B) but not the 30,456 B module loaded with them; the first open is 73,378 B in four requests. Wording unchanged since the GPT-passed preview; recorded as a follow-up, not changed in this release."
+}
