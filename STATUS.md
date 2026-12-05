@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 5 Dec 2026
 
+## 5 Dec 10:55 UTC — **SIGNALS section 12B: GPT's r1 recheck closes R1–R4; N1 and N2 records corrections frozen for a brief recheck** (branch `signals-gw-ui`; no RC, merge or deployment)
+- GPT's recheck of `818d4c0` is filed unchanged (`c62ffa9d…7915`; ZIP `efa9e70d…88fb`, 23/23 MANIFEST OK). R1–R4 and C2 are closed and C1's implementation passes. GPT asked for two records corrections.
+- **N1:** Sources printed a stale sha256 for `gw150914-R1.json` (`6cedad7a…`, from an earlier build). It now prints the actual `950f8875…5842`. New check 0g derives all seven printed sizes and fingerprints from the committed bytes; it fails on `818d4c0` and passes now (178/178).
+- **N2:** a new 390 px capture from the final module shows the caption ending after the date and all text inside the chart. The pre-fix image is kept, labelled superseded.
+- The module, page, data and clips are unchanged, and the functional and scientific evidence is reused. Checklist rev 64 (G6c, G6d). Next: GPT's brief records recheck.
+
 ## 5 Dec — **SIGNALS section 12B: Chad raised the module cap to 30,500 B** (tests and records only)
 - Chad: "we can raise the cap for this one i am happy with that." The module cap for section 12B is now 30,500 B; the module is 30,456 B, leaving 44 B of headroom.
 - Only the UI test's cap figure changed. The module, assets and page are unchanged from `ae60314`. UI 177/177. The break and suite evidence from revision r1 stands.

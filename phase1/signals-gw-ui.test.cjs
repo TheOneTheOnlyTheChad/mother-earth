@@ -118,6 +118,12 @@ const readExp = (i, view = 'strain_filtered', model = false, align = false) => {
 
 ok('0a module pins equal every committed asset (bytes and sha256)', Object.entries(A).every(([k, v]) => JS.includes(`"${k}":["${v.file}",${v.bytes},"${v.sha256}"]`) && sha256(BYTES[k]) === v.sha256 && BYTES[k].length === v.bytes));
 ok('0b loader integrity matches the module', HTML.includes(sri(JS)));
+{ // N1 (GPT r1 recheck): every size and sha256 printed in Sources §12B is derived from the committed bytes, and no other fingerprint is printed there
+  const SRCS_HTML = fs.readFileSync(process.env.GW_SOURCES_HTML || path.join(ROOT, 'sources.html'), 'utf8'), i = SRCS_HTML.indexOf('<h2 id="signals-gw">'), blk = SRCS_HTML.slice(i, SRCS_HTML.indexOf('<h2 ', i + 10));
+  const want = Object.entries(A).map(([k, v]) => `<code>${v.file}</code> (${BYTES[k].length.toLocaleString('en-US')} bytes, sha256 <code>${sha256(BYTES[k])}</code>)`);
+  const printed = [...blk.matchAll(/sha256 <code>([0-9a-f]{64})<\/code>/g)].map(m => m[1]), actual = Object.keys(A).map(k => sha256(BYTES[k]));
+  ok('0g Sources §12B prints each file’s actual size and sha256 (from the committed bytes), and only those', i >= 0 && want.every(w => blk.includes(w)) && printed.length === actual.length && printed.every(h => actual.includes(h)),
+    { missing: want.filter(w => !blk.includes(w)).map(w => w.slice(6, 40)), stray: printed.filter(h => !actual.includes(h)) }); }
 ok('0c window and peaks agree with the GPT-passed assessment (T_EVENT reference; event, peaks and models inside)', Math.abs(D.window_gps[0] - (TE - 0.6)) < 1e-6 && Math.abs(D.window_gps[1] - (TE + 0.2)) < 1e-6
   && Math.abs(ST0 - RES.package_candidates.result.H1_wbp.first_sample_gps) < 1e-6 && RES.containment.all_pass === true && D.peaks.H1.gps === RES.envelope_peak.H1.gps);
 ok('0d no autoplay attribute and no audio element in the static page section', !/autoplay\s*=\s*true|\.autoplay\b/.test(JS) && !/<audio/.test(HTML.slice(HTML.indexOf('<section id="gw"'), HTML.indexOf('</section>', HTML.indexOf('<section id="gw"')))));

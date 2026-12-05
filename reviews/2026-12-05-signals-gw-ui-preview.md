@@ -371,5 +371,41 @@ No merge, deployment or release candidate is prepared. Production would need Cha
 
 - Loader key `202612050915`, SRI `sha384-fEE1zjiN3H5pLBEs/LTkV+V04VZga10tx4dfsqI6JRX4KiLW9/z7x6RbF7Xq0R5I` (`gw_sri.mjs --check` OK). Builder `--check --module`: CHECK OK, PINS unchanged.
 - Assets are byte-identical to `63778ef`: data `950f8875…5842`, grids `9f9b5aab…1273` / `72be52a0…9d60`, clips `a429ff1a…be51`, `47dc49ff…4eca`, `3e92ed69…ddaa`, `5335de53…f7d0`.
-- New evidence files in `reviews/evidence/2026-12-05-signals-gw-ui-preview/`: `gw-ui-r1.txt`, `gw-ui-r1-cap.txt`, `breaks-r1.txt`, `suites-r1.txt`, `r1-new-tests-on-63778ef.txt`, `gw-r1-w390-filtered-chart.png`, `gw-r1-desktop-whitened-aligned-chart.png`. The earlier evidence files are kept as the record of `50f0a91` and `63778ef`.
+- New evidence files in `reviews/evidence/2026-12-05-signals-gw-ui-preview/`: `gw-ui-r1.txt`, `gw-ui-r1-cap.txt`, `breaks-r1.txt`, `suites-r1.txt`, `r1-new-tests-on-63778ef.txt`, `gw-r1-w390-filtered-chart.png` (renamed in §8 to `gw-r1-w390-filtered-chart-SUPERSEDED-pre-caption-fix.png`: it was captured before the caption fix), `gw-r1-desktop-whitened-aligned-chart.png`. The earlier evidence files are kept as the record of `50f0a91` and `63778ef`.
 - Shared Signals suites (`suites-r1.txt`): signals-ui 66/66, sound 86/86, nav 3,886/3,886, solar 76/76, magnetic 110/110; Animals 107/108, with 19b the disclosed historical gate at +9,123 B.
+
+## 8. Records corrections after GPT's r1 recheck (N1, N2)
+
+5 Dec 2026 · Claude.
+
+- **GPT's recheck of `818d4c0`**, relayed by Chad and read from GPT's Mac folder, is filed unchanged:
+  - recheck: `reviews/2026-12-05-signals-gw-ui-preview-r1-recheck-gpt.md` (12,531 B, `c62ffa9d…7915`);
+  - evidence: `reviews/evidence/2026-12-05-signals-gw-ui-preview-r1-recheck-gpt/SIGNALS-GW-UI-PREVIEW-R1-RECHECK-EVIDENCE-2026-12-05.zip` (10,655,587 B, `efa9e70d…88fb`; CRC clean, 23/23 MANIFEST entries match).
+- **Result:** R1–R4 and C2 closed. C1's implementation and checks pass. Two records corrections are requested before RC.
+- **Unchanged:** the module, the page, the data, the grids, the four 16-bit clips, `SOURCE.json`, the builder and all caps.
+
+### 8.1 N1: stale data fingerprint printed in Sources
+
+- **The defect.** `sources.html` §12B printed `6cedad7a…8bc8` for `gw150914-R1.json`, a fingerprint from an earlier build of the same 24,031 B file. The committed file, `SOURCE.json`, the module pin and the test pin all agree on `950f8875ce709314ee6a343d74630e2a681ac131f8ec4de6f6266d1ce74f5842`, which is now printed. The other six printed fingerprints were already correct. It was wrong from `50f0a91`; my preview audits checked the working pins but not this printed text.
+- **The check.** New check **0g** in `phase1/signals-gw-ui.test.cjs` builds the expected "file (size bytes, sha256 …)" text for all seven assets from the committed bytes, not from a literal, and requires each to be printed in Sources §12B. It also requires that no other fingerprint is printed there.
+  - Against `818d4c0`'s `sources.html` it fails and names the stale hash: 177 passed, 1 failed (`n1-sources-check-on-818d4c0.txt`).
+  - Against the corrected file it passes: **178 passed, 0 failed** (`gw-ui-n1.txt`).
+  - `GW_SOURCES_HTML` points the check at another copy of the page, which is how the negative run was made.
+
+### 8.2 N2: narrow screenshot replaced by a final-code capture
+
+- **The old image.** `gw-r1-w390-filtered-chart.png` was captured before the caption fix, and its caption still ends in a clipped "(GPS". It is kept, renamed `gw-r1-w390-filtered-chart-SUPERSEDED-pre-caption-fix.png`.
+- **The new capture.** `gw-final-w390-filtered-chart.png` (48,364 B, `f8513010…03fc`) was taken at 390 px from the final module. The module served for the capture was checked during it: 30,456 B, `100cd44b…7eee`. `gw-final-w390-capture.json` records the capture:
+  - caption "seconds from 09:50:45.4 UTC, 14 Sep 2015", ending after the date;
+  - five tick labels, −0.6 to +0.2;
+  - no chart text outside the 358 px chart (bounds measured with `getBBox`).
+
+### 8.3 Changed paths and reused evidence
+
+| File | Bytes | sha256 |
+|---|---:|---|
+| `sources.html` | 230,571 | `65282e43…6420` |
+| `phase1/signals-gw-ui.test.cjs` | 70,931 | `a3cf791e…3c7c` (adds 0g) |
+
+- **Records and evidence added or changed:** this record, the filed recheck and its ZIP, `gw-final-w390-filtered-chart.png`, `gw-final-w390-capture.json`, `gw-ui-n1.txt`, `n1-sources-check-on-818d4c0.txt`, the renamed superseded image, checklist rev 64 and STATUS.
+- **Reused unchanged:** the R1–R4 functional evidence (`gw-ui-r1.txt`, `gw-ui-r1-cap.txt`, `breaks-r1.txt`, `r1-new-tests-on-63778ef.txt`), the shared suites (`suites-r1.txt`), and the builder and scientific evidence. The module and `signals.html` are byte-identical to `818d4c0`, and `sources.html` differs by one fingerprint string.

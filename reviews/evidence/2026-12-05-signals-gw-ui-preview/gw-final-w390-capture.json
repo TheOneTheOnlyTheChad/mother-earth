@@ -1,0 +1,26 @@
+{
+ "captured_utc": "2026-12-05T10:49:43.340Z",
+ "viewport": "390x900",
+ "browser": "Chromium 158.0.8127.88",
+ "module": {
+  "bytes": 30456,
+  "sha256": "100cd44b9c945032c9580333f953a983b7bda55d0650fdb5b4f61be520207eee"
+ },
+ "screenshot": {
+  "file": "gw-final-w390-filtered-chart.png",
+  "bytes": 48364,
+  "sha256": "f851301036a1b1c050eca1dc16d95fb0871b852b4f76b7844e1030df9f0f03fc"
+ },
+ "viewBoxWidth": 358,
+ "caption": "seconds from 09:50:45.4 UTC, 14 Sep 2015",
+ "ticks": [
+  "−0.6",
+  "−0.4",
+  "−0.2",
+  "0",
+  "+0.2"
+ ],
+ "outside": [],
+ "caption_ends_after_date": true,
+ "all_text_inside": true
+}
