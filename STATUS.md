@@ -17,6 +17,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
   - Project: 4 superseded docs removed after reading (earth-from-space RC and probe packets, the first moon-diviner UI and timeline-finds RCs; each in GitHub with a later revision kept). Size before: 1,844,706 / 2,000,000 B.
   - Container: scratch, exports and servers removed.
 - **Handover:** `reviews/2026-12-05-signals-handover-after-section12b.md` (Project `claude/HANDOVER-SIGNALS.md`), superseding the section 9 handover. START-HERE (12B live line, pointer, lessons) and HANDOVER.md updated. **Next: hold for Chad's go**; GPT recommends the §9 ionosphere subchunk.
+- **After the push (`1b3f3ad`, 12:21:03 UTC commit time):**
+  - No served path changed against `cdfd51c`.
+  - **Mac mirror:** the 7 changed files were fetched from GitHub at `1b3f3ad` on the Mac and written in place; 7/7 equal to their git blobs (`git hash-object`). Each old Mac copy had first been confirmed equal to its `cdfd51c` blob, so none needed preserving.
+  - **Project:** `claude/HANDOVER-SIGNALS.md` was replaced by the 12B handover. The checklist (rev 70), release record and RC record copies were updated. Size after: **1,828,543 / 2,000,000 B** (before 1,844,706).
+  - Container working tree clean.
 
 ## 5 Dec 12:05 UTC — **SIGNALS section 12B (gravitational waves, GW150914) is LIVE** (page only; no hub change)
 - **Approval:** Chad's own Approve line naming `22b8809` (quoted in full in the release record).
