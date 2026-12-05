@@ -8,6 +8,10 @@ can be measured.
 
 Usage: python3 assess_gw150914.py SRC_DIR OUT_DIR
   SRC_DIR holds the batch A files (and, if present, the two 4096 s files).
+  GW_REV=1 reproduces the rev 1 output byte for byte (its package crop was relative to
+  T_REF and excluded the event: GPT R1). The default (rev 2) writes
+  gw-assessment-results-rev2.json with one reference (T_EVENT) for every package window,
+  containment assertions, and a negative control that applies the rev 1 crop.
 Deterministic: no randomness; numpy/scipy versions are recorded in the output.
 """
 import hashlib, json, os, sys, time
@@ -16,6 +20,7 @@ from scipy import signal
 from scipy.interpolate import interp1d
 
 SRC, OUT = sys.argv[1], sys.argv[2]
+REV = int(os.environ.get('GW_REV', '2'))
 os.makedirs(OUT, exist_ok=True)
 FS = 4096
 T_EVENT = 1126259462.4          # GWTC-1 v3 / GWTC-2.1 v4 GPS (API), 1 decimal
@@ -300,40 +305,130 @@ if 'H_1024' in psd:
     print(json.dumps(sens, indent=1))
 
 # ---------------------------------------------------------------- candidate derivative package (sizes only; not a build)
-from PIL import Image
-import base64, gzip
-PKG = dict(display_rate_hz=2048, window_rel_tref=[-0.6, 0.2], spec_rel_tref=[-1.6, 0.8], spec_lo=0.0, spec_hi=25.0,
-           spec_fmin=16, spec_fmax=512, model_window_rel_tref=[0.25, 0.46])
-pkg = {}
-dec = 2
-for d in 'HL':
-    # decimate by 2 after the 35-350 Hz bandpass already applied (order-8 zero-phase: >100 dB down at 1024 Hz) -> no aliasing of in-band content
-    for k in ['wbp', 'sbp']:
-        sw = (t >= T_REF + PKG['window_rel_tref'][0]) & (t < T_REF + PKG['window_rel_tref'][1])
-        v = out[d][k][sw][::dec]
-        sc = float(np.max(np.abs(v)) / 32000); q = np.round(v / sc).astype('<i2')
-        pkg[f'{d}1_{k}'] = dict(samples=int(v.size), raw_bytes=int(q.nbytes), b64_bytes=len(base64.b64encode(q.tobytes())), scale=sc)
-    # bandpass attenuation check at the new Nyquist
-    sos = signal.butter(WBP_ORDER, BAND, btype='bandpass', fs=FS, output='sos'); w_, h_ = signal.sosfreqz(sos, worN=[1024.0], fs=FS)
-    pkg['attenuation_db_at_1024hz_zero_phase'] = float(2 * 20 * np.log10(abs(h_[0])))
-    # model: LIGO Fig.1 NR waveform, 16384 Hz -> 2048 Hz by averaging-free resample (scipy.signal.resample_poly with anti-alias)
-    wv = np.loadtxt(os.path.join(SRC, f'fig1-waveform-{d}.txt'))
-    m = signal.resample_poly(wv[:, 1], 1, 8)
-    pkg[f'{d}1_model'] = dict(samples=int(m.size), raw_bytes=int(m.size * 2), source_rows=int(wv.shape[0]))
-    # spectrogram grid PNG: rows = 16 Hz bins 16..512, cols = 1/256 s hops; 8-bit codes 0=below, 1..254 linear, 255=above
-    s3 = (t >= T_REF + PKG['spec_rel_tref'][0] - 0.5) & (t < T_REF + PKG['spec_rel_tref'][1] + 0.5)
-    f, ts, S = signal.spectrogram(out[d]['white'][s3], fs=FS, window='blackman', nperseg=FS // 16, noverlap=FS // 16 * 15 // 16, detrend=False, scaling='density')
-    ts = ts + t[s3][0]; S = S / (2 / FS)
-    fb = (f >= PKG['spec_fmin']) & (f <= PKG['spec_fmax']); tb = (ts >= T_REF + PKG['spec_rel_tref'][0]) & (ts < T_REF + PKG['spec_rel_tref'][1])
-    Z = S[np.ix_(fb, tb)][::-1]
-    c = np.clip(np.round(1 + (Z - PKG['spec_lo']) / (PKG['spec_hi'] - PKG['spec_lo']) * 253), 1, 254).astype(np.uint8)
-    c[Z < PKG['spec_lo']] = 0; c[Z > PKG['spec_hi']] = 255
-    p = os.path.join(OUT, f'grid-{d}1.png'); Image.fromarray(c, 'L').save(p, optimize=True)
-    pkg[f'{d}1_grid'] = dict(rows=int(c.shape[0]), cols=int(c.shape[1]), bytes=os.path.getsize(p), above=int((c == 255).sum()),
-                             f_first=float(f[fb][0]), f_last=float(f[fb][-1]), df=float(f[1] - f[0]), hop_s=float(ts[1] - ts[0]))
-data_est = sum(pkg[f'{d}1_{k}']['b64_bytes'] for d in 'HL' for k in ['wbp', 'sbp']) + sum(int(pkg[f'{d}1_model']['raw_bytes'] * 4 / 3) for d in 'HL')
-pkg['data_json_estimate_bytes_series_only'] = int(data_est)
-pkg['audio_bytes'] = {k: v['bytes'] for k, v in R['audio_candidates']['files'].items()}
-R['package_candidates'] = dict(settings=PKG, result=pkg)
-json.dump(R, open(os.path.join(OUT, 'gw-assessment-results.json'), 'w'), indent=1, default=float)
-print(json.dumps(pkg, indent=1))
+if REV == 1:
+    from PIL import Image
+    import base64, gzip
+    PKG = dict(display_rate_hz=2048, window_rel_tref=[-0.6, 0.2], spec_rel_tref=[-1.6, 0.8], spec_lo=0.0, spec_hi=25.0,
+               spec_fmin=16, spec_fmax=512, model_window_rel_tref=[0.25, 0.46])
+    pkg = {}
+    dec = 2
+    for d in 'HL':
+        # decimate by 2 after the 35-350 Hz bandpass already applied (order-8 zero-phase: >100 dB down at 1024 Hz) -> no aliasing of in-band content
+        for k in ['wbp', 'sbp']:
+            sw = (t >= T_REF + PKG['window_rel_tref'][0]) & (t < T_REF + PKG['window_rel_tref'][1])
+            v = out[d][k][sw][::dec]
+            sc = float(np.max(np.abs(v)) / 32000); q = np.round(v / sc).astype('<i2')
+            pkg[f'{d}1_{k}'] = dict(samples=int(v.size), raw_bytes=int(q.nbytes), b64_bytes=len(base64.b64encode(q.tobytes())), scale=sc)
+        # bandpass attenuation check at the new Nyquist
+        sos = signal.butter(WBP_ORDER, BAND, btype='bandpass', fs=FS, output='sos'); w_, h_ = signal.sosfreqz(sos, worN=[1024.0], fs=FS)
+        pkg['attenuation_db_at_1024hz_zero_phase'] = float(2 * 20 * np.log10(abs(h_[0])))
+        # model: LIGO Fig.1 NR waveform, 16384 Hz -> 2048 Hz by averaging-free resample (scipy.signal.resample_poly with anti-alias)
+        wv = np.loadtxt(os.path.join(SRC, f'fig1-waveform-{d}.txt'))
+        m = signal.resample_poly(wv[:, 1], 1, 8)
+        pkg[f'{d}1_model'] = dict(samples=int(m.size), raw_bytes=int(m.size * 2), source_rows=int(wv.shape[0]))
+        # spectrogram grid PNG: rows = 16 Hz bins 16..512, cols = 1/256 s hops; 8-bit codes 0=below, 1..254 linear, 255=above
+        s3 = (t >= T_REF + PKG['spec_rel_tref'][0] - 0.5) & (t < T_REF + PKG['spec_rel_tref'][1] + 0.5)
+        f, ts, S = signal.spectrogram(out[d]['white'][s3], fs=FS, window='blackman', nperseg=FS // 16, noverlap=FS // 16 * 15 // 16, detrend=False, scaling='density')
+        ts = ts + t[s3][0]; S = S / (2 / FS)
+        fb = (f >= PKG['spec_fmin']) & (f <= PKG['spec_fmax']); tb = (ts >= T_REF + PKG['spec_rel_tref'][0]) & (ts < T_REF + PKG['spec_rel_tref'][1])
+        Z = S[np.ix_(fb, tb)][::-1]
+        c = np.clip(np.round(1 + (Z - PKG['spec_lo']) / (PKG['spec_hi'] - PKG['spec_lo']) * 253), 1, 254).astype(np.uint8)
+        c[Z < PKG['spec_lo']] = 0; c[Z > PKG['spec_hi']] = 255
+        p = os.path.join(OUT, f'grid-{d}1.png'); Image.fromarray(c, 'L').save(p, optimize=True)
+        pkg[f'{d}1_grid'] = dict(rows=int(c.shape[0]), cols=int(c.shape[1]), bytes=os.path.getsize(p), above=int((c == 255).sum()),
+                                 f_first=float(f[fb][0]), f_last=float(f[fb][-1]), df=float(f[1] - f[0]), hop_s=float(ts[1] - ts[0]))
+    data_est = sum(pkg[f'{d}1_{k}']['b64_bytes'] for d in 'HL' for k in ['wbp', 'sbp']) + sum(int(pkg[f'{d}1_model']['raw_bytes'] * 4 / 3) for d in 'HL')
+    pkg['data_json_estimate_bytes_series_only'] = int(data_est)
+    pkg['audio_bytes'] = {k: v['bytes'] for k, v in R['audio_candidates']['files'].items()}
+    R['package_candidates'] = dict(settings=PKG, result=pkg)
+    json.dump(R, open(os.path.join(OUT, 'gw-assessment-results.json'), 'w'), indent=1, default=float)
+    print(json.dumps(pkg, indent=1))
+
+# ---------------------------------------------------------------- rev 2 package (GPT R1): one reference, T_EVENT, for every window
+if REV >= 2:
+    from PIL import Image
+    import base64
+    R['rev'] = 2
+    REF = dict(name='T_EVENT', gps=T_EVENT, note='GWTC-1 v3 / GWTC-2.1 v4 event GPS (1 decimal); 09:50:45.4 UTC')
+    PKG = dict(reference=REF, display_rate_hz=2048, series_rel=[-0.6, 0.2], spec_rel=[-2.0, 0.4], audio_rel=[-2.0, 2.0],
+               spec_lo=0.0, spec_hi=25.0, spec_fmin=16, spec_fmax=512)
+    def absw(rel): return [T_EVENT + rel[0], T_EVENT + rel[1]]
+    pkg = {'series_window_gps': absw(PKG['series_rel']), 'spec_window_gps': absw(PKG['spec_rel']), 'audio_window_gps': absw(PKG['audio_rel'])}
+    dec = 2
+    arrays = {}
+    for d in 'HL':
+        lo, hi = pkg['series_window_gps']
+        sw = (t >= lo) & (t < hi)
+        idx = np.where(sw)[0][::dec]
+        for k in ['wbp', 'sbp']:
+            v = out[d][k][idx]
+            sc = float(np.max(np.abs(v)) / 32000); q = np.round(v / sc).astype('<i2')
+            arrays[f'{d}1_{k}'] = dict(t0=float(t[idx[0]]), dt=float(dec / FS), v=q * sc)
+            pkg[f'{d}1_{k}'] = dict(first_sample_gps=float(t[idx[0]]), last_sample_gps=float(t[idx[-1]]), spacing_s=dec / FS,
+                                    samples=int(q.size), raw_bytes=int(q.nbytes), b64_bytes=len(base64.b64encode(q.tobytes())), scale=sc,
+                                    units='strain' if k == 'sbp' else 'off-source sigma (whitened, band-passed)')
+        # model: keep the file's own time axis (seconds after T_REF); resample 16384 -> 2048 Hz, first output sample at the first input time
+        wv = np.loadtxt(os.path.join(SRC, f'fig1-waveform-{d}.txt'))
+        tin = T_REF + wv[:, 0]
+        m = signal.resample_poly(wv[:, 1], 1, 8)
+        mdt = float(np.median(np.diff(wv[:, 0]))) * 8
+        pkg[f'{d}1_model'] = dict(source_rows=int(wv.shape[0]), source_first_gps=float(tin[0]), source_last_gps=float(tin[-1]),
+                                  source_spacing_s=float(np.median(np.diff(wv[:, 0]))), first_sample_gps=float(tin[0]),
+                                  last_sample_gps=float(tin[0] + (m.size - 1) * mdt), spacing_s=mdt, samples=int(m.size),
+                                  raw_bytes=int(m.size * 2), units='strain x 1e21 as published (Fig. 1, filtered by LIGO)')
+        arrays[f'{d}1_model'] = dict(t0=float(tin[0]), dt=mdt, v=m)
+        # spectrogram grid PNG over the T_EVENT-relative window (0.5 s padding each side, from the same whitened series)
+        slo, shi = pkg['spec_window_gps']
+        s3 = (t >= slo - 0.5) & (t < shi + 0.5)
+        f, ts, S = signal.spectrogram(out[d]['white'][s3], fs=FS, window='blackman', nperseg=FS // 16, noverlap=FS // 16 * 15 // 16, detrend=False, scaling='density')
+        ts = ts + t[s3][0]; S = S / (2 / FS)
+        fb = (f >= PKG['spec_fmin']) & (f <= PKG['spec_fmax']); tb = (ts >= slo) & (ts < shi)
+        Z = S[np.ix_(fb, tb)][::-1]
+        c = np.clip(np.round(1 + (Z - PKG['spec_lo']) / (PKG['spec_hi'] - PKG['spec_lo']) * 253), 1, 254).astype(np.uint8)
+        c[Z < PKG['spec_lo']] = 0; c[Z > PKG['spec_hi']] = 255
+        pth = os.path.join(OUT, f'grid-{d}1.png'); Image.fromarray(c, 'L').save(pth, optimize=True)
+        pkg[f'{d}1_grid'] = dict(rows=int(c.shape[0]), cols=int(c.shape[1]), bytes=os.path.getsize(pth), sha256=sha(pth), above=int((c == 255).sum()), below=int((c == 0).sum()),
+                                 f_first_centre_hz=float(f[fb][0]), f_last_centre_hz=float(f[fb][-1]), bin_spacing_hz=float(f[1] - f[0]),
+                                 first_col_centre_gps=float(ts[tb][0]), last_col_centre_gps=float(ts[tb][-1]), hop_s=float(ts[1] - ts[0]),
+                                 window_s=(FS // 16) / FS)
+        arrays[f'{d}1_gridspan'] = (float(ts[tb][0]), float(ts[tb][-1]))
+    w = signal.get_window('blackman', FS // 16)          # the window spectrogram() used (periodic)
+    pkg['stft_blackman_enbw_hz'] = float(FS * np.sum(w ** 2) / np.sum(w) ** 2)
+    pkg['bandpass_attenuation_db_at_1024hz_zero_phase'] = float(2 * 20 * np.log10(abs(signal.sosfreqz(signal.butter(WBP_ORDER, BAND, btype='bandpass', fs=FS, output='sos'), worN=[1024.0], fs=FS)[1][0])))
+
+    # containment (R1): event reference, both envelope peaks and the full model support inside the encoded series window;
+    # peaks inside the spectrogram columns and the audio window
+    def contain(lo, hi):
+        peaks = [R['envelope_peak'][x]['gps'] for x in ('H1', 'L1')]
+        model = [(pkg[f'{x}_model']['first_sample_gps'], pkg[f'{x}_model']['last_sample_gps']) for x in ('H1', 'L1')]
+        checks = {'event_reference': lo <= T_EVENT < hi, 'envelope_peaks': all(lo <= p < hi for p in peaks),
+                  'model_support': all(lo <= a and b < hi for a, b in model)}
+        return checks
+    ser = pkg['series_window_gps']
+    enc_lo = min(pkg[f'{d}1_{k}']['first_sample_gps'] for d in 'HL' for k in ['wbp', 'sbp'])
+    enc_hi = max(pkg[f'{d}1_{k}']['last_sample_gps'] for d in 'HL' for k in ['wbp', 'sbp']) + dec / FS
+    C = {'declared_series_window': contain(*ser), 'encoded_series_arrays': contain(enc_lo, enc_hi)}
+    peaks = [R['envelope_peak'][x]['gps'] for x in ('H1', 'L1')]
+    C['spectrogram_columns'] = {d + '1': all(arrays[f'{d}1_gridspan'][0] <= p <= arrays[f'{d}1_gridspan'][1] for p in peaks) for d in 'HL'}
+    C['audio_window'] = all(pkg['audio_window_gps'][0] <= p < pkg['audio_window_gps'][1] for p in peaks)
+    C['edge_safe'] = {'file_start': D['H']['t0'], 'file_end': D['H']['t0'] + 32,
+                      'earliest_used': min(ser[0], pkg['spec_window_gps'][0] - 0.5, pkg['audio_window_gps'][0]),
+                      'latest_used': max(ser[1], pkg['spec_window_gps'][1] + 0.5, pkg['audio_window_gps'][1])}
+    C['edge_safe']['ok'] = C['edge_safe']['earliest_used'] - C['edge_safe']['file_start'] >= 2 and C['edge_safe']['file_end'] - C['edge_safe']['latest_used'] >= 2
+    allok = all(all(v.values()) for v in [C['declared_series_window'], C['encoded_series_arrays'], C['spectrogram_columns']]) and C['audio_window'] and C['edge_safe']['ok']
+    # negative control: the rev 1 crop (T_REF-relative [-0.6, +0.2]) must fail
+    rev1 = [T_REF - 0.6, T_REF + 0.2]
+    nc = contain(*rev1)
+    C['negative_control_rev1_crop'] = dict(window_gps=rev1, checks=nc, failed_as_required=not all(nc.values()))
+    assert allok, C
+    assert C['negative_control_rev1_crop']['failed_as_required'], 'negative control did not fail'
+    C['all_pass'] = bool(allok)
+    R['containment'] = C
+    data_est = sum(pkg[f'{d}1_{k}']['b64_bytes'] for d in 'HL' for k in ['wbp', 'sbp']) + sum(int(pkg[f'{d}1_model']['raw_bytes'] * 4 / 3) for d in 'HL')
+    pkg['data_json_estimate_bytes_series_only'] = int(data_est)
+    pkg['audio_bytes'] = {k: v['bytes'] for k, v in R['audio_candidates']['files'].items()}
+    R['package_candidates'] = dict(settings=PKG, result=pkg)
+    json.dump(R, open(os.path.join(OUT, 'gw-assessment-results-rev2.json'), 'w'), indent=1, default=float)
+    np.savez(os.path.join(OUT, 'package-arrays-rev2.npz'), **{k + '_t0': np.array(v['t0']) for k, v in arrays.items() if isinstance(v, dict)},
+             **{k + '_dt': np.array(v['dt']) for k, v in arrays.items() if isinstance(v, dict)}, **{k + '_v': v['v'] for k, v in arrays.items() if isinstance(v, dict)})
+    print(json.dumps({'series_window_gps': ser, 'containment': C}, indent=1, default=float))

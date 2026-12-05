@@ -4,6 +4,21 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 5 Dec 2026
 
+## 5 Dec 04:21 UTC — **SIGNALS section 12B: GPT review of rev 1 filed (feasibility PASS; REVISE R1–R2); assessment rev 2 frozen for GPT's focused recheck** (docs only; branch `signals-gw-assess`)
+- GPT's review of `49e3f19`, relayed by Chad, filed unchanged: `reviews/2026-12-05-signals-section12b-assessment-review-gpt.md` (`6f825b14…7610`) and its evidence zip (`1eb83110…dcb0`, 19/19 MANIFEST OK).
+- **R1 (GPT's catch, correct):** rev 1's waveform package crop was −0.6 to +0.2 s around T_REF (09:50:45.0 UTC), i.e. GPS [1126259461.4, 1126259462.2). It missed the event (…462.4), both envelope peaks and the whole model. Rev 1's check figure did not draw that crop.
+  - **Rev 2:** one reference, T_EVENT = GPS 1126259462.4, for every window (series [1126259461.8, 1126259462.6); spectrogram −2.0 to +0.4 s; audio ±2 s). Each model keeps its own file time axis.
+  - The script asserts containment (event, both peaks and both models inside the encoded arrays; peaks inside the grid columns and audio; edge-safe), and a negative control applying the rev 1 crop fails all three checks as required.
+  - The check figure is now drawn only from the package arrays. Grids and audio are byte-identical (their windows were already correct); series sizes are unchanged.
+- **R2:** §7.3 now states the loader contract concretely:
+  - hash-before-use for JSON, PNG and FLAC (no element loads a network URL directly);
+  - capped reads; a 15 s panel deadline; generation and abort ownership;
+  - terminal vs retryable classes, with optional grid and audio failures kept local;
+  - audio fetched only on first Play, as its own job;
+  - a bounded schema with no coercion; positive and negative controls listed in §7.4.
+- **C1:** frequency precision (bin centre 96 Hz, 16 Hz spacing, Blackman ENBW 27.63 Hz; none an uncertainty); processing described as adapted (normalisation difference; the 1024 s PSD includes the event); "agreement" not "reproduces"; "selected narrow spectral peaks attenuated"; negligible rather than zero aliasing; the section 8 licence comparison removed; acknowledgement custody corrected (read, not stored; a snapshot is proposed at the build go); calibration quoted as the discovery paper's; the guide cited as currently linked.
+- Evidence: `assess_gw150914.py` rev 2 (`GW_REV=1` reproduces rev 1 byte for byte), `gw-assessment-results-rev2.json` (`1b49a79b…7f7e`), `check_figure_rev2.py`; rev 1 files kept unchanged. Mac packet `_review/signals-gw-assessment-rev2/`. Checklist rev 60 (G3, G2b, G3b). No new download, build, broad pack, Animals check, hub, page, merge or deployment. Heading time: clock reading 04:21:25 UTC before the commit.
+
 ## 5 Dec 03:59 UTC — **SIGNALS section 12B (gravitational waves): assessment rev 1 frozen for GPT's review** (docs only; branch `signals-gw-assess`)
 - Chad's go (5 Dec): bounded docs-only assessment of one short historical GW150914 example (detector strain, spectrogram, explicitly processed audio); 12A separate. Orientation reused from 4 Dec (main `8f9369f`, 145/145, hub 0.6.25); no new sweep.
 - Sample (each batch announced in chat first, saved by Chad, hashed in page, on the Mac and after staging): batch A, 10 files, 5,139,285 B (GWTC-1 v3 R1 32 s H1/L1; 2016 V2 32 s H1/L1 with published md5 match; LIGO Fig. 1 data ×6); batch B, 2 files, 256,024,189 B (R1 4096 s H1/L1, noise estimate only, never served); API evidence capture 76,323 B (03:53:42–03:54:22 UTC). Mac `_source-data/signals-gw/`. The container shell can't reach gwosc.org (proxy allowlist); the browser pane was used; no VPN needed.
