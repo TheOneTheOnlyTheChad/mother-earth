@@ -79,3 +79,60 @@ It followed GPT's final RC recheck PASS at `122e009`. Filing that recheck made `
 - **Not measured:** transfer sizes.
 - **Test debt:** the Animals 19b historical gate (+9,123 B), `smoke-fixes`, and the two stale Animals tamper definitions.
 - **Scope:** 12A stays not assessed. The four hub observations remain uninvestigated.
+
+## 6. Close-out (5 Dec 2026)
+
+### 6.1 Identity: reviewed, approved, merged, deployed
+
+| Role | Commit | Check |
+|---|---|---|
+| Reviewed (GPT final RC recheck PASS) | `122e0092c95c9af8fc07f6f9fa4c7ab3b8034393` | — |
+| Approved (Chad's Approve line) | `22b8809f690462dda3808341c95834b0da266fbb` | Child of `122e009`. Records only: files GPT's final recheck. No served path changed; manifest `--check` equal. |
+| Merged | `787b49b24478b15d54e8c654180a86d4028dc8e4` | Tree equals `22b8809`'s (`git diff --quiet`). |
+| Deployed | `787b49b`, then records-only `d70d94c` and `cdfd51c` | Served bytes equal the manifest (§3.1, §3.3). |
+| Payload (manifest candidate) | `5c743f2aa1dbd781df697260d517b17df43de850` | All 154 served paths are the same blob at `5c743f2`, `122e009`, `22b8809`, `787b49b`, `d70d94c` and `cdfd51c`. |
+
+### 6.2 Served-file check against the reviewed manifest
+
+- **Manifest first:** the live `reviews/evidence/2026-12-05-signals-gw-rc-manifest.json` matched its pin, sha256 `50b4e574c1ccea268d95351dc8025bc8f26cba24559345d5dd43900841d17f3a` (`manifest_ok` true).
+- **Then every file:** for each of the 154 files, HTTP status, bytes and sha256. **154/154 passed, all status 200** (§3.1; the full per-file report is `reviews/evidence/2026-12-05-signals-gw-live-verify-report.json`).
+- **After settling:** on the close-out deploy, the manifest and the 11 added or changed files were checked again and all matched (§3.3).
+
+### 6.3 Hub and rollback
+
+- **Hub: not touched.** `/status` reports `collector_version` 0.6.25, read 12:09:24 UTC.
+- **Rollback, page only.** It needs Chad's decision:
+
+  ```
+  git revert -m 1 787b49b && git push origin main
+  ```
+
+  After a rollback, the section 9 manifest (`reviews/evidence/2026-12-04-signals-magnetic-rc-manifest.json`, 145 paths) is back in force; run its verifier unchanged.
+
+### 6.4 GPT's final notes (chat, 5 Dec)
+
+- Record §12B as released on Chad's approval of `22b8809`, merge `787b49b`. Reuse Claude's unchanged live checker result: `manifest_ok` true, 154/154, all 200, 13:58–13:59 SAST.
+- **GPT reviewed independently before release. No GPT live smoke occurred** (12B G10, optional).
+- Tidy the checklist's programme-summary row (done, rev 70).
+- Carry G8 explicitly as a separate wording fix (done).
+- Recommended next: the §9 ionosphere subchunk (one ionogram image), beginning with the spec's GIRO/DIDBase sources. Orient, report and hold; the assessment starts only on Chad's go.
+
+### 6.5 Carried, not resolved
+
+- **G8 (wording).** The Open button's "(three files, about 43 KB)" excludes the 30,456 B module; the first open is 73,378 B in four requests. Fixing it needs its own change, check and review.
+- **G10.** No independent GPT live smoke (optional).
+- **Testing limits:**
+  - Safari, a second engine, real phones, screen readers, real bfcache and slow real networks are untested;
+  - transfer sizes were not measured;
+  - audio decoding was checked only in Chromium 158 (container) and in the Mac browser pane (Chrome engine; one clip, live).
+- **Source qualifications:**
+  - agreement with Fig. 1 is close, not identical;
+  - the calibration uncertainty is quoted from the detection paper;
+  - the L1 continuous-wave injections are disclosed with GWOSC's "probably too weak to detect";
+  - the noise estimate uses the 4096 s files, which include the event;
+  - the +400 Hz clips are transformed.
+- **Budgets:** the module cap was raised to 30,500 B by Chad's decision; 44 B of headroom remains.
+- **Test debt:** Animals 19b historical gate (+9,123 B); `smoke-fixes`; two stale Animals tamper definitions.
+- **Pages run number** not recorded: `gh api` returned no data in this session. Deployment was established by the live checks.
+- **Operational:** the four hub observations remain uninvestigated.
+- **Scope:** 12A (radio astronomy), §11 (human-made radio) and the §9 ionosphere subchunk stay unassessed.

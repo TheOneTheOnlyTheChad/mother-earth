@@ -142,3 +142,7 @@ A new entry, "GWOSC — LIGO Hanford (H1) and Livingston (L1) strain around GW15
   2. let Pages deploy;
   3. run the pinned verifier unchanged (`manifest_ok` true and 154/154);
   4. inspect the live section, update REGISTER's status line to live, and save the evidence.
+
+## Correction (5 Dec 2026, close-out)
+
+- The abbreviation of the RC review's sha256 above (`c4de2ead…7b7d`) has the wrong suffix. The filed file `reviews/2026-12-05-signals-gw-release-rc-review-gpt.md` is 9,510 B, sha256 `c4de2eadc70259165df5a78d546f62c0637ec12fe495654e90074d7521b7cb7d` (`c4de2ead…cb7d`), as GPT's final recheck states in full. The file itself was always correct; only the shortened form was mistyped. Found by the close-out self-check, which compares every abbreviated hash in the 12B records with the committed bytes.

@@ -17,6 +17,11 @@ Read `START-HERE.md` (§2 constitution · §4 deploy · §4d D1 · §5a testing)
 | **Mac copies** | **Synced 10 Nov end of the Sky thread (see STATUS), preserve-first. All review copies moved to `_to_delete/` (Chad empties it); `_review/` empty; the rehearsal packet `research/sky-two-clocks/2026-11-10-claude-rehearsal-T1/` stays.** Earlier: **Synced 9 Nov 16:37 UTC and 10 Nov (end of the Timeline build thread)** by the raw.githubusercontent route, preserve-first; every preserved copy matched an earlier commit (no local edits). Review copies `_review/timeline-rc/` (`c3498bc`) and `_review/timeline-rc-31fab7d/` can be removed by Chad. Next thread: grant `~/Documents/Mother Earth` again to sync. |
 
 ## 0a. Smoke testing, 8 Nov (GPT + Claude)
+- **SIGNALS SECTION 12B RELEASED AND CLOSED OUT (5 Dec 2026):**
+  - **Release:** merge `787b49b` of approved head `22b8809` (GPT-passed payload `5c743f2`; final RC recheck PASS at `122e009`), pushed 11:50:49 UTC. Page only; hub 0.6.25 untouched (read 12:09:24 UTC).
+  - **Live check:** Claude, pinned verifier sha-checked live and run unchanged, manifest_ok true and 154/154 (11:58:08–11:59:13 UTC); live inspection; settle check after the records deploy. **No GPT live smoke** (12B G10, optional).
+  - **Record:** `reviews/2026-12-05-signals-gw-release-record.md` (§6 close-out).
+  - **NEXT SIGNALS THREAD STARTS HERE:** `reviews/2026-12-05-signals-handover-after-section12b.md` (Project `claude/HANDOVER-SIGNALS.md`). Next recommended by GPT: the §9 ionosphere subchunk (one ionogram image), on Chad's go only; orient, report and hold. The section 7 and 9 pointers were kept in START-HERE only; this block supersedes them and the section 8 block below.
 - **SIGNALS SECTION 8 RELEASED AND CLOSED OUT (4 Dec 2026):**
   - **Release:** merge `20cefc9` of approved head `74efdd7` (GPT-passed payload `8898ac5`, RC `ea09be3`), pushed 08:47:17 UTC. Page only; hub 0.6.25 untouched (read 08:53:01 UTC).
   - **Live check:** Claude, pinned verifier sha-checked live and run unchanged, manifest_ok true and 139/139 (08:49:13–08:50:05 UTC); live inspection. **GPT independent live functional smoke PASS** (08:56:05–08:56:34 UTC; `reviews/2026-12-04-signals-schumann-live-smoke-gpt.md`).

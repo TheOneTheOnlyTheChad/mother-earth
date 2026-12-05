@@ -4,6 +4,20 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 5 Dec 2026
 
+## 5 Dec 12:20 UTC — **SIGNALS section 12B closed out; handover after section 12B** (records only; nothing served changed)
+- **Release confirmed:** reviewed `122e009` (GPT final RC recheck PASS) → approved `22b8809` (records-only child) → merged `787b49b` (tree = `22b8809`'s) → deployed `787b49b`, then records-only `d70d94c` and `cdfd51c`. All 154 served paths are the same blob at `5c743f2`, `122e009`, `22b8809`, `787b49b`, `d70d94c` and `cdfd51c`. Live: manifest `50b4e574…7f3a` first, then 154/154 status, bytes and sha256, all 200 (11:58:08–11:59:13 UTC); settle check 12:02:33–12:02:38 UTC. Hub 0.6.25 untouched (12:09:24 UTC). Rollback `git revert -m 1 787b49b && git push origin main` (Chad's decision).
+- **GPT's final notes recorded** (release record §6.4): released on Chad's approval of `22b8809`, merge `787b49b`; Claude's live checker result reused; GPT reviewed independently before release; **no GPT live smoke**. Checklist rev 70: programme-summary row tidied; 12B G8 carried as a separate wording fix; G9 close-out, G10 (optional GPT live smoke), G11 (carried limits).
+- **Correction:** the RC review's sha256 was abbreviated `c4de2ead…7b7d` in STATUS (11:45 entry), the RC record and checklist G7b. The right form is `c4de2ead…cb7d` (full value in GPT's final recheck). The file was always correct. Corrected in the checklist (rev 70) and by a note appended to the RC record; the 11:45 entry stays as written.
+- **Cleanup:**
+  - Branches `signals-gw-assess` (`5cdcd06`), `signals-gw-ui` (`5c743f2`) and `signals-gw-rc` (`22b8809`) each 0 ahead of main on full history; deleted on GitHub (branches page) and locally. 8 other-workstream branches kept.
+  - Mac Downloads: 14 GWOSC files (261,253,963 B), each `cmp`-equal to `_source-data/signals-gw/`, whose sums were 13/13 plus the acknowledgement 1/1 OK. Plus `REGISTER.md` (275,098 B), a git blob.
+  - Mac `_to_delete/`: 25 transfer and scratch files. Each base64 file decodes to a retained file; the mirror tar matched its recorded sha.
+  - Mac `_review/`: the 12B assessment packets (26 files, all git blobs or members of GPT's filed evidence ZIPs) and 3 superseded preview ZIPs (`50f0a91`, `63778ef`, `818d4c0`, all inside GPT's filed ZIPs). Together with `_to_delete/`, 197,628 KiB freed.
+  - Mac `_sync-preserved/`: 103 files checked, none byte-identical to any git blob, all kept.
+  - Project: 4 superseded docs removed after reading (earth-from-space RC and probe packets, the first moon-diviner UI and timeline-finds RCs; each in GitHub with a later revision kept). Size before: 1,844,706 / 2,000,000 B.
+  - Container: scratch, exports and servers removed.
+- **Handover:** `reviews/2026-12-05-signals-handover-after-section12b.md` (Project `claude/HANDOVER-SIGNALS.md`), superseding the section 9 handover. START-HERE (12B live line, pointer, lessons) and HANDOVER.md updated. **Next: hold for Chad's go**; GPT recommends the §9 ionosphere subchunk.
+
 ## 5 Dec 12:05 UTC — **SIGNALS section 12B (gravitational waves, GW150914) is LIVE** (page only; no hub change)
 - **Approval:** Chad's own Approve line naming `22b8809` (quoted in full in the release record).
 - **Merge:** `787b49b` (`--no-ff`, parents `8f9369f` and `22b8809`, tree identical to the candidate's), pushed 11:50:49 UTC with no force.
