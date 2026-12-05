@@ -1,0 +1,3 @@
+measured: data 24031 grids 18891 audio [ 15106, 16044, 19469, 21498 ] total 72117 (accepted audio caps 60000 total / 20000 per clip: EXCEEDED — P2)
+measured: module 29772 first open 72694 (accepted: module 20000, first open 70000; proposed P1: 30000 / 80000)
+signals-gw-ui: 143 passed, 0 failed

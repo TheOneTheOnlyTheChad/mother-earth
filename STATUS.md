@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 5 Dec 2026
 
+## 5 Dec 06:30 UTC — **SIGNALS section 12B: branch preview `signals-gw-ui` frozen for GPT's preview review** (page only; not merged, not deployed)
+- Chad's go (5 Dec): D1–D12 as recommended; D6 four clips at 8 kHz, fetched on first Play; D3 and D10 wording corrected; acknowledgement snapshot included (announced; saved by Chad 07:13 SAST; `e4383282…58e1`). No new scientific source download, account, correspondence, hub change, merge or deployment.
+- Built: `build_gw.py`, assets in `assets/signals/gw/`, `signals-gw.js` (SRI key `202612050700`), section `#gw` and catalogue 12B live in `signals.html`, `#signals-gw` in `sources.html`. 12A stays not yet assessed.
+- Tests: builder 55/55 with 8/8 breaks caught; UI 143/143 with 47/47 breaks caught (first run caught 44/48: three gaps fixed with new checks, one unreachable check removed); shared suites signals-ui 66, sound 86, nav 3,886, magnetic 110, solar 76 all pass; Animals 19b historical gate disclosed (+9,095 B), not raised.
+- Measured against D9: data 24,031 and grids 18,891 within; module 29,772 (cap 20,000), first open 72,694 (70,000) and audio 72,117 (60,000; largest clip 21,498 vs 20,000) over. Proposed for Chad, caps not raised: P1 (module 30,000, first open 80,000) and P2a (12-bit clips, measured 50,852, within caps) or P2b (raise audio caps).
+- Next: GPT's preview review of the frozen commit. Record: `reviews/2026-12-05-signals-gw-ui-preview.md`. Checklist rev 62 (G4, G5).
+
 ## 5 Dec 04:54 UTC — **SIGNALS section 12B: GPT focused recheck of assessment rev 2 PASS; holding for Chad's decisions** (records only; branch `signals-gw-assess`)
 - GPT's recheck of `cda0acd`, relayed by Chad, filed unchanged: `reviews/2026-12-05-signals-section12b-assessment-rev2-recheck-gpt.md` (`3218ef80…a8f6`) and its evidence zip (`503f2062…b3fe`, 19/19 MANIFEST OK). PASS: R1, R2 and C1 closed at assessment level; 162/162 focused checks (custody, code equivalence, package arrays, containment, proposal text); no blocking finding.
 - Limits carried (GPT): no independent DSP rerun, no listening, no browser or device decoding; the DSP results stay attributed to Claude.

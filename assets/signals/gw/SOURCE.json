@@ -1,0 +1,180 @@
+{
+ "section": "12B gravitational waves",
+ "event": "GW150914",
+ "observation": "LIGO Hanford (H1) and Livingston (L1) detector strain",
+ "product": "GWOSC strain release for GWTC-1 (event version GW150914-v3, catalogue GWTC-1-confident), R1, 4096 Hz",
+ "doi": "https://doi.org/10.7935/82H3-HH23",
+ "provider": "Gravitational Wave Open Science Center (GWOSC)",
+ "licence": "CC-BY-4.0",
+ "licence_statement_source": {
+  "url": "https://gwosc.org/acknowledgement/",
+  "snapshot": "gwosc-acknowledgement-2026-12-05.html",
+  "bytes": 14246,
+  "sha256": "e4383282fc4a21c20ce51085f599ab4014ed4049bdf01a6c4dc9a4047b8b58e1",
+  "fetched_utc": "2026-12-05T05:13:20.696Z"
+ },
+ "acknowledgement": "This research has made use of data or software obtained from the Gravitational Wave Open Science Center (gwosc.org), a service of the LIGO Scientific Collaboration, the Virgo Collaboration, and KAGRA. This material is based upon work supported by NSF's LIGO Laboratory which is a major facility fully funded by the National Science Foundation, as well as the Science and Technology Facilities Council (STFC) of the United Kingdom, the Max-Planck-Society (MPS), and the State of Niedersachsen/Germany for support of the construction of Advanced LIGO and construction and operation of the GEO600 detector. Additional support for Advanced LIGO was provided by the Australian Research Council. Virgo is funded, through the European Gravitational Observatory (EGO), by the French Centre National de Recherche Scientifique (CNRS), the Italian Istituto Nazionale di Fisica Nucleare (INFN) and the Dutch Nikhef, with contributions by institutions from Belgium, Germany, Greece, Hungary, Ireland, Japan, Monaco, Poland, Portugal, Spain. KAGRA is supported by Ministry of Education, Culture, Sports, Science and Technology (MEXT), Japan Society for the Promotion of Science (JSPS) in Japan; National Research Foundation (NRF) and Ministry of Science and ICT (MSIT) in Korea; Academia Sinica (AS) and National Science and Technology Council (NSTC) in Taiwan.",
+ "cite": [
+  "R. Abbott et al. (LIGO Scientific Collaboration and Virgo Collaboration), Open data from the first and second observing runs of Advanced LIGO and Advanced Virgo, SoftwareX 13 (2021) 100658",
+  "B. P. Abbott et al., Observation of Gravitational Waves from a Binary Black Hole Merger, PRL 116, 061102 (2016) (Fig. 1 data)",
+  "B. P. Abbott et al., A guide to LIGO-Virgo detector noise and extraction of transient gravitational-wave signals, CQG 37, 055002 (2020)"
+ ],
+ "inputs": {
+  "S1": {
+   "file": "H-H1_GWOSC_4KHZ_R1-1126259447-32.hdf5",
+   "bytes": 1040781,
+   "sha256": "c5ea87beced5094b56b4d694f3a36e6d59f74d3a46e546b980a6a199d1f252a9"
+  },
+  "S2": {
+   "file": "L-L1_GWOSC_4KHZ_R1-1126259447-32.hdf5",
+   "bytes": 1007262,
+   "sha256": "9d65bde82f7ec035bea4c02228bce4acb3dcaae774c047edce71ef2ad64f1cc4"
+  },
+  "N1": {
+   "file": "H-H1_GWOSC_4KHZ_R1-1126257415-4096.hdf5",
+   "bytes": 130158262,
+   "sha256": "8ef8b762cff53b422429c474b1e35a6d9bfa86f3ed0c0d3e855f599781390a27"
+  },
+  "N2": {
+   "file": "L-L1_GWOSC_4KHZ_R1-1126257415-4096.hdf5",
+   "bytes": 125865927,
+   "sha256": "bdd2dca270ad5205355b35d1a0da764c3927650917d971a10ecc6113efe4ebf4"
+  },
+  "F1": {
+   "file": "fig1-observed-H.txt",
+   "bytes": 173833,
+   "sha256": "3ce5475160fd6b39c41205c2055bfaf4e507981721a2eb4c5df0c99e2fa48d94"
+  },
+  "F2": {
+   "file": "fig1-observed-L.txt",
+   "bytes": 173974,
+   "sha256": "dc41302512f3e28336680030a255cc1f4fb3ec43ea5267cc044c9015051ecd85"
+  },
+  "F3": {
+   "file": "fig1-waveform-H.txt",
+   "bytes": 173827,
+   "sha256": "720a2ae7d4d0cfbe3af29ed42d1450ec8f312e4ec15e7fd1df80d5a3ca134c97"
+  },
+  "F4": {
+   "file": "fig1-waveform-L.txt",
+   "bytes": 173766,
+   "sha256": "35615f652c9dda90a947ccf2c6e97835dd784b563ded5ebe4d6810de09db6e0c"
+  }
+ },
+ "inputs_served": false,
+ "data_quality": {
+  "H1": {
+   "dq": 127,
+   "injmask": 31
+  },
+  "L1": {
+   "dq": 127,
+   "injmask": 23,
+   "note": "continuous-wave (pulsar) hardware injections active throughout; GWOSC: probably too weak to detect in 32-4096 s"
+  }
+ },
+ "processing": {
+  "reference": "T_EVENT = GPS 1126259462.4 (09:50:45.4 UTC); GPS - UTC = 17 s",
+  "psd": "Welch, 1024 s centred on GPS 1126259462 from the 4096 s files (includes the event), 4 s Tukey(0.25), 50% overlap",
+  "whitening": "Tukey 0.5 s roll-off; divide by sqrt(PSD*fs/2); band-pass; scale by std over T_EVENT -12..-4 s",
+  "bandpass": "Butterworth order 8, 35-350 Hz, zero-phase (sosfiltfilt)",
+  "notches_hz": {
+   "H1": [
+    36.0,
+    36.75,
+    37.5,
+    41.0,
+    60.0,
+    120.0,
+    180.0,
+    299.75,
+    303.25,
+    332.0
+   ],
+   "L1": [
+    34.75,
+    35.25,
+    60.0,
+    180.0,
+    300.0,
+    306.25,
+    307.5,
+    315.0,
+    330.5,
+    331.25
+   ]
+  },
+  "notch_q": 30.0,
+  "display_series": "decimated x2 to 2048 Hz after the band-pass",
+  "spectrogram": {
+   "nperseg": 256,
+   "noverlap": 240,
+   "fmin": 16,
+   "fmax": 512,
+   "lo": 0.0,
+   "hi": 25.0
+  },
+  "audio": "T_EVENT -2..+2 s, 0.1 s fades, optional SSB +400 Hz, resampled 4096->8000 Hz (125/64), peak 0.9, 16-bit FLAC",
+  "fig1_correlation": {
+   "H1": 0.986,
+   "L1": 0.943
+  },
+  "h1_l1_best_shift_ms": 7.32421875,
+  "containment": {
+   "encoded": {
+    "event_reference": true,
+    "envelope_peaks": true,
+    "model_support": true
+   },
+   "rev1_crop_negative_control": {
+    "event_reference": false,
+    "envelope_peaks": false,
+    "model_support": false
+   }
+  }
+ },
+ "parameters": {
+  "version": "GW150914-v4 (GWTC-2.1-confident)",
+  "doi": "https://doi.org/10.7935/qf3a-3z67",
+  "checked": "2026-12-05"
+ },
+ "assets": {
+  "data": {
+   "file": "gw150914-R1.json",
+   "bytes": 24031,
+   "sha256": "950f8875ce709314ee6a343d74630e2a681ac131f8ec4de6f6266d1ce74f5842"
+  },
+  "grid_H1": {
+   "file": "gw150914-grid-H1.png",
+   "bytes": 9639,
+   "sha256": "9f9b5aab9d1974a2ec0125f9d01233a95e885880656ea594a5361b458b3c1273"
+  },
+  "grid_L1": {
+   "file": "gw150914-grid-L1.png",
+   "bytes": 9252,
+   "sha256": "72be52a04e4f07ab918a2149de37e10f7378945aa52ecf30f7cb12d6e7139d60"
+  },
+  "H1_orig": {
+   "file": "gw150914-H1-orig-8k.flac",
+   "bytes": 15106,
+   "sha256": "a429ff1aed2d774c685556601c0c10ec53a7e4fb8f744ad1391d336ee6cdbe51"
+  },
+  "L1_orig": {
+   "file": "gw150914-L1-orig-8k.flac",
+   "bytes": 16044,
+   "sha256": "47dc49ff6cf68817ec4deaccb9642ac7b88ee5d026b6594e28cf152707f84eca"
+  },
+  "H1_ssb400": {
+   "file": "gw150914-H1-ssb400-8k.flac",
+   "bytes": 19469,
+   "sha256": "3e92ed6971d2c7ba00632642c2dabf9822544d013dbfa15f73ac68b6874dddaa"
+  },
+  "L1_ssb400": {
+   "file": "gw150914-L1-ssb400-8k.flac",
+   "bytes": 21498,
+   "sha256": "5335de53cb475f608b8646a59ff5fc9094f498fc36d0114e5ba8ba747bb0f7d0"
+  }
+ },
+ "builder": "phase1/signals/build_gw.py",
+ "numpy": "2.5.3"
+}
