@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 5 Dec 2026
 
+## 5 Dec — **SIGNALS section 12B: Chad raised the module cap to 30,500 B** (tests and records only)
+- Chad: "we can raise the cap for this one i am happy with that." The module cap for section 12B is now 30,500 B; the module is 30,456 B, leaving 44 B of headroom.
+- Only the UI test's cap figure changed. The module, assets and page are unchanged from `ae60314`. UI 177/177. The break and suite evidence from revision r1 stands.
+- Checklist rev 63a (G6b done). Next: GPT's recheck of the frozen head.
+
 ## 5 Dec 08:55 UTC — **SIGNALS section 12B: GPT preview review REVISE filed; revision r1 fixes R1–R4, C1 and C2; module 456 B over its cap, for Chad** (branch `signals-gw-ui`; not merged, not deployed)
 - GPT's review of `63778ef`, relayed by Chad and read from GPT's Mac folder, is filed unchanged: `reviews/2026-12-05-signals-gw-ui-preview-review-gpt.md` (`0f107cf7…1526`) and its evidence ZIP (`e7147f7b…c3cf`, 15/15 MANIFEST OK).
   - R1: the aligned L1 readout used the unshifted sample.

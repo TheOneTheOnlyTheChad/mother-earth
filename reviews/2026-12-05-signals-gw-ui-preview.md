@@ -306,22 +306,26 @@ No merge, deployment or release candidate is prepared. Production would need Cha
   - Readout precision is unchanged.
 - **C2: injection wording follows the source.** The static table now says Livingston "carried continuous simulated pulsar signals, which GWOSC describes as probably too weak to detect". `sources.html` gains the same "probably". The source finding and masks are unchanged.
 
-### 7.2 Size (module over the accepted cap: decision needed)
+### 7.2 Size (module cap raised by Chad to 30,500 B)
 
 | Item | `63778ef` | Revised | Cap (accepted 5 Dec) | Status |
 |---|---:|---:|---:|---|
-| Module `signals-gw.js` | 29,772 | **30,456** | 30,000 | **over by 456** |
+| Module `signals-gw.js` | 29,772 | **30,456** | 30,000 → **30,500** (Chad, 5 Dec) | within (44 B headroom) |
 | First open (module + data + 2 grids) | 72,694 | 73,378 | 80,000 | within |
 | Data, grids, four clips | unchanged | unchanged | — | within |
 | `signals.html` | +9,095 vs main | +9,123 vs main | — | Animals 19b historical gate, disclosed |
 | `sources.html` | +7,602 vs main | +7,611 vs main | — | — |
 
 - **Where the extra bytes go:** about 400 for the per-grid jobs and absolute deadlines (R3, R4), about 250 for the shifted lookup and its labels (R1), about 200 for the hide handling (R2), and about 150 for the narrow labels (C1). The fix also removed about 300 B of grid error strings that were never displayed, since the spectrogram message is chosen from the error kind.
-- **No other reduction tried.** I did not strip comments or minify to get under the cap. The cap check (1h) is left enforcing 30,000 B and fails at 30,456 B. That failure is the only one in the run, and it stays visible until Chad decides.
+- **No other reduction tried.** I did not strip comments or minify to get under the cap.
+- **Chad's decision (5 Dec, after revision r1):** "we can raise the cap for this one i am happy with that". The module cap is now 30,500 B, for this section; the other caps are unchanged.
+  - Only the cap constant, check 1h's label and the test header changed.
+  - Run: **177 passed, 0 failed** (`gw-ui-r1-cap.txt`).
+  - The break evidence (`breaks-r1.txt`) already counted only failures other than 1h, so it stands unchanged.
 
 ### 7.3 Tests
 
-- **UI suite `phase1/signals-gw-ui.test.cjs` on the revised head: 176 passed, 1 failed.** The one failure is 1h, the module cap (§7.2); `gw-ui-r1.txt`.
+- **UI suite `phase1/signals-gw-ui.test.cjs` on the revised head: 176 passed, 1 failed at the 30,000 B cap.** The one failure was 1h, the module cap (`gw-ui-r1.txt`). With Chad's raised 30,500 B cap: **177 passed, 0 failed** (`gw-ui-r1-cap.txt`, §7.2).
 - **New and changed checks.**
   - **R1:**
     - 4e and 4g check the aligned readout at samples 0, 14, 15, 16, 900, 1280 and 1638 against an independent oracle. The oracle searches the shifted sample times of the drawn trace for the cursor time and interpolates there. It does not use the module's index formula.
@@ -363,9 +367,9 @@ No merge, deployment or release candidate is prepared. Production would need Cha
 | `signals-gw.js` | 30,456 | `100cd44b…7eee` |
 | `signals.html` | 70,036 | `ad66419e…7566` |
 | `sources.html` | 230,571 | `a11a197c…54b1` |
-| `phase1/signals-gw-ui.test.cjs` | 69,775 | `c156bcb3…aae8` |
+| `phase1/signals-gw-ui.test.cjs` | 69,886 | `5edbc294…3b9f` (cap 30,500) |
 
 - Loader key `202612050915`, SRI `sha384-fEE1zjiN3H5pLBEs/LTkV+V04VZga10tx4dfsqI6JRX4KiLW9/z7x6RbF7Xq0R5I` (`gw_sri.mjs --check` OK). Builder `--check --module`: CHECK OK, PINS unchanged.
 - Assets are byte-identical to `63778ef`: data `950f8875…5842`, grids `9f9b5aab…1273` / `72be52a0…9d60`, clips `a429ff1a…be51`, `47dc49ff…4eca`, `3e92ed69…ddaa`, `5335de53…f7d0`.
-- New evidence files in `reviews/evidence/2026-12-05-signals-gw-ui-preview/`: `gw-ui-r1.txt`, `breaks-r1.txt`, `suites-r1.txt`, `r1-new-tests-on-63778ef.txt`, `gw-r1-w390-filtered-chart.png`, `gw-r1-desktop-whitened-aligned-chart.png`. The earlier evidence files are kept as the record of `50f0a91` and `63778ef`.
+- New evidence files in `reviews/evidence/2026-12-05-signals-gw-ui-preview/`: `gw-ui-r1.txt`, `gw-ui-r1-cap.txt`, `breaks-r1.txt`, `suites-r1.txt`, `r1-new-tests-on-63778ef.txt`, `gw-r1-w390-filtered-chart.png`, `gw-r1-desktop-whitened-aligned-chart.png`. The earlier evidence files are kept as the record of `50f0a91` and `63778ef`.
 - Shared Signals suites (`suites-r1.txt`): signals-ui 66/66, sound 86/86, nav 3,886/3,886, solar 76/76, magnetic 110/110; Animals 107/108, with 19b the disclosed historical gate at +9,123 B.
