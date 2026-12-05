@@ -56,12 +56,21 @@ It followed GPT's final RC recheck PASS at `122e009`. Filing that recheck made `
 
 **Observation (follow-up, not changed in this release).** The Open button says "(three files, about 43 KB)". That counts the data file and the two grids (42,922 B) but not the 30,456 B module loaded with them; the first open is 73,378 B in four requests. The wording is unchanged since the GPT-passed preview, and fixing it needs its own small change and review.
 
+### 3.3 Settle check after the close-out deploy
+
+- **Deploy:** close-out commit `d70d94c` (records only; no served path changed), pushed 12:01:12 UTC. Its deploy was observed live: this record was served with HTTP 200.
+- **Check, 12:02:33.789–12:02:38.282 UTC:**
+  - the live manifest matches its sha256 pin `50b4e574…7f3a`;
+  - all 11 added or changed served files (the module, the 8 GW assets, `signals.html` and `sources.html`) are equal by bytes and sha256, all 200.
+
 ## 4. Records closed out
 
 - **REGISTER:** the GWOSC entry's status is now live, with the merge, the approved head and the verifier result.
 - **Checklist:** G7c done.
 - **STATUS:** entry added.
-- **Mac mirror:** updated after the close-out deploy.
+- **Mac mirror:** all 75 paths changed by `8f9369f..d70d94c` written and verified by `shasum -c` (75/75 OK).
+  - 64 were transferred in one archive (`f5891322…3550`).
+  - The 8 pre-existing files were first confirmed as known earlier versions, with no hand edits, then written in place, because deletion is not permitted in that folder.
 - **Rollback reference:** the section 9 manifest (145 paths) and verifier are superseded by the 12B manifest (154). To roll back, revert merge `787b49b` (`git revert -m 1`) under a fresh decision by Chad.
 
 ## 5. Carried limits
