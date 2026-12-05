@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 5 Dec 2026
 
+## 5 Dec — **SIGNALS section 12B: preview review complete (GPT records recheck PASS at `cff261a`)** (records only; no RC, merge or deployment)
+- GPT's records recheck of `cff261a` is PASS. N1 and N2 are closed, R1–R4 and C1/C2 stay closed, and no preview blocker remains.
+- Filed unchanged: `reviews/2026-12-05-signals-gw-ui-preview-records-recheck-gpt.md` (`fb201117…b1b5`) and its evidence ZIP (`5940a049…e40f`, 28/28 MANIFEST OK).
+- The release candidate is a separate stage and has not started. Production needs Chad's own Approve line naming the exact candidate; GPT's PASS is not that approval. Checklist rev 65 (G6e).
+
 ## 5 Dec 10:55 UTC — **SIGNALS section 12B: GPT's r1 recheck closes R1–R4; N1 and N2 records corrections frozen for a brief recheck** (branch `signals-gw-ui`; no RC, merge or deployment)
 - GPT's recheck of `818d4c0` is filed unchanged (`c62ffa9d…7915`; ZIP `efa9e70d…88fb`, 23/23 MANIFEST OK). R1–R4 and C2 are closed and C1's implementation passes. GPT asked for two records corrections.
 - **N1:** Sources printed a stale sha256 for `gw150914-R1.json` (`6cedad7a…`, from an earlier build). It now prints the actual `950f8875…5842`. New check 0g derives all seven printed sizes and fingerprints from the committed bytes; it fails on `818d4c0` and passes now (178/178).

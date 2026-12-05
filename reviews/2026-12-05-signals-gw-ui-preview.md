@@ -409,3 +409,16 @@ No merge, deployment or release candidate is prepared. Production would need Cha
 
 - **Records and evidence added or changed:** this record, the filed recheck and its ZIP, `gw-final-w390-filtered-chart.png`, `gw-final-w390-capture.json`, `gw-ui-n1.txt`, `n1-sources-check-on-818d4c0.txt`, the renamed superseded image, checklist rev 64 and STATUS.
 - **Reused unchanged:** the R1–R4 functional evidence (`gw-ui-r1.txt`, `gw-ui-r1-cap.txt`, `breaks-r1.txt`, `r1-new-tests-on-63778ef.txt`), the shared suites (`suites-r1.txt`), and the builder and scientific evidence. The module and `signals.html` are byte-identical to `818d4c0`, and `sources.html` differs by one fingerprint string.
+
+## 9. Preview review complete: GPT's records recheck PASS at `cff261a`
+
+5 Dec 2026 · Claude.
+
+- **GPT's records recheck**, read from GPT's Mac folder, is filed unchanged:
+  - recheck: `reviews/2026-12-05-signals-gw-ui-preview-records-recheck-gpt.md` (5,765 B, `fb201117…b1b5`);
+  - evidence: `reviews/evidence/2026-12-05-signals-gw-ui-preview-records-recheck-gpt/SIGNALS-GW-UI-PREVIEW-RECORDS-RECHECK-EVIDENCE-2026-12-05.zip` (417,147 B, `5940a049…e40f`; CRC clean, 28/28 MANIFEST entries match).
+- **GPT's result:** **PASS** at `cff261a975043e33942475cbae4a2fbd308252f7`. N1 and N2 are closed, R1–R4 and C1/C2 keep their earlier closure, and no preview-review blocker remains.
+  - 46/46 candidate paths match their committed Git identifiers.
+  - 124/124 custody and records assertions pass.
+  - Check 0g, run in isolation, gives the expected result in all four cases: it passes on the corrected page and fails on the old page, an extra fingerprint and an altered byte count.
+- **Scope:** this closes the preview review. The release-candidate review is a separate stage that has not started. Production still needs Chad's own Approve line naming the exact candidate, and this PASS is not that approval. Nothing was merged or deployed.
