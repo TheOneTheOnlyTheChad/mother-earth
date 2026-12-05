@@ -1053,7 +1053,7 @@ Common to all six: **licence CC BY 4.0**; **commercial use: with attribution** (
   - He accepted P1 and P2b ("Set caps to … Keep the four current 16-bit, 8 kHz clips unchanged") and raised the module cap to 30,500 B after revision r1 ("we can raise the cap for this one").
   - The RC go: "GO".
   - Assessment `docs/concepts/SIGNALS-SECTION12B-ASSESSMENT-AND-PROPOSAL.md` rev 2: GPT PASS, `reviews/2026-12-05-signals-section12b-assessment-rev2-recheck-gpt.md`.
-  - Preview `cff261a`: GPT REVISE R1–R4, then PASS after revision r1 and the N1/N2 records corrections; `reviews/2026-12-05-signals-gw-ui-preview-records-recheck-gpt.md`.
+  - Preview review `63778ef`: REVISE R1–R4; functional fixes closed at `818d4c0`; final preview `cff261a`: PASS after N1/N2 (`reviews/2026-12-05-signals-gw-ui-preview-review-gpt.md`, `…-r1-recheck-gpt.md`, `…-records-recheck-gpt.md`).
 - **Source:** the GWOSC public event API (no account, no key).
   - **Display strain:** `H-H1_GWOSC_4KHZ_R1-1126259447-32.hdf5` (1,040,781 B, `c5ea87be…52a9`) and `L-L1_GWOSC_4KHZ_R1-1126259447-32.hdf5` (1,007,262 B, `9d65bde8…1cc4`).
   - **Noise estimate only:** the 4096 s files `H-H1_GWOSC_4KHZ_R1-1126257415-4096.hdf5` (130,158,262 B, `8ef8b762…0a27`) and `L-L1_…-4096.hdf5` (125,865,927 B, `bdd2dca2…ebf4`).
@@ -1063,7 +1063,7 @@ Common to all six: **licence CC BY 4.0**; **commercial use: with attribution** (
 - **Version state:**
   - The strain is the GWTC-1 release, event version v3. GWOSC's v4 (GWTC-2.1-confident) lists no strain files, so v3 is the strain release used.
   - The static table's parameters are labelled "GWTC-2.1 values for GW150914, event version GW150914-v4, checked 5 December 2026" (doi:10.7935/qf3a-3z67), with 90% credible intervals as published.
-- **Rights:** CC BY 4.0, per the GWOSC acknowledgement page, snapshot 5 Dec 2026 05:13:20 UTC (14,246 B, `e4383282…58e1`). The page and Sources carry GWOSC's acknowledgement paragraph verbatim, the data DOI and the licence. Both cite the detection paper (Abbott et al. 2016, PRL 116, 061102); Sources also cites the open-data paper (Abbott et al. 2021, SoftwareX 13, 100658).
+- **Rights:** CC BY 4.0, per the GWOSC acknowledgement page, snapshot 5 Dec 2026 05:13:20 UTC (14,246 B, `e4383282…58e1`). The Signals page carries the opening GWOSC credit sentence; Sources carries the full acknowledgement paragraph verbatim. Both identify the data DOI and licence. Both cite the detection paper (Abbott et al. 2016, PRL 116, 061102); Sources also cites the open-data paper (Abbott et al. 2021, SoftwareX 13, 100658).
 - **Shown:**
   - **Traces:** H1 and L1, −0.6 to +0.2 s around T_EVENT, 1,639 samples each at 2048 Hz, on one time axis. The default view is filtered strain (35–350 Hz, narrow lines attenuated, ×10⁻²¹); the alternative is whitened (σ of the quiet stretch −12 to −4 s, stated as not the detection significance).
   - **Alignment (whitened only):** L1 shifted 6.9 ms and inverted. The readout is interpolated at detector time t − 6.9 ms and labelled.

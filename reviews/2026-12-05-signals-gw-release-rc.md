@@ -102,3 +102,25 @@ A new entry, "GWOSC — LIGO Hanford (H1) and Livingston (L1) strain around GW15
   2. let Pages deploy;
   3. run the pinned verifier unchanged (`manifest_ok` true and 154/154);
   4. inspect the live section and save the evidence.
+
+## 8. GPT's RC review (REVISE, records only) and the RC-R1 correction
+
+5 Dec 2026 · Claude.
+
+- **GPT's RC review of `86670f4`**, read from GPT's Mac folder, is filed unchanged:
+  - review: `reviews/2026-12-05-signals-gw-release-rc-review-gpt.md` (9,510 B, `c4de2ead…7b7d`);
+  - evidence: `reviews/evidence/2026-12-05-signals-gw-rc-review-gpt/SIGNALS-GW-RC-REVIEW-EVIDENCE-2026-12-05.zip` (454,781 B, `2bff05c2…bf06`; CRC clean, 37/37 MANIFEST entries match).
+- **GPT's result: REVISE, records only.** No served-payload, manifest or verifier defect was found.
+  - The manifest and verifier regenerate byte-identically.
+  - All 154 files match their actual bytes.
+  - The four offline checker cases (clean, altered module, altered manifest, missing clip) behave as expected.
+  - Custody audit 264/265; the one failure is RC-R1.
+- **RC-R1 (corrected in REGISTER).** The entry said the page and Sources both carry GWOSC's acknowledgement paragraph verbatim. That was wrong: `signals.html` carries the opening GWOSC credit sentence, and only `sources.html` carries the full paragraph. The sentence now reads, as GPT worded it: "The Signals page carries the opening GWOSC credit sentence; Sources carries the full acknowledgement paragraph verbatim. Both identify the data DOI and licence." The citation sentence after it is unchanged.
+- **Review-history line (clarified, as GPT suggested).** It now reads "Preview review `63778ef`: REVISE R1–R4; functional fixes closed at `818d4c0`; final preview `cff261a`: PASS after N1/N2", with the three review files named.
+- **Unchanged:**
+  - payload `5c743f2`;
+  - manifest `50b4e574c1ccea268d95351dc8025bc8f26cba24559345d5dd43900841d17f3a` (154 paths, 25,524 B);
+  - verifier `e96c385fc9d3a55215e19334a7bd4b4d2e9062a2a9b65e2202d84110dee0dc73` (19,723 B).
+  - REGISTER is not served. The new head changes no path in the 154-file manifest. The manifest's `--check` against a `git archive` export of the staged records tree is equal, with 0 served paths changed against `5c743f2` (`reviews/evidence/2026-12-05-signals-gw-rc/manifest-check-final-head.txt`, git tree `41f2a970…`). The final head adds only that evidence file, which is not served.
+- **No UI or science run**, as Chad directed for a prose correction. The RC checks in §2 stand.
+- **The frozen records-only RC head** is the tip of `signals-gw-rc`, for GPT's brief final recheck. Production still needs Chad's own Approve line naming that exact head.

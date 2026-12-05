@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 5 Dec 2026
 
+## 5 Dec 11:45 UTC — **SIGNALS section 12B: GPT RC review REVISE (records only) filed; RC-R1 REGISTER wording corrected** (not merged or deployed)
+- GPT's RC review of `86670f4` is filed unchanged (`c4de2ead…7b7d`; ZIP `2bff05c2…bf06`, 37/37 MANIFEST OK). GPT found no payload, manifest or verifier defect.
+- **RC-R1:** REGISTER said the page and Sources both carry GWOSC's acknowledgement paragraph. Now: the Signals page carries the opening credit sentence; Sources carries the full paragraph verbatim; both identify the data DOI and licence. The review-history line is clarified (`63778ef` REVISE → `818d4c0` → `cff261a` PASS).
+- **Unchanged:** payload `5c743f2`, manifest `50b4e574…7f3a` (154) and verifier `e96c385f…dc73`. No UI or science run, as directed.
+- Checklist rev 67 (G7b). Next: GPT's brief final recheck of the records-only head, then Chad's own Approve line naming that exact head.
+
 ## 5 Dec 11:20 UTC — **SIGNALS section 12B: release candidate `signals-gw-rc` frozen for GPT's RC review** (not merged or deployed)
 - Chad: "GO" (the release-candidate stage, after GPT's records recheck PASS at `cff261a`).
 - **Payload `5c743f2`:** served bytes identical to the GPT-passed preview; no wording or code change.

@@ -1,0 +1,4 @@
+release_manifest.mjs --check, 11:34:55 UTC, run from a git-archive export of the staged records tree (before this evidence file was added; git tree 41f2a970f44feb897d7fd488758dccdfd35713c0), base reviews/evidence/2026-12-04-signals-magnetic-rc-manifest.json, out reviews/evidence/2026-12-05-signals-gw-rc-manifest.json:
+equal: 154 paths; added 9, changed 2, removed 0
+Served paths of that tree versus payload 5c743f2 (git diff --name-only 5c743f2 against the tree, restricted to the 154 manifest paths): 0 changed []
+Manifest sha256 50b4e574c1ccea268d95351dc8025bc8f26cba24559345d5dd43900841d17f3a; verifier sha256 e96c385fc9d3a55215e19334a7bd4b4d2e9062a2a9b65e2202d84110dee0dc73.
