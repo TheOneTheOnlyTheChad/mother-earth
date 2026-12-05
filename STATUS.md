@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 5 Dec 2026
 
+## 5 Dec 04:54 UTC — **SIGNALS section 12B: GPT focused recheck of assessment rev 2 PASS; holding for Chad's decisions** (records only; branch `signals-gw-assess`)
+- GPT's recheck of `cda0acd`, relayed by Chad, filed unchanged: `reviews/2026-12-05-signals-section12b-assessment-rev2-recheck-gpt.md` (`3218ef80…a8f6`) and its evidence zip (`503f2062…b3fe`, 19/19 MANIFEST OK). PASS: R1, R2 and C1 closed at assessment level; 162/162 focused checks (custody, code equivalence, package arrays, containment, proposal text); no blocking finding.
+- Limits carried (GPT): no independent DSP rerun, no listening, no browser or device decoding; the DSP results stay attributed to Claude.
+- Next: Chad's D1–D12 (D6 audio after listening) and a separate preview build go. The PASS authorises no implementation or production. Checklist rev 61 (G3b). Heading time: clock reading 04:54:47 UTC before the commit.
+
 ## 5 Dec 04:21 UTC — **SIGNALS section 12B: GPT review of rev 1 filed (feasibility PASS; REVISE R1–R2); assessment rev 2 frozen for GPT's focused recheck** (docs only; branch `signals-gw-assess`)
 - GPT's review of `49e3f19`, relayed by Chad, filed unchanged: `reviews/2026-12-05-signals-section12b-assessment-review-gpt.md` (`6f825b14…7610`) and its evidence zip (`1eb83110…dcb0`, 19/19 MANIFEST OK).
 - **R1 (GPT's catch, correct):** rev 1's waveform package crop was −0.6 to +0.2 s around T_REF (09:50:45.0 UTC), i.e. GPS [1126259461.4, 1126259462.2). It missed the event (…462.4), both envelope peaks and the whole model. Rev 1's check figure did not draw that crop.
