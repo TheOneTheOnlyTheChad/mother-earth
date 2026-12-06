@@ -1,0 +1,9 @@
+<script>(()=>{const b=document.getElementById('io-open'),st=document.getElementById('io-status'),L=b.textContent;let g=0,s=null,tm=0;
+const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
+const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the ionogram ('+w+'). Nothing is shown; the description stays available.'};
+b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgIono){window.__sgIono.open(t0);return}if(s)return;const k=++g;
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-iono.js?v={{KEY}}';s.integrity='{{SRI}}';
+tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
+s.onload=()=>{if(k!==g)return;drop();if(!window.__sgIono)return f(k,'its code is not usable');g++;window.__sgIono.open(t0)};
+s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>

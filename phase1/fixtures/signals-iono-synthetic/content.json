@@ -1,0 +1,61 @@
+{
+ "schema": "me-signals-iono-1",
+ "image": [
+  "synthetic.webp",
+  1798,
+  "8a4559f0a43d722b4c3e1a201ac7739f44602ae16e0cbbe5d347110a17e482f2",
+  "image/webp",
+  900,
+  600
+ ],
+ "alt": "SYNTHETIC FIXTURE: an invented chart with a grid and two curves.",
+ "marks": [
+  [
+   1,
+   200,
+   430,
+   "obs",
+   "SYNTHETIC FIXTURE: invented echoes"
+  ],
+  [
+   2,
+   400,
+   200,
+   "obs",
+   "SYNTHETIC FIXTURE: invented echoes at twice the height"
+  ],
+  [
+   3,
+   600,
+   480,
+   "der",
+   "SYNTHETIC FIXTURE: an invented derived line"
+  ]
+ ],
+ "intro_html": "    <p class=\"sg-tags\"><span class=\"ev obs\">Observed</span> SYNTHETIC FIXTURE: tags</p>\n    <p>SYNTHETIC FIXTURE: introduction.</p>\n    <ol class=\"sg-where\" id=\"io-steps\"><li>one</li><li>two</li><li>three</li><li>four</li><li>five</li><li>six</li></ol>",
+ "describe_html": "      <p id=\"io-words\">SYNTHETIC FIXTURE: a description in words that is long enough to read as a paragraph.</p>",
+ "table_caption": "SYNTHETIC FIXTURE: caption",
+ "rows": [
+  [
+   "a",
+   "1 MHz",
+   "scaled from observed traces"
+  ],
+  [
+   "b",
+   "2 km",
+   "derived"
+  ],
+  [
+   "c",
+   "3",
+   "confidence code"
+  ]
+ ],
+ "about_items": [
+  "<b>It is</b> SYNTHETIC FIXTURE: one invented picture."
+ ],
+ "credit_html": "SYNTHETIC FIXTURE: credit.",
+ "sources_html": "  <h2 id=\"signals-ionosphere\">SYNTHETIC FIXTURE: sources entry</h2>\n  <p>SYNTHETIC FIXTURE: source.</p>\n",
+ "catalogue_state": "ionosphere, synthetic fixture"
+}
