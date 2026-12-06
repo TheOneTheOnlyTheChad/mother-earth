@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 6 Dec 2026
 
+## 6 Dec 07:31 UTC — **SIGNALS §9 ionosphere: disabled RC `signals-iono-rc` frozen for Chad's Approve line — tooling prepared; ionosphere feature disabled and unpublished**
+- GPT's preview review (`38ee80e`): PASS for disabled RC preparation; REVISE the private preview before activation (R1 label targeting, R2 wording). Filed unchanged (`87dec5bd…e9e0`; zip `888a16e2…23e0`, 25/25 MANIFEST, synthetic images only).
+- RC changes (tooling and tests only): `check-disabled` now scans every file and every zip/tar member (nested), allows only the synthetic fixture's bytes, and with `--forbid-pixels` pixel-compares every same-size image with the private A1; new controls 0b (re-encoded image in a zip) and 0c (payload content in a tar). Module and templates unchanged since `b0b9af5`.
+- Verified at `3984a5c`: check-disabled passes (5,880 blobs, 2,597 archive members; 7 forbidden hashes; private pixel reference); disabled test 10/10 with and without the private reference; UI 34/34; breaks reused (11/11 at `b0b9af5`); `release_manifest.mjs --check` equal, 154 paths (`50b4e574…7f3a`); changes only under `phase1/`, `reviews/`, `docs/`, `STATUS.md`. No served file changes; no shared or Animals suites (testing rule).
+- Release plan on Chad's Approve line: merge --no-ff into main, Pages, in-force verifier `e96c385f…dc73` unchanged (pass = manifest_ok true and 154/154), short live disabled check. Hub untouched.
+- Private preview kept on the Mac for the holiday wait; R1/R2 to be done before any activation candidate. Providers: no reply; no follow-up without Chad. Record `reviews/2026-12-06-signals-iono-rc.md`; checklist rev 74 (N6–N6c).
+
 ## 6 Dec 06:29 UTC — **SIGNALS §9 ionosphere: bounded preview frozen for GPT (real image private; disabled public candidate)** (branch `signals-iono-ui`; not merged, not deployed)
 - GPT's rev 2 recheck (`004766c`): PASS, 27/27; filed unchanged (`c32b15dd…a42a`; zip `8ca7823a…c41e`, 12/12 MANIFEST). Assessment rev 2.1: matched 0.5 MHz bin wording, "about twice the delay, consistent with a repeated trip", RMI table pinned (§3, printed page 9 of 75; the ORBi copy reads TN-RMI-2010-02 with four authors, the RMI index RMI-STR-2010-02 with three).
 - Chad (6 Dec): accepted GPT's D1–D11 and gave the bounded preview go (real image built and tested locally from the retained Mac source; pending assets and image-specific payload kept out of public Git and build artifacts; a disabled release export with zero GIRO/ionosphere requests; synthetic fixtures in committed tests). No new download.
