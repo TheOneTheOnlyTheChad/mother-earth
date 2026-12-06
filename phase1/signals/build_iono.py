@@ -199,8 +199,13 @@ def check_disabled(a):
     if os.path.exists(os.path.join(t, MODULE)): problems.append('root module present: ' + MODULE)
     if os.path.exists(os.path.join(t, ASSET_DIR)): problems.append('asset directory present: ' + ASSET_DIR)
     fx = os.path.join(t, 'phase1/fixtures/signals-iono-synthetic')
-    allowed = {sha256(open(os.path.join(fx, f), 'rb').read()) for f in os.listdir(fx)} if os.path.isdir(fx) else set()
+    allowed = set()
+    if os.path.isdir(fx):
+        allowed = {sha256(open(os.path.join(fx, f), 'rb').read()) for f in os.listdir(fx) if f != 'PREVIOUS-VERSIONS-SHA256.txt'}
+        pv = os.path.join(fx, 'PREVIOUS-VERSIONS-SHA256.txt')
+        if os.path.exists(pv): allowed |= {l.split()[0] for l in open(pv, encoding='utf-8') if l.strip() and not l.startswith('#')}
     forbid = set(a.forbid_sha or []); hits = []; n = 0; members = 0; compared = 0
+    if allowed & forbid: die('a forbidden hash is listed as an allowed synthetic fixture: ' + ', '.join(sorted(allowed & forbid)))
     ref = None
     if a.forbid_pixels:
         from PIL import Image
