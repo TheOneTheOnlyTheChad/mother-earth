@@ -4,6 +4,21 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 6 Dec 2026
 
+## 6 Dec (see commit time) — **SIGNALS §11 thread closed: cleanup and final records** (records only)
+- Chad's deletion permission covered `~/Documents/Mother Earth`, `~/mother-earth` and `~/Downloads` (folder access to Downloads granted first). GPT's folder was excluded and untouched; the Trash was not emptied.
+- **Mac, deleted:** 14 files, 577,145 B (17:30:47 UTC), each matched to a committed blob:
+  - `_to_delete/2026-12-06-signals-radio-review-copies/` (4 files);
+  - `~/mother-earth/_to_delete/aircraft-test/` (10 files, staged 17 Nov).
+- **Mac, kept:**
+  - `_sync-preserved/`: 103 files, 6,428,675 B, none committed, so all unique.
+  - Downloads: Watkins signed PDF (duplicate kept, Chad's document) and two soil source files (no other local copy).
+- **Container scratch removed:** 20,259 files, 929,959,090 B. The tree is clean.
+- **Project:** before 1,831,209 B. Removed four superseded docs, each read first and kept in GitHub with a later revision in the Project: nav-tabs-rc, moon-globe-rc, skycraft-rc-r2, earth-from-space-handover. HANDOVER-SIGNALS was replaced.
+- **GPT §11 reviews:** all 8 files (4 reviews, 4 zips) are byte-identical to GPT's originals. No GPT independent §11 live smoke occurred; the live checks were Claude's.
+- **Branches `signals-radio-assess/-ui/-rc`:** a documented exception (tips in main; the delete was refused by HTTP 403 and by the safety check "[Undermining Oversight]"), left for Chad.
+- Correction: the live-report hash abbreviation was printed as `d5f2a9ad…cb18d` (5 trailing characters) in earlier §11 entries, the release record and the handover; it is corrected in place to `d5f2a9ad…b18d` (full value `d5f2a9ad…cb18d` ends `…a585847f75db05046da54cb18d`; abbreviation rule is last 4).
+- Handover `reviews/2026-12-06-signals-handover-after-section11.md` §2/§10/§12 finalised (main `704efec` observed; access paragraph verbatim); release record §6.
+
 ## 6 Dec (see commit time) — **SIGNALS §11 close-out finish** (records only)
 - GPT's RC review (PASS) filed unchanged; release record corrected (its first version wrongly said none was received). Handover `reviews/2026-12-06-signals-handover-after-section11.md`; START-HERE live line and pointer; Project `claude/HANDOVER-SIGNALS.md` replaced.
 - Mac mirror: 51 paths of `fdf63f6..9262740`, 51/51 by blob hash (17:25:04 UTC). Mac `_review` §11 copies moved to `_to_delete/2026-12-06-signals-radio-review-copies/` after blob-hash match to committed files.
@@ -12,7 +27,7 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 ## 6 Dec (see commit time) — **SIGNALS §11 human-made radio LIVE** (reference only; merge `16b50a0` of approved `b232e15f`)
 - GPT's RC review: PASS, no blocking revisions (filed unchanged at close-out: `reviews/2026-12-06-signals-radio-rc-review-gpt.md` `7a79c6cd…7aea`; zip `1484a981…0e65`, 28/28; the record's first version wrongly said none was received, corrected). Chad's Approve line named `b232e15f`.
 - Merge `16b50a0` (`--no-ff`, tree = RC), pushed 17:16:23 UTC; Pages run success 17:17:29 UTC.
-- Pinned verifier (manifest `e9099b0c…200c`, verifier `aa4a1eb8…0508`, both hash-checked first), run unchanged and detached: **manifest_ok true, 155/155, all 200** (17:17:47–17:18:49 UTC); report `d5f2a9ad…cb18d`, byte-identical to the pane's.
+- Pinned verifier (manifest `e9099b0c…200c`, verifier `aa4a1eb8…0508`, both hash-checked first), run unchanged and detached: **manifest_ok true, 155/155, all 200** (17:17:47–17:18:49 UTC); report `d5f2a9ad…b18d`, byte-identical to the pane's.
 - Focused live checks: §11 static content present, nothing loaded before Open; Open fetches only `signals-radio.js?v=202612061400`, six captioned figures. Ionosphere still disabled (module, folder, WebP 404; no section/link/text/requests). Hub `/status` 0.6.25 read only; five carried observations (ships now "down"), not investigated.
 - Records: `reviews/2026-12-06-signals-radio-release-record.md`; checklist rev 79; REGISTER live. Rollback: `git revert -m 1 16b50a0` on Chad's decision.
 

@@ -60,3 +60,34 @@ Chad's Approve line (6 Dec 2026), quoted exactly:
 - **Not tested:** Safari, real phones, screen readers, real bfcache and slow real networks.
 - **Not measured:** transfer sizes.
 - **Scope:** receiver-data extension deferred (no Pi collection, no measured charts). Ionosphere disabled pending providers. §12A not assessed. G8 wording fix and the five hub observations separate and uninvestigated.
+
+## 6. Close-out (6 Dec 2026)
+
+### 6.1 Identity: approved, payload, merged, deployed
+
+| Role | Commit | Link |
+|---|---|---|
+| Reviewed by GPT (RC review PASS) | `b232e15f020c5f44eb8ac10514695b235efd7bb2` | Same commit as approved |
+| Approved (Chad's Approve line) | `b232e15f020c5f44eb8ac10514695b235efd7bb2` | Child of manifest commit `6890941`, which is a child of payload `df7da73` |
+| Payload (manifest candidate; served bytes) | `df7da73ddf3c7da2b98cb1336d13a3abd964c6e9` | Served files identical to preview `2e6b778` (GPT preview PASS) |
+| Merged | `16b50a0dfaa0efa9fb07f5236654a9df449ae9c7` | Tree equals `b232e15f`'s |
+| Deployed | `16b50a0`, then records-only `2fee51d`, `9262740`, `704efec` and the close-out commit | All 155 served paths keep the payload's bytes (verifier §3.1; settle check 17:21:59 UTC on `2fee51d`) |
+
+### 6.2 Attribution
+- **GPT** independently reviewed the assessment (rev 2 REVISE, rev 3 PASS), the preview (PASS) and the RC (PASS). All four reviews and their four zips are filed byte-identical to GPT's originals in `~/Documents/ChatGPT/Mother Earth/` (re-checked 6 Dec at close-out, 8/8).
+- **Claude** ran the live verifier (§3.1) and the focused live checks (§3.2, §3.3). **No GPT independent §11 live smoke occurred.**
+
+### 6.3 Cleanup and exceptions
+The handover §10 has the counts and reasons:
+- **Deleted on the Mac:** 14 files, 577,145 B (two staged folders), each matched to a committed blob first.
+- **Kept:** `_sync-preserved` (103 unique files, 6,428,675 B) and three Downloads files: the Watkins signed copy, which has a kept duplicate but is Chad's signed document, and two soil source files with no other local copy.
+- **Container scratch removed:** 20,259 files, 929,959,090 B.
+- **Project:** 4 superseded docs removed.
+- **Branches** `signals-radio-assess` (`0f4d9b5…`), `signals-radio-ui` (`ced00c5…`) and `signals-radio-rc` (`b232e15f…`) are **not deleted**. Each tip is an ancestor of main (0 commits ahead).
+  - The container push-delete failed with HTTP 403.
+  - The API ref delete was refused by the session's safety check ("Reason: [Undermining Oversight]").
+  - No workaround was tried. Chad can delete them manually.
+
+### 6.4 Hub and rollback
+- **Hub:** 0.6.25, read only. Five observations, separate and uninvestigated; ships' latest observed state is down.
+- **Rollback, page only, on Chad's decision:** `git revert -m 1 16b50a0 && git push origin main`. The 12B manifest and verifier are then back in force.
