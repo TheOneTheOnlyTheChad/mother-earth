@@ -1,0 +1,26 @@
+{
+ "verifier_sha256": "aa4a1eb8f9c12834855169a0fb28296fcddad2bdf0ae3be58bfd18ce5b3d0508",
+ "note": "copy with only the SITE constant (not the header comment) pointed at http://localhost/ serving a clean git-archive export of the RC payload df7da73 plus the manifest",
+ "pass": {
+  "manifest_ok": true,
+  "checked": 155,
+  "ok": 155,
+  "bad": [],
+  "started_utc": "2026-12-06T15:52:22.332Z",
+  "ended_utc": "2026-12-06T15:52:23.127Z",
+  "candidate": "df7da73ddf3c7da2b98cb1336d13a3abd964c6e9",
+  "manifest_sha256": "e9099b0c4392b6aa65e7e111a22b09650a1e7614b9306a2b05c827fce9f9200c"
+ },
+ "negative_control_flip_one_byte_of_signals_radio_js": {
+  "manifest_ok": true,
+  "checked": 155,
+  "ok": 154,
+  "bad": [
+   "signals-radio.js"
+  ],
+  "started_utc": "2026-12-06T15:52:23.345Z",
+  "ended_utc": "2026-12-06T15:52:24.124Z",
+  "candidate": "df7da73ddf3c7da2b98cb1336d13a3abd964c6e9",
+  "manifest_sha256": "e9099b0c4392b6aa65e7e111a22b09650a1e7614b9306a2b05c827fce9f9200c"
+ }
+}
