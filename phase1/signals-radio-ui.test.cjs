@@ -38,6 +38,7 @@ const BREAKS = {
   'duplicate-insert': [["  if (S.state === 'ready' || S.state === 'building') return;", "  if (S.state === 'building') return;"], ["  retire(); clearView();\n  const gen", "  retire();\n  const gen"]],
   'stale-adopt': [["const alive = () => gen === S.gen && S.state === 'building';", "const alive = () => true;"]],
   'no-leave-reset': [["  if (S.state === 'idle') return;\n  retire();", "  return;\n  retire();"]],
+  'narrow-shrinks': [["min-width:600px;", ""]],
   'extra-request': [["const html = CSS + f1()", "fetch('assets/signals/radio/extra.json').catch(() => 0); const html = CSS + f1()"]],
 };
 if (BREAK && !BREAKS[BREAK]) { console.log('unknown BREAK ' + BREAK); process.exit(2); }
