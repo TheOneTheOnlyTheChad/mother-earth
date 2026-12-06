@@ -1,4 +1,4 @@
-# SIGNALS section 9 (ionosphere subchunk): one documented ionogram image. Assessment and bounded proposal (rev 2: GPT R1–R3 and C1–C5 addressed; for GPT's focused recheck)
+# SIGNALS section 9 (ionosphere subchunk): one documented ionogram image. Assessment and bounded proposal (rev 2.1: GPT's rev 2 recheck PASS, 27/27; wording tidy and RMI pin; Chad accepted D1–D11 as GPT recommended, 6 Dec)
 
 6 Dec 2026 · Claude · docs only. No build, page, hub, account, merge or deployment. Times are UTC clock readings from tool output (SAST = UTC + 2). The magnetic part of section 9 is live and closed; this is the separate ionosphere subchunk.
 
@@ -12,6 +12,8 @@
   - plus **C1–C5** (redaction guard, RMI citation, flare citation, Kp scope, complete delivery cost).
   - Custody: 31/31 checks passed.
   - Filed unchanged: `reviews/2026-12-06-signals-ionosphere-assessment-review-gpt.md` (sha256 `b7cdd39e…b9bc`, equal to the Mac copy and to its zip member). Zip: `reviews/evidence/2026-12-06-signals-ionosphere-assessment-review-gpt/SIGNALS-IONOSPHERE-ASSESSMENT-REVIEW-EVIDENCE-2026-12-06.zip` (`282cf83d…6ee1`); all 10 MANIFEST entries matched by size and sha256.
+- **GPT's focused recheck of rev 2 (`004766c`): PASS at assessment level, 27/27.** Filed unchanged: `reviews/2026-12-06-signals-ionosphere-assessment-rev2-recheck-gpt.md` (`c32b15dd…a42a`) with its zip (`8ca7823a…c41e`; 12/12 MANIFEST; no GIRO bytes). Remaining points, addressed in rev 2.1: call the ratios **matched 0.5 MHz frequency-bin readings**, say **"about twice the delay, consistent with a repeated trip"**, do not treat pixel quantisation as a total uncertainty, and pin the exact RMI table and page before any detailed table is published (§11).
+- **Chad's decisions (6 Dec):** "I accept GPT's D1–D11 recommendations in its rev 2 recheck, including proceeding with the build while provider clarification is pending." The build go is for a **bounded preview**: the real-image experience built and tested locally from the retained Mac source, its image and image-specific payload kept out of public Git history and public build artifacts, plus a **disabled release export** (feature absent from the public UI and navigation, no pending assets, zero GIRO or ionosphere payload requests; synthetic fixtures in committed tests). Activation follows the providers' reply, a focused review of the permitted content and credits, and Chad's own Approve line for an exact candidate.
 - **Enquiry sent by Chad (6 Dec, 07:08 SAST, his own send):** to the GIRO/LGDC technical contact listed in the Rules of the Road, copied to SANSA data access. Subject: "One Grahamstown ionogram for my personal, noncommercial Mother Earth control centre". The text is GPT's unsent draft, as Chad sent it.
   - It asks whether the A1 image may be hosted on the site and kept in the repository (original PNG or pixel-identical lossless WebP), with separately labelled overlays, full acknowledgement, and a few quoted autoscaled values.
   - It asks whether visitors need accounts, and how to obtain any separate permission and credit wording.
@@ -29,7 +31,7 @@
 - **Feasible to read and explain. Publishing the real image waits on the providers' answer.** Chad's enquiry went out on 6 Dec. The recommended route is the real image if GIRO/LGDC and SANSA clear it, with Mother Earth's own illustrative diagram as the fallback (D2). No build in the meantime.
 - **Image:** GIRO **Grahamstown (Makhanda), URSI code GR13L**, a SANSA-operated Digisonde DPS-4D at 33.3° S 26.5° E. **2 May 2024, 10:25:00 UT** (12:25 SAST; about 12:11 local mean solar time). **Autoscaled by ARTIST-5** (the image reads "Auto: Artist5"; the list's Scaler field is "unknown"), with C-level **11**, the best band (confidence score 81–100). 900 × 600 PNG, **66,135 B**, sha256 `21eb509a…5aad`.
   - It is a clear daytime example: an E trace near 100 km, F-region ordinary (O) and extraordinary (X) traces, and the O trace's virtual height rising steeply towards about 11.3 MHz.
-  - **Measured at the same frequencies** (§5.3): one higher trace sits at **1.96–2.03×** the O trace's virtual height across 6.5–10.5 MHz, consistent with an echo that made the trip twice. Another sits at **2.80–2.98×** over 8.5–10.5 MHz, consistent with a third trip. A third arc, near 440–465 km, is at only 1.34–1.43× and **stays unlabelled**.
+  - **Matched 0.5 MHz frequency-bin readings** (§5.3): one higher trace sits at **about twice the delay** of the O trace in every bin from 6.5 to 10.5 MHz (bin ratios 1.96–2.03), **consistent with a repeated trip**. Another sits at **2.80–2.98×** over 8.5–10.5 MHz, consistent with a third trip. A third arc, near 440–465 km, is at only 1.34–1.43× and **stays unlabelled**.
   - Geomagnetic context (GFZ definitive Kp, CC BY 4.0): **Kp 3+ (3.333) for the 09–12 UTC interval**. That is planetary three-hour context, not a local quality measure. It was unsettled, not stormy; activity rose later that day (Kp 5 for 12–15 UTC, 7− for 15–21 UTC).
 - **Access:** anonymous and public through GIRO's IonoWeb portal (no account, no key). The back-end lists echo the requester's IP address. It was removed before anything was kept and appears in no record.
 - **Rights: an unresolved inconsistency, not an established prohibition (rev 2, GPT R1).**
@@ -158,9 +160,9 @@ Units are not printed. They are MHz for frequencies and km for heights, except B
 
 ### 5.3 The plot: observed vs drawn by ARTIST
 
-**Measured at matched frequencies** (`measure_iono_traces.py`; rev 2, GPT R2).
+**Matched 0.5 MHz frequency-bin readings** (`measure_iono_traces.py`; rev 2, GPT R2; wording rev 2.1). These are ratios of pixel medians within the same 0.5 MHz bins and selected height bands, not frequency-by-frequency soundings and not a solved propagation path. The two-decimal ratios are readings, not a validated uncertainty.
 - **Method:** axes calibrated from the image's own grid lines (1 MHz and 50 km steps; one rendered pixel ≈ **0.023 MHz** across and ≈ **2.63 km** up). Median heights of marker pixels in 0.5 MHz bins. The O trace is selected by its legend colours (Vo−, Vo+). The higher traces use all legend colours.
-- **Limits:** this reads a rendering, not the sounder's numbers. Marker size and drawing order are GIRO's. The ratios are approximate, with an uncertainty of a few hundredths from pixel quantisation alone.
+- **Limits:** this reads a rendering, not the sounder's numbers. Marker size and drawing order are GIRO's. The height bands are analysis choices, and the higher-trace selection uses several legend colours. Pixel quantisation is one limit among several; it is not a total uncertainty (rev 2.1).
 
 | Frequency (MHz) | O trace (km) | Trace at 500–700 km | Ratio | Trace at 840–1,000 km | Ratio | Arc at 425–500 km | Ratio |
 |---|---|---|---|---|---|---|---|
@@ -173,8 +175,8 @@ Units are not printed. They are MHz for frequencies and km for heights, except B
 | 9.5–10.0 | 326.3 | 646.1 | 1.98 | 930.3 | 2.85 | 450.0 | 1.38 |
 | 10.0–10.5 | 344.7 | 675.0 | 1.96 | 965.8 | 2.80 | 463.2 | 1.34 |
 
-- **The 500–700 km trace** tracks **about 2×** the O trace at every bin (1.96–2.03). That is consistent with a second-trip echo. It is the one feature a page could point to, worded as in §4.
-- **The 840–1,000 km pieces** sit at **about 2.8–3.0×**, consistent with a third trip. They are sparse and fall away from 3× at higher frequency, so a page would not label them.
+- **The 500–700 km trace** shows **about twice the delay** of the O trace in every bin (1.96–2.03), **consistent with a repeated trip**. It is the one feature a page could point to, worded as in §4.
+- **The 840–1,000 km pieces** sit at about 2.8–3.0× in their bins, possibly a further repeated trip. They are sparse and fall away from 3× at higher frequency, so a page would not label them.
 - **The 425–500 km arc** (rev 1 wrongly called it a second hop) is at 1.34–1.43×. **It is not identified and stays unlabelled.**
 
 **Other observed echoes (by eye, approximate):**
@@ -239,6 +241,8 @@ A block in `signals.html` §9, under "Ionosphere (one ionogram)".
 - derived curves drawn as lines, with a key that says which is which.
 
 ## 9. Decisions for Chad (recommendations first)
+
+**Accepted (rev 2.1):** Chad accepted D1–D11 as GPT recommended them in its rev 2 recheck (6 Dec), including building now while the providers' clarification is pending. GPT's versions govern where they differ from the lines below: **D2** build and review locally now and prepare a disabled release export now, illustrative diagram as fallback only if selected; **D5** a short plain-language description before advanced values, image-specific values published only in the reviewed activation scope; **D8** credit prepared now, exact terms and wording settled from the reply, no implied endorsement, the code's licence not applied to the third-party asset; **D9** 26,000 B on first Open counting **all** new requested bytes (module included) and 14,000 B static growth, measured on the finished preview; a PNG-only permission returns to Chad with a measured budget; the disabled export requests zero ionosphere bytes; **D11** Chad's retained Mac sources for private review, source image and list copies excluded from public evidence while clarification is pending.
 - **D1, image:** GR13L, 2 May 2024 10:25:00 UT (A1). *Alternatives:* a late-morning UT ionogram on 4 May 2024 (Kp 0.667 for 09–12 UTC; a new small download of about 65 KB, on a separate go); A2.
 - **D2, rights route (rev 2):** **the real image (R2) if GIRO/LGDC and SANSA clear it, on the terms they state; otherwise R1.** Chad's enquiry is sent; no reply yet. No follow-up without Chad. R3 remains open to him.
 - **D3, real-image contract:** the pixel-identical lossless WebP, unaltered, with the §7 contract (accessible text, lazy Open, failure state, sha256 pin, overlay rules). No calls to GIRO routes from visitors' browsers. If the providers allow only the original PNG, use it (66,135 B).
@@ -276,7 +280,7 @@ A block in `signals.html` §9, under "Ionosphere (one ionogram)".
 - Galkin, I. A., Reinisch, B. W., Huang, X., and Khmyrov, G. M. (2013), Confidence Score of ARTIST-5 Ionogram Autoscaling, INAG technical memorandum, p. 6: `https://www.ursi.org/files/CommissionWebsites/INAG/web-73/confidence_score.pdf`
 - Themens, D. R., Reid, B., and Elvidge, S. (2022), ARTIST ionogram autoscaling confidence scores: best practices, URSI Radio Science Letters 4, doi:10.46620/22-0001
 - Klipp, T. S., et al. (2020), *Ann. Geophys.* 38, 347–357, doi:10.5194/angeo-38-347-2020 (CC BY 4.0)
-- **Stankov, S., Stegen, K., and Warnant, R. (2010), RMI-Dourbes Ionosonde Database – Status 2010, Technical Report RMI-STR-2010-02, version 1.0, 75 pp., Royal Meteorological Institute, Brussels** (rev 2, C2: corrected from rev 1's author list and report number; listed at `https://ionosphere.meteo.be/reports.html`; the table used is the scaled-characteristics list, read via the ORBi copy)
+- **Stankov, S., Stegen, K., and Warnant, R. (2010), RMI-Dourbes Ionosonde Database – Status 2010, Technical Report RMI-STR-2010-02, version 1.0, 75 pp., Royal Meteorological Institute, Brussels**, as listed at `https://ionosphere.meteo.be/reports.html` (rev 2, C2). **Table used (rev 2.1 pin):** the unnumbered, uncaptioned table in §3, "Ionosonde measurements at the RMI Geophysical Centre in Dourbes", **printed page 9 of 75**, headed "DGS-256/ARTIST Ionogram Screen Display", with its subheading for the autoscaled characteristics and columns Char., Unit, Description. Read via a summarising fetch of the ORBi copy `https://orbi.uliege.be/bitstream/2268/87604/1/TN-RMI-2010-02_DB049%20Ionosonde%20Database.pdf`. **That copy's title page and running header read TN-RMI-2010-02 and name four authors (Stankov, Stegen, Jodogne, Warnant)**, while the RMI index lists the report as RMI-STR-2010-02 with three; both identifiers are recorded. The table describes Dourbes's DGS-256 display, which uses the same ARTIST characteristic names as the GR13L DPS-4D image; it is used for names and units only.
 - NOAA NCEI, Vertical Incidence Soundings (Ionograms): `https://www.ngdc.noaa.gov/stp/IONO/ionogram.html`
 - NOAA SWPC, "Yet Another X Flare Observed", 9 May 2024: `https://www.swpc.noaa.gov/news/yet-another-x-flare-observed` (read 2026-12-06 05:12 UTC)
 - SANSA SANDIMS and the SANSA ionosonde network page (read by GPT): `https://sandims.sansa.org.za/`, `https://www.sansa.org.za/the-south-african-ionosonde-network/`
@@ -284,6 +288,7 @@ A block in `signals.html` §9, under "Ionosphere (one ionogram)".
 
 ## 12. Changes
 - rev 1 (6 Dec 2026): first issue (`bcc88c8`).
+- rev 2.1 (6 Dec 2026): GPT's rev 2 recheck PASS (27/27) filed; matched 0.5 MHz bin wording and "about twice / consistent with a repeated trip"; pixel quantisation not a total uncertainty; RMI table and page pinned (with the ORBi copy's TN number and author list); Chad's acceptance of D1–D11 and the bounded preview go recorded.
 - rev 2 (6 Dec 2026), GPT's review of rev 1:
   - **R1:** rights reframed as an unresolved inconsistency; the real image is preferred pending the providers' answer, with R1 as fallback; Chad's sent enquiry recorded; SANSA wording narrowed; D11 narrowed.
   - **R2:** the multiples re-measured at matched frequencies (new `measure_iono_traces.py`); rev 1's "second hop" at 440–490 km withdrawn; "nothing sits at 450 km" and the 900 km claim deleted; the critical-frequency wording made mode-specific.
