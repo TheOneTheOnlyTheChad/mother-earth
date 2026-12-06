@@ -52,3 +52,12 @@
   - the affected shared suites;
   - its own manifest, GPT review and Chad's Approve line.
 - No reply deadline is assumed; silence is not permission; no follow-up without Chad.
+
+## 5. Superseded head and the R1/R2 revision (appended 6 Dec 2026)
+- **Chad held the approval request for `3a55e95`** and asked for GPT's R1 and R2 on the private preview first. **`3a55e95` is superseded as the candidate and must not be approved.**
+- The revision (`a478515`, `602798a`) changes only generic tooling, tests and the synthetic fixture:
+  - leader lines and the builder's anchor placement check;
+  - the fixture regenerated with anchors;
+  - `check-disabled` allows earlier committed synthetic fixture versions, with an overlap guard.
+- Still **no served file changes**, and the 154-path manifest is equal. Verification at `602798a` is in `reviews/2026-12-06-signals-iono-ui-preview-r1.md` §5.
+- The new disabled-RC head is the records commit that adds that record. Its hash is given in chat and in STATUS. It stays **tooling prepared; ionosphere feature disabled and unpublished**.

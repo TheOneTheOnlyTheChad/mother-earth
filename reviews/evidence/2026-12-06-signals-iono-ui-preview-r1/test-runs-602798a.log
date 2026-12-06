@@ -1,0 +1,20 @@
+suite at 602798a
+[clean synthetic] measured: module 5904 image 1904 first open 7808 static growth 4708 (synthetic fixture) signals-iono-ui: 38 passed, 0 failed 
+eager-load exit=1 | FAIL 1g ready, one generation for one Open {"state":"ready","why":"","kind":"","gen":2}|FAIL 3a HTTP 503: failed (network), retry offered, nothing shown [{"state":"ready","why":"","kind":"|     at /home/claude/me/phase1/signals-iono-ui.test.cjs:140:13
+no-hash exit=1 | FAIL 2a tampered image: failed (integrity), nothing shown, no retry [{"state":"ready","why":"","kind|     at /home/claude/me/phase1/signals-iono-ui.test.cjs:151:13
+no-cap exit=1 | FAIL 2b oversized image: stopped as integrity failure {"state":"failed","why":"the image does not ma| signals-iono-ui: 37 passed, 1 failed
+no-dims-check exit=1 | FAIL 7a image with unexpected dimensions: failed (integrity), nothing shown [{"state":"ready","why":| signals-iono-ui: 37 passed, 1 failed
+retry-after-integrity exit=1 | FAIL 2a tampered image: failed (integrity), nothing shown, no retry [{"state":"failed","why":"the im| signals-iono-ui: 37 passed, 1 failed
+no-retry-network exit=1 | FAIL 3a HTTP 503: failed (network), retry offered, nothing shown [{"state":"failed","why":"image: HT|     at /home/claude/me/phase1/signals-iono-ui.test.cjs:140:13
+stale-adopt exit=1 | FAIL 5b pagehide after the fetch, while hashing: the finished load is not adopted (idle, nothing sho| signals-iono-ui: 37 passed, 1 failed
+no-prereveal-check exit=1 | FAIL 4b deadline passed before reveal: failed (timeout), nothing shown [{"state":"ready","why":"","k| signals-iono-ui: 37 passed, 1 failed
+no-leave-reset exit=1 | FAIL 5a pagehide while loading: back to idle, nothing shown, late image not adopted [{"state":"ready|FAIL 5b pagehide after the fetch, while hashing: the finished load is not adopted (idle, nothing sho| signals-iono-ui: 36 passed, 2 failed
+labels-not-switchable exit=1 | FAIL 1l labels switch off and on; the image stays ["block","block"]| signals-iono-ui: 37 passed, 1 failed
+mark-moved exit=1 | FAIL 1k labels drawn in a separate SVG over the image: badge at the payload position, leader line fr| signals-iono-ui: 37 passed, 1 failed
+anchor-moved exit=1 | FAIL 1k labels drawn in a separate SVG over the image: badge at the payload position, leader line fr| signals-iono-ui: 37 passed, 1 failed
+no-leader exit=1 | FAIL 1k labels drawn in a separate SVG over the image: badge at the payload position, leader line fr| signals-iono-ui: 37 passed, 1 failed
+[real payload] measured: module 5982 image 19256 first open 25238 static growth 11968 (private payload) signals-iono-ui: 38 passed, 0 failed 
+[disabled] signals-iono-disabled @ 602798a: 10 passed, 0 failed
+[disabled+pixels] check-disabled: {"disabled": true, "blobs_scanned": 5882, "archive_members": 2597, "forbidden_sha256": 7, "images_pixel_compared": 0, "allowed_synthetic": 4} signals-iono-disabled @ 602798a (with private pixel reference): 10 passed, 0 failed 
+[manifest] equal: 154 paths; added 9, changed 2, removed 0
+done

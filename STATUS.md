@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 6 Dec 2026
 
+## 6 Dec 07:31 UTC — **SIGNALS §9 ionosphere: private preview r1 (GPT R1/R2) done; disabled RC re-frozen for GPT's focused recheck** (branch `signals-iono-rc`; `3a55e95` held by Chad and superseded)
+- R1: leader lines from each badge to an endpoint on a real feature pixel; `build_iono.py enable` verifies every anchor (pixel class within 2 px, frequency/height window via the grid calibration, same-band ratio 1.98 for the repeated-trip trace, profile below the O trace, badge clear of echoes). Anchors: E 3.29 MHz/124 km; O 8.06/284; X 11.00/363; ×2 trace 7.87/553; profile 5.73/168. Fresh screenshots in the private packet.
+- R2 (private payload): "autoscaled; no manual scaling recorded"; topside limited to the electron-density profile; units caption; B0/B1 "profile model parameter estimates"; RMI table/page beside the definitions in Sources.
+- Measured (private): first open 25,238 B (cap 26,000); `signals.html` +11,968 B (cap 14,000); `sources.html` +3,127 B.
+- Tests at `602798a`: UI 38/38 synthetic and 38/38 private; breaks 13/13 (adds `anchor-moved`, `no-leader`); disabled 10/10 with and without the private pixel reference; `check-disabled` with 9 forbidden hashes and pixels passes (5,882 blobs, 2,597 archive members); manifest equal, 154 paths. The synthetic fixture's earlier committed version (in GPT's filed zip) is allow-listed with an overlap guard.
+- Private package (activation-ready apart from permission scope and final credit): Mac `_review/2026-12-06-signals-iono-ui-preview-r1-PRIVATE/` (tar `ab0b5b26…da09`, 12/12) and `_source-data/signals-ionosphere/pending-payload/` (content r1 `fbe837ba…83a9`, r0 kept).
+- Next: GPT's focused recheck of the preview r1 and the new disabled-RC head; then Chad's Approve line. Record `reviews/2026-12-06-signals-iono-ui-preview-r1.md`; checklist rev 75.
+
 ## 6 Dec 07:02 UTC — **SIGNALS §9 ionosphere: disabled RC `signals-iono-rc` frozen for Chad's Approve line — tooling prepared; ionosphere feature disabled and unpublished**
 - GPT's preview review (`38ee80e`): PASS for disabled RC preparation; REVISE the private preview before activation (R1 label targeting, R2 wording). Filed unchanged (`87dec5bd…e9e0`; zip `888a16e2…23e0`, 25/25 MANIFEST, synthetic images only).
 - RC changes (tooling and tests only): `check-disabled` now scans every file and every zip/tar member (nested), allows only the synthetic fixture's bytes, and with `--forbid-pixels` pixel-compares every same-size image with the private A1; new controls 0b (re-encoded image in a zip) and 0c (payload content in a tar). Module and templates unchanged since `b0b9af5`.
