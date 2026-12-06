@@ -40,9 +40,9 @@ async function visit(dir, openIono) {
       links: [...document.querySelectorAll('a')].map(a => a.getAttribute('href') || '').filter(h => /ionosphere|lgdc|giro\.uml/i.test(h)),
       text: /ionogram/i.test(document.body.innerText), cat: (document.body.textContent.match(/ionosphere not yet assessed/gi) || []).length }));
   }
-  const probe = {}; for (const u of ['signals-iono.js', 'assets/signals/ionosphere/']) probe[u] = await p.evaluate(async u => (await fetch(u)).status, '/' + u);
+  const probe = {}; for (const u of ['signals-iono.js', 'assets/signals/ionosphere/']) probe[u] = await p.evaluate(async u => (await fetch(u)).status, '/' + u + '?probe=1');
   await b.close();
-  const bad = reqs.filter(u => /signals-iono|assets\/signals\/ionosphere|lgdc|giro\.uml|uml\.edu/i.test(u) && !/\/(signals-iono\.js|assets\/signals\/ionosphere\/)$/.test(new URL(u).pathname));
+  const bad = reqs.filter(u => /signals-iono|assets\/signals\/ionosphere|lgdc|giro\.uml|uml\.edu/i.test(u) && !/[?&]probe=1$/.test(u));   // the 404 probes below are excluded
   return { dom, bad, probe, n: reqs.length };
 }
 (async () => {
