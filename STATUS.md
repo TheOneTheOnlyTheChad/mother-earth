@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 6 Dec 2026
 
+## 6 Dec 13:28 UTC (commit time of the preview head) — **SIGNALS §11: reference-only branch preview `signals-radio-ui` frozen for GPT's preview review** (not merged, not deployed)
+- Chad: "Accept D1–D10 as recommended; go for the §11 reference-only branch preview".
+- Preview head `2e6b778`: `signals-radio.js` (13,199 B; cap 14,000) draws six illustrative diagrams on Open (one request); `signals.html` +6,953 B (cap 7,000; 47 B headroom); `sources.html` +3,055 B (`#signals-radio`). Catalogue 11: "available: reference explanation (no receiver measurements)".
+- Tests: `signals-radio-ui` 35/35, 16/16 controls caught; `signals-ui` 66/66 (pin 1e updated by design; fails on main's page); `signals-nav` 3,886/3,886; `signals-iono-disabled` 10/10; manifest preview 155 paths (added `signals-radio.js`, changed `signals.html`, `sources.html`), not in force. `signals-magnetic-ui` not run (its pins unchanged).
+- Record `reviews/2026-12-06-signals-radio-ui-preview.md`; evidence `reviews/evidence/2026-12-06-signals-radio-ui-preview/`; checklist rev 77 (H0–H6).
+
 ## 6 Dec (see commit time) — **SIGNALS §11: GPT's focused recheck of rev 3 — PASS at assessment level for `e8229e4`; filed unchanged** (branch `signals-radio-assess`; docs only)
 - Filed unchanged: `reviews/2026-12-06-signals-radio-assessment-rev3-recheck-gpt.md` (6,364 B, `aa2ea2a5…c99d`, equal to the Mac copy) and `reviews/evidence/2026-12-06-signals-radio-assessment-rev3-recheck-gpt/` (661,162 B, `83060a2a…c615`; MANIFEST 12/12 members match; no PDF).
 - R1–R4 and the wording/rights clarifications closed; no further assessment revision. Preview acceptance point carried: F5's short summary must sit beside §2.5's statement that CRC is not the decoder's only check; diagram independence to be checked on the actual preview.

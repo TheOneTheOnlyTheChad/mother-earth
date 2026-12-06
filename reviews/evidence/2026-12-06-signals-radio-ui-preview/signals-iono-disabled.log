@@ -1,0 +1,2 @@
+check-disabled: {"disabled": true, "blobs_scanned": 5977, "archive_members": 2676, "forbidden_sha256": 7, "images_pixel_compared": null, "allowed_synthetic": 4}
+signals-iono-disabled @ f699d80: 10 passed, 0 failed
