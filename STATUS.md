@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 6 Dec 2026
 
+## 6 Dec 07:58 UTC — **SIGNALS §9 ionosphere: tooling released; ionosphere feature disabled and unpublished; private preview R1/R2 complete; closed out** (records on main)
+- GPT's focused recheck: PASS for `64563f2` (R1/R2 resolved). Chad's Approve line for `64563f25ea361ca44dafabbbb317f67f6b1d8b0a` (no ionosphere activation, no hub change). `3a55e95` superseded, never approved.
+- Merge `c716f45` (`--no-ff`, parents `d877630` + `64563f2`; tree = `64563f2`'s), pushed 07:54:47 UTC, no force. Deployed: new `phase1/signals/iono/signals-iono.src.js` served with its committed sha from 07:55:45 UTC.
+- Live (Claude, browser pane): pinned checker `e96c385f…dc73` unchanged, manifest `50b4e574…7f3a`, **manifest_ok true, 154/154** (07:55:51–07:56:44 UTC); report `cfaf97cb…7de7`. Disabled: no ionosphere section/button/link/text; `signals-iono.js`, `assets/signals/ionosphere/` and the WebP path 404. Hub 0.6.25 untouched (07:57:31 UTC; five observations unchanged, uninvestigated).
+- GPT's recheck filed unchanged after the merge (`bedff395…2684`; zip `b3c48fe7…bb3e`, 31/31). Release record `reviews/2026-12-06-signals-iono-disabled-release-record.md`; checklist rev 76 (N6b, N8; N7 activation remains). Handover `reviews/2026-12-06-signals-handover-after-section9-ionosphere-tooling.md`.
+- Private activation-ready package kept on the Mac (`_review/2026-12-06-signals-iono-ui-preview-r1-PRIVATE/`; payload r1 `fbe837ba…83a9`, r0 kept). Providers: no reply; no follow-up without Chad.
+- Correction (close-out self-check): GPT's preview review `reviews/2026-12-06-signals-iono-ui-preview-review-gpt.md` is sha256 `87dec5bd…99e9`. The abbreviation `87dec5bd…e9e0` in `reviews/2026-12-06-signals-iono-rc.md` §0, the 07:02 UTC entry below and checklist N6 was mistyped; the filed bytes were always correct (the full sha in the zip MANIFEST matches). Checklist N6 corrected in rev 76; the other two records left as written. Handover `reviews/2026-12-06-signals-handover-after-section9-ionosphere-tooling.md`.
+
 ## 6 Dec 07:31 UTC — **SIGNALS §9 ionosphere: private preview r1 (GPT R1/R2) done; disabled RC re-frozen for GPT's focused recheck** (branch `signals-iono-rc`; `3a55e95` held by Chad and superseded)
 - R1: leader lines from each badge to an endpoint on a real feature pixel; `build_iono.py enable` verifies every anchor (pixel class within 2 px, frequency/height window via the grid calibration, same-band ratio 1.98 for the repeated-trip trace, profile below the O trace, badge clear of echoes). Anchors: E 3.29 MHz/124 km; O 8.06/284; X 11.00/363; ×2 trace 7.87/553; profile 5.73/168. Fresh screenshots in the private packet.
 - R2 (private payload): "autoscaled; no manual scaling recorded"; topside limited to the electron-density profile; units caption; B0/B1 "profile model parameter estimates"; RMI table/page beside the definitions in Sources.
