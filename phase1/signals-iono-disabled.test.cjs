@@ -24,7 +24,7 @@ let dis = ''; try { dis = execFileSync('python3', ['-I', BUILD, 'check-disabled'
 ok('0a check-disabled passes on the export, with the pending and retained source hashes forbidden', /"disabled": true/.test(dis), dis);
 execFileSync('python3', ['-I', BUILD, 'enable', '--tree', TREE, '--payload', path.join(TREE, 'phase1/fixtures/signals-iono-synthetic'), '--out', EN, '--key', 'control']);
 
-async function visit(dir) {
+async function visit(dir, openIono) {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1200, height: 900 } });
   const reqs = []; p.on('request', r => reqs.push(r.url()));
   await p.route('**/*', r => { const u = new URL(r.request().url()); if (u.host !== 'localhost') return r.abort();
@@ -34,7 +34,8 @@ async function visit(dir) {
   for (const pg of ['index.html', 'signals.html', 'sources.html']) {
     await p.goto('http://localhost/' + pg); await p.waitForTimeout(400);
     if (pg === 'signals.html') { await p.click('#sm-open'); await p.waitForFunction(() => window.__sgMagneticState && ['ready', 'failed'].includes(window.__sgMagneticState.state), null, { timeout: 20000 }).catch(() => {});
-      await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(400); }
+      await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(400);
+      if (openIono && await p.$('#io-open')) { await p.click('#io-open'); await p.waitForFunction(() => window.__sgIonoState && ['ready', 'failed'].includes(window.__sgIonoState.state), null, { timeout: 20000 }); } }
     dom[pg] = await p.evaluate(() => ({ section: !!document.getElementById('ionosphere'), btn: !!document.getElementById('io-open'),
       links: [...document.querySelectorAll('a')].map(a => a.getAttribute('href') || '').filter(h => /ionosphere|lgdc|giro\.uml/i.test(h)),
       text: /ionogram/i.test(document.body.innerText), cat: (document.body.textContent.match(/ionosphere not yet assessed/gi) || []).length }));
@@ -51,9 +52,10 @@ async function visit(dir) {
     Object.values(d.dom).every(x => !x.section && !x.btn && !x.text && x.links.length === 0), d.dom);
   ok('1c the catalogue still says the ionosphere is not yet assessed', d.dom['signals.html'].cat >= 1, d.dom['signals.html']);
   ok('1d module and asset paths absent from the export (404)', d.probe['signals-iono.js'] === 404 && d.probe['assets/signals/ionosphere/'] === 404, d.probe);
-  const e = await visit(EN);   // control: these checks must see an enabled feature
+  const e = await visit(EN, true);   // control: these checks must see an enabled feature, and its requests once opened
   ok('2a control: on an export enabled with the synthetic fixture, the checks detect the feature',
     e.dom['signals.html'].section && e.dom['signals.html'].btn && e.dom['signals.html'].links.length > 0 && e.probe['signals-iono.js'] === 200, e.dom['signals.html']);
+  ok('2c control: once the enabled feature is opened, the request check sees its module and image requests', e.bad.some(u => /signals-iono\.js/.test(u)) && e.bad.some(u => /assets\/signals\/ionosphere\//.test(u)), e.bad);
   let en = ''; try { execFileSync('python3', ['-I', BUILD, 'check-disabled', '--tree', EN]); en = 'passed'; } catch (x) { en = 'failed'; }
   ok('2b control: check-disabled fails on the enabled export', en === 'failed');
   console.log(`signals-iono-disabled @ ${COMMIT.slice(0, 7)}: ${pass} passed, ${fail} failed`); fs.rmSync(TMP, { recursive: true, force: true }); process.exit(fail ? 1 : 0);
