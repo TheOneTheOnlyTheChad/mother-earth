@@ -1,0 +1,88 @@
+{
+ "note": "Pages read in Chad's browser pane (Chrome engine) on 6 Dec 2026. Text was read in full with get_page_text; hashes are of the HTML bytes served at the clock times shown (HTML not retained). Short quotations only; see the assessment for paraphrase.",
+ "giro_pages": {
+  "https://giro.uml.edu/didbase/RulesOfTheRoad.html": {
+   "bytes": 9618,
+   "sha256": "f25e982a9e5410e5f05ddc8164a76062bf374f5cd58d731da584ea30871ea5fe",
+   "http_last_modified": "Mon, 23 Nov 2026 18:16:45 GMT",
+   "page_says": "Release date: September 11, 2013, Last updated: January 14, 2021",
+   "hashed_utc": "2026-12-06T04:30:07.706Z",
+   "read_in_full": "before 04:23:00 UTC (no separate clock reading of the first read)"
+  },
+  "https://giro.uml.edu/didbase/acknowledgements.html": {
+   "bytes": 11979,
+   "sha256": "39abc61798f9d382fd33fc12b41527760d6c1142151883eecf02ee7bb5eaa4c4",
+   "http_last_modified": "Sun, 22 Jun 2025 21:46:33 GMT",
+   "page_says": "Release date: January 27, 2016, Last updated: February 16, 2021 (Work in Progress)",
+   "hashed_utc": "2026-12-06T04:30:08.659Z"
+  },
+  "https://giro.uml.edu/didbase/": {
+   "bytes": 4768,
+   "sha256": "26e3d024d5c1fcd209df40a9750d0210b4cfa7eeda7582d95e5a88227a706357",
+   "http_last_modified": "Wed, 02 Aug 2023 19:16:44 GMT",
+   "hashed_utc": "2026-12-06T04:30:09.030Z"
+  },
+  "https://giro.uml.edu/ionogram-data.html": {
+   "bytes": 4674,
+   "sha256": "675a9decb0887b7c1ff64f2c867af8ffc3cef84bc6b2a74fd61566e35646b17f",
+   "http_last_modified": "Tue, 05 Oct 2021 22:59:41 GMT",
+   "hashed_utc": "2026-12-06T04:30:10.065Z"
+  },
+  "footer_on_index_sao-explorer_latestIonogram": "'Global Ionosphere Radio Observatory (GIRO) © 2002-2021' (read 2026-12-06T04:29:59Z); no separate image-use statement found on those pages"
+ },
+ "ionoweb_backend": {
+  "portal": "https://giro.uml.edu/ionoweb/ (station list, years, months, days, ionogram list, image) loads js/DIDBaseAccess.js, which calls lgdc.uml.edu/ionoweb/{locations, years4loc, months4yearloc, days4monyearloc, ionolist, ionoimage}",
+  "anonymous": true,
+  "requester_ip_echoed": "locations, years4loc, days4monyearloc and ionolist responses carry a RequesterIp field (value not recorded anywhere)",
+  "south_african_stations": {
+   "GR13L": {
+    "name": "GRAHAMSTOWN",
+    "lat": -33.3,
+    "lon": 26.5,
+    "years": "1996-2026"
+   },
+   "HE13N": {
+    "name": "HERMANUS",
+    "lat": -34.42,
+    "lon": 19.22,
+    "years": "2008-2026"
+   },
+   "LV12P": {
+    "name": "LOUISVALE",
+    "lat": -28.5,
+    "lon": 21.2,
+    "years": "2000-2006, 2008-2019, 2025-2026"
+   },
+   "MU12K": {
+    "name": "MADIMBO",
+    "lat": -22.39,
+    "lon": 30.88,
+    "years": "2000-2011, 2015-2019"
+   }
+  },
+  "ionogram_counts_lowell_didbase": {
+   "HE13N": {
+    "2024-05-09": 5,
+    "2024-05-10": 5,
+    "2024-05-11": 2,
+    "2024-05-12": 3
+   },
+   "GR13L": {
+    "2024-05-09": 74,
+    "2024-05-10": 62,
+    "2024-05-11": 91,
+    "2024-05-12": 71
+   },
+   "queried_utc": "2026-12-06 about 04:23 (TimeOfValidity 04:23:00-04:23:12Z in responses)"
+  },
+  "C_field": "values 'SI' and '_I' seen; not documented in the portal code read; inferred (not verified): S = scaled record present, I = image present"
+ },
+ "other_sources_read": {
+  "Themens, Reid & Elvidge 2022, URSI Radio Science Letters 4, doi:10.46620/22-0001": "confidence score 0-100 = 100 minus penalties; per-criterion penalties only in SAO.XML; thresholds depend on parameter (read via summarising fetch: discovery only)",
+  "Angeo 38, 347, 2020 (Ionosonde TEC evaluation)": "two-digit C-level ranges 11 (highest confidence) to 55 (lowest); CS convertible to C-level (Galkin et al. 2013) (search snippet: discovery only)",
+  "RMI-Dourbes TN-RMI-2010-02 (Stankov et al. 2010)": "characteristic definitions and units (MHz, km); C-level two digits each 1 (highest) to 5 (lowest); h' scaled from the lowest point of each trace (summarising fetch: discovery only)",
+  "NOAA NGDC ionogram page; RAL ionosonde basics, ionogram interpretation and true-height analysis pages; BoM SWS glossary": "virtual height is greater than true height because the pulse slows near reflection; multiple echoes appear at multiples of the virtual height (search snippets: discovery only)",
+  "NASA CCMC DONKI FLR 2024-05-09": "X2.2 flare start 08:45Z, peak 09:13Z, end 09:36Z (search snippet)",
+  "GFZ Kp (retained JSON)": "definitive Kp, CC BY 4.0"
+ }
+}

@@ -2,6 +2,16 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 6 Dec 2026
+
+## 6 Dec 04:34 UTC — **SIGNALS §9 ionosphere subchunk: assessment rev 1 frozen for GPT's review** (docs only; branch `signals-iono-assess`)
+- Chad's go (6 Dec): bounded docs-only assessment of one documented ionogram image. Orientation reused from 5 Dec (main `d877630`, live 154/154 at 12:28:02–12:29:00 UTC, hub 0.6.25 with five jobs not ok incl. `drifters` HTTP 500, uninvestigated); `ls-remote` on 6 Dec still `d877630`.
+- Sources read in full in the browser pane: GIRO DIDBase portal, **LGDC Rules of the Road** (CC BY-NC-SA 4.0; SA clause: LGDC data shared only with users holding an LGDC account), Acknowledgements List (SANSA statement), Ionogram Data Info, IonoWeb routes; NOAA NCEI ionogram page. HTML hashes in `source-pages.json`.
+- Sample (announced; Chad: "yes download"): 7 files, 212,104 B, 04:25:40–04:26:48 UTC: GR13L ionograms 2 May 10:25, 9 May 10:05, 11 May 10:05 UT (66,135 / 63,773 / 58,883 B), three ionogram lists with the echoed requester IP replaced before saving, GFZ definitive Kp 1–12 May. Hashed in page, 7/7 on the Mac (`_source-data/signals-ionosphere/`) and after staging. **GIRO bytes kept off the public repository** (SA rule).
+- Findings: primary A1 GR13L 2024-05-02 10:25:00 UT, ARTIST-5 autoscaled, C-level 11 (best band), Kp 3+; E, F (O and X) and second/third-hop echoes. Serving the GIRO image publicly conflicts with the SA account clause; recommended route R1 (own illustrative diagram + link-out, no LGDC bytes or values served); R2 (embed) only after written LGDC confirmation on Chad's go. Lossless WebP of A1 pixel-identical at 19,256 B (measured).
+- Checks: sample checksums twice; measurement script run twice with identical output (`a2b06009…4ef1`); no suites (no page or code change).
+- Next: GPT's review of rev 1 (`docs/concepts/SIGNALS-SECTION9-IONOSPHERE-ASSESSMENT-AND-PROPOSAL.md`); then Chad's D1–D11. No build, account, correspondence, merge or deployment. Checklist rev 71 (N0–N2).
+
 # 5 Dec 2026
 
 ## 5 Dec 12:20 UTC — **SIGNALS section 12B closed out; handover after section 12B** (records only; nothing served changed)
