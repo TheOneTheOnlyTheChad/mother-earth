@@ -1,0 +1,16 @@
+suite at b0b9af5
+[clean synthetic] measured: module 5760 image 1798 first open 7558 static growth 4501 (synthetic fixture) signals-iono-ui: 34 passed, 0 failed 
+eager-load exit=1 | FAIL 1g ready, one generation for one Open {"state":"ready","why":"","kind":"","gen":2}| signals-iono-ui: 33 passed, 1 failed
+no-hash exit=1 | FAIL 2a tampered image: failed (integrity), nothing shown, no retry [{"state":"ready","why":"","kind|     at /home/claude/me/phase1/signals-iono-ui.test.cjs:137:13
+no-cap exit=1 | FAIL 2b oversized image: stopped as integrity failure {"state":"failed","why":"the image does not ma| signals-iono-ui: 33 passed, 1 failed
+no-dims-check exit=1 | FAIL 7a image with unexpected dimensions: failed (integrity), nothing shown [{"state":"ready","why":| signals-iono-ui: 33 passed, 1 failed
+retry-after-integrity exit=1 | FAIL 2a tampered image: failed (integrity), nothing shown, no retry [{"state":"failed","why":"the im| signals-iono-ui: 33 passed, 1 failed
+no-retry-network exit=1 | FAIL 3a HTTP 503: failed (network), retry offered, nothing shown [{"state":"failed","why":"image: HT|     at /home/claude/me/phase1/signals-iono-ui.test.cjs:126:13
+stale-adopt exit=1 | FAIL 5b pagehide after the fetch, while hashing: the finished load is not adopted (idle, nothing sho| signals-iono-ui: 33 passed, 1 failed
+no-prereveal-check exit=1 | FAIL 4b deadline passed before reveal: failed (timeout), nothing shown [{"state":"ready","why":"","k| signals-iono-ui: 33 passed, 1 failed
+no-leave-reset exit=1 | FAIL 5a pagehide while loading: back to idle, nothing shown, late image not adopted [{"state":"ready|FAIL 5b pagehide after the fetch, while hashing: the finished load is not adopted (idle, nothing sho| signals-iono-ui: 32 passed, 2 failed
+labels-not-switchable exit=1 | FAIL 1l labels switch off and on; the image stays ["block","block"]| signals-iono-ui: 33 passed, 1 failed
+mark-moved exit=1 | FAIL 1k labels drawn in a separate SVG over the image, at the payload coordinates {"w":900,"h":600,"| signals-iono-ui: 33 passed, 1 failed
+[real payload] measured: module 5822 image 19256 first open 25078 static growth 11508 (private payload) signals-iono-ui: 34 passed, 0 failed 
+[disabled] signals-iono-disabled @ b0b9af5: 8 passed, 0 failed
+done

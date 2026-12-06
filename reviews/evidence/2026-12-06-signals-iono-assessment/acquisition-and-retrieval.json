@@ -1,0 +1,112 @@
+{
+ "purpose": "SIGNALS section 9 ionosphere subchunk: bounded docs-only assessment sample (one ionogram image plus two comparison images, provenance lists, geomagnetic context). Chad's download go in chat: 'yes download' (6 Dec 2026), after the five-item proposal (estimate <= 400 KB).",
+ "route": "Browser pane on Chad's Mac (Chrome engine). Bytes fetched in-page from the GIRO IonoWeb back end (lgdc.uml.edu/ionoweb) and GFZ Kp API, hashed in the page, saved to ~/Downloads by a blob link, then copied to '~/Documents/Mother Earth/_source-data/signals-ionosphere/' and checked with shasum -a 256 -c (7/7 OK) and cmp (7/7). No account, no key, anonymous.",
+ "retention": "Mac only. GIRO/LGDC bytes (3 PNG, 3 ionogram lists) are NOT committed to the public repository: LGDC Rules of the Road (SA) limit sharing of LGDC data to users with an up-to-date LGDC account (assessment §3.2). Only URLs, sizes and hashes are recorded here.",
+ "privacy": "The GIRO ionolist JSON echoes the requester's IP address in a field 'RequesterIp'. That value was replaced with the string '[removed by Claude before retention]' in the page before saving; the saved list files therefore differ from the raw responses (raw sizes recorded). The IP value appears in no record.",
+ "server_notes": "The ionoimage endpoint sent Content-Type image/png and no Content-Length, so sizes could not be known before fetching. The 9 May image was fetched twice (04:25:43 and 04:26:48 UTC) with identical sha256; its first browser save did not land in Downloads and was re-saved at 04:26:48 UTC.",
+ "files": [
+  {
+   "name": "signals-iono-GR13L_20240502_102500.png",
+   "role": "A1 primary candidate",
+   "url": "https://lgdc.uml.edu/ionoweb/ionoimage?ursiCode=GR13L&mid=56584324&time=2024-05-02T10:25:00",
+   "http": 200,
+   "content_type": "image/png",
+   "bytes": 66135,
+   "sha256": "21eb509a954824741bec62cabcffd4d75e91c62a9b335f2dc75a69d0f7a85aad",
+   "fetched_utc": "2026-12-06T04:25:40.862Z",
+   "png": "900x600 RGB 8-bit, no text/time/licence chunks"
+  },
+  {
+   "name": "signals-iono-GR13L_20240509_100500.png",
+   "role": "A2 comparison (geomagnetically quiet, after the X2.2 flare)",
+   "url": "https://lgdc.uml.edu/ionoweb/ionoimage?ursiCode=GR13L&mid=56873905&time=2024-05-09T10:05:00",
+   "http": 200,
+   "content_type": "image/png",
+   "bytes": 63773,
+   "sha256": "bda2bfd251bdc921bb601d741e20c3383aa63432c925e88aa3eac3547a8912fb",
+   "fetched_utc": "2026-12-06T04:25:43.011Z; re-fetched 2026-12-06T04:26:48.505Z (same sha256)",
+   "png": "900x600 RGB 8-bit, no text/time/licence chunks"
+  },
+  {
+   "name": "signals-iono-GR13L_20240511_100500.png",
+   "role": "A3 storm-day contrast",
+   "url": "https://lgdc.uml.edu/ionoweb/ionoimage?ursiCode=GR13L&mid=56865460&time=2024-05-11T10:05:00",
+   "http": 200,
+   "content_type": "image/png",
+   "bytes": 58883,
+   "sha256": "5bbb3cab506eba35c44a0f0936b43bd2d2898496afe6151ae6763bad1ce45ec3",
+   "fetched_utc": "2026-12-06T04:25:44.927Z",
+   "png": "900x600 RGB 8-bit, no text/time/licence chunks"
+  },
+  {
+   "name": "signals-iono-GR13L-ionolist-2024-05-02.json",
+   "role": "B provenance list",
+   "url": "https://lgdc.uml.edu/ionoweb/ionolist?ursiCode=GR13L&from=2024.05.02&to=2024.05.03",
+   "http": 200,
+   "raw_bytes": 4684,
+   "saved_bytes": 6358,
+   "sha256_saved": "3029621069138fc14db1706f7d9a348b50ee04784871cdf903f42ca91ed73251",
+   "entries": 77,
+   "C_codes": {
+    "SI": 52,
+    "_I": 25
+   },
+   "Scaler": "unknown",
+   "fetched_utc": "2026-12-06T04:25:46.582Z"
+  },
+  {
+   "name": "signals-iono-GR13L-ionolist-2024-05-09.json",
+   "role": "B provenance list",
+   "url": "https://lgdc.uml.edu/ionoweb/ionolist?ursiCode=GR13L&from=2024.05.09&to=2024.05.10",
+   "http": 200,
+   "raw_bytes": 4513,
+   "saved_bytes": 6124,
+   "sha256_saved": "ab00c79e504dcf99373102fbeb32a28228e93e1036f31d5c191f367c44c2370c",
+   "entries": 74,
+   "C_codes": {
+    "SI": 60,
+    "_I": 14
+   },
+   "Scaler": "unknown",
+   "fetched_utc": "2026-12-06T04:25:48.372Z"
+  },
+  {
+   "name": "signals-iono-GR13L-ionolist-2024-05-11.json",
+   "role": "B provenance list",
+   "url": "https://lgdc.uml.edu/ionoweb/ionolist?ursiCode=GR13L&from=2024.05.11&to=2024.05.12",
+   "http": 200,
+   "raw_bytes": 5482,
+   "saved_bytes": 7450,
+   "sha256_saved": "70bffe3fd06e6ecd3ef872caa8756c2c9299ddba12bb1e7529654aedca3461dd",
+   "entries": 91,
+   "C_codes": {
+    "SI": 71,
+    "_I": 20
+   },
+   "Scaler": "unknown",
+   "fetched_utc": "2026-12-06T04:25:50.459Z"
+  },
+  {
+   "name": "signals-iono-gfz-kp-2024-05-01-to-12.json",
+   "role": "C geomagnetic context (Kp, definitive)",
+   "url": "https://kp.gfz.de/app/json/?start=2024-05-01T00:00:00Z&end=2024-05-12T23:59:59Z&index=Kp&status=def",
+   "http": 200,
+   "bytes": 3381,
+   "sha256": "66f13e9d1eedc52250491211e3af5184565cfac2136e47099b0c580984d996fc",
+   "meta": {
+    "license": "CC BY 4.0",
+    "source": "GFZ Potsdam"
+   },
+   "status_values": [
+    "def"
+   ],
+   "fetched_utc": "2026-12-06T04:26:11.723Z"
+  }
+ ],
+ "total_bytes_saved": 212104,
+ "checksum_list_on_mac": {
+  "name": "SHA256SUMS-sample.txt",
+  "bytes": 753,
+  "check": "7/7 OK at 2026-12-06T04:26:59Z (Mac) and again after staging to the container"
+ }
+}

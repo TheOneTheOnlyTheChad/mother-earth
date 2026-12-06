@@ -1,0 +1,271 @@
+{
+ "images": {
+  "signals-iono-GR13L_20240502_102500.png": {
+   "bytes": 66135,
+   "chunks": [
+    "IDAT",
+    "IEND",
+    "IHDR"
+   ],
+   "distinct_colours": 731,
+   "mode": "RGB",
+   "png_reoptimised_bytes": 57532,
+   "sha256": "21eb509a954824741bec62cabcffd4d75e91c62a9b335f2dc75a69d0f7a85aad",
+   "size": [
+    900,
+    600
+   ],
+   "webp_lossless_bytes": 19256,
+   "webp_lossless_pixel_identical": true
+  },
+  "signals-iono-GR13L_20240509_100500.png": {
+   "bytes": 63773,
+   "chunks": [
+    "IDAT",
+    "IEND",
+    "IHDR"
+   ],
+   "distinct_colours": 693,
+   "mode": "RGB",
+   "png_reoptimised_bytes": 54221,
+   "sha256": "bda2bfd251bdc921bb601d741e20c3383aa63432c925e88aa3eac3547a8912fb",
+   "size": [
+    900,
+    600
+   ],
+   "webp_lossless_bytes": 17752,
+   "webp_lossless_pixel_identical": true
+  },
+  "signals-iono-GR13L_20240511_100500.png": {
+   "bytes": 58883,
+   "chunks": [
+    "IDAT",
+    "IEND",
+    "IHDR"
+   ],
+   "distinct_colours": 614,
+   "mode": "RGB",
+   "png_reoptimised_bytes": 47444,
+   "sha256": "5bbb3cab506eba35c44a0f0936b43bd2d2898496afe6151ae6763bad1ce45ec3",
+   "size": [
+    900,
+    600
+   ],
+   "webp_lossless_bytes": 13932,
+   "webp_lossless_pixel_identical": true
+  }
+ },
+ "kp": {
+  "by_day": {
+   "2024-05-01": [
+    3.667,
+    2.0,
+    1.667,
+    0.333,
+    1.0,
+    1.0,
+    2.0,
+    1.0
+   ],
+   "2024-05-02": [
+    2.333,
+    1.667,
+    2.333,
+    3.333,
+    5.0,
+    6.667,
+    6.667,
+    4.0
+   ],
+   "2024-05-03": [
+    4.0,
+    3.0,
+    1.0,
+    1.333,
+    0.667,
+    0.667,
+    1.667,
+    1.333
+   ],
+   "2024-05-04": [
+    0.667,
+    0.667,
+    0.333,
+    0.667,
+    0.667,
+    1.0,
+    1.333,
+    3.0
+   ],
+   "2024-05-05": [
+    1.667,
+    1.333,
+    2.0,
+    1.667,
+    1.0,
+    1.333,
+    3.0,
+    4.333
+   ],
+   "2024-05-06": [
+    5.333,
+    2.333,
+    2.333,
+    2.333,
+    4.0,
+    2.0,
+    2.0,
+    1.333
+   ],
+   "2024-05-07": [
+    1.333,
+    1.333,
+    1.0,
+    1.333,
+    2.0,
+    2.667,
+    1.333,
+    1.333
+   ],
+   "2024-05-08": [
+    1.0,
+    1.667,
+    1.667,
+    1.667,
+    1.667,
+    2.0,
+    0.667,
+    1.0
+   ],
+   "2024-05-09": [
+    0.667,
+    1.333,
+    0.667,
+    1.333,
+    1.0,
+    1.0,
+    2.333,
+    2.0
+   ],
+   "2024-05-10": [
+    2.667,
+    2.667,
+    2.333,
+    2.0,
+    3.667,
+    7.667,
+    8.667,
+    8.667
+   ],
+   "2024-05-11": [
+    9.0,
+    8.333,
+    8.333,
+    9.0,
+    8.667,
+    8.333,
+    7.667,
+    7.667
+   ],
+   "2024-05-12": [
+    6.333,
+    7.0,
+    3.667,
+    4.333,
+    2.0,
+    3.0,
+    4.0,
+    6.333
+   ]
+  },
+  "bytes": 3381,
+  "interval_containing": {
+   "2024-05-02T10:25Z": 3.333,
+   "2024-05-09T10:05Z": 1.333,
+   "2024-05-11T10:05Z": 9.0
+  },
+  "meta": {
+   "license": "CC BY 4.0",
+   "source": "GFZ Potsdam"
+  },
+  "sha256": "66f13e9d1eedc52250491211e3af5184565cfac2136e47099b0c580984d996fc",
+  "status": [
+   "def"
+  ]
+ },
+ "lists": {
+  "signals-iono-GR13L-ionolist-2024-05-02.json": {
+   "C_counts": {
+    "SI": 52,
+    "_I": 25
+   },
+   "Scaler": "unknown",
+   "TimeFrom": "2024-05-02T00:00:00.000Z",
+   "TimeTo": "2024-05-03T00:00:00.000Z",
+   "URSI_Code": "GR13L",
+   "bytes": 6358,
+   "entries": 77,
+   "first": "2024-05-02T00:20:00.000Z",
+   "last": "2024-05-02T23:35:00.000Z",
+   "max_gap_minutes": 60,
+   "requester_ip_redacted": true,
+   "selected": [
+    {
+     "C": "SI",
+     "T": "2024-05-02T10:25:00.000Z",
+     "mid": 56584324
+    }
+   ],
+   "sha256": "3029621069138fc14db1706f7d9a348b50ee04784871cdf903f42ca91ed73251"
+  },
+  "signals-iono-GR13L-ionolist-2024-05-09.json": {
+   "C_counts": {
+    "SI": 60,
+    "_I": 14
+   },
+   "Scaler": "unknown",
+   "TimeFrom": "2024-05-09T00:00:00.000Z",
+   "TimeTo": "2024-05-10T00:00:00.000Z",
+   "URSI_Code": "GR13L",
+   "bytes": 6124,
+   "entries": 74,
+   "first": "2024-05-09T00:05:00.000Z",
+   "last": "2024-05-09T23:35:00.000Z",
+   "max_gap_minutes": 85,
+   "requester_ip_redacted": true,
+   "selected": [
+    {
+     "C": "SI",
+     "T": "2024-05-09T10:05:00.000Z",
+     "mid": 56873905
+    }
+   ],
+   "sha256": "ab00c79e504dcf99373102fbeb32a28228e93e1036f31d5c191f367c44c2370c"
+  },
+  "signals-iono-GR13L-ionolist-2024-05-11.json": {
+   "C_counts": {
+    "SI": 71,
+    "_I": 20
+   },
+   "Scaler": "unknown",
+   "TimeFrom": "2024-05-11T00:00:00.000Z",
+   "TimeTo": "2024-05-12T00:00:00.000Z",
+   "URSI_Code": "GR13L",
+   "bytes": 7450,
+   "entries": 91,
+   "first": "2024-05-11T00:05:00.000Z",
+   "last": "2024-05-11T23:35:00.000Z",
+   "max_gap_minutes": 90,
+   "requester_ip_redacted": true,
+   "selected": [
+    {
+     "C": "SI",
+     "T": "2024-05-11T10:05:00.000Z",
+     "mid": 56865460
+    }
+   ],
+   "sha256": "70bffe3fd06e6ecd3ef872caa8756c2c9299ddba12bb1e7529654aedca3461dd"
+  }
+ },
+ "pillow": "13.0.0"
+}

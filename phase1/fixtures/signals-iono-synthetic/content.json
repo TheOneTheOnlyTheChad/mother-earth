@@ -1,0 +1,160 @@
+{
+ "schema": "me-signals-iono-1",
+ "image": [
+  "synthetic.webp",
+  1904,
+  "a5eb05dcad7b910df2cffa49b53398d461957779ac88ba8ef0bc571286f80bbe",
+  "image/webp",
+  900,
+  600
+ ],
+ "alt": "SYNTHETIC FIXTURE: an invented chart with a grid and two curves.",
+ "calibration": {
+  "note": "synthetic: x is the frequency axis, height is 520 - y",
+  "x": [
+   0,
+   0.0,
+   900,
+   900.0
+  ],
+  "y": [
+   520,
+   0.0,
+   420,
+   100.0
+  ]
+ },
+ "classes": {
+  "echo": [
+   [
+    220,
+    40,
+    90
+   ],
+   [
+    40,
+    120,
+    220
+   ]
+  ],
+  "O": [
+   [
+    220,
+    40,
+    90
+   ]
+  ],
+  "X": [
+   [
+    40,
+    120,
+    220
+   ]
+  ],
+  "line": [
+   [
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "marks": [
+  [
+   1,
+   150,
+   500,
+   "obs",
+   "SYNTHETIC FIXTURE: invented echoes",
+   201,
+   459,
+   {
+    "class": "O",
+    "f": [
+     190,
+     210
+    ],
+    "h": [
+     50,
+     70
+    ]
+   }
+  ],
+  [
+   2,
+   150,
+   380,
+   "obs",
+   "SYNTHETIC FIXTURE: invented echoes at twice the height",
+   201,
+   397,
+   {
+    "class": "X",
+    "f": [
+     190,
+     210
+    ],
+    "h": [
+     110,
+     135
+    ],
+    "ratio_to": "O",
+    "ratio": [
+     1.8,
+     2.2
+    ],
+    "df": 6,
+    "ref_h": [
+     0,
+     100
+    ]
+   }
+  ],
+  [
+   3,
+   700,
+   590,
+   "der",
+   "SYNTHETIC FIXTURE: an invented derived line",
+   650,
+   555,
+   {
+    "class": "line",
+    "f": [
+     640,
+     660
+    ],
+    "h": [
+     -45,
+     -25
+    ]
+   }
+  ]
+ ],
+ "intro_html": "    <p class=\"sg-tags\"><span class=\"ev obs\">Observed</span> SYNTHETIC FIXTURE: tags</p>\n    <p>SYNTHETIC FIXTURE: introduction.</p>\n    <ol class=\"sg-where\" id=\"io-steps\"><li>one</li><li>two</li><li>three</li><li>four</li><li>five</li><li>six</li></ol>",
+ "describe_html": "      <p id=\"io-words\">SYNTHETIC FIXTURE: a description in words that is long enough to read as a paragraph.</p>",
+ "table_caption": "SYNTHETIC FIXTURE: caption",
+ "rows": [
+  [
+   "a",
+   "1 MHz",
+   "scaled from observed traces"
+  ],
+  [
+   "b",
+   "2 km",
+   "derived"
+  ],
+  [
+   "c",
+   "3",
+   "confidence code"
+  ]
+ ],
+ "about_items": [
+  "<b>It is</b> SYNTHETIC FIXTURE: one invented picture."
+ ],
+ "credit_html": "SYNTHETIC FIXTURE: credit.",
+ "sources_html": "  <h2 id=\"signals-ionosphere\">SYNTHETIC FIXTURE: sources entry</h2>\n  <p>SYNTHETIC FIXTURE: source.</p>\n",
+ "catalogue_state": "ionosphere, synthetic fixture"
+}
