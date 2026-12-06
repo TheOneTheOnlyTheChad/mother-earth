@@ -13,11 +13,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
   - `_sync-preserved/`: 103 files, 6,428,675 B, none committed, so all unique.
   - Downloads: Watkins signed PDF (duplicate kept, Chad's document) and two soil source files (no other local copy).
 - **Container scratch removed:** 20,259 files, 929,959,090 B. The tree is clean.
-- **Project:** before 1,831,209 B. Removed four superseded docs, each read first and kept in GitHub with a later revision in the Project: nav-tabs-rc, moon-globe-rc, skycraft-rc-r2, earth-from-space-handover. HANDOVER-SIGNALS was replaced.
+- **Project:** before 1,831,209 B; after **1,833,799 B** / 2,000,000 (net +2,590 B: the checklist copy went from rev 70 to rev 79, the §11 release record was added and HANDOVER-SIGNALS was replaced). Removed four superseded docs, each read first and kept in GitHub with a later revision in the Project: nav-tabs-rc, moon-globe-rc, skycraft-rc-r2, earth-from-space-handover. HANDOVER-SIGNALS was replaced.
 - **GPT §11 reviews:** all 8 files (4 reviews, 4 zips) are byte-identical to GPT's originals. No GPT independent §11 live smoke occurred; the live checks were Claude's.
 - **Branches `signals-radio-assess/-ui/-rc`:** a documented exception (tips in main; the delete was refused by HTTP 403 and by the safety check "[Undermining Oversight]"), left for Chad.
 - Correction: the live-report hash abbreviation was printed as `d5f2a9ad…cb18d` (5 trailing characters) in earlier §11 entries, the release record and the handover; it is corrected in place to `d5f2a9ad…b18d` (full value `d5f2a9ad…cb18d` ends `…a585847f75db05046da54cb18d`; abbreviation rule is last 4).
-- Handover `reviews/2026-12-06-signals-handover-after-section11.md` §2/§10/§12 finalised (main `704efec` observed; access paragraph verbatim); release record §6.
+- Project copies updated: `claude/HANDOVER-SIGNALS.md`, `claude/concepts/SIGNALS-CHECKLIST.md` (rev 79), `claude/reviews/2026-12-06-signals-radio-release-record.md` (new). Checklist current-handover line corrected (`26cd88e`). Handover `reviews/2026-12-06-signals-handover-after-section11.md` §2/§10/§12 finalised (main `704efec` observed; access paragraph verbatim); release record §6.
 
 ## 6 Dec (see commit time) — **SIGNALS §11 close-out finish** (records only)
 - GPT's RC review (PASS) filed unchanged; release record corrected (its first version wrongly said none was received). Handover `reviews/2026-12-06-signals-handover-after-section11.md`; START-HERE live line and pointer; Project `claude/HANDOVER-SIGNALS.md` replaced.
