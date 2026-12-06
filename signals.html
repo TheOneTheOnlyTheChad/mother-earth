@@ -551,7 +551,7 @@ addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.text
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the diagrams ('+w+'). The text and tables stay available.'};
 b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgRadio){window.__sgRadio.open(t0);return}if(s)return;const k=++g;
-b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-radio.js?v=202612061400';s.integrity='sha384-pG65MKUQ44DyhIKasUr+2HKNpyckw6RtJ8ogZnHzc/7e8izYAs/aB2SNFoB9mwJe';
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-radio.js?v=202612061400';s.integrity='sha384-WjC++/O/PGd/fimxFhiB0mzwNgfmBUW11a+Erceri6DO562i3We1lTeJY8z8koPA';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgRadio)return f(k,'its code is not usable');g++;window.__sgRadio.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});

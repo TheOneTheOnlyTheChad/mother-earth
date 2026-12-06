@@ -193,8 +193,8 @@ const openAndWait = async p => { await p.click('#ra-open'); await p.waitForFunct
     ok('3f a missing module fails cleanly; the static text stays', await shown(p) === 0 && /Couldn’t load the diagrams/.test(st) && /CRC check passed/.test(await p.textContent('#radio')), st);
     await b.close(); }
   { const { b, p } = await page({ viewport: { width: 375, height: 800 } }); await openAndWait(p);
-    const w = await p.evaluate(() => ({ doc: document.documentElement.scrollWidth, svgs: [...document.querySelectorAll('#ra-view svg.ra-svg')].map(s => s.getBoundingClientRect().right) }));
-    ok('3g narrow layout (375 px): diagrams fit, no horizontal overflow', w.svgs.length === 6 && w.svgs.every(r => r <= 376) && w.doc <= 376, w);
+    const w = await p.evaluate(() => ({ doc: document.documentElement.scrollWidth, figs: [...document.querySelectorAll('#ra-view figure.ra-fig')].map(f => [f.getBoundingClientRect().right, f.scrollWidth > f.clientWidth, f.querySelector('svg').getBoundingClientRect().width]) }));
+    ok('3g narrow layout (375 px): the page does not scroll sideways; each diagram keeps a legible width (≥ 600 px) and scrolls inside its own figure', w.figs.length === 6 && w.figs.every(([r, sc, sw]) => r <= 376 && sc && sw >= 600) && w.doc <= 376, w);
     await b.close(); }
   { const { b, p } = await page(); await p.focus('#ra-open'); await p.keyboard.press('Enter');
     await p.waitForFunction(() => /Shown|Couldn/.test(document.getElementById('ra-status').textContent), null, { timeout: 8000 }).catch(() => 0);
