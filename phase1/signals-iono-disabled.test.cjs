@@ -33,7 +33,7 @@ execFileSync('python3', ['-I', '-c', `import io,zipfile,sys\nfrom PIL import Ima
 const ctl = (extra) => { try { execFileSync('python3', ['-I', BUILD, 'check-disabled', '--tree', CT, ...extra]); return 'passed'; } catch (e) { return String(e.stdout || ''); } };
 ok('0b control: an image re-encoded as PNG inside a zip is caught by pixel comparison', /pixel-identical to the private source image/.test(ctl(['--forbid-pixels', path.join(FX, 'synthetic.webp')])));
 fs.rmSync(path.join(CT, 'reviews/control-reencoded.zip'));
-execFileSync('sh', ['-c', `mkdir -p "${TMP}/p" && cp "${path.join(FX, 'content.json')}" "${TMP}/p/notes.json" && tar -cf "${path.join(CT, 'docs/control.tar')}" -C "${TMP}/p" notes.json`]);
+execFileSync('sh', ['-c', `mkdir -p "${TMP}/p" && sed 's/SYNTHETIC FIXTURE: caption/a different caption/' "${path.join(FX, 'content.json')}" > "${TMP}/p/notes.json" && tar -cf "${path.join(CT, 'docs/control.tar')}" -C "${TMP}/p" notes.json`]);
 ok('0c control: payload-shaped content inside a tar is caught', /ionosphere payload content/.test(ctl([])));
 execFileSync('python3', ['-I', BUILD, 'enable', '--tree', TREE, '--payload', path.join(TREE, 'phase1/fixtures/signals-iono-synthetic'), '--out', EN, '--key', 'control']);
 
