@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 6 Dec 2026
 
+## 6 Dec (see commit time) — **SIGNALS §11: GPT's focused recheck of rev 3 — PASS at assessment level for `e8229e4`; filed unchanged** (branch `signals-radio-assess`; docs only)
+- Filed unchanged: `reviews/2026-12-06-signals-radio-assessment-rev3-recheck-gpt.md` (6,364 B, `aa2ea2a5…c99d`, equal to the Mac copy) and `reviews/evidence/2026-12-06-signals-radio-assessment-rev3-recheck-gpt/` (661,162 B, `83060a2a…c615`; MANIFEST 12/12 members match; no PDF).
+- R1–R4 and the wording/rights clarifications closed; no further assessment revision. Preview acceptance point carried: F5's short summary must sit beside §2.5's statement that CRC is not the decoder's only check; diagram independence to be checked on the actual preview.
+- D1–D10 remain GPT's recommendations for Chad's decision; no build or production action authorised.
+
 ## 6 Dec (see commit time) — **SIGNALS §11: GPT's rev 2 review filed (REVISE R1–R4); assessment rev 3 for GPT's focused recheck** (branch `signals-radio-assess`; docs only)
 - GPT's review filed unchanged: `reviews/2026-12-06-signals-radio-assessment-rev2-review-gpt.md` (18,456 B, `fc1b84b8…07b0`, equal to the Mac copy) and its zip `reviews/evidence/2026-12-06-signals-radio-assessment-rev2-review-gpt/` (2,098,026 B, `e12ba6a6…6791`; MANIFEST 33/33 members match). Verdict: reference-only scope appropriate; REVISE before preview. GPT's checks 96/96 (incl. 64 CRC comparisons).
 - Rev 3: R1 frame layout scoped to DF17 (DF18 note); R2 error check as a simplified readsb v3.16.17 explanation (CRC-based parity, "check passed", one-bit repair attempt with the address rule, position decoding only for position messages, no prevalence claim, conceptual PPM vs readsb correlations); R3 Gazette 55046 cited (ICASA page label 55048 recorded), the plan's 1 093.3 / 1 092.3 MHz inconsistency recorded, F6 broad bands without the narrow highlight; R4 15 s deadline, lifecycle and retry, byte definition, values policy, independent test expectations and controls. Rights record clarified; readsb commit pinned (`09472093…d514`). D1–D10 set to GPT's recommendations for Chad's decision.
