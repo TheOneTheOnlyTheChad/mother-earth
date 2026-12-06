@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 6 Dec 2026
 
+## 6 Dec (see commit time) — **SIGNALS §11: release candidate `signals-radio-rc` prepared for GPT's RC review** (not merged, not deployed)
+- GPT's preview review (PASS, no blocking revisions) filed unchanged (`17357518…0241`; zip `679ee3a1…2a69`, 51/51). Chad's RC go.
+- Payload `df7da73`: served files identical to the reviewed preview `2e6b778`; REGISTER entry (reference only); `release_manifest.mjs` note names §11. Caps met: first Open 13,199 B / 14,000; static growth 6,953 B / 7,000.
+- Manifest `reviews/evidence/2026-12-06-signals-radio-rc-manifest.json` (155 paths; `e9099b0c…200c`; added `signals-radio.js`, changed `signals.html`, `sources.html`); verifier `…-signals-radio-rc-live-verify.js` (19,823 B, `aa4a1eb8…0508`); local run 155/155 (15:52:22–15:52:23 UTC), one-byte control 154/155.
+- Ionosphere on the final export: check-disabled with 9 private hashes and the A1 pixel reference passes (6,054 blobs, 2,728 archive members); re-encoded A1 control fails; disabled test 10/10 with the private reference. Private inputs removed from the container. ICASA plan rechecked unchanged 15:51:21 UTC. `signals-radio-ui` 35/35 at the RC.
+- Record `reviews/2026-12-06-signals-radio-rc.md`; checklist rev 78. Production needs Chad's own Approve line.
+
 ## 6 Dec 13:28 UTC (commit time of the preview head) — **SIGNALS §11: reference-only branch preview `signals-radio-ui` frozen for GPT's preview review** (not merged, not deployed)
 - Chad: "Accept D1–D10 as recommended; go for the §11 reference-only branch preview".
 - Preview head `2e6b778`: `signals-radio.js` (13,199 B; cap 14,000) draws six illustrative diagrams on Open (one request); `signals.html` +6,953 B (cap 7,000; 47 B headroom); `sources.html` +3,055 B (`#signals-radio`). Catalogue 11: "available: reference explanation (no receiver measurements)".
