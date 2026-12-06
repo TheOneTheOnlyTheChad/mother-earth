@@ -1,0 +1,2 @@
+measured: module 13199 B; signals.html growth 6953 B vs origin/main
+signals-radio-ui: 35 passed, 0 failed
