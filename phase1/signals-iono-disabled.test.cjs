@@ -37,7 +37,7 @@ async function visit(dir) {
       await p.evaluate(() => window.scrollTo(0, document.body.scrollHeight)); await p.waitForTimeout(400); }
     dom[pg] = await p.evaluate(() => ({ section: !!document.getElementById('ionosphere'), btn: !!document.getElementById('io-open'),
       links: [...document.querySelectorAll('a')].map(a => a.getAttribute('href') || '').filter(h => /ionosphere|lgdc|giro\.uml/i.test(h)),
-      text: /ionogram/i.test(document.body.innerText), cat: (document.body.innerText.match(/ionosphere not yet assessed/g) || []).length }));
+      text: /ionogram/i.test(document.body.innerText), cat: (document.body.textContent.match(/ionosphere not yet assessed/gi) || []).length }));
   }
   const probe = {}; for (const u of ['signals-iono.js', 'assets/signals/ionosphere/']) probe[u] = await p.evaluate(async u => (await fetch(u)).status, '/' + u);
   await b.close();
