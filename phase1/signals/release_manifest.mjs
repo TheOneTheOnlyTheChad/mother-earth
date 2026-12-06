@@ -4,7 +4,8 @@
  * assets/signals/schumann/ and names section 8 in the note; nothing else changed. Section 7 (signals-infrasound-rc, 4 Dec 2026): also
  * covers assets/signals/infrasound/ and names section 7 in the note; nothing else changed. Section 9 (signals-magnetic-rc, 4 Dec 2026):
  * also covers assets/signals/magnetic/ and names section 9 in the note; nothing else changed. Section 12B (signals-gw-rc, 5 Dec 2026):
- * also covers assets/signals/gw/ and names section 12B in the note; nothing else changed. *
+ * also covers assets/signals/gw/ and names section 12B in the note; nothing else changed. Section 11 (signals-radio-rc, 6 Dec 2026):
+ * names section 11 in the note (its one new file, signals-radio.js, is a root file; no asset folder); nothing else changed. *
  *   node phase1/signals/release_manifest.mjs --base <in-force manifest> --out <new manifest> [--candidate <commit>] [--verifier <file>]
  *   node phase1/signals/release_manifest.mjs --base <in-force manifest> --out <new manifest> --check
  *
@@ -43,7 +44,7 @@ const changes = {
   removed: base.files.filter(f => !order.includes(f.path)).map(f => f.path),
 };
 const man = {
-  note: 'Served-file manifest for a SIGNALS release candidate (candidate commit below). Every path is fetched from the live site after an approved release and must match bytes and sha256 exactly. Section 12B (signals-gw-rc): gravitational waves, GW150914, LIGO H1 and L1 strain (GWOSC GWTC-1 R1), historical replay',
+  note: 'Served-file manifest for a SIGNALS release candidate (candidate commit below). Every path is fetched from the live site after an approved release and must match bytes and sha256 exactly. Section 11 (signals-radio-rc): human-made radio, reference only (how a 1090 MHz aircraft message is sent, received and checked; illustrative diagrams, no measurements)',
   site: base.site, candidate: CAND || null,
   base: { path: BASE, sha256: sha(fs.readFileSync(BASE)), files: base.files.length },
   root_page_files: roots.length, signals_data_files: landsat.length, changes, files,
