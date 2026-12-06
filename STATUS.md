@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 6 Dec 2026
 
+## 6 Dec (see commit time) — **SIGNALS §11 human-made radio LIVE** (reference only; merge `16b50a0` of approved `b232e15f`)
+- Chad's Approve line named `b232e15f`. GPT's RC review was not received in this thread (disclosed; file unchanged if it exists).
+- Merge `16b50a0` (`--no-ff`, tree = RC), pushed 17:16:23 UTC; Pages run success 17:17:29 UTC.
+- Pinned verifier (manifest `e9099b0c…200c`, verifier `aa4a1eb8…0508`, both hash-checked first), run unchanged and detached: **manifest_ok true, 155/155, all 200** (17:17:47–17:18:49 UTC); report `d5f2a9ad…cb18d`, byte-identical to the pane's.
+- Focused live checks: §11 static content present, nothing loaded before Open; Open fetches only `signals-radio.js?v=202612061400`, six captioned figures. Ionosphere still disabled (module, folder, WebP 404; no section/link/text/requests). Hub `/status` 0.6.25 read only; five carried observations (ships now "down"), not investigated.
+- Records: `reviews/2026-12-06-signals-radio-release-record.md`; checklist rev 79; REGISTER live. Rollback: `git revert -m 1 16b50a0` on Chad's decision.
+
 ## 6 Dec (see commit time) — **SIGNALS §11: release candidate `signals-radio-rc` prepared for GPT's RC review** (not merged, not deployed)
 - GPT's preview review (PASS, no blocking revisions) filed unchanged (`17357518…0241`; zip `679ee3a1…2a69`, 51/51). Chad's RC go.
 - Payload `df7da73`: served files identical to the reviewed preview `2e6b778`; REGISTER entry (reference only); `release_manifest.mjs` note names §11. Caps met: first Open 13,199 B / 14,000; static growth 6,953 B / 7,000.

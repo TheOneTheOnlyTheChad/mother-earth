@@ -1,0 +1,46 @@
+{
+  "where": "Claude browser pane on Chad's Mac (Chrome engine); https://theonetheonlythechad.github.io/mother-earth/signals.html#radio",
+  "before_open": {
+    "read_utc": "2026-12-06T17:19:14.412Z",
+    "section_radio_present": true,
+    "section_before_gw": true,
+    "catalogue_item": "11. Human-made radio: your receiver is already part of this available: reference explanation (no receiver measurements)",
+    "tables_rows": {"ra-frame": 5, "ra-rates": 6, "ra-band": 2},
+    "signals_radio_requests": [],
+    "module_present": false,
+    "view_children": 0,
+    "status_text": "Not loaded. The text and tables say the same without it.",
+    "open_button": "Show six diagrams (code only, about 13 KB)"
+  },
+  "on_open": {
+    "read_utc": "2026-12-06T17:19:24.502Z",
+    "new_requests": ["signals-radio.js?v=202612061400"],
+    "module_present": true,
+    "figures": 6,
+    "figure_svgs": 6,
+    "other_svgs": "1 zero-size defs element (arrow marker ra-arr), inside #ra-view",
+    "caption_count": 6,
+    "caption": "Illustrative diagram from cited technical references; not a measurement.",
+    "status_text": "Shown: six illustrative diagrams. No measurements.",
+    "figure_min_width": "600px",
+    "standalone_hex_message_text_node": false,
+    "ionosphere_requests": 0
+  },
+  "ionosphere_disabled": {
+    "read_utc": "2026-12-06T17:19:42.236Z",
+    "http": {"signals-iono.js": 404, "assets/signals/ionosphere/": 404, "assets/signals/ionosphere/signals-iono-GR13L_20240502_102500.webp": 404},
+    "section": false, "links": 0, "ionogram_text": false, "requests": 0,
+    "catalogue_item_starts": "9. Earth’s magnetic field and the ionosphere available: magnetic field, historical record (one station); ionosphere not "
+  },
+  "hub_status_read_only": {
+    "hub_now_utc": "2026-12-06T17:19:48.324Z",
+    "collector_version": "0.6.25",
+    "not_ok_layers": [
+      {"layer": "opensky-bbox", "status": "down"},
+      {"layer": "history:drifter-fixes", "status": "down"},
+      {"layer": "firms:recovery", "status": "down"},
+      {"layer": "ships", "status": "down", "note": "earlier reads this thread said degraded; same carried observation, not investigated"},
+      {"layer": "drifters", "status": "down", "http_status": 500}
+    ]
+  }
+}

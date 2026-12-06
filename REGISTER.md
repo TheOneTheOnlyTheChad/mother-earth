@@ -1047,7 +1047,7 @@ Common to all six: **licence CC BY 4.0**; **commercial use: with attribution** (
 - **Not used:** SWPC real-time JSON (operational product); GOES-16/17; the flare-report CSV (read, not retained); imagery; any account.
 - **Commercial use:** yes, as stated in the files ("redistributed and used without restriction"); no endorsement implied.
 
-## Reference only (no data source) — SIGNALS section 11 "Human-made radio": how a 1090 MHz aircraft message is sent, received and checked, on `signals.html` — **reference explanation with six illustrative diagrams; no measurements, no receiver data; release candidate `signals-radio-rc` (6 Dec 2026), not yet live**
+## Reference only (no data source) — SIGNALS section 11 "Human-made radio": how a 1090 MHz aircraft message is sent, received and checked, on `signals.html` — **reference explanation with six illustrative diagrams; no measurements, no receiver data; **live since 6 Dec 2026**: merge `16b50a0` of Chad-approved `b232e15f` (payload `df7da73`); pinned verifier manifest_ok true, 155/155**
 - **Filed:** 6 Dec 2026, with the release candidate.
   - Chad (6 Dec): go for a docs-only assessment from his 1090 MHz receiver; then the scope change to a reference-only first slice (capture cancelled before it ran; nothing collected); "Accept D1–D10 as recommended; go for the §11 reference-only branch preview"; the RC go after GPT's preview PASS.
   - Assessment `docs/concepts/SIGNALS-SECTION11-ASSESSMENT-AND-PROPOSAL.md` rev 3: GPT REVISE on rev 2 (`reviews/2026-12-06-signals-radio-assessment-rev2-review-gpt.md`), PASS at assessment level on rev 3 (`…-rev3-recheck-gpt.md`).

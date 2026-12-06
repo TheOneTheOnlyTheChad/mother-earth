@@ -1,0 +1,60 @@
+# SIGNALS section 11 (human-made radio, reference only): release record
+
+6 Dec 2026 · Claude · page only; no hub change. Times are UTC clock readings from tool output (SAST = UTC + 2).
+
+## 1. Authority
+
+Chad's Approve line (6 Dec 2026), quoted exactly:
+
+> Approve: merge and deploy signals-radio-rc at b232e15f020c5f44eb8ac10514695b235efd7bb2 for SIGNALS §11, reference only. Keep ionosphere disabled. Run the pinned live verification (manifest_ok true, 155/155), focused live checks, then close out and prepare the handover.
+
+**GPT RC review: not filed (disclosed).** Claude returned the RC to Chad for GPT's RC review. No GPT RC review text or file reached this thread, and none was in the Mac review folder at close-out. Chad's Approve line names the exact RC head and is the authority for this release. If GPT's RC review exists, it should be filed unchanged as a follow-up record. GPT's preview review (PASS) is filed: `reviews/2026-12-06-signals-radio-ui-preview-review-gpt.md`.
+
+## 2. Identity
+
+| Role | Commit |
+|---|---|
+| Passed preview (GPT PASS) | `2e6b778` |
+| Payload (served bytes; manifest candidate) | `df7da73ddf3c7da2b98cb1336d13a3abd964c6e9` |
+| Approved RC head | `b232e15f020c5f44eb8ac10514695b235efd7bb2` |
+| **Release merge** | **`16b50a0dfaa0efa9fb07f5236654a9df449ae9c7`**, `--no-ff`, parents `fdf63f6` and `b232e15f`. Its tree equals the approved head's (`git diff --quiet b232e15f 16b50a0`). |
+
+- **Before merging:** `origin/main` at `fdf63f6`, `origin/signals-radio-rc` at `b232e15f` (fetched).
+- **Push:** 17:16:23 UTC (clock), fast-forward `fdf63f6..16b50a0`, no force. 44 files changed against main.
+- **Pages:** the "pages build and deployment" run for `16b50a0` was observed `completed` / `success` at 17:17:29 UTC (`gh api` Actions query, polled every 15 s).
+
+## 3. Live checks
+
+### 3.1 Pinned verifier
+
+- **Fetched and checked first (17:17:47.939 UTC):**
+  - live manifest: HTTP 200, 25,342 B, sha256 `e9099b0c…200c`, equal to the pin;
+  - live verifier: HTTP 200, 19,823 B, sha256 `aa4a1eb8…0508`, equal to the pin.
+- **The run:** the verifier text just fetched and hash-checked ran **unchanged and detached** (indirect eval) from a no-CSP page (the live manifest URL) in the browser pane on Chad's Mac, 17:17:47.943–17:18:49.728 UTC (the verifier's own clocks; 19:17:47–19:18:49 SAST).
+- **Result:** **`manifest_ok` true, `manifest_error` null, checked 155, ok 155, bad none.** Every status was 200. **Pass.**
+- **Report:** `reviews/evidence/2026-12-06-signals-radio-live-verify-report.json`, 32,669 B, sha256 `d5f2a9ad9a1a76d4882b2564991db0a060f969a585847f75db05046da54cb18d`. It was rebuilt from the manifest and the run's scalars, then verified **byte-identical** to the pane's own `JSON.stringify(report, null, 2)` (same length and sha256, computed in the page).
+
+### 3.2 Focused live inspection
+
+`reviews/evidence/2026-12-06-signals-radio-release/live-inspection.json` (2,247 B, sha256 `14d1bd08…0709`), 17:19:14–17:19:48 UTC, browser pane (Chrome engine).
+
+- **Before Open:** `#radio` present and placed before `#gw`; the catalogue says "available: reference explanation (no receiver measurements)"; the three static tables are present (5, 6 and 2 rows); no `signals-radio` request and no module; the view is empty; the status reads "Not loaded. The text and tables say the same without it."
+- **On Open:** exactly one request, `signals-radio.js?v=202612061400` (SRI-pinned load succeeded); six figures, each with the caption "Illustrative diagram from cited technical references; not a measurement."; status "Shown: six illustrative diagrams. No measurements."; figure SVG min-width 600 px. The seventh SVG element is the zero-size defs holding the arrow marker. No standalone hex message in any text node; no ionosphere request.
+- **Ionosphere still disabled (17:19:42 UTC):** `signals-iono.js`, `assets/signals/ionosphere/` and the WebP path all 404; no ionosphere section, link, "ionogram" text or request; catalogue still "ionosphere not yet assessed".
+
+### 3.3 Hub (read only)
+
+`/status` (its `now` 17:19:48.324 UTC): `collector_version` 0.6.25. The five carried layers are not ok: opensky-bbox, history:drifter-fixes, firms:recovery down; drifters down HTTP 500; ships now reads **down** (earlier reads in this thread said degraded). Same five carried observations, not investigated, nothing changed.
+
+## 4. Records closed out
+
+- **REGISTER:** the §11 entry's status now says live, with the merge, the approved head and the verifier result.
+- **Checklist:** rev 79, H7 done; programme row 11 live.
+- **STATUS:** entry added.
+- **Rollback reference:** the §12B manifest (154 paths) and verifier are superseded by the §11 manifest (155). To roll back, revert merge `16b50a0` (`git revert -m 1 16b50a0 && git push origin main`) under a fresh decision by Chad; the 12B manifest (`reviews/evidence/2026-12-05-signals-gw-rc-manifest.json`) and its verifier are then back in force, run unchanged.
+
+## 5. Carried limits
+
+- **Not tested:** Safari, real phones, screen readers, real bfcache and slow real networks.
+- **Not measured:** transfer sizes.
+- **Scope:** receiver-data extension deferred (no Pi collection, no measured charts). Ionosphere disabled pending providers. §12A not assessed. G8 wording fix and the five hub observations separate and uninvestigated.
