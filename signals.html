@@ -58,7 +58,7 @@
       <li class="live"><span class="sg-n">8.</span> <a href="#schumann">Schumann resonances: a genuine phenomenon we can explain properly</a> <span class="sg-state on">available: historical record (one station)</span></li>
       <li class="live"><span class="sg-n">9.</span> <a href="#magnetic">Earth’s magnetic field and the ionosphere</a> <span class="sg-state on">available: magnetic field, historical record (one station); ionosphere not yet assessed</span></li>
       <li class="live"><span class="sg-n">10.</span> <a href="#solar">Solar frequencies: connect the Sun’s appearance with its activity</a> <span class="sg-state on">available: historical replay (X-rays)</span></li>
-      <li><span class="sg-n">11.</span> Human-made radio: your receiver is already part of this <span class="sg-state">not yet assessed</span></li>
+      <li class="live"><span class="sg-n">11.</span> <a href="#radio">Human-made radio: your receiver is already part of this</a> <span class="sg-state on">available: reference explanation (no receiver measurements)</span></li>
       <li><span class="sg-n">12.</span> Radio astronomy and gravitational waves: extend Signals into space
         <ul class="sg-sub">
           <li><span class="sg-n">12A.</span> Radio astronomy <span class="sg-state">not yet assessed</span></li>
@@ -384,6 +384,40 @@
     <div class="sg-view" id="sx-view" hidden></div>
     <p class="dim">Credit: NOAA NCEI, GOES-R XRS Level 2 science-quality 1-minute averages and flare summary, data version 2-2-2 (GOES-18). Display, readouts and tables by Mother Earth; no NOAA endorsement implied. <a href="sources.html#signals-solar">Sources &amp; Details</a></p>
   </section>
+  <section id="radio" class="sg-obs" aria-labelledby="ra-h">
+    <h3 id="ra-h">11. Human-made radio: how an aircraft’s 1090 MHz message is sent, received and checked</h3>
+    <p class="sg-tags" id="ra-label"><span class="ev cat">Reference</span> No receiver measurements · Illustrative diagrams</p>
+    <p>Airliners report their own position by radio. Ground radar <b>asks on 1030 MHz</b> and an aircraft’s transponder <b>replies on 1090 MHz</b>. With ADS-B, the aircraft also <b>broadcasts unasked</b> on 1090 MHz a position worked out by its own satellite navigation (GNSS), so any receiver in range can hear it.</p>
+    <p class="sg-where"><b>The signal:</b> every reply starts with an 8 µs preamble of four half-microsecond pulses (at 0, 1, 3.5 and 4.5 µs), then 56 or 112 bits at one bit per microsecond. Each bit is a pulse early in its microsecond (1) or late (0), called pulse position modulation. A long frame lasts 120 µs.</p>
+    <p class="sg-where"><b>Receiving and checking (simplified, as in the readsb decoder v3.16.17, which Mother Earth’s receiver runs):</b> the radio signal is shifted down from 1090 MHz and sampled 2.4 million times a second by default (every 5/12 µs: 2.4 per bit on average). A preamble match is only a candidate: noise or overlapping signals can make unusable ones. Every Mode S message ends in 24-bit CRC-based parity. For an ADS-B (DF17) frame, a zero remainder means the CRC check passed; this is not proof the bits are unchanged and not the decoder’s only check. Otherwise the decoder attempts a one-bit repair, keeping it only under its rules (a repaired address must already be known); if that fails, the frame is discarded. Only position messages go on to position decoding.</p>
+    <div class="sg-load" id="ra-load">
+      <button type="button" id="ra-open">Show six diagrams (code only, about 13 KB)</button>
+      <p class="sg-status" id="ra-status" role="status" aria-live="polite">Not loaded. The text and tables say the same without it.</p>
+    </div>
+    <div class="sg-view" id="ra-view" hidden></div>
+    <details class="sg-tablebox" id="ra-frame"><summary>One DF17 ADS-B extended-squitter frame</summary>
+      <table class="sg-table"><caption>112 bits; field names only, no values (Sun 2021, ch. 3).</caption><tbody>
+        <tr><th scope="row">Bits 1–5</th><td>DF, downlink format = 17</td></tr><tr><th scope="row">6–8</th><td>CA, transponder capability</td></tr>
+        <tr><th scope="row">9–32</th><td>ICAO aircraft address (24 bits)</td></tr><tr><th scope="row">33–88</th><td>ME, the message (56 bits); its first 5 bits are the type code</td></tr>
+        <tr><th scope="row">89–112</th><td>PI, parity (24 bits)</td></tr></tbody></table>
+      <p class="dim">DF18 (non-transponder ADS-B, TIS-B) uses bits 6–8 as a control field; its next 24 bits are not always an aircraft address. Not drawn here.</p></details>
+    <details class="sg-tablebox" id="ra-rates"><summary>Message types and how often they are sent</summary>
+      <table class="sg-table"><caption>ADS-B version 2 reference rates (Sun 2021, ch. 3): sent, not received; a receiver hears only some.</caption><tbody>
+        <tr><th scope="row">Type 1–4, identification</th><td>0.2 Hz airborne</td></tr><tr><th scope="row">5–8, surface position</th><td>2 Hz moving, 0.2 Hz still</td></tr>
+        <tr><th scope="row">9–18, 20–22, airborne position</th><td>2 Hz</td></tr><tr><th scope="row">19, airborne velocity</th><td>2 Hz</td></tr>
+        <tr><th scope="row">29, target state</th><td>0.8 Hz</td></tr><tr><th scope="row">28, 31, status</th><td>lower rates, raised for about 24 s after certain changes</td></tr></tbody></table></details>
+    <details class="sg-tablebox" id="ra-band"><summary>Where 1090 MHz sits in South Africa’s radio frequency plan</summary>
+      <table class="sg-table"><caption>National Radio Frequency Plan 2026 (Government Gazette 55046): allocations, a reference, not measurements.</caption><tbody>
+        <tr><th scope="row">960–1164 MHz</th><td>Aeronautical mobile (R), aeronautical radionavigation: distance measuring equipment, secondary surveillance radar (which uses 1030 and 1090 MHz), other air-navigation aids</td></tr>
+        <tr><th scope="row">1164–1215 MHz</th><td>Aeronautical and satellite radionavigation: Galileo, GLONASS</td></tr></tbody></table>
+      <p class="dim">The plan also adds satellite reception of ADS-B near 1090 MHz, but its table (1087.7–1093.3 MHz) and its footnote 5.328AA (1087.7–1092.3 MHz) give different upper limits, so no narrower band is drawn. An allocation is not a measured signal and not permission to transmit.</p></details>
+    <details class="sg-about"><summary>What this is, and what it isn’t</summary><ul>
+      <li>Explained from cited sources and the decoder’s code: no receiver data, example message, map or sound.</li>
+      <li>Drawn pulses are an idealised outline, not the 1090 MHz wave or a recording. Sampling rate is not bandwidth.</li>
+      <li>A receiver decodes this one protocol on 1090 MHz, not the rest of the band. Received level is not transmitter power or exposure.</li>
+      <li>Mother Earth’s own receiver works this way; showing its decoding record is a later, separate step. The US also uses 978 MHz for ADS-B; this is about 1090 MHz.</li></ul></details>
+    <p class="dim">Sources: J. Sun, The 1090 Megahertz Riddle (2021; cited, not copied); FAA AIM 4-5-7; readsb v3.16.17; ICASA radio frequency plan 2026. Text and diagrams by Mother Earth. <a href="sources.html#signals-radio">Sources &amp; Details</a></p>
+  </section>
   <section id="gw" class="sg-obs" aria-labelledby="gw-h">
     <h3 id="gw-h">12B. Gravitational waves: GW150914 in the two LIGO detectors</h3>
     <p class="sg-tags"><span class="ev obs">Observed</span> Historical replay, 14 September 2015, 09:50:45.4 UTC · Two detectors · Released data · Not live</p>
@@ -511,6 +545,15 @@ b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgGw){win
 b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-gw.js?v=202612050915';s.integrity='sha384-fEE1zjiN3H5pLBEs/LTkV+V04VZga10tx4dfsqI6JRX4KiLW9/z7x6RbF7Xq0R5I';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgGw)return f(k,'its code is not usable');g++;window.__sgGw.open(t0)};
+s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
+<script>(()=>{const b=document.getElementById('ra-open'),st=document.getElementById('ra-status'),L=b.textContent;let g=0,s=null,tm=0;
+const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
+const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the diagrams ('+w+'). The text and tables stay available.'};
+b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgRadio){window.__sgRadio.open(t0);return}if(s)return;const k=++g;
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-radio.js?v=202612061400';s.integrity='sha384-pG65MKUQ44DyhIKasUr+2HKNpyckw6RtJ8ogZnHzc/7e8izYAs/aB2SNFoB9mwJe';
+tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
+s.onload=()=>{if(k!==g)return;drop();if(!window.__sgRadio)return f(k,'its code is not usable');g++;window.__sgRadio.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
 </body>
