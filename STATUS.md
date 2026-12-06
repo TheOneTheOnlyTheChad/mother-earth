@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 6 Dec 2026
 
+## 6 Dec (see commit time) — **SIGNALS §11 close-out finish** (records only)
+- GPT's RC review (PASS) filed unchanged; release record corrected (its first version wrongly said none was received). Handover `reviews/2026-12-06-signals-handover-after-section11.md`; START-HERE live line and pointer; Project `claude/HANDOVER-SIGNALS.md` replaced.
+- Mac mirror: 51 paths of `fdf63f6..9262740`, 51/51 by blob hash (17:25:04 UTC). Mac `_review` §11 copies moved to `_to_delete/2026-12-06-signals-radio-review-copies/` after blob-hash match to committed files.
+- **Branches not deleted:** `signals-radio-assess`, `-ui`, `-rc` (tips in main, 0 ahead). Container push-delete 403; API ref delete refused by the session's safety check; left for Chad.
+
 ## 6 Dec (see commit time) — **SIGNALS §11 human-made radio LIVE** (reference only; merge `16b50a0` of approved `b232e15f`)
 - GPT's RC review: PASS, no blocking revisions (filed unchanged at close-out: `reviews/2026-12-06-signals-radio-rc-review-gpt.md` `7a79c6cd…7aea`; zip `1484a981…0e65`, 28/28; the record's first version wrongly said none was received, corrected). Chad's Approve line named `b232e15f`.
 - Merge `16b50a0` (`--no-ff`, tree = RC), pushed 17:16:23 UTC; Pages run success 17:17:29 UTC.

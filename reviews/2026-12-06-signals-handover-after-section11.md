@@ -78,8 +78,9 @@
 - SRI restamp for `signals.html`'s loader after any module change (recompute sha384 of `signals-radio.js`).
 
 ## 10. Cleanup at this close-out
-- Branches `signals-radio-assess`, `signals-radio-ui`, `signals-radio-rc`: deleted after confirming each tip in main's history (see STATUS for the result).
-- Mac `_review/2026-12-06-signals-radio-*` copies moved to `_to_delete/` (all committed in the repo and the reviewers' originals kept in GPT's folder).
+- **Branches `signals-radio-assess` (`0f4d9b5`), `signals-radio-ui` (`ced00c5`), `signals-radio-rc` (`b232e15`) are NOT deleted.** Each tip is in main (0 ahead). `git push --delete` from the container returned HTTP 403 (as before), and the `gh api` ref delete was refused by the session's safety check; Claude did not work around that refusal. Chad can delete them on GitHub's branches page, or tell the next thread to do it.
+- Mac mirror: the 51 paths changed by `fdf63f6..9262740` written to `~/Documents/Mother Earth/` and verified 51/51 by git blob hash (43 new; 8 were the previous committed version, no hand edits).
+- Mac `_review/2026-12-06-signals-radio-{assessment,rc,ui-preview}/` moved to `_to_delete/2026-12-06-signals-radio-review-copies/`; each file was first matched by blob hash to a committed file (current or in history). Chad can delete that folder.
 - Kept: `_source-data/signals-radio/`, all ionosphere private material, GPT's folder, every record, manifest, verifier and live report.
 - Container: private staged inputs already removed at RC; working tree clean.
 
