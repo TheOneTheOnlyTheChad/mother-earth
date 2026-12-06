@@ -1,4 +1,4 @@
-# Mother Earth: next-thread handover after SIGNALS §11 human-made radio (reference only; live and closed out). Next: Chad selects the next item (§12A suggested by Chad as a candidate)
+# Mother Earth: next-thread handover after SIGNALS §11 human-made radio (reference only; live and closed out). Next: orientation, then Chad selects the next item (§12A is a possibility, not authorisation)
 
 6 Dec 2026 · Claude. Supersedes `reviews/2026-12-06-signals-handover-after-section9-ionosphere-tooling.md` (kept). Times are UTC clock readings unless marked SAST (= UTC + 2).
 
@@ -16,7 +16,7 @@
 
 | | |
 |---|---|
-| Main at hand-over | **`704efec0614feb407bac8eacc8ad39a62361ca7a`**, observed by `git ls-remote origin main` at 17:31 UTC, 6 Dec (commit time 17:25:32 UTC). It is a records-only descendant of the merge `16b50a0`, and so is the close-out commit that carries this text. No served path changed after `16b50a0`. The next thread rechecks with `git ls-remote origin main`; any newer main must also be records only. |
+| Main at hand-over | **`704efec0614feb407bac8eacc8ad39a62361ca7a`**, observed by `git ls-remote origin main` in this session after that push, before the cleanup commits (its commit time 17:25:32 UTC, 6 Dec). It is a records-only descendant of the merge `16b50a0`, and so is the close-out commit that carries this text. No served path changed after `16b50a0`. The next thread rechecks with `git ls-remote origin main`; any newer main must also be records only. |
 | §11 release | Merge **`16b50a0dfaa0efa9fb07f5236654a9df449ae9c7`** (`--no-ff`; parents `fdf63f6` and **`b232e15f020c5f44eb8ac10514695b235efd7bb2`**); tree = RC. Pushed 17:16:23 UTC, fast-forward, no force. Pages run success 17:17:29 UTC. |
 | What it is | **Reference-only explanation** of how a 1090 MHz aircraft (Mode S / ADS-B) message is sent, received and checked: static text and three tables in `signals.html` `#radio`; six illustrative SVG diagrams in a lazy, SRI-pinned module `signals-radio.js` (13,199 B) opened on demand; Sources entry `#signals-radio`. **No measurements, no receiver data, no Pi collection.** Each figure is captioned "Illustrative diagram from cited technical references; not a measurement." |
 | Approval | Chad, verbatim: "Approve: merge and deploy signals-radio-rc at b232e15f020c5f44eb8ac10514695b235efd7bb2 for SIGNALS §11, reference only. Keep ionosphere disabled. Run the pinned live verification (manifest_ok true, 155/155), focused live checks, then close out and prepare the handover." **Used up.** |
@@ -113,7 +113,7 @@
 
 ## 11. Next agreed action
 1. **The next thread orients** (main, clean tree, served-manifest check with the **155-path** manifest and pinned verifier, ionosphere still 404, hub `/status`, tools), reports in a few lines, and holds.
-2. **Chad selects the next item** (§12A suggested by him as a possibility; nothing pre-selected).
+2. **Chad selects the next item from the remaining spec.** §12A is a possibility, not authorisation to start it; G8 and the hub observations stay unselected; ionosphere stays disabled pending the providers. No new assessment, download, build, deployment or troubleshooting without his go.
 3. If GIRO/LGDC or SANSA reply, report the scope findings to Chad; activation only on his go.
 
 ## 12. Opening message for the next thread (copy and paste as one block)
