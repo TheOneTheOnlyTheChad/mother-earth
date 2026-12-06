@@ -52,7 +52,8 @@ ok(`0c first open within ${BUDGET.firstOpen} B (D9)`, BUILD.first_open_bytes <= 
 const growth = Buffer.byteLength(fs.readFileSync(path.join(EN, 'signals.html'))) - Buffer.byteLength(HTML_BASE);
 ok(`0d signals.html static growth within ${BUDGET.staticGrowth} B (D9)`, growth > 0 && growth <= BUDGET.staticGrowth, growth);
 ok('0e module carries coordinates only: no label text, alt text or provider hosts', !C.marks.some(m => JS.includes(m[4])) && !JS.includes(C.alt) && !/lgdc|giro\.uml/i.test(JS));
-const dis = (t) => { try { execFileSync('python3', ['-I', path.join(BASE, 'phase1/signals/build_iono.py'), 'check-disabled', '--tree', t, '--forbid-sha', C.image[2]]); return true; } catch (e) { return false; } };
+const FORBID = SYNTH ? [] : [C.image[2]];   // the committed synthetic fixture is allowed in the tree; a private payload's image never is
+const dis = (t) => { try { execFileSync('python3', ['-I', path.join(BASE, 'phase1/signals/build_iono.py'), 'check-disabled', '--tree', t, '--forbid-sha', ...FORBID]); return true; } catch (e) { return false; } };
 ok('0f the base export passes the disabled check', dis(BASE));
 ok('0g the enabled export fails the disabled check (the checker bites)', !dis(EN));
 console.log('measured: module', BUILD.module[1], 'image', C.image[1], 'first open', BUILD.first_open_bytes, 'static growth', growth, SYNTH ? '(synthetic fixture)' : '(private payload)');
