@@ -5,7 +5,7 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 # 6 Dec 2026
 
 ## 6 Dec (see commit time) — **SIGNALS §11 human-made radio LIVE** (reference only; merge `16b50a0` of approved `b232e15f`)
-- Chad's Approve line named `b232e15f`. GPT's RC review was not received in this thread (disclosed; file unchanged if it exists).
+- GPT's RC review: PASS, no blocking revisions (filed unchanged at close-out: `reviews/2026-12-06-signals-radio-rc-review-gpt.md` `7a79c6cd…7aea`; zip `1484a981…0e65`, 28/28; the record's first version wrongly said none was received, corrected). Chad's Approve line named `b232e15f`.
 - Merge `16b50a0` (`--no-ff`, tree = RC), pushed 17:16:23 UTC; Pages run success 17:17:29 UTC.
 - Pinned verifier (manifest `e9099b0c…200c`, verifier `aa4a1eb8…0508`, both hash-checked first), run unchanged and detached: **manifest_ok true, 155/155, all 200** (17:17:47–17:18:49 UTC); report `d5f2a9ad…cb18d`, byte-identical to the pane's.
 - Focused live checks: §11 static content present, nothing loaded before Open; Open fetches only `signals-radio.js?v=202612061400`, six captioned figures. Ionosphere still disabled (module, folder, WebP 404; no section/link/text/requests). Hub `/status` 0.6.25 read only; five carried observations (ships now "down"), not investigated.

@@ -8,7 +8,9 @@ Chad's Approve line (6 Dec 2026), quoted exactly:
 
 > Approve: merge and deploy signals-radio-rc at b232e15f020c5f44eb8ac10514695b235efd7bb2 for SIGNALS §11, reference only. Keep ionosphere disabled. Run the pinned live verification (manifest_ok true, 155/155), focused live checks, then close out and prepare the handover.
 
-**GPT RC review: not filed (disclosed).** Claude returned the RC to Chad for GPT's RC review. No GPT RC review text or file reached this thread, and none was in the Mac review folder at close-out. Chad's Approve line names the exact RC head and is the authority for this release. If GPT's RC review exists, it should be filed unchanged as a follow-up record. GPT's preview review (PASS) is filed: `reviews/2026-12-06-signals-radio-ui-preview-review-gpt.md`.
+**GPT RC review: PASS, no blocking revisions** (6 Dec), for exact RC `b232e15f`. Filed unchanged at close-out: `reviews/2026-12-06-signals-radio-rc-review-gpt.md` (6,603 B, sha256 `7a79c6cdba8c904020cb5d59dc94aec505be05798c1e3bff2bb4fafe6c7d7aea`), evidence zip `reviews/evidence/2026-12-06-signals-radio-rc-review-gpt/SIGNALS-SECTION11-RC-REVIEW-EVIDENCE-2026-12-06.zip` (332,635 B, sha256 `1484a981c84248e7bb1ea0cba870053b0ff27f530458a210f5e0833b87830e65`; 28/28 members match its MANIFEST; the inner review copy equals the outer file). GPT's focused audit passed 170/170 plus four local verifier controls (correct 155/155; one-byte module 154/155; corrupted manifest rejected; module 404 154/155). The review sat in GPT's Mac folder (`~/Documents/ChatGPT/Mother Earth/`, file time 18:06:17 SAST); it was not relayed in chat, and Claude found it only at close-out.
+
+*Correction (appended at close-out):* the first version of this record (commit `2fee51d`) said the GPT RC review was not received; that was wrong. Claude had not checked GPT's folder before writing it, which breaks the handover rule to look there before writing "none filed".
 
 ## 2. Identity
 
