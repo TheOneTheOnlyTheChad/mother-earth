@@ -199,7 +199,6 @@
     "SI": 52,
     "_I": 25
    },
-   "RequesterIp": "[removed by Claude before retention]",
    "Scaler": "unknown",
    "TimeFrom": "2024-05-02T00:00:00.000Z",
    "TimeTo": "2024-05-03T00:00:00.000Z",
@@ -209,6 +208,7 @@
    "first": "2024-05-02T00:20:00.000Z",
    "last": "2024-05-02T23:35:00.000Z",
    "max_gap_minutes": 60,
+   "requester_ip_redacted": true,
    "selected": [
     {
      "C": "SI",
@@ -223,7 +223,6 @@
     "SI": 60,
     "_I": 14
    },
-   "RequesterIp": "[removed by Claude before retention]",
    "Scaler": "unknown",
    "TimeFrom": "2024-05-09T00:00:00.000Z",
    "TimeTo": "2024-05-10T00:00:00.000Z",
@@ -233,6 +232,7 @@
    "first": "2024-05-09T00:05:00.000Z",
    "last": "2024-05-09T23:35:00.000Z",
    "max_gap_minutes": 85,
+   "requester_ip_redacted": true,
    "selected": [
     {
      "C": "SI",
@@ -247,7 +247,6 @@
     "SI": 71,
     "_I": 20
    },
-   "RequesterIp": "[removed by Claude before retention]",
    "Scaler": "unknown",
    "TimeFrom": "2024-05-11T00:00:00.000Z",
    "TimeTo": "2024-05-12T00:00:00.000Z",
@@ -257,6 +256,7 @@
    "first": "2024-05-11T00:05:00.000Z",
    "last": "2024-05-11T23:35:00.000Z",
    "max_gap_minutes": 90,
+   "requester_ip_redacted": true,
    "selected": [
     {
      "C": "SI",

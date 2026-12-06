@@ -55,14 +55,18 @@ for f in IMAGES:
         "webp_lossless_pixel_identical": back == px,
     }
 
+REDACTED = "[removed by Claude before retention]"
 for f in LISTS:
     raw = open(os.path.join(SRC, f), "rb").read()
     j = json.loads(raw)
+    # rev 2 (GPT C1): refuse a list whose requester IP was not redacted; never copy the field out
+    if "RequesterIp" in j and j["RequesterIp"] != REDACTED:
+        sys.exit(f"{f}: RequesterIp is not redacted; refusing to process")
     L = j["IonogramList"]
     res["lists"][f] = {
         "bytes": len(raw), "sha256": sha(raw), "URSI_Code": j["URSI_Code"],
         "TimeFrom": j["TimeFrom"], "TimeTo": j["TimeTo"], "Scaler": j["Scaler"],
-        "RequesterIp": j.get("RequesterIp"), "entries": len(L),
+        "requester_ip_redacted": j.get("RequesterIp") == REDACTED, "entries": len(L),
         "C_counts": dict(sorted(Counter(x["C"] for x in L).items())),
         "first": L[0]["T"], "last": L[-1]["T"],
         "selected": [x for x in L if x["T"] in ("2024-05-02T10:25:00.000Z",
@@ -89,5 +93,5 @@ res["kp"]["interval_containing"] = {
 out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "iono-assessment-results.json")
 open(out, "w").write(json.dumps(res, indent=1, sort_keys=True) + "\n")
 print(json.dumps({f: {k2: v[k2] for k2 in ("bytes", "distinct_colours", "png_reoptimised_bytes", "webp_lossless_bytes", "webp_lossless_pixel_identical")} for f, v in res["images"].items()}, indent=1))
-print(json.dumps({f: {k2: v[k2] for k2 in ("entries", "C_counts", "max_gap_minutes", "RequesterIp", "selected")} for f, v in res["lists"].items()}, indent=1))
+print(json.dumps({f: {k2: v[k2] for k2 in ("entries", "C_counts", "max_gap_minutes", "requester_ip_redacted", "selected")} for f, v in res["lists"].items()}, indent=1))
 print(res["kp"]["interval_containing"])
