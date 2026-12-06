@@ -35,6 +35,8 @@ const BREAKS = {
   'no-leave-reset': [["  if (S.state === 'idle') return;\n  retire();", "  return;\n  retire();"]],
   'labels-not-switchable': [["$('io-svg').style.display = e.target.checked ? '' : 'none';", "void 0;"]],
   'mark-moved': [["<circle cx=\"${x}\" cy=\"${y}\"", "<circle cx=\"${x + 40}\" cy=\"${y}\""]],
+  'anchor-moved': [["x2=\"${ax}\" y2=\"${ay}\"", "x2=\"${ax + 25}\" y2=\"${ay}\""]],
+  'no-leader': [["<line x1=\"${x}\" y1=\"${y}\" x2=\"${ax}\" y2=\"${ay}\"/>", ""]],
 };
 if (BREAK && !BREAKS[BREAK]) { console.log('unknown BREAK ' + BREAK); process.exit(2); }
 let JS = fs.readFileSync(path.join(EN, 'signals-iono.js'), 'utf8');
@@ -56,6 +58,16 @@ const FORBID = SYNTH ? [] : [C.image[2]];   // the committed synthetic fixture i
 const dis = (t) => { try { execFileSync('python3', ['-I', path.join(BASE, 'phase1/signals/build_iono.py'), 'check-disabled', '--tree', t, '--forbid-sha', ...FORBID]); return true; } catch (e) { return false; } };
 ok('0f the base export passes the disabled check', dis(BASE));
 ok('0g the enabled export fails the disabled check (the checker bites)', !dis(EN));
+ok('0h every anchor verified by the builder against the image (class, window, ratio/below rules)', Array.isArray(BUILD.anchors) && BUILD.anchors.length === C.marks.length && BUILD.anchors.every((a, i) => a.mark === C.marks[i][0] && a.anchor[0] === C.marks[i][5] && a.anchor[1] === C.marks[i][6]), BUILD.anchors);
+const enableWith = (mut) => { const d = fs.mkdtempSync(path.join(TMP, 'mut-')), c = JSON.parse(JSON.stringify(C)); mut(c);
+  fs.writeFileSync(path.join(d, 'content.json'), JSON.stringify(c)); fs.copyFileSync(path.join(PAYLOAD, C.image[0]), path.join(d, C.image[0]));
+  try { execFileSync('python3', ['-I', path.join(BASE, 'phase1/signals/build_iono.py'), 'enable', '--tree', BASE, '--payload', d, '--out', path.join(d, 'out'), '--key', 'x']); return 'built'; }
+  catch (e) { return String(e.stdout || ''); } };
+const blank = (() => { for (let y = 5; y < C.image[5] - 5; y += 7) for (let x = 5; x < C.image[4] - 5; x += 7) { const r = enableWith(c => { c.marks[0][5] = x; c.marks[0][6] = y; }); if (/is not on a/.test(r)) return r; } return 'no blank found'; })();
+ok('0i control: an anchor moved off its feature is refused by the builder', /mark 1: anchor .* is not on a/.test(blank), blank.slice(0, 120));
+ok('0j control: a badge placed on the anchored feature is refused (would cover classified pixels)', /badge at .* would cover/.test(enableWith(c => { c.marks[0][1] = c.marks[0][5]; c.marks[0][2] = c.marks[0][6]; })));
+const rk = C.marks.findIndex(m => m[7].ratio_to);
+ok('0k control: a repeated-trip anchor whose same-band ratio is outside its window is refused', rk < 0 || /ratio .* outside/.test(enableWith(c => { c.marks[rk][7].ratio = [3.5, 4.5]; })));
 console.log('measured: module', BUILD.module[1], 'image', C.image[1], 'first open', BUILD.first_open_bytes, 'static growth', growth, SYNTH ? '(synthetic fixture)' : '(private payload)');
 
 async function page(opts = {}) {
@@ -104,10 +116,12 @@ const ui = p => p.evaluate(() => ({ btnHidden: document.getElementById('io-open'
     ok(`1i requested bytes on first open within ${BUDGET.firstOpen} B`, log.bytes.mod + log.bytes.img <= BUDGET.firstOpen, log.bytes);
     const v = await p.evaluate(() => { const i = document.getElementById('io-img'), svg = document.getElementById('io-svg');
       return { w: i && i.naturalWidth, h: i && i.naturalHeight, blob: i && i.src.startsWith('blob:'), alt: i && i.alt, vb: svg && svg.getAttribute('viewBox'),
-        marks: [...document.querySelectorAll('#io-svg .io-m')].map(g => [+g.querySelector('text').textContent, +g.querySelector('circle').getAttribute('cx'), +g.querySelector('circle').getAttribute('cy'), g.classList.contains('io-der') ? 'der' : 'obs']),
+        marks: [...document.querySelectorAll('#io-svg .io-m')].map(g => { const b = g.querySelector('circle:not(.io-end)'), e = g.querySelector('circle.io-end'), l = g.querySelector('line');
+          return [+g.querySelector('text').textContent, +b.getAttribute('cx'), +b.getAttribute('cy'), g.classList.contains('io-der') ? 'der' : 'obs', +(e && e.getAttribute('cx')), +(e && e.getAttribute('cy')),
+            !!l && +l.getAttribute('x1') === +b.getAttribute('cx') && +l.getAttribute('y1') === +b.getAttribute('cy') && +l.getAttribute('x2') === +(e && e.getAttribute('cx')) && +l.getAttribute('y2') === +(e && e.getAttribute('cy'))]; }),
         overImg: (() => { const a = i.getBoundingClientRect(), c = svg.getBoundingClientRect(); return Math.abs(a.left - c.left) < 1 && Math.abs(a.top - c.top) < 1 && Math.abs(a.width - c.width) < 1 && Math.abs(a.height - c.height) < 1; })() }; });
     ok('1j image decoded at the pinned size from verified bytes (blob URL), alt text set', v.w === C.image[4] && v.h === C.image[5] && v.blob && v.alt === C.alt, v);
-    ok('1k labels drawn in a separate SVG over the image, at the payload coordinates', v.vb === `0 0 ${C.image[4]} ${C.image[5]}` && v.overImg && JSON.stringify(v.marks) === JSON.stringify(C.marks.map(m => m.slice(0, 4))), v);
+    ok('1k labels drawn in a separate SVG over the image: badge at the payload position, leader line from badge to an endpoint dot at the verified anchor', v.vb === `0 0 ${C.image[4]} ${C.image[5]}` && v.overImg && JSON.stringify(v.marks) === JSON.stringify(C.marks.map(m => [m[0], m[1], m[2], m[3], m[5], m[6], true])), v);
     await p.click('#io-show'); const off = await p.evaluate(() => getComputedStyle(document.getElementById('io-svg')).display);
     await p.click('#io-show'); const on = await p.evaluate(() => getComputedStyle(document.getElementById('io-svg')).display);
     ok('1l labels switch off and on; the image stays', off === 'none' && on !== 'none' && await p.evaluate(() => !!document.getElementById('io-img')), [off, on]);

@@ -34,7 +34,8 @@ async function readCapped(r, cap) {
 }
 function build(img) {
   const [, , , , w, h] = P.img;
-  const marks = P.marks.map(([n, x, y, k]) => `<g class="io-m io-${k}"><circle cx="${x}" cy="${y}" r="11"/><text x="${x}" y="${y + 5}" text-anchor="middle">${n}</text></g>`).join('');
+  const marks = P.marks.map(([n, x, y, k, ax, ay]) => `<g class="io-m io-${k}"><line x1="${x}" y1="${y}" x2="${ax}" y2="${ay}"/><circle class="io-end" cx="${ax}" cy="${ay}" r="3.5"/>`
+    + `<circle cx="${x}" cy="${y}" r="11"/><text x="${x}" y="${y + 5}" text-anchor="middle">${n}</text></g>`).join('');
   view.innerHTML = `<figure class="io-fig"><div class="io-box" id="io-box"></div>
 <svg id="io-svg" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false">${marks}</svg>
 <figcaption><label><input type="checkbox" id="io-show" checked> Show Mother Earth’s numbered labels (listed above; the image underneath is unchanged)</label></figcaption></figure>`;
