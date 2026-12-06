@@ -1,5 +1,6 @@
 /* Signals section 9 ionosphere — DISABLED release export check, 6 Dec 2026.
- *   NODE_PATH=/opt/npm-tools/node_modules node phase1/signals-iono-disabled.test.cjs [git-ref, default HEAD]
+ *   [SIGNALS_IONO_SRC=<retained _source-data/signals-ionosphere/>] NODE_PATH=/opt/npm-tools/node_modules node phase1/signals-iono-disabled.test.cjs [git-ref, default HEAD]
+ *   With SIGNALS_IONO_SRC (local only), every image in the tree and its archives is also pixel-compared with the private A1 source.
  * Exports the commit (git archive), then proves the pending ionosphere feature is absent from it:
  *   - build_iono.py check-disabled passes, with the retained source images' and pending WebP's sha256 forbidden anywhere in the tree;
  *   - signals.html, index.html and sources.html, loaded in Chromium from the export (external hosts blocked), with the magnetic
@@ -20,8 +21,20 @@ fs.mkdirSync(TREE); execFileSync('sh', ['-c', `git -C "${ROOT}" archive "${REF}"
 const COMMIT = execFileSync('git', ['-C', ROOT, 'rev-parse', REF]).toString().trim();
 let pass = 0, fail = 0; const ok = (name, cond, info) => { if (cond) pass++; else { fail++; console.log('FAIL', name, info !== undefined ? JSON.stringify(info).slice(0, 400) : ''); } };
 const BUILD = path.join(TREE, 'phase1/signals/build_iono.py');
-let dis = ''; try { dis = execFileSync('python3', ['-I', BUILD, 'check-disabled', '--tree', TREE, '--forbid-sha', ...FORBID]).toString(); } catch (e) { dis = 'FAILED ' + (e.stdout || '') }
-ok('0a check-disabled passes on the export, with the pending and retained source hashes forbidden', /"disabled": true/.test(dis), dis);
+const PIX = process.env.SIGNALS_IONO_SRC ? ['--forbid-pixels', path.join(process.env.SIGNALS_IONO_SRC, 'signals-iono-GR13L_20240502_102500.png')] : [];
+let dis = ''; try { dis = execFileSync('python3', ['-I', BUILD, 'check-disabled', '--tree', TREE, '--forbid-sha', ...FORBID, ...PIX]).toString(); } catch (e) { dis = 'FAILED ' + (e.stdout || '') }
+ok('0a check-disabled passes on the complete export (files and archive members), with the pending and retained source hashes forbidden' + (PIX.length ? ' and pixels compared with the private source' : ''), /"disabled": true/.test(dis), dis);
+console.log('check-disabled:', dis.trim());
+// controls for the archive and re-encoding paths: a copy of the tree with (a) the synthetic image re-encoded as PNG inside a zip, checked
+// against the synthetic image's pixels, and (b) payload-shaped content inside a tar; each must be caught
+const CT = path.join(TMP, 'control'); execFileSync('cp', ['-r', TREE, CT]);
+const FX = path.join(CT, 'phase1/fixtures/signals-iono-synthetic');
+execFileSync('python3', ['-I', '-c', `import io,zipfile,sys\nfrom PIL import Image\nb=io.BytesIO(); Image.open(sys.argv[1]).convert('RGB').save(b,'PNG')\nz=zipfile.ZipFile(sys.argv[2],'w'); z.writestr('inner/picture.png', b.getvalue()); z.close()`, path.join(FX, 'synthetic.webp'), path.join(CT, 'reviews/control-reencoded.zip')]);
+const ctl = (extra) => { try { execFileSync('python3', ['-I', BUILD, 'check-disabled', '--tree', CT, ...extra]); return 'passed'; } catch (e) { return String(e.stdout || ''); } };
+ok('0b control: an image re-encoded as PNG inside a zip is caught by pixel comparison', /pixel-identical to the private source image/.test(ctl(['--forbid-pixels', path.join(FX, 'synthetic.webp')])));
+fs.rmSync(path.join(CT, 'reviews/control-reencoded.zip'));
+execFileSync('sh', ['-c', `mkdir -p "${TMP}/p" && cp "${path.join(FX, 'content.json')}" "${TMP}/p/notes.json" && tar -cf "${path.join(CT, 'docs/control.tar')}" -C "${TMP}/p" notes.json`]);
+ok('0c control: payload-shaped content inside a tar is caught', /ionosphere payload content/.test(ctl([])));
 execFileSync('python3', ['-I', BUILD, 'enable', '--tree', TREE, '--payload', path.join(TREE, 'phase1/fixtures/signals-iono-synthetic'), '--out', EN, '--key', 'control']);
 
 async function visit(dir, openIono) {
@@ -58,5 +71,5 @@ async function visit(dir, openIono) {
   ok('2c control: once the enabled feature is opened, the request check sees its module and image requests', e.bad.some(u => /signals-iono\.js/.test(u)) && e.bad.some(u => /assets\/signals\/ionosphere\//.test(u)), e.bad);
   let en = ''; try { execFileSync('python3', ['-I', BUILD, 'check-disabled', '--tree', EN]); en = 'passed'; } catch (x) { en = 'failed'; }
   ok('2b control: check-disabled fails on the enabled export', en === 'failed');
-  console.log(`signals-iono-disabled @ ${COMMIT.slice(0, 7)}: ${pass} passed, ${fail} failed`); fs.rmSync(TMP, { recursive: true, force: true }); process.exit(fail ? 1 : 0);
+  console.log(`signals-iono-disabled @ ${COMMIT.slice(0, 7)}${PIX.length ? ' (with private pixel reference)' : ''}: ${pass} passed, ${fail} failed`); fs.rmSync(TMP, { recursive: true, force: true }); process.exit(fail ? 1 : 0);
 })().catch(e => { console.log('ERROR', e && e.stack || e); process.exit(1); });

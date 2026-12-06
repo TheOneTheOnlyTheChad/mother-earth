@@ -119,24 +119,70 @@ def enable(a):
                       'first_open_bytes': c['image'][1] + len(jsb), 'out': a.out}))
 
 
-TEXT_EXT = ('.html', '.js', '.css', '.json', '.md', '.txt', '.py', '.mjs', '.cjs', '.csv', '.svg', '.xml', '.yml', '.yaml')
 SERVED_UI = ('signals.html', 'index.html', 'sources.html')
 
 
-def check_disabled(a):
-    t = a.tree; problems = []
-    if os.path.exists(os.path.join(t, MODULE)): problems.append('root module present: ' + MODULE)
-    if os.path.exists(os.path.join(t, ASSET_DIR)): problems.append('asset directory present: ' + ASSET_DIR)
-    forbid = set(a.forbid_sha or []); hits = []; n = 0
+IMG_EXT = ('.png', '.webp', '.jpg', '.jpeg', '.gif')
+
+
+def blobs(t):
+    """Every file under t (not .git) and every member of zip/tar archives, nested archives included: (label, bytes)."""
+    import io, tarfile, zipfile
+    def expand(label, b, depth):
+        yield label, b
+        if depth > 3: return
+        low = label.lower()
+        try:
+            if low.endswith('.zip'):
+                with zipfile.ZipFile(io.BytesIO(b)) as z:
+                    for n in z.namelist():
+                        if not n.endswith('/'): yield from expand(label + '!' + n, z.read(n), depth + 1)
+            elif low.endswith(('.tar', '.tgz', '.tar.gz')):
+                with tarfile.open(fileobj=io.BytesIO(b)) as z:
+                    for m in z.getmembers():
+                        if m.isfile(): yield from expand(label + '!' + m.name, z.extractfile(m).read(), depth + 1)
+        except Exception as e:
+            yield label + '!<unreadable archive: ' + type(e).__name__ + '>', b''
     for dp, dns, fns in os.walk(t):
         dns[:] = [d for d in dns if d != '.git']
         for fn in fns:
-            fp = os.path.join(dp, fn); rel = os.path.relpath(fp, t); n += 1
-            b = open(fp, 'rb').read()
-            if sha256(b) in forbid: hits.append(rel)
-            if fn.lower().endswith('.webp') and 'iono' in rel.lower() and not rel.startswith('phase1/fixtures/signals-iono-synthetic/'): hits.append(rel)
-            if fn == 'content.json' and b'me-signals-iono-1' in b and 'fixtures/signals-iono-synthetic' not in rel: hits.append(rel)
-    if hits: problems.append('pending payload bytes found: ' + ', '.join(hits))
+            fp = os.path.join(dp, fn)
+            yield from expand(os.path.relpath(fp, t), open(fp, 'rb').read(), 0)
+
+
+def check_disabled(a):
+    """The disabled-export proof (GPT preview review, 6 Dec): the complete inventory, archive members included, holds no
+    pending payload; the served UI has no feature; optional pixel comparison against the private source image catches
+    re-encodings of it. The committed synthetic fixture is the only image allowed to carry ionosphere names."""
+    t = a.tree; problems = []
+    if os.path.exists(os.path.join(t, MODULE)): problems.append('root module present: ' + MODULE)
+    if os.path.exists(os.path.join(t, ASSET_DIR)): problems.append('asset directory present: ' + ASSET_DIR)
+    fx = os.path.join(t, 'phase1/fixtures/signals-iono-synthetic')
+    allowed = {sha256(open(os.path.join(fx, f), 'rb').read()) for f in os.listdir(fx)} if os.path.isdir(fx) else set()
+    forbid = set(a.forbid_sha or []); hits = []; n = 0; members = 0; compared = 0
+    ref = None
+    if a.forbid_pixels:
+        from PIL import Image
+        import io
+        ref = Image.open(a.forbid_pixels).convert('RGB'); ref_bytes = ref.tobytes()
+    for label, b in blobs(t):
+        n += 1; members += '!' in label
+        if label.endswith('>'): hits.append(label); continue
+        h = sha256(b)
+        if h in forbid: hits.append(label + ' (forbidden sha256)'); continue
+        if h in allowed: continue
+        low = label.lower()
+        if b'"me-signals-iono-1"' in b and low.endswith('.json'): hits.append(label + ' (ionosphere payload content)')
+        if low.endswith(IMG_EXT) and 'iono' in low: hits.append(label + ' (image with an ionosphere name)')
+        if ref is not None and low.endswith(IMG_EXT):
+            try:
+                im = Image.open(io.BytesIO(b))
+                if im.size == ref.size:
+                    compared += 1
+                    if im.convert('RGB').tobytes() == ref_bytes: hits.append(label + ' (pixel-identical to the private source image)')
+            except Exception:
+                pass
+    if hits: problems.append('pending payload found: ' + ', '.join(hits))
     for f in SERVED_UI:
         p = os.path.join(t, f)
         if not os.path.exists(p): continue
@@ -152,7 +198,8 @@ def check_disabled(a):
     if 'ionosphere not yet assessed' not in open(os.path.join(t, 'signals.html'), encoding='utf-8').read():
         problems.append('catalogue entry 9 no longer says the ionosphere is not yet assessed')
     if problems: die('; '.join(problems))
-    print(json.dumps({'disabled': True, 'files_scanned': n, 'forbidden_sha256': len(forbid)}))
+    print(json.dumps({'disabled': True, 'blobs_scanned': n, 'archive_members': members, 'forbidden_sha256': len(forbid),
+                      'images_pixel_compared': compared if ref is not None else None, 'allowed_synthetic': len(allowed)}))
 
 
 ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd', required=True)
@@ -160,5 +207,6 @@ x = sp.add_parser('make-image'); x.add_argument('--png', required=True); x.add_a
 x = sp.add_parser('enable'); x.add_argument('--tree', required=True); x.add_argument('--payload', required=True)
 x.add_argument('--out', required=True); x.add_argument('--key', required=True)
 x = sp.add_parser('check-disabled'); x.add_argument('--tree', required=True); x.add_argument('--forbid-sha', nargs='*')
+x.add_argument('--forbid-pixels', help='private source image; any same-size image in the tree or its archives with equal pixels fails')
 a = ap.parse_args()
 {'make-image': make_image, 'enable': enable, 'check-disabled': check_disabled}[a.cmd](a)
