@@ -1,0 +1,123 @@
+{
+ "canonical_raster": "uint8 grey, 818 x 818, row-major, rows top (north) to bottom; sha256 of the raw bytes",
+ "cutout": {
+  "dtype": ">f8",
+  "n": 1637,
+  "x0": 3919,
+  "y0": 5434
+ },
+ "last_checked": "2026-12-07",
+ "pins": {
+  "img": [
+   "gc-mk-1284-818.webp",
+   184656,
+   "8c4b6a750e6d18c7f0084c9c25aae70431fdd24212d646d8b7e4fe6cf9124200",
+   818,
+   818,
+   "950de3634d77d24418584ecb220138491ac322d0a4179a65f937341b34e626c6"
+  ],
+  "stretch": [
+   -0.001,
+   0.71,
+   0.002
+  ],
+  "ticks": [
+   [
+    -0.001,
+    0.0
+   ],
+   [
+    0,
+    0.07328
+   ],
+   [
+    0.001,
+    0.13422
+   ],
+   [
+    0.003,
+    0.21984
+   ],
+   [
+    0.01,
+    0.3664
+   ],
+   [
+    0.03,
+    0.5231
+   ],
+   [
+    0.1,
+    0.70282
+   ],
+   [
+    0.3,
+    0.8691
+   ],
+   [
+    0.7,
+    0.99784
+   ]
+  ],
+  "wcs": {
+   "cdelt": [
+    -0.000611112,
+    0.000611112
+   ],
+   "crpix": [
+    577.0,
+    -84.0
+   ],
+   "crval": [
+    266.366790598,
+    -29.2213778092
+   ]
+  }
+ },
+ "processing": [
+  "byte-range crop of the released file (no resampling)",
+  "2x2 mean of native rows and columns 0..1635 (row and column 1636 omitted)",
+  "fixed asinh stretch: vmin -0.001, vmax 0.71, softening 0.002 Jy/beam",
+  "8-bit, rows reversed (north up), lossless WebP"
+ ],
+ "product": {
+  "acknowledgement": "The MeerKAT telescope is operated by the South African Radio Astronomy Observatory, which is a facility of the National Research Foundation, an agency of the Department of Science and Innovation.",
+  "content_length": 852356160,
+  "doi": "10.48479/fyst-hj47",
+  "etag": "\"243351a1dc736c38c6df60cb2f1b6fea-163\"",
+  "file": "MeerKAT_Galactic_Centre_1284MHz-StokesI.fits",
+  "last_modified": "Mon, 10 Apr 2023 16:00:57 GMT",
+  "licence": "CC BY-NC 4.0",
+  "paper": "Heywood et al. 2022, ApJ 925, 165, doi:10.3847/1538-4357/ac449a",
+  "publisher": "South African Radio Astronomy Observatory",
+  "title": "The 1.28 GHz MeerKAT Galactic Center Mosaic",
+  "version": "1.0"
+ },
+ "reference_sgr_a_star": {
+  "fk5_j2000_deg": [
+   266.4168246,
+   -29.0078196
+  ],
+  "icrs_j2000": "17h45m40.03599s -29d00m28.1699s",
+  "proper_motion": "none applied",
+  "source": "SIMBAD NAME Sgr A*, bibcode 2011AJ....142...35P (Petrov et al. 2011)"
+ },
+ "retained_inputs": {
+  "gc-stokesI-cutout.bin": {
+   "bytes": 21438152,
+   "sha256": "7bb7749b0ce65c68801b9592dd9c21d7ef66b762aed2adbd1ec170833e7faefe"
+  },
+  "gc-stokesI-header-0-28799.bin": {
+   "bytes": 28800,
+   "sha256": "c34231d0f69deccafc52f3ce5de345e6ae07fa562d20b153bf96cfd81428ed51"
+  }
+ },
+ "schema": "me-signals-radioastro-source-1",
+ "section": "12A radio astronomy",
+ "versions": {
+  "libwebp": "1.6.0",
+  "numpy": "2.5.3",
+  "pillow": "13.0.0",
+  "python": "3.13.18"
+ }
+}

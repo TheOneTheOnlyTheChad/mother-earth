@@ -1,0 +1,28 @@
+{
+ "local_export": {
+  "manifest_ok": true,
+  "manifest_error": null,
+  "checked": 158,
+  "ok": 158,
+  "bad": [],
+  "started_utc": "2026-12-07T17:39:25.310Z",
+  "ended_utc": "2026-12-07T17:39:26.329Z"
+ },
+ "negative_control_one_byte_flipped_in_signals_radioastro_js": {
+  "manifest_ok": true,
+  "manifest_error": null,
+  "checked": 158,
+  "ok": 157,
+  "bad": [
+   {
+    "path": "signals-radioastro.js",
+    "status": 200,
+    "bytes": 17049,
+    "sha256": "0203f9192e9ee3e454e7c65a575c86b80f615dcbaf0d37716d6a74d429069ef5",
+    "ok": false
+   }
+  ],
+  "started_utc": "2026-12-07T17:39:26.606Z",
+  "ended_utc": "2026-12-07T17:39:27.287Z"
+ }
+}

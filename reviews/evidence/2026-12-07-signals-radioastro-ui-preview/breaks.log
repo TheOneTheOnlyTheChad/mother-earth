@@ -1,0 +1,14 @@
+origin exit=1 applied=1 fails=2 :: FAIL 3a pixel → FK5 within 0.1″ at all ten fixtures (corners, edges, centre, Sgr A*) 1|FAIL 3b FK5 → Galactic within 0.0001° 0.0002614093058320166|
+no-flip exit=1 applied=1 fails=2 :: FAIL 3a pixel → FK5 within 0.1″ at all ten fixtures (corners, edges, centre, Sgr A*) 1|FAIL 3b FK5 → Galactic within 0.0001° 0.42606093959451735|
+canvas-offset exit=1 applied=1 fails=1 :: FAIL 3d Sgr A* label drawn at the reference cell centre + 0.5 (canvas/SVG convention) [[50|
+cell-round exit=1 applied=1 fails=2 :: FAIL 3g containing cell: just inside (300, 200) is cell (300, 200); just before is (299, 1|FAIL 4a readout at seven cells gives the containing cell’s encoding bin, printed outward|
+bin-inward exit=1 applied=1 fails=3 :: FAIL 4a readout at seven cells gives the containing cell’s encoding bin, printed outward|FAIL 4b all 256 printed intervals contain their bin, at 3 significant figures [[-0.974,-0.|FAIL 4c assessment examples reproduced [[-0.0107,0.0471],[0.947,1.02],[9.73,10],[98.1,101]|
+hash-skip exit=1 applied=1 fails=1 :: FAIL 5d same length, one byte changed → fingerprint, fatal [{"state":"ready","why":"","k|
+size-skip exit=1 applied=1 fails=1 :: FAIL 5f decoded size differs from the pin → fatal [{"state":"ready","why":"","kind":"","|
+raster-skip exit=1 applied=1 fails=1 :: FAIL 6a raster mismatch → image and coordinates shown, brightness readout disabled with |
+no-prereveal-check exit=1 applied=1 fails=1 :: FAIL 5h decode/raster finishing past the deadline is caught by the pre-reveal check (watch|
+stale-adopt exit=1 applied=1 fails=1 :: FAIL 7e a retired load whose fetch still completes (abort neutralised for the test) is dro|
+no-leave-reset exit=1 applied=1 fails=1 :: FAIL 7a moving to another section while loading retires it: nothing shown, Open offered {"|
+old-caption exit=1 applied=1 fails=1 :: FAIL 2d caption is the rev 2.1 wording "Historical continuum image from 2018 observations;|
+extra-request exit=1 applied=1 fails=1 :: FAIL 2b Open requests exactly two files: the module and the image ["http://localhost/signa|
+deadline-long exit=1 applied=1 fails=2 :: FAIL 5g body completes after the deadline → fatal (deadline shortened to 1.5 s for the t|FAIL 5h decode/raster finishing past the deadline is caught by the pre-reveal check (watch|

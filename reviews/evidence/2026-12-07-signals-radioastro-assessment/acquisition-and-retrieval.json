@@ -1,0 +1,13 @@
+{
+ "schema": "me-signals-acquisition-1",
+ "section": "12A radio astronomy (assessment only)",
+ "route": "SARAO public DOI repository (anonymous HTTPS, no account); same-origin fetch() with Range headers in the browser pane on Chad's Mac, cache no-store; sha256 computed in the page over two independent passes; saved via the pane's download to ~/Downloads, moved to ~/Documents/Mother Earth/_source-data/signals-radioastro/, re-hashed on the Mac (sha256sum).",
+ "go": "Chad, 7 Dec 2026: 'From me GO on the downloads' for the announced header (28,800 B) and a ~20 MB cutout capped at 25 MB.",
+ "source_file": {"url": "https://archive-gw-1.kat.ac.za/public/repository/10.48479/fyst-hj47/data/MeerKAT_Galactic_Centre_1284MHz-StokesI.fits", "content_length": 852356160, "etag": "\"243351a1dc736c38c6df60cb2f1b6fea-163\"", "last_modified": "Mon, 10 Apr 2023 16:00:57 GMT", "accept_ranges": "bytes"},
+ "files": [
+  {"file": "gc-stokesI-header-0-28799.bin", "range": "bytes=0-28799", "status": 206, "bytes": 28800, "sha256": "c34231d0f69deccafc52f3ce5de345e6ae07fa562d20b153bf96cfd81428ed51", "passes_identical": true, "fetched_utc": "2026-12-07T12:39:32.504Z", "saved_mac_utc": "2026-12-07T12:40:46Z", "role": "FITS header (2 blocks, END at byte 3040, data offset 5760)"},
+  {"file": "gc-stokesI-cutout.bin", "ranges": "1637 rows: bytes [5760+((5434+i)*10121+3919)*8, +13096) for i=0..1636", "status": "206 for every row", "bytes": 21438152, "sha256": "7bb7749b0ce65c68801b9592dd9c21d7ef66b762aed2adbd1ec170833e7faefe", "passes_identical": true, "pass_a_utc": ["2026-12-07T12:40:07.648Z", "2026-12-07T12:40:22.349Z"], "pass_b_utc": ["2026-12-07T12:40:22.349Z", "2026-12-07T12:40:34.561Z"], "failed_rows": 0, "saved_mac_utc": "2026-12-07T12:42:34Z", "role": "0.5 deg square cutout, big-endian float64, rows south to north"}
+ ],
+ "note": "The pane allowed one programmatic download per call: the first trigger saved only the header; the cutout was triggered again alone and saved. The ranges JSON offered in the first trigger was not saved; this file replaces it. Downloads copies removed after hash match (12:43 UTC).",
+ "not_downloaded": ["full StokesI FITS (852,356,160 B)", "MeerKAT_Galactic_Centre_alpha.fits (1,196,611,200 B)", "MeerKAT_Galactic_Centre_alpha-error.fits (1,196,611,200 B)", "any SMGPS tile"]
+}

@@ -2,6 +2,56 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 7 Dec 2026
+
+## 7 Dec (see commit time) — **SIGNALS §12A: release candidate ready for GPT's RC review** (not merged, not deployed)
+- Chad's Mac back. GPT's R1 recheck filed unchanged (`936f17a8…9f75`; zip `9b23eec0…0753`, MANIFEST 14/14).
+- Full private ionosphere checks on `git archive 39d5122`: nine hashes and A1 pixel exclusion pass; negative control (re-encoded A1) fails; `signals-iono-disabled` 10/10 with the private reference. Private files removed from the container.
+- RC record updated in place; checklist rev 86.
+
+## 7 Dec 17:45 UTC — **SIGNALS §12A: release candidate `signals-radioastro-rc` prepared; two items open** (not merged, not deployed)
+- GPT's focused recheck of R1 (`01817f1`): PASS, 63/63 probes (relayed by Chad). Break count corrected to 20/20 in the R1 record, checklist and STATUS. Review files to be filed unchanged when the Mac is reachable.
+- Payload `79934b2` (served bytes identical to `01817f1`): REGISTER entry for the SARAO mosaic (release page rechecked 17:38:29 UTC); `release_manifest.mjs` covers `assets/signals/radioastro/`.
+- Manifest `reviews/evidence/2026-12-07-signals-radioastro-rc-manifest.json`: 158 paths, `751778a5…9452`; verifier `491d8c65…e4d4`. Local 158/158; negative control 157/158 (bad exactly `signals-radioastro.js`).
+- At `424e84e`: radioastro-ui 57/57; builder check OK; ionosphere disabled 10/10 (public inputs).
+- **Open:** filing GPT's recheck; the full private ionosphere checks (nine hashes, pixel exclusion, negative control, private-reference suite). Both need the Mac (bridge not connected at 17:40 UTC). Not ready for GPT's RC review until done.
+- Record `reviews/2026-12-07-signals-radioastro-rc.md`; checklist rev 85.
+
+## 7 Dec 16:42 UTC (commit time of the R1 head) — **SIGNALS §12A: preview R1 frozen for GPT's focused recheck** (not merged, not deployed)
+- GPT's preview review of `5986ae4`: REVISE R1 (a pending module was not retired on leaving the section or hiding the page). Filed unchanged (`d5c0d809…8100`; zip `0593560e…f33d`, 14/14).
+- Fix at `01817f1`: the inline loader retires a pending module on hashchange (leaving `#radioastro`), page hidden and pagehide; the module runs as one instance and won't start while hidden; the 20 s deadline still runs from the click.
+- Tests on tree `95232425…`: `signals-radioastro-ui` 57/57 (new 9a–9h), 20/20 breaks bite (corrected from "21/21" per GPT's recheck); builder 12/12; signals-ui 66/66; gw-ui 178/178; nav 3,886/3,886; ionosphere disabled 10/10. Module 17,049 B; first Open 201,705 B; static growth 7,493 B of 7,500.
+- Record `reviews/2026-12-07-signals-radioastro-ui-preview-r1.md`; checklist rev 84.
+
+## 7 Dec 15:32 UTC (commit time of the preview head) — **SIGNALS §12A: branch preview `signals-radioastro-ui` frozen for GPT's preview review** (not merged, not deployed)
+- Chad: "Accept D1–D12 as recommended; go for the §12A branch preview".
+- Built from the retained Mac source (no new download): `phase1/signals/build_radioastro.py`; `assets/signals/radioastro/gc-mk-1284-818.webp` (184,656 B, byte-identical to the GPT-checked trial) and `SOURCE.json` (provenance only); `signals-radioastro.js` (16,739 B, SRI key 202612071640); `#radioastro` section and catalogue line; Sources entry.
+- Contract: two-file Open (201,395 B), 20 s end-to-end deadline, fatal vs readout-disabled degraded state, averaged-grid geometry with + 0.5 canvas convention, containing-cell outward encoding-bin readout.
+- Tests on tree `09870686…`: `signals-radioastro-ui` 49/49, 14/14 breaks bite; builder 12/12; `signals-ui` 66/66 and `signals-gw-ui` 178/178 (pins updated by design; fail on main); `signals-nav` 3,886/3,886; ionosphere disabled 10/10. Static growth 7,491 B of 7,500.
+- Record `reviews/2026-12-07-signals-radioastro-ui-preview.md`; evidence `reviews/evidence/2026-12-07-signals-radioastro-ui-preview/`; checklist rev 83 (K5–K7).
+
+## 7 Dec (see commit time) — **SIGNALS §12A: GPT recheck PASS at assessment level** (docs only; branch `signals-radioastro-assess`)
+- GPT's focused recheck of rev 2 (`5afb2984`): R1–R3 closed; no further assessment cycle. Filed unchanged (`6417145f…57f7`; zip `445e1159…441b`, 9/9).
+- Rev 2.1: §6.1 caption now "Historical continuum image from 2018 observations; not live. Brightness in Jy/beam at nominal reference frequency 1.284 GHz, reconstructed from L-band observations." (GPT's tidy). D1–D12 and caps unchanged.
+- Next: Chad's decisions D1–D12 and his bounded preview go. Nothing built; nothing approved for release. Checklist rev 82.
+
+## 7 Dec (see commit time) — **SIGNALS §12A: GPT review of rev 1 filed; assessment rev 2 frozen for GPT's focused recheck** (docs only; branch `signals-radioastro-assess`)
+- GPT: feasibility PASS; REVISE R1–R3 plus text corrections; D1–D12 still its recommendations. Review and zip filed unchanged (`b0e8e185…c2de`; `c76765cc…e1aa`, 10/10 MANIFEST).
+- R1: the rev 1 Sgr A* reference was an older position (Reid et al. 1999, epoch 1996.25) misattributed to Petrov; rev 2 pins SIMBAD's ICRS position citing Petrov et al. 2011, transforms it to the header's FK5 J2000 frame, recomputes **0.24″** (a consistency check, not an accuracy measurement); the label uses the same position.
+- R2: averaged 818 × 818 mapping (x = 2u + 0.5, y = 2(817 − v) + 0.5; CRPIX (577, −84); native row/column 1,636 omitted), fixtures with failing controls; containing-cell readout from the verified raster (`950de363…26c6`); outward-rounded encoding bins.
+- R3: 20 s end-to-end deadline; fatal failures vs the allowed readout-disabled state; lifecycle; `SOURCE.json` build-only; two runtime files.
+- No new download; trial files byte-identical. Script rev 2 and `gc-assessment-results-rev2.json`; rev 1 output kept. Checklist rev 81.
+
+## 7 Dec (see commit time) — **SIGNALS §12A radio astronomy: assessment rev 1 frozen for GPT's review** (docs only; branch `signals-radioastro-assess`)
+- Chad's go: bounded docs-only assessment (MeerKAT preferred; rights of the actual product; no account, enquiry, build, production or hub work). Then his download go.
+- Product: SARAO MeerKAT 1.28 GHz Galactic Centre mosaic v1.0 (Heywood et al. 2022; DOI 10.48479/fyst-hj47), **CC BY-NC 4.0 on its own release page**, anonymous public DOI repository (the account-based SARAO archive not used).
+- Acquired by byte ranges in the browser pane: header 28,800 B (`c34231d0…ed51`) and a 0.5° cutout around Sgr A* and the Radio Arc, 21,438,152 B (`7bb7749b…aefe`); two identical passes each (12:39:32–12:40:34 UTC); Mac `_source-data/signals-radioastro/` only.
+- Measured: 4″ beam, 1.1″ pixels, Jy/beam, −0.98 mJy to 0.707 Jy/beam; Sgr A* peak 0.28″ from the reference VLBA position. Proposed: one lazy 818-pixel lossless greyscale WebP (184,656 B) with a fixed asinh colour bar and a range readout; first Open ~201 kB. Resolved spectrum not chosen (MALS DR3 reuse terms not established).
+- Records: `docs/concepts/SIGNALS-SECTION12A-ASSESSMENT-AND-PROPOSAL.md` rev 1 (D1–D12); evidence `reviews/evidence/2026-12-07-signals-radioastro-assessment/`; checklist rev 80 (K0–K3).
+
+## 7 Dec (see commit time) — **SIGNALS §9 ionosphere: GIRO/LGDC replied** (records only; feature still disabled)
+- Positive for the one-image educational use as described in Chad's enquiry; live feeds would need a custom account; commercial use would need the data owners' permission. Chad replied with thanks. **SANSA outstanding;** no public activation candidate until SANSA's position is reviewed. Filed privately on the Mac (contact details); checklist N3c.
+
 # 6 Dec 2026
 
 ## 6 Dec (see commit time) — **SIGNALS §11 thread closed: cleanup and final records** (records only)
