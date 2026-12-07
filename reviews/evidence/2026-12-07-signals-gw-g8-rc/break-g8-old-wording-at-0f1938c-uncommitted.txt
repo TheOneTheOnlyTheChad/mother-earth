@@ -1,0 +1,6 @@
+BREAK applied to the page (pattern found): g8-old-wording
+measured: data 24031 grids 18891 audio [ 15106, 16044, 19469, 21498 ] total 72117 (caps 75000 total / 22000 per clip; original D9 60000 / 20000)
+measured: module 30456 first open 73378 (caps: module 30500, first open 80000; original D9 20000 / 70000)
+FAIL 1k Open wording matches measured bytes (button = data only, no file count; status = code and first-open total) {"said":{"data":null,"code":null,"total":null},"dataB":42922,"mod":30456,"first":73378,"btn":"Show the detector data (three files, about 43 KB)"}
+signals-gw-ui: 178 passed, 1 failed (BREAK g8-old-wording)
+exit 1

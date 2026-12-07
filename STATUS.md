@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 7 Dec 2026
 
+## 7 Dec (see commit time) — **SIGNALS 12B G8 wording fix: release candidate for GPT's review** (not merged, not deployed)
+- Chad's go ("you can go ahead"). The button now says "Show the detector data (about 43 KB)". The status says the first time also loads the code (about 30 KB), "so about 73 KB in all". `signals.html` only, +11 B.
+- New gw-ui check 1k ties the wording to measured bytes; break `g8-old-wording`; stale break `catalogue-12a-live` reversed to `catalogue-12a-not-live`. gw-ui 179/179, 58/58 breaks; signals-ui 66/66; radioastro-ui 57/57; nav 3,886/3,886; ionosphere 10/10 public and private.
+- Candidate `7c4280b`. Manifest 158 paths `844683cb…0100` (changed 1); verifier `64705db3…9d6a`; local 158/158, negative control 157/158. Private ionosphere checks pass.
+- Record `reviews/2026-12-07-signals-gw-g8-rc.md`; checklist rev 89. Close-out follows G8's release.
+
 ## 7 Dec (see commit time) — **SIGNALS §12A: GPT's RC review filed** (docs only)
 - GPT: PASS, release-ready, 52/52, at `2622f9f`. Filed unchanged from the Mac originals (`0d1b505a…c798`; zip `b32632c1…9092`, MANIFEST 23/23); linked from the release record. The live verifier and functional check are Claude's; no GPT live smoke.
 - G8 and the Signals close-out wait for Chad's go. Checklist rev 88.

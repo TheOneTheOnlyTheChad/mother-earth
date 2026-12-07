@@ -1,0 +1,1 @@
+{"disabled": true, "blobs_scanned": 6222, "archive_members": 2832, "forbidden_sha256": 9, "images_pixel_compared": 0, "allowed_synthetic": 4}
