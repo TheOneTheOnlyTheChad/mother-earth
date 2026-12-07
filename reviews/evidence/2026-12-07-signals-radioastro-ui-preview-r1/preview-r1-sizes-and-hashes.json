@@ -1,0 +1,45 @@
+{
+ "preview_r1_commit": "01817f168cf14810fbf7920dcc7a408ea9cca659",
+ "tree": "952324254fb515008861192bd76099c3941d1dce",
+ "files": {
+  "signals-radioastro.js": {
+   "bytes": 17049,
+   "sha256": "6c0562864aa493127137eedf49f2fa437f595663457b219df6c2c1913ccbafc4"
+  },
+  "assets/signals/radioastro/gc-mk-1284-818.webp": {
+   "bytes": 184656,
+   "sha256": "8c4b6a750e6d18c7f0084c9c25aae70431fdd24212d646d8b7e4fe6cf9124200"
+  },
+  "assets/signals/radioastro/SOURCE.json": {
+   "bytes": 2700,
+   "sha256": "6489e1f46d4440e1ba79b2a7d2698ed04b9bfa568ba99f94683ace1e4b585116"
+  },
+  "signals.html": {
+   "bytes": 84482,
+   "sha256": "382baf92a70928642462e496fdb2e69be05a8ebdc7b245952b4503c9b23031d2"
+  },
+  "sources.html": {
+   "bytes": 237939,
+   "sha256": "3940349431e2cf5c45aa9e0d3ed1ccf194d67a6a4c7def8f3f88bbd72a212db6"
+  },
+  "phase1/signals-radioastro-ui.test.cjs": {
+   "bytes": 31945,
+   "sha256": "8a60c6d3f92c520e10b5518bfd31743f5876308c6250705816e1acf5b8f84dc2"
+  }
+ },
+ "measured": {
+  "module_bytes": 17049,
+  "image_bytes": 184656,
+  "first_open_bytes": 201705,
+  "first_open_requests": 2,
+  "signals_html_growth_vs_main": 7493
+ },
+ "caps_D12": {
+  "module": 20000,
+  "image": 190000,
+  "first_open": 215000,
+  "static_growth": 7500
+ },
+ "loader": "202612071715",
+ "logs_tree": "952324254fb515008861192bd76099c3941d1dce"
+}

@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 7 Dec 2026
 
+## 7 Dec 16:42 UTC (commit time of the R1 head) — **SIGNALS §12A: preview R1 frozen for GPT's focused recheck** (not merged, not deployed)
+- GPT's preview review of `5986ae4`: REVISE R1 (a pending module was not retired on leaving the section or hiding the page). Filed unchanged (`d5c0d809…8100`; zip `0593560e…f33d`, 14/14).
+- Fix at `01817f1`: the inline loader retires a pending module on hashchange (leaving `#radioastro`), page hidden and pagehide; the module runs as one instance and won't start while hidden; the 20 s deadline still runs from the click.
+- Tests on tree `95232425…`: `signals-radioastro-ui` 57/57 (new 9a–9h), 21/21 breaks bite; builder 12/12; signals-ui 66/66; gw-ui 178/178; nav 3,886/3,886; ionosphere disabled 10/10. Module 17,049 B; first Open 201,705 B; static growth 7,493 B of 7,500.
+- Record `reviews/2026-12-07-signals-radioastro-ui-preview-r1.md`; checklist rev 84.
+
 ## 7 Dec 15:32 UTC (commit time of the preview head) — **SIGNALS §12A: branch preview `signals-radioastro-ui` frozen for GPT's preview review** (not merged, not deployed)
 - Chad: "Accept D1–D12 as recommended; go for the §12A branch preview".
 - Built from the retained Mac source (no new download): `phase1/signals/build_radioastro.py`; `assets/signals/radioastro/gc-mk-1284-818.webp` (184,656 B, byte-identical to the GPT-checked trial) and `SOURCE.json` (provenance only); `signals-radioastro.js` (16,739 B, SRI key 202612071640); `#radioastro` section and catalogue line; Sources entry.
