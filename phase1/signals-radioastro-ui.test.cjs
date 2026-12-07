@@ -6,7 +6,7 @@
  *  - stretch constants and the outward-rounding rule: assessment §5 and §6.3, re-implemented here;
  *  - grey codes at sample cells: read from the built WebP with Pillow when this test was written (constants below).
  * Caps (D12): module ≤ 20,000 B; image ≤ 190,000 B; first Open ≤ 215,000 B (two requests); signals.html growth ≤ 7,500 B vs main.
- * BREAK=<name> edits the served module (loader SRI restamped); the edit must apply (else exit 2) and the suite must fail. */
+ * BREAK=<name> edits the served module (loader SRI restamped) or, for loader-* names, the inline loader; the edit must apply (else exit 2) and the suite must fail. */
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), crypto = require('crypto'), os = require('os');
 const { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..'), BREAK = process.env.BREAK || '', BASE_REF = process.env.BASE_REF || 'origin/main';
@@ -35,12 +35,23 @@ const BREAKS = {
   'old-caption': [["Brightness in Jy/beam at nominal reference frequency 1.284 GHz, reconstructed from L-band observations.</p>", "Brightness in Jy/beam at 1.28 GHz averaged over 856–1712 MHz.</p>"]],
   'extra-request': [["const bytes = await readPinned(PINS.img, ctl.signal);", "fetch(DIR + 'SOURCE.json').catch(() => 0); const bytes = await readPinned(PINS.img, ctl.signal);"]],
   'deadline-long': [["MS = 20000", "MS = 60000"]],
+  'no-singleton': [["if (window.__sgRadioAstro) return;", ""]],
+  'no-hidden-guard': [["  if (document.hidden) { btn.disabled = false;", "  if (false) { btn.disabled = false;"]],
 };
-if (BREAK && !BREAKS[BREAK]) { console.log('unknown BREAK ' + BREAK); process.exit(2); }
+const HBREAKS = {   // applied to the inline loader in signals.html (R1, GPT preview review)
+  'loader-no-leave': [["addEventListener('hashchange',()=>{if(location.hash!=='#radioastro')stop('when you left this section')});", ""]],
+  'loader-no-hidden': [["document.addEventListener('visibilitychange',()=>{if(document.hidden)stop('because the page was hidden')})", "0"]],
+  'loader-stale-onload': [["s.onload=()=>{if(k!==g)return;drop();if(!window.__sgRadioAstro)", "s.onload=()=>{drop();if(!window.__sgRadioAstro)"]],
+  'loader-fresh-t0': [["g++;window.__sgRadioAstro.open(t0)};", "g++;window.__sgRadioAstro.open()};"]],
+};
+if (BREAK && !BREAKS[BREAK] && !HBREAKS[BREAK]) { console.log('unknown BREAK ' + BREAK); process.exit(2); }
 let JS = fs.readFileSync(path.join(TMP, 'signals-radioastro.js'), 'utf8');
-if (BREAK) { for (const [a, z] of BREAKS[BREAK]) { const i = JS.indexOf(a); if (i < 0) { console.log(`BREAK ${BREAK} did not apply: ${a.slice(0, 70)}`); process.exit(2); } JS = JS.slice(0, i) + z + JS.slice(i + a.length); }
+if (BREAKS[BREAK]) { for (const [a, z] of BREAKS[BREAK]) { const i = JS.indexOf(a); if (i < 0) { console.log(`BREAK ${BREAK} did not apply: ${a.slice(0, 70)}`); process.exit(2); } JS = JS.slice(0, i) + z + JS.slice(i + a.length); }
   console.log(`BREAK applied (pattern found): ${BREAK}`); }
-const HTML_RAW = fs.readFileSync(path.join(TMP, 'signals.html'), 'utf8');
+const HTML_COMMITTED = fs.readFileSync(path.join(TMP, 'signals.html'), 'utf8');
+let HTML_RAW = HTML_COMMITTED;
+if (HBREAKS[BREAK]) { for (const [a, z] of HBREAKS[BREAK]) { const i = HTML_RAW.indexOf(a); if (i < 0) { console.log(`BREAK ${BREAK} did not apply: ${a.slice(0, 70)}`); process.exit(2); }
+  HTML_RAW = HTML_RAW.slice(0, i) + z + HTML_RAW.slice(i + a.length); } console.log(`BREAK applied (pattern found, loader): ${BREAK}`); }
 const RE = /(s\.src='signals-radioastro\.js\?v=[^']+';s\.integrity=')[^']+'/;
 const withMod = js => HTML_RAW.replace(RE, `$1${sri(js)}'`);
 const HTML = withMod(JS);
@@ -56,9 +67,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 // 0. build-level
 const committed = fs.readFileSync(path.join(TMP, 'signals-radioastro.js'));
-ok('0a committed loader SRI matches the committed module', (HTML_RAW.match(RE) || [])[0] && HTML_RAW.includes(`integrity='${sri(committed)}'`));
+ok('0a committed loader SRI matches the committed module', (HTML_COMMITTED.match(RE) || [])[0] && HTML_COMMITTED.includes(`integrity='${sri(committed)}'`));
 const mainHtml = execFileSync('git', ['-C', ROOT, 'show', `${BASE_REF}:signals.html`]);
-const growth = Buffer.byteLength(HTML_RAW) - mainHtml.length;
+const growth = Buffer.byteLength(HTML_COMMITTED) - mainHtml.length;
 ok(`0b signals.html static growth within ${EXP.growth} B (D12)`, growth > 0 && growth <= EXP.growth, growth);
 ok(`0c module within ${EXP.module} B (D12)`, Buffer.byteLength(JS) <= EXP.module, Buffer.byteLength(JS));
 ok('0d image: pinned length and SHA-256; within the cap', IMG.length === EXP.img[1] && sha(IMG) === EXP.img[2] && IMG.length <= EXP.image, [IMG.length, sha(IMG)]);
@@ -80,8 +91,8 @@ async function page(opts = {}) {
     if (u.host !== 'localhost') return r.abort();
     const rel = decodeURIComponent(u.pathname.slice(1)) || 'index.html';
     if (rel === 'signals.html') return r.fulfill({ contentType: 'text/html', body: opts.html || (opts.mod ? withMod(opts.mod) : HTML) });
-    if (rel === 'signals-radioastro.js') { log.mod++; const body = opts.mod || JS; log.bytes += Buffer.byteLength(body);
-      return r.fulfill({ contentType: 'application/javascript', body: opts.modServed || body }); }
+    if (rel === 'signals-radioastro.js') { const n = ++log.mod; if (opts.modDelay) await sleep(typeof opts.modDelay === 'function' ? opts.modDelay(n) : opts.modDelay); const body = opts.mod || JS; log.bytes += Buffer.byteLength(body);
+      return r.fulfill({ contentType: 'application/javascript', body: opts.modServed || body }).catch(() => 0); }
     if (rel === 'assets/signals/radioastro/' + EXP.img[0]) { const n = ++log.img;
       if (opts.imgDelay) await sleep(typeof opts.imgDelay === 'function' ? opts.imgDelay(n) : opts.imgDelay);
       const st = opts.imgStatus ? opts.imgStatus(n) : 200; if (st !== 200) return r.fulfill({ status: st, body: '' }).catch(() => 0);
@@ -220,6 +231,37 @@ const trueBin = k => [inv(Math.max(k - 0.5, 0) / 255) * 1000, inv(Math.min(k + 0
     await p.click('#mk-open'); await settle(p); await p.evaluate(() => { document.getElementById('mk-img').dataset.second = '1'; }); await p.waitForTimeout(3200);
     const s = await st(p), kept = await p.evaluate(() => document.getElementById('mk-img')?.dataset.second === '1');
     ok('7e a retired load whose fetch still completes (abort neutralised for the test) is dropped by the generation check', s.state === 'ready' && kept && log.img === 2, [s, kept, log.img]); await b.close(); }
+
+  // 9. R1 (GPT preview review): retire a pending MODULE when leaving the section or hiding the page; late callbacks never start the image
+  const idleOk = async p => { const s = await st(p); return (!s || s.state === 'idle') && !(await visible(p)) && !(await p.isDisabled('#mk-open')) && (await p.textContent('#mk-open')) === 'Show the radio image (about 185 KB)'; };
+  { const { b, p, log } = await page({ modDelay: n => n === 1 ? 1500 : 0 }); await p.click('#mk-open'); await p.waitForTimeout(300);
+    await p.evaluate(() => { location.hash = '#gw'; }); await p.waitForTimeout(2600);
+    const a = { img: log.img, idle: await idleOk(p), status: await p.textContent('#mk-status') };
+    ok('9a module still pending when leaving the section: no image request, nothing shown, Open offered again', a.img === 0 && a.idle && /Stopped when you left this section/.test(a.status), a);
+    await p.evaluate(() => { location.hash = '#radioastro'; }); await p.click('#mk-open'); await settle(p); const s = await st(p);
+    ok('9b explicit reopen after leaving succeeds once', s.state === 'ready' && log.img === 1 && await p.$$eval('#mk-img', x => x.length) === 1, [s, log.img]); await b.close(); }
+  { const { b, p, log } = await page({ modDelay: n => n === 1 ? 1500 : 0 }); await p.click('#mk-open'); await p.waitForTimeout(300);
+    await p.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); document.dispatchEvent(new Event('visibilitychange')); }); await p.waitForTimeout(2600);
+    const a = { img: log.img, idle: await idleOk(p), status: await p.textContent('#mk-status') };
+    ok('9c module still pending when the page is hidden: no image request, nothing shown, Open offered again', a.img === 0 && a.idle && /Stopped because the page was hidden/.test(a.status), a);
+    await p.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => false }); document.dispatchEvent(new Event('visibilitychange')); });
+    await p.click('#mk-open'); await settle(p); const s = await st(p);
+    ok('9d explicit reopen after the page is shown again succeeds once', s.state === 'ready' && log.img === 1, [s, log.img]); await b.close(); }
+  { const { b, p, log } = await page({ modDelay: 1200 }); await p.click('#mk-open'); await p.waitForTimeout(200);
+    const cap = await p.evaluate(() => { const sc = document.querySelector('script[src*="signals-radioastro.js"]'); window.__cap = sc && sc.onload; return !!window.__cap; });
+    await p.evaluate(() => { location.hash = '#gw'; }); await p.waitForTimeout(100); await p.evaluate(() => { location.hash = '#radioastro'; });
+    await p.click('#mk-open'); await settle(p); await p.waitForTimeout(300); const before = log.img;
+    await p.evaluate(() => { window.__cap && window.__cap(); }); await p.waitForTimeout(1500); const s = await st(p);
+    ok('9e a captured late load callback from the retired Open, run after reopen, starts nothing', cap && before === 1 && log.img === 1 && s.state === 'ready' && await p.$$eval('#mk-img', x => x.length) === 1, [cap, before, log.img, s]); await b.close(); }
+  { const { b, p, log } = await page({ modDelay: 800 }); await p.click('#mk-open'); await p.waitForTimeout(200);
+    await p.evaluate(() => { const sc = document.querySelector('script[src*="signals-radioastro.js"]'); window.__cap = sc && sc.onload; });
+    await p.evaluate(() => { location.hash = '#gw'; }); await p.waitForTimeout(1500);   // the retired module may arrive and even execute meanwhile
+    await p.evaluate(() => { window.__cap && window.__cap(); }); await p.waitForTimeout(1200); const s = await st(p);
+    ok('9h a captured late load callback run after retirement, before any reopen, starts nothing', log.img === 0 && (!s || s.state === 'idle') && !(await visible(p)), [log.img, s]); await b.close(); }
+  await fatal('9f the 20 s deadline runs from the click through the module handoff (shortened to 1.5 s for the test: module 1 s late, image 0.7 s late)', { mod: shortMs(JS, 1500), modDelay: 1000, imgDelay: 700 }, /longer than/);
+  { const { b, p, log } = await page({ modDelay: 1500 }); await p.evaluate(() => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => true }); });
+    await p.evaluate(() => window.__sgRadioAstro === undefined); await p.click('#mk-open'); await p.waitForTimeout(2000);
+    ok('9g module open() refuses to start while the page is hidden', log.img === 0 && !(await visible(p)), log.img); await b.close(); }
 
   // 8. narrow screen
   { const { b, p } = await page({ viewport: { width: 390, height: 800 } }); await openAndWait(p);

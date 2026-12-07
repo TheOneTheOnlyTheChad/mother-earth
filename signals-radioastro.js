@@ -7,6 +7,7 @@
  * v = 0 at the top ↔ unflipped averaged pixel (u, 817 − v); canvas/SVG coordinates are pixel centre + 0.5. */
 (() => {
 'use strict';
+if (window.__sgRadioAstro) return;   // one instance: a retired Open's script may still execute after it was removed (R1)
 const $ = id => document.getElementById(id);
 /* BEGIN BUILDER DATA */
 const PINS = {"img":["gc-mk-1284-818.webp",184656,"8c4b6a750e6d18c7f0084c9c25aae70431fdd24212d646d8b7e4fe6cf9124200",818,818,"950de3634d77d24418584ecb220138491ac322d0a4179a65f937341b34e626c6"],"wcs":{"crval":[266.366790598,-29.2213778092],"crpix":[577.0,-84.0],"cdelt":[-0.000611112,0.000611112]},"stretch":[-0.001,0.71,0.002],"ticks":[[-0.001,0.0],[0,0.07328],[0.001,0.13422],[0.003,0.21984],[0.01,0.3664],[0.03,0.5231],[0.1,0.70282],[0.3,0.8691],[0.7,0.99784]]};
@@ -153,6 +154,7 @@ function wire() {
 
 async function open(t0) {
   if (S.state === 'loading' || S.state === 'ready') return;
+  if (document.hidden) { btn.disabled = false; btn.textContent = LABEL; status.textContent = 'Not started because the page was hidden. Nothing is shown; open it again to load.'; return; }
   retire(); clearView();
   const gen = S.gen, ctl = new AbortController(); S.ctl = ctl; S.state = 'loading'; S.why = ''; S.kind = ''; S.grid = false;
   btn.disabled = true; btn.hidden = false; status.textContent = 'Loading the radio image (about 185 KB)…';

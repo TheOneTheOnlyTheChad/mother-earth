@@ -423,8 +423,8 @@
     <h3 id="mk-h">12A. Radio astronomy: the centre of our Galaxy seen by MeerKAT</h3>
     <p class="sg-tags"><span class="ev obs">Observed</span> Historical image from observations in May–July 2018 · One field, 0.5° across · Not live</p>
     <p>MeerKAT is a radio telescope of 64 dishes in the Karoo, Northern Cape, run by SARAO. Radio waves pass through the dust that hides the Milky Way’s centre from optical telescopes. This is SARAO’s released total-intensity image of a 0.5° square around <b>Sgr A*</b>, the radio source at the Galaxy’s central black hole, and the <b>Radio Arc</b>, the long parallel filaments to its upper left.</p>
-    <p class="sg-where"><b>Where:</b> a field on the sky, centred at RA 17h45m56s, Dec −28°55′11″ (FK5 J2000), Galactic longitude 0.05°, latitude −0.05°, about 26,000 light-years (8.2 kpc) away. The Karoo is where the telescope is, not the source; there is no map marker.</p>
-    <p class="sg-where" id="mk-explain"><b>How to read it:</b> this is a <b>continuum image</b>, not a spectrum: each pixel is one brightness from a full-band multi-frequency-synthesis image at the nominal reference frequency 1.284 GHz (wavelength 23.35 cm, derived), reconstructed from L-band observations (receiver span 856–1712 MHz). Brighter grey means more radio brightness, in <b>Jy/beam</b> (janskys per 4″ resolution element), on a fixed asinh scale from −1 to 710 mJy/beam: the colour bar is the scale. North up, east left.</p>
+    <p class="sg-where"><b>Where:</b> a field on the sky, centred at RA 17h45m56s, Dec −28°55′11″ (FK5 J2000), Galactic l 0.05°, b −0.05°, about 26,000 light-years (8.2 kpc) away. The Karoo is where the telescope is, not the source; no map marker.</p>
+    <p class="sg-where" id="mk-explain"><b>How to read it:</b> this is a <b>continuum image</b>, not a spectrum: each pixel is one brightness from a full-band multi-frequency-synthesis image at nominal reference frequency 1.284 GHz (23.35 cm, derived), from L-band observations (receiver span 856–1712 MHz). Brighter grey is more radio brightness, in <b>Jy/beam</b> (janskys per 4″ resolution element), on a fixed asinh scale from −1 to 710 mJy/beam: the colour bar is the scale. North up, east left.</p>
     <div class="sg-load" id="mk-load">
       <button type="button" id="mk-open">Show the radio image (about 185 KB)</button>
       <p class="sg-status" id="mk-status" role="status" aria-live="polite">Not loaded. Nothing is fetched until you ask; the first time also loads this section’s code (about 17 KB). The description and table need nothing loaded.</p>
@@ -432,9 +432,9 @@
     <div class="sg-view" id="mk-view" hidden></div>
     <details class="sg-tablebox" id="mk-summary" open>
       <summary>The image at a glance</summary>
-      <div class="gw-scroll"><table class="sg-table" id="mk-table"><caption>MeerKAT Galactic Centre image: values and where they come from.</caption>
+      <div class="gw-scroll"><table class="sg-table" id="mk-table"><caption>The MeerKAT image: values and their sources.</caption>
         <tbody>
-          <tr><th scope="row">Telescope and survey</th><td>MeerKAT, Galactic Centre survey: 20 pointings, 144 h on target, May–July 2018 (Heywood et al. 2022)</td></tr>
+          <tr><th scope="row">Survey</th><td>MeerKAT Galactic Centre survey: 20 pointings, 144 h, May–July 2018 (Heywood et al. 2022)</td></tr>
           <tr><th scope="row">Frequency</th><td>Nominal reference 1.284 GHz; L-band receiver span 856–1712 MHz; a continuum image, no frequency detail</td></tr>
           <tr><th scope="row">Resolution</th><td>Native restoring beam 4″ (circular); released pixels 1.1″; shown here as 2 × 2 averaged cells of 2.2″</td></tr>
           <tr><th scope="row">Field</th><td>0.5° square (about 72 parsecs across at 8.2 kpc, derived); centre RA 266.4837°, Dec −28.9197° (FK5 J2000) = l 0.050°, b −0.050°</td></tr>
@@ -445,9 +445,9 @@
     <details class="sg-about">
       <summary>What this is, and what it isn’t</summary>
       <ul>
-        <li><b>It is</b> SARAO’s released, calibrated, mosaicked image, cropped by Mother Earth. Not live, not a photograph, not sound; grey is not frequency. The brightness readout is the range of each 2 × 2 cell’s grey level (an encoding range, not a measurement uncertainty).</li>
-        <li><b>Mother Earth’s processing:</b> a 0.5° crop of the released file, a 2 × 2 average (the last row and column of the crop are left out), the fixed asinh grey scale, and 8-bit lossless encoding.</li>
-        <li><b>Limits (Heywood et al. 2022):</b> the image is limited by its deconvolution, not by noise, and small seams can show where pointings join; no single-dish data were added, so very extended emission is missing and dark “bowls” (negative values) surround bright structure; small sub-pixel position errors may remain after the authors’ correction.</li>
+        <li><b>It is</b> SARAO’s released, calibrated, mosaicked image, cropped by Mother Earth. Not live, not a photograph, not sound; grey is not frequency. The readout gives each 2 × 2 cell’s grey-level range (an encoding range, not an uncertainty).</li>
+        <li><b>Mother Earth’s processing:</b> a 0.5° crop, a 2 × 2 average (the crop’s last row and column left out), the fixed asinh grey scale, 8-bit lossless encoding.</li>
+        <li><b>Limits (Heywood et al. 2022):</b> limited by deconvolution, not noise; small seams where pointings join; no single-dish data, so very extended emission is missing and dark “bowls” (negative values) surround bright structure; sub-pixel position errors may remain.</li>
         <li>The released <b>spectral-index map</b> (a sub-band fit, not a spectrum) is not shown.</li>
       </ul>
     </details>
@@ -595,10 +595,12 @@ addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.text
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the radio-image viewer ('+w+'). Nothing is shown; the description and table stay available.'};
 b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgRadioAstro){window.__sgRadioAstro.open(t0);return}if(s)return;const k=++g;
-b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-radioastro.js?v=202612071640';s.integrity='sha384-RMXQfFWiu31le/DjPRRx61BLsLl/z/SwVraXpvN7CwryF0RXzm82+J/yIgLCU6I7';
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-radioastro.js?v=202612071715';s.integrity='sha384-mEWtiDFtqjQmshToV3VK0ZaaQHW+IMIvJKxkife61G7k0fF0xp4GZ0aLzEoalmd4';
 tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgRadioAstro)return f(k,'its code is not usable');g++;window.__sgRadioAstro.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
-addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
+const stop=w=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped '+w+'. Nothing was loaded; open it again to load.'};
+addEventListener('pagehide',()=>stop('when you left'));addEventListener('hashchange',()=>{if(location.hash!=='#radioastro')stop('when you left this section')});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop('because the page was hidden')})})();</script>
 </body>
 </html>
