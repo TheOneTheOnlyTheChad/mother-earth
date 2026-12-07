@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 7 Dec 2026
 
+## 7 Dec (see commit time) — **SIGNALS §12A: GPT's RC review filed** (docs only)
+- GPT: PASS, release-ready, 52/52, at `2622f9f`. Filed unchanged from the Mac originals (`0d1b505a…c798`; zip `b32632c1…9092`, MANIFEST 23/23); linked from the release record. The live verifier and functional check are Claude's; no GPT live smoke.
+- G8 and the Signals close-out wait for Chad's go. Checklist rev 88.
+
 ## 7 Dec 18:35 UTC — **SIGNALS §12A radio astronomy live**
 - Chad: "Approve: release SIGNALS §12A radio astronomy from `signals-radioastro-rc` at `2622f9ff2c09582afee671e617493f7e8618d10c`, using the reviewed 158-path manifest and pinned verifier. Keep ionosphere disabled; no hub changes."
 - Merge `c1c69c7` (tree = RC). Deployed by 18:36:34. Pinned verifier: `manifest_ok` true, **158/158** (18:36:42–18:37:47).
