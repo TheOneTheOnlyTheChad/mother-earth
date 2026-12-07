@@ -81,7 +81,9 @@ const HTML_BREAKS = {
   'wording-latest-catalogue': [["GWTC-2.1 values for GW150914, event version GW150914-v4, checked 5 December 2026:", "the latest catalogue values:", false]],
   'wording-recording': [["the <b>sound</b> plays detector strain as sound, which is not a recording.", "the <b>sound</b> is what the black holes sounded like.", false]],
   'wording-live': [["It is historical data, not a live feed", "It is a live feed", false]],
-  'catalogue-12a-live': [['<li><span class="sg-n">12A.</span> Radio astronomy <span class="sg-state">not yet assessed</span></li>', '<li class="live"><span class="sg-n">12A.</span> Radio astronomy <span class="sg-state on">available</span></li>', false]],
+  // catalogue-12a-live (12A wrongly shown live) stopped applying once §12A went live (7 Dec); reversed (G8, 7 Dec) to match 1a: 12A falsely shown as not assessed
+  'catalogue-12a-not-live': [['<li class="live"><span class="sg-n">12A.</span> <a href="#radioastro">Radio astronomy</a> <span class="sg-state on">available: historical continuum image (one field)</span></li>', '<li><span class="sg-n">12A.</span> Radio astronomy <span class="sg-state">not yet assessed</span></li>', false]],
+  'g8-old-wording': [['<button type="button" id="gw-open">Show the detector data (about 43 KB)</button>', '<button type="button" id="gw-open">Show the detector data (three files, about 43 KB)</button>', false], ['the first time also loads this section’s code (about 30 KB), so about 73 KB in all.', 'the first time also loads this section’s code, about 30 KB.', false]],
   'map-marker': [["there is no map marker for it.</p>", "there is no map marker for it.</p><p class=\"gw-marker\">Source: 4.6° S, 129.6° E</p>", false]],
 };
 if (BREAK && !BREAKS[BREAK] && !HTML_BREAKS[BREAK]) { console.log('unknown BREAK ' + BREAK); process.exit(2); }
@@ -204,6 +206,10 @@ const panels = p => p.evaluate(() => { const v = document.getElementById('gw-svg
     ok(`1h module within ${CAP.module} B (P1, raised by Chad after revision r1, 5 Dec)`, log.bytes.mod <= CAP.module, log.bytes.mod);
     ok(`1i first open within ${CAP.firstOpen} B (P1, accepted 5 Dec)`, first <= CAP.firstOpen, first);
     const u1 = await ui(p); ok('1j open button hidden, static text intact', u1.btnHidden && u1.staticOk, u1);
+    { // 1k (G8, 7 Dec): the button states the data size only; the status states the code and the first-open total; each rounds the measured bytes
+      const kb = n => Math.round(n / 1000), m = re => { const x = re.exec(u0.btnText + ' | ' + u0.status); return x ? +x[1] : NaN; };
+      const dataB = log.bytes.data + log.bytes.grid_H1 + log.bytes.grid_L1, said = { data: m(/data \(about (\d+) KB\)/), code: m(/code \(about (\d+) KB\)/), total: m(/about (\d+) KB in all/) };
+      ok('1k Open wording matches measured bytes (button = data only, no file count; status = code and first-open total)', said.data === kb(dataB) && said.code === kb(log.bytes.mod) && said.total === kb(first) && !/files/.test(u0.btnText), { said, dataB, mod: log.bytes.mod, first, btn: u0.btnText }); }
     // 2. default view, readout, drawing against the committed series
     ok('2a default: filtered strain, model off, align off, H1 spectrogram, selection at the H1 envelope peak', s.view === 'strain_filtered' && !s.model && !s.align && s.spec === 'H1' && s.sel === PEAK, s);
     ok('2b default readout exact', await p.textContent('#gw-read') === readExp(PEAK), [await p.textContent('#gw-read'), readExp(PEAK)]);
