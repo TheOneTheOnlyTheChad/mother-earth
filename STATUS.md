@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 7 Dec 2026
 
+## 7 Dec (see commit time) — **SIGNALS §12A: release candidate ready for GPT's RC review** (not merged, not deployed)
+- Chad's Mac back. GPT's R1 recheck filed unchanged (`936f17a8…9f75`; zip `9b23eec0…0753`, MANIFEST 14/14).
+- Full private ionosphere checks on `git archive 39d5122`: nine hashes and A1 pixel exclusion pass; negative control (re-encoded A1) fails; `signals-iono-disabled` 10/10 with the private reference. Private files removed from the container.
+- RC record updated in place; checklist rev 86.
+
 ## 7 Dec 17:45 UTC — **SIGNALS §12A: release candidate `signals-radioastro-rc` prepared; two items open** (not merged, not deployed)
 - GPT's focused recheck of R1 (`01817f1`): PASS, 63/63 probes (relayed by Chad). Break count corrected to 20/20 in the R1 record, checklist and STATUS. Review files to be filed unchanged when the Mac is reachable.
 - Payload `79934b2` (served bytes identical to `01817f1`): REGISTER entry for the SARAO mosaic (release page rechecked 17:38:29 UTC); `release_manifest.mjs` covers `assets/signals/radioastro/`.
