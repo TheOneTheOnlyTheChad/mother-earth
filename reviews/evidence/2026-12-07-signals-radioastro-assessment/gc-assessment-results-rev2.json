@@ -1,0 +1,541 @@
+{
+ "canonical_raster_818": {
+  "bytes": 669124,
+  "layout": "uint8 grey, 818 x 818, row-major, rows top (north) to bottom",
+  "pillow_webp_decode_equal": true,
+  "sha256": "950de3634d77d24418584ecb220138491ac322d0a4179a65f937341b34e626c6"
+ },
+ "cutout": {
+  "beam_fwhm_arcsec": 4.0,
+  "centre_fk5": [
+   266.48356,
+   -28.91959
+  ],
+  "centre_galactic": [
+   0.05,
+   -0.0501
+  ],
+  "corners_galactic": [
+   [
+    -0.033,
+    -0.3937
+   ],
+   [
+    -0.2936,
+    0.0329
+   ],
+   [
+    0.3935,
+    -0.1331
+   ],
+   [
+    0.133,
+    0.2935
+   ]
+  ],
+  "n": 1637,
+  "pixel_arcsec": 1.1,
+  "pixels_per_beam_fwhm": 3.636,
+  "side_deg": 0.5002,
+  "x0": 3919,
+  "y0": 5434
+ },
+ "derived": {
+  "note": "c = f * wavelength in vacuum; distance 8.2 kpc as stated in Heywood et al. 2022 abstract",
+  "side_pc_at_8.2kpc": 71.6,
+  "wavelength_cm_at_1.284GHz": 23.35
+ },
+ "display_geometry_818": {
+  "averaged_wcs_unflipped": {
+   "cdelt": [
+    -0.000611112,
+    0.000611112
+   ],
+   "crpix_1based": [
+    577.0,
+    -84.0
+   ],
+   "crval": [
+    266.366790598,
+    -29.2213778092
+   ]
+  },
+  "cell_arcsec": 2.2,
+  "failing_controls_arcsec": {
+   "missing_row_reversal": 1797.339,
+   "wrong_half_pixel_origin_x_eq_2u": 0.778
+  },
+  "fixtures": {
+   "bottom_left": {
+    "fk5": [
+     266.7699076,
+     -29.1688298
+    ],
+    "galactic": [
+     -0.032984,
+     -0.393446
+    ],
+    "route_agreement_arcsec": 0.0,
+    "u": 0,
+    "v": 817
+   },
+   "bottom_mid": {
+    "fk5": [
+     266.4840182,
+     -29.1693823
+    ],
+    "galactic": [
+     -0.163122,
+     -0.180416
+    ],
+    "route_agreement_arcsec": 0.0,
+    "u": 408.5,
+    "v": 817
+   },
+   "bottom_right": {
+    "fk5": [
+     266.198123,
+     -29.1693276
+    ],
+    "galactic": [
+     -0.29326,
+     0.032619
+    ],
+    "route_agreement_arcsec": 0.0,
+    "u": 817,
+    "v": 817
+   },
+   "centre": {
+    "fk5": [
+     266.4837334,
+     -28.9197463
+    ],
+    "galactic": [
+     0.049909,
+     -0.050278
+    ],
+    "route_agreement_arcsec": 0.0,
+    "u": 408.5,
+    "v": 408.5
+   },
+   "left_mid": {
+    "fk5": [
+     266.768928,
+     -28.9191995
+    ],
+    "galactic": [
+     0.180044,
+     -0.263306
+    ],
+    "route_agreement_arcsec": 0.0,
+    "u": 0,
+    "v": 408.5
+   },
+   "right_mid": {
+    "fk5": [
+     266.1985329,
+     -28.9196922
+    ],
+    "galactic": [
+     -0.080227,
+     0.162753
+    ],
+    "route_agreement_arcsec": 0.0,
+    "u": 817,
+    "v": 408.5
+   },
+   "sgr_a_star_reference": {
+    "fk5": [
+     266.4168246,
+     -29.0078196
+    ],
+    "galactic": [
+     -0.055764,
+     -0.04616
+    ],
+    "route_agreement_arcsec": 0.0,
+    "u": 504.397,
+    "v": 552.555
+   },
+   "top_left": {
+    "fk5": [
+     266.7679532,
+     -28.6695806
+    ],
+    "galactic": [
+     0.393058,
+     -0.133168
+    ],
+    "route_agreement_arcsec": 0.0,
+    "u": 0,
+    "v": 0
+   },
+   "top_mid": {
+    "fk5": [
+     266.4834499,
+     -28.6701218
+    ],
+    "galactic": [
+     0.26293,
+     0.079855
+    ],
+    "route_agreement_arcsec": 0.0,
+    "u": 408.5,
+    "v": 0
+   },
+   "top_right": {
+    "fk5": [
+     266.1989408,
+     -28.6700683
+    ],
+    "galactic": [
+     0.132799,
+     0.29288
+    ],
+    "route_agreement_arcsec": 0.0,
+    "u": 817,
+    "v": 0
+   }
+  },
+  "mapping": "x = 2u + 0.5, y = 2(817 - v) + 0.5 (zero-based centres; v = 0 at the top)",
+  "native_cutout_side_deg": 0.5002,
+  "native_vs_averaged_peak_jy_per_beam": [
+   0.7066638163374066,
+   0.5684650910970581
+  ],
+  "pixel_edges": "displayed cell (u, v) spans native x 2u-0.5..2u+1.5 and y 2(817-v)-0.5..2(817-v)+1.5",
+  "retained_centre_fk5": [
+   266.4837334,
+   -28.9197463
+  ],
+  "retained_centre_galactic": [
+   0.049909,
+   -0.050278
+  ],
+  "retained_side_deg": 0.49989,
+  "route_agreement_max_arcsec": 2.289999370653732e-11,
+  "sgr_a_star_label_display_uv": [
+   504.397,
+   552.555
+  ],
+  "source_rows_cols_used": "0..1635 (native row 1636 and column 1636 omitted)"
+ },
+ "display_scale": {
+  "clipped_above_fraction": 0.0,
+  "clipped_below_fraction": 0.0,
+  "softening": 0.002,
+  "tick_positions_0_1": [
+   0.0,
+   0.0733,
+   0.1342,
+   0.2198,
+   0.3664,
+   0.5231,
+   0.7028,
+   0.8691,
+   0.9978
+  ],
+  "tick_values_jy_per_beam": [
+   -0.001,
+   0,
+   0.001,
+   0.003,
+   0.01,
+   0.03,
+   0.1,
+   0.3,
+   0.7
+  ],
+  "type": "asinh",
+  "units": "Jy/beam",
+  "vmax": 0.71,
+  "vmin": -0.001
+ },
+ "files": {
+  "(not written) readout-818-f32.zlib": {
+   "bytes": 2491877,
+   "raw_bytes": 2676496
+  },
+  "trial-display-1637-gray-lossless.webp": {
+   "bytes": 527628,
+   "sha256": "eb9cf3eae369300ee26eb2c9e39ad6d4d2034c3cada3b0917b1d839f2fe43e4e"
+  },
+  "trial-display-1637-gray-lossy-q90.webp": {
+   "bytes": 80314,
+   "sha256": "657c1189ac3e7c265837af688089fb95f7f8a80c567116fff8d78b098901f6dc"
+  },
+  "trial-display-1637-gray.png": {
+   "bytes": 615327,
+   "sha256": "42b83723d2509eda1b5e8e46204bfbbbf5f93e988a3c3001cfdcd216f9c02d02"
+  },
+  "trial-display-1637-inferno-lossless.webp": {
+   "bytes": 793506,
+   "sha256": "4192b00e94bc8dad4f3d4e7e98c39455cef0259cc69bb7e40578c9d938267d21"
+  },
+  "trial-display-1637-inferno.png": {
+   "bytes": 1455328,
+   "sha256": "30540db301462432ccce3321bb65b811549ec99f52a42a4a76b3682c5bca1bb7"
+  },
+  "trial-display-818-gray-lossless.webp": {
+   "bytes": 184656,
+   "sha256": "8c4b6a750e6d18c7f0084c9c25aae70431fdd24212d646d8b7e4fe6cf9124200"
+  },
+  "trial-display-818-gray.png": {
+   "bytes": 220301,
+   "sha256": "8caea41c0c33f428ea924aca1f728f8c33c9127e29397e016584d6cc11cb0437"
+  },
+  "trial-readout-818-i16.zlib": {
+   "bytes": 1268113,
+   "raw_bytes": 1338248,
+   "sha256": "fad36d9c8dca240611a8e5cd3dad464eddaaf6d30da8d2559973cbdba691ab9f"
+  }
+ },
+ "grid_lines_inside": {
+  "b": {
+   "-0.1": 117,
+   "-0.2": 87,
+   "-0.3": 43,
+   "0.0": 117,
+   "0.1": 87,
+   "0.2": 43
+  },
+  "l": {
+   "-0.1": 87,
+   "-0.2": 43,
+   "0.0": 117,
+   "0.1": 117,
+   "0.2": 87,
+   "0.3": 43
+  }
+ },
+ "header": {
+  "BITPIX": -64,
+  "BMAJ": 0.001111111111111111,
+  "BMIN": 0.001111111111111111,
+  "BPA": 0.0,
+  "BUNIT": "JY/BEAM",
+  "CDELT1": -0.000305556,
+  "CDELT2": 0.000305556,
+  "CDELT3": 856000000.0,
+  "CRPIX1": 5072.5,
+  "CRPIX2": 5265.5,
+  "CRVAL1": 266.366790598,
+  "CRVAL2": -29.2213778092,
+  "CRVAL3": 1283895507.8125,
+  "CTYPE1": "RA---TAN",
+  "CTYPE2": "DEC--TAN",
+  "CTYPE3": "FREQ",
+  "CUNIT3": "Hz",
+  "END_card_byte": 3040,
+  "EQUINOX": 2000,
+  "NAXIS": 2,
+  "NAXIS1": 10121,
+  "NAXIS2": 10527,
+  "TELESCOP": "MeerKAT",
+  "data_offset_bytes": 5760,
+  "file_size_check": {
+   "expected": 852356160,
+   "server_content_length": 852356160
+  }
+ },
+ "indicative_floor": {
+  "boxes": 625,
+  "median_jy_per_beam": 0.0002046961301492188,
+  "method": "1.4826*MAD in 64x64-pixel boxes; Claude's measurement, not a published noise; the image is deconvolution-limited (paper sec 3.1)",
+  "min_jy_per_beam": 2.635172343402028e-05,
+  "p10_jy_per_beam": 5.14991224271879e-05
+ },
+ "inputs": {
+  "gc-stokesI-cutout.bin": {
+   "bytes": 21438152,
+   "sha256": "7bb7749b0ce65c68801b9592dd9c21d7ef66b762aed2adbd1ec170833e7faefe"
+  },
+  "gc-stokesI-header-0-28799.bin": {
+   "bytes": 28800,
+   "sha256": "c34231d0f69deccafc52f3ce5de345e6ae07fa562d20b153bf96cfd81428ed51"
+  }
+ },
+ "readout_from_display_8bit": {
+  "bins": [
+   {
+    "S_jy_per_beam": 0.0,
+    "bin_hi": 4.7058644194352154e-05,
+    "bin_lo": -1.0735112607543297e-05,
+    "bin_width": 5.779375680189545e-05,
+    "code": 19
+   },
+   {
+    "S_jy_per_beam": 0.0003,
+    "bin_hi": 0.0003472265491445254,
+    "bin_lo": 0.0002855679476344165,
+    "bin_width": 6.165860151010889e-05,
+    "code": 24
+   },
+   {
+    "S_jy_per_beam": 0.001,
+    "bin_hi": 0.0010200153875193456,
+    "bin_lo": 0.000947475041449873,
+    "bin_width": 7.254034606947262e-05,
+    "code": 34
+   },
+   {
+    "S_jy_per_beam": 0.003,
+    "bin_hi": 0.00305094320957485,
+    "bin_lo": 0.0029359338151400847,
+    "bin_width": 0.00011500939443476535,
+    "code": 56
+   },
+   {
+    "S_jy_per_beam": 0.01,
+    "bin_hi": 0.010019263162887985,
+    "bin_lo": 0.009734484759999398,
+    "bin_width": 0.0002847784028885865,
+    "code": 93
+   },
+   {
+    "S_jy_per_beam": 0.03,
+    "bin_hi": 0.0300877570030566,
+    "bin_lo": 0.029295760319667245,
+    "bin_width": 0.0007919966833893552,
+    "code": 133
+   },
+   {
+    "S_jy_per_beam": 0.1,
+    "bin_hi": 0.1007304976944112,
+    "bin_lo": 0.09814370529356754,
+    "bin_width": 0.0025867924008436544,
+    "code": 179
+   },
+   {
+    "S_jy_per_beam": 0.3,
+    "bin_hi": 0.30688759584442593,
+    "bin_lo": 0.2990600273834583,
+    "bin_width": 0.007827568460967604,
+    "code": 222
+   },
+   {
+    "S_jy_per_beam": 0.7,
+    "bin_hi": 0.7009039322598354,
+    "bin_lo": 0.6830594126196903,
+    "bin_width": 0.017844519640145107,
+    "code": 254
+   }
+  ],
+  "method": "invert the fixed asinh stretch from the lossless 8-bit display value; result is a bin, shown as a range"
+ },
+ "readout_printed_intervals": {
+  "all_818_means_inside_printed_interval": true,
+  "codes_not_containing_bin": 0,
+  "examples_mJy_per_beam": {
+   "0": [
+    -1.0,
+    -0.974
+   ],
+   "179": [
+    98.1,
+    101.0
+   ],
+   "19": [
+    -0.0108,
+    0.0471
+   ],
+   "254": [
+    683.0,
+    701.0
+   ],
+   "255": [
+    700.0,
+    711.0
+   ],
+   "34": [
+    0.947,
+    1.03
+   ],
+   "93": [
+    9.73,
+    10.1
+   ]
+  },
+  "rule": "containing cell (floor of image-pixel coordinate) of the verified 818 x 818 raster; bin of its 8-bit code; endpoints in mJy/beam rounded outward to 3 significant figures; sign kept"
+ },
+ "readout_trial": {
+  "abs_error_p99_jy_per_beam": 2.5479266073429834e-06,
+  "code": "int16 = round(asinh(S/1e-4)/asinh(1e4) * 32767), S in Jy/beam; little-endian; zlib level 9",
+  "grid": "2x2 mean of the cutout (818 x 818, 2.2 arcsec pixels; rows south to north as in FITS)",
+  "max_abs_error_jy_per_beam": 7.915190632845626e-05,
+  "max_rel_error_where_abs_S_ge_1mJy": 0.00015185154923248953,
+  "note": "averaging 2x2 lowers the peak: grid max 0.5685 vs cutout max 0.7067 Jy/beam"
+ },
+ "rev": 2,
+ "sgr_a_star": {
+  "claim": "positional consistency at the image's resolution; not an absolute astrometric accuracy measurement",
+  "header_frame": "FK5, equinox J2000 (EQUINOX=2000, no RADESYS)",
+  "peak_fk5": [
+   266.4167492,
+   -29.0078097
+  ],
+  "peak_jy_per_beam_native": 0.7066638163374066,
+  "peak_pixel_0based": [
+   1010,
+   529
+  ],
+  "reference": {
+   "fk5_j2000": [
+    266.4168246,
+    -29.0078196
+   ],
+   "fk5_minus_icrs_numeric_arcsec": [
+    0.025,
+    0.0193
+   ],
+   "icrs": [
+    266.4168166,
+    -29.007825
+   ],
+   "proper_motion": "none applied",
+   "source": "SIMBAD NAME Sgr A*, ICRS ep=J2000, bibcode 2011AJ....142...35P (Petrov et al. 2011)"
+  },
+  "reference_pixel_0based_native": [
+   1009.293,
+   529.39
+  ],
+  "rev1_reference_note": {
+   "difference_from_reference_fk5_arcsec": 0.051,
+   "difference_if_frames_ignored_arcsec": 0.083,
+   "provenance": "Reid et al. 1999 reference position, epoch 1996.25 (GPT R1); rev 1 called it Petrov's",
+   "rev1_separation_arcsec": 0.277,
+   "value": "17h45m40.0409s -29d00m28.118s (FK5 J2000)"
+  },
+  "separation_arcsec": 0.24,
+  "separation_in_native_pixels": 0.218,
+  "subpixel_offset": [
+   -0.491,
+   0.422
+  ]
+ },
+ "values_jy_per_beam": {
+  "finite_fraction": 1.0,
+  "max": 0.7066638163374066,
+  "min": -0.000977654281449688,
+  "negative_fraction": 0.3165604945799433,
+  "percentiles": {
+   "0.1": -0.0007289776236216036,
+   "1": -0.0006159541378720966,
+   "25": -8.570369106900358e-05,
+   "5": -0.0003823450739489211,
+   "50": 0.0002810859404413114,
+   "75": 0.0015651047364313563,
+   "95": 0.008616489790310461,
+   "99": 0.03519917301845097,
+   "99.9": 0.12139783410618782,
+   "99.99": 0.16003826160620482
+  }
+ },
+ "versions": {
+  "astropy": "8.0.3",
+  "libwebp": "1.6.0",
+  "numpy": "2.5.3",
+  "pillow": "13.0.0",
+  "python": "3.13.18"
+ }
+}

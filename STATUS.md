@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 7 Dec 2026
 
+## 7 Dec (see commit time) — **SIGNALS §12A: GPT review of rev 1 filed; assessment rev 2 frozen for GPT's focused recheck** (docs only; branch `signals-radioastro-assess`)
+- GPT: feasibility PASS; REVISE R1–R3 plus text corrections; D1–D12 still its recommendations. Review and zip filed unchanged (`b0e8e185…c2de`; `c76765cc…e1aa`, 10/10 MANIFEST).
+- R1: the rev 1 Sgr A* reference was an older position (Reid et al. 1999, epoch 1996.25) misattributed to Petrov; rev 2 pins SIMBAD's ICRS position citing Petrov et al. 2011, transforms it to the header's FK5 J2000 frame, recomputes **0.24″** (a consistency check, not an accuracy measurement); the label uses the same position.
+- R2: averaged 818 × 818 mapping (x = 2u + 0.5, y = 2(817 − v) + 0.5; CRPIX (577, −84); native row/column 1,636 omitted), fixtures with failing controls; containing-cell readout from the verified raster (`950de363…26c6`); outward-rounded encoding bins.
+- R3: 20 s end-to-end deadline; fatal failures vs the allowed readout-disabled state; lifecycle; `SOURCE.json` build-only; two runtime files.
+- No new download; trial files byte-identical. Script rev 2 and `gc-assessment-results-rev2.json`; rev 1 output kept. Checklist rev 81.
+
 ## 7 Dec (see commit time) — **SIGNALS §12A radio astronomy: assessment rev 1 frozen for GPT's review** (docs only; branch `signals-radioastro-assess`)
 - Chad's go: bounded docs-only assessment (MeerKAT preferred; rights of the actual product; no account, enquiry, build, production or hub work). Then his download go.
 - Product: SARAO MeerKAT 1.28 GHz Galactic Centre mosaic v1.0 (Heywood et al. 2022; DOI 10.48479/fyst-hj47), **CC BY-NC 4.0 on its own release page**, anonymous public DOI repository (the account-based SARAO archive not used).

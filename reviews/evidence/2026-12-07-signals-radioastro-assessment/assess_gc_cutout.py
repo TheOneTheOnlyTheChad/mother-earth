@@ -8,6 +8,12 @@ Inputs (Mac `_source-data/signals-radioastro/`, never committed):
   gc-stokesI-header-0-28799.bin  first 28,800 B of MeerKAT_Galactic_Centre_1284MHz-StokesI.fits
   gc-stokesI-cutout.bin          1637 x 1637 big-endian float64 rows, x0=3919, y0=5434 (0-based)
 Usage: python3 assess_gc_cutout.py <source_dir> <out_dir>
+
+Rev 2 (7 Dec 2026, GPT R1-R2): Sgr A* reference pinned to the SIMBAD ICRS position citing Petrov et al. 2011
+and transformed into the header frame (FK5, equinox J2000) before comparison; averaged 818 x 818 display
+geometry, canonical raster hash, outward-rounded readout intervals and coordinate fixtures with failing
+controls. Rev 1 is at commit 6f01b63 (its output gc-assessment-results.json is kept unchanged).
+Writes gc-assessment-results-rev2.json.
 """
 import hashlib, json, math, sys, zlib, io, os
 import numpy as np
@@ -85,19 +91,35 @@ sig = np.array(sig)
 R["indicative_floor"] = {"method": "1.4826*MAD in 64x64-pixel boxes; Claude's measurement, not a published noise; the image is deconvolution-limited (paper sec 3.1)",
                          "boxes": int(sig.size), "min_jy_per_beam": float(sig.min()), "p10_jy_per_beam": float(np.percentile(sig, 10)), "median_jy_per_beam": float(np.median(sig))}
 
-# ---- Sgr A* peak: brightest pixel, 3x3 quadratic sub-pixel refinement, compared with the VLBA position the paper uses (Petrov et al. 2011)
+# ---- Sgr A* positional consistency check (rev 2, GPT R1)
+# Header frame: EQUINOX = 2000 and no RADESYS card, so by the FITS WCS standard the frame is FK5 with equinox J2000.
+# Reference: SIMBAD "NAME Sgr A*" basic data, ICRS (ep=J2000) 17 45 40.03599 -29 00 28.1699, bibcode 2011AJ....142...35P
+# (Petrov et al. 2011, VGaPS); read 2026-12-07T13:06:41Z (page sha256 e57f8582...4f8a). Transformed ICRS -> FK5(J2000)
+# with astropy; no proper motion applied (none is sourced here). This is a consistency check at the image's
+# resolution, not an astrometric-accuracy measurement: the peak is a separable 3-point parabola, no 2-D fit or uncertainty model.
 iy, ix = np.unravel_index(np.argmax(a), a.shape)
 def q(m1, m0, p1):
     d = m1 - 2 * m0 + p1
     return 0.0 if d == 0 else 0.5 * (m1 - p1) / d
 dx = q(a[iy, ix - 1], a[iy, ix], a[iy, ix + 1]); dy = q(a[iy - 1, ix], a[iy, ix], a[iy + 1, ix])
-pk = w.pixel_to_world(ix + dx, iy + dy)
-VLBA = SkyCoord("17h45m40.0409s", "-29d00m28.118s", frame="fk5")  # value to be cross-checked in review (Claude's reference value)
-sep = pk.separation(VLBA).arcsec
-R["sgr_a_star"] = {"peak_jy_per_beam": float(a[iy, ix]), "peak_pixel_0based": [int(ix), int(iy)], "subpixel_offset": [round(dx, 3), round(dy, 3)],
-                   "peak_fk5": [round(pk.ra.deg, 6), round(pk.dec.deg, 6)],
-                   "reference_vlba_fk5": [round(VLBA.ra.deg, 6), round(VLBA.dec.deg, 6)], "separation_arcsec": round(sep, 3),
-                   "dynamic_range_peak_over_floor_min": round(float(a[iy, ix]) / float(sig.min()), 1)}
+FRAME = "fk5"
+REF_ICRS = SkyCoord("17h45m40.03599s", "-29d00m28.1699s", frame="icrs")
+REF = REF_ICRS.transform_to("fk5")  # FK5, equinox J2000 (astropy default)
+pk = w.pixel_to_world(ix + dx, iy + dy)  # astropy reads RA---TAN/DEC--TAN + EQUINOX 2000 as FK5
+assert pk.frame.name == FRAME
+sep = pk.separation(REF).arcsec
+OLD = SkyCoord("17h45m40.0409s", "-29d00m28.118s", frame="fk5")  # rev 1 input: Reid et al. 1999 reference position (epoch 1996.25), wrongly attributed to Petrov in rev 1
+rx, ry = w.world_to_pixel(REF)
+R["sgr_a_star"] = {"peak_jy_per_beam_native": float(a[iy, ix]), "peak_pixel_0based": [int(ix), int(iy)], "subpixel_offset": [round(dx, 3), round(dy, 3)],
+                   "header_frame": "FK5, equinox J2000 (EQUINOX=2000, no RADESYS)", "peak_fk5": [round(pk.ra.deg, 7), round(pk.dec.deg, 7)],
+                   "reference": {"source": "SIMBAD NAME Sgr A*, ICRS ep=J2000, bibcode 2011AJ....142...35P (Petrov et al. 2011)", "icrs": [round(REF_ICRS.ra.deg, 7), round(REF_ICRS.dec.deg, 7)],
+                                 "fk5_j2000": [round(REF.ra.deg, 7), round(REF.dec.deg, 7)], "fk5_minus_icrs_numeric_arcsec": [round((REF.ra.deg - REF_ICRS.ra.deg) * 3600 * math.cos(math.radians(REF.dec.deg)), 4), round((REF.dec.deg - REF_ICRS.dec.deg) * 3600, 4)],
+                                 "proper_motion": "none applied"},
+                   "reference_pixel_0based_native": [round(float(rx), 3), round(float(ry), 3)],
+                   "separation_arcsec": round(sep, 3), "separation_in_native_pixels": round(sep / pix_arcsec, 3),
+                   "rev1_reference_note": {"value": "17h45m40.0409s -29d00m28.118s (FK5 J2000)", "provenance": "Reid et al. 1999 reference position, epoch 1996.25 (GPT R1); rev 1 called it Petrov's", "rev1_separation_arcsec": 0.277,
+                                           "difference_from_reference_fk5_arcsec": round(OLD.separation(REF).arcsec, 3), "difference_if_frames_ignored_arcsec": round(SkyCoord(OLD.ra, OLD.dec, frame="icrs").separation(REF_ICRS).arcsec, 3)},
+                   "claim": "positional consistency at the image's resolution; not an absolute astrometric accuracy measurement"}
 
 # ---- physical scale (derived, labelled): 0.5 deg at the paper's 8.2 kpc
 R["derived"] = {"wavelength_cm_at_1.284GHz": round(29979245800 / cards["CRVAL3"], 2),
@@ -161,6 +183,76 @@ R["readout_trial"] = {"grid": "2x2 mean of the cutout (818 x 818, 2.2 arcsec pix
                       "abs_error_p99_jy_per_beam": float(np.percentile(err, 99)),
                       "note": "averaging 2x2 lowers the peak: grid max %.4f vs cutout max %.4f Jy/beam" % (float(g.max()), float(a.max()))}
 
+# ---- averaged 818 x 818 display geometry (rev 2, GPT R2)
+# The display is the 2x2 mean of native rows/cols 0..1635; native row 1636 and column 1636 are omitted. Rows are reversed
+# for display (v = 0 at the top). Displayed pixel centre (u, v), zero-based, maps to native cutout centre
+#   x = 2u + 0.5,  y = 2(817 - v) + 0.5
+# Equivalent unflipped averaged-grid WCS: CDELT doubled, CRPIX(1-based) = ((CRPIX_native_cutout + 0.5) / 2).
+M = 818
+wa = WCS(naxis=2)
+wa.wcs.ctype = list(w.wcs.ctype); wa.wcs.crval = list(w.wcs.crval)
+wa.wcs.crpix = [(w.wcs.crpix[0] + 0.5) / 2, (w.wcs.crpix[1] + 0.5) / 2]
+wa.wcs.cdelt = [2 * w.wcs.cdelt[0], 2 * w.wcs.cdelt[1]]; wa.wcs.equinox = 2000.0
+def disp_world(u_, v_):  # route A: averaged WCS, row reversal
+    return wa.pixel_to_world(u_, (M - 1) - v_)
+def disp_world_via_native(u_, v_):  # route B: native WCS at the mapped native centre
+    return w.pixel_to_world(2 * u_ + 0.5, 2 * ((M - 1) - v_) + 0.5)
+fix = {"top_left": (0, 0), "top_right": (M - 1, 0), "bottom_left": (0, M - 1), "bottom_right": (M - 1, M - 1),
+       "top_mid": ((M - 1) / 2, 0), "bottom_mid": ((M - 1) / 2, M - 1), "left_mid": (0, (M - 1) / 2), "right_mid": (M - 1, (M - 1) / 2),
+       "centre": ((M - 1) / 2, (M - 1) / 2)}
+ux, uy = wa.world_to_pixel(REF); fix["sgr_a_star_reference"] = (float(ux), float((M - 1) - uy))
+fixtures, worst = {}, 0.0
+for k_, (u_, v_) in fix.items():
+    A_, B_ = disp_world(u_, v_), disp_world_via_native(u_, v_)
+    d_ = A_.separation(B_).arcsec; worst = max(worst, d_)
+    g_ = A_.galactic
+    fixtures[k_] = {"u": round(u_, 3), "v": round(v_, 3), "fk5": [round(A_.ra.deg, 7), round(A_.dec.deg, 7)],
+                    "galactic": [round(g_.l.wrap_at(180 * u.deg).deg, 6), round(g_.b.deg, 6)], "route_agreement_arcsec": round(d_, 6)}
+assert worst < 1e-6
+# failing controls: a wrong half-pixel origin (x = 2u) and a missing row reversal must be detected (> 0.1 arcsec tolerance)
+ctrl_origin = max(w.pixel_to_world(2 * u_, 2 * ((M - 1) - v_)).separation(disp_world(u_, v_)).arcsec for (u_, v_) in fix.values())
+ctrl_flip = max(wa.pixel_to_world(u_, v_).separation(disp_world(u_, v_)).arcsec for (u_, v_) in fix.values() if v_ != (M - 1) / 2)
+assert ctrl_origin > 0.1 and ctrl_flip > 0.1
+ret_side = (2 * M) * abs(cards["CDELT2"])
+R["display_geometry_818"] = {"source_rows_cols_used": "0..1635 (native row 1636 and column 1636 omitted)", "cell_arcsec": round(2 * pix_arcsec, 4),
+    "mapping": "x = 2u + 0.5, y = 2(817 - v) + 0.5 (zero-based centres; v = 0 at the top)", "pixel_edges": "displayed cell (u, v) spans native x 2u-0.5..2u+1.5 and y 2(817-v)-0.5..2(817-v)+1.5",
+    "averaged_wcs_unflipped": {"crpix_1based": [wa.wcs.crpix[0], wa.wcs.crpix[1]], "cdelt": [wa.wcs.cdelt[0], wa.wcs.cdelt[1]], "crval": [wa.wcs.crval[0], wa.wcs.crval[1]]},
+    "retained_side_deg": round(ret_side, 5), "native_cutout_side_deg": round(N * abs(cards["CDELT2"]), 5),
+    "retained_centre_fk5": fixtures["centre"]["fk5"], "retained_centre_galactic": fixtures["centre"]["galactic"],
+    "fixtures": fixtures, "route_agreement_max_arcsec": worst,
+    "failing_controls_arcsec": {"wrong_half_pixel_origin_x_eq_2u": round(ctrl_origin, 3), "missing_row_reversal": round(ctrl_flip, 3)},
+    "sgr_a_star_label_display_uv": [round(fix["sgr_a_star_reference"][0], 3), round(fix["sgr_a_star_reference"][1], 3)],
+    "native_vs_averaged_peak_jy_per_beam": [float(a.max()), float(g.max())]}
+
+# ---- canonical decoded raster (rev 2, GPT R2): one 8-bit grey channel, 818 x 818, rows top to bottom (display order),
+# no colour management; hash of the 669,124 raw bytes. The WebP byte hash remains the independent integrity gate.
+canon = half8.tobytes()
+dec = np.asarray(Image.open(os.path.join(OUT, "trial-display-818-gray-lossless.webp")).convert("L")).tobytes()
+R["canonical_raster_818"] = {"layout": "uint8 grey, 818 x 818, row-major, rows top (north) to bottom", "bytes": len(canon), "sha256": hashlib.sha256(canon).hexdigest(),
+                             "pillow_webp_decode_equal": dec == canon}
+
+# ---- readout lookup and printed intervals (rev 2, GPT R2): containing cell of the unscaled verified raster
+# (cell = floor(display coordinate) in CSS-independent image pixels); the interval is the 8-bit encoding bin of the
+# 2x2 mean, not noise or measurement uncertainty. Endpoints printed outward at 3 significant figures in mJy/beam.
+def out_fmt(x, up):
+    if x == 0: return 0.0
+    e = math.floor(math.log10(abs(x))) - 2
+    f = 10.0 ** e
+    return float("%.6g" % ((math.ceil(x / f) if up else math.floor(x / f)) * f))
+codes = []
+bad = 0
+for k_ in range(256):
+    lo = float(inv(max(k_ - 0.5, 0) / 255)) * 1000; hi = float(inv(min(k_ + 0.5, 255) / 255)) * 1000
+    plo, phi = out_fmt(lo, False), out_fmt(hi, True)
+    if not (plo <= lo and phi >= hi): bad += 1
+    codes.append([k_, plo, phi])
+gm = g[::-1]  # display order
+cell_ok = bool(np.all((gm * 1000 >= np.array([codes[c][1] for c in range(256)])[half8]) & (gm * 1000 <= np.array([codes[c][2] for c in range(256)])[half8])))
+R["readout_printed_intervals"] = {"rule": "containing cell (floor of image-pixel coordinate) of the verified 818 x 818 raster; bin of its 8-bit code; endpoints in mJy/beam rounded outward to 3 significant figures; sign kept",
+                                  "codes_not_containing_bin": bad, "all_818_means_inside_printed_interval": cell_ok,
+                                  "examples_mJy_per_beam": {str(c): codes[c][1:] for c in [0, 19, 34, 93, 179, 254, 255]}}
+assert bad == 0 and cell_ok
+
 # ---- coordinate grid lines for the display (sky coordinates; Galactic every 0.1 deg; FK5 every 2 arcmin of Dec)
 def poly_gal(lfix=None, bfix=None):
     s = np.linspace(-0.4, 0.4, 161)
@@ -172,5 +264,10 @@ def poly_gal(lfix=None, bfix=None):
 R["grid_lines_inside"] = {"l": {str(l): poly_gal(lfix=l) for l in [-0.2, -0.1, 0.0, 0.1, 0.2, 0.3]},
                           "b": {str(b): poly_gal(bfix=b) for b in [-0.3, -0.2, -0.1, 0.0, 0.1, 0.2]}}
 R["files"] = sizes
-json.dump(R, open(os.path.join(OUT, "gc-assessment-results.json"), "w"), indent=1, sort_keys=True)
+import PIL, platform
+from PIL import features
+import astropy
+R["versions"] = {"python": platform.python_version(), "numpy": np.__version__, "astropy": astropy.__version__, "pillow": PIL.__version__, "libwebp": features.version("webp")}
+R["rev"] = 2
+json.dump(R, open(os.path.join(OUT, "gc-assessment-results-rev2.json"), "w"), indent=1, sort_keys=True)
 print(json.dumps(R, indent=1, sort_keys=True))

@@ -1,4 +1,4 @@
-# SIGNALS section 12A, Radio astronomy: assessment and bounded proposal (rev 1, for GPT's independent review)
+# SIGNALS section 12A, Radio astronomy: assessment and bounded proposal (rev 2: GPT R1–R3 and text corrections addressed; for GPT's focused recheck)
 
 7 Dec 2026 · Claude · docs only. No build, no page or hub change, no account, no provider correspondence, no production action. Times are UTC clock readings from tool output unless labelled (SAST = UTC + 2). **Section 12B (gravitational waves) is live and separate; nothing here changes it.**
 
@@ -9,23 +9,31 @@
   - exact files, purpose and sizes before any download; no account, provider enquiry, purchase, build, production change or hub work;
   - assessment, evidence, recommendations and decisions for GPT's review, with focused checks.
 - **Download go (7 Dec):** Chad's "GO on the downloads" for the announced header (28,800 B) and a cutout of about 20 MB, capped at 25 MB.
+- **GPT's review of rev 1 (`6f01b63`, packet `a87ba748…1a4a`), relayed by Chad (7 Dec):** feasibility **PASS**; assessment **REVISE** before a preview build:
+  - **R1:** the Sgr A* reference in rev 1 was an older published position (Reid et al. 1999, epoch 1996.25), wrongly attributed to Petrov et al. 2011; pin the correct source, frame and epoch and recompute;
+  - **R2:** specify the averaged 818 × 818 raster's geometry (half-pixel offsets, omitted edge row and column, row reversal), test coordinates on it, read brightness from verified source cells with conservatively rounded ranges;
+  - **R3:** name the deadline (20 s recommended) through hashing, decoding and drawing; separate fatal image failures from the allowed image-visible/readout-disabled state; keep `SOURCE.json` out of runtime loading;
+  - plus five text corrections. D1–D12 remain GPT's recommendations; fixed stretch and caps can stay.
+  - Filed unchanged: `reviews/2026-12-07-signals-section12a-assessment-review-gpt.md` (15,416 B, `b0e8e185…c2de`, equal to the Mac copy) and `reviews/evidence/2026-12-07-signals-section12a-assessment-review-gpt/SIGNALS-SECTION12A-ASSESSMENT-REVIEW-EVIDENCE-2026-12-07.zip` (434,615 B, `c76765cc…e1aa`); all 10 MANIFEST entries matched by size and SHA-256.
+- **Rev 2 scope:** docs and assessment evidence only. **No new download** (the retained source and the rev 1 trial files are reused; the trial files are byte-identical under the rev 2 script). No build, no broad tests.
 - **Kept as they were:** ionosphere disabled (its private package untouched; GIRO/LGDC answered positively on 7 Dec, SANSA outstanding); the five hub observations uninvestigated; the OpenSky pause while Chad is away; no travel infrastructure work. The 12B G8 wording fix and the programme close-out are separate later steps.
 - **Orientation reused (Claude, 6 Dec 17:38–17:39 UTC, this thread):** main `dc3f27d`; live 155/155 with manifest_ok against the §11 manifest `e9099b0c…200c`; ionosphere paths 404; hub 0.6.25. Not repeated for this docs-only work.
 
 - **Evidence folder:** `reviews/evidence/2026-12-07-signals-radioastro-assessment/`:
-  - `assess_gc_cutout.py` (11,046 B, `d091b78c…b342`): checks the retained files' SHA-256, parses the header, measures the cutout and writes the trial derivatives and `gc-assessment-results.json` (6,827 B, `9ec4a51f…8455`). Two runs: identical outputs.
+  - `assess_gc_cutout.py` **rev 2** (19,275 B, `19427f4d…346b`): checks the retained files' SHA-256, parses the header, measures the cutout, writes the trial derivatives and `gc-assessment-results-rev2.json` (11,699 B, `bc63db8b…e480`). Two rev 2 runs: identical results JSON and trial files; the trial files are also byte-identical to rev 1's. Rev 1 of the script is at commit `6f01b63` (11,046 B, `d091b78c…b342`).
+  - `gc-assessment-results.json` (6,827 B, `9ec4a51f…8455`): **rev 1 output, kept unchanged** (its Sgr A* block uses the misattributed reference; superseded by rev 2).
   - `source-discovery-2026-12-07.json` (3,276 B, `d9a99ece…08b1`): release pages, hashes, licence sentences, HEAD results, MALS finding.
   - `acquisition-and-retrieval.json` (2,308 B, `69611370…97e8`): the byte ranges, passes, times and hashes.
-- **Mac review packet (not in the repo):** `~/Documents/Mother Earth/_review/2026-12-07-signals-radioastro-assessment/` holds this document and the trial images (818 and 1,637 greyscale, inferno, lossy) for GPT to look at.
+- **Mac review packet (not in the repo):** `~/Documents/Mother Earth/_review/2026-12-07-signals-radioastro-assessment/` holds rev 1 and the trial images (818 and 1,637 greyscale, inferno, lossy) as filed; rev 2 is in `_review/2026-12-07-signals-radioastro-assessment-rev2/`.
 
 ## 0. Bottom line
 
 - **Feasible, recommended:** a single pinned display derivative of the **SARAO MeerKAT 1.28 GHz Galactic Centre mosaic** (Heywood et al. 2022; data release DOI `10.48479/fyst-hj47`, v1.0, issued 10 Jan 2022), cut to a 0.5° × 0.5° square around Sgr A* and the Radio Arc.
-- **It is a continuum image, not a spectrum.** It shows total-intensity (Stokes I) brightness in **Jy/beam** across the whole L band (856–1712 MHz; reference frequency 1,283.9 MHz in the header), at **4″ resolution** (circular restoring beam), on **1.1″ pixels**. It does not resolve frequency.
+- **It is a continuum image, not a spectrum.** It is a full-band **multi-frequency-synthesis** total-intensity (Stokes I) image at the nominal reference frequency **1.284 GHz**, made from L-band observations (receiver span 856–1712 MHz, with flagged channels removed by the authors), brightness in **Jy/beam**, native restoring beam **4″**, **1.1″ pixels**. It does not resolve frequency.
 - **Rights:** the release page itself licenses the products under **CC BY-NC 4.0**, asks users to cite Heywood et al. (2022) and to include the standard MeerKAT acknowledgement. Downloads were anonymous from SARAO's public DOI repository (`archive-gw-1.kat.ac.za/public/repository/…`). **The licence is a property of the released product, not inferred from archive access.** The SARAO archive account route in the spec is not needed and was not used.
 - **No imaging pipeline:** the product is already calibrated, imaged, primary-beam corrected, mosaicked and astrometrically corrected by its authors. Mother Earth's processing is a crop (byte ranges of the released file), a fixed, declared brightness stretch, an optional 2 × 2 average and an 8-bit encoding.
-- **Measured (§4):** the cutout has no blank pixels; brightness runs from −0.98 mJy/beam to **0.707 Jy/beam** (Sgr A*); the brightest pixel lies **0.28″** from a reference VLBA position of Sgr A* (well inside one 1.1″ pixel); 32% of pixels are negative (sidelobe and missing-spacing bowls, §3.4).
-- **Proposed:** one lazy panel (Open → one WebP image with a labelled colour bar, beam and scale markers, an optional coordinate grid, one Sgr A* label, and a value readout shown as a range), plus static text and a facts table that say the same without the image. First Open about **190–210 kB** with the recommended 818-pixel lossless WebP (§6, D4).
+- **Measured (§4):** the cutout has no blank pixels; brightness runs from −0.98 mJy/beam to **0.707 Jy/beam** at the native resolution (Sgr A*; 0.568 after the 2 × 2 average); the brightest pixel lies **0.24″** (0.22 native pixel) from the SIMBAD position citing Petrov et al. 2011, transformed into the header's FK5 J2000 frame: a positional consistency check at the image's resolution (rev 2, R1); 32% of pixels are negative (sidelobe and missing-spacing bowls, §3.4).
+- **Proposed:** one lazy panel (Open → one WebP image with a labelled colour bar, beam and scale markers, an optional coordinate grid, one Sgr A* label, and a value readout shown as a range), plus static text and a facts table that say the same without the image. First Open **two files** (module and image), about **201 kB** with the recommended 818-pixel lossless WebP (§6, D4); a 20 s end-to-end deadline (§6.4).
 - **Not chosen now:** a resolved spectrum. The only ready-made MeerKAT spectra found (MALS DR3 21-cm spectra) state no licence on their releases page, so reuse is not established (§7). The spectral-index map (a fit across sub-bands, not a spectrum) is a separate 1.1 GB product, deferred.
 
 ## 1. What was done, by evidence level
@@ -84,7 +92,7 @@ Record: `reviews/evidence/2026-12-07-signals-radioastro-assessment/source-discov
 - **Astrometry:** early-commissioning timing and calibrator-position errors; the authors applied the median offsets against VLA images (R.A. −1.16″, Dec +0.53″) to the headers, noting sub-pixel errors may remain.
 - **Their own display:** a dual colour scheme (linear grey for faint, square-root heat map for bright) for the full mosaic. Mother Earth's proposed scale is different and declared (§5).
 
-## 4. What the measurements are (from `gc-assessment-results.json`)
+## 4. What the measurements are (from `gc-assessment-results-rev2.json`; §4.1–§4.2 and §4.4 unchanged from rev 1)
 
 ### 4.1 Header (parsed from the retained bytes)
 
@@ -94,9 +102,10 @@ Record: `reviews/evidence/2026-12-07-signals-radioastro-assessment/source-discov
 | `CTYPE1/2`, `EQUINOX` | `RA---TAN`, `DEC--TAN`, 2000 | gnomonic projection in J2000 equatorial coordinates |
 | `CRVAL1/2`, `CRPIX1/2` | 266.366790598°, −29.2213778092°; 5,072.5, 5,265.5 | projection centre (astrometric correction already applied by the authors) |
 | `CDELT1/2` | −0.000305556°, +0.000305556° | 1.1″ pixels; RA increases to the left |
-| `CRVAL3`, `CDELT3`, `CUNIT3` | 1,283,895,507.8 Hz; 856,000,000 Hz; Hz | reference frequency and the band's width (the image is a full-band average, not a channel) |
+| `CRVAL3`, `CDELT3`, `CUNIT3` | 1,283,895,507.8 Hz; 856,000,000 Hz; Hz | nominal reference frequency; `CDELT3` equals the nominal receiver span, but is not proof of the effective processed bandwidth (flagging and multi-frequency-synthesis weighting are the authors'; rev 2 wording) |
 | `BMAJ`, `BMIN`, `BPA` | 0.0011111° (4.0″), 4.0″, 0° | circular restoring beam |
 | `TELESCOP`, `BUNIT` | MeerKAT, `JY/BEAM` | |
+| (no `RADESYS`) | — | with `EQUINOX = 2000` and no `RADESYS`, the FITS WCS default frame is **FK5, equinox J2000** (rev 2, R1) |
 
 ### 4.2 The cutout
 
@@ -105,11 +114,15 @@ Record: `reviews/evidence/2026-12-07-signals-radioastro-assessment/source-discov
 - **Indicative floor (Claude's measurement, not a published noise):** 1.4826 × median absolute deviation in 64 × 64-pixel boxes: quietest box 26 µJy/beam, 10th percentile 51 µJy/beam, median 205 µJy/beam. Because the image is deconvolution-limited and the region is full of emission, this is not a thermal noise and will not be quoted as "the noise" on the page.
 - **Beam sampling:** 3.64 pixels per beam FWHM at full resolution; 1.82 after a 2 × 2 average.
 
-### 4.3 Sgr A* check (astrometry and brightness)
+### 4.3 Sgr A* positional consistency check (rev 2, GPT R1)
 
-- Brightest pixel (0-based x 1,010, y 529 in the cutout; x 4,929, y 5,963 in the full image), with a 3 × 3 quadratic sub-pixel refinement: RA 266.416749°, Dec −29.007810°.
-- Reference: the VLBA position of Sgr A* that the paper compares with (Petrov et al. 2011), entered in the script as 17h45m40.0409s −29°00′28.118″ (J2000). **This reference value is Claude's and needs GPT's cross-check against the catalogue.** Separation **0.28″**, a quarter of a pixel, consistent with the authors' corrected astrometry.
-- Peak brightness 0.707 Jy/beam at 4″ resolution (a property of this image, not a flux density of Sgr A*; Sgr A* is variable and its surroundings are blended within the beam).
+- **Reference:** the SIMBAD basic-data position of "NAME Sgr A*", **ICRS (ep = J2000) 17h45m40.03599s −29°00′28.1699″**, which SIMBAD attributes to **2011AJ....142...35P (Petrov et al. 2011, VGaPS)**, read in the browser pane 7 Dec 13:06:41 UTC (page 28,359 B, `e57f8582…4f8a`). Petrov's full catalogue is electronic; the SIMBAD record is the pinned value.
+- **Frame:** the image header's frame is FK5, equinox J2000 (§4.1). The ICRS reference is transformed to FK5 J2000 with Astropy before comparison (+0.025″ in RA·cos δ, +0.019″ in Dec). **No proper motion is applied**; none is sourced here, and the image combines May–July 2018 data.
+- **Peak:** brightest native pixel (0-based x 1,010, y 529 in the cutout; x 4,929, y 5,963 in the full image), separable three-point parabolic refinement: RA 266.4167492°, Dec −29.0078097° (FK5 J2000).
+- **Result:** separation **0.24″ = 0.22 native pixel**. This is a consistency check at the image's resolution (4″ beam, 1.1″ pixels), **not** an absolute astrometric accuracy measurement: the peak estimate is not a two-dimensional fit with an uncertainty model, and the authors note residual sub-pixel astrometric limits.
+- **Rev 1 correction:** rev 1 used 17h45m40.0409s −29°00′28.118″, which GPT identified as an older published reference position (Reid et al. 1999, epoch 1996.25), and wrongly called it Petrov's. It differs from the pinned reference by 0.051″ frame-aware (0.083″ if FK5 and ICRS are treated as one frame). Rev 1's 0.277″ followed that input.
+- **Label:** the proposed Sgr A* label uses this same FK5-transformed reference (§6.3a).
+- **Brightness:** 0.707 Jy/beam native, 0.568 Jy/beam after the 2 × 2 average; neither is an integrated flux density of Sgr A* (variable source, surroundings blended within the beam).
 
 ### 4.4 Derived numbers (labelled as derived on the page)
 
@@ -119,20 +132,20 @@ Record: `reviews/evidence/2026-12-07-signals-radioastro-assessment/source-discov
 ## 5. Processing (proposed; all in `assess_gc_cutout.py` and, later, a builder)
 
 1. **Crop** by byte ranges (§2). No resampling of the native grid; north up, east left (FITS row 0 is south, so rows are flipped for display only).
-2. **Fixed brightness stretch (not data-adaptive per view):** t = asinh((S − S_min)/s) / asinh((S_max − S_min)/s) with **S_min = −1 mJy/beam, S_max = 0.71 Jy/beam, s = 2 mJy/beam**; no pixel is clipped in this cutout. Colour-bar ticks at −1, 0, 1, 3, 10, 30, 100, 300 and 700 mJy/beam, at the stretch positions the script prints. The stretch is non-linear: the colour bar is the scale, and the page says so.
-3. **Optional 2 × 2 mean** (818 × 818, 2.2″ pixels): halves the pixel count; it lowers the brightest value (Sgr A* 0.568 vs 0.707 Jy/beam on the averaged grid) and the readout must say "2 × 2 average".
-4. **8-bit encoding** in a **lossless** WebP so that the displayed level can be inverted exactly (§6.3). Greyscale by default; a colour map is a decision (D5).
-5. **Reproducibility:** two runs gave byte-identical results JSON and trial files (numpy, astropy 8.0.3, Pillow 13.0.0).
+2. **Fixed brightness stretch (not data-adaptive per view):** t = asinh((S − S_min)/s) / asinh((S_max − S_min)/s) with **S_min = −1 mJy/beam, S_max = 0.71 Jy/beam, s = 2 mJy/beam**; no native pixel is clipped in this cutout. Colour-bar ticks at −1, 0, 1, 3, 10, 30, 100, 300 and 700 mJy/beam, at the stretch positions the script prints. The stretch is non-linear: the colour bar is the scale, and the page says so.
+3. **2 × 2 mean** of native rows and columns 0–1,635 (818 × 818, 2.2″ cells), computed on linear intensity before the stretch. It **roughly quarters the pixel count** (rev 2 wording), omits native row 1,636 and column 1,636, and lowers the brightest value (Sgr A* 0.568 vs 0.707 Jy/beam). The page says "native restoring beam 4″; display averaged to 2.2″ cells", not that averaging preserves the point response.
+4. **8-bit encoding** in a **lossless** WebP so that the displayed level can be inverted to its encoding bin (§6.3). Greyscale by default; colour is D5.
+5. **Reproducibility:** two rev 2 runs gave byte-identical results JSON and trial files (Python 3.13.18, numpy 2.5.3, astropy 8.0.3, Pillow 13.0.0, **libwebp 1.6.0**); the builder will record the same versions.
 
 ## 6. Display contract (proposed, for decisions)
 
 ### 6.1 What is shown (one 12A panel, loaded only on Open)
 
-- **Static (always, no image):** what MeerKAT is and where it is (the Karoo, Northern Cape; a terrestrial instrument site, kept separate from the sky position); what the image shows; telescope, survey, observation period (May–July 2018), band (856–1712 MHz), reference frequency, beam (4″), pixel, units (Jy/beam explained in one line), sky centre (RA/Dec and l/b), the 0.5° field and its derived 72 pc width, the processing steps, the limitations (§3.4) and the credit block. A facts table carries the same numbers.
+- **Static (always, no image):** what MeerKAT is and where it is (the Karoo, Northern Cape; a terrestrial instrument site, kept separate from the sky position); what the image shows; telescope, survey, observation period (May–July 2018), band (856–1712 MHz), reference frequency, beam (4″), pixel, units (Jy/beam explained in one line), sky centre (RA/Dec and l/b), the 0.5° field and its derived 72 pc width, the processing steps, the limitations (§3.4) and the credit block. A facts table carries the same numbers; if it gives the Sgr A* brightness, it gives both 0.707 Jy/beam (native) and 0.568 Jy/beam (2 × 2 average) and says neither is an integrated flux density.
 - **On Open:** the image (default greyscale), a labelled colour bar in mJy/beam with the stretch named, a 4″ beam circle and a 1′ scale bar, a one-line caption ("Historical image from 2018 observations; not live; brightness in Jy/beam at 1.28 GHz averaged over 856–1712 MHz"), and:
-  - **Readout** on pointer, touch or keyboard crosshair: RA/Dec (J2000), Galactic l/b, and brightness shown **as the range of its display level** (for example "0.098–0.101 Jy/beam"), with "2 × 2 average" if D4 picks the averaged image.
+  - **Readout** on pointer, touch or keyboard crosshair: RA/Dec (FK5 J2000), Galactic l/b, and brightness shown as **the 8-bit encoding bin of the 2 × 2 mean** (for example "98.1 to 101 mJy/beam, encoding range of the 2 × 2 mean"), not as noise or measurement uncertainty (§6.3).
   - **Coordinate grid** toggle (off by default): Galactic lines every 0.1° (labelled), computed in the module from the header's projection.
-  - **One label: Sgr A\*,** at the cited VLBA position (§4.3), off with the grid toggle. Other names (Radio Arc, Sgr A East, filaments) are left out of the first chunk rather than placed without a cited position.
+  - **One label: Sgr A\*,** at the pinned SIMBAD/Petrov reference transformed to FK5 J2000 (§4.3), placed through the §6.3a mapping, off with the grid toggle. Other names (Radio Arc, Sgr A East, filaments) are left out of the first chunk rather than placed without a cited position.
 - **Never:** a terrestrial map marker for the sky field; "live", "now" or "telescope feed"; sound from this image; any claim that colour means a frequency.
 
 ### 6.2 Separation rules
@@ -141,9 +154,10 @@ Record: `reviews/evidence/2026-12-07-signals-radioastro-assessment/source-discov
 - Measured values (from the FITS) vs derived numbers (wavelength, parsec width) vs Mother Earth's processing (crop, stretch, average, encoding) are labelled as such.
 - The indicative floor is not presented as noise; the dynamic-range figure is not shown.
 
-### 6.3 Readout precision (from `readout_from_display_8bit`)
+### 6.3 Readout (rev 2, GPT R2)
 
-The lossless 8-bit level is inverted through the fixed stretch to a bin:
+- **Lookup:** the containing cell (floor of the image-pixel coordinate, in the 818 × 818 raster's own pixels, independent of CSS scaling) of the **unscaled verified raster**; never a bilinearly resampled canvas or CSS pixel.
+- **What is printed:** the 8-bit code's **encoding bin**, inverted through the fixed stretch, in mJy/beam, endpoints **rounded outward to 3 significant figures** and signed. Checked for all 256 codes (0 fail) and for all 669,124 averaged values (each lies inside its printed interval). Examples (mJy/beam): code 19 → −0.0108 to 0.0471; 34 → 0.947 to 1.03; 93 → 9.73 to 10.1; 179 → 98.1 to 101; 254 → 683 to 701; 255 → 700 to 711.
 
 | Brightness (Jy/beam) | Bin width | Relative |
 |---|---|---|
@@ -153,15 +167,29 @@ The lossless 8-bit level is inverted through the fixed stretch to a bin:
 | 0.1 | 2.6 mJy/beam | 2.6% |
 | 0.7 | 18 mJy/beam | 2.5% |
 
-- This is coarser than the data's own precision but adds no bytes. An exact readout grid (int16 asinh code at 818 × 818, zlib) measured **1,268,113 B** (errors ≤ 79 µJy/beam absolute, ≤ 0.015% where |S| ≥ 1 mJy/beam) and is **not recommended** for the first chunk.
-- **Guard (proposed):** the module pins the SHA-256 of the decoded 8-bit raster (from the builder). If the browser's decode does not reproduce it (colour management, a lossy fallback), the readout is disabled with a stated reason while the image still shows.
+- These are encoding intervals, not measurement-confidence intervals.
+- **Canonical raster (verification layout):** one 8-bit grey channel, 818 × 818, row-major, rows top (north) to bottom, no colour management: 669,124 B, SHA-256 **`950de363…26c6`** (Pillow decode of the lossless WebP equal; GPT independently matched it with macOS ImageIO). The browser extracts one channel (R) from `getImageData` of an opaque, unscaled draw and hashes it; the WebP's byte hash remains the independent integrity gate (§6.4).
+- **Not recommended:** a higher-precision quantised readout grid (int16 asinh code, zlib), 1,268,113 B, with a non-zero encoding error (≤ 79 µJy/beam absolute; ≤ 0.015% where |S| ≥ 1 mJy/beam).
 
-### 6.4 Data, loading and failure contract (the established module contract, as in sections 6–12B)
+### 6.3a Display geometry of the averaged raster (rev 2, GPT R2)
 
-- **Assets:** `signals-radioastro.js` (SRI-pinned via the existing loader); `assets/signals/radioastro/gc-mk-1284-<variant>.webp`; `assets/signals/radioastro/SOURCE.json` (provenance, ranges, hashes, stretch, credit; not fetched at runtime unless the build needs it, D9).
-- **Per asset:** capped read; exact byte length and SHA-256 equal to the module's pins **before** decode; `createImageBitmap` from a Blob; width and height equal to the pin; decoded-raster hash for the readout (§6.3).
-- **Gate:** reveal only after a hidden build and draw succeed within the deadline and generation; otherwise one stated, retryable error and the static text stays. No partial or ready-looking empty frame. Generation token, abort on close, one Open at a time, pause rendering when hidden, reduced motion respected (nothing animates).
-- **Nothing calls SARAO at runtime.** No hub change, collector or poller.
+- **Mapping (zero-based pixel centres; v = 0 at the top):** displayed (u, v) ↔ native cutout **x = 2u + 0.5, y = 2(817 − v) + 0.5**. A displayed cell spans native x 2u − 0.5 to 2u + 1.5 and y 2(817 − v) − 0.5 to 2(817 − v) + 1.5; grid lines and markers use this edge convention. The 1,637-pixel WCS is never stretched across the 818-pixel image.
+- **Equivalent unflipped averaged-grid WCS:** CDELT −0.000611112°, +0.000611112°; CRPIX (1-based) **(577, −84)**; CRVAL as the header; then row reversal for display.
+- **Retained field:** 0.49989° on a side (native cutout 0.50019°), centre RA 266.4837334°, Dec −28.9197463° = l 0.0499°, b −0.0503°. "About 0.5°, about 72 pc" stays.
+- **Fixtures** (`display_geometry_818.fixtures`): four corners, four edge mid-points, centre and the Sgr A* label (u 504.397, v 552.555); two independent routes (averaged WCS with row reversal; native WCS at the mapped centre) agree to 2 × 10⁻¹¹″. **Failing controls:** a wrong half-pixel origin (x = 2u) moves positions by up to 0.78″; a missing row reversal by up to 1,797″; both exceed a 0.1″ tolerance and are caught.
+
+### 6.4 Data, loading and failure contract (rev 2, GPT R3)
+
+**First Open fetches two files: the module and the image. Nothing calls SARAO at runtime; no hub change, collector or poller.**
+
+- **Assets and pins:**
+  - `signals-radioastro.js`, SRI-pinned through the existing loader.
+  - `assets/signals/radioastro/gc-mk-1284-818.webp`: the module pins its exact byte length, SHA-256, width and height (818 × 818) and the canonical raster SHA-256.
+  - **`SOURCE.json` is build and provenance only** (in the repository, not fetched at runtime). The pins and the runtime facts (credit, units, stretch constants, mapping, reference position) live in the module and the static text.
+- **One deadline: 20 s end to end,** from Open through module load, capped image body read, byte hashing, decode, raster verification and the hidden draw. It is never reset between stages. The monotonic clock (`performance.now()`) and the generation token are rechecked immediately before reveal; a late completion after the deadline is discarded (a delayed watchdog cannot let it through).
+- **Fatal (the panel never reveals; static text and table stay; one stated, retryable error):** module SRI or load failure; HTTP status other than 200; Content-Length above the pin; body over or under the pinned length (the streamed read stops at the pin); byte SHA-256 mismatch; decode failure; decoded width or height not 818 × 818; draw failure; the 20 s deadline. No ready-looking partial frame.
+- **Allowed degraded state (the only exception):** an image that passed length, byte-hash, decode and dimension checks is shown, but if the canonical raster extraction or its hash fails (colour management, an unexpected decode), **the brightness readout is disabled** and the panel says why ("brightness readout unavailable: this browser's decoded pixels could not be verified"). Coordinates (RA/Dec, l/b), the grid and the label stay, since their geometry does not depend on pixel values. It never shows unverified values.
+- **Lifecycle:** each Open increments a generation; every await rechecks it. Close, leaving the section, `pagehide` or the page becoming hidden retire the generation: pending fetches are aborted, a stale completion cannot commit, and the `ImageBitmap` is closed and object URLs revoked. Re-open starts a new generation and a new 20 s deadline. One Open at a time; rendering pauses while hidden; nothing animates (reduced motion respected).
 
 ### 6.5 Affected files (a later build; nothing changes now)
 
@@ -169,7 +197,7 @@ The lossless 8-bit level is inverted through the fixed stretch to a bin:
 |---|---|
 | `signals.html` | `#radioastro` section (12A) before `#gw`; catalogue 12A state "available: historical continuum image (one field)"; the 12B paragraph's "12A … not yet assessed" sentence updated; loader entry with SRI |
 | `signals-radioastro.js` | new lazy module (drawing, readout, grid, label, failure handling) |
-| `assets/signals/radioastro/` | one WebP, `SOURCE.json` |
+| `assets/signals/radioastro/` | one WebP (fetched at Open); `SOURCE.json` (provenance only, never fetched by the page; served because Pages serves the folder, so it is in the manifest) |
 | `sources.html` | `#signals-radioastro` entry: product, DOI, licence, credit, changes made, retrieval |
 | `REGISTER.md` | SARAO MeerKAT GC mosaic entry: CC BY-NC 4.0; commercial use "no (non-commercial licence)"; access anonymous DOI repository; recheck cadence |
 | `phase1/signals/build_radioastro.py`, `phase1/signals/radioastro_sri.mjs` | builder from the retained Mac source; SRI stamp |
@@ -178,19 +206,20 @@ The lossless 8-bit level is inverted through the fixed stretch to a bin:
 
 ### 6.6 Focused validation for a later build
 
-- **Builder:** reproduces the WebP byte-for-byte from the retained cutout; the decoded raster hash matches; stretch ticks; header geometry checks; refuses any input whose SHA-256 differs.
-- **Coordinates:** module's pixel→RA/Dec and →l/b against astropy at the four corners, the centre and the Sgr A* pixel (≤ 0.1″ and ≤ 0.0001°).
-- **Readout:** bins at the §6.3 sample points; disabled path when the raster hash is wrong.
-- **Failure:** SRI mismatch, asset 404, wrong length, wrong hash, wrong dimensions, decode failure, deadline, close during load, re-open, all with no partial reveal. Each break definition proved to bite.
-- **Shared:** `signals-ui` pins touched by the new section and `signals-nav`; ionosphere disabled check with the private hashes; no Animals checks (not touched). Measured sizes against the caps.
+- **Builder:** reproduces the WebP byte-for-byte from the retained cutout (records Python, numpy, astropy, Pillow and libwebp versions); canonical raster hash `950de363…26c6`; stretch ticks; header geometry; refuses any input whose SHA-256 differs.
+- **Coordinates on the displayed 818 grid:** module pixel → RA/Dec and → l/b against the Astropy fixtures (§6.3a) within 0.1″ and 0.0001°; the wrong-origin and no-reversal controls must fail.
+- **Readout:** containing-cell lookup at sample cells; printed intervals for the §6.3 codes; containment over all codes.
+- **Fatal path controls:** SRI mismatch, 404, wrong length (short and long), wrong byte hash, wrong dimensions, decode failure, delayed body completion past 20 s, decode or raster work past the deadline, close or section leave or hidden during pending work, stale completion after re-open, and a successful retry, each with no partial reveal.
+- **Degraded control:** a forced raster mismatch shows the image and coordinates with the readout disabled and the reason stated.
+- **Each break definition proved to bite.** Shared: `signals-ui` pins touched by the new section, `signals-nav`; the ionosphere disabled check with the private hashes; no Animals checks (not touched). Measured sizes against the caps.
 
 ### 6.7 Caps (proposed; estimates until built)
 
 | | Estimate | Proposed cap |
 |---|---|---|
-| Module (`signals-radioastro.js`) | ~16,000 B | 20,000 B |
+| Module (`signals-radioastro.js`) | ~17,000 B (rev 2 contract adds lifecycle and degraded-state code) | 20,000 B |
 | Image, D4 recommended (818 lossless greyscale) | 184,656 B (measured trial) | 190,000 B |
-| First Open (module + image) | ~201,000 B | 215,000 B |
+| First Open (module + image; two requests) | ~202,000 B | 215,000 B |
 | Static growth of `signals.html` | ~6,000 B | 7,500 B |
 | Alternatives (measured trials) | 1,637 lossless greyscale 527,628 B; 1,637 lossless inferno 793,506 B; 1,637 lossy q90 80,314 B (no readout) | per D4/D5 |
 
@@ -231,8 +260,8 @@ The lossless 8-bit level is inverted through the fixed stretch to a bin:
 - **D3, scale:** the fixed asinh stretch of §5 (−1 mJy to 0.71 Jy/beam, softening 2 mJy/beam) with the colour bar in mJy/beam. *Recommended.* Alternative: the authors' dual grey/heat scheme (two scales on one image; harder to read out).
 - **D4, image size:** 818 × 818 lossless (2 × 2 average, 2.2″ pixels, 184,656 B), readout labelled "2 × 2 average". *Recommended.* Alternatives: 1,637 full resolution lossless (527,628 B); 1,637 lossy q90 (80,314 B, no readout).
 - **D5, colour:** greyscale. *Recommended* (the colour bar maps directly; no false impression that colour is frequency). Alternative: inferno (+50% bytes at 1,637).
-- **D6, readout:** range from the lossless display level, with the decoded-raster guard. *Recommended.* Alternative: exact int16 grid (+1.27 MB), or no readout.
-- **D7, overlays:** Galactic grid (toggle, off by default) and the single Sgr A* label at the cited position; beam circle and 1′ scale bar always. *Recommended.*
+- **D6, readout:** the encoding bin of the 2 × 2 mean from the verified lossless raster, printed outward, with the degraded readout-disabled state (§6.3, §6.4). *Recommended.* Alternatives: a higher-precision quantised int16 grid (+1.27 MB), or no readout.
+- **D7, overlays:** Galactic grid (toggle, off by default) and the single Sgr A* label at the pinned SIMBAD/Petrov position in FK5 J2000; beam circle (native 4″) and 1′ scale bar always. *Recommended.*
 - **D8, derived numbers:** show 23.35 cm and "about 72 pc across at 8.2 kpc", labelled derived. *Recommended.*
 - **D9, credit block:** DOI citation "Heywood et al. (2022): The 1.28 GHz MeerKAT Galactic Center Mosaic, 1.0, SARAO, doi:10.48479/fyst-hj47", the ApJ paper reference, the MeerKAT acknowledgement verbatim, CC BY-NC 4.0 with link, and "cropped, 2 × 2 averaged, asinh-stretched and 8-bit encoded by Mother Earth". *Recommended.*
 - **D10, source custody:** keep the byte-range cutout as the pinned source (no whole-file hash; ETag, size and header geometry recorded). *Recommended.* Alternative: download the full 852 MB once for a whole-file SHA-256 (only through the browser surfaces).
@@ -241,10 +270,10 @@ The lossless 8-bit level is inverted through the fixed stretch to a bin:
 
 ## 11. Open items and limits
 
-- **O1:** the VLBA reference position for Sgr A* in the script is Claude's value; GPT to cross-check against Petrov et al. 2011 (or the catalogue the paper cites).
+- **O1 (closed in rev 2, R1):** the reference is now the SIMBAD position citing Petrov et al. 2011, in FK5 J2000 for comparison and the label (§4.3).
 - **O2:** no whole-file SHA-256 (D10); integrity rests on two identical range passes, the ETag, the size and the header geometry.
 - **O3:** the indicative floor is not a noise measurement; the paper gives the image as deconvolution-limited.
-- **O4:** the decoded-raster guard and lossless WebP decoding are untested in Safari and real phones (a build-stage check).
+- **O4:** the canonical raster in browsers (Chrome, Safari, phones) is untested until the preview; the degraded readout-disabled state covers a mismatch.
 - **O5:** CC BY-NC 4.0 suits the non-commercial stance; any commercial use needs a fresh review.
 - **O6:** the observation period is given by the paper (May–July 2018) and block IDs (Table 1); the image is a combination of those dates, not one time.
 
@@ -252,6 +281,7 @@ The lossless 8-bit level is inverted through the fixed stretch to a bin:
 
 - SARAO data release: Heywood I., Rammala I., Camilo F., et al. (2022): The 1.28 GHz MeerKAT Galactic Center Mosaic, 1.0, South African Radio Astronomy Observatory, `https://doi.org/10.48479/fyst-hj47` (release page `https://archive-gw-1.kat.ac.za/public/repository/10.48479/fyst-hj47/index.html`).
 - Heywood, I., et al. 2022, ApJ 925, 165, doi:10.3847/1538-4357/ac449a (open access).
+- SIMBAD "NAME Sgr A*" basic data (ICRS position citing 2011AJ....142...35P): `https://simbad.idia.ac.za/simbad/sim-id?Ident=%402419046&Name=NAME+Sgr+A%2A&submit=submit`; Petrov, L., et al. 2011, AJ 142, 35 (VGaPS).
 - SMGPS DR1: `https://doi.org/10.48479/3wfd-e270` (Goedhart et al. 2024, MNRAS 531, 649). MGCLS DR1: `https://doi.org/10.48479/7epd-w356`.
 - MALS releases page: `https://mals.iucaa.in/releases`.
 - Master spec §12A: `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md`.
@@ -259,4 +289,5 @@ The lossless 8-bit level is inverted through the fixed stretch to a bin:
 
 ## 13. Changes
 
-- Rev 1 (7 Dec 2026): first version for GPT's independent review.
+- Rev 1 (7 Dec 2026): first version for GPT's independent review (`6f01b63`).
+- Rev 2 (7 Dec 2026): GPT R1 (Sgr A* reference pinned to SIMBAD/Petrov, header frame FK5 J2000 stated, comparison recomputed 0.24″, wording as a consistency check, label uses the same position); R2 (averaged-raster mapping, CRPIX (577, −84), omitted edge row/column, fixtures and failing controls, containing-cell lookup, canonical raster hash, outward-rounded encoding-bin intervals, beam vs cell wording); R3 (20 s end-to-end deadline, fatal vs degraded states, lifecycle, `SOURCE.json` build-only, two runtime files); text corrections (quarters the pixel count; multi-frequency-synthesis wording and `CDELT3`; "higher-precision quantised" int16; native vs averaged peak; libwebp version). No new download; trial files unchanged.
