@@ -2,6 +2,18 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 7 Dec 2026
+
+## 7 Dec (see commit time) — **SIGNALS §12A radio astronomy: assessment rev 1 frozen for GPT's review** (docs only; branch `signals-radioastro-assess`)
+- Chad's go: bounded docs-only assessment (MeerKAT preferred; rights of the actual product; no account, enquiry, build, production or hub work). Then his download go.
+- Product: SARAO MeerKAT 1.28 GHz Galactic Centre mosaic v1.0 (Heywood et al. 2022; DOI 10.48479/fyst-hj47), **CC BY-NC 4.0 on its own release page**, anonymous public DOI repository (the account-based SARAO archive not used).
+- Acquired by byte ranges in the browser pane: header 28,800 B (`c34231d0…ed51`) and a 0.5° cutout around Sgr A* and the Radio Arc, 21,438,152 B (`7bb7749b…aefe`); two identical passes each (12:39:32–12:40:34 UTC); Mac `_source-data/signals-radioastro/` only.
+- Measured: 4″ beam, 1.1″ pixels, Jy/beam, −0.98 mJy to 0.707 Jy/beam; Sgr A* peak 0.28″ from the reference VLBA position. Proposed: one lazy 818-pixel lossless greyscale WebP (184,656 B) with a fixed asinh colour bar and a range readout; first Open ~201 kB. Resolved spectrum not chosen (MALS DR3 reuse terms not established).
+- Records: `docs/concepts/SIGNALS-SECTION12A-ASSESSMENT-AND-PROPOSAL.md` rev 1 (D1–D12); evidence `reviews/evidence/2026-12-07-signals-radioastro-assessment/`; checklist rev 80 (K0–K3).
+
+## 7 Dec (see commit time) — **SIGNALS §9 ionosphere: GIRO/LGDC replied** (records only; feature still disabled)
+- Positive for the one-image educational use as described in Chad's enquiry; live feeds would need a custom account; commercial use would need the data owners' permission. Chad replied with thanks. **SANSA outstanding;** no public activation candidate until SANSA's position is reviewed. Filed privately on the Mac (contact details); checklist N3c.
+
 # 6 Dec 2026
 
 ## 6 Dec (see commit time) — **SIGNALS §11 thread closed: cleanup and final records** (records only)
