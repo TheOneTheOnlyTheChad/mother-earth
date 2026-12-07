@@ -24,7 +24,7 @@
   - **9f** the deadline runs from the click through the handoff (deadline shortened to 1.5 s for the test; module 1 s late, image 0.7 s late → fatal "longer than").
   - **9g** module `open()` while the page is hidden starts nothing.
   - The existing delayed-image controls (7a–7e) are kept.
-- **Breaks: 21/21 applied and failed** (`breaks.log`): the 14 earlier ones, plus `no-singleton` (→ 9e), `no-hidden-guard` (→ 9g), and four loader breaks: `loader-no-leave` (→ 9a), `loader-no-hidden` (→ 9c), `loader-stale-onload` (generation check removed → 9h; added after the first full break run showed 9e alone no longer caught it once the module is single-instance, because a ready module ignores a second open), `loader-fresh-t0` (module given a new t0 → 9f).
+- **Breaks: 20/20 applied and failed** (`breaks.log`; corrected 7 Dec from "21/21", a mis-sum flagged in GPT's R1 recheck: 14 + 2 + 4 = 20): the 14 earlier ones, plus `no-singleton` (→ 9e), `no-hidden-guard` (→ 9g), and four loader breaks: `loader-no-leave` (→ 9a), `loader-no-hidden` (→ 9c), `loader-stale-onload` (generation check removed → 9h; added after the first full break run showed 9e alone no longer caught it once the module is single-instance, because a ready module ignores a second open), `loader-fresh-t0` (module given a new t0 → 9f).
 - **Builder 12/12** (`build.log`; assets unchanged). **Ionosphere disabled 10/10** (`signals-iono-disabled.log`). **`signals-ui` 66/66**, **`signals-gw-ui` 178/178** (`signals.html` changed), **`signals-nav` 3,886/3,886** (`signals.html` changed; header untouched).
 
 ## 3. Measured against D12

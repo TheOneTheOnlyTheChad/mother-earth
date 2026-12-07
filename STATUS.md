@@ -4,10 +4,18 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 7 Dec 2026
 
+## 7 Dec 17:45 UTC — **SIGNALS §12A: release candidate `signals-radioastro-rc` prepared; two items open** (not merged, not deployed)
+- GPT's focused recheck of R1 (`01817f1`): PASS, 63/63 probes (relayed by Chad). Break count corrected to 20/20 in the R1 record, checklist and STATUS. Review files to be filed unchanged when the Mac is reachable.
+- Payload `79934b2` (served bytes identical to `01817f1`): REGISTER entry for the SARAO mosaic (release page rechecked 17:38:29 UTC); `release_manifest.mjs` covers `assets/signals/radioastro/`.
+- Manifest `reviews/evidence/2026-12-07-signals-radioastro-rc-manifest.json`: 158 paths, `751778a5…9452`; verifier `491d8c65…e4d4`. Local 158/158; negative control 157/158 (bad exactly `signals-radioastro.js`).
+- At `424e84e`: radioastro-ui 57/57; builder check OK; ionosphere disabled 10/10 (public inputs).
+- **Open:** filing GPT's recheck; the full private ionosphere checks (nine hashes, pixel exclusion, negative control, private-reference suite). Both need the Mac (bridge not connected at 17:40 UTC). Not ready for GPT's RC review until done.
+- Record `reviews/2026-12-07-signals-radioastro-rc.md`; checklist rev 85.
+
 ## 7 Dec 16:42 UTC (commit time of the R1 head) — **SIGNALS §12A: preview R1 frozen for GPT's focused recheck** (not merged, not deployed)
 - GPT's preview review of `5986ae4`: REVISE R1 (a pending module was not retired on leaving the section or hiding the page). Filed unchanged (`d5c0d809…8100`; zip `0593560e…f33d`, 14/14).
 - Fix at `01817f1`: the inline loader retires a pending module on hashchange (leaving `#radioastro`), page hidden and pagehide; the module runs as one instance and won't start while hidden; the 20 s deadline still runs from the click.
-- Tests on tree `95232425…`: `signals-radioastro-ui` 57/57 (new 9a–9h), 21/21 breaks bite; builder 12/12; signals-ui 66/66; gw-ui 178/178; nav 3,886/3,886; ionosphere disabled 10/10. Module 17,049 B; first Open 201,705 B; static growth 7,493 B of 7,500.
+- Tests on tree `95232425…`: `signals-radioastro-ui` 57/57 (new 9a–9h), 20/20 breaks bite (corrected from "21/21" per GPT's recheck); builder 12/12; signals-ui 66/66; gw-ui 178/178; nav 3,886/3,886; ionosphere disabled 10/10. Module 17,049 B; first Open 201,705 B; static growth 7,493 B of 7,500.
 - Record `reviews/2026-12-07-signals-radioastro-ui-preview-r1.md`; checklist rev 84.
 
 ## 7 Dec 15:32 UTC (commit time of the preview head) — **SIGNALS §12A: branch preview `signals-radioastro-ui` frozen for GPT's preview review** (not merged, not deployed)
