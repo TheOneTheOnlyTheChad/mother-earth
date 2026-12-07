@@ -12,6 +12,7 @@
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="signals.css?v=202612311000">
 <style>#gw .sg-table th,#gw .sg-table td{text-align:left;vertical-align:top}#gw .gw-scroll{overflow-x:auto;max-width:100%}#gw .gw-box{border:1px solid var(--line);background:#05070b}#gw .gw-box svg{width:100%;height:auto;display:block}#gw svg:focus-visible{outline:2px solid var(--accent)}#gw svg text{font:11px var(--mono,monospace);fill:#aab2bd}#gw .gw-read{font-size:14px;margin:8px 0;padding:6px 10px;border:1px solid var(--line);background:var(--card)}#gw .gw-ctl{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0;font-size:14px}#gw canvas{width:100%;height:192px;display:block;image-rendering:pixelated;border:1px solid var(--line);background:#05070b}#gw .sd-player{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}#gw .sd-player button{min-height:44px;padding:0 14px;border:1px solid var(--accent);background:var(--card);color:var(--accent);font:600 14px/1 var(--display);letter-spacing:.05em;text-transform:uppercase;cursor:pointer}#gw .sd-player button[disabled]{opacity:.5}#spectral .sg-table th,#spectral .sg-table td{text-align:left;vertical-align:top}#spectral .sf-scroll{overflow-x:auto;max-width:100%}#schumann .sg-table th,#schumann .sg-table td{text-align:left;vertical-align:top}#schumann .sr-scroll{overflow-x:auto;max-width:100%}#schumann .sr-diagram{max-width:340px;width:100%;height:auto;display:block;margin:6px 0}#schumann .sr-diagram text{font:11px var(--mono,monospace);fill:#aab2bd}#infrasound .sg-table th,#infrasound .sg-table td{text-align:left;vertical-align:top}#infrasound .si-scroll{overflow-x:auto;max-width:100%}#infrasound .si-pub th,#infrasound .si-pub td{color:#e2b65e}#infrasound .si-wrap{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}#infrasound .si-box{position:relative;border:1px solid var(--line);background:#05070b;height:360px;flex:1 1 420px;min-width:0}#infrasound .si-box svg{position:absolute;inset:0;width:100%;height:100%;display:block}#infrasound svg:focus-visible{outline:2px solid var(--accent)}#infrasound svg text{font:11px var(--mono,monospace);fill:#aab2bd}#infrasound .si-comp{width:150px;flex:0 0 150px;margin:0}#infrasound .si-read{font-size:14px;margin:8px 0;padding:6px 10px;border:1px solid var(--line);background:var(--card)}#magnetic .sg-table th,#magnetic .sg-table td{text-align:left;vertical-align:top}#magnetic .sm-scroll{overflow-x:auto;max-width:100%}#magnetic .sm-box{border:1px solid var(--line);background:#05070b}#magnetic .sm-box svg{width:100%;height:auto;display:block}#magnetic svg:focus-visible{outline:2px solid var(--accent)}#magnetic svg text{font:11px var(--mono,monospace);fill:#aab2bd}#magnetic .sm-read{font-size:14px;margin:8px 0;padding:6px 10px;border:1px solid var(--line);background:var(--card)}</style>
+<style>.mk-wrap{position:relative;max-width:818px}#mk-img{display:block;width:100%;height:auto;background:#000;cursor:crosshair}#mk-img:focus-visible{outline:2px solid var(--accent)}#mk-ov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#mk-ov text{font:13px monospace;fill:#e6e9ee}.mk-box{fill:rgba(0,0,0,.55);stroke:#556}.mk-beam{fill:#fff}.mk-sc{stroke:#fff;stroke-width:2}.mk-gl{fill:none;stroke:#4fc3f7;opacity:.7}#mk-ov .mk-gt{fill:#4fc3f7}.mk-lab{fill:none;stroke:#ffd54f;stroke-width:2}#mk-ov .mk-lt{fill:#ffd54f}.mk-x{stroke:#ff5252;stroke-width:2}#mk-bar{width:100%;max-width:420px;display:block}#mk-bar text{font-size:11px;fill:#aab2bd}.mk-read{font-size:14px;margin:8px 0;padding:6px 10px;border:1px solid var(--line);background:var(--card);min-height:1.4em}#mk-table th,#mk-table td{text-align:left;vertical-align:top}</style>
 </head>
 <body class="signals" data-body="signals">
 <header class="top">
@@ -61,7 +62,7 @@
       <li class="live"><span class="sg-n">11.</span> <a href="#radio">Human-made radio: your receiver is already part of this</a> <span class="sg-state on">available: reference explanation (no receiver measurements)</span></li>
       <li><span class="sg-n">12.</span> Radio astronomy and gravitational waves: extend Signals into space
         <ul class="sg-sub">
-          <li><span class="sg-n">12A.</span> Radio astronomy <span class="sg-state">not yet assessed</span></li>
+          <li class="live"><span class="sg-n">12A.</span> <a href="#radioastro">Radio astronomy</a> <span class="sg-state on">available: historical continuum image (one field)</span></li>
           <li class="live"><span class="sg-n">12B.</span> <a href="#gw">Gravitational waves</a> <span class="sg-state on">available: historical replay (one event, two detectors)</span></li>
         </ul>
       </li>
@@ -418,6 +419,40 @@
       <li>Mother Earth’s own receiver works this way; showing its decoding record is a later, separate step. The US also uses 978 MHz for ADS-B; this is about 1090 MHz.</li></ul></details>
     <p class="dim">Sources: J. Sun, The 1090 Megahertz Riddle (2021; cited, not copied); FAA AIM 4-5-7; readsb v3.16.17; ICASA radio frequency plan 2026. Text and diagrams by Mother Earth. <a href="sources.html#signals-radio">Sources &amp; Details</a></p>
   </section>
+  <section id="radioastro" class="sg-obs" aria-labelledby="mk-h">
+    <h3 id="mk-h">12A. Radio astronomy: the centre of our Galaxy seen by MeerKAT</h3>
+    <p class="sg-tags"><span class="ev obs">Observed</span> Historical image from observations in May–July 2018 · One field, 0.5° across · Not live</p>
+    <p>MeerKAT is a radio telescope of 64 dishes in the Karoo, Northern Cape, run by SARAO. Radio waves pass through the dust that hides the Milky Way’s centre from optical telescopes. This is SARAO’s released total-intensity image of a 0.5° square around <b>Sgr A*</b>, the radio source at the Galaxy’s central black hole, and the <b>Radio Arc</b>, the long parallel filaments to its upper left.</p>
+    <p class="sg-where"><b>Where:</b> a field on the sky, centred at RA 17h45m56s, Dec −28°55′11″ (FK5 J2000), Galactic longitude 0.05°, latitude −0.05°, about 26,000 light-years (8.2 kpc) away. The Karoo is where the telescope is, not the source; there is no map marker.</p>
+    <p class="sg-where" id="mk-explain"><b>How to read it:</b> this is a <b>continuum image</b>, not a spectrum: each pixel is one brightness from a full-band multi-frequency-synthesis image at the nominal reference frequency 1.284 GHz (wavelength 23.35 cm, derived), reconstructed from L-band observations (receiver span 856–1712 MHz). Brighter grey means more radio brightness, in <b>Jy/beam</b> (janskys per 4″ resolution element), on a fixed asinh scale from −1 to 710 mJy/beam: the colour bar is the scale. North up, east left.</p>
+    <div class="sg-load" id="mk-load">
+      <button type="button" id="mk-open">Show the radio image (about 185 KB)</button>
+      <p class="sg-status" id="mk-status" role="status" aria-live="polite">Not loaded. Nothing is fetched until you ask; the first time also loads this section’s code (about 17 KB). The description and table need nothing loaded.</p>
+    </div>
+    <div class="sg-view" id="mk-view" hidden></div>
+    <details class="sg-tablebox" id="mk-summary" open>
+      <summary>The image at a glance</summary>
+      <div class="gw-scroll"><table class="sg-table" id="mk-table"><caption>MeerKAT Galactic Centre image: values and where they come from.</caption>
+        <tbody>
+          <tr><th scope="row">Telescope and survey</th><td>MeerKAT, Galactic Centre survey: 20 pointings, 144 h on target, May–July 2018 (Heywood et al. 2022)</td></tr>
+          <tr><th scope="row">Frequency</th><td>Nominal reference 1.284 GHz; L-band receiver span 856–1712 MHz; a continuum image, no frequency detail</td></tr>
+          <tr><th scope="row">Resolution</th><td>Native restoring beam 4″ (circular); released pixels 1.1″; shown here as 2 × 2 averaged cells of 2.2″</td></tr>
+          <tr><th scope="row">Field</th><td>0.5° square (about 72 parsecs across at 8.2 kpc, derived); centre RA 266.4837°, Dec −28.9197° (FK5 J2000) = l 0.050°, b −0.050°</td></tr>
+          <tr><th scope="row">Brightness</th><td>−0.98 to 707 mJy/beam in the released pixels; Sgr A* peaks at 707 mJy/beam (released pixels) and 568 mJy/beam (2 × 2 averaged cells). Neither is the integrated flux density of Sgr A*, which varies</td></tr>
+          <tr><th scope="row">Sgr A* label</th><td>SIMBAD’s position from Petrov et al. 2011 (ICRS 17h45m40.03599s −29°00′28.1699″), shown in FK5 J2000; the brightest pixel is 0.24″ from it</td></tr>
+        </tbody></table></div>
+    </details>
+    <details class="sg-about">
+      <summary>What this is, and what it isn’t</summary>
+      <ul>
+        <li><b>It is</b> SARAO’s released, calibrated, mosaicked image, cropped by Mother Earth. Not live, not a photograph, not sound; grey is not frequency. The brightness readout is the range of each 2 × 2 cell’s grey level (an encoding range, not a measurement uncertainty).</li>
+        <li><b>Mother Earth’s processing:</b> a 0.5° crop of the released file, a 2 × 2 average (the last row and column of the crop are left out), the fixed asinh grey scale, and 8-bit lossless encoding.</li>
+        <li><b>Limits (Heywood et al. 2022):</b> the image is limited by its deconvolution, not by noise, and small seams can show where pointings join; no single-dish data were added, so very extended emission is missing and dark “bowls” (negative values) surround bright structure; small sub-pixel position errors may remain after the authors’ correction.</li>
+        <li>The released <b>spectral-index map</b> (a sub-band fit, not a spectrum) is not shown.</li>
+      </ul>
+    </details>
+    <p class="dim">Credit: Heywood et al. (2022), The 1.28 GHz MeerKAT Galactic Center Mosaic, 1.0, SARAO, doi:10.48479/fyst-hj47; Heywood et al. 2022, The Astrophysical Journal 925, 165. The MeerKAT telescope is operated by the South African Radio Astronomy Observatory, which is a facility of the National Research Foundation, an agency of the Department of Science and Innovation. Licence <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>; cropped, 2 × 2 averaged, asinh-stretched and 8-bit encoded by Mother Earth. <a href="sources.html#signals-radioastro">Sources &amp; Details</a></p>
+  </section>
   <section id="gw" class="sg-obs" aria-labelledby="gw-h">
     <h3 id="gw-h">12B. Gravitational waves: GW150914 in the two LIGO detectors</h3>
     <p class="sg-tags"><span class="ev obs">Observed</span> Historical replay, 14 September 2015, 09:50:45.4 UTC · Two detectors · Released data · Not live</p>
@@ -452,7 +487,7 @@
         <li><b>The sound</b> is detector strain played as sound: the original-pitch clips keep the signal’s own frequencies (35–350 Hz, easier on headphones); the “+400 Hz” clips raise every frequency by 400 Hz to make it easier to hear, and are labelled as transformed. Each clip is levelled to its own peak, so loudness is relative only.</li>
         <li><b>Calibration:</b> the detection paper stated an uncertainty below 10% in amplitude and 10° in phase; below 10 Hz the data are not calibrated and their offset has no meaning.</li>
         <li><b>No map marker:</b> two detectors fix the direction only as an arc on the sky.</li>
-        <li><b>12A, radio astronomy,</b> is a separate part of this section, not yet assessed.</li>
+        <li><b>12A, radio astronomy,</b> is a separate part of this section, just above: one MeerKAT radio image of the Galactic Centre.</li>
       </ul>
     </details>
     <p class="dim">Credit: this research has made use of data or software obtained from the Gravitational Wave Open Science Center (gwosc.org), a service of the LIGO Scientific Collaboration, the Virgo Collaboration, and KAGRA. Data: GWOSC strain release for GWTC-1, doi:10.7935/82H3-HH23, licence CC BY 4.0; model: Abbott et al. 2016, Physical Review Letters 116, 061102, Figure 1. Processed by Mother Earth. <a href="sources.html#signals-gw">Sources &amp; Details</a></p>
@@ -554,6 +589,15 @@ b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgRadio){
 b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-radio.js?v=202612061400';s.integrity='sha384-WjC++/O/PGd/fimxFhiB0mzwNgfmBUW11a+Erceri6DO562i3We1lTeJY8z8koPA';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgRadio)return f(k,'its code is not usable');g++;window.__sgRadio.open(t0)};
+s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
+<script>(()=>{const b=document.getElementById('mk-open'),st=document.getElementById('mk-status'),L=b.textContent;let g=0,s=null,tm=0;
+const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
+const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the radio-image viewer ('+w+'). Nothing is shown; the description and table stay available.'};
+b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgRadioAstro){window.__sgRadioAstro.open(t0);return}if(s)return;const k=++g;
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-radioastro.js?v=202612071640';s.integrity='sha384-RMXQfFWiu31le/DjPRRx61BLsLl/z/SwVraXpvN7CwryF0RXzm82+J/yIgLCU6I7';
+tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));
+s.onload=()=>{if(k!==g)return;drop();if(!window.__sgRadioAstro)return f(k,'its code is not usable');g++;window.__sgRadioAstro.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
 </body>

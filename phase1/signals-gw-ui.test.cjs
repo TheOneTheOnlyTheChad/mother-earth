@@ -178,8 +178,9 @@ const panels = p => p.evaluate(() => { const v = document.getElementById('gw-svg
 (async () => {
   // 1. before Open; static content; Open; requests; sizes
   { const { b, p, log, errs } = await page(); try {
-    ok('1a catalogue: 12B live and linked; 12A not yet assessed', /<li class="live"><span class="sg-n">12B\.<\/span> <a href="#gw">Gravitational waves<\/a> <span class="sg-state on">available: historical replay \(one event, two detectors\)<\/span><\/li>/.test(htmlServed)
-      && /<li><span class="sg-n">12A\.<\/span> Radio astronomy <span class="sg-state">not yet assessed<\/span><\/li>/.test(htmlServed));
+    // 1a/1e updated by design for §12A (signals-radioastro-ui preview, 7 Dec 2026): 12A is now live and linked; these pins fail on main
+    ok('1a catalogue: 12B live and linked; 12A live and linked (radio astronomy)', /<li class="live"><span class="sg-n">12B\.<\/span> <a href="#gw">Gravitational waves<\/a> <span class="sg-state on">available: historical replay \(one event, two detectors\)<\/span><\/li>/.test(htmlServed)
+      && /<li class="live"><span class="sg-n">12A\.<\/span> <a href="#radioastro">Radio astronomy<\/a> <span class="sg-state on">available: historical continuum image \(one field\)<\/span><\/li>/.test(htmlServed));
     await p.waitForTimeout(600); ok('1b nothing fetched before Open', log.mod === 0 && Object.keys(log.a).length === 0, log);
     const u0 = await ui(p); ok('1c static explanation and the 8-row table present before any load', u0.staticOk, u0);
     const peakUtc = d => { const s = 45.4 + (RES.envelope_peak[d].gps - TE); return `09:50:${s.toFixed(3)} UTC`; };
@@ -190,7 +191,7 @@ const panels = p => p.evaluate(() => { const v = document.getElementById('gw-svg
       ['σ not significance', /that σ is not the detection significance/], ['model is a calculation', /it is a calculation, not a measurement/], ['sound not a recording', /plays detector strain as sound, which is not a recording/],
       ['D10 wording', /GWTC-2\.1 values for GW150914, event version GW150914-v4, checked 5 December 2026:/], ['L1 CW injections disclosed, cautiously (C2)', /Livingston carried continuous simulated pulsar signals, which GWOSC describes as probably too weak to detect/],
       ['agreement not identity', /agrees closely with, but is not identical to, the detection paper’s Figure 1/], ['transformed audio labelled', /the “\+400 Hz” clips raise every frequency by 400 Hz to make it easier to hear, and are labelled as transformed/],
-      ['calibration quoted as the paper’s', /the detection paper stated an uncertainty below 10% in amplitude and 10° in phase/], ['12A separate', /12A, radio astronomy, is a separate part of this section, not yet assessed/],
+      ['calibration quoted as the paper’s', /the detection paper stated an uncertainty below 10% in amplitude and 10° in phase/], ['12A separate', /12A, radio astronomy, is a separate part of this section, just above: one MeerKAT radio image of the Galactic Centre/],
       ['credit', /this research has made use of data or software obtained from the Gravitational Wave Open Science Center \(gwosc\.org\), a service of the LIGO Scientific Collaboration, the Virgo Collaboration, and KAGRA\. Data: GWOSC strain release for GWTC-1, doi:10\.7935\/82H3-HH23, licence CC BY 4\.0/]])
       ok('1e wording: ' + name, re.test(txt), name);
     for (const [name, re] of [['no "latest catalogue"', /latest catalogue/i], ['no "what it sounded like"', /sounded like|recording of the black holes/i], ['no coordinates for the source', /\d+(\.\d+)?° ?[NS],?\s*\d+(\.\d+)?° ?[EW]/], ['no "live feed" claim', /is a live feed|in real time/i], ['no certainty about the injections (C2)', /far too weak to see/]])
