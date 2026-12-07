@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 7 Dec 2026
 
+## 7 Dec (see commit time) — **SIGNALS §12A: GPT recheck PASS at assessment level** (docs only; branch `signals-radioastro-assess`)
+- GPT's focused recheck of rev 2 (`5afb2984`): R1–R3 closed; no further assessment cycle. Filed unchanged (`6417145f…57f7`; zip `445e1159…441b`, 9/9).
+- Rev 2.1: §6.1 caption now "Historical continuum image from 2018 observations; not live. Brightness in Jy/beam at nominal reference frequency 1.284 GHz, reconstructed from L-band observations." (GPT's tidy). D1–D12 and caps unchanged.
+- Next: Chad's decisions D1–D12 and his bounded preview go. Nothing built; nothing approved for release. Checklist rev 82.
+
 ## 7 Dec (see commit time) — **SIGNALS §12A: GPT review of rev 1 filed; assessment rev 2 frozen for GPT's focused recheck** (docs only; branch `signals-radioastro-assess`)
 - GPT: feasibility PASS; REVISE R1–R3 plus text corrections; D1–D12 still its recommendations. Review and zip filed unchanged (`b0e8e185…c2de`; `c76765cc…e1aa`, 10/10 MANIFEST).
 - R1: the rev 1 Sgr A* reference was an older position (Reid et al. 1999, epoch 1996.25) misattributed to Petrov; rev 2 pins SIMBAD's ICRS position citing Petrov et al. 2011, transforms it to the header's FK5 J2000 frame, recomputes **0.24″** (a consistency check, not an accuracy measurement); the label uses the same position.
