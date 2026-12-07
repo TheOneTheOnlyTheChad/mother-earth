@@ -1,0 +1,54 @@
+{
+ "preview_commit": "5986ae462bfe6566efa45dd9c3f7b61ac900033d",
+ "tree": "0987068653db024295763ede98c67096763128f3",
+ "files": {
+  "signals-radioastro.js": {
+   "bytes": 16739,
+   "sha256": "f0430d68988acfa0a84ca43b731e84ede17ab5036e30bf809231540d9b6c4abf"
+  },
+  "assets/signals/radioastro/gc-mk-1284-818.webp": {
+   "bytes": 184656,
+   "sha256": "8c4b6a750e6d18c7f0084c9c25aae70431fdd24212d646d8b7e4fe6cf9124200"
+  },
+  "assets/signals/radioastro/SOURCE.json": {
+   "bytes": 2700,
+   "sha256": "6489e1f46d4440e1ba79b2a7d2698ed04b9bfa568ba99f94683ace1e4b585116"
+  },
+  "signals.html": {
+   "bytes": 84480,
+   "sha256": "0153a94a6a539426185320dc7221cb1633e1377c1663a57f1de6842384517eda"
+  },
+  "sources.html": {
+   "bytes": 237939,
+   "sha256": "3940349431e2cf5c45aa9e0d3ed1ccf194d67a6a4c7def8f3f88bbd72a212db6"
+  },
+  "phase1/signals/build_radioastro.py": {
+   "bytes": 7593,
+   "sha256": "1bae96333c792a416cf38ed2b11ab1e4f8dda1ea346ad78cbe7a610a7ffefbca"
+  },
+  "phase1/signals-radioastro-ui.test.cjs": {
+   "bytes": 26067,
+   "sha256": "f44abd8ce1734772dc3aaada4538723ae6c926b344f9df953a782a9358a4da37"
+  },
+  "phase1/signals/test_build_radioastro.py": {
+   "bytes": 4750,
+   "sha256": "89f4d72533cb806ed310317252da84f36255761118bb1e156e7687207e798100"
+  }
+ },
+ "measured": {
+  "module_bytes": 16739,
+  "image_bytes": 184656,
+  "first_open_bytes": 201395,
+  "first_open_requests": 2,
+  "signals_html_growth_vs_main": 7491,
+  "sources_html_growth_vs_main": 4313
+ },
+ "caps_D12": {
+  "module": 20000,
+  "image": 190000,
+  "first_open": 215000,
+  "static_growth": 7500
+ },
+ "loader": "202612071640",
+ "logs_tree": "all logs ran on tree 0987068653db024295763ede98c67096763128f3 (iono-disabled log names the commit)"
+}

@@ -1,0 +1,3 @@
+measured: module 16739 B; image 184656 B; first Open 201395 B; signals.html growth 7491 B vs origin/main
+signals-radioastro-ui: 49/49 passed
+exit 0

@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 7 Dec 2026
 
+## 7 Dec 15:32 UTC (commit time of the preview head) — **SIGNALS §12A: branch preview `signals-radioastro-ui` frozen for GPT's preview review** (not merged, not deployed)
+- Chad: "Accept D1–D12 as recommended; go for the §12A branch preview".
+- Built from the retained Mac source (no new download): `phase1/signals/build_radioastro.py`; `assets/signals/radioastro/gc-mk-1284-818.webp` (184,656 B, byte-identical to the GPT-checked trial) and `SOURCE.json` (provenance only); `signals-radioastro.js` (16,739 B, SRI key 202612071640); `#radioastro` section and catalogue line; Sources entry.
+- Contract: two-file Open (201,395 B), 20 s end-to-end deadline, fatal vs readout-disabled degraded state, averaged-grid geometry with + 0.5 canvas convention, containing-cell outward encoding-bin readout.
+- Tests on tree `09870686…`: `signals-radioastro-ui` 49/49, 14/14 breaks bite; builder 12/12; `signals-ui` 66/66 and `signals-gw-ui` 178/178 (pins updated by design; fail on main); `signals-nav` 3,886/3,886; ionosphere disabled 10/10. Static growth 7,491 B of 7,500.
+- Record `reviews/2026-12-07-signals-radioastro-ui-preview.md`; evidence `reviews/evidence/2026-12-07-signals-radioastro-ui-preview/`; checklist rev 83 (K5–K7).
+
 ## 7 Dec (see commit time) — **SIGNALS §12A: GPT recheck PASS at assessment level** (docs only; branch `signals-radioastro-assess`)
 - GPT's focused recheck of rev 2 (`5afb2984`): R1–R3 closed; no further assessment cycle. Filed unchanged (`6417145f…57f7`; zip `445e1159…441b`, 9/9).
 - Rev 2.1: §6.1 caption now "Historical continuum image from 2018 observations; not live. Brightness in Jy/beam at nominal reference frequency 1.284 GHz, reconstructed from L-band observations." (GPT's tidy). D1–D12 and caps unchanged.
