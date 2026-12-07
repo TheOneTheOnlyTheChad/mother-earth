@@ -1066,7 +1066,7 @@ Common to all six: **licence CC BY 4.0**; **commercial use: with attribution** (
   - **Last checked 6 Dec 2026 15:51:21 UTC:** ICASA's interactive plan unchanged (same gazette label and link; the 960–1 087.7 and 1 087.7–1 093.3 MHz rows as read earlier).
 - **Commercial use:** not applicable to data (none used). Mother Earth is non-commercial; the book's NC licence is not engaged because nothing from it is reproduced. No endorsement by ICASA, the FAA, the book's author or readsb is implied.
 
-## SARAO — The 1.28 GHz MeerKAT Galactic Center Mosaic, version 1.0 (Heywood et al. 2022, doi:10.48479/fyst-hj47), total intensity — SIGNALS section 12A "Radio astronomy" on `signals.html` — **observed; one historical continuum image from observations in May–July 2018; release candidate 7 Dec 2026 (not yet live; production needs Chad's own Approve line)**
+## SARAO — The 1.28 GHz MeerKAT Galactic Center Mosaic, version 1.0 (Heywood et al. 2022, doi:10.48479/fyst-hj47), total intensity — SIGNALS section 12A "Radio astronomy" on `signals.html` — **observed; one historical continuum image from observations in May–July 2018; live since 7 Dec 2026 (merge `c1c69c7` of approved `2622f9f`)**
 - **Filed:** 7 Dec 2026, with the release candidate.
   - Chad (7 Dec): go for a bounded docs-only assessment (MeerKAT preferred; rights of the actual product); download go for the header and a ≤ 25 MB cutout; "Accept D1–D12 as recommended; go for the §12A branch preview"; the RC go after GPT's R1 recheck PASS.
   - Assessment `docs/concepts/SIGNALS-SECTION12A-ASSESSMENT-AND-PROPOSAL.md` rev 2.1: GPT REVISE on rev 1 (`reviews/2026-12-07-signals-section12a-assessment-review-gpt.md`), PASS at assessment level on rev 2 (`…-assessment-rev2-recheck-gpt.md`).

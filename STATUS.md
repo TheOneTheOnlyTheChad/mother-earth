@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 7 Dec 2026
 
+## 7 Dec 18:35 UTC — **SIGNALS §12A radio astronomy live**
+- Chad: "Approve: release SIGNALS §12A radio astronomy from `signals-radioastro-rc` at `2622f9ff2c09582afee671e617493f7e8618d10c`, using the reviewed 158-path manifest and pinned verifier. Keep ionosphere disabled; no hub changes."
+- Merge `c1c69c7` (tree = RC). Deployed by 18:36:34. Pinned verifier: `manifest_ok` true, **158/158** (18:36:42–18:37:47).
+- Live §12A: two requests (module and image), readout verified. Ionosphere paths 404. Hub read only: the same five carried observations.
+- Record `reviews/2026-12-07-signals-radioastro-release-record.md`; checklist rev 87. Rollback: `git revert -m 1 c1c69c7`.
+
 ## 7 Dec (see commit time) — **SIGNALS §12A: release candidate ready for GPT's RC review** (not merged, not deployed)
 - Chad's Mac back. GPT's R1 recheck filed unchanged (`936f17a8…9f75`; zip `9b23eec0…0753`, MANIFEST 14/14).
 - Full private ionosphere checks on `git archive 39d5122`: nine hashes and A1 pixel exclusion pass; negative control (re-encoded A1) fails; `signals-iono-disabled` 10/10 with the private reference. Private files removed from the container.
