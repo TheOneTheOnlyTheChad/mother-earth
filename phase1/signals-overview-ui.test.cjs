@@ -129,15 +129,26 @@ const marksDom = p => p.evaluate(() => [...document.querySelectorAll('#ov-fig sv
   ok('0a builder check: rows, module constant, static table and SRI agree (committed files)', (() => { try { execFileSync('node', [path.join(TMP, 'phase1/signals/build_overview.mjs'), '--check'], { stdio: 'pipe' }); return true; } catch (e) { return false; } })());
   ok('0b committed loader SRI matches the committed module', HTML_COMMITTED.includes(`integrity='${sri(MOD_COMMITTED)}'`));
   const base = { html: execFileSync('git', ['-C', ROOT, 'show', `${BASE_REF}:signals.html`]).length, css: execFileSync('git', ['-C', ROOT, 'show', `${BASE_REF}:signals.css`]).length };
-  const sizes = { module: Buffer.byteLength(MOD_COMMITTED), growth: Buffer.byteLength(HTML_COMMITTED) - base.html, css: Buffer.byteLength(rd('signals.css')) - base.css };
+  // Since the §9 ionosphere activation (8 Dec 2026) signals.html also carries that separately reviewed feature: the overview's own growth
+  // is measured on the page with the feature removed by its builder's exact inverse (build_iono.py disable), not on the whole file.
+  const HTML_OWN = fs.existsSync(path.join(TMP, 'signals-iono.js')) ? (() => { const o = path.join(os.tmpdir(), 'ov-own-' + process.pid); fs.rmSync(o, { recursive: true, force: true });
+    execFileSync('python3', ['-I', path.join(TMP, 'phase1/signals/build_iono.py'), 'disable', '--tree', TMP, '--payload', path.join(TMP, 'phase1/signals/iono/gr13l'), '--out', o]);
+    const h = fs.readFileSync(path.join(o, 'signals.html'), 'utf8'); fs.rmSync(o, { recursive: true, force: true }); return h; })() : HTML_COMMITTED;
+  const sizes = { module: Buffer.byteLength(MOD_COMMITTED), growth: Buffer.byteLength(HTML_OWN) - base.html, css: Buffer.byteLength(rd('signals.css')) - base.css };
   ok(`0c module ≤ ${CAPS.module} B (cap accepted by Chad; earlier target ${TARGETS.module})`, sizes.module <= CAPS.module, sizes.module);
   ok(`0d signals.html growth vs frozen base ≤ ${CAPS.growth} B (cap accepted by Chad; earlier target ${TARGETS.growth})`, sizes.growth > 0 && sizes.growth <= CAPS.growth, sizes.growth);
   ok('0e signals.css unchanged', sizes.css === CAPS.css, sizes.css);
   ok('0f module makes no request of its own and names no host', !/fetch\(|XMLHttpRequest|import\(|https?:\/\//.test(MOD_COMMITTED.replace('http://www.w3.org/2000/svg', '')));
   const ol = HTML.match(/Show the figure \(about (\d+) KB\)/);
   ok('0h the Open button states the module size it loads (whole decimal KB, from measured bytes)', ol && +ol[1] === Math.round(Buffer.byteLength(MOD) / 1000), [ol && ol[1], Buffer.byteLength(MOD)]);
-  const added = execFileSync('git', ['-C', ROOT, 'diff', '--name-only', BASE_REF, 'HEAD']).toString().trim().split('\n').sort();
-  ok('0g payload is bounded: only the overview files, its records and its release records (REGISTER, manifest script, RC evidence)', added.every(f => /^(signals\.html|signals-overview\.js|REGISTER\.md|phase1\/signals\/(build_overview\.mjs|overview_rows\.json|release_manifest\.mjs)|reviews\/2026-12-08-signals-overview-(preview-r1-recheck-gpt|rc)\.md|reviews\/evidence\/2026-12-08-signals-overview-(preview-r1-recheck-gpt\/.*|rc-manifest\.json|rc-live-verify\.js|rc\/.*)|phase1\/signals-overview-ui\.test\.cjs|reviews\/2026-12-08-signals-overview-(ui-preview(-r1)?|preview-review-gpt)\.md|reviews\/evidence\/2026-12-08-signals-overview-(ui-preview(-r1)?|preview-review-gpt)\/.*)$/.test(f)), added);
+  const added = execFileSync('git', ['-C', ROOT, 'diff', '--name-only', BASE_REF, 'HEAD']).toString().trim().split('\n').filter(Boolean).sort();
+  // Records (Markdown anywhere, review evidence) change no served or tooling bytes. Every other change since the overview's base must belong
+  // to the overview itself or to a later candidate enumerated here by its own files: the §9 ionosphere activation (C17, 8 Dec 2026).
+  const record = f => /\.md$/.test(f) || /^reviews\/evidence\//.test(f);
+  const overview = f => /^(signals\.html|signals-overview\.js|phase1\/signals\/(build_overview\.mjs|overview_rows\.json|release_manifest\.mjs)|phase1\/signals-overview-ui\.test\.cjs)$/.test(f);
+  const ionosphere = f => /^(signals\.html|sources\.html|signals-iono\.js|assets\/signals\/ionosphere\/(SOURCE\.json|signals-iono-GR13L_20240502_102500\.webp)|phase1\/signals\/build_iono\.py|phase1\/signals\/iono\/.+|phase1\/fixtures\/signals-iono-synthetic\/.+|phase1\/signals-(iono-[a-z]+|magnetic-ui)\.test\.cjs)$/.test(f);
+  const other = added.filter(f => !record(f) && !overview(f) && !ionosphere(f));
+  ok('0g payload is bounded: every non-record change since the overview base is the overview\'s own or the enumerated ionosphere activation\'s', other.length === 0, other);
 
   // 1. static: JavaScript off; table complete; links; scoped exclusion
   { const { b, p, log } = await page({ js: false });

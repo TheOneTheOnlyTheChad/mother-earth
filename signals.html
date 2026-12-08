@@ -58,7 +58,7 @@
       <li class="live"><span class="sg-n">6.</span> <a href="#seismic">Seismic frequencies: what Earth’s motion looks like</a> <span class="sg-state on">available: historical recording</span></li>
       <li class="live"><span class="sg-n">7.</span> <a href="#infrasound">Infrasound: atmospheric signals below ordinary hearing</a> <span class="sg-state on">available: historical detections (one station)</span></li>
       <li class="live"><span class="sg-n">8.</span> <a href="#schumann">Schumann resonances: a genuine phenomenon we can explain properly</a> <span class="sg-state on">available: historical record (one station)</span></li>
-      <li class="live"><span class="sg-n">9.</span> <a href="#magnetic">Earth’s magnetic field and the ionosphere</a> <span class="sg-state on">available: magnetic field, historical record (one station); ionosphere not yet assessed</span></li>
+      <li class="live"><span class="sg-n">9.</span> <a href="#magnetic">Earth’s magnetic field and the ionosphere</a> <span class="sg-state on">available: magnetic field, historical record (one station); ionosphere, one historical ionogram (one station)</span></li>
       <li class="live"><span class="sg-n">10.</span> <a href="#solar">Solar frequencies: connect the Sun’s appearance with its activity</a> <span class="sg-state on">available: historical replay (X-rays)</span></li>
       <li class="live"><span class="sg-n">11.</span> <a href="#radio">Human-made radio: your receiver is already part of this</a> <span class="sg-state on">available: reference explanation (no receiver measurements)</span></li>
       <li><span class="sg-n">12.</span> Radio astronomy and gravitational waves: extend Signals into space
@@ -449,10 +449,70 @@ addEventListener('pagehide',()=>{stop('when you left');g++;clear();busy=false;b.
         <li><b>A fourth column left out:</b> the file’s fourth column is labelled as a small difference between two total-field measurements, but holds a total-field value; with the label and the content in conflict, it is not shown.</li>
         <li><b>Complete, as published:</b> no minute is missing in the published series. That does not prove the instruments recorded without interruption; observatories can fill definitive data from a backup system.</li>
         <li><b>Times:</b> each value is stamped at its minute in UTC; the file does not say how the minute is centred, so no finer timing is claimed.</li>
-        <li><b>The ionosphere</b> is a separate part of this section, not yet assessed.</li>
+        <li><b>The ionosphere</b> is a separate part of this section: <a href="#ionosphere">one ionogram, below</a>.</li>
       </ul>
     </details>
     <p class="dim">Credit: the results presented rely on the data collected at Hermanus. We thank the South African National Space Agency (SANSA) Space Science for supporting its operation and INTERMAGNET for promoting high standards of magnetic observatory practice (www.intermagnet.org). Data: INTERMAGNET data portal (BGS Edinburgh GIN), licence CC BY-NC 4.0. Mother Earth selected one station, three days and three components and stored the values in tenths of a nanotesla (exact). <a href="sources.html#signals-magnetic">Sources &amp; Details</a></p>
+  </section>
+  <section id="ionosphere" class="sg-obs" aria-labelledby="io-h">
+    <style>#ionosphere .io-box{position:relative;max-width:900px;border:1px solid var(--line);background:#fff}#ionosphere .io-box img{display:block;width:100%;height:auto}#ionosphere .io-box svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#ionosphere .io-m circle{fill:#111;fill-opacity:.82;stroke:#ffd84d;stroke-width:2}#ionosphere .io-m text{font:700 13px var(--mono,monospace);fill:#ffd84d}#ionosphere .io-m line{stroke:#111;stroke-width:2.5;stroke-opacity:.85}#ionosphere .io-m circle.io-end{fill:#ffd84d;fill-opacity:1;stroke:#111;stroke-width:1.5}#ionosphere .io-der circle{stroke:#8fd3ff}#ionosphere .io-der circle.io-end{fill:#8fd3ff}#ionosphere .io-der text{fill:#8fd3ff}#ionosphere .io-key{font-size:14px;margin:6px 0 0 1.2em}#ionosphere .sg-table td,#ionosphere .sg-table th{text-align:left;vertical-align:top}#ionosphere .io-auto{font-size:12px;color:var(--dim,#667);white-space:nowrap}#ionosphere .io-ack{font-size:14px;margin:6px 0 10px}#ionosphere .io-svg-note{font-size:14px}</style>
+    <h3 id="io-h">9. Earth’s magnetic field and the ionosphere: one ionogram</h3>
+    <p class="sg-tags"><span class="ev obs">Observed</span> Historical record, 2 May 2024, 10:25 UT (12:25 SAST) · One station · One sounding · Not live</p>
+    <p>An ionosonde measures the ionosphere, the electrically charged upper atmosphere, by sending short radio pulses straight up and timing their echoes while it steps through radio frequencies. The picture it makes is an ionogram. This is one ionogram from Grahamstown (Makhanda) in the Eastern Cape, taken just after local noon. It is a historical example, not a live view.</p>
+    <p class="sg-where"><b>Where:</b> the ionosonde at Grahamstown/Makhanda, station GR13L (33.3° S, 26.5° E), a Digisonde DPS-4D operated by the South African National Space Agency (SANSA). The echoes come from the ionosphere above the station.</p>
+    <ol class="sg-where" id="io-steps">
+      <li><b>Across:</b> the frequency the ionosonde transmitted, in megahertz (MHz), from about 1.5 to 16 MHz.</li>
+      <li><b>Up:</b> <b>virtual height</b>, in kilometres: the echo’s delay times the speed of light, halved. It is what the height would be if the pulse had travelled at the speed of light all the way. The pulse slows down near where it is reflected, so virtual height is greater than the true height. It is not a real altitude.</li>
+      <li><b>The traces:</b> echoes from the lower E region near 100 km, then from the F region higher up. As the frequency nears the F region’s peak (its critical frequency for the ordinary wave; the program gives about 11.3 MHz here, autoscaled — not manually verified), the echo delay rises steeply; above it, that wave passes through. Earth’s magnetic field splits each echo into an ordinary (O) and an extraordinary (X) wave, and X continues a little higher in frequency.</li>
+      <li><b>Repeated trips:</b> a longer echo delay does not by itself place a layer at that altitude. Repeated paths can produce additional traces: here, one higher trace shows about twice the delay of the O echoes at the same frequencies, consistent with a pulse that made the trip twice.</li>
+      <li><b>What is calculated:</b> a computer program, ARTIST-5, picked out the O trace and calculated a true-height profile and a peak height from it. Those are derived, not observed. Sounding from below cannot recover the top side of the electron-density profile, so any continuation of the profile above the peak is modelled.</li>
+      <li><b>The source:</b> the image is shown as the Lowell GIRO Data Center rendered it. Mother Earth’s numbered labels are a separate layer drawn on top, and can be switched off to see the original alone. Numbers quoted from the program are marked autoscaled — not manually verified.</li>
+    </ol>
+    <div class="sg-load" id="io-load">
+      <button type="button" id="io-open">Show the ionogram (two files, about 25 KB)</button>
+      <p class="sg-status" id="io-status" role="status" aria-live="polite">Not loaded. Nothing is fetched until you ask. The description below is available without loading anything.</p>
+    </div>
+    <p class="dim" id="io-keyh">Mother Earth’s numbered labels on the image:</p>
+    <ol class="io-key" id="io-key">
+      <li value="1"><b>observed echoes:</b> E-region echoes, roughly 100–140 km, at the low-frequency end (from the program’s fmin, 2.60 MHz: autoscaled — not manually verified)</li>
+      <li value="2"><b>observed echoes:</b> ordinary (O) echoes from the F region; their delay rises steeply as the frequency nears the program’s foF2, about 11.3 MHz (autoscaled — not manually verified)</li>
+      <li value="3"><b>observed echoes:</b> extraordinary (X) echoes, split off by Earth’s magnetic field; they continue a little higher, to the program’s fxI, about 12.2 MHz (autoscaled — not manually verified)</li>
+      <li value="4"><b>observed echoes:</b> echoes at about twice the delay of the O echoes at the same frequencies, consistent with a repeated trip</li>
+      <li value="5"><b>drawn by ARTIST (derived):</b> ARTIST’s calculated true-height profile (the solid black line below the echoes): derived, not observed</li>
+    </ol>
+    <div class="sg-view" id="io-view" data-alt="Ionogram from the Grahamstown (Makhanda) ionosonde, station GR13L, 2 May 2024 at 10:25 UT, as rendered by the Lowell GIRO Data Center: transmitted frequency from about 1.5 to 16 MHz across, virtual height from 80 to 1,357 km up, coloured echo dots, the ARTIST program’s black lines, and its table of autoscaled values on the left. The section text describes it in full." hidden></div>
+    <p class="io-ack" id="io-credit">Ionogram: Grahamstown/Makhanda ionosonde (GR13L), operated by the South African National Space Agency (SANSA). Data accessed via the Global Ionospheric Radio Observatory (GIRO) and the Lowell GIRO Data Center (LGDC), University of Massachusetts Lowell. Used with permission for noncommercial educational purposes. <a href="https://lgdc.uml.edu/ionoweb/ionoimage?ursiCode=GR13L&amp;mid=56584324&amp;time=2024-05-02T10:25:00" target="_blank" rel="noopener">The original source page (LGDC)</a>. Recorded 2 May 2024 at 10:25 UT and shown as the LGDC portal rendered it; numbers quoted from it are autoscaled — not manually verified. The permission covers this one image for noncommercial educational use only. GIRO reference: Reinisch, B. W., and Galkin, I. A. (2011), Global ionospheric radio observatory (GIRO), Earth, Planets and Space 63, 377–381, doi:10.5047/eps.2011.03.001. Kp: GFZ Potsdam (CC BY 4.0). <a href="sources.html#signals-ionosphere">Sources &amp; Details</a></p>
+    <details class="sg-tablebox" id="io-describe" open>
+      <summary>What the ionogram shows, in words</summary>
+      <p id="io-words">The image is a white chart with a grid. Frequency runs along the bottom from about 1.5 to 16 MHz; virtual height runs up the left from 80 to 1,357 km. Coloured dots are echoes; the colours mark the wave (ordinary or extraordinary) and the direction it came from, as the legend on the right of the image explains. A short run of dots near 100 km, at the low-frequency end below about 3.6 MHz, comes from the E region. The main F-region trace starts near 200 km at about 3.8 MHz and climbs, slowly at first and then steeply as it nears the program’s foF2 (about 11.3 MHz, autoscaled — not manually verified); a parallel green trace (the extraordinary wave) ends near the program’s fxI (about 12.2 MHz, autoscaled — not manually verified). Higher up, a fainter trace sits at about twice the delay of the main trace at the same frequencies, from about 6.5 to 10.5 MHz. A few scattered dots, including some beyond 12 MHz and a short arc near 440–465 km, are not identified here. Black lines are drawn by the ARTIST program (autoscaled — not manually verified): a thin line along the ordinary trace, a solid curve below it (its calculated true-height profile, peaking at the program’s hmF2, about 273 km, autoscaled — not manually verified), and a dashed curve above the peak, whose exact method this page does not identify. The left side of the image lists the program’s numbers; a few are explained in the table below.</p>
+    </details>
+    <details class="sg-tablebox" id="io-values">
+      <summary>A few of the program’s numbers, and what kind each is</summary>
+      <div class="sm-scroll"><table class="sg-table" id="io-table"><caption>As printed on the image, and all autoscaled — not manually verified: every value here was identified by the ARTIST-5 program, not read or checked by Mother Earth. Units for the main plot and the quoted left-hand values are supplied here. Confidence code 11 is the program’s best band (score 81–100), not a guarantee for any number.</caption>
+        <thead><tr><th scope="col">Printed</th><th scope="col">Value</th><th scope="col">What kind of number</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">fmin (lowest echo frequency)</th><td>2.60 MHz <span class="io-auto">(autoscaled — not manually verified)</span></td><td>read from observed traces</td></tr>
+          <tr><th scope="row">h′E (lowest virtual height of the E trace)</th><td>102.7 km <span class="io-auto">(autoscaled — not manually verified)</span></td><td>scaled from observed traces</td></tr>
+          <tr><th scope="row">h′F (lowest virtual height of the F trace)</th><td>192.5 km <span class="io-auto">(autoscaled — not manually verified)</span></td><td>scaled from observed traces</td></tr>
+          <tr><th scope="row">foE (E-region critical frequency)</th><td>3.30 MHz <span class="io-auto">(autoscaled — not manually verified)</span></td><td>scaled from observed traces</td></tr>
+          <tr><th scope="row">foF2 (F2 critical frequency, ordinary wave)</th><td>11.300 MHz, including an adjustment by the profile calculation <span class="io-auto">(autoscaled — not manually verified)</span></td><td>scaled from observed traces</td></tr>
+          <tr><th scope="row">fxI (highest frequency of the F trace)</th><td>12.20 MHz <span class="io-auto">(autoscaled — not manually verified)</span></td><td>scaled from observed traces</td></tr>
+          <tr><th scope="row">foF1p (F1 critical frequency, predicted)</th><td>4.65 MHz <span class="io-auto">(autoscaled — not manually verified)</span></td><td>predicted</td></tr>
+          <tr><th scope="row">hmF2 (true height of the F2 peak)</th><td>272.6 km <span class="io-auto">(autoscaled — not manually verified)</span></td><td>derived</td></tr>
+          <tr><th scope="row">B0, B1 (profile model parameter estimates)</th><td>104.6 km, 1.48 <span class="io-auto">(autoscaled — not manually verified)</span></td><td>model</td></tr>
+          <tr><th scope="row">C-level (the program’s confidence code)</th><td>11 <span class="io-auto">(autoscaled — not manually verified)</span></td><td>confidence code</td></tr>
+        </tbody></table></div>
+    </details>
+    <details class="sg-about">
+      <summary>What this is, and what it isn’t</summary>
+      <ul>
+        <li><b>It is</b> one sounding at one station, as the source rendered it. It is not a map, not an average and not live.</li>
+        <li><b>Autoscaled — not manually verified:</b> the numbers and black lines come from the ARTIST-5 program; no manual scaling is recorded for this ionogram, and Mother Earth has not checked them. The program is known to miss some features, and its peak height depends on its calculation.</li>
+        <li><b>Space weather at the time:</b> the planetary Kp index was 3+ for 09:00–12:00 UTC (unsettled; GFZ Potsdam, definitive). Kp is a global three-hour index, not a measure of this ionogram’s quality or a cause of anything in it.</li>
+        <li><b>Not identified here:</b> a short arc near 440–465 km, scattered dots beyond 12 MHz (including a yellow colour the image’s legend does not list), and the method behind the dashed curve.</li>
+        <li><b>Not changed:</b> the image is converted losslessly to a smaller file format; every pixel is the same as the source’s rendering.</li>
+      </ul>
+    </details>
   </section>
   <section id="solar" class="sg-obs" aria-labelledby="sx-h">
     <h3 id="sx-h">10. Solar frequencies: connect the Sun’s appearance with its activity</h3>
@@ -643,6 +703,15 @@ b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgMagneti
 b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-magnetic.js?v=202612041700';s.integrity='sha384-OL2JrhLl1nsrihLWZsbZlE5a1bljBATPy+JjbvDxieWzDbOTPuUah0HlZUEw++pv';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgMagnetic)return f(k,'its code is not usable');g++;window.__sgMagnetic.open(t0)};
+s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
+<script>(()=>{const b=document.getElementById('io-open'),st=document.getElementById('io-status'),L=b.textContent;let g=0,s=null,tm=0;
+const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
+const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the ionogram ('+w+'). Nothing is shown; the description stays available.'};
+b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgIono){window.__sgIono.open(t0);return}if(s)return;const k=++g;
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-iono.js?v=202612081300';s.integrity='sha384-mvUVRp/yU7wdgaTzyVvHEatRccOBIPByVmG5uyVT2ie9AEsgPc7zq9W1kdrLMhOC';
+tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
+s.onload=()=>{if(k!==g)return;drop();if(!window.__sgIono)return f(k,'its code is not usable');g++;window.__sgIono.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
 <script>(()=>{const b=document.getElementById('sf-open'),st=document.getElementById('sf-status'),L=b.textContent;let g=0,s=null,tm=0;

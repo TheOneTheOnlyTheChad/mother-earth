@@ -1,0 +1,341 @@
+{
+ "schema": "me-signals-iono-2",
+ "image": [
+  "signals-iono-GR13L_20240502_102500.webp",
+  19256,
+  "6f36e687ecd96675cbbd6e558b02e5b3307f0db1752b94c613c087b64af7f4f6",
+  "image/webp",
+  900,
+  600
+ ],
+ "alt": "Ionogram from the Grahamstown (Makhanda) ionosonde, station GR13L, 2 May 2024 at 10:25 UT, as rendered by the Lowell GIRO Data Center: transmitted frequency from about 1.5 to 16 MHz across, virtual height from 80 to 1,357 km up, coloured echo dots, the ARTIST program’s black lines, and its table of autoscaled values on the left. The section text describes it in full.",
+ "calibration": {
+  "note": "from the image's own grid lines: 2 MHz at x=198, 16 MHz at x=806; 200 km at y=485, 50 km per 18.97 px (measure_iono_traces.py)",
+  "x": [
+   198,
+   2.0,
+   806,
+   16.0
+  ],
+  "y": [
+   485,
+   200.0,
+   466.03,
+   250.0
+  ]
+ },
+ "classes": {
+  "echo": [
+   [
+    16,
+    222,
+    255
+   ],
+   [
+    66,
+    173,
+    255
+   ],
+   [
+    181,
+    0,
+    156
+   ],
+   [
+    255,
+    66,
+    156
+   ],
+   [
+    255,
+    0,
+    49
+   ],
+   [
+    247,
+    181,
+    173
+   ],
+   [
+    0,
+    128,
+    0
+   ],
+   [
+    129,
+    184,
+    96
+   ]
+  ],
+  "O": [
+   [
+    255,
+    66,
+    156
+   ],
+   [
+    255,
+    0,
+    49
+   ]
+  ],
+  "X": [
+   [
+    0,
+    128,
+    0
+   ],
+   [
+    129,
+    184,
+    96
+   ]
+  ],
+  "line": [
+   [
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "marks": [
+  [
+   1,
+   200,
+   470,
+   "obs",
+   "E-region echoes, roughly 100–140 km, at the low-frequency end (from the program’s fmin, 2.60 MHz: autoscaled — not manually verified)",
+   254,
+   514,
+   {
+    "class": "echo",
+    "f": [
+     2.5,
+     3.7
+    ],
+    "h": [
+     90,
+     150
+    ]
+   }
+  ],
+  [
+   2,
+   410,
+   420,
+   "obs",
+   "ordinary (O) echoes from the F region; their delay rises steeply as the frequency nears the program’s foF2, about 11.3 MHz (autoscaled — not manually verified)",
+   461,
+   453,
+   {
+    "class": "O",
+    "f": [
+     7.5,
+     8.5
+    ],
+    "h": [
+     250,
+     320
+    ]
+   }
+  ],
+  [
+   3,
+   652,
+   398,
+   "obs",
+   "extraordinary (X) echoes, split off by Earth’s magnetic field; they continue a little higher, to the program’s fxI, about 12.2 MHz (autoscaled — not manually verified)",
+   589,
+   423,
+   {
+    "class": "X",
+    "f": [
+     10.5,
+     11.5
+    ],
+    "h": [
+     300,
+     450
+    ]
+   }
+  ],
+  [
+   4,
+   410,
+   300,
+   "obs",
+   "echoes at about twice the delay of the O echoes at the same frequencies, consistent with a repeated trip",
+   453,
+   351,
+   {
+    "class": "echo",
+    "f": [
+     7.5,
+     8.5
+    ],
+    "h": [
+     500,
+     620
+    ],
+    "ratio_to": "O",
+    "ratio": [
+     1.8,
+     2.2
+    ],
+    "df": 0.25,
+    "ref_h": [
+     180,
+     420
+    ]
+   }
+  ],
+  [
+   5,
+   395,
+   514,
+   "der",
+   "ARTIST’s calculated true-height profile (the solid black line below the echoes): derived, not observed",
+   360,
+   497,
+   {
+    "class": "line",
+    "f": [
+     5.2,
+     6.2
+    ],
+    "h": [
+     150,
+     230
+    ],
+    "below": "O",
+    "df": 0.25,
+    "ref_h": [
+     180,
+     420
+    ]
+   }
+  ]
+ ],
+ "intro_html": "    <p class=\"sg-tags\"><span class=\"ev obs\">Observed</span> Historical record, 2 May 2024, 10:25 UT (12:25 SAST) · One station · One sounding · Not live</p>\n    <p>An ionosonde measures the ionosphere, the electrically charged upper atmosphere, by sending short radio pulses straight up and timing their echoes while it steps through radio frequencies. The picture it makes is an ionogram. This is one ionogram from Grahamstown (Makhanda) in the Eastern Cape, taken just after local noon. It is a historical example, not a live view.</p>\n    <p class=\"sg-where\"><b>Where:</b> the ionosonde at Grahamstown/Makhanda, station GR13L (33.3° S, 26.5° E), a Digisonde DPS-4D operated by the South African National Space Agency (SANSA). The echoes come from the ionosphere above the station.</p>\n    <ol class=\"sg-where\" id=\"io-steps\">\n      <li><b>Across:</b> the frequency the ionosonde transmitted, in megahertz (MHz), from about 1.5 to 16 MHz.</li>\n      <li><b>Up:</b> <b>virtual height</b>, in kilometres: the echo’s delay times the speed of light, halved. It is what the height would be if the pulse had travelled at the speed of light all the way. The pulse slows down near where it is reflected, so virtual height is greater than the true height. It is not a real altitude.</li>\n      <li><b>The traces:</b> echoes from the lower E region near 100 km, then from the F region higher up. As the frequency nears the F region’s peak (its critical frequency for the ordinary wave; the program gives about 11.3 MHz here, autoscaled — not manually verified), the echo delay rises steeply; above it, that wave passes through. Earth’s magnetic field splits each echo into an ordinary (O) and an extraordinary (X) wave, and X continues a little higher in frequency.</li>\n      <li><b>Repeated trips:</b> a longer echo delay does not by itself place a layer at that altitude. Repeated paths can produce additional traces: here, one higher trace shows about twice the delay of the O echoes at the same frequencies, consistent with a pulse that made the trip twice.</li>\n      <li><b>What is calculated:</b> a computer program, ARTIST-5, picked out the O trace and calculated a true-height profile and a peak height from it. Those are derived, not observed. Sounding from below cannot recover the top side of the electron-density profile, so any continuation of the profile above the peak is modelled.</li>\n      <li><b>The source:</b> the image is shown as the Lowell GIRO Data Center rendered it. Mother Earth’s numbered labels are a separate layer drawn on top, and can be switched off to see the original alone. Numbers quoted from the program are marked autoscaled — not manually verified.</li>\n    </ol>",
+ "describe_html": "      <p id=\"io-words\">The image is a white chart with a grid. Frequency runs along the bottom from about 1.5 to 16 MHz; virtual height runs up the left from 80 to 1,357 km. Coloured dots are echoes; the colours mark the wave (ordinary or extraordinary) and the direction it came from, as the legend on the right of the image explains. A short run of dots near 100 km, at the low-frequency end below about 3.6 MHz, comes from the E region. The main F-region trace starts near 200 km at about 3.8 MHz and climbs, slowly at first and then steeply as it nears the program’s foF2 (about 11.3 MHz, autoscaled — not manually verified); a parallel green trace (the extraordinary wave) ends near the program’s fxI (about 12.2 MHz, autoscaled — not manually verified). Higher up, a fainter trace sits at about twice the delay of the main trace at the same frequencies, from about 6.5 to 10.5 MHz. A few scattered dots, including some beyond 12 MHz and a short arc near 440–465 km, are not identified here. Black lines are drawn by the ARTIST program (autoscaled — not manually verified): a thin line along the ordinary trace, a solid curve below it (its calculated true-height profile, peaking at the program’s hmF2, about 273 km, autoscaled — not manually verified), and a dashed curve above the peak, whose exact method this page does not identify. The left side of the image lists the program’s numbers; a few are explained in the table below.</p>",
+ "table_caption": "As printed on the image, and all autoscaled — not manually verified: every value here was identified by the ARTIST-5 program, not read or checked by Mother Earth. Units for the main plot and the quoted left-hand values are supplied here. Confidence code 11 is the program’s best band (score 81–100), not a guarantee for any number.",
+ "rows": [
+  [
+   "fmin (lowest echo frequency)",
+   "2.60 MHz",
+   "read from observed traces"
+  ],
+  [
+   "h′E (lowest virtual height of the E trace)",
+   "102.7 km",
+   "scaled from observed traces"
+  ],
+  [
+   "h′F (lowest virtual height of the F trace)",
+   "192.5 km",
+   "scaled from observed traces"
+  ],
+  [
+   "foE (E-region critical frequency)",
+   "3.30 MHz",
+   "scaled from observed traces"
+  ],
+  [
+   "foF2 (F2 critical frequency, ordinary wave)",
+   "11.300 MHz, including an adjustment by the profile calculation",
+   "scaled from observed traces"
+  ],
+  [
+   "fxI (highest frequency of the F trace)",
+   "12.20 MHz",
+   "scaled from observed traces"
+  ],
+  [
+   "foF1p (F1 critical frequency, predicted)",
+   "4.65 MHz",
+   "predicted"
+  ],
+  [
+   "hmF2 (true height of the F2 peak)",
+   "272.6 km",
+   "derived"
+  ],
+  [
+   "B0, B1 (profile model parameter estimates)",
+   "104.6 km, 1.48",
+   "model"
+  ],
+  [
+   "C-level (the program’s confidence code)",
+   "11",
+   "confidence code"
+  ]
+ ],
+ "about_items": [
+  "<b>It is</b> one sounding at one station, as the source rendered it. It is not a map, not an average and not live.",
+  "<b>Autoscaled — not manually verified:</b> the numbers and black lines come from the ARTIST-5 program; no manual scaling is recorded for this ionogram, and Mother Earth has not checked them. The program is known to miss some features, and its peak height depends on its calculation.",
+  "<b>Space weather at the time:</b> the planetary Kp index was 3+ for 09:00–12:00 UTC (unsettled; GFZ Potsdam, definitive). Kp is a global three-hour index, not a measure of this ionogram’s quality or a cause of anything in it.",
+  "<b>Not identified here:</b> a short arc near 440–465 km, scattered dots beyond 12 MHz (including a yellow colour the image’s legend does not list), and the method behind the dashed curve.",
+  "<b>Not changed:</b> the image is converted losslessly to a smaller file format; every pixel is the same as the source’s rendering."
+ ],
+ "credit_html": "Ionogram: Grahamstown/Makhanda ionosonde (GR13L), operated by the South African National Space Agency (SANSA). Data accessed via the Global Ionospheric Radio Observatory (GIRO) and the Lowell GIRO Data Center (LGDC), University of Massachusetts Lowell. Used with permission for noncommercial educational purposes. <a href=\"https://lgdc.uml.edu/ionoweb/ionoimage?ursiCode=GR13L&amp;mid=56584324&amp;time=2024-05-02T10:25:00\" target=\"_blank\" rel=\"noopener\">The original source page (LGDC)</a>. Recorded 2 May 2024 at 10:25 UT and shown as the LGDC portal rendered it; numbers quoted from it are autoscaled — not manually verified. The permission covers this one image for noncommercial educational use only. GIRO reference: Reinisch, B. W., and Galkin, I. A. (2011), Global ionospheric radio observatory (GIRO), Earth, Planets and Space 63, 377–381, doi:10.5047/eps.2011.03.001. Kp: GFZ Potsdam (CC BY 4.0).",
+ "sources_html": "  <h2 id=\"signals-ionosphere\">Signals: ionosphere — one ionogram from Grahamstown/Makhanda, 2 May 2024 (observed; historical record; own page)</h2>\n  <p><b>What it is.</b> On <a href=\"signals.html#ionosphere\">the Signals page</a>, the ionosphere part of section 9 of its catalogue: one vertical-incidence ionogram from the Digisonde DPS-4D at Grahamstown/Makhanda (URSI code GR13L, 33.3° S, 26.5° E), operated by the South African National Space Agency (SANSA), recorded on 2 May 2024 at 10:25:00 UT, with a guided explanation of transmitted frequency and virtual height.</p>\n  <p><b>Source.</b> The Lowell GIRO Data Center (LGDC) Digital Ionogram DataBase (DIDBase), image as rendered by its IonoWeb portal: <a href=\"https://lgdc.uml.edu/ionoweb/ionoimage?ursiCode=GR13L&amp;mid=56584324&amp;time=2024-05-02T10:25:00\" target=\"_blank\" rel=\"noopener\">GR13L, 2024-05-02 10:25:00 UT</a> (PNG, 66,135 bytes, sha256 21eb509a954824741bec62cabcffd4d75e91c62a9b335f2dc75a69d0f7a85aad, retrieved 6 December 2026). Autoscaled by ARTIST-5; no manual scaling recorded.</p>\n  <p><b>Names and units of the quoted values.</b> The characteristic names and units follow the ARTIST screen-display table in Stankov, Stegen and Warnant (2010), RMI-Dourbes Ionosonde Database – Status 2010, Royal Meteorological Institute, Brussels: §3, unnumbered table headed “DGS-256/ARTIST Ionogram Screen Display”, printed page 9 of 75 (the RMI report list gives RMI-STR-2010-02; the copy read, on ORBi, is headed TN-RMI-2010-02 and names a fourth author, J.-C. Jodogne). The image prints units only on its bottom rows; units for the main plot and quoted values are supplied by Mother Earth.</p>\n  <p><b>What Mother Earth changed.</b> The image converted losslessly to WebP (pixel-identical, checked at build); Mother Earth’s numbered labels drawn as a separate layer on top, which can be switched off to show the original alone; units added to the few numbers quoted, each labelled autoscaled — not manually verified. Nothing in the image was edited.</p>\n  <p><b>Limits.</b> Virtual height is an echo delay, not a real altitude. The true-height profile and peak height are calculated by ARTIST; sounding from below cannot recover the top side of the electron-density profile, so any continuation above the peak is modelled, and the dashed curve there is not identified here. The program’s confidence code is its own banding, not a quality guarantee. One historical sounding; not live.</p>\n  <p><b>Credit and terms.</b> Ionogram: Grahamstown/Makhanda ionosonde (GR13L), operated by the South African National Space Agency (SANSA). Data accessed via the Global Ionospheric Radio Observatory (GIRO) and the Lowell GIRO Data Center (LGDC), University of Massachusetts Lowell. Used with permission for noncommercial educational purposes. <a href=\"https://lgdc.uml.edu/ionoweb/ionoimage?ursiCode=GR13L&amp;mid=56584324&amp;time=2024-05-02T10:25:00\" target=\"_blank\" rel=\"noopener\">The original source page (LGDC)</a>. Permission: SANSA Space Science, which operates GR13L, gave permission on 8 December 2026 for this one ionogram (GR13L, 2 May 2024, 10:25 UT) to be hosted on this site and kept in its public repository, as the original PNG or a pixel-identical lossless WebP, for noncommercial educational use, viewable without LGDC accounts; GIRO/LGDC confirmed educational use on 7 December 2026. The conditions are followed here: this acknowledgement, a link to the original LGDC source page, Mother Earth’s overlays kept visibly separate from the image, and quoted values labelled autoscaled — not manually verified. Any further SANSA data, automated or bulk retrieval, or commercial use would need a separate request. The LGDC <a href=\"https://giro.uml.edu/didbase/RulesOfTheRoad.html\" target=\"_blank\" rel=\"noopener\">Rules of the Road</a> (CC BY-NC-SA 4.0; sharing limited to account holders) are the general terms; this image is used under the specific permission above. GIRO: Reinisch, B. W., and Galkin, I. A. (2011), Global ionospheric radio observatory (GIRO), Earth, Planets and Space 63, 377–381, doi:10.5047/eps.2011.03.001. <a href=\"http://spase.info/SMWG/Observatory/GIRO\" target=\"_blank\" rel=\"noopener\">SPASE GIRO</a>. Mother Earth’s own code licence does not apply to this image. Kp context: GFZ Potsdam, definitive, CC BY 4.0.</p>\n",
+ "catalogue_state": "ionosphere, one historical ionogram (one station)",
+ "acknowledgement": "Ionogram: Grahamstown/Makhanda ionosonde (GR13L), operated by the South African National Space Agency (SANSA). Data accessed via the Global Ionospheric Radio Observatory (GIRO) and the Lowell GIRO Data Center (LGDC), University of Massachusetts Lowell. Used with permission for noncommercial educational purposes.",
+ "source_url": "https://lgdc.uml.edu/ionoweb/ionoimage?ursiCode=GR13L&mid=56584324&time=2024-05-02T10:25:00",
+ "autoscaled_aliases": [
+  "2.6",
+  "3.3",
+  "11.3",
+  "12.2",
+  "273",
+  "272.6",
+  "11.30",
+  "102.7",
+  "192.5",
+  "4.65",
+  "104.6",
+  "1.48"
+ ],
+ "source": {
+  "schema": "me-signals-source-iono-1",
+  "section": "§9 ionosphere (one ionogram)",
+  "built_by": "phase1/signals/build_iono.py enable, payload phase1/signals/iono/gr13l/content.json",
+  "retrieved": {
+   "url": "https://lgdc.uml.edu/ionoweb/ionoimage?ursiCode=GR13L&mid=56584324&time=2024-05-02T10:25:00",
+   "file": "signals-iono-GR13L_20240502_102500.png",
+   "bytes": 66135,
+   "sha256": "21eb509a954824741bec62cabcffd4d75e91c62a9b335f2dc75a69d0f7a85aad",
+   "date": "2026-12-06",
+   "note": "image as rendered by the LGDC IonoWeb portal (DIDBase); one image, not bulk retrieval"
+  },
+  "image": [
+   "signals-iono-GR13L_20240502_102500.webp",
+   19256,
+   "6f36e687ecd96675cbbd6e558b02e5b3307f0db1752b94c613c087b64af7f4f6"
+  ],
+  "conversion": "lossless WebP (Pillow, method 6); pixel-identical to the retrieved PNG (900 x 600 RGB), checked by build_iono.py make-image and by GPT (macOS ImageIO) on 6 Dec 2026; the retrieved PNG is not published",
+  "acknowledgement": "Ionogram: Grahamstown/Makhanda ionosonde (GR13L), operated by the South African National Space Agency (SANSA). Data accessed via the Global Ionospheric Radio Observatory (GIRO) and the Lowell GIRO Data Center (LGDC), University of Massachusetts Lowell. Used with permission for noncommercial educational purposes.",
+  "source_url": "https://lgdc.uml.edu/ionoweb/ionoimage?ursiCode=GR13L&mid=56584324&time=2024-05-02T10:25:00",
+  "permission": {
+   "granted_by": "SANSA Space Science (operator of GR13L)",
+   "date": "2026-12-08",
+   "scope": "this one image (GR13L, 2 May 2024, 10:25 UT); hosting on the site and in the public repository, as the original PNG or a pixel-identical lossless WebP; noncommercial educational use; no LGDC account needed to view",
+   "conditions": [
+    "use the acknowledgement verbatim",
+    "link to the original LGDC source page",
+    "keep explanatory overlays visibly separate from the original image",
+    "label quoted autoscaled values as autoscaled and not manually verified"
+   ],
+   "not_covered": "further SANSA data, automated or bulk retrieval, commercial use",
+   "giro_lgdc": "educational use confirmed, 7 Dec 2026",
+   "correspondence": "kept privately, outside the repository"
+  },
+  "autoscaling": "ARTIST-5; no manual scaling recorded; every quoted value labelled \"autoscaled — not manually verified\"",
+  "context": {
+   "kp": "GFZ Potsdam definitive Kp 3+ for 09:00-12:00 UTC, 2 May 2024 (CC BY 4.0)"
+  },
+  "last_checked": "2026-12-08"
+ }
+}

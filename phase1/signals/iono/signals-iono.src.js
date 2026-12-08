@@ -38,7 +38,7 @@ function build(img) {
     + `<circle cx="${x}" cy="${y}" r="11"/><text x="${x}" y="${y + 5}" text-anchor="middle">${n}</text></g>`).join('');
   view.innerHTML = `<figure class="io-fig"><div class="io-box" id="io-box"></div>
 <svg id="io-svg" viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false">${marks}</svg>
-<figcaption><label><input type="checkbox" id="io-show" checked> Show Mother Earth’s numbered labels (listed above; the image underneath is unchanged)</label></figcaption></figure>`;
+<figcaption class="io-svg-note">The image is shown exactly as the source rendered it; nothing in it is changed. The numbered circles and lines are <b>Mother Earth’s own labels</b>, a separate layer drawn on top. <label><input type="checkbox" id="io-show" checked> Show Mother Earth’s labels</label> (switch them off to see the original alone)</figcaption></figure>`;
   img.id = 'io-img'; img.alt = view.dataset.alt || ''; img.width = w; img.height = h; $('io-box').append(img, $('io-svg'));
   $('io-show').addEventListener('change', e => { $('io-svg').style.display = e.target.checked ? '' : 'none'; });
 }
@@ -68,7 +68,7 @@ async function open(t0) {
     if (left() < 0) throw E(LATE, 'timeout');
     clearTimeout(timer); S.ctl = null; S.state = 'ready';
     view.style.visibility = ''; view.inert = false; btn.hidden = true;
-    st.textContent = 'Loaded: the ionogram as the source rendered it, with Mother Earth’s numbered labels drawn on top.';
+    st.textContent = 'Loaded: the ionogram as the source rendered it, with Mother Earth’s numbered labels drawn as a separate layer on top.';
   } catch (e) {
     clearTimeout(timer);
     if (!alive()) return;

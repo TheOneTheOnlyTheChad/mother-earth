@@ -1,0 +1,40 @@
+{
+ "schema": "me-signals-source-iono-1",
+ "section": "§9 ionosphere (one ionogram)",
+ "built_by": "phase1/signals/build_iono.py enable, payload phase1/signals/iono/gr13l/content.json",
+ "retrieved": {
+  "url": "https://lgdc.uml.edu/ionoweb/ionoimage?ursiCode=GR13L&mid=56584324&time=2024-05-02T10:25:00",
+  "file": "signals-iono-GR13L_20240502_102500.png",
+  "bytes": 66135,
+  "sha256": "21eb509a954824741bec62cabcffd4d75e91c62a9b335f2dc75a69d0f7a85aad",
+  "date": "2026-12-06",
+  "note": "image as rendered by the LGDC IonoWeb portal (DIDBase); one image, not bulk retrieval"
+ },
+ "image": [
+  "signals-iono-GR13L_20240502_102500.webp",
+  19256,
+  "6f36e687ecd96675cbbd6e558b02e5b3307f0db1752b94c613c087b64af7f4f6"
+ ],
+ "conversion": "lossless WebP (Pillow, method 6); pixel-identical to the retrieved PNG (900 x 600 RGB), checked by build_iono.py make-image and by GPT (macOS ImageIO) on 6 Dec 2026; the retrieved PNG is not published",
+ "acknowledgement": "Ionogram: Grahamstown/Makhanda ionosonde (GR13L), operated by the South African National Space Agency (SANSA). Data accessed via the Global Ionospheric Radio Observatory (GIRO) and the Lowell GIRO Data Center (LGDC), University of Massachusetts Lowell. Used with permission for noncommercial educational purposes.",
+ "source_url": "https://lgdc.uml.edu/ionoweb/ionoimage?ursiCode=GR13L&mid=56584324&time=2024-05-02T10:25:00",
+ "permission": {
+  "granted_by": "SANSA Space Science (operator of GR13L)",
+  "date": "2026-12-08",
+  "scope": "this one image (GR13L, 2 May 2024, 10:25 UT); hosting on the site and in the public repository, as the original PNG or a pixel-identical lossless WebP; noncommercial educational use; no LGDC account needed to view",
+  "conditions": [
+   "use the acknowledgement verbatim",
+   "link to the original LGDC source page",
+   "keep explanatory overlays visibly separate from the original image",
+   "label quoted autoscaled values as autoscaled and not manually verified"
+  ],
+  "not_covered": "further SANSA data, automated or bulk retrieval, commercial use",
+  "giro_lgdc": "educational use confirmed, 7 Dec 2026",
+  "correspondence": "kept privately, outside the repository"
+ },
+ "autoscaling": "ARTIST-5; no manual scaling recorded; every quoted value labelled \"autoscaled — not manually verified\"",
+ "context": {
+  "kp": "GFZ Potsdam definitive Kp 3+ for 09:00-12:00 UTC, 2 May 2024 (CC BY 4.0)"
+ },
+ "last_checked": "2026-12-08"
+}
