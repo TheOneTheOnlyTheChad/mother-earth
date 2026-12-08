@@ -28,7 +28,7 @@ const S = { state: 'idle', why: '', gen: 0, ctl: null, urls: [], D: null, vel: n
   el: null, elx: null, cjob: null, xjob: null, sel: { col: 60, row: 0, nocell: '' }, wsel: 2772, raf: 0, loopOn: false, mode: '' };
 window.__sgSeismicState = Object.freeze({ get state() { return S.state; }, get why() { return S.why; }, get gen() { return S.gen; }, get qty() { return S.qty; },
   get variant() { return S.variant; }, get sel() { return Object.freeze({ ...S.sel }); }, get wsel() { return S.wsel; }, get loopOn() { return S.loopOn; },
-  get urls() { return S.urls.length; }, get hasAudio() { return !!S.el; }, get hasExcerpt() { return !!S.elx; }, get hasCounts() { return !!S.cnt; },
+  get urls() { return S.urls.length; }, get hasAudio() { return !!S.el; }, get hasExcerpt() { return !!S.elx; }, get hasCounts() { return !!S.cnt; }, get hasPool() { return !!S.pool; },
   get cjob() { return !!S.cjob; }, get xjob() { return !!S.xjob; }, get mode() { return S.mode; }, get utc() { return utc; } });
 
 const btn = $('ss-open'), status = $('ss-status'), view = $('ss-view');
@@ -91,7 +91,7 @@ function release() {
   for (const u of S.urls) URL.revokeObjectURL(u); S.urls = [];
 }
 function retire() { S.gen++; if (S.ctl) { S.ctl.abort(); S.ctl = null; } release(); }
-function clearView() { view.hidden = true; view.style.visibility = ''; view.inert = false; view.innerHTML = ''; S.D = S.vel = S.cnt = S.codes = null; S.qty = 'vel'; S.variant = 'full'; }
+function clearView() { view.hidden = true; view.style.visibility = ''; view.inert = false; view.innerHTML = ''; S.D = S.vel = S.cnt = S.codes = S.pool = null; S.qty = 'vel'; S.variant = 'full'; }
 function fail(gen, why) {
   if (gen !== S.gen) return;
   retire(); clearView(); S.state = 'failed'; S.why = why;
@@ -197,6 +197,7 @@ async function decodeGrid(buf) {
   return out;
 }
 function vol() { const v = $('ss-vol'); return v ? Math.max(0, Math.min(1, +v.value)) : 1; }
+function ended(a) { stopLoop(); drawCursor(); if (cur() === a && $('ss-pmsg')) $('ss-pmsg').textContent = 'Finished. Press Play to hear it again.'; }   // F1a: both variants
 function prepareAudio(buf, gen, left, secs, excerpt) {
   return new Promise(resolve => {
     const a = document.createElement('audio');
@@ -210,7 +211,7 @@ function prepareAudio(buf, gen, left, secs, excerpt) {
     a.oncanplay = () => finish(left() < 0 ? { ok: false, why: LATE_AUDIO } : Math.abs(a.duration - secs) < 0.05 ? { ok: true } : { ok: false, why: 'the decoded sound has an unexpected length' });
     a.onerror = () => finish({ ok: false, why: 'the sound could not be decoded' });
     a.addEventListener('play', () => { pauseOthers(a); startLoop(); }); a.addEventListener('pause', () => { stopLoop(); drawCursor(); });
-    a.addEventListener('ended', () => { stopLoop(); drawCursor(); }); a.addEventListener('seeked', drawCursor);
+    a.addEventListener('ended', () => ended(a)); a.addEventListener('seeked', drawCursor);
     a.volume = vol(); a.src = u; a.load(); a.hidden = true; view.appendChild(a);
   });
 }
@@ -249,7 +250,7 @@ function jobAudio(buf, j, secs) {   // the element and URL are the job's until a
     a.oncanplay = () => { if (j.media !== a) return; finish(Math.abs(a.duration - secs) < 0.05 ? { ok: true } : { ok: false, why: 'the decoded sound has an unexpected length' }); };
     a.onerror = () => { if (j.media === a) finish({ ok: false, why: 'the sound could not be decoded' }); };
     a.addEventListener('play', () => { pauseOthers(a); startLoop(); }); a.addEventListener('pause', () => { stopLoop(); drawCursor(); });
-    a.addEventListener('ended', () => { stopLoop(); drawCursor(); }); a.addEventListener('seeked', drawCursor);
+    a.addEventListener('ended', () => ended(a)); a.addEventListener('seeked', drawCursor);
     a.volume = vol(); a.src = u; a.load(); a.hidden = true; view.appendChild(a);
   });
 }

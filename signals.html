@@ -655,7 +655,7 @@ for(const b of bs)b.addEventListener('click',()=>go(b.dataset.rec,performance.no
 addEventListener('pageshow',e=>{if(e.persisted&&!window.__sgAnimals&&s){g++;clearTimeout(tm);s.remove();s=null;st.textContent='Stopped when you left. Nothing is shown.'}})})();</script>
 <script>(()=>{const b=document.getElementById('ss-open'),st=document.getElementById('ss-status');let g=0;
 b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSeismic){window.__sgSeismic.open(t0);return}const k=++g;
-b.disabled=true;st.textContent='Loading…';const s=document.createElement('script');s.src='signals-seismic.js?v=202612021600';s.integrity='sha384-DDARaJnx7OQEUJSUOG7d9CosLh/J9cAvQDtpoBtJDSM6sKrAwQnD/OXwK+lTxK0e';
+b.disabled=true;st.textContent='Loading…';const s=document.createElement('script');s.src='signals-seismic.js?v=202612081900';s.integrity='sha384-ej8hoVCUqKiSB7uIGN2stn1d1gPBOmFigCmrKm/xJLku+ufgiiqAUY9RR4V09hfe';
 const f=w=>{if(k!==g)return;g++;s.remove();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the earthquake panel ('+w+'). Nothing is shown.'};
 const tm=setTimeout(()=>f('it took longer than 20 seconds'),20000);
 s.onload=()=>{clearTimeout(tm);if(k!==g)return;if(!window.__sgSeismic)return f('its code is not usable');g++;window.__sgSeismic.open(t0)};
@@ -692,7 +692,7 @@ addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.text
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the frequency chart ('+w+'). The chart is not shown; the description, diagram and table stay available.'};
 b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSchumann){window.__sgSchumann.open(t0);return}if(s)return;const k=++g;
-b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-schumann.js?v=202612040932';s.integrity='sha384-xuEZApK+Za5BJhLqXbsK7Wi1KqIumjRkKVbLroPFL0iTI8mDDsjKWe6uJsY8B7sd';
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-schumann.js?v=202612081900';s.integrity='sha384-hc2U0eX9UNRQTPEypJpogVlc7hwlGq80EQG5qRjfmlUxlepaTtUoBVgXfO/1vBv4';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgSchumann)return f(k,'its code is not usable');g++;window.__sgSchumann.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
