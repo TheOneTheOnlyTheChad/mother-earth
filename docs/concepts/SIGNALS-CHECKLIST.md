@@ -1,5 +1,7 @@
 # SIGNALS programme checklist
 
+**Rev 99, 8 Dec 2026 — §9 IONOSPHERE LIVE WITH THE 67-MARK OVERVIEW**: merge `dd93a33` of RC head `aed7627` (payload `35bf378`) on Chad's Approve line; Claude 162/162; smoke passes; GPT final RC review PASS filed. Record `reviews/2026-12-08-signals-iono-activation-release-record.md`. Cleanup and the handover next.
+
 **Rev 98, 8 Dec 2026 — ionosphere activation RC**: candidate `35bf378` (served bytes as reviewed at `6fe0cb1`); 162-path manifest `756b72ab…a965` and verifier `b51e76b7…5a52`; local 162/162 with negative controls; overview cap 16,500 B (Chad). Record `reviews/2026-12-08-signals-iono-activation-rc.md`. For GPT's final review.
 
 **Rev 97, 8 Dec 2026 — ionosphere activation preview r2**: on Chad's go, the shared overview gains the §9 ionosphere row: Panel B, one approximate transmitted-frequency coverage mark, 1.5–16 MHz; no cadence or duration. The 41 released rows are preserved. The overview growth cap is exceeded by 255 B (16,255 / 16,000 B; proposed 16,500 B, Chad's decision). Record `reviews/2026-12-08-signals-iono-activation-preview-r2.md`.
@@ -393,4 +395,5 @@ IDs I-a–I-h are local to this block.
 | I-f | GPT focused preview review | REVISE R1–R2 at `38cabaf` (filed unchanged); r1 fixes done; **focused recheck pending** | `reviews/2026-12-08-signals-iono-activation-preview-review-gpt.md`; `…-preview-r1.md` |
 | I-f2 | Overview row for the ionosphere (Chad's go): Panel B coverage 1.5–16 MHz; released rows preserved; overview growth cap decision pending (16,255 / 16,000 B) | preview r2 | `reviews/2026-12-08-signals-iono-activation-preview-r2.md` |
 | I-g | RC: REGISTER entry, 162-path manifest (three changed, three added) and verifier, local verification and negative controls, final local check-activated on the RC head | done (RC); final review pending | `reviews/2026-12-08-signals-iono-activation-rc.md` |
-| I-h | Release on Chad's own Approve line naming the exact RC head | after the RC | — |
+| I-h | Release on Chad's own Approve line naming the exact RC head | **done, live**: merge `dd93a33` of `aed7627`; 162/162 (Claude, 15:24:29–15:25:26 UTC); smoke passes | `reviews/2026-12-08-signals-iono-activation-release-record.md` |
+| I-i | Cleanup and handover | after Chad's go | — |

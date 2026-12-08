@@ -1,7 +1,8 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 1.4, 8 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 1.5, 8 Dec 2026)
 
 Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
 
+- **Rev 1.5** (8 Dec): **C17 completed**: the §9 ionosphere is live (merge `dd93a33`), with the overview's ionosphere row (67 marks). The in-force served comparison is the 162-path activation manifest.
 - **Rev 1.4** (8 Dec): on Chad's go, C17 also adds the ionosphere to the C0 overview: Panel B, a transmitted-frequency coverage row, 1.5–16 MHz; no invented cadence or duration. It releases with the activation.
 - **Rev 1.3** (8 Dec): **C0 completed** (overview released, merge `66d8d11`). C1 stays §10 solar imagery. **C17 moves from held to in progress** on Chad's go for the activation preview (branch `signals-iono-activate`, from main `48ac68e`); production still needs his exact-candidate Approve line.
 - **Rev 1.2** (8 Dec): C17 permission status updated after SANSA's reply (GR13L, 2 May 2024, 10:25 UT). Activation remains its own candidate.
@@ -31,6 +32,7 @@ Claude · docs only. **Nothing is built, acquired, contacted, deleted or deploye
 | ☑ 12B | GW150914 strain, spectrogram, audio | `787b49b` | `reviews/2026-12-05-signals-gw-release-record.md` |
 | ☑ 12B G8 | Open wording fix | `e73be90` | `reviews/2026-12-08-signals-gw-g8-release-record.md` |
 | ☑ C0 | Shared overview "Timescales at a glance" | `66d8d11` | `reviews/2026-12-08-signals-overview-release-record.md` |
+| ☑ C17 | §9 ionosphere: one permitted GR13L ionogram; the overview's §9 row | `dd93a33` | `reviews/2026-12-08-signals-iono-activation-release-record.md` |
 
 - **Shared contract met:** one route; twelve labels; lazy panels; SOURCE.json and REGISTER records; pinned samples; no pollers; audio on user action only; historical data never shown as live.
 - **In-force served comparison:** the overview 159-path manifest (`5a24a022…11dc`), since merge `66d8d11`. **Claude's** pinned verification, 159/159 with `manifest_ok` true, ran at 11:45:32–11:46:26 SAST on 8 Dec. *(Before: the G8 158-path manifest, `844683cb…0100`; 158/158 at 06:14:06–06:14:56 SAST.)*
@@ -196,7 +198,7 @@ Each item lists:
   - the definition is unverified.
 - **Recommendation:** close **this amplitude product** as not supportable from current evidence, unless the authors clarify it (contact only on Chad's go). That is not a finding that every Schumann amplitude observation is impossible; the definition and quality problem and this decision stay visible. C3 gives the meaningful extension instead.
 
-### C17. §9 Ionosphere activation (N7): **in progress — Chad's go (8 Dec) for the activation preview; production needs his exact-candidate Approve line**
+### C17. §9 Ionosphere activation (N7): **☑ completed** (released 8 Dec, merge `dd93a33` of RC head `aed7627`; Claude 162/162; GPT final RC review PASS)
 - **Permission status (GR13L, 2 May 2024, 10:25 UT):**
   - **GIRO/LGDC** (Ivan Galkin, 7 Dec 2026): educational use fine.
   - **SANSA Space Science** (Kate, 8 Dec 2026, 08:53 as shown in Chad's Gmail): **permission granted** for this single ionogram, for noncommercial educational use.

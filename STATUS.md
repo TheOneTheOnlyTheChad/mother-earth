@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 8 Dec 2026
 
+## 8 Dec 15:23 UTC — **SIGNALS §9 ionosphere live (one permitted GR13L ionogram) with the 67-mark overview**
+- Chad: "Approve: merge and deploy RC head `aed762711d8ca2c654236139d75e94334600ab70` on `signals-iono-activate`, with manifest payload `35bf378ab8e82b2e58321dc117d0a8d14fbe2989`, enabling the single permitted GR13L ionogram and the 67-mark overview. Run the reviewed live verification and focused smoke. No hub changes."
+- Merge `dd93a33` (tree = RC head); deployed by 15:24:22. Pinned verifier `b51e76b7…5a52` against manifest `756b72ab…a965`: `manifest_ok` true, **162/162** (15:24:29–15:25:26 UTC = 17:24:29–17:25:26 SAST).
+- Smoke: the acknowledgement and LGDC link with the image, before load; ten labelled values. Open = module + WebP; five separate labels that switch off and on. Overview: 67 marks, 42 rows, the ionosphere row linked once. At 390 px the page stays 390 px. Sources entry complete. Hub 0.6.25 read only.
+- GPT final RC review (PASS at `aed7627`) filed unchanged (`66062221…7f10`; zip `62f09af0…4725`, MANIFEST 28/28). Final private checks at the RC head filed: 56/56 local, 55/55 public, `check-activated` with no new material.
+- Record `reviews/2026-12-08-signals-iono-activation-release-record.md`; checklist rev 99. Rollback: `git revert -m 1 dd93a33`. Cleanup and handover next, on Chad's go.
+
 ## 8 Dec (see commit time) — **SIGNALS §9 ionosphere activation (with the overview row): release candidate for GPT's final review** (branch `signals-iono-activate`; not merged, not deployed)
 - Chad: overview growth cap 16,500 B accepted. GPT's r2 recheck PASS at `6fe0cb1`, filed unchanged (`5fc1a0d8…7698`; zip `f3d08af9…113b`, MANIFEST 32/32). The single cap constant was updated; overview 46/46.
 - Candidate `35bf378`: REGISTER ionosphere entry (permission, conditions, pins, Kp; no correspondence) and the overview entry's update; the manifest script covers `assets/signals/ionosphere/`. Served bytes are identical to `6fe0cb1`.
