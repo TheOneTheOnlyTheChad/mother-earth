@@ -52,7 +52,7 @@
     "approx": 1
    }
   ],
-  "basis": "animals SOURCE .recordings.A.bands; NOAA quality Compromised 20–50 Hz for this recorder; feature: section text"
+  "basis": "animals SOURCE .recordings.A.bands; NOAA quality on the clip date (2018-11-23): Compromised 20–50 Hz, Good 50–24,000 Hz; feature: section text"
  },
  {
   "p": "A",
@@ -75,7 +75,7 @@
     "approx": 1
    }
   ],
-  "basis": "animals SOURCE .recordings.B.bands; feature: section text"
+  "basis": "animals SOURCE .recordings.B.bands; NOAA quality on the clip date (2020-02-25): Good 20–24,000 Hz; feature: section text"
  },
  {
   "p": "A",
@@ -98,7 +98,7 @@
     "approx": 1
    }
   ],
-  "basis": "animals SOURCE .recordings.C.bands; feature: section text"
+  "basis": "animals SOURCE .recordings.C.bands; NOAA quality on the clip date (2020-06-07): Good 20–24,000 Hz; feature: section text"
  },
  {
   "p": "A",
@@ -121,7 +121,7 @@
     "approx": 1
    }
   ],
-  "basis": "animals SOURCE .recordings.D.bands; NOAA quality Compromised 0–24000 Hz for this recorder; feature: section text"
+  "basis": "animals SOURCE .recordings.D.bands; NOAA quality on the clip date (2019-09-04): Good 20–24,000 Hz; feature: section text"
  },
  {
   "p": "A",

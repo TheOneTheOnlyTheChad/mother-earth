@@ -43,11 +43,16 @@ export function buildRows() {
     const lo = bands[0][1], hi = bands[1][0];   // displayed grid = between the empty bottom and top cells (row-bin edges)
     must(feats[i][3].test(hear[i]), `animals ${k} hear text`);
     const blank = bands[2] ? `; ${bands[2][0] / 1000}–${bands[2][1] / 1000} kHz ${bands[2][2] === 'notinclip' ? 'not in the clip' : 'removed by the 8 kHz derivative'}` : '';
-    const q = r.quality.filter(x => x[0] !== 'Good' && +x[1] < 1000).map(x => `NOAA quality ${x[0]} ${x[1]}–${x[2]} Hz for this recorder`);
+    // NOAA quality rows apply by date AND band: keep only rows whose interval overlaps this clip (start .. start + seconds)
+    const c0 = Date.parse(r.nominal_start_utc), c1 = c0 + r.audio.seconds * 1000;
+    const q = r.quality.map(x => { const [d0, d1] = x[3].split(' to ').map(s => Date.parse(s + 'Z')); return { x, d0, d1 }; })
+      .filter(({ d0, d1 }) => d0 < c1 && d1 > c0)
+      .map(({ x, d0, d1 }) => `${x[0]} ${(+x[1]).toLocaleString('en-US')}–${(+x[2]).toLocaleString('en-US')} Hz${d0 <= c0 && d1 >= c1 ? '' : ' (covers only part of the clip)'}`);
+    must(q.length > 0, `animals ${k}: no quality row applies to the clip date`);
     row('A', 'Sound in water', 'calls', '§5', names[k], [
       m('cov', lo, hi, `displayed grid ${lo.toFixed(2)}–${hi.toFixed(2)} Hz${blank}`),
       m('feat', feats[i][0], feats[i][1], `${feats[i][2]} (this clip)`, { approx: 1 })],
-      `animals SOURCE .recordings.${k}.bands${q.length ? '; ' + q.join('; ') : ''}; feature: section text`);
+      `animals SOURCE .recordings.${k}.bands; NOAA quality on the clip date (${r.nominal_start_utc.slice(0, 10)}): ${q.join(', ')}; feature: section text`);
   });
   const se = S('seismic'); const u = num(/^([\d.]+)-([\d.]+) Hz$/, se.processing.zones.unity, 'seismic unity');
   row('A', 'Ground motion', 'seismic', '§6', 'Seismic (II.SUR, BHZ)', [m('proc', +u[1], +u[2], `processed band ${u[1]}–${u[2]} Hz`)],
@@ -155,14 +160,17 @@ export function tableHtml(rows) {
   for (const P of PANELS) {
     out.push(`<tbody><tr><th scope="rowgroup" colspan="3">${esc(P.title)} (${P.unit})</th></tr>`);
     for (const r of rows.filter(x => x.p === P.p))
-      out.push(`<tr><th scope="row"><a href="#${r.sec}">${esc(r.n + ' ' + r.label)}</a> <span class="dim">${esc(r.fam)}</span></th><td>${r.marks.map(k => `${TYPES[k.t]}: ${esc(k.txt)}`).join('<br>')}</td><td>${esc(r.basis)}</td></tr>`);
+      out.push(`<tr><th scope="row"><a href="#${r.sec}">${esc(r.n + ' ' + r.label)}</a> <span class="dim">${esc(r.fam)}</span></th><td>${r.marks.map(k => `${TYPES[k.t]}${k.approx ? ' (approximate)' : ''}: ${esc(k.txt)}`).join('<br>')}</td><td>${esc(r.basis)}</td></tr>`);
     out.push('</tbody>');
   }
   out.push('</table></div>', '<!-- OVERVIEW TABLE END -->');
   return out.join('\n');
 }
-const compact = rows => rows.map(r => ({ p: r.p, f: r.fam, s: r.sec, n: r.n, l: r.label, m: r.marks.map(k => [k.t, +k.a.toPrecision(7), +k.b.toPrecision(7)]) }));
+const compact = rows => rows.map(r => ({ p: r.p, f: r.fam, s: r.sec, n: r.n, l: r.label, m: r.marks.map(k => k.approx ? [k.t, +k.a.toPrecision(7), +k.b.toPrecision(7), 1] : [k.t, +k.a.toPrecision(7), +k.b.toPrecision(7)]) }));
 export const moduleConst = rows => `/* BEGIN ROWS (built by phase1/signals/build_overview.mjs) */\nconst ROWS = ${JSON.stringify(compact(rows))};\n/* END ROWS */`;
+// The Open button states the module's real size, rounded to whole decimal KB (G8 lesson: say what Open will load).
+const RE_OPEN = /Show the figure \(about \d+ KB\)/;
+export const openLabel = (html, bytes) => { must(RE_OPEN.test(html), 'Open label'); return html.replace(RE_OPEN, `Show the figure (about ${Math.round(bytes / 1000)} KB)`); };
 const sri = b => 'sha384-' + crypto.createHash('sha384').update(b).digest('base64');
 const RE_TABLE = /<!-- OVERVIEW TABLE BEGIN[\s\S]*?<!-- OVERVIEW TABLE END -->/, RE_ROWS = /\/\* BEGIN ROWS[\s\S]*?\/\* END ROWS \*\//, RE_LOADER = /s\.src='signals-overview\.js\?v=(\d+)';s\.integrity='([^']+)'/;
 
@@ -173,12 +181,12 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   must(RE_ROWS.test(mod) && RE_TABLE.test(page) && RE_LOADER.test(page), 'markers present');
   if (process.argv[2] === '--write') {
     const key = process.argv[3]; must(/^\d{12}$/.test(key || ''), 'give a 12-digit key');
-    const page2 = page1.replace(RE_LOADER, `s.src='signals-overview.js?v=${key}';s.integrity='${sri(Buffer.from(mod2))}'`);
+    const page2 = openLabel(page1, Buffer.byteLength(mod2)).replace(RE_LOADER, `s.src='signals-overview.js?v=${key}';s.integrity='${sri(Buffer.from(mod2))}'`);
     fs.writeFileSync(path.join(ROOT, 'phase1/signals/overview_rows.json'), json); fs.writeFileSync(path.join(ROOT, 'signals-overview.js'), mod2); fs.writeFileSync(path.join(ROOT, 'signals.html'), page2);
     console.log(`written: ${rows.length} rows, ${rows.reduce((a, r) => a + r.marks.length, 0)} marks; key ${key}; ${sri(Buffer.from(mod2))}`);
   } else {
     const cur = page.match(RE_LOADER), jsonOk = fs.existsSync(path.join(ROOT, 'phase1/signals/overview_rows.json')) && rd('phase1/signals/overview_rows.json') === json;
-    const okAll = mod2 === mod && page1 === page && cur[2] === sri(Buffer.from(mod)) && jsonOk;
+    const okAll = mod2 === mod && openLabel(page1, Buffer.byteLength(mod)) === page && cur[2] === sri(Buffer.from(mod)) && jsonOk;
     console.log(okAll ? `OK: rows, module, table and SRI agree (${rows.length} rows; key ${cur[1]})` : `DIFFERS: module ${mod2 === mod} table ${page1 === page} sri ${cur[2] === sri(Buffer.from(mod))} json ${jsonOk}`);
     process.exit(okAll ? 0 : 1);
   }

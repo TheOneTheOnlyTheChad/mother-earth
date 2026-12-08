@@ -6,14 +6,20 @@
  * from phase1/signals/build_overview.mjs or the module. Byte gates measure against the frozen integration base BASE_REF
  * (default bdcea3b, the main this branch was cut from), never against the historical radioastro 0b gate.
  * BREAK=<name>: module-* names transform the served module's ROWS/PANELS (loader SRI restamped); page-* names edit signals.html.
- * The edit must apply (else exit 2) and the suite must fail. */
+ * builder-* names mutate the builder in the export and regenerate its outputs there (a fault entering through the real build path).
+ * The edit must apply (else exit 2) and the suite must fail.
+ * r1 (8 Dec): GPT preview review R1–R3 — date-applicable quality (1h), label collisions (2l), truthful restored status (3j), Open wording (0h). */
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), crypto = require('crypto'), os = require('os');
 const { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..'), BREAK = process.env.BREAK || '', BASE_REF = process.env.BASE_REF || 'bdcea3b858a9c5d7cee23be4b5c52d14d464297d';
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'overview-ui-')); execFileSync('sh', ['-c', `git -C "${ROOT}" archive HEAD | tar -x -C "${TMP}"`]);
 const rd = p => fs.readFileSync(path.join(TMP, p), 'utf8'), J = p => JSON.parse(rd(p));
+const BBREAKS = { 'quality-date-insensitive': [".filter(({ d0, d1 }) => d0 < c1 && d1 > c0)", ".filter(() => true)"] };
+if (BBREAKS[BREAK]) { const bp = path.join(TMP, 'phase1/signals/build_overview.mjs'), src = fs.readFileSync(bp, 'utf8'), [a, z] = BBREAKS[BREAK];
+  if (!src.includes(a)) { console.log(`BREAK ${BREAK} did not apply`); process.exit(2); }
+  fs.writeFileSync(bp, src.replace(a, z)); execFileSync('node', [bp, '--write', '202612081100'], { stdio: 'pipe' }); console.log('BREAK applied (builder, outputs regenerated): ' + BREAK); }
 const sri = t => 'sha384-' + crypto.createHash('sha384').update(t).digest('base64');
-const C = 299792458, CAPS = { module: 13500, growth: 16000, css: 0 }, TARGETS = { module: 12000, growth: 3000, css: 600 };
+const C = 299792458, CAPS = { module: 13500, growth: 16000, css: 0 } /* caps accepted by Chad, 8 Dec */, TARGETS = { module: 12000, growth: 3000, css: 600 };
 let pass = 0, fail = 0; const ok = (name, cond, info) => { if (cond) pass++; else { fail++; console.log('FAIL', name, info !== undefined ? JSON.stringify(info).slice(0, 500) : ''); } };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const near = (a, b, rel = 1e-6) => Math.abs(a - b) <= rel * Math.max(Math.abs(a), Math.abs(b), 1e-30);
@@ -30,6 +36,7 @@ const MBREAKS = {
   'rate-substitution': xRows(R => { find(R, 'C', '§12B').m[1][1] = find(R, 'C', '§12B').m[1][2] = 1 / 4096; }),
   'clip-swap': xRows(R => { const a = find(R, 'D', '§5', 'A'), d = find(R, 'D', '§5', 'D'); [a.m, d.m] = [d.m, a.m]; }),
   'amplitude-axis': js => js.replace("u: 's', lo: 1e-5", "u: 'dB', lo: 1e-5"),
+  'tick-collision': js => js.replace("(i % 2 ? 15 : 0)", "(narrow && i % 2 ? 15 : 0)"),   // restores the r0 desktop layout (one baseline)
 };
 const PBREAKS = {
   'no-static-table': [[/<!-- OVERVIEW TABLE BEGIN[\s\S]*?<!-- OVERVIEW TABLE END -->/, '']],
@@ -38,9 +45,11 @@ const PBREAKS = {
   'late-reveal': [["if(k!==g)return;if(performance.now()-t0>MS)return fail(k,LATE);", "if(k!==g)return;"], ["if(k!==g||performance.now()-t0>MS)return fail(k,LATE);", "if(k!==g)return fail(k,LATE);"]],
   'no-retire-close': [["d.addEventListener('toggle',()=>{if(!d.open)stop('when you closed the overview')});", ""]],
   'no-retire-nav': [["addEventListener('hashchange',()=>{if(location.hash!=='#overview')stop('when you went to another section')});", ""]],
+  'stale-status': [[";st.textContent=S0})})();", "})})();"]],
+  'open-wording': [[/Show the figure \(about \d+ KB\)/, 'Show the figure (about 12 KB)']],
   'no-retire-hidden': [["document.addEventListener('visibilitychange',()=>{if(document.hidden)stop('because the page was hidden')});", ""]],
 };
-if (BREAK && !MBREAKS[BREAK] && !PBREAKS[BREAK]) { console.log('unknown BREAK ' + BREAK); process.exit(2); }
+if (BREAK && !MBREAKS[BREAK] && !PBREAKS[BREAK] && !BBREAKS[BREAK]) { console.log('unknown BREAK ' + BREAK); process.exit(2); }
 const MOD_COMMITTED = rd('signals-overview.js'); let MOD = MOD_COMMITTED;
 if (MBREAKS[BREAK]) { const z = MBREAKS[BREAK](MOD); if (z === MOD) { console.log(`BREAK ${BREAK} did not apply`); process.exit(2); } MOD = z; console.log('BREAK applied (module): ' + BREAK); }
 const HTML_COMMITTED = rd('signals.html'); let HTML_RAW = HTML_COMMITTED;
@@ -102,6 +111,11 @@ async function page(opts = {}) {
   await p.goto('http://localhost/signals.html'); await p.waitForTimeout(120);
   return { b, p, log, errs };
 }
+const collisions = () => { const out = [];   // pairwise overlap of tick/axis labels within each panel (CSS px boxes)
+  document.querySelectorAll('#ov-fig svg').forEach(s => { const L = [...s.querySelectorAll('text.ov-tk, text.ov-at')].map(t => ({ t: t.textContent, r: t.getBoundingClientRect() }));
+    for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const a = L[i].r, b = L[j].r;
+      const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left), oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      if (ox > -4 && oy > 1) out.push([s.dataset.panel, L[i].t, L[j].t, Math.round(ox * 10) / 10]); } }); return out; };   // same line: at least 4 px clear
 const openBox = p => p.evaluate(() => { document.getElementById('ov-box').open = true; });
 const press = p => p.click('#ov-open');
 const status = p => p.textContent('#ov-status');
@@ -116,12 +130,14 @@ const marksDom = p => p.evaluate(() => [...document.querySelectorAll('#ov-fig sv
   ok('0b committed loader SRI matches the committed module', HTML_COMMITTED.includes(`integrity='${sri(MOD_COMMITTED)}'`));
   const base = { html: execFileSync('git', ['-C', ROOT, 'show', `${BASE_REF}:signals.html`]).length, css: execFileSync('git', ['-C', ROOT, 'show', `${BASE_REF}:signals.css`]).length };
   const sizes = { module: Buffer.byteLength(MOD_COMMITTED), growth: Buffer.byteLength(HTML_COMMITTED) - base.html, css: Buffer.byteLength(rd('signals.css')) - base.css };
-  ok(`0c module ≤ ${CAPS.module} B (proposed cap; target ${TARGETS.module})`, sizes.module <= CAPS.module, sizes.module);
-  ok(`0d signals.html growth vs frozen base ≤ ${CAPS.growth} B (proposed cap; target ${TARGETS.growth})`, sizes.growth > 0 && sizes.growth <= CAPS.growth, sizes.growth);
+  ok(`0c module ≤ ${CAPS.module} B (cap accepted by Chad; earlier target ${TARGETS.module})`, sizes.module <= CAPS.module, sizes.module);
+  ok(`0d signals.html growth vs frozen base ≤ ${CAPS.growth} B (cap accepted by Chad; earlier target ${TARGETS.growth})`, sizes.growth > 0 && sizes.growth <= CAPS.growth, sizes.growth);
   ok('0e signals.css unchanged', sizes.css === CAPS.css, sizes.css);
   ok('0f module makes no request of its own and names no host', !/fetch\(|XMLHttpRequest|import\(|https?:\/\//.test(MOD_COMMITTED.replace('http://www.w3.org/2000/svg', '')));
+  const ol = HTML.match(/Show the figure \(about (\d+) KB\)/);
+  ok('0h the Open button states the module size it loads (whole decimal KB, from measured bytes)', ol && +ol[1] === Math.round(Buffer.byteLength(MOD) / 1000), [ol && ol[1], Buffer.byteLength(MOD)]);
   const added = execFileSync('git', ['-C', ROOT, 'diff', '--name-only', BASE_REF, 'HEAD']).toString().trim().split('\n').sort();
-  ok('0g payload is bounded: only the overview files and its records', added.every(f => /^(signals\.html|signals-overview\.js|phase1\/signals\/(build_overview\.mjs|overview_rows\.json)|phase1\/signals-overview-ui\.test\.cjs|reviews\/2026-12-08-signals-overview-ui-preview\.md|reviews\/evidence\/2026-12-08-signals-overview-ui-preview\/.*)$/.test(f)), added);
+  ok('0g payload is bounded: only the overview files and its records', added.every(f => /^(signals\.html|signals-overview\.js|phase1\/signals\/(build_overview\.mjs|overview_rows\.json)|phase1\/signals-overview-ui\.test\.cjs|reviews\/2026-12-08-signals-overview-(ui-preview(-r1)?|preview-review-gpt)\.md|reviews\/evidence\/2026-12-08-signals-overview-(ui-preview(-r1)?|preview-review-gpt)\/.*)$/.test(f)), added);
 
   // 1. static: JavaScript off; table complete; links; scoped exclusion
   { const { b, p, log } = await page({ js: false });
@@ -135,9 +151,17 @@ const marksDom = p => p.evaluate(() => [...document.querySelectorAll('#ov-fig sv
     ok('1e no ionosphere term inside the new block', !/iono/i.test(t.html));
     const exp = EXPECT.map(e => [e[1], e[3].length]);
     ok('1f table rows follow the expected sections and mark counts (figure/table parity)', JSON.stringify(t.cells.map(c => [c[0].split(' ')[0], c[1]])) === JSON.stringify(exp), t.cells.map(c => [c[0], c[1]]));
-    const need = ['spectrogram 12.2–1999.5 Hz', 'so usable 10–2,000 Hz', 'displayed grid 10.74–999.02 Hz', '1–24 kHz not in the clip', 'NOAA quality Compromised 20–50 Hz', '0.2536–0.4071 µm', '0.4111–0.828 µm', '0.851–2.976 µm',
+    const need = ['spectrogram 12.2–1999.5 Hz', 'so usable 10–2,000 Hz', 'displayed grid 10.74–999.02 Hz', '1–24 kHz not in the clip', '0.2536–0.4071 µm', '0.4111–0.828 µm', '0.851–2.976 µm',
       '0.2481 µm is below the plot', 'source 1/4096 s', 'plotted 1/2048 s', 'playback resampled to 4000/s', 'averaging position undocumented', 'stamp instant not established', 'processed band 0.008–8 Hz'];
-    const miss = need.filter(s => !t.text.includes(s)); ok('1g table text carries the qualifications (quality, gaps, stages, label conventions)', miss.length === 0, miss);
+    const miss = need.filter(s => !t.text.includes(s)); ok('1g table text carries the qualifications (gaps, stages, label conventions)', miss.length === 0, miss);
+    // 1h: NOAA quality rows apply by date and band. Recomputed here: the rows whose date interval overlaps each clip.
+    const qExp = ['A', 'B', 'C', 'D'].map(k => { const r = an[k], c0 = Date.parse(r.nominal_start_utc), c1 = c0 + r.audio.seconds * 1000;
+      const app = r.quality.filter(x => { const [d0, d1] = x[3].split(' to ').map(s => Date.parse(s + 'Z')); return d0 < c1 && d1 > c0; });
+      return [k, r.nominal_start_utc.slice(0, 10), app.map(x => `${x[0]} ${(+x[1]).toLocaleString('en-US')}–${(+x[2]).toLocaleString('en-US')} Hz`), r.quality.length - app.length]; });
+    const qRow = k => (t.cells.find(c => c[0].startsWith('§5 ' + k)) || [, , ''])[2], qBasis = await p.evaluate(() => [...document.querySelectorAll('#overview table.ov-table tbody tr')].filter(r => r.querySelector('th[scope=row]') && /^§5/.test(r.querySelector('a').textContent)).slice(0, 4).map(r => r.cells[2].textContent));
+    const qBad = qExp.filter(([k, d, app], i) => qBasis[i] !== undefined && !qBasis[i].includes(`NOAA quality on the clip date (${d}): ${app.join(', ')};`));
+    ok('1h quality metadata applies by the clip date and band: blue whale keeps Compromised 20–50 Hz; dolphins (4 Sep 2019) show Good 20–24,000 Hz and not the later Compromised period', qBad.length === 0 && qExp[0][2].includes('Compromised 20–50 Hz') && qExp[3][2].length === 1 && qExp[3][3] === 1 && !/Compromised 0–24,000/.test(qBasis[3]), [qBad, qBasis[3], qExp[3]]);
+    void qRow;
     await b.close(); }
 
   // 2. Open: one request; figure; values, types, domains, gaps, stages, durations
@@ -171,6 +195,9 @@ const marksDom = p => p.evaluate(() => [...document.querySelectorAll('#ov-fig sv
     const d5 = rows.filter(r => r.panel === 'D' && /^§5/.test(r.label)).map(r => [r.label.split(' ')[1], r.m[0][1]]);
     ok('2j §5 durations map to clips A–D in order', d5.length === 4 && ['A', 'B', 'C', 'D'].every((k, i) => d5[i][0] === k && near(d5[i][1], an[k].audio.seconds, 2e-6)), d5);
     ok('2k no page errors', errs.length === 0, errs);
+    const coll = await p.evaluate(collisions); ok('2l no two axis or tick labels overlap or sit closer than 4 px at 1200 px (named day/week ticks included)', coll.length === 0, coll.slice(0, 4));
+    const ap = await p.evaluate(() => [...document.querySelectorAll('#ov-fig g.ov-mk title')].filter(x => /\(approximate\)$/.test(x.textContent)).length);
+    ok('2m the five approximate features are marked approximate in the figure', ap === 5, ap);
     await b.close(); }
 
   // 3. lifecycle: double press, close/navigate/hide while loading, late reveal, failures, retry, pagehide
@@ -195,22 +222,26 @@ const marksDom = p => p.evaluate(() => [...document.querySelectorAll('#ov-fig sv
     ok('3h Try again succeeds with a good module', await shown(p), await status(p)); await b.close(); }
   { const { b, p } = await page({ modServed: () => MOD + '\n//x' }); await openBox(p); await press(p); await waitShown(p);
     ok('3i a module that does not match its fingerprint is refused', /could not be shown/.test(await status(p)) && !(await shown(p)), await status(p)); await b.close(); }
-  { const { b, p } = await page(); await openBox(p); await press(p); await waitShown(p); await p.evaluate(() => dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
-    const r = await p.evaluate(() => ({ hid: document.getElementById('ov-fig').hidden, empty: !document.getElementById('ov-fig').firstChild, btn: !document.getElementById('ov-open').hidden }));
-    ok('3j pagehide (synthetic) releases the figure and restores the button', r.hid && r.empty && r.btn, r); await b.close(); }
+  { const { b, p, log } = await page(); const idle = await status(p); await openBox(p); await press(p); await waitShown(p);
+    await p.evaluate(() => { dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })); dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })); });
+    const r = await p.evaluate(() => ({ st: document.getElementById('ov-status').textContent, hid: document.getElementById('ov-fig').hidden, empty: !document.getElementById('ov-fig').firstChild, btn: !document.getElementById('ov-open').hidden && !document.getElementById('ov-open').disabled }));
+    ok('3j pagehide then pageshow (synthetic): figure released, button enabled, and the status is the idle text, not a stale "Shown"', r.hid && r.empty && r.btn && r.st === idle, { ...r, idle });
+    await press(p); await waitShown(p);
+    ok('3k an explicit Open afterwards shows one current figure without a second module request', await shown(p) && log.mod === 1 && /^Shown/.test(await status(p)), [log.mod, await status(p)]); await b.close(); }
 
   // 4. narrow layout, keyboard
   { const { b, p, errs } = await page({ viewport: { width: 390, height: 844 } }); await openBox(p); await press(p); await waitShown(p);
     const r = await p.evaluate(() => { const out = []; document.querySelectorAll('#ov-fig svg').forEach(s => { const vb = s.viewBox.baseVal; s.querySelectorAll('text').forEach(t => { const bb = t.getBBox(); if (bb.x < -0.5 || bb.x + bb.width > vb.width + 0.5) out.push([s.dataset.panel, t.textContent, Math.round(bb.x), Math.round(bb.x + bb.width), vb.width]); }); });
       return { layout: document.getElementById('ov-fig').dataset.layout, over: document.documentElement.scrollWidth - innerWidth, clipped: out }; });
     ok('4a at 390 px: narrow layout, no page overflow, no text outside its panel', r.layout === 'narrow' && r.over <= 0 && r.clipped.length === 0, r);
-    ok('4b no page errors at 390 px', errs.length === 0, errs); await b.close(); }
+    const coll = await p.evaluate(collisions); ok('4b no two axis or tick labels overlap or sit closer than 4 px at 390 px', coll.length === 0, coll.slice(0, 4));
+    ok('4c no page errors at 390 px', errs.length === 0, errs); await b.close(); }
   { const { b, p } = await page(); await openBox(p); await press(p); await waitShown(p);
     const r = await p.evaluate(() => { const ln = [...document.querySelectorAll('#ov-fig svg a')]; ln[0].focus(); return { n: ln.length, focus: document.activeElement === ln[0], href: ln[0].getAttribute('href'),
       wide: [...document.querySelectorAll('#ov-fig svg')].every(s => { const vb = s.viewBox.baseVal; return [...s.querySelectorAll('text')].every(t => { const bb = t.getBBox(); return bb.x >= -0.5 && bb.x + bb.width <= vb.width + 0.5; }); }) }; });
-    ok('4c figure links are keyboard-focusable and real links; no text outside its panel at 1200 px', r.n === 41 && r.focus && r.href === '#swell' && r.wide, r); await b.close(); }
+    ok('4d figure links are keyboard-focusable and real links; no text outside its panel at 1200 px', r.n === 41 && r.focus && r.href === '#swell' && r.wide, r); await b.close(); }
 
-  const measured = `module ${sizes.module} B (target ${TARGETS.module}, proposed cap ${CAPS.module}); signals.html growth ${sizes.growth} B vs ${BASE_REF.slice(0, 7)} (target ${TARGETS.growth}, proposed cap ${CAPS.growth}); signals.css growth ${sizes.css} B; first Open = module only`;
+  const measured = `module ${sizes.module} B (accepted cap ${CAPS.module}; earlier target ${TARGETS.module}); signals.html growth ${sizes.growth} B vs ${BASE_REF.slice(0, 7)} (accepted cap ${CAPS.growth}; earlier target ${TARGETS.growth}); signals.css growth ${sizes.css} B; first Open = module only`;
   console.log('measured: ' + measured);
   console.log(`signals-overview-ui: ${pass}/${pass + fail} passed`);
   process.exit(fail ? 1 : 0);

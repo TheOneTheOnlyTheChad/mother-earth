@@ -74,7 +74,7 @@
       <summary><b id="ov-h">Timescales at a glance</b>: the frequencies, observing bands, sampling intervals and record lengths behind each section</summary>
       <p>Four separate panels, each with its own axis: the signal frequencies a section shows; the electromagnetic bands its instruments observe (not a frequency of variation in the data); how often values are recorded or summarised; and how long the displayed record is. Rows are grouped by what was measured and link to their sections.</p>
       <p class="dim" id="ov-cap">Frequencies, bands and times only. Bars that overlap or line up do not mean the phenomena are connected.</p>
-      <div class="sg-load"><button type="button" id="ov-open">Show the figure (about 12 KB)</button>
+      <div class="sg-load"><button type="button" id="ov-open">Show the figure (about 13 KB)</button>
       <p class="sg-status" id="ov-status" role="status" aria-live="polite">Not loaded. The table below has every value; the figure loads only when you ask.</p></div>
       <div id="ov-fig" hidden></div>
 <!-- OVERVIEW TABLE BEGIN (built by phase1/signals/build_overview.mjs; do not edit by hand) -->
@@ -83,14 +83,14 @@
 <tbody><tr><th scope="rowgroup" colspan="3">A. Signal frequency shown in each section (Hz)</th></tr>
 <tr><th scope="row"><a href="#swell">§3 Ocean swell (buoy 41025)</a> <span class="dim">Water waves</span></th><td>coverage: NDBC bands 2–47, centres 0.0325–0.4850 Hz (periods 2.06–30.8 s)</td><td>swell SOURCE .bands</td></tr>
 <tr><th scope="row"><a href="#sound">§4 Underwater sound (NRS11)</a> <span class="dim">Sound in water</span></th><td>coverage: spectrogram 12.2–1999.5 Hz</td><td>sound SOURCE .grid; NOAA quality: 0–2000 Hz Good, 2000–2500 Hz Unusable, 0–10 Hz Unusable; so usable 10–2,000 Hz</td></tr>
-<tr><th scope="row"><a href="#calls">§5 A blue whale</a> <span class="dim">Sound in water</span></th><td>coverage: displayed grid 10.74–999.02 Hz; 1–24 kHz not in the clip<br>observed feature: ~14–56 Hz (this clip)</td><td>animals SOURCE .recordings.A.bands; NOAA quality Compromised 20–50 Hz for this recorder; feature: section text</td></tr>
-<tr><th scope="row"><a href="#calls">§5 B humpback song</a> <span class="dim">Sound in water</span></th><td>coverage: displayed grid 11.72–3996.09 Hz; 4–24 kHz removed by the 8 kHz derivative<br>observed feature: ~100–1,000 Hz (this clip)</td><td>animals SOURCE .recordings.B.bands; feature: section text</td></tr>
-<tr><th scope="row"><a href="#calls">§5 C midshipman chorus</a> <span class="dim">Sound in water</span></th><td>coverage: displayed grid 14.65–23997.07 Hz<br>observed feature: ~98 Hz hum, harmonics to ~500 Hz (this clip)</td><td>animals SOURCE .recordings.C.bands; feature: section text</td></tr>
-<tr><th scope="row"><a href="#calls">§5 D dolphins (unidentified)</a> <span class="dim">Sound in water</span></th><td>coverage: displayed grid 23.44–23976.56 Hz<br>observed feature: whistles ~4–17 kHz (this clip)</td><td>animals SOURCE .recordings.D.bands; NOAA quality Compromised 0–24000 Hz for this recorder; feature: section text</td></tr>
+<tr><th scope="row"><a href="#calls">§5 A blue whale</a> <span class="dim">Sound in water</span></th><td>coverage: displayed grid 10.74–999.02 Hz; 1–24 kHz not in the clip<br>observed feature (approximate): ~14–56 Hz (this clip)</td><td>animals SOURCE .recordings.A.bands; NOAA quality on the clip date (2018-11-23): Compromised 20–50 Hz, Good 50–24,000 Hz; feature: section text</td></tr>
+<tr><th scope="row"><a href="#calls">§5 B humpback song</a> <span class="dim">Sound in water</span></th><td>coverage: displayed grid 11.72–3996.09 Hz; 4–24 kHz removed by the 8 kHz derivative<br>observed feature (approximate): ~100–1,000 Hz (this clip)</td><td>animals SOURCE .recordings.B.bands; NOAA quality on the clip date (2020-02-25): Good 20–24,000 Hz; feature: section text</td></tr>
+<tr><th scope="row"><a href="#calls">§5 C midshipman chorus</a> <span class="dim">Sound in water</span></th><td>coverage: displayed grid 14.65–23997.07 Hz<br>observed feature (approximate): ~98 Hz hum, harmonics to ~500 Hz (this clip)</td><td>animals SOURCE .recordings.C.bands; NOAA quality on the clip date (2020-06-07): Good 20–24,000 Hz; feature: section text</td></tr>
+<tr><th scope="row"><a href="#calls">§5 D dolphins (unidentified)</a> <span class="dim">Sound in water</span></th><td>coverage: displayed grid 23.44–23976.56 Hz<br>observed feature (approximate): whistles ~4–17 kHz (this clip)</td><td>animals SOURCE .recordings.D.bands; NOAA quality on the clip date (2019-09-04): Good 20–24,000 Hz; feature: section text</td></tr>
 <tr><th scope="row"><a href="#seismic">§6 Seismic (II.SUR, BHZ)</a> <span class="dim">Ground motion</span></th><td>processing or search range: processed band 0.008–8 Hz</td><td>seismic SOURCE .processing.zones (transitions 0.004-0.008 and 8-9.5 Hz, not drawn)</td></tr>
 <tr><th scope="row"><a href="#infrasound">§7 Infrasound (IS26)</a> <span class="dim">Air pressure</span></th><td>processing or search range: product band 0.02–0.07 Hz</td><td>infrasound SOURCE (file name)</td></tr>
 <tr><th scope="row"><a href="#schumann">§8 Schumann resonances (Nagycenk)</a> <span class="dim">Electric field</span></th><td>processing or search range: mode 1 search 7–9 Hz<br>observed feature: mode 1 observed 7.725–8.042 Hz<br>processing or search range: mode 2 search 13–15 Hz<br>observed feature: mode 2 observed 13.81–14.46 Hz<br>processing or search range: mode 3 search 19–21 Hz<br>observed feature: mode 3 observed 19.33–20.07 Hz</td><td>schumann SOURCE .modes</td></tr>
-<tr><th scope="row"><a href="#gw">§12B Gravitational waves (GW150914)</a> <span class="dim">Spacetime strain</span></th><td>processing or search range: filter 35–350 Hz<br>observed feature: the signal rose from ~35 to ~150 Hz (detection paper, as released)</td><td>gw SOURCE .processing; section text</td></tr>
+<tr><th scope="row"><a href="#gw">§12B Gravitational waves (GW150914)</a> <span class="dim">Spacetime strain</span></th><td>processing or search range: filter 35–350 Hz<br>observed feature (approximate): the signal rose from ~35 to ~150 Hz (detection paper, as released)</td><td>gw SOURCE .processing; section text</td></tr>
 </tbody>
 <tbody><tr><th scope="rowgroup" colspan="3">B. Electromagnetic observing bands (Hz)</th></tr>
 <tr><th scope="row"><a href="#radioastro">§12A MeerKAT (1.28 GHz image)</a> <span class="dim">Radio</span></th><td>nominal passband: receiver span 856–1712 MHz<br>nominal passband: nominal reference frequency 1.284 GHz</td><td>section text</td></tr>
@@ -134,21 +134,21 @@
       <p class="dim">Not drawn: the magnetic field and X-ray irradiance have no signal-frequency band in their sections (one-minute sampling sets a ceiling, not a measured band); single images, laboratory spectra and the radio reference have no sampling interval or record length; aircraft message rates are repetition rates, a different quantity; gravitational waves and Schumann resonances are not radiation observed in a band.</p>
     </details>
   </section>
-<script>(()=>{const d=document.getElementById('ov-box'),b=document.getElementById('ov-open'),st=document.getElementById('ov-status'),v=document.getElementById('ov-fig'),L=b.textContent,MS=20000,LATE='it took longer than 20 seconds';let g=0,s=null,tm=0,busy=false;
+<script>(()=>{const d=document.getElementById('ov-box'),b=document.getElementById('ov-open'),st=document.getElementById('ov-status'),v=document.getElementById('ov-fig'),L=b.textContent,S0=st.textContent,MS=20000,LATE='it took longer than 20 seconds';let g=0,s=null,tm=0,busy=false;
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const clear=()=>{v.hidden=true;v.textContent=''};
 const fail=(k,w)=>{if(k!==g)return;g++;drop();clear();busy=false;b.hidden=false;b.disabled=false;b.textContent='Try again';st.textContent='The figure could not be shown ('+w+'). The table below has every value.'};
 const show=(k,t0)=>{if(k!==g)return;if(performance.now()-t0>MS)return fail(k,LATE);let n;try{n=window.__sgOverview.draw(v)}catch(e){return fail(k,'its drawing failed')}
 if(k!==g||performance.now()-t0>MS)return fail(k,LATE);g++;busy=false;v.hidden=false;b.hidden=true;st.textContent='Shown: '+n+' marks in four panels. The table below has every value.'};
 b.addEventListener('click',()=>{if(busy)return;const t0=performance.now(),k=++g;busy=true;b.disabled=true;st.textContent='Loading…';
-if(window.__sgOverview)return show(k,t0);drop();s=document.createElement('script');s.src='signals-overview.js?v=202612080906';s.integrity='sha384-vj/R+eVQ4qV5bEuUfHMt1qeQ7uSLF0mPx24bBipVG/KTAtZ8CJz3yE4P+4DbftPT';
+if(window.__sgOverview)return show(k,t0);drop();s=document.createElement('script');s.src='signals-overview.js?v=202612081103';s.integrity='sha384-Omb7Dkqn7t82IXuNQhESfT7lgWn5XajTXWk1b+Z+K9Ol9alGQfJjUKmiNp5iK7g0';
 tm=setTimeout(()=>fail(k,LATE),MS);s.onload=()=>{if(k!==g)return;drop();if(!window.__sgOverview)return fail(k,'its code is not usable');show(k,t0)};
 s.onerror=()=>fail(k,'its code could not be fetched or did not match its fingerprint');document.body.appendChild(s)});
 const stop=w=>{if(!busy)return;g++;drop();clear();busy=false;b.disabled=false;b.textContent=L;st.textContent='Stopped '+w+'. Nothing was shown; open it again to load.'};
 d.addEventListener('toggle',()=>{if(!d.open)stop('when you closed the overview')});
 addEventListener('hashchange',()=>{if(location.hash!=='#overview')stop('when you went to another section')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop('because the page was hidden')});
-addEventListener('pagehide',()=>{stop('when you left');g++;clear();b.hidden=false;b.disabled=false;b.textContent=L})})();</script>
+addEventListener('pagehide',()=>{stop('when you left');g++;clear();busy=false;b.hidden=false;b.disabled=false;b.textContent=L;st.textContent=S0})})();</script>
 
   <section id="em" class="sg-obs" aria-labelledby="em-h">
     <h3 id="em-h">1. Electromagnetic frequencies: seeing Earth beyond human vision</h3>
