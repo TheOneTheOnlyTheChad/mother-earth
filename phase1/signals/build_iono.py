@@ -29,7 +29,8 @@ MODULE = 'signals-iono.js'
 CONTENT_KEYS = ['schema', 'image', 'alt', 'calibration', 'classes', 'marks', 'intro_html', 'describe_html', 'table_caption', 'rows', 'about_items',
                 'credit_html', 'sources_html', 'catalogue_state', 'acknowledgement', 'source_url', 'autoscaled_aliases', 'source']
 SCHEMA = 'me-signals-iono-2'
-AUTO = 'autoscaled — not manually verified'   # the label SANSA's permission requires on every quoted autoscaled value (8 Dec 2026)
+AUTO = 'autoscaled — not manually verified'
+LABEL_WITHIN = 80   # characters after a quoted autoscaled number within which its label must appear (same sentence)   # the label SANSA's permission requires on every quoted autoscaled value (8 Dec 2026)
 # The one image the providers permitted (SANSA 8 Dec 2026; GIRO/LGDC 7 Dec 2026): GR13L, 2 May 2024 10:25 UT, as a pixel-identical
 # lossless WebP. check-activated allows these bytes only at this path.
 PERMITTED = {'assets/signals/ionosphere/signals-iono-GR13L_20240502_102500.webp': '6f36e687ecd96675cbbd6e558b02e5b3307f0db1752b94c613c087b64af7f4f6'}
@@ -112,7 +113,8 @@ def check_conditions(c):
     for name, h in texts:
         for sent in re.split(r'(?<=[.;!?])\s+|\n', text_of(h)):
             for t in toks:
-                if re.search(r'(?<![\d.])' + re.escape(t) + r'(?![\d])(?!\.\d)', sent) and AUTO not in sent: bad.append(f'{name}: {t} in "{sent[:90]}"')
+                for mt in re.finditer(r'(?<![\d.])' + re.escape(t) + r'(?![\d])(?!\.\d)', sent):   # the label must follow the number closely
+                    if AUTO not in sent[mt.start():mt.end() + LABEL_WITHIN]: bad.append(f'{name}: {t} in "{sent[:90]}"')
     if bad: die('quoted autoscaled values without the label "' + AUTO + '": ' + '; '.join(sorted(set(bad))[:8]))
 
 
@@ -306,6 +308,7 @@ def disable(a):
     shutil.copytree(a.tree, a.out, ignore=shutil.ignore_patterns('.git'))
     for p in (os.path.join(a.out, MODULE),): os.path.exists(p) or die('not an activated tree: no ' + MODULE); os.remove(p)
     shutil.rmtree(os.path.join(a.out, ASSET_DIR))
+    if os.path.isdir(os.path.join(a.out, 'phase1/signals/iono/gr13l')): shutil.rmtree(os.path.join(a.out, 'phase1/signals/iono/gr13l'))   # its committed payload too
     p = os.path.join(a.out, 'signals.html'); s = open(p, encoding='utf-8').read()
     if s.count(SECTION_START) != 1 or s.count(LOADER_START) != 1: die('signals.html: expected one ionosphere section and one loader')
     i = s.index(SECTION_START); j = s.index(SECTION_END, i) + len(SECTION_END); s = s[:i] + s[j:]

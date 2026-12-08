@@ -163,8 +163,9 @@ async function page() {
     ok('1e every quoted table value is labelled "autoscaled — not manually verified"', s0.rows.length === C.rows.length && s0.rows.every(t => t.endsWith(`(${AUTO})`)) && s0.cap.includes(AUTO), s0.rows);
     const toks = [...new Set([...C.autoscaled_aliases, ...C.rows.flatMap(r => r[1].match(/\d+(?:\.\d+)?/g) || [])])];
     const unl = []; for (const sent of s0.sec.split(/(?<=[.;!?])\s+|\n/)) for (const t of toks)
-      if (new RegExp('(?<![\\d.])' + t.replace('.', '\\.') + '(?![\\d])(?!\\.\\d)').test(sent) && !sent.includes(AUTO) && !/^\s*(fmin|h′E|h′F|foE|foF2|fxI|foF1p|hmF2|B0, B1|C-level)/.test(sent)) unl.push([t, sent.slice(0, 90)]);
-    ok('1f every autoscaled number in the section text is in a sentence carrying the label (table rows checked in 1e)', unl.length === 0, unl.slice(0, 4));
+      for (const m of sent.matchAll(new RegExp('(?<![\\d.])' + t.replace('.', '\\.') + '(?![\\d])(?!\\.\\d)', 'g')))
+        if (!sent.slice(m.index, m.index + t.length + 80).includes(AUTO) && !/^\s*(fmin|h′E|h′F|foE|foF2|fxI|foF1p|hmF2|B0, B1|C-level)/.test(sent)) unl.push([t, sent.slice(0, 90)]);
+    ok('1f every autoscaled number in the section text is followed, within 80 characters of its sentence, by the label (table rows checked in 1e)', unl.length === 0, unl.slice(0, 4));
     ok('1g label key: marks quoting the program\'s numbers carry the label', C.marks.every((m, i) => !/\d+\.\d/.test(m[4]) || s0.key[i].includes(AUTO)), s0.key);
     // Open the ionogram
     await p.click('#io-open'); await p.waitForFunction(() => window.__sgIonoState && ['ready', 'failed'].includes(window.__sgIonoState.state), null, { timeout: 30000 });
