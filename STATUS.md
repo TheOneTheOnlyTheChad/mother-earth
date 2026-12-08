@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 8 Dec 2026
 
+## 8 Dec (see commit time) — **SIGNALS §9 ionosphere activation preview r2: the ionosphere row in the shared overview** (branch `signals-iono-activate`; not merged, not deployed)
+- Chad's go: include the ionosphere in the overview with a correctly sourced transmitted-frequency/chart-coverage row; no invented cadence or duration; preserve the existing content; return cap increases for his decision.
+- Panel B (Radio): "§9 Ionosonde (GR13L, one ionogram)", one approximate coverage mark, 1.5–16 MHz, from the released section text; no Panel C or D row. Panel B's lower bound 5e8 → 1e6 Hz. The 41 released rows are preserved; the figure draws 67 marks. The builders keep the overview and the feature consistent; `enable(disable(tree))` is exact.
+- **Sizes:** overview module 13,432/13,500 B. **Overview growth 16,255 B, over the accepted 16,000 B by 255 B: proposed 16,500 B, Chad's decision.** Ionosphere 25,445/26,000 and 13,689/14,000.
+- Tests: overview 45/46 (only 0d, the cap), faults 18/18; activation 55/55 public, 56/56 local, faults 10/10; iono-ui 38/38; magnetic 110/110; signals-ui 66/66; animals 108/108. The two pre-existing privacy items stay recorded for Chad; nothing redacted.
+- Record `reviews/2026-12-08-signals-iono-activation-preview-r2.md`; checklist rev 97; plan rev 1.4.
+
 ## 8 Dec (see commit time) — **SIGNALS §9 ionosphere activation preview r1: GPT R1–R2 fixed** (branch `signals-iono-activate`; not merged, not deployed)
 - GPT's preview review of `38cabaf` (REVISE R1–R2) filed unchanged (`d7e1e617…3cde`; zip `19a8a398…6acf`, MANIFEST 29/29; no image bytes, nothing private).
 - R1: the values table scrolls in a container scoped to `#ionosphere`. At 390 px the document stays 390 px wide (closed, open, open after load; the 421 px table scrolls locally); the desktop table fits.

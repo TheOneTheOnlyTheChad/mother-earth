@@ -1,5 +1,7 @@
 # SIGNALS programme checklist
 
+**Rev 97, 8 Dec 2026 — ionosphere activation preview r2**: on Chad's go, the shared overview gains the §9 ionosphere row: Panel B, one approximate transmitted-frequency coverage mark, 1.5–16 MHz; no cadence or duration. The 41 released rows are preserved. The overview growth cap is exceeded by 255 B (16,255 / 16,000 B; proposed 16,500 B, Chad's decision). Record `reviews/2026-12-08-signals-iono-activation-preview-r2.md`.
+
 **Rev 96, 8 Dec 2026 — ionosphere activation preview r1**: GPT's R1 (table containment) and R2 (marker-set baseline) fixed, with checks that fail on the old head. Record `reviews/2026-12-08-signals-iono-activation-preview-r1.md`. For GPT's focused recheck.
 
 **Rev 95, 8 Dec 2026 — §9 IONOSPHERE ACTIVATION PREVIEW (C17)** on Chad's go: branch `signals-iono-activate` (served payload `553143f`), for GPT's focused review. It applies both providers' conditions and leaves the released overview untouched. Records: plan rev 1.3 (C0 done, C1 solar imagery, C17 in progress); hub summary corrected per GPT's triage. Record `reviews/2026-12-08-signals-iono-activation-preview.md`. Not merged, not deployed.
@@ -387,5 +389,6 @@ IDs I-a–I-h are local to this block.
 | I-d | Boundary: `check-activated` (permitted payload only; other private material refused; correspondence markers read only at check time); `disable` inverse | done | idem §5 |
 | I-e | Tests: activation 42/42 public, 43/43 local, faults 8/8; adapted suites pass; sound's 12 failures pre-existing on main | done | `reviews/evidence/2026-12-08-signals-iono-activation-preview/` |
 | I-f | GPT focused preview review | REVISE R1–R2 at `38cabaf` (filed unchanged); r1 fixes done; **focused recheck pending** | `reviews/2026-12-08-signals-iono-activation-preview-review-gpt.md`; `…-preview-r1.md` |
-| I-g | RC: REGISTER entry, 162-path manifest and verifier, local verification and negative control, local check-activated | after GPT passes | — |
+| I-f2 | Overview row for the ionosphere (Chad's go): Panel B coverage 1.5–16 MHz; released rows preserved; overview growth cap decision pending (16,255 / 16,000 B) | preview r2 | `reviews/2026-12-08-signals-iono-activation-preview-r2.md` |
+| I-g | RC: REGISTER entry, 162-path manifest (three changed, three added) and verifier, local verification and negative control, local check-activated | after GPT passes and the cap decision | — |
 | I-h | Release on Chad's own Approve line naming the exact RC head | after the RC | — |

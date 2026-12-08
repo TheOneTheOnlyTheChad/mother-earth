@@ -1,0 +1,4 @@
+FAIL 0d signals.html growth vs frozen base ≤ 16000 B (cap accepted by Chad; earlier target 3000) 16255
+measured: module 13432 B (accepted cap 13500; earlier target 12000); signals.html growth 16255 B vs bdcea3b (accepted cap 16000; earlier target 3000); signals.css growth 0 B; first Open = module only
+signals-overview-ui: 45/46 passed
+exit 1
