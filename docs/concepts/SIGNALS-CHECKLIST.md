@@ -1,5 +1,7 @@
 # SIGNALS programme checklist
 
+**Rev 95, 8 Dec 2026 — §9 IONOSPHERE ACTIVATION PREVIEW (C17)** on Chad's go: branch `signals-iono-activate` (served payload `553143f`), for GPT's focused review. It applies both providers' conditions and leaves the released overview untouched. Records: plan rev 1.3 (C0 done, C1 solar imagery, C17 in progress); hub summary corrected per GPT's triage. Record `reviews/2026-12-08-signals-iono-activation-preview.md`. Not merged, not deployed.
+
 **Rev 94, 8 Dec 2026 — SHARED OVERVIEW RELEASED** (completion plan C0; first written as C1 in error, corrected 8 Dec). Merge `66d8d11` of RC head `2953308` (payload `19374f7`), made on Chad's own Approve line. Claude's pinned verifier: `manifest_ok` true, 159/159. Overview smoke passes; ionosphere stays 404. GPT's final RC review (PASS) filed unchanged. Record: `reviews/2026-12-08-signals-overview-release-record.md`. *(Revs 92–93, which opened the completion programme, are on the docs branch `signals-overview-assess` at `7053b4f`, not yet merged to main.)*
 
 **Rev 93, 8 Dec 2026**: GPT's recheck of the overview rev 2 and completion plan filed unchanged (PASS for direction; `reviews/2026-12-08-signals-overview-rev2-recheck-gpt.md`); its clarifications applied (overview rev 2.1, plan rev 1.1); Chad accepted O6 and gave the go for the bounded overview preview (implementation branch from main; nothing released).
@@ -370,3 +372,18 @@ IDs O-a–O-g are local to this block. The proposal, plan and GPT's proposal rev
 | O-e | Release on Chad's own Approve line, page only, no hub. Merge `66d8d11` (tree = RC); deployed by 09:45:17 UTC | **done, live** | `reviews/2026-12-08-signals-overview-release-record.md` |
 | O-f | Live: pinned verifier `manifest_ok` true, 159/159 (Claude; run twice). Smoke: 4 panels, 66 marks, 1 request, 13 link targets. Ionosphere 404. Hub read only, 0.6.25 | done | `reviews/evidence/2026-12-08-signals-overview-release/live-checks.json` |
 | O-g | GPT live smoke | not run (optional) | — |
+
+## §9 ionosphere activation (C17; rev 95)
+
+IDs I-a–I-h are local to this block.
+
+| ID | Item | Status | Evidence |
+|---|---|---|---|
+| I-a | Chad's go (8 Dec): activation preview from current main, without replacing the released overview, with both providers' conditions; correspondence private | done | STATUS 8 Dec |
+| I-b | Plan and proposal records merged in; plan rev 1.3 (C0 done; C1 solar imagery; C17 in progress); C0 label corrected; hub summary corrected per GPT's triage (filed unchanged) | done | `a1d55ac`, `01c1a9b` |
+| I-c | Activation build: payload r2 (schema 2), exact acknowledgement and LGDC link with the image and in Sources, pixel-identical WebP only, separate switchable labels, every quoted autoscaled value labelled, SOURCE.json | done (preview) | `reviews/2026-12-08-signals-iono-activation-preview.md` |
+| I-d | Boundary: `check-activated` (permitted payload only; other private material refused; correspondence markers read only at check time); `disable` inverse | done | idem §5 |
+| I-e | Tests: activation 42/42 public, 43/43 local, faults 8/8; adapted suites pass; sound's 12 failures pre-existing on main | done | `reviews/evidence/2026-12-08-signals-iono-activation-preview/` |
+| I-f | GPT focused preview review | **pending** | — |
+| I-g | RC: REGISTER entry, 162-path manifest and verifier, local verification and negative control, local check-activated | after GPT passes | — |
+| I-h | Release on Chad's own Approve line naming the exact RC head | after the RC | — |

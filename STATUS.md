@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 8 Dec 2026
 
+## 8 Dec (see commit time) — **SIGNALS §9 ionosphere activation (C17): preview for GPT's focused review** (branch `signals-iono-activate`; not merged, not deployed)
+- Chad's go: continue with C17 in this thread before cleanup and handover. Prepare the preview from current main, integrating the preserved build without replacing the released overview, with both providers' conditions applied and the correspondence private.
+- **Records:** the reviewed plan and proposal records merged in (`a1d55ac`; checklist rev 94 kept). Plan rev 1.3: C0 completed, C1 stays solar imagery, C17 in progress. The overview is labelled C0, not C1. The hub summary is corrected per GPT's read-only triage, filed unchanged (`6717d768…b825`): latest-run rows are not current feed health. No hub work.
+- **Activation:** the one permitted GR13L ionogram (WebP `6f36e687…f4f6`, the only copy). It carries the exact SANSA acknowledgement and the original LGDC source link with the image and in Sources. Mother Earth's labels are a separate, switchable SVG layer. Every quoted autoscaled value is labelled "autoscaled — not manually verified" (the builder refuses otherwise). SOURCE.json is added. The overview is byte-identical. First Open 25,445 B ≤ 26,000; growth 13,620 B ≤ 14,000.
+- **Boundary:** `check-activated` refuses the other ionograms (by hash and pixels), the lists, the earlier payloads, re-encodings and, locally, private correspondence beyond the base. Correspondence markers are read from the private files at check time and never stored in the repository. Two pre-existing public items are reported for Chad: GPT's 6 Dec review carries the enquiry text and provider addresses; REGISTER carries Chad's Gmail address.
+- **Tests:** activation 42/42 public and 43/43 local; faults 8/8. Iono-ui 38/38 (13/13 faults). Magnetic 110/110. Overview 44/44 (0d/0g rescoped; the 0g control bites). Animals 108/108 (19b rescoped). Signals-ui 66/66. Gw, solar and infrasound pass. Sound: the same 12 failures as on main (pre-existing). Iono-disabled: NOT RUN on the activated tree; 10/10 on main.
+- Record `reviews/2026-12-08-signals-iono-activation-preview.md`; checklist rev 95.
+
 ## 8 Dec 09:41 UTC — **SIGNALS shared overview ("Timescales at a glance") live**
 - Chad: "Approve: merge and release Signals overview RC head `295330830de7c8c2684d54e3cc0408455390c9ef`, with manifest payload `19374f74f3179fbf2a3027361c2bb89b48476568`. Keep ionosphere disabled."
 - Merge `66d8d11` of `2953308` (tree = RC; base `bdcea3b`); deployed by 09:45:17. Pinned verifier `d7ddeecf…ba17` against manifest `5a24a022…11dc`: `manifest_ok` true, **159/159** (09:45:32–09:46:26; rerun 09:47:04–09:47:58, same result, all rows equal to the manifest).
