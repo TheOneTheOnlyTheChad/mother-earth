@@ -137,7 +137,7 @@ const marksDom = p => p.evaluate(() => [...document.querySelectorAll('#ov-fig sv
   const ol = HTML.match(/Show the figure \(about (\d+) KB\)/);
   ok('0h the Open button states the module size it loads (whole decimal KB, from measured bytes)', ol && +ol[1] === Math.round(Buffer.byteLength(MOD) / 1000), [ol && ol[1], Buffer.byteLength(MOD)]);
   const added = execFileSync('git', ['-C', ROOT, 'diff', '--name-only', BASE_REF, 'HEAD']).toString().trim().split('\n').sort();
-  ok('0g payload is bounded: only the overview files and its records', added.every(f => /^(signals\.html|signals-overview\.js|phase1\/signals\/(build_overview\.mjs|overview_rows\.json)|phase1\/signals-overview-ui\.test\.cjs|reviews\/2026-12-08-signals-overview-(ui-preview(-r1)?|preview-review-gpt)\.md|reviews\/evidence\/2026-12-08-signals-overview-(ui-preview(-r1)?|preview-review-gpt)\/.*)$/.test(f)), added);
+  ok('0g payload is bounded: only the overview files, its records and its release records (REGISTER, manifest script, RC evidence)', added.every(f => /^(signals\.html|signals-overview\.js|REGISTER\.md|phase1\/signals\/(build_overview\.mjs|overview_rows\.json|release_manifest\.mjs)|reviews\/2026-12-08-signals-overview-(preview-r1-recheck-gpt|rc)\.md|reviews\/evidence\/2026-12-08-signals-overview-(preview-r1-recheck-gpt\/.*|rc-manifest\.json|rc-live-verify\.js|rc\/.*)|phase1\/signals-overview-ui\.test\.cjs|reviews\/2026-12-08-signals-overview-(ui-preview(-r1)?|preview-review-gpt)\.md|reviews\/evidence\/2026-12-08-signals-overview-(ui-preview(-r1)?|preview-review-gpt)\/.*)$/.test(f)), added);
 
   // 1. static: JavaScript off; table complete; links; scoped exclusion
   { const { b, p, log } = await page({ js: false });

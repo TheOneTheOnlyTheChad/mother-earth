@@ -1047,6 +1047,19 @@ Common to all six: **licence CC BY 4.0**; **commercial use: with attribution** (
 - **Not used:** SWPC real-time JSON (operational product); GOES-16/17; the flare-report CSV (read, not retained); imagery; any account.
 - **Commercial use:** yes, as stated in the files ("redistributed and used without restriction"); no endorsement implied.
 
+## Derived summary (no new source) — SIGNALS shared overview "Timescales at a glance" on `signals.html` — **frequencies, observing bands, sampling intervals and record lengths of the released sections, from their existing REGISTER rows; release candidate 8 Dec 2026**
+- **Filed:** 8 Dec 2026, with the release candidate.
+  - Chad (8 Dec): go for the overview proposal; O1–O6 accepted; go for the bounded preview; caps accepted (module/first Open ≤ 13,500 B; `signals.html` growth ≤ 16,000 B against `bdcea3b`); go for the RC after GPT's r1 recheck PASS.
+  - Proposal `docs/concepts/SIGNALS-OVERVIEW-PROPOSAL.md` rev 2.1 (branch `signals-overview-assess`); GPT preview review `reviews/2026-12-08-signals-overview-preview-review-gpt.md` (REVISE R1–R3), r1 recheck `reviews/2026-12-08-signals-overview-preview-r1-recheck-gpt.md` (PASS).
+- **Sources:** none new. Every value is derived by `phase1/signals/build_overview.mjs` from the released `assets/signals/*/SOURCE.json`, released data files and released section text of §1–§8, §9 (magnetic part), §10, §11, §12A and §12B, each already registered in its own row. The rights, credits and limits of those rows apply unchanged; the overview links to each section, where the credits are shown.
+- **Shown:** a collapsed block with a static table (41 rows; every value with its type and basis) and, on Open, a four-panel SVG figure (66 marks). No amplitude, level or strength is shown.
+- **Assets:** none. Module `signals-overview.js` 13,312 B (the only request on Open); `signals.html` growth 15,902 B; `signals.css` unchanged.
+- **Not shown:** the §9 ionosphere (held; not named or linked); §11 receiver data (capture cancelled); any measurement not already released.
+- **Limits:** a summary of the sections, not new science; label conventions (first-to-last label spans, summary steps) stated in the table; Chromium only (no Safari, phones or screen readers).
+- **Coverage:** that of the released sections.
+- **Review cadence:** rebuild and recheck (`build_overview.mjs --check`) whenever a released section's SOURCE.json, data or wording changes.
+- **Commercial use:** not applicable (no new data). Mother Earth is non-commercial; the underlying rows' terms apply.
+
 ## Reference only (no data source) — SIGNALS section 11 "Human-made radio": how a 1090 MHz aircraft message is sent, received and checked, on `signals.html` — **reference explanation with six illustrative diagrams; no measurements, no receiver data; **live since 6 Dec 2026**: merge `16b50a0` of Chad-approved `b232e15f` (payload `df7da73`); pinned verifier manifest_ok true, 155/155**
 - **Filed:** 6 Dec 2026, with the release candidate.
   - Chad (6 Dec): go for a docs-only assessment from his 1090 MHz receiver; then the scope change to a reference-only first slice (capture cancelled before it ran; nothing collected); "Accept D1–D10 as recommended; go for the §11 reference-only branch preview"; the RC go after GPT's preview PASS.

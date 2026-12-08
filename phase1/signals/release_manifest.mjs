@@ -7,7 +7,9 @@
  * also covers assets/signals/gw/ and names section 12B in the note; nothing else changed. Section 11 (signals-radio-rc, 6 Dec 2026):
  * names section 11 in the note (its one new file, signals-radio.js, is a root file; no asset folder); nothing else changed. Section 12A
  * (signals-radioastro-rc, 7 Dec 2026): also covers assets/signals/radioastro/ and names section 12A in the note; nothing else changed. 12B G8
- * (signals-gw-g8, 7 Dec 2026): names G8 in the note (a wording change to signals.html; no new path); nothing else changed. *
+ * (signals-gw-g8, 7 Dec 2026): names G8 in the note (a wording change to signals.html; no new path); nothing else changed. Shared
+ * overview (signals-overview-rc, 8 Dec 2026): names the overview in the note (one new root file, signals-overview.js; signals.html changed);
+ * nothing else changed. *
  *   node phase1/signals/release_manifest.mjs --base <in-force manifest> --out <new manifest> [--candidate <commit>] [--verifier <file>]
  *   node phase1/signals/release_manifest.mjs --base <in-force manifest> --out <new manifest> --check
  *
@@ -46,7 +48,7 @@ const changes = {
   removed: base.files.filter(f => !order.includes(f.path)).map(f => f.path),
 };
 const man = {
-  note: 'Served-file manifest for a SIGNALS release candidate (candidate commit below). Every path is fetched from the live site after an approved release and must match bytes and sha256 exactly. 12B G8 (signals-gw-g8): wording change only, signals.html section 12B Open button and status now state the data, code and first-open sizes (about 43, 30 and 73 KB); no new or removed path',
+  note: 'Served-file manifest for a SIGNALS release candidate (candidate commit below). Every path is fetched from the live site after an approved release and must match bytes and sha256 exactly. Shared overview (signals-overview-rc): new root module signals-overview.js (the "Timescales at a glance" figure, loaded on Open) and signals.html (collapsed overview block, static table, inline loader); no asset folder; ionosphere stays disabled',
   site: base.site, candidate: CAND || null,
   base: { path: BASE, sha256: sha(fs.readFileSync(BASE)), files: base.files.length },
   root_page_files: roots.length, signals_data_files: landsat.length, changes, files,
