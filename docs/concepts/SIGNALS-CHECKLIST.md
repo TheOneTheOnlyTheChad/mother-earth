@@ -1,5 +1,7 @@
 # SIGNALS programme checklist
 
+**Rev 96, 8 Dec 2026 — ionosphere activation preview r1**: GPT's R1 (table containment) and R2 (marker-set baseline) fixed, with checks that fail on the old head. Record `reviews/2026-12-08-signals-iono-activation-preview-r1.md`. For GPT's focused recheck.
+
 **Rev 95, 8 Dec 2026 — §9 IONOSPHERE ACTIVATION PREVIEW (C17)** on Chad's go: branch `signals-iono-activate` (served payload `553143f`), for GPT's focused review. It applies both providers' conditions and leaves the released overview untouched. Records: plan rev 1.3 (C0 done, C1 solar imagery, C17 in progress); hub summary corrected per GPT's triage. Record `reviews/2026-12-08-signals-iono-activation-preview.md`. Not merged, not deployed.
 
 **Rev 94, 8 Dec 2026 — SHARED OVERVIEW RELEASED** (completion plan C0; first written as C1 in error, corrected 8 Dec). Merge `66d8d11` of RC head `2953308` (payload `19374f7`), made on Chad's own Approve line. Claude's pinned verifier: `manifest_ok` true, 159/159. Overview smoke passes; ionosphere stays 404. GPT's final RC review (PASS) filed unchanged. Record: `reviews/2026-12-08-signals-overview-release-record.md`. *(Revs 92–93, which opened the completion programme, are on the docs branch `signals-overview-assess` at `7053b4f`, not yet merged to main.)*
@@ -384,6 +386,6 @@ IDs I-a–I-h are local to this block.
 | I-c | Activation build: payload r2 (schema 2), exact acknowledgement and LGDC link with the image and in Sources, pixel-identical WebP only, separate switchable labels, every quoted autoscaled value labelled, SOURCE.json | done (preview) | `reviews/2026-12-08-signals-iono-activation-preview.md` |
 | I-d | Boundary: `check-activated` (permitted payload only; other private material refused; correspondence markers read only at check time); `disable` inverse | done | idem §5 |
 | I-e | Tests: activation 42/42 public, 43/43 local, faults 8/8; adapted suites pass; sound's 12 failures pre-existing on main | done | `reviews/evidence/2026-12-08-signals-iono-activation-preview/` |
-| I-f | GPT focused preview review | **pending** | — |
+| I-f | GPT focused preview review | REVISE R1–R2 at `38cabaf` (filed unchanged); r1 fixes done; **focused recheck pending** | `reviews/2026-12-08-signals-iono-activation-preview-review-gpt.md`; `…-preview-r1.md` |
 | I-g | RC: REGISTER entry, 162-path manifest and verifier, local verification and negative control, local check-activated | after GPT passes | — |
 | I-h | Release on Chad's own Approve line naming the exact RC head | after the RC | — |

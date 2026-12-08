@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 8 Dec 2026
 
+## 8 Dec (see commit time) — **SIGNALS §9 ionosphere activation preview r1: GPT R1–R2 fixed** (branch `signals-iono-activate`; not merged, not deployed)
+- GPT's preview review of `38cabaf` (REVISE R1–R2) filed unchanged (`d7e1e617…3cde`; zip `19a8a398…6acf`, MANIFEST 29/29; no image bytes, nothing private).
+- R1: the values table scrolls in a container scoped to `#ionosphere`. At 390 px the document stays 390 px wide (closed, open, open after load; the 421 px table scrolls locally); the desktop table fits.
+- R2: `check-activated` compares actual private-marker sets per path and archive member against the base, held in memory only. A same-count replacement, an added marker, a new path or a new archive member fails. Reports carry paths and counts.
+- Also: exactly one permitted image copy, enforced by the helper; the builder header refreshed.
+- Tests: activation 55/55 public, 56/56 local (no new marker); 48/55 on old `38cabaf`, exactly the old faults failing; faults 10/10. Iono-ui 38/38, overview 44/44, animals 108/108. Budgets: first Open 25,445/26,000 B; growth 13,689/14,000 B.
+- Record `reviews/2026-12-08-signals-iono-activation-preview-r1.md`; checklist rev 96. The overview-row recommendation awaits Chad's choice.
+
 ## 8 Dec (see commit time) — **SIGNALS §9 ionosphere activation (C17): preview for GPT's focused review** (branch `signals-iono-activate`; not merged, not deployed)
 - Chad's go: continue with C17 in this thread before cleanup and handover. Prepare the preview from current main, integrating the preserved build without replacing the released overview, with both providers' conditions applied and the correspondence private.
 - **Records:** the reviewed plan and proposal records merged in (`a1d55ac`; checklist rev 94 kept). Plan rev 1.3: C0 completed, C1 stays solar imagery, C17 in progress. The overview is labelled C0, not C1. The hub summary is corrected per GPT's read-only triage, filed unchanged (`6717d768…b825`): latest-run rows are not current feed health. No hub work.
