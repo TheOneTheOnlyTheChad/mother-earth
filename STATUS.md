@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 8 Dec 2026
 
+## 8 Dec (see commit time) — **SIGNALS completion programme opened; overview proposal rev 2** (docs only; branch `signals-overview-assess`; nothing built, acquired, contacted, deleted or deployed)
+- Chad: the foundation is complete; he wants the fuller Signals experience as an explicit completion programme. GPT's overview review (feasibility PASS; REVISE R1–R4; `cdfd0ef9…6175`) and evidence zip (`f54d9a9c…f3e4`, MANIFEST 17/17; its 17 inputs equal the repository files) filed unchanged.
+- `docs/concepts/SIGNALS-OVERVIEW-PROPOSAL.md` rev 2: R1 axis domains contain every endpoint (Panel A 0.005 Hz–30 kHz), with five named mark types; R2 per-sample spectral marks with gaps inside the plotted axis (O6); R3 source/plotted/summary stages (§12B 4,096 vs 2,048/s; §5A 2,000/s) and exact durations mapped to clips A–D; R4 loader contract (20 s deadline, generations, retire, static table fallback, one row-definition source). O1–O4 accepted by Chad; O5 caps are targets (the static table probably exceeds the 3,000 B HTML target, to be measured).
+- `docs/concepts/SIGNALS-COMPLETION-PLAN.md`: completed work checked off with merges and records; C0–C17 with readiness labels (four items ready from retained Mac inputs: USGS Landsat 8/Sentinel-2 convolutions, NCK 1994–2014, NRS11 HMD, ICASA); F1 fixes confirmed by code read (E13 seismic status line; R12 Schumann 390 px caption); stale tests and open findings separated; V1–V4; testing and isolation rules. EarthScope authentication from 15 Dec affects C5/C6.
+- `reviews/2026-12-08-github-branch-inventory.md`: 7 merged Signals branches (ancestry proven) and 1 patch-equivalent docs branch as cleanup candidates; 6 held branches with unique work and 1 stale unique branch preserved. No deletion; the earlier refusal stands.
+- Checklist rev 92 (pointer only). Master spec rev 1 unchanged.
+
 ## 8 Dec (see commit time) — **SIGNALS shared overview: proposal rev 1 for GPT's focused review** (docs only; branch `signals-overview-assess`; nothing built)
 - Chad's go: a compact proposal for the master spec's shared frequency/period overview, from retained sources and released metadata only; no downloads, accounts or provider contact.
 - `docs/concepts/SIGNALS-OVERVIEW-PROPOSAL.md`: one collapsed figure with four separate panels (signal frequency; electromagnetic observing bands; sampling interval; record length), rows by physical family linking to each section, and no amplitudes. Every value cites its released `SOURCE.json` field or page text; omissions are stated (§9 magnetic and §10 not in Panel A; ionosphere absent). Proposed caps: module ≤ 12,000 B, `signals.html` +≤ 3,000 B. Decisions O1–O5 are for Chad.
