@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 8 Dec 2026
 
+## 8 Dec (see commit time) — **SIGNALS §9 ionosphere activation (with the overview row): release candidate for GPT's final review** (branch `signals-iono-activate`; not merged, not deployed)
+- Chad: overview growth cap 16,500 B accepted. GPT's r2 recheck PASS at `6fe0cb1`, filed unchanged (`5fc1a0d8…7698`; zip `f3d08af9…113b`, MANIFEST 32/32). The single cap constant was updated; overview 46/46.
+- Candidate `35bf378`: REGISTER ionosphere entry (permission, conditions, pins, Kp; no correspondence) and the overview entry's update; the manifest script covers `assets/signals/ionosphere/`. Served bytes are identical to `6fe0cb1`.
+- Manifest: 162 paths, `756b72ab…a965` (added 3, changed 3). Verifier `b51e76b7…5a52`. Local: 162/162. Negative controls: page byte 161/162; manifest byte `manifest_ok` false; missing image 161/162.
+- The final local private-material scan runs on the RC head itself; it is delivered with GPT's packet and filed in the release record.
+- Record `reviews/2026-12-08-signals-iono-activation-rc.md`; checklist rev 98.
+
 ## 8 Dec (see commit time) — **SIGNALS §9 ionosphere activation preview r2: the ionosphere row in the shared overview** (branch `signals-iono-activate`; not merged, not deployed)
 - Chad's go: include the ionosphere in the overview with a correctly sourced transmitted-frequency/chart-coverage row; no invented cadence or duration; preserve the existing content; return cap increases for his decision.
 - Panel B (Radio): "§9 Ionosonde (GR13L, one ionogram)", one approximate coverage mark, 1.5–16 MHz, from the released section text; no Panel C or D row. Panel B's lower bound 5e8 → 1e6 Hz. The 41 released rows are preserved; the figure draws 67 marks. The builders keep the overview and the feature consistent; `enable(disable(tree))` is exact.

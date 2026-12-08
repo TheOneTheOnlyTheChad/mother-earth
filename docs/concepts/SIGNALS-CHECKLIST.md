@@ -1,5 +1,7 @@
 # SIGNALS programme checklist
 
+**Rev 98, 8 Dec 2026 — ionosphere activation RC**: candidate `35bf378` (served bytes as reviewed at `6fe0cb1`); 162-path manifest `756b72ab…a965` and verifier `b51e76b7…5a52`; local 162/162 with negative controls; overview cap 16,500 B (Chad). Record `reviews/2026-12-08-signals-iono-activation-rc.md`. For GPT's final review.
+
 **Rev 97, 8 Dec 2026 — ionosphere activation preview r2**: on Chad's go, the shared overview gains the §9 ionosphere row: Panel B, one approximate transmitted-frequency coverage mark, 1.5–16 MHz; no cadence or duration. The 41 released rows are preserved. The overview growth cap is exceeded by 255 B (16,255 / 16,000 B; proposed 16,500 B, Chad's decision). Record `reviews/2026-12-08-signals-iono-activation-preview-r2.md`.
 
 **Rev 96, 8 Dec 2026 — ionosphere activation preview r1**: GPT's R1 (table containment) and R2 (marker-set baseline) fixed, with checks that fail on the old head. Record `reviews/2026-12-08-signals-iono-activation-preview-r1.md`. For GPT's focused recheck.
@@ -390,5 +392,5 @@ IDs I-a–I-h are local to this block.
 | I-e | Tests: activation 42/42 public, 43/43 local, faults 8/8; adapted suites pass; sound's 12 failures pre-existing on main | done | `reviews/evidence/2026-12-08-signals-iono-activation-preview/` |
 | I-f | GPT focused preview review | REVISE R1–R2 at `38cabaf` (filed unchanged); r1 fixes done; **focused recheck pending** | `reviews/2026-12-08-signals-iono-activation-preview-review-gpt.md`; `…-preview-r1.md` |
 | I-f2 | Overview row for the ionosphere (Chad's go): Panel B coverage 1.5–16 MHz; released rows preserved; overview growth cap decision pending (16,255 / 16,000 B) | preview r2 | `reviews/2026-12-08-signals-iono-activation-preview-r2.md` |
-| I-g | RC: REGISTER entry, 162-path manifest (three changed, three added) and verifier, local verification and negative control, local check-activated | after GPT passes and the cap decision | — |
+| I-g | RC: REGISTER entry, 162-path manifest (three changed, three added) and verifier, local verification and negative controls, final local check-activated on the RC head | done (RC); final review pending | `reviews/2026-12-08-signals-iono-activation-rc.md` |
 | I-h | Release on Chad's own Approve line naming the exact RC head | after the RC | — |
