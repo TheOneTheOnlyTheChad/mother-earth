@@ -1,0 +1,2 @@
+measured: module 13142 B (target 12000, proposed cap 13500); signals.html growth 15613 B vs bdcea3b (target 3000, proposed cap 16000); signals.css growth 0 B; first Open = module only
+signals-overview-ui: 38/38 passed
