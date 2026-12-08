@@ -1,0 +1,2 @@
+{"disabled": true, "blobs_scanned": 6401, "archive_members": 2963, "forbidden_sha256": 9, "images_pixel_compared": 0, "allowed_synthetic": 4}
+FAIL: pending payload found: assets/reencoded-a1.png (pixel-identical to the private source image)

@@ -1,0 +1,14 @@
+value-drift rc=1 signals-overview-ui: 37/38 passed :: 2d every mark: type (one per mark, rows keep their co|
+clip-domain rc=1 signals-overview-ui: 37/38 passed :: 2e every endpoint lies inside its panel domain, and t|
+type-swap rc=1 signals-overview-ui: 37/38 passed :: 2d every mark: type (one per mark, rows keep their co|
+merge-gaps rc=1 signals-overview-ui: 35/38 passed :: 2a Open shows four panels "Shown: 64 marks in four pa|2d every mark: type (one per mark, rows keep their co|2h spectral marks keep their gaps (kaolinite 3 runs, |
+rate-substitution rc=1 signals-overview-ui: 36/38 passed :: 2d every mark: type (one per mark, rows keep their co|2i cadence stages: §12B source 1/4096 s and plotted |
+clip-swap rc=1 signals-overview-ui: 36/38 passed :: 2d every mark: type (one per mark, rows keep their co|2j §5 durations map to clips A–D in order [["A",5.|
+amplitude-axis rc=1 signals-overview-ui: 37/38 passed :: 2g no amplitude encoding: axis units only Hz, s and m|
+no-static-table rc=1 signals-overview-ui: 32/38 passed :: 1a with JavaScript off, the static table has all 41 r|1b every row links to an existing section []|1c units and the caption are present |1f table rows follow the expected sections and mark c|1g table text carries the qualifications (quality, ga|3g a failed module: message names the failure, the ta|
+table-mismatch rc=1 signals-overview-ui: 37/38 passed :: 1g table text carries the qualifications (quality, ga|
+iono-mention rc=1 signals-overview-ui: 37/38 passed :: 1e no ionosphere term inside the new block |
+late-reveal rc=1 signals-overview-ui: 37/38 passed :: 3f with the watchdog held back, the reveal-time check|
+no-retire-close rc=1 signals-overview-ui: 37/38 passed :: 3b closing the overview while loading retires it: not|
+no-retire-nav rc=1 signals-overview-ui: 37/38 passed :: 3c navigating to a section while loading retires it: |
+no-retire-hidden rc=1 signals-overview-ui: 37/38 passed :: 3d the page becoming hidden while loading (synthetic |
