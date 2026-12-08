@@ -220,9 +220,9 @@ async function page(vp = { width: 1200, height: 900 }) {
     ok('1q Sources entry: acknowledgement verbatim, original source link, the permission and its limits stated, labels named', sx.t.includes(ACK) && sx.links.includes(SRC_URL) && /would need a separate request/.test(sx.t) && sx.t.includes(AUTO), sx.links);
   } finally { await b.close(); }
   // R1 (GPT preview review, 8 Dec): the values table scrolls inside its own container; the page never widens.
-  const lay = p => p.evaluate(() => { const sc = document.getElementById('io-scroll'), tb = document.getElementById('io-table');
+  const lay = p => p.evaluate(() => { const sc = document.getElementById('io-table').parentElement, tb = document.getElementById('io-table');
     return { doc: document.documentElement.scrollWidth, vw: window.innerWidth, scW: sc.scrollWidth, scC: sc.clientWidth, ox: getComputedStyle(sc).overflowX, tbW: tb.getBoundingClientRect().width }; });
-  const reach = p => p.evaluate(() => { const sc = document.getElementById('io-scroll'); sc.scrollLeft = sc.scrollWidth;
+  const reach = p => p.evaluate(() => { const sc = document.getElementById('io-table').parentElement; sc.scrollLeft = sc.scrollWidth;
     const r = sc.getBoundingClientRect(), cells = [...document.querySelectorAll('#io-table tbody tr td:last-child, #io-table thead th:last-child')];
     const vis = cells.every(c => { const q = c.getBoundingClientRect(); return q.right <= r.right + 1 && q.left >= r.left - 1; }); sc.scrollLeft = 0; return vis; });
   { const { b: b2, p: p2, errs: e2 } = await page({ width: 390, height: 844 }); try {
