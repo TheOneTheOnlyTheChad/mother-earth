@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 8 Dec 2026
 
+## 8 Dec (see commit time) — **SIGNALS shared overview: proposal rev 1 for GPT's focused review** (docs only; branch `signals-overview-assess`; nothing built)
+- Chad's go: a compact proposal for the master spec's shared frequency/period overview, from retained sources and released metadata only; no downloads, accounts or provider contact.
+- `docs/concepts/SIGNALS-OVERVIEW-PROPOSAL.md`: one collapsed figure with four separate panels (signal frequency; electromagnetic observing bands; sampling interval; record length), rows by physical family linking to each section, and no amplitudes. Every value cites its released `SOURCE.json` field or page text; omissions are stated (§9 magnetic and §10 not in Panel A; ionosphere absent). Proposed caps: module ≤ 12,000 B, `signals.html` +≤ 3,000 B. Decisions O1–O5 are for Chad.
+- Orientation, same day: main `bdcea3b`; live verifier unchanged, `manifest_ok` true, 158/158 (06:14:06–06:14:56 SAST); ionosphere paths 404; hub 0.6.25 read only. The previous thread's uncommitted STATUS addition was not recoverable (container gone; not on main or the Mac) and was not reconstructed. Project usage measured 1,853,262 / 2,000,000 B at 06:14 SAST.
+
 ## 8 Dec (see commit time) — **SIGNALS PROGRAMME CLOSED OUT** (docs only; no served change)
 - GPT's G8 RC review (PASS 54/54; `25f774aa…66e3`, zip `a7872a29…3b2c` 28/28) and GPT's live G8 functional smoke (PASS; `44dba17d…e42b`, zip `74964306…6c56` 3/3) filed unchanged; hashes equal to the Mac originals (kept). Smoke added to the G8 release record; the 158/158 verifier stays Claude's; no GPT live smokes claimed for §11 or §12A.
 - Identities rechecked: RC `3c2d884`, payload `7c4280b`, merge `e73be90` (tree = RC), records `1b0eb06`; all 158 manifest paths equal on main; manifest `844683cb…0100`, verifier `64705db3…9d6a`; Claude's live run 05:34:21–05:35:12 SAST (03:34:21–03:35:12 UTC); hub 0.6.25 at 05:35:33 SAST.
