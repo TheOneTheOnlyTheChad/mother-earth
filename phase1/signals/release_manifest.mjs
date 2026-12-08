@@ -6,7 +6,8 @@
  * also covers assets/signals/magnetic/ and names section 9 in the note; nothing else changed. Section 12B (signals-gw-rc, 5 Dec 2026):
  * also covers assets/signals/gw/ and names section 12B in the note; nothing else changed. Section 11 (signals-radio-rc, 6 Dec 2026):
  * names section 11 in the note (its one new file, signals-radio.js, is a root file; no asset folder); nothing else changed. Section 12A
- * (signals-radioastro-rc, 7 Dec 2026): also covers assets/signals/radioastro/ and names section 12A in the note; nothing else changed. *
+ * (signals-radioastro-rc, 7 Dec 2026): also covers assets/signals/radioastro/ and names section 12A in the note; nothing else changed. 12B G8
+ * (signals-gw-g8, 7 Dec 2026): names G8 in the note (a wording change to signals.html; no new path); nothing else changed. *
  *   node phase1/signals/release_manifest.mjs --base <in-force manifest> --out <new manifest> [--candidate <commit>] [--verifier <file>]
  *   node phase1/signals/release_manifest.mjs --base <in-force manifest> --out <new manifest> --check
  *
@@ -45,7 +46,7 @@ const changes = {
   removed: base.files.filter(f => !order.includes(f.path)).map(f => f.path),
 };
 const man = {
-  note: 'Served-file manifest for a SIGNALS release candidate (candidate commit below). Every path is fetched from the live site after an approved release and must match bytes and sha256 exactly. Section 12A (signals-radioastro-rc): radio astronomy, one MeerKAT 1.28 GHz continuum image of the Galactic Centre (SARAO, doi:10.48479/fyst-hj47, CC BY-NC 4.0), historical, not live',
+  note: 'Served-file manifest for a SIGNALS release candidate (candidate commit below). Every path is fetched from the live site after an approved release and must match bytes and sha256 exactly. 12B G8 (signals-gw-g8): wording change only, signals.html section 12B Open button and status now state the data, code and first-open sizes (about 43, 30 and 73 KB); no new or removed path',
   site: base.site, candidate: CAND || null,
   base: { path: BASE, sha256: sha(fs.readFileSync(BASE)), files: base.files.length },
   root_page_files: roots.length, signals_data_files: landsat.length, changes, files,

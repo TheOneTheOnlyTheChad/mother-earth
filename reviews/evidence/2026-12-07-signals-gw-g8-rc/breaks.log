@@ -1,0 +1,58 @@
+align-no-invert exit=1 applied=1 fails=1 :: FAIL 4d align: L1 drawn 6.9 ms later and inverted; H1 unchanged 
+audio-failure-panel exit=1 applied=1 fails=1 :: FAIL 14a tampered clip: local integrity failure; panel ready; no audio element; the same file would fail again
+audio-integrity-retries exit=1 applied=1 fails=1 :: FAIL 14b pressing Play again does not refetch a clip that failed integrity 
+audio-no-late exit=1 applied=1 fails=2 :: FAIL 19c clip ready after its deadline (20 s), before the deferred watchdog: local timeout; element and URL re
+audio-stale-adopt exit=1 applied=1 fails=4 :: FAIL 14g choosing another clip while one loads cancels it (nothing adopted) {"H1_orig":"failed:network"}
+audio-unhashed exit=1 applied=1 fails=4 :: FAIL 14a tampered clip: local integrity failure; panel ready; no audio element; the same file would fail again
+audio-wrong-duration exit=1 applied=1 fails=1 :: FAIL 14e a clip of the wrong length (re-pinned) is refused locally {"H1_ssb400":"ready"}
+autoplay exit=1 applied=1 fails=4 :: FAIL 6c player note names the clip and its frequencies 
+autoscale-spec exit=1 applied=1 fails=1 :: FAIL 5d fixed linear scale: each code has one colour, and every distinct in-scale code (of 127) a distinct col
+caption-overflows exit=1 applied=1 fails=1 :: FAIL 17d 390 px: every chart label, including the axis caption, fits inside the chart (C1) [["seconds from 09:
+catalogue-12a-not-live exit=1 applied=1 fails=1 :: FAIL 1a catalogue: 12B live and linked; 12A live and linked (radio astronomy) 
+coerce-counts exit=1 applied=1 fails=1 :: FAIL 9 schema: series n as string fails, nothing drawn, no retry ["ready","",""]
+draw-failure-ready exit=1 applied=1 fails=1 :: FAIL 12b never passed through ready ["loading","ready","failed"]
+eager-audio exit=1 applied=1 fails=3 :: FAIL 1h module within 30500 B (P1, raised by Chad after revision r1, 5 Dec) 30517
+eager-load exit=1 applied=1 fails=14 :: FAIL 1f ready, one generation, both grids ready, no clip loaded {"state":"ready","why":"","kind":"","gen":2,"s
+event-ref-tref exit=1 applied=1 fails=4 :: FAIL 2f every point at its sample time (T_EVENT reference) and committed value (±0.06 px) 
+g8-old-wording exit=1 applied=1 fails=1 :: FAIL 1k Open wording matches measured bytes (button = data only, no file count; status = code and first-open t
+grid-gates-panel exit=1 applied=1 fails=3 :: FAIL 1h module within 30500 B (P1, raised by Chad after revision r1, 5 Dec) 30527
+grid-no-late exit=1 applied=1 fails=2 :: FAIL 19a grids completing after the deadline (20 s), before the deferred watchdog: local retryable timeout, bi
+grid-no-retry exit=1 applied=1 fails=6 :: FAIL 13d grid HTTP 503: local network failure with a retry button; panel ready {"state":"ready","why":"","kind
+grid-no-timeout exit=1 applied=1 fails=1 :: FAIL 13g the watchdog cancels the slow grid’s request at the deadline (does not wait for it) [["css2","net::
+grid-unhashed exit=1 applied=1 fails=5 :: FAIL 13a tampered H1 grid: local integrity failure; panel ready; L1 grid fine; no retry button for it {"state"
+hide-keeps-job exit=1 applied=1 fails=2 :: FAIL 18a hidden while the clip is being fetched: the job is cancelled, nothing adopted or played, the chart st
+leave-keeps-grids exit=1 applied=1 fails=1 :: FAIL 20b leaving with an H1 retry and the first L1 request both in flight cancels both; nothing is adopted [{"
+loader-no-gen-check exit=1 applied=1 fails=4 :: FAIL 16c before-return: the late module fetches nothing and shows nothing ["ready",{"grid_H1":1,"grid_L1":1,"d
+loader-no-pagehide exit=1 applied=1 fails=6 :: FAIL 16b before-return: leaving retires the pending open {"btnHidden":false,"btnText":"Show the detector data 
+map-marker exit=1 applied=1 fails=1 :: FAIL 1e wording: no coordinates for the source "no coordinates for the source"
+model-default-on exit=1 applied=1 fails=14 :: FAIL 2a default: filtered strain, model off, align off, H1 spectrogram, selection at the H1 envelope peak {"st
+model-nominal-start exit=1 applied=1 fails=1 :: FAIL 3b model points start at each model file’s own time (not a nominal +0.25 s) and carry its values (±0.0
+model-on-whitened exit=1 applied=1 fails=1 :: FAIL 4a whitened: no model drawn even though it was switched on; model checkbox disabled; align enabled 
+no-abort exit=1 applied=1 fails=2 :: FAIL 16a leaving while the data loads: not adopted, request aborted [{"state":"idle","why":"","kind":"","gen":
+no-audio-meta-check exit=1 applied=1 fails=3 :: FAIL 9 schema: audio rate 4096 fails, nothing drawn, no retry ["ready","",""]
+no-cap exit=1 applied=1 fails=1 :: FAIL 8b a body longer than the pinned length is not read to the end {"state":"failed","why":"gw150914-R1.json 
+no-hash exit=1 applied=1 fails=5 :: FAIL 8a tampered data: integrity failure, nothing drawn, no retry, static text stays [{"state":"ready","why":"
+no-identity-check exit=1 applied=1 fails=2 :: FAIL 9 schema: identity: event version v4 fails, nothing drawn, no retry ["ready","",""]
+no-leave-reset exit=1 applied=1 fails=6 :: FAIL 7a pagehide releases the panel, the clips and their object URLs; static text intact [{"state":"ready","wh
+no-length-check exit=1 applied=1 fails=1 :: FAIL 9 schema: decoded byte length short fails, nothing drawn, no retry ["ready","",""]
+no-pause-others exit=1 applied=1 fails=1 :: FAIL 6h2 one player: pressing Play here pauses a recording elsewhere on the page 
+no-prereveal-check exit=1 applied=1 fails=1 :: FAIL 11b clock past 15 s after hashing the data: the pre-reveal check refuses to show it [{"state":"ready","wh
+no-schema exit=1 applied=1 fails=31 :: FAIL 1h module within 30500 B (P1, raised by Chad after revision r1, 5 Dec) 30561
+no-source-check exit=1 applied=1 fails=1 :: FAIL 9 schema: sources: a different raw sha fails, nothing drawn, no retry ["ready","",""]
+pageup-wrong exit=1 applied=1 fails=9 :: FAIL 2i Page Up 41 samples (20 ms), right one 411
+partial-panel exit=1 applied=1 fails=2 :: FAIL 11b clock past 15 s after hashing the data: the pre-reveal check refuses to show it [{"state":"failed","w
+readout-no-edge exit=1 applied=1 fails=2 :: FAIL 4g aligned readout at sample 0 equals the shifted trace at the cursor (no L1 sample yet: unavailable, not
+readout-off-by-one exit=1 applied=1 fails=23 :: FAIL 2a default: filtered strain, model off, align off, H1 spectrogram, selection at the H1 envelope peak {"st
+readout-same-index exit=1 applied=1 fails=9 :: FAIL 4e align readout says shifted and inverted, at the cursor’s displayed time ["−0.1605 s (09:50:45.240 
+retry-aborts-sibling exit=1 applied=1 fails=8 :: FAIL 1f ready, one generation, both grids ready, no clip loaded {"state":"ready","why":"","kind":"","gen":1,"s
+retry-after-integrity exit=1 applied=1 fails=30 :: FAIL 8a tampered data: integrity failure, nothing drawn, no retry, static text stays [{"state":"failed","why":
+sigma-as-significance exit=1 applied=1 fails=1 :: FAIL 4c note: σ is not the detection significance 
+stale-adopt exit=1 applied=1 fails=1 :: FAIL 16g leaving after the data arrived but before it is checked: the late result is not adopted [{"state":"re
+start-ignores-hidden exit=1 applied=1 fails=2 :: FAIL 18e start guard: a clip adopted while the page is hidden (no event delivered) is not started; it asks for
+static-table-hidden exit=1 applied=1 fails=35 :: FAIL 1c static explanation and the 8-row table present before any load {"btnHidden":false,"btnText":"Show the 
+static-wrong-peak exit=1 applied=1 fails=1 :: FAIL 1d static peak times equal the GPT-passed assessment peaks ["09:50:45.424 UTC","09:50:45.419 UTC"]
+ticks-crowded exit=1 applied=1 fails=2 :: FAIL 17c 390 px: five tick labels (every 0.2 s), unit in the axis caption; readout keeps full precision (C1) 
+utc-off exit=1 applied=1 fails=24 :: FAIL 2b default readout exact ["+0.0246 s (09:50:44.425 UTC; GPS 1126259462.4246), sample 1280 of 1639. Filter
+wording-latest-catalogue exit=1 applied=1 fails=2 :: FAIL 1e wording: D10 wording "D10 wording"
+wording-live exit=1 applied=1 fails=2 :: FAIL 1e wording: not live "not live"
+wording-recording exit=1 applied=1 fails=2 :: FAIL 1e wording: sound not a recording "sound not a recording"

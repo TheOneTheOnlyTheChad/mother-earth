@@ -1,0 +1,28 @@
+{
+ "local_export": {
+  "manifest_ok": true,
+  "manifest_error": null,
+  "checked": 158,
+  "ok": 158,
+  "bad": [],
+  "started_utc": "2026-12-07T18:54:55.168Z",
+  "ended_utc": "2026-12-07T18:54:56.414Z"
+ },
+ "negative_control_one_byte_flipped_in_signals_html": {
+  "manifest_ok": true,
+  "manifest_error": null,
+  "checked": 158,
+  "ok": 157,
+  "bad": [
+   {
+    "path": "signals.html",
+    "status": 200,
+    "bytes": 84493,
+    "sha256": "e8565f4f64fa1f4c990588fbb1bb537d1943ba6793d97d885ccdc9a8b7e44d1e",
+    "ok": false
+   }
+  ],
+  "started_utc": "2026-12-07T18:54:56.908Z",
+  "ended_utc": "2026-12-07T18:54:57.800Z"
+ }
+}

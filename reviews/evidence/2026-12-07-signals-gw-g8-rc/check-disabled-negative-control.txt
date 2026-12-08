@@ -1,0 +1,1 @@
+FAIL: pending payload found: assets/reencoded.png (pixel-identical to the private source image)
