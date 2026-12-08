@@ -1,0 +1,841 @@
+[
+ {
+  "p": "A",
+  "fam": "Water waves",
+  "sec": "swell",
+  "n": "§3",
+  "label": "Ocean swell (buoy 41025)",
+  "marks": [
+   {
+    "t": "cov",
+    "a": 0.0325,
+    "b": 0.485,
+    "txt": "NDBC bands 2–47, centres 0.0325–0.4850 Hz (periods 2.06–30.8 s)"
+   }
+  ],
+  "basis": "swell SOURCE .bands"
+ },
+ {
+  "p": "A",
+  "fam": "Sound in water",
+  "sec": "sound",
+  "n": "§4",
+  "label": "Underwater sound (NRS11)",
+  "marks": [
+   {
+    "t": "cov",
+    "a": 12.20703125,
+    "b": 1999.51171875,
+    "txt": "spectrogram 12.2–1999.5 Hz"
+   }
+  ],
+  "basis": "sound SOURCE .grid; NOAA quality: 0–2000 Hz Good, 2000–2500 Hz Unusable, 0–10 Hz Unusable; so usable 10–2,000 Hz"
+ },
+ {
+  "p": "A",
+  "fam": "Sound in water",
+  "sec": "calls",
+  "n": "§5",
+  "label": "A blue whale",
+  "marks": [
+   {
+    "t": "cov",
+    "a": 10.7421875,
+    "b": 999.0234375,
+    "txt": "displayed grid 10.74–999.02 Hz; 1–24 kHz not in the clip"
+   },
+   {
+    "t": "feat",
+    "a": 14,
+    "b": 56,
+    "txt": "~14–56 Hz (this clip)",
+    "approx": 1
+   }
+  ],
+  "basis": "animals SOURCE .recordings.A.bands; NOAA quality Compromised 20–50 Hz for this recorder; feature: section text"
+ },
+ {
+  "p": "A",
+  "fam": "Sound in water",
+  "sec": "calls",
+  "n": "§5",
+  "label": "B humpback song",
+  "marks": [
+   {
+    "t": "cov",
+    "a": 11.71875,
+    "b": 3996.09375,
+    "txt": "displayed grid 11.72–3996.09 Hz; 4–24 kHz removed by the 8 kHz derivative"
+   },
+   {
+    "t": "feat",
+    "a": 100,
+    "b": 1000,
+    "txt": "~100–1,000 Hz (this clip)",
+    "approx": 1
+   }
+  ],
+  "basis": "animals SOURCE .recordings.B.bands; feature: section text"
+ },
+ {
+  "p": "A",
+  "fam": "Sound in water",
+  "sec": "calls",
+  "n": "§5",
+  "label": "C midshipman chorus",
+  "marks": [
+   {
+    "t": "cov",
+    "a": 14.6484375,
+    "b": 23997.0703125,
+    "txt": "displayed grid 14.65–23997.07 Hz"
+   },
+   {
+    "t": "feat",
+    "a": 98,
+    "b": 500,
+    "txt": "~98 Hz hum, harmonics to ~500 Hz (this clip)",
+    "approx": 1
+   }
+  ],
+  "basis": "animals SOURCE .recordings.C.bands; feature: section text"
+ },
+ {
+  "p": "A",
+  "fam": "Sound in water",
+  "sec": "calls",
+  "n": "§5",
+  "label": "D dolphins (unidentified)",
+  "marks": [
+   {
+    "t": "cov",
+    "a": 23.4375,
+    "b": 23976.5625,
+    "txt": "displayed grid 23.44–23976.56 Hz"
+   },
+   {
+    "t": "feat",
+    "a": 4000,
+    "b": 17000,
+    "txt": "whistles ~4–17 kHz (this clip)",
+    "approx": 1
+   }
+  ],
+  "basis": "animals SOURCE .recordings.D.bands; NOAA quality Compromised 0–24000 Hz for this recorder; feature: section text"
+ },
+ {
+  "p": "A",
+  "fam": "Ground motion",
+  "sec": "seismic",
+  "n": "§6",
+  "label": "Seismic (II.SUR, BHZ)",
+  "marks": [
+   {
+    "t": "proc",
+    "a": 0.008,
+    "b": 8,
+    "txt": "processed band 0.008–8 Hz"
+   }
+  ],
+  "basis": "seismic SOURCE .processing.zones (transitions 0.004-0.008 and 8-9.5 Hz, not drawn)"
+ },
+ {
+  "p": "A",
+  "fam": "Air pressure",
+  "sec": "infrasound",
+  "n": "§7",
+  "label": "Infrasound (IS26)",
+  "marks": [
+   {
+    "t": "proc",
+    "a": 0.02,
+    "b": 0.07,
+    "txt": "product band 0.02–0.07 Hz"
+   }
+  ],
+  "basis": "infrasound SOURCE (file name)"
+ },
+ {
+  "p": "A",
+  "fam": "Electric field",
+  "sec": "schumann",
+  "n": "§8",
+  "label": "Schumann resonances (Nagycenk)",
+  "marks": [
+   {
+    "t": "proc",
+    "a": 7,
+    "b": 9,
+    "txt": "mode 1 search 7–9 Hz"
+   },
+   {
+    "t": "feat",
+    "a": 7.725,
+    "b": 8.042,
+    "txt": "mode 1 observed 7.725–8.042 Hz"
+   },
+   {
+    "t": "proc",
+    "a": 13,
+    "b": 15,
+    "txt": "mode 2 search 13–15 Hz"
+   },
+   {
+    "t": "feat",
+    "a": 13.81,
+    "b": 14.46,
+    "txt": "mode 2 observed 13.81–14.46 Hz"
+   },
+   {
+    "t": "proc",
+    "a": 19,
+    "b": 21,
+    "txt": "mode 3 search 19–21 Hz"
+   },
+   {
+    "t": "feat",
+    "a": 19.33,
+    "b": 20.07,
+    "txt": "mode 3 observed 19.33–20.07 Hz"
+   }
+  ],
+  "basis": "schumann SOURCE .modes"
+ },
+ {
+  "p": "A",
+  "fam": "Spacetime strain",
+  "sec": "gw",
+  "n": "§12B",
+  "label": "Gravitational waves (GW150914)",
+  "marks": [
+   {
+    "t": "proc",
+    "a": 35,
+    "b": 350,
+    "txt": "filter 35–350 Hz"
+   },
+   {
+    "t": "feat",
+    "a": 35,
+    "b": 150,
+    "txt": "the signal rose from ~35 to ~150 Hz (detection paper, as released)",
+    "approx": 1
+   }
+  ],
+  "basis": "gw SOURCE .processing; section text"
+ },
+ {
+  "p": "B",
+  "fam": "Radio",
+  "sec": "radioastro",
+  "n": "§12A",
+  "label": "MeerKAT (1.28 GHz image)",
+  "marks": [
+   {
+    "t": "pass",
+    "a": 856000000,
+    "b": 1712000000,
+    "txt": "receiver span 856–1712 MHz"
+   },
+   {
+    "t": "pass",
+    "a": 1284000000,
+    "b": 1284000000,
+    "txt": "nominal reference frequency 1.284 GHz"
+   }
+  ],
+  "basis": "section text"
+ },
+ {
+  "p": "B",
+  "fam": "Radio",
+  "sec": "radio",
+  "n": "§11",
+  "label": "Human-made radio (reference)",
+  "marks": [
+   {
+    "t": "ref",
+    "a": 1030000000,
+    "b": 1030000000,
+    "txt": "1,030 MHz interrogation (reference)"
+   },
+   {
+    "t": "ref",
+    "a": 1090000000,
+    "b": 1090000000,
+    "txt": "1,090 MHz replies and ADS-B (reference)"
+   }
+  ],
+  "basis": "section text (reference only)"
+ },
+ {
+  "p": "B",
+  "fam": "Infrared and visible light",
+  "sec": "em",
+  "n": "§1",
+  "label": "Landsat 9 (Cape Town)",
+  "marks": [
+   {
+    "t": "pass",
+    "a": 587828349019607.9,
+    "b": 666205462222222.2,
+    "txt": "B2 0.45–0.51 µm"
+   },
+   {
+    "t": "pass",
+    "a": 508122810169491.56,
+    "b": 565646147169811.2,
+    "txt": "B3 0.53–0.59 µm"
+   },
+   {
+    "t": "pass",
+    "a": 447451429850746.25,
+    "b": 468425715625000,
+    "txt": "B4 0.64–0.67 µm"
+   },
+   {
+    "t": "pass",
+    "a": 340673247727272.75,
+    "b": 352697009411764.75,
+    "txt": "B5 0.85–0.88 µm"
+   },
+   {
+    "t": "pass",
+    "a": 181692398787878.8,
+    "b": 190950610191082.8,
+    "txt": "B6 1.57–1.65 µm"
+   },
+   {
+    "t": "pass",
+    "a": 130913737117903.92,
+    "b": 142081733649289.12,
+    "txt": "B7 2.11–2.29 µm"
+   },
+   {
+    "t": "pass",
+    "a": 26791104378909.742,
+    "b": 28282307358490.57,
+    "txt": "B10 10.6–11.19 µm"
+   }
+  ],
+  "basis": "section text"
+ },
+ {
+  "p": "B",
+  "fam": "Infrared and visible light",
+  "sec": "spectral",
+  "n": "§2",
+  "label": "Kaolinite CM9 (laboratory)",
+  "marks": [
+   {
+    "t": "cov",
+    "a": 736409869810857.2,
+    "b": 1182146916403785.5,
+    "txt": "0.2536–0.4071 µm",
+    "um": [
+     0.2536,
+     0.4071
+    ]
+   },
+   {
+    "t": "cov",
+    "a": 362068185990338.2,
+    "b": 729244607151544.6,
+    "txt": "0.4111–0.828 µm",
+    "um": [
+     0.4111,
+     0.828
+    ]
+   },
+   {
+    "t": "cov",
+    "a": 100736713037634.4,
+    "b": 352282559341950.6,
+    "txt": "0.851–2.976 µm",
+    "um": [
+     0.851,
+     2.976
+    ]
+   }
+  ],
+  "basis": "spectral data (nulls = deleted channels); plot 0.25–3 µm; 2 gap(s) kept"
+ },
+ {
+  "p": "B",
+  "fam": "Infrared and visible light",
+  "sec": "spectral",
+  "n": "§2",
+  "label": "Hematite GDS27 (laboratory)",
+  "marks": [
+   {
+    "t": "cov",
+    "a": 100736713037634.4,
+    "b": 1182146916403785.5,
+    "txt": "0.2536–2.976 µm",
+    "um": [
+     0.2536,
+     2.976
+    ]
+   }
+  ],
+  "basis": "spectral data (nulls = deleted channels); plot 0.25–3 µm; 0 gap(s) kept; 0.2481 µm is below the plot, not drawn"
+ },
+ {
+  "p": "B",
+  "fam": "Infrared and visible light",
+  "sec": "spectral",
+  "n": "§2",
+  "label": "Lawn grass GDS91 (laboratory)",
+  "marks": [
+   {
+    "t": "cov",
+    "a": 740045564058257.2,
+    "b": 982603926581448.9,
+    "txt": "0.3051–0.4051 µm",
+    "um": [
+     0.3051,
+     0.4051
+    ]
+   },
+   {
+    "t": "cov",
+    "a": 106460389914772.73,
+    "b": 726241419573643.4,
+    "txt": "0.4128–2.816 µm",
+    "um": [
+     0.4128,
+     2.816
+    ]
+   },
+   {
+    "t": "cov",
+    "a": 100736713037634.4,
+    "b": 104094603472222.22,
+    "txt": "2.88–2.976 µm",
+    "um": [
+     2.88,
+     2.976
+    ]
+   }
+  ],
+  "basis": "spectral data (nulls = deleted channels); plot 0.25–3 µm; 2 gap(s) kept"
+ },
+ {
+  "p": "B",
+  "fam": "X-rays",
+  "sec": "solar",
+  "n": "§10",
+  "label": "GOES-18 XRS",
+  "marks": [
+   {
+    "t": "pass",
+    "a": 749481144999999900,
+    "b": 5995849159999999000,
+    "txt": "XRS-A 0.05–0.4 nm"
+   },
+   {
+    "t": "pass",
+    "a": 374740572499999940,
+    "b": 2997924579999999500,
+    "txt": "XRS-B 0.1–0.8 nm"
+   }
+  ],
+  "basis": "solar SOURCE .quantity.bands"
+ },
+ {
+  "p": "C",
+  "fam": "Spacetime strain",
+  "sec": "gw",
+  "n": "§12B",
+  "label": "Gravitational waves",
+  "marks": [
+   {
+    "t": "src",
+    "a": 0.000244140625,
+    "b": 0.000244140625,
+    "txt": "source 1/4096 s"
+   },
+   {
+    "t": "plot",
+    "a": 0.00048828125,
+    "b": 0.00048828125,
+    "txt": "plotted 1/2048 s"
+   }
+  ],
+  "basis": "gw SOURCE .product; data dt_s (clips rendered at 8,000/s, not drawn)"
+ },
+ {
+  "p": "C",
+  "fam": "Sound in water",
+  "sec": "calls",
+  "n": "§5",
+  "label": "A blue whale",
+  "marks": [
+   {
+    "t": "src",
+    "a": 0.0005,
+    "b": 0.0005,
+    "txt": "source 1/2000 s"
+   }
+  ],
+  "basis": "animals SOURCE .audio (playback resampled to 4000/s, not drawn; adds no bandwidth)"
+ },
+ {
+  "p": "C",
+  "fam": "Sound in water",
+  "sec": "calls",
+  "n": "§5",
+  "label": "B humpback song",
+  "marks": [
+   {
+    "t": "src",
+    "a": 0.000125,
+    "b": 0.000125,
+    "txt": "source 1/8000 s"
+   }
+  ],
+  "basis": "animals SOURCE .audio"
+ },
+ {
+  "p": "C",
+  "fam": "Sound in water",
+  "sec": "calls",
+  "n": "§5",
+  "label": "C midshipman chorus",
+  "marks": [
+   {
+    "t": "src",
+    "a": 0.000020833333333333333,
+    "b": 0.000020833333333333333,
+    "txt": "source 1/48000 s"
+   }
+  ],
+  "basis": "animals SOURCE .audio"
+ },
+ {
+  "p": "C",
+  "fam": "Sound in water",
+  "sec": "calls",
+  "n": "§5",
+  "label": "D dolphins (unidentified)",
+  "marks": [
+   {
+    "t": "src",
+    "a": 0.000020833333333333333,
+    "b": 0.000020833333333333333,
+    "txt": "source 1/48000 s"
+   }
+  ],
+  "basis": "animals SOURCE .audio"
+ },
+ {
+  "p": "C",
+  "fam": "Sound in water",
+  "sec": "sound",
+  "n": "§4",
+  "label": "Underwater sound",
+  "marks": [
+   {
+    "t": "src",
+    "a": 0.0002,
+    "b": 0.0002,
+    "txt": "source 1/5000 s"
+   }
+  ],
+  "basis": "sound SOURCE .audio"
+ },
+ {
+  "p": "C",
+  "fam": "Ground motion",
+  "sec": "seismic",
+  "n": "§6",
+  "label": "Seismic",
+  "marks": [
+   {
+    "t": "src",
+    "a": 0.05,
+    "b": 0.05,
+    "txt": "source 1/20 s"
+   },
+   {
+    "t": "plot",
+    "a": 1,
+    "b": 1,
+    "txt": "plotted min/max per 1 s"
+   }
+  ],
+  "basis": "seismic SOURCE"
+ },
+ {
+  "p": "C",
+  "fam": "Magnetic field",
+  "sec": "magnetic",
+  "n": "§9",
+  "label": "Magnetic field (Hermanus)",
+  "marks": [
+   {
+    "t": "sum",
+    "a": 60,
+    "b": 60,
+    "txt": "published one-minute values (definitive)"
+   }
+  ],
+  "basis": "magnetic SOURCE .input.header"
+ },
+ {
+  "p": "C",
+  "fam": "X-rays",
+  "sec": "solar",
+  "n": "§10",
+  "label": "GOES-18 XRS",
+  "marks": [
+   {
+    "t": "sum",
+    "a": 60,
+    "b": 60,
+    "txt": "one-minute averages, as distributed"
+   }
+  ],
+  "basis": "solar SOURCE .window"
+ },
+ {
+  "p": "C",
+  "fam": "Water waves",
+  "sec": "swell",
+  "n": "§3",
+  "label": "Ocean swell",
+  "marks": [
+   {
+    "t": "sum",
+    "a": 1800,
+    "b": 1800,
+    "txt": "30-minute records; stamp instant not established"
+   }
+  ],
+  "basis": "swell data; SOURCE .cadence"
+ },
+ {
+  "p": "C",
+  "fam": "Air pressure",
+  "sec": "infrasound",
+  "n": "§7",
+  "label": "Infrasound",
+  "marks": [
+   {
+    "t": "sum",
+    "a": 1800,
+    "b": 1800,
+    "txt": "30-minute windows, each ending at its label"
+   }
+  ],
+  "basis": "infrasound SOURCE; section text"
+ },
+ {
+  "p": "C",
+  "fam": "Electric field",
+  "sec": "schumann",
+  "n": "§8",
+  "label": "Schumann resonances",
+  "marks": [
+   {
+    "t": "sum",
+    "a": 1800,
+    "b": 1800,
+    "txt": "one value per 30-minute UT label; averaging position undocumented"
+   }
+  ],
+  "basis": "schumann data"
+ },
+ {
+  "p": "D",
+  "fam": "Spacetime strain",
+  "sec": "gw",
+  "n": "§12B",
+  "label": "Gravitational waves",
+  "marks": [
+   {
+    "t": "span",
+    "a": 0.8,
+    "b": 0.8,
+    "txt": "0.8 s view (clips 4.0 s; files 32 s, not drawn)"
+   }
+  ],
+  "basis": "gw data window_gps"
+ },
+ {
+  "p": "D",
+  "fam": "Sound in water",
+  "sec": "calls",
+  "n": "§5",
+  "label": "A blue whale",
+  "marks": [
+   {
+    "t": "span",
+    "a": 60,
+    "b": 60,
+    "txt": "60 s clip"
+   }
+  ],
+  "basis": "animals SOURCE .audio.seconds"
+ },
+ {
+  "p": "D",
+  "fam": "Sound in water",
+  "sec": "calls",
+  "n": "§5",
+  "label": "B humpback song",
+  "marks": [
+   {
+    "t": "span",
+    "a": 35.331625,
+    "b": 35.331625,
+    "txt": "35.331625 s clip"
+   }
+  ],
+  "basis": "animals SOURCE .audio.seconds"
+ },
+ {
+  "p": "D",
+  "fam": "Sound in water",
+  "sec": "calls",
+  "n": "§5",
+  "label": "C midshipman chorus",
+  "marks": [
+   {
+    "t": "span",
+    "a": 5.172417,
+    "b": 5.172417,
+    "txt": "5.172417 s clip"
+   }
+  ],
+  "basis": "animals SOURCE .audio.seconds"
+ },
+ {
+  "p": "D",
+  "fam": "Sound in water",
+  "sec": "calls",
+  "n": "§5",
+  "label": "D dolphins (unidentified)",
+  "marks": [
+   {
+    "t": "span",
+    "a": 5.041333,
+    "b": 5.041333,
+    "txt": "5.041333 s clip"
+   }
+  ],
+  "basis": "animals SOURCE .audio.seconds"
+ },
+ {
+  "p": "D",
+  "fam": "Sound in water",
+  "sec": "sound",
+  "n": "§4",
+  "label": "Underwater sound",
+  "marks": [
+   {
+    "t": "span",
+    "a": 60,
+    "b": 60,
+    "txt": "60 s (300,000 samples)"
+   }
+  ],
+  "basis": "sound SOURCE .interval"
+ },
+ {
+  "p": "D",
+  "fam": "Ground motion",
+  "sec": "seismic",
+  "n": "§6",
+  "label": "Seismic",
+  "marks": [
+   {
+    "t": "span",
+    "a": 3600,
+    "b": 3600,
+    "txt": "1 h (72,000 samples)"
+   }
+  ],
+  "basis": "seismic SOURCE"
+ },
+ {
+  "p": "D",
+  "fam": "X-rays",
+  "sec": "solar",
+  "n": "§10",
+  "label": "GOES-18 XRS",
+  "marks": [
+   {
+    "t": "span",
+    "a": 14400,
+    "b": 14400,
+    "txt": "4 h, 08:00–12:00 UTC (end exclusive)"
+   }
+  ],
+  "basis": "solar SOURCE .window"
+ },
+ {
+  "p": "D",
+  "fam": "Air pressure",
+  "sec": "infrasound",
+  "n": "§7",
+  "label": "Infrasound",
+  "marks": [
+   {
+    "t": "span",
+    "a": 259200,
+    "b": 259200,
+    "txt": "3 days: 144 windows, labels 14–17 Feb 2013"
+   }
+  ],
+  "basis": "infrasound SOURCE .selection"
+ },
+ {
+  "p": "D",
+  "fam": "Magnetic field",
+  "sec": "magnetic",
+  "n": "§9",
+  "label": "Magnetic field",
+  "marks": [
+   {
+    "t": "span",
+    "a": 259140,
+    "b": 259140,
+    "txt": "3 days: labels 2024-05-10 00:00 – 2024-05-12 23:59 UTC"
+   }
+  ],
+  "basis": "magnetic SOURCE (first to last label)"
+ },
+ {
+  "p": "D",
+  "fam": "Water waves",
+  "sec": "swell",
+  "n": "§3",
+  "label": "Ocean swell",
+  "marks": [
+   {
+    "t": "span",
+    "a": 603000,
+    "b": 603000,
+    "txt": "about 7 days: labels 2026-10-18 00:10Z – 2026-10-24 23:40Z"
+   }
+  ],
+  "basis": "swell SOURCE (first to last label)"
+ },
+ {
+  "p": "D",
+  "fam": "Electric field",
+  "sec": "schumann",
+  "n": "§8",
+  "label": "Schumann resonances",
+  "marks": [
+   {
+    "t": "span",
+    "a": 948600,
+    "b": 948600,
+    "txt": "11 calendar days: 528 labels from 2023-02-10 00:00Z UT"
+   }
+  ],
+  "basis": "schumann data (first to last label)"
+ }
+]
