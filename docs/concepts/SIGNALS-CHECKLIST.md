@@ -1,5 +1,7 @@
 # SIGNALS programme checklist
 
+**Rev 101, 8 Dec 2026 — F1 `signals-polish` PREVIEW (Chad's go)**: branch `signals-polish` from main `3d3c78d`; served payload `5345860` (F1a seismic natural-end status, both variants; F1b Schumann caption two lines below 420 px, wording unchanged, baseline 4 px above the edge; E14 `S.pool` cleared; loader keys `202612081900`). Seismic-ui 80/80, Schumann-ui 150/150, seismic-targeted 53/53, signals-ui 66/66; new checks fail on main and on breaks; `check-activated` passes (local). Disclosed: Animals 13bf `signals-seismic.js` (pin not extended), activation-suite gates 0g/0k (fail on main too), one parallel-load false pass of Schumann `draw-failure-ready` (bites 3/3 isolated). Record `reviews/2026-12-08-signals-polish-preview.md`. **For GPT's focused review; no RC, merge or deployment.**
+
 **Rev 100, 8 Dec 2026 — OVERVIEW AND IONOSPHERE CLOSED OUT; NEXT: F1 FOCUSED POLISH FIXES (on Chad's go)**: GPT's ionosphere live smoke PASS filed unchanged and added to the release record with its scope; REGISTER marks the ionosphere and overview entries live; plan rev 1.6; Mac mirror synced preserve-first; cleanup done (branches: exception). Records `reviews/2026-12-08-signals-iono-activation-closeout.md`, handover `reviews/2026-12-08-signals-handover-ionosphere-to-f1.md`.
 
 **Rev 99, 8 Dec 2026 — §9 IONOSPHERE LIVE WITH THE 67-MARK OVERVIEW**: merge `dd93a33` of RC head `aed7627` (payload `35bf378`) on Chad's Approve line; Claude 162/162; smoke passes; GPT final RC review PASS filed. Record `reviews/2026-12-08-signals-iono-activation-release-record.md`. Cleanup and the handover next.
@@ -409,9 +411,9 @@ IDs Q0–Q6 are local to this block.
 | ID | Item | Status | Evidence |
 |---|---|---|---|
 | Q0 | C0 overview (merge `66d8d11`) and C17 ionosphere (merge `dd93a33`) closed out; the rest of Signals is not complete | done | close-out record |
-| Q1 | F1a, E13, §6 seismic: natural-end status for both audio variants (`signals-seismic.js` ~213 and ~252, `ss-pmsg`: "Finished. Press Play to hear it again."; break `ended-keeps-playing`) | **next, on Chad's go** | plan §4 |
-| Q2 | F1b, R12, §8 Schumann: axis caption fits at 390 px (`signals-schumann.js` ~147; break `caption-clips`) | **next, on Chad's go** | plan §4 |
-| Q3 | E14: `S.pool` cleared by `clearView()` (hygiene; rides with F1a only) | **next, on Chad's go** | plan §4 |
+| Q1 | F1a, E13, §6 seismic: natural-end status for both audio variants (`signals-seismic.js` ~213 and ~252, `ss-pmsg`: "Finished. Press Play to hear it again."; break `ended-keeps-playing`) | **preview built (rev 101), for GPT's focused review** | `reviews/2026-12-08-signals-polish-preview.md` |
+| Q2 | F1b, R12, §8 Schumann: axis caption fits at 390 px (`signals-schumann.js` ~147; break `caption-clips`) | **preview built (rev 101), for GPT's focused review** | `reviews/2026-12-08-signals-polish-preview.md` |
+| Q3 | E14: `S.pool` cleared by `clearView()` (hygiene; rides with F1a only) | **preview built (rev 101), for GPT's focused review** | `reviews/2026-12-08-signals-polish-preview.md` |
 | Q4 | Tooling notes T1 (overview CLI no-op on macOS symlinked paths), T2 (manifest progress message omits the ionosphere folder), T3 (sound suite's 12 failures on main; cause not established) | recorded; not in F1 | plan §4 |
 | Q5 | Owner decisions: the two previously public privacy items | **Chad's decision; unresolved** | handover |
 | Q6 | Eleven merged branches for Chad to delete (Claude's deletion refused) | Chad | plan §8 |

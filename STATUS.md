@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 8 Dec 2026
 
+## 8 Dec (see commit time) — **SIGNALS F1 `signals-polish` preview built, for GPT's focused review** (branch only; no RC, merge or deployment)
+- Chad's go (8 Dec): bounded F1 preview from main `3d3c78d73fae0cc5fdc00cf67b6ffa9f7e930d5d` (F1a, F1b, E14). Orientation before it: main by `git ls-remote`, clean tree, manifest and verifier pins checked, live 162/162 with `manifest_ok` true (18:13:20–18:14:15 SAST, Claude).
+- Branch `signals-polish`; served payload `5345860`: `signals-seismic.js` (51,834 B), `signals-schumann.js` (13,838 B), `signals.html` (two loader pins, `?v=202612081900`, same size). Record `reviews/2026-12-08-signals-polish-preview.md`; evidence `reviews/evidence/2026-12-08-signals-polish-preview/`; checklist **rev 101**.
+- Tests: seismic-ui 80/80, Schumann-ui 150/150, seismic-targeted 53/53 (7/7 breaks), signals-ui 66/66; new checks fail on main and under breaks `ended-keeps-playing`, `pool-kept`, `caption-clips`, `caption-below-edge`; `check-activated` passes (public and local; private inputs staged for the run, then removed).
+- Disclosed: Animals 13bf `signals-seismic.js` is the only new Animals failure (pin not extended, Chad's 2 Dec rule); the activation suite's 0g/0k fail on main as well; one parallel-load false pass of Schumann `draw-failure-ready` (3/3 isolated runs bite).
+- Unchanged and separate: T1–T3; Chad's two privacy decisions; the eleven merged branches for Chad.
+
 ## 8 Dec (see commit time) — **SIGNALS overview (C0) and §9 ionosphere (C17) closed out; next programme F1 focused polish fixes, on Chad's go** (records only; no served file changed)
 - Chad's go: full close-out with cleanup, per GPT's instruction file `MOTHER-EARTH-CLAUDE-CLOSEOUT-IONOSPHERE-F1-NEXT-2026-12-08.txt`; handover for F1; orient and hold.
 - `git ls-remote origin main` before this commit: `32da27b0b855788fd7af8680978e52678542dc34`. Identities rechecked: C17 RC `aed7627…`, payload `35bf378…`, merge `dd93a33…`; C0 RC `2953308`, payload `19374f7`, merge `66d8d11`. Served files unchanged (Sources verified). 162-path manifest `756b72ab…a965` and verifier `b51e76b7…5a52` in force; `--check` on a clean export: equal, 162.

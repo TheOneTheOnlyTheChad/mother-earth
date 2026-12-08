@@ -1,0 +1,3 @@
+BREAK applied (pattern found): draw-failure-ready
+measured: module 13769 data 9655 first open 23424
+signals-schumann-ui: 150 passed, 0 failed (BREAK draw-failure-ready)

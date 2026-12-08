@@ -1,0 +1,5 @@
+BREAK applied (pattern found): pool-kept
+measured: module 51825 first open 199836 ms 566
+FAIL 21g clearView drops the pooled grid (E14) {"state":"idle","why":"","gen":2,"qty":"vel","variant":"full","sel":{"col":106,"row":813,"nocell":"","px":null},"wsel":2772,"loopOn":false,"urls":0,"hasAudio":false,"hasExcerpt":false,"hasCounts":false,"hasPool":true,"cjob":false,"xjob":false,"mode":"plot"}
+FAIL 21i failure after reveal also drops the pooled grid {"state":"failed","why":"the observation could not be shown","gen":2,"qty":"vel","variant":"full","sel":{"col":106,"row":813,"nocell":"","px":null},"wsel":2772,"loopOn":false,"urls":0,"hasAudio":false,"hasExcerpt":false,"hasCounts":false,"hasPool":true,"cjob":false,"xjob":false,"mode":"plot"}
+signals-seismic-ui: 78 passed, 2 failed

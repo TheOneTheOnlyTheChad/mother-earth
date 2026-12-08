@@ -1,0 +1,8 @@
+BREAK adopt-unowned exit=1 fails=1 :: signals-seismic-targeted: 52 passed, 1 failed
+BREAK cancel-keeps-media exit=1 fails=2 :: signals-seismic-targeted: 51 passed, 2 failed
+BREAK pending-play-enabled exit=1 fails=1 :: signals-seismic-targeted: 52 passed, 1 failed
+BREAK pointer-unpooled exit=1 fails=11 :: signals-seismic-targeted: 42 passed, 11 failed
+BREAK pool-no-colmax exit=1 fails=6 :: signals-seismic-targeted: 47 passed, 6 failed
+BREAK utc-no-round exit=1 fails=1 :: signals-seismic-targeted: 52 passed, 1 failed
+BREAK cap-after-read exit=1 fails=1 :: signals-seismic-targeted: 52 passed, 1 failed
+DONE

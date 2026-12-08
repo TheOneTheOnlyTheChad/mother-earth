@@ -1,0 +1,27 @@
+BREAK ended-keeps-playing exit=1 fails=2 :: signals-seismic-ui: 78 passed, 2 failed
+BREAK pool-kept exit=1 fails=2 :: signals-seismic-ui: 78 passed, 2 failed
+BREAK eager-load exit=1 fails=1 :: signals-seismic-ui: 79 passed, 1 failed
+BREAK no-hash exit=1 fails=4 :: signals-seismic-ui: 76 passed, 4 failed
+BREAK stale-adopt exit=1 fails=3 :: signals-seismic-ui: 77 passed, 3 failed
+BREAK no-abort exit=1 fails=1 :: signals-seismic-ui: 79 passed, 1 failed
+BREAK counts-labelled-as-velocity exit=1 fails=1 :: signals-seismic-ui: 79 passed, 1 failed
+BREAK peak-as-total exit=1 fails=1 :: signals-seismic-ui: 79 passed, 1 failed
+BREAK missing-prefilter-note exit=1 fails=1 :: signals-seismic-ui: 79 passed, 1 failed
+BREAK transition-unstated exit=1 fails=2 :: signals-seismic-ui: 78 passed, 2 failed
+BREAK predicted-shown-as-pick exit=1 fails=1 :: signals-seismic-ui: 79 passed, 1 failed
+BREAK timing-claim exit=1 fails=1 :: signals-seismic-ui: 79 passed, 1 failed
+BREAK readout-overprecise exit=1 fails=4 :: signals-seismic-ui: 76 passed, 4 failed
+BREAK two-players exit=1 fails=2 :: signals-seismic-ui: 78 passed, 2 failed
+BREAK no-volume-inherit exit=1 fails=1 :: signals-seismic-ui: 79 passed, 1 failed
+BREAK autoplay exit=1 fails=1 :: signals-seismic-ui: 79 passed, 1 failed
+BREAK no-hidden-pause exit=1 fails=1 :: signals-seismic-ui: 79 passed, 1 failed
+BREAK no-leave-reset exit=1 fails=5 :: signals-seismic-ui: 75 passed, 5 failed
+BREAK speed-undeclared exit=1 fails=2 :: signals-seismic-ui: 78 passed, 2 failed
+BREAK gain-undeclared exit=1 fails=1 :: signals-seismic-ui: 79 passed, 1 failed
+BREAK partial-panel exit=1 fails=2 :: signals-seismic-ui: 78 passed, 2 failed
+BREAK summary-unchecked exit=1 fails=1 :: signals-seismic-ui: 79 passed, 1 failed
+BREAK opt-no-cancel exit=1 fails=1 :: signals-seismic-ui: 79 passed, 1 failed
+BREAK no-text-fallback exit=1 fails=1 :: signals-seismic-ui: 79 passed, 1 failed
+BREAK live-wording exit=1 fails=1 :: signals-seismic-ui: 79 passed, 1 failed
+BREAK budget-over exit=1 fails=1 :: signals-seismic-ui: 79 passed, 1 failed
+DONE
