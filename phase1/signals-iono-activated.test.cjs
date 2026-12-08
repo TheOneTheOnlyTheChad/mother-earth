@@ -97,8 +97,13 @@ const REB = ['signals.html', 'sources.html', 'signals-iono.js', WEBP, 'assets/si
 ok('0e reproducible: enable(disable(tree)) rebuilds the five activated files byte for byte', !/FAILED/.test(d1 + e1) && REB.every(same), [d1.slice(0, 200), e1.slice(0, 200), REB.filter(f => !same(f))]);
 const dd = run(['check-disabled', '--tree', DIS, '--forbid-sha', ...FORBID, WEBP_SHA]);
 ok('0f the inverse is clean: disable(tree) passes the disabled check with every retained hash and the WebP forbidden', /"disabled": true/.test(dd), dd);
-const baseSame = ['signals.html', 'sources.html'].every(f => Buffer.compare(fs.readFileSync(path.join(DIS, f)), fs.readFileSync(path.join(BX, f))) === 0);
-ok(`0g the inverse restores the candidate base (${BASE_REF.slice(0, 7)}) signals.html and sources.html exactly`, baseSame);
+// The overview's generated parts (its table between markers, the Open label, the loader key and SRI) legitimately differ since the ionosphere
+// row was added to the overview (8 Dec 2026); everything else must be byte-identical to the candidate base.
+const ovNorm = h => h.replace(/<!-- OVERVIEW TABLE BEGIN[\s\S]*?<!-- OVERVIEW TABLE END -->/, '<OVT>').replace(/Show the figure \(about \d+ KB\)/, '<OVL>')
+  .replace(/s\.src='signals-overview\.js\?v=\d+';s\.integrity='[^']+'/, '<OVK>');
+const baseSame = ovNorm(fs.readFileSync(path.join(DIS, 'signals.html'), 'utf8')) === ovNorm(fs.readFileSync(path.join(BX, 'signals.html'), 'utf8'))
+  && Buffer.compare(fs.readFileSync(path.join(DIS, 'sources.html')), fs.readFileSync(path.join(BX, 'sources.html'))) === 0;
+ok(`0g the inverse restores the candidate base (${BASE_REF.slice(0, 7)}): sources.html exactly; signals.html exactly outside the overview's generated table, Open label and loader pin`, baseSame);
 // builder refusals (the providers' conditions are enforced before anything is built)
 const enableWith = (name, mut, re) => { const d = fs.mkdtempSync(path.join(TMP, 'm-')), c = JSON.parse(JSON.stringify(C)); mut(c);
   fs.writeFileSync(path.join(d, 'content.json'), JSON.stringify(c)); const r = run(['enable', '--tree', DIS, '--payload', d, '--image-dir', path.join(T, 'assets/signals/ionosphere'), '--out', path.join(d, 'o'), '--key', 'x']);
@@ -116,14 +121,18 @@ ok(`0j signals.html static growth within ${BUDGET.staticGrowth} B (D9)`, growth 
 const served = f => !/^(phase1|reviews|docs)\//.test(f) && !/\.md$/.test(f) && !/^(LICENSE|\.gitignore)$/.test(f);
 const changed = sh('git', ['-C', ROOT, 'diff', '--name-only', BASE_REF, REF]).trim().split('\n').filter(Boolean);
 const servedChanged = changed.filter(served).sort();
-ok(`0k served scope against the candidate base ${BASE_REF.slice(0, 7)}: only the ionosphere files change`, JSON.stringify(servedChanged) === JSON.stringify(['assets/signals/ionosphere/SOURCE.json', WEBP, 'signals-iono.js', 'signals.html', 'sources.html'].sort()), servedChanged);
+ok(`0k served scope against the candidate base ${BASE_REF.slice(0, 7)}: only the ionosphere files and the overview module (its added row) change`, JSON.stringify(servedChanged) === JSON.stringify(['assets/signals/ionosphere/SOURCE.json', WEBP, 'signals-iono.js', 'signals-overview.js', 'signals.html', 'sources.html'].sort()), servedChanged);
 // the released overview, untouched
 let ov = ''; try { ov = sh('node', [path.join(T, 'phase1/signals/build_overview.mjs'), '--check'], { cwd: T }); } catch (e) { ov = 'FAILED ' + (e.stdout || '') + (e.stderr || ''); }
 ok('0l overview builder --check passes on the activated tree (rows, module, table, SRI)', /^OK/.test(ov.trim()), ov);
 const ovBlock = s => { const i = s.indexOf('<section id="overview"'); return i < 0 ? null : s.slice(i, s.indexOf('</section>', i)); };
 const OV_REL = '66d8d1133477b6472eb469bf8f116708407e32f0';   // the overview release merge
-ok('0m overview block and module byte-identical to the overview release', ovBlock(fs.readFileSync(path.join(T, 'signals.html'), 'utf8')) === ovBlock(sh('git', ['-C', ROOT, 'show', OV_REL + ':signals.html']))
-  && Buffer.compare(fs.readFileSync(path.join(T, 'signals-overview.js')), execFileSync('git', ['-C', ROOT, 'show', OV_REL + ':signals-overview.js'])) === 0);
+// Since Chad's go (8 Dec 2026) the overview gains one §9 ionosphere row: the release's 41 rows must be preserved exactly, in order.
+{ const rel = JSON.parse(sh('git', ['-C', ROOT, 'show', OV_REL + ':phase1/signals/overview_rows.json'])), now = JSON.parse(fs.readFileSync(path.join(T, 'phase1/signals/overview_rows.json'), 'utf8'));
+  const io = now.filter(r => r.sec === 'ionosphere');
+  ok('0m overview: the released 41 rows preserved exactly; one added §9 ionosphere row in Panel B, one approximate coverage mark of the transmitted-frequency axis (1.5–16 MHz)',
+    JSON.stringify(now.filter(r => r.sec !== 'ionosphere')) === JSON.stringify(rel) && io.length === 1 && io[0].p === 'B' && io[0].marks.length === 1
+    && io[0].marks[0].t === 'cov' && io[0].marks[0].approx === 1 && io[0].marks[0].a === 1.5e6 && io[0].marks[0].b === 16e6, io); }
 console.log('measured: module', MODB.length, 'image', C.image[1], 'first open', firstOpen, 'static growth', growth, 'base', BASE_REF.slice(0, 7), LOCAL ? '(local private checks)' : '(public mode)');
 
 // served copies (BREAK edits apply here)
@@ -209,8 +218,8 @@ async function page(vp = { width: 1200, height: 900 }) {
     await p.evaluate(() => { location.hash = '#overview'; document.getElementById('ov-box').open = true; document.getElementById('ov-open').click(); });
     await p.waitForFunction(() => /^Shown|could not|Stopped/.test(document.getElementById('ov-status').textContent), null, { timeout: 20000 }).catch(() => 0);
     const o = await p.evaluate(() => ({ st: document.getElementById('ov-status').textContent, marks: document.querySelectorAll('#ov-fig g.ov-mk').length,
-      iono: /iono/i.test(document.getElementById('overview').innerHTML) }));
-    ok('1m the released overview still works beside it: 66 marks, one overview request, no ionosphere term in its block', /^Shown: 66 marks in four panels/.test(o.st) && o.marks === 66 && log.ov === 1 && !o.iono, [o, log.ov]);
+      ioLinks: [...document.querySelectorAll('#ov-fig a[href="#ionosphere"]')].length }));
+    ok('1m the overview works beside it: 67 marks (66 released + the ionosphere row), one overview request, the ionosphere row drawn and linked once', /^Shown: 67 marks in four panels/.test(o.st) && o.marks === 67 && log.ov === 1 && o.ioLinks === 1, [o, log.ov]);
     ok('1n the ionogram stays shown after the overview opens', await p.evaluate(() => window.__sgIonoState.state === 'ready' && !document.getElementById('io-view').hidden));
     ok('1o no provider host contacted; the only outside requests are the site\'s existing web fonts', log.ext.every(u => /^https:\/\/fonts\.(googleapis|gstatic)\.com\//.test(u)), log.ext);
     ok('1p no page errors', errs.length === 0, errs);

@@ -270,6 +270,23 @@
  },
  {
   "p": "B",
+  "fam": "Radio",
+  "sec": "ionosphere",
+  "n": "§9",
+  "label": "Ionosonde (GR13L, one ionogram)",
+  "marks": [
+   {
+    "t": "cov",
+    "a": 1500000,
+    "b": 16000000,
+    "txt": "transmitted-frequency axis of the chart, 1.5–16 MHz (one sounding; no cadence or record length is shown)",
+    "approx": 1
+   }
+  ],
+  "basis": "section text (the chart’s frequency axis); assets/signals/ionosphere/SOURCE.json"
+ },
+ {
+  "p": "B",
   "fam": "Infrared and visible light",
   "sec": "em",
   "n": "§1",
