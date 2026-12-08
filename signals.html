@@ -142,7 +142,7 @@ const fail=(k,w)=>{if(k!==g)return;g++;drop();clear();busy=false;b.hidden=false;
 const show=(k,t0)=>{if(k!==g)return;if(performance.now()-t0>MS)return fail(k,LATE);let n;try{n=window.__sgOverview.draw(v)}catch(e){return fail(k,'its drawing failed')}
 if(k!==g||performance.now()-t0>MS)return fail(k,LATE);g++;busy=false;v.hidden=false;b.hidden=true;st.textContent='Shown: '+n+' marks in four panels. The table below has every value.'};
 b.addEventListener('click',()=>{if(busy)return;const t0=performance.now(),k=++g;busy=true;b.disabled=true;st.textContent='Loading…';
-if(window.__sgOverview)return show(k,t0);drop();s=document.createElement('script');s.src='signals-overview.js?v=202612081600';s.integrity='sha384-z2b904b3QwTk8qDmocyzccD3ic4xa7i2tmtKW7CCerQnvg014OiL/XMGGF18qsr2';
+if(window.__sgOverview)return show(k,t0);drop();s=document.createElement('script');s.src='signals-overview.js?v=202612081300';s.integrity='sha384-z2b904b3QwTk8qDmocyzccD3ic4xa7i2tmtKW7CCerQnvg014OiL/XMGGF18qsr2';
 tm=setTimeout(()=>fail(k,LATE),MS);s.onload=()=>{if(k!==g)return;drop();if(!window.__sgOverview)return fail(k,'its code is not usable');show(k,t0)};
 s.onerror=()=>fail(k,'its code could not be fetched or did not match its fingerprint');document.body.appendChild(s)});
 const stop=w=>{if(!busy)return;g++;drop();clear();busy=false;b.disabled=false;b.textContent=L;st.textContent='Stopped '+w+'. Nothing was shown; open it again to load.'};

@@ -136,7 +136,7 @@ const marksDom = p => p.evaluate(() => [...document.querySelectorAll('#ov-fig sv
   // Since the §9 ionosphere activation (8 Dec 2026) signals.html also carries that separately reviewed feature: the overview's own growth
   // is measured on the page with the feature removed by its builder's exact inverse (build_iono.py disable), not on the whole file.
   const HTML_OWN = fs.existsSync(path.join(TMP, 'signals-iono.js')) ? (() => { const o = path.join(os.tmpdir(), 'ov-own-' + process.pid); fs.rmSync(o, { recursive: true, force: true });
-    execFileSync('python3', ['-I', path.join(TMP, 'phase1/signals/build_iono.py'), 'disable', '--tree', TMP, '--payload', path.join(TMP, 'phase1/signals/iono/gr13l'), '--out', o]);
+    execFileSync('python3', ['-I', path.join(TMP, 'phase1/signals/build_iono.py'), 'disable', '--keep-overview', '--tree', TMP, '--payload', path.join(TMP, 'phase1/signals/iono/gr13l'), '--out', o]);   // the overview's own §9 row stays counted here
     const h = fs.readFileSync(path.join(o, 'signals.html'), 'utf8'); fs.rmSync(o, { recursive: true, force: true }); return h; })() : HTML_COMMITTED;
   const sizes = { module: Buffer.byteLength(MOD_COMMITTED), growth: Buffer.byteLength(HTML_OWN) - base.html, css: Buffer.byteLength(rd('signals.css')) - base.css };
   ok(`0c module ≤ ${CAPS.module} B (cap accepted by Chad; earlier target ${TARGETS.module})`, sizes.module <= CAPS.module, sizes.module);
@@ -221,8 +221,8 @@ const marksDom = p => p.evaluate(() => [...document.querySelectorAll('#ov-fig sv
     ok('2j §5 durations map to clips A–D in order', d5.length === 4 && ['A', 'B', 'C', 'D'].every((k, i) => d5[i][0] === k && near(d5[i][1], an[k].audio.seconds, 2e-6)), d5);
     ok('2k no page errors', errs.length === 0, errs);
     const coll = await p.evaluate(collisions); ok('2l no two axis or tick labels overlap or sit closer than 4 px at 1200 px (named day/week ticks included)', coll.length === 0, coll.slice(0, 4));
-    const ap = await p.evaluate(() => [...document.querySelectorAll('#ov-fig g.ov-mk title')].filter(x => /\(approximate\)$/.test(x.textContent)).length);
-    ok('2m the five approximate features are marked approximate in the figure', ap === 5, ap);
+    const ap = await p.evaluate(() => [...document.querySelectorAll('#ov-fig g.ov-mk')].filter(g => /\(approximate\)$/.test(g.querySelector('title').textContent)).map(g => g.dataset.type));
+    ok('2m the five approximate features and the one approximate ionosphere coverage (8 Dec 2026) are marked approximate in the figure', ap.filter(t => t === 'feat').length === 5 && ap.filter(t => t === 'cov').length === 1 && ap.length === 6, ap);
     await b.close(); }
 
   // 3. lifecycle: double press, close/navigate/hide while loading, late reveal, failures, retry, pagehide

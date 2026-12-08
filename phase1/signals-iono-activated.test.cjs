@@ -96,7 +96,7 @@ const same = f => fs.existsSync(path.join(RE, f)) && Buffer.compare(fs.readFileS
 const REB = ['signals.html', 'sources.html', 'signals-iono.js', WEBP, 'assets/signals/ionosphere/SOURCE.json'];
 ok('0e reproducible: enable(disable(tree)) rebuilds the five activated files byte for byte', !/FAILED/.test(d1 + e1) && REB.every(same), [d1.slice(0, 200), e1.slice(0, 200), REB.filter(f => !same(f))]);
 const dd = run(['check-disabled', '--tree', DIS, '--forbid-sha', ...FORBID, WEBP_SHA]);
-ok('0f the inverse is clean: disable(tree) passes the disabled check with every retained hash and the WebP forbidden', /"disabled": true/.test(dd), dd);
+ok('0f the inverse is clean: disable(tree), whose overview is rebuilt without the §9 row, passes the disabled check (every retained hash and the WebP forbidden)', /"disabled": true/.test(dd), dd);
 // The overview's generated parts (its table between markers, the Open label, the loader key and SRI) legitimately differ since the ionosphere
 // row was added to the overview (8 Dec 2026); everything else must be byte-identical to the candidate base.
 const ovNorm = h => h.replace(/<!-- OVERVIEW TABLE BEGIN[\s\S]*?<!-- OVERVIEW TABLE END -->/, '<OVT>').replace(/Show the figure \(about \d+ KB\)/, '<OVL>')
@@ -115,7 +115,8 @@ enableWith('a description quoting hmF2 without the label', c => { c.describe_htm
 enableWith('SOURCE.json not repeating the acknowledgement', c => { c.source.acknowledgement = 'x'; }, /SOURCE\.json/);
 // budgets and served scope
 const MODB = fs.readFileSync(path.join(T, 'signals-iono.js')), firstOpen = MODB.length + C.image[1];
-const growth = fs.statSync(path.join(T, 'signals.html')).size - fs.statSync(path.join(DIS, 'signals.html')).size;
+const DISK = path.join(TMP, 'disabled-keep-overview'); run(['disable', '--keep-overview', '--tree', T, '--payload', PAY, '--out', DISK]);
+const growth = fs.statSync(path.join(T, 'signals.html')).size - fs.statSync(path.join(DISK, 'signals.html')).size;   // this feature only; the overview's row counts to the overview
 ok(`0i first open (module + image) within ${BUDGET.firstOpen} B (D9)`, firstOpen <= BUDGET.firstOpen, firstOpen);
 ok(`0j signals.html static growth within ${BUDGET.staticGrowth} B (D9)`, growth > 0 && growth <= BUDGET.staticGrowth, growth);
 const served = f => !/^(phase1|reviews|docs)\//.test(f) && !/\.md$/.test(f) && !/^(LICENSE|\.gitignore)$/.test(f);

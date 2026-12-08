@@ -204,7 +204,8 @@ def enable(a):
     s = once(s, '  <h2 id="signals-gw">', c['sources_html'].rstrip('\n') + '\n\n  <h2 id="signals-gw">', 'sources entry')
     s = once(s, '(the ionosphere part is not yet assessed)', '(the ionosphere part is described in its own entry below)', 'sources magnetic note')
     open(p, 'w', encoding='utf-8').write(s)
-    print(json.dumps({'module': [MODULE, len(jsb), sha256(jsb)], 'sri': sri, 'key': a.key, 'image': c['image'][:3],
+    ov = rebuild_overview(a.out, a.key)
+    print(json.dumps({'module': [MODULE, len(jsb), sha256(jsb)], 'sri': sri, 'key': a.key, 'image': c['image'][:3], 'overview': ov,
                       'first_open_bytes': c['image'][1] + len(jsb), 'anchors': anchors, 'out': a.out}))
 
 
@@ -302,6 +303,23 @@ SECTION_START, SECTION_END = '  <section id="ionosphere" class="sg-obs"', '  </s
 LOADER_START = "<script>(()=>{const b=document.getElementById('io-open')"
 
 
+def rebuild_overview(out, new_key=None):
+    """The shared overview carries a §9 row exactly when the page has the ionosphere section (Chad's go, 8 Dec 2026); rebuild it with the
+    tree's own cache key so enable and disable keep both features consistent and enable(disable(T)) == T."""
+    b = os.path.join(out, 'phase1/signals/build_overview.mjs')
+    if not (os.path.exists(b) and os.path.exists(os.path.join(out, 'signals-overview.js'))): return None
+    import subprocess
+    key = re.search(r"s\.src='signals-overview\.js\?v=(\d{12})'", open(os.path.join(out, 'signals.html'), encoding='utf-8').read())
+    if not key: die('overview loader key not found')
+    mp = os.path.join(out, 'signals-overview.js'); before = open(mp, 'rb').read()
+    r = subprocess.run(['node', b, '--write', key.group(1)], capture_output=True, text=True)
+    if r.returncode: die('overview rebuild failed: ' + (r.stderr or r.stdout)[-300:])
+    if new_key and open(mp, 'rb').read() != before:   # new module bytes need a new cache key (a cached old module would fail its SRI)
+        r = subprocess.run(['node', b, '--write', new_key], capture_output=True, text=True)
+        if r.returncode: die('overview rebuild failed: ' + (r.stderr or r.stdout)[-300:])
+    return r.stdout.strip()
+
+
 def disable(a):
     """Inverse of enable: copy EXPORT to OUT without the feature, using the payload's exact strings. enable(disable(T)) must equal T."""
     c = json.load(open(os.path.join(a.payload, 'content.json'), encoding='utf-8'))
@@ -323,7 +341,7 @@ def disable(a):
     s = once(s, c['sources_html'].rstrip('\n') + '\n\n  <h2 id="signals-gw">', '  <h2 id="signals-gw">', 'sources entry')
     s = once(s, '(the ionosphere part is described in its own entry below)', '(the ionosphere part is not yet assessed)', 'sources magnetic note')
     open(p, 'w', encoding='utf-8').write(s)
-    print(json.dumps({'disabled_copy': a.out}))
+    print(json.dumps({'disabled_copy': a.out, 'overview': None if a.keep_overview else rebuild_overview(a.out)}))
 
 
 def private_markers(files):
@@ -437,6 +455,7 @@ x = sp.add_parser('enable'); x.add_argument('--tree', required=True); x.add_argu
 x.add_argument('--out', required=True); x.add_argument('--key', required=True)
 x.add_argument('--image-dir', help='where to find the payload image if it is not in --payload (e.g. the committed asset folder)')
 x = sp.add_parser('disable'); x.add_argument('--tree', required=True); x.add_argument('--payload', default=GR13L); x.add_argument('--out', required=True)
+x.add_argument('--keep-overview', action='store_true', help="leave the overview as it is (size accounting: the overview's row counts to the overview, not to this feature)")
 x = sp.add_parser('check-disabled'); x.add_argument('--tree', required=True); x.add_argument('--forbid-sha', nargs='*')
 x.add_argument('--forbid-pixels', help='private source image; any same-size image in the tree or its archives with equal pixels fails')
 x = sp.add_parser('check-activated'); x.add_argument('--tree', required=True); x.add_argument('--forbid-sha', nargs='*')

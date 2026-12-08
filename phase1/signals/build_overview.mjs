@@ -82,10 +82,12 @@ export function buildRows() {
     m('ref', 1030e6, undefined, '1,030 MHz interrogation (reference)'), m('ref', 1090e6, undefined, '1,090 MHz replies and ADS-B (reference)')],
     'section text (reference only)');
   // §9 ionosphere (added 8 Dec 2026 with its activation, Chad's go): the ionogram's own transmitted-frequency axis, as the released
-  // section states it. One sounding: no cadence and no record length exist for it, so it has no Panel C or D row.
-  const io = num(/the frequency the ionosonde transmitted, in megahertz \(MHz\), from about ([\d.]+) to ([\d.]+) MHz/, html, 'ionosphere transmitted-frequency axis');
-  must(fs.existsSync(path.join(ROOT, 'assets/signals/ionosphere/SOURCE.json')), 'ionosphere SOURCE.json');
-  row('B', 'Radio', 'ionosphere', '§9', 'Ionosonde (GR13L, one ionogram)', [
+  // section states it. One sounding: no cadence and no record length exist for it, so it has no Panel C or D row. The row exists exactly
+  // when the page carries the ionosphere section with that sentence (build_iono.py enable/disable rebuild the overview to match);
+  // the suites require exactly one such row on the activated page, so it cannot disappear unnoticed.
+  const io = /<section id="ionosphere"/.test(html) && html.match(/the frequency the ionosonde transmitted, in megahertz \(MHz\), from about ([\d.]+) to ([\d.]+) MHz/);
+  if (io) must(fs.existsSync(path.join(ROOT, 'assets/signals/ionosphere/SOURCE.json')), 'ionosphere SOURCE.json');
+  if (io) row('B', 'Radio', 'ionosphere', '§9', 'Ionosonde (GR13L, one ionogram)', [
     m('cov', io[1] * 1e6, io[2] * 1e6, `transmitted-frequency axis of the chart, ${io[1]}–${io[2]} MHz (one sounding; no cadence or record length is shown)`, { approx: 1 })],
     'section text (the chart’s frequency axis); assets/signals/ionosphere/SOURCE.json');
   const lb = [...landsatJs.matchAll(/[Bb]and (\d+)(?:, [a-z ]+)? \(([\d.]+)–([\d.]+) µm/g)].map(x => [+x[1], +x[2], +x[3]]);
