@@ -1,6 +1,6 @@
 # SIGNALS programme checklist
 
-**Rev 94, 8 Dec 2026 — SHARED OVERVIEW RELEASED** (completion plan C1). Merge `66d8d11` of RC head `2953308` (payload `19374f7`), made on Chad's own Approve line. Claude's pinned verifier: `manifest_ok` true, 159/159. Overview smoke passes; ionosphere stays 404. GPT's final RC review (PASS) filed unchanged. Record: `reviews/2026-12-08-signals-overview-release-record.md`. *(Revs 92–93, which opened the completion programme, are on the docs branch `signals-overview-assess` at `7053b4f`, not yet merged to main.)*
+**Rev 94, 8 Dec 2026 — SHARED OVERVIEW RELEASED** (completion plan C0; first written as C1 in error, corrected 8 Dec). Merge `66d8d11` of RC head `2953308` (payload `19374f7`), made on Chad's own Approve line. Claude's pinned verifier: `manifest_ok` true, 159/159. Overview smoke passes; ionosphere stays 404. GPT's final RC review (PASS) filed unchanged. Record: `reviews/2026-12-08-signals-overview-release-record.md`. *(Revs 92–93, which opened the completion programme, are on the docs branch `signals-overview-assess` at `7053b4f`, not yet merged to main.)*
 
 **Rev 93, 8 Dec 2026**: GPT's recheck of the overview rev 2 and completion plan filed unchanged (PASS for direction; `reviews/2026-12-08-signals-overview-rev2-recheck-gpt.md`); its clarifications applied (overview rev 2.1, plan rev 1.1); Chad accepted O6 and gave the go for the bounded overview preview (implementation branch from main; nothing released).
 
@@ -357,7 +357,7 @@ IDs P0–P6 are local to this block.
 | P5 | Cleanup: Mac review packets and duplicates removed after verification; branch deletion refused by the session safety check and honoured (seven merged Signals branches listed for Chad); container scratch cleared | done (branches: exception) | handover §10 |
 | P6 | Next programme | **none selected** | — |
 
-## Shared overview ("Timescales at a glance"; completion plan C1; rev 94)
+## Shared overview ("Timescales at a glance"; completion plan C0; rev 94)
 
 IDs O-a–O-g are local to this block. The proposal, plan and GPT's proposal reviews are on `signals-overview-assess` (`7053b4f`).
 

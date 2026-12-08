@@ -1,13 +1,14 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 1.2, 8 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 1.3, 8 Dec 2026)
 
 Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
 
+- **Rev 1.3** (8 Dec): **C0 completed** (overview released, merge `66d8d11`). C1 stays §10 solar imagery. **C17 moves from held to in progress** on Chad's go for the activation preview (branch `signals-iono-activate`, from main `48ac68e`); production still needs his exact-candidate Approve line.
 - **Rev 1.2** (8 Dec): C17 permission status updated after SANSA's reply (GR13L, 2 May 2024, 10:25 UT). Activation remains its own candidate.
 - **Rev 1.1** applies GPT's recheck corrections (`reviews/2026-12-08-signals-overview-rev2-recheck-gpt.md`, PASS for direction; filed unchanged): the C0 deliverable, the C5 dependency, new-scope labels and the meaning of R, active source searches for C11/C12/C14, C13's source, C16's scope, the records rule, attribution, and the polish RC contents.
 
 - **What it is:** the active plan for completing the Signals experience. `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md` (GPT rev 1) is **preserved unchanged** and stays the scientific authority. This plan sits beside it and supersedes only the "deferred / no programme selected" status in `reviews/2026-12-08-signals-programme-closeout.md`.
 - **Chad (8 Dec):** "the foundation is complete, but I want the fuller Signals experience contemplated by the spec. Useful extensions should now become an explicit completion programme."
-- **Stays as it is:** the §9 ionosphere is **held**; §11 receiver capture stays **cancelled** and does not restart without a new go; the OpenSky pause is accepted; there is no hub, Pi or travel work.
+- **Stays as it is:** the §9 ionosphere stays unpublished until its own release (C17 activation preview in progress from 8 Dec); §11 receiver capture stays **cancelled** and does not restart without a new go; the OpenSky pause is accepted; there is no hub, Pi or travel work.
 - **Every item still needs Chad's go** before any assessment, download, account, contact or build, and **his own `Approve:` line** before production.
 
 ## 1. Completed foundation (checked off)
@@ -28,9 +29,10 @@ Claude · docs only. **Nothing is built, acquired, contacted, deleted or deploye
 | ☑ 12A | MeerKAT Galactic Centre, 1.28 GHz | `c1c69c7` | `reviews/2026-12-07-signals-radioastro-release-record.md` |
 | ☑ 12B | GW150914 strain, spectrogram, audio | `787b49b` | `reviews/2026-12-05-signals-gw-release-record.md` |
 | ☑ 12B G8 | Open wording fix | `e73be90` | `reviews/2026-12-08-signals-gw-g8-release-record.md` |
+| ☑ C0 | Shared overview "Timescales at a glance" | `66d8d11` | `reviews/2026-12-08-signals-overview-release-record.md` |
 
 - **Shared contract met:** one route; twelve labels; lazy panels; SOURCE.json and REGISTER records; pinned samples; no pollers; audio on user action only; historical data never shown as live.
-- **In-force served comparison:** the G8 158-path manifest (`844683cb…0100`). **Claude's** full verification, 158/158 with `manifest_ok` true, ran at 06:14:06–06:14:56 SAST on 8 Dec.
+- **In-force served comparison:** the overview 159-path manifest (`5a24a022…11dc`), since merge `66d8d11`. **Claude's** pinned verification, 159/159 with `manifest_ok` true, ran at 11:45:32–11:46:26 SAST on 8 Dec. *(Before: the G8 158-path manifest, `844683cb…0100`; 158/158 at 06:14:06–06:14:56 SAST.)*
 
 ## 2. Remaining outcomes
 **Readiness labels:**
@@ -50,7 +52,7 @@ Each item lists:
 - acceptance;
 - its readiness label.
 
-### C0. Shared overview ("Timescales at a glance"): **R**
+### C0. Shared overview ("Timescales at a glance"): **☑ completed** (released 8 Dec, merge `66d8d11` of RC head `2953308`; Claude 159/159; GPT final RC review PASS)
 - **Experience:** one place to see how the sections differ in frequency, observing band, cadence and duration, without implying links.
 - **Deliverable:** the implemented, reviewed overview on the page. `docs/concepts/SIGNALS-OVERVIEW-PROPOSAL.md` rev 2.1 is its specification; it is not the outcome.
 - **Source:** released metadata only.
@@ -193,7 +195,7 @@ Each item lists:
   - the definition is unverified.
 - **Recommendation:** close **this amplitude product** as not supportable from current evidence, unless the authors clarify it (contact only on Chad's go). That is not a finding that every Schumann amplitude observation is impossible; the definition and quality problem and this decision stay visible. C3 gives the meaningful extension instead.
 
-### C17. §9 Ionosphere activation (N7): **H — permission now granted for the one image; activation is its own candidate**
+### C17. §9 Ionosphere activation (N7): **in progress — Chad's go (8 Dec) for the activation preview; production needs his exact-candidate Approve line**
 - **Permission status (GR13L, 2 May 2024, 10:25 UT):**
   - **GIRO/LGDC** (Ivan Galkin, 7 Dec 2026): educational use fine.
   - **SANSA Space Science** (Kate, 8 Dec 2026, 08:53 as shown in Chad's Gmail): **permission granted** for this single ionogram, for noncommercial educational use.
@@ -206,7 +208,8 @@ Each item lists:
 - **Correspondence (private, Mac only):** `research/signals-correspondence/2026-12-06-giro/` holds `REPLY-2026-12-08-sansa-kate.md` (filed unchanged) and the correspondence log.
   - GPT has already thanked Kate in the existing thread. The sent text is to be filed there when relayed. **No duplicate reply.**
   - Drafts go to Chad before any send, and nothing is sent without his explicit instruction.
-- **Still held:** the feature stays disabled (the shared overview RC of 8 Dec keeps it disabled).
+- **Chad's go (8 Dec, after the overview release):** "continue with C17 ionosphere activation in this thread, before cleanup and handover. Prepare the preview now; production still needs my exact-candidate approval." Scope: start from current main and integrate the preserved build without replacing the released overview; apply both permissions (exact SANSA acknowledgement, original LGDC source link, pixel-identical image, visibly separate overlays, "autoscaled — not manually verified" labels); keep correspondence private; focused activation, image/permission and overview-integration tests; adapt the disabled checks to the permitted payload while protecting other private material; GPT preview review, then the RC. No new downloads, emails, receiver capture or travel work.
+- **Until released:** the feature stays unpublished on the live site (the overview release of 8 Dec kept it disabled; live paths 404).
 - **Activation, as its own candidate after current-main integration:**
   - the preserved private r1 package, updated to the exact acknowledgement, the LGDC source link, the pixel-identical image, separate overlays and the "autoscaled — not manually verified" labels;
   - a scope check against SANSA's terms;
@@ -217,13 +220,13 @@ Each item lists:
 ## 3. Recommended order
 | Phase | Items | Why |
 |---|---|---|
-| **1** | C0 overview; F1 user-facing fixes (§4 below) | Ready now; small; improves what is live |
+| **1** | ~~C0 overview~~ (done 8 Dec); F1 user-facing fixes (§4 below) | Ready now; small; improves what is live |
 | **2** | C2 band overlays; C3 Schumann long-term; C8 soundscape context; C13 spectrum reference (after its source is confirmed) | Retained inputs, or an announced read for C13; each adds real depth to a released section |
 | **3** | C1 SUVI pairing; C4 directional swell; C5 second seismic station | Small announced downloads; complete each section's stated goal |
 | **4** | C7 Sentinel-2 (then radar); C9 microbaroms; C6 normal modes | Larger or optional |
 | **Active source searches** (docs only, on Chad's go) | C11, C12, C14 | Searches can move now; each blocked route stays recorded |
 | **External** | C10, C15, C16 | Move only when evidence, access or a reply changes, each on Chad's go |
-| **Ready on Chad's go** | C17 ionosphere activation candidate (permissions complete for the one image) | Own candidate after the current RC; no contact needed |
+| **In progress (go 8 Dec)** | C17 ionosphere activation candidate (permissions complete for the one image) | Own candidate after the overview release; no contact needed |
 | **Verification track** | V1–V4 (§5 below) | Runs alongside, with Chad at the device |
 
 **Time-sensitive:** C5 and C6 cross EarthScope's 15 Dec authentication change. Either Chad gives a go for the anonymous download this week, or an account is needed later.

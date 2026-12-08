@@ -7,7 +7,7 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 ## 8 Dec 09:41 UTC — **SIGNALS shared overview ("Timescales at a glance") live**
 - Chad: "Approve: merge and release Signals overview RC head `295330830de7c8c2684d54e3cc0408455390c9ef`, with manifest payload `19374f74f3179fbf2a3027361c2bb89b48476568`. Keep ionosphere disabled."
 - Merge `66d8d11` of `2953308` (tree = RC; base `bdcea3b`); deployed by 09:45:17. Pinned verifier `d7ddeecf…ba17` against manifest `5a24a022…11dc`: `manifest_ok` true, **159/159** (09:45:32–09:46:26; rerun 09:47:04–09:47:58, same result, all rows equal to the manifest).
-- Smoke: "Show the figure (about 13 KB)" → 4 panels, 66 marks, one module request; close/reopen with no new request; 13 section link targets present. Ionosphere paths 404. Hub read only: 0.6.25, the same four carried observations.
+- Smoke: "Show the figure (about 13 KB)" → 4 panels, 66 marks, one module request; close/reopen with no new request; 13 section link targets present. Ionosphere paths 404. Hub read only: 0.6.25; latest-row statuses as recorded (corrected 8 Dec per GPT's triage `reviews/2026-12-08-hub-status-readonly-triage-gpt.md`: historical rows and current feed health differ; not four dead feeds).
 - GPT's final RC review (PASS at `2953308`) filed unchanged (`504a141e…f54f`; zip `cf80f412…4a95`, MANIFEST 20/20). RC §7 wording corrected to name the merge head.
 - Record `reviews/2026-12-08-signals-overview-release-record.md`; checklist rev 94 (revs 92–93 on `signals-overview-assess`). Rollback: `git revert -m 1 66d8d11`. Baseline exception: `signals-overview-ui` 0g (RC-scope gate) fails by construction on main.
 - Private: the SANSA thank-you is filed in the Mac correspondence folder; no new email sent.
