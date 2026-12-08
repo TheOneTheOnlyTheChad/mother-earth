@@ -1,0 +1,2 @@
+{"negative_control":false,"at_utc":"2026-12-08T09:21:37.090Z","manifest_ok":true,"checked":159,"ok":159,"bad":[]}
+{"negative_control":true,"at_utc":"2026-12-08T09:21:38.625Z","manifest_ok":true,"checked":159,"ok":158,"bad":["signals.html"]}
