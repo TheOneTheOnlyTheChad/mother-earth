@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 8 Dec 2026
 
+## 8 Dec (see commit time) — **SIGNALS F1 `signals-polish` RC prepared, for GPT's final review** (no merge or deployment)
+- GPT preview review **PASS** at `df16eb4` filed unchanged (`reviews/2026-12-08-signals-polish-preview-review-gpt.md`, `c1670a78…c766`; zip `0602e790…b878`).
+- Branch `signals-polish-rc`; candidate `755b37f873b1db71a96e8ea77d5c498b059f976f` (served files are the reviewed blobs of `5345860`); main still `3d3c78d` (`git ls-remote`, 21:18:58 SAST).
+- Manifest `reviews/evidence/2026-12-08-signals-polish-rc-manifest.json` (162 paths, changed 3: `signals.html`, `signals-seismic.js`, `signals-schumann.js`; `30138af2…e2b8`); verifier `…-signals-polish-rc-live-verify.js` (`a186c7bb…af44`). Local 162/162 with `manifest_ok` true; five negative controls each fail exactly their target. Record `reviews/2026-12-08-signals-polish-rc.md`; checklist **rev 102**.
+- Carried as GPT ruled: Animals 13bf exception; activation 0g/0k visible; Schumann `draw-failure-ready` parallel-load limit. T1–T3, Chad's privacy decisions and the eleven branches unchanged.
+
 ## 8 Dec (see commit time) — **SIGNALS F1 `signals-polish` preview built, for GPT's focused review** (branch only; no RC, merge or deployment)
 - Chad's go (8 Dec): bounded F1 preview from main `3d3c78d73fae0cc5fdc00cf67b6ffa9f7e930d5d` (F1a, F1b, E14). Orientation before it: main by `git ls-remote`, clean tree, manifest and verifier pins checked, live 162/162 with `manifest_ok` true (18:13:20–18:14:15 SAST, Claude).
 - Branch `signals-polish`; served payload `5345860`: `signals-seismic.js` (51,834 B), `signals-schumann.js` (13,838 B), `signals.html` (two loader pins, `?v=202612081900`, same size). Record `reviews/2026-12-08-signals-polish-preview.md`; evidence `reviews/evidence/2026-12-08-signals-polish-preview/`; checklist **rev 101**.
