@@ -353,7 +353,14 @@ const repin = (js, k, field, from, to) => modJS(js, [[`"${field}":"${from}"`, `"
   { const main = execSync('git show origin/main:signals.html', { cwd: ROOT }).length, mod = Buffer.byteLength(jsServed);
     const per = { A: 0, B: 0, C: 0, D: 0 }; for (const k of 'ABCD') per[k] = SRC.recordings[k].audio.bytes + SRC.recordings[k].grid.bytes;
     ok('19a module within the preview budget (≤ 55,000 B; assessment estimate was 30,000 B)', mod <= 55000, mod);
-    ok('19b signals.html grows by ≤ 3,500 B (shell + loader)', Buffer.byteLength(HTML) - main <= 3500, Buffer.byteLength(HTML) - main);
+    // Since the §9 ionosphere activation (8 Dec 2026, separately reviewed with its own budget) signals.html also carries that feature: this
+    // Animals gate measures the page with it removed by its builder's exact inverse (build_iono.py disable) on a minimal copy.
+    const own = fs.existsSync(path.join(ROOT, 'signals-iono.js')) ? (() => { const os = require('os'), d = fs.mkdtempSync(path.join(os.tmpdir(), 'an-own-')), t = path.join(d, 't');
+      for (const f of ['signals.html', 'sources.html', 'signals-iono.js']) { fs.mkdirSync(path.dirname(path.join(t, f)), { recursive: true }); fs.copyFileSync(path.join(ROOT, f), path.join(t, f)); }
+      fs.cpSync(path.join(ROOT, 'assets/signals/ionosphere'), path.join(t, 'assets/signals/ionosphere'), { recursive: true });
+      execSync(`python3 -I "${path.join(ROOT, 'phase1/signals/build_iono.py')}" disable --tree "${t}" --payload "${path.join(ROOT, 'phase1/signals/iono/gr13l')}" --out "${path.join(d, 'o')}"`);
+      const n = fs.statSync(path.join(d, 'o', 'signals.html')).size; fs.rmSync(d, { recursive: true, force: true }); return n; })() : Buffer.byteLength(HTML);
+    ok('19b signals.html grows by ≤ 3,500 B (shell + loader; the separately reviewed ionosphere feature excluded)', own - main <= 3500, own - main);
     ok('19c per-recording optional bytes within the preview gates', per.A <= 190000 && per.B <= 440000 && per.C <= 140000 && per.D <= 380000 && SRC.recordings.A.x6.bytes <= 45000, per); }
 
   await b.close();
