@@ -107,7 +107,7 @@ def check_conditions(c):
         die('source (SOURCE.json) must repeat the acknowledgement, the source URL and the image pins')
     toks = set(c['autoscaled_aliases'])
     for r in c['rows']: toks |= set(re.findall(r'\d+(?:\.\d+)?', r[1]))
-    texts = [('intro', c['intro_html']), ('describe', c['describe_html']), ('sources', c['sources_html'])]
+    texts = [('intro', c['intro_html']), ('describe', c['describe_html']), ('sources', c['sources_html']), ('table caption', c['table_caption'])]
     texts += [(f'mark {m[0]}', m[4]) for m in c['marks']] + [(f'about {i + 1}', x) for i, x in enumerate(c['about_items'])]
     bad = []
     for name, h in texts:
