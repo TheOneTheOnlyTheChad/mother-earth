@@ -68,3 +68,10 @@ These are Claude's checks. Evidence: `reviews/evidence/2026-12-08-signals-overvi
 - Ionosphere activation (C17) is a separate later candidate, built on the current released page and SANSA's conditions. Nothing is activated here.
 - The completion programme's docs (proposal rev 2.1, plan rev 1.2, branch inventory, GPT reviews; checklist revs 92–93) are on `signals-overview-assess` at `7053b4f`. They are not merged to main.
 - Receiver capture stays cancelled; the OpenSky pause stands. The seven merged branches are left for Chad.
+
+## Close-out (8 Dec 2026, with the ionosphere close-out)
+- **Identities:** RC head `2953308`, payload `19374f7`, merge `66d8d11`, records `48ac68e`. Claude's live run 159/159, 11:45:32–11:46:26 SAST.
+- **Superseded served state:** the ionosphere activation (merge `dd93a33`) added the overview's ionosphere row (now 42 rows, 67 marks). The 162-path activation manifest is in force; this record's 159-path manifest and verifier are historical, and their ionosphere-404 expectations apply only to that disabled state.
+- **GPT live smoke:** none for this release as shipped (66 marks). GPT's 8 Dec ionosphere live smoke (`reviews/2026-12-08-signals-iono-activation-live-smoke-gpt.md`, PASS) checked the overview as now served (67 marks, 42 rows, one link), not the 66-mark release.
+- **Completion docs:** the plan and checklist now live on main (plan rev 1.6, checklist rev 100); `signals-overview-assess` is merged and is one of the eleven merged branches listed for Chad's deletion.
+- **Close-out record:** `reviews/2026-12-08-signals-iono-activation-closeout.md`.

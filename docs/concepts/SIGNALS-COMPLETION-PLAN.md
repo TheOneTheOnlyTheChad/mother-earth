@@ -1,7 +1,8 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 1.5, 8 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 1.6, 8 Dec 2026)
 
 Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
 
+- **Rev 1.6** (8 Dec, close-out): C0 and C17 are complete and closed out; the rest of Signals is not. **Next programme: F1 focused polish fixes (§4), only on Chad's go.** Tooling notes T1–T3 are recorded in §4 and stay out of F1. Eleven merged branches are listed for Chad's deletion (§8).
 - **Rev 1.5** (8 Dec): **C17 completed**: the §9 ionosphere is live (merge `dd93a33`), with the overview's ionosphere row (67 marks). The in-force served comparison is the 162-path activation manifest.
 - **Rev 1.4** (8 Dec): on Chad's go, C17 also adds the ionosphere to the C0 overview: Panel B, a transmitted-frequency coverage row, 1.5–16 MHz; no invented cadence or duration. It releases with the activation.
 - **Rev 1.3** (8 Dec): **C0 completed** (overview released, merge `66d8d11`). C1 stays §10 solar imagery. **C17 moves from held to in progress** on Chad's go for the activation preview (branch `signals-iono-activate`, from main `48ac68e`); production still needs his exact-candidate Approve line.
@@ -10,7 +11,7 @@ Claude · docs only. **Nothing is built, acquired, contacted, deleted or deploye
 
 - **What it is:** the active plan for completing the Signals experience. `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md` (GPT rev 1) is **preserved unchanged** and stays the scientific authority. This plan sits beside it and supersedes only the "deferred / no programme selected" status in `reviews/2026-12-08-signals-programme-closeout.md`.
 - **Chad (8 Dec):** "the foundation is complete, but I want the fuller Signals experience contemplated by the spec. Useful extensions should now become an explicit completion programme."
-- **Stays as it is:** the §9 ionosphere stays unpublished until its own release (C17 activation preview in progress from 8 Dec); §11 receiver capture stays **cancelled** and does not restart without a new go; the OpenSky pause is accepted; there is no hub, Pi or travel work.
+- **Stays as it is:** the §9 ionosphere is live with the one permitted GR13L image only (C17, merge `dd93a33`); correspondence and other images stay private; §11 receiver capture stays **cancelled** and does not restart without a new go; the OpenSky pause is accepted; there is no hub, Pi or travel work.
 - **Every item still needs Chad's go** before any assessment, download, account, contact or build, and **his own `Approve:` line** before production.
 
 ## 1. Completed foundation (checked off)
@@ -35,7 +36,7 @@ Claude · docs only. **Nothing is built, acquired, contacted, deleted or deploye
 | ☑ C17 | §9 ionosphere: one permitted GR13L ionogram; the overview's §9 row | `dd93a33` | `reviews/2026-12-08-signals-iono-activation-release-record.md` |
 
 - **Shared contract met:** one route; twelve labels; lazy panels; SOURCE.json and REGISTER records; pinned samples; no pollers; audio on user action only; historical data never shown as live.
-- **In-force served comparison:** the overview 159-path manifest (`5a24a022…11dc`), since merge `66d8d11`. **Claude's** pinned verification, 159/159 with `manifest_ok` true, ran at 11:45:32–11:46:26 SAST on 8 Dec. *(Before: the G8 158-path manifest, `844683cb…0100`; 158/158 at 06:14:06–06:14:56 SAST.)*
+- **In-force served comparison:** the ionosphere activation 162-path manifest (`756b72ab…a965`, verifier `b51e76b7…5a52`), since merge `dd93a33`. **Claude's** pinned verification, 162/162 with `manifest_ok` true, ran at 17:24:29–17:25:26 SAST on 8 Dec. *(Before: the overview 159-path manifest, `5a24a022…11dc`, 159/159 at 11:45:32–11:46:26 SAST; the G8 158-path manifest, `844683cb…0100`, 158/158.)* Ionosphere-404 expectations apply only to those historical disabled manifests.
 
 ## 2. Remaining outcomes
 **Readiness labels:**
@@ -223,13 +224,13 @@ Each item lists:
 ## 3. Recommended order
 | Phase | Items | Why |
 |---|---|---|
-| **1** | ~~C0 overview~~ (done 8 Dec); F1 user-facing fixes (§4 below) | Ready now; small; improves what is live |
+| **1** | ~~C0 overview~~ (done 8 Dec); **F1 focused polish fixes (§4 below): next, on Chad's go** | Ready now; small; improves what is live |
 | **2** | C2 band overlays; C3 Schumann long-term; C8 soundscape context; C13 spectrum reference (after its source is confirmed) | Retained inputs, or an announced read for C13; each adds real depth to a released section |
 | **3** | C1 SUVI pairing; C4 directional swell; C5 second seismic station | Small announced downloads; complete each section's stated goal |
 | **4** | C7 Sentinel-2 (then radar); C9 microbaroms; C6 normal modes | Larger or optional |
 | **Active source searches** (docs only, on Chad's go) | C11, C12, C14 | Searches can move now; each blocked route stays recorded |
 | **External** | C10, C15, C16 | Move only when evidence, access or a reply changes, each on Chad's go |
-| **In progress (go 8 Dec)** | C17 ionosphere activation candidate (permissions complete for the one image) | Own candidate after the overview release; no contact needed |
+| **Done (8 Dec)** | ~~C17 ionosphere activation~~ (merge `dd93a33`) | Released with the overview's ionosphere row |
 | **Verification track** | V1–V4 (§5 below) | Runs alongside, with Chad at the device |
 
 **Time-sensitive:** C5 and C6 cross EarthScope's 15 Dec authentication change. Either Chad gives a go for the anonymous download this week, or an account is needed later.
@@ -260,6 +261,11 @@ Each item lists:
 - X14 `nine-markers`: the mutation was detected, then the harness errored.
   - **Plan:** fix the harness so the mutation run completes cleanly.
 
+### Tooling notes (recorded; not part of F1; no fix scheduled)
+- **T1:** the overview CLI is a silent no-op when run through a macOS symlinked temp path. `phase1/signals/build_overview.mjs` runs only when its entry guard finds `process.argv[1]` equal to `fileURLToPath(import.meta.url)`; through a symlink (for example `/var` → `/private/var`) they differ, so nothing runs and nothing is printed. **Workaround:** run it from a canonical, non-symlinked path.
+- **T2:** `phase1/signals/release_manifest.mjs`'s progress message does not name the ionosphere folder. Coverage is correct: the 162-path manifest lists every ionosphere file.
+- **T3:** the sound suite shows the same 12 failures on main as before (names kept in the filed evidence). The cause is not established.
+
 ### Findings needing investigation (not yet defects)
 - **G11:** a forced mixed-stylesheet case (an old cached `style.css`). Characterise whether a real visitor can hit it.
 - **F11:** the live leave/reopen check used synthetic pagehide/pageshow. A real bfcache check belongs in V3.
@@ -281,10 +287,10 @@ Results become disclosed scope. Nothing is claimed beyond what was run.
   - The full 3,886-case suite runs only if shared navigation code changes.
 - **Reuse unchanged evidence:**
   - unchanged builders, sources and modules keep their filed results;
-  - the live 158/158 is reused until a release changes served files.
+  - the live 162/162 is reused until a release changes served files.
 - **No automatic broad reruns.** A broader pack needs a stated reason: a concrete change, a failure or a shared-system risk.
 - **Release boundary, always:**
-  - the private ionosphere exclusion (nine hashes, `--forbid-pixels`, negative control);
+  - the private ionosphere boundary: `build_iono.py check-activated` (the permitted WebP once at its path; eight forbidden hashes; `--forbid-pixels` A2/A3, `--permit-pixels` A1; correspondence markers read at check time; `--baseline-tree` marker sets), with its negative control;
   - a manifest extended from the in-force base;
   - the pinned verifier;
   - Claude's live run after deployment.
@@ -297,5 +303,5 @@ Results become disclosed scope. Nothing is claimed beyond what was run.
 - **Records:** necessary pre-release provenance, REGISTER, the manifest, reviewed RC records and tests accompany the candidate. Post-release observations follow the release. Unrelated records and work stay out.
 
 ## 8. Branches (summary; detail in the inventory)
-- **Cleanup candidates for Chad:** seven merged Signals branches (ancestry proven), plus optionally one patch-equivalent Earth from Space docs branch. The earlier deletion refusal stands, and no other route is tried.
+- **Cleanup candidates for Chad (8 Dec close-out):** eleven branches proven merged into main `32da27b`: `signals-gw-g8`, `signals-iono-activate`, `signals-overview-assess`, `signals-overview-rc`, `signals-overview-ui`, `signals-radio-assess`, `signals-radio-rc`, `signals-radio-ui`, `signals-radioastro-assess`, `signals-radioastro-rc`, `signals-radioastro-ui`. Claude's deletion was refused (git push 403 from the session proxy; the API route was refused by a safety check); no other route is tried. Eight unique branches are kept: `animals-prep`, `cape-town-public-proposal`, `cape-town-station-rc`, `earth-from-space-fixtures-rc`, `earth-from-space-rc`, `earth-from-space-stage-d-docs-r2`, `sun-isois-proto`, `widths-preview-rc`.
 - **Preserve:** Animals, Sun, Earth from Space, Cape Town and the widths preview.

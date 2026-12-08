@@ -4,12 +4,21 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 8 Dec 2026
 
+## 8 Dec (see commit time) — **SIGNALS overview (C0) and §9 ionosphere (C17) closed out; next programme F1 focused polish fixes, on Chad's go** (records only; no served file changed)
+- Chad's go: full close-out with cleanup, per GPT's instruction file `MOTHER-EARTH-CLAUDE-CLOSEOUT-IONOSPHERE-F1-NEXT-2026-12-08.txt`; handover for F1; orient and hold.
+- `git ls-remote origin main` before this commit: `32da27b0b855788fd7af8680978e52678542dc34`. Identities rechecked: C17 RC `aed7627…`, payload `35bf378…`, merge `dd93a33…`; C0 RC `2953308`, payload `19374f7`, merge `66d8d11`. Served files unchanged (Sources verified). 162-path manifest `756b72ab…a965` and verifier `b51e76b7…5a52` in force; `--check` on a clean export: equal, 162.
+- **GPT live smoke PASS (8 Dec)** filed unchanged (`1e646ded…4dcb`; zip `466745bf…b1df`, MANIFEST 7/7). Scope: pins, six release paths (7/7 responses), focused UI. Not run by GPT: all 162 paths, full regression, Safari, phones, VoiceOver, bfcache, transfer sizes. Release record updated.
+- REGISTER: ionosphere and overview entries marked live. Checklist **rev 100**; plan **rev 1.6** (C0 and C17 done; **F1 next on Chad's go**; T1–T3 recorded).
+- Carried, unresolved: the two privacy decisions (Chad); T1 overview CLI no-op on macOS symlinked paths; T2 manifest progress message omits the ionosphere folder; T3 sound suite's 12 failures on main; Safari/phone/VoiceOver/bfcache/transfer gaps. Hub 0.6.25 untouched; OpenSky pause stands; receiver capture cancelled.
+- Cleanup: container private inputs removed after verification (~2.33 GB); Mac `_review/` 8 Dec packets and `.tgz` copies removed after sha256 checks (8,020 KB; 8 screenshots kept in `_review/2026-12-08-signals-screens-PRIVATE/`); `_to_delete/` emptied; `_sync-preserved/` 97 files all unique, none pruned; Downloads untouched (no retained copies). **Eleven merged branches not deleted** (git push 403 from the proxy; API route refused by a safety check): for Chad.
+- Records: `reviews/2026-12-08-signals-iono-activation-closeout.md`; handover `reviews/2026-12-08-signals-handover-ionosphere-to-f1.md` (Project `claude/HANDOVER-SIGNALS-IONOSPHERE-TO-F1.md`). Mac mirror sync and Project updates follow this commit (reported in the close-out reply).
+
 ## 8 Dec 15:23 UTC — **SIGNALS §9 ionosphere live (one permitted GR13L ionogram) with the 67-mark overview**
 - Chad: "Approve: merge and deploy RC head `aed762711d8ca2c654236139d75e94334600ab70` on `signals-iono-activate`, with manifest payload `35bf378ab8e82b2e58321dc117d0a8d14fbe2989`, enabling the single permitted GR13L ionogram and the 67-mark overview. Run the reviewed live verification and focused smoke. No hub changes."
 - Merge `dd93a33` (tree = RC head); deployed by 15:24:22. Pinned verifier `b51e76b7…5a52` against manifest `756b72ab…a965`: `manifest_ok` true, **162/162** (15:24:29–15:25:26 UTC = 17:24:29–17:25:26 SAST).
 - Smoke: the acknowledgement and LGDC link with the image, before load; ten labelled values. Open = module + WebP; five separate labels that switch off and on. Overview: 67 marks, 42 rows, the ionosphere row linked once. At 390 px the page stays 390 px. Sources entry complete. Hub 0.6.25 read only.
 - GPT final RC review (PASS at `aed7627`) filed unchanged (`66062221…7f10`; zip `62f09af0…4725`, MANIFEST 28/28). Final private checks at the RC head filed: 56/56 local, 55/55 public, `check-activated` with no new material.
-- Record `reviews/2026-12-08-signals-iono-activation-release-record.md`; checklist rev 99. Rollback: `git revert -m 1 dd93a33`. Cleanup and handover next, on Chad's go.
+- Record `reviews/2026-12-08-signals-iono-activation-release-record.md`; checklist rev 99. Rollback: `git revert -m 1 dd93a33`. Cleanup and handover: done (close-out entry above).
 
 ## 8 Dec (see commit time) — **SIGNALS §9 ionosphere activation (with the overview row): release candidate for GPT's final review** (branch `signals-iono-activate`; not merged, not deployed)
 - Chad: overview growth cap 16,500 B accepted. GPT's r2 recheck PASS at `6fe0cb1`, filed unchanged (`5fc1a0d8…7698`; zip `f3d08af9…113b`, MANIFEST 32/32). The single cap constant was updated; overview 46/46.

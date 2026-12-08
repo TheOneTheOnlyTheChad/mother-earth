@@ -70,11 +70,13 @@ These ran on `aed7627` before the approval, are filed here, and the merge tree i
 - Compressed transfer sizes were not measured.
 - The 390 px check was emulated, not on a physical phone.
 - The sound suite's 12 baseline failures carry over.
-- No GPT live smoke for this release.
+- **GPT live smoke, 8 Dec 2026: PASS** (`reviews/2026-12-08-signals-iono-activation-live-smoke-gpt.md`, filed unchanged, sha256 `1e646ded…4dcb`; evidence zip `reviews/evidence/2026-12-08-signals-iono-activation-live-smoke-gpt/`, sha256 `466745bf…b1df`, its MANIFEST 7/7).
+  - **What GPT checked:** the manifest and verifier SHA pins first; the six release paths (7/7 selected responses); the focused UI: before Open; Open at 900×600 with five SVG groups; the labels toggle; the overview with 67 marks, 42 rows and one link; at 390 px, page width 390 with the table in a 358 px container; ten labels.
+  - **What GPT did not do:** run all 162 production paths independently (Claude's 162/162 stands as the full served check); a full regression; Safari, phones, VoiceOver, real bfcache; compressed transfer sizes.
 
 ## Next
 - C17 and the overview's ionosphere row are released.
-- Cleanup and the handover follow Chad's go, after these results.
+- Cleanup and the handover: done 8 Dec on Chad's go (`reviews/2026-12-08-signals-iono-activation-closeout.md`; handover `reviews/2026-12-08-signals-handover-ionosphere-to-f1.md`).
 - Carried into the handover:
   - the two privacy items (Chad's decision);
   - the overview builder's symlinked-path quirk on macOS (GPT r2 note);

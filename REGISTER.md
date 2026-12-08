@@ -1047,8 +1047,9 @@ Common to all six: **licence CC BY 4.0**; **commercial use: with attribution** (
 - **Not used:** SWPC real-time JSON (operational product); GOES-16/17; the flare-report CSV (read, not retained); imagery; any account.
 - **Commercial use:** yes, as stated in the files ("redistributed and used without restriction"); no endorsement implied.
 
-## SANSA Space Science (GR13L operator), via GIRO and the Lowell GIRO Data Center (LGDC) — one ionogram: Grahamstown/Makhanda ionosonde GR13L, 2 May 2024 10:25:00 UT — SIGNALS section 9, ionosphere part, on `signals.html` — **one historical image, used with permission; release candidate 8 Dec 2026**
+## SANSA Space Science (GR13L operator), via GIRO and the Lowell GIRO Data Center (LGDC) — one ionogram: Grahamstown/Makhanda ionosonde GR13L, 2 May 2024 10:25:00 UT — SIGNALS section 9, ionosphere part, on `signals.html` — **one historical image, used with permission; live since 8 Dec 2026 (merge `dd93a33`)**
 - **Filed:** 8 Dec 2026, with the release candidate (branch `signals-iono-activate`).
+- **Released:** 8 Dec 2026, merge `dd93a33` of RC head `aed7627` on Chad's Approve line (record `reviews/2026-12-08-signals-iono-activation-release-record.md`). Conditions unchanged: this one image only; correspondence and other images stay private.
   - Chad (8 Dec): go for the activation (C17), then for the overview row; caps unchanged for the feature (first Open ≤ 26,000 B; `signals.html` growth ≤ 14,000 B).
   - Assessment `docs/concepts/SIGNALS-SECTION9-IONOSPHERE-ASSESSMENT-AND-PROPOSAL.md` rev 2.1.
   - GPT reviews: activation preview `reviews/2026-12-08-signals-iono-activation-preview-review-gpt.md` (REVISE R1–R2); integrated preview r2 recheck `reviews/2026-12-08-signals-iono-activation-preview-r2-recheck-gpt.md` (PASS).
@@ -1085,7 +1086,7 @@ Common to all six: **licence CC BY 4.0**; **commercial use: with attribution** (
 - **Review cadence:** none for the data (a fixed historical image). Recheck the page wording if the providers' terms or the acknowledgement change.
 - **Commercial use:** **not permitted** under this permission. Mother Earth is non-commercial.
 
-## Derived summary (no new source) — SIGNALS shared overview "Timescales at a glance" on `signals.html` — **frequencies, observing bands, sampling intervals and record lengths of the released sections, from their existing REGISTER rows; release candidate 8 Dec 2026**
+## Derived summary (no new source) — SIGNALS shared overview "Timescales at a glance" on `signals.html` — **frequencies, observing bands, sampling intervals and record lengths of the released sections, from their existing REGISTER rows; live since 8 Dec 2026 (merge `66d8d11`; ionosphere row live with merge `dd93a33`)**
 - **Filed:** 8 Dec 2026, with the release candidate.
   - Chad (8 Dec): go for the overview proposal; O1–O6 accepted; go for the bounded preview; caps accepted (module/first Open ≤ 13,500 B; `signals.html` growth ≤ 16,000 B against `bdcea3b`); go for the RC after GPT's r1 recheck PASS.
   - Proposal `docs/concepts/SIGNALS-OVERVIEW-PROPOSAL.md` rev 2.1 (branch `signals-overview-assess`); GPT preview review `reviews/2026-12-08-signals-overview-preview-review-gpt.md` (REVISE R1–R3), r1 recheck `reviews/2026-12-08-signals-overview-preview-r1-recheck-gpt.md` (PASS).

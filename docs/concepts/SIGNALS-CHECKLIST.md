@@ -1,5 +1,7 @@
 # SIGNALS programme checklist
 
+**Rev 100, 8 Dec 2026 — OVERVIEW AND IONOSPHERE CLOSED OUT; NEXT: F1 FOCUSED POLISH FIXES (on Chad's go)**: GPT's ionosphere live smoke PASS filed unchanged and added to the release record with its scope; REGISTER marks the ionosphere and overview entries live; plan rev 1.6; Mac mirror synced preserve-first; cleanup done (branches: exception). Records `reviews/2026-12-08-signals-iono-activation-closeout.md`, handover `reviews/2026-12-08-signals-handover-ionosphere-to-f1.md`.
+
 **Rev 99, 8 Dec 2026 — §9 IONOSPHERE LIVE WITH THE 67-MARK OVERVIEW**: merge `dd93a33` of RC head `aed7627` (payload `35bf378`) on Chad's Approve line; Claude 162/162; smoke passes; GPT final RC review PASS filed. Record `reviews/2026-12-08-signals-iono-activation-release-record.md`. Cleanup and the handover next.
 
 **Rev 98, 8 Dec 2026 — ionosphere activation RC**: candidate `35bf378` (served bytes as reviewed at `6fe0cb1`); 162-path manifest `756b72ab…a965` and verifier `b51e76b7…5a52`; local 162/162 with negative controls; overview cap 16,500 B (Chad). Record `reviews/2026-12-08-signals-iono-activation-rc.md`. For GPT's final review.
@@ -239,7 +241,7 @@ IDs N0–N… are local to this subchunk.
 | N6b | GPT focused recheck of r1 + disabled RC `64563f2`: PASS (R1/R2 resolved), filed unchanged after merge (`bedff395…2684`; zip `b3c48fe7…bb3e`, 31/31). Chad's Approve line for `64563f2`; merge `c716f45` (tree = `64563f2`'s), pushed 07:54:47 UTC; deployed 07:55:45 UTC; pinned checker manifest_ok true, 154/154 (07:55:51–07:56:44 UTC); live: no ionosphere UI, module and image paths 404; hub 0.6.25 untouched. `3a55e95` superseded, never approved | **done, released (tooling only; feature disabled and unpublished)** | `reviews/2026-12-06-signals-iono-disabled-release-record.md`; `reviews/evidence/2026-12-06-signals-iono-disabled-release/` |
 | N6c | Private preview r1: R1 leader lines to verified anchors (builder placement check; 5/5 anchors on their features; screenshot), R2 wording; first open 25,238 B, growth 11,968 B; UI 38/38 synthetic and private, 13/13 breaks, disabled 10/10 (with and without pixel reference), manifest equal 154 | done (rechecked, N6b) | `reviews/2026-12-06-signals-iono-ui-preview-r1.md`; private packet Mac `_review/2026-12-06-signals-iono-ui-preview-r1-PRIVATE/` |
 | N3c | GIRO/LGDC replied 7 Dec (positive: educational use fine; their concern is repetitive/live downloads; commercial use would need the data owners' permission); Chad thanked them and said SANSA's position will be confirmed before publishing. **SANSA outstanding.** Uses described in the enquiry are covered by the general educational-use answer; visitor accounts an inference only. Feature stays disabled; no public activation candidate while SANSA is unresolved | done (LGDC); SANSA awaiting | Mac `research/signals-correspondence/2026-12-06-giro/CORRESPONDENCE-LOG.md` §2–§3 (Mac only: contact details) |
-| N7 | Activation candidate (after the providers' reply and its scope check, settled credit, permitted assets, affected shared suites, REGISTER entry, activation manifest, GPT review, Chad's Approve line); private r1 package activation-ready on the Mac | **deferred** pending provider conditions (GIRO/LGDC replied 7 Dec; SANSA not yet); not authorised | private packet `_review/2026-12-06-signals-iono-ui-preview-r1-PRIVATE/` |
+| N7 | Activation | **done, live** 8 Dec: merge `dd93a33` of RC head `aed7627` (payload `35bf378`), one permitted GR13L image; see the C17 block (I-a–I-j) | `reviews/2026-12-08-signals-iono-activation-release-record.md` |
 | N8 | Close-out: records, Mac mirror, branches, cleanup, handover | done (rev 76) | `reviews/2026-12-06-signals-handover-after-section9-ionosphere-tooling.md` |
 
 ## Section 11 — Human-made radio (reference only: how a 1090 MHz aircraft message is sent, received and checked)
@@ -344,7 +346,7 @@ IDs H0–H… are local to this section. Receiver data, spectrum/waterfall work 
 | 8 | Schumann resonances | **done, live, closed out** (R0–R11, 4 Dec): merge `20cefc9` of `74efdd7` (payload `8898ac5`); 139/139; GPT live smoke PASS; R12 deferred/carried; Zenodo 13220677 v2.0, CC BY 4.0; Chad's selected example (D1) 10–20 Feb 2023 f1–f3 30-min UT peak frequencies; amplitude left out (D2); preview `8898ac5` built and passed; RC `ea09be3` passed. *(Corrected at RC filing, per GPT: the tail "recommended example … no build" was stale.)* |
 | 7 | Infrasound | **done, live, closed out** (I0–I8, 4 Dec): merge `75b27dd` of `3304c7f` (payload `88b368b`); 142/142; I9 optional; I10 deferred; I11 carried |
 | 9 | Magnetic field (ionosphere a separate subchunk) | **done, live, closed out** (M0–M12, 4 Dec): Hermanus (HER) X/Y/Z, 10–12 May 2024; merge `73d4b11` of `1808aeb` (payload `da51e97`); 145/145; M13 (independent GPT live smoke) not done (optional) |
-| 9 (ionosphere) | Ionosphere subchunk | **tooling released; feature disabled and unpublished; closed out** (N0–N8, 6 Dec): merge `c716f45` of `64563f2`; private r1 package activation-ready on the Mac; **N7 activation deferred pending provider conditions** (GIRO/LGDC replied 7 Dec: single educational image acceptable on their side; SANSA not yet replied) and its own Approve line |
+| 9 (ionosphere) | Ionosphere subchunk | **done, live, closed out** (N0–N8; activation N7/C17, 8 Dec): merge `dd93a33` of `aed7627`; one permitted GR13L ionogram; 162/162 (Claude); GPT final RC review and live smoke PASS; correspondence and other images private |
 | 12B | Gravitational waves | **done, live, closed out** (G0–G9, 5 Dec): GW150914, GWTC-1 v3 R1 strain H1/L1; merge `787b49b` of `22b8809` (payload `5c743f2`); 154/154; caps per Chad (G5a, G6b); **G8 closed** (merge `e73be90` of `3c2d884`, 8 Dec; GPT RC 54/54 and live smoke PASS filed); G10 (independent live smoke of the 5 Dec release) optional, not done; G11 carried |
 | 11 | Human-made radio | **done, live, closed out** (H0–H7, 6 Dec): reference only; merge `16b50a0` of `b232e15f` (payload `df7da73`); 155/155; **receiver capture cancelled** (never ran); receiver data, waterfall and spectrum-reference view deferred |
 | 12A | Radio astronomy | **done, live, closed out** (K0–K8, 7 Dec): SARAO MeerKAT 1.28 GHz Galactic Centre continuum field, CC BY-NC 4.0; merge `c1c69c7` of `2622f9f` (payload `79934b2`); 158/158 (Claude); GPT RC review PASS 52/52; no GPT live smoke; resolved spectrum deferred. *(Rev 91: this row had still read "preview R1 frozen for GPT's recheck".)* |
@@ -379,7 +381,7 @@ IDs O-a–O-g are local to this block. The proposal, plan and GPT's proposal rev
 | O-d | GPT final RC review: PASS for frozen head `2953308`. §7 wording corrected to name the merge head | done | `reviews/2026-12-08-signals-overview-rc-final-review-gpt.md` |
 | O-e | Release on Chad's own Approve line, page only, no hub. Merge `66d8d11` (tree = RC); deployed by 09:45:17 UTC | **done, live** | `reviews/2026-12-08-signals-overview-release-record.md` |
 | O-f | Live: pinned verifier `manifest_ok` true, 159/159 (Claude; run twice). Smoke: 4 panels, 66 marks, 1 request, 13 link targets. Ionosphere 404. Hub read only, 0.6.25 | done | `reviews/evidence/2026-12-08-signals-overview-release/live-checks.json` |
-| O-g | GPT live smoke | not run (optional) | — |
+| O-g | GPT live smoke | not run for the 66-mark release; GPT's 8 Dec ionosphere smoke checked the overview as now served (67 marks) | `reviews/2026-12-08-signals-iono-activation-live-smoke-gpt.md` |
 
 ## §9 ionosphere activation (C17; rev 95)
 
@@ -392,8 +394,24 @@ IDs I-a–I-h are local to this block.
 | I-c | Activation build: payload r2 (schema 2), exact acknowledgement and LGDC link with the image and in Sources, pixel-identical WebP only, separate switchable labels, every quoted autoscaled value labelled, SOURCE.json | done (preview) | `reviews/2026-12-08-signals-iono-activation-preview.md` |
 | I-d | Boundary: `check-activated` (permitted payload only; other private material refused; correspondence markers read only at check time); `disable` inverse | done | idem §5 |
 | I-e | Tests: activation 42/42 public, 43/43 local, faults 8/8; adapted suites pass; sound's 12 failures pre-existing on main | done | `reviews/evidence/2026-12-08-signals-iono-activation-preview/` |
-| I-f | GPT focused preview review | REVISE R1–R2 at `38cabaf` (filed unchanged); r1 fixes done; **focused recheck pending** | `reviews/2026-12-08-signals-iono-activation-preview-review-gpt.md`; `…-preview-r1.md` |
-| I-f2 | Overview row for the ionosphere (Chad's go): Panel B coverage 1.5–16 MHz; released rows preserved; overview growth cap decision pending (16,255 / 16,000 B) | preview r2 | `reviews/2026-12-08-signals-iono-activation-preview-r2.md` |
-| I-g | RC: REGISTER entry, 162-path manifest (three changed, three added) and verifier, local verification and negative controls, final local check-activated on the RC head | done (RC); final review pending | `reviews/2026-12-08-signals-iono-activation-rc.md` |
+| I-f | GPT focused preview review | done: REVISE R1–R2 at `38cabaf` (filed unchanged); r1 fixes; r2 focused recheck **PASS** at `6fe0cb1` (filed unchanged) | `reviews/2026-12-08-signals-iono-activation-preview-review-gpt.md`; `…-preview-r2-recheck-gpt.md` |
+| I-f2 | Overview row for the ionosphere (Chad's go): Panel B coverage 1.5–16 MHz; released rows preserved; overview HTML-growth cap raised to 16,500 B by Chad | done (released with I-h) | `reviews/2026-12-08-signals-iono-activation-preview-r2.md` |
+| I-g | RC: REGISTER entry, 162-path manifest (three changed, three added) and verifier, local verification and negative controls, final local check-activated on the RC head; GPT final RC review **PASS** (filed unchanged) | done | `reviews/2026-12-08-signals-iono-activation-rc.md`; `…-rc-final-review-gpt.md` |
 | I-h | Release on Chad's own Approve line naming the exact RC head | **done, live**: merge `dd93a33` of `aed7627`; 162/162 (Claude, 15:24:29–15:25:26 UTC); smoke passes | `reviews/2026-12-08-signals-iono-activation-release-record.md` |
-| I-i | Cleanup and handover | after Chad's go | — |
+| I-i | Cleanup and handover (Chad's go, 8 Dec) | **done (rev 100)**; branch deletion an exception (eleven merged branches listed for Chad) | `reviews/2026-12-08-signals-iono-activation-closeout.md`; `reviews/2026-12-08-signals-handover-ionosphere-to-f1.md` |
+| I-j | GPT live smoke (8 Dec) | **PASS**, filed unchanged; manifest/verifier pins, six release paths (7/7 responses), focused UI; not all 162 paths, no full regression, no Safari/phone/VoiceOver/bfcache/transfer | `reviews/2026-12-08-signals-iono-activation-live-smoke-gpt.md` |
+
+
+## Close-out and next programme (rev 100, 8 Dec 2026)
+
+IDs Q0–Q6 are local to this block.
+
+| ID | Item | Status | Evidence |
+|---|---|---|---|
+| Q0 | C0 overview (merge `66d8d11`) and C17 ionosphere (merge `dd93a33`) closed out; the rest of Signals is not complete | done | close-out record |
+| Q1 | F1a, E13, §6 seismic: natural-end status for both audio variants (`signals-seismic.js` ~213 and ~252, `ss-pmsg`: "Finished. Press Play to hear it again."; break `ended-keeps-playing`) | **next, on Chad's go** | plan §4 |
+| Q2 | F1b, R12, §8 Schumann: axis caption fits at 390 px (`signals-schumann.js` ~147; break `caption-clips`) | **next, on Chad's go** | plan §4 |
+| Q3 | E14: `S.pool` cleared by `clearView()` (hygiene; rides with F1a only) | **next, on Chad's go** | plan §4 |
+| Q4 | Tooling notes T1 (overview CLI no-op on macOS symlinked paths), T2 (manifest progress message omits the ionosphere folder), T3 (sound suite's 12 failures on main; cause not established) | recorded; not in F1 | plan §4 |
+| Q5 | Owner decisions: the two previously public privacy items | **Chad's decision; unresolved** | handover |
+| Q6 | Eleven merged branches for Chad to delete (Claude's deletion refused) | Chad | plan §8 |
