@@ -1,7 +1,8 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 1.1, 8 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 1.2, 8 Dec 2026)
 
 Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
 
+- **Rev 1.2** (8 Dec): C17 permission status updated after SANSA's reply (GR13L, 2 May 2024, 10:25 UT). Activation remains its own candidate.
 - **Rev 1.1** applies GPT's recheck corrections (`reviews/2026-12-08-signals-overview-rev2-recheck-gpt.md`, PASS for direction; filed unchanged): the C0 deliverable, the C5 dependency, new-scope labels and the meaning of R, active source searches for C11/C12/C14, C13's source, C16's scope, the records rule, attribution, and the polish RC contents.
 
 - **What it is:** the active plan for completing the Signals experience. `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md` (GPT rev 1) is **preserved unchanged** and stays the scientific authority. This plan sits beside it and supersedes only the "deferred / no programme selected" status in `reviews/2026-12-08-signals-programme-closeout.md`.
@@ -192,9 +193,26 @@ Each item lists:
   - the definition is unverified.
 - **Recommendation:** close **this amplitude product** as not supportable from current evidence, unless the authors clarify it (contact only on Chad's go). That is not a finding that every Schumann amplitude observation is impossible; the definition and quality problem and this decision stay visible. C3 gives the meaningful extension instead.
 
-### C17. §9 Ionosphere activation (N7): **H**
-- **Status:** held pending provider conditions. GIRO/LGDC replied 7 Dec. **SANSA has not replied, and there is no follow-up without Chad.**
-- **Once conditions are settled:** activation RC; private-exclusion checks; GPT review; Chad's Approve line. The private r1 package is preserved.
+### C17. §9 Ionosphere activation (N7): **H — permission now granted for the one image; activation is its own candidate**
+- **Permission status (GR13L, 2 May 2024, 10:25 UT):**
+  - **GIRO/LGDC** (Ivan Galkin, 7 Dec 2026): educational use fine.
+  - **SANSA Space Science** (Kate, 8 Dec 2026, 08:53 as shown in Chad's Gmail): **permission granted** for this single ionogram, for noncommercial educational use.
+    - It may be hosted on the site and kept in the public repository, as the original PNG or a **pixel-identical lossless WebP**; visitors need no LGDC accounts.
+    - **Overlays must stay visibly separate** from the original image.
+    - Displayed autoscaled values may be quoted, labelled **"autoscaled — not manually verified"**.
+    - The **exact acknowledgement** must be used: "Ionogram: Grahamstown/Makhanda ionosonde (GR13L), operated by the South African National Space Agency (SANSA). Data accessed via the Global Ionospheric Radio Observatory (GIRO) and the Lowell GIRO Data Center (LGDC), University of Massachusetts Lowell. Used with permission for noncommercial educational purposes."
+    - The page must link to the original LGDC source page.
+    - Any further SANSA data, automated or bulk retrieval, or commercial use needs a separate request.
+- **Correspondence (private, Mac only):** `research/signals-correspondence/2026-12-06-giro/` holds `REPLY-2026-12-08-sansa-kate.md` (filed unchanged) and the correspondence log.
+  - GPT has already thanked Kate in the existing thread. The sent text is to be filed there when relayed. **No duplicate reply.**
+  - Drafts go to Chad before any send, and nothing is sent without his explicit instruction.
+- **Still held:** the feature stays disabled (the shared overview RC of 8 Dec keeps it disabled).
+- **Activation, as its own candidate after current-main integration:**
+  - the preserved private r1 package, updated to the exact acknowledgement, the LGDC source link, the pixel-identical image, separate overlays and the "autoscaled — not manually verified" labels;
+  - a scope check against SANSA's terms;
+  - private-exclusion checks retired only as the activation changes them;
+  - GPT review;
+  - Chad's exact-candidate Approve line.
 
 ## 3. Recommended order
 | Phase | Items | Why |
@@ -204,7 +222,8 @@ Each item lists:
 | **3** | C1 SUVI pairing; C4 directional swell; C5 second seismic station | Small announced downloads; complete each section's stated goal |
 | **4** | C7 Sentinel-2 (then radar); C9 microbaroms; C6 normal modes | Larger or optional |
 | **Active source searches** (docs only, on Chad's go) | C11, C12, C14 | Searches can move now; each blocked route stays recorded |
-| **External** | C10, C15, C16, C17 | Move only when evidence, access or a reply changes, each on Chad's go |
+| **External** | C10, C15, C16 | Move only when evidence, access or a reply changes, each on Chad's go |
+| **Ready on Chad's go** | C17 ionosphere activation candidate (permissions complete for the one image) | Own candidate after the current RC; no contact needed |
 | **Verification track** | V1–V4 (§5 below) | Runs alongside, with Chad at the device |
 
 **Time-sensitive:** C5 and C6 cross EarthScope's 15 Dec authentication change. Either Chad gives a go for the anonymous download this week, or an account is needed later.
