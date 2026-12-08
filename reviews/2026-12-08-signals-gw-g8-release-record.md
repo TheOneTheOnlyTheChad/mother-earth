@@ -1,6 +1,6 @@
 # SIGNALS 12B G8 Open wording fix — release record
 
-8 Dec 2026 · Claude. Times are UTC.
+8 Dec 2026 · Claude. Times are UTC; add 2 h for SAST (merge pushed 05:33:09 SAST; verifier 05:34:21–05:35:12 SAST; hub read 05:35:33 SAST).
 
 ## Authority
 - **Chad, verbatim:** "Approve: release the SIGNALS 12B G8 wording fix from `signals-gw-g8` at `3c2d884f03274a53c724eff9284f8cf3988b349b`, using the reviewed 158-path manifest and pinned verifier. Keep ionosphere disabled; no hub changes."
@@ -35,5 +35,5 @@
 
 ## Next
 - G8 is closed.
-- The Signals programme close-out is the next step. Chad's go covers it ("you can go ahead": G8, then the close-out).
+- The Signals programme close-out is the next step. Chad's go covers it ("you can go ahead": G8, then the close-out). **Done 8 Dec:** `reviews/2026-12-08-signals-programme-closeout.md`; no next programme selected.
 - Ionosphere stays disabled pending SANSA. The five hub observations and the OpenSky pause stand.
