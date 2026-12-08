@@ -19,7 +19,7 @@ if (BBREAKS[BREAK]) { const bp = path.join(TMP, 'phase1/signals/build_overview.m
   if (!src.includes(a)) { console.log(`BREAK ${BREAK} did not apply`); process.exit(2); }
   fs.writeFileSync(bp, src.replace(a, z)); execFileSync('node', [bp, '--write', '202612081100'], { stdio: 'pipe' }); console.log('BREAK applied (builder, outputs regenerated): ' + BREAK); }
 const sri = t => 'sha384-' + crypto.createHash('sha384').update(t).digest('base64');
-const C = 299792458, CAPS = { module: 13500, growth: 16000, css: 0 } /* caps accepted by Chad, 8 Dec */, TARGETS = { module: 12000, growth: 3000, css: 600 };
+const C = 299792458, CAPS = { module: 13500, growth: 16500, css: 0 } /* caps accepted by Chad, 8 Dec; growth 16,000 -> 16,500 B when the §9 ionosphere row was added (Chad, 8 Dec) */, TARGETS = { module: 12000, growth: 3000, css: 600 };
 let pass = 0, fail = 0; const ok = (name, cond, info) => { if (cond) pass++; else { fail++; console.log('FAIL', name, info !== undefined ? JSON.stringify(info).slice(0, 500) : ''); } };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const near = (a, b, rel = 1e-6) => Math.abs(a - b) <= rel * Math.max(Math.abs(a), Math.abs(b), 1e-30);

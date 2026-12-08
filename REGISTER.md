@@ -1047,6 +1047,44 @@ Common to all six: **licence CC BY 4.0**; **commercial use: with attribution** (
 - **Not used:** SWPC real-time JSON (operational product); GOES-16/17; the flare-report CSV (read, not retained); imagery; any account.
 - **Commercial use:** yes, as stated in the files ("redistributed and used without restriction"); no endorsement implied.
 
+## SANSA Space Science (GR13L operator), via GIRO and the Lowell GIRO Data Center (LGDC) — one ionogram: Grahamstown/Makhanda ionosonde GR13L, 2 May 2024 10:25:00 UT — SIGNALS section 9, ionosphere part, on `signals.html` — **one historical image, used with permission; release candidate 8 Dec 2026**
+- **Filed:** 8 Dec 2026, with the release candidate (branch `signals-iono-activate`).
+  - Chad (8 Dec): go for the activation (C17), then for the overview row; caps unchanged for the feature (first Open ≤ 26,000 B; `signals.html` growth ≤ 14,000 B).
+  - Assessment `docs/concepts/SIGNALS-SECTION9-IONOSPHERE-ASSESSMENT-AND-PROPOSAL.md` rev 2.1.
+  - GPT reviews: activation preview `reviews/2026-12-08-signals-iono-activation-preview-review-gpt.md` (REVISE R1–R2); integrated preview r2 recheck `reviews/2026-12-08-signals-iono-activation-preview-r2-recheck-gpt.md` (PASS).
+- **Source:** the LGDC Digital Ionogram DataBase (DIDBase), the image as rendered by its IonoWeb portal.
+  - Original source page: https://lgdc.uml.edu/ionoweb/ionoimage?ursiCode=GR13L&mid=56584324&time=2024-05-02T10:25:00
+  - Retrieved once, 6 Dec 2026: PNG, 66,135 B, sha256 `21eb509a954824741bec62cabcffd4d75e91c62a9b335f2dc75a69d0f7a85aad`. The PNG is not published.
+  - Station: Digisonde DPS-4D at Grahamstown/Makhanda (URSI GR13L, 33.3° S, 26.5° E), operated by the South African National Space Agency (SANSA).
+- **Permission:**
+  - **SANSA Space Science, 8 Dec 2026:** this one ionogram, for noncommercial educational use. It may be hosted on the site and kept in the public repository, as the original PNG or a pixel-identical lossless WebP, viewable without LGDC accounts.
+  - **GIRO/LGDC, 7 Dec 2026:** educational use confirmed.
+  - The correspondence is kept privately, outside the repository.
+  - **Not covered:** any further SANSA data, automated or bulk retrieval, or commercial use; each would need a separate request.
+  - The LGDC Rules of the Road (CC BY-NC-SA 4.0; sharing limited to account holders) are the general terms; this image is used under the specific permission.
+- **Conditions, and where they are met:**
+  - **Acknowledgement, used verbatim:** "Ionogram: Grahamstown/Makhanda ionosonde (GR13L), operated by the South African National Space Agency (SANSA). Data accessed via the Global Ionospheric Radio Observatory (GIRO) and the Lowell GIRO Data Center (LGDC), University of Massachusetts Lowell. Used with permission for noncommercial educational purposes." It appears with the image, in Sources and in `SOURCE.json`.
+  - **The original LGDC source page is linked** beside the acknowledgement and in Sources.
+  - **Overlays:** Mother Earth's labels are a separate, switchable SVG layer; the image is unchanged.
+  - **Autoscaled values:** every quoted ARTIST-5 value is labelled "autoscaled — not manually verified".
+  - `build_iono.py` refuses a payload that misses any of these, and `check-activated` proves them on the tree.
+- **Asset:** `assets/signals/ionosphere/signals-iono-GR13L_20240502_102500.webp`, 19,256 B, sha256 `6f36e687ecd96675cbbd6e558b02e5b3307f0db1752b94c613c087b64af7f4f6`.
+  - Lossless WebP, pixel-identical to the PNG (900 × 600 RGB; checked by Pillow and by GPT, macOS ImageIO).
+  - The only copy in the repository.
+  - `SOURCE.json` 2,434 B; module `signals-iono.js` 6,189 B. First Open (module + image) is 25,445 B.
+- **Context value:** planetary Kp 3+ for 09:00–12:00 UTC, 2 May 2024 (GFZ Potsdam, definitive; CC BY 4.0, with attribution on the page and in Sources). It is a global three-hour index, not a quality measure for this ionogram.
+- **Shown:** the image as rendered, five numbered labels (four observed traces, one derived curve), ten quoted values with their kinds, and a description in words. It also appears in the shared overview as Panel B's transmitted-frequency coverage, 1.5–16 MHz (approximate).
+- **Not shown:** the other retained ionograms (9 and 11 May), the ionogram lists, any live or repeated retrieval, and any cadence or record length.
+- **Limits:**
+  - Autoscaled by ARTIST-5, with no manual scaling recorded.
+  - Virtual height is an echo delay, not a real altitude.
+  - The true-height profile and hmF2 are derived; the dashed curve and a 440–465 km arc are not identified.
+  - One sounding at one station; historical, not live.
+  - Chromium-tested only.
+- **Coverage:** one image.
+- **Review cadence:** none for the data (a fixed historical image). Recheck the page wording if the providers' terms or the acknowledgement change.
+- **Commercial use:** **not permitted** under this permission. Mother Earth is non-commercial.
+
 ## Derived summary (no new source) — SIGNALS shared overview "Timescales at a glance" on `signals.html` — **frequencies, observing bands, sampling intervals and record lengths of the released sections, from their existing REGISTER rows; release candidate 8 Dec 2026**
 - **Filed:** 8 Dec 2026, with the release candidate.
   - Chad (8 Dec): go for the overview proposal; O1–O6 accepted; go for the bounded preview; caps accepted (module/first Open ≤ 13,500 B; `signals.html` growth ≤ 16,000 B against `bdcea3b`); go for the RC after GPT's r1 recheck PASS.
@@ -1055,6 +1093,7 @@ Common to all six: **licence CC BY 4.0**; **commercial use: with attribution** (
 - **Shown:** a collapsed block with a static table (41 rows; every value with its type and basis) and, on Open, a four-panel SVG figure (66 marks). No amplitude, level or strength is shown.
 - **Assets:** none. Module `signals-overview.js` 13,312 B (the only request on Open); `signals.html` growth 15,902 B; `signals.css` unchanged.
 - **Not shown:** the §9 ionosphere (held; not named or linked); §11 receiver data (capture cancelled); any measurement not already released.
+- **Updated 8 Dec 2026 (with the §9 ionosphere activation, Chad's go):** one row added, "§9 Ionosonde (GR13L, one ionogram)", in Panel B (Radio): coverage (approximate) of the chart's transmitted-frequency axis, 1.5–16 MHz, from the released section text; no cadence or record length. Panel B's lower bound is now 10⁶ Hz. The 41 released rows are unchanged; the figure now has 42 rows and 67 marks. Module 13,432 B (cap 13,500); `signals.html` growth 16,255 B against `bdcea3b` (cap raised by Chad to 16,500 B, 8 Dec).
 - **Limits:** a summary of the sections, not new science; label conventions (first-to-last label spans, summary steps) stated in the table; Chromium only (no Safari, phones or screen readers).
 - **Coverage:** that of the released sections.
 - **Review cadence:** rebuild and recheck (`build_overview.mjs --check`) whenever a released section's SOURCE.json, data or wording changes.
