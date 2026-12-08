@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""SIGNALS section 9 ionosphere: build tooling for a feature whose image and image-specific content are pending the
-providers' permission (assessment rev 2.1, D1-D11; Chad's bounded preview go, 6 Dec 2026).
+"""SIGNALS section 9 ionosphere: build tooling for one ionogram with separately drawn labels (assessment rev 2.1, D1-D11).
 
-The public repository holds only generic code: this script, phase1/signals/iono/ (module source, section and loader
-skeletons) and a synthetic test fixture. The real payload (image, alt text, overlay marks, texts, values, credit) is a
-private directory (on the Mac: _source-data/signals-ionosphere/pending-payload/) and goes only into ENABLED exports,
-which are never committed or deployed until activation is approved.
+Since 8 Dec 2026 one image is permitted (SANSA Space Science, 8 Dec; GIRO/LGDC, 7 Dec): GR13L, 2 May 2024 10:25 UT, published
+only as the pixel-identical lossless WebP at assets/signals/ionosphere/, with the exact acknowledgement, a link to the original
+LGDC source page, labels kept as a separate layer and every quoted autoscaled value labelled. Its payload content is committed at
+phase1/signals/iono/gr13l/content.json (schema 2). Everything else retained stays private on the Mac and never enters the
+repository: the correspondence, the retrieved PNG, the other two ionograms, the ionogram lists and the earlier payload
+revisions r0 and r1. check-activated proves that boundary; check-disabled remains for trees before the activation.
 
   make-image   --png A1.png --out DIR            lossless WebP, pixel-identical to the PNG (checked), plus its pins
   enable       --tree EXPORT --payload DIR --out OUT --key KEY
@@ -364,20 +365,23 @@ def check_activated(a):
     markers = {m for m in private_markers(a.forbid_text_from or []) if m not in ack and m not in url}   # the acknowledgement is meant to be public
     payload_ok = {'phase1/fixtures/signals-iono-synthetic/content.json', 'phase1/signals/iono/gr13l/content.json'}
     hits = []; n = members = compared = 0; permitted_seen = []; pre_existing = {}
-    base = {}   # markers already present in the candidate's base tree (path -> count): reported, not new; only new or added ones fail
+    # Markers already present in the candidate's base tree, as the actual set per path or archive member (held in memory only;
+    # never printed or written). A marker counts as pre-existing only where that same marker was already at that same label;
+    # any other match (a new marker, a replacement with an unchanged count, a new path or archive member) is new exposure.
+    base = {}
     if markers and a.baseline_tree:
         for label, b in blobs(a.baseline_tree):
             if not label.lower().endswith(IMG_EXT) and not label.endswith('>'):
-                k = sum(1 for m in markers if m in b.decode('utf-8', errors='replace'))
-                if k: base[label] = k
+                txt = b.decode('utf-8', errors='replace'); got = {m for m in markers if m in txt}
+                if got: base[label] = got
     for label, b in blobs(t):
         n += 1; members += '!' in label
         if label.endswith('>'): hits.append(label); continue
         h = sha256(b); low = label.lower()
         if h in forbid: hits.append(label + ' (forbidden sha256)'); continue
-        if h == psha:
+        if h == psha:   # exactly one copy, at its path (review evidence must not carry the image bytes either)
             permitted_seen.append(label)
-            if label != ppath and not label.startswith('reviews/evidence/'): hits.append(label + ' (permitted image outside its path)')
+            if label != ppath: hits.append(label + ' (permitted image outside its path)')
             continue
         if h in allowed: continue
         if low.endswith('.json') and (b'"me-signals-iono-1"' in b or b'"me-signals-iono-2"' in b) and label not in payload_ok:
@@ -396,9 +400,11 @@ def check_activated(a):
                     if im.convert('RGB').tobytes() == permit.tobytes(): hits.append(label + ' (a re-encoded copy of the permitted image)')
         if markers and not low.endswith(IMG_EXT):
             txt = b.decode('utf-8', errors='replace')
-            k = sum(1 for m in markers if m in txt)
-            if k and k <= base.get(label, 0): pre_existing[label] = k
-            elif k: hits.append(label + f' (contains {k} private-correspondence marker(s); {base.get(label, 0)} in the base)')
+            got = {m for m in markers if m in txt}
+            if got:
+                new = got - base.get(label, set())
+                if new: hits.append(label + f' (contains {len(new)} private-correspondence marker(s) not at this path in the base; {len(got) - len(new)} pre-existing)')
+                else: pre_existing[label] = len(got)
     if ppath not in permitted_seen: problems.append('permitted image missing at ' + ppath)
     if hits: problems.append('not permitted: ' + ', '.join(hits))
     href = 'href="' + html.escape(url, quote=True) + '"'

@@ -59,6 +59,7 @@ ok('0b exactly one copy of the permitted image, at its path', JSON.stringify(A.p
 ok('0c the permitted image is the pinned WebP', sha256(fs.readFileSync(path.join(T, WEBP))) === WEBP_SHA && C.image[2] === WEBP_SHA);
 const ctl = (name, mut, re, extra) => { const d = path.join(TMP, 'c-' + name); execFileSync('cp', ['-r', T, d]); mut(d); const r = act(d, extra); ok('0d control: ' + name, re.test(r), r.slice(0, 300)); };
 ctl('a copy of the permitted image at another path is refused', d => fs.copyFileSync(path.join(d, WEBP), path.join(d, 'assets/extra.webp')), /permitted image outside its path/);
+ctl('a copy of the permitted image in review evidence is refused (exactly one copy, by the helper itself)', d => { fs.mkdirSync(path.join(d, 'reviews/evidence/x'), { recursive: true }); fs.copyFileSync(path.join(d, WEBP), path.join(d, 'reviews/evidence/x/copy.webp')); }, /reviews\/evidence\/x\/copy\.webp \(permitted image outside its path\)/);
 ctl('a re-encoded copy of the permitted image is refused', d => execFileSync('python3', ['-I', '-c', `from PIL import Image; Image.open(${JSON.stringify(path.join(d, WEBP))}).save(${JSON.stringify(path.join(d, 'assets/x.png'))})`]), /re-encoded copy of the permitted image/);
 ctl('an extra file in the ionosphere asset folder is refused', d => fs.writeFileSync(path.join(d, 'assets/signals/ionosphere/extra.json'), '{}'), /asset folder holds/);
 ctl('a forbidden hash anywhere is refused', d => fs.writeFileSync(path.join(d, 'reviews/x.bin'), 'not permitted'), /forbidden sha256/, ['--forbid-sha', sha256('not permitted')]);
@@ -68,6 +69,24 @@ ctl('the original source link removed from the Sources entry is refused', d => {
 ctl('an unreviewed provider link is refused', d => { const f = path.join(d, 'signals.html'); fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('</body>', '<a href="https://lgdc.uml.edu/ionoweb/other">x</a></body>')); }, /provider link not in the reviewed content/);
 { const pf = path.join(TMP, 'private-control.txt'); fs.writeFileSync(pf, 'A private line that must never be published, made up for this control only.\n');
   ctl('private-correspondence text inserted into a record is refused', d => fs.appendFileSync(path.join(d, 'STATUS.md'), '\nA private line that must never be published, made up for this control only.\n'), /private-correspondence marker/, ['--forbid-text-from', pf]); }
+// R2 (GPT preview review, 8 Dec): the baseline comparison is by the actual marker set per path or archive member, not by count.
+// Synthetic markers only (invented lines); the controls build a base and a candidate from copies of the tree.
+{ const MA = 'Synthetic marker A, an invented private line used only by this committed control.', MB = 'Synthetic marker B, a second invented private line used only by this control.';
+  const syn = path.join(TMP, 'synthetic-private.txt'); fs.writeFileSync(syn, MA + '\n' + MB + '\n');
+  const mk = (name, text, zipText) => { const d = path.join(TMP, 'r2-' + name); execFileSync('cp', ['-r', T, d]);
+    if (text) for (const [f, t] of Object.entries(text)) fs.writeFileSync(path.join(d, f), t);
+    if (zipText !== undefined) execFileSync('python3', ['-I', '-c', `import zipfile,sys;z=zipfile.ZipFile(sys.argv[1],'w');z.writestr('record.txt',sys.argv[2]);z.close()`, path.join(d, 'reviews/r2-control.zip'), zipText]);
+    return d; };
+  const synAct = (tree, base) => run(['check-activated', '--tree', tree, '--forbid-sha', ...FORBID, '--permit-pixels', path.join(T, WEBP), '--baseline-tree', base, '--forbid-text-from', syn]);
+  const B0 = mk('base', { 'reviews/r2-record.txt': 'record\n' + MA + '\n' }, 'record ' + MA);
+  const r2 = (name, d, re) => { const r = synAct(d, B0); ok('0n R2 control: ' + name, re.test(r), r.slice(0, 260)); };
+  r2('an unchanged pre-existing marker at the same path passes (reported as pre-existing, by count only)', mk('same', { 'reviews/r2-record.txt': 'record\n' + MA + '\n' }, 'record ' + MA), /"activated": true.*"reviews\/r2-record\.txt": 1/s);
+  r2('an added marker fails', mk('added', { 'reviews/r2-record.txt': 'record\n' + MA + '\n' + MB + '\n' }, 'record ' + MA), /r2-record\.txt \(contains 1 private-correspondence marker\(s\) not at this path in the base; 1 pre-existing\)/);
+  r2('a same-count replacement fails (the old count rule passed it)', mk('replaced', { 'reviews/r2-record.txt': 'record\n' + MB + '\n' }, 'record ' + MA), /r2-record\.txt \(contains 1 private-correspondence marker\(s\) not at this path in the base; 0 pre-existing\)/);
+  r2('the same marker at a new path fails', mk('newpath', { 'reviews/r2-record.txt': 'record\n' + MA + '\n', 'reviews/r2-other.txt': MA + '\n' }, 'record ' + MA), /r2-other\.txt \(contains 1/);
+  r2('a same-count replacement inside an archive member fails', mk('zip', { 'reviews/r2-record.txt': 'record\n' + MA + '\n' }, 'record ' + MB), /r2-control\.zip!record\.txt \(contains 1 private-correspondence marker\(s\) not at this path in the base; 0 pre-existing\)/);
+  /* reports carry paths and counts only; no marker text is printed */ }
+
 // reproducibility and the inverse
 const DIS = path.join(TMP, 'disabled'), RE = path.join(TMP, 'rebuilt');
 const KEY = (fs.readFileSync(path.join(T, 'signals.html'), 'utf8').match(/s\.src='signals-iono\.js\?v=([^']+)'/) || [])[1];
@@ -118,6 +137,8 @@ const BREAKS = {
   'no-source-link': ['html', 'href="' + SRC_URL.replace(/&/g, '&amp;') + '" target="_blank" rel="noopener">The original source page (LGDC)', 'href="#" target="_blank" rel="noopener">The original source page (LGDC)'],
   'credit-hidden-until-load': ['html', '<p class="io-ack" id="io-credit">', '<p class="io-ack" id="io-credit" hidden>'],
   'overview-broken': ['html', "s.src='signals-overview.js?v=", "s.src='signals-overview-x.js?v="],
+  'no-io-scroll': ['html', '#ionosphere .io-scroll{overflow-x:auto;max-width:100%}', ''],
+  'old-sm-scroll': ['html', '<div class="io-scroll" id="io-scroll">', '<div class="sm-scroll" id="io-scroll">'],
 };
 if (BREAK) { const bk = BREAKS[BREAK]; if (!bk) { console.log('unknown BREAK ' + BREAK); process.exit(2); }
   const [where, a, z] = bk; const src = where === 'js' ? JS : HTML; if (!src.includes(a)) { console.log(`BREAK ${BREAK} did not apply: ${a.slice(0, 70)}`); process.exit(2); }
@@ -127,8 +148,8 @@ const IMG = fs.readFileSync(path.join(T, WEBP)), OVJS = fs.readFileSync(path.joi
 // RGB pixels of the permitted image, decoded outside the browser (Pillow): the shown image must have exactly these
 const RGBSHA = sh('python3', ['-I', '-c', `import hashlib;from PIL import Image;print(hashlib.sha256(Image.open(${JSON.stringify(path.join(T, WEBP))}).convert('RGB').tobytes()).hexdigest())`]).trim();
 
-async function page() {
-  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1200, height: 900 } });
+async function page(vp = { width: 1200, height: 900 }) {
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: vp });
   const log = { mod: 0, img: 0, ov: 0, ext: [], other: [] }, errs = [];
   p.on('pageerror', e => errs.push(e.message));
   p.on('request', r => { const u = r.url(); if (!u.startsWith('http://localhost/')) log.ext.push(u); });
@@ -198,6 +219,26 @@ async function page() {
       while (n && (n === h || n.tagName !== 'H2')) { t += n.textContent + '\n'; if (n.querySelectorAll) links.push(...[...n.querySelectorAll('a')].map(a => a.getAttribute('href'))); n = n.nextElementSibling; } return { t, links }; });
     ok('1q Sources entry: acknowledgement verbatim, original source link, the permission and its limits stated, labels named', sx.t.includes(ACK) && sx.links.includes(SRC_URL) && /would need a separate request/.test(sx.t) && sx.t.includes(AUTO), sx.links);
   } finally { await b.close(); }
+  // R1 (GPT preview review, 8 Dec): the values table scrolls inside its own container; the page never widens.
+  const lay = p => p.evaluate(() => { const sc = document.getElementById('io-scroll'), tb = document.getElementById('io-table');
+    return { doc: document.documentElement.scrollWidth, vw: window.innerWidth, scW: sc.scrollWidth, scC: sc.clientWidth, ox: getComputedStyle(sc).overflowX, tbW: tb.getBoundingClientRect().width }; });
+  const reach = p => p.evaluate(() => { const sc = document.getElementById('io-scroll'); sc.scrollLeft = sc.scrollWidth;
+    const r = sc.getBoundingClientRect(), cells = [...document.querySelectorAll('#io-table tbody tr td:last-child, #io-table thead th:last-child')];
+    const vis = cells.every(c => { const q = c.getBoundingClientRect(); return q.right <= r.right + 1 && q.left >= r.left - 1; }); sc.scrollLeft = 0; return vis; });
+  { const { b: b2, p: p2, errs: e2 } = await page({ width: 390, height: 844 }); try {
+    await p2.evaluate(() => document.getElementById('ionosphere').scrollIntoView());
+    const c0 = await lay(p2); ok('1r 390 px, values closed: the page is no wider than the viewport', c0.doc <= c0.vw, c0);
+    await p2.click('#io-values summary'); const c1 = await lay(p2);
+    ok('1s 390 px, values open (image not loaded): page width stays within the viewport; the table scrolls in its own container', c1.doc <= c1.vw && c1.ox === 'auto' && c1.scW > c1.scC && c1.scC <= c1.vw, c1);
+    ok('1t 390 px: every value, unit and label stays reachable by scrolling the table (last column fully visible at the far end)', await reach(p2));
+    await p2.click('#io-open'); await p2.waitForFunction(() => window.__sgIonoState && window.__sgIonoState.state === 'ready', null, { timeout: 30000 });
+    const c2 = await lay(p2); ok('1u 390 px, image loaded and values open: page width still within the viewport', c2.doc <= c2.vw && c2.ox === 'auto', c2);
+    const rows = await p2.evaluate(() => [...document.querySelectorAll('#io-table tbody tr td:nth-child(2)')].map(td => td.textContent));
+    ok('1v 390 px: all ten values keep their label', rows.length === C.rows.length && rows.every(t => t.endsWith(`(${AUTO})`)), rows);
+    ok('1w 390 px: no page errors', e2.length === 0, e2); } finally { await b2.close(); } }
+  { const { b: b3, p: p3 } = await page(); try {
+    await p3.click('#io-values summary'); const d = await lay(p3);
+    ok('1x desktop 1200 px, values open: no page widening and the whole table fits without scrolling', d.doc <= d.vw && d.scW <= d.scC + 1, d); } finally { await b3.close(); } }
   console.log(`signals-iono-activated: ${pass} passed, ${fail} failed` + (BREAK ? ` (BREAK ${BREAK})` : ''));
   fs.rmSync(TMP, { recursive: true, force: true });
   process.exit(fail ? 1 : 0);
