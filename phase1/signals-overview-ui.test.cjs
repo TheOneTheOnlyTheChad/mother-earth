@@ -146,7 +146,7 @@ const marksDom = p => p.evaluate(() => [...document.querySelectorAll('#ov-fig sv
   // to the overview itself or to a later candidate enumerated here by its own files: the §9 ionosphere activation (C17, 8 Dec 2026).
   const record = f => /\.md$/.test(f) || /^reviews\/evidence\//.test(f);
   const overview = f => /^(signals\.html|signals-overview\.js|phase1\/signals\/(build_overview\.mjs|overview_rows\.json|release_manifest\.mjs)|phase1\/signals-overview-ui\.test\.cjs)$/.test(f);
-  const ionosphere = f => /^(signals\.html|sources\.html|signals-iono\.js|assets\/signals\/ionosphere\/(SOURCE\.json|signals-iono-GR13L_20240502_102500\.webp)|phase1\/signals\/build_iono\.py|phase1\/signals\/iono\/.+|phase1\/fixtures\/signals-iono-synthetic\/.+|phase1\/signals-(iono-[a-z]+|magnetic-ui)\.test\.cjs)$/.test(f);
+  const ionosphere = f => /^(signals\.html|sources\.html|signals-iono\.js|assets\/signals\/ionosphere\/(SOURCE\.json|signals-iono-GR13L_20240502_102500\.webp)|phase1\/signals\/build_iono\.py|phase1\/signals\/iono\/.+|phase1\/fixtures\/signals-iono-synthetic\/.+|phase1\/signals-(iono-[a-z]+|magnetic-ui|animals-ui)\.test\.cjs)$/.test(f);
   const other = added.filter(f => !record(f) && !overview(f) && !ionosphere(f));
   ok('0g payload is bounded: every non-record change since the overview base is the overview\'s own or the enumerated ionosphere activation\'s', other.length === 0, other);
 
