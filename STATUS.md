@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 8 Dec 2026
 
+## 8 Dec 09:41 UTC — **SIGNALS shared overview ("Timescales at a glance") live**
+- Chad: "Approve: merge and release Signals overview RC head `295330830de7c8c2684d54e3cc0408455390c9ef`, with manifest payload `19374f74f3179fbf2a3027361c2bb89b48476568`. Keep ionosphere disabled."
+- Merge `66d8d11` of `2953308` (tree = RC; base `bdcea3b`); deployed by 09:45:17. Pinned verifier `d7ddeecf…ba17` against manifest `5a24a022…11dc`: `manifest_ok` true, **159/159** (09:45:32–09:46:26; rerun 09:47:04–09:47:58, same result, all rows equal to the manifest).
+- Smoke: "Show the figure (about 13 KB)" → 4 panels, 66 marks, one module request; close/reopen with no new request; 13 section link targets present. Ionosphere paths 404. Hub read only: 0.6.25, the same four carried observations.
+- GPT's final RC review (PASS at `2953308`) filed unchanged (`504a141e…f54f`; zip `cf80f412…4a95`, MANIFEST 20/20). RC §7 wording corrected to name the merge head.
+- Record `reviews/2026-12-08-signals-overview-release-record.md`; checklist rev 94 (revs 92–93 on `signals-overview-assess`). Rollback: `git revert -m 1 66d8d11`. Baseline exception: `signals-overview-ui` 0g (RC-scope gate) fails by construction on main.
+- Private: the SANSA thank-you is filed in the Mac correspondence folder; no new email sent.
+
 ## 8 Dec (see commit time) — **SIGNALS PROGRAMME CLOSED OUT** (docs only; no served change)
 - GPT's G8 RC review (PASS 54/54; `25f774aa…66e3`, zip `a7872a29…3b2c` 28/28) and GPT's live G8 functional smoke (PASS; `44dba17d…e42b`, zip `74964306…6c56` 3/3) filed unchanged; hashes equal to the Mac originals (kept). Smoke added to the G8 release record; the 158/158 verifier stays Claude's; no GPT live smokes claimed for §11 or §12A.
 - Identities rechecked: RC `3c2d884`, payload `7c4280b`, merge `e73be90` (tree = RC), records `1b0eb06`; all 158 manifest paths equal on main; manifest `844683cb…0100`, verifier `64705db3…9d6a`; Claude's live run 05:34:21–05:35:12 SAST (03:34:21–03:35:12 UTC); hub 0.6.25 at 05:35:33 SAST.

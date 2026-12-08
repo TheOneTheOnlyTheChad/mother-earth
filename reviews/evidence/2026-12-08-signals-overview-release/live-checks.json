@@ -1,0 +1,74 @@
+{
+  "note": "Claude's live checks after the approved release of the SIGNALS shared overview (merge 66d8d1133477b6472eb469bf8f116708407e32f0 of RC head 295330830de7c8c2684d54e3cc0408455390c9ef; manifest payload 19374f74f3179fbf2a3027361c2bb89b48476568). Run in the Claude desktop built-in browser on the live site. Times UTC; SAST = UTC+2. Values below are as returned by the browser; the full 159-row verifier report is summarised by its digest and a row-by-row comparison against the live manifest made in the same page.",
+  "merge": {
+    "commit": "66d8d1133477b6472eb469bf8f116708407e32f0",
+    "parents": ["bdcea3b858a9c5d7cee23be4b5c52d14d464297d", "295330830de7c8c2684d54e3cc0408455390c9ef"],
+    "tree_equals_rc_head": true,
+    "pushed_utc": "2026-12-08T09:41:26Z"
+  },
+  "deployment": {
+    "before_utc": "2026-12-08T09:42:26.231Z",
+    "before": "signals-overview.js 404",
+    "detected_utc": "2026-12-08T09:45:17.362Z",
+    "detected": "signals-overview.js 200, sha256 fc0976d795f21924…"
+  },
+  "pins_fetched_live": [
+    {"path": "reviews/evidence/2026-12-08-signals-overview-rc-manifest.json", "status": 200, "bytes": 25833, "sha256_prefix": "5a24a022482fbd84"},
+    {"path": "reviews/evidence/2026-12-08-signals-overview-rc-live-verify.js", "status": 200, "bytes": 20264, "sha256": "d7ddeecfdabc60215534a6474575a2fd2334ca20ea65b1b3b7e21314ceb0ba17"},
+    {"path": "signals.html", "status": 200, "bytes": 100395, "sha256_prefix": "fcc2d11ca203ddcd"}
+  ],
+  "pinned_verifier_runs": [
+    {
+      "run": 1,
+      "how": "fetched from the live site, sha256 checked equal to d7ddeecf…ba17, then run unchanged and detached (indirect eval); result read back by polling",
+      "candidate": "19374f74f3179fbf2a3027361c2bb89b48476568",
+      "manifest_ok": true, "checked": 159, "ok": 159, "bad": [],
+      "started_sast": "2026/12/08, 11:45:32 SAST", "ended_sast": "2026/12/08, 11:46:26 SAST",
+      "overview_rows": [["signals.html", 100395, "fcc2d11ca203", true], ["signals-overview.js", 13312, "fc0976d795f2", true]],
+      "full_report_kept": false,
+      "why": "the tab was reloaded for the functional smoke before the full JSON was copied out; run 2 repeats it"
+    },
+    {
+      "run": 2,
+      "how": "same as run 1",
+      "candidate": "19374f74f3179fbf2a3027361c2bb89b48476568",
+      "manifest": "reviews/evidence/2026-12-08-signals-overview-rc-manifest.json",
+      "manifest_sha256": "5a24a022482fbd84dd393021f43f6b149d15d925e04983328b2f8ab79c3011dc",
+      "manifest_ok": true, "manifest_error": null, "checked": 159, "ok": 159, "bad": [],
+      "started_sast": "2026/12/08, 11:47:04 SAST", "ended_sast": "2026/12/08, 11:47:58 SAST",
+      "started_utc": "2026-12-08T09:47:04.558Z", "ended_utc": "2026-12-08T09:47:58.922Z",
+      "report_json_sha256": "86c0afa79e95bcb04388b83a25c4c452ac7027f2c16ea41849b2555617b18054",
+      "report_json_chars": 25489,
+      "rows_compared_with_live_manifest": 159,
+      "rows_mismatching_manifest_path_bytes_sha256": [],
+      "all_rows_http_200": true
+    }
+  ],
+  "ionosphere_still_disabled": [
+    {"path": "signals-iono.js", "status": 404},
+    {"path": "assets/signals/ionosphere/", "status": 404},
+    {"path": "assets/signals/ionosphere/signals-iono-GR13L_20240502_102500.webp", "status": 404},
+    {"page_resources_matching_iono": 0}
+  ],
+  "overview_smoke": {
+    "url": "signals.html?smoke=<time>#overview (fresh load with a query string)",
+    "idle_status": "Not loaded. The table below has every value; the figure loads only when you ask.",
+    "open_label": "Show the figure (about 13 KB)",
+    "static_table_rows": 41,
+    "after_open": {"status": "Shown: 66 marks in four panels. The table below has every value.", "figure_hidden": false, "panels": ["A", "B", "C", "D"], "marks": 66, "module_requests": 1},
+    "close_then_reopen": {"status_after_close": "Shown: 66 marks in four panels. The table below has every value.", "status_after_reopen": "Shown: 66 marks in four panels. The table below has every value.", "marks": 66, "extra_module_requests": 0},
+    "section_links": {"links": 82, "targets": ["#swell", "#sound", "#calls", "#seismic", "#infrasound", "#schumann", "#gw", "#radioastro", "#radio", "#em", "#spectral", "#solar", "#magnetic"], "targets_missing_on_page": []},
+    "loader_script_tag_with_integrity_in_dom_after_load": false,
+    "loader_note": "expected: the inline loader sets s.integrity='sha384-Omb7…g0' on the script it creates and removes the tag (drop()) after load; an SRI mismatch would fire onerror ('did not match its fingerprint'). The 'Shown' status therefore means the integrity check passed. After Shown the Open button is hidden, so the reopen step re-showed the drawn figure without a new request"
+  },
+  "hub_status_read_only": {
+    "read_sast": "2026/12/08, 11:46:54 SAST",
+    "now": "2026-12-08T09:47:05.270Z",
+    "collector_version": "0.6.25",
+    "not_ok": ["opensky-bbox down", "history:drifter-fixes down", "firms:recovery down", "ships down"],
+    "archive_pending": 0,
+    "archive_gaps": 0,
+    "last_batch": "id 939, hour 2026-12-08T08, opensky parked",
+    "action": "none; same four of the five carried observations as at G8"
+  }
+}

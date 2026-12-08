@@ -55,7 +55,8 @@
   - Other section suites: their modules and assets are unchanged.
 - **Carried limits:** Chromium only. No Safari, phones, VoiceOver, real bfcache or hidden lifecycle, slow network or compressed-transfer measurement (V1–V4). No GPT live smoke is claimed.
 
-## 7. Release plan (only on Chad's own Approve line naming `19374f7…`)
+## 7. Release plan (only on Chad's own Approve line naming ~~`19374f7…`~~ the RC head to merge, `295330830de7c8c2684d54e3cc0408455390c9ef`, and the manifest payload `19374f74f3179fbf2a3027361c2bb89b48476568`)
+*Corrected at close-out, 8 Dec, per GPT's final RC review §1. As first written this named only the payload, but the branch merged is the RC head. Chad's Approve line named both. Released as merge `66d8d11`: `reviews/2026-12-08-signals-overview-release-record.md`.*
 1. Merge `signals-overview-rc` into main with `--no-ff`. The merge tree must equal the RC head's tree; the served files are those of the candidate.
 2. Push; wait for Pages.
 3. Live: check the manifest sha first, then run the pinned verifier unchanged and detached. Pass = `manifest_ok` true and 159/159. Then check that the three ionosphere paths return 404, and read hub `/status` without changing anything.
