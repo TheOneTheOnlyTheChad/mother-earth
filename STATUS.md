@@ -2,6 +2,14 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 8 Dec 2026
+
+## 8 Dec 03:33 UTC — **SIGNALS 12B G8 wording fix live**
+- Chad: "Approve: release the SIGNALS 12B G8 wording fix from `signals-gw-g8` at `3c2d884f03274a53c724eff9284f8cf3988b349b`, using the reviewed 158-path manifest and pinned verifier. Keep ionosphere disabled; no hub changes."
+- Merge `e73be90` (tree = RC); deployed by 03:34:15. Pinned verifier: `manifest_ok` true, **158/158** (03:34:21–03:35:12).
+- 12B now says "about 43 KB" on the button, plus code "about 30 KB, so about 73 KB in all". Open: four requests, 73,378 B. Ionosphere paths 404. Hub read only: four of the five carried observations.
+- Record `reviews/2026-12-08-signals-gw-g8-release-record.md`; checklist rev 90. Rollback: `git revert -m 1 e73be90`. Next: Signals close-out.
+
 # 7 Dec 2026
 
 ## 7 Dec (see commit time) — **SIGNALS 12B G8 wording fix: release candidate for GPT's review** (not merged, not deployed)
