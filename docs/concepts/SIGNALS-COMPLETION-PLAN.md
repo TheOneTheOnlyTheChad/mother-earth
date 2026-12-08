@@ -1,6 +1,8 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 1, 8 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 1.1, 8 Dec 2026)
 
-Claude · docs only · for GPT's focused review. **Nothing is built, acquired, contacted, deleted or deployed in this step.**
+Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
+
+- **Rev 1.1** applies GPT's recheck corrections (`reviews/2026-12-08-signals-overview-rev2-recheck-gpt.md`, PASS for direction; filed unchanged): the C0 deliverable, the C5 dependency, new-scope labels and the meaning of R, active source searches for C11/C12/C14, C13's source, C16's scope, the records rule, attribution, and the polish RC contents.
 
 - **What it is:** the active plan for completing the Signals experience. `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md` (GPT rev 1) is **preserved unchanged** and stays the scientific authority. This plan sits beside it and supersedes only the "deferred / no programme selected" status in `reviews/2026-12-08-signals-programme-closeout.md`.
 - **Chad (8 Dec):** "the foundation is complete, but I want the fuller Signals experience contemplated by the spec. Useful extensions should now become an explicit completion programme."
@@ -27,14 +29,15 @@ Claude · docs only · for GPT's focused review. **Nothing is built, acquired, c
 | ☑ 12B G8 | Open wording fix | `e73be90` | `reviews/2026-12-08-signals-gw-g8-release-record.md` |
 
 - **Shared contract met:** one route; twelve labels; lazy panels; SOURCE.json and REGISTER records; pinned samples; no pollers; audio on user action only; historical data never shown as live.
-- **In-force served comparison:** the G8 158-path manifest (`844683cb…0100`), last verified 158/158 at 06:14:06–06:14:56 SAST, 8 Dec.
+- **In-force served comparison:** the G8 158-path manifest (`844683cb…0100`). **Claude's** full verification, 158/158 with `manifest_ok` true, ran at 06:14:06–06:14:56 SAST on 8 Dec.
 
 ## 2. Remaining outcomes
 **Readiness labels:**
-- **R** = can start from retained inputs, no download;
+- **R** = retained inputs permit the assessment without new acquisition. It does **not** mean the build is already scientifically cleared;
 - **A** = needs a docs-only assessment and a small announced download;
 - **B-ev** = blocked by evidence;
-- **B-acc** = blocked by access or rights (needs an account or provider contact, which is Chad's call);
+- **B-acc** = the particular route is blocked by access or rights (an account or provider contact, which is Chad's call);
+- **S** = an unassessed source search: docs-only, can be queued on Chad's go, and needs no external change;
 - **H** = held;
 - **X** = cancelled.
 
@@ -48,7 +51,7 @@ Each item lists:
 
 ### C0. Shared overview ("Timescales at a glance"): **R**
 - **Experience:** one place to see how the sections differ in frequency, observing band, cadence and duration, without implying links.
-- **Deliverable:** `docs/concepts/SIGNALS-OVERVIEW-PROPOSAL.md` rev 2 (this branch).
+- **Deliverable:** the implemented, reviewed overview on the page. `docs/concepts/SIGNALS-OVERVIEW-PROPOSAL.md` rev 2.1 is its specification; it is not the outcome.
 - **Source:** released metadata only.
 - **Dependencies:** none.
 - **Acceptance:** as in proposal §7.
@@ -77,7 +80,7 @@ Each item lists:
   - gaps are preserved;
   - no claim that a sample identifies material in the Cape Town scene.
 
-### C3. §8 Schumann long-term context: **R**
+### C3. §8 Schumann long-term context: **R** (newly proposed scope, beyond the first-chunk requirement)
 - **Experience:** how the mode-1 peak frequency varies by hour of day across years. This puts the February 2023 example in context.
 - **Deliverable:** a monthly × hour (UT) chart of mode-1 mean peak frequency, 1994–2014, labelled as long-term summaries and not a waveform.
 - **Source:** `_source-data/signals-schumann/NCK_f1_1994-2014.txt` (retained; 252 monthly rows × 24 hourly means), same Zenodo 13220677 v2.0, CC BY 4.0. A March 1996 example file is also retained.
@@ -102,7 +105,7 @@ Each item lists:
 - **Experience:** the same earthquake reaching a farther or nearer station later or earlier, which is the spec's "a second station can demonstrate different arrivals".
 - **Deliverable:** one more GSN BHZ hour for the Türkiye M7.8, reusing the §6 pipeline and player.
 - **Source:** EarthScope FDSN. **Downloads need authentication from 15 Dec 2026.** After that date, acquisition needs a free EarthScope account (Chad's). Before then, an anonymous download needs Chad's go **this week**.
-- **Dependencies:** C5 needs the shared seismic module changes to be isolated from C9.
+- **Dependencies:** shares the seismic module, the player and the build pipeline with C6 and with the F1a seismic fix (§4). Release them one at a time, rebasing each on the previous release, and never in one payload.
 - **Acceptance:**
   - sample and time cross-checks;
   - response provenance per station;
@@ -133,7 +136,7 @@ Each item lists:
   - masks kept;
   - honest band labels.
 
-### C8. §4 Soundscape context from NOAA's processed levels: **R**
+### C8. §4 Soundscape context from NOAA's processed levels: **R** (newly proposed; the spec lists a processed soundscape product as optional)
 - **Experience:** how the one-minute clip compares with that whole day at the station.
 - **Deliverable:** one day of NOAA's hybrid millidecade (HMD) levels for NRS11, 15 Nov 2020, with the clip's minute marked.
 - **Source:** `_source-data/signals-sound/NRS11_H5R6.1.5000_20201115_DAILY_MILLIDEC_MinRes_v3.csv` plus its metadata, retained. NOAA PAD open data policy.
@@ -142,7 +145,7 @@ Each item lists:
   - the 10–435 Hz calibration-check limit stated;
   - the processed product kept distinct from the recording.
 
-### C9. §7 Microbarom companion product: **A (optional)**
+### C9. §7 Microbarom companion product: **A** (optional, newly proposed scope)
 - **Experience:** IS26's ocean-generated microbaroms (about 0.2 Hz) beside the maw detections. This shows a physical coupling to ocean waves while keeping the media separate, as the spec requires.
 - **Deliverable:** the lower-microbarom product for the same station and days.
 - **Source:** BGR lower-microbarom product (doi:10.25928/bgrseis_mblf-ifsd), CC BY 4.0, by byte-range retrieval as before. Not retained.
@@ -155,29 +158,29 @@ Each item lists:
 - **Status:** the application was sent 3 Dec and is **awaiting the museum's reply. No permission is assumed.** This is separate from the released NOAA examples and is **not** a terrestrial source.
 - **Next step:** on a reply, record its terms, then do a docs-only assessment of the seven provisional cuts.
 
-### C11. §5 Terrestrial animal calls: **B-acc**
+### C11. §5 Terrestrial animal calls: **S** (Xeno-canto route: **B-acc**)
 - **Experience:** land animals beside the marine calls, so the section covers different ecological worlds.
-- **Blocker:** no verified source with recording-specific rights yet. Xeno-canto's pages and API were behind an automated-access challenge, and its key workflow is unverified. An account or key would be Chad's.
-- **Next step:** a docs-only assessment of candidate recordings with per-recording licences (CC BY or CC BY-SA, not ND or NC conflicts), through the browser pane with Chad at the challenge.
+- **State:** no verified source with recording-specific rights yet. The particular Xeno-canto route was behind an automated-access challenge, and its key workflow is unverified (an account or key would be Chad's). That route's failure does not mean every source is unavailable.
+- **Next step (active queue, on Chad's go):** a docs-only search of candidate recordings and their actual per-recording terms, through the browser pane with Chad at any challenge. Noncommercial licences that are compatible with this noncommercial project are acceptable; each recording's real terms are checked.
 
-### C12. §3 South African ocean data: **B-ev / B-acc**
+### C12. §3 South African ocean data: **S**
 - **Experience:** local relevance (Cape Town and Durban waters).
-- **Blocker:** no South African wave-spectrum source has been assessed. Candidate holders' rights and access are unknown and may need contact.
-- **Next step:** a docs-only source survey with no contact. The CDIP route stays parked.
+- **State:** no South African wave-spectrum source has been assessed yet; the rights and access of candidate holders are unknown.
+- **Next step (active queue, on Chad's go):** a docs-only source survey, with no contact. Any provider contact is a separate decision for Chad. The CDIP route stays parked.
 
-### C13. §11 Spectrum-reference view: **R (reference only)**
+### C13. §11 Spectrum-reference view: **A (reference only)**
 - **Experience:** where selected communication, navigation and science bands sit, with 1090 MHz in context.
 - **Deliverable:** a labelled reference chart of selected South African allocations from the ICASA 2026 plan (already read for §11). Allocation is shown as allocation: not measured reception, not exposure.
-- **Source:** ICASA 2026 plan, cited for §11; yearly recheck.
+- **Source:** the ICASA 2026 plan cited for §11. **No retained copy was found** (`_source-data/signals-radio/` holds only the capture script and field inventory), so the exact source document must be confirmed, and any read or download announced, before "no acquisition" is promised. Yearly recheck.
 - **Acceptance:**
   - every band traceable to the plan's table;
   - no receiver data.
 
 **Not in C13:** receiver metrics, IQ and waterfall stay **X / deferred**. The capture was cancelled, and the waterfall is a separate hardware project. An independent home setup is assessed only after 27 Dec, on Chad's go.
 
-### C14. §12A A resolved radio spectrum: **B-acc**
-- **Blocker:** the only ready-made MeerKAT spectra found (MALS DR3) state no licence. The spectral-index map is a fit, not a spectrum.
-- **Next step:** a docs-only search for a licensed, resolved radio spectrum (for example a 21 cm line spectrum with an explicit CC licence). Otherwise it stays deferred.
+### C14. §12A A resolved radio spectrum: **S** (MALS route: **B-acc**)
+- **State:** the only ready-made MeerKAT spectra found (MALS DR3) state no licence, which blocks that route. The spectral-index map is a fit, not a spectrum. One candidate's missing licence does not exclude every source.
+- **Next step (active queue, on Chad's go):** a docs-only search for a resolved radio spectrum with explicit, compatible terms.
 
 ### C15. §10 Solar radio, e-CALLISTO: **B-acc**
 - **Blocker:** the host asks to be contacted before any usage. No contact has been made; contact is Chad's call.
@@ -187,7 +190,7 @@ Each item lists:
   - the files carry no unit, and the paper labels amplitude as arbitrary units;
   - 157 of 1,029 rows are implausible;
   - the definition is unverified.
-- **Recommendation:** close as **not supportable from current evidence** unless the authors clarify it (contact only on Chad's go). C3 gives the meaningful extension instead.
+- **Recommendation:** close **this amplitude product** as not supportable from current evidence, unless the authors clarify it (contact only on Chad's go). That is not a finding that every Schumann amplitude observation is impossible; the definition and quality problem and this decision stay visible. C3 gives the meaningful extension instead.
 
 ### C17. §9 Ionosphere activation (N7): **H**
 - **Status:** held pending provider conditions. GIRO/LGDC replied 7 Dec. **SANSA has not replied, and there is no follow-up without Chad.**
@@ -197,10 +200,11 @@ Each item lists:
 | Phase | Items | Why |
 |---|---|---|
 | **1** | C0 overview; F1 user-facing fixes (§4 below) | Ready now; small; improves what is live |
-| **2** | C2 band overlays; C3 Schumann long-term; C8 soundscape context; C13 spectrum reference | Retained inputs, no download; each adds real depth to a released section |
+| **2** | C2 band overlays; C3 Schumann long-term; C8 soundscape context; C13 spectrum reference (after its source is confirmed) | Retained inputs, or an announced read for C13; each adds real depth to a released section |
 | **3** | C1 SUVI pairing; C4 directional swell; C5 second seismic station | Small announced downloads; complete each section's stated goal |
 | **4** | C7 Sentinel-2 (then radar); C9 microbaroms; C6 normal modes | Larger or optional |
-| **External** | C10, C11, C12, C14, C15, C16, C17 | Move only when evidence or access changes, each on Chad's go |
+| **Active source searches** (docs only, on Chad's go) | C11, C12, C14 | Searches can move now; each blocked route stays recorded |
+| **External** | C10, C15, C16, C17 | Move only when evidence, access or a reply changes, each on Chad's go |
 | **Verification track** | V1–V4 (§5 below) | Runs alongside, with Chad at the device |
 
 **Time-sensitive:** C5 and C6 cross EarthScope's 15 Dec authentication change. Either Chad gives a go for the anonymous download this week, or an account is needed later.
@@ -215,7 +219,7 @@ Each item lists:
   - **Fix:** a shorter caption at narrow widths, or a wrapped caption, keeping the meaning.
   - **Check:** a 390 px caption-fit test.
   - **Break:** `caption-clips`.
-- **Packaging:** F1a and F1b together form one small **`signals-polish` RC** (two module files; each module's suite plus its new checks; private-exclusion check). No other change rides along.
+- **Packaging:** F1a and F1b together form one small **`signals-polish` RC**: the two modules, their updated SRI and cache pins in `signals.html`, their tests and new checks, and the extended manifest. Tests cover a natural end for both audio variants, a cleared pool state, and the rendered 390 px caption (re-measured, not reused). The private-exclusion check runs. Nothing else rides along.
 
 ### Confirmed code hygiene (no user-visible effect)
 - **E14:** `S.pool` is not cleared by `clearView()`. Its use is guarded by `S.codes`, which is cleared, so this is retention only.
@@ -225,7 +229,7 @@ Each item lists:
 - `signals-radioastro-ui` 0b and `signals-animals-ui` 19b: whole-page growth gates measured against `origin/main` or old bases.
   - **Plan:** rebase each to its frozen integration base, or retire it as historical, in a tests-only change.
 - The two stale Animals tamper definitions, and the `animals-tab-ui` historical Signals pins (349/42).
-  - **Plan:** re-pin or retire, in Animals' own tests-only change, on Chad's go. Not tied to Signals RCs.
+  - **Plan:** characterise, then rebase to a frozen base, separate, or retire with a stated reason, in Animals' own tests-only change on Chad's go. Never repinned automatically until green. Not tied to Signals RCs.
 - `smoke-fixes` (S12): ten failed assertions before a harness timeout, identically on main.
   - **Plan:** characterise first. It may be a harness problem or a stale expectation.
 - X14 `nine-markers`: the mutation was detected, then the harness errored.
@@ -265,7 +269,7 @@ Results become disclosed scope. Nothing is claimed beyond what was run.
 ## 7. Release isolation
 - Each candidate branches from **current main** and carries **only its own payload**. No parked branch is merged into it: `animals-prep`, `sun-isois-proto`, `earth-from-space-*` and `cape-town-*` (see `reviews/2026-12-08-github-branch-inventory.md`).
 - **One public RC in flight at a time,** so the manifest chain stays linear. Docs-only assessments can run in parallel.
-- **Records-only commits** follow a release, never inside a payload.
+- **Records:** necessary pre-release provenance, REGISTER, the manifest, reviewed RC records and tests accompany the candidate. Post-release observations follow the release. Unrelated records and work stay out.
 
 ## 8. Branches (summary; detail in the inventory)
 - **Cleanup candidates for Chad:** seven merged Signals branches (ancestry proven), plus optionally one patch-equivalent Earth from Space docs branch. The earlier deletion refusal stands, and no other route is tried.

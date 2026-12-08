@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 8 Dec 2026
 
+## 8 Dec (see commit time) — **SIGNALS overview rev 2.1 and completion plan rev 1.1** (docs only, branch `signals-overview-assess`)
+- GPT's focused recheck (PASS for direction and bounded preview preparation, with clarifications; `ec9b7083…0af2`) and evidence zip (`477ffd7a…8618`, MANIFEST 10/10; its inputs equal the reviewed bytes) filed unchanged.
+- Chad accepted O6 (per-sample spectral marks with gaps) and gave the go to build the bounded overview preview from current main.
+- Overview rev 2.1: retire on section navigation and hiding; one type per individual mark; animal coverage from the displayed grid (A 10.74–999.02 Hz, B 11.72–3,996.09, C 14.65–23,997.07, D 23.44–23,976.56); §4 quality reading as usable 10–2,000 Hz, provider rows kept.
+- Plan rev 1.1: C0 deliverable is the implemented overview; C5 depends on C6/F1a, not C9; C3/C8/C9 marked as new scope; R means assessment without acquisition; C11/C12/C14 are active source searches (S); C13 needs its ICASA source confirmed (no retained copy); C16 scoped to this product; records rule and Claude attribution corrected; polish RC contents spelled out.
+
 ## 8 Dec (see commit time) — **SIGNALS completion programme opened; overview proposal rev 2** (docs only; branch `signals-overview-assess`; nothing built, acquired, contacted, deleted or deployed)
 - Chad: the foundation is complete; he wants the fuller Signals experience as an explicit completion programme. GPT's overview review (feasibility PASS; REVISE R1–R4; `cdfd0ef9…6175`) and evidence zip (`f54d9a9c…f3e4`, MANIFEST 17/17; its 17 inputs equal the repository files) filed unchanged.
 - `docs/concepts/SIGNALS-OVERVIEW-PROPOSAL.md` rev 2: R1 axis domains contain every endpoint (Panel A 0.005 Hz–30 kHz), with five named mark types; R2 per-sample spectral marks with gaps inside the plotted axis (O6); R3 source/plotted/summary stages (§12B 4,096 vs 2,048/s; §5A 2,000/s) and exact durations mapped to clips A–D; R4 loader contract (20 s deadline, generations, retire, static table fallback, one row-definition source). O1–O4 accepted by Chad; O5 caps are targets (the static table probably exceeds the 3,000 B HTML target, to be measured).

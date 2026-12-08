@@ -1,10 +1,11 @@
-# SIGNALS shared overview: frequencies, bands, cadences and durations (proposal rev 2, docs only)
+# SIGNALS shared overview: frequencies, bands, cadences and durations (proposal rev 2.1, docs only)
 
 8 Dec 2026 · Claude · for GPT's focused recheck. **Nothing is built, downloaded, merged or deployed.** Production still needs Chad's own `Approve:` line naming the exact candidate commit.
 
 - **Rev 2** corrects GPT's R1–R4 (`reviews/2026-12-08-signals-overview-proposal-review-gpt.md`, filed unchanged). It uses retained inputs only; GPT's 17 evidence inputs equal the repository files byte for byte.
 - **Chad (8 Dec):** O1–O4 as GPT recommends, with the review's qualifications. O5 caps are targets; the complete accessible design is measured before any cap is accepted.
-- Rev 1 is at `59f3f73`.
+- **Rev 2.1** applies GPT's recheck clarifications (`reviews/2026-12-08-signals-overview-rev2-recheck-gpt.md`, filed unchanged; no further docs-only review needed for them): retire on section navigation and hiding; one type per mark; animal coverage from the displayed grid; the §4 quality wording. **O6 accepted by Chad:** separate per-sample spectral marks with gaps.
+- Rev 1 is at `59f3f73`; rev 2 at `df16725`.
 
 ## 1. Basis
 - **Master spec rev 1 (unchanged):** "A shared overview may compare timescales on a logarithmic axis, retaining physical-family labels. Do not put unlike amplitudes on a shared strength scale." Carrier/band frequency, sampling rate, instrument bandwidth and event repetition must stay distinct. Equal frequency is not a physical connection.
@@ -38,7 +39,7 @@
 - **Caption:** "Frequencies, bands and times only. Bars that overlap or line up do not mean the phenomena are connected."
 
 ### Mark types (R1)
-Each row also carries a short text label naming its type. The types are told apart by shape and pattern, never by colour alone.
+**Each individual mark has exactly one type.** A row may hold several marks of different types, for example a coverage mark plus a feature mark, or several cadence stages. Each mark carries a short text label naming its type. The types are told apart by shape and pattern, never by colour alone.
 
 | Type | Meaning | Drawing |
 |---|---|---|
@@ -57,8 +58,8 @@ Each row also carries a short text label naming its type. The types are told apa
 | Row | Type | Values | Retained source |
 |---|---|---|---|
 | §3 Ocean swell | coverage | NDBC bands 2–47, **centres 0.0325–0.4850 Hz** (edges 0.030–0.495 Hz); periods 30.8–2.06 s | `swell/SOURCE.json` `.bands` |
-| §4 Underwater sound | coverage | spectrogram **12.2–1,999.5 Hz** (real bin edges). NOAA quality: good 0–2,000 Hz, unusable 0–10 Hz and 2,000–2,500 Hz | `sound/SOURCE.json` `.grid.freq_edges_Hz`, `.quality` |
-| §5 Animal calls (four rows, A–D) | coverage (thin), plus observed feature (approximate) | **A blue whale:** coverage to 1,000 Hz (2,000/s source); **~14–56 Hz**, with NOAA quality *Compromised* 20–50 Hz for this recorder. **B humpback:** coverage to 4,000 Hz; **~100–1,000 Hz**. **C midshipman:** coverage to 24 kHz; **~98 Hz hum, harmonics to ~500 Hz**. **D dolphins:** coverage to 24 kHz; **whistles ~4–17 kHz**. Features of these clips only; not species-wide bands or complete occupied bands | released `signals-animals.js` text; `docs/concepts/SIGNALS-SECTION5-ASSESSMENT-AND-PROPOSAL.md` §3; `animals/SOURCE.json` `.recordings.*` (rates, `.quality`) |
+| §4 Underwater sound | coverage | spectrogram **12.2–1,999.5 Hz** (real bin edges). NOAA's quality metadata lists 0–2,000 Hz as Good and, at its edges, 0–10 Hz and 2,000–2,500 Hz as Unusable; read together, **the usable interval is 10–2,000 Hz**. The provider rows are kept verbatim in the table | `sound/SOURCE.json` `.grid.freq_edges_Hz`, `.quality` |
+| §5 Animal calls (four rows, A–D) | coverage, plus observed feature (approximate) | **Coverage is the actual displayed spectrogram grid** on the shared 10 Hz–24 kHz axis, from each clip's row bins (edges = (bin ∓ ½) × Δf); the blank regions keep their released meaning. **A blue whale:** 10.74–999.02 Hz (1–24 kHz: not in the clip, 2,000/s source); feature **~14–56 Hz**; NOAA quality *Compromised* 20–50 Hz for this recorder. **B humpback:** 11.72–3,996.09 Hz (4–24 kHz: removed by the 8 kHz derivative); feature **~100–1,000 Hz**. **C midshipman:** 14.65–23,997.07 Hz; feature **~98 Hz hum, harmonics to ~500 Hz**. **D dolphins:** 23.44–23,976.56 Hz; feature **whistles ~4–17 kHz**. Features of these clips only; not species-wide bands or complete occupied bands | `animals/SOURCE.json` `.recordings.*.bands`, `.stft`, `.quality`; module row bins; released `signals-animals.js` text; `docs/concepts/SIGNALS-SECTION5-ASSESSMENT-AND-PROPOSAL.md` §3 |
 | §6 Seismic | processing | unity band **0.008–8 Hz**; transitions 0.004–0.008 and 8–9.5 Hz (text) | `seismic/SOURCE.json` `.processing.zones` |
 | §7 Infrasound | processing | product band **0.02–0.07 Hz** | `infrasound/SOURCE.json` (file `maw_20-70mHz`); released text |
 | §8 Schumann | observed feature, plus search range | observed peak extremes: mode 1 **7.725–8.042**, mode 2 **13.81–14.46**, mode 3 **19.33–20.07 Hz**. Search ranges 7–9, 13–15 and 19–21 Hz | `schumann/SOURCE.json` `.modes` |
@@ -72,7 +73,7 @@ Wavelength is primary for §1 and §2. Hz is converted by c = 299,792,458 m/s, w
 | §12A MeerKAT | nominal passband, plus a dot | receiver span **856–1,712 MHz**; nominal reference **1.284 GHz** | released text; `radioastro/SOURCE.json` `.product.title` |
 | §11 Human-made radio | reference | **1,090 MHz** (replies and ADS-B), **1,030 MHz** (interrogation) | released `#radio` text |
 | §1 Landsat 9 | nominal passband, one per band | B2 0.45–0.51, B3 0.53–0.59, B4 0.64–0.67, B5 0.85–0.88, B6 1.57–1.65, B7 2.11–2.29, B10 10.6–11.19 µm (26.8–666 THz) | released `signals-landsat.js` text; `landsat/SOURCE.json` `.views` |
-| §2 USGS spectra (O6) | coverage as plotted, one mark per sample, gaps preserved | **kaolinite** 0.2536–2.976 µm, gaps at 0.4091 and 0.835–0.843 µm (3 channels). **Hematite** 0.2536–2.976 µm inside the plotted 0.25–3.0 µm axis; one retained channel at 0.2481 µm lies below the plot. **Grass** 0.3051–2.976 µm, gaps at 0.4071–0.4111 and 2.848 µm (4 channels). In Hz: 100.7–1,182 THz (kaolinite, hematite) and 100.7–982.6 THz (grass) | `spectral/SOURCE.json` `.samples`; `usgs-splib07a-beck-3.json` (nulls) |
+| §2 USGS spectra (O6 accepted) | coverage as plotted, one mark per sample, each mark a set of **runs of consecutive valid channels**, so every missing channel interval is kept exactly (the line breaks between its valid neighbours) | **kaolinite** 0.2536–2.976 µm, gaps at 0.4091 and 0.835–0.843 µm (3 channels). **Hematite** 0.2536–2.976 µm inside the plotted 0.25–3.0 µm axis; one retained channel at 0.2481 µm lies below the plot. **Grass** 0.3051–2.976 µm, gaps at 0.4071–0.4111 and 2.848 µm (4 channels). In Hz: 100.7–1,182 THz (kaolinite, hematite) and 100.7–982.6 THz (grass) | `spectral/SOURCE.json` `.samples`; `usgs-splib07a-beck-3.json` (nulls) |
 | §10 GOES-18 XRS | nominal passband | XRS-A **0.05–0.4 nm** (7.5×10¹⁷–6.0×10¹⁸ Hz); XRS-B **0.1–0.8 nm** (3.75×10¹⁷–3.0×10¹⁸ Hz) | `solar/SOURCE.json` `.quantity.bands` |
 
 ### Panel C: sampling and summary interval (R3)
@@ -126,7 +127,7 @@ The contract reuses the reviewed §12A pattern (inline loader in `signals.html` 
   - The figure is revealed only if the generation is current and the deadline has not passed, so a late load is never revealed.
 - **Failure:** "The figure could not be shown (reason). The table below has every value." A Retry button starts a new generation.
 - **Retire:**
-  - closing the block while loading, or the page becoming hidden while loading: stop, and show nothing late;
+  - while loading, any of these retires the load and nothing is revealed late: closing the block; **navigating to a Signals section** (a hash change to anything other than `#overview`); the page becoming **hidden**;
   - `pagehide`: release;
   - `pageshow` from the back/forward cache: back to idle, showing the button and the table.
 - **Use:**
@@ -148,7 +149,7 @@ The contract reuses the reviewed §12A pattern (inline loader in `signals.html` 
 ## 7. Tests, each proved by a break
 - **Source values:** every row value equals its cited released field. Break `value-drift`.
 - **Axis containment:** every endpoint is inside its panel's domain, and the reciprocal secondary scales are correct and in order. Break `clip-domain`, which restores the 0.01 Hz lower limit.
-- **Mark semantics:** each row has exactly one declared type, and its label text matches. Break `type-swap`.
+- **Mark semantics:** each individual mark has exactly one declared type, and its label text matches; rows keep their combinations. Break `type-swap`.
 - **Spectral gaps:** per-sample marks keep their internal gaps and stay inside the plotted axis. Break `merge-gaps`.
 - **Cadence stage:** §12B shows a 4,096/s source and a 2,048/s plotted rate, and §5A is not shown at 4,000/s. Break `rate-substitution`.
 - **Duration mapping:** the §5 rows follow clip order A–D. Break `clip-swap`.
@@ -156,7 +157,7 @@ The contract reuses the reviewed §12A pattern (inline loader in `signals.html` 
 - **Scoped exclusion:** no ionosphere term inside the new block. The existing release-boundary private exclusion check stays as it is.
 - **Fallback:** with script blocked, the table, links and units are complete. Break `no-static-table`.
 - **Figure and table parity:** break `table-mismatch`.
-- **Lifecycle:** late reveal after the deadline is refused; closing while loading, pagehide, a double press and retry all behave. Breaks `late-reveal`, `double-load`, `no-retire`.
+- **Lifecycle:** late reveal after the deadline is refused; closing while loading, section navigation while loading, hiding while loading, pagehide, a double press and retry all behave. Breaks `late-reveal`, `double-load`, `no-retire-close`, `no-retire-nav`, `no-retire-hidden`.
 - **Existing suites:** `signals-ui` and a scoped `signals-nav` run, covering the new links and shared loader behaviour. The full 3,886-case suite runs only if shared navigation code changes.
 - **Release boundary:** the private ionosphere checks before any public RC.
 
@@ -173,7 +174,7 @@ The static table (about 30 rows, with units and links) is estimated at **4–6 K
 ## 9. Decisions
 - **O1–O4:** accepted by Chad as GPT recommends.
 - **O5:** targets only, as above.
-- **O6, new:** §2 drawn as separate per-sample marks with gaps, clipped to the plotted axis (recommended), or as one labelled envelope reading "gaps omitted; per-sample coverage differs".
+- **O6:** accepted by Chad (8 Dec): separate per-sample marks with gaps, inside the plotted axis.
 
 ## 10. Unchanged
 Ionosphere hold; cancelled receiver capture; accepted OpenSky pause; hub 0.6.25. No hub, Pi or travel work. The broader completion plan is a separate document (`docs/concepts/SIGNALS-COMPLETION-PLAN.md`), and the overview payload is kept separate from it.
