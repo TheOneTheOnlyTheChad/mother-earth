@@ -169,8 +169,9 @@ async function page() {
     ok('1g label key: marks quoting the program\'s numbers carry the label', C.marks.every((m, i) => !/\d+\.\d/.test(m[4]) || s0.key[i].includes(AUTO)), s0.key);
     // Open the ionogram
     await p.click('#io-open'); await p.waitForFunction(() => window.__sgIonoState && ['ready', 'failed'].includes(window.__sgIonoState.state), null, { timeout: 30000 });
-    const st = await p.evaluate(() => window.__sgIonoState.state);
-    ok('1h Open: ready, exactly the module and the permitted image', st === 'ready' && log.mod === 1 && log.img === 1 && log.imgPath === WEBP, [st, log]);
+    await p.waitForTimeout(400);   // let any second, unrequested open show itself
+    const st = await p.evaluate(() => [window.__sgIonoState.state, window.__sgIonoState.gen]);
+    ok('1h Open: ready in one generation, exactly the module and the permitted image', st[0] === 'ready' && st[1] === 1 && log.mod === 1 && log.img === 1 && log.imgPath === WEBP, [st, log]);
     const v = await p.evaluate(async () => { const img = document.getElementById('io-img'), svg = document.getElementById('io-svg'), cap = document.querySelector('#io-view figcaption');
       const cv = document.createElement('canvas'); cv.width = img.naturalWidth; cv.height = img.naturalHeight; const g = cv.getContext('2d', { colorSpace: 'srgb' }); g.drawImage(img, 0, 0);
       const d = g.getImageData(0, 0, cv.width, cv.height).data, rgb = new Uint8Array(cv.width * cv.height * 3); for (let i = 0, j = 0; i < d.length; i += 4) { rgb[j++] = d[i]; rgb[j++] = d[i + 1]; rgb[j++] = d[i + 2]; }
