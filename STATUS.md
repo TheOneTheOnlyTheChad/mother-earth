@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 8 Dec 2026
 
+## 8 Dec (see commit time) — **SIGNALS PROGRAMME CLOSED OUT** (docs only; no served change)
+- GPT's G8 RC review (PASS 54/54; `25f774aa…66e3`, zip `a7872a29…3b2c` 28/28) and GPT's live G8 functional smoke (PASS; `44dba17d…e42b`, zip `74964306…6c56` 3/3) filed unchanged; hashes equal to the Mac originals (kept). Smoke added to the G8 release record; the 158/158 verifier stays Claude's; no GPT live smokes claimed for §11 or §12A.
+- Identities rechecked: RC `3c2d884`, payload `7c4280b`, merge `e73be90` (tree = RC), records `1b0eb06`; all 158 manifest paths equal on main; manifest `844683cb…0100`, verifier `64705db3…9d6a`; Claude's live run 05:34:21–05:35:12 SAST (03:34:21–03:35:12 UTC); hub 0.6.25 at 05:35:33 SAST.
+- Every master-spec and checklist item reconciled (`reviews/2026-12-08-signals-programme-closeout.md`; checklist **rev 91**): G8 closed; §12A row corrected; ionosphere N7 deferred pending provider conditions; §11 receiver capture cancelled; **no next programme selected**.
+- Cleanup: Mac 80 files / 81,984,067 B removed after verification (unique files archived first, 7/7); GitHub branch deletion refused by the session safety check and honoured (seven merged Signals branches listed for Chad); two superseded Project docs removed (read first, kept in GitHub); container scratch cleared.
+- Handover `reviews/2026-12-08-signals-handover-after-programme-closeout.md` (Project `claude/HANDOVER-SIGNALS.md`).
+
 ## 8 Dec 03:33 UTC — **SIGNALS 12B G8 wording fix live**
 - Chad: "Approve: release the SIGNALS 12B G8 wording fix from `signals-gw-g8` at `3c2d884f03274a53c724eff9284f8cf3988b349b`, using the reviewed 158-path manifest and pinned verifier. Keep ionosphere disabled; no hub changes."
 - Merge `e73be90` (tree = RC); deployed by 03:34:15. Pinned verifier: `manifest_ok` true, **158/158** (03:34:21–03:35:12).
