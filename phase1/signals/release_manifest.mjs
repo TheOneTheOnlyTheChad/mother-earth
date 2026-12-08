@@ -10,7 +10,8 @@
  * (signals-gw-g8, 7 Dec 2026): names G8 in the note (a wording change to signals.html; no new path); nothing else changed. Shared
  * overview (signals-overview-rc, 8 Dec 2026): names the overview in the note (one new root file, signals-overview.js; signals.html changed);
  * nothing else changed. §9 ionosphere activation (signals-iono-activate, 8 Dec 2026): also covers assets/signals/ionosphere/ and names the
- * activation and the overview's added row in the note; nothing else changed. *
+ * activation and the overview's added row in the note; nothing else changed. F1 polish (signals-polish-rc, 8 Dec 2026): names F1 in the
+ * note (signals.html loader pins, signals-seismic.js, signals-schumann.js; no new path); nothing else changed (T2 stays separate). *
  *   node phase1/signals/release_manifest.mjs --base <in-force manifest> --out <new manifest> [--candidate <commit>] [--verifier <file>]
  *   node phase1/signals/release_manifest.mjs --base <in-force manifest> --out <new manifest> --check
  *
@@ -49,7 +50,7 @@ const changes = {
   removed: base.files.filter(f => !order.includes(f.path)).map(f => f.path),
 };
 const man = {
-  note: 'Served-file manifest for a SIGNALS release candidate (candidate commit below). Every path is fetched from the live site after an approved release and must match bytes and sha256 exactly. §9 ionosphere activation (signals-iono-activate): one permitted ionogram (GR13L, 2 May 2024 10:25 UT) as the new root module signals-iono.js and assets/signals/ionosphere/ (the pixel-identical WebP and SOURCE.json); signals.html (ionosphere section and loader; the overview\'s added §9 row, table and loader pin), sources.html (Sources entry) and signals-overview.js (rows and Panel B domain) changed',
+  note: 'Served-file manifest for a SIGNALS release candidate (candidate commit below). Every path is fetched from the live site after an approved release and must match bytes and sha256 exactly. F1 polish (signals-polish-rc): seismic natural-end status for both audio variants, Schumann axis caption fit and baseline, S.pool cleared on teardown; changes signals.html (two loader pins), signals-seismic.js and signals-schumann.js; no path added or removed.',
   site: base.site, candidate: CAND || null,
   base: { path: BASE, sha256: sha(fs.readFileSync(BASE)), files: base.files.length },
   root_page_files: roots.length, signals_data_files: landsat.length, changes, files,
