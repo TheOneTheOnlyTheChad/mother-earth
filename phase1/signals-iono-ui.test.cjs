@@ -9,6 +9,8 @@
  * decode; dimension check; one 15 s deadline; integrity failures terminal, network failures retryable; nothing partial shown;
  * labels drawn separately and switchable; no request to the provider's hosts; D9 budgets (first open 26,000 B, all new requested
  * bytes; static growth 14,000 B). The disabled side is phase1/signals-iono-disabled.test.cjs.
+ * Since 8 Dec 2026 (activation preview): on an activated HEAD the base is HEAD with the feature removed (build_iono.py disable); the
+ * GR13L activation itself is proved by phase1/signals-iono-activated.test.cjs.
  * BREAK=<name> edits the enabled export's module (loader SRI restamped); the edit must apply (else exit 2) and the suite must fail. */
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), crypto = require('crypto'), os = require('os');
 const { execFileSync } = require('child_process');
@@ -18,8 +20,13 @@ const SYNTH = !process.env.IONO_PAYLOAD;
 const C = JSON.parse(fs.readFileSync(path.join(PAYLOAD, 'content.json'), 'utf8'));
 const BUDGET = { firstOpen: 26000, staticGrowth: 14000 };
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex'), sri = t => 'sha384-' + crypto.createHash('sha384').update(t).digest('base64');
-const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'iono-ui-')), BASE = path.join(TMP, 'base'), EN = path.join(TMP, 'enabled');
-fs.mkdirSync(BASE); execFileSync('sh', ['-c', `git -C "${ROOT}" archive HEAD | tar -x -C "${BASE}"`]);
+const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'iono-ui-')), HEADX = path.join(TMP, 'head'), BASE = path.join(TMP, 'base'), EN = path.join(TMP, 'enabled');
+fs.mkdirSync(HEADX); execFileSync('sh', ['-c', `git -C "${ROOT}" archive HEAD | tar -x -C "${HEADX}"`]);
+// Since the activation (8 Dec 2026) HEAD may already carry the GR13L feature: the base is then HEAD with it removed by the builder's
+// own inverse (build_iono.py disable), so this lifecycle suite keeps building the synthetic fixture onto a feature-free page.
+const ACTIVATED = fs.existsSync(path.join(HEADX, 'signals-iono.js'));
+if (ACTIVATED) execFileSync('python3', ['-I', path.join(ROOT, 'phase1/signals/build_iono.py'), 'disable', '--tree', HEADX, '--payload', path.join(HEADX, 'phase1/signals/iono/gr13l'), '--out', BASE]);
+else fs.renameSync(HEADX, BASE);
 for (const f of ['phase1/signals/build_iono.py', 'phase1/signals/iono/signals-iono.src.js', 'phase1/signals/iono/section.tpl.html', 'phase1/signals/iono/loader.tpl.html'])
   { fs.mkdirSync(path.dirname(path.join(BASE, f)), { recursive: true }); fs.copyFileSync(path.join(ROOT, f), path.join(BASE, f)); }   // the working tree's tooling under test
 const BUILD = JSON.parse(execFileSync('python3', ['-I', path.join(BASE, 'phase1/signals/build_iono.py'), 'enable', '--tree', BASE, '--payload', PAYLOAD, '--out', EN, '--key', '202612061000']).toString().trim().split('\n').pop());
@@ -107,7 +114,7 @@ const ui = p => p.evaluate(() => ({ btnHidden: document.getElementById('io-open'
       cat: [...document.querySelectorAll('.sg-cat li, li')].map(l => l.textContent).find(t => /^9\.\s/.test(t.trim())) || '' }));
     ok('1b six explanation steps and a description in words, before any load', st.steps === 6 && st.words.length > 60, st);
     ok('1c static label key equals the payload marks (number, kind, text)', JSON.stringify(st.key.map(([n, t]) => [n, t])) === JSON.stringify(C.marks.map(m => [m[0], (m[3] === 'obs' ? 'observed echoes: ' : 'drawn by ARTIST (derived): ') + m[4]])), st.key);
-    ok('1d static values table equals the payload rows, each with its kind', JSON.stringify(st.rows) === JSON.stringify(C.rows), st.rows);
+    ok('1d static values table equals the payload rows, each value labelled autoscaled — not manually verified, with its kind', JSON.stringify(st.rows) === JSON.stringify(C.rows.map(([a, v, k]) => [a, v + ' (autoscaled — not manually verified)', k])), st.rows);
     ok('1e credit and alt text from the payload', st.credit.includes(C.credit_html.replace(/<[^>]+>/g, '').slice(0, 40)) && st.alt === C.alt);
     ok('1f catalogue entry 9 names the ionosphere example', st.cat.includes(C.catalogue_state), st.cat);
     await p.click('#io-open'); await settle(p); const s = await St(p);

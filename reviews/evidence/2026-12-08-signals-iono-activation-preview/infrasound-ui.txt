@@ -1,0 +1,3 @@
+measured: module 17652 data 1742 first open 19394 | D9: module 14000 (estimate) OVER by 3652; first open 17000 OVER by 2394
+signals-infrasound-ui: 122 passed, 0 failed
+exit 0

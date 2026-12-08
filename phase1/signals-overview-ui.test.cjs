@@ -19,7 +19,7 @@ if (BBREAKS[BREAK]) { const bp = path.join(TMP, 'phase1/signals/build_overview.m
   if (!src.includes(a)) { console.log(`BREAK ${BREAK} did not apply`); process.exit(2); }
   fs.writeFileSync(bp, src.replace(a, z)); execFileSync('node', [bp, '--write', '202612081100'], { stdio: 'pipe' }); console.log('BREAK applied (builder, outputs regenerated): ' + BREAK); }
 const sri = t => 'sha384-' + crypto.createHash('sha384').update(t).digest('base64');
-const C = 299792458, CAPS = { module: 13500, growth: 16000, css: 0 } /* caps accepted by Chad, 8 Dec */, TARGETS = { module: 12000, growth: 3000, css: 600 };
+const C = 299792458, CAPS = { module: 13500, growth: 16500, css: 0 } /* caps accepted by Chad, 8 Dec; growth 16,000 -> 16,500 B when the §9 ionosphere row was added (Chad, 8 Dec) */, TARGETS = { module: 12000, growth: 3000, css: 600 };
 let pass = 0, fail = 0; const ok = (name, cond, info) => { if (cond) pass++; else { fail++; console.log('FAIL', name, info !== undefined ? JSON.stringify(info).slice(0, 500) : ''); } };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const near = (a, b, rel = 1e-6) => Math.abs(a - b) <= rel * Math.max(Math.abs(a), Math.abs(b), 1e-30);
@@ -76,6 +76,8 @@ const EXPECT = [   // [panel, section number, label prefix, [[type, a, b], ...]]
   ['A', '§12B', 'Grav', [['proc', 35, 350], ['feat', 35, 150]]],
   ['B', '§12A', 'MeerKAT', [['pass', 856e6, 1712e6], ['pass', 1.284e9, 1.284e9]]],
   ['B', '§11', 'Human', [['ref', 1030e6, 1030e6], ['ref', 1090e6, 1090e6]]],
+  // §9 ionosphere (8 Dec 2026): recomputed from the committed payload's own text (the section's source), not from the page
+  ['B', '§9', 'Ionosonde', [['cov', ...(() => { const t = J('phase1/signals/iono/gr13l/content.json').intro_html.match(/transmitted, in megahertz \(MHz\), from about ([\d.]+) to ([\d.]+) MHz/); return [t[1] * 1e6, t[2] * 1e6]; })()]]],
   ['B', '§1', 'Landsat', [[0.45, 0.51], [0.53, 0.59], [0.64, 0.67], [0.85, 0.88], [1.57, 1.65], [2.11, 2.29], [10.6, 11.19]].map(([a, b]) => ['pass', C / (b * 1e-6), C / (a * 1e-6)])],
   ...[['Kaolinite', 'kaolinite'], ['Hematite', 'hematite'], ['Lawn', 'grass']].map(([l, k]) => ['B', '§2', l, spectralRuns(k).map(([a, b]) => ['cov', C / (b * 1e-6), C / (a * 1e-6)])]),
   ['B', '§10', 'GOES', [['pass', C / 0.4e-9, C / 0.05e-9], ['pass', C / 0.8e-9, C / 0.1e-9]]],
@@ -90,7 +92,9 @@ const EXPECT = [   // [panel, section number, label prefix, [[type, a, b], ...]]
   ['D', '§4', 'Under', [['span', 60, 60]]], ['D', '§6', 'Seis', [['span', 3600, 3600]]], ['D', '§10', 'GOES', [['span', 14400, 14400]]],
   ['D', '§7', 'Infra', [['span', 259200, 259200]]], ['D', '§9', 'Magn', [['span', 259140, 259140]]],
   ['D', '§3', 'Ocean', [['span', 603000, 603000]]], ['D', '§8', 'Schu', [['span', (shD.n - 1) * 1800, (shD.n - 1) * 1800]]]];
-const DOMAIN = { A: [0.005, 30000], B: [5e8, 1e19], C: [1e-5, 1e4], D: [0.1, 2e6] };
+const DOMAIN = { A: [0.005, 30000], B: [1e6, 1e19], C: [1e-5, 1e4], D: [0.1, 2e6] };   // B from 1 MHz since the ionosphere row (8 Dec 2026)
+const NROWS = 42, NMARKS = 67;   // 41 released rows and 66 marks, plus the §9 ionosphere row (one mark), 8 Dec 2026
+const secOf = l => /^§9 Ionosonde/.test(l) ? 'ionosphere' : SECTION[l.split(' ')[0]];
 const SECTION = { '§1': 'em', '§2': 'spectral', '§3': 'swell', '§4': 'sound', '§5': 'calls', '§6': 'seismic', '§7': 'infrasound', '§8': 'schumann', '§9': 'magnetic', '§10': 'solar', '§11': 'radio', '§12A': 'radioastro', '§12B': 'gw' };
 
 async function page(opts = {}) {
@@ -129,26 +133,47 @@ const marksDom = p => p.evaluate(() => [...document.querySelectorAll('#ov-fig sv
   ok('0a builder check: rows, module constant, static table and SRI agree (committed files)', (() => { try { execFileSync('node', [path.join(TMP, 'phase1/signals/build_overview.mjs'), '--check'], { stdio: 'pipe' }); return true; } catch (e) { return false; } })());
   ok('0b committed loader SRI matches the committed module', HTML_COMMITTED.includes(`integrity='${sri(MOD_COMMITTED)}'`));
   const base = { html: execFileSync('git', ['-C', ROOT, 'show', `${BASE_REF}:signals.html`]).length, css: execFileSync('git', ['-C', ROOT, 'show', `${BASE_REF}:signals.css`]).length };
-  const sizes = { module: Buffer.byteLength(MOD_COMMITTED), growth: Buffer.byteLength(HTML_COMMITTED) - base.html, css: Buffer.byteLength(rd('signals.css')) - base.css };
+  // Since the §9 ionosphere activation (8 Dec 2026) signals.html also carries that separately reviewed feature: the overview's own growth
+  // is measured on the page with the feature removed by its builder's exact inverse (build_iono.py disable), not on the whole file.
+  const HTML_OWN = fs.existsSync(path.join(TMP, 'signals-iono.js')) ? (() => { const o = path.join(os.tmpdir(), 'ov-own-' + process.pid); fs.rmSync(o, { recursive: true, force: true });
+    execFileSync('python3', ['-I', path.join(TMP, 'phase1/signals/build_iono.py'), 'disable', '--keep-overview', '--tree', TMP, '--payload', path.join(TMP, 'phase1/signals/iono/gr13l'), '--out', o]);   // the overview's own §9 row stays counted here
+    const h = fs.readFileSync(path.join(o, 'signals.html'), 'utf8'); fs.rmSync(o, { recursive: true, force: true }); return h; })() : HTML_COMMITTED;
+  const sizes = { module: Buffer.byteLength(MOD_COMMITTED), growth: Buffer.byteLength(HTML_OWN) - base.html, css: Buffer.byteLength(rd('signals.css')) - base.css };
   ok(`0c module ≤ ${CAPS.module} B (cap accepted by Chad; earlier target ${TARGETS.module})`, sizes.module <= CAPS.module, sizes.module);
   ok(`0d signals.html growth vs frozen base ≤ ${CAPS.growth} B (cap accepted by Chad; earlier target ${TARGETS.growth})`, sizes.growth > 0 && sizes.growth <= CAPS.growth, sizes.growth);
   ok('0e signals.css unchanged', sizes.css === CAPS.css, sizes.css);
   ok('0f module makes no request of its own and names no host', !/fetch\(|XMLHttpRequest|import\(|https?:\/\//.test(MOD_COMMITTED.replace('http://www.w3.org/2000/svg', '')));
   const ol = HTML.match(/Show the figure \(about (\d+) KB\)/);
   ok('0h the Open button states the module size it loads (whole decimal KB, from measured bytes)', ol && +ol[1] === Math.round(Buffer.byteLength(MOD) / 1000), [ol && ol[1], Buffer.byteLength(MOD)]);
-  const added = execFileSync('git', ['-C', ROOT, 'diff', '--name-only', BASE_REF, 'HEAD']).toString().trim().split('\n').sort();
-  ok('0g payload is bounded: only the overview files, its records and its release records (REGISTER, manifest script, RC evidence)', added.every(f => /^(signals\.html|signals-overview\.js|REGISTER\.md|phase1\/signals\/(build_overview\.mjs|overview_rows\.json|release_manifest\.mjs)|reviews\/2026-12-08-signals-overview-(preview-r1-recheck-gpt|rc)\.md|reviews\/evidence\/2026-12-08-signals-overview-(preview-r1-recheck-gpt\/.*|rc-manifest\.json|rc-live-verify\.js|rc\/.*)|phase1\/signals-overview-ui\.test\.cjs|reviews\/2026-12-08-signals-overview-(ui-preview(-r1)?|preview-review-gpt)\.md|reviews\/evidence\/2026-12-08-signals-overview-(ui-preview(-r1)?|preview-review-gpt)\/.*)$/.test(f)), added);
+  // 0i (8 Dec 2026): the released overview content is preserved: the rows of the overview release, unchanged and in order, plus only the §9 ionosphere row
+  { const rel = JSON.parse(execFileSync('git', ['-C', ROOT, 'show', '66d8d1133477b6472eb469bf8f116708407e32f0:phase1/signals/overview_rows.json']).toString()), now = J('phase1/signals/overview_rows.json');
+    const rest = now.filter(r => r.sec !== 'ionosphere'), added = now.filter(r => r.sec === 'ionosphere');
+    ok('0i the 41 released rows are preserved exactly and in order; the only addition is the one §9 ionosphere row (Panel B)', JSON.stringify(rest) === JSON.stringify(rel) && rel.length === 41 && added.length === 1 && added[0].p === 'B', [rel.length, now.length]); }
+  const added = execFileSync('git', ['-C', ROOT, 'diff', '--name-only', BASE_REF, 'HEAD']).toString().trim().split('\n').filter(Boolean).sort();
+  // Records (Markdown anywhere, review evidence) change no served or tooling bytes. Every other change since the overview's base must belong
+  // to the overview itself or to a later candidate enumerated here by its own files: the §9 ionosphere activation (C17, 8 Dec 2026).
+  const record = f => /\.md$/.test(f) || /^reviews\/evidence\//.test(f);
+  const overview = f => /^(signals\.html|signals-overview\.js|phase1\/signals\/(build_overview\.mjs|overview_rows\.json|release_manifest\.mjs)|phase1\/signals-overview-ui\.test\.cjs)$/.test(f);
+  const ionosphere = f => /^(signals\.html|sources\.html|signals-iono\.js|assets\/signals\/ionosphere\/(SOURCE\.json|signals-iono-GR13L_20240502_102500\.webp)|phase1\/signals\/build_iono\.py|phase1\/signals\/iono\/.+|phase1\/fixtures\/signals-iono-synthetic\/.+|phase1\/signals-(iono-[a-z]+|magnetic-ui|animals-ui)\.test\.cjs)$/.test(f);
+  const other = added.filter(f => !record(f) && !overview(f) && !ionosphere(f));
+  ok('0g payload is bounded: every non-record change since the overview base is the overview\'s own or the enumerated ionosphere activation\'s', other.length === 0, other);
 
   // 1. static: JavaScript off; table complete; links; scoped exclusion
   { const { b, p, log } = await page({ js: false });
     const t = await p.evaluate(() => { const o = document.getElementById('overview'); const rows = [...o.querySelectorAll('table.ov-table tbody tr')].filter(r => r.querySelector('th[scope=row]'));
       return { n: rows.length, links: rows.map(r => r.querySelector('a')?.getAttribute('href')), ids: [...document.querySelectorAll('section[id]')].map(s => s.id), text: o.textContent, html: o.innerHTML,
         cells: rows.map(r => [r.querySelector('a')?.textContent, r.cells[1].innerHTML.split('<br>').length, r.cells[1].textContent]) }; });
-    ok('1a with JavaScript off, the static table has all 41 rows', t.n === 41, t.n);
-    ok('1b every row links to an existing section', t.links.length === 41 && t.links.every(h => h && t.ids.includes(h.slice(1))), t.links);
+    ok(`1a with JavaScript off, the static table has all ${NROWS} rows`, t.n === NROWS, t.n);
+    ok('1b every row links to an existing section', t.links.length === NROWS && t.links.every(h => h && t.ids.includes(h.slice(1))), t.links);
     ok('1c units and the caption are present', /\(Hz\)/.test(t.text) && /\(s\)/.test(t.text) && /Bars that overlap or line up do not mean the phenomena are connected/.test(t.text));
     ok('1d nothing fetched with JavaScript off', log.mod === 0);
-    ok('1e no ionosphere term inside the new block', !/iono/i.test(t.html));
+    // since 8 Dec 2026 the ionosphere has exactly one row; the term must not appear anywhere else in the block
+    const ioRows = t.cells.filter(c => /iono/i.test(c[0] + c[2]));
+    ok('1e the ionosphere appears only in its own row (one row, linking to #ionosphere); nowhere else in the block', ioRows.length === 1 && /^§9 Ionosonde/.test(ioRows[0][0])
+      && t.links.filter(h => h === '#ionosphere').length === 1 && !/iono/i.test(t.html.replace(/<tr><th scope="row"><a href="#ionosphere">[\s\S]*?<\/tr>/, '')), ioRows.map(c => c[0]));
+    const io = t.cells.find(c => /^§9 Ionosonde/.test(c[0] || ''));
+    ok('1e2 the ionosphere row states what it is and what it is not: transmitted-frequency axis, approximate, one sounding, no cadence or record length', !!io
+      && /coverage \(approximate\): transmitted-frequency axis of the chart, 1\.5–16 MHz \(one sounding; no cadence or record length is shown\)/.test(io[2]), io && io[2]);
     const exp = EXPECT.map(e => [e[1], e[3].length]);
     ok('1f table rows follow the expected sections and mark counts (figure/table parity)', JSON.stringify(t.cells.map(c => [c[0].split(' ')[0], c[1]])) === JSON.stringify(exp), t.cells.map(c => [c[0], c[1]]));
     const need = ['spectrogram 12.2–1999.5 Hz', 'so usable 10–2,000 Hz', 'displayed grid 10.74–999.02 Hz', '1–24 kHz not in the clip', '0.2536–0.4071 µm', '0.4111–0.828 µm', '0.851–2.976 µm',
@@ -167,10 +192,10 @@ const marksDom = p => p.evaluate(() => [...document.querySelectorAll('#ov-fig sv
   // 2. Open: one request; figure; values, types, domains, gaps, stages, durations
   { const { b, p, log, errs } = await page(); await openBox(p);
     const before = log.reqs.length; await press(p); await waitShown(p);
-    ok('2a Open shows four panels', await shown(p) && /^Shown: 66 marks in four panels/.test(await status(p)), await status(p));
+    ok('2a Open shows four panels', await shown(p) && new RegExp(`^Shown: ${NMARKS} marks in four panels`).test(await status(p)), await status(p));
     const nr = log.reqs.slice(before); ok('2b exactly one request (the module); no external hosts', nr.length === 1 && /signals-overview\.js\?v=\d{12}$/.test(nr[0]) && log.ext.length === 0, [nr, log.ext]);
     const D = await marksDom(p), rows = D.flatMap(x => x.rows.map(r => ({ ...r, panel: x.panel })));
-    ok('2c 41 rows drawn, each label linking to its section', rows.length === 41 && rows.every(r => r.href === '#' + SECTION[r.label.split(' ')[0]]), rows.map(r => [r.label, r.href]));
+    ok(`2c ${NROWS} rows drawn, each label linking to its section`, rows.length === NROWS && rows.every(r => r.href === '#' + secOf(r.label)), rows.map(r => [r.label, r.href]));
     let bad = [];
     EXPECT.forEach(([pp, n, l, marks], i) => { const r = rows[i]; if (!r || r.panel !== pp || r.label.split(' ')[0] !== n || !r.label.split(' ').slice(1).join(' ').startsWith(l)) { bad.push(['row', i, r && r.label]); return; }
       if (r.m.length !== marks.length) { bad.push(['count', r.label, r.m.length, marks.length]); return; }
@@ -196,8 +221,8 @@ const marksDom = p => p.evaluate(() => [...document.querySelectorAll('#ov-fig sv
     ok('2j §5 durations map to clips A–D in order', d5.length === 4 && ['A', 'B', 'C', 'D'].every((k, i) => d5[i][0] === k && near(d5[i][1], an[k].audio.seconds, 2e-6)), d5);
     ok('2k no page errors', errs.length === 0, errs);
     const coll = await p.evaluate(collisions); ok('2l no two axis or tick labels overlap or sit closer than 4 px at 1200 px (named day/week ticks included)', coll.length === 0, coll.slice(0, 4));
-    const ap = await p.evaluate(() => [...document.querySelectorAll('#ov-fig g.ov-mk title')].filter(x => /\(approximate\)$/.test(x.textContent)).length);
-    ok('2m the five approximate features are marked approximate in the figure', ap === 5, ap);
+    const ap = await p.evaluate(() => [...document.querySelectorAll('#ov-fig g.ov-mk')].filter(g => /\(approximate\)$/.test(g.querySelector('title').textContent)).map(g => g.dataset.type));
+    ok('2m the five approximate features and the one approximate ionosphere coverage (8 Dec 2026) are marked approximate in the figure', ap.filter(t => t === 'feat').length === 5 && ap.filter(t => t === 'cov').length === 1 && ap.length === 6, ap);
     await b.close(); }
 
   // 3. lifecycle: double press, close/navigate/hide while loading, late reveal, failures, retry, pagehide
@@ -239,7 +264,7 @@ const marksDom = p => p.evaluate(() => [...document.querySelectorAll('#ov-fig sv
   { const { b, p } = await page(); await openBox(p); await press(p); await waitShown(p);
     const r = await p.evaluate(() => { const ln = [...document.querySelectorAll('#ov-fig svg a')]; ln[0].focus(); return { n: ln.length, focus: document.activeElement === ln[0], href: ln[0].getAttribute('href'),
       wide: [...document.querySelectorAll('#ov-fig svg')].every(s => { const vb = s.viewBox.baseVal; return [...s.querySelectorAll('text')].every(t => { const bb = t.getBBox(); return bb.x >= -0.5 && bb.x + bb.width <= vb.width + 0.5; }); }) }; });
-    ok('4d figure links are keyboard-focusable and real links; no text outside its panel at 1200 px', r.n === 41 && r.focus && r.href === '#swell' && r.wide, r); await b.close(); }
+    ok('4d figure links are keyboard-focusable and real links; no text outside its panel at 1200 px', r.n === NROWS && r.focus && r.href === '#swell' && r.wide, r); await b.close(); }
 
   const measured = `module ${sizes.module} B (accepted cap ${CAPS.module}; earlier target ${TARGETS.module}); signals.html growth ${sizes.growth} B vs ${BASE_REF.slice(0, 7)} (accepted cap ${CAPS.growth}; earlier target ${TARGETS.growth}); signals.css growth ${sizes.css} B; first Open = module only`;
   console.log('measured: ' + measured);

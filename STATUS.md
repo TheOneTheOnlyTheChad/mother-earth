@@ -4,13 +4,61 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 8 Dec 2026
 
+## 8 Dec (see commit time) — **SIGNALS §9 ionosphere activation (with the overview row): release candidate for GPT's final review** (branch `signals-iono-activate`; not merged, not deployed)
+- Chad: overview growth cap 16,500 B accepted. GPT's r2 recheck PASS at `6fe0cb1`, filed unchanged (`5fc1a0d8…7698`; zip `f3d08af9…113b`, MANIFEST 32/32). The single cap constant was updated; overview 46/46.
+- Candidate `35bf378`: REGISTER ionosphere entry (permission, conditions, pins, Kp; no correspondence) and the overview entry's update; the manifest script covers `assets/signals/ionosphere/`. Served bytes are identical to `6fe0cb1`.
+- Manifest: 162 paths, `756b72ab…a965` (added 3, changed 3). Verifier `b51e76b7…5a52`. Local: 162/162. Negative controls: page byte 161/162; manifest byte `manifest_ok` false; missing image 161/162.
+- The final local private-material scan runs on the RC head itself; it is delivered with GPT's packet and filed in the release record.
+- Record `reviews/2026-12-08-signals-iono-activation-rc.md`; checklist rev 98.
+
+## 8 Dec (see commit time) — **SIGNALS §9 ionosphere activation preview r2: the ionosphere row in the shared overview** (branch `signals-iono-activate`; not merged, not deployed)
+- Chad's go: include the ionosphere in the overview with a correctly sourced transmitted-frequency/chart-coverage row; no invented cadence or duration; preserve the existing content; return cap increases for his decision.
+- Panel B (Radio): "§9 Ionosonde (GR13L, one ionogram)", one approximate coverage mark, 1.5–16 MHz, from the released section text; no Panel C or D row. Panel B's lower bound 5e8 → 1e6 Hz. The 41 released rows are preserved; the figure draws 67 marks. The builders keep the overview and the feature consistent; `enable(disable(tree))` is exact.
+- **Sizes:** overview module 13,432/13,500 B. **Overview growth 16,255 B, over the accepted 16,000 B by 255 B: proposed 16,500 B, Chad's decision.** Ionosphere 25,445/26,000 and 13,689/14,000.
+- Tests: overview 45/46 (only 0d, the cap), faults 18/18; activation 55/55 public, 56/56 local, faults 10/10; iono-ui 38/38; magnetic 110/110; signals-ui 66/66; animals 108/108. The two pre-existing privacy items stay recorded for Chad; nothing redacted.
+- Record `reviews/2026-12-08-signals-iono-activation-preview-r2.md`; checklist rev 97; plan rev 1.4.
+
+## 8 Dec (see commit time) — **SIGNALS §9 ionosphere activation preview r1: GPT R1–R2 fixed** (branch `signals-iono-activate`; not merged, not deployed)
+- GPT's preview review of `38cabaf` (REVISE R1–R2) filed unchanged (`d7e1e617…3cde`; zip `19a8a398…6acf`, MANIFEST 29/29; no image bytes, nothing private).
+- R1: the values table scrolls in a container scoped to `#ionosphere`. At 390 px the document stays 390 px wide (closed, open, open after load; the 421 px table scrolls locally); the desktop table fits.
+- R2: `check-activated` compares actual private-marker sets per path and archive member against the base, held in memory only. A same-count replacement, an added marker, a new path or a new archive member fails. Reports carry paths and counts.
+- Also: exactly one permitted image copy, enforced by the helper; the builder header refreshed.
+- Tests: activation 55/55 public, 56/56 local (no new marker); 48/55 on old `38cabaf`, exactly the old faults failing; faults 10/10. Iono-ui 38/38, overview 44/44, animals 108/108. Budgets: first Open 25,445/26,000 B; growth 13,689/14,000 B.
+- Record `reviews/2026-12-08-signals-iono-activation-preview-r1.md`; checklist rev 96. The overview-row recommendation awaits Chad's choice.
+
+## 8 Dec (see commit time) — **SIGNALS §9 ionosphere activation (C17): preview for GPT's focused review** (branch `signals-iono-activate`; not merged, not deployed)
+- Chad's go: continue with C17 in this thread before cleanup and handover. Prepare the preview from current main, integrating the preserved build without replacing the released overview, with both providers' conditions applied and the correspondence private.
+- **Records:** the reviewed plan and proposal records merged in (`a1d55ac`; checklist rev 94 kept). Plan rev 1.3: C0 completed, C1 stays solar imagery, C17 in progress. The overview is labelled C0, not C1. The hub summary is corrected per GPT's read-only triage, filed unchanged (`6717d768…b825`): latest-run rows are not current feed health. No hub work.
+- **Activation:** the one permitted GR13L ionogram (WebP `6f36e687…f4f6`, the only copy). It carries the exact SANSA acknowledgement and the original LGDC source link with the image and in Sources. Mother Earth's labels are a separate, switchable SVG layer. Every quoted autoscaled value is labelled "autoscaled — not manually verified" (the builder refuses otherwise). SOURCE.json is added. The overview is byte-identical. First Open 25,445 B ≤ 26,000; growth 13,620 B ≤ 14,000.
+- **Boundary:** `check-activated` refuses the other ionograms (by hash and pixels), the lists, the earlier payloads, re-encodings and, locally, private correspondence beyond the base. Correspondence markers are read from the private files at check time and never stored in the repository. Two pre-existing public items are reported for Chad: GPT's 6 Dec review carries the enquiry text and provider addresses; REGISTER carries Chad's Gmail address.
+- **Tests:** activation 42/42 public and 43/43 local; faults 8/8. Iono-ui 38/38 (13/13 faults). Magnetic 110/110. Overview 44/44 (0d/0g rescoped; the 0g control bites). Animals 108/108 (19b rescoped). Signals-ui 66/66. Gw, solar and infrasound pass. Sound: the same 12 failures as on main (pre-existing). Iono-disabled: NOT RUN on the activated tree; 10/10 on main.
+- Record `reviews/2026-12-08-signals-iono-activation-preview.md`; checklist rev 95.
+
 ## 8 Dec 09:41 UTC — **SIGNALS shared overview ("Timescales at a glance") live**
 - Chad: "Approve: merge and release Signals overview RC head `295330830de7c8c2684d54e3cc0408455390c9ef`, with manifest payload `19374f74f3179fbf2a3027361c2bb89b48476568`. Keep ionosphere disabled."
 - Merge `66d8d11` of `2953308` (tree = RC; base `bdcea3b`); deployed by 09:45:17. Pinned verifier `d7ddeecf…ba17` against manifest `5a24a022…11dc`: `manifest_ok` true, **159/159** (09:45:32–09:46:26; rerun 09:47:04–09:47:58, same result, all rows equal to the manifest).
-- Smoke: "Show the figure (about 13 KB)" → 4 panels, 66 marks, one module request; close/reopen with no new request; 13 section link targets present. Ionosphere paths 404. Hub read only: 0.6.25, the same four carried observations.
+- Smoke: "Show the figure (about 13 KB)" → 4 panels, 66 marks, one module request; close/reopen with no new request; 13 section link targets present. Ionosphere paths 404. Hub read only: 0.6.25; latest-row statuses as recorded (corrected 8 Dec per GPT's triage `reviews/2026-12-08-hub-status-readonly-triage-gpt.md`: historical rows and current feed health differ; not four dead feeds).
 - GPT's final RC review (PASS at `2953308`) filed unchanged (`504a141e…f54f`; zip `cf80f412…4a95`, MANIFEST 20/20). RC §7 wording corrected to name the merge head.
 - Record `reviews/2026-12-08-signals-overview-release-record.md`; checklist rev 94 (revs 92–93 on `signals-overview-assess`). Rollback: `git revert -m 1 66d8d11`. Baseline exception: `signals-overview-ui` 0g (RC-scope gate) fails by construction on main.
 - Private: the SANSA thank-you is filed in the Mac correspondence folder; no new email sent.
+
+## 8 Dec (see commit time) — **SIGNALS overview rev 2.1 and completion plan rev 1.1** (docs only, branch `signals-overview-assess`)
+- GPT's focused recheck (PASS for direction and bounded preview preparation, with clarifications; `ec9b7083…0af2`) and evidence zip (`477ffd7a…8618`, MANIFEST 10/10; its inputs equal the reviewed bytes) filed unchanged.
+- Chad accepted O6 (per-sample spectral marks with gaps) and gave the go to build the bounded overview preview from current main.
+- Overview rev 2.1: retire on section navigation and hiding; one type per individual mark; animal coverage from the displayed grid (A 10.74–999.02 Hz, B 11.72–3,996.09, C 14.65–23,997.07, D 23.44–23,976.56); §4 quality reading as usable 10–2,000 Hz, provider rows kept.
+- Plan rev 1.1: C0 deliverable is the implemented overview; C5 depends on C6/F1a, not C9; C3/C8/C9 marked as new scope; R means assessment without acquisition; C11/C12/C14 are active source searches (S); C13 needs its ICASA source confirmed (no retained copy); C16 scoped to this product; records rule and Claude attribution corrected; polish RC contents spelled out.
+
+## 8 Dec (see commit time) — **SIGNALS completion programme opened; overview proposal rev 2** (docs only; branch `signals-overview-assess`; nothing built, acquired, contacted, deleted or deployed)
+- Chad: the foundation is complete; he wants the fuller Signals experience as an explicit completion programme. GPT's overview review (feasibility PASS; REVISE R1–R4; `cdfd0ef9…6175`) and evidence zip (`f54d9a9c…f3e4`, MANIFEST 17/17; its 17 inputs equal the repository files) filed unchanged.
+- `docs/concepts/SIGNALS-OVERVIEW-PROPOSAL.md` rev 2: R1 axis domains contain every endpoint (Panel A 0.005 Hz–30 kHz), with five named mark types; R2 per-sample spectral marks with gaps inside the plotted axis (O6); R3 source/plotted/summary stages (§12B 4,096 vs 2,048/s; §5A 2,000/s) and exact durations mapped to clips A–D; R4 loader contract (20 s deadline, generations, retire, static table fallback, one row-definition source). O1–O4 accepted by Chad; O5 caps are targets (the static table probably exceeds the 3,000 B HTML target, to be measured).
+- `docs/concepts/SIGNALS-COMPLETION-PLAN.md`: completed work checked off with merges and records; C0–C17 with readiness labels (four items ready from retained Mac inputs: USGS Landsat 8/Sentinel-2 convolutions, NCK 1994–2014, NRS11 HMD, ICASA); F1 fixes confirmed by code read (E13 seismic status line; R12 Schumann 390 px caption); stale tests and open findings separated; V1–V4; testing and isolation rules. EarthScope authentication from 15 Dec affects C5/C6.
+- `reviews/2026-12-08-github-branch-inventory.md`: 7 merged Signals branches (ancestry proven) and 1 patch-equivalent docs branch as cleanup candidates; 6 held branches with unique work and 1 stale unique branch preserved. No deletion; the earlier refusal stands.
+- Checklist rev 92 (pointer only). Master spec rev 1 unchanged.
+
+## 8 Dec (see commit time) — **SIGNALS shared overview: proposal rev 1 for GPT's focused review** (docs only; branch `signals-overview-assess`; nothing built)
+- Chad's go: a compact proposal for the master spec's shared frequency/period overview, from retained sources and released metadata only; no downloads, accounts or provider contact.
+- `docs/concepts/SIGNALS-OVERVIEW-PROPOSAL.md`: one collapsed figure with four separate panels (signal frequency; electromagnetic observing bands; sampling interval; record length), rows by physical family linking to each section, and no amplitudes. Every value cites its released `SOURCE.json` field or page text; omissions are stated (§9 magnetic and §10 not in Panel A; ionosphere absent). Proposed caps: module ≤ 12,000 B, `signals.html` +≤ 3,000 B. Decisions O1–O5 are for Chad.
+- Orientation, same day: main `bdcea3b`; live verifier unchanged, `manifest_ok` true, 158/158 (06:14:06–06:14:56 SAST); ionosphere paths 404; hub 0.6.25 read only. The previous thread's uncommitted STATUS addition was not recoverable (container gone; not on main or the Mac) and was not reconstructed. Project usage measured 1,853,262 / 2,000,000 B at 06:14 SAST.
 
 ## 8 Dec (see commit time) — **SIGNALS PROGRAMME CLOSED OUT** (docs only; no served change)
 - GPT's G8 RC review (PASS 54/54; `25f774aa…66e3`, zip `a7872a29…3b2c` 28/28) and GPT's live G8 functional smoke (PASS; `44dba17d…e42b`, zip `74964306…6c56` 3/3) filed unchanged; hashes equal to the Mac originals (kept). Smoke added to the G8 release record; the 158/158 verifier stays Claude's; no GPT live smokes claimed for §11 or §12A.

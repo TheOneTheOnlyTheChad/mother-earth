@@ -19,6 +19,10 @@ const FORBID = ['21eb509a954824741bec62cabcffd4d75e91c62a9b335f2dc75a69d0f7a85aa
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'iono-dis-')), TREE = path.join(TMP, 'tree'), EN = path.join(TMP, 'enabled');
 fs.mkdirSync(TREE); execFileSync('sh', ['-c', `git -C "${ROOT}" archive "${REF}" | tar -x -C "${TREE}"`]);
 const COMMIT = execFileSync('git', ['-C', ROOT, 'rev-parse', REF]).toString().trim();
+if (fs.existsSync(path.join(TREE, 'signals-iono.js'))) {   // since the 8 Dec 2026 activation: not a pass, not a failure — the wrong proof for this tree
+  console.log(`signals-iono-disabled: NOT RUN — ${REF} (${COMMIT.slice(0, 7)}) is an activated tree. This proof applies to refs before the activation (e.g. 48ac68e);`
+    + ' an activated tree is proved by phase1/signals-iono-activated.test.cjs, whose 0f also runs this disabled check on the tree with the feature removed.');
+  process.exit(2); }
 let pass = 0, fail = 0; const ok = (name, cond, info) => { if (cond) pass++; else { fail++; console.log('FAIL', name, info !== undefined ? JSON.stringify(info).slice(0, 400) : ''); } };
 const BUILD = path.join(TREE, 'phase1/signals/build_iono.py');
 const PIX = process.env.SIGNALS_IONO_SRC ? ['--forbid-pixels', path.join(process.env.SIGNALS_IONO_SRC, 'signals-iono-GR13L_20240502_102500.png')] : [];

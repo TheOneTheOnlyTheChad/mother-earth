@@ -9,7 +9,8 @@
  * (signals-radioastro-rc, 7 Dec 2026): also covers assets/signals/radioastro/ and names section 12A in the note; nothing else changed. 12B G8
  * (signals-gw-g8, 7 Dec 2026): names G8 in the note (a wording change to signals.html; no new path); nothing else changed. Shared
  * overview (signals-overview-rc, 8 Dec 2026): names the overview in the note (one new root file, signals-overview.js; signals.html changed);
- * nothing else changed. *
+ * nothing else changed. §9 ionosphere activation (signals-iono-activate, 8 Dec 2026): also covers assets/signals/ionosphere/ and names the
+ * activation and the overview's added row in the note; nothing else changed. *
  *   node phase1/signals/release_manifest.mjs --base <in-force manifest> --out <new manifest> [--candidate <commit>] [--verifier <file>]
  *   node phase1/signals/release_manifest.mjs --base <in-force manifest> --out <new manifest> --check
  *
@@ -37,7 +38,7 @@ const base = JSON.parse(fs.readFileSync(BASE, 'utf8'));
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 const roots = fs.readdirSync(root).filter(f => /\.(html|js|css)$/.test(f) && fs.statSync(path.join(root, f)).isFile()).sort();
 const dirFiles = d => fs.existsSync(path.join(root, d)) ? fs.readdirSync(path.join(root, d)).filter(f => fs.statSync(path.join(root, d, f)).isFile()).sort().map(f => d + '/' + f) : [];
-const landsat = [...dirFiles('assets/signals/landsat'), ...dirFiles('assets/signals/spectral'), ...dirFiles('assets/signals/schumann'), ...dirFiles('assets/signals/infrasound'), ...dirFiles('assets/signals/magnetic'), ...dirFiles('assets/signals/gw'), ...dirFiles('assets/signals/radioastro')];
+const landsat = [...dirFiles('assets/signals/landsat'), ...dirFiles('assets/signals/spectral'), ...dirFiles('assets/signals/schumann'), ...dirFiles('assets/signals/infrasound'), ...dirFiles('assets/signals/magnetic'), ...dirFiles('assets/signals/gw'), ...dirFiles('assets/signals/radioastro'), ...dirFiles('assets/signals/ionosphere')];
 const order = [...base.files.map(f => f.path)];
 for (const p of [...roots, ...landsat]) if (!order.includes(p)) order.push(p);
 const files = order.map(p => { const b = fs.readFileSync(path.join(root, p)); return { path: p, bytes: b.length, sha256: sha(b) }; });
@@ -48,7 +49,7 @@ const changes = {
   removed: base.files.filter(f => !order.includes(f.path)).map(f => f.path),
 };
 const man = {
-  note: 'Served-file manifest for a SIGNALS release candidate (candidate commit below). Every path is fetched from the live site after an approved release and must match bytes and sha256 exactly. Shared overview (signals-overview-rc): new root module signals-overview.js (the "Timescales at a glance" figure, loaded on Open) and signals.html (collapsed overview block, static table, inline loader); no asset folder; ionosphere stays disabled',
+  note: 'Served-file manifest for a SIGNALS release candidate (candidate commit below). Every path is fetched from the live site after an approved release and must match bytes and sha256 exactly. §9 ionosphere activation (signals-iono-activate): one permitted ionogram (GR13L, 2 May 2024 10:25 UT) as the new root module signals-iono.js and assets/signals/ionosphere/ (the pixel-identical WebP and SOURCE.json); signals.html (ionosphere section and loader; the overview\'s added §9 row, table and loader pin), sources.html (Sources entry) and signals-overview.js (rows and Panel B domain) changed',
   site: base.site, candidate: CAND || null,
   base: { path: BASE, sha256: sha(fs.readFileSync(BASE)), files: base.files.length },
   root_page_files: roots.length, signals_data_files: landsat.length, changes, files,

@@ -55,7 +55,7 @@ const HTML_BREAKS = {   // [pattern, replacement, inLoader]
   'wording-review-claimed': [["the individual review record for this station and year was not separately checked.", "they have not yet been reviewed by INTERMAGNET.", false]],
   'wording-g5-computed': [["That rating is not computed from these values.", "Hermanus measured a G5 storm.", false]],
   'wording-accuracy-claim': [["this record gives one-minute values reported to 0.1 nanotesla (nT). That is the reporting precision, not a statement of measurement accuracy.", "every minute, to a tenth of a nanotesla (nT).", false]],
-  'catalogue-ionosphere-live': [["available: magnetic field, historical record (one station); ionosphere not yet assessed", "available: magnetic field and ionosphere", false]],
+  'catalogue-ionosphere-live': [["available: magnetic field, historical record (one station); ionosphere, one historical ionogram (one station)", "available: magnetic field and ionosphere", false]],   // since the §9 ionosphere activation (8 Dec 2026)
 };
 if (BREAK && !BREAKS[BREAK] && !HTML_BREAKS[BREAK]) { console.log('unknown BREAK ' + BREAK); process.exit(2); }
 let jsServed = JS, htmlServed = HTML;
@@ -129,7 +129,7 @@ const mut = f => { const x = JSON.parse(RAW); f(x); return JSON.stringify(x); };
 (async () => {
   // 1. before open; static content; open; requests; budgets
   { const { b, p, log, errs } = await page(); try {
-    ok('1a catalogue entry 9 live and linked; ionosphere marked not yet assessed', /<li class="live"><span class="sg-n">9\.<\/span> <a href="#magnetic">Earth’s magnetic field and the ionosphere<\/a> <span class="sg-state on">available: magnetic field, historical record \(one station\); ionosphere not yet assessed<\/span>/.test(htmlServed));
+    ok('1a catalogue entry 9 live and linked; the ionosphere part stated as its own one-ionogram example (since the 8 Dec 2026 activation)', /<li class="live"><span class="sg-n">9\.<\/span> <a href="#magnetic">Earth’s magnetic field and the ionosphere<\/a> <span class="sg-state on">available: magnetic field, historical record \(one station\); ionosphere, one historical ionogram \(one station\)<\/span>/.test(htmlServed));
     await p.waitForTimeout(600); ok('1b nothing fetched before Open', log.mod === 0 && log.a === 0, log);
     const u0 = await ui(p); ok('1c static explanation, state note, three-row table and H line present before any load', u0.staticOk, u0);
     const tb = await p.$$eval('#sm-table tbody tr', rs => rs.map(r => [...r.children].map(c => c.textContent.trim())));
@@ -156,7 +156,7 @@ const mut = f => { const x = JSON.parse(RAW); f(x); return JSON.stringify(x); };
       ['G5 context, not computed', /classified this storm as G5 \(extreme\)\. That rating is not computed from these values\./],
       ['Nyquist ceiling', /8\.3 mHz is the ceiling, not a tested limit/], ['fourth column left out', /A fourth column left out/],
       ['coverage', /That does not prove the instruments recorded without interruption/], ['minute alignment not claimed', /the file does not say how the minute is centred/],
-      ['ionosphere separate', /The ionosphere is a separate part of this section, not yet assessed\./],
+      ['ionosphere separate', /The ionosphere is a separate part of this section: one ionogram, below\./],
       ['credit template 2', /the results presented rely on the data collected at Hermanus\. We thank the South African National Space Agency \(SANSA\) Space Science for supporting its operation and INTERMAGNET for promoting high standards of magnetic observatory practice \(www\.intermagnet\.org\)\. Data: INTERMAGNET data portal \(BGS Edinburgh GIN\), licence CC BY-NC 4\.0\./],
       ['not a map', /It is not a map, not a global storm index and nothing is interpolated between stations\./]])
       ok('2 wording: ' + name, re.test(txt), name);

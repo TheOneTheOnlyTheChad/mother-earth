@@ -1,0 +1,13 @@
+eager-load exit=1 signals-iono-ui: 36 passed, 2 failed
+no-hash exit=1 
+no-cap exit=1 signals-iono-ui: 37 passed, 1 failed
+no-dims-check exit=1 signals-iono-ui: 37 passed, 1 failed
+retry-after-integrity exit=1 signals-iono-ui: 37 passed, 1 failed
+no-retry-network exit=1 
+stale-adopt exit=1 signals-iono-ui: 37 passed, 1 failed
+no-prereveal-check exit=1 signals-iono-ui: 37 passed, 1 failed
+no-leave-reset exit=1 signals-iono-ui: 36 passed, 2 failed
+labels-not-switchable exit=1 signals-iono-ui: 37 passed, 1 failed
+mark-moved exit=1 signals-iono-ui: 37 passed, 1 failed
+anchor-moved exit=1 signals-iono-ui: 37 passed, 1 failed
+no-leader exit=1 signals-iono-ui: 37 passed, 1 failed

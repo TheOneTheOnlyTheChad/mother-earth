@@ -1,0 +1,3 @@
+measured: module 6111 image 1904 first open 8015 static growth 5253 (synthetic fixture)
+signals-iono-ui: 38 passed, 0 failed
+exit 0

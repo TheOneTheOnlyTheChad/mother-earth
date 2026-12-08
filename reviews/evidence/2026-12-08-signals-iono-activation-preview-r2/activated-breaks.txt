@@ -1,0 +1,10 @@
+eager-load exit=1 signals-iono-activated: 54 passed, 1 failed (BREAK eager-load) | FAIL 1h Open: ready in one generation, exactly the module and the permitted imag
+labels-not-switchable exit=1 signals-iono-activated: 54 passed, 1 failed (BREAK labels-not-switchable) | FAIL 1l the labels switch off, leaving the original alone, and back on [["block"
+labels-in-image exit=1 signals-iono-activated: 54 passed, 1 failed (BREAK labels-in-image) | FAIL 1i the image is shown with exactly the permitted pixels (canvas RGB = Pillo
+no-auto-label exit=1 signals-iono-activated: 53 passed, 2 failed (BREAK no-auto-label) | FAIL 1e every quoted table value is labelled "autoscaled — not manually verifi
+ack-changed exit=1 signals-iono-activated: 54 passed, 1 failed (BREAK ack-changed) | FAIL 1c the acknowledgement, verbatim, sits directly with the image and is visib
+no-source-link exit=1 signals-iono-activated: 54 passed, 1 failed (BREAK no-source-link) | FAIL 1d the original LGDC source page is linked beside it "#"
+credit-hidden-until-load exit=1 signals-iono-activated: 54 passed, 1 failed (BREAK credit-hidden-until-load) | FAIL 1c the acknowledgement, verbatim, sits directly with the image and is visib
+overview-broken exit=1 signals-iono-activated: 54 passed, 1 failed (BREAK overview-broken) | FAIL 1m the overview works beside it: 67 marks (66 released + the ionosphere row
+no-io-scroll exit=1 signals-iono-activated: 52 passed, 3 failed (BREAK no-io-scroll) | FAIL 1s 390 px, values open (image not loaded): page width stays within the view
+old-sm-scroll exit=1 signals-iono-activated: 52 passed, 3 failed (BREAK old-sm-scroll) | FAIL 1s 390 px, values open (image not loaded): page width stays within the view

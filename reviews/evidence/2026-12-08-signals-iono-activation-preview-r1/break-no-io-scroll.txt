@@ -1,0 +1,8 @@
+check-activated: {"activated": true, "blobs_scanned": 6524, "archive_members": 3043, "forbidden_sha256": 8, "images_pixel_compared": 0, "forbid_pixel_refs": 0, "permit_pixels": true, "private_text_files": 0, "private_markers": 0, "pre_existing_in_base": {}, "permitted_copies": ["assets/signals/ionosphere/signals-iono-GR13L_20240502_102500.webp"], "allowed_synthetic": 5}
+measured: module 6189 image 19256 first open 25445 static growth 13689 base 48ac68e (public mode)
+BREAK applied (pattern found): no-io-scroll
+FAIL 1s 390 px, values open (image not loaded): page width stays within the viewport; the table scrolls in its own container {"doc":437,"vw":390,"scW":421,"scC":358,"ox":"visible","tbW":420.5625}
+FAIL 1t 390 px: every value, unit and label stays reachable by scrolling the table (last column fully visible at the far end) 
+FAIL 1u 390 px, image loaded and values open: page width still within the viewport {"doc":437,"vw":390,"scW":421,"scC":358,"ox":"visible","tbW":420.5625}
+signals-iono-activated: 52 passed, 3 failed (BREAK no-io-scroll)
+exit 1

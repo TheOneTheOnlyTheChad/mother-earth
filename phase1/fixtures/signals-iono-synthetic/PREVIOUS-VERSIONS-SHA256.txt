@@ -3,3 +3,4 @@
 # refuses any overlap with its forbidden hashes.
 8a4559f0a43d722b4c3e1a201ac7739f44602ae16e0cbbe5d347110a17e482f2  synthetic.webp (b0b9af5)
 5599bb04b71a0cbdd3eaa4d9d59841a97e27c32b1ca11293957bf493885a4c65  content.json (b0b9af5)
+9e768c3b5ca2ffaa26e101d0f986af485de4b2cd29e64216dfdb824e2a4cabed  content.json (schema 1, before 8 Dec activation preview)

@@ -44,7 +44,8 @@ These are Claude's checks. Evidence: `reviews/evidence/2026-12-08-signals-overvi
 - **Ionosphere still disabled.** `signals-iono.js`, `assets/signals/ionosphere/` and the GR13L WebP path all return **404**. No page resource matches "iono".
 - **Hub `/status`, read only (09:46:54).**
   - `collector_version` 0.6.25.
-  - Not OK: opensky-bbox, history:drifter-fixes, firms:recovery and ships, all down. These are the same four of the five carried observations as at G8. Archive: none pending, no gaps.
+  - Rows whose latest status is down: opensky-bbox, history:drifter-fixes, firms:recovery and ships. Archive: none pending, no gaps.
+  - *Corrected 8 Dec (GPT's read-only triage, `reviews/2026-12-08-hub-status-readonly-triage-gpt.md`): public `/status` shows the latest logged row per job name, not current health of each published layer. Of these rows, opensky-bbox dates from 31 Oct (before the trip; the accepted OpenSky pause is separate) and history:drifter-fixes from 3 Dec 22:08 SAST (historical; drifter history has since received data). firms:recovery is a separate recovery job; main FIRMS runs were OK. ships' last Mac collection attempt failed (connect timeout), while the published ships envelope stayed ok through the cloud fallback. So these are not four dead feeds; no root cause beyond the Mac connect timeout is claimed, and nothing was investigated or repaired.*
   - Nothing changed.
 
 ## Limits (as GPT's review states)
@@ -63,7 +64,7 @@ These are Claude's checks. Evidence: `reviews/evidence/2026-12-08-signals-overvi
 - No new email was sent. Future emails are shown to Chad first and sent only on his explicit instruction.
 
 ## Next
-- The overview (completion plan C1) is released and closed.
+- The overview (completion plan **C0**; first written here as C1 in error, corrected 8 Dec) is released and closed.
 - Ionosphere activation (C17) is a separate later candidate, built on the current released page and SANSA's conditions. Nothing is activated here.
 - The completion programme's docs (proposal rev 2.1, plan rev 1.2, branch inventory, GPT reviews; checklist revs 92–93) are on `signals-overview-assess` at `7053b4f`. They are not merged to main.
 - Receiver capture stays cancelled; the OpenSky pause stands. The seven merged branches are left for Chad.

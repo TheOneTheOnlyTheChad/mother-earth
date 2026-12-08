@@ -19,7 +19,8 @@ b = io.BytesIO(); im.save(b, 'WEBP', lossless=True, method=6); webp = b.getvalue
 os.makedirs(OUT, exist_ok=True)
 open(os.path.join(OUT, 'synthetic.webp'), 'wb').write(webp)
 S = 'SYNTHETIC FIXTURE: '
-c = {'schema': 'me-signals-iono-1', 'image': ['synthetic.webp', len(webp), hashlib.sha256(webp).hexdigest(), 'image/webp', W, H],
+ACK = S + 'acknowledgement.'; URL = 'https://example.invalid/synthetic-source'
+c = {'schema': 'me-signals-iono-2', 'image': ['synthetic.webp', len(webp), hashlib.sha256(webp).hexdigest(), 'image/webp', W, H],
      'alt': S + 'an invented chart with a grid and two curves.',
      'calibration': {'note': 'synthetic: x is the frequency axis, height is 520 - y', 'x': [0, 0.0, 900, 900.0], 'y': [520, 0.0, 420, 100.0]},
      'classes': {'echo': [[220, 40, 90], [40, 120, 220]], 'O': [[220, 40, 90]], 'X': [[40, 120, 220]], 'line': [[0, 0, 0]]},
@@ -31,8 +32,11 @@ c = {'schema': 'me-signals-iono-1', 'image': ['synthetic.webp', len(webp), hashl
      'table_caption': S + 'caption',
      'rows': [['a', '1 MHz', 'scaled from observed traces'], ['b', '2 km', 'derived'], ['c', '3', 'confidence code']],
      'about_items': ['<b>It is</b> ' + S + 'one invented picture.'],
-     'credit_html': S + 'credit.',
-     'sources_html': '  <h2 id="signals-ionosphere">' + S + 'sources entry</h2>\n  <p>' + S + 'source.</p>\n',
-     'catalogue_state': 'ionosphere, synthetic fixture'}
+     'credit_html': S + 'credit. ' + ACK + ' <a href="' + URL + '">source</a>.',
+     'sources_html': '  <h2 id="signals-ionosphere">' + S + 'sources entry</h2>\n  <p>' + S + 'source. ' + ACK + ' <a href="' + URL + '">source</a>.</p>\n',
+     'catalogue_state': 'ionosphere, synthetic fixture',
+     'acknowledgement': ACK, 'source_url': URL, 'autoscaled_aliases': [],
+     'source': {'note': S + 'provenance', 'image': None, 'acknowledgement': ACK, 'source_url': URL}}
+c['source']['image'] = c['image'][:3]
 open(os.path.join(OUT, 'content.json'), 'w', encoding='utf-8').write(json.dumps(c, ensure_ascii=False, indent=1) + '\n')
 print(json.dumps(c['image']))

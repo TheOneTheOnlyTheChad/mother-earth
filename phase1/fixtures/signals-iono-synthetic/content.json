@@ -1,5 +1,5 @@
 {
- "schema": "me-signals-iono-1",
+ "schema": "me-signals-iono-2",
  "image": [
   "synthetic.webp",
   1904,
@@ -154,7 +154,20 @@
  "about_items": [
   "<b>It is</b> SYNTHETIC FIXTURE: one invented picture."
  ],
- "credit_html": "SYNTHETIC FIXTURE: credit.",
- "sources_html": "  <h2 id=\"signals-ionosphere\">SYNTHETIC FIXTURE: sources entry</h2>\n  <p>SYNTHETIC FIXTURE: source.</p>\n",
- "catalogue_state": "ionosphere, synthetic fixture"
+ "credit_html": "SYNTHETIC FIXTURE: credit. SYNTHETIC FIXTURE: acknowledgement. <a href=\"https://example.invalid/synthetic-source\">source</a>.",
+ "sources_html": "  <h2 id=\"signals-ionosphere\">SYNTHETIC FIXTURE: sources entry</h2>\n  <p>SYNTHETIC FIXTURE: source. SYNTHETIC FIXTURE: acknowledgement. <a href=\"https://example.invalid/synthetic-source\">source</a>.</p>\n",
+ "catalogue_state": "ionosphere, synthetic fixture",
+ "acknowledgement": "SYNTHETIC FIXTURE: acknowledgement.",
+ "source_url": "https://example.invalid/synthetic-source",
+ "autoscaled_aliases": [],
+ "source": {
+  "note": "SYNTHETIC FIXTURE: provenance",
+  "image": [
+   "synthetic.webp",
+   1904,
+   "a5eb05dcad7b910df2cffa49b53398d461957779ac88ba8ef0bc571286f80bbe"
+  ],
+  "acknowledgement": "SYNTHETIC FIXTURE: acknowledgement.",
+  "source_url": "https://example.invalid/synthetic-source"
+ }
 }
