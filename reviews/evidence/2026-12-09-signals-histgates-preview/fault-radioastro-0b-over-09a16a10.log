@@ -1,0 +1,3 @@
+FAIL 0b (historical) signals.html static growth of candidate 2622f9f over its base dc3f27d within 7500 B (D12) 7501
+measured: module 17049 B; image 184656 B; first Open 201705 B; signals.html growth (historical 0b, 2622f9f vs dc3f27d) 7501 B
+signals-radioastro-ui: 56/57 passed

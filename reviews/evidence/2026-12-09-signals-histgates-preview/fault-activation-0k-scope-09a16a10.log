@@ -1,0 +1,4 @@
+check-activated: {"activated": true, "blobs_scanned": 6995, "archive_members": 3328, "forbidden_sha256": 8, "images_pixel_compared": 0, "forbid_pixel_refs": 0, "permit_pixels": true, "private_text_files": 0, "private_markers": 0, "pre_existing_in_base": {}, "permitted_copies": ["assets/signals/ionosphere/signals-iono-GR13L_20240502_102500.webp"], "allowed_synthetic": 5}
+FAIL 0k (historical) served scope of candidate aed7627 against its base 48ac68e: only the ionosphere files and the overview module (its added row) change ["assets/signals/ionosphere/SOURCE.json","assets/signals/ionosphere/signals-iono-GR13L_20240502_102500.webp","signals-iono.js","signals-overview.js","signals.html","sources.html","style.css"]
+measured: module 6189 image 19256 first open 25445 static growth 13689 base 2987360 (public mode)
+signals-iono-activated: 54 passed, 1 failed

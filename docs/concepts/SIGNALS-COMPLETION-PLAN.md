@@ -1,4 +1,4 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 1.14, 9 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 1.15, 9 Dec 2026)
 
 Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
 
@@ -261,8 +261,7 @@ Each item lists:
   - Include it in F1 only because the module changes anyway, with a check that `S.pool` is null after a clear.
 
 ### Stale or historical tests (test debt, not product defects; no release needed)
-- `signals-radioastro-ui` 0b and `signals-animals-ui` 19b: whole-page growth gates measured against `origin/main` or old bases.
-  - **Plan:** rebase each to its frozen integration base, or retire it as historical, in a tests-only change.
+- **◐ Historical gates (preview for GPT, branch `signals-histgates`, tests only; rev 1.15):** activation `0g`/`0k`, overview `0g`, radio astronomy `0b`, Signals Animals `19b`, tooling `2a` now measure their exact reviewed pairs from Git objects (`phase1/signals/historical-gates.cjs`; pairs, controls and results in `reviews/2026-12-09-signals-histgates-preview.md`). Fault controls fail exactly their gate; missing history fails; current checks unchanged. Earlier note kept: radioastro 0b and animals 19b were whole-page growth gates measured against `origin/main`; on main the old 19b passed vacuously (0 B).
 - The two stale Animals tamper definitions, and the `animals-tab-ui` historical Signals pins (349/42).
   - **Plan:** characterise, then rebase to a frozen base, separate, or retire with a stated reason, in Animals' own tests-only change on Chad's go. Never repinned automatically until green. Not tied to Signals RCs.
 - `smoke-fixes` (S12): ten failed assertions before a harness timeout, identically on main.

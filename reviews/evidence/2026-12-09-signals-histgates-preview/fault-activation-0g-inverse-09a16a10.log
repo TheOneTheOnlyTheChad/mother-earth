@@ -1,0 +1,4 @@
+check-activated: {"activated": true, "blobs_scanned": 6995, "archive_members": 3328, "forbidden_sha256": 8, "images_pixel_compared": 0, "forbid_pixel_refs": 0, "permit_pixels": true, "private_text_files": 0, "private_markers": 0, "pre_existing_in_base": {}, "permitted_copies": ["assets/signals/ionosphere/signals-iono-GR13L_20240502_102500.webp"], "allowed_synthetic": 5}
+FAIL 0g (historical) the inverse of candidate aed7627 restores its base 48ac68e: sources.html exactly; signals.html exactly outside the overview's generated table, Open label and loader pin 
+measured: module 6189 image 19256 first open 25445 static growth 13689 base 2987360 (public mode)
+signals-iono-activated: 54 passed, 1 failed

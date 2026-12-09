@@ -1,0 +1,3 @@
+FAIL 0b signals.html static growth within 7500 B (D12) 0
+measured: module 17049 B; image 184656 B; first Open 201705 B; signals.html growth 0 B vs origin/main
+signals-radioastro-ui: 56/57 passed
