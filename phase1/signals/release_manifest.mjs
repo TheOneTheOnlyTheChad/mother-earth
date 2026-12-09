@@ -17,7 +17,7 @@
  *
  * Run from the root of a clean export of the exact frozen candidate commit.
  * Paths covered: every path of the in-force manifest (the reviewed Animals assessment refresh manifest, 124 paths), every
- * .html, .js and .css at the site root, and every file under assets/signals/landsat/, assets/signals/spectral/, assets/signals/schumann/, assets/signals/infrasound/, assets/signals/magnetic/, assets/signals/gw/ and assets/signals/radioastro/. Expected values are read from this tree only.
+ * .html, .js and .css at the site root, and every file under assets/signals/landsat/, assets/signals/spectral/, assets/signals/schumann/, assets/signals/infrasound/, assets/signals/magnetic/, assets/signals/gw/, assets/signals/radioastro/ and assets/signals/ionosphere/. Expected values are read from this tree only.
  * The output records, against the in-force manifest, which paths are added and which changed (old and new sha256).
  * It never writes over the in-force manifest or any Moon or Sun record: --out must be a new path, and the script refuses
  * an --out that equals --base or any existing file (except with --check, which only reads it).
@@ -42,6 +42,10 @@ const dirFiles = d => fs.existsSync(path.join(root, d)) ? fs.readdirSync(path.jo
 const landsat = [...dirFiles('assets/signals/landsat'), ...dirFiles('assets/signals/spectral'), ...dirFiles('assets/signals/schumann'), ...dirFiles('assets/signals/infrasound'), ...dirFiles('assets/signals/magnetic'), ...dirFiles('assets/signals/gw'), ...dirFiles('assets/signals/radioastro'), ...dirFiles('assets/signals/ionosphere')];
 const order = [...base.files.map(f => f.path)];
 for (const p of [...roots, ...landsat]) if (!order.includes(p)) order.push(p);
+// T2 (9 Dec 2026): the progress line names the folders whose files were actually collected (it was a hand-kept list that
+// never gained assets/signals/ionosphere/) and counts the paths kept from the base manifest, so its parts add up to the total;
+// coverage itself is unchanged.
+function dataDirs(list) { const d = [...new Set(list.map(p => p.slice(0, p.lastIndexOf('/') + 1)))]; return d.length + (d.length === 1 ? ' folder: ' : ' folders: ') + d.join(', '); }
 const files = order.map(p => { const b = fs.readFileSync(path.join(root, p)); return { path: p, bytes: b.length, sha256: sha(b) }; });
 const was = new Map(base.files.map(f => [f.path, f]));
 const changes = {
@@ -64,7 +68,7 @@ if (CHECK) {
 }
 fs.writeFileSync(OUT, text);
 const msha = sha(Buffer.from(text));
-console.log(`wrote ${OUT}: ${files.length} paths (${roots.length} root files, ${landsat.length} SIGNALS data files: assets/signals/landsat/, assets/signals/spectral/, assets/signals/schumann/, assets/signals/infrasound/, assets/signals/magnetic/, assets/signals/gw/ and assets/signals/radioastro/); added ${changes.added.length}, changed ${changes.changed.length}, removed ${changes.removed.length}; sha256 ${msha}`);
+console.log(`wrote ${OUT}: ${files.length} paths (${roots.length} root page files; ${landsat.length} SIGNALS data files in ${dataDirs(landsat)}; ${files.filter(f => !roots.includes(f.path) && !landsat.includes(f.path)).length} further paths kept from the base manifest); added ${changes.added.length}, changed ${changes.changed.length}, removed ${changes.removed.length}; sha256 ${msha}`);
 if (VER) {
   const exp = JSON.stringify(files.map(f => [f.path, f.bytes, f.sha256]));
   const v = `/* SIGNALS live verifier, written by phase1/signals/release_manifest.mjs from ${path.basename(OUT)} (sha256 ${msha}).

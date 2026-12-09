@@ -1,0 +1,7 @@
+BREAK applied (pattern found): draw-failure-ready
+measured: module 13769 data 9655 first open 23424
+FAIL 12a first-draw failure (redraw held): failed (draw), chart withdrawn, static text stays, Try again [{"state":"ready","why":"","kind":"","gen":1,"sel":0},{"btnHidden":true,"btnText":"Show the frequencies (one file, about 10 KB)","btnDis":true,"status":"Loaded: 11 days of Schumann-resonance peak frequencies at Nagycenk, modes 1–3 (Zenodo 13220677 v2.0).","viewEmpty":false,"staticOk":true}]
+FAIL 12a2 …and no transition ever reported ready (no "Loaded:" text, no ready state, chart never shown) {"n":9,"loaded":true,"ready":true,"shown":true,"held":2}
+FAIL 12b Try again after a drawing failure loads "no Try again button"
+FAIL 12d first-draw failure with the redraw NOT held: failed (draw) and no transition ever reported ready [{"state":"failed","why":"the chart could not be drawn","kind":"draw","gen":2,"sel":0},{"n":11,"loaded":true,"ready":true,"shown":true,"held":0}]
+signals-schumann-ui: 149 passed, 4 failed (BREAK draw-failure-ready)

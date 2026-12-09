@@ -7,13 +7,27 @@
  * apply (else exit 2) and the suite must fail:
  *   eager-load  no-hash  no-codes-hash  allow-reserved  raf-loop  no-hidden-pause  cursor-offset  audio-fails-all
  *   late-revive  no-revoke  linear-axis  stop-no-reset  no-nocell  shared-deadline
- *   late-adopt  early-unhide  no-leave-reset  no-text-fallback  no-summary-check   (GPT preview review R1-R4, 1 Dec 2026) */
+ *   late-adopt  early-unhide  no-leave-reset  no-text-fallback  no-summary-check   (GPT preview review R1-R4, 1 Dec 2026)
+ * T3 repair (9 Dec 2026): the integrity re-stamp targets exactly the sound loader (see restamp); check 0z holds that boundary;
+ *   HARNESS=first-loader-restamp restores the old first-occurrence replacement as the fault control. Check 1c (a catalogue list
+ *   frozen before sections 11 and 12A) is left as written: a disclosed historical exception, not extended to pass. */
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), crypto = require('crypto'); const { PNG } = require('pngjs');
 const BASE = process.argv[2] || 'http://127.0.0.1:8899', ROOT = path.join(__dirname, '..'), BREAK = process.env.BREAK || '';
 const DIR = 'assets/signals/sound/', FLAC = DIR + 'nrs11-20201115T120600Z-60s-R1.flac', GRID = DIR + 'nrs11-20201115T120600Z-60s-grid-R1.png';
 const FLAC_B = fs.readFileSync(path.join(ROOT, FLAC)), GRID_B = fs.readFileSync(path.join(ROOT, GRID)), SRC = JSON.parse(fs.readFileSync(path.join(ROOT, DIR + 'SOURCE.json')));
 const JS = fs.readFileSync(path.join(ROOT, 'signals-sound.js'), 'utf8'), HTML = fs.readFileSync(path.join(ROOT, 'signals.html'), 'utf8');
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex'), sri = t => 'sha384-' + crypto.createHash('sha384').update(t).digest('base64');
+// T3 repair (9 Dec 2026): re-stamp exactly the SOUND loader's integrity for the served module. The old harness replaced the first
+// s.integrity in signals.html, which since the overview release (66d8d11, 8 Dec) is the overview's loader, so altered sound fixtures
+// were refused at their fingerprint before the failure path under test. A missing or duplicated sound loader is a harness error.
+// HARNESS=first-loader-restamp restores the old replacement (fault control for this repair).
+const RE_SOUND_LOADER = /(s\.src='signals-sound\.js\?v=\d+';s\.integrity=')[^']+'/g;
+const restamp = (html, body) => {
+  if (process.env.HARNESS === 'first-loader-restamp') return html.replace(/s\.integrity='[^']+'/, `s.integrity='${sri(body)}'`);
+  const n = (html.match(RE_SOUND_LOADER) || []).length;
+  if (n !== 1) throw new Error(`harness: expected exactly one signals-sound.js loader in signals.html, found ${n}`);
+  return html.replace(RE_SOUND_LOADER, (_, a) => a + sri(body) + "'");
+};
 const BREAKS = {
   'eager-load': [["window.__sgSound = Object.freeze({", "setTimeout(() => open(performance.now()), 0); window.__sgSound = Object.freeze({"]],
   'no-hash': [["if (hf !== PIN_FLAC) throw new Error('the audio file does not match its fingerprint');", '']],
@@ -64,7 +78,7 @@ async function page(b, opts = {}) {
   p.on('pageerror', e => log.errs.push(String(e))); p.on('requestfailed', r => log.failed.push([r.url(), r.failure() && r.failure().errorText]));
   await p.route(/fonts\.googleapis|fonts\.gstatic|workers\.dev|storage\.googleapis|noaa\.gov/, r => r.abort());
   const js = opts.js ? opts.js(jsServed) : jsServed;
-  await p.route(/signals\.html(\?|$)/, r => r.fulfill({ contentType: 'text/html', body: opts.keepSri ? HTML : HTML.replace(/s\.integrity='[^']+'/, `s.integrity='${sri(js)}'`) }));
+  await p.route(/signals\.html(\?|$)/, r => r.fulfill({ contentType: 'text/html', body: opts.keepSri ? HTML : restamp(HTML, js) }));
   await p.route(/signals-sound\.js(\?|$)/, async r => { log.mod++; if (opts.mod) return opts.mod(r); r.fulfill({ contentType: 'application/javascript', body: opts.modBody || js }); });
   await p.route(/60s-R1\.flac/, async r => { log.flac++; if (opts.flac) return opts.flac(r, log); r.fulfill({ contentType: 'audio/flac', body: FLAC_B }); });
   await p.route(/60s-grid-R1\.png/, async r => { log.grid++; if (opts.grid) return opts.grid(r, log); r.fulfill({ contentType: 'image/png', body: GRID_B }); });
@@ -93,6 +107,11 @@ const pngWith = (fn, w = COLS, h = ROWS) => { const q = new PNG({ width: w, heig
 const codesSha = buf => { const q = PNG.sync.read(buf), out = Buffer.alloc(q.width * q.height); for (let i = 0; i < out.length; i++) out[i] = q.data[4 * i]; return sha256(out); };
 
 (async () => {
+  // 0z. harness boundary (T3): a re-stamped page changes exactly the sound loader's integrity and nothing else
+  { const loaders = h => [...h.matchAll(/s\.src='([^']+)';s\.integrity='([^']+)'/g)].map(m => [m[1], m[2]]);
+    let before = [], after = [], err = null; try { before = loaders(HTML); after = loaders(restamp(HTML, 'probe')); } catch (e) { err = String(e.message); }
+    const changed = before.map((l, i) => l[1] !== (after[i] || [])[1] ? l[0] : null).filter(Boolean);
+    ok('0z re-stamp changes exactly one loader, the sound module\'s, to the served body\'s SRI', !err && before.length === after.length && before.length > 1 && changed.length === 1 && /^signals-sound\.js\?v=\d+$/.test(changed[0]) && after.find(l => l[0] === changed[0])[1] === sri('probe'), { err, changed, loaders: before.length }); }
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   // 1. before any action
   { const { p, ctx, log } = await page(b); await p.waitForTimeout(800); const s = await st(p);
@@ -206,8 +225,9 @@ const codesSha = buf => { const q = PNG.sync.read(buf), out = Buffer.alloc(q.wid
     ok('10b the PNG sibling finished or was aborted; nothing kept', s.urls.made === s.urls.revoked, s.urls);
     release && release(); await p.waitForTimeout(800); s = await st(p);
     ok('10c a late completion afterwards changes nothing', failed(s), s);
-    slow = false; await p.click('#sd-open'); await settle(p); s = await st(p);
-    ok('10d Try again succeeds', s.st === 'ready' && s.audio === 'ready', s);
+    slow = false;   // T3 repair: a hidden Try again (e.g. under BREAK=shared-deadline) is an explicit 10d failure, not a harness crash
+    if (await p.isVisible('#sd-open')) { await p.click('#sd-open'); await settle(p); s = await st(p); ok('10d Try again succeeds', s.st === 'ready' && s.audio === 'ready', s); }
+    else ok('10d Try again succeeds', false, 'no visible Try again button');
     await ctx.close(); }
   // 10e. the deadline counts from the click, through the module load (shared absolute deadline)
   { const short = js => modJS(js, [['DEADLINE_MS = 20000', 'DEADLINE_MS = 1500']]);

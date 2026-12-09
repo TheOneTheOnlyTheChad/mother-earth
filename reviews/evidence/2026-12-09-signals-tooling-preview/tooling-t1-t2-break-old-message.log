@@ -1,0 +1,15 @@
+ok   0 the throw-away path is not canonical through the link (the T1 condition holds)
+ok   1a canonical relative path: --check runs and agrees
+ok   1b canonical absolute path: --check runs and agrees
+ok   1c through a symlinked folder: --check runs and agrees (was a silent no-op)
+ok   1d through a symlinked file: --check runs and agrees
+ok   1e relative path inside the symlinked folder: --check runs
+ok   1f imported (through the link), it builds nothing and prints nothing of its own
+ok   1g isMain: false for none, a missing file and another file; true for a link to itself
+ok   1h a real difference fails through the link (exit 1, DIFFERS)
+ok   1i --write 202612081300 through the link rewrites signals.html, signals-overview.js and overview_rows.json byte-identical to the repository
+ok   2a manifest written from the copy: same 162 paths, bytes and hashes as the in-force manifest; nothing added, changed or removed
+FAIL 2b the progress line names every SIGNALS data folder the script collects (8 of 8 with files), including assets/signals/ionosphere/, with the right counts  {"out":"wrote /tmp/me t1t2 BgRsFp/new manifest.json: 162 paths (62 root files, 28 SIGNALS data files: assets/signals/landsat/, assets/signals/spectral/, assets/signals/schumann/, assets/signals/infrasound/, assets/signals/magnetic/, assets/signals/gw/ and assets/signals/radioastro/); added 0, changed 0, removed 0; sha256 bd07d22678ec07259d45ac241c1b68f8241623524b69e40befa834ad8f958bfd","dirs":["as
+FAIL 2c the parts of the progress line add up to the total (62 + 28 + 72 = 162)  "wrote /tmp/me t1t2 BgRsFp/new manifest.json: 162 paths (62 root files, 28 SIGNALS data files: assets/signals/landsat/, assets/signals/spectral/, assets/signals/schumann/, assets/signals/infrasound/, assets/signals/magnetic/, assets/signals/gw/ and assets/signals/radioastro/); added 0, changed 0, removed 0; sha256 bd07d22678ec07259d45ac241c1b68f8241623524b69e40befa834ad8f958bfd"
+ok   2d the progress line names no folder whose files were not collected by the script
+tooling-t1-t2 [BREAK=old-message]: 12 passed, 2 failed

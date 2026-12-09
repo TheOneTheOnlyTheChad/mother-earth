@@ -1,0 +1,5 @@
+BREAK applied (pattern found): join-gaps
+measured: module 24957 data 16255 first open 41212 ms 102
+FAIL 14b B solid segments exclude bad, floor and interpolated joins 237
+FAIL 14c A unknown minute is a gap 239
+signals-solar-ui: 74 passed, 2 failed (BREAK join-gaps)

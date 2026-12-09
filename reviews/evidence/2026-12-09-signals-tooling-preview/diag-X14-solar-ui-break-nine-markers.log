@@ -1,0 +1,25 @@
+BREAK applied (pattern found): nine-markers
+FAIL 1c ready, one generation for one Open {"state":"failed","why":"the flare list does not give the expected five markers","sel":124,"marks":[],"retries":0,"gen":2}
+measured: module 24898 data 16255 first open 41153 ms 122
+FAIL 1g open button hidden, view shown 
+FAIL 2 wording: B-only ladder "B-only ladder"
+FAIL 2 wording: level not a flare "level not a flare"
+FAIL 2 wording: not 1 AU "not 1 AU"
+FAIL 2 wording: integrated "integrated"
+FAIL 2 wording: not a spectrum "not a spectrum"
+FAIL 2 wording: not live "not live"
+FAIL 2 wording: pre-2017 "pre-2017"
+FAIL 2 wording: end threshold "end threshold"
+FAIL 2 wording: good flag caveat "good flag caveat"
+FAIL 2 wording: GOES-19 in Sources only "GOES-19 in Sources only"
+FAIL 2 wording: cross-check range "cross-check range"
+FAIL 2 wording: proton caveat "proton caveat"
+FAIL 2 wording: pre-2017 is XRS-A "pre-2017 is XRS-A"
+FAIL 2 wording: rights "rights"
+FAIL 2 wording: units "units"
+FAIL 1-8 block completed "page.textContent: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#sx-read')\u001b[22m\n"
+FAIL 11c failure while drawing: failed, view hidden and empty {"state":"failed","why":"the flare list does not give the expected five markers","sel":124,"marks":[],"retries":0,"gen":2}
+FAIL 12 network failure retried once, then ready [{"state":"failed","why":"the flare list does not give the expected five markers","sel":124,"marks":[],"retries":1,"gen":2},2]
+ERROR TypeError: Cannot read properties of undefined (reading 'match')
+    at segs (/home/claude/mother-earth/phase1/signals-solar-ui.test.cjs:88:22)
+    at /home/claude/mother-earth/phase1/signals-solar-ui.test.cjs:180:56

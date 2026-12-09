@@ -1,0 +1,6 @@
+BREAK applied (builder, outputs regenerated): quality-date-insensitive
+FAIL 0i the 41 released rows are preserved exactly and in order; the only addition is the one §9 ionosphere row (Panel B) [41,42]
+FAIL 0g payload is bounded: every non-record change since the overview base is the overview's own or the enumerated ionosphere activation's ["phase1/signals-schumann-ui.test.cjs","phase1/signals-seismic-ui.test.cjs","signals-schumann.js","signals-seismic.js"]
+FAIL 1h quality metadata applies by the clip date and band: blue whale keeps Compromised 20–50 Hz; dolphins (4 Sep 2019) show Good 20–24,000 Hz and not the later Compromised period [[["D","2019-09-04",["Good 20–24,000 Hz"],1]],"animals SOURCE .recordings.D.bands; NOAA quality on the clip date (2019-09-04): Good 20–24,000 Hz, Compromised 0–24,000 Hz (covers only part of the clip); feature: section text",["D","2019-09-04",["Good 20–24,000 Hz"],1]]
+measured: module 13432 B (accepted cap 13500; earlier target 12000); signals.html growth 16313 B vs bdcea3b (accepted cap 16500; earlier target 3000); signals.css growth 0 B; first Open = module only
+signals-overview-ui: 43/46 passed

@@ -1,0 +1,4 @@
+BREAK applied (pattern found): redraw-failure-ignored
+measured: module 13798 data 9655 first open 23453
+FAIL 12c redraw failure (ResizeObserver route): failed (draw), chart withdrawn, Try again [2,{"state":"ready","why":"","kind":"","gen":3,"sel":0},{"btnHidden":true,"btnText":"Try again","btnDis":true,"status":"Loaded: 11 days of Schumann-resonance peak frequencies at Nagycenk, modes 1–3 (Zenodo 13220677 v2.0).","viewEmpty":false,"staticOk":true}]
+signals-schumann-ui: 152 passed, 1 failed (BREAK redraw-failure-ignored)

@@ -84,8 +84,10 @@ async function page(opts = {}) {
 }
 const settle = p => p.waitForFunction(() => window.__sgSolarState && ['ready', 'failed'].includes(window.__sgSolarState.state), null, { timeout: 30000 });
 const St = p => p.evaluate(() => ({ state: window.__sgSolarState.state, why: window.__sgSolarState.why, sel: window.__sgSolarState.sel, marks: window.__sgSolarState.marks, retries: window.__sgSolarState.retries, gen: window.__sgSolarState.gen }));
-const readAt = async (p, k) => { await p.focus('#sx-svg'); await p.keyboard.press('Home'); for (let i = 0; i < k; i++) await p.keyboard.press('ArrowRight'); return p.textContent('#sx-read'); };
-const segs = d => (d.match(/M/g) || []).length;
+// R1 (9 Dec 2026): chart-dependent helpers report a missing chart as an explicit failure value instead of throwing, so a mutation that
+// (correctly) leaves no chart cannot abort the run: readAt returns null (no readout), segs returns NaN for a missing path.
+const readAt = async (p, k) => { if (!(await p.$('#sx-svg'))) return null; await p.focus('#sx-svg'); await p.keyboard.press('Home'); for (let i = 0; i < k; i++) await p.keyboard.press('ArrowRight'); return p.textContent('#sx-read'); };
+const segs = d => typeof d === 'string' ? (d.match(/M/g) || []).length : NaN;
 const paths = p => p.evaluate(() => Object.fromEntries([...document.querySelectorAll('#sx-svg path')].map(e => [e.getAttribute('class') + ':' + e.dataset.ch, e.getAttribute('d')])));
 
 (async () => {
@@ -175,19 +177,21 @@ const paths = p => p.evaluate(() => Object.fromEntries([...document.querySelecto
     ok('13b in-flight request aborted', log.failed.some(([f, e]) => f === A.file && /ABORTED/.test(e || '')), log.failed); await b.close(); }
   // 14. quality states drawn from the flags (synthetic copy, re-pinned): interpolated dashed, bad and unknown gaps, floor marked
   { const q = JSON.parse(RAW); q.channels.b.flag[100] = 4; q.channels.b.flag[150] = 2; q.channels.a.flag[50] = 255; q.channels.b.flux[200] = 1e-9;
-    const { b, p } = await page({ dataOver: JSON.stringify(q) }); await p.click('#sx-open'); await settle(p);
+    const { b, p } = await page({ dataOver: JSON.stringify(q) }); try { await p.click('#sx-open'); await settle(p);
     const P = await paths(p);
     ok('14a interpolated minute: two dashed segments', segs(P['sx-dash:b']) === 2, segs(P['sx-dash:b']));
     ok('14b B solid segments exclude bad, floor and interpolated joins', segs(P['sx-line:b']) === 239 - 2 - 2 - 2, segs(P['sx-line:b']));
     ok('14c A unknown minute is a gap', segs(P['sx-line:a']) === 237, segs(P['sx-line:a']));
     ok('14d floor tick drawn', (await p.$$('.sx-floor')).length === 1);
-    ok('14e readouts name the states', /flagged bad \(gap\)/.test(await readAt(p, 150)) && /quality unknown \(gap\)/.test(await readAt(p, 50)) && /interpolated by NOAA/.test(await readAt(p, 100)) && /at the 10⁻⁹ floor \(not a measurement\)/.test(await readAt(p, 200)));
-    await b.close(); }
+    const R = [await readAt(p, 150), await readAt(p, 50), await readAt(p, 100), await readAt(p, 200)];
+    ok('14e readouts name the states', /flagged bad \(gap\)/.test(R[0]) && /quality unknown \(gap\)/.test(R[1]) && /interpolated by NOAA/.test(R[2]) && /at the 10⁻⁹ floor \(not a measurement\)/.test(R[3]), R.map(r => r === null ? 'no chart' : String(r).slice(0, 60)));
+    } catch (e) { ok('14 block completed', false, String(e.message).slice(0, 200)); } finally { await b.close(); } }
   // 15. narrow screen: no page overflow; context-flare labels do not overlap
-  { const { b, p } = await page({ w: 390 }); await p.click('#sx-open'); await settle(p);
+  { const { b, p } = await page({ w: 390 }); try { await p.click('#sx-open'); await settle(p);
     ok('15a no horizontal overflow at 390 px', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     const boxes = await p.evaluate(() => [...document.querySelectorAll('#sx-svg text')].filter(t => /^(M1\.4|C6\.8)/.test(t.textContent)).map(t => { const r = t.getBBox(); return [r.x, r.x + r.width]; }));
-    ok('15b M1.4 and C6.8 labels apart', boxes.length === 2 && boxes[0][1] < boxes[1][0], boxes); await b.close(); }
+    ok('15b M1.4 and C6.8 labels apart', boxes.length === 2 && boxes[0][1] < boxes[1][0], boxes);
+    } catch (e) { ok('15 block completed', false, String(e.message).slice(0, 200)); } finally { await b.close(); } }
 
   // 16. (r1) leave while the module itself is pending; release it before / after the return; then a fresh Open must work
   for (const when of ['before-return', 'after-return']) {

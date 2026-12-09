@@ -1,0 +1,5 @@
+BREAK applied (pattern found): no-summary-check
+FAIL 1c catalogue: (since the section 1 preview, 3 Dec 2026) section 1, (since the section 2 preview, 4 Dec 2026) section 2, sections 3, 4, (since the section 5 preview, 2 Dec 2026) 5, (since the section 6 preview, 2 Dec 2026) 6, (since the section 7 preview, 4 Dec 2026) 7, (since the section 8 preview, 4 Dec 2026) 8, (since the section 9 preview, 4 Dec 2026) 9 (magnetic field), (since the section 10 preview, 3 Dec 2026) 10 and (since the section 12B preview, 5 Dec 2026) 12B are the only controls {"ctrls":["#em","#spectral","#swell","#sound","#calls","#seismic","#infrasound","#schumann","#magnetic","#solar","#radio","#radioastro","#gw"],"state4":"available: historical recording"}
+FAIL 13f a summary that disagrees with the decoded grid fails cleanly {"st":"ready","why":"","audio":"ready","hidden":false,"empty":false,"btn":"Show the recording (3 files, about 0.54 MB)","btnHidden":true,"status":"Loaded: 60 s of sound and its spectrogram. Nothing plays until you press Play.","audios":1,"urls":{"made":1,"revoked":0}}
+note: 17a Back restored from the history cache: false
+signals-sound-ui: 85 passed, 2 failed
