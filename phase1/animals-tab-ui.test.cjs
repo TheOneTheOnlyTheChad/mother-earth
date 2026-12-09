@@ -363,7 +363,7 @@ const RETIRED_13 = [
   ['13az', 'section-4 files, signals.html and sources.html held to b8e6ab5', 'signals-sound-ui'],
   ['13bc', 'section-5 files, signals.html and sources.html held to 7980d84', 'signals-animals-ui'],
   ['13bf', 'section-6 files, signals.html and sources.html held to 9ccf1f4', 'signals-seismic-ui, signals-seismic-targeted'],
-  ['13m current-tree conditions (split out of 13m, revision 1)', 'no retired fixture file in the working tree; the working tree\'s soil table hash equal to the pin; the working tree\'s soil.js equal to 86071bf\'s', 'soil-ui (refuses a fixture; validates the full table over every record; no fixture wording) and the served manifest for soil.js and the table'],
+  ['13m current-tree conditions (split out of 13m, revision 1)', 'no retired fixture file in the working tree; the working tree\'s soil table hash equal to the pin; the working tree\'s soil.js equal to 86071bf\'s', 'Soil behavior and full-table/fixture validation: soil-ui. Soil data integrity: soil.js\'s pinned table fingerprint. The in-force served manifest covers soil.js; the Soil table is not one of its 162 paths.'],   // owner wording per GPT N1 (9 Dec 2026)
 ];
 const ONLY = (process.env.SECTIONS || '').split(',').filter(Boolean).map(Number), want = n => !ONLY.length || ONLY.includes(n);
 let pass = 0, fail = 0; const failed = [];
@@ -1061,7 +1061,7 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
       // (nothing more, nothing missing: index.html and sources.html must change, app.js must not). The retired preview fixture is absent at
       // both anchors and the full table at SOIL_MAIN carries its pinned hash. Revision 1 (9 Dec 2026, GPT R1): historical only, read from
       // commits. Its former current-tree conditions (no fixture file here, the table hash here, soil.js here = SOIL_MAIN's) are retired
-      // (RETIRED_13 '13m current-tree conditions'; owner soil-ui and the served manifest). BREAK=hist-13m-scope measures SOIL_PARENT against
+      // (RETIRED_13 '13m current-tree conditions'; owners as worded there, per GPT N1). BREAK=hist-13m-scope measures SOIL_PARENT against
       // the first commit after SOIL_MAIN instead (it also changes this suite), so the scope comparison must fail.
       { const S_TO = BREAK === 'hist-13m-scope' ? (() => { try { return git(['log', '--reverse', '--ancestry-path', '--format=%H', SOIL_MAIN + '..HEAD']).split('\n').filter(Boolean)[0] || SOIL_MAIN; } catch (_) { return SOIL_MAIN; } })() : SOIL_MAIN;
         if (BREAK === 'hist-13m-scope') console.log(`BREAK hist-13m-scope: 13m measures ${SOIL_PARENT.slice(0, 7)}..${S_TO.slice(0, 7)} instead of ..${SOIL_MAIN.slice(0, 7)}`);
