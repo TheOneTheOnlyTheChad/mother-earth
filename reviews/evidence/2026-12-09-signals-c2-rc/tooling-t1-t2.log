@@ -1,0 +1,8 @@
+ok   1g isMain: false for none, a missing file and another file; true for a link to itself
+ok   1h a real difference fails through the link (exit 1, DIFFERS)
+ok   1i --write 202612081300 through the link rewrites signals.html, signals-overview.js and overview_rows.json byte-identical to the repository
+ok   2a (historical) manifest written from candidate 6da8322: same 162 paths, bytes and hashes as the F1 manifest it was reviewed against (30138af2…); nothing added, changed or removed
+ok   2b the progress line names every SIGNALS data folder the script collects (9 of 9 with files), including assets/signals/ionosphere/, with the right counts
+ok   2c the parts of the progress line add up to the total (63 + 30 + 72 = 165)
+ok   2d the progress line names no folder whose files were not collected by the script
+tooling-t1-t2: 14 passed, 0 failed

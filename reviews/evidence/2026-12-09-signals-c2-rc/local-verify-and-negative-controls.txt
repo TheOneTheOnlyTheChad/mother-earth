@@ -1,0 +1,9 @@
+{"mode":"clean","at_utc":"2026-12-09T15:38:21.726Z","manifest_ok":true,"checked":165,"ok":165,"bad":[]}
+{"mode":"flip-overlay","at_utc":"2026-12-09T15:38:22.075Z","manifest_ok":true,"checked":165,"ok":164,"bad":["signals-spectral-oli.js"]}
+{"mode":"flip-manifest","at_utc":"2026-12-09T15:38:22.357Z","manifest_ok":false,"checked":165,"ok":165,"bad":[]}
+{"mode":"missing-band-data","at_utc":"2026-12-09T15:38:22.683Z","manifest_ok":true,"checked":165,"ok":164,"bad":["assets/signals/spectral-oli/usgs-splib07-oli-bands.json"]}
+{"mode":"missing-overlay","at_utc":"2026-12-09T15:38:22.990Z","manifest_ok":true,"checked":165,"ok":164,"bad":["signals-spectral-oli.js"]}
+{"mode":"old-spectral","at_utc":"2026-12-09T15:38:23.281Z","manifest_ok":true,"checked":165,"ok":164,"bad":["signals-spectral.js"]}
+{"mode":"missing-image","at_utc":"2026-12-09T15:38:23.544Z","manifest_ok":true,"checked":165,"ok":164,"bad":["assets/signals/ionosphere/signals-iono-GR13L_20240502_102500.webp"]}
+# S12 verifier (in force today) against the C2 export:
+{"mode":"clean","at_utc":"2026-12-09T15:38:23.833Z","manifest_ok":true,"checked":162,"ok":159,"bad":["signals.html","sources.html","signals-spectral.js"]}

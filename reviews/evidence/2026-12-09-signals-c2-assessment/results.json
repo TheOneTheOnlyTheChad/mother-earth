@@ -1,0 +1,1318 @@
+{
+ "environment": {
+  "python": "3.13.18",
+  "numpy": "2.5.3"
+ },
+ "oli": {
+  "grid_header": "S07LSAT8 Record=19: Wavelengths Landsat8oli SpecRespFunction",
+  "grid_n": 1941,
+  "grid_um": [
+   0.41999999,
+   2.3599999
+  ],
+  "grid_step_um": [
+   0.0009998999999996094,
+   0.0010002000000000066
+  ],
+  "grid_strictly_increasing": true,
+  "bands": [
+   {
+    "band": "1 Coastal_aerosol",
+    "header": "S07LSAT8 Record=25: SRF Band 1 Landsat8 Coastal aerosol",
+    "peak": 1.0,
+    "peak_um": 0.44499999,
+    "negative_values": 0,
+    "support_um": [
+     0.42699999,
+     0.45899999
+    ],
+    "support_touches_grid_edge": false,
+    "halfmax_um": [
+     0.43493241153077183,
+     0.45089547490455034
+    ],
+    "halfmax_width_um": 0.015963063373778508,
+    "halfmax_mid_um": 0.4429139432176611,
+    "halfmax_lobes": 1,
+    "centroid_um": 0.4429822095995579,
+    "usgs_centre_um": 0.44299144,
+    "usgs_fwhm_um": 0.015963057,
+    "box_um": [
+     0.4350099115,
+     0.4509729685
+    ],
+    "fwhm_file_minus_halfmax_width_um": -6.373778508456107e-09,
+    "centre_file_minus_halfmax_mid_um": 7.74967823389261e-05,
+    "centre_file_minus_centroid_um": 9.23040044209511e-06,
+    "response_outside_box_fraction": 0.07988956431967598,
+    "nasa_range_um": [
+     0.43,
+     0.45
+    ],
+    "box_minus_nasa_um": [
+     0.005009911500000019,
+     0.0009729685000000043
+    ]
+   },
+   {
+    "band": "2 Blue",
+    "header": "S07LSAT8 Record=31: SRF Band 2 Landsat8 Blue",
+    "peak": 1.0,
+    "peak_um": 0.509,
+    "negative_values": 1,
+    "support_um": [
+     0.43599999,
+     0.52700001
+    ],
+    "support_touches_grid_edge": false,
+    "halfmax_um": [
+     0.45202801658779784,
+     0.5121006197548503
+    ],
+    "halfmax_width_um": 0.060072603167052485,
+    "halfmax_mid_um": 0.4820643181713241,
+    "halfmax_lobes": 1,
+    "centroid_um": 0.48258886213093477,
+    "usgs_centre_um": 0.48326388,
+    "usgs_fwhm_um": 0.060072605,
+    "box_um": [
+     0.4532275775,
+     0.5133001825
+    ],
+    "fwhm_file_minus_halfmax_width_um": 1.8329475159895026e-09,
+    "centre_file_minus_halfmax_mid_um": 0.0011995618286758658,
+    "centre_file_minus_centroid_um": 0.0006750178690652087,
+    "response_outside_box_fraction": 0.0294954425020586,
+    "nasa_range_um": [
+     0.45,
+     0.51
+    ],
+    "box_minus_nasa_um": [
+     0.0032275774999999673,
+     0.0033001824999999707
+    ]
+   },
+   {
+    "band": "3 Green",
+    "header": "S07LSAT8 Record=37: SRF Band 3 Landsat8 Green",
+    "peak": 1.0,
+    "peak_um": 0.55000001,
+    "negative_values": 11,
+    "support_um": [
+     0.51300001,
+     0.60000002
+    ],
+    "support_touches_grid_edge": false,
+    "halfmax_um": [
+     0.5327611253772635,
+     0.5901406017794174
+    ],
+    "halfmax_width_um": 0.057379476402153906,
+    "halfmax_mid_um": 0.5614508635783404,
+    "halfmax_lobes": 1,
+    "centroid_um": 0.5613321404493535,
+    "usgs_centre_um": 0.56136143,
+    "usgs_fwhm_um": 0.057379477,
+    "box_um": [
+     0.5326716915,
+     0.5900511685000001
+    ],
+    "fwhm_file_minus_halfmax_width_um": 5.978460920763595e-10,
+    "centre_file_minus_halfmax_mid_um": -8.943357834034771e-05,
+    "centre_file_minus_centroid_um": 2.9289550646516282e-05,
+    "response_outside_box_fraction": 0.03380645728829956,
+    "nasa_range_um": [
+     0.53,
+     0.59
+    ],
+    "box_minus_nasa_um": [
+     0.0026716915000000174,
+     5.1168500000087214e-05
+    ]
+   },
+   {
+    "band": "4 Red",
+    "header": "S07LSAT8 Record=43: SRF Band 4 Landsat8 Red",
+    "peak": 1.0,
+    "peak_um": 0.65600002,
+    "negative_values": 10,
+    "support_um": [
+     0.62599999,
+     0.68199998
+    ],
+    "support_touches_grid_edge": false,
+    "halfmax_um": [
+     0.6358818842491484,
+     0.6733732224495369
+    ],
+    "halfmax_width_um": 0.037491338200388524,
+    "halfmax_mid_um": 0.6546275533493426,
+    "halfmax_lobes": 1,
+    "centroid_um": 0.6546055089308728,
+    "usgs_centre_um": 0.65470088,
+    "usgs_fwhm_um": 0.03749134,
+    "box_um": [
+     0.63595521,
+     0.6734465500000001
+    ],
+    "fwhm_file_minus_halfmax_width_um": 1.7996114737295343e-09,
+    "centre_file_minus_halfmax_mid_um": 7.332665065740152e-05,
+    "centre_file_minus_centroid_um": 9.537106912727022e-05,
+    "response_outside_box_fraction": 0.03774784900591954,
+    "nasa_range_um": [
+     0.64,
+     0.67
+    ],
+    "box_minus_nasa_um": [
+     -0.00404479000000002,
+     0.003446550000000048
+    ]
+   },
+   {
+    "band": "5 NIR",
+    "header": "S07LSAT8 Record=49: SRF Band 5 Landsat8 NIR",
+    "peak": 1.0,
+    "peak_um": 0.85900003,
+    "negative_values": 5,
+    "support_um": [
+     0.82999998,
+     0.89600003
+    ],
+    "support_touches_grid_edge": false,
+    "halfmax_um": [
+     0.8505386835769819,
+     0.8787238194090797
+    ],
+    "halfmax_width_um": 0.028185135832097807,
+    "halfmax_mid_um": 0.8646312514930308,
+    "halfmax_lobes": 1,
+    "centroid_um": 0.8645708285324143,
+    "usgs_centre_um": 0.86447239,
+    "usgs_fwhm_um": 0.028185131,
+    "box_um": [
+     0.8503798244999999,
+     0.8785649555
+    ],
+    "fwhm_file_minus_halfmax_width_um": -4.832097808687985e-09,
+    "centre_file_minus_halfmax_mid_um": -0.000158861493030793,
+    "centre_file_minus_centroid_um": -9.843853241431333e-05,
+    "response_outside_box_fraction": 0.07586311926450273,
+    "nasa_range_um": [
+     0.85,
+     0.88
+    ],
+    "box_minus_nasa_um": [
+     0.00037982449999995893,
+     -0.0014350444999999823
+    ]
+   },
+   {
+    "band": "6 SWIR-1",
+    "header": "S07LSAT8 Record=55: SRF Band 6 Landsat8 SWIR-1",
+    "peak": 1.0,
+    "peak_um": 1.633,
+    "negative_values": 2,
+    "support_um": [
+     1.516,
+     1.696
+    ],
+    "support_touches_grid_edge": false,
+    "halfmax_um": [
+     1.5665072808450948,
+     1.6511715417385304
+    ],
+    "halfmax_width_um": 0.0846642608934356,
+    "halfmax_mid_um": 1.6088394112918127,
+    "halfmax_lobes": 1,
+    "centroid_um": 1.6090905281632184,
+    "usgs_centre_um": 1.6095761,
+    "usgs_fwhm_um": 0.084664263,
+    "box_um": [
+     1.5672439685,
+     1.6519082315
+    ],
+    "fwhm_file_minus_halfmax_width_um": 2.1065644090212388e-09,
+    "centre_file_minus_halfmax_mid_um": 0.0007366887081872164,
+    "centre_file_minus_centroid_um": 0.0004855718367815509,
+    "response_outside_box_fraction": 0.08372305869025343,
+    "nasa_range_um": [
+     1.57,
+     1.65
+    ],
+    "box_minus_nasa_um": [
+     -0.0027560315000001445,
+     0.0019082315000000794
+    ]
+   },
+   {
+    "band": "7 SWIR-2",
+    "header": "S07LSAT8 Record=61: SRF Band 7 Landsat8 SWIR-2",
+    "peak": 1.0,
+    "peak_um": 2.2550001,
+    "negative_values": 6,
+    "support_um": [
+     2.0380001,
+     2.3499999
+    ],
+    "support_touches_grid_edge": false,
+    "halfmax_um": [
+     2.1073325083475045,
+     2.2940537761488398
+    ],
+    "halfmax_width_um": 0.18672126780133524,
+    "halfmax_mid_um": 2.200693142248172,
+    "halfmax_lobes": 1,
+    "centroid_um": 2.2012483366683546,
+    "usgs_centre_um": 2.2020326,
+    "usgs_fwhm_um": 0.18672125,
+    "box_um": [
+     2.108671975,
+     2.2953932249999998
+    ],
+    "fwhm_file_minus_halfmax_width_um": -1.7801335239209237e-08,
+    "centre_file_minus_halfmax_mid_um": 0.001339457751827755,
+    "centre_file_minus_centroid_um": 0.0007842633316452741,
+    "response_outside_box_fraction": 0.04943025372378296,
+    "nasa_range_um": [
+     2.11,
+     2.29
+    ],
+    "box_minus_nasa_um": [
+     -0.001328024999999844,
+     0.005393224999999724
+    ]
+   }
+  ],
+  "fwhm_nm_vs_um_max_abs_diff_um": 2.000000012825076e-09
+ },
+ "s2a": {
+  "grid_header": "S07SNTL2 Record=19: Wavelengths microns for Sentinel-2 SRFs",
+  "grid_n": 2301,
+  "grid_um": [
+   0.30000001,
+   2.5999999
+  ],
+  "grid_step_um": [
+   0.0009998999999996094,
+   0.0010002000000000066
+  ],
+  "grid_strictly_increasing": true,
+  "bands": [
+   {
+    "band": "B1",
+    "header": "S07SNTL2 Record=26: SRF Band 1 Sentinel2 Band B1",
+    "peak": 1.0,
+    "peak_um": 0.44600001,
+    "negative_values": 0,
+    "support_um": [
+     0.43000001,
+     0.45699999
+    ],
+    "support_touches_grid_edge": false,
+    "halfmax_um": [
+     0.43477270507282095,
+     0.45266720295680535
+    ],
+    "halfmax_width_um": 0.017894497883984395,
+    "halfmax_mid_um": 0.4437199540148131,
+    "halfmax_lobes": 1,
+    "centroid_um": 0.4439294460590239,
+    "usgs_centre_um": 0.44452116,
+    "usgs_fwhm_um": 0.017894495,
+    "box_um": [
+     0.43557391250000005,
+     0.4534684075
+    ],
+    "fwhm_file_minus_halfmax_width_um": -2.883984395046779e-09,
+    "centre_file_minus_halfmax_mid_um": 0.0008012059851869036,
+    "centre_file_minus_centroid_um": 0.0005917139409761241,
+    "response_outside_box_fraction": 0.11784798608301872
+   },
+   {
+    "band": "B2",
+    "header": "S07SNTL2 Record=33: SRF Band 2 Sentinel2 Band B2",
+    "peak": 1.0,
+    "peak_um": 0.51999998,
+    "negative_values": 0,
+    "support_um": [
+     0.44,
+     0.53799999
+    ],
+    "support_touches_grid_edge": false,
+    "halfmax_um": [
+     0.4697756737444934,
+     0.5239139515382318
+    ],
+    "halfmax_width_um": 0.05413827779373842,
+    "halfmax_mid_um": 0.4968448126413626,
+    "halfmax_lobes": 1,
+    "centroid_um": 0.4965410687448522,
+    "usgs_centre_um": 0.49874979,
+    "usgs_fwhm_um": 0.054138277,
+    "box_um": [
+     0.47168065150000005,
+     0.5258189285
+    ],
+    "fwhm_file_minus_halfmax_width_um": -7.937384222111987e-10,
+    "centre_file_minus_halfmax_mid_um": 0.0019049773586374275,
+    "centre_file_minus_centroid_um": 0.0022087212551478164,
+    "response_outside_box_fraction": 0.13306539764412473
+   },
+   {
+    "band": "B3",
+    "header": "S07SNTL2 Record=40: SRF Band 3 Sentinel2 Band B3",
+    "peak": 1.0,
+    "peak_um": 0.56,
+    "negative_values": 0,
+    "support_um": [
+     0.537,
+     0.58200002
+    ],
+    "support_touches_grid_edge": false,
+    "halfmax_um": [
+     0.542684730495367,
+     0.5775251704075417
+    ],
+    "halfmax_width_um": 0.03484043991217467,
+    "halfmax_mid_um": 0.5601049504514544,
+    "halfmax_lobes": 1,
+    "centroid_um": 0.560006376437117,
+    "usgs_centre_um": 0.55994797,
+    "usgs_fwhm_um": 0.034840439,
+    "box_um": [
+     0.5425277504999999,
+     0.5773681895
+    ],
+    "fwhm_file_minus_halfmax_width_um": -9.121746691320709e-10,
+    "centre_file_minus_halfmax_mid_um": -0.00015698045145440265,
+    "centre_file_minus_centroid_um": -5.8406437117075605e-05,
+    "response_outside_box_fraction": 0.048957531946730914
+   },
+   {
+    "band": "B4",
+    "header": "S07SNTL2 Record=47: SRF Band 4 Sentinel2 Band B4",
+    "peak": 1.0,
+    "peak_um": 0.65399998,
+    "negative_values": 0,
+    "support_um": [
+     0.64600003,
+     0.68400002
+    ],
+    "support_touches_grid_edge": false,
+    "halfmax_um": [
+     0.6490996556983347,
+     0.6797280034172688
+    ],
+    "halfmax_width_um": 0.03062834771893408,
+    "halfmax_mid_um": 0.6644138295578017,
+    "halfmax_lobes": 1,
+    "centroid_um": 0.6644491598705166,
+    "usgs_centre_um": 0.66466898,
+    "usgs_fwhm_um": 0.030628346,
+    "box_um": [
+     0.6493548069999999,
+     0.679983153
+    ],
+    "fwhm_file_minus_halfmax_width_um": -1.7189340784096174e-09,
+    "centre_file_minus_halfmax_mid_um": 0.0002551504421982598,
+    "centre_file_minus_centroid_um": 0.00021982012948340568,
+    "response_outside_box_fraction": 0.038582022122189086
+   },
+   {
+    "band": "B5",
+    "header": "S07SNTL2 Record=54: SRF Band 5 Sentinel2 Band B5",
+    "peak": 1.0,
+    "peak_um": 0.69999999,
+    "negative_values": 0,
+    "support_um": [
+     0.69400001,
+     0.713
+    ],
+    "support_touches_grid_edge": false,
+    "halfmax_um": [
+     0.697060537064735,
+     0.7110655576283433
+    ],
+    "halfmax_width_um": 0.014005020563608306,
+    "halfmax_mid_um": 0.7040630473465392,
+    "halfmax_lobes": 1,
+    "centroid_um": 0.7038869861988362,
+    "usgs_centre_um": 0.70376843,
+    "usgs_fwhm_um": 0.014005018,
+    "box_um": [
+     0.696765921,
+     0.710770939
+    ],
+    "fwhm_file_minus_halfmax_width_um": -2.563608306541121e-09,
+    "centre_file_minus_halfmax_mid_um": -0.00029461734653923877,
+    "centre_file_minus_centroid_um": -0.00011855619883616164,
+    "response_outside_box_fraction": 0.0716362328494572
+   },
+   {
+    "band": "B6",
+    "header": "S07SNTL2 Record=61: SRF Band 6 Sentinel2 Band B6",
+    "peak": 1.0,
+    "peak_um": 0.74299997,
+    "negative_values": 0,
+    "support_um": [
+     0.73100001,
+     0.74900001
+    ],
+    "support_touches_grid_edge": false,
+    "halfmax_um": [
+     0.7333810618666611,
+     0.7470180808380248
+    ],
+    "halfmax_width_um": 0.013637018971363712,
+    "halfmax_mid_um": 0.7401995713523429,
+    "halfmax_lobes": 1,
+    "centroid_um": 0.7402234526884196,
+    "usgs_centre_um": 0.74027389,
+    "usgs_fwhm_um": 0.013637018,
+    "box_um": [
+     0.733455381,
+     0.747092399
+    ],
+    "fwhm_file_minus_halfmax_width_um": -9.713637116881557e-10,
+    "centre_file_minus_halfmax_mid_um": 7.431864765705676e-05,
+    "centre_file_minus_centroid_um": 5.043731158038689e-05,
+    "response_outside_box_fraction": 0.06159534174336767
+   },
+   {
+    "band": "B7",
+    "header": "S07SNTL2 Record=68: SRF Band 7 Sentinel2 Band B7",
+    "peak": 1.0,
+    "peak_um": 0.778,
+    "negative_values": 0,
+    "support_um": [
+     0.76899999,
+     0.79699999
+    ],
+    "support_touches_grid_edge": false,
+    "halfmax_um": [
+     0.7732846330516063,
+     0.7922132514349711
+    ],
+    "halfmax_width_um": 0.018928618383364793,
+    "halfmax_mid_um": 0.7827489422432887,
+    "halfmax_lobes": 1,
+    "centroid_um": 0.7824735148934948,
+    "usgs_centre_um": 0.78201795,
+    "usgs_fwhm_um": 0.018928614,
+    "box_um": [
+     0.772553643,
+     0.791482257
+    ],
+    "fwhm_file_minus_halfmax_width_um": -4.38336479266499e-09,
+    "centre_file_minus_halfmax_mid_um": -0.0007309922432887639,
+    "centre_file_minus_centroid_um": -0.0004555648934948531,
+    "response_outside_box_fraction": 0.09034429462644344
+   },
+   {
+    "band": "B8",
+    "header": "S07SNTL2 Record=75: SRF Band 8 Sentinel2 Band B8",
+    "peak": 1.0,
+    "peak_um": 0.78899997,
+    "negative_values": 0,
+    "support_um": [
+     0.75999999,
+     0.90799999
+    ],
+    "support_touches_grid_edge": false,
+    "halfmax_um": [
+     0.7823634251600164,
+     0.8979036699652447
+    ],
+    "halfmax_width_um": 0.11554024480522829,
+    "halfmax_mid_um": 0.8401335475626306,
+    "halfmax_lobes": 2,
+    "centroid_um": 0.8351101859144492,
+    "usgs_centre_um": 0.83274448,
+    "usgs_fwhm_um": 0.10930881,
+    "box_um": [
+     0.778090075,
+     0.887398885
+    ],
+    "fwhm_file_minus_halfmax_width_um": -0.006231434805228281,
+    "centre_file_minus_halfmax_mid_um": -0.00738906756263058,
+    "centre_file_minus_centroid_um": -0.0023657059144491788,
+    "response_outside_box_fraction": 0.08488782264878836
+   },
+   {
+    "band": "B8A",
+    "header": "S07SNTL2 Record=82: SRF Band 9 Sentinel2 Band B8A",
+    "peak": 1.0,
+    "peak_um": 0.87099999,
+    "negative_values": 0,
+    "support_um": [
+     0.84799999,
+     0.88099998
+    ],
+    "support_touches_grid_edge": false,
+    "halfmax_um": [
+     0.8545731926966325,
+     0.8748915508800711
+    ],
+    "halfmax_width_um": 0.020318358183438634,
+    "halfmax_mid_um": 0.8647323717883517,
+    "halfmax_lobes": 1,
+    "centroid_um": 0.8648012573575004,
+    "usgs_centre_um": 0.8649404,
+    "usgs_fwhm_um": 0.020318357,
+    "box_um": [
+     0.8547812215,
+     0.8750995785000001
+    ],
+    "fwhm_file_minus_halfmax_width_um": -1.1834386352826964e-09,
+    "centre_file_minus_halfmax_mid_um": 0.00020802821164833674,
+    "centre_file_minus_centroid_um": 0.0001391426424997011,
+    "response_outside_box_fraction": 0.07904294994825223
+   },
+   {
+    "band": "B9",
+    "header": "S07SNTL2 Record=89: SRF Band 10 Sentinel2 Band B9",
+    "peak": 1.0,
+    "peak_um": 0.94700003,
+    "negative_values": 0,
+    "support_um": [
+     0.93199998,
+     0.958
+    ],
+    "support_touches_grid_edge": false,
+    "halfmax_um": [
+     0.9353385395728012,
+     0.9548050247667115
+    ],
+    "halfmax_width_um": 0.019466485193910255,
+    "halfmax_mid_um": 0.9450717821697563,
+    "halfmax_lobes": 1,
+    "centroid_um": 0.9450275265920314,
+    "usgs_centre_um": 0.94503015,
+    "usgs_fwhm_um": 0.019466486,
+    "box_um": [
+     0.935296907,
+     0.954763393
+    ],
+    "fwhm_file_minus_halfmax_width_um": 8.060897470352213e-10,
+    "centre_file_minus_halfmax_mid_um": -4.163216975627826e-05,
+    "centre_file_minus_centroid_um": 2.6234079686382472e-06,
+    "response_outside_box_fraction": 0.06367628871221898
+   },
+   {
+    "band": "B10",
+    "header": "S07SNTL2 Record=96: SRF Band 11 Sentinel2 Band B10",
+    "peak": 1.0,
+    "peak_um": 1.372,
+    "negative_values": 0,
+    "support_um": [
+     1.337,
+     1.4119999
+    ],
+    "support_touches_grid_edge": false,
+    "halfmax_um": [
+     1.3589605593319833,
+     1.3880502226897606
+    ],
+    "halfmax_width_um": 0.029089663357777296,
+    "halfmax_mid_um": 1.3735053910108719,
+    "halfmax_lobes": 1,
+    "centroid_um": 1.3734618810312131,
+    "usgs_centre_um": 1.3733701,
+    "usgs_fwhm_um": 0.0290897,
+    "box_um": [
+     1.35882525,
+     1.38791495
+    ],
+    "fwhm_file_minus_halfmax_width_um": 3.6642222703969773e-08,
+    "centre_file_minus_halfmax_mid_um": -0.0001352910108718408,
+    "centre_file_minus_centroid_um": -9.178103121310066e-05,
+    "response_outside_box_fraction": 0.07117717313367633
+   },
+   {
+    "band": "B11",
+    "header": "S07SNTL2 Record=103: SRF Band 12 Sentinel2 Band B11",
+    "peak": 1.0,
+    "peak_um": 1.6390001,
+    "negative_values": 0,
+    "support_um": [
+     1.539,
+     1.682
+    ],
+    "support_touches_grid_edge": false,
+    "halfmax_um": [
+     1.5686513507571969,
+     1.658317662008811
+    ],
+    "halfmax_width_um": 0.08966631125161406,
+    "halfmax_mid_um": 1.613484506383004,
+    "halfmax_lobes": 1,
+    "centroid_um": 1.6136594057947435,
+    "usgs_centre_um": 1.613752,
+    "usgs_fwhm_um": 0.089666329,
+    "box_um": [
+     1.5689188355,
+     1.6585851645
+    ],
+    "fwhm_file_minus_halfmax_width_um": 1.774838594148509e-08,
+    "centre_file_minus_halfmax_mid_um": 0.0002674936169961839,
+    "centre_file_minus_centroid_um": 9.259420525653539e-05,
+    "response_outside_box_fraction": 0.03819426081469035
+   },
+   {
+    "band": "B12",
+    "header": "S07SNTL2 Record=110: SRF Band 13 Sentinel2 Band B12",
+    "peak": 1.0,
+    "peak_um": 2.256,
+    "negative_values": 0,
+    "support_um": [
+     2.0780001,
+     2.3199999
+    ],
+    "support_touches_grid_edge": false,
+    "halfmax_um": [
+     2.112882977150513,
+     2.28645276366905
+    ],
+    "halfmax_width_um": 0.17356978651853705,
+    "halfmax_mid_um": 2.1996678704097814,
+    "halfmax_lobes": 1,
+    "centroid_um": 2.2023666880055957,
+    "usgs_centre_um": 2.2033744,
+    "usgs_fwhm_um": 0.1735698,
+    "box_um": [
+     2.1165895,
+     2.2901593
+    ],
+    "fwhm_file_minus_halfmax_width_um": 1.3481462945996725e-08,
+    "centre_file_minus_halfmax_mid_um": 0.0037065295902185547,
+    "centre_file_minus_centroid_um": 0.0010077119944043034,
+    "response_outside_box_fraction": 0.0518679562641845
+   }
+  ]
+ },
+ "samples": {
+  "kaolinite": {
+   "native_header": "splib07a Record=5976: Kaolinite CM9                 BECKb AREF",
+   "oli": {
+    "value_header": "S07LSAT8 Record=1841: Kaolinite CM9                 BECKb AREF",
+    "errorbar_header": "S07LSAT8 Record=1842:  error bars to preceding",
+    "n_values": 7,
+    "deleted_values": 0,
+    "deleted_errorbars": 0,
+    "value_range": [
+     0.40712222,
+     0.79305124
+    ],
+    "rows": [
+     {
+      "band": "1 Coastal_aerosol",
+      "usgs_value": 0.68195909,
+      "usgs_errorbar": 0.0014741602,
+      "centre_value": 0.679657490396668,
+      "centre_minus_band": -0.002301599603331983
+     },
+     {
+      "band": "2 Blue",
+      "usgs_value": 0.71235472,
+      "usgs_errorbar": 0.0015756021,
+      "centre_value": 0.7132695541952,
+      "centre_minus_band": 0.0009148341951999983
+     },
+     {
+      "band": "3 Green",
+      "usgs_value": 0.75719529,
+      "usgs_errorbar": 0.0015236856,
+      "centre_value": 0.7566513773518898,
+      "centre_minus_band": -0.0005439126481101564
+     },
+     {
+      "band": "4 Red",
+      "usgs_value": 0.76858628,
+      "usgs_errorbar": 0.0015499198,
+      "centre_value": 0.7691990943305432,
+      "centre_minus_band": 0.0006128143305432765
+     },
+     {
+      "band": "5 NIR",
+      "usgs_value": 0.79111445,
+      "usgs_errorbar": 0.0020639421,
+      "centre_value": 0.7909498091770972,
+      "centre_minus_band": -0.00016464082290279514
+     },
+     {
+      "band": "6 SWIR-1",
+      "usgs_value": 0.79305124,
+      "usgs_errorbar": 0.0011095892,
+      "centre_value": 0.793482633486,
+      "centre_minus_band": 0.00043139348599996463
+     },
+     {
+      "band": "7 SWIR-2",
+      "usgs_value": 0.40712222,
+      "usgs_errorbar": 0.0019614559,
+      "centre_value": 0.30127045756147425,
+      "centre_minus_band": -0.10585176243852573
+     }
+    ]
+   },
+   "s2a": {
+    "value_header": "S07SNTL2 Record=1891: Kaolinite CM9                 BECKb AREF",
+    "errorbar_header": "S07SNTL2 Record=1892:  error bars to preceding",
+    "n_values": 13,
+    "deleted_values": 0,
+    "deleted_errorbars": 0,
+    "value_range": [
+     0.40196103,
+     0.79321814
+    ],
+    "rows": [
+     {
+      "band": "B1",
+      "usgs_value": 0.68333608,
+      "usgs_errorbar": 0.0015321743,
+      "centre_value": 0.6836174081753272,
+      "centre_minus_band": 0.0002813281753272223
+     },
+     {
+      "band": "B2",
+      "usgs_value": 0.72161955,
+      "usgs_errorbar": 0.0015350592,
+      "centre_value": 0.7207104947502,
+      "centre_minus_band": -0.000909055249800006
+     },
+     {
+      "band": "B3",
+      "usgs_value": 0.75716591,
+      "usgs_errorbar": 0.0015188177,
+      "centre_value": 0.756508110461307,
+      "centre_minus_band": -0.0006577995386930491
+     },
+     {
+      "band": "B4",
+      "usgs_value": 0.76882178,
+      "usgs_errorbar": 0.0016441836,
+      "centre_value": 0.7698380799756996,
+      "centre_minus_band": 0.0010162999756996305
+     },
+     {
+      "band": "B5",
+      "usgs_value": 0.77203631,
+      "usgs_errorbar": 0.002073745,
+      "centre_value": 0.7732215914954701,
+      "centre_minus_band": 0.0011852814954701474
+     },
+     {
+      "band": "B6",
+      "usgs_value": 0.77871144,
+      "usgs_errorbar": 0.0016982777,
+      "centre_value": 0.7804674123898858,
+      "centre_minus_band": 0.0017559723898857849
+     },
+     {
+      "band": "B7",
+      "usgs_value": 0.78693807,
+      "usgs_errorbar": 0.0015348773,
+      "centre_value": 0.7866250533479416,
+      "centre_minus_band": -0.00031301665205840656
+     },
+     {
+      "band": "B8",
+      "usgs_value": 0.79126179,
+      "usgs_errorbar": 0.0026571208,
+      "centre_value": null,
+      "centre_minus_band": null
+     },
+     {
+      "band": "B8A",
+      "usgs_value": 0.79082572,
+      "usgs_errorbar": 0.002029307,
+      "centre_value": 0.7907578452655258,
+      "centre_minus_band": -6.787473447411596e-05
+     },
+     {
+      "band": "B9",
+      "usgs_value": 0.77562404,
+      "usgs_errorbar": 0.0014336475,
+      "centre_value": 0.776254930161862,
+      "centre_minus_band": 0.0006308901618620189
+     },
+     {
+      "band": "B10",
+      "usgs_value": 0.61550826,
+      "usgs_errorbar": 0.0014790907,
+      "centre_value": 0.6352426447285051,
+      "centre_minus_band": 0.019734384728505083
+     },
+     {
+      "band": "B11",
+      "usgs_value": 0.79321814,
+      "usgs_errorbar": 0.0011156729,
+      "centre_value": 0.7948738099511421,
+      "centre_minus_band": 0.0016556699511420803
+     },
+     {
+      "band": "B12",
+      "usgs_value": 0.40196103,
+      "usgs_errorbar": 0.0019114314,
+      "centre_value": 0.2952061972716828,
+      "centre_minus_band": -0.1067548327283172
+     }
+    ]
+   }
+  },
+  "hematite": {
+   "native_header": "splib07a Record=4865: Hematite GDS27                BECKa AREF",
+   "oli": {
+    "value_header": "S07LSAT8 Record=1521: Hematite GDS27                BECKa AREF",
+    "errorbar_header": "S07LSAT8 Record=1522:  error bars to preceding",
+    "n_values": 7,
+    "deleted_values": 0,
+    "deleted_errorbars": 0,
+    "value_range": [
+     0.020519828,
+     0.83414191
+    ],
+    "rows": [
+     {
+      "band": "1 Coastal_aerosol",
+      "usgs_value": 0.020519828,
+      "usgs_errorbar": 0.0005291389,
+      "centre_value": 0.02076097343089477,
+      "centre_minus_band": 0.00024114543089476942
+     },
+     {
+      "band": "2 Blue",
+      "usgs_value": 0.020571986,
+      "usgs_errorbar": 0.00066922797,
+      "centre_value": 0.021055306350899992,
+      "centre_minus_band": 0.000483320350899992
+     },
+     {
+      "band": "3 Green",
+      "usgs_value": 0.048195481,
+      "usgs_errorbar": 0.00069140748,
+      "centre_value": 0.036389374613835825,
+      "centre_minus_band": -0.011806106386164174
+     },
+     {
+      "band": "4 Red",
+      "usgs_value": 0.20064883,
+      "usgs_errorbar": 0.00061870081,
+      "centre_value": 0.19964671253082536,
+      "centre_minus_band": -0.0010021174691746404
+     },
+     {
+      "band": "5 NIR",
+      "usgs_value": 0.23192556,
+      "usgs_errorbar": 0.001611072,
+      "centre_value": 0.23147822731615772,
+      "centre_minus_band": -0.0004473326838422831
+     },
+     {
+      "band": "6 SWIR-1",
+      "usgs_value": 0.83414191,
+      "usgs_errorbar": 0.00089571608,
+      "centre_value": 0.834878497954,
+      "centre_minus_band": 0.0007365879540000009
+     },
+     {
+      "band": "7 SWIR-2",
+      "usgs_value": 0.81318635,
+      "usgs_errorbar": 0.0018079662,
+      "centre_value": 0.8137088407882763,
+      "centre_minus_band": 0.0005224907882763752
+     }
+    ]
+   },
+   "s2a": {
+    "value_header": "S07SNTL2 Record=1571: Hematite GDS27                BECKa AREF",
+    "errorbar_header": "S07SNTL2 Record=1572:  error bars to preceding",
+    "n_values": 13,
+    "deleted_values": 0,
+    "deleted_errorbars": 0,
+    "value_range": [
+     0.020515548,
+     0.83416986
+    ],
+    "rows": [
+     {
+      "band": "B1",
+      "usgs_value": 0.020515548,
+      "usgs_errorbar": 0.00054851628,
+      "centre_value": 0.0205941477304891,
+      "centre_minus_band": 7.859973048909841e-05
+     },
+     {
+      "band": "B2",
+      "usgs_value": 0.020994635,
+      "usgs_errorbar": 0.00066302612,
+      "centre_value": 0.020950098839635004,
+      "centre_minus_band": -4.453616036499686e-05
+     },
+     {
+      "band": "B3",
+      "usgs_value": 0.039380599,
+      "usgs_errorbar": 0.00064426695,
+      "centre_value": 0.03465868165247976,
+      "centre_minus_band": -0.004721917347520241
+     },
+     {
+      "band": "B4",
+      "usgs_value": 0.20925842,
+      "usgs_errorbar": 0.00059948221,
+      "centre_value": 0.2088036087246872,
+      "centre_minus_band": -0.00045481127531279975
+     },
+     {
+      "band": "B5",
+      "usgs_value": 0.2641488,
+      "usgs_errorbar": 0.00068950327,
+      "centre_value": 0.2637425002669947,
+      "centre_minus_band": -0.00040629973300532196
+     },
+     {
+      "band": "B6",
+      "usgs_value": 0.31016725,
+      "usgs_errorbar": 0.00083712349,
+      "centre_value": 0.31106040971454574,
+      "centre_minus_band": 0.0008931597145457326
+     },
+     {
+      "band": "B7",
+      "usgs_value": 0.28305882,
+      "usgs_errorbar": 0.0005784168,
+      "centre_value": 0.2838226487042783,
+      "centre_minus_band": 0.0007638287042783243
+     },
+     {
+      "band": "B8",
+      "usgs_value": 0.2464201,
+      "usgs_errorbar": 0.0010516107,
+      "centre_value": 0.23630190718260222,
+      "centre_minus_band": -0.010118192817397786
+     },
+     {
+      "band": "B8A",
+      "usgs_value": 0.2314295,
+      "usgs_errorbar": 0.0015940702,
+      "centre_value": 0.23141323767089222,
+      "centre_minus_band": -1.626232910778569e-05
+     },
+     {
+      "band": "B9",
+      "usgs_value": 0.28215665,
+      "usgs_errorbar": 0.0011831472,
+      "centre_value": 0.28176719992636273,
+      "centre_minus_band": -0.00038945007363727635
+     },
+     {
+      "band": "B10",
+      "usgs_value": 0.81998962,
+      "usgs_errorbar": 0.0010441354,
+      "centre_value": 0.8241214531187376,
+      "centre_minus_band": 0.00413183311873766
+     },
+     {
+      "band": "B11",
+      "usgs_value": 0.83416986,
+      "usgs_errorbar": 0.00091271574,
+      "centre_value": 0.8354869315224503,
+      "centre_minus_band": 0.0013170715224503082
+     },
+     {
+      "band": "B12",
+      "usgs_value": 0.81339681,
+      "usgs_errorbar": 0.0017631451,
+      "centre_value": 0.8136036025460236,
+      "centre_minus_band": 0.0002067925460236264
+     }
+    ]
+   }
+  },
+  "grass": {
+   "native_header": "splib07a Record=21373: Lawn_Grass GDS91 green        BECKa AREF",
+   "oli": {
+    "value_header": "S07LSAT8 Record=6927: Lawn_Grass GDS91 green        BECKa AREF",
+    "errorbar_header": "S07LSAT8 Record=6928:  error bars to preceding",
+    "n_values": 7,
+    "deleted_values": 0,
+    "deleted_errorbars": 0,
+    "value_range": [
+     0.032467656,
+     0.70460784
+    ],
+    "rows": [
+     {
+      "band": "1 Coastal_aerosol",
+      "usgs_value": 0.032467656,
+      "usgs_errorbar": 0.0010479821,
+      "centre_value": 0.03172748770385901,
+      "centre_minus_band": -0.0007401682961409861
+     },
+     {
+      "band": "2 Blue",
+      "usgs_value": 0.038215254,
+      "usgs_errorbar": 0.001224955,
+      "centre_value": 0.0366680266541,
+      "centre_minus_band": -0.0015472273458999944
+     },
+     {
+      "band": "3 Green",
+      "usgs_value": 0.086201496,
+      "usgs_errorbar": 0.0012788904,
+      "centre_value": 0.09488059644035336,
+      "centre_minus_band": 0.00867910044035336
+     },
+     {
+      "band": "4 Red",
+      "usgs_value": 0.044176515,
+      "usgs_errorbar": 0.0010943691,
+      "centre_value": 0.043752153330543296,
+      "centre_minus_band": -0.00042436166945670345
+     },
+     {
+      "band": "5 NIR",
+      "usgs_value": 0.70460784,
+      "usgs_errorbar": 0.0012599104,
+      "centre_value": 0.7043741504803016,
+      "centre_minus_band": -0.0002336895196983768
+     },
+     {
+      "band": "6 SWIR-1",
+      "usgs_value": 0.31383911,
+      "usgs_errorbar": 0.00085051009,
+      "centre_value": 0.3174067099,
+      "centre_minus_band": 0.003567599899999996
+     },
+     {
+      "band": "7 SWIR-2",
+      "usgs_value": 0.15416689,
+      "usgs_errorbar": 0.0018693021,
+      "centre_value": 0.1650863692635221,
+      "centre_minus_band": 0.010919479263522103
+     }
+    ]
+   },
+   "s2a": {
+    "value_header": "S07SNTL2 Record=6977: Lawn_Grass GDS91 green        BECKa AREF",
+    "errorbar_header": "S07SNTL2 Record=6978:  error bars to preceding",
+    "n_values": 13,
+    "deleted_values": 0,
+    "deleted_errorbars": 0,
+    "value_range": [
+     0.032869894,
+     0.70442069
+    ],
+    "rows": [
+     {
+      "band": "B1",
+      "usgs_value": 0.032869894,
+      "usgs_errorbar": 0.0010939687,
+      "centre_value": 0.03180038318409728,
+      "centre_minus_band": -0.0010695108159027161
+     },
+     {
+      "band": "B2",
+      "usgs_value": 0.044644471,
+      "usgs_errorbar": 0.001299504,
+      "centre_value": 0.038975125212745,
+      "centre_minus_band": -0.0056693457872549965
+     },
+     {
+      "band": "B3",
+      "usgs_value": 0.090749301,
+      "usgs_errorbar": 0.0012200912,
+      "centre_value": 0.09494320501428521,
+      "centre_minus_band": 0.00419390401428521
+     },
+     {
+      "band": "B4",
+      "usgs_value": 0.041059934,
+      "usgs_errorbar": 0.0010969043,
+      "centre_value": 0.040644843599856005,
+      "centre_minus_band": -0.00041509040014399423
+     },
+     {
+      "band": "B5",
+      "usgs_value": 0.11850934,
+      "usgs_errorbar": 0.0010025311,
+      "centre_value": 0.11719577885627318,
+      "centre_minus_band": -0.0013135611437268269
+     },
+     {
+      "band": "B6",
+      "usgs_value": 0.49772781,
+      "usgs_errorbar": 0.0011438946,
+      "centre_value": 0.4996188951459766,
+      "centre_minus_band": 0.0018910851459766342
+     },
+     {
+      "band": "B7",
+      "usgs_value": 0.68821192,
+      "usgs_errorbar": 0.0012435578,
+      "centre_value": 0.6882840792012269,
+      "centre_minus_band": 7.215920122694008e-05
+     },
+     {
+      "band": "B8",
+      "usgs_value": 0.70127821,
+      "usgs_errorbar": 0.0011369546,
+      "centre_value": 0.7028867018030506,
+      "centre_minus_band": 0.0016084918030505602
+     },
+     {
+      "band": "B8A",
+      "usgs_value": 0.70442069,
+      "usgs_errorbar": 0.0012079822,
+      "centre_value": 0.7043685086009454,
+      "centre_minus_band": -5.218139905460717e-05
+     },
+     {
+      "band": "B9",
+      "usgs_value": 0.68447512,
+      "usgs_errorbar": 0.00084241893,
+      "centre_value": 0.6850448107366481,
+      "centre_minus_band": 0.000569690736648143
+     },
+     {
+      "band": "B10",
+      "usgs_value": 0.39770752,
+      "usgs_errorbar": 0.0009958162,
+      "centre_value": 0.4065910801535966,
+      "centre_minus_band": 0.008883560153596592
+     },
+     {
+      "band": "B11",
+      "usgs_value": 0.3174676,
+      "usgs_errorbar": 0.00084464398,
+      "centre_value": 0.32109044694924216,
+      "centre_minus_band": 0.0036228469492421422
+     },
+     {
+      "band": "B12",
+      "usgs_value": 0.15602949,
+      "usgs_errorbar": 0.0018394518,
+      "centre_value": 0.16511619792446228,
+      "centre_minus_band": 0.009086707924462284
+     }
+    ]
+   }
+  }
+ },
+ "oli_errorbar_hypothesis": {
+  "hypothesis": "USGS band error bar = response-weighted mean of native error bars (valid channels)",
+  "rows": {
+   "kaolinite": [
+    {
+     "band": "1 Coastal_aerosol",
+     "weighted_mean_native_err": 0.0014910527200544265,
+     "usgs_errorbar": 0.0014741602
+    },
+    {
+     "band": "2 Blue",
+     "weighted_mean_native_err": 0.0015749934004047935,
+     "usgs_errorbar": 0.0015756021
+    },
+    {
+     "band": "3 Green",
+     "weighted_mean_native_err": 0.0015237955625827667,
+     "usgs_errorbar": 0.0015236856
+    },
+    {
+     "band": "4 Red",
+     "weighted_mean_native_err": 0.0015509714213237551,
+     "usgs_errorbar": 0.0015499198
+    },
+    {
+     "band": "5 NIR",
+     "weighted_mean_native_err": 0.002073714383589715,
+     "usgs_errorbar": 0.0020639421
+    },
+    {
+     "band": "6 SWIR-1",
+     "weighted_mean_native_err": 0.0011105325181874999,
+     "usgs_errorbar": 0.0011095892
+    },
+    {
+     "band": "7 SWIR-2",
+     "weighted_mean_native_err": 0.001961881345065857,
+     "usgs_errorbar": 0.0019614559
+    }
+   ],
+   "hematite": [
+    {
+     "band": "1 Coastal_aerosol",
+     "weighted_mean_native_err": 0.0005342396146215723,
+     "usgs_errorbar": 0.0005291389
+    },
+    {
+     "band": "2 Blue",
+     "weighted_mean_native_err": 0.0006690746543069195,
+     "usgs_errorbar": 0.00066922797
+    },
+    {
+     "band": "3 Green",
+     "weighted_mean_native_err": 0.000691416581851261,
+     "usgs_errorbar": 0.00069140748
+    },
+    {
+     "band": "4 Red",
+     "weighted_mean_native_err": 0.0006164114973418439,
+     "usgs_errorbar": 0.00061870081
+    },
+    {
+     "band": "5 NIR",
+     "weighted_mean_native_err": 0.0016216579029972253,
+     "usgs_errorbar": 0.001611072
+    },
+    {
+     "band": "6 SWIR-1",
+     "weighted_mean_native_err": 0.0008960119404576654,
+     "usgs_errorbar": 0.00089571608
+    },
+    {
+     "band": "7 SWIR-2",
+     "weighted_mean_native_err": 0.0018081047771478648,
+     "usgs_errorbar": 0.0018079662
+    }
+   ],
+   "grass": [
+    {
+     "band": "1 Coastal_aerosol",
+     "weighted_mean_native_err": 0.0010537490568378193,
+     "usgs_errorbar": 0.0010479821
+    },
+    {
+     "band": "2 Blue",
+     "weighted_mean_native_err": 0.0012242948777712018,
+     "usgs_errorbar": 0.001224955
+    },
+    {
+     "band": "3 Green",
+     "weighted_mean_native_err": 0.0012789813392981289,
+     "usgs_errorbar": 0.0012788904
+    },
+    {
+     "band": "4 Red",
+     "weighted_mean_native_err": 0.0011059823347281093,
+     "usgs_errorbar": 0.0010943691
+    },
+    {
+     "band": "5 NIR",
+     "weighted_mean_native_err": 0.001361686562773735,
+     "usgs_errorbar": 0.0012599104
+    },
+    {
+     "band": "6 SWIR-1",
+     "weighted_mean_native_err": 0.0008517744758195552,
+     "usgs_errorbar": 0.00085051009
+    },
+    {
+     "band": "7 SWIR-2",
+     "weighted_mean_native_err": 0.0018695127027313792,
+     "usgs_errorbar": 0.0018693021
+    }
+   ]
+  }
+ }
+}

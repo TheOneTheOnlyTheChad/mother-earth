@@ -1,7 +1,12 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 1.22, 9 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 1.27, 9 Dec 2026)
 
 Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
 
+- **Rev 1.27** (9 Dec): GPT passed C2 preview r1. **C2 RC prepared** (`signals-c2-rc`, payload `6678f0f`; manifest 165 `e199a154…f667`; verifier `7f9af5b6…b3e1`; record `reviews/2026-12-09-signals-c2-rc.md`) for GPT's review. S12 stays in force until Chad's Approve line.
+- **Rev 1.26** (9 Dec): GPT's C2 preview review asked for R1–R3 (lifecycle timer, commit boundary, schema lengths); fixed on `signals-c2-ui` (payload `c46befe`, record `reviews/2026-12-09-signals-c2-ui-preview-r1.md`) for GPT's focused recheck.
+- **Rev 1.25** (9 Dec): GPT's rev 2 recheck PASS; Chad accepted D1–D12 and gave the bounded preview go. **C2 preview built** on `signals-c2-ui` (payload `2ebc9a4`; record `reviews/2026-12-09-signals-c2-ui-preview.md`), for GPT's review. Not merged; S12 stays in force.
+- **Rev 1.24** (9 Dec): GPT passed C2's feasibility and direction (review filed unchanged) and asked for revisions. **Assessment rev 2** answers R1 (overlay loading and failure contract), R2 (complete budgets; separate lazy overlay module recommended, no accepted §2 cap raised) and C1–C3. It goes back to GPT for a focused recheck; Chad's decisions D1–D12 follow. Nothing built.
+- **Rev 1.23** (9 Dec): on Chad's go, **C2 moves to in progress — assessment**. Docs-only assessment rev 1 `docs/concepts/SIGNALS-C2-BAND-OVERLAYS-ASSESSMENT-AND-PROPOSAL.md` (branch `signals-c2-assess`, from main `e4e3e75`) is for GPT's review; twelve decisions (D1–D12) wait for Chad. Recommended scope: Landsat 8 OLI only, off by default, FWHM boxes plus a band detail panel with the full response, USGS band values as bars, kaolinite B5 withheld. Nothing built, downloaded or deployed; S12 stays in force.
 - **Rev 1.22** (9 Dec, test-debt close-out): the remaining test debt is **complete** (historical gates merge `982dbd6`, rev 1.16; sound 1c merge `c637dd9`, rev 1.18; Animals test separation merge `e7d627a` of `e74c0e4`, revs 1.19–1.21, with the N1 owner wording in `135ec1a`). All three were tests and records only; the 162 served paths are unchanged and **S12 (merge `e8622a2`) stays the production release and the served comparison in force** (§1, replacing the retired F1 references). §4 marks the repairs done and moves the obsolete exceptions to history; §4b reconciles with checklist rev 119; §8 records the branch cleanup; **§9 gives every remaining Signals item its status**. **Next programme: C2 band overlays, assessment first, only on Chad's next go.** Close-out `reviews/2026-12-09-signals-closeout-testdebt.md`; handover `reviews/2026-12-09-signals-handover-testdebt-to-c2.md`.
 - *(Revs 1.15–1.21, 9 Dec, are recorded inline in §4 and in checklist revs 112–118.)*
 - **Rev 1.14** (9 Dec): branch cleanup on Chad's explicit permission — 18 redundant branches deleted in the GitHub web UI (17 merged into main plus `earth-from-space-stage-d-docs-r2`, no unique change); GitHub now has `main` and 7 branches with unique work (`animals-prep`, `cape-town-public-proposal`, `cape-town-station-rc`, `earth-from-space-fixtures-rc`, `earth-from-space-rc`, `sun-isois-proto`, `widths-preview-rc`), each awaiting Chad's decision. Handover rewritten.
@@ -351,7 +356,7 @@ Results become disclosed scope. Nothing is claimed beyond what was run.
 | Item | Status | What it waits for |
 |---|---|---|
 | C0, C17, F1, S12; T1–T3, X14, Schumann check 12; historical gates, sound 1c, Animals separation, `smoke-fixes` lane | **done** | — |
-| **C2** §2 band overlays (R) | **remaining: next programme**, assessment first | Chad's next go; the retained inputs permit the assessment only, not a build |
+| **C2** §2 band overlays (R) | **in progress: RC for GPT's review** (`docs/concepts/SIGNALS-C2-BAND-OVERLAYS-ASSESSMENT-AND-PROPOSAL.md`) | GPT's review, then Chad's decisions D1–D12; build only on his go |
 | C3 §8 Schumann long-term (R) | remaining | Chad's go |
 | C8 §4 soundscape context (R) | remaining | Chad's go |
 | C13 §11 spectrum reference (A, reference only) | remaining | its source confirmed; Chad's go |

@@ -4,6 +4,34 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 9 Dec 2026
 
+## 9 Dec (see commit time) — **C2 release candidate `signals-c2-rc` for GPT's review** (served bytes = passed preview `c46befe`; not merged, not deployed)
+- GPT's r1 recheck (PASS) filed unchanged (`1aa9ab09…2965`, zip `d93480bf…668a`). Candidate payload `6678f0f`.
+- Manifest `2026-12-09-signals-c2-rc-manifest.json`: 165 paths (+3 added, 3 changed), `e199a154…f667`; verifier `7f9af5b6…b3e1`. Local 165/165 with seven negative controls; the S12 verifier flags exactly the three changed files.
+- Fresh: tooling-t1-t2 14/14, historical-gates 22/22. Reused: preview r1 suites. Private-material scan runs at the RC head (results in GPT's packet, filed at release). Record `reviews/2026-12-09-signals-c2-rc.md`.
+
+## 9 Dec (see commit time) — **C2 preview r1: GPT's R1–R3 fixed, for focused recheck** (branch `signals-c2-ui`; not merged, not deployed)
+- GPT's preview review of `3bfa641` (REVISE R1–R3; loader move accepted) filed unchanged (`d889b51a…9170`, zip `6575324b…ab05`).
+- Fix payload `c46befe`: R1 per-attempt timer; R2 commit exposes the hidden prepared overlay (no rebuild after the last check); R3 pinned response lengths and two-value intervals (overlay and builder). Band data unchanged.
+- Sizes: §2 module 18,481/18,500; overlay 8,989/9,000; opening §2 44,596; increment 17,730; through first use 62,326; HTML +2,172.
+- Tests: C2 suite 85/85; 23/23 controls; builder 5/5 faults; §2 suite 87/87; signals-ui 66/66. Record `reviews/2026-12-09-signals-c2-ui-preview-r1.md`.
+
+## 9 Dec (see commit time) — **C2 band overlay: branch preview for GPT's review** (on Chad's D1–D12 and preview go; branch `signals-c2-ui`; not merged, not deployed)
+- GPT's rev 2 recheck (PASS) filed unchanged (`5dbf1f7a…c629`, zip `c859f20a…46b8`); assessment rev 2.1 with its two wording edits.
+- Payload `2ebc9a4`: overlay `signals-spectral-oli.js` 8,997 B; band file 8,741 B (byte-identical to the reviewed candidate); `signals-spectral.js` 18,497 B; `signals.html` +2,172 B; Sources §2 entry. All accepted caps hold (both module margins 3 B).
+- Tests: new suite 75/75 with 20/20 fault controls biting; builder check and 4/4 builder controls; §2 suite 87/87; signals-ui 66/66; smoke-fixes 114/114. Two defects found by the new tests and fixed (raw parse message; keyboard focus lost on redraw).
+- Disclosed: fetch/verify code sits in the lazy overlay with pins kept in the SRI-pinned §2 module, to keep §2's caps. Record `reviews/2026-12-09-signals-c2-ui-preview.md`.
+
+## 9 Dec (see commit time) — **C2 assessment rev 2 for GPT's focused recheck** (docs only; branch `signals-c2-assess`; no served file changed)
+- GPT's review of rev 1 filed unchanged: `reviews/2026-12-09-signals-c2-assessment-review-gpt.md` (sha256 `8424617e4dd7776fa0e8cbd2bf4e9fe4cc8a812e2482c9991a8d17b5105d8005`) and its evidence zip (`42b49299bf7982ac3b36a97efb485d1e13194b5604933fda38d49942cb339dbe`), both equal to GPT's originals. Feasibility and direction PASS; revise R1, R2; clarify C1–C3.
+- Rev 2: R1 explicit overlay loading/failure contract (§7.2) and A10a–A10j; R2 complete budgets with three options (§7.3), B1 separate lazy overlay module recommended (no accepted §2 cap raised), D8 rewritten, A13; C1 D3 now measured half-maximum crossings; C2 wording (rounded from source, linear centre estimate, 0.828–0.851 µm, response-weighted resamplings); C3 A2/A6/A7 scope. Complete candidate data file measured at 8,741 B and static table at 1,055 B (`measure_candidate_rev2.py`, evidence only).
+- No implementation, acquisition, contact, merge or deployment.
+
+## 9 Dec (see commit time) — **C2 band overlays: docs-only assessment rev 1 for GPT's review** (on Chad's go; branch `signals-c2-assess` from main `e4e3e75`; nothing built, downloaded, contacted or deployed; no served file changed)
+- Read-in check first: main `e4e3e75` (records-only follow-up of the close-out `c5fdf0b`), clean full-history tree; S12 manifest `6c6197ec…5643` (162) and verifier `5d3e9d3b…4a08` equal; `release_manifest.mjs --check` on a clean export equal; pinned live verifier `manifest_ok` true, 162/162, 13:14:29–13:15:20 SAST.
+- Inputs: the retained Mac `_source-data/signals-spectral/` only (6 top-level files and 48 members verified against the 4 Dec SHA256SUMS). §2's `assess_spectral_rev2.py` re-run unchanged on 9 Dec: identical results (reused with attribution).
+- Findings: the three released Beckman samples are exact in both resampled archives; OLI responses are Landsat 8 pre-launch (Barsi and others, 2014) via ENVI 5.3, not OLI-2; USGS FWHM = half-max width of the shipped responses; 2.9–8.4 % of each OLI response lies outside its FWHM box; box edges differ from §1's NASA ranges by up to 0.0054 µm; kaolinite B5 withheld (coverage 0.953461) though USGS publishes 0.79111; band error-bar method not documented and not reproduced; boxes are 1.5–8 px wide at 320 px for five bands, so a band detail panel is proposed.
+- Assessment `docs/concepts/SIGNALS-C2-BAND-OVERLAYS-ASSESSMENT-AND-PROPOSAL.md` (rev 1), evidence `reviews/evidence/2026-12-09-signals-c2-assessment/`. Twelve decisions D1–D12 open for Chad after GPT's review. No build until his go.
+
 ## 9 Dec (see commit time) — **SIGNALS remaining test debt CLOSED OUT; handover to C2** (records and cleanup only; nothing served changed)
 - Rechecked: main `10bb6de` (`git ls-remote`), clean full-history tree; the three branch tips are in main; S12 manifest `6c6197ec…5643` and verifier `5d3e9d3b…4a08` sha256 equal; `release_manifest.mjs --check` on a clean export: equal, 162; 162 served paths byte-identical `e8622a2`→`10bb6de`. Live evidence reused (Claude 162/162 at 12:40:14–12:41:06; no served change since). Animals merge `e7d627a` tree = approved head `e74c0e4` (`ddf390f5…6192`); later test-file change = the two N1 wording lines only. All 10 GPT reviews and 10 zips of 9 Dec in the repo equal GPT's originals; no unfiled review.
 - Records: plan rev 1.22 (S12 in force replacing F1 references; repairs done; obsolete exceptions to history; §4c current limits; §9 status of every remaining item); checklist rev 119; START-HERE, HANDOVER pointer. Close-out `reviews/2026-12-09-signals-closeout-testdebt.md`; handover `reviews/2026-12-09-signals-handover-testdebt-to-c2.md` (Project `claude/HANDOVER-SIGNALS-TESTDEBT-TO-C2.md`).
