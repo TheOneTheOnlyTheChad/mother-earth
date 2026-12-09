@@ -1,5 +1,7 @@
 # SIGNALS programme checklist
 
+**Rev 117, 9 Dec 2026 — Animals test separation revision 1 (GPT HOLD R1–R3 filed unchanged)**: ☐ GPT focused recheck of change `8981589`: R1 13m commits only, its current-tree Soil conditions retired (owner soil-ui, manifest); R2 20 maintenance fallbacks removed (missing maintenance fails); R3 13c2 scoped to the Animals section, every #animals anchor counted; controls 15 active (3 new), 92 retired; section 13 46/0; 269 functional results reused; 0/162 served changed. Held: C2, handover.
+
 **Rev 116, 9 Dec 2026 — Animals test separation preview (Chad's go; separate from the historical gates and sound 1c)**: ☐ GPT review of branch `animals-test-separation` (change `0c5b3b2`): section 13 mapped (122 assertions: 4 current incl. 2 extracted, 42 historical retained, 78 pins retired with owners); 104 section-13 controls → 2 kept, 10 retargeted, 92 retired; full suite 315/0 (current 273/0, historical 42/0); 0/162 served changed. ☑ historical gates (`982dbd6`) and ☑ sound 1c (`c637dd9`) stay complete. Held: C2, handover.
 
 **Rev 115, 9 Dec 2026 — sound 1c merged (Chad's Approve line; GPT PASS filed unchanged)**: ☑ merge `c637dd9` of `1cd4ea8` (tests and records only; 162 served paths unchanged; live 162/162). Separate from the historical gates (☑ `982dbd6`). Next, on its own go: Animals separation. Held: C2, handover.
