@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 9 Dec 2026
 
+## 9 Dec (see commit time) — **C2 release candidate `signals-c2-rc` for GPT's review** (served bytes = passed preview `c46befe`; not merged, not deployed)
+- GPT's r1 recheck (PASS) filed unchanged (`1aa9ab09…2965`, zip `d93480bf…668a`). Candidate payload `6678f0f`.
+- Manifest `2026-12-09-signals-c2-rc-manifest.json`: 165 paths (+3 added, 3 changed), `e199a154…f667`; verifier `7f9af5b6…b3e1`. Local 165/165 with seven negative controls; the S12 verifier flags exactly the three changed files.
+- Fresh: tooling-t1-t2 14/14, historical-gates 22/22. Reused: preview r1 suites. Private-material scan runs at the RC head (results in GPT's packet, filed at release). Record `reviews/2026-12-09-signals-c2-rc.md`.
+
 ## 9 Dec (see commit time) — **C2 preview r1: GPT's R1–R3 fixed, for focused recheck** (branch `signals-c2-ui`; not merged, not deployed)
 - GPT's preview review of `3bfa641` (REVISE R1–R3; loader move accepted) filed unchanged (`d889b51a…9170`, zip `6575324b…ab05`).
 - Fix payload `c46befe`: R1 per-attempt timer; R2 commit exposes the hidden prepared overlay (no rebuild after the last check); R3 pinned response lengths and two-value intervals (overlay and builder). Band data unchanged.
