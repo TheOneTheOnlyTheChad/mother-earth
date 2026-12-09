@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 9 Dec 2026
 
+## 9 Dec (see commit time) — **C2 assessment rev 2 for GPT's focused recheck** (docs only; branch `signals-c2-assess`; no served file changed)
+- GPT's review of rev 1 filed unchanged: `reviews/2026-12-09-signals-c2-assessment-review-gpt.md` (sha256 `8424617e4dd7776fa0e8cbd2bf4e9fe4cc8a812e2482c9991a8d17b5105d8005`) and its evidence zip (`42b49299bf7982ac3b36a97efb485d1e13194b5604933fda38d49942cb339dbe`), both equal to GPT's originals. Feasibility and direction PASS; revise R1, R2; clarify C1–C3.
+- Rev 2: R1 explicit overlay loading/failure contract (§7.2) and A10a–A10j; R2 complete budgets with three options (§7.3), B1 separate lazy overlay module recommended (no accepted §2 cap raised), D8 rewritten, A13; C1 D3 now measured half-maximum crossings; C2 wording (rounded from source, linear centre estimate, 0.828–0.851 µm, response-weighted resamplings); C3 A2/A6/A7 scope. Complete candidate data file measured at 8,741 B and static table at 1,055 B (`measure_candidate_rev2.py`, evidence only).
+- No implementation, acquisition, contact, merge or deployment.
+
 ## 9 Dec (see commit time) — **C2 band overlays: docs-only assessment rev 1 for GPT's review** (on Chad's go; branch `signals-c2-assess` from main `e4e3e75`; nothing built, downloaded, contacted or deployed; no served file changed)
 - Read-in check first: main `e4e3e75` (records-only follow-up of the close-out `c5fdf0b`), clean full-history tree; S12 manifest `6c6197ec…5643` (162) and verifier `5d3e9d3b…4a08` equal; `release_manifest.mjs --check` on a clean export equal; pinned live verifier `manifest_ok` true, 162/162, 13:14:29–13:15:20 SAST.
 - Inputs: the retained Mac `_source-data/signals-spectral/` only (6 top-level files and 48 members verified against the 4 Dec SHA256SUMS). §2's `assess_spectral_rev2.py` re-run unchanged on 9 Dec: identical results (reused with attribution).
