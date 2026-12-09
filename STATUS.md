@@ -2,6 +2,14 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 9 Dec 2026
+
+## 9 Dec, 03:45–03:51 SAST — **SIGNALS F1 `signals-polish` RELEASED** (page only, no hub)
+- Chad's Approve line for RC head `a4609e4dc45d9c2078c0b0f9cdee09ebc7011741` (candidate `755b37f`). GPT final RC review PASS filed unchanged (`reviews/2026-12-08-signals-polish-rc-final-review-gpt.md`, `e9273b56…70bc`; zip `457ac928…f878`).
+- Merge `b76cf9c1b5c4123876c3a990c8da89b16e4c2297` (tree = RC head), push returned 03:45:09 SAST; Pages run completed 03:47:49 SAST. The first merge attempt made no commit (`-F -` did not read stdin; nothing pushed).
+- Live: manifest `30138af2…e2b8` and verifier `a186c7bb…af44` served equal to their pins; **`manifest_ok` true, 162/162, 03:48:14–03:49:10 SAST**. Focused smoke: Schumann caption at 390 px on two lines, inside the chart and clear of the day labels; seismic full hour and P-wave excerpt reach "Finished. Press Play to hear it again.", replay and Stop work; `hasPool` false after leaving. Hub 0.6.25 read only.
+- Record `reviews/2026-12-09-signals-polish-release-record.md`; checklist **rev 103**. Rollback `git revert -m 1 b76cf9c`. Exceptions carried as GPT ruled; T1–T3, privacy decisions and branches unchanged. Close-out on Chad's word.
+
 # 8 Dec 2026
 
 ## 8 Dec (see commit time) — **SIGNALS F1 `signals-polish` RC prepared, for GPT's final review** (no merge or deployment)

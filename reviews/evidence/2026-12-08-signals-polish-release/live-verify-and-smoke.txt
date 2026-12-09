@@ -1,0 +1,28 @@
+SIGNALS F1 signals-polish release, live checks by Claude in the browser pane (8 → 9 Dec 2026). Values are as printed by the page; times SAST unless marked.
+
+Pages deployment: GitHub "pages build and deployment" for b76cf9c — created 01:45:10 UTC, completed success 01:47:49 UTC (03:47:49 SAST).
+First fetch at ~03:46 SAST (before the build finished): manifest and verifier 404 (the Pages 404 page; 9,379 B). Not a verification attempt; the verifier was not run.
+
+Pinned verification (tab on the live manifest URL; fetches cache:'no-store'):
+  manifest  200  26,745 B  sha256 30138af27de93347e6ad0f25cbf32df05aa086a23a3531f162b7c8c50e5ce2b8  (= pin)
+  verifier  200  20,609 B  sha256 a186c7bbf34af2637860485ac0bce05cb290ef8499cba55c0d73388db36baf44  (= pin)
+  verifier text indirect-eval'd unchanged, detached; result read back:
+  {"candidate":"755b37f873b1db71a96e8ea77d5c498b059f976f","manifest_ok":true,"manifest_error":null,"checked":162,"ok":162,"bad":[],"started_sast":"2026/12/09, 03:48:14 SAST","ended_sast":"2026/12/09, 03:49:10 SAST"}
+
+Focused smoke, live signals.html (real clicks in the pane):
+  Schumann at a 390 x 844 emulated viewport, IBM Plex Mono loaded, module signals-schumann.js?v=202612081900:
+    {"st":"ready","vw":390,"svgW":356,"lines":["February 2023, source UT labels","(day ticks at 00:00)"],"L":97.18,"R":55.42,"B":1.15,"tickGap":1.91,"nTicks":11,"plex":true,"overflow":false}
+  Seismic at the pane's desktop size (1024 x 768), module signals-seismic.js?v=202612081900, state ready, hasPool true:
+    Play (full hour) -> "Playing the full hour (800×, one gain for the whole file)."
+    after natural end -> {"msg":"Finished. Press Play to hear it again.","ended":[true],"loopOn":false}
+    Play again -> "Playing the full hour (800×, one gain for the whole file)." (currentTime 0.93 s, not paused)
+    Stop -> "Stopped."
+    select P-wave excerpt -> variant pexc, excerpt loaded
+    Play -> natural end -> {"msg":"Finished. Press Play to hear it again.","ended":[false,true],"loopOn":false}
+    Play again -> "Playing the P-wave excerpt (800×, separately levelled)."
+    Stop -> "Stopped."
+  E14: synthetic pagehide (persisted) -> {"hasPoolBefore":true,"afterLeave":{"state":"idle","hasPool":false}}
+  Console errors on this page: none (three 404s logged from the earlier pre-deploy manifest loads).
+
+Hub, read only (GET /status): 200, collector_version "0.6.25", now 2026-12-09T01:51:27.622Z. No mutation.
+Not tested: Safari/iPhone, VoiceOver, real bfcache, slow networks, hardware audio timing.

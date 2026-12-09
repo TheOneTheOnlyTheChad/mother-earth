@@ -1,0 +1,6 @@
+check-activated: {"activated": true, "blobs_scanned": 6732, "archive_members": 3165, "forbidden_sha256": 8, "images_pixel_compared": 0, "forbid_pixel_refs": 2, "permit_pixels": true, "private_text_files": 5, "private_markers": 78, "pre_existing_in_base": {"REGISTER.md": 1, "reviews/2026-12-06-signals-ionosphere-assessment-review-gpt.md": 8, "reviews/evidence/2026-11-28-moon-lend-review-logs.tgz!moon-lend-rc/files/REGISTER.md": 1, "reviews/evidence/2026-12-05-signals-gw-rc-review-gpt/SIGNALS-GW-RC-REVIEW-EVIDENCE-2026-12-05.zip!REGISTER.md": 1, "reviews/evidence/2026-12-05-signals-gw-rc-final-recheck-gpt/SIGNAL
+FAIL 0g the inverse restores the candidate base (3d3c78d): sources.html exactly; signals.html exactly outside the overview's generated table, Open label and loader pin 
+FAIL 0k served scope against the candidate base 3d3c78d: only the ionosphere files and the overview module (its added row) change ["signals-schumann.js","signals-seismic.js","signals.html"]
+measured: module 6189 image 19256 first open 25445 static growth 13689 base 3d3c78d (local private checks)
+signals-iono-activated: 54 passed, 2 failed
+exit 1
