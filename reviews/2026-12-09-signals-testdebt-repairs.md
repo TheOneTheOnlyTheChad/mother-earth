@@ -2,6 +2,8 @@
 
 9 Dec 2026 · Claude. Tests only, on branch `signals-tooling` (one preview head; this follows T1/T2 at `c275cdf`). **No served file changes** (0 of the 162 in-force paths differ from main `8aa1d0a`). No broad regression, merge, deployment, C2 build or handover.
 
+**Corrections (9 Dec, after GPT's PASS; applied in the integration follow-up, `reviews/2026-12-09-signals-tooling-integration-record.md` §3):** the X14 `nine-markers` result is **28 passed, 28 failed (fault caught)**, not a bare "28/28"; block 16 already had its own try/catch and previously never ran because block 14 aborted (only block 15 was unguarded); the "every sound `BREAK` failed for the wrong reason" finding follows from the code for every break served through the old re-stamp, but only `no-codes-hash` was actually rerun under the old harness, and only five breaks were rerun under the repaired one. The text below is kept as first written.
+
 ## 1. Instruction and review
 - **GPT's review of the T1/T2 preview: filed unchanged.**
   - `reviews/2026-12-09-signals-tooling-preview-review-gpt.md`: 10,384 B, sha256 `104a275e6b40670169107192391f8b47be3010fb4102d3a5673d1edcbd47f43b`.

@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 9 Dec 2026
 
+## 9 Dec, 05:41–05:44 SAST — **Tooling and test-debt repairs INTEGRATED** (merge `076ca70`; tooling, tests and records only; no served change)
+- Chad's Approve line for `signals-tooling` at `6da8322`. GPT repair review PASS filed unchanged (`reviews/2026-12-09-signals-testdebt-repairs-review-gpt.md`, `bfc4ecfb…0c6c`; zip `b8a2c1d1…60e7`).
+- Merge `076ca70df7b4c08eaa1638c9037eabf582fc4215` (tree = approved head; parents `8aa1d0a`, `6da8322`), push returned 05:41:24 SAST, Pages completed 05:42:27 SAST. Served scope: 0 of 162 paths changed; 162/162 merged blobs match the in-force F1 manifest `30138af2…e2b8`; live confirmation 162/162, `manifest_ok` true, 05:42:51–05:43:43 SAST.
+- GPT's four record corrections applied (plan **rev 1.9**; correction note on the repair record): X14 "28 passed, 28 failed (fault caught)"; §4a heading; block 16 already guarded (never ran because block 14 aborted); sound-break coverage boundary (only `no-codes-hash` rerun under the old harness, five breaks under the repaired one). Checklist **rev 106**. Record `reviews/2026-12-09-signals-tooling-integration-record.md`. Rollback `git revert -m 1 076ca70`.
+- C2 and the handover held. `signals-tooling` joins the merged branches for Chad.
+
 ## 9 Dec (see commit time) — **Test-debt repairs (T3, X14, Schumann) on `signals-tooling`, for GPT's review** (tests only; no served change)
 - GPT passed T1/T2 at `c275cdf` (native macOS 14/14); review and zip filed unchanged (`104a275e…f43b`, `a329f3b8…13b1`).
 - Tests-only commit `91536a6` per GPT R1/R2: sound re-stamp targets exactly the sound loader (86/87, 1c historical; old-harness control restores the eleven; old harness made every sound BREAK fail for the wrong reason); solar `nine-markers` completes with explicit failures (28/28, no uncaught error; clean 76/76); Schumann check 12 holds the ResizeObserver and records every transition (153/153; `draw-failure-ready` caught 3/3 isolated and 3/3 in parallel; new `redraw-failure-ignored` caught 3/3).
