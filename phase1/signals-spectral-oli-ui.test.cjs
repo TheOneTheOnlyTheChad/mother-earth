@@ -5,7 +5,10 @@
  * Expectations come from the committed data files (band file, native spectra), not from the modules.
  * BREAK=<name> edits a served file (pins and integrity are restamped so only the intended fault remains); the edit must apply
  * (else exit 2) and the checks of its group must fail. ONLY=<group,...> runs those groups (the control runner uses this).
- * Leaving is exercised with synthetic pagehide (not real bfcache). Network shaping is by request interception. */
+ * Leaving is exercised with synthetic pagehide (not real bfcache). Network shaping is by request interception.
+ * r1 (GPT preview review, 9 Dec 2026): 9a old module error after a newer attempt started must not cancel the newer deadline (R1);
+ * 9b the commit exposes the prepared overlay without a rebuild, so slow later drawing cannot pass the deadline as "on" (R2);
+ * 4c response-length and interval-shape schema cases with the file re-pinned (R3). */
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), crypto = require('crypto'), cp = require('child_process');
 const BASE = process.argv[2] || 'http://127.0.0.1:8899', ROOT = path.join(__dirname, '..'), BREAK = process.env.BREAK || '';
 const ONLY = (process.env.ONLY || '').split(',').filter(Boolean), run = g => !ONLY.length || ONLY.includes(g);
@@ -33,12 +36,15 @@ const BREAKS = {
   'no-hash': ['oli', 'hash', [["if (buf.byteLength !== pin[1] || await hex(buf) !== pin[2])", "if (buf.byteLength !== pin[1])"]]],
   'schema-rule-dropped': ['oli', 'schema', [["|| D.schema !== 'me-signals-spectral-oli-1' ", ""]]],
   'retry-after-integrity': ['js', 'hash', [["O.term = kind === 'integrity' || kind === 'schema';", "O.term = false;"]]],
-  'no-prereveal-check': ['js', 'deadline', [["    if (left() < 0) throw E(LATE, 'timeout');\n    clearTimeout(O.tm);", "    clearTimeout(O.tm);"]]],
+  'no-prereveal-check': ['js', 'deadline', [["    if (left() < 0) throw E(LATE, 'timeout');\n    clearTimeout(tm);", "    clearTimeout(tm);"]]],
   'stale-adopt': ['js', 'stale', [["const alive = () => gen === O.gen && sg === S.gen && O.state === 'loading' && !ctl.signal.aborted;", "const alive = () => true;"], ["function oliRetire() { O.gen++; if (O.ctl) O.ctl.abort();", "function oliRetire() { O.gen++; if (0) O.ctl.abort();"]]],
   'fail-leaves-overlay': ['js', 'isolation,deadline', [["  redraw(); oliUi(`Bands not shown", "  oliUi(`Bands not shown"]]],
   'module-failure-terminal': ['js', 'module', [["rej(E('its code failed to load or match its fingerprint', 'module'))", "rej(E('its code failed to load or match its fingerprint', 'integrity'))"]]],
   'labels-overlap': ['oli', 'narrow', [["if (c - last >= 18) {", "if (c - last >= 0) {"]]],
   'em-caption-changed': ['html', 'em', [["passing over at 10:36 South African time", "passing over at 10:37 South African time"]]],
+  'shared-timer': ['js', 'r1', [["  } catch (e) { clearTimeout(tm); if (alive())", "  } catch (e) { clearTimeout(O.tm); if (alive())"]]],
+  'rebuild-on-commit': ['js', 'r2', [["    for (const e of view.querySelectorAll('[visibility=hidden]')) e.removeAttribute('visibility');\n    $('sf-oli-panel').hidden = false; oliUi('');", "    redraw(); oliUi('');"]]],
+  'length-rule-dropped': ['oli', 'schema', [["r.length !== LEN[i] || b.halfmax_um.length + b.positive_um.length !== 4", "r.length < 3"]]],
   'overlay-over-cap': ['oli', 'static', [["(() => {\n'use strict';", "(() => {\n'use strict';\n/*" + 'x'.repeat(200) + "*/"]]],
 };
 if (BREAK && !BREAKS[BREAK]) { console.log('unknown BREAK ' + BREAK); process.exit(2); }
@@ -73,7 +79,7 @@ if (run('static') || run('em') || run('wording')) {
 
 async function page(o = {}) {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: o.w || 1200, height: 900 } });
-  const log = { oliMod: 0, oliData: 0, nat: 0 }, errs = [];
+  const log = { oliMod: 0, oliData: 0, nat: 0, held: [] }, errs = [];
   p.on('pageerror', e => errs.push(e.message));
   await p.route(/fonts\.googleapis|fonts\.gstatic|workers\.dev|storage\.googleapis|usgs\.gov|sciencebase/, r => r.abort());
   const data = o.data ? Buffer.from(o.data) : ORAW, oli = o.oli || oliS;
@@ -81,6 +87,7 @@ async function page(o = {}) {
   await p.route(/signals\.html(\?|$)/, r => r.fulfill({ contentType: 'text/html', body: htmlS.replace(/(s\.src='signals-spectral\.js\?v=[^']+';s\.integrity=')[^']+'/, `$1${sri(js)}'`) }));
   await p.route(/signals-spectral\.js(\?|$)/, r => r.fulfill({ contentType: 'application/javascript', body: js }));
   await p.route(/signals-spectral-oli\.js(\?|$)/, async r => { log.oliMod++; if (o.modBlock && log.oliMod <= o.modBlock) return r.abort('failed');
+    if (o.holdMod) { log.held.push(r); return; }
     try { await r.fulfill({ contentType: 'application/javascript', body: oli }); } catch (e) { /* aborted */ } });
   await p.route(/assets\/signals\/spectral\//, r => { log.nat++; return r.fulfill({ body: NRAW, contentType: 'application/json' }); });
   await p.route(/assets\/signals\/spectral-oli\//, async r => { const n = ++log.oliData;
@@ -187,7 +194,9 @@ const bad = (mut) => { const D = JSON.parse(ORAW); mut(D); return JSON.stringify
     if (run('size')) cases.push(['4a A10b body over the pin: stopped, terminal', { data: Buffer.concat([ORAW, Buffer.from(' '.repeat(50))]), keepPin: true }, 'integrity', /larger than expected/]);
     if (run('hash')) cases.push(['4b A10c same length, one byte changed: terminal', { tamper: true, keepPin: true }, 'integrity', /does not match its fingerprint/]);
     if (run('schema')) for (const [n, mut] of [['parse', null], ['6 bands', D => D.bands.pop()], ['crossings reversed', D => { D.bands[2].halfmax_um.reverse(); }], ['value 1.2', D => { D.samples[1].value[3] = 1.2; }],
-      ['B5 value while withheld', D => { D.samples[0].value[4] = 0.79111; }], ['wrong schema string', D => { D.schema = 'me-signals-spectral-oli-2'; }]])
+      ['B5 value while withheld', D => { D.samples[0].value[4] = 0.79111; }], ['wrong schema string', D => { D.schema = 'me-signals-spectral-oli-2'; }],
+      ['R3 extra response node (B1, 36)', D => { D.bands[0].response.push(0); }], ['R3 missing response node (B4, 68)', D => { D.bands[3].response.pop(); }],
+      ['R3 half-maximum interval with 3 values', D => { D.bands[2].halfmax_um.push(0.6); }]])
       cases.push([`4c A10d schema: ${n}`, { data: mut ? bad(mut) : '{"schema":' }, 'schema', mut ? /not valid/ : /not valid \(parse\)/]);
     for (const [name, o, kind, re] of cases) { const { b, p } = await page(o); try {
       await openReady(p); const s = await switchOn(p), e = await overlayEls(p);
@@ -245,6 +254,30 @@ const bad = (mut) => { const D = JSON.parse(ORAW); mut(D); return JSON.stringify
       ok('7e retry after a module failure loads it', (await Os(p)).state === 'on' && log.oliMod === 2, log);
     } finally { await b.close(); } }
   }
+
+  // R1: an old attempt's late module error must not cancel the newer attempt's deadline
+  if (run('r1')) { const { b, p, log } = await page({ holdMod: true }); try {
+    await openReady(p); await p.click('#sf-oli'); await p.waitForFunction(() => window.__sgSpectralState.oli.state === 'loading');
+    await p.waitForTimeout(300); await p.click('#sf-oli'); await p.waitForTimeout(300);
+    const t0 = Date.now(); await p.click('#sf-oli'); await p.waitForTimeout(500);
+    const n = await p.evaluate(() => document.querySelectorAll('script[src*="signals-spectral-oli"]').length);
+    ok('9a0 old and newer attempts each have their own script element; the shared request stays held', n === 2 && log.held.length === 1 && (await Os(p)).state === 'loading', { n, held: log.held.length });
+    // the old attempt's script error arrives late, on its own element, after the newer attempt installed its timer (GPT's schedule)
+    await p.evaluate(() => document.querySelectorAll('script[src*="signals-spectral-oli"]')[0].dispatchEvent(new Event('error')));
+    await p.waitForTimeout(Math.max(0, 16200 - (Date.now() - t0))); const s = await Os(p), e = await overlayEls(p);
+    ok('9a R1 newer attempt still times out after an old module error (stalled request)', s.state === 'failed' && s.kind === 'timeout' && e.retry, { s, e });
+    await isolated(p, '9a');
+  } finally { await b.close(); } }
+
+  // R2: commit exposes the prepared overlay; a slow visible draw cannot complete the commit past the deadline
+  if (run('r2')) { const slow = oliS.replace("function draw(D, N, sel, g, X0, X1, p, pend, onPick) {", "function draw(D, N, sel, g, X0, X1, p, pend, onPick) { if (!pend) { const t = performance.now(); while (performance.now() - t < 1200); }");
+    const { b, p } = await page({ delay: 14200, oli: slow }); try {
+    await openReady(p);
+    await p.evaluate(() => { window.__t0 = performance.now(); window.__iv = setInterval(() => { const s = window.__sgSpectralState.oli.state; if ((s === 'on' || s === 'failed') && !window.__at) window.__at = [s, performance.now() - window.__t0]; }, 5); });
+    await p.click('#sf-oli'); await oliSettle(p); await p.waitForTimeout(1500);
+    const at = await p.evaluate(() => window.__at), vis = await p.evaluate(() => document.querySelectorAll('#sf-svg [visibility=hidden]').length);
+    ok('9b R2 overlay committed on time from its hidden preparation (no rebuild after the last check)', at && at[0] === 'on' && at[1] <= 15000 && vis === 0, { at, vis });
+  } finally { await b.close(); } }
 
   // A11 narrow widths
   if (run('narrow')) for (const w of [320, 360, 390]) { const { b, p } = await page({ w }); try {

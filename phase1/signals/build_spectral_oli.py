@@ -18,7 +18,7 @@ Contract: docs/concepts/SIGNALS-C2-BAND-OVERLAYS-ASSESSMENT-AND-PROPOSAL.md rev 
 - Self-checks: (1) each crossing width equals USGS's FWHM file to 1e-6 um; (2) the 20 supported values equal a recomputation with
   section 2's rev 2 method (per-run cubic spline, exact coverage, full-grid trapezoid) to 1e-5; (3) exactly one withheld pair,
   kaolinite B5, coverage < 1; (4) the page's schema rules on the builder's own output; (5) data cap 9,000 B.
-- BREAK=nominal-box | include-b5 | unclipped | value-shift each must make the build fail (fault controls for the checks above).
+- BREAK=nominal-box | include-b5 | unclipped | value-shift | extra-node each must make the build fail (fault controls for the checks above).
 Needs numpy and scipy.
 """
 import base64, hashlib, json, os, shutil, sys, tempfile, zipfile
@@ -44,6 +44,7 @@ SCHEMA = "me-signals-spectral-oli-1"
 DATA = "usgs-splib07-oli-bands.json"
 MODULE = "signals-spectral-oli.js"
 DATA_CAP = 9000   # D8 B1
+RESP_LEN = [35, 95, 101, 69, 74, 185, 321]   # R3: pinned response lengths (rev 1 representation)
 TOL = 1e-12       # coverage shortfall treated as complete (section 2 rev 2)
 STRINGS = {
     "instrument": "Landsat 8 OLI",
@@ -128,7 +129,8 @@ def check_schema(D):
         r = b["response"]; end = b["response_start_um"] + (len(r) - 1) * b["response_step_um"]
         need(all(fin(z) for z in (lo, hi, p0, p1, b["usgs_centre_um"], b["usgs_fwhm_um"])), f"{b['id']} numbers")
         need(lo < hi and p0 <= lo and hi <= p1 and b["response_start_um"] <= p0 and p1 <= end + 1e-9, f"{b['id']} crossing order")
-        need(b["response_step_um"] == 0.001 and len(r) >= 3, f"{b['id']} response grid")
+        need(b["response_step_um"] == 0.001 and len(r) == RESP_LEN[int(b["id"][1]) - 1], f"{b['id']} response length {len(r)}")
+        need(len(b["halfmax_um"]) == 2 and len(b["positive_um"]) == 2, f"{b['id']} interval shapes")
         need(all(fin(z) and 0 <= z <= 1 for z in r) and max(r) == 1, f"{b['id']} response values")
         need(fin(b["outside_halfmax_share"]) and 0 <= b["outside_halfmax_share"] < 1, f"{b['id']} outside share")
     need([s["id"] for s in D["samples"]] == [s[3] for s in SAMPLES], "sample ids")
@@ -176,6 +178,7 @@ def build(out):
             pos = np.flatnonzero(r > 0); nz = np.flatnonzero(r != 0); a, b = max(nz[0] - 1, 0), min(nz[-1] + 1, len(r) - 1)
             outside = 1 - lin_integral(x, r, lo, hi) / trap(r, x)
             resp = [round(float(v), 4) for v in r[a:b + 1]] if BREAK == "unclipped" else [round(max(0.0, float(v)), 4) for v in r[a:b + 1]]
+            if BREAK == "extra-node" and k == 0: resp.append(0.0)
             bands.append({"id": bid, "name": label, "usgs_centre_um": round(float(cen[k]), 5), "usgs_fwhm_um": round(float(fw[k]), 5),
                           "halfmax_um": [round(lo, 5), round(hi, 5)], "positive_um": [round(float(x[pos[0]]), 3), round(float(x[pos[-1]]), 3)],
                           "outside_halfmax_share": round(outside, 4), "response_start_um": round(float(x[a]), 3), "response_step_um": 0.001,

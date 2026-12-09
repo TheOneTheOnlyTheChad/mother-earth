@@ -11,7 +11,7 @@ const $ = id => document.getElementById(id);
 const PINS = {"data":["usgs-splib07a-beck-3.json",26115,"5df38d2238c86bc2c69a0d9ebdf90cdcf8c7c79c77e2beebfb9a5b9412a18350"],"nulls":[10,6,23]};
 /* END BUILDER DATA */
 /* BEGIN OLI BUILDER DATA */
-const OLI_PINS = {"module":["signals-spectral-oli.js","sha384-R3lZkHw2x5RqQVK25DcFCRfP8RZR4TTAW4ySc7GlHzlShemQWmbm3TzfwF7Q2NFP"],"data":["usgs-splib07-oli-bands.json",8741,"0888253eb146c22e2e3a9c53cea8194468136dd55a935b735c8d45730f29b23d"]};
+const OLI_PINS = {"module":["signals-spectral-oli.js","sha384-jV8NvX2jas9jET0DG99IDLnYPQq4/GWjuoFIMuWz4NOp/3yw8wIUQA2TVmfzdd61"],"data":["usgs-splib07-oli-bands.json",8741,"0888253eb146c22e2e3a9c53cea8194468136dd55a935b735c8d45730f29b23d"]};
 /* END OLI BUILDER DATA */
 const DIR = 'assets/signals/spectral/', DEADLINE_MS = 15000, N = 480, X0 = 0.25, X1 = 3.0;
 const SM = [
@@ -124,7 +124,7 @@ async function oliOn(t0) {
   oliRetire(); const gen = O.gen, sg = S.gen, ctl = new AbortController(), P = OLI_PINS; O.ctl = ctl; O.state = 'loading'; O.kind = O.why = ''; oliUi('Loading…');
   const LATE = 'it took longer than 15 seconds', left = () => 15000 - (performance.now() - t0), E = (m, kind) => Object.assign(new Error(m), { kind });
   const alive = () => gen === O.gen && sg === S.gen && O.state === 'loading' && !ctl.signal.aborted;
-  O.tm = setTimeout(() => oliFail(gen, LATE, 'timeout'), Math.max(0, left()));
+  const tm = O.tm = setTimeout(() => oliFail(gen, LATE, 'timeout'), Math.max(0, left()));
   try {
     if (!window.__sgSpectralOli) await new Promise((res, rej) => { const s = document.createElement('script');
       s.onload = res; s.onerror = () => { s.remove(); rej(E('its code failed to load or match its fingerprint', 'module')); };
@@ -137,8 +137,10 @@ async function oliOn(t0) {
     try { draw(); } catch (e) { throw E('drawing the bands failed', 'draw'); }
     if (!alive()) return;
     if (left() < 0) throw E(LATE, 'timeout');
-    clearTimeout(O.tm); O.ctl = null; O.pend = 0; O.state = 'on'; redraw(); oliUi('');
-  } catch (e) { clearTimeout(O.tm); if (alive()) oliFail(gen, e.message, e.kind || 'network'); }
+    clearTimeout(tm); O.ctl = null; O.pend = 0; O.state = 'on';
+    for (const e of view.querySelectorAll('[visibility=hidden]')) e.removeAttribute('visibility');
+    $('sf-oli-panel').hidden = false; oliUi('');
+  } catch (e) { clearTimeout(tm); if (alive()) oliFail(gen, e.message, e.kind || 'network'); }
 }
 function oliDraw(g) { const p = $('sf-oli-panel');
   if (O.api && O.D && (O.state === 'on' || O.pend)) return O.api.draw(O.D, S.D, O.sel, g, X0, X1, p, O.pend, b => { if (O.state === 'on') { O.sel = b; redraw(); } });
@@ -165,7 +167,7 @@ function build() {
 <p class="sf-key"><label><input type="checkbox" id="sf-oli"> Show Landsat 8 OLI bands (18 KB)</label> <button type="button" id="sf-oli-retry" hidden>Try again</button> <span id="sf-oli-st" role="status"></span></p><div id="sf-oli-panel" hidden></div>
 <p class="dim">Hematite’s first valid channel (0.2481 µm) lies just left of the axis; the readout reaches it. No curve is extended past its own first or last channel.</p></div>`;
   $('sf-band').checked = S.band;
-  $('sf-band').addEventListener('change', e => { S.band = e.target.checked; try { draw(); } catch (x) { fail(S.gen, 'the graph could not be drawn', 'draw'); } });
+  $('sf-band').addEventListener('change', e => { S.band = e.target.checked; redraw(); });
   const svg = $('sf-svg'); svg.addEventListener('keydown', onKey); svg.addEventListener('pointerdown', onPointer);
   $('sf-oli').addEventListener('change', e => { if (e.target.checked) oliOn(performance.now()); else { oliRetire(); O.state = 'off'; redraw(); oliUi(''); } });
   $('sf-oli-retry').addEventListener('click', () => oliOn(performance.now()));
@@ -234,7 +236,7 @@ addEventListener('pagehide', () => {   // leave nothing that looks ready: releas
   btn.hidden = false; btn.disabled = false; btn.textContent = LABEL;
   status.textContent = 'Released when you left the page. Nothing is loaded; open it again to reload.';
 });
-let rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || S.state !== 'ready') return; rz = requestAnimationFrame(() => { rz = 0; if (S.D) { try { draw(); } catch (e) { fail(S.gen, 'the graph could not be drawn', 'draw'); } } }); }).observe(view);
+let rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || S.state !== 'ready') return; rz = requestAnimationFrame(() => { rz = 0; if (S.D) redraw(); }); }).observe(view);
 
 window.__sgSpectral = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); } });
 })();

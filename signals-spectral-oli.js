@@ -1,8 +1,8 @@
-/* Mother Earth · Signals §2 Landsat 8 OLI band overlay (C2); loaded on first use, SRI-pinned. */
+/* Signals §2 Landsat 8 OLI band overlay (C2), SRI-pinned, lazy. */
 (() => {
 'use strict';
 const SM = [['kaolinite-cm9', 1841, '#e2b65e', 'Kaolinite CM9'], ['hematite-gds27', 1521, '#ef6b5b', 'Hematite GDS27'], ['grass-gds91', 6927, '#6fd16f', 'Lawn grass GDS91']];
-const NK = ['kaolinite', 'hematite', 'grass'], IDS = ['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7'];
+const NK = ['kaolinite', 'hematite', 'grass'], IDS = ['B1', 'B2', 'B3', 'B4', 'B5', 'B6', 'B7'], LEN = [35, 95, 101, 69, 74, 185, 321];
 const fin = x => typeof x === 'number' && Number.isFinite(x), f = (x, d) => x.toFixed(d), u01 = v => fin(v) && v >= 0 && v <= 1;
 const keys = (o, k) => o && typeof o === 'object' && Object.keys(o).join() === k;
 const E = (m, kind) => Object.assign(new Error(m), { kind });
@@ -12,13 +12,13 @@ function check(D) {
   if (!keys(D, 'schema,instrument,responses,values,not,bands,samples') || D.schema !== 'me-signals-spectral-oli-1' || D.instrument !== 'Landsat 8 OLI'
     || D.not !== 'Not Landsat 9 OLI-2 responses; not satellite measurements') bad('schema');
   if (!Array.isArray(D.bands) || D.bands.map(b => b && b.id).join() !== IDS.join()) bad('bands');
-  for (const b of D.bands) {
+  D.bands.forEach((b, i) => {
     const [lo, hi] = b.halfmax_um || [], [p0, p1] = b.positive_um || [], r = b.response, s0 = b.response_start_um;
     if (!keys(b, 'id,name,usgs_centre_um,usgs_fwhm_um,halfmax_um,positive_um,outside_halfmax_share,response_start_um,response_step_um,response')
-      || ![lo, hi, p0, p1, b.usgs_centre_um, b.usgs_fwhm_um, s0].every(fin) || !Array.isArray(r) || r.length < 3 || b.response_step_um !== 0.001
+      || ![lo, hi, p0, p1, b.usgs_centre_um, b.usgs_fwhm_um, s0].every(fin) || !Array.isArray(r) || r.length !== LEN[i] || b.halfmax_um.length + b.positive_um.length !== 4 || b.response_step_um !== 0.001
       || !r.every(u01) || Math.max(...r) !== 1 || !(lo < hi && p0 <= lo && hi <= p1 && s0 <= p0 && p1 <= s0 + (r.length - 1) * 0.001 + 1e-9)
       || !u01(b.outside_halfmax_share) || b.outside_halfmax_share === 1) bad(b.id);
-  }
+  });
   if (!Array.isArray(D.samples) || D.samples.length !== 3) bad('samples');
   let nw = 0;
   D.samples.forEach((s, j) => {
@@ -95,7 +95,6 @@ function readout(D, sel) {
   return t + ' (±: USGS’s band error bar, method not documented, not total uncertainty. Centre values: linear estimates between neighbouring measured channels.)';
 }
 
-// layers; panel into p (hidden while pending); focus kept on the band button
 function draw(D, N, sel, g, X0, X1, p, pend, onPick) {
   const L = layers(D, g, X0, X1, sel), a = document.activeElement, fb = p.contains(a) && a.dataset.band;
   p.innerHTML = panel(D, N, sel, g.w); p.hidden = !!pend; if (fb) p.querySelector(`[data-band="${fb}"]`).focus();

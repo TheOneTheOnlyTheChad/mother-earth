@@ -726,7 +726,7 @@ addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.text
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the spectra viewer ('+w+'). The graph is not shown; the description, samples and feature table stay available.'};
 b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSpectral){window.__sgSpectral.open(t0);return}if(s)return;const k=++g;
-b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-spectral.js?v=202612091550';s.integrity='sha384-P7ZTlHQQDmbrFwmaKpyfoAj8rxXrcpqHE8xJBBUlNLXN7m2RIbcqqNJOPJ0q24HO';
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-spectral.js?v=202612091705';s.integrity='sha384-lTChBHpD8woQKhV6LziT+gs5X9ndnZfkgLJcVnRJmHoFTmmbRnKumC4DkzMjXww2';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgSpectral)return f(k,'its code is not usable');g++;window.__sgSpectral.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
