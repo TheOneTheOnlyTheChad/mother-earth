@@ -1,7 +1,9 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 1.21, 9 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 1.22, 9 Dec 2026)
 
 Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
 
+- **Rev 1.22** (9 Dec, test-debt close-out): the remaining test debt is **complete** (historical gates merge `982dbd6`, rev 1.16; sound 1c merge `c637dd9`, rev 1.18; Animals test separation merge `e7d627a` of `e74c0e4`, revs 1.19–1.21, with the N1 owner wording in `135ec1a`). All three were tests and records only; the 162 served paths are unchanged and **S12 (merge `e8622a2`) stays the production release and the served comparison in force** (§1, replacing the retired F1 references). §4 marks the repairs done and moves the obsolete exceptions to history; §4b reconciles with checklist rev 119; §8 records the branch cleanup; **§9 gives every remaining Signals item its status**. **Next programme: C2 band overlays, assessment first, only on Chad's next go.** Close-out `reviews/2026-12-09-signals-closeout-testdebt.md`; handover `reviews/2026-12-09-signals-handover-testdebt-to-c2.md`.
+- *(Revs 1.15–1.21, 9 Dec, are recorded inline in §4 and in checklist revs 112–118.)*
 - **Rev 1.14** (9 Dec): branch cleanup on Chad's explicit permission — 18 redundant branches deleted in the GitHub web UI (17 merged into main plus `earth-from-space-stage-d-docs-r2`, no unique change); GitHub now has `main` and 7 branches with unique work (`animals-prep`, `cape-town-public-proposal`, `cape-town-station-rc`, `earth-from-space-fixtures-rc`, `earth-from-space-rc`, `sun-isois-proto`, `widths-preview-rc`), each awaiting Chad's decision. Handover rewritten.
 - **Rev 1.13** (9 Dec, close-out): F1, T1/T2, T3, X14, the Schumann check 12 repair and S12 are **complete** (F1 merge `b76cf9c`; tooling and tests merge `076ca70`; S12 merge `e8622a2`, live 162/162). **Remaining test debt, not fixed:** historical scope/growth gates first, as one bounded tests-only group — activation 0g/0k, overview 0g, radio astronomy 0b, Signals Animals 19b, tooling 2a — with exact immutable candidate/base pairs and meaningful fault controls, kept separate from the current functional and privacy checks (no blanket repinning, silent skips or weakened assertions). Then, each on its own go: sound 1c retirement (keeping its "historical recording" assertion); the Animals preservation-pin / stale-mutation separation. C2 held. Clarification: the pre-repair Schumann false pass was under parallel load. Close-out `reviews/2026-12-09-signals-closeout-f1-tooling-s12.md`; handover `reviews/2026-12-09-signals-handover-s12-to-testdebt.md`.
 - **Rev 1.12** (9 Dec): **S12 released** on Chad's Approve line: merge `e8622a2` (tree = RC head `85bf85a`), live verifier `manifest_ok` true and 162/162; narrow Sources fits live at 360/390/430. In force: manifest `2026-12-09-signals-s12-rc-manifest.json` (`6c6197ec…5643`) and its verifier. GPT's RC final review filed unchanged; its three record corrections applied (2a stays failing until separately repaired; Schumann repaired check 3/3 isolated and 3/3 parallel; manifest size measured by part). Next on Chad's go: frozen historical gates → sound 1c → Animals separation. C2 and the handover held. Record `reviews/2026-12-09-signals-s12-release-record.md`.
@@ -43,9 +45,10 @@ Claude · docs only. **Nothing is built, acquired, contacted, deleted or deploye
 | ☑ C0 | Shared overview "Timescales at a glance" | `66d8d11` | `reviews/2026-12-08-signals-overview-release-record.md` |
 | ☑ C17 | §9 ionosphere: one permitted GR13L ionogram; the overview's §9 row | `dd93a33` | `reviews/2026-12-08-signals-iono-activation-release-record.md` |
 | ☑ F1 | Polish: seismic natural-end status (both variants), Schumann caption fit at narrow widths, `S.pool` cleared | `b76cf9c` | `reviews/2026-12-09-signals-polish-release-record.md` |
+| ☑ S12 | Sources: the ionosphere entry fits on phones (hash in `<code>`, `<wbr>` in its heading; text unchanged) | `e8622a2` | `reviews/2026-12-09-signals-s12-release-record.md` |
 
 - **Shared contract met:** one route; twelve labels; lazy panels; SOURCE.json and REGISTER records; pinned samples; no pollers; audio on user action only; historical data never shown as live.
-- **In-force served comparison:** the F1 polish 162-path manifest `reviews/evidence/2026-12-08-signals-polish-rc-manifest.json` (`30138af27de93347e6ad0f25cbf32df05aa086a23a3531f162b7c8c50e5ce2b8`; verifier `…-signals-polish-rc-live-verify.js`, `a186c7bb…af44`), since merge `b76cf9c`. **Claude's** pinned verification, 162/162 with `manifest_ok` true, ran at 03:48:14–03:49:10 SAST on 9 Dec. *(Before: the ionosphere activation 162-path manifest, `756b72ab…a965`, 162/162 at 17:24:29–17:25:26 SAST on 8 Dec; the overview 159-path manifest, `5a24a022…11dc`; the G8 158-path manifest, `844683cb…0100`.)* Ionosphere-404 expectations apply only to the historical disabled manifests.
+- **In-force served comparison (since S12, merge `e8622a26e8c2f926235424c74c9e4a1934976c94` of RC head `85bf85ab915b8dfa35093157f885ffa6336be4d8`, payload `366571ac278f2adbb7dd99cfdc61fb928c30a228`):** the S12 162-path manifest `reviews/evidence/2026-12-09-signals-s12-rc-manifest.json` (sha256 `6c6197ec18a0b98b51452cd29814087da793c231173691922cdb26c8ac575643`) and the pinned verifier `reviews/evidence/2026-12-09-signals-s12-rc-live-verify.js` (sha256 `5d3e9d3b5bc0571830d18d510aff805a6d90258c0a5ee93b0287d56cb3cb4a08`). **Claude's** pinned live runs, each `manifest_ok` true and 162/162: 07:23:11–07:23:59 and 07:27:01–07:27:54 SAST (S12 release), then after each later tests-only merge 08:54:20–08:55:12, 09:23:41–09:24:34 and 12:40:14–12:41:06 SAST, 9 Dec. Later integrations (`076ca70` follow-ups, `982dbd6`, `c637dd9`, `e7d627a`, records commits) changed no served file. *(Before, now historical: the F1 polish manifest `30138af2…e2b8` with verifier `a186c7bb…af44`, in force from `b76cf9c` until S12; the ionosphere activation 162-path manifest, `756b72ab…a965`; the overview 159-path manifest, `5a24a022…11dc`; the G8 158-path manifest, `844683cb…0100`.)* Ionosphere-404 expectations apply only to the historical disabled manifests.
 
 ## 2. Remaining outcomes
 **Readiness labels:**
@@ -233,8 +236,8 @@ Each item lists:
 ## 3. Recommended order
 | Phase | Items | Why |
 |---|---|---|
-| **1** | ~~C0 overview~~ (done 8 Dec); ~~F1 focused polish fixes~~ (done 9 Dec, merge `b76cf9c`) | Small; improved what is live |
-| **2** | **C2 band overlays: proposed next, on Chad's separate go**; C3 Schumann long-term; C8 soundscape context; C13 spectrum reference (after its source is confirmed) | Retained inputs, or an announced read for C13; each adds real depth to a released section |
+| **1** | ~~C0 overview~~ (done 8 Dec); ~~F1 focused polish fixes~~ (done 9 Dec, merge `b76cf9c`); ~~S12~~ (done 9 Dec, merge `e8622a2`); ~~remaining test debt~~ (done 9 Dec: `982dbd6`, `c637dd9`, `e7d627a`) | Small; improved what is live and made the test record honest |
+| **2** | **C2 band overlays: the next programme, assessment first, only on Chad's next go**; C3 Schumann long-term; C8 soundscape context; C13 spectrum reference (after its source is confirmed) | Retained inputs, or an announced read for C13; each adds real depth to a released section |
 | **3** | C1 SUVI pairing; C4 directional swell; C5 second seismic station | Small announced downloads; complete each section's stated goal |
 | **4** | C7 Sentinel-2 (then radar); C9 microbaroms; C6 normal modes | Larger or optional |
 | **Active source searches** (docs only, on Chad's go) | C11, C12, C14 | Searches can move now; each blocked route stays recorded |
@@ -260,29 +263,48 @@ Each item lists:
 - **☑ E14 (done):** `S.pool` is not cleared by `clearView()`. Its use is guarded by `S.codes`, which is cleared, so this is retention only.
   - Include it in F1 only because the module changes anyway, with a check that `S.pool` is null after a clear.
 
-### Stale or historical tests (test debt, not product defects; no release needed)
+### Stale or historical tests (test debt, not product defects; no release needed): ☑ all completed 9 Dec
 - **☑ Historical gates (merged `982dbd6`, tests and records only; GPT PASS; rev 1.16):** activation `0g`/`0k`, overview `0g`, radio astronomy `0b`, Signals Animals `19b`, tooling `2a` now measure their exact reviewed pairs from Git objects (`phase1/signals/historical-gates.cjs`; pairs, controls and results in `reviews/2026-12-09-signals-histgates-preview.md`). Fault controls fail exactly their gate; missing history fails; current checks unchanged. Earlier note kept: radioastro 0b and animals 19b were whole-page growth gates measured against `origin/main`; on main the old 19b passed vacuously (0 B).
 - **☑ Sound 1c (separate repair, not a historical gate; merged `c637dd9`, tests and records only; GPT PASS; rev 1.18):** the frozen whole-catalogue control list in `signals-sound-ui` 1c is retired (the current catalogue contract is owned by `signals-ui` 1e); 1c keeps only section 4's "historical recording" assertion, found by its `#sound` link; `BREAK=page-sound-label` fails exactly 1c. Sound suite 86/1 → 87/0; signals-ui 66/0; 0/162 served changed. Record `reviews/2026-12-09-signals-sound-1c-preview.md`.
 - **☑ Animals test separation (separate repair; merged `e7d627a` of `e74c0e4`, tests and records only; GPT recheck PASS; N1 owner wording applied; rev 1.21; first preview change `0c5b3b2`, rev 1.19):** `animals-tab-ui` section 13 split into current checks (13c1 Animals links, 13c2 Animals Sources content, 13e assessment card, 13f Earth now), 42 historical commit-to-commit gates (retained unchanged, counted separately) and 78 retired preservation pins (reasons and owners printed each run); 92 controls retired with them (tl-script-edited and mh-sources-section-edited among them), 10 retargeted, 2 kept. Full suite 348/43 → 315/0 (current 273/0, historical 42/0); 0/162 served changed. Record `reviews/2026-12-09-animals-test-separation-preview.md`. **Revision 1 (rev 1.20; GPT HOLD R1–R3):** change `8981589`: 13m reads commits only (its current-tree Soil conditions retired; owners per GPT N1: soil-ui for behaviour and table/fixture validation, soil.js's pinned table fingerprint for data integrity, the manifest for soil.js only); the 20 maintenance gates no longer accept a working-tree difference; 13c2 scoped to the Animals section with every `#animals` anchor counted; 3 new controls (`hist-13m-scope`, `as-shortcut-duplicate-formatted`, `as-source-id-moved`). Section 13 46/0; 15 active controls each fail exactly their check; 269 functional results reused (non-13 code unchanged). Record `reviews/2026-12-09-animals-test-separation-preview-rev1.md`.
-- `smoke-fixes` (S12): ten failed assertions before a harness timeout, identically on main.
-  - **Plan:** characterise first. It may be a harness problem or a stale expectation.
+- **☑ `smoke-fixes` (characterised and closed with S12, merge `e8622a2`):** the 10 failures plus one logged harness timeout came from the wrong run lane (a plain server, Bare Earth); the documented lane is `python3 phase1/serve-core-on.py`. A run-lane guard (check 0, fault control `SMOKE_GUARD=off`) now refuses a Bare Earth server, and the 6 real Sources overflow failures at 360/390/430 px were fixed by S12. Expected now: 114/114 on `serve-core-on.py`.
 - **☑ X14 `nine-markers` (repaired; on main since `076ca70`, tests only):** under the mutation the chart correctly refuses to draw; the run then aborted at `segs(undefined)` and, as GPT showed (R1), would have aborted again at check 14e's `readAt` focusing a missing chart; block 15 was unguarded, and block 16 (which already had its own try/catch) never ran because block 14 aborted. Now `segs` returns `NaN`, `readAt` returns `null` ("no chart"), blocks 14 and 15 are guarded with `finally`; the mutation run completes with **28 passed, 28 failed (fault caught)**, explicit failures and no uncaught error; clean 76/76 as before; the selected block-14 science breaks still bite.
 - **☑ Schumann `draw-failure-ready` (repaired; on main since `076ca70`, tests only):** two routes reach a drawing failure: the reveal draw (line 90, silenced by the mutation) and the ResizeObserver redraw (line 180). A later redraw failure can **mask** the broken first route (the page ends `failed: draw` after briefly reporting `ready`). Check 12 now holds the observer for the first-draw case and records every status/view change from before Open (12a, 12a2), tests the redraw route on its own (12c, new break `redraw-failure-ignored`), and repeats the first Open unheld (12d), which shows the masking ordering directly. The mutation is caught 3/3 isolated and 3/3 under parallel load; the parallel-load limitation is closed by the observation design, not by the repeats.
 
 ### Tooling notes (T1/T2 fixed, T3 repaired; GPT PASS; on main since `076ca70`)
 - **☑ T1 (fixed; GPT PASS incl. native macOS; on main since `076ca70`):** the overview CLI was a silent no-op when run through a macOS symlinked temp path. `phase1/signals/build_overview.mjs` runs only when its entry guard finds `process.argv[1]` equal to `fileURLToPath(import.meta.url)`; through a symlink (for example `/var` → `/private/var`) they differ, so nothing runs and nothing is printed. **Workaround:** run it from a canonical, non-symlinked path.
 - **☑ T2 (fixed; GPT PASS; on main since `076ca70`):** `phase1/signals/release_manifest.mjs`'s progress message did not name the ionosphere folder. Coverage was correct; the line now names the folders actually collected and the paths kept from the base, and its parts add up to the total (62 + 28 + 72 = 162).
-- **☑ T3 (repaired; on main since `076ca70`, tests only):** 11 of the sound suite's 12 failures came from the harness re-stamping the first `s.integrity` in `signals.html` (the overview's loader since `66d8d11`), so altered sound modules were refused at their fingerprint. From the code, the same applies to every BREAK served through that re-stamp; of those, only `no-codes-hash` was actually rerun under the old harness (it failed at 2a/2b, then crashed). The re-stamp now targets exactly one sound loader (harness error otherwise; boundary check 0z; fault control `HARNESS=first-loader-restamp` restores the eleven); 10d is explicit when Try again is hidden. Clean 86/87. Five selected breaks (`no-codes-hash`, `allow-reserved`, `late-revive`, `no-summary-check`, `shared-deadline`) now fail at their intended checks; the full sound break set was not rerun, so the intended coverage of the others is not freshly re-established. **1c** (catalogue list frozen before §11/§12A) stays a disclosed historical exception, not extended to pass.
+- **☑ T3 (repaired; on main since `076ca70`, tests only):** 11 of the sound suite's 12 failures came from the harness re-stamping the first `s.integrity` in `signals.html` (the overview's loader since `66d8d11`), so altered sound modules were refused at their fingerprint. From the code, the same applies to every BREAK served through that re-stamp; of those, only `no-codes-hash` was actually rerun under the old harness (it failed at 2a/2b, then crashed). The re-stamp now targets exactly one sound loader (harness error otherwise; boundary check 0z; fault control `HARNESS=first-loader-restamp` restores the eleven); 10d is explicit when Try again is hidden. Clean 86/87. Five selected breaks (`no-codes-hash`, `allow-reserved`, `late-revive`, `no-summary-check`, `shared-deadline`) now fail at their intended checks; the full sound break set was not rerun, so the intended coverage of the others is not freshly re-established. **1c** (catalogue list frozen before §11/§12A) was a disclosed historical exception here; it is now retired and repaired (merge `c637dd9`, above).
 
-### 4a. Reconciliation with checklist rev 103 (9 Dec)
+### 4a. Reconciliation with checklist rev 103 (9 Dec; historical, superseded by §4b)
 | Checklist rev 103 (and revs 104–106) | This plan (rev 1.9) |
 |---|---|
 | Q1 F1a, Q2 F1b, Q3 E14: done, live (merge `b76cf9c`) | §4 ☑; §1 table F1 row |
 | Q4 T1–T3: recorded, not in F1 | T1, T2 fixed and T3 repaired (with X14 and Schumann `draw-failure-ready`); GPT PASS; on main since `076ca70` |
 | Q5 privacy items: Chad's decision | unchanged (§6 of the handover) |
 | Q6 branch deletion: Chad's decision | unchanged; `signals-polish` and `signals-polish-rc` join the merged list at close-out |
-| Served comparison in force | the F1 manifest `30138af2…e2b8` (§1) |
-| Carried disclosures (Animals 13bf; activation 0g/0k; overview 0g) | §4, as GPT ruled; the Schumann item repaired (on main); sound 1c added as a disclosed historical exception |
+| Served comparison in force (then) | the F1 manifest `30138af2…e2b8`; superseded by S12 `6c6197ec…5643` (§1) |
+| Carried disclosures (Animals 13bf; activation 0g/0k; overview 0g) | §4, as GPT ruled; the Schumann item repaired (on main); sound 1c added as a disclosed historical exception. *All since repaired or retired (§4, §4b).* |
+
+### 4b. Reconciliation with checklist rev 119 (9 Dec, test-debt close-out)
+| Checklist rev 119 | This plan (rev 1.22) |
+|---|---|
+| F1, S12, T1–T3, X14, Schumann check 12: done | §1 table (F1, S12); §4 ☑ |
+| Historical gates `982dbd6`, sound 1c `c637dd9`, Animals separation `e7d627a` (+ N1 `135ec1a`): done | §4 ☑ |
+| Served comparison in force | S12 manifest `6c6197ec…5643`, verifier `5d3e9d3b…4a08` (§1) |
+| Former historical exceptions (activation 0g/0k, overview 0g, radio astronomy 0b, Signals Animals 19b, tooling 2a, sound 1c, Animals 13\*, the two stale tamper definitions, `smoke-fixes` lane) | none current; history kept in §4 and in the records |
+| Current exceptions and limits | §4c |
+| Privacy items, 7 kept branches | Chad's decision (§9) |
+| C2 | next programme, assessment first, on Chad's go (§2, §9) |
+
+### 4c. Current exceptions and limits (rev 1.22)
+- **No formerly failing suite fails by construction now.** Expected current results: `smoke-fixes` 114/114 (on `serve-core-on.py`); `signals-ui` 66/66; `signals-sound-ui` 87/87; `signals-iono-activated` public 55/55; `signals-overview-ui` 46/46; `signals-radioastro-ui` 57/57; `signals-animals-ui` 108/108; `tooling-t1-t2` 14/14; `historical-gates.test.cjs` 22/22; `animals-tab-ui` 315/0 by composition (current 273, historical 42).
+- **Fresh and reused kept apart (Animals):** section 13 46/0 and its 15 active controls are fresh at `8981589`; 269 functional results are reused from `0c5b3b2` (non-13 code byte-identical); 315/0 is a composition, not one full run.
+- **Not freshly re-proven:** activation local mode (private inputs; last 54/2 at `85bf85a`, the 2 being the old 0g/0k now frozen; name the baseline when it next runs); the full sound BREAK set after T3 (5 selected re-proven); the Animals non-13 functional mutation controls.
+- **Clarification:** the pre-repair Schumann false pass was under parallel load (repaired evidence 3/3 isolated, 3/3 parallel).
+- **Sources at 320 px:** 36 px overflow from three older entries (DOI, LROC terms, MODIS), outside S12's 360+ contract.
+- **Optional tidy, not done:** unused legacy helpers in `phase1/animals-tab-ui.test.cjs`. The RETIRED_13 owner text prints a harmless double full stop; left as is.
+- **Investigations:** G11, F11 (below). **Disclosures:** L13, A12. **Untested:** V1–V4 (§5).
 
 ### Findings needing investigation (not yet defects)
 - **G11:** a forced mixed-stylesheet case (an old cached `style.css`). Characterise whether a real visitor can hit it.
@@ -320,6 +342,34 @@ Results become disclosed scope. Nothing is claimed beyond what was run.
 - **One public RC in flight at a time,** so the manifest chain stays linear. Docs-only assessments can run in parallel.
 - **Records:** necessary pre-release provenance, REGISTER, the manifest, reviewed RC records and tests accompany the candidate. Post-release observations follow the release. Unrelated records and work stay out.
 
-## 8. Branches (summary; detail in the inventory)
-- **Cleanup candidates for Chad (8 Dec close-out):** eleven branches proven merged into main `32da27b`: `signals-gw-g8`, `signals-iono-activate`, `signals-overview-assess`, `signals-overview-rc`, `signals-overview-ui`, `signals-radio-assess`, `signals-radio-rc`, `signals-radio-ui`, `signals-radioastro-assess`, `signals-radioastro-rc`, `signals-radioastro-ui`. Claude's deletion was refused (git push 403 from the session proxy; the API route was refused by a safety check); no other route is tried. Eight unique branches are kept: `animals-prep`, `cape-town-public-proposal`, `cape-town-station-rc`, `earth-from-space-fixtures-rc`, `earth-from-space-rc`, `earth-from-space-stage-d-docs-r2`, `sun-isois-proto`, `widths-preview-rc`.
+## 8. Branches (summary; detail in the inventory and the close-out)
+- **Deleted on Chad's explicit permission (signed-in GitHub web UI; the session proxy refuses `git push --delete`):** 18 on 9 Dec before 07:58 SAST (rev 1.14), then at the test-debt close-out `signals-histgates` (tip `d411e77`), `signals-sound-1c` (tip `1cd4ea8`) and `animals-test-separation` (tip `e74c0e4`), each proven contained in main first. GitHub keeps a Restore button for each.
+- **Kept, unique work, Chad's decision (keep, archive as a tag or bundle, or drop):** `animals-prep`, `cape-town-public-proposal`, `cape-town-station-rc`, `earth-from-space-fixtures-rc`, `earth-from-space-rc`, `sun-isois-proto`, `widths-preview-rc`.
 - **Preserve:** Animals, Sun, Earth from Space, Cape Town and the widths preview.
+
+## 9. Status of every remaining Signals item (rev 1.22)
+| Item | Status | What it waits for |
+|---|---|---|
+| C0, C17, F1, S12; T1–T3, X14, Schumann check 12; historical gates, sound 1c, Animals separation, `smoke-fixes` lane | **done** | — |
+| **C2** §2 band overlays (R) | **remaining: next programme**, assessment first | Chad's next go; the retained inputs permit the assessment only, not a build |
+| C3 §8 Schumann long-term (R) | remaining | Chad's go |
+| C8 §4 soundscape context (R) | remaining | Chad's go |
+| C13 §11 spectrum reference (A, reference only) | remaining | its source confirmed; Chad's go |
+| C1 §10 SUVI pairing (A) | remaining | assessment and announced download; Chad's go |
+| C4 §3 directional swell (A) | remaining | as C1 |
+| C5 §6 second station (A, time-sensitive) | remaining | Chad's go before EarthScope's 15 Dec authentication change, or an account later (Chad's call) |
+| C6 §6 normal modes (A, larger) | remaining | as C5 |
+| C7 §1 Sentinel-2, then radar (A) | remaining | as C1 |
+| C9 §7 microbaroms (A, optional) | remaining | as C1 |
+| C11 §5 terrestrial calls (S) | remaining source search; Xeno-canto route **blocked** (B-acc) | Chad's go (search); access (route) |
+| C12 §3 South African ocean data (S) | remaining source search | Chad's go |
+| C14 §12A resolved radio spectrum (S) | remaining source search; MALS route **blocked** (B-acc) | Chad's go (search); access (route) |
+| C10 §5 Watkins collection | **blocked** (B-acc, external) | access or a reply; Chad's go |
+| C15 §10 e-CALLISTO | **blocked** (B-acc) | access; Chad's go |
+| C16 §8 Schumann amplitude | **blocked** (B-ev) | evidence |
+| V1–V4 verification | **deferred** | Chad at the device (V1–V3); a browser (V4) |
+| G11, F11 | remaining investigations | characterisation, on Chad's go |
+| §11 receiver capture | **cancelled** (X) | — |
+| Privacy decision 1: GPT's 6 Dec ionosphere review and zip hold the enquiry text and two provider addresses | **open** | Chad's decision (nothing redacted; history not rewritten) |
+| Privacy decision 2: Chad's Gmail in REGISTER's GFW line and three evidence archives | **open** | Chad's decision |
+| 7 kept branches | **open** | Chad's decision |
