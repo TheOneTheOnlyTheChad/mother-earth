@@ -1,0 +1,20 @@
+RETIRED  13b: index.html held to bc0afd0 / 54cbc0d / 86071bf. Owner now: sky-zoom-ui, sky-moon-texture-ui, nature-context-ui, soil-ui, tides-nav; Animals links: 13c1; header: signals-nav.
+RETIRED  13c: Earth now's scripts and the collector held to main 0e62083; layers.js and the Bare Earth suite held to 86071bf. Owner now: the layers' own suites (aircraft-dots-page, wind-ui, night-lights-ui, dustrgb-ui, oceanheat-ui, sky-ui, arts-ui, moon-light, layer-switches-ui, bare-earth-ui); the collector: its own tests and Git history; Earth now carrying nothing of Animals: 13f.
+RETIRED  13d: style.css lines held to main 0e62083's. Owner now: signals-nav, tides-nav, desktop-overflow.
+RETIRED  13e moon.html (12b, V3.1 height, Mini-RF, LAMP, LEND rounding, LEND, CRaTER, height chain, equals main): moon.html held to 7d41ab8 and earlier Moon baselines. Owner now: moon-lolapts-ui, moon-height-ui, moon-minirf-ui, moon-lamp-ui, moon-lend-ui, moon-crater-ui, moon-diviner-ui, moon-lroc-ui; Animals links: 13c1.
+RETIRED  13e sun.html (WISPR, temperature, Sun reference, equals main): sun.html held to c6a3251 / 7f2f1b6 / ec0dfc6. Owner now: wispr-still-ui, parker-data-ui, sun-reference-ui; Animals links: 13c1.
+RETIRED  13e sources.html (WISPR, temperature, Sun reference, 12b, V3.1 height, Mini-RF, LAMP, LEND, CRaTER, Sky, LROC chain, Tides/organic-soil chain): sources.html held to each feature baseline. Owner now: those features' own suites; the Animals Sources content: 13c2; the assessment card: 13e sources.html (assessment card), kept.
+RETIRED  13f (Timeline baseline), 13g, 13h, 13i: timeline.js, timeline.html and the body.tl stylesheet lines held to 643bb9a. Owner now: timeline-ui and the timeline-* suites; Animals links: 13c1.
+RETIRED  13k: app.js held to 90eb522. Owner now: nature-context-ui.
+RETIRED  13q: moonglobe.js held to 7d41ab8. Owner now: moon-globe, moon-lolapts-ui, moon-lolapts-lifecycle.
+RETIRED  13x: skyscene.js held to bc0afd0. Owner now: sky-zoom-ui, sky-scene-ref.
+RETIRED  13ar: craft.js and sunglobe.js held to ec0dfc6. Owner now: sun-reference-ui, sun-globe, skycraft-ui.
+RETIRED  13aw: the Signals shell, the seven pages and style.css held to 3c68a96. Owner now: signals-ui, signals-nav.
+RETIRED  13az: section-4 files, signals.html and sources.html held to b8e6ab5. Owner now: signals-sound-ui.
+RETIRED  13bc: section-5 files, signals.html and sources.html held to 7980d84. Owner now: signals-animals-ui.
+RETIRED  13bf: section-6 files, signals.html and sources.html held to 9ccf1f4. Owner now: signals-seismic-ui, signals-seismic-targeted.
+RETIRED  13m current-tree conditions (split out of 13m, revision 1): no retired fixture file in the working tree; the working tree's soil table hash equal to the pin; the working tree's soil.js equal to 86071bf's. Owner now: soil-ui (refuses a fixture; validates the full table over every record; no fixture wording) and the served manifest for soil.js and the table.
+RETIRED  why (all of the above): a release-time preservation pin: it held a current file byte-identical to an earlier feature baseline while Animals was being integrated (Nov to Dec 2026). Every later approved release legitimately changes these files (43 such checks failed by construction on main 48872ef); the ones still passing guard bytes no Animals change touches. What they asserted at their reviewed point is what the retained historical scope gates prove from commits (each payload's exact file list; each Animals maintenance commit changing only this suite). Not repinned to current files. Served bytes now: the in-force release manifest and its pinned live verifier (162 paths).
+FAIL  13c1 the Animals tab link and the Animals menu link are on every other page exactly once each (index, timeline, moon, sun, tides, signals, sources; tab order and the header as a whole: signals-nav)
+      got: ["timeline.html"]
+BREAK CAUGHT  tl-page-animals-tab-gone (at "13c1"; 1 checks failed)
