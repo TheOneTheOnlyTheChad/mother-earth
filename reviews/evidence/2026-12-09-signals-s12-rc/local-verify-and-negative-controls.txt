@@ -1,0 +1,7 @@
+{"mode":"clean","at_utc":"2026-12-09T04:59:10.691Z","manifest_ok":true,"checked":162,"ok":162,"bad":[]}
+{"mode":"flip-page","at_utc":"2026-12-09T04:59:10.968Z","manifest_ok":true,"checked":162,"ok":161,"bad":["sources.html"]}
+{"mode":"flip-manifest","at_utc":"2026-12-09T04:59:11.255Z","manifest_ok":false,"checked":162,"ok":162,"bad":[]}
+{"mode":"missing-image","at_utc":"2026-12-09T04:59:11.556Z","manifest_ok":true,"checked":162,"ok":161,"bad":["assets/signals/ionosphere/signals-iono-GR13L_20240502_102500.webp"]}
+{"mode":"missing-sources","at_utc":"2026-12-09T04:59:11.881Z","manifest_ok":true,"checked":162,"ok":161,"bad":["sources.html"]}
+{"mode":"old-sources","at_utc":"2026-12-09T04:59:12.170Z","manifest_ok":true,"checked":162,"ok":161,"bad":["sources.html"]}
+{"mode":"clean-with-F1-in-force-verifier","at_utc":"2026-12-09T04:59:15.618Z","manifest_ok":true,"checked":162,"ok":161,"bad":["sources.html"]}

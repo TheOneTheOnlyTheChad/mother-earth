@@ -6,7 +6,11 @@
  *     inside a word; codes still shown in full (break hints only).
  *  3. Place view ("Everything here") at 1280×900: label stacked above description; description width ≥ 300 px.
  *  4. Buoy collection paragraph: no "keeps one current snapshot only"; it points to What Mother Earth keeps.
- * Run: NODE_PATH=$(npm root -g) node --no-warnings phase1/smoke-fixes.test.cjs   (8899 static server on the repo root) */
+ * Run: NODE_PATH=$(npm root -g) node --no-warnings phase1/smoke-fixes.test.cjs   with  python3 phase1/serve-core-on.py  (port 8899) running
+ *   from the repo root. Check 0 refuses any other server (S12, 9 Dec 2026): on a plain file server the page starts bare and the fire checks
+ *   would fail for the wrong reason. SMOKE_GUARD=off defeats the guard (fault control only).
+ * Fault controls for the S12 Sources fix (served sources.html rewritten in the browser only): BREAK=bare-hash (hash outside <code> again),
+ *   BREAK=no-wbr (no break opportunity in the ionosphere heading), BREAK=pre-fix (both, i.e. the page as released 8 Dec). */
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const BASE = 'http://127.0.0.1:8899', HUB = 'https://mother-earth.chadoberholzer.workers.dev';
 let pass = 0, fail = 0; const ok = (n, c, got) => { if (c) pass++; else { fail++; console.log(`FAIL  ${n}${got !== undefined ? `\n      got: ${JSON.stringify(got).slice(0, 700)}` : ''}`); } };
@@ -53,11 +57,32 @@ const GLOBE = () => { const store = {}; const g = new Proxy(function () { return
   return () => g; }, apply: () => g }); window.Globe = () => g; };
 
 (async () => {
+  // Run-lane guard (S12, 9 Dec 2026). Since Bare Earth (43423b1, 17 Nov) index.html starts with no layer on; these browser checks open
+  // the fire layer's cells and were written for the page with the four core layers on. Read the index as SERVED (the disk file stays
+  // Bare Earth on every server) and stop clearly unless it starts with the core layers, i.e. unless python3 phase1/serve-core-on.py
+  // serves it. SMOKE_GUARD=off defeats the guard (fault control only).
+  if (process.env.SMOKE_GUARD !== 'off') {
+    let served = null, why = '';
+    try { const r = await fetch(BASE + '/index.html', { cache: 'no-store' }); if (!r.ok) why = `HTTP ${r.status}`; else served = await r.text(); } catch (e) { why = String(e && e.message || e); }
+    const m = served ? [...served.matchAll(/const START_ON = \[([^\]]*)\];/g)] : [];
+    const layers = m.length === 1 ? m[0][1].split(',').map(x => x.trim().replace(/^'|'$/g, '')).filter(Boolean) : null;
+    const good = !!layers && ['usgs', 'firms', 'ships', 'forest'].every(l => layers.includes(l));
+    ok('0 run lane: the SERVED index starts with the core layers on (python3 phase1/serve-core-on.py)', good,
+      served === null ? `index not fetched: ${why}` : m.length !== 1 ? `found ${m.length} START_ON declarations` : `START_ON = [${layers.join(', ')}]`);
+    if (!good) { console.log('FAIL  harness: wrong server for this suite. Stop the plain file server and run, from the repo root:  python3 phase1/serve-core-on.py');
+      clearTimeout(wd); console.log(`\nsmoke-fixes: ${pass} passed, ${fail} failed (stopped by the run-lane guard)`); process.exit(1); }
+  }
   const browser = await chromium.launch();
   const open = async (p, viewport) => {
     const ctx = await browser.newContext({ viewport, reducedMotion: 'reduce' });
     await ctx.route('**/unpkg.com/**', r => r.fulfill({ status: 200, contentType: 'application/javascript', body: '/* globe double installed by init script */' }));
     await ctx.route('**/fonts.googleapis.com/**', r => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
+    const BRK = process.env.BREAK || '';
+    if (['bare-hash', 'no-wbr', 'pre-fix'].includes(BRK)) await ctx.route(/\/sources\.html(\?|#|$)/, r => { const h = fs.readFileSync(path.join(__dirname, '..', 'sources.html'), 'utf8'); let t = h;
+      const IONO = '21eb509a954824741bec62cabcffd4d75e91c62a9b335f2dc75a69d0f7a85aad';   // the ionosphere entry's PNG hash (other entries already wrap theirs)
+      if (BRK !== 'no-wbr') t = t.replace('sha256 <code>' + IONO + '</code>,', 'sha256 ' + IONO + ',');
+      if (BRK !== 'bare-hash') t = t.replace('one ionogram from Grahamstown/<wbr>Makhanda,', 'one ionogram from Grahamstown/Makhanda,');
+      if (t === h || (BRK === 'pre-fix' && (t.includes('<code>' + IONO) || t.includes('/<wbr>Makhanda')))) throw new Error('BREAK ' + BRK + ' did not apply'); r.fulfill({ status: 200, contentType: 'text/html', body: t }); });
     await ctx.route('**/gibs.earthdata.nasa.gov/**', r => r.abort());
     await ctx.route(HUB + '/**', route => { const q = new URL(route.request().url()).pathname;
       const body = q === '/' ? { name: 'x', history: { collecting: true, retained: { exists: true, first: '2026-11-05', last: RUN, layers: { drifters: { first: '2026-11-05T11:08:11Z', last: RUN } } } } }

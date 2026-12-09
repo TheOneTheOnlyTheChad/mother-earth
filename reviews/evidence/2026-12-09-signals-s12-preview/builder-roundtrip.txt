@@ -1,0 +1,13 @@
+Builder round-trip, 2026-12-09T04:34:46Z: preview 08e3143 (new payload) vs main fb19437 (old payload)
+{"disabled_copy": "/tmp/s12b/dis-new", "overview": "written: 41 rows, 66 marks; key 202612081300; sha384-ipD2YLX7+ed8wlIAXxoumTh/Ww6WhtnLvY4kWN8OlIqsRl1YIHgbsoOMWr4Bn1Cx"}
+{"disabled_copy": "/tmp/s12b/dis-old", "overview": "written: 41 rows, 66 marks; key 202612081300; sha384-ipD2YLX7+ed8wlIAXxoumTh/Ww6WhtnLvY4kWN8OlIqsRl1YIHgbsoOMWr4Bn1Cx"}
+disable: signals.html identical (new tree + new payload vs old tree + old payload)
+disable: sources.html identical (new tree + new payload vs old tree + old payload)
+{"module": ["signals-iono.js", 6189, "87df399df621e934feb8240d1a5a74a0f770611b9a5916870e3641dc3b730ede"], "sri": "sha384-mvUVRp/yU7wdgaTzyVvHEatRccOBIPByVmG5uyVT2ie9AEsgPc7zq9W1kdrLMhOC", "key": "2026
+enable: signals.html byte-identical to the preview
+enable: sources.html byte-identical to the preview
+enable: signals-iono.js byte-identical to the preview
+enable: signals-overview.js byte-identical to the preview
+enable: assets/signals/ionosphere/SOURCE.json byte-identical to the preview
+enable: assets/signals/ionosphere/signals-iono-GR13L_20240502_102500.webp byte-identical to the preview
+control: enable with the OLD payload reproduces main's sources.html (bare hash) byte-identical

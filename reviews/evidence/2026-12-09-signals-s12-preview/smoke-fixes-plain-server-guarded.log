@@ -1,0 +1,5 @@
+FAIL  0 run lane: the SERVED index starts with the core layers on (python3 phase1/serve-core-on.py)
+      got: "START_ON = []"
+FAIL  harness: wrong server for this suite. Stop the plain file server and run, from the repo root:  python3 phase1/serve-core-on.py
+
+smoke-fixes: 19 passed, 1 failed (stopped by the run-lane guard)
