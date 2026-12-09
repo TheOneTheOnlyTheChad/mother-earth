@@ -8,6 +8,9 @@
  * BREAK=<name> edits the served signals-schumann.js (the loader's integrity is restamped), or for HTML_BREAKS the served page (loader
  * edits are applied inside section 8's loader only); the edit must apply (else exit 2) and the suite must fail.
  * Leaving is exercised with synthetic pagehide/pageshow (not real bfcache).
+ * Test-debt repair R2 (9 Dec 2026): check 12 holds the page's ResizeObserver for the first-draw case and records every status/view
+ *   change from before Open, so a brief ready commit is rejected and a later redraw cannot mask it; 12c tests the redraw route
+ *   (break redraw-failure-ignored); 12d repeats the first Open with the redraw not held.
  * F1 signals-polish (8 Dec 2026): 15b–15f measure the axis caption's rendered box against the chart at six widths, with the fallback
  *   monospace and with the real IBM Plex Mono face (@fontsource/ibm-plex-mono under /home/claude/spike/node_modules); break caption-clips. */
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), crypto = require('crypto');
@@ -36,6 +39,7 @@ const BREAKS = {
   'caption-start-hour': [["The averaging interval’s position relative to each label is not documented. Each mode", "Each value covers the half hour starting at its label. Each mode"]],
   'partial-panel': [["  retire(); clearView(); S.state = 'failed';", "  retire(); S.state = 'failed';"]],
   'draw-failure-ready': [["    catch (e) { throw Object.assign(new Error('the chart could not be drawn'), { kind: 'draw' }); }", "    catch (e) { /* ignore */ }"]],
+  'redraw-failure-ignored': [["if (S.D) { try { draw(); } catch (e) { fail(S.gen, 'the chart could not be drawn', 'draw'); } }", "if (S.D) { try { draw(); } catch (e) { /* ignore */ } }"]],   // R2: the ResizeObserver route on its own (12c)
   'no-leave-reset': [["  if (S.state === 'idle') return;\n  retire(); clearView();", "  return;\n  retire(); clearView();"]],
   'caption-clips': [["two = w < CAP_W,", "two = false,"]],   // F1b (R12): the pre-fix single-line caption at every width
   'caption-below-edge': [['y="${g.h - 4}" text-anchor="middle">', 'y="${g.h - 2}" text-anchor="middle">'], ['y="${g.h - 4}">${CAP[1]}', 'y="${g.h - 2}">${CAP[1]}']],   // F1b: the pre-fix 2 px baseline
@@ -207,13 +211,38 @@ const leave = p => p.evaluate(() => dispatchEvent(new PageTransitionEvent('pageh
       performance.now = () => pn() + off; })();`;
     const { b, p } = await page({ init }); await p.click('#sr-open'); await settle(p); const s = await St(p), u = await ui(p);
     ok('11b clock past 15 s after hashing: the pre-reveal check refuses to show it', s.state === 'failed' && s.kind === 'timeout' && u.viewEmpty, [s, u]); await b.close(); }
-  // 12. drawing failure: chart withdrawn, never ready, static text stays, Try again offered and works
-  { const init = "(() => { const o = Element.prototype.setAttribute; Element.prototype.setAttribute = function (k, v) { if (k === 'viewBox' && this.id === 'sr-svg' && !window.__drawOk) throw new Error('x'); return o.call(this, k, v); }; })();";
-    const { b, p } = await page({ init }); await p.click('#sr-open'); await settle(p); const s = await St(p), u = await ui(p);
-    ok('12a drawing failure: failed (draw), chart withdrawn, static text stays, Try again', s.state === 'failed' && s.kind === 'draw' && u.viewEmpty && /Drawing failed/.test(u.status) && u.staticOk && !u.btnHidden, [s, u]);
-    await p.evaluate(() => { window.__drawOk = true; });
-    if (!u.btnHidden) { await p.click('#sr-open'); await settle(p); ok('12b Try again after a drawing failure loads', (await St(p)).state === 'ready'); }
-    else ok('12b Try again after a drawing failure loads', false, 'no Try again button'); await b.close(); }
+  // 12. drawing failure (R2, 9 Dec 2026). The first-draw route is tested with the page's ResizeObserver HELD, so a later redraw cannot
+  //     repair the state, and every status/view change is recorded by a MutationObserver started before Open (each text written is kept,
+  //     even if overwritten in the same task), so even a brief "ready" commit is rejected. The redraw route is tested on its own (12c),
+  //     and 12d repeats the first Open with the observer NOT held, the ordering in which a later redraw could mask the fault.
+  const DRAW12 = (hold) => "(() => { window.__drawOk = false; const o = Element.prototype.setAttribute; Element.prototype.setAttribute = function (k, v) { if (k === 'viewBox' && this.id === 'sr-svg' && !window.__drawOk) throw new Error('x'); return o.call(this, k, v); };"
+    + " window.__roHold = " + hold + "; window.__roHeld = 0; window.__roTargets = []; const RO = window.ResizeObserver;"
+    + " window.ResizeObserver = class { constructor(cb) { this.cb = cb; this.ro = new RO((...a) => { if (window.__roHold) window.__roHeld++; else cb(...a); }); } observe(t, o) { window.__roTargets.push([this, t]); this.ro.observe(t, o); } unobserve(t) { this.ro.unobserve(t); } disconnect() { this.ro.disconnect(); } };"
+    + " window.__roFire = () => { for (const [ro, t] of window.__roTargets) ro.cb([{ target: t }], ro); return window.__roTargets.length; };"
+    + " window.__hist = []; const start = () => { const st = document.getElementById('sr-status'), v = document.getElementById('sr-view');"
+    + "  window.__mo = new MutationObserver(ms => { for (const m of ms) { const texts = m.type === 'childList' ? [...m.addedNodes].map(n => n.textContent) : m.type === 'characterData' ? [m.target.data] : [];"
+    + "   window.__hist.push({ type: m.type, texts, state: window.__sgSchumannState && window.__sgSchumannState.state, shown: !v.hidden && v.style.visibility !== 'hidden' && !v.inert }); } });"
+    + "  window.__mo.observe(st, { childList: true, characterData: true, subtree: true }); window.__mo.observe(v, { attributes: true, attributeFilter: ['hidden', 'style', 'inert'] }); };"
+    + " if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start(); })();";
+  const hist = p => p.evaluate(() => { window.__mo.takeRecords(); return { n: window.__hist.length, loaded: window.__hist.some(h => h.texts.some(t => /^Loaded:/.test(t))), ready: window.__hist.some(h => h.state === 'ready'), shown: window.__hist.some(h => h.shown), held: window.__roHeld }; });
+  { const { b, p } = await page({ init: DRAW12(true) });
+    try { await p.click('#sr-open'); await settle(p); await p.waitForTimeout(300); const s = await St(p), u = await ui(p), h = await hist(p);
+      ok('12a first-draw failure (redraw held): failed (draw), chart withdrawn, static text stays, Try again', s.state === 'failed' && s.kind === 'draw' && u.viewEmpty && /Drawing failed/.test(u.status) && u.staticOk && !u.btnHidden, [s, u]);
+      ok('12a2 …and no transition ever reported ready (no "Loaded:" text, no ready state, chart never shown)', h.n > 0 && !h.loaded && !h.ready && !h.shown, h);
+      await p.evaluate(() => { window.__mo.disconnect(); window.__drawOk = true; window.__roHold = false; });   // stop observing before the legitimate retry
+      if (!u.btnHidden) { await p.click('#sr-open'); await settle(p); ok('12b Try again after a drawing failure loads', (await St(p)).state === 'ready'); }
+      else ok('12b Try again after a drawing failure loads', false, 'no Try again button');
+      // 12c the redraw route on its own: a ready chart whose next ResizeObserver redraw fails must fail as draw and withdraw the chart
+      await p.evaluate(() => { window.__drawOk = false; }); const fired = await p.evaluate(() => window.__roFire()); await p.waitForTimeout(300);
+      const s3 = await St(p), u3 = await ui(p);
+      ok('12c redraw failure (ResizeObserver route): failed (draw), chart withdrawn, Try again', fired >= 1 && s3.state === 'failed' && s3.kind === 'draw' && u3.viewEmpty && !u3.btnHidden, [fired, s3, u3]);
+    } catch (e) { ok('12 block completed', false, String(e.message).slice(0, 200)); }
+    await b.close(); }
+  { const { b, p } = await page({ init: DRAW12(false) });
+    try { await p.click('#sr-open'); await settle(p); await p.waitForTimeout(600); const s = await St(p), h = await hist(p);
+      ok('12d first-draw failure with the redraw NOT held: failed (draw) and no transition ever reported ready', s.state === 'failed' && s.kind === 'draw' && h.n > 0 && !h.loaded && !h.ready && !h.shown, [s, h]);
+    } catch (e) { ok('12d block completed', false, String(e.message).slice(0, 200)); }
+    await b.close(); }
   // 13. leave while the data is loading: aborted, never adopted
   { const { b, p, log } = await page({ delay: 1500 }); await p.click('#sr-open'); await p.waitForTimeout(300); await leave(p); await p.waitForTimeout(2500); const s = await St(p), u = await ui(p);
     ok('13a not adopted after leaving', s.state === 'idle' && u.viewEmpty && !u.btnHidden, [s, u]);
