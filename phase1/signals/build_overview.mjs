@@ -183,7 +183,11 @@ export const openLabel = (html, bytes) => { must(RE_OPEN.test(html), 'Open label
 const sri = b => 'sha384-' + crypto.createHash('sha384').update(b).digest('base64');
 const RE_TABLE = /<!-- OVERVIEW TABLE BEGIN[\s\S]*?<!-- OVERVIEW TABLE END -->/, RE_ROWS = /\/\* BEGIN ROWS[\s\S]*?\/\* END ROWS \*\//, RE_LOADER = /s\.src='signals-overview\.js\?v=(\d+)';s\.integrity='([^']+)'/;
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+// T1 (9 Dec 2026): run as a command only when the file Node was asked to run IS this file. Node gives import.meta.url as the
+// real path, while process.argv[1] keeps the path as typed, so through a symlink (macOS /var → /private/var temp folders, a linked
+// checkout) the old string comparison was false and the command did nothing, silently. Compare real paths instead.
+export const isMain = (argv1, self = fileURLToPath(import.meta.url)) => { if (!argv1) return false; try { return fs.realpathSync(argv1) === fs.realpathSync(self); } catch { return false; } };
+if (isMain(process.argv[1])) {
   const rows = buildRows(), json = JSON.stringify(rows, null, 1) + '\n';
   let mod = rd('signals-overview.js'), page = rd('signals.html');
   const mod2 = mod.replace(RE_ROWS, moduleConst(rows)), page1 = page.replace(RE_TABLE, tableHtml(rows));
