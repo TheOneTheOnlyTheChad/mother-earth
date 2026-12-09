@@ -1,0 +1,12 @@
+BREAK applied (pattern found): no-codes-hash
+FAIL 0z re-stamp changes exactly one loader, the sound module's, to the served body's SRI {"err":null,"changed":["signals-overview.js?v=202612081300"],"loaders":14}
+FAIL 1c catalogue: (since the section 1 preview, 3 Dec 2026) section 1, (since the section 2 preview, 4 Dec 2026) section 2, sections 3, 4, (since the section 5 preview, 2 Dec 2026) 5, (since the section 6 preview, 2 Dec 2026) 6, (since the section 7 preview, 4 Dec 2026) 7, (since the section 8 preview, 4 Dec 2026) 8, (since the section 9 preview, 4 Dec 2026) 9 (magnetic field), (since the section 10 preview, 3 Dec 2026) 10 and (since the section 12B preview, 5 Dec 2026) 12B are the only controls {"ctrls":["#em","#spectral","#swell","#sound","#calls","#seismic","#infrasound","#schumann","#magnetic","#solar","#radio","#radioastro","#gw"],"state4":"available: historical recording"}
+FAIL 2a exactly three requests on Open: module, FLAC, PNG ["signals-sound.js?v=202612011600"]
+FAIL 2b state ready, audio ready, button hidden, URLs alive (1 audio) {"hidden":true,"empty":true,"btn":"Try again","btnHidden":false,"status":"Couldn’t load the sound panel (its code could not be fetched or did not match its fingerprint). Nothing is shown.","audios":0,"urls":{"made":0,"revoked":0}}
+ERROR page.evaluate: TypeError: Cannot read properties of null (reading 'textContent')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:50)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/claude/mother-earth/phase1/signals-sound-ui.test.cjs:129:23 {
+  log: []
+}

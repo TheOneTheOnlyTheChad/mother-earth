@@ -1,0 +1,6 @@
+BREAK applied (pattern found): excluded-minute-dropped
+measured: module 25014 data 16255 first open 41269 ms 114
+FAIL 4a both lines, 239 solid segments each [224,237]
+FAIL 14b B solid segments exclude bad, floor and interpolated joins 231
+FAIL 14c A unknown minute is a gap 222
+signals-solar-ui: 73 passed, 3 failed (BREAK excluded-minute-dropped)

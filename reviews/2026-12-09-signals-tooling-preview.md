@@ -49,6 +49,8 @@
 - **Private-material scan:** only the public `check-activated` was run. The preview changes no image, served file or private-derived record, and the local private-input scan belongs to an RC.
 
 ## 5. Diagnoses and proposed next actions (none started)
+**Correction (9 Dec, after GPT's review R1/R2; see `reviews/2026-12-09-signals-testdebt-repairs.md` §2):** the X14 proposal below was incomplete (14e's `readAt` and block 15 also abort on a missing chart), and in the Schumann row a later redraw does not make the mutation "look caught": it **masks** the broken first-draw route. All three items are now repaired on the same branch. The rows below are kept as first written.
+
 | Item | Diagnosis | Evidence | Proposed next action (tests-only, on Chad's go) |
 |---|---|---|---|
 | **T3** sound suite, 12 failures | 11 of 12 (9 ×4, 10a, 10c–e, 11c, 11d, 13f): the suite re-stamps the **first** `s.integrity` in `signals.html` (line 67). Since the overview release (`66d8d11`, 8 Dec) that is the overview's loader, so an altered sound module is refused at its fingerprint and the failure path under test is never reached. 1 of 12 (1c): a frozen catalogue-control list from before §11/§12A. No product defect. | As committed: 74/86. A throw-away copy re-stamping the sound loader: 85/86, only 1c left (`diag-T3-*`). First loader at `c1c69c7` was sound's; at `66d8d11` the overview's. | One-line fix aiming the re-stamp at the sound loader, which restores real coverage of 11 failure paths. For 1c, keep it as a disclosed historical exception or replace the frozen list with a structural check. |

@@ -1,0 +1,5 @@
+BREAK applied (pattern found): interp-solid
+measured: module 24893 data 16255 first open 41148 ms 121
+FAIL 14a interpolated minute: two dashed segments 0
+FAIL 14b B solid segments exclude bad, floor and interpolated joins 235
+signals-solar-ui: 74 passed, 2 failed (BREAK interp-solid)

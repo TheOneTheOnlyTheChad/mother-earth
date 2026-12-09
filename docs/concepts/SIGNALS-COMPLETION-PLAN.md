@@ -1,7 +1,8 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 1.7, 9 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 1.8, 9 Dec 2026)
 
 Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
 
+- **Rev 1.8** (9 Dec): GPT passed T1/T2 (including its native-macOS run; review filed unchanged). On Chad's go, the T3, X14 and Schumann `draw-failure-ready` test debt is **repaired on the same preview branch** (tests only, test commit `91536a6`), following GPT's R1/R2; the rev 1.7 diagnoses are corrected below (X14 also needed the readout and block guards; the Schumann redraw *masks* the fault rather than catching it). Record `reviews/2026-12-09-signals-testdebt-repairs.md`. Still no served change; C2 stays the proposed next feature, on Chad's separate go.
 - **Rev 1.7** (9 Dec): **F1 completed**: F1a, F1b and E14 are live (merge `b76cf9c` of RC head `a4609e4`, candidate `755b37f`; Claude 162/162; GPT final RC review PASS). The in-force served comparison is the F1 162-path manifest `30138af2…e2b8`. Reconciled with checklist rev 103 (§4a). T1 and T2 are fixed on the tooling-only preview `signals-tooling` (for GPT's review); T3, X14 and the Schumann `draw-failure-ready` result are diagnosed in §4 with a proposed next action each, none of them started. **Proposed next feature: C2 spectral band overlays, on Chad's separate go.**
 - **Rev 1.6** (8 Dec, close-out): C0 and C17 are complete and closed out; the rest of Signals is not. **Next programme: F1 focused polish fixes (§4), only on Chad's go.** Tooling notes T1–T3 are recorded in §4 and stay out of F1. Eleven merged branches are listed for Chad's deletion (§8).
 - **Rev 1.5** (8 Dec): **C17 completed**: the §9 ionosphere is live (merge `dd93a33`), with the overview's ionosphere row (67 marks). The in-force served comparison is the 162-path activation manifest.
@@ -260,31 +261,23 @@ Each item lists:
   - **Plan:** characterise, then rebase to a frozen base, separate, or retire with a stated reason, in Animals' own tests-only change on Chad's go. Never repinned automatically until green. Not tied to Signals RCs.
 - `smoke-fixes` (S12): ten failed assertions before a harness timeout, identically on main.
   - **Plan:** characterise first. It may be a harness problem or a stale expectation.
-- X14 `nine-markers` (`phase1/signals-solar-ui.test.cjs`): the mutation was detected, then the harness errored.
-  - **Diagnosis (9 Dec, rerun once):** under the mutation the chart correctly refuses to draw; check 14 then reads a path that does not exist, and the helper `segs(d)` calls `d.match` on `undefined` (TypeError at line 88). The run stops after 20 correct detections; the checks after 14 never run under this mutation. Not a product defect; the normal run is unaffected.
-  - **Proposed next action (tests-only, on Chad's go):** make `segs` treat a missing path as a failed count (for example −1) so the run completes and reports every check. No expectation changes; rerun `nine-markers` to completion.
-- **Schumann `draw-failure-ready` (F1 disclosure):** caught 3/3 in isolation, falsely passed once under parallel load.
-  - **Diagnosis (9 Dec, from the code and the filed logs):** the module has two routes to a drawing failure: the reveal draw (line 90) and the ResizeObserver redraw (line 180), which calls `fail(…, 'draw')` itself. The mutation silences only the first, so the page briefly reports `ready`, and the redraw can then turn it into `failed: draw`. Check 12a reads the state once after `settle()`, so it is a race: when the redraw wins, the mutation looks caught. A real drawing failure in the released code still fails on the first route; no product defect.
-  - **Proposed next action (tests-only, on Chad's go):** record every state the page reaches during check 12 and require that `ready` never appears, so the result no longer depends on timing. Run the isolated control three times to show it is deterministic.
+- **☑ X14 `nine-markers` (repaired on preview `signals-tooling`, tests only):** under the mutation the chart correctly refuses to draw; the run then aborted at `segs(undefined)` and, as GPT showed (R1), would have aborted again at check 14e's `readAt` focusing a missing chart, with blocks 15–16 unguarded. Now `segs` returns `NaN`, `readAt` returns `null` ("no chart"), blocks 14 and 15 are guarded with `finally`; the mutation run completes (28/28) with explicit failures and no uncaught error; clean 76/76 as before; the block-14 science breaks still bite.
+- **☑ Schumann `draw-failure-ready` (repaired on preview `signals-tooling`, tests only):** two routes reach a drawing failure: the reveal draw (line 90, silenced by the mutation) and the ResizeObserver redraw (line 180). A later redraw failure can **mask** the broken first route (the page ends `failed: draw` after briefly reporting `ready`). Check 12 now holds the observer for the first-draw case and records every status/view change from before Open (12a, 12a2), tests the redraw route on its own (12c, new break `redraw-failure-ignored`), and repeats the first Open unheld (12d), which shows the masking ordering directly. The mutation is caught 3/3 isolated and 3/3 under parallel load; the parallel-load limitation is closed by the observation design, not by the repeats.
 
-### Tooling notes (T1/T2 fixed on the `signals-tooling` preview; T3 diagnosed)
+### Tooling notes (T1/T2 fixed and GPT-passed; T3 repaired; all on the `signals-tooling` preview)
 - **☑ T1 (fixed on preview `signals-tooling`, for GPT's review):** the overview CLI was a silent no-op when run through a macOS symlinked temp path. `phase1/signals/build_overview.mjs` runs only when its entry guard finds `process.argv[1]` equal to `fileURLToPath(import.meta.url)`; through a symlink (for example `/var` → `/private/var`) they differ, so nothing runs and nothing is printed. **Workaround:** run it from a canonical, non-symlinked path.
 - **☑ T2 (fixed on preview `signals-tooling`, for GPT's review):** `phase1/signals/release_manifest.mjs`'s progress message did not name the ionosphere folder. Coverage was correct; the line now names the folders actually collected and the paths kept from the base, and its parts add up to the total (62 + 28 + 72 = 162).
-- **T3:** the sound suite's 12 failures on main.
-  - **Diagnosis (9 Dec):** two causes, neither a product defect.
-    - **11 of 12** (9 ×4, 10a, 10c–e, 11c, 11d, 13f): the suite serves an altered sound module and re-stamps "the first `s.integrity='…'` in `signals.html`" (line 67). Since the overview release (`66d8d11`, 8 Dec) the first loader is the overview's, so the sound loader keeps its old hash and the browser refuses the altered module ("did not match its fingerprint") before the condition under test is reached. These failure-path checks have not exercised the sound module since 8 Dec. A throw-away copy that re-stamps the sound loader itself: 85/86 (diagnostic only, not committed).
-    - **1 of 12** (1c): a fixed list of catalogue controls written before §11 and §12A existed; it now also sees `#radio` and `#radioastro`. Historical expectation.
-  - **Proposed next action (tests-only, on Chad's go):** aim the re-stamp at the sound loader (one line), which restores real coverage of the 11 failure paths; for 1c, either keep it as a disclosed historical exception or replace the frozen list with a structural check (every control links to a released section). Not repinned merely to be green.
+- **☑ T3 (repaired on preview `signals-tooling`, tests only):** 11 of the sound suite's 12 failures came from the harness re-stamping the first `s.integrity` in `signals.html` (the overview's loader since `66d8d11`), so altered sound modules were refused at their fingerprint; under that harness every sound `BREAK` also failed only for that reason, then crashed. The re-stamp now targets exactly one sound loader (harness error otherwise; boundary check 0z; fault control `HARNESS=first-loader-restamp` restores the eleven); 10d is explicit when Try again is hidden. Clean 86/87. **1c** (catalogue list frozen before §11/§12A) stays a disclosed historical exception, not extended to pass.
 
 ### 4a. Reconciliation with checklist rev 103 (9 Dec)
 | Checklist rev 103 | This plan (rev 1.7) |
 |---|---|
 | Q1 F1a, Q2 F1b, Q3 E14: done, live (merge `b76cf9c`) | §4 ☑; §1 table F1 row |
-| Q4 T1–T3: recorded, not in F1 | T1, T2: fixed on the tooling preview (for GPT); T3: diagnosed, next action proposed |
+| Q4 T1–T3: recorded, not in F1 | T1, T2: fixed and GPT-passed on the tooling preview; T3: repaired on the same preview (tests only); X14 and Schumann `draw-failure-ready` repaired too |
 | Q5 privacy items: Chad's decision | unchanged (§6 of the handover) |
 | Q6 branch deletion: Chad's decision | unchanged; `signals-polish` and `signals-polish-rc` join the merged list at close-out |
 | Served comparison in force | the F1 manifest `30138af2…e2b8` (§1) |
-| Carried disclosures (Animals 13bf; activation 0g/0k; Schumann `draw-failure-ready`) | §4, as GPT ruled; the Schumann item now diagnosed |
+| Carried disclosures (Animals 13bf; activation 0g/0k; Schumann `draw-failure-ready`) | §4, as GPT ruled; the Schumann item repaired on the preview; sound 1c added as a disclosed historical exception |
 
 ### Findings needing investigation (not yet defects)
 - **G11:** a forced mixed-stylesheet case (an old cached `style.css`). Characterise whether a real visitor can hit it.
