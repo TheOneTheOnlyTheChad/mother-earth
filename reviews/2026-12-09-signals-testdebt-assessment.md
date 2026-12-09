@@ -2,6 +2,8 @@
 
 9 Dec 2026 · Claude · docs only. Branch `signals-testdebt-assess` from main `fb19437`. **Nothing repaired, repinned, built or deployed. No served file changes.** The only runs were `phase1/smoke-fixes.test.cjs` twice, plus one live read-only measurement in the browser pane. Everything else reuses filed evidence and reads the test code.
 
+**Correction (9 Dec, after GPT's review):** the plain-server log holds ten failed assertions and **one** logged harness timeout (log line 19, raised at suite line 109) with no final summary, not two timeouts. The text below is corrected in place; GPT's review is filed as `reviews/2026-12-09-signals-testdebt-assessment-review-gpt.md`.
+
 **Chad (9 Dec):** "Before C2, bring back a short, concrete shortlist of the remaining test debt: what each failing check originally protected, why it fails now, and the smallest justified repair or retirement. Start with `smoke-fixes` S12 diagnosis only. Keep served files unchanged; no blanket repinning, broad test run, feature build or handover yet."
 
 ## 1. S12 `smoke-fixes` diagnosis
@@ -14,7 +16,7 @@
 **Why it fails: two separate causes.**
 | Run | Result | Cause |
 |---|---|---|
-| plain `python3 -m http.server` (how the S12 baseline was recorded) | 10 failed assertions (fire cell record list, record link, FRP row, the fire cell click) and 2 harness timeouts, then the run stops | **Harness/run-lane fault.** Since Bare Earth (`43423b1`, 17 Nov) `index.html` has `const START_ON = [];`, so no layer is on at load and the fire layer the suite clicks is absent. START-HERE already says that pre-Bare-Earth page suites must be run against `phase1/serve-core-on.py`. S12 was recorded on the wrong server. |
+| plain `python3 -m http.server` (how the S12 baseline was recorded) | 10 failed assertions (fire cell record list, record link, FRP row, the fire cell click) and one logged harness timeout (log line 19, from suite line 109), with no final summary | **Harness/run-lane fault.** Since Bare Earth (`43423b1`, 17 Nov) `index.html` has `const START_ON = [];`, so no layer is on at load and the fire layer the suite clicks is absent. START-HERE already says that pre-Bare-Earth page suites must be run against `phase1/serve-core-on.py`. S12 was recorded on the wrong server. |
 | `python3 phase1/serve-core-on.py` (the documented server) | **107 passed, 6 failed** | All the FRP, place-view and buoy checks pass. The 6 failures are a **real page defect**: Sources at 360, 390 and 430 px has a page-level horizontal overflow, and text is laid out past the edge. |
 
 **The defect, confirmed live** with real fonts (IBM Plex Mono and Barlow Condensed loaded) at a 390 × 844 emulated viewport, on the deployed `sources.html`:
@@ -31,7 +33,7 @@
 ## 2. Shortlist of the remaining failing checks
 | # | Check (suite) | What it originally protected | Why it fails now | Smallest justified repair or retirement |
 |---|---|---|---|---|
-| 1 | **S12 `smoke-fixes`** | GPT's 6 Nov live-smoke fixes (see §1) | Wrong server for 10 failures plus 2 timeouts. A **real** Sources overflow at phone widths for the other 6 (live, since 8 Dec). | Tests: a run-lane guard (§1, item 1). Served: the one-line `<code>` fix (§1, item 2), on Chad's go. |
+| 1 | **S12 `smoke-fixes`** | GPT's 6 Nov live-smoke fixes (see §1) | Wrong server for 10 failures plus one logged harness timeout. A **real** Sources overflow at phone widths for the other 6 (live, since 8 Dec). | Tests: a run-lane guard (§1, item 1). Served: the one-line `<code>` fix (§1, item 2), on Chad's go. |
 | 2 | **sound `1c`** (`signals-sound-ui`) | The catalogue exposed exactly the released sections as controls; nothing linked early | A frozen list from before §11/§12A. **The same contract is owned and kept current by `signals-ui` 1e (66/66).** | **Retire 1c**, with a one-line pointer to `signals-ui` 1e as the catalogue's owner. No replacement list. |
 | 3 | **activation `0g`, `0k`** (`signals-iono-activated`) | The ionosphere activation candidate's scope: the inverse restores its base exactly, and only the ionosphere files and the overview row change | Both default to "current tree against its own merge-base". On any later tree the scope is meaningless (0k now lists nothing; 0g cannot invert later features). | **Freeze the scope gates to the reviewed pair**: candidate `aed7627` against base `48ac68e`, unless overridden. The `check-activated` privacy scan keeps running on the current tree. Tests only. |
 | 4 | **overview `0g`** (`signals-overview-ui`) | The overview payload stayed bounded against base `bdcea3b` (only the overview's own files and the enumerated ionosphere activation) | It measures the working tree, so every later approved change (F1, T1/T2, the repaired suites) is listed. | **Freeze to the reviewed pair:** the overview RC `2953308` (or the activation head `aed7627`) against `bdcea3b`. Tests only. |
@@ -50,7 +52,7 @@ C2 band overlays and the handover stay held.
 
 ## 4. Evidence
 `reviews/evidence/2026-12-09-signals-testdebt-assessment/`:
-- `smoke-fixes-plain-server-0420c0a.log`: 10 failed plus 2 harness timeouts.
+- `smoke-fixes-plain-server-0420c0a.log`: 10 failed assertions plus one logged harness timeout, no final summary.
 - `smoke-fixes-serve-core-on-0420c0a.log`: 107 passed, 6 failed.
 - The live 390 px measurement is recorded in §1. It was read only: the page was not changed, and the viewport was reset afterwards.
 

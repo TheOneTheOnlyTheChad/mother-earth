@@ -1,0 +1,20 @@
+FAIL  cell record list shows "5.8 MW"
+      got: []
+FAIL  cell record list shows "2.33 MW"
+      got: []
+FAIL  cell record list shows "0.8 MW"
+      got: []
+FAIL  cell record list shows "0.4 MW"
+      got: []
+FAIL  cell record list shows "0 MW (source-reported zero)"
+      got: []
+FAIL  cell record list shows "not provided"
+      got: []
+FAIL  cell record list: exactly one zero, and it is labelled as the source's
+      got: []
+FAIL  the 0.4 MW row has a record link
+FAIL  record detail: FRP row reads "0.4 MW"
+      got: {"h":"—","rows":[]}
+FAIL  fire cell opens (click path)
+FAIL  harness: page.waitForFunction: Timeout 5000ms exceeded.
+    at /home/claude/mother-earth/phase1/smoke-fixes.test.cjs:129:110

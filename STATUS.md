@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 9 Dec 2026
 
+## 9 Dec (see commit time) — **S12 preview for GPT's focused review** (branch `signals-s12`; one served path; no RC)
+- GPT accepted the test-debt assessment and order; review filed unchanged (`19d15b81…fcc0`; zip `fffa04c7…80e1`); assessment corrected to one logged harness timeout.
+- Change commit `08e3143`: `sources.html` (+18 B) and the payload's `sources_html` in step — ionosphere hash in `<code>`, `<wbr>` after "Grahamstown/" in its heading, text unchanged; builder disable/enable round-trip exact. `smoke-fixes` run-lane guard reads the served index (index.html stays Bare Earth).
+- Results: `smoke-fixes` 114/114 on `serve-core-on.py`; plain server stopped by the guard; controls bring back their failures (guard off: the old 10 + timeout; bare-hash/no-wbr/pre-fix: the six Sources failures). Real fonts fit at 360/390/430/1200 px (pre-fix 644 px). Local `check-activated` passes vs `fb19437` and `48ac68e`; activation suite 54/2 (historical 0g/0k). Record `reviews/2026-12-09-signals-s12-preview.md`; plan rev 1.10; checklist rev 107.
+
 ## 9 Dec (see commit time) — GPT integration check PASS at `0420c0a`, filed unchanged; two bookkeeping corrections
 - `reviews/2026-12-09-signals-tooling-integration-review-gpt.md` (`b91812a1…7837`; zip `b88238a6…70c9`). Corrections in the integration record: the records-only commits after merge `076ca70` were **two** (`6eeb073`, `0420c0a`), not three; the two-file top-up to the Mac (`0420c0a`) completed (copied 2, preserved 0, mismatches 0), replacing the stale "not mirrored" sentence.
 
