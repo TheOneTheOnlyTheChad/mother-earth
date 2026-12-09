@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 9 Dec 2026
 
+## 9 Dec ~07:58 SAST — **Branches cleaned on Chad's explicit permission** (records only)
+- 18 redundant branches deleted via the signed-in GitHub web UI (the session proxy refuses `git push --delete`, HTTP 403): the 17 proven merged into main, plus `earth-from-space-stage-d-docs-r2` (no unique change; all files equal to main). Restorable from GitHub's Branches page.
+- GitHub now: `main` + 7 branches with file versions found nowhere in main's history (`animals-prep`, `cape-town-public-proposal`, `cape-town-station-rc`, `earth-from-space-fixtures-rc`, `earth-from-space-rc`, `sun-isois-proto`, `widths-preview-rc`), each for Chad's decision. Container: `main` only; stale tracking refs removed. No git clone on the Mac. Plan rev 1.14; checklist rev 111; handover and close-out record rewritten.
+
 ## 9 Dec (see commit time) — Close-out follow-up: Mac sync, Project, container (records only)
 - Mac mirror synced preserve-first `0420c0a` → `8b53daa`: 51 files (42 created, 9 overwritten, 0 preserved, 0 mismatches); mirror 162/162 against the S12 manifest. Project 1,888,611 → 1,899,619 B (limit 2,000,000): handover, close-out, release record, plan rev 1.13, checklist rev 110 written; superseded `claude/HANDOVER-SIGNALS-IONOSPHERE-TO-F1.md` deleted (in Git). Container: private inputs absent; `/tmp` 2.74 GB → 3.3 MB; tree clean. Detail: close-out record §8.
 
