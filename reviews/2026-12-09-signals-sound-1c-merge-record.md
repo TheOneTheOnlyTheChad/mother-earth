@@ -32,7 +32,14 @@
 - **Served paths:** none changed.
 
 ## 4. Mac sync (preserve-first)
-Recorded in the STATUS entry for this merge (the paths, any preserved copies, and the `sha256sum -c` result).
+- **Range:** the 15 paths changed from the last mirror sync (`9c56cd5`) to records head `6dbb709`.
+- **Before writing:** 5 paths already existed on the Mac, and each matched an earlier committed version. Local edits are ruled out, so **0 were preserved**. The other 10 were new.
+- **What was written:**
+  - the 5 overwrites, each guarded by the modification time read just before;
+  - 9 new text files;
+  - GPT's zip, copied on the Mac from its original in `~/Documents/ChatGPT/Mother Earth/` rather than sent through the bridge.
+- **Hash check:** `sha256sum -c` against `6dbb709`'s hashes gives **15/15 OK**. The list is at `_review/2026-12-09-signals-sound-1c-preview/sync-6dbb709-SHA256SUMS`.
+- **This follow-up commit:** its two record files (this record and STATUS) are synced the same way.
 
 ## 5. Carried, unchanged
 - **Next, on its own go:** the Animals 13\* preservation-pin / stale-mutation separation.
