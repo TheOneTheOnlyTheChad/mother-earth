@@ -1,0 +1,15 @@
+{
+  "merge": "e8622a26e8c2f926235424c74c9e4a1934976c94",
+  "pages_deployment": {"sha": "e8622a26e8c2f926235424c74c9e4a1934976c94", "success_utc": "2026-12-09T05:13:53Z"},
+  "browser": "Claude desktop app built-in browser pane, origin https://theonetheonlythechad.github.io",
+  "manifest_fetch": {"path": "reviews/evidence/2026-12-09-signals-s12-rc-manifest.json", "cache": "no-store", "sha256": "6c6197ec18a0b98b51452cd29814087da793c231173691922cdb26c8ac575643", "expected": "6c6197ec18a0b98b51452cd29814087da793c231173691922cdb26c8ac575643"},
+  "verifier_fetch": {"path": "reviews/evidence/2026-12-09-signals-s12-rc-live-verify.js", "cache": "no-store", "sha256": "5d3e9d3b5bc0571830d18d510aff805a6d90258c0a5ee93b0287d56cb3cb4a08", "expected": "5d3e9d3b5bc0571830d18d510aff805a6d90258c0a5ee93b0287d56cb3cb4a08"},
+  "verifier_run": {"mode": "unchanged, indirect eval, detached", "started_utc": "2026-12-09T05:23:11.230Z", "done_utc": "2026-12-09T05:23:59.690Z", "candidate": "366571ac278f2adbb7dd99cfdc61fb928c30a228", "manifest_ok": true, "checked": 162, "ok": 162, "bad": []},
+  "narrow_sources_live": {
+    "fonts_loaded": ["Barlow Condensed", "IBM Plex Mono"],
+    "390": {"document_scrollWidth": 390, "heading": {"scrollWidth": 350, "clientWidth": 350, "has_wbr": true, "text_intact": true}, "hash_paragraph": {"scrollWidth": 350, "clientWidth": 350}, "hash_in_code": true, "hash_text_present": true},
+    "360": {"document_scrollWidth": 360, "heading": {"scrollWidth": 320, "clientWidth": 320}, "hash_paragraph": {"scrollWidth": 320, "clientWidth": 320}, "code_right_px": 338, "elements_past_viewport": 0},
+    "430": {"document_scrollWidth": 430, "heading": {"scrollWidth": 390, "clientWidth": 390}, "hash_paragraph": {"scrollWidth": 390, "clientWidth": 390}, "elements_past_viewport": 0},
+    "note": "Chromium viewport emulation in the pane; not Safari/iPhone. Viewport reset to desktop afterwards."
+  }
+}

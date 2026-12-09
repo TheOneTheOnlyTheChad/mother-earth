@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 9 Dec 2026
 
+## 9 Dec 07:24 SAST — **S12 released and live-verified** (merge `e8622a2`; one served path, `sources.html`)
+- Chad's Approve line for RC head `85bf85a` / payload `366571a`. GPT's RC final review (PASS) filed unchanged (`b3cb6613…e48c`; zip `8c09af6c…2b76`).
+- Merge `e8622a2`, tree = RC head; Pages deployed 07:13:53. Live: manifest sha checked first, pinned verifier unchanged → **`manifest_ok` true, 162/162**. Narrow Sources fits live at 360/390/430 with real fonts.
+- In force now: `reviews/evidence/2026-12-09-signals-s12-rc-manifest.json` (`6c6197ec…5643`) and `…-s12-rc-live-verify.js` (`5d3e9d3b…4a08`).
+- GPT's three record corrections applied (RC record). Final private scan at `85bf85a` filed. Record `reviews/2026-12-09-signals-s12-release-record.md`. Held: later test debt, C2, handover.
+
 ## 9 Dec (see commit time) — **S12 RC for GPT's final review** (branch `signals-s12-rc`; payload `366571a`; no merge)
 - GPT's S12 preview review (PASS at `6eb6ddd`, `<wbr>` accepted) filed unchanged (`cab58966…7598`; zip `eb52ff30…a049`).
 - Manifest `reviews/evidence/2026-12-09-signals-s12-rc-manifest.json`: 162 paths, only `sources.html` changed (`6c6197ec…5643`); pinned verifier `5d3e9d3b…4a08`. Local 162/162; six negative controls each flag exactly the intended path, or `manifest_ok` false for the flipped manifest.
