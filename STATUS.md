@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 9 Dec 2026
 
+## 9 Dec (see commit time) — **S12 RC for GPT's final review** (branch `signals-s12-rc`; payload `366571a`; no merge)
+- GPT's S12 preview review (PASS at `6eb6ddd`, `<wbr>` accepted) filed unchanged (`cab58966…7598`; zip `eb52ff30…a049`).
+- Manifest `reviews/evidence/2026-12-09-signals-s12-rc-manifest.json`: 162 paths, only `sources.html` changed (`6c6197ec…5643`); pinned verifier `5d3e9d3b…4a08`. Local 162/162; six negative controls each flag exactly the intended path, or `manifest_ok` false for the flipped manifest.
+- Disclosed: `tooling-t1-t2` 2a fails at any served change until its manifest is in force (13/1, also at the preview). Final private scan at this RC head is in GPT's Mac packet. Record `reviews/2026-12-09-signals-s12-rc.md`; plan rev 1.11; checklist rev 108.
+
 ## 9 Dec (see commit time) — **S12 preview for GPT's focused review** (branch `signals-s12`; one served path; no RC)
 - GPT accepted the test-debt assessment and order; review filed unchanged (`19d15b81…fcc0`; zip `fffa04c7…80e1`); assessment corrected to one logged harness timeout.
 - Change commit `08e3143`: `sources.html` (+18 B) and the payload's `sources_html` in step — ionosphere hash in `<code>`, `<wbr>` after "Grahamstown/" in its heading, text unchanged; builder disable/enable round-trip exact. `smoke-fixes` run-lane guard reads the served index (index.html stays Bare Earth).
