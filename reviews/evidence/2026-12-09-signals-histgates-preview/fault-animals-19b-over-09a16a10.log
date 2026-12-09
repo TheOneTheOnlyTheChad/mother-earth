@@ -1,0 +1,2 @@
+FAIL 19b (historical) signals.html grows by ≤ 3500 B (shell + loader): candidate 302a370 over its base aae04b0 3501
+signals-animals-ui: 107 passed, 1 failed

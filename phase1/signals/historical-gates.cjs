@@ -1,0 +1,179 @@
+/* SIGNALS frozen historical gates (9 Dec 2026; remaining test debt, first group; tests only; Chad's go).
+ *
+ * Five release-time gates used to measure "the current tree" against "the current main". That comparison only meant something
+ * while the candidate WAS the current tree; after later approved releases they failed by construction. Each gate now measures
+ * exactly the immutable candidate/base pair it was written for, read from Git objects, never from the working tree:
+ *
+ *   activation 0g, 0k   §9 ionosphere activation   candidate aed7627 (approved RC head)  base 48ac68e   merge dd93a33
+ *   overview 0g         shared overview + the enumerated ionosphere activation
+ *                                                  candidate aed7627 (activation head)   base bdcea3b   merges 66d8d11, dd93a33
+ *   radio astronomy 0b  §12A static growth          candidate 2622f9f (approved RC head)  base dc3f27d   merge c1c69c7
+ *   Signals Animals 19b §5 static growth            candidate 302a370 (approved candidate) base aae04b0  merge 42fe011
+ *   tooling 2a          tooling merge changed no served file
+ *                                                  candidate 6da8322 (approved head)     base manifest = F1 manifest
+ *                                                  reviews/evidence/2026-12-08-signals-polish-rc-manifest.json (30138af2…e2b8)  merge 076ca70
+ *
+ * Every pair is checked first: each commit must exist as a commit in this clone, and each recorded merge must have the base as
+ * its first parent and the candidate as its second. Missing history (a shallow or partial clone) FAILS with a message naming
+ * the missing commit; nothing is skipped. The thresholds, allowed sets and comparisons are copied unchanged from the suites at
+ * the time each gate was last reviewed. The tools used are the candidate's own (its build_iono.py, its release_manifest.mjs),
+ * taken from the candidate's export.
+ *
+ * Current functional and privacy checks are NOT here: they stay in their suites and keep examining the current tree.
+ *
+ * Fault controls: HIST_FAULT=<name> applies one fault to one gate's historical input (an edited copy of the candidate's export,
+ * or a Git tree object built from the candidate with one served file changed; no ref, branch or working-tree file is touched).
+ * The named gate must then fail. An unknown name exits 2. Names: see FAULTS below.
+ *
+ * Used by the five suites (each reports its own gate(s)) and by phase1/signals/historical-gates.test.cjs (all gates, every
+ * fault control, and a shallow-clone missing-history control). */
+'use strict';
+const fs = require('fs'), path = require('path'), os = require('os'), crypto = require('crypto');
+const { execFileSync, spawnSync } = require('child_process');
+
+const PAIRS = {
+  activation: { candidate: 'aed762711d8ca2c654236139d75e94334600ab70', base: '48ac68e457e1edbbaef3351c041200c411f40ee5',
+    merges: ['dd93a331b0544a72101ee84cfac4136084ba4c48'], what: '§9 ionosphere activation (approved RC head; base = main it was cut from)' },
+  overview: { candidate: 'aed762711d8ca2c654236139d75e94334600ab70', base: 'bdcea3b858a9c5d7cee23be4b5c52d14d464297d',
+    merges: ['66d8d1133477b6472eb469bf8f116708407e32f0', 'dd93a331b0544a72101ee84cfac4136084ba4c48'], what: 'shared overview base to the ionosphere activation head (the last candidate the gate enumerates)',
+    chain: [['66d8d1133477b6472eb469bf8f116708407e32f0', 'bdcea3b858a9c5d7cee23be4b5c52d14d464297d', '295330830de7c8c2684d54e3cc0408455390c9ef'],
+            ['dd93a331b0544a72101ee84cfac4136084ba4c48', '48ac68e457e1edbbaef3351c041200c411f40ee5', 'aed762711d8ca2c654236139d75e94334600ab70']] },
+  radioastro: { candidate: '2622f9ff2c09582afee671e617493f7e8618d10c', base: 'dc3f27d8cbb60eb762b0cfdbcfe58706e07ce4e0',
+    merges: ['c1c69c7fe415a4a6d2f1fd685967b47569d7c3db'], what: '§12A radio astronomy (approved RC head; base = main it was measured against)' },
+  animals: { candidate: '302a370dc55b6d79c777c77f10bc1bb8e8dffb53', base: 'aae04b036068710f92f62016b850778656f13c5e',
+    merges: ['42fe011a09cfe92f2e3e73501b671dd75d695797'], what: '§5 Animal calls (approved candidate; base = main it was measured against)' },
+  tooling: { candidate: '6da83223c9c96c387680ca2e6b8c12ba9143889a', base: '8aa1d0ad8e8654f7b1d7d011f1dc2c5d583aa2fa',
+    merges: ['076ca70df7b4c08eaa1638c9037eabf582fc4215'], what: 'tooling and test repairs (approved head; no served change against the F1 manifest)',
+    manifest: 'reviews/evidence/2026-12-08-signals-polish-rc-manifest.json', manifestSha: '30138af27de93347e6ad0f25cbf32df05aa086a23a3531f162b7c8c50e5ce2b8' },
+};
+// pair-integrity default: one merge, base = first parent, candidate = second parent
+for (const k of Object.keys(PAIRS)) if (!PAIRS[k].chain) PAIRS[k].chain = [[PAIRS[k].merges[0], PAIRS[k].base, PAIRS[k].candidate]];
+
+const FAULTS = {
+  'activation-0g-inverse': 'the candidate export\'s sources.html carries one extra line, so its inverse no longer restores the base',
+  'activation-0k-scope': 'the candidate tree also changes style.css (a Git tree object built from the candidate; no ref)',
+  'overview-0g-payload': 'the candidate tree also changes index.html, a file neither the overview nor the activation owns',
+  'radioastro-0b-over': 'the candidate signals.html grows to one byte over the 7,500 B budget',
+  'radioastro-0b-nogrowth': 'the candidate signals.html equals the base (growth must be above 0)',
+  'animals-19b-over': 'the candidate signals.html grows to one byte over the 3,500 B budget',
+  'tooling-2a-served': 'one served file (sources.html) in the candidate export carries one extra byte',
+  'tooling-2a-manifest': 'the base manifest in the candidate export is altered, so its pinned sha256 no longer matches',
+};
+const FAULT = process.env.HIST_FAULT || '';
+if (FAULT && !FAULTS[FAULT]) { console.log(`HIST_FAULT ${FAULT} is not a known fault control (known: ${Object.keys(FAULTS).join(', ')})`); process.exit(2); }
+
+const sha256 = b => crypto.createHash('sha256').update(b).digest('hex');
+const DEFAULT_ROOT = path.join(__dirname, '..', '..');
+
+class HistoryMissing extends Error {}
+function git(root, args, opt = {}) { return execFileSync('git', ['-C', root, ...args], { stdio: ['ignore', 'pipe', 'pipe'], ...opt }); }
+function hasCommit(root, sha) { const r = spawnSync('git', ['-C', root, 'cat-file', '-t', sha], { encoding: 'utf8' }); return r.status === 0 && r.stdout.trim() === 'commit'; }
+function shallow(root) { try { return git(root, ['rev-parse', '--is-shallow-repository']).toString().trim() === 'true'; } catch (e) { return false; } }
+function need(root, id, sha) {
+  if (!/^[0-9a-f]{40}$/.test(sha)) throw new HistoryMissing(`${id}: ${sha} is not a full 40-character commit id`);
+  if (!hasCommit(root, sha)) throw new HistoryMissing(`${id}: commit ${sha} is not in this clone${shallow(root) ? ' (the clone is shallow)' : ''}; `
+    + 'the historical gate needs full history (git fetch --unshallow origin, or a full clone). FAILED, not skipped');
+}
+// Every commit of the pair and of its recorded merges must exist; each merge must join exactly base (first parent) and candidate (second).
+function checkPair(root, id) {
+  const P = PAIRS[id]; for (const s of [P.candidate, P.base, ...P.merges]) need(root, id, s);
+  for (const [m, b, c] of P.chain) { need(root, id, b); need(root, id, c);
+    const parents = git(root, ['rev-list', '--parents', '-n', '1', m]).toString().trim().split(' ').slice(1);
+    if (parents[0] !== b || parents[1] !== c || parents.length !== 2) throw new Error(`${id}: recorded merge ${m.slice(0, 7)} does not join ${b.slice(0, 7)} (first parent) and ${c.slice(0, 7)} (second parent): ${parents.map(x => x.slice(0, 7))}`); }
+}
+function exportTree(root, sha, dir) { fs.mkdirSync(dir, { recursive: true }); execFileSync('sh', ['-c', `git -C "${root}" archive "${sha}" | tar -x -C "${dir}"`]); return dir; }
+function show(root, sha, p) { return git(root, ['show', `${sha}:${p}`], { maxBuffer: 1 << 28 }); }
+// A Git tree object = the candidate's tree with one path's content replaced (temporary index; writes objects only, no ref).
+function treeWith(root, sha, file, mutate) {
+  const idx = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'hg-idx-')), 'index'), env = { ...process.env, GIT_INDEX_FILE: idx };
+  git(root, ['read-tree', sha], { env });
+  const blob = execFileSync('git', ['-C', root, 'hash-object', '-w', '--stdin'], { input: mutate(show(root, sha, file)) }).toString().trim();
+  const mode = git(root, ['ls-tree', sha, '--', file]).toString().split(' ')[0];
+  git(root, ['update-index', '--cacheinfo', `${mode},${blob},${file}`], { env });
+  const t = git(root, ['write-tree'], { env }).toString().trim(); fs.rmSync(path.dirname(idx), { recursive: true, force: true }); return t;
+}
+const names = (root, a, b) => git(root, ['diff', '--name-only', a, b]).toString().trim().split('\n').filter(Boolean);
+
+// ---------- the gates (each returns [{ name, pass, info }]); assertions copied from the suites, inputs frozen
+const short = s => s.slice(0, 7);
+const WEBP = 'assets/signals/ionosphere/signals-iono-GR13L_20240502_102500.webp';
+
+function activation(root, tmp) {
+  const P = PAIRS.activation, out = [];
+  // 0g: the candidate's own builder removes the feature from the candidate; the result must restore the base exactly
+  // (sources.html byte for byte; signals.html outside the overview's generated table, Open label and loader pin).
+  const T = exportTree(root, P.candidate, path.join(tmp, 'act-cand')), BX = exportTree(root, P.base, path.join(tmp, 'act-base'));
+  if (FAULT === 'activation-0g-inverse') fs.appendFileSync(path.join(T, 'sources.html'), '<!-- fault control -->\n');
+  const DIS = path.join(tmp, 'act-disabled');
+  const r = spawnSync('python3', ['-I', path.join(T, 'phase1/signals/build_iono.py'), 'disable', '--tree', T, '--payload', path.join(T, 'phase1/signals/iono/gr13l'), '--out', DIS], { encoding: 'utf8' });
+  const ovNorm = h => h.replace(/<!-- OVERVIEW TABLE BEGIN[\s\S]*?<!-- OVERVIEW TABLE END -->/, '<OVT>').replace(/Show the figure \(about \d+ KB\)/, '<OVL>')
+    .replace(/s\.src='signals-overview\.js\?v=\d+';s\.integrity='[^']+'/, '<OVK>');
+  const built = r.status === 0 && fs.existsSync(path.join(DIS, 'signals.html'));
+  const baseSame = built && ovNorm(fs.readFileSync(path.join(DIS, 'signals.html'), 'utf8')) === ovNorm(fs.readFileSync(path.join(BX, 'signals.html'), 'utf8'))
+    && Buffer.compare(fs.readFileSync(path.join(DIS, 'sources.html')), fs.readFileSync(path.join(BX, 'sources.html'))) === 0;
+  out.push({ name: `0g (historical) the inverse of candidate ${short(P.candidate)} restores its base ${short(P.base)}: sources.html exactly; signals.html exactly outside the overview's generated table, Open label and loader pin`,
+    pass: baseSame, info: built ? undefined : (r.stdout + r.stderr).slice(0, 300) });
+  // 0k: served scope of the candidate against its base
+  const cand = FAULT === 'activation-0k-scope' ? treeWith(root, P.candidate, 'style.css', b => Buffer.concat([b, Buffer.from('\n/* fault control */\n')])) : P.candidate;
+  const served = f => !/^(phase1|reviews|docs)\//.test(f) && !/\.md$/.test(f) && !/^(LICENSE|\.gitignore)$/.test(f);
+  const servedChanged = names(root, P.base, cand).filter(served).sort();
+  out.push({ name: `0k (historical) served scope of candidate ${short(P.candidate)} against its base ${short(P.base)}: only the ionosphere files and the overview module (its added row) change`,
+    pass: JSON.stringify(servedChanged) === JSON.stringify(['assets/signals/ionosphere/SOURCE.json', WEBP, 'signals-iono.js', 'signals-overview.js', 'signals.html', 'sources.html'].sort()), info: servedChanged });
+  return out;
+}
+
+function overview(root) {
+  const P = PAIRS.overview;
+  const cand = FAULT === 'overview-0g-payload' ? treeWith(root, P.candidate, 'index.html', b => Buffer.concat([b, Buffer.from('\n<!-- fault control -->\n')])) : P.candidate;
+  const added = names(root, P.base, cand).sort();
+  const record = f => /\.md$/.test(f) || /^reviews\/evidence\//.test(f);
+  const own = f => /^(signals\.html|signals-overview\.js|phase1\/signals\/(build_overview\.mjs|overview_rows\.json|release_manifest\.mjs)|phase1\/signals-overview-ui\.test\.cjs)$/.test(f);
+  const ionosphere = f => /^(signals\.html|sources\.html|signals-iono\.js|assets\/signals\/ionosphere\/(SOURCE\.json|signals-iono-GR13L_20240502_102500\.webp)|phase1\/signals\/build_iono\.py|phase1\/signals\/iono\/.+|phase1\/fixtures\/signals-iono-synthetic\/.+|phase1\/signals-(iono-[a-z]+|magnetic-ui|animals-ui)\.test\.cjs)$/.test(f);
+  const other = added.filter(f => !record(f) && !own(f) && !ionosphere(f));
+  return [{ name: `0g (historical) payload is bounded: every non-record change from the overview base ${short(P.base)} to ${short(P.candidate)} is the overview's own or the enumerated ionosphere activation's`,
+    pass: added.length > 0 && other.length === 0, info: other }];
+}
+
+function radioastro(root) {
+  const P = PAIRS.radioastro, LIMIT = 7500;   // D12, as in the suite at 2622f9f (EXP.growth)
+  let cand = show(root, P.candidate, 'signals.html'); const base = show(root, P.base, 'signals.html');
+  if (FAULT === 'radioastro-0b-over') cand = Buffer.concat([cand, Buffer.alloc(LIMIT + 1 - (cand.length - base.length), 0x20)]);
+  if (FAULT === 'radioastro-0b-nogrowth') cand = base;
+  const growth = cand.length - base.length;
+  return [{ name: `0b (historical) signals.html static growth of candidate ${short(P.candidate)} over its base ${short(P.base)} within ${LIMIT} B (D12)`, pass: growth > 0 && growth <= LIMIT, info: growth }];
+}
+
+function animals(root) {
+  const P = PAIRS.animals, LIMIT = 3500;   // as in the suite at 302a370 (no ionosphere existed then, so nothing is excluded)
+  let cand = show(root, P.candidate, 'signals.html'); const base = show(root, P.base, 'signals.html');
+  if (FAULT === 'animals-19b-over') cand = Buffer.concat([cand, Buffer.alloc(LIMIT + 1 - (cand.length - base.length), 0x20)]);
+  const growth = cand.length - base.length;
+  return [{ name: `19b (historical) signals.html grows by ≤ ${LIMIT} B (shell + loader): candidate ${short(P.candidate)} over its base ${short(P.base)}`, pass: growth <= LIMIT, info: growth }];
+}
+
+function tooling(root, tmp) {
+  const P = PAIRS.tooling, T = exportTree(root, P.candidate, path.join(tmp, 'tool-cand')), base = path.join(T, P.manifest);
+  if (FAULT === 'tooling-2a-served') fs.appendFileSync(path.join(T, 'sources.html'), '\n');
+  if (FAULT === 'tooling-2a-manifest') { const m = JSON.parse(fs.readFileSync(base, 'utf8')); m.files[0].bytes += 1; fs.writeFileSync(base, JSON.stringify(m, null, 2) + '\n'); }
+  const baseOk = sha256(fs.readFileSync(base)) === P.manifestSha;
+  const outF = path.join(tmp, 'tool-new-manifest.json');
+  const r = spawnSync(process.execPath, [path.join(T, 'phase1/signals/release_manifest.mjs'), '--base', P.manifest, '--out', outF, '--candidate', 'historical-2a'], { cwd: T, encoding: 'utf8' });
+  const man = r.status === 0 && fs.existsSync(outF) ? JSON.parse(fs.readFileSync(outF, 'utf8')) : null, inforce = JSON.parse(fs.readFileSync(base, 'utf8'));
+  return [{ name: `2a (historical) manifest written from candidate ${short(P.candidate)}: same 162 paths, bytes and hashes as the F1 manifest it was reviewed against (${P.manifestSha.slice(0, 8)}…); nothing added, changed or removed`,
+    pass: baseOk && !!man && inforce.files.length === 162 && JSON.stringify(man.files) === JSON.stringify(inforce.files) && man.changes.added.length + man.changes.changed.length + man.changes.removed.length === 0,
+    info: { baseManifestShaOk: baseOk, code: r.status, out: (r.stdout || '').slice(0, 200), err: (r.stderr || '').slice(0, 200),
+      changes: man && { added: man.changes.added.length, changed: man.changes.changed.map(c => c.path || c), removed: man.changes.removed.length } } }];
+}
+
+const GATES = { activation, overview, radioastro, animals, tooling };
+
+// run(id[, root]) -> [{ name, pass, info }]; a missing commit or a broken pair is one failing result naming the problem
+function run(id, root = DEFAULT_ROOT) {
+  if (!GATES[id]) throw new Error('unknown historical gate ' + id);
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'hist-' + id + '-'));
+  try { checkPair(root, id); return GATES[id](root, tmp); }
+  catch (e) { return [{ name: `${id} historical gate: pair ${short(PAIRS[id].candidate)} / ${short(PAIRS[id].base)} unavailable`, pass: false, info: String(e && e.message || e), missing: e instanceof HistoryMissing }]; }
+  finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+}
+
+module.exports = { PAIRS, FAULTS, FAULT, run, ids: Object.keys(GATES) };

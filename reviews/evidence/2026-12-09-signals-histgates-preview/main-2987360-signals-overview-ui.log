@@ -1,0 +1,3 @@
+FAIL 0g payload is bounded: every non-record change since the overview base is the overview's own or the enumerated ionosphere activation's ["phase1/signals-schumann-ui.test.cjs","phase1/signals-seismic-ui.test.cjs","phase1/signals-solar-ui.test.cjs","phase1/signals-sound-ui.test.cjs","phase1/signals/tooling-t1-t2.test.mjs","phase1/smoke-fixes.test.cjs","signals-schumann.js","signals-seismic.js"]
+measured: module 13432 B (accepted cap 13500; earlier target 12000); signals.html growth 16255 B vs bdcea3b (accepted cap 16500; earlier target 3000); signals.css growth 0 B; first Open = module only
+signals-overview-ui: 45/46 passed

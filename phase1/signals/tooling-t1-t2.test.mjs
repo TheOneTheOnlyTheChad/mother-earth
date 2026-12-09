@@ -7,7 +7,8 @@
 //   node phase1/signals/tooling-t1-t2.test.mjs            normal run, expect all OK
 //   BREAK=old-guard   node …   restores the pre-fix entry guard in the copies; the T1 symlink checks must FAIL
 //   BREAK=old-message node …   restores the pre-fix progress line; the T2 coverage check must FAIL
-import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { execFileSync, spawnSync } from 'node:child_process'; import { fileURLToPath } from 'node:url';
+//   2a is a frozen historical gate (6da8322 against the F1 manifest; phase1/signals/historical-gates.cjs; HIST_FAULT=tooling-2a-*)
+import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os'; import { execFileSync, spawnSync } from 'node:child_process'; import { fileURLToPath } from 'node:url'; import { createRequire } from 'node:module';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const BREAK = process.env.BREAK || '';
@@ -76,8 +77,11 @@ try {
   const collect = [...fs.readFileSync(path.join(real, 'phase1/signals/release_manifest.mjs'), 'utf8').matchAll(/dirFiles\('([^']+)'\)/g)].map(x => x[1] + '/');
   const sig = man ? man.files.map(f => f.path).filter(p => collect.some(d => p.startsWith(d))) : [];
   const dirs = [...new Set(sig.map(p => p.slice(0, p.lastIndexOf('/') + 1)))], kept = man ? man.files.length - roots.length - sig.length : -1;
-  ok('2a manifest written from the copy: same 162 paths, bytes and hashes as the in-force manifest; nothing added, changed or removed',
-    man && JSON.stringify(man.files) === JSON.stringify(inforce.files) && man.changes.added.length + man.changes.changed.length + man.changes.removed.length === 0, m);
+  // 2a is a historical gate (9 Dec 2026): "the tooling change altered no served file" is measured on its reviewed pair, the approved
+  // tooling head 6da8322 against the F1 manifest it was reviewed with (30138af2…e2b8, sha256 checked), using that commit's own
+  // release_manifest.mjs, in phase1/signals/historical-gates.cjs (same comparison; HIST_FAULT controls; missing history fails).
+  // Against the working tree it failed at every later served change. 2b–2d keep examining the current script on the current files.
+  for (const r of createRequire(import.meta.url)('./historical-gates.cjs').run('tooling')) ok(r.name, r.pass, r.info);
   ok(`2b the progress line names every SIGNALS data folder the script collects (${dirs.length} of ${collect.length} with files), including assets/signals/ionosphere/, with the right counts`,
     man && collect.length >= 8 && dirs.length === collect.filter(d => sig.some(p => p.startsWith(d))).length && dirs.includes('assets/signals/ionosphere/') && dirs.every(d => m.out.includes(d)) && m.out.includes(`${sig.length} SIGNALS data files in ${dirs.length} folders`) && m.out.includes(`${roots.length} root page files`), { out: m.out, dirs });
   ok(`2c the parts of the progress line add up to the total (${roots.length} + ${sig.length} + ${kept} = ${man && man.files.length})`,

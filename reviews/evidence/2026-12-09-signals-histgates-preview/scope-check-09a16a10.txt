@@ -1,0 +1,13 @@
+Scope check, branch signals-histgates change commit 09a16a10713724825d162f9eaf7144cbe30cd435 against verified main 29873603cf57060003b60ae9de9b2d5f987f6a51
+M	phase1/signals-animals-ui.test.cjs
+M	phase1/signals-iono-activated.test.cjs
+M	phase1/signals-overview-ui.test.cjs
+M	phase1/signals-radioastro-ui.test.cjs
+A	phase1/signals/historical-gates.cjs
+A	phase1/signals/historical-gates.test.cjs
+M	phase1/signals/tooling-t1-t2.test.mjs
+paths of the in-force S12 manifest (162): 162 | changed among them: []
+changed outside phase1/, reviews/, docs/ and *.md: []
+git diff --quiet over the 162 paths: exit 0 (0 = byte-identical)
+equal: 162 paths; added 0, changed 1, removed 0
+exit 0

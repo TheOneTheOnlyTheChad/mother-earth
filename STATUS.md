@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 9 Dec 2026
 
+## 9 Dec (see commit time) — **Historical gates frozen: tests-only preview for GPT** (branch `signals-histgates`; nothing served changed)
+- On Chad's go: activation `0g`/`0k`, overview `0g`, radio astronomy `0b`, Signals Animals `19b` and tooling `2a` now measure their exact reviewed pairs from Git objects (`phase1/signals/historical-gates.cjs`): `aed7627`/`48ac68e`; `bdcea3b`→`aed7627`; `2622f9f`/`dc3f27d`; `302a370`/`aae04b0`; `6da8322` against the F1 manifest `30138af2…e2b8`. Each pair is checked against its recorded merge; missing history fails naming the commit; `HIST_FAULT` controls fail exactly their gate. Current functional and privacy checks unchanged.
+- Results at change commit `09a16a1`: historical-gates 22/22; activation (public) 55/0 (main 53/2); overview 46/46 (45/46); radio astronomy 57/57 (56/57); Signals Animals 108/0 (old 19b was vacuous on main, 0 B; now 3,195 B); tooling 14/0 (13/1). In-suite fault controls each fail exactly their gate. Scope: 7 files under `phase1/`, 0 of the 162 served paths. Record `reviews/2026-12-09-signals-histgates-preview.md`. No manifest, merge or deployment; sound 1c, Animals separation, C2 and handover held.
+
 ## 9 Dec ~07:58 SAST — **Branches cleaned on Chad's explicit permission** (records only)
 - 18 redundant branches deleted via the signed-in GitHub web UI (the session proxy refuses `git push --delete`, HTTP 403): the 17 proven merged into main, plus `earth-from-space-stage-d-docs-r2` (no unique change; all files equal to main). Restorable from GitHub's Branches page.
 - GitHub now: `main` + 7 branches with file versions found nowhere in main's history (`animals-prep`, `cape-town-public-proposal`, `cape-town-station-rc`, `earth-from-space-fixtures-rc`, `earth-from-space-rc`, `sun-isois-proto`, `widths-preview-rc`), each for Chad's decision. Container: `main` only; stale tracking refs removed. No git clone on the Mac. Plan rev 1.14; checklist rev 111; handover and close-out record rewritten.

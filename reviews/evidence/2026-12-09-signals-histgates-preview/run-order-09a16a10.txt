@@ -1,0 +1,25 @@
+== historical-gates start 08:15:59 SAST
+== historical-gates exit 0 (67 s) historical-gates: 22 passed, 0 failed
+== tooling-t1-t2 start 08:17:06 SAST
+== tooling-t1-t2 exit 0 (2 s) tooling-t1-t2: 14 passed, 0 failed
+== signals-iono-activated start 08:17:08 SAST
+== signals-iono-activated exit 0 (49 s) signals-iono-activated: 55 passed, 0 failed
+== signals-overview-ui start 08:17:57 SAST
+== signals-overview-ui exit 0 (20 s) signals-overview-ui: 46/46 passed
+== signals-radioastro-ui start 08:18:17 SAST
+== signals-radioastro-ui exit 0 (45 s) signals-radioastro-ui: 57/57 passed
+== signals-animals-ui start 08:19:02 SAST
+== signals-animals-ui exit 0 (42 s) signals-animals-ui: 108 passed, 0 failed
+== fault-activation-0g-inverse start 08:19:44 SAST
+== fault-activation-0g-inverse exit 1 (53 s) signals-iono-activated: 54 passed, 1 failed
+== fault-activation-0k-scope start 08:20:37 SAST
+== fault-activation-0k-scope exit 1 (46 s) signals-iono-activated: 54 passed, 1 failed
+== fault-overview-0g-payload start 08:21:23 SAST
+== fault-overview-0g-payload exit 1 (20 s) signals-overview-ui: 45/46 passed
+== fault-radioastro-0b-over start 08:21:43 SAST
+== fault-radioastro-0b-over exit 1 (45 s) signals-radioastro-ui: 56/57 passed
+== fault-animals-19b-over start 08:22:29 SAST
+== fault-animals-19b-over exit 1 (42 s) signals-animals-ui: 107 passed, 1 failed
+== fault-tooling-2a-served start 08:23:10 SAST
+== fault-tooling-2a-served exit 1 (2 s) tooling-t1-t2: 13 passed, 1 failed
+DONE
