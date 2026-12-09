@@ -4,7 +4,8 @@
  * Spec: docs/concepts/SIGNALS-OVERVIEW-PROPOSAL.md rev 2.1 (branch signals-overview-assess; GPT recheck PASS; O1–O6 per Chad).
  * Expected values are recomputed HERE from the released files (SOURCE.json, data files, section text); nothing is imported
  * from phase1/signals/build_overview.mjs or the module. Byte gates measure against the frozen integration base BASE_REF
- * (default bdcea3b, the main this branch was cut from), never against the historical radioastro 0b gate.
+ * (default bdcea3b, the main this branch was cut from), never against the historical radioastro 0b gate. 0g is itself a frozen
+ * historical gate (bdcea3b to aed7627; phase1/signals/historical-gates.cjs); the other checks examine HEAD.
  * BREAK=<name>: module-* names transform the served module's ROWS/PANELS (loader SRI restamped); page-* names edit signals.html.
  * builder-* names mutate the builder in the export and regenerate its outputs there (a fault entering through the real build path).
  * The edit must apply (else exit 2) and the suite must fail.
@@ -149,14 +150,10 @@ const marksDom = p => p.evaluate(() => [...document.querySelectorAll('#ov-fig sv
   { const rel = JSON.parse(execFileSync('git', ['-C', ROOT, 'show', '66d8d1133477b6472eb469bf8f116708407e32f0:phase1/signals/overview_rows.json']).toString()), now = J('phase1/signals/overview_rows.json');
     const rest = now.filter(r => r.sec !== 'ionosphere'), added = now.filter(r => r.sec === 'ionosphere');
     ok('0i the 41 released rows are preserved exactly and in order; the only addition is the one §9 ionosphere row (Panel B)', JSON.stringify(rest) === JSON.stringify(rel) && rel.length === 41 && added.length === 1 && added[0].p === 'B', [rel.length, now.length]); }
-  const added = execFileSync('git', ['-C', ROOT, 'diff', '--name-only', BASE_REF, 'HEAD']).toString().trim().split('\n').filter(Boolean).sort();
-  // Records (Markdown anywhere, review evidence) change no served or tooling bytes. Every other change since the overview's base must belong
-  // to the overview itself or to a later candidate enumerated here by its own files: the §9 ionosphere activation (C17, 8 Dec 2026).
-  const record = f => /\.md$/.test(f) || /^reviews\/evidence\//.test(f);
-  const overview = f => /^(signals\.html|signals-overview\.js|phase1\/signals\/(build_overview\.mjs|overview_rows\.json|release_manifest\.mjs)|phase1\/signals-overview-ui\.test\.cjs)$/.test(f);
-  const ionosphere = f => /^(signals\.html|sources\.html|signals-iono\.js|assets\/signals\/ionosphere\/(SOURCE\.json|signals-iono-GR13L_20240502_102500\.webp)|phase1\/signals\/build_iono\.py|phase1\/signals\/iono\/.+|phase1\/fixtures\/signals-iono-synthetic\/.+|phase1\/signals-(iono-[a-z]+|magnetic-ui|animals-ui)\.test\.cjs)$/.test(f);
-  const other = added.filter(f => !record(f) && !overview(f) && !ionosphere(f));
-  ok('0g payload is bounded: every non-record change since the overview base is the overview\'s own or the enumerated ionosphere activation\'s', other.length === 0, other);
+  // 0g is a historical gate (9 Dec 2026): the overview payload is measured from its base bdcea3b to the ionosphere activation head
+  // aed7627, the last candidate it enumerates, from Git objects in phase1/signals/historical-gates.cjs (same record / overview /
+  // ionosphere sets, unchanged; HIST_FAULT controls; missing history fails). Measured to the working tree it listed every later release.
+  for (const r of require('./signals/historical-gates.cjs').run('overview')) ok(r.name, r.pass, r.info);
 
   // 1. static: JavaScript off; table complete; links; scoped exclusion
   { const { b, p, log } = await page({ js: false });

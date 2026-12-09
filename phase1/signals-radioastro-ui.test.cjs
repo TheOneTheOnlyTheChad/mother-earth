@@ -5,11 +5,12 @@
  *  - sky fixtures: reviews/evidence/2026-12-07-signals-radioastro-assessment/gc-assessment-results-rev2.json (Astropy, independent);
  *  - stretch constants and the outward-rounding rule: assessment §5 and §6.3, re-implemented here;
  *  - grey codes at sample cells: read from the built WebP with Pillow when this test was written (constants below).
- * Caps (D12): module ≤ 20,000 B; image ≤ 190,000 B; first Open ≤ 215,000 B (two requests); signals.html growth ≤ 7,500 B vs main.
+ * Caps (D12): module ≤ 20,000 B; image ≤ 190,000 B; first Open ≤ 215,000 B (two requests); signals.html growth ≤ 7,500 B vs main
+ * (0b, frozen 9 Dec 2026 to the reviewed pair 2622f9f / dc3f27d in phase1/signals/historical-gates.cjs; every other check examines HEAD).
  * BREAK=<name> edits the served module (loader SRI restamped) or, for loader-* names, the inline loader; the edit must apply (else exit 2) and the suite must fail. */
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), crypto = require('crypto'), os = require('os');
 const { execFileSync } = require('child_process');
-const ROOT = path.join(__dirname, '..'), BREAK = process.env.BREAK || '', BASE_REF = process.env.BASE_REF || 'origin/main';
+const ROOT = path.join(__dirname, '..'), BREAK = process.env.BREAK || '';
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'radioastro-ui-')); execFileSync('sh', ['-c', `git -C "${ROOT}" archive HEAD | tar -x -C "${TMP}"`]);
 const sri = t => 'sha384-' + crypto.createHash('sha384').update(t).digest('base64');
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
@@ -68,9 +69,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 // 0. build-level
 const committed = fs.readFileSync(path.join(TMP, 'signals-radioastro.js'));
 ok('0a committed loader SRI matches the committed module', (HTML_COMMITTED.match(RE) || [])[0] && HTML_COMMITTED.includes(`integrity='${sri(committed)}'`));
-const mainHtml = execFileSync('git', ['-C', ROOT, 'show', `${BASE_REF}:signals.html`]);
-const growth = Buffer.byteLength(HTML_COMMITTED) - mainHtml.length;
-ok(`0b signals.html static growth within ${EXP.growth} B (D12)`, growth > 0 && growth <= EXP.growth, growth);
+// 0b is a historical gate (9 Dec 2026): §12A's static growth is measured on its reviewed pair, RC head 2622f9f against base dc3f27d,
+// from Git objects in phase1/signals/historical-gates.cjs (same > 0 and ≤ 7,500 B test; HIST_FAULT controls; missing history fails).
+// Measured as "working tree against origin/main" it stopped being §12A's growth once §12A merged.
+const HIST0B = require('./signals/historical-gates.cjs').run('radioastro'); for (const r of HIST0B) ok(r.name, r.pass, r.info);
 ok(`0c module within ${EXP.module} B (D12)`, Buffer.byteLength(JS) <= EXP.module, Buffer.byteLength(JS));
 ok('0d image: pinned length and SHA-256; within the cap', IMG.length === EXP.img[1] && sha(IMG) === EXP.img[2] && IMG.length <= EXP.image, [IMG.length, sha(IMG)]);
 const P = JSON.parse(committed.toString().match(/const PINS = (\{.*?\});\n/)[1]);
@@ -79,7 +81,7 @@ ok('0f module pins the 20 s deadline and never names SOURCE.json or a provider h
 ok('0g stretch constants equal assessment §5', JSON.stringify(P.stretch) === JSON.stringify([EXP.VMIN, EXP.VMAX, EXP.SOFT]), P.stretch);
 const src = JSON.parse(fs.readFileSync(path.join(TMP, 'assets/signals/radioastro/SOURCE.json')));
 ok('0h SOURCE.json carries the product, licence, DOI and the same pins', src.product.doi === '10.48479/fyst-hj47' && src.product.licence === 'CC BY-NC 4.0' && JSON.stringify(src.pins.img) === JSON.stringify(P.img));
-console.log('measured: module', Buffer.byteLength(JS), 'B; image', IMG.length, 'B; first Open', Buffer.byteLength(JS) + IMG.length, 'B; signals.html growth', growth, 'B vs', BASE_REF);
+console.log('measured: module', Buffer.byteLength(JS), 'B; image', IMG.length, 'B; first Open', Buffer.byteLength(JS) + IMG.length, 'B; signals.html growth (historical 0b, 2622f9f vs dc3f27d)', HIST0B[0].info, 'B');
 
 async function page(opts = {}) {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: opts.viewport || { width: 1200, height: 900 }, javaScriptEnabled: opts.js !== false });

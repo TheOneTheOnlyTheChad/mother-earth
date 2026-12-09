@@ -4,7 +4,8 @@
  *     SIGNALS_IONO_SRC=<dir with the three retained GR13L PNGs and three ionogram lists>
  *     SIGNALS_IONO_PAYLOAD=<dir with the earlier payload revisions r1 content.json and _previous-r0/content.json>
  *     SIGNALS_IONO_PRIVATE=<dir with the private correspondence files>
- *   CANDIDATE_BASE=<ref> (default: git merge-base of the ref and origin/main) is the base the candidate's scope is measured from.
+ *   CANDIDATE_BASE=<ref> (default: git merge-base of the ref and origin/main) is the baseline tree of the local private-correspondence
+ *   comparison. It no longer sets the historical gates 0g/0k, which always measure the reviewed pair (see the last bullet).
  * Proves, from the committed tree, the providers' conditions (SANSA 8 Dec 2026; GIRO/LGDC 7 Dec 2026) and the release boundary:
  *   - build_iono.py check-activated passes: only the permitted WebP, once, at its path; the other private material absent
  *     (other ionograms by sha256 and, locally, by pixels; ionogram lists; earlier payload revisions; re-encoded copies; the
@@ -16,7 +17,9 @@
  *     with the image and are visible without loading; every quoted autoscaled value is labelled; Open = module + the permitted
  *     image; the labels are a separate SVG layer that switches off and leaves the image's pixels unchanged;
  *   - the released overview is untouched and still works beside it (builder --check; byte-identical block; 66 marks, one request);
- *   - served scope: against the candidate's base only signals.html, sources.html, signals-iono.js and the ionosphere asset folder change.
+ *   - historical gates (frozen 9 Dec 2026, phase1/signals/historical-gates.cjs): for the reviewed pair, candidate aed7627 against
+ *     base 48ac68e, the inverse restores the base (0g) and only the ionosphere files and the overview module change (0k).
+ *     Everything else above examines the tree under test (REF, default HEAD).
  * BREAK=<name> edits the served copy (the loader SRI is restamped for module edits); the edit must apply (else exit 2) and the suite must fail. */
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), crypto = require('crypto'), os = require('os');
 const { execFileSync } = require('child_process');
@@ -97,13 +100,12 @@ const REB = ['signals.html', 'sources.html', 'signals-iono.js', WEBP, 'assets/si
 ok('0e reproducible: enable(disable(tree)) rebuilds the five activated files byte for byte', !/FAILED/.test(d1 + e1) && REB.every(same), [d1.slice(0, 200), e1.slice(0, 200), REB.filter(f => !same(f))]);
 const dd = run(['check-disabled', '--tree', DIS, '--forbid-sha', ...FORBID, WEBP_SHA]);
 ok('0f the inverse is clean: disable(tree), whose overview is rebuilt without the §9 row, passes the disabled check (every retained hash and the WebP forbidden)', /"disabled": true/.test(dd), dd);
-// The overview's generated parts (its table between markers, the Open label, the loader key and SRI) legitimately differ since the ionosphere
-// row was added to the overview (8 Dec 2026); everything else must be byte-identical to the candidate base.
-const ovNorm = h => h.replace(/<!-- OVERVIEW TABLE BEGIN[\s\S]*?<!-- OVERVIEW TABLE END -->/, '<OVT>').replace(/Show the figure \(about \d+ KB\)/, '<OVL>')
-  .replace(/s\.src='signals-overview\.js\?v=\d+';s\.integrity='[^']+'/, '<OVK>');
-const baseSame = ovNorm(fs.readFileSync(path.join(DIS, 'signals.html'), 'utf8')) === ovNorm(fs.readFileSync(path.join(BX, 'signals.html'), 'utf8'))
-  && Buffer.compare(fs.readFileSync(path.join(DIS, 'sources.html')), fs.readFileSync(path.join(BX, 'sources.html'))) === 0;
-ok(`0g the inverse restores the candidate base (${BASE_REF.slice(0, 7)}): sources.html exactly; signals.html exactly outside the overview's generated table, Open label and loader pin`, baseSame);
+// 0g and 0k are historical gates (9 Dec 2026): they measure the reviewed activation pair, candidate aed7627 against base 48ac68e,
+// from Git objects, in phase1/signals/historical-gates.cjs (unchanged assertions; HIST_FAULT controls; missing history fails).
+// Measured against "the current tree and its merge-base" they had no meaning after later releases. 0e and 0f above keep checking
+// the current tree's inverse.
+const HIST = require('./signals/historical-gates.cjs').run('activation');
+for (const r of HIST.filter(r => /^0g /.test(r.name) || !/^0k /.test(r.name))) ok(r.name, r.pass, r.info);
 // builder refusals (the providers' conditions are enforced before anything is built)
 const enableWith = (name, mut, re) => { const d = fs.mkdtempSync(path.join(TMP, 'm-')), c = JSON.parse(JSON.stringify(C)); mut(c);
   fs.writeFileSync(path.join(d, 'content.json'), JSON.stringify(c)); const r = run(['enable', '--tree', DIS, '--payload', d, '--image-dir', path.join(T, 'assets/signals/ionosphere'), '--out', path.join(d, 'o'), '--key', 'x']);
@@ -119,10 +121,7 @@ const DISK = path.join(TMP, 'disabled-keep-overview'); run(['disable', '--keep-o
 const growth = fs.statSync(path.join(T, 'signals.html')).size - fs.statSync(path.join(DISK, 'signals.html')).size;   // this feature only; the overview's row counts to the overview
 ok(`0i first open (module + image) within ${BUDGET.firstOpen} B (D9)`, firstOpen <= BUDGET.firstOpen, firstOpen);
 ok(`0j signals.html static growth within ${BUDGET.staticGrowth} B (D9)`, growth > 0 && growth <= BUDGET.staticGrowth, growth);
-const served = f => !/^(phase1|reviews|docs)\//.test(f) && !/\.md$/.test(f) && !/^(LICENSE|\.gitignore)$/.test(f);
-const changed = sh('git', ['-C', ROOT, 'diff', '--name-only', BASE_REF, REF]).trim().split('\n').filter(Boolean);
-const servedChanged = changed.filter(served).sort();
-ok(`0k served scope against the candidate base ${BASE_REF.slice(0, 7)}: only the ionosphere files and the overview module (its added row) change`, JSON.stringify(servedChanged) === JSON.stringify(['assets/signals/ionosphere/SOURCE.json', WEBP, 'signals-iono.js', 'signals-overview.js', 'signals.html', 'sources.html'].sort()), servedChanged);
+for (const r of HIST.filter(r => /^0k /.test(r.name))) ok(r.name, r.pass, r.info);   // historical: see 0g above
 // the released overview, untouched
 let ov = ''; try { ov = sh('node', [path.join(T, 'phase1/signals/build_overview.mjs'), '--check'], { cwd: T }); } catch (e) { ov = 'FAILED ' + (e.stdout || '') + (e.stderr || ''); }
 ok('0l overview builder --check passes on the activated tree (rows, module, table, SRI)', /^OK/.test(ov.trim()), ov);
