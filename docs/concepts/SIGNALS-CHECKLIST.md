@@ -1,5 +1,7 @@
 # SIGNALS programme checklist
 
+**Rev 113, 9 Dec 2026 — historical gates merged (Chad's Approve line; GPT PASS filed unchanged)**: ☑ merge `982dbd6` of `d411e77` (tests and records only; 162 served paths unchanged; live 162/162); ☑ N1 recorded (eight proof controls; six real-suite control runs). Held: sound 1c, Animals separation, C2, handover.
+
 **Rev 112, 9 Dec 2026 — historical gates frozen (tests-only preview, Chad's go)**: ☐ GPT focused review of branch `signals-histgates` (change `09a16a1`): activation `0g`/`0k`, overview `0g`, radio astronomy `0b`, Signals Animals `19b`, tooling `2a` measure their reviewed pairs from Git objects with fault controls and a missing-history control; current checks unchanged; 0/162 served changed. Record `reviews/2026-12-09-signals-histgates-preview.md`. Held: sound 1c, Animals separation, C2, handover.
 
 **Rev 111, 9 Dec 2026 — branch cleanup (Chad's explicit permission)**: ☑ 18 redundant branches deleted in the signed-in GitHub web UI (17 proven merged, plus `earth-from-space-stage-d-docs-r2` with no unique change; the session proxy refuses `git push --delete`); GitHub now `main` + 7 branches holding unique work, for Chad's decision. Plan rev 1.14; handover rewritten.
