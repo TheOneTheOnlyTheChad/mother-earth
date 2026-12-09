@@ -1,0 +1,4 @@
+BREAK applied to signals.html (pattern found once): page-sound-label
+FAIL 1c section 4 catalogue entry: exactly one entry links to #sound and its state reads "historical recording" (catalogue list: signals-ui 1e) {"entries":1,"state4":"available: recording"}
+note: 17a Back restored from the history cache: false
+signals-sound-ui: 86 passed, 1 failed

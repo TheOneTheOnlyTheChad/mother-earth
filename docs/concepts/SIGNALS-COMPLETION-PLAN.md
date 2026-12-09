@@ -1,4 +1,4 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 1.16, 9 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 1.17, 9 Dec 2026)
 
 Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
 
@@ -262,6 +262,7 @@ Each item lists:
 
 ### Stale or historical tests (test debt, not product defects; no release needed)
 - **☑ Historical gates (merged `982dbd6`, tests and records only; GPT PASS; rev 1.16):** activation `0g`/`0k`, overview `0g`, radio astronomy `0b`, Signals Animals `19b`, tooling `2a` now measure their exact reviewed pairs from Git objects (`phase1/signals/historical-gates.cjs`; pairs, controls and results in `reviews/2026-12-09-signals-histgates-preview.md`). Fault controls fail exactly their gate; missing history fails; current checks unchanged. Earlier note kept: radioastro 0b and animals 19b were whole-page growth gates measured against `origin/main`; on main the old 19b passed vacuously (0 B).
+- **◐ Sound 1c (separate repair, not a historical gate; tests-only preview for GPT, branch `signals-sound-1c`, change `7cdb3d5`; rev 1.17):** the frozen whole-catalogue control list in `signals-sound-ui` 1c is retired (the current catalogue contract is owned by `signals-ui` 1e); 1c keeps only section 4's "historical recording" assertion, found by its `#sound` link; `BREAK=page-sound-label` fails exactly 1c. Sound suite 86/1 → 87/0; signals-ui 66/0; 0/162 served changed. Record `reviews/2026-12-09-signals-sound-1c-preview.md`.
 - The two stale Animals tamper definitions, and the `animals-tab-ui` historical Signals pins (349/42).
   - **Plan:** characterise, then rebase to a frozen base, separate, or retire with a stated reason, in Animals' own tests-only change on Chad's go. Never repinned automatically until green. Not tied to Signals RCs.
 - `smoke-fixes` (S12): ten failed assertions before a harness timeout, identically on main.

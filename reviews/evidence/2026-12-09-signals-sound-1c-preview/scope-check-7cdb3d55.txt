@@ -1,0 +1,6 @@
+Scope check, branch signals-sound-1c change commit 7cdb3d55295c2e174b3adc503a2ad84ba7a4d780 against verified main 9c56cd50c40279bf1d163556da3d9f840f9f8626
+M	phase1/signals-sound-ui.test.cjs
+git diff --quiet over the 162 in-force served paths: exit 0 (0 = byte-identical)
+changed outside phase1/, reviews/, docs/ and *.md: []
+equal: 162 paths; added 0, changed 1, removed 0
+release_manifest --check on a clean export: exit 0
