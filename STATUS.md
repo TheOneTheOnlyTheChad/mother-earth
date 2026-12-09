@@ -4,6 +4,9 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 9 Dec 2026
 
+## 9 Dec (see commit time) — Close-out follow-up: Mac sync, Project, container (records only)
+- Mac mirror synced preserve-first `0420c0a` → `8b53daa`: 51 files (42 created, 9 overwritten, 0 preserved, 0 mismatches); mirror 162/162 against the S12 manifest. Project 1,888,611 → 1,899,619 B (limit 2,000,000): handover, close-out, release record, plan rev 1.13, checklist rev 110 written; superseded `claude/HANDOVER-SIGNALS-IONOSPHERE-TO-F1.md` deleted (in Git). Container: private inputs absent; `/tmp` 2.74 GB → 3.3 MB; tree clean. Detail: close-out record §8.
+
 ## 9 Dec (see commit time) — **Close-out: F1, tooling, test repairs and S12; next programme SIGNALS remaining test debt (historical gates first), on Chad's go** (records only; no served file changed)
 - Main before the close-out `b9e4cc5` (`git ls-remote`). S12 live: RC `85bf85a`, payload `366571a`, merge `e8622a2` (tree = RC); 0/162 served paths changed after the RC; manifest `6c6197ec…5643` and verifier `5d3e9d3b…4a08` in force. Per-file live table (07:27 SAST) filed; GPT's read-only check of the three live artifacts attributed. Hub 0.6.25 untouched.
 - All 16 GPT files of this thread verified filed unchanged against the Mac originals. Dated clarification: the pre-repair Schumann false pass was under parallel load (GPT's RC review says "isolated" once; filed unchanged).
