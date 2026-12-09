@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 9 Dec 2026
 
+## 9 Dec (see commit time) — **Close-out: F1, tooling, test repairs and S12; next programme SIGNALS remaining test debt (historical gates first), on Chad's go** (records only; no served file changed)
+- Main before the close-out `b9e4cc5` (`git ls-remote`). S12 live: RC `85bf85a`, payload `366571a`, merge `e8622a2` (tree = RC); 0/162 served paths changed after the RC; manifest `6c6197ec…5643` and verifier `5d3e9d3b…4a08` in force. Per-file live table (07:27 SAST) filed; GPT's read-only check of the three live artifacts attributed. Hub 0.6.25 untouched.
+- All 16 GPT files of this thread verified filed unchanged against the Mac originals. Dated clarification: the pre-repair Schumann false pass was under parallel load (GPT's RC review says "isolated" once; filed unchanged).
+- Completed: F1, T1/T2, T3, X14, Schumann check 12, S12. Remaining (not fixed): historical gates group (activation 0g/0k, overview 0g, radio astronomy 0b, Signals Animals 19b, tooling 2a); then sound 1c; then the Animals separation. C2 held.
+- Cleanup: Mac `_review/` 60,360 → 7,608 KB (467 Git-retained files and `.tgz` copies removed; 30 non-Git files kept in `_review/_retained-signals-2026-12-08-09/`); `_sync-preserved/` 97 unique, none pruned; Downloads `LICENSE` duplicate removed. **17 merged branches not deleted**: remote deletion refused by the session's safety classifier (not worked around); for Chad. Six local merged branches deleted.
+- Plan **rev 1.13**; checklist **rev 110**. Close-out `reviews/2026-12-09-signals-closeout-f1-tooling-s12.md`; handover `reviews/2026-12-09-signals-handover-s12-to-testdebt.md` (Project `claude/HANDOVER-SIGNALS-S12-TO-TESTDEBT.md`). Mac sync, Project and container results: follow-up entry.
+
 ## 9 Dec 07:24 SAST — **S12 released and live-verified** (merge `e8622a2`; one served path, `sources.html`)
 - Chad's Approve line for RC head `85bf85a` / payload `366571a`. GPT's RC final review (PASS) filed unchanged (`b3cb6613…e48c`; zip `8c09af6c…2b76`).
 - Merge `e8622a2`, tree = RC head; Pages deployed 07:13:53. Live: manifest sha checked first, pinned verifier unchanged → **`manifest_ok` true, 162/162**. Narrow Sources fits live at 360/390/430 with real fonts.
