@@ -1,0 +1,411 @@
+PASS  1a no page error at load
+PASS  1b nothing is on at load: every switch reads off, nothing is drawn, the replay bar is hidden
+PASS  1c each animal has one labelled switch: role="switch", unchecked, a visible label that begins with the journey list's label and carries the years, described by its evidence line, at least 44 px high
+PASS  1d no chooser: the only select on the page is the replay speed; no radio semantics
+PASS  1e the switches are one labelled group that says "one at a time"; groups are Land, Sea and Air
+PASS  1f network at load: the journey list and one manifest per card, the three small files of the census section (stage 3), and the corridor's list and manifest but NOT its display file (stage 4); NO journey display file; no coastline file while imagery is shown; one imagery request; no hub request; only the allowed origins
+PASS  1g the globe is ready, still (no auto-rotation), showing the whole Earth; the backdrop line gives the picture's own date and says it is not the journey dates
+PASS  1h the header has the seven tabs with Animals current (Tides added after Sun, 25 Nov 2026; Signals after Animals, 1 Dec 2026)
+PASS  1i the backdrop uses Earth now's own selection rule: the same 36-hour date offset and layer as app.js, and the same address as index.html builds
+PASS  1k the globe library served by this suite is the version the page pins (2.45.0)
+PASS  1j index.html: one Animals tab, after Moon, Sun and Tides, followed only by Signals
+PASS  1j timeline.html: one Animals tab, after Moon, Sun and Tides, followed only by Signals
+PASS  1j moon.html: one Animals tab, after Moon, Sun and Tides, followed only by Signals
+PASS  1j sun.html: one Animals tab, after Moon, Sun and Tides, followed only by Signals
+PASS  1j sources.html: one Animals tab, after Moon, Sun and Tides, followed only by Signals
+PASS  1j tides.html: one Animals tab, after Moon, Sun and Tides, followed only by Signals
+PASS  2a while it loads the switch reads on and busy, its row says loading, nothing is drawn yet, focus stays on the switch
+PASS  2b shown: three objects on the globe, the bar is visible, replay is paused at the first recorded fix, the journey is announced once, focus is still on the switch
+PASS  2c only now was the journey's display file requested, once
+PASS  2c2 the globe turned to the journey area (no animation), and still does not rotate
+PASS  2d on a fix: the marker is exactly on the last recorded fix at or before the replay time
+PASS  2e on a fix: only the past is drawn (fix marks to this fix; line segments joined so far)
+PASS  2d between fixes: the marker is exactly on the last recorded fix at or before the replay time
+PASS  2e between fixes: only the past is drawn (fix marks to this fix; line segments joined so far)
+PASS  2d one second before the next fix: the marker is exactly on the last recorded fix at or before the replay time
+PASS  2e one second before the next fix: only the past is drawn (fix marks to this fix; line segments joined so far)
+PASS  2d the last fix: the marker is exactly on the last recorded fix at or before the replay time
+PASS  2e the last fix: only the past is drawn (fix marks to this fix; line segments joined so far)
+PASS  2f the bar gives the replay time, the fix time and its age to the second, in UTC
+PASS  2g the bar's note speaks of the backdrop, not of other layers; the line rule is stated as Mother Earth's
+PASS  2h keyboard on the slider: arrows step from fix to fix, End and Home go to the last and first fix
+PASS  2i play runs to the last recorded fix, stops there and says the record ends
+PASS  2j no page error
+PASS  4a switching the shown journey off: every switch off, nothing on the globe, the bar hidden, announced
+PASS  4b the next journey starts at its own first fix: no replay time is carried over
+PASS  3a Plains zebra → White shark: exactly one switch is on (the new one); the old journey's objects are gone and the new one's are there
+PASS  3b Plains zebra → White shark: straight after the press the old switch already reads off and the new one on, the old journey's objects are already gone and its replay has stopped
+PASS  3c Plains zebra → White shark: the old replay stopped; the new one is paused at its own start; focus stayed on the pressed switch
+PASS  3d Plains zebra → White shark: announced once as a change and once as shown
+PASS  3a Plains zebra → False killer whale: exactly one switch is on (the new one); the old journey's objects are gone and the new one's are there
+PASS  3b Plains zebra → False killer whale: straight after the press the old switch already reads off and the new one on, the old journey's objects are already gone and its replay has stopped
+PASS  3c Plains zebra → False killer whale: the old replay stopped; the new one is paused at its own start; focus stayed on the pressed switch
+PASS  3d Plains zebra → False killer whale: announced once as a change and once as shown
+PASS  3a Plains zebra → Waved albatross: exactly one switch is on (the new one); the old journey's objects are gone and the new one's are there
+PASS  3b Plains zebra → Waved albatross: straight after the press the old switch already reads off and the new one on, the old journey's objects are already gone and its replay has stopped
+PASS  3c Plains zebra → Waved albatross: the old replay stopped; the new one is paused at its own start; focus stayed on the pressed switch
+PASS  3d Plains zebra → Waved albatross: announced once as a change and once as shown
+PASS  3a White shark → Plains zebra: exactly one switch is on (the new one); the old journey's objects are gone and the new one's are there
+PASS  3b White shark → Plains zebra: straight after the press the old switch already reads off and the new one on, the old journey's objects are already gone and its replay has stopped
+PASS  3c White shark → Plains zebra: the old replay stopped; the new one is paused at its own start; focus stayed on the pressed switch
+PASS  3d White shark → Plains zebra: announced once as a change and once as shown
+PASS  3a White shark → False killer whale: exactly one switch is on (the new one); the old journey's objects are gone and the new one's are there
+PASS  3b White shark → False killer whale: straight after the press the old switch already reads off and the new one on, the old journey's objects are already gone and its replay has stopped
+PASS  3c White shark → False killer whale: the old replay stopped; the new one is paused at its own start; focus stayed on the pressed switch
+PASS  3d White shark → False killer whale: announced once as a change and once as shown
+PASS  3a White shark → Waved albatross: exactly one switch is on (the new one); the old journey's objects are gone and the new one's are there
+PASS  3b White shark → Waved albatross: straight after the press the old switch already reads off and the new one on, the old journey's objects are already gone and its replay has stopped
+PASS  3c White shark → Waved albatross: the old replay stopped; the new one is paused at its own start; focus stayed on the pressed switch
+PASS  3d White shark → Waved albatross: announced once as a change and once as shown
+PASS  3a False killer whale → Plains zebra: exactly one switch is on (the new one); the old journey's objects are gone and the new one's are there
+PASS  3b False killer whale → Plains zebra: straight after the press the old switch already reads off and the new one on, the old journey's objects are already gone and its replay has stopped
+PASS  3c False killer whale → Plains zebra: the old replay stopped; the new one is paused at its own start; focus stayed on the pressed switch
+PASS  3d False killer whale → Plains zebra: announced once as a change and once as shown
+PASS  3a False killer whale → White shark: exactly one switch is on (the new one); the old journey's objects are gone and the new one's are there
+PASS  3b False killer whale → White shark: straight after the press the old switch already reads off and the new one on, the old journey's objects are already gone and its replay has stopped
+PASS  3c False killer whale → White shark: the old replay stopped; the new one is paused at its own start; focus stayed on the pressed switch
+PASS  3d False killer whale → White shark: announced once as a change and once as shown
+PASS  3a False killer whale → Waved albatross: exactly one switch is on (the new one); the old journey's objects are gone and the new one's are there
+PASS  3b False killer whale → Waved albatross: straight after the press the old switch already reads off and the new one on, the old journey's objects are already gone and its replay has stopped
+PASS  3c False killer whale → Waved albatross: the old replay stopped; the new one is paused at its own start; focus stayed on the pressed switch
+PASS  3d False killer whale → Waved albatross: announced once as a change and once as shown
+PASS  3a Waved albatross → Plains zebra: exactly one switch is on (the new one); the old journey's objects are gone and the new one's are there
+PASS  3b Waved albatross → Plains zebra: straight after the press the old switch already reads off and the new one on, the old journey's objects are already gone and its replay has stopped
+PASS  3c Waved albatross → Plains zebra: the old replay stopped; the new one is paused at its own start; focus stayed on the pressed switch
+PASS  3d Waved albatross → Plains zebra: announced once as a change and once as shown
+PASS  3a Waved albatross → White shark: exactly one switch is on (the new one); the old journey's objects are gone and the new one's are there
+PASS  3b Waved albatross → White shark: straight after the press the old switch already reads off and the new one on, the old journey's objects are already gone and its replay has stopped
+PASS  3c Waved albatross → White shark: the old replay stopped; the new one is paused at its own start; focus stayed on the pressed switch
+PASS  3d Waved albatross → White shark: announced once as a change and once as shown
+PASS  3a Waved albatross → False killer whale: exactly one switch is on (the new one); the old journey's objects are gone and the new one's are there
+PASS  3b Waved albatross → False killer whale: straight after the press the old switch already reads off and the new one on, the old journey's objects are already gone and its replay has stopped
+PASS  3c Waved albatross → False killer whale: the old replay stopped; the new one is paused at its own start; focus stayed on the pressed switch
+PASS  3d Waved albatross → False killer whale: announced once as a change and once as shown
+PASS  3e no page error
+PASS  5a a superseded answer draws nothing: the first journey's late answer changes nothing (still only the second, three objects)
+PASS  5b the superseded request itself was aborted
+PASS  5c on then off while loading: nothing is drawn when the answer arrives; every switch is off; switching off is not reported as a failure
+PASS  5g switching off while loading aborts the request itself, before the server answers
+PASS  5d A, B, A in quick succession: the last pressed (A) is the one shown, once
+PASS  5e three pressed in a row on a slow connection: exactly one switch on after each press; only the last is ever drawn
+PASS  5f after the races: no replay is running and no page error
+PASS  6a a journey that fails to load returns to off; its error and Retry are on its own row; the earlier journey is NOT brought back
+PASS  6b the failure is announced once and focus stays on the pressed switch
+PASS  6c another verified journey can still be shown; the failed one keeps its error and Retry
+PASS  6d Retry selects that journey through the same path: the other is switched off, this one is shown, its error is cleared
+PASS  6e a display file with one digit changed: not verified, nothing drawn, said on that row only
+PASS  6f a manifest that differs from the journey list: not verified, nothing drawn, its display file is never requested, said on that row only
+PASS  6g a file with matching checksums whose fix times are out of order: refused, nothing drawn
+PASS  6h a journey list that does not verify is ONE error for the whole group: no row carries it, every switch is off, nothing is drawn, no manifest or display file is requested after it
+PASS  6i the study cards stay readable under the list error
+PASS  6j while the list does not verify, no journey can be switched on (the check is not bypassed)
+PASS  6k the group's Retry checks the list alone: still failing while it is bad; cleared once a valid list is served; it switches nothing on
+PASS  6l after the list verifies, a journey can be shown
+PASS  6m no page error in the failure paths
+PASS  7a Tab reaches each switch, in the order shown
+PASS  7b Space and Enter operate a switch; focus stays on it through loading, and when it switched another off; Space switches it off again
+PASS  7c arrow keys do not move between switches or change them (no radio behaviour)
+PASS  7d one polite live region carries the announcements; the rows themselves are not live (no duplicate speech)
+PASS  7e playback does not announce on every frame: the announcement is unchanged while the replay runs
+PASS  7f a switch's label never changes with its state
+PASS  8a animals.html#journey=<id> focuses that journey's switch and switches nothing on; no display file is requested
+PASS  8b a study card's link moves focus to that journey's switch and switches nothing on
+PASS  8c the switch is brought into view
+PASS  8d an unknown id does nothing
+PASS  8e no link points at the retired index.html#journey address
+PASS  9a leaving the page (pagehide): the journey is switched off, nothing is drawn, no replay runs
+PASS  9b a page restored from the browser's kept copy (pageshow, persisted) comes back with nothing on
+PASS  9c a hidden tab pauses playback and keeps the journey
+PASS  9d resize and a turn to portrait: the globe follows its box, the journey stays shown, the controls still work
+PASS  9e after the resize Play still starts the replay
+PASS  10a imagery request fails: a plain globe with the coastline outline; the coastline file is requested now
+PASS  10b fail: the line says the satellite backdrop is unavailable and never names a picture date
+PASS  10c fail: journeys stay usable on the plain globe
+PASS  10a imagery answers with something that is not a picture: a plain globe with the coastline outline; the coastline file is requested now
+PASS  10b xml: the line says the satellite backdrop is unavailable and never names a picture date
+PASS  10c xml: journeys stay usable on the plain globe
+PASS  10d while the picture is still on its way the line says loading, and a journey can already be shown
+PASS  10e journey shown while the backdrop is still loading
+PASS  10f picture and coastline both unavailable: a plain globe, said so, journeys still offered
+PASS  11a no WebGL: the globe box says so in plain words; every switch is marked unavailable and its row says why; nothing is on
+PASS  11b pressing an unavailable switch switches nothing on, requests nothing and says why
+PASS  11c the study cards, sources and licences are still shown
+PASS  11d no page error without WebGL
+PASS  11e the globe library failed to load: the same plain message with a Diagnostics note; switches unavailable; cards readable
+PASS  11f graphics context lost after load (ext): the journey is switched off, the replay stops, the switches say the globe stopped, the line under the globe says so
+PASS  12a line rule (fixture): fixes exactly 3 h apart are joined; 3 h 1 s apart are not
+PASS  12b the gap is said on the bar: no fix was recorded for 3 h 0 min 1 s after it
+PASS  12c White shark: the line has exactly the steps the build allowed (join flags), fewer than time alone would join
+PASS  12d White shark: the bar gives the Argos class of the fix and speaks of displayed fixes
+PASS  12e White shark: the marker is on the displayed fix; its class is the file's
+PASS  12f White shark: the row carries the manifest's own sentences
+PASS  12h White shark: at 209 sampled fixes, every ninth and every gap, the bar never says a fix "was recorded", "recorded fix" or "tracking record" (it says displayed)
+PASS  12i White shark: at 8 replay times the marker is on the right fix, the class shown is that fix's, and exactly the build's joined steps up to then are drawn
+PASS  12j White shark: steps within the time limit that the build refused for land: 2, as the manifest says
+PASS  12k White shark: at the last displayed fix the bar says the DISPLAYED record ends here
+PASS  12l GPT's earlier case, shark index 24: the bar says no fix is DISPLAYED for 18 h 43 min 44 s
+PASS  12c False killer whale: the line has exactly the steps the build allowed (join flags)
+PASS  12d False killer whale: the bar gives the Argos class of the fix and speaks of displayed fixes
+PASS  12e False killer whale: the marker is on the displayed fix; its class is the file's
+PASS  12f False killer whale: the row carries the manifest's own sentences
+PASS  12h False killer whale: at 172 sampled fixes, every ninth and every gap, the bar never says a fix "was recorded", "recorded fix" or "tracking record" (it says displayed)
+PASS  12i False killer whale: at 6 replay times the marker is on the right fix, the class shown is that fix's, and exactly the build's joined steps up to then are drawn
+PASS  12j False killer whale: steps within the time limit that the build refused for land: 0, as the manifest says
+PASS  12k False killer whale: at the last displayed fix the bar says the DISPLAYED record ends here
+PASS  12m GPT's earlier case, whale end: the displayed record ends 12 Feb 2014 14:51:34 UTC and the bar does not call it the end of the tracking record
+PASS  12g visitor in Pacific/Auckland: times are printed in UTC from the source's seconds
+PASS  12g visitor in America/Los_Angeles: times are printed in UTC from the source's seconds
+PASS  13a the baseline is main 0e62083 (read from Git)
+FAIL  13b index.html is byte-identical to the file at the Sky zoom-out Moon picture baseline bc0afd0, which holds the moonlight.js tag, the new skyscene.js key and the Moon's-picture paragraph once each; with those set aside it is the file at the Tides baseline 54cbc0d, which is the organic-soil baseline 86071bf's plus exactly the Tides tab, the Tides Menu item, the promise wrapper and the stylesheet key; it carries the Animals tab link and menu link once each; and its header equals main 0e62083's except those links
+      got: {"whole":false,"step":true,"links":true,"header":false}
+PASS  13c Earth now's scripts and the collector are byte-identical to main; the Layers panel and the Bare Earth suite are byte-identical to the organic-soil baseline 86071bf (the hub: see phase1/hub-alignment.test.mjs; timeline.js: 13g; app.js: 13k; moonglobe.js: 13q; skyscene.js: 13x; craft.js and sunglobe.js: 13ar)
+PASS  13k app.js is byte-identical to the file at the Nature context baseline 90eb522
+PASS  13ar craft.js and sunglobe.js are byte-identical to the files at the Sun reference baseline ec0dfc6; craft.js with its one read-only export (craftXY) set aside is main's; sunglobe.js's pure block (sunB0, toDisc, seen, fitDisc, buildTexture and the TICK_MS and PLAIN lines, which the Tides builder reads) is main's
+PASS  13d the shared stylesheet is NOT identical to main: every main line is kept except the header rules changed for five tabs (at most 4 lines, listed on failure); the Animals rules are added (the Timeline's body.tl lines: 13i)
+PASS  13x skyscene.js is byte-identical to the file at the Sky zoom-out Moon picture baseline bc0afd0
+PASS  13q moonglobe.js is byte-identical to the file at the Moon 12b baseline 7d41ab8, which holds the ordered click dispatcher (exact-true consumption, isolated subscriber errors, subscriber count) in its one click-hook region and no single handler; with that region put back it is byte-identical to the file at the Moon height V3.1 baseline 1975b34, which holds its one maxTex hook line exactly once; with that line removed it is byte-identical to the file at the Moon height baseline 83f7c32
+FAIL  13e moon.html (12b) is byte-identical to the file at the Moon 12b baseline 7d41ab8, which holds its control block (with the not-footprint, outline-for-legibility and consistency-not-accuracy wording), help-line span, two Sources lines (unresolved label convention, the one-orbit June finding), the moonpts.js tag and two Details links exactly once each, and the two new keys, not the old ones
+FAIL  13e moon.html (V3.1 height), with the 12b additions set aside and the two keys put back, is byte-identical to the file at the Moon height V3.1 baseline 1975b34, which holds its new legend description (V3.1, 0.125° cells, a finer grid is not a measure of accuracy) and Height source line (LDEM_16_FLOAT V3.1; withholding not re-examined for V3.1) exactly once each and the two new keys, not the old ones
+FAIL  13e moon.html (Mini-RF) is byte-identical to the file at the Moon radar CPR baseline 0d543c2, which holds its three buttons, legend and readout (fixed 0.25-0.85 scale, not an ice map, not a known average over time), help-line span and Sources line exactly once each, two Details links and the two new keys
+FAIL  13e moon.html (LAMP), with the radar CPR additions set aside and the two LAMP keys put back, is byte-identical to the file at the Moon far-UV albedo baseline 24b4082, which holds its three buttons, legend and readout (fixed 0.020-0.060 scale, no ice, frost or water), help-line span and Sources line exactly once each, two Details links and the two new keys
+FAIL  13e moon.html (LEND rounding), with the far-UV albedo additions set aside and the two old keys put back, is byte-identical to the file at the LEND readout-rounding baseline 065b8b5, which holds its new moonsci.js key exactly once and not the old one
+FAIL  13e moon.html (LEND) is byte-identical to the file at the Moon neutron-record baseline 0db9f9f, which holds its three buttons, legend and readout, help-line span and Sources line (with its Details link) exactly once each and the two new script and stylesheet keys
+FAIL  13e moon.html (CRaTER), with the Moon neutron-record additions set aside and the two old keys put back, is byte-identical to the file at the Moon CRaTER baseline 4927a02, which holds its stylesheet link, control row and chart panel, Sources line and script tag exactly once each
+FAIL  13e moon.html with the LEND rounding key put back and the Moon neutron-record and CRaTER additions set aside is byte-identical to the file at the Moon LROC baseline 998df30, which holds each of its six additions exactly once; with them set aside it is the Moon temperature baseline cc75407, which holds each temperature and height addition exactly once; with the temperature additions set aside it is the Moon height baseline 83f7c32
+FAIL  13e sun.html (WISPR) is byte-identical to the file at the Sun additions C baseline c6a3251, which holds one What Parker saw section (processed, background-subtracted; fixed dated view; not a measurement, temperature map or globe; current-release match not verified; credit), one Sources line, the wisprstill.js tag and the new sunref.css key, and never says latest
+FAIL  13e sun.html (temperature), with the WISPR additions set aside and the old sunref.css key put back, is byte-identical to the file at the Sun additions A baseline 7f2f1b6, which holds the radial proton temperature help sentence (published hourly value; averaging rule and conversion not stated) and the temperature partial-hour clause exactly once each and the two new keys (parkerdata.js, sunref.css), not the old ones
+FAIL  13e sun.html (Sun reference) is byte-identical to the file at the Sun reference baseline ec0dfc6, which holds its stylesheet link, picture choice, Reset button, reference help paragraph (not calibrated brightness; viewing convention, not a surface or temperature map; gaps drawn plain), the Recent lead-in, the What Parker measured section (gap rows through 13:00, values resume 14:00; partial hour from sampled records; no value on a current position), two Sources lines with their credits, two script tags and the new sunglobe.js key exactly once each
+FAIL  13e moon.html equals main's except the Animals links and the stylesheet version (and the Moon height additions, set aside)
+FAIL  13e sun.html equals main's except the Animals links and the stylesheet version
+PASS  13e sources.html (assessment card) carries the reviewed assessment-card Sources change exactly once: the "What it is not" paragraph's new conservation sentence and the "Conservation assessments (five cards)" paragraph before "Not available yet", and neither main line it replaces
+FAIL  13e sources.html (WISPR) is byte-identical to the file at the Sun additions C baseline c6a3251, which holds one What Parker saw section after What Parker measured's and before Tides', with the pinned file hash, the provider's L3 processing, the current-release-not-verified and not-latest wording and the credit
+FAIL  13e sources.html (temperature) is byte-identical to the file at the Sun additions A baseline 7f2f1b6, which holds the four-chart wording, the published-hourly-values sentence, the temperature partial-hour sentence and one Radial proton temperature paragraph (not the Sun's surface or corona or the spacecraft; constant and record selection not stated; consistent with averaging, not proof; same gaps), and no 'Temperature is not shown'
+FAIL  13e sources.html (Sun reference) is byte-identical to the file at the Sun reference baseline ec0dfc6, which holds one Sun reference section and one What Parker measured section after the Sun globe's and before Tides', with no shortcut, the adopted-sphere, viewing-convention, not-calibrated, inclusive-gap, resume-at-14:00 and sampled-partial-hour wording and both credits
+FAIL  13e sources.html (12b) is byte-identical to the file at the Moon 12b baseline 7d41ab8, which holds one Moon laser returns section after Moon radar CPR's and before the Sun globe's, with the not-footprint, no-strip-width, consistency-not-accuracy, fixed-comparison-date, unresolved-endpoint, one-orbit, 131-set, unverified-device and asynchronous-cleanup wording and the file hash, and its shortcut after Moon radar CPR's
+FAIL  13e sources.html (V3.1 height), with the Moon laser returns section and shortcut set aside, is byte-identical to the file at the Moon height V3.1 baseline 1975b34, which holds one Moon height section (before Moon temperature's) naming LDEM_16_FLOAT V3.1, the not-accuracy, unused-counts, not-more-accurate and not-re-examined wording, the source hash and both file sizes
+FAIL  13e sources.html (Mini-RF) is byte-identical to the file at the Moon radar CPR baseline 0d543c2, which holds one Moon radar CPR section after Moon far-UV albedo's and before the Sun globe section, with the not-an-ice-map, provenance, attribution, clipping and position wording, the DOI and both hashes, its shortcut after Moon far-UV albedo's, and the carried LAMP wording ("included in") once
+FAIL  13e sources.html (LAMP), with the Moon radar CPR additions set aside and the carried LAMP wording put back, is byte-identical to the file at the Moon far-UV albedo baseline 24b4082, which holds one Moon far-UV albedo section after Moon neutron record's and before the Sun globe section, with the photograph, model-dependence, error-bar, 8-of-16, outlier, clipping and registration wording, the DOI and both hashes, and its shortcut after Moon neutron record's
+FAIL  13e sources.html (LEND), with the Moon far-UV albedo additions set aside, is byte-identical to the file at the Moon neutron-record baseline 0db9f9f, which holds one Moon neutron record section after Moon event counts' and before the Sun globe section, with the unresolved-field, conditional-estimate and display-policy wording and both hashes, and its shortcut after Moon event counts'
+FAIL  13e sources.html (CRaTER), with the Moon neutron-record additions set aside, is byte-identical to the file at the Moon CRaTER baseline 4927a02, which holds one Moon event-count section before the Sun globe section, with the benchmark qualification, and its shortcut after Moon detailed site's
+FAIL  13e sources.html (Sky), with the Moon CRaTER additions set aside, is byte-identical to the file at the Sky zoom-out Moon picture baseline bc0afd0, which holds one "The Moon's picture." paragraph in the Sky zoom-out section and the two added Data path sentences once each
+FAIL  13e sources.html with the Sky zoom-out Moon picture additions set aside is byte-identical to the file at the Moon LROC baseline 998df30, which holds one Moon detailed-site section before the Sun globe section, its shortcut after Moon temperature's, and the two corrected lighting sentences; with those set aside it is the Moon temperature baseline cc75407, which holds one Moon temperature section and its shortcut; with those set aside it is the Moon height baseline 83f7c32, which holds one Moon height section before the Sun globe section and one shortcut before Tides'
+FAIL  13e sources.html, with the Moon height section and shortcut set aside, is byte-identical to the file at the Tides baseline 54cbc0d, which is the organic-soil baseline 86071bf's plus exactly the Tides tab, the Menu item, the stylesheet key, one Tides section before Animals and its one shortcut; the reviewed zebra land-context block is present once, after the zebra's source paragraph; it carries the Animals tab link and menu link once each and main 0e62083's header except those links; its Animals section, its one shortcut in the Sections list, all six sources and the omitted Low class are present; it never says private preview
+      got: {"whole":false,"ctxOk":true,"links":true,"header":false,"section":true,"shortcut":false,"missing":[],"noPreview":true}
+PASS  13j 6bebff1..90eb522 changes only app.js, index.html and sources.html among production files, plus the three listed tests and the Nature context records (anything else listed on failure)
+PASS  13m af89de2..86071bf changes exactly the 11 listed files (app.js not among them; index.html and sources.html among them); the preview fixture is absent; the full table carries its pinned hash here and at 86071bf; soil.js here is 86071bf's
+PASS  13n the Animals-suite maintenance after the organic-soil payload changes only this suite, on top of SOIL_MAIN (before it is committed: the working tree differs from SOIL_MAIN in this suite only)
+PASS  13o ea8cffc..54cbc0d changes exactly the 29 listed files (app.js, layers.js, soil.js, animals scripts and the hub not among them)
+PASS  13p the Animals-suite maintenance after the Tides navigation payload changes only this suite, on top of TIDES_MAIN (before it is committed: the working tree differs from TIDES_MAIN in this suite only)
+PASS  13r 97815dd..83f7c32 changes exactly the 18 listed files (index.html, animals.html, style.css, app.js, animals scripts and the hub not among them)
+PASS  13s the Animals-suite maintenance after the Moon height payload changes only this suite, on top of MH_MAIN (before it is committed: the working tree differs from MH_MAIN in this suite only)
+PASS  13t 5efe200..cc75407 changes exactly the 36 listed files (index.html, animals.html, style.css, app.js, moonglobe.js, animals scripts and the hub not among them; sources.html and REGISTER.md since the release candidate)
+PASS  13u the Animals-suite maintenance after the Moon temperature payload changes only this suite, on top of DV_MAIN (before it is committed: the working tree differs from DV_MAIN in this suite only)
+PASS  13v d73a639..998df30 changes exactly the 16 listed files (no shared script, stylesheet, index.html, animals files or the hub; sources.html and REGISTER.md since the release candidate)
+PASS  13w the Animals-suite maintenance after the Moon LROC payload changes only this suite, on top of LR_MAIN (before it is committed: the working tree differs from LR_MAIN in this suite only)
+PASS  13y 018102c..bc0afd0 changes exactly the 23 listed files (index.html, skyscene.js and sources.html among them; moonlight.js, moon.html, style.css, the animals files and the hub not)
+PASS  13z the Animals-suite maintenance after the Sky zoom-out Moon picture payload changes only this suite, on top of SK_MAIN (before it is committed: the working tree differs from SK_MAIN in this suite only)
+PASS  13aa 67a615c..4927a02 changes exactly the 15 listed files (moon.html, mooncrater.js, mooncrater.css and sources.html among them; craft.js, moonglobe.js, index.html, style.css, the animals files and the hub not)
+PASS  13ab the Animals-suite maintenance after the Moon CRaTER event-count payload changes only this suite, on top of CR_MAIN (before it is committed: the working tree differs from CR_MAIN in this suite only)
+PASS  13ac b67358d..0db9f9f changes exactly the 16 listed files (moon.html, moonsci.js, moonsci.css and sources.html among them; craft.js, moonglobe.js, moonlroc.js, mooncrater.js, index.html, style.css, the animals files and the hub not)
+PASS  13ad the Animals-suite maintenance after the Moon neutron-record payload changes only this suite, on top of LE_MAIN (before it is committed: the working tree differs from LE_MAIN in this suite only)
+PASS  13ae 542b689..065b8b5 changes exactly the 5 listed files (moon.html and moonsci.js the only served ones; sources.html, moonsci.css, the LEND data file, REGISTER and the hub not)
+PASS  13af the Animals-suite maintenance after the LEND readout-rounding payload changes only this suite, on top of RD_MAIN (before it is committed: the working tree differs from RD_MAIN in this suite only)
+PASS  13ag eb3ae1c..24b4082 changes exactly the 14 listed files (moon.html, moonsci.js, moonsci.css, sources.html and the LAMP file among them; craft.js, moonglobe.js, moonlroc.js, mooncrater.js, index.html, style.css, the LEND file, the animals files and the hub not)
+PASS  13ah the Animals-suite maintenance after the Moon far-UV albedo payload changes only this suite, on top of LA_MAIN (before it is committed: the working tree differs from LA_MAIN in this suite only)
+PASS  13ai 94f4ecb..0d543c2 changes exactly the 14 listed files (moon.html, moonsci.js, moonsci.css, sources.html and the Mini-RF file among them; craft.js, moonglobe.js, moonlroc.js, mooncrater.js, index.html, style.css, the LEND file, the animals files and the hub not)
+PASS  13aj the Animals-suite maintenance after the Moon radar CPR payload changes only this suite, on top of MR_MAIN (before it is committed: the working tree differs from MR_MAIN in this suite only)
+PASS  13ak 62eae0c..1975b34 changes exactly the 15 listed files (moon.html, moonglobe.js, moonsci.js, sources.html, SOURCE.json and the two V3.1 height files among them; the V3.0 height files, moonsci.css, craft.js, moonlroc.js, mooncrater.js, index.html, style.css, the animals files and the hub not)
+PASS  13al the Animals-suite maintenance after the Moon height V3.1 payload changes only this suite, on top of L8_MAIN (before it is committed: the working tree differs from L8_MAIN in this suite only)
+PASS  13am 32ba17a..7d41ab8 changes exactly the 44 listed files (moon.html, moonglobe.js, moonpts.js, moonsci.css, sources.html, REGISTER.md and the laser-return file among them; moonsci.js, craft.js, moonlroc.js, mooncrater.js, index.html, style.css, the height files and the hub are not)
+PASS  13an the Animals-suite maintenance after the Moon 12b payload changes only this suite, on top of LP_MAIN (before it is committed: the working tree differs from LP_MAIN in this suite only)
+PASS  13ap a7bb315..ec0dfc6 changes exactly the 129 listed files (sun.html, sunglobe.js, sunref.js, sunref.css, parkerdata.js, craft.js, sources.html, REGISTER.md and assets/sun among them; index.html, style.css, moon.html, moonglobe.js, moonsci.js, tides.html, the animals files and the hub are not)
+PASS  13aq the Animals-suite maintenance after the Sun reference payload changes only this suite, on top of SR_MAIN (before it is committed: the working tree differs from SR_MAIN in this suite only)
+PASS  13as 684f03f..7f2f1b6 changes exactly the 32 listed files (parkerdata.js, sun.html, sunref.css, sources.html, REGISTER.md and the Parker data file among them; craft.js, sunglobe.js, sunref.js, index.html, moon.html, tides.html, the animals files and the hub are not)
+PASS  13at the Animals-suite maintenance after the Sun additions A payload changes only this suite, on top of TP_MAIN (before it is committed: the working tree differs from TP_MAIN in this suite only)
+PASS  13au 752eb0c..c6a3251 changes exactly the 25 listed files (wisprstill.js, sun.html, sunref.css, sources.html, REGISTER.md and assets/sun/wispr among them; craft.js, sunglobe.js, sunref.js, parkerdata.js, index.html, moon.html, tides.html, the animals files and the hub are not)
+PASS  13av the Animals-suite maintenance after the Sun additions C payload changes only this suite, on top of WI_MAIN (before it is committed: the working tree differs from WI_MAIN in this suite only)
+FAIL  13aw signals.html is byte-identical to the file at the SIGNALS baseline 3c68a96 (section-4, section-5 and section-6 additions set aside)
+PASS  13aw signals.js is byte-identical to the file at the SIGNALS baseline 3c68a96 (section-4, section-5 and section-6 additions set aside)
+PASS  13aw signals.css is byte-identical to the file at the SIGNALS baseline 3c68a96 (section-4, section-5 and section-6 additions set aside)
+PASS  13aw assets/signals/swell/SOURCE.json is byte-identical to the file at the SIGNALS baseline 3c68a96 (section-4, section-5 and section-6 additions set aside)
+PASS  13aw assets/signals/swell/ndbc41025-2026-10-18_24-R1.json is byte-identical to the file at the SIGNALS baseline 3c68a96 (section-4, section-5 and section-6 additions set aside)
+FAIL  13aw index.html is byte-identical to the file at the SIGNALS baseline 3c68a96; it carries the Signals additions exactly once each; with them set aside it is main c05744c's exactly
+      got: {"same":false,"parts":false,"rest":true}
+FAIL  13aw timeline.html is byte-identical to the file at the SIGNALS baseline 3c68a96; it carries the Signals additions exactly once each; with them set aside it is main c05744c's exactly
+      got: {"same":false,"parts":false,"rest":true}
+FAIL  13aw moon.html is byte-identical to the file at the SIGNALS baseline 3c68a96; it carries the Signals additions exactly once each; with them set aside it is main c05744c's exactly
+      got: {"same":false,"parts":false,"rest":true}
+FAIL  13aw sun.html is byte-identical to the file at the SIGNALS baseline 3c68a96; it carries the Signals additions exactly once each; with them set aside it is main c05744c's exactly
+      got: {"same":false,"parts":false,"rest":true}
+FAIL  13aw tides.html is byte-identical to the file at the SIGNALS baseline 3c68a96; it carries the Signals additions exactly once each; with them set aside it is main c05744c's exactly
+      got: {"same":false,"parts":false,"rest":true}
+FAIL  13aw animals.html is byte-identical to the file at the SIGNALS baseline 3c68a96; it carries the Signals additions exactly once each; with them set aside it is main c05744c's exactly
+      got: {"same":false,"parts":false,"rest":true}
+FAIL  13aw sources.html is byte-identical to the file at the SIGNALS baseline 3c68a96; it carries the Signals additions exactly once each; with them set aside it is main c05744c's exactly
+      got: {"same":false,"parts":false,"rest":true}
+FAIL  13aw style.css is byte-identical to the file at the SIGNALS baseline 3c68a96; it carries the Signals additions exactly once each; with them set aside it is main c05744c's exactly
+      got: {"same":false,"parts":true,"rest":true}
+PASS  13ax c05744c..3c68a96 changes exactly the 49 listed files (the Signals files, the seven pages, style.css, REGISTER.md and the tab-counting suites among them; app.js, craft.js, sunglobe.js, moonsci.js, timeline.js, tides.js, the animals files other than animals.html and the hub are not)
+PASS  13ay the Animals-suite maintenance after the SIGNALS payload changes only this suite, on top of SG_MAIN (before it is committed: the working tree differs from SG_MAIN in this suite only)
+PASS  13az signals-sound.js is byte-identical to the file at the SIGNALS section 4 baseline b8e6ab5
+PASS  13az assets/signals/sound/SOURCE.json is byte-identical to the file at the SIGNALS section 4 baseline b8e6ab5
+PASS  13az assets/signals/sound/nrs11-20201115T120600Z-60s-R1.flac is byte-identical to the file at the SIGNALS section 4 baseline b8e6ab5
+PASS  13az assets/signals/sound/nrs11-20201115T120600Z-60s-grid-R1.png is byte-identical to the file at the SIGNALS section 4 baseline b8e6ab5
+FAIL  13az signals.html is byte-identical to the file at the SIGNALS section 4 baseline b8e6ab5; it carries the section-4 additions exactly once each; with them set aside it is main 1d16544's exactly
+      got: {"same":false,"parts":true,"rest":true}
+FAIL  13az sources.html is byte-identical to the file at the SIGNALS section 4 baseline b8e6ab5; it carries the section-4 additions exactly once each; with them set aside it is main 1d16544's exactly
+      got: {"same":false,"parts":true,"rest":true}
+PASS  13ba 1d16544..b8e6ab5 changes exactly the 87 listed files; of the served root page files only signals.html, sources.html and the new signals-sound.js; no hub file
+PASS  13bb the Animals-suite maintenance after the SIGNALS section 4 payload changes only this suite, on top of SD_MAIN (before it is committed: the working tree differs from SD_MAIN in this suite only)
+PASS  13bc signals-animals.js is byte-identical to the file at the SIGNALS section 5 baseline 7980d84
+PASS  13bc assets/signals/animals/SOURCE.json is byte-identical to the file at the SIGNALS section 5 baseline 7980d84
+PASS  13bc assets/signals/animals/sa-a-bluewhale-mb01-20181123T203257Z-60s-play4k-R1.flac is byte-identical to the file at the SIGNALS section 5 baseline 7980d84
+PASS  13bc assets/signals/animals/sa-a-bluewhale-mb01-20181123T203257Z-grid-R1.png is byte-identical to the file at the SIGNALS section 5 baseline 7980d84
+PASS  13bc assets/signals/animals/sa-a6-bluewhale-mb01-20181123T203257Z-noaa6x-play4k-R1.flac is byte-identical to the file at the SIGNALS section 5 baseline 7980d84
+PASS  13bc assets/signals/animals/sa-b-humpback-ci02-20200225T123154Z-35s-8k-R1.flac is byte-identical to the file at the SIGNALS section 5 baseline 7980d84
+PASS  13bc assets/signals/animals/sa-b-humpback-ci02-20200225T123154Z-grid-R1.png is byte-identical to the file at the SIGNALS section 5 baseline 7980d84
+PASS  13bc assets/signals/animals/sa-c-midshipman-ci01-20200607T041302Z-5s-R1.flac is byte-identical to the file at the SIGNALS section 5 baseline 7980d84
+PASS  13bc assets/signals/animals/sa-c-midshipman-ci01-20200607T041302Z-grid-R1.png is byte-identical to the file at the SIGNALS section 5 baseline 7980d84
+PASS  13bc assets/signals/animals/sa-d-dolphins-ci01-20190904T064203Z-5s-R1.flac is byte-identical to the file at the SIGNALS section 5 baseline 7980d84
+PASS  13bc assets/signals/animals/sa-d-dolphins-ci01-20190904T064203Z-grid-R1.png is byte-identical to the file at the SIGNALS section 5 baseline 7980d84
+FAIL  13bc signals.html is byte-identical to the file at the SIGNALS section 5 baseline 7980d84; it carries the section-5 additions exactly once each; with them set aside it is main aae04b0's exactly
+      got: {"same":false,"parts":true,"rest":true}
+FAIL  13bc sources.html is byte-identical to the file at the SIGNALS section 5 baseline 7980d84; it carries the section-5 additions exactly once each; with them set aside it is main aae04b0's exactly
+      got: {"same":false,"parts":true,"rest":true}
+PASS  13bd aae04b0..7980d84 changes exactly the 113 listed files; of the served root page files only signals.html, sources.html and the new signals-animals.js; no hub file
+PASS  13be the Animals-suite maintenance after the SIGNALS section 5 payload changes only this suite, on top of SA_MAIN (before it is committed: the working tree differs from SA_MAIN in this suite only)
+FAIL  13bf signals-seismic.js is byte-identical to the file at the SIGNALS section 6 baseline 9ccf1f4
+PASS  13bf assets/signals/seismic/SOURCE.json is byte-identical to the file at the SIGNALS section 6 baseline 9ccf1f4
+PASS  13bf assets/signals/seismic/sur-bhz-20230206T0115-counts-minmax-1s-R1.i32 is byte-identical to the file at the SIGNALS section 6 baseline 9ccf1f4
+PASS  13bf assets/signals/seismic/sur-bhz-20230206T0115-data-R1.json is byte-identical to the file at the SIGNALS section 6 baseline 9ccf1f4
+PASS  13bf assets/signals/seismic/sur-bhz-20230206T0115-grid-w102-R1.png is byte-identical to the file at the SIGNALS section 6 baseline 9ccf1f4
+PASS  13bf assets/signals/seismic/sur-bhz-20230206T0115-vel-minmax-1s-R1.f32 is byte-identical to the file at the SIGNALS section 6 baseline 9ccf1f4
+PASS  13bf assets/signals/seismic/sur-bhz-20230206T0115-x800-R1.flac is byte-identical to the file at the SIGNALS section 6 baseline 9ccf1f4
+PASS  13bf assets/signals/seismic/sur-bhz-20230206T0128-P-x800-R1.flac is byte-identical to the file at the SIGNALS section 6 baseline 9ccf1f4
+FAIL  13bf signals.html is byte-identical to the file at the SIGNALS section 6 baseline 9ccf1f4; it carries the section-6 additions exactly once each; with them set aside it is main 48dd5a8's exactly
+      got: {"same":false,"parts":true,"rest":true}
+FAIL  13bf sources.html is byte-identical to the file at the SIGNALS section 6 baseline 9ccf1f4; it carries the section-6 additions exactly once each; with them set aside it is main 48dd5a8's exactly
+      got: {"same":false,"parts":true,"rest":true}
+PASS  13bg 48dd5a8..9ccf1f4 changes exactly the 71 listed files; of the served root page files only signals.html, sources.html and the new signals-seismic.js; no hub file
+PASS  13bh the Animals-suite maintenance after the SIGNALS section 6 payload changes only this suite, on top of SE_MAIN (before it is committed: the working tree differs from SE_MAIN in this suite only)
+PASS  13f the Timeline baseline is main 643bb9a (read from Git), and it is not the older baseline
+PASS  13g timeline.js is byte-identical to main's at the Timeline baseline
+FAIL  13h timeline.html is byte-identical to main's at the Timeline baseline except the Tides tab and Menu item (once each); it carries the Animals tab link and menu link once each; and its header equals main 0e62083's except those links
+      got: {"tides":true,"whole":false,"links":true,"header":false}
+PASS  13i the stylesheet's body.tl lines are exactly main's at the Timeline baseline, in order (first difference listed on failure)
+PASS  13f Earth now carries no journey card, switch, chooser, replay bar, Key entry or Layers row, loads no Animals script, and the old link opens nothing; its Layers list has 17 rows, one of them "Organic-soil emissions (modelled)" (organic soil, 25 Nov 2026)
+PASS  14a 360 px: nothing overflows sideways
+PASS  14b 360 px: the replay bar and the switch panel cover none of the globe (target: no overlap)
+PASS  14c 360 px: globe, then the bar, then the switches; every switch and bar control is at least 44 px high
+PASS  14d 360 px: the page scrolls to every switch and each can be pressed (nothing lies over it)
+PASS  14e 360 px: a switch pressed at this width works
+PASS  14a 390 px: nothing overflows sideways
+PASS  14b 390 px: the replay bar and the switch panel cover none of the globe (target: no overlap)
+PASS  14c 390 px: globe, then the bar, then the switches; every switch and bar control is at least 44 px high
+PASS  14d 390 px: the page scrolls to every switch and each can be pressed (nothing lies over it)
+PASS  14e 390 px: a switch pressed at this width works
+PASS  14a 720 px: nothing overflows sideways
+PASS  14b 720 px: the replay bar and the switch panel cover none of the globe (target: no overlap)
+PASS  14c 720 px: globe, then the bar, then the switches; every switch and bar control is at least 44 px high
+PASS  14d 720 px: the page scrolls to every switch and each can be pressed (nothing lies over it)
+PASS  14e 720 px: a switch pressed at this width works
+PASS  14a 900 px: nothing overflows sideways
+PASS  14b 900 px: the replay bar and the switch panel cover none of the globe (target: no overlap)
+PASS  14c 900 px: globe, then the bar, then the switches; every switch and bar control is at least 44 px high
+PASS  14d 900 px: the page scrolls to every switch and each can be pressed (nothing lies over it)
+PASS  14e 900 px: a switch pressed at this width works
+PASS  14a 1100 px: nothing overflows sideways
+PASS  14b 1100 px: the replay bar and the switch panel cover none of the globe (target: no overlap)
+PASS  14c 1100 px: the switches sit beside the globe, the bar under it; every switch and bar control is at least 44 px high
+PASS  14d 1100 px: the page scrolls to every switch and each can be pressed (nothing lies over it)
+PASS  14e 1100 px: a switch pressed at this width works
+PASS  14a 1280 px: nothing overflows sideways
+PASS  14b 1280 px: the replay bar and the switch panel cover none of the globe (target: no overlap)
+PASS  14c 1280 px: the switches sit beside the globe, the bar under it; every switch and bar control is at least 44 px high
+PASS  14d 1280 px: the page scrolls to every switch and each can be pressed (nothing lies over it)
+PASS  14e 1280 px: a switch pressed at this width works
+PASS  14a 1470 px: nothing overflows sideways
+PASS  14b 1470 px: the replay bar and the switch panel cover none of the globe (target: no overlap)
+PASS  14c 1470 px: the switches sit beside the globe, the bar under it; every switch and bar control is at least 44 px high
+PASS  14d 1470 px: the page scrolls to every switch and each can be pressed (nothing lies over it)
+PASS  14e 1470 px: a switch pressed at this width works
+PASS  15a each card is filled from its verified manifest, links to its own switch, keeps the fixed "Not available yet" population state and the sample-size sentence, and has its assessment block (filled by animals-assessment.js; its own suite checks the words)
+PASS  15b the page says the globe shows no current observations and that the backdrop is not from a journey's dates; it does not send the reader to Earth now for the replay
+PASS  15c the cards are grouped Land, Sea, Air
+PASS  15d a card whose manifest does not verify says so and shows no figure
+PASS  16a 390×740: nothing scrolls at page load
+PASS  16b 390×740: at the press itself, before the journey has loaded, the globe is brought to the top of the screen, whole; one scroll, without animation under reduced motion; the loading line is beside the globe and in view; focus stays on the switch
+PASS  16c 390×740: the visitor scrolled away while it loaded; the late answer does NOT pull the page back
+PASS  16d 390×740: playback never scrolls the page
+PASS  16e 390×740: switching off does not take the page to the globe: the switch stays where it was on screen
+PASS  16f 390×740: once shown, the whole globe and the start of the replay bar are on screen
+PASS  16g 390×740: a link beside the globe goes back to the switches (at least 44 px high, on screen with the globe); it switches nothing and does not count as a reveal
+PASS  16h 390×740: two presses in a row: each press reveals the globe once; the superseded answer scrolls nothing and draws nothing
+PASS  16i 390×740: a journey that fails after the reveal: its message is beside the globe and on screen (not only on its row below); no further scroll
+PASS  16i2 390×740: the row's Retry reveals the globe again, once, and the journey is shown
+PASS  16i3 390×740: no page error
+PASS  16a 360×560: nothing scrolls at page load
+PASS  16b 360×560: at the press itself, before the journey has loaded, the globe is brought to the top of the screen, whole; one scroll, without animation under reduced motion; the loading line is beside the globe and in view; focus stays on the switch
+PASS  16c 360×560: the visitor scrolled away while it loaded; the late answer does NOT pull the page back
+PASS  16d 360×560: playback never scrolls the page
+PASS  16e 360×560: switching off does not take the page to the globe: the switch stays where it was on screen
+PASS  16f 360×560: once shown, the whole globe and the start of the replay bar are on screen
+PASS  16g 360×560: a link beside the globe goes back to the switches (at least 44 px high, on screen with the globe); it switches nothing and does not count as a reveal
+PASS  16h 360×560: two presses in a row: each press reveals the globe once; the superseded answer scrolls nothing and draws nothing
+PASS  16i 360×560: a journey that fails after the reveal: its message is beside the globe and on screen (not only on its row below); no further scroll
+PASS  16i2 360×560: the row's Retry reveals the globe again, once, and the journey is shown
+PASS  16i3 360×560: no page error
+PASS  16a 390×844: nothing scrolls at page load
+PASS  16b 390×844: at the press itself, before the journey has loaded, the globe is brought to the top of the screen, whole; one scroll, without animation under reduced motion; the loading line is beside the globe and in view; focus stays on the switch
+PASS  16c 390×844: the visitor scrolled away while it loaded; the late answer does NOT pull the page back
+PASS  16d 390×844: playback never scrolls the page
+PASS  16e 390×844: switching off does not take the page to the globe: the switch stays where it was on screen
+PASS  16f 390×844: once shown, the whole globe and the start of the replay bar are on screen
+PASS  16g 390×844: a link beside the globe goes back to the switches (at least 44 px high, on screen with the globe); it switches nothing and does not count as a reveal
+PASS  16h 390×844: two presses in a row: each press reveals the globe once; the superseded answer scrolls nothing and draws nothing
+PASS  16i 390×844: a journey that fails after the reveal: its message is beside the globe and on screen (not only on its row below); no further scroll
+PASS  16i2 390×844: the row's Retry reveals the globe again, once, and the journey is shown
+PASS  16i3 390×844: no page error
+PASS  16j phone, a link to one switch: the switch is on screen and focused; the page is not taken to the globe; nothing is on
+PASS  16k phone without the reduced-motion setting: the reveal is a smooth scroll and ends with the globe on screen
+PASS  16l desktop (switches beside the globe): a press does not scroll the page
+PASS  16m phone with no usable globe: a press on an unavailable switch does not scroll
+PASS  17a an old Retry that fails after a newer journey has verified and loaded changes nothing: no list error, nothing said, the journey still shown
+PASS  17b while the Retry runs its button says Checking and is marked busy; the later selection aborts the Retry's own request
+PASS  17c an old Retry that succeeds late does not clear a newer list error or say the list verified
+PASS  17d Retry pressed twice: the newer Retry decides; the older one's late failure changes and says nothing; its request was aborted
+PASS  17e a Retry of the list switches nothing on, draws nothing, and requests only the list
+PASS  17f leaving the page cancels a running Retry: its request is aborted, the button is back to Retry, and its late answer changes and says nothing
+PASS  17g the globe stops while a Retry runs: the Retry is cancelled and its late answer changes nothing
+PASS  17h a Retry whose request never answers ends at the time limit (the page's own limit is 20000 ms; 900 ms set for this check): the list error is said as a failure to load, the button is back to Retry, nothing is drawn
+PASS  17i after that, a Retry that is answered verifies the list and a journey can be shown; a journey load is not disturbed by the Retry's controller
+PASS  17j phone: the list's Retry does not scroll the page to the globe
+PASS  18a the bird opens at the start of the recording, inside the first withheld period: no marker, no accuracy, nothing drawn yet; the bar and the announcement say fixes are withheld; three objects on the globe; its own files requested once
+PASS  18b the row carries the manifest's sentences and the tag's accuracy statement; the switch's line is the accepted label, as the manifest has it
+PASS  18c all 14 withheld periods, at 69 times: hidden from the first withheld time (inclusive) to the next displayed fix (exclusive); the marker and its accuracy are absent throughout and return exactly at that fix; track drawn before the period stays; no line into or out of it
+PASS  18d the one failed attempt inside a hidden span: withholding takes precedence; no "tried" wording, no marker, no accuracy
+PASS  18e a failed attempt in a displayed, joined step: nothing before it; from the attempt on, "The tag tried for a position at … and got none", with the marker still on the earlier fix, named as the last displayed fix with its accuracy; gone at the next fix
+PASS  18f the 9-hour step: "No position and no attempt is in the source for 9 h 0 min 14 s after it"; the marker stays on the earlier fix; the step is not drawn
+PASS  18g B12 at all 995 slider stops, every listed failed attempt, and one second after each (2011 times): withheld, failed-attempt and long-gap wording each appear only in their own state (30, 20, 2 times); "No fix was recorded" and the older wordings never appear; marker, fix marks and line are as the file says; none of the not-said words is on the bar
+PASS  18h B9 inside a withheld period after a seek, a speed change, while playing and after a pause: no marker and no accuracy text anywhere on the bar
+PASS  18i the slider's stops are the displayed fixes and the start of each withheld period: Home is the start of the recording (withheld); the next stop is the first displayed fix; from the fix before a period the next stop is the period's start (withheld), then the next displayed fix; End is the end of the recording
+PASS  18j at the last displayed fix, which is also the last source row, the bar says the displayed record ends here, with that fix's accuracy
+PASS  18k Play runs to the end of the recording and stops; Play again starts from the start of the recording
+PASS  18l B16 desktop: "Journey area" puts every sampled displayed fix inside the globe's box
+PASS  18l2 the card under the globe: the label, the counts and the withholding statement come from the manifest; the recording period and the displayed fixes are stated apart; no land-map row
+PASS  18n after the bird, the zebra is as before: its own stops (one per fix), its own label on the slider, no accuracy or withheld wording, no hidden state
+PASS  18o no page error
+PASS  18p B16 at 390 px: every sampled displayed fix is inside the globe's box; the press brought the globe into view although no marker is shown
+PASS  18m B8 a trailing withheld period (fixture): the hidden state runs through the end of the recording, inclusive; the slider's End and Play both reach that end; no marker and no accuracy there; the bar says the recording ends in the period
+PASS  19a §11a the bird requires its new fields: a display file without acc, j, withheld or failed_t is refused, never read as an older journey
+PASS  19b B11 accuracy: a wrong length, a negative, a non-number and a missing entry are each refused
+PASS  19c join flags: a join across a withheld period although the two fixes are within the time rule; a join over the time rule; a count that differs from the manifest; and a malformed array are each refused
+PASS  19d withheld periods: a displayed fix inside one, periods out of order, a wrong count, a period outside the recording, an extra value in a period and a non-integer time are each refused
+PASS  19e failed attempts: a time at a fix, inside a stored period, out of order, missing, or outside the recording is each refused
+PASS  19f a manifest without a usable recording period is refused
+PASS  19g the older journeys verify as before: an Argos file without its classes or its join flags is refused; an older-schema file that gains join flags without classes is refused
+PASS  19h an unchanged copy of each file, re-pinned the same way, still loads (the harness is not what refuses)
+PASS  19i B14 the bird's display file with one digit changed, and its manifest changed, are each refused with nothing drawn; with a bad manifest the display file is never requested
+
+animals-tab-ui: 348 passed, 43 failed
+exit 1 286 s

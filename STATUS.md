@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 9 Dec 2026
 
+## 9 Dec (see commit time) — **Animals test separation: tests-only preview for GPT** (branch `animals-test-separation`; nothing served changed)
+- On Chad's go, from main `48872ef`: `animals-tab-ui` section 13 mapped and split. Current, active on current code: 13c1 (Animals links on every other page), 13c2 (Animals Sources content), 13e sources.html (assessment card), 13f (Earth now). Historical, retained unchanged and counted separately: 13a and 41 commit-to-commit scope gates. Retired with reasons and owners: 78 preservation pins (43 failing, 35 passing) and the 92 controls that proved only them, including the stale `tl-script-edited` and `mh-sources-section-edited`.
+- Change `0c5b3b2`: full suite 315/0 (main 348/43), current 273/0, historical 42/0; 12 kept/retargeted controls each fail exactly their check; 92 retired controls refused; shallow clone fails the historical group closed. Scope: 1 file under `phase1/`, 0 of 162 served paths. Record `reviews/2026-12-09-animals-test-separation-preview.md`. No merge, deployment or manifest; C2 and handover held.
+
 ## 9 Dec 09:22 SAST — **Sound 1c merged on Chad's Approve line** (tests and records only; served files unchanged; separate from the historical gates)
 - Main and the approved head rechecked (`9c56cd5`, `1cd4ea8`). Merge **`c637dd9`** (parents `9c56cd5`, `1cd4ea8`; tree = approved head), pushed 09:22:17; Pages success 09:23:31. The 162 served paths are byte-identical to `9c56cd5`. Live: S12 verifier unchanged, `manifest_ok` true, 162/162 (09:23:41–09:24:34). No new manifest, no broad tests.
 - GPT's focused review PASS filed unchanged (`f3ee988d…e1bb`; zip `bb7b1a90…c96c`). Record `reviews/2026-12-09-signals-sound-1c-merge-record.md`. Next, on its own go: Animals separation. Held: C2, handover.

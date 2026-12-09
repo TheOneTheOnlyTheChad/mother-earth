@@ -1,0 +1,6 @@
+Scope check, branch animals-test-separation change commit 0c5b3b259d40d9c00eec7b56e82736fc25e43132 against verified main 48872ef55ad16f385388a165cbaed0469b4076a1
+M	phase1/animals-tab-ui.test.cjs
+git diff --quiet over the 162 in-force served paths: exit 0 (0 = byte-identical)
+changed outside phase1/, reviews/, docs/ and *.md: []
+equal: 162 paths; added 0, changed 1, removed 0
+release_manifest --check on a clean export: exit 0
