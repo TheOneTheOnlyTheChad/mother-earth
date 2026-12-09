@@ -44,8 +44,19 @@
 | Full suite **315 passed, 0 failed** (current 273, historical 42) | — | **by composition** (269 reused + 46 fresh); not a newly executed full run |
 | Integration follow-up (N1 wording) | — | **no test run**; wording-only change (§3) |
 
-## 5. Mac sync (preserve-first)
-Recorded in the STATUS entry for this merge (the paths, any preserved copies, and the `sha256sum -c` result).
+## 5. Mac sync (preserve-first) and final scope
+- **Range:** the 65 paths changed from the last mirror sync (`48872ef`) to `135ec1a`.
+- **Before writing:** 5 existed on the Mac (START-HERE, STATUS, the checklist, the plan and `phase1/animals-tab-ui.test.cjs`). Each matched an earlier committed version, so local edits are ruled out and **0 were preserved**. The other 60 were new.
+- **What was written:**
+  - the 5 overwrites, each guarded by the modification time read just before;
+  - 58 new text files;
+  - GPT's two evidence zips, copied on the Mac from their originals in `~/Documents/ChatGPT/Mother Earth/`.
+- **Hash check:** `sha256sum -c` against `135ec1a`'s hashes gives **65/65 OK**. The list is at `_review/2026-12-09-animals-test-separation-preview-rev1/sync-135ec1a-SHA256SUMS`.
+- **Final scope, `48872ef` → `135ec1a`:**
+  - the 162 served paths are byte-identical;
+  - the only non-record file is `phase1/animals-tab-ui.test.cjs`;
+  - after the merge, that file changed by exactly the 2 N1 wording lines.
+- **This follow-up commit:** its two record files (this record and STATUS) are synced the same way.
 
 ## 6. Carried, unchanged
 - **Held:** C2 and the handover.
