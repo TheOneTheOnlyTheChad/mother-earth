@@ -1,0 +1,1 @@
+build_spectral --check: OK 2 files identical

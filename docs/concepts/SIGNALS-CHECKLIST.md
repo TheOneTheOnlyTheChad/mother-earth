@@ -1,5 +1,7 @@
 # SIGNALS programme checklist
 
+**Rev 122, 9 Dec 2026 — C2 branch preview**: ☑ GPT rev 2 recheck PASS filed; ☑ Chad's D1–D12 and preview go; ☑ preview built (`signals-c2-ui`, payload `2ebc9a4`), caps held, new suite 75/75 and 20/20 controls, affected suites green. ☐ GPT preview review. ☐ RC (manifest, verifier). ☐ Chad's Approve line.
+
 **Rev 121, 9 Dec 2026 — C2 assessment rev 2 (docs only)**: ☑ GPT's rev 1 review filed unchanged (PASS for feasibility/direction; R1, R2, C1–C3); ☑ rev 2 answers R1 (overlay loading/failure contract), R2 (complete budgets, D8), C1 (measured half-maximum crossings), C2 (wording), C3 (acceptance scope). ☐ GPT's focused recheck. ☐ Chad's decisions D1–D12. ☐ Branch preview only on Chad's go.
 
 **Rev 120, 9 Dec 2026 — C2 band overlays assessment rev 1 (docs only, Chad's go)**: ☑ read-in check (main `e4e3e75`, S12 in force, live 162/162); ☑ retained USGS inputs verified (6 + 48 hashes); ☑ §2 rev 2 method re-run unchanged, identical; ☑ assessment `docs/concepts/SIGNALS-C2-BAND-OVERLAYS-ASSESSMENT-AND-PROPOSAL.md` for GPT. ☐ GPT review. ☐ Chad's decisions D1–D12. ☐ Branch preview only on Chad's go. No served change; no download, contact or deployment.

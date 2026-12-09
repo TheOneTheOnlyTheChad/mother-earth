@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 9 Dec 2026
 
+## 9 Dec (see commit time) — **C2 band overlay: branch preview for GPT's review** (on Chad's D1–D12 and preview go; branch `signals-c2-ui`; not merged, not deployed)
+- GPT's rev 2 recheck (PASS) filed unchanged (`5dbf1f7a…c629`, zip `c859f20a…46b8`); assessment rev 2.1 with its two wording edits.
+- Payload `2ebc9a4`: overlay `signals-spectral-oli.js` 8,997 B; band file 8,741 B (byte-identical to the reviewed candidate); `signals-spectral.js` 18,497 B; `signals.html` +2,172 B; Sources §2 entry. All accepted caps hold (both module margins 3 B).
+- Tests: new suite 75/75 with 20/20 fault controls biting; builder check and 4/4 builder controls; §2 suite 87/87; signals-ui 66/66; smoke-fixes 114/114. Two defects found by the new tests and fixed (raw parse message; keyboard focus lost on redraw).
+- Disclosed: fetch/verify code sits in the lazy overlay with pins kept in the SRI-pinned §2 module, to keep §2's caps. Record `reviews/2026-12-09-signals-c2-ui-preview.md`.
+
 ## 9 Dec (see commit time) — **C2 assessment rev 2 for GPT's focused recheck** (docs only; branch `signals-c2-assess`; no served file changed)
 - GPT's review of rev 1 filed unchanged: `reviews/2026-12-09-signals-c2-assessment-review-gpt.md` (sha256 `8424617e4dd7776fa0e8cbd2bf4e9fe4cc8a812e2482c9991a8d17b5105d8005`) and its evidence zip (`42b49299bf7982ac3b36a97efb485d1e13194b5604933fda38d49942cb339dbe`), both equal to GPT's originals. Feasibility and direction PASS; revise R1, R2; clarify C1–C3.
 - Rev 2: R1 explicit overlay loading/failure contract (§7.2) and A10a–A10j; R2 complete budgets with three options (§7.3), B1 separate lazy overlay module recommended (no accepted §2 cap raised), D8 rewritten, A13; C1 D3 now measured half-maximum crossings; C2 wording (rounded from source, linear centre estimate, 0.828–0.851 µm, response-weighted resamplings); C3 A2/A6/A7 scope. Complete candidate data file measured at 8,741 B and static table at 1,055 B (`measure_candidate_rev2.py`, evidence only).
