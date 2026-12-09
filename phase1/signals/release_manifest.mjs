@@ -11,7 +11,8 @@
  * overview (signals-overview-rc, 8 Dec 2026): names the overview in the note (one new root file, signals-overview.js; signals.html changed);
  * nothing else changed. §9 ionosphere activation (signals-iono-activate, 8 Dec 2026): also covers assets/signals/ionosphere/ and names the
  * activation and the overview's added row in the note; nothing else changed. F1 polish (signals-polish-rc, 8 Dec 2026): names F1 in the
- * note (signals.html loader pins, signals-seismic.js, signals-schumann.js; no new path); nothing else changed (T2 stays separate). *
+ * note (signals.html loader pins, signals-seismic.js, signals-schumann.js; no new path); nothing else changed (T2 stays separate). S12
+ * (signals-s12-rc, 9 Dec 2026): names S12 in the note (sources.html only; no new path); nothing else changed. *
  *   node phase1/signals/release_manifest.mjs --base <in-force manifest> --out <new manifest> [--candidate <commit>] [--verifier <file>]
  *   node phase1/signals/release_manifest.mjs --base <in-force manifest> --out <new manifest> --check
  *
@@ -54,7 +55,7 @@ const changes = {
   removed: base.files.filter(f => !order.includes(f.path)).map(f => f.path),
 };
 const man = {
-  note: 'Served-file manifest for a SIGNALS release candidate (candidate commit below). Every path is fetched from the live site after an approved release and must match bytes and sha256 exactly. F1 polish (signals-polish-rc): seismic natural-end status for both audio variants, Schumann axis caption fit and baseline, S.pool cleared on teardown; changes signals.html (two loader pins), signals-seismic.js and signals-schumann.js; no path added or removed.',
+  note: 'Served-file manifest for a SIGNALS release candidate (candidate commit below). Every path is fetched from the live site after an approved release and must match bytes and sha256 exactly. S12 (signals-s12-rc): the ionosphere Sources entry fits narrow screens (its image hash in <code>, a <wbr> in its heading; text unchanged); changes sources.html only; no path added or removed.',
   site: base.site, candidate: CAND || null,
   base: { path: BASE, sha256: sha(fs.readFileSync(BASE)), files: base.files.length },
   root_page_files: roots.length, signals_data_files: landsat.length, changes, files,
