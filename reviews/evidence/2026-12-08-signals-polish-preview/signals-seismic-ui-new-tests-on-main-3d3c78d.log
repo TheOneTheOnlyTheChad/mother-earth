@@ -1,0 +1,7 @@
+measured: module 51657 first open 199668 ms 630
+FAIL 21a pooled grid held while the chart is shown 
+FAIL 21b full hour plays to its end: status says finished, loop stopped ["Playing the full hour (800×, one gain for the whole file).",false]
+FAIL 21d P-wave excerpt plays to its end: status says finished, loop stopped ["Playing the P-wave excerpt (800×, separately levelled).",false]
+FAIL 21g clearView drops the pooled grid (E14) {"state":"idle","why":"","gen":2,"qty":"vel","variant":"full","sel":{"col":106,"row":813,"nocell":"","px":null},"wsel":2772,"loopOn":false,"urls":0,"hasAudio":false,"hasExcerpt":false,"hasCounts":false,"cjob":false,"xjob":false,"mode":"plot"}
+FAIL 21i failure after reveal also drops the pooled grid {"state":"failed","why":"the observation could not be shown","gen":2,"qty":"vel","variant":"full","sel":{"col":106,"row":813,"nocell":"","px":null},"wsel":2772,"loopOn":false,"urls":0,"hasAudio":false,"hasExcerpt":false,"hasCounts":false,"cjob":false,"xjob":false,"mode":"plot"}
+signals-seismic-ui: 75 passed, 5 failed

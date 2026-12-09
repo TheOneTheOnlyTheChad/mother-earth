@@ -4,7 +4,9 @@
  * Expectations are recomputed here from the committed assets (pngjs decodes the grid; envelopes are read from the binary files; cell
  * edges come from the STFT parameters 20 Hz / 2048 / 512 and the 0.008-8 Hz row rule), not taken from the page's code.
  * BREAK=<name> edits the served signals-seismic.js (signals.html's integrity is restamped for it); the edit must apply (else exit 2)
- * and the suite must fail. Names: see BREAKS below. */
+ * and the suite must fail. Names: see BREAKS below.
+ * F1 signals-polish (8 Dec 2026): block 21 plays each variant to its natural end (F1a, break ended-keeps-playing) and checks that
+ *   clearView() drops the pooled grid (E14, break pool-kept; read through the state hook's hasPool). */
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), crypto = require('crypto'); const { PNG } = require('pngjs');
 const BASE = process.argv[2] || 'http://127.0.0.1:8899', ROOT = path.join(__dirname, '..'), BREAK = process.env.BREAK || '';
 const DIR = 'assets/signals/seismic/', SRC = JSON.parse(fs.readFileSync(path.join(ROOT, DIR + 'SOURCE.json')));
@@ -13,6 +15,8 @@ const A = SRC.assets, file = k => fs.readFileSync(path.join(ROOT, DIR + A[k].fil
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex'), sri = t => 'sha384-' + crypto.createHash('sha384').update(t).digest('base64');
 const BUDGET = { module: 55000, firstOpen: 210000 };   // release caps (bytes), Chad 2 Dec 2026: P2 accepts the 55,000 B module cap (raised from the preview's 50,000 in r1); the 210,000 B first-open cap retained
 const BREAKS = {
+  'ended-keeps-playing': [["function ended(a) { stopLoop(); drawCursor(); if (cur() === a && $('ss-pmsg')) $('ss-pmsg').textContent = 'Finished. Press Play to hear it again.'; }", "function ended(a) { stopLoop(); drawCursor(); }"]],   // F1a (E13): pre-fix end handler, both variants
+  'pool-kept': [["S.D = S.vel = S.cnt = S.codes = S.pool = null;", "S.D = S.vel = S.cnt = S.codes = null;"]],   // E14: pre-fix clearView
   'eager-load': [["window.__sgSeismic = Object.freeze({", "setTimeout(() => open(performance.now()), 0); window.__sgSeismic = Object.freeze({"]],
   'no-hash': [["['vel', 'grid', 'data', 'audio'].forEach((k, i) => { if (hs[i] !== PINS.files[k][2])", "['vel', 'grid', 'data', 'audio'].forEach((k, i) => { if (false)"]],
   'stale-adopt': [["const alive = () => gen === S.gen && S.state === 'loading' && !ctl.signal.aborted;", "const alive = () => true;"], ["function retire() { S.gen++; if (S.ctl) { S.ctl.abort(); S.ctl = null; } release(); }", "function retire() { if (S.ctl) { S.ctl = null; } release(); }"]],
@@ -208,5 +212,32 @@ const St = p => p.evaluate(() => ({ ...window.__sgSeismicState, sel: window.__sg
   { const { b, p } = await page(); await p.click('#ss-open'); await settle(p);
     await p.evaluate(() => { CanvasRenderingContext2D.prototype.putImageData = () => { throw new Error('x'); }; }); await p.setViewportSize({ width: 900, height: 900 }); await p.waitForTimeout(800);
     const s = await St(p); ok('20 failure after reveal clears the view', s.state === 'failed' && await p.evaluate(() => document.getElementById('ss-view').hidden && document.getElementById('ss-view').innerHTML === ''), s); await b.close(); }
+  // 21. F1a natural end for both variants; Play again after the end; E14 clearView drops the pooled grid
+  { const { b, p, errs } = await page(); await p.click('#ss-open'); await settle(p);
+    const FIN = 'Finished. Press Play to hear it again.', msg = () => p.textContent('#ss-pmsg');
+    const endOf = async i => { await p.waitForFunction(k => { const a = [...document.querySelectorAll('#seismic audio')][k]; return a && a.ended; }, i, { timeout: 12000 }); await p.waitForTimeout(150); };
+    try {
+      ok('21a pooled grid held while the chart is shown', (await St(p)).hasPool === true);
+      await p.click('#ss-play'); await endOf(0); const s1 = await St(p);
+      ok('21b full hour plays to its end: status says finished, loop stopped', (await msg()) === FIN && !s1.loopOn, [await msg(), s1.loopOn]);
+      await p.click('#ss-play'); await p.waitForTimeout(400);
+      const a1 = await p.evaluate(() => { const a = [...document.querySelectorAll('#seismic audio')][0]; return { t: a.currentTime, paused: a.paused }; });
+      ok('21c Play after the end starts the full hour again from the start', !a1.paused && a1.t > 0 && a1.t < 1.5 && /^Playing the full hour/.test(await msg()), [a1, await msg()]);
+      await p.click('#ss-stop');
+      await p.check('#ss-v-pexc'); await p.waitForFunction(() => window.__sgSeismicState.variant === 'pexc' && window.__sgSeismicState.hasExcerpt, null, { timeout: 10000 });
+      await p.click('#ss-play'); await endOf(1); const s2 = await St(p);
+      ok('21d P-wave excerpt plays to its end: status says finished, loop stopped', (await msg()) === FIN && !s2.loopOn, [await msg(), s2.loopOn]);
+      await p.click('#ss-play'); await p.waitForTimeout(200);
+      ok('21e Play after the end starts the excerpt again', /^Playing the P-wave excerpt/.test(await msg()), await msg());
+      await p.click('#ss-stop'); ok('21f Stop still says Stopped', (await msg()) === 'Stopped.', await msg());
+      await p.evaluate(() => dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
+      const s3 = await St(p); ok('21g clearView drops the pooled grid (E14)', s3.state === 'idle' && s3.hasPool === false, s3);
+      ok('21h no page errors', errs.length === 0, errs);
+    } catch (e) { ok('21 block completed', false, String(e.message).slice(0, 200)); }
+    await b.close(); }
+  // 21i. E14 also on failure after reveal (the path of check 20)
+  { const { b, p } = await page(); await p.click('#ss-open'); await settle(p);
+    await p.evaluate(() => { CanvasRenderingContext2D.prototype.putImageData = () => { throw new Error('x'); }; }); await p.setViewportSize({ width: 900, height: 900 }); await p.waitForTimeout(800);
+    const s = await St(p); ok('21i failure after reveal also drops the pooled grid', s.state === 'failed' && s.hasPool === false, s); await b.close(); }
   console.log(`signals-seismic-ui: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })().catch(e => { console.log('ERROR', e.stack); process.exit(1); });

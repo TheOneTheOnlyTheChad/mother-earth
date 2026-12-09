@@ -101,7 +101,7 @@ async function open(t0) {
 }
 
 // ---------- view
-const MON = 'Feb';
+const MON = 'Feb', CAP = ['February 2023, source UT labels', '(day ticks at 00:00)'], CAP_W = 420;
 const label = i => { const d = 10 + Math.floor(i / PER_DAY), m = (i % PER_DAY) * 30; return `${d} ${MON} 2023, ${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')} UT`; };
 function css() {
   if ($('sr-css')) return; const st = document.createElement('style'); st.id = 'sr-css'; st.textContent = `
@@ -119,9 +119,12 @@ function build() {
   const svg = $('sr-svg'); svg.addEventListener('keydown', onKey); svg.addEventListener('pointerdown', onPointer);
 }
 function geom() {
-  const w = Math.max(320, Math.round($('sr-box').getBoundingClientRect().width) || 720), h = 420, L = 54, R = 12, T = 10, B = 34, gap = 26;
+  // F1b: the axis caption (≈ 357 px at 11 px monospace) is centred on the plot, 21 px right of the chart's centre, so one line needs
+  // w ≥ ≈ 400; below CAP_W it is split into two lines, wording unchanged, and B grows by one line. Baselines sit 4 px above the
+  // bottom edge (was 2 px, which put the descenders of "(" and ")" about 1 px outside the chart).
+  const w = Math.max(320, Math.round($('sr-box').getBoundingClientRect().width) || 720), two = w < CAP_W, h = 420, L = 54, R = 12, T = 10, B = two ? 46 : 34, gap = 26;
   const ph = (h - T - B - 2 * gap) / 3;
-  return { w, h, L, R, T, B, gap, pw: w - L - R, ph };
+  return { w, h, L, R, T, B, gap, pw: w - L - R, ph, two };
 }
 function draw() {
   const D = S.D, g = S.g = geom(), svg = $('sr-svg');
@@ -144,7 +147,8 @@ function draw() {
   });
   const yb = g.T + 3 * g.ph + 2 * g.gap;
   for (let day = 0; day < 11; day++) out.push(`<line x1="${X(day * PER_DAY)}" x2="${X(day * PER_DAY)}" y1="${g.T}" y2="${yb}" stroke="#1d2531"/><text x="${X(day * PER_DAY)}" y="${yb + 14}" text-anchor="${day ? 'middle' : 'start'}">${10 + day}</text>`);
-  out.push(`<text x="${g.L + g.pw / 2}" y="${g.h - 2}" text-anchor="middle">February 2023, source UT labels (day ticks at 00:00)</text>`);
+  out.push(g.two ? `<text id="sr-cap" text-anchor="middle"><tspan x="${g.L + g.pw / 2}" y="${g.h - 16}">${CAP[0]}</tspan><tspan x="${g.L + g.pw / 2}" y="${g.h - 4}">${CAP[1]}</tspan></text>`
+    : `<text id="sr-cap" x="${g.L + g.pw / 2}" y="${g.h - 4}" text-anchor="middle">${CAP.join(' ')}</text>`);
   out.push(`<line id="sr-cur" x1="${X(S.sel)}" x2="${X(S.sel)}" y1="${g.T}" y2="${yb}" stroke="#d8dee6" stroke-dasharray="3 3"/>`);
   svg.innerHTML = out.join('');
   readout();

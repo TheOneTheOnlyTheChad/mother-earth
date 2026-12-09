@@ -7,7 +7,9 @@
  * caps D9: data 11,000 / module 16,000 (estimate) / first open 27,000 B).
  * BREAK=<name> edits the served signals-schumann.js (the loader's integrity is restamped), or for HTML_BREAKS the served page (loader
  * edits are applied inside section 8's loader only); the edit must apply (else exit 2) and the suite must fail.
- * Leaving is exercised with synthetic pagehide/pageshow (not real bfcache). */
+ * Leaving is exercised with synthetic pagehide/pageshow (not real bfcache).
+ * F1 signals-polish (8 Dec 2026): 15b–15f measure the axis caption's rendered box against the chart at six widths, with the fallback
+ *   monospace and with the real IBM Plex Mono face (@fontsource/ibm-plex-mono under /home/claude/spike/node_modules); break caption-clips. */
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const BASE = process.argv[2] || 'http://127.0.0.1:8899', ROOT = path.join(__dirname, '..'), BREAK = process.env.BREAK || '';
 const DIR = 'assets/signals/schumann/', SRC = JSON.parse(fs.readFileSync(path.join(ROOT, DIR + 'SOURCE.json'))), A = SRC.assets.data;
@@ -35,6 +37,8 @@ const BREAKS = {
   'partial-panel': [["  retire(); clearView(); S.state = 'failed';", "  retire(); S.state = 'failed';"]],
   'draw-failure-ready': [["    catch (e) { throw Object.assign(new Error('the chart could not be drawn'), { kind: 'draw' }); }", "    catch (e) { /* ignore */ }"]],
   'no-leave-reset': [["  if (S.state === 'idle') return;\n  retire(); clearView();", "  return;\n  retire(); clearView();"]],
+  'caption-clips': [["two = w < CAP_W,", "two = false,"]],   // F1b (R12): the pre-fix single-line caption at every width
+  'caption-below-edge': [['y="${g.h - 4}" text-anchor="middle">', 'y="${g.h - 2}" text-anchor="middle">'], ['y="${g.h - 4}">${CAP[1]}', 'y="${g.h - 2}">${CAP[1]}']],   // F1b: the pre-fix 2 px baseline
   'budget-over': [["(() => {\n'use strict';", "(() => {\n'use strict';\n/*" + 'x'.repeat(3000) + "*/"]],
 };
 const HTML_BREAKS = {   // [pattern, replacement, inLoader]
@@ -70,13 +74,15 @@ ok('0c data: three valid runs per mode (0–468, 471–474, 476–527), 525 valu
 ok('0d data within its cap', RAW.length <= BUDGET.data, RAW.length);
 ok('0e section 8 loader comes before section 2’s (so section 2’s last-occurrence loader breaks stay in section 2)', HTML.indexOf(LOADER_AT) > 0 && HTML.indexOf(LOADER_AT) < HTML.indexOf("s.src='signals-spectral.js"));
 
+const PLEX = () => ['400', '500'].map(w => `@font-face{font-family:"IBM Plex Mono";font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(`/home/claude/spike/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-${w}-normal.woff2`).toString('base64')}) format("woff2")}`).join('');
 async function page(opts = {}) {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: opts.w || 1200, height: 900 } });
   const log = { mod: 0, a: 0, bytes: {}, failed: [], reqs: 0 }, errs = [];
   p.on('requestfailed', r => log.failed.push([r.url().split('/').pop().split('?')[0], (r.failure() || {}).errorText]));
   p.on('pageerror', e => errs.push(e.message));
-  await p.route(/fonts\.googleapis|fonts\.gstatic|workers\.dev|storage\.googleapis|zenodo\.org/, r => r.abort());
+  await p.route(/fonts\.googleapis/, r => opts.fonts === 'real' ? r.fulfill({ contentType: 'text/css', body: PLEX() }) : r.abort());
+  await p.route(/fonts\.gstatic|workers\.dev|storage\.googleapis|zenodo\.org/, r => r.abort());
   let js = opts.js || jsServed; const over = opts.dataOver ? Buffer.from(opts.dataOver) : null;
   if (over && !opts.keepPin) js = js.replace(A.sha256, sha256(over)).replace(`"${A.file}",${A.bytes},`, `"${A.file}",${over.length},`);
   await p.route(/signals\.html(\?|$)/, r => r.fulfill({ contentType: 'text/html', body: htmlServed.replace(/(s\.src='signals-schumann\.js\?v=[^']+';s\.integrity=')[^']+'/, `$1${sri(js)}'`) }));
@@ -231,6 +237,24 @@ const leave = p => p.evaluate(() => dispatchEvent(new PageTransitionEvent('pageh
   // 15. narrow screen
   { const { b, p } = await page({ w: 390 }); await p.click('#sr-open'); await settle(p);
     ok('15 no horizontal page overflow at 390 px', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); await b.close(); }
+  // 15b–15f (F1 signals-polish, R12): the axis caption fits inside the chart, keeps its wording, and clears the day-tick labels
+  const CAPTION = 'February 2023, source UT labels (day ticks at 00:00)';
+  for (const fonts of ['fallback', 'real']) for (const w of [320, 390, 414, 440, 460, 1200]) {
+    const { b, p } = await page({ w, fonts }); const tag = `${fonts === 'real' ? 'IBM Plex Mono' : 'fallback mono'} ${w} px`;
+    try { await p.click('#sr-open'); await settle(p); if (fonts === 'real') await p.evaluate(() => document.fonts.ready);
+      if (fonts === 'real') { await p.evaluate(() => window.dispatchEvent(new Event('resize'))); await p.waitForTimeout(300); }
+      const m = await p.evaluate(() => { const svg = document.getElementById('sr-svg'), s = svg.getBoundingClientRect(), cap = document.getElementById('sr-cap') || [...svg.querySelectorAll('text')].find(t => t.textContent.startsWith('February 2023'));   // by text too, so the check also runs on the pre-fix module
+        if (!cap) return null; const c = cap.getBoundingClientRect(), ts = [...cap.querySelectorAll('tspan')];
+        const ticks = [...svg.querySelectorAll('text')].filter(t => t !== cap && !cap.contains(t) && /^(1\d|20)$/.test(t.textContent)).map(t => t.getBoundingClientRect());
+        return { L: c.left - s.left, R: s.right - c.right, Bm: s.bottom - c.bottom, top: c.top, tickBottom: Math.max(...ticks.map(r => r.bottom)), nTicks: ticks.length,
+          lines: ts.length ? ts.map(t => t.textContent) : [cap.textContent], face: getComputedStyle(cap).fontFamily, plex: [...document.fonts].some(f => f.family.replace(/"/g, '') === 'IBM Plex Mono' && f.status === 'loaded') }; });
+      ok(`15b ${tag}: caption inside the chart (left, right, bottom)`, m && m.L >= 0 && m.R >= 0 && m.Bm >= 0, m);
+      ok(`15c ${tag}: caption wording unchanged`, m && m.lines.join(' ') === CAPTION, m && m.lines);
+      ok(`15d ${tag}: caption clear of the eleven day-tick labels`, m && m.nTicks === 11 && m.top >= m.tickBottom - 0.5, m);
+      ok(`15e ${tag}: ${fonts === 'real' ? 'measured with the real face loaded' : 'real face not loaded (fallback)'}`, m && m.plex === (fonts === 'real'), m && m.face);
+      if (w === 390 || w === 1200) ok(`15f ${tag}: ${w === 390 ? 'two lines at 390 px' : 'one line at 1200 px (wide layout unchanged)'}`, m && m.lines.length === (w === 390 ? 2 : 1), m && m.lines);
+    } catch (e) { ok(`15 ${tag} block completed`, false, String(e.message).slice(0, 200)); }
+    await b.close(); }
 
   console.log(`signals-schumann-ui: ${pass} passed, ${fail} failed${BREAK ? ' (BREAK ' + BREAK + ')' : ''}`);
   process.exit(fail ? 1 : 0);

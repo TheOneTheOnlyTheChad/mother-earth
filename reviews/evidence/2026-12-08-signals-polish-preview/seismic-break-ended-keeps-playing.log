@@ -1,0 +1,5 @@
+BREAK applied (pattern found): ended-keeps-playing
+measured: module 51732 first open 199743 ms 609
+FAIL 21b full hour plays to its end: status says finished, loop stopped ["Playing the full hour (800×, one gain for the whole file).",false]
+FAIL 21d P-wave excerpt plays to its end: status says finished, loop stopped ["Playing the P-wave excerpt (800×, separately levelled).",false]
+signals-seismic-ui: 78 passed, 2 failed

@@ -1,0 +1,6 @@
+{"mode":"clean","at_utc":"2026-12-08T19:18:47.013Z","manifest_ok":true,"checked":162,"ok":162,"bad":[]}
+{"mode":"flip-page","at_utc":"2026-12-08T19:18:47.399Z","manifest_ok":true,"checked":162,"ok":161,"bad":["signals.html"]}
+{"mode":"flip-manifest","at_utc":"2026-12-08T19:18:47.823Z","manifest_ok":false,"checked":162,"ok":162,"bad":[]}
+{"mode":"missing-image","at_utc":"2026-12-08T19:18:48.286Z","manifest_ok":true,"checked":162,"ok":161,"bad":["assets/signals/ionosphere/signals-iono-GR13L_20240502_102500.webp"]}
+{"mode":"missing-schumann","at_utc":"2026-12-08T19:18:48.666Z","manifest_ok":true,"checked":162,"ok":161,"bad":["signals-schumann.js"]}
+{"mode":"old-seismic","at_utc":"2026-12-08T19:18:49.050Z","manifest_ok":true,"checked":162,"ok":161,"bad":["signals-seismic.js"]}
