@@ -1,7 +1,8 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 1.25, 9 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 1.26, 9 Dec 2026)
 
 Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
 
+- **Rev 1.26** (9 Dec): GPT's C2 preview review asked for R1–R3 (lifecycle timer, commit boundary, schema lengths); fixed on `signals-c2-ui` (payload `c46befe`, record `reviews/2026-12-09-signals-c2-ui-preview-r1.md`) for GPT's focused recheck.
 - **Rev 1.25** (9 Dec): GPT's rev 2 recheck PASS; Chad accepted D1–D12 and gave the bounded preview go. **C2 preview built** on `signals-c2-ui` (payload `2ebc9a4`; record `reviews/2026-12-09-signals-c2-ui-preview.md`), for GPT's review. Not merged; S12 stays in force.
 - **Rev 1.24** (9 Dec): GPT passed C2's feasibility and direction (review filed unchanged) and asked for revisions. **Assessment rev 2** answers R1 (overlay loading and failure contract), R2 (complete budgets; separate lazy overlay module recommended, no accepted §2 cap raised) and C1–C3. It goes back to GPT for a focused recheck; Chad's decisions D1–D12 follow. Nothing built.
 - **Rev 1.23** (9 Dec): on Chad's go, **C2 moves to in progress — assessment**. Docs-only assessment rev 1 `docs/concepts/SIGNALS-C2-BAND-OVERLAYS-ASSESSMENT-AND-PROPOSAL.md` (branch `signals-c2-assess`, from main `e4e3e75`) is for GPT's review; twelve decisions (D1–D12) wait for Chad. Recommended scope: Landsat 8 OLI only, off by default, FWHM boxes plus a band detail panel with the full response, USGS band values as bars, kaolinite B5 withheld. Nothing built, downloaded or deployed; S12 stays in force.
@@ -354,7 +355,7 @@ Results become disclosed scope. Nothing is claimed beyond what was run.
 | Item | Status | What it waits for |
 |---|---|---|
 | C0, C17, F1, S12; T1–T3, X14, Schumann check 12; historical gates, sound 1c, Animals separation, `smoke-fixes` lane | **done** | — |
-| **C2** §2 band overlays (R) | **in progress: branch preview for GPT's review** (`docs/concepts/SIGNALS-C2-BAND-OVERLAYS-ASSESSMENT-AND-PROPOSAL.md`) | GPT's review, then Chad's decisions D1–D12; build only on his go |
+| **C2** §2 band overlays (R) | **in progress: preview r1 for GPT's focused recheck** (`docs/concepts/SIGNALS-C2-BAND-OVERLAYS-ASSESSMENT-AND-PROPOSAL.md`) | GPT's review, then Chad's decisions D1–D12; build only on his go |
 | C3 §8 Schumann long-term (R) | remaining | Chad's go |
 | C8 §4 soundscape context (R) | remaining | Chad's go |
 | C13 §11 spectrum reference (A, reference only) | remaining | its source confirmed; Chad's go |

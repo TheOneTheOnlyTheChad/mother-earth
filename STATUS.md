@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 9 Dec 2026
 
+## 9 Dec (see commit time) — **C2 preview r1: GPT's R1–R3 fixed, for focused recheck** (branch `signals-c2-ui`; not merged, not deployed)
+- GPT's preview review of `3bfa641` (REVISE R1–R3; loader move accepted) filed unchanged (`d889b51a…9170`, zip `6575324b…ab05`).
+- Fix payload `c46befe`: R1 per-attempt timer; R2 commit exposes the hidden prepared overlay (no rebuild after the last check); R3 pinned response lengths and two-value intervals (overlay and builder). Band data unchanged.
+- Sizes: §2 module 18,481/18,500; overlay 8,989/9,000; opening §2 44,596; increment 17,730; through first use 62,326; HTML +2,172.
+- Tests: C2 suite 85/85; 23/23 controls; builder 5/5 faults; §2 suite 87/87; signals-ui 66/66. Record `reviews/2026-12-09-signals-c2-ui-preview-r1.md`.
+
 ## 9 Dec (see commit time) — **C2 band overlay: branch preview for GPT's review** (on Chad's D1–D12 and preview go; branch `signals-c2-ui`; not merged, not deployed)
 - GPT's rev 2 recheck (PASS) filed unchanged (`5dbf1f7a…c629`, zip `c859f20a…46b8`); assessment rev 2.1 with its two wording edits.
 - Payload `2ebc9a4`: overlay `signals-spectral-oli.js` 8,997 B; band file 8,741 B (byte-identical to the reviewed candidate); `signals-spectral.js` 18,497 B; `signals.html` +2,172 B; Sources §2 entry. All accepted caps hold (both module margins 3 B).

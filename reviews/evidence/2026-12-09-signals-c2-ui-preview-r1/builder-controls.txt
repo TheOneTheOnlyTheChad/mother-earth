@@ -1,0 +1,5 @@
+builder BREAK=nominal-box exit=1 :: build_spectral_oli: B1: written edges are not the crossings
+builder BREAK=include-b5 exit=1 :: build_spectral_oli: kaolinite-cm9 B5: value present while withheld
+builder BREAK=unclipped exit=1 :: build_spectral_oli: B3 response values
+builder BREAK=value-shift exit=1 :: build_spectral_oli: hematite B3: USGS 0.0483 vs rev 2 recomputation 0.04819002396226427
+builder BREAK=extra-node exit=1 :: build_spectral_oli: B1 response length 36

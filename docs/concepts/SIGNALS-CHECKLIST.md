@@ -1,5 +1,7 @@
 # SIGNALS programme checklist
 
+**Rev 123, 9 Dec 2026 — C2 preview r1**: ☑ GPT preview review (REVISE R1–R3) filed; ☑ R1 per-attempt timer, R2 commit without rebuild, R3 pinned response lengths, each with a precise control; caps re-measured and held. ☐ GPT focused recheck. ☐ RC. ☐ Chad's Approve line.
+
 **Rev 122, 9 Dec 2026 — C2 branch preview**: ☑ GPT rev 2 recheck PASS filed; ☑ Chad's D1–D12 and preview go; ☑ preview built (`signals-c2-ui`, payload `2ebc9a4`), caps held, new suite 75/75 and 20/20 controls, affected suites green. ☐ GPT preview review. ☐ RC (manifest, verifier). ☐ Chad's Approve line.
 
 **Rev 121, 9 Dec 2026 — C2 assessment rev 2 (docs only)**: ☑ GPT's rev 1 review filed unchanged (PASS for feasibility/direction; R1, R2, C1–C3); ☑ rev 2 answers R1 (overlay loading/failure contract), R2 (complete budgets, D8), C1 (measured half-maximum crossings), C2 (wording), C3 (acceptance scope). ☐ GPT's focused recheck. ☐ Chad's decisions D1–D12. ☐ Branch preview only on Chad's go.
