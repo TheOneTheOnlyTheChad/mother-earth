@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 9 Dec 2026
 
+## 9 Dec (see commit time) — **SIGNALS tooling-only preview (T1, T2) for GPT's review; T3, X14 and Schumann `draw-failure-ready` diagnosed** (no served change, no merge)
+- Chad's go: bounded tooling preview from main `8aa1d0a`. Branch `signals-tooling`, tooling commit `efb4def`: `build_overview.mjs` real-path entry guard (T1); `release_manifest.mjs` progress line names the folders actually collected and the paths kept from the base (T2). New focused test `phase1/signals/tooling-t1-t2.test.mjs`: 14/14 in the container and in the Mac's VM inside the Mother Earth folder; breaks `old-guard` and `old-message` bite; `--write` through a symlink reproduces the overview outputs byte-identical.
+- Diagnoses (tests-only proposals, not started): T3 — 11 sound checks refused at the module fingerprint because the suite re-stamps the first loader (the overview's since `66d8d11`), 1c a frozen catalogue list; X14 — `segs()` throws on a missing path after the mutation is caught; Schumann `draw-failure-ready` — a race between the silenced reveal draw and the ResizeObserver redraw, read once by check 12a.
+- Plan **rev 1.7** (F1 ☑, F1 manifest in force, §4a reconciliation with checklist rev 103); checklist **rev 104**. Record `reviews/2026-12-09-signals-tooling-preview.md`. Proposed next feature: C2 band overlays, on Chad's separate go.
+
 ## 9 Dec, 03:45–03:51 SAST — **SIGNALS F1 `signals-polish` RELEASED** (page only, no hub)
 - Chad's Approve line for RC head `a4609e4dc45d9c2078c0b0f9cdee09ebc7011741` (candidate `755b37f`). GPT final RC review PASS filed unchanged (`reviews/2026-12-08-signals-polish-rc-final-review-gpt.md`, `e9273b56…70bc`; zip `457ac928…f878`).
 - Merge `b76cf9c1b5c4123876c3a990c8da89b16e4c2297` (tree = RC head), push returned 03:45:09 SAST; Pages run completed 03:47:49 SAST. The first merge attempt made no commit (`-F -` did not read stdin; nothing pushed).

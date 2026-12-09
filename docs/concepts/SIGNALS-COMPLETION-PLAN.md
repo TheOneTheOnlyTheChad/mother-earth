@@ -1,7 +1,8 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 1.6, 8 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 1.7, 9 Dec 2026)
 
 Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
 
+- **Rev 1.7** (9 Dec): **F1 completed**: F1a, F1b and E14 are live (merge `b76cf9c` of RC head `a4609e4`, candidate `755b37f`; Claude 162/162; GPT final RC review PASS). The in-force served comparison is the F1 162-path manifest `30138af2…e2b8`. Reconciled with checklist rev 103 (§4a). T1 and T2 are fixed on the tooling-only preview `signals-tooling` (for GPT's review); T3, X14 and the Schumann `draw-failure-ready` result are diagnosed in §4 with a proposed next action each, none of them started. **Proposed next feature: C2 spectral band overlays, on Chad's separate go.**
 - **Rev 1.6** (8 Dec, close-out): C0 and C17 are complete and closed out; the rest of Signals is not. **Next programme: F1 focused polish fixes (§4), only on Chad's go.** Tooling notes T1–T3 are recorded in §4 and stay out of F1. Eleven merged branches are listed for Chad's deletion (§8).
 - **Rev 1.5** (8 Dec): **C17 completed**: the §9 ionosphere is live (merge `dd93a33`), with the overview's ionosphere row (67 marks). The in-force served comparison is the 162-path activation manifest.
 - **Rev 1.4** (8 Dec): on Chad's go, C17 also adds the ionosphere to the C0 overview: Panel B, a transmitted-frequency coverage row, 1.5–16 MHz; no invented cadence or duration. It releases with the activation.
@@ -34,9 +35,10 @@ Claude · docs only. **Nothing is built, acquired, contacted, deleted or deploye
 | ☑ 12B G8 | Open wording fix | `e73be90` | `reviews/2026-12-08-signals-gw-g8-release-record.md` |
 | ☑ C0 | Shared overview "Timescales at a glance" | `66d8d11` | `reviews/2026-12-08-signals-overview-release-record.md` |
 | ☑ C17 | §9 ionosphere: one permitted GR13L ionogram; the overview's §9 row | `dd93a33` | `reviews/2026-12-08-signals-iono-activation-release-record.md` |
+| ☑ F1 | Polish: seismic natural-end status (both variants), Schumann caption fit at narrow widths, `S.pool` cleared | `b76cf9c` | `reviews/2026-12-09-signals-polish-release-record.md` |
 
 - **Shared contract met:** one route; twelve labels; lazy panels; SOURCE.json and REGISTER records; pinned samples; no pollers; audio on user action only; historical data never shown as live.
-- **In-force served comparison:** the ionosphere activation 162-path manifest (`756b72ab…a965`, verifier `b51e76b7…5a52`), since merge `dd93a33`. **Claude's** pinned verification, 162/162 with `manifest_ok` true, ran at 17:24:29–17:25:26 SAST on 8 Dec. *(Before: the overview 159-path manifest, `5a24a022…11dc`, 159/159 at 11:45:32–11:46:26 SAST; the G8 158-path manifest, `844683cb…0100`, 158/158.)* Ionosphere-404 expectations apply only to those historical disabled manifests.
+- **In-force served comparison:** the F1 polish 162-path manifest `reviews/evidence/2026-12-08-signals-polish-rc-manifest.json` (`30138af27de93347e6ad0f25cbf32df05aa086a23a3531f162b7c8c50e5ce2b8`; verifier `…-signals-polish-rc-live-verify.js`, `a186c7bb…af44`), since merge `b76cf9c`. **Claude's** pinned verification, 162/162 with `manifest_ok` true, ran at 03:48:14–03:49:10 SAST on 9 Dec. *(Before: the ionosphere activation 162-path manifest, `756b72ab…a965`, 162/162 at 17:24:29–17:25:26 SAST on 8 Dec; the overview 159-path manifest, `5a24a022…11dc`; the G8 158-path manifest, `844683cb…0100`.)* Ionosphere-404 expectations apply only to the historical disabled manifests.
 
 ## 2. Remaining outcomes
 **Readiness labels:**
@@ -224,8 +226,8 @@ Each item lists:
 ## 3. Recommended order
 | Phase | Items | Why |
 |---|---|---|
-| **1** | ~~C0 overview~~ (done 8 Dec); **F1 focused polish fixes (§4 below): next, on Chad's go** | Ready now; small; improves what is live |
-| **2** | C2 band overlays; C3 Schumann long-term; C8 soundscape context; C13 spectrum reference (after its source is confirmed) | Retained inputs, or an announced read for C13; each adds real depth to a released section |
+| **1** | ~~C0 overview~~ (done 8 Dec); ~~F1 focused polish fixes~~ (done 9 Dec, merge `b76cf9c`) | Small; improved what is live |
+| **2** | **C2 band overlays: proposed next, on Chad's separate go**; C3 Schumann long-term; C8 soundscape context; C13 spectrum reference (after its source is confirmed) | Retained inputs, or an announced read for C13; each adds real depth to a released section |
 | **3** | C1 SUVI pairing; C4 directional swell; C5 second seismic station | Small announced downloads; complete each section's stated goal |
 | **4** | C7 Sentinel-2 (then radar); C9 microbaroms; C6 normal modes | Larger or optional |
 | **Active source searches** (docs only, on Chad's go) | C11, C12, C14 | Searches can move now; each blocked route stays recorded |
@@ -236,19 +238,19 @@ Each item lists:
 **Time-sensitive:** C5 and C6 cross EarthScope's 15 Dec authentication change. Either Chad gives a go for the anonymous download this week, or an account is needed later.
 
 ## 4. Carried user-facing fixes: a focused plan
-### Confirmed defects (by reading the released code)
-- **F1a, E13, §6 seismic:** after a natural end, the status line keeps "Playing …". The `ended` handlers (`signals-seismic.js`, lines 213 and 252) do not update `ss-pmsg`.
+### Confirmed defects (by reading the released code): ☑ all completed 9 Dec (merge `b76cf9c`)
+- **☑ F1a, E13, §6 seismic (done):** after a natural end, the status line keeps "Playing …". The `ended` handlers (`signals-seismic.js`, lines 213 and 252) do not update `ss-pmsg`.
   - **Fix:** set "Finished. Press Play to hear it again."
   - **Check:** an ended-event test.
   - **Break:** `ended-keeps-playing`.
-- **F1b, R12, §8 Schumann:** at 390 px the x-axis caption "February 2023, source UT labels (day ticks at 00:00)" (`signals-schumann.js`, line 147) clips at the chart edge.
+- **☑ F1b, R12, §8 Schumann (done; wraps to two lines below a 420 px chart, wording unchanged; baseline lifted 2 px, which also cured a 1 px bottom clip at every width):** at 390 px the x-axis caption "February 2023, source UT labels (day ticks at 00:00)" (`signals-schumann.js`, line 147) clips at the chart edge.
   - **Fix:** a shorter caption at narrow widths, or a wrapped caption, keeping the meaning.
   - **Check:** a 390 px caption-fit test.
   - **Break:** `caption-clips`.
 - **Packaging:** F1a and F1b together form one small **`signals-polish` RC**: the two modules, their updated SRI and cache pins in `signals.html`, their tests and new checks, and the extended manifest. Tests cover a natural end for both audio variants, a cleared pool state, and the rendered 390 px caption (re-measured, not reused). The private-exclusion check runs. Nothing else rides along.
 
 ### Confirmed code hygiene (no user-visible effect)
-- **E14:** `S.pool` is not cleared by `clearView()`. Its use is guarded by `S.codes`, which is cleared, so this is retention only.
+- **☑ E14 (done):** `S.pool` is not cleared by `clearView()`. Its use is guarded by `S.codes`, which is cleared, so this is retention only.
   - Include it in F1 only because the module changes anyway, with a check that `S.pool` is null after a clear.
 
 ### Stale or historical tests (test debt, not product defects; no release needed)
@@ -258,13 +260,31 @@ Each item lists:
   - **Plan:** characterise, then rebase to a frozen base, separate, or retire with a stated reason, in Animals' own tests-only change on Chad's go. Never repinned automatically until green. Not tied to Signals RCs.
 - `smoke-fixes` (S12): ten failed assertions before a harness timeout, identically on main.
   - **Plan:** characterise first. It may be a harness problem or a stale expectation.
-- X14 `nine-markers`: the mutation was detected, then the harness errored.
-  - **Plan:** fix the harness so the mutation run completes cleanly.
+- X14 `nine-markers` (`phase1/signals-solar-ui.test.cjs`): the mutation was detected, then the harness errored.
+  - **Diagnosis (9 Dec, rerun once):** under the mutation the chart correctly refuses to draw; check 14 then reads a path that does not exist, and the helper `segs(d)` calls `d.match` on `undefined` (TypeError at line 88). The run stops after 20 correct detections; the checks after 14 never run under this mutation. Not a product defect; the normal run is unaffected.
+  - **Proposed next action (tests-only, on Chad's go):** make `segs` treat a missing path as a failed count (for example −1) so the run completes and reports every check. No expectation changes; rerun `nine-markers` to completion.
+- **Schumann `draw-failure-ready` (F1 disclosure):** caught 3/3 in isolation, falsely passed once under parallel load.
+  - **Diagnosis (9 Dec, from the code and the filed logs):** the module has two routes to a drawing failure: the reveal draw (line 90) and the ResizeObserver redraw (line 180), which calls `fail(…, 'draw')` itself. The mutation silences only the first, so the page briefly reports `ready`, and the redraw can then turn it into `failed: draw`. Check 12a reads the state once after `settle()`, so it is a race: when the redraw wins, the mutation looks caught. A real drawing failure in the released code still fails on the first route; no product defect.
+  - **Proposed next action (tests-only, on Chad's go):** record every state the page reaches during check 12 and require that `ready` never appears, so the result no longer depends on timing. Run the isolated control three times to show it is deterministic.
 
-### Tooling notes (recorded; not part of F1; no fix scheduled)
-- **T1:** the overview CLI is a silent no-op when run through a macOS symlinked temp path. `phase1/signals/build_overview.mjs` runs only when its entry guard finds `process.argv[1]` equal to `fileURLToPath(import.meta.url)`; through a symlink (for example `/var` → `/private/var`) they differ, so nothing runs and nothing is printed. **Workaround:** run it from a canonical, non-symlinked path.
-- **T2:** `phase1/signals/release_manifest.mjs`'s progress message does not name the ionosphere folder. Coverage is correct: the 162-path manifest lists every ionosphere file.
-- **T3:** the sound suite shows the same 12 failures on main as before (names kept in the filed evidence). The cause is not established.
+### Tooling notes (T1/T2 fixed on the `signals-tooling` preview; T3 diagnosed)
+- **☑ T1 (fixed on preview `signals-tooling`, for GPT's review):** the overview CLI was a silent no-op when run through a macOS symlinked temp path. `phase1/signals/build_overview.mjs` runs only when its entry guard finds `process.argv[1]` equal to `fileURLToPath(import.meta.url)`; through a symlink (for example `/var` → `/private/var`) they differ, so nothing runs and nothing is printed. **Workaround:** run it from a canonical, non-symlinked path.
+- **☑ T2 (fixed on preview `signals-tooling`, for GPT's review):** `phase1/signals/release_manifest.mjs`'s progress message did not name the ionosphere folder. Coverage was correct; the line now names the folders actually collected and the paths kept from the base, and its parts add up to the total (62 + 28 + 72 = 162).
+- **T3:** the sound suite's 12 failures on main.
+  - **Diagnosis (9 Dec):** two causes, neither a product defect.
+    - **11 of 12** (9 ×4, 10a, 10c–e, 11c, 11d, 13f): the suite serves an altered sound module and re-stamps "the first `s.integrity='…'` in `signals.html`" (line 67). Since the overview release (`66d8d11`, 8 Dec) the first loader is the overview's, so the sound loader keeps its old hash and the browser refuses the altered module ("did not match its fingerprint") before the condition under test is reached. These failure-path checks have not exercised the sound module since 8 Dec. A throw-away copy that re-stamps the sound loader itself: 85/86 (diagnostic only, not committed).
+    - **1 of 12** (1c): a fixed list of catalogue controls written before §11 and §12A existed; it now also sees `#radio` and `#radioastro`. Historical expectation.
+  - **Proposed next action (tests-only, on Chad's go):** aim the re-stamp at the sound loader (one line), which restores real coverage of the 11 failure paths; for 1c, either keep it as a disclosed historical exception or replace the frozen list with a structural check (every control links to a released section). Not repinned merely to be green.
+
+### 4a. Reconciliation with checklist rev 103 (9 Dec)
+| Checklist rev 103 | This plan (rev 1.7) |
+|---|---|
+| Q1 F1a, Q2 F1b, Q3 E14: done, live (merge `b76cf9c`) | §4 ☑; §1 table F1 row |
+| Q4 T1–T3: recorded, not in F1 | T1, T2: fixed on the tooling preview (for GPT); T3: diagnosed, next action proposed |
+| Q5 privacy items: Chad's decision | unchanged (§6 of the handover) |
+| Q6 branch deletion: Chad's decision | unchanged; `signals-polish` and `signals-polish-rc` join the merged list at close-out |
+| Served comparison in force | the F1 manifest `30138af2…e2b8` (§1) |
+| Carried disclosures (Animals 13bf; activation 0g/0k; Schumann `draw-failure-ready`) | §4, as GPT ruled; the Schumann item now diagnosed |
 
 ### Findings needing investigation (not yet defects)
 - **G11:** a forced mixed-stylesheet case (an old cached `style.css`). Characterise whether a real visitor can hit it.
