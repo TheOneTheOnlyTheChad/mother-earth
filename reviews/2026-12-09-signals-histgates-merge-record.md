@@ -55,8 +55,15 @@ The preview record (§3.1) and the message to GPT can be read as if all eight `H
 ## 4. Live check after deployment (served identity only; not a broad test)
 The pinned S12 verifier was fetched from the site, its sha256 checked first, and run unchanged in the browser pane: **`manifest_ok` true, 162/162, 0 bad, 08:54:20–08:55:12 SAST** (after Pages success at 08:54:09).
 
-## 5. Mac sync and scope (filled after the sync; see STATUS)
-Recorded in the STATUS entry for this merge: files synced preserve-first, any preserved copies, and the hash check result.
+## 5. Mac sync (preserve-first) and scope
+- **Range:** the 38 paths changed from the last mirror sync (`8b53daa`) to records head `fe5f4be`. Before writing, each existing mirror copy was hashed and compared with every Git version of that path in the range.
+- **What was found:** 11 paths already existed in the mirror. 2 were already identical to `fe5f4be` (the close-out record and the handover). The other 9 each matched an earlier committed version, so local edits are ruled out and none needed preserving: **0 preserved**.
+- **What was written:**
+  - 9 overwrites, each guarded by the modification time read just before;
+  - 26 new text files;
+  - GPT's zip, copied on the Mac from its original in `~/Documents/ChatGPT/Mother Earth/` rather than sent through the bridge.
+- **Hash check:** on the Mac, `sha256sum -c` against `fe5f4be`'s hashes gives **38/38 OK**. The list is at `_review/2026-12-09-signals-histgates-preview/sync-fe5f4be-SHA256SUMS`.
+- **Scope:** `2987360` → `fe5f4be` changes only `phase1/` tests (7 files) and records. None of the 162 served paths changed, and the live check passed 162/162 (§4).
 
 ## 6. Carried, unchanged
 - **Held:** sound `1c` (it keeps its "historical recording" assertion), the Animals 13\* preservation/stale-mutation separation, C2, and the handover.
