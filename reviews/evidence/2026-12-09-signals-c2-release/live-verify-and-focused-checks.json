@@ -1,0 +1,13 @@
+{
+  "site": "https://theonetheonlythechad.github.io/mother-earth/",
+  "merge": "5d5d2935d5863c0a77a4d30d01bd6f6bebf606de",
+  "deployment": {"id": 8417736966, "environment": "github-pages", "waiting": "19:42:15 SAST", "queued": "19:42:16 SAST", "in_progress": "19:42:18 SAST", "success": "19:45:12 SAST"},
+  "browser": "Claude desktop built-in browser pane (Chromium 156), macOS",
+  "pins_checked_first_19_46_59_SAST": {
+    "manifest": {"path": "reviews/evidence/2026-12-09-signals-c2-rc-manifest.json", "bytes": 27336, "sha256": "e199a154845604faa77d2e4a6bf4937d6107348804cb2944abb597031f30f667", "equals_pin": true},
+    "verifier": {"path": "reviews/evidence/2026-12-09-signals-c2-rc-live-verify.js", "bytes": 20949, "sha256": "7f9af5b69a4c57a45210375f10072fa61dd9133ba50dd3089b35ceef9314b3e1", "equals_pin": true}
+  },
+  "pinned_verifier_unchanged_detached": {"verifier_sha256_ok": true, "candidate": "6678f0f969044057966364ab811f029104c8a4a8", "manifest_ok": true, "manifest_error": null, "checked": 165, "ok": 165, "bad": [], "started_sast": "2026/12/09, 19:47:09 SAST", "ended_sast": "2026/12/09, 19:48:30 SAST"},
+  "focused_live_checks_fresh_page_load_19_49_48_SAST": {"a_off_by_default":{"checked":false,"oli":"off","panelHidden":true,"intervals":0,"overlayRequests":0,"label":"Show Landsat 8 OLI bands (18 KB)"},"b_switch_on":{"state":"on","kind":"","ms":611,"overlayRequests":2,"intervals":7,"hiddenLeft":0,"panelVisible":true,"sel":"B7"},"c_B7":{"kaolinite":true,"pbars":3,"centreTick":true,"response":true},"d_B5":{"withheldText":true,"kaoliniteBar":false,"pbars":2,"mainB5KaoliniteBar":false},"e_selection":{"sel":"B2","readoutStartsB2":true,"pressed":"true"},"f_off_on":{"offIntervals":0,"onAgain":"on","newRequests":0,"sel":"B2"},"g_base_graph":"3/1/3 470/474/457","h_leave":{"s2":"idle","oli":"off","api":false},"i_reopen":{"checked":false,"oli":"off","intervals":0},"j_reopen_switch":{"state":"on","newResourceEntries":1},"k_static":{"landsat8":true,"oli2":true,"notSat":true,"noId":true,"rows":7,"b5cell":"withheld: 95.3 % of the band falls on measured channels (USGS publishes 0.79111; its gap handling is not documented)"}},
+  "notes": ["h_leave uses a synthetic pagehide (not real bfcache).", "j_reopen_switch: one new resource entry (the band data, fetched cache:no-cache); the overlay script was re-inserted and evaluated, served from the browser's memory cache without a new resource entry (disclosed in the preview record)."]
+}

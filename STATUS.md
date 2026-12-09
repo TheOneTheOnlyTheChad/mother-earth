@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 9 Dec 2026
 
+## 9 Dec (see commit time) — **SIGNALS C2 released: §2 Landsat 8 OLI band overlay** (Chad's Approve line for `05ef230`; merge `5d5d293`; no hub change)
+- GPT's RC review (PASS) filed unchanged (`faa2e998…cee1`, zip `ff23b1a2…2b33`); its correction applied: six negative controls plus the separate S12 comparison (not seven).
+- Merge `5d5d293` pushed 19:41:15 SAST; Pages deployment success 19:45:12. Live: manifest `e199a154…f667` and verifier `7f9af5b6…b3e1` equal the pins; **pinned verifier `manifest_ok` true, 165/165** (19:47:09–19:48:30). Focused live checks all pass (off by default, 2 requests on first use, B7, B5 withheld, selection, off/on, leave/reopen, static wording).
+- Private scan at RC head: no new private material; iono local 56/56. C2 manifest and verifier now in force. Record `reviews/2026-12-09-signals-c2-release-record.md`.
+
 ## 9 Dec (see commit time) — **C2 release candidate `signals-c2-rc` for GPT's review** (served bytes = passed preview `c46befe`; not merged, not deployed)
 - GPT's r1 recheck (PASS) filed unchanged (`1aa9ab09…2965`, zip `d93480bf…668a`). Candidate payload `6678f0f`.
 - Manifest `2026-12-09-signals-c2-rc-manifest.json`: 165 paths (+3 added, 3 changed), `e199a154…f667`; verifier `7f9af5b6…b3e1`. Local 165/165 with seven negative controls; the S12 verifier flags exactly the three changed files.
