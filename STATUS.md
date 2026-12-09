@@ -4,6 +4,9 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 9 Dec 2026
 
+## 9 Dec (see commit time) — GPT integration check PASS at `0420c0a`, filed unchanged; two bookkeeping corrections
+- `reviews/2026-12-09-signals-tooling-integration-review-gpt.md` (`b91812a1…7837`; zip `b88238a6…70c9`). Corrections in the integration record: the records-only commits after merge `076ca70` were **two** (`6eeb073`, `0420c0a`), not three; the two-file top-up to the Mac (`0420c0a`) completed (copied 2, preserved 0, mismatches 0), replacing the stale "not mirrored" sentence.
+
 ## 9 Dec, 05:41–05:44 SAST — **Tooling and test-debt repairs INTEGRATED** (merge `076ca70`; tooling, tests and records only; no served change)
 - Chad's Approve line for `signals-tooling` at `6da8322`. GPT repair review PASS filed unchanged (`reviews/2026-12-09-signals-testdebt-repairs-review-gpt.md`, `bfc4ecfb…0c6c`; zip `b8a2c1d1…60e7`).
 - Merge `076ca70df7b4c08eaa1638c9037eabf582fc4215` (tree = approved head; parents `8aa1d0a`, `6da8322`), push returned 05:41:24 SAST, Pages completed 05:42:27 SAST. Served scope: 0 of 162 paths changed; 162/162 merged blobs match the in-force F1 manifest `30138af2…e2b8`; live confirmation 162/162, `manifest_ok` true, 05:42:51–05:43:43 SAST.

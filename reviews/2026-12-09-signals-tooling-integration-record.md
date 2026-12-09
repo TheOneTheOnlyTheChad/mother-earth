@@ -39,7 +39,13 @@ The merged records (`reviews/2026-12-09-signals-tooling-preview.md`, `…-testde
   - 0 already equal, 13 overwritten (each Mac copy equal to its `3d3c78d` version, so no local edits were found), 96 created, **0 preserved**, **0 post-copy mismatches** (109/109 sha256).
   - The mirror's 162 served files match the in-force F1 manifest (162/162).
 - **Log:** `_review/mac-sync-6eeb073.log` on the Mac. The `_review/` copies (sync package, test copies, review packets) go to `_to_delete/` at close-out.
-- **Not mirrored:** this follow-up's own last edit, which only adds this section and its STATUS line. It is in git and reaches the mirror at the next sync.
+- **Top-up (corrected 9 Dec after GPT's integration check):** the commit carrying this section, `0420c0a`, changed two files: this record and STATUS. Both were then copied to the Mac the same preserve-first way (`_review/mac-sync-0420c0a.tgz`): copied 2, preserved 0, mismatches 0. The mirror therefore matched main `0420c0a` for every tracked file changed since `3d3c78d`. *(This bullet replaces an earlier sentence saying the last edit was not mirrored; that was stale once the top-up ran.)*
+
+## 4a. Bookkeeping correction (GPT integration check, 9 Dec)
+- **Records-only commits after the merge:** there were **two**, `6eeb073` and `0420c0a`, not three as Claude's chat summary said.
+- **GPT's integration review: PASS at `0420c0a`, filed unchanged.**
+  - `reviews/2026-12-09-signals-tooling-integration-review-gpt.md`: 3,728 B, sha256 `b91812a126f746e205f7d6fd943ddbc91c4642718023b63eed156db8e8d17837`.
+  - Zip `reviews/evidence/2026-12-09-signals-tooling-integration-review-gpt/SIGNALS-TOOLING-INTEGRATION-REVIEW-EVIDENCE-2026-12-09.zip`: 16,283 B, sha256 `b88238a6fa34661136787c9cd5bf4d77dbf9e57a44d8dbd8291bb9541fc670c9`.
 
 ## 5. Carried items (unchanged)
 - **Held:** C2 spectral band overlays (the proposed next feature, on Chad's separate go) and the handover.
