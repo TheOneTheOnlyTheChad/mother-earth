@@ -18,6 +18,9 @@
  * files at BASE_MAIN>; with neither, its file comparisons are reported NOT RUN and the suite exits non-zero. The Timeline's files are
  * compared with main at TL_MAIN the same way (Git, or TL_DIR=<folder holding main's files at TL_MAIN>). The Nature context page files
  * are compared with NC_MAIN (Git, or NC_DIR=<folder holding the files at NC_MAIN>); its scope check 13j needs Git and fails closed without it.
+ * Animals test separation (9 Dec 2026, tests only): section 13 now holds CURRENT checks (13c1, 13c2, 13e sources.html (assessment card),
+ * 13f Earth now) and HISTORICAL commit-to-commit scope gates (13a and 41 gates, counted separately in the summary); the release-time
+ * preservation pins and the fault controls that proved only them are RETIRED with reasons and owners (RETIRED_13, printed each run).
  * Run: NODE_PATH=<node_modules with playwright, pngjs, globe.gl> node --no-warnings phase1/animals-tab-ui.test.cjs */
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), http = require('http'), crypto = require('crypto'), cp = require('child_process');
@@ -331,9 +334,38 @@ const tidesSourcesOk = t => t.split(TIDES_SHORTCUT).length === 2 && t.includes(T
 const PROMISE_SPAN = ['<div class="promise fit"><span>', '</span></div>'], unwrapPromise = t => t.replace(PROMISE_SPAN[0], '<div class="promise">').replace(/(<div class="promise">[^<]*)<\/span><\/div>/, '$1</div>');
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 const BREAK = process.env.BREAK || '', EDIT = process.env.EDIT || '';
+// ---------- Animals test separation (9 Dec 2026; tests only; Chad's go): section 13 is split three ways.
+// CURRENT (stay active on current code): 13c1 Animals links on every other page; 13c2 the Animals Sources content; 13e sources.html
+//   (assessment card); 13f Earth now carries nothing of Animals (browser). 13c1 and 13c2 carry the Animals guarantees that used to sit
+//   inside the retired pins, checked on their own.
+// HISTORICAL (retained unchanged; commit-to-commit comparisons that do not read the working tree): 13a (history available) and the 41 scope
+//   gates below. Missing history fails them closed (NOT RUN counts as a failure). Counted separately in the summary.
+// RETIRED (removed, not skipped; reasons and owners below): the release-time preservation pins that held CURRENT files byte-identical to an
+//   earlier feature's baseline, and the 92 fault controls that proved only them (tl-script-edited and mh-sources-section-edited among them).
+const HIST_13 = new Set(['13a', '13j', '13m', '13n', '13o', '13p', '13r', '13s', '13t', '13u', '13v', '13w', '13y', '13z', '13aa', '13ab', '13ac', '13ad', '13ae',
+  '13af', '13ag', '13ah', '13ai', '13aj', '13ak', '13al', '13am', '13an', '13ap', '13aq', '13as', '13at', '13au', '13av', '13ax', '13ay', '13ba', '13bb', '13bd', '13be', '13bg', '13bh']);
+const RETIRED_WHY = 'a release-time preservation pin: it held a current file byte-identical to an earlier feature baseline while Animals was being integrated (Nov to Dec 2026). Every later approved release legitimately changes these files (43 such checks failed by construction on main 48872ef); the ones still passing guard bytes no Animals change touches. What they asserted at their reviewed point is what the retained historical scope gates prove from commits (each payload\'s exact file list; each Animals maintenance commit changing only this suite). Not repinned to current files. Served bytes now: the in-force release manifest and its pinned live verifier (162 paths).';
+const RETIRED_13 = [
+  ['13b', 'index.html held to bc0afd0 / 54cbc0d / 86071bf', 'sky-zoom-ui, sky-moon-texture-ui, nature-context-ui, soil-ui, tides-nav; Animals links: 13c1; header: signals-nav'],
+  ['13c', "Earth now's scripts and the collector held to main 0e62083; layers.js and the Bare Earth suite held to 86071bf", 'the layers\' own suites (aircraft-dots-page, wind-ui, night-lights-ui, dustrgb-ui, oceanheat-ui, sky-ui, arts-ui, moon-light, layer-switches-ui, bare-earth-ui); the collector: its own tests and Git history; Earth now carrying nothing of Animals: 13f'],
+  ['13d', "style.css lines held to main 0e62083's", 'signals-nav, tides-nav, desktop-overflow'],
+  ['13e moon.html (12b, V3.1 height, Mini-RF, LAMP, LEND rounding, LEND, CRaTER, height chain, equals main)', 'moon.html held to 7d41ab8 and earlier Moon baselines', 'moon-lolapts-ui, moon-height-ui, moon-minirf-ui, moon-lamp-ui, moon-lend-ui, moon-crater-ui, moon-diviner-ui, moon-lroc-ui; Animals links: 13c1'],
+  ['13e sun.html (WISPR, temperature, Sun reference, equals main)', 'sun.html held to c6a3251 / 7f2f1b6 / ec0dfc6', 'wispr-still-ui, parker-data-ui, sun-reference-ui; Animals links: 13c1'],
+  ['13e sources.html (WISPR, temperature, Sun reference, 12b, V3.1 height, Mini-RF, LAMP, LEND, CRaTER, Sky, LROC chain, Tides/organic-soil chain)', 'sources.html held to each feature baseline', 'those features\' own suites; the Animals Sources content: 13c2; the assessment card: 13e sources.html (assessment card), kept'],
+  ['13f (Timeline baseline), 13g, 13h, 13i', 'timeline.js, timeline.html and the body.tl stylesheet lines held to 643bb9a', 'timeline-ui and the timeline-* suites; Animals links: 13c1'],
+  ['13k', 'app.js held to 90eb522', 'nature-context-ui'],
+  ['13q', 'moonglobe.js held to 7d41ab8', 'moon-globe, moon-lolapts-ui, moon-lolapts-lifecycle'],
+  ['13x', 'skyscene.js held to bc0afd0', 'sky-zoom-ui, sky-scene-ref'],
+  ['13ar', 'craft.js and sunglobe.js held to ec0dfc6', 'sun-reference-ui, sun-globe, skycraft-ui'],
+  ['13aw', 'the Signals shell, the seven pages and style.css held to 3c68a96', 'signals-ui, signals-nav'],
+  ['13az', 'section-4 files, signals.html and sources.html held to b8e6ab5', 'signals-sound-ui'],
+  ['13bc', 'section-5 files, signals.html and sources.html held to 7980d84', 'signals-animals-ui'],
+  ['13bf', 'section-6 files, signals.html and sources.html held to 9ccf1f4', 'signals-seismic-ui, signals-seismic-targeted'],
+];
 const ONLY = (process.env.SECTIONS || '').split(',').filter(Boolean).map(Number), want = n => !ONLY.length || ONLY.includes(n);
 let pass = 0, fail = 0; const failed = [];
-const ok = (n, c, got) => { if (c) pass++; else { fail++; failed.push(n); console.log(`FAIL  ${n}${got !== undefined ? `\n      got: ${JSON.stringify(got).slice(0, 1600)}` : ''}`); } };
+let hpass = 0, c13pass = 0; const isHist = n => HIST_13.has(String(n).split(' ')[0]), is13 = n => /^13[a-z]/.test(String(n));
+const ok = (n, c, got) => { if (c) { pass++; if (isHist(n)) hpass++; else if (is13(n)) c13pass++; } else { fail++; failed.push(n); console.log(`FAIL  ${n}${got !== undefined ? `\n      got: ${JSON.stringify(got).slice(0, 1600)}` : ''}`); } };
 const wd = setTimeout(() => { console.log('FAIL  suite exceeded 20 min'); process.exit(1); }, 20 * 60e3);
 
 const JS = 'animals-journey.js', GJS = 'animals-globe.js';
@@ -476,48 +508,6 @@ const noWiSun = t => { let o = t; for (const re of [WI_SEC, WI_LI]) if (once(o, 
   if (o.split(WI_CSS[0]).length === 2) o = o.replace(WI_CSS[0], WI_CSS[1]); return o; };
 const noWiSrc = t => once(t, WI_SRC) ? t.replace(WI_SRC, '') : t;
 const BREAKS = {
-  // 1 Dec 2026 (SIGNALS): an edit beside the Signals additions, inside them, or outside them must each be caught
-  'sg-index-other-edit': ['index.html', '<a href="index.html" data-view="earth" aria-current="page">Earth now</a>', '<a href="index.html" data-view="earth" aria-current="page">Earth today</a>'],
-  'sg-tab-renamed': ['moon.html', '<a href="signals.html" data-view="signals">Signals</a>', '<a href="signals.html" data-view="signals">Signal</a>'],
-  'sg-style-outside-block': ['style.css', '.tabs a[aria-current="page"]{background:rgba(255,179,71,.14);color:var(--accent)}', '.tabs a[aria-current="page"]{background:rgba(255,179,71,.2);color:var(--accent)}'],
-  'sg-style-inside-block': ['style.css', '@media (max-width:340px){.tabs a{padding:0 .5px;font-size:10px}}', '@media (max-width:340px){.tabs a{padding:0 .5px;font-size:9px}}'],
-  'sg-sources-claim': ['sources.html', 'the cause of the difference is not established', 'the difference comes from reprocessing'],
-  'sg-sources-other-edit': ['sources.html', 'Accepted samples cover about 94.6% of the adopted sphere', 'Accepted samples cover about 95% of the adopted sphere'],
-  'sg-signals-page-edited': ['signals.html', 'Not current conditions · One buoy, not a forecast', 'Current conditions · One buoy'],
-  // 1 Dec 2026 (SIGNALS section 4): an edit inside the section-4 additions, to its module, or to its Sources claims must each be caught
-  'sd-signals-shell-edited': ['signals.html', 'id="sd-status" role="status" aria-live="polite">Not loaded. Nothing is fetched and nothing plays until you ask.', 'id="sd-status" role="status" aria-live="polite">Not loaded yet.'],   // made unique 2 Dec 2026: section 6's shell repeats the sentence
-  'sd-signals-loader-edited': ['signals.html', "s.src='signals-sound.js?v=202612011600'", "s.src='signals-sound.js?v=202612011601'"],
-  'sd-module-edited': ['signals-sound.js', 'const DEADLINE_MS = 20000', 'const DEADLINE_MS = 30000'],
-  'sd-sources-claim': ['sources.html', 'per-minute product, but absolute UTC accuracy is not established', 'per-minute product, but absolute UTC accuracy is about one second'],   // made unique 2 Dec 2026: section 5's Sources text uses the same phrase
-  'sd-sources-shortcut-renamed': ['sources.html', '<a href="#signals-sound">Signals: underwater sound</a>', '<a href="#signals-sound">Signals: sound</a>'],
-  // 2 Dec 2026 (SIGNALS section 5): an edit inside the section-5 additions, to its module, or to its Sources claims must each be caught
-  'sa-signals-shell-edited': ['signals.html', 'Levels are relative only.</p>', 'Levels are calibrated.</p>'],
-  'sa-signals-catalogue-edited': ['signals.html', 'available: historical recordings</span>', 'available: live recordings</span>'],
-  'sa-signals-loader-edited': ['signals.html', "s.src='signals-animals.js?v=202612021300'", "s.src='signals-animals.js?v=202612021301'"],
-  'sa-module-edited': ['signals-animals.js', 'DEADLINE_MS = 20000', 'DEADLINE_MS = 30000'],
-  'sa-sources-claim': ['sources.html', 'Mother Earth identifies nothing', 'Mother Earth confirms each label'],
-  'sa-sources-shortcut-renamed': ['sources.html', '<a href="#signals-animals">Signals: animal calls</a>', '<a href="#signals-animals">Signals: animals</a>'],
-  // 2 Dec 2026 (SIGNALS section 6): an edit inside the section-6 additions, to its module, or to its Sources claims must each be caught
-  'se-signals-shell-edited': ['signals.html', 'This is the sensor, not the earthquake.</p>', 'This is the earthquake.</p>'],
-  'se-signals-catalogue-edited': ['signals.html', 'motion looks like</a> <span class="sg-state on">available: historical recording</span>', 'motion looks like</a> <span class="sg-state on">available: live recording</span>'],
-  'se-signals-loader-edited': ['signals.html', "s.src='signals-seismic.js?v=202612021600'", "s.src='signals-seismic.js?v=202612021601'"],
-  'se-module-edited': ['signals-seismic.js', 'DEADLINE_MS = 20000', 'DEADLINE_MS = 30000'],
-  'se-sources-claim': ['sources.html', 'not measured picks', 'measured picks'],
-  'se-sources-shortcut-renamed': ['sources.html', '<a href="#signals-seismic">Signals: seismic frequencies</a>', '<a href="#signals-seismic">Signals: earthquakes</a>'],
-  'sr-sun-caveat-edited': ['sun.html', 'EUV pictures for viewing; not calibrated brightness', 'calibrated EUV brightness'],
-  'sr-sun-tag-gone': ['sun.html', '<script src="parkerdata.js?v=202612302101"></script>\n', ''],   // key bumped by Sun additions A
-  'wi-sun-latest': ['sun.html', 'WISPR inner camera, 24 Dec 2024 11:50:47 UTC (mid-exposure).', 'Latest WISPR inner camera view, 24 Dec 2024 11:50:47 UTC.'],
-  'wi-sun-tag-gone': ['sun.html', '<script src="wisprstill.js?v=202612302200"></script>\n', ''],
-  'wi-sources-release-claim': ['sources.html', 'whether it matches the WISPR team’s current release at NRL was not verified', 'it matches the WISPR team’s current release at NRL'],
-  'tp-sun-help-edited': ['sun.html', 'the product does not state its exact averaging rule or conversion', 'the product states its averaging'],
-  'tp-sun-key-old': ['sun.html', 'parkerdata.js?v=202612302101', 'parkerdata.js?v=202612302000'],
-  'tp-sources-proof-claim': ['sources.html', 'consistent with such an averaging, not proof of the rule', 'which proves the averaging rule'],
-  'tp-sources-date-claim': ['sources.html', 'For temperature (below), the 12:00 hour', 'Temperature is shown from 30 Nov 2026 (below); the 12:00 hour'],
-  'sr-sun-extra': ['sun.html', '<h3 id="pd-h">What Parker measured</h3>', '<h3 id="pd-h">What Parker measured live</h3>'],
-  'sr-sources-edited': ['sources.html', 'Accepted samples cover about 94.6% of the adopted sphere', 'About 94.6% of the surface is covered'],
-  'sr-sources-shortcut-added': ['sources.html', ' · <a href="#moonlolapts">Moon laser returns</a>', ' · <a href="#moonlolapts">Moon laser returns</a> · <a href="#sunreference">Sun reference</a>'],
-  'sr-craft-edited': ['craft.js', 'const TIMEOUT_MS = 10000,', 'const TIMEOUT_MS = 12000,'],
-  'sr-globe-pure-edited': ['sunglobe.js', 'const T = 40, lum = (x, y)', 'const T = 41, lum = (x, y)'],
   'not-exclusive': [JS, "const prev = st.choice; if (prev) off();", "const prev = null;"],
   // with the request no longer aborted AND the generation check gone, a superseded answer would draw
   'late-answer-draws': [JS, "const abortLoad = () => { const c = st.abort; st.abort = null; if (c) try { c.abort(); } catch (_) { } };", "const abortLoad = () => { st.abort = null; };", "const jr = verify(man, d, ce.animal); if (gen !== st.gen) return;", "const jr = verify(man, d, ce.animal);",
@@ -576,66 +566,13 @@ const BREAKS = {
 };
 // EDIT=no-abort is not a break: requests are no longer aborted, and section 5 must STILL pass apart from the two checks that the
 // request itself was aborted (5b, 5g). It shows the generation check alone refuses a superseded answer.
-// Section 13 breaks: each makes one unintended change to a file the comparisons read (nothing on disk changes).
+// Section 13 breaks (Animals test separation, 9 Dec 2026): only the controls that prove a CURRENT section-13 check remain: the Animals
+// links (13c1), the Animals Sources content (13c2) and the assessment card (13e sources.html (assessment card)). The 92 controls that proved
+// the retired preservation pins (13b, 13c, 13d, 13e page pins, 13g, 13h, 13i, 13k, 13q, 13x, 13ar, 13aw, 13az, 13bc, 13bf), including
+// tl-script-edited (13g) and mh-sources-section-edited (13e sources.html), are retired with them (RETIRED_13). Naming one now exits as unknown.
 Object.assign(BREAKS, {
-  'earth-script-edited': ['layers.js', 'const ROWS = GROUPS.flatMap(g => g[1]);', 'const ROWS = GROUPS.flatMap(g => g[1]); '],
-  'nc-app-edited': ['app.js', 'ME.REFRESH_MS = 5 * 60e3;', 'ME.REFRESH_MS = 5 * 60e3; '],
-  'nc-index-edited': ['index.html', '</title>', ' </title>'],
-  // 27 Nov 2026 (Sky zoom-out Moon picture): one unintended change to each file it pins
-  'sk-index-paragraph-edited': ['index.html', 'appearance only, evenly lit, not how it was lit at that instant', 'appearance only, not how it was lit at that instant'],
-  'sk-index-tag-gone': ['index.html', '<script src="moonlight.js?v=202612071100"></script>\n', ''],
-  'sk-skyscene-edited': ['skyscene.js', 'MAP_TIMEOUT_MS = 10000', 'MAP_TIMEOUT_MS = 20000'],
-  'sk-sources-edited': ['sources.html', 'the Moon is drawn plain grey and the view still opens', 'the Moon is drawn plain grey'],
-  'sk-sources-datapath-gone': ['sources.html', ' These two are optional: the view never waits for them.', ''],
-  'sk-moonlight-edited': ['moonlight.js', 'step: 21600000', 'step: 21600001'],
-  // 27 Nov 2026 (Moon CRaTER event counts): the CRaTER additions are set aside only once each, and only those lines
-  'cr-moon-panel-edited': ['moon.html', 'not a radiation dose, a particle flux or conditions at a place on the Moon’s surface', 'not a radiation dose or conditions on the surface'],
-  'cr-sources-edited': ['sources.html', 'and it is not a 95% interval', 'and it is a 95% interval'],
-  // 27 Nov 2026 (Moon neutron record): the LEND additions are set aside only once each, and only those lines; the two keys are its own
-  'le-moon-legend-edited': ['moon.html', 'nor a measurement of hydrogen or ice.', 'and a measurement of hydrogen.'],
-  // 28 Nov 2026 (LAMP release candidate): neither LEND key nor the readout-rounding key is served any more (LAMP moved both), so
-  // 'le-moon-key-old' and 'rd-moon-key-old' now put the older key in place of LAMP's; they are caught at 13e moon.html (LAMP)
-  // 29 Nov 2026 (Mini-RF release candidate): LAMP's keys are no longer served either (Mini-RF moved both), so these two now put LAMP's key
-  // in place of Mini-RF's; they are caught at 13e moon.html (Mini-RF)
-  // 30 Nov 2026 (12b release candidate): Mini-RF's moonsci.css key is no longer served either (12b moved it), so this one now puts the
-  // older key in place of 12b's; it is caught at 13e moon.html (12b)
-  'le-moon-key-old': ['moon.html', 'moonsci.css?v=202612300400', 'moonsci.css?v=202612282100'],
-  // 29 Nov 2026 (12a / P2 release candidate): Mini-RF's moonsci.js key is no longer served (the V3.1 height moved it), so this one now puts
-  // Mini-RF's key in place of the V3.1 height's; it is caught at 13e moon.html (V3.1 height). le-moon-key-old (moonsci.css) is unchanged.
-  'rd-moon-key-old': ['moon.html', 'moonsci.js?v=202612291000', 'moonsci.js?v=202612282100'],
-  // 29 Nov 2026 (12a / P2): the V3.1 height's two passages, its keys, its moonglobe.js line and its Sources section
-  'l8-moon-legend-edited': ['moon.html', 'A finer grid is not a measure of accuracy.', 'The finer grid is more accurate.'],
-  'l8-moon-source-old': ['moon.html', '<code>LDEM_16_FLOAT</code>, product version V3.1', '<code>LDEM_4_FLOAT</code>, product version V3.0'],
-  // 30 Nov 2026 (12b): the V3.1 height's moonglobe.js key is no longer served (12b moved it): this now puts it back in place of 12b's (13e moon.html (12b))
-  'l8-moon-globe-key-old': ['moon.html', 'moonglobe.js?v=202612291900', 'moonglobe.js?v=202612291000'],
-  'l8-globe-edited': ['moonglobe.js', 'capabilities.maxTextureSize : null,', 'capabilities.maxTextureSize : 99999,'],
-  // 30 Nov 2026 (12b): the laser-return additions are set aside only once each, and only those lines
-  'lp-moon-legend-edited': ['moon.html', 'The dark outline around each marker is only for legibility; where markers overlap they do not show a surveyed strip width or continuous coverage.', 'Where markers overlap they show the strip the laser surveyed.'],
-  'lp-moon-endpoint-claim': ['moon.html', 'we have not resolved the label’s convention', 'the label’s convention is confirmed'],
-  'lp-moon-tag-gone': ['moon.html', '<script src="moonpts.js?v=202612300400"></script>\n', ''],
-  'lp-globe-consume-any': ['moonglobe.js', "used = s.cb(q ? q.lat : null, q ? q.lng : null, info) === true;", "used = !!s.cb(q ? q.lat : null, q ? q.lng : null, info);"],
-  'lp-sources-edited': ['sources.html', 'They are not the laser footprint', 'They show the laser footprint'],
-  'lp-sources-cleanup-claim': ['sources.html', 'their removal from the scene and the freeing of graphics memory can finish a moment afterwards', 'all graphics memory is freed before the message appears'],
-  'lp-sources-shortcut-moved': ['sources.html', ' · <a href="#moonminirf">Moon radar CPR</a> · <a href="#moonlolapts">Moon laser returns</a>', ' · <a href="#moonlolapts">Moon laser returns</a> · <a href="#moonminirf">Moon radar CPR</a>'],
-  'l8-sources-edited': ['sources.html', 'Neither product is shown here to be more accurate.', 'The V3.1 product is more accurate.'],
-  'l8-sources-counts-used': ['sources.html', 'nothing on this page uses it.', 'we use it to mark interpolated cells.'],
-  // 29 Nov 2026 (Moon radar CPR): the Mini-RF additions are set aside only once each, and only those lines; the carried LAMP word is its own
-  'mr-moon-legend-edited': ['moon.html', 'This ratio alone does not identify the material. <b>Not an ice map.</b>', 'High CPR marks ice.'],
-  'mr-moon-scale-old': ['moon.html', 'fixed scale 0.25 to 0.85', 'fixed scale 0.00 to 1.20'],
-  'mr-moon-average-claim': ['moon.html', 'so this is not a known average over time.', 'so this is not an average over time.'],
-  'mr-sources-edited': ['sources.html', 'we do not adopt any of them, and this page does not say whether lunar ice exists.', 'they show the craters hold ice.'],
-  'mr-sources-shortcut-moved': ['sources.html', ' · <a href="#moonlamp">Moon far-UV albedo</a> · <a href="#moonminirf">Moon radar CPR</a>', ' · <a href="#moonminirf">Moon radar CPR</a> · <a href="#moonlamp">Moon far-UV albedo</a>'],
-  'mr-sources-lamp-word-old': ['sources.html', 'the 2011 projection algebra included in the LAMP volume', 'the 2011 projection algebra copied into the LAMP volume'],
-  // 28 Nov 2026 (Moon far-UV albedo): the LAMP additions are set aside only once each, and only those lines
-  'la-moon-legend-edited': ['moon.html', 'This layer does not identify ice, frost or water', 'This layer identifies ice'],
-  'la-moon-scale-old': ['moon.html', 'fixed scale 0.020 to 0.060', 'fixed scale 0.000 to 0.080'],
-  'la-sources-edited': ['sources.html', 'Fine positional error is not quantified. No shift is applied.</p>', 'Registration is within 240–480 m.</p>'],
-  'la-sources-shortcut-moved': ['sources.html', ' · <a href="#moonlend">Moon neutron record</a> · <a href="#moonlamp">Moon far-UV albedo</a>', ' · <a href="#moonlamp">Moon far-UV albedo</a> · <a href="#moonlend">Moon neutron record</a>'],
-  'le-sources-edited': ['sources.html', 'which is not established here', 'which is established here'],
-  'le-sources-shortcut-moved': ['sources.html', ' · <a href="#mooncrater">Moon event counts</a> · <a href="#moonlend">Moon neutron record</a>', ' · <a href="#moonlend">Moon neutron record</a> · <a href="#mooncrater">Moon event counts</a>'],
   'nc-index-tab-gone': ['index.html', '    <a href="animals.html" data-view="animals">Animals</a>\n', ''],
   'nc-index-menu-gone': ['index.html', '      <li role="none"><a role="menuitem" href="animals.html" data-page="animals">Animals</a></li>\n', ''],
-  'nc-sources-edited': ['sources.html', '</title>', ' </title>'],
   'nc-sources-tab-gone': ['sources.html', '    <a href="animals.html" data-view="animals">Animals</a>\n', ''],
   'nc-sources-id-gone': ['sources.html', 'ptt id 98364', 'ptt id 98365'],
   'ctx-sources-edited': ['sources.html', 'which extend beyond the journey', 'which match the journey'],
@@ -644,23 +581,8 @@ Object.assign(BREAKS, {
   'as-sources-half-reverted': ['sources.html', AS_NOT_NEW, AS_NOT_OLD],
   'ctx-sources-moved': ['sources.html', CTX_SOURCES + '\n', '', '  <h2 id="search">', CTX_SOURCES + '\n  <h2 id="search">'],
   'nc-sources-shortcut-gone': ['sources.html', ' · <a href="#animals">Animals</a> · <a href="#signals-swell">Signals: ocean swell</a>', ' · <a href="#signals-swell">Signals: ocean swell</a>'],   // 1 Dec 2026: the Signals shortcut now follows the Animals one
-  'shared-rule-dropped': ['style.css', '\n.top{', '\n.top.x{'],
-  'moon-page-edited': ['moon.html', '</title>', ' </title>'],
-  'tl-script-edited': ['timeline.js', 'const MIN_SPAN = 1', 'const MIN_SPAN = 2'],
-  'tl-page-edited': ['timeline.html', '</title>', ' </title>'],
   'tl-page-animals-tab-gone': ['timeline.html', '    <a href="animals.html" data-view="animals">Animals</a>\n', ''],
-  // 25 Nov 2026 (Tides navigation): the Tides lines are set aside only once each, and only those lines
-  'tides-index-tab-gone': ['index.html', '    <a href="tides.html" data-view="tides">Tides</a>\n', ''],
-  'tides-sources-menu-gone': ['sources.html', '      <li role="none"><a role="menuitem" href="tides.html" data-page="tides">Tides</a></li>\n', ''],
-  'tides-sources-section-edited': ['sources.html', 'It is an Earth-facing view, not a picture of the whole Sun.', 'It is a picture of the whole Sun.'],
-  'mh-sources-section-edited': ['sources.html', 'The cause is not established. That cap is drawn grey on the globe.', 'That cap is drawn grey on the globe.'],
-  'mh-sources-shortcut-gone': ['sources.html', ' · <a href="#moonheight">Moon height</a>', ''],
-  'tides-sources-shortcut-moved': ['sources.html', ' · <a href="#tides">Tides</a> · <a href="#animals">Animals</a>', ' · <a href="#animals">Animals</a> · <a href="#tides">Tides</a>'],
-  'tides-tl-tab-twice': ['timeline.html', '    <a href="tides.html" data-view="tides">Tides</a>\n', '    <a href="tides.html" data-view="tides">Tides</a>\n    <a href="tides.html" data-view="tides">Tides</a>\n'],
   'tl-page-header-edited': ['timeline.html', '<a href="animals.html" data-view="animals">Animals</a>', '<a href="animals.html" data-view="animals">Animals</a><a href="x.html">X</a>'],
-  'tl-rule-dropped': ['style.css', 'body.tl .tlmain{max-width:1400px;margin:0 auto;padding:16px}\n', ''],
-  'tl-rule-edited': ['style.css', 'body.tl .tlmain{max-width:1400px;', 'body.tl .tlmain{max-width:1401px;'],
-  'tl-rule-added': ['style.css', 'body.tl .tlmain{max-width:1400px;margin:0 auto;padding:16px}\n', 'body.tl .tlmain{max-width:1400px;margin:0 auto;padding:16px}\nbody.tl .tlmain{color:red}\n'],
 });
 const EDITS = { 'no-abort': [JS, "const abortLoad = () => { const c = st.abort; st.abort = null; if (c) try { c.abort(); } catch (_) { } };", "const abortLoad = () => { st.abort = null; };"] };
 const EXPECT = { 'not-exclusive': '3b', 'late-answer-draws': '5a', 'off-no-cancel': '5c', 'off-no-abort': '5g', 'load-on-open': '1b', 'deep-link-switches-on': '8a', 'fail-stays-on': '6a', 'list-error-local': '6h',
@@ -670,13 +592,7 @@ const EXPECT = { 'not-exclusive': '3b', 'late-answer-draws': '5a', 'off-no-cance
   'deep-link-scrolls-to-globe': '16j', 'no-status-by-globe': '16b', 'selection-keeps-list-retry': '17a', 'list-retry-no-token': '17a', 'list-retry-late-success': '17c', 'list-retry-no-time-limit': '17h', 'pagehide-keeps-list-retry': '17f',
   'marker-in-withheld': '18c', 'hidden-ends-at-last-withheld': '18c', 'tried-before-reached': '18e', 'accuracy-in-withheld': '18a', 'replay-starts-at-first-fix': '18a', 'replay-ends-at-last-fix': '18m',
   'bird-says-not-displayed': '18f', 'new-fields-optional': '19a', 'no-acc-check': '19b', 'no-inside-period-check': '19d', 'join-across-withheld-accepted': '19c', 'no-failed-check': '19e', 'stops-skip-withheld-starts': '18i',
-  'earth-script-edited': '13c', 'nc-app-edited': '13k', 'nc-index-edited': '13b', 'sk-index-paragraph-edited': '13b', 'sk-index-tag-gone': '13b', 'sk-skyscene-edited': '13x', 'cr-moon-panel-edited': '13e moon.html (CRaTER)', 'cr-sources-edited': '13e sources.html (CRaTER)', 'le-moon-legend-edited': '13e moon.html (LEND)', 'le-moon-key-old': '13e moon.html (12b)', 'rd-moon-key-old': '13e moon.html (V3.1 height)', 'l8-moon-legend-edited': '13e moon.html (V3.1 height)', 'l8-moon-source-old': '13e moon.html (V3.1 height)', 'l8-moon-globe-key-old': '13e moon.html (12b)', 'l8-globe-edited': '13q', 'lp-moon-legend-edited': '13e moon.html (12b)', 'lp-moon-endpoint-claim': '13e moon.html (12b)', 'lp-moon-tag-gone': '13e moon.html (12b)', 'lp-globe-consume-any': '13q', 'lp-sources-edited': '13e sources.html (12b)', 'lp-sources-cleanup-claim': '13e sources.html (12b)', 'lp-sources-shortcut-moved': '13e sources.html (12b)', 'sr-sun-caveat-edited': '13e sun.html (Sun reference)', 'wi-sun-latest': '13e sun.html (WISPR)', 'wi-sun-tag-gone': '13e sun.html (WISPR)', 'wi-sources-release-claim': '13e sources.html (WISPR)', 'tp-sun-help-edited': '13e sun.html (temperature)', 'tp-sun-key-old': '13e sun.html (temperature)', 'tp-sources-proof-claim': '13e sources.html (temperature)', 'tp-sources-date-claim': '13e sources.html (temperature)', 'sr-sun-tag-gone': '13e sun.html (Sun reference)', 'sr-sun-extra': '13e sun.html (Sun reference)', 'sr-sources-edited': '13e sources.html (Sun reference)', 'sr-sources-shortcut-added': '13e sources.html (12b)', 'sr-craft-edited': '13ar', 'sr-globe-pure-edited': '13ar', 'l8-sources-edited': '13e sources.html (V3.1 height)', 'l8-sources-counts-used': '13e sources.html (V3.1 height)', 'mr-moon-legend-edited': '13e moon.html (Mini-RF)', 'mr-moon-scale-old': '13e moon.html (Mini-RF)', 'mr-moon-average-claim': '13e moon.html (Mini-RF)', 'mr-sources-edited': '13e sources.html (Mini-RF)', 'mr-sources-shortcut-moved': '13e sources.html (Mini-RF)', 'mr-sources-lamp-word-old': '13e sources.html (Mini-RF)', 'la-moon-legend-edited': '13e moon.html (LAMP)', 'la-moon-scale-old': '13e moon.html (LAMP)', 'la-sources-edited': '13e sources.html (LAMP)', 'la-sources-shortcut-moved': '13e sources.html (LAMP)', 'le-sources-edited': '13e sources.html (LEND)', 'le-sources-shortcut-moved': '13e sources.html (LEND)', 'sk-sources-edited': '13e sources.html (Sky)', 'sk-sources-datapath-gone': '13e sources.html (Sky)', 'sk-moonlight-edited': '13c', 'nc-index-tab-gone': '13b', 'nc-index-menu-gone': '13b', 'nc-sources-edited': '13e sources.html', 'nc-sources-tab-gone': '13e sources.html', 'nc-sources-id-gone': '13e sources.html', 'nc-sources-shortcut-gone': '13e sources.html', 'ctx-sources-edited': '13e sources.html', 'ctx-sources-dropped': '13e sources.html', 'ctx-sources-moved': '13e sources.html', 'shared-rule-dropped': '13d', 'moon-page-edited': '13e moon.html', 'tl-script-edited': '13g', 'tl-page-edited': '13h', 'tl-page-animals-tab-gone': '13h', 'tides-index-tab-gone': '13b', 'tides-sources-menu-gone': '13e sources.html', 'tides-tl-tab-twice': '13h', 'tides-sources-section-edited': '13e sources.html', 'tides-sources-shortcut-moved': '13e sources.html', 'mh-sources-section-edited': '13e sources.html', 'mh-sources-shortcut-gone': '13e sources.html', 'tl-page-header-edited': '13h',
-  'as-sources-edited': '13e sources.html (assessment card)', 'as-sources-half-reverted': '13e sources.html (assessment card)',
-  'tl-rule-dropped': '13i', 'tl-rule-edited': '13i', 'tl-rule-added': '13i',
-  'sg-index-other-edit': '13aw index.html', 'sg-tab-renamed': '13aw moon.html', 'sg-style-outside-block': '13aw style.css', 'sg-style-inside-block': '13aw style.css', 'sg-sources-claim': '13aw sources.html', 'sg-sources-other-edit': '13aw sources.html', 'sg-signals-page-edited': '13aw signals.html',
-  'sd-signals-shell-edited': '13az signals.html', 'sd-signals-loader-edited': '13az signals.html', 'sd-module-edited': '13az signals-sound.js', 'sd-sources-claim': '13az sources.html', 'sd-sources-shortcut-renamed': '13az sources.html',
-  'sa-signals-shell-edited': '13bc signals.html', 'sa-signals-catalogue-edited': '13bc signals.html', 'sa-signals-loader-edited': '13bc signals.html', 'sa-module-edited': '13bc signals-animals.js', 'sa-sources-claim': '13bc sources.html', 'sa-sources-shortcut-renamed': '13bc sources.html',
-  'se-signals-shell-edited': '13bf signals.html', 'se-signals-catalogue-edited': '13bf signals.html', 'se-signals-loader-edited': '13bf signals.html', 'se-module-edited': '13bf signals-seismic.js', 'se-sources-claim': '13bf sources.html', 'se-sources-shortcut-renamed': '13bf sources.html' };
+  'nc-index-tab-gone': '13c1', 'nc-index-menu-gone': '13c1', 'nc-sources-tab-gone': '13c1', 'nc-sources-id-gone': '13c2', 'nc-sources-shortcut-gone': '13c2', 'ctx-sources-edited': '13c2', 'ctx-sources-dropped': '13c2', 'ctx-sources-moved': '13c2', 'tl-page-animals-tab-gone': '13c1', 'tl-page-header-edited': '13c1', 'as-sources-edited': '13e sources.html (assessment card)', 'as-sources-half-reverted': '13e sources.html (assessment card)' };
 if (BREAK && !(BREAKS[BREAK] && EXPECT[BREAK])) { console.log('FAIL  unknown break ' + BREAK); process.exit(1); }
 
 // ---------- files
@@ -1011,6 +927,8 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
 
   // ===== 13. Earth now is clean (T13 with §A7): baseline = the exact main commit merged into this branch
   if (want(13)) { reset(); const git = a => cp.execFileSync('git', a, { cwd: ROOT, maxBuffer: 64e6, stdio: ['ignore', 'pipe', 'ignore'] }).toString();
+    for (const [id, what, owner] of RETIRED_13) console.log(`RETIRED  ${id}: ${what}. Owner now: ${owner}.`);
+    console.log(`RETIRED  why (all of the above): ${RETIRED_WHY}`);
     // the SIGNALS baseline (SG_MAIN, SG_PARENT): Git only; without it sv() returns the file unchanged and its checks fail closed (13aw, 13ax, 13ay)
     let sgHow = ''; try { git(['cat-file', '-e', SG_MAIN + '^{commit}']); git(['cat-file', '-e', SG_PARENT + '^{commit}']); sgHow = 'git'; } catch (_) { }
     const sgFile = f => git(['show', SG_MAIN + ':' + f]), sgParFile = f => git(['show', SG_PARENT + ':' + f]);
@@ -1124,113 +1042,8 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
     const tabL = '    <a href="animals.html" data-view="animals">Animals</a>\n', menuL = '      <li role="none"><a role="menuitem" href="animals.html" data-page="animals">Animals</a></li>\n', hdr = t => (/<header[\s\S]*?<\/header>/.exec(t) || [''])[0];
     // the Animals guarantees on a page, checked on their own: both links once each, and the header equals BASE_MAIN's except those links
     const animalsHead = (b, base) => { const h0 = hdr(base); return { links: b.split(tabL).length === 2 && b.split(menuL).length === 2, header: h0.length > 200 && unwrapPromise(noTides(hdr(b))).replace(tabL, '').replace(menuL, '') === h0 }; };   // 25 Nov 2026: the Tides lines and the promise wrapper set aside too
-    if (!how) { fail++; failed.push('13a'); console.log(`NOT RUN  13a–13e: main ${BASE_MAIN.slice(0, 7)} is not available (no Git metadata here and no BASE_DIR). The comparisons with main were not made.`); }
+    if (!how) { fail++; failed.push('13a'); console.log(`NOT RUN  13a and the 41 historical scope gates: main ${BASE_MAIN.slice(0, 7)} is not available (no Git metadata here, a shallow clone, or no BASE_DIR). The historical checks were not made; this counts as a failure.`); }
     else { ok(`13a the baseline is main ${BASE_MAIN.slice(0, 7)} (read from ${how === 'dir' ? 'BASE_DIR' : 'Git'})`, true);
-      const mainIdx = mainFile('index.html'), idx = sv('index.html');
-      const strip = t => noTides(t).replace('    <a href="animals.html" data-view="animals">Animals</a>\n', '').replace('      <li role="none"><a role="menuitem" href="animals.html" data-page="animals">Animals</a></li>\n', '').replace(/style\.css\?v=\d+/, 'style.css?v=X');
-      // 13b (24 Nov 2026, Nature context): was 'index.html equals main's except the Animals links and the stylesheet version'. The page now
-      // carries the Nature context release, so it is held byte-for-byte to NC_MAIN, and the Animals guarantees are checked on their own.
-      // 25 Nov 2026 (organic soil): held to SOIL_MAIN instead of NC_MAIN; the Animals guarantees are still checked on their own.
-      // 25 Nov 2026 (Tides navigation): held to TIDES_MAIN; SOIL_MAIN's file plus exactly the two Tides lines and the promise wrapper is TIDES_MAIN's.
-      // 27 Nov 2026 (Sky zoom-out Moon picture): held to SK_MAIN; with its three additions set aside and the old skyscene.js key put back, it is TIDES_MAIN's.
-      if (!soilHow || !tidesHow || !skHow) { fail++; failed.push('13b'); console.log(`NOT RUN  13b: the baseline ${!soilHow ? SOIL_MAIN.slice(0, 7) : !tidesHow ? TIDES_MAIN.slice(0, 7) : SK_MAIN.slice(0, 7)} is not available.`); }
-      else { const tf = tidesFile('index.html'), whole = idx === skFile('index.html') && skIdxOk(idx) && noSkIdx(idx) === tf, step = noKey(unwrapPromise(noTides(tf))) === noKey(soilFile('index.html')) && tf.split(TIDES_TAB).length === 2 && tf.split(TIDES_MENU).length === 2 && tf.includes(PROMISE_SPAN[0]), g = animalsHead(idx, mainIdx);
-        ok(`13b index.html is byte-identical to the file at the Sky zoom-out Moon picture baseline ${SK_MAIN.slice(0, 7)}, which holds the moonlight.js tag, the new skyscene.js key and the Moon's-picture paragraph once each; with those set aside it is the file at the Tides baseline ${TIDES_MAIN.slice(0, 7)}, which is the organic-soil baseline ${SOIL_MAIN.slice(0, 7)}'s plus exactly the Tides tab, the Tides Menu item, the promise wrapper and the stylesheet key; it carries the Animals tab link and menu link once each; and its header equals main ${BASE_MAIN.slice(0, 7)}'s except those links`, whole && step && g.links && g.header, { whole, step, links: g.links, header: g.header }); }
-      const same = ['aircraft.js', 'wind.js', 'nightlights.js', 'dustrgb.js', 'oceanheat.js', 'sky.js', 'arts.js', 'moonlight.js', 'phase1/collector-mac.mjs'];   // 30 Nov 2026: 'craft.js' and 'sunglobe.js' left this list (Sun reference; 13ar)   // 26 Nov 2026: 'moonglobe.js' left this list (Moon height; 13q). 27 Nov 2026: 'skyscene.js' left it (Sky zoom-out Moon picture; 13x)
-      // 25 Nov 2026 (organic soil): 'layers.js' and 'phase1/bare-earth-ui.test.cjs' left this list; the soil release adds one Layers row and
-      // the Bare Earth suite counts it. Both are held to SOIL_MAIN below; the other 13 files stay on BASE_MAIN.
-      const SOIL_SAME = ['layers.js', 'phase1/bare-earth-ui.test.cjs'];
-      // 23 Nov 2026 (hub-to-main alignment, Chad's decision G-a): 'phase1/worker.js' left this list. Main's hub file is now the DEPLOYED hub
-      // (0.6.24), which is not the file at this suite's pinned baseline and never will be again. The hub is protected instead by
-      // phase1/hub-alignment.test.mjs, which holds phase1/worker.js to the recorded deployed hash (phase1/DEPLOYED-HUB.json).
-      // Every other file in this list, and checks 13a, 13b, 13d and 13e, are unchanged.
-      // 24 Nov 2026 (baseline repair): 'timeline.js' left this list, 'timeline.html' left 13e, and 13d no longer judges the stylesheet's
-      // body.tl lines. The Timeline releases of 23 and 24 Nov changed all three, as they should. They are held to main at TL_MAIN by
-      // 13f to 13i below, so each is still compared with a pinned commit; only the commit differs. Nothing else moved off BASE_MAIN.
-      // 24 Nov 2026 (Nature context): 'app.js' left this list. It is held to NC_MAIN by 13k. The other 15 files stay on BASE_MAIN.
-      const diff = same.filter(f => { try { return mainFile(f) !== served(f); } catch (_) { return true; } });
-      const soilDiff = soilHow ? SOIL_SAME.filter(f => { try { return soilFile(f) !== served(f); } catch (_) { return true; } }) : SOIL_SAME.map(f => f + ' (baseline not available)');
-      ok(`13c Earth now's scripts and the collector are byte-identical to main; the Layers panel and the Bare Earth suite are byte-identical to the organic-soil baseline ${SOIL_MAIN.slice(0, 7)} (the hub: see phase1/hub-alignment.test.mjs; timeline.js: 13g; app.js: 13k; moonglobe.js: 13q; skyscene.js: 13x; craft.js and sunglobe.js: 13ar)`, same.length === 9 && !same.includes('app.js') && !same.includes('moonglobe.js') && !same.includes('skyscene.js') && !same.includes('craft.js') && !same.includes('sunglobe.js') && same.includes('moonlight.js') && diff.length === 0 && soilDiff.length === 0, diff.concat(soilDiff));
-      if (ncHow) ok(`13k app.js is byte-identical to the file at the Nature context baseline ${NC_MAIN.slice(0, 7)}`, served('app.js') === ncFile('app.js'));
-      else { fail++; failed.push('13k'); console.log(`NOT RUN  13k: the Nature context baseline ${NC_MAIN.slice(0, 7)} is not available.`); }
-      // 30 Nov 2026 (Sun reference): craft.js and sunglobe.js held to SR_MAIN; craft.js with its one export set aside is main's; sunglobe.js's pure block is main's
-      if (!srHow) { fail++; failed.push('13ar'); console.log(`NOT RUN  13ar: the Sun reference baseline ${SR_MAIN.slice(0, 7)} is not available.`); }
-      else { const c = served('craft.js'), g = served('sunglobe.js');
-        ok(`13ar craft.js and sunglobe.js are byte-identical to the files at the Sun reference baseline ${SR_MAIN.slice(0, 7)}; craft.js with its one read-only export (craftXY) set aside is main's; sunglobe.js's pure block (sunB0, toDisc, seen, fitDisc, buildTexture and the TICK_MS and PLAIN lines, which the Tides builder reads) is main's`,
-          c === srFile('craft.js') && once(c, SR_CRAFT) && c.replace(SR_CRAFT, '') === mainFile('craft.js') && g === srFile('sunglobe.js') && SR_PURE(g) !== null && SR_PURE(g) === SR_PURE(mainFile('sunglobe.js'))); }
-      const css = sv('style.css'), mainCss = mainFile('style.css').split('\n'), cur = new Set(css.split('\n')), isTl = l => /body\.tl/.test(l);
-      const gone = mainCss.filter(l => !cur.has(l) && !isTl(l)); ok('13d the shared stylesheet is NOT identical to main: every main line is kept except the header rules changed for five tabs (at most 4 lines, listed on failure); the Animals rules are added (the Timeline\'s body.tl lines: 13i)', gone.length <= 4 && gone.every(l => /\.top \.promise|\.tabs a|\.top\{padding/.test(l)) && css.length > mainCss.join('\n').length, gone);
-      if (skHow) ok(`13x skyscene.js is byte-identical to the file at the Sky zoom-out Moon picture baseline ${SK_MAIN.slice(0, 7)}`, served('skyscene.js') === skFile('skyscene.js'));
-      else { fail++; failed.push('13x'); console.log(`NOT RUN  13x: the Sky zoom-out Moon picture baseline ${SK_MAIN.slice(0, 7)} is not available.`); }
-      // 30 Nov 2026 (12b): held to LP_MAIN; with its click-hook region put back it is L8_MAIN's, then as before down to MH_MAIN
-      if (mhHow && l8How && lpHow) { const g0 = served('moonglobe.js'), g = noLpGlobe(g0); ok(`13q moonglobe.js is byte-identical to the file at the Moon 12b baseline ${LP_MAIN.slice(0, 7)}, which holds the ordered click dispatcher (exact-true consumption, isolated subscriber errors, subscriber count) in its one click-hook region and no single handler; with that region put back it is byte-identical to the file at the Moon height V3.1 baseline ${L8_MAIN.slice(0, 7)}, which holds its one maxTex hook line exactly once; with that line removed it is byte-identical to the file at the Moon height baseline ${MH_MAIN.slice(0, 7)}`, g0 === lpFile('moonglobe.js') && lpGlobeOk(g0) && g === l8File('moonglobe.js') && g.split(L8_GLOBE).length === 2 && g.replace(L8_GLOBE, '') === mhFile('moonglobe.js')); }
-      else { fail++; failed.push('13q'); console.log(`NOT RUN  13q: the Moon height baseline ${(!mhHow ? MH_MAIN : !l8How ? L8_MAIN : LP_MAIN).slice(0, 7)} is not available.`); }
-      { const sP = sv('moon.html');
-        if (!lpHow || !l8How) { fail++; failed.push('13e moon.html (12b)'); console.log(`NOT RUN  13e moon.html (12b): the baseline ${(lpHow ? L8_MAIN : LP_MAIN).slice(0, 7)} is not available.`); }
-        else ok(`13e moon.html (12b) is byte-identical to the file at the Moon 12b baseline ${LP_MAIN.slice(0, 7)}, which holds its control block (with the not-footprint, outline-for-legibility and consistency-not-accuracy wording), help-line span, two Sources lines (unresolved label convention, the one-orbit June finding), the moonpts.js tag and two Details links exactly once each, and the two new keys, not the old ones`, sP === lpFile('moon.html') && lolaptsOk(sP)); }
-      { const s8 = noLolapts(sv('moon.html'));
-        if (!l8How || !mrHow) { fail++; failed.push('13e moon.html (V3.1 height)'); console.log(`NOT RUN  13e moon.html (V3.1 height): the baseline ${(l8How ? MR_MAIN : L8_MAIN).slice(0, 7)} is not available.`); }
-        else ok(`13e moon.html (V3.1 height), with the 12b additions set aside and the two keys put back, is byte-identical to the file at the Moon height V3.1 baseline ${L8_MAIN.slice(0, 7)}, which holds its new legend description (V3.1, 0.125° cells, a finer grid is not a measure of accuracy) and Height source line (LDEM_16_FLOAT V3.1; withholding not re-examined for V3.1) exactly once each and the two new keys, not the old ones`, s8 === l8File('moon.html') && lola8Ok(s8)); }
-      { const bM = noLola8(noLolapts(sv('moon.html'))), bL = noMinirf(bM), bR = noLamp(bL), b = noRound(bR); if (!mhHow) { fail++; failed.push('13e moon.html (height)'); console.log(`NOT RUN  13e moon.html (height): the baseline ${MH_MAIN.slice(0, 7)} is not available.`); }
-        else if (!dvHow) { fail++; failed.push('13e moon.html (temperature)'); console.log(`NOT RUN  13e moon.html (temperature): the baseline ${DV_MAIN.slice(0, 7)} is not available.`); }
-        else if (!lrHow) { fail++; failed.push('13e moon.html (LROC)'); console.log(`NOT RUN  13e moon.html (LROC): the baseline ${LR_MAIN.slice(0, 7)} is not available.`); }
-        else if (!crHow) { fail++; failed.push('13e moon.html (CRaTER)'); console.log(`NOT RUN  13e moon.html (CRaTER): the baseline ${CR_MAIN.slice(0, 7)} is not available.`); }
-        else if (!leHow) { fail++; failed.push('13e moon.html (LEND)'); console.log(`NOT RUN  13e moon.html (LEND): the baseline ${LE_MAIN.slice(0, 7)} is not available.`); }
-        else if (!rdHow) { fail++; failed.push('13e moon.html (LEND rounding)'); console.log(`NOT RUN  13e moon.html (LEND rounding): the baseline ${RD_MAIN.slice(0, 7)} is not available.`); }
-        else if (!laHow) { fail++; failed.push('13e moon.html (LAMP)'); console.log(`NOT RUN  13e moon.html (LAMP): the baseline ${LA_MAIN.slice(0, 7)} is not available.`); }
-        else if (!mrHow) { fail++; failed.push('13e moon.html (Mini-RF)'); console.log(`NOT RUN  13e moon.html (Mini-RF): the baseline ${MR_MAIN.slice(0, 7)} is not available.`); }
-        else { ok(`13e moon.html (Mini-RF) is byte-identical to the file at the Moon radar CPR baseline ${MR_MAIN.slice(0, 7)}, which holds its three buttons, legend and readout (fixed 0.25-0.85 scale, not an ice map, not a known average over time), help-line span and Sources line exactly once each, two Details links and the two new keys`, bM === mrFile('moon.html') && minirfOk(bM));
-          ok(`13e moon.html (LAMP), with the radar CPR additions set aside and the two LAMP keys put back, is byte-identical to the file at the Moon far-UV albedo baseline ${LA_MAIN.slice(0, 7)}, which holds its three buttons, legend and readout (fixed 0.020-0.060 scale, no ice, frost or water), help-line span and Sources line exactly once each, two Details links and the two new keys`, bL === laFile('moon.html') && lampOk(bL));
-          ok(`13e moon.html (LEND rounding), with the far-UV albedo additions set aside and the two old keys put back, is byte-identical to the file at the LEND readout-rounding baseline ${RD_MAIN.slice(0, 7)}, which holds its new moonsci.js key exactly once and not the old one`, bR === rdFile('moon.html') && roundOk(bR));
-          ok(`13e moon.html (LEND) is byte-identical to the file at the Moon neutron-record baseline ${LE_MAIN.slice(0, 7)}, which holds its three buttons, legend and readout, help-line span and Sources line (with its Details link) exactly once each and the two new script and stylesheet keys`, b === leFile('moon.html') && lendOk(b));
-          const b0 = noLend(b); ok(`13e moon.html (CRaTER), with the Moon neutron-record additions set aside and the two old keys put back, is byte-identical to the file at the Moon CRaTER baseline ${CR_MAIN.slice(0, 7)}, which holds its stylesheet link, control row and chart panel, Sources line and script tag exactly once each`, b0 === crFile('moon.html') && craterOk(b0)); }
-        { const b = noCrater(noLend(noRound(noLamp(noMinirf(noLola8(noLolapts(sv('moon.html')))))))); if (mhHow && dvHow && lrHow && crHow && leHow && rdHow && laHow && mrHow) ok(`13e moon.html with the LEND rounding key put back and the Moon neutron-record and CRaTER additions set aside is byte-identical to the file at the Moon LROC baseline ${LR_MAIN.slice(0, 7)}, which holds each of its six additions exactly once; with them set aside it is the Moon temperature baseline ${DV_MAIN.slice(0, 7)}, which holds each temperature and height addition exactly once; with the temperature additions set aside it is the Moon height baseline ${MH_MAIN.slice(0, 7)}`,
-          b === lrFile('moon.html') && lrocOk(b) && noLroc(b) === dvFile('moon.html') && tempOk(noLroc(b)) && heightOk(noLroc(b)) && noTemp(noLroc(b)) === mhFile('moon.html')); } }
-      if (!wiHow) { fail++; failed.push('13e sun.html (WISPR)'); console.log(`NOT RUN  13e sun.html (WISPR): the baseline ${WI_MAIN.slice(0, 7)} is not available.`); }
-      else { const w0 = sv('sun.html'); ok(`13e sun.html (WISPR) is byte-identical to the file at the Sun additions C baseline ${WI_MAIN.slice(0, 7)}, which holds one What Parker saw section (processed, background-subtracted; fixed dated view; not a measurement, temperature map or globe; current-release match not verified; credit), one Sources line, the wisprstill.js tag and the new sunref.css key, and never says latest`, w0 === wiFile('sun.html') && wiSunOk(w0)); }
-      if (!tpHow) { fail++; failed.push('13e sun.html (temperature)'); console.log(`NOT RUN  13e sun.html (temperature): the baseline ${TP_MAIN.slice(0, 7)} is not available.`); }
-      else { const t0 = noWiSun(sv('sun.html')); ok(`13e sun.html (temperature), with the WISPR additions set aside and the old sunref.css key put back, is byte-identical to the file at the Sun additions A baseline ${TP_MAIN.slice(0, 7)}, which holds the radial proton temperature help sentence (published hourly value; averaging rule and conversion not stated) and the temperature partial-hour clause exactly once each and the two new keys (parkerdata.js, sunref.css), not the old ones`, t0 === tpFile('sun.html') && tpSunOk(t0)); }
-      if (!srHow) { fail++; failed.push('13e sun.html (Sun reference)'); console.log(`NOT RUN  13e sun.html (Sun reference): the baseline ${SR_MAIN.slice(0, 7)} is not available.`); }
-      else { const t = noTpSun(noWiSun(sv('sun.html'))); ok(`13e sun.html (Sun reference) is byte-identical to the file at the Sun reference baseline ${SR_MAIN.slice(0, 7)}, which holds its stylesheet link, picture choice, Reset button, reference help paragraph (not calibrated brightness; viewing convention, not a surface or temperature map; gaps drawn plain), the Recent lead-in, the What Parker measured section (gap rows through 13:00, values resume 14:00; partial hour from sampled records; no value on a current position), two Sources lines with their credits, two script tags and the new sunglobe.js key exactly once each`, t === srFile('sun.html') && sunRefOk(t)); }
-      for (const pg of ['moon.html', 'sun.html']) { const a = mainFile(pg), b = pg === 'moon.html' ? noHeight(noTemp(noLroc(noCrater(noLend(noRound(noLamp(noMinirf(noLola8(pg === 'moon.html' ? noLolapts(sv(pg)) : sv(pg)))))))))) : noSrSun(noTpSun(noWiSun(sv(pg))));  /* 30 Nov 2026: sun.html with the Sun additions A and Sun reference additions set aside (13e sun.html (Sun reference) above) */ const sec = /  <h2 id="animals">[\s\S]*?(?=  <h2 id="search">)/, rel = false;      // 24 Nov 2026: sources.html left this loop for the check below (Nature context)
-        ok(`13e ${pg} equals main's except the Animals links and the stylesheet version${pg === 'moon.html' ? ' (and the Moon height additions, set aside)' : ''}${rel ? ', and (release) the one added Animals section with its shortcut in the Sections list, which names all six sources and the omitted Low class and never says private preview' : ''}`, strip(rel ? b.replace(sec, '').replace(' · <a href="#animals">Animals</a>', '') : b) === a.replace(/style\.css\?v=\d+/, 'style.css?v=X') && (!rel || (sec.test(b) && b.split(' · <a href="#animals">Animals</a> · <a href="#search">Search</a>').length === 2 && ['10.5441/001/1.f3550b4f', '10.5281/zenodo.5575189', 'ptt id 98364', '10.5441/001/1.3hp3s250', '10.5061/dryad.vx0k6djp7', '10.5066/P1ETBSYE', 'Low-use class'].every(x => b.includes(x)) && !/private preview/i.test(b)))); }
-      if (!mhHow) { fail++; failed.push('13e sources.html (height)'); console.log(`NOT RUN  13e sources.html (height): the baseline ${MH_MAIN.slice(0, 7)} is not available.`); }
-      else if (!dvHow) { fail++; failed.push('13e sources.html (temperature)'); console.log(`NOT RUN  13e sources.html (temperature): the baseline ${DV_MAIN.slice(0, 7)} is not available.`); }
-      else if (!lrHow) { fail++; failed.push('13e sources.html (LROC)'); console.log(`NOT RUN  13e sources.html (LROC): the baseline ${LR_MAIN.slice(0, 7)} is not available.`); }
-      else if (!skHow) { fail++; failed.push('13e sources.html (Sky)'); console.log(`NOT RUN  13e sources.html (Sky): the baseline ${SK_MAIN.slice(0, 7)} is not available.`); }
-      else if (!crHow) { fail++; failed.push('13e sources.html (CRaTER)'); console.log(`NOT RUN  13e sources.html (CRaTER): the baseline ${CR_MAIN.slice(0, 7)} is not available.`); }
-      else if (!leHow) { fail++; failed.push('13e sources.html (LEND)'); console.log(`NOT RUN  13e sources.html (LEND): the baseline ${LE_MAIN.slice(0, 7)} is not available.`); }
-      else if (!laHow) { fail++; failed.push('13e sources.html (LAMP)'); console.log(`NOT RUN  13e sources.html (LAMP): the baseline ${LA_MAIN.slice(0, 7)} is not available.`); }
-      else if (!mrHow) { fail++; failed.push('13e sources.html (Mini-RF)'); console.log(`NOT RUN  13e sources.html (Mini-RF): the baseline ${MR_MAIN.slice(0, 7)} is not available.`); }
-      else { ok('13e sources.html (assessment card) carries the reviewed assessment-card Sources change exactly once: the "What it is not" paragraph\'s new conservation sentence and the "Conservation assessments (five cards)" paragraph before "Not available yet", and neither main line it replaces', asSrcOk(served('sources.html')));
-        const sW0 = noAsSrc(sv('sources.html')), sS0 = noWiSrc(sW0), sS = noTpSrc(sS0), sP = noSrSrc(sS), s8 = noLpSrc(sP);   // 30 Nov 2026: the WISPR section (Sun additions C), then the temperature additions (A), then the Sun reference sections set aside
-        if (!wiHow) { fail++; failed.push('13e sources.html (WISPR)'); console.log(`NOT RUN  13e sources.html (WISPR): the baseline ${WI_MAIN.slice(0, 7)} is not available.`); }
-        else ok(`13e sources.html (WISPR) is byte-identical to the file at the Sun additions C baseline ${WI_MAIN.slice(0, 7)}, which holds one What Parker saw section after What Parker measured's and before Tides', with the pinned file hash, the provider's L3 processing, the current-release-not-verified and not-latest wording and the credit`, sW0 === wiFile('sources.html') && wiSrcOk(sW0));
-        if (!tpHow) { fail++; failed.push('13e sources.html (temperature)'); console.log(`NOT RUN  13e sources.html (temperature): the baseline ${TP_MAIN.slice(0, 7)} is not available.`); }
-        else ok(`13e sources.html (temperature) is byte-identical to the file at the Sun additions A baseline ${TP_MAIN.slice(0, 7)}, which holds the four-chart wording, the published-hourly-values sentence, the temperature partial-hour sentence and one Radial proton temperature paragraph (not the Sun's surface or corona or the spacecraft; constant and record selection not stated; consistent with averaging, not proof; same gaps), and no 'Temperature is not shown'`, sS0 === tpFile('sources.html') && tpSrcOk(sS0));   // 30 Nov 2026: the Sun reference sections set aside first
-        if (!srHow) { fail++; failed.push('13e sources.html (Sun reference)'); console.log(`NOT RUN  13e sources.html (Sun reference): the baseline ${SR_MAIN.slice(0, 7)} is not available.`); }
-        else ok(`13e sources.html (Sun reference) is byte-identical to the file at the Sun reference baseline ${SR_MAIN.slice(0, 7)}, which holds one Sun reference section and one What Parker measured section after the Sun globe's and before Tides', with no shortcut, the adopted-sphere, viewing-convention, not-calibrated, inclusive-gap, resume-at-14:00 and sampled-partial-hour wording and both credits`, sS === srFile('sources.html') && sunRefSourcesOk(sS));
-        if (!lpHow || !l8How) { fail++; failed.push('13e sources.html (12b)'); console.log(`NOT RUN  13e sources.html (12b): the baseline ${(lpHow ? L8_MAIN : LP_MAIN).slice(0, 7)} is not available.`); }
-        else ok(`13e sources.html (12b) is byte-identical to the file at the Moon 12b baseline ${LP_MAIN.slice(0, 7)}, which holds one Moon laser returns section after Moon radar CPR's and before the Sun globe's, with the not-footprint, no-strip-width, consistency-not-accuracy, fixed-comparison-date, unresolved-endpoint, one-orbit, 131-set, unverified-device and asynchronous-cleanup wording and the file hash, and its shortcut after Moon radar CPR's`, sP === lpFile('sources.html') && lolaptsSourcesOk(sP));
-        if (!l8How) { fail++; failed.push('13e sources.html (V3.1 height)'); console.log(`NOT RUN  13e sources.html (V3.1 height): the baseline ${L8_MAIN.slice(0, 7)} is not available.`); }
-        else ok(`13e sources.html (V3.1 height), with the Moon laser returns section and shortcut set aside, is byte-identical to the file at the Moon height V3.1 baseline ${L8_MAIN.slice(0, 7)}, which holds one Moon height section (before Moon temperature's) naming LDEM_16_FLOAT V3.1, the not-accuracy, unused-counts, not-more-accurate and not-re-examined wording, the source hash and both file sizes`, s8 === l8File('sources.html') && lola8SourcesOk(s8));
-        const slM = noL8Src(s8), slL = noMrSrc(slM), sl0 = noLaSrc(slL), sc0 = noLeSrc(sl0), sb0 = noCrSrc(sc0), sb = noSkySrc(sb0), sd = noLrocSources(sb);
-        ok(`13e sources.html (Mini-RF) is byte-identical to the file at the Moon radar CPR baseline ${MR_MAIN.slice(0, 7)}, which holds one Moon radar CPR section after Moon far-UV albedo's and before the Sun globe section, with the not-an-ice-map, provenance, attribution, clipping and position wording, the DOI and both hashes, its shortcut after Moon far-UV albedo's, and the carried LAMP wording ("included in") once`, slM === mrFile('sources.html') && minirfSourcesOk(slM));
-        ok(`13e sources.html (LAMP), with the Moon radar CPR additions set aside and the carried LAMP wording put back, is byte-identical to the file at the Moon far-UV albedo baseline ${LA_MAIN.slice(0, 7)}, which holds one Moon far-UV albedo section after Moon neutron record's and before the Sun globe section, with the photograph, model-dependence, error-bar, 8-of-16, outlier, clipping and registration wording, the DOI and both hashes, and its shortcut after Moon neutron record's`, slL === laFile('sources.html') && lampSourcesOk(slL));
-        ok(`13e sources.html (LEND), with the Moon far-UV albedo additions set aside, is byte-identical to the file at the Moon neutron-record baseline ${LE_MAIN.slice(0, 7)}, which holds one Moon neutron record section after Moon event counts' and before the Sun globe section, with the unresolved-field, conditional-estimate and display-policy wording and both hashes, and its shortcut after Moon event counts'`, sl0 === leFile('sources.html') && lendSourcesOk(sl0));
-        ok(`13e sources.html (CRaTER), with the Moon neutron-record additions set aside, is byte-identical to the file at the Moon CRaTER baseline ${CR_MAIN.slice(0, 7)}, which holds one Moon event-count section before the Sun globe section, with the benchmark qualification, and its shortcut after Moon detailed site's`, sc0 === crFile('sources.html') && craterSourcesOk(sc0));
-        ok(`13e sources.html (Sky), with the Moon CRaTER additions set aside, is byte-identical to the file at the Sky zoom-out Moon picture baseline ${SK_MAIN.slice(0, 7)}, which holds one "The Moon's picture." paragraph in the Sky zoom-out section and the two added Data path sentences once each`, sb0 === skFile('sources.html') && skySrcOk(sb0));
-        ok(`13e sources.html with the Sky zoom-out Moon picture additions set aside is byte-identical to the file at the Moon LROC baseline ${LR_MAIN.slice(0, 7)}, which holds one Moon detailed-site section before the Sun globe section, its shortcut after Moon temperature's, and the two corrected lighting sentences; with those set aside it is the Moon temperature baseline ${DV_MAIN.slice(0, 7)}, which holds one Moon temperature section and its shortcut; with those set aside it is the Moon height baseline ${MH_MAIN.slice(0, 7)}, which holds one Moon height section before the Sun globe section and one shortcut before Tides'`,
-        sb === lrFile('sources.html') && lrocSourcesOk(sb) && sd === dvFile('sources.html') && tempSourcesOk(sd) && noTempSources(sd) === mhFile('sources.html') && heightSourcesOk(noTempSources(sd))); }
-      // 13e sources.html (24 Nov 2026, Nature context): byte-identical to NC_MAIN, plus every Animals guarantee the old check made, on its own
-      { const b = sv('sources.html'), sec = /  <h2 id="animals">[\s\S]*?(?=  <h2 id="search">)/;
-        if (!ncHow || !soilHow || !tidesHow) { fail++; failed.push('13e sources.html'); console.log(`NOT RUN  13e sources.html: the baseline ${!soilHow ? SOIL_MAIN.slice(0, 7) : !tidesHow ? TIDES_MAIN.slice(0, 7) : NC_MAIN.slice(0, 7)} is not available.`); }
-        else { // 25 Nov 2026 (organic soil): byte-identical to the file at SOIL_MAIN, which already holds the reviewed zebra block (C1a). The
-          // block is still checked on its own: present once, on the line after the zebra's source paragraph. Animals guarantees as before.
-          const bl = b.split('\n'), at = bl.findIndex(l => l.startsWith('  <p><b>Plains zebra, collar Z3866')), ctxOk = at >= 0 && bl[at + 1] === CTX_SOURCES && b.split(CTX_SOURCES).length === 2;
-          const tsf = tidesFile('sources.html'), whole = noHeightSources(noTempSources(noLrocSources(noSkySrc(noCrSrc(noLeSrc(noLaSrc(noMrSrc(noL8Src(noLpSrc(noSrSrc(noAsSrc(b)))))))))))) === tsf && tidesSourcesOk(tsf) && noKey(noTidesSources(noTides(tsf))) === noKey(soilFile('sources.html')) && tsf.split(TIDES_TAB).length === 2 && tsf.split(TIDES_MENU).length === 2, g = animalsHead(b, mainFile('sources.html')), section = sec.test(b), shortcut = b.split(' · <a href="#animals">Animals</a> · <a href="#search">Search</a>').length === 2,
-            ids = ['10.5441/001/1.f3550b4f', '10.5281/zenodo.5575189', 'ptt id 98364', '10.5441/001/1.3hp3s250', '10.5061/dryad.vx0k6djp7', '10.5066/P1ETBSYE', 'Low-use class'].filter(x => !b.includes(x)), noPreview = !/private preview/i.test(b);
-          ok(`13e sources.html, with the Moon height section and shortcut set aside, is byte-identical to the file at the Tides baseline ${TIDES_MAIN.slice(0, 7)}, which is the organic-soil baseline ${SOIL_MAIN.slice(0, 7)}'s plus exactly the Tides tab, the Menu item, the stylesheet key, one Tides section before Animals and its one shortcut; the reviewed zebra land-context block is present once, after the zebra's source paragraph; it carries the Animals tab link and menu link once each and main ${BASE_MAIN.slice(0, 7)}'s header except those links; its Animals section, its one shortcut in the Sections list, all six sources and the omitted Low class are present; it never says private preview`, whole && ctxOk && g.links && g.header && section && shortcut && ids.length === 0 && noPreview, { whole, ctxOk, links: g.links, header: g.header, section, shortcut, missing: ids, noPreview }); } }
       // 13j (24 Nov 2026, Nature context): NC_MAIN descends from NC_PARENT and changed no production file but the three above
       { let names = null; try { git(['merge-base', '--is-ancestor', NC_PARENT, NC_MAIN]); names = git(['diff', '--name-only', NC_PARENT, NC_MAIN]).split('\n').filter(Boolean); } catch (_) { }
         if (!names) { fail++; failed.push('13j'); console.log(`NOT RUN  13j: ${NC_PARENT.slice(0, 7)}..${NC_MAIN.slice(0, 7)} cannot be read from Git (or ${NC_PARENT.slice(0, 7)} is not an ancestor). The scope check was not made.`); }
@@ -1455,16 +1268,6 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
         } catch (_) { }
         if (ok13av === null) { fail++; failed.push('13av'); console.log('NOT RUN  13av: the maintenance commit after WI_MAIN could not be read from Git.'); }
         else ok('13av the Animals-suite maintenance after the Sun additions C payload changes only this suite, on top of WI_MAIN (before it is committed: the working tree differs from WI_MAIN in this suite only)', ok13av, info); }
-      // 13aw (1 Dec 2026, SIGNALS section 3): the Signals files, the seven pages and style.css are byte-identical to SG_MAIN; on each page the tab,
-      // the Menu line and the new key occur exactly once; style.css has exactly one SIGNALS-NAV block; sources.html has exactly one Signals
-      // section (with its key statements) and one shortcut; and with those additions set aside each file is SG_PARENT's (main's) exactly.
-      if (!sgHow) { fail++; failed.push('13aw'); console.log(`NOT RUN  13aw: the baseline ${SG_MAIN.slice(0, 7)} or ${SG_PARENT.slice(0, 7)} is not available.`); }
-      else { for (const f of SG_OWN) ok(`13aw ${f} is byte-identical to the file at the SIGNALS baseline ${SG_MAIN.slice(0, 7)} (section-4, section-5 and section-6 additions set aside)`, sdOff(f, saOff(f, seOff(f, served(f)))) === sgFile(f));
-        for (const f of [...SG_PAGES, 'style.css']) { const b = sdOff(f, saOff(f, seOff(f, served(f)))), s0 = sgFile(f), parts = f === 'style.css' ? once(b, SG_CSS)
-            : b.split(SG_TAB).length === 2 && b.split(SG_MENU).length === 2 && b.split(SG_KEY).length === 2 && (f !== 'sources.html' || (once(b, SG_SRC) && b.split(SG_SHORT).length === 2
-              && ['NOAA National Data Buoy Center, station 41025', 'c540e00cedc1e324094c19afdd64aa0c867861827eb8c645c69a4ca6c78e9563', 'not zero wave activity', 'never filled in', 'Computed by Mother Earth, not by NDBC', 'the cause of the difference is not established', 'no endorsement by NOAA is implied', '1fb5fd1bf36798847e1e41c5eebbac3c90456a87c360974c972cb7fb390ab6bb'].every(x => (b.match(SG_SRC) || [''])[0].includes(x))
-              && b.indexOf('<h2 id="animals">') < b.indexOf('<h2 id="signals-swell">') && b.indexOf('<h2 id="signals-swell">') < b.indexOf('<h2 id="search">')));
-          ok(`13aw ${f} is byte-identical to the file at the SIGNALS baseline ${SG_MAIN.slice(0, 7)}; it carries the Signals additions exactly once each; with them set aside it is main ${SG_PARENT.slice(0, 7)}'s exactly`, b === s0 && parts && sgOff(f, s0) === sgParFile(f), { same: b === s0, parts, rest: sgOff(f, s0) === sgParFile(f) }); } }
       // 13ax (1 Dec 2026, SIGNALS section 3): SG_MAIN descends from SG_PARENT and its changed paths are EXACTLY the literal SG_FILES
       { let names = null; try { git(['merge-base', '--is-ancestor', SG_PARENT, SG_MAIN]); names = git(['diff', '--name-only', SG_PARENT, SG_MAIN]).split('\n').filter(Boolean); } catch (_) { }
         if (!names) { fail++; failed.push('13ax'); console.log(`NOT RUN  13ax: ${SG_PARENT}..${SG_MAIN} cannot be read from Git (or ${SG_PARENT} is not an ancestor). The scope check was not made.`); }
@@ -1480,19 +1283,6 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
         } catch (_) { }
         if (ok13ay === null) { fail++; failed.push('13ay'); console.log('NOT RUN  13ay: the maintenance commit after SG_MAIN could not be read from Git.'); }
         else ok('13ay the Animals-suite maintenance after the SIGNALS payload changes only this suite, on top of SG_MAIN (before it is committed: the working tree differs from SG_MAIN in this suite only)', ok13ay, info); }
-      // 13az (1 Dec 2026, SIGNALS section 4): the section-4 files and signals.html/sources.html are byte-identical to SD_MAIN; each page carries
-      // its section-4 additions exactly once (sources.html: the section after ocean swell and before Search, with its key statements); and with
-      // them set aside each page is SD_PARENT's (main's) exactly.
-      if (!sdHow) { fail++; failed.push('13az'); console.log(`NOT RUN  13az: the baseline ${SD_MAIN.slice(0, 7)} or ${SD_PARENT.slice(0, 7)} is not available.`); }
-      else { const rawSd = f => cp.execFileSync('git', ['show', SD_MAIN + ':' + f], { cwd: ROOT, maxBuffer: 64e6, stdio: ['ignore', 'pipe', 'ignore'] });
-        for (const f of SD_OWN) ok(`13az ${f} is byte-identical to the file at the SIGNALS section 4 baseline ${SD_MAIN.slice(0, 7)}`, /\.(flac|png)$/.test(f) ? fs.readFileSync(path.join(ROOT, f)).equals(rawSd(f)) : served(f) === sdFile(f));
-        for (const f of ['signals.html', 'sources.html']) { const b = saOff(f, seOff(f, served(f))), s0 = sdFile(f);   // section-5 and section-6 additions set aside (2 Dec 2026)
-          const parts = f === 'signals.html' ? b.split(SD_CAT_NEW).length === 2 && once(b, SD_SHELL) && once(b, SD_LOADER)
-            : once(b, SD_SRC) && b.split(SD_SHORT).length === 2 && ['NRS11_20201115_111523.flac', '788375681c1cbedec8b4c75f25f9a354cbb3beb337e9e402160b209ee2de608e', 'absolute UTC accuracy is not established',
-              'Above 435 Hz no provider value was compared', 'Data include Navy redactions', 'their source is not identified', 'no restrictions placed upon their use', 'This is not a Creative Commons licence',
-              '1903d76800cb0c4e62beb7d4dc0a9ca9c5963a8cd611a3f5901ca117a07cd1fc', '40d91b495ded2216da7bff8b7a730d41cfb3871c06ab82409d8f2a6d86f8ab0f'].every(x => (b.match(SD_SRC) || [''])[0].includes(x))
-              && b.indexOf('<h2 id="signals-swell">') < b.indexOf('<h2 id="signals-sound">') && b.indexOf('<h2 id="signals-sound">') < b.indexOf('<h2 id="search">');
-          ok(`13az ${f} is byte-identical to the file at the SIGNALS section 4 baseline ${SD_MAIN.slice(0, 7)}; it carries the section-4 additions exactly once each; with them set aside it is main ${SD_PARENT.slice(0, 7)}'s exactly`, b === s0 && parts && sdOff(f, s0) === sdParFile(f), { same: b === s0, parts, rest: sdOff(f, s0) === sdParFile(f) }); } }
       // 13ba (1 Dec 2026, SIGNALS section 4): SD_MAIN descends from SD_PARENT and its changed paths are EXACTLY the literal SD_FILES; no other page or script
       { let names = null; try { git(['merge-base', '--is-ancestor', SD_PARENT, SD_MAIN]); names = git(['diff', '--name-only', SD_PARENT, SD_MAIN]).split('\n').filter(Boolean); } catch (_) { }
         if (!names) { fail++; failed.push('13ba'); console.log(`NOT RUN  13ba: ${SD_PARENT}..${SD_MAIN} cannot be read from Git (or ${SD_PARENT} is not an ancestor). The scope check was not made.`); }
@@ -1508,19 +1298,6 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
         } catch (_) { }
         if (ok13bb === null) { fail++; failed.push('13bb'); console.log('NOT RUN  13bb: the maintenance commit after SD_MAIN could not be read from Git.'); }
         else ok('13bb the Animals-suite maintenance after the SIGNALS section 4 payload changes only this suite, on top of SD_MAIN (before it is committed: the working tree differs from SD_MAIN in this suite only)', ok13bb, info); }
-      // 13bc (2 Dec 2026, SIGNALS section 5): the section-5 files and signals.html/sources.html are byte-identical to SA_MAIN; each page carries
-      // its section-5 additions exactly once (sources.html: the section after underwater sound and before Search, with its key statements and
-      // every derivative's sha256); and with them set aside each page is SA_PARENT's (main's) exactly.
-      if (!saHow) { fail++; failed.push('13bc'); console.log(`NOT RUN  13bc: the baseline ${SA_MAIN.slice(0, 7)} or ${SA_PARENT.slice(0, 7)} is not available.`); }
-      else { const rawSa = f => cp.execFileSync('git', ['show', SA_MAIN + ':' + f], { cwd: ROOT, maxBuffer: 64e6, stdio: ['ignore', 'pipe', 'ignore'] });
-        for (const f of SA_OWN) ok(`13bc ${f} is byte-identical to the file at the SIGNALS section 5 baseline ${SA_MAIN.slice(0, 7)}`, /\.(flac|png)$/.test(f) ? fs.readFileSync(path.join(ROOT, f)).equals(rawSa(f)) : served(f) === saFile(f));
-        for (const f of ['signals.html', 'sources.html']) { const b = seOff(f, served(f)), s0 = saFile(f), sec = (b.match(SA_SRC) || [''])[0];   // section-6 additions set aside (2 Dec 2026)
-          const parts = f === 'signals.html' ? b.split(SA_CAT_NEW).length === 2 && once(b, SA_SHELL) && once(b, SA_LOADER)
-            : once(b, SA_SRC) && b.split(SA_SHORT).length === 2 && ['SanctSound_MB01_01_bluewhale_20181123T203257Z.wav', 'bd7034562b6aa70cfc58f7438b3778c498653075ef3ed625a1408a857f4ede4f', 'Mother Earth identifies nothing',
-              'absolute UTC accuracy is not established', 'consistent with normalisation, but NOAA’s processing is not documented', 'not NOAA’s own', 'which is not a known NOAA setting', 'no species or manual check is stated',
-              'no restrictions placed upon their use', 'This is not a Creative Commons licence', ...SA_SHAS].every(x => sec.includes(x))
-              && b.indexOf('<h2 id="signals-sound">') < b.indexOf('<h2 id="signals-animals">') && b.indexOf('<h2 id="signals-animals">') < b.indexOf('<h2 id="search">');
-          ok(`13bc ${f} is byte-identical to the file at the SIGNALS section 5 baseline ${SA_MAIN.slice(0, 7)}; it carries the section-5 additions exactly once each; with them set aside it is main ${SA_PARENT.slice(0, 7)}'s exactly`, b === s0 && parts && saOff(f, s0) === saParFile(f), { same: b === s0, parts, rest: saOff(f, s0) === saParFile(f) }); } }
       // 13bd (2 Dec 2026, SIGNALS section 5): SA_MAIN descends from SA_PARENT and its changed paths are EXACTLY the literal SA_FILES; no other page or script
       { let names = null; try { git(['merge-base', '--is-ancestor', SA_PARENT, SA_MAIN]); names = git(['diff', '--name-only', SA_PARENT, SA_MAIN]).split('\n').filter(Boolean); } catch (_) { }
         if (!names) { fail++; failed.push('13bd'); console.log(`NOT RUN  13bd: ${SA_PARENT}..${SA_MAIN} cannot be read from Git (or ${SA_PARENT} is not an ancestor). The scope check was not made.`); }
@@ -1536,19 +1313,6 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
         } catch (_) { }
         if (ok13be === null) { fail++; failed.push('13be'); console.log('NOT RUN  13be: the maintenance commit after SA_MAIN could not be read from Git.'); }
         else ok('13be the Animals-suite maintenance after the SIGNALS section 5 payload changes only this suite, on top of SA_MAIN (before it is committed: the working tree differs from SA_MAIN in this suite only)', ok13be, info); }
-      // 13bf (2 Dec 2026, SIGNALS section 6): the section-6 files and signals.html/sources.html are byte-identical to SE_MAIN; each page carries
-      // its section-6 additions exactly once (sources.html: the section after animal calls and before Search, with its key statements and
-      // every derivative's sha256); and with them set aside each page is SE_PARENT's (main's) exactly.
-      if (!seHow) { fail++; failed.push('13bf'); console.log(`NOT RUN  13bf: the baseline ${SE_MAIN.slice(0, 7)} or ${SE_PARENT.slice(0, 7)} is not available.`); }
-      else { const rawSe = f => cp.execFileSync('git', ['show', SE_MAIN + ':' + f], { cwd: ROOT, maxBuffer: 64e6, stdio: ['ignore', 'pipe', 'ignore'] });
-        for (const f of SE_OWN) ok(`13bf ${f} is byte-identical to the file at the SIGNALS section 6 baseline ${SE_MAIN.slice(0, 7)}`, /\.(flac|png|f32|i32)$/.test(f) ? fs.readFileSync(path.join(ROOT, f)).equals(rawSe(f)) : served(f) === seFile(f));
-        for (const f of ['signals.html', 'sources.html']) { const b = served(f), s0 = seFile(f), sec = (b.match(SE_SRC) || [''])[0];
-          const parts = f === 'signals.html' ? b.split(SE_CAT_NEW).length === 2 && once(b, SE_SHELL) && once(b, SE_LOADER)
-            : once(b, SE_SRC) && b.split(SE_SHORT).length === 2 && ['II.SUR.00.BHZ', '0ca4c4b8ce8b2b272e8a8d113b723bd5ec3982180adc4d4669ae9a8d5e4ccc79', 'not measured picks',
-              'Absolute UTC accuracy is not independently established', 'requires a free account for waveform downloads (station metadata stays anonymous)', 'a separate route not used here',
-              'fixed −200 to −60 dB re 1 (m/s)²/Hz', 'by its unrounded power', 'doi:10.7914/SN/II', 'NSF award 2435260', 'CC BY 4.0', 'No endorsement by EarthScope, NSF or USGS is implied', ...SE_SHAS].every(x => sec.includes(x))
-              && b.indexOf('<h2 id="signals-animals">') < b.indexOf('<h2 id="signals-seismic">') && b.indexOf('<h2 id="signals-seismic">') < b.indexOf('<h2 id="search">');
-          ok(`13bf ${f} is byte-identical to the file at the SIGNALS section 6 baseline ${SE_MAIN.slice(0, 7)}; it carries the section-6 additions exactly once each; with them set aside it is main ${SE_PARENT.slice(0, 7)}'s exactly`, b === s0 && parts && seOff(f, s0) === seParFile(f), { same: b === s0, parts, rest: seOff(f, s0) === seParFile(f) }); } }
       // 13bg (2 Dec 2026, SIGNALS section 6): SE_MAIN descends from SE_PARENT and its changed paths are EXACTLY the literal SE_FILES; no other page or script
       { let names = null; try { git(['merge-base', '--is-ancestor', SE_PARENT, SE_MAIN]); names = git(['diff', '--name-only', SE_PARENT, SE_MAIN]).split('\n').filter(Boolean); } catch (_) { }
         if (!names) { fail++; failed.push('13bg'); console.log(`NOT RUN  13bg: ${SE_PARENT}..${SE_MAIN} cannot be read from Git (or ${SE_PARENT} is not an ancestor). The scope check was not made.`); }
@@ -1564,24 +1328,17 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
         } catch (_) { }
         if (ok13bh === null) { fail++; failed.push('13bh'); console.log('NOT RUN  13bh: the maintenance commit after SE_MAIN could not be read from Git.'); }
         else ok('13bh the Animals-suite maintenance after the SIGNALS section 6 payload changes only this suite, on top of SE_MAIN (before it is committed: the working tree differs from SE_MAIN in this suite only)', ok13bh, info); }
-      // ----- the Timeline's own files, against main at TL_MAIN (the Timeline's latest release)
-      const TL_DIR = process.env.TL_DIR || ''; let tlHow = '';
-      if (TL_DIR && fs.existsSync(path.join(TL_DIR, 'timeline.html'))) tlHow = 'dir'; else { try { git(['cat-file', '-e', TL_MAIN + '^{commit}']); tlHow = 'git'; } catch (_) { } }
-      const tlFile = f => tlHow === 'dir' ? fs.readFileSync(path.join(TL_DIR, f), 'utf8') : git(['show', TL_MAIN + ':' + f]);
-      if (!tlHow) { fail++; failed.push('13f'); console.log(`NOT RUN  13f–13i: main ${TL_MAIN.slice(0, 7)} is not available (no Git metadata here and no TL_DIR). The Timeline comparisons were not made.`); }
-      else { ok(`13f the Timeline baseline is main ${TL_MAIN.slice(0, 7)} (read from ${tlHow === 'dir' ? 'TL_DIR' : 'Git'}), and it is not the older baseline`, TL_MAIN !== BASE_MAIN);
-        // 13g protects: nothing but a Timeline release changes the Timeline's script (it was one of the files in 13c)
-        ok('13g timeline.js is byte-identical to main\'s at the Timeline baseline', tlFile('timeline.js') === served('timeline.js'));
-        // 13h protects what 13e protected for this page: nothing but a Timeline release changes it, and all the Animals work ever added
-        // to it is its two links. The page pins its own stylesheet version, so the version is compared too (13e set it aside).
-        { const b = sv('timeline.html'), tabL = '    <a href="animals.html" data-view="animals">Animals</a>\n', menuL = '      <li role="none"><a role="menuitem" href="animals.html" data-page="animals">Animals</a></li>\n', hd = t => (/<header[\s\S]*?<\/header>/.exec(t) || [''])[0], oldHd = hd(mainFile('timeline.html'));
-          // 25 Nov 2026 (Tides navigation): the Tides tab and Menu item (once each) are set aside, exactly as the Animals lines are
-          const tides = b.split(TIDES_TAB).length === 2 && b.split(TIDES_MENU).length === 2, whole = noTides(b) === tlFile('timeline.html'), links = b.split(tabL).length === 2 && b.split(menuL).length === 2, header = oldHd.length > 200 && noTides(hd(b)).replace(tabL, '').replace(menuL, '') === oldHd;
-          ok(`13h timeline.html is byte-identical to main's at the Timeline baseline except the Tides tab and Menu item (once each); it carries the Animals tab link and menu link once each; and its header equals main ${BASE_MAIN.slice(0, 7)}'s except those links`, tides && whole && links && header, { tides, whole, links, header }); }
-        // 13i protects what 13d protected for these lines, and more: the stylesheet's Timeline rules are exactly the Timeline release's,
-        // in the same order (none dropped, none edited, none added by other work)
-        { const tl = t => t.split('\n').filter(isTl), a = tl(tlFile('style.css')), b = tl(css), i = a.findIndex((l, k) => l !== b[k]);
-          ok('13i the stylesheet\'s body.tl lines are exactly main\'s at the Timeline baseline, in order (first difference listed on failure)', a.length > 100 && a.length === b.length && i < 0, { baseline: a.length, here: b.length, at: i, baselineLine: a[i], hereLine: b[i] }); } } }
+    }   // closes 13a's else. The Timeline pins 13f (baseline), 13g, 13h and 13i were retired on 9 Dec 2026 (RETIRED_13).
+    // ----- current checks (Animals test separation, 9 Dec 2026): these examine the CURRENT files and stay active on current code.
+    // They carry the Animals guarantees that used to sit inside the retired preservation pins (13b, 13e moon/sun/sources, 13h), checked on their own.
+    { const tabL = '    <a href="animals.html" data-view="animals">Animals</a>\n', menuL = '      <li role="none"><a role="menuitem" href="animals.html" data-page="animals">Animals</a></li>\n';
+      const pages = ['index.html', 'timeline.html', 'moon.html', 'sun.html', 'tides.html', 'signals.html', 'sources.html'], bad = pages.filter(f => { const t = served(f); return t.split(tabL).length !== 2 || t.split(menuL).length !== 2; });
+      ok('13c1 the Animals tab link and the Animals menu link are on every other page exactly once each (index, timeline, moon, sun, tides, signals, sources; tab order and the header as a whole: signals-nav)', bad.length === 0, bad); }
+    { const b = served('sources.html'), bl = b.split('\n'), at = bl.findIndex(l => l.startsWith('  <p><b>Plains zebra, collar Z3866')), ctxOk = at >= 0 && bl[at + 1] === CTX_SOURCES && b.split(CTX_SOURCES).length === 2;
+      const section = /  <h2 id="animals">[\s\S]*?(?=  <h2 id="search">)/.test(b), shortcut = b.split('<a href="#animals">Animals</a>').length === 2;
+      const ids = ['10.5441/001/1.f3550b4f', '10.5281/zenodo.5575189', 'ptt id 98364', '10.5441/001/1.3hp3s250', '10.5061/dryad.vx0k6djp7', '10.5066/P1ETBSYE', 'Low-use class'].filter(x => !b.includes(x)), noPreview = !/private preview/i.test(b);
+      ok('13c2 sources.html, Animals: the reviewed zebra land-context block once, on the line after the zebra\'s source paragraph; the Animals section; exactly one shortcut to it; all six sources and the omitted Low-use class; never says private preview', ctxOk && section && shortcut && ids.length === 0 && noPreview, { ctxOk, section, shortcut, missing: ids, noPreview }); }
+    ok('13e sources.html (assessment card) carries the reviewed assessment-card Sources change exactly once: the "What it is not" paragraph\'s new conservation sentence and the "Conservation assessments (five cards)" paragraph before "Not available yet", and neither main line it replaces', asSrcOk(served('sources.html')));
     const ctx = await ctxFor(browser, { width: 1280, height: 860 }); await ctx.route('**/' + HUB + '/**', r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ layer: 'x', retrieved_at: new Date().toISOString(), stale_after_s: 10800, source_status: 'ok', cells: {}, record_format: 'rows', record_fields: [], records: [] }) }));
     const page = await ctx.newPage(), reqs = []; page.on('request', r => reqs.push(r.url())); await page.goto(BASE + '/index.html#journey=' + Z, { waitUntil: 'domcontentloaded' }); await page.waitForFunction(() => window.ME && ME.layers, null, { timeout: 30000 }); await page.waitForTimeout(1500);
     const e = await page.evaluate(() => ({ ids: ['tgl-journey', 'journey-choose', 'card-journey', 'replay', 'leg-journey', 'an-globe'].filter(i => document.getElementById(i)), journey: typeof ME.journey, rows: ME.layers.rows.length, soilRows: ME.layers.rows.filter(r => r[0] === 'Organic-soil emissions (modelled)').length, rowTxt: ME.layers.rows.map(r => r[0]).filter(t => /animal|journey/i.test(t)), scripts: [...document.scripts].map(x => x.getAttribute('src') || '').filter(x => /animals/.test(x)),
@@ -1807,5 +1564,8 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
   } catch (e) { fail++; console.log('FAIL  suite error: ' + (e && e.stack || e).toString().slice(0, 900)); }
   await browser.close(); srv.close(); clearTimeout(wd);
   if (BREAK) { const hit = failed.some(n => n.startsWith(EXPECT[BREAK])); console.log(hit ? `BREAK CAUGHT  ${BREAK} (at "${EXPECT[BREAK]}"; ${fail} checks failed)` : `BREAK MISSED  ${BREAK}: expected a failure at "${EXPECT[BREAK]}"; failed: ${failed.slice(0, 6).join(' | ') || 'none'}`); process.exit(hit ? 0 : 1); }
+  const hfail = failed.filter(isHist).length;
+  if (want(13)) { const c13fail = failed.filter(n => is13(n) && !isHist(n)).length;
+    console.log(`section 13: current ${c13pass} passed, ${c13fail} failed; historical ${hpass} passed, ${hfail} failed. Whole run, current checks: ${pass - hpass} passed, ${fail - hfail} failed`); }
   console.log(`\nanimals-tab-ui: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();
