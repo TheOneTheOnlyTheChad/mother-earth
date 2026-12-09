@@ -9,13 +9,15 @@
  *   late-revive  no-revoke  linear-axis  stop-no-reset  no-nocell  shared-deadline
  *   late-adopt  early-unhide  no-leave-reset  no-text-fallback  no-summary-check   (GPT preview review R1-R4, 1 Dec 2026)
  * T3 repair (9 Dec 2026): the integrity re-stamp targets exactly the sound loader (see restamp); check 0z holds that boundary;
- *   HARNESS=first-loader-restamp restores the old first-occurrence replacement as the fault control. Check 1c (a catalogue list
- *   frozen before sections 11 and 12A) is left as written: a disclosed historical exception, not extended to pass. */
+ *   HARNESS=first-loader-restamp restores the old first-occurrence replacement as the fault control. Sound 1c repair (9 Dec 2026, tests only):
+ *   the frozen whole-catalogue control list (written before sections 11 and 12A) is retired; signals-ui.test.cjs 1e owns the current
+ *   catalogue contract. Check 1c keeps only this section's own assertion: the section 4 entry is labelled a historical recording.
+ *   BREAK=page-sound-label edits that one label in the served signals.html (section 4 only); 1c must fail. */
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), crypto = require('crypto'); const { PNG } = require('pngjs');
 const BASE = process.argv[2] || 'http://127.0.0.1:8899', ROOT = path.join(__dirname, '..'), BREAK = process.env.BREAK || '';
 const DIR = 'assets/signals/sound/', FLAC = DIR + 'nrs11-20201115T120600Z-60s-R1.flac', GRID = DIR + 'nrs11-20201115T120600Z-60s-grid-R1.png';
 const FLAC_B = fs.readFileSync(path.join(ROOT, FLAC)), GRID_B = fs.readFileSync(path.join(ROOT, GRID)), SRC = JSON.parse(fs.readFileSync(path.join(ROOT, DIR + 'SOURCE.json')));
-const JS = fs.readFileSync(path.join(ROOT, 'signals-sound.js'), 'utf8'), HTML = fs.readFileSync(path.join(ROOT, 'signals.html'), 'utf8');
+const JS = fs.readFileSync(path.join(ROOT, 'signals-sound.js'), 'utf8'); let HTML = fs.readFileSync(path.join(ROOT, 'signals.html'), 'utf8');
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex'), sri = t => 'sha384-' + crypto.createHash('sha384').update(t).digest('base64');
 // T3 repair (9 Dec 2026): re-stamp exactly the SOUND loader's integrity for the served module. The old harness replaced the first
 // s.integrity in signals.html, which since the overview release (66d8d11, 8 Dec) is the overview's loader, so altered sound fixtures
@@ -53,9 +55,15 @@ const BREAKS = {
   'no-nocell': [["if (t < T_EDGE[0] || t >= T_EDGE[1] || col < 0 || col >= COLS)", "if (false)"]],
   'shared-deadline': [["const LATE = 'it took longer than 20 seconds', left = () => DEADLINE_MS - (performance.now() - t0);", "const LATE = 'it took longer than 20 seconds', left = () => DEADLINE_MS + 100000;"]],
 };
-if (BREAK && !BREAKS[BREAK]) { console.log('unknown BREAK ' + BREAK); process.exit(2); }
+// page-* breaks edit the served signals.html instead of the module (the edit must apply, else exit 2)
+const PAGE_BREAKS = {
+  'page-sound-label': [['<a href="#sound">Underwater sound: the ocean as an acoustic environment</a> <span class="sg-state on">available: historical recording</span>',
+                        '<a href="#sound">Underwater sound: the ocean as an acoustic environment</a> <span class="sg-state on">available: recording</span>']],
+};
+if (BREAK && !BREAKS[BREAK] && !PAGE_BREAKS[BREAK]) { console.log('unknown BREAK ' + BREAK); process.exit(2); }
+if (PAGE_BREAKS[BREAK]) { for (const [a, z] of PAGE_BREAKS[BREAK]) { const b4 = HTML; HTML = HTML.split(a).join(z); if (HTML === b4 || b4.split(a).length !== 2) { console.log(`BREAK ${BREAK} did not apply exactly once: ${a.slice(0, 70)}`); process.exit(2); } } console.log(`BREAK applied to signals.html (pattern found once): ${BREAK}`); }
 let jsServed = JS;
-if (BREAK) { for (const [a, z] of BREAKS[BREAK]) { const b4 = jsServed; jsServed = jsServed.replace(a, z); if (jsServed === b4) { console.log(`BREAK ${BREAK} did not apply: ${a.slice(0, 70)}`); process.exit(2); } } console.log(`BREAK applied (pattern found): ${BREAK}`); }
+if (BREAKS[BREAK]) { for (const [a, z] of BREAKS[BREAK]) { const b4 = jsServed; jsServed = jsServed.replace(a, z); if (jsServed === b4) { console.log(`BREAK ${BREAK} did not apply: ${a.slice(0, 70)}`); process.exit(2); } } console.log(`BREAK applied (pattern found): ${BREAK}`); }
 let pass = 0, fail = 0; const ok = (name, cond, info) => { if (cond) pass++; else { fail++; console.log('FAIL', name, info !== undefined ? JSON.stringify(info).slice(0, 300) : ''); } };
 
 // ---------- independent expectations from the committed grid
@@ -115,10 +123,13 @@ const codesSha = buf => { const q = PNG.sync.read(buf), out = Buffer.alloc(q.wid
   const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   // 1. before any action
   { const { p, ctx, log } = await page(b); await p.waitForTimeout(800); const s = await st(p);
-    const m = await p.evaluate(() => ({ ctrls: [...document.querySelectorAll('#sg-list a, #sg-list button, #sg-list input')].map(a => a.getAttribute('href')), state4: document.querySelector('#sg-list > li:nth-child(4) .sg-state').textContent }));
+    const m = await p.evaluate(() => { const li = [...document.querySelectorAll('#sg-list > li')].filter(l => l.querySelector('a[href="#sound"]'));
+      return { entries: li.length, state4: li.length === 1 ? (li[0].querySelector('.sg-state') || {}).textContent : null }; });
     ok('1a nothing for section 4 fetched or loaded before Open', log.mod === 0 && log.flac === 0 && log.grid === 0, log);
     ok('1b status says nothing fetched or played; view hidden; no audio element', /Nothing is fetched and nothing plays/.test(s.status) && s.hidden && s.audios === 0 && s.st === undefined, s);
-    ok('1c catalogue: (since the section 1 preview, 3 Dec 2026) section 1, (since the section 2 preview, 4 Dec 2026) section 2, sections 3, 4, (since the section 5 preview, 2 Dec 2026) 5, (since the section 6 preview, 2 Dec 2026) 6, (since the section 7 preview, 4 Dec 2026) 7, (since the section 8 preview, 4 Dec 2026) 8, (since the section 9 preview, 4 Dec 2026) 9 (magnetic field), (since the section 10 preview, 3 Dec 2026) 10 and (since the section 12B preview, 5 Dec 2026) 12B are the only controls', JSON.stringify(m.ctrls) === '["#em","#spectral","#swell","#sound","#calls","#seismic","#infrasound","#schumann","#magnetic","#solar","#gw"]' && /historical recording/.test(m.state4), m);
+    // 1c (sound 1c repair, 9 Dec 2026): section 4's own catalogue assertion only. The whole control list is owned by signals-ui.test.cjs 1e
+    // (its frozen copy here, written before §11 and §12A, is retired). The entry is found by its #sound link, not by its position.
+    ok('1c section 4 catalogue entry: exactly one entry links to #sound and its state reads "historical recording" (catalogue list: signals-ui 1e)', m.entries === 1 && /historical recording/.test(m.state4 || ''), m);
     await ctx.close(); }
   // 2. open: requests, state, readout, table, card, idle
   { const { p, ctx, log } = await page(b); const rq = []; p.on('request', r => rq.push(r.url().replace(BASE + '/', '')));
