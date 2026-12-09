@@ -33,9 +33,13 @@
 The merged records (`reviews/2026-12-09-signals-tooling-preview.md`, `…-testdebt-repairs.md`) are kept as first written, each with a dated correction note at its head.
 
 ## 4. Mac sync
-- **Copied:** the 59 files changed between main `3d3c78d` (the Mac mirror's last full sync, at the 8 Dec close-out) and this follow-up commit, copied preserve-first into `~/Documents/Mother Earth`.
-- **Preserve rule:** a Mac copy that differed from both its old repo version and the new one would have been moved to `_sync-preserved/<tag>/` before overwriting.
-- Results are recorded in STATUS.
+- **Copied:** the 109 files changed (96 added, 13 modified; none removed) between main `3d3c78d` (the Mac mirror's last full sync, at the 8 Dec close-out) and main `6eeb073` (this record's commit). They were copied preserve-first into `~/Documents/Mother Earth`. *(An earlier draft of this section said 59; corrected after counting.)*
+- **Preserve rule:** a Mac copy that differed from both its old repo version and the new one would have been copied to `_sync-preserved/20261209-tooling-6eeb073/` before overwriting.
+- **Result:**
+  - 0 already equal, 13 overwritten (each Mac copy equal to its `3d3c78d` version, so no local edits were found), 96 created, **0 preserved**, **0 post-copy mismatches** (109/109 sha256).
+  - The mirror's 162 served files match the in-force F1 manifest (162/162).
+- **Log:** `_review/mac-sync-6eeb073.log` on the Mac. The `_review/` copies (sync package, test copies, review packets) go to `_to_delete/` at close-out.
+- **Not mirrored:** this follow-up's own last edit, which only adds this section and its STATUS line. It is in git and reaches the mirror at the next sync.
 
 ## 5. Carried items (unchanged)
 - **Held:** C2 spectral band overlays (the proposed next feature, on Chad's separate go) and the handover.
