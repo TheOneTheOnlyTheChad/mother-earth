@@ -10,14 +10,19 @@ const $ = id => document.getElementById(id);
 /* BEGIN BUILDER DATA */
 const PINS = {"data":["usgs-splib07a-beck-3.json",26115,"5df38d2238c86bc2c69a0d9ebdf90cdcf8c7c79c77e2beebfb9a5b9412a18350"],"nulls":[10,6,23]};
 /* END BUILDER DATA */
+/* BEGIN OLI BUILDER DATA */
+const OLI_PINS = {"module":["signals-spectral-oli.js","sha384-R3lZkHw2x5RqQVK25DcFCRfP8RZR4TTAW4ySc7GlHzlShemQWmbm3TzfwF7Q2NFP"],"data":["usgs-splib07-oli-bands.json",8741,"0888253eb146c22e2e3a9c53cea8194468136dd55a935b735c8d45730f29b23d"]};
+/* END OLI BUILDER DATA */
 const DIR = 'assets/signals/spectral/', DEADLINE_MS = 15000, N = 480, X0 = 0.25, X1 = 3.0;
 const SM = [
   ['kaolinite', 'kaolinite-cm9', 5976, 'b', 'Kaolinite CM9', '#e2b65e'],
   ['hematite', 'hematite-gds27', 4865, 'a', 'Hematite GDS27', '#ef6b5b'],
   ['grass', 'grass-gds91', 21373, 'a', 'Lawn grass GDS91 (green)', '#6fd16f']];
 const S = { state: 'idle', why: '', kind: '', gen: 0, ctl: null, D: null, sel: 0, band: false };
+const O = { state: 'off', kind: '', why: '', gen: 0, ctl: null, D: null, api: null, sel: 'B7', pend: 0, tm: 0, term: false };
 window.__sgSpectralState = Object.freeze({ get state() { return S.state; }, get why() { return S.why; }, get kind() { return S.kind; },
-  get gen() { return S.gen; }, get sel() { return S.sel; }, get band() { return S.band; } });
+  get gen() { return S.gen; }, get sel() { return S.sel; }, get band() { return S.band; },
+  get oli() { return Object.freeze({ state: O.state, kind: O.kind, why: O.why, gen: O.gen, sel: O.sel }); } });
 const btn = $('sf-open'), status = $('sf-status'), view = $('sf-view'), LABEL = btn.textContent;
 const hex = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join('');
 const fin = x => typeof x === 'number' && Number.isFinite(x);
@@ -49,7 +54,7 @@ function checkData(D) {
 
 // ---------- lifecycle
 function retire() { S.gen++; if (S.ctl) { S.ctl.abort(); S.ctl = null; } }
-function clearView() { view.hidden = true; view.inert = false; view.style.visibility = ''; view.innerHTML = ''; S.D = null; S.band = false; }   // R1: every fresh Open starts with the band off
+function clearView() { oliReset(); view.hidden = true; view.inert = false; view.style.visibility = ''; view.innerHTML = ''; S.D = null; S.band = false; }   // R1: every fresh Open starts with the band off
 function fail(gen, why, kind) {
   if (gen !== S.gen) return;
   retire(); clearView(); S.state = 'failed'; S.why = why; S.kind = kind;
@@ -101,6 +106,44 @@ async function open(t0) {
   }
 }
 
+// ---------- C2 band overlay
+function oliRetire() { O.gen++; if (O.ctl) O.ctl.abort(); O.ctl = null; clearTimeout(O.tm); O.pend = 0; }
+function oliReset() { oliRetire(); O.state = 'off'; O.kind = O.why = ''; O.D = O.api = null; O.term = false; delete window.__sgSpectralOli; }
+function oliUi(msg) { const c = $('sf-oli'); if (!c) return; c.checked = O.state === 'on' || O.state === 'loading'; c.disabled = O.term;
+  $('sf-oli-retry').hidden = O.state !== 'failed' || O.term; $('sf-oli-st').textContent = msg; }
+function redraw() { try { draw(); } catch (e) { fail(S.gen, 'the graph could not be drawn', 'draw'); } }
+function oliFail(gen, why, kind) {
+  if (gen !== O.gen) return;
+  oliRetire(); O.D = O.api = null; O.state = 'failed'; O.kind = kind; O.why = why; O.term = kind === 'integrity' || kind === 'schema';
+  if (kind === 'module') delete window.__sgSpectralOli;
+  redraw(); oliUi(`Bands not shown (${why}); spectra unchanged.` + (O.term ? ' No retry; the file would fail again.' : ''));
+}
+async function oliOn(t0) {
+  if (O.term || S.state !== 'ready') return;
+  if (O.D && O.api) { O.state = 'on'; redraw(); return oliUi(''); }
+  oliRetire(); const gen = O.gen, sg = S.gen, ctl = new AbortController(), P = OLI_PINS; O.ctl = ctl; O.state = 'loading'; O.kind = O.why = ''; oliUi('Loading…');
+  const LATE = 'it took longer than 15 seconds', left = () => 15000 - (performance.now() - t0), E = (m, kind) => Object.assign(new Error(m), { kind });
+  const alive = () => gen === O.gen && sg === S.gen && O.state === 'loading' && !ctl.signal.aborted;
+  O.tm = setTimeout(() => oliFail(gen, LATE, 'timeout'), Math.max(0, left()));
+  try {
+    if (!window.__sgSpectralOli) await new Promise((res, rej) => { const s = document.createElement('script');
+      s.onload = res; s.onerror = () => { s.remove(); rej(E('its code failed to load or match its fingerprint', 'module')); };
+      s.src = P.module[0] + '?v=' + P.data[2].slice(0, 12); s.integrity = P.module[1]; document.body.appendChild(s); });
+    if (!alive()) return;
+    const api = window.__sgSpectralOli; if (!api || !api.load) throw E('its code is not usable', 'module');
+    const D = await api.load('assets/signals/spectral-oli/' + P.data[0], P.data, ctl.signal, readCapped, hex, alive);
+    if (!alive()) return;
+    O.D = D; O.api = api; O.pend = 1;
+    try { draw(); } catch (e) { throw E('drawing the bands failed', 'draw'); }
+    if (!alive()) return;
+    if (left() < 0) throw E(LATE, 'timeout');
+    clearTimeout(O.tm); O.ctl = null; O.pend = 0; O.state = 'on'; redraw(); oliUi('');
+  } catch (e) { clearTimeout(O.tm); if (alive()) oliFail(gen, e.message, e.kind || 'network'); }
+}
+function oliDraw(g) { const p = $('sf-oli-panel');
+  if (O.api && O.D && (O.state === 'on' || O.pend)) return O.api.draw(O.D, S.D, O.sel, g, X0, X1, p, O.pend, b => { if (O.state === 'on') { O.sel = b; redraw(); } });
+  p.hidden = true; p.innerHTML = ''; return ['', '']; }
+
 // ---------- view
 function css() {
   if ($('sf-css')) return; const st = document.createElement('style'); st.id = 'sf-css'; st.textContent = `
@@ -119,10 +162,13 @@ function build() {
 <label class="sf-bandlab"><input type="checkbox" id="sf-band"> Show the error band: USGS standard deviation of the mean; not total uncertainty</label>
 <div class="sf-box" id="sf-box"><svg id="sf-svg" tabindex="0" role="application" aria-label="Spectra chart: left and right arrows move the selected channel; Page Up and Page Down ten channels; Home and End the first and last." aria-describedby="sf-read"></svg></div>
 <p class="sf-read" id="sf-read" aria-live="polite"></p>
+<p class="sf-key"><label><input type="checkbox" id="sf-oli"> Show Landsat 8 OLI bands (18 KB)</label> <button type="button" id="sf-oli-retry" hidden>Try again</button> <span id="sf-oli-st" role="status"></span></p><div id="sf-oli-panel" hidden></div>
 <p class="dim">Hematite’s first valid channel (0.2481 µm) lies just left of the axis; the readout reaches it. No curve is extended past its own first or last channel.</p></div>`;
   $('sf-band').checked = S.band;
   $('sf-band').addEventListener('change', e => { S.band = e.target.checked; try { draw(); } catch (x) { fail(S.gen, 'the graph could not be drawn', 'draw'); } });
   const svg = $('sf-svg'); svg.addEventListener('keydown', onKey); svg.addEventListener('pointerdown', onPointer);
+  $('sf-oli').addEventListener('change', e => { if (e.target.checked) oliOn(performance.now()); else { oliRetire(); O.state = 'off'; redraw(); oliUi(''); } });
+  $('sf-oli-retry').addEventListener('click', () => oliOn(performance.now()));
 }
 function geom() {
   const w = Math.max(320, Math.round($('sf-box').getBoundingClientRect().width) || 720), h = 340, L = 46, R = 12, T = 12, B = 34;
@@ -137,6 +183,9 @@ function draw() {
   for (const x of [0.5, 1, 1.5, 2, 2.5, 3]) out.push(`<line x1="${X(x)}" x2="${X(x)}" y1="${g.T}" y2="${g.T + g.ph}" stroke="#1d2531"/><text x="${X(x)}" y="${g.h - 16}" text-anchor="middle">${x}</text>`);
   out.push(`<text x="${g.L + g.pw / 2}" y="${g.h - 2}" text-anchor="middle">wavelength (µm)</text>`);
   out.push(`<g clip-path="url(#sf-clip)">`);
+  let OL = ['', ''];
+  try { OL = oliDraw(g); } catch (e) { if (O.pend) throw e; const k = O.gen; setTimeout(() => oliFail(k, 'drawing the bands failed', 'draw'), 0); }
+  out.push(OL[0]);
   for (const [k, , , , , c] of SM) {
     const r = D[k].reflectance, s = D[k].stdmean;
     if (S.band) {   // one polygon per valid run, ± one standard deviation of the mean
@@ -154,6 +203,7 @@ function draw() {
     }
     out.push(`<path class="sf-line" data-k="${k}" d="${d}" fill="none" stroke="${c}" stroke-width="1.4"/><path class="sf-dots" data-k="${k}" d="${dots}" stroke="${c}" stroke-width="2.6" stroke-linecap="round"/>`);
   }
+  out.push(OL[1]);
   out.push(`<line id="sf-cur" x1="${X(w[S.sel])}" x2="${X(w[S.sel])}" y1="${g.T}" y2="${g.T + g.ph}" stroke="#d8dee6" stroke-dasharray="3 3"/></g>`);
   svg.innerHTML = out.join('');
   readout();
