@@ -338,8 +338,10 @@ const BREAK = process.env.BREAK || '', EDIT = process.env.EDIT || '';
 // CURRENT (stay active on current code): 13c1 Animals links on every other page; 13c2 the Animals Sources content; 13e sources.html
 //   (assessment card); 13f Earth now carries nothing of Animals (browser). 13c1 and 13c2 carry the Animals guarantees that used to sit
 //   inside the retired pins, checked on their own.
-// HISTORICAL (retained unchanged; commit-to-commit comparisons that do not read the working tree): 13a (history available) and the 41 scope
-//   gates below. Missing history fails them closed (NOT RUN counts as a failure). Counted separately in the summary.
+// HISTORICAL (commit-to-commit comparisons that do not read the working tree): 13a (history available) and the 41 scope gates below.
+//   Missing history fails them closed (NOT RUN counts as a failure). Counted separately in the summary. Revision 1 (GPT R1/R2): 13m reads
+//   commits only (its current-tree conditions are retired below), and the 20 maintenance gates no longer accept a working-tree difference:
+//   if the maintenance commit cannot be found on the ancestry path to HEAD, the gate fails.
 // RETIRED (removed, not skipped; reasons and owners below): the release-time preservation pins that held CURRENT files byte-identical to an
 //   earlier feature's baseline, and the 92 fault controls that proved only them (tl-script-edited and mh-sources-section-edited among them).
 const HIST_13 = new Set(['13a', '13j', '13m', '13n', '13o', '13p', '13r', '13s', '13t', '13u', '13v', '13w', '13y', '13z', '13aa', '13ab', '13ac', '13ad', '13ae',
@@ -361,6 +363,7 @@ const RETIRED_13 = [
   ['13az', 'section-4 files, signals.html and sources.html held to b8e6ab5', 'signals-sound-ui'],
   ['13bc', 'section-5 files, signals.html and sources.html held to 7980d84', 'signals-animals-ui'],
   ['13bf', 'section-6 files, signals.html and sources.html held to 9ccf1f4', 'signals-seismic-ui, signals-seismic-targeted'],
+  ['13m current-tree conditions (split out of 13m, revision 1)', 'no retired fixture file in the working tree; the working tree\'s soil table hash equal to the pin; the working tree\'s soil.js equal to 86071bf\'s', 'soil-ui (refuses a fixture; validates the full table over every record; no fixture wording) and the served manifest for soil.js and the table'],
 ];
 const ONLY = (process.env.SECTIONS || '').split(',').filter(Boolean).map(Number), want = n => !ONLY.length || ONLY.includes(n);
 let pass = 0, fail = 0; const failed = [];
@@ -580,6 +583,9 @@ Object.assign(BREAKS, {
   'as-sources-edited': ['sources.html', 'Conservation assessments (five cards).', 'Conservation assessments (five species).'],
   'as-sources-half-reverted': ['sources.html', AS_NOT_NEW, AS_NOT_OLD],
   'ctx-sources-moved': ['sources.html', CTX_SOURCES + '\n', '', '  <h2 id="search">', CTX_SOURCES + '\n  <h2 id="search">'],
+  'as-shortcut-duplicate-formatted': ['sources.html', ' · <a href="#animals">Animals</a> · <a href="#signals-swell">', ' · <a href="#animals">Animals</a> · <a class="x" href="#animals">Animals</a> · <a href="#signals-swell">'],   // GPT R3 false pass 1
+  'as-source-id-moved': ['sources.html', 'ptt id 98364', 'ptt id', '  <h2 id="search">', '  <p>ptt id 98364</p>\n  <h2 id="search">'],   // GPT R3 false pass 2: gone from Animals, present elsewhere
+  'hist-13m-scope': ['(no served file)'],   // GPT R1: a historical-input fault applied inside 13m (see there)
   'nc-sources-shortcut-gone': ['sources.html', ' · <a href="#animals">Animals</a> · <a href="#signals-swell">Signals: ocean swell</a>', ' · <a href="#signals-swell">Signals: ocean swell</a>'],   // 1 Dec 2026: the Signals shortcut now follows the Animals one
   'tl-page-animals-tab-gone': ['timeline.html', '    <a href="animals.html" data-view="animals">Animals</a>\n', ''],
   'tl-page-header-edited': ['timeline.html', '<a href="animals.html" data-view="animals">Animals</a>', '<a href="animals.html" data-view="animals">Animals</a><a href="x.html">X</a>'],
@@ -592,7 +598,7 @@ const EXPECT = { 'not-exclusive': '3b', 'late-answer-draws': '5a', 'off-no-cance
   'deep-link-scrolls-to-globe': '16j', 'no-status-by-globe': '16b', 'selection-keeps-list-retry': '17a', 'list-retry-no-token': '17a', 'list-retry-late-success': '17c', 'list-retry-no-time-limit': '17h', 'pagehide-keeps-list-retry': '17f',
   'marker-in-withheld': '18c', 'hidden-ends-at-last-withheld': '18c', 'tried-before-reached': '18e', 'accuracy-in-withheld': '18a', 'replay-starts-at-first-fix': '18a', 'replay-ends-at-last-fix': '18m',
   'bird-says-not-displayed': '18f', 'new-fields-optional': '19a', 'no-acc-check': '19b', 'no-inside-period-check': '19d', 'join-across-withheld-accepted': '19c', 'no-failed-check': '19e', 'stops-skip-withheld-starts': '18i',
-  'nc-index-tab-gone': '13c1', 'nc-index-menu-gone': '13c1', 'nc-sources-tab-gone': '13c1', 'nc-sources-id-gone': '13c2', 'nc-sources-shortcut-gone': '13c2', 'ctx-sources-edited': '13c2', 'ctx-sources-dropped': '13c2', 'ctx-sources-moved': '13c2', 'tl-page-animals-tab-gone': '13c1', 'tl-page-header-edited': '13c1', 'as-sources-edited': '13e sources.html (assessment card)', 'as-sources-half-reverted': '13e sources.html (assessment card)' };
+  'nc-index-tab-gone': '13c1', 'nc-index-menu-gone': '13c1', 'nc-sources-tab-gone': '13c1', 'nc-sources-id-gone': '13c2', 'nc-sources-shortcut-gone': '13c2', 'as-shortcut-duplicate-formatted': '13c2', 'as-source-id-moved': '13c2', 'hist-13m-scope': '13m', 'ctx-sources-edited': '13c2', 'ctx-sources-dropped': '13c2', 'ctx-sources-moved': '13c2', 'tl-page-animals-tab-gone': '13c1', 'tl-page-header-edited': '13c1', 'as-sources-edited': '13e sources.html (assessment card)', 'as-sources-half-reverted': '13e sources.html (assessment card)' };
 if (BREAK && !(BREAKS[BREAK] && EXPECT[BREAK])) { console.log('FAIL  unknown break ' + BREAK); process.exit(1); }
 
 // ---------- files
@@ -1053,21 +1059,25 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
           ok(`13j ${NC_PARENT.slice(0, 7)}..${NC_MAIN.slice(0, 7)} changes only app.js, index.html and sources.html among production files, plus the three listed tests and the Nature context records (anything else listed on failure)`, other.length === 0 && PAGES.every(f => names.includes(f)) && NC_MAIN !== BASE_MAIN && NC_MAIN !== TL_MAIN, other); } }
       // 13m (25 Nov 2026, organic soil): SOIL_MAIN descends from SOIL_PARENT and its changed paths are EXACTLY the literal SOIL_FILES list
       // (nothing more, nothing missing: index.html and sources.html must change, app.js must not). The retired preview fixture is absent at
-      // both anchors and the full table is present with its pinned hash. The integrated tree serves SOIL_MAIN's soil.js and table.
-      { let names = null; try { git(['merge-base', '--is-ancestor', SOIL_PARENT, SOIL_MAIN]); names = git(['diff', '--name-only', SOIL_PARENT, SOIL_MAIN]).split('\n').filter(Boolean); } catch (_) { }
+      // both anchors and the full table at SOIL_MAIN carries its pinned hash. Revision 1 (9 Dec 2026, GPT R1): historical only, read from
+      // commits. Its former current-tree conditions (no fixture file here, the table hash here, soil.js here = SOIL_MAIN's) are retired
+      // (RETIRED_13 '13m current-tree conditions'; owner soil-ui and the served manifest). BREAK=hist-13m-scope measures SOIL_PARENT against
+      // the first commit after SOIL_MAIN instead (it also changes this suite), so the scope comparison must fail.
+      { const S_TO = BREAK === 'hist-13m-scope' ? (() => { try { return git(['log', '--reverse', '--ancestry-path', '--format=%H', SOIL_MAIN + '..HEAD']).split('\n').filter(Boolean)[0] || SOIL_MAIN; } catch (_) { return SOIL_MAIN; } })() : SOIL_MAIN;
+        if (BREAK === 'hist-13m-scope') console.log(`BREAK hist-13m-scope: 13m measures ${SOIL_PARENT.slice(0, 7)}..${S_TO.slice(0, 7)} instead of ..${SOIL_MAIN.slice(0, 7)}`);
+        let names = null; try { git(['merge-base', '--is-ancestor', SOIL_PARENT, S_TO]); names = git(['diff', '--name-only', SOIL_PARENT, S_TO]).split('\n').filter(Boolean); } catch (_) { }
         if (!names) { fail++; failed.push('13m'); console.log(`NOT RUN  13m: ${SOIL_PARENT.slice(0, 7)}..${SOIL_MAIN.slice(0, 7)} cannot be read from Git (or ${SOIL_PARENT.slice(0, 7)} is not an ancestor). The scope check was not made.`); }
         else { const extra = names.filter(f => !SOIL_FILES.includes(f)), missing = SOIL_FILES.filter(f => !names.includes(f)), has = (c, f) => { try { git(['cat-file', '-e', c + ':' + f]); return true; } catch (_) { return false; } };
-          const fixtureGone = !has(SOIL_PARENT, 'assets/soil/g4-soil-fixture-v1.0.1.json') && !has(SOIL_MAIN, 'assets/soil/g4-soil-fixture-v1.0.1.json') && !fs.existsSync(path.join(ROOT, 'assets/soil/g4-soil-fixture-v1.0.1.json'));
-          let tableOk = false; try { const tb = cp.execFileSync('git', ['show', SOIL_MAIN + ':assets/soil/g4-soil-v1.0.1.json'], { cwd: ROOT, maxBuffer: 64e6 }); tableOk = sha(tb) === SOIL_TABLE_SHA && sha(fs.readFileSync(path.join(ROOT, 'assets/soil/g4-soil-v1.0.1.json'))) === SOIL_TABLE_SHA; } catch (_) { }
-          const soilJs = served('soil.js') === soilFile('soil.js');
-          ok(`13m ${SOIL_PARENT.slice(0, 7)}..${SOIL_MAIN.slice(0, 7)} changes exactly the ${SOIL_FILES.length} listed files (app.js not among them; index.html and sources.html among them); the preview fixture is absent; the full table carries its pinned hash here and at ${SOIL_MAIN.slice(0, 7)}; soil.js here is ${SOIL_MAIN.slice(0, 7)}'s`, extra.length === 0 && missing.length === 0 && !names.includes('app.js') && fixtureGone && tableOk && soilJs && SOIL_MAIN !== NC_MAIN && SOIL_MAIN !== BASE_MAIN, { extra, missing, fixtureGone, tableOk, soilJs }); } }
+          const fixtureGone = !has(SOIL_PARENT, 'assets/soil/g4-soil-fixture-v1.0.1.json') && !has(S_TO, 'assets/soil/g4-soil-fixture-v1.0.1.json');
+          let tableOk = false; try { const tb = cp.execFileSync('git', ['show', S_TO + ':assets/soil/g4-soil-v1.0.1.json'], { cwd: ROOT, maxBuffer: 64e6 }); tableOk = sha(tb) === SOIL_TABLE_SHA; } catch (_) { }
+          ok(`13m ${SOIL_PARENT.slice(0, 7)}..${SOIL_MAIN.slice(0, 7)} changes exactly the ${SOIL_FILES.length} listed files (app.js not among them; index.html and sources.html among them); the preview fixture is absent at both commits; the full table at ${SOIL_MAIN.slice(0, 7)} carries its pinned hash (commits only)`, extra.length === 0 && missing.length === 0 && !names.includes('app.js') && fixtureGone && tableOk && SOIL_MAIN !== NC_MAIN && SOIL_MAIN !== BASE_MAIN, { extra, missing, fixtureGone, tableOk }); } }
       // 13n (25 Nov 2026, organic soil): the maintenance that moved these pins is the first commit after SOIL_MAIN, on the path to here, that
       // touches this suite. Its parent is SOIL_MAIN and it changes this suite and nothing else. (It cannot name its own hash; this binds it.)
       { let ok13n = null, info = {}; try { const firsts = git(['log', '--reverse', '--ancestry-path', '--format=%H', SOIL_MAIN + '..HEAD', '--', 'phase1/animals-tab-ui.test.cjs']).split('\n').filter(Boolean);
           const m = firsts[0]; if (m) { const parents = git(['log', '-1', '--format=%P', m]).trim().split(' '), files = git(['diff-tree', '--no-commit-id', '--name-only', '-r', m]).split('\n').filter(Boolean); info = { commit: m.slice(0, 7), parents, files }; ok13n = parents.length === 1 && parents[0] === SOIL_MAIN && files.length === 1 && files[0] === 'phase1/animals-tab-ui.test.cjs'; }
-          else { const cur = (() => { try { return git(['diff', '--name-only', SOIL_MAIN, '--', 'phase1/animals-tab-ui.test.cjs']).trim(); } catch (_) { return 'x'; } })(); info = { uncommitted: cur }; ok13n = cur === 'phase1/animals-tab-ui.test.cjs' && git(['diff', '--name-only', SOIL_MAIN]).split('\n').filter(Boolean).every(f => f === 'phase1/animals-tab-ui.test.cjs'); } } catch (_) { }
+          else { info = { maintenance: `not found: no commit after ${SOIL_MAIN.slice(0, 7)} on the ancestry path to HEAD touches this suite. The historical maintenance cannot be established; a working-tree difference is not accepted as historical proof` }; ok13n = false; } } catch (_) { }
         if (ok13n === null) { fail++; failed.push('13n'); console.log('NOT RUN  13n: the maintenance commit after SOIL_MAIN could not be read from Git.'); }
-        else ok('13n the Animals-suite maintenance after the organic-soil payload changes only this suite, on top of SOIL_MAIN (before it is committed: the working tree differs from SOIL_MAIN in this suite only)', ok13n, info); }
+        else ok('13n the Animals-suite maintenance after the organic-soil payload changes only this suite, on top of SOIL_MAIN (committed history only)', ok13n, info); }
       // 13o (25 Nov 2026, Tides navigation): TIDES_MAIN descends from TIDES_PARENT and its changed paths are EXACTLY the literal TIDES_FILES
       { let names = null; try { git(['merge-base', '--is-ancestor', TIDES_PARENT, TIDES_MAIN]); names = git(['diff', '--name-only', TIDES_PARENT, TIDES_MAIN]).split('\n').filter(Boolean); } catch (_) { }
         if (!names) { fail++; failed.push('13o'); console.log(`NOT RUN  13o: ${TIDES_PARENT.slice(0, 7)}..${TIDES_MAIN.slice(0, 7)} cannot be read from Git (or ${TIDES_PARENT.slice(0, 7)} is not an ancestor). The scope check was not made.`); }
@@ -1077,9 +1087,9 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
       // here, that touches this suite; its parent is TIDES_MAIN and it changes this suite and nothing else.
       { let ok13p = null, info = {}; try { const firsts = git(['log', '--reverse', '--ancestry-path', '--format=%H', TIDES_MAIN + '..HEAD', '--', 'phase1/animals-tab-ui.test.cjs']).split('\n').filter(Boolean);
           const m = firsts[0]; if (m) { const parents = git(['log', '-1', '--format=%P', m]).trim().split(' '), files = git(['diff-tree', '--no-commit-id', '--name-only', '-r', m]).split('\n').filter(Boolean); info = { commit: m.slice(0, 7), parents, files }; ok13p = parents.length === 1 && parents[0] === TIDES_MAIN && files.length === 1 && files[0] === 'phase1/animals-tab-ui.test.cjs'; }
-          else { const cur = (() => { try { return git(['diff', '--name-only', TIDES_MAIN, '--', 'phase1/animals-tab-ui.test.cjs']).trim(); } catch (_) { return 'x'; } })(); info = { uncommitted: cur }; ok13p = cur === 'phase1/animals-tab-ui.test.cjs' && git(['diff', '--name-only', TIDES_MAIN]).split('\n').filter(Boolean).every(f => f === 'phase1/animals-tab-ui.test.cjs'); } } catch (_) { }
+          else { info = { maintenance: `not found: no commit after ${TIDES_MAIN.slice(0, 7)} on the ancestry path to HEAD touches this suite. The historical maintenance cannot be established; a working-tree difference is not accepted as historical proof` }; ok13p = false; } } catch (_) { }
         if (ok13p === null) { fail++; failed.push('13p'); console.log('NOT RUN  13p: the maintenance commit after TIDES_MAIN could not be read from Git.'); }
-        else ok('13p the Animals-suite maintenance after the Tides navigation payload changes only this suite, on top of TIDES_MAIN (before it is committed: the working tree differs from TIDES_MAIN in this suite only)', ok13p, info); }
+        else ok('13p the Animals-suite maintenance after the Tides navigation payload changes only this suite, on top of TIDES_MAIN (committed history only)', ok13p, info); }
       // 13r (26 Nov 2026, Moon height): MH_MAIN descends from MH_PARENT and its changed paths are EXACTLY the literal MH_FILES
       { let names = null; try { git(['merge-base', '--is-ancestor', MH_PARENT, MH_MAIN]); names = git(['diff', '--name-only', MH_PARENT, MH_MAIN]).split('\n').filter(Boolean); } catch (_) { }
         if (!names) { fail++; failed.push('13r'); console.log(`NOT RUN  13r: ${MH_PARENT.slice(0, 7)}..${MH_MAIN.slice(0, 7)} cannot be read from Git (or ${MH_PARENT.slice(0, 7)} is not an ancestor). The scope check was not made.`); }
@@ -1089,9 +1099,9 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
       // here, that touches this suite; its parent is MH_MAIN and it changes this suite and nothing else.
       { let ok13s = null, info = {}; try { const firsts = git(['log', '--reverse', '--ancestry-path', '--format=%H', MH_MAIN + '..HEAD', '--', 'phase1/animals-tab-ui.test.cjs']).split('\n').filter(Boolean);
           const m = firsts[0]; if (m) { const parents = git(['log', '-1', '--format=%P', m]).trim().split(' '), files = git(['diff-tree', '--no-commit-id', '--name-only', '-r', m]).split('\n').filter(Boolean); info = { commit: m.slice(0, 7), parents, files }; ok13s = parents.length === 1 && parents[0] === MH_MAIN && files.length === 1 && files[0] === 'phase1/animals-tab-ui.test.cjs'; }
-          else { const cur = (() => { try { return git(['diff', '--name-only', MH_MAIN, '--', 'phase1/animals-tab-ui.test.cjs']).trim(); } catch (_) { return 'x'; } })(); info = { uncommitted: cur }; ok13s = cur === 'phase1/animals-tab-ui.test.cjs' && git(['diff', '--name-only', MH_MAIN]).split('\n').filter(Boolean).every(f => f === 'phase1/animals-tab-ui.test.cjs'); } } catch (_) { }
+          else { info = { maintenance: `not found: no commit after ${MH_MAIN.slice(0, 7)} on the ancestry path to HEAD touches this suite. The historical maintenance cannot be established; a working-tree difference is not accepted as historical proof` }; ok13s = false; } } catch (_) { }
         if (ok13s === null) { fail++; failed.push('13s'); console.log('NOT RUN  13s: the maintenance commit after MH_MAIN could not be read from Git.'); }
-        else ok('13s the Animals-suite maintenance after the Moon height payload changes only this suite, on top of MH_MAIN (before it is committed: the working tree differs from MH_MAIN in this suite only)', ok13s, info); }
+        else ok('13s the Animals-suite maintenance after the Moon height payload changes only this suite, on top of MH_MAIN (committed history only)', ok13s, info); }
       // 13t (26 Nov 2026, Moon temperature): DV_MAIN descends from DV_PARENT and its changed paths are EXACTLY the literal DV_FILES
       { let names = null; try { git(['merge-base', '--is-ancestor', DV_PARENT, DV_MAIN]); names = git(['diff', '--name-only', DV_PARENT, DV_MAIN]).split('\n').filter(Boolean); } catch (_) { }
         if (!names) { fail++; failed.push('13t'); console.log(`NOT RUN  13t: ${DV_PARENT.slice(0, 7)}..${DV_MAIN.slice(0, 7)} cannot be read from Git (or ${DV_PARENT.slice(0, 7)} is not an ancestor). The scope check was not made.`); }
@@ -1102,9 +1112,9 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
       // that touches this suite; its parent is DV_MAIN and it changes this suite and nothing else.
       { let ok13u = null, info = {}; try { const firsts = git(['log', '--reverse', '--ancestry-path', '--format=%H', DV_MAIN + '..HEAD', '--', 'phase1/animals-tab-ui.test.cjs']).split('\n').filter(Boolean);
           const m = firsts[0]; if (m) { const parents = git(['log', '-1', '--format=%P', m]).trim().split(' '), files = git(['diff-tree', '--no-commit-id', '--name-only', '-r', m]).split('\n').filter(Boolean); info = { commit: m.slice(0, 7), parents, files }; ok13u = parents.length === 1 && parents[0] === DV_MAIN && files.length === 1 && files[0] === 'phase1/animals-tab-ui.test.cjs'; }
-          else { const cur = (() => { try { return git(['diff', '--name-only', DV_MAIN, '--', 'phase1/animals-tab-ui.test.cjs']).trim(); } catch (_) { return 'x'; } })(); info = { uncommitted: cur }; ok13u = cur === 'phase1/animals-tab-ui.test.cjs' && git(['diff', '--name-only', DV_MAIN]).split('\n').filter(Boolean).every(f => f === 'phase1/animals-tab-ui.test.cjs'); } } catch (_) { }
+          else { info = { maintenance: `not found: no commit after ${DV_MAIN.slice(0, 7)} on the ancestry path to HEAD touches this suite. The historical maintenance cannot be established; a working-tree difference is not accepted as historical proof` }; ok13u = false; } } catch (_) { }
         if (ok13u === null) { fail++; failed.push('13u'); console.log('NOT RUN  13u: the maintenance commit after DV_MAIN could not be read from Git.'); }
-        else ok('13u the Animals-suite maintenance after the Moon temperature payload changes only this suite, on top of DV_MAIN (before it is committed: the working tree differs from DV_MAIN in this suite only)', ok13u, info); }
+        else ok('13u the Animals-suite maintenance after the Moon temperature payload changes only this suite, on top of DV_MAIN (committed history only)', ok13u, info); }
       // 13v (26 Nov 2026, Moon LROC): LR_MAIN descends from LR_PARENT and its changed paths are EXACTLY the literal LR_FILES
       { let names = null; try { git(['merge-base', '--is-ancestor', LR_PARENT, LR_MAIN]); names = git(['diff', '--name-only', LR_PARENT, LR_MAIN]).split('\n').filter(Boolean); } catch (_) { }
         if (!names) { fail++; failed.push('13v'); console.log(`NOT RUN  13v: ${LR_PARENT}..${LR_MAIN} cannot be read from Git (or ${LR_PARENT} is not an ancestor). The scope check was not made.`); }
@@ -1116,9 +1126,9 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
       { let ok13w = null, info = {}; try { const firsts = git(['log', '--reverse', '--ancestry-path', '--format=%H', LR_MAIN + '..HEAD', '--', 'phase1/animals-tab-ui.test.cjs']).split('\n').filter(Boolean);
           const m = firsts[0]; const full = git(['rev-parse', LR_MAIN]).trim();
           if (m) { const parents = git(['log', '-1', '--format=%P', m]).trim().split(' '), files = git(['diff-tree', '--no-commit-id', '--name-only', '-r', m]).split('\n').filter(Boolean); info = { commit: m.slice(0, 7), parents, files }; ok13w = parents.length === 1 && parents[0] === full && files.length === 1 && files[0] === 'phase1/animals-tab-ui.test.cjs'; }
-          else { const cur = (() => { try { return git(['diff', '--name-only', LR_MAIN, '--', 'phase1/animals-tab-ui.test.cjs']).trim(); } catch (_) { return 'x'; } })(); info = { uncommitted: cur }; ok13w = cur === 'phase1/animals-tab-ui.test.cjs' && git(['diff', '--name-only', LR_MAIN]).split('\n').filter(Boolean).every(f => f === 'phase1/animals-tab-ui.test.cjs'); } } catch (_) { }
+          else { info = { maintenance: `not found: no commit after ${LR_MAIN.slice(0, 7)} on the ancestry path to HEAD touches this suite. The historical maintenance cannot be established; a working-tree difference is not accepted as historical proof` }; ok13w = false; } } catch (_) { }
         if (ok13w === null) { fail++; failed.push('13w'); console.log('NOT RUN  13w: the maintenance commit after LR_MAIN could not be read from Git.'); }
-        else ok('13w the Animals-suite maintenance after the Moon LROC payload changes only this suite, on top of LR_MAIN (before it is committed: the working tree differs from LR_MAIN in this suite only)', ok13w, info); }
+        else ok('13w the Animals-suite maintenance after the Moon LROC payload changes only this suite, on top of LR_MAIN (committed history only)', ok13w, info); }
       // 13y (27 Nov 2026, Sky zoom-out Moon picture): SK_MAIN descends from SK_PARENT and its changed paths are EXACTLY the literal SK_FILES
       { let names = null; try { git(['merge-base', '--is-ancestor', SK_PARENT, SK_MAIN]); names = git(['diff', '--name-only', SK_PARENT, SK_MAIN]).split('\n').filter(Boolean); } catch (_) { }
         if (!names) { fail++; failed.push('13y'); console.log(`NOT RUN  13y: ${SK_PARENT}..${SK_MAIN} cannot be read from Git (or ${SK_PARENT} is not an ancestor). The scope check was not made.`); }
@@ -1129,9 +1139,9 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
       { let ok13z = null, info = {}; try { const firsts = git(['log', '--reverse', '--ancestry-path', '--format=%H', SK_MAIN + '..HEAD', '--', 'phase1/animals-tab-ui.test.cjs']).split('\n').filter(Boolean);
           const m = firsts[0]; const full = git(['rev-parse', SK_MAIN]).trim();
           if (m) { const parents = git(['log', '-1', '--format=%P', m]).trim().split(' '), files = git(['diff-tree', '--no-commit-id', '--name-only', '-r', m]).split('\n').filter(Boolean); info = { commit: m.slice(0, 7), parents, files }; ok13z = parents.length === 1 && parents[0] === full && files.length === 1 && files[0] === 'phase1/animals-tab-ui.test.cjs'; }
-          else { const cur = (() => { try { return git(['diff', '--name-only', SK_MAIN, '--', 'phase1/animals-tab-ui.test.cjs']).trim(); } catch (_) { return 'x'; } })(); info = { uncommitted: cur }; ok13z = cur === 'phase1/animals-tab-ui.test.cjs' && git(['diff', '--name-only', SK_MAIN]).split('\n').filter(Boolean).every(f => f === 'phase1/animals-tab-ui.test.cjs'); } } catch (_) { }
+          else { info = { maintenance: `not found: no commit after ${SK_MAIN.slice(0, 7)} on the ancestry path to HEAD touches this suite. The historical maintenance cannot be established; a working-tree difference is not accepted as historical proof` }; ok13z = false; } } catch (_) { }
         if (ok13z === null) { fail++; failed.push('13z'); console.log('NOT RUN  13z: the maintenance commit after SK_MAIN could not be read from Git.'); }
-        else ok('13z the Animals-suite maintenance after the Sky zoom-out Moon picture payload changes only this suite, on top of SK_MAIN (before it is committed: the working tree differs from SK_MAIN in this suite only)', ok13z, info); }
+        else ok('13z the Animals-suite maintenance after the Sky zoom-out Moon picture payload changes only this suite, on top of SK_MAIN (committed history only)', ok13z, info); }
       // 13aa (27 Nov 2026, Moon CRaTER event counts): CR_MAIN descends from CR_PARENT and its changed paths are EXACTLY the literal CR_FILES
       { let names = null; try { git(['merge-base', '--is-ancestor', CR_PARENT, CR_MAIN]); names = git(['diff', '--name-only', CR_PARENT, CR_MAIN]).split('\n').filter(Boolean); } catch (_) { }
         if (!names) { fail++; failed.push('13aa'); console.log(`NOT RUN  13aa: ${CR_PARENT}..${CR_MAIN} cannot be read from Git (or ${CR_PARENT} is not an ancestor). The scope check was not made.`); }
@@ -1142,9 +1152,9 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
       { let ok13ab = null, info = {}; try { const firsts = git(['log', '--reverse', '--ancestry-path', '--format=%H', CR_MAIN + '..HEAD', '--', 'phase1/animals-tab-ui.test.cjs']).split('\n').filter(Boolean);
           const m = firsts[0]; const full = git(['rev-parse', CR_MAIN]).trim();
           if (m) { const parents = git(['log', '-1', '--format=%P', m]).trim().split(' '), files = git(['diff-tree', '--no-commit-id', '--name-only', '-r', m]).split('\n').filter(Boolean); info = { commit: m.slice(0, 7), parents, files }; ok13ab = parents.length === 1 && parents[0] === full && files.length === 1 && files[0] === 'phase1/animals-tab-ui.test.cjs'; }
-          else { const cur = (() => { try { return git(['diff', '--name-only', CR_MAIN, '--', 'phase1/animals-tab-ui.test.cjs']).trim(); } catch (_) { return 'x'; } })(); info = { uncommitted: cur }; ok13ab = cur === 'phase1/animals-tab-ui.test.cjs' && git(['diff', '--name-only', CR_MAIN]).split('\n').filter(Boolean).every(f => f === 'phase1/animals-tab-ui.test.cjs'); } } catch (_) { }
+          else { info = { maintenance: `not found: no commit after ${CR_MAIN.slice(0, 7)} on the ancestry path to HEAD touches this suite. The historical maintenance cannot be established; a working-tree difference is not accepted as historical proof` }; ok13ab = false; } } catch (_) { }
         if (ok13ab === null) { fail++; failed.push('13ab'); console.log('NOT RUN  13ab: the maintenance commit after CR_MAIN could not be read from Git.'); }
-        else ok('13ab the Animals-suite maintenance after the Moon CRaTER event-count payload changes only this suite, on top of CR_MAIN (before it is committed: the working tree differs from CR_MAIN in this suite only)', ok13ab, info); }
+        else ok('13ab the Animals-suite maintenance after the Moon CRaTER event-count payload changes only this suite, on top of CR_MAIN (committed history only)', ok13ab, info); }
       // 13ac (27 Nov 2026, Moon neutron record): LE_MAIN descends from LE_PARENT and its changed paths are EXACTLY the literal LE_FILES
       { let names = null; try { git(['merge-base', '--is-ancestor', LE_PARENT, LE_MAIN]); names = git(['diff', '--name-only', LE_PARENT, LE_MAIN]).split('\n').filter(Boolean); } catch (_) { }
         if (!names) { fail++; failed.push('13ac'); console.log(`NOT RUN  13ac: ${LE_PARENT}..${LE_MAIN} cannot be read from Git (or ${LE_PARENT} is not an ancestor). The scope check was not made.`); }
@@ -1155,9 +1165,9 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
       { let ok13ad = null, info = {}; try { const firsts = git(['log', '--reverse', '--ancestry-path', '--format=%H', LE_MAIN + '..HEAD', '--', 'phase1/animals-tab-ui.test.cjs']).split('\n').filter(Boolean);
           const m = firsts[0]; const full = git(['rev-parse', LE_MAIN]).trim();
           if (m) { const parents = git(['log', '-1', '--format=%P', m]).trim().split(' '), files = git(['diff-tree', '--no-commit-id', '--name-only', '-r', m]).split('\n').filter(Boolean); info = { commit: m.slice(0, 7), parents, files }; ok13ad = parents.length === 1 && parents[0] === full && files.length === 1 && files[0] === 'phase1/animals-tab-ui.test.cjs'; }
-          else { const cur = (() => { try { return git(['diff', '--name-only', LE_MAIN, '--', 'phase1/animals-tab-ui.test.cjs']).trim(); } catch (_) { return 'x'; } })(); info = { uncommitted: cur }; ok13ad = cur === 'phase1/animals-tab-ui.test.cjs' && git(['diff', '--name-only', LE_MAIN]).split('\n').filter(Boolean).every(f => f === 'phase1/animals-tab-ui.test.cjs'); } } catch (_) { }
+          else { info = { maintenance: `not found: no commit after ${LE_MAIN.slice(0, 7)} on the ancestry path to HEAD touches this suite. The historical maintenance cannot be established; a working-tree difference is not accepted as historical proof` }; ok13ad = false; } } catch (_) { }
         if (ok13ad === null) { fail++; failed.push('13ad'); console.log('NOT RUN  13ad: the maintenance commit after LE_MAIN could not be read from Git.'); }
-        else ok('13ad the Animals-suite maintenance after the Moon neutron-record payload changes only this suite, on top of LE_MAIN (before it is committed: the working tree differs from LE_MAIN in this suite only)', ok13ad, info); }
+        else ok('13ad the Animals-suite maintenance after the Moon neutron-record payload changes only this suite, on top of LE_MAIN (committed history only)', ok13ad, info); }
       // 13ae (28 Nov 2026, LEND readout rounding): RD_MAIN descends from RD_PARENT and its changed paths are EXACTLY the literal RD_FILES
       { let names = null; try { git(['merge-base', '--is-ancestor', RD_PARENT, RD_MAIN]); names = git(['diff', '--name-only', RD_PARENT, RD_MAIN]).split('\n').filter(Boolean); } catch (_) { }
         if (!names) { fail++; failed.push('13ae'); console.log(`NOT RUN  13ae: ${RD_PARENT}..${RD_MAIN} cannot be read from Git (or ${RD_PARENT} is not an ancestor). The scope check was not made.`); }
@@ -1168,9 +1178,9 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
       { let ok13af = null, info = {}; try { const firsts = git(['log', '--reverse', '--ancestry-path', '--format=%H', RD_MAIN + '..HEAD', '--', 'phase1/animals-tab-ui.test.cjs']).split('\n').filter(Boolean);
           const m = firsts[0]; const full = git(['rev-parse', RD_MAIN]).trim();
           if (m) { const parents = git(['log', '-1', '--format=%P', m]).trim().split(' '), files = git(['diff-tree', '--no-commit-id', '--name-only', '-r', m]).split('\n').filter(Boolean); info = { commit: m.slice(0, 7), parents, files }; ok13af = parents.length === 1 && parents[0] === full && files.length === 1 && files[0] === 'phase1/animals-tab-ui.test.cjs'; }
-          else { const cur = (() => { try { return git(['diff', '--name-only', RD_MAIN, '--', 'phase1/animals-tab-ui.test.cjs']).trim(); } catch (_) { return 'x'; } })(); info = { uncommitted: cur }; ok13af = cur === 'phase1/animals-tab-ui.test.cjs' && git(['diff', '--name-only', RD_MAIN]).split('\n').filter(Boolean).every(f => f === 'phase1/animals-tab-ui.test.cjs'); } } catch (_) { }
+          else { info = { maintenance: `not found: no commit after ${RD_MAIN.slice(0, 7)} on the ancestry path to HEAD touches this suite. The historical maintenance cannot be established; a working-tree difference is not accepted as historical proof` }; ok13af = false; } } catch (_) { }
         if (ok13af === null) { fail++; failed.push('13af'); console.log('NOT RUN  13af: the maintenance commit after RD_MAIN could not be read from Git.'); }
-        else ok('13af the Animals-suite maintenance after the LEND readout-rounding payload changes only this suite, on top of RD_MAIN (before it is committed: the working tree differs from RD_MAIN in this suite only)', ok13af, info); }
+        else ok('13af the Animals-suite maintenance after the LEND readout-rounding payload changes only this suite, on top of RD_MAIN (committed history only)', ok13af, info); }
       // 13ag (28 Nov 2026, Moon far-UV albedo): LA_MAIN descends from LA_PARENT and its changed paths are EXACTLY the literal LA_FILES
       { let names = null; try { git(['merge-base', '--is-ancestor', LA_PARENT, LA_MAIN]); names = git(['diff', '--name-only', LA_PARENT, LA_MAIN]).split('\n').filter(Boolean); } catch (_) { }
         if (!names) { fail++; failed.push('13ag'); console.log(`NOT RUN  13ag: ${LA_PARENT}..${LA_MAIN} cannot be read from Git (or ${LA_PARENT} is not an ancestor). The scope check was not made.`); }
@@ -1181,9 +1191,9 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
       { let ok13ah = null, info = {}; try { const firsts = git(['log', '--reverse', '--ancestry-path', '--format=%H', LA_MAIN + '..HEAD', '--', 'phase1/animals-tab-ui.test.cjs']).split('\n').filter(Boolean);
           const m = firsts[0]; const full = git(['rev-parse', LA_MAIN]).trim();
           if (m) { const par = git(['rev-parse', m + '^']).trim(), ch = git(['diff', '--name-only', m + '^', m]).split('\n').filter(Boolean); info = { m, par, ch }; ok13ah = par === full && ch.length === 1 && ch[0] === 'phase1/animals-tab-ui.test.cjs'; }
-          else { const cur = (() => { try { return git(['diff', '--name-only', LA_MAIN, '--', 'phase1/animals-tab-ui.test.cjs']).trim(); } catch (_) { return 'x'; } })(); info = { uncommitted: cur }; ok13ah = cur === 'phase1/animals-tab-ui.test.cjs' && git(['diff', '--name-only', LA_MAIN]).split('\n').filter(Boolean).every(f => f === 'phase1/animals-tab-ui.test.cjs'); } } catch (_) { }
+          else { info = { maintenance: `not found: no commit after ${LA_MAIN.slice(0, 7)} on the ancestry path to HEAD touches this suite. The historical maintenance cannot be established; a working-tree difference is not accepted as historical proof` }; ok13ah = false; } } catch (_) { }
         if (ok13ah === null) { fail++; failed.push('13ah'); console.log('NOT RUN  13ah: the maintenance commit after LA_MAIN could not be read from Git.'); }
-        else ok('13ah the Animals-suite maintenance after the Moon far-UV albedo payload changes only this suite, on top of LA_MAIN (before it is committed: the working tree differs from LA_MAIN in this suite only)', ok13ah, info); }
+        else ok('13ah the Animals-suite maintenance after the Moon far-UV albedo payload changes only this suite, on top of LA_MAIN (committed history only)', ok13ah, info); }
       // 13ai (29 Nov 2026, Moon radar CPR): MR_MAIN descends from MR_PARENT and its changed paths are EXACTLY the literal MR_FILES
       { let names = null; try { git(['merge-base', '--is-ancestor', MR_PARENT, MR_MAIN]); names = git(['diff', '--name-only', MR_PARENT, MR_MAIN]).split('\n').filter(Boolean); } catch (_) { }
         if (!names) { fail++; failed.push('13ai'); console.log(`NOT RUN  13ai: ${MR_PARENT}..${MR_MAIN} cannot be read from Git (or ${MR_PARENT} is not an ancestor). The scope check was not made.`); }
@@ -1194,9 +1204,9 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
       { let ok13aj = null, info = {}; try { const firsts = git(['log', '--reverse', '--ancestry-path', '--format=%H', MR_MAIN + '..HEAD', '--', 'phase1/animals-tab-ui.test.cjs']).split('\n').filter(Boolean);
           const m = firsts[0]; const full = git(['rev-parse', MR_MAIN]).trim();
           if (m) { const par = git(['rev-parse', m + '^']).trim(), ch = git(['diff', '--name-only', m + '^', m]).split('\n').filter(Boolean); info = { m, par, ch }; ok13aj = par === full && ch.length === 1 && ch[0] === 'phase1/animals-tab-ui.test.cjs'; }
-          else { const cur = (() => { try { return git(['diff', '--name-only', MR_MAIN, '--', 'phase1/animals-tab-ui.test.cjs']).trim(); } catch (_) { return 'x'; } })(); info = { uncommitted: cur }; ok13aj = cur === 'phase1/animals-tab-ui.test.cjs' && git(['diff', '--name-only', MR_MAIN]).split('\n').filter(Boolean).every(f => f === 'phase1/animals-tab-ui.test.cjs'); } } catch (_) { }
+          else { info = { maintenance: `not found: no commit after ${MR_MAIN.slice(0, 7)} on the ancestry path to HEAD touches this suite. The historical maintenance cannot be established; a working-tree difference is not accepted as historical proof` }; ok13aj = false; } } catch (_) { }
         if (ok13aj === null) { fail++; failed.push('13aj'); console.log('NOT RUN  13aj: the maintenance commit after MR_MAIN could not be read from Git.'); }
-        else ok('13aj the Animals-suite maintenance after the Moon radar CPR payload changes only this suite, on top of MR_MAIN (before it is committed: the working tree differs from MR_MAIN in this suite only)', ok13aj, info); }
+        else ok('13aj the Animals-suite maintenance after the Moon radar CPR payload changes only this suite, on top of MR_MAIN (committed history only)', ok13aj, info); }
       // 13ak (29 Nov 2026, Moon height V3.1): L8_MAIN descends from L8_PARENT and its changed paths are EXACTLY the literal L8_FILES
       { let names = null; try { git(['merge-base', '--is-ancestor', L8_PARENT, L8_MAIN]); names = git(['diff', '--name-only', L8_PARENT, L8_MAIN]).split('\n').filter(Boolean); } catch (_) { }
         if (!names) { fail++; failed.push('13ak'); console.log(`NOT RUN  13ak: ${L8_PARENT}..${L8_MAIN} cannot be read from Git (or ${L8_PARENT} is not an ancestor). The scope check was not made.`); }
@@ -1207,9 +1217,9 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
       { let ok13al = null, info = {}; try { const firsts = git(['log', '--reverse', '--ancestry-path', '--format=%H', L8_MAIN + '..HEAD', '--', 'phase1/animals-tab-ui.test.cjs']).split('\n').filter(Boolean);
           const m = firsts[0]; const full = git(['rev-parse', L8_MAIN]).trim();
           if (m) { const par = git(['rev-parse', m + '^']).trim(), ch = git(['diff', '--name-only', m + '^', m]).split('\n').filter(Boolean); info = { m, par, ch }; ok13al = par === full && ch.length === 1 && ch[0] === 'phase1/animals-tab-ui.test.cjs'; }
-          else { const cur = (() => { try { return git(['diff', '--name-only', L8_MAIN, '--', 'phase1/animals-tab-ui.test.cjs']).trim(); } catch (_) { return 'x'; } })(); info = { uncommitted: cur }; ok13al = cur === 'phase1/animals-tab-ui.test.cjs' && git(['diff', '--name-only', L8_MAIN]).split('\n').filter(Boolean).every(f => f === 'phase1/animals-tab-ui.test.cjs'); } } catch (_) { }
+          else { info = { maintenance: `not found: no commit after ${L8_MAIN.slice(0, 7)} on the ancestry path to HEAD touches this suite. The historical maintenance cannot be established; a working-tree difference is not accepted as historical proof` }; ok13al = false; } } catch (_) { }
         if (ok13al === null) { fail++; failed.push('13al'); console.log('NOT RUN  13al: the maintenance commit after L8_MAIN could not be read from Git.'); }
-        else ok('13al the Animals-suite maintenance after the Moon height V3.1 payload changes only this suite, on top of L8_MAIN (before it is committed: the working tree differs from L8_MAIN in this suite only)', ok13al, info); }
+        else ok('13al the Animals-suite maintenance after the Moon height V3.1 payload changes only this suite, on top of L8_MAIN (committed history only)', ok13al, info); }
       // 13am (30 Nov 2026, Moon 12b): LP_MAIN descends from LP_PARENT and its changed paths are EXACTLY the literal LP_FILES
       { let names = null; try { git(['merge-base', '--is-ancestor', LP_PARENT, LP_MAIN]); names = git(['diff', '--name-only', LP_PARENT, LP_MAIN]).split('\n').filter(Boolean); } catch (_) { }
         if (!names) { fail++; failed.push('13am'); console.log(`NOT RUN  13am: ${LP_PARENT}..${LP_MAIN} cannot be read from Git (or ${LP_PARENT} is not an ancestor). The scope check was not made.`); }
@@ -1220,10 +1230,10 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
       { let ok13an = null, info = {}; try { const firsts = git(['log', '--reverse', '--ancestry-path', '--format=%H', LP_MAIN + '..HEAD', '--', 'phase1/animals-tab-ui.test.cjs']).split('\n').filter(Boolean);
           const m = firsts[0]; const full = git(['rev-parse', LP_MAIN]).trim();
           if (m) { const par = git(['rev-parse', m + '^']).trim(), ch = git(['diff', '--name-only', m + '^', m]).split('\n').filter(Boolean); info = { m, par, ch }; ok13an = par === full && ch.length === 1 && ch[0] === 'phase1/animals-tab-ui.test.cjs'; }
-          else { const cur = (() => { try { return git(['diff', '--name-only', LP_MAIN, '--', 'phase1/animals-tab-ui.test.cjs']).trim(); } catch (_) { return 'x'; } })(); info = { uncommitted: cur }; ok13an = cur === 'phase1/animals-tab-ui.test.cjs' && git(['diff', '--name-only', LP_MAIN]).split('\n').filter(Boolean).every(f => f === 'phase1/animals-tab-ui.test.cjs'); }
+          else { info = { maintenance: `not found: no commit after ${LP_MAIN.slice(0, 7)} on the ancestry path to HEAD touches this suite. The historical maintenance cannot be established; a working-tree difference is not accepted as historical proof` }; ok13an = false; }
         } catch (_) { }
         if (ok13an === null) { fail++; failed.push('13an'); console.log('NOT RUN  13an: the maintenance commit after LP_MAIN could not be read from Git.'); }
-        else ok('13an the Animals-suite maintenance after the Moon 12b payload changes only this suite, on top of LP_MAIN (before it is committed: the working tree differs from LP_MAIN in this suite only)', ok13an, info); }
+        else ok('13an the Animals-suite maintenance after the Moon 12b payload changes only this suite, on top of LP_MAIN (committed history only)', ok13an, info); }
       // 13ap (30 Nov 2026, Sun reference): SR_MAIN descends from SR_PARENT and its changed paths are EXACTLY the literal SR_FILES
       { let names = null; try { git(['merge-base', '--is-ancestor', SR_PARENT, SR_MAIN]); names = git(['diff', '--name-only', SR_PARENT, SR_MAIN]).split('\n').filter(Boolean); } catch (_) { }
         if (!names) { fail++; failed.push('13ap'); console.log(`NOT RUN  13ap: ${SR_PARENT}..${SR_MAIN} cannot be read from Git (or ${SR_PARENT} is not an ancestor). The scope check was not made.`); }
@@ -1234,10 +1244,10 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
       { let ok13aq = null, info = {}; try { const firsts = git(['log', '--reverse', '--ancestry-path', '--format=%H', SR_MAIN + '..HEAD', '--', 'phase1/animals-tab-ui.test.cjs']).split('\n').filter(Boolean);
           const m = firsts[0]; const full = git(['rev-parse', SR_MAIN]).trim();
           if (m) { const par = git(['rev-parse', m + '^']).trim(), ch = git(['diff', '--name-only', m + '^', m]).split('\n').filter(Boolean); info = { m, par, ch }; ok13aq = par === full && ch.length === 1 && ch[0] === 'phase1/animals-tab-ui.test.cjs'; }
-          else { const cur = (() => { try { return git(['diff', '--name-only', SR_MAIN, '--', 'phase1/animals-tab-ui.test.cjs']).trim(); } catch (_) { return 'x'; } })(); info = { uncommitted: cur }; ok13aq = cur === 'phase1/animals-tab-ui.test.cjs' && git(['diff', '--name-only', SR_MAIN]).split('\n').filter(Boolean).every(f => f === 'phase1/animals-tab-ui.test.cjs'); }
+          else { info = { maintenance: `not found: no commit after ${SR_MAIN.slice(0, 7)} on the ancestry path to HEAD touches this suite. The historical maintenance cannot be established; a working-tree difference is not accepted as historical proof` }; ok13aq = false; }
         } catch (_) { }
         if (ok13aq === null) { fail++; failed.push('13aq'); console.log('NOT RUN  13aq: the maintenance commit after SR_MAIN could not be read from Git.'); }
-        else ok('13aq the Animals-suite maintenance after the Sun reference payload changes only this suite, on top of SR_MAIN (before it is committed: the working tree differs from SR_MAIN in this suite only)', ok13aq, info); }
+        else ok('13aq the Animals-suite maintenance after the Sun reference payload changes only this suite, on top of SR_MAIN (committed history only)', ok13aq, info); }
       // 13as (30 Nov 2026, Sun additions A): TP_MAIN descends from TP_PARENT and its changed paths are EXACTLY the literal TP_FILES
       { let names = null; try { git(['merge-base', '--is-ancestor', TP_PARENT, TP_MAIN]); names = git(['diff', '--name-only', TP_PARENT, TP_MAIN]).split('\n').filter(Boolean); } catch (_) { }
         if (!names) { fail++; failed.push('13as'); console.log(`NOT RUN  13as: ${TP_PARENT}..${TP_MAIN} cannot be read from Git (or ${TP_PARENT} is not an ancestor). The scope check was not made.`); }
@@ -1249,10 +1259,10 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
       { let ok13at = null, info = {}; try { const firsts = git(['log', '--reverse', '--ancestry-path', '--format=%H', TP_MAIN + '..HEAD', '--', 'phase1/animals-tab-ui.test.cjs']).split('\n').filter(Boolean);
           const m = firsts[0]; const full = git(['rev-parse', TP_MAIN]).trim();
           if (m) { const par = git(['rev-parse', m + '^']).trim(), ch = git(['diff', '--name-only', m + '^', m]).split('\n').filter(Boolean); info = { m, par, ch }; ok13at = par === full && ch.length === 1 && ch[0] === 'phase1/animals-tab-ui.test.cjs'; }
-          else { const cur = (() => { try { return git(['diff', '--name-only', TP_MAIN, '--', 'phase1/animals-tab-ui.test.cjs']).trim(); } catch (_) { return 'x'; } })(); info = { uncommitted: cur }; ok13at = cur === 'phase1/animals-tab-ui.test.cjs' && git(['diff', '--name-only', TP_MAIN]).split('\n').filter(Boolean).every(f => f === 'phase1/animals-tab-ui.test.cjs'); }
+          else { info = { maintenance: `not found: no commit after ${TP_MAIN.slice(0, 7)} on the ancestry path to HEAD touches this suite. The historical maintenance cannot be established; a working-tree difference is not accepted as historical proof` }; ok13at = false; }
         } catch (_) { }
         if (ok13at === null) { fail++; failed.push('13at'); console.log('NOT RUN  13at: the maintenance commit after TP_MAIN could not be read from Git.'); }
-        else ok('13at the Animals-suite maintenance after the Sun additions A payload changes only this suite, on top of TP_MAIN (before it is committed: the working tree differs from TP_MAIN in this suite only)', ok13at, info); }
+        else ok('13at the Animals-suite maintenance after the Sun additions A payload changes only this suite, on top of TP_MAIN (committed history only)', ok13at, info); }
       // 13au (30 Nov 2026, Sun additions C): WI_MAIN descends from WI_PARENT and its changed paths are EXACTLY the literal WI_FILES
       { let names = null; try { git(['merge-base', '--is-ancestor', WI_PARENT, WI_MAIN]); names = git(['diff', '--name-only', WI_PARENT, WI_MAIN]).split('\n').filter(Boolean); } catch (_) { }
         if (!names) { fail++; failed.push('13au'); console.log(`NOT RUN  13au: ${WI_PARENT}..${WI_MAIN} cannot be read from Git (or ${WI_PARENT} is not an ancestor). The scope check was not made.`); }
@@ -1264,10 +1274,10 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
       { let ok13av = null, info = {}; try { const firsts = git(['log', '--reverse', '--ancestry-path', '--format=%H', WI_MAIN + '..HEAD', '--', 'phase1/animals-tab-ui.test.cjs']).split('\n').filter(Boolean);
           const m = firsts[0]; const full = git(['rev-parse', WI_MAIN]).trim();
           if (m) { const par = git(['rev-parse', m + '^']).trim(), ch = git(['diff', '--name-only', m + '^', m]).split('\n').filter(Boolean); info = { m, par, ch }; ok13av = par === full && ch.length === 1 && ch[0] === 'phase1/animals-tab-ui.test.cjs'; }
-          else { const cur = (() => { try { return git(['diff', '--name-only', WI_MAIN, '--', 'phase1/animals-tab-ui.test.cjs']).trim(); } catch (_) { return 'x'; } })(); info = { uncommitted: cur }; ok13av = cur === 'phase1/animals-tab-ui.test.cjs' && git(['diff', '--name-only', WI_MAIN]).split('\n').filter(Boolean).every(f => f === 'phase1/animals-tab-ui.test.cjs'); }
+          else { info = { maintenance: `not found: no commit after ${WI_MAIN.slice(0, 7)} on the ancestry path to HEAD touches this suite. The historical maintenance cannot be established; a working-tree difference is not accepted as historical proof` }; ok13av = false; }
         } catch (_) { }
         if (ok13av === null) { fail++; failed.push('13av'); console.log('NOT RUN  13av: the maintenance commit after WI_MAIN could not be read from Git.'); }
-        else ok('13av the Animals-suite maintenance after the Sun additions C payload changes only this suite, on top of WI_MAIN (before it is committed: the working tree differs from WI_MAIN in this suite only)', ok13av, info); }
+        else ok('13av the Animals-suite maintenance after the Sun additions C payload changes only this suite, on top of WI_MAIN (committed history only)', ok13av, info); }
       // 13ax (1 Dec 2026, SIGNALS section 3): SG_MAIN descends from SG_PARENT and its changed paths are EXACTLY the literal SG_FILES
       { let names = null; try { git(['merge-base', '--is-ancestor', SG_PARENT, SG_MAIN]); names = git(['diff', '--name-only', SG_PARENT, SG_MAIN]).split('\n').filter(Boolean); } catch (_) { }
         if (!names) { fail++; failed.push('13ax'); console.log(`NOT RUN  13ax: ${SG_PARENT}..${SG_MAIN} cannot be read from Git (or ${SG_PARENT} is not an ancestor). The scope check was not made.`); }
@@ -1279,10 +1289,10 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
       { let ok13ay = null, info = {}; try { const firsts = git(['log', '--reverse', '--ancestry-path', '--format=%H', SG_MAIN + '..HEAD', '--', 'phase1/animals-tab-ui.test.cjs']).split('\n').filter(Boolean);
           const m = firsts[0]; const full = git(['rev-parse', SG_MAIN]).trim();
           if (m) { const par = git(['rev-parse', m + '^']).trim(), ch = git(['diff', '--name-only', m + '^', m]).split('\n').filter(Boolean); info = { m, par, ch }; ok13ay = par === full && ch.length === 1 && ch[0] === 'phase1/animals-tab-ui.test.cjs'; }
-          else { const cur = (() => { try { return git(['diff', '--name-only', SG_MAIN, '--', 'phase1/animals-tab-ui.test.cjs']).trim(); } catch (_) { return 'x'; } })(); info = { uncommitted: cur }; ok13ay = cur === 'phase1/animals-tab-ui.test.cjs' && git(['diff', '--name-only', SG_MAIN]).split('\n').filter(Boolean).every(f => f === 'phase1/animals-tab-ui.test.cjs'); }
+          else { info = { maintenance: `not found: no commit after ${SG_MAIN.slice(0, 7)} on the ancestry path to HEAD touches this suite. The historical maintenance cannot be established; a working-tree difference is not accepted as historical proof` }; ok13ay = false; }
         } catch (_) { }
         if (ok13ay === null) { fail++; failed.push('13ay'); console.log('NOT RUN  13ay: the maintenance commit after SG_MAIN could not be read from Git.'); }
-        else ok('13ay the Animals-suite maintenance after the SIGNALS payload changes only this suite, on top of SG_MAIN (before it is committed: the working tree differs from SG_MAIN in this suite only)', ok13ay, info); }
+        else ok('13ay the Animals-suite maintenance after the SIGNALS payload changes only this suite, on top of SG_MAIN (committed history only)', ok13ay, info); }
       // 13ba (1 Dec 2026, SIGNALS section 4): SD_MAIN descends from SD_PARENT and its changed paths are EXACTLY the literal SD_FILES; no other page or script
       { let names = null; try { git(['merge-base', '--is-ancestor', SD_PARENT, SD_MAIN]); names = git(['diff', '--name-only', SD_PARENT, SD_MAIN]).split('\n').filter(Boolean); } catch (_) { }
         if (!names) { fail++; failed.push('13ba'); console.log(`NOT RUN  13ba: ${SD_PARENT}..${SD_MAIN} cannot be read from Git (or ${SD_PARENT} is not an ancestor). The scope check was not made.`); }
@@ -1294,10 +1304,10 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
       { let ok13bb = null, info = {}; try { const firsts = git(['log', '--reverse', '--ancestry-path', '--format=%H', SD_MAIN + '..HEAD', '--', 'phase1/animals-tab-ui.test.cjs']).split('\n').filter(Boolean);
           const m = firsts[0]; const full = git(['rev-parse', SD_MAIN]).trim();
           if (m) { const par = git(['rev-parse', m + '^']).trim(), ch = git(['diff', '--name-only', m + '^', m]).split('\n').filter(Boolean); info = { m, par, ch }; ok13bb = par === full && ch.length === 1 && ch[0] === 'phase1/animals-tab-ui.test.cjs'; }
-          else { const cur = (() => { try { return git(['diff', '--name-only', SD_MAIN, '--', 'phase1/animals-tab-ui.test.cjs']).trim(); } catch (_) { return 'x'; } })(); info = { uncommitted: cur }; ok13bb = cur === 'phase1/animals-tab-ui.test.cjs' && git(['diff', '--name-only', SD_MAIN]).split('\n').filter(Boolean).every(f => f === 'phase1/animals-tab-ui.test.cjs'); }
+          else { info = { maintenance: `not found: no commit after ${SD_MAIN.slice(0, 7)} on the ancestry path to HEAD touches this suite. The historical maintenance cannot be established; a working-tree difference is not accepted as historical proof` }; ok13bb = false; }
         } catch (_) { }
         if (ok13bb === null) { fail++; failed.push('13bb'); console.log('NOT RUN  13bb: the maintenance commit after SD_MAIN could not be read from Git.'); }
-        else ok('13bb the Animals-suite maintenance after the SIGNALS section 4 payload changes only this suite, on top of SD_MAIN (before it is committed: the working tree differs from SD_MAIN in this suite only)', ok13bb, info); }
+        else ok('13bb the Animals-suite maintenance after the SIGNALS section 4 payload changes only this suite, on top of SD_MAIN (committed history only)', ok13bb, info); }
       // 13bd (2 Dec 2026, SIGNALS section 5): SA_MAIN descends from SA_PARENT and its changed paths are EXACTLY the literal SA_FILES; no other page or script
       { let names = null; try { git(['merge-base', '--is-ancestor', SA_PARENT, SA_MAIN]); names = git(['diff', '--name-only', SA_PARENT, SA_MAIN]).split('\n').filter(Boolean); } catch (_) { }
         if (!names) { fail++; failed.push('13bd'); console.log(`NOT RUN  13bd: ${SA_PARENT}..${SA_MAIN} cannot be read from Git (or ${SA_PARENT} is not an ancestor). The scope check was not made.`); }
@@ -1309,10 +1319,10 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
       { let ok13be = null, info = {}; try { const firsts = git(['log', '--reverse', '--ancestry-path', '--format=%H', SA_MAIN + '..HEAD', '--', 'phase1/animals-tab-ui.test.cjs']).split('\n').filter(Boolean);
           const m = firsts[0]; const full = git(['rev-parse', SA_MAIN]).trim();
           if (m) { const par = git(['rev-parse', m + '^']).trim(), ch = git(['diff', '--name-only', m + '^', m]).split('\n').filter(Boolean); info = { m, par, ch }; ok13be = par === full && ch.length === 1 && ch[0] === 'phase1/animals-tab-ui.test.cjs'; }
-          else { const cur = (() => { try { return git(['diff', '--name-only', SA_MAIN, '--', 'phase1/animals-tab-ui.test.cjs']).trim(); } catch (_) { return 'x'; } })(); info = { uncommitted: cur }; ok13be = cur === 'phase1/animals-tab-ui.test.cjs' && git(['diff', '--name-only', SA_MAIN]).split('\n').filter(Boolean).every(f => f === 'phase1/animals-tab-ui.test.cjs'); }
+          else { info = { maintenance: `not found: no commit after ${SA_MAIN.slice(0, 7)} on the ancestry path to HEAD touches this suite. The historical maintenance cannot be established; a working-tree difference is not accepted as historical proof` }; ok13be = false; }
         } catch (_) { }
         if (ok13be === null) { fail++; failed.push('13be'); console.log('NOT RUN  13be: the maintenance commit after SA_MAIN could not be read from Git.'); }
-        else ok('13be the Animals-suite maintenance after the SIGNALS section 5 payload changes only this suite, on top of SA_MAIN (before it is committed: the working tree differs from SA_MAIN in this suite only)', ok13be, info); }
+        else ok('13be the Animals-suite maintenance after the SIGNALS section 5 payload changes only this suite, on top of SA_MAIN (committed history only)', ok13be, info); }
       // 13bg (2 Dec 2026, SIGNALS section 6): SE_MAIN descends from SE_PARENT and its changed paths are EXACTLY the literal SE_FILES; no other page or script
       { let names = null; try { git(['merge-base', '--is-ancestor', SE_PARENT, SE_MAIN]); names = git(['diff', '--name-only', SE_PARENT, SE_MAIN]).split('\n').filter(Boolean); } catch (_) { }
         if (!names) { fail++; failed.push('13bg'); console.log(`NOT RUN  13bg: ${SE_PARENT}..${SE_MAIN} cannot be read from Git (or ${SE_PARENT} is not an ancestor). The scope check was not made.`); }
@@ -1324,10 +1334,10 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
       { let ok13bh = null, info = {}; try { const firsts = git(['log', '--reverse', '--ancestry-path', '--format=%H', SE_MAIN + '..HEAD', '--', 'phase1/animals-tab-ui.test.cjs']).split('\n').filter(Boolean);
           const m = firsts[0]; const full = git(['rev-parse', SE_MAIN]).trim();
           if (m) { const par = git(['rev-parse', m + '^']).trim(), ch = git(['diff', '--name-only', m + '^', m]).split('\n').filter(Boolean); info = { m, par, ch }; ok13bh = par === full && ch.length === 1 && ch[0] === 'phase1/animals-tab-ui.test.cjs'; }
-          else { const cur = (() => { try { return git(['diff', '--name-only', SE_MAIN, '--', 'phase1/animals-tab-ui.test.cjs']).trim(); } catch (_) { return 'x'; } })(); info = { uncommitted: cur }; ok13bh = cur === 'phase1/animals-tab-ui.test.cjs' && git(['diff', '--name-only', SE_MAIN]).split('\n').filter(Boolean).every(f => f === 'phase1/animals-tab-ui.test.cjs'); }
+          else { info = { maintenance: `not found: no commit after ${SE_MAIN.slice(0, 7)} on the ancestry path to HEAD touches this suite. The historical maintenance cannot be established; a working-tree difference is not accepted as historical proof` }; ok13bh = false; }
         } catch (_) { }
         if (ok13bh === null) { fail++; failed.push('13bh'); console.log('NOT RUN  13bh: the maintenance commit after SE_MAIN could not be read from Git.'); }
-        else ok('13bh the Animals-suite maintenance after the SIGNALS section 6 payload changes only this suite, on top of SE_MAIN (before it is committed: the working tree differs from SE_MAIN in this suite only)', ok13bh, info); }
+        else ok('13bh the Animals-suite maintenance after the SIGNALS section 6 payload changes only this suite, on top of SE_MAIN (committed history only)', ok13bh, info); }
     }   // closes 13a's else. The Timeline pins 13f (baseline), 13g, 13h and 13i were retired on 9 Dec 2026 (RETIRED_13).
     // ----- current checks (Animals test separation, 9 Dec 2026): these examine the CURRENT files and stay active on current code.
     // They carry the Animals guarantees that used to sit inside the retired preservation pins (13b, 13e moon/sun/sources, 13h), checked on their own.
@@ -1335,9 +1345,13 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
       const pages = ['index.html', 'timeline.html', 'moon.html', 'sun.html', 'tides.html', 'signals.html', 'sources.html'], bad = pages.filter(f => { const t = served(f); return t.split(tabL).length !== 2 || t.split(menuL).length !== 2; });
       ok('13c1 the Animals tab link and the Animals menu link are on every other page exactly once each (index, timeline, moon, sun, tides, signals, sources; tab order and the header as a whole: signals-nav)', bad.length === 0, bad); }
     { const b = served('sources.html'), bl = b.split('\n'), at = bl.findIndex(l => l.startsWith('  <p><b>Plains zebra, collar Z3866')), ctxOk = at >= 0 && bl[at + 1] === CTX_SOURCES && b.split(CTX_SOURCES).length === 2;
-      const section = /  <h2 id="animals">[\s\S]*?(?=  <h2 id="search">)/.test(b), shortcut = b.split('<a href="#animals">Animals</a>').length === 2;
-      const ids = ['10.5441/001/1.f3550b4f', '10.5281/zenodo.5575189', 'ptt id 98364', '10.5441/001/1.3hp3s250', '10.5061/dryad.vx0k6djp7', '10.5066/P1ETBSYE', 'Low-use class'].filter(x => !b.includes(x)), noPreview = !/private preview/i.test(b);
-      ok('13c2 sources.html, Animals: the reviewed zebra land-context block once, on the line after the zebra\'s source paragraph; the Animals section; exactly one shortcut to it; all six sources and the omitted Low-use class; never says private preview', ctxOk && section && shortcut && ids.length === 0 && noPreview, { ctxOk, section, shortcut, missing: ids, noPreview }); }
+      // Revision 1 (GPT R3): the identifiers are looked for inside the actual Animals section (its heading to the next h2), and every anchor
+      // whose href is #animals is counted, whatever its attribute layout; the one shortcut must still read "Animals".
+      const a0 = b.indexOf('<h2 id="animals">'), nx = a0 < 0 ? -1 : b.slice(a0 + 1).search(/\n  <h2 /), sec = a0 < 0 ? '' : (nx < 0 ? b.slice(a0) : b.slice(a0, a0 + 1 + nx)), section = sec.length > 0;
+      const anchors = [...b.matchAll(/<a\b[^>]*?\bhref\s*=\s*(["']?)#animals\1(?=[\s>])[^>]*>([\s\S]*?)<\/a>/gi)].map(m => m[2].trim()), shortcut = anchors.length === 1 && anchors[0] === 'Animals';
+      const zebraIn = section && sec.includes('<p><b>Plains zebra, collar Z3866');
+      const ids = ['10.5441/001/1.f3550b4f', '10.5281/zenodo.5575189', 'ptt id 98364', '10.5441/001/1.3hp3s250', '10.5061/dryad.vx0k6djp7', '10.5066/P1ETBSYE', 'Low-use class'].filter(x => !sec.includes(x)), noPreview = !/private preview/i.test(b);
+      ok('13c2 sources.html, Animals: the reviewed zebra land-context block once, on the line after the zebra\'s source paragraph, inside the Animals section; exactly one #animals link on the page (any attribute layout), reading "Animals"; all six sources and the omitted Low-use class inside the Animals section; never says private preview', ctxOk && section && zebraIn && shortcut && ids.length === 0 && noPreview, { ctxOk, section, zebraIn, anchors, missingFromSection: ids, noPreview }); }
     ok('13e sources.html (assessment card) carries the reviewed assessment-card Sources change exactly once: the "What it is not" paragraph\'s new conservation sentence and the "Conservation assessments (five cards)" paragraph before "Not available yet", and neither main line it replaces', asSrcOk(served('sources.html')));
     const ctx = await ctxFor(browser, { width: 1280, height: 860 }); await ctx.route('**/' + HUB + '/**', r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify({ layer: 'x', retrieved_at: new Date().toISOString(), stale_after_s: 10800, source_status: 'ok', cells: {}, record_format: 'rows', record_fields: [], records: [] }) }));
     const page = await ctx.newPage(), reqs = []; page.on('request', r => reqs.push(r.url())); await page.goto(BASE + '/index.html#journey=' + Z, { waitUntil: 'domcontentloaded' }); await page.waitForFunction(() => window.ME && ME.layers, null, { timeout: 30000 }); await page.waitForTimeout(1500);
