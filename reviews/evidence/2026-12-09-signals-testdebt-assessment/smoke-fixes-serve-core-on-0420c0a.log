@@ -1,0 +1,14 @@
+FAIL  Sources 360: no page-level horizontal overflow
+      got: {"W":360,"sw":646,"maxRight":340,"split":[],"codeIntact":true,"para":"<b>Collection:</b> the hub makes one request each hour (about 100 KB, about 1,300 buoys, measured 3 Nov 2026) and publishes one current snapshot, which replaces the previous one on the globe. What the hub retains beyond that is stated, from the hub's own report, in <a href=\"#kept\">What Mother Earth keeps</a>. Before anything is shown it checks the header and units, each row's time, position and buoy id, and that the count has not collapsed (at least 200 buoys, and at least half the previous count). A report stamped <b>in the future</b> (10 buoys on 3 Nov 2026) is refused and counted, never drawn. If an hourly update fail
+FAIL  Sources 360: no text in the page body is laid out past the page edge
+      got: ["Signals: ionosphere — one ionogram from Grahamstow","(PNG, 66,135 bytes, sha256 21eb509a954824741bec62c"]
+FAIL  Sources 390: no page-level horizontal overflow
+      got: {"W":390,"sw":646,"maxRight":370,"split":[],"codeIntact":true,"para":"<b>Collection:</b> the hub makes one request each hour (about 100 KB, about 1,300 buoys, measured 3 Nov 2026) and publishes one current snapshot, which replaces the previous one on the globe. What the hub retains beyond that is stated, from the hub's own report, in <a href=\"#kept\">What Mother Earth keeps</a>. Before anything is shown it checks the header and units, each row's time, position and buoy id, and that the count has not collapsed (at least 200 buoys, and at least half the previous count). A report stamped <b>in the future</b> (10 buoys on 3 Nov 2026) is refused and counted, never drawn. If an hourly update fail
+FAIL  Sources 390: no text in the page body is laid out past the page edge
+      got: ["Signals: ionosphere — one ionogram from Grahamstow","(PNG, 66,135 bytes, sha256 21eb509a954824741bec62c"]
+FAIL  Sources 430: no page-level horizontal overflow
+      got: {"W":430,"sw":646,"maxRight":410,"split":[],"codeIntact":true,"para":"<b>Collection:</b> the hub makes one request each hour (about 100 KB, about 1,300 buoys, measured 3 Nov 2026) and publishes one current snapshot, which replaces the previous one on the globe. What the hub retains beyond that is stated, from the hub's own report, in <a href=\"#kept\">What Mother Earth keeps</a>. Before anything is shown it checks the header and units, each row's time, position and buoy id, and that the count has not collapsed (at least 200 buoys, and at least half the previous count). A report stamped <b>in the future</b> (10 buoys on 3 Nov 2026) is refused and counted, never drawn. If an hourly update fail
+FAIL  Sources 430: no text in the page body is laid out past the page edge
+      got: ["Signals: ionosphere — one ionogram from Grahamstow","(PNG, 66,135 bytes, sha256 21eb509a954824741bec62c"]
+
+smoke-fixes: 107 passed, 6 failed
