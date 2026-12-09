@@ -1,5 +1,7 @@
 # SIGNALS programme checklist
 
+**Rev 115, 9 Dec 2026 — sound 1c merged (Chad's Approve line; GPT PASS filed unchanged)**: ☑ merge `c637dd9` of `1cd4ea8` (tests and records only; 162 served paths unchanged; live 162/162). Separate from the historical gates (☑ `982dbd6`). Next, on its own go: Animals separation. Held: C2, handover.
+
 **Rev 114, 9 Dec 2026 — sound 1c repair preview (Chad's go; separate from the completed historical gates)**: ☐ GPT review of branch `signals-sound-1c` (change `7cdb3d5`): global catalogue list retired from `signals-sound-ui` 1c (owner: `signals-ui` 1e); section 4 "historical recording" assertion kept as 1c; `BREAK=page-sound-label` fails exactly 1c; 87/0, signals-ui 66/0; 0/162 served changed. ☑ historical gates stay complete (merge `982dbd6`). Held: Animals separation, C2, handover.
 
 **Rev 113, 9 Dec 2026 — historical gates merged (Chad's Approve line; GPT PASS filed unchanged)**: ☑ merge `982dbd6` of `d411e77` (tests and records only; 162 served paths unchanged; live 162/162); ☑ N1 recorded (eight proof controls; six real-suite control runs). Held: sound 1c, Animals separation, C2, handover.

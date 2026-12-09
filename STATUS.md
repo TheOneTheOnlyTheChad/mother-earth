@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 9 Dec 2026
 
+## 9 Dec 09:22 SAST — **Sound 1c merged on Chad's Approve line** (tests and records only; served files unchanged; separate from the historical gates)
+- Main and the approved head rechecked (`9c56cd5`, `1cd4ea8`). Merge **`c637dd9`** (parents `9c56cd5`, `1cd4ea8`; tree = approved head), pushed 09:22:17; Pages success 09:23:31. The 162 served paths are byte-identical to `9c56cd5`. Live: S12 verifier unchanged, `manifest_ok` true, 162/162 (09:23:41–09:24:34). No new manifest, no broad tests.
+- GPT's focused review PASS filed unchanged (`f3ee988d…e1bb`; zip `bb7b1a90…c96c`). Record `reviews/2026-12-09-signals-sound-1c-merge-record.md`. Next, on its own go: Animals separation. Held: C2, handover.
+
 ## 9 Dec (see commit time) — **Sound 1c repair: tests-only preview for GPT** (branch `signals-sound-1c`; nothing served changed)
 - On Chad's go, from main `9c56cd5`: `signals-sound-ui` 1c no longer compares a catalogue list frozen before §11/§12A (`signals-ui` 1e owns the current list); it keeps section 4's "historical recording" assertion, found by its `#sound` link (exactly one entry). New `BREAK=page-sound-label` edits only that label in the served page copy.
 - Change `7cdb3d5`: sound suite 87/0 (main 86/1, old 1c); `BREAK=page-sound-label` 86/1 failing exactly 1c; unknown BREAK exits 2; `signals-ui` 66/0. Scope: 1 file under `phase1/`, 0 of 162 served paths. Record `reviews/2026-12-09-signals-sound-1c-preview.md`. No manifest, merge or deployment; Animals separation, C2, handover held.
