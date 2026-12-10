@@ -11,7 +11,8 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8899', ROOT = path.join(__dirn
 const DIR = 'assets/signals/schumann-longterm/', SRC = JSON.parse(fs.readFileSync(path.join(ROOT, DIR + 'SOURCE.json'))), A = SRC.assets.data;
 const RAW = fs.readFileSync(path.join(ROOT, DIR + A.file)), D = JSON.parse(RAW);
 const JS = fs.readFileSync(path.join(ROOT, 'signals-schumann-longterm.js'), 'utf8'), HTML = fs.readFileSync(path.join(ROOT, 'signals.html'), 'utf8');
-const BASE_HTML = cp.execSync('git show main:signals.html', { cwd: ROOT });
+const BASE_REF = 'cb4e0fe9086890abd90a3306d7a4bce445fb2e7b';   // frozen integration base (GPT preview review, 10 Dec 2026)
+const BASE_HTML = cp.execSync(`git show ${BASE_REF}:signals.html`, { cwd: ROOT });
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex'), sri = t => 'sha384-' + crypto.createHash('sha384').update(t).digest('base64');
 const CAP = { data: 38000, module: 14000, firstUse: 52000, html: +(process.env.CAP_HTML || 3500) };   // D7, accepted by Chad 10 Dec 2026
 const LOADER_AT = "<script>(()=>{const $=i=>document.getElementById(i),v1=$('sr-v1')";
@@ -31,6 +32,7 @@ const BREAKS = {
   'readout-hover-only': [["$('sl-read').textContent = r[0] === null", "$('sl-read').textContent = '' && r[0] === null"]],
   'no-window-cross': [["if (!S.wide && w !== S.win) { S.win = w; draw(); } else mark();", "if (!S.wide && w !== S.win) { S.m = S.win * WIN + (w > S.win ? WIN - 1 : 0); mark(); } else mark();"]],
   'squeeze-252': [["S.wide = pw >= WIDE_MIN;", "S.wide = true;"]],
+  'unguarded-user-redraw': [["const guard = f => ev => { if (S.state !== 'ready') return; try { f(ev); } catch (e) { fail(S.gen, 'the grid could not be drawn', 'draw'); } };", "const guard = f => f;"]],
   'budget-over': [["(() => {\n'use strict';", "(() => {\n'use strict';\n/*" + 'x'.repeat(300) + "*/"]],
 };
 const HTML_BREAKS = {   // [pattern, replacement, inLoader]
@@ -43,7 +45,8 @@ const HTML_BREAKS = {   // [pattern, replacement, inLoader]
   'withheld-reason-removed': [[" The source material checked does not explain the match, so both months of each pair are left out. This is our exclusion, not a gap marked in the source; nothing is filled in.", "", false]],
 };
 if (BREAK && !BREAKS[BREAK] && !HTML_BREAKS[BREAK]) { console.log('unknown BREAK ' + BREAK); process.exit(2); }
-let jsServed = JS, htmlServed = HTML;
+let jsServed = process.env.MODULE_REF ? cp.execSync(`git show ${process.env.MODULE_REF}:signals-schumann-longterm.js`, { cwd: path.join(__dirname, '..') }).toString() : JS, htmlServed = HTML;
+if (process.env.MODULE_REF) console.log('module served from', process.env.MODULE_REF);
 const apply = (src, edits) => { for (const [a, z] of edits) { const i = src.lastIndexOf(a); if (i < 0) { console.log(`BREAK ${BREAK} did not apply: ${a.slice(0, 70)}`); process.exit(2); }
   src = src.slice(0, i) + z + src.slice(i + a.length); } return src; };
 const applyHtml = (src, edits) => { for (const [a, z, inLoader] of edits) {
@@ -68,9 +71,14 @@ ok('0b loader integrity matches the module', HTML.includes(sri(JS)));
 ok('0c data: 24 withheld months (12 pairs, both members), 228 shown', WH.size === 24 && [...WH].every(([a, b]) => WH.get(b) === a) && D.values.filter(r => r[0] !== null).length === 228);
 ok('0d data within its cap (D7 38,000 B)', RAW.length <= CAP.data, RAW.length);
 ok('0e served module within its cap (D7 14,000 B)', Buffer.byteLength(jsServed) <= CAP.module, Buffer.byteLength(jsServed));
-const growth = Buffer.byteLength(HTML) - BASE_HTML.length; console.log('measured: signals.html growth over main', growth, 'B; module', Buffer.byteLength(JS), 'data', RAW.length);
+const growth = Buffer.byteLength(HTML) - BASE_HTML.length; console.log('measured: signals.html growth over the frozen base', growth, 'B; module', Buffer.byteLength(JS), 'data', RAW.length);
 ok(`0f static signals.html growth within ${CAP.html} B (D7)`, growth <= CAP.html, growth);
-ok('0g released Feb 2023 module unchanged against main', cp.execSync('git diff --quiet main -- signals-schumann.js assets/signals/schumann/ ; echo $?', { cwd: ROOT }).toString().trim() === '0');
+{ const bs = BASE_HTML.toString(), loaders = bs.match(/<script>\(\(\)=>\{.*?<\/script>/gs) || [];
+  ok('0h every inline loader of the frozen base is byte-identical in this page (' + loaders.length + ')', loaders.length === 14 && loaders.every(x => HTML.includes(x)), loaders.filter(x => !HTML.includes(x)).map(x => x.slice(0, 60)));
+  const blk = (a, z) => { const i = bs.indexOf(a); return bs.slice(i, bs.indexOf(z, i) + z.length); };
+  const feb = [blk('<div class="sg-load" id="sr-load">', '</div>'), blk('<details class="sg-tablebox" id="sr-summary" open>', '</details>'), blk('<section id="schumann"', '</figure>')];
+  ok('0i the released Feb 2023 load block, table and intro are byte-identical to the frozen base', feb.every(x => x.length > 200 && HTML.includes(x))); }
+ok('0g released Feb 2023 module and data unchanged against the frozen base', cp.execSync(`git diff --quiet ${BASE_REF} -- signals-schumann.js assets/signals/schumann/ ; echo $?`, { cwd: ROOT }).toString().trim() === '0');
 
 async function page(opts = {}) {
   const b = await chromium.launch();
@@ -84,7 +92,8 @@ async function page(opts = {}) {
   await p.route(/signals-schumann-longterm\.js(\?|$)/, async r => { log.mod++; log.bytes.mod = Buffer.byteLength(js); if (opts.modDelay) await new Promise(z => setTimeout(z, opts.modDelay));
     try { await r.fulfill({ contentType: 'application/javascript', body: js }); } catch (e) { /* aborted */ } });
   await p.route(/signals-schumann\.js(\?|$)/, async r => { log.febMod++; if (opts.febDelay) await new Promise(z => setTimeout(z, opts.febDelay)); try { await r.continue(); } catch (e) { /* closed */ } });
-  await p.route(/assets\/signals\/schumann\//, async r => { log.feb++; try { await r.continue(); } catch (e) { /* closed */ } });
+  await p.route(/assets\/signals\/schumann\//, async r => { log.feb++; const n = log.feb; if (opts.febDataDelay && n === 1) await new Promise(z => setTimeout(z, opts.febDataDelay));
+    if (opts.febDataHttp && n === 1) return r.fulfill({ status: opts.febDataHttp, body: 'unavailable' }).catch(() => {}); try { await r.continue(); } catch (e) { /* closed */ } });
   await p.route(/assets\/signals\/schumann-longterm\//, async r => { log.a++; log.reqs++; const n = log.reqs;
     if (opts.http && !(opts.httpOnce && n > 1)) return r.fulfill({ status: opts.http, body: 'unavailable' });
     let body = over || RAW; log.bytes.data = body.length;
@@ -263,6 +272,41 @@ const cells = p => p.evaluate(() => { const r = [...document.querySelectorAll('#
     await p.waitForTimeout(2500); const s = await St(p);
     ok('11k Feb loading continues hidden and does not disturb C3 (C3 ready, Feb ready in its hidden block)', s.state === 'ready' && await p.evaluate(() => window.__sgSchumannState.state === 'ready' && document.getElementById('sr-days').hidden), [s, log]);
   } catch (e) { ok('11k block completed', false, String(e.message).slice(0, 300)); }
+  await b.close(); }
+
+  // 12. R1 (GPT preview review): a failure in any user-driven redraw or readout update withdraws the grid (drawing-failure contract)
+  const svgFault = () => { const e = document.getElementById('sl-svg'); Object.defineProperty(e, 'innerHTML', { configurable: true, get() { return ''; }, set() { throw new Error('injected redraw fault'); } }); };
+  const readFault = () => { const e = document.getElementById('sl-read'); Object.defineProperty(e, 'textContent', { configurable: true, get() { return 'stale'; }, set() { throw new Error('injected readout fault'); } }); };
+  const withdrawn = async (p, name) => { const s = await St(p), u = await ui(p);
+    ok(name, s.state === 'failed' && s.kind === 'draw' && u.viewEmpty && !u.retryHidden && u.retryText === 'Try again' && /Drawing failed/.test(u.status) && u.staticOk, [s, u]); };
+  for (const [name, w, prep, act] of [
+    ['12a keyboard window crossing with a redraw fault (390 px, December 2000 → Right)', 390, async p => keys(p, 'End'), async p => { await p.evaluate(svgFault); await keys(p, 'ArrowRight'); }],
+    ['12b Later button with a redraw fault (390 px)', 390, async () => {}, async p => { await p.evaluate(svgFault); await p.evaluate(() => document.getElementById('sl-next').click()); }],
+    ['12c readout update fault on a plain move (wide)', 1200, async () => {}, async p => { await p.evaluate(readFault); await keys(p, 'ArrowRight'); }],
+    ['12d step button with a readout fault (wide)', 1200, async () => {}, async p => { await p.evaluate(readFault); await p.evaluate(() => document.querySelector('#sl-view [data-d="h1"]').click()); }]]) {
+    const { b, p, errs } = await page({ w }); try {
+      await choose(p, 'years'); await settle(p); const s0 = await St(p); if (s0.state !== 'ready') throw new Error('C3 not ready before the fault: ' + JSON.stringify(s0)); await prep(p); await act(p); await p.waitForTimeout(200); await withdrawn(p, name + ': failed (draw), grid and readout withdrawn, Try again, static text stays');
+      await p.evaluate(() => document.getElementById('sl-retry').click()); await settle(p); ok(name + ': Try again recovers', (await St(p)).state === 'ready');
+      ok(name + ': no uncaught page error', errs.length === 0, errs);
+    } catch (e) { ok(name + ' block completed', false, String(e.message).slice(0, 200)); }
+    await b.close(); }
+
+  // 13. Feb 2023 work started before switching may finish hidden (released module unchanged): it stays usable and never touches C3
+  { const { b, p } = await page({ febDataDelay: 2000 }); try {
+    await p.click('#sr-open'); await p.waitForTimeout(400); await choose(p, 'years'); await settle(p); const c3 = await St(p);
+    await p.waitForTimeout(2500); const feb = await p.evaluate(() => window.__sgSchumannState.state), c3b = await St(p);
+    ok('13a delayed Feb data completes while hidden; C3 unchanged (ready, same generation)', feb === 'ready' && c3b.state === 'ready' && c3b.gen === c3.gen, [feb, c3, c3b]);
+    await choose(p, 'days'); ok('13b back to 11 days: the Feb view is ready and shown; C3 released', await p.evaluate(() => window.__sgSchumannState.state === 'ready' && !document.getElementById('sr-view').hidden && !document.getElementById('sr-days').hidden) && (await St(p)).state === 'idle');
+  } catch (e) { ok('13a-b block completed', false, String(e.message).slice(0, 200)); }
+  await b.close(); }
+  { const { b, p } = await page({ febDataHttp: 503 }); try {
+    await p.click('#sr-open'); await choose(p, 'years'); await settle(p);
+    await p.waitForFunction(() => window.__sgSchumannState && window.__sgSchumannState.state === 'failed'); const c3 = await St(p);
+    ok('13c Feb data failure while hidden leaves C3 ready', c3.state === 'ready', c3);
+    await choose(p, 'days'); const t = await p.evaluate(() => ({ s: window.__sgSchumannState.state, b: document.getElementById('sr-open').textContent, h: document.getElementById('sr-open').hidden }));
+    ok('13d back to 11 days: the Feb view offers Try again', t.s === 'failed' && t.b === 'Try again' && !t.h, t);
+    await p.click('#sr-open'); await p.waitForFunction(() => window.__sgSchumannState.state === 'ready'); ok('13e Feb Try again loads', true);
+  } catch (e) { ok('13c-e block completed', false, String(e.message).slice(0, 200)); }
   await b.close(); }
 
   console.log(`signals-schumann-longterm-ui: ${pass} passed, ${fail} failed` + (BREAK ? ` (BREAK=${BREAK})` : ''));

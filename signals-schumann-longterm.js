@@ -1,5 +1,4 @@
-/* Signals §8 C3: Nagycenk mode-1 monthly means per UT hour, 1994–2014. Lazy, SRI-pinned; contract: C3 assessment rev 2 §5–§6
- * (Chad's D1–D9, 10 Dec 2026). D1(b): 24 withheld months drawn hatched, never coloured or interpolated. */
+/* Signals §8 C3, lazy and SRI-pinned. Contract: C3 assessment rev 2 §5–§6; Chad's D1–D9 (10 Dec 2026). */
 (() => {
 'use strict';
 const $ = id => document.getElementById(id);
@@ -102,6 +101,7 @@ function colour(v) {
   const t = Math.max(0, Math.min(1, (v - LO) / (HI - LO))) * 4, i = Math.min(3, Math.floor(t)), f = t - i, a = STOPS[i], b = STOPS[i + 1];
   return '#' + a.map((x, j) => Math.round(x + (b[j] - x) * f).toString(16).padStart(2, '0')).join('');
 }
+const guard = f => ev => { if (S.state !== 'ready') return; try { f(ev); } catch (e) { fail(S.gen, 'the grid could not be drawn', 'draw'); } };
 function build() {
   view.innerHTML = `
 <div class="sg-fig">
@@ -109,9 +109,9 @@ function build() {
 <div class="sl-box"><svg id="sl-svg" tabindex="0" role="application" aria-label="Monthly grid: left and right arrows move one month, up and down one UT hour, Page Up and Page Down twelve months, Home and End the first and last month shown." aria-describedby="sl-read"></svg></div>
 <div class="sl-ctl"><button type="button" data-d="m-1">◀ Month</button><button type="button" data-d="m1">Month ▶</button><button type="button" data-d="h-1">▲ Hour</button><button type="button" data-d="h1">Hour ▼</button></div>
 <p class="sl-read" id="sl-read" aria-live="polite"></p></div>`;
-  const svg = $('sl-svg'); svg.addEventListener('keydown', onKey); svg.addEventListener('pointerdown', onPointer);
-  $('sl-prev').addEventListener('click', () => setWin(S.win - 1)); $('sl-next').addEventListener('click', () => setWin(S.win + 1));
-  view.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => { const d = b.dataset.d; d[0] === 'm' ? move(+d.slice(1), 0) : move(0, +d.slice(1)); }));
+  const svg = $('sl-svg'), on = (e, t, f) => e.addEventListener(t, guard(f)); on(svg, 'keydown', onKey); on(svg, 'pointerdown', onPointer);
+  on($('sl-prev'), 'click', () => setWin(S.win - 1)); on($('sl-next'), 'click', () => setWin(S.win + 1));
+  view.querySelectorAll('[data-d]').forEach(b => on(b, 'click', () => { const d = b.dataset.d; d[0] === 'm' ? move(+d.slice(1), 0) : move(0, +d.slice(1)); }));
 }
 const span = () => S.wide ? [0, NM] : [S.win * WIN, S.win * WIN + WIN];
 function geom() {

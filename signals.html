@@ -676,7 +676,7 @@ const arm=k=>{clearTimeout(tm);tm=setTimeout(()=>f(k,'it took longer than 20 sec
 const go=(rec,t)=>{if(window.__sgAnimals){window.__sgAnimals.open(rec,t);return}want=rec;t0=t;st.textContent='Loading…';if(s){arm(g);return}const k=++g;
 s=document.createElement('script');s.src='signals-animals.js?v=202612021300';s.integrity='sha384-CpUbKzAUe7y+gf9Kc44hqhXDG4zoaI5JK1BtM84pgRL3ffR/A8VFgX/sx8feWBgZ';arm(k);
 s.onload=()=>{clearTimeout(tm);if(k!==g)return;if(!window.__sgAnimals)return f(k,'its code is not usable');g++;s=null;window.__sgAnimals.open(want,t0)};
-s.onerror=()=>{clearTimeout(tm);f(k,'its code failed to load or match its fingerprint')};document.body.appendChild(s)};
+s.onerror=()=>{clearTimeout(tm);f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)};
 for(const b of bs)b.addEventListener('click',()=>go(b.dataset.rec,performance.now()));
 addEventListener('pageshow',e=>{if(e.persisted&&!window.__sgAnimals&&s){g++;clearTimeout(tm);s.remove();s=null;st.textContent='Stopped when you left. Nothing is shown.'}})})();</script>
 <script>(()=>{const b=document.getElementById('ss-open'),st=document.getElementById('ss-status');let g=0;
@@ -694,7 +694,7 @@ b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSolar){
 b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-solar.js?v=202612031200';s.integrity='sha384-ZbEPW35/4jbNMmZF9vOet+DYbM6tvPnIQ0pjQrDWTCWaOQxC9ET0Gt+MFXifDCco';
 tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgSolar)return f(k,'its code is not usable');g++;window.__sgSolar.open(t0)};
-s.onerror=()=>{f(k,'its code failed to load or match its fingerprint')};document.body.appendChild(s)});
+s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
 <script>(()=>{const b=document.getElementById('em-open'),st=document.getElementById('em-status'),L=b.textContent;let g=0,s=null,tm=0;
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
@@ -703,7 +703,7 @@ b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgLandsat
 b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-landsat.js?v=202612032000';s.integrity='sha384-x8DAEz8/z7HmJOTNgiBhKTNmZ3ISUxL1esPNmKQvnt731L0l4mxCKgcnAB5x1quW';
 tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgLandsat)return f(k,'its code is not usable');g++;window.__sgLandsat.open(t0)};
-s.onerror=()=>{f(k,'its code failed to load or match its fingerprint')};document.body.appendChild(s)});
+s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
 <script>(()=>{const b=document.getElementById('si-open'),st=document.getElementById('si-status'),L=b.textContent;let g=0,s=null,tm=0;
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
@@ -712,7 +712,7 @@ b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgInfraso
 b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-infrasound.js?v=202612041135';s.integrity='sha384-jkVMQDc8FB+QoVoMZaP73jwd+CyhwhcXxd/DDYEnQ9K3W/W7+OjFFSvaMEOnPRhd';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgInfrasound)return f(k,'its code is not usable');g++;window.__sgInfrasound.open(t0)};
-s.onerror=()=>{f(k,'its code failed to load or match its fingerprint')};document.body.appendChild(s)});
+s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
 <script>(()=>{const b=document.getElementById('sr-open'),st=document.getElementById('sr-status'),L=b.textContent;let g=0,s=null,tm=0;
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
@@ -721,17 +721,17 @@ b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSchuman
 b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-schumann.js?v=202612081900';s.integrity='sha384-hc2U0eX9UNRQTPEypJpogVlc7hwlGq80EQG5qRjfmlUxlepaTtUoBVgXfO/1vBv4';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgSchumann)return f(k,'its code is not usable');g++;window.__sgSchumann.open(t0)};
-s.onerror=()=>{f(k,'its code failed to load or match its fingerprint')};document.body.appendChild(s)});
+s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
 <script>(()=>{const $=i=>document.getElementById(i),v1=$('sr-v1'),v2=$('sr-v2'),D=$('sr-days'),Y=$('sr-years'),st=$('sl-status'),r=$('sl-retry');let g=0,s=null,tm=0;
 const M=()=>window.__sgSchumannLT,drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();r.hidden=false;r.textContent='Try again';st.textContent='Couldn’t load the grid ('+w+').'};
 const stop=w=>{g++;if(s){drop();r.hidden=false;r.textContent='Show the 21 years';st.textContent=w}if(M())M().close(w)};
 const go=()=>{const t0=performance.now();if(M()){M().open(t0);return}if(s)return;const k=++g;r.hidden=true;st.textContent='Loading…';
-s=document.createElement('script');s.src='signals-schumann-longterm.js?v=202612100800';s.integrity='sha384-ZV0/4le1fsmMKGHpiYQKlKm8Xf3YBxKznWhQWAqKJ9XZKwHdNbjtBB3IuTZl6t7H';
+s=document.createElement('script');s.src='signals-schumann-longterm.js?v=202612101000';s.integrity='sha384-L5aQPiEg2zQd9EpTgl5X6rj2DjH1vlUO8P6ymltPHzNxkz3TFMmeyDOwovVuBOAC';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!M())return f(k,'its code is not usable');M().open(t0)};
-s.onerror=()=>f(k,'its code failed to load or match its fingerprint');document.body.appendChild(s)};
+s.onerror=()=>f(k,'its code could not be fetched or did not match its fingerprint');document.body.appendChild(s)};
 const pick=y=>{v1.setAttribute('aria-pressed',!y);v2.setAttribute('aria-pressed',y);D.hidden=y;Y.hidden=!y;if(y)go();else stop('Stopped: you switched view.')};
 v1.addEventListener('click',()=>{if(Y.hidden)return;pick(false)});v2.addEventListener('click',()=>{if(!Y.hidden)return;pick(true)});r.addEventListener('click',go);
 addEventListener('hashchange',()=>{if(location.hash!=='#schumann')stop('Stopped: you left this section.')});
@@ -743,7 +743,7 @@ b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgMagneti
 b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-magnetic.js?v=202612041700';s.integrity='sha384-OL2JrhLl1nsrihLWZsbZlE5a1bljBATPy+JjbvDxieWzDbOTPuUah0HlZUEw++pv';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgMagnetic)return f(k,'its code is not usable');g++;window.__sgMagnetic.open(t0)};
-s.onerror=()=>{f(k,'its code failed to load or match its fingerprint')};document.body.appendChild(s)});
+s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
 <script>(()=>{const b=document.getElementById('io-open'),st=document.getElementById('io-status'),L=b.textContent;let g=0,s=null,tm=0;
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
@@ -752,7 +752,7 @@ b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgIono){w
 b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-iono.js?v=202612081300';s.integrity='sha384-mvUVRp/yU7wdgaTzyVvHEatRccOBIPByVmG5uyVT2ie9AEsgPc7zq9W1kdrLMhOC';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgIono)return f(k,'its code is not usable');g++;window.__sgIono.open(t0)};
-s.onerror=()=>{f(k,'its code failed to load or match its fingerprint')};document.body.appendChild(s)});
+s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
 <script>(()=>{const b=document.getElementById('sf-open'),st=document.getElementById('sf-status'),L=b.textContent;let g=0,s=null,tm=0;
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
@@ -761,7 +761,7 @@ b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSpectra
 b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-spectral.js?v=202612091705';s.integrity='sha384-lTChBHpD8woQKhV6LziT+gs5X9ndnZfkgLJcVnRJmHoFTmmbRnKumC4DkzMjXww2';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgSpectral)return f(k,'its code is not usable');g++;window.__sgSpectral.open(t0)};
-s.onerror=()=>{f(k,'its code failed to load or match its fingerprint')};document.body.appendChild(s)});
+s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
 <script>(()=>{const b=document.getElementById('gw-open'),st=document.getElementById('gw-status'),L=b.textContent;let g=0,s=null,tm=0;
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
@@ -770,7 +770,7 @@ b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgGw){win
 b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-gw.js?v=202612050915';s.integrity='sha384-fEE1zjiN3H5pLBEs/LTkV+V04VZga10tx4dfsqI6JRX4KiLW9/z7x6RbF7Xq0R5I';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgGw)return f(k,'its code is not usable');g++;window.__sgGw.open(t0)};
-s.onerror=()=>{f(k,'its code failed to load or match its fingerprint')};document.body.appendChild(s)});
+s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
 <script>(()=>{const b=document.getElementById('ra-open'),st=document.getElementById('ra-status'),L=b.textContent;let g=0,s=null,tm=0;
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
@@ -779,7 +779,7 @@ b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgRadio){
 b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-radio.js?v=202612061400';s.integrity='sha384-WjC++/O/PGd/fimxFhiB0mzwNgfmBUW11a+Erceri6DO562i3We1lTeJY8z8koPA';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgRadio)return f(k,'its code is not usable');g++;window.__sgRadio.open(t0)};
-s.onerror=()=>{f(k,'its code failed to load or match its fingerprint')};document.body.appendChild(s)});
+s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
 <script>(()=>{const b=document.getElementById('mk-open'),st=document.getElementById('mk-status'),L=b.textContent;let g=0,s=null,tm=0;
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
@@ -788,7 +788,7 @@ b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgRadioAs
 b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-radioastro.js?v=202612071715';s.integrity='sha384-mEWtiDFtqjQmshToV3VK0ZaaQHW+IMIvJKxkife61G7k0fF0xp4GZ0aLzEoalmd4';
 tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgRadioAstro)return f(k,'its code is not usable');g++;window.__sgRadioAstro.open(t0)};
-s.onerror=()=>{f(k,'its code failed to load or match its fingerprint')};document.body.appendChild(s)});
+s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
 const stop=w=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped '+w+'. Nothing was loaded; open it again to load.'};
 addEventListener('pagehide',()=>stop('when you left'));addEventListener('hashchange',()=>{if(location.hash!=='#radioastro')stop('when you left this section')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop('because the page was hidden')})})();</script>

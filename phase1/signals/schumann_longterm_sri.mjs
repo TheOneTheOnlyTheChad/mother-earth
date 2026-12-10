@@ -1,6 +1,6 @@
 // Stamp or check signals.html's loader for signals-schumann-longterm.js (C3): the cache key and the subresource-integrity hash.
-//   node phase1/signals/schumann_sri.mjs --write KEY     (KEY = a new, never-used cache key, e.g. 202612011500)
-//   node phase1/signals/schumann_sri.mjs --check
+//   node phase1/signals/schumann_longterm_sri.mjs --write KEY     (KEY = a new, never-used cache key, e.g. 202612011500)
+//   node phase1/signals/schumann_longterm_sri.mjs --check
 import fs from 'fs'; import crypto from 'crypto'; import path from 'path'; import { fileURLToPath } from 'url';
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const html = path.join(ROOT, 'signals.html'), js = fs.readFileSync(path.join(ROOT, 'signals-schumann-longterm.js'));

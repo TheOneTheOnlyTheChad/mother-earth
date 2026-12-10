@@ -4,9 +4,10 @@
   SIGNALS_SCHUMANN_SRC=<retained _source-data/signals-schumann/> python3 phase1/signals/test_build_schumann_longterm.py
 
 Expectations are recomputed here from the retained file with this file's own parser (csv module, not the builder's functions):
-tokens, identical-month pairs, withheld rows, byte size and pins. Builder breaks (BREAK=fill-withheld, BREAK=one-side) and tampered
-copies of the source (one token changed so a pair is no longer identical; a new identical pair; a changed byte; a wrong MD5 in the
-export's file list) must make the build fail.
+tokens, identical-month pairs, withheld rows, byte size and pins. Executed failure controls: the builder breaks BREAK=fill-withheld,
+BREAK=one-side and BREAK=drop-pair (the pinned pair list no longer matching the source's groups), a copy of the source with one changed
+byte, and a wrong MD5 in the export's file list; each must make the build fail. (Rev 1 of this header also promised changed-pair and
+new-pair source mutations, which were never performed; corrected per GPT's preview review, 10 Dec 2026.)
 """
 import csv, hashlib, io, json, os, shutil, subprocess, sys, tempfile
 

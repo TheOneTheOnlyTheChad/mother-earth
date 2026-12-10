@@ -1,0 +1,132 @@
+== BREAK=arrow-past-edge: 83 passed, 4 failed
+FAIL 3a Up at 00 UT stays 
+FAIL 1-6 block completed "page.focus: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#sl-svg')\u001b[22m\n"
+FAIL 7k Right at December 2014 stays 
+FAIL 7 block completed "page.focus: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#sl-svg')\u001b[22m\n"
+== BREAK=auto-scale: 110 passed, 1 failed
+FAIL 1k first 30 cells coloured on the fixed 7.74–8.06 Hz scale [["#248a8d","#23928c","#25938a"],["#25878d","#228e8d","#21908d"]]
+== BREAK=budget-over: 110 passed, 1 failed
+FAIL 0e served module within its cap (D7 14,000 B) 14300
+== BREAK=caption-not-spectrum-removed: 110 passed, 1 failed
+FAIL 2 wording: not a spectrum "not a spectrum"
+== BREAK=eager-load: 
+FAIL 1a nothing of C3 fetched on page load {"mod":1,"a":1,"feb":0,"febMod":0,"bytes":{"mod":13995,"data":36969},"reqs":1}
+FAIL 1c opening the Feb 2023 view fetches nothing of C3 {"mod":1,"a":1,"feb":1,"febMod":1,"bytes":{"mod":13995,"data":36969},"reqs":1}
+FAIL 1d choosing 21 years: ready, one generation {"state":"ready","why":"","kind":"","gen":2,"m":0,"h":0,"win":0,"wide":true}
+FAIL 1e exactly module + data on choosing {"mod":1,"a":2,"feb":1,"febMod":1,"bytes":{"mod":13995,"data":36969},"reqs":2}
+FAIL 6c choosing 21 years again: new generation, data re-verified [{"state":"ready","why":"","kind":"","gen":4,"m":0,"h":0,"win":0,"wide":true},{"mod":1,"a":3,"
+FAIL 10a HTTP 503: network failure, Try again offered [{"state":"ready","why":"","kind":"","gen":3,"m":0,"h":0,"win":0,"wide":true},{"years":true,"days":false,"
+== BREAK=interpolate-withheld: 107 passed, 4 failed
+FAIL 0e served module within its cap (D7 14,000 B) 14039
+FAIL 1i 24 hatched withheld columns, exactly the data file’s withheld months [12,13,14,15,16,17,18,19,20,60,61,62,63,64,65,66,67,68,170,224]
+FAIL 1j 228 × 24 = 5,472 coloured cells 5568
+FAIL 7d window 1: its 20 withheld months hatched, (84 − 20) × 24 cells [[12,13,14,15,16,17,18,19,20,60,61,62,63,64,65,66,67,68],1584]
+== BREAK=loader-no-gen-check: 109 passed, 2 failed
+FAIL 11e switch away while the module is still loading: module not adopted, nothing loaded [{"state":"ready","why":"","kind":"","gen":1,"m":0,"h":0,"win":0,"wid
+FAIL 11f choosing again loads once and is ready (one generation) [{"state":"ready","why":"","kind":"","gen":2,"m":0,"h":0,"win":0,"wide":true},{"mod":1,"a":2,"f
+== BREAK=no-hash: 106 passed, 3 failed
+FAIL 8a tampered file: integrity failure, nothing drawn, no retry; static text stays [{"state":"failed","why":"the data file is not valid (parse)","kind":"schem
+FAIL 10d clock past 15 s after hashing: the pre-reveal check refuses to show it [{"state":"ready","why":"","kind":"","gen":1,"m":0,"h":0,"win":0,"wide":true},{"
+FAIL 12c readout update fault on a plain move (wide) block completed "page.focus: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#sl-sv
+== BREAK=no-leave-stop: 107 passed, 3 failed
+FAIL 11g leaving the section (hashchange) while loading: idle, nothing drawn, Show offered [{"state":"loading","why":"","kind":"","gen":1,"m":0,"h":0,"win":0,"w
+FAIL 11h the late response changes nothing 
+FAIL 11g-j block completed "page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#sl-retry')\u001b[22m\n\u001b[2m    - locator re
+== BREAK=no-prereveal-check: 110 passed, 1 failed
+FAIL 10d clock past 15 s after hashing: the pre-reveal check refuses to show it [{"state":"ready","why":"","kind":"","gen":1,"m":0,"h":0,"win":0,"wide":true},{"
+== BREAK=no-schema: 100 passed, 9 failed
+FAIL 9 schema: a withheld month given values → schema failure, nothing drawn, no retry [{"state":"ready","why":"","kind":"","gen":1,"m":0,"h":0,"win":0,"wide"
+FAIL 9 schema: a withheld month dropped from the list → schema failure, nothing drawn, no retry [{"state":"ready","why":"","kind":"","gen":1,"m":0,"h":0,"win"
+FAIL 9 schema: a shown value set to null → schema failure, nothing drawn, no retry [{"state":"ready","why":"","kind":"","gen":1,"m":0,"h":0,"win":0,"wide":tru
+FAIL 9 schema: a value outside 7–9 Hz → schema failure, nothing drawn, no retry [{"state":"ready","why":"","kind":"","gen":1,"m":0,"h":0,"win":0,"wide":true
+FAIL 9 schema: zero for a value → schema failure, nothing drawn, no retry [{"state":"ready","why":"","kind":"","gen":1,"m":0,"h":0,"win":0,"wide":true},{"year
+FAIL 9 schema: 251 months → schema failure, nothing drawn, no retry [{"state":"failed","why":"the grid could not be drawn","kind":"draw","gen":2,"m":0,"h":0,"
+FAIL 9 schema: licence changed → schema failure, nothing drawn, no retry [{"state":"ready","why":"","kind":"","gen":1,"m":0,"h":0,"win":0,"wide":true},{"years
+FAIL 9 schema: extra key → schema failure, nothing drawn, no retry [{"state":"ready","why":"","kind":"","gen":1,"m":0,"h":0,"win":0,"wide":true},{"years":true
+FAIL 12d step button with a readout fault (wide) block completed "page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#sl-view [
+== BREAK=no-window-cross: 98 passed, 12 failed
+FAIL 0e served module within its cap (D7 14,000 B) 14031
+FAIL 7g Right past the window edge: window 2, January 2001 {"state":"ready","why":"","kind":"","gen":1,"m":83,"h":0,"win":0,"wide":false}
+FAIL 7h window text follows 
+FAIL 7i Later: window 3, same position in window (January 2008) {"state":"ready","why":"","kind":"","gen":1,"m":167,"h":0,"win":1,"wide":false}
+FAIL 7j Later disabled at the last window 
+FAIL 7k Right at December 2014 stays 
+FAIL 7l Left past the window start: window 2, December 2007 {"state":"ready","why":"","kind":"","gen":1,"m":84,"h":0,"win":1,"wide":false}
+FAIL 7m step button crosses back to window 3 
+FAIL 7n a tap selects the nearest cell (window 3, month 41 of the window, 12 UT) {"state":"ready","why":"","kind":"","gen":1,"m":124,"h":12,"win":1,"wide":false
+FAIL 7o readout after tap "May 2004, 12 UT (month 125 of 252): 7.934 Hz (published monthly mean)."
+FAIL 12a keyboard window crossing with a redraw fault (390 px, December 2000 → Right): failed (draw), grid and readout withdrawn, Try again, static text stays
+FAIL 12a keyboard window crossing with a redraw fault (390 px, December 2000 → Right) block completed "page.click: Timeout 30000ms exceeded.\nCall log:\n\u001
+== BREAK=readout-hover-only: 93 passed, 3 failed
+FAIL 0e served module within its cap (D7 14,000 B) 14001
+FAIL 3f Home then Page Up ×2: January 1996 
+FAIL 1-6 block completed "page.focus: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#sl-svg')\u001b[22m\n"
+== BREAK=retry-after-integrity: 99 passed, 10 failed
+FAIL 8a tampered file: integrity failure, nothing drawn, no retry; static text stays [{"state":"failed","why":"the data file does not match its fingerprint","ki
+FAIL 9 schema: a withheld month given values → schema failure, nothing drawn, no retry [{"state":"failed","why":"the data file is not valid (1995-01 values)",
+FAIL 9 schema: a withheld month dropped from the list → schema failure, nothing drawn, no retry [{"state":"failed","why":"the data file is not valid (withheld
+FAIL 9 schema: a shown value set to null → schema failure, nothing drawn, no retry [{"state":"failed","why":"the data file is not valid (1994-01 values)","kin
+FAIL 9 schema: a value outside 7–9 Hz → schema failure, nothing drawn, no retry [{"state":"failed","why":"the data file is not valid (1994-01 values)","kind
+FAIL 9 schema: zero for a value → schema failure, nothing drawn, no retry [{"state":"failed","why":"the data file is not valid (1994-02 values)","kind":"schem
+FAIL 9 schema: 251 months → schema failure, nothing drawn, no retry [{"state":"failed","why":"the data file is not valid (rows)","kind":"schema","gen":2,"m":0
+FAIL 9 schema: licence changed → schema failure, nothing drawn, no retry [{"state":"failed","why":"the data file is not valid (identity)","kind":"schema","gen
+FAIL 9 schema: extra key → schema failure, nothing drawn, no retry [{"state":"failed","why":"the data file is not valid (keys)","kind":"schema","gen":2,"m":0,
+FAIL 12c readout update fault on a plain move (wide) block completed "page.focus: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#sl-sv
+== BREAK=squeeze-252: 90 passed, 11 failed
+FAIL 7a 390 px: windowed, window 1 of 3 {"state":"ready","why":"","kind":"","gen":1,"m":0,"h":0,"win":0,"wide":true}
+FAIL 7b window text and buttons (Earlier disabled) {"hidden":true,"text":"","prev":false,"next":false,"page":390}
+FAIL 7d window 1: its 20 withheld months hatched, (84 − 20) × 24 cells [[11,12,13,14,15,16,17,18,19,20,59,60,61,62,63,64,65,66,67,68,169,170,223,224],5472]
+FAIL 7e every control button at least 44 × 44 px [[0,0],[0,0],[79,44],[79,44],[70,44],[70,44]]
+FAIL 7f End: last month of the window (December 2000) 
+FAIL 7g Right past the window edge: window 2, January 2001 {"state":"ready","why":"","kind":"","gen":1,"m":251,"h":0,"win":0,"wide":true}
+FAIL 7h window text follows 
+FAIL 7 block completed "page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#sl-next')\u001b[22m\n\u001b[2m    - locator resolve
+FAIL 12b Later button with a redraw fault (390 px): failed (draw), grid and readout withdrawn, Try again, static text stays [{"state":"ready","why":"","kind":""
+FAIL 12b Later button with a redraw fault (390 px) block completed "page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#sl-retr
+FAIL 12c readout update fault on a plain move (wide) block completed "page.focus: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#sl-sv
+== BREAK=stale-clears-timer: 109 passed, 2 failed
+FAIL 0e served module within its cap (D7 14,000 B) 14018
+FAIL 11c2 back-to-back switch: the newer attempt times out on its own 15 s timer, before its 20 s response (the stale abort does not clear it) [{"state":"failed
+== BREAK=stale-reveal: 103 passed, 8 failed
+FAIL 1d choosing 21 years: ready, one generation {"state":"ready","why":"","kind":"","gen":0,"m":0,"h":0,"win":0,"wide":true}
+FAIL 6c choosing 21 years again: new generation, data re-verified [{"state":"ready","why":"","kind":"","gen":0,"m":0,"h":0,"win":0,"wide":true},{"mod":1,"a":2,"
+FAIL 11a switch to 11 days while loading: C3 idle, outgoing generation retired {"state":"idle","why":"","kind":"","gen":0,"m":0,"h":0,"win":0,"wide":true}
+FAIL 11b stale attempt A never revealed: B still loading, view empty [{"state":"ready","why":"","kind":"","gen":0,"m":0,"h":0,"win":0,"wide":true},{"years":true
+FAIL 11c attempt B keeps its own 15 s timer (times out; not cleared by A) {"state":"ready","why":"","kind":"","gen":0,"m":0,"h":0,"win":0,"wide":true}
+FAIL 11c2 back-to-back switch: the newer attempt times out on its own 15 s timer, before its 20 s response (the stale abort does not clear it) [{"state":"failed
+FAIL 11f choosing again loads once and is ready (one generation) [{"state":"ready","why":"","kind":"","gen":0,"m":0,"h":0,"win":0,"wide":true},{"mod":1,"a":1,"f
+FAIL 11h the late response changes nothing 
+== BREAK=switch-keeps-loading: 100 passed, 9 failed
+FAIL 6a switching to 11 days releases C3 (idle, view empty) [{"state":"ready","why":"","kind":"","gen":1,"m":100,"h":7,"win":0,"wide":true},{"years":false,"days
+FAIL 6c choosing 21 years again: new generation, data re-verified [{"state":"ready","why":"","kind":"","gen":2,"m":0,"h":0,"win":0,"wide":true},{"mod":1,"a":2,"
+FAIL 11a switch to 11 days while loading: C3 idle, outgoing generation retired {"state":"loading","why":"","kind":"","gen":1,"m":0,"h":0,"win":0,"wide":true}
+FAIL 11b stale attempt A never revealed: B still loading, view empty [{"state":"loading","why":"","kind":"","gen":2,"m":0,"h":0,"win":0,"wide":true},{"years":tr
+FAIL 11c2 back-to-back switch: the newer attempt times out on its own 15 s timer, before its 20 s response (the stale abort does not clear it) [{"state":"failed
+FAIL 11e switch away while the module is still loading: module not adopted, nothing loaded [{"state":"ready","why":"","kind":"","gen":1,"m":0,"h":0,"win":0,"wid
+FAIL 11f choosing again loads once and is ready (one generation) [{"state":"ready","why":"","kind":"","gen":2,"m":0,"h":0,"win":0,"wide":true},{"mod":1,"a":2,"f
+FAIL 12c readout update fault on a plain move (wide) block completed "page.focus: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#sl-sv
+FAIL 13b back to 11 days: the Feb view is ready and shown; C3 released 
+== BREAK=unguarded-user-redraw: 99 passed, 7 failed
+FAIL 12a keyboard window crossing with a redraw fault (390 px, December 2000 → Right): failed (draw), grid and readout withdrawn, Try again, static text stays
+FAIL 12a keyboard window crossing with a redraw fault (390 px, December 2000 → Right) block completed "page.click: Timeout 30000ms exceeded.\nCall log:\n\u001
+FAIL 12b Later button with a redraw fault (390 px) block completed "page.evaluate: TypeError: Cannot read properties of null (reading 'click')\n    at eval (eva
+FAIL 12c readout update fault on a plain move (wide): failed (draw), grid and readout withdrawn, Try again, static text stays [{"state":"ready","why":"","kind":
+FAIL 12c readout update fault on a plain move (wide) block completed "page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#sl-re
+FAIL 12d step button with a readout fault (wide): failed (draw), grid and readout withdrawn, Try again, static text stays [{"state":"ready","why":"","kind":"","
+FAIL 12d step button with a readout fault (wide) block completed "page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#sl-retry'
+== BREAK=value-off-0.001: 106 passed, 5 failed
+FAIL 0e served module within its cap (D7 14,000 B) 14005
+FAIL 1l default selection January 1994, 00 UT; readout from the data "January 1994, 00 UT (month 1 of 252): 7.889 Hz (published monthly mean)."
+FAIL 3h readout April 2008 02 UT ["April 2008, 02 UT (month 172 of 252): 7.858 Hz (published monthly mean).","April 2008, 02 UT (month 172 of 252): 7.857 Hz (pu
+FAIL 3h readout December 2014 23 UT ["December 2014, 23 UT (month 252 of 252): 7.882 Hz (published monthly mean).","December 2014, 23 UT (month 252 of 252): 7.8
+FAIL 7o readout after tap "May 2011, 12 UT (month 209 of 252): 7.923 Hz (published monthly mean)."
+== BREAK=window-controls-shown: 110 passed, 1 failed
+FAIL 1h wide layout: all 252 months, window controls hidden and not rendered 
+== BREAK=withheld-drawn: 108 passed, 3 failed
+FAIL 1i 24 hatched withheld columns, exactly the data file’s withheld months []
+FAIL 1j 228 × 24 = 5,472 coloured cells 6048
+FAIL 7d window 1: its 20 withheld months hatched, (84 − 20) × 24 cells [[],2016]
+== BREAK=withheld-reason-removed: 110 passed, 1 failed
+FAIL 2 wording: withheld reason "withheld reason"
+== BREAK=withheld-unchecked: 110 passed, 1 failed
+FAIL 9 schema: a withheld month dropped from the list → schema failure, nothing drawn, no retry [{"state":"ready","why":"","kind":"","gen":1,"m":0,"h":0,"win"
