@@ -13,7 +13,7 @@ Chad owns scope and approves production with his own "Approve: …" line naming 
 ## 3. State and in-force evidence
 | | |
 |---|---|
-| Main | The close-out records commit directly after the docs commit `3d42af762b3608fbd3d3884d34987d7cb148c750` (a file cannot hold its own commit sha: the full sha is in the close-out reply and the next STATUS entry). Recheck with `git ls-remote`. |
+| Main | The last close-out records commit after the docs commit `3d42af762b3608fbd3d3884d34987d7cb148c750` (a file cannot hold its own commit sha: the full sha is in the close-out reply and the next STATUS entry). Recheck with `git ls-remote`. |
 | Last page release | SIGNALS C2: merge `5d5d2935d5863c0a77a4d30d01bd6f6bebf606de` of RC head `05ef23061323f7507b3bd77a2a0468f1e4430c2e` (payload `6678f0f`). |
 | Manifest in force | `reviews/evidence/2026-12-09-signals-c2-rc-manifest.json`: 165 paths, sha256 `e199a154845604faa77d2e4a6bf4937d6107348804cb2944abb597031f30f667` |
 | Verifier in force | `reviews/evidence/2026-12-09-signals-c2-rc-live-verify.js`: sha256 `7f9af5b69a4c57a45210375f10072fa61dd9133ba50dd3089b35ceef9314b3e1` |
@@ -59,7 +59,7 @@ Bro — new Mother Earth thread. Read in, check, report, then HOLD.
    programme docs/concepts/SIGNALS-COMPLETION-PLAN.md rev 1.31 (§1, §3, §4c, §9),
    docs/concepts/SIGNALS-CHECKLIST.md rev 128 and docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md.
 
-2. Establish current state: main with git ls-remote. Main at hand-over was the close-out records commit directly after
+2. Establish current state: main with git ls-remote. Main at hand-over was the last close-out records commit after
    3d42af762b3608fbd3d3884d34987d7cb148c750 (a file cannot hold its own commit sha: the full sha is in the close-out reply and the next STATUS entry); explain anything
    newer before doing anything else. Use a clean, full-history clone (unshallow if needed).
 

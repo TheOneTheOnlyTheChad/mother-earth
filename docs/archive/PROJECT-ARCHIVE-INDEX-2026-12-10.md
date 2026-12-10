@@ -83,8 +83,8 @@ Rev 1, 10 Dec 2026 · Claude. Every one of the 471 documents in the Mother Earth
 | 75 | `claude/concepts/OSMC-RELIABILITY-PROPOSAL.md` | 22,464 | git-main | `docs/concepts/OSMC-RELIABILITY-PROPOSAL.md` |
 | 76 | `claude/concepts/PRIVATE-ACCESS-ASSESSMENT-2026-11-23.md` | 18,347 | private-mac | Mac `research/lockdown/2026-11-23-claude/PRIVATE-ACCESS-ASSESSMENT-2026-11-23.md` |
 | 77 | `claude/concepts/SIGNALS-C2-BAND-OVERLAYS-ASSESSMENT-AND-PROPOSAL.md` | 48,399 | git-main | `docs/concepts/SIGNALS-C2-BAND-OVERLAYS-ASSESSMENT-AND-PROPOSAL.md` |
-| 78 | `claude/concepts/SIGNALS-CHECKLIST.md` | 115,602 | keep | KEEP, replaced by the compact view (rev 127 full copy: docs/archive/boot/SIGNALS-CHECKLIST-FULL-rev127.md) |
-| 79 | `claude/concepts/SIGNALS-COMPLETION-PLAN.md` | 52,479 | keep | KEEP (active plan; unchanged) |
+| 78 | `claude/concepts/SIGNALS-CHECKLIST.md` | 115,602 | keep | KEEP, replaced by the compact view rev 128. The removed rev 127 copy is identical to `daa3736:docs/concepts/SIGNALS-CHECKLIST.md` and to `docs/archive/boot/SIGNALS-CHECKLIST-FULL-rev127.md` |
+| 79 | `claude/concepts/SIGNALS-COMPLETION-PLAN.md` | 52,479 | keep | KEEP; the Project now holds rev 1.31 (records-only header entry). The removed rev 1.30 copy is identical to `daa3736:docs/concepts/SIGNALS-COMPLETION-PLAN.md` |
 | 80 | `claude/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md` | 36,905 | keep | KEEP (governing spec; unchanged) |
 | 81 | `claude/concepts/SIGNALS-OVERVIEW-PROPOSAL.md` | 18,069 | git-main | `docs/concepts/SIGNALS-OVERVIEW-PROPOSAL.md` |
 | 82 | `claude/concepts/SIGNALS-SCOPE-AND-SEQUENCE.md` | 3,925 | git-main | `docs/concepts/SIGNALS-SCOPE-AND-SEQUENCE.md` |

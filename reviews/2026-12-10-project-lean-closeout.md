@@ -5,7 +5,7 @@ Claude · records only. Chad's instructions of 10 Dec: reconcile and slim the cl
 ## 1. Boundary
 - **Main before:** `daa3736415a419ab2f05b0f6a095ff6faea67ae9`.
 - **Docs commit:** `3d42af762b3608fbd3d3884d34987d7cb148c750` (commit time 05:44:52 SAST): compact START-HERE, HANDOVER and Signals checklist; working rules; workflow standard and templates; project index; archive and archive index; plan rev 1.31.
-- **Records commit:** this commit (close-out record, STATUS, three more archived documents, corrected archive index, handover wording). A file cannot hold its own commit sha; the sha is in the close-out reply and the next STATUS entry.
+- **Records commits:** `604e432755c444c64f9c3f8ccd4ef7b3250dfeb1` (close-out record, STATUS, three more archived documents, corrected archive index, handover wording), then this commit (final retrieval result and the archive index rows for the two replaced Project copies). A file cannot hold its own commit sha; the sha is in the close-out reply and the next STATUS entry.
 - **Served comparison:** 0 of 165 C2 manifest paths changed against merge `5d5d293` (checked on the staged tree before each commit). No `.md` file is a served path. Manifest `e199a154…f667` and verifier `7f9af5b6…b3e1` are unchanged and in force. No live run was needed or made for a docs-only change; the last live run stays the C2 close-out's 165/165 (05:10:35–05:11:27 SAST, Claude).
 - **Hub** 0.6.25, untouched. **Branches:** main plus the same seven kept branches; none created or deleted.
 
@@ -49,6 +49,7 @@ Carried, with stable IDs and sources: owner decisions (O1 Privacy 1, O2 Privacy 
 
 ## 6. Verification
 - **Retrieval test** (fresh clone at `3d42af7`, then rechecked after the index correction): 442 of 471 resolved at first; the 29 `git-history` entries failed because the first commit chosen for each blob was the one that replaced it. Each was re-pointed to a commit where the path holds the identical blob; 26 are on main's history and 3 were only on kept branches, so those 3 were archived on main as well. All 456 Git-preserved documents, the 3 kept and the 11 archived copies are retrievable from main alone; the 15 private ones match their Mac copies by sha256.
+- **Final retrieval test** (fresh clone from GitHub at `604e432`): all 471 resolved. The two replaced Project copies (checklist rev 127, plan rev 1.30) are identical to their blobs at `daa3736`; the index now says so.
 - **Reading order:** every file named in START-HERE §0, the handover §4 and the opener exists on main; the in-force manifest and verifier match their pins.
 - **References:** every repository path cited in the new documents exists, on main or (marked) on a kept branch.
 - **Project copies** were uploaded by file path from the committed files. The container's Project mount is a session-start snapshot, so it cannot show the new copies; the next thread can compare `/mnt/project` with Git directly.
