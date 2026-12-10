@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 10 Dec 2026
 
+## 10 Dec (see commit time) — **SIGNALS C2: GPT release review PASS, no rollback; docs reconciled; C2 closed out.** **Animals/ATAP: Chad replied to Taryn on 10 Dec, 04:42 SAST.** (page: none; records only)
+- GPT's review is filed unchanged (`b04c7af6…13b8`, zip `d17d2557…26b9`). Plan rev 1.29 makes the C2 pins in-force, records the released deliverable, removes stale C2 wording and records the activation as 56/56 at `05ef230`. Release record addendum §7; checklist rev 126.
+- Close-out: `signals-c2-assess`, `signals-c2-ui` and `signals-c2-rc` were proved contained in main and deleted. The 7 kept branches are unchanged. Mac mirror synced. No new programme selected.
+- ATAP: `ENQUIRIES-ANIMALS.md` rev 10 records the sent reply (no rush; CSV preferred; 3-decimal rounding accepted; wording together; access clarification) as a factual summary, and corrects rev 9 about Chad's message of 26 Nov. Permission is still pending; no chasing over the festive break.
+
 ## 10 Dec 02:30 UTC (clock reading) — **Animals: second substantive ATAP reply (Dr Taryn Murray, SAIAB, 9 Dec 17:47 SAST) filed. Keen in principle, but she must first check with SAIAB/NRF whether it is allowed; slow over the festive season. Paper attached (Elston et al. 2024, JFB, doi:10.1111/jfb.15728). No data, terms or permission yet.** (page: none; records only)
 - She answers Chad's questions. Data would be one spreadsheet of raw detections (date/time, station, tag ID). Receiver locations can be shown, preferably reduced to about 3 decimal places. Wording to be written together.
 - Record: `docs/research/animals-source-audit/ENQUIRIES-ANIMALS.md` rev 9, a factual summary only. The full email and the paper are kept privately (Mac `research/animals-correspondence/2026-12-09-atap/`, hashes in the record).

@@ -1,0 +1,6 @@
+C2 close-out containment proof, 2026-12-10 04:49:08 SAST
+origin/main before close-out commit: 2e66d878897c932e3c060685a2e4d13835047eb9
+signals-c2-assess 0fe8f44ba751ad6ac20f8704ed15c65e541412b3 contained; commits not in main: 0
+signals-c2-ui f59928dffb8622a021012f95ec64f838c41840c9 contained; commits not in main: 0
+signals-c2-rc 05ef23061323f7507b3bd77a2a0468f1e4430c2e contained; commits not in main: 0
+Kept (unchanged): animals-prep 3760549, cape-town-public-proposal 3608a5c, cape-town-station-rc 8012a0f, earth-from-space-fixtures-rc 9457622, earth-from-space-rc e9242a4, sun-isois-proto 9511538, widths-preview-rc 2b20b0a

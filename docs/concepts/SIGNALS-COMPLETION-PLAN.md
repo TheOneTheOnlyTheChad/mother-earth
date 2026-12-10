@@ -1,7 +1,8 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 1.28, 9 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 1.29, 10 Dec 2026)
 
 Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
 
+- **Rev 1.29** (10 Dec): docs-only reconciliation from GPT's C2 release review (PASS, no rollback; `reviews/2026-12-10-signals-c2-release-review-gpt.md`). §1 now names the C2 pins as in force, with S12 kept as history, and adds the C2 row. §2 C2 records the released deliverable. §3 and §9 drop C2's "next programme" and pending-decision wording. §4b is labelled a historical snapshot. §4c records the fresh private-input activation 56/56. **No new programme is selected without Chad's go.**
 - **Rev 1.28** (9 Dec): **C2 released** on Chad's Approve line (merge `5d5d293`; live 165/165; record `reviews/2026-12-09-signals-c2-release-record.md`). The C2 manifest and verifier are now in force.
 - **Rev 1.27** (9 Dec): GPT passed C2 preview r1. **C2 RC prepared** (`signals-c2-rc`, payload `6678f0f`; manifest 165 `e199a154…f667`; verifier `7f9af5b6…b3e1`; record `reviews/2026-12-09-signals-c2-rc.md`) for GPT's review. S12 stays in force until Chad's Approve line.
 - **Rev 1.26** (9 Dec): GPT's C2 preview review asked for R1–R3 (lifecycle timer, commit boundary, schema lengths); fixed on `signals-c2-ui` (payload `c46befe`, record `reviews/2026-12-09-signals-c2-ui-preview-r1.md`) for GPT's focused recheck.
@@ -52,9 +53,11 @@ Claude · docs only. **Nothing is built, acquired, contacted, deleted or deploye
 | ☑ C17 | §9 ionosphere: one permitted GR13L ionogram; the overview's §9 row | `dd93a33` | `reviews/2026-12-08-signals-iono-activation-release-record.md` |
 | ☑ F1 | Polish: seismic natural-end status (both variants), Schumann caption fit at narrow widths, `S.pool` cleared | `b76cf9c` | `reviews/2026-12-09-signals-polish-release-record.md` |
 | ☑ S12 | Sources: the ionosphere entry fits on phones (hash in `<code>`, `<wbr>` in its heading; text unchanged) | `e8622a2` | `reviews/2026-12-09-signals-s12-release-record.md` |
+| ☑ C2 | §2 Landsat 8 OLI band overlay: off by default; measured half-maximum intervals; band detail panel; USGS band values as bars; kaolinite B5 withheld | `5d5d293` | `reviews/2026-12-09-signals-c2-release-record.md` |
 
 - **Shared contract met:** one route; twelve labels; lazy panels; SOURCE.json and REGISTER records; pinned samples; no pollers; audio on user action only; historical data never shown as live.
-- **In-force served comparison (since S12, merge `e8622a26e8c2f926235424c74c9e4a1934976c94` of RC head `85bf85ab915b8dfa35093157f885ffa6336be4d8`, payload `366571ac278f2adbb7dd99cfdc61fb928c30a228`):** the S12 162-path manifest `reviews/evidence/2026-12-09-signals-s12-rc-manifest.json` (sha256 `6c6197ec18a0b98b51452cd29814087da793c231173691922cdb26c8ac575643`) and the pinned verifier `reviews/evidence/2026-12-09-signals-s12-rc-live-verify.js` (sha256 `5d3e9d3b5bc0571830d18d510aff805a6d90258c0a5ee93b0287d56cb3cb4a08`). **Claude's** pinned live runs, each `manifest_ok` true and 162/162: 07:23:11–07:23:59 and 07:27:01–07:27:54 SAST (S12 release), then after each later tests-only merge 08:54:20–08:55:12, 09:23:41–09:24:34 and 12:40:14–12:41:06 SAST, 9 Dec. Later integrations (`982dbd6`, `c637dd9`, `e7d627a` and records commits) changed no served file. *(Before, now historical: the F1 polish manifest `30138af2…e2b8` with verifier `a186c7bb…af44`, in force from `b76cf9c` until S12; the ionosphere activation 162-path manifest, `756b72ab…a965`; the overview 159-path manifest, `5a24a022…11dc`; the G8 158-path manifest, `844683cb…0100`.)* Ionosphere-404 expectations apply only to the historical disabled manifests.
+- **In-force served comparison (since C2, merge `5d5d2935d5863c0a77a4d30d01bd6f6bebf606de` of RC head `05ef23061323f7507b3bd77a2a0468f1e4430c2e`, payload `6678f0f969044057966364ab811f029104c8a4a8`):** the C2 165-path manifest `reviews/evidence/2026-12-09-signals-c2-rc-manifest.json` (27,336 B, sha256 `e199a154845604faa77d2e4a6bf4937d6107348804cb2944abb597031f30f667`) and the pinned verifier `reviews/evidence/2026-12-09-signals-c2-rc-live-verify.js` (20,949 B, sha256 `7f9af5b69a4c57a45210375f10072fa61dd9133ba50dd3089b35ceef9314b3e1`). **Claude's** pinned live run: `manifest_ok` true, 165/165, no bad paths, 19:47:09–19:48:30 SAST, 9 Dec (record `reviews/2026-12-09-signals-c2-release-record.md`). The records-only follow-up `fef3a7e` changed no served file. GPT's release review (10 Dec) confirmed the release identity, ran a brief live UI smoke and passed it, with no rollback.
+- **Previous served comparison, now historical (S12, merge `e8622a26e8c2f926235424c74c9e4a1934976c94` of RC head `85bf85ab915b8dfa35093157f885ffa6336be4d8`, payload `366571ac278f2adbb7dd99cfdc61fb928c30a228`):** the S12 162-path manifest `reviews/evidence/2026-12-09-signals-s12-rc-manifest.json` (sha256 `6c6197ec18a0b98b51452cd29814087da793c231173691922cdb26c8ac575643`) and the pinned verifier `reviews/evidence/2026-12-09-signals-s12-rc-live-verify.js` (sha256 `5d3e9d3b5bc0571830d18d510aff805a6d90258c0a5ee93b0287d56cb3cb4a08`). **Claude's** pinned live runs, each `manifest_ok` true and 162/162: 07:23:11–07:23:59 and 07:27:01–07:27:54 SAST (S12 release), then after each later tests-only merge 08:54:20–08:55:12, 09:23:41–09:24:34 and 12:40:14–12:41:06 SAST, 9 Dec. Later integrations (`982dbd6`, `c637dd9`, `e7d627a` and records commits) changed no served file. *(Before, now historical: the F1 polish manifest `30138af2…e2b8` with verifier `a186c7bb…af44`, in force from `b76cf9c` until S12; the ionosphere activation 162-path manifest, `756b72ab…a965`; the overview 159-path manifest, `5a24a022…11dc`; the G8 158-path manifest, `844683cb…0100`.)* Ionosphere-404 expectations apply only to the historical disabled manifests.
 
 ## 2. Remaining outcomes
 **Readiness labels:**
@@ -92,9 +95,16 @@ Each item lists:
   - archived, not live;
   - image processing stated.
 
-### C2. §2 Where real instrument bands sample the spectra (band overlays, F): **R**
+### C2. §2 Where real instrument bands sample the spectra (band overlays, F): **☑ completed** (released 9 Dec, merge `5d5d293` of RC head `05ef230`; Claude 165/165; GPT release review PASS 10 Dec)
 - **Experience:** the master spec's "show where actual instrument bands sample those curves". This links §1 (Landsat) to §2 (spectra).
-- **Deliverable:** nominal passband boxes on the §2 graph, plus USGS's own band-convolved values for the three samples as points.
+- **Deliverable (as released 9 Dec, merge `5d5d293`):**
+  - Landsat 8 OLI only, behind a switch that is off by default and loads its code and data lazily.
+  - The main graph draws true-scale **measured half-maximum intervals** (the crossings of the USGS response, D3(b)), not nominal boxes.
+  - A **band detail panel** for the selected band shows the full response, the interval, USGS's centre as a separate tick, the measured channels, **USGS band values as bars** across the interval, and the curve's estimate at the centre.
+  - **Kaolinite B5 is withheld** (95.3 % coverage; USGS's 0.79111 is quoted with a qualification).
+  - A static table is in the HTML.
+  - Records: `docs/concepts/SIGNALS-C2-BAND-OVERLAYS-ASSESSMENT-AND-PROPOSAL.md` rev 2.1 and `reviews/2026-12-09-signals-c2-release-record.md`.
+  - *(Original planned wording, now historical: nominal passband boxes, with USGS's band-convolved values as points.)*
 - **Source, retained on the Mac (no download):**
   - `_source-data/signals-spectral/ASCIIdata_splib07b_rsLandsat8.zip` and `…rsSentinel2.zip`, holding USGS convolutions for the same three samples (kaolinite CM9 BECKb, hematite GDS27 BECKa, lawn grass GDS91 BECKa) and the Bandpass (FWHM) files. USGS public domain, as for §2.
   - **Caveat:** the convolutions use **Landsat 8 OLI** responses. The §1 scene is Landsat 9 OLI-2, so the label must say so and must not imply OLI-2 responses.
@@ -243,7 +253,7 @@ Each item lists:
 | Phase | Items | Why |
 |---|---|---|
 | **1** | ~~C0 overview~~ (done 8 Dec); ~~F1 focused polish fixes~~ (done 9 Dec, merge `b76cf9c`); ~~S12~~ (done 9 Dec, merge `e8622a2`); ~~remaining test debt~~ (done 9 Dec: `982dbd6`, `c637dd9`, `e7d627a`) | Small; improved what is live and made the test record honest |
-| **2** | **C2 band overlays: the next programme, assessment first, only on Chad's next go**; C3 Schumann long-term; C8 soundscape context; C13 spectrum reference (after its source is confirmed) | Retained inputs, or an announced read for C13; each adds real depth to a released section |
+| **2** | ~~C2 band overlays~~ (released 9 Dec, merge `5d5d293`); C3 Schumann long-term; C8 soundscape context; C13 spectrum reference (after its source is confirmed) | Retained inputs, or an announced read for C13; each adds real depth to a released section |
 | **3** | C1 SUVI pairing; C4 directional swell; C5 second seismic station | Small announced downloads; complete each section's stated goal |
 | **4** | C7 Sentinel-2 (then radar); C9 microbaroms; C6 normal modes | Larger or optional |
 | **Active source searches** (docs only, on Chad's go) | C11, C12, C14 | Searches can move now; each blocked route stays recorded |
@@ -292,7 +302,7 @@ Each item lists:
 | Served comparison in force (then) | the F1 manifest `30138af2…e2b8`; superseded by S12 `6c6197ec…5643` (§1) |
 | Carried disclosures (Animals 13bf; activation 0g/0k; overview 0g) | §4, as GPT ruled; the Schumann item repaired (on main); sound 1c added as a disclosed historical exception. *All since repaired or retired (§4, §4b).* |
 
-### 4b. Reconciliation with checklist rev 119 (9 Dec, test-debt close-out)
+### 4b. Reconciliation with checklist rev 119 (9 Dec, test-debt close-out; **historical snapshot**, superseded: since 9 Dec C2 is released and the C2 pins are in force, see §1)
 | Checklist rev 119 | This plan (rev 1.22) |
 |---|---|
 | F1, S12, T1–T3, X14, Schumann check 12: done | §1 table (F1, S12); §4 ☑ |
@@ -306,7 +316,8 @@ Each item lists:
 ### 4c. Current exceptions and limits (rev 1.22)
 - **No formerly failing suite fails by construction now.** Expected current results: `smoke-fixes` 114/114 (on `serve-core-on.py`); `signals-ui` 66/66; `signals-sound-ui` 87/87; `signals-iono-activated` public 55/55; `signals-overview-ui` 46/46; `signals-radioastro-ui` 57/57; `signals-animals-ui` 108/108; `tooling-t1-t2` 14/14; `historical-gates.test.cjs` 22/22; `animals-tab-ui` 315/0 by composition (current 273, historical 42).
 - **Fresh and reused kept apart (Animals):** section 13 46/0 and its 15 active controls are fresh at `8981589`; 269 functional results are reused from `0c5b3b2` (non-13 code byte-identical); 315/0 is a composition, not one full run.
-- **Not freshly re-proven:** activation local mode (private inputs; last 54/2 at `85bf85a`, the 2 being the old 0g/0k now frozen; name the baseline when it next runs); the full sound BREAK set after T3 (5 selected re-proven); the Animals non-13 functional mutation controls.
+- **Freshly re-proven (9 Dec):** activation local mode with the private inputs, **56/56 at RC head `05ef230`, baseline `e4e3e75`** (Claude's evidence, `reviews/evidence/2026-12-09-signals-c2-release/iono-activated-local-05ef230.log`; not a GPT run). The earlier 54/2 at `85bf85a` is historical: its 2 failures were the old 0g/0k checks, since repaired and frozen.
+- **Not freshly re-proven:** the full sound BREAK set after T3 (5 selected re-proven); the Animals non-13 functional mutation controls.
 - **Clarification:** the pre-repair Schumann false pass was under parallel load (repaired evidence 3/3 isolated, 3/3 parallel).
 - **Sources at 320 px:** 36 px overflow from three older entries (DOI, LROC terms, MODIS), outside S12's 360+ contract.
 - **Optional tidy, not done:** unused legacy helpers in `phase1/animals-tab-ui.test.cjs`. The RETIRED_13 owner text prints a harmless double full stop; left as is.
@@ -357,7 +368,7 @@ Results become disclosed scope. Nothing is claimed beyond what was run.
 | Item | Status | What it waits for |
 |---|---|---|
 | C0, C17, F1, S12; T1–T3, X14, Schumann check 12; historical gates, sound 1c, Animals separation, `smoke-fixes` lane | **done** | — |
-| **C2** §2 band overlays (R) | **done (released 9 Dec, merge `5d5d293`)** (`docs/concepts/SIGNALS-C2-BAND-OVERLAYS-ASSESSMENT-AND-PROPOSAL.md`) | GPT's review, then Chad's decisions D1–D12; build only on his go |
+| **C2** §2 band overlays (R) | **done (released 9 Dec, merge `5d5d293`; GPT release review PASS 10 Dec)** (`reviews/2026-12-09-signals-c2-release-record.md`) | — |
 | C3 §8 Schumann long-term (R) | remaining | Chad's go |
 | C8 §4 soundscape context (R) | remaining | Chad's go |
 | C13 §11 spectrum reference (A, reference only) | remaining | its source confirmed; Chad's go |

@@ -1,5 +1,7 @@
 # SIGNALS programme checklist
 
+**Rev 126, 10 Dec 2026 — C2 release reviewed and closed out**: ☑ GPT release review PASS, no rollback, filed unchanged (`b04c7af6…13b8`, zip `d17d2557…26b9`); ☑ plan rev 1.29 reconciliation (C2 pins in force, released deliverable, stale C2 wording removed, activation 56/56 at `05ef230` baseline `e4e3e75`); ☑ the three C2 branches proved contained and deleted; ☑ the 7 kept branches unchanged; ☑ Mac mirror synced. No new programme is selected without Chad's go. Carried: module headroom 19 B / 11 B; Safari/iPhone, VoiceOver, real bfcache, slow networks; the two privacy decisions; Sources overflow at 320 px; source rechecks (EarthScope 15 Dec is a separate decision).
+
 **Rev 125, 9 Dec 2026 — C2 released**: ☑ GPT RC review PASS filed; ☑ Chad's Approve line; ☑ merge `5d5d293`, Pages success 19:45:12 SAST; ☑ live 165/165, `manifest_ok` true; ☑ focused live checks; ☑ private scan filed. ☐ Close-out (branches, Mac mirror, handover) on Chad's word.
 
 **Rev 124, 9 Dec 2026 — C2 RC**: ☑ GPT r1 recheck PASS filed; ☑ RC `signals-c2-rc` (payload `6678f0f`, served bytes = `c46befe`); ☑ manifest 165 and pinned verifier; ☑ local 165/165 and controls; ☐ private-material scan at RC head (packet). ☐ GPT RC review. ☐ Chad's Approve line.

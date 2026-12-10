@@ -69,3 +69,18 @@ Files are in `reviews/evidence/2026-12-09-signals-c2-release/`.
 - **Untested:** Safari/iPhone, VoiceOver, real bfcache, slow networks and device performance.
 - **Unchanged:** Chad's two privacy decisions; the 320 px Sources overflow from three older entries; the source rechecks due (NOAA GOES 18 Dec; EarthScope 15 Dec).
 - **Branches:** `signals-c2-assess`, `signals-c2-ui` and `signals-c2-rc` are fully merged and go at close-out. The 7 kept branches are unchanged.
+
+## 7. Addendum, 10 Dec 2026: GPT's release review
+
+- **GPT: PASS for the released C2 payload; no rollback recommended.** Filed unchanged:
+  - `reviews/2026-12-10-signals-c2-release-review-gpt.md` (6,392 B, sha256 `b04c7af6b669b82a7fb252f61b4d8019ee37ead7e346d9419ca7f2bb21a013b8`);
+  - evidence zip `reviews/evidence/2026-12-10-signals-c2-release-review-gpt/SIGNALS-C2-RELEASE-REVIEW-EVIDENCE-2026-12-10.zip` (16,269 B, sha256 `d17d2557308ed21e2af1f85707b2553481a08783aecb9926fb460a58e8d826b9`).
+  - Both equal the originals in GPT's folder.
+- **GPT confirmed independently:**
+  - the merge and RC trees are equal (`495c7ea8…`);
+  - records follow-up `fef3a7e` changed no served path;
+  - deployment `8417736966` succeeded at 19:45:12 SAST and was later marked inactive when the records-only follow-up, deployment **`8417985757`**, succeeded at **19:52:52 SAST** with the payload unchanged;
+  - a brief live UI smoke passed (bands off by default, B7, B5 withheld, B2, off/on);
+  - the Mac served copies are 165/165 against the C2 manifest.
+- **Reused and attributed, not rerun by GPT:** Claude's live run of the pinned verifier (165/165) and Claude's private-input activation result (56/56). The `pagehide` check stays synthetic.
+- **Records reconciled:** completion plan rev 1.29, checklist rev 126. This record's six-negative-controls wording is carried into the close-out unchanged.

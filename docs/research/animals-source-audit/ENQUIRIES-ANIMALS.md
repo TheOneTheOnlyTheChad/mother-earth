@@ -1,6 +1,6 @@
 # Animals: enquiries record
 
-10 Dec 2026 02:30 UTC (clock reading) · rev 9 (rev 9 adds the second substantive ATAP reply, of 9 Dec 2026, as a factual summary, with the paper she attached; see §B and "Replies") · 30 Nov 2026 13:26 UTC (clock reading) · rev 8 (rev 8 records R1 and R2 CLOSED under GPT's review of 30 Nov) · 30 Nov 2026 13:20 UTC (clock reading) · rev 7 (rev 7 adds the IUCN Red List Unit's answer to Chad's point-2 clarification) · 27 Nov 2026 16:02 UTC (clock reading) · rev 6 (rev 6 adds GPT's scope review of the IUCN reply and Chad's clarification on point 2, sent) · 27 Nov 2026 15:52 UTC (clock reading) · rev 5 (rev 5 adds section C and the IUCN Red List Unit's reply of 27 Nov 2026 as a factual summary; the enquiry itself is recorded on branch `animals-assessment-rc`) · 26 Nov 2026 08:14 UTC · rev 4 (rev 4 adds the first substantive ATAP reply as a factual summary, see §B and "Replies"; the full text is kept privately, following GPT's filing rule of 25 Nov: public records carry a factual summary, not a private email) · 24 Nov 2026 02:45 UTC · rev 3 (rev 3 adds NOAA's first reply and fills section A from the email thread Chad pasted on 24 Nov, see §A and "Replies"; rev 2: 19 Nov 2026 15:18 UTC; rev 1: 19 Nov 2026 14:37 UTC) · for GPT · record only. Rule as in `docs/research/ENQUIRIES-2026-11.md`: sending grants no permission and silence grants none; an enquiry is marked sent only when Chad confirms it; no duplicate and no follow-up is sent unless Chad decides to.
+10 Dec 2026 (see commit time) · rev 10 (rev 10 adds Chad's sent reply of 10 Dec 04:42 SAST and corrects rev 9's note on his message of 26 Nov, both from GPT's verification in Gmail, relayed by Chad) · 10 Dec 2026 02:30 UTC (clock reading) · rev 9 (rev 9 adds the second substantive ATAP reply, of 9 Dec 2026, as a factual summary, with the paper she attached; see §B and "Replies") · 30 Nov 2026 13:26 UTC (clock reading) · rev 8 (rev 8 records R1 and R2 CLOSED under GPT's review of 30 Nov) · 30 Nov 2026 13:20 UTC (clock reading) · rev 7 (rev 7 adds the IUCN Red List Unit's answer to Chad's point-2 clarification) · 27 Nov 2026 16:02 UTC (clock reading) · rev 6 (rev 6 adds GPT's scope review of the IUCN reply and Chad's clarification on point 2, sent) · 27 Nov 2026 15:52 UTC (clock reading) · rev 5 (rev 5 adds section C and the IUCN Red List Unit's reply of 27 Nov 2026 as a factual summary; the enquiry itself is recorded on branch `animals-assessment-rc`) · 26 Nov 2026 08:14 UTC · rev 4 (rev 4 adds the first substantive ATAP reply as a factual summary, see §B and "Replies"; the full text is kept privately, following GPT's filing rule of 25 Nov: public records carry a factual summary, not a private email) · 24 Nov 2026 02:45 UTC · rev 3 (rev 3 adds NOAA's first reply and fills section A from the email thread Chad pasted on 24 Nov, see §A and "Replies"; rev 2: 19 Nov 2026 15:18 UTC; rev 1: 19 Nov 2026 14:37 UTC) · for GPT · record only. Rule as in `docs/research/ENQUIRIES-2026-11.md`: sending grants no permission and silence grants none; an enquiry is marked sent only when Chad confirms it; no duplicate and no follow-up is sent unless Chad decides to.
 
 **Correction.** STATUS entries of 18 and 19 Nov, three review packets and Claude's messages in this thread described both enquiries as "unsent". That was wrong from the point Chad sent them. Chad, 19 Nov: he sent the enquiries from his own email; the original NOAA address bounced; he then confirmed "cool sent". This file replaces "the two unsent enquiries" everywhere.
 
@@ -28,7 +28,7 @@ Corrected in rev 2. Source: Chad's statement of 19 Nov 2026, from the correspond
 |---|---|
 | About | whether a completed or generalised dataset from the Acoustic Tracking Array Platform could be shown as detections at receivers, and whether a regularly updated summary exists |
 | Recipient | ATAP, hosted by SAIAB. Now with **Dr Taryn Murray (SAIAB)** |
-| Status | **Contact established. First substantive reply 26 Nov 2026 (rev 4): offers SAIAB-owned datasets for discussion, suggests duckbill rays first. Second substantive reply 9 Dec 2026 (rev 9): keen in principle, but she must first ask SAIAB/NRF whether it is allowed; answers Chad's questions on data format and receiver precision; paper attached. No data, terms or permission yet. See "Replies"** |
+| Status | **Contact established. First substantive reply 26 Nov 2026 (rev 4): offers SAIAB-owned datasets for discussion, suggests duckbill rays first. Second substantive reply 9 Dec 2026 (rev 9): keen in principle, but she must first ask SAIAB/NRF whether it is allowed; answers Chad's questions on data format and receiver precision; paper attached. No data, terms or permission yet. See "Replies Chad replied 10 Dec 2026, 04:42 SAST (rev 10). Awaiting the institution's answer; no chasing over the festive break.** |
 | What happened, in order | 1. Chad sent the enquiry from his own email; the **original address bounced**. 2. The enquiry was **redirected to Dr Taryn Murray**. 3. She **replied on 19 Nov 2026 asking for the missing enquiry**. 4. Chad **supplied the full enquiry at 09:22 on 19 Nov** (the time as Chad gave it; time zone not stated, his usual is SAST) |
 | Addresses | the bounced address is not on record. Dr Murray's address is held by Chad and is not written in this repository (standing rule: no email addresses in the public repo) |
 | Dates | bounce and redirect: not on record. Her reply and Chad's full enquiry: 19 Nov 2026 |
@@ -86,7 +86,29 @@ Corrected in rev 2. Source: Chad's statement of 19 Nov 2026, from the correspond
 
 **How it reached this record.** Chad pasted it into the Claude thread on 10 Dec 2026 with the attached paper, and is sending it to GPT; the reply to her is to be drafted with GPT. Claude has not seen the inbox. The paste showed it as "Wed, Dec 9, 5:47 PM (10 hours ago)" in Chad's mail view, addressed to Chad only; the workspace clock read 02:29:45 UTC (04:29:45 SAST) when it arrived, which fits 17:47 SAST. Subject as pasted: "Re: ATAP enquiry — redirecting following delivery failure". Her text is not reproduced here; the full email and the paper are kept privately (Mac `research/animals-correspondence/2026-12-09-atap/`: email sha256 `16e14ae7…b154`; paper sha256 `b427f25d…c86a`, 1,997,223 B).
 
-**Chad's message in between.** Her reply answers questions Chad put to her after the reply of 26 Nov. That message is not in this record; Chad holds it.
+**Chad's message in between (corrected in rev 10).** Chad replied to her first reply on 26 Nov 2026. GPT verified the sent text directly in Gmail. That message asked about:
+- a historical display of duckbill-ray detections;
+- the source and paper;
+- receiver precision;
+- permission and attribution;
+- limitations.
+
+Its text is kept privately and not reproduced here.
+
+**Chad's reply, sent 10 Dec 2026 at 04:42:15 SAST (rev 10).** It was drafted with GPT and sent by Chad himself; GPT verified it in Gmail as sent, in the same thread. The text is kept privately. A factual summary:
+- No rush from his side. After the festive break is fine, and he is happy to stay in the queue for the duckbill rays.
+- CSV would be easiest, but an existing Excel file is fine.
+- He accepts her three-decimal rounding for receivers, or something coarser if preferred once permission is settled.
+- He would like to write the explanation, limitations and acknowledgements with her.
+- The display will be clearly historical, and terms will be agreed before any detection data goes online.
+- **Access clarification:** Mother Earth is his personal control centre and a foundation for building other things. The site and repository are currently reachable online during development, so the link is not an access restriction. He intends to restrict access once his planned features are in place. This clarifies the "with the link" wording of 26 Nov; no access setting changed.
+
+**State after rev 10.**
+- Interested, with institutional permission pending.
+- No detection spreadsheet has been received.
+- Terms for use, hosting, redistribution and acknowledgement are still to come.
+- No data-use, build or release clearance.
+- Await her answer without chasing over the festive break. GPT keeps the private log, hash `86fde4fd…888e`, in GPT's folder.
 
 **What it says (factual summary).** From Dr Taryn Murray, SAIAB.
 - The delay was SAIAB's annual summer school the week before.
