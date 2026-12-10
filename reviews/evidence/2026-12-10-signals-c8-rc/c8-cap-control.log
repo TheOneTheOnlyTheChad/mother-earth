@@ -1,0 +1,4 @@
+measured: signals.html growth over the frozen base 4597 B; module 14964 grid 230400 json 17723
+FAIL 0f static signals.html growth within 4596 B against be06388 (D9; Chad's 4,600 B decision, 10 Dec) 4597
+measured: C8 first use 263087 B (module 14964 + grid 230400 + JSON 17723 )
+signals-soundscape-ui: 79 passed, 1 failed

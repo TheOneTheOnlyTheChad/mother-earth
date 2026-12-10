@@ -1,0 +1,178 @@
+{
+ "what": "sources.html at 320 and 390 px (Chromium): document width, paragraphs wider than the viewport, and section 4 paragraph boxes; RC page vs main be06388 page",
+ "run_by": "Claude, 10 Dec 2026",
+ "results": {
+  "sources.html(RC)@320": {
+   "docW": 357,
+   "vw": 320,
+   "wide": 4,
+   "wideList": [
+    "undefined:What it is. Modelled yearly greenhouse-gas emissio",
+    "undefined:Lunar Reconnaissance Orbiter. A dated example only",
+    "undefined:Source. LROC map-projected orthophotos from the Ap",
+    "undefined:Historical regional land context for the zebra: th"
+   ],
+   "soundParas": [
+    [
+     300,
+     280,
+     280
+    ],
+    [
+     300,
+     280,
+     280
+    ],
+    [
+     300,
+     280,
+     280
+    ],
+    [
+     300,
+     280,
+     280
+    ],
+    [
+     300,
+     280,
+     280
+    ],
+    [
+     300,
+     280,
+     280
+    ],
+    [
+     300,
+     280,
+     280
+    ]
+   ]
+  },
+  "sources.html(RC)@390": {
+   "docW": 390,
+   "vw": 390,
+   "wide": 0,
+   "wideList": [],
+   "soundParas": [
+    [
+     370,
+     350,
+     350
+    ],
+    [
+     370,
+     350,
+     350
+    ],
+    [
+     370,
+     350,
+     350
+    ],
+    [
+     370,
+     350,
+     350
+    ],
+    [
+     370,
+     350,
+     350
+    ],
+    [
+     370,
+     350,
+     350
+    ],
+    [
+     370,
+     350,
+     350
+    ]
+   ]
+  },
+  "sources.html(be06388)@320": {
+   "docW": 357,
+   "vw": 320,
+   "wide": 4,
+   "wideList": [
+    "undefined:What it is. Modelled yearly greenhouse-gas emissio",
+    "undefined:Lunar Reconnaissance Orbiter. A dated example only",
+    "undefined:Source. LROC map-projected orthophotos from the Ap",
+    "undefined:Historical regional land context for the zebra: th"
+   ],
+   "soundParas": [
+    [
+     300,
+     280,
+     280
+    ],
+    [
+     300,
+     280,
+     280
+    ],
+    [
+     300,
+     280,
+     280
+    ],
+    [
+     300,
+     280,
+     280
+    ],
+    [
+     300,
+     280,
+     280
+    ],
+    [
+     300,
+     280,
+     280
+    ]
+   ]
+  },
+  "sources.html(be06388)@390": {
+   "docW": 390,
+   "vw": 390,
+   "wide": 0,
+   "wideList": [],
+   "soundParas": [
+    [
+     370,
+     350,
+     350
+    ],
+    [
+     370,
+     350,
+     350
+    ],
+    [
+     370,
+     350,
+     350
+    ],
+    [
+     370,
+     350,
+     350
+    ],
+    [
+     370,
+     350,
+     350
+    ],
+    [
+     370,
+     350,
+     350
+    ]
+   ]
+  }
+ }
+}

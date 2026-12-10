@@ -1,0 +1,21 @@
+{
+ "commit": "7a0bd17429fe38e41579a3b19fe7a2a989384f76",
+ "tracked_files_scanned": 3937,
+ "personal_values": {
+  "uuid": 9,
+  "name": 6,
+  "address": 6,
+  "postal": 4,
+  "email": 6,
+  "phone": 6
+ },
+ "name_parts": 12,
+ "exact_value_hits_all_tracked_files": [],
+ "name_part_whole_word_hits_all_tracked_files": 50,
+ "c8_added_lines_scanned": 2947,
+ "name_part_hits_in_c8_added_lines": [],
+ "postal_code_number_hits_all_files": 0,
+ "postal_code_number_hits_in_c8_changed_files": [],
+ "c8_changed_files": 32,
+ "email_or_phone_shapes_in_c8_added_lines": []
+}

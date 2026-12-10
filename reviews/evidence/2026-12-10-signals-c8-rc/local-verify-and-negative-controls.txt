@@ -1,0 +1,12 @@
+# C8 RC local verification: clean export of candidate 7a0bd17429fe38e41579a3b19fe7a2a989384f76 (git archive), runner local-verify.mjs, pinned verifier reviews/evidence/2026-12-10-signals-c8-rc-live-verify.js (only SITE replaced). Started 2026-12-10 18:02:40 SAST.
+{"mode":"clean","at_utc":"2026-12-10T16:02:40.445Z","manifest_ok":true,"checked":172,"ok":172,"bad":[]}
+{"mode":"flip-module","at_utc":"2026-12-10T16:02:40.858Z","manifest_ok":true,"checked":172,"ok":171,"bad":["signals-soundscape.js"]}
+{"mode":"flip-manifest","at_utc":"2026-12-10T16:02:41.310Z","manifest_ok":false,"checked":172,"ok":172,"bad":[]}
+{"mode":"missing-data","at_utc":"2026-12-10T16:02:41.739Z","manifest_ok":true,"checked":172,"ok":171,"bad":["assets/signals/soundscape/nrs11-20201115-hmd-day-r160.bin"]}
+{"mode":"missing-module","at_utc":"2026-12-10T16:02:42.165Z","manifest_ok":true,"checked":172,"ok":171,"bad":["signals-soundscape.js"]}
+{"mode":"flip-json","at_utc":"2026-12-10T16:02:42.567Z","manifest_ok":true,"checked":172,"ok":171,"bad":["assets/signals/soundscape/nrs11-20201115-hmd-clip-vs-day.json"]}
+{"mode":"old-page","at_utc":"2026-12-10T16:02:43.100Z","manifest_ok":true,"checked":172,"ok":171,"bad":["signals.html"]}
+{"mode":"missing-image","at_utc":"2026-12-10T16:02:43.521Z","manifest_ok":true,"checked":172,"ok":171,"bad":["assets/signals/ionosphere/signals-iono-GR13L_20240502_102500.webp"]}
+# in-force C3 verifier on the same clean export:
+{"mode":"clean","at_utc":"2026-12-10T16:02:43.824Z","manifest_ok":true,"checked":168,"ok":166,"bad":["signals.html","sources.html"]}
+# Finished 2026-12-10 18:02:43 SAST.
