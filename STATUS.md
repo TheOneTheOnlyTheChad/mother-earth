@@ -2,6 +2,13 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 10 Dec 2026
+
+## 10 Dec 02:30 UTC (clock reading) — **Animals: second substantive ATAP reply (Dr Taryn Murray, SAIAB, 9 Dec 17:47 SAST) filed. Keen in principle, but she must first check with SAIAB/NRF whether it is allowed; slow over the festive season. Paper attached (Elston et al. 2024, JFB, doi:10.1111/jfb.15728). No data, terms or permission yet.** (page: none; records only)
+- She answers Chad's questions. Data would be one spreadsheet of raw detections (date/time, station, tag ID). Receiver locations can be shown, preferably reduced to about 3 decimal places. Wording to be written together.
+- Record: `docs/research/animals-source-audit/ENQUIRIES-ANIMALS.md` rev 9, a factual summary only. The full email and the paper are kept privately (Mac `research/animals-correspondence/2026-12-09-atap/`, hashes in the record).
+- The reply to her is Chad's, drafted with GPT. Nothing starts. SIGNALS C2 is unaffected: released 9 Dec, close-out on Chad's word.
+
 # 9 Dec 2026
 
 ## 9 Dec (see commit time) — **SIGNALS C2 released: §2 Landsat 8 OLI band overlay** (Chad's Approve line for `05ef230`; merge `5d5d293`; no hub change)

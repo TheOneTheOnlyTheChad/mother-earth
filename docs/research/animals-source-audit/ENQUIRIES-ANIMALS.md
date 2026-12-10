@@ -1,6 +1,6 @@
 # Animals: enquiries record
 
-30 Nov 2026 13:26 UTC (clock reading) · rev 8 (rev 8 records R1 and R2 CLOSED under GPT's review of 30 Nov) · 30 Nov 2026 13:20 UTC (clock reading) · rev 7 (rev 7 adds the IUCN Red List Unit's answer to Chad's point-2 clarification) · 27 Nov 2026 16:02 UTC (clock reading) · rev 6 (rev 6 adds GPT's scope review of the IUCN reply and Chad's clarification on point 2, sent) · 27 Nov 2026 15:52 UTC (clock reading) · rev 5 (rev 5 adds section C and the IUCN Red List Unit's reply of 27 Nov 2026 as a factual summary; the enquiry itself is recorded on branch `animals-assessment-rc`) · 26 Nov 2026 08:14 UTC · rev 4 (rev 4 adds the first substantive ATAP reply as a factual summary, see §B and "Replies"; the full text is kept privately, following GPT's filing rule of 25 Nov: public records carry a factual summary, not a private email) · 24 Nov 2026 02:45 UTC · rev 3 (rev 3 adds NOAA's first reply and fills section A from the email thread Chad pasted on 24 Nov, see §A and "Replies"; rev 2: 19 Nov 2026 15:18 UTC; rev 1: 19 Nov 2026 14:37 UTC) · for GPT · record only. Rule as in `docs/research/ENQUIRIES-2026-11.md`: sending grants no permission and silence grants none; an enquiry is marked sent only when Chad confirms it; no duplicate and no follow-up is sent unless Chad decides to.
+10 Dec 2026 02:30 UTC (clock reading) · rev 9 (rev 9 adds the second substantive ATAP reply, of 9 Dec 2026, as a factual summary, with the paper she attached; see §B and "Replies") · 30 Nov 2026 13:26 UTC (clock reading) · rev 8 (rev 8 records R1 and R2 CLOSED under GPT's review of 30 Nov) · 30 Nov 2026 13:20 UTC (clock reading) · rev 7 (rev 7 adds the IUCN Red List Unit's answer to Chad's point-2 clarification) · 27 Nov 2026 16:02 UTC (clock reading) · rev 6 (rev 6 adds GPT's scope review of the IUCN reply and Chad's clarification on point 2, sent) · 27 Nov 2026 15:52 UTC (clock reading) · rev 5 (rev 5 adds section C and the IUCN Red List Unit's reply of 27 Nov 2026 as a factual summary; the enquiry itself is recorded on branch `animals-assessment-rc`) · 26 Nov 2026 08:14 UTC · rev 4 (rev 4 adds the first substantive ATAP reply as a factual summary, see §B and "Replies"; the full text is kept privately, following GPT's filing rule of 25 Nov: public records carry a factual summary, not a private email) · 24 Nov 2026 02:45 UTC · rev 3 (rev 3 adds NOAA's first reply and fills section A from the email thread Chad pasted on 24 Nov, see §A and "Replies"; rev 2: 19 Nov 2026 15:18 UTC; rev 1: 19 Nov 2026 14:37 UTC) · for GPT · record only. Rule as in `docs/research/ENQUIRIES-2026-11.md`: sending grants no permission and silence grants none; an enquiry is marked sent only when Chad confirms it; no duplicate and no follow-up is sent unless Chad decides to.
 
 **Correction.** STATUS entries of 18 and 19 Nov, three review packets and Claude's messages in this thread described both enquiries as "unsent". That was wrong from the point Chad sent them. Chad, 19 Nov: he sent the enquiries from his own email; the original NOAA address bounced; he then confirmed "cool sent". This file replaces "the two unsent enquiries" everywhere.
 
@@ -28,12 +28,12 @@ Corrected in rev 2. Source: Chad's statement of 19 Nov 2026, from the correspond
 |---|---|
 | About | whether a completed or generalised dataset from the Acoustic Tracking Array Platform could be shown as detections at receivers, and whether a regularly updated summary exists |
 | Recipient | ATAP, hosted by SAIAB. Now with **Dr Taryn Murray (SAIAB)** |
-| Status | **Contact established. First substantive reply 26 Nov 2026 (rev 4): offers SAIAB-owned datasets for discussion, suggests duckbill rays first. No data, terms or permission yet. See "Replies"** |
+| Status | **Contact established. First substantive reply 26 Nov 2026 (rev 4): offers SAIAB-owned datasets for discussion, suggests duckbill rays first. Second substantive reply 9 Dec 2026 (rev 9): keen in principle, but she must first ask SAIAB/NRF whether it is allowed; answers Chad's questions on data format and receiver precision; paper attached. No data, terms or permission yet. See "Replies"** |
 | What happened, in order | 1. Chad sent the enquiry from his own email; the **original address bounced**. 2. The enquiry was **redirected to Dr Taryn Murray**. 3. She **replied on 19 Nov 2026 asking for the missing enquiry**. 4. Chad **supplied the full enquiry at 09:22 on 19 Nov** (the time as Chad gave it; time zone not stated, his usual is SAST) |
 | Addresses | the bounced address is not on record. Dr Murray's address is held by Chad and is not written in this repository (standing rule: no email addresses in the public repo) |
 | Dates | bounce and redirect: not on record. Her reply and Chad's full enquiry: 19 Nov 2026 |
 | Text | Draft B, `SHARKS-DOLPHINS.md` §6 rev 1.1 (branch `animals-proposal`). Whether the full enquiry of 19 Nov was that text word for word is not on record |
-| Reply | Dr Murray's request for the missing enquiry (19 Nov). **First substantive reply, 26 Nov 2026 (rev 4)** |
+| Reply | Dr Murray's request for the missing enquiry (19 Nov). **First substantive reply, 26 Nov 2026 (rev 4).** **Second substantive reply, 9 Dec 2026 (rev 9)** |
 | What a reply would decide | whether South African shark and ray detections can be considered. A different kind of data from the white shark journey (detections at receivers, not satellite fixes) and a different dataset from the Zenodo file |
 | Do not | resend, follow up or draft a duplicate. Her reply grants no permission; silence grants none |
 
@@ -81,6 +81,38 @@ Corrected in rev 2. Source: Chad's statement of 19 Nov 2026, from the correspond
 - **R1 and R2 CLOSED, 30 Nov 2026 (rev 8), under GPT's review** (relayed by Chad; GPT's file kept privately with the correspondence, sha256 `3fc68aa2…15eb`). GPT read the actual reply texts and Chad's quoted clarification: the second reply answers the arrangement Chad described, which includes the served static JSON (the repository-held copy, not a new distribution route), and gives no exception. **R1 is closed for the displayed sentences, the public-repository records and the served static JSON, for the exact bounded use asked about.** **R2 stays closed: no copy required.** No further clarification is needed for that arrangement. Not covered: any broader dataset, extra fields, future commercial use, a general API mirror or unrelated uses. **This closes the permission gate only. It is not release clearance.**
 - **Release checklist (branch, later):** GPT lists stale lines in rev 1.1 to correct once point 2 is answered: step 2 ("leave R2 open"), step 5 (R2 after release), step 12 (copy task) and the opening/Part C statements; history kept as history. Fresh-main integration, source re-checks, affected tests, a candidate review, Chad's own Approve lines and live verification all still apply. Not started: Moon comes first.
 - **Nothing is released.** The assessment card stays on `animals-assessment-rc` until Chad's release lines; the release checklist (`reviews/2026-11-23-animals-assessment-release-checklist-draft.md` rev 1.1) applies from step 2 once R1 is judged closed.
+
+### B, ATAP (SAIAB): second substantive reply, 9 Dec 2026
+
+**How it reached this record.** Chad pasted it into the Claude thread on 10 Dec 2026 with the attached paper, and is sending it to GPT; the reply to her is to be drafted with GPT. Claude has not seen the inbox. The paste showed it as "Wed, Dec 9, 5:47 PM (10 hours ago)" in Chad's mail view, addressed to Chad only; the workspace clock read 02:29:45 UTC (04:29:45 SAST) when it arrived, which fits 17:47 SAST. Subject as pasted: "Re: ATAP enquiry — redirecting following delivery failure". Her text is not reproduced here; the full email and the paper are kept privately (Mac `research/animals-correspondence/2026-12-09-atap/`: email sha256 `16e14ae7…b154`; paper sha256 `b427f25d…c86a`, 1,997,223 B).
+
+**Chad's message in between.** Her reply answers questions Chad put to her after the reply of 26 Nov. That message is not in this record; Chad holds it.
+
+**What it says (factual summary).** From Dr Taryn Murray, SAIAB.
+- The delay was SAIAB's annual summer school the week before.
+- She is very keen in principle to have their data visualised this way.
+- **But she must first check with SAIAB whether it is allowed.** SAIAB is one of the National Research Foundation's national facilities, and the NRF is concerned about how data are used.
+- **The paper (attached):** Elston, Murray, Rogers, Parkinson, Mann, Daly, Filmalter and Cowley (2024), "Diamond *Gymnura natalensis* and duckbill *Aetomylaeus bovinus* rays undertake nationwide coastal migrations", *Journal of Fish Biology*, doi:10.1111/jfb.15728. Open access under CC BY-NC-ND.
+- **Data format, if supplied:** one spreadsheet (xlsx, csv or txt, as Chad prefers) of raw detections: date and time, the receiving station, and the tag's unique ID.
+- **Receiver locations can be shown,** but she suggests reducing them to about 3 decimal places. There has been no real tampering with moorings, which can't be seen from the surface, but she would rather be safe.
+- On one of Chad's questions she will come back once SAIAB has answered. Which question this is depends on Chad's message, which is not in this record.
+- She suggests they may be able to write the wording together.
+- She is emailing internally now, but with the festive season close she does not expect a quick answer. She apologises for the pace and says she would understand if Chad chose to work with someone else.
+
+**What the paper establishes (facts from it, for later source work; no decision).**
+- **Duckbill rays:** 25 tagged (18 female, 7 male), all mature, Western Cape and Eastern Cape, 2016–2020. Detections are analysed to the end of September 2022, giving 69,995 marine detections. One ray was never detected.
+- **Diamond rays:** 33 tagged, 11,533 detections; three were never detected.
+- The receivers are ATAP's coastal array from St Helena Bay to the Mozambican border, about 179 (±43) active in a year. Estuarine detections are left out of the paper's analysis.
+- Main finding: eastward winter movements and summer return to the tagging areas. The longest distances from the tagging site were 925 km for a duckbill ray and 1,167 km for a diamond ray. Movement models fitted to the duckbill rays classified most individual years as migratory.
+- The duckbill ray is listed as Critically Endangered (IUCN 2021, as cited in the paper).
+
+**What it is, and is not (Claude's reading; not yet GPT's).**
+- **It is not data and it is not permission.** Release now explicitly waits on an institutional answer from SAIAB/NRF, which may take until after the festive season. No terms, licence, attribution wording or non-commercial condition is stated yet for the data.
+- **The paper's licence is not the data's licence.** CC BY-NC-ND covers the article. The detection spreadsheet would come under whatever terms SAIAB sets.
+- **The 3-decimal precision for receivers is her suggestion, not yet a term.** Rounding to 3 decimal places moves a point by at most about 55 m north–south (0.0005°). East–west the maximum is about 46 m at 34°S, slightly more further north. Any build would treat it as a minimum and settle the final rule with her.
+- The duckbill rays are Critically Endangered, so their own location sensitivity needs assessing too, not only the moorings'. That belongs to a later source audit, not to this reply.
+- **Nothing changes:** no study, proposal or build starts. The eagle ray stays not available. Other groups' sharks need separate enquiries only if Chad decides.
+- Answering her is Chad's, drafted with GPT. Claude sends nothing and drafts nothing unless asked. Chad's rule of 23 Nov 2026 applies: Mother Earth is his own personal control centre, not for public use, and the page and repository can currently be reached by anyone with the link.
 
 ### B, ATAP (SAIAB): first substantive reply, 26 Nov 2026
 
