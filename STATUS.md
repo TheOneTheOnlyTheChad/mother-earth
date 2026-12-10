@@ -4,6 +4,27 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 10 Dec 2026
 
+## 10 Dec (see commit time) — **C8 release candidate (clean history) for GPT's RC review** (`signals-c8-rc`; no merge, REGISTER filing on main or deployment)
+- **GPT's focused recheck of preview r1 (`b76bd592`): functional PASS**, filed unchanged: `reviews/2026-12-10-signals-c8-preview-r1-recheck-gpt.md` (sha256 `9b88ab799efa2ad142d015876fd68634c11cd0e64e1c5147efbb71a2e6e446fd`) and its zip (`743ade27afdf964515940d7d5173ab03bb83709aee3f9fd93adbdfd80edfd76f`), both equal to GPT's originals.
+- **Chad:** "I accept C8’s static HTML-growth cap of 4,600 B against frozen base be06388. All other caps remain unchanged … prepare the exact release candidate with Sources/REGISTER changes, manifest, pinned verifier and required private-material checks."
+- **Privacy hold.** At the first RC (`7c0c07e4`, candidate `34de461`), Claude found that the first preview's builder test named three NOAA staff surnames taken from the private metadata. They were in a test file only, never in a served file. Chad: "do not accept the metadata-derived surnames remaining in public history … Prepare a clean replacement C8 history locally from be06388". After the proposal: "yes go ahead".
+- **Clean history:** `101e995c`→`be35ee2b`, `b76bd592`→`7da093b4`, `35a7317e`→`7a0bd174`. Each replacement differs only in the one test file. The test-fix commit was dropped as empty, and the held RC records were regenerated.
+  - `signals-c8-ui` was force-pushed to `7da093b4` (lease on `b76bd592`).
+  - The plain delete of the held `signals-c8-rc` was refused by this session's proxy (HTTP 403). The branch is instead replaced by this RC through a lease-guarded force-push.
+  - The originals are kept privately as a Git bundle on the Mac (`_private-history/2026-12-10-c8-original/`). Proposal, proof and scans: Mac `_review/2026-12-10-signals-c8-history-cleanup/`.
+- **Candidate `7a0bd17429fe38e41579a3b19fe7a2a989384f76`** (Git tree `ffab1526…` = the held candidate's): the recheck filed, the 4,600 B cap in the suite, the manifest tool covering `assets/signals/soundscape/`, the Sources §4 whole-day paragraph and HMD citation, and the REGISTER entry. Served page, module and assets equal the preview; `sources.html` grows 3,856 B.
+- **Manifest** `reviews/evidence/2026-12-10-signals-c8-rc-manifest.json`: 172 paths (added 4, changed 2, removed 0), sha256 `a896f02276ced66102c7c03ba0825b0817b6aff5a9e98e7785f12b07fc973213`.
+- **Verifier** `reviews/evidence/2026-12-10-signals-c8-rc-live-verify.js`: sha256 `1aa08b85b3cb769b5639fefa2923c464aa0f8698b82ea5d4219f2bea4c1f668e`.
+- **Local checks:** 172/172; 7 negative controls, each failing exactly its target; the C3 verifier gives 166/168.
+- **Fresh (Claude), on tree `ffab1526`:**
+  - C8 80/0; control 4,596 B 79/1, exactly 0f;
+  - `signals-c8-solar-ids` 29/0; solar 76/0; `signals-sound-ui` 87/0; `signals-ui` 66/0; `signals-animals-ui` 108/0;
+  - `signals-nav` 3,886/0; `brand-ui` 2,204/0; `animals-tab-ui` 315/0; `smoke-fixes` 114/0; builder 33/0.
+- **Fresh again for `7a0bd174`:** tooling 14/14 and historical gates 22/22.
+- **C8 personal-data scan:** 0 exact values in 3,937 tracked files, and 0 name parts, e-mail or phone shapes in C8's added lines. The history and ionosphere scans at the RC head are in GPT's packet.
+- **Not done:** a metadata-only recheck of the NOAA object (refused by this session's controls), and none is due. The GitHub Support request for cached views is Chad's decision.
+- **Next:** GPT's RC review. Record `reviews/2026-12-10-signals-c8-rc.md`. Plan rev 1.45, checklist rev 141, START-HERE. The C3 pins stay in force.
+
 ## 10 Dec (see commit time) — **C8 preview r1 for GPT's focused recheck** (duplicate solar IDs fixed; no RC or deployment)
 - **GPT's preview review at `101e995c`: REVISE.** R1 [P1]: C8's `sx-status`/`sx-view` duplicated released section 10's IDs. Solar's loader and module bound to C8's elements: solar stayed "Not loaded" and C8 was withdrawn. Filed unchanged: `reviews/2026-12-10-signals-c8-preview-review-gpt.md` (sha256 `e86086e3e3e3333009fcbf61339cee5137ac6d30fce210bce2d8b83072d99e7e`) and its zip (`43e47caa45a1abf53ed7bf7ea5c8bbbbe39bc70b070e583593f84b3e328e27a1`).
 - **Chad:** "Fix the duplicate C8/solar DOM IDs. Add whole-page ID uniqueness and both-order C8/solar interaction checks, prove they fail on this head, and run the affected solar suite … The 4,600 B cap remains my decision."

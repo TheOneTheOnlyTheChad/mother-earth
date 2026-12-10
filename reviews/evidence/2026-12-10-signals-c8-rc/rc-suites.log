@@ -1,0 +1,15 @@
+# Suites run by Claude, 10 Dec 2026 (each finished between 17:08 and 17:20 SAST), cloud workspace, Chromium via Playwright, on a working tree whose files equal Git tree ffab1526 (the tree of the original candidate 34de461 and, identically, of the clean replacement candidate 7a0bd174; the builder test was rerun after its 6e fix). Reused for 7a0bd174 because the tree is byte-identical.
+signals-soundscape-ui: signals-soundscape-ui: 80 passed, 0 failed
+signals-c8-solar-ids: signals-c8-solar-ids: 29 passed, 0 failed
+signals-solar-ui: signals-solar-ui: 76 passed, 0 failed
+signals-sound-ui: signals-sound-ui: 87 passed, 0 failed
+signals-ui: signals-ui: 66 passed, 0 failed
+signals-animals-ui: signals-animals-ui: 108 passed, 0 failed
+signals-nav: signals-nav: 3886 passed, 0 failed
+brand-ui: brand-ui: 2204 passed, 0 failed
+animals-tab-ui: animals-tab-ui: 315 passed, 0 failed
+smoke-fixes: smoke-fixes: 114 passed, 0 failed
+control CAP_HTML=4596 signals-soundscape-ui: signals-soundscape-ui: 79 passed, 1 failed (exactly 0f)
+builder (at 34de461): test_build_soundscape: 33 passed, 0 failed; build --check: OK
+builder 6e control (a staff surname read from the private metadata appended to a scratch copy of the module): 32 passed, 1 failed, exactly 6e; module restored byte-identical
+Note: signals-animals-ui, signals-nav, brand-ui and animals-tab-ui logged blocked requests to the hub host (mother-earth...workers.dev, refused by this session's proxy) and still passed: those suites stub or tolerate the hub.
