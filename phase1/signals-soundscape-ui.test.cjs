@@ -15,7 +15,7 @@ const GRID = fs.readFileSync(path.join(ROOT, DIR + META.bin[0])), JRAW = fs.read
 const BASE_REF = 'be0638800311fbf7b2ae6178c4caf2913a0878f4';   // frozen HTML comparison base (assessment rev 2 D9)
 const BASE_HTML = cp.execSync(`git show ${BASE_REF}:signals.html`, { cwd: ROOT });
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex'), sri = t => 'sha384-' + crypto.createHash('sha384').update(t).digest('base64');
-const CAP = { module: 15000, grid: 230400, json: 19000, firstUse: 265000, html: +(process.env.CAP_HTML || 4000) };
+const CAP = { module: 15000, grid: 230400, json: 19000, firstUse: 265000, html: +(process.env.CAP_HTML || 4600) };   // D9; static growth 4,600 B against be06388 by Chad's decision, 10 Dec 2026 (was 4,000 B)
 const LOADER_AT = "<script>(()=>{const $=i=>document.getElementById(i),v1=$('sd-v1')";
 const BREAKS = {
   'no-hash': [["if (b.byteLength !== pin[1] || await hex(b) !== pin[2])", "if (false)"]],
@@ -89,7 +89,7 @@ ok('0c grid within its cap (230,400 B exact)', GRID.length === CAP.grid, GRID.le
 ok('0d comparison JSON within its cap (19,000 B)', JRAW.length <= CAP.json, JRAW.length);
 ok('0e served module within its cap (15,000 B)', Buffer.byteLength(jsServed) <= CAP.module, Buffer.byteLength(jsServed));
 const growth = Buffer.byteLength(HTML) - BASE_HTML.length; console.log('measured: signals.html growth over the frozen base', growth, 'B; module', Buffer.byteLength(JS), 'grid', GRID.length, 'json', JRAW.length);
-ok(`0f static signals.html growth within ${CAP.html} B against ${BASE_REF.slice(0, 7)} (D9)`, growth <= CAP.html, growth);
+ok(`0f static signals.html growth within ${CAP.html} B against ${BASE_REF.slice(0, 7)} (D9; Chad's 4,600 B decision, 10 Dec)`, growth <= CAP.html, growth);
 { const bs = BASE_HTML.toString(), loaders = bs.match(/<script>\(\(\)=>\{.*?<\/script>/gs) || [];
   ok('0g every inline loader of the frozen base is byte-identical in this page (' + loaders.length + ')', loaders.length >= 14 && loaders.every(x => HTML.includes(x)), loaders.filter(x => !HTML.includes(x)).map(x => x.slice(0, 60)));
   const blk = (a, z) => { const i = bs.indexOf(a); return bs.slice(i, bs.indexOf(z, i) + z.length); };
