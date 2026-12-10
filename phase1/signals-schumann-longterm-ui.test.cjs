@@ -14,7 +14,7 @@ const JS = fs.readFileSync(path.join(ROOT, 'signals-schumann-longterm.js'), 'utf
 const BASE_REF = 'cb4e0fe9086890abd90a3306d7a4bce445fb2e7b';   // frozen integration base (GPT preview review, 10 Dec 2026)
 const BASE_HTML = cp.execSync(`git show ${BASE_REF}:signals.html`, { cwd: ROOT });
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex'), sri = t => 'sha384-' + crypto.createHash('sha384').update(t).digest('base64');
-const CAP = { data: 38000, module: 14000, firstUse: 52000, html: +(process.env.CAP_HTML || 3500) };   // D7, accepted by Chad 10 Dec 2026
+const CAP = { data: 38000, module: 14000, firstUse: 52000, html: +(process.env.CAP_HTML || 4500) };   // D7 (Chad, 10 Dec 2026); static growth 4,500 B against cb4e0fe by Chad's later decision the same day (was 3,500 B)
 const LOADER_AT = "<script>(()=>{const $=i=>document.getElementById(i),v1=$('sr-v1')";
 const BREAKS = {
   'withheld-drawn': [["if (r[0] === null) { out.push(`<rect class=\"sl-wh\"", "if (false) { out.push(`<rect class=\"sl-wh\""]],
@@ -72,7 +72,7 @@ ok('0c data: 24 withheld months (12 pairs, both members), 228 shown', WH.size ==
 ok('0d data within its cap (D7 38,000 B)', RAW.length <= CAP.data, RAW.length);
 ok('0e served module within its cap (D7 14,000 B)', Buffer.byteLength(jsServed) <= CAP.module, Buffer.byteLength(jsServed));
 const growth = Buffer.byteLength(HTML) - BASE_HTML.length; console.log('measured: signals.html growth over the frozen base', growth, 'B; module', Buffer.byteLength(JS), 'data', RAW.length);
-ok(`0f static signals.html growth within ${CAP.html} B (D7)`, growth <= CAP.html, growth);
+ok(`0f static signals.html growth within ${CAP.html} B (D7; Chad's 4,500 B decision, 10 Dec)`, growth <= CAP.html, growth);
 { const bs = BASE_HTML.toString(), loaders = bs.match(/<script>\(\(\)=>\{.*?<\/script>/gs) || [];
   ok('0h every inline loader of the frozen base is byte-identical in this page (' + loaders.length + ')', loaders.length === 14 && loaders.every(x => HTML.includes(x)), loaders.filter(x => !HTML.includes(x)).map(x => x.slice(0, 60)));
   const blk = (a, z) => { const i = bs.indexOf(a); return bs.slice(i, bs.indexOf(z, i) + z.length); };
