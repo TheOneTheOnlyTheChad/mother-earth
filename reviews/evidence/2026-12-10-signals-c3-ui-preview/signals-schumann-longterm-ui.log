@@ -1,0 +1,5 @@
+measured: signals.html growth over main 4294 B; module 13994 data 36969
+FAIL 0f static signals.html growth within 3500 B (D7) 4294
+measured: C3 first use 50963 B (module 13994 + data 36969 )
+measured: 390 px cell 3.62 × 9.94 CSS px
+signals-schumann-longterm-ui: 91 passed, 1 failed

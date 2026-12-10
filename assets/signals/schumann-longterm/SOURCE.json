@@ -1,0 +1,90 @@
+{
+ "schema": "me-signals-schumann-longterm-source-1",
+ "built_by": "phase1/signals/build_schumann_longterm.py",
+ "input": {
+  "record": "Zenodo 13220677, version 2.0, doi:10.5281/zenodo.13220677 (Satori, Bozoki, Pracser 2024, 'Modeled and measured SR frequency data (Ez, NCK, Hungary)')",
+  "licence": "CC BY 4.0 (record rights id cc-by-4.0)",
+  "station": "Szechenyi Istvan (Nagycenk) Geophysical Observatory, HUN-REN EPSS, 47.6N 16.7E",
+  "file": {
+   "NCK_f1_1994-2014.txt": {
+    "bytes": 62894,
+    "sha256": "2e8bf7bfe41c5f7f470b33f178d415bb9e910c97ba59774f6caca5b811fad991",
+    "md5_zenodo": "32a11369a58ad42a5848176b6d11211d"
+   }
+  },
+  "metadata_export": {
+   "file": "zenodo-13220677-export.json",
+   "bytes": 22180,
+   "sha256": "1268154b5b514fb56c1780b27e6e870f2911d62456b6289f626288b8579a6e08"
+  },
+  "retrieved": "2026-12-04 (retained for section 8; not re-downloaded)",
+  "last_checked": "2026-12-10"
+ },
+ "decision": "D1(b), Chad 10 Dec 2026: Mother Earth withholds both members of each of the 12 identical month-pairs (24 months)",
+ "identical_pairs": [
+  [
+   "1994-12",
+   "1998-12"
+  ],
+  [
+   "1995-01",
+   "1999-01"
+  ],
+  [
+   "1995-02",
+   "1999-02"
+  ],
+  [
+   "1995-03",
+   "1999-03"
+  ],
+  [
+   "1995-04",
+   "1999-04"
+  ],
+  [
+   "1995-05",
+   "1999-05"
+  ],
+  [
+   "1995-06",
+   "1999-06"
+  ],
+  [
+   "1995-07",
+   "1999-07"
+  ],
+  [
+   "1995-08",
+   "1999-08"
+  ],
+  [
+   "1995-09",
+   "1999-09"
+  ],
+  [
+   "2008-02",
+   "2008-03"
+  ],
+  [
+   "2012-08",
+   "2012-09"
+  ]
+ ],
+ "counts": {
+  "months": 252,
+  "withheld_months": 24,
+  "shown_months": 228,
+  "shown_values": 5472,
+  "min_shown_hz": 7.747,
+  "max_shown_hz": 8.044
+ },
+ "representation": "UTF-8 JSON, compact separators, ASCII-escaped, fixed key order, no trailing newline; values exactly float(token); withheld months as 24 nulls",
+ "assets": {
+  "data": {
+   "file": "nck-f1-1994-2014-monthly-hourly.json",
+   "bytes": 36969,
+   "sha256": "606f92302fcdde9774efdb95256088c889d5c54da360fdd9944d13d954458bb2"
+  }
+ }
+}

@@ -14,13 +14,14 @@
  * note (signals.html loader pins, signals-seismic.js, signals-schumann.js; no new path); nothing else changed (T2 stays separate). S12
  * (signals-s12-rc, 9 Dec 2026): names S12 in the note (sources.html only; no new path); nothing else changed. C2 (signals-c2-rc, 9 Dec
  * 2026): also covers assets/signals/spectral-oli/ and names C2 in the note (its new root file signals-spectral-oli.js is a root .js);
- * nothing else changed. *
+ * nothing else changed. C3 (signals-c3-rc, 10 Dec 2026): also covers assets/signals/schumann-longterm/ and names C3 in the note (its
+ * new root file signals-schumann-longterm.js is a root .js); nothing else changed. *
  *   node phase1/signals/release_manifest.mjs --base <in-force manifest> --out <new manifest> [--candidate <commit>] [--verifier <file>]
  *   node phase1/signals/release_manifest.mjs --base <in-force manifest> --out <new manifest> --check
  *
  * Run from the root of a clean export of the exact frozen candidate commit.
  * Paths covered: every path of the in-force manifest (the reviewed Animals assessment refresh manifest, 124 paths), every
- * .html, .js and .css at the site root, and every file under assets/signals/landsat/, assets/signals/spectral/, assets/signals/schumann/, assets/signals/infrasound/, assets/signals/magnetic/, assets/signals/gw/, assets/signals/radioastro/, assets/signals/ionosphere/ and assets/signals/spectral-oli/. Expected values are read from this tree only.
+ * .html, .js and .css at the site root, and every file under assets/signals/landsat/, assets/signals/spectral/, assets/signals/schumann/, assets/signals/infrasound/, assets/signals/magnetic/, assets/signals/gw/, assets/signals/radioastro/, assets/signals/ionosphere/, assets/signals/spectral-oli/ and assets/signals/schumann-longterm/. Expected values are read from this tree only.
  * The output records, against the in-force manifest, which paths are added and which changed (old and new sha256).
  * It never writes over the in-force manifest or any Moon or Sun record: --out must be a new path, and the script refuses
  * an --out that equals --base or any existing file (except with --check, which only reads it).
@@ -42,7 +43,7 @@ const base = JSON.parse(fs.readFileSync(BASE, 'utf8'));
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 const roots = fs.readdirSync(root).filter(f => /\.(html|js|css)$/.test(f) && fs.statSync(path.join(root, f)).isFile()).sort();
 const dirFiles = d => fs.existsSync(path.join(root, d)) ? fs.readdirSync(path.join(root, d)).filter(f => fs.statSync(path.join(root, d, f)).isFile()).sort().map(f => d + '/' + f) : [];
-const landsat = [...dirFiles('assets/signals/landsat'), ...dirFiles('assets/signals/spectral'), ...dirFiles('assets/signals/schumann'), ...dirFiles('assets/signals/infrasound'), ...dirFiles('assets/signals/magnetic'), ...dirFiles('assets/signals/gw'), ...dirFiles('assets/signals/radioastro'), ...dirFiles('assets/signals/ionosphere'), ...dirFiles('assets/signals/spectral-oli')];
+const landsat = [...dirFiles('assets/signals/landsat'), ...dirFiles('assets/signals/spectral'), ...dirFiles('assets/signals/schumann'), ...dirFiles('assets/signals/infrasound'), ...dirFiles('assets/signals/magnetic'), ...dirFiles('assets/signals/gw'), ...dirFiles('assets/signals/radioastro'), ...dirFiles('assets/signals/ionosphere'), ...dirFiles('assets/signals/spectral-oli'), ...dirFiles('assets/signals/schumann-longterm')];
 const order = [...base.files.map(f => f.path)];
 for (const p of [...roots, ...landsat]) if (!order.includes(p)) order.push(p);
 // T2 (9 Dec 2026): the progress line names the folders whose files were actually collected (it was a hand-kept list that
@@ -57,7 +58,7 @@ const changes = {
   removed: base.files.filter(f => !order.includes(f.path)).map(f => f.path),
 };
 const man = {
-  note: 'Served-file manifest for a SIGNALS release candidate (candidate commit below). Every path is fetched from the live site after an approved release and must match bytes and sha256 exactly. C2 (signals-c2-rc): section 2 Landsat 8 OLI band overlay, off by default; adds signals-spectral-oli.js and assets/signals/spectral-oli/ (band data and its build record); changes signals-spectral.js, signals.html and sources.html; no path removed.',
+  note: 'Served-file manifest for a SIGNALS release candidate (candidate commit below). Every path is fetched from the live site after an approved release and must match bytes and sha256 exactly. C3 (signals-c3-rc): section 8 Schumann long-term context, a 21-year view behind a switch; adds signals-schumann-longterm.js and assets/signals/schumann-longterm/ (data and its build record); changes signals.html and sources.html; no path removed.',
   site: base.site, candidate: CAND || null,
   base: { path: BASE, sha256: sha(fs.readFileSync(BASE)), files: base.files.length },
   root_page_files: roots.length, signals_data_files: landsat.length, changes, files,
