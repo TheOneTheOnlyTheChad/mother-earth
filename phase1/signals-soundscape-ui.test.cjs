@@ -39,7 +39,7 @@ const BREAKS = {
 const HTML_BREAKS = {   // [pattern, replacement, inLoader]
   'eager-load': [["addEventListener('pagehide',()=>stop('Stopped: you left the page.'))})();</script>\n<script>(()=>{const b=document.getElementById('sm-open')", "addEventListener('pagehide',()=>stop('Stopped: you left the page.'));go()})();</script>\n<script>(()=>{const b=document.getElementById('sm-open')", false]],
   'switch-keeps-loading': [["go()}else stop('Stopped: you switched view.')", "go()}", true]],
-  'rec-display-none': [["D.classList.toggle('sx-off',y);D.inert=y;", "D.hidden=y;", true]],
+  'rec-display-none': [["D.classList.toggle('sdd-off',y);D.inert=y;", "D.hidden=y;", true]],
   'no-stop-recording': [["if(a&&!a.paused){if(b&&!b.disabled)b.click();else a.pause()}", "", true]],
   'hear-plays': [["v1.addEventListener('click',()=>{if(Y.hidden)return;pick(false)})", "v1.addEventListener('click',()=>{if(Y.hidden)return;pick(false);const p=$('sd-play');if(p)p.click()})", true]],
   'no-leave-stop': [["addEventListener('hashchange',()=>{if(location.hash!=='#sound')stop('Stopped: you left this section.')});", "", true]],
@@ -125,19 +125,19 @@ async function page(opts = {}) {
   await p.route(/signals-sound\.js|assets\/signals\/sound\//, async r => { log.snd++; try { await r.continue(); } catch (e) { /* closed */ } });
   if (opts.stall) await p.addInitScript(() => { const f = window.fetch; window.fetch = (u, o) => /\.bin/.test(String(u)) ? Promise.resolve(new Response(new ReadableStream({ start(c) { c.enqueue(new Uint8Array(4096)); } }), { status: 200, headers: { 'content-length': '230400' } })) : f(u, o); });
   await p.addInitScript(() => { window.__puts = 0; window.__failPut = 0; window.__slowPut = 0; const o = CanvasRenderingContext2D.prototype.putImageData;
-    CanvasRenderingContext2D.prototype.putImageData = function (...a) { if (this.canvas.id === 'sx-day') { window.__puts++; if (window.__failPut > 0) { window.__failPut--; throw new Error('put failed'); } if (window.__slowPut > 0) { const t = performance.now() + window.__slowPut; window.__slowPut = 0; while (performance.now() < t) { /* busy */ } } } return o.apply(this, a); }; });
+    CanvasRenderingContext2D.prototype.putImageData = function (...a) { if (this.canvas.id === 'sdd-day') { window.__puts++; if (window.__failPut > 0) { window.__failPut--; throw new Error('put failed'); } if (window.__slowPut > 0) { const t = performance.now() + window.__slowPut; window.__slowPut = 0; while (performance.now() < t) { /* busy */ } } } return o.apply(this, a); }; });
   await p.goto(BASE + '/signals.html' + (opts.hash || '#sound')); await p.waitForTimeout(300);
   return { b, p, log, errs };
 }
 const St = p => p.evaluate(() => { const s = window.__sgSoundscapeState; return s ? { state: s.state, why: s.why, kind: s.kind, gen: s.gen, m: s.sel.m, r: s.sel.r, g: s.geom } : { state: 'none' }; });
 const settle = p => p.waitForFunction(() => window.__sgSoundscapeState && ['ready', 'failed'].includes(window.__sgSoundscapeState.state), null, { timeout: 30000 });
 const ui = p => p.evaluate(() => { const $ = i => document.getElementById(i);
-  return { day: !$('sd-day').hidden, rec: !$('sd-rec').classList.contains('sx-off') && !$('sd-rec').inert && $('sd-rec').getBoundingClientRect().height > 0, v2: $('sd-v2').getAttribute('aria-pressed'), status: $('sx-status').textContent, retryHidden: $('sx-retry').hidden,
-    retryText: $('sx-retry').textContent, viewEmpty: $('sx-view').hidden && $('sx-view').innerHTML === '', read: ($('sx-read') || {}).textContent || '',
-    staticOk: ['sx-cap', 'sx-about', 'sx-cal', 'sx-col'].every(id => { const e = $(id); return e && e.getClientRects().length > 0 && e.textContent.trim().length > 60; }) }; });
+  return { day: !$('sd-day').hidden, rec: !$('sd-rec').classList.contains('sdd-off') && !$('sd-rec').inert && $('sd-rec').getBoundingClientRect().height > 0, v2: $('sd-v2').getAttribute('aria-pressed'), status: $('sdd-status').textContent, retryHidden: $('sdd-retry').hidden,
+    retryText: $('sdd-retry').textContent, viewEmpty: $('sdd-view').hidden && $('sdd-view').innerHTML === '', read: ($('sdd-read') || {}).textContent || '',
+    staticOk: ['sdd-cap', 'sdd-about', 'sdd-cal', 'sdd-col'].every(id => { const e = $(id); return e && e.getClientRects().length > 0 && e.textContent.trim().length > 60; }) }; });
 const day = p => p.click('#sd-v2'), rec = p => p.click('#sd-v1');
-const keys = async (p, ...ks) => { await p.focus('#sx-day'); for (const k of ks) await p.keyboard.press(k); };
-const pixels = p => p.evaluate(() => { const c = document.getElementById('sx-day'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let s = ''; for (let i = 0; i < d.length; i += 32768) s += String.fromCharCode.apply(null, d.subarray(i, i + 32768)); return btoa(s); }).then(b => Buffer.from(b, 'base64'));
+const keys = async (p, ...ks) => { await p.focus('#sdd-day'); for (const k of ks) await p.keyboard.press(k); };
+const pixels = p => p.evaluate(() => { const c = document.getElementById('sdd-day'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let s = ''; for (let i = 0; i < d.length; i += 32768) s += String.fromCharCode.apply(null, d.subarray(i, i + 32768)); return btoa(s); }).then(b => Buffer.from(b, 'base64'));
 const hide = (p, h) => p.evaluate(h => { Object.defineProperty(document, 'hidden', { get: () => h, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); }, h);
 const blk = async (name, fn) => { try { await fn(); } catch (e) { ok(name + ' block completed', false, String(e.message).slice(0, 220)); } };
 
@@ -157,10 +157,10 @@ const blk = async (name, fn) => { try { await fn(); } catch (e) { ok(name + ' bl
     ok('1h wording: processed not the recording; units; 10–435 Hz limit; partly checked; band averages rounded; peak per pixel; unlabelled column; 03:15:06; redactions; unusable bands',
       ['processed, not the recording', 'dB re 1 µPa²/Hz', 'only for 10–435 Hz', 'partly checked', 'rounded to 0.5 dB', 'loudest minute', 'unlabelled', '03:15:06', 'redactions', 'unusable', 'central 90 %', 'not an uncertainty'].every(w => txt.includes(w)),
       ['processed, not the recording', 'only for 10–435 Hz', 'partly checked', 'loudest minute', '03:15:06', 'central 90 %'].filter(w => !txt.includes(w)));
-    const mk = await p.evaluate(() => { const c = document.getElementById('sx-clipmk').getBoundingClientRect(), d = document.getElementById('sx-day').getBoundingClientRect(); return { x: (c.left - d.left) / d.width, w: c.width }; });
+    const mk = await p.evaluate(() => { const c = document.getElementById('sdd-clipmk').getBoundingClientRect(), d = document.getElementById('sdd-day').getBoundingClientRect(); return { x: (c.left - d.left) / d.width, w: c.width }; });
     ok('1i clip marker sits on minute 726 of 1,440', Math.abs(mk.x - CLIP / NM) < 0.002, mk);
     // spectrum
-    const sp = await p.evaluate(() => { const l = document.getElementById('sx-clipline'), pts = l.getAttribute('points').trim().split(' ').map(s => s.split(',').map(Number)); return { n: pts.length, y: pts.map(q => q[1]), br: !!document.getElementById('sx-bracket'), t: document.getElementById('sx-spec').textContent }; });
+    const sp = await p.evaluate(() => { const l = document.getElementById('sdd-clipline'), pts = l.getAttribute('points').trim().split(' ').map(s => s.split(',').map(Number)); return { n: pts.length, y: pts.map(q => q[1]), br: !!document.getElementById('sdd-bracket'), t: document.getElementById('sdd-spec').textContent }; });
     const Y = v => 10 + (1 - (Math.max(40, Math.min(120, v / 10)) - 40) / 80) * 216;
     ok('1j spectrum: 1,088 points of NOAA’s exact clip values on the 40–120 dB axis', sp.n === 1088 && sp.y.every((y, i) => Math.abs(y - +Y(J.clip[i]).toFixed(1)) < 0.06), sp.n);
     ok('1k spectrum: bracket under 10–435 Hz labelled checked against the recording', sp.br && sp.t.includes('10–435 Hz: checked against the recording'), sp.t.slice(0, 120));
@@ -178,28 +178,28 @@ const blk = async (name, fn) => { try { await fn(); } catch (e) { ok(name + ' bl
     for (let i = 0; i < 170; i++) await p.keyboard.press('ArrowUp'); ok('2g top row 159, stops', (await St(p)).r === R - 1);
     for (let i = 0; i < 170; i++) await p.keyboard.press('ArrowDown'); ok('2h bottom row 0, stops', (await St(p)).r === 0);
     ok('2i readout follows the selection (00:00, row 0)', (await ui(p)).read === expRead(0, 0), (await ui(p)).read);
-    await p.click('#sx-jump'); ok('2j "Jump to the recording’s minute" selects 726', (await St(p)).m === CLIP);
+    await p.click('#sdd-jump'); ok('2j "Jump to the recording’s minute" selects 726', (await St(p)).m === CLIP);
     const g = (await St(p)).g, px1 = await pixels(p), exp = expPixels(g);
     ok('2k wide: every canvas pixel equals the independent peak-per-pixel rendering (section 4 colours)', px1.equals(exp), [g, px1.length, exp.length]);
     await p.setViewportSize({ width: 900, height: 900 }); await p.waitForTimeout(300); await p.setViewportSize({ width: 1200, height: 900 }); await p.waitForTimeout(300);
     ok('2l deterministic: identical pixels after a redraw', (await pixels(p)).equals(px1));
-    ok('2m no smoothing: canvas context reports image smoothing off', await p.evaluate(() => document.getElementById('sx-day').getContext('2d').imageSmoothingEnabled === false));
+    ok('2m no smoothing: canvas context reports image smoothing off', await p.evaluate(() => document.getElementById('sdd-day').getContext('2d').imageSmoothingEnabled === false));
   } finally { await b.close(); } });
 
   // 3. 390 px with touch: stepping reaches minutes 0, 726, 1439 and every row; peak-per-pixel; no overflow
   await blk('3', async () => { const { b, p } = await page({ w: 390, touch: true }); try { await day(p); await settle(p);
-    const step = (d, n) => p.evaluate(([d, n]) => { const e = document.querySelector(`#sx-view [data-d="${d}"]`); for (let i = 0; i < n; i++) e.click(); }, [d, n]);
+    const step = (d, n) => p.evaluate(([d, n]) => { const e = document.querySelector(`#sdd-view [data-d="${d}"]`); for (let i = 0; i < n; i++) e.click(); }, [d, n]);
     await step('m-1', CLIP); ok('3a ◀ Minute from 12:06 reaches 00:00 exactly', (await St(p)).m === 0);
     await step('m1', CLIP); ok('3b Minute ▶ back to 12:06 exactly', (await St(p)).m === CLIP);
     await step('m1', NM); ok('3c Minute ▶ reaches 23:59 and stops', (await St(p)).m === NM - 1);
     const seen = new Set(); await step('r-1', R); seen.add((await St(p)).r); for (let i = 0; i < R; i++) { await step('r1', 1); seen.add((await St(p)).r); }
     ok('3d row buttons reach all 160 rows', seen.size === R && Math.min(...seen) === 0 && Math.max(...seen) === R - 1, seen.size);
-    const bs = await p.evaluate(() => [...document.querySelectorAll('#sx-view .sx-ctl button')].map(e => { const r = e.getBoundingClientRect(); return [r.width, r.height]; }));
+    const bs = await p.evaluate(() => [...document.querySelectorAll('#sdd-view .sdd-ctl button')].map(e => { const r = e.getBoundingClientRect(); return [r.width, r.height]; }));
     ok('3e stepping buttons at least 44 × 44 px', bs.length === 6 && bs.every(([w, h]) => w >= 44 && h >= 44), bs);
     const g = (await St(p)).g; ok('3f narrow: several minutes per pixel', g.px < NM, g);
     ok('3g narrow: every canvas pixel equals the independent loudest-minute rendering', (await pixels(p)).equals(expPixels(g)), g);
     ok('3h no horizontal overflow at 390 px', await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1));
-    const box = await p.$eval('#sx-day', e => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width }; });
+    const box = await p.$eval('#sdd-day', e => { const r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width }; });
     await p.touchscreen.tap(box.x + box.w * 0.25, box.y + 10); const s = await St(p);
     ok('3i tap selects the nearest minute and row', Math.abs(s.m - 360) <= 4 && s.r >= R - 6, s);
   } finally { await b.close(); } });
@@ -226,8 +226,8 @@ const blk = async (name, fn) => { try { await fn(); } catch (e) { ok(name + ' bl
     await day(p); await settle(p);
     const r = await p.evaluate(() => ({ paused: document.querySelector('#sd-view audio').paused, t: document.querySelector('#sd-view audio').currentTime, msg: document.getElementById('sd-pmsg').textContent }));
     ok('5a switching to the day stops the recording through its own Stop: paused, rewound, its status reads "Stopped."', r.paused && r.t === 0 && r.msg === 'Stopped.', r);
-    await p.click('#sx-hear'); await p.waitForTimeout(500);
-    const h = await p.evaluate(() => ({ rec: !document.getElementById('sd-rec').classList.contains('sx-off'), day: !document.getElementById('sd-day').hidden, paused: document.querySelector('#sd-view audio').paused, st: window.__sgSoundscapeState.state }));
+    await p.click('#sdd-hear'); await p.waitForTimeout(500);
+    const h = await p.evaluate(() => ({ rec: !document.getElementById('sd-rec').classList.contains('sdd-off'), day: !document.getElementById('sd-day').hidden, paused: document.querySelector('#sd-view audio').paused, st: window.__sgSoundscapeState.state }));
     ok('5b "Hear this minute" switches to the recording, plays nothing, releases the day view', h.rec && !h.day && h.paused && h.st === 'idle', h);
     const k = await p.evaluate(() => ({ st: window.__sgSoundState.state, canvas: !!document.getElementById('sd-canvas'), play: !document.getElementById('sd-play').disabled }));
     ok('5c the loaded recording survives the round trip: still ready, spectrogram and player intact (released module unchanged)', k.st === 'ready' && k.canvas && k.play, k);
@@ -256,7 +256,7 @@ const blk = async (name, fn) => { try { await fn(); } catch (e) { ok(name + ' bl
 
   // 8. failure controls
   const failCase = async (name, opts, want, after) => blk(name, async () => { const { b, p, errs } = await page(opts); try {
-    await day(p); await (opts.loaderFail ? p.waitForFunction(() => /Couldn’t load/.test(document.getElementById('sx-status').textContent), null, { timeout: 20000 }) : settle(p));
+    await day(p); await (opts.loaderFail ? p.waitForFunction(() => /Couldn’t load/.test(document.getElementById('sdd-status').textContent), null, { timeout: 20000 }) : settle(p));
     const s = await St(p), u = await ui(p); ok(name, want(s, u), [s.state, s.kind, u.status, u.retryHidden, u.viewEmpty]); if (after) await after(p);
     ok(name + ': static explanation still shown; no uncaught error', u.staticOk && errs.length === 0, [u.staticOk, errs]);
   } finally { await b.close(); } });
@@ -269,18 +269,18 @@ const blk = async (name, fn) => { try { await fn(); } catch (e) { ok(name + ' bl
   await failCase('8g headers then a stalled body past 15 s: timeout, nothing drawn', { stall: true }, (s, u) => s.kind === 'timeout' && u.viewEmpty && /longer than 15 seconds/.test(u.status));
   await blk('8h', async () => { const { b, p } = await page(); try { await p.evaluate(() => { window.__failPut = 1; }); await day(p); await settle(p); const s = await St(p), u = await ui(p);
     ok('8h first draw throws: draw failure, view withdrawn, Try again', s.kind === 'draw' && u.viewEmpty && !u.retryHidden && /could not be drawn/.test(u.status), [s, u.status]);
-    await p.click('#sx-retry'); await settle(p); ok('8i Try again draws', (await St(p)).state === 'ready'); } finally { await b.close(); } });
+    await p.click('#sdd-retry'); await settle(p); ok('8i Try again draws', (await St(p)).state === 'ready'); } finally { await b.close(); } });
   await blk('8j', async () => { const { b, p } = await page(); try { await day(p); await settle(p); await p.evaluate(() => { window.__failPut = 1; }); await p.setViewportSize({ width: 700, height: 900 }); await p.waitForTimeout(400);
     const s = await St(p), u = await ui(p); ok('8j redraw throws: plot and readout withdrawn, Try again offered', s.kind === 'draw' && u.viewEmpty && !u.retryHidden, [s, u.status]); } finally { await b.close(); } });
   await blk('8k', async () => { const { b, p } = await page(); try { await day(p); await settle(p); await p.waitForTimeout(600);
     const pre = await St(p); if (pre.state !== 'ready') throw new Error('not ready before the readout fault: ' + JSON.stringify(pre));
-    await p.evaluate(() => Object.defineProperty(document.getElementById('sx-read'), 'textContent', { set() { throw new Error('readout'); } }));
-    await p.evaluate(() => document.querySelector('#sx-view [data-d="m1"]').click()); await p.waitForTimeout(200); const s = await St(p), u = await ui(p);
+    await p.evaluate(() => Object.defineProperty(document.getElementById('sdd-read'), 'textContent', { set() { throw new Error('readout'); } }));
+    await p.evaluate(() => document.querySelector('#sdd-view [data-d="m1"]').click()); await p.waitForTimeout(200); const s = await St(p), u = await ui(p);
     ok('8k readout throws on a move: withdrawn, Try again', s.kind === 'draw' && u.viewEmpty && !u.retryHidden, [s, u.status]); } finally { await b.close(); } });
   await blk('8m', async () => { const { b, p } = await page({ delays: [13500] }); try { await p.evaluate(() => { window.__slowPut = 2600; }); await day(p); await settle(p); const s = await St(p), u = await ui(p);
     ok('8m deadline crossed while drawing (after validation): timeout, nothing revealed', s.state === 'failed' && s.kind === 'timeout' && u.viewEmpty && /longer than 15 seconds/.test(u.status), [s, u.status]); } finally { await b.close(); } });
   await blk('8l', async () => { const { b, p } = await page({ http: 503, httpOnce: true }); try { await day(p); await settle(p); const s0 = await St(p);
-    await p.click('#sx-retry'); await settle(p); ok('8l network failure then Try again loads', s0.kind === 'network' && (await St(p)).state === 'ready', s0); } finally { await b.close(); } });
+    await p.click('#sdd-retry'); await settle(p); ok('8l network failure then Try again loads', s0.kind === 'network' && (await St(p)).state === 'ready', s0); } finally { await b.close(); } });
 
   console.log(`signals-soundscape-ui: ${pass} passed, ${fail} failed` + (BREAK ? ` (BREAK=${BREAK})` : ''));
   process.exit(fail ? 1 : 0);

@@ -12,7 +12,7 @@ const C_BELOW = [42, 47, 56], C_ABOVE = [255, 255, 255], U = 'dB re 1 µPa²/Hz'
 const S = { state: 'idle', why: '', kind: '', gen: 0, ctl: null, G: null, J: null, m: CLIP, r: 100, g: null, dirty: false };
 window.__sgSoundscapeState = Object.freeze({ get state() { return S.state; }, get why() { return S.why; }, get kind() { return S.kind; },
   get gen() { return S.gen; }, get sel() { return { m: S.m, r: S.r }; }, get geom() { return S.g && { ...S.g }; } });
-const status = $('sx-status'), retry = $('sx-retry'), view = $('sx-view');
+const status = $('sdd-status'), retry = $('sdd-retry'), view = $('sdd-view');
 const hex = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join('');
 const E = (m, kind) => Object.assign(new Error(m), { kind });
 const level = c => c >= 1 && c <= 161 ? 40 + 0.5 * (c - 1) : null;
@@ -101,24 +101,24 @@ async function open(t0) {
 const guard = f => ev => { if (S.state !== 'ready') return; try { f(ev); } catch (e) { fail(S.gen, 'a drawing step failed', 'draw'); } };
 function build() {
   view.innerHTML = `
-<div class="sx-box" id="sx-box"><canvas id="sx-day" tabindex="0" role="application" aria-label="Day picture. Arrows: a minute or a row; Shift+arrows: ten minutes; Page Up/Down: an hour; Home/End: first/last minute." aria-describedby="sx-read"></canvas><div class="sx-mk" id="sx-clipmk" aria-hidden="true"></div><div class="sx-mk sx-selmk" id="sx-selmk" aria-hidden="true"></div></div>
-<div class="sx-xax" aria-hidden="true">${[0, 6, 12, 18, 24].map(h => `<span style="left:${h / 24 * 100}%;transform:translateX(-${h / 24 * 100}%)">${String(h).padStart(2, '0')}:00</span>`).join('')}</div>
-<div class="sx-ctl"><button type="button" data-d="m-1">◀ Minute</button><button type="button" data-d="m1">Minute ▶</button><button type="button" data-d="r-1">▼ Row</button><button type="button" data-d="r1">Row ▲</button><button type="button" id="sx-jump">Jump to the recording’s minute</button><button type="button" id="sx-hear">Hear this minute</button></div>
-<p class="sx-read" id="sx-read" aria-live="polite"></p>
-<div class="sx-spec"><svg id="sx-spec" role="img" aria-label="The recording’s minute against the central 90 % of this day’s minute values"></svg></div>`;
-  const on = (e, t, f) => e.addEventListener(t, guard(f)), c = $('sx-day');
+<div class="sdd-box" id="sdd-box"><canvas id="sdd-day" tabindex="0" role="application" aria-label="Day picture. Arrows: a minute or a row; Shift+arrows: ten minutes; Page Up/Down: an hour; Home/End: first/last minute." aria-describedby="sdd-read"></canvas><div class="sdd-mk" id="sdd-clipmk" aria-hidden="true"></div><div class="sdd-mk sdd-selmk" id="sdd-selmk" aria-hidden="true"></div></div>
+<div class="sdd-xax" aria-hidden="true">${[0, 6, 12, 18, 24].map(h => `<span style="left:${h / 24 * 100}%;transform:translateX(-${h / 24 * 100}%)">${String(h).padStart(2, '0')}:00</span>`).join('')}</div>
+<div class="sdd-ctl"><button type="button" data-d="m-1">◀ Minute</button><button type="button" data-d="m1">Minute ▶</button><button type="button" data-d="r-1">▼ Row</button><button type="button" data-d="r1">Row ▲</button><button type="button" id="sdd-jump">Jump to the recording’s minute</button><button type="button" id="sdd-hear">Hear this minute</button></div>
+<p class="sdd-read" id="sdd-read" aria-live="polite"></p>
+<div class="sdd-spec"><svg id="sdd-spec" role="img" aria-label="The recording’s minute against the central 90 % of this day’s minute values"></svg></div>`;
+  const on = (e, t, f) => e.addEventListener(t, guard(f)), c = $('sdd-day');
   on(c, 'keydown', onKey); on(c, 'pointerdown', onPointer);
   view.querySelectorAll('[data-d]').forEach(b => on(b, 'click', () => { const d = b.dataset.d; d[0] === 'm' ? select(S.m + +d.slice(1), S.r) : select(S.m, S.r + +d.slice(1)); }));
-  on($('sx-jump'), 'click', () => { select(CLIP, S.r); c.focus(); });
-  on($('sx-hear'), 'click', () => { const v = $('sd-v1'); if (v) v.click(); });
+  on($('sdd-jump'), 'click', () => { select(CLIP, S.r); c.focus(); });
+  on($('sdd-hear'), 'click', () => { const v = $('sd-v1'); if (v) v.click(); });
 }
 function geom() {
-  const dpr = Math.max(1, Math.min(3, Math.round(window.devicePixelRatio || 1))), cw = Math.max(300, Math.floor($('sx-box').getBoundingClientRect().width) || 720);
+  const dpr = Math.max(1, Math.min(3, Math.round(window.devicePixelRatio || 1))), cw = Math.max(300, Math.floor($('sdd-box').getBoundingClientRect().width) || 720);
   const px = cw * dpr, rh = RH * dpr, strip = 6 * dpr;
   return { dpr, cw, px, rh, h: R * rh + strip, strip };
 }
 function draw() {
-  const g = S.g = geom(), c = $('sx-day'), G = S.G;
+  const g = S.g = geom(), c = $('sdd-day'), G = S.G;
   c.width = g.px; c.height = g.h; c.style.width = g.cw + 'px'; c.style.height = g.h / g.dpr + 'px';
   const ctx = c.getContext('2d'); ctx.imageSmoothingEnabled = false;
   const img = ctx.createImageData(g.px, g.h), d = img.data;
@@ -134,31 +134,31 @@ function draw() {
     for (let y = R * g.rh; y < g.h; y++) { const j = 4 * (y * g.px + x), v = sh && y > R * g.rh + g.dpr ? 230 : 5; d[j] = d[j + 1] = d[j + 2] = v; d[j + 3] = 255; }
   }
   ctx.putImageData(img, 0, 0);
-  const cm = $('sx-clipmk'); cm.style.left = (CLIP / NM * g.cw) + 'px'; cm.style.width = Math.max(1, g.cw / NM) + 'px'; cm.style.height = R * RH + 'px';
+  const cm = $('sdd-clipmk'); cm.style.left = (CLIP / NM * g.cw) + 'px'; cm.style.width = Math.max(1, g.cw / NM) + 'px'; cm.style.height = R * RH + 'px';
   S.dirty = false; mark();
 }
 function mark() {
-  const g = S.g, sm = $('sx-selmk'), m = S.m, r = S.r, code = S.G[m * R + r], n = META.nb.charCodeAt(r) - 48, ck = CHK[r], sh = SHORT.get(m);
+  const g = S.g, sm = $('sdd-selmk'), m = S.m, r = S.r, code = S.G[m * R + r], n = META.nb.charCodeAt(r) - 48, ck = CHK[r], sh = SHORT.get(m);
   sm.style.left = (m / NM * g.cw - 2) + 'px'; sm.style.width = Math.max(1, g.cw / NM) + 4 + 'px';
   sm.style.top = ((R - 1 - r) * RH - 2) + 'px'; sm.style.height = RH + 4 + 'px';
   const L = level(code), avg = `Mother Earth’s average of ${n} NOAA band${n > 1 ? 's' : ''}`;
   const val = code === 0 ? `below 40 ${U} (${avg})` : code === 255 ? `above 120 ${U} (${avg})`
     : `${L.toFixed(1)} ${U} (${avg}, rounded to 0.5 dB; ±0.25 dB from rounding, separate from measurement and calibration uncertainty)`;
   const chk = ck === 2 ? 'within 10–435 Hz, where the recording was checked' : ck === 1 ? 'partly checked: this row mixes bands inside and above 10–435 Hz' : 'above 435 Hz: not checked against the recording';
-  $('sx-read').textContent = `${hhmm(m)} UTC (nominal${sh && sh[1] ? '; NOAA prints ' + sh[1] : ''})${m === CLIP ? ', the recording’s minute' : ''} · row ${fq(edge(r))}–${fq(edge(r + 1))} Hz: ${val} · ${chk} · unlabelled NOAA per-minute column: ${sh ? sh[0] : 60}`;
+  $('sdd-read').textContent = `${hhmm(m)} UTC (nominal${sh && sh[1] ? '; NOAA prints ' + sh[1] : ''})${m === CLIP ? ', the recording’s minute' : ''} · row ${fq(edge(r))}–${fq(edge(r + 1))} Hz: ${val} · ${chk} · unlabelled NOAA per-minute column: ${sh ? sh[0] : 60}`;
 }
 function spec() {
   const J = S.J, W = 640, H = 260, L = 44, Rr = 8, T = 10, B = 34, pw = W - L - Rr, ph = H - T - B;
   const X = f => L + Math.log(f / LO) / Math.log(2000 / LO) * pw, Y = v => T + (1 - (Math.max(40, Math.min(120, v / 10)) - 40) / 80) * ph;
   const pts = k => J[k].map((v, i) => `${X(bandF(i)).toFixed(1)},${Y(v).toFixed(1)}`);
   const out = [`<polygon points="${pts('P95').join(' ')} ${pts('P5').reverse().join(' ')}" fill="#3b518b" fill-opacity="0.55"/>`,
-    `<polyline points="${pts('P50').join(' ')}" fill="none" stroke="#aab2bd" stroke-dasharray="4 3"/>`, `<polyline id="sx-clipline" points="${pts('clip').join(' ')}" fill="none" stroke="#fde725" stroke-width="1.2"/>`];
+    `<polyline points="${pts('P50').join(' ')}" fill="none" stroke="#aab2bd" stroke-dasharray="4 3"/>`, `<polyline id="sdd-clipline" points="${pts('clip').join(' ')}" fill="none" stroke="#fde725" stroke-width="1.2"/>`];
   for (const v of [40, 60, 80, 100, 120]) out.push(`<line x1="${L}" x2="${W - Rr}" y1="${Y(v * 10)}" y2="${Y(v * 10)}" stroke="#2a2f38"/><text x="${L - 4}" y="${Y(v * 10) + 4}" text-anchor="end">${v}</text>`);
   for (const f of [10, 20, 50, 100, 200, 500, 1000, 2000]) out.push(`<text x="${X(f)}" y="${H - B + 14}" text-anchor="middle">${f < 1000 ? f : f / 1000 + 'k'}</text>`);
   const bx = X(435), by = H - B + 22;
-  out.push(`<path id="sx-bracket" d="M${X(10)} ${by - 4}V${by}H${bx}V${by - 4}" fill="none" stroke="#e2b65e"/><text x="${(X(10) + bx) / 2}" y="${by + 10}" text-anchor="middle" fill="#e2b65e">10–435 Hz: checked against the recording</text>`,
+  out.push(`<path id="sdd-bracket" d="M${X(10)} ${by - 4}V${by}H${bx}V${by - 4}" fill="none" stroke="#e2b65e"/><text x="${(X(10) + bx) / 2}" y="${by + 10}" text-anchor="middle" fill="#e2b65e">10–435 Hz: checked against the recording</text>`,
     `<text x="${L}" y="${T - 1}">${U} · Hz (log)</text>`);
-  const s = $('sx-spec'); s.setAttribute('viewBox', `0 0 ${W} ${H + 12}`); s.innerHTML = out.join('');
+  const s = $('sdd-spec'); s.setAttribute('viewBox', `0 0 ${W} ${H + 12}`); s.innerHTML = out.join('');
 }
 function select(m, r) { S.m = Math.max(0, Math.min(NM - 1, m)); S.r = Math.max(0, Math.min(R - 1, r)); mark(); }
 function onKey(ev) {
@@ -166,9 +166,9 @@ function onKey(ev) {
   if (d) { ev.preventDefault(); select(S.m + d[0], S.r + d[1]); } else if (k === 'Home') { ev.preventDefault(); select(0, S.r); } else if (k === 'End') { ev.preventDefault(); select(NM - 1, S.r); }
 }
 function onPointer(ev) {
-  const b = $('sx-day').getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top;
+  const b = $('sdd-day').getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top;
   if (x < 0 || y < 0 || x >= b.width || y >= R * RH) return;
-  select(Math.floor(x / b.width * NM), R - 1 - Math.floor(y / RH)); $('sx-day').focus();
+  select(Math.floor(x / b.width * NM), R - 1 - Math.floor(y / RH)); $('sdd-day').focus();
 }
 let rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || S.state !== 'ready') return; rz = requestAnimationFrame(() => { rz = 0;
   if (document.hidden) { S.dirty = true; return; } if (S.G) { try { draw(); } catch (e) { fail(S.gen, 'a drawing step failed', 'draw'); } } }); }).observe(view);

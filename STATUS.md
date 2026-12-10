@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 10 Dec 2026
 
+## 10 Dec (see commit time) — **C8 preview r1 for GPT's focused recheck** (duplicate solar IDs fixed; no RC or deployment)
+- **GPT's preview review at `101e995c`: REVISE.** R1 [P1]: C8's `sx-status`/`sx-view` duplicated released section 10's IDs. Solar's loader and module bound to C8's elements: solar stayed "Not loaded" and C8 was withdrawn. Filed unchanged: `reviews/2026-12-10-signals-c8-preview-review-gpt.md` (sha256 `e86086e3e3e3333009fcbf61339cee5137ac6d30fce210bce2d8b83072d99e7e`) and its zip (`43e47caa45a1abf53ed7bf7ea5c8bbbbe39bc70b070e583593f84b3e328e27a1`).
+- **Chad:** "Fix the duplicate C8/solar DOM IDs. Add whole-page ID uniqueness and both-order C8/solar interaction checks, prove they fail on this head, and run the affected solar suite … The 4,600 B cap remains my decision."
+- **Fix:** all C8 ids, classes, CSS, loader and test references moved to the unused `sdd-` prefix; section 10 untouched; the served page has 177 ids and no duplicates.
+- **Proof (Claude, fresh):** new `phase1/signals-c8-solar-ids.test.cjs` gives 17 passed / **12 failed on `101e995c`**, and **29/0 on r1**. On r1: `signals-solar-ui` 76/0; C8 79/1 at the agreed caps (0f growth **4,597 B**) and 80/0 at `CAP_HTML=4600`; **25/25 break controls in one fresh run**; builder 33/0; `signals-sound-ui` 87/0; `signals-ui` 66/0; `smoke-fixes` 114/0.
+- **Sizes:** module 14,964 B (cap 15,000); grid 230,400; JSON 17,723; first use 263,087 B; growth 4,597 B (3 B under the 4,600 B option; Chad's decision). Record `reviews/2026-12-10-signals-c8-ui-preview-r1.md`. Plan rev 1.44, checklist rev 140, START-HERE.
+
 ## 10 Dec (see commit time) — **C8 branch preview built for GPT's preview review** (`signals-c8-ui`; no merge, REGISTER filing or deployment)
 - **GPT's focused recheck of C8 assessment rev 2 (`0d319d3`): PASS**, filed unchanged: `reviews/2026-12-10-signals-c8-rev2-recheck-gpt.md` (sha256 `fce345cba4d42b04a8171990677d43e548f80ea45ac256c380945796b40638ca`) and its evidence zip (`1e916a714a0ba3e231876fc58ca588c18bb0523a227ae5b2b88bc47ab7613069`), both equal to GPT's originals.
 - **Chad's go:** "Go for the bounded C8 branch preview under rev 2 and my agreed D1–D11. Carry the recheck's preview clarifications, including partly checked frequency rows."

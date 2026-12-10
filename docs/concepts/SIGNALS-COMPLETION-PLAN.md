@@ -1,7 +1,8 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 1.43, 10 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 1.44, 10 Dec 2026)
 
 Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
 
+- **Rev 1.44** (10 Dec): GPT's C8 preview review at `101e995c`: **REVISE** (R1: C8 duplicated section 10's `sx-` DOM IDs, breaking released solar; filed unchanged, `reviews/2026-12-10-signals-c8-preview-review-gpt.md`, sha256 `e86086e3…99e7e`). **Preview r1:** C8 moved to the `sdd-` prefix. New `signals-c8-solar-ids` test fails 12 on `101e995c` and passes 29/0 on r1. `signals-solar-ui` 76/0, C8 79/1 at the agreed caps (80/0 at 4,600), 25/25 break controls in one fresh run, shared suites unchanged. Static growth **4,597 B**; the 4,600 B cap is Chad's decision. Record `reviews/2026-12-10-signals-c8-ui-preview-r1.md`. No RC or deployment.
 - **Rev 1.43** (10 Dec): GPT's focused recheck of C8 rev 2 **PASS** (filed unchanged, `reviews/2026-12-10-signals-c8-rev2-recheck-gpt.md`, sha256 `fce345cb…38ca`, zip `1e916a71…3069`). **Chad's build go** under rev 2 and his agreed D1–D11. **C8 branch preview built** on `signals-c8-ui` (record `reviews/2026-12-10-signals-c8-ui-preview.md`) for GPT's preview review: builder 33/0 (7/7 mutations bite); UI 79/1 at the agreed caps (the one failure is the disclosed static HTML growth, 4,575 B against 4,000 B: Chad's decision, options in the record) and 80/0 at `CAP_HTML=4600`; 25/25 break controls bite; `signals-sound-ui` 87/0, `signals-ui` 66/0, `smoke-fixes` 114/0. Module 14,931 B, grid 230,400 B, JSON 17,723 B, first use 263,054 B. Released §4 files byte-identical. No merge, REGISTER filing or deployment.
 - **Rev 1.42** (10 Dec): GPT reviewed C8 assessment rev 1 (`1c28bf12`): **REVISE before build, direction supported** (R1 codec boundaries/precision, R2 frequency-edge weighting; review and evidence filed unchanged, `reviews/2026-12-10-signals-c8-assessment-review-gpt.md`, sha256 `4f2129cc…c031`, zip `53f37296…ce7b`). GPT read both papers in full through Chad's Chrome profile (D11/O1 done, relayed by Chad). **C8 assessment rev 2** answers R1/R2, separates environment-specific compression, adds the preview acceptance items; the invariant evidence reproduces byte for byte in two environments. Chad: "I agree with GPTs recommendations" (D1–D11, recorded in the assessment §10); the build waits for GPT's focused recheck and Chad's build go. 0/168 served paths changed.
 - **Rev 1.41** (10 Dec): **C8 selected on Chad's go** ("pick up SIGNALS C8 next: §4 soundscape context … bounded docs-only assessment on its own branch"). **C8 assessment rev 1** (`docs/concepts/SIGNALS-C8-SOUNDSCAPE-CONTEXT-ASSESSMENT.md`, branch `signals-c8-assessment`) for GPT's independent review: retained inputs only, no acquisition, contact or build; evidence `reviews/evidence/2026-12-10-signals-c8-assessment/` (fresh, Claude). Decisions D1–D11 await GPT's review, then Chad. 0/168 served paths changed. Every other remaining item unchanged and tracked.
@@ -381,14 +382,14 @@ Results become disclosed scope. Nothing is claimed beyond what was run.
 - **Kept, unique work, Chad's decision (keep, archive as a tag or bundle, or drop):** `animals-prep`, `cape-town-public-proposal`, `cape-town-station-rc`, `earth-from-space-fixtures-rc`, `earth-from-space-rc`, `sun-isois-proto`, `widths-preview-rc`.
 - **Preserve:** Animals, Sun, Earth from Space, Cape Town and the widths preview.
 
-## 9. Status of every remaining Signals item (rev 1.43)
+## 9. Status of every remaining Signals item (rev 1.44)
 | Item | Status | What it waits for |
 |---|---|---|
 | C0, C17, F1, S12; T1–T3, X14, Schumann check 12; historical gates, sound 1c, Animals separation, `smoke-fixes` lane | **done** | — |
 | **C2** §2 band overlays (R) | **done (released 9 Dec, merge `5d5d293`; GPT release review PASS 10 Dec)** (`reviews/2026-12-09-signals-c2-release-record.md`) | — |
 | C3 §8 Schumann long-term (R) | **done (released 10 Dec, merge `ca35c40`; live 168/168)** (`reviews/2026-12-10-signals-c3-release-record.md`) | — (closed out 10 Dec; branches deleted) |
 | C3b §8 modes 2–3 long-term | **proposed optional addition only** (from C3 D9): not an accepted completion obligation, not a download authorisation | only if Chad chooses it; then an announced ~78 KB download |
-| C8 §4 soundscape context (R) | **preview built 10 Dec** (`signals-c8-ui`; record `reviews/2026-12-10-signals-c8-ui-preview.md`; HTML growth 4,575 B over the 4,000 B cap for Chad's decision) | GPT preview review, then the RC and Chad's Approve line |
+| C8 §4 soundscape context (R) | **preview built 10 Dec** (`signals-c8-ui`; record `reviews/2026-12-10-signals-c8-ui-preview.md`; HTML growth 4,575 B over the 4,000 B cap for Chad's decision) | GPT focused recheck of preview r1 (`reviews/2026-12-10-signals-c8-ui-preview-r1.md`), Chad's cap decision, then the RC and Chad's Approve line |
 | C13 §11 spectrum reference (A, reference only) | remaining | its source confirmed; Chad's go |
 | C1 §10 SUVI pairing (A) | remaining | assessment and announced download; Chad's go |
 | C4 §3 directional swell (A) | remaining | as C1 |
