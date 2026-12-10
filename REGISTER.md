@@ -1230,6 +1230,28 @@ Common to all six: **licence CC BY 4.0**; **commercial use: with attribution** (
 - **Not used:** splib07b (interpolated), convolved and resampled products, the 1.5 GB SPECPR bundle, Landsat 9 response functions.
 - **Commercial use:** yes (public domain); no endorsement implied.
 
+## USGS — Spectral Library Version 7, resampled to Landsat 8 OLI (splib07b `s07LSAT8`), the same three Beckman samples — SIGNALS §2 band overlay (C2) on `signals.html` — **reference; laboratory values resampled by USGS (published 2017); live since 9 Dec 2026, merge `5d5d293`**
+- **Filed:** 10 Dec 2026, at the C2 thread close-out (records only; this file is not served). Chad (9 Dec): accepted D1–D12 of `docs/concepts/SIGNALS-C2-BAND-OVERLAYS-ASSESSMENT-AND-PROPOSAL.md` rev 2 (D3(b), D8 B1), then "Approve: release SIGNALS C2 from signals-c2-rc at 05ef23061323f7507b3bd77a2a0468f1e4430c2e …". Release record `reviews/2026-12-09-signals-c2-release-record.md`; GPT RC review and release review both PASS.
+- **Source:** ScienceBase item `586e8c88e4b0f5ce109fccae`, `ASCIIdata_splib07b_rsLandsat8.zip` (1,366,336 B, ScienceBase MD5 `df28e91b…2c40` matched; sha256 `638b66a3…e8e6`), retained in Mac `_source-data/signals-spectral/` since 4 Dec 2026. No new download. The §2 file `ASCIIdata_splib07a.zip` (`d2326457…a91c`) supplies the measured channels in the band panel.
+- **Rights:** as the §2 entry: USGS Science Data Catalog lists public access and the US public-domain mark. Credit USGS, describe changes, no endorsement implied.
+- **Shown:**
+  - Landsat 8 OLI bands B1–B7, behind a switch that is off by default and loads its own module and data on first use.
+  - On the main graph, the measured half-maximum intervals of USGS's response functions (D3(b)).
+  - A band panel with the full response, USGS's centre as a separate tick, the measured channels, USGS band values as bars across the interval (with error bars), and the curve's estimate at the centre.
+  - A static table in the HTML.
+- **Not shown:** kaolinite B5, withheld (95.3 % coverage; USGS's 0.79111 is quoted with a qualification, since its gap handling is not documented). No Sentinel-2 product and no OLI-2 responses.
+- **Assets:** `assets/signals/spectral-oli/` (`usgs-splib07-oli-bands.json` 8,741 B, sha256 `0888253e…b23d`, + SOURCE.json), rebuilt byte for byte by `phase1/signals/build_spectral_oli.py`.
+- **Limits:**
+  - Landsat 8 OLI responses (ENVI 5.3, identical to pre-launch per DS 1035), not Landsat 9 OLI-2, which is the §1 scene's instrument.
+  - Band values are USGS response-weighted resamplings of laboratory reflectance, not satellite measurements.
+  - A half-maximum interval is not the full response.
+  - A band value is not the curve's value at the centre.
+  - No sample identifies material in the Cape Town scene.
+- **Coverage:** three samples, seven bands; not live, not a place.
+- **Review cadence:** as the §2 entry. Before any rebuild, confirm the ScienceBase listing still shows the same size and MD5 for both archives (metadata only); otherwise once a year. **Last checked 9 Dec 2026** (SOURCE.json `last_checked`).
+- **Commercial use:** yes (public domain); no endorsement implied.
+- **Note on the §2 entry:** its "Not used" line (convolved and resampled products) describes §2 as released on 4 Dec. Since C2, the resampled Landsat 8 product is used, as recorded here.
+
 ## USGS — Landsat 9 Collection 2 Level-2 Science Product LC09_L2SP_175084_20251125_20251126_02_T1 (surface reflectance bands 2–7, surface temperature with ST_QA, QA_PIXEL, QA_RADSAT, SR_QA_AEROSOL, MTL.txt) — SIGNALS section 1 "Electromagnetic frequencies" on `signals.html` — **observed; one dated overpass, 25 Nov 2025 08:35:58 UTC (historical); live since 3 Dec 2026 (merge `049d1a3` of `272413f`, pushed 18:15:58 UTC; pinned verifier 133/133 with manifest_ok; `reviews/2026-12-03-signals-landsat-release-record.md`)**
 - **Filed:** 3 Dec 2026, with the branch preview. Chad (3 Dec): "I accept D1–D9 and D11 as stated in rev 2.3, including Mark and the 30,000 B module / 300,000 B first-open caps. Go: build the bounded section 1 branch preview for GPT review." Assessment `docs/concepts/SIGNALS-SECTION1-ASSESSMENT-AND-PROPOSAL.md` rev 2.3.
 - **Source:** USGS product files, read through Microsoft Planetary Computer (`landsateuwest.blob.core.windows.net`, anonymous SAS token, not stored) on 3 Dec 2026, 12:15:16–12:17:31 UTC (11 files) and 13:06:31–13:06:37 UTC (SR_QA_AEROSOL). Every file matches the SHA-512 in USGS's LandsatLook STAC (`reviews/evidence/2026-12-03-signals-section1-assessment/source-SHA512-usgs-pins.txt`). The mirror's MTL.json differs from USGS's bytes (values equal MTL.txt by group path) and is not used.

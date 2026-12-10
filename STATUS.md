@@ -4,6 +4,16 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 10 Dec 2026
 
+## 10 Dec (see commit time) — **SIGNALS C2 THREAD CLOSED OUT. No next item selected.** (page: none; records only)
+- Boundary rechecked: merge `5d5d293` tree = RC `05ef230` tree; payload `6678f0f` in main; 0/165 served paths changed. Manifest `e199a154…f667`, verifier `7f9af5b6…b3e1`.
+- Records: REGISTER entry for the resampled Landsat 8 product (records only); plan rev 1.30; checklist rev 127; START-HERE and HANDOVER pointers. Close-out `reviews/2026-12-10-signals-closeout-c2.md`; **current handover `reviews/2026-12-10-signals-handover-c2-to-next.md`** (Project `claude/HANDOVER-SIGNALS-C2-TO-NEXT.md`).
+- Cleanup:
+  - Mac: 78 Git-identical copies (6,488,478 B) and 9 scratch files (2,673,474 B) deleted; 11 unique packet files moved to `_review/_retained-signals-2026-12-09-c2/`.
+  - Downloads: 1 verified duplicate deleted.
+  - Container: about 936 MB of scratch removed.
+  - Project: 4 superseded docs removed. The local C2 branches were pruned.
+- Final live run and Project figures: close-out §3a.
+
 ## 10 Dec (see commit time) — **SIGNALS C2: GPT release review PASS, no rollback; docs reconciled; C2 closed out.** **Animals/ATAP: Chad replied to Taryn on 10 Dec, 04:42 SAST.** (page: none; records only)
 - GPT's review is filed unchanged (`b04c7af6…13b8`, zip `d17d2557…26b9`). Plan rev 1.29 makes the C2 pins in-force, records the released deliverable, removes stale C2 wording and records the activation as 56/56 at `05ef230`. Release record addendum §7; checklist rev 126.
 - Close-out: `signals-c2-assess`, `signals-c2-ui` and `signals-c2-rc` were proved contained in main and deleted. The 7 kept branches are unchanged. Mac mirror synced. No new programme selected.

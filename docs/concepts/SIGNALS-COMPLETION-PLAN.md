@@ -1,7 +1,8 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 1.29, 10 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 1.30, 10 Dec 2026)
 
 Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
 
+- **Rev 1.30** (10 Dec, C2 thread close-out): records only. Current handover `reviews/2026-12-10-signals-handover-c2-to-next.md`; close-out `reviews/2026-12-10-signals-closeout-c2.md`. **No next item selected**: the remaining items in §9 each wait for Chad's go; the EarthScope 15 Dec decision (C5/C6) is carried separately.
 - **Rev 1.29** (10 Dec): docs-only reconciliation from GPT's C2 release review (PASS, no rollback; `reviews/2026-12-10-signals-c2-release-review-gpt.md`). §1 now names the C2 pins as in force, with S12 kept as history, and adds the C2 row. §2 C2 records the released deliverable. §3 and §9 drop C2's "next programme" and pending-decision wording. §4b is labelled a historical snapshot. §4c records the fresh private-input activation 56/56. **No new programme is selected without Chad's go.**
 - **Rev 1.28** (9 Dec): **C2 released** on Chad's Approve line (merge `5d5d293`; live 165/165; record `reviews/2026-12-09-signals-c2-release-record.md`). The C2 manifest and verifier are now in force.
 - **Rev 1.27** (9 Dec): GPT passed C2 preview r1. **C2 RC prepared** (`signals-c2-rc`, payload `6678f0f`; manifest 165 `e199a154…f667`; verifier `7f9af5b6…b3e1`; record `reviews/2026-12-09-signals-c2-rc.md`) for GPT's review. S12 stays in force until Chad's Approve line.
