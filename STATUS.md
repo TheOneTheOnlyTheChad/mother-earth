@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 10 Dec 2026
 
+## 10 Dec (see commit time) — **SIGNALS C3 ASSESSMENT REV 1 FOR GPT; EARTHSCOPE MINIMUM DECISION FOR CHAD.** (docs and evidence only; 0/165 served paths changed)
+- **Chad's go (10 Dec):** continue the completion programme; start C3's bounded assessment from retained inputs; separately return the minimum EarthScope decision needed before 15 Dec without downloading; keep every remaining item tracked until released or explicitly closed or deferred by him.
+- **C3:** `docs/concepts/SIGNALS-C3-SCHUMANN-LONGTERM-ASSESSMENT.md` rev 1 and `reviews/evidence/2026-12-10-signals-c3-assessment/` on branch `signals-c3-assessment` (commit `b600118`, commit time 06:52:16 SAST). Retained `NCK_f1_1994-2014.txt` intact (MD5 equal to Zenodo v2.0; versions API read 10 Dec: v2.0 still latest). **12 months are exact copies of other months** (1998/12–1999/09 = 1994/12–1995/09; 2008/03 = 2008/02; 2012/09 = 2012/08); aggregation documented only in part. Recommended D1(b): withhold both members of each pair. D1–D9 for GPT, then Chad. Paper full text read directly by Claude in the browser pane.
+- **EarthScope:** `docs/concepts/SIGNALS-EARTHSCOPE-15DEC-DECISION.md` — one question for Chad; recommended: nothing before 15 Dec (account or anonymous AWS route later). EarthScope pages read directly 06:48:02–06:52:06 SAST. Nothing downloaded; no account.
+- **Tracking:** plan rev 1.32 (C3 status, C3b optional item, C5 wording "may need"), checklist rev 129, START-HERE §5 and §6. No item closed or dropped.
+- **Access this session:** four Mac folders connected with delete granted; repository attached for push.
+
 ## 10 Dec (see commit time) — **LEAN-PROJECT CLOSE-OUT AND WORKFLOW STANDARD v1.0. No served file changed; no programme started.** (records only)
 - **Project:** 471 → 8 documents; knowledge 1,862,122 → 43,969 of 2,000,000. Every former document reconciled by Git blob id: 419 identical on main (3 kept), 29 history-only (26 by `commit:path`, 3 also archived), 8 Project-only public docs archived under `docs/archive/project-2026-12-10/`, 15 private docs matched to their Mac copies. Index: `docs/archive/PROJECT-ARCHIVE-INDEX-2026-12-10.md`.
 - **Boot docs condensed** (full copies byte-identical in `docs/archive/boot/`): `START-HERE.md` (current view; §6 open-items register), `HANDOVER.md` (pointer), `docs/concepts/SIGNALS-CHECKLIST.md` (compact rev 128). Plan rev 1.31 (records only).
