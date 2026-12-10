@@ -1,0 +1,26 @@
+Containment check, 2026-12-10T09:05:49Z (11:05:49 SAST), main c5685a1e4892441ea566ea5996421f81b20cb388
+signals-c3-assessment aae2f143fbfd38cf8e91b585c41e674673df4f24 ancestor_of_main=yes commits_outside_main=0
+signals-c3-ui d76d12499f7e4a469014fbb4520abf064813f866 ancestor_of_main=yes commits_outside_main=0
+signals-c3-rc 8a86c9d234dbe85de50d9b26470d16c17c035bdc ancestor_of_main=yes commits_outside_main=0
+Remote branches:
+origin/animals-prep
+origin/cape-town-public-proposal
+origin/cape-town-station-rc
+origin/earth-from-space-fixtures-rc
+origin/earth-from-space-rc
+origin/main
+origin/signals-c3-assessment
+origin/signals-c3-rc
+origin/signals-c3-ui
+origin/sun-isois-proto
+origin/widths-preview-rc
+
+After deletion in the GitHub branches page (signed-in browser pane), 2026-12-10T09:06:59Z (11:06:59 SAST); git fetch -p:
+animals-prep 3760549f406b7cd1ca0c19b5821894aeca733049
+cape-town-public-proposal 3608a5c69bc9b99eabbf43d4883a637422b220aa
+cape-town-station-rc 8012a0fb778511539a25caa209a838afdf8ac5a4
+earth-from-space-fixtures-rc 94576229cddb7202553f997cea443e243bfa22f7
+earth-from-space-rc e9242a4aa8810f5947a6c20b13dad8b1851ccdd6
+main c5685a1e4892441ea566ea5996421f81b20cb388
+sun-isois-proto 951153898be1c59b8dea4d6937218604aa898d24
+widths-preview-rc 2b20b0ae532199f4964e11be61eaba58dc1c5537

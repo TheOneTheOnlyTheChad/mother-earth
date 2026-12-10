@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 10 Dec 2026
 
+## 10 Dec (see commit time) — **C3 CLOSED OUT** (records, branches and cleanup only; 0/168 served paths changed)
+- GPT's post-release evidence check **PASS**, filed unchanged (`reviews/2026-12-10-signals-c3-postrelease-evidence-check-gpt.md`, sha256 `0687c46f…a5d9`).
+- Run 2's raw live report recovered from the open page, byte-identical by hash (35,433 B, `bdff87db…9018`); run 1's raw report was not kept. No new live run (Chad: reuse the attributed PASS).
+- Branches: `signals-c3-assessment`, `signals-c3-ui`, `signals-c3-rc` proven contained in main `c5685a1`, then deleted in the GitHub branches page (11:06:59); main plus the seven older kept branches remain.
+- Mac: 38 Git-identical review files deleted (1,140,147 B); 9 unique moved to `_review/_retained-signals-2026-12-10-c3/` (108,966 B) with a log; 4 own transfer files removed from `_to_delete/` (2,421,437 B). Container: 3,226,726,400 B freed. Project: 10 → 8 documents (C3 assessment and EarthScope note removed after proof they equal Git).
+- ATAP (O6): latest reply relayed by Chad, summary only (resumes in the new year; follow-up invited from mid-January); kept privately on the Mac; permission pending; no chase.
+- Records: close-out `reviews/2026-12-10-signals-closeout-c3.md`; handover `reviews/2026-12-10-signals-handover-c3-to-next.md` (Project `claude/HANDOVER-CURRENT.md`); plan rev 1.40; checklist rev 136; ENQUIRIES-ANIMALS rev 11. **No next item selected.**
+
 ## 10 Dec (see commit time) — **C3 RELEASED: §8 Schumann long-term context** (merge `ca35c40`; page only, no hub change)
 - **Chad:** "Approve: page-only merge and GitHub Pages release of `signals-c3-rc` at `8a86c9d234dbe85de50d9b26470d16c17c035bdc`. No hub deployment."
 - GPT's RC review **PASS** for the exact RC, filed unchanged after the release: `reviews/2026-12-10-signals-c3-rc-review-gpt.md` (sha256 `f4882b02…b17b`) and its zip (`fde2ce0a…ab81`), both equal to GPT's originals.

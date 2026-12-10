@@ -1,7 +1,8 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 1.39, 10 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 1.40, 10 Dec 2026)
 
 Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
 
+- **Rev 1.40** (10 Dec, C3 close-out): records only. GPT's post-release evidence check PASS, filed unchanged; run 2's raw live report recovered byte-identically (release record §7); the three C3 branches deleted after containment; current handover `reviews/2026-12-10-signals-handover-c3-to-next.md` (Project `claude/HANDOVER-CURRENT.md`); close-out `reviews/2026-12-10-signals-closeout-c3.md`. **No next item selected.**
 - **Rev 1.39** (10 Dec): **C3 released** on Chad's Approve line (merge `ca35c40` of RC head `8a86c9d`, payload `c4e4bd9`; Pages #1384; GPT RC review PASS, filed unchanged). Live: pins equal; pinned verifier `manifest_ok` true, **168/168** (10:49:29–10:50:21 and 10:51:57–10:52:53 SAST); focused checks pass. **The C3 manifest `859f77e9…6816` and verifier `66d6acfd…3099` are now in force**; C2's become history. Record `reviews/2026-12-10-signals-c3-release-record.md`. No next item selected.
 - **Rev 1.38** (10 Dec): GPT's focused recheck of C3 preview r1 **PASS** (filed unchanged on `signals-c3-rc`: `reviews/2026-12-10-signals-c3-preview-r1-recheck-gpt.md`, sha256 `6099f94f…9a6d`, and its zip `a78554af…507f`). **Chad's decision (D7): static `signals.html` growth cap 4,500 B against frozen base `cb4e0fe`** (was 3,500 B); all other caps unchanged. C3 suite at the new default 111/0; control at 4,461 B fails exactly 0f. **Page-only RC prepared for GPT review**: payload `c4e4bd9` (served files identical to `d76d124`), RC head `8a86c9d`; manifest 168 paths `859f77e9…6816`, verifier `66d6acfd…3099`; local controls, tooling 14/14, historical gates 22/22; private-material scan passes against `cb4e0fe` and `48ac68e`. Record `reviews/2026-12-10-signals-c3-rc.md`. **No merge or deployment**; C2 pins stay in force.
 - **Rev 1.37** (10 Dec): GPT's C3 preview review **REVISE R1–R2** (filed unchanged on `signals-c3-ui`). **Preview r1** (`d76d124`, record `reviews/2026-12-10-signals-c3-ui-preview-r1.md`): user-driven redraw/readout failures now withdraw the grid; the eleven existing loader messages Claude had changed are restored (all 14 base loaders byte-identical); frozen-base, preservation and Feb-boundary checks added; touch buttons kept. C3 UI 110/1 (static growth **4,462 B**; GPT recommends a 4,500 B cap; Chad's decision). For GPT's focused recheck.
@@ -377,12 +378,12 @@ Results become disclosed scope. Nothing is claimed beyond what was run.
 - **Kept, unique work, Chad's decision (keep, archive as a tag or bundle, or drop):** `animals-prep`, `cape-town-public-proposal`, `cape-town-station-rc`, `earth-from-space-fixtures-rc`, `earth-from-space-rc`, `sun-isois-proto`, `widths-preview-rc`.
 - **Preserve:** Animals, Sun, Earth from Space, Cape Town and the widths preview.
 
-## 9. Status of every remaining Signals item (rev 1.39)
+## 9. Status of every remaining Signals item (rev 1.40)
 | Item | Status | What it waits for |
 |---|---|---|
 | C0, C17, F1, S12; T1–T3, X14, Schumann check 12; historical gates, sound 1c, Animals separation, `smoke-fixes` lane | **done** | — |
 | **C2** §2 band overlays (R) | **done (released 9 Dec, merge `5d5d293`; GPT release review PASS 10 Dec)** (`reviews/2026-12-09-signals-c2-release-record.md`) | — |
-| C3 §8 Schumann long-term (R) | **done (released 10 Dec, merge `ca35c40`; live 168/168)** (`reviews/2026-12-10-signals-c3-release-record.md`) | close-out (the three C3 branches offered for deletion) |
+| C3 §8 Schumann long-term (R) | **done (released 10 Dec, merge `ca35c40`; live 168/168)** (`reviews/2026-12-10-signals-c3-release-record.md`) | — (closed out 10 Dec; branches deleted) |
 | C3b §8 modes 2–3 long-term | **proposed optional addition only** (from C3 D9): not an accepted completion obligation, not a download authorisation | only if Chad chooses it; then an announced ~78 KB download |
 | C8 §4 soundscape context (R) | remaining | Chad's go |
 | C13 §11 spectrum reference (A, reference only) | remaining | its source confirmed; Chad's go |

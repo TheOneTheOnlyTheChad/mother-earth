@@ -1,0 +1,12 @@
+Project before the C3 close-out, 2026-12-10 11:08:36 SAST: 10 documents, knowledge_size 58,020 of 2,000,000 (project_info). Each compared by sha256 with its Git source at main c5685a1 via the read-only mount /mnt/project (refreshed 09:08:20 UTC):
+  3b48b2ab8b5506a88f7096d233e7d13b9b5aa3909e988c3d46f403bac62bd9d2  10284 B  claude_HANDOVER-CURRENT.md
+  bdc6c0b481c7b61f98bfbed42d4e8bc90bceeecaf889e3aa360ee833259a9870  7645 B  claude_MOTHER-EARTH-WORKFLOW.md
+  1b83db17ff84bb64ce1947235ffde407526ccfb541b3f8f45970e77ad5a62335  7812 B  claude_PROJECT-INDEX.md
+  3963bb1b9698c436d9dc0eb60c996049f8c56170d907a6aebf34508c32850898  17675 B  claude_START-HERE.md
+  39286d7b529da79fb6d3abbc6ba1113453b6baf67376e30553e74af6acbe82e8  10050 B  claude_WORKING-RULES.md
+  3a3e1087e4fa72ddcab00c230f96ea4eefc262b6b3b0409aa762da7b887f24e2  28164 B  claude_concepts_SIGNALS-C3-SCHUMANN-LONGTERM-ASSESSMENT.md
+  915c3661d45a169772433be1106c79443f1675bdfb06cf0aff2823b4c547b7ac  11409 B  claude_concepts_SIGNALS-CHECKLIST.md
+  14090c055bf1300405e9dfcaed6ad448b945b2f501c8e725588377f963f209ca  61376 B  claude_concepts_SIGNALS-COMPLETION-PLAN.md
+  16c1c467428dc632914e83f62d0ad75c46916701a381e1238b591a103790a0d5  6591 B  claude_concepts_SIGNALS-EARTHSCOPE-15DEC-DECISION.md
+  dfc2acc4cc8aed829a8b89fe3093310e963d7372691b98657d687347f1eab6f1  36905 B  claude_concepts_SIGNALS-MASTER-SPEC-REV1-2026-11-25.md
+All 10 EQUAL to main. Removed after this proof (identical Git blobs, C3 released and EarthScope resolved): claude/concepts/SIGNALS-C3-SCHUMANN-LONGTERM-ASSESSMENT.md (28,164 B) and claude/concepts/SIGNALS-EARTHSCOPE-15DEC-DECISION.md (6,591 B).
