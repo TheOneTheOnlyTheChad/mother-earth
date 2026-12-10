@@ -101,7 +101,7 @@ Full figures: `reviews/evidence/2026-12-10-signals-c8-closeout/cleanup-measureme
   - START-HERE, plan and checklist were older blobs from Git history (the C8 assessment's first commit).
 - [x] **To remove after proof:** `claude/concepts/SIGNALS-C8-SOUNDSCAPE-CONTEXT-ASSESSMENT.md`. C8 is released, and the document is identical to Git (`ee1850ba…2642`).
 - [x] **To replace with main's current bytes:** START-HERE, WORKING-RULES, MOTHER-EARTH-WORKFLOW, plan, checklist, and HANDOVER-CURRENT (the new handover). PROJECT-INDEX and the master spec are already equal to main.
-- [x] **After:** 8 documents. The knowledge figure and the final hash comparison are in the close-out reply and STATUS, because a file cannot hold figures measured after its own commit.
+- [x] **After** (`project_info`, run after the last Project write at 20:30:37 SAST): 8 documents, knowledge **54,415** of 2,000,000 (down 7,743). START-HERE, WORKING-RULES, workflow, plan and checklist were written from the files committed in the follow-up records commit; HANDOVER-CURRENT from `c30ba4e`; PROJECT-INDEX and the master spec unchanged (`reviews/evidence/2026-12-10-signals-c8-closeout/project-after.txt`).
 
 ## 7. Handover
 - [x] `reviews/2026-12-10-signals-handover-c8-to-next.md` (Project `claude/HANDOVER-CURRENT.md`), with the complete opener.

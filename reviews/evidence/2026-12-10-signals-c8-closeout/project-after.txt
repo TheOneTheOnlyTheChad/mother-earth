@@ -1,0 +1,12 @@
+Project "Mother Earth" after the C8 close-out (Claude; project_info run after the last Project write, which the tool stamped 18:30:37Z = 20:30:37 SAST, 10 Dec 2026)
+Documents: 8 (before: 9). Knowledge: 54,415 of 2,000,000 (before: 62,158).
+Removed (after proof, see project-before.txt line 7): claude/concepts/SIGNALS-C8-SOUNDSCAPE-CONTEXT-ASSESSMENT.md (identical to main, sha256 ee1850ba...2642).
+Replaced in place with main's bytes (written from the local files committed in the follow-up records commit after c30ba4e):
+  claude/HANDOVER-CURRENT.md          <- reviews/2026-12-10-signals-handover-c8-to-next.md
+  claude/START-HERE.md                <- START-HERE.md
+  claude/WORKING-RULES.md             <- docs/WORKING-RULES.md
+  claude/MOTHER-EARTH-WORKFLOW.md     <- docs/workflow/MOTHER-EARTH-WORKFLOW.md
+  claude/concepts/SIGNALS-COMPLETION-PLAN.md <- docs/concepts/SIGNALS-COMPLETION-PLAN.md
+  claude/concepts/SIGNALS-CHECKLIST.md       <- docs/concepts/SIGNALS-CHECKLIST.md
+Unchanged (equal to main before): claude/PROJECT-INDEX.md, claude/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md.
+Note: the Project mount is not present in this container, so the byte comparison after writing rests on each write being made from the exact local file (local_path) that is committed.

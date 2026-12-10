@@ -4,10 +4,10 @@
 
 ## 1. Current state
 - **All twelve sections have a released first slice**; the programme close-out was 8 Dec (rev 91). The **completion programme** (plan `docs/concepts/SIGNALS-COMPLETION-PLAN.md` rev 1.47) is active.
-- **Completed in the completion programme:** C0 shared overview (merge `66d8d11`), C17 §9 ionosphere activation (merge `dd93a33`), F1 polish (merge `b76cf9c`), tooling and test repairs (merge `076ca70`), S12 (merge `e8622a2`), the test debt (historical gates `982dbd6`, sound 1c `c637dd9`, Animals separation `e7d627a`), and **C2** §2 Landsat 8 OLI band overlay (merge `5d5d293` of RC head `05ef230`; Claude 165/165; GPT release review PASS 10 Dec; closed out 10 Dec, rev 127), and **C3** §8 Schumann long-term context (merge `ca35c40` of RC head `8a86c9d`; Claude 168/168; GPT RC review PASS; rev 135).
+- **Completed in the completion programme:** C0 shared overview (merge `66d8d11`), C17 §9 ionosphere activation (merge `dd93a33`), F1 polish (merge `b76cf9c`), tooling and test repairs (merge `076ca70`), S12 (merge `e8622a2`), the test debt (historical gates `982dbd6`, sound 1c `c637dd9`, Animals separation `e7d627a`), and **C2** §2 Landsat 8 OLI band overlay (merge `5d5d293` of RC head `05ef230`; Claude 165/165; GPT release review PASS 10 Dec; closed out 10 Dec, rev 127), and **C3** §8 Schumann long-term context (merge `ca35c40` of RC head `8a86c9d`; Claude 168/168; GPT RC review PASS; rev 135), and **C8** §4 soundscape context (merge `0154dae` of RC head `bba73d2`; Claude 172/172 twice, GPT 172/172 independently; GPT clean-RC and post-release reviews PASS; closed out rev 143).
 - **In force:** C8 manifest `reviews/evidence/2026-12-10-signals-c8-rc-manifest.json` (172 paths, `a896f022…3213`) and verifier `reviews/evidence/2026-12-10-signals-c8-rc-live-verify.js` (`1aa08b85…668e`); live 172/172 on 10 Dec (Claude twice; GPT independently). Private-input activation 56/0 at `bba73d2`, base `be06388` (Claude's evidence). (Before: C3 `859f77e9…6816` / `66d6acfd…3099`.)
 - **C3 released 10 Dec and closed out** (release record `reviews/2026-12-10-signals-c3-release-record.md`; close-out `reviews/2026-12-10-signals-closeout-c3.md`). **C8** §4 soundscape context **released 10 Dec and closed out** (merge `0154dae`; live 172/172; release record `reviews/2026-12-10-signals-c8-release-record.md`; close-out `reviews/2026-12-10-signals-closeout-c8.md`). **No next item selected.** **EarthScope 15 Dec** — resolved 10 Dec: wait; Chad's free account ready; no download.
-- **Remaining, each on Chad's go:** `START-HERE.md` §6.2 (C1, C4–C16) and plan §9 rev 1.47. **C3b** (modes 2–3 long-term) is a proposed optional addition only, not an accepted obligation. Every item stays tracked until released or explicitly closed or deferred by Chad.
+- **Remaining, each on Chad's go:** `START-HERE.md` §6.2 (C1, C4–C7, C9–C16) and plan §9 rev 1.47. **C3b** (modes 2–3 long-term) is a proposed optional addition only, not an accepted obligation. Every item stays tracked until released or explicitly closed or deferred by Chad.
 - **Current handover:** `reviews/2026-12-10-signals-handover-c8-to-next.md` (Project `claude/HANDOVER-CURRENT.md`). Previous: `reviews/2026-12-10-signals-handover-c3-to-next.md`.
 
 ## 2. Sections (status and records)
@@ -16,7 +16,7 @@ Each chunk ran: assess → proposal → GPT → Chad's go → preview → GPT �
 | § | Section | Released (merge of approved head) | Release record |
 |---|---|---|---|
 | 3 | Ocean swell (NDBC 41025) | `2dc0942` of `c7a4016`, 1 Dec | `reviews/2026-12-01-signals-release-record.md` |
-| 4 | Underwater sound (NOAA NRS11) | `7e2cc53` of `437a362`, 1 Dec | `reviews/2026-12-01-signals-sound-release-record.md` |
+| 4 | Underwater sound (NOAA NRS11) | `7e2cc53` of `437a362`, 1 Dec; C8 whole-day context `0154dae` of `bba73d2`, 10 Dec | `reviews/2026-12-01-signals-sound-release-record.md`; `reviews/2026-12-10-signals-c8-release-record.md` |
 | 5 | Animal calls (SanctSound) | `42fe011` of `302a370`, 2 Dec | `reviews/2026-12-02-signals-animals-release-record.md` |
 | 6 | Seismic (GSN II.SUR) | `6b6ec58` of `6aa7ce4`, 2 Dec | `reviews/2026-12-02-signals-seismic-release-record.md` |
 | 1 | Electromagnetic bands (Landsat 9) | `049d1a3` of `272413f`, 3 Dec | `reviews/2026-12-03-signals-landsat-release-record.md` |
@@ -87,4 +87,4 @@ Status words as recorded. "Resolved later" names the record that closed the item
 | O-g (C0) | GPT live smoke of the 66-mark overview | not run; GPT's 8 Dec ionosphere smoke checked the 67-mark overview as served |
 | Q5 | The two previously public privacy items | owner decision (START-HERE §6.1 O1, O2) |
 
-Completion-plan level items still open (V1–V4, G11, F11, L13, A12, the not-freshly-re-proven sets, Sources at 320 px, C2 headroom): plan §4c and START-HERE §6.3.
+Completion-plan level items still open (V1–V4, G11, F11, L13, A12, the not-freshly-re-proven sets, Sources at 320 px, C2, C3 and C8 headroom, the C8 limits) and O7 (GitHub's cached pre-cleanup C8 commits, Chad's Support decision): plan §4c and START-HERE §6.1 and §6.3.
