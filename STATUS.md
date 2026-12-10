@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 10 Dec 2026
 
+## 10 Dec (see commit time) — **C3 BRANCH PREVIEW BUILT** (branch only; not merged; 0/165 served paths changed on main)
+- Branch `signals-c3-ui` at `55e11a2` (commit time 08:39:49 SAST) from main `cb4e0fe`: builder, data (36,969 B), lazy module (13,994 B), view switch in section 8, qualification text, Sources entry, tests. Record `reviews/2026-12-10-signals-c3-ui-preview.md`.
+- Results (Claude, fresh): builder 269/0; C3 UI 91/1 (the failure is the static-growth cap); section 8 153/0; `signals-ui` 66/0; `smoke-fixes` 114/0; 23 break controls bite. C3 first use 50,963 B.
+- **For Chad:** static `signals.html` growth 4,294 B vs the 3,500 B cap (loader, qualification text, CSS, switch). For GPT: preview review; 390 px cells are 3.62 × 9.94 CSS px, so tap-to-nearest plus 44 px step buttons carry selection; real-phone comfort not established (V1).
+
 ## 10 Dec (see commit time) — **EARTHSCOPE DECISION RESOLVED; C3 DECISIONS ACCEPTED.** (records only; 0/165 served paths changed)
 - **EarthScope (O4, C5/C6):** Chad: wait, and use a free EarthScope account if the route requires one. He created the account and signed in; Claude confirmed the signed-in account page in Chrome (no credential seen or stored). Nothing downloaded.
 - **C3:** Chad answered "yes" to D1–D9 as recommended (D1(b) withhold both members of all 12 pairs; fixed-scale grid with seven-year windows; full keyboard/touch selection and text readout; no yearly strip; qualification beside the view; second lazy view in section 8; caps data 38,000 / module 14,000 / C3 first use 52,000 / HTML growth 3,500 B; no enquiry; modes 2–3 left out) and gave the bounded preview go (page only; no merge or deployment). Preview on `signals-c3-ui`.

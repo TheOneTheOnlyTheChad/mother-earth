@@ -1,7 +1,8 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 1.35, 10 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 1.36, 10 Dec 2026)
 
 Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
 
+- **Rev 1.36** (10 Dec): **C3 branch preview built** on `signals-c3-ui` (`55e11a2`; record `reviews/2026-12-10-signals-c3-ui-preview.md`) for GPT's preview review. Builder 269/0; C3 UI 91/1; section 8 153/0; `signals-ui` 66/0; `smoke-fixes` 114/0; 23 break controls bite. Measured: data 36,969 B, module 13,994 B, C3 first use 50,963 B (all within D7); **static `signals.html` growth 4,294 B, over the 3,500 B cap — Chad's decision before the RC.** Not merged; the C2 pins stay in force.
 - **Rev 1.35** (10 Dec): **EarthScope decision resolved (Chad):** wait, and use his free EarthScope account if the chosen route requires one; the account now exists (Chad created it and is signed in; Claude saw the signed-in account page in Chrome). No download. **C3:** Chad accepted D1–D9 as recommended ("yes") and gave the bounded preview go; preview in progress on `signals-c3-ui`. 0/165 served paths changed by this records commit.
 - **Rev 1.34** (10 Dec): **GPT's focused recheck of C3 assessment rev 2: PASS** (R1–R2 and the small corrections closed; `reviews/2026-12-10-signals-c3-rev2-recheck-gpt.md`, sha256 `1f760f17…cc64`, and its evidence zip `fe662901…f48b`, filed unchanged on `signals-c3-assessment` at `aae2f14`). §3's EarthScope sentence corrected per GPT's non-blocking note. **C3 now waits for Chad's own D1–D9 decisions and a separate bounded preview-build go.** GPT's recommendations (D1(b); fixed-scale grid with seven-year windows; full keyboard, touch and text readout; no yearly strip; qualification beside the view; second lazy view in section 8; the proposed caps; no enquiry; modes 2–3 left out) are recommendations, not Chad's decisions. The preview must prove 390 px usability, window-edge behaviour and switch cancellation in both directions. 0/165 served paths changed.
 - **Rev 1.33** (10 Dec): GPT reviewed C3 assessment rev 1 (**feasibility/direction PASS; proposal REVISE R1–R2**; `reviews/2026-12-10-signals-c3-assessment-review-gpt.md` and its evidence zip, filed unchanged on `signals-c3-assessment`). **C3 assessment rev 2** (`dd13fe0`) answers R1–R2 for GPT's focused recheck. **Attributed clarification of rev 1.32's C3 wording (per GPT R1):** the retained file has **12 identical month-pairs involving 24 months**; no copying direction, gap filling or bias is established; underlying missingness cannot be verified and the identical rows may affect interpretation. The rev 1.32 entry below is kept as written. EarthScope decision note rev 2 (question reframed; no promise of future availability). C3b is a **proposed optional addition**, not an accepted completion obligation or download authorisation. 0/165 served paths changed.
@@ -371,12 +372,12 @@ Results become disclosed scope. Nothing is claimed beyond what was run.
 - **Kept, unique work, Chad's decision (keep, archive as a tag or bundle, or drop):** `animals-prep`, `cape-town-public-proposal`, `cape-town-station-rc`, `earth-from-space-fixtures-rc`, `earth-from-space-rc`, `sun-isois-proto`, `widths-preview-rc`.
 - **Preserve:** Animals, Sun, Earth from Space, Cape Town and the widths preview.
 
-## 9. Status of every remaining Signals item (rev 1.35)
+## 9. Status of every remaining Signals item (rev 1.36)
 | Item | Status | What it waits for |
 |---|---|---|
 | C0, C17, F1, S12; T1–T3, X14, Schumann check 12; historical gates, sound 1c, Animals separation, `smoke-fixes` lane | **done** | — |
 | **C2** §2 band overlays (R) | **done (released 9 Dec, merge `5d5d293`; GPT release review PASS 10 Dec)** (`reviews/2026-12-09-signals-c2-release-record.md`) | — |
-| C3 §8 Schumann long-term (R) | **D1–D9 accepted by Chad as recommended; bounded preview in progress** (branch `signals-c3-ui`; assessment `dd13fe0`, recheck `aae2f14`) | preview, GPT review, RC, Chad's Approve line |
+| C3 §8 Schumann long-term (R) | **branch preview built** (`signals-c3-ui` `55e11a2`; D1–D9 Chad's) | GPT's preview review; Chad's decision on the static HTML growth cap (4,294 B measured vs 3,500 B); then RC and Chad's Approve line |
 | C3b §8 modes 2–3 long-term | **proposed optional addition only** (from C3 D9): not an accepted completion obligation, not a download authorisation | only if Chad chooses it; then an announced ~78 KB download |
 | C8 §4 soundscape context (R) | remaining | Chad's go |
 | C13 §11 spectrum reference (A, reference only) | remaining | its source confirmed; Chad's go |
