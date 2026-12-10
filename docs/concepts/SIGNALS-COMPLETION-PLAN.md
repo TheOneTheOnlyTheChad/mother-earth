@@ -360,7 +360,7 @@ Results become disclosed scope. Nothing is claimed beyond what was run.
 - **Records:** necessary pre-release provenance, REGISTER, the manifest, reviewed RC records and tests accompany the candidate. Post-release observations follow the release. Unrelated records and work stay out.
 
 ## 8. Branches (summary; detail in the inventory and the close-out)
-- **Deleted on Chad's explicit permission (signed-in GitHub web UI; the session proxy refuses `git push --delete`):** 18 on 9 Dec before 07:58 SAST (rev 1.14), then at the test-debt close-out `signals-histgates` (tip `d411e77`), `signals-sound-1c` (tip `1cd4ea8`) and `animals-test-separation` (tip `e74c0e4`), each proven contained in main first. GitHub keeps a Restore button for each.
+- **Deleted on Chad's explicit permission (signed-in GitHub web UI; the session proxy refuses `git push --delete`):** 18 on 9 Dec before 07:58 SAST (rev 1.14), then at the test-debt close-out `signals-histgates` (tip `d411e77`), `signals-sound-1c` (tip `1cd4ea8`) and `animals-test-separation` (tip `e74c0e4`), each proven contained in main first. At the C2 close-out (10 Dec, about 04:50 SAST) `signals-c2-assess` (tip `0fe8f44`), `signals-c2-ui` (tip `f59928d`) and `signals-c2-rc` (tip `05ef230`) were deleted, each first proven contained in main `2e66d87` with 0 commits outside it (`reviews/evidence/2026-12-10-signals-c2-closeout/containment.txt`). GitHub keeps a Restore button for each.
 - **Kept, unique work, Chad's decision (keep, archive as a tag or bundle, or drop):** `animals-prep`, `cape-town-public-proposal`, `cape-town-station-rc`, `earth-from-space-fixtures-rc`, `earth-from-space-rc`, `sun-isois-proto`, `widths-preview-rc`.
 - **Preserve:** Animals, Sun, Earth from Space, Cape Town and the widths preview.
 
