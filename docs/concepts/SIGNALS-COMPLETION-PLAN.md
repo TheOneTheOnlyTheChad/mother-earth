@@ -1,7 +1,8 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 1.32, 10 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 1.33, 10 Dec 2026)
 
 Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
 
+- **Rev 1.33** (10 Dec): GPT reviewed C3 assessment rev 1 (**feasibility/direction PASS; proposal REVISE R1–R2**; `reviews/2026-12-10-signals-c3-assessment-review-gpt.md` and its evidence zip, filed unchanged on `signals-c3-assessment`). **C3 assessment rev 2** (`dd13fe0`) answers R1–R2 for GPT's focused recheck. **Attributed clarification of rev 1.32's C3 wording (per GPT R1):** the retained file has **12 identical month-pairs involving 24 months**; no copying direction, gap filling or bias is established; underlying missingness cannot be verified and the identical rows may affect interpretation. The rev 1.32 entry below is kept as written. EarthScope decision note rev 2 (question reframed; no promise of future availability). C3b is a **proposed optional addition**, not an accepted completion obligation or download authorisation. 0/165 served paths changed.
 - **Rev 1.32** (10 Dec): Chad's go for **C3** (bounded assessment from retained inputs) and for the **EarthScope minimum decision** (no download). **C3 assessment rev 1** on branch `signals-c3-assessment` (`b600118`; `docs/concepts/SIGNALS-C3-SCHUMANN-LONGTERM-ASSESSMENT.md`, evidence `reviews/evidence/2026-12-10-signals-c3-assessment/`) for GPT's review: 12 months in the retained file are exact copies of other months, so "gaps kept" needs D1. **EarthScope decision note** `docs/concepts/SIGNALS-EARTHSCOPE-15DEC-DECISION.md`: one question for Chad; recommended: nothing before 15 Dec. C5 wording corrected ("may need" an account). Optional C3b (modes 2–3 long-term, from C3 D9) added to §9 as proposed. Every remaining item stays tracked until released or explicitly closed or deferred by Chad. 0/165 served paths changed.
 - **Rev 1.31** (10 Dec, lean-Project close-out): records only; no item content changed. Current handover `reviews/2026-12-10-project-lean-closeout-handover.md` (Project `claude/HANDOVER-CURRENT.md`). The checklist is now a compact current view (rev 128); its rev 127 full text, which earlier references here cite, is `docs/archive/boot/SIGNALS-CHECKLIST-FULL-rev127.md`. Workflow standard: `docs/workflow/MOTHER-EARTH-WORKFLOW.md` v1.0. **No next item selected.**
 - **Rev 1.30** (10 Dec, C2 thread close-out): records only. Current handover `reviews/2026-12-10-signals-handover-c2-to-next.md`; close-out `reviews/2026-12-10-signals-closeout-c2.md`. **No next item selected**: the remaining items in §9 each wait for Chad's go; the EarthScope 15 Dec decision (C5/C6) is carried separately.
@@ -128,7 +129,7 @@ Each item lists:
   - gaps are kept;
   - modelled data is kept separate;
   - no spectrogram is built from peak columns.
-- **Assessment (rev 1.32):** `docs/concepts/SIGNALS-C3-SCHUMANN-LONGTERM-ASSESSMENT.md` rev 1 on `signals-c3-assessment`. Findings: file intact (MD5 = Zenodo v2.0, still latest); aggregation documented only in part (no day counts, disturbed-hour or missing-data handling); **12 months are exact copies of other months** (1998/12–1999/09 = 1994/12–1995/09; 2008/03 = 2008/02; 2012/09 = 2012/08), so gaps cannot be kept by showing the file as published. Recommended D1(b): withhold both members of each pair. D1–D9 await GPT's review, then Chad.
+- **Assessment (rev 1.33):** `docs/concepts/SIGNALS-C3-SCHUMANN-LONGTERM-ASSESSMENT.md` **rev 2** on `signals-c3-assessment` (`dd13fe0`), answering GPT's review of rev 1 (PASS for feasibility/direction; REVISE R1–R2). Findings: file intact (MD5 = Zenodo v2.0, the newest listed version); aggregation documented only in part (no recipe, day counts, disturbed-hour or missing-data handling); **12 identical month-pairs involving 24 months** (1994/12 & 1998/12; 1995/01–09 & 1999/01–09; 2008/02 & 03; 2012/08 & 09) — no copying direction or gap filling is established, underlying missingness cannot be verified, and the rows may affect interpretation. Recommended D1(b): Mother Earth withholds both members of all 12 pairs (228 months shown, with a specific reason). Grid, keyboard, readout and view switching specified (R2). Awaits GPT's focused recheck, then Chad's D1–D9. *(Clarification per GPT R1: rev 1.32 called these "exact copies" and said gaps could not be kept; that wording is superseded here.)*
 
 ### C4. §3 Directional wave spectra for buoy 41025: **A**
 - **Experience:** where the swell came from as well as how energetic it was, which is the spec's "where supported, directions".
@@ -143,7 +144,7 @@ Each item lists:
 ### C5. §6 A second station showing different arrival times: **A, with a time-sensitive access point**
 - **Experience:** the same earthquake reaching a farther or nearer station later or earlier, which is the spec's "a second station can demonstrate different arrivals".
 - **Deliverable:** one more GSN BHZ hour for the Türkiye M7.8, reusing the §6 pipeline and player.
-- **Source:** EarthScope (FDSN service, or the anonymous AWS open-data bucket of whole station-days). EarthScope's 1 Oct notice requires **authentication for downloads from 15 Dec 2026**; its undated docs (read 10 Dec) still describe anonymous AWS access. After 15 Dec, acquisition **may need** a free EarthScope account (Chad's). Minimum decision for Chad: `docs/concepts/SIGNALS-EARTHSCOPE-15DEC-DECISION.md` (rev 1.32; recommended: nothing before 15 Dec).
+- **Source:** EarthScope (FDSN service, or the anonymous AWS open-data bucket of whole station-days). EarthScope's 1 Oct notice requires **authentication for downloads from 15 Dec 2026**; its undated docs (read 10 Dec) still describe anonymous AWS access. After 15 Dec, acquisition **may need** a free EarthScope account (Chad's). Minimum decision for Chad: `docs/concepts/SIGNALS-EARTHSCOPE-15DEC-DECISION.md` (rev 2; recommended: wait, and use a free account if the chosen route requires one; S3 status after 15 Dec unconfirmed).
 - **Dependencies:** shares the seismic module, the player and the build pipeline with C6 and with the F1a seismic fix (§4). Release them one at a time, rebasing each on the previous release, and never in one payload.
 - **Acceptance:**
   - sample and time cross-checks;
@@ -368,18 +369,18 @@ Results become disclosed scope. Nothing is claimed beyond what was run.
 - **Kept, unique work, Chad's decision (keep, archive as a tag or bundle, or drop):** `animals-prep`, `cape-town-public-proposal`, `cape-town-station-rc`, `earth-from-space-fixtures-rc`, `earth-from-space-rc`, `sun-isois-proto`, `widths-preview-rc`.
 - **Preserve:** Animals, Sun, Earth from Space, Cape Town and the widths preview.
 
-## 9. Status of every remaining Signals item (rev 1.32)
+## 9. Status of every remaining Signals item (rev 1.33)
 | Item | Status | What it waits for |
 |---|---|---|
 | C0, C17, F1, S12; T1–T3, X14, Schumann check 12; historical gates, sound 1c, Animals separation, `smoke-fixes` lane | **done** | — |
 | **C2** §2 band overlays (R) | **done (released 9 Dec, merge `5d5d293`; GPT release review PASS 10 Dec)** (`reviews/2026-12-09-signals-c2-release-record.md`) | — |
-| C3 §8 Schumann long-term (R) | **assessment rev 1 (10 Dec, branch `signals-c3-assessment`)** | GPT's review; then Chad's D1–D9 |
-| C3b §8 modes 2–3 long-term (optional, from C3 D9) | proposed, not started | Chad's D9 choice; an announced ~78 KB download |
+| C3 §8 Schumann long-term (R) | **assessment rev 2 (10 Dec, branch `signals-c3-assessment`, `dd13fe0`)**; GPT rev 1 review PASS (direction) / REVISE R1–R2 | GPT's focused recheck; then Chad's D1–D9 |
+| C3b §8 modes 2–3 long-term | **proposed optional addition only** (from C3 D9): not an accepted completion obligation, not a download authorisation | only if Chad chooses it; then an announced ~78 KB download |
 | C8 §4 soundscape context (R) | remaining | Chad's go |
 | C13 §11 spectrum reference (A, reference only) | remaining | its source confirmed; Chad's go |
 | C1 §10 SUVI pairing (A) | remaining | assessment and announced download; Chad's go |
 | C4 §3 directional swell (A) | remaining | as C1 |
-| C5 §6 second station (A, time-sensitive) | remaining; **decision note ready** (`SIGNALS-EARTHSCOPE-15DEC-DECISION.md`) | Chad's answer before 15 Dec (recommended: nothing now; account or AWS later); then Chad's go |
+| C5 §6 second station (A, time-sensitive) | remaining; **decision note rev 2 ready** (`SIGNALS-EARTHSCOPE-15DEC-DECISION.md`) | Chad's answer: comfortable waiting and using a free account if the route requires one (recommended), or not; then Chad's go |
 | C6 §6 normal modes (A, larger) | remaining | as C5 (same decision note) |
 | C7 §1 Sentinel-2, then radar (A) | remaining | as C1 |
 | C9 §7 microbaroms (A, optional) | remaining | as C1 |
