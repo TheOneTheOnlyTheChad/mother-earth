@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 10 Dec 2026
 
+## 10 Dec (see commit time) — **C3 CAP DECISION (CHAD) AND PAGE-ONLY RC FOR GPT REVIEW** (branch only; no merge or deployment; 0/165 served paths changed on main)
+- **Chad's decision (D7):** static `signals.html` growth cap **4,500 B against frozen base `cb4e0fe`** (was 3,500 B); all other caps unchanged. Verified: C3 suite 111/0 at the new default; control at 4,461 B fails exactly 0f (growth 4,462 B).
+- GPT's focused recheck of preview r1 (**PASS**) filed unchanged on `signals-c3-rc`: `reviews/2026-12-10-signals-c3-preview-r1-recheck-gpt.md` (sha256 `6099f94f…9a6d`) and its zip (`a78554af…507f`), both equal to GPT's originals.
+- **RC:** branch `signals-c3-rc`; payload `c4e4bd9` (commit time 09:52:57 SAST; served files identical to `d76d124`); RC head `8a86c9d` (commit time 09:55:44 SAST). Manifest 168 paths (`859f77e9…6816`; added 3, changed 2, removed 0), verifier `66d6acfd…3099`. Local controls: clean 168/168; each fault caught. Tooling 14/14; historical gates 22/22.
+- **Private-material scan at `8a86c9d`** (inputs staged from the Mac, deleted from the workspace afterwards): `signals-iono-activated` local 56/0; `check-activated` against `cb4e0fe` and `48ac68e` both pass (only the permitted WebP, once; 8 forbidden hashes, 2 pixel references, 5 private files with 78 markers; nothing new).
+- Record `reviews/2026-12-10-signals-c3-rc.md`. Plan rev 1.38; checklist rev 134. **Next:** GPT's RC review, then Chad's own Approve line naming the RC head. C2 pins stay in force.
+
 ## 10 Dec (see commit time) — **C3 PREVIEW R1 (answers GPT REVISE R1–R2)** (branch only; 0/165 served paths changed on main)
 - GPT's preview review filed unchanged on `signals-c3-ui`: `reviews/2026-12-10-signals-c3-preview-review-gpt.md` (sha256 `bc6ee111…f23b`) and its zip (sha256 `aab29d92…fab5`), both equal to GPT's originals.
 - r1 `d76d124` (commit time 09:37:41 SAST): R1 guarded user-driven redraws/readouts (withdraw on failure); R2 the eleven existing loader messages Claude had changed by an unscoped replace are restored (14 base loaders byte-identical); frozen base `cb4e0fe`; Feb boundary checks; helper and builder-test header fixes; touch buttons kept. Record `reviews/2026-12-10-signals-c3-ui-preview-r1.md`.
