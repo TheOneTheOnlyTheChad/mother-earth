@@ -1,0 +1,41 @@
+# Thread close-out template (version 1.0, 10 Dec 2026)
+
+Standard: `docs/workflow/MOTHER-EARTH-WORKFLOW.md` v1.0. Copy this checklist into the close-out record (`reviews/<date>-<name>-closeout.md`) and fill every line with evidence or "not applicable, because …". Raise any genuine session grant (for example Mac delete) once, at the start.
+
+## 1. Release boundary (if anything was released)
+- [ ] Merge, parents, approved head, payload; merge tree equals the approved tree.
+- [ ] Deployments (ids and success times, SAST); served paths changed since the release: [n of N].
+- [ ] In-force manifest and verifier (paths, sizes, sha256); rollback command.
+- [ ] Final live run after the records build settled: who, when, result. Evidence labelled fresh, reused or composed.
+
+## 2. Records
+- [ ] Release record and any addenda; GPT files filed unchanged (sha256 equal to GPT's originals).
+- [ ] STATUS (newest first), plan and checklist revisions, START-HERE current view (§2 live state, §5 next action, §6 open items with IDs and sources).
+- [ ] Private correspondence kept private on the Mac; public records hold a factual summary only, with nothing cleared that wasn't.
+
+## 3. Branches
+- [ ] Containment proof for each branch to delete (ancestor of main, or tree identical to a merged tree), recorded in evidence.
+- [ ] Deleted in the GitHub branches page; `git fetch -p` shows the expected set.
+- [ ] Kept branches listed with heads and why each stays.
+
+## 4. Mac and Downloads
+- [ ] Review copies out of `_review/`: Git-identical copies deleted (when delete is granted), unique files moved to `_review/_retained-<name>/` with a log, scratch removed.
+- [ ] Mirror synced preserve-first at the final commit; differences reported.
+- [ ] Downloads: only exact duplicates of preserved files removed; Trash and `_to_delete/` left for Chad.
+- [ ] Measurements: files and bytes per action and location.
+
+## 5. Container
+- [ ] Scratch removed, clone and toolchain kept; space freed measured.
+
+## 6. Project (lean)
+- [ ] Every Project document classified: keep (current governing or active), or remove after proof of preservation (identical Git blob, or archived first: public-safe to Git, private to the Mac).
+- [ ] `claude/HANDOVER-CURRENT.md` replaced in place; superseded copies removed.
+- [ ] Document count and the Project tool's knowledge figure before and after.
+
+## 7. Handover
+- [ ] Handover file: roles, access paragraph verbatim, state and pins, reading order, folders, setup and expected results, exceptions and limits, owner decisions, remaining work, next agreed action (orient and HOLD).
+- [ ] One complete copy-and-paste opener from `THREAD-OPENER-TEMPLATE.md`.
+- [ ] Clean tree, everything pushed; final main reported in full.
+
+## 8. Final report to Chad
+Final main; release and live state; cleanup measurements by location; Project before and after; anything that needs him; the opener.

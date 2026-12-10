@@ -1,0 +1,37 @@
+# Thread opener template (version 1.0, 10 Dec 2026)
+
+Standard: `docs/workflow/MOTHER-EARTH-WORKFLOW.md` v1.0. Fill the bracketed parts at close-out and give Chad the block as one copy-and-paste message. An opener establishes state and HOLDS; it starts no feature or assessment.
+
+```
+Bro — new Mother Earth thread. Read in, check, report, then HOLD.
+
+1. Read in: your memory (preferences first) and past chats; then the current governing records:
+   START-HERE.md (current view), docs/WORKING-RULES.md, docs/workflow/MOTHER-EARTH-WORKFLOW.md,
+   the current handover [reviews/<date>-<name>-handover.md] (Project copy claude/HANDOVER-CURRENT.md),
+   docs/PROJECT-INDEX.md, STATUS.md (top entries only), and for the active programme
+   [plan path and rev], [checklist path and rev], [governing spec path].
+
+2. Establish current state: main with git ls-remote. Main at hand-over was [full sha]; explain anything newer
+   before doing anything else. Use a clean, full-history clone (unshallow if needed).
+
+3. Bounded check only: [the in-force pins: manifest path, path count, sha256; verifier path, sha256] —
+   confirm the served comparison (pinned verifier unchanged on the live page with pins checked first, or the
+   manifest tool's --check on a clean export). No broad test runs for orientation.
+
+4. Discover and test your access before assuming anything is missing: tools and deferred tools, the Mac bridge
+   (connected folders; delete needs a per-session grant), the browser pane (GitHub and Cloudflare may already be
+   signed in), the Chrome extension, Cloudflare, the Project. Name any session permission that genuinely needs
+   renewing, together, once.
+
+5. Report in a few lines: your understanding, current main, the check result, your actual access and limits.
+   Then HOLD.
+
+Access (mine, standing): you may use the Mac files and folders, Chrome extension, browser pane, GitHub and
+Cloudflare for this project, including creating, editing and deleting within the agreed scope. Production
+still needs my own "Approve: …" line naming the exact candidate commit; GPT's suggested lines are never my
+approval. Secrets are in KEYS.md: never typed, printed or pasted.
+
+Receiving this handover does NOT authorise deploying, acquiring data, contacting anyone, running broad tests,
+or starting an assessment or feature. [Programme state: what is done, that no next item is selected.]
+[Separate time-sensitive items to raise, not act on.]
+```
