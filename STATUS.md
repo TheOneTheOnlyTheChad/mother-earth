@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 10 Dec 2026
 
+## 10 Dec (see commit time) — **C8 assessment rev 2 for GPT's focused recheck** (docs only; 0/168 served paths changed)
+- **GPT's review of rev 1** (`1c28bf12`): REVISE before build, direction supported. R1: codec boundaries and precision (40.0–120.0 at 0.5 dB is 161 levels; strict range tests). R2: frequency-edge weighting (erratum Table 1; unrounded edges). Also: qualify cross-runtime reproduction; preview acceptance additions. Filed unchanged: `reviews/2026-12-10-signals-c8-assessment-review-gpt.md` (sha256 `4f2129ccc46b0b5aa6c187e89bf5fcc6f3adcb08ae4cbe7454d583a85265c031`) and `reviews/evidence/2026-12-10-signals-c8-assessment-review-gpt/SIGNALS-C8-ASSESSMENT-REVIEW-EVIDENCE-2026-12-10.zip` (`53f372961bbee87bbfd41ae4759cfecb3b19445deb74f7fe98be34a1b1a1ce7b`), both equal to GPT's originals.
+- **D11/O1:** GPT read both papers in full (publisher HTML) through Chad's Chrome profile; relayed by Chad.
+- **Rev 2:** codec L<40→0, L>120→255, else 1+floor(2(L−40)+0.5) → 1–161 (19 boundary probes pass; rev 1 rule fails 16); reference edges from unrounded k, so the 435 column is the k=2639 millidecade (434.51–435.51 Hz) and band 434 ends at 434.51 Hz; rev 1 edges change row averages by ≤ 0.089 dB and 339 codes; within-band constant-PSD assumption stated. Compression moved to an environment-specific run, never pinned.
+- **Evidence (Claude, fresh):** `analyse_c8.py` rev 2 `737f449f…7cce`; invariant results `9bee939b…c19a`, identical in the cloud workspace (Python 3.13.18, x86-64, zlib-ng 1.3.1) and on the Mac's Linux shell (Python 3.10.12, aarch64, zlib 1.2.11); compressed R160 gzip 140,967 B and 144,117 B respectively.
+- **Chad (10 Dec):** "I agree with GPTs recommendations" (D1–D11, recorded in the assessment §10). The build waits for GPT's focused recheck and Chad's build go. Plan rev 1.42, checklist rev 138, START-HERE.
+
 ## 10 Dec (see commit time) — **C8 selected; assessment rev 1 for GPT review** (docs only; 0/168 served paths changed)
 - **Chad's go (10 Dec):** "pick up SIGNALS C8 next: §4 soundscape context. Go for the bounded docs-only assessment on its own branch from current main, following workflow v1.0." Retained inputs first; no build, provider contact or production release.
 - **Branch** `signals-c8-assessment` from main `be0638800311fbf7b2ae6178c4caf2913a0878f4`. Assessment `docs/concepts/SIGNALS-C8-SOUNDSCAPE-CONTEXT-ASSESSMENT.md` rev 1; evidence `reviews/evidence/2026-12-10-signals-c8-assessment/` (`analyse_c8.py` sha256 `6cfc8aab…3cf7`, results `65ccfe45…dc95`; fresh run by Claude on the two pinned retained inputs staged from the Mac; no personal metadata fields in the output).

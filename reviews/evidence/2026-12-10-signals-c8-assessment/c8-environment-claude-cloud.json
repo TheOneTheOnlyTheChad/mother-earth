@@ -1,0 +1,15 @@
+{
+ "environment": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1478-x86_64-with-glibc2.39",
+  "zlib_compile": "1.3",
+  "zlib_runtime": "1.3.1.zlib-ng",
+  "note": "compressed sizes vary with the compressor build; not pinned"
+ },
+ "r160_codes_sha256": "e2884454db4edee2f646e58df4a0260c3847b61c15e7b791692e83c0ec88b426",
+ "compressed_bytes": {
+  "r160_codes_deflate9": 140955,
+  "r160_codes_gzip9": 140967,
+  "clip_vs_day_json_gzip9": 4726
+ }
+}

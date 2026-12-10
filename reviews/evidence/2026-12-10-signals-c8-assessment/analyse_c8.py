@@ -7,7 +7,12 @@ their sha256 first, and prints one JSON object (no personal data: the HMD metada
 contact details are never read into the output). Nothing is written anywhere; candidate derivatives are
 sized in memory only.
 
+Rev 2 (10 Dec 2026, after GPT's review R1/R2): R1 display codec with strict range tests and controls; R2 band edges from the
+erratum rule (unrounded indices) with the rev 1 convention measured for its effect; compressed sizes moved to a separate,
+environment-specific run that is never pinned.
+
 Usage: python3 -I analyse_c8.py "<path to _source-data/signals-sound>" > c8-assessment-results.json
+       python3 -I analyse_c8.py "<path>" --environment > c8-environment-<name>.json   (compressed sizes; varies by zlib build)
 """
 import array, csv, datetime as dt, gzip, hashlib, json, math, os, sys, zlib
 
@@ -25,8 +30,8 @@ CLIP_FILE_START = dt.datetime(2020, 11, 15, 11, 15, 23)
 CLIP_FIRST_SAMPLE, CLIP_SAMPLES, FS = 15185000, 300000, 5000
 DISPLAY_LO, DISPLAY_HI = 10.0, 2000.0
 CHECK_LO, CHECK_HI = 10.0, 435.0
-BANDS = [('0-10 Hz (NOAA: Unusable)', 0, 10, True), ('10-435 Hz (1 Hz bins; checked band)', 10, 435, True),
-         ('435-2000 Hz (millidecades; not checked)', 435, 2000, False), ('2000-2500 Hz (NOAA: Unusable)', 2000, 2500, False)]
+BANDS = [('0-10 Hz (NOAA: Unusable)', 0, 10, True), ('columns labelled 10-435 Hz (checked set)', 10, 435, True),
+         ('columns labelled above 435 to 2000 Hz (not checked)', 435, 2000, False), ('2000-2500 Hz (NOAA: Unusable)', 2000, 2500, False)]
 
 
 def sha256(p):
@@ -93,36 +98,64 @@ def main(folder):
     fcells = header[2:]
     freqs = [float(c) for c in fcells]
     inc = all(b > a for a, b in zip(freqs, freqs[1:]))
-    one_hz = [f for f in freqs if f <= 435]
-    mdec = [f for f in freqs if f > 435]
-    # Millidecade centres as corrected by the erratum to Martin et al. (2021a), doi:10.1121/10.0005818 (protocol reference
-    # "Martin et al, 2021b" in NOAA's metadata): f_c = 1000 * 10^((2x-1)/2000) Hz, i.e. 10^((k-0.5)/1000) Hz for integer k,
-    # with edges half a band either side. The uncorrected original placed centres at 10^(k/1000); both are tested.
-    k_err = [round(1000 * math.log10(f) + 0.5) for f in mdec]
-    dev = [abs(f - 10 ** ((k - 0.5) / 1000)) for f, k in zip(mdec, k_err)]
-    k_orig = [round(1000 * math.log10(f)) for f in mdec]
-    dev_orig = [abs(f - 10 ** (k / 1000)) for f, k in zip(mdec, k_orig)]
-    idx = k_err
-    consecutive = all(b - a == 1 for a, b in zip(idx, idx[1:]))
-    print_round_ok = all(abs(f - round(10 ** ((k - 0.5) / 1000), 1)) < 1e-9 for f, k in zip(mdec, k_err))
+    # Reference definition (erratum to Martin et al. 2021a, doi:10.1121/10.0005818, eq. (2) and Table 1, read in full by GPT
+    # through Chad's Chrome profile on 10 Dec 2026): millidecade k has centre 10^((k-0.5)/1000) Hz and edges 10^((k-1)/1000) and
+    # 10^(k/1000) Hz (unrounded, so adjacent bands share edges exactly). Table 1: 433.5|434|434.51, 434.51|435.01|435.51,
+    # 435.51|436.01|436.52. So the band labelled 435 is the millidecade k=2639 (centre 435.01 Hz), and the 1 Hz band labelled 434
+    # ends at 434.51 Hz. 1 Hz bands below are integer-centred with half-integer edges.
+    K0 = 2639
+    def k_of(f):
+        return round(1000 * math.log10(f) + 0.5)
+    mdec_idx = [j for j, f in enumerate(freqs) if f >= 435]
+    one_hz_idx = [j for j, f in enumerate(freqs) if f < 435]
+    ks = [k_of(freqs[j]) for j in mdec_idx]
+    labels_ok = all(abs(freqs[j] - round(10 ** ((k - 0.5) / 1000), 1)) < 1e-9 for j, k in zip(mdec_idx, ks))
+    dev = [abs(freqs[j] - 10 ** ((k - 0.5) / 1000)) for j, k in zip(mdec_idx, ks)]
+    dev_orig = [abs(freqs[j] - 10 ** (round(1000 * math.log10(freqs[j])) / 1000)) for j in mdec_idx]
+    consecutive = ks[0] == K0 and all(b - a == 1 for a, b in zip(ks, ks[1:]))
+
+    def edges_reference(j):
+        f = freqs[j]
+        if f >= 435:
+            k = k_of(f)
+            return (10 ** ((k - 1) / 1000), 10 ** (k / 1000))
+        if f == 434:
+            return (433.5, 10 ** ((K0 - 1) / 1000))
+        return (f - 0.5, f + 0.5)
+
+    def edges_rev1(j):
+        f = freqs[j]
+        if f <= 435:
+            return (f - 0.5, f + 0.5)
+        return (f * 10 ** -0.0005, f * 10 ** 0.0005)
+
+    ref_edges = [edges_reference(j) for j in range(len(freqs))]
+    gaps = [ref_edges[j + 1][0] - ref_edges[j][1] for j in range(len(freqs) - 1) if freqs[j] >= 10]
+    r1_edges = [edges_rev1(j) for j in range(len(freqs))]
+    r1_gaps = [r1_edges[j + 1][0] - r1_edges[j][1] for j in range(len(freqs) - 1) if freqs[j] >= 10]
     out['frequency_bins'] = {
         'count': len(freqs), 'strictly_increasing': inc,
-        'note_header_cell2': 'header cells 1 and 2 are both "0"; cell 2 is the 0 Hz bin (the 1 Hz series starts there); cell 1 heads the per-minute integer column',
-        'one_hz_count': len(one_hz), 'one_hz_first_last': [one_hz[0], one_hz[-1]],
-        'one_hz_all_integer_step_1': all(b - a == 1 for a, b in zip(one_hz, one_hz[1:])),
-        'millidecade_count': len(mdec), 'millidecade_first_last': [mdec[0], mdec[-1]],
-        'millidecade_k_first_last': [idx[0], idx[-1]], 'millidecade_indices_consecutive': consecutive,
-        'millidecade_max_abs_dev_from_erratum_centres_10^((k-0.5)/1000)_Hz': round(max(dev), 4),
-        'millidecade_labels_equal_erratum_centres_rounded_to_0.1Hz': print_round_ok,
+        'note_header': 'header cells 1 and 2 are both "0"; cell 2 is the 0 Hz band; cell 1 heads the unlabelled per-minute integer column',
+        'reference_definition': 'erratum eq. (2) and Table 1 (GPT full read, relayed by Chad): 1 Hz bands 0-434 (434 ends at 434.51 Hz); millidecades k=2639.. with centre 10^((k-0.5)/1000), edges 10^((k-1)/1000)..10^(k/1000)',
+        'one_hz_bands_count': len(one_hz_idx), 'one_hz_first_last': [freqs[one_hz_idx[0]], freqs[one_hz_idx[-1]]],
+        'millidecade_count': len(mdec_idx), 'millidecade_first_last': [freqs[mdec_idx[0]], freqs[mdec_idx[-1]]],
+        'millidecade_k_first_last': [ks[0], ks[-1]], 'millidecade_k_consecutive_from_2639': consecutive,
+        'millidecade_labels_equal_reference_centres_rounded_to_0.1Hz': labels_ok,
+        'millidecade_max_abs_dev_from_reference_centres_Hz': round(max(dev), 4),
         'millidecade_max_abs_dev_from_uncorrected_centres_10^(k/1000)_Hz': round(max(dev_orig), 4),
-        'first_millidecade_edges_Hz': [round(10 ** ((idx[0] - 1) / 1000), 3), round(10 ** (idx[0] / 1000), 3)],
-        'junction': 'last 1 Hz bin 435 (integer-centred, edges 434.5-435.5 per the paper tables) meets the first millidecade (centre 436.0, lower edge %.3f Hz)' % (10 ** ((idx[0] - 1) / 1000)),
-        'millidecade_first_three': mdec[:3],
+        'transition_edges_Hz': {'434': [round(x, 5) for x in edges_reference(freqs.index(434.0))],
+                                '435 (k=2639)': [round(x, 5) for x in edges_reference(freqs.index(435.0))],
+                                '436 (k=2640)': [round(x, 5) for x in edges_reference(freqs.index(436.0))]},
+        'reference_edges_max_abs_gap_or_overlap_Hz_from_10Hz': max(abs(g) for g in gaps),
+        'rev1_edges_max_abs_gap_or_overlap_Hz_from_10Hz': round(max(abs(g) for g in r1_gaps), 4),
+        'column_435_label_cannot_distinguish': 'the 435 column is printed "435"; a 1 Hz band at 435 and the k=2639 millidecade (435.01 Hz) both print so; the reference table makes it the millidecade; NOAA/MANTA code not read',
         'bins_in_display_10_2000': sum(1 for f in freqs if DISPLAY_LO <= f <= DISPLAY_HI),
-        'bins_in_check_10_435': sum(1 for f in freqs if CHECK_LO <= f <= CHECK_HI),
-        'bins_in_435_2000_excl_435': sum(1 for f in freqs if CHECK_HI < f <= DISPLAY_HI),
+        'display_one_hz_bands_10_434': sum(1 for f in freqs if 10 <= f < 435),
+        'display_millidecades_435_to_1997.6': sum(1 for f in freqs if 435 <= f <= DISPLAY_HI),
+        'columns_labelled_10_435_section4_comparison_set': sum(1 for f in freqs if CHECK_LO <= f <= CHECK_HI),
         'bins_below_10': sum(1 for f in freqs if f < 10), 'bins_above_2000': sum(1 for f in freqs if f > 2000),
         'last_bin_at_or_below_2000': max(f for f in freqs if f <= 2000),
+        'display_top_edge_Hz': round(ref_edges[max(j for j, f in enumerate(freqs) if f <= 2000)][1], 4),
     }
 
     # ---------- CSV: time, second column, values ----------
@@ -177,7 +210,7 @@ def main(folder):
         js = [j for j, f in enumerate(freqs) if (f >= lo if lo_incl else f > lo) and f <= hi]
         if name.startswith('0-10'):
             js = [j for j, f in enumerate(freqs) if f < 10]
-        if name.startswith('10-435'):
+        if name.startswith('columns labelled 10-435'):
             js = [j for j, f in enumerate(freqs) if 10 <= f <= 435]
         if name.startswith('2000-2500'):
             js = [j for j, f in enumerate(freqs) if f > 2000]
@@ -224,99 +257,157 @@ def main(folder):
     above95 = sum(1 for k, j in enumerate(disp_idx) if vals[ci][j] > pspec[k][2])
     below5 = sum(1 for k, j in enumerate(disp_idx) if vals[ci][j] < pspec[k][0])
     out['computed_clip_vs_day'] = {
-        'method': 'per bin, the clip minute value against all 1440 published minute values of that bin (mid-rank percentile, ties split); nearest-rank L5/L50/L95. Order statistics, so identical on dB or power scales. Computed by Mother Earth; not NOAA values.',
+        'method': 'per bin, the clip minute value against all 1440 published minute values of that bin (mid-rank percentile, ties split); nearest-rank P5/P50/P95 (ascending percentiles of the published minute values of the day). Order statistics, so identical on dB or power scales. Computed by Mother Earth; not NOAA values.',
         'midrank_percentile_by_band': rank_by_band,
-        'bins_where_clip_above_day_L95': above95, 'bins_where_clip_below_day_L5': below5, 'bins': len(disp_idx),
+        'bins_where_clip_above_day_P95': above95, 'bins_where_clip_below_day_P5': below5, 'bins': len(disp_idx),
     }
 
     # broadband 10-2000 Hz per minute: computed context only, with stated bin widths (assumption recorded)
-    def width(f):
-        if f <= 435:
-            return 1.0
-        return f * (10 ** 0.0005 - 10 ** -0.0005)   # edges half a millidecade either side of the erratum centre
-    w = [width(freqs[j]) for j in disp_idx]
+    w = [ref_edges[j][1] - ref_edges[j][0] for j in disp_idx]
     bb = []
     for r in vals:
         p = sum(10 ** (r[j] / 10) * wk for j, wk in zip(disp_idx, w))
         bb.append(10 * math.log10(p))
     bbs = sorted(bb)
     out['computed_broadband_10_2000'] = {
-        'assumption': '1 Hz bins (10-435 Hz) taken as 1 Hz wide; millidecade bins as centre x 10^(-0.0005) to centre x 10^(+0.0005) (erratum definition, using the printed 0.1 Hz centres); band levels from PSD x bandwidth summed in power; MANTA reference code not read, so this is Mother Earth context only',
+        'assumption': 'reference band edges (erratum Table 1 rule, unrounded); band level = sum of PSD x bandwidth in power; NOAA/MANTA implementation not verified, so Mother Earth context only; not proposed for the UI',
         'unit': 'dB re 1 uPa^2 (band level)', 'min': round(bbs[0], 2), 'median': round(pct(bbs, 50), 2), 'max': round(bbs[-1], 2),
         'clip_minute': round(bb[ci], 2), 'clip_minute_rank_of_1440_ascending': sorted(bb).index(bb[ci]) + 1,
         'min_time': times[bb.index(bbs[0])].strftime('%H:%M'), 'max_time': times[bb.index(bbs[-1])].strftime('%H:%M'),
     }
 
-    # ---------- candidate derivatives, sized in memory only ----------
-    nb = len(disp_idx)
-    tenths = array.array('H', [int(round(vals[i][j] * 10)) for i in range(1440) for j in disp_idx])
-    lossless_ok = all(abs(t / 10 - vals[i][j]) < 1e-9 for t, (i, j) in zip(tenths, ((i, j) for i in range(1440) for j in disp_idx)))
-    raw_u16 = tenths.tobytes()
-    # time-delta transform (each minute minus the previous minute, per bin), zig-zag into uint16
-    delta = array.array('H')
-    for i in range(1440):
-        for k in range(nb):
-            cur = tenths[i * nb + k]; prev = tenths[(i - 1) * nb + k] if i else 0
-            d = cur - prev
-            delta.append(((d << 1) ^ (d >> 31)) & 0xFFFF if d >= 0 else ((-d << 1) - 1) & 0xFFFF)
-    # byte-plane split (high bytes then low bytes) usually deflates better
-    def planes(a):
-        b = a.tobytes(); return b[1::2] + b[0::2]
-    q05 = bytes(min(255, max(0, int(round((vals[i][j] - 30) * 2)))) for i in range(1440) for j in disp_idx)
-    q05_delta = bytes(((q05[n] - (q05[n - nb] if n >= nb else 0)) & 0xFF) for n in range(len(q05)))
-    pspec_bytes = array.array('H', [int(round(v * 10)) for t in pspec for v in t] + [tenths[ci * nb + k] for k in range(nb)]).tobytes()
-    out['candidate_sizes_bytes'] = {
-        'grid': {'minutes': 1440, 'bins_10_2000': nb, 'cells': 1440 * nb},
-        'A_lossless_0.1dB_uint16_raw': len(raw_u16), 'A_lossless_roundtrip_exact': lossless_ok,
-        'A_lossless_deflate9': deflate(raw_u16), 'A_lossless_byteplanes_deflate9': deflate(planes(tenths)),
-        'A_lossless_timedelta_zigzag_byteplanes_deflate9': deflate(planes(delta)),
-        'B_quantised_0.5dB_uint8_30to157dB_raw': len(q05), 'B_quantised_deflate9': deflate(q05), 'B_quantised_timedelta_deflate9': deflate(q05_delta),
-        'C_percentile_spectrum_L5_L50_L95_plus_clip_minute_uint16_raw': len(pspec_bytes), 'C_deflate9': deflate(pspec_bytes),
-        'D_broadband_per_minute_uint16_raw': 1440 * 2,
-        'C_as_compact_json_tenths_dB_bytes': len(json.dumps({'clip': [tenths[ci * nb + k] for k in range(nb)], 'L5': [int(round(t[0] * 10)) for t in pspec], 'L50': [int(round(t[1] * 10)) for t in pspec], 'L95': [int(round(t[2] * 10)) for t in pspec]}, separators=(',', ':'))),
-        'note': 'Sizes of candidate payloads computed in memory only; nothing written. Encodings A and B would need inflating in the browser (DecompressionStream) or a PNG container; the choice is a decision (D3), not made here. 1 KB = 1000 B.',
+    # ---------- R1: the display codec (shared rule for the Python builder and the JavaScript decoder) ----------
+    # Strict range tests on the unquantised value first; then round half up on 2*(L-40):
+    #   L < 40            -> 0   ("below 40 dB")
+    #   40 <= L <= 120    -> 1 + floor(2*(L-40) + 0.5), i.e. 1..161, decoding to 40 + 0.5*(code-1) dB (40.0..120.0)
+    #   L > 120           -> 255 ("above 120 dB")
+    # Valid codes: 0, 1..161, 255; any other code is rejected by the decoder. In-range rounding error <= 0.25 dB.
+    def enc(L):
+        if L < 40:
+            return 0
+        if L > 120:
+            return 255
+        return 1 + math.floor(2 * (L - 40) + 0.5)
+
+    def dec(c):
+        if c == 0 or c == 255:
+            return None
+        if 1 <= c <= 161:
+            return 40 + 0.5 * (c - 1)
+        raise ValueError('invalid code %d' % c)
+
+    def enc_rev1(L):   # the rev 1 rule, kept only so the controls can show it fails
+        c = int(round((L - 40) * 2))
+        if c < 1:
+            return 0
+        if c > 160:
+            return 255
+        return c
+
+    probes = [39.9, 39.999999, 40.0, 40.1, 40.2, 40.24, 40.25, 40.26, 40.5, 80.25, 80.75, 119.74, 119.75, 119.76, 119.9, 120.0, 120.000001, 120.1, 120.3]
+    expect = {39.9: 0, 39.999999: 0, 40.0: 1, 40.1: 1, 40.2: 1, 40.24: 1, 40.25: 2, 40.26: 2, 40.5: 2, 80.25: 82, 80.75: 83,
+              119.74: 160, 119.75: 161, 119.76: 161, 119.9: 161, 120.0: 161, 120.000001: 255, 120.1: 255, 120.3: 255}
+    rows_b = []
+    for L in probes:
+        c = enc(L); c1 = enc_rev1(L)
+        d = dec(c)
+        rows_b.append({'L': L, 'expected': expect[L], 'rev2_code': c, 'rev2_ok': c == expect[L], 'rev2_decoded': d,
+                       'rev2_abs_err': None if d is None else round(abs(d - L), 6), 'rev1_code': c1, 'rev1_ok': c1 == expect[L]})
+    invalid_rejected = []
+    for c in (162, 200, 254):
+        try:
+            dec(c); invalid_rejected.append(False)
+        except ValueError:
+            invalid_rejected.append(True)
+    out['codec'] = {
+        'rule': 'L<40 -> 0; L>120 -> 255; else 1+floor(2*(L-40)+0.5) (round half up), decode 40+0.5*(code-1); valid 0,1..161,255; reject others',
+        'in_range_levels': 161, 'max_in_range_rounding_error_dB': 0.25,
+        'boundary_probes': rows_b, 'rev2_all_ok': all(r['rev2_ok'] for r in rows_b),
+        'rev1_failures': [r['L'] for r in rows_b if not r['rev1_ok']], 'invalid_codes_rejected': all(invalid_rejected),
+        'round_trip_all_161_codes_exact': all(enc(dec(c)) == c for c in range(1, 162)),
     }
-    # ---------- candidate display grid: R log-spaced rows, 10-2000 Hz (computed by Mother Earth; sized only) ----------
-    # Each display row = bandwidth-weighted mean PSD (linear) of the NOAA bins overlapping it, weighted by overlap width;
-    # bin extents: 1 Hz bins f-0.5..f+0.5; millidecades centre x 10^(+-0.0005). Every minute kept (no time averaging).
-    ext = []
-    for j in disp_idx:
-        f = freqs[j]
-        ext.append((f - 0.5, f + 0.5) if f <= 435 else (f * 10 ** -0.0005, f * 10 ** 0.0005))
+
+    # ---------- display grid: 160 log rows, every minute (computed by Mother Earth) ----------
+    # Each row = bandwidth-weighted mean PSD (linear) of the NOAA bands overlapping it, weighted by overlap width.
+    # Assumption (stated): within each NOAA band the PSD is taken as constant at the band's published mean, so a row narrower
+    # than a band takes that band's value. The reference edges are the erratum rule; NOAA's own implementation is not verified.
     lin = [[10 ** (vals[i][j] / 10) for j in disp_idx] for i in range(1440)]
-    grids = {}
-    lo_all, hi_all = 10.0, ext[-1][1]
-    for R in (115, 160, 230):
-        edges = [lo_all * (hi_all / lo_all) ** (r / R) for r in range(R + 1)]
+    lo_all = 10.0
+    top_j = max(j for j, f in enumerate(freqs) if f <= DISPLAY_HI)
+
+    def build(R, edges_of):
+        ext = [edges_of(j) for j in disp_idx]
+        lo = max(lo_all, ext[0][0]) if False else lo_all
+        hi = ext[-1][1]
+        e = [lo * (hi / lo) ** (r / R) for r in range(R + 1)]
         weights = []
         for r in range(R):
-            a, b = edges[r], edges[r + 1]
-            ws = [(k, min(b, e1) - max(a, e0)) for k, (e0, e1) in enumerate(ext) if min(b, e1) > max(a, e0)]
-            weights.append(ws)
-        codes = bytearray()
-        above = below = 0
-        maxerr = 0.0
+            a, b = e[r], e[r + 1]
+            weights.append([(k, min(b, e1) - max(a, e0)) for k, (e0, e1) in enumerate(ext) if min(b, e1) > max(a, e0)])
+        levels = []
         for i in range(1440):
+            row = []
             for ws in weights:
                 tot = sum(w for _, w in ws)
-                L = 10 * math.log10(sum(lin[i][k] * w for k, w in ws) / tot)
-                c = int(round((L - 40) * 2))
-                if c < 1: c = 0; below += 1
-                elif c > 160: c = 255; above += 1
-                codes.append(c)
-        rows_single_bin = sum(1 for ws in weights if len(ws) == 1)
-        grids[str(R)] = {'rows': R, 'rows_from_a_single_noaa_bin': rows_single_bin,
-                         'max_noaa_bins_in_a_row': max(len(ws) for ws in weights),
-                         'cells': len(codes), 'codes_below_40dB': below, 'codes_above_120dB': above,
-                         'uint8_raw': len(codes), 'uint8_deflate9': deflate(bytes(codes)),
-                         'uint8_gzip9': len(gzip.compress(bytes(codes), 9, mtime=0)),
-                         'uint8_timedelta_gzip9': len(gzip.compress(bytes(((codes[n] - (codes[n - R] if n >= R else 0)) & 0xFF) for n in range(len(codes))), 9, mtime=0)),
-                         'base64_of_gzip_in_js': math.ceil(len(gzip.compress(bytes(codes), 9, mtime=0)) / 3) * 4}
-    out['candidate_display_grid'] = {'method': 'bandwidth-weighted mean PSD of overlapping NOAA bins per log-spaced display row, 10 Hz to the top edge of the 1997.6 Hz band; codes 0.5 dB steps from 40 dB (0 = below 40, 255 = above 120); every minute kept', 'top_edge_Hz': round(hi_all, 2), 'grids': grids}
+                row.append(10 * math.log10(sum(lin[i][k] * w for k, w in ws) / tot))
+            levels.append(row)
+        partial = sum(1 for ws in weights for k, w in ws if w < (ext[k][1] - ext[k][0]) - 1e-12)
+        return e, weights, levels, partial, ext
+
+    e_ref, w_ref, L_ref, partial_ref, ext_ref = build(160, edges_reference)
+    e_r1, w_r1, L_r1, partial_r1, _ = build(160, edges_rev1)
+    codes = bytes(enc(L) for row in L_ref for L in row)
+    global _CODES
+    _CODES = codes
+    codes_r1edges = bytes(enc(L) for row in L_r1 for L in row)
+    diffs = [abs(a - b) for ra, rb in zip(L_ref, L_r1) for a, b in zip(ra, rb)]
+    # robustness of codes to last-digit floating differences: distance of 2(L-40)+0.5 from the nearest integer
+    margins = sorted(abs((2 * (L - 40) + 0.5) - round(2 * (L - 40) + 0.5)) for row in L_ref for L in row if 40 <= L <= 120)
+    counts = {}
+    for c in codes:
+        k = 'below' if c == 0 else 'above' if c == 255 else 'in'
+        counts[k] = counts.get(k, 0) + 1
+    out['display_grid_r160'] = {
+        'method': 'bandwidth-weighted mean PSD of overlapping NOAA bands per log-spaced row, 10 Hz to the top edge of the 1997.6 Hz band; reference (erratum) edges; codec as above; every minute kept',
+        'assumption_within_band': 'constant PSD within each NOAA band at its published mean (affects rows narrower than a band, at the low end, and partial overlaps at row edges)',
+        'row_edges_Hz_first_last': [round(e_ref[0], 4), round(e_ref[1], 4), round(e_ref[-2], 4), round(e_ref[-1], 4)],
+        'rows_from_a_single_noaa_band': sum(1 for ws in w_ref if len(ws) == 1),
+        'max_noaa_bands_in_a_row': max(len(ws) for ws in w_ref),
+        'partial_band_overlaps': partial_ref,
+        'cells': len(codes), 'code_counts': counts, 'bytes_raw': len(codes),
+        'codes_sha256': hashlib.sha256(codes).hexdigest(),
+        'min_tie_margin_in_range': margins[0] if margins else None,
+        'effect_of_rev1_edges_vs_reference': {
+            'max_abs_row_level_diff_dB': round(max(diffs), 4), 'mean_abs_row_level_diff_dB': round(sum(diffs) / len(diffs), 5),
+            'cells_with_diff_over_0.05dB': sum(1 for d in diffs if d > 0.05), 'codes_that_differ': sum(1 for a, b in zip(codes, codes_r1edges) if a != b),
+            'cells': len(diffs),
+        },
+        'clip_column_index': ci,
+    }
+
+    # spectrum comparison (exact NOAA tenths for the clip minute; P5/P50/P95 by Mother Earth)
+    global _CLIPJSON
+    _CLIPJSON = json.dumps({'clip': [int(round(vals[ci][j] * 10)) for j in disp_idx],
+                                                    'P5': [int(round(t[0] * 10)) for t in pspec],
+                                                    'P50': [int(round(t[1] * 10)) for t in pspec],
+                                                    'P95': [int(round(t[2] * 10)) for t in pspec]}, separators=(',', ':')).encode()
+    out['clip_vs_day_json_bytes'] = len(_CLIPJSON)
+    out['raw_alternatives_bytes'] = {'R115_raw': 1440 * 115, 'R230_raw': 1440 * 230,
+                                     'full_grid_lossless_0.1dB_uint16_raw': 1440 * len(disp_idx) * 2}
     return out
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 2:
+    if len(sys.argv) not in (2, 3):
         sys.exit(__doc__)
-    print(json.dumps(main(sys.argv[1]), indent=1, ensure_ascii=False))
+    res = main(sys.argv[1])
+    if len(sys.argv) == 3 and sys.argv[2] == '--environment':
+        import platform
+        # environment-specific measurements: compression of the R160 codes and of the comparison JSON
+        env = {'python': sys.version.split()[0], 'platform': platform.platform(), 'zlib_compile': zlib.ZLIB_VERSION,
+               'zlib_runtime': zlib.ZLIB_RUNTIME_VERSION, 'note': 'compressed sizes vary with the compressor build; not pinned'}
+        comp = {'r160_codes_deflate9': len(zlib.compress(_CODES, 9)), 'r160_codes_gzip9': len(gzip.compress(_CODES, 9, mtime=0)),
+                'clip_vs_day_json_gzip9': len(gzip.compress(_CLIPJSON, 9, mtime=0))}
+        print(json.dumps({'environment': env, 'r160_codes_sha256': res['display_grid_r160']['codes_sha256'], 'compressed_bytes': comp}, indent=1))
+    else:
+        print(json.dumps(res, indent=1, ensure_ascii=False))
