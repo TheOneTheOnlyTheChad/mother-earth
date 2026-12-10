@@ -51,7 +51,7 @@ Rev 1, 10 Dec 2026 · Claude. This is the one place for the standing rules: how 
 The stage sequence (orientation → assessment → owner decisions → branch build and tests → GPT review → release candidate → Chad's exact-candidate Approve line → deploy and verify → records and handover), its docs-only adaptation and the cross-cutting practices are the project standard in **`docs/workflow/MOTHER-EARTH-WORKFLOW.md`** (versioned). Feature specs add requirements; they do not change the workflow.
 
 ## 7. Records
-- Hashes come from committed bytes. File GPT reviews and zips unchanged, with sha256 checked against GPT's originals. Before writing "not received", look in GPT's folder.
+- Hashes come from committed bytes. File GPT reviews and zips unchanged, with sha256 checked against GPT's originals. Before writing "not received", look in GPT's folder at the exact expected paths, or in an unfiltered listing, never a truncated one (workflow practice 11). An access failure is recorded as an access failure, and a checking error as a checking error (practice 12).
 - When GPT extracts source passages for Chad, label them as GPT's extraction relayed by Chad.
 - Summarising fetches are discovery only: read methods in full text before finalising an assessment.
 - **Mac sync** is preserve-first: before overwriting a Mac file that differs from main, copy it to `_sync-preserved/<UTC timestamp>/<path>`, then copy and hash-check. A hash match after copying proves only the copy.
@@ -60,11 +60,12 @@ The stage sequence (orientation → assessment → owner decisions → branch bu
 ## 8. Privacy and secrets
 - Secrets live in KEYS.md (`~/Documents/Mother Earth/KEYS.md` and the collector folder `~/mother-earth`). Never typed, printed or pasted; never in a URL, commit or chat.
 - No phone number, email address, precise home address or client IP in the public repository. Research stays text only (no PDFs in Git).
+- **Personal data from provider metadata** (staff names and contacts) never goes into the public repository or its public Git history, not even as a test guard list. Tests read such values from the private file at run time. That the data is public elsewhere is no reason to include it. Such names are never printed in records or chat. History rewrites and force-pushes wait for Chad's authorisation (Chad, 10 Dec 2026, after C8).
 - Private, Mac only, never committed or published: `_source-data/` inputs marked private, the `_review/…-PRIVATE/` folders, `research/signals-correspondence/`, `research/animals-correspondence/`, `research/lockdown/` (including the private-access assessment), `research/timeline-inbox/`, and GPT's correspondence logs.
 - Two older privacy items are open owner decisions ("Privacy 1" and "Privacy 2" in `START-HERE.md` §6). Do not redact or rewrite history without Chad's decision.
 
 ## 9. Close-out rule for every thread
-Follow **`docs/workflow/THREAD-CLOSEOUT-TEMPLATE.md`** and end with one opener from **`docs/workflow/THREAD-OPENER-TEMPLATE.md`**. Points that recur:
+Follow **`docs/workflow/THREAD-CLOSEOUT-TEMPLATE.md`** and end with one opener from **`docs/workflow/THREAD-OPENER-TEMPLATE.md`**. **First, before anything else:** test actual delete capability in each cleanup folder and request one batched session grant where it is missing, with evidence. Never empty Trash. Points that recur:
 1. Records with measured times; GPT files filed unchanged.
 2. Fully merged branches deleted after a containment proof; branches with unique work kept and listed.
 3. Mac review copies cleared (unique files retained with a log); mirror synced preserve-first; Chad empties `_to_delete/` himself.

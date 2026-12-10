@@ -1,6 +1,6 @@
-# Thread opener template (version 1.0, 10 Dec 2026)
+# Thread opener template (version 1.1, 10 Dec 2026)
 
-Standard: `docs/workflow/MOTHER-EARTH-WORKFLOW.md` v1.0. Fill the bracketed parts at close-out and give Chad the block as one copy-and-paste message. An opener establishes state and HOLDS; it starts no feature or assessment.
+Standard: `docs/workflow/MOTHER-EARTH-WORKFLOW.md` v1.1. Fill the bracketed parts at close-out and give Chad the block as one copy-and-paste message. An opener establishes state and HOLDS; it starts no feature or assessment.
 
 ```
 Bro — new Mother Earth thread. Read in, check, report, then HOLD.
@@ -19,9 +19,12 @@ Bro — new Mother Earth thread. Read in, check, report, then HOLD.
    manifest tool's --check on a clean export). No broad test runs for orientation.
 
 4. Discover and test your access before assuming anything is missing: tools and deferred tools, the Mac bridge
-   (connected folders; delete needs a per-session grant), the browser pane (GitHub and Cloudflare may already be
-   signed in), the Chrome extension, Cloudflare, the Project. Name any session permission that genuinely needs
-   renewing, together, once.
+   (connected folders), the browser pane (GitHub and Cloudflare may already be signed in), the Chrome
+   extension, Cloudflare, the Project. Test actual delete in each cleanup folder (Mother Earth, Downloads)
+   with a probe file and record the result; delete needs a per-session grant. Request any genuinely missing
+   session grant ONCE, batched for all folders that need it, and record the outcome. Never empty Trash.
+   An access failure is reported as an access failure, never as "missing"; look up GPT reviews at their exact
+   paths in ~/Documents/ChatGPT/Mother Earth/ before calling one missing.
 
 5. Report in a few lines: your understanding, current main, the check result, your actual access and limits.
    Then HOLD.

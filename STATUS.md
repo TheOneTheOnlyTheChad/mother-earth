@@ -4,8 +4,34 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 10 Dec 2026
 
+## 10 Dec (see commit time) — **C8 CLOSED OUT** (records, branches and cleanup; 0/172 served paths changed)
+- **Delete capability first:** at 18:14:57 UTC delete was refused in all four connected folders. One batched session grant was requested and given; the retest at 18:15:13 UTC passed and the probes were removed. Trash untouched. Evidence: `reviews/evidence/2026-12-10-signals-c8-closeout/delete-capability.txt`.
+- **GPT files filed unchanged,** each sha256-equal to its original:
+  - clean-RC review PASS `eec49a1d…0300`, zip `6610e080…f038`;
+  - post-release review PASS (no rollback indicated) `92cf3bcc…ca61`, zip `7feeb42d…36a0`;
+  - GPT's independent live run: 172/172, 18:59:59–19:01:23.
+- **Correction.** GPT's clean-RC PASS was in its folder from 18:29:48, before Chad's Approve line. Claude missed it because its listing was cut off by `tail -8`. That was a checking error, not an access failure. The release record §1 and addendum §7 are corrected, as are this file's and the plan's release entries.
+- **Run 2 raw report kept:** 36,309 B, `f27e8950…d020`. **Hub** 0.6.25, read back unchanged.
+- **Workflow v1.1 and templates:**
+  - delete capability up front, with one batched grant;
+  - exact review paths;
+  - access failures recorded as access failures.
+  - WORKING-RULES §7–§9 updated, including the provider-metadata personal-data rule.
+- **Branches:** `signals-c8-assessment`, `signals-c8-ui` and `signals-c8-rc` were contained in main `e63c83d` (18:17:52 UTC) and deleted in the GitHub branches page. `fetch -p` at 18:19:42 UTC shows main plus the seven kept.
+- **Mac:**
+  - 73 Git-identical review copies deleted (7,407,531 B);
+  - 25 unique old-history files moved to `_private-history/2026-12-10-c8-original/review-packets/` (2,012,192 B);
+  - 11 unique clean-packet files moved to `_review/_retained-signals-2026-12-10-c8/` (615,560 B);
+  - 3 scratch files removed;
+  - source data, checkpoints, `_sync-preserved/` and the private history bundle kept.
+- **Container:** 727,769,088 B freed.
+- **Project:** before, 9 documents and a knowledge figure of 62,158. The C8 assessment is removed and the current documents are replaced with main's. The after figures are in the close-out reply.
+- **Open, unresolved: O7.** GitHub still serves the five pre-cleanup C8 commits by SHA; a Support request is Chad's decision.
+- **Records:** `reviews/2026-12-10-signals-closeout-c8.md`; handover `reviews/2026-12-10-signals-handover-c8-to-next.md`. Plan rev 1.47, checklist rev 143, START-HERE, HANDOVER pointer.
+- **No next item selected.** The next thread orients and HOLDS.
+
 ## 10 Dec (see commit time) — **C8 RELEASED** (merge `0154dae`; live 172/172; no hub deployment)
-- **Chad's Approve line:** "Approve: File the included REGISTER changes, merge signals-c8-rc at bba73d27679f3f3384dbd56732e3358b37b79845 into main, and release the page changes through GitHub Pages. No hub deployment. Verify the deployed site using the pinned 172-file verifier and report the results." No GPT RC review was on file. GPT's preview r1 recheck PASS covers the released served bytes.
+- **Chad's Approve line:** "Approve: File the included REGISTER changes, merge signals-c8-rc at bba73d27679f3f3384dbd56732e3358b37b79845 into main, and release the page changes through GitHub Pages. No hub deployment. Verify the deployed site using the pinned 172-file verifier and report the results." GPT's clean RC review had passed before the Approve line, but Claude did not locate it before merging (a truncated folder listing, corrected at close-out).
 - **Merge** `0154daeb2225e8addeaca1312843aeafcd04ee0e` (parents `be06388`, `bba73d27`), pushed 18:43:17 SAST. Its tree equals the RC head's. The manifest check on the merge export: equal, 172. Pages #1388 Active and Deployed, read between 18:46:28 and 18:47:10.
 - **Live** (browser pane):
   - pins equal: manifest `a896f022…3213`, verifier `1aa08b85…668e`;

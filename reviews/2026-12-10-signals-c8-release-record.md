@@ -4,11 +4,10 @@ Claude · times SAST. Section 4 soundscape context, the whole-day NOAA levels vi
 
 ## 1. Authority and review
 - **Chad's Approve line (10 Dec):** "Approve: File the included REGISTER changes, merge signals-c8-rc at bba73d27679f3f3384dbd56732e3358b37b79845 into main, and release the page changes through GitHub Pages. No hub deployment. Verify the deployed site using the pinned 172-file verifier and report the results."
-- **No GPT RC review was on file.** GPT's shared folder held no C8 RC review when the release started. The release proceeded on Chad's Approve line, which names the exact RC head.
+- **GPT's clean RC review: PASS, before Chad's approval** (corrected on 10 Dec, see §7). GPT's `SIGNALS-C8-CLEAN-RC-REVIEW-2026-12-10.md` and its evidence zip were in GPT's shared folder from 18:29:48 SAST, before Chad's Approve line and the 18:43:17 merge. **Claude did not locate them before merging.** Claude's pre-merge check listed the folder through `grep … | tail -8`, which cut off the alphabetically earlier `SIGNALS-C8-CLEAN-RC-…` lines, and Claude then reported that none was on file. That was a checking error, not an access failure. Claude did not read or file the review before the release.
 - **GPT's earlier passes on this work** were:
   - assessment rev 2 recheck: PASS;
   - preview r1 recheck: functional PASS, at `b76bd592`, whose served bytes equal the released ones.
-- A GPT post-release evidence check can be requested, as for C3.
 
 ## 2. Merge and deployment
 - **Main before the merge:** `be0638800311fbf7b2ae6178c4caf2913a0878f4`, rechecked with `git ls-remote`. RC head `bba73d27` was on the remote as approved, and main was its ancestor.
@@ -81,3 +80,31 @@ These are Claude's runs at RC head `bba73d27`, before the release, and were not 
   - EarthScope C5/C6;
   - O1–O3.
 - **Remaining SIGNALS items:** C1, C4–C7 and C9–C16, each on Chad's go; C3b is optional and unselected.
+
+## 7. Addendum after the release (10 Dec, close-out)
+- **Correction (Chad and GPT).** GPT's exact clean RC review existed and passed before Chad's approval; see §1 for the chronology.
+- **GPT's clean RC review: PASS** for RC head `bba73d27`, filed unchanged:
+  - `reviews/2026-12-10-signals-c8-clean-rc-review-gpt.md` (7,984 B, sha256 `eec49a1d4f80726f79b478c5aaddbd52a15983c1d9ba533e8817b71f90d30300`);
+  - `reviews/evidence/2026-12-10-signals-c8-clean-rc-review-gpt/SIGNALS-C8-CLEAN-RC-REVIEW-EVIDENCE-2026-12-10.zip` (15,107 B, sha256 `6610e080e55c59343a82e7d9b1e285fcccfef64756221cc6752011dbdfc4f038`);
+  - both equal to GPT's originals.
+  - GPT's fresh checks: remote identity and blob binding, the sanitised test in the earliest rewritten commit, all 172 manifest entries, the verifier contract and 7 fault controls, budgets, and the Sources and REGISTER wording.
+  - Its privacy view: Claude's scans are attributed evidence, not an independent whole-repository certification. GitHub's cached old commits stay open.
+- **GPT's post-release review: PASS, no rollback indicated,** filed unchanged:
+  - `reviews/2026-12-10-signals-c8-post-release-review-gpt.md` (5,923 B, sha256 `92cf3bcc28accdc21d2a915ab80a39ccce6e6828750b0ad90ab845fe3439ca61`);
+  - `reviews/evidence/2026-12-10-signals-c8-post-release-review-gpt/SIGNALS-C8-POST-RELEASE-EVIDENCE-2026-12-10.zip` (26,397 B, sha256 `7feeb42d517fb49a6d8bcd738e7f602cbee7954c7347cff6e4ab25f0728b36a0`);
+  - both equal to GPT's originals.
+- **GPT's independent live run:**
+  - the pins were fetched first and equal;
+  - the exact verifier was run unchanged in Node with real network fetches from the Mac, 18:59:59–19:01:23 SAST: **`manifest_ok` true, 172/172, 0 bad**;
+  - GPT also audited Claude's run 1 report: 36,309 B, `22ab604b…18d2`; 172 unique paths, all status 200 with correct bytes and hash.
+- **Claude's run 2 (18:52:21–18:53:17): its raw report is now kept.**
+  - In the still-open page it measured 36,309 B, sha256 `f27e89503d7adc8368c30a79dee72a71b0ee67b29428c537c7f12f41bf09d020`: `manifest_ok` true, 172/172, all status 200.
+  - `reviews/evidence/2026-12-10-signals-c8-release/live-verify-run2-report.json` was rebuilt in the workspace from the manifest and the run's field values. It has the same size and sha256, so it is byte-identical. It was written in the workspace, not exported from the page.
+- **Hub, read-only:** the hub root reports `"version": "0.6.25"` (18:16:31 UTC). That is unchanged since 24 Nov, so this release made no hub change.
+- **Carried, per GPT:**
+  - testing limits;
+  - the released recording module's fragility;
+  - 3 B and 36 B margins;
+  - the source-freshness limit (retained 1 Dec copies; the recheck was refused, not retried);
+  - **GitHub's cached pre-cleanup commits are an open privacy item.** It is unresolved pending Chad's Support decision; clean reachable history is not proof of erasure.
+

@@ -1,0 +1,11 @@
+# C8 close-out, step 0 (before any other close-out work): delete capability, Claude, 10 Dec 2026 (UTC; SAST = UTC+2)
+2026-12-10T18:14:57Z probe (touch, then rm of an empty hidden file) in each connected folder, via device_bash:
+  ~/Documents/Mother Earth          write ok, delete REFUSED ("Operation not permitted")
+  ~/Downloads                       write ok, delete REFUSED
+  ~/Documents/ChatGPT/Mother Earth  write ok, delete REFUSED
+  ~/mother-earth                    write ok, delete REFUSED
+No delete grant was active in this session before the probe.
+One batched session grant requested (device_request_delete_permission) for all four folders. Stated reason: close-out cleanup in Mother Earth and Downloads; in the ChatGPT and mother-earth folders only to remove the probe file just left there. Trash is never emptied.
+Result: "File deletion is now enabled for the rest of this session" for all four.
+2026-12-10T18:15:13Z retest: each probe file removed successfully (delete works); 0 probe files remain.
+Use of the grant in the GPT folder and ~/mother-earth: only the probe file. Nothing else was deleted there. Trash was not touched.

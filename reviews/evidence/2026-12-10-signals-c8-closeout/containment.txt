@@ -1,0 +1,7 @@
+2026-12-10T18:17:52Z
+signals-c8-assessment 0d319d3aa2392b42b67d6c1fbab4793e49277ed2 ancestor-of-main:yes commits-outside-main:0
+signals-c8-ui 7da093b4f6a3c0cd5e425cd397396dee77886c3f ancestor-of-main:yes commits-outside-main:0
+signals-c8-rc bba73d27679f3f3384dbd56732e3358b37b79845 ancestor-of-main:yes commits-outside-main:0
+main e63c83dae06dd4b58d170c4092c4005000101d8e
+deleted in the GitHub branches page (browser pane), each row "Deleted" (GitHub keeps Restore), after the containment check at 18:17:52 UTC and before the git fetch -p below
+git fetch -p: 2026-12-10 20:19:42 SAST: remote branches = origin/animals-prep origin/cape-town-public-proposal origin/cape-town-station-rc origin/earth-from-space-fixtures-rc origin/earth-from-space-rc origin/main origin/sun-isois-proto origin/widths-preview-rc 

@@ -1,0 +1,22 @@
+# C8 close-out cleanup measurements, Claude, 10 Dec 2026
+## Mac ~/Documents/Mother Earth/_review (measured and acted after the branch fetch at 18:19:42 UTC and before the Project reading at 18:22:01 UTC; hashes rechecked unchanged before acting)
+Five C8 packets, 109 files, 10,035,283 B. Each file was classified by sha256 against every blob reachable from origin/main e63c83d (all history).
+Deleted, byte-identical to a Git blob on main: 73 files, 7,407,531 B
+  2026-12-10-signals-c8-history-cleanup   1 file     6,587 B
+  2026-12-10-signals-c8-rc (held RC)     15 files   658,961 B
+  2026-12-10-signals-c8-rc-clean         31 files 2,675,529 B
+  2026-12-10-signals-c8-ui-preview       15 files 2,166,448 B
+  2026-12-10-signals-c8-ui-preview-r1    11 files 1,900,006 B
+Moved, unique, from the pre-cleanup packets (old history; may hold the old builder test): 25 files, 2,012,192 B
+  -> ~/Documents/Mother Earth/_private-history/2026-12-10-c8-original/review-packets/ (PRIVATE), with RETAINED-LOG.txt
+Moved, unique, from the clean packets: 11 files, 615,560 B
+  -> ~/Documents/Mother Earth/_review/_retained-signals-2026-12-10-c8/, with RETAINED-LOG.txt
+Empty packet folders removed: 5.
+Claude's own scratch removed from _to_delete/: c8rev.sha, c8rev.size, .write-probe-left (3 files, 23,781 B).
+Left for Chad in _to_delete/: lean-sync-2026-12-10.zip and .DS_Store (unchanged).
+Kept: _source-data/ (checkpoints and inputs), _private-history/ (bundle 340,568 B plus review packets), _sync-preserved/ (7 C8 folders), research/ correspondence, GPT's folder (untouched apart from the probe).
+## Downloads
+Nothing from this thread placed there; files dated 10 Dec are other work (IS) and were left. Trash untouched.
+## Container (cloud workspace)
+/tmp scratch 4,016 files, 172,496,557 B; tree exports exp, exp8, exp9 and c8hist 11,757 files, 506,868,421 B; /mnt/user-data/outputs 102 files, 13,317,679 B; /mnt/user-data/uploads (staged copies, including the private inputs) 21 files, 1,889,122 B.
+Free space 63,087,902,720 -> 63,815,671,808 B (727,769,088 B freed). Clone /home/claude/me and toolchain /home/claude/spike kept.

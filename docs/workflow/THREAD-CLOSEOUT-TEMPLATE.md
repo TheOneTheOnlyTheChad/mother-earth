@@ -1,6 +1,11 @@
-# Thread close-out template (version 1.0, 10 Dec 2026)
+# Thread close-out template (version 1.1, 10 Dec 2026)
 
-Standard: `docs/workflow/MOTHER-EARTH-WORKFLOW.md` v1.0. Copy this checklist into the close-out record (`reviews/<date>-<name>-closeout.md`) and fill every line with evidence or "not applicable, because …". Raise any genuine session grant (for example Mac delete) once, at the start.
+Standard: `docs/workflow/MOTHER-EARTH-WORKFLOW.md` v1.1. Copy this checklist into the close-out record (`reviews/<date>-<name>-closeout.md`) and fill every line with evidence or "not applicable, because …".
+
+## 0. First, before any other close-out work: delete capability (workflow practice 1)
+- [ ] Actual delete tested in each cleanup folder (Mother Earth, Downloads, any other scoped cleanup folder) with a probe file; time and result for each.
+- [ ] Where refused: **one batched session grant** requested for all of them, naming each folder. Grant result and time recorded; probe retest passes; probes removed. Skip the request if a grant is already active in the session, and say so.
+- [ ] If declined or unavailable: blocker recorded; the reversible fallback (move to `_to_delete/`) is used instead. **Trash is never emptied.**
 
 ## 1. Release boundary (if anything was released)
 - [ ] Merge, parents, approved head, payload; merge tree equals the approved tree.
@@ -10,6 +15,7 @@ Standard: `docs/workflow/MOTHER-EARTH-WORKFLOW.md` v1.0. Copy this checklist int
 
 ## 2. Records
 - [ ] Release record and any addenda; GPT files filed unchanged (sha256 equal to GPT's originals).
+- [ ] Every expected GPT review looked up at its exact path, or in an unfiltered listing of GPT's folder, before any is called missing (workflow practice 11). Access failures are recorded as access failures, and checking errors as checking errors (practice 12).
 - [ ] STATUS (newest first), plan and checklist revisions, START-HERE current view (§2 live state, §5 next action, §6 open items with IDs and sources).
 - [ ] Private correspondence kept private on the Mac; public records hold a factual summary only, with nothing cleared that wasn't.
 

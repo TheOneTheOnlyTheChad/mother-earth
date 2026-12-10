@@ -1,0 +1,10 @@
+# Project before C8 close-out: 9 documents, knowledge 62,158 of 2,000,000 (project_info, 2026-12-10 20:22:01 SAST); read-only mount /mnt/project compared with Git
+claude/HANDOVER-CURRENT.md  88ccb5cb337924e4ce2d51efe58fa498654d9b993f8ef3ca6c542ba634453539  vs main:reviews/2026-12-10-signals-handover-c3-to-next.md  EQUAL-to-main
+claude/MOTHER-EARTH-WORKFLOW.md  bdc6c0b481c7b61f98bfbed42d4e8bc90bceeecaf889e3aa360ee833259a9870  vs main:docs/workflow/MOTHER-EARTH-WORKFLOW.md  EQUAL-to-main
+claude/PROJECT-INDEX.md  1b83db17ff84bb64ce1947235ffde407526ccfb541b3f8f45970e77ad5a62335  vs main:docs/PROJECT-INDEX.md  EQUAL-to-main
+claude/START-HERE.md  e02259fcf58cc82a99232f459081fffe592430322659cceb5a0ccce8fd8d4a73  vs main:START-HERE.md  differs from main; blob in history: 1c28bf12
+claude/WORKING-RULES.md  39286d7b529da79fb6d3abbc6ba1113453b6baf67376e30553e74af6acbe82e8  vs main:docs/WORKING-RULES.md  EQUAL-to-main
+claude/concepts/SIGNALS-C8-SOUNDSCAPE-CONTEXT-ASSESSMENT.md  ee1850bae48e7abb02ca7804673a99af1250ef1f1a9eda30cda26dc8abd02642  vs main:docs/concepts/SIGNALS-C8-SOUNDSCAPE-CONTEXT-ASSESSMENT.md  EQUAL-to-main
+claude/concepts/SIGNALS-CHECKLIST.md  a836347c606792d30247654848301977759342c674c6511714c3b7ea5a2cbec2  vs main:docs/concepts/SIGNALS-CHECKLIST.md  differs from main; blob in history: 1c28bf12
+claude/concepts/SIGNALS-COMPLETION-PLAN.md  fc858a52513831259471341f25cd63b60fe8c1aad5eb38952919b3615eaeab0d  vs main:docs/concepts/SIGNALS-COMPLETION-PLAN.md  differs from main; blob in history: 1c28bf12
+claude/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md  dfc2acc4cc8aed829a8b89fe3093310e963d7372691b98657d687347f1eab6f1  vs main:docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md  EQUAL-to-main
