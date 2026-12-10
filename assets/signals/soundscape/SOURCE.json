@@ -1,0 +1,49 @@
+{
+ "format": 1,
+ "id": "sig-04-c8-nrs11-20201115-hmd-day",
+ "section": "4. Underwater sound: soundscape context (C8)",
+ "producer": "NOAA OAR PMEL, NMFS, NOS ONMS and DOI NPS (NRS); Hybrid Millidecade Spectra v3 (doi:10.25921/tr4q-xa94), MANTA 9.6.12",
+ "inputs": {
+  "NRS11_H5R6.1.5000_20201115_DAILY_MILLIDEC_MinRes_v3.csv": {
+   "sha256": "c0d9ae83e56f9926cccdfad7de90203698c8ac0980190581699400ab2c2459de"
+  },
+  "NRS_11_20191023-20211004_HMD_v3-metadata.json": {
+   "sha256": "aa3145f5222238fc42e452e7ba5f4886d182cdcfbb04a18f982f1e728f6ac20c"
+  }
+ },
+ "inputs_note": "Private on the Mac (_source-data/signals-sound/); the metadata file holds staff contact details and is not copied.",
+ "rules": {
+  "bands": "reference definition: 1 Hz bands integer-centred (band 434 ends at 434.51 Hz); from the band labelled 435 (k=2639), millidecade k spans 10^((k-1)/1000)..10^(k/1000) Hz (erratum to Martin et al. 2021a, eq. (2), Table 1; NOAA/MANTA code not read)",
+  "rows": "160 log-spaced rows from 10.0 Hz to 1999.8619 Hz; each = bandwidth-weighted mean PSD (linear) of overlapping NOAA bands; PSD taken as constant within each NOAA band (assumption); every minute kept",
+  "codec": "L<40 -> 0; L>120 -> 255; else 1+floor(2*(L-40)+0.5) -> 1..161, decoding to 40+0.5*(code-1) dB; other codes invalid",
+  "row_status": "2 checked (all source columns labelled 10-435 Hz), 1 partly checked (mixed), 0 not checked (none)",
+  "percentiles": "P5/P50/P95: nearest-rank ascending percentiles of the 1,440 published minute values per band (Mother Earth)",
+  "unlabelled_column": "NOAA per-minute integer column with no label; values other than 60 listed in the module with printed times"
+ },
+ "outputs": {
+  "nrs11-20201115-hmd-day-r160.bin": {
+   "bytes": 230400,
+   "sha256": "e2884454db4edee2f646e58df4a0260c3847b61c15e7b791692e83c0ec88b426"
+  },
+  "nrs11-20201115-hmd-clip-vs-day.json": {
+   "bytes": 17723,
+   "sha256": "f9b7c7c556c6c29ba2a0f904fe4c0d4f9d2e5e978c55abab434f28ef37a5d3d0"
+  }
+ },
+ "measured": {
+  "rows_single_band": 13,
+  "max_bands_in_row": 16,
+  "row_status_counts": {
+   "checked": 113,
+   "partly": 1,
+   "not_checked": 46
+  },
+  "codes_below": 0,
+  "codes_above": 2,
+  "clip_row_time": "15-Nov-2020 12:06:00"
+ },
+ "caps": {
+  "bin": 230400,
+  "json": 19000
+ }
+}
