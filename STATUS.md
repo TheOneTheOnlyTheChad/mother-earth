@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 10 Dec 2026
 
+## 10 Dec (see commit time) — **GPT FOCUSED RECHECK OF C3 REV 2: PASS. C3 awaits Chad's D1–D9.** (records only; 0/165 served paths changed)
+- Filed unchanged on `signals-c3-assessment` (`aae2f14`, commit time 07:50:37 SAST): `reviews/2026-12-10-signals-c3-rev2-recheck-gpt.md` (5,821 B, sha256 `1f760f178f6e1ee40a300312f58a3ef7f15e8fcf319e2bdf60275bcffc4fcc64`) and `reviews/evidence/2026-12-10-signals-c3-rev2-recheck-gpt/SIGNALS-C3-REV2-RECHECK-EVIDENCE-2026-12-10.zip` (5,339 B, sha256 `fe662901aa890162ea476d596123e0e5ed03dc01e1713827e6f25999be30f48b`); both equal GPT's originals; the zip's copy of the report is byte-identical.
+- Plan §3 EarthScope sentence corrected per GPT's non-blocking note (plan rev 1.34); checklist rev 131; START-HERE §0, §5, §6.
+- GPT's D1–D9 recommendations relayed to Chad; they are not his decisions. The preview (when Chad gives a separate go) must prove 390 px usability, window-edge behaviour and switch cancellation both ways.
+
 ## 10 Dec (see commit time) — **GPT REVIEW OF C3 FILED; C3 ASSESSMENT REV 2 FOR FOCUSED RECHECK; EARTHSCOPE NOTE REV 2.** (docs only; 0/165 served paths changed)
 - **GPT's review of C3 rev 1:** feasibility/direction PASS; proposal REVISE R1–R2. Filed unchanged on `signals-c3-assessment`: `reviews/2026-12-10-signals-c3-assessment-review-gpt.md` (9,737 B, sha256 `f95584da…5b2c`) and `reviews/evidence/2026-12-10-signals-c3-assessment-review-gpt/SIGNALS-C3-ASSESSMENT-REVIEW-EVIDENCE-2026-12-10.zip` (12,355 B, sha256 `602b661b…cb6d9`), both equal to GPT's originals.
 - **C3 assessment rev 2** (`dd13fe0`, commit time 07:31:56 SAST): R1 — identical month-pairs without an asserted copying direction, chance probability withdrawn, D1(b) as Mother Earth's exclusion (228 months shown); R2 — grid, narrow-screen windows, keyboard and readout, C3 view opening and switching, stale-completion rules, delayed-switch control, C3-scoped first-use limit; corrections (source sha256 suffix, profile-range wording, C3b optional).
