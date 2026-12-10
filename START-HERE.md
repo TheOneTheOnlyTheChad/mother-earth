@@ -9,7 +9,7 @@ Rev 2 (compact), 10 Dec 2026 · Claude. **Read this first in a new thread.** Thi
 4. **The current handover**: `reviews/2026-12-10-project-lean-closeout-handover.md` (Project copy `claude/HANDOVER-CURRENT.md`).
 5. **`docs/PROJECT-INDEX.md`**: architecture, every feature with its governing spec and latest handover or close-out, the roadmap inputs, and how to reach archived material.
 6. `STATUS.md`, newest first (it is the full dated log; read only the top entries for orientation).
-7. For the active programme (SIGNALS completion): `docs/concepts/SIGNALS-COMPLETION-PLAN.md` rev 1.36 (§1, §3, §4c, §9), `docs/concepts/SIGNALS-CHECKLIST.md` (compact current view), and the master spec `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md`.
+7. For the active programme (SIGNALS completion): `docs/concepts/SIGNALS-COMPLETION-PLAN.md` rev 1.37 (§1, §3, §4c, §9), `docs/concepts/SIGNALS-CHECKLIST.md` (compact current view), and the master spec `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md`.
 8. Anything older: `docs/archive/PROJECT-ARCHIVE-INDEX-2026-12-10.md` maps every former Project document to its exact Git path, Git commit or private Mac location.
 
 ## 1. What this is
@@ -45,8 +45,8 @@ The live-line history of every release since 1 Nov is in the full copy §1 and i
 All standing rules are in **`docs/WORKING-RULES.md`**; the process is **`docs/workflow/MOTHER-EARTH-WORKFLOW.md`**. The two that stop work most often: **production needs Chad's own "Approve: …" line naming the exact commit** (GPT's suggested lines are never his approval), and **secrets in KEYS.md are never typed, printed or pasted.**
 
 ## 5. Active programme and next action
-- **Programme:** SIGNALS completion (plan rev 1.36). C0, C2 and C17 are released; F1, tooling and test debt are closed.
-- **Active (Chad's go, 10 Dec):** **C3** Schumann long-term context — assessment rev 2 passed GPT's recheck; Chad accepted D1–D9 and gave the preview go; **branch preview built** on `signals-c3-ui` (`55e11a2`; record `reviews/2026-12-10-signals-c3-ui-preview.md`) for GPT's preview review. Static `signals.html` growth measured 4,294 B against the 3,500 B cap: Chad's decision before the RC. Not merged; C2 pins stay in force.
+- **Programme:** SIGNALS completion (plan rev 1.37). C0, C2 and C17 are released; F1, tooling and test debt are closed.
+- **Active (Chad's go, 10 Dec):** **C3** Schumann long-term context — D1–D9 Chad's; preview built, GPT preview review REVISE R1–R2 (filed unchanged), **preview r1** on `signals-c3-ui` (`d76d124`; record `reviews/2026-12-10-signals-c3-ui-preview-r1.md`) for GPT's focused recheck. Static `signals.html` growth 4,462 B against the 3,500 B cap: GPT recommends 4,500 B; **Chad's decision before the RC**. Not merged; C2 pins stay in force.
 - **EarthScope 15 Dec (C5/C6, O4): resolved 10 Dec.** Chad chose to wait and created his free EarthScope account (signed in; confirmed). Nothing downloaded. C5/C6 remain tracked, each on his go after the normal assessment.
 - **Tracking rule (Chad, 10 Dec):** every remaining completion item stays tracked here and in plan §9 until released or explicitly closed or deferred by Chad.
 
@@ -67,7 +67,7 @@ Nothing listed here is started or authorised by being listed. IDs are the ones a
 | ID | Item | State |
 |---|---|---|
 | C1 | §10 solar imagery (GOES-18 SUVI) paired with the X-ray curve (X17) | assessment and announced acquisition |
-| C3 | §8 Schumann long-term context | **branch preview built (`signals-c3-ui`, 10 Dec) for GPT's review; HTML-growth cap decision for Chad**; 12 identical month-pairs involving 24 months (no copying established); D1–D9 for Chad |
+| C3 | §8 Schumann long-term context | **preview r1 (`signals-c3-ui` `d76d124`) for GPT's focused recheck; static-growth cap decision for Chad (4,462 B; 4,500 B proposed)**; 12 identical month-pairs involving 24 months (no copying established); D1–D9 for Chad |
 | C3b | §8 modes 2–3 long-term | **proposed optional addition only** (from C3 D9): not an accepted obligation, not a download authorisation |
 | C4 | §3 directional wave spectra, buoy 41025 | assessment and acquisition |
 | C5 / C6 | §6 second seismic station; Earth's normal modes | O4 resolved (wait; account ready); each on Chad's go after assessment |

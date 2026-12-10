@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 10 Dec 2026
 
+## 10 Dec (see commit time) — **C3 PREVIEW R1 (answers GPT REVISE R1–R2)** (branch only; 0/165 served paths changed on main)
+- GPT's preview review filed unchanged on `signals-c3-ui`: `reviews/2026-12-10-signals-c3-preview-review-gpt.md` (sha256 `bc6ee111…f23b`) and its zip (sha256 `aab29d92…fab5`), both equal to GPT's originals.
+- r1 `d76d124` (commit time 09:37:41 SAST): R1 guarded user-driven redraws/readouts (withdraw on failure); R2 the eleven existing loader messages Claude had changed by an unscoped replace are restored (14 base loaders byte-identical); frozen base `cb4e0fe`; Feb boundary checks; helper and builder-test header fixes; touch buttons kept. Record `reviews/2026-12-10-signals-c3-ui-preview-r1.md`.
+- Results (Claude, fresh): C3 UI 110/1 twice (0f static growth 4,462 B); old head `55e11a2` fails the new R1 checks 12a–12d; builder 269/0; section 8 153/0; `signals-ui` 66/0; 24 controls bite; `smoke-fixes` 114/0 reused (Sources unchanged).
+- **For Chad:** static-growth cap — GPT recommends 4,500 B (measured 4,462 B); other caps unchanged and met (module 13,995 / data 36,969 / first use 50,964 B).
+
 ## 10 Dec (see commit time) — **C3 BRANCH PREVIEW BUILT** (branch only; not merged; 0/165 served paths changed on main)
 - Branch `signals-c3-ui` at `55e11a2` (commit time 08:39:49 SAST) from main `cb4e0fe`: builder, data (36,969 B), lazy module (13,994 B), view switch in section 8, qualification text, Sources entry, tests. Record `reviews/2026-12-10-signals-c3-ui-preview.md`.
 - Results (Claude, fresh): builder 269/0; C3 UI 91/1 (the failure is the static-growth cap); section 8 153/0; `signals-ui` 66/0; `smoke-fixes` 114/0; 23 break controls bite. C3 first use 50,963 B.
