@@ -1,0 +1,20 @@
+{
+ "note": "Claude, built-in browser pane, https://theonetheonlythechad.github.io/mother-earth/. Values transcribed from the javascript_tool results in this session.",
+ "approve_line": "Approve: File the included REGISTER changes, merge signals-c8-rc at bba73d27679f3f3384dbd56732e3358b37b79845 into main, and release the page changes through GitHub Pages. No hub deployment. Verify the deployed site using the pinned 172-file verifier and report the results.",
+ "merge": "0154daeb2225e8addeaca1312843aeafcd04ee0e",
+ "merge_parents": ["be0638800311fbf7b2ae6178c4caf2913a0878f4", "bba73d27679f3f3384dbd56732e3358b37b79845"],
+ "rc_head": "bba73d27679f3f3384dbd56732e3358b37b79845",
+ "candidate": "7a0bd17429fe38e41579a3b19fe7a2a989384f76",
+ "pages": {"run": "pages-build-deployment #1388", "pushed_sast": "18:43:17", "deployed_seen": "Deployments page showed the merge Active, Deployed (completed) when read between 18:46:28 SAST (last proxy-refused API poll) and 18:47:10 SAST (pins check); the Pages API path is refused by this session's proxy"},
+ "pins_first": {"at_utc": "2026-12-10T16:47:10.356Z",
+  "manifest": {"path": "reviews/evidence/2026-12-10-signals-c8-rc-manifest.json", "status": 200, "bytes": 28403, "sha256": "a896f02276ced66102c7c03ba0825b0817b6aff5a9e98e7785f12b07fc973213", "pin_ok": true},
+  "verifier": {"path": "reviews/evidence/2026-12-10-signals-c8-rc-live-verify.js", "status": 200, "bytes": 21811, "sha256": "1aa08b85b3cb769b5639fefa2923c464aa0f8698b82ea5d4219f2bea4c1f668e", "pin_ok": true}},
+ "verifier_run_1": {"how": "the live verifier text, fetched no-store and evaluated unchanged (indirect eval) in the page", "started_utc": "2026-12-10T16:47:16.512Z", "ended_utc": "2026-12-10T16:48:12.610Z", "started_sast": "18:47:16", "ended_sast": "18:48:12", "manifest_ok": true, "checked": 172, "ok": 172, "bad": [], "report_serialisation": "JSON.stringify(report, null, 2): 36,309 B, sha256 22ab604bb4b3ac549fe383a2620c65f8ac647a5a85d2e4fc1445973f899a18d2 (in the page)", "report_file": "live-verify-run1-report.json, rebuilt in the workspace from the manifest and the run's field values: same size and sha256, so byte-identical to the run's output; written in the workspace, not exported from the page"},
+ "focused_checks": {"at_utc": "2026-12-10T16:48:55Z",
+  "ids": {"static": {"count": 177, "duplicates": []}, "live_after_c8_and_solar": {"count": 196, "duplicates": []}},
+  "c8_whole_day": {"state": "ready", "load_ms": 761, "status": "Loaded: NOAA’s published levels for every minute of 15 November 2020 at NRS11 (HMD v3). Not the recording.", "canvas": true, "recording_collapsed": true, "v2_aria_pressed": "true"},
+  "solar_after_c8": {"state": "ready", "status": "Loaded: four hours of GOES-18 X-ray measurements around the X5.1 flare of 11 November 2025"},
+  "c8_after_solar": "ready",
+  "switch_back_to_recording": {"c8": "idle", "c8_status": "Stopped: you switched view.", "recording_visible": true, "solar": "ready"},
+  "compressed_transfer_c8_first_use": {"signals-soundscape.js": {"body": 14964, "encoded": 6456, "transfer": 6756}, "nrs11-20201115-hmd-day-r160.bin": {"body": 230400, "encoded": 144420, "transfer": 144720}, "nrs11-20201115-hmd-clip-vs-day.json": {"body": 17723, "encoded": 5032, "transfer": 5332}, "encoded_total": 155908, "note": "Chromium resource timing in the browser pane; environment- and CDN-specific; not pinned"}}
+}

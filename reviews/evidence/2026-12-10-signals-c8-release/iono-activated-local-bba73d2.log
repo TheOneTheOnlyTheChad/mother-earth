@@ -1,0 +1,5 @@
+# signals-iono-activated, local mode (private inputs staged from the Mac), RC head bba73d27679f3f3384dbd56732e3358b37b79845, CANDIDATE_BASE be06388; run by Claude 2026-12-10 18:08:22 SAST
+check-activated: {"activated": true, "blobs_scanned": 7461, "archive_members": 3508, "forbidden_sha256": 8, "images_pixel_compared": 0, "forbid_pixel_refs": 2, "permit_pixels": true, "private_text_files": 5, "private_markers": 78, "pre_existing_in_base": {"REGISTER.md": 1, "reviews/2026-12-06-signals-ionosphere-assessment-review-gpt.md": 8, "reviews/evidence/2026-11-28-moon-lend-review-logs.tgz!moon-lend-rc/files/REGISTER.md": 1, "reviews/evidence/2026-12-05-signals-gw-rc-review-gpt/SIGNALS-GW-RC-REVIEW-EVIDENCE-2026-12-05.zip!REGISTER.md": 1, "reviews/evidence/2026-12-05-signals-gw-rc-final-recheck-gpt/SIGNAL
+measured: module 6189 image 19256 first open 25445 static growth 13689 base be06388 (local private checks)
+signals-iono-activated: 56 passed, 0 failed
+exit 0

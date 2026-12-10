@@ -1,0 +1,143 @@
+{
+ "revs": [
+  "bba73d27679f3f3384dbd56732e3358b37b79845",
+  "origin/signals-c8-ui",
+  "origin/signals-c8-assessment",
+  "^origin/main"
+ ],
+ "commits": 6,
+ "blobs": 70,
+ "archives_expanded": 4,
+ "archive_members": 12,
+ "unreadable_members": [],
+ "values": {
+  "email": 6,
+  "address": 6,
+  "uuid": 9,
+  "name": 6,
+  "phone": 6
+ },
+ "surnames": 6,
+ "given_name_words": 6,
+ "per_surname_index": {
+  "0": {
+   "objects": 0,
+   "person_linked": 0
+  },
+  "1": {
+   "objects": 0,
+   "person_linked": 0
+  },
+  "2": {
+   "objects": 5,
+   "person_linked": 0
+  },
+  "3": {
+   "objects": 0,
+   "person_linked": 0
+  },
+  "4": {
+   "objects": 0,
+   "person_linked": 0
+  },
+  "5": {
+   "objects": 0,
+   "person_linked": 0
+  }
+ },
+ "hits": [
+  {
+   "object": "d33b1c29d8ac86d8d2af9f9e4a7fc792e1c215c0",
+   "where": "STATUS.md",
+   "kind": "surname #2",
+   "introduced_in": [
+    "bba73d27679f3f3384dbd56732e3358b37b79845"
+   ],
+   "refs_containing": [
+    "c8clean/rc-records"
+   ]
+  },
+  {
+   "object": "937e7aef425cad214af918bff279d78133bdacb8",
+   "where": "STATUS.md",
+   "kind": "surname #2",
+   "introduced_in": [
+    "bba73d27679f3f3384dbd56732e3358b37b79845",
+    "7c0c07e4c3b94678cd746c41a584ce3870e50ec6",
+    "7da093b4f6a3c0cd5e425cd397396dee77886c3f",
+    "b76bd592d07254d4dcf296e9202cf5ea8d82fb85"
+   ],
+   "refs_containing": [
+    "c8clean/rc-records",
+    "c8clean/signals-c8-rc",
+    "c8clean/signals-c8-ui",
+    "origin/signals-c8-rc",
+    "origin/signals-c8-ui",
+    "signals-c8-rc",
+    "signals-c8-ui"
+   ]
+  },
+  {
+   "object": "a7cbff64925f735e71c1802ce1f085bc896c8a22",
+   "where": "STATUS.md",
+   "kind": "surname #2",
+   "introduced_in": [
+    "7da093b4f6a3c0cd5e425cd397396dee77886c3f",
+    "b76bd592d07254d4dcf296e9202cf5ea8d82fb85",
+    "be35ee2b7e676da064d695fb77d8b57d50cb89df",
+    "101e995c13eaba6a9f5eb450e42062d45fb83bac"
+   ],
+   "refs_containing": [
+    "c8clean/rc-records",
+    "c8clean/signals-c8-rc",
+    "c8clean/signals-c8-ui",
+    "origin/signals-c8-rc",
+    "origin/signals-c8-ui",
+    "signals-c8-rc",
+    "signals-c8-ui"
+   ]
+  },
+  {
+   "object": "460c1b9ee159a4e7d2b6206c12af4e2670811981",
+   "where": "STATUS.md",
+   "kind": "surname #2",
+   "introduced_in": [
+    "be35ee2b7e676da064d695fb77d8b57d50cb89df",
+    "101e995c13eaba6a9f5eb450e42062d45fb83bac",
+    "0d319d3aa2392b42b67d6c1fbab4793e49277ed2"
+   ],
+   "refs_containing": [
+    "c8clean/rc-records",
+    "c8clean/signals-c8-rc",
+    "c8clean/signals-c8-ui",
+    "origin/signals-c8-assessment",
+    "origin/signals-c8-rc",
+    "origin/signals-c8-ui",
+    "signals-c8-assessment",
+    "signals-c8-rc",
+    "signals-c8-ui"
+   ]
+  },
+  {
+   "object": "0eb420efe104833ad7f1d31add39af54ef03e287",
+   "where": "STATUS.md",
+   "kind": "surname #2",
+   "introduced_in": [
+    "0d319d3aa2392b42b67d6c1fbab4793e49277ed2",
+    "1c28bf12d2b0da15d5fab978d97f3f715cddba38"
+   ],
+   "refs_containing": [
+    "c8clean/rc-records",
+    "c8clean/signals-c8-rc",
+    "c8clean/signals-c8-ui",
+    "origin/signals-c8-assessment",
+    "origin/signals-c8-rc",
+    "origin/signals-c8-ui",
+    "signals-c8-assessment",
+    "signals-c8-rc",
+    "signals-c8-ui"
+   ]
+  }
+ ],
+ "given_name_word_hits_count_only": 1
+}

@@ -4,6 +4,17 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 10 Dec 2026
 
+## 10 Dec (see commit time) — **C8 RELEASED** (merge `0154dae`; live 172/172; no hub deployment)
+- **Chad's Approve line:** "Approve: File the included REGISTER changes, merge signals-c8-rc at bba73d27679f3f3384dbd56732e3358b37b79845 into main, and release the page changes through GitHub Pages. No hub deployment. Verify the deployed site using the pinned 172-file verifier and report the results." No GPT RC review was on file. GPT's preview r1 recheck PASS covers the released served bytes.
+- **Merge** `0154daeb2225e8addeaca1312843aeafcd04ee0e` (parents `be06388`, `bba73d27`), pushed 18:43:17 SAST. Its tree equals the RC head's. The manifest check on the merge export: equal, 172. Pages #1388 Active and Deployed, read between 18:46:28 and 18:47:10.
+- **Live** (browser pane):
+  - pins equal: manifest `a896f022…3213`, verifier `1aa08b85…668e`;
+  - pinned verifier run unchanged: **`manifest_ok` true, 172/172** (18:47:16–18:48:12);
+  - the raw report was kept, byte-identical by sha256 `22ab604b…18d2`.
+- **Focused checks:** no duplicate ids (177 static, 196 live); C8 whole day `ready` in 761 ms; solar `ready` after C8; switching back stops C8 and shows the recording. Compressed first-use transfer: 155,908 B encoded.
+- **REGISTER:** the C8 entry is now live. **In force:** the C8 manifest and verifier; C3's are history. Rollback: `git revert -m 1 0154dae` on Chad's authority.
+- **Record** `reviews/2026-12-10-signals-c8-release-record.md`; evidence `reviews/evidence/2026-12-10-signals-c8-release/`. Plan rev 1.46, checklist rev 142, START-HERE. Close-out on Chad's word.
+
 ## 10 Dec (see commit time) — **C8 release candidate (clean history) for GPT's RC review** (`signals-c8-rc`; no merge, REGISTER filing on main or deployment)
 - **GPT's focused recheck of preview r1 (`b76bd592`): functional PASS**, filed unchanged: `reviews/2026-12-10-signals-c8-preview-r1-recheck-gpt.md` (sha256 `9b88ab799efa2ad142d015876fd68634c11cd0e64e1c5147efbb71a2e6e446fd`) and its zip (`743ade27afdf964515940d7d5173ab03bb83709aee3f9fd93adbdfd80edfd76f`), both equal to GPT's originals.
 - **Chad:** "I accept C8’s static HTML-growth cap of 4,600 B against frozen base be06388. All other caps remain unchanged … prepare the exact release candidate with Sources/REGISTER changes, manifest, pinned verifier and required private-material checks."
