@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 10 Dec 2026
 
+## 10 Dec (see commit time) — **C3 close-out: final figures** (records only; 0/168 served paths changed)
+- Close-out commit `b349079bb7f33a63a57590b363be8417e0aed0b2` (commit time 11:12:22 SAST); this entry is the last close-out commit after it (full sha in the close-out reply).
+- **Project after:** 8 documents, knowledge 49,046 of 2,000,000 (before: 10, 58,020). All 8 equal to their Git sources at `b349079`: four unchanged documents by sha256 through the read-only mount; START-HERE, plan, checklist and HANDOVER-CURRENT by the version the Project tool returned on write (it equals the content sha256).
+- **Mac mirror** at `b349079`: 13 files copied, 7 differing earlier copies preserved in `_sync-preserved/2026-12-10-c3-closeout/`; the 9 governing documents plus every changed file (17) checked equal by sha256. Own transfer files removed from `_to_delete/` (604,990 B); `_to_delete/` again holds only `lean-sync-2026-12-10.zip` and `.DS_Store` for Chad. This STATUS file is then copied once more (preserve-first).
+- **Disclosure:** clearing `/tmp` in the container also removed `/tmp/code-sign`, the session's commit-signing helper, so the first close-out commit failed (nothing was committed). Claude restored it as a link to the environment's own helper (`/root/.claude/environment-manager/code-sign`); signing stayed on and both commits were made through it. Future cleanups should leave `/tmp/code-sign` alone.
+
 ## 10 Dec (see commit time) — **C3 CLOSED OUT** (records, branches and cleanup only; 0/168 served paths changed)
 - GPT's post-release evidence check **PASS**, filed unchanged (`reviews/2026-12-10-signals-c3-postrelease-evidence-check-gpt.md`, sha256 `0687c46f…a5d9`).
 - Run 2's raw live report recovered from the open page, byte-identical by hash (35,433 B, `bdff87db…9018`); run 1's raw report was not kept. No new live run (Chad: reuse the attributed PASS).
