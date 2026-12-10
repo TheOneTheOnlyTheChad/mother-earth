@@ -64,7 +64,31 @@ All of these after the release are docs only. The close-out records commits foll
 
 ## 3. Final live verification (after the records build settled)
 
-*Filled in by the commit that follows the close-out records; see §3a.*
+### 3a. Result (Claude, 10 Dec; built-in browser pane, desktop app Chromium)
+
+- **Records build settled:** close-out records commit `fd5aacd`, Pages deployment `8429842090`, in progress at 05:09:56 and **success at 05:10:14 SAST**. Served paths changed versus `5d5d293`: 0 of 165.
+- **Pins first (05:10:35 SAST, `cache:'no-store'`):**
+  - manifest: HTTP 200, 27,336 B, sha256 `e199a154…f667`, equal to the pin;
+  - verifier: HTTP 200, 20,949 B, sha256 `7f9af5b6…b3e1`, equal to the pin.
+- **One final unchanged pinned run, detached:** candidate `6678f0f969044057966364ab811f029104c8a4a8`, **`manifest_ok` true, checked 165, ok 165, bad [], 05:10:35–05:11:27 SAST. PASS.** No pin was regenerated.
+- **Bounded settled-page C2 smoke** (05:12:31–05:12:52 SAST, real page reload, §2 opened):
+  - OLI switch `#sf-oli` unchecked, with 0 overlay requests;
+  - switched on: 2 requests (module and band file), and the readout ready within 250 ms of the first poll;
+  - B7 reads "Kaolinite CM9: band value 0.40712 ± 0.00196; curve at the USGS centre about 0.30127";
+  - 7 band buttons;
+  - B5 selected: no kaolinite band value, and the readout says 95.3 % of the band falls on measured channels;
+  - static table: 7 rows, with the B5 "withheld … (USGS publishes 0.79111; its gap handling is not documented)" cell.
+- **Scope:**
+  - Chromium only;
+  - not Safari/iPhone, a screen reader, real bfcache, a slow network or performance;
+  - leave/reopen and off/on were not repeated here; the release-time focused checks are reused (release record §3).
+- **Evidence kinds:**
+  - **Fresh:** this run and smoke.
+  - **Reused, attributed:** Claude's 9 Dec release run and focused checks; the private-input 56/56 at `05ef230`.
+  - **Independent:** GPT's 10 Dec brief DOM/UI smoke.
+  - **Composed:** Animals 315/0.
+- **After this records commit:** one more docs-only deployment follows. It changes no served path; its pins and Project figures are in STATUS.
+
 
 ## 4. Branches
 

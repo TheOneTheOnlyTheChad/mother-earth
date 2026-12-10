@@ -12,7 +12,7 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
   - Downloads: 1 verified duplicate deleted.
   - Container: about 936 MB of scratch removed.
   - Project: 4 superseded docs removed. The local C2 branches were pruned.
-- Final live run and Project figures: close-out §3a.
+- **Final live run (Claude): after records build `8429842090` (success 05:10:14 SAST), pins equal, pinned verifier `manifest_ok` true, 165/165, 05:10:35–05:11:27 SAST; settled-page C2 smoke PASS (05:12:52).** Close-out §3a.
 
 ## 10 Dec (see commit time) — **SIGNALS C2: GPT release review PASS, no rollback; docs reconciled; C2 closed out.** **Animals/ATAP: Chad replied to Taryn on 10 Dec, 04:42 SAST.** (page: none; records only)
 - GPT's review is filed unchanged (`b04c7af6…13b8`, zip `d17d2557…26b9`). Plan rev 1.29 makes the C2 pins in-force, records the released deliverable, removes stale C2 wording and records the activation as 56/56 at `05ef230`. Release record addendum §7; checklist rev 126.
