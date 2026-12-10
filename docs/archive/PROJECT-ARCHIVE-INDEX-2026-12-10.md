@@ -31,11 +31,11 @@ Rev 1, 10 Dec 2026 · Claude. Every one of the 471 documents in the Mother Earth
 | 23 | `claude/concepts/ANIMALS-QUALITY-RULE-FKW-98364.md` | 11,801 | git-main | `docs/concepts/ANIMALS-QUALITY-RULE-FKW-98364.md` |
 | 24 | `claude/concepts/ANIMALS-QUALITY-RULE-WHITE-SHARKS.md` | 14,249 | git-main | `docs/concepts/ANIMALS-QUALITY-RULE-WHITE-SHARKS.md` |
 | 25 | `claude/concepts/ANIMALS-RELEASE-ASSESSMENT.md` | 9,726 | git-main | `docs/concepts/ANIMALS-RELEASE-ASSESSMENT.md` |
-| 26 | `claude/concepts/ANIMALS-SATELLITE-PROPOSAL.md` | 5,864 | git-history | `726fbbae:docs/concepts/ANIMALS-SATELLITE-PROPOSAL.md` |
+| 26 | `claude/concepts/ANIMALS-SATELLITE-PROPOSAL.md` | 5,864 | git-history | `85f023d0:docs/concepts/ANIMALS-SATELLITE-PROPOSAL.md` (commit on main's history) |
 | 27 | `claude/concepts/ANIMALS-SPEC-COVERAGE-2026-11-20.md` | 2,806 | git-main | `docs/concepts/ANIMALS-SPEC-COVERAGE-2026-11-20.md` |
 | 28 | `claude/concepts/BARE-EARTH-LAYERS-PROPOSAL.md` | 8,121 | git-main | `docs/concepts/BARE-EARTH-LAYERS-PROPOSAL.md` |
 | 29 | `claude/concepts/BUOY-TEMPERATURE-PROPOSAL.md` | 6,107 | git-main | `docs/concepts/BUOY-TEMPERATURE-PROPOSAL.md` |
-| 30 | `claude/concepts/CAPE-TOWN-PUBLIC-AIRCRAFT-PROPOSAL.md` | 18,290 | git-history | `3608a5c6:docs/concepts/CAPE-TOWN-PUBLIC-AIRCRAFT-PROPOSAL.md` |
+| 30 | `claude/concepts/CAPE-TOWN-PUBLIC-AIRCRAFT-PROPOSAL.md` | 18,290 | archived | `docs/archive/project-2026-12-10/concepts/CAPE-TOWN-PUBLIC-AIRCRAFT-PROPOSAL.md` (also `3608a5c6:docs/concepts/CAPE-TOWN-PUBLIC-AIRCRAFT-PROPOSAL.md` on a kept branch) |
 | 31 | `claude/concepts/CONTROL-CENTRE-USABILITY-BRIEF.md` | 11,120 | git-main | `docs/concepts/CONTROL-CENTRE-USABILITY-BRIEF.md` |
 | 32 | `claude/concepts/DUST-RGB-LAYER-PROPOSAL.md` | 28,702 | git-main | `docs/concepts/DUST-RGB-LAYER-PROPOSAL.md` |
 | 33 | `claude/concepts/EARTH-FROM-SPACE-BRIEF.md` | 4,694 | git-main | `docs/concepts/EARTH-FROM-SPACE-BRIEF.md` |
@@ -129,8 +129,8 @@ Rev 1, 10 Dec 2026 · Claude. Every one of the 471 documents in the Mother Earth
 | 121 | `claude/concepts/WITHHELD-LINE-QUAKES-SHIPS-PROPOSAL.md` | 5,183 | git-main | `docs/concepts/WITHHELD-LINE-QUAKES-SHIPS-PROPOSAL.md` |
 | 122 | `claude/research/ANIMALS-BIRD-JOURNEY.md` | 15,961 | git-main | `docs/research/animals-source-audit/BIRD-JOURNEY.md` |
 | 123 | `claude/research/ANIMALS-CORRIDOR-USGS.md` | 16,241 | git-main | `docs/research/animals-source-audit/CORRIDOR-USGS.md` |
-| 124 | `claude/research/ANIMALS-ENQUIRIES-EXPANSION.md` | 2,570 | git-history | `1b335e46:docs/research/animals-source-audit/ENQUIRIES-EXPANSION.md` |
-| 125 | `claude/research/ANIMALS-ENQUIRIES.md` | 4,670 | git-history | `419ccb44:docs/research/animals-source-audit/ENQUIRIES-ANIMALS.md` |
+| 124 | `claude/research/ANIMALS-ENQUIRIES-EXPANSION.md` | 2,570 | git-history | `d8034aab:docs/research/animals-source-audit/ENQUIRIES-EXPANSION.md` (commit on main's history) |
+| 125 | `claude/research/ANIMALS-ENQUIRIES.md` | 4,670 | git-history | `74941ffb:docs/research/animals-source-audit/ENQUIRIES-ANIMALS.md` (commit on main's history) |
 | 126 | `claude/research/ANIMALS-ENQUIRY-DRAFT-IWC.md` | 5,206 | git-main | `docs/research/animals-source-audit/ENQUIRY-DRAFT-IWC.md` |
 | 127 | `claude/research/ANIMALS-ENQUIRY-DRAFT-PENGUINS.md` | 5,158 | git-main | `docs/research/animals-source-audit/ENQUIRY-DRAFT-PENGUINS.md` |
 | 128 | `claude/research/ANIMALS-FKW-98364.md` | 8,995 | git-main | `docs/research/animals-source-audit/FALSE-KILLER-WHALE-98364.md` |
@@ -138,14 +138,14 @@ Rev 1, 10 Dec 2026 · Claude. Every one of the 471 documents in the Mother Earth
 | 130 | `claude/research/ANIMALS-PENGUIN-COUNTS.md` | 17,083 | git-main | `docs/research/animals-source-audit/PENGUIN-COUNTS.md` |
 | 131 | `claude/research/ANIMALS-SHARKS-DOLPHINS.md` | 21,438 | git-main | `docs/research/animals-source-audit/SHARKS-DOLPHINS.md` |
 | 132 | `claude/research/ANIMALS-SOURCE-AUDIT.md` | 17,264 | git-main | `docs/research/animals-source-audit/README.md` |
-| 133 | `claude/research/ANIMALS-WHALE-RECOVERY.md` | 12,728 | git-history | `4162a935:docs/research/animals-source-audit/WHALE-RECOVERY.md` |
+| 133 | `claude/research/ANIMALS-WHALE-RECOVERY.md` | 12,728 | git-history | `d8034aab:docs/research/animals-source-audit/WHALE-RECOVERY.md` (commit on main's history) |
 | 134 | `claude/research/ANIMALS-WHITE-SHARKS-SA.md` | 7,671 | git-main | `docs/research/animals-source-audit/WHITE-SHARKS-SA.md` |
 | 135 | `claude/research/DUST-LIVE-SOURCE-CHECK.md` | 11,663 | git-main | `docs/research/DUST-LIVE-SOURCE-CHECK.md` |
-| 136 | `claude/research/ENQUIRIES-2026-11.md` | 29,442 | git-history | `e0c9891e:docs/research/ENQUIRIES-2026-11.md` |
-| 137 | `claude/research/ENQUIRY-DRAFT-IUCN.md` | 8,338 | git-history | `831d720e:docs/research/animals-source-audit/ENQUIRY-DRAFT-IUCN.md` |
+| 136 | `claude/research/ENQUIRIES-2026-11.md` | 29,442 | git-history | `3071de77:docs/research/ENQUIRIES-2026-11.md` (commit on main's history) |
+| 137 | `claude/research/ENQUIRY-DRAFT-IUCN.md` | 8,338 | git-history | `3d04baec:docs/research/animals-source-audit/ENQUIRY-DRAFT-IUCN.md` (commit on main's history) |
 | 138 | `claude/research/FOLLOW-THE-DUST-SOURCE-CHECK.md` | 13,103 | git-main | `docs/research/FOLLOW-THE-DUST-SOURCE-CHECK.md` |
 | 139 | `claude/research/LOCKDOWN-FINDINGS-2026-11-12.md` | 17,590 | private-mac | Mac `research/lockdown/2026-11-12-claude/LOCKDOWN-FINDINGS-2026-11-12.md` |
-| 140 | `claude/research/MOON-LRO-SCIENCE-SAMPLES.md` | 17,901 | git-history | `9be23dd1:docs/research/moon-lro-science/SAMPLES.md` |
+| 140 | `claude/research/MOON-LRO-SCIENCE-SAMPLES.md` | 17,901 | git-history | `7a6e1881:docs/research/moon-lro-science/SAMPLES.md` (commit on main's history) |
 | 141 | `claude/research/OCEAN-HEAT-SOURCE-CHECK.md` | 8,627 | git-main | `docs/research/OCEAN-HEAT-SOURCE-CHECK.md` |
 | 142 | `claude/research/P0-ARTS-RELEASE-PROPOSAL.md` | 20,818 | git-main | `docs/research/P0-ARTS-RELEASE-PROPOSAL.md` |
 | 143 | `claude/research/P0-CHECKPOINT.md` | 16,860 | git-main | `docs/research/P0-CHECKPOINT.md` |
@@ -190,7 +190,7 @@ Rev 1, 10 Dec 2026 · Claude. Every one of the 471 documents in the Mother Earth
 | 182 | `claude/reviews/2026-11-09-arts-met-rc.md` | 14,476 | git-main | `reviews/2026-11-09-arts-met-rc.md` |
 | 183 | `claude/reviews/2026-11-09-arts-r2-billing-check.md` | 11,116 | git-main | `reviews/2026-11-09-arts-r2-billing-check.md` |
 | 184 | `claude/reviews/2026-11-09-timeline-rc.md` | 24,866 | git-main | `reviews/2026-11-09-timeline-rc.md` |
-| 185 | `claude/reviews/2026-11-10-buoy-temp-rc.md` | 8,208 | git-history | `52fa1eb5:reviews/2026-11-10-buoy-temp-rc.md` |
+| 185 | `claude/reviews/2026-11-10-buoy-temp-rc.md` | 8,208 | git-history | `0e08fa8b:reviews/2026-11-10-buoy-temp-rc.md` (commit on main's history) |
 | 186 | `claude/reviews/2026-11-10-ocean-heat-rc.md` | 25,089 | git-main | `reviews/2026-11-10-ocean-heat-rc.md` |
 | 187 | `claude/reviews/2026-11-10-sky-rc.md` | 25,663 | git-main | `reviews/2026-11-10-sky-rc.md` |
 | 188 | `claude/reviews/2026-11-10-sky-zoom-rc.md` | 12,211 | git-main | `reviews/2026-11-10-sky-zoom-rc.md` |
@@ -212,7 +212,7 @@ Rev 1, 10 Dec 2026 · Claude. Every one of the 471 documents in the Mother Earth
 | 204 | `claude/reviews/2026-11-13-nav-tabs-rc-r2.md` | 2,005 | git-main | `reviews/2026-11-13-nav-tabs-rc-r2.md` |
 | 205 | `claude/reviews/2026-11-13-skycraft-rc-r3.md` | 4,006 | git-main | `reviews/2026-11-13-skycraft-rc-r3.md` |
 | 206 | `claude/reviews/2026-11-13-skycraft-rc.md` | 10,225 | git-main | `reviews/2026-11-13-skycraft-rc.md` |
-| 207 | `claude/reviews/2026-11-13-skycraft-smoke.md` | 8,322 | git-history | `88ba8127:reviews/2026-11-13-skycraft-smoke.md` |
+| 207 | `claude/reviews/2026-11-13-skycraft-smoke.md` | 8,322 | git-history | `56802008:reviews/2026-11-13-skycraft-smoke.md` (commit on main's history) |
 | 208 | `claude/reviews/2026-11-14-moon-globe-fix.md` | 3,498 | git-main | `reviews/2026-11-14-moon-globe-fix.md` |
 | 209 | `claude/reviews/2026-11-14-moon-lro-path-proposal-review.md` | 7,822 | git-main | `reviews/2026-11-14-moon-lro-path-proposal-review.md` |
 | 210 | `claude/reviews/2026-11-14-moon-lro-path-rc.md` | 12,981 | git-main | `reviews/2026-11-14-moon-lro-path-rc.md` |
@@ -228,18 +228,18 @@ Rev 1, 10 Dec 2026 · Claude. Every one of the 471 documents in the Mother Earth
 | 220 | `claude/reviews/2026-11-15-hub-place-down-rc.md` | 6,363 | git-main | `reviews/2026-11-15-hub-place-down-rc.md` |
 | 221 | `claude/reviews/2026-11-15-legend-active-rc.md` | 8,241 | git-main | `reviews/2026-11-15-legend-active-rc.md` |
 | 222 | `claude/reviews/2026-11-15-moon-lit-rc.md` | 15,752 | git-main | `reviews/2026-11-15-moon-lit-rc.md` |
-| 223 | `claude/reviews/2026-11-15-moon-lit-register-draft.md` | 6,566 | git-history | `fb9caa72:reviews/2026-11-15-moon-lit-register-draft.md` |
+| 223 | `claude/reviews/2026-11-15-moon-lit-register-draft.md` | 6,566 | git-history | `4853308a:reviews/2026-11-15-moon-lit-register-draft.md` (commit on main's history) |
 | 224 | `claude/reviews/2026-11-15-night-lights-rc.md` | 32,517 | git-main | `reviews/2026-11-15-night-lights-rc.md` |
 | 225 | `claude/reviews/2026-11-15-night-lights-register-draft.md` | 4,514 | git-main | `reviews/2026-11-15-night-lights-register-draft.md` |
-| 226 | `claude/reviews/2026-11-15-optional-layers-status-rc.md` | 5,894 | git-history | `02297725:reviews/2026-11-15-optional-layers-status-rc.md` |
+| 226 | `claude/reviews/2026-11-15-optional-layers-status-rc.md` | 5,894 | git-history | `1a659dbb:reviews/2026-11-15-optional-layers-status-rc.md` (commit on main's history) |
 | 227 | `claude/reviews/2026-11-15-quakes-ships-status-rc.md` | 4,790 | git-main | `reviews/2026-11-15-quakes-ships-status-rc.md` |
-| 228 | `claude/reviews/2026-11-15-widths-preview-rc.md` | 6,816 | git-history | `2b20b0ae:reviews/2026-11-15-widths-preview-rc.md` |
+| 228 | `claude/reviews/2026-11-15-widths-preview-rc.md` | 6,816 | archived | `docs/archive/project-2026-12-10/reviews/2026-11-15-widths-preview-rc.md` (also `94180e22:reviews/2026-11-15-widths-preview-rc.md` on a kept branch) |
 | 229 | `claude/reviews/2026-11-16-night-lights-label-rc.md` | 19,901 | git-main | `reviews/2026-11-16-night-lights-label-rc.md` |
 | 230 | `claude/reviews/2026-11-20-animals-audit-a-gpt-review.md` | 6,495 | git-main | `reviews/2026-11-20-animals-audit-a-gpt-review.md` |
 | 231 | `claude/reviews/2026-11-20-animals-audit-b-gpt-review.md` | 6,537 | git-main | `reviews/2026-11-20-animals-audit-b-gpt-review.md` |
 | 232 | `claude/reviews/2026-11-20-animals-audits-c-d-closure-gpt-review.md` | 6,609 | git-main | `reviews/2026-11-20-animals-audits-c-d-closure-gpt-review.md` |
 | 233 | `claude/reviews/2026-11-20-animals-audits-c-d-gpt-review.md` | 10,919 | git-main | `reviews/2026-11-20-animals-audits-c-d-gpt-review.md` |
-| 234 | `claude/reviews/2026-11-20-animals-bird-build-proposal-gpt-review.md` | 9,655 | git-history | `9e18ac9e:reviews/2026-11-20-animals-bird-build-proposal-gpt-review.md` |
+| 234 | `claude/reviews/2026-11-20-animals-bird-build-proposal-gpt-review.md` | 9,655 | git-history | `206ecf06:reviews/2026-11-20-animals-bird-build-proposal-gpt-review.md` (commit on main's history) |
 | 235 | `claude/reviews/2026-11-20-animals-bird-build-proposal-rev2-gpt-review.md` | 7,218 | git-main | `reviews/2026-11-20-animals-bird-build-proposal-rev2-gpt-review.md` |
 | 236 | `claude/reviews/2026-11-20-animals-expansion-rev2-gpt-review.md` | 8,390 | git-main | `reviews/2026-11-20-animals-expansion-rev2-gpt-review.md` |
 | 237 | `claude/reviews/2026-11-20-animals-expansion-round1-gpt-brief.md` | 21,630 | git-main | `reviews/2026-11-20-animals-expansion-round1-gpt-brief.md` |
@@ -279,14 +279,14 @@ Rev 1, 10 Dec 2026 · Claude. Every one of the 471 documents in the Mother Earth
 | 271 | `claude/reviews/2026-11-21-earth-from-space-stage-b-candidate-r2-gpt-review.md` | 1,333 | git-main | `reviews/2026-11-21-earth-from-space-stage-b-candidate-r2-gpt-review.md` |
 | 272 | `claude/reviews/2026-11-21-earth-from-space-stage-b-candidate-r2.md` | 5,630 | git-main | `reviews/2026-11-21-earth-from-space-stage-b-candidate-r2.md` |
 | 273 | `claude/reviews/2026-11-21-earth-from-space-stage-b-proposal-gpt-review.md` | 3,184 | git-main | `reviews/2026-11-21-earth-from-space-stage-b-proposal-gpt-review.md` |
-| 274 | `claude/reviews/2026-11-21-earth-from-space-stage-b-result.md` | 6,401 | git-history | `e032615c:reviews/2026-11-21-earth-from-space-stage-b-result.md` |
-| 275 | `claude/reviews/2026-11-22-animals-assessment-evidence.md` | 9,210 | git-history | `781d72a1:reviews/2026-11-22-animals-assessment-evidence.md` |
-| 276 | `claude/reviews/2026-11-22-animals-assessment-rc.md` | 11,651 | git-history | `10d8d97a:reviews/2026-11-22-animals-assessment-rc.md` |
+| 274 | `claude/reviews/2026-11-21-earth-from-space-stage-b-result.md` | 6,401 | archived | `docs/archive/project-2026-12-10/reviews/2026-11-21-earth-from-space-stage-b-result.md` (also `fabf81c8:reviews/2026-11-21-earth-from-space-stage-b-result.md` on a kept branch) |
+| 275 | `claude/reviews/2026-11-22-animals-assessment-evidence.md` | 9,210 | git-history | `9a3924fc:reviews/2026-11-22-animals-assessment-evidence.md` (commit on main's history) |
+| 276 | `claude/reviews/2026-11-22-animals-assessment-rc.md` | 11,651 | git-history | `47f70308:reviews/2026-11-22-animals-assessment-rc.md` (commit on main's history) |
 | 277 | `claude/reviews/2026-11-22-animals-corridor-cost-mac-confirmation.md` | 6,724 | git-main | `reviews/2026-11-22-animals-corridor-cost-mac-confirmation.md` |
 | 278 | `claude/reviews/2026-11-22-animals-corridor-cost-r2-gpt-closure.md` | 2,568 | git-main | `reviews/2026-11-22-animals-corridor-cost-r2-gpt-closure.md` |
 | 279 | `claude/reviews/2026-11-22-animals-corridor-live-gpt-smoke.md` | 1,647 | git-main | `reviews/2026-11-22-animals-corridor-live-gpt-smoke.md` |
 | 280 | `claude/reviews/2026-11-22-animals-satellite-proof.md` | 5,742 | git-main | `reviews/2026-11-22-animals-satellite-proof.md` |
-| 281 | `claude/reviews/2026-11-22-animals-satellite-rc-followup.md` | 7,295 | git-history | `45c053eb:reviews/2026-11-22-animals-satellite-rc-followup.md` |
+| 281 | `claude/reviews/2026-11-22-animals-satellite-rc-followup.md` | 7,295 | git-history | `226f6f4b:reviews/2026-11-22-animals-satellite-rc-followup.md` (commit on main's history) |
 | 282 | `claude/reviews/2026-11-22-animals-satellite-rc.md` | 13,141 | git-main | `reviews/2026-11-22-animals-satellite-rc.md` |
 | 283 | `claude/reviews/2026-11-22-earth-from-space-0.6.22-candidate-gpt-review.md` | 12,454 | git-main | `reviews/2026-11-22-earth-from-space-0.6.22-candidate-gpt-review.md` |
 | 284 | `claude/reviews/2026-11-22-earth-from-space-0.6.22-candidate.md` | 15,793 | git-main | `reviews/2026-11-22-earth-from-space-0.6.22-candidate.md` |
@@ -301,7 +301,7 @@ Rev 1, 10 Dec 2026 · Claude. Every one of the 471 documents in the Mother Earth
 | 293 | `claude/reviews/2026-11-22-earth-from-space-stage-c-c1-finding.md` | 8,232 | git-main | `reviews/2026-11-22-earth-from-space-stage-c-c1-finding.md` |
 | 294 | `claude/reviews/2026-11-22-earth-from-space-stage-c-result-gpt-review.md` | 1,229 | git-main | `reviews/2026-11-22-earth-from-space-stage-c-result-gpt-review.md` |
 | 295 | `claude/reviews/2026-11-22-earth-from-space-stage-c-result.md` | 13,661 | git-main | `reviews/2026-11-22-earth-from-space-stage-c-result.md` |
-| 296 | `claude/reviews/2026-11-22-earth-from-space-stage-c-runbook.md` | 15,988 | git-history | `bd335df7:reviews/2026-11-22-earth-from-space-stage-c-runbook.md` |
+| 296 | `claude/reviews/2026-11-22-earth-from-space-stage-c-runbook.md` | 15,988 | git-history | `7a90d5d7:reviews/2026-11-22-earth-from-space-stage-c-runbook.md` (commit on main's history) |
 | 297 | `claude/reviews/2026-11-22-earth-from-space-storage-to-release-proposal-gpt-review.md` | 6,707 | git-main | `reviews/2026-11-22-earth-from-space-storage-to-release-proposal-gpt-review.md` |
 | 298 | `claude/reviews/2026-11-22-earth-from-space-storage-to-release-proposal-rev2-gpt-review.md` | 5,883 | git-main | `reviews/2026-11-22-earth-from-space-storage-to-release-proposal-rev2-gpt-review.md` |
 | 299 | `claude/reviews/2026-11-22-earth-from-space-storage-to-release-proposal-rev2.1-gpt-closure.md` | 5,801 | git-main | `reviews/2026-11-22-earth-from-space-storage-to-release-proposal-rev2.1-gpt-closure.md` |
@@ -309,7 +309,7 @@ Rev 1, 10 Dec 2026 · Claude. Every one of the 471 documents in the Mother Earth
 | 301 | `claude/reviews/2026-11-23-earth-from-space-0.6.23-candidate-gpt-review.md` | 6,549 | git-main | `reviews/2026-11-23-earth-from-space-0.6.23-candidate-gpt-review.md` |
 | 302 | `claude/reviews/2026-11-23-earth-from-space-0.6.23-candidate.md` | 16,873 | git-main | `reviews/2026-11-23-earth-from-space-0.6.23-candidate.md` |
 | 303 | `claude/reviews/2026-11-23-earth-from-space-0.6.24-candidate.md` | 11,764 | git-main | `reviews/2026-11-23-earth-from-space-0.6.24-candidate.md` |
-| 304 | `claude/reviews/2026-11-23-earth-from-space-alert-test-plan.md` | 17,278 | git-history | `817fa359:reviews/2026-11-23-earth-from-space-alert-test-plan.md` |
+| 304 | `claude/reviews/2026-11-23-earth-from-space-alert-test-plan.md` | 17,278 | git-history | `6dcda3c0:reviews/2026-11-23-earth-from-space-alert-test-plan.md` (commit on main's history) |
 | 305 | `claude/reviews/2026-11-23-earth-from-space-handover-2.md` | 9,156 | git-main | `reviews/2026-11-23-earth-from-space-handover-2.md` |
 | 306 | `claude/reviews/2026-11-23-earth-from-space-independent-monitoring-proposal-gpt-review.md` | 12,058 | git-main | `reviews/2026-11-23-earth-from-space-independent-monitoring-proposal-gpt-review.md` |
 | 307 | `claude/reviews/2026-11-23-earth-from-space-independent-monitoring-proposal-rev2-gpt-review.md` | 7,790 | git-main | `reviews/2026-11-23-earth-from-space-independent-monitoring-proposal-rev2-gpt-review.md` |
@@ -318,7 +318,7 @@ Rev 1, 10 Dec 2026 · Claude. Every one of the 471 documents in the Mother Earth
 | 310 | `claude/reviews/2026-11-23-earth-from-space-rehearsal-plan.md` | 16,523 | git-main | `reviews/2026-11-23-earth-from-space-rehearsal-plan.md` |
 | 311 | `claude/reviews/2026-11-23-earth-from-space-rehearsal-result-gpt-review.md` | 9,248 | git-main | `reviews/2026-11-23-earth-from-space-rehearsal-result-gpt-review.md` |
 | 312 | `claude/reviews/2026-11-23-earth-from-space-rehearsal-result.md` | 7,709 | git-main | `reviews/2026-11-23-earth-from-space-rehearsal-result.md` |
-| 313 | `claude/reviews/2026-11-23-earth-from-space-stage-d-runbook.md` | 17,043 | git-history | `817fa359:reviews/2026-11-23-earth-from-space-stage-d-runbook.md` |
+| 313 | `claude/reviews/2026-11-23-earth-from-space-stage-d-runbook.md` | 17,043 | git-history | `6dcda3c0:reviews/2026-11-23-earth-from-space-stage-d-runbook.md` (commit on main's history) |
 | 314 | `claude/reviews/2026-11-23-hub-to-main-candidate.md` | 23,870 | git-main | `reviews/2026-11-23-hub-to-main-candidate.md` |
 | 315 | `claude/reviews/2026-11-23-hub-to-main-plan-gpt-review.md` | 1,567 | git-main | `reviews/2026-11-23-hub-to-main-plan-gpt-review.md` |
 | 316 | `claude/reviews/2026-11-23-hub-to-main-plan.md` | 15,596 | git-main | `reviews/2026-11-23-hub-to-main-plan.md` |
@@ -339,7 +339,7 @@ Rev 1, 10 Dec 2026 · Claude. Every one of the 471 documents in the Mother Earth
 | 331 | `claude/reviews/2026-11-24-timeline-finds-rc-wheel-fix.md` | 6,412 | git-main | `reviews/2026-11-24-timeline-finds-rc-wheel-fix.md` |
 | 332 | `claude/reviews/2026-11-24-timeline-r4-release-candidate.md` | 15,091 | git-main | `reviews/2026-11-24-timeline-r4-release-candidate.md` |
 | 333 | `claude/reviews/2026-11-25-animals-journey-context-c1a-close-out.md` | 5,941 | git-main | `reviews/2026-11-25-animals-journey-context-c1a-close-out.md` |
-| 334 | `claude/reviews/2026-11-25-animals-journey-context-c1a-rc.md` | 10,228 | git-history | `fe2e4a48:reviews/2026-11-25-animals-journey-context-c1a-rc.md` |
+| 334 | `claude/reviews/2026-11-25-animals-journey-context-c1a-rc.md` | 10,228 | git-history | `814a1d62:reviews/2026-11-25-animals-journey-context-c1a-rc.md` (commit on main's history) |
 | 335 | `claude/reviews/2026-11-25-animals-journey-context-c1a-release-rc.md` | 8,370 | git-main | `reviews/2026-11-25-animals-journey-context-c1a-release-rc.md` |
 | 336 | `claude/reviews/2026-11-25-animals-journey-context-c1a-release.md` | 4,868 | git-main | `reviews/2026-11-25-animals-journey-context-c1a-release.md` |
 | 337 | `claude/reviews/2026-11-25-nature-context-handover.md` | 7,542 | git-main | `reviews/2026-11-25-nature-context-handover.md` |
@@ -356,7 +356,7 @@ Rev 1, 10 Dec 2026 · Claude. Every one of the 471 documents in the Mother Earth
 | 348 | `claude/reviews/2026-11-25-timeline-r4-live-smoke-gpt-review.md` | 6,858 | git-main | `reviews/2026-11-25-timeline-r4-live-smoke-gpt-review.md` |
 | 349 | `claude/reviews/2026-11-26-moon-diviner-first-band-trial-gpt-review.md` | 5,774 | git-main | `reviews/2026-11-26-moon-diviner-first-band-trial-gpt-review.md` |
 | 350 | `claude/reviews/2026-11-26-moon-diviner-first-band-trial.md` | 11,727 | git-main | `reviews/2026-11-26-moon-diviner-first-band-trial.md` |
-| 351 | `claude/reviews/2026-11-26-moon-diviner-global-report.md` | 14,568 | git-history | `34368ee0:reviews/2026-11-26-moon-diviner-global-report.md` |
+| 351 | `claude/reviews/2026-11-26-moon-diviner-global-report.md` | 14,568 | git-history | `47dc4f10:reviews/2026-11-26-moon-diviner-global-report.md` (commit on main's history) |
 | 352 | `claude/reviews/2026-11-26-moon-diviner-pane-job-v2-gpt-recheck.md` | 3,768 | git-main | `reviews/2026-11-26-moon-diviner-pane-job-v2-gpt-recheck.md` |
 | 353 | `claude/reviews/2026-11-26-moon-diviner-proposal-rev1-gpt-review.md` | 9,470 | git-main | `reviews/2026-11-26-moon-diviner-proposal-rev1-gpt-review.md` |
 | 354 | `claude/reviews/2026-11-26-moon-diviner-proposal-rev2-gpt-recheck.md` | 6,563 | git-main | `reviews/2026-11-26-moon-diviner-proposal-rev2-gpt-recheck.md` |
@@ -365,9 +365,9 @@ Rev 1, 10 Dec 2026 · Claude. Every one of the 471 documents in the Mother Earth
 | 357 | `claude/reviews/2026-11-26-moon-diviner-ui-rc-rev2.md` | 9,526 | git-main | `reviews/2026-11-26-moon-diviner-ui-rc-rev2.md` |
 | 358 | `claude/reviews/2026-11-26-moon-height-close-out.md` | 15,124 | archived | `docs/archive/project-2026-12-10/reviews/2026-11-26-moon-height-close-out.md` |
 | 359 | `claude/reviews/2026-11-26-moon-height-rc-gpt-review.md` | 6,343 | git-main | `reviews/2026-11-26-moon-height-rc-gpt-review.md` |
-| 360 | `claude/reviews/2026-11-26-moon-height-rc.md` | 10,485 | git-history | `6d355d2b:reviews/2026-11-26-moon-height-rc.md` |
+| 360 | `claude/reviews/2026-11-26-moon-height-rc.md` | 10,485 | git-history | `ebfcf44b:reviews/2026-11-26-moon-height-rc.md` (commit on main's history) |
 | 361 | `claude/reviews/2026-11-26-moon-height-release-rc-gpt-review.md` | 5,187 | git-main | `reviews/2026-11-26-moon-height-release-rc-gpt-review.md` |
-| 362 | `claude/reviews/2026-11-26-moon-height-release-rc.md` | 8,127 | git-history | `6d355d2b:reviews/2026-11-26-moon-height-release-rc.md` |
+| 362 | `claude/reviews/2026-11-26-moon-height-release-rc.md` | 8,127 | git-history | `afb42d52:reviews/2026-11-26-moon-height-release-rc.md` (commit on main's history) |
 | 363 | `claude/reviews/2026-11-26-moon-lro-proposal-rev1-gpt-review.md` | 5,146 | git-main | `reviews/2026-11-26-moon-lro-proposal-rev1-gpt-review.md` |
 | 364 | `claude/reviews/2026-11-26-moon-lro-proposal-rev2-gpt-recheck.md` | 2,786 | git-main | `reviews/2026-11-26-moon-lro-proposal-rev2-gpt-recheck.md` |
 | 365 | `claude/reviews/2026-11-26-moon-lroc-proposal-rev1-gpt-review.md` | 12,259 | git-main | `reviews/2026-11-26-moon-lroc-proposal-rev1-gpt-review.md` |
@@ -375,10 +375,10 @@ Rev 1, 10 Dec 2026 · Claude. Every one of the 471 documents in the Mother Earth
 | 367 | `claude/reviews/2026-11-26-moon-lroc-release-rc.md` | 15,387 | git-main | `reviews/2026-11-26-moon-lroc-release-rc.md` |
 | 368 | `claude/reviews/2026-11-26-moon-lroc-retention-frame-closure.md` | 5,749 | git-main | `reviews/2026-11-26-moon-lroc-retention-frame-closure.md` |
 | 369 | `claude/reviews/2026-11-26-moon-lroc-retention-frame-rev21-gpt-recheck.md` | 6,015 | git-main | `reviews/2026-11-26-moon-lroc-retention-frame-rev21-gpt-recheck.md` |
-| 370 | `claude/reviews/2026-11-26-moon-lroc-ui-rc.md` | 12,885 | git-history | `ef479e4b:reviews/2026-11-26-moon-lroc-ui-rc.md` |
+| 370 | `claude/reviews/2026-11-26-moon-lroc-ui-rc.md` | 12,885 | git-history | `a35a25b2:reviews/2026-11-26-moon-lroc-ui-rc.md` (commit on main's history) |
 | 371 | `claude/reviews/2026-11-27-moon-lroc-release-rc-gpt-review.md` | 6,236 | git-main | `reviews/2026-11-27-moon-lroc-release-rc-gpt-review.md` |
 | 372 | `claude/reviews/2026-11-27-moon-lroc-release.md` | 4,520 | git-main | `reviews/2026-11-27-moon-lroc-release.md` |
-| 373 | `claude/reviews/2026-11-28-moon-lamp-d6-registration.md` | 14,072 | git-history | `cc9445c3:reviews/2026-11-28-moon-lamp-d6-registration.md` |
+| 373 | `claude/reviews/2026-11-28-moon-lamp-d6-registration.md` | 14,072 | git-history | `6a33d1eb:reviews/2026-11-28-moon-lamp-d6-registration.md` (commit on main's history) |
 | 374 | `claude/reviews/2026-11-28-moon-lamp-proposal-rev1-gpt-review.md` | 12,867 | git-main | `reviews/2026-11-28-moon-lamp-proposal-rev1-gpt-review.md` |
 | 375 | `claude/reviews/2026-11-28-moon-lamp-proposal-rev2-gpt-recheck.md` | 8,227 | git-main | `reviews/2026-11-28-moon-lamp-proposal-rev2-gpt-recheck.md` |
 | 376 | `claude/reviews/2026-11-28-moon-lamp-release-rc.md` | 16,878 | git-main | `reviews/2026-11-28-moon-lamp-release-rc.md` |
@@ -388,7 +388,7 @@ Rev 1, 10 Dec 2026 · Claude. Every one of the 471 documents in the Mother Earth
 | 380 | `claude/reviews/2026-11-30-animals-assessment-release-checklist-draft.md` | 20,529 | git-main | `reviews/2026-11-30-animals-assessment-release-checklist-draft.md` |
 | 381 | `claude/reviews/2026-11-30-moon-lolapts-release-rc.md` | 17,016 | git-main | `reviews/2026-11-30-moon-lolapts-release-rc.md` |
 | 382 | `claude/reviews/2026-11-30-moon-lolapts-release.md` | 5,379 | git-main | `reviews/2026-11-30-moon-lolapts-release.md` |
-| 383 | `claude/reviews/2026-11-30-moon-lolapts-ui-fix.md` | 8,838 | git-history | `25436b97:reviews/2026-11-30-moon-lolapts-ui-fix.md` |
+| 383 | `claude/reviews/2026-11-30-moon-lolapts-ui-fix.md` | 8,838 | git-history | `4995c6d5:reviews/2026-11-30-moon-lolapts-ui-fix.md` (commit on main's history) |
 | 384 | `claude/reviews/2026-11-30-sun-release-record.md` | 5,971 | git-main | `reviews/2026-11-30-sun-release-record.md` |
 | 385 | `claude/reviews/2026-12-01-signals-release-rc-r1-recheck-gpt.md` | 4,644 | git-main | `reviews/2026-12-01-signals-release-rc-r1-recheck-gpt.md` |
 | 386 | `claude/reviews/2026-12-01-signals-release-rc-r1.md` | 5,573 | git-main | `reviews/2026-12-01-signals-release-rc-r1.md` |
@@ -464,7 +464,7 @@ Rev 1, 10 Dec 2026 · Claude. Every one of the 471 documents in the Mother Earth
 | 456 | `claude/reviews/2026-12-08-signals-overview-rc-final-review-gpt.md` | 7,003 | git-main | `reviews/2026-12-08-signals-overview-rc-final-review-gpt.md` |
 | 457 | `claude/reviews/2026-12-08-signals-overview-rc.md` | 6,529 | git-main | `reviews/2026-12-08-signals-overview-rc.md` |
 | 458 | `claude/reviews/2026-12-08-signals-overview-release-record.md` | 7,806 | git-main | `reviews/2026-12-08-signals-overview-release-record.md` |
-| 459 | `claude/reviews/2026-12-08-signals-programme-closeout.md` | 15,410 | git-history | `01c1a9b1:reviews/2026-12-08-signals-programme-closeout.md` |
+| 459 | `claude/reviews/2026-12-08-signals-programme-closeout.md` | 15,410 | git-history | `0933ff61:reviews/2026-12-08-signals-programme-closeout.md` (commit on main's history) |
 | 460 | `claude/reviews/2026-12-09-signals-c2-assessment-review-gpt.md` | 10,528 | git-main | `reviews/2026-12-09-signals-c2-assessment-review-gpt.md` |
 | 461 | `claude/reviews/2026-12-09-signals-c2-rc-review-gpt.md` | 6,820 | git-main | `reviews/2026-12-09-signals-c2-rc-review-gpt.md` |
 | 462 | `claude/reviews/2026-12-09-signals-c2-rc.md` | 8,454 | git-main | `reviews/2026-12-09-signals-c2-rc.md` |
@@ -478,5 +478,5 @@ Rev 1, 10 Dec 2026 · Claude. Every one of the 471 documents in the Mother Earth
 | 470 | `claude/reviews/2026-12-10-signals-closeout-c2.md` | 11,571 | git-main | `reviews/2026-12-10-signals-closeout-c2.md` |
 | 471 | `phase1/GUIDE-step1.md` | 13,472 | git-main | `phase1/GUIDE-step1.md` |
 
-**Totals:** archived 8, git-history 29, git-main 416, keep 3, private-mac 15, all 471.
+**Totals:** archived 11, git-history 26, git-main 416, keep 3, private-mac 15, all 471. Every `git-history` commit is an ancestor of main; documents found only on kept branches were archived on main as well.
 

@@ -8,12 +8,12 @@ Chad owns scope and approves production with his own "Approve: …" line naming 
 ## 2. Access (Chad, verbatim)
 > You have my explicit authorization to use the Mac files and folders, Chrome extension, browser pane, GitHub and Cloudflare as needed for this project, including creating, editing and deleting within the agreed scope. This does not authorize an unapproved production release or unrelated changes: production still needs my own "Approve: …" line naming the exact candidate commit, and GPT's suggested lines are never my approval. Secrets are in KEYS.md: never typed, printed or pasted. The next thread must discover and check its tools, deferred tools and browser surfaces before assuming access is missing (GitHub and Cloudflare may already be signed in). If a session-specific permission genuinely needs renewing, say exactly which one.
 
-**Surfaces found in this thread:** the Mac bridge with four connected folders (`~/Documents/Mother Earth`, `~/Documents/ChatGPT/Mother Earth`, `~/Downloads`, `~/mother-earth`), `device_bash`, stage and commit transfer, folder and delete requests (delete is per session); the browser pane (preferred, signed in to GitHub); the Chrome extension and computer use as deferred tools; the Project tool; Cloudflare tools. The cloud proxy refuses `git push --delete` and GitHub API ref writes: delete branches in the pane's GitHub branches page (widen to 1400×900 if the trash icons are hidden). **New this thread:** the Project's documents are mounted read-only at `/mnt/project` in the container (names flattened, dots and slashes as underscores), so they can be hashed and compared without reading them into the conversation.
+**Surfaces found in this thread:** the Mac bridge with four connected folders (`~/Documents/Mother Earth`, `~/Documents/ChatGPT/Mother Earth`, `~/Downloads`, `~/mother-earth`), `device_bash`, stage and commit transfer, folder and delete requests (delete is per session); the browser pane (preferred, signed in to GitHub); the Chrome extension and computer use as deferred tools; the Project tool; Cloudflare tools. The cloud proxy refuses `git push --delete` and GitHub API ref writes: delete branches in the pane's GitHub branches page (widen to 1400×900 if the trash icons are hidden). **New this thread:** the Project's documents are mounted read-only at `/mnt/project` in the container (names flattened, dots and slashes as underscores), so they can be hashed and compared without reading them into the conversation. The mount is a snapshot taken when the session starts; it does not show later Project writes.
 
 ## 3. State and in-force evidence
 | | |
 |---|---|
-| Main | This close-out's final commit (reported in the close-out reply and the close-out record §1). Recheck with `git ls-remote`. |
+| Main | The close-out records commit directly after the docs commit `3d42af762b3608fbd3d3884d34987d7cb148c750` (a file cannot hold its own commit sha: the full sha is in the close-out reply and the next STATUS entry). Recheck with `git ls-remote`. |
 | Last page release | SIGNALS C2: merge `5d5d2935d5863c0a77a4d30d01bd6f6bebf606de` of RC head `05ef23061323f7507b3bd77a2a0468f1e4430c2e` (payload `6678f0f`). |
 | Manifest in force | `reviews/evidence/2026-12-09-signals-c2-rc-manifest.json`: 165 paths, sha256 `e199a154845604faa77d2e4a6bf4937d6107348804cb2944abb597031f30f667` |
 | Verifier in force | `reviews/evidence/2026-12-09-signals-c2-rc-live-verify.js`: sha256 `7f9af5b69a4c57a45210375f10072fa61dd9133ba50dd3089b35ceef9314b3e1` |
@@ -59,8 +59,9 @@ Bro — new Mother Earth thread. Read in, check, report, then HOLD.
    programme docs/concepts/SIGNALS-COMPLETION-PLAN.md rev 1.31 (§1, §3, §4c, §9),
    docs/concepts/SIGNALS-CHECKLIST.md rev 128 and docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md.
 
-2. Establish current state: main with git ls-remote. Main at hand-over was [FINAL MAIN]; explain anything newer
-   before doing anything else. Use a clean, full-history clone (unshallow if needed).
+2. Establish current state: main with git ls-remote. Main at hand-over was the close-out records commit directly after
+   3d42af762b3608fbd3d3884d34987d7cb148c750 (a file cannot hold its own commit sha: the full sha is in the close-out reply and the next STATUS entry); explain anything
+   newer before doing anything else. Use a clean, full-history clone (unshallow if needed).
 
 3. Bounded check only: the in-force C2 pins — manifest reviews/evidence/2026-12-09-signals-c2-rc-manifest.json
    (165 paths, sha256 e199a154…f667) and verifier reviews/evidence/2026-12-09-signals-c2-rc-live-verify.js

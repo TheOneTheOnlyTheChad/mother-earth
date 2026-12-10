@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 10 Dec 2026
 
+## 10 Dec (see commit time) — **LEAN-PROJECT CLOSE-OUT AND WORKFLOW STANDARD v1.0. No served file changed; no programme started.** (records only)
+- **Project:** 471 → 8 documents; knowledge 1,862,122 → 43,969 of 2,000,000. Every former document reconciled by Git blob id: 419 identical on main (3 kept), 29 history-only (26 by `commit:path`, 3 also archived), 8 Project-only public docs archived under `docs/archive/project-2026-12-10/`, 15 private docs matched to their Mac copies. Index: `docs/archive/PROJECT-ARCHIVE-INDEX-2026-12-10.md`.
+- **Boot docs condensed** (full copies byte-identical in `docs/archive/boot/`): `START-HERE.md` (current view; §6 open-items register), `HANDOVER.md` (pointer), `docs/concepts/SIGNALS-CHECKLIST.md` (compact rev 128). Plan rev 1.31 (records only).
+- **New:** `docs/WORKING-RULES.md`, `docs/workflow/MOTHER-EARTH-WORKFLOW.md` v1.0 with the opener and close-out templates, `docs/PROJECT-INDEX.md`.
+- **Served:** 0 of 165 C2 manifest paths changed; pins unchanged. Docs commit `3d42af7` (05:44:52 SAST), then this records commit.
+- **Records:** `reviews/2026-12-10-project-lean-closeout.md`; current handover `reviews/2026-12-10-project-lean-closeout-handover.md` (Project `claude/HANDOVER-CURRENT.md`).
+- **Next:** orient, check, report and HOLD. No Signals item selected. EarthScope 15 Dec (C5/C6) raised with Chad separately.
+
 ## 10 Dec (see commit time) — **SIGNALS C2 THREAD CLOSED OUT. No next item selected.** (page: none; records only)
 - Boundary rechecked: merge `5d5d293` tree = RC `05ef230` tree; payload `6678f0f` in main; 0/165 served paths changed. Manifest `e199a154…f667`, verifier `7f9af5b6…b3e1`.
 - Records: REGISTER entry for the resampled Landsat 8 product (records only); plan rev 1.30; checklist rev 127; START-HERE and HANDOVER pointers. Close-out `reviews/2026-12-10-signals-closeout-c2.md`; **current handover `reviews/2026-12-10-signals-handover-c2-to-next.md`** (Project `claude/HANDOVER-SIGNALS-C2-TO-NEXT.md`).
