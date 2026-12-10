@@ -1,0 +1,9 @@
+{"mode":"clean","at_utc":"2026-12-10T07:53:22.523Z","manifest_ok":true,"checked":168,"ok":168,"bad":[]}
+{"mode":"flip-module","at_utc":"2026-12-10T07:53:22.873Z","manifest_ok":true,"checked":168,"ok":167,"bad":["signals-schumann-longterm.js"]}
+{"mode":"flip-manifest","at_utc":"2026-12-10T07:53:23.234Z","manifest_ok":false,"checked":168,"ok":168,"bad":[]}
+{"mode":"missing-data","at_utc":"2026-12-10T07:53:23.600Z","manifest_ok":true,"checked":168,"ok":167,"bad":["assets/signals/schumann-longterm/nck-f1-1994-2014-monthly-hourly.json"]}
+{"mode":"missing-module","at_utc":"2026-12-10T07:53:23.976Z","manifest_ok":true,"checked":168,"ok":167,"bad":["signals-schumann-longterm.js"]}
+{"mode":"old-page","at_utc":"2026-12-10T07:53:24.363Z","manifest_ok":true,"checked":168,"ok":167,"bad":["signals.html"]}
+{"mode":"missing-image","at_utc":"2026-12-10T07:53:24.770Z","manifest_ok":true,"checked":168,"ok":167,"bad":["assets/signals/ionosphere/signals-iono-GR13L_20240502_102500.webp"]}
+== clean export checked with the in-force C2 verifier:
+{"mode":"clean","at_utc":"2026-12-10T07:53:25.132Z","manifest_ok":true,"checked":165,"ok":163,"bad":["signals.html","sources.html"]}
