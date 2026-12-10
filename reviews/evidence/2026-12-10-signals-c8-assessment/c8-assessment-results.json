@@ -1,0 +1,408 @@
+{
+ "script": "analyse_c8.py",
+ "inputs": {
+  "NRS11_H5R6.1.5000_20201115_DAILY_MILLIDEC_MinRes_v3.csv": {
+   "bytes": 8312795,
+   "sha256": "c0d9ae83e56f9926cccdfad7de90203698c8ac0980190581699400ab2c2459de",
+   "pin_ok": true
+  },
+  "NRS_11_20191023-20211004_HMD_v3-metadata.json": {
+   "bytes": 18459,
+   "sha256": "aa3145f5222238fc42e452e7ba5f4886d182cdcfbb04a18f982f1e728f6ac20c",
+   "pin_ok": true
+  }
+ },
+ "metadata": {
+  "collection": "NRS_11_20191023-20211004_HMD_v3",
+  "publish_date": "03-May-2023",
+  "data_type": "Product",
+  "sub_type": "Sound Level Metrics",
+  "start_time": "23-Oct-2019 00:00:00",
+  "end_time": "06-Oct-2021 00:00:00",
+  "shape": "POINT (-123.45 37.88)",
+  "calibration_state": "Calibration applied before processing",
+  "calibration_info_fields_empty": true,
+  "analysis_time_zone": "0",
+  "analysis_effort": "3600",
+  "min_analysis_frequency": "0",
+  "max_analysis_frequency": "2000",
+  "analysis_sample_rate": "5000",
+  "software": "MANTA 9.6.12",
+  "doi": "https://doi.org/10.25921/tr4q-xa94",
+  "protocol_reference": "Martin et al., 2021a, https://doi.org/10.1121/10.0003324; Martin et al, 2021b, https://doi.org/10.1121/10.0005818; Miksis-Olds et al., 2021, https://doi.org/10.3389/fmars.2021.703650",
+  "quality_bands": [
+   {
+    "Frequency (Hz)": "0 to 2000",
+    "Quality": "Good",
+    "Details": "Reviewed by Navy. Data include Navy redactions. ",
+    "Date Range": "2019-10-23T00:00:00 to 2021-10-06T00:00:00"
+   },
+   {
+    "Frequency (Hz)": "2000 to 2500",
+    "Quality": "Unusable",
+    "Details": "Reviewed by Navy. Data include Navy redactions. ",
+    "Date Range": "2019-10-23T00:00:00 to 2021-10-06T00:00:00"
+   },
+   {
+    "Frequency (Hz)": "0 to 10",
+    "Quality": "Unusable",
+    "Details": "Reviewed by Navy. Data include Navy redactions. ",
+    "Date Range": "2019-10-23T00:00:00 to 2021-10-06T00:00:00"
+   }
+  ],
+  "processing_phrases_present": {
+   "Discrete Fourier Transform length is equal to the sample rate": true,
+   "Hann window": true,
+   "50% overlap": true,
+   "frequency resolution of 1 Hz and temporal resolution of 1 second": true,
+   "The 120 PSD estimates from each 1-minute segment were averaged": true,
+   "dB re 1 µPa^2/Hz": true,
+   "1-Hz values up to 435 Hz": true,
+   "millidecade wide PSD values up to one half of the sampling rate": true,
+   "CSV of the 1 minute HMD results": true
+  },
+  "processing_statement_describes_csv_columns": false
+ },
+ "csv": {
+  "bytes": 8312795,
+  "line_endings_crlf": 1441,
+  "lines": 1441,
+  "header_cells": 1197,
+  "header_first_four": [
+   "15-Nov-2020 00:00:00",
+   "0",
+   "0",
+   "1"
+  ],
+  "header_last_two": [
+   "2491.7",
+   "2497.5"
+  ]
+ },
+ "frequency_bins": {
+  "count": 1195,
+  "strictly_increasing": true,
+  "note_header_cell2": "header cells 1 and 2 are both \"0\"; cell 2 is the 0 Hz bin (the 1 Hz series starts there); cell 1 heads the per-minute integer column",
+  "one_hz_count": 436,
+  "one_hz_first_last": [
+   0.0,
+   435.0
+  ],
+  "one_hz_all_integer_step_1": true,
+  "millidecade_count": 759,
+  "millidecade_first_last": [
+   436.0,
+   2497.5
+  ],
+  "millidecade_k_first_last": [
+   2640,
+   3398
+  ],
+  "millidecade_indices_consecutive": true,
+  "millidecade_max_abs_dev_from_erratum_centres_10^((k-0.5)/1000)_Hz": 0.0498,
+  "millidecade_labels_equal_erratum_centres_rounded_to_0.1Hz": true,
+  "millidecade_max_abs_dev_from_uncorrected_centres_10^(k/1000)_Hz": 2.8573,
+  "first_millidecade_edges_Hz": [
+   435.512,
+   436.516
+  ],
+  "junction": "last 1 Hz bin 435 (integer-centred, edges 434.5-435.5 per the paper tables) meets the first millidecade (centre 436.0, lower edge 435.512 Hz)",
+  "millidecade_first_three": [
+   436.0,
+   437.0,
+   438.0
+  ],
+  "bins_in_display_10_2000": 1088,
+  "bins_in_check_10_435": 426,
+  "bins_in_435_2000_excl_435": 662,
+  "bins_below_10": 10,
+  "bins_above_2000": 97,
+  "last_bin_at_or_below_2000": 1997.6
+ },
+ "rows": {
+  "count": 1440,
+  "cells_per_row": [
+   1197
+  ],
+  "first": "2020-11-15T00:00:00",
+  "last": "2020-11-15T23:59:00",
+  "step_seconds_set": [
+   54.0,
+   60.0,
+   66.0
+  ],
+  "all_minutes_of_day_present_once_as_printed": false,
+  "all_minutes_of_day_present_once_after_dropping_seconds": true,
+  "rows_with_nonzero_seconds": [
+   [
+    195,
+    "15-Nov-2020 03:15:06",
+    "54"
+   ]
+  ],
+  "timestamp_format": "DD-Mon-YYYY HH:MM:SS (seconds always 00)",
+  "seconds_nonzero": 1,
+  "second_column_value_counts": {
+   "60": 1430,
+   "57": 1,
+   "54": 1,
+   "59": 3,
+   "52": 2,
+   "51": 3
+  },
+  "second_column_rows_not_60": [
+   [
+    "03:14",
+    "57"
+   ],
+   [
+    "03:15",
+    "54"
+   ],
+   [
+    "06:53",
+    "59"
+   ],
+   [
+    "07:15",
+    "52"
+   ],
+   [
+    "11:15",
+    "51"
+   ],
+   [
+    "11:19",
+    "59"
+   ],
+   [
+    "14:23",
+    "59"
+   ],
+   [
+    "15:15",
+    "51"
+   ],
+   [
+    "19:15",
+    "52"
+   ],
+   [
+    "23:15",
+    "51"
+   ]
+  ],
+  "non_numeric_or_nonfinite_cells": 1440,
+  "non_numeric_cells_by_column_Hz": {
+   "2497.5": 1440
+  },
+  "second_column_reading": "values below 60 fall only at the 4-hourly file joins (hh:14/hh:15 at 03, 07, 11, 15, 19, 23 h) plus three single minutes; the 03:15 row is printed 03:15:06 with 54, i.e. 60 - 6. Consistent with seconds of recording in the minute; NOAA does not label or document the column in the material read",
+  "decimal_places_counts": {
+   "0": 171459,
+   "1": 1547901
+  }
+ },
+ "screens": {
+  "rows_identical_to_previous_row": [],
+  "rows_constant_over_10_2000Hz": [],
+  "zero_hz_bin_distinct_values": [
+   123.9,
+   124.0,
+   124.1,
+   124.2,
+   124.3,
+   124.4
+  ],
+  "zero_hz_bin_distinct_count": 6
+ },
+ "levels_dB_re_1uPa2_per_Hz": [
+  {
+   "band": "0-10 Hz (NOAA: Unusable)",
+   "bins": 10,
+   "freq_first_last": [
+    0.0,
+    9.0
+   ],
+   "min": 87.7,
+   "p5": 90.0,
+   "median": 94.6,
+   "p95": 124.2,
+   "max": 128.4
+  },
+  {
+   "band": "10-435 Hz (1 Hz bins; checked band)",
+   "bins": 426,
+   "freq_first_last": [
+    10.0,
+    435.0
+   ],
+   "min": 58.6,
+   "p5": 63.4,
+   "median": 76.6,
+   "p95": 93.1,
+   "max": 120.6
+  },
+  {
+   "band": "435-2000 Hz (millidecades; not checked)",
+   "bins": 662,
+   "freq_first_last": [
+    436.0,
+    1997.6
+   ],
+   "min": 46.8,
+   "p5": 52.2,
+   "median": 62.0,
+   "p95": 79.1,
+   "max": 101.0
+  },
+  {
+   "band": "2000-2500 Hz (NOAA: Unusable)",
+   "bins": 97,
+   "freq_first_last": [
+    2002.2,
+    2497.5
+   ],
+   "min": 48.6,
+   "p5": 50.2,
+   "median": 55.6,
+   "p95": 66.9,
+   "max": 89.5
+  }
+ ],
+ "display_range_10_2000": {
+  "min": 46.8,
+  "p1": 50.3,
+  "p99": 97.1,
+  "max": 120.6,
+  "share_below_40dB": 0.0,
+  "share_above_120dB": 1e-06
+ },
+ "clip": {
+  "file_name_start_utc": "2020-11-15T11:15:23",
+  "first_sample_in_file": 15185000,
+  "offset_in_file_s": 3037.0,
+  "nominal_start_utc": "2020-11-15T12:06:00",
+  "nominal_end_utc": "2020-11-15T12:07:00",
+  "hmd_row_index_0based": 726,
+  "hmd_row_time": "2020-11-15T12:06:00",
+  "hmd_row_second_column": "60",
+  "clip_covers_exactly_one_hmd_minute": true,
+  "position_fraction_of_day": 0.504167,
+  "file_name_start_minute_row_second_column": "51",
+  "clip_file_join_minutes_second_column": {
+   "11:14": "60",
+   "11:15": "51",
+   "15:14": "60",
+   "15:15": "51"
+  },
+  "clip_row_minus_11_15_file_join_row": 51
+ },
+ "computed_clip_vs_day": {
+  "method": "per bin, the clip minute value against all 1440 published minute values of that bin (mid-rank percentile, ties split); nearest-rank L5/L50/L95. Order statistics, so identical on dB or power scales. Computed by Mother Earth; not NOAA values.",
+  "midrank_percentile_by_band": {
+   "10-100 Hz": {
+    "bins": 91,
+    "median_midrank_pct": 49.4,
+    "p10": 26.1,
+    "p90": 76.5
+   },
+   "100-300 Hz": {
+    "bins": 200,
+    "median_midrank_pct": 49.3,
+    "p10": 33.4,
+    "p90": 85.3
+   },
+   "300-1200 Hz": {
+    "bins": 575,
+    "median_midrank_pct": 68.8,
+    "p10": 32.2,
+    "p90": 99.4
+   },
+   "1200-2000 Hz": {
+    "bins": 222,
+    "median_midrank_pct": 72.3,
+    "p10": 45.7,
+    "p90": 97.3
+   }
+  },
+  "bins_where_clip_above_day_L95": 173,
+  "bins_where_clip_below_day_L5": 0,
+  "bins": 1088
+ },
+ "computed_broadband_10_2000": {
+  "assumption": "1 Hz bins (10-435 Hz) taken as 1 Hz wide; millidecade bins as centre x 10^(-0.0005) to centre x 10^(+0.0005) (erratum definition, using the printed 0.1 Hz centres); band levels from PSD x bandwidth summed in power; MANTA reference code not read, so this is Mother Earth context only",
+  "unit": "dB re 1 uPa^2 (band level)",
+  "min": 109.63,
+  "median": 113.25,
+  "max": 125.62,
+  "clip_minute": 114.91,
+  "clip_minute_rank_of_1440_ascending": 1081,
+  "min_time": "16:24",
+  "max_time": "14:56"
+ },
+ "candidate_sizes_bytes": {
+  "grid": {
+   "minutes": 1440,
+   "bins_10_2000": 1088,
+   "cells": 1566720
+  },
+  "A_lossless_0.1dB_uint16_raw": 3133440,
+  "A_lossless_roundtrip_exact": true,
+  "A_lossless_deflate9": 1706145,
+  "A_lossless_byteplanes_deflate9": 1470274,
+  "A_lossless_timedelta_zigzag_byteplanes_deflate9": 1350480,
+  "B_quantised_0.5dB_uint8_30to157dB_raw": 1566720,
+  "B_quantised_deflate9": 820790,
+  "B_quantised_timedelta_deflate9": 829585,
+  "C_percentile_spectrum_L5_L50_L95_plus_clip_minute_uint16_raw": 8704,
+  "C_deflate9": 4859,
+  "D_broadband_per_minute_uint16_raw": 2880,
+  "C_as_compact_json_tenths_dB_bytes": 17459,
+  "note": "Sizes of candidate payloads computed in memory only; nothing written. Encodings A and B would need inflating in the browser (DecompressionStream) or a PNG container; the choice is a decision (D3), not made here. 1 KB = 1000 B."
+ },
+ "candidate_display_grid": {
+  "method": "bandwidth-weighted mean PSD of overlapping NOAA bins per log-spaced display row, 10 Hz to the top edge of the 1997.6 Hz band; codes 0.5 dB steps from 40 dB (0 = below 40, 255 = above 120); every minute kept",
+  "top_edge_Hz": 1999.9,
+  "grids": {
+   "115": {
+    "rows": 115,
+    "rows_from_a_single_noaa_bin": 5,
+    "max_noaa_bins_in_a_row": 21,
+    "cells": 165600,
+    "codes_below_40dB": 0,
+    "codes_above_120dB": 1,
+    "uint8_raw": 165600,
+    "uint8_deflate9": 105546,
+    "uint8_gzip9": 105558,
+    "uint8_timedelta_gzip9": 93448,
+    "base64_of_gzip_in_js": 140744
+   },
+   "160": {
+    "rows": 160,
+    "rows_from_a_single_noaa_bin": 13,
+    "max_noaa_bins_in_a_row": 16,
+    "cells": 230400,
+    "codes_below_40dB": 0,
+    "codes_above_120dB": 2,
+    "uint8_raw": 230400,
+    "uint8_deflate9": 140950,
+    "uint8_gzip9": 140962,
+    "uint8_timedelta_gzip9": 126997,
+    "base64_of_gzip_in_js": 187952
+   },
+   "230": {
+    "rows": 230,
+    "rows_from_a_single_noaa_bin": 30,
+    "max_noaa_bins_in_a_row": 12,
+    "cells": 331200,
+    "codes_below_40dB": 0,
+    "codes_above_120dB": 3,
+    "uint8_raw": 331200,
+    "uint8_deflate9": 191416,
+    "uint8_gzip9": 191428,
+    "uint8_timedelta_gzip9": 177236,
+    "base64_of_gzip_in_js": 255240
+   }
+  }
+ }
+}

@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 10 Dec 2026
 
+## 10 Dec (see commit time) — **C8 selected; assessment rev 1 for GPT review** (docs only; 0/168 served paths changed)
+- **Chad's go (10 Dec):** "pick up SIGNALS C8 next: §4 soundscape context. Go for the bounded docs-only assessment on its own branch from current main, following workflow v1.0." Retained inputs first; no build, provider contact or production release.
+- **Branch** `signals-c8-assessment` from main `be0638800311fbf7b2ae6178c4caf2913a0878f4`. Assessment `docs/concepts/SIGNALS-C8-SOUNDSCAPE-CONTEXT-ASSESSMENT.md` rev 1; evidence `reviews/evidence/2026-12-10-signals-c8-assessment/` (`analyse_c8.py` sha256 `6cfc8aab…3cf7`, results `65ccfe45…dc95`; fresh run by Claude on the two pinned retained inputs staged from the Mac; no personal metadata fields in the output).
+- **Findings:** 1,440 minute rows (one printed 03:15:06), 1,195 bins (0–435 Hz at 1 Hz; 759 millidecades whose labels equal the erratum-corrected centres to 0.1 Hz); dB re 1 µPa²/Hz at 0.1 dB; the 2,497.5 Hz column NaN throughout; an unlabelled second column consistent with seconds recorded (below 60 only at the 4-hourly file joins plus three minutes). The clip (12:06:00–12:07:00 UTC nominal) is exactly HMD row 727 of 1,440. Calibration link to the recording checked over 10–435 Hz only (section 4, reused).
+- **No acquisition.** Martin et al. (2021a) and its erratum read online through summarising fetches (not retained; open item O1). Records: plan rev 1.41, checklist rev 137, START-HERE. Decisions D1–D11 await GPT's review, then Chad.
+
 ## 10 Dec (see commit time) — **C3 close-out: final figures** (records only; 0/168 served paths changed)
 - Close-out commit `b349079bb7f33a63a57590b363be8417e0aed0b2` (commit time 11:12:22 SAST); this entry is the last close-out commit after it (full sha in the close-out reply).
 - **Project after:** 8 documents, knowledge 49,046 of 2,000,000 (before: 10, 58,020). All 8 equal to their Git sources at `b349079`: four unchanged documents by sha256 through the read-only mount; START-HERE, plan, checklist and HANDOVER-CURRENT by the version the Project tool returned on write (it equals the content sha256).
