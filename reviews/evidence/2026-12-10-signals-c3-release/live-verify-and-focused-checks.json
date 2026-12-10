@@ -1,0 +1,102 @@
+{
+  "note": "Claude, built-in browser pane, https://theonetheonlythechad.github.io/mother-earth/. Values transcribed from the javascript_tool results in this session.",
+  "merge": "ca35c40515a0fa9b7dcc138de9d4f6f99dd07a4c",
+  "rc_head": "8a86c9d234dbe85de50d9b26470d16c17c035bdc",
+  "candidate": "c4e4bd9a43c5088aa4bde272ae25d29ca2fe7f5c",
+  "pages": {
+    "run": "pages-build-deployment #1384",
+    "pushed_sast": "10:46:52",
+    "deployed_seen_sast": "by 10:48:56 (Deployments page: Active, Deployed)"
+  },
+  "pins_first": {
+    "at_utc": "2026-12-10T08:49:25.072Z",
+    "manifest": {
+      "status": 200,
+      "bytes": 27651,
+      "sha256": "859f77e962382b0e63ea373dd04e62cf0b33f139b1f77e6f22efafe794736816",
+      "equals_pin": true
+    },
+    "verifier": {
+      "status": 200,
+      "bytes": 21323,
+      "sha256": "66d6acfd99bd0bc733a04cf17aad8cae5836fd3cee72bc721b7ca993f6a33099",
+      "equals_pin": true
+    }
+  },
+  "verifier_run_1": {
+    "how": "the served verifier, hash checked, evaluated unchanged",
+    "manifest_ok": true,
+    "manifest_error": null,
+    "checked": 168,
+    "ok": 168,
+    "bad": [],
+    "started_utc": "2026-12-10T08:49:29.017Z",
+    "ended_utc": "2026-12-10T08:50:21.931Z",
+    "started_sast": "10:49:29",
+    "ended_sast": "10:50:21",
+    "full_report": "not kept (lost on the page reload for the focused checks); run 2 repeats it with a results digest"
+  },
+  "verifier_run_2": {
+    "how": "served verifier, sha256 rechecked equal to the pin, evaluated unchanged, detached",
+    "manifest_ok": true,
+    "manifest_error": null,
+    "checked": 168,
+    "ok": 168,
+    "bad": [],
+    "statuses": [
+      200
+    ],
+    "started_utc": "2026-12-10T08:51:57.982Z",
+    "ended_utc": "2026-12-10T08:52:53.849Z",
+    "started_sast": "10:51:57",
+    "ended_sast": "10:52:53",
+    "results_tsv": {
+      "form": "path TAB status TAB bytes TAB sha256 TAB ok, one line per result in order",
+      "bytes": 19126,
+      "sha256": "355ccc354f07dcc0a5883dd1596ab394d295ed8a54eecf8c2f7a43b2148ac062",
+      "equals_expected_from_manifest": true,
+      "expected_file": "expected-live-results.tsv"
+    }
+  },
+  "focused_checks": {
+    "fresh_load_utc": "2026-12-10T08:51:19.965Z",
+    "viewport_width_px": 592,
+    "before_choosing": {
+      "c3_requests": [],
+      "module_loaded": false,
+      "years_hidden": true,
+      "v2_pressed": "false"
+    },
+    "choose_21_years": {
+      "ms": 615,
+      "state": "ready",
+      "requests": [
+        "signals-schumann-longterm.js",
+        "assets/signals/schumann-longterm/nck-f1-1994-2014-monthly-hourly.json"
+      ],
+      "window": "Showing 1994–2000, window 1 of 3",
+      "data_cells": 1536,
+      "withheld_months_in_window": 20,
+      "feb_block_hidden": true,
+      "status": "Loaded: 21 years of published monthly means, mode 1, Nagycenk (Zenodo 13220677 v2.0); 24 months withheld by Mother Earth.",
+      "withheld_list_present": true
+    },
+    "switch_to_feb_and_open": {
+      "lt_state_after_switch": "idle",
+      "feb_view_shown": true,
+      "requests": [
+        "signals-schumann.js",
+        "assets/signals/schumann/nck-2023-02-10-20-freq.json"
+      ],
+      "status": "Loaded: 11 days of Schumann-resonance peak frequencies at Nagycenk, modes 1–3 (Zenodo 13220677 v2.0)."
+    },
+    "back_to_21_years": {
+      "state": "ready",
+      "cells_total": 1560,
+      "requests": [
+        "assets/signals/schumann-longterm/nck-f1-1994-2014-monthly-hourly.json"
+      ],
+      "note": "data fetched again after close (cleared by design); module not refetched"
+    }
+  }
+}

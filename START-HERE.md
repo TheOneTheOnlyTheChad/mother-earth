@@ -9,7 +9,7 @@ Rev 2 (compact), 10 Dec 2026 · Claude. **Read this first in a new thread.** Thi
 4. **The current handover**: `reviews/2026-12-10-project-lean-closeout-handover.md` (Project copy `claude/HANDOVER-CURRENT.md`).
 5. **`docs/PROJECT-INDEX.md`**: architecture, every feature with its governing spec and latest handover or close-out, the roadmap inputs, and how to reach archived material.
 6. `STATUS.md`, newest first (it is the full dated log; read only the top entries for orientation).
-7. For the active programme (SIGNALS completion): `docs/concepts/SIGNALS-COMPLETION-PLAN.md` rev 1.38 (§1, §3, §4c, §9), `docs/concepts/SIGNALS-CHECKLIST.md` (compact current view), and the master spec `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md`.
+7. For the active programme (SIGNALS completion): `docs/concepts/SIGNALS-COMPLETION-PLAN.md` rev 1.39 (§1, §3, §4c, §9), `docs/concepts/SIGNALS-CHECKLIST.md` (compact current view), and the master spec `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md`.
 8. Anything older: `docs/archive/PROJECT-ARCHIVE-INDEX-2026-12-10.md` maps every former Project document to its exact Git path, Git commit or private Mac location.
 
 ## 1. What this is
@@ -24,12 +24,12 @@ One browser globe showing the latest observations of the planet from open feeds,
 | What | Value |
 |---|---|
 | Main | `daa3736415a419ab2f05b0f6a095ff6faea67ae9` at the start of this close-out, then this close-out's docs-only commits (see `git log`). Recheck with `git ls-remote` before work. |
-| Last page release | **SIGNALS C2** (§2 Landsat 8 OLI band overlay): merge **`5d5d293`** of RC head **`05ef230`** (payload `6678f0f`), 9 Dec, Pages success 19:45:12 SAST, on Chad's Approve line. Record `reviews/2026-12-09-signals-c2-release-record.md`. |
-| Served comparison in force | manifest `reviews/evidence/2026-12-09-signals-c2-rc-manifest.json` (165 paths, sha256 `e199a154…f667`); verifier `reviews/evidence/2026-12-09-signals-c2-rc-live-verify.js` (sha256 `7f9af5b6…b3e1`). Last live run 165/165, 05:10:35–05:11:27 SAST 10 Dec. No `.md` file is a served path. |
-| Rollback of C2 | `git revert -m 1 5d5d293`, on Chad's authority (S12's manifest `6c6197ec…5643` and verifier `5d3e9d3b…4a08` then apply). |
+| Last page release | **SIGNALS C3** (§8 Schumann long-term context): merge **`ca35c40`** of RC head **`8a86c9d`** (payload `c4e4bd9`), 10 Dec, Pages #1384 (deployed by 10:48:56 SAST), on Chad's Approve line. Record `reviews/2026-12-10-signals-c3-release-record.md`. (Before: C2, merge `5d5d293`, 9 Dec.) |
+| Served comparison in force | manifest `reviews/evidence/2026-12-10-signals-c3-rc-manifest.json` (168 paths, sha256 `859f77e9…6816`); verifier `reviews/evidence/2026-12-10-signals-c3-rc-live-verify.js` (sha256 `66d6acfd…3099`). Live 168/168, 10:49:29–10:50:21 and 10:51:57–10:52:53 SAST 10 Dec. No `.md` file is a served path. |
+| Rollback of C3 | `git revert -m 1 ca35c40`, on Chad's authority (C2's manifest `e199a154…f667` and verifier `7f9af5b6…b3e1` then apply). |
 | Hub | **0.6.25** since 24 Nov 2026 (`d5432318…e24d`); untouched since. Rollback 0.6.24 only with the Timeline thread's knowledge (it pins R4). |
 | Mac collector | mac-0.3.5 since 18 Nov 2026. |
-| GitHub branches | `main` plus seven kept for Chad's decision (see §6, O3). |
+| GitHub branches | `main`, seven kept for Chad's decision (see §6, O3), and the three C3 branches until C3's close-out. |
 | Chad's travel | Durban 7–27 Dec with the MacBook; the Pi stays home; OpenSky pause accepted; no hub, Pi or travel work. |
 
 The live-line history of every release since 1 Nov is in the full copy §1 and in `STATUS.md`.
@@ -45,8 +45,8 @@ The live-line history of every release since 1 Nov is in the full copy §1 and i
 All standing rules are in **`docs/WORKING-RULES.md`**; the process is **`docs/workflow/MOTHER-EARTH-WORKFLOW.md`**. The two that stop work most often: **production needs Chad's own "Approve: …" line naming the exact commit** (GPT's suggested lines are never his approval), and **secrets in KEYS.md are never typed, printed or pasted.**
 
 ## 5. Active programme and next action
-- **Programme:** SIGNALS completion (plan rev 1.38). C0, C2 and C17 are released; F1, tooling and test debt are closed.
-- **Active (Chad's go, 10 Dec):** **C3** Schumann long-term context — D1–D9 Chad's; GPT's r1 recheck PASS (filed unchanged); **static-growth cap 4,500 B against `cb4e0fe` (Chad, D7; 4,462 B measured)**. **Page-only RC for GPT review:** `signals-c3-rc` head `8a86c9d` (payload `c4e4bd9`; record `reviews/2026-12-10-signals-c3-rc.md`). Next: GPT's RC review, then Chad's own Approve line naming the RC head. Not merged; C2 pins stay in force.
+- **Programme:** SIGNALS completion (plan rev 1.39). C0, C2, C3 and C17 are released; F1, tooling and test debt are closed.
+- **C3 released 10 Dec** (merge `ca35c40`; live 168/168; record `reviews/2026-12-10-signals-c3-release-record.md`). Close-out pending: the three C3 branches (`signals-c3-assessment`, `signals-c3-ui`, `signals-c3-rc`, all contained in main) to offer for deletion. **No next item selected.**
 - **EarthScope 15 Dec (C5/C6, O4): resolved 10 Dec.** Chad chose to wait and created his free EarthScope account (signed in; confirmed). Nothing downloaded. C5/C6 remain tracked, each on his go after the normal assessment.
 - **Tracking rule (Chad, 10 Dec):** every remaining completion item stays tracked here and in plan §9 until released or explicitly closed or deferred by Chad.
 
@@ -67,7 +67,7 @@ Nothing listed here is started or authorised by being listed. IDs are the ones a
 | ID | Item | State |
 |---|---|---|
 | C1 | §10 solar imagery (GOES-18 SUVI) paired with the X-ray curve (X17) | assessment and announced acquisition |
-| C3 | §8 Schumann long-term context | **RC for GPT review (`signals-c3-rc` `8a86c9d`, payload `c4e4bd9`); cap 4,500 B (Chad, D7)**; 12 identical month-pairs involving 24 months (no copying established); D1–D9 for Chad |
+| C3 | §8 Schumann long-term context | **released 10 Dec** (merge `ca35c40`; live 168/168); close-out pending |
 | C3b | §8 modes 2–3 long-term | **proposed optional addition only** (from C3 D9): not an accepted obligation, not a download authorisation |
 | C4 | §3 directional wave spectra, buoy 41025 | assessment and acquisition |
 | C5 / C6 | §6 second seismic station; Earth's normal modes | O4 resolved (wait; account ready); each on Chad's go after assessment |
@@ -83,7 +83,7 @@ Nothing listed here is started or authorised by being listed. IDs are the ones a
 | C16 | §8 Schumann amplitude | blocked by evidence |
 | §11 receiver capture | cancelled; does not restart | plan §9 |
 
-Suggested order from the plan after C3 (a choice to present, not a selection): C8 or C13, with O4 raised separately.
+Suggested order from the plan now C3 is released (a choice to present, not a selection): C8 or C13, with O4 raised separately.
 
 ### 6.3 SIGNALS carried limits, investigations and rechecks (plan §4c; compact checklist §3)
 - **V1–V4 untested:** Safari/iPhone, VoiceOver, real bfcache, slow networks, hardware audio timing, compressed transfer sizes (per-section IDs G10, S10, A10, E18, L10, F10, R12, I10, X12, G11(12B) keep their own scopes).

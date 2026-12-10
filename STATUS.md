@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 10 Dec 2026
 
+## 10 Dec (see commit time) — **C3 RELEASED: §8 Schumann long-term context** (merge `ca35c40`; page only, no hub change)
+- **Chad:** "Approve: page-only merge and GitHub Pages release of `signals-c3-rc` at `8a86c9d234dbe85de50d9b26470d16c17c035bdc`. No hub deployment."
+- GPT's RC review **PASS** for the exact RC, filed unchanged after the release: `reviews/2026-12-10-signals-c3-rc-review-gpt.md` (sha256 `f4882b02…b17b`) and its zip (`fde2ce0a…ab81`), both equal to GPT's originals.
+- Merge `ca35c40` (parents `224ac8a`, `8a86c9d`) pushed 10:46:52 SAST; merge tree equals the C3 manifest (168); Pages #1384 deployed by 10:48:56.
+- **Live (Claude):** pins equal (manifest `859f77e9…6816`, verifier `66d6acfd…3099`); pinned verifier unchanged, `manifest_ok` true, **168/168**, 10:49:29–10:50:21 and again 10:51:57–10:52:53 SAST (results equal the manifest line for line). Focused: 0 C3 requests until chosen; 2 on choosing; ready in 615 ms; 1,536 cells and 20 withheld months in window 1994–2000 at 592 px; Feb view unaffected.
+- **C3 manifest and verifier now in force**; C2's historical. Rollback `git revert -m 1 ca35c40`. Record `reviews/2026-12-10-signals-c3-release-record.md`. Plan rev 1.39; checklist rev 135. Close-out pending; no next item selected.
+
 ## 10 Dec (see commit time) — **C3 CAP DECISION (CHAD) AND PAGE-ONLY RC FOR GPT REVIEW** (branch only; no merge or deployment; 0/165 served paths changed on main)
 - **Chad's decision (D7):** static `signals.html` growth cap **4,500 B against frozen base `cb4e0fe`** (was 3,500 B); all other caps unchanged. Verified: C3 suite 111/0 at the new default; control at 4,461 B fails exactly 0f (growth 4,462 B).
 - GPT's focused recheck of preview r1 (**PASS**) filed unchanged on `signals-c3-rc`: `reviews/2026-12-10-signals-c3-preview-r1-recheck-gpt.md` (sha256 `6099f94f…9a6d`) and its zip (`a78554af…507f`), both equal to GPT's originals.
