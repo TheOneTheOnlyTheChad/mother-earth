@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 10 Dec 2026
 
+## 10 Dec (see commit time) — **EARTHSCOPE DECISION RESOLVED; C3 DECISIONS ACCEPTED.** (records only; 0/165 served paths changed)
+- **EarthScope (O4, C5/C6):** Chad: wait, and use a free EarthScope account if the route requires one. He created the account and signed in; Claude confirmed the signed-in account page in Chrome (no credential seen or stored). Nothing downloaded.
+- **C3:** Chad answered "yes" to D1–D9 as recommended (D1(b) withhold both members of all 12 pairs; fixed-scale grid with seven-year windows; full keyboard/touch selection and text readout; no yearly strip; qualification beside the view; second lazy view in section 8; caps data 38,000 / module 14,000 / C3 first use 52,000 / HTML growth 3,500 B; no enquiry; modes 2–3 left out) and gave the bounded preview go (page only; no merge or deployment). Preview on `signals-c3-ui`.
+- Plan rev 1.35; START-HERE §2/§5/§6; EarthScope note §0 outcome.
+
 ## 10 Dec (see commit time) — **GPT FOCUSED RECHECK OF C3 REV 2: PASS. C3 awaits Chad's D1–D9.** (records only; 0/165 served paths changed)
 - Filed unchanged on `signals-c3-assessment` (`aae2f14`, commit time 07:50:37 SAST): `reviews/2026-12-10-signals-c3-rev2-recheck-gpt.md` (5,821 B, sha256 `1f760f178f6e1ee40a300312f58a3ef7f15e8fcf319e2bdf60275bcffc4fcc64`) and `reviews/evidence/2026-12-10-signals-c3-rev2-recheck-gpt/SIGNALS-C3-REV2-RECHECK-EVIDENCE-2026-12-10.zip` (5,339 B, sha256 `fe662901aa890162ea476d596123e0e5ed03dc01e1713827e6f25999be30f48b`); both equal GPT's originals; the zip's copy of the report is byte-identical.
 - Plan §3 EarthScope sentence corrected per GPT's non-blocking note (plan rev 1.34); checklist rev 131; START-HERE §0, §5, §6.

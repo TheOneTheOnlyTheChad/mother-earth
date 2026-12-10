@@ -9,7 +9,7 @@ Rev 2 (compact), 10 Dec 2026 · Claude. **Read this first in a new thread.** Thi
 4. **The current handover**: `reviews/2026-12-10-project-lean-closeout-handover.md` (Project copy `claude/HANDOVER-CURRENT.md`).
 5. **`docs/PROJECT-INDEX.md`**: architecture, every feature with its governing spec and latest handover or close-out, the roadmap inputs, and how to reach archived material.
 6. `STATUS.md`, newest first (it is the full dated log; read only the top entries for orientation).
-7. For the active programme (SIGNALS completion): `docs/concepts/SIGNALS-COMPLETION-PLAN.md` rev 1.34 (§1, §3, §4c, §9), `docs/concepts/SIGNALS-CHECKLIST.md` (compact current view), and the master spec `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md`.
+7. For the active programme (SIGNALS completion): `docs/concepts/SIGNALS-COMPLETION-PLAN.md` rev 1.35 (§1, §3, §4c, §9), `docs/concepts/SIGNALS-CHECKLIST.md` (compact current view), and the master spec `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md`.
 8. Anything older: `docs/archive/PROJECT-ARCHIVE-INDEX-2026-12-10.md` maps every former Project document to its exact Git path, Git commit or private Mac location.
 
 ## 1. What this is
@@ -45,9 +45,9 @@ The live-line history of every release since 1 Nov is in the full copy §1 and i
 All standing rules are in **`docs/WORKING-RULES.md`**; the process is **`docs/workflow/MOTHER-EARTH-WORKFLOW.md`**. The two that stop work most often: **production needs Chad's own "Approve: …" line naming the exact commit** (GPT's suggested lines are never his approval), and **secrets in KEYS.md are never typed, printed or pasted.**
 
 ## 5. Active programme and next action
-- **Programme:** SIGNALS completion (plan rev 1.34). C0, C2 and C17 are released; F1, tooling and test debt are closed.
+- **Programme:** SIGNALS completion (plan rev 1.35). C0, C2 and C17 are released; F1, tooling and test debt are closed.
 - **Active (Chad's go, 10 Dec):** **C3** Schumann long-term context — bounded assessment from retained inputs, `docs/concepts/SIGNALS-C3-SCHUMANN-LONGTERM-ASSESSMENT.md` **rev 2** on branch `signals-c3-assessment` (`dd13fe0`), answering GPT's review of rev 1 (PASS direction; REVISE R1–R2; filed unchanged). **GPT's focused recheck PASS** (filed unchanged). Awaits **Chad's own D1–D9** and then a separate bounded preview-build go. No build, download or contact.
-- **Separate and time-sensitive:** the EarthScope authentication change on **15 Dec 2026** (C5/C6, O4 below). Minimum decision for Chad: `docs/concepts/SIGNALS-EARTHSCOPE-15DEC-DECISION.md` rev 2 — is he comfortable waiting and using a free EarthScope account if the chosen route requires one (recommended)? Nothing downloaded; no account.
+- **EarthScope 15 Dec (C5/C6, O4): resolved 10 Dec.** Chad chose to wait and created his free EarthScope account (signed in; confirmed). Nothing downloaded. C5/C6 remain tracked, each on his go after the normal assessment.
 - **Tracking rule (Chad, 10 Dec):** every remaining completion item stays tracked here and in plan §9 until released or explicitly closed or deferred by Chad.
 
 ## 6. Open items register (everything unresolved, with stable IDs and sources)
@@ -59,7 +59,7 @@ Nothing listed here is started or authorised by being listed. IDs are the ones a
 | O1 · Privacy 1 | GPT's 6 Dec ionosphere review and its zip contain the enquiry text and two provider addresses. Nothing redacted, history not rewritten. | C2 handover §10 |
 | O2 · Privacy 2 | Chad's Gmail appears in REGISTER's GFW line and in three evidence archives. (Chad, 10 Nov: the REGISTER line stays for now and isn't to be raised again; the archives remain part of the open item.) Nothing redacted. | C2 handover §10; WORKING-RULES §8 |
 | O3 | The seven kept branches, each with unique work: `animals-prep` `3760549` (queued IWC whale-summary brief and choices), `cape-town-public-proposal` `3608a5c` (parked public-aircraft proposal rev 1), `cape-town-station-rc` `8012a0f` (parked private station preview rev 5, GPT PASS), `earth-from-space-fixtures-rc` `9457622` (D1 measurement docs), `earth-from-space-rc` `e9242a4` (unreleased Earth from Space tab; must not be deleted), `sun-isois-proto` `9511538` (private Sun B prototype), `widths-preview-rc` `2b20b0a` (intermediate-width layout preview, awaiting Chad's look). | C2 handover §11; full HANDOVER §1 (19 Nov block) |
-| O4 · C5/C6 | EarthScope: one question — comfortable waiting and using a free EarthScope account if the chosen acquisition route requires one (recommended)? A pre-deadline download would bypass the normal assessment and guarantee nothing for later. No automatic download. | `docs/concepts/SIGNALS-EARTHSCOPE-15DEC-DECISION.md`; plan §2 C5/C6 |
+| O4 · C5/C6 | **Resolved 10 Dec (Chad):** wait, and use his free EarthScope account if the chosen route requires one. The account exists (Chad created it and is signed in; Claude confirmed the signed-in account page in Chrome, 10 Dec). No download; C5/C6 stay tracked and start only on his go after the normal assessment. | `docs/concepts/SIGNALS-EARTHSCOPE-15DEC-DECISION.md`; plan §2 C5/C6 |
 | O5 | External routes C10 (Watkins), C11 (Xeno-canto), C14 (MALS), C15 (e-CALLISTO): no automatic chase or acquisition. | plan §9 |
 | O6 · ATAP | SAIAB/NRF permission and terms awaited. Chad replied 10 Dec 04:42:15 SAST. No chasing over the festive break; no data-use or build clearance. | `docs/research/animals-source-audit/ENQUIRIES-ANIMALS.md` rev 10 |
 
@@ -70,7 +70,7 @@ Nothing listed here is started or authorised by being listed. IDs are the ones a
 | C3 | §8 Schumann long-term context | **assessment rev 2 passed GPT's focused recheck (10 Dec); awaits Chad's D1–D9**; 12 identical month-pairs involving 24 months (no copying established); D1–D9 for Chad |
 | C3b | §8 modes 2–3 long-term | **proposed optional addition only** (from C3 D9): not an accepted obligation, not a download authorisation |
 | C4 | §3 directional wave spectra, buoy 41025 | assessment and acquisition |
-| C5 / C6 | §6 second seismic station; Earth's normal modes | decision note ready (O4); then each on Chad's go |
+| C5 / C6 | §6 second seismic station; Earth's normal modes | O4 resolved (wait; account ready); each on Chad's go after assessment |
 | C7 | §1 Sentinel-2 pairing, then radar or microwave | larger scope |
 | C8 | §4 soundscape context from NOAA processed levels | retained inputs allow an assessment |
 | C9 | §7 microbarom companion product | optional |

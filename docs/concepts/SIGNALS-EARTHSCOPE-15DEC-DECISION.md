@@ -2,6 +2,10 @@
 
 Rev 2, 10 Dec 2026 · Claude · **docs only. Nothing was downloaded, requested from a data service, or created (no account).** Pages were read directly in the browser pane on 10 Dec, between 06:48:02 and 06:52:06 SAST (clock readings taken before and after the reads). Times SAST.
 
+## 0. Outcome (10 Dec 2026)
+
+**Chad's answer:** wait, and use a free EarthScope account if the chosen route requires one. He created the account and is signed in (Claude saw the signed-in account page in Chrome, 10 Dec). Nothing was downloaded. C5 and C6 stay tracked; each starts only on his go after the normal assessment.
+
 ## 1. The one decision
 
 **Are you comfortable waiting, and using a free EarthScope account if the chosen acquisition route requires one?**
