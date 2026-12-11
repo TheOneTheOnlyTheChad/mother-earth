@@ -1,0 +1,6 @@
+BREAK applied (pattern found): key-in-disclosure
+FAIL 0b module within 20000 B (Chad's cap, 11 Dec) 20024
+FAIL 0c first Open (module only) within 20000 B (Chad's cap, 11 Dec) 20024
+measured: module 20024 B; signals.html growth 1782 B; sources.html growth 856 B (against c1d4fae)
+FAIL 2r R3: the allocation/application key is visibly rendered next to the chart (not in a closed disclosure), with both swatches {"text":"Solid bars are allocation rows of the plan’s South African column, at their true positions; outlined bars are selected typical applications in the plan’s own wording, positioned independently. ▾ marks a band narrower than this mark; the band itself is drawn at its true width. │ marks 1090 MHz. Tap a band, or choose from the list.","vis":false,"sw":true,"afterChart":true}
+signals-bandplan-ui: 77 passed, 3 failed

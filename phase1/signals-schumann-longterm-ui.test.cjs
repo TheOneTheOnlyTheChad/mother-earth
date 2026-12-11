@@ -72,7 +72,9 @@ ok('0c data: 24 withheld months (12 pairs, both members), 228 shown', WH.size ==
 ok('0d data within its cap (D7 38,000 B)', RAW.length <= CAP.data, RAW.length);
 ok('0e served module within its cap (D7 14,000 B)', Buffer.byteLength(jsServed) <= CAP.module, Buffer.byteLength(jsServed));
 const growth = Buffer.byteLength(HTML) - BASE_HTML.length; console.log('measured: signals.html growth over the frozen base', growth, 'B; module', Buffer.byteLength(JS), 'data', RAW.length);
-ok(`0f static signals.html growth within ${CAP.html} B (D7; Chad's 4,500 B decision, 10 Dec)`, growth <= CAP.html, growth);
+// 0f is a historical gate (11 Dec 2026, C13): measured on its reviewed pair 8a86c9d / cb4e0fe from Git objects in phase1/signals/historical-gates.cjs
+// (same ≤ 4,500 B test; HIST_FAULT controls; missing history fails). The growth printed above is this tree against the old base, for information.
+for (const r of require('./signals/historical-gates.cjs').run('schumannlt')) ok(r.name, r.pass, r.info);
 { const bs = BASE_HTML.toString(), loaders = bs.match(/<script>\(\(\)=>\{.*?<\/script>/gs) || [];
   ok('0h every inline loader of the frozen base is byte-identical in this page (' + loaders.length + ')', loaders.length === 14 && loaders.every(x => HTML.includes(x)), loaders.filter(x => !HTML.includes(x)).map(x => x.slice(0, 60)));
   const blk = (a, z) => { const i = bs.indexOf(a); return bs.slice(i, bs.indexOf(z, i) + z.length); };

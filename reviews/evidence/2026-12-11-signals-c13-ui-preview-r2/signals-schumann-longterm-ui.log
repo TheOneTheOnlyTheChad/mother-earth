@@ -1,0 +1,5 @@
+measured: signals.html growth over the frozen base 10841 B; module 13995 data 36969
+measured: C3 first use 50964 B (module 13995 + data 36969 )
+measured: 390 px cell 3.62 × 9.94 CSS px
+FAIL 12a keyboard window crossing with a redraw fault (390 px, December 2000 → Right) block completed "page.focus: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#sl-svg')\u001b[22m\n\u001b[2m    - locator resolved to <svg id=\"sl-svg\" tabindex=\"0\" role=\"application\" viewBox=\"0 0 358 292\" aria-de"
+signals-schumann-longterm-ui: 108 passed, 1 failed

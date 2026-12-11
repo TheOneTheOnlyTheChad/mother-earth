@@ -1,0 +1,5 @@
+BREAK applied (pattern found): loader-ignores-error
+measured: module 19505 B; signals.html growth 1782 B; sources.html growth 856 B (against c1d4fae)
+FAIL 4a network failure: status names it, Try again offered, nothing shown 
+FAIL 4b SRI refusal (bytes differ from the pinned fingerprint): refused, Try again, nothing shown 
+signals-bandplan-ui: 62 passed, 2 failed

@@ -1,0 +1,8 @@
+BREAK applied (pattern found): radio-module-edited
+FAIL 0g released radio module bytes (as served) unchanged against the base 
+measured: module 19505 B; signals.html growth 1782 B; sources.html growth 856 B (against c1d4fae)
+FAIL 5a both §11 views open together (opened in the same moment) {"ra":0,"bp":1}
+FAIL 5d round trip (both open, leave, reopen both): both usable {"ra":0,"bp":1}
+FAIL 5e C13 actions (repeat Open, selecting entries) leave the radio view as it was 
+FAIL 5g after a leave, the radio diagrams reopen normally (released behaviour preserved) {"raBtn":false,"raSt":"Couldn’t load the diagrams (its code could not be fetched or did not match its fingerprint). The text and tables stay available."}
+signals-bandplan-ui: 59 passed, 5 failed

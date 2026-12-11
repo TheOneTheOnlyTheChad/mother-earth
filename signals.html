@@ -594,6 +594,10 @@ addEventListener('pagehide',()=>{stop('when you left');g++;clear();busy=false;b.
         <tr><th scope="row">960–1164 MHz</th><td>Aeronautical mobile (R), aeronautical radionavigation: distance measuring equipment, secondary surveillance radar (which uses 1030 and 1090 MHz), other air-navigation aids</td></tr>
         <tr><th scope="row">1164–1215 MHz</th><td>Aeronautical and satellite radionavigation: Galileo, GLONASS</td></tr></tbody></table>
       <p class="dim">The plan also adds satellite reception of ADS-B near 1090 MHz, but its table (1087.7–1093.3 MHz) and its footnote 5.328AA (1087.7–1092.3 MHz) give different upper limits, so no narrower band is drawn. An allocation is not a measured signal and not permission to transmit.</p></details>
+    <h4 id="bp-h">Where some radio bands sit in South Africa’s frequency plan</h4>
+    <div class="sg-load" id="bp-load"><button type="button" id="bp-open">Show the band chart (code only, about 20 KB)</button>
+      <p class="sg-status" id="bp-status" role="status" aria-live="polite">Not loaded. Selected allocations from the National Radio Frequency Plan 2026 (Government Gazette 55046), a reference, not measurements.</p></div>
+    <div class="sg-view" id="bp-view" hidden></div>
     <details class="sg-about"><summary>What this is, and what it isn’t</summary><ul>
       <li>Explained from cited sources and the decoder’s code: no receiver data, example message, map or sound.</li>
       <li>Drawn pulses are an idealised outline, not the 1090 MHz wave or a recording. Sampling rate is not bandwidth.</li>
@@ -807,6 +811,15 @@ b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgRadio){
 b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-radio.js?v=202612061400';s.integrity='sha384-WjC++/O/PGd/fimxFhiB0mzwNgfmBUW11a+Erceri6DO562i3We1lTeJY8z8koPA';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgRadio)return f(k,'its code is not usable');g++;window.__sgRadio.open(t0)};
+s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
+<script>(()=>{const b=document.getElementById('bp-open'),st=document.getElementById('bp-status'),L=b.textContent;let g=0,s=null,tm=0;
+const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
+const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the band chart ('+w+'). The rest of this section stays available.'};
+b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgBandPlan){window.__sgBandPlan.open(t0);return}if(s)return;const k=++g;
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-bandplan.js?v=202612111500';s.integrity='sha384-yTPDOvZUfmWeb77nIQ4XWy9t3/+R6p/x/wvw8N1QKPjtZTROls15FCDEsFuU3SgN';
+tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
+s.onload=()=>{if(k!==g)return;drop();if(!window.__sgBandPlan)return f(k,'its code is not usable');g++;window.__sgBandPlan.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
 <script>(()=>{const b=document.getElementById('mk-open'),st=document.getElementById('mk-status'),L=b.textContent;let g=0,s=null,tm=0;

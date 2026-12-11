@@ -1,0 +1,31 @@
+ok   1 harness ran
+ok   1 activation: 0g (historical) the inverse of candidate aed7627 restores its base 48ac68e: sources.html exactly; signals.html exactly outside the overview's generated table, Open label and loader pin
+ok   1 activation: 0k (historical) served scope of candidate aed7627 against its base 48ac68e: only the ionosphere files and the overview module (its added row) change
+ok   1 overview: 0g (historical) payload is bounded: every non-record change from the overview base bdcea3b to aed7627 is the overview's own or the enumerated ionosphere activation's
+ok   1 radioastro: 0b (historical) signals.html static growth of candidate 2622f9f over its base dc3f27d within 7500 B (D12)
+ok   1 animals: 19b (historical) signals.html grows by ≤ 3500 B (shell + loader): candidate 302a370 over its base aae04b0
+ok   1 radio: 0b (historical) signals.html static growth of candidate b232e15 over its base fdf63f6 within 7000 B (D8)
+ok   1 schumannlt: 0f (historical) signals.html static growth of candidate 8a86c9d over its base cb4e0fe within 4500 B (D7; Chad 10 Dec)
+ok   1 soundscape: 0f (historical) signals.html static growth of candidate bba73d2 over its base be06388 within 4600 B (D9; Chad 10 Dec)
+ok   1 tooling: 2a (historical) manifest written from candidate 6da8322: same 162 paths, bytes and hashes as the F1 manifest it was reviewed against (30138af2…); nothing added, changed or removed
+ok   1 nine historical results (activation 0g and 0k; overview 0g; radio astronomy 0b; Signals Animals 19b; radio 0b; Schumann long-term 0f; soundscape 0f; tooling 2a)
+ok   2 every fault control the module defines has a target here
+ok   2 HIST_FAULT=activation-0g-inverse fails exactly activation:0g
+ok   2 HIST_FAULT=activation-0k-scope fails exactly activation:0k
+ok   2 HIST_FAULT=overview-0g-payload fails exactly overview:0g
+ok   2 HIST_FAULT=radioastro-0b-over fails exactly radioastro:0b
+ok   2 HIST_FAULT=radioastro-0b-nogrowth fails exactly radioastro:0b
+ok   2 HIST_FAULT=animals-19b-over fails exactly animals:19b
+ok   2 HIST_FAULT=radio-0b-over fails exactly radio:0b
+ok   2 HIST_FAULT=radio-0b-nogrowth fails exactly radio:0b
+ok   2 HIST_FAULT=schumannlt-0f-over fails exactly schumannlt:0f
+ok   2 HIST_FAULT=soundscape-0f-over fails exactly soundscape:0f
+ok   2 HIST_FAULT=tooling-2a-served fails exactly tooling:2a
+ok   2 HIST_FAULT=tooling-2a-manifest fails exactly tooling:2a
+ok   2 an unknown HIST_FAULT exits 2 (no run with an unapplied fault)
+ok   3 a recorded merge that does not join the stated base fails that gate, naming the merge
+ok   3 a frozen base that is not an ancestor of its candidate fails that gate, naming it
+ok   4 setup: the control clone is shallow and lacks the candidate commits
+ok   4 in the shallow clone every one of the eight gates fails (none passes, none is skipped)
+ok   4 each failure names the missing commit and that the clone is shallow, and says FAILED, not skipped
+historical-gates: 30 passed, 0 failed

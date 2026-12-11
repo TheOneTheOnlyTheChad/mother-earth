@@ -1,0 +1,34 @@
+start 2026-12-11T04:08:34Z head 2d3bcab693188b43ab121b66d30fba5e0327b41f
+bandplan default caps exit 1 signals-bandplan-ui: 62 passed, 2 failed [0b module within 12000 B (D9 target;0c first Open (module only) within ;]
+measured: module 19505 B; signals.html growth 1782 B; sources.html growth 856 B (against c1d4fae)
+bandplan cap override (measurement) exit 0 signals-bandplan-ui: 64 passed, 0 failed
+BREAK=shifted-edge exit=1 applied=1 fails=3 first=2i all 20 source rows: edges, every service with its status, and page tripl
+BREAK=omitted-service exit=1 applied=1 fails=2 first=2i all 20 source rows: edges, every service with its status, and page tripl
+BREAK=wrong-status exit=1 applied=1 fails=2 first=2i all 20 source rows: edges, every service with its status, and page tripl
+BREAK=missing-subrow exit=1 applied=1 fails=6 first=1b Open button states the real code size "Show the band chart (code only, a
+BREAK=merged-imt900 exit=1 applied=1 fails=7 first=2j all 21 application records, with kind and geometry [["Medium-wave (AM) b
+BREAK=clipped-glonass exit=1 applied=1 fails=4 first=2j all 21 application records, with kind and geometry [["Medium-wave (AM) b
+BREAK=min-width exit=1 applied=1 fails=5 first=3b@320 every drawn edge within 0.5 px of the independent log position (wors
+BREAK=missing-citation exit=1 applied=1 fails=4 first=2i all 20 source rows: edges, every service with its status, and page tripl
+BREAK=qualification-removed exit=1 applied=1 fails=2 first=1b Open button states the real code size "Show the band chart (code only, a
+BREAK=extra-request exit=1 applied=1 fails=3 first=0f module makes no network call and names no provider, receiver or hub host
+BREAK=no-prereveal-check exit=1 applied=1 fails=2 first=1b Open button states the real code size "Show the band chart (code only, a
+BREAK=stale-adopt exit=1 applied=1 fails=2 first=1b Open button states the real code size "Show the band chart (code only, a
+BREAK=duplicate-insert exit=1 applied=1 fails=2 first=1b Open button states the real code size "Show the band chart (code only, a
+BREAK=no-leave-reset exit=1 applied=1 fails=3 first=1b Open button states the real code size "Show the band chart (code only, a
+BREAK=swallow-error exit=1 applied=1 fails=2 first=1b Open button states the real code size "Show the band chart (code only, a
+BREAK=duplicate-id exit=1 applied=1 fails=2 first=5b no duplicate IDs on the whole page with both §11 views and §12A open [
+BREAK=radio-roundtrip exit=1 applied=1 fails=1 first=5e C13 actions (repeat Open, selecting entries) leave the radio view as it 
+BREAK=loader-ignores-error exit=1 applied=1 fails=2 first=4a network failure: status names it, Try again offered, nothing shown 
+BREAK=radio-module-edited exit=1 applied=1 fails=5 first=0g released radio module bytes (as served) unchanged against the base 
+signals-radio-ui exit 0 (7s): signals-radio-ui: 35 passed, 0 failed
+signals-ui exit 0 (25s): signals-ui: 66 passed, 0 failed
+signals-schumann-longterm-ui exit 0 (82s): signals-schumann-longterm-ui: 111 passed, 0 failed
+signals-soundscape-ui exit 0 (63s): signals-soundscape-ui: 80 passed, 0 failed
+signals-nav exit 0 (139s): signals-nav: 3886 passed, 0 failed
+historical-gates exit 0: historical-gates: 30 passed, 0 failed
+signals-radio-ui HIST_FAULT=radio-0b-over exit 1: signals-radio-ui: 34 passed, 1 failed
+end 2026-12-11T04:22:18Z
+DIFFERENT  sources.html
+DIFFERENT  signals-bandplan.js
+NOT EQUAL

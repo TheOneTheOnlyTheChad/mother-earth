@@ -1,0 +1,4 @@
+BREAK applied (pattern found): radio-roundtrip
+measured: module 19583 B; signals.html growth 1782 B; sources.html growth 856 B (against c1d4fae)
+FAIL 5e C13 actions (repeat Open, selecting entries) leave the radio view as it was 
+signals-bandplan-ui: 63 passed, 1 failed

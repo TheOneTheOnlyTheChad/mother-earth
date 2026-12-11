@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 11 Dec 2026
 
+## 11 Dec (see commit time) — **SIGNALS C13 release candidate `signals-c13-rc`** (records; not live)
+- **Path:** Chad's go for the C13 assessment; Gazette 55046 acquired on his go (government copy, sha256 `5cb728bc…0632`, kept privately); assessment rev 2 PASS (GPT); Chad accepted D1–D10; preview r0 (REVISE R1–R3), r1 (R1–R3 PASS, R4 REVISE), r2 (PASS); Chad's caps: module and first Open 20,000 B.
+- **Candidate `b7bfa8a1d23d887db5628cfb5a502c306812c78a`** (clean history on `c1d4fae`: the reviewed r2 tree plus REGISTER entry, manifest-tool note and GPT's r2 recheck). Manifest `reviews/evidence/2026-12-11-signals-c13-rc-manifest.json` (173 paths, `9791611c…fc48`); verifier `…-c13-rc-live-verify.js` (`78991152…d841`); local 173/173 with controls; fresh RC suites all pass; record `reviews/2026-12-11-signals-c13-rc.md`.
+- **Carried:** C3 intermittent timeout at r2 (108/1, then 111/0 twice; 111/0 first time at this RC). Module headroom 17 B.
+- **In force:** still the C8 manifest and verifier. **Next:** the ionosphere/correspondence scan, GPT's RC review, then Chad's Approve line naming the RC head. No merge or deployment.
+
 ## 11 Dec (see commit time) — **Evidence principle recorded in WORKING-RULES §4** (records only; 0/172 served paths changed)
 - **Chad's words (11 Dec), recorded as a standing rule:** Mother Earth can show supported observations and clearly qualified developing interpretations. Claim strength must match the evidence. As stronger evidence emerges, update, expand, qualify or withdraw the affected material, preserving provenance and revision history. Unsupported claims do not stay merely because we previously published them.
 - **ATAP (O6):** the contact's reply, relayed by Chad on 11 Dec, matches the state already recorded (resume in the new year; follow-up only if nothing arrives by mid-January, on Chad's decision). Kept privately on the Mac; no public detail added; nothing sent.

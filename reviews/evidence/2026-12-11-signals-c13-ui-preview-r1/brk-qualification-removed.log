@@ -1,0 +1,4 @@
+BREAK applied (pattern found): qualification-removed
+measured: module 19936 B; signals.html growth 1782 B; sources.html growth 856 B (against c1d4fae)
+FAIL 2d headline qualification present verbatim 
+signals-bandplan-ui: 75 passed, 1 failed

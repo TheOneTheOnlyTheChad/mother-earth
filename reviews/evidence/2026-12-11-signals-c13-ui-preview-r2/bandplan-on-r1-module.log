@@ -1,0 +1,9 @@
+MODULE_FROM 8195468bdc5ed02be5e9685b4782cb7e4a3307d1 (served module replaced; 0a and 1b refer to the committed module)
+measured: module 19983 B; signals.html growth 1782 B; sources.html growth 856 B (against c1d4fae)
+FAIL 2i all 20 source rows: edges, every service with its status, and page triplets, as typed from the source [["Medium-wave (AM) broadcasting","allocation row","526.5 kHz–1.6065 MHz","BROADCASTING (P)","Gazette 55046, PDF p.43 / printed p.43 / gazette p.618; PDF p.44 / printed p.44 / gazette p.619"]]
+FAIL 2j all 21 application records, with kind and geometry [["Medium-wave (AM) broadcasting","application","535.5 kHz–1.607 MHz","Medium Wave Sound Broadcasting (535.5 -1606.5 kHz)","Gazette 55046, PDF p.43 / printed p.43 / gazette p.618"],["FM broadcasting","application","87.5–108 MHz","FM Sound Broadcasting (87.5-108 MHz)","Gazette 55046, PDF p.94 / printed p.92 / gazette p.669; PDF p.95 / printed p.93 / gazette p.670"],["Aircraft landing guidance (ILS localiser)","application","108–112 MHz","ILS localiser (108-112 MHz)","Gazette 55046, PDF p.95 / pri
+FAIL 2u R4: every table range edge parses back to an exact fixture edge in Hz (no rounding) ["Medium-wave (AM) broadcasting: 526.5 kHz–1.607 MHz","Medium-wave (AM) broadcasting: 535.5 kHz–1.607 MHz"]
+FAIL 2v R4: medium-wave ranges shown exactly as 526.5 kHz–1.6065 MHz (allocation) and 535.5 kHz–1.6065 MHz (application) ["526.5 kHz–1.607 MHz","535.5 kHz–1.607 MHz"]
+FAIL 2w R4: every range edge in every entry’s details parses back to an exact fixture edge ["Medium-wave (AM) broadcasting: 1607000","Medium-wave (AM) broadcasting: 1607000"]
+FAIL 2x R4: the medium-wave details show 526.5 kHz–1.6065 MHz and 535.5 kHz–1.6065 MHz 
+signals-bandplan-ui: 74 passed, 6 failed

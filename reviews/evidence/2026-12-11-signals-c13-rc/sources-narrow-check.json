@@ -1,0 +1,38 @@
+{
+ "main@320": {
+  "docWidth": 357,
+  "wideCount": 1,
+  "wide": [
+   "A:doi:10.1016/j.icarus.2016.05.012"
+  ],
+  "bandplan": null
+ },
+ "main@390": {
+  "docWidth": 390,
+  "wideCount": 0,
+  "wide": [],
+  "bandplan": null
+ },
+ "rc@320": {
+  "docWidth": 357,
+  "wideCount": 1,
+  "wide": [
+   "A:doi:10.1016/j.icarus.2016.05.012"
+  ],
+  "bandplan": {
+   "right": 300,
+   "fits": true,
+   "codeRight": 299
+  }
+ },
+ "rc@390": {
+  "docWidth": 390,
+  "wideCount": 0,
+  "wide": [],
+  "bandplan": {
+   "right": 370,
+   "fits": true,
+   "codeRight": 367
+  }
+ }
+}

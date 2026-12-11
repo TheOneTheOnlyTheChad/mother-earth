@@ -1,0 +1,19 @@
+{
+ "verifier_same_as_c8_apart_from_pins_and_files": true,
+ "base_order_kept": true,
+ "appended": [
+  "signals-bandplan.js"
+ ],
+ "files_matching": 173,
+ "files": 173,
+ "mismatches": [],
+ "changed_vs_c8": [
+  "signals.html",
+  "sources.html"
+ ],
+ "candidate": "b7bfa8a1d23d887db5628cfb5a502c306812c78a",
+ "manifest_sha256": "9791611c5560ec023688779fb662aabb12ae86146868e6f1b42781e103f7fc48",
+ "verifier_pins_compared": "header line naming the manifest and its sha256; MANIFEST path; MANIFEST_SHA256; CANDIDATE; FILES list",
+ "verifier_sha256": "789911524c2e7fae2c8f1a7109eb0b93bb1a6bd4bf67551f47f0b2b0d32dd841",
+ "verifier_bytes": 21910
+}

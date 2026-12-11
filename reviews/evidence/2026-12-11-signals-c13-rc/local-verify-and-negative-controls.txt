@@ -1,0 +1,12 @@
+C13 RC local verification: pinned verifier 789911524c2e7fae… (regenerated with the served manifest path; the first generation pinned /tmp and was discarded) against a clean export of candidate b7bfa8a1d23d887db5628cfb5a502c306812c78a; only SITE replaced. Start 2026-12-11 11:31:15 SAST
+{"mode":"clean","at_utc":"2026-12-11T09:31:15.491Z","manifest_ok":true,"checked":173,"ok":173,"bad":[]}
+{"mode":"flip-module","at_utc":"2026-12-11T09:31:15.883Z","manifest_ok":true,"checked":173,"ok":172,"bad":["signals-bandplan.js"]}
+{"mode":"flip-manifest","at_utc":"2026-12-11T09:31:16.228Z","manifest_ok":false,"checked":173,"ok":173,"bad":[]}
+{"mode":"missing-module","at_utc":"2026-12-11T09:31:16.514Z","manifest_ok":true,"checked":173,"ok":172,"bad":["signals-bandplan.js"]}
+{"mode":"missing-data","at_utc":"2026-12-11T09:31:16.849Z","manifest_ok":true,"checked":173,"ok":172,"bad":["assets/signals/soundscape/nrs11-20201115-hmd-day-r160.bin"]}
+{"mode":"flip-json","at_utc":"2026-12-11T09:31:17.180Z","manifest_ok":true,"checked":173,"ok":172,"bad":["assets/signals/soundscape/nrs11-20201115-hmd-clip-vs-day.json"]}
+{"mode":"old-page","at_utc":"2026-12-11T09:31:17.503Z","manifest_ok":true,"checked":173,"ok":172,"bad":["signals.html"]}
+{"mode":"missing-image","at_utc":"2026-12-11T09:31:17.833Z","manifest_ok":true,"checked":173,"ok":172,"bad":["assets/signals/ionosphere/signals-iono-GR13L_20240502_102500.webp"]}
+-- the clean export checked with the in-force C8 verifier:
+{"mode":"clean","at_utc":"2026-12-11T09:31:18.139Z","manifest_ok":true,"checked":172,"ok":170,"bad":["signals.html","sources.html"]}
+End 2026-12-11 11:31:18 SAST

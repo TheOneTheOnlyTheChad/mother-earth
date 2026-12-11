@@ -1,0 +1,4 @@
+BREAK applied (pattern found): stale-adopt
+measured: module 19948 B; signals.html growth 1782 B; sources.html growth 856 B (against c1d4fae)
+FAIL 4h a build retired by leaving never reveals (stale completion) 
+signals-bandplan-ui: 75 passed, 1 failed

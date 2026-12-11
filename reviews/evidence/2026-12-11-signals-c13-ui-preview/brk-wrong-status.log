@@ -1,0 +1,5 @@
+BREAK applied (pattern found): wrong-status
+measured: module 19505 B; signals.html growth 1782 B; sources.html growth 856 B (against c1d4fae)
+FAIL 2i all 20 source rows: edges, every service with its status, and page triplets, as typed from the source [["Digital terrestrial TV","allocation row","470–606 MHz","BROADCASTING (P); Land mobile (S)","Gazette 55046, PDF p.131 / printed p.129 / gazette p.706; PDF p.132 / printed p.130 / gazette p.707"],["Digital terrestrial TV","allocation row","606–614 MHz","BROADCASTING (P); Land mobile (S); RADIO ASTRONOMY (P)","Gazette 55046, PDF p.132 / printed p.130 / gazette p.707; PDF p.133 / printed p.131 / gazette p.708"],["Digital terrestrial TV","allocation row","614–694 MHz","BROADCASTING (P); Land mobil
+FAIL 2l details state primary/secondary for every service 
+signals-bandplan-ui: 62 passed, 2 failed

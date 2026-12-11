@@ -1,0 +1,4 @@
+BREAK applied (pattern found): duplicate-insert
+measured: module 19947 B; signals.html growth 1782 B; sources.html growth 856 B (against c1d4fae)
+FAIL 4d repeated Open never inserts a second set (one list, one chart box, one table) 
+signals-bandplan-ui: 75 passed, 1 failed

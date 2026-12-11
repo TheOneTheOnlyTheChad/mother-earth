@@ -1,0 +1,5 @@
+BREAK applied (pattern found): ready-before-setup
+measured: module 19958 B; signals.html growth 1782 B; sources.html growth 856 B (against c1d4fae)
+FAIL 4l R2: an observer that throws during setup is a failure: view withdrawn, status names it, Try again {"h":false,"t":"Shown: selected allocations from the plan. Not measurements.","b":"Show the band chart (code only, about 20 KB)","bh":true}
+FAIL 4l2 Retry with a working observer shows exactly one chart 
+signals-bandplan-ui: 78 passed, 2 failed

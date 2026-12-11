@@ -1,0 +1,7 @@
+BREAK applied (pattern found): radio-roundtrip
+FAIL 0b module within 20000 B (Chad's cap, 11 Dec) 20061
+FAIL 0c first Open (module only) within 20000 B (Chad's cap, 11 Dec) 20061
+measured: module 20061 B; signals.html growth 1782 B; sources.html growth 856 B (against c1d4fae)
+FAIL 4o R2: an error while showing a selection withdraws C13’s view, names it and offers Try again; the radio view is untouched [{"h":true,"t":"Couldn’t show the band chart (detail failed). The rest of this section stays available.","b":"Try again","ra":0},[]]
+FAIL 5e C13 actions (repeat Open, selecting entries) leave the radio view as it was 
+signals-bandplan-ui: 76 passed, 4 failed
