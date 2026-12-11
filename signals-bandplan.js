@@ -54,7 +54,7 @@ const view = $('bp-view'), status = $('bp-status'), btn = $('bp-open'), LABEL = 
 const S = { gen: 0, state: 'idle', timer: 0, sel: -1, ro: null, w: 0 };
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const gr = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-const num = v => { const [a, b] = String(+v.toFixed(3)).split('.'); return gr(a) + (b ? '.' + b : ''); };
+const num = v => { const [a, b] = String(+v.toFixed(6)).split('.'); return gr(a) + (b ? '.' + b : ''); };
 const fq = h => h < M ? num(h / 1e3) + ' kHz' : num(h / M) + ' MHz';
 const rg = (a, b) => a === b ? fq(a) : (a < M) === (b < M) ? fq(a).replace(/ [kM]Hz$/, '') + '–' + fq(b) : fq(a) + '–' + fq(b);
 const pg = p => p ? 'Gazette 55046, ' + p.split(' ').map(t => { const [a, b, c] = t.split('/'); return `PDF p.${a} / printed p.${b} / gazette p.${c}`; }).join('; ') : '';

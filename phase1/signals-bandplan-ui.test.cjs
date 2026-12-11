@@ -76,6 +76,7 @@ const BREAKS = {
   'unguarded-redraw': ['m', [["S.ro = new ResizeObserver(guard(gen, draw));", "S.ro = new ResizeObserver(() => draw());"]]],
   'unguarded-select': ['m', [["view.addEventListener('click', ev => guard(S.gen, onClick)(ev));", "view.addEventListener('click', ev => onClick(ev));"]]],
   'key-in-disclosure': ['m', [['<p id="bp-key">', '<details><summary>Key</summary><p id="bp-key">'], ['choose from the list.</p>`', 'choose from the list.</p></details>`']]],
+  'faulty-precision': ['m', [["String(+v.toFixed(6))", "String(+v.toFixed(3))"]]],
   'radio-module-edited': ['r', [["const CAP = 'Illustrative diagram", "const CAP = 'Diagram"]]],
 };
 if (BREAK && !BREAKS[BREAK]) { console.log('unknown BREAK ' + BREAK); process.exit(2); }
@@ -130,7 +131,7 @@ const openBp = async p => { await p.click('#bp-open'); await waitDone(p); };
 const retry = async p => { if (!(await p.isVisible('#bp-open'))) return false; await p.click('#bp-open'); await waitDone(p); return true; };   // a hidden button (chart still shown) is a failure, not an abort
 const views = p => p.evaluate(() => document.querySelectorAll('#bp-view svg[aria-labelledby="bp-t"]').length);
 const pick = (p, i) => p.click(`#bp-list .bp-e[data-i="${i}"]`);
-const detail = p => p.evaluate(() => document.getElementById('bp-detail').textContent.replace(/\s+/g, ' '));
+const detail = p => p.evaluate(() => document.getElementById('bp-detail').innerText.replace(/[ \t\u00a0]+/g, ' '));   // innerText keeps a line break between list items
 const geom = (p) => p.evaluate(() => { const s = document.querySelector('#bp-view svg'); return { w: +s.getAttribute('width'),
   g: [...s.querySelectorAll('g[data-e]')].map(g => ({ e: +g.dataset.e, a: [...g.querySelectorAll('.bp-a')].map(r => [+r.getAttribute('x'), +r.getAttribute('width')]),
     p: [...g.querySelectorAll('.bp-p')].map(r => [+r.getAttribute('x'), +r.getAttribute('width')]), pt: [...g.querySelectorAll('.bp-pt')].map(l => +l.getAttribute('x1')),
@@ -174,7 +175,7 @@ const geom = (p) => p.evaluate(() => { const s = document.querySelector('#bp-vie
     ok('2s table caption says it is a summary and that the details add qualifiers, footnotes and notes', /summary/.test(cap) && /qualifiers, footnote numbers and notes/.test(cap), cap);
     // table: every source row and application of the fixture, with status and page triplets
     const rows = await p.$$eval('#bp-tbl tbody tr', rs => rs.map(r => [...r.cells].map(c => c.textContent)));
-    const fmt = h => { const n = h < 1e6 ? h / 1e3 : h / 1e6; const [a, z] = String(+n.toFixed(3)).split('.'); return a.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (z ? '.' + z : ''); };
+    const fmt = h => { const n = h < 1e6 ? h / 1e3 : h / 1e6; const [a, z] = String(n).split('.'); return a.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (z ? '.' + z : ''); };
     const unit = h => h < 1e6 ? ' kHz' : ' MHz';
     const rtext = ([a, z]) => a === z ? fmt(a) + unit(a) : (unit(a) === unit(z) ? fmt(a) + '–' + fmt(z) + unit(z) : fmt(a) + unit(a) + '–' + fmt(z) + unit(z));
     const cite = s => 'Gazette 55046, ' + s.split(' ').map(t => { const [a, b, c] = t.split('/'); return `PDF p.${a} / printed p.${b} / gazette p.${c}`; }).join('; ');
@@ -185,11 +186,25 @@ const geom = (p) => p.evaluate(() => { const s = document.querySelector('#bp-vie
     const apps = rows.filter(r => r[1] !== 'allocation row'), expApps = FIX.flatMap(e => e.A.map(a => [e.n, a]));
     ok(`2j all ${expApps.length} application records, with kind and geometry`, apps.length === expApps.length && expApps.every(([n, a], k) => { const r = apps.filter(x => x[0] === n)[expApps.filter(y => y[0] === n).findIndex(y => y[1] === a)];
       return r && (a.text ? r[1] === 'application (text only)' : a.pt ? r[1] === 'application (point)' && r[2] === rtext([a.pt, a.pt]) : r[1] === 'application' && r[2] === rtext(a.hz)) && /Gazette 55046, PDF p\./.test(r[4]); }), apps.slice(0, 4));
+    // R4: every displayed range edge, parsed back to Hz without any formatting rule, equals the fixture exactly (table and details)
+    const back = s => { const out = []; for (const m of s.matchAll(/(\d[\d ]*(?:\.\d+)?)( kHz| MHz)?–(\d[\d ]*(?:\.\d+)?) (kHz|MHz)|(\d[\d ]*(?:\.\d+)?) (kHz|MHz)/g)) {
+        if (m[3] !== undefined) { const u1 = (m[2] || ' ' + m[4]).trim(), u2 = m[4]; out.push([hz(m[1].replace(/ /g, ''), u1), hz(m[3].replace(/ /g, ''), u2)]); }
+        else out.push([hz(m[5].replace(/ /g, ''), m[6])]); } return out; };
+    const allHz = new Set(FIX.flatMap(e => [...e.R.flatMap(r => r.hz), ...e.A.flatMap(a => a.hz || (a.pt ? [a.pt] : [])), ...(e.point ? [e.point * 1e6] : [])]));
+    const cellEdges = rows.flatMap(r => back(r[2]).flat());
+    const badCells = rows.filter(r => r[1] === 'allocation row' || r[1] === 'application' || r[1] === 'application (point)').flatMap(r => back(r[2]).flat().filter(h => !allHz.has(h)).map(h => r[0] + ': ' + r[2]));
+    ok('2u R4: every table range edge parses back to an exact fixture edge in Hz (no rounding)', cellEdges.length >= 40 && badCells.length === 0, badCells);
+    const mw = rows.filter(r => r[0] === 'Medium-wave (AM) broadcasting').map(r => r[2]);
+    ok('2v R4: medium-wave ranges shown exactly as 526.5 kHz–1.6065 MHz (allocation) and 535.5 kHz–1.6065 MHz (application)', JSON.stringify(mw) === JSON.stringify(['526.5 kHz–1.6065 MHz', '535.5 kHz–1.6065 MHz']), mw);
     // detail panel: qualifiers, footnotes and material notes per entry
     const ord = await p.$$eval('#bp-list .bp-e', bs => bs.map(x => +x.dataset.i));
     const det = [];
     for (const i of ord) { await pick(p, i); det.push([i, await detail(p)]); }
     const byName = Object.fromEntries(det.map(([i, t]) => [names[ord.indexOf(i)], t]));
+    const detBad = FIX.flatMap(e => { const t = byName[e.n] || '', seg = (t.split('Allocation rows')[1] || '').replace(/PDF p\.\d+ \/ printed p\.\d+ \/ gazette p\.\d+/g, ' | '); const lists = seg.split('Notes:')[0];
+      return back(lists).flat().filter(h => !allHz.has(h)).map(h => e.n + ': ' + h); });
+    ok('2w R4: every range edge in every entry’s details parses back to an exact fixture edge', detBad.length === 0, detBad);
+    ok('2x R4: the medium-wave details show 526.5 kHz–1.6065 MHz and 535.5 kHz–1.6065 MHz', (byName['Medium-wave (AM) broadcasting'] || '').includes('526.5 kHz–1.6065 MHz') && (byName['Medium-wave (AM) broadcasting'] || '').includes('535.5 kHz–1.6065 MHz'));
     const qmiss = FIX.flatMap(e => (e.q || []).filter(s => !(byName[e.n] || '').includes(s)).map(s => e.n + ': ' + s));
     ok('2k details carry the required qualifiers, footnote IDs and material notes', qmiss.length === 0, qmiss);
     ok('2l details state primary/secondary for every service', FIX.every(e => e.R.every(r => r.sv.every(([s, k]) => (byName[e.n] || '').includes(s) && (byName[e.n] || '').includes(k === 'P' ? 'primary' : 'secondary')))));
