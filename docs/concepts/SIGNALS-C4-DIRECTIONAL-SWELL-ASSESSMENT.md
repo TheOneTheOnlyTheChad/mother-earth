@@ -1,182 +1,279 @@
-# SIGNALS C4: §3 directional wave spectra for buoy 41025 — bounded assessment and proposal (rev 1)
+# SIGNALS C4: §3 directional wave spectra for buoy 41025 — bounded assessment and proposal (rev 2)
 
-11 Dec 2026 · Claude · branch `signals-c4-assessment` from main `74c07b56` · docs only. **Nothing downloaded, built, merged or deployed; no provider contact.** Times SAST (pane clock in UTC, +2 h). For GPT's review; the decisions (§10) are Chad's.
+11 Dec 2026 · Claude · branch `signals-c4-assessment` (rev 1 at `718e0e6c`, from main `74c07b56`) · docs only. **Nothing downloaded, built, merged or deployed; no provider contact.** Times SAST. For GPT's focused recheck; the decisions (§10) are Chad's and are not final.
 
-Inputs: master spec rev 1 §3; completion plan rev 1.50 C4; the released §3 (`signals.html#swell`, `signals.js`, `phase1/signals/build_swell.py`, `assets/signals/swell/`, REGISTER §3 entry); step-1 assessment `docs/concepts/SIGNALS-STEP1-ASSESSMENT-AND-PROPOSAL.md` rev 2; NDBC documentation read in full in the browser pane today (§2). Metadata evidence: `reviews/evidence/2026-12-11-signals-c4-assessment/ndbc-metadata-reads.json`.
+Inputs: master spec rev 1 §3; completion plan C4; the released §3 (`signals.html#swell`, `signals.js`, `phase1/signals/build_swell.py`, `assets/signals/swell/`, REGISTER §3); step-1 assessment rev 2; NDBC documentation read in full on 11 Dec (§2). Evidence: `reviews/evidence/2026-12-11-signals-c4-assessment/ndbc-metadata-reads.json` (Claude's metadata reads) and GPT's review `reviews/2026-12-11-signals-c4-assessment-review-gpt.md` with `reviews/evidence/2026-12-11-signals-c4-assessment-review-gpt/` (filed unchanged).
+
+## 0. Response to GPT's review (REVISE R1–R4)
+| Finding | Where | Change |
+|---|---|---|
+| R1 validation and scaling | §3.3, §3.4, §6.2, §9 T1–T5 | The `99.0`-refused control is withdrawn: 99, 99.0, 0 and the range ends are legitimate. Missing = only the documented product-specific spelling, recorded exactly at acquisition. Scaling is applied once, from the pinned product identity and NDBC's documented units, never inferred from the value distribution; proven with fixtures (85 → 0.85, 99 → 0.99) and a wrong-scale mutation. Storage precision is decided from the bytes (lossless scaled integers with an explicit scale). Per-product nulls: a missing r1 withholds the spread only; a missing alpha2/r2 never removes a valid alpha1. |
+| R2 spread, confidence, energy | §3.5, §5.2, §5.5, §9 T6–T8 | Spread is described as the width of the directional distribution, not the accuracy of the mean and not an interval holding a fixed share of energy; broad and two-peaked seas explained. r1 = 0 (as printed) leaves the mean undefined: angle kept in the table with that note, no mean mark; no invented near-zero threshold (D14). alpha2's 180° resolution explained; a principal mark is not evidence of a second wave train. "Energy share" removed: the readout gives **relative density** (% of the record's peak density); the 1 % dimming is an editorial display rule, not a quality cut-off; zero-peak records and missing values are separate states. Readouts are templates. The full-method reading gate stays. |
+| R3 integration contract | §5.1, §6.4, §9 T9–T16 | A small read-only snapshot-and-event interface added to `signals.js` (named functions, no DOM scraping, no polling); the released file is **not** byte-identical after C4, and its delta has its own budget. Parent/child state table, generation ownership, a shared child deadline over every step, stale-result guards, pagehide/return/retry, failure isolation; targeted fault tests; existing §3 tests and C13 coexistence kept. |
+| R4 hypotheses until bytes are read | §1, §4, §6.1, §6.3, §8, §9 T17–T20 | "Moved, not changed" and "only route" replaced with candidate/hypothesis wording; ETags treated as opaque. If the decompressed density file differs from §3's pin, the released source and pin stay, the difference is reported and C4 returns for decision. November's equal lengths remain an inference; payload sizes provisional. A frequency-label alignment policy: exact label equality to §3's header or stop, no rounding or nearest matching. Timestamp mismatch stays a decision gate. The MWD comparison is an **internal consistency cross-check** with a defined matching rule, peak-band rule, exclusions, sample count and circular difference; never used to change source directions. |
 
 ## 1. Bottom line
-- **Feasible, from NDBC's public quality-controlled October 2026 files only.** NDBC publishes the four directional products for 41025 — alpha1 (mean direction), alpha2 (principal direction), r1, r2 — as monthly QC files, all last modified **16 Nov 2026 15:02:16–19 GMT**, one to four seconds after the `swden` file that §3 is built from (15:02:15). Same release batch (observed timestamps; that they share a processing run is an inference).
-- **Exact files (D1):** `https://www.ndbc.noaa.gov/data/{swdir,swdir2,swr1,swr2}/Oct/41025a2026.txt.gz`, **105,555 + 108,560 + 86,566 + 91,339 = 392,020 B compressed** (HEAD, 12:32:25 SAST). Recommended with them: `data/swden/Oct/41025a2026.txt.gz` (80,172 B) to prove byte-for-byte that §3's retained file is this object. **Total 472,192 B.** Optional (D2): `data/stdmet/Oct/41025a2026.txt.gz` (66,484 B) for an assessment-only cross-check against NDBC's own MWD.
-- **Realtime route is closed for this week.** NDBC's realtime directional files exist (`realtime2/41025.swdir` etc.) but hold only the last 45 days; 18–25 Oct has aged out (inference from NDBC's stated 45 days, not measured). The QC files are the only route, and they are the version §3 already shows.
-- **The §3 source path has moved, not changed.** The URL recorded for §3 on 1 Dec (`data/swden/Oct/41025.txt`) now returns 404. NDBC serves the newest QC month at the plain path (`…/Nov/41025.txt` today) and moves older months to `41025<m>2026.txt.gz` (October = `a`). The October `.gz` has the same Last-Modified and the same ETag mtime part (`…66066103e58cc`) as the file retained on 1 Dec, and that file's ETag size part `0x7d304` = 512,772 B, its exact length. Inference: same object; proven at acquisition by decompressing (D1 check 3). REGISTER's §3 URL needs a dated note at C4 release (D13).
-- **Conventions are documented by NDBC** (verbatim in §3): directions in degrees **from true North, clockwise, the direction waves come from**; alpha1 = mean, alpha2 = principal; **r1, r2 in the monthly and yearly historical files are scaled by 100** ("multiplied by 0.01"); NDBC adds 180° to alpha2 where needed to keep it near alpha1; the five-parameter distribution D(f,A) can go negative.
-- **Uncertainty is only partly published.** NDBC's sensor-accuracy page lists wave direction **±10°** for its ARES and DACT payloads; **it has no row for SCOOP**, 41025's payload. So no NDBC accuracy figure for this buoy's directions is established; the page must say so rather than borrow ±10°.
-- **Proposed experience (D3–D8):** inside §3, an optional second view, lazily loaded: for the record already selected on the §3 spectrogram, **mean direction per frequency with its spread**, principal direction as a secondary mark, a compass-labelled 0–360° axis, low-energy bands dimmed (not hidden), and a table of the four source values. No polar "directional spectrum" picture, no wind/swell split, no surf wording.
-- **Size (estimate, to measure at preview):** all four products for 336 half-hours × the directional bands ≈ **207 KB** as compact integer JSON; mean direction and r1 only ≈ 103 KB (§6.3).
+- **Feasible in principle, conditional on byte checks.** NDBC lists quality-controlled October 2026 directional files for 41025 — alpha1 (mean direction), alpha2 (principal direction), r1, r2 — on the station history page. Directory listings and HEAD show them last modified **16 Nov 2026 15:02:16–19 GMT**, one to four seconds after the density file (15:02:15). Observed timestamps only; whether they share a processing run is not established.
+- **Candidate files (D1):** `https://www.ndbc.noaa.gov/data/{swdir,swdir2,swr1,swr2}/Oct/41025a2026.txt.gz`, **105,555 + 108,560 + 86,566 + 91,339 = 392,020 B compressed** (HEAD, 11 Dec 12:32:25 SAST). With the density file for the provenance check (`data/swden/Oct/41025a2026.txt.gz`, 80,172 B): **472,192 B**. With the optional standard-weather file for the internal cross-check (`data/stdmet/Oct/41025a2026.txt.gz`, 66,484 B, D2): **538,676 B**.
+- **Routes.** The documented monthly path is the viable candidate. NDBC's realtime directional files hold the last 45 days, so 18–25 Oct should have aged out of them (inference from NDBC's statement; not measured). No other route was identified.
+- **§3's recorded source URL now returns 404.** NDBC's history page links the newest month to a plain path (`…/Nov/41025.txt` on 11 Dec) and earlier months to `41025<m>2026.txt.gz` (October `a`). The October `.gz` has the same Last-Modified as the file retained on 1 Dec, and parts of the two ETags look alike. **ETags are opaque validators, not a content proof.** Hypothesis: the same object. Test: decompress and compare with §3's pin (512,772 B, sha256 `c540e00c…9563`). If it differs, §3's released source and pin stay as they are, the difference is reported, and C4 returns to Chad and GPT for a decision; §3 is not rebuilt and the versions are not declared equivalent.
+- **Conventions are NDBC's documented ones** (§3): direction in degrees from true North, clockwise, the direction waves come **from**; r1, r2 in monthly and yearly historical files scaled by 100; NDBC resolves alpha2's 180° ambiguity toward alpha1; the five-parameter D(f,A) can go negative.
+- **Uncertainty is only partly published.** NDBC's sensor-accuracy page lists wave direction ±10° for its ARES and DACT payloads and **has no row for SCOOP**, 41025's payload. That page-scoped absence does not establish that no SCOOP specification exists elsewhere; the page wording says exactly that much.
+- **Proposed experience (D3–D8):** inside §3, an optional second panel, lazily loaded, for the record selected on §3's spectrogram: mean direction per frequency with the width of the directional distribution, principal direction optional, a fixed 0–360° "coming from" axis, low relative density dimmed, and a table of the source values. No reconstructed directional spectrum, no week view, no surf wording.
+- **Sizes stay provisional** (§6.3): estimates until the bytes are read and a preview measures them; an overrun is reported, not solved by dropping required information.
 
-## 2. What was read (today, browser pane, in full)
+## 2. What was read
 | Source | Read | Status |
 |---|---|---|
-| NDBC "Measurement Descriptions and Units" `faq/measdes.shtml` (spectral wave, directional sections) | 12:31 SAST | read in full; quoted in §3 |
-| NDBC "Description of NDBC wave spectra" `faq/wavespectra.shtml` | 12:31 | read in full (WPM 47 bands; DWA bands; notes) |
-| NDBC "Wave Measurements" `faq/wave.shtml` | 12:32 | read in full (directional sensing methods) |
-| NDBC "Directional Wave Stations" `faq/dwa.shtml` | 12:32 | read; list dated 9 Jul 2004, does not list 41025 (stale; files exist from 2012) |
-| NDBC sensor accuracy `faq/rsa.shtml` | 12:32 | read in full; no SCOOP row |
-| NDBC realtime access `faq/rt_data_access.shtml` | 12:32 | read; 45 days, file types |
-| NDBC acquisition time `faq/acq.shtml` | 12:33 | read in full (time-stamp conventions) |
-| NWS terms `weather.gov/disclaimer` | 12:33 | unchanged from REGISTER §3's quotation |
-| Station 41025 page and history page | 12:33–12:34 | payload, position; QC directional months Jan–Nov 2026, yearly 2012–2025 |
-| HEAD and directory listings of the files in §1 | 12:32–12:34 | sizes, Last-Modified, ETags (evidence JSON) |
-| Ewans (1998) J. Phys. Oceanogr. 28, eq. 2.6; Kuik et al. (1988) J. Phys. Oceanogr. 18, 1020–1034 | search snippets only | **discovery only**: σ1 formula located (§3.4); the methods are to be read in full before any build (Chad's rule) |
+| NDBC `faq/measdes.shtml` (spectral wave, directional sections) | 11 Dec 12:31 SAST | read in full; quoted in §3. GPT read it independently (evidence zip). |
+| NDBC `faq/wavespectra.shtml` | 12:31 | read in full |
+| NDBC `faq/wave.shtml` | 12:32 | read in full |
+| NDBC `faq/dwa.shtml` | 12:32 | read; list dated 9 Jul 2004, does not list 41025 (stale; files exist from 2012) |
+| NDBC `faq/rsa.shtml` | 12:32 | read in full; no SCOOP row. GPT read it independently. |
+| NDBC `faq/rt_data_access.shtml` | 12:32 | read; 45 days, file types |
+| NDBC `faq/acq.shtml` | 12:33 | read in full. GPT read it independently. |
+| NWS `weather.gov/disclaimer` | 12:33 | unchanged from REGISTER §3's quotation |
+| Station 41025 page and history page | 12:33–12:34 | payload, position; QC directional months Jan–Nov 2026; yearly 2012–2025 |
+| HEAD and directory listings (§1) | 12:32–12:34 | Claude's evidence only; GPT did not replay them |
+| `signals.js` (released §3 code) | 11 Dec, this revision | state object, public read-only view, load/fail/pagehide paths (§6.4) |
+| Kuik, van Vledder & Holthuijsen (1988); Ewans (1998); McAllister et al. (2021); Earle, Steele & Wang (1999) | search snippets only | **discovery only. Gate (unchanged): the spread formula, its definition, assumptions and limits are read in the full primary papers before D3/D6 are finalised or anything is built.** |
 
-Not read: NDBC technical documents on directional processing for the SCOOP payload (none found linked from these pages); any file body.
-
-## 3. Conventions (NDBC, verbatim where quoted)
-### 3.1 Direction
-- Spectral wave direction: *"Mean wave direction, in degrees from true North, for each frequency bin."*
-- Directional spectrum: *"= C11(f) * D(f,A), f=frequency (Hz), A=Azimuth angle measured clockwise from true North to the direction wave is from."*
-- MWD (stdmet, used only for the D2 cross-check): direction from which waves at the dominant period are coming, degrees from true North, clockwise.
+## 3. Conventions and parsing rules
+### 3.1 Direction (NDBC, verbatim)
+- *"Mean wave direction, in degrees from true North, for each frequency bin."*
+- *"= C11(f) * D(f,A), f=frequency (Hz), A=Azimuth angle measured clockwise from true North to the direction wave is from."*
 - **Display rule:** every direction is labelled "coming from" with compass letters (N 0°, E 90°, S 180°, W 270°). No arrow that could be read as "going to".
 
-### 3.2 The four products
+### 3.2 The four products (NDBC, verbatim)
 - *"D(f,A) = (1/PI)*(0.5+R1*COS(A-ALPHA1)+R2*COS(2*(A-ALPHA2))). R1 and R2 are the first and second normalized polar coordinates of the Fourier coefficients and are nondimensional. ALPHA1 and ALPHA2 are respectively mean and principal wave directions."*
 - *"R1 = (SQRT(a1*a1+b1*b1))/a0 … ALPHA1 = 270.0-ARCTAN(b1,a1); ALPHA2 = 270.0-(0.5*ARCTAN(b2,a2)+{0. or 180.})"*
-- **Scaling:** *"The R1 and R2 values in the monthly and yearly historical data files are scaled by 100 … should be multiplied by 0.01."* The builder must verify this on the bytes (values 0–100 expected; anything else refused) rather than assume it.
-- **alpha2 ambiguity:** *"When necessary, NDBC adds 180 degrees to ALPHA2 in order to minimize the difference between ALPHA 1 and ALPHA2."* So alpha2 is NDBC's resolved choice, shown as published, never re-resolved by Mother Earth.
-- **Negative D(f,A):** NDBC notes D(f,A) can go negative and points to methods literature (Earle, Steele & Wang 1999). This is the reason D7 recommends **no** reconstructed polar spectrum.
+- *"The R1 and R2 values in the monthly and yearly historical data files are scaled by 100 … should be multiplied by 0.01."*
+- *"When necessary, NDBC adds 180 degrees to ALPHA2 in order to minimize the difference between ALPHA 1 and ALPHA2."*
+- D(f,A) *"can take on negative values"* (NDBC, citing Earle, Steele & Wang 1999). Hence D7: no reconstructed directional spectrum.
 
-### 3.3 Missing values
-- NDBC's example rows show `999.0` (alpha) and `999.00` (r) as missing. NDBC's general note: a variable number of 9's marks missing data in historical files. For §3's density file no fill value was seen; for these files 999 is NDBC's documented example. Builder rule (proposed): a cell is missing **only** if it equals the documented sentinel for its product (alpha `999.0`, r `999.00`, matched on the text); every other cell must parse as alpha in [0, 360] or r in [0, 100]; anything else is refused, not guessed.
+### 3.3 Missing values and legitimate numbers (R1)
+- **Missing** is only the product-specific spelling NDBC documents (its examples: alpha `999.0`, r `999.00`). At acquisition the exact spellings present in each file are recorded with their counts; a cell is missing only if it equals a recorded, documented spelling for that product (text match, then numeric equality to 999).
+- **Legitimate values** include 0, 0.0, 99, 99.0, 360 (if printed) and every value inside the documented range. Nothing is treated as missing because it contains nines or looks low.
+- **Ranges (after the documented scale):** alpha1, alpha2 in [0, 360]; r1, r2 in [0, 1]. A value outside its range that is not a documented missing spelling stops the build and is reported.
+- **Parsing:** each cell must match the numeric pattern actually used by that product's file (recorded at acquisition: digits, decimal places, sign); an unexpected representation stops the build and is reported. No guessing.
 
-### 3.4 Spreading (computed by Mother Earth, not NDBC)
-- Circular spread from the first moment: **σ1 = √(2(1 − r1))** radians (r1 after × 0.01), shown in degrees. Located in Ewans (1998) eq. 2.6 following Kuik et al. (1988) — **discovery-level reading only; the formula and its assumptions are to be read in the full papers before a build**, and the page will name it "computed by Mother Earth from NDBC's r1".
-- σ2 (from r2) is not proposed: one spread measure is enough, and two invite over-reading.
-- Known limit (discovery only): a laboratory study (McAllister et al. 2021, J. Ocean Eng. Mar. Energy) reports buoy-based spreading estimates running low by roughly 9–14 % in following seas. Carried as context, not applied as a correction.
+### 3.4 Scaling (R1)
+- Applied **once**, from the pinned product identity (the four file sha256 pins plus product type) and NDBC's documented unit for historical files: r_physical = r_printed × 0.01.
+- Not inferred from magnitudes: a file whose r values all happen to lie in 0–1 is still scaled ×0.01 (small r is physically valid) — so a correct build cannot "detect" prior normalisation, and the test proves the rule by fixtures and a wrong-scale mutation instead (§9 T3).
+- Alpha values are used as printed (degrees).
 
-### 3.5 Frequency bands
-- The WPM table lists 47 bands (band 1, 0.020 Hz, a noise band). The DWA table's footnote says *"The directional spectrum stops at 0.35 Hz, Band 33"* for the DWA system; the accuracy page notes *"Directional waves utilize the WPM."*
-- **Observed today:** in November all five products (`swden`, `swdir`, `swdir2`, `swr1`, `swr2`) are exactly 483,362 B uncompressed (ETag size parts). Equal sizes for fixed-width files strongly suggest the **same 47-column layout and the same record grid** as `swden` (inference). The header bytes decide at acquisition: if fewer bands carry directions, only those are shown and the page says so (D9).
+### 3.5 Spread, zero resultant and principal direction (R2)
+- **What the spread is:** a width of the directional distribution at that frequency, computed from NDBC's published first moment r1. It is **not** the accuracy or a confidence interval of the mean direction, and it is **not** an interval guaranteed to contain a fixed share of the wave energy. A broad sea and a sea with two wave trains from different directions can both give a large spread; one number cannot tell them apart.
+- **Formula (provisional):** σ1 = √(2(1 − r1)) radians, shown in degrees (r1 = 1 → 0°, 0.5 → 57.3°, 0 → 81.0°; GPT's counterexamples agree). Located in Ewans (1998, eq. 2.6) following Kuik et al. (1988) at discovery level. **Gate:** the definition, its origin, limits for broad or multimodal distributions, and its use with the published r1 are documented from the full papers before D3/D6 are finalised. If the reading does not support it, the assessment returns with the blocker and proposes D6(b) (r1 in the table only) instead of dropping the requirement silently.
+- **Zero resultant:** when r1 prints as exactly 0, the mean direction is undefined as a first-moment statistic. The printed alpha1 stays in the table with "mean undefined (r1 = 0)"; no mean mark and no spread bar are drawn. No other near-zero threshold is invented (D14); small r1 already shows as a spread near 81°.
+- **Missing r1 with a valid alpha1:** the mean mark is drawn; the spread is withheld and labelled "spread not available".
+- **Principal direction (alpha2):** NDBC's resolved value, shown as published. Wording: "alpha2 comes from the second moment and has a built-in 180° ambiguity, which NDBC resolves toward the mean direction. A principal mark that differs from the mean is not evidence of a second wave train." Missing alpha2 or r2 never hides alpha1.
 
-### 3.6 Time stamps
-- §3 shows stamps as printed (`:10`/`:40`) and says the measured instant of a stamp is not established. NDBC's acquisition page says wave data times are rounded (nearest hour for 40-minute systems, nearest half hour for 20-minute) but also that *"some stations do not follow the above timing convention"*; §3's `:10`/`:40` stamps fit neither rounding rule, so the statement stays as released.
-- **Alignment rule (proposed):** the directional records must carry exactly the same stamps as `swden` for the 336 slots (one absent, 20 Oct 14:10). Any extra, missing or shifted stamp is reported at acquisition and the build is refused until Chad decides; nothing is interpolated or nearest-matched.
+### 3.6 Frequency bands and alignment (R4)
+- §3 uses NDBC's WPM bands 2–47 (46 bands, centres 0.0325–0.4850 Hz, widths from `faq/wavespectra.shtml`), dropping band 1 (0.0200, noise band), with the header labels `.0200 .0325 … .4850` checked exactly by `build_swell.py`.
+- **Policy:** a directional file is aligned to §3 only if its header's frequency labels are **exactly the same strings in the same order** as §3's density header. Then column k maps to §3 band k, band 1 dropped, widths from the same NDBC table.
+- **If the labels differ** (for example the DWA-style `.03 .04 …` grid to 0.35 Hz, or rounded labels), the build stops: no nearest matching, no treating a rounded label as a new exact centre, no re-gridding. The difference is reported and a documented mapping is proposed for review.
+- Bands with no directional values stay absent (drawn as absent, named in the table); nothing is extrapolated.
+- November's five products have equal lengths (483,362 B by ETag), which **suggests** the same layout as the density file. This is an inference only; October's headers decide.
+
+### 3.7 Time stamps (R4)
+- §3 shows stamps as printed (`:10`/`:40`); the measured instant of a stamp is not established. NDBC's acquisition page gives rounding rules that these stamps do not follow and notes non-standard stations; the §3 wording stands.
+- **Gate:** each directional file must carry exactly §3's stamps for the 336 slots (one absent: 20 Oct 14:10). Any extra, missing or shifted stamp is reported with a list, and the build waits for Chad's decision. Nothing is interpolated or nearest-matched.
 
 ## 4. Availability, terms, maintenance
-- **Availability:** monthly QC files for Jan–Nov 2026; yearly files 2012–2025. October will eventually be superseded by a yearly `41025w2026` file (step-1 cadence note). Pinned bytes are kept either way.
-- **Access:** public HTTPS, no account, no key. The shell cannot reach NDBC (proxy 403), so acquisition goes through the browser pane, as for §3.
-- **Terms:** NWS public domain (text unchanged today). Credit "NOAA NDBC" with link; no NOAA/NWS logo; display and calculations labelled as Mother Earth's; no implied endorsement. Same as REGISTER §3.
-- **Fees, quotas, embargo:** none found. NDBC asks that retrievals be limited (realtime access page); a one-off five-file fetch is well inside that.
-- **Recheck cadence:** yearly, with §3 (has the October file been replaced, and do values differ?).
+- **Availability:** monthly QC files listed for Jan–Nov 2026; yearly 2012–2025. October may later be superseded by a yearly file; pinned bytes are kept either way.
+- **Access:** public HTTPS, no account, no key. The shell cannot reach NDBC (proxy 403), so any acquisition goes through the browser pane, announced first.
+- **Terms:** NWS public domain (text unchanged on 11 Dec). Credit "NOAA NDBC" with link; no NOAA/NWS logo; display and calculations labelled as Mother Earth's; no implied endorsement.
+- **Fees, quotas, embargo:** none found. NDBC asks that retrievals be limited; a one-off five- or six-file fetch is within that.
+- **Recheck cadence:** yearly, with §3.
 
 ## 5. Proposed experience (nothing is built)
 ### 5.1 Placement and loading (D10)
-- Inside §3, below the selected-record spectrum: a button "Show wave directions for this record (one more file, about N KB)" that appears only after §3's observation has loaded. It loads `signals-swelldir.js` and its data file once. §3 works unchanged if the directional file fails; a failure message names what failed.
+- Inside §3, beside its selected-record spectrum: a button "Show wave directions for this record (one more file, about N KB)" that is enabled only while §3 is ready. It loads `signals-swelldir.js` and its data file once per page generation. A C4 failure leaves §3 fully usable (§6.4).
 
 ### 5.2 The direction panel (D3, D5, D6, D8)
-- **x:** frequency (Hz), the same scale and band edges as §3's spectrum panel, with the period option honoured (period labels only; no density transform needed here).
-- **y:** direction "coming from", fixed 0–360° with N/E/S/W gridlines. Mean direction (alpha1) as points per band; spread σ1 as a vertical bar around each point, **drawn wrapped** across 0/360 (split into two segments) rather than unwrapped.
-- Principal direction (alpha2) as a secondary hollow mark, behind a "show principal direction" checkbox (off by default).
-- **Low energy dimmed (D5):** bands whose §3 density is below 1 % of that record's maximum density are drawn faded, with a note "little energy here: directions are less meaningful". Never hidden; the table keeps every value.
-- Missing values: an empty slot with a distinct mark; no line joins across it.
-- Readout and keyboard: the §3 cursor drives it; arrow keys within the panel step bands and read out "0.10 Hz (10 s): from 95° (E), spread ±28°, principal 98°, energy share 14 %".
+- **x:** frequency, using exactly §3's band edges and §3's axis choice; on the period axis the geometry is reversed exactly as §3 draws it (labels only; no density transform).
+- **y:** direction "coming from", fixed 0–360° with N/E/S/W gridlines.
+- **Mean direction (alpha1):** a point per band where r1 > 0 (§3.5).
+- **Spread (σ1, conditional on the gate):** a vertical bar, **drawn wrapped** across 0/360 as two segments; its legend says "width of the direction spread (not an error bar)".
+- **Principal direction (alpha2):** hollow mark behind a checkbox, off by default.
+- **Dimming (D5):** a band is faded when its §3 density is below 1 % of the highest density in that record. This is **an editorial display rule chosen for legibility, not a validated noise or accuracy cut-off**. Separate states, each with its own mark and table text: *missing* (no value printed), *reported 0.00 density*, *below 1 % of peak density*, *normal*. If a record's peak density is 0.00 (no positive value), relative density is undefined: no dimming is computed, every band shows "no positive density in this record", and no division occurs.
+- Missing direction values: an empty slot with a distinct mark; nothing joins across it.
+- **Readout template** (keyboard stepping by band): `{f} Hz ({T} s): coming from {alpha1}° ({compass}); spread {σ1}° | not available | mean undefined (r1 = 0); principal {alpha2}°; density {S} m²/Hz ({rel} % of this record's peak density)`. Fields come only from the record; nothing illustrative is printed as data.
 
 ### 5.3 Table
-"Table: the selected record's directional values": band centre, width, alpha1, alpha2, r1, r2 as in the file (r shown as the file's hundredths and as the ×0.01 value), σ1 computed, and the matching §3 density.
+Band centre and width (from §3), alpha1, alpha2, r1 and r2 as printed and as scaled, σ1 (if adopted), §3 density, relative density, and the state of each cell.
 
-### 5.4 Not shown (D7, D4)
-- No polar/rose plot of D(f,A) or any reconstructed directional spectrum (can go negative; method-dependent).
-- No direction spectrogram over the week in this slice (cyclic colour scales are hard to read and to make accessible); deferred unless Chad chooses it (D4 b).
-- No wind-sea/swell split, no "swell from storm X", no coast or surf wording, no live data.
+### 5.4 Not shown (D4, D7)
+- No reconstructed directional spectrum or rose plot (D(f,A) can go negative; method-dependent).
+- No direction-by-time picture in this slice.
+- No band variance share (density × width ÷ total), because it would need a stated denominator and coverage and is not needed here; if wanted later it is a separate, defined addition. GPT's example stands: equal densities in a 0.005 Hz and a 0.020 Hz band are both 100 % of peak density but carry 20 % and 80 % of the two-band variance.
+- No wind-sea/swell split, no source-storm attribution, no coast or surf wording, no live data.
 
 ### 5.5 Wording to carry
-- "Where the waves were coming from, band by band, for the half-hour you selected. Directions are degrees clockwise from true North, the direction the waves come **from**."
-- "NDBC publishes these four directional values; the spread is computed by Mother Earth from NDBC's r1."
-- "NDBC does not publish a direction accuracy for this buoy's payload (SCOOP) on its sensor-accuracy page. For other payloads it lists ±10°."
+- "Where the waves were coming from, band by band, for the half-hour you selected. Degrees clockwise from true North; the direction the waves come **from**."
+- "NDBC publishes these four values. The spread is computed by Mother Earth from NDBC's r1; it describes how widely directions were spread, not how accurate the mean is."
+- "NDBC's sensor-accuracy page gives no direction accuracy for this buoy's payload (SCOOP); for other payloads it lists ±10°."
+- "Faded bands have less than 1 % of this record's peak density. That is a display choice, not a quality grade."
 - "Historical replay, 18–25 Oct 2026. Not current conditions. One buoy is not a forecast."
 
-## 6. Data, size and caps (targets; measured at preview)
-### 6.1 Acquisition (D1, D2)
+## 6. Data, integration, size and caps (targets; nothing measured yet)
+### 6.1 Acquisition (D1, D2) and checks
 | # | File | Compressed (HEAD) | Uncompressed | Purpose |
 |---|---|---|---|---|
-| 1 | `data/swdir/Oct/41025a2026.txt.gz` | 105,555 B | est. 512,772 B | alpha1 |
-| 2 | `data/swdir2/Oct/41025a2026.txt.gz` | 108,560 B | est. 512,772 B | alpha2 |
-| 3 | `data/swr1/Oct/41025a2026.txt.gz` | 86,566 B | est. 512,772 B | r1 |
-| 4 | `data/swr2/Oct/41025a2026.txt.gz` | 91,339 B | est. 512,772 B | r2 |
-| 5 | `data/swden/Oct/41025a2026.txt.gz` | 80,172 B | 512,772 B expected | provenance proof for §3 |
-| (6, optional) | `data/stdmet/Oct/41025a2026.txt.gz` | 66,484 B | unknown | MWD cross-check only |
+| 1 | `data/swdir/Oct/41025a2026.txt.gz` | 105,555 B | unknown (inference ≈ 512,772 B) | alpha1 |
+| 2 | `data/swdir2/Oct/41025a2026.txt.gz` | 108,560 B | unknown (≈ 512,772 B) | alpha2 |
+| 3 | `data/swr1/Oct/41025a2026.txt.gz` | 86,566 B | unknown (≈ 512,772 B) | r1 |
+| 4 | `data/swr2/Oct/41025a2026.txt.gz` | 91,339 B | unknown (≈ 512,772 B) | r2 |
+| 5 | `data/swden/Oct/41025a2026.txt.gz` | 80,172 B | 512,772 B if the hypothesis holds | provenance test for §3 |
+| 6 (D2) | `data/stdmet/Oct/41025a2026.txt.gz` | 66,484 B | unknown | internal consistency cross-check |
 
-Uncompressed estimates assume October's directional files match the density file's size, as November's do (§3.5); measured on arrival. Download through the browser pane with `cache: no-store`, announced to Chad first; retained privately on the Mac at `_source-data/signals-ndbc-dir/` with `CHECKPOINTS.md` and `SHA256SUMS`; not committed (public domain, but the repo keeps hashes and the builder, as for §3).
+Totals: 392,020 B (1–4); 472,192 B (1–5); 538,676 B (1–6). Browser pane, `cache: no-store`, announced to Chad first; retained privately on the Mac at `_source-data/signals-ndbc-dir/` with `CHECKPOINTS.md` and `SHA256SUMS`; not committed.
 
-**Checks at acquisition (before any build):** (1) each `.gz` length equals its HEAD Content-Length; (2) each decompresses cleanly; (3) file 5 decompresses to exactly 512,772 B with sha256 `c540e00c…9563` (§3's pin) — if not, stop and report; (4) headers parsed and band lists compared with `swden`; (5) record stamps compared slot by slot for 18–25 Oct; (6) r values within 0–100 and alpha within 0–360 apart from documented sentinels; (7) counts of sentinels per product reported; (8) optional MWD cross-check: alpha1 at the band of peak density vs MWD at the same stamps — reported as agreement statistics only, never shown on the page.
+**Checks, in order; each failure is reported and stops the step:**
+1. Each `.gz` length equals its HEAD Content-Length; each decompresses cleanly.
+2. File 5 decompressed equals 512,772 B and sha256 `c540e00c…9563`. If not: §3's source and pin stay, the difference is reported, C4 returns for decision (D13 then changes).
+3. Headers: exact label equality with §3's density header (§3.6).
+4. Stamps: slot-by-slot equality for 18–25 Oct (§3.7).
+5. Representations: the numeric patterns and exact missing spellings per product, with counts (§3.3).
+6. Ranges after the documented scale (§3.3–3.4).
+7. Measured uncompressed sizes and the derivative's measured size replace the estimates.
+8. (D2) The internal cross-check (§6.5), reported only.
 
 ### 6.2 Derivative (D11)
-- One file `assets/signals/swelldir/ndbc41025-2026-10-18_24-DIR-R1.json`: per slot and directional band, integers as printed (alpha1, alpha2 in whole degrees if the file prints whole degrees, else one decimal as printed; r1, r2 in hundredths), `null` for missing, plus an embedded SOURCE block (URLs, sizes, Last-Modified, sha256, scaling note).
-- Estimate (from digit counts, not measured): four products ≈ 207 KB; alpha1 + r1 only ≈ 103 KB. GitHub Pages compression of JSON is measured at preview, not assumed.
+- One file `assets/signals/swelldir/ndbc41025-2026-10-18_24-DIR-R1.json`: per slot and aligned band, each product stored **losslessly** at the precision the bytes establish (scaled integers with the scale recorded per product, for example alpha in tenths if printed to one decimal, r in the file's hundredths), `null` for missing, plus an embedded SOURCE block (URLs, sizes, Last-Modified, sha256, scale per product, missing spellings).
+- No storage precision is fixed before the bytes are read.
 
-### 6.3 Caps (D11; 1 KB = 1000 B; targets until a preview measures them)
+### 6.3 Size targets (provisional; 1 KB = 1000 B)
 | Item | (a) four products | (b) alpha1 + r1 |
 |---|---|---|
-| Data file | ≤ 215,000 B | ≤ 110,000 B |
+| Data file (digit-count estimate, unmeasured) | ≈ 207,000 B → target ≤ 215,000 B | ≈ 103,000 B → target ≤ 110,000 B |
 | Module `signals-swelldir.js` | ≤ 14,000 B | ≤ 13,000 B |
 | First use (module + data) | ≤ 229,000 B | ≤ 123,000 B |
-| `signals.html` static growth | ≤ 3,500 B | ≤ 3,500 B |
-| Load deadline | 15 s, then a stated failure | same |
+| `signals.js` integration delta (§6.4), separate from the module | ≤ 1,500 B | ≤ 1,500 B |
+| `signals.html` static growth (panel markup, script tag, cache keys) | ≤ 3,500 B | ≤ 3,500 B |
+| Child deadline | 15 s over all steps | same |
+
+These are targets, not measured feasibility. If the bytes show a higher precision or the measured file is larger, the overrun is reported with numbers for Chad's decision; required information is not dropped to fit.
+
+### 6.4 Integration contract with the released §3 (R3)
+**Current state (read 11 Dec):** `signals.js` keeps data, selection and axis in a private `S`; `window.__signals` exposes only `state`, `why`, `sel`, `draws` and `data.nslots` for tests; there is no event, no density, frequency or axis snapshot. So C4 needs a small change to `signals.js`. **The released `signals.js` will not be byte-identical after C4**; its delta is budgeted and measured separately (§6.3) and its served path counts as changed.
+
+**Proposed bridge (the only `signals.js` changes):**
+- A new frozen global `window.__swellBridge` with:
+  - `snapshot()` → a frozen copy: `{ generation, state, source: { id, sha256 }, nslots, slot0, step_min, bands: [{ centre, width }…46], sel, axis, density: frozen copy of the selected row or null }`;
+  - `on(fn)` / `off(fn)` for change notifications.
+- `generation` = §3's load token at commit; it changes on every new load, failure or withdrawal.
+- **Notification points**, each calling one internal `notify(type)`: load commit (`ready`), `fail()` (`failed`), `clearView()` and the pagehide abort (`cleared`), `select()` (`selection`), the axis radio change (`axis`). Listeners run after §3's own drawing, inside try/catch, so a child error can never break §3.
+- Nothing else in `signals.js` changes; existing `__signals` stays as is (its tests unchanged). No DOM scraping, no MutationObserver, no polling of test globals.
+
+**States:**
+| Parent (§3) | Meaning for the child |
+|---|---|
+| not loaded / loading | child button disabled |
+| ready | child may load; selected record may be the missing half-hour (child shows "no record for this half-hour") |
+| failed / cleared | child retires immediately |
+
+| Child (C4) | Entered when | Leaves to |
+|---|---|---|
+| idle | page start; after pagehide while loading; after retirement | loading (button, parent ready) |
+| loading | button | ready, failed, retired |
+| ready | all steps done for the **current** parent generation | retired (parent failed/cleared/new generation), failed (later draw error) |
+| failed | any step error or the deadline | loading (Try again, parent ready); retired |
+| retired | parent failed/cleared/new generation | idle |
+
+**Rules:**
+- **Ownership:** the child records the parent generation at start and its own token; every async step checks both (`alive()`), as §3's loader does. A completion for an older token or generation draws nothing.
+- **Shared deadline:** one 15 s budget, measured by clock from the click, covering module request, data body, sha256, parse and validation, setup and the first draw; the clock is rechecked after each step (a timer can be delayed by synchronous work).
+- **Current selection at commit:** the child reads `snapshot()` at commit and on each event; it never draws from values captured at start. A selection or axis change during loading resolves to the snapshot at commit.
+- **Parent withdrawal:** on `failed`/`cleared` or a new generation, the child aborts any fetch, clears its panel and observations, and returns to idle; stale observations never remain beside a failed §3.
+- **Child failure:** shows its own message and Try again; §3 unaffected (no shared state, no thrown errors across the bridge).
+- **Pagehide / return:** pagehide aborts an in-flight child load (→ idle, retry available). A page restored from back-forward cache keeps a ready child only if the parent generation still matches; otherwise it retires.
+- **Later updates:** each redraw after `selection`/`axis`/resize is guarded; an error moves the child to failed without touching §3.
+- **Single load:** repeated clicks while loading are ignored; the module file is requested once per page.
+
+### 6.5 Internal consistency cross-check with MWD (D2; reported only) (R4)
+- **What it is:** a check that alpha1 is parsed and oriented the way NDBC's own MWD field implies. Both come from the same buoy and NDBC processing, so agreement is **not** independent instrument validation.
+- **Matching:** only exact stamp equality between a standard-weather row with a non-missing MWD and a §3 slot. If exact matches are few or none (wave fields in standard-weather files may be stamped differently), the count is reported and no offset matching is done without Chad's decision.
+- **Peak-band rule:** the band with the highest §3 density in that record (per hertz, as §3's peak period uses). Ties → excluded and counted. Peak density 0.00, missing alpha1 at that band, or missing MWD → excluded and counted.
+- **Difference:** circular, d = ((alpha1 − MWD + 540) mod 360) − 180, so 359° vs 1° is 2°.
+- **Report:** n used, n excluded by reason, median |d|, 90th percentile |d|, max |d|, and the list of |d| > 45°. A disagreement is reported; source directions are never rotated, overwritten or filtered because of it.
 
 ## 7. Risks and limits
-- **Stamp misalignment** between directional and density files would block the energy weighting (D5) and the shared cursor; handled by refusal and Chad's decision, not by matching.
-- **Fewer directional bands** than density bands (DWA-style 0.35 Hz cut-off) would leave the high-frequency end without direction; shown as absent, explained.
-- **Low-energy directions** are noisy; dimming reduces misreading but cannot remove it.
-- **No buoy-specific accuracy** (SCOOP not listed); wording says so.
-- **Spread is a model-free moment statistic** that summarises a possibly two-peaked sea as one spread; wording avoids "the swell came from one direction" when σ1 is large.
-- **Magnetic/heading corrections** are NDBC's (directions published "from true North"); Mother Earth applies none.
-- **Position:** station reference today, not a measured position per record (as §3).
-- **Not established:** the measured instant of a stamp (as §3); whether NDBC will reprocess October in the yearly file.
-- **Size:** option (a) more than doubles §3's optional download; lazy loading keeps it off first open.
+- Stamp or label misalignment blocks the build until decided (§3.6–3.7).
+- The density file may not equal §3's pin; then C4 returns for decision and §3 is unchanged.
+- Fewer directional bands than density bands: shown as absent.
+- Low-density directions are noisy; dimming is legibility only.
+- No buoy-specific accuracy on NDBC's accuracy page.
+- The spread summarises possibly two-peaked seas in one number; wording avoids "came from one direction" claims. The spread interpretation awaits the full-paper reading.
+- Heading/declination corrections are NDBC's ("from true North"); Mother Earth applies none.
+- Position: station reference today, not per record (as §3).
+- `signals.js` changes: §3's tests and BREAK controls must still apply; a stale BREAK pattern is an exit-2 failure, not a pass.
+- Size: option (a) more than doubles §3's optional download; lazy loading keeps it off first open.
 
 ## 8. Rights, credit and records
-- REGISTER: a new entry at release (sources, sizes, hashes, scaling, conventions, σ1 computation, limits) plus a dated note on the §3 entry that the October file now lives at `…/Oct/41025a2026.txt.gz` (D13).
+- REGISTER: a new entry at release (sources, sizes, hashes, scaling, conventions, spread computation if adopted, limits).
+- **D13:** a dated note on §3's REGISTER entry, written only after check 2: if the bytes match, "the October file is now listed at `…/Oct/41025a2026.txt.gz`; its decompressed bytes equal the pinned source (checked [date])"; if they differ, a note of the difference with the decision taken. The original acquisition record is kept unchanged either way.
 - Sources page: a §3 directional subsection.
-- Overview ("Timescales at a glance"): §3's row describes frequency coverage; unchanged unless the directional bands differ (then a coverage note, D12).
+- Overview: §3's row describes density coverage; any directional coverage note is kept distinct from it (D12).
 
 ## 9. Tests that will prove a later build (obligations; not run)
-1. Builder strictness: refuses a wrong sha256, a changed header or band list, a stamp not in the `swden` grid, an r outside 0–100, an alpha outside 0–360, an unknown sentinel, a blank line inside data; each refusal proven by a mutated copy.
-2. Scaling: a cell printed `85` (r) becomes 0.85; a control file with r already in 0–1 is refused.
-3. Sentinels: `999.0`/`999.00` become null and are drawn as missing; `99.0` is refused (not a documented sentinel for these products).
-4. Values reproduce the source: for every slot and band, the asset equals the parsed file (exhaustive comparison).
-5. σ1: unit tests at r1 = 1 → 0°, r1 = 0 → 81.0° (√2 rad), and a mid value; wrap drawing across 0/360 checked on a constructed case.
-6. Direction convention: a constructed record with alpha1 = 90 is labelled "from E" and drawn at 90°.
-7. Dimming: threshold applied per record from §3's densities; a band at 0.99 % dims, at 1.01 % does not.
-8. Loading: §3 unaffected when the directional file 404s, is truncated, has a wrong hash or times out (each forced); the button never appears before §3 loads; repeated clicks fetch once.
-9. Accessibility: keyboard stepping, readout text, table present, focus order; 390 px and 1280 px renders.
-10. Caps measured; `signals-ui`, `signals-nav`, `smoke-fixes` (affected shared suites) rerun; new checks shown to fail on main's head; carried failures disclosed.
-11. Served-path comparison against the C13 173-path manifest: only the expected added/changed paths.
+**Builder (R1, R4)**
+1. T1 Refusals, each by a mutated copy: wrong sha256; header labels changed, reordered or rounded; a stamp outside §3's grid; an unknown representation; a value out of range that is not a documented missing spelling; a blank line inside data.
+2. T2 Legitimate values accepted: alpha 0, 0.0, 99, 99.0, 359.x, 360 (if printed); r 0, 1, 99, 100 (printed hundredths).
+3. T3 Scaling once: printed r 85 → 0.85 and 99 → 0.99; a whole fixture of small printed r values (0–1) is scaled ×0.01, not treated as pre-normalised; a wrong-scale mutation (×1 or ×0.0001) changes the pinned output and fails the byte comparison.
+4. T4 Missing spellings: only the recorded documented spellings become null; per-product nulls independent (missing r1 keeps alpha1; missing alpha2/r2 keep alpha1 and r1).
+5. T5 Lossless: every stored value reproduces the printed value at its recorded precision, exhaustively.
 
-## 10. Decisions for Chad (Claude's recommendations; GPT reviews first)
+**Interpretation (R2)**
+6. T6 σ1 at r1 = 1, 0.5, 0 → 0°, 57.3°, 81.0°; wrap across 0/360 drawn as two segments on a constructed case.
+7. T7 r1 = 0 → no mean mark, table text "mean undefined (r1 = 0)"; missing r1 → mark, "spread not available".
+8. T8 Dimming states: a band at 0.99 % of peak dims, 1.01 % does not; reported 0.00, missing and below-1 % have distinct marks and table text; an all-0.00 record shows no dimming and no NaN/Infinity anywhere; readout follows the template exactly.
+
+**Integration (R3)**
+9. T9 Bridge: `snapshot()` is frozen and returns copies; `on/off` notify on ready, selection, axis, failed, cleared; a throwing listener leaves §3 ready and drawn.
+10. T10 Child before parent ready: button disabled; parent failure or a new parent load retires a ready child and clears it.
+11. T11 Child faults: 404, truncated body, wrong hash, parse error, deadline (including a late synchronous draw) → child failed, §3 untouched; Try again works.
+12. T12 Stale completions: a slow child response after a newer generation or after pagehide draws nothing.
+13. T13 Rapid selection and axis changes during loading → the panel shows the current selection and axis at commit.
+14. T14 The single missing half-hour (20 Oct 14:10) → "no record for this half-hour".
+15. T15 Period axis: reversed geometry matches §3 band for band; resize redraw guarded.
+16. T16 Duplicate IDs: none across `signals.html` after the panel is added; repeated clicks fetch once.
+
+**Acquisition and coexistence (R4)**
+17. T17 Check 2 failure path: a deliberately altered density copy produces the "differs" report and no rebuild of §3.
+18. T18 Label policy: a DWA-style or rounded header stops with a report; no nearest matching.
+19. T19 Cross-check maths: 359° vs 1° → 2°; ties and zero-peak records excluded and counted.
+20. T20 Existing suites: `signals-ui` (all current §3 checks and BREAK controls still apply), `signals-nav`, `smoke-fixes`, `signals-bandplan-ui` (C13 coexistence); historical gates unchanged unless one measures `signals.js`/`signals.html` against a fixed base, in which case its treatment is named explicitly with the reason, without weakening current functional checks. New checks shown to fail on main's head; carried failures disclosed; caps measured; served comparison against the C13 173-path manifest shows only the expected added/changed paths (`signals.js`, `signals.html`, sources page, new module and data).
+
+## 10. Decisions for Chad (not final; after GPT's recheck)
+Claude's recommendations, aligned with GPT's review of rev 1. None of these authorises acquisition; the download go is separate.
 | # | Decision | Options | Recommended |
 |---|---|---|---|
-| D1 | Acquisition | (a) the four directional `.gz` + `swden` `.gz` (472,192 B); (b) the four only (392,020 B) | **(a)**: proves §3's provenance for 80 KB more |
-| D2 | MWD cross-check | (a) also fetch `stdmet` Oct (66,484 B), assessment only; (b) skip | **(a)**: an independent check that alpha1 is parsed and oriented correctly |
-| D3 | What the panel shows | (a) alpha1 with σ1 bars, alpha2 optional; (b) alpha1 only; (c) all four as lines | **(a)** |
-| D4 | Week view | (a) none in this slice; (b) direction-by-time picture | **(a)** |
-| D5 | Low-energy bands | (a) dim below 1 % of the record's peak density; (b) hide; (c) show all equally | **(a)** |
-| D6 | Spread | (a) σ1 from r1, labelled as Mother Earth's; (b) none, r1 in the table only | **(a)**, after the full-paper reading |
-| D7 | Reconstructed D(f,A) polar plot | (a) no; (b) yes, with a named method | **(a)** |
-| D8 | Axis | (a) fixed 0–360° "coming from", wrapped bars; (b) per-record centred ±180° | **(a)**: one fixed frame across records |
-| D9 | Bands | show exactly the bands the files carry; absent ones stated | **yes** |
-| D10 | Placement | (a) second lazy view inside §3 after the observation loads; (b) separate section | **(a)** |
-| D11 | Payload and caps | (a) four products, §6.3 (a) caps; (b) alpha1 + r1, §6.3 (b) caps | **(a)**: the deliverable names mean and principal direction; table shows the source values |
-| D12 | Overview row | unchanged unless directional coverage differs | **yes** |
-| D13 | REGISTER §3 URL note | add a dated note at C4 release (records only) | **yes** |
+| D1 | Acquisition | (a) four directional files + density provenance file (472,192 B); (b) the four only (392,020 B) | **(a)**, conditional on the checks in §6.1 |
+| D2 | MWD cross-check | (a) also the standard-weather file (66,484 B; total 538,676 B), internal consistency only (§6.5); (b) skip | **(a)** |
+| D3 | What the panel shows | (a) alpha1 with spread, alpha2 optional; (b) alpha1 only; (c) all four as lines | **(a)**, conditional on the reading gate and §3.5 wording |
+| D4 | Week view | (a) none in this slice; (b) direction-by-time | **(a)** |
+| D5 | Low-density bands | (a) dim below 1 % of the record's peak density, an editorial display rule; (b) hide; (c) no dimming | **(a)**, with separate zero and missing states |
+| D6 | Spread | (a) σ1 from r1, labelled Mother Earth's; (b) r1 in the table only | **(a) only if the full-paper reading supports it**; otherwise return with the blocker and propose (b) |
+| D7 | Reconstructed D(f,A) | (a) no; (b) yes with a named method | **(a)** |
+| D8 | Axis | (a) fixed 0–360° coming-from, wrapped spread; (b) per-record ±180° | **(a)** |
+| D9 | Bands | only exactly aligned bands (§3.6); absent ones stated | **yes** |
+| D10 | Placement | (a) second lazy panel inside §3 with the §6.4 bridge; (b) separate section | **(a)** |
+| D11 | Payload | (a) four products at source precision; (b) alpha1 + r1 | **(a)**, provisional targets, measured after acquisition, overruns reported |
+| D12 | Overview | unchanged unless directional coverage differs; any note kept distinct from density coverage | **yes** |
+| D13 | REGISTER §3 note | dated, written after check 2, wording per outcome, original record kept | **yes** |
+| D14 | Near-zero r1 | (a) only r1 printed as exactly 0 suppresses the mean mark; (b) an editorial threshold | **(a)**: no invented threshold |
 
 ## 11. Records and served-path check
-- This branch adds only this document and the evidence JSON; **0/173 served paths changed** (checked against the C13 manifest before push).
-- No source bytes, no private material; nothing to keep private beyond the usual rules.
-- Next steps, each on Chad's word: GPT's review → revisions → Chad's D1–D13 and a separate download go (announced, at the Mac) → acquisition checks reported → branch preview go.
+- This revision changes only this document, files GPT's review and evidence unchanged (sha256 equal to GPT's originals), and updates the plan and checklist C4 lines; **0/173 served paths changed** (checked before push).
+- Next, each on Chad's word: GPT's focused recheck → Chad's D1–D14 → a separate, announced download go at the Mac → acquisition checks reported → full-paper reading for the spread → branch preview go.
 
 ## 12. Sources
-- NOAA NDBC: `faq/measdes.shtml`, `faq/wavespectra.shtml`, `faq/wave.shtml`, `faq/dwa.shtml`, `faq/rsa.shtml`, `faq/rt_data_access.shtml`, `faq/acq.shtml`, `station_page.php?station=41025`, `station_history.php?station=41025`, `data/{swden,swdir,swdir2,swr1,swr2,stdmet}/Oct/` (all read 11 Dec 2026).
+- NOAA NDBC: `faq/measdes.shtml`, `faq/wavespectra.shtml`, `faq/wave.shtml`, `faq/dwa.shtml`, `faq/rsa.shtml`, `faq/rt_data_access.shtml`, `faq/acq.shtml`, `station_page.php?station=41025`, `station_history.php?station=41025`, `data/{swden,swdir,swdir2,swr1,swr2,stdmet}/Oct/` (read 11 Dec 2026).
 - NWS `weather.gov/disclaimer` (read 11 Dec 2026).
-- Discovery only, to be read in full: Kuik, van Vledder & Holthuijsen (1988), J. Phys. Oceanogr. 18(7), 1020–1034, doi:10.1175/1520-0485(1988)018<1020:AMFTRA>2.0.CO;2; Ewans (1998), J. Phys. Oceanogr. 28 (March 1998); Earle, Steele & Wang (1999), Ocean Engineering 26(12), 1421–1434 (cited by NDBC); McAllister et al. (2021), J. Ocean Eng. Mar. Energy, doi:10.1007/s40722-021-00218-7.
+- Discovery only, to be read in full before D3/D6: Kuik, van Vledder & Holthuijsen (1988), J. Phys. Oceanogr. 18(7), 1020–1034, doi:10.1175/1520-0485(1988)018<1020:AMFTRA>2.0.CO;2; Ewans (1998), J. Phys. Oceanogr. 28 (March 1998); Earle, Steele & Wang (1999), Ocean Engineering 26(12), 1421–1434 (cited by NDBC); McAllister et al. (2021), J. Ocean Eng. Mar. Energy, doi:10.1007/s40722-021-00218-7.
 
 ## Revisions
+- **rev 2** (11 Dec 2026): answers GPT's review of rev 1 (direction and conditional feasibility supported; REVISE R1–R4): validation and scaling rules (R1); spread, zero-resultant, principal-direction and relative-density wording, energy share removed (R2); `signals.js` bridge, state tables and fault tests (R3); hypotheses kept as hypotheses, label alignment, internal cross-check definition (R4); D14 added. Reading gate and provisional size targets retained.
 - **rev 1** (11 Dec 2026): first assessment, on Chad's go of 11 Dec.

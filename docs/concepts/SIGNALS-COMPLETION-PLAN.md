@@ -1,7 +1,8 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 1.51, 11 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 1.52, 11 Dec 2026)
 
 Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
 
+- **Rev 1.52** (11 Dec): **C4 assessment rev 2** answers GPT's review of rev 1 (direction and conditional feasibility supported; REVISE R1–R4; filed unchanged as `reviews/2026-12-11-signals-c4-assessment-review-gpt.md` with its evidence): validation/scaling, spread and relative-density wording, a `signals.js` read-only bridge with state tables, hypotheses kept as hypotheses, label alignment and an internal MWD cross-check; D14 added; reading gate and provisional size targets retained. Returned for GPT's focused recheck; D1–D14 not final; no acquisition authorised.
 - **Rev 1.51** (11 Dec): **C4 assessment rev 1** (`docs/concepts/SIGNALS-C4-DIRECTIONAL-SWELL-ASSESSMENT.md`, branch `signals-c4-assessment`, docs only) on Chad's go of 11 Dec: exact QC October files for alpha1/alpha2/r1/r2 (392,020 B compressed; with the `swden` provenance file 472,192 B), conventions, terms, timing and uncertainty; D1–D13 for GPT's review. Nothing downloaded, built or contacted. Every other item unchanged.
 - **Rev 1.50** (11 Dec): **C13 closed out** (`reviews/2026-12-11-signals-closeout-c13.md`): settled-site live run 173/173 with manifest_ok; `signals-c13-rc` deleted after containment; `signals-c13-assessment` and `signals-c13-ui` retained as owner decision O8 (not ancestors of main: the candidate was rebuilt on `c1d4fae`); handover `reviews/2026-12-11-signals-handover-c13-to-next.md`. No next item selected.
 - **Rev 1.49** (11 Dec): **C13 released** on Chad's Approve line: merge `9428727` (RC head `2e8f625c`, candidate `b7bfa8a1`), Pages #1394; live pins equal, pinned verifier 173/173 with manifest_ok; focused checks pass; GPT RC review PASS filed unchanged; record `reviews/2026-12-11-signals-c13-release-record.md`. C13 manifest and verifier in force. Close-out pending.
@@ -168,7 +169,7 @@ Each item lists:
   - directional conventions and uncertainty are stated;
   - nothing is reconstructed from the scalar spectrum;
   - no surf forecast.
-- **Assessment (rev 1.51):** `docs/concepts/SIGNALS-C4-DIRECTIONAL-SWELL-ASSESSMENT.md` rev 1 on `signals-c4-assessment` — QC October `.gz` files (`data/{swdir,swdir2,swr1,swr2}/Oct/41025a2026.txt.gz`, last modified 16 Nov 2026 15:02:16–19 GMT); realtime route aged out (45 days); r1/r2 scaled ×100 in historical files; no SCOOP accuracy row at NDBC; §3's recorded URL moved (newest month at the plain path), same object by ETag inference. Awaits GPT's review, then Chad's D1–D13 and a separate download go.
+- **Assessment (rev 1.51):** `docs/concepts/SIGNALS-C4-DIRECTIONAL-SWELL-ASSESSMENT.md` rev 1 on `signals-c4-assessment` — QC October `.gz` files (`data/{swdir,swdir2,swr1,swr2}/Oct/41025a2026.txt.gz`, last modified 16 Nov 2026 15:02:16–19 GMT); realtime route aged out (45 days); r1/r2 scaled ×100 in historical files; no SCOOP accuracy row at NDBC; §3's recorded URL moved (newest month at the plain path), same object by ETag inference. Awaits GPT's review, then Chad's D1–D13 and a separate download go. **Rev 2 (rev 1.52)** answers GPT's R1–R4 (`reviews/2026-12-11-signals-c4-assessment-review-gpt.md`); awaiting GPT's focused recheck, then Chad's D1–D14 and a separate download go.
 
 ### C5. §6 A second station showing different arrival times: **A, with a time-sensitive access point**
 - **Experience:** the same earthquake reaching a farther or nearer station later or earlier, which is the spec's "a second station can demonstrate different arrivals".
@@ -410,7 +411,7 @@ Results become disclosed scope. Nothing is claimed beyond what was run.
 | C8 §4 soundscape context (R) | **released 10 Dec and closed out** (merge `0154dae`, live 172/172; manifest 172 `a896f022…3213`, verifier `1aa08b85…668e`; release record `reviews/2026-12-10-signals-c8-release-record.md`; close-out `reviews/2026-12-10-signals-closeout-c8.md`) | none (O7, GitHub's cached pre-cleanup commits, is Chad's Support decision) |
 | C13 §11 spectrum reference (A, reference only) | **released 11 Dec** (merge `9428727`; live 173/173; record `reviews/2026-12-11-signals-c13-release-record.md`); closed out 11 Dec | none; O8 (two retained branches) is Chad's |
 | C1 §10 SUVI pairing (A) | remaining | assessment and announced download; Chad's go |
-| C4 §3 directional swell (A) | **assessment rev 1 for GPT's review** (branch `signals-c4-assessment`) | GPT review; Chad's D1–D13; announced download go |
+| C4 §3 directional swell (A) | **assessment rev 2 for GPT's focused recheck** (branch `signals-c4-assessment`; rev 1 reviewed: REVISE R1–R4) | GPT recheck; Chad's D1–D14; announced download go |
 | C5 §6 second station (A) | remaining; **EarthScope decision resolved 10 Dec: wait; Chad's free account ready** | assessment and Chad's go |
 | C6 §6 normal modes (A, larger) | remaining; account ready | as C5 |
 | C7 §1 Sentinel-2, then radar (A) | remaining | as C1 |
