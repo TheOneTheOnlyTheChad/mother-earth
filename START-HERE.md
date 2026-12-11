@@ -45,7 +45,7 @@ The live-line history of every release since 1 Nov is in the full copy §1 and i
 All standing rules are in **`docs/WORKING-RULES.md`**; the process is **`docs/workflow/MOTHER-EARTH-WORKFLOW.md`**. The two that stop work most often: **production needs Chad's own "Approve: …" line naming the exact commit** (GPT's suggested lines are never his approval), and **secrets in KEYS.md are never typed, printed or pasted.**
 
 ## 5. Active programme and next action
-- **Programme:** SIGNALS completion (plan rev 1.50).
+- **Programme:** SIGNALS completion (plan rev 1.50). C0, C2, C3, C8, C13 and C17 are released; F1, tooling and test debt are closed.
 - **C13 released 11 Dec and closed out** (merge `9428727`; live 173/173 at release and on the settled site; release record `reviews/2026-12-11-signals-c13-release-record.md`; close-out `reviews/2026-12-11-signals-closeout-c13.md`). **No next item selected; the next thread orients, checks, reports and HOLDS.**
 - **C8 released 10 Dec and closed out** (merge `0154dae`; release record `reviews/2026-12-10-signals-c8-release-record.md`; close-out `reviews/2026-12-10-signals-closeout-c8.md`).
 - **EarthScope 15 Dec (C5/C6, O4): resolved 10 Dec.** Chad chose to wait and created his free EarthScope account (signed in; confirmed). Nothing downloaded. C5/C6 remain tracked, each on his go after the normal assessment.

@@ -76,7 +76,13 @@ Claude · times SAST · from `docs/workflow/THREAD-CLOSEOUT-TEMPLATE.md` v1.2. E
 ## 6. Project (lean)
 - [x] **Before** (`project-before.txt`): 8 documents, knowledge 55,401. Every copy was identical to Git: five at main, and START-HERE, the plan and the checklist at `c1d4fae`. So nothing in the Project was unique.
 - [x] **Classified:** all 8 kept (current governing or active programme). No C13 document was added.
-- [x] **Replaced from Git at this close-out:** `claude/HANDOVER-CURRENT.md` (in place, from the new handover), `claude/START-HERE.md`, `claude/concepts/SIGNALS-COMPLETION-PLAN.md` and `claude/concepts/SIGNALS-CHECKLIST.md`. The superseded handover stays in Git. After-figures are in STATUS and the reply.
+- [x] **Replaced from Git at this close-out:** `claude/HANDOVER-CURRENT.md` (in place, from the new handover), `claude/START-HERE.md`, `claude/PROJECT-INDEX.md`, `claude/concepts/SIGNALS-COMPLETION-PLAN.md` and `claude/concepts/SIGNALS-CHECKLIST.md`. The superseded handover stays in Git. After-figures: `project-after.txt`.
+- [x] **Stale current-state lines found while replacing, fixed in Git first:**
+  - checklist §1 still named C8 as in force and C9–C16 as remaining (the rev 145 and 146 edits had only touched the header);
+  - plan §1 had no C13 row, §8 no C13 branch line, and the §9 heading said rev 1.47;
+  - START-HERE §5 had lost its "C0, C2, C3, C8 and C17 are released" sentence at the RC records commit;
+  - PROJECT-INDEX still pointed to plan rev 1.31, the C2 close-out and "C3–C16".
+  - All now name C13 as released and in force.
 
 ## 7. Handover
 - [x] `reviews/2026-12-11-signals-handover-c13-to-next.md`. It holds the roles; the access paragraph verbatim with the standing repository-attachment and folder/delete authorization; state and pins; reading order; folders; setup and expected results; exceptions, limits and owner decisions (O8 new); remaining work; and the next action: orient and HOLD.
