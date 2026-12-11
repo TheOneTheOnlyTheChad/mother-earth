@@ -1,0 +1,22 @@
+Containment check, 2026-12-11 12:13:02 SAST, main 97762133bc163cdcbcc0c7ec032473ccf7716944
+Rule (close-out template §3): delete only if the tip is an ancestor of main (git merge-base --is-ancestor) or its tree equals a tree in main's first-parent/any history.
+animals-prep head 3760549f406b7cd1ca0c19b5821894aeca733049 tree 9a5d922dc59c545814925cc2fef658a35051b064 ancestor:no tree-in-main-history:0
+cape-town-public-proposal head 3608a5c69bc9b99eabbf43d4883a637422b220aa tree 5f44424e5e6a8f9b1625cc7f675042fdfe663b38 ancestor:no tree-in-main-history:0
+cape-town-station-rc head 8012a0fb778511539a25caa209a838afdf8ac5a4 tree 6ef4cad62b60ee08aed06c249b735f1de3c973d1 ancestor:no tree-in-main-history:0
+earth-from-space-fixtures-rc head 94576229cddb7202553f997cea443e243bfa22f7 tree 1901c83adb9e29b7dcf654c2e1ca193e1b808f4b ancestor:no tree-in-main-history:0
+earth-from-space-rc head e9242a4aa8810f5947a6c20b13dad8b1851ccdd6 tree 6e40333d70c6616f3a7ab7e5f2a35e3a21d11b91 ancestor:no tree-in-main-history:0
+signals-c13-assessment head 45bc9f0a952d6aee71670a0a3dd5f1fd03880c25 tree e41888f36d55145f1eb0c612945a0ddafee39b57 ancestor:no tree-in-main-history:0
+signals-c13-rc head 2e8f625c614f8a343291be53309e5e8faa8642fd tree edc09804d87e72a28a314711d9810b27eddd2cd5 ancestor:yes tree-in-main-history:2
+signals-c13-ui head 4ede7af4c92af3d28ae3f46fcaed9ee71a9628f2 tree 22f7c2c075d8dddf3ac7a328523e99096d0ab031 ancestor:no tree-in-main-history:0
+sun-isois-proto head 951153898be1c59b8dea4d6937218604aa898d24 tree 1557b2e875db29cdca3f3a9f3159d87300f8c7ac ancestor:no tree-in-main-history:0
+widths-preview-rc head 2b20b0ae532199f4964e11be61eaba58dc1c5537 tree 9b43e0b9dd332dfc480169085f957e8dd79060f9 ancestor:no tree-in-main-history:0
+
+C13 detail:
+signals-c13-ui 4ede7af vs candidate b7bfa8a: 4 paths differ (REGISTER.md phase1/signals/release_manifest.mjs reviews/2026-12-11-signals-c13-ui-preview-r2-recheck-gpt.md reviews/evidence/2026-12-11-signals-c13-ui-preview-r2-recheck-gpt/SIGNALS-C13-UI-PREVIEW-R2-RECHECK-EVIDENCE-2026-12-11.zip )
+candidate b7bfa8a parent: c1d4fae80f225c52ebaaed1e1e24356335500bdb (main c1d4fae, not 4ede7af); served files 4ede7af vs b7bfa8a: 0 root served paths differ
+signals-c13-assessment 45bc9f0: unique commits not in main: 3; its docs vs main: 0 of the 2 assessment files differ
+signals-c13-ui 4ede7af: unique commits not in main: 9
+
+Deleted: signals-c13-rc (2e8f625c, ancestor of main). First attempt `git push origin --delete` at 12:13:12 SAST failed ("fatal: the remote end hung up unexpectedly"; branch still listed). Deleted in the GitHub branches page (built-in browser pane, the filtered page showed only this row; row then read Deleted / Restore) at 12:14 SAST; git fetch -p and ls-remote at 12:14:16 SAST show 10 branches including main, signals-c13-rc absent.
+Retained (not ancestors; tree not in main history): signals-c13-assessment 45bc9f0 (3 commits not in main; its two assessment documents equal main's copies, but the commits themselves are not contained), signals-c13-ui 4ede7af (9 commits not in main; served files equal candidate b7bfa8a, but b7bfa8a was rebuilt on c1d4fae, not on 4ede7af). Deletion awaits Chad's decision. Plus the seven earlier kept branches (O3), unchanged.
+Local branch refs in the container clone removed (their commits stay on GitHub via the retained remote branches).

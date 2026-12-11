@@ -1,0 +1,9 @@
+Project before, 2026-12-11 12:16:58 SAST: 8 documents, knowledge_size 55,401 (project_info). Mounted copy sha256 vs Git:
+  claude_START-HERE.md 20046 B 47261896a0d11d37: = START-HERE.md at c1d4fae
+  claude_WORKING-RULES.md 11685 B 85e3315248d87248: = docs/WORKING-RULES.md at HEAD
+  claude_MOTHER-EARTH-WORKFLOW.md 11806 B 8897e106d9439dbb: = docs/workflow/MOTHER-EARTH-WORKFLOW.md at HEAD
+  claude_PROJECT-INDEX.md 7812 B 1b83db17ff84bb64: = docs/PROJECT-INDEX.md at HEAD
+  claude_HANDOVER-CURRENT.md 14980 B da92dfd630f71aae: = reviews/2026-12-10-signals-handover-c8-to-next.md at HEAD
+  claude_concepts_SIGNALS-COMPLETION-PLAN.md 69489 B 98dde30a45ff8463: = docs/concepts/SIGNALS-COMPLETION-PLAN.md at c1d4fae
+  claude_concepts_SIGNALS-CHECKLIST.md 14280 B c38aa80dfcc5fd8e: = docs/concepts/SIGNALS-CHECKLIST.md at c1d4fae
+  claude_concepts_SIGNALS-MASTER-SPEC-REV1-2026-11-25.md 36905 B dfc2acc4cc8aed82: = docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md at HEAD

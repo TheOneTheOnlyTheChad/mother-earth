@@ -6,10 +6,10 @@ Rev 2 (compact), 10 Dec 2026 · Claude. **Read this first in a new thread.** Thi
 1. Memory, then the Project's `preferences.md` memory file.
 2. This file.
 3. **`docs/WORKING-RULES.md`** (roles, access verbatim, testing, records, privacy, lean-Project rule) and **`docs/workflow/MOTHER-EARTH-WORKFLOW.md`** v1.2 (the stage sequence, docs-only adaptation and practices; templates beside it).
-4. **The current handover**: `reviews/2026-12-10-signals-handover-c8-to-next.md` (Project copy `claude/HANDOVER-CURRENT.md`).
+4. **The current handover**: `reviews/2026-12-11-signals-handover-c13-to-next.md` (Project copy `claude/HANDOVER-CURRENT.md`).
 5. **`docs/PROJECT-INDEX.md`**: architecture, every feature with its governing spec and latest handover or close-out, the roadmap inputs, and how to reach archived material.
 6. `STATUS.md`, newest first (it is the full dated log; read only the top entries for orientation).
-7. For the active programme (SIGNALS completion): `docs/concepts/SIGNALS-COMPLETION-PLAN.md` rev 1.49 (§1, §3, §4c, §9), `docs/concepts/SIGNALS-CHECKLIST.md` (compact current view), and the master spec `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md`.
+7. For the active programme (SIGNALS completion): `docs/concepts/SIGNALS-COMPLETION-PLAN.md` rev 1.50 (§1, §3, §4c, §9), `docs/concepts/SIGNALS-CHECKLIST.md` (compact current view), and the master spec `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md`.
 8. Anything older: `docs/archive/PROJECT-ARCHIVE-INDEX-2026-12-10.md` maps every former Project document to its exact Git path, Git commit or private Mac location.
 
 ## 1. What this is
@@ -20,16 +20,16 @@ One browser globe showing the latest observations of the planet from open feeds,
 - **Mac collector:** runtime copy in `~/mother-earth` (launchd `earth.mother.ships`; KEYS.md there). Repo copy `phase1/collector-mac.mjs`, `phase1/run.sh`.
 - Architecture and the full feature list: `docs/PROJECT-INDEX.md` §2–§3.
 
-## 2. Live state now (checked 10 Dec 2026)
+## 2. Live state now (checked 11 Dec 2026)
 | What | Value |
 |---|---|
-| Main | The 11 Dec records-only access update (workflow v1.2) after the C8 close-out records commit `140d4dfd920f1ec21cbd5d83427a016b18958cff` (a file cannot hold its own commit sha: the full sha is in the reply and the next STATUS entry). Recheck with `git ls-remote` before work. |
-| Last page release | **SIGNALS C8** (§4 soundscape context, the whole-day NOAA levels view): merge **`0154dae`** of RC head **`bba73d2`** (candidate `7a0bd17`, clean history), 10 Dec, Pages #1388, on Chad's Approve line after GPT's clean-RC PASS. Record `reviews/2026-12-10-signals-c8-release-record.md` (with its §7 correction addendum). (Before: C3, merge `ca35c40`, 10 Dec.) |
-| Served comparison in force | manifest `reviews/evidence/2026-12-10-signals-c8-rc-manifest.json` (172 paths, sha256 `a896f022…3213`); verifier `reviews/evidence/2026-12-10-signals-c8-rc-live-verify.js` (sha256 `1aa08b85…668e`). Live 172/172: Claude 18:47:16–18:48:12 and 18:52:21–18:53:17 SAST (both raw reports kept); GPT independently 18:59:59–19:01:23. No `.md` file is a served path. |
-| Rollback of C8 | `git revert -m 1 0154dae`, on Chad's authority (C3's manifest `859f77e9…6816` and verifier `66d6acfd…3099` then apply). |
-| Hub | **0.6.25** since 24 Nov 2026 (`d5432318…e24d`); untouched since (read back 10 Dec 18:16:31 UTC at the C8 close-out). Rollback 0.6.24 only with the Timeline thread's knowledge (it pins R4). |
+| Main | The C13 close-out records commit after release-records commit `97762133bc163cdcbcc0c7ec032473ccf7716944` (a file cannot hold its own commit sha: the full sha is in the reply and the next STATUS entry). Recheck with `git ls-remote` before work. |
+| Last page release | **SIGNALS C13** (§11 band chart: selected allocations from the National Radio Frequency Plan 2026, reference only): merge **`9428727`** of RC head **`2e8f625`** (served candidate `b7bfa8a`, rebuilt clean on `c1d4fae`), 11 Dec, Pages #1394, on Chad's Approve line after GPT's RC PASS. Record `reviews/2026-12-11-signals-c13-release-record.md`; close-out `reviews/2026-12-11-signals-closeout-c13.md`. |
+| Served comparison in force | manifest `reviews/evidence/2026-12-11-signals-c13-rc-manifest.json` (173 paths, sha256 `9791611c…fc48`); verifier `reviews/evidence/2026-12-11-signals-c13-rc-live-verify.js` (sha256 `78991152…d841`). Live 173/173 with manifest_ok: Claude 11:57:51–11:58:43 (release) and 12:11:35–12:12:30 SAST (settled site after the records build, Pages #1395). |
+| Rollback of C13 | `git revert -m 1 9428727`, on Chad's authority (C8's manifest `a896f022…3213` and verifier `1aa08b85…668e` then apply). |
+| Hub | **0.6.25** since 24 Nov 2026 (`d5432318…e24d`); untouched since (read back 11 Dec 12:16:39 SAST at the C13 close-out). Rollback 0.6.24 only with the Timeline thread's knowledge (it pins R4). |
 | Mac collector | mac-0.3.5 since 18 Nov 2026. |
-| GitHub branches | `main` plus the seven kept for Chad's decision (see §6, O3). The three C8 branches were deleted at the C8 close-out (10 Dec, contained in main first). |
+| GitHub branches | `main`, the seven kept for Chad's decision (§6, O3), and the two retained C13 branches `signals-c13-assessment` `45bc9f0` and `signals-c13-ui` `4ede7af` (§6, O8: not ancestors of main). `signals-c13-rc` was deleted at the C13 close-out (11 Dec, an ancestor of main). |
 | Chad's travel | Durban 7–27 Dec with the MacBook; the Pi stays home; OpenSky pause accepted; no hub, Pi or travel work. |
 
 The live-line history of every release since 1 Nov is in the full copy §1 and in `STATUS.md`.
@@ -45,9 +45,9 @@ The live-line history of every release since 1 Nov is in the full copy §1 and i
 All standing rules are in **`docs/WORKING-RULES.md`**; the process is **`docs/workflow/MOTHER-EARTH-WORKFLOW.md`**. The two that stop work most often: **production needs Chad's own "Approve: …" line naming the exact commit** (GPT's suggested lines are never his approval), and **secrets in KEYS.md are never typed, printed or pasted.**
 
 ## 5. Active programme and next action
-- **Programme:** SIGNALS completion (plan rev 1.49).
-- **C13 released 11 Dec** (merge `9428727`, Pages #1394; live pins equal, pinned verifier 173/173 with manifest_ok; focused checks pass; release record `reviews/2026-12-11-signals-c13-release-record.md`). **The C13 manifest (173 `9791611c…fc48`) and verifier (`78991152…d841`) are in force.** Close-out not yet done; no next item selected.
-- **C8 released 10 Dec and closed out** (merge `0154dae`; live 172/172; release record `reviews/2026-12-10-signals-c8-release-record.md`; close-out `reviews/2026-12-10-signals-closeout-c8.md`). **No next item selected; the next thread orients and HOLDS.**
+- **Programme:** SIGNALS completion (plan rev 1.50).
+- **C13 released 11 Dec and closed out** (merge `9428727`; live 173/173 at release and on the settled site; release record `reviews/2026-12-11-signals-c13-release-record.md`; close-out `reviews/2026-12-11-signals-closeout-c13.md`). **No next item selected; the next thread orients, checks, reports and HOLDS.**
+- **C8 released 10 Dec and closed out** (merge `0154dae`; release record `reviews/2026-12-10-signals-c8-release-record.md`; close-out `reviews/2026-12-10-signals-closeout-c8.md`).
 - **EarthScope 15 Dec (C5/C6, O4): resolved 10 Dec.** Chad chose to wait and created his free EarthScope account (signed in; confirmed). Nothing downloaded. C5/C6 remain tracked, each on his go after the normal assessment.
 - **Tracking rule (Chad, 10 Dec):** every remaining completion item stays tracked here and in plan §9 until released or explicitly closed or deferred by Chad.
 
@@ -63,6 +63,7 @@ Nothing listed here is started or authorised by being listed. IDs are the ones a
 | O4 · C5/C6 | **Resolved 10 Dec (Chad):** wait, and use his free EarthScope account if the chosen route requires one. The account exists (Chad created it and is signed in; Claude confirmed the signed-in account page in Chrome, 10 Dec). No download; C5/C6 stay tracked and start only on his go after the normal assessment. | `docs/concepts/SIGNALS-EARTHSCOPE-15DEC-DECISION.md`; plan §2 C5/C6 |
 | O5 | External routes C10 (Watkins), C11 (Xeno-canto), C14 (MALS), C15 (e-CALLISTO): no automatic chase or acquisition. | plan §9 |
 | O7 · C8 history | **Open privacy item, unresolved pending Chad's GitHub Support decision.** The C8 history was rebuilt clean on 10 Dec (no branch holds the pre-cleanup commits `101e995c`, `b76bd592`, `35a7317e`, `34de4619`, `7c0c07e4`, one of which named provider staff from private metadata). GitHub still serves those commits to anyone with the SHA (cached views). Clean reachable history is not proof of erasure. A Support request (cached views) would be Chad's, from his account; nothing has been sent. Originals kept privately in `_private-history/2026-12-10-c8-original/`. | C8 release record §7; `reviews/2026-12-10-signals-closeout-c8.md` |
+| O8 · C13 branches | **Retained at the C13 close-out (11 Dec):** `signals-c13-assessment` `45bc9f0` (3 commits not in main; its two assessment documents equal main's) and `signals-c13-ui` `4ede7af` (9 commits not in main; served files equal candidate `b7bfa8a`, which was rebuilt on `c1d4fae`, not on `4ede7af`). Neither tip is an ancestor of main and neither tree is in main's history, so the deletion rule doesn't clear them. Keep or delete is Chad's decision. | `reviews/evidence/2026-12-11-signals-c13-closeout/containment.txt` |
 | O6 · ATAP | SAIAB/NRF permission and terms awaited. Chad replied 10 Dec 04:42:15 SAST. Latest reply (relayed by Chad, 10 Dec): she resumes in the new year and invited a follow-up if nothing arrives by mid-January (exact date in the private Mac note). No festive chase, no email; any follow-up is Chad's decision, drafted to him first. No data-use or build clearance. | `docs/research/animals-source-audit/ENQUIRIES-ANIMALS.md` rev 11; private `research/animals-correspondence/2026-12-10-atap/` |
 
 ### 6.2 SIGNALS remaining work (plan §2 and §9; each on Chad's go)
@@ -79,13 +80,13 @@ Nothing listed here is started or authorised by being listed. IDs are the ones a
 | C10 | §5 Watkins marine expansion | blocked by external response (application sent 3 Dec) |
 | C11 | §5 terrestrial animal calls | source search; Xeno-canto blocked by access |
 | C12 | §3 South African ocean data | source search |
-| C13 | §11 spectrum-reference view | **released 11 Dec** (merge `9428727`; live 173/173); close-out pending |
+| C13 | §11 spectrum-reference view | **released 11 Dec and closed out** (merge `9428727`; live 173/173) |
 | C14 | §12A resolved radio spectrum | source search; MALS blocked by access |
 | C15 | §10 solar radio, e-CALLISTO | blocked by access or external response |
 | C16 | §8 Schumann amplitude | blocked by evidence |
 | §11 receiver capture | cancelled; does not restart | plan §9 |
 
-Remaining items to present when Chad asks (a list, not a selection): C1, C4, C5/C6, C7, C9–C16, C3b optional.
+Remaining items to present when Chad asks (a list, not a selection): C1, C4, C5/C6, C7, C9–C12, C14–C16, C3b optional.
 
 ### 6.3 SIGNALS carried limits, investigations and rechecks (plan §4c; compact checklist §3)
 - **V1–V4 untested:** Safari/iPhone, VoiceOver, real bfcache, slow networks, hardware audio timing, compressed transfer sizes (per-section IDs G10, S10, A10, E18, L10, F10, R12, I10, X12, G11(12B) keep their own scopes).
@@ -95,6 +96,7 @@ Remaining items to present when Chad asks (a list, not a selection): C1, C4, C5/
 - **Sources at 320 px:** 36 px overflow (DOI, LROC terms, MODIS). C2 headroom 19 B / 11 B.
 - **C3 (released 10 Dec):** headroom module 5 B, static `signals.html` growth 38 B (cap 4,500 B against `cb4e0fe`, Chad D7), data 1,031 B, first use 1,036 B; comfort of the small grid cells at 390 px unproved; switching from the February view can leave its started request finishing hidden (cancellation not symmetric); the 24 fault controls are a composed set; the 615 ms open time is one sample; run 1's raw live report not kept (run 2's recovered). Accepted science limits as in the release record §6.
 - **C8 (released 10 Dec):** headroom static `signals.html` growth 3 B (cap 4,600 B against `be06388`, Chad D9) and module 36 B, so any later edit needs remeasuring. The released recording module's display:none redraw fragility is contained (Stop-and-rewind, collapsed wrapper), not fixed. Source freshness: built from the retained 1 Dec copies; the metadata recheck was refused by the session's controls and not retried. Accepted science limits as in the RC record (`reviews/2026-12-10-signals-c8-rc.md`) §10. `analyse_c8.py` `timestamp_format` label nit.
+- **C13 (released 11 Dec):** module headroom 17 B under the 20,000 B cap (Chad, 11 Dec), so any later edit needs remeasuring and new pins; `signals.html` growth 1,782 B (cap 2,500), `sources.html` 856 B (cap 1,500). C3's intermittent 12a focus timeout seen once at r2 (108/1, then 111/0 three times; cause not established). Reference-only interpretation of a dated plan with a limited supersession check; the 55048/55046 and 1,092.3/1,093.3 MHz source differences stay qualified and unresolved. No GPT live or browser UI check; phones, Safari, VoiceOver, bfcache, slow networks and CDN transfer untested. ICASA plan recheck yearly.
 - **Optional independent GPT live checks not done:** A8, E17, L9, F9, I9, M13, X11, G10 (12B), O-g. Optional tidy: unused legacy helpers in `phase1/animals-tab-ui.test.cjs`.
 - **Source rechecks due:** EarthScope 15 Dec (O4); NOAA GOES v2-2-2 re-release 18 Dec (X15); ScienceBase (F14), ICASA and Zenodo yearly; SARAO before any rebuild; NOAA NRS/HMD (section 4 and C8) yearly and before any rebuild.
 

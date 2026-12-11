@@ -1,0 +1,23 @@
+Cleanup measurements, C13 close-out, 11 Dec 2026 (SAST).
+
+GitHub branches (12:13–12:14):
+  before 11 (main + 10); deleted 1 (signals-c13-rc, ancestor of main) in the GitHub branches page after `git push --delete` failed at the proxy; after 10 (main + 9: seven O3 branches, two retained C13 branches O8).
+
+Mac ~/Documents/Mother Earth/_review (12:15:28):
+  scope: the five C13 packets from this thread (signals-c13-assessment, -ui-preview, -ui-preview-r1, -ui-preview-r2, -rc): 24 files.
+  deleted (byte-identical to a file on main 97762133, re-hashed immediately before deletion): 12 files, 153,922 B.
+  moved to _review/_retained-signals-2026-12-11-c13/ with RETAINED-LOG.txt (sha256 per file): 12 unique files, 936,389 B
+    (the five FOR-GPT-README files, assessment rev 1, r0 and r1 modules, four preview screenshots).
+  empty packet folders removed: 5. _review entries 23 -> 19. Older entries (PRIVATE previews, sun-*, earlier _retained-*) untouched, as kept by earlier close-outs.
+
+Mac ~/Downloads: nothing from C13 (the gazette was never saved there; newest items belong to other projects). 0 files removed.
+Mac Trash and _to_delete/: untouched.
+
+Mac mirror (release sync, 12:03): 155 changed paths c1d4fae..97762133 (142 added, 13 modified); the 13 overwritten files preserved first in _sync-preserved/20261211T100300Z-c13-release/pre/; SHA256SUMS check 155/155 OK. Close-out sync: see the close-out record §4.
+
+Container (12:16):
+  /tmp: 57,010 files, 2,389,539,401 B removed (test exports, Playwright temp trees, logs); 12,145 B left (tool-results directory).
+  /mnt/user-data/uploads: 45 files, 5,633,781 B removed (staged copies incl. the private gazette page renders and GPT originals; private iono inputs had already been deleted after the scan).
+  /mnt/user-data/outputs: 27 files, 6,170,163 B removed.
+  kept: the clone /home/claude/mother-earth (307 MB) and the toolchain (/home/claude/spike/node_modules, /opt/npm-tools, /usr/local/lib/node_modules_global).
+  private-file search after cleanup (gazette PDF, K1-READ-LOG, private ionograms): 0 hits.

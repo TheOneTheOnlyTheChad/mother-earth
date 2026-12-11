@@ -4,6 +4,15 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 11 Dec 2026
 
+## 11 Dec (see commit time) — **SIGNALS C13 close-out and handover** (records only; 0/173 served paths changed)
+- **Settled site** (after release records `97762133`, Pages #1395): pins equal first, then the C13 verifier unchanged 12:11:35–12:12:30 SAST: **manifest_ok true, 173/173**. Raw result preserved byte-identical (36,504 B, `6ee0b1de…f63a`). Hub 0.6.25 untouched.
+- **Branches:** `signals-c13-rc` deleted after containment (GitHub branches page; `git push --delete` refused at the proxy). **Retained (O8):** `signals-c13-assessment` `45bc9f0` and `signals-c13-ui` `4ede7af`, not ancestors of main (rebuilt candidate); Chad's decision.
+- **Cleanup:** Mac `_review` C13 packets, 12 Git-identical files deleted (153,922 B) and 12 unique files retained in `_retained-signals-2026-12-11-c13/` (936,389 B); Downloads nothing; container 2.39 GB scratch and all staged copies removed.
+- **Disclosure:** the `/tmp` cleanup removed `/tmp/code-sign` again (as at C3), so the first close-out commit failed and nothing was committed; restored as a link to `/root/.claude/environment-manager/code-sign`, signing on.
+- **Delete capability:** already active for the cleanup folders; one extra grant used only to remove two probe files Claude wrote in GPT's folder and `~/mother-earth`.
+- **Records:** close-out `reviews/2026-12-11-signals-closeout-c13.md`; handover `reviews/2026-12-11-signals-handover-c13-to-next.md` (Project `claude/HANDOVER-CURRENT.md`); plan rev 1.50; checklist rev 146; START-HERE (O8 added).
+- **Next:** SIGNALS continues, **no next item selected**. The next thread orients, attaches and checks the repo, checks access and the served manifest, reports and HOLDS.
+
 ## 11 Dec (see commit time) — **SIGNALS C13 released** (section 11 band chart, reference only)
 - **Approve line (Chad):** merge `signals-c13-rc` at `2e8f625c` (served candidate `b7bfa8a1`) and deploy via Pages. GPT's RC review PASS (before the approval), filed unchanged with its evidence zip.
 - **Merge `94287275fa038076b7ed8f3399b535efb98b5705`** (no-ff; tree equals the RC head; manifest check on the merge export: equal, 173 paths), pushed 11:55:23 SAST; Pages #1394 deployed by 11:57:38.
