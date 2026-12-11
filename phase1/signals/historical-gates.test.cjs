@@ -29,18 +29,18 @@ const N = child({});
 ok('1 harness ran', N.code === 0, N);
 const NF = N.res ? flat(N.res) : [];
 for (const r of NF) ok(`1 ${r.id}: ${r.name}`, r.pass, r.info);
-ok('1 eleven historical results (activation 0g and 0k; overview 0g; radio astronomy 0b; Signals Animals 19b; radio 0b; Schumann long-term 0f; soundscape 0f; bandplan 0d and 0h; tooling 2a)', NF.length === 11
-  && JSON.stringify(NF.map(r => r.id + ':' + r.name.split(' ')[0])) === JSON.stringify(['activation:0g', 'activation:0k', 'overview:0g', 'radioastro:0b', 'animals:19b', 'radio:0b', 'schumannlt:0f', 'soundscape:0f', 'bandplan:0d', 'bandplan:0h', 'tooling:2a']), NF.map(r => r.id + ':' + r.name.split(' ')[0]));
+ok('1 twelve historical results (activation 0g and 0k; overview 0g; radio astronomy 0b; Signals Animals 19b; radio 0b; Schumann long-term 0f; soundscape 0f; bandplan 0d, 0h and 0e; tooling 2a)', NF.length === 12
+  && JSON.stringify(NF.map(r => r.id + ':' + r.name.split(' ')[0])) === JSON.stringify(['activation:0g', 'activation:0k', 'overview:0g', 'radioastro:0b', 'animals:19b', 'radio:0b', 'schumannlt:0f', 'soundscape:0f', 'bandplan:0d', 'bandplan:0h', 'bandplan:0e', 'tooling:2a']), NF.map(r => r.id + ':' + r.name.split(' ')[0]));
 
 // 2. fault controls: each fails its own gate and nothing else
 const TARGET = { 'activation-0g-inverse': 'activation:0g', 'activation-0k-scope': 'activation:0k', 'overview-0g-payload': 'overview:0g', 'radioastro-0b-over': 'radioastro:0b',
   'radioastro-0b-nogrowth': 'radioastro:0b', 'animals-19b-over': 'animals:19b', 'radio-0b-over': 'radio:0b', 'radio-0b-nogrowth': 'radio:0b',
-  'schumannlt-0f-over': 'schumannlt:0f', 'soundscape-0f-over': 'soundscape:0f', 'bandplan-0d-over': 'bandplan:0d', 'bandplan-0h-other': 'bandplan:0h', 'tooling-2a-served': 'tooling:2a', 'tooling-2a-manifest': 'tooling:2a' };
+  'schumannlt-0f-over': 'schumannlt:0f', 'soundscape-0f-over': 'soundscape:0f', 'bandplan-0d-over': 'bandplan:0d', 'bandplan-0h-other': 'bandplan:0h', 'bandplan-0e-over': 'bandplan:0e', 'tooling-2a-served': 'tooling:2a', 'tooling-2a-manifest': 'tooling:2a' };
 const { FAULTS } = (() => { const r = spawnSync(process.execPath, ['-e', `process.env.HIST_FAULT='';console.log(JSON.stringify(Object.keys(require(${JSON.stringify(MOD)}).FAULTS)))`], { encoding: 'utf8' }); return { FAULTS: JSON.parse(r.stdout) }; })();
 ok('2 every fault control the module defines has a target here', JSON.stringify(FAULTS.slice().sort()) === JSON.stringify(Object.keys(TARGET).sort()), FAULTS);
 for (const f of FAULTS) { const R = child({ HIST_FAULT: f }), F = R.res ? flat(R.res) : [];
   const failed = F.filter(r => !r.pass).map(r => r.id + ':' + r.name.split(' ')[0]);
-  ok(`2 HIST_FAULT=${f} fails exactly ${TARGET[f]}`, R.code === 0 && F.length === 11 && JSON.stringify(failed) === JSON.stringify([TARGET[f]]), { failed, code: R.code, err: R.err && R.err.slice(0, 200) }); }
+  ok(`2 HIST_FAULT=${f} fails exactly ${TARGET[f]}`, R.code === 0 && F.length === 12 && JSON.stringify(failed) === JSON.stringify([TARGET[f]]), { failed, code: R.code, err: R.err && R.err.slice(0, 200) }); }
 { const r = spawnSync(process.execPath, [__filename], { env: { ...process.env, HIST_FAULT: 'not-a-control', HG_CHILD: '1' }, encoding: 'utf8' });
   ok('2 an unknown HIST_FAULT exits 2 (no run with an unapplied fault)', r.status === 2 && /not a known fault control/.test(r.stdout), [r.status, r.stdout.slice(0, 120)]); }
 

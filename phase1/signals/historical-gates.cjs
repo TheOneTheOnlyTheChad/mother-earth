@@ -13,6 +13,7 @@
  *   Schumann long-term 0f  §8 C3 static growth      candidate 8a86c9d (approved RC head)  base cb4e0fe (frozen integration base)  merge ca35c40
  *   soundscape 0f       §4 C8 static growth         candidate bba73d2 (approved RC head)  base be06388   merge 0154dae
  *   bandplan 0d, 0h     §11 C13 static growth and page outside its block
+ *   bandplan 0e         §11 C13 sources.html growth (frozen 11 Dec 2026 for the C4 RC: C4's own Sources entry is not C13's; same pair, same 1,500 B cap)
  *                                                  candidate 2e8f625 (approved RC head)  base c1d4fae   merge 9428727
  *   (Measured "this tree against the fixed base c1d4fae"; they fail by construction once C4 adds to signals.html. Frozen on 11 Dec 2026
  *    under the C4 preview r1 (assessment rev 4 T20), assertions and the 2,500 B cap unchanged; 0e, sources.html growth, gets the same
@@ -81,6 +82,7 @@ const FAULTS = {
   'soundscape-0f-over': 'the candidate signals.html grows to one byte over the 4,600 B budget',
   'bandplan-0d-over': 'the candidate signals.html grows to one byte over the 2,500 B budget',
   'bandplan-0h-other': 'the candidate signals.html also changes a line outside the C13 block and loader',
+  'bandplan-0e-over': 'the candidate sources.html grows to one byte over the 1,500 B budget',
   'tooling-2a-served': 'one served file (sources.html) in the candidate export carries one extra byte',
   'tooling-2a-manifest': 'the base manifest in the candidate export is altered, so its pinned sha256 no longer matches',
 };
@@ -212,7 +214,14 @@ function bandplan(root) {   // as in signals-bandplan-ui at 2e8f625 (0d: growth 
   const growth = Buffer.byteLength(cand) - Buffer.byteLength(base);
   const otherLoaders = x => x.replace(/<script>\(\(\)=>\{const b=document\.getElementById\('bp-open'\)[\s\S]*?<\/script>\n?/, '').replace(/    <h4 id="bp-h">[\s\S]*?<div class="sg-view" id="bp-view" hidden><\/div>\n/, '');
   return [{ name: `0d (historical) signals.html static growth of candidate ${short(P.candidate)} over its base ${short(P.base)} within ${LIMIT} B`, pass: growth > 0 && growth <= LIMIT, info: growth },
-    { name: `0h (historical) candidate ${short(P.candidate)} signals.html outside the C13 block and loader is byte-identical to its base ${short(P.base)}`, pass: otherLoaders(cand) === base, info: null }];
+    { name: `0h (historical) candidate ${short(P.candidate)} signals.html outside the C13 block and loader is byte-identical to its base ${short(P.base)}`, pass: otherLoaders(cand) === base, info: null },
+    sourcesGate(root, P)];
+}
+function sourcesGate(root, P) {   // 0e as in signals-bandplan-ui at 2e8f625 (sources.html growth > 0 and ≤ 1,500 B), frozen 11 Dec 2026 for the C4 RC
+  const SLIMIT = 1500; let sc = show(root, P.candidate, 'sources.html'); const sb = show(root, P.base, 'sources.html');
+  if (FAULT === 'bandplan-0e-over') sc = Buffer.concat([sc, Buffer.alloc(SLIMIT + 1 - (sc.length - sb.length), 32)]);   // padded bytes on the candidate, so only 0e moves
+  const sg = sc.length - sb.length;
+  return { name: `0e (historical) sources.html growth of candidate ${short(P.candidate)} over its base ${short(P.base)} within ${SLIMIT} B`, pass: sg > 0 && sg <= SLIMIT, info: sg };
 }
 
 const GATES = { activation, overview, radioastro, animals, radio, schumannlt, soundscape, bandplan, tooling };
