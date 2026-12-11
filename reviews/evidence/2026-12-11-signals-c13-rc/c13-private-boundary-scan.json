@@ -1,0 +1,13 @@
+{
+ "scope": "every line C13 adds since main c1d4fae (git diff -U0, added lines), candidate b7bfa8a; counts only, no value printed",
+ "added_lines": 3303,
+ "private_correspondence_emails_checked": 3,
+ "private_correspondence_emails_found": 0,
+ "email_shapes": 0,
+ "south_african_phone_shapes": 0,
+ "international_plus_shapes": 9,
+ "international_plus_shapes_note": "all nine are diff line prefixes before a date or \"+856 B\" (inspected); none is a phone number",
+ "atap_contact_name_tokens": 0,
+ "private_source_files_in_tree": 0,
+ "private_source_patterns": "55046gen4044, nrfp-layout, _source-data, signals-c13/renders, K1-READ-LOG"
+}

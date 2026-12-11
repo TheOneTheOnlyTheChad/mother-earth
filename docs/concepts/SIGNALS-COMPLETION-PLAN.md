@@ -1,7 +1,8 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 1.47, 10 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 1.48, 11 Dec 2026)
 
 Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
 
+- **Rev 1.48** (11 Dec): **C13 release candidate** `signals-c13-rc` for GPT's RC review (`reviews/2026-12-11-signals-c13-rc.md`): candidate `b7bfa8a1`, manifest 173 paths `9791611c…fc48`, verifier `78991152…d841`; not live. Path: Chad's go (assessment), gazette 55046 acquired on his go (sha256 `5cb728bc…0632`), assessment rev 2 PASS, D1–D10 accepted, preview r0 → r2 (R1–R4 fixed), GPT r2 PASS; Chad's caps: module and first Open 20,000 B. Carried: C3 intermittent timeout at r2 (108/1, then 111/0 twice). The C8 manifest and verifier stay in force until a C13 release.
 - **Rev 1.47** (10 Dec): **C8 closed out** (`reviews/2026-12-10-signals-closeout-c8.md`). Changes:
   - Records: GPT's clean-RC review PASS (`eec49a1d…0300`, zip `6610e080…f038`) and post-release review PASS (`92cf3bcc…ca61`, zip `7feeb42d…36a0`) filed unchanged. The release record was corrected: the clean-RC PASS preceded Chad's approval, and Claude missed it through a truncated listing. Run 2's raw report is kept. Workflow v1.1: delete capability up front, exact review paths, access failures recorded as such.
   - Cleanup: the three C8 branches were deleted after containment; Mac, container and Project cleanup was measured; hub 0.6.25 unchanged.
@@ -234,6 +235,7 @@ Each item lists:
 - **Experience:** where selected communication, navigation and science bands sit, with 1090 MHz in context.
 - **Deliverable:** a labelled reference chart of selected South African allocations from the ICASA 2026 plan (already read for §11). Allocation is shown as allocation: not measured reception, not exposure.
 - **Source:** the ICASA 2026 plan cited for §11. **No retained copy was found** (`_source-data/signals-radio/` holds only the capture script and field inventory), so the exact source document must be confirmed, and any read or download announced, before "no acquisition" is promised. Yearly recheck.
+- **Status (11 Dec 2026, rev 1.48):** source confirmed and acquired on Chad's go (Gazette 55046, government copy, kept privately); assessment rev 2 PASS; D1–D10 accepted; preview r2 PASS; **release candidate `signals-c13-rc`, candidate `b7bfa8a1`, for GPT's RC review; not live.**
 - **Acceptance:**
   - every band traceable to the plan's table;
   - no receiver data.
@@ -399,7 +401,7 @@ Results become disclosed scope. Nothing is claimed beyond what was run.
 | C3 §8 Schumann long-term (R) | **done (released 10 Dec, merge `ca35c40`; live 168/168)** (`reviews/2026-12-10-signals-c3-release-record.md`) | — (closed out 10 Dec; branches deleted) |
 | C3b §8 modes 2–3 long-term | **proposed optional addition only** (from C3 D9): not an accepted completion obligation, not a download authorisation | only if Chad chooses it; then an announced ~78 KB download |
 | C8 §4 soundscape context (R) | **released 10 Dec and closed out** (merge `0154dae`, live 172/172; manifest 172 `a896f022…3213`, verifier `1aa08b85…668e`; release record `reviews/2026-12-10-signals-c8-release-record.md`; close-out `reviews/2026-12-10-signals-closeout-c8.md`) | none (O7, GitHub's cached pre-cleanup commits, is Chad's Support decision) |
-| C13 §11 spectrum reference (A, reference only) | remaining | its source confirmed; Chad's go |
+| C13 §11 spectrum reference (A, reference only) | **release candidate** `signals-c13-rc` (candidate `b7bfa8a1`; manifest 173 `9791611c…fc48`; verifier `78991152…d841`), for GPT's RC review; not live | GPT RC review; then Chad's Approve line naming the RC head |
 | C1 §10 SUVI pairing (A) | remaining | assessment and announced download; Chad's go |
 | C4 §3 directional swell (A) | remaining | as C1 |
 | C5 §6 second station (A) | remaining; **EarthScope decision resolved 10 Dec: wait; Chad's free account ready** | assessment and Chad's go |

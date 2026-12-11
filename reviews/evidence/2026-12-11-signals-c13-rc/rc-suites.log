@@ -1,0 +1,12 @@
+start 2026-12-11T09:31:48Z 11:31:48 SAST head b7bfa8a1d23d887db5628cfb5a502c306812c78a
+signals-bandplan-ui exit 0 (19s): signals-bandplan-ui: 80 passed, 0 failed
+signals-radio-ui exit 0 (8s): signals-radio-ui: 35 passed, 0 failed
+signals-ui exit 0 (24s): signals-ui: 66 passed, 0 failed
+signals-schumann-longterm-ui exit 0 (84s): signals-schumann-longterm-ui: 111 passed, 0 failed
+signals-soundscape-ui exit 0 (63s): signals-soundscape-ui: 80 passed, 0 failed
+signals-nav exit 0 (139s): signals-nav: 3886 passed, 0 failed
+brand-ui exit 0 (79s): brand-ui: 2204 passed, 0 failed
+smoke-fixes exit 0 (5s): smoke-fixes: 114 passed, 0 failed
+tooling-t1-t2 exit 0 (2s): tooling-t1-t2: 14 passed, 0 failed
+historical-gates exit 0 (115s): historical-gates: 30 passed, 0 failed
+end 2026-12-11T09:40:50Z 11:40:50 SAST
