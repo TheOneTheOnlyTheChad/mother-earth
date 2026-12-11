@@ -1,0 +1,6 @@
+Claude, container Chromium, 11 Dec 2026, branch signals-c4-ui working tree (final signals.js and signals.html), fresh:
+signals-ui: 66 passed, 0 failed
+signals-bandplan-ui: 80 passed, 0 failed (C13 coexistence; measured: module 19983 B; signals.html growth 1782 B; sources.html growth 856 B against c1d4fae — its own frozen comparison)
+signals-nav: 3886 passed, 0 failed (fonts installed in /home/claude/spike per the handover setup)
+smoke-fixes: 114 passed, 0 failed (python3 phase1/serve-core-on.py)
+historical-gates: 30 passed, 0 failed

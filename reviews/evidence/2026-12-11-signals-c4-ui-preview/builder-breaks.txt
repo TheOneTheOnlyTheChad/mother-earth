@@ -1,0 +1,6 @@
+builder BREAK header -> test_build_swelldir: 33 passed, 3 failed
+builder BREAK stamps -> test_build_swelldir: 34 passed, 2 failed
+builder BREAK representation -> ValueError: invalid literal for int() with base 10: '25.6'
+builder BREAK range -> test_build_swelldir: 34 passed, 2 failed
+builder BREAK sentinel-99 -> TypeError: unsupported operand type(s) for *: 'NoneType' and 'float'
+builder BREAK density-pin -> test_build_swelldir: 34 passed, 2 failed

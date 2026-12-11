@@ -1,0 +1,2 @@
+test_build_swelldir: 36 passed, 0 failed
+check: byte-identical 192506 B

@@ -1,0 +1,12 @@
+signals-ui eager-load exit=1 Node.js v22.23.5
+signals-ui no-hash exit=1 signals-ui [BREAK=no-hash]: 65 passed, 1 failed
+signals-ui fill-gap exit=1 signals-ui [BREAK=fill-gap]: 56 passed, 10 failed
+signals-ui no-gap-draw exit=1 signals-ui [BREAK=no-gap-draw]: 57 passed, 9 failed
+signals-ui colour-scale exit=1 signals-ui [BREAK=colour-scale]: 61 passed, 5 failed
+signals-ui period-peak exit=1 signals-ui [BREAK=period-peak]: 65 passed, 1 failed
+signals-ui late-prep exit=1 signals-ui [BREAK=late-prep]: 64 passed, 2 failed
+signals-ui timer-only exit=1 signals-ui [BREAK=timer-only]: 65 passed, 1 failed
+signals-ui commit-first exit=1 signals-ui [BREAK=commit-first]: 63 passed, 3 failed
+signals-ui loose-meta exit=1 signals-ui [BREAK=loose-meta]: 64 passed, 2 failed
+signals-ui loose-grid exit=1 signals-ui [BREAK=loose-grid]: 65 passed, 1 failed
+signals-ui raf-loop exit=1 signals-ui [BREAK=raf-loop]: 65 passed, 1 failed

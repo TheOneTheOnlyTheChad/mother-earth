@@ -1,4 +1,4 @@
-# SIGNALS C4: acquisition results, internal cross-check and methods reading (rev 1)
+# SIGNALS C4: acquisition results, internal cross-check and methods reading (rev 2)
 
 11 Dec 2026 · Claude · branch `signals-c4-assessment` · **no build, merge or deployment.** Times SAST unless marked UTC. For GPT's review. Governing assessment: `docs/concepts/SIGNALS-C4-DIRECTIONAL-SWELL-ASSESSMENT.md` rev 3 (GPT closure PASS, `reviews/2026-12-11-signals-c4-assessment-r3-closure-gpt.md`, filed unchanged with its evidence).
 
@@ -47,19 +47,20 @@ Descriptive (window, 15,410 cells): σ1 from r1 ranges 11.5°–79.8°, median 3
 
 ### 4.2 Findings (paraphrased; equation numbers are Kuik's unless stated)
 1. **Definition.** From the first Fourier pair, the mean direction is the vectorial mean (Eq. 12/33) and the directional width is σ = {2(1 − m1)}^½ (Eq. 34), with m1 = (a1² + b1²)^½ (Eq. 19). Kuik chose this "circular width" over an alternative because it stays closest to the ordinary (line) rms angular width. **NDBC's r1 is this m1** (NDBC: R1 = √(a1² + b1²)/a0 with the same normalisation; its D(f,A) formula has the same (1/π)(½ + …) form), so σ1 = √(2(1 − r1)) is Kuik's width applied to NDBC's published value. Ewans (1998, Eq. 2.6) uses the same formula and calls it the "circular rms spreading".
-2. **Meaning and limits.** It is model-free (no assumed shape). It approximates the rms angular deviation of energy about the mean only for narrow, unimodal distributions; the difference grows as the distribution broadens. Its theoretical maximum is 81.03°, reached for a uniform distribution.
+2. **Meaning and limits.** It is model-free (no assumed shape). It approximates the rms angular deviation of energy about the mean only for narrow, unimodal distributions; the difference grows as the distribution broadens. Its bound is √2 rad ≈ 81.03°, reached when r1 = 0: by a uniform distribution, but also by non-uniform distributions with zero first moment such as equal opposing wave trains (correction 1, GPT's review); a large spread does not identify the shape.
 3. **Two wave trains.** Kuik shows that a moderate secondary lobe far from the main one can shift the mean by about 10° and nearly double the width (about 22° → 45° in their example). They warn against reading mean and width as implying a symmetric, single-peaked distribution, and propose skewness and kurtosis (which need the second Fourier pair) as a unimodality warning. Ewans (abstract) reports bimodal distributions above the peak frequency in fetch-limited seas.
 4. **Uncertainty.** In Kuik's simulations (40 degrees of freedom), sampling rms errors were about 5°–10° for the mean direction and about 10–15 % for the width; both scale with the record's degrees of freedom, which NDBC does not publish for 41025. Instrument noise, wavenumber errors and buoy response **inflate the width** (strongly for narrow distributions) while, under their assumptions, leaving the mean direction unaffected.
 5. **Reconstruction.** Kuik advise against reconstructing D(θ) from the truncated Fourier series in routine work (negative values; smoothing broadens it): consistent with D7(a).
 
 ### 4.3 Consequences for the decisions (recommendations; Chad decides after GPT)
 - **D6(a) supported:** show σ1 = √(2(1 − r1)) as "spread (circular width, Kuik et al. 1988), computed by Mother Earth from NDBC's r1". Wording must say:
-  - it is the width of the direction distribution, close to an rms angular spread only when the distribution is narrow and single-peaked; the maximum possible is about 81° (directions spread evenly);
+  - it is the width of the direction distribution, close to an rms angular spread only when the distribution is narrow and single-peaked; it is bounded by about 81°, where the first resultant is zero (evenly spread directions or opposing wave systems; the number alone does not tell the shape);
   - a second wave train from another direction can broaden it greatly and shift the mean; a large spread does not say which;
   - it has sampling uncertainty and **can be overstated by instrument noise or buoy motion**, most for narrow spreads; no error bar is drawn because NDBC does not publish the degrees of freedom.
 - **D3(a) supported** with that wording. The existing §3.5 text ("not an error bar", "not an interval of energy") stays.
 - **Not proposed (would be new scope):** Kuik's skewness/kurtosis unimodality warning. It needs centred second-moment coefficients, which could in principle be formed from NDBC's alpha2 and r2 relative to alpha1, but the sign conventions would need their own reading and review. Recorded as a possible later extension only.
 - **D14 unchanged:** no r1 = 0 in this sample; the rule stays for robustness.
+- **Zero r2 (correction 2, GPT's review):** one reported r2 = 0 cell in the window (21 Oct 14:40 UTC, 0.0525 Hz): principal direction undefined there; its optional mark is withheld; alpha1 and spread unaffected.
 
 ## 5. What did not change
 Scope, budgets (provisional), the R1–R4 contract, §3's released source and pin, and every other SIGNALS item. No served path changed (0/173 against the C13 manifest).
@@ -68,4 +69,5 @@ Scope, budgets (provisional), the R1–R4 contract, §3's released source and pi
 GPT's review of these results → Chad finalises D3/D6 → a bounded branch-preview go (build, tests T1–T24, measured caps) → GPT preview review → RC → Chad's exact Approve line.
 
 ## Revisions
+- **rev 2** (11 Dec 2026): GPT's corrections applied (81° bound wording; zero-r2 cell). GPT reviewed and passed the acquisition (`reviews/2026-12-11-signals-c4-acquisition-results-review-gpt.md`).
 - **rev 1** (11 Dec 2026): acquisition, checks, cross-check and reading on Chad's go of 11 Dec.
