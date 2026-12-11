@@ -1,0 +1,1223 @@
+{
+ "source": {
+  "title": "National Radio Frequency Plan 2026",
+  "notice": "ICASA Notice 4044 of 2026",
+  "gazette": 55046,
+  "date": "2026-07-24",
+  "url": "https://www.gov.za/sites/default/files/gcis_document/202607/55046gen4044.pdf",
+  "bytes": 5213149,
+  "sha256": "5cb728bcf75142492188e4914f607768906e5e6ad69f9531e3a123cbe18b0632",
+  "status_rule": {
+   "text": "UPPER-CASE = primary; lower-case = secondary (§2.3.2)",
+   "pages": [
+    {
+     "pdf": 27,
+     "printed": 27,
+     "gazette": 602
+    }
+   ]
+  }
+ },
+ "families": {
+  "broadcasting": "Broadcasting",
+  "aviation-navigation": "Aviation and navigation",
+  "mobile-short-range": "Mobile and short-range",
+  "passive-science": "Passive science",
+  "weather": "Weather"
+ },
+ "axis": {
+  "lo_hz": 500000,
+  "hi_hz": 3000000000,
+  "scale": "log10"
+ },
+ "entries": [
+  {
+   "id": "E1",
+   "family": "broadcasting",
+   "name": "Medium-wave (AM) broadcasting",
+   "draw": "bar",
+   "rows": [
+    {
+     "lo_hz": 526500,
+     "hi_hz": 1606500,
+     "services": [
+      {
+       "text": "BROADCASTING",
+       "status": "primary"
+      }
+     ],
+     "sa_footnotes": [],
+     "pages": [
+      {
+       "pdf": 43,
+       "printed": 43,
+       "gazette": 618
+      },
+      {
+       "pdf": 44,
+       "printed": 44,
+       "gazette": 619
+      }
+     ]
+    }
+   ],
+   "applications": [
+    {
+     "text": "Medium Wave Sound Broadcasting (535.5 -1606.5 kHz)",
+     "kind": "range",
+     "segments_hz": [
+      [
+       535500,
+       1606500
+      ]
+     ],
+     "pages": [
+      {
+       "pdf": 43,
+       "printed": 43,
+       "gazette": 618
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E2",
+   "family": "broadcasting",
+   "name": "FM broadcasting",
+   "draw": "bar",
+   "rows": [
+    {
+     "lo_hz": 87500000,
+     "hi_hz": 100000000,
+     "services": [
+      {
+       "text": "BROADCASTING",
+       "status": "primary"
+      }
+     ],
+     "sa_footnotes": [],
+     "pages": [
+      {
+       "pdf": 94,
+       "printed": 92,
+       "gazette": 669
+      }
+     ]
+    },
+    {
+     "lo_hz": 100000000,
+     "hi_hz": 108000000,
+     "services": [
+      {
+       "text": "BROADCASTING",
+       "status": "primary"
+      }
+     ],
+     "sa_footnotes": [],
+     "pages": [
+      {
+       "pdf": 95,
+       "printed": 93,
+       "gazette": 670
+      }
+     ]
+    }
+   ],
+   "applications": [
+    {
+     "text": "FM Sound Broadcasting (87.5-108 MHz)",
+     "kind": "range",
+     "segments_hz": [
+      [
+       87500000,
+       108000000
+      ]
+     ],
+     "pages": [
+      {
+       "pdf": 94,
+       "printed": 92,
+       "gazette": 669
+      },
+      {
+       "pdf": 95,
+       "printed": 93,
+       "gazette": 670
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E3",
+   "family": "aviation-navigation",
+   "name": "Aircraft landing guidance (ILS localiser)",
+   "draw": "bar",
+   "rows": [
+    {
+     "lo_hz": 108000000,
+     "hi_hz": 112000000,
+     "services": [
+      {
+       "text": "AERONAUTICAL RADIONAVIGATION",
+       "status": "primary"
+      },
+      {
+       "text": "AERONAUTICAL MOBILE (R)",
+       "status": "primary",
+       "qualifier": "(ground to air) (ground-based TX and associated RX for navigational information for navigational functions)"
+      }
+     ],
+     "sa_footnotes": [
+      "5.197A"
+     ],
+     "pages": [
+      {
+       "pdf": 95,
+       "printed": 93,
+       "gazette": 670
+      }
+     ]
+    }
+   ],
+   "applications": [
+    {
+     "text": "ILS localiser (108-112 MHz)",
+     "kind": "range",
+     "segments_hz": [
+      [
+       108000000,
+       112000000
+      ]
+     ],
+     "pages": [
+      {
+       "pdf": 95,
+       "printed": 93,
+       "gazette": 670
+      }
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "text": "in the band 108-112 MHz AM(R)S limited to ground-based transmitters",
+     "source": "Notes and Comments",
+     "pages": [
+      {
+       "pdf": 95,
+       "printed": 93,
+       "gazette": 670
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E4",
+   "family": "aviation-navigation",
+   "name": "Aircraft voice radio",
+   "draw": "bar",
+   "rows": [
+    {
+     "lo_hz": 117975000,
+     "hi_hz": 137000000,
+     "services": [
+      {
+       "text": "AERONAUTICAL MOBILE (R)",
+       "status": "primary"
+      },
+      {
+       "text": "AERONAUTICAL MOBILE-SATELLITE (R)",
+       "status": "primary"
+      }
+     ],
+     "sa_footnotes": [
+      "5.198A",
+      "5.198B",
+      "5.111",
+      "5.200",
+      "5.201"
+     ],
+     "pages": [
+      {
+       "pdf": 96,
+       "printed": 94,
+       "gazette": 671
+      }
+     ]
+    }
+   ],
+   "applications": [
+    {
+     "text": "Aeronautical mobile communications (117.975-121.450 MHz)",
+     "kind": "range",
+     "segments_hz": [
+      [
+       117975000,
+       121450000
+      ]
+     ],
+     "pages": [
+      {
+       "pdf": 96,
+       "printed": 94,
+       "gazette": 671
+      }
+     ]
+    },
+    {
+     "text": "Aeronautical emergency Frequency (121.5 MHz)",
+     "kind": "point",
+     "segments_hz": [
+      [
+       121500000,
+       121500000
+      ]
+     ],
+     "pages": [
+      {
+       "pdf": 96,
+       "printed": 94,
+       "gazette": 671
+      }
+     ]
+    },
+    {
+     "text": "Aeronautical mobile communications (121.550-137.000 MHz)",
+     "kind": "range",
+     "segments_hz": [
+      [
+       121550000,
+       137000000
+      ]
+     ],
+     "pages": [
+      {
+       "pdf": 96,
+       "printed": 94,
+       "gazette": 671
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E5",
+   "family": "broadcasting",
+   "name": "Digital terrestrial TV",
+   "draw": "bar",
+   "rows": [
+    {
+     "lo_hz": 470000000,
+     "hi_hz": 606000000,
+     "services": [
+      {
+       "text": "BROADCASTING",
+       "status": "primary"
+      },
+      {
+       "text": "Land mobile",
+       "status": "secondary"
+      }
+     ],
+     "sa_footnotes": [
+      "5.149",
+      "5.296",
+      "5.304",
+      "5.306"
+     ],
+     "pages": [
+      {
+       "pdf": 131,
+       "printed": 129,
+       "gazette": 706
+      },
+      {
+       "pdf": 132,
+       "printed": 130,
+       "gazette": 707
+      }
+     ]
+    },
+    {
+     "lo_hz": 606000000,
+     "hi_hz": 614000000,
+     "services": [
+      {
+       "text": "BROADCASTING",
+       "status": "primary"
+      },
+      {
+       "text": "Land mobile",
+       "status": "secondary"
+      },
+      {
+       "text": "RADIO ASTRONOMY",
+       "status": "primary"
+      }
+     ],
+     "sa_footnotes": [
+      "5.149",
+      "5.296",
+      "5.304",
+      "5.306"
+     ],
+     "pages": [
+      {
+       "pdf": 132,
+       "printed": 130,
+       "gazette": 707
+      },
+      {
+       "pdf": 133,
+       "printed": 131,
+       "gazette": 708
+      }
+     ]
+    },
+    {
+     "lo_hz": 614000000,
+     "hi_hz": 694000000,
+     "services": [
+      {
+       "text": "BROADCASTING",
+       "status": "primary"
+      },
+      {
+       "text": "Land mobile",
+       "status": "secondary"
+      }
+     ],
+     "sa_footnotes": [
+      "5.149",
+      "5.296",
+      "5.304",
+      "5.306"
+     ],
+     "pages": [
+      {
+       "pdf": 133,
+       "printed": 131,
+       "gazette": 708
+      },
+      {
+       "pdf": 134,
+       "printed": 132,
+       "gazette": 709
+      }
+     ]
+    }
+   ],
+   "applications": [
+    {
+     "text": "DTT Broadcasting (470-694 MHz)",
+     "kind": "range",
+     "segments_hz": [
+      [
+       470000000,
+       694000000
+      ]
+     ],
+     "pages": [
+      {
+       "pdf": 131,
+       "printed": 129,
+       "gazette": 706
+      },
+      {
+       "pdf": 132,
+       "printed": 130,
+       "gazette": 707
+      },
+      {
+       "pdf": 133,
+       "printed": 131,
+       "gazette": 708
+      }
+     ]
+    },
+    {
+     "text": "Radio Astronomy (606-614 MHz)",
+     "kind": "range",
+     "segments_hz": [
+      [
+       606000000,
+       614000000
+      ]
+     ],
+     "pages": [
+      {
+       "pdf": 133,
+       "printed": 131,
+       "gazette": 708
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E6",
+   "family": "mobile-short-range",
+   "name": "900 MHz mobile phones (IMT900)",
+   "draw": "bar",
+   "rows": [
+    {
+     "lo_hz": 862000000,
+     "hi_hz": 890000000,
+     "services": [
+      {
+       "text": "FIXED",
+       "status": "primary"
+      },
+      {
+       "text": "MOBILE except aeronautical mobile",
+       "status": "primary",
+       "footnotes": [
+        "5.312B",
+        "5.317A",
+        "NF9",
+        "NF10"
+       ]
+      }
+     ],
+     "sa_footnotes": [],
+     "pages": [
+      {
+       "pdf": 137,
+       "printed": 135,
+       "gazette": 712
+      },
+      {
+       "pdf": 138,
+       "printed": 136,
+       "gazette": 713
+      }
+     ]
+    },
+    {
+     "lo_hz": 890000000,
+     "hi_hz": 942000000,
+     "services": [
+      {
+       "text": "FIXED",
+       "status": "primary"
+      },
+      {
+       "text": "MOBILE except aeronautical mobile",
+       "status": "primary",
+       "footnotes": [
+        "5.312B",
+        "5.317A",
+        "NF9",
+        "NF10"
+       ]
+      },
+      {
+       "text": "Radiolocation",
+       "status": "secondary"
+      }
+     ],
+     "sa_footnotes": [],
+     "pages": [
+      {
+       "pdf": 138,
+       "printed": 136,
+       "gazette": 713
+      },
+      {
+       "pdf": 139,
+       "printed": 137,
+       "gazette": 714
+      }
+     ]
+    },
+    {
+     "lo_hz": 942000000,
+     "hi_hz": 960000000,
+     "services": [
+      {
+       "text": "FIXED",
+       "status": "primary"
+      },
+      {
+       "text": "MOBILE except aeronautical mobile",
+       "status": "primary",
+       "footnotes": [
+        "5.312B",
+        "5.317A",
+        "NF9"
+       ]
+      }
+     ],
+     "sa_footnotes": [],
+     "pages": [
+      {
+       "pdf": 139,
+       "printed": 137,
+       "gazette": 714
+      },
+      {
+       "pdf": 140,
+       "printed": 138,
+       "gazette": 715
+      }
+     ]
+    }
+   ],
+   "applications": [
+    {
+     "text": "IMT900 MTX (880-915 MHz)",
+     "kind": "range",
+     "segments_hz": [
+      [
+       880000000,
+       915000000
+      ]
+     ],
+     "pages": [
+      {
+       "pdf": 137,
+       "printed": 135,
+       "gazette": 712
+      },
+      {
+       "pdf": 139,
+       "printed": 137,
+       "gazette": 714
+      }
+     ]
+    },
+    {
+     "text": "IMT900 BTX (925-960 MHz)",
+     "kind": "range",
+     "segments_hz": [
+      [
+       925000000,
+       960000000
+      ]
+     ],
+     "pages": [
+      {
+       "pdf": 140,
+       "printed": 138,
+       "gazette": 715
+      }
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "text": "NF9: 900 MHz, 880- 915 MHz // 925-960 MHz",
+     "source": "National footnote NF9",
+     "pages": [
+      {
+       "pdf": 298,
+       "printed": 297,
+       "gazette": 876
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E7",
+   "family": "aviation-navigation",
+   "name": "1090 MHz (aircraft transponder replies and ADS-B)",
+   "draw": "point",
+   "point_hz": 1090000000,
+   "point_source": "§11 sources (FAA AIM 4-5-7; Sun 2021), not the frequency plan",
+   "rows": [
+    {
+     "lo_hz": 960000000,
+     "hi_hz": 1087700000,
+     "services": [
+      {
+       "text": "AERONAUTICAL MOBILE (R)",
+       "status": "primary",
+       "footnotes": [
+        "5.327A"
+       ]
+      },
+      {
+       "text": "AERONAUTICAL RADIONAVIGATION",
+       "status": "primary",
+       "footnotes": [
+        "5.328"
+       ]
+      }
+     ],
+     "sa_footnotes": [],
+     "pages": [
+      {
+       "pdf": 140,
+       "printed": 138,
+       "gazette": 715
+      }
+     ]
+    },
+    {
+     "lo_hz": 1087700000,
+     "hi_hz": 1093300000,
+     "services": [
+      {
+       "text": "AERONAUTICAL MOBILE (R)",
+       "status": "primary",
+       "footnotes": [
+        "5.327A"
+       ]
+      },
+      {
+       "text": "AERONAUTICAL MOBILE-SATELLITE (R)",
+       "status": "primary",
+       "qualifier": "(Earth-to-space)"
+      },
+      {
+       "text": "AERONAUTICAL RADIONAVIGATION",
+       "status": "primary",
+       "footnotes": [
+        "5.328"
+       ]
+      }
+     ],
+     "sa_footnotes": [],
+     "pages": [
+      {
+       "pdf": 140,
+       "printed": 138,
+       "gazette": 715
+      },
+      {
+       "pdf": 141,
+       "printed": 139,
+       "gazette": 716
+      }
+     ]
+    },
+    {
+     "lo_hz": 1093300000,
+     "hi_hz": 1164000000,
+     "services": [
+      {
+       "text": "AERONAUTICAL MOBILE (R)",
+       "status": "primary",
+       "footnotes": [
+        "5.327A"
+       ]
+      },
+      {
+       "text": "AERONAUTICAL RADIONAVIGATION",
+       "status": "primary",
+       "footnotes": [
+        "5.328"
+       ]
+      }
+     ],
+     "sa_footnotes": [],
+     "pages": [
+      {
+       "pdf": 141,
+       "printed": 139,
+       "gazette": 716
+      }
+     ]
+    }
+   ],
+   "applications": [
+    {
+     "text": "Distance measuring equipment / Secondary surveillance radar (Airborne electronic aids to air navigation and any directly associated ground-based facilities)",
+     "kind": "text-only",
+     "segments_hz": [
+      [
+       960000000,
+       1087700000
+      ]
+     ],
+     "pages": [
+      {
+       "pdf": 140,
+       "printed": 138,
+       "gazette": 715
+      }
+     ]
+    },
+    {
+     "text": "Space station reception of ADS-B emissions from aircraft transmitters",
+     "kind": "text-only",
+     "segments_hz": [
+      [
+       1087700000,
+       1093300000
+      ]
+     ],
+     "pages": [
+      {
+       "pdf": 140,
+       "printed": 138,
+       "gazette": 715
+      }
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "text": "Footnote 5.328AA (ITU column) gives 1 087.7-1 092.3 MHz for the aeronautical mobile-satellite (R) service (Earth-to-space), limited to space station reception of ADS-B emissions; the South African table row is 1 087.7-1 093.3 MHz. Unresolved source difference: no narrow bar is drawn.",
+     "source": "5.328AA",
+     "pages": [
+      {
+       "pdf": 141,
+       "printed": 139,
+       "gazette": 716
+      },
+      {
+       "pdf": 333,
+       "printed": 333,
+       "gazette": 914
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E8",
+   "family": "aviation-navigation",
+   "name": "Satellite navigation (lower band)",
+   "draw": "bar",
+   "rows": [
+    {
+     "lo_hz": 1164000000,
+     "hi_hz": 1215000000,
+     "services": [
+      {
+       "text": "AERONAUTICAL RADIONAVIGATION",
+       "status": "primary",
+       "footnotes": [
+        "5.328"
+       ]
+      },
+      {
+       "text": "RADIONAVIGATION-SATELLITE",
+       "status": "primary",
+       "qualifier": "(space-to-Earth) (space-to-space)"
+      }
+     ],
+     "sa_footnotes": [
+      "5.328A"
+     ],
+     "pages": [
+      {
+       "pdf": 141,
+       "printed": 139,
+       "gazette": 716
+      }
+     ]
+    }
+   ],
+   "applications": [
+    {
+     "text": "Galileo (1164-1214 MHz)",
+     "kind": "range",
+     "segments_hz": [
+      [
+       1164000000,
+       1214000000
+      ]
+     ],
+     "pages": [
+      {
+       "pdf": 141,
+       "printed": 139,
+       "gazette": 716
+      }
+     ]
+    },
+    {
+     "text": "GLONASS (1190.3-1213.8 MHz)",
+     "kind": "range",
+     "segments_hz": [
+      [
+       1190300000,
+       1213800000
+      ]
+     ],
+     "pages": [
+      {
+       "pdf": 141,
+       "printed": 139,
+       "gazette": 716
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E9",
+   "family": "passive-science",
+   "name": "Hydrogen-line radio astronomy and passive sensing",
+   "draw": "bar",
+   "rows": [
+    {
+     "lo_hz": 1400000000,
+     "hi_hz": 1427000000,
+     "services": [
+      {
+       "text": "EARTH EXPLORATION-SATELLITE",
+       "status": "primary",
+       "qualifier": "(passive)"
+      },
+      {
+       "text": "RADIO ASTRONOMY",
+       "status": "primary"
+      },
+      {
+       "text": "SPACE RESEARCH",
+       "status": "primary",
+       "qualifier": "(passive)"
+      }
+     ],
+     "sa_footnotes": [
+      "5.340",
+      "5.341"
+     ],
+     "pages": [
+      {
+       "pdf": 145,
+       "printed": 143,
+       "gazette": 720
+      }
+     ]
+    }
+   ],
+   "applications": [
+    {
+     "text": "Radio Astronomy (Doppler shifted radiation from hydrogen",
+     "kind": "text-only",
+     "segments_hz": [
+      [
+       1400000000,
+       1427000000
+      ]
+     ],
+     "pages": [
+      {
+       "pdf": 145,
+       "printed": 143,
+       "gazette": 720
+      }
+     ]
+    },
+    {
+     "text": "Passive sensing",
+     "kind": "text-only",
+     "segments_hz": [
+      [
+       1400000000,
+       1427000000
+      ]
+     ],
+     "pages": [
+      {
+       "pdf": 145,
+       "printed": 143,
+       "gazette": 720
+      }
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "text": "All emissions are prohibited in this band",
+     "source": "Notes and Comments; footnote 5.340 lists 1 400-1 427 MHz",
+     "pages": [
+      {
+       "pdf": 145,
+       "printed": 143,
+       "gazette": 720
+      },
+      {
+       "pdf": 335,
+       "printed": 335,
+       "gazette": 916
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E10",
+   "family": "aviation-navigation",
+   "name": "Satellite navigation (GPS L1 band)",
+   "draw": "bar",
+   "rows": [
+    {
+     "lo_hz": 1559000000,
+     "hi_hz": 1610000000,
+     "services": [
+      {
+       "text": "AERONAUTICAL RADIONAVIGATION",
+       "status": "primary"
+      },
+      {
+       "text": "RADIONAVIGATION-SATELLITE",
+       "status": "primary",
+       "qualifier": "(space-to-Earth) (space-to-space)",
+       "footnotes": [
+        "5.208B",
+        "5.328B",
+        "5.329A"
+       ]
+      }
+     ],
+     "sa_footnotes": [
+      "5.341"
+     ],
+     "pages": [
+      {
+       "pdf": 150,
+       "printed": 148,
+       "gazette": 725
+      },
+      {
+       "pdf": 151,
+       "printed": 149,
+       "gazette": 726
+      }
+     ]
+    }
+   ],
+   "applications": [
+    {
+     "text": "Global Positioning System (1 563.42-1 587.42 MHz)",
+     "kind": "range",
+     "segments_hz": [
+      [
+       1563420000,
+       1587420000
+      ]
+     ],
+     "pages": [
+      {
+       "pdf": 151,
+       "printed": 149,
+       "gazette": 726
+      }
+     ]
+    },
+    {
+     "text": "GALILEO (1559.42-1591.42 MHz)",
+     "kind": "range",
+     "segments_hz": [
+      [
+       1559420000,
+       1591420000
+      ]
+     ],
+     "pages": [
+      {
+       "pdf": 151,
+       "printed": 149,
+       "gazette": 726
+      }
+     ]
+    },
+    {
+     "text": "GLONAS (1592.9-1610.5 MHz)",
+     "kind": "range",
+     "segments_hz": [
+      [
+       1592900000,
+       1610500000
+      ]
+     ],
+     "pages": [
+      {
+       "pdf": 151,
+       "printed": 149,
+       "gazette": 726
+      }
+     ]
+    }
+   ],
+   "notes": [
+    {
+     "text": "The GLONASS application range extends 0.5 MHz past this allocation row into 1 610-1 610.6 MHz, whose row also lists it; shown unclipped.",
+     "source": "Typical Applications",
+     "pages": [
+      {
+       "pdf": 151,
+       "printed": 149,
+       "gazette": 726
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E11",
+   "family": "weather",
+   "name": "Weather balloons (radiosondes)",
+   "draw": "bar",
+   "rows": [
+    {
+     "lo_hz": 1675000000,
+     "hi_hz": 1690000000,
+     "services": [
+      {
+       "text": "METEOROLOGICAL AIDS",
+       "status": "primary"
+      },
+      {
+       "text": "FIXED",
+       "status": "primary"
+      },
+      {
+       "text": "METEOROLOGICAL-SATELLITE",
+       "status": "primary",
+       "qualifier": "(space-to-Earth)"
+      },
+      {
+       "text": "MOBILE except aeronautical mobile",
+       "status": "primary"
+      }
+     ],
+     "sa_footnotes": [
+      "5.341"
+     ],
+     "pages": [
+      {
+       "pdf": 158,
+       "printed": 156,
+       "gazette": 733
+      }
+     ]
+    }
+   ],
+   "applications": [
+    {
+     "text": "Radiosonde (1 668-1 700 MHz)",
+     "kind": "range",
+     "segments_hz": [
+      [
+       1668000000,
+       1700000000
+      ]
+     ],
+     "pages": [
+      {
+       "pdf": 158,
+       "printed": 156,
+       "gazette": 733
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "E12",
+   "family": "mobile-short-range",
+   "name": "2.4 GHz short-range applications (WLAN)",
+   "draw": "bar",
+   "rows": [
+    {
+     "lo_hz": 2300000000,
+     "hi_hz": 2450000000,
+     "services": [
+      {
+       "text": "FIXED",
+       "status": "primary"
+      },
+      {
+       "text": "MOBILE",
+       "status": "primary",
+       "footnotes": [
+        "5.384A",
+        "NF9"
+       ]
+      },
+      {
+       "text": "Amateur",
+       "status": "secondary"
+      },
+      {
+       "text": "Radiolocation",
+       "status": "secondary"
+      },
+      {
+       "text": "Amateur-satellite",
+       "status": "secondary"
+      }
+     ],
+     "sa_footnotes": [
+      "5.150",
+      "5.282"
+     ],
+     "pages": [
+      {
+       "pdf": 168,
+       "printed": 166,
+       "gazette": 743
+      },
+      {
+       "pdf": 169,
+       "printed": 167,
+       "gazette": 744
+      }
+     ]
+    },
+    {
+     "lo_hz": 2450000000,
+     "hi_hz": 2483500000,
+     "services": [
+      {
+       "text": "FIXED",
+       "status": "primary"
+      },
+      {
+       "text": "MOBILE",
+       "status": "primary"
+      },
+      {
+       "text": "Radiolocation",
+       "status": "secondary"
+      }
+     ],
+     "sa_footnotes": [
+      "5.150"
+     ],
+     "pages": [
+      {
+       "pdf": 169,
+       "printed": 167,
+       "gazette": 744
+      }
+     ]
+    }
+   ],
+   "applications": [
+    {
+     "text": "WLAN, FDDA and model ctrl. (2 400-2 483.5 MHz)",
+     "kind": "range",
+     "segments_hz": [
+      [
+       2400000000,
+       2483500000
+      ]
+     ],
+     "pages": [
+      {
+       "pdf": 168,
+       "printed": 166,
+       "gazette": 743
+      },
+      {
+       "pdf": 169,
+       "printed": 167,
+       "gazette": 744
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
