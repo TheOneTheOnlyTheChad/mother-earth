@@ -12,6 +12,11 @@
  *   radio 0b            §11 static growth           candidate b232e15 (approved RC head)  base fdf63f6   merge 16b50a0   (added 11 Dec 2026, C13)
  *   Schumann long-term 0f  §8 C3 static growth      candidate 8a86c9d (approved RC head)  base cb4e0fe (frozen integration base)  merge ca35c40
  *   soundscape 0f       §4 C8 static growth         candidate bba73d2 (approved RC head)  base be06388   merge 0154dae
+ *   bandplan 0d, 0h     §11 C13 static growth and page outside its block
+ *                                                  candidate 2e8f625 (approved RC head)  base c1d4fae   merge 9428727
+ *   (Measured "this tree against the fixed base c1d4fae"; they fail by construction once C4 adds to signals.html. Frozen on 11 Dec 2026
+ *    under the C4 preview r1 (assessment rev 4 T20), assertions and the 2,500 B cap unchanged; 0e, sources.html growth, gets the same
+ *    treatment when C4's RC adds to sources.html.)
  *   (The last three measured "this tree against a fixed or current base" and would fail by construction once C13 adds to signals.html;
  *    frozen on 11 Dec 2026 under the C13 assessment rev 2 §8.7 and GPT's recheck, assertions and caps unchanged.)
  *   tooling 2a          tooling merge changed no served file
@@ -54,6 +59,8 @@ const PAIRS = {
     chain: [['ca35c40515a0fa9b7dcc138de9d4f6f99dd07a4c', '224ac8a394d63ccdef8e388f6782ad70bc81790d', '8a86c9d234dbe85de50d9b26470d16c17c035bdc']], ancestor: true },
   soundscape: { candidate: 'bba73d27679f3f3384dbd56732e3358b37b79845', base: 'be0638800311fbf7b2ae6178c4caf2913a0878f4',
     merges: ['0154daeb2225e8addeaca1312843aeafcd04ee0e'], what: '§4 C8 soundscape context (approved RC head; base = main it was merged onto)' },
+  bandplan: { candidate: '2e8f625c614f8a343291be53309e5e8faa8642fd', base: 'c1d4fae80f225c52ebaaed1e1e24356335500bdb',
+    merges: ['94287275fa038076b7ed8f3399b535efb98b5705'], what: '§11 C13 band chart (approved RC head; base = the frozen integration base it was rebuilt on and merged onto)' },
   tooling: { candidate: '6da83223c9c96c387680ca2e6b8c12ba9143889a', base: '8aa1d0ad8e8654f7b1d7d011f1dc2c5d583aa2fa',
     merges: ['076ca70df7b4c08eaa1638c9037eabf582fc4215'], what: 'tooling and test repairs (approved head; no served change against the F1 manifest)',
     manifest: 'reviews/evidence/2026-12-08-signals-polish-rc-manifest.json', manifestSha: '30138af27de93347e6ad0f25cbf32df05aa086a23a3531f162b7c8c50e5ce2b8' },
@@ -72,6 +79,8 @@ const FAULTS = {
   'radio-0b-nogrowth': 'the candidate signals.html equals the base (growth must be above 0)',
   'schumannlt-0f-over': 'the candidate signals.html grows to one byte over the 4,500 B budget',
   'soundscape-0f-over': 'the candidate signals.html grows to one byte over the 4,600 B budget',
+  'bandplan-0d-over': 'the candidate signals.html grows to one byte over the 2,500 B budget',
+  'bandplan-0h-other': 'the candidate signals.html also changes a line outside the C13 block and loader',
   'tooling-2a-served': 'one served file (sources.html) in the candidate export carries one extra byte',
   'tooling-2a-manifest': 'the base manifest in the candidate export is altered, so its pinned sha256 no longer matches',
 };
@@ -196,7 +205,17 @@ const radio = root => growthGate(root, 'radio', '0b', 7000, 'D8', true);        
 const schumannlt = root => growthGate(root, 'schumannlt', '0f', 4500, 'D7; Chad 10 Dec', false);   // as in signals-schumann-longterm-ui at 8a86c9d (≤ 4,500 B)
 const soundscape = root => growthGate(root, 'soundscape', '0f', 4600, 'D9; Chad 10 Dec', false);   // as in signals-soundscape-ui at bba73d2 (≤ 4,600 B)
 
-const GATES = { activation, overview, radioastro, animals, radio, schumannlt, soundscape, tooling };
+function bandplan(root) {   // as in signals-bandplan-ui at 2e8f625 (0d: growth > 0 and ≤ 2,500 B; 0h: outside the C13 block and loader equals the base)
+  const P = PAIRS.bandplan, LIMIT = 2500; let cand = show(root, P.candidate, 'signals.html').toString('utf8'); const base = show(root, P.base, 'signals.html').toString('utf8');
+  if (FAULT === 'bandplan-0d-over') { const at = "<script>(()=>{const b=document.getElementById('bp-open')"; cand = cand.replace(at, at + ';' + ' '.repeat(LIMIT - (Buffer.byteLength(cand) - Buffer.byteLength(base)))); }   // inside the C13 loader, so only 0d moves
+  if (FAULT === 'bandplan-0h-other') cand = cand.replace('<title>', '<title> ');
+  const growth = Buffer.byteLength(cand) - Buffer.byteLength(base);
+  const otherLoaders = x => x.replace(/<script>\(\(\)=>\{const b=document\.getElementById\('bp-open'\)[\s\S]*?<\/script>\n?/, '').replace(/    <h4 id="bp-h">[\s\S]*?<div class="sg-view" id="bp-view" hidden><\/div>\n/, '');
+  return [{ name: `0d (historical) signals.html static growth of candidate ${short(P.candidate)} over its base ${short(P.base)} within ${LIMIT} B`, pass: growth > 0 && growth <= LIMIT, info: growth },
+    { name: `0h (historical) candidate ${short(P.candidate)} signals.html outside the C13 block and loader is byte-identical to its base ${short(P.base)}`, pass: otherLoaders(cand) === base, info: null }];
+}
+
+const GATES = { activation, overview, radioastro, animals, radio, schumannlt, soundscape, bandplan, tooling };
 
 // run(id[, root]) -> [{ name, pass, info }]; a missing commit or a broken pair is one failing result naming the problem
 function run(id, root = DEFAULT_ROOT) {

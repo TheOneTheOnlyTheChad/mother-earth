@@ -1,0 +1,10 @@
+FAIL T27 the angles sentence has the degree convention and no r1/r2; r1 and r2 are called dimensionless (0 to 1), printed in hundredths, scaled by 0.01 ["NOAA NDBC publishes four directional values per band: mean directi
+FAIL T29a the table has band width (Hz) and relative density (% of the record’s peak) columns ["Band centre (Hz)","alpha1 (°)","alpha2 (°)","r1 printed (×0.01)","r2 printed (×0.01)","Spread (°, computed)","Density
+FAIL T29b every row: width = NDBC band width, relative density = density / record peak × 100 (1 dp), independently recomputed [["0.0325","127","134","47 (0.47)","93 (0.93)","59.0","0.00","density reported 0.00"],["0.037
+FAIL T29c a record with no positive density shows "—" for relative density in every row; a reported 0.00 band shows 0.0 [[null,null,null],null]
+FAIL T29d 390 px: page no wider than before opening the panel (390), panel inside the viewport, table scrolls in its own region and its last column can be reached, region is keyboard-focusable and labelled [390,{"none":t
+FAIL T29d 320 px: page no wider than before opening the panel (320), panel inside the viewport, table scrolls in its own region and its last column can be reached, region is keyboard-focusable and labelled [320,{"none":t
+FAIL T28a Space on the principal checkbox: checked, rings drawn, focus stays on the checkbox {"id":"","on":true,"rings":true}
+FAIL T28b Tab from the checkbox moves to the direction chart "swd-prin"
+FAIL T28c with the checkbox focused, a §3 axis change, a §3 selection and a resize each redraw and leave focus on the checkbox [["",true],["",100],["","ready"]]
+signals-swelldir-ui: 73 passed, 9 failed

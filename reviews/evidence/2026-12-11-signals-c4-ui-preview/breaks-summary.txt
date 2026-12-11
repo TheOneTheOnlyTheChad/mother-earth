@@ -1,0 +1,20 @@
+no-hash exit=1 3 fails: FAIL T11 truncated body: child failed with its reason, nothing shown, |FAIL T11 wrong hash: child failed with its reason, nothing shown, §3 |FAIL T12c leaving while the received file is being checked: the late c|
+r1-zero-mean-drawn exit=1 2 fails: FAIL T7a r1 = 0: no mean mark, no spread; table "mean undefined (r1 = |FAIL T25b constructed "uniform" (r1 = 0, r2 = 0) and "equal opposing" |
+r1-missing-hides-mean exit=1 1 fails: FAIL T7b missing r1: mean drawn, spread withheld; readout "spread not |
+r2-zero-ring-drawn exit=1 2 fails: FAIL T26b real cell 21 Oct 14:40 UTC, 0.0525 Hz: r2 = 0 → principal |FAIL T26e constructed zero-r2 counterpart (band 4): ring withheld, mea|
+no-wrap exit=1 1 fails: FAIL T6d wrapped spreads: exactly the bands crossing 0/360 draw two se|
+scale-twice exit=1 2 fails: FAIL T6b readout follows the template from the record (direction, spre|FAIL T6d wrapped spreads: exactly the bands crossing 0/360 draw two se|
+dim-threshold exit=1 2 fails: FAIL T8a 0.99 % of peak dims, 1.01 % does not, reported 0.00 is its ow|FAIL T8b table text for each state ["0.037512413130 (0.30)93 (0.93)67.|
+stale-draw exit=1 2 fails: FAIL T11 late synchronous draw: child failed with its reason, nothing |FAIL T12c leaving while the received file is being checked: the late c|
+capture-start exit=1 1 fails: FAIL T13b every title ever drawn, including the first at commit, is fo|
+no-parent-retire exit=1 1 fails: FAIL T10b §3 failure retires a ready child and clears it |
+timer-only exit=1 1 fails: FAIL T11 late synchronous draw: child failed with its reason, nothing |
+unguarded-redraw exit=1 1 fails: FAIL T15g a redraw error moves the child to failed ("a drawing step fa|
+step-past-edge exit=1 1 fails: FAIL T15d keyboard stepping stays inside bands 0–45 [-1,-1]|
+old-pagehide exit=1 1 fails: FAIL T21a §3 loading → pagehide → restore: idle, button enabled w|
+no-select-notify exit=1 7 fails: FAIL T9a notices: loading, ready, selection in order; each {generation|FAIL T24a off() stops notices |FAIL T14 the missing half-hour shows "No record for this half-hour" |FAIL T8a 0.99 % of peak dims, 1.01 % does not, reported 0.00 is its ow|FAIL T8b table text for each state ["0.037530131421 (0.21)
+snapshot-unguarded exit=1 1 fails: FAIL T23a idle snapshot: defined shape, null/empty fields, frozen {"s"|
+listener-unguarded exit=1 1 fails: FAIL T9e a throwing listener does not stop §3 from starting its load |
+eager-load exit=1 1 fails: FAIL T10a child button disabled before §3 is ready |
+FULL signals-swelldir-ui: 72 passed, 1 failed
+DONE

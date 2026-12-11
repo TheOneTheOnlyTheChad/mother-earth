@@ -34,7 +34,14 @@
   // a read-only view of the state for tests and debugging (the state itself is not exposed)
   window.__signals = Object.freeze({ get state() { return S.state; }, get why() { return S.why; }, get sel() { return S.sel; }, get draws() { return S.draws; },
     get data() { return S.data ? Object.freeze({ nslots: S.data.nslots }) : null; } });
-  const openBtn = $('sw-open'), status = $('sw-status'), view = $('sw-view');
+  const openBtn = $('sw-open'), status = $('sw-status'), view = $('sw-view'), L0 = openBtn.textContent;
+  // C4 bridge: read-only snapshot and change notices for the direction panel (assessment rev 4 §6.4)
+  const LS = new Set(), snap = () => { const r = S.state === 'ready', d = S.data, row = r && d.s[S.sel];
+    return Object.freeze({ generation: S.token, state: S.state, axis: S.axis, source: r ? Object.freeze({ id: d.source.id, sha256: PIN }) : null,
+      slot0: r ? d.slot0 : null, step_min: r ? d.step_min : null, nslots: r ? d.nslots : 0, sel: r ? S.sel : null,
+      bands: r ? Object.freeze(d.freq.map((c, j) => Object.freeze({ centre: c, width: d.bw[j] }))) : null, density: row ? Object.freeze(row.slice()) : null }); };
+  const notify = type => { const n = snap(); LS.forEach(f => { try { f(type, n); } catch (e) { /* a listener can never break §3 */ } }); };
+  window.__swellBridge = Object.freeze({ snapshot: snap, on(f) { LS.add(f); return snap(); }, off(f) { LS.delete(f); } });
 
   // ---------- helpers
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -101,14 +108,14 @@
     if (S.ctl) { S.ctl.abort(); S.ctl = null; }
     S.token++; S.state = 'failed'; S.why = why; clearView();
     status.textContent = `Couldn’t load the observation (${why}). Nothing is shown.`;
-    openBtn.hidden = false; openBtn.textContent = 'Try again'; openBtn.disabled = false;
+    openBtn.hidden = false; openBtn.textContent = 'Try again'; openBtn.disabled = false; notify('failed');
   }
   async function load() {
     const token = ++S.token; if (S.ctl) S.ctl.abort();
     const ctl = new AbortController(), t0 = performance.now(); S.ctl = ctl; S.state = 'loading'; S.why = ''; clearView();
-    openBtn.disabled = true; status.textContent = 'Loading the observation…';
+    openBtn.disabled = true; status.textContent = 'Loading the observation…'; notify('loading');
     const LATE = 'it took longer than 20 seconds';
-    const timer = setTimeout(() => fail(token, LATE), DEADLINE_MS);
+    const timer = S.tm = setTimeout(() => fail(token, LATE), DEADLINE_MS);
     // after every asynchronous step and before commit: still this load, still loading, not aborted, and inside the
     // deadline measured from the start (a timer can be held back by synchronous work, so the clock is checked too)
     const alive = () => token === S.token && S.state === 'loading' && !ctl.signal.aborted;
@@ -133,7 +140,7 @@
       if (!gate()) return;
       // commit
       clearTimeout(timer); S.ctl = null; S.state = 'ready'; openBtn.hidden = true;
-      status.textContent = 'Loaded: 335 half-hourly records and one missing half-hour, 18–25 October 2026 (UTC).';
+      status.textContent = 'Loaded: 335 half-hourly records and one missing half-hour, 18–25 October 2026 (UTC).'; notify('ready');
     } catch (e) {
       clearTimeout(timer);
       if (!alive()) return;   // already failed (deadline), cancelled or superseded: leave the page to its owner
@@ -141,7 +148,10 @@
     }
   }
   openBtn.addEventListener('click', load);
-  addEventListener('pagehide', () => { if (S.ctl) { S.token++; S.ctl.abort(); S.ctl = null; } });
+  // leaving during a load: retire it and return to a usable, truthful idle state (C4 parent repair)
+  addEventListener('pagehide', () => { if (S.state !== 'loading') return; S.token++; if (S.ctl) S.ctl.abort(); S.ctl = null; clearTimeout(S.tm);
+    S.state = 'idle'; S.why = ''; clearView(); openBtn.hidden = false; openBtn.disabled = false; openBtn.textContent = L0;
+    status.textContent = 'Loading stopped when you left the page. Nothing is shown; you can load it again.'; notify('cleared'); });
 
   // ---------- record card
   function renderCard() {
@@ -238,11 +248,11 @@
 
   // ---------- interaction
   const sl = $('sw-slider');
-  function select(i) { if (S.state !== 'ready') return; S.sel = Math.max(0, Math.min(S.data.nslots - 1, i)); guarded(drawSelection); }
+  function select(i) { if (S.state !== 'ready') return; S.sel = Math.max(0, Math.min(S.data.nslots - 1, i)); guarded(drawSelection); notify('selection'); }
   sl.addEventListener('keydown', ev => { if (S.state !== 'ready') return; const k = ev.key, i = S.sel;
     const to = { ArrowRight: i + 1, ArrowUp: i + 1, ArrowLeft: i - 1, ArrowDown: i - 1, PageUp: i + 48, PageDown: i - 48, Home: 0, End: S.data.nslots - 1 }[k];
     if (to !== undefined) { ev.preventDefault(); select(to); } });
   sl.addEventListener('pointerdown', ev => { if (S.state !== 'ready') return; const b = sl.getBoundingClientRect(); select(Math.floor((ev.clientX - b.left) / b.width * S.data.nslots)); sl.focus(); });
-  document.querySelectorAll('input[name="sw-axis"]').forEach(el => el.addEventListener('change', () => { S.axis = el.value; if (S.state === 'ready') guarded(drawSelection); }));
+  document.querySelectorAll('input[name="sw-axis"]').forEach(el => el.addEventListener('change', () => { S.axis = el.value; if (S.state === 'ready') guarded(drawSelection); notify('axis'); }));
   if (window.ResizeObserver) new ResizeObserver(() => { if (S.state === 'ready') drawAll(); }).observe($('sw-canvas').parentElement);
 })();
