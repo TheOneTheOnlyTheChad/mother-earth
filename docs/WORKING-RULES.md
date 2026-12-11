@@ -29,6 +29,7 @@ Rev 1, 10 Dec 2026 · Claude. This is the one place for the standing rules: how 
 ## 4. Product constitution (agreed 1 Nov 2026, with later amendments)
 - **Live data, real things.** Only observations with provenance, time, place and an honest coverage grade. What is modelled or computed says so.
 - **Dated snapshots and modelled datasets are allowed** (24 Nov 2026, supersedes the live-feeds-only rule). Each must say whether it is a model or an observation, state its period, source, version and limitations, and never present historical data as live. Check for a newer version before freezing a candidate and periodically during maintenance; propose a review cadence; keep the last-checked date in the records; preserve earlier versions and review changes before replacing pinned data.
+- **Evidence principle (Chad, 11 Dec 2026, standing).** Mother Earth can show supported observations and clearly qualified developing interpretations. Claim strength must match the evidence. As stronger evidence emerges, update, expand, qualify or withdraw the affected material, preserving provenance and revision history. Unsupported claims do not stay merely because we previously published them.
 - **We force no view.** No politics, drama or editorial.
 - **Honesty over polish.** If a layer can't be shown honestly, say "not shown" with the measured reason.
 - **Bias is chucked.** A source found to carry bias or an agenda, or that can't be checked, is removed outright, with the reason and date in REGISTER.md.

@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 11 Dec 2026
 
+## 11 Dec (see commit time) — **Evidence principle recorded in WORKING-RULES §4** (records only; 0/172 served paths changed)
+- **Chad's words (11 Dec), recorded as a standing rule:** Mother Earth can show supported observations and clearly qualified developing interpretations. Claim strength must match the evidence. As stronger evidence emerges, update, expand, qualify or withdraw the affected material, preserving provenance and revision history. Unsupported claims do not stay merely because we previously published them.
+- **ATAP (O6):** the contact's reply, relayed by Chad on 11 Dec, matches the state already recorded (resume in the new year; follow-up only if nothing arrives by mid-January, on Chad's decision). Kept privately on the Mac; no public detail added; nothing sent.
+- **Next:** C13 (§11 spectrum-reference view) docs-only assessment on its own branch, on Chad's go of 11 Dec.
+
 ## 11 Dec (see commit time) — **Workflow v1.2: standing repository attachment** (records only; 0/172 served paths changed)
 - **Chad's instruction (11 Dec):** his standing authorization covers attaching `TheOneTheOnlyTheChad/mother-earth` to each session with read and push access during initial setup. Claude discovers and attaches it proactively and does not routinely ask again; folder and delete capabilities are checked up front with batched grants; if blocked, the actual rejection and the step needed from Chad are reported accurately, without repeating the question. Production still needs his own exact-candidate Approve line.
 - **What happened (10–11 Dec):** a push dry run without the attachment was refused by the git proxy (HTTP 403, repository not in the session's authorized set). The first attachment attempt was refused by the automatic safety review ("Unauthorized Access"). After Chad's explicit approval on 11 Dec the attachment succeeded; `git push --dry-run` reported main up to date; nothing remote was changed by the verification.
