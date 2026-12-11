@@ -1,8 +1,9 @@
-# Thread close-out template (version 1.1, 10 Dec 2026)
+# Thread close-out template (version 1.2, 11 Dec 2026)
 
-Standard: `docs/workflow/MOTHER-EARTH-WORKFLOW.md` v1.1. Copy this checklist into the close-out record (`reviews/<date>-<name>-closeout.md`) and fill every line with evidence or "not applicable, because …".
+Standard: `docs/workflow/MOTHER-EARTH-WORKFLOW.md` v1.2. Copy this checklist into the close-out record (`reviews/<date>-<name>-closeout.md`) and fill every line with evidence or "not applicable, because …".
 
 ## 0. First, before any other close-out work: delete capability (workflow practice 1)
+- [ ] Repository `TheOneTheOnlyTheChad/mother-earth` attached with read and push access (standing authorization; attached proactively at setup); push verified by dry run. If blocked: the exact rejection and the step needed from Chad recorded, question not repeated.
 - [ ] Actual delete tested in each cleanup folder (Mother Earth, Downloads, any other scoped cleanup folder) with a probe file; time and result for each.
 - [ ] Where refused: **one batched session grant** requested for all of them, naming each folder. Grant result and time recorded; probe retest passes; probes removed. Skip the request if a grant is already active in the session, and say so.
 - [ ] If declined or unavailable: blocker recorded; the reversible fallback (move to `_to_delete/`) is used instead. **Trash is never emptied.**
@@ -39,7 +40,7 @@ Standard: `docs/workflow/MOTHER-EARTH-WORKFLOW.md` v1.1. Copy this checklist int
 - [ ] Document count and the Project tool's knowledge figure before and after.
 
 ## 7. Handover
-- [ ] Handover file: roles, access paragraph verbatim, state and pins, reading order, folders, setup and expected results, exceptions and limits, owner decisions, remaining work, next agreed action (orient and HOLD).
+- [ ] Handover file: roles, access paragraph verbatim (with the standing repository-attachment authorization), state and pins, reading order, folders, setup and expected results, exceptions and limits, owner decisions, remaining work, next agreed action (orient and HOLD).
 - [ ] One complete copy-and-paste opener from `THREAD-OPENER-TEMPLATE.md`.
 - [ ] Clean tree, everything pushed; final main reported in full.
 

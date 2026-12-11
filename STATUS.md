@@ -2,6 +2,15 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 11 Dec 2026
+
+## 11 Dec (see commit time) — **Workflow v1.2: standing repository attachment** (records only; 0/172 served paths changed)
+- **Chad's instruction (11 Dec):** his standing authorization covers attaching `TheOneTheOnlyTheChad/mother-earth` to each session with read and push access during initial setup. Claude discovers and attaches it proactively and does not routinely ask again; folder and delete capabilities are checked up front with batched grants; if blocked, the actual rejection and the step needed from Chad are reported accurately, without repeating the question. Production still needs his own exact-candidate Approve line.
+- **What happened (10–11 Dec):** a push dry run without the attachment was refused by the git proxy (HTTP 403, repository not in the session's authorized set). The first attachment attempt was refused by the automatic safety review ("Unauthorized Access"). After Chad's explicit approval on 11 Dec the attachment succeeded; `git push --dry-run` reported main up to date; nothing remote was changed by the verification.
+- **Changed:** `docs/workflow/MOTHER-EARTH-WORKFLOW.md` v1.2 (practice 1, change log); `THREAD-OPENER-TEMPLATE.md` and `THREAD-CLOSEOUT-TEMPLATE.md` v1.2; `docs/WORKING-RULES.md` §2; the current handover `reviews/2026-12-10-signals-handover-c8-to-next.md` (§2, §3, §4, §10; Project copy `claude/HANDOVER-CURRENT.md`); `START-HERE.md` (reading order, main row).
+- **Served check:** `release_manifest.mjs --check` on a clean export: equal, 172 paths (C8 manifest `a896f022…3213`, verifier `1aa08b85…668e` unchanged). Edited at 04:22:15 SAST (clock reading).
+- **No next item selected.** HOLD.
+
 # 10 Dec 2026
 
 ## 10 Dec (see commit time) — **C8 CLOSED OUT** (records, branches and cleanup; 0/172 served paths changed)

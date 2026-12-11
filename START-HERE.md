@@ -5,7 +5,7 @@ Rev 2 (compact), 10 Dec 2026 · Claude. **Read this first in a new thread.** Thi
 ## 0. Reading order (a new thread)
 1. Memory, then the Project's `preferences.md` memory file.
 2. This file.
-3. **`docs/WORKING-RULES.md`** (roles, access verbatim, testing, records, privacy, lean-Project rule) and **`docs/workflow/MOTHER-EARTH-WORKFLOW.md`** v1.1 (the stage sequence, docs-only adaptation and practices; templates beside it).
+3. **`docs/WORKING-RULES.md`** (roles, access verbatim, testing, records, privacy, lean-Project rule) and **`docs/workflow/MOTHER-EARTH-WORKFLOW.md`** v1.2 (the stage sequence, docs-only adaptation and practices; templates beside it).
 4. **The current handover**: `reviews/2026-12-10-signals-handover-c8-to-next.md` (Project copy `claude/HANDOVER-CURRENT.md`).
 5. **`docs/PROJECT-INDEX.md`**: architecture, every feature with its governing spec and latest handover or close-out, the roadmap inputs, and how to reach archived material.
 6. `STATUS.md`, newest first (it is the full dated log; read only the top entries for orientation).
@@ -23,7 +23,7 @@ One browser globe showing the latest observations of the planet from open feeds,
 ## 2. Live state now (checked 10 Dec 2026)
 | What | Value |
 |---|---|
-| Main | The C8 close-out records commit after `e63c83dae06dd4b58d170c4092c4005000101d8e` (a file cannot hold its own commit sha: the full sha is in the close-out reply and the next STATUS entry). Recheck with `git ls-remote` before work. |
+| Main | The 11 Dec records-only access update (workflow v1.2) after the C8 close-out records commit `140d4dfd920f1ec21cbd5d83427a016b18958cff` (a file cannot hold its own commit sha: the full sha is in the reply and the next STATUS entry). Recheck with `git ls-remote` before work. |
 | Last page release | **SIGNALS C8** (§4 soundscape context, the whole-day NOAA levels view): merge **`0154dae`** of RC head **`bba73d2`** (candidate `7a0bd17`, clean history), 10 Dec, Pages #1388, on Chad's Approve line after GPT's clean-RC PASS. Record `reviews/2026-12-10-signals-c8-release-record.md` (with its §7 correction addendum). (Before: C3, merge `ca35c40`, 10 Dec.) |
 | Served comparison in force | manifest `reviews/evidence/2026-12-10-signals-c8-rc-manifest.json` (172 paths, sha256 `a896f022…3213`); verifier `reviews/evidence/2026-12-10-signals-c8-rc-live-verify.js` (sha256 `1aa08b85…668e`). Live 172/172: Claude 18:47:16–18:48:12 and 18:52:21–18:53:17 SAST (both raw reports kept); GPT independently 18:59:59–19:01:23. No `.md` file is a served path. |
 | Rollback of C8 | `git revert -m 1 0154dae`, on Chad's authority (C3's manifest `859f77e9…6816` and verifier `66d6acfd…3099` then apply). |

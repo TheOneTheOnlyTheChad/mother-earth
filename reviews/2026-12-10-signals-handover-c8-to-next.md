@@ -1,17 +1,20 @@
 # Mother Earth: next-thread handover after the SIGNALS C8 close-out (10 Dec 2026). No next item is selected. Orient, report and HOLD
 
-10 Dec 2026 · Claude. Supersedes `reviews/2026-12-10-signals-handover-c3-to-next.md` (stays in Git). Project copy: **`claude/HANDOVER-CURRENT.md`** (replaced in place at each close-out). Close-out record: `reviews/2026-12-10-signals-closeout-c8.md`. Times are SAST. Built from `docs/workflow/THREAD-CLOSEOUT-TEMPLATE.md` v1.1.
+10 Dec 2026 · Claude. Supersedes `reviews/2026-12-10-signals-handover-c3-to-next.md` (stays in Git). Project copy: **`claude/HANDOVER-CURRENT.md`** (replaced in place at each close-out). Close-out record: `reviews/2026-12-10-signals-closeout-c8.md`. Times are SAST. Built from `docs/workflow/THREAD-CLOSEOUT-TEMPLATE.md` v1.1. **Updated 11 Dec 2026 (records only, on Chad's instruction):** workflow v1.2 (standing repository-attachment authorization, up-front capability checks, accurate reporting when blocked); §2, §3, §4, §10 amended; 0/172 served paths changed.
 
 ## 1. Roles and how Chad works
 - **Chad** owns scope and approves production with his own "Approve: …" line naming the exact candidate commit.
 - **Claude** implements, tests, prepares candidates, deploys only after approval, verifies live and keeps the records.
 - **GPT** reviews independently from `~/Documents/ChatGPT/Mother Earth/` and continues in its current thread. Its suggested approval lines are never Chad's approval.
-- **Rules and process:** `docs/WORKING-RULES.md`; `docs/workflow/MOTHER-EARTH-WORKFLOW.md` **v1.1**.
+- **Rules and process:** `docs/WORKING-RULES.md`; `docs/workflow/MOTHER-EARTH-WORKFLOW.md` **v1.2**.
 - **Working with Chad:** call him "bro", bottom line first, SAST times, warn before anything long, tell him when he's needed at the Mac.
 - **Travel:** Chad is in Durban 7–27 Dec with the MacBook; no hub, Pi or travel work.
 
 ## 2. Access (Chad, verbatim)
 > You have my explicit authorization to use the Mac files and folders, Chrome extension, browser pane, GitHub and Cloudflare as needed for this project, including creating, editing and deleting within the agreed scope. This does not authorize an unapproved production release or unrelated changes: production still needs my own "Approve: …" line naming the exact candidate commit, and GPT's suggested lines are never my approval. Secrets are in KEYS.md: never typed, printed or pasted.
+
+**Repository attachment (Chad, 11 Dec 2026, standing):** the authorization above covers attaching `TheOneTheOnlyTheChad/mother-earth` to the session with read and push access. Attach it proactively during initial access setup (repository attachment flow, push access) and verify with `git ls-remote` and `git push --dry-run` (up to date), changing nothing remote. Don't routinely ask Chad again. Check folder and delete capabilities up front and batch any genuinely required grants. If blocked, report the actual rejection (tool, error or automatic safety-review reason) and the specific step needed from Chad, without repeating the question. Attachment authorises no production release.
+- 11 Dec record: without the attachment the git proxy refused a push dry run (HTTP 403, repository not in the session's authorized set). The first attachment attempt (10 Dec) was refused by the automatic safety review ("Unauthorized Access"); after Chad's explicit approval on 11 Dec the attachment succeeded and a push dry run reported up to date.
 
 **Surfaces used in the C8 thread:**
 - the Mac bridge with four connected folders (`~/Documents/Mother Earth`, `~/Documents/ChatGPT/Mother Earth`, `~/Downloads`, `~/mother-earth`): `device_bash`, stage and commit transfer, and folder and delete requests;
@@ -31,7 +34,7 @@
 ## 3. State and in-force evidence
 | | |
 |---|---|
-| Main | The C8 close-out records commit after `e63c83dae06dd4b58d170c4092c4005000101d8e`. A file cannot hold its own commit sha: the full sha is in the close-out reply and the next STATUS entry. Recheck with `git ls-remote`. |
+| Main | The 11 Dec records-only access update (workflow v1.2) after the C8 close-out records commit `140d4dfd920f1ec21cbd5d83427a016b18958cff`. A file cannot hold its own commit sha: the full sha is in the reply and the next STATUS entry. Recheck with `git ls-remote`. |
 | Last page release | **SIGNALS C8:** merge `0154daeb2225e8addeaca1312843aeafcd04ee0e` of RC head `bba73d27679f3f3384dbd56732e3358b37b79845` (candidate `7a0bd17429fe38e41579a3b19fe7a2a989384f76`, clean history), 10 Dec, Pages #1388 |
 | Manifest in force | `reviews/evidence/2026-12-10-signals-c8-rc-manifest.json`: 172 paths, sha256 `a896f02276ced66102c7c03ba0825b0817b6aff5a9e98e7785f12b07fc973213` |
 | Verifier in force | `reviews/evidence/2026-12-10-signals-c8-rc-live-verify.js`: sha256 `1aa08b85b3cb769b5639fefa2923c464aa0f8698b82ea5d4219f2bea4c1f668e` |
@@ -45,7 +48,7 @@
 ## 4. Reading order
 1. Memory, then the Project's `preferences.md` memory file.
 2. `START-HERE.md` (compact current view; §6 is the complete open-items register).
-3. `docs/WORKING-RULES.md` and `docs/workflow/MOTHER-EARTH-WORKFLOW.md` v1.1.
+3. `docs/WORKING-RULES.md` and `docs/workflow/MOTHER-EARTH-WORKFLOW.md` v1.2.
 4. This handover.
 5. `docs/PROJECT-INDEX.md`.
 6. `STATUS.md`, top entries.
@@ -108,14 +111,14 @@ In the close-out reply, and below.
 Bro — new Mother Earth thread. Read in, check, report, then HOLD.
 
 1. Read in: your memory (preferences first) and past chats; then the current governing records:
-   START-HERE.md (current view), docs/WORKING-RULES.md, docs/workflow/MOTHER-EARTH-WORKFLOW.md (v1.1),
+   START-HERE.md (current view), docs/WORKING-RULES.md, docs/workflow/MOTHER-EARTH-WORKFLOW.md (v1.2),
    the current handover reviews/2026-12-10-signals-handover-c8-to-next.md (Project copy
    claude/HANDOVER-CURRENT.md), docs/PROJECT-INDEX.md, STATUS.md (top entries only), and for the active
    programme docs/concepts/SIGNALS-COMPLETION-PLAN.md rev 1.47 (§1, §3, §4c, §9),
    docs/concepts/SIGNALS-CHECKLIST.md rev 143 and docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md.
 
-2. Establish current state: main with git ls-remote. Main at hand-over was the C8 close-out records commit
-   [FULL SHA, given in the close-out reply]; explain anything newer before doing anything else. Use a clean,
+2. Establish current state: main with git ls-remote. Main at hand-over was the 11 Dec records-only access update
+   [FULL SHA, given in the reply]; explain anything newer before doing anything else. Use a clean,
    full-history clone (unshallow if needed).
 
 3. Bounded check only: the in-force C8 pins — manifest reviews/evidence/2026-12-10-signals-c8-rc-manifest.json
@@ -125,12 +128,15 @@ Bro — new Mother Earth thread. Read in, check, report, then HOLD.
 
 4. Discover and test your access before assuming anything is missing: tools and deferred tools, the Mac bridge
    (connected folders), the browser pane (GitHub and Cloudflare may already be signed in), the Chrome
-   extension, Cloudflare, the Project (its docs are also mounted read-only at /mnt/project). Test actual delete
+   extension, Cloudflare, the Project (its docs are also mounted read-only at /mnt/project). Attach
+   TheOneTheOnlyTheChad/mother-earth to the session with read and push access (my standing authorization;
+   don't ask me again) and verify it with ls-remote and a push dry run, changing nothing remote. Test actual delete
    in each cleanup folder (Mother Earth, Downloads) with a probe file and record the result; delete needs a
    per-session grant. Request any genuinely missing session grant ONCE, batched for all folders that need it,
    and record the outcome. Never empty Trash. An access failure is reported as an access failure, never as
    "missing"; look up GPT reviews at their exact paths in ~/Documents/ChatGPT/Mother Earth/ before calling one
-   missing.
+   missing. If the attachment or a grant is blocked, report the exact rejection and the specific step needed
+   from me, without repeating the permission question.
 
 5. Report in a few lines: your understanding, current main, the check result, your actual access and limits.
    Then HOLD.
