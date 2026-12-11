@@ -18,13 +18,15 @@
  * new root file signals-schumann-longterm.js is a root .js); nothing else changed. C8 (signals-c8-rc, 10 Dec 2026): also covers
  * assets/signals/soundscape/ and names C8 in the note (its new root file signals-soundscape.js is a root .js); nothing else changed. C13
  * (signals-c13-rc, 11 Dec 2026): names C13 in the note (its one new file, signals-bandplan.js, is a root .js; no asset folder); nothing
+ * else changed. C4 (signals-c4-rc, 11 Dec 2026): also covers assets/signals/swelldir/ and names C4 in the note (its new root file
+ * signals-swelldir.js is a root .js); nothing
  * else changed. *
  *   node phase1/signals/release_manifest.mjs --base <in-force manifest> --out <new manifest> [--candidate <commit>] [--verifier <file>]
  *   node phase1/signals/release_manifest.mjs --base <in-force manifest> --out <new manifest> --check
  *
  * Run from the root of a clean export of the exact frozen candidate commit.
  * Paths covered: every path of the in-force manifest (the reviewed Animals assessment refresh manifest, 124 paths), every
- * .html, .js and .css at the site root, and every file under assets/signals/landsat/, assets/signals/spectral/, assets/signals/schumann/, assets/signals/infrasound/, assets/signals/magnetic/, assets/signals/gw/, assets/signals/radioastro/, assets/signals/ionosphere/, assets/signals/spectral-oli/, assets/signals/schumann-longterm/ and assets/signals/soundscape/. Expected values are read from this tree only.
+ * .html, .js and .css at the site root, and every file under assets/signals/landsat/, assets/signals/spectral/, assets/signals/schumann/, assets/signals/infrasound/, assets/signals/magnetic/, assets/signals/gw/, assets/signals/radioastro/, assets/signals/ionosphere/, assets/signals/spectral-oli/, assets/signals/schumann-longterm/, assets/signals/soundscape/ and assets/signals/swelldir/. Expected values are read from this tree only.
  * The output records, against the in-force manifest, which paths are added and which changed (old and new sha256).
  * It never writes over the in-force manifest or any Moon or Sun record: --out must be a new path, and the script refuses
  * an --out that equals --base or any existing file (except with --check, which only reads it).
@@ -46,7 +48,7 @@ const base = JSON.parse(fs.readFileSync(BASE, 'utf8'));
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 const roots = fs.readdirSync(root).filter(f => /\.(html|js|css)$/.test(f) && fs.statSync(path.join(root, f)).isFile()).sort();
 const dirFiles = d => fs.existsSync(path.join(root, d)) ? fs.readdirSync(path.join(root, d)).filter(f => fs.statSync(path.join(root, d, f)).isFile()).sort().map(f => d + '/' + f) : [];
-const landsat = [...dirFiles('assets/signals/landsat'), ...dirFiles('assets/signals/spectral'), ...dirFiles('assets/signals/schumann'), ...dirFiles('assets/signals/infrasound'), ...dirFiles('assets/signals/magnetic'), ...dirFiles('assets/signals/gw'), ...dirFiles('assets/signals/radioastro'), ...dirFiles('assets/signals/ionosphere'), ...dirFiles('assets/signals/spectral-oli'), ...dirFiles('assets/signals/schumann-longterm'), ...dirFiles('assets/signals/soundscape')];
+const landsat = [...dirFiles('assets/signals/landsat'), ...dirFiles('assets/signals/spectral'), ...dirFiles('assets/signals/schumann'), ...dirFiles('assets/signals/infrasound'), ...dirFiles('assets/signals/magnetic'), ...dirFiles('assets/signals/gw'), ...dirFiles('assets/signals/radioastro'), ...dirFiles('assets/signals/ionosphere'), ...dirFiles('assets/signals/spectral-oli'), ...dirFiles('assets/signals/schumann-longterm'), ...dirFiles('assets/signals/soundscape'), ...dirFiles('assets/signals/swelldir')];
 const order = [...base.files.map(f => f.path)];
 for (const p of [...roots, ...landsat]) if (!order.includes(p)) order.push(p);
 // T2 (9 Dec 2026): the progress line names the folders whose files were actually collected (it was a hand-kept list that
@@ -61,7 +63,7 @@ const changes = {
   removed: base.files.filter(f => !order.includes(f.path)).map(f => f.path),
 };
 const man = {
-  note: 'Served-file manifest for a SIGNALS release candidate (candidate commit below). Every path is fetched from the live site after an approved release and must match bytes and sha256 exactly. C13 (signals-c13-rc): section 11 band chart, selected allocations of the National Radio Frequency Plan 2026 (reference only); adds signals-bandplan.js; changes signals.html and sources.html; no path removed.',
+  note: 'Served-file manifest for a SIGNALS release candidate (candidate commit below). Every path is fetched from the live site after an approved release and must match bytes and sha256 exactly. C4 (signals-c4-rc): section 3 wave directions for the selected half-hour (NOAA NDBC 41025 directional files, October 2026); adds signals-swelldir.js and assets/signals/swelldir/ndbc41025-2026-10-18_24-DIR-R1.json; changes signals.js, signals.html and sources.html; no path removed.',
   site: base.site, candidate: CAND || null,
   base: { path: BASE, sha256: sha(fs.readFileSync(BASE)), files: base.files.length },
   root_page_files: roots.length, signals_data_files: landsat.length, changes, files,
