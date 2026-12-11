@@ -9,6 +9,11 @@
  *                                                  candidate aed7627 (activation head)   base bdcea3b   merges 66d8d11, dd93a33
  *   radio astronomy 0b  §12A static growth          candidate 2622f9f (approved RC head)  base dc3f27d   merge c1c69c7
  *   Signals Animals 19b §5 static growth            candidate 302a370 (approved candidate) base aae04b0  merge 42fe011
+ *   radio 0b            §11 static growth           candidate b232e15 (approved RC head)  base fdf63f6   merge 16b50a0   (added 11 Dec 2026, C13)
+ *   Schumann long-term 0f  §8 C3 static growth      candidate 8a86c9d (approved RC head)  base cb4e0fe (frozen integration base)  merge ca35c40
+ *   soundscape 0f       §4 C8 static growth         candidate bba73d2 (approved RC head)  base be06388   merge 0154dae
+ *   (The last three measured "this tree against a fixed or current base" and would fail by construction once C13 adds to signals.html;
+ *    frozen on 11 Dec 2026 under the C13 assessment rev 2 §8.7 and GPT's recheck, assertions and caps unchanged.)
  *   tooling 2a          tooling merge changed no served file
  *                                                  candidate 6da8322 (approved head)     base manifest = F1 manifest
  *                                                  reviews/evidence/2026-12-08-signals-polish-rc-manifest.json (30138af2…e2b8)  merge 076ca70
@@ -42,6 +47,13 @@ const PAIRS = {
     merges: ['c1c69c7fe415a4a6d2f1fd685967b47569d7c3db'], what: '§12A radio astronomy (approved RC head; base = main it was measured against)' },
   animals: { candidate: '302a370dc55b6d79c777c77f10bc1bb8e8dffb53', base: 'aae04b036068710f92f62016b850778656f13c5e',
     merges: ['42fe011a09cfe92f2e3e73501b671dd75d695797'], what: '§5 Animal calls (approved candidate; base = main it was measured against)' },
+  radio: { candidate: 'b232e15f020c5f44eb8ac10514695b235efd7bb2', base: 'fdf63f675af229d802c5747f4c75aecc8c7d7739',
+    merges: ['16b50a0dfaa0efa9fb07f5236654a9df449ae9c7'], what: '§11 human-made radio (approved RC head; base = main it was merged onto)' },
+  schumannlt: { candidate: '8a86c9d234dbe85de50d9b26470d16c17c035bdc', base: 'cb4e0fe9086890abd90a3306d7a4bce445fb2e7b',
+    merges: ['ca35c40515a0fa9b7dcc138de9d4f6f99dd07a4c'], what: '§8 C3 Schumann long-term (approved RC head; base = the frozen integration base the suite measured against)',
+    chain: [['ca35c40515a0fa9b7dcc138de9d4f6f99dd07a4c', '224ac8a394d63ccdef8e388f6782ad70bc81790d', '8a86c9d234dbe85de50d9b26470d16c17c035bdc']], ancestor: true },
+  soundscape: { candidate: 'bba73d27679f3f3384dbd56732e3358b37b79845', base: 'be0638800311fbf7b2ae6178c4caf2913a0878f4',
+    merges: ['0154daeb2225e8addeaca1312843aeafcd04ee0e'], what: '§4 C8 soundscape context (approved RC head; base = main it was merged onto)' },
   tooling: { candidate: '6da83223c9c96c387680ca2e6b8c12ba9143889a', base: '8aa1d0ad8e8654f7b1d7d011f1dc2c5d583aa2fa',
     merges: ['076ca70df7b4c08eaa1638c9037eabf582fc4215'], what: 'tooling and test repairs (approved head; no served change against the F1 manifest)',
     manifest: 'reviews/evidence/2026-12-08-signals-polish-rc-manifest.json', manifestSha: '30138af27de93347e6ad0f25cbf32df05aa086a23a3531f162b7c8c50e5ce2b8' },
@@ -56,6 +68,10 @@ const FAULTS = {
   'radioastro-0b-over': 'the candidate signals.html grows to one byte over the 7,500 B budget',
   'radioastro-0b-nogrowth': 'the candidate signals.html equals the base (growth must be above 0)',
   'animals-19b-over': 'the candidate signals.html grows to one byte over the 3,500 B budget',
+  'radio-0b-over': 'the candidate signals.html grows to one byte over the 7,000 B budget',
+  'radio-0b-nogrowth': 'the candidate signals.html equals the base (growth must be above 0)',
+  'schumannlt-0f-over': 'the candidate signals.html grows to one byte over the 4,500 B budget',
+  'soundscape-0f-over': 'the candidate signals.html grows to one byte over the 4,600 B budget',
   'tooling-2a-served': 'one served file (sources.html) in the candidate export carries one extra byte',
   'tooling-2a-manifest': 'the base manifest in the candidate export is altered, so its pinned sha256 no longer matches',
 };
@@ -80,6 +96,10 @@ function checkPair(root, id) {
   for (const [m, b, c] of P.chain) { need(root, id, b); need(root, id, c);
     const parents = git(root, ['rev-list', '--parents', '-n', '1', m]).toString().trim().split(' ').slice(1);
     if (parents[0] !== b || parents[1] !== c || parents.length !== 2) throw new Error(`${id}: recorded merge ${m.slice(0, 7)} does not join ${b.slice(0, 7)} (first parent) and ${c.slice(0, 7)} (second parent): ${parents.map(x => x.slice(0, 7))}`); }
+}
+function checkAncestor(root, id) {   // a pair whose base is not the merge's first parent: the base must be an ancestor of the candidate
+  const P = PAIRS[id]; if (!P.ancestor) return;
+  if (spawnSync('git', ['-C', root, 'merge-base', '--is-ancestor', P.base, P.candidate]).status !== 0) throw new Error(`${id}: base ${P.base.slice(0, 7)} is not an ancestor of candidate ${P.candidate.slice(0, 7)}`);
 }
 function exportTree(root, sha, dir) { fs.mkdirSync(dir, { recursive: true }); execFileSync('sh', ['-c', `git -C "${root}" archive "${sha}" | tar -x -C "${dir}"`]); return dir; }
 function show(root, sha, p) { return git(root, ['show', `${sha}:${p}`], { maxBuffer: 1 << 28 }); }
@@ -165,13 +185,24 @@ function tooling(root, tmp) {
       changes: man && { added: man.changes.added.length, changed: man.changes.changed.map(c => c.path || c), removed: man.changes.removed.length } } }];
 }
 
-const GATES = { activation, overview, radioastro, animals, tooling };
+function growthGate(root, id, test, LIMIT, label, positive) {
+  const P = PAIRS[id]; let cand = show(root, P.candidate, 'signals.html'); const base = show(root, P.base, 'signals.html');
+  if (FAULT === `${id}-${test}-over`) cand = Buffer.concat([cand, Buffer.alloc(LIMIT + 1 - (cand.length - base.length), 0x20)]);
+  if (FAULT === `${id}-${test}-nogrowth`) cand = base;
+  const growth = cand.length - base.length;
+  return [{ name: `${test} (historical) signals.html static growth of candidate ${short(P.candidate)} over its base ${short(P.base)} within ${LIMIT} B (${label})`, pass: (!positive || growth > 0) && growth <= LIMIT, info: growth }];
+}
+const radio = root => growthGate(root, 'radio', '0b', 7000, 'D8', true);            // as in signals-radio-ui at b232e15 (growth > 0 and ≤ 7,000 B)
+const schumannlt = root => growthGate(root, 'schumannlt', '0f', 4500, 'D7; Chad 10 Dec', false);   // as in signals-schumann-longterm-ui at 8a86c9d (≤ 4,500 B)
+const soundscape = root => growthGate(root, 'soundscape', '0f', 4600, 'D9; Chad 10 Dec', false);   // as in signals-soundscape-ui at bba73d2 (≤ 4,600 B)
+
+const GATES = { activation, overview, radioastro, animals, radio, schumannlt, soundscape, tooling };
 
 // run(id[, root]) -> [{ name, pass, info }]; a missing commit or a broken pair is one failing result naming the problem
 function run(id, root = DEFAULT_ROOT) {
   if (!GATES[id]) throw new Error('unknown historical gate ' + id);
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'hist-' + id + '-'));
-  try { checkPair(root, id); return GATES[id](root, tmp); }
+  try { checkPair(root, id); checkAncestor(root, id); return GATES[id](root, tmp); }
   catch (e) { return [{ name: `${id} historical gate: pair ${short(PAIRS[id].candidate)} / ${short(PAIRS[id].base)} unavailable`, pass: false, info: String(e && e.message || e), missing: e instanceof HistoryMissing }]; }
   finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
