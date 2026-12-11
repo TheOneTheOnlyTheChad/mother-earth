@@ -1,7 +1,8 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 1.48, 11 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 1.49, 11 Dec 2026)
 
 Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
 
+- **Rev 1.49** (11 Dec): **C13 released** on Chad's Approve line: merge `9428727` (RC head `2e8f625c`, candidate `b7bfa8a1`), Pages #1394; live pins equal, pinned verifier 173/173 with manifest_ok; focused checks pass; GPT RC review PASS filed unchanged; record `reviews/2026-12-11-signals-c13-release-record.md`. C13 manifest and verifier in force. Close-out pending.
 - **Rev 1.48** (11 Dec): **C13 release candidate** `signals-c13-rc` for GPT's RC review (`reviews/2026-12-11-signals-c13-rc.md`): candidate `b7bfa8a1`, manifest 173 paths `9791611c…fc48`, verifier `78991152…d841`; not live. Path: Chad's go (assessment), gazette 55046 acquired on his go (sha256 `5cb728bc…0632`), assessment rev 2 PASS, D1–D10 accepted, preview r0 → r2 (R1–R4 fixed), GPT r2 PASS; Chad's caps: module and first Open 20,000 B. Carried: C3 intermittent timeout at r2 (108/1, then 111/0 twice). The C8 manifest and verifier stay in force until a C13 release.
 - **Rev 1.47** (10 Dec): **C8 closed out** (`reviews/2026-12-10-signals-closeout-c8.md`). Changes:
   - Records: GPT's clean-RC review PASS (`eec49a1d…0300`, zip `6610e080…f038`) and post-release review PASS (`92cf3bcc…ca61`, zip `7feeb42d…36a0`) filed unchanged. The release record was corrected: the clean-RC PASS preceded Chad's approval, and Claude missed it through a truncated listing. Run 2's raw report is kept. Workflow v1.1: delete capability up front, exact review paths, access failures recorded as such.
@@ -282,7 +283,7 @@ Each item lists:
 | Phase | Items | Why |
 |---|---|---|
 | **1** | ~~C0 overview~~ (done 8 Dec); ~~F1 focused polish fixes~~ (done 9 Dec, merge `b76cf9c`); ~~S12~~ (done 9 Dec, merge `e8622a2`); ~~remaining test debt~~ (done 9 Dec: `982dbd6`, `c637dd9`, `e7d627a`) | Small; improved what is live and made the test record honest |
-| **2** | ~~C2 band overlays~~ (released 9 Dec, merge `5d5d293`); ~~C3 Schumann long-term~~ (released 10 Dec, `ca35c40`); ~~C8 soundscape context~~ (released 10 Dec, `0154dae`); C13 spectrum reference (after its source is confirmed) | Retained inputs, or an announced read for C13; each adds real depth to a released section |
+| **2** | ~~C2 band overlays~~ (released 9 Dec, merge `5d5d293`); ~~C3 Schumann long-term~~ (released 10 Dec, `ca35c40`); ~~C8 soundscape context~~ (released 10 Dec, `0154dae`); ~~C13 spectrum reference~~ (released 11 Dec, `9428727`) | Retained inputs, or an announced read for C13; each adds real depth to a released section |
 | **3** | C1 SUVI pairing; C4 directional swell; C5 second seismic station | Small announced downloads; complete each section's stated goal |
 | **4** | C7 Sentinel-2 (then radar); C9 microbaroms; C6 normal modes | Larger or optional |
 | **Active source searches** (docs only, on Chad's go) | C11, C12, C14 | Searches can move now; each blocked route stays recorded |
@@ -401,7 +402,7 @@ Results become disclosed scope. Nothing is claimed beyond what was run.
 | C3 §8 Schumann long-term (R) | **done (released 10 Dec, merge `ca35c40`; live 168/168)** (`reviews/2026-12-10-signals-c3-release-record.md`) | — (closed out 10 Dec; branches deleted) |
 | C3b §8 modes 2–3 long-term | **proposed optional addition only** (from C3 D9): not an accepted completion obligation, not a download authorisation | only if Chad chooses it; then an announced ~78 KB download |
 | C8 §4 soundscape context (R) | **released 10 Dec and closed out** (merge `0154dae`, live 172/172; manifest 172 `a896f022…3213`, verifier `1aa08b85…668e`; release record `reviews/2026-12-10-signals-c8-release-record.md`; close-out `reviews/2026-12-10-signals-closeout-c8.md`) | none (O7, GitHub's cached pre-cleanup commits, is Chad's Support decision) |
-| C13 §11 spectrum reference (A, reference only) | **release candidate** `signals-c13-rc` (candidate `b7bfa8a1`; manifest 173 `9791611c…fc48`; verifier `78991152…d841`), for GPT's RC review; not live | GPT RC review; then Chad's Approve line naming the RC head |
+| C13 §11 spectrum reference (A, reference only) | **released 11 Dec** (merge `9428727`; live 173/173; record `reviews/2026-12-11-signals-c13-release-record.md`) | close-out on Chad's word |
 | C1 §10 SUVI pairing (A) | remaining | assessment and announced download; Chad's go |
 | C4 §3 directional swell (A) | remaining | as C1 |
 | C5 §6 second station (A) | remaining; **EarthScope decision resolved 10 Dec: wait; Chad's free account ready** | assessment and Chad's go |

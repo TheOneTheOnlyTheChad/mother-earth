@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 11 Dec 2026
 
+## 11 Dec (see commit time) — **SIGNALS C13 released** (section 11 band chart, reference only)
+- **Approve line (Chad):** merge `signals-c13-rc` at `2e8f625c` (served candidate `b7bfa8a1`) and deploy via Pages. GPT's RC review PASS (before the approval), filed unchanged with its evidence zip.
+- **Merge `94287275fa038076b7ed8f3399b535efb98b5705`** (no-ff; tree equals the RC head; manifest check on the merge export: equal, 173 paths), pushed 11:55:23 SAST; Pages #1394 deployed by 11:57:38.
+- **Live:** pins equal (manifest `9791611c…fc48`, verifier `78991152…d841`); pinned verifier unchanged 11:57:51–11:58:43: **manifest_ok true, 173/173**. Focused checks: band chart shown (12 entries, 41 table rows), medium-wave edges exact in table and detail, radio diagrams alongside, no duplicate ids, no page errors, Sources paragraph present.
+- **Private boundary:** iono local 56/0; check-activated vs `c1d4fae` and `48ac68e` exit 0, no new marker. Inputs deleted from the workspace.
+- **Carried:** C3 intermittent timeout (unestablished cause); 17 B module headroom; untested devices/Safari/VoiceOver/bfcache/slow networks; reference-only qualifications; Sources 320 px overflow (pre-existing); O7, ATAP after 15 Jan 2027, NOAA GOES 18 Dec.
+- **In force:** C13 manifest and verifier. Record `reviews/2026-12-11-signals-c13-release-record.md`. **Next:** close-out on Chad's word; no next item selected.
+
 ## 11 Dec (see commit time) — **SIGNALS C13 release candidate `signals-c13-rc`** (records; not live)
 - **Path:** Chad's go for the C13 assessment; Gazette 55046 acquired on his go (government copy, sha256 `5cb728bc…0632`, kept privately); assessment rev 2 PASS (GPT); Chad accepted D1–D10; preview r0 (REVISE R1–R3), r1 (R1–R3 PASS, R4 REVISE), r2 (PASS); Chad's caps: module and first Open 20,000 B.
 - **Candidate `b7bfa8a1d23d887db5628cfb5a502c306812c78a`** (clean history on `c1d4fae`: the reviewed r2 tree plus REGISTER entry, manifest-tool note and GPT's r2 recheck). Manifest `reviews/evidence/2026-12-11-signals-c13-rc-manifest.json` (173 paths, `9791611c…fc48`); verifier `…-c13-rc-live-verify.js` (`78991152…d841`); local 173/173 with controls; fresh RC suites all pass; record `reviews/2026-12-11-signals-c13-rc.md`.

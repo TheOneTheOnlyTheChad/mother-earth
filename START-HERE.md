@@ -9,7 +9,7 @@ Rev 2 (compact), 10 Dec 2026 · Claude. **Read this first in a new thread.** Thi
 4. **The current handover**: `reviews/2026-12-10-signals-handover-c8-to-next.md` (Project copy `claude/HANDOVER-CURRENT.md`).
 5. **`docs/PROJECT-INDEX.md`**: architecture, every feature with its governing spec and latest handover or close-out, the roadmap inputs, and how to reach archived material.
 6. `STATUS.md`, newest first (it is the full dated log; read only the top entries for orientation).
-7. For the active programme (SIGNALS completion): `docs/concepts/SIGNALS-COMPLETION-PLAN.md` rev 1.48 (§1, §3, §4c, §9), `docs/concepts/SIGNALS-CHECKLIST.md` (compact current view), and the master spec `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md`.
+7. For the active programme (SIGNALS completion): `docs/concepts/SIGNALS-COMPLETION-PLAN.md` rev 1.49 (§1, §3, §4c, §9), `docs/concepts/SIGNALS-CHECKLIST.md` (compact current view), and the master spec `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md`.
 8. Anything older: `docs/archive/PROJECT-ARCHIVE-INDEX-2026-12-10.md` maps every former Project document to its exact Git path, Git commit or private Mac location.
 
 ## 1. What this is
@@ -45,8 +45,8 @@ The live-line history of every release since 1 Nov is in the full copy §1 and i
 All standing rules are in **`docs/WORKING-RULES.md`**; the process is **`docs/workflow/MOTHER-EARTH-WORKFLOW.md`**. The two that stop work most often: **production needs Chad's own "Approve: …" line naming the exact commit** (GPT's suggested lines are never his approval), and **secrets in KEYS.md are never typed, printed or pasted.**
 
 ## 5. Active programme and next action
-- **Programme:** SIGNALS completion (plan rev 1.48).
-- **C13 (11 Dec): release candidate `signals-c13-rc`** (candidate `b7bfa8a1`; manifest 173 `9791611c…fc48`; verifier `78991152…d841`; record `reviews/2026-12-11-signals-c13-rc.md`), for GPT's RC review. **Not live; the C8 manifest and verifier stay in force.** Production needs Chad's Approve line naming the RC head. C0, C2, C3, C8 and C17 are released; F1, tooling and test debt are closed.
+- **Programme:** SIGNALS completion (plan rev 1.49).
+- **C13 released 11 Dec** (merge `9428727`, Pages #1394; live pins equal, pinned verifier 173/173 with manifest_ok; focused checks pass; release record `reviews/2026-12-11-signals-c13-release-record.md`). **The C13 manifest (173 `9791611c…fc48`) and verifier (`78991152…d841`) are in force.** Close-out not yet done; no next item selected.
 - **C8 released 10 Dec and closed out** (merge `0154dae`; live 172/172; release record `reviews/2026-12-10-signals-c8-release-record.md`; close-out `reviews/2026-12-10-signals-closeout-c8.md`). **No next item selected; the next thread orients and HOLDS.**
 - **EarthScope 15 Dec (C5/C6, O4): resolved 10 Dec.** Chad chose to wait and created his free EarthScope account (signed in; confirmed). Nothing downloaded. C5/C6 remain tracked, each on his go after the normal assessment.
 - **Tracking rule (Chad, 10 Dec):** every remaining completion item stays tracked here and in plan §9 until released or explicitly closed or deferred by Chad.
@@ -79,7 +79,7 @@ Nothing listed here is started or authorised by being listed. IDs are the ones a
 | C10 | §5 Watkins marine expansion | blocked by external response (application sent 3 Dec) |
 | C11 | §5 terrestrial animal calls | source search; Xeno-canto blocked by access |
 | C12 | §3 South African ocean data | source search |
-| C13 | §11 spectrum-reference view | **release candidate** `signals-c13-rc` (candidate `b7bfa8a1`), GPT RC review pending; not live |
+| C13 | §11 spectrum-reference view | **released 11 Dec** (merge `9428727`; live 173/173); close-out pending |
 | C14 | §12A resolved radio spectrum | source search; MALS blocked by access |
 | C15 | §10 solar radio, e-CALLISTO | blocked by access or external response |
 | C16 | §8 Schumann amplitude | blocked by evidence |
