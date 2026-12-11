@@ -1,0 +1,5 @@
+BREAK applied (pattern found): swallow-error
+measured: module 19467 B; signals.html growth 1782 B; sources.html growth 856 B (against c1d4fae)
+FAIL 1b Open button states the real code size "Show the band chart (code only, about 20 KB)"
+FAIL 4c construction exception: promptly reported (not by the deadline), incomplete content withdrawn, Try again "Drawing…"
+signals-bandplan-ui: 62 passed, 2 failed

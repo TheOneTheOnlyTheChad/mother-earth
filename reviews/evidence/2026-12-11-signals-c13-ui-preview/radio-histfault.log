@@ -1,0 +1,3 @@
+FAIL 0b (historical) signals.html static growth of candidate b232e15 over its base fdf63f6 within 7000 B (D8) 7001
+measured: module 13199 B; signals.html growth (historical 0b, b232e15 vs fdf63f6) 7001 B
+signals-radio-ui: 34 passed, 1 failed
