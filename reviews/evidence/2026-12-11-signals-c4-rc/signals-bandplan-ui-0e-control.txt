@@ -1,0 +1,5 @@
+information: this tree's signals.html growth over c1d4fae 3653 B
+information: this tree's sources.html growth over c1d4fae 6057 B
+FAIL 0e (historical) sources.html growth of candidate 2e8f625 over its base c1d4fae within 1500 B 1501
+measured: module 19983 B; signals.html growth 3653 B; sources.html growth 6057 B (against c1d4fae)
+signals-bandplan-ui: 79 passed, 1 failed

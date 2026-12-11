@@ -1,0 +1,1 @@
+signals-iono-disabled: NOT RUN — HEAD (52eebed) is an activated tree. This proof applies to refs before the activation (e.g. 48ac68e); an activated tree is proved by phase1/signals-iono-activated.test.cjs, whose 0f also runs this disabled check on the tree with the feature removed.
