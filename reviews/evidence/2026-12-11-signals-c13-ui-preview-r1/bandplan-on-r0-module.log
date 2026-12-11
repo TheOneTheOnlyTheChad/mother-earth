@@ -1,0 +1,14 @@
+MODULE_FROM 2d3bcab693188b43ab121b66d30fba5e0327b41f (served module replaced; 0a and 1b refer to the committed module)
+measured: module 19505 B; signals.html growth 1782 B; sources.html growth 856 B (against c1d4fae)
+FAIL 2r R3: the allocation/application key is visibly rendered next to the chart (not in a closed disclosure), with both swatches null
+FAIL 2s table caption says it is a summary and that the details add qualifiers, footnotes and notes "P primary, S secondary. Same values as the chart."
+FAIL 2t after the E7 link the focused summary is on screen and not under the fixed site header {"top":0.3125,"bottom":35.5625,"vh":900,"uncovered":false}
+FAIL 4k R1: a deadline crossed inside drawing (after the pre-reveal check) fails: nothing shown, Retry offered {"n":1,"h":false,"t":"Shown: selected allocations from the plan. Not measurements.","b":"Show the band chart (code only, about 20 KB)"}
+FAIL 4k2 Retry after that shows exactly one chart 
+FAIL 4l R2: an observer that throws during setup is a failure: view withdrawn, status names it, Try again {"h":false,"t":"Shown: selected allocations from the plan. Not measurements.","b":"Show the band chart (code only, about 20 KB)","bh":true}
+FAIL 4l2 Retry with a working observer shows exactly one chart 
+FAIL 4n R2: an error in a later redraw withdraws C13’s view, names it and offers Try again; the radio view is untouched [{"h":false,"t":"Shown: selected allocations from the plan. Not measurements.","b":"Show the band chart (code only, about 20 KB)","ra":6},["redraw failed"]]
+FAIL 4n2 Retry after a redraw failure shows exactly one chart 
+FAIL 4o R2: an error while showing a selection withdraws C13’s view, names it and offers Try again; the radio view is untouched [{"h":false,"t":"Shown: selected allocations from the plan. Not measurements.","b":"Show the band chart (code only, about 20 KB)","ra":6},["detail failed"]]
+FAIL 4o2 Retry after a selection failure shows one chart and selection works 
+signals-bandplan-ui: 65 passed, 11 failed
