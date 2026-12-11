@@ -817,7 +817,7 @@ addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.text
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the band chart ('+w+'). The rest of this section stays available.'};
 b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgBandPlan){window.__sgBandPlan.open(t0);return}if(s)return;const k=++g;
-b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-bandplan.js?v=202612110600';s.integrity='sha384-DS6LnuZj47RD/4Cz6d07s+XS0mwXjeoGXN7jPf7t1I9PZJ8KTQpd2dKCDHFDotrU';
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-bandplan.js?v=202612111200';s.integrity='sha384-dApgGj6wuNQjBEt+GOVGErFW4ns8a/yrrDV6k9wra+FLsUfvdtImzKh2zidvkMDV';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgBandPlan)return f(k,'its code is not usable');g++;window.__sgBandPlan.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});

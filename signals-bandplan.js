@@ -1,5 +1,4 @@
-/* Mother Earth · Signals §11 C13: selected allocations of South Africa's National Radio Frequency Plan 2026 (Gazette 55046), reference only.
- * Branch preview (assessment rev 2, GPT recheck PASS; Chad's D1-D10, 11 Dec 2026). True log geometry; one 15 s deadline; one generation per Open. */
+/* Mother Earth · Signals §11 C13 band chart: selected allocations, National Radio Frequency Plan 2026 (Gazette 55046); reference only. Rev 2; Chad's D1-D10. */
 (() => {
 'use strict';
 const $ = id => document.getElementById(id), M = 1e6, LO = 5e5, HI = 3e9, DL = 15000;
@@ -7,10 +6,8 @@ const $ = id => document.getElementById(id), M = 1e6, LO = 5e5, HI = 3e9, DL = 1
 const V = [['BROADCASTING',1],['AERONAUTICAL RADIONAVIGATION',1],['AERONAUTICAL MOBILE (R)',1],['AERONAUTICAL MOBILE-SATELLITE (R)',1],
  ['Land mobile',0],['RADIO ASTRONOMY',1],['FIXED',1],['MOBILE except aeronautical mobile',1],['Radiolocation',0],['RADIONAVIGATION-SATELLITE',1],
  ['EARTH EXPLORATION-SATELLITE',1],['SPACE RESEARCH',1],['METEOROLOGICAL AIDS',1],['METEOROLOGICAL-SATELLITE',1],['MOBILE',1],['Amateur',0],['Amateur-satellite',0]];
-const SE = '(space-to-Earth) (space-to-space)', PA = '(passive)', F7 = '5.327A', F8 = '5.328';
-// entry: [name, family, rows, applications, notes, point Hz]
-// row: [lo Hz, hi Hz, services (index | [index, qualifier, footnotes]), row footnotes, pages PDF/printed/gazette]
-// application: [plan wording, segments Hz, pages, kind 0 range | 1 point | 2 text only]; note: [text, source, pages]
+const F5 = '5.149 5.296 5.304 5.306', SE = '(space-to-Earth) (space-to-space)', PA = '(passive)', F7 = '5.327A', F8 = '5.328';
+// entry [name, family, rows, apps, notes, point]; row [lo, hi (Hz), services (i | [i, qualifier, fn]), fn, pages PDF/printed/gazette]; app [wording, segments, pages, 0 range|1 point|2 text]
 const E = [
  ['Medium-wave (AM) broadcasting',0,[[526.5e3,1606.5e3,[0],'','43/43/618 44/44/619']],[['Medium Wave Sound Broadcasting (535.5 -1606.5 kHz)',[[535.5e3,1606.5e3]],'43/43/618',0]]],
  ['FM broadcasting',0,[[87.5*M,100*M,[0],'','94/92/669'],[100*M,108*M,[0],'','95/93/670']],[['FM Sound Broadcasting (87.5-108 MHz)',[[87.5*M,108*M]],'94/92/669 95/93/670',0]]],
@@ -19,8 +16,8 @@ const E = [
  ['Aircraft voice radio',1,[[117.975*M,137*M,[2,3],'5.198A 5.198B 5.111 5.200 5.201','96/94/671']],
   [['Aeronautical mobile communications (117.975-121.450 MHz)',[[117.975*M,121.45*M]],'96/94/671',0],['Aeronautical emergency Frequency (121.5 MHz)',[[121.5*M,121.5*M]],'96/94/671',1],
    ['Aeronautical mobile communications (121.550-137.000 MHz)',[[121.55*M,137*M]],'96/94/671',0]]],
- ['Digital terrestrial TV',0,[[470*M,606*M,[0,4],'5.149 5.296 5.304 5.306','131/129/706 132/130/707'],[606*M,614*M,[0,4,5],'5.149 5.296 5.304 5.306','132/130/707 133/131/708'],
-   [614*M,694*M,[0,4],'5.149 5.296 5.304 5.306','133/131/708 134/132/709']],
+ ['Digital terrestrial TV',0,[[470*M,606*M,[0,4],F5,'131/129/706 132/130/707'],[606*M,614*M,[0,4,5],F5,'132/130/707 133/131/708'],
+   [614*M,694*M,[0,4],F5,'133/131/708 134/132/709']],
   [['DTT Broadcasting (470-694 MHz)',[[470*M,694*M]],'131/129/706 132/130/707 133/131/708',0],['Radio Astronomy (606-614 MHz)',[[606*M,614*M]],'133/131/708',0]]],
  ['900 MHz mobile phones (IMT900)',2,[[862*M,890*M,[6,[7,'','5.312B 5.317A NF9 NF10']],'','137/135/712 138/136/713'],[890*M,942*M,[6,[7,'','5.312B 5.317A NF9 NF10'],8],'','138/136/713 139/137/714'],
    [942*M,960*M,[6,[7,'','5.312B 5.317A NF9']],'','139/137/714 140/138/715']],
@@ -46,12 +43,13 @@ const E = [
   [['WLAN, FDDA and model ctrl. (2 400-2 483.5 MHz)',[[2400*M,2483.5*M]],'168/166/743 169/167/744',0]]]];
 const FAM = ['Broadcasting', 'Aviation and navigation', 'Mobile and short-range', 'Passive science', 'Weather'];
 const HEAD = 'Where some radio bands sit in South Africa’s frequency plan. These are allocations in the National Radio Frequency Plan 2026 (Government Gazette 55046, 24 July 2026), not measurements: they do not show what is transmitted or received here, signal strength or exposure, or who may transmit.';
-const LIM = ['Solid bars are allocation rows of the plan’s South African column, at their true positions; outlined bars are selected typical applications in the plan’s own wording, positioned independently. Families are Mother Earth’s groupings, not ICASA classes.',
+const KEY = 'Solid bars are allocation rows of the plan’s South African column, at their true positions; outlined bars are selected typical applications in the plan’s own wording, positioned independently.';
+const LIM = [KEY + ' Families are Mother Earth’s groupings, not ICASA classes.',
  'UPPER-CASE services are primary and lower-case services secondary, as the plan writes them. The South African column can differ from ITU Region 1.',
  'Applications are the plan’s selected examples, not proof of use. An allocation is not a licence or permission to transmit.',
  'Footnotes are listed by number; their text and other regulations are not summarised here, so this is not a complete regulatory statement. Only 5.328AA, 5.340 and NF9 are summarised, where they qualify an entry.',
  'The plan as published on 24 July 2026; later amendments were checked only on the government and ICASA pages. Values were read from page images of a scanned document. The interactive ICASA page labels the gazette 55048; the document is 55046.'];
-const CSS = '<style>#bp-view .bp-box{border:1px solid var(--line);background:#05070b;overflow:hidden}#bp-view svg{display:block;font:11px var(--mono,monospace);fill:#aab2bd}#bp-view .bp-a{fill:#7f93a8}#bp-view .bp-s{fill:#e7c98f}#bp-view .bp-p{fill:none;stroke:#9fd8ff;stroke-width:1.5}#bp-view .bp-pt{stroke:#9fd8ff;stroke-width:1.5}#bp-view .bp-m{stroke:#e7c98f;stroke-width:2}#bp-view .bp-c{fill:#e7c98f}#bp-view .bp-ax{stroke:#3a4656}#bp-view .bp-hit{fill:transparent;cursor:pointer}#bp-view .bp-on .bp-a,#bp-view .bp-on .bp-p{stroke:#ff4fd8;stroke-width:2}#bp-view ol{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:8px 0}#bp-view ol button,#bp-view .bp-ch button{min-height:44px;padding:0 10px}#bp-view [aria-pressed=true]{outline:2px solid #ff4fd8}#bp-view .bp-d{font-size:14px;padding:6px 10px;border:1px solid var(--line);background:var(--card);overflow-wrap:anywhere}#bp-view .bp-tw{overflow-x:auto}#bp-view td,#bp-view th{text-align:left;vertical-align:top}</style>';
+const CSS = '<style>.bp-box{border:1px solid var(--line);background:#05070b;overflow-x:auto}.bp-sw{display:inline-block;width:18px;height:8px;margin:0 4px 0 2px;vertical-align:middle}.bp-swa{background:#7f93a8}.bp-swp{border:1.5px solid #9fd8ff;height:5px}#bp-view svg{display:block;font:11px var(--mono,monospace);fill:#aab2bd}.bp-a{fill:#7f93a8}.bp-s{fill:#e7c98f}.bp-p{fill:none;stroke:#9fd8ff;stroke-width:1.5}.bp-pt{stroke:#9fd8ff;stroke-width:1.5}.bp-m{stroke:#e7c98f;stroke-width:2}.bp-c{fill:#e7c98f}.bp-ax{stroke:#3a4656}.bp-hit{fill:transparent;cursor:pointer}.bp-on .bp-a,.bp-on .bp-p{stroke:#ff4fd8;stroke-width:2}#bp-view ol{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:8px 0}#bp-view ol button,.bp-ch button{min-height:44px;padding:0 10px}#bp-view [aria-pressed=true]{outline:2px solid #ff4fd8}.bp-d{font-size:14px;padding:6px 10px;border:1px solid var(--line);background:var(--card);overflow-wrap:anywhere}.bp-tw{overflow-x:auto}#bp-view td,#bp-view th{text-align:left;vertical-align:top}</style>';
 const view = $('bp-view'), status = $('bp-status'), btn = $('bp-open'), LABEL = btn.textContent;
 const S = { gen: 0, state: 'idle', timer: 0, sel: -1, ro: null, w: 0 };
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -64,7 +62,7 @@ const svc = s => { const [i, q = '', f = ''] = Array.isArray(s) ? s : [s]; retur
 const span = e => e[5] ? [e[5], e[5]] : [e[2][0][0], e[2][e[2].length - 1][1]];
 const ORDER = E.map((e, i) => i).sort((a, b) => span(E[a])[0] - span(E[b])[0]);
 
-// ---------- chart (true geometry; interaction layer separate)
+// ---------- chart: true geometry; interaction layer separate
 const LANE = 44, TOP = 4, AX = 34, PL = 8;
 function chart(w) {
   const W = w - 2 * PL, x = h => PL + W * (Math.log10(h) - Math.log10(LO)) / (Math.log10(HI) - Math.log10(LO));
@@ -101,25 +99,28 @@ function detail(i) {
   if (e[2][0][0] === 1400 * M) h += '<p>§12A’s MeerKAT picture is a full-band continuum image at nominal reference frequency 1.284 GHz, from L-band observations (receiver span 856–1712 MHz). It is not an image of the 1 400–1 427 MHz band, and not a hydrogen-line spectrum. <a href="#radioastro">Go to §12A</a></p>';
   return h;
 }
+const tr = c => '<tr><td>' + c.join('</td><td>') + '</td></tr>';
 function table() {
   let r = '';
   for (const i of ORDER) { const e = E[i];
-    for (const w of e[2]) r += `<tr><td>${esc(e[0])}</td><td>allocation row</td><td>${rg(w[0], w[1])}</td><td>${w[2].map(svc).map(s => esc(s.t) + (s.p ? ' (P)' : ' (S)')).join('; ')}</td><td>${pg(w[4])}</td></tr>`;
-    for (const a of e[3]) r += `<tr><td>${esc(e[0])}</td><td>${['application', 'application (point)', 'application (text only)'][a[3]]}</td><td>${a[1].map(([p, q]) => rg(p, q)).join(' and ')}</td><td>${esc(a[0])}</td><td>${pg(a[2])}</td></tr>`; }
-  return `<details class="sg-tablebox" id="bp-tbl"><summary>Every row and application as a table</summary><div class="bp-tw"><table class="sg-table"><caption>P primary, S secondary. Same values as the chart.</caption><thead><tr><th>Entry</th><th>Kind</th><th>Range</th><th>Services / wording</th><th>Source</th></tr></thead><tbody>${r}</tbody></table></div></details>`;
+    for (const w of e[2]) r += tr([esc(e[0]), 'allocation row', rg(w[0], w[1]), w[2].map(svc).map(s => esc(s.t) + (s.p ? ' (P)' : ' (S)')).join('; '), pg(w[4])]);
+    for (const a of e[3]) r += tr([esc(e[0]), 'application' + ['', ' (point)', ' (text only)'][a[3]], a[1].map(([p, q]) => rg(p, q)).join(' and '), esc(a[0]), pg(a[2])]); }
+  return `<details class="sg-tablebox" id="bp-tbl"><summary>Every row and application as a table</summary><div class="bp-tw"><table class="sg-table"><caption>A summary: ranges, services (P primary, S secondary) and plan wording, the same values as the chart. Each entry’s details add its qualifiers, footnote numbers and notes.</caption><thead><tr><th>Entry</th><th>Kind</th><th>Range</th><th>Services / wording</th><th>Source</th></tr></thead><tbody>${r}</tbody></table></div></details>`;
 }
 function select(i, focus) {
   S.sel = i; const d = $('bp-detail'); d.innerHTML = detail(i); $('bp-ch').hidden = true;
   for (const g of view.querySelectorAll('g[data-e]')) g.classList.toggle('bp-on', +g.dataset.e === i);
   for (const b of view.querySelectorAll('.bp-e')) b.setAttribute('aria-pressed', String(+b.dataset.i === i));
-  const go = $('bp-go1090'); if (go) go.onclick = () => { const t = $('ra-band'); t.open = true; t.scrollIntoView({ block: 'start' }); t.querySelector('summary').focus(); };
+  const go = $('bp-go1090'); if (go) go.onclick = guard(S.gen, () => { const t = $('ra-band'); t.open = true; t.scrollIntoView({ block: 'center' }); t.querySelector('summary').focus({ preventScroll: true }); });
   if (focus) d.focus();
 }
 function draw() { const w = Math.max(280, view.clientWidth || 0); if (w === S.w) return; S.w = w; $('bp-box').innerHTML = chart(w); }
 
-// ---------- lifecycle (as §11's radio module: retire, deadline, generation; never touches another module)
+// ---------- lifecycle, as §11's radio module
 function retire() { S.gen++; clearTimeout(S.timer); if (S.ro) { S.ro.disconnect(); S.ro = null; } }
 function clearView() { view.hidden = true; view.textContent = ''; S.sel = -1; S.w = 0; }
+// after the reveal, errors withdraw only C13's view and offer Try again
+const guard = (gen, f) => (...a) => { if (gen !== S.gen || S.state !== 'ready') return; try { f(...a); } catch (e) { fail(gen, e.message || 'the chart could not be updated'); } };
 function fail(gen, why) {
   if (gen !== S.gen) return; retire(); clearView(); S.state = 'failed';
   status.textContent = `Couldn’t show the band chart (${why}). The rest of this section stays available.`;
@@ -134,7 +135,7 @@ async function open(t0) {
   const alive = () => gen === S.gen && S.state === 'building';
   try {
     const tpl = document.createElement('template');
-    tpl.innerHTML = CSS + `<p><b>${esc(HEAD)}</b></p><div class="bp-box" id="bp-box"></div><p class="dim">▾ marks a band narrower than this mark; the band itself is drawn at its true width. │ marks 1090 MHz. Tap a band, or choose from the list.</p>`
+    tpl.innerHTML = CSS + `<p><b>${esc(HEAD)}</b></p><div class="bp-box" id="bp-box"></div><p id="bp-key"><span class="bp-sw bp-swa"></span><span class="bp-sw bp-swp"></span>${esc(KEY)} ▾ marks a band narrower than this mark; the band itself is drawn at its true width. │ marks 1090 MHz. Tap a band, or choose from the list.</p>`
       + `<div class="bp-ch" id="bp-ch" hidden></div><ol id="bp-list">${ORDER.map(i => `<li><button type="button" class="bp-e" data-i="${i}" aria-pressed="false">${esc(E[i][0])}</button></li>`).join('')}</ol>`
       + `<div class="bp-d" id="bp-detail" tabindex="-1" aria-live="polite">Choose an entry to see its plan rows, services and page references.</div>${table()}`
       + `<details class="sg-about"><summary>What this is, and what it isn’t</summary><ul>${LIM.map(t => `<li>${esc(t)}</li>`).join('')}</ul></details>`;
@@ -144,28 +145,33 @@ async function open(t0) {
     if (left() < 0) throw new Error(LATE);
     view.appendChild(tpl.content); view.hidden = false; draw();
     if (!view.querySelector('#bp-box svg')) throw new Error('the chart could not be built');
+    // no ResizeObserver: the chart keeps its first width; one that throws is a failure
+    if (typeof ResizeObserver === 'function') { S.ro = new ResizeObserver(guard(gen, draw)); S.ro.observe(view); }
+    if (!alive()) return;
+    if (left() < 0) throw new Error(LATE);   // construction, drawing and setup all inside the deadline
     clearTimeout(S.timer); S.state = 'ready'; btn.hidden = true;
     status.textContent = 'Shown: selected allocations from the plan. Not measurements.';
-    S.ro = new ResizeObserver(() => { if (S.state === 'ready' && gen === S.gen) draw(); }); S.ro.observe(view);
   } catch (e) {
     if (!alive()) return;
     fail(gen, e.message || 'the chart could not be built');
   }
 }
-view.addEventListener('click', ev => {
+view.addEventListener('click', ev => guard(S.gen, onClick)(ev));
+view.addEventListener('keydown', ev => guard(S.gen, onKey)(ev));
+function onClick(ev) {
   const t = ev.target, b = t.closest && t.closest('.bp-e,.bp-ch button');
   if (b) return select(+b.dataset.i, !b.classList.contains('bp-e'));
   if (!t.classList || !t.classList.contains('bp-hit')) return;
   const svg = t.ownerSVGElement, r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * svg.viewBox.baseVal.width / r.width, i = +t.dataset.h;
-  const here = [...svg.querySelectorAll('.bp-hit')].filter(h => E[+h.dataset.h][1] === E[i][1] && +h.getAttribute('x') <= px && px <= +h.getAttribute('x') + +h.getAttribute('width')).map(h => +h.dataset.h);
+  const here = [...svg.querySelectorAll('.bp-hit')].filter(h => { const x0 = +h.getAttribute('x'); return E[+h.dataset.h][1] === E[i][1] && x0 <= px && px <= x0 + +h.getAttribute('width'); }).map(h => +h.dataset.h);
   if (here.length < 2) return select(i, true);
   const c = $('bp-ch'); c.innerHTML = 'More than one band is here: ' + here.map(j => `<button type="button" data-i="${j}">${esc(E[j][0])}</button>`).join(' '); c.hidden = false; c.querySelector('button').focus();
-});
-view.addEventListener('keydown', ev => {
+}
+function onKey(ev) {
   const b = ev.target.closest && ev.target.closest('.bp-e'); if (!b || !/^Arrow(Left|Right|Up|Down)$/.test(ev.key)) return;
   const all = [...view.querySelectorAll('.bp-e')], k = all.indexOf(b) + (/Right|Down/.test(ev.key) ? 1 : -1);
   if (all[k]) { ev.preventDefault(); all[k].focus(); }
-});
+}
 addEventListener('pagehide', () => {
   if (S.state === 'idle') return;
   retire(); clearView(); S.state = 'idle';

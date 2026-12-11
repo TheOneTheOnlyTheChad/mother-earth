@@ -3,7 +3,7 @@
  * Serves `git archive HEAD` through Playwright routes at http://localhost/ (external hosts blocked; Chromium).
  * Contract: assessment rev 2 (GPT recheck PASS), Chad's D1–D10 (11 Dec 2026). The FIXTURE below was typed by hand from the assessment's §5
  * table and Claude's page-image reads (Gazette 55046, sha256 5cb728bc…0632); it is NOT imported or copied from signals-bandplan.js.
- * Caps (D9, preview targets): module ≤ 12,000 B; first Open (module only) ≤ 14,000 B; signals.html growth ≤ 2,500 B and sources.html growth
+ * Caps: module ≤ 20,000 B and first Open (module only) ≤ 20,000 B (Chad, 11 Dec 2026, raw bytes; were 12,000 / 14,000 B targets); signals.html growth ≤ 2,500 B and sources.html growth
  * ≤ 1,500 B, both against the frozen integration base c1d4fae. CAP_MODULE / CAP_FIRST override the two module caps for measurement only.
  * BREAK=<name> edits the served module or loader (SRI restamped); the edit must apply (else exit 2) and the suite must then fail. */
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), crypto = require('crypto'), os = require('os');
@@ -11,7 +11,9 @@ const { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..'), BREAK = process.env.BREAK || '', BASE = 'c1d4fae80f225c52ebaaed1e1e24356335500bdb';
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'bandplan-ui-')); execFileSync('sh', ['-c', `git -C "${ROOT}" archive HEAD | tar -x -C "${TMP}"`]);
 const sri = t => 'sha384-' + crypto.createHash('sha384').update(t).digest('base64');
-const CAP = { module: +(process.env.CAP_MODULE || 12000), first: +(process.env.CAP_FIRST || 14000), html: 2500, sources: 1500 };
+const CAP = { module: +(process.env.CAP_MODULE || 20000), first: +(process.env.CAP_FIRST || 20000), html: 2500, sources: 1500 };   // Chad, 11 Dec 2026
+// MODULE_FROM=<commit> serves that commit's module instead (loader SRI restamped), to prove new checks fail on an earlier payload.
+const MODULE_FROM = process.env.MODULE_FROM || '';
 
 // ---------- FIXTURE (hand-authored). Row: 'lo-hi unit | SERVICE/P; Service/S ... | PDF/printed/gazette ...'. App: 'lo-hi MHz' or '@x MHz' (point) or 'text'.
 const FIX = [
@@ -52,14 +54,15 @@ const BREAKS = {
   'shifted-edge': ['m', [['[1400*M,1427*M,', '[1401*M,1427*M,']]],
   'omitted-service': ['m', [['[117.975*M,137*M,[2,3],', '[117.975*M,137*M,[2],']]],
   'wrong-status': ['m', [["['Land mobile',0]", "['Land mobile',1]"]]],
-  'missing-subrow': ['m', [["[606*M,614*M,[0,4,5],'5.149 5.296 5.304 5.306','132/130/707 133/131/708'],\n   ", '']]],
+  'missing-subrow': ['m', [["[606*M,614*M,[0,4,5],F5,'132/130/707 133/131/708'],\n   ", '']]],
   'merged-imt900': ['m', [["[[880*M,915*M]],'137/135/712 139/137/714',0],['IMT900 BTX (925-960 MHz)',[[925*M,960*M]]", "[[880*M,960*M]],'137/135/712 139/137/714',0],['IMT900 BTX (925-960 MHz)',[[880*M,960*M]]"]]],
   'clipped-glonass': ['m', [['[[1592.9*M,1610.5*M]]', '[[1592.9*M,1610*M]]']]],
   'min-width': ['m', [['width="${z - a}" height="12" class="bp-a"', 'width="${Math.max(3, z - a)}" height="12" class="bp-a"']]],
   'missing-citation': ['m', [["const pg = p => p ? 'Gazette 55046, '", "const pg = p => p && 0 ? 'Gazette 55046, '"]]],
   'qualification-removed': ['m', [["const HEAD = 'Where some radio bands sit in South Africa’s frequency plan. These are allocations", "const HEAD = 'Where some radio bands sit. These are"]]],
   'extra-request': ['m', [["const tpl = document.createElement('template');", "fetch('assets/signals/bandplan.json').catch(() => 0); const tpl = document.createElement('template');"]]],
-  'no-prereveal-check': ['m', [['    if (left() < 0) throw new Error(LATE);\n', '\n']]],
+  // r1: the pre-reveal check alone is now backed by the final check (R1), so removing only it is not observable; this control removes both
+  'no-reveal-checks': ['m', [['    if (left() < 0) throw new Error(LATE);\n', '\n'], ['    if (left() < 0) throw new Error(LATE);   // construction', '    if (0) throw new Error(LATE);   // construction']]],
   'stale-adopt': ['m', [["const alive = () => gen === S.gen && S.state === 'building';", 'const alive = () => true;']]],
   'duplicate-insert': ['m', [["  if (S.state === 'ready' || S.state === 'building') return;\n  retire(); clearView();", "  if (S.state === 'building') return;\n  retire();"]]],
   'no-leave-reset': ['m', [["  if (S.state === 'idle') return;\n  retire(); clearView(); S.state = 'idle';", "  return;"]]],
@@ -67,10 +70,16 @@ const BREAKS = {
   'duplicate-id': ['m', [['<div class="bp-box" id="bp-box"></div>', '<div class="bp-box" id="bp-box"></div><span id="ra-view"></span>']]],
   'radio-roundtrip': ['m', [["  S.sel = i; const d = $('bp-detail');", "  const rv = $('ra-view'); if (rv) { rv.textContent = ''; rv.hidden = true; }\n  S.sel = i; const d = $('bp-detail');"]]],
   'loader-ignores-error': ['h', [["window.__sgBandPlan.open(t0)};\ns.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};", "window.__sgBandPlan.open(t0)};\n"]]],
+  'no-postdraw-check': ['m', [["    if (left() < 0) throw new Error(LATE);   // construction", "    if (0) throw new Error(LATE);   // construction"]]],
+  'ready-before-setup': ['m', [["    if (typeof ResizeObserver === 'function') { S.ro = new ResizeObserver(guard(gen, draw)); S.ro.observe(view); }\n", ""],
+    ["    status.textContent = 'Shown: selected allocations from the plan. Not measurements.';", "    status.textContent = 'Shown: selected allocations from the plan. Not measurements.';\n    try { S.ro = new ResizeObserver(guard(gen, draw)); S.ro.observe(view); } catch (e) {}"]]],
+  'unguarded-redraw': ['m', [["S.ro = new ResizeObserver(guard(gen, draw));", "S.ro = new ResizeObserver(() => draw());"]]],
+  'unguarded-select': ['m', [["view.addEventListener('click', ev => guard(S.gen, onClick)(ev));", "view.addEventListener('click', ev => onClick(ev));"]]],
+  'key-in-disclosure': ['m', [['<p id="bp-key">', '<details><summary>Key</summary><p id="bp-key">'], ['choose from the list.</p>`', 'choose from the list.</p></details>`']]],
   'radio-module-edited': ['r', [["const CAP = 'Illustrative diagram", "const CAP = 'Diagram"]]],
 };
 if (BREAK && !BREAKS[BREAK]) { console.log('unknown BREAK ' + BREAK); process.exit(2); }
-let JS = fs.readFileSync(path.join(TMP, 'signals-bandplan.js'), 'utf8'), HTML_RAW = fs.readFileSync(path.join(TMP, 'signals.html'), 'utf8'), HTML = HTML_RAW;
+let JS = MODULE_FROM ? execFileSync('git', ['-C', ROOT, 'show', `${MODULE_FROM}:signals-bandplan.js`]).toString('utf8') : fs.readFileSync(path.join(TMP, 'signals-bandplan.js'), 'utf8'), HTML_RAW = fs.readFileSync(path.join(TMP, 'signals.html'), 'utf8'), HTML = HTML_RAW;
 let RJS = fs.readFileSync(path.join(TMP, 'signals-radio.js'), 'utf8');
 const apply = (src, edits) => { for (const [a, z] of edits) { const i = src.indexOf(a); if (i < 0) { console.log(`BREAK ${BREAK} did not apply: ${a.slice(0, 80)}`); process.exit(2); } src = src.slice(0, i) + z + src.slice(i + a.length); } return src; };
 if (BREAK) { const [t, ed] = BREAKS[BREAK]; if (t === 'm') JS = apply(JS, ed); else if (t === 'h') HTML = apply(HTML, ed); else RJS = apply(RJS, ed); console.log(`BREAK applied (pattern found): ${BREAK}`); }
@@ -79,11 +88,12 @@ let pass = 0, fail = 0; const ok = (name, cond, info) => { if (cond) pass++; els
 
 // ---------- 0. build level
 const committedSri = (HTML_RAW.match(/s\.src='signals-bandplan\.js\?v=[^']+';s\.integrity='([^']+)'/) || [])[1];
+if (MODULE_FROM) console.log('MODULE_FROM', MODULE_FROM, '(served module replaced; 0a and 1b refer to the committed module)');
 ok('0a committed loader SRI matches the committed module', committedSri === sri(fs.readFileSync(path.join(TMP, 'signals-bandplan.js'))), committedSri);
 const MB = Buffer.byteLength(JS), gHtml = Buffer.byteLength(HTML_RAW) - execFileSync('git', ['-C', ROOT, 'show', `${BASE}:signals.html`]).length;
 const gSrc = fs.statSync(path.join(TMP, 'sources.html')).size - execFileSync('git', ['-C', ROOT, 'show', `${BASE}:sources.html`]).length;
-ok(`0b module within ${CAP.module} B (D9 target)`, MB <= CAP.module, MB);
-ok(`0c first Open (module only) within ${CAP.first} B (D9 target)`, MB <= CAP.first, MB);
+ok(`0b module within ${CAP.module} B (Chad's cap, 11 Dec)`, MB <= CAP.module, MB);
+ok(`0c first Open (module only) within ${CAP.first} B (Chad's cap, 11 Dec)`, MB <= CAP.first, MB);
 ok(`0d signals.html static growth within ${CAP.html} B against ${BASE.slice(0, 7)}`, gHtml > 0 && gHtml <= CAP.html, gHtml);
 ok(`0e sources.html growth within ${CAP.sources} B against ${BASE.slice(0, 7)}`, gSrc > 0 && gSrc <= CAP.sources, gSrc);
 ok('0f module makes no network call and names no provider, receiver or hub host', !/fetch\(|XMLHttpRequest|sendBeacon|adsb|opensky|workers\.dev|icasa|gov\.za/.test(JS));
@@ -117,6 +127,7 @@ async function page(o = {}) {
 const st = p => p.textContent('#bp-status');
 const waitDone = p => p.waitForFunction(() => /Shown|Couldn/.test(document.getElementById('bp-status').textContent), null, { timeout: 20000 }).catch(() => 0);
 const openBp = async p => { await p.click('#bp-open'); await waitDone(p); };
+const retry = async p => { if (!(await p.isVisible('#bp-open'))) return false; await p.click('#bp-open'); await waitDone(p); return true; };   // a hidden button (chart still shown) is a failure, not an abort
 const views = p => p.evaluate(() => document.querySelectorAll('#bp-view svg[aria-labelledby="bp-t"]').length);
 const pick = (p, i) => p.click(`#bp-list .bp-e[data-i="${i}"]`);
 const detail = p => p.evaluate(() => document.getElementById('bp-detail').textContent.replace(/\s+/g, ' '));
@@ -154,6 +165,13 @@ const geom = (p) => p.evaluate(() => { const s = document.querySelector('#bp-vie
     ok('2g twelve entries listed, in frequency order', JSON.stringify(names) === JSON.stringify([...FIX].sort((x, y) => key(x) - key(y)).map(e => e.n)), names);
     const lanes = await p.$$eval('#bp-view svg > text', ts => ts.map(t => t.textContent));
     ok('2h five editorial family lanes', FAMS.every(f => lanes.includes(f)), lanes);
+    const kk = await p.evaluate(() => { const k = document.getElementById('bp-key'); if (!k) return null; const r = k.getBoundingClientRect();
+      return { text: k.textContent, vis: k.checkVisibility() && r.height > 0 && !k.closest('details:not([open])'), sw: k.querySelectorAll('.bp-swa').length === 1 && k.querySelectorAll('.bp-swp').length === 1,
+        afterChart: !!(document.getElementById('bp-box').compareDocumentPosition(k) & Node.DOCUMENT_POSITION_FOLLOWING) }; });
+    ok('2r R3: the allocation/application key is visibly rendered next to the chart (not in a closed disclosure), with both swatches', !!kk && kk.vis && kk.sw && kk.afterChart
+      && kk.text.includes('Solid bars are allocation rows of the plan’s South African column') && kk.text.includes('outlined bars are selected typical applications'), kk);
+    const cap = await p.textContent('#bp-tbl caption');
+    ok('2s table caption says it is a summary and that the details add qualifiers, footnotes and notes', /summary/.test(cap) && /qualifiers, footnote numbers and notes/.test(cap), cap);
     // table: every source row and application of the fixture, with status and page triplets
     const rows = await p.$$eval('#bp-tbl tbody tr', rs => rs.map(r => [...r.cells].map(c => c.textContent)));
     const fmt = h => { const n = h < 1e6 ? h / 1e3 : h / 1e6; const [a, z] = String(+n.toFixed(3)).split('.'); return a.replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + (z ? '.' + z : ''); };
@@ -181,6 +199,9 @@ const geom = (p) => p.evaluate(() => { const s = document.querySelector('#bp-vie
     const i7 = names.indexOf('1090 MHz (aircraft transponder replies and ADS-B)'); await pick(p, ord[i7]); await p.click('#bp-go1090'); await p.waitForTimeout(100);
     const L = await p.evaluate(() => ({ open: document.getElementById('ra-band').open, f: document.activeElement === document.querySelector('#ra-band summary') }));
     ok('2o E7 link opens §11’s band table and focuses it', L.open && L.f, L);
+    const cov = await p.evaluate(() => { const s = document.querySelector('#ra-band summary'), r = s.getBoundingClientRect(), x = r.left + Math.min(20, r.width / 2), y = r.top + r.height / 2, hit = document.elementFromPoint(x, y);
+      return { top: r.top, bottom: r.bottom, vh: innerHeight, uncovered: !!hit && (hit === s || s.contains(hit)) }; });
+    ok('2t after the E7 link the focused summary is on screen and not under the fixed site header', cov.top >= 0 && cov.bottom <= cov.vh && cov.uncovered, cov);
     const i9 = names.indexOf('Hydrogen-line radio astronomy and passive sensing'); await pick(p, ord[i9]);
     ok('2p E9 links to §12A with the continuum-image qualification', await p.evaluate(() => !!document.querySelector('#bp-detail a[href="#radioastro"]')) && (await detail(p)).includes('It is not an image of the 1 400–1 427 MHz band'));
     ok('2q after Open, only the module was requested during the whole visit (no external request)', log.mod === 1 && log.ext.length === x0 && log.reqs.slice(n0).every(u => /signals-bandplan\.js/.test(u)), log.reqs.slice(n0));
@@ -251,6 +272,47 @@ const geom = (p) => p.evaluate(() => { const s = document.querySelector('#bp-vie
     await p.click('#bp-open'); await p.evaluate(() => { location.hash = '#radioastro'; }); await waitDone(p);
     const after = await p.evaluate(() => ({ mk: document.getElementById('mk-status')?.textContent, ra: document.getElementById('ra-status').textContent, h: location.hash }));
     ok('4j hash navigation during the load: the chart completes within the deadline on the same page; §11 radio and §12A state unchanged', await views(p) === 1 && after.h === '#radioastro' && after.mk === before.mk && after.ra === before.ra, [before, after]);
+    await b.close(); }
+
+  // 4k–4o: R1 and R2 (deadline crossed inside drawing/setup; errors after the reveal)
+  { const { b, p } = await page();
+    await p.evaluate(() => { const v = document.getElementById('bp-view'); Object.defineProperty(v, 'clientWidth', { configurable: true, get() { const e = performance.now() + 300; while (performance.now() < e); return 900; } }); });
+    await p.evaluate(() => window.__sgBandPlan ? 0 : 1); await p.click('#bp-open'); await waitDone(p);   // load the module (first Open, normal)
+    const ok1 = await views(p) === 1;   // first open passes the deadline even with a 300 ms draw
+    await p.evaluate(() => window.dispatchEvent(new Event('pagehide'))); await p.waitForTimeout(100);
+    await p.evaluate(() => window.__sgBandPlan.open(performance.now() - 14800)); await p.waitForTimeout(800);
+    const d = await p.evaluate(() => ({ n: document.querySelectorAll('#bp-view svg[aria-labelledby="bp-t"]').length, h: document.getElementById('bp-view').hidden, t: document.getElementById('bp-status').textContent, b: document.getElementById('bp-open').textContent }));
+    ok('4k R1: a deadline crossed inside drawing (after the pre-reveal check) fails: nothing shown, Retry offered', ok1 && d.n === 0 && d.h && /longer than 15 seconds/.test(d.t) && d.b === 'Try again', d);
+    await p.evaluate(() => { delete document.getElementById('bp-view').clientWidth; }); const r4k = await retry(p);
+    ok('4k2 Retry after that shows exactly one chart', r4k && await views(p) === 1);
+    await b.close(); }
+  { const { b, p } = await page();
+    await p.evaluate(() => { window.__RO = window.ResizeObserver; window.ResizeObserver = function () { throw new Error('observer failed'); }; });
+    await openBp(p);
+    const d = await p.evaluate(() => ({ h: document.getElementById('bp-view').hidden, t: document.getElementById('bp-status').textContent, b: document.getElementById('bp-open').textContent, bh: document.getElementById('bp-open').hidden }));
+    ok('4l R2: an observer that throws during setup is a failure: view withdrawn, status names it, Try again', d.h && /Couldn’t show the band chart \(observer failed\)/.test(d.t) && d.b === 'Try again' && !d.bh, d);
+    await p.evaluate(() => { window.ResizeObserver = window.__RO; }); const r4l = await retry(p);
+    ok('4l2 Retry with a working observer shows exactly one chart', r4l && await views(p) === 1);
+    await b.close(); }
+  { const { b, p } = await page();
+    await p.evaluate(() => { window.ResizeObserver = undefined; }); await openBp(p);
+    ok('4m without ResizeObserver the chart is shown at its first width (deliberate)', await views(p) === 1 && /Shown/.test(await st(p)));
+    await b.close(); }
+  { const { b, p, errs } = await page(); await p.click('#ra-open'); await openBp(p);
+    await p.evaluate(() => Object.defineProperty(document.getElementById('bp-view'), 'clientWidth', { configurable: true, get() { throw new Error('redraw failed'); } }));
+    await p.setViewportSize({ width: 900, height: 900 }); await p.waitForTimeout(400);
+    const d = await p.evaluate(() => ({ h: document.getElementById('bp-view').hidden, t: document.getElementById('bp-status').textContent, b: document.getElementById('bp-open').textContent, ra: document.querySelectorAll('#ra-view figure.ra-fig').length }));
+    ok('4n R2: an error in a later redraw withdraws C13’s view, names it and offers Try again; the radio view is untouched', d.h && /\(redraw failed\)/.test(d.t) && d.b === 'Try again' && d.ra === 6 && !errs.some(e => /redraw failed/.test(e)), [d, errs]);
+    await p.evaluate(() => { delete document.getElementById('bp-view').clientWidth; }); const r4n = await retry(p);
+    ok('4n2 Retry after a redraw failure shows exactly one chart', r4n && await views(p) === 1);
+    await b.close(); }
+  { const { b, p, errs } = await page(); await p.click('#ra-open'); await openBp(p);
+    await p.evaluate(() => Object.defineProperty(document.getElementById('bp-detail'), 'innerHTML', { configurable: true, set() { throw new Error('detail failed'); } }));
+    await p.click('#bp-list .bp-e >> nth=2'); await p.waitForTimeout(200);
+    const d = await p.evaluate(() => ({ h: document.getElementById('bp-view').hidden, t: document.getElementById('bp-status').textContent, b: document.getElementById('bp-open').textContent, ra: document.querySelectorAll('#ra-view figure.ra-fig').length }));
+    ok('4o R2: an error while showing a selection withdraws C13’s view, names it and offers Try again; the radio view is untouched', d.h && /\(detail failed\)/.test(d.t) && d.b === 'Try again' && d.ra === 6 && !errs.some(e => /detail failed/.test(e)), [d, errs]);
+    const r4o = await retry(p); if (r4o) await p.click('#bp-list .bp-e >> nth=2');
+    ok('4o2 Retry after a selection failure shows one chart and selection works', r4o && await views(p) === 1 && /Allocation rows/.test(await detail(p)));
     await b.close(); }
 
   // 5. coexistence with the released radio view, duplicate IDs (R4)
