@@ -689,7 +689,7 @@ const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=!rd();b.textContent='Try a
 const par=(t,n)=>{if(M())return;if(n.state!=='ready'){if(s){g++;drop();b.textContent=L}b.disabled=true;st.textContent='Available once the observation above is loaded.'}else if(!s){b.disabled=false;if(b.textContent===L)st.textContent='Not loaded. Nothing is fetched until you ask.'}};
 par('init',B.on(par));
 b.addEventListener('click',()=>{const t0=performance.now();if(M()){M().open(t0);return}if(s||!rd())return;const k=++g;b.disabled=true;st.textContent='Loading…';
-s=document.createElement('script');s.src='signals-swelldir.js?v=202612111800';s.integrity='sha384-oF0m+51PLQurBzwJ25KLHkudj4/iPVVKYpxQ2rdBEPwyEAzH3HLtayhK2dhjuOlO';
+s=document.createElement('script');s.src='signals-swelldir.js?v=202612111800';s.integrity='sha384-7oCpZk6RnMg8Cjo3nuLAo6+B0xsRRpuzIwm/b1SZxz7o9QQGQsON77RPnlgkyXzl';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!M())return f(k,'its code is not usable');M().open(t0)};
 s.onerror=()=>f(k,'code not fetched or not matching');document.body.appendChild(s)});

@@ -1,0 +1,4 @@
+test_build_swelldir: 36 passed, 0 failed
+check: byte-identical 192506 B
+FAIL T17b §3 asset, SOURCE and builder are byte-identical to main (pinned hashes; no git needed) ['assets/signals/swell/SOURCE.json']
+test_build_swelldir: 35 passed, 1 failed

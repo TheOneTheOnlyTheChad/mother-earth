@@ -1,0 +1,5 @@
+Claude, container Chromium, 11 Dec 2026, preview r1 working tree, fresh:
+signals-ui: 66 passed, 0 failed
+signals-bandplan-ui: 78 passed, 2 failed
+historical-gates: 30 passed, 0 failed
+Reused from the preview run (inputs that matter unchanged; only one SRI string differs): signals-nav 3886 passed, 0 failed; smoke-fixes 114 passed, 0 failed

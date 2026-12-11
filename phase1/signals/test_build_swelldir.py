@@ -94,6 +94,11 @@ with tempfile.NamedTemporaryFile(delete=False) as tf:
     b = bytearray(pathlib.Path(DEN).read_bytes()); b[2000] ^= 1; tf.write(bytes(b))
 refused('T17 an altered density text is refused (no rebuild of §3 happens here)', lambda: B.load(DIR, tf.name), 'density text does not match')
 os.unlink(tf.name)
-ok('T17b §3 asset and SOURCE unchanged by this build (git)', os.popen(f'git -C {ROOT} diff --quiet 74c07b56 -- assets/signals/swell/ phase1/signals/build_swell.py; echo $?').read().strip() == '0')
+# §3's released files, pinned to their bytes on main 74c07b56 (works outside a git checkout; GPT's preview review, 11 Dec)
+S3 = {'assets/signals/swell/ndbc41025-2026-10-18_24-R1.json': '1fb5fd1bf36798847e1e41c5eebbac3c90456a87c360974c972cb7fb390ab6bb',
+      'assets/signals/swell/SOURCE.json': '213043ce3e4fbd1b99dc5c18835de71c8bf74866ea7e8dc9dad933ecdba112c4',
+      'phase1/signals/build_swell.py': '14238ab326b893c0986dcd97cfd9d155296fa4d6d3e145ae7942d6b5839636db'}
+bad3 = [f for f, h in S3.items() if not (ROOT / f).exists() or hashlib.sha256((ROOT / f).read_bytes()).hexdigest() != h]
+ok('T17b §3 asset, SOURCE and builder are byte-identical to main (pinned hashes; no git needed)', not bad3, bad3)
 
 print(f'test_build_swelldir: {passed} passed, {failed} failed'); sys.exit(1 if failed else 0)

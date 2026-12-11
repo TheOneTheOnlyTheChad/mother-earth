@@ -4,17 +4,18 @@
  * Contract: docs/concepts/SIGNALS-C4-DIRECTIONAL-SWELL-ASSESSMENT.md rev 4 §3.5–§6.4, §9 T6–T26 (builder T1–T5, T17–T18 in
  * phase1/signals/test_build_swelldir.py). Expectations are recomputed here from the committed assets, not from the page's code.
  * BREAK=<name> edits the served module, signals.js or page; the edit must apply (else exit 2) and the suite must fail.
- * CAP_MODULE overrides the module target (default 14,000 B, provisional) for measurement only.
+ * CAP_MODULE overrides the module cap (default 16,000 B: Chad's decision of 11 Dec 2026, after GPT's preview review) for measurement only.
+ * MOD_FILE=<path> serves another module (e.g. the reviewed preview c5785e0c) with its own SRI, to prove new checks fail on it.
  * Leaving and returning are synthetic (pagehide / pageshow events), not a real back-forward cache. */
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), crypto = require('crypto'), cp = require('child_process'), vm = require('vm');
 const BASE = process.argv[2] || 'http://127.0.0.1:8899', ROOT = path.join(__dirname, '..'), BREAK = process.env.BREAK || '';
 const BASE_REF = '74c07b56fbecb54d74a8c0238d0ee8e4ae56898c';   // main at the C4 go (C13 in force)
 const DPATH = 'assets/signals/swelldir/ndbc41025-2026-10-18_24-DIR-R1.json', SPATH = 'assets/signals/swell/ndbc41025-2026-10-18_24-R1.json';
 const DRAW = fs.readFileSync(path.join(ROOT, DPATH)), D = JSON.parse(DRAW), SRAW = fs.readFileSync(path.join(ROOT, SPATH)), SW = JSON.parse(SRAW);
-const MOD = fs.readFileSync(path.join(ROOT, 'signals-swelldir.js'), 'utf8'), SJS = fs.readFileSync(path.join(ROOT, 'signals.js'), 'utf8'), HTML = fs.readFileSync(path.join(ROOT, 'signals.html'), 'utf8');
+const MOD = fs.readFileSync(process.env.MOD_FILE || path.join(ROOT, 'signals-swelldir.js'), 'utf8'), SJS = fs.readFileSync(path.join(ROOT, 'signals.js'), 'utf8'), HTML = fs.readFileSync(path.join(ROOT, 'signals.html'), 'utf8');
 const gitShow = f => cp.execSync(`git show ${BASE_REF}:${f}`, { cwd: ROOT });
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex'), sri = t => 'sha384-' + crypto.createHash('sha384').update(t).digest('base64');
-const CAP = { data: 215000, module: +(process.env.CAP_MODULE || 14000), first: 229000, sjs: 1500, html: 3500 };
+const CAP = { data: 215000, module: +(process.env.CAP_MODULE || 16000), first: 229000, sjs: 1500, html: 3500 };
 const BREAKS = {   // [file, [[pattern, replacement]...]]
   'no-hash': ['mod', [["if (buf.byteLength !== SIZE || await hex(buf) !== PIN)", "if (false)"]]],
   'r1-zero-mean-drawn': ['mod', [["mean: a1 !== null && r1 !== 0,", "mean: a1 !== null,"]]],
@@ -35,6 +36,10 @@ const BREAKS = {   // [file, [[pattern, replacement]...]]
   'no-select-notify': ['sjs', [["guarded(drawSelection); notify('selection'); }", "guarded(drawSelection); }"]]],
   'snapshot-unguarded': ['sjs', [["const r = S.state === 'ready', d = S.data, row = r && d.s[S.sel];", "const r = true, d = S.data || {}, row = d.s && d.s[S.sel];"]]],
   'listener-unguarded': ['sjs', [["LS.forEach(f => { try { f(type, n); } catch (e) { /* a listener can never break §3 */ } });", "LS.forEach(f => f(type, n));"]]],
+  'no-focus-keep': ['mod', [["if (fid && $(fid)) $(fid).focus();", ""]]],
+  'units-merged': ['mod', [["Two are angles: mean direction (alpha1) and principal direction (alpha2), in degrees from true North, clockwise, the direction the waves come <b>from</b>. Two are dimensionless: r1 and r2 (0 to 1), how concentrated the directions are; NDBC prints them in hundredths and they are scaled by 0.01 here.", "mean direction (alpha1), principal direction (alpha2), r1 and r2, in degrees from true North, clockwise, the direction the waves come <b>from</b>. r1 and r2 are printed in hundredths and scaled by 0.01 here."]]],
+  'table-unbounded': ['mod', [[' style="overflow-x:auto;max-width:100%"', '']]],
+  'table-no-rel': ['mod', [["<td>${mx > 0 ? q(p.density[j] / mx * 100) : '—'}</td>", "<td></td>"]]],
   'eager-load': ['html', [["if(s||!rd())return;", "if(s)return;"], ["par('init',B.on(par));", "par('init',B.on(par));b.disabled=false;b.click();"]]],
 };
 if (BREAK && !BREAKS[BREAK]) { console.log('unknown BREAK ' + BREAK); process.exit(2); }
@@ -58,7 +63,7 @@ const baseSjs = gitShow('signals.js'), baseHtml = gitShow('signals.html');
 const m = { data: DRAW.length, module: Buffer.byteLength(MOD), first: DRAW.length + Buffer.byteLength(MOD), sjs: Buffer.byteLength(SJS) - baseSjs.length, html: Buffer.byteLength(HTML) - baseHtml.length };
 console.log('measured:', JSON.stringify(m), 'targets:', JSON.stringify(CAP));
 ok('0a module pins equal the committed asset (size and sha256)', MOD.includes(`SIZE = ${DRAW.length}`) && MOD.includes(sha256(DRAW)));
-ok('0b loader integrity matches the module', HTML.includes(sri(MOD)));
+ok('0b loader integrity matches the module', process.env.MOD_FILE ? true : HTML.includes(sri(MOD)));
 ok('0c the module checks §3\'s asset pin, equal to signals.js\'s', MOD.includes(sha256(SRAW)) && SJS.includes(sha256(SRAW)));
 ok('0d data within the provisional target (215,000 B)', m.data <= CAP.data, m.data);
 ok('0e first use (module + data) within 229,000 B', m.first <= CAP.first, m.first);
@@ -260,6 +265,55 @@ const SHAPE = /uniform|evenly|opposing|two (wave )?(trains|systems)|bimodal|sing
       await selectSlot(p, 50); await p.waitForTimeout(200);
       const r = await p.evaluate(() => ({ st: window.__sgSwellDirState.state, why: window.__sgSwellDirState.why, v: document.getElementById('swd-view').hidden, ps: window.__signals.state }));
       ok('T15g a redraw error moves the child to failed ("a drawing step failed"), hides its panel, §3 stays ready', r.st === 'failed' && /drawing step failed/.test(r.why) && r.v && r.ps === 'ready', r); await ctx.close(); }
+
+    { // T27 (R1): units in the About note — angles in degrees, r1/r2 dimensionless; T29 (R3) table fields
+      const { p, ctx } = await page(b); await openBoth(p);
+      const li = await p.evaluate(() => document.querySelector('#swd-view .sg-about li').textContent);
+      const sents = li.split(/(?<=\.)\s+/), deg = sents.filter(x => /degrees from true North/.test(x)), dl = sents.filter(x => /dimensionless/.test(x));
+      ok('T27 the angles sentence has the degree convention and no r1/r2; r1 and r2 are called dimensionless (0 to 1), printed in hundredths, scaled by 0.01', deg.length === 1 && /alpha1/.test(deg[0]) && /alpha2/.test(deg[0]) && !/\br[12]\b/.test(deg[0]) && dl.length === 1 && /r1 and r2/.test(dl[0]) && /0 to 1/.test(dl[0]) && /hundredths/.test(li) && /0\.01/.test(li), sents);
+      const i = await p.evaluate(() => window.__swellBridge.snapshot().sel), dd = SW.s[i], mx = Math.max(...dd);
+      const th = await p.evaluate(() => [...document.querySelectorAll('#swd-table thead th')].map(x => x.textContent));
+      const cells = await p.evaluate(() => [...document.querySelectorAll('#swd-table tbody tr')].map(r => [...r.cells].map(c => c.textContent)));
+      const wi = th.findIndex(x => /Band width \(Hz\)/.test(x)), ri = th.findIndex(x => /Relative density \(% of this record’s peak\)/.test(x));
+      ok('T29a the table has band width (Hz) and relative density (% of the record’s peak) columns', wi > 0 && ri > 0, th);
+      ok('T29b every row: width = NDBC band width, relative density = density / record peak × 100 (1 dp), independently recomputed', cells.length === 46 && cells.every((r, j) => r[wi] === SW.bw[j].toFixed(3) && r[ri] === (dd[j] / mx * 100).toFixed(1)), cells.slice(0, 2));
+      await ctx.close(); }
+    { // T29c: zero-peak record → relative density "—"; reported 0.00 → "0.0"
+      const i = SW.s.findIndex(r => r), sw = JSON.parse(SRAW); sw.s[i] = sw.s[i].map(() => 0); const k = SW.s.findIndex((r, n) => r && n > i + 1); sw.s[k] = sw.s[k].slice(); sw.s[k][5] = 0;
+      const { p, ctx } = await page(b, { swell: Buffer.from(JSON.stringify(sw)) }); await openBoth(p); await selectSlot(p, i); await p.waitForTimeout(100);
+      const th = await p.evaluate(() => [...document.querySelectorAll('#swd-table thead th')].map(x => x.textContent)), ri = th.findIndex(x => /Relative density/.test(x));
+      const z = await p.evaluate(ri => [...document.querySelectorAll('#swd-table tbody tr')].map(r => r.cells[ri] && r.cells[ri].textContent), ri);
+      await selectSlot(p, k); await p.waitForTimeout(100);
+      const z2 = await p.evaluate(ri => { const c = document.querySelectorAll('#swd-table tbody tr')[5].cells[ri]; return c ? c.textContent : null; }, ri);
+      ok('T29c a record with no positive density shows "—" for relative density in every row; a reported 0.00 band shows 0.0', ri > 0 && z.every(x => x === '—') && z2 === '0.0', [z.slice(0, 3), z2]);
+      await ctx.close(); }
+    for (const w of [390, 320]) { // T29d: the expanded table is reachable column by column inside a bounded region; the page does not widen
+      const { p, ctx } = await page(b, { w }); await p.click('#sw-open'); await parentReady(p);
+      const before = await p.evaluate(() => document.documentElement.scrollWidth);
+      await p.click('#swd-open'); await childSettled(p); await p.evaluate(() => document.querySelectorAll('#swd-view details').forEach(d => { d.open = true; })); await p.waitForTimeout(300);
+      const r = await p.evaluate(() => { const tw = document.getElementById('swd-tw'), v = document.getElementById('swd-view'); if (!tw) return { none: true };
+        tw.scrollLeft = tw.scrollWidth; const last = tw.querySelector('thead th:last-child').getBoundingClientRect(), box = tw.getBoundingClientRect();
+        return { page: document.documentElement.scrollWidth, inner: innerWidth, vw: v.getBoundingClientRect().right, scrolls: tw.scrollWidth > tw.clientWidth, lastIn: last.right <= box.right + 1 && last.left >= box.left - 1, focusable: tw.tabIndex === 0, label: tw.getAttribute('aria-label') }; });
+      ok(`T29d ${w} px: page no wider than before opening the panel (${before}), panel inside the viewport, table scrolls in its own region and its last column can be reached, region is keyboard-focusable and labelled`, !r.none && r.page <= before && r.vw <= r.inner + 1 && r.scrolls && r.lastIn && r.focusable && /table/i.test(r.label || ''), [before, r]);
+      if (w === 390) { await p.evaluate(() => document.querySelector('#swd-view').scrollIntoView({ block: 'start' })); await p.evaluate(() => scrollBy(0, -80)); await p.waitForTimeout(200);
+        await p.screenshot({ path: path.join(ROOT, 'reviews/evidence/2026-12-11-signals-c4-ui-preview-r1/c4-r1-390.png') }).catch(() => 0); }
+      await ctx.close(); }
+    { // T28 (R2): the principal checkbox keeps keyboard focus through its own toggle, a §3 axis change, a §3 selection and a resize
+      const { p, ctx } = await page(b); await openBoth(p);
+      await p.focus('#swd-prin'); await p.keyboard.press('Space'); await p.waitForTimeout(150);
+      const a = await p.evaluate(() => ({ id: document.activeElement.id, on: document.getElementById('swd-prin').checked, rings: window.__sgSwellDirState.geom.bands.some(x => x.prin) }));
+      ok('T28a Space on the principal checkbox: checked, rings drawn, focus stays on the checkbox', a.id === 'swd-prin' && a.on && a.rings, a);
+      await p.keyboard.press('Tab'); const t1 = await p.evaluate(() => document.activeElement.id);
+      ok('T28b Tab from the checkbox moves to the direction chart', t1 === 'swd-svg', t1);
+      await p.focus('#swd-prin');
+      await p.evaluate(() => { const r = document.querySelector('input[name="sw-axis"][value="T"]'); r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }); await p.waitForTimeout(150);
+      const b1 = await p.evaluate(() => [document.activeElement.id, window.__sgSwellDirState.geom.per]);
+      await p.evaluate(() => { const sl = document.getElementById('sw-slider'), f = sl.focus; sl.focus = () => {}; const bb = sl.getBoundingClientRect(); sl.dispatchEvent(new PointerEvent('pointerdown', { clientX: bb.left + 100.5 * bb.width / 336, bubbles: true })); sl.focus = f; }); await p.waitForTimeout(150);
+      const b2 = await p.evaluate(() => [document.activeElement.id, window.__swellBridge.snapshot().sel]);
+      await p.setViewportSize({ width: 900, height: 900 }); await p.waitForTimeout(400);
+      const b3 = await p.evaluate(() => [document.activeElement.id, window.__sgSwellDirState.state]);
+      ok('T28c with the checkbox focused, a §3 axis change, a §3 selection and a resize each redraw and leave focus on the checkbox', b1[0] === 'swd-prin' && b1[1] && b2[0] === 'swd-prin' && b2[1] === 100 && b3[0] === 'swd-prin' && b3[1] === 'ready', [b1, b2, b3]);
+      await ctx.close(); }
 
     // ---- T21 parent recovery; T22a ready restore
     { const { p, ctx, log } = await page(b, { holdSwell: true }); const L0 = await p.evaluate(() => document.getElementById('sw-open').textContent);

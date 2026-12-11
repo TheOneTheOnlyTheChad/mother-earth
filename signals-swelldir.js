@@ -82,7 +82,7 @@ function readout(p, j) {
 }
 
 function draw(p) {
-  S.draws++; const hf = document.activeElement && document.activeElement.id === 'swd-svg', op0 = [...view.querySelectorAll('details')].map(d => d.open);
+  S.draws++; const ae = document.activeElement, fid = ae && ae !== view && view.contains(ae) ? ae.id : '', op0 = [...view.querySelectorAll('details')].map(d => d.open);
   if (p.density === null) { S.geom = null; view.innerHTML = `<p class="sg-time">No record for this half-hour in the source files. Nothing is filled in.</p>${about()}`; return; }
   const svgW = Math.max(260, (view.clientWidth || 600)), W = svgW, H = 250, L = 52, R = 12, T = 12, Bm = 38, iw = W - L - R, ih = H - T - Bm, per = p.axis === 'T';
   const x = per ? (f => L + (1 / f - 1 / F1) / (1 / F0 - 1 / F1) * iw) : (f => L + (f - F0) / (F1 - F0) * iw), y = a => T + a / 360 * ih;
@@ -111,17 +111,17 @@ function draw(p) {
     + `<p class="dim" id="swd-read" aria-live="polite">${esc(readout(p, S.band))}</p>`
     + `<p class="dim">Dots: mean direction the waves come <b>from</b> (degrees clockwise from true North). Green bars: width of the direction spread, not an error bar. Faded bands have less than 1 % of this record’s peak density: a display choice, not a quality grade. ← → step through bands.</p>`
     + table(p) + about();
-  view.querySelectorAll('details').forEach((d, k) => { d.open = !!op0[k]; }); if (hf) $('swd-svg').focus();
+  view.querySelectorAll('details').forEach((d, k) => { d.open = !!op0[k]; }); if (fid && $(fid)) $(fid).focus();
 }
 function table(p) {
-  const rows = p.bands.map((b, j) => { const c = cellOf(p.sel, j), st = bstate(p.density, j), f = v => v === null ? '—' : v;
+  const mx = Math.max(...p.density), rows = p.bands.map((b, j) => { const c = cellOf(p.sel, j), st = bstate(p.density, j), f = v => v === null ? '—' : v;
     const note = [c.r1 === 0 ? 'mean undefined (r1 = 0)' : '', c.r2 === 0 ? 'principal direction undefined (r2 = 0)' : '', { z: 'density reported 0.00', dim: 'below 1 % of peak density', zpk: 'no positive density in this record', ok: '', none: '' }[st]].filter(Boolean).join('; ');
-    return `<tr><td>${b.centre.toFixed(4)}</td><td>${f(c.a1)}</td><td>${f(c.a2)}</td><td>${f(c.r1)} (${c.r1 === null ? '—' : (c.r1 / 100).toFixed(2)})</td><td>${f(c.r2)} (${c.r2 === null ? '—' : (c.r2 / 100).toFixed(2)})</td><td>${c.sp ? sig(c.r1).toFixed(1) : '—'}</td><td>${p.density[j].toFixed(2)}</td><td>${note}</td></tr>`; }).join('');
-  return `<details class="sg-tablebox"><summary>Table: this record’s directional values</summary><table class="sg-table" id="swd-table"><thead><tr><th scope="col">Band centre (Hz)</th><th scope="col">alpha1 (°)</th><th scope="col">alpha2 (°)</th><th scope="col">r1 printed (×0.01)</th><th scope="col">r2 printed (×0.01)</th><th scope="col">Spread (°, computed)</th><th scope="col">Density (m²/Hz)</th><th scope="col">Notes</th></tr></thead><tbody>${rows}</tbody></table></details>`;
+    return `<tr><td>${b.centre.toFixed(4)}</td><td>${b.width.toFixed(3)}</td><td>${f(c.a1)}</td><td>${f(c.a2)}</td><td>${f(c.r1)} (${c.r1 === null ? '—' : (c.r1 / 100).toFixed(2)})</td><td>${f(c.r2)} (${c.r2 === null ? '—' : (c.r2 / 100).toFixed(2)})</td><td>${c.sp ? sig(c.r1).toFixed(1) : '—'}</td><td>${p.density[j].toFixed(2)}</td><td>${mx > 0 ? q(p.density[j] / mx * 100) : '—'}</td><td>${note}</td></tr>`; }).join('');
+  return `<details class="sg-tablebox"><summary>Table: this record’s directional values</summary><div id="swd-tw" role="region" aria-label="Directional values table (scrolls sideways)" tabindex="0" style="overflow-x:auto;max-width:100%"><table class="sg-table" id="swd-table"><thead><tr><th scope="col">Band centre (Hz)</th><th scope="col">Band width (Hz)</th><th scope="col">alpha1 (°)</th><th scope="col">alpha2 (°)</th><th scope="col">r1 printed (×0.01)</th><th scope="col">r2 printed (×0.01)</th><th scope="col">Spread (°, computed)</th><th scope="col">Density (m²/Hz)</th><th scope="col">Relative density (% of this record’s peak)</th><th scope="col">Notes</th></tr></thead><tbody>${rows}</tbody></table></div></details>`;
 }
 function about() {
   return `<details class="sg-about"><summary>About these directions</summary><ul>`
-    + `<li>NOAA NDBC publishes four directional values per band: mean direction (alpha1), principal direction (alpha2), r1 and r2, in degrees from true North, clockwise, the direction the waves come <b>from</b>. r1 and r2 are printed in hundredths and scaled by 0.01 here.</li>`
+    + `<li>NOAA NDBC publishes four directional values per band. Two are angles: mean direction (alpha1) and principal direction (alpha2), in degrees from true North, clockwise, the direction the waves come <b>from</b>. Two are dimensionless: r1 and r2 (0 to 1), how concentrated the directions are; NDBC prints them in hundredths and they are scaled by 0.01 here.</li>`
     + `<li>The spread is computed by Mother Earth from NDBC’s r1: √(2(1 − r1)), the circular width of Kuik et al. (1988). It describes how widely directions were spread, not how accurate the mean is, and it is not an interval holding a fixed share of the energy. It is close to an ordinary angular spread only when directions are narrowly grouped about one direction.</li>`
     + `<li>The spread is bounded by about 81°. At that limit the first directional resultant is zero; this can happen for evenly spread directions or for opposing wave systems. This number alone does not tell the distribution’s shape. A second wave train from another direction can widen it and shift the mean; instrument noise and buoy motion can also widen it.</li>`
     + `<li>Where r1 is reported as 0, the mean is undefined and no dot is drawn. Where r2 is reported as 0, the principal direction is undefined and its ring is withheld.</li>`

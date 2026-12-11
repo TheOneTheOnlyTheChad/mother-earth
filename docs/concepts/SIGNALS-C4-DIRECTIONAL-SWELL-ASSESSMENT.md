@@ -161,7 +161,7 @@ Totals: 392,020 B (1–4); 472,192 B (1–5); 538,676 B (1–6). Browser pane, `
 | Item | (a) four products | (b) alpha1 + r1 |
 |---|---|---|
 | Data file (digit-count estimate, unmeasured) | ≈ 207,000 B → target ≤ 215,000 B | ≈ 103,000 B → target ≤ 110,000 B |
-| Module `signals-swelldir.js` | ≤ 14,000 B | ≤ 13,000 B |
+| Module `signals-swelldir.js` | ≤ 14,000 B — **raised to ≤ 16,000 B uncompressed by Chad, 11 Dec 2026, after GPT's preview review** (others unchanged) | ≤ 13,000 B |
 | First use (module + data) | ≤ 229,000 B | ≤ 123,000 B |
 | `signals.js` integration delta (§6.4: bridge and parent repair), separate from the module | ≤ 1,500 B | ≤ 1,500 B |
 | `signals.html` static growth (panel markup, script tag, cache keys) | ≤ 3,500 B | ≤ 3,500 B |
