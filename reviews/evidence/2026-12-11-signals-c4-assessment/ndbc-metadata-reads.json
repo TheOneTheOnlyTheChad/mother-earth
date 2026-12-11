@@ -1,0 +1,77 @@
+{
+  "what": "SIGNALS C4 assessment: NDBC metadata reads only (HTTP HEAD and HTML directory/station pages). No data file body was downloaded.",
+  "who": "Claude, built-in browser pane (same-origin fetch from www.ndbc.noaa.gov pages), 11 Dec 2026",
+  "clock": "pane JavaScript Date(), UTC; SAST = UTC + 2 h",
+  "reads": [
+    {
+      "at_utc": "2026-12-11T10:32:08.138Z",
+      "method": "HEAD",
+      "note": "Paths recorded for section 3 on 1 Dec now 404 for October; realtime2 directional files exist but cover only the last 45 days (NDBC faq/rt_data_access.shtml), so 18-25 Oct is no longer in them (inference from NDBC's 45-day statement; not measured).",
+      "results": [
+        ["/data/swden/Oct/41025.txt", 404],
+        ["/data/swdir/Oct/41025.txt", 404],
+        ["/data/swdir2/Oct/41025.txt", 404],
+        ["/data/swr1/Oct/41025.txt", 404],
+        ["/data/swr2/Oct/41025.txt", 404],
+        ["/data/realtime2/41025.swdir", 200, "Last-Modified Fri, 11 Dec 2026 10:10:25 GMT"],
+        ["/data/realtime2/41025.swdir2", 200, "Last-Modified Fri, 11 Dec 2026 10:10:25 GMT"],
+        ["/data/realtime2/41025.swr1", 200, "Last-Modified Fri, 11 Dec 2026 10:10:26 GMT"],
+        ["/data/realtime2/41025.swr2", 200, "Last-Modified Fri, 11 Dec 2026 10:10:26 GMT"]
+      ]
+    },
+    {
+      "at_utc": "2026-12-11T10:32:2x (directory listings, GET of HTML index pages)",
+      "method": "GET directory index",
+      "results": {
+        "data/swden/Oct/": "41025a2026.txt.gz 2026-11-16 15:02 78K",
+        "data/swdir/Oct/": "41025a2026.txt.gz 2026-11-16 15:02 103K",
+        "data/swdir2/Oct/": "41025a2026.txt.gz 2026-11-16 15:02 106K",
+        "data/swr1/Oct/": "41025a2026.txt.gz 2026-11-16 15:02 85K",
+        "data/swr2/Oct/": "41025a2026.txt.gz 2026-11-16 15:02 89K"
+      }
+    },
+    {
+      "at_utc": "2026-12-11T10:32:25.747Z",
+      "method": "HEAD",
+      "results": [
+        {"path": "/data/swden/Oct/41025a2026.txt.gz", "status": 200, "content_length": 80172, "last_modified": "Mon, 16 Nov 2026 15:02:15 GMT", "etag": "\"1392c-66066103e58cc\"", "content_type": "application/x-gzip"},
+        {"path": "/data/swdir/Oct/41025a2026.txt.gz", "status": 200, "content_length": 105555, "last_modified": "Mon, 16 Nov 2026 15:02:16 GMT", "etag": "\"19c53-66066104c46f7\"", "content_type": "application/x-gzip"},
+        {"path": "/data/swdir2/Oct/41025a2026.txt.gz", "status": 200, "content_length": 108560, "last_modified": "Mon, 16 Nov 2026 15:02:17 GMT", "etag": "\"1a810-66066105a3522\"", "content_type": "application/x-gzip"},
+        {"path": "/data/swr1/Oct/41025a2026.txt.gz", "status": 200, "content_length": 86566, "last_modified": "Mon, 16 Nov 2026 15:02:18 GMT", "etag": "\"15226-6606610688cc3\"", "content_type": "application/x-gzip"},
+        {"path": "/data/swr2/Oct/41025a2026.txt.gz", "status": 200, "content_length": 91339, "last_modified": "Mon, 16 Nov 2026 15:02:19 GMT", "etag": "\"164cb-66066107686a5\"", "content_type": "application/x-gzip"}
+      ]
+    },
+    {
+      "at_utc": "2026-12-11T10:33:20.531Z",
+      "method": "page read",
+      "url": "https://www.weather.gov/disclaimer",
+      "result": "NWS public-domain paragraph unchanged from the text quoted in REGISTER's section 3 entry (read 1 Dec 2026)."
+    },
+    {
+      "at_utc": "2026-12-11T10:33:55.041Z",
+      "method": "HEAD",
+      "results": [
+        {"path": "/data/stdmet/Oct/41025a2026.txt.gz", "status": 200, "content_length": 66484, "last_modified": "Mon, 16 Nov 2026 15:47:57 GMT", "etag": "\"103b4-66066b3af2e72\""}
+      ]
+    },
+    {
+      "at_utc": "2026-12-11T10:34:12.695Z",
+      "method": "HEAD",
+      "note": "November (the newest QC month) is now served at the plain path. ETag first part = uncompressed size in hex (Apache size-mtime form): all five spectral products are 483,362 B.",
+      "results": [
+        {"path": "/data/swden/Nov/41025.txt", "last_modified": "Wed, 09 Dec 2026 16:12:33 GMT", "etag": "\"76022-66235b9f9dd3e-gzip\"", "size_from_etag": 483362},
+        {"path": "/data/swdir/Nov/41025.txt", "last_modified": "Wed, 09 Dec 2026 16:12:34 GMT", "etag": "\"76022-66235ba07275b-gzip\"", "size_from_etag": 483362},
+        {"path": "/data/swdir2/Nov/41025.txt", "last_modified": "Wed, 09 Dec 2026 16:12:34 GMT", "etag": "\"76022-66235ba147178-gzip\"", "size_from_etag": 483362},
+        {"path": "/data/swr1/Nov/41025.txt", "last_modified": "Wed, 09 Dec 2026 16:12:35 GMT", "etag": "\"76022-66235ba21c365-gzip\"", "size_from_etag": 483362},
+        {"path": "/data/swr2/Nov/41025.txt", "last_modified": "Wed, 09 Dec 2026 16:12:36 GMT", "etag": "\"76022-66235ba2f4049-gzip\"", "size_from_etag": 483362},
+        {"path": "/data/stdmet/Nov/41025.txt", "last_modified": "Wed, 09 Dec 2026 18:20:37 GMT", "etag": "\"5c747-6623783f76e59-gzip\"", "size_from_etag": 378695}
+      ]
+    },
+    {
+      "method": "page read",
+      "url": "https://www.ndbc.noaa.gov/station_history.php?station=41025",
+      "result": "Quality controlled data for 2026 lists alpha1, alpha2, r1, r2 Jan-Nov; Jan-Oct link to download_data.php?filename=41025<m>2026.txt.gz&dir=data/<type>/<Mon>/ (October = 41025a2026.txt.gz); Nov links to /data/<type>/Nov/41025.txt. Historical yearly directional files exist for 2012-2025."
+    }
+  ],
+  "provenance_link_to_section3": "Retained section 3 file ndbc-41025-swden-2026-10-qc.txt (512,772 B, sha256 c540e00c...9563) was served on 1 Dec with ETag \"7d304-66066103e58cc-gzip\" and Last-Modified 16 Nov 2026 15:02:15 GMT. Today's data/swden/Oct/41025a2026.txt.gz carries ETag \"1392c-66066103e58cc\" and the same Last-Modified: the same mtime part, and 0x7d304 = 512,772. Inference: the same object, then served uncompressed at the plain path while October was the newest month. To be proven by decompressing the .gz at acquisition (D1 check)."
+}
