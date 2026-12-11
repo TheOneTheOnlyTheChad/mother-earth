@@ -258,6 +258,9 @@ addEventListener('pagehide',()=>{stop('when you left');g++;clear();busy=false;b.
         </fieldset>
         <svg id="sw-spec" class="sg-spec" role="img" aria-labelledby="sw-spec-t"><title id="sw-spec-t">Spectrum of the selected record</title></svg>
         <p class="dim" id="sw-specnote"></p>
+        <div class="sg-load" id="swd-load"><button type="button" id="swd-open" disabled>Show wave directions for this record (one more file, about 193 KB)</button>
+        <p class="sg-status" id="swd-status" role="status" aria-live="polite">Available once the observation above is loaded.</p></div>
+        <div id="swd-view" hidden></div>
         <details class="sg-tablebox" id="sw-tablebox">
           <summary>Table: the selected record’s 46 values</summary>
           <table class="sg-table" id="sw-table"><caption id="sw-caption"></caption>
@@ -679,7 +682,18 @@ addEventListener('pagehide',()=>{stop('when you left');g++;clear();busy=false;b.
     <p class="dim">Credit: this research has made use of data or software obtained from the Gravitational Wave Open Science Center (gwosc.org), a service of the LIGO Scientific Collaboration, the Virgo Collaboration, and KAGRA. Data: GWOSC strain release for GWTC-1, doi:10.7935/82H3-HH23, licence CC BY 4.0; model: Abbott et al. 2016, Physical Review Letters 116, 061102, Figure 1. Processed by Mother Earth. <a href="sources.html#signals-gw">Sources &amp; Details</a></p>
   </section>
 </main>
-<script src="signals.js?v=202612311000"></script>
+<script src="signals.js?v=202612111800"></script>
+<script>(()=>{const $=i=>document.getElementById(i),b=$('swd-open'),st=$('swd-status'),B=window.__swellBridge,M=()=>window.__sgSwellDir,L=b.textContent;let g=0,s=null,tm=0;
+const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}},rd=()=>B.snapshot().state==='ready';
+const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=!rd();b.textContent='Try again';st.textContent='Couldn’t load the directions ('+w+').'};
+const par=(t,n)=>{if(M())return;if(n.state!=='ready'){if(s){g++;drop();b.textContent=L}b.disabled=true;st.textContent='Available once the observation above is loaded.'}else if(!s){b.disabled=false;if(b.textContent===L)st.textContent='Not loaded. Nothing is fetched until you ask.'}};
+par('init',B.on(par));
+b.addEventListener('click',()=>{const t0=performance.now();if(M()){M().open(t0);return}if(s||!rd())return;const k=++g;b.disabled=true;st.textContent='Loading…';
+s=document.createElement('script');s.src='signals-swelldir.js?v=202612111800';s.integrity='sha384-7oCpZk6RnMg8Cjo3nuLAo6+B0xsRRpuzIwm/b1SZxz7o9QQGQsON77RPnlgkyXzl';
+tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
+s.onload=()=>{if(k!==g)return;drop();if(!M())return f(k,'its code is not usable');M().open(t0)};
+s.onerror=()=>f(k,'code not fetched or not matching');document.body.appendChild(s)});
+addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=!rd();b.textContent=L;st.textContent='Stopped when you left the page. Nothing was loaded.'})})();</script>
 <script>(()=>{const b=document.getElementById('sd-open'),st=document.getElementById('sd-status');let g=0;
 b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSound){window.__sgSound.open(t0);return}const k=++g;
 b.disabled=true;st.textContent='Loading…';const s=document.createElement('script');s.src='signals-sound.js?v=202612011600';s.integrity='sha384-xqDhq0s5UBCzM9FwbRTYuPALp3eS5Vn4Whwksk72RCJZc6BipanU3uHGV31HAsIC';

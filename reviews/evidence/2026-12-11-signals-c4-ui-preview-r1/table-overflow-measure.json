@@ -1,0 +1,26 @@
+{
+ "reviewed c5785e0c @390px": {
+  "pageBefore": 390,
+  "pageAfter": 475,
+  "tableRight": 475,
+  "viewport": 390
+ },
+ "reviewed c5785e0c @320px": {
+  "pageBefore": 320,
+  "pageAfter": 475,
+  "tableRight": 475,
+  "viewport": 320
+ },
+ "r1 @390px": {
+  "pageBefore": 390,
+  "pageAfter": 390,
+  "tableRight": 579,
+  "viewport": 390
+ },
+ "r1 @320px": {
+  "pageBefore": 320,
+  "pageAfter": 320,
+  "tableRight": 579,
+  "viewport": 320
+ }
+}

@@ -1,0 +1,3 @@
+measured: {"data":192506,"module":15222,"first":207728,"sjs":1423,"html":1871} targets: {"data":215000,"module":14000,"first":229000,"sjs":1500,"html":3500}
+FAIL 0h module within its provisional target (14000 B) [budget check: an overrun is reported, not hidden] 15222
+signals-swelldir-ui: 72 passed, 1 failed

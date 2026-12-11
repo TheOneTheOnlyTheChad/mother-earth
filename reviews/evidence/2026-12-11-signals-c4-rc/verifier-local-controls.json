@@ -1,0 +1,30 @@
+{
+ "clean": {
+  "manifest_ok": true,
+  "checked": 175,
+  "ok": 175,
+  "bad": []
+ },
+ "tampered-module": {
+  "manifest_ok": true,
+  "checked": 175,
+  "ok": 174,
+  "bad": [
+   "signals-swelldir.js"
+  ]
+ },
+ "tampered-json": {
+  "manifest_ok": true,
+  "checked": 175,
+  "ok": 174,
+  "bad": [
+   "assets/signals/swelldir/ndbc41025-2026-10-18_24-DIR-R1.json"
+  ]
+ },
+ "tampered-manifest": {
+  "manifest_ok": false,
+  "checked": 175,
+  "ok": 175,
+  "bad": []
+ }
+}
