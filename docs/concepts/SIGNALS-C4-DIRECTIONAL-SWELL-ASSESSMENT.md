@@ -269,6 +269,8 @@ These are targets, not measured feasibility. If the bytes show a higher precisio
 24. T20 Existing suites: `signals-ui` (all current §3 checks and BREAK controls still apply), `signals-nav`, `smoke-fixes`, `signals-bandplan-ui` (C13 coexistence); historical gates unchanged unless one measures `signals.js`/`signals.html` against a fixed base, in which case its treatment is named explicitly with the reason, without weakening current functional checks. New checks shown to fail on main's head; carried failures disclosed; caps measured; served comparison against the C13 173-path manifest shows only the expected added/changed paths (`signals.js`, `signals.html`, sources page, new module and data).
 
 ## 10. Decisions for Chad (not final; after GPT's recheck)
+**Recorded 11 Dec 2026 (after GPT's R3 closure PASS):** Chad accepted GPT's recommendations for D1–D14, "with D3/D6 remaining conditional on full primary-paper reading", and gave the go for the six-file acquisition. Results and the reading outcome: `docs/concepts/SIGNALS-C4-ACQUISITION-AND-READING-RESULTS.md`. This record leaves the assessment text otherwise unchanged (rev 3).
+
 Claude's recommendations, aligned with GPT's review of rev 1 and recheck of rev 2. None of these authorises acquisition; the download go is separate. **Sequence:** D3 and D6 cannot be finalised, and no spread build can be authorised, until the primary papers have been read in full (§3.5 gate); the other decisions and a separately authorised acquisition can proceed independently whenever Chad chooses.
 | # | Decision | Options | Recommended |
 |---|---|---|---|
