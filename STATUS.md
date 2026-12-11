@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 11 Dec 2026
 
+## 11 Dec (see commit time) — **Animals: NOAA SEFSC's second reply on bottlenose dolphin telemetry filed for later** (records only; 0/173 served paths changed)
+- **Relayed by Chad** (11 Dec, ~18:25 SAST) with "file it for animals for later"; also sent to GPT. Reply from Jenny Litz (NOAA SEFSC): the InPort 26479 historical data are not yet compiled into a public access site; she suggests public Gulf telemetry from the Deepwater Horizon injury assessment (sperm whales and bottlenose dolphins) in NOAA DIVER, filterable by Tag ID. Chad's answer of 23 Nov (Gulf welcome; one to three completed tracks; labelled historical journeys; personal research control centre, not for public use) is quoted in the thread.
+- **Recorded:** `docs/research/animals-source-audit/ENQUIRIES-ANIMALS.md` rev 12 (factual summary; addresses and other recipients left out); START-HERE §6.4 Animals row. Full thread private on the Mac: `research/animals-correspondence/2026-12-11-noaa-sefsc/` (sha256 `c09f7b05…f5df2`).
+- **Not access or permission.** No DIVER visit, download, reply or follow-up. A DIVER source audit starts only on Chad's go; the Animals thread stays on standby. SIGNALS C4 preview (branch `signals-c4-ui`) unaffected.
+
 ## 11 Dec (see commit time) — **Workflow v1.3: bounded cleanup** (records only; 0/173 served paths changed)
 - **Chad's instruction (11 Dec, new thread after the C13 hand-over):** add the cleanup lesson to the standing close-out template.
 - **Practice 13** in `docs/workflow/MOTHER-EARTH-WORKFLOW.md` (v1.3): clean only identified project scratch paths (named, never a wildcard sweep of `/tmp` or shared directories); preserve environment tooling including `/tmp/code-sign`; probe only scoped cleanup folders (never GPT's folder or `~/mother-earth`). Lesson from the C3 and C13 close-outs.
