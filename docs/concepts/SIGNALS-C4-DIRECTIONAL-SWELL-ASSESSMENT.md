@@ -1,10 +1,20 @@
-# SIGNALS C4: §3 directional wave spectra for buoy 41025 — bounded assessment and proposal (rev 2)
+# SIGNALS C4: §3 directional wave spectra for buoy 41025 — bounded assessment and proposal (rev 3)
 
-11 Dec 2026 · Claude · branch `signals-c4-assessment` (rev 1 at `718e0e6c`, from main `74c07b56`) · docs only. **Nothing downloaded, built, merged or deployed; no provider contact.** Times SAST. For GPT's focused recheck; the decisions (§10) are Chad's and are not final.
+11 Dec 2026 · Claude · branch `signals-c4-assessment` (rev 1 at `718e0e6c`, rev 2 at `6caecbae`, from main `74c07b56`) · docs only. **Nothing downloaded, built, merged or deployed; no provider contact.** Times SAST. For GPT's focused closure of R3; the decisions (§10) are Chad's and are not final.
 
-Inputs: master spec rev 1 §3; completion plan C4; the released §3 (`signals.html#swell`, `signals.js`, `phase1/signals/build_swell.py`, `assets/signals/swell/`, REGISTER §3); step-1 assessment rev 2; NDBC documentation read in full on 11 Dec (§2). Evidence: `reviews/evidence/2026-12-11-signals-c4-assessment/ndbc-metadata-reads.json` (Claude's metadata reads) and GPT's review `reviews/2026-12-11-signals-c4-assessment-review-gpt.md` with `reviews/evidence/2026-12-11-signals-c4-assessment-review-gpt/` (filed unchanged).
+Inputs: master spec rev 1 §3; completion plan C4; the released §3 (`signals.html#swell`, `signals.js`, `phase1/signals/build_swell.py`, `assets/signals/swell/`, REGISTER §3); step-1 assessment rev 2; NDBC documentation read in full on 11 Dec (§2). Evidence: `reviews/evidence/2026-12-11-signals-c4-assessment/ndbc-metadata-reads.json` (Claude's metadata reads) GPT's review `reviews/2026-12-11-signals-c4-assessment-review-gpt.md` with `reviews/evidence/2026-12-11-signals-c4-assessment-review-gpt/`, and GPT's rev 2 recheck `reviews/2026-12-11-signals-c4-assessment-r2-recheck-gpt.md` with `reviews/evidence/2026-12-11-signals-c4-assessment-r2-recheck-gpt/` (both filed unchanged).
 
-## 0. Response to GPT's review (REVISE R1–R4)
+## 0. Response to GPT's reviews
+### 0.1 Rev 3: GPT's rev 2 recheck (R1, R2, R4 PASS; R3 REVISE)
+| Finding | Where | Change |
+|---|---|---|
+| R3.1 parent pagehide recovery | §6.4 "Parent repair" | The released `pagehide` handler aborts an in-flight §3 load but leaves `state: 'loading'`, the button disabled and "Loading…" (GPT's control `parent-pagehide-check.cjs`, rerun by Claude on 11 Dec with the same result). Rev 3 adds a **narrow parent repair** to the allowed `signals.js` edits: retire and abort, clear the deadline timer and partial view, return to the recoverable `idle` state, restore a working button and a truthful status, then notify the child. It is a behaviour change to §3, not event emission only, and it counts in the integration budget (unchanged target). |
+| R3.2 snapshot outside ready | §6.4 "Snapshot shape" | `snapshot()` has a defined shape in every parent state, with null/empty fields when §3 has no data and no access to absent `S.data`; notifications and snapshots share one generation and state; a child started while §3 is already ready reads the initial snapshot on subscription. |
+| R3.3 tests | §9 T21–T24 | Parent loading → pagehide → restore → parent retry → child load; stale body/hash/catch/timer completions of the old load cannot touch the retried parent or child; non-ready snapshots; initial subscription. Ready-parent/ready-child restoration kept as its separately stated policy. |
+| Mean-mark wording | §5.2 | Valid alpha1 is drawn when r1 is positive **or missing**; only r1 printed as exactly 0 suppresses the mean (aligns §5.2 with §3.5 and T7). |
+| Decision sequence | §10, §11 | D3/D6 cannot be finalised, nor a spread build authorised, before the primary-paper reading; other decisions and a separately authorised acquisition can proceed independently when Chad chooses. |
+
+### 0.2 Rev 2: GPT's review of rev 1 (REVISE R1–R4)
 | Finding | Where | Change |
 |---|---|---|
 | R1 validation and scaling | §3.3, §3.4, §6.2, §9 T1–T5 | The `99.0`-refused control is withdrawn: 99, 99.0, 0 and the range ends are legitimate. Missing = only the documented product-specific spelling, recorded exactly at acquisition. Scaling is applied once, from the pinned product identity and NDBC's documented units, never inferred from the value distribution; proven with fixtures (85 → 0.85, 99 → 0.99) and a wrong-scale mutation. Storage precision is decided from the bytes (lossless scaled integers with an explicit scale). Per-product nulls: a missing r1 withholds the spread only; a missing alpha2/r2 never removes a valid alpha1. |
@@ -94,7 +104,7 @@ Inputs: master spec rev 1 §3; completion plan C4; the released §3 (`signals.ht
 ### 5.2 The direction panel (D3, D5, D6, D8)
 - **x:** frequency, using exactly §3's band edges and §3's axis choice; on the period axis the geometry is reversed exactly as §3 draws it (labels only; no density transform).
 - **y:** direction "coming from", fixed 0–360° with N/E/S/W gridlines.
-- **Mean direction (alpha1):** a point per band where r1 > 0 (§3.5).
+- **Mean direction (alpha1):** a point per band with a valid alpha1 when r1 is positive **or missing** (missing r1 withholds only the spread). Only r1 printed as exactly 0 suppresses the mean mark (§3.5, D14).
 - **Spread (σ1, conditional on the gate):** a vertical bar, **drawn wrapped** across 0/360 as two segments; its legend says "width of the direction spread (not an error bar)".
 - **Principal direction (alpha2):** hollow mark behind a checkbox, off by default.
 - **Dimming (D5):** a band is faded when its §3 density is below 1 % of the highest density in that record. This is **an editorial display rule chosen for legibility, not a validated noise or accuracy cut-off**. Separate states, each with its own mark and table text: *missing* (no value printed), *reported 0.00 density*, *below 1 % of peak density*, *normal*. If a record's peak density is 0.00 (no positive value), relative density is undefined: no dimming is computed, every band shows "no positive density in this record", and no division occurs.
@@ -150,7 +160,7 @@ Totals: 392,020 B (1–4); 472,192 B (1–5); 538,676 B (1–6). Browser pane, `
 | Data file (digit-count estimate, unmeasured) | ≈ 207,000 B → target ≤ 215,000 B | ≈ 103,000 B → target ≤ 110,000 B |
 | Module `signals-swelldir.js` | ≤ 14,000 B | ≤ 13,000 B |
 | First use (module + data) | ≤ 229,000 B | ≤ 123,000 B |
-| `signals.js` integration delta (§6.4), separate from the module | ≤ 1,500 B | ≤ 1,500 B |
+| `signals.js` integration delta (§6.4: bridge and parent repair), separate from the module | ≤ 1,500 B | ≤ 1,500 B |
 | `signals.html` static growth (panel markup, script tag, cache keys) | ≤ 3,500 B | ≤ 3,500 B |
 | Child deadline | 15 s over all steps | same |
 
@@ -159,18 +169,26 @@ These are targets, not measured feasibility. If the bytes show a higher precisio
 ### 6.4 Integration contract with the released §3 (R3)
 **Current state (read 11 Dec):** `signals.js` keeps data, selection and axis in a private `S`; `window.__signals` exposes only `state`, `why`, `sel`, `draws` and `data.nslots` for tests; there is no event, no density, frequency or axis snapshot. So C4 needs a small change to `signals.js`. **The released `signals.js` will not be byte-identical after C4**; its delta is budgeted and measured separately (§6.3) and its served path counts as changed.
 
-**Proposed bridge (the only `signals.js` changes):**
+**Proposed bridge and parent repair (the only `signals.js` changes):**
 - A new frozen global `window.__swellBridge` with:
   - `snapshot()` → a frozen copy: `{ generation, state, source: { id, sha256 }, nslots, slot0, step_min, bands: [{ centre, width }…46], sel, axis, density: frozen copy of the selected row or null }`;
   - `on(fn)` / `off(fn)` for change notifications.
 - `generation` = §3's load token at commit; it changes on every new load, failure or withdrawal.
 - **Notification points**, each calling one internal `notify(type)`: load commit (`ready`), `fail()` (`failed`), `clearView()` and the pagehide abort (`cleared`), `select()` (`selection`), the axis radio change (`axis`). Listeners run after §3's own drawing, inside try/catch, so a child error can never break §3.
-- Nothing else in `signals.js` changes; existing `__signals` stays as is (its tests unchanged). No DOM scraping, no MutationObserver, no polling of test globals.
+- **Snapshot shape (every parent state).** `snapshot()` never reads absent `S.data`:
+  - `generation`, `state` (`idle` | `loading` | `ready` | `failed`), `axis` (`'f'` | `'T'`, always defined): always present;
+  - `source`, `slot0`, `step_min`, `bands`: `null` unless `state === 'ready'`;
+  - `nslots`: `0` unless ready; `sel`: `null` unless ready;
+  - `density`: a frozen copy of the selected row when ready and the slot has a record; `null` when ready and the slot is the missing half-hour, and `null` when not ready.
+  - Snapshot and notification agree: each notification carries `{ type, generation, state }` equal to what `snapshot()` returns at that moment (the snapshot is taken after §3's own state change and drawing).
+- **Initial snapshot on subscription.** `on(fn)` returns the current snapshot synchronously, so a child started while §3 is already ready begins from it rather than waiting for a future `ready`.
+- **Parent repair (pagehide during an in-flight §3 load).** The released handler `addEventListener('pagehide', () => { if (S.ctl) { S.token++; S.ctl.abort(); S.ctl = null; } })` leaves §3 stuck in `loading` after a restore. Replaced by: if a §3 load is in flight → retire its token (`S.token++`), abort its fetch, clear its deadline timer (the stale-token guard already makes a late timer harmless; clearing it is belt and braces), `clearView()` (no partial observation), `S.state = 'idle'`, `S.why = ''`, button visible, enabled and labelled "Show the observation (one file, about 80 KB)", status "Loading stopped when you left the page. Nothing is shown; you can load it again." Then `notify('cleared')` with the new generation. A §3 that is already `ready`, `idle` or `failed` is unchanged by pagehide (the ready-restore policy below stays as stated).
+- Nothing else in `signals.js` changes; existing `__signals` stays as is (its tests unchanged). No DOM scraping, no MutationObserver, no polling of test globals. The parent repair is a change to §3's released behaviour and is reviewed as such; if the measured `signals.js` delta exceeds the target, the overrun is reported, not solved by widening scope.
 
 **States:**
 | Parent (§3) | Meaning for the child |
 |---|---|
-| not loaded / loading | child button disabled |
+| idle (not loaded, or recovered after pagehide) / loading | child button disabled |
 | ready | child may load; selected record may be the missing half-hour (child shows "no record for this half-hour") |
 | failed / cleared | child retires immediately |
 
@@ -188,7 +206,7 @@ These are targets, not measured feasibility. If the bytes show a higher precisio
 - **Current selection at commit:** the child reads `snapshot()` at commit and on each event; it never draws from values captured at start. A selection or axis change during loading resolves to the snapshot at commit.
 - **Parent withdrawal:** on `failed`/`cleared` or a new generation, the child aborts any fetch, clears its panel and observations, and returns to idle; stale observations never remain beside a failed §3.
 - **Child failure:** shows its own message and Try again; §3 unaffected (no shared state, no thrown errors across the bridge).
-- **Pagehide / return:** pagehide aborts an in-flight child load (→ idle, retry available). A page restored from back-forward cache keeps a ready child only if the parent generation still matches; otherwise it retires.
+- **Pagehide / return:** pagehide aborts an in-flight child load (→ idle, retry available). If §3 was itself loading, the parent repair runs first and the child retires on its `cleared` notification. A page restored from back-forward cache keeps a ready child only if §3 was ready and the parent generation still matches; otherwise it retires. After a restore, §3's own button works (parent repair), and once §3 is ready again the child can load.
 - **Later updates:** each redraw after `selection`/`axis`/resize is guarded; an error moves the child to failed without touching §3.
 - **Single load:** repeated clicks while loading are ignored; the module file is requested once per page.
 
@@ -244,10 +262,14 @@ These are targets, not measured feasibility. If the bytes show a higher precisio
 17. T17 Check 2 failure path: a deliberately altered density copy produces the "differs" report and no rebuild of §3.
 18. T18 Label policy: a DWA-style or rounded header stops with a report; no nearest matching.
 19. T19 Cross-check maths: 359° vs 1° → 2°; ties and zero-peak records excluded and counted.
-20. T20 Existing suites: `signals-ui` (all current §3 checks and BREAK controls still apply), `signals-nav`, `smoke-fixes`, `signals-bandplan-ui` (C13 coexistence); historical gates unchanged unless one measures `signals.js`/`signals.html` against a fixed base, in which case its treatment is named explicitly with the reason, without weakening current functional checks. New checks shown to fail on main's head; carried failures disclosed; caps measured; served comparison against the C13 173-path manifest shows only the expected added/changed paths (`signals.js`, `signals.html`, sources page, new module and data).
+20. T21 **Parent recovery:** §3 loading (held response) → pagehide → restore (`pageshow`, persisted) → §3 shows `idle`, the button enabled with its label, the truthful status, no partial view → §3 retry succeeds to `ready` → the child loads to `ready`. Then the old load's late body, hash, parse, catch and deadline timer are released: none of them changes §3 or the child (states, generation, drawn content and status unchanged). Proven to fail on main's released handler (stuck `loading`).
+21. T22 **Ready restore policy:** §3 ready and child ready → pagehide → restore → both still ready with the same generation; §3 ready and child loading → pagehide → restore → §3 ready, child idle with a working retry.
+22. T23 **Non-ready snapshots:** in `idle`, `loading` and `failed`, `snapshot()` returns the null/empty shape above without throwing; with §3 ready on the missing half-hour, `density` is `null` and `sel` is the slot; each notification's `{generation, state}` equals the snapshot taken in the listener.
+23. T24 **Initial subscription:** `on(fn)` while §3 is ready returns the current ready snapshot; a child started then draws without any further event; `off(fn)` stops notifications.
+24. T20 Existing suites: `signals-ui` (all current §3 checks and BREAK controls still apply), `signals-nav`, `smoke-fixes`, `signals-bandplan-ui` (C13 coexistence); historical gates unchanged unless one measures `signals.js`/`signals.html` against a fixed base, in which case its treatment is named explicitly with the reason, without weakening current functional checks. New checks shown to fail on main's head; carried failures disclosed; caps measured; served comparison against the C13 173-path manifest shows only the expected added/changed paths (`signals.js`, `signals.html`, sources page, new module and data).
 
 ## 10. Decisions for Chad (not final; after GPT's recheck)
-Claude's recommendations, aligned with GPT's review of rev 1. None of these authorises acquisition; the download go is separate.
+Claude's recommendations, aligned with GPT's review of rev 1 and recheck of rev 2. None of these authorises acquisition; the download go is separate. **Sequence:** D3 and D6 cannot be finalised, and no spread build can be authorised, until the primary papers have been read in full (§3.5 gate); the other decisions and a separately authorised acquisition can proceed independently whenever Chad chooses.
 | # | Decision | Options | Recommended |
 |---|---|---|---|
 | D1 | Acquisition | (a) four directional files + density provenance file (472,192 B); (b) the four only (392,020 B) | **(a)**, conditional on the checks in §6.1 |
@@ -266,8 +288,8 @@ Claude's recommendations, aligned with GPT's review of rev 1. None of these auth
 | D14 | Near-zero r1 | (a) only r1 printed as exactly 0 suppresses the mean mark; (b) an editorial threshold | **(a)**: no invented threshold |
 
 ## 11. Records and served-path check
-- This revision changes only this document, files GPT's review and evidence unchanged (sha256 equal to GPT's originals), and updates the plan and checklist C4 lines; **0/173 served paths changed** (checked before push).
-- Next, each on Chad's word: GPT's focused recheck → Chad's D1–D14 → a separate, announced download go at the Mac → acquisition checks reported → full-paper reading for the spread → branch preview go.
+- Rev 3 changes only this document, files GPT's rev 2 recheck and evidence unchanged (sha256 equal to GPT's originals), and updates the plan and checklist C4 lines; **0/173 served paths changed** (checked before push).
+- Next, each on Chad's word and in any order he chooses where independent: GPT's focused closure of R3 → Chad's decisions (D3/D6 only after the full-paper reading) → a separate, announced download go at the Mac → acquisition checks reported → branch preview go (a spread build only after the reading gate is met).
 
 ## 12. Sources
 - NOAA NDBC: `faq/measdes.shtml`, `faq/wavespectra.shtml`, `faq/wave.shtml`, `faq/dwa.shtml`, `faq/rsa.shtml`, `faq/rt_data_access.shtml`, `faq/acq.shtml`, `station_page.php?station=41025`, `station_history.php?station=41025`, `data/{swden,swdir,swdir2,swr1,swr2,stdmet}/Oct/` (read 11 Dec 2026).
@@ -275,5 +297,6 @@ Claude's recommendations, aligned with GPT's review of rev 1. None of these auth
 - Discovery only, to be read in full before D3/D6: Kuik, van Vledder & Holthuijsen (1988), J. Phys. Oceanogr. 18(7), 1020–1034, doi:10.1175/1520-0485(1988)018<1020:AMFTRA>2.0.CO;2; Ewans (1998), J. Phys. Oceanogr. 28 (March 1998); Earle, Steele & Wang (1999), Ocean Engineering 26(12), 1421–1434 (cited by NDBC); McAllister et al. (2021), J. Ocean Eng. Mar. Energy, doi:10.1007/s40722-021-00218-7.
 
 ## Revisions
+- **rev 3** (11 Dec 2026): answers GPT's rev 2 recheck (R1, R2, R4 PASS; R3 REVISE): parent pagehide recovery added to the allowed `signals.js` edits, snapshot shape in every state, initial snapshot on subscription, tests T21–T24; mean-mark rule aligned (§5.2); decision-sequence wording (§10, §11). Primary-paper gate, provisional budgets and all other scope unchanged.
 - **rev 2** (11 Dec 2026): answers GPT's review of rev 1 (direction and conditional feasibility supported; REVISE R1–R4): validation and scaling rules (R1); spread, zero-resultant, principal-direction and relative-density wording, energy share removed (R2); `signals.js` bridge, state tables and fault tests (R3); hypotheses kept as hypotheses, label alignment, internal cross-check definition (R4); D14 added. Reading gate and provisional size targets retained.
 - **rev 1** (11 Dec 2026): first assessment, on Chad's go of 11 Dec.
