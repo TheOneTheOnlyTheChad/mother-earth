@@ -1,0 +1,10 @@
+BREAK applied (pattern found): merged-imt900
+measured: module 19983 B; signals.html growth 1782 B; sources.html growth 856 B (against c1d4fae)
+FAIL 2j all 21 application records, with kind and geometry [["Medium-wave (AM) broadcasting","application","535.5 kHz–1.6065 MHz","Medium Wave Sound Broadcasting (535.5 -1606.5 kHz)","Gazette 55046, PDF p.43 / printed p.43 / gazette p.618"],["FM broadcasting","application","87.5–108 MHz","FM Sound Broadcasting (87.5-108 MHz)","Gazette 55046, PDF p.94 / printed p.92 / gazette p.669; PDF p.95 / printed p.93 / gazette p.670"],["Aircraft landing guidance (ILS localiser)","application","108–112 MHz","ILS localiser (108-112 MHz)","Gazette 55046, PDF p.95 / pr
+FAIL 3b@320 every drawn edge within 0.5 px of the independent log position (worst 1.559 px); carets only where true width < 2 px ["900 MHz mobile phones (IMT900) app hi","900 MHz mobile phones (IMT900) app lo"]
+FAIL 3c@320 IMT900 drawn as two segments with the 915–925 MHz gap [[241.6538129742183,2.7205074335954578],[241.6538129742183,2.7205074335954578]]
+FAIL 3b@390 every drawn edge within 0.5 px of the independent log position (worst 1.961 px); carets only where true width < 2 px ["900 MHz mobile phones (IMT900) app hi","900 MHz mobile phones (IMT900) app lo"]
+FAIL 3c@390 IMT900 drawn as two segments with the 915–925 MHz gap [[301.78530896023034,3.420638023123729],[301.78530896023034,3.420638023123729]]
+FAIL 3b@1280 every drawn edge within 0.5 px of the independent log position (worst 6.604 px); carets only where true width < 2 px ["900 MHz mobile phones (IMT900) app hi","900 MHz mobile phones (IMT900) app lo"]
+FAIL 3c@1280 IMT900 drawn as two segments with the 915–925 MHz gap [[997.5926196555127,11.522149130522052],[997.5926196555127,11.522149130522052]]
+signals-bandplan-ui: 73 passed, 7 failed

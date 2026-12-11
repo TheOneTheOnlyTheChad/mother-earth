@@ -1,0 +1,5 @@
+BREAK applied (pattern found): no-postdraw-check
+measured: module 19974 B; signals.html growth 1782 B; sources.html growth 856 B (against c1d4fae)
+FAIL 4k R1: a deadline crossed inside drawing (after the pre-reveal check) fails: nothing shown, Retry offered {"n":1,"h":false,"t":"Shown: selected allocations from the plan. Not measurements.","b":"Show the band chart (code only, about 20 KB)"}
+FAIL 4k2 Retry after that shows exactly one chart 
+signals-bandplan-ui: 78 passed, 2 failed

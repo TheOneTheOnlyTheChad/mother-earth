@@ -1,0 +1,5 @@
+BREAK applied (pattern found): unguarded-redraw
+measured: module 19979 B; signals.html growth 1782 B; sources.html growth 856 B (against c1d4fae)
+FAIL 4n R2: an error in a later redraw withdraws C13’s view, names it and offers Try again; the radio view is untouched [{"h":false,"t":"Shown: selected allocations from the plan. Not measurements.","b":"Show the band chart (code only, about 20 KB)","ra":6},["redraw failed"]]
+FAIL 4n2 Retry after a redraw failure shows exactly one chart 
+signals-bandplan-ui: 78 passed, 2 failed

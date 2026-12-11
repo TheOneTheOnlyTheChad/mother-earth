@@ -1,0 +1,5 @@
+BREAK applied (pattern found): qualification-removed
+measured: module 19458 B; signals.html growth 1782 B; sources.html growth 856 B (against c1d4fae)
+FAIL 1b Open button states the real code size "Show the band chart (code only, about 20 KB)"
+FAIL 2d headline qualification present verbatim 
+signals-bandplan-ui: 62 passed, 2 failed

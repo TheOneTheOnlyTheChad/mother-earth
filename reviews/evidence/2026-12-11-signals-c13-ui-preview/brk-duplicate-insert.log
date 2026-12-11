@@ -1,0 +1,5 @@
+BREAK applied (pattern found): duplicate-insert
+measured: module 19469 B; signals.html growth 1782 B; sources.html growth 856 B (against c1d4fae)
+FAIL 1b Open button states the real code size "Show the band chart (code only, about 20 KB)"
+FAIL 4d repeated Open never inserts a second set (one list, one chart box, one table) 
+signals-bandplan-ui: 62 passed, 2 failed

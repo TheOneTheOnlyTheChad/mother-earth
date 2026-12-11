@@ -5,7 +5,8 @@
  * NOT imported from signals-radio.js: Sun, The 1090 Megahertz Riddle, 2nd ed. (ch. 1 preamble chips 1010000101000000, PPM, 1 bit/µs;
  * ch. 3 DF17 layout 5/3/24/56/24, type code = first 5 bits of ME); readsb v3.16.17 readsb.c sample_rate 2400000; National Radio
  * Frequency Plan 2026 (Gazette 55046) broad bands 960–1164 and 1164–1215 MHz, table 1093.3 vs footnote 5.328AA 1092.3 MHz.
- * Caps (D8): first Open ≤ 14,000 B (all newly requested response-body bytes); signals.html static growth ≤ 7,000 B vs main.
+ * Caps (D8): first Open ≤ 14,000 B (all newly requested response-body bytes); signals.html static growth ≤ 7,000 B (0b, frozen 11 Dec 2026 to the
+ * reviewed pair b232e15 / fdf63f6 in phase1/signals/historical-gates.cjs; every other check examines HEAD).
  * BREAK=<name> edits the served module (loader SRI restamped); the edit must apply (else exit 2) and the suite must fail. */
 const { chromium } = require('playwright'); const fs = require('fs'), path = require('path'), crypto = require('crypto'), os = require('os');
 const { execFileSync } = require('child_process');
@@ -52,12 +53,12 @@ let pass = 0, fail = 0; const ok = (name, cond, info) => { if (cond) pass++; els
 // 0. build-level
 const committedSri = (HTML_RAW.match(/s\.src='signals-radio\.js\?v=[^']+';s\.integrity='([^']+)'/) || [])[1];
 ok('0a committed loader SRI matches the committed module', committedSri === sri(fs.readFileSync(path.join(TMP, 'signals-radio.js'))), committedSri);
-const mainHtml = execFileSync('git', ['-C', ROOT, 'show', `${BASE_REF}:signals.html`]);
-const growth = Buffer.byteLength(HTML_RAW) - mainHtml.length;
-ok(`0b signals.html static growth within ${EXP.staticGrowth} B (D8)`, growth > 0 && growth <= EXP.staticGrowth, growth);
+// 0b is a historical gate (11 Dec 2026, C13): §11's static growth is measured on its reviewed pair, RC head b232e15 against base fdf63f6,
+// from Git objects in phase1/signals/historical-gates.cjs (same > 0 and ≤ 7,000 B test; HIST_FAULT controls; missing history fails).
+const HIST0B = require('./signals/historical-gates.cjs').run('radio'); for (const r of HIST0B) ok(r.name, r.pass, r.info); const growth = HIST0B[0].info;
 ok(`0c module within the first-Open cap ${EXP.firstOpen} B (D8)`, Buffer.byteLength(JS) <= EXP.firstOpen, Buffer.byteLength(JS));
 ok('0d module makes no network call of its own and names no provider or receiver host', BREAK === 'extra-request' ? !/fetch\(|XMLHttpRequest/.test(JS) : !/fetch\(|XMLHttpRequest|adsb-feeder|opensky|workers\.dev/.test(JS));
-console.log('measured: module', Buffer.byteLength(JS), 'B; signals.html growth', growth, 'B vs', BASE_REF);
+console.log('measured: module', Buffer.byteLength(JS), 'B; signals.html growth (historical 0b, b232e15 vs fdf63f6)', growth, 'B');
 
 async function page(opts = {}) {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: opts.viewport || { width: 1200, height: 900 }, javaScriptEnabled: opts.js !== false });

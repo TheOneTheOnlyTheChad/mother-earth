@@ -1,0 +1,8 @@
+BREAK applied (pattern found): min-width
+measured: module 19996 B; signals.html growth 1782 B; sources.html growth 856 B (against c1d4fae)
+FAIL 3b@320 every drawn edge within 0.5 px of the independent log position (worst 2.721 px); carets only where true width < 2 px ["FM broadcasting hi","Aircraft landing guidance (ILS localiser) hi","Digital terrestrial TV hi","900 MHz mobile phones (IMT900) hi","900 MHz mobile phones (IMT900) hi","900 MHz mobile phones (IMT900) hi"]
+FAIL 3d@320 GLONASS ends at 1 610.5 MHz, past the 1 610 MHz row edge (unclipped) [[260.2067993069921,0.3435656510192757],[259.5342132095607,3]]
+FAIL 3b@390 every drawn edge within 0.5 px of the independent log position (worst 2.650 px); carets only where true width < 2 px ["Aircraft landing guidance (ILS localiser) hi","Digital terrestrial TV hi","900 MHz mobile phones (IMT900) hi","900 MHz mobile phones (IMT900) hi","900 MHz mobile phones (IMT900) hi","Satellite navigation (lower band) hi"]
+FAIL 3d@390 GLONASS ends at 1 610.5 MHz, past the 1 610 MHz row edge (unclipped) [[325.11296089335036,0.4319832817963061],[324.26728278555055,3]]
+FAIL 3b@1280 every drawn edge within 0.5 px of the independent log position (worst 1.819 px); carets only where true width < 2 px ["Digital terrestrial TV hi","Weather balloons (radiosondes) hi","2.4 GHz short-range applications (WLAN) hi"]
+signals-bandplan-ui: 71 passed, 5 failed

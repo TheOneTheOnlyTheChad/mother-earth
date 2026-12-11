@@ -1,0 +1,6 @@
+BREAK applied (pattern found): extra-request
+FAIL 0f module makes no network call and names no provider, receiver or hub host 
+measured: module 19559 B; signals.html growth 1782 B; sources.html growth 856 B (against c1d4fae)
+FAIL 2b Open requests the module only, once, with no external request ["http://localhost/signals-bandplan.js?v=202612110600","http://localhost/assets/signals/bandplan.json"]
+FAIL 2q after Open, only the module was requested during the whole visit (no external request) ["http://localhost/signals-bandplan.js?v=202612110600","http://localhost/assets/signals/bandplan.json"]
+signals-bandplan-ui: 61 passed, 3 failed

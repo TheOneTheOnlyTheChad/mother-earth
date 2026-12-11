@@ -1,0 +1,7 @@
+BREAK applied (pattern found): duplicate-id
+FAIL 0b module within 20000 B (Chad's cap, 11 Dec) 20009
+FAIL 0c first Open (module only) within 20000 B (Chad's cap, 11 Dec) 20009
+measured: module 20009 B; signals.html growth 1782 B; sources.html growth 856 B (against c1d4fae)
+FAIL 5b no duplicate IDs on the whole page with both §11 views and §12A open [["ra-view",2]]
+FAIL 5c every C13 ID uses the reserved bp- prefix ["ra-view"]
+signals-bandplan-ui: 72 passed, 4 failed

@@ -1,0 +1,7 @@
+BREAK applied (pattern found): clipped-glonass
+measured: module 19981 B; signals.html growth 1782 B; sources.html growth 856 B (against c1d4fae)
+FAIL 2j all 21 application records, with kind and geometry [["Medium-wave (AM) broadcasting","application","535.5 kHz–1.6065 MHz","Medium Wave Sound Broadcasting (535.5 -1606.5 kHz)","Gazette 55046, PDF p.43 / printed p.43 / gazette p.618"],["FM broadcasting","application","87.5–108 MHz","FM Sound Broadcasting (87.5-108 MHz)","Gazette 55046, PDF p.94 / printed p.92 / gazette p.669; PDF p.95 / printed p.93 / gazette p.670"],["Aircraft landing guidance (ILS localiser)","application","108–112 MHz","ILS localiser (108-112 MHz)","Gazette 55046, PDF p.95 / pr
+FAIL 3d@320 GLONASS ends at 1 610.5 MHz, past the 1 610 MHz row edge (unclipped) [[260.2067993069921,0.33385718588402824],[259.5342132095607,1.0064432833154342]]
+FAIL 3d@390 GLONASS ends at 1 610.5 MHz, past the 1 610 MHz row edge (unclipped) [[325.11296089335036,0.41977631460417797],[324.26728278555055,1.265454422403991]]
+FAIL 3d@1280 GLONASS ends at 1 610.5 MHz, past the 1 610 MHz row edge (unclipped) [[1076.169973535496,1.4139833755086784],[1073.3213735934335,4.2625833175711705]]
+signals-bandplan-ui: 76 passed, 4 failed

@@ -16,7 +16,9 @@
  * 2026): also covers assets/signals/spectral-oli/ and names C2 in the note (its new root file signals-spectral-oli.js is a root .js);
  * nothing else changed. C3 (signals-c3-rc, 10 Dec 2026): also covers assets/signals/schumann-longterm/ and names C3 in the note (its
  * new root file signals-schumann-longterm.js is a root .js); nothing else changed. C8 (signals-c8-rc, 10 Dec 2026): also covers
- * assets/signals/soundscape/ and names C8 in the note (its new root file signals-soundscape.js is a root .js); nothing else changed. *
+ * assets/signals/soundscape/ and names C8 in the note (its new root file signals-soundscape.js is a root .js); nothing else changed. C13
+ * (signals-c13-rc, 11 Dec 2026): names C13 in the note (its one new file, signals-bandplan.js, is a root .js; no asset folder); nothing
+ * else changed. *
  *   node phase1/signals/release_manifest.mjs --base <in-force manifest> --out <new manifest> [--candidate <commit>] [--verifier <file>]
  *   node phase1/signals/release_manifest.mjs --base <in-force manifest> --out <new manifest> --check
  *
@@ -59,7 +61,7 @@ const changes = {
   removed: base.files.filter(f => !order.includes(f.path)).map(f => f.path),
 };
 const man = {
-  note: 'Served-file manifest for a SIGNALS release candidate (candidate commit below). Every path is fetched from the live site after an approved release and must match bytes and sha256 exactly. C8 (signals-c8-rc): section 4 soundscape context, a whole-day view of NOAA published per-minute levels behind a switch; adds signals-soundscape.js and assets/signals/soundscape/ (day grid, clip-versus-day file and its build record); changes signals.html and sources.html; no path removed.',
+  note: 'Served-file manifest for a SIGNALS release candidate (candidate commit below). Every path is fetched from the live site after an approved release and must match bytes and sha256 exactly. C13 (signals-c13-rc): section 11 band chart, selected allocations of the National Radio Frequency Plan 2026 (reference only); adds signals-bandplan.js; changes signals.html and sources.html; no path removed.',
   site: base.site, candidate: CAND || null,
   base: { path: BASE, sha256: sha(fs.readFileSync(BASE)), files: base.files.length },
   root_page_files: roots.length, signals_data_files: landsat.length, changes, files,

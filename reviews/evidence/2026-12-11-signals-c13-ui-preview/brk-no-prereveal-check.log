@@ -1,0 +1,23 @@
+BREAK applied (pattern found): no-prereveal-check
+measured: module 19463 B; signals.html growth 1782 B; sources.html growth 856 B (against c1d4fae)
+FAIL 1b Open button states the real code size "Show the band chart (code only, about 20 KB)"
+FAIL 4f deadline crossed during construction/reveal: nothing shown, Retry offered {"t":"Shown: selected allocations from the plan. Not measurements.","n":1,"b":"Show the band chart (code only, about 20 KB)"}
+ERROR page.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#bp-open')[22m
+[2m    - locator resolved to <button disabled hidden="" id="bp-open" type="button">Show the band chart (code only, about 20 KB)</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    58 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not visible[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at /home/claude/mother-earth/phase1/signals-bandplan-ui.test.cjs:241:87

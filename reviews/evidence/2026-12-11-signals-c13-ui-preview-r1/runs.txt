@@ -1,0 +1,42 @@
+start 2026-12-11T04:53:50Z head 61cd5814603c6787a185d80641b11d9866a5bc61
+bandplan exit 0 signals-bandplan-ui: 76 passed, 0 failed
+measured: module 19983 B; signals.html growth 1782 B; sources.html growth 856 B (against c1d4fae)
+bandplan with r0 module (2d3bcab) exit 1 signals-bandplan-ui: 65 passed, 11 failed failing: 2r R 2s t 2t a 4k R 4k2  4l R 4l2  4n R 4n2  4o R 4o2  
+--- amended head 8195468bdc5ed02be5e9685b4782cb7e4a3307d1 (suite file only: no-prereveal-check replaced by no-reveal-checks) 2026-12-11T05:03:37Z
+bandplan exit 0 signals-bandplan-ui: 76 passed, 0 failed
+bandplan with r0 module exit 1 signals-bandplan-ui: 65 passed, 11 failed
+BREAK=shifted-edge exit=1 applied=1 fails=3 first=2i all 20 source rows: edges, every service with its status, and page tripl
+BREAK=omitted-service exit=1 applied=1 fails=2 first=2i all 20 source rows: edges, every service with its status, and page tripl
+BREAK=wrong-status exit=1 applied=1 fails=2 first=2i all 20 source rows: edges, every service with its status, and page tripl
+BREAK=missing-subrow exit=1 applied=1 fails=5 first=2i all 20 source rows: edges, every service with its status, and page tripl
+BREAK=merged-imt900 exit=1 applied=1 fails=7 first=2j all 21 application records, with kind and geometry [["Medium-wave (AM) b
+BREAK=clipped-glonass exit=1 applied=1 fails=4 first=2j all 21 application records, with kind and geometry [["Medium-wave (AM) b
+BREAK=min-width exit=1 applied=1 fails=5 first=3b@320 every drawn edge within 0.5 px of the independent log position (wors
+BREAK=missing-citation exit=1 applied=1 fails=4 first=2i all 20 source rows: edges, every service with its status, and page tripl
+BREAK=qualification-removed exit=1 applied=1 fails=1 first=2d headline qualification present verbatim 
+BREAK=extra-request exit=1 applied=1 fails=5 first=0b module within 20000 B (Chad's cap, 11 Dec) 20037
+BREAK=no-reveal-checks exit=1 applied=1 fails=1 first=4f deadline crossed during construction/reveal: nothing shown, Retry offere
+BREAK=stale-adopt exit=1 applied=1 fails=1 first=4h a build retired by leaving never reveals (stale completion) 
+BREAK=duplicate-insert exit=1 applied=1 fails=1 first=4d repeated Open never inserts a second set (one list, one chart box, one t
+BREAK=no-leave-reset exit=1 applied=1 fails=2 first=4e leaving the page clears the view and resets its button {"v":false,"t":"S
+BREAK=swallow-error exit=1 applied=1 fails=2 first=4c construction exception: promptly reported (not by the deadline), incompl
+BREAK=duplicate-id exit=1 applied=1 fails=4 first=0b module within 20000 B (Chad's cap, 11 Dec) 20009
+BREAK=radio-roundtrip exit=1 applied=1 fails=4 first=0b module within 20000 B (Chad's cap, 11 Dec) 20061
+BREAK=loader-ignores-error exit=1 applied=1 fails=2 first=4a network failure: status names it, Try again offered, nothing shown 
+BREAK=radio-module-edited exit=1 applied=1 fails=7 first=0g released radio module bytes (as served) unchanged against the base 
+BREAK=no-postdraw-check exit=1 applied=1 fails=2 first=4k R1: a deadline crossed inside drawing (after the pre-reveal check) fails
+BREAK=ready-before-setup exit=1 applied=1 fails=2 first=4l R2: an observer that throws during setup is a failure: view withdrawn, s
+BREAK=unguarded-redraw exit=1 applied=1 fails=2 first=4n R2: an error in a later redraw withdraws C13’s view, names it and offe
+BREAK=unguarded-select exit=1 applied=1 fails=2 first=4o R2: an error while showing a selection withdraws C13’s view, names it 
+BREAK=key-in-disclosure exit=1 applied=1 fails=3 first=0b module within 20000 B (Chad's cap, 11 Dec) 20024
+signals-radio-ui exit 0 (7s): signals-radio-ui: 35 passed, 0 failed
+signals-ui exit 0 (25s): signals-ui: 66 passed, 0 failed
+signals-schumann-longterm-ui exit 0 (84s): signals-schumann-longterm-ui: 111 passed, 0 failed
+signals-soundscape-ui exit 0 (65s): signals-soundscape-ui: 80 passed, 0 failed
+signals-nav exit 0 (139s): signals-nav: 3886 passed, 0 failed
+historical-gates exit 0: historical-gates: 30 passed, 0 failed
+end 2026-12-11T05:20:41Z
+DIFFERENT  signals.html
+DIFFERENT  sources.html
+DIFFERENT  signals-bandplan.js
+NOT EQUAL

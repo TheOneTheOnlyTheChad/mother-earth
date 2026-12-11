@@ -1,0 +1,4 @@
+FAIL 0b module within 12000 B (D9 target) 19505
+FAIL 0c first Open (module only) within 14000 B (D9 target) 19505
+measured: module 19505 B; signals.html growth 1782 B; sources.html growth 856 B (against c1d4fae)
+signals-bandplan-ui: 62 passed, 2 failed
