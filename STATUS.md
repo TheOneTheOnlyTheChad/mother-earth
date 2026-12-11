@@ -11,6 +11,8 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 - **Disclosure:** the `/tmp` cleanup removed `/tmp/code-sign` again (as at C3), so the first close-out commit failed and nothing was committed; restored as a link to `/root/.claude/environment-manager/code-sign`, signing on.
 - **Delete capability:** already active for the cleanup folders; one extra grant used only to remove two probe files Claude wrote in GPT's folder and `~/mother-earth`.
 - **Records:** close-out `reviews/2026-12-11-signals-closeout-c13.md`; handover `reviews/2026-12-11-signals-handover-c13-to-next.md` (Project `claude/HANDOVER-CURRENT.md`); plan rev 1.50; checklist rev 146; START-HERE (O8 added).
+- **Project (lean):** 8 documents, knowledge 55,401 → 59,327. Five replaced from Git and proven byte-identical by version hash (HANDOVER-CURRENT, START-HERE, PROJECT-INDEX, plan, checklist); three unchanged; none removed. Stale current-state lines (checklist §1, plan §1/§2/§8/§9, START-HERE §5, PROJECT-INDEX) were fixed in Git first (`00cb1d79`, `bc6db2db`).
+- **Mac mirror:** preserve-first at each close-out commit; checks in `_sync-preserved/20261211T102030Z-c13-closeout/` and the final sync folder.
 - **Next:** SIGNALS continues, **no next item selected**. The next thread orients, attaches and checks the repo, checks access and the served manifest, reports and HOLDS.
 
 ## 11 Dec (see commit time) — **SIGNALS C13 released** (section 11 band chart, reference only)

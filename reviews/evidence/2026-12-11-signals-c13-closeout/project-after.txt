@@ -1,0 +1,11 @@
+Project after, 2026-12-11 12:23:23 SAST: 8 documents, knowledge_size 59,327 (project_info; before 55,401).
+Replaced from Git (project_write with local_path, result replaced:true), the file written and its sha256:
+  claude/HANDOVER-CURRENT.md <- reviews/2026-12-11-signals-handover-c13-to-next.md (18332 B, 35799dc3f1c0b156, = Git at bc6db2db)
+  claude/START-HERE.md <- START-HERE.md (21619 B, 42f863e01c82060c, = Git at bc6db2db)
+  claude/PROJECT-INDEX.md <- docs/PROJECT-INDEX.md (7915 B, 3185d5374c4c4680, = Git at bc6db2db)
+  claude/concepts/SIGNALS-COMPLETION-PLAN.md <- docs/concepts/SIGNALS-COMPLETION-PLAN.md (73680 B, 69a5547a55f06553, = Git at bc6db2db)
+  claude/concepts/SIGNALS-CHECKLIST.md <- docs/concepts/SIGNALS-CHECKLIST.md (16509 B, e00a02f244e216f8, = Git at bc6db2db)
+Unchanged (identical to Git main before and after): claude/WORKING-RULES.md, claude/MOTHER-EARTH-WORKFLOW.md, claude/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md.
+Removed: none (no superseded or C13-only document was in the Project). The superseded handover stays in Git (reviews/2026-12-10-signals-handover-c8-to-next.md).
+Note: the read-only mount /mnt/project is a snapshot from session start and still shows the old copies; it is not evidence of the after state.
+Proof: each write's returned version equals the sha256 of the Git file written (START-HERE 42f863e0…, checklist e00a02f2…, HANDOVER-CURRENT 35799dc3…, plan 69a5547a…, PROJECT-INDEX 3185d537…), all as at bc6db2db. START-HERE and HANDOVER-CURRENT had first been written at about 12:21 from the earlier state 29836eea and were rewritten at 12:22:39-40 after the current-state fixes; the plan and PROJECT-INDEX were written once at 12:23:06-07.
