@@ -5,7 +5,7 @@ Rev 2 (compact), 10 Dec 2026 · Claude. **Read this first in a new thread.** Thi
 ## 0. Reading order (a new thread)
 1. Memory, then the Project's `preferences.md` memory file.
 2. This file.
-3. **`docs/WORKING-RULES.md`** (roles, access verbatim, testing, records, privacy, lean-Project rule) and **`docs/workflow/MOTHER-EARTH-WORKFLOW.md`** v1.2 (the stage sequence, docs-only adaptation and practices; templates beside it).
+3. **`docs/WORKING-RULES.md`** (roles, access verbatim, testing, records, privacy, lean-Project rule) and **`docs/workflow/MOTHER-EARTH-WORKFLOW.md`** v1.3 (the stage sequence, docs-only adaptation and practices; templates beside it).
 4. **The current handover**: `reviews/2026-12-11-signals-handover-c13-to-next.md` (Project copy `claude/HANDOVER-CURRENT.md`).
 5. **`docs/PROJECT-INDEX.md`**: architecture, every feature with its governing spec and latest handover or close-out, the roadmap inputs, and how to reach archived material.
 6. `STATUS.md`, newest first (it is the full dated log; read only the top entries for orientation).

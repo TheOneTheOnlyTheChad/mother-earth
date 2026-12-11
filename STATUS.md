@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 11 Dec 2026
 
+## 11 Dec (see commit time) — **Workflow v1.3: bounded cleanup** (records only; 0/173 served paths changed)
+- **Chad's instruction (11 Dec, new thread after the C13 hand-over):** add the cleanup lesson to the standing close-out template.
+- **Practice 13** in `docs/workflow/MOTHER-EARTH-WORKFLOW.md` (v1.3): clean only identified project scratch paths (named, never a wildcard sweep of `/tmp` or shared directories); preserve environment tooling including `/tmp/code-sign`; probe only scoped cleanup folders (never GPT's folder or `~/mother-earth`). Lesson from the C3 and C13 close-outs.
+- `THREAD-CLOSEOUT-TEMPLATE.md` v1.3 (§0 probe scope; §5 named scratch paths, `/tmp/code-sign` check); `THREAD-OPENER-TEMPLATE.md` v1.3 (probe and cleanup wording); START-HERE reading list points to v1.3.
+- **Orientation of this thread (Claude, 12:26–12:27 SAST):** repo attached with push, dry run up to date; main `1c5701ca…6ffd2867b`; C13 pins equal; clean-export `--check` "equal: 173 paths; added 1, changed 2, removed 0"; four Mac folders connected; delete refused at first in Downloads, one batched grant for Mother Earth and Downloads, probes removed.
+
 ## 11 Dec (see commit time) — **SIGNALS C13 close-out and handover** (records only; 0/173 served paths changed)
 - **Settled site** (after release records `97762133`, Pages #1395): pins equal first, then the C13 verifier unchanged 12:11:35–12:12:30 SAST: **manifest_ok true, 173/173**. Raw result preserved byte-identical (36,504 B, `6ee0b1de…f63a`). Hub 0.6.25 untouched.
 - **Branches:** `signals-c13-rc` deleted after containment (GitHub branches page; `git push --delete` refused at the proxy). **Retained (O8):** `signals-c13-assessment` `45bc9f0` and `signals-c13-ui` `4ede7af`, not ancestors of main (rebuilt candidate); Chad's decision.

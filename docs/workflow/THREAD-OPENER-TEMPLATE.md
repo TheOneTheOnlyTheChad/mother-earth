@@ -1,6 +1,6 @@
-# Thread opener template (version 1.2, 11 Dec 2026)
+# Thread opener template (version 1.3, 11 Dec 2026)
 
-Standard: `docs/workflow/MOTHER-EARTH-WORKFLOW.md` v1.2. Fill the bracketed parts at close-out and give Chad the block as one copy-and-paste message. An opener establishes state and HOLDS; it starts no feature or assessment.
+Standard: `docs/workflow/MOTHER-EARTH-WORKFLOW.md` v1.3. Fill the bracketed parts at close-out and give Chad the block as one copy-and-paste message. An opener establishes state and HOLDS; it starts no feature or assessment.
 
 ```
 Bro — new Mother Earth thread. Read in, check, report, then HOLD.
@@ -23,7 +23,8 @@ Bro — new Mother Earth thread. Read in, check, report, then HOLD.
    extension, Cloudflare, the Project. Attach TheOneTheOnlyTheChad/mother-earth to the session with read and
    push access (my standing authorization; don't ask me again) and verify it with ls-remote and a push dry run,
    changing nothing remote. Test actual delete in each cleanup folder (Mother Earth, Downloads)
-   with a probe file and record the result; delete needs a per-session grant. Request any genuinely missing
+   with a probe file and record the result (probe only scoped cleanup folders, never GPT's folder or
+   ~/mother-earth; clean only named scratch paths and keep /tmp/code-sign); delete needs a per-session grant. Request any genuinely missing
    session grant ONCE, batched for all folders that need it, and record the outcome. Never empty Trash.
    An access failure is reported as an access failure, never as "missing"; look up GPT reviews at their exact
    paths in ~/Documents/ChatGPT/Mother Earth/ before calling one missing. If the attachment or a grant is
