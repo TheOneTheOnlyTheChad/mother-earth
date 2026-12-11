@@ -1,5 +1,6 @@
-Claude, container Chromium, 11 Dec 2026, preview r1 working tree, fresh:
+Claude, container Chromium, 11 Dec 2026, preview r1 (committed tree; the C13 suite serves `git archive HEAD`), fresh:
 signals-ui: 66 passed, 0 failed
-signals-bandplan-ui: 78 passed, 2 failed
-historical-gates: 30 passed, 0 failed
-Reused from the preview run (inputs that matter unchanged; only one SRI string differs): signals-nav 3886 passed, 0 failed; smoke-fixes 114 passed, 0 failed
+signals-bandplan-ui, before the gate freeze, on the r1 page: 78 passed, 2 failed (0d signals.html growth 3,653 B > 2,500 B against c1d4fae; 0h outside-block identity) — fail by construction once C4 adds to signals.html
+signals-bandplan-ui, after freezing 0d/0h on their reviewed pair 2e8f625 / c1d4fae: 80 passed, 0 failed
+historical-gates: 34 passed, 0 failed (eleven results incl. bandplan 0d and 0h; bandplan-0d-over and bandplan-0h-other each fail exactly their gate; shallow-clone control: all nine gates fail, none skipped)
+Reused from the preview run (they read the working tree over HTTP; inputs that matter unchanged since: signals.js identical, signals.html differs only in the module SRI): signals-nav 3886 passed, 0 failed; smoke-fixes 114 passed, 0 failed

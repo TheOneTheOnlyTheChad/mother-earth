@@ -1,0 +1,2 @@
+measured: {"data":192506,"module":15696,"first":208202,"sjs":1423,"html":1871} targets: {"data":215000,"module":16000,"first":229000,"sjs":1500,"html":3500}
+signals-swelldir-ui: 82 passed, 0 failed

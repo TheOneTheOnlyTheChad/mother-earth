@@ -207,7 +207,7 @@ const soundscape = root => growthGate(root, 'soundscape', '0f', 4600, 'D9; Chad 
 
 function bandplan(root) {   // as in signals-bandplan-ui at 2e8f625 (0d: growth > 0 and ≤ 2,500 B; 0h: outside the C13 block and loader equals the base)
   const P = PAIRS.bandplan, LIMIT = 2500; let cand = show(root, P.candidate, 'signals.html').toString('utf8'); const base = show(root, P.base, 'signals.html').toString('utf8');
-  if (FAULT === 'bandplan-0d-over') cand = cand + ' '.repeat(LIMIT + 1 - (Buffer.byteLength(cand) - Buffer.byteLength(base)));
+  if (FAULT === 'bandplan-0d-over') { const at = "<script>(()=>{const b=document.getElementById('bp-open')"; cand = cand.replace(at, at + ';' + ' '.repeat(LIMIT - (Buffer.byteLength(cand) - Buffer.byteLength(base)))); }   // inside the C13 loader, so only 0d moves
   if (FAULT === 'bandplan-0h-other') cand = cand.replace('<title>', '<title> ');
   const growth = Buffer.byteLength(cand) - Buffer.byteLength(base);
   const otherLoaders = x => x.replace(/<script>\(\(\)=>\{const b=document\.getElementById\('bp-open'\)[\s\S]*?<\/script>\n?/, '').replace(/    <h4 id="bp-h">[\s\S]*?<div class="sg-view" id="bp-view" hidden><\/div>\n/, '');
