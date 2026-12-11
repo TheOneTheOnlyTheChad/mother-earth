@@ -1,0 +1,8 @@
+BREAK applied (pattern found): shifted-edge
+measured: module 19983 B; signals.html growth 1782 B; sources.html growth 856 B (against c1d4fae)
+FAIL 2i all 20 source rows: edges, every service with its status, and page triplets, as typed from the source [["Hydrogen-line radio astronomy and passive sensing","allocation row","1 400–1 427 MHz","EARTH EXPLORATION-SATELLITE (P); RADIO ASTRONOMY (P); SPACE RESEARCH (P)","Gazette 55046, PDF p.145 / printed p.143 / gazette p.720"]]
+FAIL 2u R4: every table range edge parses back to an exact fixture edge in Hz (no rounding) ["Hydrogen-line radio astronomy and passive sensing: 1 401–1 427 MHz"]
+FAIL 2w R4: every range edge in every entry’s details parses back to an exact fixture edge ["Hydrogen-line radio astronomy and passive sensing: 1401000000"]
+FAIL 2k details carry the required qualifiers, footnote IDs and material notes ["Hydrogen-line radio astronomy and passive sensing: nominal reference frequency 1.284 GHz","Hydrogen-line radio astronomy and passive sensing: not a hydrogen-line spectrum"]
+FAIL 2p E9 links to §12A with the continuum-image qualification 
+signals-bandplan-ui: 75 passed, 5 failed

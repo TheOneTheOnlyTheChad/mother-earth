@@ -1,0 +1,8 @@
+BREAK applied (pattern found): missing-subrow
+measured: module 19928 B; signals.html growth 1782 B; sources.html growth 856 B (against c1d4fae)
+FAIL 2i all 20 source rows: edges, every service with its status, and page triplets, as typed from the source [["Digital terrestrial TV","allocation row","606–614 MHz","BROADCASTING (P); Land mobile (S); RADIO ASTRONOMY (P)","Gazette 55046, PDF p.132 / printed p.130 / gazette p.707; PDF p.133 / printed p.131 / gazette p.708"]]
+FAIL 2l details state primary/secondary for every service 
+FAIL 3b@320 every drawn edge within 0.5 px of the independent log position (worst NaN px); carets only where true width < 2 px ["Digital terrestrial TV row count","Digital terrestrial TV hi","Digital terrestrial TV carets 0≠1"]
+FAIL 3b@390 every drawn edge within 0.5 px of the independent log position (worst NaN px); carets only where true width < 2 px ["Digital terrestrial TV row count","Digital terrestrial TV lo","Digital terrestrial TV hi","Digital terrestrial TV carets 0≠1"]
+FAIL 3b@1280 every drawn edge within 0.5 px of the independent log position (worst NaN px); carets only where true width < 2 px ["Digital terrestrial TV row count","Digital terrestrial TV lo","Digital terrestrial TV hi","Digital terrestrial TV carets 0≠1"]
+signals-bandplan-ui: 75 passed, 5 failed
