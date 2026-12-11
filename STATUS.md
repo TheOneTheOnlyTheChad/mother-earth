@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 11 Dec 2026
 
+## 11 Dec (see commit time) — **SIGNALS C4 released** (§3 wave directions for the selected half-hour)
+- **Approve line (Chad):** merge `signals-c4-rc` at `b6af5058` (served candidate `ec8c2f88`) and deploy via Pages; carry the pre-existing overview size-check failure unchanged; manifest hash first, then the pinned verifier unchanged (manifest_ok and 175/175); focused live checks; record. GPT's RC review PASS (before the approval) filed unchanged with its evidence zip.
+- **Merge `fbafe04`** (`--no-ff`, 20:19:58 SAST; tree = RC head tree; served paths = candidate); Pages #1402 success by 20:26:16 SAST.
+- **Live:** manifest `cc969bba…a9e` equal at 20:26:24; verifier (fetched, hash-checked, run unchanged) 20:26:35–20:27:33 SAST: **manifest_ok true, 175/175**; raw report byte-identical (36,932 B, `d07b292b…23ca`). Focused checks pass: lazy load and parent gating, 46/46 table rows equal to the data, zero-r2 cell, missing half-hour, checkbox focus through redraws, 404 isolation (§3 unaffected), C13 coexistence, Sources live. Observation: passing the missing half-hour clears the principal checkbox (recorded, not changed).
+- **Carried:** `signals-overview-ui` 0d (29,268 B on main before, 31,139 B after, cap 16,500 B), unchanged; untested phones, Safari/iPhone, VoiceOver, bfcache, slow networks, Pages transfer; spread uncertainty not quantified.
+- **Records:** `reviews/2026-12-11-signals-c4-release-record.md`; REGISTER C4 live; START-HERE §2 and §6.2; plan rev 1.57; checklist rev 153. Rollback `git revert -m 1 fbafe04`.
+- **Next:** settled-site check after this records build, then C4 close-out. No next item starts on this approval.
+
 ## 11 Dec (see commit time) — **Animals: NOAA SEFSC's second reply on bottlenose dolphin telemetry filed for later** (records only; 0/173 served paths changed)
 - **Relayed by Chad** (11 Dec, ~18:25 SAST) with "file it for animals for later"; also sent to GPT. Reply from Jenny Litz (NOAA SEFSC): the InPort 26479 historical data are not yet compiled into a public access site; she suggests public Gulf telemetry from the Deepwater Horizon injury assessment (sperm whales and bottlenose dolphins) in NOAA DIVER, filterable by Tag ID. Chad's answer of 23 Nov (Gulf welcome; one to three completed tracks; labelled historical journeys; personal research control centre, not for public use) is quoted in the thread.
 - **Recorded:** `docs/research/animals-source-audit/ENQUIRIES-ANIMALS.md` rev 12 (factual summary; addresses and other recipients left out); START-HERE §6.4 Animals row. Full thread private on the Mac: `research/animals-correspondence/2026-12-11-noaa-sefsc/` (sha256 `c09f7b05…f5df2`).

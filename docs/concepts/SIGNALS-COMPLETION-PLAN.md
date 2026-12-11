@@ -1,7 +1,8 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 1.56, 11 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 1.57, 11 Dec 2026)
 
 Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
 
+- **Rev 1.57** (11 Dec): GPT's C4 RC review PASS filed unchanged; **C4 released on Chad's Approve line**: merge `fbafe04` of RC head `b6af5058` (candidate `ec8c2f88`), Pages #1402, live manifest equal, verifier 175/175 with manifest_ok, focused live checks pass; overview 0d carried unchanged. Record `reviews/2026-12-11-signals-c4-release-record.md`. Close-out next.
 - **Rev 1.56** (11 Dec): GPT's C4 preview r1 recheck PASS filed unchanged; **C4 release candidate** `signals-c4-rc` on current main (Animals records preserved), served candidate `ec8c2f88`: Sources entry and dated §3 note, REGISTER C4 entry, manifest coverage of `assets/signals/swelldir/` (175 paths; added 2, changed 3), pinned verifier; C13 0e frozen on its reviewed pair with its 1,500 B cap; overview 0d failure on main raised. Caps and carried limits unchanged. Record `reviews/2026-12-11-signals-c4-rc.md`. No merge or deployment.
 - **Rev 1.55** (11 Dec): GPT's acquisition-results review filed unchanged (acquisition PASS; D3/D6 supported with two corrections); **Chad finalised D3(a)/D6(a) with the corrections** (assessment rev 4: 81° bound wording, zero-r2 rule, T25–T26) and gave the bounded C4 branch-preview go. Preview `signals-c4-ui` built and tested (`reviews/2026-12-11-signals-c4-ui-preview.md`): module over its provisional target by 1,222 B (reported); everything else within; for GPT's review. No merge or deployment.
 - **Rev 1.54** (11 Dec): GPT's C4 rev 3 closure PASS filed unchanged; **Chad accepted D1–D14 (D3/D6 conditional on the primary-paper reading) and gave the six-file go**. Acquisition: 538,676 B, all checks pass (density file byte-identical to §3's pin; labels and stamps aligned; no missing values; MWD internal cross-check 333/333 at 0°); Kuik et al. (1988) read in full and Ewans (1998) §§1–4a — spread supported with wording conditions. Results `docs/concepts/SIGNALS-C4-ACQUISITION-AND-READING-RESULTS.md` for GPT's review. No build.
@@ -415,7 +416,7 @@ Results become disclosed scope. Nothing is claimed beyond what was run.
 | C8 §4 soundscape context (R) | **released 10 Dec and closed out** (merge `0154dae`, live 172/172; manifest 172 `a896f022…3213`, verifier `1aa08b85…668e`; release record `reviews/2026-12-10-signals-c8-release-record.md`; close-out `reviews/2026-12-10-signals-closeout-c8.md`) | none (O7, GitHub's cached pre-cleanup commits, is Chad's Support decision) |
 | C13 §11 spectrum reference (A, reference only) | **released 11 Dec** (merge `9428727`; live 173/173; record `reviews/2026-12-11-signals-c13-release-record.md`); closed out 11 Dec | none; O8 (two retained branches) is Chad's |
 | C1 §10 SUVI pairing (A) | remaining | assessment and announced download; Chad's go |
-| C4 §3 directional swell (A) | **release candidate for GPT's RC review** (`signals-c4-rc`, candidate `ec8c2f88`; preview r1 PASS; module cap 16,000 B by Chad) | GPT RC review; Chad's Approve line; release and close-out |
+| C4 §3 directional swell (A) | **released 11 Dec** (merge `fbafe04`; live 175/175) | settled-site check; close-out |
 | C5 §6 second station (A) | remaining; **EarthScope decision resolved 10 Dec: wait; Chad's free account ready** | assessment and Chad's go |
 | C6 §6 normal modes (A, larger) | remaining; account ready | as C5 |
 | C7 §1 Sentinel-2, then radar (A) | remaining | as C1 |

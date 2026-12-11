@@ -23,10 +23,10 @@ One browser globe showing the latest observations of the planet from open feeds,
 ## 2. Live state now (checked 11 Dec 2026)
 | What | Value |
 |---|---|
-| Main | The C13 close-out records commit after release-records commit `97762133bc163cdcbcc0c7ec032473ccf7716944` (a file cannot hold its own commit sha: the full sha is in the reply and the next STATUS entry). Recheck with `git ls-remote` before work. |
-| Last page release | **SIGNALS C13** (§11 band chart: selected allocations from the National Radio Frequency Plan 2026, reference only): merge **`9428727`** of RC head **`2e8f625`** (served candidate `b7bfa8a`, rebuilt clean on `c1d4fae`), 11 Dec, Pages #1394, on Chad's Approve line after GPT's RC PASS. Record `reviews/2026-12-11-signals-c13-release-record.md`; close-out `reviews/2026-12-11-signals-closeout-c13.md`. |
-| Served comparison in force | manifest `reviews/evidence/2026-12-11-signals-c13-rc-manifest.json` (173 paths, sha256 `9791611c…fc48`); verifier `reviews/evidence/2026-12-11-signals-c13-rc-live-verify.js` (sha256 `78991152…d841`). Live 173/173 with manifest_ok: Claude 11:57:51–11:58:43 (release) and 12:11:35–12:12:30 SAST (settled site after the records build, Pages #1395). |
-| Rollback of C13 | `git revert -m 1 9428727`, on Chad's authority (C8's manifest `a896f022…3213` and verifier `1aa08b85…668e` then apply). |
+| Main | The C4 release-records commit after merge `fbafe04baa07efb7d3d46f74427d15ebbfca3a71` (a file cannot hold its own commit sha: the full sha is in the reply and the next STATUS entry). Recheck with `git ls-remote` before work. |
+| Last page release | **SIGNALS C4** (§3 wave directions for the selected half-hour, NOAA NDBC 41025, October 2026): merge **`fbafe04`** of RC head **`b6af5058`** (served candidate `ec8c2f88`), 11 Dec, Pages #1402, on Chad's Approve line after GPT's RC PASS. Record `reviews/2026-12-11-signals-c4-release-record.md`. Carried: `signals-overview-ui` 0d fails on main before and after (historical test debt, unchanged). |
+| Served comparison in force | manifest `reviews/evidence/2026-12-11-signals-c4-rc-manifest.json` (175 paths, sha256 `cc969bba…a9e`); verifier `reviews/evidence/2026-12-11-signals-c4-rc-live-verify.js` (sha256 `451f8700…ed06`). Live 175/175 with manifest_ok: Claude 20:26:35–20:27:33 SAST (release). |
+| Rollback of C4 | `git revert -m 1 fbafe04`, on Chad's authority (C13's manifest `9791611c…fc48` and verifier `78991152…d841` then apply). |
 | Hub | **0.6.25** since 24 Nov 2026 (`d5432318…e24d`); untouched since (read back 11 Dec 12:16:39 SAST at the C13 close-out). Rollback 0.6.24 only with the Timeline thread's knowledge (it pins R4). |
 | Mac collector | mac-0.3.5 since 18 Nov 2026. |
 | GitHub branches | `main`, the seven kept for Chad's decision (§6, O3), and the two retained C13 branches `signals-c13-assessment` `45bc9f0` and `signals-c13-ui` `4ede7af` (§6, O8: not ancestors of main). `signals-c13-rc` was deleted at the C13 close-out (11 Dec, an ancestor of main). |
@@ -72,7 +72,7 @@ Nothing listed here is started or authorised by being listed. IDs are the ones a
 | C1 | §10 solar imagery (GOES-18 SUVI) paired with the X-ray curve (X17) | assessment and announced acquisition |
 | C3 | §8 Schumann long-term context | **released 10 Dec and closed out** (merge `ca35c40`; live 168/168) |
 | C3b | §8 modes 2–3 long-term | **proposed optional addition only** (from C3 D9): not an accepted obligation, not a download authorisation |
-| C4 | §3 directional wave spectra, buoy 41025 | assessment and acquisition |
+| C4 | §3 directional wave spectra, buoy 41025 | **released 11 Dec** (merge `fbafe04`; live 175/175); close-out pending |
 | C5 / C6 | §6 second seismic station; Earth's normal modes | O4 resolved (wait; account ready); each on Chad's go after assessment |
 | C7 | §1 Sentinel-2 pairing, then radar or microwave | larger scope |
 | C8 | §4 soundscape context from NOAA processed levels | **released 10 Dec and closed out** (merge `0154dae`; live 172/172) |
@@ -86,7 +86,7 @@ Nothing listed here is started or authorised by being listed. IDs are the ones a
 | C16 | §8 Schumann amplitude | blocked by evidence |
 | §11 receiver capture | cancelled; does not restart | plan §9 |
 
-Remaining items to present when Chad asks (a list, not a selection): C1, C4, C5/C6, C7, C9–C12, C14–C16, C3b optional.
+Remaining items to present when Chad asks (a list, not a selection): C1, C5/C6, C7, C9–C12, C14–C16, C3b optional.
 
 ### 6.3 SIGNALS carried limits, investigations and rechecks (plan §4c; compact checklist §3)
 - **V1–V4 untested:** Safari/iPhone, VoiceOver, real bfcache, slow networks, hardware audio timing, compressed transfer sizes (per-section IDs G10, S10, A10, E18, L10, F10, R12, I10, X12, G11(12B) keep their own scopes).
