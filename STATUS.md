@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 11 Dec 2026
 
+## 11 Dec (see commit time) — **SIGNALS C4: settled site and branches** (records only; 0/175 served paths changed)
+- **Settled site** after release records `bd76f7c5` (Pages #1403): manifest and verifier hash-checked first, then the C4 verifier unchanged 20:32:43–20:33:39 SAST: **manifest_ok true, 175/175**; raw report byte-identical (36,932 B, `ca262b45…5933`).
+- **Disclosure:** the raw report was committed alone in `11fcc552` because a record-editing script failed before changing anything; that commit's message also names these record edits, which are in the following commit. Pushed history left as is.
+- **Branches deleted after containment** (GitHub branches page; 0 ahead): `signals-c4-rc`, `signals-c4-ui`, `signals-c4-assessment`.
+- **Next:** C4 close-out (handover, Project and Mac mirror sync, cleanup) when Chad asks. No next item selected.
+
 ## 11 Dec (see commit time) — **SIGNALS C4 released** (§3 wave directions for the selected half-hour)
 - **Approve line (Chad):** merge `signals-c4-rc` at `b6af5058` (served candidate `ec8c2f88`) and deploy via Pages; carry the pre-existing overview size-check failure unchanged; manifest hash first, then the pinned verifier unchanged (manifest_ok and 175/175); focused live checks; record. GPT's RC review PASS (before the approval) filed unchanged with its evidence zip.
 - **Merge `fbafe04`** (`--no-ff`, 20:19:58 SAST; tree = RC head tree; served paths = candidate); Pages #1402 success by 20:26:16 SAST.

@@ -25,11 +25,11 @@ One browser globe showing the latest observations of the planet from open feeds,
 |---|---|
 | Main | The C4 release-records commit after merge `fbafe04baa07efb7d3d46f74427d15ebbfca3a71` (a file cannot hold its own commit sha: the full sha is in the reply and the next STATUS entry). Recheck with `git ls-remote` before work. |
 | Last page release | **SIGNALS C4** (§3 wave directions for the selected half-hour, NOAA NDBC 41025, October 2026): merge **`fbafe04`** of RC head **`b6af5058`** (served candidate `ec8c2f88`), 11 Dec, Pages #1402, on Chad's Approve line after GPT's RC PASS. Record `reviews/2026-12-11-signals-c4-release-record.md`. Carried: `signals-overview-ui` 0d fails on main before and after (historical test debt, unchanged). |
-| Served comparison in force | manifest `reviews/evidence/2026-12-11-signals-c4-rc-manifest.json` (175 paths, sha256 `cc969bba…a9e`); verifier `reviews/evidence/2026-12-11-signals-c4-rc-live-verify.js` (sha256 `451f8700…ed06`). Live 175/175 with manifest_ok: Claude 20:26:35–20:27:33 SAST (release). |
+| Served comparison in force | manifest `reviews/evidence/2026-12-11-signals-c4-rc-manifest.json` (175 paths, sha256 `cc969bba…a9e`); verifier `reviews/evidence/2026-12-11-signals-c4-rc-live-verify.js` (sha256 `451f8700…ed06`). Live 175/175 with manifest_ok: Claude 20:26:35–20:27:33 SAST (release) and 20:32:43–20:33:39 SAST (settled site after the records build, Pages #1403). |
 | Rollback of C4 | `git revert -m 1 fbafe04`, on Chad's authority (C13's manifest `9791611c…fc48` and verifier `78991152…d841` then apply). |
 | Hub | **0.6.25** since 24 Nov 2026 (`d5432318…e24d`); untouched since (read back 11 Dec 12:16:39 SAST at the C13 close-out). Rollback 0.6.24 only with the Timeline thread's knowledge (it pins R4). |
 | Mac collector | mac-0.3.5 since 18 Nov 2026. |
-| GitHub branches | `main`, the seven kept for Chad's decision (§6, O3), and the two retained C13 branches `signals-c13-assessment` `45bc9f0` and `signals-c13-ui` `4ede7af` (§6, O8: not ancestors of main). `signals-c13-rc` was deleted at the C13 close-out (11 Dec, an ancestor of main). |
+| GitHub branches | `main`, the seven kept for Chad's decision (§6, O3), and the two retained C13 branches `signals-c13-assessment` `45bc9f0` and `signals-c13-ui` `4ede7af` (§6, O8: not ancestors of main). `signals-c13-rc` was deleted at the C13 close-out, and `signals-c4-assessment`, `signals-c4-ui` and `signals-c4-rc` after the C4 release (11 Dec; all ancestors of main). |
 | Chad's travel | Durban 7–27 Dec with the MacBook; the Pi stays home; OpenSky pause accepted; no hub, Pi or travel work. |
 
 The live-line history of every release since 1 Nov is in the full copy §1 and in `STATUS.md`.

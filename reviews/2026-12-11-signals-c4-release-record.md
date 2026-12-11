@@ -67,6 +67,14 @@ The approved head was merged exactly; no commit was added to the RC after the re
 - Verifier `reviews/evidence/2026-12-11-signals-c4-rc-live-verify.js` (`451f8700…ed06`).
 - **Rollback:** `git revert -m 1 fbafe04baa07efb7d3d46f74427d15ebbfca3a71`, on Chad's authority. The C13 manifest `9791611c…fc48` and verifier `78991152…d841` then apply.
 
-## 6. Still open, outside C4
+## 6. Settled site and branches (addendum, same evening)
+
+- **Settled site** after the release-records commit `bd76f7c5` (Pages #1403, success by 20:32:34 SAST):
+  - the live manifest (`cc969bba…a9e`) and verifier (`451f8700…ed06`) were each hash-checked first;
+  - the verifier, run unchanged 20:32:43–20:33:39 SAST: **manifest_ok true, 175/175**;
+  - raw report `reviews/evidence/2026-12-11-signals-c4-settled-live-verify-report.json` (36,932 B, sha256 `ca262b45…5933`), byte-identical to the page's output by the same method as §3. It was committed alone in `11fcc552`, whose message also names these record edits; they follow in the next commit.
+- **Branches:** `signals-c4-rc` (`b6af5058`), `signals-c4-ui` (`c9302ae7`) and `signals-c4-assessment` (`85adabbf`) were deleted on GitHub's branches page after containment was proven: each an ancestor of main, and GitHub showed 0 commits ahead. `git push --delete` is refused at the proxy. Remaining: main, the seven O3 branches and the two retained C13 branches (O8).
+
+## 7. Still open, outside C4
 
 O7 and O8 (Chad's decisions), ATAP follow-up only after 15 Jan 2027, NOAA GOES recheck 18 Dec, NOAA DIVER lead filed for Animals. No next item starts on this approval.
