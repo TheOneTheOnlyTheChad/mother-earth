@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 12 Dec 2026
 
+## 12 Dec (see commit time) — **Overview 0d repair: mini close-out results** (records only; 0/175 served paths changed)
+- **Mac mirror sync, preserve-first, to `aa17fdb`:** 24 paths (15 added, 9 updated). The 9 overwritten files were first preserved in `_sync-preserved/20261212T042713Z-overview-histgate/pre/` (1,831,333 B); all 9 equalled main `98c59a5`, so there were no local edits. 24/24 hash-checked after the copy.
+- **Mac `_review` cleanup:** `signals-overview-histgate` packet: 11 Git-identical files deleted (17,689 B); 4 unique files (diff, diffstat, HEAD.txt, SHA256SUMS; 18,799 B) kept in `_review/_retained-signals-2026-12-12-overview-histgate/` with `RETAINED-LOG.txt`. The transfer folder `_review/_sync-incoming-aa17fdb` was removed (27 files, 2,632,622 B). The first delete attempt was refused because the session's delete grant had lapsed; one new batched grant for Mother Earth and Downloads was approved, and the cleanup then completed. Downloads: nothing of this thread's. `_to_delete/` was untouched (Chad empties it).
+- **Pointer fix `75877e6`:** PROJECT-INDEX and checklist §1 still cited plan rev 1.58; both corrected to 1.59.
+- **Project (lean, 8 docs):** 5 were replaced, each uploaded straight from the repo file: HANDOVER-CURRENT (the new handover, including its §6 folder results), START-HERE, PROJECT-INDEX, the plan and the checklist. WORKING-RULES, the workflow and the master spec are unchanged. Knowledge 67,915 B. No doc was added or removed.
+- **Then:** sync of this commit and `75877e6` to the Mac, preserve-first; results in the reply.
+
 ## 12 Dec (see commit time) — **Overview 0d repair: mini close-out** (records only; 0/175 served paths changed)
 - **GPT's post-merge check** (PASS for merge integrity and served preservation through `121af1ca`) filed unchanged: `reviews/2026-12-12-signals-overview-histgate-postmerge-check-gpt.md` (2,540 B, sha256 `441b8a9409dc5cf1fb4928dae12f35596fb1241dd611719d7397abf41ab6d66c`, equal to GPT's original). The main 46/46 after the merge is Claude's run.
 - **Pages #1410** (`121af1ca6f344ee64d9d9f11edbe5a1d0a00237b`, records after the merge): success, 06:21:02 → 06:22:03 SAST (GitHub run list).

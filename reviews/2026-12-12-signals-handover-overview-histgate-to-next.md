@@ -99,7 +99,8 @@ At the C4 close-out (Chad, 12 Dec):
 - **Repo** on GitHub (`TheOneTheOnlyTheChad/mother-earth`; Pages serves main).
 - **Mac mirror** `~/Documents/Mother Earth`, synced preserve-first at this close-out (workflow v1.3 and both templates included):
   - **`_review/`:** C4 packets cleaned; unique files kept in `_review/_retained-signals-2026-12-12-c4/` (19 files with `RETAINED-LOG.txt`), beside the earlier `_retained-*` folders.
-  - **`_sync-preserved/`:** a new `…-c4-closeout` folder.
+  - **`_sync-preserved/`:** a new `…-c4-closeout` folder; at the overview-0d mini close-out also `20261212T042713Z-overview-histgate/pre/` (9 files, 1,831,333 B, all equal to main `98c59a5`, so no local edits were lost).
+  - **Overview-0d mini close-out:** the 24 changed paths were synced and hash-checked (15 added, 9 updated). The `_review/signals-overview-histgate` packet was cleaned: 11 Git-identical files deleted, 4 unique files (diff, diffstat, HEAD.txt, SHA256SUMS) kept in `_review/_retained-signals-2026-12-12-overview-histgate/` with `RETAINED-LOG.txt`. The transfer folder was removed.
   - **`_to_delete/`:** for Chad; it now also holds `c4-r1-stale-capture/` (3 altered PNG transfers).
   - **`_private-history/2026-12-10-c8-original/`** is PRIVATE.
   - **`_source-data/signals-ndbc-dir/`** is PRIVATE, never commit or publish: the six NDBC `.gz` originals (538,676 B), CHECKPOINTS.md, SHA256SUMS and `papers-PRIVATE/` (Kuik 1988, Ewans 1998).
