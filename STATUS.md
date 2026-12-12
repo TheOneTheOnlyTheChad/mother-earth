@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 12 Dec 2026
 
+## 12 Dec, 16:52–16:57 SAST (clock readings) — **SIGNALS C5 acquisition and science checks** (records only; no build)
+- **Chad (12 Dec):** "Approve: C5 acquisition under assessment `69964c3445b74cb819771d8aa71a1bb3440cf5bf`: the three named requests, total response-body ceiling 2,297,152 B. Fetch sequentially with checkpoints; offer saves together, with per-file fallback. Report the science checks before any website build. Keep C1 unchanged."
+- **Acquisition (14:52:37–14:53:57 UTC):** in Chad's Chrome, anonymous, one request at a time. Each had a write-ahead Mac checkpoint, a `started` receipt and a streaming ceiling. #1 waveform 299,008 B (`aa8017fa…54a2`), #2 response 10,795 B (`6342870b…f5d1`), #3 repeat identical to #1. Total 608,811 B. Dataselect 1.1.94, station 1.1.61. Batch save allowed by Chad; Mac hashes equal; retained in `_source-data/signals-seismic-c5/`; Downloads cleaned.
+- **Science checks:** 73 Steim-2 records, 192,000 samples, ε 19.538 ms, boundary misfit 0, all records clock-locked with timing quality 100 and no clipping or saturation flags. Response stage product 0.999979, evalresp 1.000002, −3 dB 0.0029–16.2 Hz, FIR delay 0.43045 s (metadata). Pinned processing reproduces the live SUR envelope byte for byte. MBAR peak 1.295 mm/s at 01:41:35.17; 0.305 of an assumed 24-bit word; no evidence of clipping. Association consistent at both stations (MBAR −0.74 s, SUR +1.09 s; observed cross-station 240.37 s vs predicted 238.54 s).
+- **Records:** `docs/concepts/SIGNALS-C5-ACQUISITION-RESULTS.md`; evidence `reviews/evidence/2026-12-12-signals-c5-acquisition/` (checks JSON, check figure, fetch log, source hashes, consolidated script rerun once and reproduced). No data files in Git.
+- **Not done:** no build, merge, deployment or contact. C1 untouched. Next: GPT's review of the results; then Chad's preview go.
+
 ## 12 Dec, 15:59 SAST (clock reading at commit) — **SIGNALS C5 assessment rev 2.1** (narrow R5 amendment; docs only)
 - **GPT's focused recheck of rev 2** (`f540d28e`): R1–R4 closed; R5 narrow REVISE. Filed unchanged: `reviews/2026-12-12-signals-c5-assessment-r2-recheck-gpt.md` (6,528 B, sha256 `43bc58fb1752e1682008991b0c0a30751180baa6ba07bbb4df137bc18679bd32`) and evidence zip (24,298 B, `8c6b97bafddff368ac935a7d99e8f3e528f178b9d5bc4b19e24f6f2f7419165e`; internal SHA256SUMS pass).
 - **Chad (12 Dec):** file the recheck, amend that paragraph, return the exact head; no downloads or build; asked whether acquisition starts downloads and for the saves to be lined up so he can allow them at once.

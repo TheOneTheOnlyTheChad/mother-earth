@@ -1,5 +1,7 @@
 # SIGNALS programme checklist (compact current view)
 
+**Rev 171, 12 Dec 2026 — compact current view.** Rev 171: **C5** ☑ Chad's acquisition Approve line (assessment `69964c34`); ☑ three requests, 608,811 B, sequential with checkpoints, batch save; ☑ retained privately; ☑ science checks (`docs/concepts/SIGNALS-C5-ACQUISITION-RESULTS.md`); ☐ GPT review of results (and of rev 2.1's R5 closure); ☐ Chad's preview go; ☐ preview; ☐ RC; ☐ Approve. No build. C1 unchanged.
+
 **Rev 170, 12 Dec 2026 — compact current view.** Rev 170: **C5** ☑ GPT focused recheck of rev 2 filed unchanged (R1–R4 closed; R5 narrow); ☑ rev 2.1 (§5 write-ahead checkpoints, missing receipt = unknown outcome, batched save); ☐ GPT R5 closure; ☐ Chad's D1–D9; ☐ acquisition go; ☐ preview; ☐ RC; ☐ Approve. Nothing downloaded. C1 unchanged.
 
 **Rev 169, 12 Dec 2026 — compact current view.** Rev 169: **C5** ☑ GPT review of rev 1 (REVISE R1–R5) filed unchanged; ☑ assessment rev 2 (R1 independent SUR fetch, 4 requests ≤ 78,800 B; R2 one 20 s deadline; R3 processing flags and timing; R4 metric wording; R5 Chrome acquisition procedure); ☐ GPT focused recheck; ☐ Chad's D1–D9; ☐ acquisition go; ☐ preview; ☐ RC; ☐ Approve. Nothing downloaded. C1 unchanged.
