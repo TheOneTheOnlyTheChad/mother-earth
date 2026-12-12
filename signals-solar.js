@@ -32,6 +32,9 @@ window.__sgSolarState = Object.freeze({ get state() { return S.state; }, get why
   get sel() { return S.sel; }, get marks() { return S.marks.map(m => m.key); }, get retries() { return S.retries; } });
 
 const btn = $('sx-open'), status = $('sx-status'), view = $('sx-view');
+const LS = new Set(), snap = () => { const r = S.state === 'ready', F = Object.freeze; return F({ generation: S.gen, state: S.state, sel: r ? S.sel : null,
+  minute_start_utc: r ? new Date(T0 + S.sel * 6e4).toISOString() : null, n: r ? N : 0, source: r ? F({ id: CARD[0][1], sha256: PINS.data[2] }) : null }); };
+const notify = t => { const n = snap(); LS.forEach(f => { try { f(t, n); } catch (e) {} }); }; 
 const p2 = n => String(n).padStart(2, '0');
 const hm = (i, off = 0) => { const d = new Date(T0 + i * 60000 + off * 3600000); return `${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}`; };
 const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
@@ -112,7 +115,7 @@ function fail(gen, why) {
   if (gen !== S.gen) return;
   retire(); clearView(); S.state = 'failed'; S.why = why;
   status.textContent = `Couldn’t load the X-ray record (${why}). Nothing is shown.`;
-  btn.hidden = false; btn.disabled = false; btn.textContent = 'Try again';
+  btn.hidden = false; btn.disabled = false; btn.textContent = 'Try again'; notify('failed');
 }
 async function readCapped(r, cap) {
   const big = () => new Error('stopped reading the data file: larger than expected');
@@ -126,7 +129,7 @@ async function readCapped(r, cap) {
 async function open(t0) {
   retire(); clearView();
   const gen = S.gen, ctl = new AbortController(); S.ctl = ctl; S.state = 'loading'; S.why = ''; S.retries = 0;
-  btn.disabled = true; status.textContent = 'Loading the X-ray record (one file, about 16 KB)…';
+  btn.disabled = true; status.textContent = 'Loading the X-ray record (one file, about 16 KB)…'; notify('cleared');
   const LATE = 'it took longer than 20 seconds', left = () => DEADLINE_MS - (performance.now() - t0);
   const timer = setTimeout(() => fail(gen, LATE), Math.max(0, left()));
   const alive = () => gen === S.gen && S.state === 'loading' && !ctl.signal.aborted;
@@ -147,7 +150,7 @@ async function open(t0) {
     if (left() < 0) throw new Error(LATE);
     clearTimeout(timer); S.ctl = null; S.state = 'ready';
     view.style.visibility = ''; view.inert = false; btn.hidden = true;   // commit
-    status.textContent = 'Loaded: four hours of GOES-18 X-ray measurements around the X5.1 flare of 11 November 2025.';
+    status.textContent = 'Loaded: four hours of GOES-18 X-ray measurements around the X5.1 flare of 11 November 2025.'; notify('ready');
   } catch (e) {
     clearTimeout(timer);
     if (!alive()) return;
@@ -230,7 +233,7 @@ function read() {
   $('sx-read').textContent = `Minute starting ${hm(i)} UTC (${hm(i, 2)} SAST) · ${v('b', 'XRS-B')} · XRS-B level ${D.channels.b.b_level[i]} · ${v('a', 'XRS-A')} · `
     + `XRS-B quality: ${chanQual('b', i)} · XRS-A quality: ${chanQual('a', i)} · ${ecfText(D.shared.electron_correction_flag[i])} · ${senText(D.shared.xrs_primary_chan[i])}${ev.length ? ' · ' + ev.join('; ') : ''}`;
 }
-function select(i) { S.sel = Math.max(0, Math.min(N - 1, i)); read(); }
+function select(i) { S.sel = Math.max(0, Math.min(N - 1, i)); read(); notify('selection'); }
 function onKey(ev) {
   const to = { ArrowRight: 1, ArrowLeft: -1, PageUp: 10, PageDown: -10 }[ev.key];
   if (to !== undefined) { ev.preventDefault(); select(S.sel + to); } else if (ev.key === 'Home') { ev.preventDefault(); select(0); } else if (ev.key === 'End') { ev.preventDefault(); select(N - 1); }
@@ -243,9 +246,10 @@ addEventListener('pagehide', () => {   // leave nothing that looks ready: releas
   if (S.state === 'idle') return;
   retire(); clearView(); S.state = 'idle'; S.why = '';
   btn.hidden = false; btn.disabled = false; btn.textContent = 'Show the X-ray record again';
-  status.textContent = 'Released when you left the page. Nothing is loaded; open it again to reload.';
+  status.textContent = 'Released when you left the page. Nothing is loaded; open it again to reload.'; notify('cleared');
 });
 let rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || !S.D) return; rz = requestAnimationFrame(() => { rz = 0; if (S.D) { try { draw(); } catch (e) { fail(S.gen, 'the observation could not be shown'); } } }); }).observe(view);
 
 window.__sgSolar = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); } });
+window.__solarBridge = Object.freeze({ snapshot: snap, on(f) { LS.add(f); return snap(); }, off(f) { LS.delete(f); } }); document.dispatchEvent(new Event('sx-bridge'));
 })();

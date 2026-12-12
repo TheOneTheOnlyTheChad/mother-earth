@@ -561,13 +561,21 @@ addEventListener('pagehide',()=>{stop('when you left');g++;clear();busy=false;b.
   <section id="solar" class="sg-obs" aria-labelledby="sx-h">
     <h3 id="sx-h">10. Solar frequencies: connect the Sun’s appearance with its activity</h3>
     <p class="sg-tags"><span class="ev obs">Observed</span> Historical replay, 11 November 2025, 08:00–12:00 UTC · One spacecraft · Not live</p>
-    <p>Four hours of the Sun’s X-ray output measured by NOAA’s GOES-18 satellite as an X5.1 solar flare erupted, in two wavelength bands. X-rays at these wavelengths are light of very high frequency, about 10¹⁷–10¹⁸ Hz, absorbed high in the atmosphere, so they are measured from orbit. The Sun’s picture at the same minutes is not shown yet.</p>
+    <p>Four hours of the Sun’s X-ray output measured by NOAA’s GOES-18 satellite as an X5.1 solar flare erupted, in two wavelength bands. X-rays at these wavelengths are light of very high frequency, about 10¹⁷–10¹⁸ Hz, absorbed high in the atmosphere, so they are measured from orbit. Once the record is open, you can also show NOAA’s extreme-ultraviolet image of the Sun for the four-minute window that contains the selected minute.</p>
     <p class="sg-where"><b>Where:</b> the X-Ray Sensor on GOES-18, in geostationary orbit about 35,800 km above the equator (NOAA’s spacecraft named in every value). This is the instrument, not the flare, which was on the Sun near the centre of its disc.</p>
     <div class="sg-load" id="sx-load">
       <button type="button" id="sx-open">Show the X-ray record (one file, about 16 KB)</button>
       <p class="sg-status" id="sx-status" role="status" aria-live="polite">Not loaded. Nothing is fetched until you ask; the first time also loads this section’s code, about 25 KB.</p>
     </div>
     <div class="sg-view" id="sx-view" hidden></div>
+    <h4 id="su-h">The Sun at the selected minute: GOES-18 SUVI, 131 Å</h4>
+    <p>An extreme-ultraviolet image from the same spacecraft’s Solar Ultraviolet Imager. Each image is NOAA’s four-minute composite of three exposures; the X-ray cursor picks the window that contains its minute. Illustrative only: brightness here is not a measurement.</p>
+    <div class="sg-load" id="su-load">
+      <button type="button" id="su-open" disabled>Show the Sun’s image for the selected minute</button>
+      <p class="sg-status" id="su-status" role="status" aria-live="polite">Available once the X-ray record above is loaded.</p>
+    </div>
+    <div class="sg-view" id="su-view" hidden></div>
+    <p class="dim">Images: NOAA NCEI, GOES-R SUVI Level 2 composite images, 131 Å, GOES-18, version 1-0-2, doi:10.25921/D60Q-G238; data from <a href="https://www.ncei.noaa.gov/products/goes-r-solar-ultraviolet-imager-suvi/">NCEI’s SUVI product page</a>. Processed for display by Mother Earth (one fixed logarithmic map, 2 × 2 averaging); NOAA reports a calibration and compositing fault in these composites from May 2025. No NOAA endorsement implied.</p>
     <p class="dim">Credit: NOAA NCEI, GOES-R XRS Level 2 science-quality 1-minute averages and flare summary, data version 2-2-2 (GOES-18). Display, readouts and tables by Mother Earth; no NOAA endorsement implied. <a href="sources.html#signals-solar">Sources &amp; Details</a></p>
   </section>
   <section id="radio" class="sg-obs" aria-labelledby="ra-h">
@@ -723,11 +731,22 @@ addEventListener('pageshow',e=>{if(e.persisted&&!window.__sgSeismic&&b.disabled)
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the X-ray panel ('+w+'). Nothing is shown.'};
 b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSolar){window.__sgSolar.open(t0);return}if(s)return;const k=++g;
-b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-solar.js?v=202612031200';s.integrity='sha384-ZbEPW35/4jbNMmZF9vOet+DYbM6tvPnIQ0pjQrDWTCWaOQxC9ET0Gt+MFXifDCco';
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-solar.js?v=202612121800';s.integrity='sha384-rgwnCAEBVgeb7U6HuGajzcX6Q02Fqpav0gUeYQvJz+7FrybnPcCPoeIAb5eKf0FK';
 tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgSolar)return f(k,'its code is not usable');g++;window.__sgSolar.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
+<script>(()=>{const $=i=>document.getElementById(i),b=$('su-open'),st=$('su-status'),M=()=>window.__sgSuvi,L=b.textContent;let g=0,s=null,tm=0,B=null;
+const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}},rd=()=>!!B&&B.snapshot().state==='ready';
+const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=!rd();b.textContent='Try again';st.textContent='Couldn’t load the image panel ('+w+'). The X-ray record above is not affected.'};
+const par=(t,n)=>{if(M()&&window.__sgSuviState.st!=='idle')return;if(n.state!=='ready'){if(s){g++;drop();b.textContent=L}b.disabled=true;st.textContent='Available once the X-ray record above is loaded.'}else if(!s){b.disabled=false;if(b.textContent===L)st.textContent='Not loaded. Nothing is fetched until you ask; the first time also loads the image code.'}};
+const att=()=>{if(B||!window.__solarBridge)return;B=window.__solarBridge;par('init',B.on(par))};att();document.addEventListener('sx-bridge',att);
+b.addEventListener('click',()=>{const t0=performance.now();if(M()){M().open(t0);return}if(s||!rd())return;const k=++g;b.disabled=true;st.textContent='Loading…';
+s=document.createElement('script');s.src='signals-suvi.js?v=202612121800';s.integrity='sha384-Zkd8bUG+o9wPsxmGblLWuSQZKDiTBU7ODaLhjrXi+smS++m/lM2dJMX//R/D+DMP';
+tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));
+s.onload=()=>{if(k!==g)return;drop();if(!M())return f(k,'its code is not usable');M().open(t0)};
+s.onerror=()=>f(k,'code not fetched or not matching');document.body.appendChild(s)});
+addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=!rd();b.textContent=L;st.textContent='Stopped when you left the page. Nothing was loaded.'})})();</script>
 <script>(()=>{const b=document.getElementById('em-open'),st=document.getElementById('em-status'),L=b.textContent;let g=0,s=null,tm=0;
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the band comparison ('+w+'). Nothing is shown.'};
