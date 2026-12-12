@@ -4,6 +4,16 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 12 Dec 2026
 
+## 12 Dec (see commit time) — **SIGNALS overview historical size-gate repair merged** (tests/tooling and records only; 0/175 served paths changed)
+- **Approve line (Chad):** "Approve: merge signals-overview-histgate at afc92b3d6bd58b0da26cb61dcd0280b5ed677705 into main. This approves the reviewed tests/tooling repair and records only. Confirm all 175 served paths remain unchanged, record the Pages result, and update the overview-debt entries in the plan, checklist and START-HERE. Use the bounded served comparison; no full live verifier is required."
+- **Before merge:** remote main `98c59a5` and branch head `afc92b3` re-read with `git ls-remote`; main an ancestor of the approved head.
+- **Merge `b63ba6a4983ac0b86334b8728b4522788f87c85f`** (`--no-ff`; parents `98c59a5`, `afc92b3`; tree = approved head tree), pushed 06:18:55 SAST (clock reading). Changed paths since `98c59a5`: the three test files and records only.
+- **Bounded served comparison:** clean `git archive` of the merge, `release_manifest.mjs … --check` → "equal: 175 paths; added 2, changed 3, removed 0". No live verifier run (not required for a tests-only change; Chad).
+- **Pages #1409** (`b63ba6a`): success, 06:18:55 → 06:19:58 SAST (GitHub run list).
+- **After merge (Claude):** `signals-overview-ui` 46/46 on main.
+- **Records:** plan rev 1.59 (§4c, §9), checklist rev 155 (OV-0d resolved), START-HERE §0, §2, §5, §6.3; stale "proposed next item" lines in HANDOVER.md and PROJECT-INDEX updated. This records commit will trigger another Pages run (result in the reply).
+- **Carried unchanged:** C1, C5–C7, C9–C12, C14–C16 (each on Chad's go), C3b optional; all C4, C13 and earlier limits; owner decisions O1–O3 and O5–O8 open (O4 resolved), ATAP after 15 Jan 2027, NOAA GOES recheck 18 Dec. Branch `signals-overview-histgate` is now fully merged. **No next item selected; holding.**
+
 ## 12 Dec (see commit time) — **SIGNALS overview historical size-gate repair: GPT preview review PASS filed** (records only; 0/175 served paths changed)
 - **GPT's review** (PASS, no revision required, for head `6144f485e71760580b7c16e578447c0dadc7a70d`) filed unchanged at 06:16:46 SAST (clock reading): `reviews/2026-12-12-signals-overview-histgate-preview-review-gpt.md` (7,206 B, sha256 `9a6bd380fe39e4cb91280d24de906c350df7249af354e7a7a2a7e2f52518a80a`) and `reviews/evidence/2026-12-12-signals-overview-histgate-preview-review-gpt/SIGNALS-OVERVIEW-HISTGATE-PREVIEW-REVIEW-EVIDENCE-2026-12-12.zip` (46,329 B, sha256 `dd6301798b377244c994ff26cfb91bd82199a9014dc5f5ec7f6d630cdefc5c4e`); both equal GPT's originals in its folder. The three reviewed code files in the ZIP are byte-identical to the branch at `6144f48`.
 - **Attribution:** GPT's fresh work is its own: exact-diff and blob identity checks, 13/13 synthetic focused checks of `overviewGrowth` (not a full-history replay), and 175/175 Mac-mirror served files. The historical-gates **40/0**, overview **46/46** (main 45/46), suite-level fault controls and boundary results are **Claude's** runs.

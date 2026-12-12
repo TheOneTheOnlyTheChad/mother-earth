@@ -1,7 +1,8 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 1.58, 12 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 1.59, 12 Dec 2026)
 
 Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
 
+- **Rev 1.59** (12 Dec): **overview 0d historical size-gate repair merged** (tests/tooling and records only): merge `b63ba6a4983ac0b86334b8728b4522788f87c85f` of approved head `afc92b3`; GPT preview review PASS filed; `historical-gates.test.cjs` 40/0 and `signals-overview-ui` 46/46 (Claude's runs); 0/175 served paths changed; Pages #1409. Pages attribution corrected: final C4 close-out main `98c59a5` deployed in #1408 (#1405 was `659bafce`). No next item selected.
 - **Rev 1.58** (12 Dec): **C4 closed out** (`reviews/2026-12-12-signals-closeout-c4.md`): fresh close-out live run 175/175 with manifest_ok; release boundary re-proven; C4 branches confirmed deleted; `_review` packets cleaned; mirror and Project synced; handover `reviews/2026-12-12-signals-handover-c4-to-next.md`. Current-state lines brought up to C4 (§1 table and in-force line, §2 C4 status, §3 order, §4c, §8, §9). Carried: overview 0d (proposed next item: its bounded repair, on Chad's go), the principal-checkbox reset, the `11fcc552` message slip. No next item selected.
 - **Rev 1.57** (11 Dec): GPT's C4 RC review PASS filed unchanged; **C4 released on Chad's Approve line**: merge `fbafe04` of RC head `b6af5058` (candidate `ec8c2f88`), Pages #1402, live manifest equal, verifier 175/175 with manifest_ok, focused live checks pass; overview 0d carried unchanged. Record `reviews/2026-12-11-signals-c4-release-record.md`. Close-out next.
 - **Rev 1.56** (11 Dec): GPT's C4 preview r1 recheck PASS filed unchanged; **C4 release candidate** `signals-c4-rc` on current main (Animals records preserved), served candidate `ec8c2f88`: Sources entry and dated §3 note, REGISTER C4 entry, manifest coverage of `assets/signals/swelldir/` (175 paths; added 2, changed 3), pinned verifier; C13 0e frozen on its reviewed pair with its 1,500 B cap; overview 0d failure on main raised. Caps and carried limits unchanged. Record `reviews/2026-12-11-signals-c4-rc.md`. No merge or deployment.
@@ -358,7 +359,7 @@ Each item lists:
 | C2 | next programme, assessment first, on Chad's go (§2, §9) |
 
 ### 4c. Current exceptions and limits (rev 1.22)
-- **No formerly failing suite fails by construction now.** Expected current results: `smoke-fixes` 114/114 (on `serve-core-on.py`); `signals-ui` 66/66; `signals-sound-ui` 87/87; `signals-iono-activated` public 55/55; `signals-overview-ui` 46/46; `signals-radioastro-ui` 57/57; `signals-animals-ui` 108/108; `tooling-t1-t2` 14/14; `historical-gates.test.cjs` 22/22; `animals-tab-ui` 315/0 by composition (current 273, historical 42). *(Updated 12 Dec: `historical-gates.test.cjs` is 36/0 since C4's RC (12 results, 15 fault controls, with C13 0d, 0h and 0e frozen); `signals-overview-ui` is 45/46, see the superseded expectation below; the C4 suites are `signals-swelldir-ui` 82/0 and `test_build_swelldir.py` 36/0.)*
+- **No formerly failing suite fails by construction now.** Expected current results: `smoke-fixes` 114/114 (on `serve-core-on.py`); `signals-ui` 66/66; `signals-sound-ui` 87/87; `signals-iono-activated` public 55/55; `signals-overview-ui` 46/46; `signals-radioastro-ui` 57/57; `signals-animals-ui` 108/108; `tooling-t1-t2` 14/14; `historical-gates.test.cjs` 22/22; `animals-tab-ui` 315/0 by composition (current 273, historical 42). *(Updated 12 Dec: `historical-gates.test.cjs` is 36/0 since C4's RC (12 results, 15 fault controls, with C13 0d, 0h and 0e frozen); `signals-overview-ui` was 45/46 until the 0d repair, see below; the C4 suites are `signals-swelldir-ui` 82/0 and `test_build_swelldir.py` 36/0.)*
 - **Fresh and reused kept apart (Animals):** section 13 46/0 and its 15 active controls are fresh at `8981589`; 269 functional results are reused from `0c5b3b2` (non-13 code byte-identical); 315/0 is a composition, not one full run.
 - **Freshly re-proven (9 Dec):** activation local mode with the private inputs, **56/56 at RC head `05ef230`, baseline `e4e3e75`** (Claude's evidence, `reviews/evidence/2026-12-09-signals-c2-release/iono-activated-local-05ef230.log`; not a GPT run). The earlier 54/2 at `85bf85a` is historical: its 2 failures were the old 0g/0k checks, since repaired and frozen.
 - **Not freshly re-proven:** the full sound BREAK set after T3 (5 selected re-proven); the Animals non-13 functional mutation controls.
@@ -366,7 +367,7 @@ Each item lists:
 - **Sources at 320 px:** 36 px overflow from three older entries (DOI, LROC terms, MODIS), outside S12's 360+ contract.
 - **Optional tidy, not done:** unused legacy helpers in `phase1/animals-tab-ui.test.cjs`. The RETIRED_13 owner text prints a harmless double full stop; left as is.
 - **Investigations:** G11, F11 (below). **Disclosures:** L13, A12. **Untested:** V1–V4 (§5).
-- **Superseded expectation (12 Dec):** `signals-overview-ui` is no longer 46/46. Its 0d fixed-base `signals.html` growth check (cap 16,500 B) fails on main: 29,268 B before C4, 31,139 B after. Carried historical test debt (GPT's C4 RC review); which release first crossed the cap is not established. The bounded repair is the proposed next item, only on Chad's go, keeping the original limit on a reviewed pair.
+- **Overview 0d (12 Dec, rev 1.59):** **resolved 12 Dec (tests/tooling and records only):** frozen as historical 0d on its reviewed pair `bdcea3b` → `aed7627` (16,255 B ≤ 16,500 B, limit unchanged; three fault controls); merge `b63ba6a` of `afc92b3` on Chad's Approve line after GPT's preview PASS; Pages #1409; 0/175 served paths changed. First crossing on main was C2 (`05ef230`, 18,427 B). Record `reviews/2026-12-12-signals-overview-histgate-preview.md`. Expected now: `signals-overview-ui` **46/46**; `historical-gates.test.cjs` **40/0** (13 results, 18 fault controls). The aggregate HEAD growth (31,139 B) is printed as information only; the historical 0d is not a budget for future page growth (GPT), so later changes keep their own reviewed budgets.
 - **C4 (released 11 Dec):** the principal-direction checkbox clears when the selection passes through the missing half-hour (observation, not changed); module headroom 304 B; spread uncertainty not quantified; NDBC's sensor-accuracy page lists no SCOOP direction accuracy (page-scoped); commit `11fcc552` message slip disclosed, history not rewritten.
 
 ### Findings needing investigation (not yet defects)
@@ -412,7 +413,7 @@ Results become disclosed scope. Nothing is claimed beyond what was run.
 - **C4 (11 Dec, after the release; confirmed 12 Dec at the close-out):** `signals-c4-assessment` (`85adabbf`), `signals-c4-ui` (`c9302ae7`) and `signals-c4-rc` (`b6af5058`), each an ancestor of main (0 ahead), deleted in the GitHub branches page. Nothing retained.
 - **Preserve:** Animals, Sun, Earth from Space, Cape Town and the widths preview.
 
-## 9. Status of every remaining Signals item (rev 1.58)
+## 9. Status of every remaining Signals item (rev 1.59)
 | Item | Status | What it waits for |
 |---|---|---|
 | C0, C17, F1, S12; T1–T3, X14, Schumann check 12; historical gates, sound 1c, Animals separation, `smoke-fixes` lane | **done** | — |
@@ -423,7 +424,7 @@ Results become disclosed scope. Nothing is claimed beyond what was run.
 | C13 §11 spectrum reference (A, reference only) | **released 11 Dec** (merge `9428727`; live 173/173; record `reviews/2026-12-11-signals-c13-release-record.md`); closed out 11 Dec | none; O8 (two retained branches) is Chad's |
 | C1 §10 SUVI pairing (A) | remaining | assessment and announced download; Chad's go |
 | C4 §3 directional swell (A) | **released 11 Dec and closed out 12 Dec** (merge `fbafe04`; live 175/175; record `reviews/2026-12-11-signals-c4-release-record.md`; close-out `reviews/2026-12-12-signals-closeout-c4.md`) | none |
-| Overview 0d historical size gate (test debt) | **carried**: fails on main (29,268 B before C4, 31,139 B after; cap 16,500 B) | **proposed next item**: bounded historical-gate repair, only on Chad's go after orientation |
+| Overview 0d historical size gate (test debt) | **done** — **resolved 12 Dec (tests/tooling and records only):** frozen as historical 0d on its reviewed pair `bdcea3b` → `aed7627` (16,255 B ≤ 16,500 B, limit unchanged; three fault controls); merge `b63ba6a` of `afc92b3` on Chad's Approve line after GPT's preview PASS; Pages #1409; 0/175 served paths changed. First crossing on main was C2 (`05ef230`, 18,427 B). Record `reviews/2026-12-12-signals-overview-histgate-preview.md` | none |
 | C5 §6 second station (A) | remaining; **EarthScope decision resolved 10 Dec: wait; Chad's free account ready** | assessment and Chad's go |
 | C6 §6 normal modes (A, larger) | remaining; account ready | as C5 |
 | C7 §1 Sentinel-2, then radar (A) | remaining | as C1 |

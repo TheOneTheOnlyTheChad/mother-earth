@@ -7,7 +7,7 @@ Rev 2 (compact), 10 Dec 2026 · Claude. This file no longer accumulates thread b
 
 ## Summary at hand-over (12 Dec 2026, after the C4 close-out)
 - **Live:** SIGNALS C4 (merge `fbafe04`, RC head `b6af5058`, served candidate `ec8c2f88`); served comparison in force: the C4 175-path manifest and pinned verifier (START-HERE §2). Hub 0.6.25 untouched.
-- **Programme:** SIGNALS completion, **no next item selected**. Proposed next item, only on Chad's go after orientation: the bounded overview historical-gate repair (overview 0d). The next thread orients, checks, reports and **HOLDS**.
+- **Programme:** SIGNALS completion, **no next item selected**. The proposed overview 0d repair was done 12 Dec on Chad's go (merge `b63ba6a`, tests/tooling and records only; START-HERE §6.3). The next thread orients, checks, reports and **HOLDS**.
 - **Open privacy item O7:** GitHub's cached pre-cleanup C8 commits, unresolved pending Chad's Support decision.
 - **O8:** the two retained C13 branches (not ancestors of main); keep or delete is Chad's decision.
 - **Everything unresolved:** `START-HERE.md` §6 (owner decisions, Signals remaining work and limits, and every other feature's queued, parked or held items, with sources).
