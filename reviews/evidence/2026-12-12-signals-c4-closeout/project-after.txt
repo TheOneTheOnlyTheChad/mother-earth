@@ -1,0 +1,13 @@
+SIGNALS C4 close-out, §6 Project after (Claude, 12 Dec 2026, project_info at about 05:06 SAST)
+
+8 documents, knowledge 66,250 (before: 8 documents, 59,327; +6,923). No file uploads; none removed; none added.
+Replaced from Git at 5015b354 (each Project write's version = sha256 of the committed file, checked):
+  claude/HANDOVER-CURRENT.md            675a7105…62d7 = reviews/2026-12-12-signals-handover-c4-to-next.md
+  claude/START-HERE.md                  fec5cb5b…0e624 = START-HERE.md
+  claude/MOTHER-EARTH-WORKFLOW.md       3985de27…a85a = docs/workflow/MOTHER-EARTH-WORKFLOW.md (v1.3)
+  claude/PROJECT-INDEX.md               a9181413…0ed9 = docs/PROJECT-INDEX.md
+  claude/concepts/SIGNALS-COMPLETION-PLAN.md 8c9adcb9…80e1 = rev 1.58
+  claude/concepts/SIGNALS-CHECKLIST.md  e8eacd5d…e030 = rev 154
+Unchanged: claude/WORKING-RULES.md (= main), claude/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md (= main).
+Note: the first write attempt was refused by the Project tool until each document's current text had been shown; the shown
+texts were the Git versions hash-checked before (project-before.txt), so the repeat writes replaced nothing unique.

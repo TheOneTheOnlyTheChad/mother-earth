@@ -1,0 +1,12 @@
+SIGNALS C4 close-out, §4 Mac mirror sync (Claude, 12 Dec 2026)
+
+Sync 1 at d7a8529c (close-out records), 05:04-05:05 SAST:
+  Range 1c5701ca..d7a8529c (the mirror was at the C13 close-out; checked: all 16 previously modified files equalled 1c5701ca, the 65 added files were absent,
+  and both workflow templates on the Mac said v1.2).
+  92 paths (74 added, 18 modified; 5,164,504 B) sent as one zip (2,923,092 B, sha256 fba67aed…81c9) to
+  _sync-preserved/20261212T030400Z-c4-closeout/; extracted copy verified 92/92 against its SHA256SUMS before use.
+  Preserve-first: the 18 Mac files about to be overwritten were copied to pre/ (2,608,005 B) with PRE-SHA256SUMS.
+  Written 92; mirror check 92/92 OK. Workflow v1.3 and both templates v1.3 now on the Mac.
+  Transfer zip (2,923,092 B) and extracted copy (95 files, 5,170,008 B) removed after the check; kept: pre/, PRE-SHA256SUMS,
+  SYNC-SHA256SUMS, SYNC-PATHS.txt.
+Sync 2 (5015b354 and the final close-out commit): reported in STATUS and the reply.

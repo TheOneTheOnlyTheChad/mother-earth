@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 12 Dec 2026
 
+## 12 Dec (see commit time) — **SIGNALS C4 close-out: sync and Project** (records only; 0/175 served paths changed)
+- **Mac mirror, sync 1 at `d7a8529c`:** 92 paths (74 added, 18 modified); the 18 overwritten files preserved first in `_sync-preserved/20261212T030400Z-c4-closeout/pre/` (2,608,005 B); 92/92 hash-checked; workflow v1.3 and both templates now v1.3 on the Mac (`mirror-sync.txt`).
+- **Stale lines fixed while preparing the Project copies** (`5015b354`): PROJECT-INDEX cited ENQUIRIES-ANIMALS rev 10 (now rev 12); START-HERE O6 cited rev 11 and listed EarthScope 15 Dec as due although O4 was resolved; plan §4c expected results and the C4 assessment line.
+- **Project:** 8 documents, knowledge 59,327 → **66,250**; six replaced from Git (HANDOVER-CURRENT, START-HERE, workflow v1.3, PROJECT-INDEX, plan rev 1.58, checklist rev 154), each byte-identical to the committed file; WORKING-RULES and the master spec unchanged; none removed (`project-after.txt`).
+- **Memory:** Project memory `areas/signals.md` and `areas/work-order.md` updated to the C4 close-out and the proposed next item.
+- **Sync 2** of this commit and `5015b354` to the Mac: preserve-first and hash-checked; result in the close-out reply.
+
 ## 12 Dec (see commit time) — **SIGNALS C4 close-out and handover** (records only; 0/175 served paths changed)
 - **Chad's instruction (12 Dec):** full C4 close-out and next-thread handover from workflow and templates v1.3; access checks first; carry the overview historical size-check failure, the principal-checkbox reset and the `11fcc552` commit-message slip without fixing them or rewriting history; keep the SCOOP accuracy statement scoped to NDBC's sensor-accuracy page; continue SIGNALS with no next item selected; proposed next item is the bounded overview historical-gate repair, on his go after orientation.
 - **Access (04:53 SAST):** push dry run up to date; delete probes in Mother Earth and Downloads only, both OK from the thread's active grant (no request needed); Project delete capability present, not needed.
