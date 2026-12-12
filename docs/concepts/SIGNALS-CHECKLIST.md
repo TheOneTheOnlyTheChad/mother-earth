@@ -1,5 +1,7 @@
 # SIGNALS programme checklist (compact current view)
 
+**Rev 176, 12 Dec 2026 — compact current view.** Rev 176: **C7** ☑ Chad's go for the bounded docs-only Sentinel-2 assessment; ☑ branch `signals-c7-assessment` from `1338ff1e`; ☑ assessment rev 1 and evidence (metadata only, no imagery); ☐ GPT review; ☐ Chad's decisions D1–D10; ☐ acquisition (separate go). C1 protected, C5 pins in force, everything else carried.
+
 **Rev 175, 12 Dec 2026 — compact current view.** Rev 175: **C5 released and closed out** ☑ GPT final RC review PASS filed unchanged; ☑ Chad's Approve line; ☑ merge `d3f35f3` of `f09ecfd8` (candidate `f5aa961a`), tree = RC head; ☑ Pages #1417; ☑ live manifest first, then pinned verifier unchanged: manifest_ok true, 178/178; ☑ focused live checks; ☑ release record, REGISTER live line; ☑ close-out `reviews/2026-12-12-signals-closeout-c5.md`. In force: C5 manifest `11f49599…e836`, verifier `ecb69b0a…55c0`. No next item started. C1 unchanged.
 
 **Rev 174, 12 Dec 2026 — compact current view.** Rev 174: **C5** ☑ GPT preview r1 recheck PASS filed unchanged; ☑ Chad: P1 module ≤ 18,000 B accepted (aggregate ≤ 78,800 B retained); ☑ RC `signals-c5-rc` (candidate `f5aa961a`): REGISTER, clean-export manifest 178 paths, pinned verifier 178/178 local, release record prepared; ☐ GPT final RC review; ☐ Chad's Approve line; ☐ merge, Pages, live verify, close-out. C1 unchanged.

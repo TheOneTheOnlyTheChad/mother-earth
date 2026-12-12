@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 12 Dec 2026
 
+## 12 Dec, 20:40–20:55 SAST (clock readings) — **SIGNALS C7 assessment rev 1** (docs only, for GPT)
+- **Chad's go (12 Dec):** bounded docs-only Sentinel-2 assessment on its own branch from main `1338ff1e`; no imagery downloads, account creation, provider contact, build, merge or deployment; acquisition needs his separate go; Sentinel-1 a separate later step.
+- **Branch** `signals-c7-assessment`. **Assessment** `docs/concepts/SIGNALS-C7-SENTINEL2-PAIRING-ASSESSMENT.md` rev 1; **evidence** `reviews/evidence/2026-12-12-signals-c7-assessment/` (metadata capture, computations, SHA256SUMS).
+- **Findings:** Sentinel-2C L2A tile 34HBH, datatake `GS2C_20251125T082311_006383_N05.11`, baseline 05.11; the crop needs both L2A products (north-only 56.80 %, south-only 14.84 %, both 28.36 %, missing 0 %); Cape Town sensed ≈ 08:50 UTC (granules 08:50:01.797 and 08:50:08.401), about 14 min after Landsat's 08:35:57.99 (corrects §1's 08:23:11 datatake note); no thermal band; grids 15 m / 45 m apart at 60 m, no resampling proposed.
+- **Access:** CDSE official files need a free account (Chad's decision D1); CDSE STAC publishes SHA3-256 per file; Set A 205,098,672 B (20 m, both granules), optional 10 m Set B 276,145,853 B. Planetary Computer and Earth Search anonymous fallbacks (larger COGs, no ESA checksums).
+- **Nothing** downloaded (metadata XML and HEAD sizes only), no account, contact, build, merge or deployment. C1 protected and unchanged; C5 pins in force; all other items carried.
+
 ## 12 Dec, 20:30 SAST (clock reading) — **C5 branches deleted** (O10 resolved; records only)
 - **Chad (12 Dec):** "Delete from the browser, make sure we clean and then I'll hand over to the new thread."
 - Containment re-proven at main `24f6636d` (each an ancestor, 0 outside); `signals-c5-assessment` `ac1e1dee`, `signals-c5-build` `f5aa961a`, `signals-c5-rc` `f09ecfd8` deleted in the GitHub branches page (browser pane). `ls-remote`: 12 branches, no `signals-c5-*`. START-HERE, handover, HANDOVER, close-out record and containment evidence updated; Project and Mac mirror refreshed.
