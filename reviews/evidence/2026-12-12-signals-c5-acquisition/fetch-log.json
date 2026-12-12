@@ -1,0 +1,56 @@
+{
+ "approval": "Chad, 12 Dec 2026: Approve: C5 acquisition under assessment 69964c3445b74cb819771d8aa71a1bb3440cf5bf (three named requests; total response-body ceiling 2,297,152 B)",
+ "route": "Chad's Chrome via the Claude extension; page fetch() from origin https://service.earthscope.org, cache no-store, anonymous (no credentials sent); streaming body ceilings; sha256 in page; saves offered together and allowed by Chad",
+ "service_versions": {
+  "dataselect": "1.1.94",
+  "station": "1.1.61"
+ },
+ "requests": [
+  {
+   "n": 1,
+   "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=MBAR&loc=00&cha=BHZ&starttime=2023-02-06T01:05:00&endtime=2023-02-06T02:25:00&nodata=404",
+   "ceiling": 1048576,
+   "status": 200,
+   "content_type": "application/vnd.fdsn.mseed",
+   "content_length": null,
+   "date": "Sat, 12 Dec 2026 14:52:41 GMT",
+   "page_start": "2026-12-12T14:52:40.316Z",
+   "page_end": "2026-12-12T14:52:41.320Z",
+   "bytes": 299008,
+   "sha256": "aa8017fa52bfd8139463e83a8d890463915f67e7ce9b0c8f5ac03b777b3454a2",
+   "file": "II.MBAR.00.BHZ.2023-02-06T010500-022500.mseed"
+  },
+  {
+   "n": 2,
+   "url": "https://service.earthscope.org/fdsnws/station/1/query?net=II&sta=MBAR&loc=00&cha=BHZ&starttime=2023-02-06T01:05:00&endtime=2023-02-06T02:25:00&level=response&format=xml&nodata=404",
+   "ceiling": 200000,
+   "status": 200,
+   "content_type": "application/xml; charset=UTF-8",
+   "content_length": null,
+   "date": "Sat, 12 Dec 2026 14:52:54 GMT",
+   "page_start": "2026-12-12T14:52:53.788Z",
+   "page_end": "2026-12-12T14:52:54.097Z",
+   "bytes": 10795,
+   "sha256": "6342870b72cd57ecea29ab7e1a9b52d5546763629bef7cfaf554036978e4f5d1",
+   "file": "II.MBAR.00.BHZ.2023-02-06.response.xml"
+  },
+  {
+   "n": 3,
+   "url": "(repeat of #1)",
+   "ceiling": 1048576,
+   "status": 200,
+   "content_type": "application/vnd.fdsn.mseed",
+   "content_length": null,
+   "date": "Sat, 12 Dec 2026 14:53:05 GMT",
+   "page_start": "2026-12-12T14:53:04.620Z",
+   "page_end": "2026-12-12T14:53:05.558Z",
+   "bytes": 299008,
+   "sha256": "aa8017fa52bfd8139463e83a8d890463915f67e7ce9b0c8f5ac03b777b3454a2",
+   "file": "II.MBAR.00.BHZ.2023-02-06T010500-022500-repeat.mseed",
+   "identical_to": 1
+  }
+ ],
+ "total_accepted_body_bytes": 608811,
+ "ceiling_total": 2297152,
+ "saved": "offered together 14:53:16Z; all three in Downloads by 14:53:30Z; hashes equal; copied here, byte-compared, removed from Downloads"
+}

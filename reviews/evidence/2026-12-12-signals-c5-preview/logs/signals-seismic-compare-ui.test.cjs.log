@@ -1,0 +1,4 @@
+measured: module 17455 open total 76656 requests 4 ms 126
+measured: signals.html growth 2167 B (cap 2,500)
+measured: sources.html growth 2187 B (cap 4,000); SOURCE.json growth 3715 B (cap 4,000)
+signals-seismic-compare-ui: 76 passed, 0 failed

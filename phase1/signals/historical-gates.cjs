@@ -25,6 +25,11 @@
  *    treatment when C4's RC adds to sources.html.)
  *   (The last three measured "this tree against a fixed or current base" and would fail by construction once C13 adds to signals.html;
  *    frozen on 11 Dec 2026 under the C13 assessment rev 2 §8.7 and GPT's recheck, assertions and caps unchanged.)
+ *   swelldir 0g, 0j     §3 C4 static growth and page outside its panel, loader and cache key
+ *                                                  candidate ec8c2f8 (served candidate)  base 74c07b5 (main at the C4 go, the suite's base)
+ *                                                  merge fbafe04 (first parent 02648da, second parent the RC head b6af505)
+ *   (Measured "this tree against 74c07b5"; they fail by construction once C5 adds to signals.html. Frozen on 12 Dec 2026 under the
+ *    C5 branch preview, as the C4 preview froze C13's 0d and 0h; assertions and the 3,500 B cap unchanged.)
  *   tooling 2a          tooling merge changed no served file
  *                                                  candidate 6da8322 (approved head)     base manifest = F1 manifest
  *                                                  reviews/evidence/2026-12-08-signals-polish-rc-manifest.json (30138af2…e2b8)  merge 076ca70
@@ -67,6 +72,9 @@ const PAIRS = {
     merges: ['0154daeb2225e8addeaca1312843aeafcd04ee0e'], what: '§4 C8 soundscape context (approved RC head; base = main it was merged onto)' },
   bandplan: { candidate: '2e8f625c614f8a343291be53309e5e8faa8642fd', base: 'c1d4fae80f225c52ebaaed1e1e24356335500bdb',
     merges: ['94287275fa038076b7ed8f3399b535efb98b5705'], what: '§11 C13 band chart (approved RC head; base = the frozen integration base it was rebuilt on and merged onto)' },
+  swelldir: { candidate: 'ec8c2f8807647dbb405eb200e4c05bd1a412dd15', base: '74c07b56fbecb54d74a8c0238d0ee8e4ae56898c',
+    merges: ['fbafe04baa07efb7d3d46f74427d15ebbfca3a71'], what: '§3 C4 wave directions (served candidate; base = main at the C4 go, which the suite measured against)',
+    chain: [['fbafe04baa07efb7d3d46f74427d15ebbfca3a71', '02648dafe51318705a28a1a8d0cf619ff4df86a5', 'b6af5058cf1ec6330d5ca928fec0cc528b2a76c3']], ancestor: true },
   tooling: { candidate: '6da83223c9c96c387680ca2e6b8c12ba9143889a', base: '8aa1d0ad8e8654f7b1d7d011f1dc2c5d583aa2fa',
     merges: ['076ca70df7b4c08eaa1638c9037eabf582fc4215'], what: 'tooling and test repairs (approved head; no served change against the F1 manifest)',
     manifest: 'reviews/evidence/2026-12-08-signals-polish-rc-manifest.json', manifestSha: '30138af27de93347e6ad0f25cbf32df05aa086a23a3531f162b7c8c50e5ce2b8' },
@@ -91,6 +99,8 @@ const FAULTS = {
   'bandplan-0d-over': 'the candidate signals.html grows to one byte over the 2,500 B budget',
   'bandplan-0h-other': 'the candidate signals.html also changes a line outside the C13 block and loader',
   'bandplan-0e-over': 'the candidate sources.html grows to one byte over the 1,500 B budget',
+  'swelldir-0g-over': 'the candidate signals.html grows to one byte over the 3,500 B budget',
+  'swelldir-0j-other': 'the candidate signals.html also changes a line outside the C4 panel, loader and cache key',
   'tooling-2a-served': 'one served file (sources.html) in the candidate export carries one extra byte',
   'tooling-2a-manifest': 'the base manifest in the candidate export is altered, so its pinned sha256 no longer matches',
 };
@@ -252,7 +262,18 @@ function sourcesGate(root, P) {   // 0e as in signals-bandplan-ui at 2e8f625 (so
   return { name: `0e (historical) sources.html growth of candidate ${short(P.candidate)} over its base ${short(P.base)} within ${SLIMIT} B`, pass: sg > 0 && sg <= SLIMIT, info: sg };
 }
 
-const GATES = { activation, overview, radioastro, animals, radio, schumannlt, soundscape, bandplan, tooling };
+function swelldir(root) {   // as in signals-swelldir-ui at ec8c2f8 (0g: growth ≤ 3,500 B; 0j: outside the C4 panel, loader and cache key equals the base)
+  const P = PAIRS.swelldir, LIMIT = 3500; let cand = show(root, P.candidate, 'signals.html').toString('utf8'); const base = show(root, P.base, 'signals.html').toString('utf8');
+  const at = "<script>(()=>{const $=i=>document.getElementById(i),b=$('swd-open')";
+  if (FAULT === 'swelldir-0g-over') { if (!cand.includes(at)) throw new Error('swelldir: C4 loader not found in the candidate'); cand = cand.replace(at, at + ';' + ' '.repeat(LIMIT - (Buffer.byteLength(cand) - Buffer.byteLength(base)))); }   // inside the C4 loader, so only 0g moves
+  if (FAULT === 'swelldir-0j-other') cand = cand.replace('<title>', '<title> ');
+  const growth = Buffer.byteLength(cand) - Buffer.byteLength(base);
+  const strip = x => x.replace(/\n<script>\(\(\)=>\{const \$=i=>document\.getElementById\(i\),b=\$\('swd-open'\)[\s\S]*?<\/script>/, '').replace(/\n        <div class="sg-load" id="swd-load">[\s\S]*?<div id="swd-view" hidden><\/div>/, '').replace('signals.js?v=202612111800', 'signals.js?v=202612311000');
+  return [{ name: `0g (historical) signals.html static growth of candidate ${short(P.candidate)} over its base ${short(P.base)} within ${LIMIT} B`, pass: growth <= LIMIT, info: growth },
+    { name: `0j (historical) candidate ${short(P.candidate)} signals.html outside the C4 panel, loader and cache key equals its base ${short(P.base)}`, pass: strip(cand) === base, info: null }];
+}
+
+const GATES = { activation, overview, radioastro, animals, radio, schumannlt, soundscape, bandplan, swelldir, tooling };
 
 // run(id[, root]) -> [{ name, pass, info }]; a missing commit or a broken pair is one failing result naming the problem
 function run(id, root = DEFAULT_ROOT) {

@@ -1,0 +1,11 @@
+measured: module 17455 open total 76656 requests 4 ms 121
+FAIL 16a close: a duplicate evaluation during a load keeps the same controller and state 
+FAIL 16b close: the retired load never reveals after its hashes complete [3,{"state":"idle","why":"","gen":1,"scale":"shared","sel":600,"tries":0,"reqs":0},true]
+FAIL 16c close: reopen works with one controller and one handler (one generation, three files once) [{"state":"idle","why":"","gen":1,"scale":"shared","sel":600,"tries":0,"reqs":0},1,{"sur-bhz-20230206T0115-vel-minmax-1s-R1.f32":1,"mbar-bhz-20230206T0115-vel-minmax-1s-R1.f32":1,"mbar-bhz-20230206T0115-compare-R1.json":1},{"sur-bhz-20230206T0115-vel-minmax-1s-R1.f32":1,"mbar-bhz-20230206T0115-vel-minmax-1s-R1.f32":1,"mbar-bhz-20230206T0115-compare-R1.json":1}]
+FAIL 16a pagehide: a duplicate evaluation during a load keeps the same controller and state 
+FAIL 16c pagehide: reopen works with one controller and one handler (one generation, three files once) [{"state":"ready","why":"","gen":1,"scale":"shared","sel":600,"tries":1,"reqs":3},0,{"sur-bhz-20230206T0115-vel-minmax-1s-R1.f32":2,"mbar-bhz-20230206T0115-vel-minmax-1s-R1.f32":2,"mbar-bhz-20230206T0115-compare-R1.json":2},{"sur-bhz-20230206T0115-vel-minmax-1s-R1.f32":1,"mbar-bhz-20230206T0115-vel-minmax-1s-R1.f32":1,"mbar-bhz-20230206T0115-compare-R1.json":1}]
+FAIL 16e re-evaluation when ready: same controller, still ready and shown, generation unchanged [{"state":"ready","why":"","gen":1,"scale":"shared","sel":600,"tries":1,"reqs":3},{"state":"idle","why":"","gen":0,"scale":"shared","sel":600,"tries":0,"reqs":0}]
+FAIL 16g reopen after re-evaluation: ready, one generation more, no extra module request [{"state":"ready","why":"","gen":2,"scale":"shared","sel":600,"tries":1,"reqs":3},1]
+measured: signals.html growth 2167 B (cap 2,500)
+measured: sources.html growth 2187 B (cap 4,000); SOURCE.json growth 3715 B (cap 4,000)
+signals-seismic-compare-ui: 81 passed, 7 failed

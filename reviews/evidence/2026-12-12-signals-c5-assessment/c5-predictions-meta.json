@@ -1,0 +1,46 @@
+{
+ "model": "iasp91 (ObsPy TauP, bundled)",
+ "event": {
+  "id": "us6000jllz",
+  "time": "2023-02-06T01:17:34.342000Z",
+  "lat": 37.2256,
+  "lon": 37.0143,
+  "depth_km": 10.0
+ },
+ "stations": {
+  "II.MBAR": {
+   "lat": -0.6019,
+   "lon": 30.7382
+  },
+  "II.SUR": {
+   "lat": -32.3797,
+   "lon": 20.8117
+  }
+ },
+ "sur_minus_mbar_s": {
+  "P": 238.55,
+  "PcP": 124.06,
+  "PP": 308.31,
+  "PKiKP": 37.21,
+  "S": 441.13,
+  "ScS": 230.39,
+  "SS": 550.45,
+  "group 4.4 km/s": 829.0,
+  "group 3.9 km/s": 936.0,
+  "group 3.0 km/s": 1217.0
+ },
+ "n_station_channels": 125,
+ "station_input": "stations-bhz00-20230206.txt (fdsnws-station 1.1.61, level=channel text, net=II,IU,GT cha=BHZ loc=00, 2023-02-06T00-04, read 12 Dec 2026)",
+ "sequence_input": {
+  "file": "usgs-sequence-M5-20230206T0100-0330.geojson",
+  "bytes": 6366,
+  "sha256": "9691c567aaead3544e192bb90b38896880ef65aba35e16794185bbd4c239391d"
+ },
+ "environment": {
+  "python": "3.13.18",
+  "obspy": "1.5.2",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1",
+  "pandas": "3.0.5"
+ }
+}
