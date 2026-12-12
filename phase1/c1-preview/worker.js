@@ -1,21 +1,23 @@
 /* Mother Earth · SIGNALS C1 private preview Worker (separate from the hub and the public site). 12 Dec 2026.
  *
- * Privacy: Cloudflare Access sits in front of this Worker's workers.dev address, and the Worker itself refuses every request
- * that does not carry a valid Access token for this application (RS256, issuer = the team domain, audience = ACCESS_AUD,
- * not expired). If Access were ever switched off, or the variables were missing, the Worker refuses everything (fail closed).
- *
- * Content: the derived SUVI images and their index come only from the private R2 bucket bound as PRIV (never public);
- * every other path is the exact candidate commit's file from the public repository (COMMIT), so the preview is that commit.
- * Responses are private, uncached by shared caches and not indexed.
- *
- * Bindings and variables (set in the dashboard): PRIV (R2), COMMIT (40-hex), ACCESS_TEAM (e.g. name.cloudflareaccess.com),
- * ACCESS_AUD (the Access application's audience tag). No secrets.
- */
+  * Privacy: Cloudflare Access sits in front of this Worker's workers.dev address, and the Worker itself refuses every request
+   * that does not carry a valid Access token for this application (RS256, issuer = the team domain, audience = ACCESS_AUD,
+    * not expired). If Access were ever switched off, or the variables were missing, the Worker refuses everything (fail closed).
+     *
+      * Content: the derived SUVI images and their index come only from the private R2 bucket bound as PRIV (never public);
+       * every other path is the exact candidate commit's file from the public repository (COMMIT), so the preview is that commit.
+        * Responses are private, uncached by shared caches and not indexed.
+         *
+          * Bindings and variables (set in the dashboard): PRIV (R2), COMMIT (40-hex), ACCESS_TEAM (e.g. name.cloudflareaccess.com),
+           * ACCESS_AUD (the Access application's audience tag). No secrets.
+            */
 const REPO = 'https://raw.githubusercontent.com/TheOneTheOnlyTheChad/mother-earth/';
 const PRIVATE_RE = /^\/assets\/signals\/suvi\/(index-R1\.json|frames\/(ci131-\d{4}\.webp))$/;
-const TYPES = { html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8',
+const TYPES = {
+  html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8', css: 'text/css; charset=utf-8',
   json: 'application/json', webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', svg: 'image/svg+xml', woff2: 'font/woff2',
-  txt: 'text/plain; charset=utf-8', ico: 'image/x-icon', geojson: 'application/json', bin: 'application/octet-stream' };
+  txt: 'text/plain; charset=utf-8', ico: 'image/x-icon', geojson: 'application/json', bin: 'application/octet-stream'
+};
 const BASE_HEADERS = { 'cache-control': 'private, no-store', 'x-robots-tag': 'noindex, nofollow', 'referrer-policy': 'no-referrer', 'x-content-type-options': 'nosniff' };
 
 let KEYS = null, KEYS_AT = 0;

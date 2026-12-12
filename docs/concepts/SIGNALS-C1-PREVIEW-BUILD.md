@@ -1,0 +1,150 @@
+# SIGNALS C1: private preview build (SUVI 131 Å images on the §10 X-ray cursor), for GPT's review
+
+12 Dec 2026 · Claude. Branch `signals-c1-build` (from `signals-c1-assessment` at `c20defa`). Times are SAST unless marked UTC.
+
+- **Private and public:**
+  - the derived images and their index are **private**: they are in a private Cloudflare R2 bucket and in the workspace build output only;
+  - they are **not** in the repository or on the public Pages site;
+  - the raw FITS files stay private on Chad's Mac.
+- **Not done, and not authorised:** public activation, merge or deployment of the public site.
+
+## 0. Chad's go (12 Dec 2026, verbatim)
+> Bro, go ahead with the C1 build and a genuinely private preview deployment using the reviewed display v1.
+> Keep this scoped to C1. Verify that a signed-out visitor cannot access the preview or its image files directly. Keep raw FITS private on the Mac, and keep derived images out of the public repository and public Pages deployment.
+> Build and test the complete experience, then return the exact candidate, GPT review packet and evidence of the private-access checks. If the available hosting cannot enforce that privacy, keep the preview local and report the blocker.
+> D4 remains "enquiry sent, response pending". This authorises the private build and preview deployment; public activation waits for NOAA's answer, the at/after-18-Dec XRS check, GPT's final review and my exact-candidate Approve line.
+> No further source downloads or duplicate email. Keep every other SIGNALS item and the existing site unchanged.
+
+**Cloudflare Zero Trust Free set-up:**
+- Chad approved it in chat ("You can handle it do it").
+- He ticked the terms and the usage authorisation and clicked Activate himself, because auto mode blocked Claude from ticking the payment authorisation.
+- The plan is $0 (Zero Trust Free); the team domain was assigned by Cloudflare.
+
+## 1. What was built (code, public on the branch)
+| File | Change | Bytes |
+|---|---|---|
+| `signals-solar.js` | read-only `window.__solarBridge` (`snapshot`, `on`, `off`; frozen; listeners in try/catch); notifications `ready`, `selection`, `failed`, `cleared`; announces itself with a `sx-bridge` document event | 25,663 (+672 against 24,991; target ≤ 600, cap 30,000) |
+| `signals-suvi.js` | new: lazy imagery module (assessment §10–§12), pinned index, per-window disclosure table | 14,522 (target ≤ 12,000) |
+| `signals.html` | §10 intro sentence; SUVI sub-section (button, status, view, credit with the DOI, the NCEI link and the fault sentence); SUVI loader; solar loader re-stamped (SRI) | +2,991 (target ≤ 3,000) |
+| `sources.html` | SUVI entry under the §10 source | +1,283 (target ≤ 1,500) |
+| `phase1/signals/build-suvi.py` | builder: FITS → display v1 → lossless WebP and index; refuses to write inside the repository; `--check` | — |
+| `phase1/signals/build-suvi.test.py` | C25/C26 transform fixtures | — |
+| `phase1/signals/suvi-preview-server.mjs` | local test server mounting the private outputs | — |
+| `phase1/signals-suvi-ui.test.cjs` | C1–C31 browser suite (Chromium) with 9 negative controls | — |
+| `phase1/c1-preview/worker.js` | private preview Worker (§4) | — |
+
+**Not changed:** every other SIGNALS item, the hub, `main`, the public site, the C4 manifest pins and the 18-Dec gate.
+
+## 2. Images (private) and the display
+- **Builder run:** the builder reads the 60 retained FITS files (each sha256 checked against the public list) through HDU 1 with a layout check, then applies C1-SUVI-DISPLAY-v1.
+- **Refusal rules:** it refuses to run unless:
+  - L and H equal the frozen record exactly;
+  - every frame's PNG rendering equals the frozen v1 PNG manifest byte for byte, which proves the served pixels are the reviewed display;
+  - each lossless WebP decodes to the identical 8-bit pixels.
+- **Index:** `index-R1.json`, 25,569 B, sha256 `69073b8a1cbafed1b853c5c467b1b29f1ae8a0e7f6d57ea77dfa1aabb103da9c`, pinned in the module. It holds:
+  - the source block and the transform block;
+  - per window: path, bytes, sha256, 640 × 640, state, header (`DATE-BEG`, `DATE-OBS`, `DATE-END`, `DEGRADED`, `NUM_IMGS`), source count and aperture counts.
+- **Frames:** 60 lossless WebP, 3,840,846 B in all, largest 64,654 B. `--check` reproduces all 61 outputs byte-identically.
+- **Encoding choice, for Chad and GPT:**
+  - lossless keeps v1 unchanged (no new pixels to review);
+  - lossy WebP at quality 90–95 would meet the provisional 45,000 B frame target, but changes pixels by up to 8–16 grey levels and would need its own inspection;
+  - the provisional targets are therefore exceeded (§5).
+
+## 3. Experience (what a signed-in visitor sees)
+- **Before §10 is open:** the imagery button is disabled: "Available once the X-ray record above is loaded."
+- **Opening:** after §10 is opened, the button loads three things: the module, the pinned index and one frame. The first frame is window ⌊sel/4⌋ = 31, 10:04–10:08 UTC, from the initial snapshot, without moving the cursor.
+- **Caption:** "Window HH:MM–HH:MM UTC · exposures HH:MM:SS–HH:MM:SS UTC (from the file header) · Illustrative image of NOAA's archived SUVI 131 Å composite, processed for display by Mother Earth (fixed logarithmic stretch, 2 × 2 averaging). Not a measurement: NOAA reports a fault, from May 2025, in the calibration and image combining behind these composites."
+- **Minute line:** the X-ray minute lies inside the four-minute window, and the line says whether that minute contains the exposures, ends before them, or starts and ends a stated time after the last exposure (exact labelled intervals, per GPT).
+- **Moving the cursor:**
+  - within a window, only the minute line changes;
+  - to another window, the image is removed at once, the caption reads "Loading the image for …" and the minute line "(image loading)", then a settle of 150 ms and a load.
+- **Table:** all 60 windows with state, exposures and pixels at the dark limit and at the bright limit. The caption says the bright limit is the brightest value in the set and is shown, not clipped.
+- **Integrity and limits:**
+  - index pin plus capped read;
+  - frames read to their exact size, sha256 checked and decoded to 640 × 640;
+  - one 20 s deadline per attempt;
+  - at most one retry, on a network failure only;
+  - one live-region announcement per settle;
+  - at most one decoded frame (closed after drawing).
+
+## 4. Private preview: hosting and the lock
+- **Separate Worker** `mother-earth-c1-preview` on its workers.dev address. It is not the hub (`mother-earth`) and not the public Pages site.
+- **Images:** a new R2 bucket `mother-earth-c1-preview`. Public access was shown as Disabled in the dashboard: no r2.dev address and no custom domain. It holds the 61 private objects, read only through the Worker's `PRIV` binding.
+- **Lock 1, Cloudflare Access:** on the Worker, **All traffic** ("Require login on every URL: production and previews"). The policy is the Cloudflare account members only (Chad's account); the session lasts 24 hours.
+- **Lock 2, the Worker itself:**
+  - it verifies the Access token on every request: RS256 signature against the team's published keys, issuer, audience = the Access application's tag, and expiry;
+  - with no token, a bad token, or missing variables, it serves nothing (403 or 503, `no-store`).
+- **Content:**
+  - every non-private path is fetched from `raw.githubusercontent.com` at the exact commit in `COMMIT`, so the preview is that commit;
+  - all responses are `private, no-store`, `noindex`, `no-referrer`, `nosniff`.
+- **Deployed code:** Worker version a6f43995. The dashboard editor re-indented the typed code. The deployed text was read back through the Cloudflare API, equalled the committed file once whitespace was ignored, and the committed `phase1/c1-preview/worker.js` was then replaced by the deployed text: sha256 `3962b06b4c45f555c6fa3c39fed741df4019f943a376cd4ed86a5e4ad4782e97`.
+- **Variables** (plain, no secrets): `COMMIT`, `ACCESS_TEAM`, `ACCESS_AUD`. They are recorded in the dashboard, not in Git.
+
+## 5. Tests and measurements
+- **New browser suite** `phase1/signals-suvi-ui.test.cjs`: **57 passed, 0 failed**. It covers:
+  - C1, C3–C24 and C26–C27;
+  - C30's release boundary (no FITS, frames or index tracked in Git);
+  - C31 (390 px, accessible label, one announcement per settle);
+  - static checks: index against disk, module pin, SRI on both modules, forbidden phrases, credit, DOI and NCEI link.
+- **Negative controls:** each fails the suite.
+
+| BREAK | Result |
+|---|---|
+| nearest-window | detected (C3, C14, C20, C17 among the failures) |
+| no-hash | 54 passed, 2 failed |
+| no-exact | 56 passed, 1 failed |
+| stale-commit | 56 passed, 1 failed |
+| no-close | detected (C23, C24 and others) |
+| retry-on-any | 56 passed, 1 failed |
+| no-off | 55 passed, 2 failed |
+| keep-old-image | 55 passed, 2 failed |
+| no-late-check | 55 passed, 1 failed |
+
+- A first atomicity control (a 30 ms delayed image append) was not detected. On inspection it could not produce a mismatch, because the cross-window move already removes the old image. It was replaced by `keep-old-image`, which the suite catches.
+- **Builder fixtures** `build-suvi.test.py`: 17 passed, 0 failed:
+  - 112, not 88: the log of the mean, not the mean of logs;
+  - invalid blocks, the low and high clips, degenerate ranges;
+  - a fixed map against an autoscale control.
+- **Builder:** `--check` 61 of 61 byte-identical; it refuses output inside the repository.
+- **Existing suites with the bridge in place:** `signals-solar-ui` 76/0 (C2; no re-pin needed), `signals-c8-solar-ids` 29/0, `signals-ui` 66/0.
+- **Measured against the provisional targets (caps are Chad's):**
+
+| Item | Measured | Target |
+|---|---|---|
+| X-ray first open | 41,918 B in 2 requests, no SUVI request | cap 50,000 B |
+| Bridge delta | 672 B | ≤ 600 B |
+| `signals-suvi.js` | 14,522 B | ≤ 12,000 B |
+| Index | 25,569 B | ≤ 14,000 B |
+| One frame | 61,406 B (largest 64,654 B) | ≤ 45,000 B |
+| Imagery first use | 101,497 B in 3 requests | ≤ 71,000 B |
+
+  The overruns come from lossless frames and the per-window disclosure in the index. They are decisions for Chad (lossless versus a reviewed lossy encoding; table data in the index).
+- **Not run:**
+  - the C28 XRS gate (it waits for the at/after-18-Dec go);
+  - device checks V1–V4 (deferred, as before);
+  - the C4 release-manifest extension (an RC step).
+
+## 6. Private-access checks (12 Dec 2026)
+- **Signed out:** Claude's browser pane, which has never signed in to this Access application. Every address went to the Access login page `empty-darkness-b9b9.cloudflareaccess.com/cdn-cgi/access/login/mother-earth-c1-preview…`, which shows "Log in to mother-earth-c1-preview — Sign in with: Cloudflare". None was served:
+  - `/`
+  - `/signals.html`
+  - `/assets/signals/suvi/index-R1.json`
+  - `/assets/signals/suvi/frames/ci131-1004.webp`
+  - `/ci131-1012.webp` (a bucket key guessed directly)
+- **Cloud workspace:** the host is refused by the workspace's network allowlist, so no signed-out result was taken from there.
+- **Public Pages:** `theonetheonlythechad.github.io/mother-earth/assets/signals/suvi/index-R1.json` → 404.
+- **R2:** the bucket shows Public Access: Disabled.
+- **Signed in (Chad's Chrome, after his own sign-in):** see §7.
+
+## 7. Signed-in check
+(Recorded after Chad's sign-in, below.)
+
+## 8. Carried
+- **D4:** enquiry sent, response pending.
+- **Before public activation:**
+  - NOAA's answer;
+  - the at/after-18-Dec XRS byte-identity gate;
+  - GPT's final review;
+  - Chad's exact-candidate Approve line.
+- **No further source downloads or duplicate email.**
+- **Unchanged:** all other SIGNALS items and the existing site. Unified Workspace stays parked.

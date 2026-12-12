@@ -20,7 +20,7 @@ const BREAKS = {
   'no-close': [["finally { if (bmp) { bmp.close(); S.decoded--; } }", "finally { }"]],
   'retry-on-any': [["if (!(e instanceof TypeError) || tok !== S.tok || left() < 0) throw e;", "if (tok !== S.tok || left() < 0) throw e;"]],
   'no-off': [["abort(); if (S.on) { B.off(onParent); S.on = false; }", "abort(); if (S.on) { S.on = false; }"]],
-  'caption-before-image': [["  if (img) { if (old) old.remove(); $('su-ph').hidden = true; box.appendChild(img); }", "  if (img) { setTimeout(() => { if (old) old.remove(); $('su-ph').hidden = true; box.appendChild(img); }, 30); }"]],
+  'keep-old-image': [["  else { if (old) old.remove(); $('su-ph').hidden = false; }", "  else { $('su-ph').hidden = false; }"]],
   'no-late-check': [["const late = () => performance.now() - S.t0 >= LIMIT;", "const late = () => false;"]],
 };
 if (BREAK && !BREAKS[BREAK]) { console.log('unknown BREAK ' + BREAK); process.exit(2); }
