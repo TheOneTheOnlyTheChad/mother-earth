@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 12 Dec 2026
 
+## 12 Dec (see commit time) — **SIGNALS C1 selected: SUVI pairing assessment rev 1 for GPT** (docs only; 0/175 served paths changed)
+- **Chad's go (12 Dec):** C1, GOES-18 SUVI imagery paired with the §10 X-ray curve; bounded docs-only assessment under workflow v1.3, with numbered decisions for GPT before any acquisition or implementation; keep the 18 Dec XRS re-release dependency explicit; Unified Workspace stays parked.
+- **Assessment** `docs/concepts/SIGNALS-C1-SUVI-PAIRING-ASSESSMENT.md` rev 1 (branch `signals-c1-assessment`). Findings: NOAA migrated SUVI to its archive host (legacy `data.ngdc` SUVI paths redirect; NCEI alert 17 Nov–14 Dec); the SUVI ReadMe says "Do not redistribute these files" (reuse decision D4); the 21 May 2025 L1b units fault covers 11 Nov 2025; 131 Å recommended (Darnel et al. 2022, Table 4); 60/60 windows available for 08:00–12:00 UTC in every channel (131 Å: 97,289,280 B); XRS v2-2-2 on NOAA's server unchanged since 16 Nov (`HEAD`, 12 Dec). Evidence `reviews/evidence/2026-12-12-signals-c1-assessment/` (131 Å `HEAD` list, sha256 `2b6ceddb…02fe`).
+- **Not done:** no download (data or PDF saved), FITS read, contact, account or build.
+- **Pages records for earlier commits (requested by Chad):** #1411 (`aa17fdb`) success; #1412 (`75877e6`) cancelled, superseded; #1413 (`dc14c9b`) success (GitHub run list, 12 Dec).
+- **Carried unchanged:** every other SIGNALS item, limit and owner decision. **Next:** GPT reviews the assessment; Chad's D1–D14 and a separate download go follow.
+
 ## 12 Dec (see commit time) — **Overview 0d repair: mini close-out results** (records only; 0/175 served paths changed)
 - **Mac mirror sync, preserve-first, to `aa17fdb`:** 24 paths (15 added, 9 updated). The 9 overwritten files were first preserved in `_sync-preserved/20261212T042713Z-overview-histgate/pre/` (1,831,333 B); all 9 equalled main `98c59a5`, so there were no local edits. 24/24 hash-checked after the copy.
 - **Mac `_review` cleanup:** `signals-overview-histgate` packet: 11 Git-identical files deleted (17,689 B); 4 unique files (diff, diffstat, HEAD.txt, SHA256SUMS; 18,799 B) kept in `_review/_retained-signals-2026-12-12-overview-histgate/` with `RETAINED-LOG.txt`. The transfer folder `_review/_sync-incoming-aa17fdb` was removed (27 files, 2,632,622 B). The first delete attempt was refused because the session's delete grant had lapsed; one new batched grant for Mother Earth and Downloads was approved, and the cleanup then completed. Downloads: nothing of this thread's. `_to_delete/` was untouched (Chad empties it).

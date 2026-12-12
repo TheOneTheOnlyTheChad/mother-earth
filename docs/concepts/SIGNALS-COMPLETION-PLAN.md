@@ -1,7 +1,8 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 1.59, 12 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 1.60, 12 Dec 2026)
 
 Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
 
+- **Rev 1.60** (12 Dec): **C1 selected on Chad's go**; docs-only assessment `docs/concepts/SIGNALS-C1-SUVI-PAIRING-ASSESSMENT.md` rev 1 (branch `signals-c1-assessment`) for GPT's review. Findings: SUVI data migrated to NOAA's archive host (legacy `data.ngdc` SUVI paths redirect); NOAA's SUVI ReadMe says "Do not redistribute these files" (D4); the 21 May 2025 L1b units fault covers 11 Nov 2025 (relative brightness only, visual audit); GOES-18 131 Å recommended; all 60 windows 08:00–12:00 UTC available (97,289,280 B); the 18 Dec XRS re-release is a hard gate before any RC freeze. D1–D14 await GPT, then Chad. Nothing downloaded, built or contacted.
 - **Rev 1.59** (12 Dec): **overview 0d historical size-gate repair merged** (tests/tooling and records only): merge `b63ba6a4983ac0b86334b8728b4522788f87c85f` of approved head `afc92b3`; GPT preview review PASS filed; `historical-gates.test.cjs` 40/0 and `signals-overview-ui` 46/46 (Claude's runs); 0/175 served paths changed; Pages #1409. Pages attribution corrected: final C4 close-out main `98c59a5` deployed in #1408 (#1405 was `659bafce`). No next item selected.
 - **Rev 1.58** (12 Dec): **C4 closed out** (`reviews/2026-12-12-signals-closeout-c4.md`): fresh close-out live run 175/175 with manifest_ok; release boundary re-proven; C4 branches confirmed deleted; `_review` packets cleaned; mirror and Project synced; handover `reviews/2026-12-12-signals-handover-c4-to-next.md`. Current-state lines brought up to C4 (§1 table and in-force line, §2 C4 status, §3 order, §4c, §8, §9). Carried: overview 0d (proposed next item: its bounded repair, on Chad's go), the principal-checkbox reset, the `11fcc552` message slip. No next item selected.
 - **Rev 1.57** (11 Dec): GPT's C4 RC review PASS filed unchanged; **C4 released on Chad's Approve line**: merge `fbafe04` of RC head `b6af5058` (candidate `ec8c2f88`), Pages #1402, live manifest equal, verifier 175/175 with manifest_ok, focused live checks pass; overview 0d carried unchanged. Record `reviews/2026-12-11-signals-c4-release-record.md`. Close-out next.
@@ -413,7 +414,7 @@ Results become disclosed scope. Nothing is claimed beyond what was run.
 - **C4 (11 Dec, after the release; confirmed 12 Dec at the close-out):** `signals-c4-assessment` (`85adabbf`), `signals-c4-ui` (`c9302ae7`) and `signals-c4-rc` (`b6af5058`), each an ancestor of main (0 ahead), deleted in the GitHub branches page. Nothing retained.
 - **Preserve:** Animals, Sun, Earth from Space, Cape Town and the widths preview.
 
-## 9. Status of every remaining Signals item (rev 1.59)
+## 9. Status of every remaining Signals item (rev 1.60)
 | Item | Status | What it waits for |
 |---|---|---|
 | C0, C17, F1, S12; T1–T3, X14, Schumann check 12; historical gates, sound 1c, Animals separation, `smoke-fixes` lane | **done** | — |
@@ -422,7 +423,7 @@ Results become disclosed scope. Nothing is claimed beyond what was run.
 | C3b §8 modes 2–3 long-term | **proposed optional addition only** (from C3 D9): not an accepted completion obligation, not a download authorisation | only if Chad chooses it; then an announced ~78 KB download |
 | C8 §4 soundscape context (R) | **released 10 Dec and closed out** (merge `0154dae`, live 172/172; manifest 172 `a896f022…3213`, verifier `1aa08b85…668e`; release record `reviews/2026-12-10-signals-c8-release-record.md`; close-out `reviews/2026-12-10-signals-closeout-c8.md`) | none (O7, GitHub's cached pre-cleanup commits, is Chad's Support decision) |
 | C13 §11 spectrum reference (A, reference only) | **released 11 Dec** (merge `9428727`; live 173/173; record `reviews/2026-12-11-signals-c13-release-record.md`); closed out 11 Dec | none; O8 (two retained branches) is Chad's |
-| C1 §10 SUVI pairing (A) | remaining | assessment and announced download; Chad's go |
+| C1 §10 SUVI pairing (A) | **in progress: assessment rev 1** (`docs/concepts/SIGNALS-C1-SUVI-PAIRING-ASSESSMENT.md` rev 1 (branch `signals-c1-assessment`); 12 Dec) | GPT's review, then Chad's D1–D14 and a separate download go; RC freeze gated on the 18 Dec XRS recheck |
 | C4 §3 directional swell (A) | **released 11 Dec and closed out 12 Dec** (merge `fbafe04`; live 175/175; record `reviews/2026-12-11-signals-c4-release-record.md`; close-out `reviews/2026-12-12-signals-closeout-c4.md`) | none |
 | Overview 0d historical size gate (test debt) | **done** — **resolved 12 Dec (tests/tooling and records only):** frozen as historical 0d on its reviewed pair `bdcea3b` → `aed7627` (16,255 B ≤ 16,500 B, limit unchanged; three fault controls); merge `b63ba6a` of `afc92b3` on Chad's Approve line after GPT's preview PASS; Pages #1409; 0/175 served paths changed. First crossing on main was C2 (`05ef230`, 18,427 B). Record `reviews/2026-12-12-signals-overview-histgate-preview.md` | none |
 | C5 §6 second station (A) | remaining; **EarthScope decision resolved 10 Dec: wait; Chad's free account ready** | assessment and Chad's go |
