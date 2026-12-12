@@ -1,0 +1,11 @@
+SIGNALS C4 close-out, §0 delete capability (Claude, 12 Dec 2026)
+
+Repository: TheOneTheOnlyTheChad/mother-earth attached with read and push since the start of this thread (standing authorization);
+  `git push --dry-run origin main` at 04:53 SAST: "Everything up-to-date". Clone full history (not shallow).
+Probes (cleanup folders only, per workflow practice 13):
+  ~/Documents/Mother Earth   probe written and removed  02:53:58Z (04:53:58 SAST)  delete OK
+  ~/Downloads                probe written and removed  02:53:58Z (04:53:58 SAST)  delete OK
+  Both from the delete grant already active in this session (granted earlier in the thread); no new request made.
+  No probe written in GPT's folder or ~/mother-earth.
+Project: the Projects tool offers project_delete for text docs; no Project document needs removal at this close-out (all eight kept).
+Trash: untouched; never emptied.

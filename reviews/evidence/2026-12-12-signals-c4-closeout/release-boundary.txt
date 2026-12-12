@@ -1,0 +1,36 @@
+SIGNALS C4 close-out, §1 release boundary (Claude, 12 Dec 2026; checked against the repo and gh at 04:53-04:57 SAST)
+
+Approved RC head   b6af5058cf1ec6330d5ca928fec0cc528b2a76c3
+Served candidate   ec8c2f8807647dbb405eb200e4c05bd1a412dd15
+Merge              fbafe04baa07efb7d3d46f74427d15ebbfca3a71
+  parents          02648dafe51318705a28a1a8d0cf619ff4df86a5 (main before) b6af5058cf1ec6330d5ca928fec0cc528b2a76c3 (approved head)
+  tree             36319a8c35f0eff6ad2d51b141d5bfcb733fedd7 = approved head tree
+Commits after the merge (records only): bd76f7c5 (release records), 11fcc552 (settled raw report only; message also names record edits that came in the next commit), 659bafce (settled-site and branch records), then this close-out.
+Served paths changed since the merge: 0 of 175.
+
+GitHub Pages runs ("pages build and deployment"), completion times SAST from gh run list updatedAt:
+  #1402 fbafe04b success  11 Dec 20:26:01   (release)
+  #1403 bd76f7c5 success  11 Dec 20:32:28   (release records)
+  #1404 11fcc552 cancelled 11 Dec 20:35:11  (superseded by #1405 before finishing)
+  #1405 659bafce success  11 Dec 20:36:33   (settled-site records)
+  The close-out commit's run is reported in STATUS / the reply.
+
+In force:
+  manifest reviews/evidence/2026-12-11-signals-c4-rc-manifest.json   28,960 B  cc969bba9555b6aca20ae4f4c94257f5d98986665dc6df3e234dff47a0100a9e  175 paths
+  verifier reviews/evidence/2026-12-11-signals-c4-rc-live-verify.js   22,143 B  451f8700d2abba76f06748b4e61b42a071888a6cb0bae6ff3d81d97b6c43ed06
+  rollback git revert -m 1 fbafe04baa07efb7d3d46f74427d15ebbfca3a71 (C13 manifest 9791611c…fc48 and verifier 78991152…d841 then apply)
+
+Live verifier runs (all Claude, built-in browser pane; verifier fetched from the live site, sha256 checked against the pin, run unchanged):
+  run 1  release      11 Dec 20:26:35-20:27:33  manifest_ok true 175/175  after #1402   FRESH
+         raw report reviews/evidence/2026-12-11-signals-c4-release-live-verify-report.json 36,932 B d07b292b667086cf079bd49ce30cffc96f4e2ac409cb600930d493c75dc023ca
+  run 2  settled      11 Dec 20:32:43-20:33:39  manifest_ok true 175/175  after #1403   FRESH
+         raw report reviews/evidence/2026-12-11-signals-c4-settled-live-verify-report.json 36,932 B ca262b45472245fbf475dcfa9381378ac811f9913a899234ec12f5a0e4665933
+  run 3  close-out    12 Dec 04:55:50-04:56:44  manifest_ok true 175/175  after #1405   FRESH (pins checked first at 02:55:50Z: manifest 28,960 B equal, verifier 22,143 B equal)
+         raw report reviews/evidence/2026-12-12-signals-c4-closeout/live-verify-closeout-run3-report.json 36,932 B 3f64dbf1d9f538aa09962bb567c6bf4a132a54d49ef7c2cf7a9b993dcf438197
+  RECONSTRUCTED, not exported: each raw report file was rebuilt in the workspace from the run's header fields and the manifest's
+  file list (every result status 200, ok true); its size and sha256 equal the page's own serialisation of the verifier's report,
+  so each file is byte-identical to that run's output.
+  REUSED, not rerun at close-out: the release-time focused live checks (reviews/evidence/2026-12-11-signals-c4-release-live-checks.json)
+  and the RC-tree suite logs (reviews/evidence/2026-12-11-signals-c4-rc/). Served bytes are unchanged, so they still apply.
+  No GPT live run (none requested).
+Hub (read-only): root reports version 0.6.25 at 02:54:24Z (04:54:24 SAST); C4 made no hub change.

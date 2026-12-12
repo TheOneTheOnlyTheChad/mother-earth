@@ -57,7 +57,7 @@ The approved head was merged exactly; no commit was added to the RC after the re
 - **Limits:**
   - physical phones, Safari/iPhone, VoiceOver, real bfcache, slow networks and Pages transfer are untested (the live checks ran in one desktop Chromium);
   - spread sampling uncertainty is not quantified;
-  - no SCOOP direction accuracy is published;
+  - NDBC's sensor-accuracy page (`faq/rsa.shtml`) lists no direction accuracy for SCOOP, 41025's payload (it lists ±10° for other payloads); that is a statement about that page only (wording corrected at the close-out, §8);
   - the MWD check is internal consistency only.
 - **Not touched:** hub (0.6.25), collector and Cloudflare.
 
@@ -78,3 +78,8 @@ The approved head was merged exactly; no commit was added to the RC after the re
 ## 7. Still open, outside C4
 
 O7 and O8 (Chad's decisions), ATAP follow-up only after 15 Jan 2027, NOAA GOES recheck 18 Dec, NOAA DIVER lead filed for Animals. No next item starts on this approval.
+
+## 8. Close-out notes (12 Dec 2026)
+- **Wording corrected (§4):** the limit first read "no SCOOP direction accuracy is published". That went beyond the evidence: the assessment, Sources, REGISTER and the served module all scope it to NDBC's sensor-accuracy page, and that page is the only source checked. §4 now says so. No served text changed.
+- **Pages #1404** (built for `11fcc552`) was cancelled by GitHub because #1405 (`659bafce`) superseded it; #1405 succeeded at 20:36:33 SAST.
+- **Evidence labels:** live runs 1 and 2 (§3, §6) and the close-out run 3 are fresh runs by Claude. Each raw-report file is reconstructed in the workspace from the run's header values and the manifest, proven byte-identical by size and sha256 against the page's own serialisation. The focused live checks and the RC-tree suite logs are reused at the close-out (served bytes unchanged). Close-out record: `reviews/2026-12-12-signals-closeout-c4.md`.

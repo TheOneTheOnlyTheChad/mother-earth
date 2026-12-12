@@ -1,0 +1,15 @@
+SIGNALS C4 close-out, §6 Project before (Claude, 12 Dec 2026, project_info at about 04:54 SAST)
+
+8 documents, knowledge 59,327 (of 2,000,000). No file uploads.
+Each copy compared (sha256 of the read-only mount /mnt/project) with Git; all identical, none unique:
+  claude/HANDOVER-CURRENT.md                          = main  (C13 handover)
+  claude/WORKING-RULES.md                             = main
+  claude/PROJECT-INDEX.md                             = main  (at 1c5701ca; unchanged until this close-out)
+  claude/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md = main
+  claude/START-HERE.md                                = 1c5701ca (C13 close-out)
+  claude/MOTHER-EARTH-WORKFLOW.md                     = 1c5701ca (workflow v1.2; v1.3 is on main since 74c07b56)
+  claude/concepts/SIGNALS-COMPLETION-PLAN.md          = 1c5701ca (rev 1.50)
+  claude/concepts/SIGNALS-CHECKLIST.md                = 1c5701ca (rev 146)
+Classification: all 8 kept (current governing or active programme). Replaced from Git at this close-out: HANDOVER-CURRENT (in place,
+from the new handover), START-HERE, MOTHER-EARTH-WORKFLOW (v1.3), PROJECT-INDEX, the plan and the checklist. Unchanged: WORKING-RULES,
+master spec. The workflow templates stay Git-only (not Project documents).

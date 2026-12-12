@@ -1,0 +1,20 @@
+SIGNALS C4 close-out, §2 GPT files (Claude, 12 Dec 2026)
+Unfiltered listing of ~/Documents/ChatGPT/Mother Earth/ at about 04:54 SAST: 65 entries; 14 C4 files; newest = the RC review pair.
+Note: the RC review pair has mtime 2026-12-11T18:14:47 in the bridge shell (UTC; 20:14:47 SAST), before Chad's Approve line; no post-release review exists and none was requested.
+
+Each GPT original (Mac) and its filed copy (Git) have equal sha256:
+  5eb8c607f31b4308a14749b857e693708df0b35e5fd73d5a6380c56f7d666fc0 7895 reviews/2026-12-11-signals-c4-acquisition-results-review-gpt.md
+  e5f6376875a5dac39fa6e848044dd64b8900dcffbffd709a928c1eb47f59b644 7796 reviews/2026-12-11-signals-c4-assessment-r2-recheck-gpt.md
+  7455fc38339b902bc880f2f687942cca9ed06998c32f2bc3d446d109994b20ff 5363 reviews/2026-12-11-signals-c4-assessment-r3-closure-gpt.md
+  e624226d9838e3c333a6ea9e110fbe68a803fd60746fc7678b11fa4f31dccb49 11216 reviews/2026-12-11-signals-c4-assessment-review-gpt.md
+  e4df4c9402ed30bd277ecffbcadf122ac5604c2b6384e8fe904f92a37810856a 7227 reviews/2026-12-11-signals-c4-preview-r1-recheck-gpt.md
+  c693733c1ad271980389e743ff5720832752b547a05b416423b5c3724529560e 7382 reviews/2026-12-11-signals-c4-preview-review-gpt.md
+  a14552830587d3174bf74a4ea9225b87b9b673e5371f314e57c31c1f98b03a5e 8880 reviews/2026-12-11-signals-c4-rc-review-gpt.md
+  fa4cd2d1016602dccc6cc84b6e3a774484f0f40b6a88fd6d815053ce0f0f496a 8951 reviews/evidence/2026-12-11-signals-c4-acquisition-results-review-gpt/SIGNALS-C4-ACQUISITION-RESULTS-REVIEW-EVIDENCE-2026-12-11.zip
+  62cad48350ebfd3cd168453ace2c21c72eab177c6843ba4114757ec2e7790419 25083 reviews/evidence/2026-12-11-signals-c4-assessment-r2-recheck-gpt/SIGNALS-C4-ASSESSMENT-R2-RECHECK-EVIDENCE-2026-12-11.zip
+  1b3145721a7bf2877e00f646a0378c355f3e07dd9922d9208243d71c2a0ff2df 25168 reviews/evidence/2026-12-11-signals-c4-assessment-r3-closure-gpt/SIGNALS-C4-ASSESSMENT-R3-CLOSURE-EVIDENCE-2026-12-11.zip
+  856bb85e08063a093f26607e0953c74cfb0015c6a1a80f4274086f1856e67281 58676 reviews/evidence/2026-12-11-signals-c4-assessment-review-gpt/SIGNALS-C4-ASSESSMENT-REVIEW-EVIDENCE-2026-12-11.zip
+  48016fd73c4a5fa6399b035f8316f47dd568e01e8dc3c9912dd784e3588c8ba8 213489 reviews/evidence/2026-12-11-signals-c4-preview-r1-recheck-gpt/SIGNALS-C4-PREVIEW-R1-RECHECK-EVIDENCE-2026-12-11.zip
+  42779d570fcdd91572658e3a8fb37825f6a22e2dc09d775660020fca06b96dfa 139755 reviews/evidence/2026-12-11-signals-c4-preview-review-gpt/SIGNALS-C4-PREVIEW-REVIEW-EVIDENCE-2026-12-11.zip
+  877823bbdd9313d27aa7ff393bc54935a93a0bddc5e266b43adc0e06a4c5e5a6 265340 reviews/evidence/2026-12-11-signals-c4-rc-review-gpt/SIGNALS-C4-RC-REVIEW-EVIDENCE-2026-12-11.zip
+  14 of 14 equal (Mac hashes taken at about 04:55 SAST).

@@ -26,7 +26,7 @@ Mother Earth is Chad's personal control centre: one browser globe showing the la
 | Timeline (deep time, What changed, explorer, story, human relatives R4) | `docs/concepts/TIMELINE-CONCEPT.md`; `TIMELINE-TRAVEL-PROPOSAL.md`; GPT spec `docs/archive/project-2026-12-10/concepts/TIMELINE-TRAVEL-SPEC-GPT-rev1.md`; `TIMELINE-STORY-PROPOSAL.md`; `TIMELINE-HUMAN-RELATIVES-*` | `reviews/2026-11-25-timeline-r4-close-out.md`; `reviews/2026-11-24-timeline-closeout-index.md` |
 | Tides explorer | `docs/concepts/TIDES-EXPLORER-SPEC-GPT-rev1.md`; `TIDES-EXPLORER-PROPOSAL.md` | `docs/archive/project-2026-12-10/reviews/2026-11-25-tides-close-out.md` |
 | Animals (journeys, corridor, satellite picture, penguin census, assessment card, journey context) | `docs/concepts/ANIMALS-CONCEPT-REV1.md`; `ANIMALS-PROPOSAL.md` and the `ANIMALS-*` proposals and briefs | `reviews/2026-12-03-animals-handover-after-assessment-card.md` (standby); queued brief on branch `animals-prep` |
-| SIGNALS (twelve sections, overview, completion programme) | `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md`; `SIGNALS-SCOPE-AND-SEQUENCE.md`; **active plan `SIGNALS-COMPLETION-PLAN.md` rev 1.50**; `SIGNALS-CHECKLIST.md` (compact) | current handover (START-HERE §0); latest close-out `reviews/2026-12-11-signals-closeout-c13.md` (C13 band chart); section and completion records in the checklist §2 |
+| SIGNALS (twelve sections, overview, completion programme) | `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md`; `SIGNALS-SCOPE-AND-SEQUENCE.md`; **active plan `SIGNALS-COMPLETION-PLAN.md` rev 1.58**; `SIGNALS-CHECKLIST.md` (compact) | current handover (START-HERE §0); latest close-out `reviews/2026-12-12-signals-closeout-c4.md` (C4 wave directions); section and completion records in the checklist §2 |
 | Branding (Day and night mark) | — | `reviews/2026-12-03-brand-ui-release-record.md` |
 | Earth from Space (**unreleased**, branch `earth-from-space-rc`) | `docs/concepts/EARTH-FROM-SPACE-BRIEF.md`; `EARTH-FROM-SPACE-PROPOSAL.md` and its stage proposals | `reviews/2026-11-23-earth-from-space-handover-2.md` |
 | Cape Town station (**private previews**, branches `cape-town-*`) | `docs/concepts/CAPE-TOWN-STATION-SPEC.md` (on the branch); `CAPE-TOWN-PUBLIC-AIRCRAFT-PROPOSAL.md` (on `cape-town-public-proposal`) | full HANDOVER §1 "OTHER PARKED WORK" (`docs/archive/boot/HANDOVER-FULL-2026-12-10.md`) |
@@ -34,7 +34,7 @@ Mother Earth is Chad's personal control centre: one browser globe showing the la
 
 ## 4. Roadmap inputs (nothing here is selected)
 - Open items across every feature: `START-HERE.md` §6.
-- SIGNALS remaining items C1, C4–C7, C9–C12, C14–C16 (C3b optional): plan §2 and §9; START-HERE §6.2.
+- SIGNALS remaining items C1, C5–C7, C9–C12, C14–C16 (C3b optional): plan §2 and §9; START-HERE §6.2. Proposed next item (on Chad's go): the bounded overview historical-gate repair (plan §9).
 - Research backlog R1–R10: `docs/RESEARCH-BACKLOG.md`; backlog view `docs/BACKLOG-VIEW-2026-11-08.md`.
 - Inspiration list: `docs/INSPIRATION-50-SITES.md`.
 - Enquiries: `docs/research/ENQUIRIES-2026-11.md`; Animals `docs/research/animals-source-audit/ENQUIRIES-ANIMALS.md` (rev 10).

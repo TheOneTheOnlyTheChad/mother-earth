@@ -1,0 +1,41 @@
+SIGNALS C4 close-out, §4-§5 cleanup measurements (Claude, 12 Dec 2026, about 04:58-05:05 SAST)
+
+MAC ~/Documents/Mother Earth/_review (delete grant already active this session; each file re-hashed immediately before action)
+  Inventory: 7 C4 packets (signals-c4-assessment, -assessment-r2, -assessment-r3, -acquisition-results, -ui-preview, -ui-preview-r1, -rc),
+             66 files, 2,567,204 B.
+  Classified against every content hash in main's tree and every blob touched by the 1c5701ca..main commits (3,766 distinct sha256).
+  Deleted, Git-identical:                         46 files   2,273,461 B   (changed between classification and deletion: 0)
+  Deleted, copy of a retained private original:   1 file         4,171 B   (signals-c4-acquisition-results/CHECKPOINTS-copy-of-private-source-record.md,
+                                                                            sha256 83acf721…6b8618 = _source-data/signals-ndbc-dir/CHECKPOINTS.md, kept)
+  Moved, unique (READMEs, SHA256SUMS, diffs, the zipped 390 px capture):
+                                                 19 files     289,572 B   -> _review/_retained-signals-2026-12-12-c4/ (+ RETAINED-LOG.txt;
+                                                                            sha256 checked before and after each move)
+  Totals reconcile: 46 + 1 + 19 = 66 files; 2,273,461 + 4,171 + 289,572 = 2,567,204 B.
+  Empty C4 packet folders removed: 7. _review entries: 26 -> 20.
+  Temporary hash lists written into _review for this step were removed (4 files).
+
+MAC ~/Documents/Mother Earth/_to_delete/c4-r1-stale-capture (left for Chad, per the template)
+  3 files, 327,675 B: c4-r1-390.png, phone-390-below-header.png, phone-390-r1-final.png (109,225 B each; sha256 cfb206f1…, c2bce4fd…, d71f13b1…).
+  These are the altered PNG transfers from the preview r1 work. None is byte-identical to anything in Git, so none is a proven duplicate;
+  the reviewed capture is in Git (reviews/evidence/2026-12-11-signals-c4-ui-preview-r1/c4-r1-390.png) and zipped in the retained folder.
+
+MAC ~/Downloads
+  Nothing from C4 (the NDBC files and both papers were moved into _source-data during the thread). 0 removed. Nothing else touched.
+
+KEPT ON THE MAC (private; never commit or publish)
+  _source-data/signals-ndbc-dir/: six .gz originals (538,676 B), CHECKPOINTS.md, SHA256SUMS, papers-PRIVATE/ (Kuik 1988, Ewans 1998 PDFs).
+  _source-data/signals-ndbc/: the §3 density file and its records (unchanged).
+  research/animals-correspondence/2026-12-11-noaa-sefsc/: relayed email and SHA256SUMS.
+  GPT's folder: originals untouched; nothing written there.
+  Trash: untouched, never emptied.
+
+CONTAINER (named paths only; listed before removal; nothing swept by wildcard)
+  /tmp: iono-dis-LYkrh9, overview-ui-aZcMr4, overview-ui-g7JVCQ (RC suite leftovers), c4res-sums, ten c4co-* working files
+        -> 12,464 files, 516,470,917 B removed
+  /mnt/user-data/uploads: staged copies (14 GPT files; NDBC .gz/.txt, CHECKPOINTS, two PDFs; one hash list) -> 25 files, 3,485,270 B removed
+        (originals verified on the Mac first)
+  /mnt/user-data/outputs: packet build folders and transfer lists (c4, c4acq, c4co, c4r1, c4r2, c4r3, c4res, c4ui, noaa, two PNGs)
+        -> 40 files, 2,403,926 B removed (all already transferred)
+  Total container: 12,529 files, 522,360,113 B.
+  Kept: /tmp/code-sign (link -> /opt/env-runner/environment-manager; checked present after cleanup), the environment's own /tmp
+        entries, the clone /home/claude/mother-earth and the toolchain /home/claude/spike.

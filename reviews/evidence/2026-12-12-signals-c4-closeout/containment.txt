@@ -1,0 +1,22 @@
+SIGNALS C4 close-out, §3 branches (Claude, 12 Dec 2026, git fetch -p and ls-remote at about 04:58 SAST)
+
+Deleted after the release (11 Dec, GitHub branches page; git push --delete is refused at the proxy):
+  signals-c4-assessment tip 85adabbf5bbfb54c23efd2d32601c8c0c0b9304b: ancestor of main: yes; commits not in main: 0
+  signals-c4-ui tip c9302ae7d27848c7d46c427115896f035e96b837: ancestor of main: yes; commits not in main: 0
+  signals-c4-rc tip b6af5058cf1ec6330d5ca928fec0cc528b2a76c3: ancestor of main: yes; commits not in main: 0
+  GitHub showed each 0 commits ahead before deletion; rows then read Deleted.
+  ls-remote now lists no signals-c4-* branch: 0 refs.
+
+Remaining branches (10, with heads):
+  3760549 animals-prep
+  3608a5c cape-town-public-proposal
+  8012a0f cape-town-station-rc
+  9457622 earth-from-space-fixtures-rc
+  e9242a4 earth-from-space-rc
+  659bafc main
+  45bc9f0 signals-c13-assessment
+  4ede7af signals-c13-ui
+  9511538 sun-isois-proto
+  2b20b0a widths-preview-rc
+
+Kept: O3 (seven, unique work, Chad's decision) and O8 (signals-c13-assessment, signals-c13-ui: not ancestors of main; Chad's decision). Unchanged by this close-out.

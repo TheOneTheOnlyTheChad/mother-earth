@@ -2,6 +2,20 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 12 Dec 2026
+
+## 12 Dec (see commit time) — **SIGNALS C4 close-out and handover** (records only; 0/175 served paths changed)
+- **Chad's instruction (12 Dec):** full C4 close-out and next-thread handover from workflow and templates v1.3; access checks first; carry the overview historical size-check failure, the principal-checkbox reset and the `11fcc552` commit-message slip without fixing them or rewriting history; keep the SCOOP accuracy statement scoped to NDBC's sensor-accuracy page; continue SIGNALS with no next item selected; proposed next item is the bounded overview historical-gate repair, on his go after orientation.
+- **Access (04:53 SAST):** push dry run up to date; delete probes in Mother Earth and Downloads only, both OK from the thread's active grant (no request needed); Project delete capability present, not needed.
+- **Release boundary re-proven:** merge `fbafe04` (parents `02648daf`, approved head `b6af5058`; tree = head tree); Pages #1402, #1403, #1404 cancelled (superseded), #1405; 0 of 175 served paths changed since.
+- **Fresh close-out live run** (after #1405): pins first, then the C4 verifier unchanged 04:55:50–04:56:44 SAST: **manifest_ok true, 175/175**; raw report byte-identical (36,932 B, `3f64dbf1…8197`). Hub 0.6.25 read at 04:54:24.
+- **GPT files:** all 14 C4 files equal GPT's originals; no post-release review exists or was requested.
+- **Record correction:** the release record's SCOOP line said "no SCOOP direction accuracy is published"; corrected to the page-scoped statement (release record §8). Nothing served changed.
+- **Cleanup:** Mac `_review` C4 packets, 66 files: 46 Git-identical deleted (2,273,461 B), 1 copy of a retained private original deleted (4,171 B), 19 unique moved to `_review/_retained-signals-2026-12-12-c4/` (289,572 B); `_to_delete/c4-r1-stale-capture/` (3 files, 327,675 B) left for Chad; Downloads nothing; container 12,529 files, 522,360,113 B (named paths only; `/tmp/code-sign` kept). Branches: the three C4 branches confirmed gone; O3 and O8 kept (10 branches).
+- **Records:** close-out `reviews/2026-12-12-signals-closeout-c4.md` (evidence `reviews/evidence/2026-12-12-signals-c4-closeout/`); handover `reviews/2026-12-12-signals-handover-c4-to-next.md`; plan rev 1.58 and checklist rev 154 (stale current-state lines fixed); START-HERE §0, §2, §5, §6; HANDOVER.md; PROJECT-INDEX.
+- **Then:** Mac mirror sync preserve-first (workflow v1.3 and both templates included) and Project replacements from Git; results in the following STATUS entry and the reply.
+- **Next:** SIGNALS continues, **no next item selected**. Proposed next item, only on Chad's go after orientation: the bounded overview historical-gate repair. The next thread orients, attaches and checks the repo, checks access and the served manifest, reports and HOLDS.
+
 # 11 Dec 2026
 
 ## 11 Dec (see commit time) — **SIGNALS C4: settled site and branches** (records only; 0/175 served paths changed)
