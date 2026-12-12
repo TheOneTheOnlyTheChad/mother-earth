@@ -20,3 +20,5 @@ Container (named paths only; /tmp/code-sign preserved, a link to /opt/env-runner
 - total: 21,719 files, 881,745,599 B. Local http server on 8899 (started by Claude) stopped. Clone and toolchain kept.
 
 Project: 8 documents before and after; knowledge 71,438 -> 75,925. Replaced from Git: HANDOVER-CURRENT (from reviews/2026-12-12-signals-handover-c5-to-next.md), START-HERE, PROJECT-INDEX, plan, checklist (each first proven equal to main 9cb17b1, so preserved in Git). Unchanged and equal to Git: WORKING-RULES, MOTHER-EARTH-WORKFLOW, master spec.
+
+Addendum (20:33 SAST, final clean on Chad's "make sure we clean"): 24 more files (1,313,213 B) of this thread's earlier packet outputs removed from /mnt/user-data/outputs (c5-acq, c5-r1, c5-r2, c5-r21 and three preview folders; all content in Git or retained on the Mac). Container total now 21,743 files, 883,058,812 B. Outputs and staged uploads empty of thread files; /tmp/code-sign present.
