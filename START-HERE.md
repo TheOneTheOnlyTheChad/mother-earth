@@ -9,7 +9,7 @@ Rev 2 (compact), 10 Dec 2026 · Claude. **Read this first in a new thread.** Thi
 4. **The current handover**: `reviews/2026-12-12-signals-handover-overview-histgate-to-next.md` (Project copy `claude/HANDOVER-CURRENT.md`).
 5. **`docs/PROJECT-INDEX.md`**: architecture, every feature with its governing spec and latest handover or close-out, the roadmap inputs, and how to reach archived material.
 6. `STATUS.md`, newest first (it is the full dated log; read only the top entries for orientation).
-7. For the active programme (SIGNALS completion): `docs/concepts/SIGNALS-COMPLETION-PLAN.md` rev 1.60 (§1, §3, §4c, §9), `docs/concepts/SIGNALS-CHECKLIST.md` (compact current view), and the master spec `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md`.
+7. For the active programme (SIGNALS completion): `docs/concepts/SIGNALS-COMPLETION-PLAN.md` rev 1.61 (§1, §3, §4c, §9), `docs/concepts/SIGNALS-CHECKLIST.md` (compact current view), and the master spec `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md`.
 8. Anything older: `docs/archive/PROJECT-ARCHIVE-INDEX-2026-12-10.md` maps every former Project document to its exact Git path, Git commit or private Mac location.
 
 ## 1. What this is
@@ -45,8 +45,8 @@ The live-line history of every release since 1 Nov is in the full copy §1 and i
 All standing rules are in **`docs/WORKING-RULES.md`**; the process is **`docs/workflow/MOTHER-EARTH-WORKFLOW.md`**. The two that stop work most often: **production needs Chad's own "Approve: …" line naming the exact commit** (GPT's suggested lines are never his approval), and **secrets in KEYS.md are never typed, printed or pasted.**
 
 ## 5. Active programme and next action
-- **Programme:** SIGNALS completion (plan rev 1.60). **C1 (§10 SUVI pairing) selected 12 Dec: docs-only assessment rev 1 for GPT's review** (branch `signals-c1-assessment`); nothing downloaded or built. C0, C2, C3, C4, C8, C13 and C17 are released; F1, tooling and test debt are closed.
-- **C4 released 11 Dec and closed out 12 Dec** (merge `fbafe04`; live 175/175 at release, on the settled site and at the close-out; release record `reviews/2026-12-11-signals-c4-release-record.md`; close-out `reviews/2026-12-12-signals-closeout-c4.md`). **No next item selected; the next thread orients, checks, reports and HOLDS.** The proposed overview 0d repair was **done 12 Dec** on Chad's go (merge `b63ba6a`, tests/tooling and records only, §6.3). **No next item selected**; each remaining item waits for Chad's go.
+- **Programme:** SIGNALS completion (plan rev 1.61). **C1 (§10 SUVI pairing) selected 12 Dec: docs-only assessment rev 2 for GPT's focused R1–R6 recheck** (branch `signals-c1-assessment`; GPT's rev 1 review REVISE filed); nothing downloaded or built. C0, C2, C3, C4, C8, C13 and C17 are released; F1, tooling and test debt are closed.
+- **C4 released 11 Dec and closed out 12 Dec** (merge `fbafe04`; live 175/175 at release, on the settled site and at the close-out; release record `reviews/2026-12-11-signals-c4-release-record.md`; close-out `reviews/2026-12-12-signals-closeout-c4.md`). **No next item selected; the next thread orients, checks, reports and HOLDS.** The proposed overview 0d repair was **done 12 Dec** on Chad's go (merge `b63ba6a`, tests/tooling and records only, §6.3). **C1 is the selected item** (§10 SUVI pairing; assessment rev 2 for GPT's focused recheck, branch `signals-c1-assessment`); each other remaining item waits for Chad's go.
 - **C13 released 11 Dec and closed out** (merge `9428727`; release record `reviews/2026-12-11-signals-c13-release-record.md`; close-out `reviews/2026-12-11-signals-closeout-c13.md`).
 - **C8 released 10 Dec and closed out** (merge `0154dae`; release record `reviews/2026-12-10-signals-c8-release-record.md`; close-out `reviews/2026-12-10-signals-closeout-c8.md`).
 - **EarthScope 15 Dec (C5/C6, O4): resolved 10 Dec.** Chad chose to wait and created his free EarthScope account (signed in; confirmed). Nothing downloaded. C5/C6 remain tracked, each on his go after the normal assessment.
@@ -70,7 +70,7 @@ Nothing listed here is started or authorised by being listed. IDs are the ones a
 ### 6.2 SIGNALS remaining work (plan §2 and §9; each on Chad's go)
 | ID | Item | State |
 |---|---|---|
-| C1 | §10 solar imagery (GOES-18 SUVI) paired with the X-ray curve (X17) | **assessment rev 1 for GPT** (12 Dec, `signals-c1-assessment`); then Chad's D1–D14 and a download go; RC freeze gated on the 18 Dec XRS recheck |
+| C1 | §10 solar imagery (GOES-18 SUVI) paired with the X-ray curve (X17) | **assessment rev 2 for GPT's focused recheck** (12 Dec, `signals-c1-assessment`); then Chad's decisions, starting with the D15 five-file pilot (8,133,120 B; a decision, not acquisition authority); RC freeze gated on the 18 Dec XRS byte-identity check |
 | C3 | §8 Schumann long-term context | **released 10 Dec and closed out** (merge `ca35c40`; live 168/168) |
 | C3b | §8 modes 2–3 long-term | **proposed optional addition only** (from C3 D9): not an accepted obligation, not a download authorisation |
 | C4 | §3 directional wave spectra, buoy 41025 | **released 11 Dec and closed out 12 Dec** (merge `fbafe04`; live 175/175) |

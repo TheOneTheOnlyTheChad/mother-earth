@@ -34,7 +34,7 @@ Mother Earth is Chad's personal control centre: one browser globe showing the la
 
 ## 4. Roadmap inputs (nothing here is selected)
 - Open items across every feature: `START-HERE.md` §6.
-- SIGNALS remaining items C1, C5–C7, C9–C12, C14–C16 (C3b optional): plan §2 and §9; START-HERE §6.2. The overview 0d historical-gate repair was done 12 Dec (merge `b63ba6a`, tests only); no next item selected.
+- SIGNALS remaining items C1, C5–C7, C9–C12, C14–C16 (C3b optional): plan §2 and §9; START-HERE §6.2. The overview 0d historical-gate repair was done 12 Dec (merge `b63ba6a`, tests only). C1 (§10 SUVI pairing) selected 12 Dec, assessment on `signals-c1-assessment`.
 - Research backlog R1–R10: `docs/RESEARCH-BACKLOG.md`; backlog view `docs/BACKLOG-VIEW-2026-11-08.md`.
 - Inspiration list: `docs/INSPIRATION-50-SITES.md`.
 - Enquiries: `docs/research/ENQUIRIES-2026-11.md`; Animals `docs/research/animals-source-audit/ENQUIRIES-ANIMALS.md` (rev 12).

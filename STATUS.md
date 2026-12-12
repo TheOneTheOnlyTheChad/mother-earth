@@ -4,6 +4,18 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 12 Dec 2026
 
+## 12 Dec (see commit time) — **SIGNALS C1: GPT review REVISE filed; assessment rev 2 for focused recheck** (docs only; 0/175 served paths changed)
+- **GPT's review of rev 1** (`710bd272`; REVISE R1–R6, docs only) filed unchanged: `reviews/2026-12-12-signals-c1-assessment-review-gpt.md` (13,830 B, sha256 `37eede5ae480d5704c641d0f5dccf4e4164d80ec566b33dedf5f222c942aaa3a`) and `reviews/evidence/2026-12-12-signals-c1-assessment-review-gpt/SIGNALS-C1-ASSESSMENT-REVIEW-EVIDENCE-2026-12-12.zip` (42,788 B, sha256 `a0e693252b68a727e805568a8ffa2242003bf93dac5f3d4ef57643d289efe7e5`); both equal GPT's originals.
+- **Chad (12 Dec):** revise against the six findings; include the staged pilot as a decision, not acquisition authority; no download, build or provider contact.
+- **Assessment rev 2** `docs/concepts/SIGNALS-C1-SUVI-PAIRING-ASSESSMENT.md` rev 2 (branch `signals-c1-assessment`). Changes:
+  - R1: ReadMes hashed; private clause extract on the Mac (`research/signals-c1/`, 4,782 B, sha256 `c90dee97…416b`); live catalogue (CC0, non-public) reconciled with its harvested NCEI ISO record (no licence); rev 1's record (now 404) withdrawn; paper licence discrepancy recorded (landing CC BY, PDF CC BY-NC); D4 now an unresolved decision.
+  - R2: usability conditional; illustrative-image wording; **D15 five-file pilot, 8,133,120 B** (08:00, 09:48, 10:04, 10:16, 10:36) as a decision.
+  - R3/R4: bridge (`__solarBridge`), child states, atomic image/caption/minute; 20 s deadline per attempt, index pin and schema, frame integrity, cancellation, resource bounds; checks C10–C24.
+  - R5: exact transform with fixtures (112 vs 88; invalid and degenerate cases); budgets corrected (X-ray first open ≤ 41,846 B with the bridge; imagery first use ≤ 71,000 B, 3 requests).
+  - R6: today's XRS match is headers only; the gate needs sha256 byte identity of both files (346,913 B) and a same-size/same-date changed-content control.
+  - Current-state summaries updated (START-HERE, checklist §1, HANDOVER.md, PROJECT-INDEX); plan rev 1.61, checklist rev 158.
+- **Not done:** no data or PDF download, FITS read, contact, account or build. **Next:** GPT's focused R1–R6 recheck.
+
 ## 12 Dec (see commit time) — **SIGNALS C1 selected: SUVI pairing assessment rev 1 for GPT** (docs only; 0/175 served paths changed)
 - **Chad's go (12 Dec):** C1, GOES-18 SUVI imagery paired with the §10 X-ray curve; bounded docs-only assessment under workflow v1.3, with numbered decisions for GPT before any acquisition or implementation; keep the 18 Dec XRS re-release dependency explicit; Unified Workspace stays parked.
 - **Assessment** `docs/concepts/SIGNALS-C1-SUVI-PAIRING-ASSESSMENT.md` rev 1 (branch `signals-c1-assessment`). Findings: NOAA migrated SUVI to its archive host (legacy `data.ngdc` SUVI paths redirect; NCEI alert 17 Nov–14 Dec); the SUVI ReadMe says "Do not redistribute these files" (reuse decision D4); the 21 May 2025 L1b units fault covers 11 Nov 2025; 131 Å recommended (Darnel et al. 2022, Table 4); 60/60 windows available for 08:00–12:00 UTC in every channel (131 Å: 97,289,280 B); XRS v2-2-2 on NOAA's server unchanged since 16 Nov (`HEAD`, 12 Dec). Evidence `reviews/evidence/2026-12-12-signals-c1-assessment/` (131 Å `HEAD` list, sha256 `2b6ceddb…02fe`).

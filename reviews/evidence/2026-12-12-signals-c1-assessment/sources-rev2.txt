@@ -1,0 +1,25 @@
+C1 assessment rev 2: source evidence (public). Read 12 Dec 2026 by Claude in the browser pane, in memory; nothing saved except as noted.
+
+SUVI ReadMes (fetched into memory 05:00:54 UTC; sha256 of received bytes):
+  https://archive.data.noaa.gov/satellite-spaceweather/GOES-R/docs/SUVI/GOES-R_SUVI_L2_Full_Maturity_ReadMe.pdf
+    148063 B  sha256 3f7eaac76be6bcbadf14918d6980c2278efc7b1f84400c7d6a83759b0bee35b3  Last-Modified Fri, 13 Nov 2026 19:50:48 GMT  ETag c791c1695d5a975cf4ab3588baa6978c  6 pages
+  https://archive.data.noaa.gov/satellite-spaceweather/GOES-R/docs/SUVI/GOES-R_SUVI_L1b_Full_Maturity_ReadMe.pdf
+    115721 B  sha256 f8ed34b48af9af2378f08534bf9789d5958d5121169a091145298d03904e8da7  Last-Modified Fri, 13 Nov 2026 19:51:43 GMT  ETag 90032970c6a92e7627e77ba98ca99ec7  4 pages
+  Private clause extract (Mac only, not in Git): research/signals-c1/2026-12-12-suvi-readme-clauses-PRIVATE.txt  4782 B  sha256 c90dee97435252440bb82c1ee0646c1d44048ab3b2c217f57d64047ae55a416b
+
+Catalogue:
+  https://catalog.data.gov/dataset/goes-r-series-solar-ultraviolet-imager-suvi-level-2-products  HTTP 200, 165040 B, sha256 5dd4f5dc977739531c412a8be3f26709ac6d24a305659150fa3ab528632f897a (read 05:00:20 UTC)
+    display: License https://creativecommons.org/publicdomain/zero/1.0/ ; Access Level non-public ; Catalog Last Checked December 11, 2026 at 10:58 PM ; Dataset Last Updated September 01, 2018
+  https://catalog.data.gov/harvest_record/a7c1fd61-886b-4f20-a994-ef6637ea4b82/raw  HTTP 200, application/xml, 61768 characters, sha256 of text 6c2f643e6862c3e7d6595479b66dd9c3f8242bfeebccb92354aa2d1ceb8572f5 (read between 05:00:20 and 05:00:54 UTC)
+    ISO 19115-2 fileIdentifier gov.noaa.ncei.swx:suvi-l2-goesr ; dateStamp 2026-09-04T21:06:06 ; edition Version 8.1 ; 3 x MD_LegalConstraints otherRestrictions (citation DOI 10.25921/D60Q-G238 ; distribution liability ; user responsibility) ; no creativecommons string ; no licence or redistribution clause
+  https://catalog.data.gov/dataset/goes-r-series-solar-ultraviolet-imager-suvi-level-2-products2  HTTP 404 (rev 1's cached record; withdrawn)
+  https://catalog.data.gov/api/3/action/package_show?id=<both names>  HTTP 404 (read 05:00:12 UTC)
+
+Instrument paper:
+  https://repository.library.noaa.gov/view/noaa/39478  "Rights Information: CC BY"
+  https://repository.library.noaa.gov/view/noaa/39478/noaa_39478_DS1.pdf  4957747 B  sha256 a5824eee950ddc829e13c57c88e4d3e54b29cf78481ebe0da580b0cf20e859f8
+    p.1 notice: open access under the Creative Commons Attribution-NonCommercial License (discrepancy with the landing record recorded)
+
+XRS (HEAD only, 12 Dec; no clock reading kept): matching size and date headers with the retained copies; contents not rehashed.
+  sci_xrsf-l2-avg1m_g18_d20251111_v2-2-2.nc  300960 B  Last-Modified Mon, 16 Nov 2026 07:51:01 GMT
+  sci_xrsf-l2-flsum_g18_d20251111_v2-2-2.nc   45953 B  Last-Modified Mon, 16 Nov 2026 07:54:20 GMT
