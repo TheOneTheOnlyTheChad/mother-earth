@@ -1,0 +1,3 @@
+build_seismic --check: OK 9 files byte-identical
+OK key 202612081900 sha384-ej8hoVCUqKiSB7uIGN2stn1d1gPBOmFigCmrKm/xJLku+ufgiiqAUY9RR4V09hfe
+OK key 202612122010 sha384-2C4WpoOgEpf7kwJXGg5dby8n8CXT/KIG/ODWC1v9tShmgTv3F8OjW+IC8z6D8XyH

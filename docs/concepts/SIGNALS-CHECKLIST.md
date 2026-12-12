@@ -1,5 +1,7 @@
 # SIGNALS programme checklist (compact current view)
 
+**Rev 174, 12 Dec 2026 — compact current view.** Rev 174: **C5** ☑ GPT preview r1 recheck PASS filed unchanged; ☑ Chad: P1 module ≤ 18,000 B accepted (aggregate ≤ 78,800 B retained); ☑ RC `signals-c5-rc` (candidate `f5aa961a`): REGISTER, clean-export manifest 178 paths, pinned verifier 178/178 local, release record prepared; ☐ GPT final RC review; ☐ Chad's Approve line; ☐ merge, Pages, live verify, close-out. C1 unchanged.
+
 **Rev 173, 12 Dec 2026 — compact current view.** Rev 173: **C5** ☑ GPT preview review (REVISE R1/R2) filed unchanged; ☑ R1 single controller + overlap tests; ☑ R2 240.37 s; ☑ P2 wording; ☐ Chad: P1 module ≤ 18,000 B (GPT-recommended; 17,872 B measured); ☐ GPT focused recheck; ☐ RC; ☐ Approve. No merge or deployment. C1 unchanged.
 
 **Rev 172, 12 Dec 2026 — compact current view.** Rev 172: **C5** ☑ GPT R5 closure (PASS) and acquisition review (PASS) filed unchanged; ☑ Chad's preview go; ☑ reproduction script v2 complete; ☑ branch preview `signals-c5-build` (D1–D9; 4 requests 76,656 B; §6 unchanged; UI 76/0, 26/26 breaks; builder 24/0); ☐ Chad: P1 module cap (17,455 B vs 14,000 planning; proposed 18,000); ☐ GPT preview review (incl. P2 reopen wording, T1 C4 gates); ☐ RC; ☐ Approve. No merge or deployment. C1 unchanged.

@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 12 Dec 2026
 
+## 12 Dec, 19:56 SAST (clock reading) — **SIGNALS C5 release candidate** (branch `signals-c5-rc`; served candidate `f5aa961a`; for GPT's final RC review; no merge, no deployment)
+- **GPT's preview r1 recheck: PASS** (R1, R2 closed; P2 accepted). Filed unchanged: `reviews/2026-12-12-signals-c5-preview-r1-recheck-gpt.md` (`bfab89c7…126c`), zip `797b8767…8e5e`.
+- **Chad (12 Dec):** "GPT passes preview r1 at f5aa961a… File the recheck/evidence unchanged and record my acceptance of the 18,000-B module cap. Prepare the RC with REGISTER, clean-export manifest, pinned verifier and release record, then return the exact candidate for GPT's final review. Omit the checksum manifest's self-entry in the next packet. No merge or deployment; keep C1 unchanged."
+- **P1 accepted:** module ≤ 18,000 B (17,872 B); first use ≤ 78,800 B in 4 retained (77,073 B).
+- **RC:** REGISTER MBAR entry and a dated access note on Sutherland's; clean-export manifest 178 paths (`11f49599…e836`; added 3, changed 3, removed 0); pinned verifier (`ecb69b0a…55c0`) 178/178 with manifest_ok locally, tamper controls each fail their path; release record prepared (not released). Record `reviews/2026-12-12-signals-c5-rc.md`. Head in the hand-back. C1 untouched.
+
 ## 12 Dec, 19:33 SAST (clock reading) — **SIGNALS C5 preview r1** (GPT REVISE R1/R2 addressed, P2 wording; branch `signals-c5-build`; no merge, no deployment)
 - **GPT's preview review** (head `c99790c6`): REVISE R1 (controller identity across repeated module evaluation) and R2 (round after subtracting); P2 and T1 accepted; recommends P1 module ≤ 18,000 B with the 78,800 B aggregate retained. Filed unchanged: `reviews/2026-12-12-signals-c5-preview-review-gpt.md` (`797da8cb…f01a`), zip `b19902aa…0814`.
 - **Chad (12 Dec):** file unchanged; fix R1 with targeted overlap tests, R2 in builder, SOURCE and test; apply P2 wording; return the revised head; no merge or deployment.
