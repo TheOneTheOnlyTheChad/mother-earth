@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 12 Dec 2026
 
+## 12 Dec (see commit time) — **Overview 0d repair: mini close-out** (records only; 0/175 served paths changed)
+- **GPT's post-merge check** (PASS for merge integrity and served preservation through `121af1ca`) filed unchanged: `reviews/2026-12-12-signals-overview-histgate-postmerge-check-gpt.md` (2,540 B, sha256 `441b8a9409dc5cf1fb4928dae12f35596fb1241dd611719d7397abf41ab6d66c`, equal to GPT's original). The main 46/46 after the merge is Claude's run.
+- **Pages #1410** (`121af1ca6f344ee64d9d9f11edbe5a1d0a00237b`, records after the merge): success, 06:21:02 → 06:22:03 SAST (GitHub run list).
+- **Branch `signals-overview-histgate` deleted** about 06:25 SAST in the GitHub branches page, after a containment proof: `afc92b3` is an ancestor of main, 0 commits ahead, and the page row showed 0 ahead. Ten branches remain: `main`, the seven O3 branches, and the two O8 branches.
+- **Records:** checklist rev 156; the stale §1 "proposed next item" sentence was corrected (GPT's tidy). New handover `reviews/2026-12-12-signals-handover-overview-histgate-to-next.md` supersedes the C4 handover. Pointers updated in START-HERE, HANDOVER.md, PROJECT-INDEX and the checklist. Plan stays rev 1.59.
+- **Then:** Mac mirror sync preserve-first, `_review` packet cleanup, and the Project replacements from Git. Results are in the reply (clock reading 06:26:41 SAST at writing).
+- **Carried unchanged:** C1, C5–C7, C9–C12 and C14–C16 (each on Chad's go); C3b optional; all limits; O1–O3 and O5–O8 open, O4 resolved; ATAP after 15 Jan 2027; NOAA GOES recheck 18 Dec; Unified Workspace parked. **No next item selected; holding.**
+
 ## 12 Dec (see commit time) — **SIGNALS overview historical size-gate repair merged** (tests/tooling and records only; 0/175 served paths changed)
 - **Approve line (Chad):** "Approve: merge signals-overview-histgate at afc92b3d6bd58b0da26cb61dcd0280b5ed677705 into main. This approves the reviewed tests/tooling repair and records only. Confirm all 175 served paths remain unchanged, record the Pages result, and update the overview-debt entries in the plan, checklist and START-HERE. Use the bounded served comparison; no full live verifier is required."
 - **Before merge:** remote main `98c59a5` and branch head `afc92b3` re-read with `git ls-remote`; main an ancestor of the approved head.

@@ -6,7 +6,7 @@ Rev 2 (compact), 10 Dec 2026 · Claude. **Read this first in a new thread.** Thi
 1. Memory, then the Project's `preferences.md` memory file.
 2. This file.
 3. **`docs/WORKING-RULES.md`** (roles, access verbatim, testing, records, privacy, lean-Project rule) and **`docs/workflow/MOTHER-EARTH-WORKFLOW.md`** v1.3 (the stage sequence, docs-only adaptation and practices; templates beside it).
-4. **The current handover**: `reviews/2026-12-12-signals-handover-c4-to-next.md` (Project copy `claude/HANDOVER-CURRENT.md`).
+4. **The current handover**: `reviews/2026-12-12-signals-handover-overview-histgate-to-next.md` (Project copy `claude/HANDOVER-CURRENT.md`).
 5. **`docs/PROJECT-INDEX.md`**: architecture, every feature with its governing spec and latest handover or close-out, the roadmap inputs, and how to reach archived material.
 6. `STATUS.md`, newest first (it is the full dated log; read only the top entries for orientation).
 7. For the active programme (SIGNALS completion): `docs/concepts/SIGNALS-COMPLETION-PLAN.md` rev 1.59 (§1, §3, §4c, §9), `docs/concepts/SIGNALS-CHECKLIST.md` (compact current view), and the master spec `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md`.
@@ -23,7 +23,7 @@ One browser globe showing the latest observations of the planet from open feeds,
 ## 2. Live state now (checked 12 Dec 2026)
 | What | Value |
 |---|---|
-| Main | The records commit after the overview 0d repair merge `b63ba6a4983ac0b86334b8728b4522788f87c85f` (tests/tooling and records only; Pages #1409; a file cannot hold its own commit sha: the full sha is in the reply and the next STATUS entry). Recheck with `git ls-remote` before work. Pages attribution: C4 close-out main `98c59a5` deployed in #1408 (#1405 was `659bafce`). |
+| Main | The overview-0d mini close-out records commit after `121af1ca6f344ee64d9d9f11edbe5a1d0a00237b` (repair merge `b63ba6a4983ac0b86334b8728b4522788f87c85f`, tests/tooling and records only; Pages #1409 merge, #1410 records; branch deleted; a file cannot hold its own commit sha: the full sha is in the reply and the next STATUS entry). Recheck with `git ls-remote` before work. Pages attribution: C4 close-out main `98c59a5` deployed in #1408 (#1405 was `659bafce`). |
 | Last page release | **SIGNALS C4** (§3 wave directions for the selected half-hour, NOAA NDBC 41025, October 2026): merge **`fbafe04`** of RC head **`b6af5058`** (served candidate `ec8c2f88`), 11 Dec, Pages #1402, on Chad's Approve line after GPT's RC PASS. Record `reviews/2026-12-11-signals-c4-release-record.md`; **closed out 12 Dec** (`reviews/2026-12-12-signals-closeout-c4.md`). Overview 0d test debt resolved 12 Dec (tests only, §6.3). |
 | Served comparison in force | manifest `reviews/evidence/2026-12-11-signals-c4-rc-manifest.json` (175 paths, sha256 `cc969bba…a9e`); verifier `reviews/evidence/2026-12-11-signals-c4-rc-live-verify.js` (sha256 `451f8700…ed06`). Live 175/175 with manifest_ok, all Claude: 20:26:35–20:27:33 SAST 11 Dec (release), 20:32:43–20:33:39 SAST 11 Dec (settled site after the records build, Pages #1403), and 04:55:50–04:56:44 SAST 12 Dec (close-out, after Pages #1405). |
 | Rollback of C4 | `git revert -m 1 fbafe04`, on Chad's authority (C13's manifest `9791611c…fc48` and verifier `78991152…d841` then apply). |
