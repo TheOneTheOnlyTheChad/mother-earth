@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 12 Dec 2026
 
+## 12 Dec, 20:11–20:16 SAST (clock and server readings) — **SIGNALS C5 released** (§6 second station, II.MBAR.00.BHZ)
+- **GPT's final RC review: PASS**, filed unchanged: `reviews/2026-12-12-signals-c5-rc-review-gpt.md` (`646b27fb…d268`), zip `c3aeafe0…f8cc`.
+- **Chad's Approve line (12 Dec):** merge `signals-c5-rc` at `f09ecfd8` (served candidate `f5aa961a`) with `--no-ff`, deploy through Pages; recheck heads and merge-tree identity; live manifest hash first, then the pinned verifier unchanged, requiring manifest_ok true and 178/178; focused live checks; records and close-out; C1 unchanged; no next item.
+- **Merge `d3f35f3af32f8e52f68412968178f11ba32b3054`** (parents `9cb17b1`, `f09ecfd8`), pushed 20:12:01; tree = RC head; served paths = candidate. **Pages #1417 success 20:13:14.**
+- **Live (Claude, browser pane):** manifest 200, 29,672 B, `11f49599…e836` equal (20:13:36); verifier fetched live and hash-checked (`ecb69b0a…55c0`), run unchanged 20:14:35–20:15:49: **manifest_ok true, 178/178**. Focused checks: first use 4 requests / 77,073 B, Close → reopen label (3 data files), reopen 3 data requests, second module load keeps the controller, §6 first open unchanged (5 / 199,845 B), Sources entry present. Evidence `reviews/evidence/2026-12-12-signals-c5-release-live-checks.json`.
+- **Records:** release record `reviews/2026-12-12-signals-c5-release-record.md` completed; REGISTER MBAR entry now live. Rollback `git revert -m 1 d3f35f3`. Close-out follows. C1 untouched.
+
 ## 12 Dec, 19:56 SAST (clock reading) — **SIGNALS C5 release candidate** (branch `signals-c5-rc`; served candidate `f5aa961a`; for GPT's final RC review; no merge, no deployment)
 - **GPT's preview r1 recheck: PASS** (R1, R2 closed; P2 accepted). Filed unchanged: `reviews/2026-12-12-signals-c5-preview-r1-recheck-gpt.md` (`bfab89c7…126c`), zip `797b8767…8e5e`.
 - **Chad (12 Dec):** "GPT passes preview r1 at f5aa961a… File the recheck/evidence unchanged and record my acceptance of the 18,000-B module cap. Prepare the RC with REGISTER, clean-export manifest, pinned verifier and release record, then return the exact candidate for GPT's final review. Omit the checksum manifest's self-entry in the next packet. No merge or deployment; keep C1 unchanged."

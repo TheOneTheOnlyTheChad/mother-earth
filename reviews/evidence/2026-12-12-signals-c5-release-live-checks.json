@@ -1,0 +1,15 @@
+{
+  "release": {"merge": "d3f35f3af32f8e52f68412968178f11ba32b3054", "parents": ["9cb17b1bd8ba563cc15d6936be70e4741d397068", "f09ecfd83e7e07cd310ada4dd268d50b183fdc49"], "served_candidate": "f5aa961a01b4aac670b7c5eb7868acfd98cccd83", "pages_run": 1417, "pages_completed_utc": "2026-12-12T18:13:14Z"},
+  "who": "Claude, built-in browser pane (Chad's desktop app), live site https://theonetheonlythechad.github.io/mother-earth/",
+  "live_manifest_first": {"at_utc": "2026-12-12T18:13:36.516Z", "status": 200, "bytes": 29672, "sha256": "11f4959989e65a6e423688a82748d6fa3cc63ee27b1939abd91c42457820e836", "equal_to_pin": true},
+  "pinned_verifier": {"fetched_from_live_site": true, "status": 200, "bytes": 22529, "sha256_equal_to_pin_ecb69b0a…55c0": true, "run_unchanged": true, "started_utc": "2026-12-12T18:14:35.263Z", "finished_utc": "2026-12-12T18:15:49.166Z", "manifest_ok": true, "checked": 178, "ok": 178, "bad": [], "candidate": "f5aa961a01b4aac670b7c5eb7868acfd98cccd83",
+    "note": "An earlier identical attempt at about 18:14 UTC exceeded the browser tool's 45 s call limit before returning; its result was not collected. The run above stored its report on the page and was read back. The full per-path report was not exported from the page; the header values are as read."},
+  "focused_checks": {
+    "comparison_first_use": {"requests_before_click": 0, "button_before": "Compare with a second station (first use: 4 files, about 0.08 MB)", "status_before": "Not loaded. Nothing is fetched until you ask.", "requests": [["signals-seismic-compare.js", 17872], ["sur-bhz-20230206T0115-vel-minmax-1s-R1.f32", 28800], ["mbar-bhz-20230206T0115-vel-minmax-1s-R1.f32", 28800], ["mbar-bhz-20230206T0115-compare-R1.json", 1601]], "total_bytes": 77073, "state": "ready", "ms_click_to_ready": 810, "view_shown": true, "canvases": 2, "shared_scale_default": true, "delays_table_heading": "Predicted arrival times (iasp91 model, from the USGS origin), not picks of the recordings", "P_delay_shown": "3 min 58.5 s", "notes": 6, "readout_names_one_second_bins": true},
+    "close": {"state": "idle", "view_hidden": true, "button": "Compare with a second station again (3 data files, about 0.06 MB)", "status": "Closed. Nothing is shown; open it again to load."},
+    "reopen": {"state": "ready", "module_requests_total": 1, "each_data_file_requested_again": true},
+    "second_module_load": {"loaded": true, "same_controller": true, "state": "ready", "view_shown": true, "note": "probe only; the probe's script tag carried an invalid integrity value ('undefined'), which produced the one console error seen; not a page error"},
+    "section6_first_open_fresh_page": {"requests_before_click": 0, "requests": [["signals-seismic.js", 51834], ["sur-bhz-20230206T0115-vel-minmax-1s-R1.f32", 28800], ["sur-bhz-20230206T0115-x800-R1.flac", 20502], ["sur-bhz-20230206T0115-data-R1.json", 23712], ["sur-bhz-20230206T0115-grid-w102-R1.png", 74997]], "count": 5, "total_bytes": 199845, "comparison_not_loaded": true},
+    "sources_entry": {"status": 200, "id": "signals-seismic-mbar", "contains": ["MBAR", "7e59c6f1", "1b04784c", "CC BY 4.0", "not picks"]}
+  }
+}
