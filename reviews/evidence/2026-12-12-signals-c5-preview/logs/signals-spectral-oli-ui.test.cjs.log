@@ -1,0 +1,3 @@
+FAIL 0d A13 html within its cap (17051 <= 3000) 17051
+measured {"overlay":8989,"data":8741,"module":18481,"html":17051,"firstOpen":44596,"increment":17730,"cumulative":62326}
+signals-spectral-oli-ui: 84 passed, 1 failed

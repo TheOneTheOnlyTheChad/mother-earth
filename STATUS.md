@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 12 Dec 2026
 
+## 12 Dec, ~17:10–18:40 SAST (clock reading 18:33) — **SIGNALS C5 branch preview** (branch `signals-c5-build` from `ac1e1dee`; for GPT's review; no merge, no deployment)
+- **Chad (12 Dec):** "Go ahead with the bounded C5 branch preview from `ac1e1dee5a2ee8f8dcbfd43a3cef819161dc1dc4`, under assessment rev 2.1 D1–D9. File GPT's reviews unchanged, including the existing R5 PASS, and complete the reproduction script during preparation. Preserve §6's existing assets and agreed caps. No further source downloads, merge or deployment. Keep C1 unchanged; return the exact preview head for GPT review."
+- **Filed unchanged:** GPT's R5 closure (PASS; `6148f07b…d7eb8`, zip `af0e49db…1008`) and acquisition review (PASS; `13d803c5…c9ac`, zip `c141d3d2…ec34`).
+- **Built (D1–D9):** lazy comparison view inside §6 (`signals-seismic-compare.js`, SRI-pinned), MBAR envelope and comparison JSON, `SOURCE.json` `mbar` block, Sources paragraph. Every open 4 requests, 76,656 B (≤ 78,800); `signals.html` +2,167 B, `sources.html` +2,187 B, `SOURCE.json` +3,715 B; module 17,455 B over the 14,000 B planning estimate (P1: proposed 18,000 B). §6 module and SUR files byte-identical to main.
+- **Tests:** builder 24/0 and §6 builder 23/0; comparison UI 76/0; all 26 breaks fail; historical gates 44/0; SIGNALS suites pass except carried, non-C5 failures (spectral-oli 0d and kept-ui fail identically on main). C4's frozen page gates 0g/0j moved into the historical-gate mechanism on C4's reviewed pair (T1, as the C4 preview did for C13). Reproduction script v2 complete (exit 0, 12 keys compared, none differing).
+- **Record:** `reviews/2026-12-12-signals-c5-preview.md`; evidence `reviews/evidence/2026-12-12-signals-c5-preview/`. Preview head in the hand-back.
+- **Not done:** no source download, merge, deployment or contact. C1 untouched.
+
 ## 12 Dec, 16:52–16:57 SAST (clock readings) — **SIGNALS C5 acquisition and science checks** (records only; no build)
 - **Chad (12 Dec):** "Approve: C5 acquisition under assessment `69964c3445b74cb819771d8aa71a1bb3440cf5bf`: the three named requests, total response-body ceiling 2,297,152 B. Fetch sequentially with checkpoints; offer saves together, with per-file fallback. Report the science checks before any website build. Keep C1 unchanged."
 - **Acquisition (14:52:37–14:53:57 UTC):** in Chad's Chrome, anonymous, one request at a time. Each had a write-ahead Mac checkpoint, a `started` receipt and a streaming ceiling. #1 waveform 299,008 B (`aa8017fa…54a2`), #2 response 10,795 B (`6342870b…f5d1`), #3 repeat identical to #1. Total 608,811 B. Dataselect 1.1.94, station 1.1.61. Batch save allowed by Chad; Mac hashes equal; retained in `_source-data/signals-seismic-c5/`; Downloads cleaned.
