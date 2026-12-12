@@ -37,7 +37,7 @@ Mother Earth is Chad's personal control centre: one browser globe showing the la
 - SIGNALS remaining items C1, C5–C7, C9–C12, C14–C16 (C3b optional): plan §2 and §9; START-HERE §6.2. Proposed next item (on Chad's go): the bounded overview historical-gate repair (plan §9).
 - Research backlog R1–R10: `docs/RESEARCH-BACKLOG.md`; backlog view `docs/BACKLOG-VIEW-2026-11-08.md`.
 - Inspiration list: `docs/INSPIRATION-50-SITES.md`.
-- Enquiries: `docs/research/ENQUIRIES-2026-11.md`; Animals `docs/research/animals-source-audit/ENQUIRIES-ANIMALS.md` (rev 10).
+- Enquiries: `docs/research/ENQUIRIES-2026-11.md`; Animals `docs/research/animals-source-audit/ENQUIRIES-ANIMALS.md` (rev 12).
 - New major specs arrive from Chad (often drafted with GPT). Each is filed unchanged under `docs/concepts/`, added to this table, and run through the workflow.
 
 ## 5. Reaching archived material
