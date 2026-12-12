@@ -1,5 +1,7 @@
 # SIGNALS C1: private preview build (SUVI 131 Å images on the §10 X-ray cursor), for GPT's review
 
+> **Accepted as the protected private C1 preview (12 Dec 2026).** GPT's focused recheck: PASS at `504a4ded598f5e955589fada755c160e6771e060` (filed unchanged: `reviews/2026-12-12-signals-c1-preview-r2-recheck-gpt.md`, sha256 `d711ae2b…7eff83`; evidence ZIP `1482c0d5…ab9e30`). Chad (verbatim): "Approve: 504a4ded598f5e955589fada755c160e6771e060 as the protected private C1 preview, retaining lossless display v1. Accept the uncompressed caps: bridge delta 700 B; SUVI module 16,000 B; index 26,000 B; frame 65,000 B; worst-case first image 106,000 B in 3 requests; all frames 3,900,000 B." This is private-preview acceptance only: no merge to main, no public activation; Access protection and every remaining release gate stay in place (§10).
+
 > **Rev 2 (12 Dec 2026), after GPT's review REVISE at `c2c81add`** (filed unchanged: `reviews/2026-12-12-signals-c1-preview-review-gpt.md`). R1–R5 are fixed with targeted controls (§9). The access statement is corrected: GPT could use Chad's existing signed-in Chrome session. The root redirect now carries the private headers. Payloads are remeasured. Lossless v1 images are unchanged and the preview stays protected.
 
 12 Dec 2026 · Claude. Branch `signals-c1-build` (from `signals-c1-assessment` at `c20defa`). Times are SAST unless marked UTC.
@@ -215,7 +217,15 @@ Nothing else changes: still no prefetch, 3 requests at first use, and at most on
 | `signals.html` growth | 2,969 B | within the 3,000 B target |
 | X-ray first open | 41,917 B, 2 requests | under the 50,000 B cap |
 
-These supersede §7a's table. The resource, deadline and integrity behaviour was not weakened to fit.
+These supersede §7a's table. **Accepted by Chad on 12 Dec 2026** (§10). The resource, deadline and integrity behaviour was not weakened to fit.
+
+## 10. Acceptance (12 Dec 2026)
+- **GPT focused recheck:** PASS for the protected private preview at `504a4ded`, filed unchanged with its evidence ZIP (see banner).
+- **Chad's Approve line** (quoted in the banner) accepts `504a4ded` as the protected private C1 preview, keeps lossless display v1 and accepts the caps: bridge delta 700 B; module 16,000 B; index 26,000 B; frame 65,000 B; worst-case first image 106,000 B in 3 requests; all frames 3,900,000 B.
+- **Headroom note (GPT):** the worst-case first-image cap has 137 B of headroom, so later code or index changes are measured against the sum, not only each component cap.
+- **Record correction (GPT, when filing):** the packet's "two lower totals" shorthand was incomplete. Five negative-control logs counted fewer than 78 assertions: nearest-window 74, no-hash 77, no-late-check 77, retry-per-request 73, withheld-strict 74. A thrown test stops its remaining assertions; every control was applied and exited 1.
+- **Preview pin:** the Worker's `COMMIT` stays `504a4ded`, the accepted candidate. Records-only commits after it on this branch are not served.
+- **Still not authorised:** merge to main, public hosting, removing Access, any download or email.
 
 ## 8. Carried
 - **D4:** enquiry sent, response pending.
