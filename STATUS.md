@@ -10,6 +10,7 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 - **Assessment rev 2** `docs/concepts/SIGNALS-C1-SUVI-PAIRING-ASSESSMENT.md` rev 2 (branch `signals-c1-assessment`). Changes:
   - R1: ReadMes hashed; private clause extract on the Mac (`research/signals-c1/`, 4,782 B, sha256 `c90dee97…416b`); live catalogue (CC0, non-public) reconciled with its harvested NCEI ISO record (no licence); rev 1's record (now 404) withdrawn; paper licence discrepancy recorded (landing CC BY, PDF CC BY-NC); D4 now an unresolved decision.
   - R2: usability conditional; illustrative-image wording; **D15 five-file pilot, 8,133,120 B** (08:00, 09:48, 10:04, 10:16, 10:36) as a decision.
+  - 12 Dec: GPT rev 2 recheck PASS filed; **D15 pilot done** (private; `docs/concepts/SIGNALS-C1-PILOT-RESULTS.md`) — awaiting GPT's pilot review. D4 unresolved.
   - R3/R4: bridge (`__solarBridge`), child states, atomic image/caption/minute; 20 s deadline per attempt, index pin and schema, frame integrity, cancellation, resource bounds; checks C10–C24.
   - R5: exact transform with fixtures (112 vs 88; invalid and degenerate cases); budgets corrected (X-ray first open ≤ 41,846 B with the bridge; imagery first use ≤ 71,000 B, 3 requests).
   - R6: today's XRS match is headers only; the gate needs sha256 byte identity of both files (346,913 B) and a same-size/same-date changed-content control.

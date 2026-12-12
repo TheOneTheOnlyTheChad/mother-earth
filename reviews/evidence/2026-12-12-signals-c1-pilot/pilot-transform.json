@@ -1,0 +1,48 @@
+{
+ "L": 0.01580394906923175,
+ "H": 355.1229922406675,
+ "population": 714340,
+ "peak_pixel_rowcol_0based": [
+  770,
+  776
+ ],
+ "crop_origin_rowcol": [
+  570,
+  576
+ ],
+ "stats": [
+  {
+   "win": "0800",
+   "invalid_blocks": 59277,
+   "clip_low_frac": 0.01677072542486771,
+   "clip_high_frac": 0.0
+  },
+  {
+   "win": "0948",
+   "invalid_blocks": 59040,
+   "clip_low_frac": 0.017071702550606156,
+   "clip_high_frac": 0.0
+  },
+  {
+   "win": "1004",
+   "invalid_blocks": 55511,
+   "clip_low_frac": 0.0015188845647730773,
+   "clip_high_frac": 0.0003289749979001596
+  },
+  {
+   "win": "1016",
+   "invalid_blocks": 55643,
+   "clip_low_frac": 0.0025478063667161294,
+   "clip_high_frac": 0.00017498670101072318
+  },
+  {
+   "win": "1036",
+   "invalid_blocks": 57340,
+   "clip_low_frac": 0.012095080773861186,
+   "clip_high_frac": 0.0
+  }
+ ],
+ "pillow": "13.0.0",
+ "numpy": "2.5.3",
+ "astropy": "8.0.3"
+}
