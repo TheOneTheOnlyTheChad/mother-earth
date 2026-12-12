@@ -5,7 +5,7 @@
 12 Dec 2026 · Claude. Branch `signals-c1-assessment`.
 
 - **Private and public:** every image is **PRIVATE on Chad's Mac**; this document holds numbers only.
-- **Status:** no mapping is frozen.
+- **Status:** **C1-SUVI-DISPLAY-v1 is frozen** (set maximum, Chad's decision 12 Dec 2026). GPT's focused recheck passed it at `52961e2` (`reviews/2026-12-12-signals-c1-display-v1-recheck-gpt.md`); keep it unchanged.
 - **Not done, and not authorised by this go:** downloads, email, website build or publication.
 
 ## 0. Chad's instruction (12 Dec 2026, verbatim)
@@ -62,7 +62,7 @@ GPT's full review is filed unchanged:
   - no deliberate clipping at the top. The internal loop structure is visible at 10:04, 10:12 and 10:16, and the 10:04 core shows gradation rather than a flat patch;
   - the quiet Sun is darker again (median level 29 against 39), but the active regions, coronal holes, limb and near-limb corona are still clearly legible at display scale;
   - 08:12 and the late arcade look almost the same across the three choices.
-- **Common to all three:** at display scale, the full disks differ mainly in the flare core and slightly in the overall darkness. No choice introduces artefacts, because the formula is unchanged.
+- **Common to all three:** at display scale, the full disks differ mainly in the flare core and slightly in the overall darkness. No new gross artefacts were apparent in the inspected renders for any choice; an unchanged formula alone does not guarantee that (GPT recheck).
 
 ## 4. Recommendation (for Chad's decision)
 - **Set maximum (H = 2,481.0)**, as the one fixed global mapping. It fits "preserve detail, minimal manipulation" best:
