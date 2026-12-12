@@ -1,0 +1,20 @@
+{
+ "L": 0.014231356270611286,
+ "population": 8572080,
+ "H": {
+  "p9999": 110.22343499296167,
+  "p99999": 552.8199925534802,
+  "max": 2480.9722595214844
+ },
+ "identical": "L, log10 formula, 2x2 valid mean, 1.10 R_sun aperture, north-up flip, 640x640 8-bit PNG (Pillow default, no optimise), no sharpening/denoise/local contrast/per-frame balancing",
+ "crop_region_display_rowcol": [
+  154,
+  288,
+  200
+ ],
+ "core_display_rowcol": [
+  224,
+  358,
+  60
+ ]
+}

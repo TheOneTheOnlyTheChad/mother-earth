@@ -1,5 +1,7 @@
 # SIGNALS C1: full private acquisition and audit (60 GOES-18 SUVI 131 Å composites), for GPT's review
 
+> **12 Dec 2026, after GPT's full review (PASS for retained files and audit; REVISE on the display freeze; filed as `reviews/2026-12-12-signals-c1-full-review-gpt.md`):** the D6 freeze below is **withdrawn**. Chad asked for a private comparison of 99.99th, 99.999th and set maximum before deciding; see `SIGNALS-C1-D6-COMPARISON.md`. Timing wording corrected against the shipped local XRS JSON (§4a, §7). The 99.99th mapping is kept here as a record, not as the frozen choice.
+
 12 Dec 2026 · Claude. Branch `signals-c1-assessment`. Times are UTC unless marked SAST.
 
 - **Private and public:** the FITS files and every image made from them stay **PRIVATE on Chad's Mac**. This document and its public evidence hold only file identities, header values and numbers.
@@ -17,9 +19,9 @@ GPT's pilot review is filed unchanged:
 
 ## 1. Bottom line
 - **The files:** all 60 are intact, identical in product, algorithm and quality metadata, and none is degraded. No frame is withheld.
-- **The pictures:** they show a coherent sequence. A smaller brightening in the same active-region area appears at 08:08–08:20. The main event starts at 10:00, peaks in brightness at 10:04, and a bright loop arcade then fades slowly to 11:56.
-- **Brightness mapping:** recomputed over the full accepted set and frozen under D6(a): **L = 0.0142314, H = 110.223** in the file's input units. This is a lower H than the pilot's 355.1 because the full set has far more quiet-Sun pixels.
-- **Owner flag (GPT asked for this check):** on this frozen mapping, the flare core is clipped to white in 18 frames. The worst is 168 of 142,868 aperture pixels (0.12 %) at 10:12.
+- **The pictures:** they show a coherent sequence. A smaller brightening in the same active-region area appears at 08:08–08:20. The first clearly bright main-event kernel in these sampled images is at 10:00 (the X5.1 began at 09:49 in the XRS record); the images are brightest at 10:04, and a bright loop arcade then fades slowly to 11:56.
+- **Brightness mapping:** recomputed over the full accepted set under D6(a) (**freeze withdrawn 12 Dec pending Chad's D6 comparison decision**): **L = 0.0142314, H = 110.223** in the file's input units. This is a lower H than the pilot's 355.1 because the full set has far more quiet-Sun pixels.
+- **Owner flag (GPT asked for this check):** on this 99.99th mapping, the flare core is clipped to white in 18 frames. The worst is 168 of 142,868 aperture pixels (0.12 %) at 10:12.
   - From about 10:04 to 10:24 the clipped area **hides the internal structure of the brightest part of the arcade**. The arcade's outline and position stay visible.
   - D6(a) is applied as approved, and Chad decides whether that is acceptable (§6).
 - **Overrun, my error:** the 55 files were transferred **twice** from NOAA's server, 178,312,320 B against the approved 89,156,160 B. The duplicate set was byte-identical and has been deleted (§2).
@@ -66,7 +68,13 @@ GPT's pilot review is filed unchanged:
 - **Header spans:** `DATE-OBS` to `DATE-END` run from **08:00:08.000–08:00:28.037** (first window) to **11:56:08.722–11:56:28.757** (last). The offset drifts by about 0.7 s over four hours, and every window was checked.
 - **Caption and readout:** these use each window's own `DATE-OBS`–`DATE-END` span from the index, with offsets to XRS bins as exact labelled intervals (bin start or whole bin), per GPT's pilot review.
 
-## 5. Mapping (D6(a)), frozen 12 Dec 2026
+## 4a. Timing against the shipped XRS record (no new download)
+- Every SUVI exposure span (+8 to +28 s) falls inside a single XRS 1-minute bin: the bin that starts at the window start. Per-window spans and that bin's XRS-B value: `reviews/evidence/2026-12-12-signals-c1-d6-comparison/c1-suvi-xrs-timing.csv`. The source is the already shipped JSON above; no XRS file was downloaded.
+- Events in that record: M1.4 08:02 / 08:09 / 08:13; C6.8 08:33 / 08:38 / 08:43; **X5.1 09:49 / 10:04 / 10:17** (start / peak / end).
+- The 10:04 image is exposed inside the X5.1 peak bin. The 09:48 image is exposed one minute before the X5.1 start; 09:52 and 09:56 are inside the event's early rise but show no clearly bright kernel in these images.
+- The separate XRS byte-identity gate (at or after 18 Dec) is unchanged.
+
+## 5. Mapping (D6(a)), computed 12 Dec 2026; freeze withdrawn pending the D6 comparison
 - **Accepted set:** all 60 windows; withheld: none. No frame failed integrity, layout, quality flags, source count or the visual audit (§7).
 - **Transform:** exactly as in assessment §9, with the source HDU pinned as above:
   - valid pixels are finite and > 0;
@@ -108,7 +116,7 @@ GPT's pilot review is filed unchanged:
 
 | H choice | H | Frames clipped | Most pixels clipped | Quiet-disk median level |
 |---|---|---|---|---|
-| 99.99th (frozen, D6(a)) | 110.2 | 18 | 168 | 39 |
+| 99.99th (D6(a); not frozen) | 110.2 | 18 | 168 | 39 |
 | 99.995th | 201.0 | 10 | 89 | 36 |
 | 99.999th | 552.8 | 6 | 32 | 33 |
 | set maximum | 2,481.0 | 0 | 0 | 29 |
@@ -117,7 +125,7 @@ GPT's pilot review is filed unchanged:
   - D6(a) does what it was chosen for: the rest of the Sun stays legible.
   - The cost at 10:04–10:24 is the arcade's inner detail, not its existence or shape.
   - A higher percentile (for example 99.999th) keeps most of that detail for a small darkening of the rest (quiet disk 39 → 33 of 255).
-  - Under the approved policy the mapping stays frozen at 99.99th unless Chad changes D6. I have not changed it.
+  - Superseded: Chad asked for a private three-way comparison before freezing (`SIGNALS-C1-D6-COMPARISON.md`).
 
 ## 7. Visual audit of all 60 (Claude, private renders)
 - **Inspected:**
@@ -126,16 +134,16 @@ GPT's pilot review is filed unchanged:
   - the core comparison (§6).
 - **Sequence:**
   - **08:00–08:04:** quiet active region.
-  - **08:08–08:20:** a compact brightening in the same active-region area, about 2′ (≈ 110″) from the later flare core. The brightest pixel is near +444″, +281″ from Sun centre at 08:08–08:16, against about +341″, +326″ for the 10:04 core; this carries the stated ±1 px and roll caveats. It is described as a brightening, not identified as a flare: the XRS curve for that time was not checked, because no XRS download was authorised.
+  - **08:08–08:20:** a compact brightening in the same active-region area, about 2′ (≈ 110″) from the later flare core. The brightest pixel is near +444″, +281″ from Sun centre at 08:08–08:16, against about +341″, +326″ for the 10:04 core; this carries the stated ±1 px and roll caveats. The already shipped local XRS JSON (`assets/signals/solar/goes18-xrs-20251111T0800-240m-R1.json`, sha256 `119e0586…35ca`) records an **M1.4 flare, start 08:02, peak 08:09, end 08:13**. The SUVI 08:08 exposures (08:08:08–08:08:28) fall in the XRS bin 08:08, one minute before that peak. The **temporal** overlap is supportable; attributing this particular spatial brightening to that event remains **unconfirmed**, because XRS is a whole-Sun measurement. The same record lists a C6.8 (08:33–08:43, peak 08:38).
   - **08:24–09:56:** quiet.
-  - **10:00:** first bright kernel.
+  - **10:00:** the first clearly bright main-event kernel in these sampled images. The XRS record gives the X5.1 start as 09:49, peak 10:04, end 10:17; 10:00 is not the event's physical start.
   - **10:04–10:12:** very bright core with straight streaks radiating from it.
   - **10:12–10:36:** a bright curved loop arcade.
   - **10:40–11:56:** the arcade slowly fades and broadens.
   - The order is plausible against the XRS flare as summarised by NOAA. It is not checked against the curve itself, for the same reason.
 - **Artefacts:**
   - no seams, block or tile boundaries, doubled or ghosted structures, or missing blocks on the disk, in any of the 60 at these scales;
-  - the frame-to-frame change (median |Δlog₁₀| on the disk) is 0.029–0.037 for every pair, except **10:04 at 0.067**, which is the flare's onset brightening and a real change;
+  - the frame-to-frame change (median |Δlog₁₀| on the disk) is 0.029–0.037 for every pair, except **10:04 at 0.067**, which is **consistent with** the flare's rise in the XRS record; a large image difference is not independent proof of a real change free of compositing artefacts;
   - no frame jumps in pointing or exposure.
 - **Streaks:** visible at 10:04–10:12, as in the pilot. Their cause is still not established; the wording stays descriptive.
 - **Cannot be established by looking** (unchanged from the pilot): HDR weighting correctness, radiometry, effective resolution, subtle merge artefacts, and physical meaning of brightness.
@@ -154,6 +162,7 @@ GPT's pilot review is filed unchanged:
   - it is accessible during development, and access is to be restricted later;
   - raw FITS files stay private, and only downscaled, display-processed images would be shown, with credit, the DOI and links to NCEI;
   - it names the known L2 issue and the header's "experimental product" note.
+  - rev 2 (GPT's corrections): the display area is described as the 1.10-solar-radius aperture including the near-limb corona, not "cropped to the solar disk"; sign-off "Ta / Chad".
 - **What it asks:**
   - whether derived display images are acceptable under the ReadMe's "do not redistribute these files";
   - what credit wording NCEI prefers;
@@ -168,7 +177,7 @@ GPT's pilot review is filed unchanged:
   - the resume, latest-minute and return rules;
   - the resource-bound proof under held decodes;
   - provisional, measured byte budgets.
-- **The mapping:** frozen as §5 unless Chad changes D6 (§6), with per-frame clipping disclosed.
+- **The mapping:** not frozen. Chad decides from the private three-way comparison (`SIGNALS-C1-D6-COMPARISON.md`); per-frame clipping disclosed whatever is chosen.
 - **Gates still in place:**
   - D4 source use;
   - the XRS byte-identity check (346,913 B, at or after 18 Dec, on Chad's go);
