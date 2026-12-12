@@ -7,6 +7,11 @@
  *   activation 0g, 0k   §9 ionosphere activation   candidate aed7627 (approved RC head)  base 48ac68e   merge dd93a33
  *   overview 0g         shared overview + the enumerated ionosphere activation
  *                                                  candidate aed7627 (activation head)   base bdcea3b   merges 66d8d11, dd93a33
+ *   overview 0d         the overview's own signals.html growth (ionosphere removed by the candidate's own build_iono.py
+ *                       disable --keep-overview), > 0 and ≤ 16,500 B (Chad, 8 Dec); same pair as 0g. Added 12 Dec 2026 (bounded
+ *                       overview historical-gate repair, Chad's go): measured "this tree against bdcea3b", it counted every later
+ *                       release's own markup and failed by construction from C2 (05ef230, 18,427 B) on. Reviewed value 16,255 B
+ *                       (activation RC and GPT's RC final review, 8 Dec). Assertion and limit unchanged.
  *   radio astronomy 0b  §12A static growth          candidate 2622f9f (approved RC head)  base dc3f27d   merge c1c69c7
  *   Signals Animals 19b §5 static growth            candidate 302a370 (approved candidate) base aae04b0  merge 42fe011
  *   radio 0b            §11 static growth           candidate b232e15 (approved RC head)  base fdf63f6   merge 16b50a0   (added 11 Dec 2026, C13)
@@ -73,6 +78,9 @@ const FAULTS = {
   'activation-0g-inverse': 'the candidate export\'s sources.html carries one extra line, so its inverse no longer restores the base',
   'activation-0k-scope': 'the candidate tree also changes style.css (a Git tree object built from the candidate; no ref)',
   'overview-0g-payload': 'the candidate tree also changes index.html, a file neither the overview nor the activation owns',
+  'overview-0d-over': 'the candidate export\'s signals.html carries padding inside the overview table so that, after the candidate\'s own inverse, growth is one byte over the 16,500 B cap',
+  'overview-0d-nogrowth': 'the page left by the candidate\'s own inverse is replaced by the base\'s signals.html, so the overview\'s own growth is 0 (must be above 0)',
+  'overview-0d-inverse': 'the candidate export\'s build_iono.py is broken, so the ionosphere cannot be removed; the gate must fail, never fall back to the whole page',
   'radioastro-0b-over': 'the candidate signals.html grows to one byte over the 7,500 B budget',
   'radioastro-0b-nogrowth': 'the candidate signals.html equals the base (growth must be above 0)',
   'animals-19b-over': 'the candidate signals.html grows to one byte over the 3,500 B budget',
@@ -153,7 +161,7 @@ function activation(root, tmp) {
   return out;
 }
 
-function overview(root) {
+function overview(root, tmp) {
   const P = PAIRS.overview;
   const cand = FAULT === 'overview-0g-payload' ? treeWith(root, P.candidate, 'index.html', b => Buffer.concat([b, Buffer.from('\n<!-- fault control -->\n')])) : P.candidate;
   const added = names(root, P.base, cand).sort();
@@ -162,7 +170,27 @@ function overview(root) {
   const ionosphere = f => /^(signals\.html|sources\.html|signals-iono\.js|assets\/signals\/ionosphere\/(SOURCE\.json|signals-iono-GR13L_20240502_102500\.webp)|phase1\/signals\/build_iono\.py|phase1\/signals\/iono\/.+|phase1\/fixtures\/signals-iono-synthetic\/.+|phase1\/signals-(iono-[a-z]+|magnetic-ui|animals-ui)\.test\.cjs)$/.test(f);
   const other = added.filter(f => !record(f) && !own(f) && !ionosphere(f));
   return [{ name: `0g (historical) payload is bounded: every non-record change from the overview base ${short(P.base)} to ${short(P.candidate)} is the overview's own or the enumerated ionosphere activation's`,
-    pass: added.length > 0 && other.length === 0, info: other }];
+    pass: added.length > 0 && other.length === 0, info: other }, overviewGrowth(root, tmp)];
+}
+// 0d as in signals-overview-ui at aed7627 (unchanged since): the overview's own signals.html growth over bdcea3b, with the §9 ionosphere
+// removed by the candidate's own builder (build_iono.py disable --keep-overview, so the overview's §9 row stays counted). No fallback:
+// the candidate carries the ionosphere, so a failed inverse fails the gate instead of measuring the whole page.
+function overviewGrowth(root, tmp) {
+  const P = PAIRS.overview, LIMIT = 16500, base = show(root, P.base, 'signals.html').length;
+  const measure = (T, tag) => { const o = path.join(tmp, 'ov-own-' + tag);
+    const r = spawnSync('python3', ['-I', path.join(T, 'phase1/signals/build_iono.py'), 'disable', '--keep-overview', '--tree', T, '--payload', path.join(T, 'phase1/signals/iono/gr13l'), '--out', o], { encoding: 'utf8' });
+    if (r.status !== 0 || !fs.existsSync(path.join(o, 'signals.html'))) return { err: ('inverse failed: ' + r.stdout + r.stderr).slice(0, 300) };
+    if (FAULT === 'overview-0d-nogrowth') fs.writeFileSync(path.join(o, 'signals.html'), show(root, P.base, 'signals.html'));   // the inverse's output equals the base
+    return { growth: fs.readFileSync(path.join(o, 'signals.html')).length - base }; };
+  const T = exportTree(root, P.candidate, path.join(tmp, 'ov-cand')), H = path.join(T, 'signals.html'), END = '<!-- OVERVIEW TABLE END -->';
+  if (!fs.existsSync(path.join(T, 'signals-iono.js'))) return { name: '0d (historical) overview growth', pass: false, info: 'candidate has no signals-iono.js: wrong pair' };
+  if (FAULT === 'overview-0d-inverse') fs.writeFileSync(path.join(T, 'phase1/signals/build_iono.py'), 'raise SystemExit("fault control")\n');
+  let m = measure(T, 'a');
+  if (FAULT === 'overview-0d-over' && m.growth !== undefined) { const h = fs.readFileSync(H, 'utf8');
+    if (!h.includes(END)) throw new Error('overview-0d-over did not apply');
+    fs.writeFileSync(H, h.replace(END, ' '.repeat(LIMIT + 1 - m.growth) + END)); m = measure(T, 'b'); }
+  return { name: `0d (historical) the overview's own signals.html growth (ionosphere removed by the candidate's own inverse) of candidate ${short(P.candidate)} over its base ${short(P.base)} is above 0 and within ${LIMIT} B (Chad, 8 Dec)`,
+    pass: m.growth !== undefined && m.growth > 0 && m.growth <= LIMIT, info: m.err || m.growth };
 }
 
 function radioastro(root) {

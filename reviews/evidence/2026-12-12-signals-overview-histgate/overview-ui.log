@@ -1,0 +1,6 @@
+measured: module 13432 B (accepted cap 13500; earlier target 12000); signals.html aggregate growth of HEAD 31139 B vs bdcea3b (information only, includes later releases; the 16500 B cap is gated historically as 0d on aed7627); signals.css growth 0 B; first Open = module only
+signals-overview-ui: 46/46 passed
+
+real	0m21.269s
+user	0m3.487s
+sys	0m2.412s
