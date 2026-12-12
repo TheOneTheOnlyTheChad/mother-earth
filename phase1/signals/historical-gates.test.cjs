@@ -3,7 +3,7 @@
  *   node phase1/signals/historical-gates.test.cjs
  * No browser, no network, no served file read from the working tree. Runs in throw-away folders under $TMPDIR; the only
  * repository writes are unreferenced Git objects for the tree-object fault controls (no ref, branch, index or working-tree change).
- *   1  every gate passes on its reviewed pair (activation 0g, 0k; overview 0g, 0d (12 Dec 2026); radio astronomy 0b; Signals Animals 19b; tooling 2a)
+ *   1  every gate passes on its reviewed pair (activation 0g, 0k; overview 0g, 0d (12 Dec 2026); radio astronomy 0b; Signals Animals 19b; swelldir 0g, 0j (12 Dec 2026, C5 preview); tooling 2a)
  *   2  each HIST_FAULT control fails its own gate and only that gate; an unknown control exits 2
  *   3  a recorded merge that does not join the pair fails the gate (pair integrity)
  *   4  in a shallow clone of HEAD every gate fails and says which commit is missing; nothing passes, nothing is skipped */
@@ -29,18 +29,18 @@ const N = child({});
 ok('1 harness ran', N.code === 0, N);
 const NF = N.res ? flat(N.res) : [];
 for (const r of NF) ok(`1 ${r.id}: ${r.name}`, r.pass, r.info);
-ok('1 thirteen historical results (activation 0g and 0k; overview 0g and 0d; radio astronomy 0b; Signals Animals 19b; radio 0b; Schumann long-term 0f; soundscape 0f; bandplan 0d, 0h and 0e; tooling 2a)', NF.length === 13
-  && JSON.stringify(NF.map(r => r.id + ':' + r.name.split(' ')[0])) === JSON.stringify(['activation:0g', 'activation:0k', 'overview:0g', 'overview:0d', 'radioastro:0b', 'animals:19b', 'radio:0b', 'schumannlt:0f', 'soundscape:0f', 'bandplan:0d', 'bandplan:0h', 'bandplan:0e', 'tooling:2a']), NF.map(r => r.id + ':' + r.name.split(' ')[0]));
+ok('1 fifteen historical results (activation 0g and 0k; overview 0g and 0d; radio astronomy 0b; Signals Animals 19b; radio 0b; Schumann long-term 0f; soundscape 0f; bandplan 0d, 0h and 0e; swelldir 0g and 0j; tooling 2a)', NF.length === 15
+  && JSON.stringify(NF.map(r => r.id + ':' + r.name.split(' ')[0])) === JSON.stringify(['activation:0g', 'activation:0k', 'overview:0g', 'overview:0d', 'radioastro:0b', 'animals:19b', 'radio:0b', 'schumannlt:0f', 'soundscape:0f', 'bandplan:0d', 'bandplan:0h', 'bandplan:0e', 'swelldir:0g', 'swelldir:0j', 'tooling:2a']), NF.map(r => r.id + ':' + r.name.split(' ')[0]));
 
 // 2. fault controls: each fails its own gate and nothing else
 const TARGET = { 'activation-0g-inverse': 'activation:0g', 'activation-0k-scope': 'activation:0k', 'overview-0g-payload': 'overview:0g', 'overview-0d-over': 'overview:0d', 'overview-0d-nogrowth': 'overview:0d', 'overview-0d-inverse': 'overview:0d', 'radioastro-0b-over': 'radioastro:0b',
   'radioastro-0b-nogrowth': 'radioastro:0b', 'animals-19b-over': 'animals:19b', 'radio-0b-over': 'radio:0b', 'radio-0b-nogrowth': 'radio:0b',
-  'schumannlt-0f-over': 'schumannlt:0f', 'soundscape-0f-over': 'soundscape:0f', 'bandplan-0d-over': 'bandplan:0d', 'bandplan-0h-other': 'bandplan:0h', 'bandplan-0e-over': 'bandplan:0e', 'tooling-2a-served': 'tooling:2a', 'tooling-2a-manifest': 'tooling:2a' };
+  'schumannlt-0f-over': 'schumannlt:0f', 'soundscape-0f-over': 'soundscape:0f', 'bandplan-0d-over': 'bandplan:0d', 'bandplan-0h-other': 'bandplan:0h', 'bandplan-0e-over': 'bandplan:0e', 'swelldir-0g-over': 'swelldir:0g', 'swelldir-0j-other': 'swelldir:0j', 'tooling-2a-served': 'tooling:2a', 'tooling-2a-manifest': 'tooling:2a' };
 const { FAULTS } = (() => { const r = spawnSync(process.execPath, ['-e', `process.env.HIST_FAULT='';console.log(JSON.stringify(Object.keys(require(${JSON.stringify(MOD)}).FAULTS)))`], { encoding: 'utf8' }); return { FAULTS: JSON.parse(r.stdout) }; })();
 ok('2 every fault control the module defines has a target here', JSON.stringify(FAULTS.slice().sort()) === JSON.stringify(Object.keys(TARGET).sort()), FAULTS);
 for (const f of FAULTS) { const R = child({ HIST_FAULT: f }), F = R.res ? flat(R.res) : [];
   const failed = F.filter(r => !r.pass).map(r => r.id + ':' + r.name.split(' ')[0]);
-  ok(`2 HIST_FAULT=${f} fails exactly ${TARGET[f]}`, R.code === 0 && F.length === 13 && JSON.stringify(failed) === JSON.stringify([TARGET[f]]), { failed, code: R.code, err: R.err && R.err.slice(0, 200) }); }
+  ok(`2 HIST_FAULT=${f} fails exactly ${TARGET[f]}`, R.code === 0 && F.length === 15 && JSON.stringify(failed) === JSON.stringify([TARGET[f]]), { failed, code: R.code, err: R.err && R.err.slice(0, 200) }); }
 { const r = spawnSync(process.execPath, [__filename], { env: { ...process.env, HIST_FAULT: 'not-a-control', HG_CHILD: '1' }, encoding: 'utf8' });
   ok('2 an unknown HIST_FAULT exits 2 (no run with an unapplied fault)', r.status === 2 && /not a known fault control/.test(r.stdout), [r.status, r.stdout.slice(0, 120)]); }
 
@@ -58,8 +58,8 @@ for (const f of FAULTS) { const R = child({ HIST_FAULT: f }), F = R.res ? flat(R
     ok('4 setup: the control clone is shallow and lacks the candidate commits', execFileSync('git', ['-C', sc, 'rev-parse', '--is-shallow-repository']).toString().trim() === 'true'
       && spawnSync('git', ['-C', sc, 'cat-file', '-e', 'aed762711d8ca2c654236139d75e94334600ab70^{commit}']).status !== 0);
     const R = child({ HG_ROOT: sc }), F = R.res ? flat(R.res) : [];
-    ok('4 in the shallow clone every one of the nine gates fails (none passes, none is skipped)', R.code === 0 && F.length === 9 && F.every(r => !r.pass), F.map(r => [r.id, r.pass]));
-    ok('4 each failure names the missing commit and that the clone is shallow, and says FAILED, not skipped', F.length === 9 && F.every(r => r.missing && /commit [0-9a-f]{40} is not in this clone \(the clone is shallow\)/.test(r.info) && /FAILED, not skipped/.test(r.info)), F.map(r => r.info));
+    ok('4 in the shallow clone every one of the ten gates fails (none passes, none is skipped)', R.code === 0 && F.length === 10 && F.every(r => !r.pass), F.map(r => [r.id, r.pass]));
+    ok('4 each failure names the missing commit and that the clone is shallow, and says FAILED, not skipped', F.length === 10 && F.every(r => r.missing && /commit [0-9a-f]{40} is not in this clone \(the clone is shallow\)/.test(r.info) && /FAILED, not skipped/.test(r.info)), F.map(r => r.info));
   } catch (e) { ok('4 shallow-clone control ran', false, String(e && e.message || e)); }
   finally { fs.rmSync(tmp, { recursive: true, force: true }); } }
 

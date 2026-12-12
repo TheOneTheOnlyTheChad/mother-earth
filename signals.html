@@ -342,7 +342,13 @@ addEventListener('pagehide',()=>{stop('when you left');g++;clear();busy=false;b.
       <p class="sg-status" id="ss-status" role="status" aria-live="polite">Not loaded. Nothing is fetched and nothing plays until you ask.</p>
     </div>
     <div class="sg-view" id="ss-view" hidden></div>
-    <p class="dim">Credit: EarthScope Consortium, Global Seismograph Network II (doi:10.7914/SN/II), via the NSF NGF data archive operated by EarthScope Consortium (NSF award 2435260); CC BY 4.0. Earthquake: USGS ComCat. Processing and pictures by Mother Earth. <a href="sources.html#signals-seismic">Sources &amp; Details</a></p>
+    <p class="sg-where" id="sc-intro"><b>A second station:</b> the same earthquake reached Mbarara, Uganda, about half as far from the epicentre, several minutes earlier. A separate view puts both recordings on one clock.</p>
+    <div class="sg-load" id="sc-load">
+      <button type="button" id="sc-open">Compare with a second station (4 files, about 0.08 MB)</button>
+      <p class="sg-status" id="sc-status" role="status" aria-live="polite">Not loaded. Nothing is fetched until you ask.</p>
+    </div>
+    <div class="sg-view" id="sc-view" hidden></div>
+    <p class="dim">Credit: EarthScope Consortium, Global Seismograph Network II (doi:10.7914/SN/II), via the NSF NGF data archive operated by EarthScope Consortium (NSF award 2435260); CC BY 4.0. Earthquake: USGS ComCat. Processing and pictures by Mother Earth. Stations SUR (Sutherland) and MBAR (Mbarara). <a href="sources.html#signals-seismic">Sources &amp; Details</a></p>
   </section>
   <section id="infrasound" class="sg-obs" aria-labelledby="si-h">
     <h3 id="si-h">7. Infrasound: atmospheric signals below ordinary hearing</h3>
@@ -719,6 +725,17 @@ const tm=setTimeout(()=>f('it took longer than 20 seconds'),20000);
 s.onload=()=>{clearTimeout(tm);if(k!==g)return;if(!window.__sgSeismic)return f('its code is not usable');g++;window.__sgSeismic.open(t0)};
 s.onerror=()=>{clearTimeout(tm);f('its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
 addEventListener('pageshow',e=>{if(e.persisted&&!window.__sgSeismic&&b.disabled){g++;b.disabled=false;b.textContent='Try again';st.textContent='Stopped when you left. Nothing is shown.'}})})();</script>
+<script>(()=>{const b=document.getElementById('sc-open'),st=document.getElementById('sc-status'),L=b.textContent;let g=0,s=null,tm=0;
+const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
+const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the comparison ('+w+'). Nothing is shown.'};
+const stop=m=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent=m};
+b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSeismicCompare){window.__sgSeismicCompare.open(t0);return}if(s)return;const k=++g;
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-seismic-compare.js?v=202612121800';s.integrity='sha384-iecFWsTFTfhDn7vT6TeeM/0nNauOzHxWTUT7bm8QNHG6d/OWuctsvNdqweKodVAU';
+tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));
+s.onload=()=>{if(k!==g)return;drop();if(!window.__sgSeismicCompare)return f(k,'its code is not usable');if(performance.now()-t0>=20000)return f(k,'it took longer than 20 seconds');g++;window.__sgSeismicCompare.open(t0)};
+s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+addEventListener('pagehide',()=>stop('Stopped when you left. Nothing was loaded; open it again to load.'));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop('Stopped because the page was hidden. Nothing was loaded; open it again to load.')})})();</script>
 <script>(()=>{const b=document.getElementById('sx-open'),st=document.getElementById('sx-status'),L=b.textContent;let g=0,s=null,tm=0;
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the X-ray panel ('+w+'). Nothing is shown.'};

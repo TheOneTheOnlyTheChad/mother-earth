@@ -68,15 +68,17 @@ ok('0c the module checks §3\'s asset pin, equal to signals.js\'s', MOD.includes
 ok('0d data within the provisional target (215,000 B)', m.data <= CAP.data, m.data);
 ok('0e first use (module + data) within 229,000 B', m.first <= CAP.first, m.first);
 ok('0f signals.js integration delta within 1,500 B', m.sjs <= CAP.sjs, m.sjs);
-ok('0g signals.html static growth within 3,500 B', m.html <= CAP.html, m.html);
+// 0g and 0j are historical gates (12 Dec 2026, C5 branch preview): measured on their reviewed pair ec8c2f8 / 74c07b5 from Git objects in
+// phase1/signals/historical-gates.cjs (same 3,500 B cap and same comparison; HIST_FAULT controls; missing history fails), as the C4 preview
+// froze C13's 0d and 0h. They measured this tree against 74c07b5 and fail by construction once C5 adds to signals.html. This tree's growth is printed for information.
+console.log('information: this tree\'s signals.html growth over 74c07b5', m.html, 'B');
 ok(`0h module within its provisional target (${CAP.module} B) [budget check: an overrun is reported, not hidden]`, m.module <= CAP.module, m.module);
 { // §3 outside the bridge and repair is byte-identical: take out exactly the inserted fragments and put back the released pagehide line
   const I = [/\n  \/\/ C4 bridge:[\s\S]*?window\.__swellBridge = Object\.freeze\(\{[^\n]*\n/, ", L0 = openBtn.textContent", " notify('failed');", " notify('loading');", " S.tm =", " notify('ready');", " notify('selection');", " notify('axis');"];
   let r = SJS; for (const x of I) { const before = r; r = typeof x === 'string' ? r.replace(x, '') : r.replace(x, '\n'); if (r === before) console.log('0i fragment not found', String(x).slice(0, 40)); }
   r = r.replace(/  \/\/ leaving during a load: retire it[\s\S]*?notify\('cleared'\); \}\);/, "  addEventListener('pagehide', () => { if (S.ctl) { S.token++; S.ctl.abort(); S.ctl = null; } });");
   ok('0i signals.js with the bridge and repair taken out is byte-identical to the released file', r === baseSjs.toString()); }
-{ const strip = s => s.toString().replace(/\n<script>\(\(\)=>\{const \$=i=>document\.getElementById\(i\),b=\$\('swd-open'\)[\s\S]*?<\/script>/, '').replace(/\n        <div class="sg-load" id="swd-load">[\s\S]*?<div id="swd-view" hidden><\/div>/, '').replace('signals.js?v=202612111800', 'signals.js?v=202612311000');
-  ok('0j signals.html outside the new panel, loader and cache key equals the released page', strip(HTML) === baseHtml.toString()); }
+for (const r of require('./signals/historical-gates.cjs').run('swelldir')) ok(r.name, r.pass, r.info);
 { const ids = [...HTML.matchAll(/\sid="([^"]+)"/g)].map(x => x[1]), dup = ids.filter((x, i) => ids.indexOf(x) !== i); ok('T16a no duplicate ids in signals.html', dup.length === 0, dup); }
 { const ctx = { Math }; vm.createContext(ctx); vm.runInContext(MOD.match(/const sig = [^;]+;/)[0] + ';this.sig=sig', ctx);
   ok('T6a σ1 at r1 = 100, 50, 0 printed hundredths → 0°, 57.3°, 81.0° (Kuik et al. 1988)', Math.abs(ctx.sig(100)) < 1e-9 && Math.abs(ctx.sig(50) - 57.2958) < 1e-3 && Math.abs(ctx.sig(0) - 81.0285) < 1e-3, [ctx.sig(100), ctx.sig(50), ctx.sig(0)]);

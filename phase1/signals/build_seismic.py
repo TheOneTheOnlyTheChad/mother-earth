@@ -3,7 +3,9 @@
 
 Usage:
   SIGNALS_SEISMIC_SRC=<retained _source-data/signals-seismic/> python phase1/signals/build_seismic.py <out_dir> [--stamp-module signals-seismic.js]
-  SIGNALS_SEISMIC_SRC=... python phase1/signals/build_seismic.py assets/signals/seismic --check [--module signals-seismic.js]
+  SIGNALS_SEISMIC_SRC=... python phase1/signals/build_seismic.py assets/signals/seismic --check [--module signals-seismic.js] [--compare-module signals-seismic-compare.js]
+  (C5, 12 Dec 2026: also builds the II.MBAR.00.BHZ envelope and the comparison JSON, adds SOURCE.json "mbar", and stamps or checks
+   signals-seismic-compare.js with --stamp-compare / --compare-module; the six SUR derivatives are built exactly as before.)
 
 Contract: docs/concepts/SIGNALS-SECTION6-ASSESSMENT-AND-PROPOSAL.md rev 2 (GPT PASS) and Chad's build go (2 Dec 2026).
 - Inputs pinned by sha256 first; strict checks (one exact channel, rate, epoch, orientation, units, sample count and times, continuity).
@@ -56,6 +58,20 @@ FILES = {"vel": f"{BASE}T0115-vel-minmax-1s-R1.f32", "counts": f"{BASE}T0115-cou
          "grid": f"{BASE}T0115-grid-w102-R1.png", "data": f"{BASE}T0115-data-R1.json",
          "audio": f"{BASE}T0115-x800-R1.flac", "pexc": f"{BASE}T0128-P-x800-R1.flac"}
 
+# ---- C5: second station II.MBAR.00.BHZ and the two-station comparison (docs/concepts/SIGNALS-C5-SECOND-STATION-ASSESSMENT.md rev 2.1,
+# D1-D9; acquisition docs/concepts/SIGNALS-C5-ACQUISITION-RESULTS.md). The SUR derivatives above are built exactly as before.
+MB_ID, MB_FS, MB_PAD_N, MB_N = "II.MBAR.00.BHZ", 40.0, 192000, 144000
+REQ0, REQ1, AXIS0 = UTCDateTime("2023-02-06T01:05:00"), UTCDateTime("2023-02-06T02:25:00"), UTCDateTime("2023-02-06T01:15:00")
+PIN.update({
+    "mbar": ("II.MBAR.00.BHZ.2023-02-06T010500-022500.mseed", 299008, "aa8017fa52bfd8139463e83a8d890463915f67e7ce9b0c8f5ac03b777b3454a2"),
+    "mbar_xml": ("II.MBAR.00.BHZ.2023-02-06.response.xml", 10795, "6342870b72cd57ecea29ab7e1a9b52d5546763629bef7cfaf554036978e4f5d1"),
+})
+# pinned correction (assessment §8.1, GPT R3): the manual demean/detrend/taper are not to be repeated inside remove_response
+REMOVE_KW = {"output": "VEL", "pre_filt": PRE, "water_level": None, "zero_mean": False, "taper": False}
+if BREAK == "double-taper": REMOVE_KW = dict(REMOVE_KW, zero_mean=True, taper=True)
+CFILES = {"mbar_vel": "mbar-bhz-20230206T0115-vel-minmax-1s-R1.f32", "compare": "mbar-bhz-20230206T0115-compare-R1.json"}
+ASSOC = {"band_hz": [0.5, 4.0], "corners": 4, "zerophase": True, "sta_s": 2, "lta_s": 60, "on": 4.0, "off": 1.5, "search_from_s": 300, "rule_s": 10.0}
+
 def sha(b): return hashlib.sha256(b).hexdigest()
 def fail(msg): sys.exit("build_seismic: " + msg)
 def need(cond, msg):
@@ -92,6 +108,166 @@ def strict_inventory(b, tr):
     s = cha.response.instrument_sensitivity
     need(s.input_units.lower() == "m/s" and s.output_units.lower() == "counts", "unexpected units in StationXML")
     return inv, cha
+
+def mbar_records(b):
+    """Per-record check of the raw miniSEED bytes: one ID, rate, and every record starting exactly (within 1 us) where the previous ended."""
+    from obspy.io.mseed.util import get_record_information
+    off, cum, t0, ids = 0, 0, None, set()
+    while off < len(b):
+        ri = get_record_information(io.BytesIO(b), offset=off)
+        need(ri["samp_rate"] == MB_FS, f"record at {off}: sampling rate {ri['samp_rate']}")
+        t0 = ri["starttime"] if t0 is None else t0
+        need(abs(ri["starttime"] - (t0 + cum / MB_FS)) <= 1e-6, f"record at {off}: start time off the sample grid by {ri['starttime'] - (t0 + cum / MB_FS):.6f} s")
+        ids.add((ri.get("network", ""), ri.get("station", ""), ri.get("location", ""), ri.get("channel", "")))
+        cum += ri["npts"]; off += ri["record_length"]
+    return off // 4096, cum
+
+def mbar_accept(st):
+    """Assessment §8.1: exactly one MBAR trace; keep the samples in [REQ0 + eps, REQ0 + eps + 192,000/40 s); trim only outside that interval;
+    refuse anything short, gapped, overlapping, masked, non-finite or at the wrong rate. No interpolation, resampling or zero-filling."""
+    need(sorted({t.id for t in st}) == [MB_ID], "unexpected channel(s) in MBAR input")
+    need(st.get_gaps() == [], "gap or overlap in MBAR input")
+    st = st.select(id=MB_ID).merge(method=0)
+    need(len(st) == 1, "MBAR input does not merge to one trace")
+    tr = st[0]
+    need(not np.ma.isMaskedArray(tr.data), "masked samples in MBAR input")
+    need(tr.stats.sampling_rate == MB_FS, f"MBAR sampling rate {tr.stats.sampling_rate}")
+    need(np.all(np.isfinite(tr.data.astype(float))), "non-finite MBAR samples")
+    a = 0 if tr.stats.starttime >= REQ0 else int(np.ceil(round((REQ0 - tr.stats.starttime) * MB_FS, 9)))
+    eps = float((tr.stats.starttime + a / MB_FS) - REQ0)
+    need(0 <= eps < 1 / MB_FS, f"first accepted sample {eps:.6f} s after the request start")
+    need(a + MB_PAD_N <= tr.stats.npts, f"fewer than {MB_PAD_N} contiguous samples in the accepted interval")
+    out = tr.copy(); out.data = tr.data[a:a + MB_PAD_N].copy(); out.stats.starttime = tr.stats.starttime + a / MB_FS
+    need(out.stats.endtime < REQ1 + eps, "accepted interval runs past the request end")
+    return out, eps, a
+
+def correct(tr, inv):
+    """The pinned correction shared by both stations: demean, linear detrend, 5 % Hann taper, then remove_response with REMOVE_KW."""
+    v = tr.copy(); v.detrend("demean"); v.detrend("linear"); v.taper(TAPER, type="hann")
+    v.remove_response(inventory=inv, **REMOVE_KW)
+    return v
+
+def envelope(vel, fs):
+    k = int(fs); e = vel.reshape(-1, k)
+    return np.stack([e.min(1), e.max(1)], 1).astype("<f4")
+
+def build_compare(raw, pad, inv_sur, cha_sur, sur_vel_bytes, ev, seq):
+    mb_n, mb_cum = mbar_records(raw["mbar"])
+    need(mb_cum == MB_PAD_N, f"MBAR records hold {mb_cum} samples, not {MB_PAD_N}")
+    mb, eps, trimmed = mbar_accept(read(io.BytesIO(raw["mbar"])))
+    inv = read_inventory(io.BytesIO(raw["mbar_xml"]))
+    need(inv.get_contents()["channels"] == [MB_ID], "unexpected channels in MBAR StationXML")
+    cha = inv[0][0][0]
+    need(cha.start_date <= mb.stats.starttime and (cha.end_date is None or cha.end_date >= mb.stats.endtime), "MBAR channel epoch does not cover the input")
+    need(cha.sample_rate == MB_FS and cha.azimuth == 0.0 and cha.dip == -90.0, "unexpected MBAR rate or orientation")
+    s = cha.response.instrument_sensitivity
+    need(s.input_units.lower() == "m/s" and s.output_units.lower() == "counts", "unexpected MBAR units")
+    prod = float(np.prod([g.stage_gain for g in cha.response.response_stages])) / s.value
+    er = float(abs(cha.response.get_evalresp_response_for_frequencies(np.array([s.frequency]), output="VEL")[0]) / s.value)
+    need(abs(prod - 1) < 1e-3 and abs(er - 1) < 1e-3, f"MBAR response inconsistent (stage product {prod:.6f}, evalresp {er:.6f})")
+    ff = np.logspace(-4, np.log10(MB_FS / 2 * 0.999), 4000); R = np.abs(cha.response.get_evalresp_response_for_frequencies(ff, output="VEL"))
+    band = ff[R >= R.max() / np.sqrt(2)]
+    need(band[0] < PRE[1] and band[-1] > PRE[2], "MBAR -3 dB band does not cover the 0.008-8 Hz unity band")
+    fir = [g for g in cha.response.response_stages if getattr(g, "decimation_delay", None)]
+    # method proof: the shared correction reproduces SUR's committed envelope byte for byte (fails if REMOVE_KW or correct() drift)
+    sv = correct(pad, inv_sur).data
+    i0s = int(round((HOUR_START - pad.stats.starttime) * FS))
+    need(envelope(sv[i0s:i0s + HOUR_N].astype(np.float64), FS).tobytes() == sur_vel_bytes, "shared correction does not reproduce the SUR envelope")
+    # MBAR: correct the padded trace, then crop by native sample time
+    v = correct(mb, inv)
+    i0 = int(np.ceil(round((AXIS0 - mb.stats.starttime) * MB_FS, 9))); t0 = mb.stats.starttime + i0 / MB_FS
+    need(t0 >= AXIS0 and t0 - AXIS0 < 1 / MB_FS and i0 == 24000, f"MBAR crop index {i0}")
+    taper_s = TAPER * MB_PAD_N / MB_FS
+    need(taper_s < i0 / MB_FS and taper_s < (MB_PAD_N - i0 - MB_N) / MB_FS, "MBAR time taper reaches the displayed hour")
+    vel = v.data[i0:i0 + MB_N].astype(np.float64); cnt = mb.data[i0:i0 + MB_N]
+    need(len(vel) == MB_N and np.all(np.isfinite(vel)), "MBAR crop")
+    env = envelope(vel, MB_FS)
+    loop = np.array([[vel[k * 40:(k + 1) * 40].min(), vel[k * 40:(k + 1) * 40].max()] for k in range(3600)]).astype("<f4")
+    need(np.array_equal(loop, env), "MBAR envelope bins differ from the independent loop")
+    need(np.all(np.isfinite(env)), "non-finite MBAR envelope")
+    ip = int(np.argmax(np.abs(vel))); peak = float(np.abs(vel[ip]))
+    sens_peak = float(np.abs(cnt - cnt.mean()).max() / s.value)
+    runs = int(np.diff(np.flatnonzero(np.diff(np.r_[np.inf, cnt, np.inf]) != 0)).max())
+    frac = float(np.abs(cnt).max() / 2 ** 23)
+    # predictions (iasp91, USGS origins) relative to AXIS0 = 01:15:00.000 UTC, unrounded until stored
+    model = TauPyModel("iasp91"); p = ev["properties"]; lon, lat, dep = ev["geometry"]["coordinates"]; ot = UTCDateTime(p["time"] / 1000)
+    def geo(c):
+        d, az, _ = gps2dist_azimuth(lat, lon, c.latitude, c.longitude); return d / 1000, kilometers2degrees(d / 1000), az
+    def first(c, la, lo, dp, t, ph):
+        d, _, _ = gps2dist_azimuth(la, lo, c.latitude, c.longitude)
+        for a in model.get_travel_times(max(dp, 0.0), kilometers2degrees(d / 1000), phase_list=[ph]):
+            if a.name == ph: return float(t + a.time - AXIS0)
+    m67 = [f for f in seq["features"] if f["id"] == "us6000jlm1"]; need(len(m67) == 1, "M6.7 aftershock missing")
+    qlon, qlat, qdep = m67[0]["geometry"]["coordinates"]; qt = UTCDateTime(m67[0]["properties"]["time"] / 1000)
+    st_info, raw_marks = {}, {}
+    for key, c in (("sur", cha_sur), ("mbar", cha)):
+        km, deg, az = geo(c)
+        raw_marks[key] = {"P": first(c, lat, lon, dep, ot, "P"), "S": first(c, lat, lon, dep, ot, "S"), "A": first(c, qlat, qlon, qdep, qt, "P"),
+                          "R30": float(ot + km / 3.0 - AXIS0)}
+        st_info[key] = (km, deg, az)
+    # association check (records only; §6 parameters; predeclared rule)
+    from obspy import Trace
+    from obspy.signal.trigger import recursive_sta_lta, trigger_onset
+    def assoc(x, fs, t0abs, pP):
+        tr = Trace(x.copy()); tr.stats.sampling_rate = fs
+        tr.filter("bandpass", freqmin=ASSOC["band_hz"][0], freqmax=ASSOC["band_hz"][1], corners=ASSOC["corners"], zerophase=ASSOC["zerophase"])
+        cft = recursive_sta_lta(tr.data, int(ASSOC["sta_s"] * fs), int(ASSOC["lta_s"] * fs))
+        on = [o for o in trigger_onset(cft, ASSOC["on"], ASSOC["off"]) if o[0] >= int(ASSOC["search_from_s"] * fs)]
+        if not on: return {"result": "inconclusive", "reason": "no trigger"}
+        near = min(on, key=lambda o: abs(t0abs + o[0] / fs - pP)); dt = t0abs + near[0] / fs - pP
+        return {"nearest_trigger_s": round(t0abs + near[0] / fs, 3), "trigger_minus_predicted_s": round(dt, 2), "peak": round(float(cft[near[0]:max(near[1], near[0] + 1)].max()), 2),
+                "result": "consistent with the event (association only)" if abs(dt) <= ASSOC["rule_s"] else "inconclusive"}
+    t0s = float(HOUR_START - AXIS0); t0m = float(t0 - AXIS0)
+    a_s = assoc(sv[i0s:i0s + HOUR_N].astype(np.float64), FS, t0s, raw_marks["sur"]["P"]); a_m = assoc(vel, MB_FS, t0m, raw_marks["mbar"]["P"])
+    cross = None
+    if a_s["result"].startswith("consistent") and a_m["result"].startswith("consistent"):
+        cross = {"observed_s": round(a_s["nearest_trigger_s"] - a_m["nearest_trigger_s"], 2), "predicted_P_s": round(raw_marks["sur"]["P"] - raw_marks["mbar"]["P"], 2)}
+    # ---- comparison JSON (loaded by signals-seismic-compare.js)
+    mbar_vel = env.tobytes()
+    LAB = {"P": "P (predicted)", "S": "S (predicted)", "A": "M6.7 aftershock P (predicted)"}
+    def station(key, c, rate, t0rel, fname, fbytes, pk, pk_t, place, sensor):
+        km, deg, az = st_info[key]
+        return {"key": key, "id": SEED_ID if key == "sur" else MB_ID, "place": place, "sensor": sensor, "rate_hz": rate, "samples_per_bin": int(rate),
+                "t0_s": round(t0rel, 6), "bins": 3600, "distance_km": round(km, 1), "distance_deg": round(deg, 2), "azimuth_deg": round(az, 1),
+                "peak_um_s": round(pk * 1e6, 1), "peak_t_s": round(pk_t, 2), "file": [fname, len(fbytes), sha(fbytes)]}
+    sur_vel = sv[i0s:i0s + HOUR_N]; isp = int(np.argmax(np.abs(sur_vel)))
+    cmp_ = {"schema": "me-signals-seismic-compare-1", "axis": {"start_utc": str(AXIS0), "seconds": 3600},
+            "event": {"id": ev["id"], "time": str(ot), "lat": lat, "lon": lon, "depth_km": dep, "mag": p["mag"], "magType": p["magType"]},
+            "stations": [station("sur", cha_sur, FS, t0s, FILES["vel"], sur_vel_bytes, float(np.abs(sur_vel[isp])), t0s + isp / FS, "Sutherland, South Africa", "Streckeisen STS-1 (Metrozet E300), at the surface vault"),
+                         station("mbar", cha, MB_FS, t0m, CFILES["mbar_vel"], mbar_vel, peak, t0m + ip / MB_FS, "Mbarara, Uganda", "Streckeisen STS-6, in a borehole 100 m down")],
+            "marks": {k: [{"kind": kk, "label": LAB[kk], "t_s": round(raw_marks[k][kk], 2)} for kk in ("P", "S", "A")] for k in ("sur", "mbar")},
+            "delays_s": {kk: round(raw_marks["sur"][kk] - raw_marks["mbar"][kk], 2) for kk in ("P", "S", "A", "R30")},
+            "surface_3kms_s": {k: round(raw_marks[k]["R30"], 1) for k in ("sur", "mbar")},
+            "overlap_from_s": {"sur": 23 * 60, "mbar": 19 * 60}}
+    cbuf = (json.dumps(cmp_, separators=(",", ":"), ensure_ascii=False) + "\n").encode()
+    cblobs = {"mbar_vel": mbar_vel, "compare": cbuf}
+    cassets = {k: {"file": CFILES[k], "bytes": len(b), "sha256": sha(b)} for k, b in cblobs.items()}
+    cassets["mbar_vel"].update({"dtype": "float32 little-endian", "shape": [3600, 2], "content": "min, max ground velocity (m/s) per 1 s of the processed MBAR recording (40 native samples per bin)"})
+    msrc = {
+        "contract": "docs/concepts/SIGNALS-C5-SECOND-STATION-ASSESSMENT.md rev 2.1 (D1-D9); acquisition docs/concepts/SIGNALS-C5-ACQUISITION-RESULTS.md",
+        "acquisition": {"waveform": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=MBAR&loc=00&cha=BHZ&starttime=2023-02-06T01:05:00&endtime=2023-02-06T02:25:00&nodata=404 (anonymous, 12 Dec 2026 14:52:41 GMT; dataselect 1.1.94)",
+                        "response": "https://service.earthscope.org/fdsnws/station/1/query?net=II&sta=MBAR&loc=00&cha=BHZ&starttime=2023-02-06T01:05:00&endtime=2023-02-06T02:25:00&level=response&format=xml&nodata=404 (12 Dec 2026 14:52:54 GMT; station 1.1.61)"},
+        "station": {"id": MB_ID, "site": "Mbarara, Uganda", "lat": cha.latitude, "lon": cha.longitude, "elev_m": cha.elevation, "depth_m": cha.depth,
+                    "sensor": cha.sensor.description if cha.sensor else None, "datalogger": cha.data_logger.description if cha.data_logger else None,
+                    "sensitivity_counts_per_m_s": s.value, "sensitivity_hz": s.frequency, "quality_indicator": mb.stats.mseed.dataquality},
+        "records": {"count": mb_n, "samples": mb_cum, "boundary_rule": "each record starts within 1 us of the previous end"},
+        "response_checks": {"stage_product_over_sensitivity": round(prod, 7), "evalresp_at_sensitivity_frequency": round(er, 7),
+                            "velocity_minus3db_band_hz": [float(f"{band[0]:.4g}"), float(f"{band[-1]:.4g}")], "stages": len(cha.response.response_stages),
+                            "fir_delay_correction_s": [[g.decimation_delay, g.decimation_correction] for g in fir], "note": "FIR delay and correction are metadata, not independently verified"},
+        "processing": {"eps_s": round(eps, 6), "trimmed_before": trimmed,
+                       "steps": "demean, linear detrend, 5% Hann taper (240 s each end), remove_response(" + ", ".join(f"{k}={v}" for k, v in REMOVE_KW.items()) + "), crop by native sample time",
+                       "crop": [str(t0), i0, MB_N], "bins": "floor(n/40) = k: [t0 + k s, t0 + k + 1 s)", "sur_method_check": "byte-identical SUR envelope"},
+        "measured": {"peak_um_s": round(peak * 1e6, 1), "peak_utc": str(t0 + ip / MB_FS), "sensitivity_only_peak_um_s": round(sens_peak * 1e6, 1),
+                     "counts_min": int(cnt.min()), "counts_max": int(cnt.max()), "peak_fraction_of_assumed_24_bit_word": round(frac, 4), "longest_identical_run": runs},
+        "association_records_only": {"rule": "§6 STA/LTA; nearest trigger within 10 s of predicted P = consistent, else inconclusive; not clock validation, not a pick",
+                                     "sur": [a_s.get("trigger_minus_predicted_s"), a_s["result"]], "mbar": [a_m.get("trigger_minus_predicted_s"), a_m["result"]],
+                                     "cross_station_s": [cross["observed_s"], cross["predicted_P_s"]] if cross else None},
+        "assets": cassets,
+        "limits": ["From about 01:34 UTC the MBAR record mixes mainshock and aftershock arrivals.",
+                   "The recordings differ by distance, path, instrument, site and response, not distance alone."]}
+    need(frac < 1 and runs < 10, "MBAR clipping indicators")
+    block = {"files": {"sur": [FILES["vel"], len(sur_vel_bytes), sha(sur_vel_bytes)], "mbar": [CFILES["mbar_vel"], len(mbar_vel), sha(mbar_vel)], "cmp": [CFILES["compare"], len(cbuf), sha(cbuf)]}}
+    return cblobs, msrc, block
 
 def onesided(Z, n):
     P = np.abs(Z) ** 2
@@ -264,13 +440,16 @@ def build(out):
                    "From about 01:38 UTC the record mixes mainshock and aftershock arrivals.",
                    "Peaks are of the processed (0.008-8 Hz) recording, not total or permanent ground motion; magnitude is not station amplitude.",
                    "No evidence of clipping in these checks; the digitiser full scale is not documented in the metadata."]}
+    cblobs, msrc, cblock = build_compare(raw, pad, inv, cha, blobs["vel"], ev, seq)   # C5 (adds files; SUR derivatives unchanged)
+    source["mbar"] = msrc
     sbuf = (json.dumps(source, indent=1, ensure_ascii=False) + "\n").encode()
     os.makedirs(out, exist_ok=True)
     for k, b in blobs.items(): open(os.path.join(out, FILES[k]), "wb").write(b)
+    for k, b in cblobs.items(): open(os.path.join(out, CFILES[k]), "wb").write(b)
     open(os.path.join(out, "SOURCE.json"), "wb").write(sbuf)
     block = {"files": {k: [FILES[k], assets[k]["bytes"], assets[k]["sha256"]] for k in FILES}, "codes_sha256": codes_sha,
              "rows": int(len(rows)), "cols": int(len(tc))}
-    return block, data, source
+    return block, data, source, cblock
 
 def module_block(block):
     return "/* BEGIN BUILDER DATA */\nconst PINS = " + json.dumps(block, separators=(",", ":")) + ";\n/* END BUILDER DATA */"
@@ -282,22 +461,27 @@ def main():
     if "--check" in args:
         tmp = tempfile.mkdtemp()
         try:
-            block, _, _ = build(tmp)
+            block, _, _, cblock = build(tmp)
             names = sorted(os.listdir(tmp)); have = sorted(x for x in os.listdir(out))
             need(names == have, f"asset list differs: built {names} vs {have}")
             for n in names: need(open(os.path.join(tmp, n), "rb").read() == open(os.path.join(out, n), "rb").read(), f"{n} differs from the committed asset")
             if "--module" in args:
                 js = open(args[args.index("--module") + 1], encoding="utf-8").read()
                 need(module_block(block) in js, "module builder block differs")
+            if "--compare-module" in args:
+                js = open(args[args.index("--compare-module") + 1], encoding="utf-8").read()
+                need(module_block(cblock) in js, "comparison module builder block differs")
             print("build_seismic --check: OK", len(names), "files byte-identical")
         finally:
             shutil.rmtree(tmp)
         return
-    block, data, source = build(out)
-    if "--stamp-module" in args:
-        p = args[args.index("--stamp-module") + 1]; js = open(p, encoding="utf-8").read()
-        a, b = js.index("/* BEGIN BUILDER DATA */"), js.index("/* END BUILDER DATA */") + len("/* END BUILDER DATA */")
-        open(p, "w", encoding="utf-8").write(js[:a] + module_block(block) + js[b:])
+    block, data, source, cblock = build(out)
+    for flag, blk in (("--stamp-module", block), ("--stamp-compare", cblock)):
+        if flag in args:
+            p = args[args.index(flag) + 1]; js = open(p, encoding="utf-8").read()
+            a, b = js.index("/* BEGIN BUILDER DATA */"), js.index("/* END BUILDER DATA */") + len("/* END BUILDER DATA */")
+            open(p, "w", encoding="utf-8").write(js[:a] + module_block(blk) + js[b:])
+    print(json.dumps({"mbar": {k: source["mbar"][k] for k in ("processing", "measured", "association_records_only", "assets")}}, indent=1, default=str))
     print(json.dumps({"assets": {k: v["bytes"] for k, v in source["assets"].items()}, "comparison": source["padded_comparison"],
                       "audio": data["audio"], "peaks": data["peaks_processed"], "grid": {"rows": data["grid"]["rows"], "cols": data["grid"]["cols"]}}, indent=1))
 
