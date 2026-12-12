@@ -1,0 +1,2 @@
+FAIL 7 association consistent at both, recorded only {'rule': '§6 STA/LTA; nearest trigger within 10 s of predicted P = consistent, else inconclusive; not clock validation, not a pick', 'sur': [1.09, 'consistent with the event (association only)'], 'mbar': [-0.74, 'consistent with the event (association only)'], 'cross_station_s': [240.38, 238.54]}
+test_build_seismic_compare: 23 passed, 1 failed

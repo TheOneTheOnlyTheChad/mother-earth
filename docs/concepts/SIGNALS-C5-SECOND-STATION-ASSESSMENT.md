@@ -1,6 +1,8 @@
 # SIGNALS C5 (§6 second station): assessment and bounded proposal
 
-**Rev 2.1, 12 Dec 2026** · Claude · **docs only, for GPT's narrow R5 closure check.** Branch `signals-c5-assessment` from main `9cb17b1bd8ba563cc15d6936be70e4741d397068`. **Nothing was downloaded**: no waveform, no response file, no build, no provider contact, no account use, no deployment. Rev 2 uses no new source reading or metadata request; it works only from rev 1's evidence, GPT's review and the existing §6 code. C1 is untouched and stays protected. Times are SAST unless marked UTC (science times are UTC; SAST = UTC + 2).
+**Rev 2.2 (P2 wording note, preview R1 round) on rev 2.1, 12 Dec 2026** · Claude · **docs only, for GPT's narrow R5 closure check.** Branch `signals-c5-assessment` from main `9cb17b1bd8ba563cc15d6936be70e4741d397068`. **Nothing was downloaded**: no waveform, no response file, no build, no provider contact, no account use, no deployment. Rev 2 uses no new source reading or metadata request; it works only from rev 1's evidence, GPT's review and the existing §6 code. C1 is untouched and stays protected. Times are SAST unless marked UTC (science times are UTC; SAST = UTC + 2).
+
+> **Rev 2.2 note (12 Dec 2026, C5 preview R1 round; wording only, no change of scope or binding cap).** GPT's preview review (`reviews/2026-12-12-signals-c5-preview-review-gpt.md`) accepted P2 and asked that "four files" describe the **first use** only. The binding cap is unchanged: **the first open costs exactly 4 requests, ≤ 78,800 B**. A **reopen** in the same page reuses the loaded module and fetches and hash-checks the three data files again (3 requests, 59,201 B). The button reads "Compare with a second station (first use: 4 files, about 0.08 MB)"; after Close it reads "Compare with a second station again (3 data files, about 0.06 MB)". GPT recommends, and Chad owns, the module cap **≤ 18,000 B** (P1; planning estimate was 14,000 B). The passages below that say "every open" are read with this note; they are otherwise kept as reviewed.
 
 **Chad's go (12 Dec 2026, his own words):** "go ahead with the bounded docs-only C5 assessment, on its own branch from current main `9cb17b1`. Assess one additional seismic station for the §6 Türkiye M7.8 example, showing how the same earthquake arrives at different stations at different times. Establish: a suitable station, channel and matching time window; waveform availability, quality, instrument-response provenance and reuse terms; the actual EarthScope access requirements, using my existing free account if needed; an exact proposed download list, with sizes and total bytes; the processing and comparison design, distinguishing observed arrivals from predicted ones; proposed payload budgets and focused acceptance checks. Preserve the existing EarthScope access decision; don't reopen the account-versus-wait question. Return the assessment for GPT review, then my separate acquisition go. No waveform or response-file downloads, build, provider contact or deployment yet. Keep C1 protected and unchanged, and carry all other SIGNALS items and decisions."
 
@@ -299,7 +301,7 @@ The full table, with all 125 channels, is in the evidence file `c5-candidate-dis
 - **Sequence overlap:** a note at MBAR from about 01:34 (M5.7 P 01:34:09.8, M6.7 P 01:35:34.3), and at SUR from about 01:38 (unchanged §6 wording).
 
 **8.3 The view, data contract and lifecycle (R1, R2):**
-- **Placement:** inside §6, after the existing panels. A button reads **"Compare with a second station (4 files, about 0.08 MB)"**. Nothing loads before the click.
+- **Placement:** inside §6, after the existing panels. A button reads **"Compare with a second station (first use: 4 files, about 0.08 MB)"** (rev 2.2). Nothing loads before the click.
   - §6's module `signals-seismic.js`, its first-open request list (module plus four files) and the six SUR derivative files stay **byte-identical**. `SOURCE.json` gains an `mbar` block; it is not part of §6's first open.
   - `signals.html` changes (button, loader, SRI pin), within the cap of §9.
 - **Data contract (R1):** the comparison **does not read §6's in-memory state**; there is no interface for it. Its own module pins and fetches all four of its files:
@@ -307,7 +309,7 @@ The full table, with all 125 channels, is in the evidence file `c5-candidate-dis
   2. **the SUR envelope** `sur-bhz-20230206T0115-vel-minmax-1s-R1.f32` (28,800 B, sha256 `2ed0c84342cdea12cf83cc71995605bdf1c6b205f8956d2be38304c3aea4d2ad`, the same bytes §6 pins);
   3. the MBAR envelope;
   4. the comparison JSON.
-  - **Every open costs four requests and at most 78,800 B.** Any HTTP-cache saving is incidental and not a contract.
+  - **The first open costs four requests and at most 78,800 B; a reopen in the same page fetches and checks the three data files again (rev 2.2, P2).** Any HTTP-cache saving is incidental and not a contract.
   - The comparison works the same before §6 is opened, after it is opened, and after §6 has failed.
 - **Contents:**
   - A short station table: name, place, distance in km and degrees, azimuth, sensor, rate, samples per bin.
@@ -348,11 +350,11 @@ The full table, with all 125 channels, is in the evidence file `c5-candidate-dis
 
 | Item | Proposed cap | Basis |
 |---|---|---|
-| `signals-seismic-compare.js` | ≤ 14,000 B | estimate; the overview module is 13,432 B |
+| `signals-seismic-compare.js` | ≤ 14,000 B planning; **≤ 18,000 B proposed (P1, GPT-recommended; Chad's decision)** | estimate; the overview module is 13,432 B; measured 17,872 B after R1 |
 | MBAR envelope | 28,800 B exactly | 3,600 × 2 × 4 B |
 | SUR envelope (re-fetched, pinned) | 28,800 B exactly | existing file |
 | Comparison JSON | ≤ 6,000 B | estimate |
-| **Every comparison open** | **exactly 4 requests, ≤ 78,800 B** (components sum to ≤ 77,600 B), for a normal successful load; traffic from a permitted network retry is recorded separately in fault tests | R1; GPT's R2 recheck note |
+| **First comparison open** (rev 2.2; a reopen is 3 requests) | **exactly 4 requests, ≤ 78,800 B** (components sum to ≤ 77,600 B), for a normal successful load; traffic from a permitted network retry is recorded separately in fault tests | R1; GPT's R2 recheck note |
 | Deadline | **one absolute 20 s from click to final reveal**; 15 s fast-connection target | R2 |
 | `signals.html` growth | ≤ 2,500 B | button, loader and SRI pin |
 | `sources.html` growth | ≤ 4,000 B | credit and files paragraph |
@@ -414,7 +416,7 @@ The full table, with all 125 channels, is in the evidence file `c5-candidate-dis
 | D5 | Marks | **Predicted P, S and M6.7-aftershock P for each station**, labelled "predicted (iasp91)". Delay table in text. Surface waves as nominal-speed times in text, not marks. |
 | D6 | Observed onsets | **Records only**, with the predeclared rule of §8.2: "consistent (association only)" or "inconclusive", never clock validation. Alternative: draw a labelled "automatic trigger (this processing)" P mark. |
 | D7 | Acquisition | **The three requests of §5, anonymous, through Chad's Chrome, one at a time**, with body ceilings, receipts and checkpoints, his Keep clicks, private retention, the single intentional repeat and the 429 rule. Account fallback only after a recorded authentication-required refusal and his word. **Needs Chad's separate go, with him at the Mac.** |
-| D8 | Caps | As §9: **every comparison open exactly 4 requests, ≤ 78,800 B; one absolute 20 s deadline**; other component caps as planning caps, measured in preview. |
+| D8 | Caps | As §9: **first comparison open exactly 4 requests, ≤ 78,800 B (reopen 3, rev 2.2); one absolute 20 s deadline**; other component caps as planning caps, measured in preview. |
 | D9 | Placement | **Inside §6 as a separate lazy view with its own button.** §6's module and first-open assets unchanged; only `signals.html` gains the button and loader. |
 
 ## 12. Open items and limits (carried)

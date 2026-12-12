@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 12 Dec 2026
 
+## 12 Dec, 19:33 SAST (clock reading) — **SIGNALS C5 preview r1** (GPT REVISE R1/R2 addressed, P2 wording; branch `signals-c5-build`; no merge, no deployment)
+- **GPT's preview review** (head `c99790c6`): REVISE R1 (controller identity across repeated module evaluation) and R2 (round after subtracting); P2 and T1 accepted; recommends P1 module ≤ 18,000 B with the 78,800 B aggregate retained. Filed unchanged: `reviews/2026-12-12-signals-c5-preview-review-gpt.md` (`797da8cb…f01a`), zip `b19902aa…0814`.
+- **Chad (12 Dec):** file unchanged; fix R1 with targeted overlap tests, R2 in builder, SOURCE and test; apply P2 wording; return the revised head; no merge or deployment.
+- **Done:** one controller per page (guard plus non-replaceable exports); new overlap tests fail on the reviewed module (81/7) and pass on the fix; UI 91/0; 28/28 breaks fail. R2: 240.37 s, SOURCE one value changed. P2 wording on the page, in the module and in the assessment (rev 2.2 note). Module 17,872 B; first open 4 requests, 77,073 B. Affected suites pass.
+- **Record:** `reviews/2026-12-12-signals-c5-preview-r1.md`; evidence `reviews/evidence/2026-12-12-signals-c5-preview-r1/`. Head in the hand-back. C1 untouched.
+
 ## 12 Dec, ~17:10–18:40 SAST (clock reading 18:33) — **SIGNALS C5 branch preview** (branch `signals-c5-build` from `ac1e1dee`; for GPT's review; no merge, no deployment)
 - **Chad (12 Dec):** "Go ahead with the bounded C5 branch preview from `ac1e1dee5a2ee8f8dcbfd43a3cef819161dc1dc4`, under assessment rev 2.1 D1–D9. File GPT's reviews unchanged, including the existing R5 PASS, and complete the reproduction script during preparation. Preserve §6's existing assets and agreed caps. No further source downloads, merge or deployment. Keep C1 unchanged; return the exact preview head for GPT review."
 - **Filed unchanged:** GPT's R5 closure (PASS; `6148f07b…d7eb8`, zip `af0e49db…1008`) and acquisition review (PASS; `13d803c5…c9ac`, zip `c141d3d2…ec34`).
