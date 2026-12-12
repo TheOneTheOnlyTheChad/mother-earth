@@ -55,12 +55,12 @@ Claude · times SAST · from `docs/workflow/THREAD-CLOSEOUT-TEMPLATE.md` **v1.3*
 
 ## 3. Branches
 - [x] **Containment:** `signals-c5-assessment` `ac1e1dee`, `signals-c5-build` `f5aa961a` and `signals-c5-rc` `f09ecfd8` are each an ancestor of main with 0 commits outside it (`containment.txt`).
-- [ ] **Deletion blocked; branches kept and recorded as O10.**
+- [x] **Deleted (20:30 SAST), after a first block. Recorded as O10, now resolved.**
   - `git push origin --delete` was refused by the proxy (HTTP 403).
   - The GitHub API delete (`gh api -X DELETE …/git/refs/heads/…`) was refused by Claude's auto-mode safety check.
-  - It was not retried by another route (browser or script). Earlier threads deleted in the GitHub branches page; whether to do so now, or to allow Claude to, is Chad's call.
+  - It was not retried by another route until Chad's instruction ("Delete from the browser, make sure we clean"). Containment was then re-proven at main `24f6636d`, and each branch deleted in the GitHub branches page in the browser pane (row shows 0 ahead; DOM click on the row's trash button). `ls-remote` now lists 12 branches and no `signals-c5-*` ref (`containment.txt`).
   - The three local copies in the container were removed.
-- [x] **Kept, unchanged:** O3's seven; O8 `signals-c13-assessment` `45bc9f0`, `signals-c13-ui` `4ede7af`; O9 `signals-c1-assessment` `c20defa8`, `signals-c1-build` `b1201089`. With O10, fifteen branches including main.
+- [x] **Kept, unchanged:** O3's seven; O8 `signals-c13-assessment` `45bc9f0`, `signals-c13-ui` `4ede7af`; O9 `signals-c1-assessment` `c20defa8`, `signals-c1-build` `b1201089`. Twelve branches including main.
 
 ## 4. Mac and Downloads
 - [x] **`_review/`:** the 5 C5 packet folders held 20 files (880,157 B).
@@ -105,7 +105,7 @@ In the reply:
 - cleanup by location;
 - retained items;
 - Project before and after;
-- what needs him: O10, the three C5 branches (delete them in GitHub or allow Claude to); `_to_delete/` and Trash stay his;
+- what needs him: nothing at the Mac; `_to_delete/` and Trash stay his;
 - the opener.
 
 ## Carried (not resolved here)
@@ -120,5 +120,5 @@ In the reply:
 - **Not C5's, failing identically on main:** `signals-spectral-oli-ui` 0d and `kept-ui`.
 - **From C4:** the principal-checkbox reset; the `11fcc552` commit-message slip.
 - **C1:** protected private preview, unchanged; public activation gated (D4 answer, XRS check at or after 18 Dec, public RC, GPT, Chad's line).
-- **Owner decisions:** O1–O3, O5, O6 (ATAP follow-up only after 15 Jan 2027, drafted to Chad first), O7, O8, O9, **O10**.
+- **Owner decisions:** O1–O3, O5, O6 (ATAP follow-up only after 15 Jan 2027, drafted to Chad first), O7, O8, O9 (O10 resolved).
 - **Remaining SIGNALS items:** C1 (public), C6, C7, C9–C12, C14–C16; C3b optional. GPT recommends C7 next, with C6 as the alternative. **No next item selected.**

@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 12 Dec 2026
 
+## 12 Dec, 20:30 SAST (clock reading) — **C5 branches deleted** (O10 resolved; records only)
+- **Chad (12 Dec):** "Delete from the browser, make sure we clean and then I'll hand over to the new thread."
+- Containment re-proven at main `24f6636d` (each an ancestor, 0 outside); `signals-c5-assessment` `ac1e1dee`, `signals-c5-build` `f5aa961a`, `signals-c5-rc` `f09ecfd8` deleted in the GitHub branches page (browser pane). `ls-remote`: 12 branches, no `signals-c5-*`. START-HERE, handover, HANDOVER, close-out record and containment evidence updated; Project and Mac mirror refreshed.
+
 ## 12 Dec, 20:18–20:27 SAST (clock readings) — **SIGNALS C5 closed out** (records only)
 - **Close-out** `reviews/2026-12-12-signals-closeout-c5.md` (template v1.3); handover `reviews/2026-12-12-signals-handover-c5-to-next.md` (Project `claude/HANDOVER-CURRENT.md` replaced).
 - **Live run 2** on the settled site (after Pages #1418 `3d4ceba6` and #1419 `54022bbf`): pins equal first, then the verifier 20:23:30–20:24:35, **manifest_ok true, 178/178**. 0/178 served paths changed since the release.

@@ -54,7 +54,7 @@ At the C4 close-out (Chad, 12 Dec):
 **In the C5 thread (12 Dec):** the four folders stayed connected; the delete probe passed in both cleanup folders at the close-out (20:18 SAST), no new request. Chrome extension used for the three EarthScope requests (Chad clicked Allow for the batched saves); browser pane for live checks; claude-science cloud kernel for ObsPy (not installable in the Mac VM). `gh` reads Pages runs.
 
 **Known limits:**
-- **Branch deletion:** the proxy refuses `git push origin --delete` (403). In the C5 close-out the GitHub API delete (`gh api -X DELETE …/git/refs/heads/…`) was **refused by Claude's auto-mode safety check** and not retried another way. Earlier threads deleted in the pane's GitHub branches page (filter, confirm 0 ahead, the `octicon-trash` button; a DOM click works in a narrow pane); whether that route is allowed now is Chad's call (START-HERE O10).
+- **Branch deletion:** the proxy refuses `git push origin --delete` (403). In the C5 close-out the GitHub API delete (`gh api -X DELETE …/git/refs/heads/…`) was refused by Claude's auto-mode safety check; on Chad's instruction ("Delete from the browser") the branches were then deleted in the pane's GitHub branches page (filter, confirm 0 ahead, then the row's `octicon-trash` button; in a narrow pane a DOM click on that button works). Prove containment first.
 - **Live verifier timing:** it takes about 54–75 s, longer than the pane's 45 s tool window. Fetch it from the live site, check its sha256, start it without awaiting, store the report on `window`, and read it with a second call (an awaited first attempt times out and its result is lost).
 - **Raw reports:** to preserve one, rebuild it in the workspace from the header values and the manifest, then prove byte-identity by size and sha256 against `JSON.stringify(report, null, 2)` on the page.
 - **Transfers:** `device_commit_files` altered a PNG once; transfer images inside a zip.
@@ -74,12 +74,12 @@ At the C4 close-out (Chad, 12 Dec):
 | C5 caps (accepted) | module 17,872 / 18,000 B (**128 B headroom**); first use 77,073 / 78,800 B in 4 requests; reopen 3 data requests (59,201 B); one absolute 20 s deadline; `signals.html` +2,178 / 2,500 B; `sources.html` +2,187 / 4,000 B; `SOURCE.json` +3,715 / 4,000 B |
 | C5 private sources | Mac `_source-data/signals-seismic-c5/` (MBAR mseed `aa8017fa…54a2`, StationXML `6342870b…f5d1`, repeat, SHA256SUMS, fetch-log, CHECKPOINTS). Never commit or publish. |
 | C1 private preview (unchanged) | `504a4ded598f5e955589fada755c160e6771e060` on `signals-c1-build` (records head `b1201089`); Worker `mother-earth-c1-preview` `89de899b` behind Cloudflare Access; private R2. Detail in `reviews/2026-12-12-signals-handover-c1-to-next.md` §3. |
-| Branches | `main`; O3's seven; O8 two C13; O9 two C1; **O10 three C5** (`signals-c5-assessment` `ac1e1dee`, `signals-c5-build` `f5aa961a`, `signals-c5-rc` `f09ecfd8`: ancestors of main, 0 commits outside; deletion blocked, Chad's to clear). Fifteen in all. |
+| Branches | `main`; O3's seven; O8 two C13; O9 two C1. Twelve in all. The three C5 branches (`ac1e1dee`, `f5aa961a`, `f09ecfd8`; contained in main) were deleted at the close-out (O10, resolved). |
 | Hub | 0.6.25, untouched |
 
 ## 4. Reading order
 1. Memory, then the Project's `preferences.md` memory file.
-2. `START-HERE.md` (§2 live state; §5 next action; §6 open items incl. O10).
+2. `START-HERE.md` (§2 live state; §5 next action; §6 open items).
 3. `docs/WORKING-RULES.md` and `docs/workflow/MOTHER-EARTH-WORKFLOW.md` v1.3.
 4. This handover.
 5. `docs/PROJECT-INDEX.md`; `STATUS.md` top entries.
@@ -113,7 +113,7 @@ All carried in **`START-HERE.md` §6** with IDs and sources.
 - **C1 public activation gated** (NOAA/NCEI answer D4; XRS byte-identity check at or after 18 Dec; public RC; GPT; Chad's line). No further SUVI downloads, no duplicate email.
 - **SIGNALS remaining (each on Chad's go):** C1 (public, gated), C6, C7, C9, C11, C12, C14 (C10, C11-route, C14-route, C15 blocked by access or external response; C16 by evidence); C3b optional. **GPT recommends C7 next** (Sentinel-2 first, radar separately later; docs-only assessment), C6 as the alternative.
 - **Carried, not fixed:** C4 principal-checkbox reset; `11fcc552` commit-message slip; spectral-oli 0d and kept-ui (identical on main).
-- **Owner decisions:** O1, O2, O3, O5, O6 (ATAP follow-up only after 15 Jan 2027, drafted to Chad first), O7, O8, O9, **O10 (three C5 branches)**.
+- **Owner decisions:** O1, O2, O3, O5, O6 (ATAP follow-up only after 15 Jan 2027, drafted to Chad first), O7, O8, O9 (O10, the C5 branches, resolved: deleted 12 Dec).
 - **Rechecks:** NOAA GOES XRS re-release on or after 18 Dec; EarthScope §6 bytes yearly; others as START-HERE §6.3.
 
 ## 9. Next agreed action

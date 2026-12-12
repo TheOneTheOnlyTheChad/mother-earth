@@ -16,3 +16,6 @@ f5aa961a signals-c5-build
 f09ecfd8 signals-c5-rc
 95115389 sun-isois-proto
 2b20b0ae widths-preview-rc
+
+20:30 SAST 12 Dec 2026, on Chad's instruction ("Delete from the browser"): containment re-proven at main 24f6636d (each ancestor=yes, outside=0); deleted in the GitHub branches page (browser pane), rows showed 0 ahead and then "Deleted". git ls-remote --heads after: 12 refs, none signals-c5-*:
+3760549f animals-prep; 3608a5c6 cape-town-public-proposal; 8012a0fb cape-town-station-rc; 94576229 earth-from-space-fixtures-rc; e9242a4a earth-from-space-rc; 24f6636d main; c20defa8 signals-c1-assessment; b1201089 signals-c1-build; 45bc9f0a signals-c13-assessment; 4ede7af4 signals-c13-ui; 95115389 sun-isois-proto; 2b20b0ae widths-preview-rc
