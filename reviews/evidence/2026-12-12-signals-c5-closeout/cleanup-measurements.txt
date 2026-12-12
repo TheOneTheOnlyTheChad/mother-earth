@@ -1,0 +1,22 @@
+C5 close-out cleanup measurements (12 Dec 2026, Claude)
+
+Delete capability (18:18:32Z = 20:18:32 SAST): probe write+delete OK in ~/Documents/Mother Earth and ~/Downloads (existing session grant; no request). No probe in GPT's folder or ~/mother-earth.
+
+Mac _review (5 C5 packet folders, 20 files, 880,157 B):
+- 16 Git-identical files deleted, 457,558 B (each re-hashed immediately before deletion; none changed): acquisition evidence (6) + results doc; assessment r1 evidence (6) + doc; assessment r2 doc; assessment r2.1 doc.
+- 4 unique packet zips moved to _review/_retained-signals-2026-12-12-c5/ with RETAINED-LOG.txt, 422,599 B:
+  91aa9f1d… 252,883 signals-c5-acquisition-results.zip; fc17e7cf… 93,331 SIGNALS-C5-PREVIEW-2026-12-12.zip;
+  b66b17cc… 36,677 SIGNALS-C5-PREVIEW-R1-2026-12-12.zip; b91c8239… 39,708 SIGNALS-C5-RC-2026-12-12.zip
+- 5 emptied folders removed; _review entries 27 -> 23.
+Downloads: nothing from C5 (the three EarthScope saves were moved to _source-data on 12 Dec and removed then); 0 removed.
+Private, kept: _source-data/signals-seismic-c5/ (SHA256SUMS OK at close-out), _source-data/signals-seismic/.
+
+Mirror sync (preserve-first) to 54022bbf: 114 paths from 3c3d1aeb (last recorded sync) -> 98 added, 15 updated, 1 already current; 15 overwritten files preserved first in _sync-preserved/20261212T1825Z-c5-closeout/pre/ (2,652,425 B), each equal to an earlier main version (no local edits); 114/114 hash-checked after copy; sync-log.txt kept beside pre/. Transfer zip and its unpacked copy removed after verification (117 files).
+
+Container (named paths only; /tmp/code-sign preserved, a link to /opt/env-runner/environment-manager):
+- batch 1: /tmp exports, sweeps, suite logs and scratch files, packet folders, results, private source copies (/home/claude/c5src), outputs zips: 4,654 files, 183,616,671 B
+- staged uploads (GPT reviews and _source-data copies; Mac originals verified first): 24 files, 1,258,080 B
+- batch 2: /tmp suite temp dirs and probes of this thread (c5breaks, c5build, c5gpt, c5r2, iono-dis-*, overview-ui-* x2, radioastro-ui-*, peek/late scripts, two PNGs): 17,041 files, 696,870,848 B
+- total: 21,719 files, 881,745,599 B. Local http server on 8899 (started by Claude) stopped. Clone and toolchain kept.
+
+Project: 8 documents before and after; knowledge 71,438 -> 75,925. Replaced from Git: HANDOVER-CURRENT (from reviews/2026-12-12-signals-handover-c5-to-next.md), START-HERE, PROJECT-INDEX, plan, checklist (each first proven equal to main 9cb17b1, so preserved in Git). Unchanged and equal to Git: WORKING-RULES, MOTHER-EARTH-WORKFLOW, master spec.

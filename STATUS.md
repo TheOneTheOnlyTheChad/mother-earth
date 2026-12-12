@@ -4,6 +4,15 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 12 Dec 2026
 
+## 12 Dec, 20:18–20:27 SAST (clock readings) — **SIGNALS C5 closed out** (records only)
+- **Close-out** `reviews/2026-12-12-signals-closeout-c5.md` (template v1.3); handover `reviews/2026-12-12-signals-handover-c5-to-next.md` (Project `claude/HANDOVER-CURRENT.md` replaced).
+- **Live run 2** on the settled site (after Pages #1418 `3d4ceba6` and #1419 `54022bbf`): pins equal first, then the verifier 20:23:30–20:24:35, **manifest_ok true, 178/178**. 0/178 served paths changed since the release.
+- **Branches:** the three C5 branches are each an ancestor of main (0 outside), but deletion was blocked (proxy 403; the GitHub API delete was refused by Claude's auto-mode safety check; not retried another way) → kept as **O10**, Chad's to clear. O3/O8/O9 unchanged.
+- **Mac:** delete probe OK in both cleanup folders (existing grant). `_review`: 16 Git-identical C5 files deleted (457,558 B), 4 unique packet zips retained in `_review/_retained-signals-2026-12-12-c5/` (422,599 B). Mirror preserve-first to `54022bbf`: 114 paths (98 added, 15 updated, 1 current), 15 overwritten files preserved first (2,652,425 B; all earlier main versions); 114/114 verified. Downloads: nothing from C5.
+- **Container:** named paths only, 21,719 files, 881,745,599 B; `/tmp/code-sign` kept.
+- **Project:** 8 documents; knowledge 71,438 → 75,925; five replaced from Git (each first proven equal to main `9cb17b1`).
+- **No next item selected.** GPT recommends C7 (Sentinel-2 first) as a docs-only assessment, C6 as the alternative; only on Chad's go. C1 unchanged.
+
 ## 12 Dec, 20:11–20:16 SAST (clock and server readings) — **SIGNALS C5 released** (§6 second station, II.MBAR.00.BHZ)
 - **GPT's final RC review: PASS**, filed unchanged: `reviews/2026-12-12-signals-c5-rc-review-gpt.md` (`646b27fb…d268`), zip `c3aeafe0…f8cc`.
 - **Chad's Approve line (12 Dec):** merge `signals-c5-rc` at `f09ecfd8` (served candidate `f5aa961a`) with `--no-ff`, deploy through Pages; recheck heads and merge-tree identity; live manifest hash first, then the pinned verifier unchanged, requiring manifest_ok true and 178/178; focused live checks; records and close-out; C1 unchanged; no next item.
