@@ -1,5 +1,7 @@
 # SIGNALS C1: private preview build (SUVI 131 Å images on the §10 X-ray cursor), for GPT's review
 
+> **Rev 2 (12 Dec 2026), after GPT's review REVISE at `c2c81add`** (filed unchanged: `reviews/2026-12-12-signals-c1-preview-review-gpt.md`). R1–R5 are fixed with targeted controls (§9). The access statement is corrected: GPT could use Chad's existing signed-in Chrome session. The root redirect now carries the private headers. Payloads are remeasured. Lossless v1 images are unchanged and the preview stays protected.
+
 12 Dec 2026 · Claude. Branch `signals-c1-build` (from `signals-c1-assessment` at `c20defa`). Times are SAST unless marked UTC.
 
 - **Private and public:**
@@ -23,9 +25,9 @@
 ## 1. What was built (code, public on the branch)
 | File | Change | Bytes |
 |---|---|---|
-| `signals-solar.js` | read-only `window.__solarBridge` (`snapshot`, `on`, `off`; frozen; listeners in try/catch); notifications `ready`, `selection`, `failed`, `cleared`; announces itself with a `sx-bridge` document event | 25,663 (+672 against 24,991; target ≤ 600, cap 30,000) |
-| `signals-suvi.js` | new: lazy imagery module (assessment §10–§12), pinned index, per-window disclosure table | 14,522 (target ≤ 12,000) |
-| `signals.html` | §10 intro sentence; SUVI sub-section (button, status, view, credit with the DOI, the NCEI link and the fault sentence); SUVI loader; solar loader re-stamped (SRI) | +2,991 (target ≤ 3,000) |
+| `signals-solar.js` | read-only `window.__solarBridge` (`snapshot`, `on`, `off`; frozen; listeners in try/catch); notifications `ready`, `selection`, `failed`, `cleared`; announces itself with a `sx-bridge` document event | 25,662 (+671 against 24,991; target ≤ 600, cap 30,000) |
+| `signals-suvi.js` | new: lazy imagery module (assessment §10–§12), pinned index, per-window disclosure table; rev 2: bounded decoding, the deadline checked after preparation, section read at start and commit, the withheld branch, one retry per attempt | 15,640 (target ≤ 12,000) |
+| `signals.html` | §10 intro sentence; SUVI sub-section (button, status, view, credit with the DOI, the NCEI link and the fault sentence); SUVI loader; solar loader re-stamped (SRI) | +2,969 (target ≤ 3,000); rev 2: the SUVI loader passes the section at the press |
 | `sources.html` | SUVI entry under the §10 source | +1,283 (target ≤ 1,500) |
 | `phase1/signals/build-suvi.py` | builder: FITS → display v1 → lossless WebP and index; refuses to write inside the repository; `--check` | — |
 | `phase1/signals/build-suvi.test.py` | C25/C26 transform fixtures | — |
@@ -174,6 +176,46 @@ Chad chose to keep the lossless images, so the pixels stay identical to the revi
 | `sources.html` growth | ≤ 1,500 B | 1,283 B | within target |
 
 Nothing else changes: still no prefetch, 3 requests at first use, and at most one decoded frame.
+
+## 9. Rev 2: GPT's findings R1–R5 and the record items
+| # | Finding | Fix | Targeted control (all in `phase1/signals-suvi-ui.test.cjs`) |
+|---|---|---|---|
+| R1 | decoding not bounded across superseded attempts | `decode()` runs one decode at a time. A later attempt waits for the earlier one under its own deadline, keeps only the latest selection, and counts the bitmap **before** the await; the owner closes a superseded result | a browser wrapper holds native decode completions. With 5 rapid window changes, at most 1 decode started and ≤ 2 resources live. On release, the latest window shows and all bitmaps close. The same holds under retirement, under a timeout while held, and on reopening. Break `unbounded-decode` is detected |
+| R2 | deadline not checked after canvas preparation | elapsed time, ownership, visibility and section are checked after the canvas is prepared, immediately before the synchronous commit | `drawImage` advances the clock by 21 s, giving failed with no image attached. Break `no-prep-check` is detected; the hash and decode deadline tests are kept |
+| R3 | late module start ignored a section change it never saw | the loader passes the address at the press. The module derives "left the section" from the current address (not from events) before starting work, before each frame and before commit. Policy: **a press counts as presence**, so a press while the address names another section loads; moving to a further section afterwards pauses | the module completes after the user left: no index or frame request, state pending; returning loads the current window. An explicit press off-section loads; a later move away pauses. Break `events-only-section` is detected |
+| R4 | withheld index branch not implemented | records are split: shown/degraded need path, bytes, sha256 and 640 × 640; withheld needs a non-empty reason, carries no asset fields, and is never fetched | a valid withheld entry is accepted, shows "No usable image … (reason)", is never requested, and is listed in the table. Malformed mixed entries are refused: withheld still carrying an asset, shown without a sha256, withheld with an empty reason. Break `withheld-strict` is detected |
+| R5 | a retry allowed per request, not per attempt | one shared allowance per attempt (index plus first frame on opening); each new frame attempt gets its own | network failures at both the index and the first frame of one opening give 1 retry, then failed; Try again works; a new frame attempt retries once and shows. No retry on size, hash or decode errors (HTTP and schema covered earlier). Breaks `retry-per-request` and `retry-on-any` are detected |
+
+**Record items:**
+- **Access statement:** GPT could use Chad's existing signed-in Chrome session for the preview; the earlier packet's "GPT cannot sign in" was wrong.
+- **Root redirect:** it now carries `private, no-store`, `noindex`, `no-referrer` and `nosniff`. The Worker was redeployed (version 89de899b), and the deployed text read back through the Cloudflare API equals the committed `phase1/c1-preview/worker.js` (sha256 `6373a2b9d255c3cd2bb5d014b48e7c9ff04040497ac6c977fab78d10d8787c2c`).
+- **New offline Worker checks** `phase1/c1-preview/worker.test.mjs` (generated RSA keys, mocked certificates, R2 and repository): 18 passed. They cover:
+  - refusals with no fetch for 10 token faults;
+  - 503 when the configuration is missing;
+  - private index and frame from R2;
+  - other private-folder paths returning 404;
+  - site files from the exact commit;
+  - the redirect headers;
+  - dot segments;
+  - writes.
+- **Bridge diff:** the trailing whitespace was removed.
+- **Logs:** fresh complete logs for every suite and every negative control, run at the revised head, are in the review packet, each with its exit code.
+
+**Remeasured (uncompressed, at the revised head) and revised proposed caps:**
+
+| Item | Measured | Proposed cap |
+|---|---|---|
+| Bridge delta | 671 B | 700 B |
+| `signals-suvi.js` | 15,640 B | **16,000 B** (was 15,000; the R1–R5 fixes) |
+| Index | 25,569 B | 26,000 B |
+| Largest frame | 64,654 B | 65,000 B |
+| First image at 10:04 (default) | 102,615 B in 3 requests | — |
+| First image at the largest window (worst case) | 105,863 B in 3 requests | **106,000 B in 3 requests** (was 105,000) |
+| All frames stored | 3,840,846 B | 3,900,000 B |
+| `signals.html` growth | 2,969 B | within the 3,000 B target |
+| X-ray first open | 41,917 B, 2 requests | under the 50,000 B cap |
+
+These supersede §7a's table. The resource, deadline and integrity behaviour was not weakened to fit.
 
 ## 8. Carried
 - **D4:** enquiry sent, response pending.

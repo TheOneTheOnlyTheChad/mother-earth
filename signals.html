@@ -731,7 +731,7 @@ addEventListener('pageshow',e=>{if(e.persisted&&!window.__sgSeismic&&b.disabled)
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the X-ray panel ('+w+'). Nothing is shown.'};
 b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSolar){window.__sgSolar.open(t0);return}if(s)return;const k=++g;
-b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-solar.js?v=202612121800';s.integrity='sha384-rgwnCAEBVgeb7U6HuGajzcX6Q02Fqpav0gUeYQvJz+7FrybnPcCPoeIAb5eKf0FK';
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-solar.js?v=202612121800';s.integrity='sha384-CMkSV6eSOdJib7TNN9b7zhVL1VHp8VluMcNclPWdWtDkRI74Dwla5n/b9vzf4GH0';
 tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgSolar)return f(k,'its code is not usable');g++;window.__sgSolar.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
@@ -739,12 +739,12 @@ addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.text
 <script>(()=>{const $=i=>document.getElementById(i),b=$('su-open'),st=$('su-status'),M=()=>window.__sgSuvi,L=b.textContent;let g=0,s=null,tm=0,B=null;
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}},rd=()=>!!B&&B.snapshot().state==='ready';
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=!rd();b.textContent='Try again';st.textContent='Couldn’t load the image panel ('+w+'). The X-ray record above is not affected.'};
-const par=(t,n)=>{if(M()&&window.__sgSuviState.st!=='idle')return;if(n.state!=='ready'){if(s){g++;drop();b.textContent=L}b.disabled=true;st.textContent='Available once the X-ray record above is loaded.'}else if(!s){b.disabled=false;if(b.textContent===L)st.textContent='Not loaded. Nothing is fetched until you ask; the first time also loads the image code.'}};
+const par=(t,n)=>{if(M()&&window.__sgSuviState.st!=='idle')return;if(n.state!=='ready'){if(s){g++;drop();b.textContent=L}b.disabled=true;st.textContent='Available once the X-ray record above is loaded.'}else if(!s){b.disabled=false;if(b.textContent===L)st.textContent='Not loaded. Nothing is fetched until you ask.'}};
 const att=()=>{if(B||!window.__solarBridge)return;B=window.__solarBridge;par('init',B.on(par))};att();document.addEventListener('sx-bridge',att);
-b.addEventListener('click',()=>{const t0=performance.now();if(M()){M().open(t0);return}if(s||!rd())return;const k=++g;b.disabled=true;st.textContent='Loading…';
-s=document.createElement('script');s.src='signals-suvi.js?v=202612121800';s.integrity='sha384-Zkd8bUG+o9wPsxmGblLWuSQZKDiTBU7ODaLhjrXi+smS++m/lM2dJMX//R/D+DMP';
+b.addEventListener('click',()=>{const t0=performance.now(),h=location.hash;if(M()){M().open(t0,h);return}if(s||!rd())return;const k=++g;b.disabled=true;st.textContent='Loading…';
+s=document.createElement('script');s.src='signals-suvi.js?v=202612121300';s.integrity='sha384-vQ3aQTmz42cRj2IHzNcsPEn2N8+pf6jmyI/3i5ssQ1TDjZjOuayx6sF7oQvcuLIo';
 tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));
-s.onload=()=>{if(k!==g)return;drop();if(!M())return f(k,'its code is not usable');M().open(t0)};
+s.onload=()=>{if(k!==g)return;drop();if(!M())return f(k,'its code is not usable');M().open(t0,h)};
 s.onerror=()=>f(k,'code not fetched or not matching');document.body.appendChild(s)});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=!rd();b.textContent=L;st.textContent='Stopped when you left the page. Nothing was loaded.'})})();</script>
 <script>(()=>{const b=document.getElementById('em-open'),st=document.getElementById('em-status'),L=b.textContent;let g=0,s=null,tm=0;

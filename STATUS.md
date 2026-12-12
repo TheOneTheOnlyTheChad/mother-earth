@@ -16,6 +16,7 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
   - 12 Dec: **D6 = set maximum** (Chad). C1-SUVI-DISPLAY-v1 frozen, all 60 re-audited; awaiting GPT's focused review.
   - 12 Dec: GPT recheck of v1 PASS (filed). Final NCEI draft with proposed recipient shown to Chad privately, **not sent**. XRS gate ≥ 18 Dec and build go outstanding.
   - 12 Dec: **C1 private preview built** (branch `signals-c1-build`), Worker `mother-earth-c1-preview` locked by Cloudflare Access and in-Worker token checks; images only in private R2. D4: enquiry sent, response pending. See `docs/concepts/SIGNALS-C1-PREVIEW-BUILD.md`.
+  - 12 Dec: GPT preview review REVISE (R1–R5) filed; fixed on `signals-c1-build` with targeted controls; awaiting GPT's focused recheck. Preview still protected.
   - R3/R4: bridge (`__solarBridge`), child states, atomic image/caption/minute; 20 s deadline per attempt, index pin and schema, frame integrity, cancellation, resource bounds; checks C10–C24.
   - R5: exact transform with fixtures (112 vs 88; invalid and degenerate cases); budgets corrected (X-ray first open ≤ 41,846 B with the bridge; imagery first use ≤ 71,000 B, 3 requests).
   - R6: today's XRS match is headers only; the gate needs sha256 byte identity of both files (346,913 B) and a same-size/same-date changed-content control.

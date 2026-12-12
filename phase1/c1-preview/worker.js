@@ -52,7 +52,7 @@ export default {
     if (!ok) return deny(403, 'Private preview. Sign in through Cloudflare Access.');
     if (req.method !== 'GET' && req.method !== 'HEAD') return deny(405, 'Read only.');
     const u = new URL(req.url); let p = decodeURIComponent(u.pathname);
-    if (p === '/') return Response.redirect(new URL('/signals.html#solar', u).toString(), 302);
+    if (p === '/') return new Response(null, { status: 302, headers: { ...BASE_HEADERS, location: '/signals.html#solar' } });
     if (p.includes('..') || p.includes('//') || /(^|\/)\./.test(p)) return deny(404, 'Not found.');
     const m = PRIVATE_RE.exec(p);
     if (m) {

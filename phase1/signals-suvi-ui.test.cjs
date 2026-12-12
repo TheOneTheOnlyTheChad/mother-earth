@@ -18,10 +18,15 @@ const BREAKS = {
   'no-exact': [["if (exact && tot !== cap)", "if (false)"]],
   'stale-commit': [["function alive(tok) {", "function alive(tok) { return true;"]],
   'no-close': [["finally { if (bmp) { bmp.close(); S.decoded--; } }", "finally { }"]],
-  'retry-on-any': [["if (!(e instanceof TypeError) || tok !== S.tok || left() < 0) throw e;", "if (tok !== S.tok || left() < 0) throw e;"]],
+  'retry-on-any': [["if (!(e instanceof TypeError) || tok !== S.tok || left() < 0 || S.ra < 1) throw e;", "if (tok !== S.tok || left() < 0 || S.ra < 1) throw e;"]],
   'no-off': [["abort(); if (S.on) { B.off(onParent); S.on = false; }", "abort(); if (S.on) { S.on = false; }"]],
   'keep-old-image': [["  else { if (old) old.remove(); $('su-ph').hidden = false; }", "  else { $('su-ph').hidden = false; }"]],
   'no-late-check': [["const late = () => performance.now() - S.t0 >= LIMIT;", "const late = () => false;"]],
+  'unbounded-decode': [["  while (S.dp) { await S.dp.catch(() => {}); if (tok !== S.tok) return null; if (late()) throw err('it took longer than 20 seconds'); }\n", ""]],
+  'no-prep-check': [["    if (late()) throw err('it took longer than 20 seconds');   // checked after preparation, immediately before the commit\n", ""]],
+  'events-only-section': [["const away = () => !!location.hash && location.hash !== '#solar' && location.hash !== S.h0;", "const away = () => false;"]],
+  'withheld-strict': [["if (w.state === 'withheld') { if (typeof w.reason !== 'string' || !w.reason || ['path', 'bytes', 'sha256'].some(f => f in w)) return false; }", "if (w.state === 'withheld') return false;"]],
+  'retry-per-request': [[" || S.ra < 1) throw e; S.ra--;", ") throw e;"]],
 };
 if (BREAK && !BREAKS[BREAK]) { console.log('unknown BREAK ' + BREAK); process.exit(2); }
 let pass = 0, fail = 0; const ok = (name, cond, info) => { if (cond) pass++; else { fail++; console.log('FAIL', name, info !== undefined ? JSON.stringify(info).slice(0, 300) : ''); } };
@@ -73,6 +78,12 @@ ok('0h release boundary: no FITS, frames or index in Git (C30)', !tracked.some(f
     await page.goto(BASE + '/signals.html#solar');
     return { ctx, page, reqs, F };
   }
+  const IDXPIN = `"index-R1.json", ${IDX_RAW.length}, "${sha256(IDX_RAW)}"`;
+  const withIndex = async (I, opt = {}) => { const ib = Buffer.from(JSON.stringify(I) + '\n'); const r = await fresh({ ...opt, edit: [[IDXPIN, `"index-R1.json", ${ib.length}, "${sha256(ib)}"`]] }); r.F.body['index-R1.json'] = () => ib; return r; };
+  const holdDecodes = page => page.evaluate(() => { const c = window.createImageBitmap; window.__hd = { calls: 0, live: 0, max: 0, held: [] };
+    window.createImageBitmap = (...a) => { __hd.calls++; __hd.live++; __hd.max = Math.max(__hd.max, __hd.live);
+      return new Promise((res, rej) => __hd.held.push(() => c(...a).then(bm => { const cl = bm.close.bind(bm); bm.close = () => { __hd.live--; cl(); }; res(bm); }, e => { __hd.live--; rej(e); }))); };
+    window.__release = () => { const h = __hd.held.splice(0); h.forEach(f => f()); return h.length; }; });
   const st = page => page.evaluate(() => window.__sgSuviState ? { st: __sgSuviState.st, k: __sgSuviState.k, dec: __sgSuviState.decoded, on: __sgSuviState.on, why: __sgSuviState.why, retries: __sgSuviState.retries } : null);
   const parts = page => page.evaluate(() => ({ cap: (document.getElementById('su-cap') || {}).textContent || '', min: (document.getElementById('su-min') || {}).textContent || '',
     img: !!document.querySelector('#su-box canvas'), status: document.getElementById('su-status').textContent, btn: document.getElementById('su-open').disabled, hidden: document.getElementById('su-open').hidden }));
@@ -293,6 +304,81 @@ ok('0h release boundary: no FITS, frames or index in Git (C30)', !tracked.some(f
     const { ctx, page } = await fresh({ viewport: { width: 390, height: 844 } }); await solarReady(page); await page.click('#su-open'); await showing(page, 31);
     const w = await page.evaluate(() => [document.getElementById('su-box').getBoundingClientRect().width, document.documentElement.scrollWidth]);
     ok('C31 fits 390 px without horizontal scroll', w[0] <= 390 && w[1] <= 390, w); await ctx.close();
+  });
+
+  await T('R1 bounded decode', async () => {
+    let { ctx, page } = await fresh(); await solarReady(page); await page.click('#su-open'); await showing(page, 31);
+    await holdDecodes(page);
+    for (const i of [128, 132, 136, 140, 144]) { await keyTo(page, i); await sleep(220); }
+    let hd = await page.evaluate(() => ({ calls: __hd.calls, live: __hd.live, max: __hd.max, dec: __sgSuviState.decoded }));
+    ok('R1 rapid selection with held decodes: at most one decode started and two resources live', hd.calls <= 1 && hd.max <= 2 && hd.dec <= 2, hd);
+    for (let n = 0; n < 6; n++) { await page.evaluate(() => __release()); await sleep(150); }
+    await showing(page, 36); hd = await page.evaluate(() => ({ calls: __hd.calls, live: __hd.live, max: __hd.max, dec: __sgSuviState.decoded }));
+    ok('R1 after release: the latest window shows, every bitmap closed, bound held throughout', hd.live === 0 && hd.max <= 2 && hd.dec === 0, hd);
+    await keyTo(page, 150); await sleep(200); await page.evaluate(() => window.__sgSolar.open(performance.now())); await page.waitForFunction(() => __sgSolarState.state === 'ready');
+    await page.evaluate(() => __release()); await sleep(300); hd = await page.evaluate(() => ({ live: __hd.live, max: __hd.max, dec: __sgSuviState.decoded, st: __sgSuviState.st }));
+    ok('R1 retirement while a decode is held: released and closed, idle', hd.live === 0 && hd.max <= 2 && hd.dec === 0 && hd.st === 'idle', hd);
+    await page.click('#su-open'); await sleep(400); await page.evaluate(() => { window.__clockJump = 21000; });
+    await page.waitForFunction(() => __sgSuviState.st === 'failed', null, { timeout: 25000 }); await page.evaluate(() => { __release(); window.__clockJump = 0; }); await sleep(300);
+    hd = await page.evaluate(() => ({ live: __hd.live, max: __hd.max, dec: __sgSuviState.decoded })); const p = await parts(page);
+    ok('R1 timeout while a decode is held: failed, nothing shown, then closed', !p.img && hd.live === 0 && hd.max <= 2 && hd.dec === 0, hd);
+    await page.click('#su-open'); await page.waitForFunction(() => window.__hd.held.length > 0); await page.evaluate(() => __release()); await showing(page, 31);
+    ok('R1 reopening after timeout works', (await parts(page)).img); await ctx.close();
+  });
+
+  await T('R2 preparation deadline', async () => {
+    const { ctx, page } = await fresh(); await solarReady(page);
+    await page.evaluate(() => { const d = CanvasRenderingContext2D.prototype.drawImage; CanvasRenderingContext2D.prototype.drawImage = function (...a) { window.__clockJump = 21000; return d.apply(this, a); }; });
+    await page.click('#su-open'); await page.waitForFunction(() => window.__sgSuviState && __sgSuviState.st === 'failed', null, { timeout: 25000 });
+    const p = await parts(page); ok('R2 deadline passed during canvas preparation: failed, no image attached', !p.img && /longer than 20 seconds/.test(p.status), p.status);
+    await ctx.close();
+  });
+
+  await T('R3 section', async () => {
+    let { ctx, page, F, reqs } = await fresh(); await solarReady(page);
+    let rel; F.hold['signals-suvi.js'] = new Promise(r => { rel = r; });
+    await page.click('#su-open'); await sleep(100); await page.evaluate(() => { location.hash = '#radio'; }); await sleep(100); rel(); await sleep(600);
+    let s = await st(page); ok('R3 module finishing after the user left: no index or frame request, nothing shown', !reqs.some(r => /index-R1|ci131/.test(r)) && !(await parts(page)).img && s && s.st === 'pending', { s, r: reqs.filter(r => /suvi/.test(r)) });
+    await page.evaluate(() => { location.hash = '#solar'; }); await showing(page, 31);
+    ok('R3 return to the section: loads the current window', (await parts(page)).cap.startsWith(`Window ${win(31)} UTC`)); await ctx.close();
+    ({ ctx, page, F, reqs } = await fresh()); await solarReady(page); await page.evaluate(() => { location.hash = '#radio'; });
+    await page.click('#su-open'); await showing(page, 31);
+    ok('R3 explicit press while the address names another section: the press counts as presence and loads', (await parts(page)).img);
+    F.delay['ci131-1008'] = 500; await keyTo(page, 130); await sleep(250); await page.evaluate(() => { location.hash = '#gw'; }); await sleep(800);
+    s = await st(page); ok('R3 moving to a further section after the press pauses the load', s.st === 'pending' && !(await parts(page)).img, s); await ctx.close();
+  });
+
+  await T('R4 withheld', async () => {
+    const I = JSON.parse(IDX_RAW), w = I.windows[5]; delete w.path; delete w.bytes; delete w.sha256; w.state = 'withheld'; w.reason = 'test: withheld after audit';
+    let { ctx, page, reqs } = await withIndex(I); await solarReady(page); await page.click('#su-open'); await showing(page, 31);
+    await keyTo(page, 21); await page.waitForFunction(() => __sgSuviState.st === 'showing' && __sgSuviState.k === 5);
+    const p = await parts(page);
+    ok('R4 a valid withheld entry is accepted, shown as withheld, and never fetched', /^No usable image for 08:20–08:24 UTC \(test: withheld after audit\)/.test(p.cap) && !p.img && !reqs.some(r => /ci131-0820/.test(r)), p.cap);
+    ok('R4 the table lists it as withheld', /withheld: test: withheld after audit/.test(await page.textContent('#su-table'))); await ctx.close();
+    for (const [nm, mut] of [['withheld still carrying an asset', J => { J.windows[5].state = 'withheld'; J.windows[5].reason = 'x'; }],
+      ['shown without its sha256', J => { delete J.windows[5].sha256; }], ['withheld with an empty reason', J => { const v = J.windows[5]; delete v.path; delete v.bytes; delete v.sha256; v.state = 'withheld'; v.reason = ''; }]]) {
+      const J = JSON.parse(IDX_RAW); mut(J); ({ ctx, page } = await withIndex(J)); await solarReady(page); await page.click('#su-open');
+      await page.waitForFunction(() => window.__sgSuviState && __sgSuviState.st === 'failed');
+      ok(`R4 malformed mixed entry refused: ${nm}`, /expected shape/.test((await parts(page)).status)); await ctx.close();
+    }
+  });
+
+  await T('R5 one retry per attempt', async () => {
+    let { ctx, page, F, reqs } = await fresh(); await solarReady(page); F.net['index-R1.json'] = 1; F.net['ci131-1004'] = 1;
+    await page.click('#su-open'); await page.waitForFunction(() => window.__sgSuviState && __sgSuviState.st === 'failed');
+    let s = await st(page); ok('R5 network failures at the index and the first frame of one opening: one retry, then failed', s.retries === 1 && reqs.filter(r => /index-R1/.test(r)).length === 2 && reqs.filter(r => /ci131-1004/.test(r)).length === 1, { s, r: reqs.filter(r => /suvi\//.test(r)) });
+    await page.click('#su-open'); await showing(page, 31); ok('R5 Try again works', (await parts(page)).img);
+    F.net['ci131-1008'] = 1; await keyTo(page, 130); await showing(page, 32); s = await st(page);
+    ok('R5 a new frame attempt has its own single retry (counter reset by Try again; this attempt retried once and showed)', s.retries === 1 && (await parts(page)).img); await ctx.close();
+    for (const [nm, set, re] of [['size', F2 => { F2.body['ci131-1004'] = b => Buffer.concat([b, Buffer.from([0])]); }, /larger than expected/],
+      ['hash', F2 => { F2.body['ci131-1004'] = b => { const c = Buffer.from(b); c[600] ^= 1; return c; }; }, /fingerprint/]]) {
+      ({ ctx, page, F } = await fresh()); await solarReady(page); set(F); await page.click('#su-open'); await page.waitForFunction(() => window.__sgSuviState && __sgSuviState.st === 'failed');
+      ok(`R5 no retry on ${nm}`, (await st(page)).retries === 0 && re.test((await parts(page)).status)); await ctx.close();
+    }
+    const junk = Buffer.from('RIFF0000WEBPnot an image at all'), J = JSON.parse(IDX_RAW); J.windows[31].bytes = junk.length; J.windows[31].sha256 = sha256(junk);
+    ({ ctx, page, F } = await withIndex(J)); await solarReady(page); F.body['ci131-1004'] = () => junk;
+    await page.click('#su-open'); await page.waitForFunction(() => window.__sgSuviState && __sgSuviState.st === 'failed');
+    ok('R5 no retry on a decode error; nothing held', (await st(page)).retries === 0 && (await st(page)).dec === 0, await st(page)); await ctx.close();
   });
 
   await browser.close();

@@ -11,7 +11,8 @@ const PIN = ["index-R1.json", 25569, "69073b8a1cbafed1b853c5c467b1b29f1ae8a0e7f6
 /* END BUILDER DATA */
 const DIR = 'assets/signals/suvi/', LIMIT = 20000, SETTLE = 150, N = 240, NW = 60, PATH_RE = /^frames\/ci131-(\d{4})\.webp$/;
 const btn = $('su-open'), status = $('su-status'), view = $('su-view');
-const S = { st: 'idle', tok: 0, pg: -1, k: -1, ctl: null, I: null, t0: 0, tm: 0, sl: 0, left: false, on: false, decoded: 0, retries: 0, why: '' };
+const S = { st: 'idle', tok: 0, pg: -1, k: -1, ctl: null, I: null, t0: 0, tm: 0, sl: 0, h0: '', on: false, decoded: 0, retries: 0, ra: 0, why: '', dp: null };
+const away = () => !!location.hash && location.hash !== '#solar' && location.hash !== S.h0;   // left the section since the press (read now, not from events)
 window.__sgSuviState = Object.freeze({ get st() { return S.st; }, get k() { return S.k; }, get decoded() { return S.decoded; }, get on() { return S.on; },
   get retries() { return S.retries; }, get why() { return S.why; }, get index() { return !!S.I; } });
 const p2 = n => String(n).padStart(2, '0');
@@ -33,11 +34,13 @@ function checkIndex(I) {
   const ok = I && I.schema === 'me-signals-suvi-index-1' && I.source && I.source.doi === '10.25921/D60Q-G238' && I.source.version === '1-0-2'
     && I.transform && Number.isFinite(I.transform.L) && Number.isFinite(I.transform.H) && I.transform.H > I.transform.L
     && Array.isArray(I.windows) && I.windows.length === NW && I.windows.every((w, j) => {
-      const m = w && typeof w.path === 'string' && PATH_RE.exec(w.path), st = w && w.start;
-      return m && w.k === j && st === hm(4 * j) && m[1] === st.replace(':', '') && Number.isInteger(w.bytes) && w.bytes >= 1 && w.bytes <= 70000
-        && /^[0-9a-f]{64}$/.test(w.sha256) && w.w === 640 && w.h === 640 && ['shown', 'degraded', 'withheld'].includes(w.state)
-        && (w.state !== 'withheld' || (typeof w.reason === 'string' && w.reason.length > 0))
-        && w.counts && [w.counts.aperture, w.counts.low, w.counts.high].every(Number.isInteger) && w.header && typeof w.header['DATE-OBS'] === 'string' && typeof w.header['DATE-END'] === 'string'
+      const st = w && w.start, base = w && w.k === j && st === hm(4 * j);
+      if (!base) return false;
+      if (w.state === 'withheld') { if (typeof w.reason !== 'string' || !w.reason || ['path', 'bytes', 'sha256'].some(f => f in w)) return false; }
+      else { const m = ['shown', 'degraded'].includes(w.state) && typeof w.path === 'string' && PATH_RE.exec(w.path);
+        if (!(m && m[1] === st.replace(':', '') && Number.isInteger(w.bytes) && w.bytes >= 1 && w.bytes <= 70000
+          && /^[0-9a-f]{64}$/.test(w.sha256) && w.w === 640 && w.h === 640)) return false; }
+      return w.counts && [w.counts.aperture, w.counts.low, w.counts.high].every(Number.isInteger) && w.header && typeof w.header['DATE-OBS'] === 'string' && typeof w.header['DATE-END'] === 'string'
         && w.header['DATE-BEG'] === `2025-11-11T${st}:00.000` && w.header['DATE-OBS'].startsWith(`2025-11-11T${st}`); });
   if (!ok) throw err('the image index does not have the expected shape');
   return I;
@@ -109,19 +112,25 @@ function onParent(type, n) {
 function move(k, i, t0) {   // another window: hide the image at once, then load after a short settle
   if ($('su-box')) setParts(null, `Loading the image for ${win(k)} UTC…`, `X-ray minute ${hm(i)} (image loading)`);
   if (!S.I) { S.k = k; return; }   // the index load in flight picks up the current window at its end
-  abort(); S.k = k; S.t0 = t0; S.st = 'pending';
+  abort(); S.k = k; S.t0 = t0; S.st = 'pending'; S.ra = 1;
   const tok = S.tok; S.sl = setTimeout(() => frame(tok), SETTLE);
 }
 async function getRetry(url, ctl, tok, cap, exact) {
   const left = () => LIMIT - (performance.now() - S.t0);
   const get = async () => { const r = await fetch(url, { signal: ctl.signal }); if (!r.ok) throw err(`HTTP ${r.status}`); return readCapped(r, cap, exact); };
   try { return await get(); } catch (e) {
-    if (!(e instanceof TypeError) || tok !== S.tok || left() < 0) throw e; S.retries++; return get(); }
+    if (!(e instanceof TypeError) || tok !== S.tok || left() < 0 || S.ra < 1) throw e; S.ra--; S.retries++; return get(); }   // one retry per attempt
 }
 function arm(tok) { clearTimeout(S.tm); S.tm = setTimeout(() => failed(tok, 'it took longer than 20 seconds'), Math.max(0, LIMIT - (performance.now() - S.t0))); }
 const late = () => performance.now() - S.t0 >= LIMIT;
+async function decode(buf, tok) {   // one decode at a time; counted before the await; a superseded result is closed by its owner
+  while (S.dp) { await S.dp.catch(() => {}); if (tok !== S.tok) return null; if (late()) throw err('it took longer than 20 seconds'); }
+  S.decoded++; const p = createImageBitmap(new Blob([buf], { type: 'image/webp' })); S.dp = p;
+  try { return await p; } catch (e) { S.decoded--; throw e; } finally { if (S.dp === p) S.dp = null; }
+}
 async function frame(tok) {
   if (tok !== S.tok) return;
+  if (away() || document.visibilityState !== 'visible') { S.st = 'pending'; return; }   // read the current section before starting work
   const k = S.k, w = S.I.windows[k], ctl = new AbortController(); S.ctl = ctl; arm(tok);
   if (w.state === 'withheld') { clearTimeout(S.tm); S.ctl = null; S.st = 'showing'; setParts(null, `No usable image for ${win(k)} UTC (${w.reason}).`, minText(sel(), w), `No usable image for ${win(k)} UTC.`); return; }
   let bmp = null;
@@ -130,14 +139,14 @@ async function frame(tok) {
     if (late()) throw err('it took longer than 20 seconds'); if (!alive(tok)) return;
     if (await hex(buf) !== w.sha256) throw err('the image does not match its fingerprint');
     if (late()) throw err('it took longer than 20 seconds'); if (!alive(tok)) return;
-    bmp = await createImageBitmap(new Blob([buf], { type: 'image/webp' })); S.decoded++;
+    bmp = await decode(buf, tok); if (!bmp) return;
     if (bmp.width !== 640 || bmp.height !== 640) throw err('the image has the wrong size');
-    if (late()) throw err('it took longer than 20 seconds');
-    if (!alive(tok)) return;
-    if (document.visibilityState !== 'visible' || S.left) { S.st = 'pending'; return; }
     const c = document.createElement('canvas'); c.width = c.height = 640; c.setAttribute('role', 'img');
     c.setAttribute('aria-label', `GOES-18 SUVI 131 Å image of the Sun, window ${win(k)} UTC (illustrative)`);
     c.getContext('2d').drawImage(bmp, 0, 0);
+    if (late()) throw err('it took longer than 20 seconds');   // checked after preparation, immediately before the commit
+    if (!alive(tok)) return;
+    if (document.visibilityState !== 'visible' || away()) { S.st = 'pending'; return; }
     clearTimeout(S.tm); S.ctl = null; S.st = 'showing'; S.why = '';
     setParts(c, capText(w), minText(sel(), w), `Showing the image for ${win(k)} UTC.`);   // commit
     status.textContent = 'Showing the Sun’s image for the selected X-ray minute. Move the X-ray cursor to change it.';
@@ -147,12 +156,13 @@ async function frame(tok) {
     failed(tok, e.name === 'AbortError' ? 'it took longer than 20 seconds' : e.message || 'the image could not be shown');
   } finally { if (bmp) { bmp.close(); S.decoded--; } }
 }
-async function open(t0) {
+async function open(t0, h0) {
   const n = B.snapshot(); if (n.state !== 'ready' || S.st === 'loading') return;
-  abort(); S.t0 = t0; S.pg = n.generation; S.k = Math.floor(n.sel / 4); S.left = false; S.retries = 0; S.why = '';
+  abort(); S.t0 = t0; S.pg = n.generation; S.k = Math.floor(n.sel / 4); S.h0 = typeof h0 === 'string' ? h0 : location.hash; S.retries = 0; S.ra = 1; S.why = '';
   if (!S.on) { B.on(onParent); S.on = true; }
   shell(); btn.disabled = true; status.textContent = 'Loading the image index and one image…';
   setParts(null, `Loading the image for ${win(S.k)} UTC…`, `X-ray minute ${hm(n.sel)} (image loading)`);
+  if (away()) { S.st = 'pending'; status.textContent = 'Paused: you moved to another section. It loads when you come back to this one.'; return; }
   if (S.I) { S.st = 'pending'; return frame(S.tok); }
   S.st = 'loading'; const tok = S.tok, ctl = new AbortController(); S.ctl = ctl; arm(tok);
   try {
@@ -171,7 +181,7 @@ async function open(t0) {
 function resume() {   // back on the page or the section: re-request the current window if §10 is unchanged
   if (S.st !== 'pending') return; const n = B.snapshot();
   if (n.state !== 'ready' || n.generation !== S.pg) return toIdle();
-  if (!S.I) { S.st = 'failed'; return open(performance.now()); }
+  if (!S.I) { S.st = 'failed'; return open(performance.now(), S.h0); }
   move(Math.floor(n.sel / 4), n.sel, performance.now());
 }
 document.addEventListener('visibilitychange', () => {
@@ -179,10 +189,9 @@ document.addEventListener('visibilitychange', () => {
   else resume();
 });
 addEventListener('hashchange', () => {
-  const away = location.hash && location.hash !== '#solar';
-  if (away) { S.left = true; if (S.ctl || S.sl) { abort(); if (S.st === 'loading' || S.st === 'pending') S.st = 'pending'; } }
-  else { S.left = false; resume(); }
+  if (away()) { if (S.ctl || S.sl || S.st === 'loading') { abort(); if (S.st === 'loading' || S.st === 'pending') S.st = 'pending'; } }
+  else resume();
 });
 addEventListener('pagehide', () => { if (S.st !== 'idle') toIdle('Released when you left the page. Nothing is loaded; open it again to reload.'); });
-window.__sgSuvi = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); } });
+window.__sgSuvi = Object.freeze({ open: (t0, h0) => { open(typeof t0 === 'number' ? t0 : performance.now(), h0); } });
 })();

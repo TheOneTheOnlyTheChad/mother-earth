@@ -34,7 +34,7 @@ window.__sgSolarState = Object.freeze({ get state() { return S.state; }, get why
 const btn = $('sx-open'), status = $('sx-status'), view = $('sx-view');
 const LS = new Set(), snap = () => { const r = S.state === 'ready', F = Object.freeze; return F({ generation: S.gen, state: S.state, sel: r ? S.sel : null,
   minute_start_utc: r ? new Date(T0 + S.sel * 6e4).toISOString() : null, n: r ? N : 0, source: r ? F({ id: CARD[0][1], sha256: PINS.data[2] }) : null }); };
-const notify = t => { const n = snap(); LS.forEach(f => { try { f(t, n); } catch (e) {} }); }; 
+const notify = t => { const n = snap(); LS.forEach(f => { try { f(t, n); } catch (e) {} }); };
 const p2 = n => String(n).padStart(2, '0');
 const hm = (i, off = 0) => { const d = new Date(T0 + i * 60000 + off * 3600000); return `${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}`; };
 const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
