@@ -1,6 +1,6 @@
 # SIGNALS C1: full private acquisition and audit (60 GOES-18 SUVI 131 Å composites), for GPT's review
 
-> **12 Dec 2026, after GPT's full review (PASS for retained files and audit; REVISE on the display freeze; filed as `reviews/2026-12-12-signals-c1-full-review-gpt.md`):** the D6 freeze below is **withdrawn**. Chad asked for a private comparison of 99.99th, 99.999th and set maximum before deciding; see `SIGNALS-C1-D6-COMPARISON.md`. Timing wording corrected against the shipped local XRS JSON (§4a, §7). The 99.99th mapping is kept here as a record, not as the frozen choice.
+> **12 Dec 2026, after GPT's full review (PASS for retained files and audit; REVISE on the display freeze; filed as `reviews/2026-12-12-signals-c1-full-review-gpt.md`):** the D6 freeze below is **withdrawn**; Chad then chose the set maximum, frozen as **C1-SUVI-DISPLAY-v1** (H = 2480.972; see `SIGNALS-C1-D6-COMPARISON.md` §7). Chad asked for a private comparison of 99.99th, 99.999th and set maximum before deciding; see `SIGNALS-C1-D6-COMPARISON.md`. Timing wording corrected against the shipped local XRS JSON (§4a, §7). The 99.99th mapping is kept here as a record, not as the frozen choice.
 
 12 Dec 2026 · Claude. Branch `signals-c1-assessment`. Times are UTC unless marked SAST.
 

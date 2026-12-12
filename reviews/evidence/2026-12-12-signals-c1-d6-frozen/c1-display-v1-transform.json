@@ -1,0 +1,19 @@
+{
+ "version": "C1-SUVI-DISPLAY-v1",
+ "frozen": "2026-12-12",
+ "decided_by": "Chad, 12 Dec 2026: \"set maximum\"",
+ "policy": "D6 revised: one fixed global mapping for all 60 frames; upper bound = set maximum of valid aggregated aperture pixels; no top clipping by design",
+ "accepted": 60,
+ "withheld": [],
+ "population": 8572080,
+ "L": 0.014231356270611286,
+ "L_definition": "1st percentile, numpy linear",
+ "H": 2480.9722595214844,
+ "H_definition": "maximum valid aggregated aperture value over the accepted set",
+ "source_hdu": "HDU 1 COMPRESSED_IMAGE, float32 1280x1280; HDU 0 empty; HDU 2 source table, 3 rows; fail on any other layout",
+ "transform": "valid=finite & >0; 2x2 mean of valid; aperture r = 1.10*DIAM_SUN/2 native px about CRPIX (keeps near-limb corona); t=(log10 x - log10 L)/(log10 H - log10 L) clipped to [0,1]; 8-bit floor(255t+0.5); invalid and outside aperture = 0; rows flipped north-up; 640x640 PNG",
+ "not_applied": "no sharpening, denoising, local contrast, colour, midtone stretch or per-frame balancing",
+ "clipping": "top: 0 pixels above H in every frame (the single set-maximum pixel at 10:04 maps to 255); low: valid < L as disclosed per frame in c1-d6-clipping-three-mappings.csv",
+ "caveats": "illustrative display only; NOAA's post-21-May-2025 L2 units/compositing warning applies; the maximum is an observed value, not a calibrated physical maximum; log compression, aggregation, 8-bit rounding and the low cut still apply; zero top clipping is not lossless",
+ "supersedes": "99.99th-percentile mapping (H=110.223), withdrawn 12 Dec"
+}

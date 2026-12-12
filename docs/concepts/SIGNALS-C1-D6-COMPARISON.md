@@ -1,5 +1,7 @@
 # SIGNALS C1: D6 display comparison (99.99th, 99.999th, set maximum), for Chad's decision
 
+> **Decided 12 Dec 2026: Chad chose "set maximum".** Frozen as **C1-SUVI-DISPLAY-v1**: L = 0.014231356270611286, H = 2480.9722595214844, with everything else as in §1 (`reviews/evidence/2026-12-12-signals-c1-d6-frozen/c1-display-v1-transform.json`). Re-audit on v1 is in §7.
+
 12 Dec 2026 · Claude. Branch `signals-c1-assessment`.
 
 - **Private and public:** every image is **PRIVATE on Chad's Mac**; this document holds numbers only.
@@ -93,3 +95,23 @@ GPT's full review is filed unchanged:
 - **No further SUVI download:** GPT's review covers retaining the complete acquisition.
 - **Unchanged:** all other SIGNALS items. Unified Workspace stays parked. The C4 pins stay in force; no served file changed.
 - **Workspace copies:** the staged FITS and renders are deleted after this commit.
+
+## 7. Re-audit of all 60 frames on C1-SUVI-DISPLAY-v1 (12 Dec 2026)
+- **Frames:** all 60 rendered on v1, each 640 × 640, uint8.
+  - Their PNG sha256 are in `reviews/evidence/2026-12-12-signals-c1-d6-frozen/c1-display-v1-frames-png-sha256.txt`.
+  - The images themselves are private on the Mac (`d6-comparison/frames_max/`).
+- **Top clipping:** none. One pixel in the whole set reaches 255: the set-maximum pixel itself, at 10:04.
+- **Peak display levels:** 10:00 → 193, 10:04 → 255, 10:08 → 240, 10:12 → 237, 10:16 → 237, 10:20 → 229.
+- **Inspected:** four full-disk sheets covering all 60 frames (private, `reaudit-v1/`) and the all-60 region-crop sheet on v1.
+- **Sequence:** as in the full results.
+  - The 08:08–08:16 compact brightening is visible.
+  - The first clearly bright main-event kernel is at 10:00.
+  - The core keeps internal gradation at 10:04–10:20, and the loop arcade fades to 11:56.
+  - Quiet Sun, coronal holes, limb and near-limb corona are legible at display scale in every frame.
+- **Artefacts:** none seen. No seams, block edges, doubled features, missing blocks or jumps, and no frame needs withholding.
+- **Limits, unchanged:**
+  - the display is illustrative;
+  - no radiometry, HDR-weighting correctness or effective-resolution claim;
+  - the streaks' cause is not established;
+  - NOAA's calibration warning applies.
+- **Next:** GPT's focused review of v1 and this re-audit. A build still needs Chad's separate go, with D4 and the XRS byte-identity gate still open.
