@@ -1,6 +1,6 @@
 # SIGNALS C5 (§6 second station): assessment and bounded proposal
 
-**Rev 2, 12 Dec 2026** · Claude · **docs only, for GPT's focused recheck.** Branch `signals-c5-assessment` from main `9cb17b1bd8ba563cc15d6936be70e4741d397068`. **Nothing was downloaded**: no waveform, no response file, no build, no provider contact, no account use, no deployment. Rev 2 uses no new source reading or metadata request; it works only from rev 1's evidence, GPT's review and the existing §6 code. C1 is untouched and stays protected. Times are SAST unless marked UTC (science times are UTC; SAST = UTC + 2).
+**Rev 2.1, 12 Dec 2026** · Claude · **docs only, for GPT's narrow R5 closure check.** Branch `signals-c5-assessment` from main `9cb17b1bd8ba563cc15d6936be70e4741d397068`. **Nothing was downloaded**: no waveform, no response file, no build, no provider contact, no account use, no deployment. Rev 2 uses no new source reading or metadata request; it works only from rev 1's evidence, GPT's review and the existing §6 code. C1 is untouched and stays protected. Times are SAST unless marked UTC (science times are UTC; SAST = UTC + 2).
 
 **Chad's go (12 Dec 2026, his own words):** "go ahead with the bounded docs-only C5 assessment, on its own branch from current main `9cb17b1`. Assess one additional seismic station for the §6 Türkiye M7.8 example, showing how the same earthquake arrives at different stations at different times. Establish: a suitable station, channel and matching time window; waveform availability, quality, instrument-response provenance and reuse terms; the actual EarthScope access requirements, using my existing free account if needed; an exact proposed download list, with sizes and total bytes; the processing and comparison design, distinguishing observed arrivals from predicted ones; proposed payload budgets and focused acceptance checks. Preserve the existing EarthScope access decision; don't reopen the account-versus-wait question. Return the assessment for GPT review, then my separate acquisition go. No waveform or response-file downloads, build, provider contact or deployment yet. Keep C1 protected and unchanged, and carry all other SIGNALS items and decisions."
 
@@ -8,6 +8,13 @@
 - Filed unchanged as `reviews/2026-12-12-signals-c5-assessment-review-gpt.md`: 10,943 B, sha256 `014213fbbb904ebaaef46a771c8b9e1229f57387f52e831565e7c5ece7204993`, equal to the original in GPT's folder.
 - Its evidence zip is filed unchanged in `reviews/evidence/2026-12-12-signals-c5-assessment-review-gpt/`: 35,978 B, sha256 `02e5adfd43eafd2ce09c584169547bd513ce3007977313f0fd05dadf690d9ab6`, whose internal SHA256SUMS pass.
 - **Verdict: REVISE the assessment; MBAR and the scientific direction supported.**
+
+**GPT's focused recheck of rev 2 (`f540d28e`):**
+- Filed unchanged as `reviews/2026-12-12-signals-c5-assessment-r2-recheck-gpt.md`: 6,528 B, sha256 `43bc58fb1752e1682008991b0c0a30751180baa6ba07bbb4df137bc18679bd32`.
+- Its evidence zip is filed unchanged in `reviews/evidence/2026-12-12-signals-c5-assessment-r2-recheck-gpt/`: 24,298 B, sha256 `8c6b97bafddff368ac935a7d99e8f3e528f178b9d5bc4b19e24f6f2f7419165e`, whose internal SHA256SUMS pass.
+- **Verdict: R1–R4 closed; R5 narrow REVISE** (write ahead; a missing receipt means an unknown outcome). Rev 2.1 changes only §5 steps 3–6 for that.
+- Chad's batched-save request is folded into the same steps (step 4), and is flagged for GPT's closure check.
+- Also applied: GPT's two non-blocking notes ("pre-arrival" in §2.4; retry traffic outside the four-request count in §9).
 
 **Chad relayed (12 Dec):** "Chad supports the recommendations subject to these corrections. Return rev 2 for focused recheck. No waveform/response downloads or build yet; acquisition still needs his separate go. Keep C1 unchanged."
 
@@ -100,7 +107,7 @@ The full table, with all 125 channels, is in the evidence file `c5-candidate-dis
 - **Displayed hour:** 01:15–02:15 UTC, the same as §6. The exact first displayed sample is defined in §8.1.
 - **Acquisition:** padded **01:05:00–02:25:00 UTC** request (80 min), the §6 practice. The 5 % Hann taper is 240 s each end, entirely outside the displayed hour. The trace is corrected first, then cropped by sample time.
 - **What the hour holds at MBAR (predictions, iasp91):**
-  - 6.5 min of pre-event record (01:18:00–01:24:30, outside the taper);
+  - 6.5 min of pre-arrival record (01:18:00–01:24:30, after the origin at 01:17:34.342 but before predicted P; outside the taper);
   - **mainshock P 01:24:53.28**, PP 01:26:20.5, PcP 01:27:08.0, **S 01:30:47.06**, SS 01:33:31.4;
   - surface-wave group times 01:33:37 (4.4 km/s), 01:35:40 (3.9 km/s) and **01:41:06 (3.0 km/s)**.
 - **The sequence mixes in earlier than at SUR.** In the retained USGS M ≥ 5 list, predicted P at MBAR falls at:
@@ -167,21 +174,28 @@ The full table, with all 125 channels, is in the evidence file `c5-candidate-dis
 2. **Route.** Open a new tab in **Chad's Chrome through the extension**, on `https://service.earthscope.org/fdsnws/dataselect/1/` (a documentation page, not a query).
    - Each request is a `fetch()` from that origin with `cache: "no-store"`, run by a page script.
    - The browser pane is not used for acquisition, because it cannot save files (C4 record).
-3. **One request at a time.** For each request, the page script:
-   - records the start time from the page clock, the HTTP status, `Content-Type`, `Content-Length` if sent, `Date`, `Retry-After` if sent, and the service version (`/version`, read once beforehand);
-   - **reads the body as a stream and counts bytes**. If the count passes the ceiling it cancels the reader, discards everything, records "over ceiling" and saves nothing;
-   - otherwise computes sha256 in the page;
-   - writes a **receipt** (`window.__c5receipts[n]`, with state `started` → `complete` or `refused` or `over-ceiling` or `error`);
-   - then offers the bytes as one named download (`c5-1-II.MBAR.00.BHZ.2023-02-06T010500-022500.mseed`, `c5-2-II.MBAR.00.BHZ.2023-02-06.response.xml`, `c5-3-…repeat.mseed`). Chrome holds the save until **Chad clicks Keep/Allow**.
-4. **Durable checkpoint.** After each request, and before the next, Claude copies the receipt into `_source-data/signals-seismic-c5/CHECKPOINTS.md` on the Mac, with the clock reading and the next action.
-5. **Tool timeouts.** If a tool call times out, Claude reads `window.__c5receipts` first.
-   - A receipt in `started` state is waited on or read again, **never re-issued** until its outcome is known.
-   - A missing receipt means the request was never sent.
-   - **No batch replay: #3 is the only repeat.**
+3. **Write ahead, then fetch (rev 2.1, GPT's R5 recheck).** For each request, in order:
+   - **(a) Durable checkpoint first.** Before the fetch, Claude appends an entry to `_source-data/signals-seismic-c5/CHECKPOINTS.md` on the Mac and confirms it is on disk. The entry gives the request number, the exact URL, the ceiling, the clock reading and the state **"prepared; outcome not yet known"**.
+   - **(b) `started` immediately before sending.** The page script sets `window.__c5receipts[n].state = "started"` and records the page-clock time, then invokes `fetch()` (`cache: "no-store"`).
+   - **(c) Body.** The script records the HTTP status, `Content-Type`, `Content-Length` if sent, `Date`, `Retry-After` if sent, and the service version (`/version`, read once beforehand). It **reads the body as a stream and counts bytes**. If the count passes the ceiling, it cancels the reader, discards everything and records `over-ceiling`. Otherwise it computes sha256 in the page and holds the bytes in the tab. The receipt becomes `complete`, `refused`, `over-ceiling` or `error`.
+   - **(d) Durable checkpoint after.** Claude reads the receipt and appends the outcome to `CHECKPOINTS.md` (state, status, bytes, sha256, clock reading), and confirms it on disk. **Only then is the next request prepared.**
+4. **Saving: one batch, with Chad at the Mac (Chad's request, 12 Dec).**
+   - After #1, #2 and #3 are all `complete` and checkpointed, and #3's sha256 equals #1's, the page offers the three files together as named downloads: `c5-1-II.MBAR.00.BHZ.2023-02-06T010500-022500.mseed`, `c5-2-II.MBAR.00.BHZ.2023-02-06.response.xml` and `c5-3-II.MBAR.00.BHZ.2023-02-06T010500-022500-repeat.mseed`.
+   - Chad then gives Chrome's **"Allow multiple downloads"** (and Keep, if asked) once for the batch.
+   - **The fetches stay one at a time; only the saves are batched.**
+   - **If the batch is not wanted, or the multiple-downloads prompt is refused:** each file is offered on its own and kept by Chad.
+   - **If the tab is lost before saving:** the recorded hashes show the fetches completed but the bytes were not kept. That is a **known outcome**. It is reported to Chad; any re-fetch needs his explicit go and is recorded as a separate, new request. Nothing is fetched again automatically.
+5. **Tool timeouts and lost state: missing means unknown.** After a tool timeout, or if the receipt or tab is lost, Claude inspects all four:
+   - the original tab and its receipt;
+   - Chrome's download state;
+   - the Mac files (Downloads and `_source-data/signals-seismic-c5/`);
+   - the durable checkpoint.
+   - **A missing or lost receipt means the outcome is unknown, not "never sent".** Claude does **not** reissue the request automatically.
+   - If completion cannot be established from those four, Claude stops and reports the uncertainty to Chad. Any replacement request needs his explicit go, gets its own checkpoint entry, and is recorded as a separate request. **Request #3 remains the only planned repeat.**
 6. **Retention.**
-   - Each kept file in Downloads is hashed on the Mac; it must equal the page hash.
-   - Then it is copied to the private `~/Documents/Mother Earth/_source-data/signals-seismic-c5/`, outside Git, with `SHA256SUMS` and `fetch-log.json`, and byte-compared. The copy in Downloads is then deleted (delete grant already in force this session).
-   - #3 must be byte-identical to #1; it is kept as evidence of the repeat, not as a second source.
+   - Each kept file in Downloads is hashed on the Mac and must equal the checkpointed page hash.
+   - It is then copied to the private `~/Documents/Mother Earth/_source-data/signals-seismic-c5/`, outside Git, with `SHA256SUMS` and `fetch-log.json`, and byte-compared. The copy in Downloads is then deleted (delete grant in force for this session; re-checked in a later session).
+   - #3 is kept as evidence of the repeat, not as a second source.
 7. **Refusals and quotas:**
    - **429** (quota or rate): record the body's limited user or IP, the request ID and `Retry-After`; stop; do not retry before Retry-After has elapsed; tell Chad.
      - **Never switch identity, route, network or VPN to get past a quota.**
@@ -338,7 +352,7 @@ The full table, with all 125 channels, is in the evidence file `c5-candidate-dis
 | MBAR envelope | 28,800 B exactly | 3,600 × 2 × 4 B |
 | SUR envelope (re-fetched, pinned) | 28,800 B exactly | existing file |
 | Comparison JSON | ≤ 6,000 B | estimate |
-| **Every comparison open** | **exactly 4 requests, ≤ 78,800 B** (components sum to ≤ 77,600 B) | R1 |
+| **Every comparison open** | **exactly 4 requests, ≤ 78,800 B** (components sum to ≤ 77,600 B), for a normal successful load; traffic from a permitted network retry is recorded separately in fault tests | R1; GPT's R2 recheck note |
 | Deadline | **one absolute 20 s from click to final reveal**; 15 s fast-connection target | R2 |
 | `signals.html` growth | ≤ 2,500 B | button, loader and SRI pin |
 | `sources.html` growth | ≤ 4,000 B | credit and files paragraph |
@@ -431,6 +445,14 @@ GPT's review and evidence: `reviews/2026-12-12-signals-c5-assessment-review-gpt.
 **Reproduce:** with ObsPy 1.5.2, compute great-circle distance (`gps2dist_azimuth`) and `TauPyModel('iasp91').get_travel_times(10, Δ, …)` from the origin above. Add the times to 01:17:34.342 UTC, and compare with the CSVs.
 
 ## Revisions
+- Rev 2.1, 12 Dec 2026: GPT's focused recheck of rev 2 filed unchanged (R1–R4 closed; R5 narrow). §5 steps 3–6 rewritten:
+  - a durable Mac checkpoint is written before each fetch;
+  - `started` is set immediately before `fetch()`;
+  - the outcome is checkpointed before the next request;
+  - a missing or lost receipt means an unknown outcome, with no automatic reissue (stop and report; a replacement needs Chad's go);
+  - Chad's batched save (fetches one at a time, the three saves offered together after all are complete, with a per-file fallback).
+
+  GPT's notes applied: "pre-arrival" wording; retry traffic recorded separately from the four-request budget. Nothing else changed.
 - Rev 2, 12 Dec 2026: GPT's review of rev 1 (REVISE, R1–R5) filed unchanged.
   - R1: independent pinned SUR-envelope fetch; every open 4 requests ≤ 78,800 B; button "about 0.08 MB"; §6 module and first-open assets unchanged.
   - R2: one absolute 20 s deadline through final reveal, one whole-attempt network retry inside it, atomic commit, cancellation and stale controls.

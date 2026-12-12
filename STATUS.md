@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 12 Dec 2026
 
+## 12 Dec, 15:59 SAST (clock reading at commit) — **SIGNALS C5 assessment rev 2.1** (narrow R5 amendment; docs only)
+- **GPT's focused recheck of rev 2** (`f540d28e`): R1–R4 closed; R5 narrow REVISE. Filed unchanged: `reviews/2026-12-12-signals-c5-assessment-r2-recheck-gpt.md` (6,528 B, sha256 `43bc58fb1752e1682008991b0c0a30751180baa6ba07bbb4df137bc18679bd32`) and evidence zip (24,298 B, `8c6b97bafddff368ac935a7d99e8f3e528f178b9d5bc4b19e24f6f2f7419165e`; internal SHA256SUMS pass).
+- **Chad (12 Dec):** file the recheck, amend that paragraph, return the exact head; no downloads or build; asked whether acquisition starts downloads and for the saves to be lined up so he can allow them at once.
+- **Rev 2.1:** §5 steps 3–6 only. A durable Mac checkpoint ("prepared; outcome not yet known") is written before each fetch; `started` is set immediately before `fetch()`; the outcome is checkpointed before the next request. A missing or lost receipt means an unknown outcome: inspect the tab, Chrome downloads, Mac files and checkpoint, never reissue automatically, stop and report. Batched save per Chad: fetches stay one at a time; the three files are offered together once all are complete, with a per-file fallback. GPT's two non-blocking notes applied.
+- **Not done:** no download, build or contact. C1 untouched.
+
 ## 12 Dec, 15:40–15:45 SAST (clock readings; work began shortly before 15:40) — **SIGNALS C5 assessment rev 2** (GPT REVISE R1–R5 addressed; docs only; branch `signals-c5-assessment`)
 - **GPT's review of rev 1** (`963b762c`): REVISE; MBAR and the scientific direction supported. Filed unchanged: `reviews/2026-12-12-signals-c5-assessment-review-gpt.md` (10,943 B, sha256 `014213fbbb904ebaaef46a771c8b9e1229f57387f52e831565e7c5ece7204993`) and evidence zip (35,978 B, `02e5adfd43eafd2ce09c584169547bd513ce3007977313f0fd05dadf690d9ab6`, internal SHA256SUMS pass), both equal to GPT's originals.
 - **Chad (12 Dec):** supports the recommendations subject to the corrections; rev 2 for focused recheck; no downloads or build; acquisition needs his separate go; C1 unchanged.

@@ -1,5 +1,7 @@
 # SIGNALS programme checklist (compact current view)
 
+**Rev 170, 12 Dec 2026 — compact current view.** Rev 170: **C5** ☑ GPT focused recheck of rev 2 filed unchanged (R1–R4 closed; R5 narrow); ☑ rev 2.1 (§5 write-ahead checkpoints, missing receipt = unknown outcome, batched save); ☐ GPT R5 closure; ☐ Chad's D1–D9; ☐ acquisition go; ☐ preview; ☐ RC; ☐ Approve. Nothing downloaded. C1 unchanged.
+
 **Rev 169, 12 Dec 2026 — compact current view.** Rev 169: **C5** ☑ GPT review of rev 1 (REVISE R1–R5) filed unchanged; ☑ assessment rev 2 (R1 independent SUR fetch, 4 requests ≤ 78,800 B; R2 one 20 s deadline; R3 processing flags and timing; R4 metric wording; R5 Chrome acquisition procedure); ☐ GPT focused recheck; ☐ Chad's D1–D9; ☐ acquisition go; ☐ preview; ☐ RC; ☐ Approve. Nothing downloaded. C1 unchanged.
 
 **Rev 168, 12 Dec 2026 — compact current view.** Rev 168: **C5 selected** (Chad's go): ☑ docs-only assessment `docs/concepts/SIGNALS-C5-SECOND-STATION-ASSESSMENT.md` rev 1 (branch `signals-c5-assessment` from `9cb17b1`; station II.MBAR.00.BHZ proposed; evidence `reviews/evidence/2026-12-12-signals-c5-assessment/`); ☐ GPT review; ☐ Chad's D1–D9; ☐ acquisition go (three anonymous requests, ceiling 2,297,152 B); ☐ preview; ☐ RC; ☐ Approve. Nothing downloaded. EarthScope decision of 10 Dec unchanged; the 2 Dec notice (anonymous ≤ 1 GB/day after 15 Dec) is recorded as a correction to earlier "account needed" wording. C1 protected and unchanged; all other items carried.
