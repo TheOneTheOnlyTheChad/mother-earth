@@ -88,7 +88,7 @@ ok("6c delays from unrounded times", CMP["delays_s"]["P"] == 238.54 and CMP["del
 # 7. records-only association as predeclared
 asc = M["association_records_only"]
 ok("7 association consistent at both, recorded only", asc["sur"] == [1.09, "consistent with the event (association only)"] and asc["mbar"] == [-0.74, "consistent with the event (association only)"]
-   and asc["cross_station_s"] == [240.38, 238.54] and "trigger" not in json.dumps(CMP).lower(), asc)
+   and asc["cross_station_s"] == [240.37, 238.54] and "trigger" not in json.dumps(CMP).lower(), asc)
 
 # 8. comparison file shape and pins
 ok("8 comparison file: stations, offsets, bins, pins", [s["key"] for s in CMP["stations"]] == ["sur", "mbar"] and CMP["stations"][0]["file"][2] == S["assets"]["vel"]["sha256"]

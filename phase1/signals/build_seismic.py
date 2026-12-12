@@ -215,13 +215,15 @@ def build_compare(raw, pad, inv_sur, cha_sur, sur_vel_bytes, ev, seq):
         on = [o for o in trigger_onset(cft, ASSOC["on"], ASSOC["off"]) if o[0] >= int(ASSOC["search_from_s"] * fs)]
         if not on: return {"result": "inconclusive", "reason": "no trigger"}
         near = min(on, key=lambda o: abs(t0abs + o[0] / fs - pP)); dt = t0abs + near[0] / fs - pP
-        return {"nearest_trigger_s": round(t0abs + near[0] / fs, 3), "trigger_minus_predicted_s": round(dt, 2), "peak": round(float(cft[near[0]:max(near[1], near[0] + 1)].max()), 2),
+        return {"_t": t0abs + near[0] / fs, "nearest_trigger_s": round(t0abs + near[0] / fs, 3), "trigger_minus_predicted_s": round(dt, 2), "peak": round(float(cft[near[0]:max(near[1], near[0] + 1)].max()), 2),
                 "result": "consistent with the event (association only)" if abs(dt) <= ASSOC["rule_s"] else "inconclusive"}
     t0s = float(HOUR_START - AXIS0); t0m = float(t0 - AXIS0)
     a_s = assoc(sv[i0s:i0s + HOUR_N].astype(np.float64), FS, t0s, raw_marks["sur"]["P"]); a_m = assoc(vel, MB_FS, t0m, raw_marks["mbar"]["P"])
     cross = None
     if a_s["result"].startswith("consistent") and a_m["result"].startswith("consistent"):
-        cross = {"observed_s": round(a_s["nearest_trigger_s"] - a_m["nearest_trigger_s"], 2), "predicted_P_s": round(raw_marks["sur"]["P"] - raw_marks["mbar"]["P"], 2)}
+        # R2 (GPT preview review): subtract the full-precision trigger times, then round once (240.374998 s -> 240.37 s)
+        cross = {"observed_s": round(a_s["_t"] - a_m["_t"], 2), "predicted_P_s": round(raw_marks["sur"]["P"] - raw_marks["mbar"]["P"], 2)}
+    for a_ in (a_s, a_m): a_.pop("_t", None)
     # ---- comparison JSON (loaded by signals-seismic-compare.js)
     mbar_vel = env.tobytes()
     LAB = {"P": "P (predicted)", "S": "S (predicted)", "A": "M6.7 aftershock P (predicted)"}

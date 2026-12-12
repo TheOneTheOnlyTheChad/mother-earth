@@ -344,7 +344,7 @@ addEventListener('pagehide',()=>{stop('when you left');g++;clear();busy=false;b.
     <div class="sg-view" id="ss-view" hidden></div>
     <p class="sg-where" id="sc-intro"><b>A second station:</b> the same earthquake reached Mbarara, Uganda, about half as far from the epicentre, several minutes earlier. A separate view puts both recordings on one clock.</p>
     <div class="sg-load" id="sc-load">
-      <button type="button" id="sc-open">Compare with a second station (4 files, about 0.08 MB)</button>
+      <button type="button" id="sc-open">Compare with a second station (first use: 4 files, about 0.08 MB)</button>
       <p class="sg-status" id="sc-status" role="status" aria-live="polite">Not loaded. Nothing is fetched until you ask.</p>
     </div>
     <div class="sg-view" id="sc-view" hidden></div>
@@ -730,7 +730,7 @@ const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the comparison ('+w+'). Nothing is shown.'};
 const stop=m=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent=m};
 b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSeismicCompare){window.__sgSeismicCompare.open(t0);return}if(s)return;const k=++g;
-b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-seismic-compare.js?v=202612121800';s.integrity='sha384-iecFWsTFTfhDn7vT6TeeM/0nNauOzHxWTUT7bm8QNHG6d/OWuctsvNdqweKodVAU';
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-seismic-compare.js?v=202612122010';s.integrity='sha384-2C4WpoOgEpf7kwJXGg5dby8n8CXT/KIG/ODWC1v9tShmgTv3F8OjW+IC8z6D8XyH';
 tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgSeismicCompare)return f(k,'its code is not usable');if(performance.now()-t0>=20000)return f(k,'it took longer than 20 seconds');g++;window.__sgSeismicCompare.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});

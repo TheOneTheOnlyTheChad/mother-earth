@@ -4,6 +4,8 @@
  * the readout names one-second bins. It reads nothing from signals-seismic.js. */
 (() => {
 'use strict';
+// R1: one controller per page; a repeated or late evaluation returns before creating state, listeners or exports
+if ('__sgSeismicCompare' in window || '__sgSeismicCompareState' in window) return;
 const $ = id => document.getElementById(id);
 /* BEGIN BUILDER DATA */
 const PINS = {"files":{"sur":["sur-bhz-20230206T0115-vel-minmax-1s-R1.f32",28800,"2ed0c84342cdea12cf83cc71995605bdf1c6b205f8956d2be38304c3aea4d2ad"],"mbar":["mbar-bhz-20230206T0115-vel-minmax-1s-R1.f32",28800,"7e59c6f1d6cbdaa935d9565f9a0225bb836e41f0550b50666e3e958a3065acac"],"cmp":["mbar-bhz-20230206T0115-compare-R1.json",1601,"1b04784cfe8ca375f11104cd27e6c9dfe54e6127194cff0f37274c2133fbba96"]}};
@@ -11,9 +13,10 @@ const PINS = {"files":{"sur":["sur-bhz-20230206T0115-vel-minmax-1s-R1.f32",28800
 const DIR = 'assets/signals/seismic/', DEADLINE_MS = 20000, DUR = 3600, LATE = 'it took longer than 20 seconds';
 const NAME = { sur: 'Sutherland file', mbar: 'Mbarara file', cmp: 'comparison file' }, KEYS = ['sur', 'mbar', 'cmp'];
 const S = { state: 'idle', why: '', gen: 0, ctl: null, C: null, E: null, scale: 'shared', sel: 600, tries: 0, reqs: 0 };
-window.__sgSeismicCompareState = Object.freeze({ get state() { return S.state; }, get why() { return S.why; }, get gen() { return S.gen; }, get scale() { return S.scale; },
-  get sel() { return S.sel; }, get tries() { return S.tries; }, get reqs() { return S.reqs; } });
-const btn = $('sc-open'), status = $('sc-status'), view = $('sc-view'), LABEL = btn.textContent;
+const EXPORT = (k, v) => Object.defineProperty(window, k, { value: v, writable: false, configurable: false, enumerable: true });
+EXPORT('__sgSeismicCompareState', Object.freeze({ get state() { return S.state; }, get why() { return S.why; }, get gen() { return S.gen; }, get scale() { return S.scale; },
+  get sel() { return S.sel; }, get tries() { return S.tries; }, get reqs() { return S.reqs; } }));
+const btn = $('sc-open'), status = $('sc-status'), view = $('sc-view'), LABEL = 'Compare with a second station again (3 data files, about 0.06 MB)';   // P2: a reopen reuses this code
 const hex = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join('');
 const p2 = n => String(n).padStart(2, '0');
 const utc = (t, dp) => { const q = 10 ** dp, x = Math.round((4500 + t) * q) / q, h = Math.floor(x / 3600), m = Math.floor((x - 3600 * h) / 60);   // 4500 s = 01:15 UTC; no Date: it keeps whole ms only
@@ -177,5 +180,5 @@ function pick(s) {
 document.addEventListener('visibilitychange', () => { if (document.hidden && S.state === 'loading') close('Stopped because the page was hidden. Nothing is shown; open it again to load.'); });
 addEventListener('pagehide', () => { if (S.state === 'loading' || S.state === 'ready') close('Stopped when you left. Nothing is shown; open it again to load.'); });
 addEventListener('resize', () => { if (S.state === 'ready') draw(); });
-window.__sgSeismicCompare = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); }, close: () => close() });
+EXPORT('__sgSeismicCompare', Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); }, close: () => close() }));
 })();

@@ -11,9 +11,12 @@ const JS = rd('signals-seismic-compare.js').toString(), HTML = rd('signals.html'
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex'), sri = t => 'sha384-' + crypto.createHash('sha384').update(t).digest('base64');
 const PINS = JSON.parse(JS.match(/const PINS = (\{.*\});/)[1]).files, KEYS = ['sur', 'mbar', 'cmp'];
 const FILE = k => rd(DIR + PINS[k][0]), CMP = JSON.parse(FILE('cmp'));
-const BUDGET = { open: 78800, requests: 4, module: 18000, deadline: 20000 };   // §9 / D8: 78,800 B and 4 requests binding; module 18,000 B is proposed P1 (planning cap was 14,000; measured 17,455), Chad's decision
+const BUDGET = { open: 78800, requests: 4, module: 18000, deadline: 20000 };   // §9 / D8: 78,800 B and 4 requests binding; module 18,000 B: P1, recommended by GPT (preview review 12 Dec), Chad's decision
 const BREAKS = {
-  'eager-load': { js: [["window.__sgSeismicCompare = Object.freeze({", "setTimeout(() => open(performance.now()), 0); window.__sgSeismicCompare = Object.freeze({"]] },
+  'eager-load': { js: [["EXPORT('__sgSeismicCompare', Object.freeze({", "setTimeout(() => open(performance.now()), 0); EXPORT('__sgSeismicCompare', Object.freeze({"]] },
+  // R1 (GPT preview review): the reviewed controller, with no single-controller guard and replaceable exports
+  'controller-replaceable': { js: [["if ('__sgSeismicCompare' in window || '__sgSeismicCompareState' in window) return;", ""], ["Object.defineProperty(window, k, { value: v, writable: false, configurable: false, enumerable: true })", "(window[k] = v)"]] },
+  'no-single-guard': { js: [["if ('__sgSeismicCompare' in window || '__sgSeismicCompareState' in window) return;", ""]] },
   'parent-state-read': { js: [["const btn = $('sc-open')", "const parentState = window.__sgSeismicState && window.__sgSeismicState.state; const btn = $('sc-open')"]] },
   'sur-envelope-unpinned': { js: [["KEYS.forEach((k, i) => { if (hs[i] !== PINS.files[k][2])", "KEYS.forEach((k, i) => { if (k !== 'sur' && hs[i] !== PINS.files[k][2])"]] },
   'request-count-not-four': { js: [["return Promise.all(KEYS.map(async k => {", "fetch(DIR + PINS.files.cmp[0], { cache: 'no-cache' }); return Promise.all(KEYS.map(async k => {"]] },
@@ -56,6 +59,8 @@ ok('pins agree with SOURCE.mbar and the comparison JSON', PINS.mbar[2] === SRC.m
 ok('SUR envelope pin equals §6’s own pin', PINS.sur[2] === SRC.assets.vel.sha256);
 ok('§6 module byte-identical to main', sha256(rd('signals-seismic.js')) === sha256(git('signals-seismic.js')));
 for (const f of ['vel', 'counts', 'grid', 'data', 'audio', 'pexc']) ok(`§6 asset ${f} byte-identical to main`, sha256(rd(DIR + SRC.assets[f].file)) === sha256(git(DIR + SRC.assets[f].file)));
+{ const m = [...HTML.matchAll(/s\.src='signals-seismic-compare\.js\?v=(\d{12})';s\.integrity='([^']+)'/g)];   // the file on disk, not the restamped copy the routes serve
+  ok('page SRI for the comparison module equals the module file on disk (one loader)', m.length === 1 && m[0][2] === sri(JS) && m[0][1] !== '202612121800', m.map(x => x[1])); }
 ok('§6 loader line unchanged', HTML.includes("s.src='signals-seismic.js?v=202612081900';s.integrity='sha384-ej8hoVCUqKiSB7uIGN2stn1d1gPBOmFigCmrKm/xJLku+ufgiiqAUY9RR4V09hfe'"));
 ok('comparison module does not read §6 state', !/__sgSeismicState|__sgSeismic\./.test(jsServed));
 ok('no automatic trigger in the comparison file', !/trigger/i.test(FILE('cmp').toString()));
@@ -100,6 +105,7 @@ const shown = p => p.evaluate(() => { const v = document.getElementById('sc-view
 const sum = log => Object.values(log.bytes).reduce((x, y) => x + y, 0);
 
 (async () => {
+ok('P2 the page button describes the first use: 4 files, about 0.08 MB', HTML.includes('>Compare with a second station (first use: 4 files, about 0.08 MB)</button>'));
   // 1. nothing before the click; first open: exactly four requests within budget
   { const { b, p, log, errs } = await page();
     await p.waitForTimeout(600); ok('1a nothing fetched before the click', log.mod === 0 && Object.keys(log.a).length === 0 && log.parent === 0, log);
@@ -142,6 +148,7 @@ const sum = log => Object.values(log.bytes).reduce((x, y) => x + y, 0);
     // 6. close and reopen: the module is not fetched again; only the three files
     await p.click('#sc-close'); const s6 = await St(p);
     ok('6a close: idle, nothing shown, button back', s6.state === 'idle' && !(await shown(p)) && !(await p.isHidden('#sc-open')) && /Closed/.test(await p.textContent('#sc-status')), s6);
+    ok('6a2 P2: after Close the button describes the reopen (3 data files), not the first use', (await p.textContent('#sc-open')) === 'Compare with a second station again (3 data files, about 0.06 MB)', await p.textContent('#sc-open'));
     const before = { ...log.a }; await p.click('#sc-open'); await p.waitForFunction(() => window.__sgSeismicCompareState.state === 'ready', null, { timeout: 25000 });
     ok('6b reopen: the three pinned files again, no module refetch', log.mod === 1 && KEYS.every(k => log.a[PINS[k][0]] === before[PINS[k][0]] + 1), log);
     await b.close(); }
@@ -221,6 +228,41 @@ const sum = log => Object.values(log.bytes).reduce((x, y) => x + y, 0);
     const rdt = await p.textContent('#sc-read');
     ok('14 each station on its own t0', rdt.includes('Sutherland 01:25:00.020–01:25:01.020 UTC') && rdt.includes('Mbarara 01:25:00.500–01:25:01.500 UTC'), rdt);
     await b.close(); }
+  // 16. R1: one controller per page. A repeated or late evaluation of the module (a retired script finishing after a replacement
+  // load) must not replace the controller, add listeners, or let a retired load reveal; reopen works with one handler.
+  const HOLD = () => { window.__held = []; window.__hold = false; const d = crypto.subtle.digest.bind(crypto.subtle);
+    crypto.subtle.digest = (...a) => window.__hold ? new Promise(res => window.__held.push(() => d(...a).then(res))) : d(...a);
+    window.__release = () => { const h = window.__held.splice(0); h.forEach(f => f()); return h.length; }; };
+  const dup = (p, src) => p.evaluate(t => { const s = document.createElement('script'); s.textContent = t; document.head.appendChild(s); }, src);
+  for (const how of ['close', 'pagehide']) {
+    const { b, p, log, errs } = await page({ init: HOLD });
+    await p.evaluate(() => { window.__hold = true; }); await p.click('#sc-open');
+    await p.waitForFunction(() => window.__held.length >= 3, null, { timeout: 15000 });
+    await p.evaluate(() => { window.__c1 = window.__sgSeismicCompare; window.__s1 = window.__sgSeismicCompareState; });
+    await dup(p, jsServed);   // the late duplicate evaluation, while load A holds its hashes
+    const same = await p.evaluate(() => window.__sgSeismicCompare === window.__c1 && window.__sgSeismicCompareState === window.__s1);
+    ok(`16a ${how}: a duplicate evaluation during a load keeps the same controller and state`, same);
+    if (how === 'close') await p.evaluate(() => window.__sgSeismicCompare.close());
+    else await p.evaluate(() => dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
+    const n = await p.evaluate(() => window.__release()); await p.waitForTimeout(1500);
+    ok(`16b ${how}: the retired load never reveals after its hashes complete`, n >= 3 && (await St(p)).state === 'idle' && !(await shown(p)), [n, await St(p), await shown(p)]);
+    const before = { ...log.a }, g0 = (await St(p)).gen;
+    await p.evaluate(() => { window.__hold = false; }); await p.click('#sc-open', { timeout: 5000 }).catch(() => {}); await settle(p).catch(() => {});
+    const s1 = await St(p);
+    ok(`16c ${how}: reopen works with one controller and one handler (one generation, three files once)`, s1.state === 'ready' && await shown(p) && s1.gen === g0 + 1
+      && KEYS.every(k => log.a[PINS[k][0]] === before[PINS[k][0]] + 1) && log.mod === 1 && await p.evaluate(() => window.__sgSeismicCompare === window.__c1), [s1, g0, log.a, before]);
+    ok(`16d ${how}: no page error`, errs.length === 0, errs); await b.close(); }
+  { const { b, p, log, errs } = await page(); await p.click('#sc-open'); await settle(p);
+    await p.evaluate(() => { window.__c1 = window.__sgSeismicCompare; }); const s0 = await St(p);
+    await dup(p, jsServed);
+    const s1 = await St(p);
+    ok('16e re-evaluation when ready: same controller, still ready and shown, generation unchanged', await p.evaluate(() => window.__sgSeismicCompare === window.__c1)
+      && s1.state === 'ready' && s1.gen === s0.gen && await shown(p), [s0, s1]);
+    await p.evaluate(() => window.__sgSeismicCompare.close());
+    ok('16f after re-evaluation, Close hides the view and the state is idle', (await St(p)).state === 'idle' && !(await shown(p)));
+    await p.click('#sc-open', { timeout: 5000 }).catch(() => {}); await settle(p).catch(() => {});
+    ok('16g reopen after re-evaluation: ready, one generation more, no extra module request', (await St(p)).state === 'ready' && (await St(p)).gen === s0.gen + 2 && log.mod === 1 && await shown(p), [await St(p), log.mod]);
+    ok('16h no page error', errs.length === 0, errs); await b.close(); }
   console.log('measured: signals.html growth', htmlGrowth, 'B (cap 2,500)');
   ok('15 signals.html growth within 2,500 B', htmlGrowth <= 2500, htmlGrowth);
   { const g1 = rd('sources.html').length - git('sources.html').length, g2 = rd(DIR + 'SOURCE.json').length - git(DIR + 'SOURCE.json').length;   // bytes (§9)
