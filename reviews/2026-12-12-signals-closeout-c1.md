@@ -37,4 +37,9 @@
 - [x] `reviews/2026-12-12-signals-handover-c1-to-next.md`; opener in the close-out reply, proposing **C5** (bounded docs-only assessment of a second seismic station, own branch from current main), not started.
 
 ## 8. Results after the records commit
-(Filled in the follow-up records commit.)
+- **Records commit** `3c3d1aebe219da068422f7d99a08bcb21c5bd329` on main (commit time 13:47:04 SAST), parent `dc14c9b`: 8 paths, all records (STATUS, START-HERE, HANDOVER, PROJECT-INDEX, plan, checklist, this record, the handover); **0 of the 175 manifest paths changed**; no C1 code. Pages run 48970467914 for `3c3d1ae`: success (completed 1m9s after 13:47:08 SAST). A follow-up records commit adds this section and the PROJECT-INDEX row fix (its sha is in the reply and the next STATUS entry).
+- **Mac mirror sync (preserve-first), main only:** 8 paths (2 added, 6 updated). The 6 overwritten files were first preserved in `_sync-preserved/20261212T114721Z-c1-closeout/pre/` (1,778,605 B); all 6 equalled main `dc14c9b` (sha256), so no local edits were lost. 8/8 hash-checked equal to `3c3d1ae` after the copy. No C1 code in the mirror (`signals-suvi.js`, `docs/concepts/SIGNALS-C1-PREVIEW-BUILD.md` absent).
+- **Mac `_review`:** as §4 (24 deleted, 273,668 B; 35 retained, 213,868 B). Downloads unchanged.
+- **Container (named paths only):** 39 paths removed, 1,047,256,491 B: the six `/tmp/overview-ui-*` test exports of this thread (the overview-0d work earlier in the same session), 15 named `/tmp` scratch files, 17 private SUVI render folders under `/mnt/user-data/outputs/`, and the staged mirror copies under `/mnt/user-data/uploads/`. Disk used fell by 1,114,910,720 B. `/tmp/code-sign` present (→ `/opt/env-runner/environment-manager`). The clone and toolchain are kept; the analysis kernel's own run record (`/home/claude/results`, `/root/claude-science-work`) is left as the plugin's record. The Mac VM's scratch blob list was removed.
+- **Project:** see the reply (replaced after this commit, from the final files).
+
