@@ -4,8 +4,11 @@
  * Spec: docs/concepts/SIGNALS-OVERVIEW-PROPOSAL.md rev 2.1 (branch signals-overview-assess; GPT recheck PASS; O1–O6 per Chad).
  * Expected values are recomputed HERE from the released files (SOURCE.json, data files, section text); nothing is imported
  * from phase1/signals/build_overview.mjs or the module. Byte gates measure against the frozen integration base BASE_REF
- * (default bdcea3b, the main this branch was cut from), never against the historical radioastro 0b gate. 0g is itself a frozen
- * historical gate (bdcea3b to aed7627; phase1/signals/historical-gates.cjs); the other checks examine HEAD.
+ * (default bdcea3b, the main this branch was cut from), never against the historical radioastro 0b gate. 0g and 0d are frozen
+ * historical gates (bdcea3b to aed7627; phase1/signals/historical-gates.cjs); the other checks examine HEAD.
+ * 0d moved to the historical gates on 12 Dec 2026 (bounded overview historical-gate repair, Chad's go): measured from HEAD it also
+ * counted every later release's own signals.html markup (C2 onwards) and failed by construction. Limit 16,500 B unchanged.
+ * The current aggregate growth is still printed on the "measured:" line as information only; it is not a gate.
  * BREAK=<name>: module-* names transform the served module's ROWS/PANELS (loader SRI restamped); page-* names edit signals.html.
  * builder-* names mutate the builder in the export and regenerate its outputs there (a fault entering through the real build path).
  * The edit must apply (else exit 2) and the suite must fail.
@@ -141,7 +144,6 @@ const marksDom = p => p.evaluate(() => [...document.querySelectorAll('#ov-fig sv
     const h = fs.readFileSync(path.join(o, 'signals.html'), 'utf8'); fs.rmSync(o, { recursive: true, force: true }); return h; })() : HTML_COMMITTED;
   const sizes = { module: Buffer.byteLength(MOD_COMMITTED), growth: Buffer.byteLength(HTML_OWN) - base.html, css: Buffer.byteLength(rd('signals.css')) - base.css };
   ok(`0c module ≤ ${CAPS.module} B (cap accepted by Chad; earlier target ${TARGETS.module})`, sizes.module <= CAPS.module, sizes.module);
-  ok(`0d signals.html growth vs frozen base ≤ ${CAPS.growth} B (cap accepted by Chad; earlier target ${TARGETS.growth})`, sizes.growth > 0 && sizes.growth <= CAPS.growth, sizes.growth);
   ok('0e signals.css unchanged', sizes.css === CAPS.css, sizes.css);
   ok('0f module makes no request of its own and names no host', !/fetch\(|XMLHttpRequest|import\(|https?:\/\//.test(MOD_COMMITTED.replace('http://www.w3.org/2000/svg', '')));
   const ol = HTML.match(/Show the figure \(about (\d+) KB\)/);
@@ -153,6 +155,8 @@ const marksDom = p => p.evaluate(() => [...document.querySelectorAll('#ov-fig sv
   // 0g is a historical gate (9 Dec 2026): the overview payload is measured from its base bdcea3b to the ionosphere activation head
   // aed7627, the last candidate it enumerates, from Git objects in phase1/signals/historical-gates.cjs (same record / overview /
   // ionosphere sets, unchanged; HIST_FAULT controls; missing history fails). Measured to the working tree it listed every later release.
+  // 0d is a historical gate (12 Dec 2026) on the same pair: the overview's own signals.html growth, measured on aed7627 with the
+  // ionosphere removed by aed7627's own build_iono.py, > 0 and ≤ 16,500 B (reviewed value 16,255 B).
   for (const r of require('./signals/historical-gates.cjs').run('overview')) ok(r.name, r.pass, r.info);
 
   // 1. static: JavaScript off; table complete; links; scoped exclusion
@@ -263,7 +267,7 @@ const marksDom = p => p.evaluate(() => [...document.querySelectorAll('#ov-fig sv
       wide: [...document.querySelectorAll('#ov-fig svg')].every(s => { const vb = s.viewBox.baseVal; return [...s.querySelectorAll('text')].every(t => { const bb = t.getBBox(); return bb.x >= -0.5 && bb.x + bb.width <= vb.width + 0.5; }); }) }; });
     ok('4d figure links are keyboard-focusable and real links; no text outside its panel at 1200 px', r.n === NROWS && r.focus && r.href === '#swell' && r.wide, r); await b.close(); }
 
-  const measured = `module ${sizes.module} B (accepted cap ${CAPS.module}; earlier target ${TARGETS.module}); signals.html growth ${sizes.growth} B vs ${BASE_REF.slice(0, 7)} (accepted cap ${CAPS.growth}; earlier target ${TARGETS.growth}); signals.css growth ${sizes.css} B; first Open = module only`;
+  const measured = `module ${sizes.module} B (accepted cap ${CAPS.module}; earlier target ${TARGETS.module}); signals.html aggregate growth of HEAD ${sizes.growth} B vs ${BASE_REF.slice(0, 7)} (information only, includes later releases; the ${CAPS.growth} B cap is gated historically as 0d on aed7627); signals.css growth ${sizes.css} B; first Open = module only`;
   console.log('measured: ' + measured);
   console.log(`signals-overview-ui: ${pass}/${pass + fail} passed`);
   process.exit(fail ? 1 : 0);
