@@ -136,8 +136,44 @@
 - **R2:** the bucket shows Public Access: Disabled.
 - **Signed in (Chad's Chrome, after his own sign-in):** see §7.
 
-## 7. Signed-in check
-(Recorded after Chad's sign-in, below.)
+## 7. Signed-in check (12 Dec 2026, Chad's Chrome, signed in through Access with his Cloudflare account)
+- **Page:** `…/signals.html#solar` loaded from the Worker at the pinned commit. Both modules loaded under their SRI hashes.
+- **Opening:**
+  - §10 opened; the imagery button became enabled ("Not loaded. Nothing is fetched until you ask…");
+  - the first image opened on window 31, "Window 10:04–10:08 UTC · exposures 10:04:08–10:04:28 UTC (from the file header) · Illustrative…";
+  - the minute line read "X-ray minute 10:04–10:05 UTC lies inside this image's four-minute window; this minute contains the exposures.";
+  - the canvas was shown, and the table had 60 rows.
+- **Cursor moved 12 minutes** (sel 136): window 34, 10:16–10:20 UTC, exposures 10:16:08–10:16:28 UTC.
+- **Requests seen through the Worker:**
+
+| Request | Transfer size | Body |
+|---|---|---|
+| `signals-solar.js` | 11,539 B | 11,239 B compressed by Cloudflare |
+| X-ray JSON | 4,838 B | 4,538 B |
+| `signals-suvi.js` | 6,478 B | 6,178 B |
+| `index-R1.json` | 4,909 B | 4,609 B |
+| `ci131-1004.webp` | 61,706 B | 61,406 B |
+| `ci131-1016.webp` | 62,496 B | 62,196 B |
+
+  Over the wire, imagery first use was about 73 KB. The byte targets in §5 are the uncompressed file sizes.
+- **All 60 windows walked by keyboard:** 60 of 60 committed and shown, with no failures. Each frame passed the module's exact-size, sha256 and 640 × 640 checks against the pinned index, so the private objects in R2 equal the builder's outputs.
+- **End state:** the panel showed the 11:56 window correctly.
+
+## 7a. Proposed size exceptions (lossless v1 kept, on Chad's instruction of 12 Dec 2026)
+Chad chose to keep the lossless images, so the pixels stay identical to the reviewed C1-SUVI-DISPLAY-v1. The provisional targets in assessment §14 are exceeded. Proposed exceptions, for his acceptance at the RC Approve line:
+
+| Item | Provisional target | Measured | Proposed cap |
+|---|---|---|---|
+| `signals-solar.js` bridge delta | ≤ 600 B | 672 B | 700 B (module cap 30,000 B unchanged; X-ray first open 41,918 B under 50,000 B) |
+| `signals-suvi.js` | ≤ 12,000 B | 14,522 B | 15,000 B |
+| `index-R1.json` | ≤ 14,000 B | 25,569 B (carries the per-window exposure and clipping disclosure) | 26,000 B |
+| One frame | ≤ 45,000 B | 61,406 B at 10:04; largest 64,654 B | 65,000 B |
+| Imagery first use | ≤ 71,000 B in 3 requests | 101,497 B in 3 requests (about 73 KB over the wire, compressed) | 105,000 B in 3 requests |
+| All frames on disk (never fetched together) | ≤ 2,700,000 B | 3,840,846 B | 3,900,000 B |
+| `signals.html` growth | ≤ 3,000 B | 2,991 B | within target |
+| `sources.html` growth | ≤ 1,500 B | 1,283 B | within target |
+
+Nothing else changes: still no prefetch, 3 requests at first use, and at most one decoded frame.
 
 ## 8. Carried
 - **D4:** enquiry sent, response pending.
