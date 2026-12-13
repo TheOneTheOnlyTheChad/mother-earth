@@ -66,7 +66,7 @@ const changes = {
   removed: base.files.filter(f => !order.includes(f.path)).map(f => f.path),
 };
 const man = {
-  note: 'Served-file manifest for a SIGNALS release candidate (candidate commit below). Every path is fetched from the live site after an approved release and must match bytes and sha256 exactly. C5 (signals-c5-rc): section 6 second seismic station (II.MBAR.00.BHZ, EarthScope, 6 Feb 2023 Türkiye M7.8); adds signals-seismic-compare.js, assets/signals/seismic/mbar-bhz-20230206T0115-vel-minmax-1s-R1.f32 and assets/signals/seismic/mbar-bhz-20230206T0115-compare-R1.json; changes signals.html, sources.html and assets/signals/seismic/SOURCE.json; no path removed.',
+  note: 'Served-file manifest for a SIGNALS release candidate (candidate commit below). Every path is fetched from the live site after an approved release and must match bytes and sha256 exactly. C7 (signals-c7-rc): §1 Sentinel-2C comparison beside the Landsat 9 views (ESA Copernicus Sentinel-2C L2A, tile 34HBH, 25 Nov 2025); adds signals-s2pair.js and eight files in assets/signals/s2pair/; changes signals.html, sources.html and signals-landsat.js (the read-only host bridge); no path removed.',
   site: base.site, candidate: CAND || null,
   base: { path: BASE, sha256: sha(fs.readFileSync(BASE)), files: base.files.length },
   root_page_files: roots.length, signals_data_files: landsat.length, changes, files,

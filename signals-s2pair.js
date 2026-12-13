@@ -78,7 +78,7 @@ function build() {
 <p id="s2-vs" role="status" aria-live="polite"></p><p id="s2-th" hidden>Sentinel-2 has no thermal band; showing natural colour.</p>
 <div class="s2-fig" id="s2-fig"><canvas id="s2-cv" width="${CW}" height="${CH}" role="img"></canvas><canvas id="s2-bd" width="${CW}" height="${CH}" aria-hidden="true"></canvas><canvas id="s2-mk" width="${CW}" height="${CH}" aria-hidden="true"></canvas></div>
 <p id="s2-vt"></p><ul class="s2-rs">${pal}</ul><p id="s2-ex"></p>
-<p><button type="button" id="s2-bt" aria-pressed="false">Show product boundary</button> <span id="s2-note">This pass was delivered as two ESA products. Where they overlap, the northern one reads slightly darker in visible light (median 0.006 reflectance in blue, about 5 of 255 display steps); values are shown as ESA delivered them.</span></p>
+<p><button type="button" id="s2-bt" aria-pressed="false">Show product boundary</button> <span id="s2-note">This pass was delivered as two ESA products. Where they overlap, the northern one reads slightly darker in visible light (median 0.006 reflectance in blue, about 5 of 255 display steps); no brightness matching is applied.</span></p>
 <p>Estimated median relative offset from the Landsat picture: about ${Math.round(S.T.offset_m)} m in tested land windows; no shift applied. Not a measure of either satellite's absolute accuracy.</p>
 <div id="s2-ro" aria-live="polite"></div>
 <p class="dim">Contains modified Copernicus Sentinel data 2025 (ESA; L2A DOI 10.5270/S2_-znk9xsj), processed by Mother Earth. <a href="sources.html#signals-em-s2">Sources &amp; Details</a></p>`;

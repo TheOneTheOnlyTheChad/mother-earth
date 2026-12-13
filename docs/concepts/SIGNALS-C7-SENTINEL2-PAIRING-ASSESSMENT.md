@@ -1,5 +1,7 @@
 # SIGNALS C7 (§1 Sentinel-2 pairing): assessment and bounded proposal
 
+**Rev 2.5, 13 Dec 2026** (GPT's preview r1 recheck, PASS) · Claude · **wording only.** Chad (13 Dec, his words): "Before freezing it, replace “values are shown as ESA delivered them” with “no brightness matching is applied.” Keep the explanation that pictures are averaged, stretched and compressed." §6.2's note text is changed accordingly; Sources now says that the readout's numbers are ESA's 20 m values and the pictures are 3 × 3 averages, stretched, clipped and lossily compressed. D11/D12, q89 and the caps unchanged.
+
 **Rev 2.4, 13 Dec 2026** (preview review of `a2bdf817`) · Claude · **specification amendments only.** Chad's P1 decision (13 Dec, his words): "Keep q89 with the existing caps; record that as my P1 decision." GPT's preview review (REVISE R1–R3) is filed unchanged as `reviews/2026-12-13-signals-c7-preview-review-gpt.md` (`22b95ba0…af26`) with its evidence zip (`27224e49…1b66`). Changes: §3.5 step 7 (WebP q89), §3.5 "values as delivered" wording, §7.4 memory accounting, §10 P1 row. D11/D12 unchanged.
 
 **Rev 2.3, 13 Dec 2026** (GPT's science review of `e671c3a5`) · Claude · **specification and science record only; no new download, no build, merge or deployment.** Chad adopted GPT's D11 and D12 recommendations. The 44 files acquired on his go (`reviews/evidence/2026-12-13-signals-c7-acquisition/`) stay private on the Mac; no image or derived picture was written or published. C1 and the C5 pins are unchanged.
@@ -406,7 +408,7 @@
   - the diagnostic result ("estimated median relative offset about x m in tested land windows" or "inconclusive", with "no shift applied").
 - **Product boundary (D11, rev 2.3):**
   - an accessible **"Show product boundary" toggle** (a real button with `aria-pressed`, off by default) draws the selected N/S source boundary as an outline;
-  - a brief note beside it: "This pass was delivered as two ESA products. Where they overlap, the northern one reads slightly darker in visible light (median 0.006 reflectance in blue, about 5 of 255 display steps); values are shown as ESA delivered them.";
+  - a brief note beside it: "This pass was delivered as two ESA products. Where they overlap, the northern one reads slightly darker in visible light (median 0.006 reflectance in blue, about 5 of 255 display steps); no brightness matching is applied." (wording rev 2.5, Chad 13 Dec, on GPT's r1 recheck; was "values are shown as ESA delivered them");
   - the readout names the source product of the 20 m child (§3.5).
 
 ### 6.3 Text and limits
@@ -635,3 +637,4 @@
 | 2.2 | 13 Dec 2026 | GPT's downloader review filed; downloader R1 (separate journalled manifest validation with a lasting hold; reconcile before any prompt) and P1 (`--remaining`: four batches under one sign-in with in-memory refresh; saved straight to the Mac); self-test 23/23; wording |
 | 2.3 | 13 Dec 2026 | GPT's science review filed; D11(a) and D12 adopted by Chad; QUALIT meanings and rules pinned, reason precedence, per-view reasons underlays, boundary toggle and note, registration sign convention and 120 m boundary zone; planning caps adjusted; science r2 results |
 | 2.4 | 13 Dec 2026 | GPT's preview review filed; Chad's P1 decision (q89, caps unchanged); "as delivered" scope; memory accounting split into the bitmap bound and total panel pixel buffers |
+| 2.5 | 13 Dec 2026 | GPT's preview r1 recheck filed; the D11 page note reads "no brightness matching is applied"; the picture/readout explanation added to Sources |

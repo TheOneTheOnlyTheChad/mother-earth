@@ -765,7 +765,7 @@ document.addEventListener('sg:landsat',e=>sync(e.detail));
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.textContent='Try again';bad='Couldn’t load the Sentinel-2C comparison ('+w+'). Nothing is shown.';sync(window.__sgLandsatState&&window.__sgLandsatState.snapshot)};
 b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgS2pair){window.__sgS2pair.open(t0);return}if(s)return;const k=++g;bad='';
-b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-s2pair.js?v=202612131000';s.integrity='sha384-zYbK6C1QqYybz7aG1ON/eTDvH85fOEhvTrtN9IWkJFMKDgcZDJC0KAwq/N88rpS1';
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-s2pair.js?v=202612131100';s.integrity='sha384-vizby+vfMmCbQ644LPnxbVTnFEB/ZIWF09u7gd8vv41kP4eyjY97Oc58syiB4gpx';
 tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgS2pair)return f(k,'its code is not usable');g++;window.__sgS2pair.open(t0)};
 s.onerror=()=>f(k,'its code could not be fetched or did not match its fingerprint');document.body.appendChild(s)});

@@ -30,7 +30,7 @@ const BREAKS = {
   'second-eval': [["if (window.__sgS2pair) return;", ""]],
   'mark-on-cell': [["cx = (c + 0.5) / 3, cy = (r + 0.5) / 3", "cx = (Math.floor(c / 3) * 3) / 3, cy = (Math.floor(r / 3) * 3) / 3"]],
   'boundary-on': [["S.sel = -1; S.bOn = false;", "S.sel = -1; S.bOn = true;"]],
-  'no-d11-note': [["Where they overlap, the northern one reads slightly darker in visible light (median 0.006 reflectance in blue, about 5 of 255 display steps); values are shown as ESA delivered them.", ""]],
+  'no-d11-note': [["Where they overlap, the northern one reads slightly darker in visible light (median 0.006 reflectance in blue, about 5 of 255 display steps); no brightness matching is applied.", ""]],
   'agree-within': [["Estimated median relative offset from the Landsat picture: about", "The two pictures agree within"]],
   'retry-any': [["if (!(e instanceof TypeError) || sig.aborted) throw e;", "if (sig.aborted) throw e;"]],
   'no-thermal-line': [["$('s2-th').hidden = !(h && h.view === 'thermal');", "$('s2-th').hidden = true;"]],
@@ -215,7 +215,7 @@ const sum = (log, fs_) => fs_.reduce((t, f) => t + (log.bytes[f] || 0), 0);
       for (let y = 0; y < 1139; y++) if (d[(y * 827 + 1) * 4 + 3]) { y0 = y0 < 0 ? y : y0; n++; } return { y0, r0: r0 / 3 }; }, TB.boundary[0]);
     ok('4q boundary on: pressed; outline drawn at the exact first split (column 0)', (await p.getAttribute('#s2-bt', 'aria-pressed')) === 'true' && Math.abs(bd.y0 - bd.r0) <= 3, bd);
     const txt = await p.textContent('#s2-view');
-    ok('4r D11 note, offset wording and credit present; no "agree within"', /northern one reads slightly darker in visible light \(median 0\.006 reflectance in blue/.test(txt) && /about 4 m in tested land windows; no shift applied/.test(txt)
+    ok('4r D11 note, offset wording and credit present; no "agree within"', /northern one reads slightly darker in visible light \(median 0\.006 reflectance in blue, about 5 of 255 display steps\); no brightness matching is applied\./.test(txt) && !/as ESA delivered/.test(txt) && /about 4 m in tested land windows; no shift applied/.test(txt)
       && !/agree within/i.test(txt) && /Contains modified Copernicus Sentinel data 2025/.test(txt));
     ok('4s no page errors', log.errs.length === 0, log.errs); });
 
