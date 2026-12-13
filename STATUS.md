@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 13 Dec 2026
 
+## 13 Dec, 15:01 SAST (clock reading) — **SIGNALS C6 assessment rev 2 and downloader draft** (for GPT's focused recheck)
+- **Chad (13 Dec):** going with GPT's direction (Tohoku 2011, II.SUR.00.LHZ, matched five-day windows, no audio, proposed budgets); address R1–R3 and the slips; prepare a one-command Terminal downloader (C7 approach) and test it offline on the Mac; hold the download until review.
+- **Filed unchanged:** GPT's review `reviews/2026-12-13-signals-c6-assessment-review-gpt.md` (`9c374562…bf65`) and its evidence zip (`9da69ed9…52f6`).
+- **Assessment rev 2:** R1 Ding & Shen Tables 1–6 read directly (journal PDF viewer in Chad's Chrome); frozen bands `phase1/signals/c6-mode-bands.json` (`4d808613…db30`); test C1 ≥ 10 dB, C2 ≥ 15 dB (white-noise calibration: 6 dB passed noise in 61.5 % of runs; 15 dB in 0 of 400); R2 half-open windows and 24-h chunks ending at …:59:59; R3 processing frozen (ObsPy 5 % taper disclosed), amplitude check 0.639083 ± 1.5 %; four slips fixed.
+- **Downloader (never run against EarthScope):** `phase1/signals/fetch_c6_earthscope.py` (`d6a073bd…f37a`) with `c6-acquisition-list.json` (`d52cb7c8…0886`): 16 sequential anonymous requests, aggregate ceiling 6,344,000 B, journal, reconcile-before-resume, repeat check, no retries or AWS fallback. Self-test 53/53 (cloud Python 3.13; Mac Claude VM Python 3.10). Packet `~/Documents/Mother Earth/_review/signals-c6-downloader-r2/`; the unreviewed r1 draft folder moved to `_to_delete/`.
+- **Note:** one attempt to open the paper's PDF address in the built-in browser pane may have shown Chad a save dialog; nothing was saved.
+- **Nothing** downloaded, no account, contact, build, merge or deployment. Plan rev 1.93, checklist rev 190. C1 protected; C7 pins in force; everything else carried.
+
 ## 13 Dec, 14:28 SAST (clock reading) — **SIGNALS C6 assessment rev 1** (docs only, for GPT)
 - **Chad's go (13 Dec):** C6 docs-only assessment of Earth's normal modes on a dedicated branch from fresh main `7c155719`; no dataset acquisition, account changes, provider contact, implementation or deployment.
 - **Branch** `signals-c6-assessment`. **Assessment** `docs/concepts/SIGNALS-C6-NORMAL-MODES-ASSESSMENT.md` rev 1; **evidence** `reviews/evidence/2026-12-13-signals-c6-assessment/` (metadata capture, computations, SHA256SUMS).

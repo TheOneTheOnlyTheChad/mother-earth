@@ -1,278 +1,364 @@
 # SIGNALS C6: Earth's normal modes (§6) — docs-only assessment and proposal
 
-**Rev 1, 13 Dec 2026** · Claude · **docs only, for GPT's independent review.** Branch `signals-c6-assessment` from main `7c155719f6aee3044830c90d8a32eeb9bcdacc00`. **Nothing was downloaded**: no waveform, no response file, no data product, no account action, no provider contact, no build, no merge, no deployment. Metadata services, object listings and published pages were read in the browser pane only (evidence `reviews/evidence/2026-12-13-signals-c6-assessment/`). C1 stays protected and unchanged; the C7 pins stay in force; every other SIGNALS item is carried. Times are SAST unless marked UTC (science times are UTC; SAST = UTC + 2).
+**Rev 2, 13 Dec 2026** · Claude · **docs, frozen analysis choices and a downloader draft, for GPT's focused recheck.** Branch `signals-c6-assessment` (rev 1 at `b9e84b6b`, from main `7c155719f6aee3044830c90d8a32eeb9bcdacc00`). **Nothing was downloaded**: no waveform, no response file, no data product, no account action, no provider contact, no build, no merge, no deployment. **The downloader has never been run against EarthScope**; it was tested offline only. C1 stays protected and unchanged; the C7 pins stay in force; every other SIGNALS item is carried. Times are SAST unless marked UTC (science times are UTC; SAST = UTC + 2).
 
-**Chad's go (13 Dec 2026, his words):** "go ahead with C6's docs-only assessment of Earth's normal modes … Cover: 1. A recommended earthquake, station/channel and recording window, with reasons and realistic alternatives. 2. What the experience would show: Earth's mechanical ringing, clearly distinguished from Schumann electromagnetic resonances. 3. Published mode identifications and frequencies, supported by a cited table; distinguish expected frequencies from peaks demonstrably present in observations. 4. Processing: instrument response, units, detrending, tapering, gaps, duration, spectral resolution and interpretation limits. No prediction claims. 5. Current source terms and access for the actual proposed route, including EarthScope's 15 December change. Don't assume C5's anonymous access persists. 6. A bounded acquisition list, verified sizes where available, clearly labelled estimates otherwise, download ceilings and proposed product/UI budgets. 7. Numbered owner decisions, meaningful acceptance checks and a recommendation. This go covers the assessment only: no dataset acquisition, account changes, provider contact, implementation or deployment."
+**Chad's go for rev 1 (13 Dec 2026):** "go ahead with C6's docs-only assessment of Earth's normal modes … This go covers the assessment only: no dataset acquisition, account changes, provider contact, implementation or deployment."
+
+**Chad's instruction for rev 2 (13 Dec 2026, his words):** "I'm going with GPT's recommended direction: Tohoku 2011, II.SUR.00.LHZ, the matched five-day windows, no audio and the proposed page budgets. … Address: R1: source-supported mode matching and qualified detection wording; the Hann width does not bound physical splitting. R2: reconcile inclusive request endpoints with exactly 432,000 retained samples. R3: freeze the complete processing options and correct the decaying-sinusoid amplitude check. Also fix the small factual slips identified in the review. Prepare the downloader now alongside those revisions. Use the local Terminal approach we established for C7: ONE command that runs the complete bounded acquisition sequentially and saves directly into the private Mac source folder. … Keep the fixed acquisition scope, byte ceilings, checkpoints, hashes, intentional repeat and stop-on-failure behavior. Reconcile retained files before resuming; no silent retries, replacements or AWS fallback. Test it offline on the Mac. … This authorizes corrections and downloader preparation. Hold the actual download until the assessment and exact downloader pass review; no preview build or production change."
+
+**GPT's review of rev 1** (REVISE R1–R3, P1; direction supported), filed unchanged: `reviews/2026-12-13-signals-c6-assessment-review-gpt.md` (sha256 `9c374562…bf65`) with `reviews/evidence/2026-12-13-signals-c6-assessment-review-gpt/SIGNALS-C6-ASSESSMENT-REVIEW-EVIDENCE-2026-12-13.zip` (`9da69ed9…52f6`).
+
+## R. Response to GPT's review
+
+| Item | Where | Change in rev 2 |
+|---|---|---|
+| **R1** Source-supported matching; qualified wording | §4.2–4.4, §5.4, D7, A7, A8 | The ±4.63 µHz tolerance is withdrawn. **Ding & Shen (2013) Tables 1–6 were read directly** (their numbers below; rev 1 had read only the abstract). Each tested region is now a **band from the published singlet extrema plus one Hann half-width each side**, frozen in `phase1/signals/c6-mode-bands.json` before any data exists. Seven bands; the ₃S₁ band contains ₁S₃'s reference and is labelled as an **ambiguous region**; ₀S₅, ₀S₆ are reference lines only (no published singlet table read). Labels: "enhanced peak consistent with …" or "not established by this test"; never "absent", never singlets or splitting. dB, grid, ties, flanks, other-band exclusion and not-evaluable cases are defined. **The local-contrast threshold is raised to 15 dB** after a white-noise calibration showed the rev 1 thresholds would pass noise far too often (§5.4). Synthetic controls are deterministic and include peaks outside the old tolerance, absent and ambiguous cases. |
+| **R2** Inclusive endpoints vs 432,000 samples | §2.3, §5.1, §7.1, A2 | The windows are **half-open** [start, start + 120 h). Each waveform request is a 24-h chunk whose inclusive end is **one second before** the next chunk's start (`…T11:59:59`). Original bodies are kept and hashed; samples are then selected by timestamp into the half-open window, with returned versus retained bounds and counts reported. Identical boundary duplicates are dropped and reported; conflicting overlaps or in-window gaps stop the work. Nothing is fabricated or silently merged. |
+| **R3** Complete processing; amplitude check | §5.2, A6, A8 | Every step, option and order is frozen, including ObsPy's response-removal taper (kept and disclosed: 5 % cosine at each end), pre-filter corners **in Hz**, the periodic Hann, the normalisation (sum of the product window) and edge treatment. No step is chosen after inspection. A8 now tests the **window-weighted** amplitude: for ₀S₂'s decay over this window it is **0.6391** of the start amplitude (0.639083 with the response taper; GPT's Hann-only 0.6391 agrees), recovered exactly on the grid and within −1.0 % at the worst off-grid offset; tolerance ±1.5 %. Counts → units has its own check. |
+| **P1** One-command downloader | §7 | `phase1/signals/fetch_c6_earthscope.py` (standard library; Chad's Terminal) with the pinned 16-request list `phase1/signals/c6-acquisition-list.json`. **Day chunks** follow EarthScope's dataselect recommendation (one station, at most 24 h per request) **without widening the acquisition**: the same two windows, aggregate ceiling **lowered** to 6,344,000 B (from 6,491,456 B). Offline self-test **53/53** (cloud workspace and the Mac's Claude VM). Never run against EarthScope. |
+| Slip: "three M ≥ 9 events" | §2.1 | Corrected: ComCat lists **two** M ≥ 9 events since 2004 (Sumatra 2004, Tohoku 2011); Kamchatka 2025 is M8.8. |
+| Slip: 2025 "same epoch" | §2.5 | Corrected: the 2025 window is in the **post-2020-08-12 epoch**, whose stated instrument and sensitivity match; its full response is not assumed identical. |
+| Slip: "weren't there before" | §0, §2.4, §3 | The control window is now described only as a **background comparison**. |
+| Slip: "ground acceleration" | §5.2, §3 | Now **response-corrected vertical acceleration**, with its long-period sensitivity to gravity changes, tilt and the environment (pressure, temperature) stated; it is not an isolated displacement measurement. |
 
 ## 0. Summary for Chad
 
-- **Recommended:** the **2011 Tohoku earthquake (M9.1, 11 Mar 2011 05:46:24 UTC)** recorded on **II.SUR.00.LHZ** at Sutherland — the same station as the released §6 example, an STS-1 very-broadband seismometer, 1 sample per second — over **120 hours from 11 Mar 12:00 UTC** (6.2 h after the origin), with a matching **120-hour pre-event control window (3–8 Mar 2011)** processed identically.
-- **What it shows:** one spectrum of the whole Earth ringing, with peaks near 54 min (₀S₂, the "football" mode), 36 min (₀S₃), 26 min (₀S₄) and 20.5 min (₀S₀, the "breathing" mode). Expected frequencies come from a published, cited table (REM1D, CC BY 4.0). A peak is labelled **"seen here"** only if it passes a test fixed in advance against the control spectrum; otherwise it shows as **"expected, not resolved here"**.
-- **Not Schumann:** this is mechanical motion of the solid Earth after one earthquake, around 0.3–1 mHz. Schumann resonances (§8) are electromagnetic waves in the Earth–ionosphere cavity driven by lightning, near 8 Hz — roughly 25,000 times higher in frequency than ₀S₂.
-- **Access:** the route is EarthScope's **anonymous fdsnws-dataselect**, which EarthScope's 2 Dec notice keeps open after 15 Dec at **up to 1 GB a day per IP**. That is a current statement, not a guarantee. Today is before 15 Dec, so the route **cannot be tested in its post-15-Dec state from here**; the acquisition re-reads EarthScope's pages first and records what the service actually returns. Chad's free account is the fallback only after a recorded authentication-required refusal.
-- **Download:** four requests (two 120-hour LHZ windows, one response file, one repeat for byte identity), **expected about 2.0–3.9 MB, hard ceiling 6,491,456 B** (0.6 % of the anonymous daily quota). Waveform sizes are **estimates** (the availability service is retired, and nothing was downloaded); the AWS fallback sizes are **verified object listings** (269,424,128 B for the 12 whole station-days).
-- **Page budget (proposed):** a separate lazy module ≤ 16,000 B; first use ≤ 45,000 B in 4 requests; no audio by default.
-- **Decisions D1–D12** are in §9. The recommendation is in §11.
+- **Chosen direction (Chad, 13 Dec):** the **2011 Tohoku earthquake (M9.1, 11 Mar 2011 05:46:24 UTC)** on **II.SUR.00.LHZ** at Sutherland (STS-1, 1 sample/s), **120 hours from 11 Mar 12:00 UTC**, with a **matched 120-hour background window (3–8 Mar 2011)**, no audio, and the proposed page budgets.
+- **What it shows:** a spectrum of Earth's slow mechanical ringing (about 54 min for ₀S₂, the "football" mode; about 20.5 min for ₀S₀, the "breathing" mode), set against a background window. A band is marked only where a **pre-frozen test** finds an enhanced peak consistent with it; elsewhere the page says the test did not establish it.
+- **Not Schumann:** mechanical motion of the solid Earth after one earthquake (about 0.3–1 mHz), not electromagnetic waves near 8 Hz (§8), about 25,000 times higher in frequency.
+- **Access:** anonymous fdsnws-dataselect, which EarthScope's 2 Dec notice keeps open after 15 Dec at up to 1 GB a day per IP. Untested in its post-15-Dec state; re-read before the run; Chad's free account only after a recorded authentication refusal. No AWS fallback.
+- **Download:** **one Terminal command** runs 16 pinned requests one at a time (5 event days, 1 response, 5 background days, 5 repeated event days), straight into the private Mac folder. Expected about **1.98–3.97 MB (estimates)**, hard ceiling **6,344,000 B**.
+- **Decisions:** D1–D6, D9–D11 are settled by Chad's 13 Dec instruction; D7 (the test), D8 (bands), D12 (gaps) and D13 (the downloader) are frozen here for GPT's recheck (§9).
 
 ## 1. What C6 adds, and what it must not claim
 
-The plan's §C6 (rev 1.91) asks for "one long-period spectrum showing the normal-mode peaks (for example ₀S₂ and ₀S₃) from several days of LHZ data", with mode identifications cited to a published table, the processing window stated, and no prediction claims. The master spec §6 says normal modes can be "a later distinct example; no confusion with electromagnetic Schumann resonances or earthquake prediction", and requires response removal through a documented procedure, preserved timing and gaps, and labelled units.
+The plan's §C6 (rev 1.92) asks for "one long-period spectrum showing the normal-mode peaks (for example ₀S₂ and ₀S₃) from several days of LHZ data", with mode identifications cited to a published table, the processing window stated, and no prediction claims. The master spec §6 says normal modes can be "a later distinct example; no confusion with electromagnetic Schumann resonances or earthquake prediction", and requires response removal through a documented procedure, preserved timing and gaps, and labelled units.
 
 C6 must not claim:
-- that a peak is a mode unless it passes the predeclared test (§5.4);
-- singlet splitting, Earth-structure results, or a measured Q (a 120-hour spectrum from one station supports none of these);
+- that a peak is uniquely a mode: a passed test means an **enhanced peak consistent with** a band, not a unique identification and not a calibrated significance;
+- that a mode is absent when the test fails (only "not established by this test");
+- singlets, splitting parameters, Earth-structure results or a measured Q;
 - anything about predicting earthquakes;
-- that the spectrum is a "sound" of the Earth (§3.4).
+- that the spectrum is a "sound" of the Earth.
 
-## 2. Event, station, channel and window (item 1)
+## 2. Event, station, channel and window (item 1; settled by Chad, 13 Dec)
 
-### 2.1 Recommended event: 2011 Tohoku (USGS `official20110311054624120_30`)
+### 2.1 Event: 2011 Tohoku (USGS `official20110311054624120_30`)
 2011-03-11T05:46:24.120Z, M9.1 (Mww), 38.297 N 142.373 E, 29 km (USGS ComCat, read 13 Dec).
+- **Size:** ComCat lists **two** M ≥ 9 earthquakes since 2004, Sumatra 2004 and Tohoku 2011 (Kamchatka 2025 is M8.8). Only the largest events excite the gravest modes well above background.
+- **Published identifications after this event:** Ding & Shen (2013) measured singlet frequencies of ₀S₂, ₂S₁, ₀S₃, ₀S₄, ₁S₂, ₀S₀ and ₃S₁ (and ₀T₂–₀T₄) from superconducting-gravimeter (SG) records after Maule 2010 and Tohoku 2011. Their tables are now read directly (§4.2). They are other instruments and much longer records (100–750 h), not SUR.
+- **A usable background window:** the nearest preceding large event is the 9 Mar M7.3 foreshock; 3–8 Mar has only M6.3–6.5 events (§2.4).
+- **One metadata epoch** covers both 2011 windows at SUR (2010-06-25 → 2020-08-12): STS-1 with Metrozet E300, stated sensitivity 5.6302 × 10⁹ counts/(m/s) at 0.05 Hz.
 
-Reasons:
-- **Size.** Only the largest earthquakes excite the gravest modes well above background. Tohoku is one of three M ≥ 9 events since 2004 in ComCat (with Sumatra 2004; Kamchatka 2025 is M8.8).
-- **Published event-specific identifications exist.** Ding & Shen (2013, Annals of Geophysics, doi:10.4401/ag-6400) determined frequencies of ₀S₂, ₂S₁, ₀S₃, ₀S₄, ₁S₂, ₀S₀ and ₃S₁ (singlets) and ₀T₂, ₀T₃, ₀T₄ below 1 mHz from superconducting-gravimeter records after this event and Maule 2010 (abstract read in full; **their tables were not read**, §4.3).
-- **A clean control window exists.** The nearest preceding large event is the 9 Mar M7.3 foreshock; 3–8 Mar has only M6.3–6.5 events (§2.4). Kamchatka 2025 was preceded by an M7.4 on 20 Jul and an M7.0 on 28 Jul.
-- **The SUR instrument is stable across the windows.** Both 2011 windows lie in one metadata epoch (2010-06-25 → 2020-08-12): STS-1 with Metrozet E300, stated sensitivity 5.6302 × 10⁹ counts/(m/s) at 0.05 Hz.
+### 2.2 Station and channel: II.SUR.00.LHZ
+- Continuity with the released §6 example and C5 (Sutherland; 32.3797 S, 20.8117 E; 1,770 m), with REGISTER, credit and licence in place.
+- Location 00 is the STS-1 very-broadband sensor; LHZ is its 1 sample/s vertical channel.
+- 132.7° from Tohoku. Mode amplitudes at one station depend on the source and the station's place on each mode's pattern, so **some bands may not pass the test at SUR**. The test, not the table, decides what is marked.
+- Toroidal modes are horizontal motions, weak on a vertical sensor through coupling only; they are not marked (D8).
 
-### 2.2 Recommended station and channel: II.SUR.00.LHZ
-- **Continuity:** the released §6 example and C5 already use II.SUR (Sutherland, Northern Cape; 32.3797 S, 20.8117 E; 1,770 m), with REGISTER, credit and licence in place.
-- **Instrument:** location 00 is the STS-1, the classic very-broadband sensor for long periods. LHZ is its 1 sample/s vertical channel, which is the standard choice for modes below about 1 mHz.
-- **Geometry:** 132.7° from Tohoku. Mode amplitudes at one station depend on the source mechanism and the station's position on each mode's pattern, so **some expected modes may be weak or absent at SUR**. That is why the test in §5.4 decides what is labelled, not the table.
-- **Vertical only:** spheroidal modes dominate a vertical record. Toroidal modes (₀T₂ …) are horizontal motions and appear on a vertical sensor only weakly, through rotation and other coupling; they are not marked by default (D8).
+### 2.3 Event window: half-open [2011-03-11T12:00:00Z, 2011-03-16T12:00:00Z), exactly 432,000 samples
+- Starts 6.23 h after the origin, after the largest early aftershocks (M7.9 06:15, M7.7 06:25 UTC) and the first, largest surface-wave passages.
+- From REM1D's Q values, ₀S₂ keeps about 38 % of its start-of-window amplitude by the window's end, ₀S₀ about 81 %; ₀S₅, ₁S₃ and ₀S₆ fall to 1–4 % (rev 1 computations).
+- Native spacing 2.3148 µHz; Hann main-lobe half-width 4.6296 µHz. These describe the **window**, not the Earth's splitting (§4.3).
+- **In-window aftershocks:** M6.5 on 12 Mar 01:47 UTC (and M6.6 at 11:36 UTC, 24 min before the start) are disclosed on the page and in the records.
 
-### 2.3 Recommended window: 120 hours from 2011-03-11T12:00:00Z
-- Starts 6.23 h after the origin, after the largest early aftershocks (M7.9 06:15, M7.7 06:25 UTC) and the first, largest surface-wave passages, which are the most likely to stress the instrument's linear range.
-- Length 120 h (5 days, 432,000 samples). From the REM1D Q values, ₀S₂ keeps about 38 % of its amplitude at the window's end and ₀S₀ about 81 %, while ₀S₅, ₁S₃ and ₀S₆ have decayed to 1–4 % (computations §"Mode table"). Five days give useful energy for the gravest modes without a long tail of noise.
-- Native frequency spacing 2.31 µHz; Hann main-lobe half-width 4.63 µHz. ₀S₀ and ₀S₅ (25.8 µHz apart) separate cleanly; **₁S₃ and ₃S₁ (4.4 µHz apart) do not**, so they are labelled as one blended feature.
-- **Aftershocks inside the window:** M6.6 at 11:36 UTC (just before the start), M6.5 on 12 Mar 01:47 UTC. Their excitation of these modes is tiny compared with an M9.1, but they are disclosed on the page and in the records.
+### 2.4 Background window: half-open [2011-03-03T12:00:00Z, 2011-03-08T12:00:00Z), exactly 432,000 samples
+Same station, channel, epoch, length and processing. It ends before the 9 Mar M7.3 foreshock and contains three M6.3–6.5 events (6–7 Mar). It is a **background comparison**: it does not show that any mode was absent before the earthquake (Earth's modes are excited continuously at low level, and this window is not quiet).
 
-### 2.4 Control window: 2011-03-03T12:00:00Z to 2011-03-08T12:00:00Z (120 h)
-The same station, channel, epoch, length and processing. It ends before the 9 Mar M7.3 foreshock and contains three M6.3–6.5 events (6–7 Mar). It is a **background reference, not a noise-free one**. It lets a reader see that the peaks appear after the earthquake, not as permanent station features.
-
-### 2.5 Realistic alternatives
+### 2.5 Alternatives (kept for the record; not reopened)
 
 | Option | For | Against |
 |---|---|---|
-| **A. Tohoku 2011, SUR.00.LHZ, 120 h (recommended)** | as above | single station; mode amplitudes depend on geometry |
-| B. Tohoku 2011, **II.BFO.00.LHZ** (Black Forest Observatory, STS-1, 84.2°) | a famously quiet long-period observatory; strong published use in mode studies | breaks the SUR continuity; new station, credit and REGISTER entry |
-| C. Kamchatka 2025 (M8.8), SUR.00.LHZ | the most recent great earthquake; same SUR epoch | weaker than M9.1; pre-event window disturbed by M7.4 (20 Jul) and M7.0 (28 Jul); no event-specific mode paper found in this pass |
-| D. Sumatra 2004 (M9.1), SUR.00.LHZ | the classic normal-mode event | older SUR epoch (STS-1V/VBB, 2002–2007); day 361 object is unusually large (29.1 MB, reason not established); the first hours are the hardest to trust at this size |
-| E. Türkiye 2023 (M7.8), SUR (continuity with §6) | same event as the released example | far weaker excitation of the gravest modes; high risk that nothing passes the test — **not recommended** |
-| F. 240 h instead of 120 h (any of the above) | finer spacing (1.16 µHz) | more noise for the faster-decaying modes; double the bytes |
+| **A. Tohoku 2011, SUR.00.LHZ, 120 h (chosen)** | as above | single station; geometry-dependent amplitudes |
+| B. Tohoku 2011, II.BFO.00.LHZ (Black Forest, STS-1, 84.2°) | a famously quiet long-period observatory | breaks the SUR continuity; new credit and REGISTER entry |
+| C. Kamchatka 2025 (M8.8), SUR.00.LHZ | the most recent great earthquake | weaker than M9.1; preceded by an M7.4 (20 Jul) and an M7.0 (28 Jul); **a different metadata epoch** (from 2020-08-12; the stated instrument and sensitivity match, but the full response is not assumed identical) |
+| D. Sumatra 2004 (M9.1), SUR.00.LHZ | the classic normal-mode event | older SUR epoch (STS-1V/VBB, 2002–2007); day 361 object unusually large (29.1 MB, reason not established) |
+| E. Türkiye 2023 (M7.8) | same event as the released example | far weaker excitation; not recommended |
+| F. 240 h instead of 120 h | finer spacing | more noise for faster-decaying modes; double the bytes |
 
 ## 3. What the experience would show (item 2)
 
-A new optional view inside §6 "Seismic frequencies", opened by its own button (for example "Earth ringing for days after Tohoku 2011"), lazy-loaded like C5's comparison:
+A new optional view inside §6, opened by its own button (for example "Earth ringing for days after Tohoku 2011"), lazy-loaded like C5's comparison:
 
-1. **The five days at a glance:** the processed vertical acceleration at Sutherland over the 120 hours as a min/max envelope, with the origin, window start and the in-window aftershocks marked. Plain text: "Five days of the ground at Sutherland rising and falling by tiny amounts after the Tohoku earthquake."
-2. **The spectrum (the core view):** Fourier amplitude from 0.20 to 1.20 mHz (periods about 83 to 14 minutes), the event spectrum with the control spectrum drawn beneath it. The x-axis shows frequency in mHz with a period scale in minutes; the y-axis is labelled with units (§5.2).
-3. **Mode markers in three states**, never more:
-   - **seen here** — the peak passed the predeclared test (§5.4); the label gives the mode, the REM1D frequency and the measured peak frequency to the bin spacing;
-   - **expected, not resolved here** — a thin REM1D reference line only;
-   - **blended** — ₁S₃ + ₃S₁ as one label.
-4. **A small table** (text, keyboard- and screen-reader-readable): mode, nickname where there is one (₀S₂ "football", ₀S₀ "breathing"), REM1D frequency, period, Q, state at SUR.
-5. **"Not Schumann" note**, linking to §8: normal modes are the solid Earth vibrating mechanically after one large earthquake, decaying over days to weeks, near 0.3–1 mHz, recorded by seismometers. Schumann resonances are electromagnetic standing waves between the ground and the ionosphere, continually driven by lightning worldwide, near 8 Hz, recorded by magnetic and electric sensors. Similar words ("resonance", "the Earth's frequency"), different physics, a frequency ratio of about 25,000.
-6. **Plain limits on the page:** one station, one window; peaks broadened by decay, by the window, and by Earth's rotation, shape and 3-D structure (splitting), none of which is resolved here; amplitudes depend on where Sutherland sits relative to each mode's pattern; this is a past earthquake, not a forecast, and it does not predict anything.
+1. **Five days at a glance:** response-corrected vertical acceleration at Sutherland over the 120 hours as a min/max envelope, with the origin, window start and the in-window aftershock marked.
+2. **The spectrum:** Fourier amplitude 0.20–1.20 mHz (periods about 83 to 14 minutes), event and background drawn together; x-axis in mHz with a period scale in minutes; y-axis labelled nm/s² (window-average amplitude, §5.2).
+3. **Seven shaded search bands** (§4.3) and thin REM1D reference lines. A band's label reads **"enhanced peak consistent with ₀S₂"** only if the frozen test passes; otherwise **"not established by this test"**. The ₃S₁ band is labelled **"₃S₁ / ₁S₃ region (ambiguous)"**. ₀S₅ and ₀S₆ are reference lines only.
+4. **A small table** (text, keyboard- and screen-reader-readable): band, nickname where there is one, published singlet range, REM1D reference, peak frequency, contrast against background, contrast against the local level, and the label.
+5. **"Not Schumann" note**, linking to §8: normal modes are the solid Earth vibrating mechanically after a large earthquake, decaying over days to weeks, near 0.3–1 mHz, recorded by seismometers and gravimeters. Schumann resonances are electromagnetic standing waves between the ground and the ionosphere, continually driven by lightning, near 8 Hz, recorded by magnetic and electric sensors.
+6. **Plain limits:** one station, one window; peaks broadened by decay, the window and splitting, none of which C6 estimates; a passed test is consistency, not proof, and a failed test is not absence; amplitudes depend on Sutherland's position and on environmental noise; this is a past earthquake, not a forecast.
 
-### 3.4 Audio
-Not proposed by default (D9). At these frequencies, five days compressed into an audible clip needs a speed-up near a million, giving well under a second: not a meaningful listen. A labelled **sonification of the measured peaks** (tones generated from the measured frequencies, clearly marked as generated) is possible later and would be a separate decision.
+**Audio:** none (Chad, 13 Dec).
 
 ## 4. Published mode identifications and frequencies (item 3)
 
-### 4.1 The cited table: REM1D observed reference frequencies
-Source: Moulik & Ekström (2025a), *Radial Structure of the Earth: (I) Model Concepts and Data*, PEPI, doi:10.1016/j.pepi.2025.107319, with the dataset Moulik (2025), Zenodo doi:10.5281/zenodo.8407693 (v1.0, CC BY 4.0). `fobs` is the observed reference frequency, `fpred` the REM1D prediction, Q from `qobs` (given as 1000/Q). Rows copied verbatim in the evidence (§5). Periods and Q are computed.
+### 4.1 Reference table: REM1D observed reference frequencies
+Moulik & Ekström (2025a), PEPI, doi:10.1016/j.pepi.2025.107319; dataset Moulik (2025), Zenodo doi:10.5281/zenodo.8407693 (v1.0, CC BY 4.0). `fobs` is a globally averaged (multiplet) reference; rows are in rev 1's evidence.
 
-| Mode | f_obs (mHz) | σ (mHz) | Period (min) | Q (obs) | Amplitude e-folding time | Expected on LHZ at SUR? |
-|---|---|---|---|---|---|---|
-| ₀S₂ | 0.30945 | 0.00011 | 53.86 | 455 | 5.4 d | yes (spheroidal) |
-| ₀T₂ | 0.37800 | 0.00050 | 44.09 | 283 | 2.8 d | weak (toroidal, coupling only) |
-| ₂S₁ | 0.40417 | 0.00004 | 41.24 | 414 | 3.8 d | yes |
-| ₀S₃ | 0.46848 | 0.00004 | 35.58 | 391 | 3.1 d | yes |
-| ₀T₃ | 0.58652 | 0.00050 | 28.42 | 225 | 1.4 d | weak |
-| ₀S₄ | 0.64679 | 0.00003 | 25.77 | 376 | 2.1 d | yes |
-| ₁S₂ | 0.68013 | 0.00006 | 24.51 | 341 | 1.9 d | yes |
-| ₀T₄ | 0.76594 | 0.00015 | 21.76 | 254 | 1.2 d | weak |
-| ₀S₀ | 0.81419 | 0.00019 | 20.47 | 5,479 | 24.8 d | yes (radial "breathing" mode) |
-| ₀S₅ | 0.84001 | 0.00003 | 19.84 | 361 | 1.6 d | yes |
-| ₁S₃ | 0.93997 | 0.00004 | 17.73 | 326 | 1.3 d | yes, **blended with ₃S₁ at 120 h** |
-| ₃S₁ | 0.94435 | 0.00003 | 17.65 | 849 | 3.3 d | yes, **blended with ₁S₃** |
-| ₀S₆ | 1.03758 | 0.00004 | 16.06 | 346 | 1.2 d | yes |
+| Mode | f_obs (mHz) | σ (mHz) | Period (min) | Q (obs) | Amplitude e-folding time |
+|---|---|---|---|---|---|
+| ₀S₂ | 0.30945 | 0.00011 | 53.86 | 455 | 5.4 d |
+| ₂S₁ | 0.40417 | 0.00004 | 41.24 | 414 | 3.8 d |
+| ₀S₃ | 0.46848 | 0.00004 | 35.58 | 391 | 3.1 d |
+| ₀S₄ | 0.64679 | 0.00003 | 25.77 | 376 | 2.1 d |
+| ₁S₂ | 0.68013 | 0.00006 | 24.51 | 341 | 1.9 d |
+| ₀S₀ | 0.81419 | 0.00019 | 20.47 | 5,479 | 24.8 d |
+| ₀S₅ | 0.84001 | 0.00003 | 19.84 | 361 | 1.6 d |
+| ₁S₃ | 0.93997 | 0.00004 | 17.73 | 326 | 1.3 d |
+| ₃S₁ | 0.94435 | 0.00003 | 17.65 | 849 | 3.3 d |
+| ₀S₆ | 1.03758 | 0.00004 | 16.06 | 346 | 1.2 d |
+| ₀T₂, ₀T₃, ₀T₄ | 0.37800, 0.58652, 0.76594 | | | | not marked |
 
-These are **reference (globally averaged) frequencies**. A single station sees each multiplet's singlets weighted by geometry, so its peak can sit a few µHz from the table value. That is why the test in §5.4 allows the window's main-lobe half-width.
+### 4.2 Published singlet frequencies after Maule 2010 and Tohoku 2011 (Ding & Shen 2013, read directly 13 Dec)
+"This paper (average value)" rows, SG records after both events, frequencies in mHz (verbatim in `reviews/evidence/2026-12-13-signals-c6-assessment-r2/ding-shen-read-capture.md`):
 
-### 4.2 Expected versus demonstrated
-- **Expected:** the table above (REM1D, event-independent).
-- **Demonstrated for this event in published observations:** Ding & Shen (2013) report ₀S₂, ₂S₁, ₀S₃, ₀S₄, ₁S₂, ₀S₀, ₃S₁ and ₀T₂–₀T₄ after Tohoku 2011 from superconducting gravimeters (abstract). That is other instruments, not SUR.
-- **Demonstrated at SUR:** **nothing yet.** Only after acquisition, and only for peaks that pass §5.4. The results go to GPT before any build (A9).
+| Mode | Table | Singlets (m) and frequencies | Span |
+|---|---|---|---|
+| ₀S₂ | 2 (printed p6) | −2 0.299958, −1 0.304588, 0 0.309263, +1 0.313835, +2 0.318422 | 18.46 µHz |
+| ₂S₁ | 4 (p8) | −1 0.398662, 0 0.405014, +1 0.410768 | 12.11 µHz |
+| ₀S₃ | 3 (p7) | −3 0.461623 … +3 0.474831 (seven) | 13.21 µHz |
+| ₀S₄ | 6 (p10) | −3 0.631015, −2 0.644624, 0 0.64715, +2 0.649545, +3 0.650534 (**m = ±1, ±4 not observed by them**) | ≥ 19.52 µHz |
+| ₁S₂ | 6 (p10) | −2 0.673533 … +2 0.685372 (five) | 11.84 µHz |
+| ₀S₀ | 1 | 0.8146568 (a radial mode: one singlet) | — |
+| ₃S₁ | 5 (p9) | −1 0.942426, 0 0.944713, +1 0.945612 | 3.19 µHz |
 
-### 4.3 Reading status and limits
-- REM1D's files were read directly as text (four files, rows copied verbatim).
-- Ding & Shen: the article page and abstract were read in full; the PDF did not render as text in the pane, and a script to extract it was refused by the session's safety check and not retried. **Their numerical tables were not read.** The assessment uses the paper only for *which* modes were observed after Tohoku. GPT may read the full text independently (it read primary papers in full for C8).
-- Not relied on: search snippets (an AGU 2011 abstract, an EGU 2013 abstract).
+Their record lengths range from 100 h to 750 h (one 550-h set for ₀S₄), starting some hours after the events. The 0S₂ offsets from REM1D are −9.49, −4.86, −0.19, +4.39 and +8.97 µHz: only two of five lie within rev 1's ±4.63 µHz (GPT's finding, confirmed).
 
-## 5. Processing (item 4)
+### 4.3 What the bands mean
+Each search band = **[lowest published singlet − h, highest published singlet + h]**, with h = 4.6296 µHz, one Hann main-lobe half-width for 120 h. The published span stands for the physical splitting seen in SG records; h stands for the broadening by this window. Neither bounds what a single vertical seismometer at SUR may show (singlet amplitudes vary by station), so a band is a **search region**, not an identification. Frozen in `phase1/signals/c6-mode-bands.json` (sha256 in §7.4's packet list):
 
-### 5.1 Inputs and strict checks (before any spectrum)
-- Pin every input by sha256; check exactly one channel `II.SUR.00.LHZ`, sample rate 1.0, the epoch and sensitivity above, start and end times, and **432,000 samples per window**.
-- **Gaps and overlaps:** none expected and none allowed for the default product. If any gap or overlap appears in either window, stop and report it to Chad and GPT with its times and length (D12). No interpolation across gaps in this rev.
-- **Clipping and glitches:** scan the counts for flat-topping at the extremes, steps and spikes; report any found. The digitiser's full scale is undocumented in the metadata (as §6 found), so a full-scale proof is not possible; the check is for flat tops and steps.
-- **Timing quality** and clock flags read and reported as metadata, not as independent validation (as §6).
+| Band | Lower edge (mHz) | Upper edge (mHz) | REM1D inside? | Notes |
+|---|---|---|---|---|
+| ₀S₂ | 0.2953284 | 0.3230516 | yes | |
+| ₂S₁ | 0.3940324 | 0.4153976 | yes | ₀T₂ (0.378) and its m = +2 peak near 0.3826 mHz noted by Ding & Shen lie outside |
+| ₀S₃ | 0.4569934 | 0.4794606 | yes | |
+| ₀S₄ | 0.6263854 | 0.6551636 | yes | unobserved m = ±1, ±4 singlets may lie outside |
+| ₁S₂ | 0.6689034 | 0.6900016 | yes | 13.74 µHz from the ₀S₄ band |
+| ₀S₀ | 0.8100272 | 0.8192864 | yes | ₀S₅ (0.84001) outside |
+| ₃S₁ / ₁S₃ region | 0.9377964 | 0.9502416 | both | **ambiguous: labelled for the region only** |
 
-### 5.2 Steps (my picks unless marked; all stated on the page and in SOURCE.json)
-1. **Units:** convert counts to **ground acceleration (m/s²)** using the full StationXML response for the 2010–2020 epoch, with ObsPy's `remove_response` (output `ACC`), a cosine pre-filter with corners **0.10, 0.15, 2.0, 2.5 mHz**, and **no water level**. Acceleration is the usual unit for normal-mode spectra, and the pre-filter keeps tides and long-period drift (below 0.1 mHz) and everything above 2.5 mHz out.
-2. **Detrend:** remove the mean and a linear trend before response removal. Earth tides (about 0.01–0.02 mHz) sit well below the pre-filter's lower corners. Whether a higher-order polynomial is needed is decided by inspection of the control window and recorded.
-3. **Taper:** a full **Hann** window over the 120 h (my pick, for leakage control across the large dynamic range). Alternative: a 10 % cosine taper (narrower peaks, more leakage).
-4. **Spectrum:** FFT of the tapered series. **Display units:** Fourier amplitude in **nm/s²**, scaled so that a steady sinusoid of amplitude A over the whole window reads A (Hann coherent-gain correction). For decaying modes this reads as a window-average amplitude, which is stated. Not a power spectral density.
-5. **Display interpolation:** ×4 zero-padding for a smooth curve only; it adds no resolution, and the page says so. Readout precision is limited to the native spacing (2.31 µHz).
-6. **Control:** the 3–8 Mar window processed identically, same code and parameters.
-7. **Scale:** linear amplitude by default (peaks read naturally), with a log toggle (D6).
+Reference lines only (no matching test): ₀S₅, ₀S₆ (no published singlet table read), ₁S₃ (inside the ambiguous region). Not marked: ₀T₂–₀T₄.
+
+### 4.4 Expected versus demonstrated
+- **Expected (reference):** REM1D's multiplet frequencies; Ding & Shen's singlet ranges.
+- **Demonstrated for this event elsewhere:** Ding & Shen's SG results (other instruments, longer records).
+- **Demonstrated at SUR:** **nothing yet.** After acquisition, the frozen test reports each band; results go to GPT before any build (A9).
+
+## 5. Processing (item 4; frozen before acquisition)
+
+### 5.1 Inputs, timestamps and the half-open windows (R2)
+1. **Pins:** every retained body is pinned by sha256 (from the downloader's journal). The original bodies are never edited.
+2. **Parse** each chunk with ObsPy (`obspy.read`, format MSEED) and check every record: `II.SUR.00.LHZ`, sampling rate exactly 1.0, the 2010–2020 epoch.
+3. **Timing alignment:** every sample time is `record start + k s`. All records must share one sub-second phase (start-time fraction within 1 µs of each other, after their own time-correction fields as ObsPy applies them). The phase is reported; samples are **not** resampled or shifted. The window membership test uses the actual sample times.
+4. **Assemble** the five chunks of a window. Samples outside the half-open window (record padding at chunk edges) are dropped and **counted**. Where two chunks return the same sample time:
+   - identical values → one is kept and the duplicate count reported;
+   - different values → **stop and report** (conflicting overlap; no silent merge).
+5. **Exactly 432,000 unique samples** with times t₀ + k s (k = 0 … 431,999) must result for each window. Any missing time inside the window is a gap → **stop and report** (D12). Nothing is interpolated or fabricated.
+6. **Report:** per chunk, the returned first/last sample times and counts; per window, the retained bounds, 432,000, dropped-outside count, duplicate count, phase.
+7. **Clipping, steps and spikes:** scan counts for flat tops at the extremes, steps and isolated spikes; report findings (no automatic removal). The digitiser full scale is undocumented, so this is a flat-top and step check only.
+8. **The intentional repeat** chunks (requests 12–16) are byte-compared with requests 1–5 by the downloader; the processing uses requests 1–5 only.
+
+### 5.2 Steps, options and order (R3; library versions recorded at build)
+Applied identically to the event and background windows, in this order:
+
+1. **Units in:** counts as float64.
+2. **Detrend:** least-squares linear fit removed (ObsPy `detrend("linear")`, which also removes the mean). No higher-order polynomial; nothing is chosen after inspection.
+3. **Response removal:** ObsPy `Trace.remove_response(inventory, output="ACC", pre_filt=(0.00010, 0.00015, 0.0020, 0.0025), water_level=None, zero_mean=False, taper=True, taper_fraction=0.05)` with the StationXML of request 6 for this epoch. Pre-filter corners in **Hz**: 0.10, 0.15, 2.0, 2.5 mHz. `zero_mean=False` because step 2 already removed the mean and trend. **`taper=True, taper_fraction=0.05` is ObsPy's default and is kept deliberately**: a 5 % cosine taper at each end (21,600 samples, 6 h) limits wrap-around in the frequency-domain deconvolution. It is disclosed on the page and in SOURCE.json. ObsPy pads to its own FFT length internally; that is its documented behaviour and is recorded with the version.
+4. **Units out:** **response-corrected vertical acceleration** in m/s². At these periods a vertical broadband seismometer also responds to gravity changes from mass redistribution and to tilt, and is affected by atmospheric pressure and temperature; no pressure correction is applied. This is not an isolated measure of displacement.
+5. **Analysis window:** a **periodic Hann** of length N = 432,000 (`w[n] = 0.5 − 0.5 cos(2πn/N)`, equal to SciPy's `hann(N, sym=False)`), multiplied onto the corrected series. The effective window is the product of the response taper and the Hann: the response taper changes Σw by 0.032 % and the decaying-sinusoid expectation in A8 by 0.003 % (`computations-r2.txt`).
+6. **Spectrum:** real FFT of the windowed series zero-padded to 4N (display grid spacing 0.5787 µHz; no added resolution). **Amplitude** = 2|X(f)| / Σw, with Σw the sum of the **product** window, converted to **nm/s²**. A steady sinusoid of amplitude A over the window reads A; a decaying one reads its window-weighted average (A8).
+7. **Edges:** no extra padding or mirroring beyond ObsPy's internal FFT length in step 3.
+8. **Display:** 0.20–1.20 mHz; linear amplitude by default, log toggle (D6).
+
+Any later change to these steps is a new, disclosed revision; both versions are kept, and the reason stated. Choices are never tuned to increase passes.
 
 ### 5.3 Duration and resolution
-120 h → 432,000 samples, spacing 2.3148 µHz, Hann main-lobe half-width 4.63 µHz (computations). 240 h would halve both (D3).
+120 h → 432,000 samples, native spacing 2.3148 µHz, Hann main-lobe half-width 4.6296 µHz; display grid 0.5787 µHz.
 
-### 5.4 The predeclared "seen here" test (fixed before acquisition; D7)
-A mode is labelled **seen here** only if all three hold:
-1. a **local maximum** of the event spectrum lies within **±4.63 µHz** (one Hann main-lobe half-width) of the REM1D f_obs;
-2. that maximum is **at least 10 dB above the control spectrum** at the same frequency;
-3. it is **at least 6 dB above the event spectrum's median** over ±25 µHz around it (excluding ±5 µHz of the peak).
+### 5.4 The frozen "consistent with" test (R1; D7)
+Defined in `c6-mode-bands.json`; computed on the 4N display grid of the event and background spectra (§5.2):
+1. **Peak:** the maximum of the event amplitude inside the band (edges inclusive). Ties: the lowest frequency.
+2. **dB** means 20·log₁₀(amplitude ratio).
+3. **C1, against background:** 20·log₁₀(A_event(f_peak) / A_background(f_peak)) ≥ **10 dB**.
+4. **C2, against the local level:** 20·log₁₀(A_event(f_peak) / median of A_event over the flanks) ≥ **15 dB**. Flanks: [band low − 25 µHz, band low) and (band high, band high + 25 µHz], **excluding any point inside another band**.
+5. **Not evaluable** (→ "not established by this test"): background amplitude ≤ 0 or non-finite, event amplitude non-finite, or fewer than 20 flank points.
+6. **Labels:** both C1 and C2 met → "enhanced peak consistent with <band>" (for ₃S₁: "… consistent with the ₃S₁ / ₁S₃ region"); otherwise "not established by this test". Never "absent", "detected singlet(s)", splitting parameters or a significance level.
+7. **Reported for every band, separately from the label:** peak frequency, peak amplitude, C1, C2.
 
-Otherwise the mode is **expected, not resolved here**. ₁S₃/₃S₁ is tested once, against the nearer table value, and labelled blended either way. The thresholds are my picks, open to GPT and Chad; once acquisition starts they are not tuned to the data. Any change afterwards is a new, disclosed revision with both results kept.
+**Threshold calibration (before any data; `computations-r2.txt`):** with white Gaussian noise in both windows, run through the same window, grid and test (400 seeds × 7 bands), rev 2's first draft (C1 ≥ 10 dB, C2 ≥ 6 dB) passed at least one band in **61.5 %** of noise-only runs, so it was rejected. With **C1 ≥ 10 dB and C2 ≥ 15 dB**, **0 of 400** noise-only runs passed any band (0 of 2,800 band tests; the 99.9th percentile of C2 on noise was 13.17 dB). A decaying component at the ₀S₂ m = −2 frequency, 20 dB above the mean noise amplitude, passed **50 of 50** times (minimum C1 10.34 dB, minimum C2 17.19 dB). Real seismic noise is not white, so this bounds only the white-noise case. The thresholds are heuristic contrasts, not a calibrated significance level; they are frozen now and not tuned afterwards.
 
 ### 5.5 Interpretation limits (all carried to the page or Sources)
-- One station, one 120-h window, one channel: not a measurement of Earth structure, Q, or splitting.
-- Peaks are broadened by decay (finite Q), the window, and splitting (rotation, ellipticity, 3-D structure); measured peak frequencies are window-dependent and read to 2.31 µHz.
-- Amplitudes reflect the source mechanism, Sutherland's position on each mode's pattern, the instrument's long-period response, and local noise (atmospheric pressure in particular; **no pressure correction** is proposed).
-- The control window is not noise-free (M6.3–6.5 events, 6–7 Mar).
-- In-window aftershocks (M6.5, 12 Mar) are disclosed; their effect at these frequencies is small but not zero.
-- **No synthetic seismograms** are proposed; nothing modelled is drawn as observed.
-- **No prediction claims.** Normal modes after a past earthquake say nothing about future ones.
+- One station, one 120-h window, one channel: no Earth-structure, Q or splitting estimate.
+- Peaks are broadened by decay, the window and splitting; peak frequencies are read on the display grid and are window-dependent.
+- Amplitudes reflect the source mechanism, Sutherland's position, the instrument's long-period response and environmental noise.
+- The background window is not quiet (M6.3–6.5 events, 6–7 Mar), and modes are also present at low level in it.
+- In-window aftershock (M6.5, 12 Mar) disclosed.
+- No synthetic seismograms; nothing modelled is drawn as observed.
+- No prediction claims.
 
 ## 6. Source terms and access for the proposed route (item 5)
 
 ### 6.1 Terms
-- **Waveforms and metadata (EarthScope, network II):** CC BY 4.0 under EarthScope's 12 Jun 2025 licence for data from EarthScope-operated facilities, with no more restrictive network licence found for II (the same basis as §6 and C5, recorded in REGISTER). Credit as in REGISTER's §6 entry: the GSN-II citation (doi:10.7914/SN/II) and the NSF NGF acknowledgement (award 2435260). Changes stated (response removal, filtering, taper, spectrum, envelope).
-- **REM1D table:** CC BY 4.0 (Zenodo record metadata); cite Moulik & Ekström 2025a and the dataset DOI.
-- **Ding & Shen 2013:** Creative Commons Attribution (article page); cited, not reproduced.
+- **Waveforms and metadata (EarthScope, network II):** CC BY 4.0 under EarthScope's 12 Jun 2025 licence, with no more restrictive network licence found for II (as §6 and C5). Credit: the GSN-II citation (doi:10.7914/SN/II) and the NSF NGF acknowledgement (award 2435260). Changes stated (response removal, filtering, tapers, spectrum, envelope).
+- **REM1D table:** CC BY 4.0; cite Moulik & Ekström 2025a and the dataset DOI.
+- **Ding & Shen 2013:** Creative Commons Attribution (article page); cited; numbers used as search-band edges, not reproduced as a table on the page beyond the cited ranges.
 - **USGS ComCat:** US Government work.
 
-### 6.2 EarthScope's 15 December change, for this route (read 13 Dec; nothing tested in its post-15-Dec state)
-- **What EarthScope says now** (2 Dec notice and the user-limits page, both read in full on 13 Dec; no newer notice on the news page): downloading requires authentication from 15 Dec **including fdsnws-dataselect**, but users without an account "will still be able to download up to 1 gigabyte of data per day", tracked by IP. Station metadata needs no account. Over quota, dataselect returns 429 with Retry-After. The AWS Open Data subset needs no account and does not count toward quota.
-- **What that means for C6:** the planned acquisition (≤ 6.5 MB) fits the anonymous quota by a wide margin. **It is a current policy statement, not a guarantee, and it cannot be tested here before 15 Dec.** C5's anonymous success on 12 Dec is not evidence of post-15-Dec behaviour and is not assumed.
-- **At acquisition time (procedure, §7.3):** re-read the notice and the user-limits page first; record any change; then issue request 1 and record status, headers and body size. Outcomes:
-  - **200 with data:** continue anonymously.
-  - **401 or 403, or a documented "authentication required" body:** stop. The fallback is **Chad's free EarthScope account** (existing decision, `SIGNALS-EARTHSCOPE-15DEC-DECISION.md` rev 2). Chad signs in himself. The token mechanics (CLI or SDK, or the signed-in browser) are read and agreed first. The token is never typed, printed, pasted or committed.
-  - **429:** respect Retry-After and stop. A 429 is not a reason to switch identity or route.
-  - **Any other refusal or a changed policy:** stop and report.
-- **The ObsPy token support** EarthScope mentions is not relied on (it is promised for a future release).
-- **AWS sponsored open data** (no account, no quota) stays a fallback only on Chad's separate go, because its objects are whole station-days with all channels (about 270 MB for the two windows, §7.2).
+### 6.2 EarthScope's 15 December change, for this route (read 13 Dec; untested after 15 Dec)
+- **Current statements** (2 Dec notice, user-limits page; no newer notice): downloads require authentication from 15 Dec including fdsnws-dataselect, but anonymous users "will still be able to download up to 1 gigabyte of data per day", tracked by IP; station metadata needs no account; over quota, dataselect returns 429 with Retry-After.
+- **Dataselect page (read 13 Dec):** "We recommend limiting requests to one station for a 24-hour period at the most." The downloader follows it with day chunks (§7.1).
+- **For C6:** ≤ 6,344,000 B, about 0.6 % of the anonymous daily quota. This is current policy, not a guarantee; C5's anonymous success on 12 Dec is not evidence for after 15 Dec.
+- **Before the run:** Claude re-reads the notice, the user-limits page and the dataselect page, records any change, and only then gives Chad the command.
+- **Outcomes during the run (built into the downloader):** 200 continues; **401/403 stop** ("prepare the account route"; Chad's free account under `SIGNALS-EARTHSCOPE-15DEC-DECISION.md`, token mechanics agreed first, never typed, printed or committed); **429 stops** (Retry-After recorded; no change of identity or route); 204/404 (no data) and anything else stop.
+- **No AWS fallback.**
 
-## 7. Bounded acquisition list, sizes, ceilings (item 6)
+## 7. Bounded acquisition and the one-command downloader (item 6; P1)
 
-### 7.1 Proposed requests (EarthScope; anonymous; one at a time; nothing fetched yet)
+### 7.1 The pinned request list (`phase1/signals/c6-acquisition-list.json`, sha256 `d52cb7c8…0886`)
+Sixteen requests, issued strictly one at a time in this order. All waveform requests are `https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=…&endtime=…&nodata=404`.
 
-| # | Request | Purpose | Expected bytes | Body ceiling |
+| # | What | Request span (end inclusive) | Expected (estimate) | Ceiling |
 |---|---|---|---|---|
-| 1 | `https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-11T12:00:00&endtime=2011-03-16T12:00:00&nodata=404` | main window, 432,000 samples | **estimate** 651,264–1,298,432 B (central 954,368 B) | 2,097,152 B |
-| 2 | `https://service.earthscope.org/fdsnws/station/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-03T12:00:00&endtime=2011-03-16T12:00:00&level=response&format=xml&nodata=404` | full response covering both windows (one epoch) | **estimate** 12,000–40,000 B (§6's SUR BHZ response was 12,238 B) | 200,000 B |
-| 3 | dataselect as #1 with `starttime=2011-03-03T12:00:00&endtime=2011-03-08T12:00:00` | control window, 432,000 samples | as #1 | 2,097,152 B |
-| 4 | **intentional repeat** of #1, after #1–#3 are complete | byte-identity check (as §6 and C5) | as #1 | 2,097,152 B |
-| | **Total** | | **about 1.97–3.94 MB** | **6,491,456 B** (0.60 % of 1 GiB) |
+| 1–5 | event days 1–5 | 2011-03-11T12:00:00 → 03-12T11:59:59, … , 03-15T12:00:00 → 03-16T11:59:59 | 131,072–262,144 B each | 409,600 B each |
+| 6 | response (StationXML, `level=response`) | 2011-03-03T12:00:00 → 2011-03-16T11:59:59 (both windows, one epoch) | 12,000–40,000 B | 200,000 B |
+| 7–11 | background days 1–5 | 2011-03-03T12:00:00 → 03-04T11:59:59, … , 03-07T12:00:00 → 03-08T11:59:59 | 131,072–262,144 B each | 409,600 B each |
+| 12–16 | **intentional repeat** of 1–5 | as 1–5 | as 1–5 | 409,600 B each |
+| | **Total** | | **1,978,080–3,972,160 B** | **6,344,000 B aggregate** |
 
-**Estimates and ceilings:**
-- Waveform sizes assume 1.5–3.0 B/sample for Steim-2 at 1 sample/s, rounded up to whole 4,096-B records. **These are assumptions, not measurements**: fdsnws-availability is retired (404, re-confirmed 13 Dec), and C5's BHZ cost per sample (about 2.1 B) need not carry over to long-period data. The ceiling allows more than 4 B/sample (1,728,512 B).
-- Ceilings apply to the **received body** after any HTTP content decoding. They do not bound wire bytes or headers.
+- **Estimates, not measurements:** 86,400 samples per day at 1.5–3.0 B/sample (Steim-2), rounded up to whole 4,096-B records. fdsnws-availability is retired, and nothing was downloaded. Edge records may add a record per chunk.
+- **Ceilings:** 409,600 B per day (4.74 B/sample) leaves room above any plausible Steim-2 rate; the aggregate is the sum of the per-request ceilings and **lower than rev 1's 6,491,456 B**. Ceilings apply to the received body (after any content decoding, which the downloader refuses anyway).
+- **Why chunks, and why this is not a wider acquisition:** EarthScope's dataselect page recommends at most one station and 24 h per request. The chunks tile exactly the same two half-open windows; no channel, station, day or byte budget is added.
 
-### 7.2 Verified sizes available now (AWS object listings, not downloaded)
-SUR 2011 days 070–075 (main window): **139,684,864 B**; days 062–067 (control): **129,739,264 B**; total **269,424,128 B**. These are whole station-days with all channels. They are listed for the fallback only, and confirm that the archive holds those days (not that LHZ is gap-free).
+### 7.2 The downloader (`phase1/signals/fetch_c6_earthscope.py`)
+Standard library only; Python 3.9+; run by Chad in his own Mac Terminal. **One command, one start; no browser prompts.**
 
-### 7.3 Procedure (the standing C5 route; Chad needed at the Mac)
-1. **Announce** the four requests (file, purpose, expected size, ceiling) and wait for Chad's acquisition go and his presence at the Mac.
-2. **Re-read** the EarthScope notice and user-limits page; record any change (§6.2).
-3. **Route:** a new tab in Chad's Chrome through the extension, on the dataselect documentation page; each request a `fetch()` with `cache: "no-store"`, anonymous, run by a page script. The browser pane is not used for acquisition because it cannot save files.
-4. **Write-ahead checkpoints** in `~/Documents/Mother Earth/_source-data/signals-seismic-c6/CHECKPOINTS.md` before and after each request (state "prepared; outcome not yet known", then status, `Date`, `Retry-After` if any, body bytes, sha256). A streaming byte count cancels any body over its ceiling.
-5. **Saves batched** once #1–#4 are complete and #4's sha256 equals #1's: four named files, kept by Chad (Chrome's "Allow multiple downloads" once). Fetches stay one at a time.
-6. **Missing means unknown:** after a tool timeout or a lost tab, check the receipt, Chrome's downloads, the Mac files and the checkpoint before anything else. Nothing is reissued automatically; any replacement needs Chad's explicit go and is recorded as a new request.
-7. **Retention:** hash in Downloads, copy to the private `_source-data/signals-seismic-c6/` (outside Git) with `SHA256SUMS` and `fetch-log.json`, byte-compare, then delete the Downloads copy (delete grant in force).
+- **Modes:** `--dry-run` (list, no network), `--run` (the whole sequence), `--verify` (re-check retained files, no network), `--resolve N` (Chad's recorded decision after a stop), `--self-test` (offline).
+- **Scope:** only the 16 pinned requests; the list's sha256 is pinned in the script, and its URLs, channel selection, times, file names and repeat pairs are re-checked on load. HTTPS to `service.earthscope.org` only; **no redirects followed**; **no credentials, cookies or tokens sent**.
+- **Sequential, no retries:** one connection and one request at a time; nothing is retried or re-fetched automatically.
+- **Deadlines:** 30 s connect, 60 s per read, 300 s per request, 1,800 s per run.
+- **Byte limits:** each request's ceiling and the aggregate ceiling, counted from the journal across runs. The reader never takes more than one byte past the active limit before aborting; an announced Content-Length over the limit is refused before reading.
+- **Write-ahead journal** (`fetch-state.jsonl`, fsync'ed): `intent` before each request, `outcome` after. An intent without an outcome is an **uncertain outcome** and holds every later run.
+- **Atomic files:** body → `<name>.part` (created exclusively), fsync'ed, checked, renamed. Failed bodies become `<name>.rejected-<time>`, never used. Nothing is overwritten.
+- **Content checks:** miniSEED must be whole v2 records, each `II.SUR.00.LHZ` at exactly 1 sample/s with a valid blockette 1000 record length and a start time within the requested span (3 h allowance before the start for a record that begins earlier). StationXML must be FDSNStationXML for II.SUR.00.LHZ with a Response and InstrumentSensitivity. Content-Encoding other than identity is refused. A short body against Content-Length is refused.
+- **HTTP outcomes:** 401/403 → `auth_required` (stop; account route prepared separately; nothing bypassed); 429 → `quota_or_rate` (Retry-After recorded; stop); 204/404 → `no_data`; 3xx → `redirect_refused`; anything else → `http_error`. **Error bodies are never stored or printed** (EarthScope's 429 body names the client IP).
+- **Receipts:** status, an **allowlist** of headers (Content-Type, Content-Length, Content-Encoding, Date, Retry-After), bytes, sha256, seconds, and a content summary (record count, first/last record start, header sample count).
+- **Intentional repeat:** after each of requests 12–16, sha256 and size must equal the original's. A mismatch is a **lasting HOLD**: both files are kept; `--resolve` refuses to clear it; it needs investigation.
+- **Reconcile before any request:** every verified file must exist with its journalled size and sha256; a file, `.part` or unexpected `c6-…` file without a verified record holds; an uncertain or stopped request holds until `--resolve`. **Nothing missing or altered is re-fetched automatically.**
+- **After a stop:** Chad (with GPT/Claude) decides; `--resolve N` records that decision and sets any partial aside; only then may a later `--run` request N again. A completed folder reruns with no requests.
+- **Outputs** in `~/Documents/Mother Earth/_source-data/signals-seismic-c6/` (private, outside Git): the 16 files, `fetch-state.jsonl`, `SHA256SUMS`.
 
-### 7.4 What acquisition does **not** include
-No other station, channel (SUR.10 STS-2, horizontals, the barometer), event or window; no AWS objects; no account; no provider contact; no re-reading of response metadata at build time from the network (the page never contacts EarthScope).
+### 7.3 Offline tests (never run against EarthScope)
+`--self-test` drives the real code through a fake connection: **53/53 pass** on the cloud workspace (Python 3.13) and on the Mac's Claude VM (Python 3.10). Output in `reviews/evidence/2026-12-13-signals-c6-assessment-r2/`. Covered:
+- S1 a complete 16-request batch in order, repeats identical, SHA256SUMS correct, receipts free of non-allowlisted headers (a fake client-IP header is dropped), rerun makes no request;
+- S2, each followed by "rerun held before any request until `--resolve`": 401, 403, 429 (with Retry-After), 404, 204, redirect, 500, HTML body, wrong station, wrong sample rate, record outside the span, gzip encoding, streamed oversize, announced oversize, interrupted transfer, short body; no failed body is kept and no error body is stored;
+- S3 read timeout; per-request/run deadline;
+- S4 aggregate ceiling stops the batch (journal total ≤ limit + 1 B);
+- S5 repeat mismatch → HOLD at request 12 with both files kept; restart held; `--resolve` refuses it;
+- S6 retained file corrupted, missing, unrecorded, leftover `.part`, unexpected file → HOLD before any request;
+- S7 intent without outcome → HOLD; after `--resolve`, an explicit run resumes at that request without re-requesting verified ones;
+- S8 an edited list is refused; content summary correct; every request sent only `Accept-Encoding: identity` and the User-Agent;
+- S9 `--verify` before any download reports an empty state.
 
-## 8. Proposed product and page budgets (item 6)
+**Not tested:** the Mac's own system `python3` outside the Claude VM (Chad's Terminal will use it; the script needs 3.9+), a real TLS connection, EarthScope's real responses. The first live request is the first real test, and it stops on anything unexpected.
 
-| Item | Estimate | Proposed cap |
+### 7.4 The single command (for after GPT's recheck and Chad's go; not before)
+From the reviewed packet folder `~/Documents/Mother Earth/_review/signals-c6-downloader-r2/`:
+
+```
+cd ~/Documents/Mother\ Earth/_review/signals-c6-downloader-r2 && shasum -a 256 -c DOWNLOADER-SHA256SUMS && python3 fetch_c6_earthscope.py --run
+```
+
+The hash check stops the command if either file differs from the reviewed bytes.
+
+**Exact bytes for review (13 Dec):**
+
+| File | sha256 |
+|---|---|
+| `phase1/signals/fetch_c6_earthscope.py` | `d6a073bd5436bcd96c0564ddcaf521cd1172f09989eed90b09c4c3ad925cf37a` |
+| `phase1/signals/c6-acquisition-list.json` (pinned inside the script) | `d52cb7c85dbefbed1d5da6b9b8bc4f00557a832742c35c3e688e7af807ba0886` |
+| `phase1/signals/c6-mode-bands.json` (frozen test; used at analysis, not by the downloader) | `4d8086139b6e5616fbc10c6c731f9b3b281c951e13b2ecd24a4091741cb8db30` |
+
+### 7.5 What acquisition does **not** include
+No other station, channel (SUR.10 STS-2, horizontals, barometer), event, window or day; no AWS objects; no account; no provider contact; the page never contacts EarthScope.
+
+## 8. Product and page budgets (item 6; accepted by Chad, 13 Dec)
+
+| Item | Estimate | Cap |
 |---|---|---|
-| Module `signals-seismic-modes.js` (separate, lazy, SRI-pinned) | about 12,000–16,000 B | **≤ 16,000 B** |
-| Spectra, event + control, float32 on 1,729 display points | 13,832 B | ≤ 15,000 B |
+| Module `signals-seismic-modes.js` (separate, lazy, SRI-pinned) | about 12,000–16,000 B | ≤ 16,000 B |
+| Spectra, event + background, float32 on the display points | 13,832 B | ≤ 15,000 B |
 | 120-h envelope, 10-min min/max, float32 | 5,760 B | ≤ 7,000 B |
-| JSON (markers, test results, provenance, table) | about 4,000–6,000 B | ≤ 6,500 B |
+| JSON (bands, test results, provenance, table) | about 4,000–6,000 B | ≤ 6,500 B |
 | **First use (module + 3 data files)** | about 41,600 B | **≤ 45,000 B in 4 requests** |
-| `signals.html` growth (button and loader) | — | ≤ 2,500 B |
-| `sources.html` growth (C6 credit, citations, changes) | — | ≤ 3,000 B |
-| `SOURCE.json` (`modes` block) | — | ≤ 3,500 B growth |
-| Audio | none | 0 (D9) |
-| Host modules `signals-seismic.js` (51,834 B) and `signals-seismic-compare.js` (17,872 B) | unchanged | 0 B change |
-
-Opening C6 must not load §6's waveform files or C5's comparison, and vice versa; one controller per page and the one shared player rule stay as C5 set them.
+| `signals.html` growth | — | ≤ 2,500 B |
+| `sources.html` growth | — | ≤ 3,000 B |
+| `SOURCE.json` growth | — | ≤ 3,500 B |
+| Audio | none | 0 |
+| `signals-seismic.js`, `signals-seismic-compare.js` | unchanged | 0 B change |
 
 ## 9. Owner decisions (item 7)
 
-| # | Decision | Recommended | Alternatives |
-|---|---|---|---|
-| D1 | Event | **Tohoku 2011 (M9.1)** | Kamchatka 2025; Sumatra 2004; Türkiye 2023 (not recommended) — §2.5 |
-| D2 | Station and channel | **II.SUR.00.LHZ** (STS-1, continuity) | II.BFO.00.LHZ; SUR.10.LHZ (STS-2) as a later cross-check |
-| D3 | Window | **120 h from 2011-03-11T12:00Z** | 240 h; a start nearer the origin |
-| D4 | Control | **120 h, 2011-03-03T12:00Z → 03-08T12:00Z** | none (weaker claims); a different quiet window |
-| D5 | Processing | **acceleration, pre-filter 0.10/0.15/2.0/2.5 mHz, mean+linear detrend, full Hann, ×4 display padding** | 10 % cosine taper; velocity units |
-| D6 | Amplitude scale | **linear default, log toggle** | log default |
-| D7 | "Seen here" test | **±4.63 µHz, ≥ 10 dB over control, ≥ 6 dB over local median, fixed before acquisition** | other thresholds, set now (not after) |
-| D8 | Modes marked | **spheroidal ₀S₂…₀S₆, ₂S₁, ₁S₂, ₀S₀, ₁S₃+₃S₁ blended; toroidal not marked** | mark toroidal as "weak on a vertical" |
-| D9 | Audio | **none** | a labelled sonification of measured peaks, later and separate |
-| D10 | Access route | **anonymous dataselect via Chad's Chrome; account only on a recorded authentication refusal; AWS only on a separate go** | account first; AWS first (≈ 270 MB) |
-| D11 | Budgets | **module ≤ 16,000 B; first use ≤ 45,000 B in 4 requests; HTML ≤ 2,500 B; Sources ≤ 3,000 B** | to be remeasured at preview |
-| D12 | Gaps, overlaps, clipping | **stop and report; no interpolation; Chad and GPT decide** | longest clean segment ≥ 96 h; a different window |
+| # | Decision | Status |
+|---|---|---|
+| D1 | Event: Tohoku 2011 | **settled (Chad, 13 Dec)** |
+| D2 | Station and channel: II.SUR.00.LHZ | **settled** |
+| D3 | Event window: half-open 120 h from 2011-03-11T12:00Z | **settled** (half-open per R2) |
+| D4 | Background window: half-open 120 h from 2011-03-03T12:00Z | **settled** (wording per GPT) |
+| D5 | Processing | **frozen in §5.2** for GPT's recheck (R3) |
+| D6 | Amplitude scale: linear default, log toggle | settled with the page budgets |
+| D7 | Test: §5.4 (bands, C1 ≥ 10 dB, C2 ≥ 15 dB, labels; white-noise calibration) | **frozen** for GPT's recheck (R1) |
+| D8 | Bands and reference lines: §4.3 | **frozen** for GPT's recheck (R1) |
+| D9 | Audio: none | **settled** |
+| D10 | Route: anonymous dataselect; account only on a recorded authentication refusal; no AWS | **settled** |
+| D11 | Budgets: §8 | **settled** |
+| D12 | Gaps, conflicting overlaps, clipping: stop and report; no interpolation | proposed (unchanged) |
+| D13 | Downloader and list: §7 (one command, day chunks, ceilings) | **for GPT's focused recheck**, then Chad's acquisition go |
 
 ## 10. Acceptance checks (item 7)
 
 **At acquisition (records only, before any build):**
-- **A1** Every received body within its ceiling; #4's sha256 equals #1's; all files hashed on the Mac, copied privately and byte-compared.
-- **A2** Exactly one channel `II.SUR.00.LHZ`, 1.0 sps, the 2010–2020 epoch, sensitivity 5.6302E9 at 0.05 Hz, 432,000 samples in each window, start and end times exact.
-- **A3** Gap/overlap report for both windows (expected none; any gap stops the work, D12).
+- **A1** Downloader outcome: all 16 verified; every body within its ceiling; aggregate within 6,344,000 B; repeats 12–16 byte-identical to 1–5; SHA256SUMS and journal reported; Claude's pre-run re-read of the EarthScope pages recorded.
+- **A2** Per §5.1: identity, rate, epoch, sub-second phase; returned versus retained bounds and counts per chunk; **exactly 432,000 unique samples** per half-open window; duplicates and dropped-outside counts.
+- **A3** Gaps or conflicting overlaps: none, or stop (D12).
 - **A4** Clipping, step and spike scan reported.
-- **A5** EarthScope access outcome recorded exactly (status, headers, any policy change), including whether the request was anonymous or authenticated.
+- **A5** The access outcome recorded exactly (anonymous; statuses; any policy change).
 
 **Science checks (records only, for GPT before any build):**
-- **A6** The response is evaluated across 0.2–1.2 mHz and its correction factors reported; no water level; a change-of-units round-trip on a synthetic sinusoid passes.
-- **A7** The §5.4 test applied exactly as fixed; a table of every mode with frequency offset, dB over control and dB over local median; nothing labelled "seen here" that fails.
-- **A8** Fault controls: a control spectrum fed in as the "event" yields no "seen here" labels; a shifted marker list (all frequencies +20 µHz) yields materially fewer passes; a synthetic decaying sinusoid at ₀S₂'s frequency with known amplitude is recovered within one bin and within 5 % in amplitude.
-- **A9** Results to GPT for review before any preview build.
+- **A6 Counts → units:** at 0.31 and 0.81 mHz, a synthetic acceleration sinusoid passed through the StationXML response (evaluated from the retained file) to counts, then through §5.2 steps 2–6, returns its amplitude within ±1.5 % and its frequency within one display-grid step; the response's amplitude correction across 0.2–1.2 mHz is reported.
+- **A7** The §5.4 test applied exactly as frozen; a table of every band with peak frequency, amplitude, C1, C2 and label; nothing labelled that fails.
+- **A8 Synthetic controls** (deterministic, fixed seed, through the same steps 5–6 and the same test):
+  - **amplitude:** a steady sinusoid reads its amplitude; a ₀S₂-like decaying sinusoid (Q 455) reads its **window-weighted** amplitude, **0.639083** of its start amplitude for this window, both on-grid and at the worst display-grid offset (⅛ native bin, where the computed shortfall is −1.00 %); tolerance ±1.5 % (`computations-r2.txt`);
+  - **noise model for the synthetic controls:** white Gaussian noise with a fixed seed in both windows; each synthetic component's amplitude is set so its expected peak stands 20 dB above the mean noise amplitude on the display grid;
+  - **positive outside the old tolerance:** decaying sinusoids at the ₀S₂ m = −2 (0.299958 mHz, −9.49 µHz from REM1D) and m = +2 (0.318422 mHz) frequencies over Gaussian noise pass ₀S₂;
+  - **band edge:** a component at the ₀S₃ m = +3 frequency passes ₀S₃;
+  - **absent:** noise only in both windows → no band passes;
+  - **identical event and background** → no band passes (C1 = 0 dB);
+  - **ambiguous:** a component at 0.94000 mHz passes only as the "₃S₁ / ₁S₃ region";
+  - **outside every band:** a component at 0.3826 mHz (near ₀T₂) is attributed to no band.
+- **A9** Results to GPT before any preview build.
 
-**At preview and release (as the workflow):**
-- **A10** Markers only in the three states; the blended label; the "Not Schumann" note and §8 link present; no prediction wording; units, window and processing stated on the page.
-- **A11** Byte caps (D11) met and measured; host seismic modules unchanged; opening C6 does not load §6 or C5 files and vice versa; one player; reduced motion and keyboard readout; text table available without canvas.
-- **A12** REGISTER, Sources (credit, licence, citations, changes) and SOURCE.json complete; private source files outside Git.
+**At preview and release:** A10 labels only as §5.4, the ambiguous region, the "Not Schumann" note and §8 link, no prediction wording, units and processing stated; A11 budgets measured, host modules unchanged, C6/§6/C5 files independent, one player, keyboard and text table; A12 REGISTER, Sources and SOURCE.json complete, private sources outside Git.
 
 ## 11. Recommendation
 
-Accept D1–D12 as recommended. After GPT's review passes, and only on Chad's separate acquisition go with him at the Mac, run the four-request anonymous acquisition (ceiling 6,491,456 B), report A1–A8 to GPT, and only then consider a branch preview. If EarthScope refuses anonymous access after 15 Dec with a recorded authentication-required response, stop and use Chad's account under the existing decision. If any gap or clipping appears, stop and bring the options to Chad and GPT.
+GPT's focused recheck of R1–R3 and the exact downloader (`fetch_c6_earthscope.py` and `c6-acquisition-list.json`, hashes in §7 and the packet). Then, on Chad's separate acquisition go: Claude re-reads the EarthScope pages, Chad runs the one command, Claude reports A1–A5 and then A6–A8 to GPT. No preview build before that.
 
 ## 12. Carried and unchanged
-- C1 protected private preview (`504a4ded`), public activation gated (NOAA/NCEI D4; XRS recheck on or after 18 Dec — raise, don't act).
-- C7 pins in force (manifest `9ef3bd49…6def`, verifier `d39f113d…b42f`); 187 served paths unchanged by this branch.
+- C1 protected private preview (`504a4ded`), public activation gated (NOAA/NCEI D4; XRS recheck on or after 18 Dec: raise, don't act).
+- C7 pins in force (manifest `9ef3bd49…6def`, verifier `d39f113d…b42f`); this branch changes no served path.
 - Remaining SIGNALS items tracked: C6 (this), C7 radar, C9, C11, C12, C14 on Chad's go; C10, C15, C16 blocked; C3b optional; owner decisions O1–O3, O5–O9.
 - ATAP follow-up only after 15 Jan 2027, drafted to Chad first. Unified Workspace not authorised.
 
 ## Sources
-- EarthScope, "Update to user authentication requirement and download quotas", 2 Dec 2026: https://ngf.earthscope.org/news/update-to-user-authentication-requirement-and-download-quotas (read in full 13 Dec)
-- EarthScope, User rate and quota limits: https://docs.earthscope.org/user-limits/ (read in full 13 Dec)
-- EarthScope news index: https://ngf.earthscope.org/news/ (read 13 Dec; no later notice)
-- FDSN network II: https://www.fdsn.org/networks/detail/II/ (read 13 Dec); citation https://doi.org/10.7914/SN/II
-- EarthScope fdsnws-station (text, level=channel) and the AWS `earthscope-geophysical-data` listings: evidence §2–§3
-- USGS ComCat fdsnws-event: evidence §4
-- Moulik, P. & Ekström, G. (2025a), Radial Structure of the Earth: (I) Model Concepts and Data, PEPI, doi:10.1016/j.pepi.2025.107319; dataset Moulik (2025), doi:10.5281/zenodo.8407693 (CC BY 4.0): https://zenodo.org/records/8407693
-- Ding, H. & Shen, W.-B. (2013), Determination of the complex frequencies for the normal modes below 1 mHz after the 2010 Maule and 2011 Tohoku earthquakes, Annals of Geophysics 56(5), S0563, doi:10.4401/ag-6400 (abstract and article page read; tables not read)
-- EarthScope licence letter of 12 Jun 2025 (CC BY 4.0): https://www.unavco.org/data/policies_forms/data-policy/data-license.html (as recorded for §6 and C5; search result re-confirms the wording)
-- Plan `docs/concepts/SIGNALS-COMPLETION-PLAN.md` rev 1.91 §C6; master spec §6; `docs/concepts/SIGNALS-EARTHSCOPE-15DEC-DECISION.md` rev 2; `docs/concepts/SIGNALS-C5-SECOND-STATION-ASSESSMENT.md` rev 2.2 (route precedent only); REGISTER §6 entry; GPT's C7 post-merge check `reviews/2026-12-13-signals-c7-postmerge-check-gpt.md`
+- EarthScope, "Update to user authentication requirement and download quotas", 2 Dec 2026: https://ngf.earthscope.org/news/update-to-user-authentication-requirement-and-download-quotas (read 13 Dec)
+- EarthScope, User rate and quota limits: https://docs.earthscope.org/user-limits/ (read 13 Dec)
+- EarthScope fdsnws-dataselect page: https://service.earthscope.org/fdsnws/dataselect/1/ (read 13 Dec; 24-h recommendation)
+- FDSN network II: https://www.fdsn.org/networks/detail/II/; https://doi.org/10.7914/SN/II
+- EarthScope station metadata, AWS listings, USGS ComCat: rev 1 evidence `reviews/evidence/2026-12-13-signals-c6-assessment/`
+- Moulik & Ekström (2025a), doi:10.1016/j.pepi.2025.107319; dataset doi:10.5281/zenodo.8407693 (CC BY 4.0)
+- Ding, H. & Shen, W.-B. (2013), Annals of Geophysics 56(5), S0563, doi:10.4401/ag-6400: Tables 1–6 and §3.3 read directly 13 Dec through the journal's own PDF viewer
+- GPT's review (filed): `reviews/2026-12-13-signals-c6-assessment-review-gpt.md`, citing FDSN dataselect 1.1 (inclusive end time) and ObsPy `Trace.remove_response` defaults
+- EarthScope licence letter of 12 Jun 2025 (CC BY 4.0): https://www.unavco.org/data/policies_forms/data-policy/data-license.html
 
 ## Revisions
-- Rev 1, 13 Dec 2026: first assessment for GPT's review.
+- **Rev 2, 13 Dec 2026:** R1 (Ding & Shen tables read; frozen bands; ambiguous region; qualified labels; defined test with white-noise-calibrated thresholds C1 ≥ 10 dB, C2 ≥ 15 dB; deterministic controls), R2 (half-open windows; day chunks ending one second early; timestamp assembly), R3 (complete processing incl. ObsPy's disclosed 5 % taper; window-weighted amplitude check 0.639083 ± 1.5 %), P1 (one-command downloader, pinned 16-request list, aggregate ceiling 6,344,000 B, self-test 53/53), GPT's four factual slips; D1–D4, D6, D9–D11 settled by Chad.
+- Rev 1, 13 Dec 2026: first assessment for GPT's review (`b9e84b6b`).

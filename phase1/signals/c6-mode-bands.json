@@ -1,0 +1,153 @@
+{
+ "title": "SIGNALS C6 frozen mode search bands and 'consistent with' test (rev 1, assessment rev 2)",
+ "date": "2026-12-13",
+ "frozen_before_acquisition": true,
+ "band_rule": "band = [lowest published singlet - h, highest published singlet + h], h = one Hann main-lobe half-width for 120 h = 2/432000 Hz = 4.6296 uHz; published singlets are Ding & Shen (2013) 'This paper (average value)' rows (SG records, Maule 2010 and Tohoku 2011)",
+ "source": "Ding, H. & Shen, W.-B. (2013), Annals of Geophysics 56(5) S0563, doi:10.4401/ag-6400 (tables read directly 13 Dec 2026)",
+ "reference": "REM1D f_obs (Moulik & Ekstrom 2025a; doi:10.5281/zenodo.8407693) shown as a reference line only",
+ "bands": [
+  {
+   "id": "0S2",
+   "label": "0S2",
+   "published_singlets_mHz": [
+    0.299958,
+    0.304588,
+    0.309263,
+    0.313835,
+    0.318422
+   ],
+   "band_lo_mHz": 0.2953284,
+   "band_hi_mHz": 0.3230516,
+   "rem1d_fobs_mHz": 0.30945,
+   "table": "Table 2 (printed p6)",
+   "notes": ""
+  },
+  {
+   "id": "2S1",
+   "label": "2S1",
+   "published_singlets_mHz": [
+    0.398662,
+    0.405014,
+    0.410768
+   ],
+   "band_lo_mHz": 0.3940324,
+   "band_hi_mHz": 0.4153976,
+   "rem1d_fobs_mHz": 0.40417,
+   "table": "Table 4 (printed p8)",
+   "notes": ""
+  },
+  {
+   "id": "0S3",
+   "label": "0S3",
+   "published_singlets_mHz": [
+    0.461623,
+    0.464219,
+    0.466535,
+    0.468549,
+    0.470657,
+    0.472843,
+    0.474831
+   ],
+   "band_lo_mHz": 0.4569934,
+   "band_hi_mHz": 0.4794606,
+   "rem1d_fobs_mHz": 0.46848,
+   "table": "Table 3 (printed p7)",
+   "notes": ""
+  },
+  {
+   "id": "0S4",
+   "label": "0S4",
+   "published_singlets_mHz": [
+    0.631015,
+    0.644624,
+    0.64715,
+    0.649545,
+    0.650534
+   ],
+   "band_lo_mHz": 0.6263854,
+   "band_hi_mHz": 0.6551636,
+   "rem1d_fobs_mHz": 0.64679,
+   "table": "Table 6 (printed p10); m=0, \u00b12, \u00b13 only",
+   "notes": "m=+-1 and +-4 singlets not observed by Ding & Shen; band edges may not cover them"
+  },
+  {
+   "id": "1S2",
+   "label": "1S2",
+   "published_singlets_mHz": [
+    0.673533,
+    0.677671,
+    0.680915,
+    0.683541,
+    0.685372
+   ],
+   "band_lo_mHz": 0.6689034,
+   "band_hi_mHz": 0.6900016,
+   "rem1d_fobs_mHz": 0.68013,
+   "table": "Table 6 (printed p10)",
+   "notes": ""
+  },
+  {
+   "id": "0S0",
+   "label": "0S0",
+   "published_singlets_mHz": [
+    0.8146568
+   ],
+   "band_lo_mHz": 0.8100272,
+   "band_hi_mHz": 0.8192864,
+   "rem1d_fobs_mHz": 0.81419,
+   "table": "Table 1",
+   "notes": ""
+  },
+  {
+   "id": "3S1",
+   "label": "3S1 / 1S3 region (ambiguous)",
+   "published_singlets_mHz": [
+    0.942426,
+    0.944713,
+    0.945612
+   ],
+   "band_lo_mHz": 0.9377964,
+   "band_hi_mHz": 0.9502416,
+   "rem1d_fobs_mHz": 0.94435,
+   "table": "Table 5 (printed p9)",
+   "notes": "contains REM1D 1S3 (0.93997 mHz): any pass is labelled for the region, never for one mode"
+  }
+ ],
+ "reference_lines_only": [
+  {
+   "id": "0S5",
+   "rem1d_fobs_mHz": 0.84001,
+   "why": "no published singlet table read"
+  },
+  {
+   "id": "1S3",
+   "rem1d_fobs_mHz": 0.93997,
+   "why": "inside the 3S1 band; not separable"
+  },
+  {
+   "id": "0S6",
+   "rem1d_fobs_mHz": 1.03758,
+   "why": "no published singlet table read"
+  }
+ ],
+ "not_marked": [
+  "0T2",
+  "0T3",
+  "0T4 (toroidal; weak on a vertical sensor)"
+ ],
+ "test": {
+  "grid": "x4 zero-padded amplitude spectrum, spacing 1/(4*432000) Hz = 0.5787 uHz; event and control computed identically",
+  "peak": "maximum of the event amplitude inside the band (inclusive edges); ties: the lowest frequency",
+  "dB": "20*log10(amplitude ratio)",
+  "C1_vs_control": "20*log10(A_event(f_peak)/A_control(f_peak)) >= 10 dB",
+  "C2_vs_local": "20*log10(A_event(f_peak)/median(A_event over the flanks)) >= 15 dB; flanks = [band_lo - 25 uHz, band_lo) and (band_hi, band_hi + 25 uHz], excluding any point inside another band",
+  "not_evaluable": "control amplitude <= 0 or non-finite, event amplitude non-finite, or fewer than 20 flank points -> 'not established by this test'",
+  "labels": {
+   "pass": "enhanced peak consistent with <band label>",
+   "fail": "not established by this test",
+   "never": "absent; detected singlets; splitting parameters; a significance level"
+  },
+  "report": "for every band: peak frequency, peak amplitude, C1, C2 and the label, separately",
+  "threshold_calibration": "chosen before acquisition from white-noise runs through the same window, grid and test: with C1 >= 10 dB and C2 >= 6 dB (rev 2 draft) 61.5 % of 400 noise-only runs passed at least one band; with C1 >= 10 dB and C2 >= 15 dB, 0 of 400 runs (0 of 2,800 band tests); a decaying 0S2 m=-2 component 20 dB above the mean noise amplitude passed in 50 of 50 runs (C1 min 10.34 dB, C2 min 17.19 dB). Real seismic noise is not white; this calibration bounds the white-noise case only"
+ }
+}

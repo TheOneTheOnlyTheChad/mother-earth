@@ -1,0 +1,33 @@
+ 1 mseed      event         2011-03-11T12:00:00 .. 2011-03-12T11:59:59  est 131,072-262,144 B  ceiling 409,600 B
+     https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-11T12:00:00&endtime=2011-03-12T11:59:59&nodata=404
+ 2 mseed      event         2011-03-12T12:00:00 .. 2011-03-13T11:59:59  est 131,072-262,144 B  ceiling 409,600 B
+     https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-12T12:00:00&endtime=2011-03-13T11:59:59&nodata=404
+ 3 mseed      event         2011-03-13T12:00:00 .. 2011-03-14T11:59:59  est 131,072-262,144 B  ceiling 409,600 B
+     https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-13T12:00:00&endtime=2011-03-14T11:59:59&nodata=404
+ 4 mseed      event         2011-03-14T12:00:00 .. 2011-03-15T11:59:59  est 131,072-262,144 B  ceiling 409,600 B
+     https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-14T12:00:00&endtime=2011-03-15T11:59:59&nodata=404
+ 5 mseed      event         2011-03-15T12:00:00 .. 2011-03-16T11:59:59  est 131,072-262,144 B  ceiling 409,600 B
+     https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-15T12:00:00&endtime=2011-03-16T11:59:59&nodata=404
+ 6 stationxml both          2011-03-03T12:00:00 .. 2011-03-16T11:59:59  est 12,000-40,000 B  ceiling 200,000 B
+     https://service.earthscope.org/fdsnws/station/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-03T12:00:00&endtime=2011-03-16T11:59:59&level=response&format=xml&nodata=404
+ 7 mseed      control       2011-03-03T12:00:00 .. 2011-03-04T11:59:59  est 131,072-262,144 B  ceiling 409,600 B
+     https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-03T12:00:00&endtime=2011-03-04T11:59:59&nodata=404
+ 8 mseed      control       2011-03-04T12:00:00 .. 2011-03-05T11:59:59  est 131,072-262,144 B  ceiling 409,600 B
+     https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-04T12:00:00&endtime=2011-03-05T11:59:59&nodata=404
+ 9 mseed      control       2011-03-05T12:00:00 .. 2011-03-06T11:59:59  est 131,072-262,144 B  ceiling 409,600 B
+     https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-05T12:00:00&endtime=2011-03-06T11:59:59&nodata=404
+10 mseed      control       2011-03-06T12:00:00 .. 2011-03-07T11:59:59  est 131,072-262,144 B  ceiling 409,600 B
+     https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-06T12:00:00&endtime=2011-03-07T11:59:59&nodata=404
+11 mseed      control       2011-03-07T12:00:00 .. 2011-03-08T11:59:59  est 131,072-262,144 B  ceiling 409,600 B
+     https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-07T12:00:00&endtime=2011-03-08T11:59:59&nodata=404
+12 mseed      event-repeat  2011-03-11T12:00:00 .. 2011-03-12T11:59:59  est 131,072-262,144 B  ceiling 409,600 B (repeat of 1)
+     https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-11T12:00:00&endtime=2011-03-12T11:59:59&nodata=404
+13 mseed      event-repeat  2011-03-12T12:00:00 .. 2011-03-13T11:59:59  est 131,072-262,144 B  ceiling 409,600 B (repeat of 2)
+     https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-12T12:00:00&endtime=2011-03-13T11:59:59&nodata=404
+14 mseed      event-repeat  2011-03-13T12:00:00 .. 2011-03-14T11:59:59  est 131,072-262,144 B  ceiling 409,600 B (repeat of 3)
+     https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-13T12:00:00&endtime=2011-03-14T11:59:59&nodata=404
+15 mseed      event-repeat  2011-03-14T12:00:00 .. 2011-03-15T11:59:59  est 131,072-262,144 B  ceiling 409,600 B (repeat of 4)
+     https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-14T12:00:00&endtime=2011-03-15T11:59:59&nodata=404
+16 mseed      event-repeat  2011-03-15T12:00:00 .. 2011-03-16T11:59:59  est 131,072-262,144 B  ceiling 409,600 B (repeat of 5)
+     https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-15T12:00:00&endtime=2011-03-16T11:59:59&nodata=404
+16 requests; expected about 1,978,080-3,972,160 B (estimates); aggregate ceiling 6,344,000 B

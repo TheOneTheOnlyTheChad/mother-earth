@@ -1,0 +1,42 @@
+C6 assessment rev 2 — computations (13 Dec 2026, Claude)
+Run in the Claude Science kernel on Chad's Mac (VM, network off, numpy): runs run_nqmc1hrrf39fxf8tr9yw1a2xhy (bands),
+run_s61xq9nhjxv28232fsswqtymqj and run_n04czw0mrnjth42ch5sehz59tj (window-weighted amplitude), run_fdy0vtvvv2ep3djz8b1emd66ms
+and run_y3yhn5xae7vxezjm3gh7ap1wnz (white-noise calibration of the test). Synthetic data only; no waveform.
+
+1. Search bands (R1)
+h = 2/432000 Hz = 4.6296 uHz (one Hann main-lobe half-width at 120 h)
+band = [min published singlet - h, max published singlet + h]; singlets from Ding & Shen "This paper (average value)" rows
+0S2 0.2953284-0.3230516 mHz (REM1D 0.30945 inside)    2S1 0.3940324-0.4153976 (0.40417 inside)
+0S3 0.4569934-0.4794606 (0.46848 inside)               0S4 0.6263854-0.6551636 (0.64679 inside)
+1S2 0.6689034-0.6900016 (0.68013 inside)               0S0 0.8100272-0.8192864 (0.81419 inside)
+3S1 0.9377964-0.9502416 (0.94435 inside; REM1D 1S3 0.93997 also inside -> ambiguous region)
+0S5 0.84001 and 0S6 1.03758 lie in no band (reference lines only)
+gaps between consecutive bands (uHz): 70.981, 41.596, 146.925, 13.74, 120.026, 118.51
+0S2 Table 2 singlet offsets from REM1D 0.30945 mHz (uHz): -9.492, -4.862, -0.187, +4.385, +8.972 (2 of 5 inside +-4.63)
+
+2. Window-weighted amplitude through the frozen steps 5-6 (R3; N = 432000, 1 sps)
+windows: periodic Hann; ObsPy-style 5 % cosine taper at each end (21,600 samples); product w
+sum(Hann) = 216000.0; sum(w) = 215930.5197 (0.032 % lower)
+0S2 decay: f = 0.30945 mHz, Q = 455 (1000/2.19822), tau = Q/(pi f)
+expected window-weighted amplitude / start amplitude: Hann only 0.6390995; Hann x taper 0.6390826 (0.003 % apart)
+amplitude = 2|rfft(x*w, 4N)|/sum(w), peak within +-3 native bins:
+  on grid      steady 1.000000 (exp 1.000000)  decay 0.639083 (exp 0.639083)  freq offset 0
+  +0.5 bin     steady 1.000000                 decay 0.639083                  0
+  +0.125 bin   steady 0.989982 (-1.002 %)      decay 0.632733 (-0.993 %)       +0.125 native bin
+  +0.25 bin    exact                           exact                           0
+  +0.375 bin   -1.002 %                        -0.993 %                        +0.125 native bin
+=> worst display-grid scalloping -1.00 %; acceptance tolerance +-1.5 %; frequency within one display step (0.5787 uHz)
+
+3. White-noise calibration of the 'consistent with' test (R1), display grid 0.19-1.25 mHz, flanks +-25 uHz excluding other bands
+flank points per band: 86, 87, 86, 66, 66, 86, 86
+200 seeds, C1>=10 & C2>=6: per-band false passes 26, 38, 36, 36, 28, 17, 20; runs with any pass 140/200
+400 seeds (seed 7):
+  C1>=10 C2>=6 : per-band max 0.1725, any-band 0.6150
+  C1>=10 C2>=10: 0.0350, 0.1225
+  C1>=10 C2>=12: 0.0125, 0.0200
+  C1>=10 C2>=15: 0.0000, 0.0000   <- frozen
+  C1>=15 C2>=10: 0.0100, 0.0300
+  C1>=20 C2>=10: 0.0025, 0.0100
+  noise C2 percentiles 50/99/99.9: 5.58 / 11.45 / 13.17 dB; noise C1 99/99.9: 23.9 / 31.65 dB
+positive control: decaying 0S2 m=-2 component (0.299958 mHz, Q 455), window-weighted amplitude 10x the mean noise amplitude (20 dB), 50 seeds:
+  C1 min 10.34 dB, median 19.68; C2 min 17.19 dB, median 20.44 -> 50/50 pass at C1>=10, C2>=15

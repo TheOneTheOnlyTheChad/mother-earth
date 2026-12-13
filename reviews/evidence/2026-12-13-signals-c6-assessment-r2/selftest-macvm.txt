@@ -1,0 +1,6 @@
+Run in the Mac's Claude VM (device shell) from ~/Documents/Mother Earth/_review/signals-c6-downloader-r2/ after `sha256sum -c DOWNLOADER-SHA256SUMS` (both OK):
+fetch_c6_earthscope.py d6a073bd5436bcd96c0564ddcaf521cd1172f09989eed90b09c4c3ad925cf37a
+c6-acquisition-list.json d52cb7c85dbefbed1d5da6b9b8bc4f00557a832742c35c3e688e7af807ba0886
+Python 3.10.12; 2026-12-13 15:00:59 SAST; exit 0; 53 pass lines; "self-test: PASS".
+Also: `--verify --out <the real private folder>` printed "no source folder yet ... nothing to verify"; no signals-seismic-c6 folder exists (nothing downloaded).
+Full pass list identical in wording to selftest-cloud.txt (S1a-S9; S8c counted 81 fixture requests).
