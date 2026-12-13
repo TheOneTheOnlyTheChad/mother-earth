@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 13 Dec 2026
 
+## 13 Dec, 05:20 SAST (journal clock: last file 03:20:16 UTC; check 03:39 UTC) — **SIGNALS C7 acquisition complete** (44/44 verified)
+- **Chad's go (13 Dec):** "ok give me the script lets try", then "ok its running gonna leave it running".
+- **Run:** `--remaining` in his own Terminal after the `shasum` checks; one sign-in; batches 1–4. Both manifests validated against ESA's manifests; no failure, no uncertain intent, no partial or rejected file.
+- **Claude's independent check:** 44/44 files match the pinned size and provider checksum, 206,343,057 B; local `SHA256SUMS` and `provider-checksums.txt` written; no credential in the journal. Record `reviews/evidence/2026-12-13-signals-c7-acquisition/ACQUISITION-RESULT.md`. Files private on the Mac, never committed.
+- **Next:** science checks for GPT and Chad before any preview build. No build, merge or deployment; C1 and C5 unchanged.
+
 ## 13 Dec, 05:16 SAST (journal clock: 03:16:01–03:16:04 UTC) — **SIGNALS C7 single-file pilot verified** (acquisition of one file on Chad's Approve line)
 - **GPT's downloader r2 recheck:** PASS for the single-file pilot; filed unchanged `reviews/2026-12-13-signals-c7-downloader-r2-recheck-gpt.md` (`ac804285…ebe9`) with evidence zip (`47da4d44…03c5`, internal 7/7).
 - **Chad's Approve line (13 Dec):** "Approve: Run only the SIGNALS C7 single-file pilot at `1450ae758df00391dfcc7cea698a2b6c59b2702d`: order 1, southern SCL_20m.jp2, exactly 205,483 B. Save privately on the Mac, verify its pinned provider checksum, then stop and report. No remaining-file downloads, automatic re-fetches, source switching, build, merge or deployment."
