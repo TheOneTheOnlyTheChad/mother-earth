@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 13 Dec 2026
 
+## 13 Dec, 16:21 SAST (clock reading) — **SIGNALS C6 boundary repair done; both windows assembled to 432,000** (records only)
+- Chad ran the approved command once (16:19:43–16:20:01 SAST): 10/10 verified, 40,960 B of 81,920 B, each a one-sample record at its target; originals and journal unchanged.
+- Offline: 25 files / 732 records decode; assembly event and background each **432,000 samples**, phase +69,500 µs, bounds 12:00:00.069500 → 11:59:59.069500, 5 inserted each with provenance, 0 overlaps, 0 conflicts, 0 gaps. Derived sha256 event `f005fd67…b64a`, background `07b74e73…3f03`. Record `reviews/evidence/2026-12-13-signals-c6-boundary-repair-result/REPAIR-AND-ASSEMBLY-RESULT.md` (notes a provenance wording slip in the report).
+- For GPT. Science, preview and the rev 2 processing review held.
+
 ## 13 Dec (Chad's Approve line) — **SIGNALS C6 boundary repair r2 approved for one run** (records only)
 - GPT's r2 recheck filed unchanged (`1d43ca87…2b72`; zip `04c435eb…45fe`): PASS for the initial single ten-request repair; no resolve/retry/resume or wider acquisition; failed-receipt byte count carried as a limit.
 - **Chad (13 Dec), verbatim:** "Approve: Run only the initial C6 boundary repair at ec6fe6cb4a4e9db8793eae80463035789aa70b5b, using script SHA256 9dae17fcd3d6fe9b99c581b7146b10e006b1905572c107dff708c28a050837f3 and unchanged list SHA256 b0da55c755a6ba9bcf03cabf30970408264d9e1f254812b8994ab1f4773ab907. Maximum 8,192 B per request and 81,920 B combined. Keep originals unchanged."
