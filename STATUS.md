@@ -4,6 +4,82 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 13 Dec 2026
 
+## 13 Dec, 20:11 SAST (clock reading) — **SIGNALS C6 release candidate** (for GPT's final RC review; no merge or deployment)
+- **Chad (13 Dec), verbatim:** "Approve: C6 release-candidate preparation from `726362a3c90bad77545b0e017ab30ab13cc39004`." With: "File GPT’s review and evidence unchanged. Preserve the reviewed C6 results and served bytes. Resolve the two historical size gates on their reviewed commit pairs without relaxing caps, and restore or explain the unrelated C4 screenshot change. Complete REGISTER, release records, the clean-export manifest and verifier pins. Return the exact RC commit and checks to GPT before merge or deployment. Keep cleanup until release verification is complete"
+- GPT's preview review filed unchanged (`3533a994…b54d`; zip `931904ad…56da`): PASS.
+- Served candidate `12b9297a484f486ce7d01ab8354c706a2513d5c1`: no served path changes from `726362a3`.
+  - The C4 screenshot is restored to its parent bytes. The swelldir suite had overwritten it.
+  - Compare 15b (2,187 B ≤ 4,000) and spectral-OLI 0d (2,172 B ≤ 3,000) are frozen on their reviewed pairs, with caps unchanged and new fault controls; historical gates 60/0.
+- Manifest `8b74855d…fcb0`: 192 paths; added 5, changed 2, removed 0. Verifier `7871219b…3334`: local 192/192 with manifest_ok; every tamper control is caught.
+- REGISTER C6 entry; RC record `reviews/2026-12-13-signals-c6-rc.md`; release record prepared.
+- Cleanup is held until release verification.
+
+## 13 Dec, 19:16 SAST (clock reading) — **SIGNALS C6 branch preview: §6 Earth's normal modes** (for GPT; no merge or deployment)
+- **Chad (13 Dec), verbatim:** "Approve: C6 preview preparation from 7f74e26804aef1177c0499323222da0a0670818d." With: "File GPT’s recheck and evidence unchanged. Use the exact reviewed results, corrected provenance and qualified labels. Keep all seven rows, the ambiguous region, agreed budgets and no-audio choice. Return the preview candidate and checks to GPT. No further acquisition, retuning, merge or deployment."
+- GPT's spectra recheck filed unchanged (`b0d5229a…37bc`; zip `d3489fa2…c64c`): PASS, R1 closed.
+- Branch `signals-c6-build`. New: a lazy view inside §6 (`signals-seismic-modes.js`, 15,879 B) and three pinned files plus SOURCE.json in `assets/signals/seismic-modes/`. It shows the reviewed seven rows exactly, the ambiguous region and no audio. First open: 4 requests, 42,447 B (≤ 45,000). `signals.html` +2,467 B; `sources.html` +2,339 B. §6 and C5 are byte-identical.
+- Tests:
+  - builder `--check` OK; builder suite 17/0;
+  - C6 UI suite 104/0; all 23 deliberate breaks fail it;
+  - historical gates 56/0, after freezing C7's 0g/0h (T1);
+  - the other SIGNALS suites pass, except compare 15b and spectral-oli 0d (both carried, both fail on the base).
+- Record `reviews/2026-12-13-signals-c6-preview.md`. Waiting for GPT's review.
+
+## 13 Dec, 17:41 SAST (clock reading) — **SIGNALS C6: GPT's result review filed; full spectra added to the Mac packet (R1)** (records only)
+- GPT's result review filed unchanged (`4a125428…2d88`; zip `82c93615…aef4`): PASS input integrity, A4 (independently recomputed) and summary consistency; HOLD final spectrum acceptance and preview pending R1.
+- R1: the two existing spectrum `.npy` files copied unmodified from the private cloud cache to `_review/signals-c6-real-run/spectra/` (not Git): 1,832 points each, 0.1904–1.25 mHz; raw payload hashes equal the recorded `6471f01f…4092` / `54db28dd…abae6`; container hashes recorded separately. No rerun or retuning.
+- Wording: A4 = "no flags under the stated clipping/step/spike criteria" (8,388,000 counts is an assumed digital bound, not a sensor limit); the driver checks the three package versions, not Python (interpreter from the prior record and a post-run check). Preview held for GPT's final comparison.
+
+## 13 Dec, 17:16 SAST (clock reading) — **SIGNALS C6 real-data processing done** (records only; for GPT before any preview)
+- On Chad's Approve line at `fd14fc83`; GPT's processing r1 review (PASS) filed unchanged (`9dc83d62…eaca`; zip `acc222d6…a6d8`). Driver `c6_real_run.py` committed before the run (`4111d8d6`).
+- 23 scoped inputs copied to the private cloud cache, hashes 23/23 before and after. ObsPy 1.5.2 decode equals both verified assemblies (432,000 each, +69,500 µs); response identical at both starts; A4: no flags under the stated clipping/step/spike criteria.
+- Frozen test: **5 of 7 bands pass** (₀S₂, ₀S₃, ₀S₄, ₀S₀, ₃S₁/₁S₃ region); ₂S₁ and ₁S₂ not established. Record `reviews/2026-12-13-signals-c6-real-run.md`. No preview, merge or deployment.
+
+## 13 Dec, 16:45 SAST (clock reading) — **SIGNALS C6 processing evidence (synthetic) and ObsPy environment** (for GPT)
+- GPT's repair-result review filed unchanged (`f0dbd11e…b60b`; zip `e4a49b11…16d7`): PASS acquisition, repair, assembly.
+- Provenance carried in `phase1/signals/c6-input-provenance.json` (event originals repeated; background originals and repairs once).
+- Environment `c6-obspy` (cloud): Python 3.13.18, ObsPy 1.5.2, NumPy 2.5.3, SciPy 1.18.1. ObsPy taper is 2.5 % per end (rev 2 said 5 %): assessment rev 2.1. Synthetic evidence: amplitude/units checks all within ±1.5 %; all 7 detection controls as expected; 0/150 white-noise false passes. Record `reviews/2026-12-13-signals-c6-processing-evidence.md`. No real waveform processed; science and preview held.
+
+## 13 Dec, 16:21 SAST (clock reading) — **SIGNALS C6 boundary repair done; both windows assembled to 432,000** (records only)
+- Chad ran the approved command once (16:19:43–16:20:01 SAST): 10/10 verified, 40,960 B of 81,920 B, each a one-sample record at its target; originals and journal unchanged.
+- Offline: 25 files / 732 records decode; assembly event and background each **432,000 samples**, phase +69,500 µs, bounds 12:00:00.069500 → 11:59:59.069500, 5 inserted each with provenance, 0 overlaps, 0 conflicts, 0 gaps. Derived sha256 event `f005fd67…b64a`, background `07b74e73…3f03`. Record `reviews/evidence/2026-12-13-signals-c6-boundary-repair-result/REPAIR-AND-ASSEMBLY-RESULT.md` (notes a provenance wording slip in the report).
+- For GPT. Science, preview and the rev 2 processing review held.
+
+## 13 Dec (Chad's Approve line) — **SIGNALS C6 boundary repair r2 approved for one run** (records only)
+- GPT's r2 recheck filed unchanged (`1d43ca87…2b72`; zip `04c435eb…45fe`): PASS for the initial single ten-request repair; no resolve/retry/resume or wider acquisition; failed-receipt byte count carried as a limit.
+- **Chad (13 Dec), verbatim:** "Approve: Run only the initial C6 boundary repair at ec6fe6cb4a4e9db8793eae80463035789aa70b5b, using script SHA256 9dae17fcd3d6fe9b99c581b7146b10e006b1905572c107dff708c28a050837f3 and unchanged list SHA256 b0da55c755a6ba9bcf03cabf30970408264d9e1f254812b8994ab1f4773ab907. Maximum 8,192 B per request and 81,920 B combined. Keep originals unchanged."
+- Command handed to Chad; he runs it once. Any stop holds for review. Science and preview held.
+
+## 13 Dec, 16:06 SAST (clock reading) — **SIGNALS C6 boundary repair r2** (offline only; for GPT's narrow recheck)
+- GPT's narrow review of r1 filed unchanged (`8c55d0b6…7727`; zip `93ad6e38…13f0`): REVISE R1 (byte order), R2 (deadline after EOF), P1 (decoder test).
+- `c6_boundary.py` now `9dae17fc…37f3`; list unchanged `b0da55c7…b907`. R1 contradiction refused and offsets bounded; R2 deadline checked after every blocking step incl. EOF and before adoption; P1 varying Steim-1/Steim-2 tests asserting every packing. Old r1 reproduces both faults; r2 refuses them. Self-test 63/63 (cloud, Mac VM); real originals still decode and stay unchanged. Record `reviews/2026-12-13-signals-c6-boundary-repair-r2.md`. Not run against EarthScope.
+
+## 13 Dec, 15:45 SAST (clock reading) — **SIGNALS C6 boundary repair prepared** (offline only; for GPT's narrow check)
+- GPT's acquisition/boundary review filed unchanged (`72d8aec9…ea48`; zip `13635034…4e1c`): PASS diagnosis and ten-request scope; A2/A3 held.
+- `phase1/signals/c6_boundary.py` (`a7a68d0f…2cd9`) and `c6-boundary-list.json` (`b0da55c7…b907`): ten one-second requests (8,192 B each, 81,920 B total), originals re-hashed before any request and never touched, repairs in `boundary-repair/`; offline assembly to 432,000 per window with exact-overlap checks. Self-test 47/47 (cloud, Mac VM). Real originals offline: 722 records decode with consistent Steim constants; missing set = exactly the ten targets. Record `reviews/2026-12-13-signals-c6-boundary-repair-prep.md`. Not run against EarthScope.
+- Paper: private copy `research/signals-c6/` (sha256 `591af45f…5f4b`); the Downloads copy moved to `_to_delete/` after a byte-identical check.
+- Science, preview and the rev 2 processing review stay held. C1 protected; C7 pins in force.
+
+## 13 Dec, 15:25 SAST (clock reading) — **SIGNALS C6 acquired (16/16 verified); A2 boundary-sample finding** (records only)
+- **Chad ran the one command** 15:23:51–15:24:22 SAST (before GPT's focused recheck; his decision). Anonymous, all HTTP 200; 16/16 verified; repeats byte-identical; 2,966,869 B of the 6,344,000 B ceiling. Private folder `_source-data/signals-seismic-c6/`. Record `reviews/evidence/2026-12-13-signals-c6-acquisition/ACQUISITION-RESULT.md`.
+- **Header check:** no gaps inside chunks; sample phase +0.0695 s, so each chunk ends at 11:59:58.0695 and the 11:59:59.0695 sample was trimmed by the inclusive end time: **431,995 of 432,000 samples per window** (five one-sample boundary gaps each). Rev 2's chunk design flaw; analysis stops per D12. Proposed bounded fix: ten one-second boundary requests (≤ 81,920 B), for GPT's review and Chad's go.
+- Ding & Shen PDF saved to `~/Downloads` from the pane's save dialog (not used; not in Git).
+
+## 13 Dec, 15:01 SAST (clock reading) — **SIGNALS C6 assessment rev 2 and downloader draft** (for GPT's focused recheck)
+- **Chad (13 Dec):** going with GPT's direction (Tohoku 2011, II.SUR.00.LHZ, matched five-day windows, no audio, proposed budgets); address R1–R3 and the slips; prepare a one-command Terminal downloader (C7 approach) and test it offline on the Mac; hold the download until review.
+- **Filed unchanged:** GPT's review `reviews/2026-12-13-signals-c6-assessment-review-gpt.md` (`9c374562…bf65`) and its evidence zip (`9da69ed9…52f6`).
+- **Assessment rev 2:** R1 Ding & Shen Tables 1–6 read directly (journal PDF viewer in Chad's Chrome); frozen bands `phase1/signals/c6-mode-bands.json` (`4d808613…db30`); test C1 ≥ 10 dB, C2 ≥ 15 dB (white-noise calibration: 6 dB passed noise in 61.5 % of runs; 15 dB in 0 of 400); R2 half-open windows and 24-h chunks ending at …:59:59; R3 processing frozen (ObsPy 5 % taper disclosed), amplitude check 0.639083 ± 1.5 %; four slips fixed.
+- **Downloader (never run against EarthScope):** `phase1/signals/fetch_c6_earthscope.py` (`d6a073bd…f37a`) with `c6-acquisition-list.json` (`d52cb7c8…0886`): 16 sequential anonymous requests, aggregate ceiling 6,344,000 B, journal, reconcile-before-resume, repeat check, no retries or AWS fallback. Self-test 53/53 (cloud Python 3.13; Mac Claude VM Python 3.10). Packet `~/Documents/Mother Earth/_review/signals-c6-downloader-r2/`; the unreviewed r1 draft folder moved to `_to_delete/`.
+- **Note:** one attempt to open the paper's PDF address in the built-in browser pane may have shown Chad a save dialog; nothing was saved.
+- **Nothing** downloaded, no account, contact, build, merge or deployment. Plan rev 1.93, checklist rev 190. C1 protected; C7 pins in force; everything else carried.
+
+## 13 Dec, 14:28 SAST (clock reading) — **SIGNALS C6 assessment rev 1** (docs only, for GPT)
+- **Chad's go (13 Dec):** C6 docs-only assessment of Earth's normal modes on a dedicated branch from fresh main `7c155719`; no dataset acquisition, account changes, provider contact, implementation or deployment.
+- **Branch** `signals-c6-assessment`. **Assessment** `docs/concepts/SIGNALS-C6-NORMAL-MODES-ASSESSMENT.md` rev 1; **evidence** `reviews/evidence/2026-12-13-signals-c6-assessment/` (metadata capture, computations, SHA256SUMS).
+- **Recommended:** Tohoku 2011 (M9.1) on II.SUR.00.LHZ (STS-1 + E300, one 2010–2020 epoch), 120 h from 11 Mar 12:00 UTC, control 3–8 Mar 2011; REM1D observed reference frequencies (CC BY 4.0) as the cited table; Ding & Shen 2013 for modes observed after Tohoku (abstract only; tables not read); predeclared "seen here" test; no audio.
+- **Access:** EarthScope's 2 Dec notice (re-read 13 Dec; no later notice) keeps anonymous dataselect at up to 1 GB/day after 15 Dec; untestable before 15 Dec; account only on a recorded authentication refusal. fdsnws-availability still retired. Four requests, expected 1.97–3.94 MB (estimates), ceiling 6,491,456 B; AWS listings (verified) 269,424,128 B as fallback only.
+- **Nothing** downloaded, no account, contact, build, merge or deployment. C1 protected; C7 pins in force; plan rev 1.92, checklist rev 189; everything else carried.
+
 ## 13 Dec, 12:18 SAST (clock reading at the records) — **SIGNALS C7 closed out** (records only)
 - **Chad (13 Dec):** C7 close-out with existing grants (away from the Mac); file GPT's post-merge check; remove Claude's source copies, preserve his originals; tidy the C7 packets; delete only the three merged C7 branches; mirror/Project sync and handover; fix the stale C7 plan rows; prepare the next thread for C6's docs-only assessment (orient, verify, report, HOLD). No downloads, no next-item build.
 - **GPT's post-merge check (PASS for close-out)** filed unchanged: `reviews/2026-12-13-signals-c7-postmerge-check-gpt.md` (`65415aa4…3366`).

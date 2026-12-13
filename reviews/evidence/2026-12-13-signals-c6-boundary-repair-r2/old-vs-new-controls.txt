@@ -1,0 +1,4 @@
+OLD parse of contradictory record: [365779719] ; old check_repair_body accepts: True
+NEW refused: record at byte 0: header byte order and blockette 1000 word order (0) contradict
+OLD late EOF: returned | journal outcome: ['verified']
+NEW late EOF: stopped: repair 1: request deadline passed at EOF after 512 B; not retried, not adopted | journal outcome: ['deadline']

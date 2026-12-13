@@ -1,0 +1,3 @@
+DIFFERS: sur-lhz-20110311T1200-acc-minmax-10min-R1.f32
+DIFFERS: unexpected file extra.bin
+test_build_seismic_modes: 17 passed, 0 failed

@@ -1,5 +1,25 @@
 # SIGNALS programme checklist (compact current view)
 
+**Rev 198, 13 Dec 2026 — compact current view.** Rev 198: **C6** ☑ GPT preview PASS filed; ☑ RC (candidate `12b9297a`, manifest 192, verifier pinned, REGISTER, release record prepared); ☐ GPT final RC review; ☐ Chad's production Approve line; ☐ release, live 192/192, post-merge check; ☐ cleanup after verification.
+
+**Rev 197, 13 Dec 2026 — compact current view.** Rev 197: **C6** ☑ GPT spectra recheck PASS filed; ☑ Chad's preview Approve line; ☑ branch preview `signals-c6-build` (budgets met, tests pass, breaks fail the suite); ☐ GPT preview review; ☐ RC; ☐ release (Chad's Approve line). No merge or deployment.
+
+**Rev 196, 13 Dec 2026 — compact current view.** Rev 196: **C6** ☑ GPT result review filed (PASS integrity/A4/summary; R1); ☑ full spectra in the private Mac packet, hashes equal; ☑ A4 and environment wording; ☐ GPT's seven-row comparison; ☐ preview (on Chad's go after that). No merge or deployment.
+
+**Rev 195, 13 Dec 2026 — compact current view.** Rev 195: **C6** ☑ GPT processing review PASS; ☑ Chad's Approve line; ☑ real-data run: ObsPy decode = assemblies, A4 no flags under the stated criteria, frozen test 5/7 bands consistent; ☐ GPT review of the result; ☐ preview (on Chad's go after that). No merge or deployment.
+
+**Rev 194, 13 Dec 2026 — compact current view.** Rev 194: **C6** ☑ GPT PASS acquisition/repair/assembly filed; ☑ provenance file; ☑ ObsPy environment (1.5.2) and synthetic processing evidence (assessment rev 2.1, taper correction); ☐ GPT processing review; ☐ Chad's go for real-data processing; preview held.
+
+**Rev 193, 13 Dec 2026 — compact current view.** Rev 193: **C6** ☑ GPT r2 recheck PASS; ☑ Chad's Approve line; ☑ ten-request repair run (10/10, 40,960 B); ☑ offline assembly 432,000 + 432,000, 0 gaps/conflicts; ☐ GPT review of A2–A5; ☐ rev 2 processing review (incl. ObsPy environment); science and preview held.
+
+**Rev 192, 13 Dec 2026 — compact current view.** Rev 192: **C6** ☑ GPT narrow review of the repair r1 filed (REVISE R1–R2, P1); ☑ repair r2 (byte-order validation, deadlines after every blocking step, stronger decoder tests), self-test 63/63; ☐ GPT recheck; ☐ Chad's repair go; ☐ A2–A5; ☐ rev 2 processing review; science and preview held.
+
+**Rev 191, 13 Dec 2026 — compact current view.** Rev 191: **C6** ☑ acquisition run by Chad (16/16, repeats identical); ☑ boundary finding (431,995/432,000); ☑ GPT boundary review PASS (ten-request scope); ☑ repair downloader and assembly prepared, self-test 47/47, real-data offline checks; ☐ GPT narrow check; ☐ Chad's repair go; ☐ A2–A5; ☐ rev 2 processing review; science and preview held. C1 protected, C7 pins in force.
+
+**Rev 190, 13 Dec 2026 — compact current view.** Rev 190: **C6** ☑ GPT review of rev 1 filed (REVISE R1–R3, P1); ☑ Chad: GPT's direction (D1–D4, D6, D9–D11 settled); ☑ assessment rev 2 (R1 bands and calibrated test, R2 half-open windows, R3 frozen processing, slips); ☑ downloader draft and pinned 16-request list, self-test 53/53 (never run live); ☐ GPT focused recheck; ☐ Chad's acquisition go; ☐ acquisition and A1–A8. C1 protected, C7 pins in force, everything else carried.
+
+**Rev 189, 13 Dec 2026 — compact current view.** Rev 189: **C6** ☑ Chad's go for the bounded docs-only normal-modes assessment; ☑ branch `signals-c6-assessment` from `7c155719`; ☑ assessment rev 1 and evidence (metadata, listings and published tables read; nothing downloaded); ☐ GPT review; ☐ Chad's decisions D1–D12; ☐ acquisition (separate go). C1 protected, C7 pins in force, everything else carried.
+
 **Rev 188, 13 Dec 2026 — compact current view.** Rev 188: **C7 closed out** ☑ GPT post-merge check PASS filed unchanged; ☑ container source copy and scratch removed (Mac originals kept, SHA256SUMS OK); ☑ `_review` C7 packets tidied (33 Git-identical to `_to_delete`, 36 unique retained); ☑ three C7 branches deleted after containment (12 remain); ☑ plan rev 1.91 stale C7 rows corrected (Sentinel-2 released; radar a separate later sub-step; D6 deferred); ☑ mirror and Project synced; ☑ handover to the C6 assessment thread (orient, verify, report, HOLD). **C6 docs-only assessment prepared, not started (Chad's go).** C1 protected; C7 pins in force; everything else carried.
 
 **Rev 187, 13 Dec 2026 — compact current view.** Rev 187: **C7 released** ☑ GPT final RC review PASS (filed after the merge); ☑ Chad's Approve line; ☑ merge `2dd1f034`, Pages #1423; ☑ live manifest and pinned verifier 187/187 with manifest_ok; ☑ focused live checks; ☐ close-out (container source copy, Mac `_review`, branches, handover). **In-force pins now C7:** manifest `9ef3bd49…6def`, verifier `d39f113d…b42f`. C1 protected; everything else carried.

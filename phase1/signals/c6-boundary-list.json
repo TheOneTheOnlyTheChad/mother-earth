@@ -1,0 +1,211 @@
+{
+ "title": "SIGNALS C6 boundary repair list (ten one-second requests)",
+ "rev": 1,
+ "date": "2026-12-13",
+ "reviewed_scope": "GPT acquisition/boundary review 13 Dec 2026 (PASS ten-request scope)",
+ "aggregate_ceiling_bytes": 81920,
+ "originals": {
+  "folder": "signals-seismic-c6",
+  "journal_sha256": "0f7182d9949cb324d545886dcb1eb860cbe2c095ef3b51bde6450e2bc3bc5e9c",
+  "files": [
+   {
+    "order": 1,
+    "file": "c6-01-II.SUR.00.LHZ.2011-03-11T120000-2011-03-12T115959.mseed",
+    "bytes": 200704,
+    "sha256": "ae22161e21752edb7f1cbd1cb922a235f98608fad025b95b13a88a492022d3d5"
+   },
+   {
+    "order": 2,
+    "file": "c6-02-II.SUR.00.LHZ.2011-03-12T120000-2011-03-13T115959.mseed",
+    "bytes": 196608,
+    "sha256": "81be5376b6ede440b7de6b093d7f0cc5fb3c9cad21db777876ded4da4a5bda22"
+   },
+   {
+    "order": 3,
+    "file": "c6-03-II.SUR.00.LHZ.2011-03-13T120000-2011-03-14T115959.mseed",
+    "bytes": 196608,
+    "sha256": "ad0b2f3e206cc93c1632aeef9c90e2825d458d13c18ddc97ebe8dfdf031047e8"
+   },
+   {
+    "order": 4,
+    "file": "c6-04-II.SUR.00.LHZ.2011-03-14T120000-2011-03-15T115959.mseed",
+    "bytes": 196608,
+    "sha256": "ad951d80f1889e230136f63a985c1ff272e64ce5ab95edbecac021d3b2b24e95"
+   },
+   {
+    "order": 5,
+    "file": "c6-05-II.SUR.00.LHZ.2011-03-15T120000-2011-03-16T115959.mseed",
+    "bytes": 196608,
+    "sha256": "b17ec3dc54d87782e972024f2887d4cf5871ed0cb7dfdf5d3a877d8238ad61fb"
+   },
+   {
+    "order": 6,
+    "file": "c6-06-II.SUR.00.LHZ.2011-03-03T120000-2011-03-16T115959.response.xml",
+    "bytes": 9557,
+    "sha256": "db78aafce399c577ea26a063a7384156b6436fda579b413ece68eac546318d55"
+   },
+   {
+    "order": 7,
+    "file": "c6-07-II.SUR.00.LHZ.2011-03-03T120000-2011-03-04T115959.mseed",
+    "bytes": 196608,
+    "sha256": "f613f9919bd86aeb915bec606c5619b6ad52a2ee09760478ce0fcdffc958f42d"
+   },
+   {
+    "order": 8,
+    "file": "c6-08-II.SUR.00.LHZ.2011-03-04T120000-2011-03-05T115959.mseed",
+    "bytes": 196608,
+    "sha256": "190f6d577d6052323d1e8eec1029966a147d6bebbc024ed28aa66fba6d5210a6"
+   },
+   {
+    "order": 9,
+    "file": "c6-09-II.SUR.00.LHZ.2011-03-05T120000-2011-03-06T115959.mseed",
+    "bytes": 196608,
+    "sha256": "2d8db1c1a586d2a977374e6fb79663584e948dbe53aa627bde93c8ea73fe1b43"
+   },
+   {
+    "order": 10,
+    "file": "c6-10-II.SUR.00.LHZ.2011-03-06T120000-2011-03-07T115959.mseed",
+    "bytes": 196608,
+    "sha256": "aa02f3d30b7f655fc92408bf34c7e6d7166c0de32997185a1e3cba682e51e48e"
+   },
+   {
+    "order": 11,
+    "file": "c6-11-II.SUR.00.LHZ.2011-03-07T120000-2011-03-08T115959.mseed",
+    "bytes": 196608,
+    "sha256": "cfa9490f525db19f17d843c188159f59b541ce3755a8c38c139a85039d44a501"
+   },
+   {
+    "order": 12,
+    "file": "c6-12-II.SUR.00.LHZ.2011-03-11T120000-2011-03-12T115959-repeat.mseed",
+    "bytes": 200704,
+    "sha256": "ae22161e21752edb7f1cbd1cb922a235f98608fad025b95b13a88a492022d3d5"
+   },
+   {
+    "order": 13,
+    "file": "c6-13-II.SUR.00.LHZ.2011-03-12T120000-2011-03-13T115959-repeat.mseed",
+    "bytes": 196608,
+    "sha256": "81be5376b6ede440b7de6b093d7f0cc5fb3c9cad21db777876ded4da4a5bda22"
+   },
+   {
+    "order": 14,
+    "file": "c6-14-II.SUR.00.LHZ.2011-03-13T120000-2011-03-14T115959-repeat.mseed",
+    "bytes": 196608,
+    "sha256": "ad0b2f3e206cc93c1632aeef9c90e2825d458d13c18ddc97ebe8dfdf031047e8"
+   },
+   {
+    "order": 15,
+    "file": "c6-15-II.SUR.00.LHZ.2011-03-14T120000-2011-03-15T115959-repeat.mseed",
+    "bytes": 196608,
+    "sha256": "ad951d80f1889e230136f63a985c1ff272e64ce5ab95edbecac021d3b2b24e95"
+   },
+   {
+    "order": 16,
+    "file": "c6-16-II.SUR.00.LHZ.2011-03-15T120000-2011-03-16T115959-repeat.mseed",
+    "bytes": 196608,
+    "sha256": "b17ec3dc54d87782e972024f2887d4cf5871ed0cb7dfdf5d3a877d8238ad61fb"
+   }
+  ]
+ },
+ "rows": [
+  {
+   "order": 1,
+   "group": "event",
+   "file": "c6b-01-II.SUR.00.LHZ.2011-03-12T115959-120000.mseed",
+   "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-12T11:59:59&endtime=2011-03-12T12:00:00&nodata=404",
+   "request_start": "2011-03-12T11:59:59",
+   "request_end_inclusive": "2011-03-12T12:00:00",
+   "target_sample": "2011-03-12T11:59:59.069500",
+   "ceiling_bytes": 8192
+  },
+  {
+   "order": 2,
+   "group": "event",
+   "file": "c6b-02-II.SUR.00.LHZ.2011-03-13T115959-120000.mseed",
+   "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-13T11:59:59&endtime=2011-03-13T12:00:00&nodata=404",
+   "request_start": "2011-03-13T11:59:59",
+   "request_end_inclusive": "2011-03-13T12:00:00",
+   "target_sample": "2011-03-13T11:59:59.069500",
+   "ceiling_bytes": 8192
+  },
+  {
+   "order": 3,
+   "group": "event",
+   "file": "c6b-03-II.SUR.00.LHZ.2011-03-14T115959-120000.mseed",
+   "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-14T11:59:59&endtime=2011-03-14T12:00:00&nodata=404",
+   "request_start": "2011-03-14T11:59:59",
+   "request_end_inclusive": "2011-03-14T12:00:00",
+   "target_sample": "2011-03-14T11:59:59.069500",
+   "ceiling_bytes": 8192
+  },
+  {
+   "order": 4,
+   "group": "event",
+   "file": "c6b-04-II.SUR.00.LHZ.2011-03-15T115959-120000.mseed",
+   "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-15T11:59:59&endtime=2011-03-15T12:00:00&nodata=404",
+   "request_start": "2011-03-15T11:59:59",
+   "request_end_inclusive": "2011-03-15T12:00:00",
+   "target_sample": "2011-03-15T11:59:59.069500",
+   "ceiling_bytes": 8192
+  },
+  {
+   "order": 5,
+   "group": "event",
+   "file": "c6b-05-II.SUR.00.LHZ.2011-03-16T115959-120000.mseed",
+   "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-16T11:59:59&endtime=2011-03-16T12:00:00&nodata=404",
+   "request_start": "2011-03-16T11:59:59",
+   "request_end_inclusive": "2011-03-16T12:00:00",
+   "target_sample": "2011-03-16T11:59:59.069500",
+   "ceiling_bytes": 8192
+  },
+  {
+   "order": 6,
+   "group": "background",
+   "file": "c6b-06-II.SUR.00.LHZ.2011-03-04T115959-120000.mseed",
+   "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-04T11:59:59&endtime=2011-03-04T12:00:00&nodata=404",
+   "request_start": "2011-03-04T11:59:59",
+   "request_end_inclusive": "2011-03-04T12:00:00",
+   "target_sample": "2011-03-04T11:59:59.069500",
+   "ceiling_bytes": 8192
+  },
+  {
+   "order": 7,
+   "group": "background",
+   "file": "c6b-07-II.SUR.00.LHZ.2011-03-05T115959-120000.mseed",
+   "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-05T11:59:59&endtime=2011-03-05T12:00:00&nodata=404",
+   "request_start": "2011-03-05T11:59:59",
+   "request_end_inclusive": "2011-03-05T12:00:00",
+   "target_sample": "2011-03-05T11:59:59.069500",
+   "ceiling_bytes": 8192
+  },
+  {
+   "order": 8,
+   "group": "background",
+   "file": "c6b-08-II.SUR.00.LHZ.2011-03-06T115959-120000.mseed",
+   "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-06T11:59:59&endtime=2011-03-06T12:00:00&nodata=404",
+   "request_start": "2011-03-06T11:59:59",
+   "request_end_inclusive": "2011-03-06T12:00:00",
+   "target_sample": "2011-03-06T11:59:59.069500",
+   "ceiling_bytes": 8192
+  },
+  {
+   "order": 9,
+   "group": "background",
+   "file": "c6b-09-II.SUR.00.LHZ.2011-03-07T115959-120000.mseed",
+   "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-07T11:59:59&endtime=2011-03-07T12:00:00&nodata=404",
+   "request_start": "2011-03-07T11:59:59",
+   "request_end_inclusive": "2011-03-07T12:00:00",
+   "target_sample": "2011-03-07T11:59:59.069500",
+   "ceiling_bytes": 8192
+  },
+  {
+   "order": 10,
+   "group": "background",
+   "file": "c6b-10-II.SUR.00.LHZ.2011-03-08T115959-120000.mseed",
+   "url": "https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-08T11:59:59&endtime=2011-03-08T12:00:00&nodata=404",
+   "request_start": "2011-03-08T11:59:59",
+   "request_end_inclusive": "2011-03-08T12:00:00",
+   "target_sample": "2011-03-08T11:59:59.069500",
+   "ceiling_bytes": 8192
+  }
+ ]
+}

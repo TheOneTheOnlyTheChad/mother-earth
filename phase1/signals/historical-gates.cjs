@@ -37,11 +37,22 @@
  *   spectral OLI 0e     §2 C2: section 1 unchanged byte for byte (its HTML and signals-landsat.js)
  *                                                  candidate 05ef230 (approved RC head)  base e4e3e75   merge 5d5d293
  *   (Measured "this tree against e4e3e75"; it fails by construction once C7 changes §1 under its own review. Frozen on 13 Dec 2026
- *    under the C7 branch preview; assertion unchanged. The suite's 0d (A13 html growth, this tree) is carried test debt, untouched.)
+ *    under the C7 branch preview; assertion unchanged.)
+ *   spectral OLI 0d     same pair: the A13 html item, signals.html growth ≤ 3,000 B (D8 B1 + §2 D7). Measured "this tree against e4e3e75",
+ *                       it failed by construction from the next page release on. Frozen on 13 Dec 2026 under the C6 RC (GPT's C6 preview
+ *                       review); predicate and cap unchanged. The suite's other A13 items (module, data, opens) stay live.
  *   seismic compare 15  §6 C5 static growth           candidate f5aa961 (served candidate)  base 9cb17b1 (main at the C5 go, the suite's base)
  *                                                  merge d3f35f3 (first parent 9cb17b1, second parent the RC head f09ecfd)
  *   (Measured "this tree against 9cb17b1"; it fails by construction once C7 adds to signals.html. Frozen on 13 Dec 2026 under the C7
  *    branch preview; assertion and the 2,500 B cap unchanged.)
+ *   seismic compare 15b same pair: sources.html growth > 0 and ≤ 4,000 B (C5 §9). Measured "this tree against 9cb17b1", it failed by
+ *                       construction once C7 added its Sources paragraph (4,051 B on main 7c15571). Frozen on 13 Dec 2026 under the C6 RC
+ *                       (GPT's C6 preview review); predicate and cap unchanged.
+ *   s2pair 0g, 0h       §1 C7 static growth (signals.html and sources.html, each ≤ 2,500 B) and page outside the C7 insertion and host loader
+ *                                                  candidate 769964d (served candidate)  base 1338ff1 (main at the C7 go, the suite's base)
+ *                                                  merge 2dd1f03 (first parent 1338ff1, second parent the RC head 70f025a)
+ *   (Measured "this tree against 1338ff1"; they fail by construction once C6 adds to signals.html. Frozen on 13 Dec 2026 under the C6
+ *    branch preview, as C7 froze C5's 15; assertions and caps unchanged.)
  *   tooling 2a          tooling merge changed no served file
  *                                                  candidate 6da8322 (approved head)     base manifest = F1 manifest
  *                                                  reviews/evidence/2026-12-08-signals-polish-rc-manifest.json (30138af2…e2b8)  merge 076ca70
@@ -92,6 +103,9 @@ const PAIRS = {
   seismiccompare: { candidate: 'f5aa961a01b4aac670b7c5eb7868acfd98cccd83', base: '9cb17b1bd8ba563cc15d6936be70e4741d397068',
     merges: ['d3f35f3af32f8e52f68412968178f11ba32b3054'], what: '§6 C5 second station (served candidate; base = main at the C5 go, which the suite measured against)',
     chain: [['d3f35f3af32f8e52f68412968178f11ba32b3054', '9cb17b1bd8ba563cc15d6936be70e4741d397068', 'f09ecfd83e7e07cd310ada4dd268d50b183fdc49']], ancestor: true },
+  s2pair: { candidate: '769964d8e6f54eb0f640a9afff7c1174155d101d', base: '1338ff1e139abcaa6012f064d7ec4832daeb1cc9',
+    merges: ['2dd1f03450550a9e885352e7645211c0563be88b'], what: '§1 C7 Sentinel-2C comparison (served candidate; base = main at the C7 go, which the suite measured against)',
+    chain: [['2dd1f03450550a9e885352e7645211c0563be88b', '1338ff1e139abcaa6012f064d7ec4832daeb1cc9', '70f025a4af63f4ecf2d06921fbd77e61c9629a78']], ancestor: true },
   tooling: { candidate: '6da83223c9c96c387680ca2e6b8c12ba9143889a', base: '8aa1d0ad8e8654f7b1d7d011f1dc2c5d583aa2fa',
     merges: ['076ca70df7b4c08eaa1638c9037eabf582fc4215'], what: 'tooling and test repairs (approved head; no served change against the F1 manifest)',
     manifest: 'reviews/evidence/2026-12-08-signals-polish-rc-manifest.json', manifestSha: '30138af27de93347e6ad0f25cbf32df05aa086a23a3531f162b7c8c50e5ce2b8' },
@@ -122,6 +136,10 @@ const FAULTS = {
   'soundscape-0g-loader': 'the candidate signals.html carries one extra space inside one of the frozen base\'s inline loaders',
   'spectraloli-0e-section1': 'the candidate signals.html carries one extra space inside section 1',
   'seismiccompare-15-over': 'the candidate signals.html grows to one byte over the 2,500 B budget',
+  'seismiccompare-15b-over': 'the candidate sources.html grows to one byte over the 4,000 B budget',
+  'spectraloli-0d-over': 'the candidate signals.html grows to one byte over the 3,000 B A13 html cap (padding at the end of the page, outside section 1)',
+  's2pair-0g-over': 'the candidate signals.html grows to one byte over the 2,500 B budget (padding inside the C7 loader, so only 0g moves)',
+  's2pair-0h-other': 'the candidate signals.html also changes a line outside the C7 insertion and the host loader',
   'tooling-2a-served': 'one served file (sources.html) in the candidate export carries one extra byte',
   'tooling-2a-manifest': 'the base manifest in the candidate export is altered, so its pinned sha256 no longer matches',
 };
@@ -279,9 +297,18 @@ function spectraloli(root) {   // as in signals-spectral-oli-ui at 05ef230 (0e: 
   let cand = show(root, P.candidate, 'signals.html').toString('utf8'); const base = show(root, P.base, 'signals.html').toString('utf8');
   if (FAULT === 'spectraloli-0e-section1') cand = cand.replace('<section id="em" ', '<section id="em"  ');
   const same = em(cand) === em(base) && em(base).length > 500 && show(root, P.candidate, 'signals-landsat.js').equals(show(root, P.base, 'signals-landsat.js'));
-  return [{ name: `0e (historical) candidate ${short(P.candidate)} leaves section 1 (its HTML and signals-landsat.js) byte-identical to its base ${short(P.base)}`, pass: same, info: null }];
+  if (FAULT === 'spectraloli-0d-over') cand = cand + ' '.repeat(3000 + 1 - (Buffer.byteLength(cand) - Buffer.byteLength(base)));   // after </html>, outside section 1
+  const g = Buffer.byteLength(cand) - Buffer.byteLength(base);
+  return [{ name: `0e (historical) candidate ${short(P.candidate)} leaves section 1 (its HTML and signals-landsat.js) byte-identical to its base ${short(P.base)}`, pass: same, info: null },
+    { name: `0d (historical) A13 html: signals.html growth of candidate ${short(P.candidate)} over its base ${short(P.base)} within 3000 B`, pass: g <= 3000, info: g }];
 }
-const seismiccompare = root => growthGate(root, 'seismiccompare', '15', 2500, 'C5 §9', false);   // as in signals-seismic-compare-ui at f5aa961 (≤ 2,500 B)
+function seismiccompare(root) {   // as in signals-seismic-compare-ui at f5aa961: 15 (signals.html ≤ 2,500 B) and 15b (sources.html > 0 and ≤ 4,000 B)
+  const P = PAIRS.seismiccompare; let sc = show(root, P.candidate, 'sources.html'); const sb = show(root, P.base, 'sources.html');
+  if (FAULT === 'seismiccompare-15b-over') sc = Buffer.concat([sc, Buffer.alloc(4000 + 1 - (sc.length - sb.length), 0x20)]);
+  const g = sc.length - sb.length;
+  return [...growthGate(root, 'seismiccompare', '15', 2500, 'C5 §9', false),
+    { name: `15b (historical) sources.html growth of candidate ${short(P.candidate)} over its base ${short(P.base)} above 0 and within 4000 B (C5 §9)`, pass: g > 0 && g <= 4000, info: g }];
+}
 
 function bandplan(root) {   // as in signals-bandplan-ui at 2e8f625 (0d: growth > 0 and ≤ 2,500 B; 0h: outside the C13 block and loader equals the base)
   const P = PAIRS.bandplan, LIMIT = 2500; let cand = show(root, P.candidate, 'signals.html').toString('utf8'); const base = show(root, P.base, 'signals.html').toString('utf8');
@@ -311,7 +338,21 @@ function swelldir(root) {   // as in signals-swelldir-ui at ec8c2f8 (0g: growth 
     { name: `0j (historical) candidate ${short(P.candidate)} signals.html outside the C4 panel, loader and cache key equals its base ${short(P.base)}`, pass: strip(cand) === base, info: null }];
 }
 
-const GATES = { activation, overview, radioastro, animals, radio, schumannlt, soundscape, bandplan, swelldir, spectraloli, seismiccompare, tooling };
+function s2pair(root) {   // as in signals-s2pair-ui at 769964d (0g: signals.html and sources.html growth each ≤ 2,500 B; 0h: outside the C7 insertion and host loader equals the base)
+  const P = PAIRS.s2pair, LIMIT = 2500; let cand = show(root, P.candidate, 'signals.html').toString('utf8'); const base = show(root, P.base, 'signals.html').toString('utf8');
+  const at = "<script>(()=>{const b=document.getElementById('s2-open')";
+  if (FAULT === 's2pair-0g-over') { if (!cand.includes(at)) throw new Error('s2pair: C7 loader not found in the candidate'); cand = cand.replace(at, at + ';' + ' '.repeat(LIMIT - (Buffer.byteLength(cand) - Buffer.byteLength(base)))); }
+  if (FAULT === 's2pair-0h-other') cand = cand.replace('<title>', '<title> ');
+  const g1 = Buffer.byteLength(cand) - Buffer.byteLength(base), g2 = show(root, P.candidate, 'sources.html').length - show(root, P.base, 'sources.html').length;
+  const t = cand.replace(/<div class="s2-pair">(<div class="sg-view" id="em-view" hidden><\/div>)\n    <div id="s2">[\s\S]*?<div class="sg-view" id="s2-view" hidden><\/div><\/div><\/div>/, '$1')
+    .replace(/<script>\(\(\)=>\{const b=document\.getElementById\('s2-open'\)[\s\S]*?<\/script>\n/, '')
+    .replace(/(s\.src='signals-landsat\.js\?v=)[^']+(';s\.integrity=')[^']+'/, "$1K$2I'");
+  const m = base.replace(/(s\.src='signals-landsat\.js\?v=)[^']+(';s\.integrity=')[^']+'/, "$1K$2I'");
+  return [{ name: `0g (historical) signals.html and sources.html growth of candidate ${short(P.candidate)} over its base ${short(P.base)} each within ${LIMIT} B`, pass: g1 <= LIMIT && g2 <= LIMIT, info: { g1, g2 } },
+    { name: `0h (historical) candidate ${short(P.candidate)} signals.html outside the C7 insertion equals its base ${short(P.base)} (host loader key/SRI aside)`, pass: t === m, info: null }];
+}
+
+const GATES = { activation, overview, radioastro, animals, radio, schumannlt, soundscape, bandplan, swelldir, spectraloli, seismiccompare, s2pair, tooling };
 
 // run(id[, root]) -> [{ name, pass, info }]; a missing commit or a broken pair is one failing result naming the problem
 function run(id, root = DEFAULT_ROOT) {

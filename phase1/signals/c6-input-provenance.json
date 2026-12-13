@@ -1,0 +1,22 @@
+{
+ "title": "SIGNALS C6 input provenance (carried into all later processing metadata)",
+ "date": "2026-12-13",
+ "source": "EarthScope fdsnws-dataselect / fdsnws-station, anonymous, II.SUR.00.LHZ; private Mac folder _source-data/signals-seismic-c6/ (outside Git)",
+ "windows": {
+  "event": {"half_open": ["2011-03-11T12:00:00Z", "2011-03-16T12:00:00Z"], "samples": 432000, "phase_us": 69500,
+            "first_sample": "2011-03-11T12:00:00.069500", "last_sample": "2011-03-16T11:59:59.069500",
+            "assembled_int32le_sha256": "f005fd675fbf26d03cfb06716590529cca7d07c124563a5e17cd18832eb1b64a",
+            "originals": "requests 1-5, transferred twice (repeats 12-16 byte-identical)",
+            "repairs": "requests c6b-01..05, one sample each, fetched once (no independent repeat)"},
+  "background": {"half_open": ["2011-03-03T12:00:00Z", "2011-03-08T12:00:00Z"], "samples": 432000, "phase_us": 69500,
+            "first_sample": "2011-03-03T12:00:00.069500", "last_sample": "2011-03-08T11:59:59.069500",
+            "assembled_int32le_sha256": "07b74e73b9a25bd5851e2c567cc8ef4a5c958709d85e844392036c76e84f3f03",
+            "originals": "requests 7-11, transferred once (no repeat)",
+            "repairs": "requests c6b-06..10, one sample each, fetched once (no independent repeat)"}
+ },
+ "response": {"file": "c6-06-II.SUR.00.LHZ.2011-03-03T120000-2011-03-16T115959.response.xml", "sha256": "db78aafce399c577ea26a063a7384156b6436fda579b413ece68eac546318d55", "fetched": "once"},
+ "journals": {"original": "0f7182d9949cb324d545886dcb1eb860cbe2c095ef3b51bde6450e2bc3bc5e9c", "repair": "451633d1e2415687ae75cead0e7acf6c549cba1ace0402d74f1a806845ad9b7a",
+              "assembly_report": "93ba25ccbaa9b1915bbd5fb033806c2ab924a9f6db7a36534929b5f4f213585b"},
+ "correction": "assembly-report.json's provenance string says 'for the event window' under both windows; it is kept as historical evidence. This file is the correct statement: event originals repeated; background originals and all repairs fetched once.",
+ "reviews": ["reviews/2026-12-13-signals-c6-repair-result-review-gpt.md (PASS acquisition, repair, assembly)"]
+}

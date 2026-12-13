@@ -1080,6 +1080,72 @@ Common to all six: **licence CC BY 4.0**; **commercial use: with attribution** (
 - **Not used:** any account or token; EarthScope's AWS route; other stations, channels or windows; MBAR spectrogram, spectra or audio (D3).
 - **Commercial use:** yes, under CC BY 4.0 with the attribution above; no endorsement implied.
 
+## EarthScope (NSF NGF) — Global Seismograph Network II, station SUR (Sutherland), channel 00.LHZ (1 sample/s), half-open windows [2011-03-11T12:00Z, 2011-03-16T12:00Z) and [2011-03-03T12:00Z, 2011-03-08T12:00Z), with USGS ComCat official20110311054624120_30 (Tohoku, M9.1); reference tables REM1D (Moulik & Ekström 2025) and Ding & Shen (2013) — SIGNALS section 6 view "Earth ringing for days after Tohoku 2011" (C6, Earth's normal modes) on `signals.html` — **observed; two dated 120-hour records (historical); release candidate `signals-c6-rc`, not live**
+- **Filed:** 13 Dec 2026 with the release candidate, on Chad's Approve line: "Approve: C6 release-candidate preparation from `726362a3c90bad77545b0e017ab30ab13cc39004`." Assessment `docs/concepts/SIGNALS-C6-NORMAL-MODES-ASSESSMENT.md` rev 2.1 (GPT PASS). Acquisition, repair and assembly were reviewed by GPT (PASS, `reviews/2026-12-13-signals-c6-repair-result-review-gpt.md`), as were the processing (PASS, `…-processing-r1-review-gpt.md`), the real-data result and spectra (PASS, `…-real-run-review-gpt.md` and `…-spectra-recheck-gpt.md`) and the preview (PASS, `…-preview-review-gpt.md`). Chad's decisions D1–D13: event, station, windows, frozen processing and test, bands, no audio, the anonymous route and the budgets (assessment §9).
+- **Source:** EarthScope FDSN services (`service.earthscope.org/fdsnws/dataselect/1/` and `…/station/1/`), anonymous, no credentials. Chad ran the one-command downloader on his Mac on 13 Dec 2026:
+  - 16 requests, 13:23:51–13:24:22 UTC: five event days, the StationXML, five background days, and five repeats of the event days;
+  - ten one-second boundary repairs, 14:19:43–14:20:01 UTC;
+  - every response was HTTP 200.
+
+  The data are retained privately on the Mac at `_source-data/signals-seismic-c6/`, with `SHA256SUMS` and journals; they are not in Git. **Provenance:**
+  - event originals: transferred twice and byte-identical;
+  - background originals: transferred once;
+  - all ten repairs and the StationXML (9,557 B, `db78aafce399c577ea26a063a7384156b6436fda579b413ece68eac546318d55`): fetched once.
+
+  Assembled windows, 432,000 int32 samples each at phase +0.0695 s, with no gap, overlap or conflict:
+  - event `f005fd675fbf26d03cfb06716590529cca7d07c124563a5e17cd18832eb1b64a`;
+  - background `07b74e73b9a25bd5851e2c567cc8ef4a5c958709d85e844392036c76e84f3f03`.
+
+  ObsPy 1.5.2 decoding equals both assemblies.
+- **Station:** II.SUR.00.LHZ, Sutherland, Northern Cape (the sensor's position, not the earthquake's). STS-1 with Metrozet E300, 1 sample/s. Sensitivity 5.6302 × 10⁹ counts/(m/s) at 0.05 Hz, 4 stages, one response epoch (2010-06-25 → 2020-08-12) covering both windows.
+- **Terms:** CC BY 4.0, as in Sutherland's BHZ entry above. REM1D is CC BY 4.0 (Zenodo doi:10.5281/zenodo.8407693). The Ding & Shen (2013) singlet frequencies are cited facts read from the paper (Annals of Geophysics 56(5) S0563, doi:10.4401/ag-6400); its PDF is kept privately, not in Git.
+- **Credit:** as Sutherland's BHZ entry (GSN II, doi:10.7914/SN/II; NSF NGF data archive operated by EarthScope Consortium, NSF award 2435260). Earthquake: USGS ComCat. The Sources entry `sources.html#signals-seismic-modes` gives files, processing, test, result and limits.
+- **Access:** visitors load only Mother Earth's static derivatives, lazily, from the view's button.
+  - First use: 4 requests, 42,447 B (cap 45,000 B), made up of the module (15,879 B; cap 16,000) and three data files.
+  - A reopen in the same page: 3 requests (26,568 B), each hash-checked.
+  - No collector, schedule or hub route. The page never contacts EarthScope. No audio.
+- **Processing (frozen before acquisition; `phase1/signals/c6_process.py`, `c31b2698…4b61`):**
+  - linear detrend;
+  - `remove_response(output="ACC", pre_filt=(0.1, 0.15, 2, 2.5) mHz, water_level=None, zero_mean=False, taper=True, taper_fraction=0.05)`, which is 2.5 % at each end;
+  - periodic Hann;
+  - rfft zero-padded to 4N;
+  - amplitude 2|X|/Σ(taper·Hann) in nm/s², window-averaged for decaying signals.
+- **Test (frozen, `phase1/signals/c6-mode-bands.json`, `4d808613…db30`):**
+  - Seven search bands: Ding & Shen's singlet extremes, each widened by one Hann half-width (4.6296 µHz).
+  - The peak is the band maximum.
+  - C1: at least 10 dB above the background at the peak frequency.
+  - C2: at least 15 dB above the median of the flanks (25 µHz each side, other bands excluded).
+  - Labels are only "enhanced peak consistent with …" or "not established by this test".
+  - The band that holds both ₃S₁ and ₁S₃ is labelled only as an ambiguous region.
+- **Result (reviewed; GPT recomputed it from the full spectra):**
+  - enhanced peaks consistent with ₀S₂, ₀S₃, ₀S₄, ₀S₀ and the ₃S₁ / ₁S₃ region (ambiguous);
+  - ₂S₁ and ₁S₂ not established by this test.
+- **Built:** by `phase1/signals/build_seismic_modes.py`. It is strict: every input, the reviewed result (`4c9d1f83…920d`), the bands and the code are pinned, and `--check` reproduces every file and the module's pins byte for byte. Tests: `test_build_seismic_modes.py` 17/0. Files in `assets/signals/seismic-modes/`:
+  - `sur-lhz-20110311T1200-modes-spectra-f32-R1.bin`: 14,656 B, `7f42f33863913c8b4b7561be7a772f97fa33a2477e222825c5a7053de572cc36`. Event, then background, amplitudes: one float32 cast of the reviewed float64 spectra (payload hashes `6471f01f…4092` and `54db28dd…abae6`), 1,832 points each on the 4N grid, 0.1904–1.25 mHz. The largest dB change is 5.65 × 10⁻⁷.
+  - `sur-lhz-20110311T1200-acc-minmax-10min-R1.f32`: 5,760 B, `596a64f5bde8e8ef6f7b73f4e9d1bcb377f253a9069b7519fce16d9eb99c221b`. 720 ten-minute min/max values of the same corrected event series, in nm/s². It is filtered and edge-tapered, and it reproduces the reviewed spectrum.
+  - `sur-lhz-20110311T1200-modes-R1.json`: 6,152 B, `de3a4b4eb399ca5dc0c25d201221baf6a2456c38f46bf5b484a374abf9403f49`. The seven reviewed rows (unrounded), the bands, the reference lines, the corrected provenance, the data pins and the page wording.
+  - `SOURCE.json`: 3,473 B, `c5302d479f3a0f51a67fd6940d09fdf13d456e60555101ded3ee6f096ac2ec39`. A record; the page does not read it.
+  - The module `signals-seismic-modes.js` (15,879 B, `05df3039…af9f`), SRI-pinned in `signals.html` (key `202612131930`). Section 6's own files, C5's files, both modules and `build_seismic.py` are unchanged.
+- **Limits:**
+  - one station, one 120-hour window, one vertical channel;
+  - no estimate of Earth structure, splitting or Q;
+  - a pass is consistency, not identification or significance; a fail is not absence;
+  - peaks are broadened by decay, the window and splitting;
+  - amplitudes depend on the source, the station's position, the instrument and local noise;
+  - the background week is not quiet (M6.3–6.5, 6–7 Mar), and modes are always present at a low level;
+  - an M6.5 aftershock falls inside the window (12 Mar 01:47 UTC);
+  - A4 found no flags under its stated clipping, step and spike criteria (the 8,388,000-count threshold is an assumed digital bound, not a sensor limit);
+  - no prediction; not Schumann resonances (§8);
+  - not tested: phones, Safari, screen readers, a real back-forward cache, slow networks and Pages compression.
+- **Coverage:** one historical earthquake at one station; not live; not a global picture.
+- **Review cadence:**
+  - once a year, and before any rebuild: check that EarthScope serves the same bytes for these windows and that the GSN licence and citation are unchanged, keeping the pinned bytes either way;
+  - re-read EarthScope's access rules before any new request (anonymous downloads are limited after 15 Dec 2026).
+
+  Last checked: 13 Dec 2026.
+- **Not used:** any account or token; EarthScope's AWS route; other stations, channels or windows; audio; synthetic seismograms; singlet or Q estimates.
+- **Commercial use:** yes, under CC BY 4.0 with the attribution above; no endorsement implied.
+
 ## NOAA NCEI — GOES-R XRS Level 2 science-quality data v2-2-2: GOES-18 1-minute averages and flare summary, 11 Nov 2025 (GOES-19 1-minute averages as a cross-check) — SIGNALS section 10 "Solar frequencies" on `signals.html` — **observed; dated record, 11 Nov 2025 08:00–12:00 UTC (historical replay); live since 3 Dec 2026 (merge `112731a`, candidate `ece7f0f`, Chad's Approve line; verified 106/106 live twice; record `reviews/2026-12-03-signals-solar-release-record.md`)**
 - **Filed:** 3 Dec 2026 with the branch preview (Chad's go 3 Dec: "Go: build the section 10 branch preview using the recommended D1–D5: GOES-18 science-quality data; 11 Nov 2025, 08:00–12:00 UTC; both bands; five flare markers; GOES-19 documented in Sources only; imagery later."). Assessment `docs/concepts/SIGNALS-SECTION10-ASSESSMENT-AND-PROPOSAL.md` rev 2 (GPT: rev 1 review `reviews/2026-12-03-signals-section10-assessment-review-gpt.md`; rev 2 PASS, R1–R2 closed).
 - **Source:** `https://data.ngdc.noaa.gov/platforms/solar-space-observing-satellites/goes/goes{18,19}/l2/data/`, anonymous HTTPS, retrieved 3 Dec 2026 08:16–08:18 UTC (Chad approved the download; retained on the Mac in `_source-data/signals-goes/` with `SHA256SUMS`, `fetch-log.json`, `CHECKPOINTS.md`):

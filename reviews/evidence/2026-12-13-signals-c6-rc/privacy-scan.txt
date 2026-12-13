@@ -1,0 +1,28 @@
+Privacy scan of 7c155719..12b9297a484f486ce7d01ab8354c706a2513d5c1 (main to candidate), 2026-12-13T18:08:10Z
+--- files with private-data extensions (mseed, npy, xml, int32 assemblies, pdf):
+none
+--- email addresses in added lines (excluding noreply):
+--- IPv4 addresses in added lines (excluding 127.0.0.1):
+203.0.113.42
+5.0.0.93
+--- credential words in added lines:
+      2 token
+      2 tokens
+--- binary files added or changed:
+assets/signals/seismic-modes/sur-lhz-20110311T1200-acc-minmax-10min-R1.f32
+assets/signals/seismic-modes/sur-lhz-20110311T1200-modes-spectra-f32-R1.bin
+reviews/evidence/2026-12-13-signals-c6-acquisition-boundary-review-gpt/SIGNALS-C6-ACQUISITION-BOUNDARY-REVIEW-EVIDENCE-2026-12-13.zip
+reviews/evidence/2026-12-13-signals-c6-assessment-review-gpt/SIGNALS-C6-ASSESSMENT-REVIEW-EVIDENCE-2026-12-13.zip
+reviews/evidence/2026-12-13-signals-c6-boundary-downloader-review-gpt/SIGNALS-C6-BOUNDARY-DOWNLOADER-REVIEW-EVIDENCE-2026-12-13.zip
+reviews/evidence/2026-12-13-signals-c6-boundary-r2-recheck-gpt/SIGNALS-C6-BOUNDARY-R2-RECHECK-EVIDENCE-2026-12-13.zip
+reviews/evidence/2026-12-13-signals-c6-preview-review-gpt/SIGNALS-C6-PREVIEW-REVIEW-EVIDENCE-2026-12-13.zip
+reviews/evidence/2026-12-13-signals-c6-processing-r1-review-gpt/SIGNALS-C6-PROCESSING-R1-REVIEW-EVIDENCE-2026-12-13.zip
+reviews/evidence/2026-12-13-signals-c6-real-run-review-gpt/SIGNALS-C6-REAL-RUN-REVIEW-EVIDENCE-2026-12-13.zip
+reviews/evidence/2026-12-13-signals-c6-repair-result-review-gpt/SIGNALS-C6-REPAIR-RESULT-EVIDENCE-2026-12-13.zip
+reviews/evidence/2026-12-13-signals-c6-spectra-recheck-gpt/SIGNALS-C6-SPECTRA-RECHECK-EVIDENCE-2026-12-13.zip
+
+--- notes:
+203.0.113.42 is the RFC 5737 documentation address used inside synthetic downloader self-tests (no real client IP); 5.0.0.93 is a Python package version (opencv) in an environment list.
+"token(s)" appears only in sentences stating that no credentials, cookies or tokens are sent.
+GPT evidence zips: no mseed, npy, pdf, assembly or response XML inside any of them (listing checked).
+Result: no private source data, no personal data, no credential.

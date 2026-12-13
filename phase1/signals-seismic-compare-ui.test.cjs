@@ -268,8 +268,9 @@ ok('P2 the page button describes the first use: 4 files, about 0.08 MB', HTML.in
   // (same ≤ 2,500 B test; HIST_FAULT control; missing history fails). The growth printed above is this tree against the old base, for information.
   for (const r of require('./signals/historical-gates.cjs').run('seismiccompare')) ok(r.name, r.pass, r.info);
   { const g1 = rd('sources.html').length - git('sources.html').length, g2 = rd(DIR + 'SOURCE.json').length - git(DIR + 'SOURCE.json').length;   // bytes (§9)
-    console.log('measured: sources.html growth', g1, 'B (cap 4,000); SOURCE.json growth', g2, 'B (cap 4,000)');
-    ok('15b sources.html growth above 0 and within 4,000 B', g1 > 0 && g1 <= 4000, g1);
+    console.log('information: sources.html growth', g1, 'B against 9cb17b1 (15b is historical); SOURCE.json growth', g2, 'B (cap 4,000)');
+    // 15b is a historical gate (13 Dec 2026, C6 RC): sources.html growth > 0 and ≤ 4,000 B, measured on f5aa961 / 9cb17b1 by run('seismiccompare') above;
+    // the growth printed here is this tree against the old base, for information only.
     ok('15c SOURCE.json growth above 0 and within 4,000 B', g2 > 0 && g2 <= 4000, g2); }
   console.log(`signals-seismic-compare-ui: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })().catch(e => { console.log('ERROR', e.stack); process.exit(1); });

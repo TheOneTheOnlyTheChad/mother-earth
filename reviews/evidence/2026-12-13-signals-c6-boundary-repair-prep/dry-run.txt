@@ -1,0 +1,21 @@
+ 1 event      2011-03-12T11:59:59 .. 2011-03-12T12:00:00  target 2011-03-12T11:59:59.069500  ceiling 8,192 B
+     https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-12T11:59:59&endtime=2011-03-12T12:00:00&nodata=404
+ 2 event      2011-03-13T11:59:59 .. 2011-03-13T12:00:00  target 2011-03-13T11:59:59.069500  ceiling 8,192 B
+     https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-13T11:59:59&endtime=2011-03-13T12:00:00&nodata=404
+ 3 event      2011-03-14T11:59:59 .. 2011-03-14T12:00:00  target 2011-03-14T11:59:59.069500  ceiling 8,192 B
+     https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-14T11:59:59&endtime=2011-03-14T12:00:00&nodata=404
+ 4 event      2011-03-15T11:59:59 .. 2011-03-15T12:00:00  target 2011-03-15T11:59:59.069500  ceiling 8,192 B
+     https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-15T11:59:59&endtime=2011-03-15T12:00:00&nodata=404
+ 5 event      2011-03-16T11:59:59 .. 2011-03-16T12:00:00  target 2011-03-16T11:59:59.069500  ceiling 8,192 B
+     https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-16T11:59:59&endtime=2011-03-16T12:00:00&nodata=404
+ 6 background 2011-03-04T11:59:59 .. 2011-03-04T12:00:00  target 2011-03-04T11:59:59.069500  ceiling 8,192 B
+     https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-04T11:59:59&endtime=2011-03-04T12:00:00&nodata=404
+ 7 background 2011-03-05T11:59:59 .. 2011-03-05T12:00:00  target 2011-03-05T11:59:59.069500  ceiling 8,192 B
+     https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-05T11:59:59&endtime=2011-03-05T12:00:00&nodata=404
+ 8 background 2011-03-06T11:59:59 .. 2011-03-06T12:00:00  target 2011-03-06T11:59:59.069500  ceiling 8,192 B
+     https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-06T11:59:59&endtime=2011-03-06T12:00:00&nodata=404
+ 9 background 2011-03-07T11:59:59 .. 2011-03-07T12:00:00  target 2011-03-07T11:59:59.069500  ceiling 8,192 B
+     https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-07T11:59:59&endtime=2011-03-07T12:00:00&nodata=404
+10 background 2011-03-08T11:59:59 .. 2011-03-08T12:00:00  target 2011-03-08T11:59:59.069500  ceiling 8,192 B
+     https://service.earthscope.org/fdsnws/dataselect/1/query?net=II&sta=SUR&loc=00&cha=LHZ&starttime=2011-03-08T11:59:59&endtime=2011-03-08T12:00:00&nodata=404
+10 requests; aggregate ceiling 81,920 B; originals pinned: 16 files + journal

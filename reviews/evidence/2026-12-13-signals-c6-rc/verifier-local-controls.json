@@ -1,0 +1,70 @@
+{
+ "clean": {
+  "manifest_ok": true,
+  "checked": 192,
+  "ok": 192,
+  "bad": []
+ },
+ "tampered-module": {
+  "manifest_ok": true,
+  "checked": 192,
+  "ok": 191,
+  "bad": [
+   "signals-seismic-modes.js"
+  ]
+ },
+ "tampered-spectra": {
+  "manifest_ok": true,
+  "checked": 192,
+  "ok": 191,
+  "bad": [
+   "assets/signals/seismic-modes/sur-lhz-20110311T1200-modes-spectra-f32-R1.bin"
+  ]
+ },
+ "tampered-envelope": {
+  "manifest_ok": true,
+  "checked": 192,
+  "ok": 191,
+  "bad": [
+   "assets/signals/seismic-modes/sur-lhz-20110311T1200-acc-minmax-10min-R1.f32"
+  ]
+ },
+ "tampered-results-json": {
+  "manifest_ok": true,
+  "checked": 192,
+  "ok": 191,
+  "bad": [
+   "assets/signals/seismic-modes/sur-lhz-20110311T1200-modes-R1.json"
+  ]
+ },
+ "tampered-source-json": {
+  "manifest_ok": true,
+  "checked": 192,
+  "ok": 191,
+  "bad": [
+   "assets/signals/seismic-modes/SOURCE.json"
+  ]
+ },
+ "tampered-page": {
+  "manifest_ok": true,
+  "checked": 192,
+  "ok": 191,
+  "bad": [
+   "signals.html"
+  ]
+ },
+ "tampered-sources": {
+  "manifest_ok": true,
+  "checked": 192,
+  "ok": 191,
+  "bad": [
+   "sources.html"
+  ]
+ },
+ "tampered-manifest": {
+  "manifest_ok": false,
+  "checked": 192,
+  "ok": 192,
+  "bad": []
+ }
+}

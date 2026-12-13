@@ -1,0 +1,75 @@
+{
+ "schema": "me-signals-source-seismic-modes-1",
+ "built_by": "phase1/signals/build_seismic_modes.py (rebuilds every file byte for byte with --check)",
+ "contract": "docs/concepts/SIGNALS-C6-NORMAL-MODES-ASSESSMENT.md rev 2.1; reviews/2026-12-13-signals-c6-real-run.md (GPT PASS)",
+ "environment": {
+  "python": "3.13.18 (environment record)",
+  "obspy": "1.5.2",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1"
+ },
+ "acquisition": {
+  "route": "EarthScope fdsnws-dataselect/station, anonymous, all HTTP 200",
+  "when": "13 Dec 2026, 13:23-13:24 UTC (16 requests) and 14:19-14:20 UTC (10 boundary repairs)",
+  "provenance": {
+   "event": "requests 1-5, transferred twice (repeats 12-16 byte-identical); requests c6b-01..05, one sample each, fetched once (no independent repeat)",
+   "background": "requests 7-11, transferred once (no repeat); requests c6b-06..10, one sample each, fetched once (no independent repeat)",
+   "response": "StationXML fetched once"
+  },
+  "private": "originals, assemblies and float64 spectra outside Git"
+ },
+ "station": {
+  "id": "II.SUR.00.LHZ",
+  "sensor": "STS-1 with Metrozet E300",
+  "rate_hz": 1,
+  "sensitivity_counts_per_m_s": 5630200000.0,
+  "sensitivity_hz": 0.05,
+  "response_epoch": [
+   "2010-06-25T08:00:00Z",
+   "2020-08-12T14:59:59Z"
+  ]
+ },
+ "event": {
+  "name": "2011 Tohoku earthquake",
+  "usgs": "official20110311054624120_30",
+  "origin": "2011-03-11T05:46:24.120Z",
+  "mw": 9.1
+ },
+ "windows": {
+  "event": [
+   "2011-03-11T12:00:00Z",
+   "2011-03-16T12:00:00Z"
+  ],
+  "background": [
+   "2011-03-03T12:00:00Z",
+   "2011-03-08T12:00:00Z"
+  ],
+  "samples": 432000,
+  "phase_s": 0.0695,
+  "origin_before_start_s": 22415.9495
+ },
+ "processing": "linear detrend; remove_response(output=ACC, pre_filt=0.1/0.15/2/2.5 mHz, water_level=None, zero_mean=False, taper=True, taper_fraction=0.05 [2.5 % each end]); periodic Hann; rfft zero-padded to 4N; amplitude 2|X|/sum(taper*Hann) in nm/s^2; envelope: same corrected series, min/max per 600 samples; served as float32",
+ "test": "frozen before acquisition (phase1/signals/c6-mode-bands.json): peak in band; C1 >= 10 dB vs background at the peak; C2 >= 15 dB vs flank median (25 uHz each side, other bands excluded)",
+ "result": "5 of 7 bands: enhanced peak consistent with 0S2, 0S3, 0S4, 0S0 and the 3S1/1S3 region (ambiguous); 2S1 and 1S2 not established by this test",
+ "references": [
+  "Ding & Shen (2013), Annals of Geophysics 56(5) S0563, doi:10.4401/ag-6400 (band singlets)",
+  "REM1D: Moulik & Ekstrom (2025), doi:10.5281/zenodo.8407693, CC BY 4.0 (reference lines)",
+  "USGS ComCat"
+ ],
+ "assets": {
+  "sur-lhz-20110311T1200-modes-R1.json": [
+   6152,
+   "de3a4b4eb399ca5dc0c25d201221baf6a2456c38f46bf5b484a374abf9403f49"
+  ],
+  "sur-lhz-20110311T1200-modes-spectra-f32-R1.bin": [
+   14656,
+   "7f42f33863913c8b4b7561be7a772f97fa33a2477e222825c5a7053de572cc36"
+  ],
+  "sur-lhz-20110311T1200-acc-minmax-10min-R1.f32": [
+   5760,
+   "596a64f5bde8e8ef6f7b73f4e9d1bcb377f253a9069b7519fce16d9eb99c221b"
+  ]
+ },
+ "rights": "EarthScope Consortium (1986), Global Seismograph Network - II, doi:10.7914/SN/II; NSF NGF data archive operated by EarthScope Consortium (NSF award 2435260); CC BY 4.0; changed by Mother Earth as described",
+ "limits": "one station, one 120-h window, one channel; a pass is consistency, not identification or significance; a fail is not absence; background not quiet (M6.3-6.5, 6-7 Mar); in-window M6.5 aftershock 12 Mar 01:47 UTC; no prediction; no audio"
+}

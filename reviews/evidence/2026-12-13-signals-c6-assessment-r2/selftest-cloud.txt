@@ -1,0 +1,56 @@
+Python 3.13.18
+2026-12-13 15:00:49 SAST
+pass S1a full batch: 16 requests in order, all verified, repeats identical
+pass S1b SHA256SUMS lists 16 files and the hashes match the bytes
+pass S1c receipts keep only allowlisted headers (no client IP)
+pass S1d rerun after completion: no request
+pass S2 401: stops at request 1 as auth_required, nothing kept, body not stored
+pass S2 401: rerun is held before any request until --resolve
+pass S2 403: stops at request 1 as auth_required, nothing kept, body not stored
+pass S2 403: rerun is held before any request until --resolve
+pass S2 429: stops at request 1 as quota_or_rate, nothing kept, body not stored
+pass S2 429: rerun is held before any request until --resolve
+pass S2 404 no data: stops at request 1 as no_data, nothing kept, body not stored
+pass S2 404 no data: rerun is held before any request until --resolve
+pass S2 204 no data: stops at request 1 as no_data, nothing kept, body not stored
+pass S2 204 no data: rerun is held before any request until --resolve
+pass S2 redirect: stops at request 1 as redirect_refused, nothing kept, body not stored
+pass S2 redirect: rerun is held before any request until --resolve
+pass S2 500: stops at request 1 as http_error, nothing kept, body not stored
+pass S2 500: rerun is held before any request until --resolve
+pass S2 HTML body: stops at request 1 as wrong_content, nothing kept, body not stored
+pass S2 HTML body: rerun is held before any request until --resolve
+pass S2 wrong station: stops at request 1 as wrong_content, nothing kept, body not stored
+pass S2 wrong station: rerun is held before any request until --resolve
+pass S2 wrong rate: stops at request 1 as wrong_content, nothing kept, body not stored
+pass S2 wrong rate: rerun is held before any request until --resolve
+pass S2 record far outside span: stops at request 1 as wrong_content, nothing kept, body not stored
+pass S2 record far outside span: rerun is held before any request until --resolve
+pass S2 gzip encoding: stops at request 1 as encoding_refused, nothing kept, body not stored
+pass S2 gzip encoding: rerun is held before any request until --resolve
+pass S2 oversize streamed: stops at request 1 as oversize, nothing kept, body not stored
+pass S2 oversize streamed: rerun is held before any request until --resolve
+pass S2 oversize announced: stops at request 1 as oversize_announced, nothing kept, body not stored
+pass S2 oversize announced: rerun is held before any request until --resolve
+pass S2 interrupted transfer: stops at request 1 as network_error, nothing kept, body not stored
+pass S2 interrupted transfer: rerun is held before any request until --resolve
+pass S2 short body vs Content-Length: stops at request 1 as short, nothing kept, body not stored
+pass S2 short body vs Content-Length: rerun is held before any request until --resolve
+pass S3a read timeout stops, recorded as timeout
+pass S3b per-request/run deadline stops and records 'deadline'
+pass S4 aggregate ceiling stops the batch before it is passed
+pass S5a repeat mismatch: HOLD at request 12, both files kept
+pass S5b restart while held: stops before any request
+pass S5c --resolve refuses to clear a repeat mismatch
+pass S6 retained file corrupt: HOLD before any request
+pass S6 retained file missing: HOLD before any request
+pass S6 retained file unrecorded: HOLD before any request
+pass S6 retained file part: HOLD before any request
+pass S6 retained file unexpected: HOLD before any request
+pass S7a intent with no outcome: HOLD before any request
+pass S7b after --resolve, an explicit run resumes at request 3; verified ones are not requested again
+pass S8a an edited acquisition list is refused
+pass S8b content summary counts records and header samples
+pass S8c every request in these tests (81) sent only Accept-Encoding: identity and the User-Agent
+pass S9 --verify before any download reports an empty state without error
+self-test: PASS

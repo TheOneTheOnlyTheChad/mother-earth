@@ -1,0 +1,9 @@
+BREAK applied (pattern found): no-hash
+measured: largest dB difference float32 vs reviewed float64 5.65e-7
+measured: signals.html growth 2467 B; sources.html growth 2339 B; SOURCE.json 3473 B; files 6152 / 14656 / 5760 B
+measured: module 15858 B; first open 42426 B in 4 requests; 100 ms
+FAIL 7 tampered spectra {"state":"ready","why":"","gen":1,"log":false,"sel":213,"tries":1,"reqs":3}
+FAIL 7 tampered spectra: nothing shown, try again 
+FAIL 7 tampered five-day file {"state":"ready","why":"","gen":1,"log":false,"sel":213,"tries":1,"reqs":3}
+FAIL 7 tampered five-day file: nothing shown, try again 
+signals-seismic-modes-ui: 98 passed, 4 failed

@@ -1,0 +1,8 @@
+b50cf4092c0495e1a51f6e64bcd8c293aa50dad4aed8deb71dcb419fecf9ea3c  ./candidate-export-checks.txt
+6f248bd980de0ed93a77fc0ae113c9c53954f90d6a67c8f3d45e53c96f9725ce  ./logs/historical-gates.log
+4a919c95128bd338be2ec7ffdfe4e101772622b2f30319fa385f2414903e79f3  ./logs/signals-seismic-compare-ui.log
+185cba4a52d0ad995a6806d0f7e61d0c6a63ece13c4a392f9330c69dc0032958  ./logs/signals-seismic-modes-ui.log
+06f6e490572e6e592377b11d6cd5e591d1f9d94e6c04a7f13b8b8c8edb7c2252  ./logs/signals-spectral-oli-ui.log
+cc01ff5773314a4c4156a4b35d89c771ee284d23f53d3ba2ef2e1c684aeeb6cf  ./privacy-scan.txt
+8bdffe65d9af4a76b5142019e010c8b5402e38e93c2e14e768e2976524a1a748  ./verifier-local-controls.cjs
+1b5a4757b0d3a939b2568cce57319881873035e0609a434d3df21500a3524b11  ./verifier-local-controls.json

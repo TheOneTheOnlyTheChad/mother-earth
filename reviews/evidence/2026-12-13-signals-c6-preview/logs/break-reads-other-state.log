@@ -1,0 +1,6 @@
+BREAK applied (pattern found): reads-other-state
+measured: largest dB difference float32 vs reviewed float64 5.65e-7
+FAIL 0 module reads no other section’s state; no audio 
+measured: signals.html growth 2467 B; sources.html growth 2339 B; SOURCE.json 3473 B; files 6152 / 14656 / 5760 B
+measured: module 15965 B; first open 42533 B in 4 requests; 132 ms
+signals-seismic-modes-ui: 101 passed, 1 failed

@@ -1,0 +1,12 @@
+BREAK applied (pattern found): eager-load
+measured: largest dB difference float32 vs reviewed float64 5.65e-7
+measured: signals.html growth 2467 B; sources.html growth 2339 B; SOURCE.json 3473 B; files 6152 / 14656 / 5760 B
+FAIL 1d exactly the module and the three pinned files, once each; no §6 or C5 request {"mod":1,"a":{"sur-lhz-20110311T1200-modes-R1.json":2,"sur-lhz-20110311T1200-modes-spectra-f32-R1.bin":2,"sur-lhz-20110311T1200-acc-minmax-10min-R1.f32":2},"bytes":{"mod":15925,"sur-lhz-20110311T1200-modes-R1.json":6152,"sur-lhz-20110311T1200-modes-spectra-f32-R1.bin":14656,"sur-lhz-20110311T1200-acc-minmax-10min-R1.f32":5760},"aborted":3,"other":[]}
+measured: module 15925 B; first open 42493 B in 4 requests; 124 ms
+FAIL 1e four requests 
+FAIL 6a after §6 and C5: its own four requests only ["signals-seismic-modes.js","sur-lhz-20110311T1200-modes-R1.json","sur-lhz-20110311T1200-modes-spectra-f32-R1.bin","sur-lhz-20110311T1200-acc-minmax-10min-R1.f32","sur-lhz-20110311T1200-modes-R1.json","sur-lhz-20110311T1200-modes-spectra-f32-R1.bin","sur-lhz-20110311T1200-acc-minmax-10min-R1.f32"]
+FAIL 7 one network failure {"state":"ready","why":"","gen":2,"log":false,"sel":213,"tries":1,"reqs":6}
+FAIL 8 one deadline from the click (module + body) [{"state":"ready","why":"","gen":2,"log":false,"sel":213,"tries":1,"reqs":6},30049]
+FAIL 8b nothing revealed afterwards 
+FAIL 9b late module does nothing [{"state":"ready","why":"","gen":1,"log":false,"sel":213,"tries":1,"reqs":3},{"sur-lhz-20110311T1200-modes-R1.json":1,"sur-lhz-20110311T1200-modes-spectra-f32-R1.bin":1,"sur-lhz-20110311T1200-acc-minmax-10min-R1.f32":1}]
+signals-seismic-modes-ui: 95 passed, 7 failed
