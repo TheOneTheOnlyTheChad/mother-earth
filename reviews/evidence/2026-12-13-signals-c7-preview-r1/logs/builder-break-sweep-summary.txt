@@ -1,0 +1,21 @@
+offset-none CAUGHT(4) FAIL F4 all bands from the source product|FAIL F13 offset once (DN 1450 -> 0.045 -> 38)|FAIL F13b mean of nine reflectances (0.035 -> 29.75 -> 30)|
+offset-twice CAUGHT(4) FAIL F4 all bands from the source product|FAIL F13 offset once (DN 1450 -> 0.045 -> 38)|FAIL F13b mean of nine reflectances (0.035 -> 29.75 -> 30)|
+b08-for-b8a CAUGHT(1) FAIL C1 --check: assets and module block byte-identical|
+mean-loses-child CAUGHT(12) FAIL F1 cloud child excludes its 60 m cell|FAIL F5 SCL 0 child -> not acquired|FAIL F8 QUALIT 7 in B11 -> SWIR only|
+per-band-fallback CAUGHT(2) FAIL F4 all bands from the source product|FAIL C0 real-data check skipped because fixtures failed|
+scl-chooses-source CAUGHT(7) FAIL F1 cloud child excludes its 60 m cell|FAIL F3 N cloud stands (source N, cell excluded as cloud)|FAIL F5 SCL 0 child -> not acquired|
+drop-edge CAUGHT(1) FAIL C1 --check: assets and module block byte-identical|
+scl-kept CAUGHT(5) FAIL F1 cloud child excludes its 60 m cell|FAIL F3 N cloud stands (source N, cell excluded as cloud)|FAIL F11d thin cirrus excluded|
+granule-dropped CAUGHT(5) FAIL guard: N's row next to its nodata comes from S|FAIL F4 all bands from the source product|FAIL F7 QUALIT 3 (one 10 m pixel) -> source falls to S|
+warped CAUGHT(1) FAIL C1 --check: assets and module block byte-identical|
+detfoo-ignored CAUGHT(2) FAIL F2 straddling cell, one child not acquired -> excluded 'not acquired'|FAIL C0 real-data check skipped because fixtures failed|
+scl0-opaque CAUGHT(2) FAIL F5 SCL 0 child -> not acquired|FAIL C0 real-data check skipped because fixtures failed|
+unknown-scl-accepted CAUGHT(3) FAIL F6 SCL 12 stops the build|FAIL F6 SCL 255 stops the build|FAIL C0 real-data check skipped because fixtures failed|
+qualit14-ignored CAUGHT(3) FAIL F7 QUALIT 3 (one 10 m pixel) -> source falls to S|FAIL F7b QUALIT 3 in both -> no source|FAIL C0 real-data check skipped because fixtures failed|
+qualit58-kept CAUGHT(5) FAIL F8 QUALIT 7 in B11 -> SWIR only|FAIL F9 QUALIT 8 one 10 m pixel -> natural excluded (saturated/defective)|FAIL F10 QUALIT from the source product only|
+qualit-changes-source CAUGHT(6) FAIL F8 QUALIT 7 in B11 -> SWIR only|FAIL F8b source map unchanged by QUALIT 5-8|FAIL F9 QUALIT 8 one 10 m pixel -> natural excluded (saturated/defective)|
+qualit-other-product CAUGHT(5) FAIL F8 QUALIT 7 in B11 -> SWIR only|FAIL F9 QUALIT 8 one 10 m pixel -> natural excluded (saturated/defective)|FAIL F10 QUALIT from the source product only|
+flag-all4 CAUGHT(4) FAIL F7 QUALIT 3 (one 10 m pixel) -> source falls to S|FAIL F9 QUALIT 8 one 10 m pixel -> natural excluded (saturated/defective)|FAIL F15 any-of-four|
+shared-underlay CAUGHT(1) FAIL C1 --check: assets and module block byte-identical|
+sign-reversed CAUGHT(2) FAIL F17 content displaced 2 px east needs a 60 m west correction|FAIL C0 real-data check skipped because fixtures failed|
+DONE

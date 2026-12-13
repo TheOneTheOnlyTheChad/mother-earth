@@ -121,6 +121,16 @@ check("F17b textureless pair -> inconclusive", sm["result"] == "inconclusive")
 # F18 output dimensions are the S2 60 m grid, never the Landsat grid
 check("F18 display grid 827 x 1,139", (B.CW, B.CH) == (827, 1139) and (B.W, B.H) == (2481, 3417))
 
+# F19 (GPT preview review R2) the acquisition list is identified by its full sha256, by equality: a one-byte change is refused before any input is read
+import tempfile, shutil
+check("F19 full 64-hex list digest pinned", len(B.LIST_SHA) == 64 and B.sha(open(B.LIST, "rb").read()) == B.LIST_SHA)
+with tempfile.TemporaryDirectory() as t:
+    alt = os.path.join(t, "list.json"); raw = bytearray(open(B.LIST, "rb").read()); raw[-2] ^= 0x01; open(alt, "wb").write(raw)
+    keep = B.LIST; B.LIST = alt
+    try: B.load(t); refused = False
+    except SystemExit as e: refused = "not the pinned one" in str(e)
+    finally: B.LIST = keep
+check("F19b a list differing by one byte is refused", refused)
 print(f"fixtures: {ok} passed, {bad} failed")
 fx_bad = bad
 if os.environ.get("SIGNALS_S2_SRC") and fx_bad == 0:

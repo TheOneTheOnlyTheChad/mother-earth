@@ -1,4 +1,4 @@
-/* Mother Earth · Signals §1: Sentinel-2C beside Landsat 9 (C7 preview; assessment C7 rev 2.3 §3.5, §6, §7; D1-D12). */
+/* Mother Earth · Signals §1: Sentinel-2C beside Landsat 9 (C7 preview; assessment C7 rev 2.3; D1-D12). */
 (() => {
 'use strict';
 if (window.__sgS2pair) return;
@@ -15,9 +15,9 @@ const btn = $('s2-open'), st = $('s2-status'), root = $('s2-view');
 const hex = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join('');
 const nf = n => n.toLocaleString('en-GB'), esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const host = () => (window.__sgLandsatState && window.__sgLandsatState.snapshot) || null;
-const target = v => (VW[v] ? v : 'natural');
+const target = v => (VW[v] ? v : 'natural'), lo = v => VW[v][0].toLowerCase();
 async function body(r, cap, n) {
-  const big = () => new Error(`stopped reading ${n}: larger than expected`);
+  const big = () => new Error(`${n} is larger than expected`);
   if (+r.headers.get('content-length') > cap) { try { await r.body.cancel(); } catch {} throw big(); }
   const rd = r.body.getReader(), parts = []; let t = 0;
   for (;;) { const { done, value } = await rd.read(); if (done) break; t += value.byteLength;
@@ -53,8 +53,9 @@ async function compose(v, sig, alive) {
 }
 function retire() { S.gen++; for (const c of [S.ctl, S.sw]) if (c) c.abort(); S.ctl = S.sw = null; }
 function clear() {
+  for (const c of root.querySelectorAll('canvas')) c.width = c.height = 0;
   root.hidden = true; root.inert = false; root.style.visibility = ''; root.innerHTML = '';
-  for (const k of Object.keys(S.pics)) shut(S.pics[k]); S.pics = {}; S.rb = {}; S.T = null; S.view = S.want = ''; S.sel = -1; S.bOn = false;
+  for (const k of Object.keys(S.pics)) shut(S.pics[k]); S.pics = {}; S.rb = {}; S.T = null; S.view = S.want = S.nw = ''; S.sel = -1; S.bOn = false;
 }
 function idle(why) {   // §7.2
   const h = host(), k = h && !h.released ? h.state : 'idle';
@@ -91,8 +92,8 @@ function drawB() {
   x.lineWidth = 3; x.strokeStyle = '#000'; x.stroke(); x.lineWidth = 1.5; x.strokeStyle = '#ff5ea8'; x.stroke();
 }
 function labels() {
-  const v = S.view, [name, bands] = VW[v], h = host(), ex = PINS.ex[v], n = CW * CH, lc = name.toLowerCase();
-  if (!S.sw) $('s2-vs').textContent = S.nw && S.want !== v ? `Still showing ${lc}: the ${VW[S.want][0].toLowerCase()} view couldn’t be loaded (${S.nw}).` : `Showing ${lc}.`; $('s2-th').hidden = !(h && h.view === 'thermal');
+  const v = S.view, [name, bands] = VW[v], h = host(), ex = PINS.ex[v], n = CW * CH, lc = lo(v);
+  if (!S.sw) $('s2-vs').textContent = S.nw && VW[S.want] && S.want !== v ? `Still showing ${lc}: the ${lo(S.want)} view couldn’t be loaded (${S.nw}).` : `Showing ${lc}.`; $('s2-th').hidden = !(h && h.view === 'thermal');
   $('s2-vt').textContent = `${name}, reflected sunlight. ${bands}; values beyond it are clipped in the picture only.`;
   $('s2-ex').textContent = `${(ex / n * 100).toFixed(2)} % of cells excluded in this view (${nf(ex)} of ${nf(n)}), shown by reason underneath; ${nf(PINS.mk[v])} shown cells include cast shadow or unclassified pixels.`;
   $('s2-cv').setAttribute('aria-label', `${name} picture of Cape Town, Sentinel-2C, 25 November 2025 about 08:50 UTC. ${bands}.`);
@@ -108,11 +109,11 @@ function readout() {
 <thead><tr><th scope="col">Band</th><th scope="col">DN</th><th scope="col">Reflectance (20 m)</th><th scope="col">60 m cell mean</th></tr></thead><tbody>${rows}</tbody></table>`
     + (why ? `<p>Its 60 m cell is excluded in this view (${esc(S.T.reasons[why])}).</p>` : '');
 }
-function swapIn(c, v) { const old = $('s2-cv'); old.replaceWith(c); S.view = v; labels(); readout(); }
+function swapIn(c, v) { const old = $('s2-cv'); old.replaceWith(c); old.width = old.height = 0; S.view = v; labels(); readout(); }
 async function open(t0) {
   const h = host(); if (!h || h.released || h.state !== 'ready') { idle(); return; }
   retire(); clear(); const gen = S.gen, ctl = new AbortController(); S.ctl = ctl; S.state = 'loading'; S.hgen = h.gen; S.bytes = {}; S.retries = 0;
-  btn.disabled = true; st.textContent = 'Loading the Sentinel-2C comparison…';
+  btn.disabled = true; st.textContent = 'Loading Sentinel-2C…';
   const alive = () => gen === S.gen && !ctl.signal.aborted, left = () => MS - (performance.now() - t0), v = target(h.view);
   const timer = setTimeout(() => fail(gen, LATE), Math.max(0, left()));
   try {
@@ -121,21 +122,21 @@ async function open(t0) {
     if (!T || T.v !== 1 || !Array.isArray(T.places) || T.places.length !== 8 || !Array.isArray(T.boundary) || T.boundary[1].length !== CW * 3 - 1 || !Array.isArray(T.reasons)
       || T.places.some(p => !p.dn || !p.refl || !p.mean60 || !p.reason60 || !Array.isArray(p.child) || !PROD[p.product])) throw new Error('the place table has the wrong shape');
     if (left() < 0) throw new Error(LATE);
-    S.T = T; root.style.visibility = 'hidden'; root.inert = true; root.hidden = false;
+    S.T = T; S.want = v; root.style.visibility = 'hidden'; root.inert = true; root.hidden = false;
     build(); swapIn(c, v); drawB();
     if (!alive()) return; if (left() < 0) throw new Error(LATE);
-    clearTimeout(timer); S.ctl = null; S.state = 'ready'; S.want = v;
-    root.style.visibility = ''; root.inert = false; btn.hidden = true;   // commit: picture, reasons, labels and readout together
+    clearTimeout(timer); S.ctl = null; S.state = 'ready';
+    root.style.visibility = ''; root.inert = false; btn.hidden = true;   // commit
     st.textContent = 'Loaded: Sentinel-2C, following the Landsat view, with values at the same eight places.';
     const n = host(); if (n && target(n.view) !== v) follow(target(n.view), performance.now()).catch(() => {});
   } catch (e) { clearTimeout(timer); if (!alive()) return; fail(gen, e.name === 'AbortError' ? 'cancelled' : (e.message || 'it could not be shown')); }
 }
 async function follow(v, t0) {
-  if (S.sw) S.sw.abort(); S.want = v; S.nw = ''; if (v === S.view) { $('s2-vs').textContent = `Showing ${VW[v][0].toLowerCase()}.`; labels(); return; }
-  const gen = S.gen, ctl = new AbortController(); S.sw = ctl; $('s2-vs').textContent = `Loading ${VW[v][0].toLowerCase()}…`;
+  if (S.sw) S.sw.abort(); S.sw = null; S.want = v; S.nw = ''; if (v === S.view) { labels(); return; }
+  const gen = S.gen, ctl = new AbortController(); S.sw = ctl; $('s2-vs').textContent = `Loading ${lo(v)}…`;
   const alive = () => gen === S.gen && S.sw === ctl && !ctl.signal.aborted && performance.now() - t0 <= MS;
   const timer = setTimeout(() => { if (S.sw === ctl) { ctl.abort(); S.sw = null; note(v, LATE); } }, Math.max(0, MS - (performance.now() - t0)));
-  try { const c = await compose(v, ctl.signal, alive); if (!c || !alive()) return; clearTimeout(timer); S.sw = null; swapIn(c, v); drawB(); }
+  try { const c = await compose(v, ctl.signal, alive); if (!c || !alive()) { if (c) c.width = 0; return; } clearTimeout(timer); S.sw = null; swapIn(c, v); drawB(); }
   catch (e) { clearTimeout(timer); if (gen !== S.gen || S.sw !== ctl) return; S.sw = null; note(v, e.message || 'it could not be loaded'); }
 }
 function note(v, why) { if (S.state === 'ready') { S.nw = why; labels(); } }

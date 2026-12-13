@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 13 Dec 2026
 
+## 13 Dec, 09:39 SAST (clock reading at the records) — **SIGNALS C7 preview r1** (GPT REVISE R1–R3 fixed; Chad's P1 recorded; for GPT's focused recheck)
+- **Chad (13 Dec):** "Keep q89 with the existing caps; record that as my P1 decision. File GPT’s review and evidence unchanged. Fix R1–R3, add the failed-view/reopen regression, and return the exact head with focused checks and remeasured sizes. Keep D11/D12 unchanged. No new downloads, merge or deployment."
+- **GPT's preview review** (REVISE) filed unchanged: `reviews/2026-12-13-signals-c7-preview-review-gpt.md` (`22b95ba0…af26`), zip `27224e49…1b66` (9/9).
+- **R1** (stale failed-view note broke reopening; reproduced in Chromium) fixed in `signals-s2pair.js`; regression for pagehide and for a new host generation. **R2** full list digest by equality, with a rejection fixture. **R3** memory accounting split (bitmaps ≤ ≈ 11.3 MB; total panel pixel buffers ≈ 18.8 MB steady, ≈ 26.4 MB at a swap; not a measured heap); retired canvases released and tested. Assessment rev 2.4 records P1 (q89, caps unchanged).
+- **Remeasured:** first use 262,062 B; later views 213,461 / 230,548 B; same-page reopen 247,071 B; module 14,991 B. UI 89/0, builder 38/0, builder breaks 20/20, UI breaks 28/29 (the one miss an equivalent mutant; `r1-reverted` caught).
+- **Record:** `reviews/2026-12-13-signals-c7-preview-r1.md`. Head in the hand-back. No merge or deployment; C1 and C5 unchanged.
+
 ## 13 Dec, 08:44 SAST (clock reading at the records) — **SIGNALS C7 branch preview** (branch `signals-c7-build` from `6f381b6e`; for GPT's review; no merge, no deployment, no new download)
 - **Chad (13 Dec):** "GPT's science recheck passes. File its review and evidence unchanged. Go ahead with the C7 branch preview under assessment rev 2.3 at `6f381b6e…`. I accept the per-view reasons and planning caps: first open ≤275,000 B, later view ≤252,000 B, same-page reopen ≤260,000 B. Keep D11/D12 as adopted, with no brightness normalization or alignment shifts. D6 stays deferred. No new downloads, merge or public deployment. Return the preview for GPT's review."
 - **GPT's science r2 recheck (PASS)** filed unchanged: `reviews/2026-12-13-signals-c7-science-r2-recheck-gpt.md` (`939daa11…04eb`), zip `5fa38dbf…7bfc` (6/6).

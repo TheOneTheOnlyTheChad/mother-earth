@@ -1,0 +1,29 @@
+eager-load CAUGHT(5) FAIL 0d module ≤ 15,000 B 15037|FAIL 4b first use: exactly 4 requests (module, natural, its reasons, table) ["places.json","natural-60m.webp",|FAIL 4c first use ≤ 275,000 B 505748|
+no-hash CAUGHT(1) FAIL 5a tampered picture: failed with the fingerprint reason, nothing shown, "Try again" {"state":"failed","vi|
+shared-reasons CAUGHT(4) FAIL 0d module ≤ 15,000 B 15009|FAIL 4f host NIR: S2 follows with 2 requests ≤ 252,000 B {"n":["nir-60m.webp"],"nirB":210050}|FAIL 4i SWIR composed with its own reasons (QUALIT exclusions explained) {"w":827,"h":1139,"opaque":936724,"ba|
+label-early CAUGHT(10) FAIL 0d module ≤ 15,000 B 15006|FAIL 4j back to a cached view: no request ["nir-60m.webp"]|FAIL block 7: block completed "page.waitForFunction: Timeout 25000ms exceeded."|
+late-follow-adopted CAUGHT(1) FAIL 13d the late NIR bitmap is closed and never cached {"s":{"state":"ready","view":"natural","pics":["natura|
+no-release CAUGHT(3) FAIL 16f a new host generation (host re-opened, no pagehide) retires the panel at once and closes its bitmaps |FAIL 16g host ready again: the button is offered again {"state":"ready","view":"natural","pics":["natural"],"r|FAIL block 19 new host generation: block completed "page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2|
+keep-old-pics CAUGHT(2) FAIL 4h SWIR ≤ 252,000 B; at most two view bitmaps cached {"swB":230548,"pics":["natural","nir","swir"]}|FAIL 4m memory: ≤ 2 open Sentinel-2 view bitmaps, no open reasons bitmap {"open":["image/webp","image/webp",|
+reasons-leak CAUGHT(5) FAIL 4m memory: ≤ 2 open Sentinel-2 view bitmaps, no open reasons bitmap {"open":["image/png","image/png","i|FAIL 16a release on pagehide: panel retired, every bitmap closed, button "Released" {"s":{"state":"idle","view|FAIL 16f a new host generation (host re-opened, no pagehide) retires the panel at once and closes its bitmaps |
+no-final-deadline CAUGHT(1) FAIL 13b deadline crossed after the panel is built (before the reveal): failed, nothing revealed {"state":"rea|
+previous-lost CAUGHT(2) FAIL 0d module ≤ 15,000 B 15044|FAIL 7a later view 404: previous view stays with its own label; says the new view failed {"state":"ready","vie|
+second-eval CAUGHT(2) FAIL 16c a second evaluation of the module exits and reuses the one controller |FAIL 16d one listener after re-evaluation: panel still open, button still hidden, readout updated {"state":"id|
+mark-on-cell CAUGHT(2) FAIL 0d module ≤ 15,000 B 15019|FAIL 4o mark centred on the 20 m child holding the Landsat pixel centre [328.5,1082.424,329.5,1083.16666666666|
+boundary-on CAUGHT(2) FAIL 4p boundary off by default |FAIL 4q boundary on: pressed; outline drawn at the exact first split (column 0) {"y0":-1,"r0":885}|
+no-d11-note CAUGHT(1) FAIL 4r D11 note, offset wording and credit present; no "agree within" |
+agree-within CAUGHT(1) FAIL 4r D11 note, offset wording and credit present; no "agree within" |
+retry-any CAUGHT(1) FAIL 7b an HTTP error is not retried |
+no-thermal-line CAUGHT(1) FAIL 4k host thermal: S2 shows natural with the no-thermal line {"state":"ready","view":"natural","pics":["nir|
+note-lost CAUGHT(5) FAIL block 7: block completed "page.waitForFunction: Timeout 25000ms exceeded."|FAIL 13c view change: decode past its deadline -> previous view kept, failure noted {"state":"ready","view":"n|FAIL 14a automatic view change past its deadline: previous view kept and labelled {"state":"ready","view":"nat|
+stale-note NOT-CAUGHT (equivalent mutant: masked by the early label inputs; replaced by r1-reverted)
+canvas-kept CAUGHT(2) FAIL 20a after three swaps: one live composed canvas, three live panel canvases (picture, boundary, mark) {"co|FAIL 20b after release: no live composed or panel canvas {"composed":3,"panel":0}|
+clear-keeps-canvases CAUGHT(1) FAIL 20b after release: no live composed or panel canvas {"composed":1,"panel":0}|
+budget-over CAUGHT(1) FAIL 0d module ≤ 15,000 B 15896|
+host-no-select-event CAUGHT(4) FAIL 1f host event on place selection carries sel |FAIL 4n readout: place, product, class, 20 m values and the 60 m labelling "Choose a place in the Landsat tabl|FAIL 4o mark centred on the 20 m child holding the Landsat pixel centre [null,null,329.5,1083.1666666666667]|
+host-mutable-snapshot CAUGHT(1) FAIL 1b host events: loading then ready; the retained snapshot is the last event, frozen {"ev":["loading","rea|
+host-no-release-event CAUGHT(2) FAIL 1g host pagehide: released event; button disabled with "Released" {"last":{"gen":1,"state":"ready","view"|FAIL 16a release on pagehide: panel retired, every bitmap closed, button "Released" {"s":{"state":"idle","view|
+loader-enabled-early CAUGHT(4) FAIL 1a before Landsat: button disabled, "Open the Landsat comparison first" {"state":"none","view":"","pics":|FAIL 1g host pagehide: released event; button disabled with "Released" {"last":{"gen":2,"state":"idle","view":|FAIL 2a host loading: disabled, "Waiting for Landsat…" {"state":"none","view":"","pics":[],"retries":0,"dis"|
+loader-no-pagehide CAUGHT(1) FAIL 10c leaving while the module loads: the loader drops the attempt at once (not left "Loading…") {"state"|
+DONE
+r1-reverted CAUGHT(2) FAIL block 19 pagehide | FAIL block 19 new host generation (run separately after the sweep)

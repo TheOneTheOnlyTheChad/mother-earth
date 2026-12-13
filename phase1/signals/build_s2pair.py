@@ -31,7 +31,7 @@ BREAKS = ("offset-none", "offset-twice", "b08-for-b8a", "mean-loses-child", "per
           "scl-kept", "granule-dropped", "warped", "detfoo-ignored", "scl0-opaque", "unknown-scl-accepted", "qualit14-ignored",
           "qualit58-kept", "qualit-changes-source", "qualit-other-product", "flag-all4", "shared-underlay", "sign-reversed")
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
-LIST = os.path.join(ROOT, "phase1/signals/c7-acquisition-list.json"); LIST_SHA = "d2ed9bff"
+LIST = os.path.join(ROOT, "phase1/signals/c7-acquisition-list.json"); LIST_SHA = "d2ed9bffe6a24658123296cd5bdea3afe2d2f158462679dec7f8b2e1da33a712"   # the full pinned list digest (downloader contract)
 LANDSAT_PLACES = os.path.join(ROOT, "assets/signals/landsat/places.json")
 LANDSAT_PLACES_SHA = "6575c8b74f70073659bb2eca46d08014edb85d39a051693994d94c9918d1b8ab"
 SCIENCE = os.path.join(ROOT, "reviews/evidence/2026-12-13-signals-c7-science/r2/c7-science-checks-r2.json")
@@ -203,7 +203,7 @@ def overlap_stats(P):
 def load(SRC):
     import rasterio
     from rasterio.windows import Window
-    L = open(LIST, "rb").read(); need(sha(L).startswith(LIST_SHA), "acquisition list is not the pinned one")
+    L = open(LIST, "rb").read(); need(sha(L) == LIST_SHA, "acquisition list is not the pinned one")
     rows = [r for r in json.loads(L)["rows"] if r["set"] == "A"]; need(len(rows) == 44, "list does not hold 44 Set A files")
     pinned = {}
     for r in rows:

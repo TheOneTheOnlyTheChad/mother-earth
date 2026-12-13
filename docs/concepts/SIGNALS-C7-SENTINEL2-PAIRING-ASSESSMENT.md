@@ -1,5 +1,7 @@
 # SIGNALS C7 (§1 Sentinel-2 pairing): assessment and bounded proposal
 
+**Rev 2.4, 13 Dec 2026** (preview review of `a2bdf817`) · Claude · **specification amendments only.** Chad's P1 decision (13 Dec, his words): "Keep q89 with the existing caps; record that as my P1 decision." GPT's preview review (REVISE R1–R3) is filed unchanged as `reviews/2026-12-13-signals-c7-preview-review-gpt.md` (`22b95ba0…af26`) with its evidence zip (`27224e49…1b66`). Changes: §3.5 step 7 (WebP q89), §3.5 "values as delivered" wording, §7.4 memory accounting, §10 P1 row. D11/D12 unchanged.
+
 **Rev 2.3, 13 Dec 2026** (GPT's science review of `e671c3a5`) · Claude · **specification and science record only; no new download, no build, merge or deployment.** Chad adopted GPT's D11 and D12 recommendations. The 44 files acquired on his go (`reviews/evidence/2026-12-13-signals-c7-acquisition/`) stay private on the Mac; no image or derived picture was written or published. C1 and the C5 pins are unchanged.
 
 **Chad (13 Dec 2026, his own words):** "Adopt GPT's D11 and D12 recommendations. File its review and evidence unchanged, update the assessment, and run the science-only follow-up on the retained files, including all six bands' quality masks and the coverage/alignment corrections. Return the revised results for focused closure before building. No new downloads or deployment."
@@ -245,7 +247,8 @@
   4. A non-excluded cell's band value is the **mean of the nine children's reflectances** ((DN − 1000)/10000, float64). Mixed-source cells are allowed: each child keeps its own single source.
   5. Apply the fixed stretch of the matching Landsat view (natural 0–0.30; NIR and SWIR 0–0.45, from §1 `build_landsat.py`), clip to [0, 1], and scale to 0–255 with round-half-even.
   6. Alpha 0 for excluded cells, 255 otherwise.
-  7. Encode WebP q90 RGBA, as §1. The reasons underlay is a palette PNG, **one per view** (rev 2.3): QUALIT exclusions differ by view, so a shared underlay could not give every excluded cell its own reason.
+  7. Encode WebP **q89** RGBA (lossless alpha, method 6; **Chad's P1 decision, 13 Dec, rev 2.4**: q90 "as §1" made the natural view 256,466 B, over the 240,000 B view cap and the 275,000 B first use; caps unchanged). Like q90, this is lossy picture encoding. The reasons underlay is a palette PNG, **one per view** (rev 2.3): QUALIT exclusions differ by view, so a shared underlay could not give every excluded cell its own reason.
+- **What "as ESA delivered" means (rev 2.4, GPT preview review):** the readout's DN and its converted reflectance are ESA's values for that 20 m pixel. The **pictures are not**: they are 3 × 3 means, stretched and clipped to 8 bits and lossily encoded (WebP q89). No value is normalised, blended or shifted between products (D11).
 - **Readout:** each place shows the **20 m child pixel** that contains it: DN, reflectance per band, SCL class, source product and child row/column. It is labelled "20 m pixel values; the picture shows 60 m averages". The 60 m cell's own mean is shown beside it, labelled. **A DN is never presented as the 60 m value.**
 - **Fixtures (builder tests, §9):**
   - one excluded child in an otherwise valid cell → the cell is excluded with that reason;
@@ -488,7 +491,10 @@
 - **Atomic commit:** picture, reasons underlay, instrument label and time line, legend and readout are revealed together, in one step, only if all belong to the same generation and view.
   - Switching views loads the new view into a hidden layer and swaps on success.
   - On failure the previous complete view **stays with its own label**, and the panel says the new view failed.
-- **Memory:** at most **two decoded view bitmaps** (current plus one cached; older ones closed), one underlay, and, if D6 is open, two small detail bitmaps. That is ≤ about 12 MB decoded (3.77 MB per view bitmap).
+- **Memory (rev 2.4, GPT preview review R3):** one 827 × 1,139 RGBA buffer is 3,767,812 B.
+  - **Bitmap bound (what this line always meant):** at most **two decoded view bitmaps** (current plus one cached; the other is closed before a third is decoded) and **one reasons bitmap**, which exists only while a view is composed and is closed at once (its hash-checked bytes, 3–7 KB, stay cached). That is ≤ about 11.3 MB of ImageBitmaps. D6 is deferred.
+  - **Total panel pixel buffers (counting canvases), code-derived, not a measured heap:** steady state 2 view bitmaps + 3 panel canvases (picture, boundary, mark) ≈ 18.8 MB; during a view swap add the new composed canvas and the transient reasons bitmap ≈ 26.4 MB. Decoder and browser overhead, encoded bytes and delayed collection are not included.
+  - Retired canvases release their backing stores deliberately (width and height set to 0 on swap and on release); tested (UI 20a, 20b).
 - **Generations:**
   - every async step checks its generation before touching state;
   - `pagehide` and host release retire everything;
@@ -576,6 +582,7 @@
 | D9 | Caps | §7.5 as planning targets, measured at preview |
 | D11 | Overlap offset | **Adopted (a), 13 Dec** (Chad, on GPT's recommendation): both products, fixed source map, ESA values; explicit exception for this pair to the 50 DN rule; boundary toggle, note, product in readouts, statistics in Sources (§3.4, §6.2) |
 | D12 | QUALIT rule | **Adopted, 13 Dec** (Chad, on GPT's recommendation): layers 1–4 → not acquired-valid; 5–8 → excluded in views using the band; any-of-four/any-of-nine; precedence pinned (§3.3, §3.5) |
+| P1 | WebP quality | **q89 with the accepted caps unchanged** (Chad, 13 Dec; GPT preview review recommended) |
 | D10 | Acquisition | Stage 0 done; after GPT's script review: Stage 1 pilot (`--pilot`) on his go, then Stage 2 (`--remaining`, 43 files, one sign-in) on **one** further go (§5.2) |
 
 ## 11. Open items and limits (carried)
@@ -627,3 +634,4 @@
 | 2.1 | 13 Dec 2026 | GPT's focused recheck filed; SCL 0 and unknown codes; hold on unverified masks; host bytes, snapshot, time origins and reopen accounting; route wording softened; downloader drafted for review; authentication explained (§5.3) |
 | 2.2 | 13 Dec 2026 | GPT's downloader review filed; downloader R1 (separate journalled manifest validation with a lasting hold; reconcile before any prompt) and P1 (`--remaining`: four batches under one sign-in with in-memory refresh; saved straight to the Mac); self-test 23/23; wording |
 | 2.3 | 13 Dec 2026 | GPT's science review filed; D11(a) and D12 adopted by Chad; QUALIT meanings and rules pinned, reason precedence, per-view reasons underlays, boundary toggle and note, registration sign convention and 120 m boundary zone; planning caps adjusted; science r2 results |
+| 2.4 | 13 Dec 2026 | GPT's preview review filed; Chad's P1 decision (q89, caps unchanged); "as delivered" scope; memory accounting split into the bitmap bound and total panel pixel buffers |

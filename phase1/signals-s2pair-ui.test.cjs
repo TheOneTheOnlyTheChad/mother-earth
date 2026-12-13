@@ -34,7 +34,11 @@ const BREAKS = {
   'agree-within': [["Estimated median relative offset from the Landsat picture: about", "The two pictures agree within"]],
   'retry-any': [["if (!(e instanceof TypeError) || sig.aborted) throw e;", "if (sig.aborted) throw e;"]],
   'no-thermal-line': [["$('s2-th').hidden = !(h && h.view === 'thermal');", "$('s2-th').hidden = true;"]],
-  'note-lost': [["S.nw && S.want !== v ?", "false ?"]],
+  'note-lost': [["S.nw && VW[S.want] && S.want !== v ?", "false ?"]],
+  // R1 reverted whole (note reset and early label inputs removed, unguarded lookup); either defence alone masks the other (equivalent mutants, disclosed)
+  'r1-reverted': [["S.view = S.want = S.nw = '';", "S.view = S.want = '';"], ["S.T = T; S.want = v; root.style", "S.T = T; root.style"], ["clearTimeout(timer); S.ctl = null; S.state = 'ready';", "clearTimeout(timer); S.ctl = null; S.state = 'ready'; S.want = v;"], ["S.nw && VW[S.want] && S.want !== v ?", "S.nw && S.want !== v ?"], ["the ${lo(S.want)} view", "the ${VW[S.want][0].toLowerCase()} view"]],
+  'canvas-kept': [["old.replaceWith(c); old.width = old.height = 0;", "old.replaceWith(c);"]],
+  'clear-keeps-canvases': [["for (const c of root.querySelectorAll('canvas')) c.width = c.height = 0;\n", ""]],
   'budget-over': [["(() => {\n'use strict';", "(() => {\n'use strict';\n/*" + 'x'.repeat(900) + "*/"]],
 };
 const HOST_BREAKS = {
@@ -113,6 +117,8 @@ const CTRL = () => {
   window.createImageBitmap = async (src, o) => { const bm = await cib(src, o); const rec = { t: src && src.type, closed: false, s2: /signals-s2pair\.js/.test(new Error().stack || '') }; window.__bm.push(rec);
     const c = bm.close.bind(bm); bm.close = () => { rec.closed = true; c(); };
     const h = rec.t === 'image/webp' ? window.__holdWebp : null; if (h) await h; return bm; };
+  const ce = Document.prototype.createElement; window.__cv = [];
+  Document.prototype.createElement = function (t, ...a) { const el = ce.call(this, t, ...a); if (String(t).toLowerCase() === 'canvas' && /signals-s2pair\.js/.test(new Error().stack || '')) window.__cv.push(el); return el; };
   const di = CanvasRenderingContext2D.prototype.drawImage;
   CanvasRenderingContext2D.prototype.drawImage = function (...a) {
     if (this.canvas && this.canvas.id === 's2-cv' && window.__jumpOnDraw) { window.__jumpOnDraw = false; window.__shift += 20001; }
@@ -296,6 +302,31 @@ const sum = (log, fs_) => fs_.reduce((t, f) => t + (log.bytes[f] || 0), 0);
     ok('16f a new host generation (host re-opened, no pagehide) retires the panel at once and closes its bitmaps', at.state === 'idle' && at.root && at.open === 0 && at.dis && /Released/.test(at.st), at);
     let s;
     await hostReady(p); s = await S2(p); ok('16g host ready again: the button is offered again', !s.dis && !s.hid, s); });
+  // 19. GPT preview review R1: a failed later view, then release or a new host generation, then a clean reopen
+  for (const how of ['pagehide', 'new host generation']) await blk('block 19 ' + how, async () => {
+    const { p, log } = await page({ init: CTRL, http: { 'swir-60m.webp': 404 } }); await openBoth(p);
+    await hostView(p, 'swir'); await p.waitForFunction(() => /^Still showing/.test(document.getElementById('s2-vs').textContent), null, { timeout: 25000 });
+    if (how === 'pagehide') await p.evaluate(() => dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
+    else await p.evaluate(() => window.__sgLandsat.open(performance.now()));
+    if (how === 'pagehide') { await p.click('#em-open'); } await hostReady(p);
+    const a0 = log.a.length; await p.click('#s2-open'); await s2Settled(p);
+    const s = await S2(p), re = log.a.slice(a0), r = await p.evaluate(COMPOSE, 'natural');
+    const open = await p.evaluate(() => window.__bm.filter(x => x.s2 && !x.closed).map(x => x.t));
+    ok(`19a failed SWIR, ${how}, reopen: ready on natural with natural's label and no stale failure note`, s.state === 'ready' && s.view === 'natural' && /^Natural colour/.test(s.vt) && /^Showing natural colour\.$/.test(s.vs), s);
+    ok(`19b … picture and its own reasons exact`, r.bad === 0 && r.badUnder === 0 && r.under > 0, r);
+    ok(`19c … 3 requests (view, its reasons, table) and one open view bitmap, no reasons bitmap`, JSON.stringify([...re].sort()) === JSON.stringify(['natural-60m.webp', 'places.json', 'reasons-natural-60m.png']) && open.length === 1 && open[0] === 'image/webp', { re, open });
+    await hostView(p, 'nir'); await s2View(p, 'nir');
+    ok(`19d … then follows NIR normally`, /^Showing near infrared\.$/.test((await S2(p)).vs));
+    ok(`19e … no page errors`, log.errs.length === 0, log.errs); });
+
+  // 20. GPT preview review R3: retired canvases release their backing stores (swap and release); live panel canvases bounded
+  await blk('block 20', async () => { const { p } = await page({ init: CTRL }); await openBoth(p);
+    for (const v of ['nir', 'swir', 'nir']) { await hostView(p, v); await s2View(p, v); }
+    const live = () => p.evaluate(() => ({ composed: window.__cv.filter(c => c.width > 0).length, panel: [...document.querySelectorAll('#s2-view canvas')].filter(c => c.width > 0).length }));
+    let n = await live(); ok('20a after three swaps: one live composed canvas, three live panel canvases (picture, boundary, mark)', n.composed === 1 && n.panel === 3, n);
+    await p.evaluate(() => dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }))); n = await live();
+    ok('20b after release: no live composed or panel canvas', n.composed === 0 && n.panel === 0, n); });
+
   // 18. layout: side by side ≥ 1,100 px, stacked and not overflowing at 390 px
   await blk('block 18', async () => { for (const w of [1400, 390]) { const { p } = await page({ w }); await openBoth(p);
     const r = await p.evaluate(() => { const a = document.getElementById('em-fig').getBoundingClientRect(), b = document.getElementById('s2-fig').getBoundingClientRect(); return { aw: a.width, bw: b.width, ax: a.x, bx: b.x, sw: document.documentElement.scrollWidth, iw: innerWidth }; });
