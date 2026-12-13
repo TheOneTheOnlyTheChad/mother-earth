@@ -1,5 +1,7 @@
 # SIGNALS programme checklist (compact current view)
 
+**Rev 187, 13 Dec 2026 — compact current view.** Rev 187: **C7 released** ☑ GPT final RC review PASS (filed after the merge); ☑ Chad's Approve line; ☑ merge `2dd1f034`, Pages #1423; ☑ live manifest and pinned verifier 187/187 with manifest_ok; ☑ focused live checks; ☐ close-out (container source copy, Mac `_review`, branches, handover). **In-force pins now C7:** manifest `9ef3bd49…6def`, verifier `d39f113d…b42f`. C1 protected; everything else carried.
+
 **Rev 186, 13 Dec 2026 — compact current view.** Rev 186: **C7** ☑ GPT preview r1 recheck PASS filed; ☑ Chad's note wording ("no brightness matching is applied") in served candidate `769964d8`; ☑ RC `signals-c7-rc`: REGISTER entry, manifest (187; +9/~3/−0), pinned verifier (local 187/187), release record prepared; ☐ GPT's final RC review; ☐ Chad's Approve line; ☐ merge, Pages, live verification. C1 protected, C5 pins in force until a C7 release, everything else carried.
 
 **Rev 185, 13 Dec 2026 — compact current view.** Rev 185: **C7** ☑ GPT preview review (REVISE R1–R3) filed; ☑ Chad's P1: q89, caps unchanged (assessment rev 2.4); ☑ preview r1 (R1 reopen fix with regressions, R2 full list digest, R3 memory accounting and canvas release); ☐ GPT's focused recheck; ☐ RC and Approve line. C1 protected, C5 pins in force, everything else carried.

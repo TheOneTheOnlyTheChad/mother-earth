@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 13 Dec 2026
 
+## 13 Dec, 11:45 SAST (clock reading at the records) — **SIGNALS C7 released** (§1 Sentinel-2C comparison, live)
+- **Chad's Approve line (13 Dec):** release served candidate `769964d8` by merging `signals-c7-rc` at exactly `70f025a4` into main `1338ff1e`; Pages; manifest and verifier 187/187 with manifest_ok; focused live checks; record it; C1 protected; limits unchanged; file GPT's review after the merge.
+- **Merge `2dd1f034`** (`--no-ff`; tree = RC head; served = candidate), pushed 09:39:41 UTC; **Pages #1423 success** 09:40:51 UTC.
+- **Live:** manifest HTTP 200, `9ef3bd49…6def`; pinned verifier (hash-checked, unchanged) **manifest_ok true, 187/187**, 09:42:10–09:43:08 UTC. Focused checks pass: §1 first open unchanged; panel first use 4 requests 262,057 B; NIR 2 requests 213,461 B; thermal fallback 0; note "no brightness matching is applied"; boundary toggle; readout; pagehide release; same-page reopen 3 requests 247,071 B; no console errors.
+- **GPT's final RC review (PASS)** filed unchanged after the merge: `reviews/2026-12-13-signals-c7-rc-review-gpt.md` (`534a15d4…93b`), zip `4d7bc679…09a1`.
+- **In force:** C7 manifest `9ef3bd49…6def` and verifier `d39f113d…b42f` (replacing C5's). REGISTER Sentinel-2C entry live. C1 untouched. Close-out pending Chad's word.
+
 ## 13 Dec, 10:20 SAST (clock reading at the records) — **SIGNALS C7 release candidate** (for GPT's final RC review; not merged, not deployed)
 - **Chad (13 Dec):** "GPT’s focused recheck passes at 4653b5f1… File the review and evidence unchanged, then prepare the RC. Before freezing it, replace “values are shown as ESA delivered them” with “no brightness matching is applied.” Keep the explanation that pictures are averaged, stretched and compressed. Restamp SRI and remeasure. Keep q89, existing caps and D11/D12 unchanged. Return the exact RC head, manifest, pinned verifier and release record for GPT’s final review. No merge or deployment yet."
 - **GPT's preview r1 recheck (PASS)** filed unchanged: `reviews/2026-12-13-signals-c7-preview-r1-recheck-gpt.md` (`341fcb04…4605`), zip `5f94d5e4…6754` (6/6).

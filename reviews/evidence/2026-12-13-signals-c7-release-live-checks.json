@@ -1,0 +1,28 @@
+{
+ "release": "SIGNALS C7 (§1 Sentinel-2C comparison)",
+ "approved": "Chad, 13 Dec 2026: served candidate 769964d8e6f54eb0f640a9afff7c1174155d101d; signals-c7-rc at exactly 70f025a4af63f4ecf2d06921fbd77e61c9629a78 into main 1338ff1e139abcaa6012f064d7ec4832daeb1cc9",
+ "merge": "2dd1f03450550a9e885352e7645211c0563be88b (parents 1338ff1e, 70f025a4; tree == 70f025a4 tree; served paths == 769964d8)",
+ "pushed_utc": "2026-12-13T09:39:41Z",
+ "pages": { "run": 1423, "id": 49093866914, "head": "2dd1f03450550a9e885352e7645211c0563be88b", "created_utc": "2026-12-13T09:39:42Z", "updated_utc": "2026-12-13T09:40:51Z", "conclusion": "success" },
+ "where": "Claude's built-in browser pane on Chad's Mac, live site https://theonetheonlythechad.github.io/mother-earth/",
+ "live_manifest": { "at_utc": "2026-12-13T09:41:12.046Z", "status": 200, "bytes": 31221, "sha256": "9ef3bd491a75158fc0616154556725b0316b961babb3abb8c933e4fd180a6def", "match": true, "candidate": "769964d8e6f54eb0f640a9afff7c1174155d101d", "files": 187 },
+ "pinned_verifier": { "fetched_from_live_site_and_hash_checked_before_running": "d39f113d28a598c3dd88699fe6eae9e3e8c175ce7168a8b20b53a064a9a6b42f", "run_unchanged": true,
+   "started_utc": "2026-12-13T09:42:10.868Z", "ended_utc": "2026-12-13T09:43:08.979Z", "manifest_ok": true, "manifest_error": null, "checked": 187, "ok": 187, "bad": [],
+   "c7_paths": { "signals.html": [133618, "477d5d2e…4759"], "sources.html": [260556, "b5b18a90…be03"], "signals-landsat.js": [24996, "e1a73681…a9d1"], "signals-s2pair.js": [14986, "18bf1587…0182"],
+     "assets/signals/s2pair/natural-60m.webp": [237624, "05c4f75c…142d"], "assets/signals/s2pair/nir-60m.webp": [210050, "9485cf27…207b"], "assets/signals/s2pair/swir-60m.webp": [223260, "167f78cf…40a1"],
+     "assets/signals/s2pair/reasons-natural-60m.png": [3431, "ce503c2a…31ca"], "assets/signals/s2pair/reasons-nir-60m.png": [3411, "6232ee56…988c"], "assets/signals/s2pair/reasons-swir-60m.png": [7288, "c3f6696a…64b2"],
+     "assets/signals/s2pair/places.json": [6016, "039deb99…bcd9"], "assets/signals/s2pair/SOURCE.json": [4792, "8c4eef04…a3c1"] } },
+ "focused_live_checks": {
+   "before_landsat": { "s2_requests": [], "button_disabled": true, "status": "Open the Landsat comparison first. …" },
+   "landsat_first_open": { "requests": ["signals-landsat.js", "natural-60m.webp", "reasons-60m.png", "aerosol-high-60m.png", "places.json"], "bridge_events": ["loading", "ready"], "snapshot_frozen": true, "s2_requests": [], "button_enabled": true },
+   "s2_first_use": { "requests": ["signals-s2pair.js", "places.json", "natural-60m.webp", "reasons-natural-60m.png"], "bytes": 262057, "ready_ms": 714, "view": "natural", "retries": 0,
+     "note": "…about 5 of 255 display steps); no brightness matching is applied.", "as_ESA_delivered_absent": true, "credit_present": true, "offset_wording_present": true, "boundary_default": "aria-pressed=false" },
+   "follow_nir": { "requests": ["nir-60m.webp", "reasons-nir-60m.png"], "bytes": 213461, "label": "Near infrared, reflected sunlight. …" },
+   "thermal_fallback": { "requests": [], "view": "natural", "line": "Sentinel-2 has no thermal band; showing natural colour." },
+   "readout": "Sea off Cape Point: the 20 m pixel holding the Landsat pixel's centre (row 3249, column 988), southern product, class “water”. …",
+   "boundary_toggle": { "aria_pressed": "true", "drawn_pixels": 3939 },
+   "pagehide_release": { "state": "idle", "panel_hidden": true, "bitmaps_cached": [], "button_disabled": true, "status": "Released; open again to reload. Open the Landsat comparison first." },
+   "same_page_reopen": { "requests": ["places.json", "natural-60m.webp", "reasons-natural-60m.png"], "bytes": 247071, "module_refetched": false, "retries": 0, "at_utc": "2026-12-13T09:44:06.681Z" },
+   "console_errors": 0 },
+ "limits": "The browser pane was hidden (background tab); timings indicative only. Pagehide synthetic (no real bfcache). No phone, Safari or accessibility run."
+}
