@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 13 Dec 2026
 
+## 13 Dec, 05:16 SAST (journal clock: 03:16:01–03:16:04 UTC) — **SIGNALS C7 single-file pilot verified** (acquisition of one file on Chad's Approve line)
+- **GPT's downloader r2 recheck:** PASS for the single-file pilot; filed unchanged `reviews/2026-12-13-signals-c7-downloader-r2-recheck-gpt.md` (`ac804285…ebe9`) with evidence zip (`47da4d44…03c5`, internal 7/7).
+- **Chad's Approve line (13 Dec):** "Approve: Run only the SIGNALS C7 single-file pilot at `1450ae758df00391dfcc7cea698a2b6c59b2702d`: order 1, southern SCL_20m.jp2, exactly 205,483 B. Save privately on the Mac, verify its pinned provider checksum, then stop and report. No remaining-file downloads, automatic re-fetches, source switching, build, merge or deployment."
+- **Run:** by Chad in his own Terminal, script and list checked by `shasum` first; local sign-in; "verified", then stopped as designed.
+- **Claude's independent check:** exactly one data file in `_source-data/signals-sentinel2-c7/`, 205,483 B, SHA3-256 `c97221a7…c56f8a` equal to ESA's pinned value, valid JPEG 2000 signature; no partial or rejected files; no credential in the journal. Record `reviews/evidence/2026-12-13-signals-c7-pilot/PILOT-RESULT.md`.
+- **Next:** the remaining 43 files wait for Chad's separate go. GPT's note carried: a failed sign-in or refresh can leave an uncertain intent that needs inspection before resuming. No build, merge or deployment; C1 and C5 unchanged.
+
 ## 13 Dec, 05:05 SAST (clock reading at the records; commit time 03:05 UTC) — **SIGNALS C7 downloader revision** (an unrun tool, for GPT's focused recheck)
 - **GPT's downloader review** of `ece18b7b`: REVISE (R1 manifest validation skipped on restart and journal trusted without re-checking files; P1 one login for the remaining files); filed unchanged `reviews/2026-12-13-signals-c7-downloader-review-gpt.md` (`0e86e127…b749`) with evidence zip (`372d8a47…1e62`, internal 6/6).
 - **Chad (13 Dec):** fix it, including checking previously verified files before resuming; add one remaining-files command after one local login with in-memory token refresh; keep the one-file pilot and stop, then his separate go for the remaining 43; save directly to the Mac; no downloads yet.
