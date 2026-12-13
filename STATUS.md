@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 13 Dec 2026
 
+## 13 Dec, 06:38 SAST (clock reading at the records) — **SIGNALS C7 science r2: D11/D12 adopted, follow-up done** (for GPT's focused closure)
+- **Chad (13 Dec):** "Adopt GPT's D11 and D12 recommendations. File its review and evidence unchanged, update the assessment, and run the science-only follow-up on the retained files … Return the revised results for focused closure before building. No new downloads or deployment."
+- **GPT's science review** of `e671c3a5` (REVISE) filed unchanged: `reviews/2026-12-13-signals-c7-science-review-gpt.md` and its evidence zip (6/6 internal sums pass).
+- **Assessment rev 2.3:** D11(a) as an explicit exception for this pair (rule and triggered result kept); D12 QUALIT meanings (PSD 15.0 Table 107) and rules; pinned reason precedence; per-view reasons underlays; boundary toggle and note; registration sign convention; 120 m boundary zone; planning caps adjusted.
+- **Science r2** (`reviews/2026-12-13-signals-c7-science-checks-r2.md`; JSON `11981477…2ec0`, byte-identical in two fresh processes): no validation hold; QUALIT 1–4 empty; QUALIT 5–8 newly exclude 63 / 53 / 3,431 crop 60 m cells (natural / NIR / SWIR), shown 99.80 / 99.80 / 99.44 %; coverage populations corrected (8,477,577 window vs 8,454,001 crop cells); B02 overlap median 59 DN before and after masks (D11 exception); S2 → Landsat correction ≈ 3 m west, 3 m south (estimated median relative offset ≈ 4 m, 20/20 windows, boundary zone excluded); N–S ≈ 1 m.
+- No new download, no build, merge or deployment; C1 and C5 unchanged.
+
 ## 13 Dec, 06:11 SAST (clock reading at the records) — **SIGNALS C7 science checks: HOLD** (for GPT and Chad)
 - **Chad (13 Dec):** "Go for the science checks."
 - **Results** (`reviews/2026-12-13-signals-c7-science-checks.md`; evidence `reviews/evidence/2026-12-13-signals-c7-science/`, JSON `a9cc916e…5bea`, reproduced byte for byte by the consolidated script in a fresh kernel):

@@ -1,6 +1,28 @@
 # SIGNALS C7 (§1 Sentinel-2 pairing): assessment and bounded proposal
 
-**Rev 2.2, 13 Dec 2026** (downloader R1 and P1 on rev 2.1 `ece18b7b`) · Claude · **docs only, plus a downloader drafted for review (not run).** Branch `signals-c7-assessment` from main `1338ff1e139abcaa6012f064d7ec4832daeb1cc9`; rev 1 was `948cd712`. **Nothing was downloaded:** no image band, no mask, no product, no range read of imagery, no account, no sign-in, no provider contact, no build, no merge, no deployment. Only catalogue, STAC, Nodes listings, metadata XML (tile, product, datastrip, `manifest.safe`) and HEAD sizes were read (§1). Sentinel-1 radar stays a separate later step. C1 stays protected and unchanged; the C5 release pins (178 paths, `11f49599…e836`; verifier `ecb69b0a…55c0`) are untouched.
+**Rev 2.3, 13 Dec 2026** (GPT's science review of `e671c3a5`) · Claude · **specification and science record only; no new download, no build, merge or deployment.** Chad adopted GPT's D11 and D12 recommendations. The 44 files acquired on his go (`reviews/evidence/2026-12-13-signals-c7-acquisition/`) stay private on the Mac; no image or derived picture was written or published. C1 and the C5 pins are unchanged.
+
+**Chad (13 Dec 2026, his own words):** "Adopt GPT's D11 and D12 recommendations. File its review and evidence unchanged, update the assessment, and run the science-only follow-up on the retained files, including all six bands' quality masks and the coverage/alignment corrections. Return the revised results for focused closure before building. No new downloads or deployment."
+
+**GPT's science review of `e671c3a5`:**
+- Filed unchanged as `reviews/2026-12-13-signals-c7-science-review-gpt.md`: 7,009 B, sha256 `2826e1907f90cb0a121614192b459912099465b9e3da6b14bad91ac4a7e72074`, equal to the original in GPT's folder.
+- Its evidence zip is filed unchanged in `reviews/evidence/2026-12-13-signals-c7-science-review-gpt/`: 18,092 B, sha256 `93f8a5e1dd0b904702b64b8483f29d33256ec8b373740066f9fdff99c57e4d01`; its internal SHA256SUMS pass (6/6).
+- **Verdict: REVISE the science record and rerun with the confirmed quality policy before build.** D11(a) recommended; D12 layer meanings resolved from ESA PSD 15.0 Table 107, with a conservative policy.
+
+## Rev 2.3 changes (GPT's science review)
+
+| Item | Where | Change |
+|---|---|---|
+| D11 adopted | §3.4, §6.2, §6.3, §10 | **(a):** both products, one fixed source map, ESA values unchanged. **An explicit exception, for this product pair only**, to the 50 DN hold rule: the trigger and its result stay recorded; the general threshold is not raised. Boundary-outline toggle, a nearby note, source product in readouts, band statistics in Sources. No blending, normalising, shifting or per-product stretch |
+| D12 adopted | §3.3, §3.5, §10 | QUALIT layer meanings pinned from PSD 15.0 Table 107. Layers 1–4 (any band) → not acquired-valid. Layers 5–8 → the child is excluded in any view that uses that band; the source map is unchanged. Any-of-four (10 m → 20 m), any-of-nine (20 m → 60 m). Reason precedence pinned. Unexpected mask values hold |
+| 1. Six-band rerun | science r2 | All six bands' QUALIT, all 8 layers, both products: per-layer native counts, 20 m children and 60 m cells; shown coverage per view |
+| 2. Final overlap | science r2 | Overlap statistics recomputed on the final valid population; the pre-QUALIT numbers are kept beside them |
+| 3. Coverage populations | science r2 | Bounding window (8,477,577 cells) and fully-inside-crop (8,454,001) reported separately; "no source" is not presented as usable coverage |
+| 4. Registration signs | §3.6, science r2 | Convention named (correction vs inferred displacement), tested on a known translated fixture |
+| 5. Boundary zone and wording | §3.6, §6.2 | 120 m either side of the N/S source boundary excluded from the diagnostic; final quality mask used; "estimated median relative offset", not "agree within" |
+| Per-view reasons | §3.5, §7.5 | Exclusions now differ by view, so each view has **its own reasons underlay**; the boundary outline travels in the place table. Planning caps adjusted (§7.5) |
+
+**Rev 2.2 header (kept as written):** **Rev 2.2, 13 Dec 2026** (downloader R1 and P1 on rev 2.1 `ece18b7b`) · Claude · **docs only, plus a downloader drafted for review (not run).** Branch `signals-c7-assessment` from main `1338ff1e139abcaa6012f064d7ec4832daeb1cc9`; rev 1 was `948cd712`. **Nothing was downloaded:** no image band, no mask, no product, no range read of imagery, no account, no sign-in, no provider contact, no build, no merge, no deployment. Only catalogue, STAC, Nodes listings, metadata XML (tile, product, datastrip, `manifest.safe`) and HEAD sizes were read (§1). Sentinel-1 radar stays a separate later step. C1 stays protected and unchanged; the C5 release pins (178 paths, `11f49599…e836`; verifier `ecb69b0a…55c0`) are untouched.
 
 **Chad's go (12 Dec 2026, his own words):** "Go ahead with C7's bounded docs-only Sentinel-2 assessment, on its own branch from main `1338ff1e139abcaa6012f064d7ec4832daeb1cc9`. Assess pairing the existing Cape Town Landsat example with the Sentinel-2 acquisition noted in §1's assessment. […] Read documentation and metadata as needed, but no imagery downloads, account creation, provider contact, build, merge or deployment yet. Acquisition needs my separate go."
 
@@ -67,6 +89,7 @@
 - **Validity:** per-band detector footprints, the quality masks, all-band validity and one source per cell. The PB05.11 swath-edge artefact is **not expected** here (no swath edge crosses the tile), but the guards are applied anyway (§3.3).
 - **Acquisition (for Chad's separate go): 44 ESA original files, 206,343,057 B** (largest 25,876,205 B), every one checkable against ESA's own SHA3-256 values. Recommended for its known complete sizes and ESA provenance, not as a proven minimum transfer.
 - **Route and account:** the route is the Copernicus Data Space Ecosystem, which **needs a free account Chad holds**. Chad runs the fetch script himself, so his credentials never reach Claude. The **pilot is a required file** (§5).
+- **Rev 2.3 science (acquired files, `science r2`):** QUALIT 1–4 empty in all bands; QUALIT 5–8 newly exclude 63 (natural), 53 (NIR) and **3,431 (SWIR)** of the 938,025 fully-inside-crop 60 m cells (0.007 %, 0.006 %, 0.37 %), leaving 99.80 %, 99.80 % and 99.44 % shown after all exclusions; the overlap offset (B02 median |ΔDN| 59) stands under the D11 exception; estimated median relative offset to Landsat about 4 m in 20 tested land windows, no shift applied.
 - **Detail window (D6):** recommended **deferred**. If chosen later, a windowed read is about 2–8 MB (estimate) against 276 MB of full ESA files.
 
 ## 1. What was done, by evidence level
@@ -167,9 +190,25 @@
 1. for each of the six bands, `MSK_DETFOO_Bxx` shows the band was acquired at every native pixel the cell covers (for B02/B03/B04, the four 10 m pixels; for B8A/B11/B12, the cell itself);
 2. no band's DN is 0 (nodata);
 3. the cell isn't within one 20 m cell (8-neighbourhood) of P's nodata region, which guards the split;
-4. no band's `MSK_QUALIT` flags lost or degraded data at the cell. The layer meanings come from the PSD and are verified against the acquired files before use (V2). **If they can't be verified, the build holds and reports to Chad and GPT. It never continues under a weaker rule by itself.**
+4. no band's `MSK_QUALIT` sets **layer 1, 2, 3 or 4** at any native pixel the cell covers (any-of-four for B02–B04).
 
-The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read from the files and the PSD at build. Rev 2 doesn't assert them from memory.
+**Mask encodings (D12, rev 2.3; ESA PSD issue 15.0, L2A QI_DATA printed p279 → Annex E Table 107, printed pp475–476, as read by GPT):**
+- `MSK_QUALIT_Bxx` has **8 raster layers** (one-based), values 0/1, at the band's native resolution. A set value flags the condition. They are layers, not bits of one band.
+
+| Layer | Meaning | Rule |
+|---|---|---|
+| 1 | Ancillary data lost | not acquired-valid (rule 4), all six bands |
+| 2 | Ancillary data degraded | not acquired-valid (rule 4) |
+| 3 | MSI data lost | not acquired-valid (rule 4) |
+| 4 | MSI data degraded | not acquired-valid (rule 4) |
+| 5 | Defective pixel | excluded in any view using that band (§3.5) |
+| 6 | No data | excluded in any view using that band |
+| 7 | Cross-talk correction incomplete | excluded in any view using that band. **Our cautious display policy, not an ESA statement that such pixels are unusable** |
+| 8 | Saturation | excluded in any view using that band |
+
+- `MSK_DETFOO_Bxx`: low four bits = detector identity; **0 = no detector, 1–12 = detector**. Observed here: 0, 3, 4, 5 in every band of both products.
+- **Validated at build:** expected native grid and shape, 8 layers, binary QUALIT values, DETFOO values 0–12. **Anything unexpected holds** and reports to Chad and GPT; no weaker rule is applied by itself.
+- The DN > 0 / DETFOO 0 cells found at the datastrip split (science r1 §1) are **consistent with the documented PB05.11 mechanism**, not uniquely proven by the diagnostic. Rules 1–3 exclude all of them.
 
 ### 3.4 One source per cell, overlap and conflicts (R2)
 
@@ -190,6 +229,10 @@ The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read 
   - median |ΔDN| > 50 (0.005 reflectance) in any band;
   - SCL disagreement > 2 % of overlap cells;
   - an N–S shift > 10 m with a confident diagnostic (§3.6).
+- **Result and D11 (rev 2.3):** the rule **triggered** on the acquired files (B02 median |ΔDN| 59 > 50; 59 before and after the quality masks). Chad adopted D11(a) on GPT's recommendation: **an explicit exception for this product pair only.** The triggered result and its reason stay in the record, and the general 50 DN rule is unchanged for any other pair.
+  - What the exception allows: both products in one fixed source map, ESA values unchanged.
+  - What it requires: the boundary-outline toggle and nearby note (§6.2), the product named in every readout (§3.5), the per-band statistics in Sources (§6.3), **one declared display mapping per view for both products**, and no blending, normalising, shifting or per-product stretch.
+  - The haze/aerosol explanation remains an **unverified hypothesis**.
 - **"Same datatake" isn't treated as a promise of identical values.**
 
 ### 3.5 Aggregation 20 → 60 m and the readout (R2)
@@ -197,12 +240,12 @@ The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read 
 - **The 60 m picture grid** is Sentinel-2's own 60 m grid: half-open columns [834, 1661) and rows [655, 1794), 827 × 1,139 cells, edges x 250020…299640, y 6192400…6260740. It is built from the half-open 20 m window columns [2502, 4983) and rows [1965, 5382), 2,481 × 3,417 cells: exactly 3 × 3 children per cell.
 - **Order, pinned:**
   1. Build the 20 m source-selection map and per-cell reason (§3.3–§3.4).
-  2. For a view, a 20 m child is *excluded* if its source is none, any of the view's three bands is DN 0 or 65535, or its SCL class is excluded (0, 1, 3, 8, 9, 10, 11). It is *marked* if SCL is 2 or 7.
-  3. **A 60 m cell is excluded if any of its nine children is excluded** (the conservative rule, as §1's any-of-four). Its reason is the highest-precedence child reason: not acquired (no source, or SCL 0) > saturated/defective > cloud > cloud shadow > thin cirrus > snow. Otherwise it is marked if any child is marked.
+  2. For a view, a 20 m child is *excluded* if its source is none, any of the view's three bands is DN 0 or 65535, its SCL class is excluded (0, 1, 3, 8, 9, 10, 11), or **the source product's QUALIT layer 5, 6, 7 or 8 is set for any of the view's three bands** (any-of-four for B02–B04). QUALIT is read from the source product only: **no view-dependent substitution from the other product.** It is *marked* if SCL is 2 or 7.
+  3. **A 60 m cell is excluded if any of its nine children is excluded** (the conservative rule, as §1's any-of-four). Its reason is the highest-precedence child reason, **pinned (rev 2.3):** 1 not acquired (no source, SCL 0, QUALIT 6) > 2 saturated/defective (SCL 1, DN 65535, QUALIT 5 or 8) > 3 cross-talk correction incomplete (QUALIT 7) > 4 cloud (SCL 8, 9) > 5 cloud shadow (SCL 3) > 6 thin cirrus (SCL 10) > 7 snow (SCL 11). Otherwise it is marked if any child is marked.
   4. A non-excluded cell's band value is the **mean of the nine children's reflectances** ((DN − 1000)/10000, float64). Mixed-source cells are allowed: each child keeps its own single source.
   5. Apply the fixed stretch of the matching Landsat view (natural 0–0.30; NIR and SWIR 0–0.45, from §1 `build_landsat.py`), clip to [0, 1], and scale to 0–255 with round-half-even.
   6. Alpha 0 for excluded cells, 255 otherwise.
-  7. Encode WebP q90 RGBA, as §1. The reasons underlay is a palette PNG.
+  7. Encode WebP q90 RGBA, as §1. The reasons underlay is a palette PNG, **one per view** (rev 2.3): QUALIT exclusions differ by view, so a shared underlay could not give every excluded cell its own reason.
 - **Readout:** each place shows the **20 m child pixel** that contains it: DN, reflectance per band, SCL class, source product and child row/column. It is labelled "20 m pixel values; the picture shows 60 m averages". The 60 m cell's own mean is shown beside it, labelled. **A DN is never presented as the 60 m value.**
 - **Fixtures (builder tests, §9):**
   - one excluded child in an otherwise valid cell → the cell is excluded with that reason;
@@ -210,7 +253,8 @@ The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read 
   - an overlap cell with N cloud and S clear → N is selected and the cell is excluded (S never used);
   - a source-stack consistency check: every band, SCL and QUALIT read for a child comes from the same product;
   - **SCL 0 on a child whose bands are nonzero and acquired** → the cell is excluded as not acquired, never opaque;
-  - **an SCL value of 12 or 255** in the input → the build stops with a validation error.
+  - **an SCL value of 12 or 255** in the input → the build stops with a validation error;
+  - **QUALIT (rev 2.3):** layer 3 set at one 10 m pixel of a B03 child → the cell is not acquired-valid (source falls to the other product only if that product is acquired-valid); layer 7 set in B11 of the source → excluded in SWIR, shown in natural and NIR; layer 8 at one of the four 10 m pixels of a B02 child → excluded in natural (any-of-four); a QUALIT value of 2, a missing ninth-layer assumption or a DETFOO value of 13 → the build holds.
 
 ### 3.6 Registration and the diagnostic (R3)
 
@@ -226,14 +270,16 @@ The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read 
   - **Mask:** a pixel is used only if it is valid in both:
     - Landsat: QA clear and not water;
     - S2: acquired-valid with SCL 4 or 5;
-    - neither within 120 m of a flagged pixel, the coastline or the split.
+    - neither within 120 m of a flagged pixel, the coastline or the split;
+    - **rev 2.3:** the S2 side uses the final NIR-view mask (QUALIT 5–8 and DN 65535 in B8A/B04/B03), and **every 30 m cell touching the zone 120 m either side of the selected N/S source boundary is removed explicitly** (eroding clear land does not remove a boundary where both products are valid land).
   - **Windows:** non-overlapping 256 × 256 (7.68 km) windows with ≥ 70 % usable pixels.
   - **Method:** upsampled phase correlation (×20), with lags bounded to ±3 cells (±90 m).
   - **Confidence:**
     - per window: the peak-to-second-peak ratio is ≥ 2;
     - overall: ≥ 4 confident windows whose x and y estimates each lie within 0.2 cell (6 m) of their median.
   - **Result:** the median shift in metres, or **"inconclusive"** if the rules fail.
-  - **Wording:** it is a relative offset between these two products, **not an absolute geolocation accuracy** of either.
+  - **Sign convention (rev 2.3, tested on a known translated fixture):** `skimage.registration.phase_cross_correlation(reference, moving)` returns (dy, dx), the translation that registers *moving* onto *reference* (rows down, columns right). **Correction east = dx × pixel, north = −dy × pixel.** The inferred displacement of the moving image is the negative. Both are reported, each labelled.
+  - **Wording:** "estimated median relative offset about N m in the tested land windows". It is a relative offset between these two products, **not an absolute geolocation accuracy** of either, and not an upper bound ("agree within" is not used). The 0.05-cell sampling step is an increment, not an established accuracy.
 - **N–S shift in the overlap:** the same method on B8A of the two S2 products, at 20 m, inside the overlap.
 
 ## 4. Access, accounts, rights (R5)
@@ -354,14 +400,19 @@ The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read 
   - "Sentinel-2C about 14 minutes later (≈ 08:50 UTC)";
   - "same morning, not the same moment";
   - UTM 34 S;
-  - the diagnostic result ("relative offset ≈ x m" or "inconclusive", with "no shift applied").
+  - the diagnostic result ("estimated median relative offset about x m in tested land windows" or "inconclusive", with "no shift applied").
+- **Product boundary (D11, rev 2.3):**
+  - an accessible **"Show product boundary" toggle** (a real button with `aria-pressed`, off by default) draws the selected N/S source boundary as an outline;
+  - a brief note beside it: "This pass was delivered as two ESA products. Where they overlap, the northern one reads slightly darker in visible light (median 0.006 reflectance in blue, about 5 of 255 display steps); values are shown as ESA delivered them.";
+  - the readout names the source product of the 20 m child (§3.5).
 
 ### 6.3 Text and limits
 
 - **Instruments and processing:** two instruments; different atmospheric corrections (Sen2Cor and LaSRC); different band responses (§3.1).
 - **Time and geometry:** about 14 minutes apart; different sun and view angles.
 - **Masks:** SCL is a classification; exclusion is conservative at 60 m.
-- **SWIR view:** B12 crosstalk near coasts (uncorrected, about 10 DN).
+- **SWIR view:** B12 crosstalk near coasts (uncorrected, about 10 DN). ESA's quality masks flag defective or partially cross-talk-corrected pixels in B11/B12; those cells are left out of the SWIR picture (3,431 more 60 m cells, 0.37 % of the crop; 99.44 % of the SWIR picture is shown after all exclusions).
+- **Two products (Sources):** the per-band overlap statistics (median and p99 |ΔDN|, signed medians on land and water), labelled typical statistics, not a maximum or a guarantee of visibility.
 - **No thermal band.**
 - **Dated:** historical, never live.
 
@@ -447,10 +498,10 @@ The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read 
 
 | Event | Requests | Cap |
 |---|---|---|
-| First use | 4: module, the view matching the host (natural if host is thermal), SCL reasons, place table | **≤ 272,000 B** (sum of response bodies as pinned; module ≤ 15,000, view ≤ 240,000, reasons ≤ 12,000, table ≤ 5,000) |
-| Later view (first time) | 1 | ≤ 240,000 B |
-| Reopen after release, **same page** (module already loaded) | 3: view, reasons, table | ≤ 257,000 B |
-| Reopen in a **fresh page** | 4: module + the three data files | ≤ 272,000 B |
+| First use | 4: module, the view matching the host (natural if host is thermal), **that view's** reasons, place table (with the boundary outline) | **≤ 275,000 B** (rev 2.3; sum of response bodies as pinned; module ≤ 15,000, view ≤ 240,000, reasons ≤ 12,000, table ≤ 8,000) |
+| Later view (first time) | 2: view and its reasons (rev 2.3) | ≤ 252,000 B |
+| Reopen after release, **same page** (module already loaded) | 3: view, reasons, table | ≤ 260,000 B (rev 2.3) |
+| Reopen in a **fresh page** | 4: module + the three data files | ≤ 275,000 B (rev 2.3) |
 | Detail window (if D6) | 2 (S2 253² natural, Landsat 84² natural) | ≤ 90,000 B |
 | `signals.html` / `sources.html` growth | | ≤ 2,500 B / ≤ 2,500 B |
 | `SOURCE.json` (new) | | ≤ 6,500 B |
@@ -467,14 +518,14 @@ The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read 
 5. SCL is a classification with known confusions, and exclusion is conservative at 60 m.
 6. Registration is diagnosed, not corrected, and the diagnostic may be inconclusive.
 7. B02–B04 are ESA's 20 m versions; 60 m cells are 3 × 3 means; B12 has uncorrected coastal crosstalk.
-8. Valid-pixel coverage, the overlap agreement and the N–S shift are unknown until acquisition.
+8. Two ESA products with a measured radiometric difference in their overlap (D11 exception, §3.4); the cause is not established. Coverage, overlap and shifts are measured (science r2), not guaranteed for other scenes.
 9. Historical and dated, never live.
 
 ## 9. Focused checks for a later build (selected from the change)
 
 - **Acquisition verification:** every file's exact size, ESA SHA3-256 (and MD5 for the manifests), and the write-ahead/outcome record pairs. The pilot is re-verified on the Mac.
 - **V1, swath edge:** confirm from `MSK_DETFOO` that no swath edge lies in the crop. If one does, the §3.3 guard is reported as active, and its cell count is given.
-- **V2, mask encodings:** read the DETFOO and QUALIT layouts from the files and the PSD. **If they can't be verified, hold and report to Chad and GPT** before any preview; a changed policy is an explicit reviewed decision.
+- **V2, mask encodings:** **resolved (rev 2.3)** from PSD 15.0 Table 107 (GPT's reading) and checked on the acquired files (science r2: 8 binary layers in every band of both products, DETFOO 0/3/4/5). The builder re-validates and **holds** on anything unexpected.
 - **Builder (`phase1/signals/build_s2pair.py`):**
   - inputs checked against the provider checksums;
   - views, underlay and table reproduced byte for byte;
@@ -494,7 +545,12 @@ The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read 
     - an output warped onto the Landsat grid;
     - DETFOO ignored;
     - SCL 0 kept opaque;
-    - an unknown SCL code accepted.
+    - an unknown SCL code accepted;
+    - QUALIT 1–4 ignored, or QUALIT 5–8 kept in a view band (rev 2.3);
+    - QUALIT used to change the source map, or read from the other product;
+    - a 10 m flag reduced all-of-four instead of any-of-four;
+    - a shared underlay that leaves a view-specific exclusion without its reason;
+    - the registration sign reversed (the translated fixture).
 - **UI suite (`phase1/signals-s2pair-ui.test.cjs`):**
   - **States:** the host state table (§7.2) and the bridge events; following view, thermal fallback and return; place mark and readout labels.
   - **Lazy loading:** no Sentinel-2 request before the button.
@@ -518,13 +574,15 @@ The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read 
 | D7 | Time | "About 14 minutes later (≈ 08:50 UTC)"; tile averages in Sources with their scope |
 | D8 | Stretch | Same fixed stretches as the Landsat views |
 | D9 | Caps | §7.5 as planning targets, measured at preview |
+| D11 | Overlap offset | **Adopted (a), 13 Dec** (Chad, on GPT's recommendation): both products, fixed source map, ESA values; explicit exception for this pair to the 50 DN rule; boundary toggle, note, product in readouts, statistics in Sources (§3.4, §6.2) |
+| D12 | QUALIT rule | **Adopted, 13 Dec** (Chad, on GPT's recommendation): layers 1–4 → not acquired-valid; 5–8 → excluded in views using the band; any-of-four/any-of-nine; precedence pinned (§3.3, §3.5) |
 | D10 | Acquisition | Stage 0 done; after GPT's script review: Stage 1 pilot (`--pilot`) on his go, then Stage 2 (`--remaining`, 43 files, one sign-in) on **one** further go (§5.2) |
 
 ## 11. Open items and limits (carried)
 
-- No Sentinel-2 bytes exist. Valid coverage, the swath-edge confirmation, the overlap agreement, the shifts and all sizes in §7.5 are unmeasured.
-- The PSD (sensing-time definition, mask encodings) and the CDSE Token page are relied on as GPT's reading or verified later (V2). I didn't text-read the PDFs.
-- The fetch script is drafted and self-tested offline only. It has never contacted CDSE and needs GPT's review and Chad's go before the pilot.
+- The 44 files are acquired and verified (13 Dec). Coverage, the swath-edge confirmation, overlap and shifts are measured (science r1, r2). **All sizes in §7.5 remain unmeasured** planning targets until a preview build.
+- The PSD (sensing-time definition, mask encodings, Table 107) and the CDSE Token page are relied on as **GPT's reading**; the mask encodings are consistent with the acquired files. I didn't text-read the PDFs.
+- The fetch script passed GPT's recheck and was run by Chad (pilot, then the remaining 43); 44/44 verified.
 - Carried unchanged:
   - all other SIGNALS items (C1 protected and its gates, C6, C9–C12, C14–C16, C3b);
   - owner decisions O1–O3, O5–O9;
@@ -558,6 +616,7 @@ The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read 
   - `README.md`;
   - `SHA256SUMS`.
 - **Reproduce:** `cd reviews/evidence/2026-12-12-signals-c7-assessment/r2 && python3 c7_acquisition.py && python3 c7_geometry.py` (pyproj and shapely; no network). The outputs equal the retained JSON files.
+- **Science r1 and r2 (acquired files):** `reviews/2026-12-13-signals-c7-science-checks.md` (r1 report, unchanged) and `reviews/2026-12-13-signals-c7-science-checks-r2.md`, with `reviews/evidence/2026-12-13-signals-c7-science/` (r1) and `…/r2/` (`c7_science_checks_r2.py` → `c7-science-checks-r2.json`, reproduced byte for byte in two fresh processes).
 
 ## Revisions
 
@@ -567,3 +626,4 @@ The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read 
 | 2 | 13 Dec 2026 | GPT's review filed; R1–R5 addressed (verbatim footprints and runnable scripts; time scopes; PB05.11 relevance and masks; source map and aggregation order; half-open geometry, diagnostic and detail window; host bridge and loading contract; complete 44-file list with the ESA checksum chain, staged pilot and fair route comparison) |
 | 2.1 | 13 Dec 2026 | GPT's focused recheck filed; SCL 0 and unknown codes; hold on unverified masks; host bytes, snapshot, time origins and reopen accounting; route wording softened; downloader drafted for review; authentication explained (§5.3) |
 | 2.2 | 13 Dec 2026 | GPT's downloader review filed; downloader R1 (separate journalled manifest validation with a lasting hold; reconcile before any prompt) and P1 (`--remaining`: four batches under one sign-in with in-memory refresh; saved straight to the Mac); self-test 23/23; wording |
+| 2.3 | 13 Dec 2026 | GPT's science review filed; D11(a) and D12 adopted by Chad; QUALIT meanings and rules pinned, reason precedence, per-view reasons underlays, boundary toggle and note, registration sign convention and 120 m boundary zone; planning caps adjusted; science r2 results |
