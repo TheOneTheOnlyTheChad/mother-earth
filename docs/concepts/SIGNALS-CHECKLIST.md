@@ -1,5 +1,7 @@
 # SIGNALS programme checklist (compact current view)
 
+**Rev 182, 13 Dec 2026 — compact current view.** Rev 182: **C7** ☑ science checks (V1 no swath edge; split-edge artefact excluded by the guards; SCL 0 consistent; 100 % coverage; N–S ≈ 1 m; Landsat–S2 ≈ 3 m/axis); ☐ **HOLD**: overlap offset over the threshold (D11) and QUALIT meanings unverified (D12), for GPT's review and Chad's decision; ☐ preview (Chad's go). C1 protected, C5 pins in force, everything else carried.
+
 **Rev 181, 13 Dec 2026 — compact current view.** Rev 181: **C7** ☑ Chad's go for the remaining 43; ☑ `--remaining` complete, 44/44 verified (script and Claude), both manifests valid, 206,343,057 B private on the Mac; ☐ science checks (V1, V2, overlap, registration) for GPT; ☐ preview build (Chad's go). C1 protected, C5 pins in force, everything else carried.
 
 **Rev 180, 13 Dec 2026 — compact current view.** Rev 180: **C7** ☑ GPT downloader r2 recheck PASS (pilot) filed unchanged; ☑ Chad's Approve line for the single-file pilot; ☑ pilot run by Chad at `1450ae75`: order 1, 205,483 B, ESA SHA3-256 verified (script and Claude), stopped; ☐ Chad's go for the remaining 43 (`--remaining`, 206,137,574 B); ☐ science checks, preview. C1 protected, C5 pins in force, everything else carried.

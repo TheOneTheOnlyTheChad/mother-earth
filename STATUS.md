@@ -4,6 +4,15 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 13 Dec 2026
 
+## 13 Dec, 06:11 SAST (clock reading at the records) — **SIGNALS C7 science checks: HOLD** (for GPT and Chad)
+- **Chad (13 Dec):** "Go for the science checks."
+- **Results** (`reviews/2026-12-13-signals-c7-science-checks.md`; evidence `reviews/evidence/2026-12-13-signals-c7-science/`, JSON `a9cc916e…5bea`, reproduced byte for byte by the consolidated script in a fresh kernel):
+  - no swath edge in the crop; the PB05.11 artefact appears at the datastrip split (N, 358–515 cells in B02–B04) and is excluded by the DETFOO and guard rules;
+  - SCL 0 ⇔ DN 0 exactly; no unknown codes; the crop is 100 % covered by one product (N 85.2 %, S 14.8 %);
+  - SCL agreement in the overlap 99.64 %; N–S shift ≈ 1 m; Landsat B5 vs S2 B8A ≈ 0.1 cell (≈ 3 m) per axis, 20/20 windows.
+- **HOLD:** overlap B02 median |ΔDN| 59 > the declared 50 (N darker in the visible, shrinking with wavelength; hypothesis: separate Sen2Cor runs, not verified); MSK_QUALIT layer meanings unverified. New decisions D11 (handle the N/S offset; recommend disclose plus a boundary outline) and D12 (QUALIT after GPT confirms the PSD layers).
+- No preview, build, merge or deployment; C1 and C5 unchanged.
+
 ## 13 Dec, 05:20 SAST (journal clock: last file 03:20:16 UTC; check 03:39 UTC) — **SIGNALS C7 acquisition complete** (44/44 verified)
 - **Chad's go (13 Dec):** "ok give me the script lets try", then "ok its running gonna leave it running".
 - **Run:** `--remaining` in his own Terminal after the `shasum` checks; one sign-in; batches 1–4. Both manifests validated against ESA's manifests; no failure, no uncertain intent, no partial or rejected file.
