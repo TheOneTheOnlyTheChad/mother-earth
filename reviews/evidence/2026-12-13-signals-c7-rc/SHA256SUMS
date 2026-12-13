@@ -1,0 +1,11 @@
+5a319588da01175ce81678b72e8f2b3ee57c8967841eb64e25196e33de90d4bf  ./candidate-export-checks.txt
+e0f5c33c0677a5724b3bdba38fe6cef927e2b3e66185a920764140580bd108a5  ./logs/historical-gates.log
+bd80f7998230151930d46b1779e8585090910aa24e6e3e382d1ad3a6a24b27d3  ./logs/signals-landsat-ui.log
+bd2a86ec0b5c45041b3c57992ed92f138bad9181d6237f99321f0d7ef25b8f77  ./logs/signals-nav.log
+6154e4772c080b28621e27adfbe20d5ae5bc94ca461586724906cfd9cb16eb56  ./logs/signals-s2pair-ui.log
+b65f4e51fa4287f887bd538e282d708b5b5df042c39ef6370ebbe16b6ea6efa8  ./logs/signals-ui.log
+0c5cd7b19c1daf2369525efcf5df5a13a3c4b70dbaf3898f906cae7c1a405c98  ./logs/smoke-fixes.log
+c31d03950ad1476d8e157a5228978c720162873c17c58f5c2ab23bbb7e1d160a  ./logs/test_build_s2pair.log
+24de0ac1d0ae2391b3f5184fb4883971227056ae43ddb9220772bba63fa414df  ./privacy-scan.txt
+97315d22b1df07f59d676b1478fbcbfe12ecabd4fe2bb903318f4d101fbf0e38  ./verifier-local-controls.cjs
+7875b01e5f46f0b093648a0a65f1bc0d1f0ff2023891fc953958952951324559  ./verifier-local-controls.json

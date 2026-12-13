@@ -1,0 +1,8 @@
+Clean git archive export of 769964d8e6f54eb0f640a9afff7c1174155d101d
+/tmp/s2/candx/phase1/signals/build_s2pair.py:233: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+/tmp/s2/candx/phase1/signals/build_s2pair.py:244: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+/tmp/s2/candx/phase1/signals/build_s2pair.py:250: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+build_s2pair --check: 8 files byte-identical + module block
+OK key 202612131100 sha384-vizby+vfMmCbQ644LPnxbVTnFEB/ZIWF09u7gd8vv41kP4eyjY97Oc58syiB4gpx
+OK key 202612130700 sha384-3FIxEEkUzTkW4GM5/V9yOEOR0NP9fzZ4frFw4X7jSZJpydMzEuS6neuwQYsW1nGC
+equal: 187 paths; added 9, changed 3, removed 0

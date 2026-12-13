@@ -1,0 +1,15 @@
+Privacy scan of git diff 1338ff1e..769964d8 (paths and text)
+no source-data files (jp2, SAFE, xml, TIF, nc, mseed, pdf)
+58:+- **Downloader** `phase1/signals/fetch_c7_cdse.py` with pinned list `phase1/signals/c7-acquisition-list.json` (`d2ed9bff…a712`): Chad runs it in his own Terminal; one local sign-in prompt (email, hidden password, optional 2FA) for a CDSE access token held in memory only; allowlist, manual redirects, write-ahead/outcome records, exact ceilings, ESA SHA3-256 and manifest cross-check, uncertain-outcome stop, no automatic re-fetch. Offline self-test 11/11; **never run against CDSE**. The Chrome session cannot authorise API downloads (§5.3).
+661:+- **Chad's Chrome sign-in can't be reused by the downloader.** CDSE's documentation requires every OData download to carry an `Authorization: Bearer <access token>` header. The Token page and the OData page (read 12–13 Dec) describe obtaining that token only through the identity service's token endpoint, using username, password (and a `totp` 2FA code if enabled), `client_id=cdse-public` and `grant_type=password`.
+665:+- **So the one additional authentication the downloader needs:** Chad types his **CDSE email and password at the script's local prompt, once per invocation** (the password is hidden), plus a **2FA code** if his account uses 2FA. That means once for the pilot, then once for `--remaining`.
+670:+- **Workflow choice:** GPT notes that Chad permits authorised credential use for this service, so keeping the password inside the local prompt is a workflow choice rather than a new restriction. It is recommended because it keeps the password out of chat, records and Claude's tools.
+2230:+What it needs: his CDSE username and password (and a 2FA code if his account has 2FA), typed ONCE PER INVOCATION
+2379:+            raise Stop(f"CDSE sign-in was refused (HTTP {resp.status}); check the username, password or 2FA code")
+2384:+    def login(self, username, password, totp):
+2385:+        form = {"client_id": "cdse-public", "grant_type": "password", "username": username, "password": password}
+2598:+    ask = ask or (lambda: (input("CDSE username (email): ").strip(), getpass.getpass("CDSE password (not shown): "),
+3233:+Chad has explicitly said he permits authorized use of credentials for this service. Therefore “Claude must never handle credentials” is a proposed workflow choice, not a newly imposed owner restriction. Prefer to keep the password in the existing local sign-in/password prompt rather than paste it into chat or write it in records. The API’s Bearer-token requirement is technical: an ordinary browser session is not itself proof that a node download is authorized.
+end of matches
+Reading of the matches: all are the word "password" in the downloader's local-prompt code and in the records describing that prompt; no credential value, token, email address, phone number or address appears.
+Email-address pattern over the added text: []

@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 13 Dec 2026
 
+## 13 Dec, 10:20 SAST (clock reading at the records) — **SIGNALS C7 release candidate** (for GPT's final RC review; not merged, not deployed)
+- **Chad (13 Dec):** "GPT’s focused recheck passes at 4653b5f1… File the review and evidence unchanged, then prepare the RC. Before freezing it, replace “values are shown as ESA delivered them” with “no brightness matching is applied.” Keep the explanation that pictures are averaged, stretched and compressed. Restamp SRI and remeasure. Keep q89, existing caps and D11/D12 unchanged. Return the exact RC head, manifest, pinned verifier and release record for GPT’s final review. No merge or deployment yet."
+- **GPT's preview r1 recheck (PASS)** filed unchanged: `reviews/2026-12-13-signals-c7-preview-r1-recheck-gpt.md` (`341fcb04…4605`), zip `5f94d5e4…6754` (6/6).
+- **Served candidate `769964d8e6f54eb0f640a9afff7c1174155d101d`:** the note wording, a Sources sentence (readout = ESA values; pictures averaged, stretched, clipped, compressed), SRI restamped, manifest-tool note; assessment rev 2.5. Remeasured: first use 262,057 B; later views 213,461 / 230,548 B; same-page reopen 247,071 B; module 14,986 B; Sources growth 1,864 B.
+- **RC (`signals-c7-rc`, records only after the candidate):** REGISTER Sentinel-2C entry (and a dated note on Landsat's); manifest `9ef3bd49…6def` (187 paths; added 9, changed 3, removed 0); pinned verifier `d39f113d…b42f` (local 187/187 with manifest_ok; tamper controls each fail exactly their path); release record prepared; RC record `reviews/2026-12-13-signals-c7-rc.md`.
+- **Tests:** UI 89/0, builder 38/0, §1 95/0, signals-ui 66/0, nav 3,886/0, smoke-fixes 114/0, historical gates 52/0. No merge or deployment; C1 untouched; C5 pins in force.
+
 ## 13 Dec, 09:39 SAST (clock reading at the records) — **SIGNALS C7 preview r1** (GPT REVISE R1–R3 fixed; Chad's P1 recorded; for GPT's focused recheck)
 - **Chad (13 Dec):** "Keep q89 with the existing caps; record that as my P1 decision. File GPT’s review and evidence unchanged. Fix R1–R3, add the failed-view/reopen regression, and return the exact head with focused checks and remeasured sizes. Keep D11/D12 unchanged. No new downloads, merge or deployment."
 - **GPT's preview review** (REVISE) filed unchanged: `reviews/2026-12-13-signals-c7-preview-review-gpt.md` (`22b95ba0…af26`), zip `27224e49…1b66` (9/9).
