@@ -4,9 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 13 Dec 2026
 
+## 13 Dec, 17:41 SAST (clock reading) — **SIGNALS C6: GPT's result review filed; full spectra added to the Mac packet (R1)** (records only)
+- GPT's result review filed unchanged (`4a125428…2d88`; zip `82c93615…aef4`): PASS input integrity, A4 (independently recomputed) and summary consistency; HOLD final spectrum acceptance and preview pending R1.
+- R1: the two existing spectrum `.npy` files copied unmodified from the private cloud cache to `_review/signals-c6-real-run/spectra/` (not Git): 1,832 points each, 0.1904–1.25 mHz; raw payload hashes equal the recorded `6471f01f…4092` / `54db28dd…abae6`; container hashes recorded separately. No rerun or retuning.
+- Wording: A4 = "no flags under the stated clipping/step/spike criteria" (8,388,000 counts is an assumed digital bound, not a sensor limit); the driver checks the three package versions, not Python (interpreter from the prior record and a post-run check). Preview held for GPT's final comparison.
+
 ## 13 Dec, 17:16 SAST (clock reading) — **SIGNALS C6 real-data processing done** (records only; for GPT before any preview)
 - On Chad's Approve line at `fd14fc83`; GPT's processing r1 review (PASS) filed unchanged (`9dc83d62…eaca`; zip `acc222d6…a6d8`). Driver `c6_real_run.py` committed before the run (`4111d8d6`).
-- 23 scoped inputs copied to the private cloud cache, hashes 23/23 before and after. ObsPy 1.5.2 decode equals both verified assemblies (432,000 each, +69,500 µs); response identical at both starts; A4: no clipping, steps or spikes.
+- 23 scoped inputs copied to the private cloud cache, hashes 23/23 before and after. ObsPy 1.5.2 decode equals both verified assemblies (432,000 each, +69,500 µs); response identical at both starts; A4: no flags under the stated clipping/step/spike criteria.
 - Frozen test: **5 of 7 bands pass** (₀S₂, ₀S₃, ₀S₄, ₀S₀, ₃S₁/₁S₃ region); ₂S₁ and ₁S₂ not established. Record `reviews/2026-12-13-signals-c6-real-run.md`. No preview, merge or deployment.
 
 ## 13 Dec, 16:45 SAST (clock reading) — **SIGNALS C6 processing evidence (synthetic) and ObsPy environment** (for GPT)

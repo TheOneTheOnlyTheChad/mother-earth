@@ -8,7 +8,7 @@
 
 ## What ran
 - **Code:** reviewed `c6_process.py` (`c31b2698…4b61`) and `c6-mode-bands.json` (`4d808613…db30`), unchanged; provenance `c6-input-provenance.json` (`5edfc842…579b`). A thin driver `phase1/signals/c6_real_run.py` (`833b4414fc13ca3e362ed2a383be405c8a39ce07e3cf96d0d7c532ffa3d7f9be`) was **committed before the run** (`4111d8d6`) with the A4 criteria fixed in its header; it checks all code and input hashes and the environment versions before reading data, and holds on the first failure.
-- **Environment:** `c6-obspy`, Python 3.13.18, ObsPy 1.5.2, NumPy 2.5.3, SciPy 1.18.1 (checked by the driver).
+- **Environment:** `c6-obspy`: ObsPy 1.5.2, NumPy 2.5.3, SciPy 1.18.1 — **these three package versions are checked by the driver**. The driver does **not** check or record the Python interpreter. Interpreter and platform: Python 3.13.18, Linux x86_64 (glibc 2.39), from the prior environment record (`reviews/2026-12-13-signals-c6-processing-evidence.md`) and a **post-run** read-only check in the same environment (13 Dec, after GPT's result review: `3.13.18`, `Linux-6.18.44-…-x86_64-with-glibc2.39`), not from the run itself. *(Corrected 13 Dec per GPT's result review; the earlier text said Python was "checked by the driver".)*
 - **Inputs (scoped):** originals 1–5 and 7–11, the ten repairs, both assembled windows and the StationXML: 23 files. Hashed on the Mac (all equal the pinned values), staged, copied into the private cloud cache (`.cache/c6-inputs/`, outside Git) and re-hashed: **23/23 OK**. Repeats 12–16 and journals were not needed for processing (journals were hashed and matched). Originals on the Mac untouched.
 - **Run:** 15:15:58–15:16:01 UTC (17:15:58–17:16:01 SAST), fresh kernel; result `reviews/evidence/2026-12-13-signals-c6-real-run/real-run-result.json`.
 
@@ -16,7 +16,7 @@
 1. **Inputs and code hashes:** all match.
 2. **Response:** identical at both window starts: epoch 2010-06-25T08:00:00 → 2020-08-12T14:59:59, sensitivity 5.6302e9 at 0.05 Hz, 4 stages.
 3. **ObsPy/libmseed decode vs the verified assemblies:** each window rebuilt from 10 ObsPy traces to **432,000** samples, all at phase **+69,500 µs**, no conflicting values, and **every sample equal** to the verified assembly (event `f005fd67…b64a`, background `07b74e73…3f03`). The five repair targets per window decode to the recorded values (event −873, −5,778, 3,301, 1,676, 2,659; background −2,180, 5,810, 5,953, 3,136, −4,809).
-4. **A4 scan (criteria fixed before the run):** both windows finite; no sample near 24-bit full scale; the maximum and minimum each occur once (no flat tops); **0 steps** (> 20 × the 99.9th-percentile |diff|) and **0 spikes** (> 20 × robust scale both sides, opposite signs). Event range −351,335 to 322,841 counts; background −128,111 to 121,875.
+4. **A4 scan (criteria fixed before the run): no flags under the stated clipping/step/spike criteria** (not a claim that the records hold no artefacts of any kind). Both windows finite; no sample at or above the scan's 8,388,000-count threshold (an assumed near-24-bit digital bound, not an established sensor saturation limit); the maximum and minimum each occur once (no flat tops); **0 steps** (> 20 × the 99.9th-percentile |diff|) and **0 spikes** (> 20 × robust scale both sides, opposite signs). Event range −351,335 to 322,841 counts; background −128,111 to 121,875.
 
 | A4 | Event | Background |
 |---|---|---|
@@ -47,3 +47,16 @@ One station, one 120-h window; "consistent with" is not a unique identification 
 
 ## Not done
 No figure, page, audio, preview, merge or deployment; no acquisition. The cloud cache holds private copies of the 23 inputs and the two spectra; they can be deleted at close-out on request.
+
+## Addendum (13 Dec, after GPT's result review): full spectra provided for R1
+
+GPT's result review filed unchanged: `reviews/2026-12-13-signals-c6-real-run-review-gpt.md` (`4a125428a8ab48e1e3bfc4c36cc694e81a4b6d9aacab740b80b288c3af702d88`) and evidence zip (`82c93615977b0c345a272b5748f367671808a7013c1beade6cf96ace083faef4`): PASS for input integrity, A4 and summary consistency; HOLD final spectrum acceptance and preview pending R1.
+
+**R1:** the two **existing, unmodified** spectrum files from the private cloud cache were copied to the private Mac packet `_review/signals-c6-real-run/spectra/` (not into Git; no rerun, retuning or acquisition). Each is an NPY file, `<f8`, C order, shape (2, 1832): row 0 frequency in Hz, row 1 amplitude in nm/s². **Full grid kept: 1,832 points, 0.000190393518518… Hz to 0.00125 Hz** (0.1904–1.25 mHz), flanks included.
+
+| File | Container sha256 (NPY bytes) | Bytes | Raw float64 payload sha256 | Payload bytes |
+|---|---|---|---|---|
+| `c6-spectrum-event.npy` | `a334ccef51f5f73a0d7a5892c0b76cfef8ffb96324c22f397146a2f3ad8d2f61` | 29,440 | `6471f01fdb5865c1e31b1882703810db44f05f63c7182cfc0d4fc37aceb44092` | 29,312 |
+| `c6-spectrum-background.npy` | `647aa4e81b8213f81d0c0afee95058290e6c1f7fc0228270d68510128602d16b` | 29,440 | `54db28dd593f0ac0d314881c6f6d578901955a00e37951a830708fe3fa8abae6` | 29,312 |
+
+Payload hashes equal the recorded spectrum hashes and GPT's expected values; both were checked in the cloud cache before copying and again on the Mac with standard-library code (header parsed, payload hashed). Payloads total 58,624 B. The cloud cache is kept until GPT's comparison passes. Preview stays held.

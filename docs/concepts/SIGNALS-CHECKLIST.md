@@ -1,6 +1,8 @@
 # SIGNALS programme checklist (compact current view)
 
-**Rev 195, 13 Dec 2026 — compact current view.** Rev 195: **C6** ☑ GPT processing review PASS; ☑ Chad's Approve line; ☑ real-data run: ObsPy decode = assemblies, A4 clean, frozen test 5/7 bands consistent; ☐ GPT review of the result; ☐ preview (on Chad's go after that). No merge or deployment.
+**Rev 196, 13 Dec 2026 — compact current view.** Rev 196: **C6** ☑ GPT result review filed (PASS integrity/A4/summary; R1); ☑ full spectra in the private Mac packet, hashes equal; ☑ A4 and environment wording; ☐ GPT's seven-row comparison; ☐ preview (on Chad's go after that). No merge or deployment.
+
+**Rev 195, 13 Dec 2026 — compact current view.** Rev 195: **C6** ☑ GPT processing review PASS; ☑ Chad's Approve line; ☑ real-data run: ObsPy decode = assemblies, A4 no flags under the stated criteria, frozen test 5/7 bands consistent; ☐ GPT review of the result; ☐ preview (on Chad's go after that). No merge or deployment.
 
 **Rev 194, 13 Dec 2026 — compact current view.** Rev 194: **C6** ☑ GPT PASS acquisition/repair/assembly filed; ☑ provenance file; ☑ ObsPy environment (1.5.2) and synthetic processing evidence (assessment rev 2.1, taper correction); ☐ GPT processing review; ☐ Chad's go for real-data processing; preview held.
 
