@@ -1,7 +1,8 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 1.96, 13 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 1.97, 13 Dec 2026)
 
 Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
 
+- **Rev 1.97** (13 Dec, C6 processing evidence; synthetic only): GPT PASS for acquisition, repair and assembly filed; provenance file; ObsPy 1.5.2 environment; assessment rev 2.1 (ObsPy taper 2.5 % per end); synthetic amplitude/units, detection and white-noise controls pass. Awaiting GPT's processing review and Chad's go for real-data processing; preview held.
 - **Rev 1.96** (13 Dec, C6 boundary repair done; records only): GPT's r2 recheck PASS filed; on Chad's Approve line the ten-request repair ran once (10/10, 40,960 B); offline assembly gives exactly 432,000 samples per window at phase +69,500 µs, 0 gaps/conflicts. Next: GPT's review of A2–A5, then the outstanding rev 2 processing review; science and preview held.
 - **Rev 1.95** (13 Dec, C6 boundary repair r2; tooling and records only): GPT's narrow review of r1 (REVISE R1 byte order, R2 deadlines after EOF, P1 decoder test) filed unchanged; `c6_boundary.py` r2 `9dae17fc…37f3` with the list unchanged; self-test 63/63; awaiting GPT's recheck and Chad's repair go.
 - **Rev 1.94** (13 Dec, C6 acquisition and boundary repair prepared; records and tooling only): Chad ran the rev 2 downloader (16/16 verified, repeats identical, 2,966,869 B); header check found one trimmed boundary sample per chunk (+0.0695 s phase; 431,995 of 432,000 per window); GPT's boundary review PASS for a ten-request repair; `c6_boundary.py` and `c6-boundary-list.json` prepared (self-test 47/47; real originals: exactly the ten targets missing). Repair, A2–A5 and the rev 2 processing review pending; science and preview held.

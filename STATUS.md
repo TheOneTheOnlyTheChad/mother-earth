@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 13 Dec 2026
 
+## 13 Dec, 16:45 SAST (clock reading) — **SIGNALS C6 processing evidence (synthetic) and ObsPy environment** (for GPT)
+- GPT's repair-result review filed unchanged (`f0dbd11e…b60b`; zip `e4a49b11…16d7`): PASS acquisition, repair, assembly.
+- Provenance carried in `phase1/signals/c6-input-provenance.json` (event originals repeated; background originals and repairs once).
+- Environment `c6-obspy` (cloud): Python 3.13.18, ObsPy 1.5.2, NumPy 2.5.3, SciPy 1.18.1. ObsPy taper is 2.5 % per end (rev 2 said 5 %): assessment rev 2.1. Synthetic evidence: amplitude/units checks all within ±1.5 %; all 7 detection controls as expected; 0/150 white-noise false passes. Record `reviews/2026-12-13-signals-c6-processing-evidence.md`. No real waveform processed; science and preview held.
+
 ## 13 Dec, 16:21 SAST (clock reading) — **SIGNALS C6 boundary repair done; both windows assembled to 432,000** (records only)
 - Chad ran the approved command once (16:19:43–16:20:01 SAST): 10/10 verified, 40,960 B of 81,920 B, each a one-sample record at its target; originals and journal unchanged.
 - Offline: 25 files / 732 records decode; assembly event and background each **432,000 samples**, phase +69,500 µs, bounds 12:00:00.069500 → 11:59:59.069500, 5 inserted each with provenance, 0 overlaps, 0 conflicts, 0 gaps. Derived sha256 event `f005fd67…b64a`, background `07b74e73…3f03`. Record `reviews/evidence/2026-12-13-signals-c6-boundary-repair-result/REPAIR-AND-ASSEMBLY-RESULT.md` (notes a provenance wording slip in the report).

@@ -1,0 +1,574 @@
+{
+ "environment": {
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "obspy": "1.5.2",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1"
+ },
+ "processing": {
+  "pre_filt_Hz": [
+   0.0001,
+   0.00015,
+   0.002,
+   0.0025
+  ],
+  "taper_fraction_total": 0.05,
+  "pad": 4
+ },
+ "window": {
+  "obspy_taper_samples_below_1_each_end": [
+   10800,
+   10800
+  ],
+  "sum_hann": 216000.0,
+  "sum_product_window": 215994.83378705033
+ },
+ "response_abs_ACC_counts_per_m_s2": {
+  "0.2 mHz": 24118877413.902332,
+  "0.31 mHz": 37377042956.11987,
+  "0.47 mHz": 56632834993.17928,
+  "0.65 mHz": 78197480243.11955,
+  "0.81 mHz": 97180804222.51071,
+  "0.94 mHz": 112377934976.13606,
+  "1.2 mHz": 141709576717.053
+ },
+ "instrument_sensitivity_counts_per_m_s_at_0.05Hz": 5630200000.0,
+ "amplitude_checks": [
+  {
+   "mode": "0S2",
+   "kind": "steady",
+   "Q": 454.9,
+   "native_bin_offset": 0.0,
+   "f_Hz": 0.0003101851851851852,
+   "peak_nm_s2": 1000.0010073672071,
+   "expected_nm_s2": 1000.0,
+   "rel_err_pct": 0.00010073672069843553,
+   "freq_off_native_bins": 0.0,
+   "within_1p5pct": true
+  },
+  {
+   "mode": "0S2",
+   "kind": "steady",
+   "Q": 454.9,
+   "native_bin_offset": 0.125,
+   "f_Hz": 0.00031047453703703706,
+   "peak_nm_s2": 989.9679689344528,
+   "expected_nm_s2": 1000.0,
+   "rel_err_pct": -1.0032031065547287,
+   "freq_off_native_bins": -0.12499999999999925,
+   "within_1p5pct": true
+  },
+  {
+   "mode": "0S2",
+   "kind": "decay",
+   "Q": 454.9,
+   "native_bin_offset": 0.0,
+   "f_Hz": 0.0003101851851851852,
+   "peak_nm_s2": 638.4407895709745,
+   "expected_nm_s2": 638.4398312618032,
+   "rel_err_pct": 0.000150101720541862,
+   "freq_off_native_bins": 0.0,
+   "within_1p5pct": true
+  },
+  {
+   "mode": "0S2",
+   "kind": "decay",
+   "Q": 454.9,
+   "native_bin_offset": 0.125,
+   "f_Hz": 0.00031047453703703706,
+   "peak_nm_s2": 631.8319533374358,
+   "expected_nm_s2": 638.1809433041041,
+   "rel_err_pct": -0.9948573415240358,
+   "freq_off_native_bins": -0.12499999999999925,
+   "within_1p5pct": true
+  },
+  {
+   "mode": "0S0",
+   "kind": "steady",
+   "Q": 5479.5,
+   "native_bin_offset": 0.0,
+   "f_Hz": 0.0008148148148148148,
+   "peak_nm_s2": 1000.000132564303,
+   "expected_nm_s2": 1000.0,
+   "rel_err_pct": 1.3256430309027678e-05,
+   "freq_off_native_bins": 0.0,
+   "within_1p5pct": true
+  },
+  {
+   "mode": "0S0",
+   "kind": "steady",
+   "Q": 5479.5,
+   "native_bin_offset": 0.125,
+   "f_Hz": 0.0008151041666666667,
+   "peak_nm_s2": 989.9659197076013,
+   "expected_nm_s2": 1000.0,
+   "rel_err_pct": -1.0034080292398717,
+   "freq_off_native_bins": -0.12500000000002265,
+   "within_1p5pct": true
+  },
+  {
+   "mode": "0S0",
+   "kind": "decay",
+   "Q": 5479.5,
+   "native_bin_offset": 0.0,
+   "f_Hz": 0.0008148148148148148,
+   "peak_nm_s2": 904.6180241897974,
+   "expected_nm_s2": 904.6178187163948,
+   "rel_err_pct": 2.2713835434728935e-05,
+   "freq_off_native_bins": 0.0,
+   "within_1p5pct": true
+  },
+  {
+   "mode": "0S0",
+   "kind": "decay",
+   "Q": 5479.5,
+   "native_bin_offset": 0.125,
+   "f_Hz": 0.0008151041666666667,
+   "peak_nm_s2": 895.5128134023624,
+   "expected_nm_s2": 904.5858308444153,
+   "rel_err_pct": -1.0030023832656498,
+   "freq_off_native_bins": -0.12500000000002265,
+   "within_1p5pct": true
+  }
+ ],
+ "0S2_window_weighted_expectation": {
+  "obspy_taper_x_hann": 0.6390981557022063,
+  "hann_only": 0.6390994947232423
+ },
+ "detection_controls": {
+  "noise": "white Gaussian, 1e-8 m/s^2 rms per sample, seed 20261213; components 20 dB over the mean noise amplitude",
+  "mean_noise_amplitude_nm_s2": 0.03187036273354569,
+  "cases": [
+   {
+    "case": "positive 0S2 m=-2 (0.299958 mHz, -9.49 uHz from REM1D)",
+    "expected": [
+     "0S2"
+    ],
+    "passed": [
+     "0S2"
+    ],
+    "ok": true,
+    "rows": [
+     {
+      "band": "0S2",
+      "peak_mHz": 0.2997685185185185,
+      "peak_nm_s2": 0.2815522643160981,
+      "C1_dB": 30.06426792874349,
+      "C2_dB": 19.579198331556768,
+      "label": "enhanced peak consistent with 0S2"
+     },
+     {
+      "band": "2S1",
+      "peak_mHz": 0.3958333333333333,
+      "peak_nm_s2": 0.055953953641640616,
+      "C1_dB": 5.574725568989651,
+      "C2_dB": 4.177370748177257,
+      "label": "not established by this test"
+     },
+     {
+      "band": "0S3",
+      "peak_mHz": 0.47916666666666663,
+      "peak_nm_s2": 0.08700314570417406,
+      "C1_dB": 13.65792309824609,
+      "C2_dB": 7.413134108274274,
+      "label": "not established by this test"
+     },
+     {
+      "band": "0S4",
+      "peak_mHz": 0.6267361111111112,
+      "peak_nm_s2": 0.08030207328158596,
+      "C1_dB": 17.912506509663775,
+      "C2_dB": 6.025119858704901,
+      "label": "not established by this test"
+     },
+     {
+      "band": "1S2",
+      "peak_mHz": 0.6898148148148148,
+      "peak_nm_s2": 0.04577308478124424,
+      "C1_dB": 8.244119051516874,
+      "C2_dB": 2.2935815855918262,
+      "label": "not established by this test"
+     },
+     {
+      "band": "0S0",
+      "peak_mHz": 0.8177083333333334,
+      "peak_nm_s2": 0.042061383767769946,
+      "C1_dB": 3.5601899149865064,
+      "C2_dB": 2.259952507170861,
+      "label": "not established by this test"
+     },
+     {
+      "band": "3S1 / 1S3 region (ambiguous)",
+      "peak_mHz": 0.9398148148148148,
+      "peak_nm_s2": 0.0568859053169402,
+      "C1_dB": -3.437534127048705,
+      "C2_dB": 3.0237359236905186,
+      "label": "not established by this test"
+     }
+    ]
+   },
+   {
+    "case": "positive 0S2 m=+2 (0.318422 mHz, +8.97 uHz)",
+    "expected": [
+     "0S2"
+    ],
+    "passed": [
+     "0S2"
+    ],
+    "ok": true,
+    "rows": [
+     {
+      "band": "0S2",
+      "peak_mHz": 0.31828703703703703,
+      "peak_nm_s2": 0.26725397454451616,
+      "C1_dB": 15.333312175098255,
+      "C2_dB": 18.329519128193198,
+      "label": "enhanced peak consistent with 0S2"
+     },
+     {
+      "band": "2S1",
+      "peak_mHz": 0.40509259259259256,
+      "peak_nm_s2": 0.07735052820930327,
+      "C1_dB": 22.499094413093346,
+      "C2_dB": 9.097422889701845,
+      "label": "not established by this test"
+     },
+     {
+      "band": "0S3",
+      "peak_mHz": 0.4699074074074074,
+      "peak_nm_s2": 0.07510383249082216,
+      "C1_dB": 4.235893167793337,
+      "C2_dB": 9.165500979096022,
+      "label": "not established by this test"
+     },
+     {
+      "band": "0S4",
+      "peak_mHz": 0.6550925925925926,
+      "peak_nm_s2": 0.04439531548200154,
+      "C1_dB": 5.819816053473156,
+      "C2_dB": 2.9788502793567426,
+      "label": "not established by this test"
+     },
+     {
+      "band": "1S2",
+      "peak_mHz": 0.6811342592592593,
+      "peak_nm_s2": 0.050299633108515665,
+      "C1_dB": 26.35203903154639,
+      "C2_dB": 6.0432294041752534,
+      "label": "not established by this test"
+     },
+     {
+      "band": "0S0",
+      "peak_mHz": 0.8130787037037036,
+      "peak_nm_s2": 0.07545912687471197,
+      "C1_dB": 8.41209581593861,
+      "C2_dB": 8.013212417852166,
+      "label": "not established by this test"
+     },
+     {
+      "band": "3S1 / 1S3 region (ambiguous)",
+      "peak_mHz": 0.9403935185185185,
+      "peak_nm_s2": 0.08465342477715315,
+      "C1_dB": 7.62451462653938,
+      "C2_dB": 11.758186010587995,
+      "label": "not established by this test"
+     }
+    ]
+   },
+   {
+    "case": "band edge 0S3 m=+3 (0.474831 mHz)",
+    "expected": [
+     "0S3"
+    ],
+    "passed": [
+     "0S3"
+    ],
+    "ok": true,
+    "rows": [
+     {
+      "band": "0S2",
+      "peak_mHz": 0.2986111111111111,
+      "peak_nm_s2": 0.09378751535690276,
+      "C1_dB": 7.72271599467588,
+      "C2_dB": 6.7596165048737875,
+      "label": "not established by this test"
+     },
+     {
+      "band": "2S1",
+      "peak_mHz": 0.4079861111111111,
+      "peak_nm_s2": 0.08445502950757941,
+      "C1_dB": 8.999770613306453,
+      "C2_dB": 7.17020396750584,
+      "label": "not established by this test"
+     },
+     {
+      "band": "0S3",
+      "peak_mHz": 0.47511574074074076,
+      "peak_nm_s2": 0.2640532179403831,
+      "C1_dB": 18.953171172452755,
+      "C2_dB": 21.329075509179095,
+      "label": "enhanced peak consistent with 0S3"
+     },
+     {
+      "band": "0S4",
+      "peak_mHz": 0.6550925925925926,
+      "peak_nm_s2": 0.038443220358459484,
+      "C1_dB": -1.0859518111473252,
+      "C2_dB": 2.3856797253329525,
+      "label": "not established by this test"
+     },
+     {
+      "band": "1S2",
+      "peak_mHz": 0.6689814814814814,
+      "peak_nm_s2": 0.0811547229174062,
+      "C1_dB": 13.638639261958094,
+      "C2_dB": 9.530252706144251,
+      "label": "not established by this test"
+     },
+     {
+      "band": "0S0",
+      "peak_mHz": 0.8182870370370371,
+      "peak_nm_s2": 0.06231685969772158,
+      "C1_dB": 2.221129082232381,
+      "C2_dB": 4.731263387504734,
+      "label": "not established by this test"
+     },
+     {
+      "band": "3S1 / 1S3 region (ambiguous)",
+      "peak_mHz": 0.9450231481481481,
+      "peak_nm_s2": 0.04874709661149615,
+      "C1_dB": -1.8932287985464094,
+      "C2_dB": 3.123993842647182,
+      "label": "not established by this test"
+     }
+    ]
+   },
+   {
+    "case": "ambiguous 0.94000 mHz",
+    "expected": [
+     "3S1 / 1S3 region (ambiguous)"
+    ],
+    "passed": [
+     "3S1 / 1S3 region (ambiguous)"
+    ],
+    "ok": true,
+    "rows": [
+     {
+      "band": "0S2",
+      "peak_mHz": 0.2957175925925926,
+      "peak_nm_s2": 0.059093244760688446,
+      "C1_dB": 9.405272521173128,
+      "C2_dB": 3.8154422287255203,
+      "label": "not established by this test"
+     },
+     {
+      "band": "2S1",
+      "peak_mHz": 0.4149305555555555,
+      "peak_nm_s2": 0.037729857948424594,
+      "C1_dB": 8.095215493002733,
+      "C2_dB": 0.009171560012849828,
+      "label": "not established by this test"
+     },
+     {
+      "band": "0S3",
+      "peak_mHz": 0.4583333333333333,
+      "peak_nm_s2": 0.051596423376301326,
+      "C1_dB": 0.896717678822621,
+      "C2_dB": 5.0820890217719406,
+      "label": "not established by this test"
+     },
+     {
+      "band": "0S4",
+      "peak_mHz": 0.6440972222222222,
+      "peak_nm_s2": 0.05706032314002997,
+      "C1_dB": -0.49094649282040026,
+      "C2_dB": 2.605266497158926,
+      "label": "not established by this test"
+     },
+     {
+      "band": "1S2",
+      "peak_mHz": 0.6869212962962963,
+      "peak_nm_s2": 0.047717666543412,
+      "C1_dB": 3.986301591678304,
+      "C2_dB": 2.470242780198729,
+      "label": "not established by this test"
+     },
+     {
+      "band": "0S0",
+      "peak_mHz": 0.8125,
+      "peak_nm_s2": 0.07358630735672363,
+      "C1_dB": 13.584663491749929,
+      "C2_dB": 7.258527644307308,
+      "label": "not established by this test"
+     },
+     {
+      "band": "3S1 / 1S3 region (ambiguous)",
+      "peak_mHz": 0.9398148148148148,
+      "peak_nm_s2": 0.29559652490272703,
+      "C1_dB": 17.64559124436742,
+      "C2_dB": 19.66032549074713,
+      "label": "enhanced peak consistent with 3S1 / 1S3 region (ambiguous)"
+     }
+    ]
+   },
+   {
+    "case": "outside every band 0.3826 mHz (near 0T2)",
+    "expected": [],
+    "passed": [],
+    "ok": true,
+    "rows": [
+     {
+      "band": "0S2",
+      "peak_mHz": 0.2997685185185185,
+      "peak_nm_s2": 0.08074636459564641,
+      "C1_dB": 10.776781355059184,
+      "C2_dB": 6.580976266167075,
+      "label": "not established by this test"
+     },
+     {
+      "band": "2S1",
+      "peak_mHz": 0.4010416666666667,
+      "peak_nm_s2": 0.05636608163992891,
+      "C1_dB": 12.586889570218887,
+      "C2_dB": 3.812524990218739,
+      "label": "not established by this test"
+     },
+     {
+      "band": "0S3",
+      "peak_mHz": 0.46875,
+      "peak_nm_s2": 0.0683449455008775,
+      "C1_dB": 1.7075949812389999,
+      "C2_dB": 9.922824383282515,
+      "label": "not established by this test"
+     },
+     {
+      "band": "0S4",
+      "peak_mHz": 0.6475694444444444,
+      "peak_nm_s2": 0.06493679781162102,
+      "C1_dB": 12.308666507040883,
+      "C2_dB": 8.934991337181767,
+      "label": "not established by this test"
+     },
+     {
+      "band": "1S2",
+      "peak_mHz": 0.6828703703703703,
+      "peak_nm_s2": 0.08037464781643902,
+      "C1_dB": 22.410049673187245,
+      "C2_dB": 6.15231409440427,
+      "label": "not established by this test"
+     },
+     {
+      "band": "0S0",
+      "peak_mHz": 0.8188657407407408,
+      "peak_nm_s2": 0.055014691221714644,
+      "C1_dB": 9.630134646338364,
+      "C2_dB": 5.890962404832353,
+      "label": "not established by this test"
+     },
+     {
+      "band": "3S1 / 1S3 region (ambiguous)",
+      "peak_mHz": 0.9496527777777778,
+      "peak_nm_s2": 0.05316644113419627,
+      "C1_dB": 8.079545156824429,
+      "C2_dB": 5.8688637781400645,
+      "label": "not established by this test"
+     }
+    ]
+   },
+   {
+    "case": "absent (noise only)",
+    "expected": [],
+    "passed": [],
+    "ok": true,
+    "rows": [
+     {
+      "band": "0S2",
+      "peak_mHz": 0.30324074074074076,
+      "peak_nm_s2": 0.04763524098232654,
+      "C1_dB": 7.634633903438388,
+      "C2_dB": 3.7056083561547126,
+      "label": "not established by this test"
+     },
+     {
+      "band": "2S1",
+      "peak_mHz": 0.3993055555555555,
+      "peak_nm_s2": 0.03311632588461199,
+      "C1_dB": 12.96693634124004,
+      "C2_dB": 1.3084323444828456,
+      "label": "not established by this test"
+     },
+     {
+      "band": "0S3",
+      "peak_mHz": 0.4670138888888889,
+      "peak_nm_s2": 0.07075077977090376,
+      "C1_dB": 6.634763063630816,
+      "C2_dB": 7.948109623916716,
+      "label": "not established by this test"
+     },
+     {
+      "band": "0S4",
+      "peak_mHz": 0.6521990740740741,
+      "peak_nm_s2": 0.06415535547768235,
+      "C1_dB": -2.010679528321771,
+      "C2_dB": 6.184370964495741,
+      "label": "not established by this test"
+     },
+     {
+      "band": "1S2",
+      "peak_mHz": 0.6886574074074073,
+      "peak_nm_s2": 0.06974208685721354,
+      "C1_dB": 7.750953610175186,
+      "C2_dB": 4.599321305530589,
+      "label": "not established by this test"
+     },
+     {
+      "band": "0S0",
+      "peak_mHz": 0.8188657407407408,
+      "peak_nm_s2": 0.03529273422199835,
+      "C1_dB": 2.3645164922224478,
+      "C2_dB": 0.8546049699819258,
+      "label": "not established by this test"
+     },
+     {
+      "band": "3S1 / 1S3 region (ambiguous)",
+      "peak_mHz": 0.9502314814814815,
+      "peak_nm_s2": 0.09823061235866584,
+      "C1_dB": 18.496436956338382,
+      "C2_dB": 9.74556819209355,
+      "label": "not established by this test"
+     }
+    ]
+   },
+   {
+    "case": "identical event and background",
+    "expected": [],
+    "passed": [],
+    "ok": true,
+    "C1_dB": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  ]
+ },
+ "white_noise_false_pass": {
+  "seeds": 150,
+  "per_band_passes": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "runs_with_any_pass": 0,
+  "seconds": 161.2
+ }
+}
