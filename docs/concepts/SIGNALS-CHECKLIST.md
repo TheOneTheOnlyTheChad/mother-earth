@@ -1,5 +1,7 @@
 # SIGNALS programme checklist (compact current view)
 
+**Rev 179, 13 Dec 2026 — compact current view.** Rev 179: **C7** ☑ GPT downloader review filed unchanged (REVISE R1, P1); ☑ manifest-validation hold and reconcile-before-resume; ☑ `--remaining` (one sign-in, four batches, saved to the Mac); ☑ offline self-test 23/23; ☐ GPT focused recheck; ☐ Chad's pilot go; ☐ Chad's go for the remaining 43. C1 protected, C5 pins in force, everything else carried.
+
 **Rev 178, 13 Dec 2026 — compact current view.** Rev 178: **C7** ☑ GPT focused recheck of rev 2 filed unchanged; ☑ rev 2.1 narrow corrections (SCL 0, unknown codes, hold on unverified masks, host bytes/snapshot/t0/reopen, route wording); ☑ Chad's CDSE account (Stage 0); ☑ downloader drafted, offline self-test 11/11; ☐ GPT closure and script review; ☐ Chad's pilot go; ☐ Stage 2 go. C1 protected, C5 pins in force, everything else carried.
 
 **Rev 177, 13 Dec 2026 — compact current view.** Rev 177: **C7** ☑ GPT review of rev 1 filed unchanged (REVISE R1–R5); ☑ assessment rev 2 and evidence `r2/` (verbatim footprints, runnable scripts reproduced byte for byte); ☐ GPT focused recheck; ☐ Chad's decisions D1–D10; ☐ Stage 0/1/2 acquisition (separate go). C1 protected, C5 pins in force, everything else carried.

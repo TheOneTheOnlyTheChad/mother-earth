@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 13 Dec 2026
 
+## 13 Dec, 05:20–05:45 SAST (clock readings) — **SIGNALS C7 downloader revision** (an unrun tool, for GPT's focused recheck)
+- **GPT's downloader review** of `ece18b7b`: REVISE (R1 manifest validation skipped on restart and journal trusted without re-checking files; P1 one login for the remaining files); filed unchanged `reviews/2026-12-13-signals-c7-downloader-review-gpt.md` (`0e86e127…b749`) with evidence zip (`372d8a47…1e62`, internal 6/6).
+- **Chad (13 Dec):** fix it, including checking previously verified files before resuming; add one remaining-files command after one local login with in-memory token refresh; keep the one-file pilot and stop, then his separate go for the remaining 43; save directly to the Mac; no downloads yet.
+- **Fixed:** separate journalled manifest validation (mismatch = lasting hold); reconcile retained files, manifests and unrecorded files before any prompt or request; no product file before its manifest is validated; `--remaining` (batches 1–4, one sign-in, refresh-token rotation, stop at first failure or hold); writes straight to `~/Documents/Mother Earth/_source-data/signals-sentinel2-c7/`. Offline self-test 23/23. Never run against CDSE; no download. C1 and C5 unchanged.
+
 ## 13 Dec, 04:35–04:55 SAST (clock readings) — **SIGNALS C7 rev 2.1 and downloader draft** (docs and an unrun tool, for GPT)
 - **GPT's focused recheck of rev 2** (`2184eea4`): R1 and R3 closed, R5 supported subject to script review and Chad's go, narrow R2/R4 corrections; filed unchanged `reviews/2026-12-13-signals-c7-assessment-r2-recheck-gpt.md` (`af453909…3386`) with evidence zip (`77c40dd4…5920`, internal 6/6).
 - **Chad (13 Dec):** his CDSE account is created and he is signed in in Chrome; finish GPT's corrections and prepare the downloader for review; no downloads until the script passes review and he gives the acquisition go.

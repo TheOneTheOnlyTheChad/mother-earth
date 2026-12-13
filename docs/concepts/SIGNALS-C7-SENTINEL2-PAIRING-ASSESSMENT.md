@@ -1,6 +1,6 @@
 # SIGNALS C7 (§1 Sentinel-2 pairing): assessment and bounded proposal
 
-**Rev 2.1, 13 Dec 2026** (narrow corrections on rev 2 `2184eea4`) · Claude · **docs only, plus a downloader drafted for review (not run).** Branch `signals-c7-assessment` from main `1338ff1e139abcaa6012f064d7ec4832daeb1cc9`; rev 1 was `948cd712`. **Nothing was downloaded:** no image band, no mask, no product, no range read of imagery, no account, no sign-in, no provider contact, no build, no merge, no deployment. Only catalogue, STAC, Nodes listings, metadata XML (tile, product, datastrip, `manifest.safe`) and HEAD sizes were read (§1). Sentinel-1 radar stays a separate later step. C1 stays protected and unchanged; the C5 release pins (178 paths, `11f49599…e836`; verifier `ecb69b0a…55c0`) are untouched.
+**Rev 2.2, 13 Dec 2026** (downloader R1 and P1 on rev 2.1 `ece18b7b`) · Claude · **docs only, plus a downloader drafted for review (not run).** Branch `signals-c7-assessment` from main `1338ff1e139abcaa6012f064d7ec4832daeb1cc9`; rev 1 was `948cd712`. **Nothing was downloaded:** no image band, no mask, no product, no range read of imagery, no account, no sign-in, no provider contact, no build, no merge, no deployment. Only catalogue, STAC, Nodes listings, metadata XML (tile, product, datastrip, `manifest.safe`) and HEAD sizes were read (§1). Sentinel-1 radar stays a separate later step. C1 stays protected and unchanged; the C5 release pins (178 paths, `11f49599…e836`; verifier `ecb69b0a…55c0`) are untouched.
 
 **Chad's go (12 Dec 2026, his own words):** "Go ahead with C7's bounded docs-only Sentinel-2 assessment, on its own branch from main `1338ff1e139abcaa6012f064d7ec4832daeb1cc9`. Assess pairing the existing Cape Town Landsat example with the Sentinel-2 acquisition noted in §1's assessment. […] Read documentation and metadata as needed, but no imagery downloads, account creation, provider contact, build, merge or deployment yet. Acquisition needs my separate go."
 
@@ -17,6 +17,25 @@
 - **Verdict: R1 and R3 closed; R5 supported (subject to the script review and Chad's go); narrow REVISE on R2 (SCL 0, unknown codes, hold rather than weaken on unverified masks) and R4 (host bytes, the snapshot, time origins, reopen accounting), plus softening the route wording.**
 
 **Chad (13 Dec):** "My CDSE account is created and I'm already signed in through Chrome. Use that existing session where supported. Finish GPT's narrow corrections and prepare the downloader for review; explain any additional authentication it actually needs. No downloads until the script passes review and I give the acquisition go."
+
+**GPT's downloader review of rev 2.1 (`ece18b7b`):**
+- Filed unchanged as `reviews/2026-12-13-signals-c7-downloader-review-gpt.md`: 4,216 B, sha256 `0e86e1272f2dcc21c8a37740556316abcc50550eacdb78745b0738031d29b749`.
+- Its evidence zip is filed unchanged in `reviews/evidence/2026-12-13-signals-c7-downloader-review-gpt/`: 17,126 B, sha256 `372d8a4769e86aa465ae0ea5c858cf65d0bc7c64beb521a1ce19dbcca4fb1e62`; its internal SHA256SUMS pass (6/6).
+- **Verdict: REVISE the downloader** (R1: manifest validation and restart reconciliation; P1: one login for the remaining files). The R2/R4 assessment corrections are closed at specification level.
+
+**Chad (13 Dec):** "fix the manifest-validation/restart issue, including checking previously verified files before resuming. Please also add one remaining-files command that runs all four batches sequentially after one local login, refreshing the token in memory. Keep the separate one-file pilot and stop, followed by my separate go for the remaining 43 files. Save directly to the Mac so I can leave it running without Chrome save prompts. … No downloads yet."
+
+## Rev 2.2 downloader changes (GPT's downloader review)
+
+| Item | Change in `phase1/signals/fetch_c7_cdse.py` |
+|---|---|
+| R1 manifest validation is its own journalled result | After a `manifest.safe` transfer is verified, its validation against the pinned list is journalled as a separate `manifest_check` event. **A mismatch is a lasting HOLD:** every later run, of any stage, stops before asking for credentials |
+| R1 reconcile before resuming | Before any prompt or request, every run checks the folder against the journal: each file recorded as verified must still exist with its exact size and ESA's hash; retained manifests are re-validated; a file present without a verified record is a HOLD; earlier stages must be complete. **Nothing missing or altered is re-fetched automatically** |
+| R1 product order | No file of a product (other than the pilot) is requested until that product's manifest is validated |
+| P1 one login for the remaining files | New `--remaining`: batches 1→2→3→4 in one process under **one local sign-in**, with the token refreshed in memory (the refresh token rotates). It stops at the first failure or hold. If the sign-in session ends mid-run, verified files are kept and the same command continues after reconciliation |
+| P1 unattended, saved on the Mac | The script writes straight to `~/Documents/Mother Earth/_source-data/signals-sentinel2-c7/` from Chad's Terminal. No browser and no save prompts, so it can be left running |
+| Self-test | 23 checks, adding a whole-run flow on a synthetic copy of the 44-file list: pilot alone; remaining with one prompt, one login and refreshes; rerun after completion makes no requests; remaining before the pilot is refused; a manifest mismatch held across restarts and for a later single batch; a verified file missing or altered → hold; a retained manifest altered → hold; a network failure, then an explicit rerun resumes at the failed file without re-requesting verified ones; an unrecorded file present → hold |
+| Wording | Credentials are typed **once per invocation** (pilot, then once for `--remaining`). The Chrome claim is narrowed (§5.3) |
 
 ## Rev 2.1 corrections (GPT's recheck)
 
@@ -271,35 +290,36 @@ The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read 
 
 - **Stage 0, setup: done by Chad (13 Dec).** His free CDSE account exists and he is signed in in Chrome. Account setup doesn't authorise any download.
 - **Downloader:** `phase1/signals/fetch_c7_cdse.py` (standard library only; drafted 13 Dec **for GPT's review; not run** against CDSE). It reads the pinned list `phase1/signals/c7-acquisition-list.json`, byte-identical to `r2/acquisition-list.json` (sha256 `d2ed9bff…a712`, pinned inside the script).
-- **Stage 1, pilot (after review and Chad's go).** Chad runs `python3 phase1/signals/fetch_c7_cdse.py --pilot` in his own Mac Terminal. It:
+- **Stage 1, pilot (after review and Chad's go).** Chad runs `python3 fetch_c7_cdse.py --pilot` in his own Mac Terminal. It:
   1. signs in once (§5.3);
   2. fetches **only order 1** (southern `SCL_20m.jp2`, 205,483 B);
   3. verifies the exact size and ESA's SHA3-256;
   4. **stops.** Claude then re-verifies the file on the Mac and reports.
-- **Stage 2, the other 43 files.** One owner go covers all four operational batches (as GPT suggests); each batch is still a separate command, run in order:
-  - `--batch 1`: metadata and masks, both products (30 files, 2,292,966 B);
-  - `--batch 2`: southern bands (6 files, 53,192,961 B);
-  - `--batch 3`: northern B02–B04 (3 files, 77,567,305 B);
-  - `--batch 4`: northern B8A, B11, B12, SCL (4 files, 73,084,342 B).
+- **Stage 2, the other 43 files (206,137,574 B), on Chad's separate go:** **`python3 fetch_c7_cdse.py --remaining`**. One local sign-in runs the four batches in order:
+  1. metadata and masks, both products (30 files, 2,292,966 B);
+  2. southern bands (6 files, 53,192,961 B);
+  3. northern B02–B04 (3 files, 77,567,305 B);
+  4. northern B8A, B11, B12, SCL (4 files, 73,084,342 B).
+  - The token is refreshed in memory, and the run stops at the first failure or hold. `--batch N` stays available to continue a single batch after a stop.
   - **Total with the pilot: 206,343,057 B.**
 - **Rules the program enforces:**
   - **Pinned list only:** exactly the 44 pinned files, each URL checked against the expected host and form.
   - **Allowlist and redirects:** HTTPS to an allowlist only (token host plus the two file hosts). Redirects are followed by hand (≤ 3), only to allowlisted hosts, and the token goes only to the file hosts.
   - **One file at a time:** one connection.
   - **Write-ahead:** an fsync'ed "intent" record before each request and an "outcome" record after.
-  - **Ceilings:** streaming with a hard ceiling at the pinned size; a mismatched `Content-Length`, oversize, short body or hash mismatch rejects the file (kept aside as `.rejected-<time>`, never used); HTTP errors and timeouts stop the batch.
-  - **No automatic re-fetch, ever.** An intent without an outcome is an **uncertain outcome**: the next run stops before asking for any credentials, until Chad inspects it and records `--resolve ORDER`.
-  - **Manifest cross-check:** after each `manifest.safe` (MD5 vs CDSE STAC), every pinned SHA3-256 for that product is checked against ESA's manifest, and any difference stops everything.
-  - **Order:** batch N refuses to run until the pilot and every earlier batch are verified.
+  - **Ceilings:** streaming with a hard ceiling at the pinned size; a mismatched `Content-Length`, oversize, short body or hash mismatch rejects the file (kept aside as `.rejected-<time>`, never used); HTTP errors, timeouts and network errors stop the run.
+  - **Separate manifest validation:** each `manifest.safe` transfer is verified (MD5 vs CDSE STAC), then validated against the pinned list. That result is **journalled separately**, and a mismatch is a **lasting hold**.
+  - **Reconcile first:** before asking for credentials, every run reconciles the folder with the journal (§ rev 2.2 table above). Holds stop the run before any prompt or request.
+  - **No automatic re-fetch, ever.** A failed file is only requested again when Chad reruns the command. An intent without an outcome is an **uncertain outcome**: the next run stops before asking for credentials, until Chad inspects it and records `--resolve ORDER`.
+  - **Product order:** no file of a product (except the pilot) is requested before that product's manifest is validated. Stages run in order, and earlier stages must be complete and verified.
   - **Verify mode:** `--verify` re-hashes everything present and writes `SHA256SUMS` and `provider-checksums.txt`.
-- **Offline self-test** (`--self-test`; no network, no credentials) covers:
-  - the verified, short, oversize, hash-mismatch and HTTP-error outcomes;
-  - redirect refused to a non-allowlisted host, and redirect allowed to the file host;
-  - uncertain-outcome detection;
-  - refusing to run (and to prompt) while an outcome is uncertain;
-  - `--resolve`;
-  - token redaction.
-  - **11/11 pass** (13 Dec: cloud workspace, Python 3.13; and on the Mac, see the packet README). `--dry-run` lists the five stages and their exact byte totals above.
+- **Offline self-test** (`--self-test`; no network, no credentials): **23/23 pass** (13 Dec: cloud workspace Python 3.13, and the Mac's Claude VM Python 3.10). It covers:
+  - the single-file failure modes;
+  - redirects;
+  - uncertain outcomes and `--resolve`;
+  - token redaction;
+  - the whole-run flow of the rev 2.2 table.
+  - `--dry-run` lists the five stages and their exact byte totals.
 - **If the pilot fails:** stop and report the exact error. **No automatic switch** to whole products, S3 keys or another source.
 - **Storage:** private on the Mac, `~/Documents/Mother Earth/_source-data/signals-sentinel2-c7/`, mirroring the SAFE layout, with `fetch-state.jsonl`, `SHA256SUMS` and `provider-checksums.txt`. Never committed or published.
 
@@ -308,8 +328,8 @@ The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read 
 - **Chad's Chrome sign-in can't be reused by the downloader.** CDSE's documentation requires every OData download to carry an `Authorization: Bearer <access token>` header. The Token page and the OData page (read 12–13 Dec) describe obtaining that token only through the identity service's token endpoint, using username, password (and a `totp` 2FA code if enabled), `client_id=cdse-public` and `grant_type=password`.
 - **What the browser session holds:** a website sign-in keeps the session inside the browser's own CDSE pages. It doesn't hand a token to other programs. No documented way of exporting it exists, and lifting a token out of a page's storage would be an undocumented workaround that puts a live credential through Claude's tools, so it's **not proposed**.
 - **Whether a node download would work with browser cookies alone was not tested,** because testing it would be a download.
-- **Chrome can do one documented thing:** the Copernicus Browser can download **whole products** (1,172,959,657 B for the two). That isn't the reviewed per-file plan, so it's **not used**.
-- **So the one additional authentication the downloader needs:** Chad types his **CDSE email and password once at the script's local prompt** (the password is hidden), plus a **2FA code** if his account uses 2FA.
+- **The one Chrome route found in the documentation read:** the Copernicus Browser can download **whole products** (1,172,959,657 B for the two). That isn't the reviewed per-file plan, so it's **not used**. (No claim is made that no other browser route exists.)
+- **So the one additional authentication the downloader needs:** Chad types his **CDSE email and password at the script's local prompt, once per invocation** (the password is hidden), plus a **2FA code** if his account uses 2FA. That means once for the pilot, then once for `--remaining`.
   - The script exchanges them for a 10-minute access token and a refresh token.
   - It drops the typed credentials immediately and keeps the tokens **in memory only**, refreshing before expiry.
   - It never prints, logs or saves either. Its error messages carry HTTP codes, never tokens.
@@ -498,7 +518,7 @@ The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read 
 | D7 | Time | "About 14 minutes later (≈ 08:50 UTC)"; tile averages in Sources with their scope |
 | D8 | Stretch | Same fixed stretches as the Landsat views |
 | D9 | Caps | §7.5 as planning targets, measured at preview |
-| D10 | Acquisition | Stage 0 done; after GPT's script review: Stage 1 pilot on his go, then Stage 2 (43 files, four batches) on **one** further go (§5.2) |
+| D10 | Acquisition | Stage 0 done; after GPT's script review: Stage 1 pilot (`--pilot`) on his go, then Stage 2 (`--remaining`, 43 files, one sign-in) on **one** further go (§5.2) |
 
 ## 11. Open items and limits (carried)
 
@@ -546,3 +566,4 @@ The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read 
 | 1 | 12 Dec 2026 | First assessment for GPT's review (`948cd712`) |
 | 2 | 13 Dec 2026 | GPT's review filed; R1–R5 addressed (verbatim footprints and runnable scripts; time scopes; PB05.11 relevance and masks; source map and aggregation order; half-open geometry, diagnostic and detail window; host bridge and loading contract; complete 44-file list with the ESA checksum chain, staged pilot and fair route comparison) |
 | 2.1 | 13 Dec 2026 | GPT's focused recheck filed; SCL 0 and unknown codes; hold on unverified masks; host bytes, snapshot, time origins and reopen accounting; route wording softened; downloader drafted for review; authentication explained (§5.3) |
+| 2.2 | 13 Dec 2026 | GPT's downloader review filed; downloader R1 (separate journalled manifest validation with a lasting hold; reconcile before any prompt) and P1 (`--remaining`: four batches under one sign-in with in-memory refresh; saved straight to the Mac); self-test 23/23; wording |
