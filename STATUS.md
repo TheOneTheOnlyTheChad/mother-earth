@@ -4,6 +4,15 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 13 Dec 2026
 
+## 13 Dec, 12:18 SAST (clock reading at the records) — **SIGNALS C7 closed out** (records only)
+- **Chad (13 Dec):** C7 close-out with existing grants (away from the Mac); file GPT's post-merge check; remove Claude's source copies, preserve his originals; tidy the C7 packets; delete only the three merged C7 branches; mirror/Project sync and handover; fix the stale C7 plan rows; prepare the next thread for C6's docs-only assessment (orient, verify, report, HOLD). No downloads, no next-item build.
+- **GPT's post-merge check (PASS for close-out)** filed unchanged: `reviews/2026-12-13-signals-c7-postmerge-check-gpt.md` (`65415aa4…3366`).
+- **Access:** delete probes OK in both cleanup folders (12:11, existing grant); **no pending access step.**
+- **Branches:** `signals-c7-assessment` `6f381b6e`, `signals-c7-build` `769964d8`, `signals-c7-rc` `70f025a4` each re-proven an ancestor of main `0f24af8d` (0 outside) and deleted in the GitHub branches page (12:13); 12 remain (O11 resolved).
+- **Mac:** `_review` C7 packets (69 files): 33 Git-identical to `_to_delete/c7-review-git-identical-2026-12-13/`, 36 packet-only kept in `_review/_retained-signals-2026-12-13-c7/`; 69/69 hash-equal after the move. Originals `_source-data/signals-sentinel2-c7/` 47 files, SHA256SUMS OK. Mirror preserve-first to `4b80284e`: 131 paths (113 added, 18 updated, 0 local edits; 2,837,711 B preserved first), 131/131 verified.
+- **Container:** 105 named paths, 31,302 files, 1,461,545,739 B removed (incl. the 47-file working copy of the C7 sources); `/tmp/code-sign` kept.
+- **Plan rev 1.91:** stale C7 rows corrected (Sentinel-2 released; radar a separate later sub-step; D6 deferred); C6 row no longer assumes C5's access. Checklist rev 188; START-HERE (O11, C7 limits), PROJECT-INDEX, HANDOVER pointer; handover `reviews/2026-12-13-signals-handover-c7-to-next.md`; close-out `reviews/2026-12-13-signals-closeout-c7.md`. Project replacements and the final sync follow; results in the reply.
+
 ## 13 Dec, 11:45 SAST (clock reading at the records) — **SIGNALS C7 released** (§1 Sentinel-2C comparison, live)
 - **Chad's Approve line (13 Dec):** release served candidate `769964d8` by merging `signals-c7-rc` at exactly `70f025a4` into main `1338ff1e`; Pages; manifest and verifier 187/187 with manifest_ok; focused live checks; record it; C1 protected; limits unchanged; file GPT's review after the merge.
 - **Merge `2dd1f034`** (`--no-ff`; tree = RC head; served = candidate), pushed 09:39:41 UTC; **Pages #1423 success** 09:40:51 UTC.

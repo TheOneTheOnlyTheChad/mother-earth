@@ -1,0 +1,28 @@
+SIGNALS C7 close-out: cleanup measurements (13 Dec 2026; SAST clock readings from the Mac bridge)
+
+Delete probes (cleanup folders only), 12:11 SAST: ~/Documents/Mother Earth OK, ~/Downloads OK (existing session grant).
+GPT's folder and ~/mother-earth not probed. Trash untouched.
+
+Mac _review (C7 packets): 9 folders + 4 zips, 69 files, 5,836,963 B, hashed before classification.
+  Classified against the sha256 of every blob in Git history under reviews/, docs/, phase1/, REGISTER.md (6,261 blobs).
+  Git-identical: 33 files, 631,511 B -> moved to _to_delete/c7-review-git-identical-2026-12-13/ (with ALL-69-PRE-MOVE.sha256).
+  Unique to the packets (READMEs, diffs, packet zips, packet SHA256SUMS): 36 files, 5,205,452 B -> kept in
+    _review/_retained-signals-2026-12-13-c7/ (structure preserved) with RETAINED-LOG.txt.
+  All 69 re-hashed before the move (unchanged) and after it: 69/69 byte-identical. Empty folders removed; _review entries 36 -> 24.
+  Nothing permanently deleted on the Mac.
+
+Mac private sources kept: _source-data/signals-sentinel2-c7/ 47 files, 206,392,794 B; SHA256SUMS OK (12:13 SAST).
+
+Downloads: nothing from C7 to clean (the acquisition wrote straight into _source-data); 0 removed.
+
+Container (named paths only, each listed before removal): 105 paths, 31,302 files, 1,461,545,739 B, including
+  the staged working copy of the C7 sources (/mnt/user-data/uploads/Documents--Mother Earth/..., 47 files),
+  staged GPT uploads, /mnt/user-data/outputs, /tmp/s2 (builder scratch), /tmp/c7pkt*, suite temp folders
+  (/tmp/overview-ui-*, /tmp/radioastro-ui-*, /tmp/iono-act-*, /tmp/pulse-*, /tmp/tmp.*, Python tempfiles), and
+  phase1/signals/__pycache__. /tmp/code-sign preserved (link to /opt/env-runner/environment-manager), checked after.
+  Clone, toolchain (/home/claude/spike) and the claude-science plugin files kept.
+
+Mirror sync (preserve-first) to 4b80284e: 131 paths since the last recorded sync point 1338ff1e: 113 added, 18 updated,
+  0 current, 0 local edits; the 18 overwritten files preserved first in _sync-preserved/20261213T1016Z-c7-closeout/pre/
+  (2,837,711 B; every one equalled its 1338ff1e version); 131/131 hash-checked after the copy; the 4 paths of the
+  C5 close-out window re-checked equal (4/4). Transferred as one tar, removed after extraction. 12:16:30 SAST.

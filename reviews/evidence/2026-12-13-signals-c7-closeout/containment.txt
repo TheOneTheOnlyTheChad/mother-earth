@@ -1,0 +1,13 @@
+SIGNALS C7 close-out: branch containment and deletion (13 Dec 2026)
+
+Remote main before deletion: 0f24af8dbc4af448e47e80973d3e921f8722700e (git fetch --prune; ls-remote: 15 heads)
+signals-c7-assessment 6f381b6ec0207d6f3b213da36050c648d5a9ea80  ancestor of main: yes; commits outside main: 0
+signals-c7-build      769964d8e6f54eb0f640a9afff7c1174155d101d  ancestor of main: yes; commits outside main: 0
+signals-c7-rc         70f025a4af63f4ecf2d06921fbd77e61c9629a78  ancestor of main: yes; commits outside main: 0
+GitHub branches page (browser pane, signed in), filter "signals-c7": each row showed behind/ahead 6/0, 3/0, 2/0.
+Deleted by the row trash buttons (exact-name match), each row then read "Deleted". Container clock 10:13:55 UTC (12:13 SAST) after.
+ls-remote after: 12 heads, no signals-c7-*:
+animals-prep cape-town-public-proposal cape-town-station-rc earth-from-space-fixtures-rc earth-from-space-rc main
+signals-c1-assessment signals-c1-build signals-c13-assessment signals-c13-ui sun-isois-proto widths-preview-rc
+Local copies of the three branches removed from the container clone.
+Independent: GPT's post-merge check confirmed all three heads as ancestors of main and predicted 12 remaining.
