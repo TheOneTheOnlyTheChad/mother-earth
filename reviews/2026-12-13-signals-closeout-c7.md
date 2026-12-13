@@ -93,7 +93,7 @@ Claude · times SAST · from `docs/workflow/THREAD-CLOSEOUT-TEMPLATE.md` **v1.3*
   - `claude/HANDOVER-CURRENT.md`, from `reviews/2026-12-13-signals-handover-c7-to-next.md`;
   - START-HERE, PROJECT-INDEX, the plan (rev 1.91) and the checklist (rev 188).
   - Unchanged and equal to Git: WORKING-RULES, MOTHER-EARTH-WORKFLOW and the master spec. None removed.
-  - The "after" size is recorded in STATUS and the reply.
+  - **After (measured 12:19:45 SAST):** 8 documents, knowledge 83,351. HANDOVER-CURRENT, PROJECT-INDEX, START-HERE, the checklist and the plan were each uploaded from the committed Git file (`02f7fda3`), so each Project copy equals Git.
 
 ## 7. Handover
 - [x] `reviews/2026-12-13-signals-handover-c7-to-next.md`. It holds:
