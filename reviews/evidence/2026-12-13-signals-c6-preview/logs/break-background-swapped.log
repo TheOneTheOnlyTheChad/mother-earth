@@ -1,0 +1,9 @@
+BREAK applied (pattern found): background-swapped
+measured: largest dB difference float32 vs reviewed float64 5.65e-7
+measured: signals.html growth 2467 B; sources.html growth 2339 B; SOURCE.json 3473 B; files 6152 / 14656 / 5760 B
+measured: module 15879 B; first open 42447 B in 4 requests; 115 ms
+FAIL 3 readout at the 0S2 peak [213,213,"0.3137 mHz (period 53.14 min): after the earthquake 0.0699 nm/s², a week before 0.484 nm/s². Inside the ₀S₂ search band: enhanced peak consistent with ₀S₂ (peak 0.3137 mHz)."]
+FAIL 3 readout at the 2S1 peak [371,371,"0.4051 mHz (period 41.14 min): after the earthquake 0.0241 nm/s², a week before 0.0948 nm/s². Inside the ₂S₁ search band: not established by this test (peak 0.4051 mHz)."]
+FAIL 3 readout at the 1S2 peak [841,841,"0.6771 mHz (period 24.62 min): after the earthquake 0.0578 nm/s², a week before 0.179 nm/s². Inside the ₁S₂ search band: not established by this test (peak 0.6771 mHz)."]
+FAIL 3 readout at the 3S1 peak [1302,1302,"0.9439 mHz (period 17.66 min): after the earthquake 0.0311 nm/s², a week before 0.431 nm/s². Inside the ₃S₁ / ₁S₃ region (ambiguous) search band: enhanced peak consistent with ₃S₁ / ₁S₃ region (ambiguous) (peak 0.9439 mHz)."]
+signals-seismic-modes-ui: 98 passed, 4 failed

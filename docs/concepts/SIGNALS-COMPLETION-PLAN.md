@@ -1,7 +1,8 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 1.99, 13 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 2.00, 13 Dec 2026)
 
 Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
 
+- **Rev 2.00** (13 Dec, C6 branch preview on Chad's Approve line from `7f74e268`): GPT's spectra recheck (PASS) filed. View built on `signals-c6-build`: reviewed rows exactly, budgets met (first open 42,447 B, module 15,879 B), no audio, §6 and C5 untouched. C7's 0g/0h frozen as historical gates (T1). Next: GPT's preview review; the RC and release only on Chad's own Approve line.
 - **Rev 1.99** (13 Dec, C6 result review; records only): GPT's result review filed unchanged — PASS input integrity, A4, summary consistency; R1 met by copying the two existing full spectra (1,832 points, 0.1904–1.25 mHz, hashes equal) to the private Mac packet; A4 and environment wording corrected. Next: GPT's independent check of all seven rows; preview only on Chad's later go.
 - **Rev 1.98** (13 Dec, C6 real-data processing; records only): on Chad's Approve line at `fd14fc83`, ObsPy decode matched both assemblies, A4 no flags under the stated criteria, frozen test 5 of 7 bands consistent (₂S₁, ₁S₂ not established). Next: GPT's review of the result; preview only on Chad's later go. Assessment rev 2.1 status lines updated per GPT's carry.
 - **Rev 1.97** (13 Dec, C6 processing evidence; synthetic only): GPT PASS for acquisition, repair and assembly filed; provenance file; ObsPy 1.5.2 environment; assessment rev 2.1 (ObsPy taper 2.5 % per end); synthetic amplitude/units, detection and white-noise controls pass. Awaiting GPT's processing review and Chad's go for real-data processing; preview held.

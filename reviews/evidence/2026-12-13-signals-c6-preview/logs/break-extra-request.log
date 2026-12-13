@@ -1,0 +1,9 @@
+BREAK applied (pattern found): extra-request
+measured: largest dB difference float32 vs reviewed float64 5.65e-7
+measured: signals.html growth 2467 B; sources.html growth 2339 B; SOURCE.json 3473 B; files 6152 / 14656 / 5760 B
+FAIL 1d exactly the module and the three pinned files, once each; no §6 or C5 request {"mod":1,"a":{"sur-lhz-20110311T1200-modes-R1.json":2,"sur-lhz-20110311T1200-modes-spectra-f32-R1.bin":1,"sur-lhz-20110311T1200-acc-minmax-10min-R1.f32":1},"bytes":{"mod":15935,"sur-lhz-20110311T1200-modes-R1.json":6152,"sur-lhz-20110311T1200-modes-spectra-f32-R1.bin":14656,"sur-lhz-20110311T1200-acc-minmax-10min-R1.f32":5760},"aborted":0,"other":[]}
+measured: module 15935 B; first open 42503 B in 4 requests; 115 ms
+FAIL 1e four requests 
+FAIL 5b reopen: the three pinned files again, no module refetch {"mod":1,"a":{"sur-lhz-20110311T1200-modes-R1.json":4,"sur-lhz-20110311T1200-modes-spectra-f32-R1.bin":2,"sur-lhz-20110311T1200-acc-minmax-10min-R1.f32":2},"bytes":{"mod":15935,"sur-lhz-20110311T1200-modes-R1.json":6152,"sur-lhz-20110311T1200-modes-spectra-f32-R1.bin":14656,"sur-lhz-20110311T1200-acc-minmax-10min-R1.f32":5760},"aborted":0,"other":[]}
+FAIL 6a after §6 and C5: its own four requests only ["signals-seismic-modes.js","sur-lhz-20110311T1200-modes-R1.json","sur-lhz-20110311T1200-modes-R1.json","sur-lhz-20110311T1200-modes-spectra-f32-R1.bin","sur-lhz-20110311T1200-acc-minmax-10min-R1.f32"]
+signals-seismic-modes-ui: 98 passed, 4 failed

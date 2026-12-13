@@ -1,0 +1,6 @@
+BREAK applied (pattern found): retry-on-non-network-failure
+measured: largest dB difference float32 vs reviewed float64 5.65e-7
+measured: signals.html growth 2467 B; sources.html growth 2339 B; SOURCE.json 3473 B; files 6152 / 14656 / 5760 B
+measured: module 15868 B; first open 42436 B in 4 requests; 116 ms
+FAIL 7 404 results file {"state":"failed","why":"results file: HTTP 404","gen":2,"log":false,"sel":0,"tries":2,"reqs":6}
+signals-seismic-modes-ui: 101 passed, 1 failed

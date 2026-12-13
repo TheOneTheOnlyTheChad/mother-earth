@@ -351,6 +351,13 @@ addEventListener('pagehide',()=>{stop('when you left');g++;clear();busy=false;b.
       <p class="sg-status" id="sc-status" role="status" aria-live="polite">Not loaded. Nothing is fetched until you ask.</p>
     </div>
     <div class="sg-view" id="sc-view" hidden></div>
+<p class="sg-where" id="nm-intro"><b>Earth ringing:</b> after the magnitude 9.1 Tohoku earthquake (11 March 2011) the whole planet rang like a bell for days, with periods of 15–55 minutes. Recorded at Sutherland; not live; no sound.</p>
+<p class="sg-where" id="nm-schumann"><b>Not Schumann resonances:</b> normal modes are the solid Earth moving mechanically after an earthquake, near 0.3–1 mHz, fading over days to weeks, recorded by seismometers. <a href="#schumann">Schumann resonances (section 8)</a> are lightning-driven electromagnetic waves between ground and ionosphere, near 8 Hz, recorded by magnetic and electric sensors. Unrelated.</p>
+<div class="sg-load" id="nm-load">
+<button type="button" id="nm-open">Earth ringing for days after Tohoku 2011 (first use: 4 files, about 0.04 MB)</button>
+<p class="sg-status" id="nm-status" role="status" aria-live="polite">Not loaded. Nothing is fetched until you ask.</p>
+</div>
+    <div class="sg-view" id="nm-view" hidden></div>
     <p class="dim">Credit: EarthScope Consortium, Global Seismograph Network II (doi:10.7914/SN/II), via the NSF NGF data archive operated by EarthScope Consortium (NSF award 2435260); CC BY 4.0. Earthquake: USGS ComCat. Processing and pictures by Mother Earth. Stations SUR (Sutherland) and MBAR (Mbarara). <a href="sources.html#signals-seismic">Sources &amp; Details</a></p>
   </section>
   <section id="infrasound" class="sg-obs" aria-labelledby="si-h">
@@ -739,6 +746,17 @@ s.onload=()=>{if(k!==g)return;drop();if(!window.__sgSeismicCompare)return f(k,'i
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
 addEventListener('pagehide',()=>stop('Stopped when you left. Nothing was loaded; open it again to load.'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop('Stopped because the page was hidden. Nothing was loaded; open it again to load.')})})();</script>
+<script>(()=>{const b=document.getElementById('nm-open'),st=document.getElementById('nm-status'),L=b.textContent,T='it took longer than 20 seconds';let g=0,s=null,tm=0;
+const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
+const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load this view ('+w+'). Nothing is shown.'};
+const stop=m=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent=m};
+b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSeismicModes){window.__sgSeismicModes.open(t0);return}if(s)return;const k=++g;
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-seismic-modes.js?v=202612131930';s.integrity='sha384-BXwawvKMqw2Fu5a5IRRnQveVXWMNVtk12Om0l2cyral/rkOtjj0wTvCa+bALfL7e';
+tm=setTimeout(()=>f(k,T),Math.max(0,20000-(performance.now()-t0)));
+s.onload=()=>{if(k!==g)return;drop();if(!window.__sgSeismicModes)return f(k,'its code is not usable');if(performance.now()-t0>=20000)return f(k,T);g++;window.__sgSeismicModes.open(t0)};
+s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+addEventListener('pagehide',()=>stop('Stopped when you left; open it again to load.'));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop('Stopped because the page was hidden; open it again to load.')})})();</script>
 <script>(()=>{const b=document.getElementById('sx-open'),st=document.getElementById('sx-status'),L=b.textContent;let g=0,s=null,tm=0;
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the X-ray panel ('+w+'). Nothing is shown.'};

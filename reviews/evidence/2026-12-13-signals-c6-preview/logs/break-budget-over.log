@@ -1,0 +1,6 @@
+BREAK applied (pattern found): budget-over
+measured: largest dB difference float32 vs reviewed float64 5.65e-7
+measured: signals.html growth 2467 B; sources.html growth 2339 B; SOURCE.json 3473 B; files 6152 / 14656 / 5760 B
+measured: module 16084 B; first open 42652 B in 4 requests; 105 ms
+FAIL 1g module within 16,000 B 16084
+signals-seismic-modes-ui: 101 passed, 1 failed

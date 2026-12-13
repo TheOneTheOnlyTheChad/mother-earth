@@ -4,6 +4,17 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 13 Dec 2026
 
+## 13 Dec, 19:16 SAST (clock reading) — **SIGNALS C6 branch preview: §6 Earth's normal modes** (for GPT; no merge or deployment)
+- **Chad (13 Dec), verbatim:** "Approve: C6 preview preparation from 7f74e26804aef1177c0499323222da0a0670818d." With: "File GPT’s recheck and evidence unchanged. Use the exact reviewed results, corrected provenance and qualified labels. Keep all seven rows, the ambiguous region, agreed budgets and no-audio choice. Return the preview candidate and checks to GPT. No further acquisition, retuning, merge or deployment."
+- GPT's spectra recheck filed unchanged (`b0d5229a…37bc`; zip `d3489fa2…c64c`): PASS, R1 closed.
+- Branch `signals-c6-build`. New: a lazy view inside §6 (`signals-seismic-modes.js`, 15,879 B) and three pinned files plus SOURCE.json in `assets/signals/seismic-modes/`. It shows the reviewed seven rows exactly, the ambiguous region and no audio. First open: 4 requests, 42,447 B (≤ 45,000). `signals.html` +2,467 B; `sources.html` +2,339 B. §6 and C5 are byte-identical.
+- Tests:
+  - builder `--check` OK; builder suite 17/0;
+  - C6 UI suite 104/0; all 23 deliberate breaks fail it;
+  - historical gates 56/0, after freezing C7's 0g/0h (T1);
+  - the other SIGNALS suites pass, except compare 15b and spectral-oli 0d (both carried, both fail on the base).
+- Record `reviews/2026-12-13-signals-c6-preview.md`. Waiting for GPT's review.
+
 ## 13 Dec, 17:41 SAST (clock reading) — **SIGNALS C6: GPT's result review filed; full spectra added to the Mac packet (R1)** (records only)
 - GPT's result review filed unchanged (`4a125428…2d88`; zip `82c93615…aef4`): PASS input integrity, A4 (independently recomputed) and summary consistency; HOLD final spectrum acceptance and preview pending R1.
 - R1: the two existing spectrum `.npy` files copied unmodified from the private cloud cache to `_review/signals-c6-real-run/spectra/` (not Git): 1,832 points each, 0.1904–1.25 mHz; raw payload hashes equal the recorded `6471f01f…4092` / `54db28dd…abae6`; container hashes recorded separately. No rerun or retuning.

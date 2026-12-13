@@ -1,0 +1,7 @@
+BREAK applied (pattern found): ambiguous-as-3S1
+measured: largest dB difference float32 vs reviewed float64 5.65e-7
+measured: signals.html growth 2467 B; sources.html growth 2339 B; SOURCE.json 3473 B; files 6152 / 14656 / 5760 B
+measured: module 15920 B; first open 42488 B in 4 requests; 114 ms
+FAIL 2a seven rows with the reviewed values and labels [["₀S₂","football mode","0.3000–0.3184","0.3095 (53.9 min)","0.3137","16.8","17.2","enhanced peak consistent with ₀S₂"],["₂S₁","","0.3987–0.4108","0.4042 (41.2 min)","0.4051","11.9","5.0","not established by this test"],["₀S₃","","0.4616–0.4748","0.4685 (35.6 min)","0.4641","24.1","23.3","enhanced peak consistent with ₀S₃"],["₀S₄","","0.6310–0.6505","0.6468 (25.8 min)","0.6481","22.3","25.8","enha
+FAIL 2c wording: region label 
+signals-seismic-modes-ui: 102 passed, 2 failed

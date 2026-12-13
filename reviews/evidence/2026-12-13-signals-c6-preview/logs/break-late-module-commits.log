@@ -1,0 +1,6 @@
+BREAK applied (pattern found): late-module-commits
+measured: largest dB difference float32 vs reviewed float64 5.65e-7
+measured: signals.html growth 2467 B; sources.html growth 2339 B; SOURCE.json 3473 B; files 6152 / 14656 / 5760 B
+measured: module 15879 B; first open 42447 B in 4 requests; 135 ms
+FAIL 9b late module does nothing [{"state":"failed","why":"it took longer than 20 seconds","gen":2,"log":false,"sel":0,"tries":1,"reqs":3},{}]
+signals-seismic-modes-ui: 103 passed, 1 failed

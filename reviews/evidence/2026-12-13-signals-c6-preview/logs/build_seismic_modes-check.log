@@ -1,0 +1,26 @@
+{
+ "spectra": [
+  14656,
+  "7f42f33863913c8b4b7561be7a772f97fa33a2477e222825c5a7053de572cc36"
+ ],
+ "envelope": [
+  5760,
+  "596a64f5bde8e8ef6f7b73f4e9d1bcb377f253a9069b7519fce16d9eb99c221b"
+ ],
+ "json": [
+  6152,
+  "de3a4b4eb399ca5dc0c25d201221baf6a2456c38f46bf5b484a374abf9403f49"
+ ],
+ "source": [
+  3473,
+  "c5302d479f3a0f51a67fd6940d09fdf13d456e60555101ded3ee6f096ac2ec39"
+ ],
+ "float32_max_dB_change": 5.650769843157377e-07,
+ "envelope_spectrum_max_rel": 2.709686435532503e-15,
+ "envelope_range_nm_s2": [
+  -123.4822769165039,
+  129.67161560058594
+ ],
+ "passes": 5
+}
+OK --check

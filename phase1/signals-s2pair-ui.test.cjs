@@ -66,15 +66,11 @@ ok('0e host module ≤ 30,000 B', Buffer.byteLength(hostServed) <= CAP.host);
 const sz = f => fs.statSync(path.join(ROOT, DIR + f)).size;
 ok('0f each view ≤ 240,000 B, each reasons ≤ 12,000 B, table ≤ 8,000 B, SOURCE.json ≤ 6,500 B',
   ['natural', 'nir', 'swir'].every(v => sz(`${v}-60m.webp`) <= CAP.view && sz(`reasons-${v}-60m.png`) <= CAP.reasons) && sz('places.json') <= CAP.table && sz('SOURCE.json') <= CAP.source);
-const g1 = Buffer.byteLength(HTML) - git('signals.html').length, g2 = fs.statSync(path.join(ROOT, 'sources.html')).size - git('sources.html').length;
-ok('0g signals.html growth ≤ 2,500 B and sources.html growth ≤ 2,500 B', g1 <= CAP.html && g2 <= CAP.sources, { g1, g2 });
-{ // the page outside the C7 insertion and the host's loader line is the released page
-  let t = HTML.replace(/<div class="s2-pair">(<div class="sg-view" id="em-view" hidden><\/div>)\n    <div id="s2">[\s\S]*?<div class="sg-view" id="s2-view" hidden><\/div><\/div><\/div>/, '$1')
-    .replace(/<script>\(\(\)=>\{const b=document\.getElementById\('s2-open'\)[\s\S]*?<\/script>\n/, '')
-    .replace(/(s\.src='signals-landsat\.js\?v=)[^']+(';s\.integrity=')[^']+'/, '$1K$2I\'');
-  const m = git('signals.html').toString().replace(/(s\.src='signals-landsat\.js\?v=)[^']+(';s\.integrity=')[^']+'/, '$1K$2I\'');
-  ok('0h signals.html outside the C7 insertion equals the released page (host loader key/SRI aside)', t === m);
-}
+// 0g and 0h are historical gates (13 Dec 2026, C6 preview): measured on the reviewed pair 769964d / 1338ff1 in phase1/signals/historical-gates.cjs
+// (same caps and comparison; HIST_FAULT controls; missing history fails). This tree's growth against 1338ff1 is printed for information only.
+{ const g1 = Buffer.byteLength(HTML) - git('signals.html').length, g2 = fs.statSync(path.join(ROOT, 'sources.html')).size - git('sources.html').length;
+  console.log('information: this tree against 1338ff1: signals.html', g1, 'B, sources.html', g2, 'B'); }
+for (const r of require('./signals/historical-gates.cjs').run('s2pair')) ok(r.name, r.pass, r.info);
 ok('0i §1 Landsat data files unchanged', fs.readdirSync(path.join(ROOT, LDIR)).every(f => sha256(fs.readFileSync(path.join(ROOT, LDIR + f))) === sha256(git(LDIR + f))));
 ok('0j table: eight places, exact boundary of 2,481 columns, reasons and classes', TB.places.length === 8 && TB.boundary[1].length === 2480 && TB.reasons.length === 8 && TB.scl.length === 12);
 

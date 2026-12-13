@@ -1,0 +1,8 @@
+BREAK applied (pattern found): fail-as-absent
+measured: largest dB difference float32 vs reviewed float64 5.65e-7
+measured: signals.html growth 2467 B; sources.html growth 2339 B; SOURCE.json 3473 B; files 6152 / 14656 / 5760 B
+measured: module 15927 B; first open 42495 B in 4 requests; 126 ms
+FAIL 2a seven rows with the reviewed values and labels [["₀S₂","football mode","0.3000–0.3184","0.3095 (53.9 min)","0.3137","16.8","17.2","enhanced peak consistent with ₀S₂"],["₂S₁","","0.3987–0.4108","0.4042 (41.2 min)","0.4051","11.9","5.0","absent"],["₀S₃","","0.4616–0.4748","0.4685 (35.6 min)","0.4641","24.1","23.3","enhanced peak consistent with ₀S₃"],["₀S₄","","0.6310–0.6505","0.6468 (25.8 min)","0.6481","22.3","25.8","enhanced peak consistent w
+FAIL 3 readout at the 2S1 peak [371,371,"0.4051 mHz (period 41.14 min): after the earthquake 0.0948 nm/s², a week before 0.0241 nm/s². Inside the ₂S₁ search band: absent (peak 0.4051 mHz)."]
+FAIL 3 readout at the 1S2 peak [841,841,"0.6771 mHz (period 24.62 min): after the earthquake 0.179 nm/s², a week before 0.0578 nm/s². Inside the ₁S₂ search band: absent (peak 0.6771 mHz)."]
+signals-seismic-modes-ui: 99 passed, 3 failed
