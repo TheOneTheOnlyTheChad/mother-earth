@@ -1,7 +1,8 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 1.79, 12 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 1.80, 13 Dec 2026)
 
 Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
 
+- **Rev 1.80** (13 Dec, C7 assessment rev 2 for GPT's focused recheck; docs only): GPT's review of rev 1 (`948cd712`, REVISE R1–R5) filed unchanged; rev 2 adds the verbatim footprint response and runnable scripts, tile-average time scopes, PB05.11 edge relevance with DETFOO/QUALIT guards, one source-selection map and pinned 20→60 m aggregation, half-open geometry, a registration diagnostic and detail-window contract, a read-only host event bridge and one-deadline loading contract, and the complete 44-file CDSE list (206,343,057 B, ESA SHA3-256 chain) with a staged pilot run by Chad; D6 deferred. Nothing downloaded; no account, contact, build, merge or deployment; C1 and C5 unchanged.
 - **Rev 1.79** (12 Dec, C7 assessment rev 1 for GPT's review; docs only): on Chad's go, C7 (§1 Sentinel-2 pairing) assessed on branch `signals-c7-assessment` from main `1338ff1e`: `docs/concepts/SIGNALS-C7-SENTINEL2-PAIRING-ASSESSMENT.md` rev 1 with evidence `reviews/evidence/2026-12-12-signals-c7-assessment/`. Sentinel-2C L2A 34HBH, two products of one datatake (both needed); sensed ≈ 08:50 UTC, about 14 min after Landsat (corrects §1's datatake-time note); no thermal band; recommended route CDSE official files (free account, Chad's decision), Set A 205,098,672 B, optional 10 m Set B 276,145,853 B; decisions D1–D10. Nothing downloaded, no account, contact, build, merge or deployment; Sentinel-1 separate later. C1 protected and unchanged; C5 pins in force.
 - **Rev 1.78** (12 Dec, C5 released and closed out): on Chad's Approve line after GPT's final RC PASS, merge `d3f35f3` of RC head `f09ecfd8` (served candidate `f5aa961a`), Pages #1417; live manifest then pinned verifier 178/178 with manifest_ok; focused live checks passed. In force: C5 178-path manifest `11f49599…e836`, verifier `ecb69b0a…55c0`. Release record `reviews/2026-12-12-signals-c5-release-record.md`; close-out `reviews/2026-12-12-signals-closeout-c5.md`. Current-state lines updated (§1, §2 C5, §3 phase 3, §9 C5). No next item started.
 - **Rev 1.77** (12 Dec, C5 release candidate; no merge, no deployment): GPT's preview r1 recheck PASS filed unchanged; Chad accepted P1 (module ≤ 18,000 B; first use ≤ 78,800 B in 4 retained). RC `signals-c5-rc`, served candidate `f5aa961a` (the passed head): REGISTER MBAR entry and Sutherland access note, clean-export manifest (178 paths, `11f49599…e836`), pinned verifier (`ecb69b0a…55c0`), release record prepared. Record `reviews/2026-12-12-signals-c5-rc.md`. Next: GPT's final RC review, then Chad's Approve line.
@@ -225,7 +226,7 @@ Each item lists:
   - the processing window is stated;
   - no prediction claims.
 
-### C7. §1 Sentinel-2 pairing; radar or microwave: **A** (**assessment rev 1 for GPT's review, 12 Dec**: `docs/concepts/SIGNALS-C7-SENTINEL2-PAIRING-ASSESSMENT.md`; acquisition only on Chad's separate go)
+### C7. §1 Sentinel-2 pairing; radar or microwave: **A** (**assessment rev 2 for GPT's focused recheck, 13 Dec**: `docs/concepts/SIGNALS-C7-SENTINEL2-PAIRING-ASSESSMENT.md`; acquisition only on Chad's separate go)
 - **Experience:**
   - a second instrument over the same Cape Town morning (finer visible/near-infrared bands, no thermal);
   - later, an actively transmitted microwave (radar) view, which the spec says to explain as "actively transmitted".

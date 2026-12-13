@@ -1,318 +1,488 @@
 # SIGNALS C7 (§1 Sentinel-2 pairing): assessment and bounded proposal
 
-**Rev 1, 12 Dec 2026** · Claude · **docs only, for GPT's review.** Branch `signals-c7-assessment` from main `1338ff1e139abcaa6012f064d7ec4832daeb1cc9`. **Nothing was downloaded:** no image band, no product, no account, no provider contact, no build, no merge, no deployment. Only catalogue responses, STAC items, tile/product/datastrip metadata XML and HEAD sizes were read (§1). Sentinel-1 radar is **out of scope** (a separate later step). C1 stays protected and unchanged; the C5 release pins are untouched.
+**Rev 2, 13 Dec 2026** · Claude · **docs only, for GPT's focused recheck.** Branch `signals-c7-assessment` from main `1338ff1e139abcaa6012f064d7ec4832daeb1cc9`; rev 1 was `948cd712`. **Nothing was downloaded:** no image band, no mask, no product, no range read of imagery, no account, no sign-in, no provider contact, no build, no merge, no deployment. Only catalogue, STAC, Nodes listings, metadata XML (tile, product, datastrip, `manifest.safe`) and HEAD sizes were read (§1). Sentinel-1 radar stays a separate later step. C1 stays protected and unchanged; the C5 release pins (178 paths, `11f49599…e836`; verifier `ecb69b0a…55c0`) are untouched.
 
 **Chad's go (12 Dec 2026, his own words):** "Go ahead with C7's bounded docs-only Sentinel-2 assessment, on its own branch from main `1338ff1e139abcaa6012f064d7ec4832daeb1cc9`. Assess pairing the existing Cape Town Landsat example with the Sentinel-2 acquisition noted in §1's assessment. […] Read documentation and metadata as needed, but no imagery downloads, account creation, provider contact, build, merge or deployment yet. Acquisition needs my separate go."
 
+**GPT's review of rev 1 (`948cd712`):**
+- Filed unchanged as `reviews/2026-12-12-signals-c7-assessment-review-gpt.md`: 13,090 B, sha256 `56282ea9211c075d4ac0ce249e9e8b5acf0e3a747b0d428d0fb6279e329ebc30`, equal to the original in GPT's folder.
+- Its evidence zip is filed unchanged in `reviews/evidence/2026-12-12-signals-c7-assessment-review-gpt/`: 29,774 B, sha256 `7e0f7e5e3f64d0b7a17ecb320259351f182d52d55cd795f83b868101875c32c1`. Its internal SHA256SUMS pass (9/9).
+- **Verdict: REVISE (R1–R5) before D1–D10 or acquisition are frozen.** Direction supported: the two-instrument experience, the ≈ 14-minute timing correction, B8A, the explicit missing thermal band and native-grid display.
+
+**Chad relayed (13 Dec):** "please file its review/evidence unchanged and address R1–R5 … Return rev 2 for focused recheck. Account setup, imagery downloads and build remain pending Chad's separate go. Keep C1 and C5 unchanged."
+
+## Response to GPT's review (R1–R5)
+
+| Item | Where | What changed |
+|---|---|---|
+| R1 auditable coverage/time | §1, §2.2–§2.4, §13 | **Coverage evidence:** the verbatim CDSE OData footprint response (byte-identical, sha256 `dad579c6…18df`) is retained, with **runnable scripts** (`c7_geometry.py`, `c7_acquisition.py`) and their outputs, plus raw-response hashes for every listing and STAC read. Coverage is now called **catalogue-footprint coverage**, conditional on masks. **Time:** SENSING_TIME is the **tile average** (PSD, as GPT read it); no crop-pixel bounds are claimed. **Cross-reference:** a dated note in §1's record points here |
+| R2 PB05.11 edges, masks, mosaic, aggregation | §3.3–§3.5, §5 | **Edge artefact:** the ESA S2 Products page was read in full and its relevance assessed (no swath edge crosses this tile, by footprint). Still adopted: per-band **MSK_DETFOO**, MSK_QUALIT, all-band validity and a one-cell guard at each product's nodata edge. **One source-selection map** for the whole band stack and its SCL, with nodata kept distinct from invalid. **Overlap:** comparison with a hold rule. **Aggregation:** the 20→60 m order is pinned, with the readout semantics and fixtures |
+| R3 geometry, registration, detail window | §3.6, §6.4, §9 | Windows are **half-open** with pyproj-converted extents. "No resampling" is qualified honestly. A full **phase-correlation diagnostic** contract, including "inconclusive". **Detail window:** 84 × 84 Landsat pixels (2,520 m) on the Landsat grid, with the 253 × 253 Sentinel-2 cells that intersect it, exact edges and display scale. D6 stays optional |
+| R4 bridge, transitions, loading | §7 | A read-only **event bridge** from `signals-landsat.js` (a host edit, with new SRI). Thermal → optical fallback with a return policy. Host/loading/failure/leave states. **One 20 s absolute deadline** per attempt through module, bodies, hashes, schema, decode and reveal. Retry allowance, memory caps, generations, an atomic commit, pinned assets and request inventories |
+| R5 acquisition and fair comparison | §4, §5 | Complete **44-file list** with exact node URLs, sizes, ceilings and provider checksums (manifest SHA3-256 chain): **206,343,057 B**. The pilot is a required file, not an extra. Quotas read. A separately approved **setup and pilot stage** where Chad signs in and runs the fetch script himself (no credentials ever reach Claude), stopping on failure. Write-ahead and outcome checkpoints, batches, Mac SHA3 verification. **Fair route comparison:** whole-crop windowed COGs are not smaller (estimate); for the inset they are far smaller, so D6 is deferred with the windowed route preferred if chosen |
+
 ## 0. Bottom line
 
-- **The pairing is feasible and the acquisition is the one §1 noted:** Sentinel-2C MSI, Level-2A, MGRS tile **34HBH**, datatake `GS2C_20251125T082311_006383_N05.11` (relative orbit 121, absolute orbit 6383), processing baseline **05.11**, 25 Nov 2025.
-- **Correction to §1's note (§3.4 there):** 08:23:11 UTC is the **datatake start** (13 min before Landsat), and 08:37:24 is only the start of the northern datastrip. **Sentinel-2C imaged Cape Town at about 08:50 UTC:** the two granules' sensing times are 08:50:01.797 and 08:50:08.401 UTC, and the southern datastrip runs 08:50:01.738–08:50:19.777. That is **about 14 minutes after** Landsat 9's scene-centre time (08:35:57.99): 14 min 3.8 s to 14 min 21.8 s, depending on the pixel (§2.3).
-- **Coverage needs both L2A products.** The tile is split along a datastrip boundary. Of the §1 crop (3,383.96 km²), 56.80 % is in the northern product only, 14.84 % in the southern product only, and 28.36 % in both; **0 % is missing** (§2.2). Cape Point and False Bay's south need the southern product.
-- **No thermal band.** MSI measures reflected sunlight only (443–2190 nm). There is **no Sentinel-2 counterpart of the Landsat thermal view**, and the page says so; B10 (1375 nm, cirrus) is short-wave infrared, not thermal, and isn't in L2A.
-- **Same map projection, different grids.** Both are UTM zone 34 on WGS84 (Landsat writes it as EPSG:32634 with negative northings, Sentinel-2 as EPSG:32734). The Landsat crop's edges fall **5 m** off the 10 m Sentinel-2 grid in x and y, and the Landsat 60 m display grid is **15 m (x) and 45 m (y)** off Sentinel-2's own 60 m grid. Proposal: **no resampling**; each instrument stays on its own native grid, placed by its exact UTM edges (§5).
-- **Best acquisition (recommended): the official ESA files from the Copernicus Data Space Ecosystem (CDSE)**, 20 m bands only, both granules: **205,098,672 B (≈ 205 MB)**, every file checkable against a SHA3-256 that CDSE's STAC publishes. Optional 10 m detail window: **+276,145,853 B**. **CDSE downloads need a free CDSE account**, which is Chad's (D1, D2).
-- **Rights:** free, full and open under the EU legal notice; because Mother Earth modifies the data, the notice is **"Contains modified Copernicus Sentinel data 2025"** (§4).
-- **Comparison experience:** an instrument switch inside §1 (Landsat 9 ↔ Sentinel-2C) on the same three optical views, a thermal slot that states "no Sentinel-2 thermal band", an explicit time line ("about 14 minutes later"), SCL-based exclusion with reasons, and an optional 10 m detail window (§6). The module would be lazy and loaded only when the switch is first used. Budgets in §8 are **estimates**, to be measured at preview.
+- **The pairing is feasible.** The acquisition is the one §1 noted: Sentinel-2C MSI, Level-2A, tile **34HBH**, datatake `GS2C_20251125T082311_006383_N05.11` (relative orbit 121, absolute orbit 6383), baseline **05.11**, 25 Nov 2025. The pass is split into **two L2A products** (two datastrips), and the crop needs both.
+- **Time:** Sentinel-2C saw the area **at about 08:50 UTC, about 14 minutes after** Landsat 9's scene-centre time (08:35:57.99). The two tile-average sensing times are 14 min 3.8 s and 14 min 10.4 s later. They are averages; exact crop-pixel times aren't established and aren't claimed (§2.3). The 08:23:11 in §1 is the datatake start, not Cape Town.
+- **No thermal band** on Sentinel-2. The thermal slot is explained, and the comparison falls back to an optical view (§7.3).
+- **Validity:** per-band detector footprints, the quality masks, all-band validity and one source per cell. The PB05.11 swath-edge artefact is **not expected** here (no swath edge crosses the tile), but the guards are applied anyway (§3.3).
+- **Acquisition (for Chad's separate go): 44 ESA original files, 206,343,057 B** (largest 25,876,205 B), every one checkable against ESA's own SHA3-256 values.
+- **Route and account:** the route is the Copernicus Data Space Ecosystem, which **needs a free account Chad holds**. Chad runs the fetch script himself, so his credentials never reach Claude. The **pilot is a required file** (§5).
+- **Detail window (D6):** recommended **deferred**. If chosen later, a windowed read is about 2–8 MB (estimate) against 276 MB of full ESA files.
 
 ## 1. What was done, by evidence level
 
-| Level | Done (12 Dec 2026, 18:40–18:50 UTC = 20:40–20:50 SAST, clock readings in the pane) |
+| Level | Done |
 |---|---|
-| Documentation read in full | CDSE Terms and Conditions (dataspace.copernicus.eu/terms-and-conditions); the EU Legal Notice on the use of Copernicus Sentinel Data, HTML copy at ads.atmosphere.copernicus.eu/licences/ec-sentinel (the PDF at sentinels.copernicus.eu could not be text-read in the pane); CDSE OData documentation, "Product Download" and "Nodes" sections; AWS Registry of Open Data page `sentinel-2-l2a-cogs` |
-| Documentation seen only as search snippets (discovery, **not** relied on for decisions) | ESA L2A algorithms page (BOA_ADD_OFFSET; the value itself was read from the product metadata); ESA GRI page; USGS Collection 2 GCP pages and Rengarajan et al. on Landsat–Sentinel-2 co-registration; Sentinel-2 L1C Data Quality Reports (PDF, not read) |
-| Responses read | CDSE OData catalogue (all four products for 34HBH on 25 Nov 2025, with attributes, footprints, MD5 and BLAKE3); CDSE STAC `sentinel-2-l2a` items (asset hrefs, sizes, `file:checksum`, auth schemes); Earth Search `sentinel-2-c1-l2a` items; Planetary Computer `sentinel-2-l2a` items; HEAD on Planetary Computer files (sizes only) |
-| Metadata read (XML, not imagery) | Tile metadata (`MTD_TL.xml` via Earth Search) for both granules: sensing time, CRS, grid; product metadata (`MTD_MSIL2A.xml` via Earth Search) for the northern product: spectral information, BOA offset, quantification, SCL classes, special values, quality checks; datastrip metadata (`MTD_DS.xml` via Planetary Computer) for both: sensing start/stop and the `Image_Refining` flag |
-| Bytes of imagery | **None.** A HEAD to a CDSE file node returned 405 and no data |
-| Computed (Claude Science, Mac VM, pyproj 3.7.1 / shapely 2.1.2) | Crop coverage by each product footprint; grid offsets and windows; time differences; acquisition totals; centre frequencies (§13) |
+| Read in full (12–13 Dec) | CDSE Terms and Conditions; the EU Legal Notice (HTML copy on ADS); CDSE OData documentation ("Product Download", "Nodes"); **CDSE Quotas page** (13 Dec); **ESA S2 Products page** (the sections "Datastrip overlap", "Valid pixels", "Isolated no data pixels", "Gradient crosstalk", "Artefacts at the edge of the swath due to L2A NoData mask", and the L2A resolutions, 13 Dec); AWS Registry `sentinel-2-l2a-cogs` |
+| Relied on as **GPT's reading, relayed by Chad** | ESA PSD v15.0 §3.13.3.1, that L2A tile SENSING_TIME is the tile's average sensing time (I couldn't text-read the PDF in the pane); the CDSE Token page (10-minute access tokens) |
+| Responses read, with raw-response sha256 retained | CDSE OData catalogue (footprints, **verbatim file kept**); CDSE STAC items; CDSE **Nodes listings** of both products (root, granule, QI_DATA, R10m, R20m, R60m: 12 listings); Earth Search and Planetary Computer STAC (rev 1); Planetary Computer HEAD sizes (rev 1) |
+| Metadata read | `MTD_TL.xml` ×2 and `MTD_MSIL2A.xml` (north) via Earth Search (rev 1); `MTD_DS.xml` ×2 via Planetary Computer (rev 1); **`manifest.safe` ×2** via Planetary Computer (rev 2, for the per-file SHA3-256 values) |
+| Imagery bytes | **None** |
+| Computed | `c7_geometry.py` and `c7_acquisition.py` (rev 2, Claude Science, cloud kernel: pyproj 3.8.0, shapely 2.2.0; their outputs are retained); the rev 1 cells (Mac VM) are kept in `computations.txt` |
 
 ## 2. The acquisition
 
-### 2.1 Identity (CDSE OData catalogue and STAC, read 12 Dec 18:40:57 UTC)
+### 2.1 Identity
 
-| | Northern product | Southern product |
+| | Northern product (N) | Southern product (S) |
 |---|---|---|
 | Name | `S2C_MSIL2A_20251125T082311_N0511_R121_T34HBH_20251125T140511.SAFE` | `S2C_MSIL2A_20251125T082311_N0511_R121_T34HBH_20251125T123314.SAFE` |
 | CDSE Id | `44324433-6a00-4ec1-9f2c-3cf1a400706f` | `240a0f84-9a4d-4ab4-9176-c0913298690d` |
-| Size (whole product) | 869,003,017 B, MD5 `59958e5a…3f72f` | 303,956,640 B, MD5 `1eecc071…2cefa4` |
-| Datastrip | `…_DS_2CPS_20251125T140511_S20251125T083724_N05.11` | `…_DS_2CPS_20251125T123314_S20251125T085001_N05.11` |
-| Datastrip sensing (MTD_DS) | 08:37:24.106 → 08:50:08.953 UTC | 08:50:01.738 → 08:50:19.777 UTC |
-| Granule SENSING_TIME (MTD_TL) | 08:50:01.797118 UTC | 08:50:08.400698 UTC |
-| Cloud cover (product) | 0.02841 % | 0.03302 % |
-| No-data share of the **tile** (STAC) | 14.65 % | 67.64 % |
-| Geometric refinement (MTD_DS) | `Image_Refining flag="REFINED"` | `REFINED` |
-| Quality checks (MTD_MSIL2A) | all six PASSED (format, general, geometric, L2A, radiometric, sensor) | not read (product metadata read for the north only) |
-| Mean sun (MTD_TL) | zenith 26.34°, azimuth 66.91° (elevation 63.66°) | same |
-| Product DOI | `10.5270/S2_-znk9xsj` (L2A) | same |
+| Whole product | 869,003,017 B, MD5 `59958e5a…3f72f` | 303,956,640 B, MD5 `1eecc071…2cefa4` |
+| Granule folder | `L2A_T34HBH_A006383_20251125T083724` | `L2A_T34HBH_A006383_20251125T085001` |
+| Datastrip span (MTD_DS) | 08:37:24.106 → 08:50:08.953 UTC | 08:50:01.738 → 08:50:19.777 UTC |
+| Tile-average sensing time (MTD_TL SENSING_TIME) | 08:50:01.797118 UTC | 08:50:08.400698 UTC |
+| Cloud (product) / tile no-data (STAC) | 0.02841 % / 14.65 % | 0.03302 % / 67.64 % |
+| Geometric refinement (MTD_DS) | `REFINED` | `REFINED` |
+| Quality checks (MTD_MSIL2A) | six PASSED | read at acquisition |
+| `MTD_MSIL2A.xml` / `manifest.safe` sizes (Nodes) | 60,887 / 71,023 B | 59,543 / 69,870 B |
 
-- Both products come from one datatake (`GS2C_20251125T082311_006383_N05.11`). They are **the same overpass split by ground processing into two datastrips**, not two observations.
-- The matching L1C products exist (`…115932.SAFE`, `…115826.SAFE`) but aren't proposed.
+- Rev 1 estimated the product XMLs at 60,861 / 59,517 B (Earth Search copies). The ESA files are 60,887 / 59,543 B, matching GPT's reads and the Nodes listings.
 
-### 2.2 Coverage of the §1 crop (computed)
+### 2.2 Catalogue-footprint coverage of the §1 crop (R1)
 
-- The §1 crop is the pinned Landsat rectangle (x 250035…299595, y −3807585…−3739305 in EPSG:32634), which is the **same** rectangle at y 6192415…6260695 in EPSG:32734 (only the false northing differs).
-- Product footprints from the catalogue, projected to EPSG:32734:
-  - **north only 56.797 %**, **south only 14.843 %**, **both 28.360 %**, **neither 0.000 %** of 3,383.96 km².
-- The boundary is a jagged datastrip edge running from about 34.0° S in the west to 34.2–34.35° S in the east, so it crosses the peninsula and False Bay.
-- **Mosaic rule (proposed, D5):** use the northern product where its pixel is valid, else the southern. In the 28.36 % overlap, compare both and **report** any difference (identical values are expected from the same datatake, but that is a check, not an assumption).
+- **Crop:** the §1 rectangle in EPSG:32634 (x 250035…299595, y −3807585…−3739305), **converted with pyproj** to EPSG:32734: x 250035…299595, y 6192415…6260695. The false northing came out at exactly 10,000,000 m on both edges.
+- **Footprints** are the CDSE OData `GeoFootprint` polygons. The response is kept **verbatim** (`r2/cdse-odata-l2a-footprints.json`, 4,983 B, sha256 `dad579c6e8f3da5cf68f4b0baad089c95ac72aa86408030188ebc4047e2618df`, byte-identical to the response's in-page hash). `c7_geometry.py` asserts that hash before computing.
+- **Coverage by footprint (% of 3,383.9568 km²):**
+  - north only 56.797;
+  - south only 14.843;
+  - both 28.360 (959.696 km², y 6197621…6226957);
+  - neither 0.000.
+- **What this is not:** footprints are catalogue polygons, simplified at their vertices; both reach 15.6 m and 20.7 m beyond the tile's west edge. They don't prove a hole-free or quality-valid image. **Valid-pixel coverage of the crop is unknown until the bands and masks are acquired** (§3.3, §9).
 
-### 2.3 Time and time difference
+### 2.3 Time: what each timestamp means (R1)
 
-- Landsat 9: one scene-centre time, **08:35:57.99 UTC** (§1 §5.4). No per-pixel Landsat time.
-- Sentinel-2C over the crop:
-  - The granule times are 14 min 3.807 s and 14 min 10.411 s after Landsat; the southern datastrip ends 14 min 21.787 s after.
-  - At a ground speed of about 6.64 km/s (circular orbit at 786 km; my calculation), the crop's 68.28 km north–south extent takes about **10.3 s** to sweep.
-  - **Statement for the page:** "Sentinel-2C passed about 14 minutes later (≈ 08:50 UTC, 10:50 SAST), on the same morning." The exact per-pixel time would need the datastrip's line-time model (24 MB MTD_DS); **not proposed** (D7).
-- **Not the same moment:** clouds, shadows, waves, boats and sun glint can differ. The sun moved too: Sentinel-2's tile mean is 63.66° elevation and 66.91° azimuth, against Landsat's 60.8° and 69.5° (§1 §3.2). Different viewing geometries mean surfaces that reflect differently with angle will look different.
+| Timestamp | Value (UTC) | Scope |
+|---|---|---|
+| Datatake start (`ContentDate`, product name) | 08:23:11.025 | Start of the whole datatake, far north of Cape Town. **Not** the Cape Town time (§1 §3.4's wording) |
+| N datastrip span | 08:37:24.106–08:50:08.953 | The whole northern processing unit, most of it outside the crop |
+| S datastrip span | 08:50:01.738–08:50:19.777 | The whole southern unit; it extends south of the tile |
+| N tile SENSING_TIME | 08:50:01.797 | **Average** sensing time of the product's part of the tile (PSD, GPT's reading) |
+| S tile SENSING_TIME | 08:50:08.401 | Same, for the southern part |
+| Landsat 9 scene centre | 08:35:57.99 | One time for the scene (§1 §5.4) |
 
-### 2.4 The two §1 corrections recorded here (not edited in §1)
+- **Differences from Landsat's scene centre, tile averages only:** 14 min 3.807 s (N) and 14 min 10.411 s (S).
+- These are **not** bounds on crop-pixel times. Exact crop timing would need the line and detector timing model (MTD_DS, 24 MB for N), which **isn't proposed** (D7).
+- **Page wording (D7):** "Sentinel-2C passed about 14 minutes later (about 08:50 UTC, 10:50 SAST), on the same morning". Sources lists the tile-average times, with that label.
+- **Cross-reference (R1):** §1's record (`SIGNALS-SECTION1-ASSESSMENT-AND-PROPOSAL.md` §3.4) now carries a dated note pointing here. Its original wording is kept.
 
-- The §1 assessment §3.4 gives "datatake 25 Nov 2025 08:23:11 UTC (datastrip sensing start 08:37:24 UTC)". Both are true identifiers but **neither is when Cape Town was imaged**. C7's records use §2.3.
-- §1 §3.4 says "the tile is split across two products". That's confirmed, and both are needed (§2.2).
+## 3. Bands, validity, processing
 
-## 3. Bands, resolution, processing
+### 3.1 Bands (S2C values from the product's `Spectral_Information`; MIN/MAX are the product's band limits, not FWHM)
 
-### 3.1 Bands proposed (Sentinel-2C values from the product's own `Spectral_Information`; MIN/MAX are the product's band limits, not FWHM)
-
-| View role | Sentinel-2C band | Native | MIN–MAX (nm) | Centre (nm) | Centre frequency | Landsat 9 counterpart (§1, NASA range) |
+| View role | S2C band | Native | MIN–MAX (nm) | Centre (nm) | Centre freq. | Landsat 9 (§1, NASA range) |
 |---|---|---|---|---|---|---|
-| Blue | B02 | 10 m | 436–543 | 489.0 | 613.1 THz | B2 450–510 |
-| Green | B03 | 10 m | 522–599 | 560.6 | 534.8 THz | B3 530–590 |
-| Red | B04 | 10 m | 630–703 | 666.5 | 449.8 THz | B4 640–670 |
-| Near infrared (narrow) | **B8A** | 20 m | 834–898 | 865.6 | 346.3 THz | B5 850–880 |
+| Blue | B02 | 10 m (used as ESA's 20 m version) | 436–543 | 489.0 | 613.1 THz | B2 450–510 |
+| Green | B03 | 10 m (20 m version) | 522–599 | 560.6 | 534.8 THz | B3 530–590 |
+| Red | B04 | 10 m (20 m version) | 630–703 | 666.5 | 449.8 THz | B4 640–670 |
+| Narrow NIR | **B8A** | 20 m | 834–898 | 865.6 | 346.3 THz | B5 850–880 |
 | SWIR 1 | B11 | 20 m | 1540–1679 | 1612.0 | 186.0 THz | B6 1570–1650 |
 | SWIR 2 | B12 | 20 m | 2066–2312 | 2191.3 | 136.8 THz | B7 2110–2290 |
-| Thermal | **none** | | | | | B10 (TIRS-2, 10.6–11.19 µm) |
+| Thermal | **none** | | | | | B10 10.6–11.19 µm |
 
-- **B8A, not B08, for the near-infrared view:** B8A (834–898 nm) matches OLI band 5 far more closely than broad B08 (761–923 nm). B08 is 10 m but is listed for the detail window only (D6).
-- **Honest labels:** every Sentinel-2 view names its MSI bands and ranges. It never borrows Landsat's band numbers or claims the two are identical. Bands differ in width and response, so equal colours mean similar, not the same, reflectance.
-- Frequencies: c/λ in vacuum (§13), as §1 did.
+- **B02–B04 come from ESA's 20 m folder.** The S2 Products page says L2A outputs are "resampled at different spatial resolutions"; the method isn't stated there. They are used as ESA delivers them, and the page says so.
+- B8A is chosen over broad B08 (§1 of rev 1, supported by GPT).
+- **Band 12 gradient crosstalk:** the S2 Products page describes a parasitic B12 signal of about 10 digital counts near contrasted edges, typically coastlines, and says it isn't corrected. That is a stated limit of the SWIR view on this coastal scene.
 
-### 3.2 Scaling, offset, fill, saturation (from `MTD_MSIL2A.xml`)
+### 3.2 Scaling, offset, fill, saturation
 
-- `BOA_QUANTIFICATION_VALUE` 10000; `BOA_ADD_OFFSET` **−1000 for every band**. Reflectance = (DN − 1000) / 10000. Negative surface reflectance is encodable (dark water).
-- Special values: DN **0 = NODATA**, DN **65535 = SATURATED**.
-- Earth Search's COG STAC states the same as `scale 0.0001, offset −0.1`. The offset must be applied **once** (a builder break control, §9).
+- Reflectance = (DN + BOA_ADD_OFFSET) / BOA_QUANTIFICATION_VALUE = (DN − 1000) / 10000, read from each product's own `MTD_MSIL2A.xml` at build. The offset is applied once.
+- DN 0 = NODATA, 65535 = SATURATED.
+- **Pixels set to 1 DN:** the S2 Products page sets reflectance to 1 DN for SZA > 89.9°. That is irrelevant here (sun zenith 26.3°), and checked anyway.
 
-### 3.3 Scene Classification Layer (SCL) and the quality policy
+### 3.3 Validity per 20 m cell, per product (R2)
 
-- SCL classes from the product: 0 NODATA, 1 SATURATED_DEFECTIVE, 2 CAST_SHADOW, 3 CLOUD_SHADOW, 4 VEGETATION, 5 NOT_VEGETATED, 6 WATER, 7 UNCLASSIFIED, 8 CLOUD_MEDIUM_PROBA, 9 CLOUD_HIGH_PROBA, 10 THIN_CIRRUS, 11 SNOW_ICE.
-- **SCL is a classification by Sen2Cor, not a per-band quality mask.** It can confuse bright surfaces with cloud and dark surfaces with shadow. The page says "classified as", not "is".
-- **Proposed policy (D4), mirroring §1:**
-  - **excluded (transparent) by default:** 0, 1, 3, 8, 9, 10, 11, plus any DN 0 or 65535 in a band the view uses;
-  - **visible but marked in the reasons picture:** 2 (cast shadow) and 7 (unclassified);
-  - **60 m aggregation is conservative:** a cell is excluded if any of its 3 × 3 20 m pixels is excluded (as §1's any-of-four rule).
-- The tile-level SCL shares (STAC, whole tile, not the crop) are tiny: cloud 0.03 %, cloud shadow 0.006 %. **The crop's own shares are measured only after acquisition.**
+**The PB05.11 artefact.** The S2 Products page (read in full, 13 Dec) describes "Artefacts at the edge of the swath due to L2A NoData mask":
+- the L2A nodata mask is common to all bands at 20 m;
+- in rare cases, artificially created pixels with very low reflectance appear "at the edge of the swath", in 10 m bands and in their 20 m and 60 m downsampled versions;
+- it was corrected in PB05.13 (21 Sep 2026);
+- for older products the page recommends per-band `MSK_DETFOO` to keep only acquired pixels.
 
-### 3.4 Registration
+**Relevance, assessed rather than assumed:**
+- Both footprints span the tile from its west to its east edge, and their union covers 99.999 % of the tile (`c7_geometry.py`). **So no swath edge crosses tile 34HBH.** The swath edges this text describes aren't expected in the crop.
+- The product's only internal nodata boundary is the **datastrip split**, which the page doesn't name as affected. Because the same common-mask mechanism exists there, the split is guarded as if it were affected.
+- This is footprint evidence. It is confirmed on the acquired masks (check V1, §9).
 
-- **Same projection:** UTM zone 34, WGS84. Landsat's crop edges in EPSG:32734 are x 250035…299595, y 6192415…6260695.
-- **Grid offsets (computed):**
-  - 10 m: the crop's west and north edges sit at S2 column 5005.5 and row 3934.5, so 5 m off in x and y;
-  - 20 m: 15 m (x), 5 m (y);
-  - 60 m: **15 m (x), 45 m (y)**.
-- **Proposal (D3):** build the Sentinel-2 60 m cells on **Sentinel-2's own 60 m grid** (exact 3 × 3 blocks of 20 m pixels; window cols 834…1661, rows 655…1794: 827 × 1,139 cells). Place the picture by its own UTM edges in the shared map frame, never stretched onto the Landsat grid. The window extends at most 45 m beyond the Landsat crop on any side. Markers use each instrument's own pixel (as §1 §5.3).
-- **Pixel-origin convention:** Landsat's GeoTIFF is PixelIsPoint, corrected to pixel edges in §1 §5.2. Sentinel-2's `ULX/ULY` (199980, 6300040) is the outer corner of the first pixel. **Both conventions get re-verified on the acquired bytes** (§9).
-- **Geolocation (claims limited to what was read):**
-  - both datastrips are `REFINED`;
-  - the northern product passed its GEOMETRIC_QUALITY check;
-  - USGS states Collection 2 re-baselined Landsat ground control to Sentinel-2's GRI to improve interoperability (search snippet, not read in full).
-  - **No cross-instrument accuracy figure is claimed.** Instead the build **measures** the Landsat–Sentinel-2 offset on this pair (phase correlation of the near-infrared bands over land, at a common 30 m grid) and **reports it without shifting either picture** (D3, §9).
+**A 20 m cell of product P is "acquired-valid" only if all of these hold** (my rules):
+1. for each of the six bands, `MSK_DETFOO_Bxx` shows the band was acquired at every native pixel the cell covers (for B02/B03/B04, the four 10 m pixels; for B8A/B11/B12, the cell itself);
+2. no band's DN is 0 (nodata);
+3. the cell isn't within one 20 m cell (8-neighbourhood) of P's nodata region, which guards the split;
+4. no band's `MSK_QUALIT` flags lost or degraded data at the cell. The layer meanings come from the PSD and are verified against the acquired files before use (V2); if they can't be verified, this rule is reported and not applied, never guessed.
 
-### 3.5 Level and processing chain
+The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read from the files and the PSD at build. Rev 2 doesn't assert them from memory.
 
-- **Level-2A (bottom-of-atmosphere reflectance, ESA Sen2Cor)**, compared with **Landsat Collection 2 Level-2 (USGS LaSRC)**. These are different atmospheric corrections, so differences in reflectance are partly processing, not surface. The page says so. No harmonisation (such as NASA HLS) is applied.
-- Fixed linear stretches, one per view. Proposal: **the same stretch values as the matching Landsat view** (§1 `build_landsat.py` VIEWS), so equal reflectance gets equal colour. Clipping is stated, and the numbers aren't clipped.
+### 3.4 One source per cell, overlap and conflicts (R2)
 
-## 4. Access routes, accounts, rights and attribution (read 12 Dec 2026)
+- **Source-selection map (20 m, one map for everything):**
+  - source(cell) = **N** if N is acquired-valid; else **S** if S is acquired-valid; else **none**.
+  - SCL, all six bands, QUALIT and the readout all come from that one source.
+  - Selection uses **acquisition validity only, never SCL**, so a cloud or shadow flagged in N is never swapped for S's clear class. N's flag stands.
+- **Reason classes stay distinct:**
+  - *not acquired / outside products* (source none);
+  - *excluded by classification*: SCL 1 saturated/defective, 3 cloud shadow, 8, 9 cloud, 10 thin cirrus, 11 snow/ice, or DN 65535 in a view band;
+  - *marked, kept visible*: SCL 2 cast shadow, 7 unclassified.
+- **Overlap comparison** (cells where N and S are both acquired-valid; footprint estimate 959.7 km²): the build reports
+  - per band, the median and 99th-percentile |ΔDN| and the share with ΔDN ≠ 0;
+  - the SCL confusion matrix;
+  - the N–S shift by phase correlation. The S2 Products page says refinement may introduce "a small shift (a few meters)" between datastrips; both are REFINED here.
+- **Hold rule (my thresholds, for GPT to challenge):** stop before any preview and return to GPT and Chad if any of these holds:
+  - median |ΔDN| > 50 (0.005 reflectance) in any band;
+  - SCL disagreement > 2 % of overlap cells;
+  - an N–S shift > 10 m with a confident diagnostic (§3.6).
+- **"Same datatake" isn't treated as a promise of identical values.**
 
-### 4.1 Routes
+### 3.5 Aggregation 20 → 60 m and the readout (R2)
 
-| Route | Account | Files | What's there for this pair | Integrity |
+- **The 60 m picture grid** is Sentinel-2's own 60 m grid: half-open columns [834, 1661) and rows [655, 1794), 827 × 1,139 cells, edges x 250020…299640, y 6192400…6260740. It is built from the half-open 20 m window columns [2502, 4983) and rows [1965, 5382), 2,481 × 3,417 cells: exactly 3 × 3 children per cell.
+- **Order, pinned:**
+  1. Build the 20 m source-selection map and per-cell reason (§3.3–§3.4).
+  2. For a view, a 20 m child is *excluded* if its source is none, any of the view's three bands is DN 0 or 65535, or its SCL class is excluded. It is *marked* if SCL is 2 or 7.
+  3. **A 60 m cell is excluded if any of its nine children is excluded** (the conservative rule, as §1's any-of-four). Its reason is the highest-precedence child reason: not acquired > saturated/defective > cloud > cloud shadow > thin cirrus > snow. Otherwise it is marked if any child is marked.
+  4. A non-excluded cell's band value is the **mean of the nine children's reflectances** ((DN − 1000)/10000, float64). Mixed-source cells are allowed: each child keeps its own single source.
+  5. Apply the fixed stretch of the matching Landsat view (natural 0–0.30; NIR and SWIR 0–0.45, from §1 `build_landsat.py`), clip to [0, 1], and scale to 0–255 with round-half-even.
+  6. Alpha 0 for excluded cells, 255 otherwise.
+  7. Encode WebP q90 RGBA, as §1. The reasons underlay is a palette PNG.
+- **Readout:** each place shows the **20 m child pixel** that contains it: DN, reflectance per band, SCL class, source product and child row/column. It is labelled "20 m pixel values; the picture shows 60 m averages". The 60 m cell's own mean is shown beside it, labelled. **A DN is never presented as the 60 m value.**
+- **Fixtures (builder tests, §9):**
+  - one excluded child in an otherwise valid cell → the cell is excluded with that reason;
+  - a cell straddling the split, one child not acquired → excluded as "not acquired";
+  - an overlap cell with N cloud and S clear → N is selected and the cell is excluded (S never used);
+  - a source-stack consistency check: every band, SCL and QUALIT read for a child comes from the same product.
+
+### 3.6 Registration and the diagnostic (R3)
+
+- **Frames:** UTM zone 34, WGS84. Each extent is converted with pyproj (EPSG:32634 → 32734), not equated by code name.
+- **Grid offsets (computed):** the crop edges sit 5 m inside the 10 m grid on every side. At 20 m they sit 15/5 m (west/east) and 15/5 m (south/north). At 60 m: 15/45 m (west/east) and 15/45 m (south/north).
+- **What "no resampling" means, honestly:**
+  - no cross-instrument warp of any served picture;
+  - each picture is on its own native grid, placed by its UTM edges;
+  - Sentinel-2's 60 m cells are 3 × 3 means of ESA's 20 m cells, and ESA's 20 m B02–B04 are themselves resampled from 10 m.
+- **Diagnostic, Landsat B5 vs Sentinel-2 B8A (reported, never applied):**
+  - **Inputs:** Landsat SR_B5 (30 m) and S2 B8A_20m (selected source), as reflectance.
+  - **Diagnostic grid:** Landsat's 30 m crop grid. S2 is area-weighted onto it **for the diagnostic only**: each 30 m cell takes the overlap-area-weighted mean of the 20 m cells it covers, with no interpolation beyond that.
+  - **Mask:** a pixel is used only if it is valid in both:
+    - Landsat: QA clear and not water;
+    - S2: acquired-valid with SCL 4 or 5;
+    - neither within 120 m of a flagged pixel, the coastline or the split.
+  - **Windows:** non-overlapping 256 × 256 (7.68 km) windows with ≥ 70 % usable pixels.
+  - **Method:** upsampled phase correlation (×20), with lags bounded to ±3 cells (±90 m).
+  - **Confidence:**
+    - per window: the peak-to-second-peak ratio is ≥ 2;
+    - overall: ≥ 4 confident windows whose x and y estimates each lie within 0.2 cell (6 m) of their median.
+  - **Result:** the median shift in metres, or **"inconclusive"** if the rules fail.
+  - **Wording:** it is a relative offset between these two products, **not an absolute geolocation accuracy** of either.
+- **N–S shift in the overlap:** the same method on B8A of the two S2 products, at 20 m, inside the overlap.
+
+## 4. Access, accounts, rights (R5)
+
+### 4.1 Routes, compared on equal terms
+
+| Route | Account | What it gives for this crop | Bytes for the crop's inputs | Provenance |
 |---|---|---|---|---|
-| **R1 CDSE (ESA's official)** | **Free CDSE account required to download** ("For downloading products you need an authorization token as only authorized users are allowed to download data products"). Catalogue, STAC and node listing are anonymous | ESA's original JPEG 2000 files; **20 m and 60 m versions of every band exist** (B02_20m etc.) | Sizes per file published in STAC (§5) | **STAC `file:checksum` per file: multihash `0x16` = SHA3-256** for every image file |
-| R2 Microsoft Planetary Computer | none (anonymous token, as §1) | COG conversions under ESA paths; **no 20 m B02/B03/B04** (HEAD 404); larger files (north B8A_20m 50,250,714 B; B02_10m 204,920,185 B) | yes | no ESA checksum for the converted files; Azure `Content-MD5` on some |
-| R3 Earth Search (AWS Open Data, Element 84) | none (no-sign-request public bucket) | COG conversions (`sentinel-2-c1-l2a`); native resolution only (north B02 166,845,915 B) | yes | none published; windowed range reads are possible (smallest bytes) but produce subsets, not files |
+| **R1 CDSE original files (recommended)** | **free CDSE account**; downloads need an access token (10 min); catalogue, STAC and Nodes are anonymous | ESA's JP2 files, including **20 m versions of B02–B04**, SCL, per-band masks, metadata | **206,343,057 B, exact** (44 files, §5) | **ESA SHA3-256 per file**, from `manifest.safe`, which is itself checkable by MD5 in CDSE STAC; image values also equal CDSE STAC |
+| R1b CDSE ESA 60 m files | same | ESA's own 60 m bands and SCL (e.g. N B02_60m 3,323,474 B) | ≈ 30 MB (not itemised) | ESA checksums, but **ESA's 60 m resampling method isn't stated** and the SCL is pre-resampled, so §3.5's any-of-nine rule can't be applied. **Rejected** |
+| R2 Planetary Computer | none (anonymous token) | converted COGs; **no 20 m B02–B04** (404), so 10 m colour files are needed | whole files: N B02/B03/B04_10m alone 604,732,647 B (HEAD) | No ESA checksum of converted bytes; recorded source, version and local hashes possible |
+| R3 Earth Search windowed reads | none | converted COGs, native resolution only; range reads of the crop window | **Estimate ≈ 250–260 MB** (my area-proportional estimate from the Earth Search STAC sizes: N files × 0.280 + S files × 0.375, the crop's share of each product's footprint-valid area; N B11/B12/SCL sizes weren't captured and are assumed ≈ B8A's 41 MB; whole internal blocks are read, so the true figure is higher). **Not smaller than R1** for the crop, because colour must come at 10 m | No ESA checksum; range-request provenance and local hashes; not equivalent to ESA originals |
 
-- **Recommendation (D1): R1, the official CDSE files**. It's the smallest complete set (20 m files exist only there), the original ESA bytes, and verifiable per file. R2 and R3 are fallbacks if Chad doesn't want a CDSE account.
-- **How R1 would run (for the acquisition go, unverified until then):** Chad signs in to CDSE himself in his Chrome. The download route that works with his session is proved on **one small file first** (southern `SCL_60m`, 53,907 B), with its SHA3-256 checked. Claude never sees, types or stores his credentials or a token. If no per-file browser route works with his session, the options go back to him: whole products (1,172,959,657 B), S3 keys he generates (a secret, KEYS.md), or R2/R3. **No account is created and no sign-in is attempted in this assessment.**
-- **CDSE quotas:** the Terms point to a quotas page (not read; the acquisition here is small, but it gets read at acquisition time).
+- **Conclusion:** for the whole-crop comparison, R1 is both the smallest and the only route verifiable against ESA. **For the small detail window, windowed reads are far smaller (§6.4), so D6 is treated separately.**
+- **CDSE quotas** (read 13 Dec, general users, S3/OData/STAC): 4 concurrent connections, 20 MB/s per connection, 12 TB per rolling 30 days, a 10-minute token, 100 active sessions. 206 MB is far inside them.
 
-### 4.2 Rights and attribution (read in full)
+### 4.2 Rights and attribution (read in full, rev 1; unchanged)
 
-- **EU Legal Notice:** users have "a free, full and open access" to Sentinel data. The use EU law grants covers reproduction, distribution, communication to the public, and adaptation, modification and combination.
-- **Notices required:** "Copernicus Sentinel data [Year]" when distributing; "**Contains modified Copernicus Sentinel data [Year]**" where adapted or modified. Mother Earth's pictures are modified (cropped, aggregated, stretched, masked), so the credit is: **"Contains modified Copernicus Sentinel data 2025 (Sentinel-2C MSI Level-2A, ESA). Pictures and readouts by Mother Earth."**, plus the product DOI `10.5270/S2_-znk9xsj`.
-- **CDSE Terms:** the Sentinel data are governed by that Legal Notice. Other **portal** content is non-commercial and may not be redistributed. This affects screenshots of the CDSE site, not the data; Mother Earth uses neither portal content nor Copernicus Browser renderings.
-- **Hosting doesn't change ownership** (as GPT agreed for Landsat in §1). Whichever route is used, the credit is ESA/Copernicus.
-- **REGISTER:** a Sentinel-2 entry is needed before release. **No REGISTER change in this assessment.**
+- The EU Legal Notice grants free, full and open use.
+- Credit: **"Contains modified Copernicus Sentinel data 2025 (Sentinel-2C MSI Level-2A, ESA). Pictures and readouts by Mother Earth."**, plus the L2A DOI `10.5270/S2_-znk9xsj`. GPT confirms consistency with the notice.
+- CDSE portal content (not data) is non-commercial and not redistributable. Mother Earth uses none.
+- **REGISTER:** a Sentinel-2 entry is needed before release; there is **no REGISTER change now**. No permission enquiry is indicated (GPT agrees).
 
-## 5. Exact proposed acquisition list (for Chad's separate go; nothing fetched)
+## 5. Acquisition proposal (for Chad's separate go; nothing fetched)
 
-Sizes are CDSE STAC `file:size` for ESA's original files (R1). Ceiling per file = published size exactly. A file of any other size is **rejected, not kept**, and its SHA3-256 must equal the STAC value.
+### 5.1 The list (`r2/acquisition-list.json`, generated by `c7_acquisition.py`)
 
-### 5.1 Set A (required): 20 m bands and SCL, both granules, plus granule metadata
+- **Set A, 44 files, 206,343,057 B** (largest 25,876,205 B):
+  - bands and SCL 204,050,091 B;
+  - masks 983,062 B;
+  - metadata 1,309,904 B.
+  - Per product: N 151,866,244 B, S 54,476,813 B.
+- **Per product, 22 files:**
+  - `manifest.safe`;
+  - `MTD_MSIL2A.xml`;
+  - `GRANULE/<g>/MTD_TL.xml`;
+  - `IMG_DATA/R20m/…_{B02,B03,B04,B8A,B11,B12,SCL}_20m.jp2` (7);
+  - `QI_DATA/MSK_DETFOO_{B02,B03,B04,B8A,B11,B12}.jp2` (6);
+  - `QI_DATA/MSK_QUALIT_{same six}.jp2` (6).
+- **Each row carries:**
+  - its exact CDSE download node URL (`https://download.dataspace.copernicus.eu/odata/v1/Products(<Id>)/Nodes(<SAFE>)/…/$value`);
+  - its byte size (from the Nodes listing, equal to the manifest's) as the **acceptance ceiling: exactly that size**;
+  - its provider checksum.
+- **Checksum chain:**
+  - `manifest.safe` is checked by MD5 against CDSE STAC `safe_manifest` (N `f2366f82…fdbe76`, S `15c7747d…821230`);
+  - every other file is checked by **SHA3-256 from that manifest** (Python `hashlib.sha3_256`).
+  - The STAC `MTD_TL` prefix anomaly (`d50120`) is explained: the 32 bytes equal the manifest's SHA3-256, so MTD_TL is verified through the manifest, and the prefix is recorded as mislabelled.
+- **Requests:** 44 (one per file).
+- **Combined ceiling:** 206,343,057 B. A larger or smaller body is rejected, not kept.
+- **Pilot = the first required file** (S `SCL_20m.jp2`, 205,483 B; ESA SHA3-256 `c97221a7…c56f8a`). It is retained as an input, not an extra request.
+- **Set B (D6, deferred):** N 10 m B02/B03/B04, 276,145,853 B (3 files, same chain), listed only for completeness.
 
-| Granule (`GRANULE/…`) | File (`IMG_DATA/R20m/T34HBH_20251125T082311_…`) | Bytes |
-|---|---|---|
-| North `L2A_T34HBH_A006383_20251125T083724` | `B02_20m.jp2` | 25,876,205 |
-| | `B03_20m.jp2` | 25,832,347 |
-| | `B04_20m.jp2` | 25,858,753 |
-| | `B8A_20m.jp2` | 24,902,229 |
-| | `B11_20m.jp2` | 23,574,748 |
-| | `B12_20m.jp2` | 23,531,125 |
-| | `SCL_20m.jp2` | 1,076,240 |
-| | `MTD_TL.xml` (granule folder) | 538,289 |
-| South `L2A_T34HBH_A006383_20251125T085001` | `B02_20m.jp2` | 9,517,237 |
-| | `B03_20m.jp2` | 9,447,885 |
-| | `B04_20m.jp2` | 9,332,808 |
-| | `B8A_20m.jp2` | 8,773,134 |
-| | `B11_20m.jp2` | 8,098,402 |
-| | `B12_20m.jp2` | 8,023,495 |
-| | `SCL_20m.jp2` | 205,483 |
-| | `MTD_TL.xml` | 510,292 |
-| **Set A total** | 16 files | **205,098,672 B** (largest 25,876,205 B) |
+### 5.2 Stages and procedure (each stage on Chad's go; stop, don't escalate)
 
-- **Also needed, sizes not in STAC:** each product's `MTD_MSIL2A.xml` (about 60 KB; Earth Search copies 60,861 B and 59,517 B), for the offset and spectral metadata of record. They are fetched by node, measured, and kept. **Total ceiling for Set A: 206,000,000 B.**
-- **Note:** the STAC `file:checksum` for `MTD_TL.xml` begins `d50120`, which is MD5's code with a 32-byte length. That is inconsistent, so the metadata files are pinned by our own SHA-256 after fetch and labelled "no provider checksum".
+- **Stage 0, setup (Chad).** Chad creates or uses his own free CDSE account and signs in himself. **No credential, password or token is typed, read, stored or pasted by Claude.**
+- **Stage 1, pilot (1 file).**
+  - **Route:** the official API needs a Bearer token, which a browser session doesn't provide by itself. The proposed route is a small reviewed script, `phase1/signals/fetch_c7_cdse.py` (standard library only), that **Chad runs in his own Mac Terminal**:
+    - it prompts for his CDSE login with `getpass`, keeping it in memory only;
+    - it obtains and refreshes the 10-minute token itself and never prints or writes it;
+    - it reads the exact list from `acquisition-list.json`.
+  - **Pilot behaviour:**
+    - it fetches only the pilot file;
+    - it streams to disk with an abort at ceiling + 1 byte;
+    - it writes a **write-ahead record before the request** and an **outcome record after**, so a missing outcome means "unknown", never "failed" or "succeeded";
+    - it checks the exact size and SHA3-256.
+  - **Then it stops.** Claude re-verifies the hash on the Mac and reports.
+- **Stage 2, the remaining 43 files, in four announced batches:**
+  1. metadata and masks, both products (30 files, 2,292,966 B);
+  2. S bands (6 files);
+  3. N bands B02–B04 (3);
+  4. N B8A/B11/B12/SCL (4).
+  - Each batch is sequential with one connection, and stops at the first failure.
+  - **Timeouts:** after a timeout the script inspects what was written and records it. **It never re-fetches automatically.**
+- **If the pilot route fails:** stop and report the exact error. **No automatic switch** to whole products, S3 keys or another source; any alternative goes back to Chad and GPT.
+- **Storage:** private on the Mac, `_source-data/signals-sentinel2-c7/`, with `SHA256SUMS` (local), `provider-checksums.txt` (ESA SHA3 and MD5), `fetch-log.jsonl`, and the write-ahead and outcome records. Never committed or published.
+- **Script review:** the script itself is reviewed by GPT before Stage 1.
 
-### 5.2 Set B (optional, D6): 10 m detail window, northern granule only
+## 6. The comparison experience
 
-| File (`IMG_DATA/R10m/T34HBH_20251125T082311_…`) | Bytes |
+### 6.1 Placement
+
+- The comparison sits inside §1, below the existing Landsat figure: a **"Compare with Sentinel-2C" panel** with its own button.
+- **Layout:** side by side at ≥ 1,100 px; stacked below that.
+- Landsat's figure, controls and first open (4 files, about 254 KB) are **unchanged**.
+
+### 6.2 What it shows
+
+- The Sentinel-2 picture **follows the Landsat view selector** through the bridge (§7): natural, NIR or SWIR, with the same fixed stretches.
+- **Thermal selected in Landsat:** the Sentinel-2 panel shows **natural colour** with the line "Sentinel-2 has no thermal band; showing natural colour". When Landsat returns to an optical view, Sentinel-2 follows again (D2).
+- **Selected place:** when one of the eight places is selected in Landsat, the Sentinel-2 panel marks the **same place** (its own 20 m pixel) and shows its readout (§3.5).
+- **Always visible:**
+  - both product identities;
+  - "Sentinel-2C about 14 minutes later (≈ 08:50 UTC)";
+  - "same morning, not the same moment";
+  - UTM 34 S;
+  - the diagnostic result ("relative offset ≈ x m" or "inconclusive", with "no shift applied").
+
+### 6.3 Text and limits
+
+- **Instruments and processing:** two instruments; different atmospheric corrections (Sen2Cor and LaSRC); different band responses (§3.1).
+- **Time and geometry:** about 14 minutes apart; different sun and view angles.
+- **Masks:** SCL is a classification; exclusion is conservative at 60 m.
+- **SWIR view:** B12 crosstalk near coasts (uncorrected, about 10 DN).
+- **No thermal band.**
+- **Dated:** historical, never live.
+
+### 6.4 Detail window (D6: optional, recommended deferred) (R3)
+
+- **Extent:** 84 × 84 **Landsat** pixels = 2,520 m square, on the Landsat grid. Landsat crop columns [338, 422) and rows [468, 552); EPSG:32734 x 260175…262695, y 6244135…6246655.
+  - It is centred near the V&A Waterfront (my pick, 33.9050° S 18.4200° E).
+  - It lies inside the crop and in the **north-only** area (`c7_geometry.py`).
+- **Sentinel-2 cells:** the 10 m cells that intersect it are columns [6019, 6272) and rows [5338, 5591), 253 × 253. They overhang the extent by 5 m on every side.
+- **Display:**
+  - one canvas of 504 × 504 px at **1 px = 5 m**, nearest-neighbour, smoothing off;
+  - Landsat cells drawn 6 × 6 px exactly;
+  - Sentinel-2 cells drawn 2 × 2 px, offset by −1 px, and clipped to the 2,520 m extent, so its edge cells show half;
+  - same extent, same scale; the 5 m half-cells are stated.
+  - Nothing equates 85 × 30 m with 256 × 10 m.
+- **Data and cost:** natural colour only, N product.
+  - **R1 full files (Set B): 276,145,853 B**, ESA-verifiable.
+  - **R3 windowed: about 2–8 MB** (estimate). The window touches 2 internal COG blocks per band at either a 512- or a 1,024-px block size; the estimate assumes uniform compression and is measured by a header-only read if chosen. Converted bytes would carry range provenance and local hashes, plus a cross-check: the 2 × 2 means of the window against ESA's verified 20 m B02–B04, reported as agreement statistics.
+- **Recommendation:** defer D6 until Set A is built and reviewed; if chosen then, use R3 with the cross-check.
+
+## 7. Host bridge, transitions and loading (R4)
+
+### 7.1 Bridge (a host edit, read-only)
+
+- `signals-landsat.js` today exposes `window.__sgLandsatState` (read-only getters) and `__sgLandsat.open()`, with **no change notifications**.
+- **Proposal:** the host dispatches one **read-only event**, `sg:landsat`, on `document` with a frozen snapshot `{gen, state, view, vstate, sel, released}`:
+  - after each committed render (success or failure);
+  - after each place selection;
+  - on the host's `pagehide` release.
+- **The Sentinel-2 module never writes host state.** It reads the snapshot on load and then follows events.
+- **Host cost:** about +600 B (estimate) in `signals-landsat.js` (24,231 B, cap 30,000), a **new SRI** and version in `signals.html`, and host tests for the event.
+- **§1's first-open request inventory and bytes don't change.**
+
+### 7.2 States
+
+| Host state | Sentinel-2 "Compare" button / panel |
 |---|---|
-| `B02_10m.jp2` | 93,039,453 |
-| `B03_10m.jp2` | 92,262,270 |
-| `B04_10m.jp2` | 90,844,130 |
-| **Set B total** | **276,145,853 B** (ceiling 276,200,000 B) |
+| idle (comparison never opened) | button disabled: "Open the Landsat comparison first" |
+| loading | disabled: "Waiting for Landsat…" |
+| failed | disabled: "Landsat couldn't load; the comparison needs it" |
+| ready | enabled; first use starts an attempt |
+| released (`pagehide`) or a new host generation | the panel retires (abort, close bitmaps, generation++) and returns to the button: "Released; open again to reload" |
 
-- **A + B = 481,244,525 B**, below §1's Landsat acquisition (≈ 563 MB).
-- **Procedure (as C5 and §1):**
-  - announce each batch to Chad before it starts (he clicks Keep/Allow in Chrome);
-  - write a log entry before each request, so a missing receipt means an unknown outcome;
-  - verify size, then SHA3-256 against the STAC value;
-  - store privately on the Mac in `_source-data/signals-sentinel2-c7/` with `SHA256SUMS`, `fetch-log.json` and `provider-checksums.txt`;
-  - never commit or publish the files.
+- **Sentinel-2 attempt failure** (any step) shows one panel failure state with its reason and a **Try again** button, which starts a new attempt.
+- **Partial pictures, wrong labels and mismatched underlays are never shown.**
 
-## 6. The comparison experience (proposal)
+### 7.3 Following views
 
-- **Where:** inside §1 (Electromagnetic bands), not a new section. An **instrument switch** above the existing view selector reads "Landsat 9 (08:35:58 UTC) · Sentinel-2C (≈ 08:50 UTC)".
-- **Views per instrument:**
-  - Natural colour: Sentinel-2 B04/B03/B02.
-  - Near infrared: B8A/B04/B03.
-  - Shortwave infrared: B12/B11/B04.
-  - **Thermal:** Landsat only. With Sentinel-2 selected, the thermal button stays visible but is **disabled and labelled "no thermal band on Sentinel-2"** (D2b), so the absence is taught, not hidden.
-- **Switching keeps the view and the place under the cursor**, since both pictures share UTM coordinates (§3.4).
-- **Detail window (if D6 = yes):** one 2.56 km × 2.56 km square (proposal: V&A Waterfront and harbour, 33.90° S 18.42° E, in the northern-only area). It shows Sentinel-2 natural colour at native 10 m (256 × 256 px) beside Landsat at native 30 m (≈ 85 × 85 px, nearest-neighbour enlarged, stated). This is what "finer" means, shown at the same place and scale.
-- **Always visible:** both product IDs; both times and the ≈ 14-minute difference; "same morning, not the same moment"; map grid UTM 34 S; the measured cross-instrument offset (from §9) and "no shift applied".
-- **Readout:** the eight §1 places get a Sentinel-2 row each: reflectance per band with DN, SCL class, and the 20 m pixel. Values are never averaged with Landsat's. Differences are shown only as "Landsat − Sentinel-2" with the processing caveat.
-- **Text:**
-  - no thermal band;
-  - different band widths and atmospheric corrections;
-  - different sun and view angles;
-  - SCL is a classification;
-  - the two-product mosaic boundary isn't drawn, but is listed in Sources.
+- On `view` change:
+  - optical → load or show the matching Sentinel-2 view;
+  - thermal → keep or load natural colour with the no-thermal line;
+  - optical again → follow.
+- The Sentinel-2 panel has no independent view selector, so the two never disagree silently.
 
-## 7. Scientific limits (carried to the page and REGISTER)
+### 7.4 One attempt, one deadline
 
-1. Two instruments and two processing chains (Sen2Cor L2A vs LaSRC C2 L2). Reflectance differences aren't surface change.
-2. About 14 minutes apart. Anything that moves or changes (clouds, shadows, waves, glint, traffic) can differ.
-3. Band responses differ (§3.1). Equal colours aren't identical spectra.
-4. **No thermal information from Sentinel-2.**
-5. SCL is a Sen2Cor classification with known confusions; exclusion is conservative at 60 m.
-6. Registration is measured, not corrected. No sub-pixel alignment is claimed.
-7. 60 m display cells; native 10/20 m detail only in the optional window.
-8. Historical, dated pair (25 Nov 2025); never presented as live.
+- **One absolute deadline:** each attempt has a **20-second absolute deadline** from its click time `t0`. It covers:
+  - the module (if not yet loaded);
+  - each pinned asset body, capped at **1.25 × its pinned size**;
+  - the sha256 check of every asset against values pinned in the module, which is itself pinned by SRI;
+  - JSON schema checks of the table;
+  - image decode with exact dimension checks (827 × 1,139 for views and underlay);
+  - drawing into a hidden figure;
+  - the final reveal.
+- **Retries:** at most one retry per file, and only on a network failure, inside the same deadline. A deadline crossing at any point fails the attempt, and the hidden figure is discarded.
+- **Atomic commit:** picture, reasons underlay, instrument label and time line, legend and readout are revealed together, in one step, only if all belong to the same generation and view.
+  - Switching views loads the new view into a hidden layer and swaps on success.
+  - On failure the previous complete view **stays with its own label**, and the panel says the new view failed.
+- **Memory:** at most **two decoded view bitmaps** (current plus one cached; older ones closed), one underlay, and, if D6 is open, two small detail bitmaps. That is ≤ about 12 MB decoded (3.77 MB per view bitmap).
+- **Generations:**
+  - every async step checks its generation before touching state;
+  - `pagehide` and host release retire everything;
+  - repeated evaluation of the module reuses one frozen controller (`window.__sgS2pair`, defined once; a second evaluation exits).
 
-## 8. Lazy-loading design and proposed budgets (estimates; measured and fixed at preview)
+### 7.5 Request inventories and caps (estimates; measured at preview)
 
-- **Module:** `signals-s2pair.js` (SRI-pinned), loaded **only on first use of the instrument switch**, after §1's `signals-landsat.js`. The loader owns its pending script (generation check, `pagehide` cleanup), as §1 and §10 do.
-- **First use** fetches the module, the Sentinel-2 view matching the current Landsat view, the SCL reasons underlay, and the Sentinel-2 place table. Other views load on selection; the detail window loads only when opened.
-
-| Item | Proposed cap | Basis |
+| Event | Requests | Cap |
 |---|---|---|
-| Module | ≤ 15,000 B | §1's module is 24,231 B with four views; this adds a switch, three views and a detail window |
-| Each S2 60 m view (WebP q90, RGBA) | ≤ 240,000 B | §1 views 204,140–231,258 B on an 826 × 1,138 grid; S2's is 827 × 1,139 |
-| SCL reasons underlay (PNG) | ≤ 12,000 B | §1's is 8,234 B |
-| S2 place table (JSON) | ≤ 5,000 B | §1's is 4,489 B |
-| **First use** (module + one view + underlay + table) | **≤ 272,000 B** | sum of the above |
-| Detail window (two pictures) | ≤ 90,000 B | estimate |
-| `signals.html` growth | ≤ 2,500 B | C5's cap |
-| `sources.html` growth | ≤ 2,500 B | credit, DOI, product IDs |
-| `assets/signals/…/SOURCE.json` (new) | ≤ 6,500 B | §1's is 6,170 B |
+| First use | 4: module, the view matching the host (natural if host is thermal), SCL reasons, place table | **≤ 272,000 B** (sum of response bodies as pinned; module ≤ 15,000, view ≤ 240,000, reasons ≤ 12,000, table ≤ 5,000) |
+| Later view (first time) | 1 | ≤ 240,000 B |
+| Reopen after release | 4 (same as first use) | ≤ 272,000 B |
+| Detail window (if D6) | 2 (S2 253² natural, Landsat 84² natural) | ≤ 90,000 B |
+| `signals.html` / `sources.html` growth | | ≤ 2,500 B / ≤ 2,500 B |
+| `SOURCE.json` (new) | | ≤ 6,500 B |
 
-- §1's existing first open (≤ 284,057 B) is unchanged. Nothing Sentinel-2 loads until the switch is used.
+## 8. Scientific limits (carried to the page and REGISTER)
+
+1. Two instruments and two processing chains. Reflectance differences aren't surface change.
+2. About 14 minutes apart. Clouds, shadows, waves, glint and traffic can differ.
+3. Band responses differ (§3.1).
+4. **No thermal information from Sentinel-2.**
+5. SCL is a classification with known confusions, and exclusion is conservative at 60 m.
+6. Registration is diagnosed, not corrected, and the diagnostic may be inconclusive.
+7. B02–B04 are ESA's 20 m versions; 60 m cells are 3 × 3 means; B12 has uncorrected coastal crosstalk.
+8. Valid-pixel coverage, the overlap agreement and the N–S shift are unknown until acquisition.
+9. Historical and dated, never live.
 
 ## 9. Focused checks for a later build (selected from the change)
 
-- **Builder (`phase1/signals/build_s2pair.py`)**
-  - **Inputs:** SHA3-256 against `provider-checksums.txt`.
-  - **Output:** reproduces the views, underlay and table byte for byte.
-  - **Grid:**
-    - the S2 60 m window edges (x 250020…299640, y 6192400…6260740 from cols 834…1661, rows 655…1794, enclosing the crop by 15/45 m west/east and 15/45 m south/north: re-derived at build) are reported;
-    - the half-pixel convention is verified from the JP2 georeferencing;
-    - the north/south mosaic rule is applied and overlap differences are reported.
-  - **Registration:** NIR phase correlation against Landsat at 30 m over land, with the offset reported in metres.
-  - **Break controls that must fail:**
-    - offset not applied;
-    - offset applied twice;
+- **Acquisition verification:** every file's exact size, ESA SHA3-256 (and MD5 for the manifests), and the write-ahead/outcome record pairs. The pilot is re-verified on the Mac.
+- **V1, swath edge:** confirm from `MSK_DETFOO` that no swath edge lies in the crop. If one does, the §3.3 guard is reported as active, and its cell count is given.
+- **V2, mask encodings:** read the DETFOO and QUALIT layouts from the files and the PSD. If they can't be verified, the dependent rule is disabled and reported, never guessed.
+- **Builder (`phase1/signals/build_s2pair.py`):**
+  - inputs checked against the provider checksums;
+  - views, underlay and table reproduced byte for byte;
+  - the half-open windows of §3.5 and the 20 m window [2502, 4983) × [1965, 5382) checked;
+  - the §3.5 fixtures;
+  - overlap statistics and the hold rule;
+  - the diagnostic report, including an "inconclusive" path test on a textureless synthetic pair.
+  - **Breaks that must fail:**
+    - offset not applied, or applied twice;
     - B08 used for B8A;
-    - mean-only aggregation losing a single SCL-excluded pixel;
+    - a mean that loses one excluded child;
+    - per-band fallback between products;
+    - SCL used to choose the source;
     - a dropped edge row or column;
-    - SCL 3/8/9/10 not excluded;
-    - one granule dropped (coverage < 100 %);
-    - resampling onto the Landsat grid;
-    - the thermal button enabled for Sentinel-2.
-- **UI suite (`phase1/signals-s2pair-ui.test.cjs`)**
-  - **Switch:** state and labels; thermal disabled with its text; view kept on switch.
-  - **Picture:** placed at UTM edges, with the transparency and reasons underlay.
-  - **Time:** the time line and the 14-minute statement.
-  - **Readout:** table values equal to the builder's JSON.
-  - **Loading:** lazy loading (no Sentinel-2 request before the switch); failure states (module, view, underlay); SRI mismatch.
-- **Unchanged-section checks:** §1's `signals-landsat-ui` (it is the host), `signals-nav` and `signals-ui` (since `signals.html` changes), and `smoke-fixes`. Animals is not run (unchanged; testing workflow of 2 Dec).
+    - SCL 3/8/9/10 kept;
+    - a granule dropped;
+    - an output warped onto the Landsat grid;
+    - DETFOO ignored.
+- **UI suite (`phase1/signals-s2pair-ui.test.cjs`):**
+  - **States:** the host state table (§7.2) and the bridge events; following view, thermal fallback and return; place mark and readout labels.
+  - **Lazy loading:** no Sentinel-2 request before the button.
+  - **Deadline and late failures:** the deadline across module, body, hash, decode and draw, including a late module, a late hash and a late decode.
+  - **Tampering:** asset tamper (a hash mismatch); schema tamper of the table.
+  - **Rapid switching:** across views and host generations, the label always matches the picture.
+  - **Stale underlay:** an old underlay is never shown with a new view.
+  - **Release:** release on `pagehide`; a second module evaluation reuses one controller; the memory cap (closed bitmaps).
+- **Host:** `signals-landsat-ui` (first-open inventory unchanged; event dispatch), `signals-nav` and `signals-ui` (because `signals.html` changes), and `smoke-fixes`. Animals is not run.
 
-## 10. Decisions for Chad (after GPT's review)
+## 10. Decisions for Chad (after GPT's recheck)
 
 | # | Decision | Recommendation |
 |---|---|---|
-| D1 | Access route | **R1 CDSE official files** (needs his free CDSE account; he signs in himself, Claude never handles credentials). Fallback R2 Planetary Computer, R3 Earth Search |
-| D2 | Pairing scope | **(a)** natural, NIR and SWIR for Sentinel-2; **(b)** thermal slot kept, disabled and labelled "no thermal band" |
-| D3 | Registration | **Native grids, no resampling**; S2 on its own 60 m grid placed by UTM edges; cross-instrument offset measured and reported, not corrected |
-| D4 | Quality policy | Exclude SCL 0, 1, 3, 8, 9, 10, 11 plus DN 0/65535; mark 2 and 7; conservative any-of-nine at 60 m |
-| D5 | Two-product mosaic | North where valid, else south; overlap differences reported |
-| D6 | 10 m detail window | **Yes**, natural colour only, at the V&A Waterfront square (+276,145,853 B); "no" keeps Set A only (205 MB) |
-| D7 | Time statement | "About 14 minutes later (≈ 08:50 UTC)" with the bounds in Sources; no per-pixel time model |
-| D8 | Stretch | Same fixed stretch values as the matching Landsat views |
-| D9 | Caps | §8 as targets, measured at preview, returned before any increase is asked |
-| D10 | Acquisition | Set A (+ Set B if D6) under §5's ceilings, **on his separate go** |
+| D1 | Route | **R1 CDSE original files** via Chad's own account and his run of the fetch script (§5.2); stop on failure |
+| D2 | Scope | Natural, NIR, SWIR; thermal → natural fallback with its line, returning when the host is optical again |
+| D3 | Registration | Native grids, no output warp; the diagnostic is reported or "inconclusive", never applied |
+| D4 | Validity | §3.3 acquired-valid rules (DETFOO, nodata, split guard, QUALIT if verified); SCL exclusions and marks; any-of-nine |
+| D5 | Mosaic | One source-selection map (N if acquired-valid, else S); overlap report and hold rule |
+| D6 | Detail window | **Defer.** If chosen later: R3 windowed (≈ 2–8 MB est.) with the 20 m cross-check, or R1 Set B (276 MB) |
+| D7 | Time | "About 14 minutes later (≈ 08:50 UTC)"; tile averages in Sources with their scope |
+| D8 | Stretch | Same fixed stretches as the Landsat views |
+| D9 | Caps | §7.5 as planning targets, measured at preview |
+| D10 | Acquisition | Stage 0 → Stage 1 pilot → Stage 2 batches (§5.2), **each on his separate go** |
 
 ## 11. Open items and limits (carried)
 
-- §1's record keeps its 08:23:11 datatake wording. C7 corrects it here (§2.4) without editing a released assessment; whether to annotate §1 is GPT's call.
-- No Sentinel-2 bytes exist yet. **The crop's SCL shares, the overlap equality, the registration offset and every size in §8 are unmeasured.**
-- The PDF legal notice was read via the EU text reproduced on ADS, not the PDF itself.
-- CDSE quotas page not read; ESA L2A and L1C quality reports seen only as snippets.
-- Sentinel-1 radar is not assessed (a separate later step, on Chad's go).
-- Carried unchanged: all other SIGNALS items (C1 protected preview and its gates, C6, C9–C12, C14–C16, C3b), owner decisions O1–O3 and O5–O9, the ATAP follow-up after 15 Jan 2027, the XRS re-release recheck on or after 18 Dec, and the C5 release pins.
+- No Sentinel-2 bytes exist. Valid coverage, the swath-edge confirmation, the overlap agreement, the shifts and all sizes in §7.5 are unmeasured.
+- The PSD (sensing-time definition, mask encodings) and the CDSE Token page are relied on as GPT's reading or verified later (V2). I didn't text-read the PDFs.
+- The fetch script doesn't exist yet. It is written and reviewed only after Chad's go for Stage 0/1.
+- Carried unchanged:
+  - all other SIGNALS items (C1 protected and its gates, C6, C9–C12, C14–C16, C3b);
+  - owner decisions O1–O3, O5–O9;
+  - ATAP follow-up only after 15 Jan 2027;
+  - the XRS re-release recheck on or after 18 Dec;
+  - the C5 pins.
 
 ## 12. Sources
 
-- CDSE OData catalogue: `https://catalogue.dataspace.copernicus.eu/odata/v1/Products?$filter=Collection/Name eq 'SENTINEL-2' and contains(Name,'T34HBH') and ContentDate/Start gt 2025-11-25T00:00:00.000Z and ContentDate/Start lt 2025-11-26T00:00:00.000Z&$expand=Attributes`
-- CDSE STAC: `https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items?bbox=18.3,-34.39,18.84,-33.76&datetime=2025-11-25T00:00:00Z/2025-11-25T23:59:59Z`
-- Earth Search: `https://earth-search.aws.element84.com/v1/search?collections=sentinel-2-c1-l2a&…` (same bbox and day); metadata at `https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/34/H/BH/2025/11/S2C_T34HBH_20251125T08{3724,5001}_L2A/{metadata,product_metadata}.xml`
-- Planetary Computer: `https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=sentinel-2-l2a&…`; datastrip metadata `…/DATASTRIP/DS_2CPS_20251125T{140511_S20251125T083724,123314_S20251125T085001}/MTD_DS.xml`
-- CDSE Terms and Conditions: https://dataspace.copernicus.eu/terms-and-conditions
-- EU Legal Notice (Copernicus Sentinel data licence rev. 1): https://ads.atmosphere.copernicus.eu/licences/ec-sentinel; original PDF https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice
+- CDSE OData (rev 2 footprint query, verbatim response kept): `https://catalogue.dataspace.copernicus.eu/odata/v1/Products?$filter=Collection/Name eq 'SENTINEL-2' and contains(Name,'T34HBH') and contains(Name,'MSIL2A') and ContentDate/Start gt 2025-11-25T00:00:00.000Z and ContentDate/Start lt 2025-11-26T00:00:00.000Z&$select=Id,Name,ContentLength,Checksum,ContentDate,GeoFootprint&$orderby=Name`
+- CDSE Nodes listings: `https://download.dataspace.copernicus.eu/odata/v1/Products(<Id>)/Nodes(<SAFE>)/…/Nodes` (12 listings; URLs and hashes in `r2/cdse-nodes-manifest-capture.json`)
+- CDSE STAC: `https://stac.dataspace.copernicus.eu/v1/collections/sentinel-2-l2a/items?bbox=18.3,-34.39,18.84,-33.76&datetime=2025-11-25T00:00:00Z/2025-11-25T23:59:59Z&limit=10`
+- `manifest.safe` (Planetary Computer copies): `https://sentinel2l2a01.blob.core.windows.net/sentinel2-l2/34/H/BH/2025/11/25/<SAFE>/manifest.safe`
+- ESA S2 Products: https://sentiwiki.copernicus.eu/web/s2-products
+- CDSE Quotas: https://documentation.dataspace.copernicus.eu/Quotas.html
 - CDSE OData documentation: https://documentation.dataspace.copernicus.eu/APIs/OData.html
+- CDSE Terms: https://dataspace.copernicus.eu/terms-and-conditions
+- EU Legal Notice: https://ads.atmosphere.copernicus.eu/licences/ec-sentinel
 - AWS Registry: https://registry.opendata.aws/sentinel-2-l2a-cogs/
-- §1 assessment: `docs/concepts/SIGNALS-SECTION1-ASSESSMENT-AND-PROPOSAL.md` (rev 2.3)
+- ESA PSD v15.0 and the CDSE Token page: as cited in GPT's review (`reviews/2026-12-12-signals-c7-assessment-review-gpt.md`)
+- Rev 1 query URLs: as in rev 1 (`948cd712`), §12
 
 ## 13. Evidence and reproduction
 
-- `reviews/evidence/2026-12-12-signals-c7-assessment/metadata-capture.json`: the catalogue, STAC, metadata and HEAD values used here, transcribed from the pane responses. They are **not** the raw responses, which weren't saved because the pane can't write files; every value can be re-queried at the URLs in §12.
-- `reviews/evidence/2026-12-12-signals-c7-assessment/computations.txt`: the two Claude Science cells (code and printed output: coverage, grid offsets, times, totals, frequencies).
-- `SHA256SUMS` covers both.
+- **Rev 1:** `reviews/evidence/2026-12-12-signals-c7-assessment/`, holding `metadata-capture.json` and `computations.txt` (transcribed; unchanged).
+- **Rev 2:** `reviews/evidence/2026-12-12-signals-c7-assessment/r2/`:
+  - `cdse-odata-l2a-footprints.json`: verbatim response, sha256 `dad579c6…18df`;
+  - `cdse-nodes-manifest-capture.json`: Nodes, manifest and STAC capture, with raw-response lengths and sha256, transcribed sizes and checksum notes;
+  - `c7_geometry.py` → `geometry-results.json`;
+  - `c7_acquisition.py` → `acquisition-list.json`;
+  - `README.md`;
+  - `SHA256SUMS`.
+- **Reproduce:** `cd reviews/evidence/2026-12-12-signals-c7-assessment/r2 && python3 c7_acquisition.py && python3 c7_geometry.py` (pyproj and shapely; no network). The outputs equal the retained JSON files.
 
 ## Revisions
 
 | Rev | Date | Change |
 |---|---|---|
-| 1 | 12 Dec 2026 | First assessment for GPT's review |
+| 1 | 12 Dec 2026 | First assessment for GPT's review (`948cd712`) |
+| 2 | 13 Dec 2026 | GPT's review filed; R1–R5 addressed (verbatim footprints and runnable scripts; time scopes; PB05.11 relevance and masks; source map and aggregation order; half-open geometry, diagnostic and detail window; host bridge and loading contract; complete 44-file list with the ESA checksum chain, staged pilot and fair route comparison) |

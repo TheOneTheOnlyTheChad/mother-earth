@@ -2,6 +2,13 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 13 Dec 2026
+
+## 13 Dec, 03:59–04:08 SAST (clock readings: first metadata read 01:59:12 UTC; records 04:07) — **SIGNALS C7 assessment rev 2** (docs only, for GPT's focused recheck)
+- **GPT's review of rev 1** (`948cd712`): REVISE R1–R5; filed unchanged `reviews/2026-12-12-signals-c7-assessment-review-gpt.md` (`56282ea9…bc30`) and `reviews/evidence/2026-12-12-signals-c7-assessment-review-gpt/` (zip `7e0f7e5e…32c1`, internal SHA256SUMS 9/9).
+- **Rev 2:** verbatim CDSE footprint response (`dad579c6…18df`) with runnable `c7_geometry.py` and `c7_acquisition.py` (outputs reproduced byte for byte); tile-average sensing-time scopes (no crop-pixel bounds); ESA S2 Products page read: PB05.11 swath-edge artefact not expected (no swath edge in tile 34HBH by footprint) but DETFOO/QUALIT/split guards adopted; one source-selection map; pinned 20→60 m order; half-open windows; registration diagnostic with "inconclusive"; detail window 84×84 Landsat px / 253×253 S2 cells (D6 deferred); read-only host event bridge and one 20 s deadline per attempt; 44-file CDSE Set A 206,343,057 B with ESA SHA3-256 chain via manifest.safe; staged pilot run by Chad in his own Terminal; fair route comparison; CDSE quotas read. §1 record gets a dated cross-reference.
+- **Nothing** downloaded (no imagery, no range read), no account, sign-in, contact, build, merge or deployment. C1 protected and unchanged; C5 pins in force; all other items carried.
+
 # 12 Dec 2026
 
 ## 12 Dec, 20:40–20:55 SAST (clock readings) — **SIGNALS C7 assessment rev 1** (docs only, for GPT)

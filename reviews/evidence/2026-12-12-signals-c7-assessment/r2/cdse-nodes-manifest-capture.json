@@ -1,0 +1,98 @@
+{
+ "fetchedUtc": "2026-12-13T01:59:46.840Z",
+ "note": "Anonymous CDSE OData Nodes listings (download.dataspace.copernicus.eu). Raw responses not retained (browser pane cannot write files); len and sha256 are of each raw response text as received; sizes below transcribed from those responses.",
+ "lists": {
+  "N:root": [
+   "Products(44324433-6a00-4ec1-9f2c-3cf1a400706f)/Nodes(S2C_MSIL2A_20251125T082311_N0511_R121_T34HBH_20251125T140511.SAFE)/Nodes",
+   2499,
+   "49ecf0b6d79d74f7fd52932dfd2b1bf536674d8e48bb8cb14c068ba5335ec1e1"
+  ],
+  "N:gran": [
+   "…/Nodes(GRANULE)/Nodes(L2A_T34HBH_A006383_20251125T083724)/Nodes",
+   1381,
+   "217c0bf38e521a10174033fdb39f18bd4f4573c2b61a065970fd891d503a8efa"
+  ],
+  "N:qi": [
+   "…/Nodes(QI_DATA)/Nodes",
+   14452,
+   "c422f539047ba8c00ec04e839bf644be433f7270247ba24ebf294d95c043bb09"
+  ],
+  "N:r20": [
+   "…/Nodes(IMG_DATA)/Nodes(R20m)/Nodes",
+   6351,
+   "9cd743c045eea99d6d29bb63633db07a31458a06f8040974e31b1ea5db6a6444"
+  ],
+  "N:r10": [
+   "…/Nodes(IMG_DATA)/Nodes(R10m)/Nodes",
+   3182,
+   "9bc7816f243fa47e29490a9144482cbe1e8b8c2021418e0421027fe4d3b1be10"
+  ],
+  "N:r60": [
+   "…/Nodes(IMG_DATA)/Nodes(R60m)/Nodes",
+   6790,
+   "851ef22a0c9638c91fc6ea4b5b1b06bcbc6204f3cf282021e0212eec4d6f4d1d"
+  ],
+  "S:root": [
+   "Products(240a0f84-9a4d-4ab4-9176-c0913298690d)/Nodes(S2C_MSIL2A_20251125T082311_N0511_R121_T34HBH_20251125T123314.SAFE)/Nodes",
+   2498,
+   "41505984748950324c4aa8847ebf57aa255ec43343dc98ceafdb86b75bee6ddc"
+  ],
+  "S:gran": [
+   "…/Nodes(GRANULE)/Nodes(L2A_T34HBH_A006383_20251125T085001)/Nodes",
+   1381,
+   "2302d4127944454143c88a4f9efc6b011f1f0126621ad4060d07a428b9b0cb15"
+  ],
+  "S:qi": [
+   "…/Nodes(QI_DATA)/Nodes",
+   14451,
+   "998a2b11164f5ce7de85f2c97ca0e43c5916ee773eb6f1d531896c5425e52821"
+  ],
+  "S:r20": [
+   "…/Nodes(IMG_DATA)/Nodes(R20m)/Nodes",
+   6339,
+   "6fa92d664b0fdba80d7cf9615363294504b22a38e39bcbf623da812c0f27a523"
+  ],
+  "S:r10": [
+   "…/Nodes(IMG_DATA)/Nodes(R10m)/Nodes",
+   3180,
+   "5451dd1445d0eef3a7c8e3f9cad373ab0e62e14ad6500ec781c9e456f0af512f"
+  ],
+  "S:r60": [
+   "…/Nodes(IMG_DATA)/Nodes(R60m)/Nodes",
+   6787,
+   "9082ce58ffeaad62c7e097eb543dfd5e4233054d4dc831bf832558656bb96d7b"
+  ]
+ },
+ "manifest_read": {
+  "fetchedUtc": "2026-12-13T02:00:09.465Z",
+  "route": "Planetary Computer copy of manifest.safe (anonymous token); MPC's copy names .tif where ESA names .jp2 (same length); sizes equal the CDSE node sizes and image SHA3-256 values equal CDSE STAC file:checksum, so the per-file SHA3-256 values are ESA's",
+  "N": {
+   "len": 71023,
+   "sha256_of_mpc_copy": "68a9d7705f2536073e9d74532b3f0cade210a689c31463f2bfa0f228a262b10a",
+   "dataObjects": 43,
+   "algorithm": "SHA3-256"
+  },
+  "S": {
+   "len": 69870,
+   "sha256_of_mpc_copy": "88ab3af79a57c2977245fb84431884839c9bc623794826cb6b530160acdbcee7",
+   "dataObjects": 43,
+   "algorithm": "SHA3-256"
+  }
+ },
+ "cdse_stac_safe_manifest": {
+  "fetchedUtc": "2026-12-13T02:02:08.949Z",
+  "raw_len": 656174,
+  "raw_sha256": "1923872bb19d2fd89887dee5fd143d2a5a1eba558539b0c72e028989698247b2",
+  "N": {
+   "size": 71023,
+   "file_checksum": "d50110f2366f82be655403fbebf06848fdbe76",
+   "meaning": "multihash 0xd5 md5, 16 bytes: f2366f82be655403fbebf06848fdbe76"
+  },
+  "S": {
+   "size": 69870,
+   "file_checksum": "d5011015c7747dd790aed64cdc94e2b5821230",
+   "meaning": "md5 15c7747dd790aed64cdc94e2b5821230"
+  },
+  "MTD_TL_note": "STAC granule_metadata file:checksum prefix d50120 + 32 bytes; the 32 bytes equal the manifest's SHA3-256 for MTD_TL.xml (N d244092a…, S 96dd9267…), so the prefix mislabels a SHA3-256 as md5; verify MTD_TL via the manifest"
+ }
+}
