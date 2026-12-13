@@ -4,7 +4,7 @@
  * No browser, no network, no served file read from the working tree. Runs in throw-away folders under $TMPDIR; the only
  * repository writes are unreferenced Git objects for the tree-object fault controls (no ref, branch, index or working-tree change).
  *   1  every gate passes on its reviewed pair (activation 0g, 0k; overview 0g, 0d (12 Dec 2026); radio astronomy 0b; Signals Animals 19b; swelldir 0g, 0j (12 Dec 2026, C5 preview);
- *      Schumann long-term 0h, soundscape 0g, spectral OLI 0e, seismic compare 15 (13 Dec 2026, C7 preview); s2pair 0g, 0h (13 Dec 2026, C6 preview); tooling 2a)
+ *      Schumann long-term 0h, soundscape 0g, spectral OLI 0e, seismic compare 15 (13 Dec 2026, C7 preview); s2pair 0g, 0h (13 Dec 2026, C6 preview); seismic compare 15b, spectral OLI 0d (13 Dec 2026, C6 RC); tooling 2a)
  *   2  each HIST_FAULT control fails its own gate and only that gate; an unknown control exits 2
  *   3  a recorded merge that does not join the pair fails the gate (pair integrity)
  *   4  in a shallow clone of HEAD every gate fails and says which commit is missing; nothing passes, nothing is skipped */
@@ -30,18 +30,18 @@ const N = child({});
 ok('1 harness ran', N.code === 0, N);
 const NF = N.res ? flat(N.res) : [];
 for (const r of NF) ok(`1 ${r.id}: ${r.name}`, r.pass, r.info);
-ok('1 twenty-one historical results (activation 0g and 0k; overview 0g and 0d; radio astronomy 0b; Signals Animals 19b; radio 0b; Schumann long-term 0f and 0h; soundscape 0f and 0g; bandplan 0d, 0h and 0e; swelldir 0g and 0j; spectral OLI 0e; seismic compare 15; s2pair 0g and 0h; tooling 2a)', NF.length === 21
-  && JSON.stringify(NF.map(r => r.id + ':' + r.name.split(' ')[0])) === JSON.stringify(['activation:0g', 'activation:0k', 'overview:0g', 'overview:0d', 'radioastro:0b', 'animals:19b', 'radio:0b', 'schumannlt:0f', 'schumannlt:0h', 'soundscape:0f', 'soundscape:0g', 'bandplan:0d', 'bandplan:0h', 'bandplan:0e', 'swelldir:0g', 'swelldir:0j', 'spectraloli:0e', 'seismiccompare:15', 's2pair:0g', 's2pair:0h', 'tooling:2a']), NF.map(r => r.id + ':' + r.name.split(' ')[0]));
+ok('1 twenty-three historical results (activation 0g and 0k; overview 0g and 0d; radio astronomy 0b; Signals Animals 19b; radio 0b; Schumann long-term 0f and 0h; soundscape 0f and 0g; bandplan 0d, 0h and 0e; swelldir 0g and 0j; spectral OLI 0e and 0d; seismic compare 15 and 15b; s2pair 0g and 0h; tooling 2a)', NF.length === 23
+  && JSON.stringify(NF.map(r => r.id + ':' + r.name.split(' ')[0])) === JSON.stringify(['activation:0g', 'activation:0k', 'overview:0g', 'overview:0d', 'radioastro:0b', 'animals:19b', 'radio:0b', 'schumannlt:0f', 'schumannlt:0h', 'soundscape:0f', 'soundscape:0g', 'bandplan:0d', 'bandplan:0h', 'bandplan:0e', 'swelldir:0g', 'swelldir:0j', 'spectraloli:0e', 'spectraloli:0d', 'seismiccompare:15', 'seismiccompare:15b', 's2pair:0g', 's2pair:0h', 'tooling:2a']), NF.map(r => r.id + ':' + r.name.split(' ')[0]));
 
 // 2. fault controls: each fails its own gate and nothing else
 const TARGET = { 'activation-0g-inverse': 'activation:0g', 'activation-0k-scope': 'activation:0k', 'overview-0g-payload': 'overview:0g', 'overview-0d-over': 'overview:0d', 'overview-0d-nogrowth': 'overview:0d', 'overview-0d-inverse': 'overview:0d', 'radioastro-0b-over': 'radioastro:0b',
   'radioastro-0b-nogrowth': 'radioastro:0b', 'animals-19b-over': 'animals:19b', 'radio-0b-over': 'radio:0b', 'radio-0b-nogrowth': 'radio:0b',
-  'schumannlt-0f-over': 'schumannlt:0f', 'schumannlt-0h-loader': 'schumannlt:0h', 'soundscape-0f-over': 'soundscape:0f', 'soundscape-0g-loader': 'soundscape:0g', 'seismiccompare-15-over': 'seismiccompare:15', 'spectraloli-0e-section1': 'spectraloli:0e', 'bandplan-0d-over': 'bandplan:0d', 'bandplan-0h-other': 'bandplan:0h', 'bandplan-0e-over': 'bandplan:0e', 'swelldir-0g-over': 'swelldir:0g', 'swelldir-0j-other': 'swelldir:0j', 's2pair-0g-over': 's2pair:0g', 's2pair-0h-other': 's2pair:0h', 'tooling-2a-served': 'tooling:2a', 'tooling-2a-manifest': 'tooling:2a' };
+  'schumannlt-0f-over': 'schumannlt:0f', 'schumannlt-0h-loader': 'schumannlt:0h', 'soundscape-0f-over': 'soundscape:0f', 'soundscape-0g-loader': 'soundscape:0g', 'seismiccompare-15-over': 'seismiccompare:15', 'seismiccompare-15b-over': 'seismiccompare:15b', 'spectraloli-0d-over': 'spectraloli:0d', 'spectraloli-0e-section1': 'spectraloli:0e', 'bandplan-0d-over': 'bandplan:0d', 'bandplan-0h-other': 'bandplan:0h', 'bandplan-0e-over': 'bandplan:0e', 'swelldir-0g-over': 'swelldir:0g', 'swelldir-0j-other': 'swelldir:0j', 's2pair-0g-over': 's2pair:0g', 's2pair-0h-other': 's2pair:0h', 'tooling-2a-served': 'tooling:2a', 'tooling-2a-manifest': 'tooling:2a' };
 const { FAULTS } = (() => { const r = spawnSync(process.execPath, ['-e', `process.env.HIST_FAULT='';console.log(JSON.stringify(Object.keys(require(${JSON.stringify(MOD)}).FAULTS)))`], { encoding: 'utf8' }); return { FAULTS: JSON.parse(r.stdout) }; })();
 ok('2 every fault control the module defines has a target here', JSON.stringify(FAULTS.slice().sort()) === JSON.stringify(Object.keys(TARGET).sort()), FAULTS);
 for (const f of FAULTS) { const R = child({ HIST_FAULT: f }), F = R.res ? flat(R.res) : [];
   const failed = F.filter(r => !r.pass).map(r => r.id + ':' + r.name.split(' ')[0]);
-  ok(`2 HIST_FAULT=${f} fails exactly ${TARGET[f]}`, R.code === 0 && F.length === 21 && JSON.stringify(failed) === JSON.stringify([TARGET[f]]), { failed, code: R.code, err: R.err && R.err.slice(0, 200) }); }
+  ok(`2 HIST_FAULT=${f} fails exactly ${TARGET[f]}`, R.code === 0 && F.length === 23 && JSON.stringify(failed) === JSON.stringify([TARGET[f]]), { failed, code: R.code, err: R.err && R.err.slice(0, 200) }); }
 { const r = spawnSync(process.execPath, [__filename], { env: { ...process.env, HIST_FAULT: 'not-a-control', HG_CHILD: '1' }, encoding: 'utf8' });
   ok('2 an unknown HIST_FAULT exits 2 (no run with an unapplied fault)', r.status === 2 && /not a known fault control/.test(r.stdout), [r.status, r.stdout.slice(0, 120)]); }
 
