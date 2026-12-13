@@ -30,6 +30,18 @@
  *                                                  merge fbafe04 (first parent 02648da, second parent the RC head b6af505)
  *   (Measured "this tree against 74c07b5"; they fail by construction once C5 adds to signals.html. Frozen on 12 Dec 2026 under the
  *    C5 branch preview, as the C4 preview froze C13's 0d and 0h; assertions and the 3,500 B cap unchanged.)
+ *   Schumann long-term 0h, soundscape 0g   every inline loader of the suite's frozen base is byte-identical in the candidate page
+ *                       (C3 pair 8a86c9d / cb4e0fe; C8 pair bba73d2 / be06388). Measured "this tree", they fail by construction once a later
+ *                       release legitimately restamps another section's loader (C7 restamps the §1 host loader). Frozen on 13 Dec 2026 under
+ *                       the C7 branch preview, as C5 froze C4's 0g and 0j; assertions and counts unchanged.
+ *   spectral OLI 0e     §2 C2: section 1 unchanged byte for byte (its HTML and signals-landsat.js)
+ *                                                  candidate 05ef230 (approved RC head)  base e4e3e75   merge 5d5d293
+ *   (Measured "this tree against e4e3e75"; it fails by construction once C7 changes §1 under its own review. Frozen on 13 Dec 2026
+ *    under the C7 branch preview; assertion unchanged. The suite's 0d (A13 html growth, this tree) is carried test debt, untouched.)
+ *   seismic compare 15  §6 C5 static growth           candidate f5aa961 (served candidate)  base 9cb17b1 (main at the C5 go, the suite's base)
+ *                                                  merge d3f35f3 (first parent 9cb17b1, second parent the RC head f09ecfd)
+ *   (Measured "this tree against 9cb17b1"; it fails by construction once C7 adds to signals.html. Frozen on 13 Dec 2026 under the C7
+ *    branch preview; assertion and the 2,500 B cap unchanged.)
  *   tooling 2a          tooling merge changed no served file
  *                                                  candidate 6da8322 (approved head)     base manifest = F1 manifest
  *                                                  reviews/evidence/2026-12-08-signals-polish-rc-manifest.json (30138af2…e2b8)  merge 076ca70
@@ -75,6 +87,11 @@ const PAIRS = {
   swelldir: { candidate: 'ec8c2f8807647dbb405eb200e4c05bd1a412dd15', base: '74c07b56fbecb54d74a8c0238d0ee8e4ae56898c',
     merges: ['fbafe04baa07efb7d3d46f74427d15ebbfca3a71'], what: '§3 C4 wave directions (served candidate; base = main at the C4 go, which the suite measured against)',
     chain: [['fbafe04baa07efb7d3d46f74427d15ebbfca3a71', '02648dafe51318705a28a1a8d0cf619ff4df86a5', 'b6af5058cf1ec6330d5ca928fec0cc528b2a76c3']], ancestor: true },
+  spectraloli: { candidate: '05ef23061323f7507b3bd77a2a0468f1e4430c2e', base: 'e4e3e7574dbf0aea3fd8a1f90264a06159c49a69',
+    merges: ['5d5d2935d5863c0a77a4d30d01bd6f6bebf606de'], what: '§2 C2 Landsat 8 OLI overlay (approved RC head; base = main it was merged onto)' },
+  seismiccompare: { candidate: 'f5aa961a01b4aac670b7c5eb7868acfd98cccd83', base: '9cb17b1bd8ba563cc15d6936be70e4741d397068',
+    merges: ['d3f35f3af32f8e52f68412968178f11ba32b3054'], what: '§6 C5 second station (served candidate; base = main at the C5 go, which the suite measured against)',
+    chain: [['d3f35f3af32f8e52f68412968178f11ba32b3054', '9cb17b1bd8ba563cc15d6936be70e4741d397068', 'f09ecfd83e7e07cd310ada4dd268d50b183fdc49']], ancestor: true },
   tooling: { candidate: '6da83223c9c96c387680ca2e6b8c12ba9143889a', base: '8aa1d0ad8e8654f7b1d7d011f1dc2c5d583aa2fa',
     merges: ['076ca70df7b4c08eaa1638c9037eabf582fc4215'], what: 'tooling and test repairs (approved head; no served change against the F1 manifest)',
     manifest: 'reviews/evidence/2026-12-08-signals-polish-rc-manifest.json', manifestSha: '30138af27de93347e6ad0f25cbf32df05aa086a23a3531f162b7c8c50e5ce2b8' },
@@ -101,6 +118,10 @@ const FAULTS = {
   'bandplan-0e-over': 'the candidate sources.html grows to one byte over the 1,500 B budget',
   'swelldir-0g-over': 'the candidate signals.html grows to one byte over the 3,500 B budget',
   'swelldir-0j-other': 'the candidate signals.html also changes a line outside the C4 panel, loader and cache key',
+  'schumannlt-0h-loader': 'the candidate signals.html carries one extra space inside one of the frozen base\'s inline loaders',
+  'soundscape-0g-loader': 'the candidate signals.html carries one extra space inside one of the frozen base\'s inline loaders',
+  'spectraloli-0e-section1': 'the candidate signals.html carries one extra space inside section 1',
+  'seismiccompare-15-over': 'the candidate signals.html grows to one byte over the 2,500 B budget',
   'tooling-2a-served': 'one served file (sources.html) in the candidate export carries one extra byte',
   'tooling-2a-manifest': 'the base manifest in the candidate export is altered, so its pinned sha256 no longer matches',
 };
@@ -242,8 +263,25 @@ function growthGate(root, id, test, LIMIT, label, positive) {
   return [{ name: `${test} (historical) signals.html static growth of candidate ${short(P.candidate)} over its base ${short(P.base)} within ${LIMIT} B (${label})`, pass: (!positive || growth > 0) && growth <= LIMIT, info: growth }];
 }
 const radio = root => growthGate(root, 'radio', '0b', 7000, 'D8', true);            // as in signals-radio-ui at b232e15 (growth > 0 and ≤ 7,000 B)
-const schumannlt = root => growthGate(root, 'schumannlt', '0f', 4500, 'D7; Chad 10 Dec', false);   // as in signals-schumann-longterm-ui at 8a86c9d (≤ 4,500 B)
-const soundscape = root => growthGate(root, 'soundscape', '0f', 4600, 'D9; Chad 10 Dec', false);   // as in signals-soundscape-ui at bba73d2 (≤ 4,600 B)
+function loadersGate(root, id, test, count, label) {   // every inline loader of the base page appears byte-identical in the candidate page
+  const P = PAIRS[id], bs = show(root, P.base, 'signals.html').toString('utf8'); let cand = show(root, P.candidate, 'signals.html').toString('utf8');
+  const loaders = bs.match(/<script>\(\(\)=>\{.*?<\/script>/gs) || [];
+  if (FAULT === `${id}-${test}-loader`) { const x = loaders[loaders.length - 1]; cand = cand.replace(x, x.replace('const ', 'const  ')); }
+  return [{ name: `${test} (historical) every inline loader of base ${short(P.base)} is byte-identical in candidate ${short(P.candidate)} (${loaders.length}; ${label})`,
+    pass: count(loaders.length) && loaders.every(x => cand.includes(x)), info: loaders.filter(x => !cand.includes(x)).map(x => x.slice(0, 60)) }];
+}
+const schumannlt = root => [...growthGate(root, 'schumannlt', '0f', 4500, 'D7; Chad 10 Dec', false),   // as in signals-schumann-longterm-ui at 8a86c9d (≤ 4,500 B)
+  ...loadersGate(root, 'schumannlt', '0h', n => n === 14, 'exactly 14, as the suite')];
+const soundscape = root => [...growthGate(root, 'soundscape', '0f', 4600, 'D9; Chad 10 Dec', false),   // as in signals-soundscape-ui at bba73d2 (≤ 4,600 B)
+  ...loadersGate(root, 'soundscape', '0g', n => n >= 14, 'at least 14, as the suite')];
+function spectraloli(root) {   // as in signals-spectral-oli-ui at 05ef230 (0e: section 1 HTML and signals-landsat.js equal the base)
+  const P = PAIRS.spectraloli, em = x => x.slice(x.indexOf('<section id="em"'), x.indexOf('</section>', x.indexOf('<section id="em"')));
+  let cand = show(root, P.candidate, 'signals.html').toString('utf8'); const base = show(root, P.base, 'signals.html').toString('utf8');
+  if (FAULT === 'spectraloli-0e-section1') cand = cand.replace('<section id="em" ', '<section id="em"  ');
+  const same = em(cand) === em(base) && em(base).length > 500 && show(root, P.candidate, 'signals-landsat.js').equals(show(root, P.base, 'signals-landsat.js'));
+  return [{ name: `0e (historical) candidate ${short(P.candidate)} leaves section 1 (its HTML and signals-landsat.js) byte-identical to its base ${short(P.base)}`, pass: same, info: null }];
+}
+const seismiccompare = root => growthGate(root, 'seismiccompare', '15', 2500, 'C5 §9', false);   // as in signals-seismic-compare-ui at f5aa961 (≤ 2,500 B)
 
 function bandplan(root) {   // as in signals-bandplan-ui at 2e8f625 (0d: growth > 0 and ≤ 2,500 B; 0h: outside the C13 block and loader equals the base)
   const P = PAIRS.bandplan, LIMIT = 2500; let cand = show(root, P.candidate, 'signals.html').toString('utf8'); const base = show(root, P.base, 'signals.html').toString('utf8');
@@ -273,7 +311,7 @@ function swelldir(root) {   // as in signals-swelldir-ui at ec8c2f8 (0g: growth 
     { name: `0j (historical) candidate ${short(P.candidate)} signals.html outside the C4 panel, loader and cache key equals its base ${short(P.base)}`, pass: strip(cand) === base, info: null }];
 }
 
-const GATES = { activation, overview, radioastro, animals, radio, schumannlt, soundscape, bandplan, swelldir, tooling };
+const GATES = { activation, overview, radioastro, animals, radio, schumannlt, soundscape, bandplan, swelldir, spectraloli, seismiccompare, tooling };
 
 // run(id[, root]) -> [{ name, pass, info }]; a missing commit or a broken pair is one failing result naming the problem
 function run(id, root = DEFAULT_ROOT) {

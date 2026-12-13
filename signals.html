@@ -160,7 +160,10 @@ addEventListener('pagehide',()=>{stop('when you left');g++;clear();busy=false;b.
       <button type="button" id="em-open">Show the band comparison (four files, about 254 KB)</button>
       <p class="sg-status" id="em-status" role="status" aria-live="polite">Not loaded. Nothing is fetched until you ask; the first time also loads this section’s code, about 22 KB. Other views are fetched when you choose them.</p>
     </div>
-    <div class="sg-view" id="em-view" hidden></div>
+    <div class="s2-pair"><div class="sg-view" id="em-view" hidden></div>
+    <div id="s2"><div class="sg-load"><button type="button" id="s2-open" disabled>Compare with Sentinel-2C</button>
+      <p class="sg-status" id="s2-status" role="status" aria-live="polite">Open the Landsat comparison first. The same morning seen by ESA’s Sentinel-2C about 14 minutes later; nothing is fetched until you ask.</p></div>
+    <div class="sg-view" id="s2-view" hidden></div></div></div>
     <p class="dim">Credit: Landsat 9 Collection 2 Level-2 image courtesy of the U.S. Geological Survey (dataset DOI 10.5066/P9OGBGM6). Pictures, readouts and tables by Mother Earth; no USGS endorsement implied. <a href="sources.html#signals-em">Sources &amp; Details</a></p>
   </section>
 
@@ -749,11 +752,24 @@ addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.text
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the band comparison ('+w+'). Nothing is shown.'};
 b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgLandsat){window.__sgLandsat.open(t0);return}if(s)return;const k=++g;
-b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-landsat.js?v=202612032000';s.integrity='sha384-x8DAEz8/z7HmJOTNgiBhKTNmZ3ISUxL1esPNmKQvnt731L0l4mxCKgcnAB5x1quW';
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-landsat.js?v=202612130700';s.integrity='sha384-3FIxEEkUzTkW4GM5/V9yOEOR0NP9fzZ4frFw4X7jSZJpydMzEuS6neuwQYsW1nGC';
 tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgLandsat)return f(k,'its code is not usable');g++;window.__sgLandsat.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
+<script>(()=>{const b=document.getElementById('s2-open'),st=document.getElementById('s2-status');let g=0,s=null,tm=0,bad='';
+const T={idle:'Open the Landsat comparison first.',loading:'Waiting for Landsat…',failed:'Landsat couldn’t load; the comparison needs it.'};
+const sync=d=>{if(window.__sgS2pair||s)return;const k=d&&!d.released?d.state:'idle';b.disabled=k!=='ready';
+st.textContent=k==='ready'?(bad||'Not loaded. Nothing is fetched until you ask (four files, about 0.27 MB).'):(d&&d.released?'Released; open again to reload. ':'')+(T[k]||T.idle)};
+document.addEventListener('sg:landsat',e=>sync(e.detail));
+const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
+const f=(k,w)=>{if(k!==g)return;g++;drop();b.textContent='Try again';bad='Couldn’t load the Sentinel-2C comparison ('+w+'). Nothing is shown.';sync(window.__sgLandsatState&&window.__sgLandsatState.snapshot)};
+b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgS2pair){window.__sgS2pair.open(t0);return}if(s)return;const k=++g;bad='';
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-s2pair.js?v=202612130720';s.integrity='sha384-fNxf4VbfHhvw5659Hd1zPaJShb9KGoYnY8zoYfXYMc7jJpu5Dbb53CNKF5ULS36f';
+tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));
+s.onload=()=>{if(k!==g)return;drop();if(!window.__sgS2pair)return f(k,'its code is not usable');g++;window.__sgS2pair.open(t0)};
+s.onerror=()=>f(k,'its code could not be fetched or did not match its fingerprint');document.body.appendChild(s)});
+addEventListener('pagehide',()=>{if(!s)return;g++;drop();sync(null)})})();</script>
 <script>(()=>{const b=document.getElementById('si-open'),st=document.getElementById('si-status'),L=b.textContent;let g=0,s=null,tm=0;
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the detection chart ('+w+'). The chart is not shown; the description and table stay available.'};

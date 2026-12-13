@@ -1,0 +1,206 @@
+{
+ "observation": "sig-1-sentinel2c-l2a-34hbh-20251125, two products of datatake GS2C_20251125T082311_006383_N05.11",
+ "products": {
+  "N": {
+   "safe": "S2C_MSIL2A_20251125T082311_N0511_R121_T34HBH_20251125T140511.SAFE",
+   "granule": "L2A_T34HBH_A006383_20251125T083724",
+   "tile_sensing_time_utc": "2025-11-25T08:50:01.797Z"
+  },
+  "S": {
+   "safe": "S2C_MSIL2A_20251125T082311_N0511_R121_T34HBH_20251125T123314.SAFE",
+   "granule": "L2A_T34HBH_A006383_20251125T085001",
+   "tile_sensing_time_utc": "2025-11-25T08:50:08.401Z"
+  }
+ },
+ "inputs": {
+  "list": "phase1/signals/c7-acquisition-list.json",
+  "list_sha256": "d2ed9bffe6a24658123296cd5bdea3afe2d2f158462679dec7f8b2e1da33a712",
+  "files_checked": 44,
+  "bytes": 206343057,
+  "checksums": "ESA SHA3-256 from manifest.safe (MD5 for the manifests)"
+ },
+ "grid": {
+  "crs": "EPSG:32734",
+  "window_20m_half_open": {
+   "cols": [
+    2502,
+    4983
+   ],
+   "rows": [
+    1965,
+    5382
+   ]
+  },
+  "display_cells": [
+   827,
+   1139
+  ],
+  "edges_x": [
+   250020,
+   299640
+  ],
+  "edges_y": [
+   6192400,
+   6260740
+  ]
+ },
+ "scaling": "reflectance = (DN + BOA_ADD_OFFSET) / BOA_QUANTIFICATION_VALUE = (DN - 1000) / 10000, from each MTD_MSIL2A.xml",
+ "views": {
+  "natural": {
+   "bands": [
+    "B04",
+    "B03",
+    "B02"
+   ],
+   "stretch": [
+    0.0,
+    0.3
+   ]
+  },
+  "nir": {
+   "bands": [
+    "B8A",
+    "B04",
+    "B03"
+   ],
+   "stretch": [
+    0.0,
+    0.45
+   ]
+  },
+  "swir": {
+   "bands": [
+    "B12",
+    "B11",
+    "B04"
+   ],
+   "stretch": [
+    0.0,
+    0.45
+   ]
+  }
+ },
+ "rules": "assessment rev 2.3 §3.3-§3.5 (DETFOO, DN 0, guard, QUALIT 1-4; source N else S; SCL 0,1,3,8,9,10,11, DN 65535, QUALIT 5-8 per view band; any-of-four, any-of-nine)",
+ "reasons_classes": [
+  "none",
+  "not acquired",
+  "saturated or defective",
+  "cross-talk correction incomplete",
+  "cloud",
+  "cloud shadow",
+  "thin cirrus",
+  "snow"
+ ],
+ "excluded_cells": {
+  "natural": 1847,
+  "nir": 1837,
+  "swir": 5229
+ },
+ "marked_cells": {
+  "natural": 6362,
+  "nir": 6362,
+  "swir": 6319
+ },
+ "shown_cells_inside_crop": {
+  "natural": 936183,
+  "nir": 936193,
+  "swir": 932815
+ },
+ "cells_inside_crop": 938025,
+ "source_cells_20m": {
+  "N": 7223560,
+  "S": 1254017,
+  "none": 0
+ },
+ "overlap_final": {
+  "B02": {
+   "cells": 2404305,
+   "median_abs_dn": 59.0,
+   "p99_abs_dn": 128.0,
+   "signed_median_dn": -59.0
+  },
+  "B03": {
+   "cells": 2404304,
+   "median_abs_dn": 43.0,
+   "p99_abs_dn": 107.0,
+   "signed_median_dn": -43.0
+  },
+  "B04": {
+   "cells": 2404304,
+   "median_abs_dn": 34.0,
+   "p99_abs_dn": 107.0,
+   "signed_median_dn": -33.0
+  },
+  "B8A": {
+   "cells": 2404305,
+   "median_abs_dn": 22.0,
+   "p99_abs_dn": 131.0,
+   "signed_median_dn": -22.0
+  },
+  "B11": {
+   "cells": 2401318,
+   "median_abs_dn": 6.0,
+   "p99_abs_dn": 82.0,
+   "signed_median_dn": -5.0
+  },
+  "B12": {
+   "cells": 2401334,
+   "median_abs_dn": 2.0,
+   "p99_abs_dn": 66.0,
+   "signed_median_dn": -2.0
+  }
+ },
+ "d11": "explicit exception for this product pair to the 50 DN overlap rule (triggered: B02 median 59 DN); values as ESA delivered, no normalisation, blending or shift",
+ "registration": {
+  "versus": "Landsat 9 SR_B5 (reference) and S2 B8A (moving)",
+  "windows": 20,
+  "confident": 20,
+  "result": "measured",
+  "consistent": 20,
+  "correction_east_m": -3.0,
+  "correction_north_m": -3.0,
+  "median_offset_m": 4.24,
+  "applied": false,
+  "wording": "estimated median relative offset in tested land windows; not an absolute geolocation accuracy or an upper bound"
+ },
+ "assets": {
+  "natural-60m.webp": {
+   "bytes": 237624,
+   "sha256": "05c4f75c049325c63ce39133be2d3b68e838b1cd0370c60cd471375797ed142d"
+  },
+  "nir-60m.webp": {
+   "bytes": 210050,
+   "sha256": "9485cf27cd8a0f5f564f77eadfbbeeda71e08685d1db93cc2da7e7912ef8207b"
+  },
+  "swir-60m.webp": {
+   "bytes": 223260,
+   "sha256": "167f78cfe59dd65b78a2cd99e62549070c0006417518987a3a62c540bb7740a1"
+  },
+  "reasons-natural-60m.png": {
+   "bytes": 3431,
+   "sha256": "ce503c2a3e1840000eb42890058a0a75c47f4d323d4f3e83cdfdd327e87d31ca"
+  },
+  "reasons-nir-60m.png": {
+   "bytes": 3411,
+   "sha256": "6232ee56807e6c2709a13648f511c99120d55c8890f9dc8a76f362eca010988c"
+  },
+  "reasons-swir-60m.png": {
+   "bytes": 7288,
+   "sha256": "c3f6696a9008a2066437fe466325979e22205f98253720c42525e6b15e9a64b2"
+  },
+  "places.json": {
+   "bytes": 6016,
+   "sha256": "039deb99033bd7620e5de57e58bd871f61fe03fcc24cf962eed916b4d05dbcd9"
+  }
+ },
+ "encoder": {
+  "webp_quality": 89,
+  "webp_alpha": "lossless (alpha_quality 100)",
+  "method": 6,
+  "pillow": "13.0.0",
+  "numpy": "2.5.3",
+  "rasterio": "1.4.4"
+ },
+ "last_checked": "2026-12-13",
+ "licence": "Contains modified Copernicus Sentinel data 2025 (ESA, processed by Mother Earth); L2A DOI 10.5270/S2_-znk9xsj; CDSE Terms and the EU Legal Notice"
+}

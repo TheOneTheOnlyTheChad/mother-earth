@@ -4,7 +4,10 @@
  * generation; a 20 s deadline; bodies capped at 1.25 x their pinned size; every file sha256-checked before use; abort on leave;
  * stale results rejected; one retry on a network failure only. Composition (8.6): reasons underlay, then the view picture
  * (excluded cells transparent), then the high-aerosol overlay drawn only over opaque optical pixels (source-atop); never on thermal.
- * An optical view is shown only when its picture and the aerosol overlay are both loaded, checked and decoded. */
+ * An optical view is shown only when its picture and the aerosol overlay are both loaded, checked and decoded.
+ * C7 bridge (assessment C7 rev 2.3 §7.1): a read-only 'sg:landsat' event on document carrying a frozen snapshot
+ * {gen, state, view, vstate, sel, released}, sent on open, after each committed render, place selection, failure and pagehide;
+ * the latest snapshot is kept as __sgLandsatState.snapshot. Nothing outside this module writes its state. */
 (() => {
 'use strict';
 const $ = id => document.getElementById(id);
@@ -39,10 +42,12 @@ const CARD = [
 
 const LATE = 'it took longer than 20 seconds';
 const S = { state: 'idle', why: '', gen: 0, ctl: null, view: 'natural', vstate: 'idle', vwhy: '', ov: 'idle', ovWhy: '', un: 'idle', overlayOn: true,
-  sel: -1, P: null, bmp: {}, fly: {}, ctl2: null, ovCanvas: null, underBmp: null, mark: null, retries: 0, bytes: {} };
+  sel: -1, P: null, bmp: {}, fly: {}, ctl2: null, ovCanvas: null, underBmp: null, mark: null, retries: 0, bytes: {}, on: false, snap: null };
+const emit = (released = false) => { S.snap = Object.freeze({ gen: S.gen, state: S.state, view: S.view, vstate: S.vstate, sel: S.sel, released });
+  document.dispatchEvent(new CustomEvent('sg:landsat', { detail: S.snap })); };
 window.__sgLandsatState = Object.freeze({ get state() { return S.state; }, get why() { return S.why; }, get view() { return S.view; }, get vstate() { return S.vstate; },
   get vwhy() { return S.vwhy; }, get ov() { return S.ov; }, get ovWhy() { return S.ovWhy; }, get un() { return S.un; }, get overlayOn() { return S.overlayOn; },
-  get sel() { return S.sel; }, get mark() { return S.mark && S.mark.slice(); }, get gen() { return S.gen; }, get retries() { return S.retries; }, get bytes() { return Object.assign({}, S.bytes); } });
+  get sel() { return S.sel; }, get snapshot() { return S.snap; }, get mark() { return S.mark && S.mark.slice(); }, get gen() { return S.gen; }, get retries() { return S.retries; }, get bytes() { return Object.assign({}, S.bytes); } });
 
 const btn = $('em-open'), status = $('em-status'), root = $('em-view');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -79,7 +84,7 @@ function overlayFrom(bmp) {   // 1-bit cells -> yellow tint (alpha 115) with a 2
 }
 
 function retire() { S.gen++; if (S.ctl) { S.ctl.abort(); S.ctl = null; } if (S.ctl2) { S.ctl2.abort(); S.ctl2 = null; } }
-function clearView() { root.hidden = true; root.inert = false; root.style.visibility = ''; root.innerHTML = '';
+function clearView() { S.on = false; root.hidden = true; root.inert = false; root.style.visibility = ''; root.innerHTML = '';
   for (const b of Object.values(S.bmp)) { try { b.close(); } catch (e) { /* ignore */ } }
   if (S.underBmp) { try { S.underBmp.close(); } catch (e) { /* ignore */ } }
   for (const f of Object.values(S.fly)) if (f && f.stop) f.stop();
@@ -88,7 +93,7 @@ function fail(gen, why) {
   if (gen !== S.gen) return;
   retire(); clearView(); S.state = 'failed'; S.why = why;
   status.textContent = `Couldn’t load the band comparison (${why}). Nothing is shown.`;
-  btn.hidden = false; btn.disabled = false; btn.textContent = 'Try again';
+  btn.hidden = false; btn.disabled = false; btn.textContent = 'Try again'; emit();
 }
 
 const CSS = `.em-sel{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.em-vb[aria-pressed=true]{outline:2px solid #ff5ea8}
@@ -160,11 +165,12 @@ function render() {
 }
 // later draws (view loads, view switches, the aerosol toggle): a drawing failure fails this view only, never escapes
 function paint() {
-  try { render(); return; } catch (e) {
+  try { render(); if (S.on) emit(); return; } catch (e) {
     const k = S.view, b = S.bmp[k]; if (b) { try { b.close(); } catch (e2) { /* ignore */ } }
     S.bmp[k] = null; S.vwhy = 'this view could not be drawn';
   }
   try { render(); } catch (e) { const f = $('em-fig'); if (f) f.hidden = true; S.vstate = 'failed'; }
+  finally { if (S.on) emit(); }
 }
 function drawMark() {
   const m = $('em-mk'); if (!m) return; const x = m.getContext('2d'); x.clearRect(0, 0, CW, CH); S.mark = null;
@@ -177,7 +183,7 @@ function select(i) {
   S.sel = i; const p = S.P.places[i];
   for (const tr of root.querySelectorAll('tbody tr')) tr.classList.toggle('on', +tr.dataset.i === i);
   $('em-selt').textContent = `Marked: ${p.place}, the 30 m pixel at scene row ${p.scene_row}, column ${p.scene_col} (${Math.abs(p.lat).toFixed(4)}° S, ${p.lon.toFixed(4)}° E).${p.optical_caution ? ' Caution — ' + p.optical_caution + '.' : ''}`;
-  drawMark();
+  drawMark(); if (S.on) emit();
 }
 // One view's picture: its own controller (also aborted with the panel's) and a 20 s deadline from t0. Expiry is final:
 // the load is aborted and recorded as failed, and a late answer is closed, never adopted. Choosing the view again starts afresh.
@@ -215,7 +221,7 @@ function show(k) {
 async function open(t0) {
   retire(); clearView();
   const gen = S.gen, ctl = new AbortController(); S.ctl = ctl; S.state = 'loading'; S.why = ''; S.retries = 0; S.bytes = {}; S.view = 'natural'; S.overlayOn = true;
-  btn.disabled = true; status.textContent = 'Loading the band comparison (four files, about 254 KB)…';
+  btn.disabled = true; status.textContent = 'Loading the band comparison (four files, about 254 KB)…'; emit();
   const left = () => DEADLINE_MS - (performance.now() - t0);
   const timer = setTimeout(() => fail(gen, LATE), Math.max(0, left()));
   const alive = () => gen === S.gen && !ctl.signal.aborted;
@@ -237,8 +243,8 @@ async function open(t0) {
     if (!alive()) return;
     if (left() < 0) { S.state = 'loading'; throw new Error(LATE); }   // preparation itself may cross the deadline while the timer cannot run
     clearTimeout(timer); S.ctl = null; S.ctl2 = new AbortController();
-    root.style.visibility = ''; root.inert = false; btn.hidden = true;   // commit
-    status.textContent = 'Loaded: one Landsat 9 overpass of Cape Town, 25 November 2025, in four views, with values at eight places.';
+    root.style.visibility = ''; root.inert = false; btn.hidden = true; S.on = true;   // commit
+    status.textContent = 'Loaded: one Landsat 9 overpass of Cape Town, 25 November 2025, in four views, with values at eight places.'; emit();
   } catch (e) {
     clearTimeout(timer); if (!alive()) return;
     fail(gen, e.name === 'AbortError' ? 'the request was cancelled' : (e.message || 'the observation could not be shown'));
@@ -248,7 +254,7 @@ addEventListener('pagehide', () => {
   if (S.state === 'idle') return;
   retire(); clearView(); S.state = 'idle'; S.why = '';
   btn.hidden = false; btn.disabled = false; btn.textContent = 'Show the band comparison again';
-  status.textContent = 'Released when you left the page. Nothing is loaded; open it again to reload.';
+  status.textContent = 'Released when you left the page. Nothing is loaded; open it again to reload.'; emit(true);
 });
 window.__sgLandsat = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); } });
 })();

@@ -1,5 +1,7 @@
 # SIGNALS programme checklist (compact current view)
 
+**Rev 184, 13 Dec 2026 — compact current view.** Rev 184: **C7** ☑ GPT science r2 recheck PASS filed; ☑ Chad's preview go (per-view reasons; caps 275,000 / 252,000 / 260,000 B); ☑ branch preview `signals-c7-build` built and tested (all caps met at WebP q89, P1); ☐ GPT's preview review; ☐ Chad's P1 decision; ☐ RC and Approve line. C1 protected, C5 pins in force, everything else carried.
+
 **Rev 183, 13 Dec 2026 — compact current view.** Rev 183: **C7** ☑ GPT science review filed unchanged; ☑ D11(a) and D12 adopted by Chad; ☑ assessment rev 2.3 (rules, precedence, per-view underlays, boundary toggle, sign convention, caps); ☑ science r2 on the retained files (six-band QUALIT, corrected populations, final overlap, boundary-zone registration); ☐ GPT's focused closure; ☐ preview build (Chad's go). C1 protected, C5 pins in force, everything else carried.
 
 **Rev 182, 13 Dec 2026 — compact current view.** Rev 182: **C7** ☑ science checks (V1 no swath edge; split-edge artefact excluded by the guards; SCL 0 consistent; 100 % coverage; N–S ≈ 1 m; Landsat–S2 ≈ 3 m/axis); ☐ **HOLD**: overlap offset over the threshold (D11) and QUALIT meanings unverified (D12), for GPT's review and Chad's decision; ☐ preview (Chad's go). C1 protected, C5 pins in force, everything else carried.

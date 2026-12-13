@@ -93,7 +93,9 @@ const growth = Buffer.byteLength(HTML) - BASE_HTML.length; console.log('measured
 // (same ≤ 4,600 B test; HIST_FAULT controls; missing history fails). The growth printed above is this tree against the old base, for information.
 for (const r of require('./signals/historical-gates.cjs').run('soundscape')) ok(r.name, r.pass, r.info);
 { const bs = BASE_HTML.toString(), loaders = bs.match(/<script>\(\(\)=>\{.*?<\/script>/gs) || [];
-  ok('0g every inline loader of the frozen base is byte-identical in this page (' + loaders.length + ')', loaders.length >= 14 && loaders.every(x => HTML.includes(x)), loaders.filter(x => !HTML.includes(x)).map(x => x.slice(0, 60)));
+  // 0g is a historical gate (13 Dec 2026, C7 preview): measured on the reviewed pair bba73d2 / be06388 in phase1/signals/historical-gates.cjs and
+  // reported above with 0f (same "at least 14 loaders, each byte-identical" test). Measured on this tree it failed by construction once C7 restamped §1's loader.
+  void loaders;
   const blk = (a, z) => { const i = bs.indexOf(a); return bs.slice(i, bs.indexOf(z, i) + z.length); };
   ok('0h the released §4 load block is byte-identical to the frozen base', HTML.includes(blk('<div class="sg-load" id="sd-load">', '</div>'))); }
 ok('0i released §4 module, FLAC, PNG and SOURCE byte-identical to the frozen base', cp.execSync(`git diff --quiet ${BASE_REF} -- signals-sound.js assets/signals/sound/ ; echo $?`, { cwd: ROOT }).toString().trim() === '0');

@@ -66,7 +66,9 @@ if (run('static') || run('em') || run('wording')) {
   console.log('measured', JSON.stringify(sizes));
   const em = s => s.slice(s.indexOf('<section id="em"'), s.indexOf('</section>', s.indexOf('<section id="em"')));
   const L0 = cp.execSync('git show e4e3e7574dbf0aea3fd8a1f90264a06159c49a69:signals-landsat.js', { cwd: ROOT, maxBuffer: 1 << 26 });
-  ok('0e A12 section 1 unchanged byte for byte (its HTML and signals-landsat.js, which holds its band captions)', em(htmlS) === em(HTML0) && rd('signals-landsat.js').equals(L0));
+  // 0e is a historical gate (13 Dec 2026, C7 preview): measured on C2's reviewed pair 05ef230 / e4e3e75 in phase1/signals/historical-gates.cjs
+  // (same "section 1 HTML and signals-landsat.js unchanged" test). Measured on this tree it failed by construction once C7 changed §1 under its own review.
+  void em; void L0; for (const r of require('./signals/historical-gates.cjs').run('spectraloli')) ok(r.name, r.pass, r.info);
   const note = htmlS.slice(htmlS.indexOf('id="sf-oli-tab"'), htmlS.indexOf('</details>', htmlS.indexOf('id="sf-oli-tab"')));
   for (const [n, re] of [['Landsat 8 named', /These are <b>Landsat 8<\/b> OLI bands/], ['OLI-2 sentence', /Section 1’s Cape Town image comes from Landsat 9’s OLI-2<\/b>, a similar instrument whose responses are not shown and were not used here/],
     ['not satellite measurements', /not satellite measurements/], ['NASA ranges differ', /NASA’s rounded band ranges \(band 7: 2\.11–2\.29 µm\), which differ slightly, and neither is the full response/],
