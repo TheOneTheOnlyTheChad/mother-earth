@@ -1,6 +1,6 @@
 # SIGNALS C7 (§1 Sentinel-2 pairing): assessment and bounded proposal
 
-**Rev 2, 13 Dec 2026** · Claude · **docs only, for GPT's focused recheck.** Branch `signals-c7-assessment` from main `1338ff1e139abcaa6012f064d7ec4832daeb1cc9`; rev 1 was `948cd712`. **Nothing was downloaded:** no image band, no mask, no product, no range read of imagery, no account, no sign-in, no provider contact, no build, no merge, no deployment. Only catalogue, STAC, Nodes listings, metadata XML (tile, product, datastrip, `manifest.safe`) and HEAD sizes were read (§1). Sentinel-1 radar stays a separate later step. C1 stays protected and unchanged; the C5 release pins (178 paths, `11f49599…e836`; verifier `ecb69b0a…55c0`) are untouched.
+**Rev 2.1, 13 Dec 2026** (narrow corrections on rev 2 `2184eea4`) · Claude · **docs only, plus a downloader drafted for review (not run).** Branch `signals-c7-assessment` from main `1338ff1e139abcaa6012f064d7ec4832daeb1cc9`; rev 1 was `948cd712`. **Nothing was downloaded:** no image band, no mask, no product, no range read of imagery, no account, no sign-in, no provider contact, no build, no merge, no deployment. Only catalogue, STAC, Nodes listings, metadata XML (tile, product, datastrip, `manifest.safe`) and HEAD sizes were read (§1). Sentinel-1 radar stays a separate later step. C1 stays protected and unchanged; the C5 release pins (178 paths, `11f49599…e836`; verifier `ecb69b0a…55c0`) are untouched.
 
 **Chad's go (12 Dec 2026, his own words):** "Go ahead with C7's bounded docs-only Sentinel-2 assessment, on its own branch from main `1338ff1e139abcaa6012f064d7ec4832daeb1cc9`. Assess pairing the existing Cape Town Landsat example with the Sentinel-2 acquisition noted in §1's assessment. […] Read documentation and metadata as needed, but no imagery downloads, account creation, provider contact, build, merge or deployment yet. Acquisition needs my separate go."
 
@@ -10,6 +10,25 @@
 - **Verdict: REVISE (R1–R5) before D1–D10 or acquisition are frozen.** Direction supported: the two-instrument experience, the ≈ 14-minute timing correction, B8A, the explicit missing thermal band and native-grid display.
 
 **Chad relayed (13 Dec):** "please file its review/evidence unchanged and address R1–R5 … Return rev 2 for focused recheck. Account setup, imagery downloads and build remain pending Chad's separate go. Keep C1 and C5 unchanged."
+
+**GPT's focused recheck of rev 2 (`2184eea4`):**
+- Filed unchanged as `reviews/2026-12-13-signals-c7-assessment-r2-recheck-gpt.md`: 8,818 B, sha256 `af45390965e9fb0b3e749f82ded5ad2150c1707d2f9afb701fdaa0888c6e3386`.
+- Its evidence zip is filed unchanged in `reviews/evidence/2026-12-13-signals-c7-assessment-r2-recheck-gpt/`: 31,584 B, sha256 `77c40dd4f7fedfc9205dfd501dc53864a08a58b5700c344695c033fff9715920`; its internal SHA256SUMS pass (6/6).
+- **Verdict: R1 and R3 closed; R5 supported (subject to the script review and Chad's go); narrow REVISE on R2 (SCL 0, unknown codes, hold rather than weaken on unverified masks) and R4 (host bytes, the snapshot, time origins, reopen accounting), plus softening the route wording.**
+
+**Chad (13 Dec):** "My CDSE account is created and I'm already signed in through Chrome. Use that existing session where supported. Finish GPT's narrow corrections and prepare the downloader for review; explain any additional authentication it actually needs. No downloads until the script passes review and I give the acquisition go."
+
+## Rev 2.1 corrections (GPT's recheck)
+
+| Item | Where | Change |
+|---|---|---|
+| R2 SCL 0 and unknown codes | §3.4, §3.5, §9, D4 | **SCL 0 (nodata) is excluded** in the per-child rule, the reason precedence, the fixtures and D4. Any SCL value outside 0–11 **fails validation and stops the build**; it is never treated as clear |
+| R2 unverified masks | §3.3, §9 V1/V2 | If a DETFOO/QUALIT encoding or a required validity rule can't be established, the build **holds and reports to Chad and GPT**. Any weaker policy is an explicit reviewed decision, never an automatic fallback |
+| R4 host bytes | §7.1, §7.5 | Host **data assets and request inventory** stay unchanged. The host **module grows** (≈ +600 B, measured at build) with a new SRI. Today's cold natural first open is **5 requests, 278,392 B** (module 24,231 + data 254,161); after the bridge it is re-measured against the **existing caps** (module 30,000 B, first open 300,000 B). No new cap is asked for |
+| R4 snapshot and time origins | §7.1, §7.3, §7.4 | The host keeps a **retained frozen snapshot** readable through `__sgLandsatState.snapshot`, so a late consumer starts from it. An automatic view-change attempt's **t0 is when the Sentinel-2 module receives the committed host event** |
+| R4 reopen | §7.5 | Reopen in the **same page** (module already loaded) = **3 data requests**; a **fresh page** = 4 with the module. Fault and retry traffic is reported separately from the payload caps |
+| Route wording | §0, §4.1 | "Smallest" softened: CDSE is recommended for its **known complete original-file sizes and ESA provenance**. The windowed estimate isn't a lower bound |
+| Downloader and authentication | §5.2, §5.3 | Account exists (Chad). **Why the Chrome session can't serve the download:** the download API needs an explicit Bearer token, which a website sign-in doesn't hand to other programs (§5.3). Downloader drafted for review: `phase1/signals/fetch_c7_cdse.py`, with an offline self-test. **Not run** |
 
 ## Response to GPT's review (R1–R5)
 
@@ -27,7 +46,7 @@
 - **Time:** Sentinel-2C saw the area **at about 08:50 UTC, about 14 minutes after** Landsat 9's scene-centre time (08:35:57.99). The two tile-average sensing times are 14 min 3.8 s and 14 min 10.4 s later. They are averages; exact crop-pixel times aren't established and aren't claimed (§2.3). The 08:23:11 in §1 is the datatake start, not Cape Town.
 - **No thermal band** on Sentinel-2. The thermal slot is explained, and the comparison falls back to an optical view (§7.3).
 - **Validity:** per-band detector footprints, the quality masks, all-band validity and one source per cell. The PB05.11 swath-edge artefact is **not expected** here (no swath edge crosses the tile), but the guards are applied anyway (§3.3).
-- **Acquisition (for Chad's separate go): 44 ESA original files, 206,343,057 B** (largest 25,876,205 B), every one checkable against ESA's own SHA3-256 values.
+- **Acquisition (for Chad's separate go): 44 ESA original files, 206,343,057 B** (largest 25,876,205 B), every one checkable against ESA's own SHA3-256 values. Recommended for its known complete sizes and ESA provenance, not as a proven minimum transfer.
 - **Route and account:** the route is the Copernicus Data Space Ecosystem, which **needs a free account Chad holds**. Chad runs the fetch script himself, so his credentials never reach Claude. The **pilot is a required file** (§5).
 - **Detail window (D6):** recommended **deferred**. If chosen later, a windowed read is about 2–8 MB (estimate) against 276 MB of full ESA files.
 
@@ -129,7 +148,7 @@
 1. for each of the six bands, `MSK_DETFOO_Bxx` shows the band was acquired at every native pixel the cell covers (for B02/B03/B04, the four 10 m pixels; for B8A/B11/B12, the cell itself);
 2. no band's DN is 0 (nodata);
 3. the cell isn't within one 20 m cell (8-neighbourhood) of P's nodata region, which guards the split;
-4. no band's `MSK_QUALIT` flags lost or degraded data at the cell. The layer meanings come from the PSD and are verified against the acquired files before use (V2); if they can't be verified, this rule is reported and not applied, never guessed.
+4. no band's `MSK_QUALIT` flags lost or degraded data at the cell. The layer meanings come from the PSD and are verified against the acquired files before use (V2). **If they can't be verified, the build holds and reports to Chad and GPT. It never continues under a weaker rule by itself.**
 
 The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read from the files and the PSD at build. Rev 2 doesn't assert them from memory.
 
@@ -141,8 +160,9 @@ The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read 
   - Selection uses **acquisition validity only, never SCL**, so a cloud or shadow flagged in N is never swapped for S's clear class. N's flag stands.
 - **Reason classes stay distinct:**
   - *not acquired / outside products* (source none);
-  - *excluded by classification*: SCL 1 saturated/defective, 3 cloud shadow, 8, 9 cloud, 10 thin cirrus, 11 snow/ice, or DN 65535 in a view band;
+  - *excluded by classification*: **SCL 0 nodata**, SCL 1 saturated/defective, 3 cloud shadow, 8, 9 cloud, 10 thin cirrus, 11 snow/ice, or DN 65535 in a view band;
   - *marked, kept visible*: SCL 2 cast shadow, 7 unclassified.
+  - **any SCL value outside 0–11 fails validation and stops the build.** It is never treated as clear.
 - **Overlap comparison** (cells where N and S are both acquired-valid; footprint estimate 959.7 km²): the build reports
   - per band, the median and 99th-percentile |ΔDN| and the share with ΔDN ≠ 0;
   - the SCL confusion matrix;
@@ -158,8 +178,8 @@ The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read 
 - **The 60 m picture grid** is Sentinel-2's own 60 m grid: half-open columns [834, 1661) and rows [655, 1794), 827 × 1,139 cells, edges x 250020…299640, y 6192400…6260740. It is built from the half-open 20 m window columns [2502, 4983) and rows [1965, 5382), 2,481 × 3,417 cells: exactly 3 × 3 children per cell.
 - **Order, pinned:**
   1. Build the 20 m source-selection map and per-cell reason (§3.3–§3.4).
-  2. For a view, a 20 m child is *excluded* if its source is none, any of the view's three bands is DN 0 or 65535, or its SCL class is excluded. It is *marked* if SCL is 2 or 7.
-  3. **A 60 m cell is excluded if any of its nine children is excluded** (the conservative rule, as §1's any-of-four). Its reason is the highest-precedence child reason: not acquired > saturated/defective > cloud > cloud shadow > thin cirrus > snow. Otherwise it is marked if any child is marked.
+  2. For a view, a 20 m child is *excluded* if its source is none, any of the view's three bands is DN 0 or 65535, or its SCL class is excluded (0, 1, 3, 8, 9, 10, 11). It is *marked* if SCL is 2 or 7.
+  3. **A 60 m cell is excluded if any of its nine children is excluded** (the conservative rule, as §1's any-of-four). Its reason is the highest-precedence child reason: not acquired (no source, or SCL 0) > saturated/defective > cloud > cloud shadow > thin cirrus > snow. Otherwise it is marked if any child is marked.
   4. A non-excluded cell's band value is the **mean of the nine children's reflectances** ((DN − 1000)/10000, float64). Mixed-source cells are allowed: each child keeps its own single source.
   5. Apply the fixed stretch of the matching Landsat view (natural 0–0.30; NIR and SWIR 0–0.45, from §1 `build_landsat.py`), clip to [0, 1], and scale to 0–255 with round-half-even.
   6. Alpha 0 for excluded cells, 255 otherwise.
@@ -169,7 +189,9 @@ The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read 
   - one excluded child in an otherwise valid cell → the cell is excluded with that reason;
   - a cell straddling the split, one child not acquired → excluded as "not acquired";
   - an overlap cell with N cloud and S clear → N is selected and the cell is excluded (S never used);
-  - a source-stack consistency check: every band, SCL and QUALIT read for a child comes from the same product.
+  - a source-stack consistency check: every band, SCL and QUALIT read for a child comes from the same product;
+  - **SCL 0 on a child whose bands are nonzero and acquired** → the cell is excluded as not acquired, never opaque;
+  - **an SCL value of 12 or 255** in the input → the build stops with a validation error.
 
 ### 3.6 Registration and the diagnostic (R3)
 
@@ -206,7 +228,7 @@ The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read 
 | R2 Planetary Computer | none (anonymous token) | converted COGs; **no 20 m B02–B04** (404), so 10 m colour files are needed | whole files: N B02/B03/B04_10m alone 604,732,647 B (HEAD) | No ESA checksum of converted bytes; recorded source, version and local hashes possible |
 | R3 Earth Search windowed reads | none | converted COGs, native resolution only; range reads of the crop window | **Estimate ≈ 250–260 MB** (my area-proportional estimate from the Earth Search STAC sizes: N files × 0.280 + S files × 0.375, the crop's share of each product's footprint-valid area; N B11/B12/SCL sizes weren't captured and are assumed ≈ B8A's 41 MB; whole internal blocks are read, so the true figure is higher). **Not smaller than R1** for the crop, because colour must come at 10 m | No ESA checksum; range-request provenance and local hashes; not equivalent to ESA originals |
 
-- **Conclusion:** for the whole-crop comparison, R1 is both the smallest and the only route verifiable against ESA. **For the small detail window, windowed reads are far smaller (§6.4), so D6 is treated separately.**
+- **Conclusion:** for the whole-crop comparison, R1 is recommended because its complete sizes are known exactly and it is the only route verifiable against ESA. The R3 figure is an area-proportional **estimate**, not a lower bound, so no claim that R1 is the minimum transfer is made. **For the small detail window, windowed reads are far smaller (§6.4), so D6 is treated separately.**
 - **CDSE quotas** (read 13 Dec, general users, S3/OData/STAC): 4 concurrent connections, 20 MB/s per connection, 12 TB per rolling 30 days, a 10-minute token, 100 active sessions. 206 MB is far inside them.
 
 ### 4.2 Rights and attribution (read in full, rev 1; unchanged)
@@ -245,30 +267,54 @@ The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read 
 - **Pilot = the first required file** (S `SCL_20m.jp2`, 205,483 B; ESA SHA3-256 `c97221a7…c56f8a`). It is retained as an input, not an extra request.
 - **Set B (D6, deferred):** N 10 m B02/B03/B04, 276,145,853 B (3 files, same chain), listed only for completeness.
 
-### 5.2 Stages and procedure (each stage on Chad's go; stop, don't escalate)
+### 5.2 Stages and procedure (rev 2.1; nothing runs without Chad's acquisition go)
 
-- **Stage 0, setup (Chad).** Chad creates or uses his own free CDSE account and signs in himself. **No credential, password or token is typed, read, stored or pasted by Claude.**
-- **Stage 1, pilot (1 file).**
-  - **Route:** the official API needs a Bearer token, which a browser session doesn't provide by itself. The proposed route is a small reviewed script, `phase1/signals/fetch_c7_cdse.py` (standard library only), that **Chad runs in his own Mac Terminal**:
-    - it prompts for his CDSE login with `getpass`, keeping it in memory only;
-    - it obtains and refreshes the 10-minute token itself and never prints or writes it;
-    - it reads the exact list from `acquisition-list.json`.
-  - **Pilot behaviour:**
-    - it fetches only the pilot file;
-    - it streams to disk with an abort at ceiling + 1 byte;
-    - it writes a **write-ahead record before the request** and an **outcome record after**, so a missing outcome means "unknown", never "failed" or "succeeded";
-    - it checks the exact size and SHA3-256.
-  - **Then it stops.** Claude re-verifies the hash on the Mac and reports.
-- **Stage 2, the remaining 43 files, in four announced batches:**
-  1. metadata and masks, both products (30 files, 2,292,966 B);
-  2. S bands (6 files);
-  3. N bands B02–B04 (3);
-  4. N B8A/B11/B12/SCL (4).
-  - Each batch is sequential with one connection, and stops at the first failure.
-  - **Timeouts:** after a timeout the script inspects what was written and records it. **It never re-fetches automatically.**
-- **If the pilot route fails:** stop and report the exact error. **No automatic switch** to whole products, S3 keys or another source; any alternative goes back to Chad and GPT.
-- **Storage:** private on the Mac, `_source-data/signals-sentinel2-c7/`, with `SHA256SUMS` (local), `provider-checksums.txt` (ESA SHA3 and MD5), `fetch-log.jsonl`, and the write-ahead and outcome records. Never committed or published.
-- **Script review:** the script itself is reviewed by GPT before Stage 1.
+- **Stage 0, setup: done by Chad (13 Dec).** His free CDSE account exists and he is signed in in Chrome. Account setup doesn't authorise any download.
+- **Downloader:** `phase1/signals/fetch_c7_cdse.py` (standard library only; drafted 13 Dec **for GPT's review; not run** against CDSE). It reads the pinned list `phase1/signals/c7-acquisition-list.json`, byte-identical to `r2/acquisition-list.json` (sha256 `d2ed9bff…a712`, pinned inside the script).
+- **Stage 1, pilot (after review and Chad's go).** Chad runs `python3 phase1/signals/fetch_c7_cdse.py --pilot` in his own Mac Terminal. It:
+  1. signs in once (§5.3);
+  2. fetches **only order 1** (southern `SCL_20m.jp2`, 205,483 B);
+  3. verifies the exact size and ESA's SHA3-256;
+  4. **stops.** Claude then re-verifies the file on the Mac and reports.
+- **Stage 2, the other 43 files.** One owner go covers all four operational batches (as GPT suggests); each batch is still a separate command, run in order:
+  - `--batch 1`: metadata and masks, both products (30 files, 2,292,966 B);
+  - `--batch 2`: southern bands (6 files, 53,192,961 B);
+  - `--batch 3`: northern B02–B04 (3 files, 77,567,305 B);
+  - `--batch 4`: northern B8A, B11, B12, SCL (4 files, 73,084,342 B).
+  - **Total with the pilot: 206,343,057 B.**
+- **Rules the program enforces:**
+  - **Pinned list only:** exactly the 44 pinned files, each URL checked against the expected host and form.
+  - **Allowlist and redirects:** HTTPS to an allowlist only (token host plus the two file hosts). Redirects are followed by hand (≤ 3), only to allowlisted hosts, and the token goes only to the file hosts.
+  - **One file at a time:** one connection.
+  - **Write-ahead:** an fsync'ed "intent" record before each request and an "outcome" record after.
+  - **Ceilings:** streaming with a hard ceiling at the pinned size; a mismatched `Content-Length`, oversize, short body or hash mismatch rejects the file (kept aside as `.rejected-<time>`, never used); HTTP errors and timeouts stop the batch.
+  - **No automatic re-fetch, ever.** An intent without an outcome is an **uncertain outcome**: the next run stops before asking for any credentials, until Chad inspects it and records `--resolve ORDER`.
+  - **Manifest cross-check:** after each `manifest.safe` (MD5 vs CDSE STAC), every pinned SHA3-256 for that product is checked against ESA's manifest, and any difference stops everything.
+  - **Order:** batch N refuses to run until the pilot and every earlier batch are verified.
+  - **Verify mode:** `--verify` re-hashes everything present and writes `SHA256SUMS` and `provider-checksums.txt`.
+- **Offline self-test** (`--self-test`; no network, no credentials) covers:
+  - the verified, short, oversize, hash-mismatch and HTTP-error outcomes;
+  - redirect refused to a non-allowlisted host, and redirect allowed to the file host;
+  - uncertain-outcome detection;
+  - refusing to run (and to prompt) while an outcome is uncertain;
+  - `--resolve`;
+  - token redaction.
+  - **11/11 pass** (13 Dec: cloud workspace, Python 3.13; and on the Mac, see the packet README). `--dry-run` lists the five stages and their exact byte totals above.
+- **If the pilot fails:** stop and report the exact error. **No automatic switch** to whole products, S3 keys or another source.
+- **Storage:** private on the Mac, `~/Documents/Mother Earth/_source-data/signals-sentinel2-c7/`, mirroring the SAFE layout, with `fetch-state.jsonl`, `SHA256SUMS` and `provider-checksums.txt`. Never committed or published.
+
+### 5.3 Authentication: what the Chrome session can and can't do
+
+- **Chad's Chrome sign-in can't be reused by the downloader.** CDSE's documentation requires every OData download to carry an `Authorization: Bearer <access token>` header. The Token page and the OData page (read 12–13 Dec) describe obtaining that token only through the identity service's token endpoint, using username, password (and a `totp` 2FA code if enabled), `client_id=cdse-public` and `grant_type=password`.
+- **What the browser session holds:** a website sign-in keeps the session inside the browser's own CDSE pages. It doesn't hand a token to other programs. No documented way of exporting it exists, and lifting a token out of a page's storage would be an undocumented workaround that puts a live credential through Claude's tools, so it's **not proposed**.
+- **Whether a node download would work with browser cookies alone was not tested,** because testing it would be a download.
+- **Chrome can do one documented thing:** the Copernicus Browser can download **whole products** (1,172,959,657 B for the two). That isn't the reviewed per-file plan, so it's **not used**.
+- **So the one additional authentication the downloader needs:** Chad types his **CDSE email and password once at the script's local prompt** (the password is hidden), plus a **2FA code** if his account uses 2FA.
+  - The script exchanges them for a 10-minute access token and a refresh token.
+  - It drops the typed credentials immediately and keeps the tokens **in memory only**, refreshing before expiry.
+  - It never prints, logs or saves either. Its error messages carry HTTP codes, never tokens.
+  - Nothing is typed into chat or records, and Claude never sees them. This follows CDSE's own advice not to hard-code credentials.
+- **Workflow choice:** GPT notes that Chad permits authorised credential use for this service, so keeping the password inside the local prompt is a workflow choice rather than a new restriction. It is recommended because it keeps the password out of chat, records and Claude's tools.
 
 ## 6. The comparison experience
 
@@ -326,8 +372,13 @@ The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read 
   - after each place selection;
   - on the host's `pagehide` release.
 - **The Sentinel-2 module never writes host state.** It reads the snapshot on load and then follows events.
-- **Host cost:** about +600 B (estimate) in `signals-landsat.js` (24,231 B, cap 30,000), a **new SRI** and version in `signals.html`, and host tests for the event.
-- **§1's first-open request inventory and bytes don't change.**
+- **Retained snapshot:** the host keeps the latest frozen snapshot, readable as `window.__sgLandsatState.snapshot`. The event carries the same object, so a Sentinel-2 module that loads after the last event starts from the snapshot.
+- **Host cost:** the module grows by about +600 B (estimate) from 24,231 B (existing cap 30,000 B), with a **new SRI** and version in `signals.html`, and host tests for the event and the snapshot.
+- **What does and doesn't change for §1:**
+  - its **data assets and data-request inventory don't change**: the natural first open fetches 4 data files, 254,161 B;
+  - its **complete cold first open is 5 requests, 278,392 B today** (module 24,231 + data 254,161), and that **does change** by the module's growth.
+  - It is re-measured at build against the **existing caps** (module ≤ 30,000 B, first open ≤ 300,000 B); no new cap is requested.
+  - Both scopes are tested: the data inventory unchanged, the total within its cap.
 
 ### 7.2 States
 
@@ -349,10 +400,12 @@ The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read 
   - thermal → keep or load natural colour with the no-thermal line;
   - optical again → follow.
 - The Sentinel-2 panel has no independent view selector, so the two never disagree silently.
+- **Time origin of an automatic attempt:** its t0 is the moment the Sentinel-2 module **receives the committed host event** (`performance.now()` in the handler). A view change starts a new 20 s deadline from then.
+- **On failure** the previous complete Sentinel-2 view stays with **its own view label**, and the panel says the new view failed to load.
 
 ### 7.4 One attempt, one deadline
 
-- **One absolute deadline:** each attempt has a **20-second absolute deadline** from its click time `t0`. It covers:
+- **One absolute deadline:** each attempt has a **20-second absolute deadline** from its `t0`: the button click for a user-started attempt, or event receipt for an automatic view change (§7.3). It covers:
   - the module (if not yet loaded);
   - each pinned asset body, capped at **1.25 × its pinned size**;
   - the sha256 check of every asset against values pinned in the module, which is itself pinned by SRI;
@@ -376,10 +429,14 @@ The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read 
 |---|---|---|
 | First use | 4: module, the view matching the host (natural if host is thermal), SCL reasons, place table | **≤ 272,000 B** (sum of response bodies as pinned; module ≤ 15,000, view ≤ 240,000, reasons ≤ 12,000, table ≤ 5,000) |
 | Later view (first time) | 1 | ≤ 240,000 B |
-| Reopen after release | 4 (same as first use) | ≤ 272,000 B |
+| Reopen after release, **same page** (module already loaded) | 3: view, reasons, table | ≤ 257,000 B |
+| Reopen in a **fresh page** | 4: module + the three data files | ≤ 272,000 B |
 | Detail window (if D6) | 2 (S2 253² natural, Landsat 84² natural) | ≤ 90,000 B |
 | `signals.html` / `sources.html` growth | | ≤ 2,500 B / ≤ 2,500 B |
 | `SOURCE.json` (new) | | ≤ 6,500 B |
+| §1 host, cold natural first open (unchanged data inventory) | 5: module + 4 data files (today 278,392 B) | existing ≤ 300,000 B; module ≤ 30,000 B |
+
+- The caps are on normal payloads (decoded response bodies as pinned). **Fault and retry traffic is counted and reported separately**, not hidden in the caps.
 
 ## 8. Scientific limits (carried to the page and REGISTER)
 
@@ -397,7 +454,7 @@ The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read 
 
 - **Acquisition verification:** every file's exact size, ESA SHA3-256 (and MD5 for the manifests), and the write-ahead/outcome record pairs. The pilot is re-verified on the Mac.
 - **V1, swath edge:** confirm from `MSK_DETFOO` that no swath edge lies in the crop. If one does, the §3.3 guard is reported as active, and its cell count is given.
-- **V2, mask encodings:** read the DETFOO and QUALIT layouts from the files and the PSD. If they can't be verified, the dependent rule is disabled and reported, never guessed.
+- **V2, mask encodings:** read the DETFOO and QUALIT layouts from the files and the PSD. **If they can't be verified, hold and report to Chad and GPT** before any preview; a changed policy is an explicit reviewed decision.
 - **Builder (`phase1/signals/build_s2pair.py`):**
   - inputs checked against the provider checksums;
   - views, underlay and table reproduced byte for byte;
@@ -415,7 +472,9 @@ The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read 
     - SCL 3/8/9/10 kept;
     - a granule dropped;
     - an output warped onto the Landsat grid;
-    - DETFOO ignored.
+    - DETFOO ignored;
+    - SCL 0 kept opaque;
+    - an unknown SCL code accepted.
 - **UI suite (`phase1/signals-s2pair-ui.test.cjs`):**
   - **States:** the host state table (§7.2) and the bridge events; following view, thermal fallback and return; place mark and readout labels.
   - **Lazy loading:** no Sentinel-2 request before the button.
@@ -433,19 +492,19 @@ The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read 
 | D1 | Route | **R1 CDSE original files** via Chad's own account and his run of the fetch script (§5.2); stop on failure |
 | D2 | Scope | Natural, NIR, SWIR; thermal → natural fallback with its line, returning when the host is optical again |
 | D3 | Registration | Native grids, no output warp; the diagnostic is reported or "inconclusive", never applied |
-| D4 | Validity | §3.3 acquired-valid rules (DETFOO, nodata, split guard, QUALIT if verified); SCL exclusions and marks; any-of-nine |
+| D4 | Validity | §3.3 acquired-valid rules (DETFOO, nodata, split guard, QUALIT); SCL exclusions **0, 1, 3, 8, 9, 10, 11** and marks 2, 7; unknown codes stop the build; any-of-nine; hold (not weaken) if a mask encoding can't be verified |
 | D5 | Mosaic | One source-selection map (N if acquired-valid, else S); overlap report and hold rule |
 | D6 | Detail window | **Defer.** If chosen later: R3 windowed (≈ 2–8 MB est.) with the 20 m cross-check, or R1 Set B (276 MB) |
 | D7 | Time | "About 14 minutes later (≈ 08:50 UTC)"; tile averages in Sources with their scope |
 | D8 | Stretch | Same fixed stretches as the Landsat views |
 | D9 | Caps | §7.5 as planning targets, measured at preview |
-| D10 | Acquisition | Stage 0 → Stage 1 pilot → Stage 2 batches (§5.2), **each on his separate go** |
+| D10 | Acquisition | Stage 0 done; after GPT's script review: Stage 1 pilot on his go, then Stage 2 (43 files, four batches) on **one** further go (§5.2) |
 
 ## 11. Open items and limits (carried)
 
 - No Sentinel-2 bytes exist. Valid coverage, the swath-edge confirmation, the overlap agreement, the shifts and all sizes in §7.5 are unmeasured.
 - The PSD (sensing-time definition, mask encodings) and the CDSE Token page are relied on as GPT's reading or verified later (V2). I didn't text-read the PDFs.
-- The fetch script doesn't exist yet. It is written and reviewed only after Chad's go for Stage 0/1.
+- The fetch script is drafted and self-tested offline only. It has never contacted CDSE and needs GPT's review and Chad's go before the pilot.
 - Carried unchanged:
   - all other SIGNALS items (C1 protected and its gates, C6, C9–C12, C14–C16, C3b);
   - owner decisions O1–O3, O5–O9;
@@ -486,3 +545,4 @@ The **mask encodings** (DETFOO values per detector; QUALIT bit layers) are read 
 |---|---|---|
 | 1 | 12 Dec 2026 | First assessment for GPT's review (`948cd712`) |
 | 2 | 13 Dec 2026 | GPT's review filed; R1–R5 addressed (verbatim footprints and runnable scripts; time scopes; PB05.11 relevance and masks; source map and aggregation order; half-open geometry, diagnostic and detail window; host bridge and loading contract; complete 44-file list with the ESA checksum chain, staged pilot and fair route comparison) |
+| 2.1 | 13 Dec 2026 | GPT's focused recheck filed; SCL 0 and unknown codes; hold on unverified masks; host bytes, snapshot, time origins and reopen accounting; route wording softened; downloader drafted for review; authentication explained (§5.3) |

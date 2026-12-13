@@ -1,5 +1,7 @@
 # SIGNALS programme checklist (compact current view)
 
+**Rev 178, 13 Dec 2026 — compact current view.** Rev 178: **C7** ☑ GPT focused recheck of rev 2 filed unchanged; ☑ rev 2.1 narrow corrections (SCL 0, unknown codes, hold on unverified masks, host bytes/snapshot/t0/reopen, route wording); ☑ Chad's CDSE account (Stage 0); ☑ downloader drafted, offline self-test 11/11; ☐ GPT closure and script review; ☐ Chad's pilot go; ☐ Stage 2 go. C1 protected, C5 pins in force, everything else carried.
+
 **Rev 177, 13 Dec 2026 — compact current view.** Rev 177: **C7** ☑ GPT review of rev 1 filed unchanged (REVISE R1–R5); ☑ assessment rev 2 and evidence `r2/` (verbatim footprints, runnable scripts reproduced byte for byte); ☐ GPT focused recheck; ☐ Chad's decisions D1–D10; ☐ Stage 0/1/2 acquisition (separate go). C1 protected, C5 pins in force, everything else carried.
 
 **Rev 176, 12 Dec 2026 — compact current view.** Rev 176: **C7** ☑ Chad's go for the bounded docs-only Sentinel-2 assessment; ☑ branch `signals-c7-assessment` from `1338ff1e`; ☑ assessment rev 1 and evidence (metadata only, no imagery); ☐ GPT review; ☐ Chad's decisions D1–D10; ☐ acquisition (separate go). C1 protected, C5 pins in force, everything else carried.
