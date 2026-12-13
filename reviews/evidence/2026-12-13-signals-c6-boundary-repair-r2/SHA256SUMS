@@ -1,0 +1,4 @@
+ba5ad3e05d658ebd8558ff3d891252097544269d021ebeb157ddd74fd3fe2256  selftest-cloud.txt
+6c77b563ff915c77495fa4151b113bf7ccff6ab09eb4398c90b8d6024469be19  selftest-macvm.txt
+2defd86f792ee8506416795bae0bde01c91255e91ceeffd29352b25a505a60e6  old-vs-new-controls.txt
+ebdcf24ceb29fb33f93d257f3fb03fe061bc1ce01a7624d80279d81ca5e47fdc  prove_old_fails.py

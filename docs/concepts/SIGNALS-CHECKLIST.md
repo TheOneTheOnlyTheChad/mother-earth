@@ -1,5 +1,7 @@
 # SIGNALS programme checklist (compact current view)
 
+**Rev 192, 13 Dec 2026 — compact current view.** Rev 192: **C6** ☑ GPT narrow review of the repair r1 filed (REVISE R1–R2, P1); ☑ repair r2 (byte-order validation, deadlines after every blocking step, stronger decoder tests), self-test 63/63; ☐ GPT recheck; ☐ Chad's repair go; ☐ A2–A5; ☐ rev 2 processing review; science and preview held.
+
 **Rev 191, 13 Dec 2026 — compact current view.** Rev 191: **C6** ☑ acquisition run by Chad (16/16, repeats identical); ☑ boundary finding (431,995/432,000); ☑ GPT boundary review PASS (ten-request scope); ☑ repair downloader and assembly prepared, self-test 47/47, real-data offline checks; ☐ GPT narrow check; ☐ Chad's repair go; ☐ A2–A5; ☐ rev 2 processing review; science and preview held. C1 protected, C7 pins in force.
 
 **Rev 190, 13 Dec 2026 — compact current view.** Rev 190: **C6** ☑ GPT review of rev 1 filed (REVISE R1–R3, P1); ☑ Chad: GPT's direction (D1–D4, D6, D9–D11 settled); ☑ assessment rev 2 (R1 bands and calibrated test, R2 half-open windows, R3 frozen processing, slips); ☑ downloader draft and pinned 16-request list, self-test 53/53 (never run live); ☐ GPT focused recheck; ☐ Chad's acquisition go; ☐ acquisition and A1–A8. C1 protected, C7 pins in force, everything else carried.

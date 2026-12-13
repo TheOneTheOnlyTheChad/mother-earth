@@ -1,0 +1,6 @@
+Mac's Claude VM, ~/Documents/Mother Earth/_review/signals-c6-boundary-r2/ after `sha256sum -c BOUNDARY-SHA256SUMS`
+(c6_boundary.py 9dae17fcd3d6fe9b99c581b7146b10e006b1905572c107dff708c28a050837f3 OK; c6-boundary-list.json b0da55c7…b907 OK, unchanged).
+Python 3.10.12; 2026-12-13 16:04:59 SAST; exit 0; 63 pass lines; "self-test: PASS" (identical list to selftest-cloud.txt).
+Real originals, offline, same folder: --verify "originals unchanged; no repair folder yet"; --decode-check "decoded 15 files, 722 records,
+1295985 samples; every record's integration constants check out" (the stricter parser still accepts every real record);
+--assemble holds at 2011-03-12T11:59:59.069500 (exit 2, as designed); original journal still 0f7182d9…5e9c; no boundary-repair folder created.

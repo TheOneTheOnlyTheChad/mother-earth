@@ -158,9 +158,14 @@ def _steim(data, nsamp, bo, kind):
 
 
 def parse_records(body, want_ident=IDENT):
-    """Yield dicts: start (corrected), nsamp, rate, samples, index. Raises Stop on anything unexpected."""
+    """Return dicts: index, start (corrected), nsamp, samples. Raises Stop on anything unexpected.
+
+    Byte order: the fixed header's order (found from the year) must agree with blockette 1000's word-order byte
+    (0 = little-endian, 1 = big-endian), as SEED 2.4 Appendix G requires; any other value or a contradiction is
+    refused. Supported payloads: Int16 (1) and Int32 (3) in either declared order; Steim-1 (10) and Steim-2 (11)
+    big-endian only. Every offset and length is checked against the current record."""
     pos, idx, out = 0, 0, []
-    if len(body) < 256:
+    if len(body) < 128:
         raise Stop("too short to be miniSEED")
     while pos < len(body):
         h = body[pos:pos + 48]
@@ -170,44 +175,78 @@ def parse_records(body, want_ident=IDENT):
                  h[13:15].decode("ascii", "replace").strip(), h[15:18].decode("ascii", "replace").strip())
         if ident != want_ident:
             raise Stop(f"record at byte {pos} is {'.'.join(ident)}, not {'.'.join(want_ident)}")
-        bo = ">" if 1900 <= struct.unpack(">H", h[20:22])[0] <= 2100 else "<"
+        yb, yl = struct.unpack(">H", h[20:22])[0], struct.unpack("<H", h[20:22])[0]
+        if 1900 <= yb <= 2100:
+            bo = ">"
+        elif 1900 <= yl <= 2100:
+            bo = "<"
+        else:
+            raise Stop(f"record at byte {pos}: header year is implausible in either byte order")
         y, d, hh, mm, ss, _, frac = struct.unpack(bo + "HHBBBBH", h[20:30])
+        if not (1 <= d <= 366 and hh < 24 and mm < 60 and ss < 61 and frac < 10000):
+            raise Stop(f"record at byte {pos}: invalid start time fields")
         start = datetime(y, 1, 1) + timedelta(days=d - 1, hours=hh, minutes=mm, seconds=ss, microseconds=frac * 100)
         nsamp, fac, mul = struct.unpack(bo + "Hhh", h[30:36])
         act = h[36]
         tcorr = struct.unpack(bo + "i", h[40:44])[0]
         doff, boff = struct.unpack(bo + "HH", h[44:48])
         rate = _rate(fac, mul)
-        reclen = enc = None; usec = 0
+        avail = len(body) - pos
+        reclen = enc = wo = None; usec = 0; seen = set()
         for _ in range(16):
-            if not boff or pos + boff + 4 > len(body):
+            if not boff:
                 break
+            if boff < 48 or boff in seen or boff + 4 > avail:
+                raise Stop(f"record at byte {pos}: blockette offset {boff} is outside the record or loops")
+            seen.add(boff)
             btype, nxt = struct.unpack(bo + "HH", body[pos + boff:pos + boff + 4])
             if btype == 1000:
-                enc = body[pos + boff + 4]; reclen = 1 << body[pos + boff + 6]
+                if boff + 8 > avail:
+                    raise Stop(f"record at byte {pos}: blockette 1000 is truncated")
+                enc, wo, exp = body[pos + boff + 4], body[pos + boff + 5], body[pos + boff + 6]
+                if not 7 <= exp <= 16:
+                    raise Stop(f"record at byte {pos}: record length exponent {exp} is out of range")
+                reclen = 1 << exp
             elif btype == 1001:
+                if boff + 8 > avail:
+                    raise Stop(f"record at byte {pos}: blockette 1001 is truncated")
                 usec = struct.unpack("b", body[pos + boff + 5:pos + boff + 6])[0]
             elif btype == 100:
+                if boff + 12 > avail:
+                    raise Stop(f"record at byte {pos}: blockette 100 is truncated")
                 r100 = struct.unpack(bo + "f", body[pos + boff + 4:pos + boff + 8])[0]
                 if abs(r100 - 1.0) > 1e-9:
                     raise Stop(f"record at byte {pos}: blockette 100 rate {r100} is not 1 sample/s")
             boff = nxt
-        if reclen is None or pos + reclen > len(body):
-            raise Stop(f"record at byte {pos} has no usable record length (blockette 1000)")
+        if reclen is None:
+            raise Stop(f"record at byte {pos} has no blockette 1000")
+        if wo not in (0, 1):
+            raise Stop(f"record at byte {pos}: blockette 1000 word order {wo} is neither 0 nor 1")
+        if (wo == 1) != (bo == ">"):
+            raise Stop(f"record at byte {pos}: header byte order and blockette 1000 word order ({wo}) contradict")
+        if reclen > avail:
+            raise Stop(f"record at byte {pos}: record length {reclen} runs past the body")
+        if seen and max(seen) + 4 > reclen:
+            raise Stop(f"record at byte {pos}: a blockette lies outside the record length")
         if rate != 1.0:
             raise Stop(f"record at byte {pos} is not 1 sample/s")
+        if nsamp and not (48 <= doff < reclen):
+            raise Stop(f"record at byte {pos}: data offset {doff} is outside the record")
         if not (act & 0x02) and tcorr:
             start += timedelta(microseconds=tcorr * 100)
         start += timedelta(microseconds=usec)
-        data = body[pos + doff:pos + reclen]
+        data = body[pos + doff:pos + reclen] if nsamp else b""
         if nsamp == 0:
             samples = []
         elif enc in (10, 11):
+            if bo != ">":
+                raise Stop(f"record at byte {pos}: little-endian Steim is not supported")
             samples = _steim(data, nsamp, bo, 1 if enc == 10 else 2)
-        elif enc == 3:
-            samples = list(struct.unpack(bo + f"{nsamp}i", data[:4 * nsamp]))
-        elif enc == 1:
-            samples = list(struct.unpack(bo + f"{nsamp}h", data[:2 * nsamp]))
+        elif enc in (3, 1):
+            width = 4 if enc == 3 else 2
+            if width * nsamp > len(data):
+                raise Stop(f"record at byte {pos}: {nsamp} samples do not fit the data section")
+            samples = list(struct.unpack(bo + f"{nsamp}{'i' if enc == 3 else 'h'}", data[:width * nsamp]))
         else:
             raise Stop(f"record at byte {pos}: unsupported encoding {enc}")
         out.append({"index": idx, "start": start, "nsamp": nsamp, "samples": samples})
@@ -275,47 +314,62 @@ def check_repair_body(body, r):
             "target_index": hit[1], "first_record_start": recs[0]["start"].isoformat(timespec="microseconds")}
 
 
-def https_conn():
-    return http.client.HTTPSConnection(HOST, timeout=CONNECT_S, context=ssl.create_default_context())
+def https_conn(timeout=CONNECT_S):
+    return http.client.HTTPSConnection(HOST, timeout=timeout, context=ssl.create_default_context())
 
 
 def fetch_one(r, rdir, state, conn_factory, budget_left, run_deadline, clock=time.monotonic):
+    """One repair request. Elapsed time is checked after every blocking step (connect + headers, each read, EOF)
+    and again immediately before the body is adopted; every blocking step is bounded by the time left."""
     dest = os.path.join(rdir, r["file"]); part = dest + ".part"
     state.write({"event": "intent", "order": r["order"], "file": r["file"], "url": r["url"], "ceiling": r["ceiling_bytes"]})
     h = hashlib.sha256(); n, result, detail, hdrs, summary = 0, None, "", {}, None
     limit = min(r["ceiling_bytes"], budget_left); t_start = clock()
+    req_deadline = min(t_start + REQUEST_S, run_deadline)
+    c = None
+
+    def left(step):
+        nonlocal result, detail
+        rem = req_deadline - clock()
+        if rem <= 0:
+            which = "run" if run_deadline <= t_start + REQUEST_S else "request"
+            result, detail = "deadline", f"{which} deadline passed at {step} after {n} B"
+            raise Stop(f"repair {r['order']}: {which} deadline passed at {step} after {n} B; not retried, not adopted")
+        return rem
+
     try:
-        c = conn_factory()
+        c = conn_factory(min(CONNECT_S, left("start")))
         u = urllib.parse.urlsplit(r["url"])
         c.request("GET", u.path + "?" + u.query, headers={"Accept-Encoding": "identity", "User-Agent": USER_AGENT})
         resp = c.getresponse()
-        try:
-            c.sock.settimeout(READ_S)
-        except Exception:
-            pass
+        left("headers")
         hdrs = {k: resp.getheader(k) for k in HEADER_ALLOW if resp.getheader(k) is not None}
         if resp.status != 200:
             kind = {204: "no_data", 404: "no_data", 401: "auth_required", 403: "auth_required",
                     429: "quota_or_rate"}.get(resp.status, "redirect_refused" if 300 <= resp.status < 400 else "http_error")
-            result, detail = kind, f"HTTP {resp.status}"; c.close()
+            result, detail = kind, f"HTTP {resp.status}"
             raise Stop(f"repair {r['order']}: HTTP {resp.status} ({kind}); nothing is retried, widened or switched")
         enc = (resp.getheader("Content-Encoding") or "identity").lower()
         if enc != "identity":
-            result, detail = "encoding_refused", enc; c.close()
+            result, detail = "encoding_refused", enc
             raise Stop(f"repair {r['order']}: unexpected Content-Encoding {enc}")
         clen = resp.getheader("Content-Length")
         if clen is not None and int(clen) > limit:
-            result, detail = "oversize_announced", f"Content-Length {clen}"; c.close()
+            result, detail = "oversize_announced", f"Content-Length {clen}"
             raise Stop(f"repair {r['order']}: server announced {clen} B, over the {limit} B limit")
         if os.path.exists(part) or os.path.exists(dest):
-            result = "file_exists"; c.close()
+            result = "file_exists"
             raise Stop(f"repair {r['order']}: {r['file']} or its .part already exists")
+        reader = getattr(resp, "read1", None) or resp.read      # bounded progress: whatever has arrived, at most n bytes
         with open(part, "xb") as f:
             while True:
-                if clock() - t_start > REQUEST_S or clock() > run_deadline:
-                    result, detail = "deadline", f"after {n} B"
-                    raise Stop(f"repair {r['order']}: deadline reached after {n} B; not retried")
-                chunk = resp.read(min(CHUNK, limit - n + 1))
+                rem = left("body")
+                try:
+                    c.sock.settimeout(min(READ_S, rem))          # no single blocking read outlives the deadline
+                except Exception:
+                    pass
+                chunk = reader(min(CHUNK, limit - n + 1))
+                left("EOF" if not chunk else "body")             # checked after the read, including the final EOF
                 if not chunk:
                     break
                 n += len(chunk)
@@ -324,7 +378,6 @@ def fetch_one(r, rdir, state, conn_factory, budget_left, run_deadline, clock=tim
                     raise Stop(f"repair {r['order']}: body exceeded the {limit} B limit; nothing widened")
                 h.update(chunk); f.write(chunk)
             f.flush(); os.fsync(f.fileno())
-        c.close()
         if clen is not None and n != int(clen):
             result, detail = "short", f"{n} of {clen} B"
             raise Stop(f"repair {r['order']}: received {n} B of the announced {clen} B")
@@ -333,16 +386,26 @@ def fetch_one(r, rdir, state, conn_factory, budget_left, run_deadline, clock=tim
         except Stop as e:
             result, detail = "wrong_content", str(e)[:200]
             raise Stop(f"repair {r['order']}: content check failed: {e}")
+        except Exception as e:                                    # malformed input never reaches 'verified'
+            result, detail = "wrong_content", f"{type(e).__name__}"
+            raise Stop(f"repair {r['order']}: content check failed ({type(e).__name__})")
+        left("adoption")                                         # last check before the body is adopted
         os.replace(part, dest); result = "verified"
         return n
     except (socket.timeout, TimeoutError):
-        result, detail = "timeout", f"after {n} B"
+        if result is None:
+            result, detail = "timeout", f"after {n} B"
         raise Stop(f"repair {r['order']}: timed out after {n} B; not retried")
     except (OSError, http.client.HTTPException) as e:
         if result is None:
             result, detail = "network_error", type(e).__name__
         raise Stop(f"repair {r['order']}: network error ({type(e).__name__}) after {n} B; not retried")
     finally:
+        if c is not None:
+            try:
+                c.close()
+            except Exception:
+                pass
         if result is not None and result != "verified" and os.path.exists(part):
             os.replace(part, f"{dest}.rejected-{int(time.time())}")
         if result is not None:
@@ -543,48 +606,65 @@ def decode_check(doc, orig):
 
 
 # ---------- offline regression tests ----------
-def _steim1_frames(samples, prev=None):
-    """Minimal Steim-1 encoder for the tests (one record's frames)."""
-    diffs = [samples[0] - (prev if prev is not None else samples[0])] + [samples[i] - samples[i - 1] for i in range(1, len(samples))]
+def _steim_frames(samples, kind=1):
+    """Minimal Steim-1 (kind 1) or Steim-2 (kind 2) encoder for the tests (one record's frames, big-endian)."""
+    diffs = [0] + [samples[i] - samples[i - 1] for i in range(1, len(samples))]
+    fits = lambda vals, bits: all(-(1 << (bits - 1)) <= v < (1 << (bits - 1)) for v in vals)
+    pack = lambda vals, bits: sum((v & ((1 << bits) - 1)) << (bits * (len(vals) - 1 - k)) for k, v in enumerate(vals))
     words = []; i = 0
     while i < len(diffs):
-        if i + 4 <= len(diffs) and all(-128 <= d <= 127 for d in diffs[i:i + 4]):
-            words.append((1, struct.unpack(">I", struct.pack(">4b", *diffs[i:i + 4]))[0])); i += 4
-        elif i + 2 <= len(diffs) and all(-32768 <= d <= 32767 for d in diffs[i:i + 2]):
-            words.append((2, struct.unpack(">I", struct.pack(">2h", *diffs[i:i + 2]))[0])); i += 2
+        rest = diffs[i:]
+        if kind == 1:
+            if len(rest) >= 4 and fits(rest[:4], 8):
+                words.append((1, pack(rest[:4], 8), "1x8")); i += 4
+            elif len(rest) >= 2 and fits(rest[:2], 16):
+                words.append((2, pack(rest[:2], 16), "1x16")); i += 2
+            else:
+                words.append((3, rest[0] & 0xFFFFFFFF, "1x32")); i += 1
+            continue
+        for cnt, bits, c, dnib in ((7, 4, 3, 2), (6, 5, 3, 1), (5, 6, 3, 0), (4, 8, 1, None), (3, 10, 2, 3), (2, 15, 2, 2), (1, 30, 2, 1)):
+            if len(rest) >= cnt and fits(rest[:cnt], bits):
+                v = pack(rest[:cnt], bits) | ((dnib << 30) if dnib is not None else 0)
+                words.append((c, v, f"{cnt}x{bits}")); i += cnt; break
         else:
-            words.append((3, diffs[i] & 0xFFFFFFFF)); i += 1
-    frames, first = [], True
+            raise ValueError("difference too large for Steim-2")
+    frames, first, used = [], True, sorted({k for _, _, k in words})
     while words or first:
         slots = 13 if first else 15
         take, words = words[:slots], words[slots:]
-        ctrl, w = 0, []
-        if first:
-            w = [samples[0] & 0xFFFFFFFF, samples[-1] & 0xFFFFFFFF]
-        for c, v in take:
-            w.append(v)
-        codes = ([0, 0] if first else []) + [c for c, _ in take]
+        w = [samples[0] & 0xFFFFFFFF, samples[-1] & 0xFFFFFFFF] if first else []
+        w += [v for _, v, _ in take]
+        codes = ([0, 0] if first else []) + [c for c, _, _ in take]
+        ctrl = 0
         for j, c in enumerate(codes):
             ctrl |= c << (30 - 2 * (j + 1))
         w = [ctrl] + w + [0] * (15 - len(w))
         frames.append(struct.pack(">16I", *w)); first = False
-    return b"".join(frames)
+    return b"".join(frames), used
 
 
-def make_record(start, samples, seq=1, ident=IDENT, rate=(1, 1), enc=10, tcorr=0, act=0, usec=0, reclen_exp=12):
+def make_record(start, samples, seq=1, ident=IDENT, rate=(1, 1), enc=10, tcorr=0, act=0, usec=0, reclen_exp=12,
+                hbo=">", wo=None, pbo=None):
+    """Test record. hbo: fixed-header byte order; wo: blockette-1000 word order (default: agrees with hbo);
+    pbo: payload byte order for Int32 (default: hbo)."""
     net, sta, loc, cha = ident
+    wo = (1 if hbo == ">" else 0) if wo is None else wo
+    pbo = hbo if pbo is None else pbo
     h = bytearray(48)
     h[0:6] = b"%06d" % seq; h[6:7] = b"M"; h[7:8] = b" "
     h[8:13] = sta.ljust(5).encode(); h[13:15] = loc.ljust(2).encode(); h[15:18] = cha.ljust(3).encode(); h[18:20] = net.ljust(2).encode()
     raw = start - timedelta(microseconds=usec) - (timedelta(microseconds=tcorr * 100) if not (act & 2) else timedelta(0))
     frac = raw.microsecond // 100
-    h[20:30] = struct.pack(">HHBBBBH", raw.year, raw.timetuple().tm_yday, raw.hour, raw.minute, raw.second, 0, frac)
-    h[30:36] = struct.pack(">Hhh", len(samples), rate[0], rate[1]); h[36] = act
-    nb = 2 if usec else 1
-    h[39] = nb; h[40:44] = struct.pack(">i", tcorr); h[44:46] = struct.pack(">H", 64); h[46:48] = struct.pack(">H", 48)
-    b1000 = struct.pack(">HHBBBB", 1000, 56 if usec else 0, enc, 1, reclen_exp, 0)
-    b1001 = struct.pack(">HHbbbb", 1001, 0, 0, usec, 0, 0) if usec else b""
-    data = _steim1_frames(samples) if enc == 10 else struct.pack(f">{len(samples)}i", *samples)
+    h[20:30] = struct.pack(hbo + "HHBBBBH", raw.year, raw.timetuple().tm_yday, raw.hour, raw.minute, raw.second, 0, frac)
+    h[30:36] = struct.pack(hbo + "Hhh", len(samples), rate[0], rate[1]); h[36] = act
+    h[39] = 2 if usec else 1; h[40:44] = struct.pack(hbo + "i", tcorr)
+    h[44:46] = struct.pack(hbo + "H", 64); h[46:48] = struct.pack(hbo + "H", 48)
+    b1000 = struct.pack(hbo + "HH", 1000, 56 if usec else 0) + bytes([enc, wo, reclen_exp, 0])
+    b1001 = struct.pack(hbo + "HH", 1001, 0) + struct.pack("bbbb", 0, usec, 0, 0) if usec else b""
+    if enc in (10, 11):
+        data = _steim_frames(samples, 1 if enc == 10 else 2)[0]
+    else:
+        data = struct.pack(pbo + f"{len(samples)}i", *samples)
     rec = bytes(h) + b1000 + b1001
     rec += bytes(64 - len(rec)) + data
     size = 1 << reclen_exp
@@ -686,6 +766,8 @@ def self_test():
         override = override or {}
         class C:
             sock = None
+            def __init__(s, timeout=None):
+                s.timeout = timeout
             def request(s, m, p, headers=None):
                 sent.append(dict(headers or {}))
                 s.o = next(r["order"] for r in real_rows if urllib.parse.urlsplit(r["url"]).query == p.split("?", 1)[1])
@@ -795,16 +877,58 @@ def self_test():
         okr = "1 sample/s" in str(e)
     check("R8c a record at another sample rate is refused", okr)
 
-    # R9 Steim-1 decoder: round trip, integrity failure
-    vals = [random.Random(3).randint(-2**20, 2**20) for _ in range(1200)]
-    recb = make_record(datetime(2011, 3, 12), vals)
-    check("R9a Steim-1 encode/decode round trip with 8-, 16- and 32-bit differences", parse_records(recb)[0]["samples"] == vals)
-    broken = bytearray(recb); broken[64 + 8:64 + 12] = struct.pack(">i", vals[-1] + 1)
+    # R9 decoders: deterministic varying sequences that exercise every packing; integrity failure
+    seq1 = [0]
+    for i in range(1, 600):
+        step = (37, -90, 1200, -25000, 3_000_000, -2_500_000)[(i // 4) % 6] + (i % 3)
+        seq1.append(seq1[-1] + step)
+    rec1 = make_record(datetime(2011, 3, 12), seq1)
+    used1 = _steim_frames(seq1, 1)[1]
+    check(f"R9a Steim-1 round trip of 600 varying values; packings used {used1}",
+          parse_records(rec1)[0]["samples"] == seq1 and used1 == ["1x16", "1x32", "1x8"] and len(set(seq1)) == 600)
+    broken = bytearray(rec1); broken[64 + 8:64 + 12] = struct.pack(">i", seq1[-1] + 1)
     try:
         parse_records(bytes(broken)); oki = False
     except Stop as e:
         oki = "integrity" in str(e)
     check("R9b a wrong reverse integration constant is caught", oki)
+    seq2 = [5]
+    for i in range(1, 700):
+        step = (3, -6, 12, -25, 90, -400, 9000, -300000)[(i // 7) % 8]
+        seq2.append(seq2[-1] + step)
+    rec2 = make_record(datetime(2011, 3, 12), seq2, enc=11)
+    used2 = _steim_frames(seq2, 2)[1]
+    check(f"R9c Steim-2 round trip of 700 varying values; packings used {used2}",
+          parse_records(rec2)[0]["samples"] == seq2 and set(used2) == {"7x4", "6x5", "5x6", "4x8", "3x10", "2x15", "1x30"})
+    t9 = datetime(2011, 3, 12, 11, 59, 59, 69500)
+    be = make_record(t9, [123456789], enc=3, reclen_exp=9)
+    le = make_record(t9, [123456789], enc=3, reclen_exp=9, hbo="<")
+    check("R9d known value 123456789: big-endian Int32 and matching little-endian Int32 both decode exactly",
+          parse_records(be)[0]["samples"] == [123456789] and parse_records(le)[0]["samples"] == [123456789]
+          and parse_records(le)[0]["start"] == t9)
+    contra = make_record(t9, [123456789], enc=3, reclen_exp=9, hbo=">", wo=0, pbo="<")   # GPT's R1 fixture
+    for name, body, want in (("contradiction: big-endian header, blockette 1000 says little-endian", contra, "contradict"),
+                             ("invalid word order 2", make_record(t9, [7], enc=3, reclen_exp=9, wo=2), "neither 0 nor 1")):
+        try:
+            parse_records(body); okc = False
+        except Stop as e:
+            okc = want in str(e)
+        check(f"R9e {name}: refused", okc)
+    try:
+        check_repair_body(contra, real_rows[0]); okt = False
+    except Stop:
+        okt = True
+    check("R9f the contradictory record is not accepted as holding the repair target", okt)
+    bad_doff = bytearray(be); bad_doff[44:46] = struct.pack(">H", 600)
+    bad_boff = bytearray(be); bad_boff[46:48] = struct.pack(">H", 700)
+    bad_n = bytearray(be); bad_n[30:32] = struct.pack(">H", 200)
+    for name, body in (("data offset outside the record", bad_doff), ("blockette offset outside the record", bad_boff),
+                       ("more samples than the data section holds", bad_n), ("record length past the body", be[:300])):
+        try:
+            parse_records(bytes(body)); okb = False
+        except Stop:
+            okb = True
+        check(f"R9g malformed record ({name}): refused", okb)
 
     # D: downloader failures and restarts
     d, doc, truth = build(); good = repair_bodies(truth)
@@ -875,6 +999,53 @@ def self_test():
           rep["windows"]["event"]["derived_int32le_sha256"] == rep2["windows"]["event"]["derived_int32le_sha256"])
     check(f"D8 every fixture request ({len(sent)}) sent only Accept-Encoding: identity and the User-Agent",
           sent and all(h == {"Accept-Encoding": "identity", "User-Agent": USER_AGENT} for h in sent))
+    # D10-D15 deadlines after every blocking step (R2), with a controllable clock
+    T = [1000.0]
+    class Timed(Resp):
+        def __init__(s, body, script=None, header_delay=0.0, drip=None):
+            super().__init__(200, body, {"Content-Length": str(len(body))})
+            s._script, s._drip = list(script or []), drip
+            T[0] += header_delay                                  # time spent waiting for the headers
+        def read(s, k=-1):
+            if s._drip:
+                T[0] += s._drip; return s._b.read(1)
+            d = s._b.read(k)
+            if s._script:
+                T[0] += s._script.pop(0)                          # time spent inside this read (incl. the EOF read)
+            return d
+    def deadline_case(name, mk, run_dl=None, want="request"):
+        d, doc, truth = build(); body = repair_bodies(truth)[1]
+        rd = os.path.join(d, REPAIR_SUBDIR); os.makedirs(rd, exist_ok=True); st = State(rd)
+        quiet(check_originals, doc, d)
+        log = []; C = net({}, log, {1: (lambda: mk(body))})
+        T[0] = 1000.0
+        try:
+            fetch_one(real_rows[0], rd, st, C, 81920, run_dl if run_dl else T[0] + RUN_S, clock=lambda: T[0]); r = None
+        except Stop as e:
+            r = str(e)
+        last = st.status()[0].get(1, {})
+        adopted = os.path.exists(os.path.join(rd, real_rows[0]["file"]))
+        log2 = []; r2 = go(doc, d, net({}, log2))
+        check(f"D10 {name}: stops as deadline ({want}), body not adopted or verified, restart held",
+              r is not None and want + " deadline" in r and last.get("result") == "deadline" and not adopted
+              and r2 and "HOLD" in r2 and log2 == [])
+    deadline_case("late headers (200 s before the response arrives)", lambda b: Timed(b, header_delay=200))
+    deadline_case("late body (a read takes 200 s)", lambda b: Timed(b, script=[0, 200]) if len(b) > 4096 else Timed(b, script=[200]))
+    deadline_case("late EOF (valid body, the final EOF read takes 200 s)", lambda b: Timed(b, script=[0, 200]))
+    deadline_case("run deadline reached at EOF", lambda b: Timed(b, script=[0, 60]), run_dl=1050.0, want="run")
+    deadline_case("drip-fed body (1 byte every 10 s)", lambda b: Timed(b, drip=10.0))
+    d, doc, truth = build(); log = []
+    T[0] = 1000.0
+    ok_body = repair_bodies(truth)[1]
+    r = go(doc, d, net({o: v for o, v in repair_bodies(truth).items()}, log, {1: (lambda: Timed(ok_body, script=[5, 5]))}),
+           clock=lambda: T[0])
+    check("D11 a response well inside its deadlines is still verified (no false deadline)", r is None and log == list(range(1, 11)))
+    d, doc, truth = build(); log = []
+    bad = bytearray(repair_bodies(truth)[1]); bad[30:32] = struct.pack(">H", 900)   # more samples than the record holds
+    r = go(doc, d, net(repair_bodies(truth), log, {1: (lambda: Resp(200, bytes(bad)))}))
+    last = State(os.path.join(d, REPAIR_SUBDIR)).status()[0][1]
+    check("D12 a malformed record in a response: wrong_content, journalled, never verified", r and last["result"] == "wrong_content")
+
     import shutil
     dd = tempfile.mkdtemp(); p2 = os.path.join(dd, "l.json"); shutil.copy(DEFAULT_LIST, p2); open(p2, "a").write(" ")
     try:

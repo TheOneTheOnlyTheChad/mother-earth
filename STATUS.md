@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 13 Dec 2026
 
+## 13 Dec, 16:06 SAST (clock reading) — **SIGNALS C6 boundary repair r2** (offline only; for GPT's narrow recheck)
+- GPT's narrow review of r1 filed unchanged (`8c55d0b6…7727`; zip `93ad6e38…13f0`): REVISE R1 (byte order), R2 (deadline after EOF), P1 (decoder test).
+- `c6_boundary.py` now `9dae17fc…37f3`; list unchanged `b0da55c7…b907`. R1 contradiction refused and offsets bounded; R2 deadline checked after every blocking step incl. EOF and before adoption; P1 varying Steim-1/Steim-2 tests asserting every packing. Old r1 reproduces both faults; r2 refuses them. Self-test 63/63 (cloud, Mac VM); real originals still decode and stay unchanged. Record `reviews/2026-12-13-signals-c6-boundary-repair-r2.md`. Not run against EarthScope.
+
 ## 13 Dec, 15:45 SAST (clock reading) — **SIGNALS C6 boundary repair prepared** (offline only; for GPT's narrow check)
 - GPT's acquisition/boundary review filed unchanged (`72d8aec9…ea48`; zip `13635034…4e1c`): PASS diagnosis and ten-request scope; A2/A3 held.
 - `phase1/signals/c6_boundary.py` (`a7a68d0f…2cd9`) and `c6-boundary-list.json` (`b0da55c7…b907`): ten one-second requests (8,192 B each, 81,920 B total), originals re-hashed before any request and never touched, repairs in `boundary-repair/`; offline assembly to 432,000 per window with exact-overlap checks. Self-test 47/47 (cloud, Mac VM). Real originals offline: 722 records decode with consistent Steim constants; missing set = exactly the ten targets. Record `reviews/2026-12-13-signals-c6-boundary-repair-prep.md`. Not run against EarthScope.
