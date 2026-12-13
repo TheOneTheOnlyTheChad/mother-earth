@@ -2,7 +2,85 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 13 Dec 2026
+
+## 13 Dec, 10:20 SAST (clock reading at the records) — **SIGNALS C7 release candidate** (for GPT's final RC review; not merged, not deployed)
+- **Chad (13 Dec):** "GPT’s focused recheck passes at 4653b5f1… File the review and evidence unchanged, then prepare the RC. Before freezing it, replace “values are shown as ESA delivered them” with “no brightness matching is applied.” Keep the explanation that pictures are averaged, stretched and compressed. Restamp SRI and remeasure. Keep q89, existing caps and D11/D12 unchanged. Return the exact RC head, manifest, pinned verifier and release record for GPT’s final review. No merge or deployment yet."
+- **GPT's preview r1 recheck (PASS)** filed unchanged: `reviews/2026-12-13-signals-c7-preview-r1-recheck-gpt.md` (`341fcb04…4605`), zip `5f94d5e4…6754` (6/6).
+- **Served candidate `769964d8e6f54eb0f640a9afff7c1174155d101d`:** the note wording, a Sources sentence (readout = ESA values; pictures averaged, stretched, clipped, compressed), SRI restamped, manifest-tool note; assessment rev 2.5. Remeasured: first use 262,057 B; later views 213,461 / 230,548 B; same-page reopen 247,071 B; module 14,986 B; Sources growth 1,864 B.
+- **RC (`signals-c7-rc`, records only after the candidate):** REGISTER Sentinel-2C entry (and a dated note on Landsat's); manifest `9ef3bd49…6def` (187 paths; added 9, changed 3, removed 0); pinned verifier `d39f113d…b42f` (local 187/187 with manifest_ok; tamper controls each fail exactly their path); release record prepared; RC record `reviews/2026-12-13-signals-c7-rc.md`.
+- **Tests:** UI 89/0, builder 38/0, §1 95/0, signals-ui 66/0, nav 3,886/0, smoke-fixes 114/0, historical gates 52/0. No merge or deployment; C1 untouched; C5 pins in force.
+
+## 13 Dec, 09:39 SAST (clock reading at the records) — **SIGNALS C7 preview r1** (GPT REVISE R1–R3 fixed; Chad's P1 recorded; for GPT's focused recheck)
+- **Chad (13 Dec):** "Keep q89 with the existing caps; record that as my P1 decision. File GPT’s review and evidence unchanged. Fix R1–R3, add the failed-view/reopen regression, and return the exact head with focused checks and remeasured sizes. Keep D11/D12 unchanged. No new downloads, merge or deployment."
+- **GPT's preview review** (REVISE) filed unchanged: `reviews/2026-12-13-signals-c7-preview-review-gpt.md` (`22b95ba0…af26`), zip `27224e49…1b66` (9/9).
+- **R1** (stale failed-view note broke reopening; reproduced in Chromium) fixed in `signals-s2pair.js`; regression for pagehide and for a new host generation. **R2** full list digest by equality, with a rejection fixture. **R3** memory accounting split (bitmaps ≤ ≈ 11.3 MB; total panel pixel buffers ≈ 18.8 MB steady, ≈ 26.4 MB at a swap; not a measured heap); retired canvases released and tested. Assessment rev 2.4 records P1 (q89, caps unchanged).
+- **Remeasured:** first use 262,062 B; later views 213,461 / 230,548 B; same-page reopen 247,071 B; module 14,991 B. UI 89/0, builder 38/0, builder breaks 20/20, UI breaks 28/29 (the one miss an equivalent mutant; `r1-reverted` caught).
+- **Record:** `reviews/2026-12-13-signals-c7-preview-r1.md`. Head in the hand-back. No merge or deployment; C1 and C5 unchanged.
+
+## 13 Dec, 08:44 SAST (clock reading at the records) — **SIGNALS C7 branch preview** (branch `signals-c7-build` from `6f381b6e`; for GPT's review; no merge, no deployment, no new download)
+- **Chad (13 Dec):** "GPT's science recheck passes. File its review and evidence unchanged. Go ahead with the C7 branch preview under assessment rev 2.3 at `6f381b6e…`. I accept the per-view reasons and planning caps: first open ≤275,000 B, later view ≤252,000 B, same-page reopen ≤260,000 B. Keep D11/D12 as adopted, with no brightness normalization or alignment shifts. D6 stays deferred. No new downloads, merge or public deployment. Return the preview for GPT's review."
+- **GPT's science r2 recheck (PASS)** filed unchanged: `reviews/2026-12-13-signals-c7-science-r2-recheck-gpt.md` (`939daa11…04eb`), zip `5fa38dbf…7bfc` (6/6).
+- **Built:** `signals-s2pair.js` (14,998 B), eight assets in `assets/signals/s2pair/` (three views, three per-view reasons, place table with the exact N/S boundary, SOURCE.json), the §1 host bridge (`sg:landsat` + frozen snapshot; module 24,996 B), `signals.html` +2,119 B, `sources.html` +1,629 B; builder `build_s2pair.py` reproduces every byte from the 44 files.
+- **Measured:** first use 4 requests 262,069 B; later views 213,461 / 230,548 B (2 each); same-page reopen 247,071 B (3); §1 cold first open 279,157 B. All within Chad's caps.
+- **P1:** WebP q89 instead of the assessment's q90 (q90 natural 256,466 B would break the view cap and first use: 280,903 B). Options for Chad and GPT in the record.
+- **Tests:** builder 36/0, 20/20 builder breaks caught; UI 77/0, 24/24 UI/host/loader breaks caught; historical gates 52/0 (C3 0h, C8 0g, C5 15 and C2 0e frozen on their reviewed pairs, P5); other SIGNALS suites pass except spectral-OLI 0d, carried and identical on main.
+- **Record:** `reviews/2026-12-13-signals-c7-preview.md`; evidence `reviews/evidence/2026-12-13-signals-c7-preview/`. Preview head in the hand-back. C1 untouched; C5 pins in force; main unchanged.
+
+## 13 Dec, 06:38 SAST (clock reading at the records) — **SIGNALS C7 science r2: D11/D12 adopted, follow-up done** (for GPT's focused closure)
+- **Chad (13 Dec):** "Adopt GPT's D11 and D12 recommendations. File its review and evidence unchanged, update the assessment, and run the science-only follow-up on the retained files … Return the revised results for focused closure before building. No new downloads or deployment."
+- **GPT's science review** of `e671c3a5` (REVISE) filed unchanged: `reviews/2026-12-13-signals-c7-science-review-gpt.md` and its evidence zip (6/6 internal sums pass).
+- **Assessment rev 2.3:** D11(a) as an explicit exception for this pair (rule and triggered result kept); D12 QUALIT meanings (PSD 15.0 Table 107) and rules; pinned reason precedence; per-view reasons underlays; boundary toggle and note; registration sign convention; 120 m boundary zone; planning caps adjusted.
+- **Science r2** (`reviews/2026-12-13-signals-c7-science-checks-r2.md`; JSON `11981477…2ec0`, byte-identical in two fresh processes): no validation hold; QUALIT 1–4 empty; QUALIT 5–8 newly exclude 63 / 53 / 3,431 crop 60 m cells (natural / NIR / SWIR), shown 99.80 / 99.80 / 99.44 %; coverage populations corrected (8,477,577 window vs 8,454,001 crop cells); B02 overlap median 59 DN before and after masks (D11 exception); S2 → Landsat correction ≈ 3 m west, 3 m south (estimated median relative offset ≈ 4 m, 20/20 windows, boundary zone excluded); N–S ≈ 1 m.
+- No new download, no build, merge or deployment; C1 and C5 unchanged.
+
+## 13 Dec, 06:11 SAST (clock reading at the records) — **SIGNALS C7 science checks: HOLD** (for GPT and Chad)
+- **Chad (13 Dec):** "Go for the science checks."
+- **Results** (`reviews/2026-12-13-signals-c7-science-checks.md`; evidence `reviews/evidence/2026-12-13-signals-c7-science/`, JSON `a9cc916e…5bea`, reproduced byte for byte by the consolidated script in a fresh kernel):
+  - no swath edge in the crop; the PB05.11 artefact appears at the datastrip split (N, 358–515 cells in B02–B04) and is excluded by the DETFOO and guard rules;
+  - SCL 0 ⇔ DN 0 exactly; no unknown codes; the crop is 100 % covered by one product (N 85.2 %, S 14.8 %);
+  - SCL agreement in the overlap 99.64 %; N–S shift ≈ 1 m; Landsat B5 vs S2 B8A ≈ 0.1 cell (≈ 3 m) per axis, 20/20 windows.
+- **HOLD:** overlap B02 median |ΔDN| 59 > the declared 50 (N darker in the visible, shrinking with wavelength; hypothesis: separate Sen2Cor runs, not verified); MSK_QUALIT layer meanings unverified. New decisions D11 (handle the N/S offset; recommend disclose plus a boundary outline) and D12 (QUALIT after GPT confirms the PSD layers).
+- No preview, build, merge or deployment; C1 and C5 unchanged.
+
+## 13 Dec, 05:20 SAST (journal clock: last file 03:20:16 UTC; check 03:39 UTC) — **SIGNALS C7 acquisition complete** (44/44 verified)
+- **Chad's go (13 Dec):** "ok give me the script lets try", then "ok its running gonna leave it running".
+- **Run:** `--remaining` in his own Terminal after the `shasum` checks; one sign-in; batches 1–4. Both manifests validated against ESA's manifests; no failure, no uncertain intent, no partial or rejected file.
+- **Claude's independent check:** 44/44 files match the pinned size and provider checksum, 206,343,057 B; local `SHA256SUMS` and `provider-checksums.txt` written; no credential in the journal. Record `reviews/evidence/2026-12-13-signals-c7-acquisition/ACQUISITION-RESULT.md`. Files private on the Mac, never committed.
+- **Next:** science checks for GPT and Chad before any preview build. No build, merge or deployment; C1 and C5 unchanged.
+
+## 13 Dec, 05:16 SAST (journal clock: 03:16:01–03:16:04 UTC) — **SIGNALS C7 single-file pilot verified** (acquisition of one file on Chad's Approve line)
+- **GPT's downloader r2 recheck:** PASS for the single-file pilot; filed unchanged `reviews/2026-12-13-signals-c7-downloader-r2-recheck-gpt.md` (`ac804285…ebe9`) with evidence zip (`47da4d44…03c5`, internal 7/7).
+- **Chad's Approve line (13 Dec):** "Approve: Run only the SIGNALS C7 single-file pilot at `1450ae758df00391dfcc7cea698a2b6c59b2702d`: order 1, southern SCL_20m.jp2, exactly 205,483 B. Save privately on the Mac, verify its pinned provider checksum, then stop and report. No remaining-file downloads, automatic re-fetches, source switching, build, merge or deployment."
+- **Run:** by Chad in his own Terminal, script and list checked by `shasum` first; local sign-in; "verified", then stopped as designed.
+- **Claude's independent check:** exactly one data file in `_source-data/signals-sentinel2-c7/`, 205,483 B, SHA3-256 `c97221a7…c56f8a` equal to ESA's pinned value, valid JPEG 2000 signature; no partial or rejected files; no credential in the journal. Record `reviews/evidence/2026-12-13-signals-c7-pilot/PILOT-RESULT.md`.
+- **Next:** the remaining 43 files wait for Chad's separate go. GPT's note carried: a failed sign-in or refresh can leave an uncertain intent that needs inspection before resuming. No build, merge or deployment; C1 and C5 unchanged.
+
+## 13 Dec, 05:05 SAST (clock reading at the records; commit time 03:05 UTC) — **SIGNALS C7 downloader revision** (an unrun tool, for GPT's focused recheck)
+- **GPT's downloader review** of `ece18b7b`: REVISE (R1 manifest validation skipped on restart and journal trusted without re-checking files; P1 one login for the remaining files); filed unchanged `reviews/2026-12-13-signals-c7-downloader-review-gpt.md` (`0e86e127…b749`) with evidence zip (`372d8a47…1e62`, internal 6/6).
+- **Chad (13 Dec):** fix it, including checking previously verified files before resuming; add one remaining-files command after one local login with in-memory token refresh; keep the one-file pilot and stop, then his separate go for the remaining 43; save directly to the Mac; no downloads yet.
+- **Fixed:** separate journalled manifest validation (mismatch = lasting hold); reconcile retained files, manifests and unrecorded files before any prompt or request; no product file before its manifest is validated; `--remaining` (batches 1–4, one sign-in, refresh-token rotation, stop at first failure or hold); writes straight to `~/Documents/Mother Earth/_source-data/signals-sentinel2-c7/`. Offline self-test 23/23. Never run against CDSE; no download. C1 and C5 unchanged.
+
+## 13 Dec, 04:35–04:55 SAST (clock readings) — **SIGNALS C7 rev 2.1 and downloader draft** (docs and an unrun tool, for GPT)
+- **GPT's focused recheck of rev 2** (`2184eea4`): R1 and R3 closed, R5 supported subject to script review and Chad's go, narrow R2/R4 corrections; filed unchanged `reviews/2026-12-13-signals-c7-assessment-r2-recheck-gpt.md` (`af453909…3386`) with evidence zip (`77c40dd4…5920`, internal 6/6).
+- **Chad (13 Dec):** his CDSE account is created and he is signed in in Chrome; finish GPT's corrections and prepare the downloader for review; no downloads until the script passes review and he gives the acquisition go.
+- **Rev 2.1:** SCL 0 excluded, unknown SCL codes stop the build; unverified DETFOO/QUALIT encodings hold rather than weaken; host data inventory unchanged but its module grows (cold natural first open today 5 requests, 278,392 B; existing caps 30,000/300,000 B); retained host snapshot; automatic-attempt t0 at event receipt; reopen same page 3 data requests, fresh page 4; route wording softened.
+- **Downloader** `phase1/signals/fetch_c7_cdse.py` with pinned list `phase1/signals/c7-acquisition-list.json` (`d2ed9bff…a712`): Chad runs it in his own Terminal; one local sign-in prompt (email, hidden password, optional 2FA) for a CDSE access token held in memory only; allowlist, manual redirects, write-ahead/outcome records, exact ceilings, ESA SHA3-256 and manifest cross-check, uncertain-outcome stop, no automatic re-fetch. Offline self-test 11/11; **never run against CDSE**. The Chrome session cannot authorise API downloads (§5.3).
+- **Nothing** downloaded; no build, merge or deployment. C1 protected and unchanged; C5 pins in force; all other items carried.
+
+## 13 Dec, 03:59–04:08 SAST (clock readings: first metadata read 01:59:12 UTC; records 04:07) — **SIGNALS C7 assessment rev 2** (docs only, for GPT's focused recheck)
+- **GPT's review of rev 1** (`948cd712`): REVISE R1–R5; filed unchanged `reviews/2026-12-12-signals-c7-assessment-review-gpt.md` (`56282ea9…bc30`) and `reviews/evidence/2026-12-12-signals-c7-assessment-review-gpt/` (zip `7e0f7e5e…32c1`, internal SHA256SUMS 9/9).
+- **Rev 2:** verbatim CDSE footprint response (`dad579c6…18df`) with runnable `c7_geometry.py` and `c7_acquisition.py` (outputs reproduced byte for byte); tile-average sensing-time scopes (no crop-pixel bounds); ESA S2 Products page read: PB05.11 swath-edge artefact not expected (no swath edge in tile 34HBH by footprint) but DETFOO/QUALIT/split guards adopted; one source-selection map; pinned 20→60 m order; half-open windows; registration diagnostic with "inconclusive"; detail window 84×84 Landsat px / 253×253 S2 cells (D6 deferred); read-only host event bridge and one 20 s deadline per attempt; 44-file CDSE Set A 206,343,057 B with ESA SHA3-256 chain via manifest.safe; staged pilot run by Chad in his own Terminal; fair route comparison; CDSE quotas read. §1 record gets a dated cross-reference.
+- **Nothing** downloaded (no imagery, no range read), no account, sign-in, contact, build, merge or deployment. C1 protected and unchanged; C5 pins in force; all other items carried.
+
 # 12 Dec 2026
+
+## 12 Dec, 20:40–20:55 SAST (clock readings) — **SIGNALS C7 assessment rev 1** (docs only, for GPT)
+- **Chad's go (12 Dec):** bounded docs-only Sentinel-2 assessment on its own branch from main `1338ff1e`; no imagery downloads, account creation, provider contact, build, merge or deployment; acquisition needs his separate go; Sentinel-1 a separate later step.
+- **Branch** `signals-c7-assessment`. **Assessment** `docs/concepts/SIGNALS-C7-SENTINEL2-PAIRING-ASSESSMENT.md` rev 1; **evidence** `reviews/evidence/2026-12-12-signals-c7-assessment/` (metadata capture, computations, SHA256SUMS).
+- **Findings:** Sentinel-2C L2A tile 34HBH, datatake `GS2C_20251125T082311_006383_N05.11`, baseline 05.11; the crop needs both L2A products (north-only 56.80 %, south-only 14.84 %, both 28.36 %, missing 0 %); Cape Town sensed ≈ 08:50 UTC (granules 08:50:01.797 and 08:50:08.401), about 14 min after Landsat's 08:35:57.99 (corrects §1's 08:23:11 datatake note); no thermal band; grids 15 m / 45 m apart at 60 m, no resampling proposed.
+- **Access:** CDSE official files need a free account (Chad's decision D1); CDSE STAC publishes SHA3-256 per file; Set A 205,098,672 B (20 m, both granules), optional 10 m Set B 276,145,853 B. Planetary Computer and Earth Search anonymous fallbacks (larger COGs, no ESA checksums).
+- **Nothing** downloaded (metadata XML and HEAD sizes only), no account, contact, build, merge or deployment. C1 protected and unchanged; C5 pins in force; all other items carried.
 
 ## 12 Dec, 20:30 SAST (clock reading) — **C5 branches deleted** (O10 resolved; records only)
 - **Chad (12 Dec):** "Delete from the browser, make sure we clean and then I'll hand over to the new thread."

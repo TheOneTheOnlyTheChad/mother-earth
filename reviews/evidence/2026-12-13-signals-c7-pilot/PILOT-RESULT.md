@@ -1,0 +1,24 @@
+# SIGNALS C7 single-file pilot — result (13 Dec 2026)
+
+- **Chad's Approve line (13 Dec 2026, verbatim):** "Approve: Run only the SIGNALS C7 single-file pilot at `1450ae758df00391dfcc7cea698a2b6c59b2702d`: order 1, southern SCL_20m.jp2, exactly 205,483 B. Save privately on the Mac, verify its pinned provider checksum, then stop and report. No remaining-file downloads, automatic re-fetches, source switching, build, merge or deployment."
+- **GPT's focused recheck (PASS for the pilot)** is filed unchanged: `reviews/2026-12-13-signals-c7-downloader-r2-recheck-gpt.md` (sha256 ac804285b916c14e29eac8a3161b24609496e743babbf1ba3c2cef9137feebe9) and its evidence zip (47da4d44e8226f0baf3cc2bad7f14e0a6b9855e7ab0af4c949d87526a8ce03c5, internal SHA256SUMS 7/7).
+- **Run:** Chad ran `python3 fetch_c7_cdse.py --pilot` in his own Mac Terminal, from `~/Documents/Mother Earth/_review/signals-c7-downloader-r2/`. Before running it he checked the script (96ec379129aa8f99d2aece685d25e1b03e20a2b88815b601fe1238ad96bfcadb) and the list (d2ed9bffe6a24658123296cd5bdea3afe2d2f158462679dec7f8b2e1da33a712) with `shasum -a 256 -c`: both OK.
+  - He signed in at the local prompt; no 2FA code was entered.
+  - The script printed "verified" and "pilot verified; stopping here as designed".
+- **Journal** (`fetch-state.jsonl`, copied here byte-identical, sha256 b45aa9917783630e6b7e0f561bae98bdd17aa7bca296cb1dcd3e186cb10264f2): intent 2026-12-13T03:16:01.177699Z, outcome "verified" 03:16:03.964736Z (05:16:01–05:16:04 SAST), 205,483 B received.
+- **Claude's independent check on the Mac (03:16 UTC):**
+  - The private folder `_source-data/signals-sentinel2-c7/` holds exactly one data file plus the journal: no `.part`, no `.rejected`, no other file.
+  - The file is `S2C_MSIL2A_20251125T082311_N0511_R121_T34HBH_20251125T123314.SAFE/GRANULE/L2A_T34HBH_A006383_20251125T085001/IMG_DATA/R20m/T34HBH_20251125T082311_SCL_20m.jp2`.
+    - Size: **205,483 B** (exact).
+    - **SHA3-256 c97221a718b8eb650922f29b267c3d7574d7044e29597085aa45a60621c56f8a = ESA's pinned value** (CDSE STAC and the product's manifest.safe).
+    - SHA-256 f419f9d81a2ff2624ba767436d85d3fa4c880034b9e23cf51fe93d4701bcfa29.
+    - It starts with a valid JPEG 2000 signature box.
+  - The journal contains no credential, token or email address.
+  - `SHA256SUMS` and `provider-checksums.txt` were written beside it.
+- **Not done (by design):** no other file, no remaining batches, no re-fetch, no source switch, no image reading or build, no merge, no deployment.
+- **First live evidence:**
+  - CDSE password-grant authentication (no 2FA) works from Chad's Mac with Python 3 and this script;
+  - a per-file OData node download through `download.dataspace.copernicus.eu` returned the exact ESA bytes.
+- **What this does not yet show:** large-file behaviour, token refresh, redirect variants, masks or image quality.
+- **The file is private:** never committed or published.
+- **Next:** the remaining 43 files (`--remaining`, 206,137,574 B, one sign-in) wait for Chad's separate go. GPT's operational note is carried: if a sign-in or token refresh fails mid-run, an intent can be left with an unknown outcome even when no file was requested. The next run then stops for inspection and an owner-directed `--resolve`; it is never resolved blindly or re-fetched automatically.

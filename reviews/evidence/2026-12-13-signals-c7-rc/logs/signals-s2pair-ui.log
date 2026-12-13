@@ -1,0 +1,5 @@
+measured: §1 cold natural first open 279157 B (host module 24996 B)
+measured: first use 262057 B (module 14986, natural-60m.webp 237624, reasons-natural-60m.png 3431, places.json 6016)
+measured: later view NIR 213461 B, SWIR 230548 B
+measured: same-page reopen 247071 B in 3 requests
+89 passed, 0 failed

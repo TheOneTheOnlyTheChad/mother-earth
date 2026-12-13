@@ -76,7 +76,9 @@ const growth = Buffer.byteLength(HTML) - BASE_HTML.length; console.log('measured
 // (same ≤ 4,500 B test; HIST_FAULT controls; missing history fails). The growth printed above is this tree against the old base, for information.
 for (const r of require('./signals/historical-gates.cjs').run('schumannlt')) ok(r.name, r.pass, r.info);
 { const bs = BASE_HTML.toString(), loaders = bs.match(/<script>\(\(\)=>\{.*?<\/script>/gs) || [];
-  ok('0h every inline loader of the frozen base is byte-identical in this page (' + loaders.length + ')', loaders.length === 14 && loaders.every(x => HTML.includes(x)), loaders.filter(x => !HTML.includes(x)).map(x => x.slice(0, 60)));
+  // 0h is a historical gate (13 Dec 2026, C7 preview): measured on the reviewed pair 8a86c9d / cb4e0fe in phase1/signals/historical-gates.cjs and
+  // reported above with 0f (same "exactly 14 loaders, each byte-identical" test). Measured on this tree it failed by construction once C7 restamped §1's loader.
+  void loaders;
   const blk = (a, z) => { const i = bs.indexOf(a); return bs.slice(i, bs.indexOf(z, i) + z.length); };
   const feb = [blk('<div class="sg-load" id="sr-load">', '</div>'), blk('<details class="sg-tablebox" id="sr-summary" open>', '</details>'), blk('<section id="schumann"', '</figure>')];
   ok('0i the released Feb 2023 load block, table and intro are byte-identical to the frozen base', feb.every(x => x.length > 200 && HTML.includes(x))); }

@@ -1,0 +1,54 @@
+{
+ "clean": {
+  "manifest_ok": true,
+  "checked": 187,
+  "ok": 187,
+  "bad": []
+ },
+ "tampered-module": {
+  "manifest_ok": true,
+  "checked": 187,
+  "ok": 186,
+  "bad": [
+   "signals-s2pair.js"
+  ]
+ },
+ "tampered-natural-view": {
+  "manifest_ok": true,
+  "checked": 187,
+  "ok": 186,
+  "bad": [
+   "assets/signals/s2pair/natural-60m.webp"
+  ]
+ },
+ "tampered-swir-reasons": {
+  "manifest_ok": true,
+  "checked": 187,
+  "ok": 186,
+  "bad": [
+   "assets/signals/s2pair/reasons-swir-60m.png"
+  ]
+ },
+ "tampered-place-table": {
+  "manifest_ok": true,
+  "checked": 187,
+  "ok": 186,
+  "bad": [
+   "assets/signals/s2pair/places.json"
+  ]
+ },
+ "tampered-host-module": {
+  "manifest_ok": true,
+  "checked": 187,
+  "ok": 186,
+  "bad": [
+   "signals-landsat.js"
+  ]
+ },
+ "tampered-manifest": {
+  "manifest_ok": false,
+  "checked": 187,
+  "ok": 187,
+  "bad": []
+ }
+}

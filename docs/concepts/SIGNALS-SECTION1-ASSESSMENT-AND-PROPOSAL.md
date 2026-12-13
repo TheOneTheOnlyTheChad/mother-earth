@@ -136,6 +136,7 @@
 ### 3.4 Sentinel-2 (checked, deferred)
 
 - Sentinel-2C L2A, tile 34HBH, datatake 25 Nov 2025 08:23:11 UTC (datastrip sensing start 08:37:24 UTC), cloud 0.028 %, baseline 05.11.
+  - *Dated cross-reference (13 Dec 2026, C7; the wording above is kept as recorded):* 08:23:11 is the datatake start and 08:37:24 the northern datastrip start; neither is when Cape Town was imaged. The tile-average sensing times are 08:50:01.797 and 08:50:08.401 UTC, about 14 minutes after Landsat. See `docs/concepts/SIGNALS-C7-SENTINEL2-PAIRING-ASSESSMENT.md` §2.3.
 - **Deferred because:**
   - it has no thermal band;
   - the tile is split across two products;

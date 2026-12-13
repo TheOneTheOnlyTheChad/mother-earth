@@ -1,0 +1,9 @@
+c5724b63d88fc2b58c0340167a4c7083e8ccbb598950a05a3131fd74e4138c3f  ./c7-preview-r1-manifest-dry-run.json
+f1afb04600eaceaed1b3632cd043f814346fc68eaa61d1d31374072cf649717f  ./logs/builder-break-sweep-summary.txt
+e0f5c33c0677a5724b3bdba38fe6cef927e2b3e66185a920764140580bd108a5  ./logs/historical-gates.log
+bd80f7998230151930d46b1779e8585090910aa24e6e3e382d1ad3a6a24b27d3  ./logs/signals-landsat-ui.log
+bd2a86ec0b5c45041b3c57992ed92f138bad9181d6237f99321f0d7ef25b8f77  ./logs/signals-nav.log
+cd270a2b6fb88b47afba531d193c26871ac37f59dae88561a83c3985938ac07b  ./logs/signals-s2pair-ui.log
+b65f4e51fa4287f887bd538e282d708b5b5df042c39ef6370ebbe16b6ea6efa8  ./logs/signals-ui.log
+c31d03950ad1476d8e157a5228978c720162873c17c58f5c2ab23bbb7e1d160a  ./logs/test_build_s2pair.log
+e44c5e8e58b9718438e39ea3e7da93518f2dab438b75d9622fcb1656f96205f9  ./logs/ui-break-sweep-summary.txt

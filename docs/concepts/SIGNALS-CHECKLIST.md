@@ -1,5 +1,27 @@
 # SIGNALS programme checklist (compact current view)
 
+**Rev 186, 13 Dec 2026 — compact current view.** Rev 186: **C7** ☑ GPT preview r1 recheck PASS filed; ☑ Chad's note wording ("no brightness matching is applied") in served candidate `769964d8`; ☑ RC `signals-c7-rc`: REGISTER entry, manifest (187; +9/~3/−0), pinned verifier (local 187/187), release record prepared; ☐ GPT's final RC review; ☐ Chad's Approve line; ☐ merge, Pages, live verification. C1 protected, C5 pins in force until a C7 release, everything else carried.
+
+**Rev 185, 13 Dec 2026 — compact current view.** Rev 185: **C7** ☑ GPT preview review (REVISE R1–R3) filed; ☑ Chad's P1: q89, caps unchanged (assessment rev 2.4); ☑ preview r1 (R1 reopen fix with regressions, R2 full list digest, R3 memory accounting and canvas release); ☐ GPT's focused recheck; ☐ RC and Approve line. C1 protected, C5 pins in force, everything else carried.
+
+**Rev 184, 13 Dec 2026 — compact current view.** Rev 184: **C7** ☑ GPT science r2 recheck PASS filed; ☑ Chad's preview go (per-view reasons; caps 275,000 / 252,000 / 260,000 B); ☑ branch preview `signals-c7-build` built and tested (all caps met at WebP q89, P1); ☐ GPT's preview review; ☐ Chad's P1 decision; ☐ RC and Approve line. C1 protected, C5 pins in force, everything else carried.
+
+**Rev 183, 13 Dec 2026 — compact current view.** Rev 183: **C7** ☑ GPT science review filed unchanged; ☑ D11(a) and D12 adopted by Chad; ☑ assessment rev 2.3 (rules, precedence, per-view underlays, boundary toggle, sign convention, caps); ☑ science r2 on the retained files (six-band QUALIT, corrected populations, final overlap, boundary-zone registration); ☐ GPT's focused closure; ☐ preview build (Chad's go). C1 protected, C5 pins in force, everything else carried.
+
+**Rev 182, 13 Dec 2026 — compact current view.** Rev 182: **C7** ☑ science checks (V1 no swath edge; split-edge artefact excluded by the guards; SCL 0 consistent; 100 % coverage; N–S ≈ 1 m; Landsat–S2 ≈ 3 m/axis); ☐ **HOLD**: overlap offset over the threshold (D11) and QUALIT meanings unverified (D12), for GPT's review and Chad's decision; ☐ preview (Chad's go). C1 protected, C5 pins in force, everything else carried.
+
+**Rev 181, 13 Dec 2026 — compact current view.** Rev 181: **C7** ☑ Chad's go for the remaining 43; ☑ `--remaining` complete, 44/44 verified (script and Claude), both manifests valid, 206,343,057 B private on the Mac; ☐ science checks (V1, V2, overlap, registration) for GPT; ☐ preview build (Chad's go). C1 protected, C5 pins in force, everything else carried.
+
+**Rev 180, 13 Dec 2026 — compact current view.** Rev 180: **C7** ☑ GPT downloader r2 recheck PASS (pilot) filed unchanged; ☑ Chad's Approve line for the single-file pilot; ☑ pilot run by Chad at `1450ae75`: order 1, 205,483 B, ESA SHA3-256 verified (script and Claude), stopped; ☐ Chad's go for the remaining 43 (`--remaining`, 206,137,574 B); ☐ science checks, preview. C1 protected, C5 pins in force, everything else carried.
+
+**Rev 179, 13 Dec 2026 — compact current view.** Rev 179: **C7** ☑ GPT downloader review filed unchanged (REVISE R1, P1); ☑ manifest-validation hold and reconcile-before-resume; ☑ `--remaining` (one sign-in, four batches, saved to the Mac); ☑ offline self-test 23/23; ☐ GPT focused recheck; ☐ Chad's pilot go; ☐ Chad's go for the remaining 43. C1 protected, C5 pins in force, everything else carried.
+
+**Rev 178, 13 Dec 2026 — compact current view.** Rev 178: **C7** ☑ GPT focused recheck of rev 2 filed unchanged; ☑ rev 2.1 narrow corrections (SCL 0, unknown codes, hold on unverified masks, host bytes/snapshot/t0/reopen, route wording); ☑ Chad's CDSE account (Stage 0); ☑ downloader drafted, offline self-test 11/11; ☐ GPT closure and script review; ☐ Chad's pilot go; ☐ Stage 2 go. C1 protected, C5 pins in force, everything else carried.
+
+**Rev 177, 13 Dec 2026 — compact current view.** Rev 177: **C7** ☑ GPT review of rev 1 filed unchanged (REVISE R1–R5); ☑ assessment rev 2 and evidence `r2/` (verbatim footprints, runnable scripts reproduced byte for byte); ☐ GPT focused recheck; ☐ Chad's decisions D1–D10; ☐ Stage 0/1/2 acquisition (separate go). C1 protected, C5 pins in force, everything else carried.
+
+**Rev 176, 12 Dec 2026 — compact current view.** Rev 176: **C7** ☑ Chad's go for the bounded docs-only Sentinel-2 assessment; ☑ branch `signals-c7-assessment` from `1338ff1e`; ☑ assessment rev 1 and evidence (metadata only, no imagery); ☐ GPT review; ☐ Chad's decisions D1–D10; ☐ acquisition (separate go). C1 protected, C5 pins in force, everything else carried.
+
 **Rev 175, 12 Dec 2026 — compact current view.** Rev 175: **C5 released and closed out** ☑ GPT final RC review PASS filed unchanged; ☑ Chad's Approve line; ☑ merge `d3f35f3` of `f09ecfd8` (candidate `f5aa961a`), tree = RC head; ☑ Pages #1417; ☑ live manifest first, then pinned verifier unchanged: manifest_ok true, 178/178; ☑ focused live checks; ☑ release record, REGISTER live line; ☑ close-out `reviews/2026-12-12-signals-closeout-c5.md`. In force: C5 manifest `11f49599…e836`, verifier `ecb69b0a…55c0`. No next item started. C1 unchanged.
 
 **Rev 174, 12 Dec 2026 — compact current view.** Rev 174: **C5** ☑ GPT preview r1 recheck PASS filed unchanged; ☑ Chad: P1 module ≤ 18,000 B accepted (aggregate ≤ 78,800 B retained); ☑ RC `signals-c5-rc` (candidate `f5aa961a`): REGISTER, clean-export manifest 178 paths, pinned verifier 178/178 local, release record prepared; ☐ GPT final RC review; ☐ Chad's Approve line; ☐ merge, Pages, live verify, close-out. C1 unchanged.
