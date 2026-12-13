@@ -1,0 +1,3 @@
+Mac's Claude VM, from ~/Documents/Mother Earth/_review/signals-c6-boundary-r1/ after `sha256sum -c BOUNDARY-SHA256SUMS`
+(c6_boundary.py a7a68d0f…2cd9 OK; c6-boundary-list.json b0da55c7…b907 OK).
+Python 3.10.12; 2026-12-13 15:43:14 SAST; self-test exit 0; 47 pass lines; "self-test: PASS" (same checks as selftest-cloud.txt).

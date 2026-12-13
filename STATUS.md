@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 13 Dec 2026
 
+## 13 Dec, 15:45 SAST (clock reading) — **SIGNALS C6 boundary repair prepared** (offline only; for GPT's narrow check)
+- GPT's acquisition/boundary review filed unchanged (`72d8aec9…ea48`; zip `13635034…4e1c`): PASS diagnosis and ten-request scope; A2/A3 held.
+- `phase1/signals/c6_boundary.py` (`a7a68d0f…2cd9`) and `c6-boundary-list.json` (`b0da55c7…b907`): ten one-second requests (8,192 B each, 81,920 B total), originals re-hashed before any request and never touched, repairs in `boundary-repair/`; offline assembly to 432,000 per window with exact-overlap checks. Self-test 47/47 (cloud, Mac VM). Real originals offline: 722 records decode with consistent Steim constants; missing set = exactly the ten targets. Record `reviews/2026-12-13-signals-c6-boundary-repair-prep.md`. Not run against EarthScope.
+- Paper: private copy `research/signals-c6/` (sha256 `591af45f…5f4b`); the Downloads copy moved to `_to_delete/` after a byte-identical check.
+- Science, preview and the rev 2 processing review stay held. C1 protected; C7 pins in force.
+
 ## 13 Dec, 15:25 SAST (clock reading) — **SIGNALS C6 acquired (16/16 verified); A2 boundary-sample finding** (records only)
 - **Chad ran the one command** 15:23:51–15:24:22 SAST (before GPT's focused recheck; his decision). Anonymous, all HTTP 200; 16/16 verified; repeats byte-identical; 2,966,869 B of the 6,344,000 B ceiling. Private folder `_source-data/signals-seismic-c6/`. Record `reviews/evidence/2026-12-13-signals-c6-acquisition/ACQUISITION-RESULT.md`.
 - **Header check:** no gaps inside chunks; sample phase +0.0695 s, so each chunk ends at 11:59:58.0695 and the 11:59:59.0695 sample was trimmed by the inclusive end time: **431,995 of 432,000 samples per window** (five one-sample boundary gaps each). Rev 2's chunk design flaw; analysis stops per D12. Proposed bounded fix: ten one-second boundary requests (≤ 81,920 B), for GPT's review and Chad's go.

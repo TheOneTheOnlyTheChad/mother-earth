@@ -1,0 +1,17 @@
+Offline checks on the REAL retained originals (Mac VM; no network; nothing written to the originals), 13 Dec 2026 ~15:43 SAST:
+$ python3 c6_boundary.py --dry-run | tail -1
+10 requests; aggregate ceiling 81,920 B; originals pinned: 16 files + journal
+$ python3 c6_boundary.py --verify --originals <signals-seismic-c6>
+originals unchanged; no repair folder yet
+$ python3 c6_boundary.py --decode-check --originals <signals-seismic-c6>
+decoded 15 files, 722 records, 1295985 samples; every record's integration constants check out
+$ python3 c6_boundary.py --assemble --originals <signals-seismic-c6>
+STOPPED: HOLD: event sample 86399 (2011-03-12T11:59:59.069500) is missing and repair 1 is not verified   (exit 2, as designed)
+Original journal sha256 afterwards 0f7182d9949cb324d545886dcb1eb860cbe2c095ef3b51bde6450e2bc3bc5e9c (unchanged); no boundary-repair folder created.
+
+Missing-set check (Claude Science kernel on the Mac VM, run run_44212sdzy844etcgnxg4cpy88p, importing the reviewed c6_boundary.py; originals 1-5 / 7-11 only):
+event      phases_us [69500] present 431995 duplicates 0 outside 0 missing 5: 2011-03-12/13/14/15/16 T11:59:59.069500
+background phases_us [69500] present 431995 duplicates 0 outside 0 missing 5: 2011-03-04/05/06/07/08 T11:59:59.069500
+=> exactly the ten repair targets; no other gap.
+
+Not possible here: an independent ObsPy decode cross-check (ObsPy has no ready-built package for the Mac VM, aarch64 Python 3.10; the packages tool refused). The Steim-1 decoder's evidence is the per-record forward/reverse integration constants (all 722 records) plus synthetic round trips; GPT's header audit found encoding 10 (Steim-1).

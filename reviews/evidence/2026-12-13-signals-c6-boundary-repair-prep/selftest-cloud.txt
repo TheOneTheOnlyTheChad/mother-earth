@@ -1,0 +1,51 @@
+Python 3.13.18
+2026-12-13 15:44:35 SAST
+pass R1 +0.0695 s phase with chunks ending at an inclusive 11:59:59 loses exactly one sample per chunk; assembly holds without the repair
+pass R1b each synthetic chunk holds 86,399 samples, as the real files do
+pass R2a ten repair requests in order, all verified, originals unchanged
+pass R2b assembly: 432,000 unique samples per window, 5 inserted each, phase 69,500 us
+pass R2c assembled samples equal the synthetic truth exactly (no interpolation or shifting)
+pass R2d bounds: event 2011-03-11T12:00:00.069500 .. 2011-03-16T11:59:59.069500; inserted times are the five targets
+pass R2e inserted samples carry source file, sha256, record and index
+pass R2f rerun after completion: no request
+pass R2g repair receipts drop non-allowlisted headers
+pass R2h originals and their journal still byte-identical after run and assembly
+pass R3 repair records re-sending 20 earlier samples: identical overlaps counted (100 per window), result 432,000
+pass R4 a repair whose overlapping sample differs from the original: conflict, nothing assembled
+pass R5 missing target: repair 2 stops as wrong_content
+pass R5 target on the wrong phase: repair 4 stops as wrong_content
+pass R6a zero phase: chunks keep 86,400 samples, windows complete without any repair
+pass R6b +0.5 s phase loses the boundary samples too (hold)
+pass R7a a record time correction not yet applied (raw BTIME on the whole second) is applied: windows complete at phase 69,500 us
+pass R7b blockette-1001 microsecond offsets are applied (raw BTIME 100 us late; corrected phase 69,500 us)
+pass R8a an in-window gap the repairs do not cover: HOLD
+pass R8b a record on a different sub-second phase: stop
+pass R8c a record at another sample rate is refused
+pass R9a Steim-1 encode/decode round trip with 8-, 16- and 32-bit differences
+pass R9b a wrong reverse integration constant is caught
+pass D1 401: stops at repair 1 as auth_required; nothing kept; rerun held before any request
+pass D1 403: stops at repair 1 as auth_required; nothing kept; rerun held before any request
+pass D1 429: stops at repair 1 as quota_or_rate; nothing kept; rerun held before any request
+pass D1 404: stops at repair 1 as no_data; nothing kept; rerun held before any request
+pass D1 500: stops at repair 1 as http_error; nothing kept; rerun held before any request
+pass D1 redirect: stops at repair 1 as redirect_refused; nothing kept; rerun held before any request
+pass D1 oversize streamed: stops at repair 1 as oversize; nothing kept; rerun held before any request
+pass D1 oversize announced: stops at repair 1 as oversize_announced; nothing kept; rerun held before any request
+pass D1 HTML: stops at repair 1 as wrong_content; nothing kept; rerun held before any request
+pass D1 interrupted: stops at repair 1 as network_error; nothing kept; rerun held before any request
+pass D2 aggregate ceiling across the repair journal stops the batch at repair 2 (512 B left 488 B)
+pass D3 per-request/run deadline stops and is recorded
+pass D4 original altered: HOLD before any request
+pass D4 original missing: HOLD before any request
+pass D4 original journal altered: HOLD before any request
+pass D5 restart with repair altered: HOLD before any request
+pass D5 restart with repair missing: HOLD before any request
+pass D5 restart with repair unrecorded: HOLD before any request
+pass D5 restart with leftover part: HOLD before any request
+pass D5 restart with uncertain intent: HOLD before any request
+pass D6 after --resolve an explicit run resumes at repair 4 without re-requesting verified ones
+pass D7 assembly is repeatable; existing derived files are verified, never overwritten
+pass D8 every fixture request (112) sent only Accept-Encoding: identity and the User-Agent
+pass D9 an edited repair list is refused
+self-test: PASS
+exit=0
