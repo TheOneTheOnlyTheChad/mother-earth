@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 13 Dec 2026
 
+## 13 Dec (Chad's Approve line) — **SIGNALS C6 boundary repair r2 approved for one run** (records only)
+- GPT's r2 recheck filed unchanged (`1d43ca87…2b72`; zip `04c435eb…45fe`): PASS for the initial single ten-request repair; no resolve/retry/resume or wider acquisition; failed-receipt byte count carried as a limit.
+- **Chad (13 Dec), verbatim:** "Approve: Run only the initial C6 boundary repair at ec6fe6cb4a4e9db8793eae80463035789aa70b5b, using script SHA256 9dae17fcd3d6fe9b99c581b7146b10e006b1905572c107dff708c28a050837f3 and unchanged list SHA256 b0da55c755a6ba9bcf03cabf30970408264d9e1f254812b8994ab1f4773ab907. Maximum 8,192 B per request and 81,920 B combined. Keep originals unchanged."
+- Command handed to Chad; he runs it once. Any stop holds for review. Science and preview held.
+
 ## 13 Dec, 16:06 SAST (clock reading) — **SIGNALS C6 boundary repair r2** (offline only; for GPT's narrow recheck)
 - GPT's narrow review of r1 filed unchanged (`8c55d0b6…7727`; zip `93ad6e38…13f0`): REVISE R1 (byte order), R2 (deadline after EOF), P1 (decoder test).
 - `c6_boundary.py` now `9dae17fc…37f3`; list unchanged `b0da55c7…b907`. R1 contradiction refused and offsets bounded; R2 deadline checked after every blocking step incl. EOF and before adoption; P1 varying Steim-1/Steim-2 tests asserting every packing. Old r1 reproduces both faults; r2 refuses them. Self-test 63/63 (cloud, Mac VM); real originals still decode and stay unchanged. Record `reviews/2026-12-13-signals-c6-boundary-repair-r2.md`. Not run against EarthScope.
