@@ -1,0 +1,17 @@
+Clean git archive export of 12b9297a484f486ce7d01ab8354c706a2513d5c1
+build_seismic_modes.py --check (export):
+9165039,
+  129.67161560058594
+ ],
+ "passes": 5
+}
+OK --check
+
+  (expected output of the suite's negative --check cases) DIFFERS: sur-lhz-20110311T1200-acc-minmax-10min-R1.f32
+  (expected) DIFFERS: unexpected file extra.bin
+test_build_seismic_modes: 17 passed, 0 failed
+OK key 202612131930 sha384-BXwawvKMqw2Fu5a5IRRnQveVXWMNVtk12Om0l2cyral/rkOtjj0wTvCa+bALfL7e
+OK key 202612122010 sha384-2C4WpoOgEpf7kwJXGg5dby8n8CXT/KIG/ODWC1v9tShmgTv3F8OjW+IC8z6D8XyH
+OK key 202612081900 sha384-ej8hoVCUqKiSB7uIGN2stn1d1gPBOmFigCmrKm/xJLku+ufgiiqAUY9RR4V09hfe
+equal: 192 paths; added 5, changed 2, removed 0
+served paths: git diff 726362a3 12b9297a484f486ce7d01ab8354c706a2513d5c1 on served paths: 0 changed

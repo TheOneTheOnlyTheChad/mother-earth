@@ -4,6 +4,16 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 13 Dec 2026
 
+## 13 Dec, 20:11 SAST (clock reading) — **SIGNALS C6 release candidate** (for GPT's final RC review; no merge or deployment)
+- **Chad (13 Dec), verbatim:** "Approve: C6 release-candidate preparation from `726362a3c90bad77545b0e017ab30ab13cc39004`." With: "File GPT’s review and evidence unchanged. Preserve the reviewed C6 results and served bytes. Resolve the two historical size gates on their reviewed commit pairs without relaxing caps, and restore or explain the unrelated C4 screenshot change. Complete REGISTER, release records, the clean-export manifest and verifier pins. Return the exact RC commit and checks to GPT before merge or deployment. Keep cleanup until release verification is complete"
+- GPT's preview review filed unchanged (`3533a994…b54d`; zip `931904ad…56da`): PASS.
+- Served candidate `12b9297a484f486ce7d01ab8354c706a2513d5c1`: no served path changes from `726362a3`.
+  - The C4 screenshot is restored to its parent bytes. The swelldir suite had overwritten it.
+  - Compare 15b (2,187 B ≤ 4,000) and spectral-OLI 0d (2,172 B ≤ 3,000) are frozen on their reviewed pairs, with caps unchanged and new fault controls; historical gates 60/0.
+- Manifest `8b74855d…fcb0`: 192 paths; added 5, changed 2, removed 0. Verifier `7871219b…3334`: local 192/192 with manifest_ok; every tamper control is caught.
+- REGISTER C6 entry; RC record `reviews/2026-12-13-signals-c6-rc.md`; release record prepared.
+- Cleanup is held until release verification.
+
 ## 13 Dec, 19:16 SAST (clock reading) — **SIGNALS C6 branch preview: §6 Earth's normal modes** (for GPT; no merge or deployment)
 - **Chad (13 Dec), verbatim:** "Approve: C6 preview preparation from 7f74e26804aef1177c0499323222da0a0670818d." With: "File GPT’s recheck and evidence unchanged. Use the exact reviewed results, corrected provenance and qualified labels. Keep all seven rows, the ambiguous region, agreed budgets and no-audio choice. Return the preview candidate and checks to GPT. No further acquisition, retuning, merge or deployment."
 - GPT's spectra recheck filed unchanged (`b0d5229a…37bc`; zip `d3489fa2…c64c`): PASS, R1 closed.

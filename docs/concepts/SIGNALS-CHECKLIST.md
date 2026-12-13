@@ -1,5 +1,7 @@
 # SIGNALS programme checklist (compact current view)
 
+**Rev 198, 13 Dec 2026 — compact current view.** Rev 198: **C6** ☑ GPT preview PASS filed; ☑ RC (candidate `12b9297a`, manifest 192, verifier pinned, REGISTER, release record prepared); ☐ GPT final RC review; ☐ Chad's production Approve line; ☐ release, live 192/192, post-merge check; ☐ cleanup after verification.
+
 **Rev 197, 13 Dec 2026 — compact current view.** Rev 197: **C6** ☑ GPT spectra recheck PASS filed; ☑ Chad's preview Approve line; ☑ branch preview `signals-c6-build` (budgets met, tests pass, breaks fail the suite); ☐ GPT preview review; ☐ RC; ☐ release (Chad's Approve line). No merge or deployment.
 
 **Rev 196, 13 Dec 2026 — compact current view.** Rev 196: **C6** ☑ GPT result review filed (PASS integrity/A4/summary; R1); ☑ full spectra in the private Mac packet, hashes equal; ☑ A4 and environment wording; ☐ GPT's seven-row comparison; ☐ preview (on Chad's go after that). No merge or deployment.
