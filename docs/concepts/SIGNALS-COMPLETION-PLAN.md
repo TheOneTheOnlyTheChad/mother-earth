@@ -1,7 +1,8 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 1.91, 13 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 1.92, 13 Dec 2026)
 
 Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
 
+- **Rev 1.92** (13 Dec, C6 assessment rev 1 for GPT's review; docs only): on Chad's go, C6 (§6 Earth's normal modes) assessed on branch `signals-c6-assessment` from main `7c155719`: `docs/concepts/SIGNALS-C6-NORMAL-MODES-ASSESSMENT.md` rev 1 with evidence `reviews/evidence/2026-12-13-signals-c6-assessment/`. Recommended: Tohoku 2011 (M9.1) on II.SUR.00.LHZ, 120 h from 11 Mar 12:00 UTC, with a 3–8 Mar control window; mode frequencies cited to REM1D (Moulik & Ekström 2025, CC BY 4.0); a predeclared "seen here" test; anonymous dataselect under EarthScope's 2 Dec notice (1 GB/day after 15 Dec; untestable before 15 Dec; Chad's account only on a recorded authentication refusal); four requests, ceiling 6,491,456 B (sizes estimates; availability service retired); decisions D1–D12. Nothing downloaded, no account, contact, build, merge or deployment. C1 protected; C7 pins in force.
 - **Rev 1.91** (13 Dec, **C7 closed out**; records only): GPT's post-merge check (PASS for close-out) filed unchanged (`reviews/2026-12-13-signals-c7-postmerge-check-gpt.md`); the three C7 branches deleted after containment; close-out `reviews/2026-12-13-signals-closeout-c7.md`. Stale current-state rows corrected as GPT flagged: the §C7 heading, the §1 table and in-force line, §3 phase 4 and the §9 C6/C7 rows. **The Sentinel-2 pairing is released; radar (Sentinel-1) stays a separate later sub-step, not started; D6 (detail view) stays deferred.** Next: C6's docs-only assessment is the prepared next thread, starting only on Chad's go (EarthScope's 15 Dec change to be assessed for the selected route). History kept as written.
 - **Rev 1.90** (13 Dec, **C7 released**): on Chad's Approve line, merge `2dd1f034` of `signals-c7-rc` at `70f025a4` (candidate `769964d8`) into `1338ff1e`; Pages #1423; live manifest `9ef3bd49…6def` and pinned verifier `d39f113d…b42f` **187/187 with manifest_ok**; focused live checks passed (record `reviews/2026-12-13-signals-c7-release-record.md`). GPT's final RC review (PASS) filed after the merge. The C7 pins replace C5's. Next: close-out on Chad's word. C1 unchanged; other items, owner decisions and dated gates carried.
 - **Rev 1.89** (13 Dec, C7 release candidate): GPT's preview r1 recheck (PASS) filed; served candidate `769964d8` (Chad's D11 note wording, Sources explanation, SRI restamped; assessment rev 2.5); RC `signals-c7-rc` with the REGISTER entry, manifest `9ef3bd49…6def` (187 paths; added 9, changed 3, removed 0), pinned verifier `d39f113d…b42f` and a prepared release record. Next: GPT's final RC review, then Chad's Approve line naming the candidate; no merge or deployment before it. C1 unchanged; C5 pins in force until a C7 release.
@@ -229,7 +230,7 @@ Each item lists:
   - predicted arrivals labelled;
   - no implied source location.
 
-### C6. §6 Earth's normal modes (a distinct later example): **A (larger)**
+### C6. §6 Earth's normal modes (a distinct later example): **A (larger)** (**assessment rev 1 for GPT's review, 13 Dec**: `docs/concepts/SIGNALS-C6-NORMAL-MODES-ASSESSMENT.md`; acquisition only on Chad's separate go)
 - **Experience:** the whole Earth ringing for days after a great earthquake. This is kept clearly separate from Schumann resonances.
 - **Deliverable:** one long-period spectrum showing the normal-mode peaks (for example ₀S₂ and ₀S₃) from several days of LHZ data.
 - **Source:** EarthScope, so the C5 access point applies. The download is larger (days at 1 sample/s), so sizes come first.

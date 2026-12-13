@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 13 Dec 2026
 
+## 13 Dec, 14:28 SAST (clock reading) — **SIGNALS C6 assessment rev 1** (docs only, for GPT)
+- **Chad's go (13 Dec):** C6 docs-only assessment of Earth's normal modes on a dedicated branch from fresh main `7c155719`; no dataset acquisition, account changes, provider contact, implementation or deployment.
+- **Branch** `signals-c6-assessment`. **Assessment** `docs/concepts/SIGNALS-C6-NORMAL-MODES-ASSESSMENT.md` rev 1; **evidence** `reviews/evidence/2026-12-13-signals-c6-assessment/` (metadata capture, computations, SHA256SUMS).
+- **Recommended:** Tohoku 2011 (M9.1) on II.SUR.00.LHZ (STS-1 + E300, one 2010–2020 epoch), 120 h from 11 Mar 12:00 UTC, control 3–8 Mar 2011; REM1D observed reference frequencies (CC BY 4.0) as the cited table; Ding & Shen 2013 for modes observed after Tohoku (abstract only; tables not read); predeclared "seen here" test; no audio.
+- **Access:** EarthScope's 2 Dec notice (re-read 13 Dec; no later notice) keeps anonymous dataselect at up to 1 GB/day after 15 Dec; untestable before 15 Dec; account only on a recorded authentication refusal. fdsnws-availability still retired. Four requests, expected 1.97–3.94 MB (estimates), ceiling 6,491,456 B; AWS listings (verified) 269,424,128 B as fallback only.
+- **Nothing** downloaded, no account, contact, build, merge or deployment. C1 protected; C7 pins in force; plan rev 1.92, checklist rev 189; everything else carried.
+
 ## 13 Dec, 12:18 SAST (clock reading at the records) — **SIGNALS C7 closed out** (records only)
 - **Chad (13 Dec):** C7 close-out with existing grants (away from the Mac); file GPT's post-merge check; remove Claude's source copies, preserve his originals; tidy the C7 packets; delete only the three merged C7 branches; mirror/Project sync and handover; fix the stale C7 plan rows; prepare the next thread for C6's docs-only assessment (orient, verify, report, HOLD). No downloads, no next-item build.
 - **GPT's post-merge check (PASS for close-out)** filed unchanged: `reviews/2026-12-13-signals-c7-postmerge-check-gpt.md` (`65415aa4…3366`).

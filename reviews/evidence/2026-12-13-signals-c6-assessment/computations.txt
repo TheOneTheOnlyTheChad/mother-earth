@@ -1,0 +1,45 @@
+C6 assessment rev 1 — planning computations (13 Dec 2026, Claude)
+Run in the Claude Science kernel on Chad's Mac (VM, network off): runs run_zdt7yea7vfb18s0yq2bzh0fm02 and run_0g1y14c87fkqe5y2x1s8zatme9.
+Inputs: REM1D rows in metadata-capture.md §5; station coordinates §2; USGS origins §4; S3 object sizes §3. All are estimates or planning figures, not measurements of any waveform.
+
+Great-circle distances (degrees, spherical Earth):
+SUR–Tohoku 132.7; SUR–Kamchatka 144.6; SUR–Sumatra 79.3; BFO–Tohoku 84.2; BFO–Kamchatka 76.4; BFO–Sumatra 86.0
+
+Window start 2011-03-11T12:00:00Z = 6.2266 h after the USGS origin 05:46:24.120Z.
+
+Mode table (REM1D fobs; Q = 1000/qobs; amplitude e-folding time tau = Q/(pi f); fractions are exp(-t/tau) relative to the origin):
+0S2 f=0.30945 mHz period=53.86 min Q=455 tau=5.42 d  left at window start 0.953, at window end 0.379
+2S1 f=0.40417 mHz period=41.24 min Q=414 tau=3.77 d  0.934 / 0.248
+0S3 f=0.46848 mHz period=35.58 min Q=391 tau=3.08 d  0.919 / 0.181
+0S4 f=0.64679 mHz period=25.77 min Q=376 tau=2.14 d  0.886 / 0.086
+1S2 f=0.68013 mHz period=24.51 min Q=341 tau=1.85 d  0.869 / 0.058
+0S0 f=0.81419 mHz period=20.47 min Q=5479 tau=24.79 d 0.990 / 0.809
+0S5 f=0.84001 mHz period=19.84 min Q=361 tau=1.58 d  0.849 / 0.036
+1S3 f=0.93997 mHz period=17.73 min Q=326 tau=1.28 d  0.816 / 0.016
+3S1 f=0.94435 mHz period=17.65 min Q=849 tau=3.31 d  0.925 / 0.204
+0S6 f=1.03758 mHz period=16.06 min Q=346 tau=1.23 d  0.810 / 0.014
+0T2 f=0.378 mHz   period=44.09 min Q=283 tau=2.76 d  0.910 / 0.149
+0T3 f=0.58652 mHz period=28.42 min Q=225 tau=1.41 d  0.832 / 0.024
+0T4 f=0.76594 mHz period=21.76 min Q=254 tau=1.22 d  0.809 / 0.014
+
+Resolution:
+120 h: 432,000 samples at 1 sps; bin spacing 2.3148 uHz; Hann main-lobe half-width (centre to first null) 4.6296 uHz
+240 h: 864,000 samples; 1.1574 uHz; 2.3148 uHz
+Separations: 0S0–0S5 25.82 uHz (5.58 half-widths at 120 h); 1S3–3S1 4.38 uHz (inside one half-width: not separable at 120 h); 0S4–1S2 33.34 uHz
+
+Waveform size estimates (432,000 samples, Steim-2, rounded up to whole 4,096-B records; the B/sample values are assumptions, not measurements):
+1.5 B/sample -> 651,264 B; 2.2 -> 954,368 B; 3.0 -> 1,298,432 B; 4.0 -> 1,728,512 B
+Dataselect body ceiling per waveform request: 2,097,152 B (2 MiB)
+Response ceiling: 200,000 B
+Total ceiling, 3 waveform requests + 1 response: 6,491,456 B = 0.6046 % of 1 GiB
+Expected total (3 waveforms at 1.5–3.0 B/sample + response 12,000–40,000 B): 1,965,792 – 3,935,296 B
+
+AWS fallback (listed object sizes, all channels, not LHZ alone):
+SUR 2011 days 070–075 (main window): 139,684,864 B; days 062–067 (control): 129,739,264 B; both 269,424,128 B
+
+Product planning:
+0.20–1.20 mHz at the 120 h native spacing: 432 bins; x4 display interpolation: 1,728 points (+1 endpoint)
+Spectrum file, event + control, float32: 13,832 B; 120 h envelope at 10-min min/max, float32: 5,760 B
+First-use estimate: module 16,000 + spectra 13,832 + envelope 5,760 + JSON 6,000 = 41,592 B
+
+Context ratio: 7.8 Hz (nominal Schumann mode 1) / 0S2 0.30945 mHz = about 25,206
