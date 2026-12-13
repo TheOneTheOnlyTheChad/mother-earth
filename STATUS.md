@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 13 Dec 2026
 
+## 13 Dec, 17:16 SAST (clock reading) — **SIGNALS C6 real-data processing done** (records only; for GPT before any preview)
+- On Chad's Approve line at `fd14fc83`; GPT's processing r1 review (PASS) filed unchanged (`9dc83d62…eaca`; zip `acc222d6…a6d8`). Driver `c6_real_run.py` committed before the run (`4111d8d6`).
+- 23 scoped inputs copied to the private cloud cache, hashes 23/23 before and after. ObsPy 1.5.2 decode equals both verified assemblies (432,000 each, +69,500 µs); response identical at both starts; A4: no clipping, steps or spikes.
+- Frozen test: **5 of 7 bands pass** (₀S₂, ₀S₃, ₀S₄, ₀S₀, ₃S₁/₁S₃ region); ₂S₁ and ₁S₂ not established. Record `reviews/2026-12-13-signals-c6-real-run.md`. No preview, merge or deployment.
+
 ## 13 Dec, 16:45 SAST (clock reading) — **SIGNALS C6 processing evidence (synthetic) and ObsPy environment** (for GPT)
 - GPT's repair-result review filed unchanged (`f0dbd11e…b60b`; zip `e4a49b11…16d7`): PASS acquisition, repair, assembly.
 - Provenance carried in `phase1/signals/c6-input-provenance.json` (event originals repeated; background originals and repairs once).

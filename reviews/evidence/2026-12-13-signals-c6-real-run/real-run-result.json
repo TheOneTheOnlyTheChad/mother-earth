@@ -1,0 +1,173 @@
+{
+ "stage": [
+  "inputs and code hashes OK",
+  "response identical at both window starts",
+  "ObsPy decode equals both verified assemblies (432,000 each, phase 69,500 us)",
+  "A4 scan: no flags",
+  "frozen processing and test complete"
+ ],
+ "environment": {
+  "obspy": "1.5.2",
+  "numpy": "2.5.3",
+  "scipy": "1.18.1"
+ },
+ "response": {
+  "event": {
+   "epoch_start": "2010-06-25T08:00:00.000000Z",
+   "epoch_end": "2020-08-12T14:59:59.000000Z",
+   "sensitivity": 5630200000.0,
+   "sensitivity_freq_Hz": 0.05,
+   "stages": 4
+  },
+  "background": {
+   "epoch_start": "2010-06-25T08:00:00.000000Z",
+   "epoch_end": "2020-08-12T14:59:59.000000Z",
+   "sensitivity": 5630200000.0,
+   "sensitivity_freq_Hz": 0.05,
+   "stages": 4
+  }
+ },
+ "windows": {
+  "event": {
+   "obspy_traces": 10,
+   "obspy_samples": 432000,
+   "phase_us": [
+    69500
+   ],
+   "matches_assembly": true,
+   "assembly_sha256": "f005fd675fbf26d03cfb06716590529cca7d07c124563a5e17cd18832eb1b64a",
+   "repair_target_values": [
+    -873,
+    -5778,
+    3301,
+    1676,
+    2659
+   ],
+   "a4": {
+    "finite": true,
+    "min": -351335,
+    "max": 322841,
+    "near_full_scale": 0,
+    "run_at_max": 1,
+    "run_at_min": 1,
+    "diff_p99_9": 17053.020000000368,
+    "steps": [],
+    "step_count": 0,
+    "diff_robust_scale": 4822.8978,
+    "spikes": [],
+    "spike_count": 0,
+    "clipping_flag": false,
+    "flagged": false
+   },
+   "spectrum": {
+    "points": 1832,
+    "f_Hz": [
+     0.0001903935185185185,
+     0.00125
+    ],
+    "units": "nm/s^2 (Fourier amplitude, product-window normalised)",
+    "sha256_f_and_A_float64": "6471f01fdb5865c1e31b1882703810db44f05f63c7182cfc0d4fc37aceb44092"
+   }
+  },
+  "background": {
+   "obspy_traces": 10,
+   "obspy_samples": 432000,
+   "phase_us": [
+    69500
+   ],
+   "matches_assembly": true,
+   "assembly_sha256": "07b74e73b9a25bd5851e2c567cc8ef4a5c958709d85e844392036c76e84f3f03",
+   "repair_target_values": [
+    -2180,
+    5810,
+    5953,
+    3136,
+    -4809
+   ],
+   "a4": {
+    "finite": true,
+    "min": -128111,
+    "max": 121875,
+    "near_full_scale": 0,
+    "run_at_max": 1,
+    "run_at_min": 1,
+    "diff_p99_9": 12108.008000000147,
+    "steps": [],
+    "step_count": 0,
+    "diff_robust_scale": 2948.8914,
+    "spikes": [],
+    "spike_count": 0,
+    "clipping_flag": false,
+    "flagged": false
+   },
+   "spectrum": {
+    "points": 1832,
+    "f_Hz": [
+     0.0001903935185185185,
+     0.00125
+    ],
+    "units": "nm/s^2 (Fourier amplitude, product-window normalised)",
+    "sha256_f_and_A_float64": "54db28dd593f0ac0d314881c6f6d578901955a00e37951a830708fe3fa8abae6"
+   }
+  }
+ },
+ "peak_test": [
+  {
+   "band": "0S2",
+   "peak_mHz": 0.3136574074074074,
+   "peak_nm_s2": 0.4835317477252021,
+   "C1_dB": 16.795050712295925,
+   "C2_dB": 17.161246148205866,
+   "label": "enhanced peak consistent with 0S2"
+  },
+  {
+   "band": "2S1",
+   "peak_mHz": 0.40509259259259256,
+   "peak_nm_s2": 0.09483479043539525,
+   "C1_dB": 11.900771890991193,
+   "C2_dB": 5.028739672734499,
+   "label": "not established by this test"
+  },
+  {
+   "band": "0S3",
+   "peak_mHz": 0.4641203703703704,
+   "peak_nm_s2": 0.7801104796544556,
+   "C1_dB": 24.091618058538398,
+   "C2_dB": 23.329594704373754,
+   "label": "enhanced peak consistent with 0S3"
+  },
+  {
+   "band": "0S4",
+   "peak_mHz": 0.6481481481481481,
+   "peak_nm_s2": 0.6483763150144372,
+   "C1_dB": 22.337389870883847,
+   "C2_dB": 25.811407132123062,
+   "label": "enhanced peak consistent with 0S4"
+  },
+  {
+   "band": "1S2",
+   "peak_mHz": 0.6770833333333334,
+   "peak_nm_s2": 0.17858955120584663,
+   "C1_dB": 9.795302155156563,
+   "C2_dB": 13.7447716656281,
+   "label": "not established by this test"
+  },
+  {
+   "band": "0S0",
+   "peak_mHz": 0.8148148148148148,
+   "peak_nm_s2": 0.9645271084786371,
+   "C1_dB": 34.791388122388284,
+   "C2_dB": 26.30727738472342,
+   "label": "enhanced peak consistent with 0S0"
+  },
+  {
+   "band": "3S1 / 1S3 region (ambiguous)",
+   "peak_mHz": 0.9438657407407408,
+   "peak_nm_s2": 0.4306657912416955,
+   "C1_dB": 22.822302692176805,
+   "C2_dB": 21.901736848527204,
+   "label": "enhanced peak consistent with 3S1 / 1S3 region (ambiguous)"
+  }
+ ],
+ "result": "complete"
+}
