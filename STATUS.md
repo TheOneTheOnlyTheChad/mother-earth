@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 13 Dec 2026
 
+## 13 Dec, 15:25 SAST (clock reading) — **SIGNALS C6 acquired (16/16 verified); A2 boundary-sample finding** (records only)
+- **Chad ran the one command** 15:23:51–15:24:22 SAST (before GPT's focused recheck; his decision). Anonymous, all HTTP 200; 16/16 verified; repeats byte-identical; 2,966,869 B of the 6,344,000 B ceiling. Private folder `_source-data/signals-seismic-c6/`. Record `reviews/evidence/2026-12-13-signals-c6-acquisition/ACQUISITION-RESULT.md`.
+- **Header check:** no gaps inside chunks; sample phase +0.0695 s, so each chunk ends at 11:59:58.0695 and the 11:59:59.0695 sample was trimmed by the inclusive end time: **431,995 of 432,000 samples per window** (five one-sample boundary gaps each). Rev 2's chunk design flaw; analysis stops per D12. Proposed bounded fix: ten one-second boundary requests (≤ 81,920 B), for GPT's review and Chad's go.
+- Ding & Shen PDF saved to `~/Downloads` from the pane's save dialog (not used; not in Git).
+
 ## 13 Dec, 15:01 SAST (clock reading) — **SIGNALS C6 assessment rev 2 and downloader draft** (for GPT's focused recheck)
 - **Chad (13 Dec):** going with GPT's direction (Tohoku 2011, II.SUR.00.LHZ, matched five-day windows, no audio, proposed budgets); address R1–R3 and the slips; prepare a one-command Terminal downloader (C7 approach) and test it offline on the Mac; hold the download until review.
 - **Filed unchanged:** GPT's review `reviews/2026-12-13-signals-c6-assessment-review-gpt.md` (`9c374562…bf65`) and its evidence zip (`9da69ed9…52f6`).
