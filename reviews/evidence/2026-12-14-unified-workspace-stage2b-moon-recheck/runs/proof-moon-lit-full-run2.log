@@ -1,0 +1,8 @@
+FAIL  G10 missing table: unavailable with the reason, evenly lit
+      got: ["the sunlight table could not be loaded.",3565]
+FAIL  G10 table request fails: unavailable with the reason, evenly lit
+      got: ["the sunlight table could not be loaded.",682]
+      crescent: calculated 27.23% · Earth view 27.07% · ordinary camera at the sub-Earth point 18.64% · ordinary camera, opening view 21.20%
+      quarter: calculated 47.79% · Earth view 47.78% · ordinary camera at the sub-Earth point 46.77% · ordinary camera, opening view 53.78%
+      gibbous: calculated 72.08% · Earth view 72.25% · ordinary camera at the sub-Earth point 80.51% · ordinary camera, opening view 86.73%
+moon-lit [proof]: 146 passed, 2 failed

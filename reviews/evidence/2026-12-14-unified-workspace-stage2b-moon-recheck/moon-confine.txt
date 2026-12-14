@@ -1,0 +1,15 @@
+OK style.css: byte-identical to released (sha256 18d36674cb31bd7f…)
+OK moonsci.css: byte-identical to released (sha256 c79d12e039c1aa61…)
+OK moonlroc.css: byte-identical to released (sha256 5a3686cf3c7cf543…)
+OK mooncrater.css: byte-identical to released (sha256 ca9959505a32ddf9…)
+OK craft.js: byte-identical to released (sha256 d1b9fe967d50611c…)
+OK moonlight.js: byte-identical to released (sha256 f01b8e21594dffcc…)
+OK moonglobe.js: byte-identical to released (sha256 fbde09d545d85119…)
+OK moonsci.js: byte-identical to released (sha256 1863c093da638705…)
+OK moonpts.js: byte-identical to released (sha256 a6eda15dcffab2ef…)
+OK moonlroc.js: byte-identical to released (sha256 3f43a0198a3d3e2f…)
+OK mooncrater.js: byte-identical to released (sha256 c63285887279c524…)
+OK moon.html: proof gate block found 1× (want exactly 1)
+OK moon.html minus the gate block is byte-identical to released moon.html
+OK files changed since the 2.a gate tree: 193, outside the Stage 2.b scope: 0
+moon-confine: all checks passed

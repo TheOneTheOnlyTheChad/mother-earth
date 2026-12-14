@@ -1,0 +1,239 @@
+{
+ "result": "PASS",
+ "rows": [
+  {
+   "w": 1000,
+   "id": "mg-lit",
+   "released": [
+    0,
+    0
+   ],
+   "proof": [
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "w": 1000,
+   "id": "mg-height",
+   "released": [
+    0,
+    0
+   ],
+   "proof": [
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "w": 1000,
+   "id": "mg-temp",
+   "released": [
+    0,
+    0
+   ],
+   "proof": [
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "w": 1000,
+   "id": "mg-lend",
+   "released": [
+    0,
+    0
+   ],
+   "proof": [
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "w": 1000,
+   "id": "mg-lamp",
+   "released": [
+    0,
+    0
+   ],
+   "proof": [
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "w": 1000,
+   "id": "mg-minirf",
+   "released": [
+    0,
+    0
+   ],
+   "proof": [
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "w": 1000,
+   "id": "mg-lro",
+   "released": [
+    0,
+    0
+   ],
+   "proof": [
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "w": 1000,
+   "id": "mg-lroc",
+   "released": [
+    0,
+    0
+   ],
+   "proof": [
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "w": 1000,
+   "id": "mg-pts",
+   "released": [
+    0,
+    0
+   ],
+   "proof": [
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "w": 1280,
+   "id": "mg-lit",
+   "released": [
+    0,
+    0
+   ],
+   "proof": [
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "w": 1280,
+   "id": "mg-height",
+   "released": [
+    0,
+    0
+   ],
+   "proof": [
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "w": 1280,
+   "id": "mg-temp",
+   "released": [
+    0,
+    0
+   ],
+   "proof": [
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "w": 1280,
+   "id": "mg-lend",
+   "released": [
+    0,
+    0
+   ],
+   "proof": [
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "w": 1280,
+   "id": "mg-lamp",
+   "released": [
+    0,
+    0
+   ],
+   "proof": [
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "w": 1280,
+   "id": "mg-minirf",
+   "released": [
+    0,
+    0
+   ],
+   "proof": [
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "w": 1280,
+   "id": "mg-lro",
+   "released": [
+    0,
+    0
+   ],
+   "proof": [
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "w": 1280,
+   "id": "mg-lroc",
+   "released": [
+    0,
+    0
+   ],
+   "proof": [
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "w": 1280,
+   "id": "mg-pts",
+   "released": [
+    0,
+    0
+   ],
+   "proof": [
+    0,
+    0
+   ],
+   "ok": true
+  }
+ ]
+}

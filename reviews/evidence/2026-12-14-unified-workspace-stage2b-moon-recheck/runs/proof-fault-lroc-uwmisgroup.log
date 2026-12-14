@@ -1,0 +1,4 @@
+FAIL J3p proof layout: the existing detail toggle is unique, visible and enabled, outside the globe controls, in its own row inside the labelled “Sites and passes” group {"count":1,"inCtl":true,"inWrap":true,"ownRow":true,"group":"Turn and zoom","groupIsParent":true,"vis":true,"enabled":true,"tabbable":true}
+measure: WebGL draw calls per frame, detail on 1 off 1
+BREAK applied (pattern found): uwmisgroup
+moon-lroc-ui [BREAK=uwmisgroup] [proof]: 77 passed, 1 failed

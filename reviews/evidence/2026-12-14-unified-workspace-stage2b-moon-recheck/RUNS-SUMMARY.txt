@@ -1,0 +1,26 @@
+20:55 proof-moon-lit-full exit 1 (127s) | moon-lit [proof]: 144 passed, 4 failed
+21:00 proof-moon-lro-path exit 1 (305s) | moon-lro-path [proof]: 68 passed, 1 failed
+21:01 proof-moon-lroc-ui exit 0 (73s) | moon-lroc-ui [proof]: 78 passed, 0 failed
+21:02 proof-fault-moon-lit-E-earthdead exit 1 (44s) | moon-lit [BREAK=earthdead] [E] [proof]: 24 passed, 20 failed
+21:07 proof-fault-lro-path-nodrag exit 1 (294s) | moon-lro-path [BREAK=nodrag] [proof]: 67 passed, 2 failed
+21:12 proof-fault-lro-path-dragfocus exit 1 (296s) | moon-lro-path [BREAK=dragfocus] [proof]: 67 passed, 2 failed
+21:13 proof-fault-lroc-uwmisgroup exit 1 (70s) | moon-lroc-ui [BREAK=uwmisgroup] [proof]: 77 passed, 1 failed
+21:14 proof-fault-lroc-uwhidden exit 2 (33s) | moon-lroc-ui (stopped early): 4 passed, 1 failed
+21:14 proof-fault-lroc-inctl-released-premise exit 1 (0s) |     at /home/claude/moon-wt/phase1/moon-lroc-ui.test.cjs:85:55
+PROOFDONE 21:14
+21:16 released-moon-lit-full exit 1 (136s) | moon-lit [released]: 139 passed, 1 failed
+21:21 released-moon-lro-path exit 0 (295s) | moon-lro-path [released]: 69 passed, 0 failed
+21:22 released-moon-lroc-ui exit 0 (70s) | moon-lroc-ui [released]: 78 passed, 0 failed
+21:23 released-fault-moon-lit-E-earthdead exit 1 (38s) | moon-lit [BREAK=earthdead] [E] [released]: 20 passed, 16 failed
+21:27 released-fault-lro-path-nodrag exit 1 (290s) | moon-lro-path [BREAK=nodrag] [released]: 68 passed, 1 failed
+21:27 released-fault-lroc-inctl exit 1 (0s) |     at /home/claude/moon-wt/phase1/moon-lroc-ui.test.cjs:85:55
+21:29 preserve-proof-1280 exit 0 (78s) | proof@1280 none: PASS; 0 failed: 
+21:30 preserve-proof-1000 exit 0 (74s) | proof@1000 none: PASS; 0 failed: 
+21:31 preserve-proof-390 exit 0 (76s) | proof@390 none: PASS; 0 failed: 
+21:31 sheet-none exit 0 (13s) | none PASS 320/100%:P 320/200%:P 390/100%:P 390/200%:P
+21:32 sheet-fault-non-modal exit 1 (12s) | non-modal FAIL 320/100%:F[sheet is modal, focus inside|Close ≥44×44 and fully visib|every control in the sheet ≥|Tab / Shift+Tab never reach |page behind inert (a globe c|Escape closes; focus ret
+21:32 sheet-fault-no-focus-return exit 1 (13s) | no-focus-return FAIL 320/100%:F[Escape closes; focus returns|choosing a map closes the sh] 320/200%:F[Escape closes; focus returns|choosing a map closes the sh] 390/100%:F[Escape closes; focus returns
+21:34 shift-none exit 0 (126s) | moon-shift PASS 
+21:34 globe-fail exit 0 (6s) | globe-fail PASS {"released":{"unavailable":true,"ctl":["craft-back","mg-lroc","cr-toggle","craft-mission-0","Archive at NAIF","Details","Details","10.17189/tnyt-7007","Details","10.17189/wj0s-w188","D
+ALLDONE 21:34
+21:40 proof-moon-lit-full-run2 | moon-lit [proof]: 146 passed, 2 failed

@@ -81,7 +81,9 @@ label();
 const phone = matchMedia('(max-width: 767px)');
 // in place = the open attribute set directly (dialog.show() would run the dialog focusing steps and move focus on load)
 const inPlace = () => { if (!dlg.open) dlg.setAttribute('open', ''); };
-const place = () => { if (phone.matches) { if (dlg.open && !dlg.matches(':modal')) dlg.removeAttribute('open'); }
+// narrowing to a phone collapses the in-place chooser into the closed sheet; focus inside it would be lost to <body>, so it moves to
+// the chooser button that reopens it (found by the moon-lit EU2 resize check, GPT 2.b review)
+const place = () => { if (phone.matches) { if (dlg.open && !dlg.matches(':modal')) { const had = dlg.contains(document.activeElement); dlg.removeAttribute('open'); if (had) pick.focus(); } }
   else { if (dlg.open && dlg.matches(':modal')) dlg.close(); inPlace(); } };
 phone.addEventListener('change', place); place();
 pick.addEventListener('click', () => { if (dlg.open) dlg.removeAttribute('open'); dlg.showModal(); const cur = dlg.querySelector('button[aria-pressed="true"]:not([disabled])') || dlg.querySelector('button:not([hidden]):not([disabled]):not(#uwm-close)'); if (cur) cur.focus(); });

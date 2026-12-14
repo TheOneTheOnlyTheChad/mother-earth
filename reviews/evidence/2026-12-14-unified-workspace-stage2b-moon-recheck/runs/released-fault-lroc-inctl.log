@@ -1,0 +1,17 @@
+/home/claude/moon-wt/phase1/moon-lroc-ui.test.cjs:85
+      if (!h.includes(blk) || !h.includes(end)) throw new Error('break pattern missing: inctl'); brkSeen = true;
+                                                      ^
+
+Error: break pattern missing: inctl
+    at /home/claude/moon-wt/phase1/moon-lroc-ui.test.cjs:85:55
+    at RouteHandler._handleInternal (/opt/npm-tools/node_modules/playwright-core/lib/coreBundle.js:60209:11)
+    at RouteHandler._handleImpl (/opt/npm-tools/node_modules/playwright-core/lib/coreBundle.js:60176:29)
+    at /opt/npm-tools/node_modules/playwright-core/lib/coreBundle.js:60170:59
+    at AsyncLocalStorage.run (node:internal/async_local_storage/async_hooks:91:14)
+    at _Zone.run (/opt/npm-tools/node_modules/playwright-core/lib/coreBundle.js:10364:40)
+    at RouteHandler.handle (/opt/npm-tools/node_modules/playwright-core/lib/coreBundle.js:60170:38)
+    at _BrowserContext._onRoute (/opt/npm-tools/node_modules/playwright-core/lib/coreBundle.js:62413:46)
+    at Proxy.<anonymous> (/opt/npm-tools/node_modules/playwright-core/lib/coreBundle.js:62273:63)
+    at Proxy._callHandler (/opt/npm-tools/node_modules/playwright-core/lib/coreBundle.js:10962:33)
+
+Node.js v22.23.5

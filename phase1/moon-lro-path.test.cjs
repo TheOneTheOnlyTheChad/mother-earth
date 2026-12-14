@@ -10,8 +10,11 @@
  *  G. the REAL map on the rendered globe: a fiducial put by the path's own conversion lands on each named feature within 1°
  * Run: (python3 -m http.server 8899 --bind 127.0.0.1 &) ; node --no-warnings phase1/moon-lro-path.test.cjs
  *  H. keyboard focus survives a camera move and a time change (GPT review of 2836c6f, finding 1)
- * BREAK=lngsign|lng180|latflip|alt0|nowindow|stale|nosha|keepold|rebuild|dragfocus must each fail. */
-const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path'); const crypto = require('crypto');
+ * BREAK=lngsign|lng180|latflip|alt0|nowindow|stale|nosha|keepold|rebuild|dragfocus|nodrag must each fail. */
+const { chromium } = require('playwright');
+// Unified Workspace: coordinates taken after scrolling/focus; element-relative captures (GPT 2.b review, option b)
+const U = require('./uw/proof/uw-adapter.cjs');
+const fs = require('fs'); const path = require('path'); const crypto = require('crypto');
 const BASE = process.argv[2] || 'http://127.0.0.1:8899', HUB = 'https://mother-earth.chadoberholzer.workers.dev', BREAK = process.env.BREAK || '';
 const ROOT = path.join(__dirname, '..');
 const GLOBE_JS = fs.readFileSync('/home/claude/spike/node_modules/globe.gl/dist/globe.gl.min.js', 'utf8');
@@ -26,11 +29,13 @@ const BREAKS = {
   stale: ["document.addEventListener('me:craft-select', ev => { ov.sel = ev.detail; if (ov.on) drawOverlay(); });", "document.addEventListener('me:craft-select', ev => { if (!ov.sel) ov.sel = ev.detail; if (ov.on) drawOverlay(); });"],
   nosha: ["      if (h !== LRO.sha) return 'the file failed its integrity check';\n", ''],
   dragfocus: ["\n  el.addEventListener('mousedown', e => e.preventDefault());", ''],
+  nodrag: ["c.autoRotate = false; c.enablePan = false;", "c.autoRotate = false; c.enablePan = false; c.enableRotate = false;"],   // UW recheck: a real drag no longer turns the globe
   rebuild: ["if (mode === m && m !== 'msg') return false;", ''],
   keepold: ["      clearOverlay();\n      lread.innerHTML = 'No dated position", "      lread.innerHTML = 'No dated position"],
 };
 let MG = fs.readFileSync(path.join(ROOT, 'moonglobe.js'), 'utf8');
 if (BREAK) { const b = BREAKS[BREAK]; if (!b || !MG.includes(b[0])) { console.log('FAIL  break did not apply: ' + BREAK); process.exit(1); } MG = MG.replace(b[0], b[1]); }
+let MODE = '';   // 'released' | 'proof' (Unified Workspace adapter), printed with the result
 let pass = 0, fail = 0; const ok = (n, c, got) => { if (c) pass++; else { fail++; console.log(`FAIL  ${n}${got !== undefined ? '\n      got: ' + JSON.stringify(got).slice(0, 500) : ''}`); } };
 for (const ev of ['uncaughtException', 'unhandledRejection']) process.on(ev, e => { console.log('FAIL  suite stopped on an error: ' + String(e && e.stack || e).split('\n').slice(0, 3).join(' | ')); process.exit(1); });
 // expectations from the catalogues
@@ -56,6 +61,7 @@ const MARKS = [['Tycho', -43.30, -11.22], ['Mare Crisium', 16.18, 59.10], ['Mare
     await p.goto(BASE + '/moon.html' + q, { waitUntil: 'domcontentloaded' });
     if (!o.noLib && !o.noGL) await p.waitForSelector('#mg-globe[data-ready="1"]', { timeout: 30000 }).catch(() => {});
     await p.waitForFunction(() => window.ME && ME.craftState && ME.craftState().status === 'ready', null, { timeout: 15000 }).catch(() => {});
+    if (!MODE) MODE = await U.mode(p).catch(() => '');
     return { ctx, p, errs };
   };
   const lro = p => p.evaluate(() => MoonGlobe.lro());
@@ -70,7 +76,8 @@ const MARKS = [['Tycho', -43.30, -11.22], ['Mare Crisium', 16.18, 59.10], ['Mare
   const px = async (p, x, y) => { const s = await p.screenshot({ clip: { x: x - 1, y: y - 1, width: 3, height: 3 } });
     return p.evaluate(async b64 => { const i = new Image(); i.src = 'data:image/png;base64,' + b64; await i.decode(); const c = document.createElement('canvas'); c.width = 3; c.height = 3; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(1, 1, 1, 1).data; return [d[0], d[1], d[2]]; }, s.toString('base64')); };
   const yellow = c => c[0] > 180 && c[1] > 140 && c[0] - c[2] > 60;   // #ffd27a, allowing for edge blending
-  const screenOf = (p, lat, lng, alt) => p.evaluate(([la, ln, al]) => { const g = MoonGlobe.globe(), s = g.getScreenCoords(la, ln, al), r = document.getElementById('mg-globe').getBoundingClientRect(); return { x: r.left + s.x, y: r.top + s.y, cx: r.left + r.width / 2, cy: r.top + r.height / 2 }; }, [lat, lng, alt]);
+  const screenOf0 = (p, lat, lng, alt) => p.evaluate(([la, ln, al]) => { const g = MoonGlobe.globe(), s = g.getScreenCoords(la, ln, al), r = document.getElementById('mg-globe').getBoundingClientRect(); return { x: r.left + s.x, y: r.top + s.y, cx: r.left + r.width / 2, cy: r.top + r.height / 2 }; }, [lat, lng, alt]);
+  const screenOf = async (p, lat, lng, alt) => { await U.inView(p, '#mg-globe'); return screenOf0(p, lat, lng, alt); };   // pixel probes need the globe on screen
 
   // ---- A. default, toggle, words, minute and window
   { const { ctx, p, errs } = await mk();
@@ -121,11 +128,13 @@ const MARKS = [['Tycho', -43.30, -11.22], ['Mare Crisium', 16.18, 59.10], ['Mare
     await p.focus('#mg-lro-time'); await p.evaluate(() => { window.__rd = document.getElementById('mg-lro-read').firstElementChild; });
     await p.evaluate(() => MoonGlobe.point(10, 40)); await p.waitForTimeout(500);
     ok('a camera move (buttons/API) keeps focus on “change the time”', await p.evaluate(() => document.activeElement && document.activeElement.id) === 'mg-lro-time');
-    { const bb = await p.locator('#mg-globe').boundingBox(); await p.evaluate(() => document.getElementById('mg-lro-time').focus());
+    { await p.evaluate(() => document.getElementById('mg-lro-time').focus());
+      // the drag point is taken AFTER that focus (which may scroll the page): the on-screen part of the globe, hit-tested; no scroll step is added
+      const dp = await U.dragPoint(p, '#mg-globe'); ok('the drag point, taken after the focus, is on screen and hits the globe', dp.ok, dp);
       const v1 = await p.evaluate(() => MoonGlobe.view());
       // a real mouse drag across the globe, as GPT did in Chrome
-      await p.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await p.mouse.down();
-      for (let k = 1; k <= 10; k++) await p.mouse.move(bb.x + bb.width / 2 + k * 12, bb.y + bb.height / 2 + k * 3);
+      await p.mouse.move(dp.x, dp.y); await p.mouse.down();
+      for (let k = 1; k <= 10; k++) await p.mouse.move(dp.x + k * 12, dp.y + k * 3);
       await p.mouse.up(); await p.waitForTimeout(600);
       const v2 = await p.evaluate(() => MoonGlobe.view());
       ok('a real drag of the globe moved the view', Math.abs(v2.lng - v1.lng) > 2, { v1, v2 }); }
@@ -186,7 +195,7 @@ const MARKS = [['Tycho', -43.30, -11.22], ['Mare Crisium', 16.18, 59.10], ['Mare
     s = await screenOf(p, m.lat, m.lng, m.alt);
     ok('limb view: the marker is drawn there', yellow(await px(p, s.x, s.y)), await px(p, s.x, s.y));
     ok('limb view: the words do not say behind', !/behind the Moon/.test(await text(p)), await text(p));
-    await p.screenshot({ path: '/tmp/lro-limb.png', clip: await p.locator('#mg-globe').boundingBox() });
+    await p.locator('#mg-globe').screenshot({ path: '/tmp/lro-limb.png' });   // element capture (was a viewport clip)
     await ctx.close(); }
 
   // ---- E. failure paths
@@ -221,7 +230,8 @@ const MARKS = [['Tycho', -43.30, -11.22], ['Mare Crisium', 16.18, 59.10], ['Mare
   // ---- G. the real map on the rendered globe: fiducial through the path's conversion vs the feature found in the drawn texture
   { const { ctx, p } = await mk('', { vp: { width: 1100, height: 1100 } });
     const box = await p.locator('#mg-globe').boundingBox();
-    const shot = async () => (await p.screenshot({ clip: box })).toString('base64');
+    const shot = async () => (await p.locator('#mg-globe').screenshot()).toString('base64');   // element capture (was a viewport clip of the first box)
+    void box;
     await p.waitForTimeout(2000);   // let the globe finish its first renders before the paired frames (the first landmark once caught a frame still settling)
     for (const [name, lat, lng] of MARKS) {
       await p.evaluate(([la, ln]) => { MoonGlobe.globe().labelsData([]); MoonGlobe.globe().pointOfView({ lat: la, lng: ln, altitude: 0.9 }, 0); }, [lat, lng]); await p.waitForTimeout(700);
@@ -260,5 +270,5 @@ const MARKS = [['Tycho', -43.30, -11.22], ['Mare Crisium', 16.18, 59.10], ['Mare
     await ctx.close(); }
 
   await b.close();
-  console.log(`moon-lro-path: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
+  console.log(`moon-lro-path${BREAK ? ' [BREAK=' + BREAK + ']' : ''}${MODE ? ' [' + MODE + ']' : ''}: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();

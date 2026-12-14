@@ -20,6 +20,9 @@
  *     toggle put back inside #mg-ctl (the pre-RC layout). Focus: the toggle is the only off control, and activating it focuses it, so
  *     removing setOn's btn.focus() changes no user path (tried as a break and not counted); J1d and J2d check where focus is after closing. */
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path'); const crypto = require('crypto');
+// Unified Workspace (GPT 2.b review, option b): the mode is read from the page; J3 keeps its released placement premise on the released
+// page, and the proof layout owns its own placement check (J3p). BREAK=uwmisgroup|uwhidden are proof-only faults for J3p.
+const U = require('./uw/proof/uw-adapter.cjs'); let MODE = '';
 const BASE = process.argv[2] || 'http://127.0.0.1:8899'; const BREAK = process.env.BREAK || '';
 const ROOT = path.join(__dirname, '..');
 const GLOBE_JS = fs.readFileSync('/home/claude/spike/node_modules/globe.gl/dist/globe.gl.min.js', 'utf8');
@@ -119,11 +122,21 @@ let br = null;
     ok('A2 panel and locator line hidden', await T.p.evaluate(() => document.getElementById('mg-lroc-panel').hidden && document.getElementById('mg-lroc-loc').hidden));
     ok('A3 no LROC request while off', T.hits.area + T.hits.mask + T.hits.site === 0, T.hits);
     ok('A4 nothing in the globe HTML layer', await T.p.evaluate(() => !document.querySelector('.mgl-ring')));
-    // J3: where the toggle sits (normal page)
-    { const where = await T.p.evaluate(() => { const b = document.getElementById('mg-lroc'), w = document.getElementById('mg-lroc-ctl');
+    // J3: where the toggle sits. Released page: the original premise, unchanged. Proof layout: "Sites and passes" (GPT 2.b review)
+    MODE = await U.mode(T.p);
+    if (MODE === 'proof' && /^uw(misgroup|hidden)$/.test(BREAK)) brkSeen = true;
+    if (MODE === 'proof' && BREAK === 'uwmisgroup') await T.p.evaluate(() => document.querySelector('.uwm-cam').appendChild(document.getElementById('mg-lroc-ctl')));
+    if (MODE === 'proof' && BREAK === 'uwhidden') await T.p.addStyleTag({ content: '#mg-lroc-ctl{display:none!important}' });
+    if (MODE !== 'proof') { const where = await T.p.evaluate(() => { const b = document.getElementById('mg-lroc'), w = document.getElementById('mg-lroc-ctl');
       const prev = w && w.previousElementSibling, next = w && w.nextElementSibling;
       return { inCtl: !!b.closest('#mg-ctl'), inWrap: b.parentElement === w, prev: prev && prev.id, next: next && next.id, vis: !!(w && w.offsetParent) }; });
       ok('J3 the detail toggle is outside the globe controls, in its own control row after the LRO readout and before the locator line', !where.inCtl && where.inWrap && where.prev === 'mg-lro-read' && where.next === 'mg-lroc-loc' && where.vis, where); }
+    else { const where = await T.p.evaluate(() => { const b = document.getElementById('mg-lroc'), w = document.getElementById('mg-lroc-ctl'), g = w && w.closest('[role="group"]');
+      const lab = g && document.getElementById(g.getAttribute('aria-labelledby') || '');
+      return { count: document.querySelectorAll('#mg-lroc').length, inCtl: !!b.closest('#mg-ctl'), inWrap: b.parentElement === w, ownRow: !!w && [...w.children].every(c => c === b || !c.matches('button,input,select,a[href]')),
+        group: lab && lab.textContent, groupIsParent: !!g && w.parentElement === g, vis: b.checkVisibility(), enabled: !b.disabled, tabbable: b.tabIndex >= 0 }; });
+      ok('J3p proof layout: the existing detail toggle is unique, visible and enabled, outside the globe controls, in its own row inside the labelled “Sites and passes” group',
+        where.count === 1 && !where.inCtl && where.inWrap && where.ownRow && where.group === 'Sites and passes' && where.groupIsParent && where.vis && where.enabled && where.tabbable, where); }
     // ---------- B
     await T.p.click('#mg-lroc'); await waitState(T.p, 'shown'); await T.p.waitForTimeout(300);
     const v = await T.p.evaluate(() => MoonGlobe.view());
@@ -395,7 +408,7 @@ let br = null;
   }
   if (BREAK && !brkSeen) { console.log('SETUP FAIL: break pattern not applied: ' + BREAK); process.exitCode = 2; }
   else if (BREAK) console.log('BREAK applied (pattern found): ' + BREAK);
-  console.log(`moon-lroc-ui: ${pass} passed, ${fail} failed`);
+  console.log(`moon-lroc-ui${BREAK ? ' [BREAK=' + BREAK + ']' : ''}${MODE ? ' [' + MODE + ']' : ''}: ${pass} passed, ${fail} failed`);
   await br.close();
   if (fail) process.exitCode = 1;
 })().catch(async e => { console.log('SETUP FAIL', e && e.message); console.log(`moon-lroc-ui (stopped early): ${pass} passed, ${fail} failed`); process.exitCode = 2; try { if (br) await br.close(); } catch (_) { } });

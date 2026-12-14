@@ -1,0 +1,17 @@
+{
+  "name": "mother-earth-test-env",
+  "version": "1.0.0",
+  "description": "Pinned browser-test dependencies for phase1 suites (installed into /home/claude/spike with npm ci; NODE_PATH points here)",
+  "dependencies": {
+    "@fontsource/barlow-condensed": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "@fontsource/ibm-plex-sans": "5.3.1",
+    "@fontsource/inter": "5.3.2",
+    "@fontsource/space-grotesk": "5.3.1",
+    "astronomy-engine": "2.1.19",
+    "globe.gl": "2.45.0",
+    "pngjs": "7.0.0",
+    "satellite.js": "6.0.2"
+  },
+  "private": true
+}

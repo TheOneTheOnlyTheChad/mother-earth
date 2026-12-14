@@ -1,0 +1,113 @@
+/* LRO's dated path on the Moon globe (MOON-LRO-DATED-PATH-PROPOSAL rev 2) — real moon.html, craft.js, moonglobe.js and globe.gl 2.45.0
+ * under SwiftShader; the hub's dated example = the committed R1 file; the overlay = the committed Moon-fixed catalogue.
+ * Expected values are computed HERE from the catalogue numbers, not read back from the page.
+ *  A. off by default; toggle; readout words; the diagram's minute and window
+ *  B. rendered geometry: vertex radii = catalogue radii, every drawn segment clears the sphere, marker at its altitude
+ *  C. time: steps, both endpoints, the link to the controls, invalid / off-grid / out-of-range / current times, back to the example
+ *  D. occlusion (marker hidden behind the Moon, words say so) and a limb view (path drawn above the surface)
+ *  E. failure: missing file, altered file, no globe library, no WebGL — the globe and the drawing stay usable on their own inputs
+ *  F. the conversion: cardinal axes, the seam, high latitude
+ *  G. the REAL map on the rendered globe: a fiducial put by the path's own conversion lands on each named feature within 1°
+ * Run: (python3 -m http.server 8899 --bind 127.0.0.1 &) ; node --no-warnings phase1/moon-lro-path.test.cjs
+ *  H. keyboard focus survives a camera move and a time change (GPT review of 2836c6f, finding 1)
+ * BREAK=lngsign|lng180|latflip|alt0|nowindow|stale|nosha|keepold|rebuild|dragfocus must each fail. */
+const { chromium } = require('playwright');
+// Unified Workspace: coordinates taken after scrolling/focus; element-relative captures (GPT 2.b review, option b)
+const U = require('./uw/proof/uw-adapter.cjs');
+const fs = require('fs'); const path = require('path'); const crypto = require('crypto');
+const BASE = process.argv[2] || 'http://127.0.0.1:8899', HUB = 'https://mother-earth.chadoberholzer.workers.dev', BREAK = process.env.BREAK || '';
+const ROOT = path.join(__dirname, '..');
+const GLOBE_JS = fs.readFileSync('/home/claude/spike/node_modules/globe.gl/dist/globe.gl.min.js', 'utf8');
+const R1B = fs.readFileSync(path.join(ROOT, 'phase1/skycraft/catalogue/craft-moon-2026-06-R1.json')), R1 = JSON.parse(R1B);
+const MEB = fs.readFileSync(path.join(ROOT, 'assets/moon/craft-moon-me-2026-06-R1.json')), ME = JSON.parse(MEB);
+const BREAKS = {
+  lngsign: ["lng: Math.atan2(y, x) * 180 / Math.PI,", "lng: -Math.atan2(y, x) * 180 / Math.PI,"],
+  lng180: ["lng: Math.atan2(y, x) * 180 / Math.PI,", "lng: Math.atan2(y, x) * 180 / Math.PI + 180,"],
+  latflip: ["lat: Math.atan2(z, Math.hypot(x, y)) * 180 / Math.PI,", "lat: -Math.atan2(z, Math.hypot(x, y)) * 180 / Math.PI,"],
+  alt0: ["pts.push([q.lat, q.lng, q.alt]);", "pts.push([q.lat, q.lng, 0.002]);"],
+  nowindow: ["for (let i = s.lo; i <= s.hi; i++)", "for (let i = 0; i < LRO.n; i++)"],
+  stale: ["document.addEventListener('me:craft-select', ev => { ov.sel = ev.detail; if (ov.on) drawOverlay(); });", "document.addEventListener('me:craft-select', ev => { if (!ov.sel) ov.sel = ev.detail; if (ov.on) drawOverlay(); });"],
+  nosha: ["      if (h !== LRO.sha) return 'the file failed its integrity check';\n", ''],
+  dragfocus: ["\n  el.addEventListener('mousedown', e => e.preventDefault());", ''],
+  rebuild: ["if (mode === m && m !== 'msg') return false;", ''],
+  keepold: ["      clearOverlay();\n      lread.innerHTML = 'No dated position", "      lread.innerHTML = 'No dated position"],
+};
+let MG = fs.readFileSync(path.join(ROOT, 'moonglobe.js'), 'utf8');
+if (BREAK) { const b = BREAKS[BREAK]; if (!b || !MG.includes(b[0])) { console.log('FAIL  break did not apply: ' + BREAK); process.exit(1); } MG = MG.replace(b[0], b[1]); }
+let MODE = '';   // 'released' | 'proof' (Unified Workspace adapter), printed with the result
+let pass = 0, fail = 0; const ok = (n, c, got) => { if (c) pass++; else { fail++; console.log(`FAIL  ${n}${got !== undefined ? '\n      got: ' + JSON.stringify(got).slice(0, 500) : ''}`); } };
+for (const ev of ['uncaughtException', 'unhandledRejection']) process.on(ev, e => { console.log('FAIL  suite stopped on an error: ' + String(e && e.stack || e).split('\n').slice(0, 3).join(' | ')); process.exit(1); });
+// expectations from the catalogues
+const xyz = (j, i) => j.xyz_km.slice(3 * i, 3 * i + 3);
+const meLL = i => { const [x, y, z] = xyz(ME, i), r = Math.hypot(x, y, z); return { lat: Math.atan2(z, Math.hypot(x, y)) * 180 / Math.PI, lng: Math.atan2(y, x) * 180 / Math.PI, alt: r / 1737.4 - 1, km: r - 1737.4 }; };
+const r1km = i => Math.hypot(...xyz(R1, i)) - 1737.4;
+// landmark centres: USGS/IAU Gazetteer of Planetary Nomenclature (as pinned in moon-globe.test.cjs), +East, ±180
+const MARKS = [['Tycho', -43.30, -11.22], ['Mare Crisium', 16.18, 59.10], ['Mare Imbrium', 34.72, -14.91], ['Mare Orientale', -19.87, -94.67], ['Mare Moscoviense', 27.28, 148.12], ['Tsiolkovskiy', -20.38, 128.97]];
+
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  const mk = async (q = '', o = {}) => {
+    const ctx = await b.newContext({ viewport: o.vp || { width: 1100, height: 1400 }, reducedMotion: 'reduce' });
+    await ctx.route(/fonts\.googleapis/, r => r.abort());
+    await ctx.route(HUB + '/**', r => { const u = new URL(r.request().url());
+      if (u.pathname === '/catalogue/skycraft/craft-moon-2026-06-R1') return r.fulfill({ status: 200, contentType: 'application/json', body: R1B });
+      return r.fulfill({ status: 404, body: '' }); });
+    await ctx.route('**/unpkg.com/globe.gl**', r => o.noLib ? r.abort() : r.fulfill({ status: 200, contentType: 'application/javascript', body: GLOBE_JS }));
+    await ctx.route('**/moonglobe.js*', r => r.fulfill({ status: 200, contentType: 'application/javascript', body: MG }));
+    if (o.me) await ctx.route('**/assets/moon/craft-moon-me-2026-06-R1.json*', o.me);
+    if (o.noGL) await ctx.addInitScript(() => { const g = HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext = function (t, ...a) { return /webgl/.test(t) ? null : g.call(this, t, ...a); }; });
+    const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e)));
+    await p.goto(BASE + '/moon.html' + q, { waitUntil: 'domcontentloaded' });
+    if (!o.noLib && !o.noGL) await p.waitForSelector('#mg-globe[data-ready="1"]', { timeout: 30000 }).catch(() => {});
+    await p.waitForFunction(() => window.ME && ME.craftState && ME.craftState().status === 'ready', null, { timeout: 15000 }).catch(() => {});
+    if (!MODE) MODE = await U.mode(p).catch(() => '');
+    return { ctx, p, errs };
+  };
+  const lro = p => p.evaluate(() => MoonGlobe.lro());
+  const text = async p => (await p.innerText('#mg-lro-read')) || '';   // rendered text: a hidden line does not count
+  const geom = p => p.evaluate(() => {   // what three.js actually holds for the path and the marker
+    const g = MoonGlobe.globe(), out = { lines: [], marks: [] };
+    g.scene().traverse(o => {
+      if ((o.type === 'Line' || o.type === 'Line2') && o.geometry && o.geometry.attributes.position) { const a = o.geometry.attributes.position.array, v = []; for (let k = 0; k < a.length; k += 3) v.push([a[k], a[k + 1], a[k + 2]]); out.lines.push(v); }
+    });
+    for (const d of g.labelsData()) { const c = g.getCoords(d.lat, d.lng, d.alt); out.marks.push(Math.hypot(c.x, c.y, c.z)); }
+    return out; });
+  const px = async (p, x, y) => { const s = await p.screenshot({ clip: { x: x - 1, y: y - 1, width: 3, height: 3 } });
+    return p.evaluate(async b64 => { const i = new Image(); i.src = 'data:image/png;base64,' + b64; await i.decode(); const c = document.createElement('canvas'); c.width = 3; c.height = 3; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(1, 1, 1, 1).data; return [d[0], d[1], d[2]]; }, s.toString('base64')); };
+  const yellow = c => c[0] > 180 && c[1] > 140 && c[0] - c[2] > 60;   // #ffd27a, allowing for edge blending
+  const screenOf0 = (p, lat, lng, alt) => p.evaluate(([la, ln, al]) => { const g = MoonGlobe.globe(), s = g.getScreenCoords(la, ln, al), r = document.getElementById('mg-globe').getBoundingClientRect(); return { x: r.left + s.x, y: r.top + s.y, cx: r.left + r.width / 2, cy: r.top + r.height / 2 }; }, [lat, lng, alt]);
+  const screenOf = async (p, lat, lng, alt) => { await U.inView(p, '#mg-globe'); return screenOf0(p, lat, lng, alt); };   // pixel probes need the globe on screen
+
+  // ---- A. default, toggle, words, minute and window
+  // ---- D. occlusion and limb
+  { const { ctx, p } = await mk(); if (process.env.SHIFT) await p.addStyleTag({ content: '#mg-globe{position:relative;top:' + process.env.SHIFT + 'px}' }); await p.click('#mg-lro'); await p.waitForTimeout(600);
+    const m = meLL(720);
+    await p.evaluate(([la, ln]) => MoonGlobe.point(la, ln), [m.lat, m.lng]); await p.waitForTimeout(800);
+    let L = await lro(p); let s = await screenOf(p, m.lat, m.lng, m.alt);
+    ok('facing the marker: drawn and not behind', L.drawn && !L.drawn.behind && !/behind the Moon/.test(await text(p)), L.drawn);
+    console.log('DBG face', JSON.stringify(s)); ok('facing the marker: the marker’s pixel is the marker colour', yellow(await px(p, s.x, s.y)), await px(p, s.x, s.y));
+    await p.evaluate(([la, ln]) => MoonGlobe.point(-la, ln + 180), [m.lat, m.lng]); await p.waitForTimeout(800);
+    L = await lro(p);
+    ok('from the opposite side: behind, and the words say so; UTC and altitude still given', L.drawn && L.drawn.behind && /At this time LRO is behind the Moon from this view/.test(await text(p)) && /10 Jun 12:00 UTC/.test(await text(p)) && /km above the reference sphere/.test(await text(p)), await text(p));
+    s = await screenOf(p, m.lat, m.lng, m.alt);
+    ok('from the opposite side: the marker is hidden by the sphere (no marker colour where it projects)', !yellow(await px(p, s.x, s.y)), await px(p, s.x, s.y));
+    // limb (GPT finding 2): with a perspective camera the disc edge is where a view ray grazes the sphere, not the points 90° from
+    // the view axis. Pose: view centre on the marker's meridian at the central angle where the marker sits furthest outside that
+    // edge (cos φ = r_marker / D). Then test with the true geometry: the ray from the camera to the marker misses the sphere, its
+    // angle from the camera–centre line exceeds asin(R / D), and the marker is drawn there.
+    const D0 = await p.evaluate(() => { const c = MoonGlobe.globe().camera().position; return Math.hypot(c.x, c.y, c.z); });
+    const rm = 100 * (1 + m.alt), phi = Math.acos(rm / D0) * 180 / Math.PI;
+    await p.evaluate(([la, ln]) => MoonGlobe.point(la, ln), [m.lat - phi, m.lng]); await p.waitForTimeout(800);
+    const geo = await p.evaluate(([la, ln, al]) => { const g = MoonGlobe.globe(), c = g.camera().position, q = g.getCoords(la, ln, al), D = Math.hypot(c.x, c.y, c.z);
+      const d = { x: q.x - c.x, y: q.y - c.y, z: q.z - c.z }, dl = Math.hypot(d.x, d.y, d.z), ang = Math.acos(-(c.x * d.x + c.y * d.y + c.z * d.z) / (D * dl));
+      const t = Math.max(0, Math.min(1, -(c.x * d.x + c.y * d.y + c.z * d.z) / (dl * dl))), miss = Math.hypot(c.x + t * d.x, c.y + t * d.y, c.z + t * d.z);
+      return { D, ang_deg: ang * 180 / Math.PI, limb_deg: Math.asin(100 / D) * 180 / Math.PI, miss }; }, [m.lat, m.lng, m.alt]);
+    ok('limb pose: the camera ray to the marker misses the sphere (closest approach > radius 100)', geo.miss > 100.5, geo);
+    ok('limb pose: the marker lies outside the true limb (angle from the axis > asin(R/D))', geo.ang_deg > geo.limb_deg + 0.3, geo);
+    s = await screenOf(p, m.lat, m.lng, m.alt);
+    { const r = await p.evaluate(() => { const b = document.getElementById('mg-globe').getBoundingClientRect(); return [b.left, b.top, b.width, b.height, scrollY]; }); const c = await px(p, s.x, s.y); const vp = await p.evaluate(() => [innerWidth, innerHeight, devicePixelRatio]); const clipShot = await p.screenshot({ clip: { x: s.x - 1, y: s.y - 1, width: 3, height: 3 } }); require('fs').writeFileSync('/tmp/m/clip-' + MODE + '.png', clipShot); console.log('DBG limb', JSON.stringify({ s, r, c, vp })); await p.locator('#mg-globe').screenshot({ path: '/tmp/m/limb-' + MODE + '.png' }); }
+    ok('limb view: the words do not say behind', !/behind the Moon/.test(await text(p)), await text(p));
+    await p.locator('#mg-globe').screenshot({ path: '/tmp/lro-limb.png' });   // element capture (was a viewport clip)
+    await ctx.close(); }
+
+  await b.close(); console.log(MODE, pass, fail); process.exit(0); })();

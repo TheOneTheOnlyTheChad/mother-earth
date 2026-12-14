@@ -1,0 +1,44 @@
+FAIL  E1 crescent: Earth view on, note shown
+      got: {"l":{"on":true,"state":"on","minute":1794700800000,"why":"","patch":true,"earthView":false,"cur":{"ms":1794700800000,"sun":{"lat":-1.55703,"lng":114.43131},"earth":{"lat":3.3073799999999998,"lng":-2.61987},"lit":0.27228564701845104},"uniform":{"on":1,"xyz":[-0.4134493101556248,-0.02717195536320846,-0.9101216142766734]},"cam":{"fov":50,"far":125000,"dist":320,"maxDistance":320}},"v":{"lat":3.3073799999999807,"lng":-2.6198699999999917,"altitude":2.2},"pressed":"false","note":false,"txt":"Earth vi
+FAIL  E2 crescent: camera at 100 Moon radii after the controls settle
+      got: {"fov":50,"far":125000,"dist":320,"maxDistance":320}
+FAIL  E5 crescent: day share of disc pixels within 2 points of the calculated 27.2%
+      got: {"disc":122023,"share":0.1863746998516673}
+FAIL  E7 after a resize: still 100 radii, still centred, phase still within 2 points
+      got: [{"fov":50,"far":125000,"dist":320,"maxDistance":320},{"disc":122023,"share":0.1863746998516673}]
+FAIL  E8 phone width: 100 radii, disc the size of the phone’s ordinary view, phase within 2 points
+      got: [{"fov":50,"far":125000,"dist":320,"maxDistance":360},{"disc":122023,"share":0.1863746998516673},{"disc":122023,"share":0.1863746998516673}]
+FAIL  E9 a minute boundary passes by itself while in the Earth view: recalculated
+      got: {"ms":1794722400000,"sun":{"lat":-1.55681,"lng":111.38567},"earth":{"lat":3.00875,"lng":-2.9658899999999995},"lit":0.29348000653929923}
+FAIL  E10 … and the view is centred on the new sub-Earth point
+      got: [{"lat":3.3073799999999807,"lng":-2.6198699999999917,"altitude":2.2},{"lng":-2.96589,"lat":3.00875}]
+FAIL  E14 Near side leaves the Earth view and acts at once
+      got: [{"lat":0,"lng":-2.729279913182836e-9,"altitude":2.2},{"fov":50,"far":125000,"dist":320,"maxDistance":320}]
+FAIL  E14 Zoom in leaves the Earth view and acts at once
+      got: [{"lat":0,"lng":-5.582307949225651e-10,"altitude":1.6500000000000004},{"fov":50,"far":125000,"dist":265.00000000000006,"maxDistance":320}]
+FAIL  E14 East leaves the Earth view and acts at once
+      got: [{"lat":0,"lng":14.999999999999545,"altitude":2.2},{"fov":50,"far":125000,"dist":320,"maxDistance":320}]
+FAIL  E1 quarter: Earth view on, note shown
+      got: {"l":{"on":true,"state":"on","minute":1794895200000,"why":"","patch":true,"earthView":false,"cur":{"ms":1794895200000,"sun":{"lat":-1.55341,"lng":87.03482},"earth":{"lat":0.36977000000000004,"lng":-5.493950000000001},"lit":0.47786057367847484},"uniform":{"on":1,"xyz":[0.05171004483785389,-0.02710879771811712,-0.9982941371906104]},"cam":{"fov":50,"far":125000,"dist":320,"maxDistance":320}},"v":{"lat":0.3697700000000026,"lng":-5.493950000000041,"altitude":2.2},"pressed":"false","note":false,"txt":
+FAIL  E2 quarter: camera at 100 Moon radii after the controls settle
+      got: {"fov":50,"far":125000,"dist":320,"maxDistance":320}
+FAIL  E1 gibbous: Earth view on, note shown
+      got: {"l":{"on":true,"state":"on","minute":1795111200000,"why":"","patch":true,"earthView":false,"cur":{"ms":1795111200000,"sun":{"lat":-1.5462399999999998,"lng":56.63454},"earth":{"lat":-3.10553,"lng":-7.20569},"lit":0.7207649181889179},"uniform":{"on":1,"xyz":[0.5497771018517715,-0.026983703389177733,-0.8348754506097732]},"cam":{"fov":50,"far":125000,"dist":320,"maxDistance":320}},"v":{"lat":-3.1055300000000017,"lng":-7.20568999999999,"altitude":2.2},"pressed":"false","note":false,"txt":"Earth view
+FAIL  E2 gibbous: camera at 100 Moon radii after the controls settle
+      got: {"fov":50,"far":125000,"dist":320,"maxDistance":320}
+FAIL  E5 gibbous: day share of disc pixels within 2 points of the calculated 72.1%
+      got: {"disc":122022,"share":0.805141695759781}
+FAIL  EU0 phone: lit and Earth view reached through the chooser, sheet closed again
+      got: {"lit":"on","earth":false,"height":"false","litDisabled":false,"modal":false,"inPlace":false,"focus":"uwm-pick","focusVisible":true}
+FAIL  EU1 phone -> intermediate, sheet closed: lighting and Earth view kept, chooser in place
+      got: {"lit":"on","earth":false,"height":"false","litDisabled":false,"modal":false,"inPlace":true,"focus":"BODY","focusVisible":false}
+FAIL  EU2 intermediate -> phone with focus in the in-place chooser: state kept, focus moves to something visible
+      got: {"lit":"on","earth":false,"height":"false","litDisabled":false,"modal":false,"inPlace":false,"focus":"uwm-pick","focusVisible":true}
+FAIL  EU3 phone with the sheet OPEN -> intermediate: state kept, sheet becomes the in-place chooser, focus stays visible
+      got: {"lit":"on","earth":false,"height":"false","litDisabled":false,"modal":false,"inPlace":true,"focus":"mg-earth","focusVisible":true}
+FAIL  E18 with motion allowed: Earth view at 100 radii, centred
+      got: {"l":{"on":true,"state":"on","minute":1795111200000,"why":"","patch":true,"earthView":false,"cur":{"ms":1795111200000,"sun":{"lat":-1.5462399999999998,"lng":56.63454},"earth":{"lat":-3.10553,"lng":-7.20569},"lit":0.7207649181889179},"uniform":{"on":1,"xyz":[0.5497771018517715,-0.026983703389177733,-0.8348754506097732]},"cam":{"fov":50,"far":125000,"dist":320,"maxDistance":320}},"v":{"lat":0,"lng":0,"altitude":2.2}}
+      crescent: calculated 27.23% · Earth view 18.64% · ordinary camera at the sub-Earth point 18.64% · ordinary camera, opening view 21.20%
+      quarter: calculated 47.79% · Earth view 46.77% · ordinary camera at the sub-Earth point 46.77% · ordinary camera, opening view 53.78%
+      gibbous: calculated 72.08% · Earth view 80.51% · ordinary camera at the sub-Earth point 80.51% · ordinary camera, opening view 86.73%
+moon-lit [BREAK=earthdead] [E] [proof]: 24 passed, 20 failed

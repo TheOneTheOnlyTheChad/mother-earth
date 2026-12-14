@@ -12,9 +12,10 @@
  *  G. clock jumps and fallbacks: valid jump followed, out of range → evenly lit → back; missing / altered table; no arithmetic file;
  *     no shader patch; no clock; no WebGL
  * Run: (python3 -m http.server 8899 --bind 127.0.0.1 &) ; node --no-warnings phase1/moon-lit.test.cjs [A-G letters to run]
- * BREAK=sun5|sunflip|nearcam|nocentre|noexit|keepfov|keeplit|nosha|nocover|notick|onbydefault|bothalways|edgewide|nopatchcheck|tworeads must each fail. */
+ * BREAK=sun5|sunflip|nearcam|nocentre|noexit|keepfov|keeplit|nosha|nocover|notick|onbydefault|bothalways|edgewide|nopatchcheck|tworeads|earthdead must each fail. */
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const { PNG } = require('/home/claude/spike/node_modules/pngjs');
+const U = require('./uw/proof/uw-adapter.cjs');   // Unified Workspace: reach controls through the proof's chooser; drag points after scrolling (GPT 2.b review, option b)
 const BASE = 'http://127.0.0.1:8899', HUB = 'https://mother-earth.chadoberholzer.workers.dev', BREAK = process.env.BREAK || '', ONLY = (process.argv[2] || 'ABCDEFG');
 const ROOT = path.join(__dirname, '..');
 const GLOBE_JS = fs.readFileSync('/home/claude/spike/node_modules/globe.gl/dist/globe.gl.min.js', 'utf8');
@@ -36,9 +37,11 @@ const BREAKS = {   // [file, from, to]
   tworeads: ['moonglobe.js', "lit.minute = ML ? ML.minute(now) : NaN;", "lit.minute = ML ? ML.minute(Date.now()) : NaN;"],
   nopatchcheck: ['moonglobe.js', "if (pr && pr.length) { lit.why = 'this device could not apply the shading.'; return; }", ""],
   edgewide: ['moonlight.js', "var EDGE_DEG = 1,", "var EDGE_DEG = 3,"],
+  earthdead: ['moonglobe.js', "if (earthB) earthB.addEventListener('click', () => {", "if (earthB) earthB.addEventListener('click', () => { return;"],   // UW recheck: the Earth-view press does nothing
 };
 const SRC = { 'moonglobe.js': fs.readFileSync(path.join(ROOT, 'moonglobe.js'), 'utf8'), 'moonlight.js': fs.readFileSync(path.join(ROOT, 'moonlight.js'), 'utf8') };
 if (BREAK) { const b = BREAKS[BREAK]; if (!b || !SRC[b[0]].includes(b[1])) { console.log('FAIL  break did not apply: ' + BREAK); process.exit(1); } SRC[b[0]] = SRC[b[0]].replace(b[1], b[2]); }
+let MODE = '';   // 'released' | 'proof' (Unified Workspace adapter), printed with the result
 let pass = 0, fail = 0; const notes = [];
 const ok = (n, c, got) => { if (c) pass++; else { fail++; console.log(`FAIL  ${n}${got !== undefined ? '\n      got: ' + JSON.stringify(got).slice(0, 500) : ''}`); } };
 for (const ev of ['uncaughtException', 'unhandledRejection']) process.on(ev, e => { console.log('FAIL  suite stopped on an error: ' + String(e && e.stack || e).split('\n').slice(0, 3).join(' | ')); process.exit(1); });
@@ -83,11 +86,12 @@ const CLOCK = t => { const RD = Date; let off = t - RD.now(), nan = false, queue
     if (!o.noGL) await p.waitForSelector('#mg-globe[data-ready="1"]', { timeout: 30000 }).catch(() => {});
     await p.waitForFunction(() => window.ME && ME.craftState && ME.craftState().status === 'ready', null, { timeout: 15000 }).catch(() => {});
     await p.waitForTimeout(600);
+    if (!MODE) MODE = await U.mode(p).catch(() => '');
     return { ctx, p, errs };
   };
   const L = p => p.evaluate(() => MoonGlobe.light());
   const settle = (p, st) => p.waitForFunction(s => { const l = MoonGlobe.light(); return s ? l.state === s : (l.state !== 'loading'); }, st || null, { timeout: 15000 }).catch(() => {});
-  const litOn = async p => { await p.click('#mg-lit'); await settle(p); await p.waitForTimeout(250); };
+  const litOn = async p => { await U.press(p, '#mg-lit'); await settle(p); await p.waitForTimeout(250); };
   const jump = async (p, ms) => { await p.evaluate(t => { window.__setClock(t); document.dispatchEvent(new Event('visibilitychange')); }, ms); await p.waitForTimeout(250); };
   const shot = async p => { await p.waitForTimeout(220); return PNG.sync.read(await p.locator('#mg-globe').screenshot()); };
   const lum = (img, x, y) => { let s = 0, n = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const X = Math.round(x) + dx, Y = Math.round(y) + dy; if (X < 0 || Y < 0 || X >= img.width || Y >= img.height) continue; const k = (Y * img.width + X) * 4; s += (img.data[k] + img.data[k + 1] + img.data[k + 2]) / 3; n++; } return n ? s / n : NaN; };
@@ -106,7 +110,7 @@ const CLOCK = t => { const RD = Date; let off = t - RD.now(), nan = false, queue
     ok('A5 off: the sunlight table is not fetched until asked for', s.fetched === false);
     const even = await shot(p); await litOn(p); const lit = await shot(p); const ph = phaseOf(even, lit);
     ok('A6 on: part of the disc goes to the night floor, part stays as it was', ph.share > 0.02 && ph.share < 0.98, ph);
-    await p.click('#mg-lit'); await p.waitForTimeout(200); const again = await shot(p); let diff = 0; for (let k = 0; k < even.data.length; k += 4) if (Math.abs(even.data[k] - again.data[k]) > 3) diff++;
+    await U.press(p, '#mg-lit'); await p.waitForTimeout(200); const again = await shot(p); let diff = 0; for (let k = 0; k < even.data.length; k += 4) if (Math.abs(even.data[k] - again.data[k]) > 3) diff++;
     ok('A7 off again: the picture is the evenly lit one', diff < even.width * even.height * 0.001 && (await L(p)).uniform.on === 0, diff);
     ok('A8 no page errors', errs.length === 0, errs); await ctx.close(); }
 
@@ -142,7 +146,7 @@ const CLOCK = t => { const RD = Date; let off = t - RD.now(), nan = false, queue
   if (ONLY.includes('E')) { for (const [name, g] of WHEN.slice(0, 3)) { const { ctx, p, errs } = await mk(g.ms + 20000); await litOn(p);
       const o = await pair(p), ord = phaseOf(o.even, o.lit);   // ordinary close camera, looking at the sub-Earth point
       await p.evaluate(q => MoonGlobe.point(q.lat, q.lng), g.earth); const o2 = await pair(p), ord2 = phaseOf(o2.even, o2.lit);
-      await p.click('#mg-earth'); await p.waitForTimeout(500); const s = await p.evaluate(() => ({ l: MoonGlobe.light(), v: MoonGlobe.view(), pressed: document.getElementById('mg-earth').getAttribute('aria-pressed'), note: !document.getElementById('mg-lit-ev').hidden, txt: document.getElementById('mg-lit-ev').textContent, closeHidden: document.getElementById('mg-lit-close').hidden }));
+      await U.press(p, '#mg-earth'); await p.waitForTimeout(500); const s = await p.evaluate(() => ({ l: MoonGlobe.light(), v: MoonGlobe.view(), pressed: document.getElementById('mg-earth').getAttribute('aria-pressed'), note: !document.getElementById('mg-lit-ev').hidden, txt: document.getElementById('mg-lit-ev').textContent, closeHidden: document.getElementById('mg-lit-close').hidden }));
       ok(`E1 ${name}: Earth view on, note shown`, s.l.earthView && s.pressed === 'true' && s.note && s.txt.includes('Earth view: centred on Earth using the same calculated UTC minute.') && s.txt.includes('From the Earth’s centre, Moon’s north up — not how it is tilted in your sky') && s.closeHidden, s);
       ok(`E2 ${name}: camera at 100 Moon radii after the controls settle`, Math.abs(s.l.cam.dist - 10000) < 1, s.l.cam);
       ok(`E3 ${name}: centred on the sub-Earth point`, ang(vec(s.v.lat, s.v.lng), vec(g.earth.lat, g.earth.lng)) < 1e-4, s.v);
@@ -155,31 +159,52 @@ const CLOCK = t => { const RD = Date; let off = t - RD.now(), nan = false, queue
         await p.setViewportSize({ width: 1000, height: 1300 }); await p.waitForTimeout(500); const r = await p.evaluate(() => ({ l: MoonGlobe.light(), v: MoonGlobe.view() })); const e2 = await pair(p), ph2 = phaseOf(e2.even, e2.lit);
         ok('E7 after a resize: still 100 radii, still centred, phase still within 2 points', Math.abs(r.l.cam.dist - 10000) < 1 && r.l.earthView && ang(vec(r.v.lat, r.v.lng), vec(g.earth.lat, g.earth.lng)) < 1e-4 && Math.abs(ph2.share - g.lit) <= 0.02, [r.l.cam, ph2]);
         await p.setViewportSize({ width: 700, height: 1300 }); await p.waitForTimeout(500); const e3 = await pair(p), ph3 = phaseOf(e3.even, e3.lit); const r3 = await L(p);
-        await p.click('#mg-earth'); await p.waitForTimeout(300); await p.evaluate(q => MoonGlobe.point(q.lat, q.lng), g.earth); const o3 = await pair(p), ord3 = phaseOf(o3.even, o3.lit);
+        await U.press(p, '#mg-earth'); await p.waitForTimeout(300); await p.evaluate(q => MoonGlobe.point(q.lat, q.lng), g.earth); const o3 = await pair(p), ord3 = phaseOf(o3.even, o3.lit);
         ok('E8 phone width: 100 radii, disc the size of the phone’s ordinary view, phase within 2 points', Math.abs(r3.cam.dist - 10000) < 1 && Math.abs(ph3.disc / ord3.disc - 1) < 0.015 && Math.abs(ph3.share - g.lit) <= 0.02, [r3.cam, ph3, ord3]);
-        await p.setViewportSize({ width: 1100, height: 1400 }); await p.waitForTimeout(400); await p.click('#mg-earth'); await p.waitForTimeout(300);
+        await p.setViewportSize({ width: 1100, height: 1400 }); await p.waitForTimeout(400); await U.press(p, '#mg-earth'); await p.waitForTimeout(300);
         // the clock ticks while the Earth view is on: stays centred on the NEW sub-Earth point
         const nx = grid(g.i + 1); await p.evaluate(t => window.__setClock(t), nx.ms - 900); await p.waitForTimeout(2200); const t = await p.evaluate(() => ({ l: MoonGlobe.light(), v: MoonGlobe.view() }));
         ok('E9 a minute boundary passes by itself while in the Earth view: recalculated', t.l.cur && t.l.cur.ms === nx.ms && t.l.earthView, t.l.cur);
         ok('E10 … and the view is centred on the new sub-Earth point', ang(vec(t.v.lat, t.v.lng), vec(nx.earth.lat, nx.earth.lng)) < 1e-4 && ang(vec(nx.earth.lat, nx.earth.lng), vec(g.earth.lat, g.earth.lng)) > 0.05 && Math.abs(t.l.cam.dist - 10000) < 1, [t.v, nx.earth]);
         // exit by a drag: the first input turns the globe at the ordinary distance
-        const box = await p.locator('#mg-globe').boundingBox(), cx = box.x + box.width / 2, cy = box.y + box.height / 2; const before = await p.evaluate(() => MoonGlobe.view());
+        let dp = await U.dragPoint(p, '#mg-globe'); ok('E11a the drag point is on screen and hits the globe', dp.ok, dp); let cx = dp.x, cy = dp.y; const before = await p.evaluate(() => MoonGlobe.view());
         await p.mouse.move(cx, cy); await p.mouse.down(); await p.mouse.move(cx + 70, cy, { steps: 6 }); await p.mouse.up(); await p.waitForTimeout(300); const d = await p.evaluate(() => ({ l: MoonGlobe.light(), v: MoonGlobe.view(), pressed: document.getElementById('mg-earth').getAttribute('aria-pressed'), note: !document.getElementById('mg-lit-ev').hidden }));
         ok('E11 a drag leaves the Earth view: ordinary field of view, distance and limits', !d.l.earthView && Math.abs(d.l.cam.fov - 50) < 1e-9 && Math.abs(d.l.cam.dist - 320) < 0.5 && Math.abs(d.l.cam.maxDistance - 320) < 1e-6 && d.pressed === 'false' && !d.note, d.l.cam);
         ok('E12 … and that same first drag turned the globe', Math.abs(d.v.lng - before.lng) > 5 && Math.abs(d.v.altitude - ALT) < 0.01, [before, d.v]);
         ok('E13 lighting stays on after leaving the Earth view, and the close-view sentence is back', d.l.state === 'on' && d.l.uniform.on === 1 && (await p.evaluate(() => !document.getElementById('mg-lit-close').hidden)));
         await p.waitForTimeout(2500);   // let the drag's own momentum die away before reading button results
         for (const [btn, chk, what] of [['#mg-near', v => Math.abs(v.lat) < 0.02 && Math.abs(v.lng) < 0.02 && Math.abs(v.altitude - ALT) < 1e-6, 'Near side'], ['#mg-zin', v => Math.abs(v.altitude - ALT * 0.75) < 1e-6, 'Zoom in'], ['#mg-east', v => Math.abs(v.altitude - ALT) < 1e-6, 'East']]) {
-          await p.evaluate(() => MoonGlobe.point(0, 0)); await p.click('#mg-zout'); await p.click('#mg-zout'); await p.click('#mg-earth'); await p.waitForTimeout(250); const inE = (await L(p)).earthView; await p.click(btn); await p.waitForTimeout(250); const x = await p.evaluate(() => ({ l: MoonGlobe.light(), v: MoonGlobe.view() }));
+          await p.evaluate(() => MoonGlobe.point(0, 0)); await p.click('#mg-zout'); await p.click('#mg-zout'); await U.press(p, '#mg-earth'); await p.waitForTimeout(250); const inE = (await L(p)).earthView; await p.click(btn); await p.waitForTimeout(250); const x = await p.evaluate(() => ({ l: MoonGlobe.light(), v: MoonGlobe.view() }));
           ok(`E14 ${what} leaves the Earth view and acts at once`, inE && !x.l.earthView && Math.abs(x.l.cam.fov - 50) < 1e-9 && chk(x.v), [x.v, x.l.cam]); }
-        await p.click('#mg-zout'); await p.click('#mg-earth'); await p.waitForTimeout(250); await p.click('#mg-lit'); await p.waitForTimeout(250); const off = await p.evaluate(() => ({ l: MoonGlobe.light(), v: MoonGlobe.view(), hidden: document.getElementById('mg-earth').hidden }));
+        await p.click('#mg-zout'); await U.press(p, '#mg-earth'); await p.waitForTimeout(250); await U.press(p, '#mg-lit'); await p.waitForTimeout(250); const off = await p.evaluate(() => ({ l: MoonGlobe.light(), v: MoonGlobe.view(), hidden: document.getElementById('mg-earth').hidden }));
         ok('E15 switching the lighting off leaves the Earth view and restores the camera', !off.l.earthView && off.l.state === 'off' && Math.abs(off.l.cam.fov - 50) < 1e-9 && Math.abs(off.l.cam.dist - 320) < 0.5 && off.hidden, off.l.cam);
-        await p.click('#mg-lit'); await settle(p, 'on'); await p.click('#mg-earth'); await p.waitForTimeout(250); await jump(p, Date.UTC(2029, 0, 1)); const fb = await L(p);
+        await U.press(p, '#mg-lit'); await settle(p, 'on'); await U.press(p, '#mg-earth'); await p.waitForTimeout(250); await jump(p, Date.UTC(2029, 0, 1)); const fb = await L(p);
         ok('E16 a fallback while in the Earth view restores the camera too', fb.state === 'unavailable' && !fb.earthView && Math.abs(fb.cam.fov - 50) < 1e-9 && Math.abs(fb.cam.dist - 320) < 0.5, fb);
+        dp = await U.dragPoint(p, '#mg-globe'); ok('E17a the drag point is on screen and hits the globe', dp.ok, dp); cx = dp.x; cy = dp.y;
         const b2 = await p.evaluate(() => MoonGlobe.view()); await p.mouse.move(cx, cy); await p.mouse.down(); await p.mouse.move(cx - 60, cy, { steps: 6 }); await p.mouse.up(); await p.waitForTimeout(250); const a2 = await p.evaluate(() => MoonGlobe.view());
         ok('E17 … and the globe still turns', Math.abs(a2.lng - b2.lng) > 5, [b2, a2]); }
       ok(`E ${name}: no page errors`, errs.length === 0, errs); await ctx.close(); }
-    { const { ctx, p } = await mk(GIBB.ms + 20000, { motion: true }); await litOn(p); await p.click('#mg-earth'); await p.waitForTimeout(600); const s = await p.evaluate(() => ({ l: MoonGlobe.light(), v: MoonGlobe.view() }));
+    // EU (proof layout only; GPT 2.b review): phone <-> intermediate resizes with the chooser closed and open keep the lighting,
+    // Earth-view and measured-map state, and leave focus on something a keyboard user can see. Released page: not applicable.
+    if (MODE === 'proof') { const { ctx, p, errs } = await mk(CRES.ms + 20000, { vp: { width: 700, height: 1300 } });
+      const st = () => p.evaluate(() => { const a = document.activeElement, d = document.getElementById('uwm-choose'), l = MoonGlobe.light();
+        return { lit: l.state, earth: l.earthView, height: document.getElementById('mg-height').getAttribute('aria-pressed'), litDisabled: document.getElementById('mg-lit').disabled,
+          modal: d.matches(':modal'), inPlace: d.open && !d.matches(':modal'), focus: a && (a.id || a.tagName), focusVisible: !!a && a !== document.body && a.checkVisibility() }; });
+      const at = async w => { await p.setViewportSize({ width: w, height: 1300 }); await p.waitForTimeout(600); return st(); };
+      await litOn(p); await U.press(p, '#mg-earth'); await p.waitForTimeout(500); let s0 = await st();
+      ok('EU0 phone: lit and Earth view reached through the chooser, sheet closed again', s0.lit === 'on' && s0.earth && !s0.modal, s0);
+      let s1 = await at(1100); ok('EU1 phone -> intermediate, sheet closed: lighting and Earth view kept, chooser in place', s1.lit === 'on' && s1.earth && s1.inPlace && !s1.modal, s1);
+      await p.focus('#mg-earth'); let s2 = await at(700);
+      ok('EU2 intermediate -> phone with focus in the in-place chooser: state kept, focus moves to something visible', s2.lit === 'on' && s2.earth && !s2.modal && s2.focusVisible, s2);
+      await p.click('#uwm-pick'); await p.waitForTimeout(250); await p.focus('#mg-earth'); let s3 = await at(1100);
+      ok('EU3 phone with the sheet OPEN -> intermediate: state kept, sheet becomes the in-place chooser, focus stays visible', s3.lit === 'on' && s3.earth && s3.inPlace && !s3.modal && s3.focusVisible, s3);
+      await p.setViewportSize({ width: 700, height: 1300 }); await p.waitForTimeout(500); await U.press(p, '#mg-height');
+      await p.waitForFunction(() => document.getElementById('mg-height').getAttribute('aria-pressed') === 'true' && document.getElementById('mg-height').getAttribute('aria-busy') !== 'true', null, { timeout: 60000 }).catch(() => {});
+      let s4 = await st(); ok('EU4 phone: a measured map chosen through the chooser locks lighting (Earth view not reopened)', s4.height === 'true' && s4.litDisabled && s4.lit === 'off' && !s4.earth, s4);
+      let s5 = await at(1100); ok('EU5 … and an intermediate resize keeps the map and the lock', s5.height === 'true' && s5.litDisabled && s5.lit === 'off', s5);
+      let s6 = await at(700); ok('EU6 … and back to phone too', s6.height === 'true' && s6.litDisabled && !s6.modal, s6);
+      ok('EU: no page errors', errs.length === 0, errs); await ctx.close(); }
+    { const { ctx, p } = await mk(GIBB.ms + 20000, { motion: true }); await litOn(p); await U.press(p, '#mg-earth'); await p.waitForTimeout(600); const s = await p.evaluate(() => ({ l: MoonGlobe.light(), v: MoonGlobe.view() }));
       ok('E18 with motion allowed: Earth view at 100 radii, centred', s.l.earthView && Math.abs(s.l.cam.dist - 10000) < 1 && ang(vec(s.v.lat, s.v.lng), vec(GIBB.earth.lat, GIBB.earth.lng)) < 1e-4, s); await ctx.close(); } }
 
   if (ONLY.includes('F')) { const g = QUART; const { ctx, p, errs } = await mk(g.ms + 20000);
@@ -202,8 +227,8 @@ const CLOCK = t => { const RD = Date; let off = t - RD.now(), nan = false, queue
     const s5 = await L(p); ok('F8a boundary inside one recalculation: the minute recorded is the minute drawn (one clock read)', s5.cur && s5.cur.ms === A && s5.minute === A, [s5.cur && s5.cur.ms, s5.minute, A]);
     await p.waitForTimeout(1600); const s6 = await state(); ok('F8b … and the new minute is on screen within two heartbeats, not a minute later', s6.l.cur.ms === B && s6.lit === stamp(B) && s6.l.minute === B, [s6.lit, stamp(B)]);
     await p.click('#mg-lro'); await p.waitForTimeout(200); ok('F9 LRO off: line gone, lighting stays', !(await state()).both && (await L(p)).state === 'on');
-    await p.click('#mg-lro'); await p.waitForTimeout(300); await p.click('#mg-lit'); await p.waitForTimeout(200); s = await state(); ok('F10 lighting off: line gone, LRO stays', !s.both && s.o.drawn && s.l.state === 'off', s);
-    await p.click('#mg-lit'); await settle(p, 'on'); await jump(p, Date.UTC(2029, 0, 1)); s = await state(); ok('F11 lighting unavailable: no both-on line (no lighting is displayed)', !s.both && s.l.state === 'unavailable' && s.o.drawn, s);
+    await p.click('#mg-lro'); await p.waitForTimeout(300); await U.press(p, '#mg-lit'); await p.waitForTimeout(200); s = await state(); ok('F10 lighting off: line gone, LRO stays', !s.both && s.o.drawn && s.l.state === 'off', s);
+    await U.press(p, '#mg-lit'); await settle(p, 'on'); await jump(p, Date.UTC(2029, 0, 1)); s = await state(); ok('F11 lighting unavailable: no both-on line (no lighting is displayed)', !s.both && s.l.state === 'unavailable' && s.o.drawn, s);
     ok('F: no page errors', errs.length === 0, errs); await ctx.close(); }
 
   if (ONLY.includes('G')) {
@@ -230,13 +255,13 @@ const CLOCK = t => { const RD = Date; let off = t - RD.now(), nan = false, queue
       await p.click('#mg-lro'); await p.waitForFunction(() => MoonGlobe.lro().drawn, null, { timeout: 15000 }).catch(() => {}); await p.click('#mg-far'); const o = await p.evaluate(() => ({ d: !!MoonGlobe.lro().drawn, v: MoonGlobe.view(), craft: ME.craftState().status }));
       ok(`G11 ${what}: the globe, the LRO path and the drawing still work`, o.d && Math.abs(Math.abs(o.v.lng) - 180) < 1e-6 && o.craft === 'ready', o);
       ok(`G12 ${what}: no page errors`, errs.length === 0, errs); await ctx.close(); }
-    { const { ctx, p, errs } = await mk(CRES.ms + 20000, { noML: true }); await p.click('#mg-lit'); await p.waitForTimeout(600); const l = await L(p);
+    { const { ctx, p, errs } = await mk(CRES.ms + 20000, { noML: true }); await U.press(p, '#mg-lit'); await p.waitForTimeout(600); const l = await L(p);
       ok('G13 arithmetic file missing: unavailable, globe unaffected', l.state === 'unavailable' && /did not load/.test(l.why) && (await p.evaluate(() => document.getElementById('mg-globe').dataset.ready)) === '1', l); ok('G14 … no page errors', errs.length === 0, errs); await ctx.close(); }
     { const { ctx, p, errs } = await mk(CRES.ms + 20000, { mg: SRC['moonglobe.js'].replace("const v0 = '#include <begin_vertex>'", "const v0 = '#include <not_in_this_library>'") }); const even = await shot(p); await litOn(p); await p.waitForTimeout(1300); const l = await L(p); const pic = await shot(p); let diff = 0; for (let k = 0; k < pic.data.length; k += 4) if (Math.abs(pic.data[k] - even.data[k]) > 3) diff++;
       ok('G15 the shading cannot be put into this library’s material: unavailable with the reason, evenly lit, never an unlit "on"', l.state === 'unavailable' && /could not apply the shading/.test(l.why) && l.uniform.on === 0 && diff < pic.width * pic.height * 0.001, l); ok('G15b … no page errors', errs.length === 0, errs); await ctx.close(); }
-    { const { ctx, p, errs } = await mk(CRES.ms + 20000, { noGL: true }); await p.click('#mg-lit').catch(() => {}); await p.waitForTimeout(500); const s = await p.evaluate(() => ({ st: document.getElementById('mg-state').textContent, ctlHidden: document.getElementById('mg-ctl').hidden, craft: ME.craftState().status }));
+    { const { ctx, p, errs } = await mk(CRES.ms + 20000, { noGL: true }); await U.press(p, '#mg-lit').catch(() => {}); await p.waitForTimeout(500); const s = await p.evaluate(() => ({ st: document.getElementById('mg-state').textContent, ctlHidden: document.getElementById('mg-ctl').hidden, craft: ME.craftState().status }));
       ok('G16 no WebGL: globe unavailable as before, controls hidden, drawing ready', s.st === 'Moon globe unavailable' && s.ctlHidden && s.craft === 'ready', s); ok('G17 … no page errors', errs.length === 0, errs); await ctx.close(); } }
 
   await b.close(); for (const n of notes) console.log('      ' + n);
-  console.log(`moon-lit${BREAK ? ' [BREAK=' + BREAK + ']' : ''}${ONLY !== 'ABCDEFG' ? ' [' + ONLY + ']' : ''}: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
+  console.log(`moon-lit${BREAK ? ' [BREAK=' + BREAK + ']' : ''}${ONLY !== 'ABCDEFG' ? ' [' + ONLY + ']' : ''}${MODE ? ' [' + MODE + ']' : ''}: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);
 })();

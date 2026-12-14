@@ -1,0 +1,16 @@
+const { chromium } = require('playwright'); const { PNG } = require('/home/claude/spike/node_modules/pngjs'); const fs = require('fs');
+const GL = fs.readFileSync('/home/claude/spike/node_modules/globe.gl/dist/globe.gl.min.js', 'utf8'), R1B = fs.readFileSync('/home/claude/moon-wt/phase1/skycraft/catalogue/craft-moon-2026-06-R1.json');
+(async () => { const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+  for (const url of process.argv.slice(2)) for (let i = 0; i < 6; i++) {
+    const ctx = await b.newContext({ viewport: { width: 1100, height: 1400 }, reducedMotion: 'reduce' });
+    await ctx.route(/fonts\.googleapis/, r => r.abort()); await ctx.route('https://mother-earth.chadoberholzer.workers.dev/**', r => new URL(r.request().url()).pathname === '/catalogue/skycraft/craft-moon-2026-06-R1' ? r.fulfill({ status: 200, contentType: 'application/json', body: R1B }) : r.fulfill({ status: 404, body: '' }));
+    await ctx.route('**/unpkg.com/globe.gl**', r => r.fulfill({ status: 200, contentType: 'application/javascript', body: GL }));
+    await ctx.route('**/assets/moon/moon-light-2026-06-R1.json*', r => r.fulfill({ status: 404, body: '' }));
+    const p = await ctx.newPage(); await p.goto(url + '/moon.html', { waitUntil: 'domcontentloaded' });
+    await p.waitForSelector('#mg-globe[data-ready="1"]', { timeout: 30000 }).catch(() => {});
+    await p.waitForFunction(() => window.ME && ME.craftState && ME.craftState().status === 'ready', null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(600);
+    const shot = async () => { await p.waitForTimeout(220); return PNG.sync.read(await p.locator('#mg-globe').screenshot()); };
+    const a = await shot(); await p.click('#mg-lit'); await p.waitForFunction(() => MoonGlobe.light().state !== 'loading', null, { timeout: 15000 }).catch(() => {}); await p.waitForTimeout(250); const c = await shot(); const c2 = await (async () => { await p.waitForTimeout(2000); return shot(); })(); let d2 = 0; for (let k = 0; k < a.data.length; k += 4) if (Math.abs(a.data[k] - c2.data[k]) > 3) d2++; let d = 0; for (let k = 0; k < a.data.length; k += 4) if (Math.abs(a.data[k] - c.data[k]) > 3) d++;
+    const tex = await p.evaluate(() => performance.getEntriesByType('resource').filter(e => /lroc_color|moon.*\.jpg/.test(e.name)).map(e => Math.round(e.responseEnd)));
+    if (d) { fs.writeFileSync('/tmp/m/g10-a-'+i+'.png', PNG.sync.write(a)); fs.writeFileSync('/tmp/m/g10-c-'+i+'.png', PNG.sync.write(c)); } console.log(url.slice(-4), i, 'diff after pressing Lit (table 404):', d, 'same compared 2 s later:', d2, JSON.stringify(await p.evaluate(() => { const l = MoonGlobe.light(); return [l.state, l.uniform.on]; })), 'texture responseEnd ms:', JSON.stringify(tex), 'now', Math.round(await p.evaluate(() => performance.now()))); await ctx.close(); }
+  await b.close(); })();
