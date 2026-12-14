@@ -19,8 +19,8 @@ say(n === 1 && sha(stripped) === sha(rel), `moon.html minus the gate block ${sha
 const SCOPE = [/^moon\.html$/, /^uw-moon\.(js|css)$/, /^phase1\/uw\/(stamp\.mjs|expected-keys\.json)$/, /^phase1\/uw\/proof\/(moon-[a-z-]+\.(cjs|mjs|py)|forced-proof-server\.py|pins-faults\.sh)$/,
   /^docs\/concepts\/unified-workspace\/(PRESERVATION-CONTRACT-MOON\.(md|json)|STAGE-2B-MOON-[A-Z-]+\.md)$/, /^reviews\/evidence\/2026-12-14-unified-workspace-stage2b-moon\//,
   // Stage 2.b recheck (GPT review, option b): GPT's review filed unchanged; the three adapted Moon suites; the shared adapter; the test environment
-  /^reviews\/2026-12-14-unified-workspace-stage2b-moon-review-gpt\.md$/, /^reviews\/evidence\/2026-12-14-unified-workspace-stage2b-moon-review-gpt-evidence\.zip$/,
-  /^reviews\/evidence\/2026-12-14-unified-workspace-stage2b-moon-recheck\//, /^phase1\/moon-(lit|lro-path|lroc-ui)\.test\.cjs$/, /^phase1\/uw\/proof\/(uw-adapter|expect-mode)\.cjs$/, /^phase1\/test-env\//];
+  /^reviews\/2026-12-14-unified-workspace-stage2b-moon-(recheck-)?review-gpt\.md$/, /^reviews\/evidence\/2026-12-14-unified-workspace-stage2b-moon-(recheck-)?review-gpt-evidence\.zip$/,
+  /^reviews\/evidence\/2026-12-14-unified-workspace-stage2b-moon-(recheck|follow-through)\//, /^phase1\/moon-(lit|lro-path|lroc-ui)\.test\.cjs$/, /^phase1\/uw\/proof\/(uw-adapter|expect-mode)\.cjs$/, /^phase1\/test-env\//];
 const changed = [...git('diff', '--name-only', '--no-renames', GATE_TREE).toString().split('\n'), ...git('ls-files', '--others', '--exclude-standard').toString().split('\n')].filter(Boolean);
 const out = changed.filter(f => !SCOPE.some(r => r.test(f)));
 say(out.length === 0, `files changed since the 2.a gate tree: ${changed.length}, outside the Stage 2.b scope: ${out.length}${out.length ? ' — ' + out.join(', ') : ''}`);
