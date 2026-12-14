@@ -156,7 +156,7 @@ Status words as recorded. "Resolved later" names the record that closed the item
 | E13 / E14 (§6) | Natural-end status line; `S.pool` retention | resolved later: F1 (`b76cf9c`) |
 | E17 (§6) | Independent GPT live check | optional, not done |
 | E18 (§6) | Second engine, phones, Safari/iOS, screen readers, bfcache | deferred (V1–V4) |
-| L4 (§1) | Sentinel-2 pairing; radar/microwave | C7: Sentinel-2 released 13 Dec (`2dd1f03`); **radar (Sentinel-1): docs-only assessment prepared as the next thread (14 Dec), not started**; D6 deferred |
+| L4 (§1) | Sentinel-2 pairing; radar/microwave | C7: Sentinel-2 released 13 Dec (`2dd1f03`); **radar (Sentinel-1): paused 14 Dec (Unified Workspace selected), not started**; D6 deferred |
 | L9 (§1) | Independent GPT live check | optional, not done |
 | L10 (§1) | Phones, Safari, screen readers, bfcache, slow networks, hardware | deferred (V1–V4) |
 | L11 (§1) | Animals suite baseline 349/42 | resolved later: Animals separation (315/0 by composition) |
