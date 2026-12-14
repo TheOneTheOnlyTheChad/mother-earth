@@ -13,8 +13,14 @@ let browser;
 async function page(opts = {}) {
   const ctx = await browser.newContext({ viewport: opts.viewport || { width: 1280, height: 900 } });
   const p = await ctx.newPage(); const reqs = [], errs = [];
-  p.on('request', r => reqs.push({ url: r.url().replace(BASE, ''), t: Date.now() })); p.on('pageerror', e => errs.push(e.message));
-  p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+  // errors are classified (GPT proof review R1): blocked external hosts and page-initiated cancellations are expected and
+  // recorded; anything else (an uncaught page error, a console error that is not a resource-load line, a same-origin
+  // request that failed other than by the page's own abort) is unexpected and fails the test
+  const ex = { blockedExternal: [], cancelledByPage: [], resourceLines: 0 }; p.ex = ex;
+  p.on('request', r => reqs.push({ url: r.url().replace(BASE, ''), t: Date.now() })); p.on('pageerror', e => errs.push('pageerror: ' + e.message));
+  p.on('requestfailed', r => { const u = r.url(), f = (r.failure() || {}).errorText || '';
+    if (!u.startsWith(BASE)) ex.blockedExternal.push(u.split('?')[0]); else if (/ERR_ABORTED/.test(f)) ex.cancelledByPage.push(u.replace(BASE, '')); else errs.push(`same-origin request failed: ${u.replace(BASE, '')} ${f}`); });
+  p.on('console', m => { if (m.type() !== 'error') return; if (/^Failed to load resource/.test(m.text())) ex.resourceLines++; else errs.push('console: ' + m.text()); });
   await p.addInitScript(() => { window.__plays = []; document.addEventListener('play', e => window.__plays.push([performance.now(), e.target.currentSrc ? 'blob' : '?', e.target.closest('section') && e.target.closest('section').id]), true); });
   await p.route(/^https?:\/\/(?!127\.0\.0\.1|unpkg\.com|fonts\.)/, r => r.abort());
   const delays = []; p.delay = async (re, ms) => { const h = async r => { await sleep(ms); try { await r.continue(); } catch (e) { /* page gone */ } }; delays.push([re, h]); await p.route(re, h); };
@@ -31,6 +37,7 @@ const plays = p => S(p, () => window.__plays.length);
 const anyPlaying = p => S(p, () => [...document.querySelectorAll('audio')].some(a => !a.paused));
 const loops = p => S(p, () => ({ sound: window.__sgSoundState ? window.__sgSoundState.loopOn : null }));
 const count = (p, re) => p.reqs.filter(r => re.test(r.url)).length;
+const collect = (...ps) => { const o = { blockedExternal: [], cancelledByPage: [], resourceLines: 0 }; for (const p of ps) if (p && p.ex) { o.blockedExternal.push(...new Set(p.ex.blockedExternal)); o.cancelledByPage.push(...p.ex.cancelledByPage); o.resourceLines += p.ex.resourceLines; } return o; };
 const T = {};
 const check = (out, name, ok, detail) => { out.checks.push({ name, ok: !!ok, detail }); };
 
@@ -52,7 +59,7 @@ T.T1_sound_pause_no_restart = async () => { const out = { checks: [] }; const p 
   const c = await S(p2, () => ({ state: __sgSoundState.state, btn: !document.getElementById('sd-open').disabled && !document.getElementById('sd-open').hidden, status: document.getElementById('sd-status').textContent, plays: __plays.length, audio: document.querySelectorAll('#sd-view audio').length }));
   check(out, 'left during load: Open usable, nothing late (no audio element, no play)', c.state === 'idle' && c.btn && c.plays === 0 && c.audio === 0, c);
   await p2.undelay(); await to(p2, 'sound'); await p2.click('#sd-open'); check(out, 'return and Open again works', await waitFor(p2, () => __sgSoundState.state === 'ready'));
-  out.errors = [...p.errs, ...p2.errs]; await p.ctx.close(); await p2.ctx.close(); return out; };
+  out.errors = [...p.errs, ...p2.errs]; out.expectedErrors = collect(p,p2); await p.ctx.close(); await p2.ctx.close(); return out; };
 
 // T2 loader pending: the module script is delayed; leaving cancels the loader; the late script evaluates but opens nothing;
 // return offers Open; a retry adopts the cancelled script (one request, one initialiser) or uses the evaluated module.
@@ -67,7 +74,7 @@ T.T2_loader_pending = async () => { const out = { checks: [] }; const p = await 
   await to(q, 'gw'); await q.waitForTimeout(300); await to(q, 'em'); await q.click('#em-open');
   check(out, 'retry while in flight adopts the cancelled script and opens', await waitFor(q, () => window.__sgLandsatState && __sgLandsatState.state === 'ready'));
   check(out, 'adopt: one script request, one script element', count(q, /signals-landsat\.js/) === 1 && await S(q, () => document.querySelectorAll('script[src*="signals-landsat.js"]').length <= 1), count(q, /signals-landsat\.js/));
-  out.errors = [...p.errs, ...q.errs]; await p.ctx.close(); await q.ctx.close(); return out; };
+  out.errors = [...p.errs, ...q.errs]; out.expectedErrors = collect(p,q); await p.ctx.close(); await q.ctx.close(); return out; };
 
 // T3 GW counterexample (signals-gw.js clip job): Play with the clip delayed, leave before it can play → no play event ever,
 // job cancelled; return → Play loads and plays.
@@ -80,7 +87,7 @@ T.T3_gw_late_clip = async () => { const out = { checks: [] }; const p = await pa
   check(out, 'no late audio: no play event, nothing playing', a.plays === 0 && !a.playing, a);
   if (MODE === 'proof') check(out, 'job cancelled, clip back to none', a.job === false && a.clips.H1_orig === 'none', a);
   if (MODE === 'proof') { await p.undelay(); await to(p, 'gw'); await p.click('#gw-play'); check(out, 'return: Play loads and plays', await waitFor(p, () => [...document.querySelectorAll('#gw audio')].some(x => !x.paused))); }
-  out.errors = p.errs; await p.ctx.close(); return out; };
+  out.errors = p.errs; out.expectedErrors = collect(p); await p.ctx.close(); return out; };
 
 // T4 §3 → C4: leaving with C4 loading cancels C4 (usable); ready C4 is kept (same record, no refetch) and C4 is paused first.
 T.T4_swell_c4 = async () => { const out = { checks: [] }; const p = await page(); await go(p, 'swell');
@@ -94,7 +101,7 @@ T.T4_swell_c4 = async () => { const out = { checks: [] }; const p = await page()
   await to(p, 'gw'); await p.waitForTimeout(500); await to(p, 'swell'); await p.waitForTimeout(500);
   const b = await S(p, () => ({ sel: __signals.sel, pgen: __sgSwellDirState.pgen, c4: __sgSwellDirState.state, sw: __signals.state }));
   check(out, 'ready pair kept: same record, no refetch', b.c4 === 'ready' && b.sw === 'ready' && b.sel === sel.sel && b.pgen === sel.pgen && count(p, /swelldir\/.*\.json|swell\/.*\.json/) === n0, { sel, b });
-  out.errors = p.errs; await p.ctx.close(); return out; };
+  out.errors = p.errs; out.expectedErrors = collect(p); await p.ctx.close(); return out; };
 
 // T5 §1 → C7: a pending C7 view switch is cancelled on leave and requested again on return; releasing Landsat releases C7.
 T.T5_landsat_c7 = async () => { const out = { checks: [] }; const p = await page(); await go(p, 'em');
@@ -110,7 +117,7 @@ T.T5_landsat_c7 = async () => { const out = { checks: [] }; const p = await page
   if (MODE === 'proof') { await p.evaluate(() => __sgLandsat.release('test release')); await p.waitForTimeout(300);
     const r = await S(p, () => ({ l: __sgLandsatState.state, c7: __sgS2pairState.state, st: document.getElementById('s2-status').textContent }));
     check(out, 'Landsat release releases C7 ("Released")', r.l === 'idle' && r.c7 === 'idle' && /Released/.test(r.st), r); }
-  out.errors = p.errs; await p.ctx.close(); return out; };
+  out.errors = p.errs; out.expectedErrors = collect(p); await p.ctx.close(); return out; };
 
 // T8 deep links and history: cold #gw; three subjects by link; Back/Forward follow; no audio; no refetch within the cap.
 T.T8_deeplink_history = async () => { const out = { checks: [] }; const p = await page(); await go(p, 'gw');
@@ -126,7 +133,7 @@ T.T8_deeplink_history = async () => { const out = { checks: [] }; const p = awai
   check(out, 'no audio started', (await plays(p)) === 0);
   await p.goto(URL0 + '#ionosphere'); await p.waitForTimeout(500);
   check(out, 'a subject outside the proof is named, with a link to the full page', await S(p, () => __uwHost.active === 'other' && !document.getElementById('uw-other').hidden && !!document.querySelector('#uw-other a[href="signals.html#ionosphere"]')));
-  out.errors = p.errs; await p.ctx.close(); return out; };
+  out.errors = p.errs; out.expectedErrors = collect(p); await p.ctx.close(); return out; };
 
 // T9 retention: 4 subjects loaded → the least recently used inactive one is released (dependants first); the active
 // subject and its dependency are never evicted; eviction explains itself and Open works; repeated cycles stay bounded.
@@ -156,7 +163,7 @@ T.T9_retention_lru = async () => { const out = { checks: [] }; const p = await p
   check(out, 'never more than three held after cycles', cyc.every(c => c.held.split(',').length <= 3), cyc.map(c => c.held));
   check(out, 'canvases and audio elements bounded across cycles', cyc[2].canvases <= cyc[0].canvases + 1 && cyc[2].audio <= cyc[0].audio, cyc);
   out.measure = { empty: m0, threeHeld: m3, fourthLoadedAfterEviction: m4, cycles: cyc };
-  out.errors = p.errs; await p.ctx.close(); return out; };
+  out.errors = p.errs; out.expectedErrors = collect(p); await p.ctx.close(); return out; };
 
 // T10 zero-size and queued resize: loaded views hidden, the window resized while hidden, then shown → redrawn at the new
 // size, nothing withdrawn. (Baseline: §4 recording and the whole-day view fail on a zero-size redraw.)
@@ -173,7 +180,7 @@ T.T10_zero_size_resize = async () => { const out = { checks: [] }; const p = awa
   await p.click('#sd-v2'); await waitFor(p, () => __sgSoundscapeState.state === 'ready'); await p.click('#sd-v1'); await p.setViewportSize({ width: 1280, height: 900 }); await p.waitForTimeout(500);
   await p.click('#sd-v2'); await p.waitForTimeout(500);
   check(out, 'whole-day view survives a zero-size resize and redraws', await S(p, () => __sgSoundscapeState.state === 'ready' && document.getElementById('sdd-day').width > 0));
-  out.errors = p.errs; await p.ctx.close(); return out; };
+  out.errors = p.errs; out.expectedErrors = collect(p); await p.ctx.close(); return out; };
 
 // T11 repeated switching while loads are in flight: nothing stuck loading, nothing playing, every subject usable after.
 T.T11_rapid_switching = async () => { const out = { checks: [] }; const p = await page(); await go(p, 'em');
@@ -191,7 +198,7 @@ T.T11_rapid_switching = async () => { const out = { checks: [] }; const p = awai
     const st = await S(p, k => ({ em: window.__sgLandsatState && __sgLandsatState.state, swell: __signals.state, sound: window.__sgSoundState && __sgSoundState.state, gw: window.__sgGwState && __sgGwState.state })[k], k);
     ok.push([k, st, r]); }
   check(out, 'every subject usable afterwards (ready, or Open visible and enabled)', ok.every(([k, s, r]) => ['ready', 'visual-only'].includes(s) || (r.visible && r.enabled)), ok);
-  out.errors = p.errs; await p.ctx.close(); return out; };
+  out.errors = p.errs; out.expectedErrors = collect(p); await p.ctx.close(); return out; };
 
 // T12 pagehide / pageshow / bfcache: leave the page and come back; record whether the browser restored from bfcache
 // (headless Chromium may not); either way every viewer is usable and the active subject is the one left.
@@ -202,11 +209,15 @@ T.T12_pagehide_bfcache = async () => { const out = { checks: [] }; const p = awa
     btn: !document.getElementById('sd-open').hidden && !document.getElementById('sd-open').disabled, st: document.getElementById('sd-status').textContent, plays: __plays.length }));
   out.bfcache = a.persisted === 'true' ? 'restored from bfcache' : 'not restored from bfcache (fresh load)';
   check(out, 'returned to the subject left, nothing playing, Open usable', a.active === 'sound' && !a.playing && (a.s === 'idle' || a.s === 'no module') && a.btn, a);
-  out.errors = p.errs; await p.ctx.close(); return out; };
+  out.errors = p.errs; out.expectedErrors = collect(p); await p.ctx.close(); return out; };
 
 const PENDING = { T6_animals_6x: 'outside Stage 2.a (§5 not adapted) — pending', T7_c5_c6_close_vs_hide: 'outside Stage 2.a (C5/C6 not adapted) — pending' };
 (async () => { browser = await chromium.launch({ args: ARGS }); const want = process.argv.slice(3); const res = { mode: MODE, base: BASE, when: new Date().toISOString(), tests: {}, pending: PENDING };
   for (const [k, f] of Object.entries(T)) { if (want.length && !want.includes(k)) continue; const t0 = Date.now(); let r;
     try { r = await f(); } catch (e) { r = { checks: [{ name: 'harness', ok: false, detail: String(e.stack || e).slice(0, 600) }] }; }
+    if (process.env.FORCE_FAIL === k) r.checks.push({ name: 'runner self-test: forced failing check (FORCE_FAIL)', ok: false });   // proves a failing row fails the run
+    if (r.errors && r.errors.length) r.checks.push({ name: 'no unexpected page errors', ok: false, detail: r.errors });
+    else r.checks.push({ name: 'no unexpected page errors', ok: true, detail: r.expectedErrors || 'none' });
     r.pass = r.checks.every(c => c.ok); r.ms = Date.now() - t0; res.tests[k] = r; console.log(`${r.pass ? 'PASS' : 'FAIL'} ${k} (${r.checks.filter(c => c.ok).length}/${r.checks.length})${r.pass ? '' : ' ' + JSON.stringify(r.checks.filter(c => !c.ok)).slice(0, 500)}`); }
-  fs.writeFileSync(process.argv[2], JSON.stringify(res, null, 1)); await browser.close(); })();
+  res.result = Object.values(res.tests).every(t => t.pass) ? 'PASS' : 'FAIL';
+  fs.writeFileSync(process.argv[2], JSON.stringify(res, null, 1)); await browser.close(); console.log('stage2a:', res.result); process.exit(res.result === 'PASS' ? 0 : 1); })();

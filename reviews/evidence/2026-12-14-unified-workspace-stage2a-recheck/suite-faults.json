@@ -1,0 +1,723 @@
+[
+ {
+  "tree": "proof",
+  "suite": "gw-ui",
+  "brk": "audio-no-late",
+  "status": "caught",
+  "new_fails": [
+   "19c",
+   "19c2"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "gw-ui",
+  "brk": "audio-stale-adopt",
+  "status": "caught",
+  "new_fails": [
+   "14g",
+   "14h",
+   "18a",
+   "18d"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "gw-ui",
+  "brk": "eager-load",
+  "status": "caught",
+  "new_fails": [
+   "16",
+   "16c",
+   "16f",
+   "1f",
+   "1g",
+   "20a",
+   "7b"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "gw-ui",
+  "brk": "hide-keeps-job",
+  "status": "caught",
+  "new_fails": [
+   "18a",
+   "18d"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "gw-ui",
+  "brk": "leave-keeps-grids",
+  "status": "caught",
+  "new_fails": [
+   "20b"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "gw-ui",
+  "brk": "no-leave-reset",
+  "status": "caught",
+  "new_fails": [
+   "1-7",
+   "14f",
+   "16a",
+   "16g",
+   "20b",
+   "7a"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "gw-ui",
+  "brk": "start-ignores-hidden",
+  "status": "caught",
+  "new_fails": [
+   "18e",
+   "18f"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "landsat-ui",
+  "brk": "eager-load",
+  "status": "caught",
+  "new_fails": [
+   "11b",
+   "1c"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "landsat-ui",
+  "brk": "late-adopt",
+  "status": "caught",
+  "new_fails": [
+   "14g"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "landsat-ui",
+  "brk": "loader-no-pagehide",
+  "status": "not applied",
+  "new_fails": []
+ },
+ {
+  "tree": "proof",
+  "suite": "landsat-ui",
+  "brk": "no-leave-reset",
+  "status": "caught",
+  "new_fails": [
+   "11a",
+   "14h",
+   "17a",
+   "block"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "s2pair-ui",
+  "brk": "eager-load",
+  "status": "caught",
+  "new_fails": [
+   "10b"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "s2pair-ui",
+  "brk": "late-follow-adopted",
+  "status": "caught",
+  "new_fails": [
+   "13d"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "s2pair-ui",
+  "brk": "loader-enabled-early",
+  "status": "caught",
+  "new_fails": [
+   "1a",
+   "1g",
+   "2a",
+   "3a"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "s2pair-ui",
+  "brk": "loader-no-pagehide",
+  "status": "caught",
+  "new_fails": [
+   "10c"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "s2pair-ui",
+  "brk": "no-release",
+  "status": "caught",
+  "new_fails": [
+   "16f",
+   "16g",
+   "block"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "s2pair-ui",
+  "brk": "second-eval",
+  "status": "caught",
+  "new_fails": [
+   "16c",
+   "16d"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "sound-ui",
+  "brk": "eager-load",
+  "status": "caught",
+  "new_fails": [
+   "10e",
+   "17g",
+   "2a"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "sound-ui",
+  "brk": "late-adopt",
+  "status": "caught",
+  "new_fails": [
+   "16a"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "sound-ui",
+  "brk": "late-revive",
+  "status": "caught",
+  "new_fails": [
+   "11e"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "sound-ui",
+  "brk": "no-hidden-pause",
+  "status": "caught",
+  "new_fails": [
+   "7a",
+   "7b"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "sound-ui",
+  "brk": "no-leave-reset",
+  "status": "caught",
+  "new_fails": [
+   "17d"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "sound-ui",
+  "brk": "raf-loop",
+  "status": "caught",
+  "new_fails": [
+   "2h",
+   "6c"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "soundscape-ui",
+  "brk": "eager-load",
+  "status": "caught",
+  "new_fails": [
+   "1a",
+   "1c",
+   "1d",
+   "6d",
+   "7a",
+   "7b",
+   "7c",
+   "8l",
+   "8m"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "soundscape-ui",
+  "brk": "no-hidden-stop",
+  "status": "caught",
+  "new_fails": [
+   "6d"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "soundscape-ui",
+  "brk": "no-leave-stop",
+  "status": "caught",
+  "new_fails": [
+   "7c"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "soundscape-ui",
+  "brk": "redraw-while-hidden",
+  "status": "caught",
+  "new_fails": [
+   "6b",
+   "6c"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "soundscape-ui",
+  "brk": "switch-keeps-loading",
+  "status": "caught",
+  "new_fails": [
+   "5b",
+   "7a"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "swelldir-ui",
+  "brk": "eager-load",
+  "status": "caught",
+  "new_fails": [
+   "T10a"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "swelldir-ui",
+  "brk": "no-parent-retire",
+  "status": "caught",
+  "new_fails": [
+   "T10b"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "swelldir-ui",
+  "brk": "old-pagehide",
+  "status": "caught",
+  "new_fails": [
+   "T21a"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "swelldir-ui",
+  "brk": "stale-draw",
+  "status": "caught",
+  "new_fails": [
+   "T11",
+   "T12c"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "ui",
+  "brk": "eager-load",
+  "status": "caught",
+  "new_fails": [
+   "1a",
+   "1b"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "ui",
+  "brk": "late-prep",
+  "status": "caught",
+  "new_fails": [
+   "7b",
+   "7c"
+  ]
+ },
+ {
+  "tree": "proof",
+  "suite": "ui",
+  "brk": "timer-only",
+  "status": "caught",
+  "new_fails": [
+   "7c"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "gw-ui",
+  "brk": "audio-no-late",
+  "status": "caught",
+  "new_fails": [
+   "19c",
+   "19c2"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "gw-ui",
+  "brk": "audio-stale-adopt",
+  "status": "caught",
+  "new_fails": [
+   "14g",
+   "14h",
+   "18a",
+   "18d"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "gw-ui",
+  "brk": "eager-load",
+  "status": "caught",
+  "new_fails": [
+   "10a",
+   "10b",
+   "13d",
+   "13e",
+   "16",
+   "16c",
+   "16f",
+   "1f",
+   "1h",
+   "1k",
+   "20a",
+   "20b"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "gw-ui",
+  "brk": "hide-keeps-job",
+  "status": "caught",
+  "new_fails": [
+   "18a",
+   "18d"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "gw-ui",
+  "brk": "leave-keeps-grids",
+  "status": "caught",
+  "new_fails": [
+   "20b"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "gw-ui",
+  "brk": "no-leave-reset",
+  "status": "caught",
+  "new_fails": [
+   "1-7",
+   "14f",
+   "16a",
+   "16g",
+   "20b",
+   "7a"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "gw-ui",
+  "brk": "start-ignores-hidden",
+  "status": "caught",
+  "new_fails": [
+   "18e",
+   "18f"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "landsat-ui",
+  "brk": "eager-load",
+  "status": "caught",
+  "new_fails": [
+   "11b"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "landsat-ui",
+  "brk": "late-adopt",
+  "status": "caught",
+  "new_fails": [
+   "14g"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "landsat-ui",
+  "brk": "loader-no-pagehide",
+  "status": "not applied",
+  "new_fails": []
+ },
+ {
+  "tree": "baseline",
+  "suite": "landsat-ui",
+  "brk": "no-leave-reset",
+  "status": "caught",
+  "new_fails": [
+   "11a",
+   "14h",
+   "17a",
+   "block"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "s2pair-ui",
+  "brk": "eager-load",
+  "status": "caught",
+  "new_fails": [
+   "0d",
+   "10b",
+   "4b",
+   "4c"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "s2pair-ui",
+  "brk": "late-follow-adopted",
+  "status": "caught",
+  "new_fails": [
+   "13d"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "s2pair-ui",
+  "brk": "loader-enabled-early",
+  "status": "caught",
+  "new_fails": [
+   "1a",
+   "1g",
+   "2a",
+   "3a"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "s2pair-ui",
+  "brk": "loader-no-pagehide",
+  "status": "caught",
+  "new_fails": [
+   "10c"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "s2pair-ui",
+  "brk": "no-release",
+  "status": "caught",
+  "new_fails": [
+   "16f",
+   "16g",
+   "block"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "s2pair-ui",
+  "brk": "second-eval",
+  "status": "caught",
+  "new_fails": [
+   "16c",
+   "16d"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "sound-ui",
+  "brk": "eager-load",
+  "status": "caught",
+  "new_fails": [
+   "10e",
+   "17g",
+   "2a"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "sound-ui",
+  "brk": "late-adopt",
+  "status": "caught",
+  "new_fails": [
+   "16a"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "sound-ui",
+  "brk": "late-revive",
+  "status": "caught",
+  "new_fails": [
+   "11e"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "sound-ui",
+  "brk": "no-hidden-pause",
+  "status": "caught",
+  "new_fails": [
+   "7a",
+   "7b"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "sound-ui",
+  "brk": "no-leave-reset",
+  "status": "caught",
+  "new_fails": [
+   "17d"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "sound-ui",
+  "brk": "raf-loop",
+  "status": "caught",
+  "new_fails": [
+   "2h",
+   "6c"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "soundscape-ui",
+  "brk": "eager-load",
+  "status": "caught",
+  "new_fails": [
+   "1a",
+   "1c",
+   "1d",
+   "6d",
+   "7a",
+   "7b",
+   "7c",
+   "8l",
+   "8m"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "soundscape-ui",
+  "brk": "no-hidden-stop",
+  "status": "caught",
+  "new_fails": [
+   "6d"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "soundscape-ui",
+  "brk": "no-leave-stop",
+  "status": "caught",
+  "new_fails": [
+   "7c"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "soundscape-ui",
+  "brk": "redraw-while-hidden",
+  "status": "caught",
+  "new_fails": [
+   "6b",
+   "6c"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "soundscape-ui",
+  "brk": "switch-keeps-loading",
+  "status": "caught",
+  "new_fails": [
+   "5b",
+   "7a"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "swelldir-ui",
+  "brk": "eager-load",
+  "status": "caught",
+  "new_fails": [
+   "T10a"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "swelldir-ui",
+  "brk": "no-parent-retire",
+  "status": "caught",
+  "new_fails": [
+   "T10b"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "swelldir-ui",
+  "brk": "old-pagehide",
+  "status": "caught",
+  "new_fails": [
+   "T21a"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "swelldir-ui",
+  "brk": "stale-draw",
+  "status": "caught",
+  "new_fails": [
+   "T11",
+   "T12c"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "ui",
+  "brk": "eager-load",
+  "status": "caught",
+  "new_fails": [
+   "1a",
+   "1b"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "ui",
+  "brk": "late-prep",
+  "status": "caught",
+  "new_fails": [
+   "7b",
+   "7c"
+  ]
+ },
+ {
+  "tree": "baseline",
+  "suite": "ui",
+  "brk": "timer-only",
+  "status": "caught",
+  "new_fails": [
+   "7c"
+  ]
+ }
+]

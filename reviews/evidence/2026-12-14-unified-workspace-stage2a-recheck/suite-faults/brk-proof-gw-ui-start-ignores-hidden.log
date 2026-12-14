@@ -1,0 +1,7 @@
+BREAK applied (pattern found): start-ignores-hidden
+measured: data 24031 grids 18891 audio [ 15106, 16044, 19469, 21498 ] total 72117 (caps 75000 total / 22000 per clip; original D9 60000 / 20000)
+measured: module 32714 first open 75636 (caps: module 30500, first open 80000; original D9 20000 / 70000)
+FAIL 1h module within 30500 B (P1, raised by Chad after revision r1, 5 Dec) 32714
+FAIL 18e start guard: a clip adopted while the page is hidden (no event delivered) is not started; it asks for Play 
+FAIL 18f visible again: still not playing until Play 
+signals-gw-ui: 176 passed, 3 failed (BREAK start-ignores-hidden)

@@ -1,0 +1,10 @@
+PASS  preserve-none (exit 0; failed=[])
+PASS  preserve-hidden-caveat (exit 1; failed=[ST-158])
+PASS  preserve-disabled-control (exit 1; failed=[PC-S27,PC-S27/act])
+PASS  preserve-wrong-action (exit 1; failed=[PC-S27/act])
+PASS  sheet-none (exit 0; failed=[])
+PASS  sheet-non-modal (exit 1; failed=[Close ≥44×44 and fully visible; heading fully visible,Escape closes; focus returns to the chooser button,Tab / Shift+Tab never reach the page behind,background inert: a control behind cannot take focus or a click,run completed,sheet open as a modal dialog, focus inside on the current subject])
+PASS  sheet-no-focus-return (exit 1; failed=[Escape closes; focus returns to the chooser button,choosing an item activates it, closes the sheet, focus to its heading])
+PASS  sri-browser (exit 0; failed=[])
+faults-driver: all runs behaved as expected
+exit 0

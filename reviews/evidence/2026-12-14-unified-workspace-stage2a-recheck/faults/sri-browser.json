@@ -1,0 +1,9 @@
+{
+ "case": "signals-gw.js served with one extra byte",
+ "result": {
+  "module": false,
+  "status": "Couldn’t load the detector-data viewer (its code could not be fetched or did not match its fingerprint). The chart is not shown; the description and tables stay available.",
+  "button": "Try again"
+ },
+ "pass": true
+}

@@ -1,0 +1,510 @@
+{
+ "fault": "non-modal",
+ "result": "FAIL",
+ "runs": [
+  {
+   "width": 320,
+   "text": "100%",
+   "pass": false,
+   "checks": [
+    {
+     "n": "chooser button visible, ≥44 px tall",
+     "ok": true,
+     "d": {
+      "x": 16,
+      "y": 526.53125,
+      "width": 288,
+      "height": 44
+     }
+    },
+    {
+     "n": "sheet open as a modal dialog, focus inside on the current subject",
+     "ok": false,
+     "d": {
+      "open": true,
+      "modal": false,
+      "focusIn": true,
+      "focusName": "4. Underwater sound",
+      "close": {
+       "w": 76,
+       "h": 44,
+       "vis": 1
+      },
+      "heading": 1,
+      "items": [
+       {
+        "h": 48,
+        "w": 296
+       },
+       {
+        "h": 48,
+        "w": 296
+       },
+       {
+        "h": 48,
+        "w": 296
+       },
+       {
+        "h": 48,
+        "w": 296
+       },
+       {
+        "h": 48,
+        "w": 296
+       }
+      ],
+      "overflowX": 0,
+      "hostWide": []
+     }
+    },
+    {
+     "n": "Close ≥44×44 and fully visible; heading fully visible",
+     "ok": true,
+     "d": {
+      "w": 76,
+      "h": 44,
+      "vis": 1
+     }
+    },
+    {
+     "n": "every item ≥44 px tall and full width",
+     "ok": true,
+     "d": [
+      {
+       "h": 48,
+       "w": 296
+      },
+      {
+       "h": 48,
+       "w": 296
+      },
+      {
+       "h": 48,
+       "w": 296
+      },
+      {
+       "h": 48,
+       "w": 296
+      },
+      {
+       "h": 48,
+       "w": 296
+      }
+     ]
+    },
+    {
+     "n": "Tab / Shift+Tab never reach the page behind",
+     "ok": false,
+     "d": "100001000001000011"
+    },
+    {
+     "n": "background inert: a control behind cannot take focus or a click",
+     "ok": false,
+     "d": {
+      "focusable": true,
+      "hitBehind": true
+     }
+    },
+    {
+     "n": "last item reachable and scrolled into view",
+     "ok": true,
+     "d": {
+      "focused": true,
+      "inView": true
+     }
+    },
+    {
+     "n": "Escape closes; focus returns to the chooser button",
+     "ok": false,
+     "d": {
+      "open": true,
+      "focus": ""
+     }
+    },
+    {
+     "n": "run completed",
+     "ok": false,
+     "d": "locator.click: Timeout 3000ms exceeded."
+    }
+   ]
+  },
+  {
+   "width": 320,
+   "text": "200%",
+   "pass": false,
+   "checks": [
+    {
+     "n": "chooser button visible, ≥44 px tall",
+     "ok": true,
+     "d": {
+      "x": 16,
+      "y": 1953.203125,
+      "width": 288,
+      "height": 110
+     }
+    },
+    {
+     "n": "sheet open as a modal dialog, focus inside on the current subject",
+     "ok": false,
+     "d": {
+      "open": true,
+      "modal": false,
+      "focusIn": true,
+      "focusName": "4. Underwater sound",
+      "close": {
+       "w": 122,
+       "h": 44,
+       "vis": 0.993
+      },
+      "heading": 0,
+      "items": [
+       {
+        "h": 48,
+        "w": 296
+       },
+       {
+        "h": 94,
+        "w": 296
+       },
+       {
+        "h": 48,
+        "w": 296
+       },
+       {
+        "h": 94,
+        "w": 296
+       },
+       {
+        "h": 141,
+        "w": 296
+       }
+      ],
+      "overflowX": 267,
+      "hostWide": []
+     }
+    },
+    {
+     "n": "Close ≥44×44 and fully visible; heading fully visible",
+     "ok": false,
+     "d": {
+      "w": 122,
+      "h": 44,
+      "vis": 0.993
+     }
+    },
+    {
+     "n": "every item ≥44 px tall and full width",
+     "ok": true,
+     "d": [
+      {
+       "h": 48,
+       "w": 296
+      },
+      {
+       "h": 94,
+       "w": 296
+      },
+      {
+       "h": 48,
+       "w": 296
+      },
+      {
+       "h": 94,
+       "w": 296
+      },
+      {
+       "h": 141,
+       "w": 296
+      }
+     ]
+    },
+    {
+     "n": "Tab / Shift+Tab never reach the page behind",
+     "ok": false,
+     "d": "100001000001000011"
+    },
+    {
+     "n": "background inert: a control behind cannot take focus or a click",
+     "ok": false,
+     "d": {
+      "focusable": true,
+      "hitBehind": true
+     }
+    },
+    {
+     "n": "last item reachable and scrolled into view",
+     "ok": true,
+     "d": {
+      "focused": true,
+      "inView": true
+     }
+    },
+    {
+     "n": "Escape closes; focus returns to the chooser button",
+     "ok": false,
+     "d": {
+      "open": true,
+      "focus": ""
+     }
+    },
+    {
+     "n": "run completed",
+     "ok": false,
+     "d": "locator.click: Timeout 3000ms exceeded."
+    }
+   ]
+  },
+  {
+   "width": 390,
+   "text": "100%",
+   "pass": false,
+   "checks": [
+    {
+     "n": "chooser button visible, ≥44 px tall",
+     "ok": true,
+     "d": {
+      "x": 16,
+      "y": 435.09375,
+      "width": 358,
+      "height": 44
+     }
+    },
+    {
+     "n": "sheet open as a modal dialog, focus inside on the current subject",
+     "ok": false,
+     "d": {
+      "open": true,
+      "modal": false,
+      "focusIn": true,
+      "focusName": "4. Underwater sound",
+      "close": {
+       "w": 76,
+       "h": 44,
+       "vis": 1
+      },
+      "heading": 1,
+      "items": [
+       {
+        "h": 48,
+        "w": 366
+       },
+       {
+        "h": 48,
+        "w": 366
+       },
+       {
+        "h": 48,
+        "w": 366
+       },
+       {
+        "h": 48,
+        "w": 366
+       },
+       {
+        "h": 48,
+        "w": 366
+       }
+      ],
+      "overflowX": 0,
+      "hostWide": []
+     }
+    },
+    {
+     "n": "Close ≥44×44 and fully visible; heading fully visible",
+     "ok": true,
+     "d": {
+      "w": 76,
+      "h": 44,
+      "vis": 1
+     }
+    },
+    {
+     "n": "every item ≥44 px tall and full width",
+     "ok": true,
+     "d": [
+      {
+       "h": 48,
+       "w": 366
+      },
+      {
+       "h": 48,
+       "w": 366
+      },
+      {
+       "h": 48,
+       "w": 366
+      },
+      {
+       "h": 48,
+       "w": 366
+      },
+      {
+       "h": 48,
+       "w": 366
+      }
+     ]
+    },
+    {
+     "n": "Tab / Shift+Tab never reach the page behind",
+     "ok": false,
+     "d": "100001000001000011"
+    },
+    {
+     "n": "background inert: a control behind cannot take focus or a click",
+     "ok": false,
+     "d": {
+      "focusable": true,
+      "hitBehind": true
+     }
+    },
+    {
+     "n": "last item reachable and scrolled into view",
+     "ok": true,
+     "d": {
+      "focused": true,
+      "inView": true
+     }
+    },
+    {
+     "n": "Escape closes; focus returns to the chooser button",
+     "ok": false,
+     "d": {
+      "open": true,
+      "focus": ""
+     }
+    },
+    {
+     "n": "run completed",
+     "ok": false,
+     "d": "locator.click: Timeout 3000ms exceeded."
+    }
+   ]
+  },
+  {
+   "width": 390,
+   "text": "200%",
+   "pass": false,
+   "checks": [
+    {
+     "n": "chooser button visible, ≥44 px tall",
+     "ok": true,
+     "d": {
+      "x": 16,
+      "y": 1540.921875,
+      "width": 358,
+      "height": 110
+     }
+    },
+    {
+     "n": "sheet open as a modal dialog, focus inside on the current subject",
+     "ok": false,
+     "d": {
+      "open": true,
+      "modal": false,
+      "focusIn": true,
+      "focusName": "4. Underwater sound",
+      "close": {
+       "w": 122,
+       "h": 44,
+       "vis": 1
+      },
+      "heading": 0.685,
+      "items": [
+       {
+        "h": 48,
+        "w": 366
+       },
+       {
+        "h": 48,
+        "w": 366
+       },
+       {
+        "h": 48,
+        "w": 366
+       },
+       {
+        "h": 48,
+        "w": 366
+       },
+       {
+        "h": 94,
+        "w": 366
+       }
+      ],
+      "overflowX": 260,
+      "hostWide": []
+     }
+    },
+    {
+     "n": "Close ≥44×44 and fully visible; heading fully visible",
+     "ok": false,
+     "d": {
+      "w": 122,
+      "h": 44,
+      "vis": 1
+     }
+    },
+    {
+     "n": "every item ≥44 px tall and full width",
+     "ok": true,
+     "d": [
+      {
+       "h": 48,
+       "w": 366
+      },
+      {
+       "h": 48,
+       "w": 366
+      },
+      {
+       "h": 48,
+       "w": 366
+      },
+      {
+       "h": 48,
+       "w": 366
+      },
+      {
+       "h": 94,
+       "w": 366
+      }
+     ]
+    },
+    {
+     "n": "Tab / Shift+Tab never reach the page behind",
+     "ok": false,
+     "d": "100001000001000011"
+    },
+    {
+     "n": "background inert: a control behind cannot take focus or a click",
+     "ok": false,
+     "d": {
+      "focusable": true,
+      "hitBehind": true
+     }
+    },
+    {
+     "n": "last item reachable and scrolled into view",
+     "ok": true,
+     "d": {
+      "focused": true,
+      "inView": true
+     }
+    },
+    {
+     "n": "Escape closes; focus returns to the chooser button",
+     "ok": false,
+     "d": {
+      "open": true,
+      "focus": ""
+     }
+    },
+    {
+     "n": "run completed",
+     "ok": false,
+     "d": "locator.click: Timeout 3000ms exceeded."
+    }
+   ]
+  }
+ ]
+}

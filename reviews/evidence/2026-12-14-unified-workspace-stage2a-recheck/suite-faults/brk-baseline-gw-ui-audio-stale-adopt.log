@@ -1,0 +1,8 @@
+BREAK applied (pattern found): audio-stale-adopt
+measured: data 24031 grids 18891 audio [ 15106, 16044, 19469, 21498 ] total 72117 (caps 75000 total / 22000 per clip; original D9 60000 / 20000)
+measured: module 30421 first open 73343 (caps: module 30500, first open 80000; original D9 20000 / 70000)
+FAIL 14g choosing another clip while one loads cancels it (nothing adopted) {"H1_orig":"failed:network"}
+FAIL 14h a slow clip times out locally at 15 s; panel ready 
+FAIL 18a hidden while the clip is being fetched: the job is cancelled, nothing adopted or played, the chart stays [{"state":"ready","why":"","kind":"","gen":1,"sel":1279,"view":"strain_filtered","model":false,"align":false,"spec":"H1","grids":{"H1":"ready","L1":"ready"},"clips":{"H1_orig":"failed:network"},"urls":0,"job":false},[["css2","net::ERR_FAILED"],["gw150914-H1-orig-8k.flac","net::ERR_ABORTED"]]]
+FAIL 18d hidden while the fetched clip is decoding: cancelled; the late canplay adopts and plays nothing {"state":"ready","why":"","kind":"","gen":1,"sel":1279,"view":"strain_filtered","model":false,"align":false,"spec":"H1","grids":{"H1":"ready","L1":"ready"},"clips":{"L1_orig":"ready"},"urls":0,"job":false}
+signals-gw-ui: 175 passed, 4 failed (BREAK audio-stale-adopt)

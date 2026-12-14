@@ -1,0 +1,6 @@
+BREAK applied to the page: switch-keeps-loading
+measured: signals.html growth over the frozen base 15014 B; module 14964 grid 230400 json 17723
+measured: C8 first use 263087 B (module 14964 + grid 230400 + JSON 17723 )
+FAIL 5b "Hear this minute" switches to the recording, plays nothing, releases the day view {"rec":true,"day":false,"paused":true,"st":"ready"}
+FAIL 7a switch back mid-load: released; the late data draws nothing ["ready","Loaded: NOAA’s published levels for every minute of 15 November 2020 at NRS11 (HMD v3). Not the recording."]
+signals-soundscape-ui: 78 passed, 2 failed (BREAK=switch-keeps-loading)

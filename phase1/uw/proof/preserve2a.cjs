@@ -81,4 +81,4 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await ctl('PC-S-gw-play', 'button', 'Play', { disabled: false }); await visibleText('ST-gw-status', 'Historical data, not live.');
 
   const res = { fault: FAULT, when: new Date().toISOString(), rows, failed: rows.filter(r => !r.ok).map(r => r.id), result: rows.every(r => r.ok) ? 'PASS' : 'FAIL' };
-  fs.writeFileSync(process.argv[2], JSON.stringify(res, null, 1)); console.log(FAULT, res.result, rows.length, 'rows; failed:', res.failed.join(', ')); await b.close(); })();
+  fs.writeFileSync(process.argv[2], JSON.stringify(res, null, 1)); console.log(FAULT, res.result, rows.length, 'rows; failed:', res.failed.join(', ')); await b.close(); process.exit(res.result === 'PASS' ? 0 : 1); })();

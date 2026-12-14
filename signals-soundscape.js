@@ -173,7 +173,7 @@ function onPointer(ev) {
 }
 // zero-size (a hidden subject in the Unified Workspace host): defer; the next real size redraws (Stage 2.a)
 let rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || S.state !== 'ready') return; if (!view.clientWidth) { S.dirty = true; return; } rz = requestAnimationFrame(() => { rz = 0;
-  if (document.hidden || !view.clientWidth) { S.dirty = true; return; } S.dirty = false; if (S.G) { try { draw(); } catch (e) { fail(S.gen, 'a drawing step failed', 'draw'); } } }); }).observe(view);
+  if (!view.clientWidth) { S.dirty = true; return; } if (document.hidden) { S.dirty = true; return; } S.dirty = false; if (S.G) { try { draw(); } catch (e) { fail(S.gen, 'a drawing step failed', 'draw'); } } }); }).observe(view);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && S.state === 'loading') close('Stopped: the page was hidden. Nothing is drawn; open it again to load.');
   else if (!document.hidden && S.state === 'ready' && S.dirty && view.clientWidth) { S.dirty = false; try { draw(); } catch (e) { fail(S.gen, 'a drawing step failed', 'draw'); } }

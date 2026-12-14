@@ -1,0 +1,9 @@
+BREAK applied: eager-load
+FAIL 0d module ≤ 15,000 B 15982
+information: this tree against 1338ff1: signals.html 9239 B, sources.html 4203 B
+measured: §1 cold natural first open 280587 B (host module 26426 B)
+measured: first use 263053 B (module 15982, natural-60m.webp 237624, reasons-natural-60m.png 3431, places.json 6016)
+measured: later view NIR 213461 B, SWIR 230548 B
+FAIL 10b the late module fetches nothing, shows nothing and leaves the failure message {"state":"ready","view":"natural","pics":["natural"],"retries":0,"dis":true,"hid":true,"btxt":"Try again","st":"Loaded: Sentinel-2C, following the Landsat view, with values at the same eight places.","root":false,"vs":"Showing natural colour.","vt":"Natural colour, reflected sunlight. Red B04 (665 nm), green B03 (560 nm), blue B02 (490 nm); fixed stretch 0 to 0.30; values beyond it are clipped in 
+measured: same-page reopen 247071 B in 3 requests
+BREAK eager-load: 87 passed, 2 failed

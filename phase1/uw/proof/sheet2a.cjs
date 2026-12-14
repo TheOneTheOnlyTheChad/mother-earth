@@ -50,4 +50,4 @@ const BASE = process.env.BASE || 'http://127.0.0.1:8899', FAULT = process.env.FA
     } catch (e) { ck('run completed', false, String(e.message || e).split('\n')[0]); }
     out.push({ width: w, text: text + '%', pass: c.every(x => x.ok), checks: c }); await p.close(); }
   const res = { fault: FAULT, result: out.every(o => o.pass) ? 'PASS' : 'FAIL', runs: out }; fs.writeFileSync(process.argv[2], JSON.stringify(res, null, 1));
-  console.log(FAULT, res.result, out.map(o => `${o.width}/${o.text}:${o.pass ? 'P' : 'F[' + o.checks.filter(c => !c.ok).map(c => c.n.slice(0, 30)).join('|') + ']'}`).join(' ')); await b.close(); })();
+  console.log(FAULT, res.result, out.map(o => `${o.width}/${o.text}:${o.pass ? 'P' : 'F[' + o.checks.filter(c => !c.ok).map(c => c.n.slice(0, 30)).join('|') + ']'}`).join(' ')); await b.close(); process.exit(res.result === 'PASS' ? 0 : 1); })();

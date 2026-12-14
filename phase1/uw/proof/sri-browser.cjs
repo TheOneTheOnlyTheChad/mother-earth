@@ -5,4 +5,4 @@ const { chromium } = require('playwright'); const fs = require('fs'); const BASE
   await p.goto(BASE + '/signals.html?uw=proof#gw'); await p.waitForTimeout(500); await p.click('#gw-open'); await p.waitForTimeout(1500);
   const r = await p.evaluate(() => ({ module: !!window.__sgGw, status: document.getElementById('gw-status').textContent, button: document.getElementById('gw-open').textContent }));
   const out = { case: 'signals-gw.js served with one extra byte', result: r, pass: !r.module && /did not match its fingerprint/.test(r.status) };
-  fs.writeFileSync(process.argv[2], JSON.stringify(out, null, 1)); console.log(JSON.stringify(out)); await b.close(); })();
+  fs.writeFileSync(process.argv[2], JSON.stringify(out, null, 1)); console.log(JSON.stringify(out)); await b.close(); process.exit(out.pass ? 0 : 1); })();

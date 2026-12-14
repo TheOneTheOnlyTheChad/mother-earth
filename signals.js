@@ -149,10 +149,13 @@
   }
   openBtn.addEventListener('click', load);
   // leaving during a load: retire it and return to a usable, truthful idle state (C4 parent repair)
+  addEventListener('pagehide', () => { if (S.state !== 'loading') return; S.token++; if (S.ctl) S.ctl.abort(); S.ctl = null; clearTimeout(S.tm);
+    S.state = 'idle'; S.why = ''; clearView(); openBtn.hidden = false; openBtn.disabled = false; openBtn.textContent = L0;
+    status.textContent = 'Loading stopped when you left the page. Nothing is shown; you can load it again.'; notify('cleared'); });
+  // the same repair for the Unified Workspace host's pause/release (kept separate so the released pagehide statement stays as it was)
   const toIdle = msg => { S.token++; if (S.ctl) S.ctl.abort(); S.ctl = null; clearTimeout(S.tm);
     S.state = 'idle'; S.why = ''; S.dirty = false; clearView(); openBtn.hidden = false; openBtn.disabled = false; openBtn.textContent = L0;
     status.textContent = msg; notify('cleared'); };
-  addEventListener('pagehide', () => { if (S.state !== 'loading') return; toIdle('Loading stopped when you left the page. Nothing is shown; you can load it again.'); });
   // Unified Workspace Stage 2.a adapter (host calls only these; no synthetic lifecycle events). C4 follows the bridge:
   // the host pauses C4 first; a cancelled load notifies 'cleared', so C4 idles; a ready record keeps its selection.
   window.__sgSwell = Object.freeze({

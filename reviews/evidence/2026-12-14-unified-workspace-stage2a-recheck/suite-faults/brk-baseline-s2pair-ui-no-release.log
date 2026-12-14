@@ -1,0 +1,10 @@
+BREAK applied: no-release
+information: this tree against 1338ff1: signals.html 4586 B, sources.html 4203 B
+measured: §1 cold natural first open 279157 B (host module 24996 B)
+measured: first use 262009 B (module 14938, natural-60m.webp 237624, reasons-natural-60m.png 3431, places.json 6016)
+measured: later view NIR 213461 B, SWIR 230548 B
+measured: same-page reopen 247071 B in 3 requests
+FAIL 16f a new host generation (host re-opened, no pagehide) retires the panel at once and closes its bitmaps {"state":"ready","root":false,"dis":true,"st":"Loaded: Sentinel-2C, following the Landsat view, with values at the same eight places.","open":1}
+FAIL 16g host ready again: the button is offered again {"state":"ready","view":"natural","pics":["natural"],"retries":0,"dis":true,"hid":true,"btxt":"Compare with Sentinel-2C","st":"Loaded: Sentinel-2C, following the Landsat view, with values at the same eight places.","root":false,"vs":"Showing natural colour.","vt":"Natural colour, reflected sunlight. Red B04 (665 nm), green B03 (560 nm), blue B02 (490 nm); fixed stretch 0 to 0.30; values beyond it 
+FAIL block 19 new host generation: block completed "page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#s2-open')\u001b[22m\n\u001b[2m    - locator resolved to <button disabled hidden=\"\" id=\"s2-open\" type=\"button\">Compare with Sentinel-2"
+BREAK no-release: 82 passed, 3 failed

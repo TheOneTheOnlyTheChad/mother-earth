@@ -1,0 +1,4 @@
+BREAK applied: late-adopt
+measured: module 24971 B; first open 279132 B (natural-60m.webp 220860, reasons-60m.png 8234, aerosol-high-60m.png 20578, places.json 4489)
+FAIL 14g late decoded bitmap is closed, not adopted {"v":"ready","open":2}
+BREAK late-adopt: 94 passed, 1 failed

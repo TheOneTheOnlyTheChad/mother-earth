@@ -1,10 +1,42 @@
 {
- "signals-sound.js": "202612140901",
- "signals-gw.js": "202612140902",
- "signals-landsat.js": "202612140903",
- "signals-s2pair.js": "202612140904",
- "signals-soundscape.js": "202612140905",
- "signals.js": "202612140906",
- "uw-host.js": "202612140907",
- "uw-host.css": "202612141001"
+ "signals-sound.js": {
+  "key": "202612140901",
+  "sri": true,
+  "refs": 1
+ },
+ "signals-gw.js": {
+  "key": "202612141101",
+  "sri": true,
+  "refs": 1
+ },
+ "signals-landsat.js": {
+  "key": "202612140903",
+  "sri": true,
+  "refs": 1
+ },
+ "signals-s2pair.js": {
+  "key": "202612140904",
+  "sri": true,
+  "refs": 1
+ },
+ "signals-soundscape.js": {
+  "key": "202612141102",
+  "sri": true,
+  "refs": 1
+ },
+ "signals.js": {
+  "key": "202612141103",
+  "sri": false,
+  "refs": 1
+ },
+ "uw-host.js": {
+  "key": "202612140907",
+  "sri": true,
+  "refs": 1
+ },
+ "uw-host.css": {
+  "key": "202612141001",
+  "sri": true,
+  "refs": 1
+ }
 }

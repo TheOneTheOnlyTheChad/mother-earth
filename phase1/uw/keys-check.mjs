@@ -6,7 +6,7 @@ import fs from 'fs'; import path from 'path'; import { fileURLToPath } from 'url
 const ROOT = process.env.UW_ROOT || path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const L = JSON.parse(fs.readFileSync(process.argv[2] || path.join(ROOT, 'phase1/uw/expected-keys.json'), 'utf8'));
 const pages = fs.readdirSync(ROOT).filter(n => n.endsWith('.html')).sort(); let bad = 0;
-for (const [f, k] of Object.entries(L)) {
+for (const [f, pol] of Object.entries(L)) { const k = typeof pol === 'string' ? pol : pol.key;
   const esc = f.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), re = new RegExp(`(?<![\\w-])${esc}(\\?v=(\\d+))?['"]`, 'g'); const seen = [];
   for (const p of pages) for (const m of fs.readFileSync(path.join(ROOT, p), 'utf8').matchAll(re)) {
     seen.push(`${p}:${m[2] || 'no key'}`); if (m[2] !== k) { console.log(`MISMATCH ${f}: ${p} uses ${m[2] || 'no key'}, intended ${k}`); bad++; } }

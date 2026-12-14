@@ -1,0 +1,42 @@
+BREAK applied: old-pagehide
+measured: {"data":192506,"module":15696,"first":208202,"sjs":1423,"html":8635} targets: {"data":215000,"module":16000,"first":229000,"sjs":1500,"html":3500}
+information: this tree's signals.html growth over 74c07b5 8635 B
+FAIL T21a §3 loading → pagehide → restore: idle, button enabled with its label, truthful status, no partial view, child disabled {"st":"loading","dis":true,"hid":false,"lab":"Show the observation (one file, about 80 KB)","s":"Loading the observation…","v":true,"g":2,"cb":true}
+ERROR page.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#sw-open')[22m
+[2m    - locator resolved to <button disabled id="sw-open" type="button">Show the observation (one file, about 80 KB)</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    58 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not enabled[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at /home/claude/base-b0b7/phase1/signals-swelldir-ui.test.cjs:327:15 {
+  log: [
+    "  - waiting for locator('#sw-open')",
+    '    - locator resolved to <button disabled id="sw-open" type="button">Show the observation (one file, about 80 KB)</button>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not enabled',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not enabled',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    58 × waiting for element to be visible, enabled and stable',
+    '       - element is not enabled',
+    '     - retrying click action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}

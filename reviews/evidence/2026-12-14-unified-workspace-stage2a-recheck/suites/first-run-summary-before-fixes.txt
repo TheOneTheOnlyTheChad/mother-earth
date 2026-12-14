@@ -1,0 +1,9 @@
+ui proof=0 baseline=0
+sound-ui proof=0 baseline=0
+soundscape-ui proof=1 baseline=0
+landsat-ui proof=0 baseline=0
+s2pair-ui proof=1 baseline=0
+gw-ui proof=1 baseline=0
+swelldir-ui proof=1 baseline=0
+nav proof=0 baseline=0
+DONE

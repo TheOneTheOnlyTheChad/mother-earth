@@ -1,0 +1,11 @@
+BREAK applied: loader-enabled-early
+information: this tree against 1338ff1: signals.html 4586 B, sources.html 4203 B
+FAIL 1a before Landsat: button disabled, "Open the Landsat comparison first" {"state":"none","view":"","pics":[],"retries":0,"dis":false,"hid":false,"btxt":"Compare with Sentinel-2C","st":"Open the Landsat comparison first. The same morning seen by ESA’s Sentinel-2C about 14 minutes later; nothing is fetched until you ask.","root":true,"vs":"","vt":""}
+measured: §1 cold natural first open 279157 B (host module 24996 B)
+FAIL 1g host pagehide: released event; button disabled with "Released" {"last":{"gen":2,"state":"idle","view":"natural","vstate":"idle","sel":-1,"released":true},"s":{"state":"none","view":"","pics":[],"retries":0,"dis":false,"hid":false,"btxt":"Compare with Sentinel-2C","st":"Not loaded. Nothing is fetched until you ask (four files, about 0.27 MB).","root":true,"vs":"","vt":""}}
+FAIL 2a host loading: disabled, "Waiting for Landsat…" {"state":"none","view":"","pics":[],"retries":0,"dis":false,"hid":false,"btxt":"Compare with Sentinel-2C","st":"Not loaded. Nothing is fetched until you ask (four files, about 0.27 MB).","root":true,"vs":"","vt":""}
+FAIL 3a host failed: disabled, "Landsat couldn’t load" {"state":"none","view":"","pics":[],"retries":0,"dis":false,"hid":false,"btxt":"Compare with Sentinel-2C","st":"Not loaded. Nothing is fetched until you ask (four files, about 0.27 MB).","root":true,"vs":"","vt":""}
+measured: first use 262057 B (module 14986, natural-60m.webp 237624, reasons-natural-60m.png 3431, places.json 6016)
+measured: later view NIR 213461 B, SWIR 230548 B
+measured: same-page reopen 247071 B in 3 requests
+BREAK loader-enabled-early: 85 passed, 4 failed

@@ -1,0 +1,9 @@
+BREAK applied: late-follow-adopted
+FAIL 0d module ≤ 15,000 B 15856
+information: this tree against 1338ff1: signals.html 9239 B, sources.html 4203 B
+measured: §1 cold natural first open 280587 B (host module 26426 B)
+measured: first use 262927 B (module 15856, natural-60m.webp 237624, reasons-natural-60m.png 3431, places.json 6016)
+measured: later view NIR 213461 B, SWIR 230548 B
+FAIL 13d the late NIR bitmap is closed and never cached {"s":{"state":"ready","view":"natural","pics":["natural","nir"],"retries":0,"dis":true,"hid":true,"btxt":"Compare with Sentinel-2C","st":"Loaded: Sentinel-2C, following the Landsat view, with values at the same eight places.","root":false,"vs":"Still showing natural colour: the near infrared view couldn’t be loaded (it took longer than 20 seconds).","vt":"Natural colour, reflected sunlight. Red B0
+measured: same-page reopen 247071 B in 3 requests
+BREAK late-follow-adopted: 87 passed, 2 failed

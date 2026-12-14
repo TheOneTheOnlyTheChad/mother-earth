@@ -1,0 +1,8 @@
+BREAK applied: no-leave-reset
+measured: module 26402 B; first open 280563 B (natural-60m.webp 220860, reasons-60m.png 8234, aerosol-high-60m.png 20578, places.json 4489)
+FAIL 11a pagehide releases the panel {"state":"ready","why":"","view":"natural","vstate":"ready","ov":"ok","ovWhy":"","un":"ok","overlayOn":true,"mark":null,"retries":0}
+FAIL 14h leaving during a later load: idle, every bitmap closed, no errors {"q":{"s":"ready","open":3},"e":[]}
+FAIL block 12: block completed "page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#em-open')\u001b[22m\n\u001b[2m    - locator resolved to <button disabled hidden=\"\" id=\"em-open\" type=\"button\">Show the band compariso"
+FAIL 17a after leaving, no bitmap is left open (reasons underlay included) ["image/png","image/webp"]
+FAIL block 14: block completed "page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#em-open')\u001b[22m\n\u001b[2m    - locator resolved to <button disabled hidden=\"\" id=\"em-open\" type=\"button\">Show the band compariso"
+BREAK no-leave-reset: 90 passed, 5 failed

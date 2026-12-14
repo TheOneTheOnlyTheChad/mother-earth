@@ -1,0 +1,44 @@
+normal nav exit 0 signals-nav: 3886 passed, 0 failed
+normal ui exit 0 signals-ui: 66 passed, 0 failed
+normal sound-ui exit 0 signals-sound-ui: 87 passed, 0 failed
+normal soundscape-ui exit 1 signals-soundscape-ui: 78 passed, 2 failed
+normal landsat-ui exit 0 95 passed, 0 failed
+normal s2pair-ui exit 1 88 passed, 1 failed
+normal gw-ui exit 1 signals-gw-ui: 178 passed, 1 failed
+normal swelldir-ui exit 1 signals-swelldir-ui: 80 passed, 2 failed
+break sound-ui eager-load exit 1 }
+break sound-ui no-hidden-pause exit 1 signals-sound-ui: 85 passed, 2 failed
+break sound-ui no-leave-reset exit 1 }
+break sound-ui late-adopt exit 1 signals-sound-ui: 86 passed, 1 failed
+break sound-ui raf-loop exit 1 signals-sound-ui: 85 passed, 2 failed
+break sound-ui late-revive exit 1 signals-sound-ui: 86 passed, 1 failed
+break gw-ui eager-load exit 1 signals-gw-ui: 167 passed, 10 failed (BREAK eager-load)
+break gw-ui hide-keeps-job exit 1 signals-gw-ui: 176 passed, 3 failed (BREAK hide-keeps-job)
+break gw-ui start-ignores-hidden exit 1 signals-gw-ui: 176 passed, 3 failed (BREAK start-ignores-hidden)
+break gw-ui audio-no-late exit 1 signals-gw-ui: 176 passed, 3 failed (BREAK audio-no-late)
+break gw-ui no-leave-reset exit 1 signals-gw-ui: 172 passed, 7 failed (BREAK no-leave-reset)
+break gw-ui leave-keeps-grids exit 1 signals-gw-ui: 177 passed, 2 failed (BREAK leave-keeps-grids)
+break gw-ui audio-stale-adopt exit 1 signals-gw-ui: 174 passed, 5 failed (BREAK audio-stale-adopt)
+break landsat-ui eager-load exit 1 BREAK eager-load: 93 passed, 2 failed
+break landsat-ui no-leave-reset exit 1 BREAK no-leave-reset: 90 passed, 5 failed
+break landsat-ui late-adopt exit 1 BREAK late-adopt: 94 passed, 1 failed
+break landsat-ui loader-no-pagehide exit 2 BREAK loader-no-pagehide did not apply: addEventListener('pagehide',()=>{if(!s)return;g++;
+break s2pair-ui eager-load exit 1 BREAK eager-load: 87 passed, 2 failed
+break s2pair-ui no-release exit 1 BREAK no-release: 81 passed, 4 failed
+break s2pair-ui second-eval exit 1 BREAK second-eval: 86 passed, 3 failed
+break s2pair-ui loader-no-pagehide exit 1 BREAK loader-no-pagehide: 87 passed, 2 failed
+break s2pair-ui loader-enabled-early exit 1 BREAK loader-enabled-early: 84 passed, 5 failed
+break s2pair-ui late-follow-adopted exit 1 BREAK late-follow-adopted: 87 passed, 2 failed
+break soundscape-ui eager-load exit 1 signals-soundscape-ui: 69 passed, 11 failed (BREAK=eager-load)
+break soundscape-ui redraw-while-hidden exit 1 signals-soundscape-ui: 76 passed, 4 failed (BREAK=redraw-while-hidden)
+break soundscape-ui no-hidden-stop exit 1 signals-soundscape-ui: 77 passed, 3 failed (BREAK=no-hidden-stop)
+break soundscape-ui no-leave-stop exit 1 signals-soundscape-ui: 77 passed, 3 failed (BREAK=no-leave-stop)
+break soundscape-ui switch-keeps-loading exit 1 signals-soundscape-ui: 76 passed, 4 failed (BREAK=switch-keeps-loading)
+break swelldir-ui eager-load exit 1 signals-swelldir-ui: 79 passed, 3 failed (BREAK eager-load)
+break swelldir-ui old-pagehide exit 1 }
+break swelldir-ui no-parent-retire exit 1 signals-swelldir-ui: 79 passed, 3 failed (BREAK no-parent-retire)
+break swelldir-ui stale-draw exit 1 signals-swelldir-ui: 78 passed, 4 failed (BREAK stale-draw)
+break ui eager-load exit 1 Node.js v22.23.5
+break ui timer-only exit 1 signals-ui [BREAK=timer-only]: 65 passed, 1 failed
+break ui late-prep exit 1 signals-ui [BREAK=late-prep]: 64 passed, 2 failed
+DONE

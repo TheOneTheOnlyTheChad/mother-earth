@@ -267,7 +267,7 @@ function onPointer(ev) { const b = $('gw-svg').getBoundingClientRect(), g = S.g,
 function note(msg) { const k = S.clip; $('gw-pmsg').textContent = msg || `${CLIP[k][2]}: ${CLIP[k][3]}. 4 s around the merger; detector strain rendered as sound, not a recording.`; }
 function pauseOthers(mine) { for (const a of document.querySelectorAll('audio')) if (a !== mine && !a.paused) { try { a.pause(); } catch (e) { /* ignore */ } } }
 document.addEventListener('play', ev => { for (const k in S.el) { const a = S.el[k]; if (ev.target !== a && !a.paused) { a.pause(); note('Paused because another recording started.'); } } }, true);
-function start(k) { const a = S.el[k]; if (document.hidden || S.paused) return note('Loaded. Press Play to listen.'); pauseOthers(a); a.volume = +$('gw-vol').value; a.currentTime = 0; $('gw-stop').disabled = false;
+function start(k) { const a = S.el[k]; if (S.paused) return note('Loaded. Press Play to listen.'); if (document.hidden) return note('Loaded. Press Play to listen.'); pauseOthers(a); a.volume = +$('gw-vol').value; a.currentTime = 0; $('gw-stop').disabled = false;
   const p = a.play(); note(`Playing: ${CLIP[k][2]} (${CLIP[k][3]}).`); if (p && p.catch) p.catch(e => note(`Loaded. The browser needs another press (${e && e.name || 'blocked'}): press Play again.`)); }
 function play() {
   if (S.state !== 'ready' || S.paused) return; const k = S.clip;
@@ -317,7 +317,7 @@ function pause() {
     btn.hidden = false; btn.disabled = false; btn.textContent = LABEL;
     status.textContent = 'Stopped when you left this subject. Nothing was loaded; open it again to load.'; return; }
   if (S.state !== 'ready') return;
-  if (S.job) { cancelJob(); note('Stopped loading the sound when you left this subject. Press Play to load it.'); }
+  if (S.job) { cancelJob(); note(`Stopped loading the sound when you left this subject. Press Play to load it.`); }
   for (const k in S.el) if (!S.el[k].paused) { S.el[k].pause(); note('Paused because you left this subject. Press Play to continue.'); }
   let g = false; for (const d in S.gc) { clearTimeout(S.gc[d].tm); S.gc[d].ctl.abort(); delete S.gc[d]; S.gs[d] = 'failed:cancelled'; g = true; }
   if (g) { try { drawSpec(); } catch (e) { /* the retry stays offered */ } }

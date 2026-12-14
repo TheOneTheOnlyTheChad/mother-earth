@@ -1,0 +1,71 @@
+{
+ "mode": "proof",
+ "base": "http://127.0.0.1:8899",
+ "when": "2026-12-14T09:25:12.388Z",
+ "tests": {
+  "T12_pagehide_bfcache": {
+   "checks": [
+    {
+     "name": "returned to the subject left, nothing playing, Open usable",
+     "ok": true,
+     "detail": {
+      "persisted": "false",
+      "active": "sound",
+      "s": "no module",
+      "playing": false,
+      "btn": true,
+      "st": "Not loaded. Nothing is fetched and nothing plays until you ask.",
+      "plays": 0
+     }
+    },
+    {
+     "name": "runner self-test: forced failing check (FORCE_FAIL)",
+     "ok": false
+    },
+    {
+     "name": "no unexpected page errors",
+     "ok": true,
+     "detail": {
+      "blockedExternal": [
+       "https://fonts.googleapis.com/css2",
+       "https://mother-earth.chadoberholzer.workers.dev/cells/usgs",
+       "https://mother-earth.chadoberholzer.workers.dev/",
+       "https://mother-earth.chadoberholzer.workers.dev/cells/firms",
+       "https://mother-earth.chadoberholzer.workers.dev/cells/ships",
+       "https://mother-earth.chadoberholzer.workers.dev/cells/forest",
+       "https://mother-earth.chadoberholzer.workers.dev/cells/swpc",
+       "https://mother-earth.chadoberholzer.workers.dev/cells/co2",
+       "https://mother-earth.chadoberholzer.workers.dev/cells/seaice"
+      ],
+      "cancelledByPage": [],
+      "resourceLines": 8
+     }
+    }
+   ],
+   "bfcache": "not restored from bfcache (fresh load)",
+   "errors": [],
+   "expectedErrors": {
+    "blockedExternal": [
+     "https://fonts.googleapis.com/css2",
+     "https://mother-earth.chadoberholzer.workers.dev/cells/usgs",
+     "https://mother-earth.chadoberholzer.workers.dev/",
+     "https://mother-earth.chadoberholzer.workers.dev/cells/firms",
+     "https://mother-earth.chadoberholzer.workers.dev/cells/ships",
+     "https://mother-earth.chadoberholzer.workers.dev/cells/forest",
+     "https://mother-earth.chadoberholzer.workers.dev/cells/swpc",
+     "https://mother-earth.chadoberholzer.workers.dev/cells/co2",
+     "https://mother-earth.chadoberholzer.workers.dev/cells/seaice"
+    ],
+    "cancelledByPage": [],
+    "resourceLines": 8
+   },
+   "pass": false,
+   "ms": 5376
+  }
+ },
+ "pending": {
+  "T6_animals_6x": "outside Stage 2.a (§5 not adapted) — pending",
+  "T7_c5_c6_close_vs_hide": "outside Stage 2.a (C5/C6 not adapted) — pending"
+ },
+ "result": "FAIL"
+}

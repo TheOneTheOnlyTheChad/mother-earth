@@ -1,0 +1,3 @@
+BREAK applied (pattern found): timer-only
+FAIL 7c synchronous work running past the deadline is caught by the clock check before commit [{"st":"ready","why":"","hidden":false,"rows":46,"status":"Loaded: 335 half-hourly records and one missing half-hour, 18–25 October 2026 (UTC).","btn":"Show the observation (one file, about 80 KB)","btnHidden":true,"btnOff":true,"read":"Significant wave height, Hm0 Computed4.9 m (computed by Mother 
+signals-ui [BREAK=timer-only]: 65 passed, 1 failed

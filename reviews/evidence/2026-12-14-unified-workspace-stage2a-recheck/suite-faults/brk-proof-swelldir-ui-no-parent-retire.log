@@ -1,0 +1,7 @@
+BREAK applied: no-parent-retire
+measured: {"data":192506,"module":15696,"first":208202,"sjs":2792,"html":13288} targets: {"data":215000,"module":16000,"first":229000,"sjs":1500,"html":3500}
+FAIL 0f signals.js integration delta within 1,500 B 2792
+information: this tree's signals.html growth over 74c07b5 13288 B
+FAIL 0i signals.js with the bridge and repair taken out is byte-identical to the released file 
+FAIL T10b §3 failure retires a ready child and clears it 
+signals-swelldir-ui: 79 passed, 3 failed (BREAK no-parent-retire)

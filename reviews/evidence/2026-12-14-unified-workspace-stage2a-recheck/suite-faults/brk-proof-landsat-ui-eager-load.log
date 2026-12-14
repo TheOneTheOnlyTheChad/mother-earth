@@ -1,0 +1,5 @@
+BREAK applied: eager-load
+FAIL 1c first open fetched exactly the four files ["aerosol-high-60m.png","reasons-60m.png","natural-60m.webp","places.json","aerosol-high-60m.png","reasons-60m.png","natural-60m.webp","places.json"]
+measured: module 26472 B; first open 280633 B (natural-60m.webp 220860, reasons-60m.png 8234, aerosol-high-60m.png 20578, places.json 4489)
+FAIL 11b module released after leaving is not opened {"s":{"st":"ready","btn":true,"txt":"Loaded: one Landsat 9 overpass of Cape Town, 25 November 2025, in four views, with values at eight places."},"a":["aerosol-high-60m.png","reasons-60m.png","natural-60m.webp","places.json"]}
+BREAK eager-load: 93 passed, 2 failed

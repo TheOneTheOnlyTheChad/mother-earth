@@ -1,0 +1,48 @@
+{
+ "base": "b0b73a45189200443c05043da76a31bc73201c15",
+ "note": "diffs as submitted for GPT review of the Stage 2.a proof; any change to them needs review",
+ "files": {
+  "signals.html": {
+   "sha256": "ab948d08e39a48a04c216a2ddd72a9a6b2242a77a0625a83c74d7d865cb1e919",
+   "hunks": 14,
+   "added": 32,
+   "removed": 18
+  },
+  "signals.js": {
+   "sha256": "f6cf143cb7ca3ac55283c15c527c533f474e7b8bdd702d660aa896d46fd3bd91",
+   "hunks": 4,
+   "added": 14,
+   "removed": 3
+  },
+  "signals-sound.js": {
+   "sha256": "da227d09fa0b50b56b0fe0595856743eaeac36c44cedb0c157b358fa696ca53f",
+   "hunks": 8,
+   "added": 30,
+   "removed": 9
+  },
+  "signals-soundscape.js": {
+   "sha256": "3f6fbbe365142be72f9a1249c218fbb66890327c150c579e90db0a7d4f5ea1d4",
+   "hunks": 3,
+   "added": 5,
+   "removed": 3
+  },
+  "signals-landsat.js": {
+   "sha256": "e1c836ca313fa97b115b86065fd32457562f97a0a6d09e8df6316e7c830ce3fa",
+   "hunks": 5,
+   "added": 24,
+   "removed": 6
+  },
+  "signals-s2pair.js": {
+   "sha256": "fd58c3b5f311f5326aea5bd0a5ca2fd55661a81d75997e5b496d682aa0a0f52b",
+   "hunks": 2,
+   "added": 14,
+   "removed": 3
+  },
+  "signals-gw.js": {
+   "sha256": "0bd892f296fed199a11cd6741f3738868b120e10e05138449be4997465b46a98",
+   "hunks": 10,
+   "added": 36,
+   "removed": 11
+  }
+ }
+}
