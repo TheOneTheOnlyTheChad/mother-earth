@@ -10,10 +10,11 @@
  *  G. the REAL map on the rendered globe: a fiducial put by the path's own conversion lands on each named feature within 1°
  * Run: (python3 -m http.server 8899 --bind 127.0.0.1 &) ; node --no-warnings phase1/moon-lro-path.test.cjs
  *  H. keyboard focus survives a camera move and a time change (GPT review of 2836c6f, finding 1)
- * BREAK=lngsign|lng180|latflip|alt0|nowindow|stale|nosha|keepold|rebuild|dragfocus|nodrag must each fail. */
+ * BREAK=lngsign|lng180|latflip|alt0|nowindow|stale|nosha|keepold|rebuild|dragfocus|nodrag|markeroff|markeralt0|markershift must each fail. */
 const { chromium } = require('playwright');
 // Unified Workspace: coordinates taken after scrolling/focus; element-relative captures (GPT 2.b review, option b)
 const U = require('./uw/proof/uw-adapter.cjs');
+const PNGL = require('/home/claude/spike/node_modules/pngjs').PNG;   // element-space limb probe
 const fs = require('fs'); const path = require('path'); const crypto = require('crypto');
 const BASE = process.argv[2] || 'http://127.0.0.1:8899', HUB = 'https://mother-earth.chadoberholzer.workers.dev', BREAK = process.env.BREAK || '';
 const ROOT = path.join(__dirname, '..');
@@ -29,6 +30,9 @@ const BREAKS = {
   stale: ["document.addEventListener('me:craft-select', ev => { ov.sel = ev.detail; if (ov.on) drawOverlay(); });", "document.addEventListener('me:craft-select', ev => { if (!ov.sel) ov.sel = ev.detail; if (ov.on) drawOverlay(); });"],
   nosha: ["      if (h !== LRO.sha) return 'the file failed its integrity check';\n", ''],
   dragfocus: ["\n  el.addEventListener('mousedown', e => e.preventDefault());", ''],
+  markeroff: ["globe.labelsData([{ lat: m.lat, lng: m.lng, alt: m.alt }])", "globe.labelsData([])"],   // UW: the marker is not drawn
+  markeralt0: ["globe.labelsData([{ lat: m.lat, lng: m.lng, alt: m.alt }])", "globe.labelsData([{ lat: m.lat, lng: m.lng, alt: 0.002 }])"],   // UW: marker on the surface, not at its altitude
+  markershift: ["globe.labelsData([{ lat: m.lat, lng: m.lng, alt: m.alt }])", "globe.labelsData([{ lat: m.lat, lng: m.lng + 2, alt: m.alt }])"],   // UW: marker 2° east of its sample
   nodrag: ["c.autoRotate = false; c.enablePan = false;", "c.autoRotate = false; c.enablePan = false; c.enableRotate = false;"],   // UW recheck: a real drag no longer turns the globe
   rebuild: ["if (mode === m && m !== 'msg') return false;", ''],
   keepold: ["      clearOverlay();\n      lread.innerHTML = 'No dated position", "      lread.innerHTML = 'No dated position"],
@@ -193,7 +197,26 @@ const MARKS = [['Tycho', -43.30, -11.22], ['Mare Crisium', 16.18, 59.10], ['Mare
     ok('limb pose: the camera ray to the marker misses the sphere (closest approach > radius 100)', geo.miss > 100.5, geo);
     ok('limb pose: the marker lies outside the true limb (angle from the axis > asin(R/D))', geo.ang_deg > geo.limb_deg + 0.3, geo);
     s = await screenOf(p, m.lat, m.lng, m.alt);
-    ok('limb view: the marker is drawn there', yellow(await px(p, s.x, s.y)), await px(p, s.x, s.y));
+    // limb view: the marker is drawn there — element-space probe (GPT 2.b recheck). The old single viewport pixel depended on the page's
+    // sub-pixel position; its failures stay in the receipt history. Found while building this: in the limb pose the label (dot and text)
+    // lies in the tangent plane at the marker and is seen EDGE-ON (its projected outline has zero height), so no pixel test can see the
+    // dot there; what the old pixel actually found was the drawn path over the limb. The probe therefore checks the drawn flight path at
+    // the marker's catalogue samples where they lie beyond the true limb, at predetermined points: catalogue samples i−6…i+6 (meLL),
+    // projected with the globe's own conversion; kept only if the camera ray to that point misses the sphere (same test as the rows
+    // above). Mapping: element capture of #mg-globe; CSS point (x, y) from the element's top-left -> image pixel (floor(x·dpr), floor(y·dpr)),
+    // dpr = image width / element CSS width; the point's footprint is that pixel and its 8 neighbours (a 1-px line). Pass: ≥ 75 % of
+    // the points have marker colour in their footprint. The marker itself is checked by geometry rows (one marker, at its altitude and
+    // place), the facing-pose pixel row and the occlusion rows; those are unchanged.
+    { const pts = []; for (let k = -6; k <= 6; k++) { const q = meLL(720 + k); pts.push([q.lat, q.lng, q.alt]); }
+      const fp = await p.evaluate(P => { const g = MoonGlobe.globe(), c = g.camera().position, el = document.getElementById('mg-globe'), out = [];
+        for (const [la, ln, al] of P) { const q = g.getCoords(la, ln, al), d = { x: q.x - c.x, y: q.y - c.y, z: q.z - c.z }, dl2 = d.x * d.x + d.y * d.y + d.z * d.z;
+          const t = Math.max(0, Math.min(1, -(c.x * d.x + c.y * d.y + c.z * d.z) / dl2)), miss = Math.hypot(c.x + t * d.x, c.y + t * d.y, c.z + t * d.z);
+          if (miss > 100.5) { const sc = g.getScreenCoords(la, ln, al); out.push([sc.x, sc.y]); } }
+        return { pts: out, w: el.getBoundingClientRect().width }; }, pts);
+      const img = PNGL.sync.read(await p.locator('#mg-globe').screenshot()), dpr = img.width / fp.w;
+      const col = (ix, iy) => { if (ix < 0 || iy < 0 || ix >= img.width || iy >= img.height) return false; const k = 4 * (iy * img.width + ix); return yellow([img.data[k], img.data[k + 1], img.data[k + 2]]); };
+      let hit = 0; const per = fp.pts.map(([x, y]) => { const ix = Math.floor(x * dpr), iy = Math.floor(y * dpr); let h = false; for (let dy = -1; dy <= 1 && !h; dy++) for (let dx = -1; dx <= 1 && !h; dx++) h = col(ix + dx, iy + dy); if (h) hit++; return [Math.round(x * 10) / 10, Math.round(y * 10) / 10, h ? 1 : 0]; });
+      ok('limb view: the marker is drawn there (element space: the flight path at the marker’s catalogue samples beyond the limb, ≥ 75 % of predetermined points)', fp.pts.length >= 5 && hit / fp.pts.length >= 0.75, { points: fp.pts.length, hit, dpr, per }); }
     ok('limb view: the words do not say behind', !/behind the Moon/.test(await text(p)), await text(p));
     await p.locator('#mg-globe').screenshot({ path: '/tmp/lro-limb.png' });   // element capture (was a viewport clip)
     await ctx.close(); }

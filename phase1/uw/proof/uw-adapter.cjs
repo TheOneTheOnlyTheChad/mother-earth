@@ -12,8 +12,12 @@
 'use strict';
 // the proof host is loaded by an inline gate as an async script, so wait for it when its tag is present (an SRI failure => 'released' layout,
 // which the suites then test as such; the proof banner/host absence is itself caught by the preservation checks)
-const mode = async p => { await p.waitForFunction(() => !!window.__uwMoon || !document.querySelector('script[src*="uw-moon.js"]'), null, { timeout: 15000 }).catch(() => {});
-  return p.evaluate(() => (window.__uwMoon ? 'proof' : 'released')); };
+// GPT 2.b recheck: a host-load timeout must not silently become 'released'. When the run states its expected layout (UW_EXPECT),
+// a different result fails the suite at once (exit 3); without UW_EXPECT the detected mode is only reported.
+const mode = async p => { await p.waitForFunction(() => !!window.__uwMoon || !!window.__uwAnimals || !document.querySelector('script[src*="uw-moon.js"],script[src*="uw-animals.js"]'), null, { timeout: 15000 }).catch(() => {});
+  const m = await p.evaluate(() => (window.__uwMoon || window.__uwAnimals ? 'proof' : 'released'));
+  if (process.env.UW_EXPECT && m !== process.env.UW_EXPECT) { console.log(`FAIL  UW_EXPECT=${process.env.UW_EXPECT} but the page runs the ${m} layout (proof host absent or unexpected)`); process.exit(3); }
+  return m; };
 const inClosedChooser = (p, sel) => p.evaluate(s => { const e = document.querySelector(s), d = document.getElementById('uwm-choose');
   return !!(e && d && d.contains(e) && !(d.open && d.checkVisibility())); }, sel);
 async function press(p, sel, o = {}) {
