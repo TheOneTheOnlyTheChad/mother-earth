@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 14 Dec 2026
 
+## 14 Dec, 05:45 SAST (clock reading) — C6 close-out addendum (records only)
+- **Mirror:** synced preserve-first from `7c155719` to `897ad329` (147 added, 15 updated, 0 local edits, 162/162 verified).
+- **Project:** replaced from Git; 8 documents; knowledge 83,351 → 89,481.
+- **Container:** explicit inventory of 54 paths (4,831 files, 191,174,741 B) removed; `/tmp/code-sign` unchanged.
+- **Pages:** #1431 (`897ad329`) succeeded.
+- **Record:** `reviews/2026-12-14-signals-closeout-c6.md`.
+
 ## 14 Dec, 05:40 SAST (clock reading) — **SIGNALS C6 closed out** (records only)
 - **Chad (14 Dec):** "go ahead with the four cleanup steps and the full thread close-out, following `THREAD-CLOSEOUT-TEMPLATE.md` v1.3."
 - GPT checked the saved Chrome receipt (full hash match; 192/192), so the verification hold is cleared.

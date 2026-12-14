@@ -1,0 +1,66 @@
+C6 close-out cleanup measurements, 14 Dec 2026 (SAST from TZ=Africa/Johannesburg clock)
+
+1. Mac delete capability: probes refused at session start; one batched grant (Documents/Mother Earth, Downloads) ~05:33 SAST; probes written and removed OK 05:33:34.
+
+2. Cloud working copies (claude-science cache /root/claude-science-work/claude-042486f3/.cache/), removed 03:34:35 UTC: 29 files, 5,573,064 B (c6-inputs/ 25 files; c6-06-response.xml; c6-controls.json; c6-method-evidence.json; c6-real-result.json). Preserved first: Mac originals 16/16 and repairs 10/10 by SHA256SUMS; assemblies f005fd67…, 07b74e73…; assembly-report 93ba25cc…; fetch-state 0f7182d9…; repair-state 451633d1…; paper 591af45f…; method-evidence and real-result equal Git; c6-controls.json (9,012 B, 9a27ef16…) copied to Mac _review/_retained-signals-2026-12-14-c6/cloud-cache/ and hash-checked.
+
+3. Mac review packets (ten C6 packets, 152 files, 2,319,243 B): 133 Git-identical files (2,239,721 B) re-hashed against 9,161 blobs reachable from main and removed (GIT-IDENTICAL-REMOVED.tsv); 19 unique files (79,522 B) moved to _review/_retained-signals-2026-12-14-c6/ and re-hashed 19/19 (RETAINED-LOG.txt). Packet directories removed. _to_delete and Trash untouched. Downloads: 83 entries, no C6 files, 0 removed.
+
+4. Branches: see containment.txt. 3 deleted, 12 remain.
+
+5. Container scratch, explicit inventory (path<TAB>files<TAB>bytes), all removed; /tmp/code-sign listing identical before and after; no server on 8899/8895 running; clone, spike and c6-obspy env kept; uploads/60c3be57-attachment.txt kept (Chad's attachment):
+/tmp/c6x	4564	178534084
+/tmp/rz	13	1235202
+/tmp/logs	53	33408
+/tmp/x	1	3810
+/tmp/b.txt	1	3763
+/tmp/st.txt	1	3868
+/tmp/st2.txt	1	5260
+/tmp/c6st.txt	1	3794
+/tmp/before.sha	1	2788
+/tmp/staged.sha	1	3165
+/tmp/srv.log	1	24334
+/tmp/srv95.log	1	228413
+/tmp/breaks.sh	1	729
+/tmp/runall.sh	1	1003
+/tmp/runbatch.sh	1	485
+/tmp/shot.cjs	1	1198
+/tmp/shotp.cjs	1	740
+/tmp/c6-a.png	1	195553
+/tmp/c6-b.png	1	273463
+/tmp/c6-log.png	1	109012
+/tmp/c6-p1.png	1	204550
+/tmp/c6-phone.png	1	119808
+/tmp/c6-chrome-receipt.json	1	40649
+/tmp/c6-live-partial.json	1	2235
+/tmp/c6-review-classified.tsv	1	31116
+/tmp/c6schumann.txt	1	453
+/tmp/c6text.json	1	2356
+/tmp/containment.txt	1	394
+/tmp/branches-before.txt	1	893
+/tmp/branches-after.txt	1	717
+/mnt/user-data/outputs/BOUNDARY-REPAIR-PREP.md	1	7173
+/mnt/user-data/outputs/BOUNDARY-REPAIR-R2.md	1	5420
+/mnt/user-data/outputs/C6-ACQUISITION-RESULT.md	1	4469
+/mnt/user-data/outputs/REPAIR-AND-ASSEMBLY-RESULT.md	1	5013
+/mnt/user-data/outputs/c6-preview-desktop.png	1	201323
+/mnt/user-data/outputs/c6keep	2	40128
+/mnt/user-data/outputs/c6pv	72	693432
+/mnt/user-data/outputs/c6pv.zip	1	270180
+/mnt/user-data/outputs/c6rc	22	680639
+/mnt/user-data/outputs/c6rc.zip	1	315821
+/mnt/user-data/outputs/c6rel	8	430602
+/mnt/user-data/outputs/c6rel2	3	53177
+/mnt/user-data/outputs/c6spec	2	58880
+/mnt/user-data/outputs/pk	2	9331
+/mnt/user-data/outputs/signals-c6-assessment-r1.tar	1	61440
+/mnt/user-data/outputs/signals-c6-assessment-r2.tar	1	143360
+/mnt/user-data/outputs/signals-c6-boundary-r1.tar	1	71680
+/mnt/user-data/outputs/signals-c6-boundary-r2.tar	1	81920
+/mnt/user-data/outputs/signals-c6-downloader-r1.tar	1	51200
+/mnt/user-data/outputs/signals-c6-downloader-r2.tar	1	51200
+/mnt/user-data/outputs/signals-c6-processing-r1.tar	1	112640
+/mnt/user-data/outputs/signals-c6-real-run.tar	1	40960
+/mnt/user-data/uploads/ChatGPT--Mother Earth	22	1197213
+/mnt/user-data/uploads/Documents--Mother Earth	26	5520297
+TOTAL 4,831 files, 191,174,741 B
