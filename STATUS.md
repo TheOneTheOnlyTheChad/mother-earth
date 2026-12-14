@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 14 Dec 2026
 
+## 14 Dec, 07:55 SAST (clock reading) — **Unified Workspace: Checkpoints 1 and 2 on the proposal branch** (records only on main)
+- **Chad (14 Dec):** "continue Checkpoint 2 while incorporating GPT's Checkpoint 1 findings … No implementation or functional preview build yet." Decisions supported by Chad: visible Sources, subject history without audio restart, sans for prose, Overview on an unaddressed Signals visit, one Sources document, keep Back to Earth, no new remembered presets; phone credit disclosure conditional; Sky page mode provisional.
+- Branch `unified-workspace-proposal`: Checkpoint 1 `d5065941` (GPT review REVISE, direction PASS, filed unchanged `a71099b4…c428`); **Checkpoint 2 `9ed3f897`** for GPT's review: R1–R4 resolved, lifecycle/state policies, risk map, maintenance inventory, live read-only measurements, budgets, implementation order, acceptance tasks, device matrix. Docs and mockups only; 0 served paths.
+- Programme record: `docs/concepts/unified-workspace/UW-PROPOSAL-CHECKPOINT-2.md` §13 (on the branch).
+- Raise only: NOAA XRS recheck on or after 18 Dec; ATAP after 15 Jan 2027.
+
 ## 14 Dec, 06:48 SAST (clock reading) — **Unified Workspace & Usability selected; SIGNALS paused, remainder tracked** (records only)
 - **Chad (14 Dec), verbatim opening:** "Bro, change of direction: Unified Workspace & Usability is now the next programme. Pause C7 radar and the remaining SIGNALS additions/source searches, keeping every status, blocker and optional/deferred item tracked. SIGNALS is not being declared complete; its released capabilities remain part of the redesign." Full text in the record.
 - **Filed unchanged, hashes checked:** spec rev 3 (`563c8aef…819c`, 59,586 B) and rev 2 (`34ae8b3c…2bc4`, 47,285 B) under `docs/concepts/`; GPT's direction message (`d83a43c3…29ee`). Rev 1 and the original UX review not located (asked).
