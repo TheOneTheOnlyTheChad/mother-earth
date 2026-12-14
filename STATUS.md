@@ -4,6 +4,16 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 14 Dec 2026
 
+## 14 Dec, 05:40 SAST (clock reading) — **SIGNALS C6 closed out** (records only)
+- **Chad (14 Dec):** "go ahead with the four cleanup steps and the full thread close-out, following `THREAD-CLOSEOUT-TEMPLATE.md` v1.3."
+- GPT checked the saved Chrome receipt (full hash match; 192/192), so the verification hold is cleared.
+- **Delete:** one batched grant (Mother Earth and Downloads) at 05:33; probes passed.
+- **Cloud copies:** the C6 cloud working copies were removed (29 files, 5,573,064 B). Mac originals were verified first (16/16, 10/10, assemblies and journals by hash). The one cloud-only file was retained on the Mac.
+- **Review packets** (152 files, 2,319,243 B): 133 Git-identical copies removed (2,239,721 B); 19 unique files retained, with a log, in `_review/_retained-signals-2026-12-14-c6/`.
+- **Branches:** the three C6 branches were re-proven contained, then deleted in the GitHub branches page at 05:36 (the proxy refuses push and API deletes). 12 branches remain (O3, O8, O9).
+- **Current state reconciled:** plan rev 2.04 (§1, in-force pins, §C6 heading, §3, §9); checklist rev 201; START-HERE; HANDOVER; PROJECT-INDEX.
+- **Next:** handover `reviews/2026-12-14-signals-handover-c6-to-next.md`; C7 radar (Sentinel-1) docs-only assessment prepared, not started.
+
 ## 14 Dec, 05:30 SAST (clock reading) — **SIGNALS C6 verified: 192/192 in Chrome; close-out prepared** (records only)
 - **Chad (14 Dec):** "Please retry the unchanged pinned verifier in foreground Chrome and save its complete receipt. Cleanup stays held until that browser run passes. Then file GPT’s review unchanged, update the release records and prepare close-out. Preserve the earlier failed runs as history."
 - GPT's post-merge check filed unchanged (`cb07c18c…6d24`; zip `8c530c73…c1d6`): PASS, 192/192 direct-network.

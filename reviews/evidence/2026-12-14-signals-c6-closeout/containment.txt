@@ -1,0 +1,36 @@
+Containment check 2026-12-14T03:35:32Z, main 77e866e697d80fc775537b1e730acbd9776cc7b8
+signals-c6-assessment 7f74e26804aef1177c0499323222da0a0670818d ancestor-of-main=yes commits-outside-main=0
+signals-c6-build 726362a3c90bad77545b0e017ab30ab13cc39004 ancestor-of-main=yes commits-outside-main=0
+signals-c6-rc 0767ffc55f4c751590d4482a133302a15d2f71c2 ancestor-of-main=yes commits-outside-main=0
+
+Remote branches before (git ls-remote):
+3760549f406b7cd1ca0c19b5821894aeca733049	animals-prep
+3608a5c69bc9b99eabbf43d4883a637422b220aa	cape-town-public-proposal
+8012a0fb778511539a25caa209a838afdf8ac5a4	cape-town-station-rc
+94576229cddb7202553f997cea443e243bfa22f7	earth-from-space-fixtures-rc
+e9242a4aa8810f5947a6c20b13dad8b1851ccdd6	earth-from-space-rc
+77e866e697d80fc775537b1e730acbd9776cc7b8	main
+c20defa86e18829235bc75bf48f76a160ddde8ae	signals-c1-assessment
+b12010899abaf378419b09208383131698fd78d6	signals-c1-build
+45bc9f0a952d6aee71670a0a3dd5f1fd03880c25	signals-c13-assessment
+4ede7af4c92af3d28ae3f46fcaed9ee71a9628f2	signals-c13-ui
+7f74e26804aef1177c0499323222da0a0670818d	signals-c6-assessment
+726362a3c90bad77545b0e017ab30ab13cc39004	signals-c6-build
+0767ffc55f4c751590d4482a133302a15d2f71c2	signals-c6-rc
+951153898be1c59b8dea4d6937218604aa898d24	sun-isois-proto
+2b20b0ae532199f4964e11be61eaba58dc1c5537	widths-preview-rc
+
+Deleted 14 Dec 05:36 SAST in the GitHub branches page (built-in browser pane); git push --delete and gh api DELETE both refused by the proxy (HTTP 403).
+Remote branches after:
+3760549f406b7cd1ca0c19b5821894aeca733049	animals-prep
+3608a5c69bc9b99eabbf43d4883a637422b220aa	cape-town-public-proposal
+8012a0fb778511539a25caa209a838afdf8ac5a4	cape-town-station-rc
+94576229cddb7202553f997cea443e243bfa22f7	earth-from-space-fixtures-rc
+e9242a4aa8810f5947a6c20b13dad8b1851ccdd6	earth-from-space-rc
+77e866e697d80fc775537b1e730acbd9776cc7b8	main
+c20defa86e18829235bc75bf48f76a160ddde8ae	signals-c1-assessment
+b12010899abaf378419b09208383131698fd78d6	signals-c1-build
+45bc9f0a952d6aee71670a0a3dd5f1fd03880c25	signals-c13-assessment
+4ede7af4c92af3d28ae3f46fcaed9ee71a9628f2	signals-c13-ui
+951153898be1c59b8dea4d6937218604aa898d24	sun-isois-proto
+2b20b0ae532199f4964e11be61eaba58dc1c5537	widths-preview-rc
