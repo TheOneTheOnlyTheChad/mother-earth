@@ -1,7 +1,8 @@
 /* Mother Earth · Unified Workspace Stage 2.b internal proof — Moon page layout (proof mode only: body.uw-moon).
    The globe keeps its released size at every width (moonglobe.js sizes it once and on window resize only). */
 body.craft.uw-moon .uwm-banner{max-width:860px;margin:8px auto;padding:8px 12px;border:1px dashed var(--accent);font-size:14px}
-body.craft.uw-moon .uwm-bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:0;margin:8px 0 14px;background:var(--bg,#0b0f16);border:1px solid var(--line)}
+/* not sticky: a sticky bar slides over the top of the globe when the page is scrolled to it (found by moon-lit A7) */
+body.craft.uw-moon .uwm-bar{position:relative;display:flex;flex-wrap:wrap;gap:0;margin:8px 0 14px;background:var(--bg,#0b0f16);border:1px solid var(--line)}
 body.craft.uw-moon .uwm-bar button{min-height:44px;padding:0 16px;background:transparent;color:var(--fg);border:0;border-right:1px solid var(--line);font:600 14px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
 body.craft.uw-moon .uwm-bar button[aria-current]{color:var(--accent);background:rgba(255,179,71,.12)}
 body.craft.uw-moon .uwm-bar button:focus-visible,body.craft.uw-moon .uwm-pick:focus-visible,body.craft.uw-moon .uwm-choose button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -34,8 +35,8 @@ body.craft.uw-moon #moon-globe>.uwm-sites{order:9}body.craft.uw-moon #moon-globe
 @media (max-width:767px){body.craft.uw-moon .uwm-pick{display:block}
  /* phones: the section bar stays one row (scrolls sideways if the text is enlarged) so the globe is not pushed further down */
  body.craft.uw-moon .uwm-bar{flex-wrap:nowrap;overflow-x:auto;margin:6px 0 10px}body.craft.uw-moon .uwm-bar button{flex:1 0 auto;padding:0 10px;font-size:13px;letter-spacing:.03em}}
-/* 768–1279 px: the globe stays first as on the released page; its legends and readings (with their links, e.g. LRO's “change the time”) sit right under it, then turn and zoom, the in-place chooser, tools, sites */
-@media (min-width:768px) and (max-width:1279px){body.craft.uw-moon #mg-globe{order:4}body.craft.uw-moon #mg-read{order:5}body.craft.uw-moon #moon-globe>.uwm-inspect{order:6}body.craft.uw-moon .uwm-cam{order:7}body.craft.uw-moon .uwm-choose{order:8}body.craft.uw-moon .uwm-tools{order:9}body.craft.uw-moon #moon-globe>.uwm-sites{order:10}}
+/* 768–1279 px: the globe stays first as on the released page; then its centre reading, turn and zoom, the in-place chooser, tools and sites, and only then the legends and readings — a reading that appears when a control is pressed must never push that control away (found by moon-lit A7) */
+@media (min-width:768px) and (max-width:1279px){body.craft.uw-moon #mg-globe{order:4}body.craft.uw-moon #mg-read{order:5}body.craft.uw-moon .uwm-cam{order:6}body.craft.uw-moon .uwm-choose{order:7}body.craft.uw-moon .uwm-tools{order:8}body.craft.uw-moon #moon-globe>.uwm-sites{order:9}body.craft.uw-moon #moon-globe>.uwm-inspect{order:10}}
 /* three columns from 1280 px: Choose | globe | Inspect (the globe column is exactly the released 560 px) */
 @media (min-width:1280px){
   body.craft.uw-moon .craftmain{max-width:1260px}
