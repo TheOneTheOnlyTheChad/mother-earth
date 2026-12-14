@@ -1,6 +1,6 @@
 {
- "when": "2026-12-14T11:21:03.100Z",
- "base": "http://127.0.0.1:8896",
+ "when": "2026-12-14T11:45:18.644Z",
+ "base": "http://127.0.0.1:8895",
  "url": "/moon.html?t=2026-06-10T12:00:00Z",
  "states": [
   "S0 opened (?t=2026-06-10T12:00:00Z)",
@@ -31,6 +31,7 @@
   {
    "key": "#craft-back",
    "id": "craft-back",
+   "anc": "",
    "tag": "a",
    "type": "",
    "role": "",
@@ -203,6 +204,7 @@
   {
    "key": "#mg-near",
    "id": "mg-near",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -375,6 +377,7 @@
   {
    "key": "#mg-far",
    "id": "mg-far",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -547,6 +550,7 @@
   {
    "key": "#mg-west",
    "id": "mg-west",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -719,6 +723,7 @@
   {
    "key": "#mg-east",
    "id": "mg-east",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -891,6 +896,7 @@
   {
    "key": "#mg-north",
    "id": "mg-north",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -1063,6 +1069,7 @@
   {
    "key": "#mg-south",
    "id": "mg-south",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -1235,6 +1242,7 @@
   {
    "key": "#mg-zin",
    "id": "mg-zin",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -1407,6 +1415,7 @@
   {
    "key": "#mg-zout",
    "id": "mg-zout",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -1579,6 +1588,7 @@
   {
    "key": "#mg-lro",
    "id": "mg-lro",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -1751,6 +1761,7 @@
   {
    "key": "#mg-lit",
    "id": "mg-lit",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -1923,6 +1934,7 @@
   {
    "key": "#mg-earth",
    "id": "mg-earth",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -2084,6 +2096,7 @@
   {
    "key": "#mg-height",
    "id": "mg-height",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -2256,6 +2269,7 @@
   {
    "key": "#mg-height-centre",
    "id": "mg-height-centre",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -2408,6 +2422,7 @@
   {
    "key": "#mg-temp",
    "id": "mg-temp",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -2580,6 +2595,7 @@
   {
    "key": "#mg-temp-centre",
    "id": "mg-temp-centre",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -2730,8 +2746,9 @@
    }
   },
   {
-   "key": "input[radio] “around local noon”",
+   "key": "input[radio] “around local noon” in #mg-temp-mode",
    "id": "",
+   "anc": "mg-temp-mode",
    "tag": "input",
    "type": "radio",
    "role": "",
@@ -2925,8 +2942,9 @@
    }
   },
   {
-   "key": "input[radio] “around local midnight”",
+   "key": "input[radio] “around local midnight” in #mg-temp-mode",
    "id": "",
+   "anc": "mg-temp-mode",
    "tag": "input",
    "type": "radio",
    "role": "",
@@ -3122,6 +3140,7 @@
   {
    "key": "#mg-lend",
    "id": "mg-lend",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -3294,6 +3313,7 @@
   {
    "key": "#mg-lend-pole",
    "id": "mg-lend-pole",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -3446,6 +3466,7 @@
   {
    "key": "#mg-lend-centre",
    "id": "mg-lend-centre",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -3598,6 +3619,7 @@
   {
    "key": "#mg-lamp",
    "id": "mg-lamp",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -3770,6 +3792,7 @@
   {
    "key": "#mg-lamp-pole",
    "id": "mg-lamp-pole",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -3922,6 +3945,7 @@
   {
    "key": "#mg-lamp-centre",
    "id": "mg-lamp-centre",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -4074,6 +4098,7 @@
   {
    "key": "#mg-minirf",
    "id": "mg-minirf",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -4246,6 +4271,7 @@
   {
    "key": "#mg-minirf-pole",
    "id": "mg-minirf-pole",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -4398,6 +4424,7 @@
   {
    "key": "#mg-minirf-centre",
    "id": "mg-minirf-centre",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -4548,8 +4575,9 @@
    }
   },
   {
-   "key": "a “Sources”",
+   "key": "a “Sources” in #mg-temp-leg",
    "id": "",
+   "anc": "mg-temp-leg",
    "tag": "a",
    "type": "",
    "role": "",
@@ -4560,127 +4588,31 @@
    "visible": false,
    "seen": [
     "S0",
-    "S0",
-    "S0",
-    "S0",
-    "S0",
-    "S1",
-    "S1",
-    "S1",
-    "S1",
     "S1",
     "S2",
-    "S2",
-    "S2",
-    "S2",
-    "S2",
-    "S3",
-    "S3",
-    "S3",
-    "S3",
     "S3",
     "S3b",
-    "S3b",
-    "S3b",
-    "S3b",
-    "S3b",
-    "S4",
-    "S4",
-    "S4",
-    "S4",
     "S4",
     "S4b",
-    "S4b",
-    "S4b",
-    "S4b",
-    "S4b",
-    "S5lend",
-    "S5lend",
-    "S5lend",
-    "S5lend",
     "S5lend",
     "S5lendr",
-    "S5lendr",
-    "S5lendr",
-    "S5lendr",
-    "S5lendr",
-    "S5lamp",
-    "S5lamp",
-    "S5lamp",
-    "S5lamp",
     "S5lamp",
     "S5lampr",
-    "S5lampr",
-    "S5lampr",
-    "S5lampr",
-    "S5lampr",
-    "S5minirf",
-    "S5minirf",
-    "S5minirf",
-    "S5minirf",
     "S5minirf",
     "S5minirfr",
-    "S5minirfr",
-    "S5minirfr",
-    "S5minirfr",
-    "S5minirfr",
-    "S6",
-    "S6",
-    "S6",
-    "S6",
     "S6",
     "S7",
-    "S7",
-    "S7",
-    "S7",
-    "S7",
-    "S7b",
-    "S7b",
-    "S7b",
-    "S7b",
     "S7b",
     "S7c",
-    "S7c",
-    "S7c",
-    "S7c",
-    "S7c",
-    "S8",
-    "S8",
-    "S8",
-    "S8",
     "S8",
     "S8b",
-    "S8b",
-    "S8b",
-    "S8b",
-    "S8b",
-    "S9",
-    "S9",
-    "S9",
-    "S9",
     "S9",
     "S10",
-    "S10",
-    "S10",
-    "S10",
-    "S10",
-    "S11",
-    "S11",
-    "S11",
-    "S11",
     "S11"
    ],
    "visibleIn": [
     "S4",
-    "S4b",
-    "S5lend",
-    "S5lendr",
-    "S5lamp",
-    "S5lampr",
-    "S5minirf",
-    "S5minirfr",
-    "S8",
-    "S8b"
+    "S4b"
    ],
    "states": {
     "S0": {
@@ -4711,12 +4643,12 @@
     "S4": {
      "disabled": false,
      "pressed": null,
-     "visible": false
+     "visible": true
     },
     "S4b": {
      "disabled": false,
      "pressed": null,
-     "visible": false
+     "visible": true
     },
     "S5lend": {
      "disabled": false,
@@ -4771,12 +4703,12 @@
     "S8": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S8b": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S9": {
      "disabled": false,
@@ -4796,8 +4728,315 @@
    }
   },
   {
-   "key": "a “Details”",
+   "key": "a “Sources” in #mg-lend-leg",
    "id": "",
+   "anc": "mg-lend-leg",
+   "tag": "a",
+   "type": "",
+   "role": "",
+   "name": "Sources",
+   "href": "#craft-sources",
+   "disabled": false,
+   "pressed": null,
+   "visible": false,
+   "seen": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S3b",
+    "S4",
+    "S4b",
+    "S5lend",
+    "S5lendr",
+    "S5lamp",
+    "S5lampr",
+    "S5minirf",
+    "S5minirfr",
+    "S6",
+    "S7",
+    "S7b",
+    "S7c",
+    "S8",
+    "S8b",
+    "S9",
+    "S10",
+    "S11"
+   ],
+   "visibleIn": [
+    "S5lend",
+    "S5lendr"
+   ],
+   "states": {
+    "S0": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S1": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S2": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S3": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S3b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S4": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S4b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5lend": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S5lendr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S5lamp": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5lampr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5minirf": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5minirfr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S6": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S7": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S7b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S7c": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S8": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S8b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S9": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S10": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S11": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    }
+   }
+  },
+  {
+   "key": "a “Sources” in #mg-lamp-leg",
+   "id": "",
+   "anc": "mg-lamp-leg",
+   "tag": "a",
+   "type": "",
+   "role": "",
+   "name": "Sources",
+   "href": "#craft-sources",
+   "disabled": false,
+   "pressed": null,
+   "visible": false,
+   "seen": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S3b",
+    "S4",
+    "S4b",
+    "S5lend",
+    "S5lendr",
+    "S5lamp",
+    "S5lampr",
+    "S5minirf",
+    "S5minirfr",
+    "S6",
+    "S7",
+    "S7b",
+    "S7c",
+    "S8",
+    "S8b",
+    "S9",
+    "S10",
+    "S11"
+   ],
+   "visibleIn": [
+    "S5lamp",
+    "S5lampr"
+   ],
+   "states": {
+    "S0": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S1": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S2": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S3": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S3b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S4": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S4b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5lend": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5lendr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5lamp": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S5lampr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S5minirf": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5minirfr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S6": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S7": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S7b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S7c": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S8": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S8b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S9": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S10": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S11": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    }
+   }
+  },
+  {
+   "key": "a “Details” in #mg-lamp-leg",
+   "id": "",
+   "anc": "mg-lamp-leg",
    "tag": "a",
    "type": "",
    "role": "",
@@ -4808,614 +5047,77 @@
    "visible": false,
    "seen": [
     "S0",
-    "S0",
-    "S0",
-    "S0",
-    "S0",
-    "S0",
-    "S0",
-    "S0",
-    "S0",
-    "S0",
-    "S0",
-    "S0",
-    "S0",
-    "S0",
-    "S0",
-    "S1",
-    "S1",
-    "S1",
-    "S1",
-    "S1",
-    "S1",
-    "S1",
-    "S1",
-    "S1",
-    "S1",
-    "S1",
-    "S1",
-    "S1",
-    "S1",
     "S1",
     "S2",
-    "S2",
-    "S2",
-    "S2",
-    "S2",
-    "S2",
-    "S2",
-    "S2",
-    "S2",
-    "S2",
-    "S2",
-    "S2",
-    "S2",
-    "S2",
-    "S2",
-    "S3",
-    "S3",
-    "S3",
-    "S3",
-    "S3",
-    "S3",
-    "S3",
-    "S3",
-    "S3",
-    "S3",
-    "S3",
-    "S3",
-    "S3",
-    "S3",
     "S3",
     "S3b",
-    "S3b",
-    "S3b",
-    "S3b",
-    "S3b",
-    "S3b",
-    "S3b",
-    "S3b",
-    "S3b",
-    "S3b",
-    "S3b",
-    "S3b",
-    "S3b",
-    "S3b",
-    "S3b",
-    "S4",
-    "S4",
-    "S4",
-    "S4",
-    "S4",
-    "S4",
-    "S4",
-    "S4",
-    "S4",
-    "S4",
-    "S4",
-    "S4",
-    "S4",
-    "S4",
     "S4",
     "S4b",
-    "S4b",
-    "S4b",
-    "S4b",
-    "S4b",
-    "S4b",
-    "S4b",
-    "S4b",
-    "S4b",
-    "S4b",
-    "S4b",
-    "S4b",
-    "S4b",
-    "S4b",
-    "S4b",
-    "S5lend",
-    "S5lend",
-    "S5lend",
-    "S5lend",
-    "S5lend",
-    "S5lend",
-    "S5lend",
-    "S5lend",
-    "S5lend",
-    "S5lend",
-    "S5lend",
-    "S5lend",
-    "S5lend",
-    "S5lend",
     "S5lend",
     "S5lendr",
-    "S5lendr",
-    "S5lendr",
-    "S5lendr",
-    "S5lendr",
-    "S5lendr",
-    "S5lendr",
-    "S5lendr",
-    "S5lendr",
-    "S5lendr",
-    "S5lendr",
-    "S5lendr",
-    "S5lendr",
-    "S5lendr",
-    "S5lendr",
-    "S5lamp",
-    "S5lamp",
-    "S5lamp",
-    "S5lamp",
-    "S5lamp",
-    "S5lamp",
-    "S5lamp",
-    "S5lamp",
-    "S5lamp",
-    "S5lamp",
-    "S5lamp",
-    "S5lamp",
-    "S5lamp",
-    "S5lamp",
     "S5lamp",
     "S5lampr",
-    "S5lampr",
-    "S5lampr",
-    "S5lampr",
-    "S5lampr",
-    "S5lampr",
-    "S5lampr",
-    "S5lampr",
-    "S5lampr",
-    "S5lampr",
-    "S5lampr",
-    "S5lampr",
-    "S5lampr",
-    "S5lampr",
-    "S5lampr",
-    "S5minirf",
-    "S5minirf",
-    "S5minirf",
-    "S5minirf",
-    "S5minirf",
-    "S5minirf",
-    "S5minirf",
-    "S5minirf",
-    "S5minirf",
-    "S5minirf",
-    "S5minirf",
-    "S5minirf",
-    "S5minirf",
-    "S5minirf",
     "S5minirf",
     "S5minirfr",
-    "S5minirfr",
-    "S5minirfr",
-    "S5minirfr",
-    "S5minirfr",
-    "S5minirfr",
-    "S5minirfr",
-    "S5minirfr",
-    "S5minirfr",
-    "S5minirfr",
-    "S5minirfr",
-    "S5minirfr",
-    "S5minirfr",
-    "S5minirfr",
-    "S5minirfr",
-    "S6",
-    "S6",
-    "S6",
-    "S6",
-    "S6",
-    "S6",
-    "S6",
-    "S6",
-    "S6",
-    "S6",
-    "S6",
-    "S6",
-    "S6",
-    "S6",
     "S6",
     "S7",
-    "S7",
-    "S7",
-    "S7",
-    "S7",
-    "S7",
-    "S7",
-    "S7",
-    "S7",
-    "S7",
-    "S7",
-    "S7",
-    "S7",
-    "S7",
-    "S7",
-    "S7b",
-    "S7b",
-    "S7b",
-    "S7b",
-    "S7b",
-    "S7b",
-    "S7b",
-    "S7b",
-    "S7b",
-    "S7b",
-    "S7b",
-    "S7b",
-    "S7b",
-    "S7b",
     "S7b",
     "S7c",
-    "S7c",
-    "S7c",
-    "S7c",
-    "S7c",
-    "S7c",
-    "S7c",
-    "S7c",
-    "S7c",
-    "S7c",
-    "S7c",
-    "S7c",
-    "S7c",
-    "S7c",
-    "S7c",
-    "S8",
-    "S8",
-    "S8",
-    "S8",
-    "S8",
-    "S8",
-    "S8",
-    "S8",
-    "S8",
-    "S8",
-    "S8",
-    "S8",
-    "S8",
-    "S8",
     "S8",
     "S8b",
-    "S8b",
-    "S8b",
-    "S8b",
-    "S8b",
-    "S8b",
-    "S8b",
-    "S8b",
-    "S8b",
-    "S8b",
-    "S8b",
-    "S8b",
-    "S8b",
-    "S8b",
-    "S8b",
-    "S9",
-    "S9",
-    "S9",
-    "S9",
-    "S9",
-    "S9",
-    "S9",
-    "S9",
-    "S9",
-    "S9",
-    "S9",
-    "S9",
-    "S9",
-    "S9",
     "S9",
     "S10",
-    "S10",
-    "S10",
-    "S10",
-    "S10",
-    "S10",
-    "S10",
-    "S10",
-    "S10",
-    "S10",
-    "S10",
-    "S10",
-    "S10",
-    "S10",
-    "S10",
-    "S11",
-    "S11",
-    "S11",
-    "S11",
-    "S11",
-    "S11",
-    "S11",
-    "S11",
-    "S11",
-    "S11",
-    "S11",
-    "S11",
-    "S11",
-    "S11",
     "S11"
    ],
    "visibleIn": [
-    "S0",
-    "S0",
-    "S0",
-    "S0",
-    "S0",
-    "S0",
-    "S0",
-    "S0",
-    "S0",
-    "S0",
-    "S1",
-    "S1",
-    "S1",
-    "S1",
-    "S1",
-    "S1",
-    "S1",
-    "S1",
-    "S1",
-    "S1",
-    "S2",
-    "S2",
-    "S2",
-    "S2",
-    "S2",
-    "S2",
-    "S2",
-    "S2",
-    "S2",
-    "S2",
-    "S3",
-    "S3",
-    "S3",
-    "S3",
-    "S3",
-    "S3",
-    "S3",
-    "S3",
-    "S3",
-    "S3",
-    "S3b",
-    "S3b",
-    "S3b",
-    "S3b",
-    "S3b",
-    "S3b",
-    "S3b",
-    "S3b",
-    "S3b",
-    "S3b",
-    "S4",
-    "S4",
-    "S4",
-    "S4",
-    "S4",
-    "S4",
-    "S4",
-    "S4",
-    "S4",
-    "S4",
-    "S4b",
-    "S4b",
-    "S4b",
-    "S4b",
-    "S4b",
-    "S4b",
-    "S4b",
-    "S4b",
-    "S4b",
-    "S4b",
-    "S5lend",
-    "S5lend",
-    "S5lend",
-    "S5lend",
-    "S5lend",
-    "S5lend",
-    "S5lend",
-    "S5lend",
-    "S5lend",
-    "S5lend",
-    "S5lendr",
-    "S5lendr",
-    "S5lendr",
-    "S5lendr",
-    "S5lendr",
-    "S5lendr",
-    "S5lendr",
-    "S5lendr",
-    "S5lendr",
-    "S5lendr",
     "S5lamp",
-    "S5lamp",
-    "S5lamp",
-    "S5lamp",
-    "S5lamp",
-    "S5lamp",
-    "S5lamp",
-    "S5lamp",
-    "S5lamp",
-    "S5lamp",
-    "S5lamp",
-    "S5lampr",
-    "S5lampr",
-    "S5lampr",
-    "S5lampr",
-    "S5lampr",
-    "S5lampr",
-    "S5lampr",
-    "S5lampr",
-    "S5lampr",
-    "S5lampr",
-    "S5lampr",
-    "S5minirf",
-    "S5minirf",
-    "S5minirf",
-    "S5minirf",
-    "S5minirf",
-    "S5minirf",
-    "S5minirf",
-    "S5minirf",
-    "S5minirf",
-    "S5minirf",
-    "S5minirf",
-    "S5minirfr",
-    "S5minirfr",
-    "S5minirfr",
-    "S5minirfr",
-    "S5minirfr",
-    "S5minirfr",
-    "S5minirfr",
-    "S5minirfr",
-    "S5minirfr",
-    "S5minirfr",
-    "S5minirfr",
-    "S6",
-    "S6",
-    "S6",
-    "S6",
-    "S6",
-    "S6",
-    "S6",
-    "S6",
-    "S6",
-    "S6",
-    "S7",
-    "S7",
-    "S7",
-    "S7",
-    "S7",
-    "S7",
-    "S7",
-    "S7",
-    "S7",
-    "S7",
-    "S7",
-    "S7b",
-    "S7b",
-    "S7b",
-    "S7b",
-    "S7b",
-    "S7b",
-    "S7b",
-    "S7b",
-    "S7b",
-    "S7b",
-    "S7b",
-    "S7c",
-    "S7c",
-    "S7c",
-    "S7c",
-    "S7c",
-    "S7c",
-    "S7c",
-    "S7c",
-    "S7c",
-    "S7c",
-    "S7c",
-    "S8",
-    "S8",
-    "S8",
-    "S8",
-    "S8",
-    "S8",
-    "S8",
-    "S8",
-    "S8",
-    "S8",
-    "S8",
-    "S8b",
-    "S8b",
-    "S8b",
-    "S8b",
-    "S8b",
-    "S8b",
-    "S8b",
-    "S8b",
-    "S8b",
-    "S8b",
-    "S8b",
-    "S9",
-    "S9",
-    "S9",
-    "S9",
-    "S9",
-    "S9",
-    "S9",
-    "S9",
-    "S9",
-    "S9",
-    "S10",
-    "S10",
-    "S10",
-    "S10",
-    "S10",
-    "S10",
-    "S10",
-    "S10",
-    "S10",
-    "S10",
-    "S10",
-    "S11",
-    "S11",
-    "S11",
-    "S11",
-    "S11",
-    "S11",
-    "S11",
-    "S11",
-    "S11",
-    "S11",
-    "S11"
+    "S5lampr"
    ],
    "states": {
     "S0": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S1": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S2": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S3": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S3b": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S4": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S4b": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S5lend": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S5lendr": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S5lamp": {
      "disabled": false,
@@ -5430,6 +5132,159 @@
     "S5minirf": {
      "disabled": false,
      "pressed": null,
+     "visible": false
+    },
+    "S5minirfr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S6": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S7": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S7b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S7c": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S8": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S8b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S9": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S10": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S11": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    }
+   }
+  },
+  {
+   "key": "a “Sources” in #mg-minirf-leg",
+   "id": "",
+   "anc": "mg-minirf-leg",
+   "tag": "a",
+   "type": "",
+   "role": "",
+   "name": "Sources",
+   "href": "#craft-sources",
+   "disabled": false,
+   "pressed": null,
+   "visible": false,
+   "seen": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S3b",
+    "S4",
+    "S4b",
+    "S5lend",
+    "S5lendr",
+    "S5lamp",
+    "S5lampr",
+    "S5minirf",
+    "S5minirfr",
+    "S6",
+    "S7",
+    "S7b",
+    "S7c",
+    "S8",
+    "S8b",
+    "S9",
+    "S10",
+    "S11"
+   ],
+   "visibleIn": [
+    "S5minirf",
+    "S5minirfr"
+   ],
+   "states": {
+    "S0": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S1": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S2": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S3": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S3b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S4": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S4b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5lend": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5lendr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5lamp": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5lampr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5minirf": {
+     "disabled": false,
+     "pressed": null,
      "visible": true
     },
     "S5minirfr": {
@@ -5440,53 +5295,207 @@
     "S6": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S7": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S7b": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S7c": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S8": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S8b": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S9": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S10": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S11": {
      "disabled": false,
      "pressed": null,
+     "visible": false
+    }
+   }
+  },
+  {
+   "key": "a “Details” in #mg-minirf-leg",
+   "id": "",
+   "anc": "mg-minirf-leg",
+   "tag": "a",
+   "type": "",
+   "role": "",
+   "name": "Details",
+   "href": "sources.html#moonminirf",
+   "disabled": false,
+   "pressed": null,
+   "visible": false,
+   "seen": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S3b",
+    "S4",
+    "S4b",
+    "S5lend",
+    "S5lendr",
+    "S5lamp",
+    "S5lampr",
+    "S5minirf",
+    "S5minirfr",
+    "S6",
+    "S7",
+    "S7b",
+    "S7c",
+    "S8",
+    "S8b",
+    "S9",
+    "S10",
+    "S11"
+   ],
+   "visibleIn": [
+    "S5minirf",
+    "S5minirfr"
+   ],
+   "states": {
+    "S0": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S1": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S2": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S3": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S3b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S4": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S4b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5lend": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5lendr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5lamp": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5lampr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5minirf": {
+     "disabled": false,
+     "pressed": null,
      "visible": true
+    },
+    "S5minirfr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S6": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S7": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S7b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S7c": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S8": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S8b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S9": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S10": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S11": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
     }
    }
   },
   {
    "key": "#mg-lroc",
    "id": "mg-lroc",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -5657,8 +5666,9 @@
    }
   },
   {
-   "key": "input[radio] “Area, about 4.2 km across (4 m a pixel)”",
+   "key": "input[radio] “Area, about 4.2 km across (4 m a pixel)” in #mg-lroc-panel",
    "id": "",
+   "anc": "mg-lroc-panel",
    "tag": "input",
    "type": "radio",
    "role": "",
@@ -5833,8 +5843,9 @@
    }
   },
   {
-   "key": "input[radio] “Site, 512 m across (0.5 m a pixel)”",
+   "key": "input[radio] “Site, 512 m across (0.5 m a pixel)” in #mg-lroc-panel",
    "id": "",
+   "anc": "mg-lroc-panel",
    "tag": "input",
    "type": "radio",
    "role": "",
@@ -6011,6 +6022,7 @@
   {
    "key": "#mg-lroc-ptr",
    "id": "mg-lroc-ptr",
+   "anc": "",
    "tag": "input",
    "type": "checkbox",
    "role": "",
@@ -6186,6 +6198,7 @@
   {
    "key": "#mg-lroc-retry",
    "id": "mg-lroc-retry",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -6333,8 +6346,163 @@
    }
   },
   {
+   "key": "a “Details” in #mg-lroc-fig",
+   "id": "",
+   "anc": "mg-lroc-fig",
+   "tag": "a",
+   "type": "",
+   "role": "",
+   "name": "Details",
+   "href": "sources.html#moonlroc",
+   "disabled": false,
+   "pressed": null,
+   "visible": false,
+   "seen": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S3b",
+    "S4",
+    "S4b",
+    "S5lend",
+    "S5lendr",
+    "S5lamp",
+    "S5lampr",
+    "S5minirf",
+    "S5minirfr",
+    "S6",
+    "S7",
+    "S7b",
+    "S7c",
+    "S8",
+    "S8b",
+    "S9",
+    "S10",
+    "S11"
+   ],
+   "visibleIn": [
+    "S7",
+    "S7b",
+    "S7c"
+   ],
+   "states": {
+    "S0": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S1": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S2": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S3": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S3b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S4": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S4b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5lend": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5lendr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5lamp": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5lampr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5minirf": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5minirfr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S6": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S7": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S7b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S7c": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S8": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S8b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S9": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S10": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S11": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    }
+   }
+  },
+  {
    "key": "#mg-pts",
    "id": "mg-pts",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -6507,6 +6675,7 @@
   {
    "key": "#mg-pts-prev",
    "id": "mg-pts-prev",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -6659,6 +6828,7 @@
   {
    "key": "#mg-pts-next",
    "id": "mg-pts-next",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -6811,6 +6981,7 @@
   {
    "key": "#mg-pts-ret",
    "id": "mg-pts-ret",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -6963,6 +7134,7 @@
   {
    "key": "#mg-pts-centre",
    "id": "mg-pts-centre",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -7115,6 +7287,7 @@
   {
    "key": "#mg-pts-turn",
    "id": "mg-pts-turn",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -7265,8 +7438,315 @@
    }
   },
   {
+   "key": "a “Sources” in #mg-pts-leg",
+   "id": "",
+   "anc": "mg-pts-leg",
+   "tag": "a",
+   "type": "",
+   "role": "",
+   "name": "Sources",
+   "href": "#craft-sources",
+   "disabled": false,
+   "pressed": null,
+   "visible": false,
+   "seen": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S3b",
+    "S4",
+    "S4b",
+    "S5lend",
+    "S5lendr",
+    "S5lamp",
+    "S5lampr",
+    "S5minirf",
+    "S5minirfr",
+    "S6",
+    "S7",
+    "S7b",
+    "S7c",
+    "S8",
+    "S8b",
+    "S9",
+    "S10",
+    "S11"
+   ],
+   "visibleIn": [
+    "S8",
+    "S8b"
+   ],
+   "states": {
+    "S0": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S1": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S2": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S3": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S3b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S4": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S4b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5lend": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5lendr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5lamp": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5lampr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5minirf": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5minirfr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S6": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S7": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S7b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S7c": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S8": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S8b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S9": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S10": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S11": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    }
+   }
+  },
+  {
+   "key": "a “Details” in #mg-pts-leg",
+   "id": "",
+   "anc": "mg-pts-leg",
+   "tag": "a",
+   "type": "",
+   "role": "",
+   "name": "Details",
+   "href": "sources.html#moonlolapts",
+   "disabled": false,
+   "pressed": null,
+   "visible": false,
+   "seen": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S3b",
+    "S4",
+    "S4b",
+    "S5lend",
+    "S5lendr",
+    "S5lamp",
+    "S5lampr",
+    "S5minirf",
+    "S5minirfr",
+    "S6",
+    "S7",
+    "S7b",
+    "S7c",
+    "S8",
+    "S8b",
+    "S9",
+    "S10",
+    "S11"
+   ],
+   "visibleIn": [
+    "S8",
+    "S8b"
+   ],
+   "states": {
+    "S0": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S1": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S2": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S3": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S3b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S4": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S4b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5lend": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5lendr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5lamp": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5lampr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5minirf": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5minirfr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S6": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S7": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S7b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S7c": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S8": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S8b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S9": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S10": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S11": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    }
+   }
+  },
+  {
    "key": "#craft-prev",
    "id": "craft-prev",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -7439,6 +7919,7 @@
   {
    "key": "#craft-range",
    "id": "craft-range",
+   "anc": "",
    "tag": "input",
    "type": "range",
    "role": "",
@@ -7612,6 +8093,7 @@
   {
    "key": "#craft-next",
    "id": "craft-next",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -7784,6 +8266,7 @@
   {
    "key": "#cr-toggle",
    "id": "cr-toggle",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -7956,6 +8439,7 @@
   {
    "key": "#cr-retry",
    "id": "cr-retry",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -8103,8 +8587,9 @@
    }
   },
   {
-   "key": "a “10.17189/2c1t-ph72”",
+   "key": "a “10.17189/2c1t-ph72” in #cr-fig",
    "id": "",
+   "anc": "cr-fig",
    "tag": "a",
    "type": "",
    "role": "",
@@ -8115,176 +8600,132 @@
    "visible": false,
    "seen": [
     "S0",
-    "S0",
-    "S1",
     "S1",
     "S2",
-    "S2",
-    "S3",
     "S3",
     "S3b",
-    "S3b",
-    "S4",
     "S4",
     "S4b",
-    "S4b",
-    "S5lend",
     "S5lend",
     "S5lendr",
-    "S5lendr",
-    "S5lamp",
     "S5lamp",
     "S5lampr",
-    "S5lampr",
-    "S5minirf",
     "S5minirf",
     "S5minirfr",
-    "S5minirfr",
-    "S6",
     "S6",
     "S7",
-    "S7",
-    "S7b",
     "S7b",
     "S7c",
-    "S7c",
-    "S8",
     "S8",
     "S8b",
-    "S8b",
-    "S9",
     "S9",
     "S10",
-    "S10",
-    "S11",
     "S11"
    ],
    "visibleIn": [
-    "S0",
-    "S1",
-    "S2",
-    "S3",
-    "S3b",
-    "S4",
-    "S4b",
-    "S5lend",
-    "S5lendr",
-    "S5lamp",
-    "S5lampr",
-    "S5minirf",
-    "S5minirfr",
-    "S6",
-    "S7",
-    "S7b",
-    "S7c",
-    "S8",
-    "S8b",
-    "S9",
     "S10",
-    "S10",
-    "S11",
     "S11"
    ],
    "states": {
     "S0": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S1": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S2": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S3": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S3b": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S4": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S4b": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S5lend": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S5lendr": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S5lamp": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S5lampr": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S5minirf": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S5minirfr": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S6": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S7": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S7b": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S7c": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S8": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S8b": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S9": {
      "disabled": false,
      "pressed": null,
-     "visible": true
+     "visible": false
     },
     "S10": {
      "disabled": false,
@@ -8299,8 +8740,162 @@
    }
   },
   {
-   "key": "summary “All 145 groups as a table”",
+   "key": "a “Details” in #cr-fig",
    "id": "",
+   "anc": "cr-fig",
+   "tag": "a",
+   "type": "",
+   "role": "",
+   "name": "Details",
+   "href": "sources.html#mooncrater",
+   "disabled": false,
+   "pressed": null,
+   "visible": false,
+   "seen": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S3b",
+    "S4",
+    "S4b",
+    "S5lend",
+    "S5lendr",
+    "S5lamp",
+    "S5lampr",
+    "S5minirf",
+    "S5minirfr",
+    "S6",
+    "S7",
+    "S7b",
+    "S7c",
+    "S8",
+    "S8b",
+    "S9",
+    "S10",
+    "S11"
+   ],
+   "visibleIn": [
+    "S10",
+    "S11"
+   ],
+   "states": {
+    "S0": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S1": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S2": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S3": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S3b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S4": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S4b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5lend": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5lendr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5lamp": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5lampr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5minirf": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S5minirfr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S6": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S7": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S7b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S7c": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S8": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S8b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S9": {
+     "disabled": false,
+     "pressed": null,
+     "visible": false
+    },
+    "S10": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S11": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    }
+   }
+  },
+  {
+   "key": "summary “All 145 groups as a table” in #cr-fig",
+   "id": "",
+   "anc": "cr-fig",
    "tag": "summary",
    "type": "",
    "role": "",
@@ -8453,6 +9048,7 @@
   {
    "key": "#craft-mission-0",
    "id": "craft-mission-0",
+   "anc": "",
    "tag": "button",
    "type": "button",
    "role": "",
@@ -8623,8 +9219,9 @@
    }
   },
   {
-   "key": "a “Archive at NAIF”",
+   "key": "a “Archive at NAIF” in #craft-sources",
    "id": "",
+   "anc": "craft-sources",
    "tag": "a",
    "type": "",
    "role": "",
@@ -8795,8 +9392,578 @@
    }
   },
   {
-   "key": "a “10.17189/tnyt-7007”",
+   "key": "a “Details” in #craft-sources",
    "id": "",
+   "anc": "craft-sources",
+   "tag": "a",
+   "type": "",
+   "role": "",
+   "name": "Details",
+   "href": "sources.html#skycraft",
+   "disabled": false,
+   "pressed": null,
+   "visible": true,
+   "seen": [
+    "S0",
+    "S0",
+    "S0",
+    "S0",
+    "S0",
+    "S0",
+    "S0",
+    "S0",
+    "S0",
+    "S0",
+    "S1",
+    "S1",
+    "S1",
+    "S1",
+    "S1",
+    "S1",
+    "S1",
+    "S1",
+    "S1",
+    "S1",
+    "S2",
+    "S2",
+    "S2",
+    "S2",
+    "S2",
+    "S2",
+    "S2",
+    "S2",
+    "S2",
+    "S2",
+    "S3",
+    "S3",
+    "S3",
+    "S3",
+    "S3",
+    "S3",
+    "S3",
+    "S3",
+    "S3",
+    "S3",
+    "S3b",
+    "S3b",
+    "S3b",
+    "S3b",
+    "S3b",
+    "S3b",
+    "S3b",
+    "S3b",
+    "S3b",
+    "S3b",
+    "S4",
+    "S4",
+    "S4",
+    "S4",
+    "S4",
+    "S4",
+    "S4",
+    "S4",
+    "S4",
+    "S4",
+    "S4b",
+    "S4b",
+    "S4b",
+    "S4b",
+    "S4b",
+    "S4b",
+    "S4b",
+    "S4b",
+    "S4b",
+    "S4b",
+    "S5lend",
+    "S5lend",
+    "S5lend",
+    "S5lend",
+    "S5lend",
+    "S5lend",
+    "S5lend",
+    "S5lend",
+    "S5lend",
+    "S5lend",
+    "S5lendr",
+    "S5lendr",
+    "S5lendr",
+    "S5lendr",
+    "S5lendr",
+    "S5lendr",
+    "S5lendr",
+    "S5lendr",
+    "S5lendr",
+    "S5lendr",
+    "S5lamp",
+    "S5lamp",
+    "S5lamp",
+    "S5lamp",
+    "S5lamp",
+    "S5lamp",
+    "S5lamp",
+    "S5lamp",
+    "S5lamp",
+    "S5lamp",
+    "S5lampr",
+    "S5lampr",
+    "S5lampr",
+    "S5lampr",
+    "S5lampr",
+    "S5lampr",
+    "S5lampr",
+    "S5lampr",
+    "S5lampr",
+    "S5lampr",
+    "S5minirf",
+    "S5minirf",
+    "S5minirf",
+    "S5minirf",
+    "S5minirf",
+    "S5minirf",
+    "S5minirf",
+    "S5minirf",
+    "S5minirf",
+    "S5minirf",
+    "S5minirfr",
+    "S5minirfr",
+    "S5minirfr",
+    "S5minirfr",
+    "S5minirfr",
+    "S5minirfr",
+    "S5minirfr",
+    "S5minirfr",
+    "S5minirfr",
+    "S5minirfr",
+    "S6",
+    "S6",
+    "S6",
+    "S6",
+    "S6",
+    "S6",
+    "S6",
+    "S6",
+    "S6",
+    "S6",
+    "S7",
+    "S7",
+    "S7",
+    "S7",
+    "S7",
+    "S7",
+    "S7",
+    "S7",
+    "S7",
+    "S7",
+    "S7b",
+    "S7b",
+    "S7b",
+    "S7b",
+    "S7b",
+    "S7b",
+    "S7b",
+    "S7b",
+    "S7b",
+    "S7b",
+    "S7c",
+    "S7c",
+    "S7c",
+    "S7c",
+    "S7c",
+    "S7c",
+    "S7c",
+    "S7c",
+    "S7c",
+    "S7c",
+    "S8",
+    "S8",
+    "S8",
+    "S8",
+    "S8",
+    "S8",
+    "S8",
+    "S8",
+    "S8",
+    "S8",
+    "S8b",
+    "S8b",
+    "S8b",
+    "S8b",
+    "S8b",
+    "S8b",
+    "S8b",
+    "S8b",
+    "S8b",
+    "S8b",
+    "S9",
+    "S9",
+    "S9",
+    "S9",
+    "S9",
+    "S9",
+    "S9",
+    "S9",
+    "S9",
+    "S9",
+    "S10",
+    "S10",
+    "S10",
+    "S10",
+    "S10",
+    "S10",
+    "S10",
+    "S10",
+    "S10",
+    "S10",
+    "S11",
+    "S11",
+    "S11",
+    "S11",
+    "S11",
+    "S11",
+    "S11",
+    "S11",
+    "S11",
+    "S11"
+   ],
+   "visibleIn": [
+    "S0",
+    "S0",
+    "S0",
+    "S0",
+    "S0",
+    "S0",
+    "S0",
+    "S0",
+    "S0",
+    "S0",
+    "S1",
+    "S1",
+    "S1",
+    "S1",
+    "S1",
+    "S1",
+    "S1",
+    "S1",
+    "S1",
+    "S1",
+    "S2",
+    "S2",
+    "S2",
+    "S2",
+    "S2",
+    "S2",
+    "S2",
+    "S2",
+    "S2",
+    "S2",
+    "S3",
+    "S3",
+    "S3",
+    "S3",
+    "S3",
+    "S3",
+    "S3",
+    "S3",
+    "S3",
+    "S3",
+    "S3b",
+    "S3b",
+    "S3b",
+    "S3b",
+    "S3b",
+    "S3b",
+    "S3b",
+    "S3b",
+    "S3b",
+    "S3b",
+    "S4",
+    "S4",
+    "S4",
+    "S4",
+    "S4",
+    "S4",
+    "S4",
+    "S4",
+    "S4",
+    "S4",
+    "S4b",
+    "S4b",
+    "S4b",
+    "S4b",
+    "S4b",
+    "S4b",
+    "S4b",
+    "S4b",
+    "S4b",
+    "S4b",
+    "S5lend",
+    "S5lend",
+    "S5lend",
+    "S5lend",
+    "S5lend",
+    "S5lend",
+    "S5lend",
+    "S5lend",
+    "S5lend",
+    "S5lend",
+    "S5lendr",
+    "S5lendr",
+    "S5lendr",
+    "S5lendr",
+    "S5lendr",
+    "S5lendr",
+    "S5lendr",
+    "S5lendr",
+    "S5lendr",
+    "S5lendr",
+    "S5lamp",
+    "S5lamp",
+    "S5lamp",
+    "S5lamp",
+    "S5lamp",
+    "S5lamp",
+    "S5lamp",
+    "S5lamp",
+    "S5lamp",
+    "S5lamp",
+    "S5lampr",
+    "S5lampr",
+    "S5lampr",
+    "S5lampr",
+    "S5lampr",
+    "S5lampr",
+    "S5lampr",
+    "S5lampr",
+    "S5lampr",
+    "S5lampr",
+    "S5minirf",
+    "S5minirf",
+    "S5minirf",
+    "S5minirf",
+    "S5minirf",
+    "S5minirf",
+    "S5minirf",
+    "S5minirf",
+    "S5minirf",
+    "S5minirf",
+    "S5minirfr",
+    "S5minirfr",
+    "S5minirfr",
+    "S5minirfr",
+    "S5minirfr",
+    "S5minirfr",
+    "S5minirfr",
+    "S5minirfr",
+    "S5minirfr",
+    "S5minirfr",
+    "S6",
+    "S6",
+    "S6",
+    "S6",
+    "S6",
+    "S6",
+    "S6",
+    "S6",
+    "S6",
+    "S6",
+    "S7",
+    "S7",
+    "S7",
+    "S7",
+    "S7",
+    "S7",
+    "S7",
+    "S7",
+    "S7",
+    "S7",
+    "S7b",
+    "S7b",
+    "S7b",
+    "S7b",
+    "S7b",
+    "S7b",
+    "S7b",
+    "S7b",
+    "S7b",
+    "S7b",
+    "S7c",
+    "S7c",
+    "S7c",
+    "S7c",
+    "S7c",
+    "S7c",
+    "S7c",
+    "S7c",
+    "S7c",
+    "S7c",
+    "S8",
+    "S8",
+    "S8",
+    "S8",
+    "S8",
+    "S8",
+    "S8",
+    "S8",
+    "S8",
+    "S8",
+    "S8b",
+    "S8b",
+    "S8b",
+    "S8b",
+    "S8b",
+    "S8b",
+    "S8b",
+    "S8b",
+    "S8b",
+    "S8b",
+    "S9",
+    "S9",
+    "S9",
+    "S9",
+    "S9",
+    "S9",
+    "S9",
+    "S9",
+    "S9",
+    "S9",
+    "S10",
+    "S10",
+    "S10",
+    "S10",
+    "S10",
+    "S10",
+    "S10",
+    "S10",
+    "S10",
+    "S10",
+    "S11",
+    "S11",
+    "S11",
+    "S11",
+    "S11",
+    "S11",
+    "S11",
+    "S11",
+    "S11",
+    "S11"
+   ],
+   "states": {
+    "S0": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S1": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S2": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S3": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S3b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S4": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S4b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S5lend": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S5lendr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S5lamp": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S5lampr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S5minirf": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S5minirfr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S6": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S7": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S7b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S7c": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S8": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S8b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S9": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S10": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S11": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    }
+   }
+  },
+  {
+   "key": "a “10.17189/tnyt-7007” in #craft-sources",
+   "id": "",
+   "anc": "craft-sources",
    "tag": "a",
    "type": "",
    "role": "",
@@ -8967,8 +10134,9 @@
    }
   },
   {
-   "key": "a “10.17189/wj0s-w188”",
+   "key": "a “10.17189/wj0s-w188” in #craft-sources",
    "id": "",
+   "anc": "craft-sources",
    "tag": "a",
    "type": "",
    "role": "",
@@ -9139,8 +10307,9 @@
    }
   },
   {
-   "key": "a “10.17189/p89b-8w72”",
+   "key": "a “10.17189/p89b-8w72” in #craft-sources",
    "id": "",
+   "anc": "craft-sources",
    "tag": "a",
    "type": "",
    "role": "",
@@ -9311,8 +10480,9 @@
    }
   },
   {
-   "key": "a “10.17189/1520645”",
+   "key": "a “10.17189/1520645” in #craft-sources",
    "id": "",
+   "anc": "craft-sources",
    "tag": "a",
    "type": "",
    "role": "",
@@ -9483,8 +10653,182 @@
    }
   },
   {
-   "key": "a “Sources & Details”",
+   "key": "a “10.17189/2c1t-ph72” in #craft-sources",
    "id": "",
+   "anc": "craft-sources",
+   "tag": "a",
+   "type": "",
+   "role": "",
+   "name": "10.17189/2c1t-ph72",
+   "href": "https://doi.org/10.17189/2c1t-ph72",
+   "disabled": false,
+   "pressed": null,
+   "visible": true,
+   "seen": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S3b",
+    "S4",
+    "S4b",
+    "S5lend",
+    "S5lendr",
+    "S5lamp",
+    "S5lampr",
+    "S5minirf",
+    "S5minirfr",
+    "S6",
+    "S7",
+    "S7b",
+    "S7c",
+    "S8",
+    "S8b",
+    "S9",
+    "S10",
+    "S11"
+   ],
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S3b",
+    "S4",
+    "S4b",
+    "S5lend",
+    "S5lendr",
+    "S5lamp",
+    "S5lampr",
+    "S5minirf",
+    "S5minirfr",
+    "S6",
+    "S7",
+    "S7b",
+    "S7c",
+    "S8",
+    "S8b",
+    "S9",
+    "S10",
+    "S11"
+   ],
+   "states": {
+    "S0": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S1": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S2": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S3": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S3b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S4": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S4b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S5lend": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S5lendr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S5lamp": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S5lampr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S5minirf": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S5minirfr": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S6": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S7": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S7b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S7c": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S8": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S8b": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S9": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S10": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    },
+    "S11": {
+     "disabled": false,
+     "pressed": null,
+     "visible": true
+    }
+   }
+  },
+  {
+   "key": "a “Sources & Details” in #craft-sources",
+   "id": "",
+   "anc": "craft-sources",
    "tag": "a",
    "type": "",
    "role": "",
@@ -9657,6 +11001,7 @@
   {
    "key": "#mg-lro-time",
    "id": "mg-lro-time",
+   "anc": "",
    "tag": "a",
    "type": "",
    "role": "",
@@ -10947,11 +12292,15 @@
    ]
   },
   {
-   "text": "Sunlight calculated for 14 Dec 2026 11:19 UTC · device clock COMPUTED Sun overhead at 1.4°S 115.9°E · Earth overhead at 0.2°N 5.0°W 24.3% of the Earth-facing disc is lit The percentage is for the view from Earth’s centre. The close view can show a different lit share. Calculated, not observed. A smooth sphere: no crater shadows, no earthshine, no eclipses. The position of the day–night line is the calculated thing. Night side shown faintly as a display aid; this is not earthshine. Sun, Earth and Moon positions and Moon orientation: JPL DE440 via NAIF.",
+   "text": "Sunlight calculated for 14 Dec 2026 11:44 UTC · device clock COMPUTED Sun overhead at 1.4°S 115.7°E · Earth overhead at 0.1°N 5.1°W 24.4% of the Earth-facing disc is lit The percentage is for the view from Earth’s centre. The close view can show a different lit share. Calculated, not observed. A smooth sphere: no crater shadows, no earthshine, no eclipses. The position of the day–night line is the calculated thing. Night side shown faintly as a display aid; this is not earthshine. Sun, Earth and Moon positions and Moon orientation: JPL DE440 via NAIF.",
    "tag": "p",
    "id": "mg-lit-read",
    "visibleIn": [
-    "S1"
+    "S1",
+    "S6",
+    "S7",
+    "S7b",
+    "S7c"
    ]
   },
   {
@@ -10968,7 +12317,7 @@
    ]
   },
   {
-   "text": "Sunlight calculated for 14 Dec 2026 11:19 UTC · device clock COMPUTED Sun overhead at 1.4°S 115.9°E · Earth overhead at 0.2°N 5.0°W 24.3% of the Earth-facing disc is lit Earth view: centred on Earth using the same calculated UTC minute. From the Earth’s centre, Moon’s north up — not how it is tilted in your sky. A drag, a zoom or any view button returns to the close view. Calculated, not observed. A smooth sphere: no crater shadows, no earthshine, no eclipses. The position of the day–night line is the calculated thing. Night side shown faintly as a display aid; this is not earthshine. Sun, Earth and Moon positions and Moon orientation: JPL DE440 via NAIF.",
+   "text": "Sunlight calculated for 14 Dec 2026 11:44 UTC · device clock COMPUTED Sun overhead at 1.4°S 115.7°E · Earth overhead at 0.1°N 5.1°W 24.4% of the Earth-facing disc is lit Earth view: centred on Earth using the same calculated UTC minute. From the Earth’s centre, Moon’s north up — not how it is tilted in your sky. A drag, a zoom or any view button returns to the close view. Calculated, not observed. A smooth sphere: no crater shadows, no earthshine, no eclipses. The position of the day–night line is the calculated thing. Night side shown faintly as a display aid; this is not earthshine. Sun, Earth and Moon positions and Moon orientation: JPL DE440 via NAIF.",
    "tag": "p",
    "id": "mg-lit-read",
    "visibleIn": [
@@ -11011,7 +12360,7 @@
    ]
   },
   {
-   "text": "0.17°N, 5.05°W (centre of view): −900 m relative to the 1,737.4 km reference sphere · value of the 0.125° cell containing this point (no interpolation).",
+   "text": "0.15°N, 5.07°W (centre of view): −900 m relative to the 1,737.4 km reference sphere · value of the 0.125° cell containing this point (no interpolation).",
    "tag": "p",
    "id": "mg-height-read",
    "visibleIn": [
@@ -11226,7 +12575,7 @@
    ]
   },
   {
-   "text": "85.00°S, 5.05°W (centre of view): −0.4% ± 0.3 pp relative difference in the archived CSETN_RATE field from the 80–85°S band, 60 km-wide disc (± is a formal counting-error estimate assuming independent archive errors) · 129 archived cells in the 60 km-wide disc · 0.5° cell centred 85.25°S, 5.25°W · exposure of this cell in the archive: 508 s (accumulated 2011–2016).",
+   "text": "85.00°S, 5.07°W (centre of view): −0.4% ± 0.3 pp relative difference in the archived CSETN_RATE field from the 80–85°S band, 60 km-wide disc (± is a formal counting-error estimate assuming independent archive errors) · 129 archived cells in the 60 km-wide disc · 0.5° cell centred 85.25°S, 5.25°W · exposure of this cell in the archive: 508 s (accumulated 2011–2016).",
    "tag": "p",
    "id": "mg-lend-read",
    "visibleIn": [
@@ -11323,7 +12672,7 @@
    ]
   },
   {
-   "text": "85.00°S, 5.05°W (centre of view): Lyman-α albedo estimate 0.036 · Mother Earth’s 960 m average of 16 of 16 archive pixels; LAMP night side, Sept 2009 – Sept 2010; measured far-UV brightness ÷ modelled night-time illumination · 960 m cell centred 85.01°S, 5.14°W. The third decimal is our rounding, not the estimate’s accuracy.",
+   "text": "85.00°S, 5.07°W (centre of view): Lyman-α albedo estimate 0.036 · Mother Earth’s 960 m average of 16 of 16 archive pixels; LAMP night side, Sept 2009 – Sept 2010; measured far-UV brightness ÷ modelled night-time illumination · 960 m cell centred 85.01°S, 5.14°W. The third decimal is our rounding, not the estimate’s accuracy.",
    "tag": "p",
    "id": "mg-lamp-read",
    "visibleIn": [
@@ -11411,25 +12760,11 @@
    ]
   },
   {
-   "text": "82.00°S, 5.05°W (centre of view): circular polarization ratio (CPR) 0.43 · archived Mini-RF south-polar mosaic, 12.6 cm radar · archive grid cell at sample 625, line 392, centred 82.00°S, 5.03°W. Rounded once to 0.01; the rounding is not the accuracy. This ratio alone does not identify the material.",
+   "text": "82.00°S, 5.07°W (centre of view): circular polarization ratio (CPR) 0.43 · archived Mini-RF south-polar mosaic, 12.6 cm radar · archive grid cell at sample 625, line 392, centred 82.00°S, 5.03°W. Rounded once to 0.01; the rounding is not the accuracy. This ratio alone does not identify the material.",
    "tag": "p",
    "id": "mg-minirf-read",
    "visibleIn": [
     "S5minirfr"
-   ]
-  },
-  {
-   "text": "Sunlight calculated for 14 Dec 2026 11:20 UTC · device clock COMPUTED Sun overhead at 1.4°S 115.9°E · Earth overhead at 0.2°N 5.0°W 24.3% of the Earth-facing disc is lit The percentage is for the view from Earth’s centre. The close view can show a different lit share. Calculated, not observed. A smooth sphere: no crater shadows, no earthshine, no eclipses. The position of the day–night line is the calculated thing. Night side shown faintly as a display aid; this is not earthshine. Sun, Earth and Moon positions and Moon orientation: JPL DE440 via NAIF.",
-   "tag": "p",
-   "id": "mg-lit-read",
-   "visibleIn": [
-    "S6",
-    "S7",
-    "S7b",
-    "S7c",
-    "S8",
-    "S8b",
-    "S9"
    ]
   },
   {
@@ -11565,6 +12900,18 @@
    ]
   },
   {
+   "text": "Sunlight calculated for 14 Dec 2026 11:45 UTC · device clock COMPUTED Sun overhead at 1.4°S 115.7°E · Earth overhead at 0.1°N 5.1°W 24.4% of the Earth-facing disc is lit The percentage is for the view from Earth’s centre. The close view can show a different lit share. Calculated, not observed. A smooth sphere: no crater shadows, no earthshine, no eclipses. The position of the day–night line is the calculated thing. Night side shown faintly as a display aid; this is not earthshine. Sun, Earth and Moon positions and Moon orientation: JPL DE440 via NAIF.",
+   "tag": "p",
+   "id": "mg-lit-read",
+   "visibleIn": [
+    "S8",
+    "S8b",
+    "S9",
+    "S10",
+    "S11"
+   ]
+  },
+  {
    "text": "What LRO measured: individual laser returns on one pass MEASURED",
    "tag": "p",
    "id": "mg-pts-leg",
@@ -11627,15 +12974,6 @@
    "visibleIn": [
     "S9",
     "S10"
-   ]
-  },
-  {
-   "text": "Sunlight calculated for 14 Dec 2026 11:21 UTC · device clock COMPUTED Sun overhead at 1.4°S 115.9°E · Earth overhead at 0.2°N 5.0°W 24.3% of the Earth-facing disc is lit The percentage is for the view from Earth’s centre. The close view can show a different lit share. Calculated, not observed. A smooth sphere: no crater shadows, no earthshine, no eclipses. The position of the day–night line is the calculated thing. Night side shown faintly as a display aid; this is not earthshine. Sun, Earth and Moon positions and Moon orientation: JPL DE440 via NAIF.",
-   "tag": "p",
-   "id": "mg-lit-read",
-   "visibleIn": [
-    "S10",
-    "S11"
    ]
   },
   {

@@ -24,7 +24,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const vis = e => e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) && e.getBoundingClientRect().width > 0;
     const name = e => norm(e.getAttribute('aria-label') || (e.labels && e.labels[0] && e.labels[0].textContent) || e.textContent || e.value);
     const ctl = [...main.querySelectorAll('button,a[href],input,select,textarea,summary,[role=slider],[role=button],[tabindex]:not([tabindex="-1"])')].map(e => ({
-      id: e.id || '', tag: e.tagName.toLowerCase(), type: e.type || '', role: e.getAttribute('role') || '', name: name(e).slice(0, 140), href: e.getAttribute('href'), value: e.type === 'range' ? e.value : undefined,
+      id: e.id || '', anc: e.id ? '' : ((e.parentElement && e.parentElement.closest('[id]')) || {}).id || '', tag: e.tagName.toLowerCase(), type: e.type || '', role: e.getAttribute('role') || '', name: name(e).slice(0, 140), href: e.getAttribute('href'), value: e.type === 'range' ? e.value : undefined,
       disabled: !!e.disabled, pressed: e.getAttribute('aria-pressed'), checked: e.type === 'radio' || e.type === 'checkbox' ? e.checked : undefined, visible: vis(e) }));
     const out = []; const walk = n => { for (const c of n.childNodes) { if (c.nodeType === 3) { const t = norm(c.nodeValue); if (t && c.parentElement && vis(c.parentElement)) out.push(t); } else if (c.nodeType === 1 && !/^(SCRIPT|STYLE|SVG)$/i.test(c.tagName)) walk(c); } };
     const blocks = [...main.querySelectorAll('p,li,figcaption,legend,h2,h3,h4,dt,dd,th,td,label,summary,.mgh,.mgl-bar,.cunavail,.cstate')].filter(e => vis(e) && ![...e.children].some(c => /^(P|LI|FIGCAPTION|DIV|TABLE|UL|OL|DL)$/.test(c.tagName)));
@@ -52,7 +52,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await click('craft-next'); await rec('S11 next trajectory sample');
   // union
   const C = new Map(), T = new Map();
-  for (const s of states) { for (const c of s.ctl) { const k = c.id ? '#' + c.id : `${c.tag}${c.type ? '[' + c.type + ']' : ''} “${c.name}”`; const e = C.get(k) || { key: k, ...c, seen: [], visibleIn: [], states: {} };
+  for (const s of states) { for (const c of s.ctl) { const k = c.id ? '#' + c.id : `${c.tag}${c.type ? '[' + c.type + ']' : ''} “${c.name}” in #${c.anc}`; /* rev 1.1: non-id keys carry their nearest id ancestor (unique) */ const e = C.get(k) || { key: k, ...c, seen: [], visibleIn: [], states: {} };
       e.seen.push(s.label.split(' ')[0]); if (c.visible) e.visibleIn.push(s.label.split(' ')[0]); e.states[s.label.split(' ')[0]] = { disabled: c.disabled, pressed: c.pressed, checked: c.checked, visible: c.visible }; C.set(k, e); }
     for (const t of s.text) { const k = t.text; const e = T.get(k) || { ...t, visibleIn: [] }; e.visibleIn.push(s.label.split(' ')[0]); T.set(k, e); } }
   const out = { when: new Date().toISOString(), base: BASE, url: '/moon.html?t=2026-06-10T12:00:00Z', states: states.map(s => s.label), errors: errs, controls: [...C.values()], text: [...T.values()] };

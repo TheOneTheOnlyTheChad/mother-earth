@@ -12,7 +12,9 @@
 // Exit: 0 ok · 1 check failed · 2 refused / usage.
 import fs from 'fs'; import crypto from 'crypto'; import path from 'path'; import { execFileSync } from 'child_process'; import { fileURLToPath } from 'url';
 const ROOT = process.env.UW_ROOT || path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const LEDGER = path.join(ROOT, 'phase1/uw/expected-keys.json'), PAGE = path.join(ROOT, 'signals.html');
+const LEDGER = path.join(ROOT, 'phase1/uw/expected-keys.json');
+// each ledger entry names its page ("page"); entries without one are signals.html, as before (Stage 2.b adds moon.html entries)
+const pageOf = pol => path.join(ROOT, (pol && pol.page) || 'signals.html');
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const sri = f => 'sha384-' + crypto.createHash('sha384').update(fs.readFileSync(path.join(ROOT, f))).digest('base64');
 const WELL = /^sha384-[A-Za-z0-9+/]{64}$/;
@@ -32,8 +34,8 @@ if (cmd === '--write') {
   try { hist = execFileSync('git', ['-C', ROOT, 'log', '--all', '-p', '-G', `${esc(file)}\\?v=${key}`, '--', '*.html'], { encoding: 'utf8', maxBuffer: 1 << 28 }); } catch (e) { console.log('git history unavailable: refused'); process.exit(2); }
   const tree = fs.readdirSync(ROOT).filter(n => n.endsWith('.html')).some(n => fs.readFileSync(path.join(ROOT, n), 'utf8').includes(`${file}?v=${key}`));
   if (hist.includes(`${file}?v=${key}`) || tree) { console.log(`REFUSED: ${file}?v=${key} has been used before (${tree ? 'working tree' : 'git history'})`); process.exit(2); }
-  let s = fs.readFileSync(PAGE, 'utf8'); const h = sri(file), refs = [...s.matchAll(refRe(file))];
-  if (refs.length !== L[file].refs) { console.log(`REFUSED: ${file} has ${refs.length} references, policy says ${L[file].refs}`); process.exit(2); }
+  const PAGE = pageOf(L[file]); let s = fs.readFileSync(PAGE, 'utf8'); const h = sri(file), refs = [...s.matchAll(refRe(file))];
+  if (refs.length !== L[file].refs) { console.log(`REFUSED: ${file} has ${refs.length} references in ${path.basename(PAGE)}, policy says ${L[file].refs}`); process.exit(2); }
   for (const m of refs.reverse()) {   // from the end, so earlier offsets stay valid
     const t = tail(s, m.index), n = [...t.matchAll(INT)].length;
     if (L[file].sri && n !== 1) { console.log(`REFUSED: ${file} reference has ${n} integrity assignments (policy: exactly 1); fix the page first`); process.exit(2); }
@@ -45,8 +47,8 @@ if (cmd === '--write') {
   console.log(`stamped ${file} ?v=${key}${L[file].sri ? ' ' + h : ' (plain reference by policy)'}`); process.exit(0);
 }
 if (cmd === '--check') {
-  const s = fs.readFileSync(PAGE, 'utf8'); let bad = 0; const L = ledger();
-  for (const [f, pol] of Object.entries(L)) { let fb = 0; const say = m => { console.log(m); fb++; };
+  let bad = 0; const L = ledger();
+  for (const [f, pol] of Object.entries(L)) { let fb = 0; const say = m => { console.log(m); fb++; }; const s = fs.readFileSync(pageOf(pol), 'utf8');
     if (!pol || !/^\d{12}$/.test(pol.key || '') || typeof pol.sri !== 'boolean' || !Number.isInteger(pol.refs)) { say(`POLICY ${f}: ledger entry malformed`); bad += fb; continue; }
     const refs = [...s.matchAll(refRe(f))];
     if (refs.length !== pol.refs) say(`COUNT ${f}: ${refs.length} references, policy ${pol.refs}`);
@@ -60,7 +62,7 @@ if (cmd === '--check') {
         else if (ints[0] !== sri(f)) say(`DIFFERS ${f}: page ${ints[0]} vs file ${sri(f)}`);
       } else if (ints.length) say(`UNEXPECTED ${f}: integrity on a reference the policy marks plain`);
     }
-    if (!fb) console.log(`OK ${f} ?v=${pol.key} ${pol.sri ? 'SRI' : 'plain by policy'} ×${pol.refs}`); bad += fb; }
+    if (!fb) console.log(`OK ${f} ?v=${pol.key} ${pol.sri ? 'SRI' : 'plain by policy'} ×${pol.refs}${pol.page ? ' in ' + pol.page : ''}`); bad += fb; }
   process.exit(bad ? 1 : 0);
 }
 console.log('usage: --write FILE KEY | --check'); process.exit(2);

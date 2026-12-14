@@ -38,5 +38,17 @@
   "key": "202612141001",
   "sri": true,
   "refs": 1
+ },
+ "uw-moon.js": {
+  "key": "202612142005",
+  "sri": true,
+  "refs": 1,
+  "page": "moon.html"
+ },
+ "uw-moon.css": {
+  "key": "202612142004",
+  "sri": true,
+  "refs": 1,
+  "page": "moon.html"
  }
 }

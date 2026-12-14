@@ -5,6 +5,7 @@
    "key": "#craft-back",
    "locator": "#craft-back",
    "name": "Back to Earth",
+   "anc": "",
    "role": "a",
    "href": "index.html",
    "visibleIn": [
@@ -46,6 +47,7 @@
    "key": "#mg-near",
    "locator": "#mg-near",
    "name": "Near side",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -87,6 +89,7 @@
    "key": "#mg-far",
    "locator": "#mg-far",
    "name": "Far side",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -128,6 +131,7 @@
    "key": "#mg-west",
    "locator": "#mg-west",
    "name": "Turn the view 15 degrees west",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -169,6 +173,7 @@
    "key": "#mg-east",
    "locator": "#mg-east",
    "name": "Turn the view 15 degrees east",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -210,6 +215,7 @@
    "key": "#mg-north",
    "locator": "#mg-north",
    "name": "Turn the view 15 degrees north",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -251,6 +257,7 @@
    "key": "#mg-south",
    "locator": "#mg-south",
    "name": "Turn the view 15 degrees south",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -292,6 +299,7 @@
    "key": "#mg-zin",
    "locator": "#mg-zin",
    "name": "Zoom in on the Moon",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -333,6 +341,7 @@
    "key": "#mg-zout",
    "locator": "#mg-zout",
    "name": "Zoom out",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -374,6 +383,7 @@
    "key": "#mg-lro",
    "locator": "#mg-lro",
    "name": "Show LRO’s dated path",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -415,6 +425,7 @@
    "key": "#mg-lit",
    "locator": "#mg-lit",
    "name": "Lit as now",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -456,6 +467,7 @@
    "key": "#mg-earth",
    "locator": "#mg-earth",
    "name": "As seen from Earth now",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -486,6 +498,7 @@
    "key": "#mg-height",
    "locator": "#mg-height",
    "name": "Show height (LOLA)",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -527,6 +540,7 @@
    "key": "#mg-height-centre",
    "locator": "#mg-height-centre",
    "name": "Read height at centre",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -548,6 +562,7 @@
    "key": "#mg-temp",
    "locator": "#mg-temp",
    "name": "Show temperature (Diviner)",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -589,6 +604,7 @@
    "key": "#mg-temp-centre",
    "locator": "#mg-temp-centre",
    "name": "Read temperature at centre",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -607,9 +623,10 @@
   },
   {
    "id": "MO-C17",
-   "key": "input[radio] “around local noon”",
-   "locator": "input[radio] named “around local noon”",
+   "key": "input[radio] “around local noon” in #mg-temp-mode",
+   "locator": "input[radio] named “around local noon” inside #mg-temp-mode",
    "name": "around local noon",
+   "anc": "mg-temp-mode",
    "role": "input",
    "href": null,
    "visibleIn": [
@@ -648,9 +665,10 @@
   },
   {
    "id": "MO-C18",
-   "key": "input[radio] “around local midnight”",
-   "locator": "input[radio] named “around local midnight”",
+   "key": "input[radio] “around local midnight” in #mg-temp-mode",
+   "locator": "input[radio] named “around local midnight” inside #mg-temp-mode",
    "name": "around local midnight",
+   "anc": "mg-temp-mode",
    "role": "input",
    "href": null,
    "visibleIn": [
@@ -692,6 +710,7 @@
    "key": "#mg-lend",
    "locator": "#mg-lend",
    "name": "Show south-polar neutron record (LEND)",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -733,6 +752,7 @@
    "key": "#mg-lend-pole",
    "locator": "#mg-lend-pole",
    "name": "Turn to the south pole",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -754,6 +774,7 @@
    "key": "#mg-lend-centre",
    "locator": "#mg-lend-centre",
    "name": "Read neutron record at centre",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -775,6 +796,7 @@
    "key": "#mg-lamp",
    "locator": "#mg-lamp",
    "name": "Show south-polar far-UV albedo (LAMP)",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -816,6 +838,7 @@
    "key": "#mg-lamp-pole",
    "locator": "#mg-lamp-pole",
    "name": "Turn to the south pole",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -837,6 +860,7 @@
    "key": "#mg-lamp-centre",
    "locator": "#mg-lamp-centre",
    "name": "Read far-UV albedo at centre",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -858,6 +882,7 @@
    "key": "#mg-minirf",
    "locator": "#mg-minirf",
    "name": "Show south-polar radar CPR (Mini-RF)",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -899,6 +924,7 @@
    "key": "#mg-minirf-pole",
    "locator": "#mg-minirf-pole",
    "name": "Turn to the south pole",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -920,6 +946,7 @@
    "key": "#mg-minirf-centre",
    "locator": "#mg-minirf-centre",
    "name": "Read radar CPR at centre",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -938,22 +965,15 @@
   },
   {
    "id": "MO-C28",
-   "key": "a “Sources”",
-   "locator": "a named “Sources”",
+   "key": "a “Sources” in #mg-temp-leg",
+   "locator": "a named “Sources” inside #mg-temp-leg",
    "name": "Sources",
+   "anc": "mg-temp-leg",
    "role": "a",
    "href": "#craft-sources",
    "visibleIn": [
     "S4",
-    "S4b",
-    "S5lamp",
-    "S5lampr",
-    "S5lend",
-    "S5lendr",
-    "S5minirf",
-    "S5minirfr",
-    "S8",
-    "S8b"
+    "S4b"
    ],
    "initial": {
     "visible": false,
@@ -967,37 +987,62 @@
   },
   {
    "id": "MO-C29",
-   "key": "a “Details”",
-   "locator": "a named “Details”",
+   "key": "a “Sources” in #mg-lend-leg",
+   "locator": "a named “Sources” inside #mg-lend-leg",
+   "name": "Sources",
+   "anc": "mg-lend-leg",
+   "role": "a",
+   "href": "#craft-sources",
+   "visibleIn": [
+    "S5lend",
+    "S5lendr"
+   ],
+   "initial": {
+    "visible": false,
+    "disabled": false,
+    "pressed": null,
+    "checked": null
+   },
+   "semantics": "link: #craft-sources",
+   "level": "P",
+   "check": "moon-preserve: unique by role and name, state as recorded in each listed state"
+  },
+  {
+   "id": "MO-C30",
+   "key": "a “Sources” in #mg-lamp-leg",
+   "locator": "a named “Sources” inside #mg-lamp-leg",
+   "name": "Sources",
+   "anc": "mg-lamp-leg",
+   "role": "a",
+   "href": "#craft-sources",
+   "visibleIn": [
+    "S5lamp",
+    "S5lampr"
+   ],
+   "initial": {
+    "visible": false,
+    "disabled": false,
+    "pressed": null,
+    "checked": null
+   },
+   "semantics": "link: #craft-sources",
+   "level": "P",
+   "check": "moon-preserve: unique by role and name, state as recorded in each listed state"
+  },
+  {
+   "id": "MO-C31",
+   "key": "a “Details” in #mg-lamp-leg",
+   "locator": "a named “Details” inside #mg-lamp-leg",
    "name": "Details",
+   "anc": "mg-lamp-leg",
    "role": "a",
    "href": "sources.html#moonlamp",
    "visibleIn": [
-    "S0",
-    "S1",
-    "S10",
-    "S11",
-    "S2",
-    "S3",
-    "S3b",
-    "S4",
-    "S4b",
     "S5lamp",
-    "S5lampr",
-    "S5lend",
-    "S5lendr",
-    "S5minirf",
-    "S5minirfr",
-    "S6",
-    "S7",
-    "S7b",
-    "S7c",
-    "S8",
-    "S8b",
-    "S9"
+    "S5lampr"
    ],
    "initial": {
-    "visible": true,
+    "visible": false,
     "disabled": false,
     "pressed": null,
     "checked": null
@@ -1007,10 +1052,55 @@
    "check": "moon-preserve: unique by role and name, state as recorded in each listed state"
   },
   {
-   "id": "MO-C30",
+   "id": "MO-C32",
+   "key": "a “Sources” in #mg-minirf-leg",
+   "locator": "a named “Sources” inside #mg-minirf-leg",
+   "name": "Sources",
+   "anc": "mg-minirf-leg",
+   "role": "a",
+   "href": "#craft-sources",
+   "visibleIn": [
+    "S5minirf",
+    "S5minirfr"
+   ],
+   "initial": {
+    "visible": false,
+    "disabled": false,
+    "pressed": null,
+    "checked": null
+   },
+   "semantics": "link: #craft-sources",
+   "level": "P",
+   "check": "moon-preserve: unique by role and name, state as recorded in each listed state"
+  },
+  {
+   "id": "MO-C33",
+   "key": "a “Details” in #mg-minirf-leg",
+   "locator": "a named “Details” inside #mg-minirf-leg",
+   "name": "Details",
+   "anc": "mg-minirf-leg",
+   "role": "a",
+   "href": "sources.html#moonminirf",
+   "visibleIn": [
+    "S5minirf",
+    "S5minirfr"
+   ],
+   "initial": {
+    "visible": false,
+    "disabled": false,
+    "pressed": null,
+    "checked": null
+   },
+   "semantics": "link: sources.html#moonminirf",
+   "level": "P",
+   "check": "moon-preserve: unique by role and name, state as recorded in each listed state"
+  },
+  {
+   "id": "MO-C34",
    "key": "#mg-lroc",
    "locator": "#mg-lroc",
    "name": "Show a detailed site: Apollo 11 (LROC)",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -1048,10 +1138,11 @@
    "check": "moon-preserve: unique by id, state as recorded in each listed state; operated"
   },
   {
-   "id": "MO-C31",
-   "key": "input[radio] “Area, about 4.2 km across (4 m a pixel)”",
-   "locator": "input[radio] named “Area, about 4.2 km across (4 m a pixel)”",
+   "id": "MO-C35",
+   "key": "input[radio] “Area, about 4.2 km across (4 m a pixel)” in #mg-lroc-panel",
+   "locator": "input[radio] named “Area, about 4.2 km across (4 m a pixel)” inside #mg-lroc-panel",
    "name": "Area, about 4.2 km across (4 m a pixel)",
+   "anc": "mg-lroc-panel",
    "role": "input",
    "href": null,
    "visibleIn": [
@@ -1070,10 +1161,11 @@
    "check": "moon-preserve: unique by role and name, state as recorded in each listed state"
   },
   {
-   "id": "MO-C32",
-   "key": "input[radio] “Site, 512 m across (0.5 m a pixel)”",
-   "locator": "input[radio] named “Site, 512 m across (0.5 m a pixel)”",
+   "id": "MO-C36",
+   "key": "input[radio] “Site, 512 m across (0.5 m a pixel)” in #mg-lroc-panel",
+   "locator": "input[radio] named “Site, 512 m across (0.5 m a pixel)” inside #mg-lroc-panel",
    "name": "Site, 512 m across (0.5 m a pixel)",
+   "anc": "mg-lroc-panel",
    "role": "input",
    "href": null,
    "visibleIn": [
@@ -1092,10 +1184,11 @@
    "check": "moon-preserve: unique by role and name, state as recorded in each listed state"
   },
   {
-   "id": "MO-C33",
+   "id": "MO-C37",
    "key": "#mg-lroc-ptr",
    "locator": "#mg-lroc-ptr",
    "name": "Show the Apollo 11 Lunar Module descent stage (position from LROC’s 2016 list)",
+   "anc": "",
    "role": "input",
    "href": null,
    "visibleIn": [
@@ -1113,10 +1206,11 @@
    "check": "moon-preserve: unique by id, state as recorded in each listed state"
   },
   {
-   "id": "MO-C34",
+   "id": "MO-C38",
    "key": "#mg-lroc-retry",
    "locator": "#mg-lroc-retry",
    "name": "Retry",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [],
@@ -1131,10 +1225,34 @@
    "check": "moon-preserve: unique by id, state as recorded in each listed state"
   },
   {
-   "id": "MO-C35",
+   "id": "MO-C39",
+   "key": "a “Details” in #mg-lroc-fig",
+   "locator": "a named “Details” inside #mg-lroc-fig",
+   "name": "Details",
+   "anc": "mg-lroc-fig",
+   "role": "a",
+   "href": "sources.html#moonlroc",
+   "visibleIn": [
+    "S7",
+    "S7b",
+    "S7c"
+   ],
+   "initial": {
+    "visible": false,
+    "disabled": false,
+    "pressed": null,
+    "checked": null
+   },
+   "semantics": "link: sources.html#moonlroc",
+   "level": "P",
+   "check": "moon-preserve: unique by role and name, state as recorded in each listed state"
+  },
+  {
+   "id": "MO-C40",
    "key": "#mg-pts",
    "locator": "#mg-pts",
    "name": "Show one pass of laser returns (LOLA, 4 Aug 2013)",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -1172,10 +1290,11 @@
    "check": "moon-preserve: unique by id, state as recorded in each listed state"
   },
   {
-   "id": "MO-C36",
+   "id": "MO-C41",
    "key": "#mg-pts-prev",
    "locator": "#mg-pts-prev",
    "name": "◀ Previous frame",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -1193,10 +1312,11 @@
    "check": "moon-preserve: unique by id, state as recorded in each listed state"
   },
   {
-   "id": "MO-C37",
+   "id": "MO-C42",
    "key": "#mg-pts-next",
    "locator": "#mg-pts-next",
    "name": "Next frame ▶",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -1214,10 +1334,11 @@
    "check": "moon-preserve: unique by id, state as recorded in each listed state; operated"
   },
   {
-   "id": "MO-C38",
+   "id": "MO-C43",
    "key": "#mg-pts-ret",
    "locator": "#mg-pts-ret",
    "name": "Next return in this frame",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -1235,10 +1356,11 @@
    "check": "moon-preserve: unique by id, state as recorded in each listed state"
   },
   {
-   "id": "MO-C39",
+   "id": "MO-C44",
    "key": "#mg-pts-centre",
    "locator": "#mg-pts-centre",
    "name": "Read laser return nearest the centre",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -1256,10 +1378,11 @@
    "check": "moon-preserve: unique by id, state as recorded in each listed state"
   },
   {
-   "id": "MO-C40",
+   "id": "MO-C45",
    "key": "#mg-pts-turn",
    "locator": "#mg-pts-turn",
    "name": "Turn to the 2013 pass",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -1277,10 +1400,55 @@
    "check": "moon-preserve: unique by id, state as recorded in each listed state"
   },
   {
-   "id": "MO-C41",
+   "id": "MO-C46",
+   "key": "a “Sources” in #mg-pts-leg",
+   "locator": "a named “Sources” inside #mg-pts-leg",
+   "name": "Sources",
+   "anc": "mg-pts-leg",
+   "role": "a",
+   "href": "#craft-sources",
+   "visibleIn": [
+    "S8",
+    "S8b"
+   ],
+   "initial": {
+    "visible": false,
+    "disabled": false,
+    "pressed": null,
+    "checked": null
+   },
+   "semantics": "link: #craft-sources",
+   "level": "P",
+   "check": "moon-preserve: unique by role and name, state as recorded in each listed state"
+  },
+  {
+   "id": "MO-C47",
+   "key": "a “Details” in #mg-pts-leg",
+   "locator": "a named “Details” inside #mg-pts-leg",
+   "name": "Details",
+   "anc": "mg-pts-leg",
+   "role": "a",
+   "href": "sources.html#moonlolapts",
+   "visibleIn": [
+    "S8",
+    "S8b"
+   ],
+   "initial": {
+    "visible": false,
+    "disabled": false,
+    "pressed": null,
+    "checked": null
+   },
+   "semantics": "link: sources.html#moonlolapts",
+   "level": "P",
+   "check": "moon-preserve: unique by role and name, state as recorded in each listed state"
+  },
+  {
+   "id": "MO-C48",
    "key": "#craft-prev",
    "locator": "#craft-prev",
    "name": "Earlier sample",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -1318,10 +1486,11 @@
    "check": "moon-preserve: unique by id, state as recorded in each listed state"
   },
   {
-   "id": "MO-C42",
+   "id": "MO-C49",
    "key": "#craft-range",
    "locator": "#craft-range",
    "name": "Time of the position shown",
+   "anc": "",
    "role": "input",
    "href": null,
    "visibleIn": [
@@ -1359,10 +1528,11 @@
    "check": "moon-preserve: unique by id, state as recorded in each listed state"
   },
   {
-   "id": "MO-C43",
+   "id": "MO-C50",
    "key": "#craft-next",
    "locator": "#craft-next",
    "name": "Later sample",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -1400,10 +1570,11 @@
    "check": "moon-preserve: unique by id, state as recorded in each listed state; operated"
   },
   {
-   "id": "MO-C44",
+   "id": "MO-C51",
    "key": "#cr-toggle",
    "locator": "#cr-toggle",
    "name": "Show CRaTER’s event counts (dated record)",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -1441,10 +1612,11 @@
    "check": "moon-preserve: unique by id, state as recorded in each listed state"
   },
   {
-   "id": "MO-C45",
+   "id": "MO-C52",
    "key": "#cr-retry",
    "locator": "#cr-retry",
    "name": "Retry",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [],
@@ -1459,38 +1631,19 @@
    "check": "moon-preserve: unique by id, state as recorded in each listed state"
   },
   {
-   "id": "MO-C46",
-   "key": "a “10.17189/2c1t-ph72”",
-   "locator": "a named “10.17189/2c1t-ph72”",
+   "id": "MO-C53",
+   "key": "a “10.17189/2c1t-ph72” in #cr-fig",
+   "locator": "a named “10.17189/2c1t-ph72” inside #cr-fig",
    "name": "10.17189/2c1t-ph72",
+   "anc": "cr-fig",
    "role": "a",
    "href": "https://doi.org/10.17189/2c1t-ph72",
    "visibleIn": [
-    "S0",
-    "S1",
     "S10",
-    "S11",
-    "S2",
-    "S3",
-    "S3b",
-    "S4",
-    "S4b",
-    "S5lamp",
-    "S5lampr",
-    "S5lend",
-    "S5lendr",
-    "S5minirf",
-    "S5minirfr",
-    "S6",
-    "S7",
-    "S7b",
-    "S7c",
-    "S8",
-    "S8b",
-    "S9"
+    "S11"
    ],
    "initial": {
-    "visible": true,
+    "visible": false,
     "disabled": false,
     "pressed": null,
     "checked": null
@@ -1500,10 +1653,33 @@
    "check": "moon-preserve: unique by role and name, state as recorded in each listed state"
   },
   {
-   "id": "MO-C47",
-   "key": "summary “All 145 groups as a table”",
-   "locator": "summary named “All 145 groups as a table”",
+   "id": "MO-C54",
+   "key": "a “Details” in #cr-fig",
+   "locator": "a named “Details” inside #cr-fig",
+   "name": "Details",
+   "anc": "cr-fig",
+   "role": "a",
+   "href": "sources.html#mooncrater",
+   "visibleIn": [
+    "S10",
+    "S11"
+   ],
+   "initial": {
+    "visible": false,
+    "disabled": false,
+    "pressed": null,
+    "checked": null
+   },
+   "semantics": "link: sources.html#mooncrater",
+   "level": "P",
+   "check": "moon-preserve: unique by role and name, state as recorded in each listed state"
+  },
+  {
+   "id": "MO-C55",
+   "key": "summary “All 145 groups as a table” in #cr-fig",
+   "locator": "summary named “All 145 groups as a table” inside #cr-fig",
    "name": "All 145 groups as a table",
+   "anc": "cr-fig",
    "role": "summary",
    "href": null,
    "visibleIn": [
@@ -1521,10 +1697,11 @@
    "check": "moon-preserve: unique by role and name, state as recorded in each listed state"
   },
   {
-   "id": "MO-C48",
+   "id": "MO-C56",
    "key": "#craft-mission-0",
    "locator": "#craft-mission-0",
    "name": "Lunar Reconnaissance Orbiter",
+   "anc": "",
    "role": "button",
    "href": null,
    "visibleIn": [
@@ -1562,10 +1739,11 @@
    "check": "moon-preserve: unique by id, state as recorded in each listed state"
   },
   {
-   "id": "MO-C49",
-   "key": "a “Archive at NAIF”",
-   "locator": "a named “Archive at NAIF”",
+   "id": "MO-C57",
+   "key": "a “Archive at NAIF” in #craft-sources",
+   "locator": "a named “Archive at NAIF” inside #craft-sources",
    "name": "Archive at NAIF",
+   "anc": "craft-sources",
    "role": "a",
    "href": "https://naif.jpl.nasa.gov/pub/naif/pds/data/lro-l-spice-6-v1.0/lrosp_1000/",
    "visibleIn": [
@@ -1603,10 +1781,53 @@
    "check": "moon-preserve: unique by role and name, state as recorded in each listed state"
   },
   {
-   "id": "MO-C50",
-   "key": "a “10.17189/tnyt-7007”",
-   "locator": "a named “10.17189/tnyt-7007”",
+   "id": "MO-C58",
+   "key": "a “Details” in #craft-sources",
+   "locator": "a named “Details” inside #craft-sources",
+   "name": "Details",
+   "anc": "craft-sources",
+   "role": "a",
+   "href": "sources.html#skycraft",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S10",
+    "S11",
+    "S2",
+    "S3",
+    "S3b",
+    "S4",
+    "S4b",
+    "S5lamp",
+    "S5lampr",
+    "S5lend",
+    "S5lendr",
+    "S5minirf",
+    "S5minirfr",
+    "S6",
+    "S7",
+    "S7b",
+    "S7c",
+    "S8",
+    "S8b",
+    "S9"
+   ],
+   "initial": {
+    "visible": true,
+    "disabled": false,
+    "pressed": null,
+    "checked": null
+   },
+   "semantics": "link: sources.html#skycraft",
+   "level": "P",
+   "check": "moon-preserve: unique by role and name, state as recorded in each listed state"
+  },
+  {
+   "id": "MO-C59",
+   "key": "a “10.17189/tnyt-7007” in #craft-sources",
+   "locator": "a named “10.17189/tnyt-7007” inside #craft-sources",
    "name": "10.17189/tnyt-7007",
+   "anc": "craft-sources",
    "role": "a",
    "href": "https://doi.org/10.17189/tnyt-7007",
    "visibleIn": [
@@ -1644,10 +1865,11 @@
    "check": "moon-preserve: unique by role and name, state as recorded in each listed state"
   },
   {
-   "id": "MO-C51",
-   "key": "a “10.17189/wj0s-w188”",
-   "locator": "a named “10.17189/wj0s-w188”",
+   "id": "MO-C60",
+   "key": "a “10.17189/wj0s-w188” in #craft-sources",
+   "locator": "a named “10.17189/wj0s-w188” inside #craft-sources",
    "name": "10.17189/wj0s-w188",
+   "anc": "craft-sources",
    "role": "a",
    "href": "https://doi.org/10.17189/wj0s-w188",
    "visibleIn": [
@@ -1685,10 +1907,11 @@
    "check": "moon-preserve: unique by role and name, state as recorded in each listed state"
   },
   {
-   "id": "MO-C52",
-   "key": "a “10.17189/p89b-8w72”",
-   "locator": "a named “10.17189/p89b-8w72”",
+   "id": "MO-C61",
+   "key": "a “10.17189/p89b-8w72” in #craft-sources",
+   "locator": "a named “10.17189/p89b-8w72” inside #craft-sources",
    "name": "10.17189/p89b-8w72",
+   "anc": "craft-sources",
    "role": "a",
    "href": "https://doi.org/10.17189/p89b-8w72",
    "visibleIn": [
@@ -1726,10 +1949,11 @@
    "check": "moon-preserve: unique by role and name, state as recorded in each listed state"
   },
   {
-   "id": "MO-C53",
-   "key": "a “10.17189/1520645”",
-   "locator": "a named “10.17189/1520645”",
+   "id": "MO-C62",
+   "key": "a “10.17189/1520645” in #craft-sources",
+   "locator": "a named “10.17189/1520645” inside #craft-sources",
    "name": "10.17189/1520645",
+   "anc": "craft-sources",
    "role": "a",
    "href": "https://doi.org/10.17189/1520645",
    "visibleIn": [
@@ -1767,10 +1991,53 @@
    "check": "moon-preserve: unique by role and name, state as recorded in each listed state"
   },
   {
-   "id": "MO-C54",
-   "key": "a “Sources & Details”",
-   "locator": "a named “Sources & Details”",
+   "id": "MO-C63",
+   "key": "a “10.17189/2c1t-ph72” in #craft-sources",
+   "locator": "a named “10.17189/2c1t-ph72” inside #craft-sources",
+   "name": "10.17189/2c1t-ph72",
+   "anc": "craft-sources",
+   "role": "a",
+   "href": "https://doi.org/10.17189/2c1t-ph72",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S10",
+    "S11",
+    "S2",
+    "S3",
+    "S3b",
+    "S4",
+    "S4b",
+    "S5lamp",
+    "S5lampr",
+    "S5lend",
+    "S5lendr",
+    "S5minirf",
+    "S5minirfr",
+    "S6",
+    "S7",
+    "S7b",
+    "S7c",
+    "S8",
+    "S8b",
+    "S9"
+   ],
+   "initial": {
+    "visible": true,
+    "disabled": false,
+    "pressed": null,
+    "checked": null
+   },
+   "semantics": "link: https://doi.org/10.17189/2c1t-ph72",
+   "level": "P",
+   "check": "moon-preserve: unique by role and name, state as recorded in each listed state"
+  },
+  {
+   "id": "MO-C64",
+   "key": "a “Sources & Details” in #craft-sources",
+   "locator": "a named “Sources & Details” inside #craft-sources",
    "name": "Sources & Details",
+   "anc": "craft-sources",
    "role": "a",
    "href": "sources.html",
    "visibleIn": [
@@ -1808,10 +2075,11 @@
    "check": "moon-preserve: unique by role and name, state as recorded in each listed state"
   },
   {
-   "id": "MO-C55",
+   "id": "MO-C65",
    "key": "#mg-lro-time",
    "locator": "#mg-lro-time",
    "name": "change the time",
+   "anc": "",
    "role": "a",
    "href": "#craft-controls",
    "visibleIn": [
@@ -3404,11 +3672,15 @@
   },
   {
    "id": "MO-S045",
-   "text": "Sunlight calculated for 14 Dec 2026 11:19 UTC · device clock COMPUTED Sun overhead at 1.4°S 115.9°E · Earth overhead at 0.2°N 5.0°W 24.3% of the Earth-facing disc is lit The percentage is for the view from Earth’s centre. The close view can show a different lit share. Calculated, not observed. A smooth sphere: no crater shadows, no earthshine, no eclipses. The position of the day–night line is the calculated thing. Night side shown faintly as a display aid; this is not earthshine. Sun, Earth and Moon positions and Moon orientation: JPL DE440 via NAIF.",
+   "text": "Sunlight calculated for 14 Dec 2026 11:44 UTC · device clock COMPUTED Sun overhead at 1.4°S 115.7°E · Earth overhead at 0.1°N 5.1°W 24.4% of the Earth-facing disc is lit The percentage is for the view from Earth’s centre. The close view can show a different lit share. Calculated, not observed. A smooth sphere: no crater shadows, no earthshine, no eclipses. The position of the day–night line is the calculated thing. Night side shown faintly as a display aid; this is not earthshine. Sun, Earth and Moon positions and Moon orientation: JPL DE440 via NAIF.",
    "where": "mg-lit-read",
    "tag": "p",
    "visibleIn": [
-    "S1"
+    "S1",
+    "S6",
+    "S7",
+    "S7b",
+    "S7c"
    ],
    "kind": "statement",
    "dynamic": true,
@@ -3437,7 +3709,7 @@
   },
   {
    "id": "MO-S047",
-   "text": "Sunlight calculated for 14 Dec 2026 11:19 UTC · device clock COMPUTED Sun overhead at 1.4°S 115.9°E · Earth overhead at 0.2°N 5.0°W 24.3% of the Earth-facing disc is lit Earth view: centred on Earth using the same calculated UTC minute. From the Earth’s centre, Moon’s north up — not how it is tilted in your sky. A drag, a zoom or any view button returns to the close view. Calculated, not observed. A smooth sphere: no crater shadows, no earthshine, no eclipses. The position of the day–night line is the calculated thing. Night side shown faintly as a display aid; this is not earthshine. Sun, Earth and Moon positions and Moon orientation: JPL DE440 via NAIF.",
+   "text": "Sunlight calculated for 14 Dec 2026 11:44 UTC · device clock COMPUTED Sun overhead at 1.4°S 115.7°E · Earth overhead at 0.1°N 5.1°W 24.4% of the Earth-facing disc is lit Earth view: centred on Earth using the same calculated UTC minute. From the Earth’s centre, Moon’s north up — not how it is tilted in your sky. A drag, a zoom or any view button returns to the close view. Calculated, not observed. A smooth sphere: no crater shadows, no earthshine, no eclipses. The position of the day–night line is the calculated thing. Night side shown faintly as a display aid; this is not earthshine. Sun, Earth and Moon positions and Moon orientation: JPL DE440 via NAIF.",
    "where": "mg-lit-read",
    "tag": "p",
    "visibleIn": [
@@ -3510,7 +3782,7 @@
   },
   {
    "id": "MO-S052",
-   "text": "0.17°N, 5.05°W (centre of view): −900 m relative to the 1,737.4 km reference sphere · value of the 0.125° cell containing this point (no interpolation).",
+   "text": "0.15°N, 5.07°W (centre of view): −900 m relative to the 1,737.4 km reference sphere · value of the 0.125° cell containing this point (no interpolation).",
    "where": "mg-height-read",
    "tag": "p",
    "visibleIn": [
@@ -3875,7 +4147,7 @@
   },
   {
    "id": "MO-S077",
-   "text": "85.00°S, 5.05°W (centre of view): −0.4% ± 0.3 pp relative difference in the archived CSETN_RATE field from the 80–85°S band, 60 km-wide disc (± is a formal counting-error estimate assuming independent archive errors) · 129 archived cells in the 60 km-wide disc · 0.5° cell centred 85.25°S, 5.25°W · exposure of this cell in the archive: 508 s (accumulated 2011–2016).",
+   "text": "85.00°S, 5.07°W (centre of view): −0.4% ± 0.3 pp relative difference in the archived CSETN_RATE field from the 80–85°S band, 60 km-wide disc (± is a formal counting-error estimate assuming independent archive errors) · 129 archived cells in the 60 km-wide disc · 0.5° cell centred 85.25°S, 5.25°W · exposure of this cell in the archive: 508 s (accumulated 2011–2016).",
    "where": "mg-lend-read",
    "tag": "p",
    "visibleIn": [
@@ -4038,7 +4310,7 @@
   },
   {
    "id": "MO-S088",
-   "text": "85.00°S, 5.05°W (centre of view): Lyman-α albedo estimate 0.036 · Mother Earth’s 960 m average of 16 of 16 archive pixels; LAMP night side, Sept 2009 – Sept 2010; measured far-UV brightness ÷ modelled night-time illumination · 960 m cell centred 85.01°S, 5.14°W. The third decimal is our rounding, not the estimate’s accuracy.",
+   "text": "85.00°S, 5.07°W (centre of view): Lyman-α albedo estimate 0.036 · Mother Earth’s 960 m average of 16 of 16 archive pixels; LAMP night side, Sept 2009 – Sept 2010; measured far-UV brightness ÷ modelled night-time illumination · 960 m cell centred 85.01°S, 5.14°W. The third decimal is our rounding, not the estimate’s accuracy.",
    "where": "mg-lamp-read",
    "tag": "p",
    "visibleIn": [
@@ -4186,7 +4458,7 @@
   },
   {
    "id": "MO-S098",
-   "text": "82.00°S, 5.05°W (centre of view): circular polarization ratio (CPR) 0.43 · archived Mini-RF south-polar mosaic, 12.6 cm radar · archive grid cell at sample 625, line 392, centred 82.00°S, 5.03°W. Rounded once to 0.01; the rounding is not the accuracy. This ratio alone does not identify the material.",
+   "text": "82.00°S, 5.07°W (centre of view): circular polarization ratio (CPR) 0.43 · archived Mini-RF south-polar mosaic, 12.6 cm radar · archive grid cell at sample 625, line 392, centred 82.00°S, 5.03°W. Rounded once to 0.01; the rounding is not the accuracy. This ratio alone does not identify the material.",
    "where": "mg-minirf-read",
    "tag": "p",
    "visibleIn": [
@@ -4200,26 +4472,6 @@
   },
   {
    "id": "MO-S099",
-   "text": "Sunlight calculated for 14 Dec 2026 11:20 UTC · device clock COMPUTED Sun overhead at 1.4°S 115.9°E · Earth overhead at 0.2°N 5.0°W 24.3% of the Earth-facing disc is lit The percentage is for the view from Earth’s centre. The close view can show a different lit share. Calculated, not observed. A smooth sphere: no crater shadows, no earthshine, no eclipses. The position of the day–night line is the calculated thing. Night side shown faintly as a display aid; this is not earthshine. Sun, Earth and Moon positions and Moon orientation: JPL DE440 via NAIF.",
-   "where": "mg-lit-read",
-   "tag": "p",
-   "visibleIn": [
-    "S6",
-    "S7",
-    "S7b",
-    "S7c",
-    "S8",
-    "S8b",
-    "S9"
-   ],
-   "kind": "statement",
-   "dynamic": true,
-   "match": "prefix /^Sunlight calculated for /",
-   "K": true,
-   "credit": true
-  },
-  {
-   "id": "MO-S100",
    "text": "Centre of view: 1°N 23°E · near side",
    "where": "mg-read",
    "tag": "p",
@@ -4236,7 +4488,7 @@
    "credit": false
   },
   {
-   "id": "MO-S101",
+   "id": "MO-S100",
    "text": "Ring: locator for the Apollo 11 site (marks the place, not the image’s footprint). The globe’s picture is about 5 km a pixel, so the detail is shown below.",
    "where": "mg-lroc-loc",
    "tag": "p",
@@ -4252,7 +4504,7 @@
    "credit": false
   },
   {
-   "id": "MO-S102",
+   "id": "MO-S101",
    "text": "Detailed site: the Apollo 11 landing site OBSERVED",
    "where": "mg-lroc-h",
    "tag": "h4",
@@ -4268,7 +4520,7 @@
    "credit": false
   },
   {
-   "id": "MO-S103",
+   "id": "MO-S102",
    "text": "View",
    "where": "mg-lroc-panel",
    "tag": "legend",
@@ -4284,7 +4536,7 @@
    "credit": false
   },
   {
-   "id": "MO-S104",
+   "id": "MO-S103",
    "text": "Area, about 4.2 km across (4 m a pixel)",
    "where": "mg-lroc-panel",
    "tag": "label",
@@ -4300,7 +4552,7 @@
    "credit": false
   },
   {
-   "id": "MO-S105",
+   "id": "MO-S104",
    "text": "Site, 512 m across (0.5 m a pixel)",
    "where": "mg-lroc-panel",
    "tag": "label",
@@ -4316,7 +4568,7 @@
    "credit": false
   },
   {
-   "id": "MO-S106",
+   "id": "MO-S105",
    "text": "1 km",
    "where": "mg-lroc-fig",
    "tag": "div",
@@ -4330,7 +4582,7 @@
    "credit": false
   },
   {
-   "id": "MO-S107",
+   "id": "MO-S106",
    "text": "North up, east right. Sun low in the west, so shadows point east.",
    "where": "mg-lroc-fig",
    "tag": "p",
@@ -4346,7 +4598,7 @@
    "credit": false
   },
   {
-   "id": "MO-S108",
+   "id": "MO-S107",
    "text": "Hatched: no image data.",
    "where": "mg-lroc-nd-key",
    "tag": "p",
@@ -4360,7 +4612,7 @@
    "credit": false
   },
   {
-   "id": "MO-S109",
+   "id": "MO-S108",
    "text": "One observation by LRO’s Narrow Angle Camera (M150368601, left and right cameras), 22 January 2011, 20:48:53–20:49:11 UTC. LROC’s map-projected orthophoto from the PDS, averaged to 4 m (2 × 2 blocks of the 2 m orthophoto; blocks with at least 2 of 4 valid pixels); what the eye can resolve depends on your screen. Brightness stretched for display; not a measured reflectance. Credit: NASA/GSFC/Arizona State University.",
    "where": "mg-lroc-cap",
    "tag": "p",
@@ -4374,7 +4626,7 @@
    "credit": true
   },
   {
-   "id": "MO-S110",
+   "id": "MO-S109",
    "text": "The box on the area view marks the site view. The picture shows the surface on one day in 2011 under that day’s light; the globe’s lighting and layers do not change it. Details",
    "where": "mg-lroc-fig",
    "tag": "p",
@@ -4390,7 +4642,7 @@
    "credit": false
   },
   {
-   "id": "MO-S111",
+   "id": "MO-S110",
    "text": "Show the Apollo 11 Lunar Module descent stage (position from LROC’s 2016 list)",
    "where": "mg-lroc-ptr-l",
    "tag": "label",
@@ -4405,7 +4657,7 @@
    "credit": true
   },
   {
-   "id": "MO-S112",
+   "id": "MO-S111",
    "text": "100 m",
    "where": "mg-lroc-fig",
    "tag": "div",
@@ -4420,7 +4672,7 @@
    "credit": false
   },
   {
-   "id": "MO-S113",
+   "id": "MO-S112",
    "text": "One observation by LRO’s Narrow Angle Camera (M150368601, left and right cameras), 22 January 2011, 20:48:53–20:49:11 UTC. LROC’s map-projected orthophoto from the PDS, shown at its native pixel spacing of 0.5 m; what the eye can resolve depends on your screen. Brightness stretched for display; not a measured reflectance. Credit: NASA/GSFC/Arizona State University.",
    "where": "mg-lroc-cap",
    "tag": "p",
@@ -4431,6 +4683,24 @@
    "kind": "statement",
    "dynamic": false,
    "match": "exact",
+   "K": true,
+   "credit": true
+  },
+  {
+   "id": "MO-S113",
+   "text": "Sunlight calculated for 14 Dec 2026 11:45 UTC · device clock COMPUTED Sun overhead at 1.4°S 115.7°E · Earth overhead at 0.1°N 5.1°W 24.4% of the Earth-facing disc is lit The percentage is for the view from Earth’s centre. The close view can show a different lit share. Calculated, not observed. A smooth sphere: no crater shadows, no earthshine, no eclipses. The position of the day–night line is the calculated thing. Night side shown faintly as a display aid; this is not earthshine. Sun, Earth and Moon positions and Moon orientation: JPL DE440 via NAIF.",
+   "where": "mg-lit-read",
+   "tag": "p",
+   "visibleIn": [
+    "S10",
+    "S11",
+    "S8",
+    "S8b",
+    "S9"
+   ],
+   "kind": "statement",
+   "dynamic": true,
+   "match": "prefix /^Sunlight calculated for /",
    "K": true,
    "credit": true
   },
@@ -4543,21 +4813,6 @@
   },
   {
    "id": "MO-S121",
-   "text": "Sunlight calculated for 14 Dec 2026 11:21 UTC · device clock COMPUTED Sun overhead at 1.4°S 115.9°E · Earth overhead at 0.2°N 5.0°W 24.3% of the Earth-facing disc is lit The percentage is for the view from Earth’s centre. The close view can show a different lit share. Calculated, not observed. A smooth sphere: no crater shadows, no earthshine, no eclipses. The position of the day–night line is the calculated thing. Night side shown faintly as a display aid; this is not earthshine. Sun, Earth and Moon positions and Moon orientation: JPL DE440 via NAIF.",
-   "where": "mg-lit-read",
-   "tag": "p",
-   "visibleIn": [
-    "S10",
-    "S11"
-   ],
-   "kind": "statement",
-   "dynamic": true,
-   "match": "prefix /^Sunlight calculated for /",
-   "K": true,
-   "credit": true
-  },
-  {
-   "id": "MO-S122",
    "text": "CRaTER good-event counts on LRO, 10 June 2026 (UTC), plus 11 June 00:00–00:10 OBSERVED",
    "where": "cr-h",
    "tag": "h4",
@@ -4572,7 +4827,7 @@
    "credit": true
   },
   {
-   "id": "MO-S123",
+   "id": "MO-S122",
    "text": "Events counted a second in each 10-minute group: close to 30 all day, a little higher from 12:40 to 13:10 UTC. The full list is in the table below.",
    "where": "cr-alt",
    "tag": "p",
@@ -4587,7 +4842,7 @@
    "credit": false
   },
   {
-   "id": "MO-S124",
+   "id": "MO-S123",
    "text": "10 June 2026, 12:00–12:10 UTC (grouped by record time): 28.96 events a second, ±0.22 approximate counting benchmark (17,378 events in 600 s). Instrument counts on LRO, not a dose or a surface value.",
    "where": "cr-read",
    "tag": "p",
@@ -4602,7 +4857,7 @@
    "credit": false
   },
   {
-   "id": "MO-S125",
+   "id": "MO-S124",
    "text": "Archived good-event counts recorded by CRaTER on LRO. The rate depends on the instrument’s detector thresholds, coincidence selection and operating state. These are instrument event counts, not a radiation dose, a particle flux or conditions at a place on the Moon’s surface. This record stays near 30 events per second; the causes of its variation have not been determined here.",
    "where": "cr-fig",
    "tag": "p",
@@ -4617,7 +4872,7 @@
    "credit": true
   },
   {
-   "id": "MO-S126",
+   "id": "MO-S125",
    "text": "Line: events a second in each group. Bars: an approximate counting benchmark (√N ÷ 600 s) calculated by Mother Earth, barely visible at this scale. They leave out timing, dead time, instrument effects and real variation, and they do not cover the scatter seen between groups.",
    "where": "cr-fig",
    "tag": "p",
@@ -4632,7 +4887,7 @@
    "credit": false
   },
   {
-   "id": "MO-S127",
+   "id": "MO-S126",
    "text": "Grouped into 10-minute steps by UTC record time; a group is shown only when all 600 one-second records are present and the instrument settings are nominal, otherwise it is left as a hatched gap. No live-time correction. The time chosen in the drawing selects a group; it does not place an event on the path. Archived record (NASA PDS release 67), not a live reading. Source: Spence (2026), LRO CRaTER Level 2 secondary science, DOI 10.17189/2c1t-ph72. Details",
    "where": "cr-fig",
    "tag": "p",
@@ -4647,7 +4902,7 @@
    "credit": true
   },
   {
-   "id": "MO-S128",
+   "id": "MO-S127",
    "text": "All 145 groups as a table",
    "where": "cr-fig",
    "tag": "summary",
@@ -4662,7 +4917,7 @@
    "credit": false
   },
   {
-   "id": "MO-S129",
+   "id": "MO-S128",
    "text": "Dated LRO example · 10–11 June 2026 UTC Calculated from NASA/GSFC’s definitive trajectory · 10 Jun 12:01 UTC · change the time 82.3 km above the reference sphere Path shown: 10 Jun 10:01 to 10 Jun 14:01 UTC, joining LRO’s one-minute positions. The line is the spacecraft’s flight path above a spherical Moon (radius 1,737.4 km), not a track on the ground; the marker is enlarged so it can be seen. Moon orientation: JPL DE440 via NAIF.",
    "where": "mg-lro-read",
    "tag": "p",
@@ -4676,7 +4931,7 @@
    "credit": true
   },
   {
-   "id": "MO-S130",
+   "id": "MO-S129",
    "text": "Historical snapshot — 10 Jun 2026, 12:01 UTC.",
    "where": "craft-state",
    "tag": "p",
@@ -4690,7 +4945,7 @@
    "credit": false
   },
   {
-   "id": "MO-S131",
+   "id": "MO-S130",
    "text": "Viewed face-on to LRO's orbit plane on this day; lunar north is up. Body and path are drawn to one scale. The spacecraft marker is enlarged. Path shown: 10 Jun 2026, 10:01 UTC to 10 Jun 2026, 14:01 UTC, one point every 1 min.",
    "where": "craft-scale",
    "tag": "p",
@@ -4704,7 +4959,7 @@
    "credit": false
   },
   {
-   "id": "MO-S132",
+   "id": "MO-S131",
    "text": "Calculated position · NASA/GSFC FDF definitive trajectory (NASA PDS) · 10 Jun 2026, 12:01 UTC",
    "where": "craft-read",
    "tag": "dd",
@@ -4718,7 +4973,7 @@
    "credit": true
   },
   {
-   "id": "MO-S133",
+   "id": "MO-S132",
    "text": "1,820 km",
    "where": "craft-read",
    "tag": "dd",
@@ -4732,7 +4987,7 @@
    "credit": false
   },
   {
-   "id": "MO-S134",
+   "id": "MO-S133",
    "text": "82 km (our subtraction: centre distance − 1,737 km)",
    "where": "craft-read",
    "tag": "dd",

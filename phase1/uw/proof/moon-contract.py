@@ -31,9 +31,9 @@ def lvl(k): return 'P'
 rows = []
 for c in cen['controls']:
     k = c['key']; first = cen['states'][0].split(' ')[0]; s0 = c['states'].get(first, {})
-    loc = k if k.startswith('#') else f"{c['tag']}{('['+c['type']+']') if c['type'] else ''} named “{c['name']}”"
-    sem = SEM.get(k) or (('link: ' + (c.get('href') or '')) if c['tag'] == 'a' else 'as labelled')
-    rows.append(dict(id=f"MO-C{len(rows)+1:02d}", key=k, locator=loc, name=c['name'], role=c['role'] or c['tag'], href=c.get('href'), visibleIn=sorted(set(c['visibleIn'])),
+    loc = k if k.startswith('#') else f"{c['tag']}{('['+c['type']+']') if c['type'] else ''} named “{c['name']}” inside #{c.get('anc','')}"
+    sem = SEM.get(k) or SEM.get(k.split(' in #')[0]) or (('link: ' + (c.get('href') or '')) if c['tag'] == 'a' else 'as labelled')
+    rows.append(dict(id=f"MO-C{len(rows)+1:02d}", key=k, locator=loc, name=c['name'], anc=c.get('anc',''), role=c['role'] or c['tag'], href=c.get('href'), visibleIn=sorted(set(c['visibleIn'])),
         initial={'visible': s0.get('visible'), 'disabled': s0.get('disabled'), 'pressed': s0.get('pressed'), 'checked': s0.get('checked')}, semantics=sem, level='P',
         check='moon-preserve: unique by ' + ('id' if k.startswith('#') else 'role and name') + ', state as recorded in each listed state' + ('; operated' if k in ('#mg-lit','#mg-earth','#mg-height','#mg-temp','#mg-lroc','#mg-pts-next','#craft-next','#mg-lro-time','#craft-back','#mg-lro') else '')))
 BEH = [

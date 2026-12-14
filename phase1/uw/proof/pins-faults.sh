@@ -60,4 +60,34 @@ expect "D2 v2 accepts the same reviewed bytes under hostile local git settings (
 fresh; cp "$ROOT/phase1/uw/diff-confine.mjs" "$ROOT/phase1/uw/approved-files.json" "$W/t/phase1/uw/"; printf ' ' >> "$W/t/signals-landsat.js"
 expect "D3 v2: one changed byte fails" 1 "DIFFERS signals-landsat.js" env UW_ROOT="$W/t" node "$W/t/phase1/uw/diff-confine.mjs"
 fresh; expect "D4 v2 --record refuses without the reviewed candidate id" 2 "REFUSED: --record needs" env UW_ROOT="$W/t" node "$W/t/phase1/uw/diff-confine.mjs" --record
+# ---- Stage 2.b Moon page entries (moon.html loader for uw-moon.js / uw-moon.css) ----
+fresh; expect "M0 unmodified copy: Moon proof host pinned in moon.html" 0 "OK uw-moon.js \?v=[0-9]+ SRI ×1 in moon.html" CHK
+fresh; python3 - "$W/t/moon.html" <<'P'
+import re,sys; p=sys.argv[1]; s=open(p).read(); s=re.sub(r"(s\.src='uw-moon\.js\?v=\d+');s\.integrity='[^']*'",r"\1",s); open(p,'w').write(s)
+P
+expect "M1 Moon host script integrity removed" 1 "MISSING uw-moon.js" CHK
+fresh; python3 - "$W/t/moon.html" <<'P'
+import re,sys; p=sys.argv[1]; s=open(p).read(); s=re.sub(r"(c\.href='uw-moon\.css\?v=\d+');c\.integrity='[^']*'",r"\1",s); open(p,'w').write(s)
+P
+expect "M2 Moon host stylesheet integrity removed" 1 "MISSING uw-moon.css" CHK
+fresh; printf ' ' >> "$W/t/uw-moon.js"
+expect "M3 one byte added to uw-moon.js" 1 "DIFFERS uw-moon.js" CHK
+fresh; python3 - "$W/t/moon.html" <<'P'
+import sys; p=sys.argv[1]; s=open(p).read(); i=s.index("s.src='uw-moon.js?v="); s=s[:i]+"/*dup*/s.src='uw-moon.js?v=202612142005';"+s[i:]; open(p,'w').write(s)
+P
+expect "M4 an extra reference to the Moon host" 1 "COUNT uw-moon.js" CHK
+fresh; sed -i "s/uw-moon.js?v=[0-9]*/uw-moon.js?v=202612142001/" "$W/t/moon.html"
+expect "M5 moon.html left on an earlier Moon host key (keys-check)" 1 "MISMATCH uw-moon.js" env UW_ROOT="$W/t" node "$W/t/phase1/uw/keys-check.mjs"
+fresh; CUR=$(grep -o "uw-moon.js?v=[0-9]*" "$ROOT/moon.html" | cut -d= -f2); expect "M6 reuse the current Moon host key" 2 "REFUSED: uw-moon.js\?v=$CUR has been used before \(working tree\)" env UW_ROOT="$W/t" node "$W/t/phase1/uw/stamp.mjs" --write uw-moon.js "$CUR"
+# ---- Stage 2.b Moon confinement (full tree copy; no opportunistic index writes into the real worktree) ----
+mc() { rm -rf "$W/m"; cp -a "$ROOT" "$W/m"; }; MC() { GIT_OPTIONAL_LOCKS=0 UW_ROOT="$W/m" node "$W/m/phase1/uw/proof/moon-confine.mjs"; }
+mc; expect "MC0 Moon confinement passes on the unmodified copy" 0 "moon-confine: all checks passed" MC
+mc; printf ' ' >> "$W/m/moonsci.js"; expect "MC1 one byte added to a released Moon module" 1 "FAIL moonsci.js: DIFFERS from released" MC
+mc; sed -i 's#</head>#<meta name="x" content="y">\n</head>#' "$W/m/moon.html"; expect "MC2 an edit to moon.html outside the gate block" 1 "FAIL moon.html minus the gate block DIFFERS" MC
+mc; python3 - "$W/m/moon.html" <<'P'
+import re,sys; p=sys.argv[1]; s=open(p).read(); m=re.search(r"\n<script>/\* Unified Workspace Stage 2\.b internal proof:.*?</script>(?=\n</body>)",s,re.S); s=s[:m.end()]+m.group(0)+s[m.end():]; open(p,'w').write(s)
+P
+expect "MC3 the proof gate block duplicated" 1 "FAIL moon.html: proof gate block found 2×" MC
+mc; printf '\n// stray\n' >> "$W/m/signals.js"; expect "MC4 a file outside the Stage 2.b scope changed" 1 "outside the Stage 2.b scope: 1 — signals.js" MC
+rm -rf "$W/m"
 rm -rf "$W"; echo "pins-faults: $([ $fails -eq 0 ] && echo 'all controls behaved as expected' || echo "$fails control(s) did not")"; exit $fails
