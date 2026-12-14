@@ -1,0 +1,5 @@
+measured: {"data":192506,"module":15696,"first":208202,"sjs":3098,"html":13288} targets: {"data":215000,"module":16000,"first":229000,"sjs":3000,"html":3500}
+FAIL 0f signals.js integration delta within 3,000 B (current limit, Chad 14 Dec 2026, Unified Workspace Stage 2.a; released limit 1,500 B) 3098
+information: this tree's signals.html growth over 74c07b5 13288 B
+FAIL 0i signals.js outside the reviewed Unified Workspace patch, the C4 bridge and repair is byte-identical to the released file {"uwFragments":"4/4"}
+signals-swelldir-ui: 81 passed, 2 failed

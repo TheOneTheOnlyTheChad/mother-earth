@@ -1,0 +1,2 @@
+v1 ledger with --abbrev=8: 7/7 hashes reproduced
+v1 ledger with --abbrev=7: 0/7 hashes reproduced

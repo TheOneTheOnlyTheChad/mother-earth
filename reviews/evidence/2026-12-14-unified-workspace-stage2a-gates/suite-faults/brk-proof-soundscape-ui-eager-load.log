@@ -1,0 +1,13 @@
+BREAK applied to the page: eager-load
+measured: signals.html growth over the frozen base 19667 B; module 15353 grid 230400 json 17723
+FAIL 1a nothing of C8 fetched on page load {"mod":1,"grid":1,"json":1,"bytes":{"mod":15353,"grid":230400,"json":17723},"snd":0}
+FAIL 1c choosing the day: ready, one generation {"state":"ready","why":"","kind":"","gen":2,"m":726,"r":100,"g":{"dpr":1,"cw":1168,"px":1168,"rh":2,"h":326,"strip":6}}
+FAIL 1d exactly module + grid + JSON fetched; nothing of the recording {"mod":1,"grid":2,"json":2,"bytes":{"mod":15353,"grid":230400,"json":17723},"snd":0}
+measured: C8 first use 263476 B (module 15353 + grid 230400 + JSON 17723 )
+FAIL 6d block completed "page.waitForFunction: Timeout 30000ms exceeded."
+FAIL 7a switch back mid-load block completed "page.waitForFunction: Timeout 30000ms exceeded."
+FAIL 7b pagehide mid-load block completed "page.waitForFunction: Timeout 30000ms exceeded."
+FAIL 7c leaving the section mid-load block completed "page.waitForFunction: Timeout 30000ms exceeded."
+FAIL 8m deadline crossed while drawing (after validation): timeout, nothing revealed [{"state":"ready","why":"","kind":"","gen":2,"m":726,"r":100,"g":{"dpr":1,"cw":1168,"px":1168,"rh":2,"h":326,"strip":6}},"Loaded: NOAA’s published levels for every minute of 15 November 2020 at NRS11 (HMD v3). Not the recording."]
+FAIL 8l block completed "page.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#sdd-retry')\u001b[22m\n\u001b[2m    - locator resolved to <button hidden=\"\" type=\"button\" id=\"sdd-retry\">Try again</button>\u001b[22m\n\u001b[2m  - attempting click"
+signals-soundscape-ui: 73 passed, 9 failed (BREAK=eager-load)

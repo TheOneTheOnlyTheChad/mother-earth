@@ -1,0 +1,27 @@
+normal gw-ui exit 0
+normal s2pair-ui exit 0
+normal soundscape-ui exit 0
+normal swelldir-ui exit 0
+break gw-ui eager-load exit 1
+break gw-ui hide-keeps-job exit 1
+break gw-ui start-ignores-hidden exit 1
+break gw-ui audio-no-late exit 1
+break gw-ui no-leave-reset exit 1
+break gw-ui leave-keeps-grids exit 1
+break gw-ui audio-stale-adopt exit 1
+break s2pair-ui eager-load exit 1
+break s2pair-ui no-release exit 1
+break s2pair-ui second-eval exit 1
+break s2pair-ui loader-no-pagehide exit 1
+break s2pair-ui loader-enabled-early exit 1
+break s2pair-ui late-follow-adopted exit 1
+break soundscape-ui eager-load exit 1
+break soundscape-ui redraw-while-hidden exit 1
+break soundscape-ui no-hidden-stop exit 1
+break soundscape-ui no-leave-stop exit 1
+break soundscape-ui switch-keeps-loading exit 1
+break swelldir-ui eager-load exit 1
+break swelldir-ui old-pagehide exit 1
+break swelldir-ui no-parent-retire exit 1
+break swelldir-ui stale-draw exit 1
+DONE

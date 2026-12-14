@@ -1,0 +1,8 @@
+BREAK applied: loader-no-pagehide
+information: this tree against 1338ff1: signals.html 9239 B, sources.html 4203 B
+measured: §1 cold natural first open 280587 B (host module 26426 B)
+measured: first use 263007 B (module 15936, natural-60m.webp 237624, reasons-natural-60m.png 3431, places.json 6016)
+measured: later view NIR 213461 B, SWIR 230548 B
+FAIL 10c leaving while the module loads: the loader drops the attempt at once (not left "Loading…") {"state":"none","view":"","pics":[],"retries":0,"dis":true,"hid":false,"btxt":"Compare with Sentinel-2C","st":"Loading…","root":true,"vs":"","vt":""}
+measured: same-page reopen 247071 B in 3 requests
+BREAK loader-no-pagehide: 88 passed, 1 failed

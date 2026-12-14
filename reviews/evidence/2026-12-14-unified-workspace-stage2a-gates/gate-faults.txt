@@ -1,0 +1,9 @@
+PASS  G1-unreviewed-sound-module: suite exit 1, failed [0i-b] includes /0i-b/
+PASS  G2-protected-sound-asset: suite exit 1, failed [0i-a] includes /0i-a/
+PASS  G3-unreviewed-signals-js-outside: suite exit 1, failed [0i] includes /0i/
+PASS  G4-altered-uw-fragment: suite exit 1, failed [0i] includes /0i/
+PASS  G5-gw-over-current-limit: suite exit 1, failed [1h] includes /1h/
+PASS  G6-s2pair-over-current-limit: suite exit 1, failed [0d] includes /0d/
+PASS  G7-soundscape-over-current-limit: suite exit 1, failed [0e] includes /0e/
+PASS  G8-signals-js-delta-over-limit: suite exit 1, failed [0f,0i] includes /0f/
+gate-faults: every fault caught by its named row

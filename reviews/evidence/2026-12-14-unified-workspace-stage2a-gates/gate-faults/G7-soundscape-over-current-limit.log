@@ -1,0 +1,4 @@
+FAIL 0e served module within its cap (16,000 B; current limit, Chad 14 Dec 2026, Unified Workspace Stage 2.a; released limit 15,000 B) 16059
+measured: signals.html growth over the frozen base 19667 B; module 16059 grid 230400 json 17723
+measured: C8 first use 264182 B (module 16059 + grid 230400 + JSON 17723 )
+signals-soundscape-ui: 81 passed, 1 failed

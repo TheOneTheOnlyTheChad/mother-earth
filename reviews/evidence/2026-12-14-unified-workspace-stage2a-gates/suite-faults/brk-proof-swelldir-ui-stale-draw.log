@@ -1,0 +1,6 @@
+BREAK applied: stale-draw
+measured: {"data":192506,"module":15696,"first":208202,"sjs":2792,"html":13288} targets: {"data":215000,"module":16000,"first":229000,"sjs":3000,"html":3500}
+information: this tree's signals.html growth over 74c07b5 13288 B
+FAIL T11 late synchronous draw: child failed with its reason, nothing shown, §3 untouched, Try again offered {"st":"ready","why":"","hidden":false,"parent":"ready","pv":true,"btn":"Show wave directions for this record (one more file, about 193 KB)"}
+FAIL T12c leaving while the received file is being checked: the late check draws nothing and does not commit {"st":"ready","hidden":false,"n":2}
+signals-swelldir-ui: 81 passed, 2 failed (BREAK stale-draw)

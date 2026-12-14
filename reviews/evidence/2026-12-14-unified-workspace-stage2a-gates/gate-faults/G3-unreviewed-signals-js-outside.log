@@ -1,0 +1,4 @@
+measured: {"data":192506,"module":15696,"first":208202,"sjs":2807,"html":13288} targets: {"data":215000,"module":16000,"first":229000,"sjs":3000,"html":3500}
+information: this tree's signals.html growth over 74c07b5 13288 B
+FAIL 0i signals.js outside the reviewed Unified Workspace patch, the C4 bridge and repair is byte-identical to the released file {"uwFragments":"4/4"}
+signals-swelldir-ui: 82 passed, 1 failed

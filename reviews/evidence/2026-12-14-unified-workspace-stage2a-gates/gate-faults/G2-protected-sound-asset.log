@@ -1,0 +1,4 @@
+measured: signals.html growth over the frozen base 19667 B; module 15353 grid 230400 json 17723
+FAIL 0i-a released §4 FLAC, PNG and SOURCE byte-identical to the frozen base 
+measured: C8 first use 263476 B (module 15353 + grid 230400 + JSON 17723 )
+signals-soundscape-ui: 81 passed, 1 failed

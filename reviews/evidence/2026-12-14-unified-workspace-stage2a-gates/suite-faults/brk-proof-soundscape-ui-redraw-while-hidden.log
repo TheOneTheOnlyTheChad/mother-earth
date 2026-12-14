@@ -1,0 +1,6 @@
+BREAK applied: redraw-while-hidden
+measured: signals.html growth over the frozen base 19667 B; module 15353 grid 230400 json 17723
+measured: C8 first use 263427 B (module 15304 + grid 230400 + JSON 17723 )
+FAIL 6b hidden after display: no redraw while hidden [2,3]
+FAIL 6c visible again: one deferred redraw at the new width, still ready [3,{"state":"ready","why":"","kind":"","gen":1,"m":726,"r":100,"g":{"dpr":1,"cw":768,"px":768,"rh":2,"h":326,"strip":6}}]
+signals-soundscape-ui: 80 passed, 2 failed (BREAK=redraw-while-hidden)

@@ -1,0 +1,8 @@
+OK signals.html: reviewed bytes (140738 B; base 136085 B)
+OK signals.js: reviewed bytes (24673 B; base 23304 B)
+OK signals-sound.js: reviewed bytes (29727 B; base 27851 B)
+OK signals-soundscape.js: reviewed bytes (15353 B; base 14964 B)
+OK signals-landsat.js: reviewed bytes (26426 B; base 24996 B)
+OK signals-s2pair.js: reviewed bytes (15936 B; base 14986 B)
+OK signals-gw.js: reviewed bytes (32780 B; base 30456 B)
+exit 0

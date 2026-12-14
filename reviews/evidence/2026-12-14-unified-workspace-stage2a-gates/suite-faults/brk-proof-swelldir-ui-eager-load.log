@@ -1,0 +1,5 @@
+BREAK applied: eager-load
+measured: {"data":192506,"module":15696,"first":208202,"sjs":2792,"html":13288} targets: {"data":215000,"module":16000,"first":229000,"sjs":3000,"html":3500}
+information: this tree's signals.html growth over 74c07b5 13288 B
+FAIL T10a child button disabled before §3 is ready 
+signals-swelldir-ui: 82 passed, 1 failed (BREAK eager-load)

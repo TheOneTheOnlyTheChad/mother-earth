@@ -1,0 +1,9 @@
+BREAK applied: second-eval
+information: this tree against 1338ff1: signals.html 9239 B, sources.html 4203 B
+measured: §1 cold natural first open 280587 B (host module 26426 B)
+measured: first use 262977 B (module 15906, natural-60m.webp 237624, reasons-natural-60m.png 3431, places.json 6016)
+measured: later view NIR 213461 B, SWIR 230548 B
+measured: same-page reopen 247071 B in 3 requests
+FAIL 16c a second evaluation of the module exits and reuses the one controller 
+FAIL 16d one listener after re-evaluation: panel still open, button still hidden, readout updated {"state":"idle","view":"","pics":[],"retries":0,"dis":false,"hid":false,"btxt":"Compare with Sentinel-2C","st":"Not loaded. Nothing is fetched until you ask (four files, about 0.27 MB).","root":false,"vs":"Showing natural colour.","vt":"Natural colour, reflected sunlight. Red B04 (665 nm), green B03 (560 nm), blue B02 (490 nm); fixed stretch 0 to 0.30; values beyond it are clipped in the picture o
+BREAK second-eval: 87 passed, 2 failed

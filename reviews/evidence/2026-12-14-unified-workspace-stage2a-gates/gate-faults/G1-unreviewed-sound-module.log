@@ -1,0 +1,4 @@
+measured: signals.html growth over the frozen base 19667 B; module 15353 grid 230400 json 17723
+FAIL 0i-b §4 module: reviewed change only (the reviewed diff starts from the frozen base and the served bytes are the reviewed bytes) {"frozen":"a4d13e7da612","ledgerBase":"a4d13e7da612","served":"b652b86922b3","reviewed":"1b3b2cf7b350"}
+measured: C8 first use 263476 B (module 15353 + grid 230400 + JSON 17723 )
+signals-soundscape-ui: 81 passed, 1 failed
