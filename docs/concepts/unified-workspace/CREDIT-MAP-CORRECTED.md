@@ -1,5 +1,8 @@
 # Credit map — corrected (CP2 corrections R4, 14 Dec 2026)
 
+> **Correction, 14 Dec 2026 (GPT corrections recheck):** every status below is a **token match for discovery, not a verified use**. Counterexamples: the Argo GDAC row matched **Argos** satellite animal fixes (a different system); the CNEOS row matched the word "fireball" in a published Chelyabinsk infrasound interpretation, which is not use of the Fireball API or catalogue. Both are reclassified **unresolved**; "stale register headings" is not established and REGISTER is not edited from this map. Credits keep their current blocks and wording; each touched surface's rows are reviewed against actual usage before any credit is moved.
+
+
 Built by `credit_map.py` from REGISTER.md and the served `*.html`/`*.js` at the branch head. Supersedes `CREDIT-MAP.md` (kept, with a dated correction note). Columns are separated: **current uses** (where served files use the source), **current credit wording** (credit-like lines at those uses, file:line), **required wording / citation** (REGISTER text, full), **placement determination** (none — REGISTER line 6 is an open question), **open questions**. Status comes from the served files, not from REGISTER headings. A row with no served occurrence is *unknown — review*, never *not on a page*. Matching is by identifiers; every row is open to correction.
 
 Rows: 91; served use found: 67; unknown: 24; stale "not on a page" headings: 5.
@@ -153,7 +156,7 @@ Rows: 91; served use found: 67; unknown: 24; stale "not on a page" headings: 5.
 
 ## C13 · Argo GDAC — core profile files (T/S/P), Coriolis GDAC, dataset DOI 10.17882/42182 — research only, not on the page
 
-- **Status:** served use found (specific identifier) — **REGISTER heading says not on a page, but served files use it by a specific identifier — heading label stale**
+- **Status:** unresolved — token match only (GPT recheck counterexample); not a verified use
 - **Pages/files using it:** animals-journey.js, animals.html, animals.js, sources.html, timeline.html (18 lines)
 - **Current credit wording (as served):**
   - `sources.html:372` — arget="_blank" rel="noopener">CC BY 4.0</a>; this credit line is composed by Mother Earth from the record. Positions by Argos satellite when the fin is at the surface; each fix carries a quality class with a nominal error (under 250 m for class 3 to over 1,500 m for class 0; classes A and B have no estimate). These are nominal estimates,
@@ -176,7 +179,7 @@ Rows: 91; served use found: 67; unknown: 24; stale "not on a page" headings: 5.
 
 ## C15 · NASA/JPL CNEOS — reported fireballs: catalogue (Fireball API v1.2) and lightcurve files — research only, not on the page
 
-- **Status:** served use found (specific identifier) — **REGISTER heading says not on a page, but served files use it by a specific identifier — heading label stale**
+- **Status:** unresolved — token match only (GPT recheck counterexample); not a verified use
 - **Pages/files using it:** signals-infrasound.js, signals.html, sources.html (3 lines)
 - **Current credit wording (as served):** none found at the matched lines — review
 - **Required wording / citation / terms (REGISTER):**

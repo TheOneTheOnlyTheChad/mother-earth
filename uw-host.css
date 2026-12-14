@@ -1,0 +1,19 @@
+/* Mother Earth · Unified Workspace Stage 2.a internal proof — host bar and phone chooser sheet (proof mode only). */
+.uw-bar{margin:10px 0 16px;display:grid;gap:8px}
+.uw-banner{margin:0;padding:8px 12px;border:1px dashed var(--accent);font-size:14px}
+.uw-subj{display:flex;flex-wrap:wrap;border:1px solid var(--line)}
+.uw-subj a{display:flex;align-items:center;min-height:44px;padding:0 14px;color:var(--fg);text-decoration:none;font:600 15px/1.2 var(--display);letter-spacing:.05em;text-transform:uppercase;border-right:1px solid var(--line)}
+.uw-subj a[aria-current]{color:var(--accent);background:rgba(255,179,71,.12)}
+.uw-subj a:focus-visible,.uw-pick:focus-visible,.uw-sheet a:focus-visible,.uw-sheet button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.uw-pick{display:none;min-height:44px;width:100%;text-align:left;padding:0 14px;border:1px solid var(--accent);background:var(--card);color:var(--accent);font:600 15px/1.2 var(--display);letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+.uw-note{margin:0;font-size:14px;color:var(--dim)}
+.uw-note:empty{display:none}
+.uw-sheet{border:0;border-top:2px solid var(--accent);background:#0c111a;color:var(--fg);padding:12px;margin:auto 0 0;width:100%;max-width:100%;max-height:78vh;overflow:auto;box-sizing:border-box}
+.uw-sheet::backdrop{background:rgba(0,0,0,.55)}
+.uw-sheet-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:8px 10px;position:sticky;top:-12px;background:#0c111a;padding:6px 0}
+.uw-sheet-top h3{margin:0;flex:1 1 12ch;min-width:0;overflow-wrap:break-word;font:600 15px/1.25 var(--display);letter-spacing:.06em;text-transform:uppercase}
+.uw-sheet-top button{flex:none;min-height:44px;min-width:44px;padding:0 14px;border:1px solid var(--line);background:var(--card);color:var(--fg);font:600 14px/1 var(--display);text-transform:uppercase;cursor:pointer}
+.uw-sheet ul{list-style:none;margin:8px 0 0;padding:0}
+.uw-sheet li a{display:flex;align-items:center;min-height:48px;padding:0 10px;color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.uw-sheet li a[aria-current]{color:var(--accent)}
+@media (max-width:767px){.uw-subj{display:none}.uw-pick{display:block}}

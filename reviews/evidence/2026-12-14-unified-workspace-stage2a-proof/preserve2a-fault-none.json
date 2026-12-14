@@ -1,0 +1,369 @@
+{
+ "fault": "none",
+ "when": "2026-12-14T06:47:30.711Z",
+ "rows": [
+  {
+   "id": "ST-158",
+   "what": "K caveat visible: “Nothing plays until you press Play.”",
+   "ok": true,
+   "detail": {
+    "found": true,
+    "tag": "P",
+    "visible": true
+   }
+  },
+  {
+   "id": "ST-sd-vol",
+   "what": "K caveat visible: “Volume only turns it down; it is not the underwater sound pressure.”",
+   "ok": true,
+   "detail": {
+    "found": true,
+    "tag": "SPAN",
+    "visible": true
+   }
+  },
+  {
+   "id": "PC-S29",
+   "what": "button “The recording (1 minute)” state {\"disabled\":false,\"pressed\":\"true\"}",
+   "ok": true,
+   "detail": {
+    "disabled": false,
+    "pressed": "true",
+    "checked": null,
+    "value": "",
+    "href": null,
+    "visible": true
+   }
+  },
+  {
+   "id": "PC-S30",
+   "what": "button “The whole day (NOAA levels)” state {\"disabled\":false,\"pressed\":\"false\"}",
+   "ok": true,
+   "detail": {
+    "disabled": false,
+    "pressed": "false",
+    "checked": null,
+    "value": "",
+    "href": null,
+    "visible": true
+   }
+  },
+  {
+   "id": "PC-S27",
+   "what": "button “Play” state {\"disabled\":false}",
+   "ok": true,
+   "detail": {
+    "disabled": false,
+    "pressed": null,
+    "checked": null,
+    "value": "",
+    "href": null,
+    "visible": true
+   }
+  },
+  {
+   "id": "PC-S28",
+   "what": "button “Stop” state {\"disabled\":false}",
+   "ok": true,
+   "detail": {
+    "disabled": false,
+    "pressed": null,
+    "checked": null,
+    "value": "",
+    "href": null,
+    "visible": true
+   }
+  },
+  {
+   "id": "PC-S31",
+   "what": "slider “Volume” state {\"disabled\":false,\"value\":\"1\"}",
+   "ok": true,
+   "detail": {
+    "disabled": false,
+    "pressed": null,
+    "checked": false,
+    "value": "1",
+    "href": null,
+    "visible": true
+   }
+  },
+  {
+   "id": "PC-S27/act",
+   "what": "Play starts the recording",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "id": "PC-S28/act",
+   "what": "Stop pauses and rewinds to 0",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "id": "PC-S32",
+   "what": "application “Spectrogram: arrow keys move the selected cell” state {}",
+   "ok": true,
+   "detail": {
+    "disabled": false,
+    "pressed": null,
+    "checked": null,
+    "value": null,
+    "href": null,
+    "visible": true
+   }
+  },
+  {
+   "id": "PC-S32/act",
+   "what": "ArrowRight moves the selected cell (readout changes)",
+   "ok": true,
+   "detail": {
+    "r0": "Clip time 42.6496–42.7520 s (nominal UTC",
+    "r1": "Clip time 42.7520–42.8544 s (nominal UTC"
+   }
+  },
+  {
+   "id": "PC-S30/after",
+   "what": "button “The whole day (NOAA levels)” state {\"pressed\":\"true\"}",
+   "ok": true,
+   "detail": {
+    "disabled": false,
+    "pressed": "true",
+    "checked": null,
+    "value": "",
+    "href": null,
+    "visible": true
+   }
+  },
+  {
+   "id": "ST-192",
+   "what": "K caveat visible: “NOAA’s published levels for every minute of the day: processed, not th”",
+   "ok": true,
+   "detail": {
+    "found": true,
+    "tag": "P",
+    "visible": true
+   }
+  },
+  {
+   "id": "ST-235",
+   "what": "K caveat visible: “Absolute calibration is NOAA’s, not checked by us.”",
+   "ok": true,
+   "detail": {
+    "found": true,
+    "tag": "LI",
+    "visible": true
+   }
+  },
+  {
+   "id": "ST-em-status",
+   "what": "K caveat visible: “Loaded: one Landsat 9 overpass of Cape Town, 25 November 2025, in four”",
+   "ok": true,
+   "detail": {
+    "found": true,
+    "tag": "P",
+    "visible": true
+   }
+  },
+  {
+   "id": "PC-S-em-Natural colour",
+   "what": "button “Natural colour” state {\"disabled\":false,\"pressed\":\"true\"}",
+   "ok": true,
+   "detail": {
+    "disabled": false,
+    "pressed": "true",
+    "checked": null,
+    "value": "",
+    "href": null,
+    "visible": true
+   }
+  },
+  {
+   "id": "PC-S-em-Near infrared",
+   "what": "button “Near infrared” state {\"disabled\":false,\"pressed\":\"false\"}",
+   "ok": true,
+   "detail": {
+    "disabled": false,
+    "pressed": "false",
+    "checked": null,
+    "value": "",
+    "href": null,
+    "visible": true
+   }
+  },
+  {
+   "id": "PC-S-em-Shortwave infrared",
+   "what": "button “Shortwave infrared” state {\"disabled\":false,\"pressed\":\"false\"}",
+   "ok": true,
+   "detail": {
+    "disabled": false,
+    "pressed": "false",
+    "checked": null,
+    "value": "",
+    "href": null,
+    "visible": true
+   }
+  },
+  {
+   "id": "PC-S-em-Thermal: surface temperature",
+   "what": "button “Thermal: surface temperature” state {\"disabled\":false,\"pressed\":\"false\"}",
+   "ok": true,
+   "detail": {
+    "disabled": false,
+    "pressed": "false",
+    "checked": null,
+    "value": "",
+    "href": null,
+    "visible": true
+   }
+  },
+  {
+   "id": "PC-S-em-place",
+   "what": "button “Table Mountain plateau” state {\"disabled\":false}",
+   "ok": true,
+   "detail": {
+    "disabled": false,
+    "pressed": null,
+    "checked": null,
+    "value": "",
+    "href": null,
+    "visible": true
+   }
+  },
+  {
+   "id": "PC-S-em-place/act",
+   "what": "a place button marks that place",
+   "ok": true,
+   "detail": "Marked: Table Mountain plateau, the 30 m pixel at scene row 1449, column 3489 (33.9628° S, 18.4097° E)."
+  },
+  {
+   "id": "PC-S-em-ovt",
+   "what": "overlay checkbox on by default, toggles off",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "id": "PC-S-s2-bt",
+   "what": "button “Show product boundary” state {\"disabled\":false,\"pressed\":\"false\"}",
+   "ok": true,
+   "detail": {
+    "disabled": false,
+    "pressed": "false",
+    "checked": null,
+    "value": "",
+    "href": null,
+    "visible": true
+   }
+  },
+  {
+   "id": "PC-S-s2-bt/act",
+   "what": "boundary button toggles pressed",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "id": "PC-S-s2-link",
+   "what": "link “Sources & Details” state {\"hrefHas\":\"sources.html#signals-em-s2\"}",
+   "ok": true,
+   "detail": {
+    "disabled": false,
+    "pressed": null,
+    "checked": null,
+    "value": null,
+    "href": "sources.html#signals-em-s2",
+    "visible": true
+   }
+  },
+  {
+   "id": "ST-082",
+   "what": "K caveat visible: “Sentinel-2 has no thermal band; showing natural colour.”",
+   "ok": true,
+   "detail": {
+    "found": true,
+    "tag": "P",
+    "visible": true
+   }
+  },
+  {
+   "id": "PC-S-sw-slider",
+   "what": "slider “Time of the selected record” state {\"disabled\":false}",
+   "ok": true,
+   "detail": {
+    "disabled": false,
+    "pressed": null,
+    "checked": null,
+    "value": null,
+    "href": null,
+    "visible": true
+   }
+  },
+  {
+   "id": "PC-S-sw-slider/act",
+   "what": "ArrowRight selects the next half-hour",
+   "ok": true,
+   "detail": 86
+  },
+  {
+   "id": "PC-S-swd-prin",
+   "what": "principal-direction overlay off by default; checking redraws",
+   "ok": true,
+   "detail": null
+  },
+  {
+   "id": "PC-S-swd-tw/disclosure",
+   "what": "directions table is behind a closed disclosure by default",
+   "ok": true,
+   "detail": {
+    "open": false,
+    "summary": "Table: this record’s directional values"
+   }
+  },
+  {
+   "id": "PC-S-swd-tw",
+   "what": "region “Directional values table (scrolls sideways)” state {}",
+   "ok": true,
+   "detail": {
+    "disabled": false,
+    "pressed": null,
+    "checked": null,
+    "value": null,
+    "href": null,
+    "visible": true
+   }
+  },
+  {
+   "id": "ST-swd-status",
+   "what": "K caveat visible: “Wave directions loaded for the selected half-hour; they follow your se”",
+   "ok": true,
+   "detail": {
+    "found": true,
+    "tag": "P",
+    "visible": true
+   }
+  },
+  {
+   "id": "PC-S-gw-play",
+   "what": "button “Play” state {\"disabled\":false}",
+   "ok": true,
+   "detail": {
+    "disabled": false,
+    "pressed": null,
+    "checked": null,
+    "value": "",
+    "href": null,
+    "visible": true
+   }
+  },
+  {
+   "id": "ST-gw-status",
+   "what": "K caveat visible: “Historical data, not live.”",
+   "ok": true,
+   "detail": {
+    "found": true,
+    "tag": "P",
+    "visible": true
+   }
+  }
+ ],
+ "failed": [],
+ "result": "PASS"
+}

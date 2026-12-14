@@ -1,0 +1,9 @@
+{
+ "case": "§4 loaded and playing, section hidden by attribute (no host)",
+ "result": {
+  "state": "failed",
+  "why": "the observation could not be shown",
+  "playing": false,
+  "status": "Couldn’t load the recording (the observation could not be shown). Nothing is shown."
+ }
+}

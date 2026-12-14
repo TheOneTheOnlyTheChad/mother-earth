@@ -618,8 +618,8 @@
    "Argo GDAC",
    "Argo"
   ],
-  "status": "served use found (specific identifier)",
-  "flag": "REGISTER heading says not on a page, but served files use it by a specific identifier — heading label stale",
+  "status": "unresolved — token match only (GPT recheck counterexample)",
+  "flag": "",
   "pages": [
    "animals-journey.js",
    "animals.html",
@@ -689,8 +689,8 @@
    "fireball",
    "CNEOS"
   ],
-  "status": "served use found (specific identifier)",
-  "flag": "REGISTER heading says not on a page, but served files use it by a specific identifier — heading label stale",
+  "status": "unresolved — token match only (GPT recheck counterexample)",
+  "flag": "",
   "pages": [
    "signals-infrasound.js",
    "signals.html",

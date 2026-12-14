@@ -1,0 +1,11 @@
+test_build_landsat: proof -> test_build_landsat: 20 passed, 1 failed
+test_build_soundscape: proof -> IndexError: list index out of range
+test_build_gw: proof -> ModuleNotFoundError: No module named 'h5py'
+test_build_sound: proof -> ModuleNotFoundError: No module named 'soundfile'
+test_build_s2pair: proof -> ModuleNotFoundError: No module named 'rasterio'
+test_build_swelldir: proof -> FileNotFoundError: [Errno 2] No such file or directory: 'ndbc-41025-swdir-2026-10-qc-41025a2026.txt.gz'
+test_build_swell: proof -> IsADirectoryError: [Errno 21] Is a directory: '.'
+baseline (b0b73a45) landsat -> test_build_landsat: 20 passed, 1 failed
+baseline (b0b73a45) soundscape -> IndexError: list index out of range
+historical-gates: proof historical-gates: 60 passed, 0 failed; baseline exit 0
+tooling-t1-t2: proof tooling-t1-t2: 14 passed, 0 failed; baseline exit 0

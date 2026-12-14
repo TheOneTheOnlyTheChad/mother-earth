@@ -1,0 +1,18 @@
+{
+ "base": "C6 8b74855d\u2026",
+ "added": [
+  "uw-host.css",
+  "uw-host.js"
+ ],
+ "changed": [
+  "signals-gw.js",
+  "signals-landsat.js",
+  "signals-s2pair.js",
+  "signals-sound.js",
+  "signals-soundscape.js",
+  "signals.html",
+  "signals.js"
+ ],
+ "removed": [],
+ "note": "proof-local diff; not a release candidate; the C6 manifest and verifier stay in force unchanged"
+}

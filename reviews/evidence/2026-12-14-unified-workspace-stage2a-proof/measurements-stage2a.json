@@ -1,0 +1,143 @@
+{
+ "when": "2026-12-14T06:53:59.749Z",
+ "method": "see file header",
+ "proof": "http://127.0.0.1:8899",
+ "baseline": "http://127.0.0.1:8898",
+ "cold": {
+  "baselineReleased": {
+   "url": "/signals.html",
+   "requests": 7,
+   "sameOrigin": 5,
+   "crossOriginBlocked": 1,
+   "transfer": 260854,
+   "encoded": 259354,
+   "decoded": 259354,
+   "blocked": [
+    "https://fonts.googleapis.com/css2"
+   ],
+   "files": [
+    "/style.css?v=202612311200 92447/92447",
+    "/signals.css?v=202612311000 7068/7068",
+    "/assets/brand/me-mark.svg 450/450",
+    "/signals.js?v=202612111800 23304/23304"
+   ]
+  },
+  "proofBranchReleasedMode": {
+   "url": "/signals.html",
+   "requests": 7,
+   "sameOrigin": 5,
+   "crossOriginBlocked": 1,
+   "transfer": 265029,
+   "encoded": 263529,
+   "decoded": 263529,
+   "blocked": [
+    "https://fonts.googleapis.com/css2"
+   ],
+   "files": [
+    "/style.css?v=202612311200 92447/92447",
+    "/signals.css?v=202612311000 7068/7068",
+    "/assets/brand/me-mark.svg 450/450",
+    "/signals.js?v=202612140906 24308/24308"
+   ]
+  },
+  "proofMode": {
+   "url": "/signals.html?uw=proof",
+   "requests": 9,
+   "sameOrigin": 7,
+   "crossOriginBlocked": 1,
+   "transfer": 277064,
+   "encoded": 274964,
+   "decoded": 274964,
+   "blocked": [
+    "https://fonts.googleapis.com/css2"
+   ],
+   "files": [
+    "/style.css?v=202612311200 92447/92447",
+    "/signals.css?v=202612311000 7068/7068",
+    "/assets/brand/me-mark.svg 450/450",
+    "/signals.js?v=202612140906 24308/24308",
+    "/uw-host.css?v=202612141001 2252/2252",
+    "/uw-host.js?v=202612140907 9183/9183"
+   ]
+  }
+ },
+ "firstOpen": [
+  {
+   "subject": "em",
+   "readyMs": 174,
+   "requests": 5,
+   "sameOrigin": 5,
+   "crossOriginBlocked": 0,
+   "transfer": 282087,
+   "encoded": 280587,
+   "decoded": 280587,
+   "heapMB": 1.62,
+   "files": [
+    "/signals-landsat.js?v=202612140903 26426/26426",
+    "/assets/signals/landsat/aerosol-high-60m.png 20578/20578",
+    "/assets/signals/landsat/reasons-60m.png 8234/8234",
+    "/assets/signals/landsat/natural-60m.webp 220860/220860",
+    "/assets/signals/landsat/places.json 4489/4489"
+   ]
+  },
+  {
+   "subject": "swell",
+   "readyMs": 154,
+   "requests": 1,
+   "sameOrigin": 1,
+   "crossOriginBlocked": 0,
+   "transfer": 80260,
+   "encoded": 79960,
+   "decoded": 79960,
+   "heapMB": 1.88,
+   "files": [
+    "/assets/signals/swell/ndbc41025-2026-10-18_24-R1.json 79960/79960"
+   ]
+  },
+  {
+   "subject": "sound",
+   "readyMs": 429,
+   "requests": 3,
+   "sameOrigin": 3,
+   "crossOriginBlocked": 0,
+   "transfer": 543173,
+   "encoded": 542273,
+   "decoded": 542273,
+   "heapMB": 1.72,
+   "files": [
+    "/signals-sound.js?v=202612140901 29727/29727",
+    "/assets/signals/sound/nrs11-20201115T120600Z-60s-R1.flac 344241/344241",
+    "/assets/signals/sound/nrs11-20201115T120600Z-60s-grid-R1.png 168305/168305"
+   ]
+  },
+  {
+   "subject": "gw",
+   "readyMs": 149,
+   "requests": 4,
+   "sameOrigin": 4,
+   "crossOriginBlocked": 0,
+   "transfer": 76854,
+   "encoded": 75654,
+   "decoded": 75654,
+   "heapMB": 1.7,
+   "files": [
+    "/signals-gw.js?v=202612140902 32732/32732",
+    "/assets/signals/gw/gw150914-grid-H1.png 9639/9639",
+    "/assets/signals/gw/gw150914-grid-L1.png 9252/9252",
+    "/assets/signals/gw/gw150914-R1.json 24031/24031"
+   ]
+  }
+ ],
+ "navigation": {
+  "warm": {
+   "requests": 8,
+   "fromCache": 6,
+   "fetched": [],
+   "navTransfer": 0
+  },
+  "historyBack": {
+   "persisted": "false",
+   "host": true
+  }
+ }
+}

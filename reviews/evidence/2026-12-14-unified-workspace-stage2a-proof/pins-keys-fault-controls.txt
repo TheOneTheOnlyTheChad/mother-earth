@@ -1,0 +1,32 @@
+## real tree
+stamp --check exit 0
+keys-check exit 0
+## F1 tamper one byte of signals-gw.js (isolated copy)
+DIFFERS signals-gw.js: page sha384-rRQbWe4wPAeoZP6T3nMNhAJWc6ASTGx1RPVzSiUU9HkMwvXkd3ZvQVX4x0JF9Svl vs file sha384-0kepMnr67YUZ9kNfJyP8D0GoOZ2SUFxeaqQJF2mrFo4f1EhOWYDxZdUyM5mrK2sE
+exit 0
+## F2a reuse the current key (working tree)
+REFUSED: signals-gw.js?v=202612140902 has been used before (working tree)
+exit 2
+## F2b reuse a historical key (released 202612050915)
+REFUSED: signals-gw.js?v=202612050915 has been used before (git history)
+exit 2
+## F2c a fresh key is accepted (isolated copy)
+stamped signals-gw.js ?v=202612149999 sha384-rRQbWe4wPAeoZP6T3nMNhAJWc6ASTGx1RPVzSiUU9HkMwvXkd3ZvQVX4x0JF9Svl (1 reference)
+exit 0
+## F2d old tool for comparison: gw_sri.mjs --write <its current key> (isolated copy)
+stamped 202612149999 sha384-rRQbWe4wPAeoZP6T3nMNhAJWc6ASTGx1RPVzSiUU9HkMwvXkd3ZvQVX4x0JF9Svl
+exit 0 (old tool accepts a used key)
+## F3 one consumer left on an old key (isolated copy: signals-sound.js reference reverted)
+MISMATCH signals-sound.js: signals.html uses 202612011600, intended 202612140901
+signals-sound.js intended 202612140901: signals.html:202612011600
+exit 0
+## F3b semantic check on the real tree for style.css (all 8 pages)
+MISMATCH style.css: animals.html uses 202612311300, intended 202612311200
+style.css intended 202612311200: animals.html:202612311300, index.html:202612311200, moon.html:202612311200, signals.html:202612311200, sources.html:202612311200, sun.html:202612311200, tides.html:202612311200, timeline.html:202612311200
+MISMATCH craft.js: sun.html uses 202612031000, intended 202612071000
+craft.js intended 202612071000: moon.html:202612071000, sun.html:202612031000
+exit 1
+
+## exit codes re-run without pipes
+F1 stamp --check exit 1
+F3 keys-check exit 1

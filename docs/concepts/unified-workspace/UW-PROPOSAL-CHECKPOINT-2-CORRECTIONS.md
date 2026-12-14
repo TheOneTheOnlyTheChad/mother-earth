@@ -5,6 +5,8 @@
 **Baseline:** main `3b0b531d` (served paths unchanged since `170cc8f`); branch `unified-workspace-proposal`.
 **Chad, 14 Dec:** "I support Sky as an additional entry into the existing zoom-out, preserving its current behaviour." "Carry the original UX review as unlocated; the recovered rev 1 spec is a separate document."
 
+> **Correction, 14 Dec 2026 (after GPT's corrections recheck, PASS for a bounded Stage 2.a proof):** (1) R2 says "20 modules" and then enumerates 21 loader lines; the correct count is **21** loader lines (21 modules plus OLI nested inside spectral). (2) R2's negative control "stamp a key that is already used → the tool refuses" was **not true** of the existing `*_sri.mjs` tools: they check twelve digits only (GPT's isolated probe: `gw_sri.mjs --write <its current key>` exits 0). The Stage 2.a proof adds `phase1/uw/stamp.mjs`, which refuses keys found in git history or the working tree. (3) R2's fourth control needs a semantic consumer check, not the manifest alone: `phase1/uw/keys-check.mjs`. (4) R4's "67 specific" are token matches, not verified uses; "five stale headings" is not established (Argo matched Argos animal fixes; CNEOS matched the word "fireball"). Stage 2.a evidence: `STAGE-2A-PROOF.md`.
+
 ---
 
 ## R1 — Module-specific adapter contracts (replaces the "two-line export" claim in CP2 §2 and §4.1)

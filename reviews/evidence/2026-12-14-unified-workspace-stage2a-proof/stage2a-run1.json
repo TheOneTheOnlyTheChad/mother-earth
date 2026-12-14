@@ -1,0 +1,576 @@
+{
+ "mode": "proof",
+ "base": "http://127.0.0.1:8899",
+ "when": "2026-12-14T06:59:31.281Z",
+ "tests": {
+  "T1_sound_pause_no_restart": {
+   "checks": [
+    {
+     "name": "loaded",
+     "ok": true
+    },
+    {
+     "name": "left: not playing, loop stopped, still loaded",
+     "ok": true,
+     "detail": {
+      "playing": false,
+      "pos": 0.822445,
+      "loop": false,
+      "state": "ready"
+     }
+    },
+    {
+     "name": "returned: paused at the same position (no restart)",
+     "ok": true,
+     "detail": {
+      "before": 0.81938,
+      "playing": false,
+      "pos": 0.822445,
+      "msg": "Paused because you left this subject. Press Play to continue.",
+      "cv": 1104
+     }
+    },
+    {
+     "name": "Play continues from the position",
+     "ok": true
+    },
+    {
+     "name": "left during load: Open usable, nothing late (no audio element, no play)",
+     "ok": true,
+     "detail": {
+      "state": "idle",
+      "btn": true,
+      "status": "Stopped when you left this subject. Nothing was loaded; open it again to load.",
+      "plays": 0,
+      "audio": 0
+     }
+    },
+    {
+     "name": "return and Open again works",
+     "ok": true
+    }
+   ],
+   "errors": [],
+   "pass": true,
+   "ms": 13304
+  },
+  "T2_loader_pending": {
+   "checks": [
+    {
+     "name": "late script evaluated but opened nothing; Open usable",
+     "ok": true,
+     "detail": {
+      "mod": true,
+      "state": "idle",
+      "view": true,
+      "btn": false,
+      "st": "Stopped when you left this subject. Nothing was loaded; open it again to load."
+     }
+    },
+    {
+     "name": "return: Open works with the evaluated module",
+     "ok": true
+    },
+    {
+     "name": "one request for the module script",
+     "ok": true,
+     "detail": 1
+    },
+    {
+     "name": "retry while in flight adopts the cancelled script and opens",
+     "ok": true
+    },
+    {
+     "name": "adopt: one script request, one script element",
+     "ok": true,
+     "detail": 1
+    }
+   ],
+   "errors": [],
+   "pass": true,
+   "ms": 10931
+  },
+  "T3_gw_late_clip": {
+   "checks": [
+    {
+     "name": "loaded",
+     "ok": true
+    },
+    {
+     "name": "clip job was pending when leaving",
+     "ok": true,
+     "detail": true
+    },
+    {
+     "name": "no late audio: no play event, nothing playing",
+     "ok": true,
+     "detail": {
+      "job": false,
+      "plays": 0,
+      "playing": false,
+      "clips": {
+       "H1_orig": "none"
+      },
+      "msg": "Stopped loading the sound when you left this subject. Press Play to load it."
+     }
+    },
+    {
+     "name": "job cancelled, clip back to none",
+     "ok": true,
+     "detail": {
+      "job": false,
+      "plays": 0,
+      "playing": false,
+      "clips": {
+       "H1_orig": "none"
+      },
+      "msg": "Stopped loading the sound when you left this subject. Press Play to load it."
+     }
+    },
+    {
+     "name": "return: Play loads and plays",
+     "ok": true
+    }
+   ],
+   "errors": [],
+   "pass": true,
+   "ms": 6152
+  },
+  "T4_swell_c4": {
+   "checks": [
+    {
+     "name": "§3 loaded",
+     "ok": true
+    },
+    {
+     "name": "C4 cancelled to usable, §3 kept",
+     "ok": true,
+     "detail": {
+      "c4": "idle",
+      "sw": "ready",
+      "btn": true,
+      "st": "Stopped when you left this subject. Nothing was loaded; open it again to load."
+     }
+    },
+    {
+     "name": "C4 paused before §3",
+     "ok": true,
+     "detail": [
+      "pause C4 (idle)",
+      "pause §3 (ready)"
+     ]
+    },
+    {
+     "name": "C4 opens after return",
+     "ok": true
+    },
+    {
+     "name": "ready pair kept: same record, no refetch",
+     "ok": true,
+     "detail": {
+      "sel": {
+       "sel": 86,
+       "pgen": 1
+      },
+      "b": {
+       "sel": 86,
+       "pgen": 1,
+       "c4": "ready",
+       "sw": "ready"
+      }
+     }
+    }
+   ],
+   "errors": [],
+   "pass": true,
+   "ms": 7770
+  },
+  "T5_landsat_c7": {
+   "checks": [
+    {
+     "name": "§1 loaded",
+     "ok": true
+    },
+    {
+     "name": "C7 loaded",
+     "ok": true
+    },
+    {
+     "name": "C7 switch pending, then cancelled on leave (wanted view kept)",
+     "ok": true,
+     "detail": {
+      "sw": true,
+      "switching": false,
+      "want": "nir",
+      "view": "natural"
+     }
+    },
+    {
+     "name": "return: C7 fetches the wanted view again and shows it",
+     "ok": true
+    },
+    {
+     "name": "Landsat release releases C7 (\"Released\")",
+     "ok": true,
+     "detail": {
+      "l": "idle",
+      "c7": "idle",
+      "st": "Released; open again to reload. Open the Landsat comparison first."
+     }
+    }
+   ],
+   "errors": [],
+   "pass": true,
+   "ms": 2898
+  },
+  "T8_deeplink_history": {
+   "checks": [
+    {
+     "name": "cold deep link #gw shows only §12B",
+     "ok": true
+    },
+    {
+     "name": "Back/Forward follow the subject (hash = active = only visible section)",
+     "ok": true,
+     "detail": [
+      [
+       "#sound",
+       "sound",
+       "sound"
+      ],
+      [
+       "#gw",
+       "gw",
+       "gw"
+      ],
+      [
+       "#sound",
+       "sound",
+       "sound"
+      ],
+      [
+       "#swell",
+       "swell",
+       "swell"
+      ]
+     ]
+    },
+    {
+     "name": "no refetch across the three retained subjects",
+     "ok": true,
+     "detail": []
+    },
+    {
+     "name": "no audio started",
+     "ok": true
+    },
+    {
+     "name": "a subject outside the proof is named, with a link to the full page",
+     "ok": true
+    }
+   ],
+   "errors": [],
+   "pass": true,
+   "ms": 5538
+  },
+  "T9_retention_lru": {
+   "checks": [
+    {
+     "name": "three subjects held",
+     "ok": true,
+     "detail": "sound,swell,em"
+    },
+    {
+     "name": "activating a 4th that holds nothing evicts nothing",
+     "ok": true
+    },
+    {
+     "name": "loading a 4th evicts the least recently used inactive subject (em), C7 before §1",
+     "ok": true,
+     "detail": {
+      "ev": [
+       "em"
+      ],
+      "held": [
+       "gw",
+       "sound",
+       "swell"
+      ],
+      "l": "idle",
+      "c7": "idle",
+      "emst": "Released to keep at most three subjects loaded. Nothing is loaded or playing; open it again to reload.",
+      "note": "Released “1. Electromagnetic” to keep at most three subjects loaded; open it again to reload.",
+      "log": [
+       "release C7",
+       "release §1"
+      ]
+     }
+    },
+    {
+     "name": "eviction explains itself (status and host note)",
+     "ok": true,
+     "detail": {
+      "ev": [
+       "em"
+      ],
+      "held": [
+       "gw",
+       "sound",
+       "swell"
+      ],
+      "l": "idle",
+      "c7": "idle",
+      "emst": "Released to keep at most three subjects loaded. Nothing is loaded or playing; open it again to reload.",
+      "note": "Released “1. Electromagnetic” to keep at most three subjects loaded; open it again to reload.",
+      "log": [
+       "release C7",
+       "release §1"
+      ]
+     }
+    },
+    {
+     "name": "active subject and the other two kept",
+     "ok": true,
+     "detail": [
+      "gw",
+      "sound",
+      "swell"
+     ]
+    },
+    {
+     "name": "evicted subject reopens (reload)",
+     "ok": true
+    },
+    {
+     "name": "reopening evicts the next least recently used (swell, C4 before §3)",
+     "ok": true
+    },
+    {
+     "name": "a dependency inside the active subject is not evicted",
+     "ok": true
+    },
+    {
+     "name": "never more than three held after cycles",
+     "ok": true,
+     "detail": [
+      "em,gw,sound",
+      "em,gw,sound",
+      "em,gw,sound"
+     ]
+    },
+    {
+     "name": "canvases and audio elements bounded across cycles",
+     "ok": true,
+     "detail": [
+      {
+       "heapMB": 2.46,
+       "nodes": 4964,
+       "canvases": 5,
+       "audio": 1,
+       "held": "em,gw,sound"
+      },
+      {
+       "heapMB": 2.51,
+       "nodes": 4964,
+       "canvases": 5,
+       "audio": 1,
+       "held": "em,gw,sound"
+      },
+      {
+       "heapMB": 2.54,
+       "nodes": 4964,
+       "canvases": 5,
+       "audio": 1,
+       "held": "em,gw,sound"
+      }
+     ]
+    }
+   ],
+   "measure": {
+    "empty": {
+     "heapMB": 0.69,
+     "nodes": 3605,
+     "canvases": 1,
+     "audio": 0,
+     "held": ""
+    },
+    "threeHeld": {
+     "heapMB": 2.59,
+     "nodes": 6729,
+     "canvases": 7,
+     "audio": 1,
+     "held": "sound,swell,em"
+    },
+    "fourthLoadedAfterEviction": {
+     "heapMB": 2.74,
+     "nodes": 6476,
+     "canvases": 3,
+     "audio": 1,
+     "held": "gw,sound,swell"
+    },
+    "cycles": [
+     {
+      "heapMB": 2.46,
+      "nodes": 4964,
+      "canvases": 5,
+      "audio": 1,
+      "held": "em,gw,sound"
+     },
+     {
+      "heapMB": 2.51,
+      "nodes": 4964,
+      "canvases": 5,
+      "audio": 1,
+      "held": "em,gw,sound"
+     },
+     {
+      "heapMB": 2.54,
+      "nodes": 4964,
+      "canvases": 5,
+      "audio": 1,
+      "held": "em,gw,sound"
+     }
+    ]
+   },
+   "errors": [],
+   "pass": true,
+   "ms": 13494
+  },
+  "T10_zero_size_resize": {
+   "checks": [
+    {
+     "name": "§4 recording kept and redrawn at the new size",
+     "ok": true,
+     "detail": {
+      "w0": 1104,
+      "s": "ready",
+      "day": "idle",
+      "w": 804,
+      "box": 804,
+      "status": "Loaded: 60 s of sound and its spectrogram. Nothing plays until you press Play."
+     }
+    },
+    {
+     "name": "whole-day view state after leaving (existing behaviour: closed on hashchange away from #sound)",
+     "ok": true,
+     "detail": "idle"
+    },
+    {
+     "name": "whole-day view survives a zero-size resize and redraws",
+     "ok": true
+    }
+   ],
+   "errors": [],
+   "pass": true,
+   "ms": 5373
+  },
+  "T11_rapid_switching": {
+   "checks": [
+    {
+     "name": "no inactive subject left loading",
+     "ok": true,
+     "detail": {
+      "active": "gw",
+      "states": {
+       "em": "idle",
+       "swell": "idle",
+       "sound": "idle",
+       "gw": "ready"
+      },
+      "held": [
+       "gw"
+      ],
+      "plays": 0
+     }
+    },
+    {
+     "name": "no audio started",
+     "ok": true,
+     "detail": 0
+    },
+    {
+     "name": "cap respected",
+     "ok": true,
+     "detail": [
+      "gw"
+     ]
+    },
+    {
+     "name": "every subject usable afterwards (ready, or Open visible and enabled)",
+     "ok": true,
+     "detail": [
+      [
+       "em",
+       "idle",
+       {
+        "visible": true,
+        "enabled": true
+       }
+      ],
+      [
+       "swell",
+       "idle",
+       {
+        "visible": true,
+        "enabled": true
+       }
+      ],
+      [
+       "sound",
+       "idle",
+       {
+        "visible": true,
+        "enabled": true
+       }
+      ],
+      [
+       "gw",
+       "ready",
+       {
+        "visible": false,
+        "enabled": false
+       }
+      ]
+     ]
+    }
+   ],
+   "errors": [],
+   "pass": true,
+   "ms": 17872
+  },
+  "T12_pagehide_bfcache": {
+   "checks": [
+    {
+     "name": "returned to the subject left, nothing playing, Open usable",
+     "ok": true,
+     "detail": {
+      "persisted": "false",
+      "active": "sound",
+      "s": "no module",
+      "playing": false,
+      "btn": true,
+      "st": "Not loaded. Nothing is fetched and nothing plays until you ask.",
+      "plays": 0
+     }
+    }
+   ],
+   "bfcache": "not restored from bfcache (fresh load)",
+   "errors": [
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED"
+   ],
+   "pass": true,
+   "ms": 5022
+  }
+ },
+ "pending": {
+  "T6_animals_6x": "outside Stage 2.a (§5 not adapted) — pending",
+  "T7_c5_c6_close_vs_hide": "outside Stage 2.a (C5/C6 not adapted) — pending"
+ }
+}

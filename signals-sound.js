@@ -2,6 +2,7 @@
  * One generation, one 20 s deadline; integrity failure: nothing shown; audio-only failure: verified picture stays. */
 (() => {
 'use strict';
+if (window.__sgSound) return;   // a second evaluation (a script re-requested after a cancel) adds nothing (Stage 2.a)
 const $ = id => document.getElementById(id);
 const DIR = 'assets/signals/sound/';
 const FLAC = DIR + 'nrs11-20201115T120600Z-60s-R1.flac', PIN_FLAC = '1903d76800cb0c4e62beb7d4dc0a9ca9c5963a8cd611a3f5901ca117a07cd1fc';
@@ -28,10 +29,11 @@ const CARD = [
   ['Data citation', 'NOAA OAR Pacific Marine Environmental Laboratory, National Marine Fisheries Service, NOS Office of National Marine Sanctuaries, and DOI NPS Natural Resource Stewardship and Science Directorate. 2014. NOAA Ocean Noise Reference Station Network Raw Passive Acoustic Data. NOAA NCEI. doi:10.7289/V5M32T0D. Accessed 1 Dec 2026.']];
 
 const S = { state: 'idle', why: '', audio: 'none', gen: 0, ctl: null, urls: [], el: null, codes: null, sel: { col: 416, row: ROWS - 1 - (79 - K0), nocell: '' },
-  raf: 0, loopOn: false, mode: '' };
+  raf: 0, loopOn: false, mode: '', paused: false, dirty: false };
 window.__sgSoundState = Object.freeze({ get state() { return S.state; }, get why() { return S.why; }, get audio() { return S.audio; }, get gen() { return S.gen; },
   get sel() { return Object.freeze({ ...S.sel }); }, get loopOn() { return S.loopOn; },
-  get urls() { return S.urls.length; }, get hasAudio() { return !!S.el; }, get mode() { return S.mode; } });
+  get urls() { return S.urls.length; }, get hasAudio() { return !!S.el; }, get mode() { return S.mode; },
+  get paused() { return S.paused; }, get dirty() { return S.dirty; }, get playing() { return !!(S.el && !S.el.paused); }, get position() { return S.el ? S.el.currentTime : 0; } });
 
 const btn = $('sd-open'), status = $('sd-status'), view = $('sd-view');
 const hex = async buf => [...new Uint8Array(await crypto.subtle.digest('SHA-256', buf))].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -282,19 +284,38 @@ function tick() { S.raf = 0; if (!S.loopOn) return; drawCursor(); S.raf = reques
 function startLoop() { if (S.loopOn) return; S.loopOn = true; S.raf = requestAnimationFrame(tick); }
 function stopLoop() { S.loopOn = false; if (S.raf) cancelAnimationFrame(S.raf); S.raf = 0; }
 function play() {
-  if ((S.state !== 'ready' && S.state !== 'text-only') || !S.el) return;
+  if ((S.state !== 'ready' && S.state !== 'text-only') || !S.el || S.paused) return;
   const p = S.el.play(); $('sd-pmsg').textContent = 'Playing: original recording, original speed, recorded digital level.';
   if (p && p.catch) p.catch(e => { $('sd-pmsg').textContent = `Playback was blocked by the browser (${e && e.name || 'unknown'}). Press Play again.`; });
 }
 function stop() { if (!S.el) return; S.el.pause(); stopLoop(); S.el.currentTime = 0; drawCursor(); $('sd-pmsg').textContent = 'Stopped.'; }
 document.addEventListener('visibilitychange', () => { if (document.hidden && S.el && !S.el.paused) { S.el.pause(); if ($('sd-pmsg')) $('sd-pmsg').textContent = 'Paused because the page was hidden. Press Play to continue.'; } });
-addEventListener('pagehide', () => {   // leave nothing that looks ready: release everything, offer a working Open again
+// Unified Workspace Stage 2.a adapter (host calls only these; no synthetic lifecycle events).
+// release: leave nothing that looks ready: release everything, offer a working Open again (pagehide and host eviction).
+function releaseAll(msg) {
   if (S.state === 'idle') return;
-  retire(); clearView(); S.state = 'idle'; S.audio = 'none'; S.why = '';
+  retire(); clearView(); S.state = 'idle'; S.audio = 'none'; S.why = ''; S.dirty = false;
   btn.hidden = false; btn.disabled = false; btn.textContent = 'Show the recording again';
-  status.textContent = 'Released when you left the page. Nothing is loaded or playing; open it again to reload.';
-});
-let rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || !S.codes) return; rz = requestAnimationFrame(() => { rz = 0; if (S.codes) { try { drawAll(); } catch (e) { fail(S.gen, 'the observation could not be shown'); } } }); }).observe(view);
+  status.textContent = msg || 'Released when you left the page. Nothing is loaded or playing; open it again to reload.';
+}
+// pause (subject hidden): a load in progress is cancelled to a usable Open state; a loaded recording is kept with its
+// position and selection, audio paused, no animation, redraws deferred. Nothing restarts on resume; Play is the only start.
+function pause() {
+  S.paused = true; stopLoop();
+  if (S.state === 'loading') { retire(); clearView(); S.state = 'idle'; S.audio = 'none'; S.why = ''; S.dirty = false;
+    btn.hidden = false; btn.disabled = false; btn.textContent = 'Show the recording (3 files, about 0.54 MB)';
+    status.textContent = 'Stopped when you left this subject. Nothing was loaded; open it again to load.'; return; }
+  if (S.el && !S.el.paused) { S.el.pause(); if ($('sd-pmsg')) $('sd-pmsg').textContent = 'Paused because you left this subject. Press Play to continue.'; }
+}
+function resume() {
+  S.paused = false;
+  if (S.dirty && S.codes && view.clientWidth) { S.dirty = false; try { drawAll(); } catch (e) { fail(S.gen, 'the observation could not be shown'); } }
+  else if (S.codes) drawCursor();
+}
+addEventListener('pagehide', () => releaseAll());
+// zero-size (hidden subject) or paused: defer the redraw; it runs on resume or on the next real size
+let rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || !S.codes) return; if (S.paused || !view.clientWidth) { S.dirty = true; return; }
+  rz = requestAnimationFrame(() => { rz = 0; if (!S.codes) return; if (S.paused || !view.clientWidth) { S.dirty = true; return; } S.dirty = false; try { drawAll(); } catch (e) { fail(S.gen, 'the observation could not be shown'); } }); }).observe(view);
 
-window.__sgSound = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); } });
+window.__sgSound = Object.freeze({ open: t0 => { S.paused = false; open(typeof t0 === 'number' ? t0 : performance.now()); }, pause, resume, release: msg => releaseAll(msg) });
 })();

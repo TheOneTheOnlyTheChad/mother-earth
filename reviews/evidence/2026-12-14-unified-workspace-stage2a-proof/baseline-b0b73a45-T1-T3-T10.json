@@ -1,0 +1,62 @@
+{
+ "mode": "baseline",
+ "base": "http://127.0.0.1:8898",
+ "when": "2026-12-14T06:44:49.652Z",
+ "tests": {
+  "T1_sound_pause_no_restart": {
+   "checks": [
+    {
+     "name": "harness",
+     "ok": false,
+     "detail": "page.evaluate: TypeError: Cannot read properties of null (reading 'textContent')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:112)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at S (/home/claude/mother-earth/phase1/uw/proof/stage2a.cjs:28:26)\n    at T.T1_sound_pause_no_restart (/home/claude/mother-earth/phase1/uw/proof/stage2a.cjs:46:22)\n    at async /home/claude/mother-earth/phase1/uw/proof/stage2a.cjs:210:15"
+    }
+   ],
+   "pass": false,
+   "ms": 5230
+  },
+  "T3_gw_late_clip": {
+   "checks": [
+    {
+     "name": "loaded",
+     "ok": true
+    },
+    {
+     "name": "clip job was pending when leaving",
+     "ok": true,
+     "detail": true
+    },
+    {
+     "name": "no late audio: no play event, nothing playing",
+     "ok": false,
+     "detail": {
+      "job": false,
+      "plays": 1,
+      "playing": true,
+      "clips": {
+       "H1_orig": "ready"
+      },
+      "msg": "Playing: H1 (Hanford), original pitch and speed (35–350 Hz, as processed)."
+     }
+    }
+   ],
+   "errors": [],
+   "pass": false,
+   "ms": 5648
+  },
+  "T10_zero_size_resize": {
+   "checks": [
+    {
+     "name": "harness",
+     "ok": false,
+     "detail": "page.evaluate: TypeError: Cannot read properties of null (reading 'width')\n    at eval (eval at evaluate (:311:30), <anonymous>:1:106)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at S (/home/claude/mother-earth/phase1/uw/proof/stage2a.cjs:28:26)\n    at T.T10_zero_size_resize (/home/claude/mother-earth/phase1/uw/proof/stage2a.cjs:169:19)\n    at async /home/claude/mother-earth/phase1/uw/proof/stage2a.cjs:210:15"
+    }
+   ],
+   "pass": false,
+   "ms": 4054
+  }
+ },
+ "pending": {
+  "T6_animals_6x": "outside Stage 2.a (§5 not adapted) — pending",
+  "T7_c5_c6_close_vs_hide": "outside Stage 2.a (C5/C6 not adapted) — pending"
+ }
+}

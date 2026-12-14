@@ -30,10 +30,10 @@
     document.addEventListener('click', ev => { if (!list.contains(ev.target) && ev.target !== btn) open(false); });
   })();
 
-  const S = { state: 'idle', why: '', data: null, sel: 0, axis: 'f', token: 0, ctl: null, draws: 0 };
+  const S = { state: 'idle', why: '', data: null, sel: 0, axis: 'f', token: 0, ctl: null, draws: 0, paused: false, dirty: false };
   // a read-only view of the state for tests and debugging (the state itself is not exposed)
   window.__signals = Object.freeze({ get state() { return S.state; }, get why() { return S.why; }, get sel() { return S.sel; }, get draws() { return S.draws; },
-    get data() { return S.data ? Object.freeze({ nslots: S.data.nslots }) : null; } });
+    get data() { return S.data ? Object.freeze({ nslots: S.data.nslots }) : null; }, get paused() { return S.paused; }, get dirty() { return S.dirty; } });
   const openBtn = $('sw-open'), status = $('sw-status'), view = $('sw-view'), L0 = openBtn.textContent;
   // C4 bridge: read-only snapshot and change notices for the direction panel (assessment rev 4 §6.4)
   const LS = new Set(), snap = () => { const r = S.state === 'ready', d = S.data, row = r && d.s[S.sel];
@@ -149,9 +149,16 @@
   }
   openBtn.addEventListener('click', load);
   // leaving during a load: retire it and return to a usable, truthful idle state (C4 parent repair)
-  addEventListener('pagehide', () => { if (S.state !== 'loading') return; S.token++; if (S.ctl) S.ctl.abort(); S.ctl = null; clearTimeout(S.tm);
-    S.state = 'idle'; S.why = ''; clearView(); openBtn.hidden = false; openBtn.disabled = false; openBtn.textContent = L0;
-    status.textContent = 'Loading stopped when you left the page. Nothing is shown; you can load it again.'; notify('cleared'); });
+  const toIdle = msg => { S.token++; if (S.ctl) S.ctl.abort(); S.ctl = null; clearTimeout(S.tm);
+    S.state = 'idle'; S.why = ''; S.dirty = false; clearView(); openBtn.hidden = false; openBtn.disabled = false; openBtn.textContent = L0;
+    status.textContent = msg; notify('cleared'); };
+  addEventListener('pagehide', () => { if (S.state !== 'loading') return; toIdle('Loading stopped when you left the page. Nothing is shown; you can load it again.'); });
+  // Unified Workspace Stage 2.a adapter (host calls only these; no synthetic lifecycle events). C4 follows the bridge:
+  // the host pauses C4 first; a cancelled load notifies 'cleared', so C4 idles; a ready record keeps its selection.
+  window.__sgSwell = Object.freeze({
+    pause() { S.paused = true; if (S.state === 'loading') toIdle('Loading stopped when you left this subject. Nothing is shown; you can load it again.'); },
+    resume() { S.paused = false; if (S.dirty && S.state === 'ready') { S.dirty = false; drawAll(); } },
+    release(msg) { if (S.state === 'idle') return; toIdle(msg || 'Released. Nothing is shown; you can load it again.'); } });
 
   // ---------- record card
   function renderCard() {
@@ -254,5 +261,6 @@
     if (to !== undefined) { ev.preventDefault(); select(to); } });
   sl.addEventListener('pointerdown', ev => { if (S.state !== 'ready') return; const b = sl.getBoundingClientRect(); select(Math.floor((ev.clientX - b.left) / b.width * S.data.nslots)); sl.focus(); });
   document.querySelectorAll('input[name="sw-axis"]').forEach(el => el.addEventListener('change', () => { S.axis = el.value; if (S.state === 'ready') guarded(drawSelection); notify('axis'); }));
-  if (window.ResizeObserver) new ResizeObserver(() => { if (S.state === 'ready') drawAll(); }).observe($('sw-canvas').parentElement);
+  // zero-size (hidden subject) or paused: defer the redraw to resume or the next real size
+  if (window.ResizeObserver) new ResizeObserver(() => { if (S.state !== 'ready') return; if (S.paused || !$('sw-canvas').parentElement.clientWidth) { S.dirty = true; return; } drawAll(); }).observe($('sw-canvas').parentElement);
 })();
