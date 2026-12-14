@@ -1,0 +1,368 @@
+{
+ "animals.html#an-panel": [
+  "animals.html"
+ ],
+ "animals.html#false-killer-whale-hawaii-98364": [
+  "animals.html"
+ ],
+ "animals.html#journey=": [
+  "animals-journey.js"
+ ],
+ "animals.html#journey=false-killer-whale-hawaii-98364": [
+  "animals.html"
+ ],
+ "animals.html#journey=waved-albatross-galapagos-3275-30662": [
+  "animals.html"
+ ],
+ "animals.html#journey=white-shark-sa-118845": [
+  "animals.html"
+ ],
+ "animals.html#journey=zebra-botswana-Z3866": [
+  "animals.html"
+ ],
+ "animals.html#waved-albatross-galapagos-3275-30662": [
+  "animals.html"
+ ],
+ "animals.html#white-shark-sa-118845": [
+  "animals.html"
+ ],
+ "animals.html#zebra-botswana-Z3866": [
+  "animals.html"
+ ],
+ "moon.html#craft-sources": [
+  "moon.html"
+ ],
+ "signals.html#calls": [
+  "signals.html",
+  "sources.html"
+ ],
+ "signals.html#em": [
+  "signals.html",
+  "sources.html"
+ ],
+ "signals.html#gw": [
+  "signals.html",
+  "sources.html"
+ ],
+ "signals.html#infrasound": [
+  "signals.html",
+  "sources.html"
+ ],
+ "signals.html#ionosphere": [
+  "signals.html",
+  "sources.html"
+ ],
+ "signals.html#magnetic": [
+  "signals.html",
+  "sources.html"
+ ],
+ "signals.html#radio": [
+  "signals.html",
+  "sources.html"
+ ],
+ "signals.html#radioastro": [
+  "signals.html",
+  "sources.html"
+ ],
+ "signals.html#schumann": [
+  "signals.html",
+  "sources.html"
+ ],
+ "signals.html#seismic": [
+  "signals.html",
+  "sources.html"
+ ],
+ "signals.html#solar": [
+  "signals.html",
+  "sources.html"
+ ],
+ "signals.html#sound": [
+  "signals.html",
+  "sources.html"
+ ],
+ "signals.html#spectral": [
+  "signals.html",
+  "sources.html"
+ ],
+ "signals.html#swell": [
+  "signals.html",
+  "sources.html"
+ ],
+ "sources.html#aircraft": [
+  "index.html"
+ ],
+ "sources.html#animals": [
+  "sources.html"
+ ],
+ "sources.html#arts": [
+  "index.html"
+ ],
+ "sources.html#co2": [
+  "index.html"
+ ],
+ "sources.html#comparisons": [
+  "sources.html"
+ ],
+ "sources.html#coverage": [
+  "index.html",
+  "sources.html"
+ ],
+ "sources.html#dates": [
+  "sources.html"
+ ],
+ "sources.html#daynight": [
+  "index.html",
+  "sources.html"
+ ],
+ "sources.html#drifters": [
+  "index.html"
+ ],
+ "sources.html#dustrgb": [
+  "index.html"
+ ],
+ "sources.html#firms": [
+  "index.html"
+ ],
+ "sources.html#forest": [
+  "index.html"
+ ],
+ "sources.html#imagery": [
+  "sources.html"
+ ],
+ "sources.html#kept": [
+  "sources.html"
+ ],
+ "sources.html#limits": [
+  "sources.html"
+ ],
+ "sources.html#measures": [
+  "sources.html"
+ ],
+ "sources.html#mooncrater": [
+  "moon.html",
+  "sources.html"
+ ],
+ "sources.html#moonglobe": [
+  "sources.html"
+ ],
+ "sources.html#moonheight": [
+  "moon.html",
+  "sources.html"
+ ],
+ "sources.html#moonlamp": [
+  "moon.html",
+  "sources.html"
+ ],
+ "sources.html#moonlend": [
+  "moon.html",
+  "sources.html"
+ ],
+ "sources.html#moonlight": [
+  "moon.html"
+ ],
+ "sources.html#moonlolapts": [
+  "moon.html",
+  "sources.html"
+ ],
+ "sources.html#moonlroc": [
+  "moon.html",
+  "sources.html"
+ ],
+ "sources.html#moonminirf": [
+  "moon.html",
+  "sources.html"
+ ],
+ "sources.html#moontemp": [
+  "moon.html",
+  "sources.html"
+ ],
+ "sources.html#nightlights": [
+  "index.html",
+  "sources.html"
+ ],
+ "sources.html#oceanheat": [
+  "index.html"
+ ],
+ "sources.html#orbital": [
+  "index.html"
+ ],
+ "sources.html#plastic": [
+  "index.html",
+  "sources.html"
+ ],
+ "sources.html#report": [
+  "sources.html"
+ ],
+ "sources.html#seaice": [
+  "index.html"
+ ],
+ "sources.html#search": [
+  "index.html",
+  "sources.html"
+ ],
+ "sources.html#ships": [
+  "index.html"
+ ],
+ "sources.html#signals-animals": [
+  "signals.html",
+  "sources.html"
+ ],
+ "sources.html#signals-em": [
+  "signals.html",
+  "sources.html"
+ ],
+ "sources.html#signals-em-s2": [
+  "signals-s2pair.js"
+ ],
+ "sources.html#signals-gw": [
+  "signals.html"
+ ],
+ "sources.html#signals-infrasound": [
+  "signals.html",
+  "sources.html"
+ ],
+ "sources.html#signals-ionosphere": [
+  "signals.html"
+ ],
+ "sources.html#signals-magnetic": [
+  "signals.html",
+  "sources.html"
+ ],
+ "sources.html#signals-radio": [
+  "signals.html"
+ ],
+ "sources.html#signals-radioastro": [
+  "signals.html"
+ ],
+ "sources.html#signals-schumann": [
+  "signals.html",
+  "sources.html"
+ ],
+ "sources.html#signals-schumann-longterm": [
+  "sources.html"
+ ],
+ "sources.html#signals-seismic": [
+  "signals.html",
+  "sources.html"
+ ],
+ "sources.html#signals-solar": [
+  "signals.html",
+  "sources.html"
+ ],
+ "sources.html#signals-sound": [
+  "signals.html",
+  "sources.html"
+ ],
+ "sources.html#signals-spectral": [
+  "signals.html",
+  "sources.html"
+ ],
+ "sources.html#signals-swell": [
+  "signals.html",
+  "sources.html"
+ ],
+ "sources.html#signals-swelldir": [
+  "sources.html"
+ ],
+ "sources.html#sky": [
+  "index.html",
+  "sources.html"
+ ],
+ "sources.html#sky-scene": [
+  "index.html",
+  "sources.html"
+ ],
+ "sources.html#skycraft": [
+  "moon.html"
+ ],
+ "sources.html#soil": [
+  "index.html",
+  "soil.js",
+  "sources.html"
+ ],
+ "sources.html#sources": [
+  "sources.html"
+ ],
+ "sources.html#sunparkerdata": [
+  "sun.html"
+ ],
+ "sources.html#sunreference": [
+  "sun.html"
+ ],
+ "sources.html#sunwispr": [
+  "sun.html"
+ ],
+ "sources.html#swpc": [
+  "index.html"
+ ],
+ "sources.html#tides": [
+  "sources.html",
+  "tides.html"
+ ],
+ "sources.html#tiers": [
+  "sources.html"
+ ],
+ "sources.html#usgs": [
+  "index.html"
+ ],
+ "sources.html#wind": [
+  "index.html"
+ ],
+ "sources.html#windows": [
+  "sources.html"
+ ],
+ "timeline.html#change-tl-2026-11-R2-1": [
+  "timeline.html"
+ ],
+ "timeline.html#change-tl-2026-11-R3-1": [
+  "timeline.html"
+ ],
+ "timeline.html#changes": [
+  "timeline.html"
+ ],
+ "timeline.html#dated": [
+  "timeline.html"
+ ],
+ "timeline.html#e-big5-end-cretaceous": [
+  "timeline.html"
+ ],
+ "timeline.html#e-big5-end-ordovician": [
+  "timeline.html"
+ ],
+ "timeline.html#e-big5-end-permian": [
+  "timeline.html"
+ ],
+ "timeline.html#e-big5-end-triassic": [
+  "timeline.html"
+ ],
+ "timeline.html#e-big5-frasnian-famennian": [
+  "timeline.html"
+ ],
+ "timeline.html#e-pliny-ep-6-16": [
+  "timeline.html"
+ ],
+ "timeline.html#e-pliny-ep-6-16-conv": [
+  "timeline.html"
+ ],
+ "timeline.html#e-pliny-ep-6-16-debate": [
+  "timeline.html"
+ ],
+ "timeline.html#f-dinaledi-chamber": [
+  "timeline.html"
+ ],
+ "timeline.html#f-la-ferrassie-bone": [
+  "timeline.html"
+ ],
+ "timeline.html#f-omo-1": [
+  "timeline.html"
+ ],
+ "timeline.html#f-xiahe-2": [
+  "timeline.html"
+ ],
+ "timeline.html#finds": [
+  "timeline.html"
+ ],
+ "timeline.html#shelf": [
+  "timeline.html"
+ ]
+}
