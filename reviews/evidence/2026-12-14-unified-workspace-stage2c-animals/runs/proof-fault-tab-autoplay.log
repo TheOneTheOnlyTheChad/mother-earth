@@ -1,0 +1,18 @@
+FAIL  2b shown: three objects on the globe, the bar is visible, replay is paused at the first recorded fix, the journey is announced once, focus is still on the switch
+      got: {"choice":"zebra-botswana-Z3866","cls":null,"on":true,"status":"ready","gen":1,"playing":true,"speed":86400,"rt":1193328110,"i":8,"n":13045,"hidden":false,"hiddenPeriod":null,"R0":1193299313,"R1":1224716445,"stops":13045,"err":{},"globeNote":"","listBusy":false,"listTok":1,"scroll":null,"catErr":"","catDetail":"","announced":"Plains zebra shown. Replay is at the first recorded fix.","blocked":"","switches":{"zebra-botswana-Z3866":{"checked":"true","busy":null,"disabled":null,"state":"replay","obs":"13,045 recorded fixes of one animal (Z3866), 25 Oct 2007 to 22 Oct 2008. 7 animals were tracked in this study; 1 is shown. Not drawn for this animal: 3 fix attempts without a position, 0 flagged by the source. Location uncertainty: not supplied by the dataset.","retry":false},"white-shark-sa-118845":{"checked":"false","busy":null,"disabled":null,"state":"off","obs":"Off. Switch on to replay this recorded journey on the globe.","retry":false},"false-killer-whale-hawaii-98364":{"checked":"false","busy":null,"disabled":null,"state":"off","obs":"Off. Switch on to replay this recorded journey on the globe.","retry":false},"waved-albatross-galapagos-3275-30662":{"checked":"false","busy":null,"disabled":null,"state":"off","obs":"Off. Switch on to replay this recorded journey on the globe.","retry":false}},"fixTime":1193328014,"bar":"Replay time (recorded) 25 Oct 2007 16:01:50 UTC · Last recorded fix 25 Oct 2007 16:00:14 UTC, 1 min 36 s earlier","drawn":true,"objects":{"segments":13044,"lineShown":8,"fixesShown":9,"markerVisible":true,"marker":[37.90113067626953,-33.38046646118164,86.772
+FAIL  2d on a fix: the marker is exactly on the last recorded fix at or before the replay time
+      got: {"i":501,"k":500}
+FAIL  2e on a fix: only the past is drawn (fix marks to this fix; line segments joined so far)
+      got: [502,501,501,500]
+FAIL  2d between fixes: the marker is exactly on the last recorded fix at or before the replay time
+      got: {"i":502,"k":500}
+FAIL  2e between fixes: only the past is drawn (fix marks to this fix; line segments joined so far)
+      got: [503,501,502,500]
+FAIL  2d one second before the next fix: the marker is exactly on the last recorded fix at or before the replay time
+      got: {"i":502,"k":500}
+FAIL  2e one second before the next fix: only the past is drawn (fix marks to this fix; line segments joined so far)
+      got: [503,501,502,500]
+FAIL  4b the next journey starts at its own first fix: no replay time is carried over
+      got: [1336605844,1336605844]
+BREAK CAUGHT  autoplay (at "2b"; 8 checks failed)
+UW_EXPECT=proof: 1 of 1 page load(s) confirmed the proof layout (others closed before the check)

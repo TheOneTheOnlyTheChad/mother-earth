@@ -1,0 +1,99 @@
+Stage 2.c Animals runs (SAST). Batch 1 = /tmp/m/an (suites on main, branch released, branch proof; first check batch before contract rev 1.1 — its preserve/confine/pins lines are SUPERSEDED, see runs/superseded-before-rev1.1/ and batch 2); FINAL = final reruns after the proof-aware variants; batch 2 = /tmp/m/an2 (final preservation, faults, confinement, pins).
+
+22:43 main-animals-tab-ui exit 0 (243s) | section 13: current 4 passed, 0 failed; historical 42 passed, 0 failed. Whole run, current checks: 273 passed, 0 failed animals-tab-ui: 315 passed, 0 failed 
+22:47 main-animals-corridor-ui exit 0 (266s) | animals-corridor-ui: 102 passed, 0 failed 
+22:48 main-animals-census-ui exit 0 (81s) | animals-census-ui: 71 passed, 0 failed 
+22:49 main-animals-context-ui exit 0 (8s) | PASS  2n a missing Hansen credit is refused 30 passed, 0 failed 
+22:49 main-animals-assessment-ui exit 0 (12s) | animals-assessment-ui: 51 passed, 0 failed 
+22:53 released-animals-tab-ui exit 0 (243s) | animals-tab-ui: 315 passed, 0 failed UW_EXPECT=released: 82 of 82 page load(s) confirmed the released layout (others closed before the check) 
+22:57 released-animals-corridor-ui exit 0 (269s) | animals-corridor-ui: 102 passed, 0 failed UW_EXPECT=released: 62 of 62 page load(s) confirmed the released layout (others closed before the check) 
+22:59 released-animals-census-ui exit 0 (83s) | animals-census-ui: 71 passed, 0 failed UW_EXPECT=released: 47 of 47 page load(s) confirmed the released layout (others closed before the check) 
+22:59 released-animals-context-ui exit 0 (8s) | 30 passed, 0 failed UW_EXPECT=released: 16 of 16 page load(s) confirmed the released layout (others closed before the check) 
+22:59 released-animals-assessment-ui exit 0 (12s) | animals-assessment-ui: 51 passed, 0 failed UW_EXPECT=released: 17 of 17 page load(s) confirmed the released layout (others closed before the check) 
+23:03 proof-animals-tab-ui exit 1 (250s) | animals-tab-ui: 313 passed, 2 failed UW_EXPECT=proof: 81 of 82 page load(s) confirmed the proof layout (others closed before the check) 
+23:08 proof-animals-corridor-ui exit 1 (271s) | animals-corridor-ui: 97 passed, 5 failed UW_EXPECT=proof: 62 of 62 page load(s) confirmed the proof layout (others closed before the check) 
+23:09 proof-animals-census-ui exit 0 (80s) | animals-census-ui: 71 passed, 0 failed UW_EXPECT=proof: 47 of 47 page load(s) confirmed the proof layout (others closed before the check) 
+23:09 proof-animals-context-ui exit 0 (7s) | 30 passed, 0 failed UW_EXPECT=proof: 16 of 16 page load(s) confirmed the proof layout (others closed before the check) 
+23:09 proof-animals-assessment-ui exit 0 (10s) | animals-assessment-ui: 51 passed, 0 failed UW_EXPECT=proof: 17 of 17 page load(s) confirmed the proof layout (others closed before the check) 
+SUITESDONE 23:09
+23:10 preserve-released-1280 exit 0 (26s) | released@1280 none: PASS; 0 failed: 
+23:10 preserve-released-1000 exit 0 (25s) | released@1000 none: PASS; 0 failed: 
+23:11 preserve-released-390 exit 0 (23s) | released@390 none: PASS; 0 failed: 
+23:11 preserve-proof-1280 exit 0 (33s) | proof@1280 none: PASS; 0 failed: 
+23:12 preserve-proof-1000 exit 0 (35s) | proof@1000 none: PASS; 0 failed: 
+23:12 preserve-proof-390 exit 0 (30s) | proof@390 none: PASS; 0 failed: 
+23:13 preserve-fault-hidden-caveat exit 0 (32s) | proof@1280 hidden-caveat: PASS; 0 failed: 
+23:14 preserve-fault-disabled-control exit 1 (75s) | proof@1280 disabled-control: FAIL; 27 failed: AN-C21@S0, AN-C21@S1, AN-C21@S2, AN-C21@S2b, AN-C21@S3, AN-C21@S4, AN-C02@S5, AN-C21@S5, AN-C24@S5, AN-S186@S5, AN-S187@S5, AN-S188@S5
+23:15 preserve-fault-none-dead exit 1 (74s) | proof@1280 none-dead: FAIL; 15 failed: AN-N2, AN-C04@S4, AN-C05@S4, AN-C06@S4, AN-C07@S4, AN-C12@S4, journey@S4, AN-B3, AN-N3, AN-C04@S5, AN-C05@S5, AN-C06@S5
+23:16 preserve-fault-none-switches-on exit 1 (27s) | proof@1280 none-switches-on: FAIL; 7 failed: AN-N3, AN-C04@S5, AN-C05@S5, AN-C06@S5, AN-C07@S5, AN-C09@S5, journey@S5
+23:16 preserve-fault-hash-bar exit 1 (28s) | proof@1280 hash-bar: FAIL; 1 failed: AN-B12
+23:17 preserve-fault-observer-loop exit 1 (17s) | proof@1280 observer-loop: FAIL; 1 failed: alive@S2
+23:18 shift-none exit 0 (77s) | animals-shift PASS 
+23:19 shift-fault-note-above exit 1 (77s) | animals-shift FAIL tgl-zebra-botswana-Z3866@1000 released 0,0 proof 676,676; tgl-white-shark-sa-118845@1000 released 0,0 proof 675,675; tgl-false-killer-whale-hawaii-98364@1000 released 0,0 proof 676,676; tgl-waved-albat
+23:19 animals-confine exit 1 (0s) | animals-confine: 1 check(s) failed
+23:19 moon-confine exit 1 (0s) | moon-confine: 1 check(s) failed
+23:19 stamp-check exit 0 (0s) | OK uw-animals.css ?v=202612142232 SRI ×1 in animals.html
+23:19 keys-check exit 0 (1s) | uw-animals.css intended 202612142232: animals.html:202612142232
+23:19 pins-faults exit 4 (7s) | pins-faults: 4 control(s) did not
+CHECKSDONE 23:19
+FAULTSDONE 23:19
+23:23 final-proof-animals-tab-ui exit 0 (215s) | animals-tab-ui: 315 passed, 0 failed UW_EXPECT=proof: 81 of 82 page load(s) confirmed the proof layout (others closed before the check) 
+23:27 final-released-animals-tab-ui exit 0 (222s) | animals-tab-ui: 315 passed, 0 failed UW_EXPECT=released: 82 of 82 page load(s) confirmed the released layout (others closed before the check) 
+23:31 final-proof-animals-corridor-ui exit 0 (244s) | animals-corridor-ui: 103 passed, 0 failed UW_EXPECT=proof: 62 of 62 page load(s) confirmed the proof layout (others closed before the check) 
+23:35 final-released-animals-corridor-ui exit 0 (245s) | animals-corridor-ui: 103 passed, 0 failed UW_EXPECT=released: 62 of 62 page load(s) confirmed the released layout (others closed before the check) 
+23:35 proof-fault-tab-uw-switches-below exit 0 (18s) | BREAK CAUGHT  uw-switches-below (at "14c"; 3 checks failed) UW_EXPECT=proof: 7 of 7 page load(s) confirmed the proof layout (others closed before the check) 
+23:36 proof-fault-corridor-uw-corridor-below exit 0 (42s) | BREAK CAUGHT  uw-corridor-below (at "8a"; 8 checks failed) UW_EXPECT=proof: 15 of 15 page load(s) confirmed the proof layout (others closed before the check) 
+FINALDONE 23:36
+23:36 preserve-released-1280 exit 0 (26s) | released@1280 none: PASS; 0 failed: 
+23:37 preserve-released-1000 exit 0 (24s) | released@1000 none: PASS; 0 failed: 
+23:37 preserve-released-390 exit 0 (22s) | released@390 none: PASS; 0 failed: 
+23:38 preserve-proof-1280 exit 0 (28s) | proof@1280 none: PASS; 0 failed: 
+23:38 preserve-proof-1000 exit 0 (28s) | proof@1000 none: PASS; 0 failed: 
+23:39 preserve-proof-390 exit 0 (27s) | proof@390 none: PASS; 0 failed: 
+23:39 preserve-fault-hidden-caveat exit 1 (27s) | proof@1280 hidden-caveat: FAIL; 13 failed: AN-S011@S0, AN-S011@S1, AN-S011@S2, AN-S011@S2b, AN-S011@S3, AN-S011@S4, AN-S011@S5, AN-S011@S6, AN-S011@S7, AN-S011@S8, AN-S011@S9, AN-S011@S10
+23:40 preserve-fault-disabled-control exit 1 (73s) | proof@1280 disabled-control: FAIL; 31 failed: AN-C21@S0, AN-C21@S1, AN-C21@S2, AN-C21@S2b, AN-C21@S3, AN-C21@S4, AN-C02@S5, AN-C21@S5, AN-C24@S5, AN-S261@S5, AN-S262@S5, AN-S263@S5
+23:41 preserve-fault-none-dead exit 1 (72s) | proof@1280 none-dead: FAIL; 15 failed: AN-N2, AN-C04@S4, AN-C05@S4, AN-C06@S4, AN-C07@S4, AN-C12@S4, journey@S4, AN-B3, AN-N3, AN-C04@S5, AN-C05@S5, AN-C06@S5
+23:42 preserve-fault-none-switches-on exit 1 (28s) | proof@1280 none-switches-on: FAIL; 7 failed: AN-N3, AN-C04@S5, AN-C05@S5, AN-C06@S5, AN-C07@S5, AN-C09@S5, journey@S5
+23:42 preserve-fault-hash-bar exit 1 (27s) | proof@1280 hash-bar: FAIL; 1 failed: AN-B12
+23:43 preserve-fault-observer-loop exit 1 (17s) | proof@1280 observer-loop: FAIL; 1 failed: alive@S2
+PRES2DONE 23:43
+23:43 proof-fault-tab-not-exclusive exit 0 (13s) | BREAK CAUGHT  not-exclusive (at "3b"; 24 checks failed)
+23:43 proof-fault-tab-late-answer-draws exit 0 (8s) | BREAK CAUGHT  late-answer-draws (at "5a"; 5 checks failed)
+23:43 proof-fault-tab-off-no-cancel exit 0 (9s) | BREAK CAUGHT  off-no-cancel (at "5c"; 1 checks failed)
+23:44 proof-fault-tab-off-no-abort exit 0 (9s) | BREAK CAUGHT  off-no-abort (at "5g"; 1 checks failed)
+23:44 proof-fault-tab-no-pagehide-reset exit 0 (5s) | BREAK CAUGHT  no-pagehide-reset (at "9a"; 1 checks failed)
+23:44 proof-fault-tab-hidden-keeps-playing exit 0 (5s) | BREAK CAUGHT  hidden-keeps-playing (at "9c"; 2 checks failed)
+23:44 proof-fault-tab-autoplay exit 0 (5s) | BREAK CAUGHT  autoplay (at "2b"; 8 checks failed)
+23:44 proof-fault-tab-deep-link-switches-on exit 0 (3s) | BREAK CAUGHT  deep-link-switches-on (at "8a"; 3 checks failed)
+23:44 proof-fault-tab-deep-link-scrolls-to-globe exit 0 (25s) | BREAK CAUGHT  deep-link-scrolls-to-globe (at "16j"; 1 checks failed)
+23:44 proof-fault-tab-no-phone-scroll exit 0 (2s) | BREAK CAUGHT  no-phone-scroll (at "16b"; 2 checks failed)
+23:45 proof-fault-tab-scroll-on-answer exit 0 (22s) | BREAK CAUGHT  scroll-on-answer (at "16c"; 25 checks failed)
+23:45 proof-fault-tab-scroll-on-off exit 0 (25s) | BREAK CAUGHT  scroll-on-off (at "16e"; 18 checks failed)
+23:45 proof-fault-corridor-off-keeps-layers exit 0 (5s) | BREAK CAUGHT  off-keeps-layers (at "6a"; 1 checks failed)
+23:46 proof-fault-corridor-journey-does-not-cancel-move exit 0 (79s) | BREAK CAUGHT  journey-does-not-cancel-move (at "3c"; 1 checks failed)
+23:48 proof-fault-corridor-scroll-on-answer exit 0 (75s) | BREAK CAUGHT  scroll-on-answer (at "3d"; 2 checks failed)
+23:49 proof-fault-corridor-retry-focus-to-switch exit 0 (74s) | BREAK CAUGHT  retry-focus-to-switch (at "3j"; 5 checks failed)
+23:50 proof-fault-corridor-gesture-does-not-cancel-move exit 0 (80s) | BREAK CAUGHT  gesture-does-not-cancel-move (at "3b"; 1 checks failed)
+23:51 proof-fault-census-focus-not-returned exit 0 (71s) | BREAK CAUGHT  focus-not-returned (at "3e"; 3 checks failed)
+23:52 released-fault-tab-not-exclusive exit 0 (15s) | BREAK CAUGHT  not-exclusive (at "3b"; 24 checks failed)
+23:52 released-fault-tab-late-answer-draws exit 0 (8s) | BREAK CAUGHT  late-answer-draws (at "5a"; 5 checks failed)
+23:52 released-fault-tab-off-no-cancel exit 0 (10s) | BREAK CAUGHT  off-no-cancel (at "5c"; 1 checks failed)
+23:52 released-fault-tab-off-no-abort exit 0 (9s) | BREAK CAUGHT  off-no-abort (at "5g"; 1 checks failed)
+23:52 released-fault-tab-no-pagehide-reset exit 0 (5s) | BREAK CAUGHT  no-pagehide-reset (at "9a"; 1 checks failed)
+23:52 released-fault-tab-hidden-keeps-playing exit 0 (6s) | BREAK CAUGHT  hidden-keeps-playing (at "9c"; 2 checks failed)
+23:52 released-fault-tab-autoplay exit 0 (4s) | BREAK CAUGHT  autoplay (at "2b"; 8 checks failed)
+23:52 released-fault-tab-deep-link-switches-on exit 0 (4s) | BREAK CAUGHT  deep-link-switches-on (at "8a"; 3 checks failed)
+23:53 released-fault-tab-deep-link-scrolls-to-globe exit 0 (23s) | BREAK CAUGHT  deep-link-scrolls-to-globe (at "16j"; 1 checks failed)
+23:53 released-fault-tab-no-phone-scroll exit 0 (3s) | BREAK CAUGHT  no-phone-scroll (at "16b"; 2 checks failed)
+23:53 released-fault-tab-scroll-on-answer exit 0 (22s) | BREAK CAUGHT  scroll-on-answer (at "16c"; 25 checks failed)
+23:54 released-fault-tab-scroll-on-off exit 0 (24s) | BREAK CAUGHT  scroll-on-off (at "16e"; 18 checks failed)
+23:54 released-fault-corridor-off-keeps-layers exit 0 (5s) | BREAK CAUGHT  off-keeps-layers (at "6a"; 1 checks failed)
+23:55 released-fault-corridor-journey-does-not-cancel-move exit 0 (79s) | BREAK CAUGHT  journey-does-not-cancel-move (at "3c"; 1 checks failed)
+23:56 released-fault-corridor-scroll-on-answer exit 0 (74s) | BREAK CAUGHT  scroll-on-answer (at "3d"; 2 checks failed)
+23:58 released-fault-corridor-retry-focus-to-switch exit 0 (74s) | BREAK CAUGHT  retry-focus-to-switch (at "3j"; 5 checks failed)
+23:59 released-fault-corridor-gesture-does-not-cancel-move exit 0 (79s) | BREAK CAUGHT  gesture-does-not-cancel-move (at "3b"; 1 checks failed)
+00:00 released-fault-census-focus-not-returned exit 0 (73s) | BREAK CAUGHT  focus-not-returned (at "3e"; 3 checks failed)
+00:00 animals-confine exit 0 (0s) | 
+00:00 moon-confine exit 0 (0s) | 
+00:00 pins-faults exit 0 (7s) | 
+FAULTS2DONE 00:00

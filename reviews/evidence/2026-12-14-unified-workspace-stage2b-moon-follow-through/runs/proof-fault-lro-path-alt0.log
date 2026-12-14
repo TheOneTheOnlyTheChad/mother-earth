@@ -1,0 +1,14 @@
+FAIL  every rendered vertex sits at its catalogue radius (globe units, 100 = 1,737.4 km)
+      got: 6.380124538011074
+FAIL  every rendered segment clears the sphere (radius 100)
+      got: 100.16183095893872
+FAIL  limb view: the marker is drawn there (element space: the flight path at the marker’s catalogue samples beyond the limb, ≥ 75 % of predetermined points)
+      got: {"points":12,"hit":0,"dpr":1,"per":[[267.6,84,0],[269.6,79.9,0],[271.6,76.7,0],[273.5,74.3,0],[275.4,72.7,0],[277.2,71.8,0],[279,71.6,0],[280.7,72.1,0],[282.4,73.2,0],[283.9,74.9,0],[285.5,77.2,0],[286.9,80,0]]}
+landmark Tycho {"off_deg":0.061,"corr":0.937,"shift":[-1,1],"ppd":11.6}
+landmark Mare Crisium {"off_deg":0.061,"corr":0.953,"shift":[0,0],"ppd":11.6}
+landmark Mare Imbrium {"off_deg":0.061,"corr":0.944,"shift":[0,0],"ppd":11.6}
+landmark Mare Orientale {"off_deg":0.061,"corr":0.981,"shift":[-1,0],"ppd":11.6}
+landmark Mare Moscoviense {"off_deg":0.061,"corr":0.983,"shift":[0,1],"ppd":11.6}
+landmark Tsiolkovskiy {"off_deg":0.061,"corr":0.963,"shift":[-1,0],"ppd":11.6}
+moon-lro-path [BREAK=alt0] [proof]: 66 passed, 3 failed
+UW_EXPECT=proof: 15 of 15 page load(s) confirmed the proof layout (others closed before the check)

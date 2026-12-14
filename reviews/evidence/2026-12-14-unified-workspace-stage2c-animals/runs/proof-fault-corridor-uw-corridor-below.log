@@ -1,0 +1,18 @@
+FAIL  8a K23 360 px: nothing overflows sideways; the legend sits under the globe and covers none of it; the corridor panel sits below the journey switches; switch and go-to are at least 44 px high
+      got: {"over":59,"legendBelowGlobe":true,"legendW":260,"globeW":260,"tgl":[234,78.1875],"go":[192.171875,44],"panelBelowJourneys":true,"panelRight":true,"bar":false,"uw":true,"besideGlobe":false}
+FAIL  8a K23 360 px, with a journey also shown: nothing overflows sideways; the legend sits under the globe and covers none of it; the corridor panel sits below the journey switches; switch and go-to are at least 44 px high
+      got: {"over":66,"legendBelowGlobe":true,"legendW":260,"globeW":260,"tgl":[234,78.1875],"go":[192.171875,44],"panelBelowJourneys":true,"panelRight":true,"bar":true,"uw":true,"besideGlobe":false}
+FAIL  8a K23 390 px: nothing overflows sideways; the legend sits under the globe and covers none of it; the corridor panel sits below the journey switches; switch and go-to are at least 44 px high
+      got: {"over":29,"legendBelowGlobe":true,"legendW":260,"globeW":260,"tgl":[234,78.1875],"go":[192.171875,44],"panelBelowJourneys":true,"panelRight":true,"bar":false,"uw":true,"besideGlobe":false}
+FAIL  8a K23 390 px, with a journey also shown: nothing overflows sideways; the legend sits under the globe and covers none of it; the corridor panel sits below the journey switches; switch and go-to are at least 44 px high
+      got: {"over":36,"legendBelowGlobe":true,"legendW":260,"globeW":260,"tgl":[234,78.1875],"go":[192.171875,44],"panelBelowJourneys":true,"panelRight":true,"bar":true,"uw":true,"besideGlobe":false}
+FAIL  8a K23 1280 px: nothing overflows sideways; the legend sits under the globe and covers none of it; proof layout: the corridor panel sits in its own column beside the globe; switch and go-to are at least 44 px high
+      got: {"over":0,"legendBelowGlobe":true,"legendW":759.6875,"globeW":759.6875,"tgl":[336.3125,60.640625],"go":[192.171875,44],"panelBelowJourneys":true,"panelRight":true,"bar":false,"uw":true,"besideGlobe":false}
+FAIL  8a K23 1280 px, with a journey also shown: nothing overflows sideways; the legend sits under the globe and covers none of it; proof layout: the corridor panel sits in its own column beside the globe; switch and go-to are at least 44 px high
+      got: {"over":0,"legendBelowGlobe":true,"legendW":759.6875,"globeW":759.6875,"tgl":[336.3125,60.640625],"go":[192.171875,44],"panelBelowJourneys":true,"panelRight":true,"bar":true,"uw":true,"besideGlobe":false}
+FAIL  8a K23 1470 px: nothing overflows sideways; the legend sits under the globe and covers none of it; proof layout: the corridor panel sits in its own column beside the globe; switch and go-to are at least 44 px high
+      got: {"over":0,"legendBelowGlobe":true,"legendW":759.6875,"globeW":759.6875,"tgl":[336.3125,60.640625],"go":[192.171875,44],"panelBelowJourneys":true,"panelRight":true,"bar":false,"uw":true,"besideGlobe":false}
+FAIL  8a K23 1470 px, with a journey also shown: nothing overflows sideways; the legend sits under the globe and covers none of it; proof layout: the corridor panel sits in its own column beside the globe; switch and go-to are at least 44 px high
+      got: {"over":0,"legendBelowGlobe":true,"legendW":759.6875,"globeW":759.6875,"tgl":[336.3125,60.640625],"go":[192.171875,44],"panelBelowJourneys":true,"panelRight":true,"bar":true,"uw":true,"besideGlobe":false}
+BREAK CAUGHT  uw-corridor-below (at "8a"; 8 checks failed)
+UW_EXPECT=proof: 15 of 15 page load(s) confirmed the proof layout (others closed before the check)

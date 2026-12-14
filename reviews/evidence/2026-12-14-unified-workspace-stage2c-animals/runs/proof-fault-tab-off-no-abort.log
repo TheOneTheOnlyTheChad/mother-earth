@@ -1,0 +1,4 @@
+FAIL  5g switching off while loading aborts the request itself, before the server answers
+      got: [["zebra-botswana-Z3866-R1.json","net::ERR_ABORTED"]]
+BREAK CAUGHT  off-no-abort (at "5g"; 1 checks failed)
+UW_EXPECT=proof: 1 of 1 page load(s) confirmed the proof layout (others closed before the check)

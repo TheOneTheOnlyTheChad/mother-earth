@@ -1,0 +1,4 @@
+FAIL  5c on then off while loading: nothing is drawn when the answer arrives; every switch is off; switching off is not reported as a failure
+      got: {"scene":0,"ck":[],"err":{"false-killer-whale-hawaii-98364":{"kind":"failed","text":"The journey file could not be loaded. Nothing is drawn.","detail":"signal is aborted without reason"}},"say":"False killer whale could not be shown. The journey file could not be loaded. Nothing is drawn."}
+BREAK CAUGHT  off-no-cancel (at "5c"; 1 checks failed)
+UW_EXPECT=proof: 1 of 1 page load(s) confirmed the proof layout (others closed before the check)

@@ -1,0 +1,6 @@
+FAIL  16b 390×740: at the press itself, before the journey has loaded, the globe is brought to the top of the screen, whole; one scroll, without animation under reduced motion; the loading line is beside the globe and in view; focus stays on the switch
+      got: {"y0":861,"y":885,"box":{"top":-602,"bottom":-232},"scroll":null,"beside":{"text":"White shark loading…","inView":false},"focus":"tgl-white-shark-sa-118845"}
+FAIL  suite error: TypeError: Cannot read properties of null (reading 'n')
+    at /home/claude/an-wt/phase1/animals-tab-ui.test.cjs:1402:182
+BREAK CAUGHT  no-phone-scroll (at "16b"; 2 checks failed)
+UW_EXPECT=released: 1 of 1 page load(s) confirmed the released layout (others closed before the check)

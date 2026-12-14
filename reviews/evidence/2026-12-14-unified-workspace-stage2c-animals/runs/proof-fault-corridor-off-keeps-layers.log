@@ -1,0 +1,4 @@
+FAIL  6a K19 off removes the corridor's own things: no polygons, no lines, no labels, legend and scale hidden, switch off, one announcement
+      got: [["medium","high"],0,0,true]
+BREAK CAUGHT  off-keeps-layers (at "6a"; 1 checks failed)
+UW_EXPECT=proof: 1 of 1 page load(s) confirmed the proof layout (others closed before the check)

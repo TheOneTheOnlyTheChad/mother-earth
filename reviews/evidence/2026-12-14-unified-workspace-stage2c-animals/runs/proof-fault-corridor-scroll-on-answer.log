@@ -1,0 +1,6 @@
+FAIL  3d K22 phone, geometry held, success: the globe is brought into view at the press (before the answer), with the status loading and focus on the control; the visitor scrolls away; when the answer is released nothing scrolls the page (no scroll call at all) and what they were looking at stays where it was
+      got: [2012,{"top":8,"bottom":378,"h":740,"y":453,"reveals":1,"status":"loading","focus":"cor-tgl"},27221,453,0,0,1,"shown",2]
+FAIL  3d K22 phone, geometry held, Retry: the globe is brought into view at the press (before the answer), with the status loading and focus on the control; the visitor scrolls away; when the answer is released nothing scrolls the page (no scroll call at all) and what they were looking at stays where it was
+      got: [2126,{"top":8,"bottom":378,"h":740,"y":453,"reveals":2,"status":"loading","focus":"cor-retry"},27277,453,0,0,1,"shown",3]
+BREAK CAUGHT  scroll-on-answer (at "3d"; 2 checks failed)
+UW_EXPECT=proof: 16 of 16 page load(s) confirmed the proof layout (others closed before the check)

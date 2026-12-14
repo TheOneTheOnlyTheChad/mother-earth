@@ -1,0 +1,183 @@
+{
+ "mode": "proof",
+ "width": 1280,
+ "fault": "none-dead",
+ "result": "FAIL",
+ "rows": 36,
+ "failed": [
+  "AN-N2",
+  "AN-C04@S4",
+  "AN-C05@S4",
+  "AN-C06@S4",
+  "AN-C07@S4",
+  "AN-C12@S4",
+  "journey@S4",
+  "AN-B3",
+  "AN-N3",
+  "AN-C04@S5",
+  "AN-C05@S5",
+  "AN-C06@S5",
+  "AN-C07@S5",
+  "AN-C12@S5",
+  "journey@S5"
+ ],
+ "detail": [
+  {
+   "id": "AN-N2",
+   "what": "None while a journey is on: switched off by its own path (nothing on, objects cleared), None pressed, focus kept on None (proof)",
+   "ok": false,
+   "detail": {
+    "choice": "white-shark-sa-118845",
+    "status": "ready",
+    "objects": {
+     "segments": 616,
+     "lineShown": 0,
+     "fixesShown": 1,
+     "markerVisible": true,
+     "marker": [
+      27.64028549194336,
+      -57.22047424316406,
+      77.7302474975586
+     ],
+     "fixXYZ": [
+      27.64028549194336,
+      -57.22047424316406,
+      77.7302474975586
+     ]
+    },
+    "scene": 3,
+    "focus": "uwa-none",
+    "none": "false"
+   }
+  },
+  {
+   "id": "AN-C04@S4",
+   "what": "#replay-play state",
+   "ok": false,
+   "detail": [
+    "visible where the released page hides it"
+   ]
+  },
+  {
+   "id": "AN-C05@S4",
+   "what": "#replay-range state",
+   "ok": false,
+   "detail": [
+    "visible where the released page hides it"
+   ]
+  },
+  {
+   "id": "AN-C06@S4",
+   "what": "#replay-speed state",
+   "ok": false,
+   "detail": [
+    "visible where the released page hides it"
+   ]
+  },
+  {
+   "id": "AN-C07@S4",
+   "what": "#replay-goto state",
+   "ok": false,
+   "detail": [
+    "visible where the released page hides it"
+   ]
+  },
+  {
+   "id": "AN-C12@S4",
+   "what": "#tgl-white-shark-sa-118845 state",
+   "ok": false,
+   "detail": [
+    "checked true≠false"
+   ]
+  },
+  {
+   "id": "journey@S4",
+   "what": "journey state as on the released page",
+   "ok": false,
+   "detail": {
+    "want": {
+     "choice": null,
+     "status": "off",
+     "playing": false
+    },
+    "got": {
+     "choice": "white-shark-sa-118845",
+     "status": "ready",
+     "playing": false
+    }
+   }
+  },
+  {
+   "id": "AN-B3",
+   "what": "switch-off: nothing on, objects cleared, replay bar hidden",
+   "ok": false
+  },
+  {
+   "id": "AN-N3",
+   "what": "None with nothing on changes nothing: no journey switched on, corridor untouched, no history entry (proof)",
+   "ok": false,
+   "detail": {
+    "choice": "white-shark-sa-118845",
+    "status": "ready",
+    "cor": "false"
+   }
+  },
+  {
+   "id": "AN-C04@S5",
+   "what": "#replay-play state",
+   "ok": false,
+   "detail": [
+    "visible where the released page hides it"
+   ]
+  },
+  {
+   "id": "AN-C05@S5",
+   "what": "#replay-range state",
+   "ok": false,
+   "detail": [
+    "visible where the released page hides it"
+   ]
+  },
+  {
+   "id": "AN-C06@S5",
+   "what": "#replay-speed state",
+   "ok": false,
+   "detail": [
+    "visible where the released page hides it"
+   ]
+  },
+  {
+   "id": "AN-C07@S5",
+   "what": "#replay-goto state",
+   "ok": false,
+   "detail": [
+    "visible where the released page hides it"
+   ]
+  },
+  {
+   "id": "AN-C12@S5",
+   "what": "#tgl-white-shark-sa-118845 state",
+   "ok": false,
+   "detail": [
+    "checked true≠false"
+   ]
+  },
+  {
+   "id": "journey@S5",
+   "what": "journey state as on the released page",
+   "ok": false,
+   "detail": {
+    "want": {
+     "choice": null,
+     "status": "off",
+     "playing": false
+    },
+    "got": {
+     "choice": "white-shark-sa-118845",
+     "status": "ready",
+     "playing": false
+    }
+   }
+  }
+ ]
+}

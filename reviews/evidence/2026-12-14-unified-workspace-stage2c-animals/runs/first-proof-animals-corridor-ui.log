@@ -1,0 +1,14 @@
+info  switch on to shown, software renderer: 1636 ms (includes fetch, checksum, decode, draw)
+FAIL  3f K18 the journey's own go-to leaves the corridor on and the legend says "View moved to the journey. The corridor remains on."; after a drag that line is gone and no text claims anything is in or out of view
+      got: ["ies in this view.\n\nView moved to the journey. The corridor remains on.","ies in this view.\n\nView moved to the journey. The corridor remains on."]
+FAIL  8a K23 1280 px: nothing overflows sideways; the legend sits under the globe and covers none of it; the corridor panel sits below the journey switches; switch and go-to are at least 44 px high
+      got: {"over":0,"legendBelowGlobe":true,"legendW":565.046875,"globeW":565.046875,"tgl":[243.46875,78.1875],"go":[192.171875,44],"panelBelowJourneys":false,"panelRight":true,"bar":false}
+FAIL  8a K23 1280 px, with a journey also shown: nothing overflows sideways; the legend sits under the globe and covers none of it; the corridor panel sits below the journey switches; switch and go-to are at least 44 px high
+      got: {"over":0,"legendBelowGlobe":true,"legendW":565.046875,"globeW":565.046875,"tgl":[243.46875,78.1875],"go":[192.171875,44],"panelBelowJourneys":false,"panelRight":true,"bar":true}
+FAIL  8a K23 1470 px: nothing overflows sideways; the legend sits under the globe and covers none of it; the corridor panel sits below the journey switches; switch and go-to are at least 44 px high
+      got: {"over":0,"legendBelowGlobe":true,"legendW":565.046875,"globeW":565.046875,"tgl":[243.46875,78.1875],"go":[192.171875,44],"panelBelowJourneys":false,"panelRight":true,"bar":false}
+FAIL  8a K23 1470 px, with a journey also shown: nothing overflows sideways; the legend sits under the globe and covers none of it; the corridor panel sits below the journey switches; switch and go-to are at least 44 px high
+      got: {"over":0,"legendBelowGlobe":true,"legendW":565.046875,"globeW":565.046875,"tgl":[243.46875,78.1875],"go":[192.171875,44],"panelBelowJourneys":false,"panelRight":true,"bar":true}
+
+animals-corridor-ui: 97 passed, 5 failed
+UW_EXPECT=proof: 62 of 62 page load(s) confirmed the proof layout (others closed before the check)

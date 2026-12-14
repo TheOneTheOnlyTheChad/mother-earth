@@ -1,0 +1,8 @@
+FAIL  3e P24 Close returns focus to the colony's button and says so; Escape does the same; opening another colony replaces the first; Tab from the heading reaches Close and then the table box
+      got: [false,false,["cen-card-9","Stony Point: yearly entries, 1979 to 2019",1],["cen-close","cen-tablebox"]]
+FAIL  9e wide first: after the resizes Escape still closes the chart and returns focus to its button
+      got: [-1,""]
+FAIL  9f narrow first: after the resizes Escape still closes the chart and returns focus to its button
+      got: [-1,""]
+BREAK CAUGHT  focus-not-returned (at "3e"; 3 checks failed)
+UW_EXPECT=released: 47 of 47 page load(s) confirmed the released layout (others closed before the check)

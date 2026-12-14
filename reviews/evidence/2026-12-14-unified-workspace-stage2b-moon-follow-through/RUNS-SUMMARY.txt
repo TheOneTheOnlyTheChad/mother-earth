@@ -1,0 +1,24 @@
+Moon follow-through runs (SAST). fu = first batch (the lro-path receipts in it predate the drawn-place row and are SUPERSEDED by fu2); fu2 = final lro-path and marker faults; the expected-mode / hostless demonstrations are in fu.
+22:11 proof-lro-path exit 0 (298s) | moon-lro-path [proof]: 69 passed, 0 failed UW_EXPECT=proof: 15 of 15 page load(s) confirmed the proof layout (others closed before the check) 
+22:16 released-lro-path exit 0 (286s) | moon-lro-path [released]: 69 passed, 0 failed UW_EXPECT=released: 3 of 15 page load(s) confirmed the released layout (others closed before the check) 
+22:20 proof-fault-lro-path-alt0 exit 1 (285s) | moon-lro-path [BREAK=alt0] [proof]: 66 passed, 3 failed UW_EXPECT=proof: 15 of 15 page load(s) confirmed the proof layout (others closed before the check) 
+22:25 proof-fault-lro-path-markeroff exit 1 (296s) | moon-lro-path [BREAK=markeroff] [proof]: 67 passed, 2 failed UW_EXPECT=proof: 15 of 15 page load(s) confirmed the proof layout (others closed before the check) 
+22:30 proof-fault-lro-path-markeralt0 exit 1 (290s) | moon-lro-path [BREAK=markeralt0] [proof]: 68 passed, 1 failed UW_EXPECT=proof: 15 of 15 page load(s) confirmed the proof layout (others closed before the check) 
+22:35 proof-fault-lro-path-markershift exit 0 (279s) | moon-lro-path [BREAK=markershift] [proof]: 69 passed, 0 failed UW_EXPECT=proof: 15 of 15 page load(s) confirmed the proof layout (others closed before the check) 
+22:35 proof-crater-expect exit 0 (24s) | moon-crater-ui: 51 passed, 0 failed UW_EXPECT=proof: 20 of 20 page load(s) confirmed the proof layout (others closed before the check) 
+22:36 released-crater-expect exit 0 (22s) | moon-crater-ui: 51 passed, 0 failed UW_EXPECT=released: 19 of 20 page load(s) confirmed the released layout (others closed before the check) 
+22:36 wrongmode-crater-proof-on-plain exit 3 (22s) | moon-crater-ui: 51 passed, 0 failed FAIL  UW_EXPECT=proof: 20 page load(s) seen, none confirmed the proof layout 
+SERVERSWAP
+22:36 hostless-crater exit 3 (23s) | moon-crater-ui: 51 passed, 0 failed FAIL  UW_EXPECT=proof: 20 page load(s) seen, none confirmed the proof layout 
+22:37 hostless-lroc exit 3 (15s) | FAIL  UW_EXPECT=proof: proof host __uwMoon absent after 15 s on http://127.0.0.1:8899/moon.html — the run is not the requested layout UW_EXPECT=proof: 0 of 1 page load(s) confirmed the proof layout (others closed before the check) 
+22:37 hostless-lroc-adapter-only exit 3 (18s) | FAIL  UW_EXPECT=proof but the page runs the released layout (proof host absent or unexpected) 
+22:38 hostless-lroc-no-expectation exit 0 (81s) | moon-lroc-ui [released]: 78 passed, 0 failed 
+ALLDONE 22:38
+22:43 proof-lro-path exit 0 (301s) | moon-lro-path [proof]: 70 passed, 0 failed UW_EXPECT=proof: 15 of 15 page load(s) confirmed the proof layout (others closed before the check) 
+22:49 released-lro-path exit 0 (304s) | moon-lro-path [released]: 70 passed, 0 failed UW_EXPECT=released: 15 of 15 page load(s) confirmed the released layout (others closed before the check) 
+22:54 proof-fault-lro-path-alt0 exit 1 (309s) | moon-lro-path [BREAK=alt0] [proof]: 67 passed, 3 failed UW_EXPECT=proof: 15 of 15 page load(s) confirmed the proof layout (others closed before the check) 
+22:59 proof-fault-lro-path-markeroff exit 1 (310s) | moon-lro-path [BREAK=markeroff] [proof]: 67 passed, 3 failed UW_EXPECT=proof: 15 of 15 page load(s) confirmed the proof layout (others closed before the check) 
+23:04 proof-fault-lro-path-markeralt0 exit 1 (320s) | moon-lro-path [BREAK=markeralt0] [proof]: 69 passed, 1 failed UW_EXPECT=proof: 15 of 15 page load(s) confirmed the proof layout (others closed before the check) 
+23:09 proof-fault-lro-path-markershift exit 1 (310s) | moon-lro-path [BREAK=markershift] [proof]: 69 passed, 1 failed UW_EXPECT=proof: 15 of 15 page load(s) confirmed the proof layout (others closed before the check) 
+23:15 released-fault-lro-path-markershift exit 1 (354s) | moon-lro-path [BREAK=markershift] [released]: 69 passed, 1 failed UW_EXPECT=released: 15 of 15 page load(s) confirmed the released layout (others closed before the check) 
+ALLDONE 23:15

@@ -1,0 +1,4 @@
+FAIL  3b K17 a drag on the globe while the geometry is held cancels the pending camera move: the areas are drawn and the camera is where the visitor left it
+      got: [1,{"lat":-10,"lng":25,"altitude":2.1999999999999966},{"lat":-4.857279865585696,"lng":-5.856320806485755,"altitude":2.2},{"lat":38.350071670331445,"lng":-119.15043002198863,"altitude":0.019999999999999574}]
+BREAK CAUGHT  gesture-does-not-cancel-move (at "3b"; 1 checks failed)
+UW_EXPECT=released: 16 of 16 page load(s) confirmed the released layout (others closed before the check)

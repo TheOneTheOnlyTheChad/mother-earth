@@ -1,0 +1,216 @@
+{
+ "table": {
+  "released@1280": {
+   "requests": [
+    22
+   ],
+   "bytes": [
+    462075
+   ],
+   "loadEventEnd_ms_median": 376
+  },
+  "proof@1280": {
+   "requests": [
+    24
+   ],
+   "bytes": [
+    468303
+   ],
+   "loadEventEnd_ms_median": 461
+  },
+  "released@390": {
+   "requests": [
+    22
+   ],
+   "bytes": [
+    462074
+   ],
+   "loadEventEnd_ms_median": 305
+  },
+  "proof@390": {
+   "requests": [
+    24
+   ],
+   "bytes": [
+    468302
+   ],
+   "loadEventEnd_ms_median": 382
+  }
+ },
+ "runs": [
+  {
+   "w": 1280,
+   "mode": "released",
+   "run": 1,
+   "requests": 22,
+   "bytes": 462075,
+   "proofFiles": [],
+   "loadEventEnd_ms": 407,
+   "wall_ms": 3100
+  },
+  {
+   "w": 1280,
+   "mode": "released",
+   "run": 2,
+   "requests": 22,
+   "bytes": 462075,
+   "proofFiles": [],
+   "loadEventEnd_ms": 376,
+   "wall_ms": 3014
+  },
+  {
+   "w": 1280,
+   "mode": "released",
+   "run": 3,
+   "requests": 22,
+   "bytes": 462075,
+   "proofFiles": [],
+   "loadEventEnd_ms": 346,
+   "wall_ms": 3043
+  },
+  {
+   "w": 1280,
+   "mode": "proof",
+   "run": 1,
+   "requests": 24,
+   "bytes": 468303,
+   "proofFiles": [
+    {
+     "u": "/uw-animals.css?v=202612142232",
+     "b": 2264
+    },
+    {
+     "u": "/uw-animals.js?v=202612142231",
+     "b": 3964
+    }
+   ],
+   "loadEventEnd_ms": 454,
+   "wall_ms": 3118
+  },
+  {
+   "w": 1280,
+   "mode": "proof",
+   "run": 2,
+   "requests": 24,
+   "bytes": 468303,
+   "proofFiles": [
+    {
+     "u": "/uw-animals.css?v=202612142232",
+     "b": 2264
+    },
+    {
+     "u": "/uw-animals.js?v=202612142231",
+     "b": 3964
+    }
+   ],
+   "loadEventEnd_ms": 549,
+   "wall_ms": 3293
+  },
+  {
+   "w": 1280,
+   "mode": "proof",
+   "run": 3,
+   "requests": 24,
+   "bytes": 468303,
+   "proofFiles": [
+    {
+     "u": "/uw-animals.css?v=202612142232",
+     "b": 2264
+    },
+    {
+     "u": "/uw-animals.js?v=202612142231",
+     "b": 3964
+    }
+   ],
+   "loadEventEnd_ms": 461,
+   "wall_ms": 3280
+  },
+  {
+   "w": 390,
+   "mode": "released",
+   "run": 1,
+   "requests": 22,
+   "bytes": 462074,
+   "proofFiles": [],
+   "loadEventEnd_ms": 312,
+   "wall_ms": 2918
+  },
+  {
+   "w": 390,
+   "mode": "released",
+   "run": 2,
+   "requests": 22,
+   "bytes": 462074,
+   "proofFiles": [],
+   "loadEventEnd_ms": 298,
+   "wall_ms": 2902
+  },
+  {
+   "w": 390,
+   "mode": "released",
+   "run": 3,
+   "requests": 22,
+   "bytes": 462074,
+   "proofFiles": [],
+   "loadEventEnd_ms": 305,
+   "wall_ms": 2932
+  },
+  {
+   "w": 390,
+   "mode": "proof",
+   "run": 1,
+   "requests": 24,
+   "bytes": 468302,
+   "proofFiles": [
+    {
+     "u": "/uw-animals.css?v=202612142232",
+     "b": 2264
+    },
+    {
+     "u": "/uw-animals.js?v=202612142231",
+     "b": 3964
+    }
+   ],
+   "loadEventEnd_ms": 352,
+   "wall_ms": 2971
+  },
+  {
+   "w": 390,
+   "mode": "proof",
+   "run": 2,
+   "requests": 24,
+   "bytes": 468302,
+   "proofFiles": [
+    {
+     "u": "/uw-animals.css?v=202612142232",
+     "b": 2264
+    },
+    {
+     "u": "/uw-animals.js?v=202612142231",
+     "b": 3964
+    }
+   ],
+   "loadEventEnd_ms": 382,
+   "wall_ms": 3030
+  },
+  {
+   "w": 390,
+   "mode": "proof",
+   "run": 3,
+   "requests": 24,
+   "bytes": 468302,
+   "proofFiles": [
+    {
+     "u": "/uw-animals.css?v=202612142232",
+     "b": 2264
+    },
+    {
+     "u": "/uw-animals.js?v=202612142231",
+     "b": 3964
+    }
+   ],
+   "loadEventEnd_ms": 452,
+   "wall_ms": 3087
+  }
+ ]
+}

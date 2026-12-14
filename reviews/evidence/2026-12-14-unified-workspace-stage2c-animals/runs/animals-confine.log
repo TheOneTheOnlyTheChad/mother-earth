@@ -1,0 +1,12 @@
+OK style.css: byte-identical to released (sha256 18d36674cb31bd7f…)
+OK animals-globe.js: byte-identical to released (sha256 c196b7387dc759b3…)
+OK animals-journey.js: byte-identical to released (sha256 e5d54d297c2b1de4…)
+OK animals.js: byte-identical to released (sha256 8068ed5b30cb1242…)
+OK animals-census.js: byte-identical to released (sha256 b0de8bbe7eaa33f3…)
+OK animals-corridor.js: byte-identical to released (sha256 79eca28b8bd7d88c…)
+OK animals-context.js: byte-identical to released (sha256 a12594c11291890c…)
+OK animals-assessment.js: byte-identical to released (sha256 83829f942f2d2c7f…)
+OK animals.html: proof gate block found 1× (want exactly 1)
+OK animals.html minus the gate block is byte-identical to released animals.html
+OK files changed since 739f456c: 25, outside the Stage 2.c scope: 0
+animals-confine: all checks passed

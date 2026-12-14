@@ -1,0 +1,102 @@
+{
+ "mode": "proof",
+ "width": 1280,
+ "fault": "hidden-caveat",
+ "result": "FAIL",
+ "rows": 26,
+ "failed": [
+  "AN-S011@S0",
+  "AN-S011@S1",
+  "AN-S011@S2",
+  "AN-S011@S2b",
+  "AN-S011@S3",
+  "AN-S011@S4",
+  "AN-S011@S5",
+  "AN-S011@S6",
+  "AN-S011@S7",
+  "AN-S011@S8",
+  "AN-S011@S9",
+  "AN-S011@S10",
+  "AN-S011@S11"
+ ],
+ "detail": [
+  {
+   "id": "AN-S011@S0",
+   "what": "K visible: Argos satellite fixes of one animal, with fixes left out under Mother ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "AN-S011@S1",
+   "what": "K visible: Argos satellite fixes of one animal, with fixes left out under Mother ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "AN-S011@S2",
+   "what": "K visible: Argos satellite fixes of one animal, with fixes left out under Mother ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "AN-S011@S2b",
+   "what": "K visible: Argos satellite fixes of one animal, with fixes left out under Mother ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "AN-S011@S3",
+   "what": "K visible: Argos satellite fixes of one animal, with fixes left out under Mother ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "AN-S011@S4",
+   "what": "K visible: Argos satellite fixes of one animal, with fixes left out under Mother ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "AN-S011@S5",
+   "what": "K visible: Argos satellite fixes of one animal, with fixes left out under Mother ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "AN-S011@S6",
+   "what": "K visible: Argos satellite fixes of one animal, with fixes left out under Mother ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "AN-S011@S7",
+   "what": "K visible: Argos satellite fixes of one animal, with fixes left out under Mother ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "AN-S011@S8",
+   "what": "K visible: Argos satellite fixes of one animal, with fixes left out under Mother ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "AN-S011@S9",
+   "what": "K visible: Argos satellite fixes of one animal, with fixes left out under Mother ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "AN-S011@S10",
+   "what": "K visible: Argos satellite fixes of one animal, with fixes left out under Mother ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "AN-S011@S11",
+   "what": "K visible: Argos satellite fixes of one animal, with fixes left out under Mother ",
+   "ok": false,
+   "detail": "not visible"
+  }
+ ]
+}

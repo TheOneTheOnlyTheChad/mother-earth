@@ -1,0 +1,85 @@
+{
+ "mode": "proof",
+ "width": 1280,
+ "fault": "none-switches-on",
+ "result": "FAIL",
+ "rows": 31,
+ "failed": [
+  "AN-N3",
+  "AN-C04@S5",
+  "AN-C05@S5",
+  "AN-C06@S5",
+  "AN-C07@S5",
+  "AN-C09@S5",
+  "journey@S5"
+ ],
+ "detail": [
+  {
+   "id": "AN-N3",
+   "what": "None with nothing on changes nothing: no journey switched on, corridor untouched, no history entry (proof)",
+   "ok": false,
+   "detail": {
+    "choice": "zebra-botswana-Z3866",
+    "status": "ready",
+    "cor": "false"
+   }
+  },
+  {
+   "id": "AN-C04@S5",
+   "what": "#replay-play state",
+   "ok": false,
+   "detail": [
+    "visible where the released page hides it"
+   ]
+  },
+  {
+   "id": "AN-C05@S5",
+   "what": "#replay-range state",
+   "ok": false,
+   "detail": [
+    "visible where the released page hides it"
+   ]
+  },
+  {
+   "id": "AN-C06@S5",
+   "what": "#replay-speed state",
+   "ok": false,
+   "detail": [
+    "visible where the released page hides it"
+   ]
+  },
+  {
+   "id": "AN-C07@S5",
+   "what": "#replay-goto state",
+   "ok": false,
+   "detail": [
+    "visible where the released page hides it"
+   ]
+  },
+  {
+   "id": "AN-C09@S5",
+   "what": "#tgl-zebra-botswana-Z3866 state",
+   "ok": false,
+   "detail": [
+    "checked true≠false"
+   ]
+  },
+  {
+   "id": "journey@S5",
+   "what": "journey state as on the released page",
+   "ok": false,
+   "detail": {
+    "want": {
+     "choice": null,
+     "status": "off",
+     "playing": false
+    },
+    "got": {
+     "choice": "zebra-botswana-Z3866",
+     "status": "ready",
+     "playing": false
+    }
+   }
+  }
+ ]
+}

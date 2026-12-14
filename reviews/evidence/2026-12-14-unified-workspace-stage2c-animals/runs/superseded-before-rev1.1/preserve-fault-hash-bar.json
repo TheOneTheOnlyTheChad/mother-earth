@@ -1,0 +1,32 @@
+{
+ "mode": "proof",
+ "width": 1280,
+ "fault": "hash-bar",
+ "result": "FAIL",
+ "rows": 26,
+ "failed": [
+  "AN-B12"
+ ],
+ "detail": [
+  {
+   "id": "AN-B12",
+   "what": "section bar: no history entry, no hash change, focus on each section heading (proof)",
+   "ok": false,
+   "detail": {
+    "before": {
+     "h": 3,
+     "hash": "#journey=false-killer-whale-hawaii-98364"
+    },
+    "after": {
+     "h": 6,
+     "hash": "#an-census"
+    },
+    "focus": [
+     true,
+     true,
+     true
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+FAIL  16j phone, a link to one switch: the switch is on screen and focused; the page is not taken to the globe; nothing is on
+      got: [275,{"top":275,"behavior":"auto","n":1},false]
+BREAK CAUGHT  deep-link-scrolls-to-globe (at "16j"; 1 checks failed)
+UW_EXPECT=released: 7 of 7 page load(s) confirmed the released layout (others closed before the check)

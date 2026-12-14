@@ -1,0 +1,6 @@
+FAIL  9c a hidden tab pauses playback and keeps the journey
+      got: [true,"zebra-botswana-Z3866"]
+FAIL  9e after the resize Play still starts the replay
+      got: false
+BREAK CAUGHT  hidden-keeps-playing (at "9c"; 2 checks failed)
+UW_EXPECT=proof: 1 of 1 page load(s) confirmed the proof layout (others closed before the check)

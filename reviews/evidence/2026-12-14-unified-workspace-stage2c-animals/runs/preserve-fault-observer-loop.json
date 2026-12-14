@@ -1,0 +1,18 @@
+{
+ "mode": "proof",
+ "width": 1280,
+ "fault": "observer-loop",
+ "result": "FAIL",
+ "rows": 8,
+ "failed": [
+  "alive@S2"
+ ],
+ "detail": [
+  {
+   "id": "alive@S2",
+   "what": "page responsive (main thread answers within 10 s)",
+   "ok": false,
+   "detail": "no answer"
+  }
+ ]
+}

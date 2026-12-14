@@ -1,0 +1,4 @@
+FAIL  3c K17, K18 selecting a journey while the geometry is held cancels the corridor's pending camera move; both end up on, the camera stays at the journey, the replay bar is present
+      got: [1,{"on":true,"st":"ready","bar":true},{"lat":-20.08965105,"lng":24.352346499999996,"altitude":0.14000000000000012},{"lat":38.35000000000001,"lng":-119.15,"altitude":0.019999999999999796}]
+BREAK CAUGHT  journey-does-not-cancel-move (at "3c"; 1 checks failed)
+UW_EXPECT=released: 16 of 16 page load(s) confirmed the released layout (others closed before the check)

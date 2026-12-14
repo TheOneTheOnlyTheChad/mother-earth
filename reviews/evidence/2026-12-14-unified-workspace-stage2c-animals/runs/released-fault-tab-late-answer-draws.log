@@ -1,0 +1,12 @@
+FAIL  5a a superseded answer draws nothing: the first journey's late answer changes nothing (still only the second, three objects)
+      got: {"scene":3,"n":13045,"choice":"white-shark-sa-118845"}
+FAIL  5b the superseded request itself was aborted
+      got: []
+FAIL  5c on then off while loading: nothing is drawn when the answer arrives; every switch is off; switching off is not reported as a failure
+      got: {"scene":3,"ck":[],"err":{},"say":"False killer whale shown. Replay is at the first displayed fix."}
+FAIL  5g switching off while loading aborts the request itself, before the server answers
+      got: []
+FAIL  5e three pressed in a row on a slow connection: exactly one switch on after each press; only the last is ever drawn
+      got: {"after":[["zebra-botswana-Z3866"],["white-shark-sa-118845"],["waved-albatross-galapagos-3275-30662"]],"midScene":3,"scene":3}
+BREAK CAUGHT  late-answer-draws (at "5a"; 5 checks failed)
+UW_EXPECT=released: 1 of 1 page load(s) confirmed the released layout (others closed before the check)

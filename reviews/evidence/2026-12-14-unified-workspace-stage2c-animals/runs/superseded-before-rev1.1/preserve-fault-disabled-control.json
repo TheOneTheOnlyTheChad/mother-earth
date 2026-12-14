@@ -1,0 +1,235 @@
+{
+ "mode": "proof",
+ "width": 1280,
+ "fault": "disabled-control",
+ "result": "FAIL",
+ "rows": 39,
+ "failed": [
+  "AN-C21@S0",
+  "AN-C21@S1",
+  "AN-C21@S2",
+  "AN-C21@S2b",
+  "AN-C21@S3",
+  "AN-C21@S4",
+  "AN-C02@S5",
+  "AN-C21@S5",
+  "AN-C24@S5",
+  "AN-S186@S5",
+  "AN-S187@S5",
+  "AN-S188@S5",
+  "AN-S189@S5",
+  "AN-S190@S5",
+  "AN-C02@S6",
+  "AN-C21@S6",
+  "AN-C24@S6",
+  "AN-S186@S6",
+  "AN-S187@S6",
+  "AN-S188@S6",
+  "AN-S190@S6",
+  "AN-B8a",
+  "AN-C21@S7",
+  "AN-C21@S8",
+  "AN-C21@S9",
+  "AN-C21@S10",
+  "AN-C21@S11"
+ ],
+ "detail": [
+  {
+   "id": "AN-C21@S0",
+   "what": "#cor-tgl state",
+   "ok": false,
+   "detail": [
+    "disabled true≠false"
+   ]
+  },
+  {
+   "id": "AN-C21@S1",
+   "what": "#cor-tgl state",
+   "ok": false,
+   "detail": [
+    "disabled true≠false"
+   ]
+  },
+  {
+   "id": "AN-C21@S2",
+   "what": "#cor-tgl state",
+   "ok": false,
+   "detail": [
+    "disabled true≠false"
+   ]
+  },
+  {
+   "id": "AN-C21@S2b",
+   "what": "#cor-tgl state",
+   "ok": false,
+   "detail": [
+    "disabled true≠false"
+   ]
+  },
+  {
+   "id": "AN-C21@S3",
+   "what": "#cor-tgl state",
+   "ok": false,
+   "detail": [
+    "disabled true≠false"
+   ]
+  },
+  {
+   "id": "AN-C21@S4",
+   "what": "#cor-tgl state",
+   "ok": false,
+   "detail": [
+    "disabled true≠false"
+   ]
+  },
+  {
+   "id": "AN-C02@S5",
+   "what": "#cor-pic-retry state",
+   "ok": false,
+   "detail": [
+    "not visible"
+   ]
+  },
+  {
+   "id": "AN-C21@S5",
+   "what": "#cor-tgl state",
+   "ok": false,
+   "detail": [
+    "disabled true≠false",
+    "checked false≠true"
+   ]
+  },
+  {
+   "id": "AN-C24@S5",
+   "what": "#cor-goto state",
+   "ok": false,
+   "detail": [
+    "not visible"
+   ]
+  },
+  {
+   "id": "AN-S186@S5",
+   "what": "visible: High use: more than 20% of the sampled animals, as the source defines ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "AN-S187@S5",
+   "what": "K visible: The source's Medium areas contain its High areas; High is drawn on top",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "AN-S188@S5",
+   "what": "K visible: Reference lines: latitude and longitude every quarter of a degree. No ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "AN-S189@S5",
+   "what": "visible: View moved to the corridor.",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "AN-S190@S5",
+   "what": "visible: Regional satellite picture unavailable. Try the regional picture again",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "AN-C02@S6",
+   "what": "#cor-pic-retry state",
+   "ok": false,
+   "detail": [
+    "not visible"
+   ]
+  },
+  {
+   "id": "AN-C21@S6",
+   "what": "#cor-tgl state",
+   "ok": false,
+   "detail": [
+    "disabled true≠false",
+    "checked false≠true"
+   ]
+  },
+  {
+   "id": "AN-C24@S6",
+   "what": "#cor-goto state",
+   "ok": false,
+   "detail": [
+    "not visible"
+   ]
+  },
+  {
+   "id": "AN-S186@S6",
+   "what": "visible: High use: more than 20% of the sampled animals, as the source defines ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "AN-S187@S6",
+   "what": "K visible: The source's Medium areas contain its High areas; High is drawn on top",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "AN-S188@S6",
+   "what": "K visible: Reference lines: latitude and longitude every quarter of a degree. No ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "AN-S190@S6",
+   "what": "visible: Regional satellite picture unavailable. Try the regional picture again",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "AN-B8a",
+   "what": "corridor independence: switching a journey on left the corridor on",
+   "ok": false
+  },
+  {
+   "id": "AN-C21@S7",
+   "what": "#cor-tgl state",
+   "ok": false,
+   "detail": [
+    "disabled true≠false"
+   ]
+  },
+  {
+   "id": "AN-C21@S8",
+   "what": "#cor-tgl state",
+   "ok": false,
+   "detail": [
+    "disabled true≠false"
+   ]
+  },
+  {
+   "id": "AN-C21@S9",
+   "what": "#cor-tgl state",
+   "ok": false,
+   "detail": [
+    "disabled true≠false"
+   ]
+  },
+  {
+   "id": "AN-C21@S10",
+   "what": "#cor-tgl state",
+   "ok": false,
+   "detail": [
+    "disabled true≠false"
+   ]
+  },
+  {
+   "id": "AN-C21@S11",
+   "what": "#cor-tgl state",
+   "ok": false,
+   "detail": [
+    "disabled true≠false"
+   ]
+  }
+ ]
+}

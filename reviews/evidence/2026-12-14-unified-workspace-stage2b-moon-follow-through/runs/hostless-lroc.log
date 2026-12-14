@@ -1,0 +1,2 @@
+FAIL  UW_EXPECT=proof: proof host __uwMoon absent after 15 s on http://127.0.0.1:8899/moon.html — the run is not the requested layout
+UW_EXPECT=proof: 0 of 1 page load(s) confirmed the proof layout (others closed before the check)

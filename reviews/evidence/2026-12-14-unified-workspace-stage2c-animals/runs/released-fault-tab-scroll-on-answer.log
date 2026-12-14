@@ -1,0 +1,52 @@
+FAIL  16c 390×740: the visitor scrolled away while it loaded; the late answer does NOT pull the page back
+      got: {"yDown":19692,"c0":0,"c1":20115,"box":{"top":8,"bottom":378},"n":2}
+FAIL  16d 390×740: playback never scrolls the page
+      got: [20115,20130]
+FAIL  16e 390×740: switching off does not take the page to the globe: the switch stays where it was on screen
+      got: [348,348,{"top":275,"behavior":"auto","n":2}]
+FAIL  16f 390×740: once shown, the whole globe and the start of the replay bar are on screen
+      got: {"box":{"top":8,"bottom":378},"barTop":505,"vh":740}
+FAIL  16g 390×740: a link beside the globe goes back to the switches (at least 44 px high, on screen with the globe); it switches nothing and does not count as a reveal
+      got: [{"shown":true,"h":45.4375,"inView":true,"href":"#an-panel"},true]
+FAIL  16h 390×740: two presses in a row: each press reveals the globe once; the superseded answer scrolls nothing and draws nothing
+      got: [{"top":275,"behavior":"auto","n":4},{"top":275,"behavior":"auto","n":5},{"top":275,"behavior":"auto","n":5}]
+FAIL  16i 390×740: a journey that fails after the reveal: its message is beside the globe and on screen (not only on its row below); no further scroll
+      got: {"beside":{"text":"White shark could not be shown. The journey file could not be loaded. Nothing is drawn.","inView":true},"box":{"top":8,"bottom":378},"n":6}
+FAIL  16i2 390×740: the row's Retry reveals the globe again, once, and the journey is shown
+      got: [{"top":275,"behavior":"auto","n":7},{"top":8,"bottom":378}]
+FAIL  16c 360×560: the visitor scrolled away while it loaded; the late answer does NOT pull the page back
+      got: {"yDown":20489,"c0":0,"c1":21028,"box":{"top":8,"bottom":288},"n":2}
+FAIL  16d 360×560: playback never scrolls the page
+      got: [21028,21028]
+FAIL  16e 360×560: switching off does not take the page to the globe: the switch stays where it was on screen
+      got: [258,258,{"top":275,"behavior":"auto","n":2}]
+FAIL  16f 360×560: once shown, the whole globe and the start of the replay bar are on screen
+      got: {"box":{"top":8,"bottom":288},"barTop":415,"vh":560}
+FAIL  16g 360×560: a link beside the globe goes back to the switches (at least 44 px high, on screen with the globe); it switches nothing and does not count as a reveal
+      got: [{"shown":true,"h":45.4375,"inView":true,"href":"#an-panel"},true]
+FAIL  16h 360×560: two presses in a row: each press reveals the globe once; the superseded answer scrolls nothing and draws nothing
+      got: [{"top":275,"behavior":"auto","n":4},{"top":275,"behavior":"auto","n":5},{"top":275,"behavior":"auto","n":5}]
+FAIL  16i 360×560: a journey that fails after the reveal: its message is beside the globe and on screen (not only on its row below); no further scroll
+      got: {"beside":{"text":"White shark could not be shown. The journey file could not be loaded. Nothing is drawn.","inView":true},"box":{"top":8,"bottom":288},"n":6}
+FAIL  16i2 360×560: the row's Retry reveals the globe again, once, and the journey is shown
+      got: [{"top":275,"behavior":"auto","n":7},{"top":8,"bottom":288}]
+FAIL  16c 390×844: the visitor scrolled away while it loaded; the late answer does NOT pull the page back
+      got: {"yDown":19742,"c0":0,"c1":20165,"box":{"top":8,"bottom":428},"n":2}
+FAIL  16d 390×844: playback never scrolls the page
+      got: [20165,20180]
+FAIL  16e 390×844: switching off does not take the page to the globe: the switch stays where it was on screen
+      got: [400,400,{"top":275,"behavior":"auto","n":2}]
+FAIL  16f 390×844: once shown, the whole globe and the start of the replay bar are on screen
+      got: {"box":{"top":8,"bottom":428},"barTop":555,"vh":844}
+FAIL  16g 390×844: a link beside the globe goes back to the switches (at least 44 px high, on screen with the globe); it switches nothing and does not count as a reveal
+      got: [{"shown":true,"h":45.4375,"inView":true,"href":"#an-panel"},true]
+FAIL  16h 390×844: two presses in a row: each press reveals the globe once; the superseded answer scrolls nothing and draws nothing
+      got: [{"top":275,"behavior":"auto","n":4},{"top":275,"behavior":"auto","n":5},{"top":275,"behavior":"auto","n":5}]
+FAIL  16i 390×844: a journey that fails after the reveal: its message is beside the globe and on screen (not only on its row below); no further scroll
+      got: {"beside":{"text":"White shark could not be shown. The journey file could not be loaded. Nothing is drawn.","inView":true},"box":{"top":8,"bottom":428},"n":6}
+FAIL  16i2 390×844: the row's Retry reveals the globe again, once, and the journey is shown
+      got: [{"top":275,"behavior":"auto","n":7},{"top":8,"bottom":428}]
+FAIL  16k phone without the reduced-motion setting: the reveal is a smooth scroll and ends with the globe on screen
+      got: [{"top":275,"behavior":"smooth","n":2},{"top":3,"bottom":373}]
+BREAK CAUGHT  scroll-on-answer (at "16c"; 25 checks failed)
+UW_EXPECT=released: 7 of 7 page load(s) confirmed the released layout (others closed before the check)

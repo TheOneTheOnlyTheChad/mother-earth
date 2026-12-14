@@ -1,0 +1,8 @@
+FAIL  14b 1100 px: the replay bar and the switch panel cover none of the globe (target: no overlap)
+      got: {"over":0,"g":{"l":20,"t":298.015625,"r":22,"b":730.015625,"w":2,"h":432},"barHit":false,"panelHit":false,"swMin":44,"ctlMin":44,"order":true,"side":true,"left":false,"uw":true}
+FAIL  14c 1280 px: proof layout: the switches sit beside the globe (on its left), the bar under it; every switch and bar control is at least 44 px high
+      got: {"over":0,"g":{"l":70,"t":268.578125,"r":1210,"b":732.96875,"w":1140,"h":464.390625},"barHit":false,"panelHit":false,"swMin":44,"ctlMin":44,"order":true,"side":false,"left":false,"uw":true}
+FAIL  14c 1470 px: proof layout: the switches sit beside the globe (on its left), the bar under it; every switch and bar control is at least 44 px high
+      got: {"over":0,"g":{"l":165,"t":268.578125,"r":1305,"b":670.875,"w":1140,"h":402.296875},"barHit":false,"panelHit":false,"swMin":44,"ctlMin":44,"order":true,"side":false,"left":false,"uw":true}
+BREAK CAUGHT  uw-switches-below (at "14c"; 3 checks failed)
+UW_EXPECT=proof: 7 of 7 page load(s) confirmed the proof layout (others closed before the check)

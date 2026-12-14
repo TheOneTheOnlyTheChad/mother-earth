@@ -1,0 +1,7 @@
+FAIL  8a animals.html#journey=<id> focuses that journey's switch and switches nothing on; no display file is requested
+      got: ["tgl-white-shark-sa-118845",["white-shark-sa-118845"],["journeys-R1.catalog.json","populations-R1.catalog.json","corridors-R1.catalog.json","assessments-R1.json","journeys-R1.catalog.json","zebra-botswana-R1.manifest.json","white-shark-sa-R1.manifest.json","false-killer-whale-hawaii-R1.manifest.json","waved-albatross-galapagos-R1.manifest.json","african-penguin-census-R1.manifest.json","mule-deer-east-walker-corridor-R1.manifest.json","white-shark-sa-R1.manifest.json","african-penguin-census-R1.json","white-shark-sa-118845-R1.json"]]
+FAIL  8b a study card's link moves focus to that journey's switch and switches nothing on
+      got: ["tgl-false-killer-whale-hawaii-98364",["false-killer-whale-hawaii-98364"]]
+FAIL  8c the switch is brought into view
+BREAK CAUGHT  deep-link-switches-on (at "8a"; 3 checks failed)
+UW_EXPECT=released: 2 of 2 page load(s) confirmed the released layout (others closed before the check)
