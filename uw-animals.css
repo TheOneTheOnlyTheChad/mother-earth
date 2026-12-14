@@ -1,0 +1,21 @@
+/* Mother Earth · Unified Workspace Stage 2.c internal proof — Animals page layout (proof mode only: body.uw-animals).
+   Below 1280 px the released layout is kept untouched (style.css), including the one-column phone order and its scroll rule. */
+body.uw-animals .uwa-banner{margin:8px 0;padding:8px 12px;border:1px dashed var(--accent);font-size:14px}
+body.uw-animals .uwa-bar{position:relative;display:flex;flex-wrap:wrap;margin:8px 0 14px;border:1px solid var(--line)}
+body.uw-animals .uwa-bar button{min-height:44px;padding:0 14px;background:transparent;color:var(--fg);border:0;border-right:1px solid var(--line);font:600 14px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+body.uw-animals .uwa-bar button:focus-visible,body.uw-animals .uwa-none:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:767px){body.uw-animals .uwa-bar{flex-wrap:nowrap;overflow-x:auto}body.uw-animals .uwa-bar button{flex:1 0 auto;padding:0 10px;font-size:13px;letter-spacing:.03em}}
+/* None: same footprint as a journey switch (44 px row), a round mark in place of the square box */
+body.uw-animals .uwa-none{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:9px;cursor:pointer;width:100%;min-height:44px;padding:4px 2px;margin:4px 0 0;color:var(--fg);font-size:12.5px}
+body.uw-animals .uwa-dot{flex:none;width:15px;height:15px;border:1px solid var(--line-strong);border-radius:50%;position:relative}
+body.uw-animals .uwa-none[aria-pressed="true"] .uwa-dot{border-color:var(--accent)}
+body.uw-animals .uwa-none[aria-pressed="true"] .uwa-dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--accent)}
+body.uw-animals .uwa-none:hover{color:var(--accent)}
+body.uw-animals .uwa-note{margin:2px 0 6px;font-size:12px;color:var(--muted,#9aa4b2)}
+/* 1280 px and wider: switches · globe and replay · published corridor */
+@media (min-width:1280px){
+ body.uw-animals .an-stage{grid-template-columns:minmax(260px,.62fr) minmax(0,1.3fr) minmax(260px,.62fr);grid-template-areas:"pick globe cor"}
+ body.uw-animals #an-stage>.an-globe-col{grid-area:globe;min-width:0}
+ body.uw-animals #an-stage>#an-panel{grid-area:pick}
+ body.uw-animals #an-stage>#cor-panel{grid-area:cor}
+}

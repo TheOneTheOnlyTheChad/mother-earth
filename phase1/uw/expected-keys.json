@@ -50,5 +50,17 @@
   "sri": true,
   "refs": 1,
   "page": "moon.html"
+ },
+ "uw-animals.js": {
+  "key": "202612142231",
+  "sri": true,
+  "refs": 1,
+  "page": "animals.html"
+ },
+ "uw-animals.css": {
+  "key": "202612142232",
+  "sri": true,
+  "refs": 1,
+  "page": "animals.html"
  }
 }

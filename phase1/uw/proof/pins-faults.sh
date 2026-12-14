@@ -90,4 +90,29 @@ P
 expect "MC3 the proof gate block duplicated" 1 "FAIL moon.html: proof gate block found 2×" MC
 mc; printf '\n// stray\n' >> "$W/m/signals.js"; expect "MC4 a file outside the Stage 2.b scope changed" 1 "outside the Stage 2.b scope: 1 — signals.js" MC
 rm -rf "$W/m"
+# ---- Stage 2.c Animals page entries (animals.html loader for uw-animals.js / uw-animals.css) ----
+fresh; expect "A0 unmodified copy: Animals proof host pinned in animals.html" 0 "OK uw-animals.js \?v=[0-9]+ SRI ×1 in animals.html" CHK
+fresh; python3 - "$W/t/animals.html" <<'P'
+import re,sys; p=sys.argv[1]; s=open(p).read(); s=re.sub(r"(s\.src='uw-animals\.js\?v=\d+');s\.integrity='[^']*'",r"\1",s); open(p,'w').write(s)
+P
+expect "A1 Animals host script integrity removed" 1 "MISSING uw-animals.js" CHK
+fresh; python3 - "$W/t/animals.html" <<'P'
+import re,sys; p=sys.argv[1]; s=open(p).read(); s=re.sub(r"(c\.href='uw-animals\.css\?v=\d+');c\.integrity='[^']*'",r"\1",s); open(p,'w').write(s)
+P
+expect "A2 Animals host stylesheet integrity removed" 1 "MISSING uw-animals.css" CHK
+fresh; printf ' ' >> "$W/t/uw-animals.js"
+expect "A3 one byte added to uw-animals.js" 1 "DIFFERS uw-animals.js" CHK
+fresh; python3 - "$W/t/animals.html" <<'P'
+import sys; p=sys.argv[1]; s=open(p).read(); i=s.index("s.src='uw-animals.js?v="); s=s[:i]+"/*dup*/s.src='uw-animals.js?v=202612142231';"+s[i:]; open(p,'w').write(s)
+P
+expect "A4 an extra reference to the Animals host" 1 "COUNT uw-animals.js" CHK
+fresh; sed -i "s/uw-animals.js?v=[0-9]*/uw-animals.js?v=202612142230/" "$W/t/animals.html"
+expect "A5 animals.html left on an earlier Animals host key (keys-check)" 1 "MISMATCH uw-animals.js" env UW_ROOT="$W/t" node "$W/t/phase1/uw/keys-check.mjs"
+fresh; CUR=$(grep -o "uw-animals.js?v=[0-9]*" "$ROOT/animals.html" | cut -d= -f2); expect "A6 reuse the current Animals host key" 2 "REFUSED: uw-animals.js\?v=$CUR has been used before \(working tree\)" env UW_ROOT="$W/t" node "$W/t/phase1/uw/stamp.mjs" --write uw-animals.js "$CUR"
+mc; ACF() { GIT_OPTIONAL_LOCKS=0 UW_ROOT="$W/m" node "$W/m/phase1/uw/proof/animals-confine.mjs"; }
+mc; expect "AC0 Animals confinement passes on the unmodified copy" 0 "animals-confine: all checks passed" ACF
+mc; printf ' ' >> "$W/m/animals-journey.js"; expect "AC1 one byte added to a released Animals module" 1 "FAIL animals-journey.js: DIFFERS from released" ACF
+mc; sed -i 's#</head>#<meta name="x" content="y">\n</head>#' "$W/m/animals.html"; expect "AC2 an edit to animals.html outside the gate block" 1 "FAIL animals.html minus the gate block DIFFERS" ACF
+mc; printf '\n// stray\n' >> "$W/m/signals.js"; expect "AC3 a file outside the Stage 2.c scope changed" 1 "outside the Stage 2.c scope: 1 — signals.js" ACF
+rm -rf "$W/m"
 rm -rf "$W"; echo "pins-faults: $([ $fails -eq 0 ] && echo 'all controls behaved as expected' || echo "$fails control(s) did not")"; exit $fails
