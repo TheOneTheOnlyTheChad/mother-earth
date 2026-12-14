@@ -15,7 +15,9 @@ const GRID = fs.readFileSync(path.join(ROOT, DIR + META.bin[0])), JRAW = fs.read
 const BASE_REF = 'be0638800311fbf7b2ae6178c4caf2913a0878f4';   // frozen HTML comparison base (assessment rev 2 D9)
 const BASE_HTML = cp.execSync(`git show ${BASE_REF}:signals.html`, { cwd: ROOT });
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex'), sri = t => 'sha384-' + crypto.createHash('sha384').update(t).digest('base64');
-const CAP = { module: 15000, grid: 230400, json: 19000, firstUse: 265000, html: +(process.env.CAP_HTML || 4600) };   // D9; static growth 4,600 B against be06388 by Chad's decision, 10 Dec 2026 (was 4,000 B)
+// module: current limit 16,000 B accepted by Chad on 14 Dec 2026 for the reviewed Unified Workspace Stage 2.a adapter (GPT's scoped Option B);
+// the released C8 limit was 15,000 B, its receipts unchanged. firstUse stays 265,000 B (Chad, 14 Dec). Every other limit is unchanged.
+const CAP = { module: 16000, grid: 230400, json: 19000, firstUse: 265000, html: +(process.env.CAP_HTML || 4600) };   // D9; static growth 4,600 B against be06388 by Chad's decision, 10 Dec 2026 (was 4,000 B)
 const LOADER_AT = "<script>(()=>{const $=i=>document.getElementById(i),v1=$('sd-v1')";
 const BREAKS = {
   'no-hash': [["if (b.byteLength !== pin[1] || await hex(b) !== pin[2])", "if (false)"]],
@@ -87,7 +89,7 @@ ok('0a module pins equal the committed grid and JSON', META.bin[1] === GRID.leng
 ok('0b loader integrity matches the module', HTML.includes(sri(JS)));
 ok('0c grid within its cap (230,400 B exact)', GRID.length === CAP.grid, GRID.length);
 ok('0d comparison JSON within its cap (19,000 B)', JRAW.length <= CAP.json, JRAW.length);
-ok('0e served module within its cap (15,000 B)', Buffer.byteLength(jsServed) <= CAP.module, Buffer.byteLength(jsServed));
+ok('0e served module within its cap (16,000 B; current limit, Chad 14 Dec 2026, Unified Workspace Stage 2.a; released limit 15,000 B)', Buffer.byteLength(jsServed) <= CAP.module, Buffer.byteLength(jsServed));
 const growth = Buffer.byteLength(HTML) - BASE_HTML.length; console.log('measured: signals.html growth over the frozen base', growth, 'B; module', Buffer.byteLength(JS), 'grid', GRID.length, 'json', JRAW.length);
 // 0f is a historical gate (11 Dec 2026, C13): measured on its reviewed pair bba73d2 / be06388 from Git objects in phase1/signals/historical-gates.cjs
 // (same ≤ 4,600 B test; HIST_FAULT controls; missing history fails). The growth printed above is this tree against the old base, for information.
@@ -98,7 +100,18 @@ for (const r of require('./signals/historical-gates.cjs').run('soundscape')) ok(
   void loaders;
   const blk = (a, z) => { const i = bs.indexOf(a); return bs.slice(i, bs.indexOf(z, i) + z.length); };
   ok('0h the released §4 load block is byte-identical to the frozen base', HTML.includes(blk('<div class="sg-load" id="sd-load">', '</div>'))); }
-ok('0i released §4 module, FLAC, PNG and SOURCE byte-identical to the frozen base', cp.execSync(`git diff --quiet ${BASE_REF} -- signals-sound.js assets/signals/sound/ ; echo $?`, { cwd: ROOT }).toString().trim() === '0');
+// 0i was one compound guard: the released §4 module AND its assets byte-identical to the frozen base. Unified Workspace Stage 2.a changes the
+// module on purpose (reviewed by GPT, 85d2631f; Chad's go 14 Dec 2026), so only that portion moves to reviewed-file confinement (GPT's narrow
+// disposition). The asset portion stays byte-identity against the original frozen base, and the original compound premise stays measured,
+// unchanged, on its own reviewed C8 pair (candidate bba73d2, base be06388) from Git objects.
+ok('0i-a released §4 FLAC, PNG and SOURCE byte-identical to the frozen base', cp.execSync(`git diff --quiet ${BASE_REF} -- assets/signals/sound/ ; echo $?`, { cwd: ROOT }).toString().trim() === '0');
+{ const L = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'phase1/uw/approved-files.json'), 'utf8')); } catch (e) { return null; } })();
+  const a = L && L.version === 2 && L.files && L.files['signals-sound.js'], h = b => require('crypto').createHash('sha256').update(b).digest('hex');
+  const frozen = cp.execSync(`git cat-file blob ${BASE_REF}:signals-sound.js`, { cwd: ROOT, maxBuffer: 1 << 26 }), cur = fs.readFileSync(path.join(ROOT, 'signals-sound.js'));
+  ok('0i-b §4 module: reviewed change only (the reviewed diff starts from the frozen base and the served bytes are the reviewed bytes)',
+    !!a && a.base.sha256 === h(frozen) && a.reviewed.sha256 === h(cur), a ? { frozen: h(frozen).slice(0, 12), ledgerBase: a.base.sha256.slice(0, 12), served: h(cur).slice(0, 12), reviewed: a.reviewed.sha256.slice(0, 12) } : 'no v2 ledger'); }
+ok('0i-h historical: released §4 module, FLAC, PNG and SOURCE unchanged by C8 (pair bba73d2 / be06388, Git objects)',
+  cp.execSync(`git cat-file -e bba73d2^{commit} && git cat-file -e ${BASE_REF}^{commit} && git diff --quiet ${BASE_REF} bba73d2 -- signals-sound.js assets/signals/sound/ ; echo $?`, { cwd: ROOT }).toString().trim().endsWith('0'));
 { // the module's own schema check, run in isolation for every byte value: exactly 162–254 must be rejected
   const src = JS.slice(JS.indexOf('function check(G, J)'), JS.indexOf('function retire()'));
   const ctx = { META, NM, R, NB: 1088, CLIP, SRC: JSON.stringify(J.source), Error, JSON, Array, Number, Object, out: [] };

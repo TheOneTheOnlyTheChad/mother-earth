@@ -14,7 +14,9 @@ const JS = fs.readFileSync(path.join(ROOT, 'signals-s2pair.js'), 'utf8'), HOST =
 const HTML = fs.readFileSync(path.join(ROOT, 'signals.html'), 'utf8');
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex'), sri = t => 'sha384-' + crypto.createHash('sha384').update(t).digest('base64');
 const git = f => execSync(`git -C ${ROOT} show ${MAIN}:${f}`, { maxBuffer: 1 << 26 });
-const CAP = { module: 15000, first: 275000, later: 252000, reopen: 260000, view: 240000, reasons: 12000, table: 8000, source: 6500, html: 2500, sources: 2500, host: 30000, hostFirst: 300000 };
+// module: current limit 16,500 B accepted by Chad on 14 Dec 2026 for the reviewed Unified Workspace Stage 2.a adapter (GPT's scoped Option B);
+// the released C7 limit was 15,000 B, its receipts unchanged. Every other limit here is unchanged.
+const CAP = { module: 16500, first: 275000, later: 252000, reopen: 260000, view: 240000, reasons: 12000, table: 8000, source: 6500, html: 2500, sources: 2500, host: 30000, hostFirst: 300000 };
 const FIRST = ['natural-60m.webp', 'reasons-natural-60m.png', 'places.json'];
 const BREAKS = {
   'eager-load': [["window.__sgS2pair = Object.freeze({", "setTimeout(() => open(performance.now()), 0); window.__sgS2pair = Object.freeze({"]],
@@ -61,7 +63,7 @@ let pass = 0, fail = 0; const ok = (name, cond, info) => { if (cond) pass++; els
 for (const [f, a] of Object.entries(SRC.assets)) { const b = fs.readFileSync(path.join(ROOT, DIR + f)); ok(`0a pin ${f}`, sha256(b) === a.sha256 && b.length === a.bytes && JS.includes(`"${f}":[${a.bytes},"${a.sha256}"]`)); }
 ok('0b loader integrity matches signals-s2pair.js', HTML.includes(`s.integrity='${sri(JS)}'`));
 ok('0c loader integrity matches signals-landsat.js', HTML.includes(`s.integrity='${sri(HOST)}'`));
-ok('0d module ≤ 15,000 B', Buffer.byteLength(jsServed) <= CAP.module, Buffer.byteLength(jsServed));
+ok('0d module ≤ 16,500 B (current limit, Chad 14 Dec 2026, Unified Workspace Stage 2.a; released limit 15,000 B)', Buffer.byteLength(jsServed) <= CAP.module, Buffer.byteLength(jsServed));
 ok('0e host module ≤ 30,000 B', Buffer.byteLength(hostServed) <= CAP.host);
 const sz = f => fs.statSync(path.join(ROOT, DIR + f)).size;
 ok('0f each view ≤ 240,000 B, each reasons ≤ 12,000 B, table ≤ 8,000 B, SOURCE.json ≤ 6,500 B',

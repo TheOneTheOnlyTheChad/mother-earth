@@ -46,11 +46,18 @@ P
 expect "R2-k --write refuses to stamp a reference whose integrity was removed" 2 "REFUSED: signals-gw.js reference has 0 integrity" env UW_ROOT="$W/t" node "$W/t/phase1/uw/stamp.mjs" --write signals-gw.js 202612149001
 fresh; sed -i 's/signals-sound.js?v=202612140901/signals-sound.js?v=202612011600/' "$W/t/signals.html"
 expect "R2-l one consumer left on an old key (keys-check, kept)" 1 "MISMATCH signals-sound.js" env UW_ROOT="$W/t" node "$W/t/phase1/uw/keys-check.mjs"
-fresh; cp "$ROOT/phase1/uw/diff-confine.mjs" "$ROOT/phase1/uw/approved-diffs.json" "$W/t/phase1/uw/"; expect "C1 approved-diff confinement passes on the unmodified copy" 0 "OK signals-sound.js" env UW_ROOT="$W/t" node "$W/t/phase1/uw/diff-confine.mjs"
-fresh; cp "$ROOT/phase1/uw/diff-confine.mjs" "$ROOT/phase1/uw/approved-diffs.json" "$W/t/phase1/uw/"; sed -i 's/Nothing plays until you press Play./Nothing plays until you press Play!/' "$W/t/signals-sound.js"
+fresh; cp "$ROOT/phase1/uw/diff-confine.mjs" "$ROOT/phase1/uw/approved-files.json" "$ROOT/phase1/uw/approved-diffs.json" "$W/t/phase1/uw/"; expect "C1 approved-diff confinement passes on the unmodified copy" 0 "OK signals-sound.js" env UW_ROOT="$W/t" node "$W/t/phase1/uw/diff-confine.mjs"
+fresh; cp "$ROOT/phase1/uw/diff-confine.mjs" "$ROOT/phase1/uw/approved-files.json" "$ROOT/phase1/uw/approved-diffs.json" "$W/t/phase1/uw/"; sed -i 's/Nothing plays until you press Play./Nothing plays until you press Play!/' "$W/t/signals-sound.js"
 expect "R1-m an unreviewed edit to the released §4 module (frozen-base purpose)" 1 "DIFFERS signals-sound.js" env UW_ROOT="$W/t" node "$W/t/phase1/uw/diff-confine.mjs"
-fresh; cp "$ROOT/phase1/uw/diff-confine.mjs" "$ROOT/phase1/uw/approved-diffs.json" "$W/t/phase1/uw/"; printf '\n// stray\n' >> "$W/t/signals.js"
+fresh; cp "$ROOT/phase1/uw/diff-confine.mjs" "$ROOT/phase1/uw/approved-files.json" "$ROOT/phase1/uw/approved-diffs.json" "$W/t/phase1/uw/"; printf '\n// stray\n' >> "$W/t/signals.js"
 expect "R1-n an unreviewed edit to signals.js (bridge-only purpose)" 1 "DIFFERS signals.js" env UW_ROOT="$W/t" node "$W/t/phase1/uw/diff-confine.mjs"
 fresh; expect "C2 stamping the plain-tag reference keeps the tag intact (round trip)" 0 "OK signals.js \?v=202612149002 plain by policy" bash -c 'UW_ROOT="'"$W"'/t" node "'"$W"'/t/phase1/uw/stamp.mjs" --write signals.js 202612149002 >/dev/null && grep -q "<script src=\"signals.js?v=202612149002\"></script>" "'"$W"'/t/signals.html" && UW_ROOT="'"$W"'/t" node "'"$W"'/t/phase1/uw/stamp.mjs" --check'
 fresh; expect "C3 stamping a loader reference keeps the loader intact (round trip)" 0 "OK signals-gw.js \?v=202612149003 SRI" bash -c 'UW_ROOT="'"$W"'/t" node "'"$W"'/t/phase1/uw/stamp.mjs" --write signals-gw.js 202612149003 >/dev/null && grep -q "s.src=.signals-gw.js?v=202612149003.;s.integrity=.sha384-" "'"$W"'/t/signals.html" && UW_ROOT="'"$W"'/t" node "'"$W"'/t/phase1/uw/stamp.mjs" --check'
+fresh; cp "$ROOT/phase1/uw/diff-confine.mjs" "$ROOT/phase1/uw/approved-files.json" "$ROOT/phase1/uw/approved-diffs.json" "$W/t/phase1/uw/"
+expect "D1 deterministic confinement: v1 ledger reproduced with explicit --abbrev=8 (7/7) and not with 7 (0/7)" 0 "abbrev=8: 7/7.*" env UW_ROOT="$W/t" node "$W/t/phase1/uw/diff-confine.mjs" --legacy
+fresh; cp "$ROOT/phase1/uw/diff-confine.mjs" "$ROOT/phase1/uw/approved-files.json" "$W/t/phase1/uw/"; git -C "$W/t" config core.abbrev 12; git -C "$W/t" config diff.algorithm histogram; git -C "$W/t" config diff.renames copies
+expect "D2 v2 accepts the same reviewed bytes under hostile local git settings (abbrev 12, histogram, renames)" 0 "OK signals-gw.js: reviewed bytes" env UW_ROOT="$W/t" node "$W/t/phase1/uw/diff-confine.mjs"
+fresh; cp "$ROOT/phase1/uw/diff-confine.mjs" "$ROOT/phase1/uw/approved-files.json" "$W/t/phase1/uw/"; printf ' ' >> "$W/t/signals-landsat.js"
+expect "D3 v2: one changed byte fails" 1 "DIFFERS signals-landsat.js" env UW_ROOT="$W/t" node "$W/t/phase1/uw/diff-confine.mjs"
+fresh; expect "D4 v2 --record refuses without the reviewed candidate id" 2 "REFUSED: --record needs" env UW_ROOT="$W/t" node "$W/t/phase1/uw/diff-confine.mjs" --record
 rm -rf "$W"; echo "pins-faults: $([ $fails -eq 0 ] && echo 'all controls behaved as expected' || echo "$fails control(s) did not")"; exit $fails

@@ -1,0 +1,79 @@
+{
+ "version": 2,
+ "base": "b0b73a45189200443c05043da76a31bc73201c15",
+ "candidate": "85d2631f7b6e2e17de838ab2becc3b238fd4138e",
+ "anchoredTo": "reviews/2026-12-14-unified-workspace-stage2a-recheck-review-gpt.md (GPT, PASS for the bounded proof)",
+ "rule": "working file bytes must equal the reviewed candidate bytes; new bytes need a new review",
+ "files": {
+  "signals.html": {
+   "base": {
+    "sha256": "1f568ccc60d145d061f4d26c12118e7cdedefe5ed13d2e834e30c4df2fe833ab",
+    "bytes": 136085
+   },
+   "reviewed": {
+    "sha256": "46213188bead12060781179981b87c9e6494a2d714eb3a23065e8f55e280b451",
+    "bytes": 140738
+   }
+  },
+  "signals.js": {
+   "base": {
+    "sha256": "13437370d2818582a8e4b27b5f5d5640ddb4aa6d73189e79d5d7f1070d6af134",
+    "bytes": 23304
+   },
+   "reviewed": {
+    "sha256": "d2c79bc07ae18c5a3839076b47ef6883e6483d551fd89f2c262a0c5de338ca41",
+    "bytes": 24673
+   }
+  },
+  "signals-sound.js": {
+   "base": {
+    "sha256": "a4d13e7da61230c1f42814693a21c1b976fb40c1588554c975ffa8dd9d51f499",
+    "bytes": 27851
+   },
+   "reviewed": {
+    "sha256": "1b3b2cf7b350df95fcd66d98b9b9b21514e6115fd48a02c7eb686156f04a02f0",
+    "bytes": 29727
+   }
+  },
+  "signals-soundscape.js": {
+   "base": {
+    "sha256": "555071131556b83955b132ba0d8573ab8daadb132f3cc2e542e32d8ef59afbf2",
+    "bytes": 14964
+   },
+   "reviewed": {
+    "sha256": "543aa9ff026413081e21b78946121dd1573b9ca4ceb265b871f8488b63edba23",
+    "bytes": 15353
+   }
+  },
+  "signals-landsat.js": {
+   "base": {
+    "sha256": "e1a73681a0b58b63dbe302ed20d9484f0b6c5d062873ee692fb173631871a9d1",
+    "bytes": 24996
+   },
+   "reviewed": {
+    "sha256": "ad6714fc9b639e3007d877911f97ef42581676915aba0576299ad7fc4e14f6ab",
+    "bytes": 26426
+   }
+  },
+  "signals-s2pair.js": {
+   "base": {
+    "sha256": "18bf1587296abe6ac180375fd4932d8dfb4432ff90e75d66fa4572be18950182",
+    "bytes": 14986
+   },
+   "reviewed": {
+    "sha256": "b165717d36989ba6b0bfd42dd9191fda770064c8845e28b1a49a6b7434dbe042",
+    "bytes": 15936
+   }
+  },
+  "signals-gw.js": {
+   "base": {
+    "sha256": "100cd44b9c945032c9580333f953a983b7bda55d0650fdb5b4f61be520207eee",
+    "bytes": 30456
+   },
+   "reviewed": {
+    "sha256": "744dec69b6852d08cea29de55b320bc3cba87cb220f1f2085069b054d162d905",
+    "bytes": 32780
+   }
+  }
+ }
+}

@@ -19,7 +19,9 @@ const BYTES = Object.fromEntries(Object.entries(A).map(([k, v]) => [k, fs.readFi
 const D = JSON.parse(BYTES.data), RES = JSON.parse(fs.readFileSync(path.join(ROOT, 'reviews/evidence/2026-12-05-signals-gw-assessment/gw-assessment-results-rev2.json')));
 const JS = fs.readFileSync(path.join(ROOT, 'signals-gw.js'), 'utf8'), HTML = fs.readFileSync(path.join(ROOT, 'signals.html'), 'utf8');
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex'), sri = t => 'sha384-' + crypto.createHash('sha384').update(t).digest('base64');
-const CAP = { data: 30000, module: 30500, grids: 24000, firstOpen: 80000, audio: 75000, clip: 22000 };          // D9 as amended by Chad, 5 Dec 2026 (P1, P2b accepted; module raised to 30,500 after revision r1)
+const CAP = { data: 30000, module: 33000, grids: 24000, firstOpen: 80000, audio: 75000, clip: 22000 };          // D9 as amended by Chad, 5 Dec 2026 (P1, P2b accepted; module raised to 30,500 after revision r1)
+// Current module limit 33,000 B: accepted by Chad on 14 Dec 2026 for the reviewed Unified Workspace Stage 2.a adapter (GPT's scoped
+// Option B, recheck review of 85d2631f). The released C-era limit was 30,500 B; its receipts are unchanged. Other limits unchanged.
 const D9_ORIGINAL = { module: 20000, firstOpen: 70000, audio: 60000, clip: 20000 };                                // superseded; overruns recorded in the preview record
 const LOADER_AT = "<script>(()=>{const b=document.getElementById('gw-open')";
 const BREAKS = {
@@ -203,7 +205,7 @@ const panels = p => p.evaluate(() => { const v = document.getElementById('gw-svg
     ok('1g Open fetches module + data + two grids, and no audio', log.mod === 1 && log.a.data === 1 && log.a.grid_H1 === 1 && log.a.grid_L1 === 1 && Object.keys(log.a).length === 3, log.a);
     const first = log.bytes.mod + log.bytes.data + log.bytes.grid_H1 + log.bytes.grid_L1;
     console.log('measured: module', log.bytes.mod, 'first open', first, `(caps: module ${CAP.module}, first open ${CAP.firstOpen}; original D9 ${D9_ORIGINAL.module} / ${D9_ORIGINAL.firstOpen})`);
-    ok(`1h module within ${CAP.module} B (P1, raised by Chad after revision r1, 5 Dec)`, log.bytes.mod <= CAP.module, log.bytes.mod);
+    ok(`1h module within ${CAP.module} B (current limit, Chad 14 Dec 2026, Unified Workspace Stage 2.a; released limit 30,500 B)`, log.bytes.mod <= CAP.module, log.bytes.mod);
     ok(`1i first open within ${CAP.firstOpen} B (P1, accepted 5 Dec)`, first <= CAP.firstOpen, first);
     const u1 = await ui(p); ok('1j open button hidden, static text intact', u1.btnHidden && u1.staticOk, u1);
     { // 1k (G8, 7 Dec): the button states the data size only; the status states the code and the first-open total; each rounds the measured bytes
