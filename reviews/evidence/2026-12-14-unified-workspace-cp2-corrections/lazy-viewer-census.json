@@ -1,0 +1,448 @@
+{
+ "§1 Landsat": {
+  "open": "em-open",
+  "clicked": true,
+  "status_after_6s": "Loaded: one Landsat 9 overpass of Cape Town, 25 November 2025, in four views, with values at eight places.",
+  "controls_before_open": 1,
+  "controls_after_open": 14,
+  "controls": [
+   {
+    "id": "em-open",
+    "tag": "button",
+    "type": "button",
+    "role": "",
+    "name": "Show the band comparison (four files, about 254 KB)",
+    "checked": null,
+    "pressed": null,
+    "disabled": true,
+    "visible": false
+   },
+   {
+    "id": "",
+    "tag": "button",
+    "type": "button",
+    "role": "",
+    "name": "Natural colour",
+    "checked": null,
+    "pressed": "true",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "id": "",
+    "tag": "button",
+    "type": "button",
+    "role": "",
+    "name": "Near infrared",
+    "checked": null,
+    "pressed": "false",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "id": "",
+    "tag": "button",
+    "type": "button",
+    "role": "",
+    "name": "Shortwave infrared",
+    "checked": null,
+    "pressed": "false",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "id": "",
+    "tag": "button",
+    "type": "button",
+    "role": "",
+    "name": "Thermal: surface temperature",
+    "checked": null,
+    "pressed": "false",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "id": "em-ovt",
+    "tag": "input",
+    "type": "checkbox",
+    "role": "",
+    "name": "on",
+    "checked": true,
+    "pressed": null,
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "id": "",
+    "tag": "button",
+    "type": "button",
+    "role": "",
+    "name": "Table Mountain plateau",
+    "checked": null,
+    "pressed": null,
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "id": "",
+    "tag": "button",
+    "type": "button",
+    "role": "",
+    "name": "Atlantic off Sea Point",
+    "checked": null,
+    "pressed": null,
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "id": "",
+    "tag": "button",
+    "type": "button",
+    "role": "",
+    "name": "False Bay centre",
+    "checked": null,
+    "pressed": null,
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "id": "",
+    "tag": "button",
+    "type": "button",
+    "role": "",
+    "name": "Cape Town CBD",
+    "checked": null,
+    "pressed": null,
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "id": "",
+    "tag": "button",
+    "type": "button",
+    "role": "",
+    "name": "Mitchells Plain (Cape Flats)",
+    "checked": null,
+    "pressed": null,
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "id": "",
+    "tag": "button",
+    "type": "button",
+    "role": "",
+    "name": "Sea off Cape Point",
+    "checked": null,
+    "pressed": null,
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "id": "",
+    "tag": "button",
+    "type": "button",
+    "role": "",
+    "name": "Kirstenbosch Garden",
+    "checked": null,
+    "pressed": null,
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "id": "",
+    "tag": "button",
+    "type": "button",
+    "role": "",
+    "name": "Muizenberg, beach sand (land pixel)",
+    "checked": null,
+    "pressed": null,
+    "disabled": false,
+    "visible": true
+   }
+  ],
+  "text": ".em-sel{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.em-vb[aria-pressed=true]{outline:2px solid #ff5ea8}\n.em-fig{position:relative;max-width:826px}.em-fig canvas{display:block;width:100%;height:auto;image-rendering:pixelated}#em-mk{position:absolute;left:0;top:0}\n#em-cv{background:#10161d}.em-leg p{margin:6px 0}.em-rs{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:4px 0}\n.em-sw{display:inline-block;width:12px;height:12px;border:1px solid #888;margin-right:5px;vertical-align:-1px}\n.em-bar{display:block;height:12px;max-width:420px;border:1px solid #888}.em-cbl{display:flex;justify-content:space-between;max-width:420px;font-size:12px}\n.em-tw{overflow-x:auto;margin-top:10px}.em-tab{border-collapse:collapse;font-size:13px}.em-tab th,.em-tab td{padding:3px 6px;border-bottom:1px solid #2a3440;text-align:left;vertical-align:top}\n.em-tab tr.on{background:#2a1f2a}.em-caut .em-ae{color:#ffe600}.em-card dt{font-weight:600;margin-top:6px}.em-card dd{margin:0;overflow-wrap:anywhere}.em-sel-t,.em-leg p{overflow-wrap:anywhere}\n1. ELECTROMAGNETIC FREQUENCIES: SEEING EARTH BEYOND HUMAN VISION\nLoaded: one Landsat 9 overpass of Cape Town, 25 November 2025, in four views, with values at eight places.\nShow the band comparison (four files, about 254 KB)\nLoaded: one Landsat 9 overpass of Cape Town, 25 November 2025, in four views, with values at eight places.\nNatural colour\nNear infrared\nShortwave infrared\nThermal: surface temperature\nShowing natural colour.\nNatural colour. Reflected sunlight. Red = band 4 (0.64–0.67 µm, about 461 THz), green = band 3 (0.53–0.59 µm, about 535 THz), blue = band 2 (0.45–0.51 µm, about 625 THz). Fixed stretch: surface reflectance 0 to 0.30. Values outside it are clipped in the picture only.\n Mark high-aerosol areas — Yellow hatching: USGS rates aerosol “high” here and cautions against using these reflectance values for analysis.\nmissing data\ncloud, dilated cloud or cirrus\ncloud shadow\nsnow\nsaturated\nterrain occlusion\n1.91 % of cells excluded in this view (17,975 of 939,988); excluded areas show their reason underneath.\nValues at eight places: one 30 m pixel each, 25 Nov 2025 08:36 UTC. Reflectance is unitless surface reflectance (band 2* — USGS advises against using band 2 for analysis). Choose a place to mark its pixel on the picture.\nPlace\tSurface\tB2* blue\tB3 green\tB4 red\tB5 NIR\tB6 SWIR 1\tB7 SWIR 2\tSurface temperature ± USGS estimated uncertainty\tQuality flags\tAerosol (USGS level)\nTable Mountain plateau\tland\t0.0314\t0.0449\t0.0527\t0.1378\t0.2217\t0.1551\t37.3 ± 3.0 °C\tnone\tlow\nAtlantic off Sea Point\tsea\t0.0199\t0.0085\t0.0009\t0.0003\t0.0025\t0.0024\t11.4 ± 2.2 °C\tnone\tlow\nFalse Bay centre\tsea\t0.0060\t0.0077\t0.0002\t−0.0013\t0.0009\t0.0011\t17.4 ± 2.1 °C\tnone\tlow\nCape Town CBD\tland\t0.0766\t0.1005\t0.1117\t0.2099\t0.1860\t0.1814\t42.8 ± 2.9 °C\tnone\tlow\nMitchells Plain (Cape Flats)\tland\t0.0969\t0.1423\t0.1828\t0.2339\t0.2956\t0.2536\t47.9 ± 2.0 °C\tnone\thigh — high aerosol: USGS cautions against using these reflectance values for analysis\nSea off Cape Point\tsea\t0.0178\t0.0254\t0.0189\t0.0210\t0.0228\t0.0195\t16.2 ± 5.4 °C\tnone\tmedium\nKirstenbosch Garden\tland\t0.0264\t0.0673\t0.0479\t0.4390\t0.1896\t0.0894\t35.6 ± 2.4 °C\tnone\tlow\nMuizenberg, beach sand (land pixel)\tland\t0.1106\t0.1274\t0.1579\t0.2090\t0.2410\t0.2190\t37.8 ± 4.9 °C\tnone\tlow\nObservation\nsig-1-landsat9-c2l2-175084-20251125T083558Z, four views of one overpass\nInstrument\nLandsat 9: the Operational Land Imager 2 (bands 2–7, reflected sunlight, 30 m) and the Thermal Infrared Sensor 2 (band 10, emitted heat, 100 m), on one spacecraft at one moment. Bands sample narrow ranges with gaps between them; nothing is observed in the gaps, so there is no wavelength slider.\nData\nUSGS Landsat Collection 2 Level-2 Science Product LC09_L2SP_175084_20251125_20251126_02_T1 (Tier 1): surface reflectance (LaSRC 1.6.0 as stated in the product), surface temperature (st_1.5.0) with its estimated uncertainty, and the quality bands QA_PIXEL, QA_RADSAT and SR_QA_AEROSOL. Each file checked against USGS’s published SHA-512. Retrieved 3 Dec 2026.\nTime\n25 November 2025, scene centre 08:35:58 UTC (10:35:58 SAST). Historical, one overpass: all four views are the same moment. Not live.\nArea and grid\nNative map grid UTM zone 34 S (EPSG:32634), grid north about 1.4° from true north; 49.6 × 68.3 km, edges x 250035–299595 m, y −3807585 to −3739305 m. Each picture cell is 60 m (2 × 2 of the 30 m product pixels), placed exactly on those edges.\nQuality\nExcluded and shown by reason (conservatively: a 60 m cell is excluded if any of its four pixels is): missing data per band, cloud, dilated cloud, cirrus, cloud shadow, snow, terrain occlusion, and saturation in the bands that view uses. USGS notes its cloud and shadow flags can be wrong; many flags here lie along the shoreline. High-aerosol areas are kept and marked in the three reflected-light views.\nCaveats\nSurface reflectance: corrections from band 2 should not be used for analysis (USGS); negative values over water are correction artefacts, not negative reflection; coastal areas next to large water and high aerosol can degrade the correction. Surface temperature: blocky over small targets, can be wrong where vegetation changed since 2000–2008, less reliable near clouds; ± values are USGS’s estimated uncertainty, not a proven error bound.\nRights\nLandsat data courtesy of the U.S. Geological Survey; no restrictions on use (dataset DOI 10.5066/P9OGBGM6). Pictures, readouts and tables by Mother Earth; no USGS endorsement implied.\nShowing natural colour.\nNatural colour. Reflected sunlight. Red = band 4 (0.64–0.67 µm, about 461 THz), green = band 3 (0.53–0.59 µm, about 535 THz), blue = band 2 (0.45–0.51 µm, about 625 THz). Fixed stretch: surface reflectance 0 to 0.30. Values outside it are clipped in the picture only.\n Mark high-aerosol areas — Yellow hatching: USGS rates aerosol “high” here and cautions against using these reflectance values for analysis.\nmissing data\ncloud, dilated cloud or cirrus\ncloud shadow\nsnow\nsaturated\nte"
+ },
+ "§1 C7 S2 pair": {
+  "open": "s2-open",
+  "clicked": true,
+  "status_after_6s": "Loaded: Sentinel-2C, following the Landsat view, with values at the same eight places.",
+  "controls_before_open": 0,
+  "controls_after_open": 3,
+  "controls": [
+   {
+    "id": "s2-open",
+    "tag": "button",
+    "type": "button",
+    "role": "",
+    "name": "Compare with Sentinel-2C",
+    "checked": null,
+    "pressed": null,
+    "disabled": true,
+    "visible": false
+   },
+   {
+    "id": "s2-bt",
+    "tag": "button",
+    "type": "button",
+    "role": "",
+    "name": "Show product boundary",
+    "checked": null,
+    "pressed": "false",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "id": "",
+    "tag": "a",
+    "type": "",
+    "role": "",
+    "name": "Sources & Details",
+    "checked": null,
+    "pressed": null,
+    "disabled": false,
+    "visible": true
+   }
+  ],
+  "text": ".s2-fig{position:relative;max-width:827px}.s2-fig canvas{display:block;width:100%;height:auto;image-rendering:pixelated}\n#s2-bd,#s2-mk{position:absolute;left:0;top:0}.s2-rs{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:4px 0}\n.s2-sw{display:inline-block;width:12px;height:12px;border:1px solid #888;margin-right:5px;vertical-align:-1px}#s2-bt[aria-pressed=true]{outline:2px solid #ff5ea8}\n.s2-tab{border-collapse:collapse;font-size:13px}.s2-tab :is(th,td){padding:2px 6px;border-bottom:1px solid #2a3440;text-align:left}\n@media(min-width:1100px){.s2-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}}\nCompare with Sentinel-2C\nLoaded: Sentinel-2C, following the Landsat view, with values at the same eight places.\nSentinel-2C, same morning\nSentinel-2C MSI Level-2A, tile 34HBH, two ESA products: about 14 minutes after Landsat (≈ 08:50 UTC, 25 November 2025). Same morning, not the same moment. UTM zone 34 S, its own 60 m grid.\nShowing natural colour.\nNatural colour, reflected sunlight. Red B04 (665 nm), green B03 (560 nm), blue B02 (490 nm); fixed stretch 0 to 0.30; values beyond it are clipped in the picture only.\nnot acquired\nsaturated or defective\ncross-talk correction incomplete\ncloud\ncloud shadow\nthin cirrus\nsnow\n0.20 % of cells excluded in this view (1,847 of 941,953), shown by reason underneath; 6,362 shown cells include cast shadow or unclassified pixels.\nShow product boundary This pass was delivered as two ESA products. Where they overlap, the northern one reads slightly darker in visible light (median 0.006 reflectance in blue, about 5 of 255 display steps); no brightness matching is applied.\nEstimated median relative offset from the Landsat picture: about 4 m in tested land windows; no shift applied. Not a measure of either satellite's absolute accuracy.\nChoose a place in the Landsat table to see its Sentinel-2C values here.\nContains modified Copernicus Sentinel data 2025 (ESA; L2A DOI 10.5270/S2_-znk9xsj), processed by Mother Earth. Sources & Details\nSentinel-2C, same morning\nShowing natural colour.\nSentinel-2 has no thermal band; showing natural colour.\nNatural colour, reflected sunlight. Red B04 (665 nm), green B03 (560 nm), blue B02 (490 nm); fixed stretch 0 to 0.30; values beyond it are clipped in the picture only.\n0.20 % of cells excluded in this view (1,847 of 941,953), shown by reason underneath; 6,362 shown cells include cast shadow or unclassified pixels.\nShow product boundary\nThis pass was delivered as two ESA products. Where they overlap, the northern one reads slightly darker in visible light (median 0.006 reflectance in blue, about 5 of 255 display steps); no brightness matching is applied.\nChoose a place in the Landsat table to see its Sentinel-2C values here."
+ },
+ "§3 Swell": {
+  "open": "sw-open",
+  "clicked": true,
+  "status_after_6s": "Loaded: 335 half-hourly records and one missing half-hour, 18–25 October 2026 (UTC).",
+  "controls_before_open": 5,
+  "controls_after_open": 7,
+  "controls": [
+   {
+    "id": "sw-open",
+    "tag": "button",
+    "type": "button",
+    "role": "",
+    "name": "Show the observation (one file, about 80 KB)",
+    "checked": null,
+    "pressed": null,
+    "disabled": true,
+    "visible": false
+   },
+   {
+    "id": "sw-slider",
+    "tag": "div",
+    "type": "",
+    "role": "slider",
+    "name": "Time of the selected record",
+    "checked": null,
+    "pressed": null,
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "id": "",
+    "tag": "input",
+    "type": "radio",
+    "role": "",
+    "name": "f",
+    "checked": true,
+    "pressed": null,
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "id": "",
+    "tag": "input",
+    "type": "radio",
+    "role": "",
+    "name": "T",
+    "checked": false,
+    "pressed": null,
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "id": "swd-open",
+    "tag": "button",
+    "type": "button",
+    "role": "",
+    "name": "Show wave directions for this record (one more file, about 193 KB)",
+    "checked": null,
+    "pressed": null,
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "id": "",
+    "tag": "a",
+    "type": "",
+    "role": "",
+    "name": "https://www.ndbc.noaa.gov/data/swden/Oct/41025.txt",
+    "checked": null,
+    "pressed": null,
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "id": "",
+    "tag": "a",
+    "type": "",
+    "role": "",
+    "name": "source",
+    "checked": null,
+    "pressed": null,
+    "disabled": false,
+    "visible": true
+   }
+  ],
+  "text": "3. OCEAN SWELL: FREQUENCY THAT CONNECTS DIRECTLY TO YOUR TIME IN THE WATER\nLoaded: 335 half-hourly records and one missing half-hour, 18–25 October 2026 (UTC).\nShow the observation (one file, about 80 KB)\nLoaded: 335 half-hourly records and one missing half-hour, 18–25 October 2026 (UTC).\nSpectrogram: wave energy by frequency (up) and time (across), 18–25 Oct 2026 UTC\n0.05 Hz · 20 s\n0.10 Hz · 10 s\n0.20 Hz · 5 s\n0.30 Hz\n0.40 Hz\n18 Oct\n19 Oct\n20 Oct\n21 Oct\n22 Oct\n23 Oct\n24 Oct\n25 Oct\nClick the picture or use the arrow keys on it: ← → one record (30 min), Page Up / Page Down one day, Home / End.\n0.01\n0.1\n1\n10\n50\nDensity in m²/Hz, fixed logarithmic scale for the whole week (0.01 to 50).\n Reported as 0.00 m²/Hz (finer detail not resolved in the file)  Missing: no record in the file  5, 10 and 20-second marks\nSelected: Mon 19 Oct 2026, 19:10 UTC (record 87 of 336 half-hours)\nSignificant wave height, Hm0 COMPUTED\n4.9 m (computed by Mother Earth from the spectrum)\nPeak period COMPUTED\n12.9 s (band centred on 0.0775 Hz, computed by Mother Earth)\nSpectrum axis\nFrequency (Hz) \nPeriod (s): per-Hz density on a period axis\n0.0\n26\n51\n5 s\n10 s\n20 s\n0.05\n0.10\n0.20\n0.30\n0.40\nFrequency (Hz)\nm²/Hz\nFrequency axis. Each band is drawn across its own width. Grey bars are bands reported as 0.00 m²/Hz. The vertical scale fits this record (top value on the axis).\nSHOW WAVE DIRECTIONS FOR THIS RECORD (ONE MORE FILE, ABOUT 193 KB)\nNot loaded. Nothing is fetched until you ask.\nTable: the selected record’s 46 values\n0.05 Hz · 20 s\n0.10 Hz · 10 s\n0.20 Hz · 5 s\n0.30 Hz\n0.40 Hz\n18 Oct\n19 Oct\n20 Oct\n21 Oct\n22 Oct\n23 Oct\n24 Oct\n25 Oct\n0.01\n0.1\n1\n10\n50\nDensity in m²/Hz, fixed logarithmic scale for the whole week (0.01 to 50).\n Reported as 0.00 m²/Hz (finer detail not resolved in the file)  Missing: no record in the file  5, 10 and 20-second marks\nSelected: Mon 19 Oct 2026, 19:10 UTC (record 87 of 336 half-hours)\nSignificant wave height, Hm0 COMPUTED\n4.9 m (computed by Mother Earth from the spectrum)\nPeak period COMPUTED\n12.9 s (band centred on 0.0775 Hz, computed by Mother Earth)\nFrequency axis. Each band is drawn across its own width. Grey bars are bands reported as 0.00 m²/Hz. The vertical scale fits this record (top value on the axis).\nTable: the selected record’s 46 values\n"
+ },
+ "§3 C4 swell direction": {
+  "open": "swd-open",
+  "clicked": true,
+  "status_after_6s": "Wave directions loaded for the selected half-hour; they follow your selection above.",
+  "controls_before_open": 1,
+  "controls_after_open": 4,
+  "controls": [
+   {
+    "id": "swd-open",
+    "tag": "button",
+    "type": "button",
+    "role": "",
+    "name": "Show wave directions for this record (one more file, about 193 KB)",
+    "checked": null,
+    "pressed": null,
+    "disabled": true,
+    "visible": false
+   },
+   {
+    "id": "swd-prin",
+    "tag": "input",
+    "type": "checkbox",
+    "role": "",
+    "name": "on",
+    "checked": false,
+    "pressed": null,
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "id": "swd-svg",
+    "tag": "svg",
+    "type": "",
+    "role": "img",
+    "name": "Wave direction (coming from) by frequency at 2026-10-19 19:10 UTCN 0°E 90°S 180°W 270°N 360°0.050.100.200.300.40Frequenc",
+    "checked": null,
+    "pressed": null,
+    "disabled": false,
+    "visible": false
+   },
+   {
+    "id": "swd-tw",
+    "tag": "div",
+    "type": "",
+    "role": "region",
+    "name": "Directional values table (scrolls sideways)",
+    "checked": null,
+    "pressed": null,
+    "disabled": false,
+    "visible": true
+   }
+  ],
+  "text": "Wave directions loaded for the selected half-hour; they follow your selection above.\nShow wave directions for this record (one more file, about 193 KB)\nWave directions loaded for the selected half-hour; they follow your selection above.\nWhere the waves were coming from, band by band, 2026-10-19 19:10 UTC\n Show principal direction (hollow rings)\nN 0°\nE 90°\nS 180°\nW 270°\nN 360°\n0.05\n0.10\n0.20\n0.30\n0.40\nFrequency (Hz)\n0.0775 Hz (12.9 s): coming from 67° (ENE); spread 16°; principal 67°; density 46.47 m²/Hz (100 % of this record’s peak density)\nDots: mean direction the waves come from (degrees clockwise from true North). Green bars: width of the direction spread, not an error bar. Faded bands have less than 1 % of this record’s peak density: a display choice, not a quality grade. ← → step through bands.\nTable: this record’s directional values\nAbout these directions\n0.0775 Hz (12.9 s): coming from 67° (ENE); spread 16°; principal 67°; density 46.47 m²/Hz (100 % of this record’s peak density)\n"
+ },
+ "§4 Underwater sound": {
+  "open": "sd-open",
+  "clicked": true,
+  "status_after_6s": "Loaded: 60 s of sound and its spectrogram. Nothing plays until you press Play.",
+  "controls_before_open": 3,
+  "controls_after_open": 8,
+  "controls": [
+   {
+    "id": "sd-v1",
+    "tag": "button",
+    "type": "button",
+    "role": "",
+    "name": "The recording (1 minute)",
+    "checked": null,
+    "pressed": "true",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "id": "sd-v2",
+    "tag": "button",
+    "type": "button",
+    "role": "",
+    "name": "The whole day (NOAA levels)",
+    "checked": null,
+    "pressed": "false",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "id": "sd-open",
+    "tag": "button",
+    "type": "button",
+    "role": "",
+    "name": "Show the recording (3 files, about 0.54 MB)",
+    "checked": null,
+    "pressed": null,
+    "disabled": true,
+    "visible": false
+   },
+   {
+    "id": "sd-play",
+    "tag": "button",
+    "type": "button",
+    "role": "",
+    "name": "Play",
+    "checked": null,
+    "pressed": null,
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "id": "sd-stop",
+    "tag": "button",
+    "type": "button",
+    "role": "",
+    "name": "Stop",
+    "checked": null,
+    "pressed": null,
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "id": "sd-vol",
+    "tag": "input",
+    "type": "range",
+    "role": "",
+    "name": "1",
+    "checked": false,
+    "pressed": null,
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "id": "sd-canvas",
+    "tag": "canvas",
+    "type": "",
+    "role": "application",
+    "name": "Spectrogram: arrow keys move the selected cell in time (left, right) and frequency (up, down); Page Up/Down ten rows; Ho",
+    "checked": null,
+    "pressed": null,
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "id": "sdd-retry",
+    "tag": "button",
+    "type": "button",
+    "role": "",
+    "name": "Show the whole day",
+    "checked": null,
+    "pressed": null,
+    "disabled": false,
+    "visible": false
+   }
+  ],
+  "text": "\n#sound .sd-box{position:relative;height:300px;border:1px solid var(--line);background:#05070b;min-width:0}\n#sound .sd-box canvas{position:absolute;inset:0;width:100%;height:100%}\n#sound .sd-box canvas:focus-visible{outline:2px solid var(--accent)}\n#sound .sd-cur{position:absolute;top:0;bottom:0;width:2px;background:#ff5ea8;pointer-events:none;left:0}\n#sound .sd-sel{position:absolute;border:1px solid #fff;pointer-events:none;box-shadow:0 0 0 1px #000}\n#sound .sd-player{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}\n#sound .sd-player button{min-height:44px;padding:0 14px;border:1px solid var(--accent);background:var(--card);color:var(--accent);font:600 14px/1 var(--display);letter-spacing:.05em;text-transform:uppercase;cursor:pointer}\n#sound .sd-player button[disabled]{opacity:.5}\n#sound .sd-player label{font-size:13px;color:var(--dim)}\n#sound .sd-clock{font:500 14px var(--mono,monospace)}\n#sound .sd-xax{position:relative;height:18px;font-size:11px;color:var(--dim);margin-left:62px}\n#sound .sd-xax span{position:absolute;transform:translateX(-50%);white-space:nowrap}\n#sound .sd-wrap{display:grid;grid-template-columns:56px minmax(0,1fr);gap:6px}\n#sound .sd-yax{position:relative;font-size:11px;color:var(--dim)}\n#sound .sd-yax span{position:absolute;right:0;transform:translateY(-50%);white-space:nowrap}\n#sound .sd-read{font-size:14px;margin:8px 0;padding:6px 10px;border:1px solid var(--line);background:var(--card)}\n#sound .sd-chip{display:inline-block;width:14px;height:10px;margin:0 4px 0 10px}\n#sound .sd-tbl{max-height:320px;overflow:auto}\n4. UNDERWATER SOUND: THE OCEAN AS AN ACOUSTIC ENVIRONMENT\nThe recording (1 minute)\nThe whole day (NOAA levels)\nLoaded: 60 s of sound and its spectrogram. Nothing plays until you press Play.\nSpectrogram: sound level by frequency (up, logarithmic) and time (across), 60 s, computed by Mother Earth\nPLAY\nSTOP\nVolume \n0:00.0 / 1:00.0\nOriginal recording, original speed, recorded level. Volume only turns it down; it is not the underwater sound pressure.\n10 Hz\n20 Hz\n50 Hz\n100 Hz\n200 Hz\n500 Hz\n1 kHz\n2 kHz\n0 s\n10 s\n20 s\n30 s\n40 s\n50 s\n60 s\nClip time 42.6496–42.7520 s (nominal UTC 12:06:42.7) · 383.3–388.2 Hz · ≈ 118.5 dB re 1 µPa²/Hz (0.5 dB steps)\n40\n60\n80\n100\n120\nSound pressure spectral density, dB re 1 µPa²/Hz, fixed 40–120 dB, 0.5 dB steps. Where cells share a screen pixel, the loudest is shown.\nBelow 40 dB Above 120 dB Masked (unusable per NOAA) No spectrogram cell Playback position\nClick the picture or use its arrow keys to read a cell; a click also moves playback to that time. Striped edges: no spectrogram cell.\nTable: loudest cell in each second (a summary, not every detail)\nWhat this is, and what it isn’t\nLoaded: 60 s of sound and its spectrogram. Nothing plays until you press Play.\nShow the recording (3 files, about 0.54 MB)\nLoaded: 60 s of sound and its spectrogram. Nothing plays until you press Play.\nSpectrogram: sound level by frequency (up, logarithmic) and time (across), 60 s, computed by Mother Earth\nPLAY\nSTOP\nVolume \n0:00.0 / 1:00.0\nOriginal recording, original speed, recorded level. Volume only turns it down; it is not the underwater sound pressure.\n10 Hz\n20 Hz\n50 Hz\n100 Hz\n200 Hz\n500 Hz\n1 kHz\n2 kHz\n0 s\n10 s\n20 s\n30 s\n40 s\n50 s\n60 s\nClip time 42.6496–42.7520 s (nominal UTC 12:06:42.7) · 383.3–388.2 Hz · ≈ 118.5 dB re 1 µPa²/Hz (0.5 dB steps)\n40\n60\n80\n100\n120\nSound pressure spectral density, dB re 1 µPa²/Hz, fixed 40–120 dB, 0.5 dB steps. Where cells share a screen pixel, the loudest is shown.\nBelow 40 dB Above 120 dB Masked (unusable per NOAA) No spectrogram cell Playback position\nClick the picture or use its arrow keys to read a cell; a click also moves playback to that time. Striped edges: no spectrogram cell.\nTable: loudest cell in each second (a summary, not every detail)\nWhat this is, and what it isn’t\nPLAY\nSTOP\nVolume \n0:00.0 / 1:00.0\nOriginal recording, original speed, recorded level. Volume only turns it down; it is not the underwater sound pressure.\nPLAY\nSTOP\n0:00.0 / 1:00.0\nOriginal recording, original speed, recorded level. Volume only turns it down; it is not the underwater sound pressure.\n10 Hz\n20 Hz\n50 Hz\n100 Hz\n200 Hz\n500 Hz\n1 kHz\n2 kHz\n0 s\n10 s\n20 s\n30 s\n40 s\n50 s\n60 s\nClip time 42.6496–42.7520 s (nominal UTC 12:06:42.7) · 383.3–388.2 Hz · ≈ 118.5 dB re 1 µPa²/Hz (0.5 dB steps)\n40\n60\n80\n100\n120\nSound pressure spectral density, dB re 1 µPa²/Hz, fixed 40–120 dB, 0.5 dB steps. Where cells share a screen pixel, the loudest is shown.\nBelow 40 dB Above 120 dB Masked (unusable per NOAA) No spectrogram cell Playback position\n      Not loaded.\n      Show the whole day\n      \n      NOAA’s published levels for every minute of the day: processed, not the recording, not live. Colour: dB re 1 µPa²/Hz, the recording’s 40–120 dB scale; up: 10 Hz–2 kHz (log); rows: Mother Earth’s band averages, rounded to 0.5 dB. Outline: the recording’s minute (12:06 UTC); ticks: NOAA’s unlabelled column under 60. Narrow screens: a pixel shows its loudest minute. Spectrum: 12:06 against the central 90 % of the day’s minute values (dashed: median), by Mother Earth; not an uncertainty or a typical day. Nominal UTC.\n      How this was made, and what is not known\n        Checked against the recording only for 10–435 Hz (within 0.18 dB); rows mixing both are partly checked. Absolute calibration is NOAA’s, not checked by us.\n        Rows weight NOAA’s bands by width, flat within each; edges per the published format (Martin et al. 2021), not NOAA’s code.\n        NOAA’s per-minute column is unlabelled; under 60 at 10 minutes, mostly at file joins (perhaps seconds recorded). One row reads 03:15:06.\n        One day, one station; Navy-reviewed, may include redactions; 0–10 Hz and 2–2.5 kHz unusable per NOAA.\n    "
+ }
+}

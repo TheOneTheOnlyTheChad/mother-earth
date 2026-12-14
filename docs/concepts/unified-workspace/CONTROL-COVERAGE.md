@@ -1,5 +1,7 @@
 # Control coverage (census desktop, 887 recorded controls, 643 visible)
 
+> **Correction, 14 Dec 2026:** this is an inventory assigned partly by catch-all rules, not preservation evidence; it also misses controls created when viewers open. Preservation for Stage 2 is `PRESERVATION-CONTRACT-STAGE2.md` (R3). Kept unchanged below.
+
 Each recorded control is assigned to an inventory entry by an explicit rule (`coverage.py`). Unassigned controls are listed; the target before a build go is zero.
 
 | Page | Recorded | Visible | Assigned | Unassigned |

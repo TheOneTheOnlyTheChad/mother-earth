@@ -1,0 +1,122 @@
+[
+ {
+  "page": "index-open",
+  "width": 390,
+  "pass": true,
+  "close": {
+   "f": 1
+  },
+  "heading": {
+   "f": 1
+  },
+  "overlap": false,
+  "closeH": 44,
+  "ov": 0,
+  "partial": 0
+ },
+ {
+  "page": "index-open",
+  "width": 320,
+  "pass": true,
+  "close": {
+   "f": 1
+  },
+  "heading": {
+   "f": 1
+  },
+  "overlap": false,
+  "closeH": 44,
+  "ov": 0,
+  "partial": 0
+ },
+ {
+  "page": "moon-open",
+  "width": 390,
+  "pass": true,
+  "close": {
+   "f": 1
+  },
+  "heading": {
+   "f": 1
+  },
+  "overlap": false,
+  "closeH": 44,
+  "ov": 0,
+  "partial": 0
+ },
+ {
+  "page": "moon-open",
+  "width": 320,
+  "pass": true,
+  "close": {
+   "f": 1
+  },
+  "heading": {
+   "f": 1
+  },
+  "overlap": false,
+  "closeH": 44,
+  "ov": 0,
+  "partial": 0
+ },
+ {
+  "page": "animals-open",
+  "width": 390,
+  "pass": true,
+  "close": {
+   "f": 1
+  },
+  "heading": {
+   "f": 1
+  },
+  "overlap": false,
+  "closeH": 44,
+  "ov": 0,
+  "partial": 0
+ },
+ {
+  "page": "animals-open",
+  "width": 320,
+  "pass": false,
+  "close": {
+   "f": 1
+  },
+  "heading": {
+   "f": 1
+  },
+  "overlap": false,
+  "closeH": 44,
+  "ov": 21,
+  "partial": 0
+ },
+ {
+  "page": "signals-open",
+  "width": 390,
+  "pass": true,
+  "close": {
+   "f": 1
+  },
+  "heading": {
+   "f": 1
+  },
+  "overlap": false,
+  "closeH": 44,
+  "ov": 0,
+  "partial": 0
+ },
+ {
+  "page": "signals-open",
+  "width": 320,
+  "pass": true,
+  "close": {
+   "f": 1
+  },
+  "heading": {
+   "f": 1
+  },
+  "overlap": false,
+  "closeH": 44,
+  "ov": 0,
+  "partial": 0
+ }
+]

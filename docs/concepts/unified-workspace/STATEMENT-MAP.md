@@ -1,5 +1,7 @@
 # Statement-level map of essential qualifications (released static HTML, 14 Dec 2026)
 
+> **Correction, 14 Dec 2026:** deduplicated on the first 80 characters and truncated at 300 — not a preservation map. Stage 2 statements are curated in full in `PRESERVATION-CONTRACT-STAGE2.md` (R3). Kept unchanged below.
+
 Extracted by pattern from the served HTML (`statement-map.py`); dynamic text written by modules (for example loader status lines, selected-value readouts) is covered by each viewer's functional checks, not by this list. Rule: each statement keeps Level A placement **with the visual or control it qualifies** (rev 3 §7); consolidation of exact repeats is allowed only where the remaining copy stays adjacent. Expected result after the build: every row present, visible without opening a disclosure when its visual is visible, at 1440/1024/390 px.
 
 | # | Page | Section | Inventory | Statement (as served, ≤300 chars) |

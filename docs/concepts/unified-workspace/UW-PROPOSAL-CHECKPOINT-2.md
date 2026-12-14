@@ -1,5 +1,7 @@
 # Unified Workspace & Usability — proposal, Checkpoint 2 (complete proposal rev 1, with Checkpoint 1 corrections)
 
+> **Correction, 14 Dec 2026 (after GPT's CP2 review, REVISE):** read with `UW-PROPOSAL-CHECKPOINT-2-CORRECTIONS.md`, which governs where they differ. Withdrawn here: the "two-line export" and "21 loaders untouched" claims (§2, §4.1 → R1/R2); catch-all coverage as preservation evidence (→ R3); credit statuses (→ R4); "cold" measurement labels, the heap figure as all-viewers, combined maintenance rows and the imagery "previous day" row (§6, §7 → R5). D-10 Sky: Chad supports an additional entry into the existing zoom-out, preserving current behaviour.
+
 Rev 1 · 14 Dec 2026 · Claude · **docs, measurements and labelled non-production mockups only.** Governing spec: `docs/concepts/MOTHER-EARTH-UNIFIED-WORKSPACE-SPEC-REV3-2026-12-14.md`. Branch `unified-workspace-proposal`. Supersedes Checkpoint 1's layouts and inventory where they differ (Checkpoint 1 stays as filed, with a dated correction note). **No implementation, functional preview build, acquisition, provider contact, collector/infrastructure change or deployment.** The build waits for GPT's review of this proposal, Chad's design decisions and his separate bounded build go.
 
 GPT's Checkpoint 1 review (`reviews/2026-12-14-unified-workspace-cp1-review-gpt.md`, 13,775 B, `a71099b4…c428`; evidence zip `c15c9256…72b`) is filed unchanged. Its verdict: PASS for direction and a first inventory; REVISE before accepting layouts and preservation.

@@ -1,0 +1,32 @@
+{
+ "present_only_in_another_view": [
+  "ST-082",
+  "ST-192",
+  "ST-193",
+  "ST-194",
+  "ST-195",
+  "ST-196",
+  "ST-198",
+  "ST-199",
+  "ST-200",
+  "ST-201",
+  "ST-203",
+  "ST-205"
+ ],
+ "checked_controls": 31,
+ "checked_statements": 96,
+ "fails": [
+  {
+   "row": "PC-S27",
+   "kind": "control",
+   "locator": "#sd-play"
+  },
+  {
+   "row": "ST-158",
+   "kind": "statement",
+   "level": "K",
+   "text": "Nothing plays until you press Play."
+  }
+ ],
+ "result": "FAIL"
+}

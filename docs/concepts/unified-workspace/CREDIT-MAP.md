@@ -1,5 +1,7 @@
 # Credit and permission placement map (from REGISTER.md, 14 Dec 2026)
 
+> **Correction, 14 Dec 2026:** superseded by `CREDIT-MAP-CORRECTED.md` (R4). Statuses here were copied from REGISTER headings; several "not on a page" labels are stale, and REGISTER line 6 is an open question, not a determination. Kept unchanged below as the CP2 record.
+
 REGISTER line 6 (4 Nov 2026): *no source states where on a page its credit must sit*. Rule for the build: every credit keeps its **current visible placement** unless the source entry below states a placement or wording, and nothing moves into a disclosure (D-05) until its row says that is allowed. Required wordings are copied exactly.
 
 | REGISTER entry | Status | Placement / wording requirement | First terms line in REGISTER |
