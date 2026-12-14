@@ -24,14 +24,18 @@ body.craft.uw-moon #uwm-close{flex:none;min-height:44px;min-width:44px;padding:0
 body.craft.uw-moon .uwm-pick{display:none;min-height:44px;width:min(560px,100%);margin:6px auto;text-align:left;padding:0 14px;border:1px solid var(--accent);border-radius:6px;background:var(--panel);color:var(--accent);font:600 14px/1.2 var(--display);letter-spacing:.04em;cursor:pointer}
 body.craft.uw-moon .uwm-choose:modal .uwm-g{max-width:none}
 body.craft.uw-moon .uwm-choose:modal button{min-height:44px}
-/* order: one column below 1280 px — chooser above the globe, then globe, centre reading, turn-and-zoom, tools, sites, legend and readings */
+/* order: one column below 1280 px — on phones the chooser button above the globe, then globe, centre reading, turn-and-zoom, tools, sites, legend and readings */
 body.craft.uw-moon #moon-globe{display:flex;flex-direction:column}
-body.craft.uw-moon #moon-globe>*{order:20}
+body.craft.uw-moon #moon-globe>*{order:20} /* direct children placed below use #moon-globe>.class (same id specificity) */
 body.craft.uw-moon #mg-h{order:1}body.craft.uw-moon #mg-state{order:2}body.craft.uw-moon #mg-why{order:3}
 body.craft.uw-moon .uwm-pick,body.craft.uw-moon .uwm-choose{order:4}
 body.craft.uw-moon #mg-globe{order:5}body.craft.uw-moon #mg-read{order:6}body.craft.uw-moon .uwm-cam{order:7}body.craft.uw-moon .uwm-tools{order:8}
-body.craft.uw-moon .uwm-sites{order:9}body.craft.uw-moon .uwm-inspect{order:10}body.craft.uw-moon #mg-lroc-panel{order:11}
-@media (max-width:767px){body.craft.uw-moon .uwm-pick{display:block}}
+body.craft.uw-moon #moon-globe>.uwm-sites{order:9}body.craft.uw-moon #moon-globe>.uwm-inspect{order:10}body.craft.uw-moon #mg-lroc-panel{order:11}
+@media (max-width:767px){body.craft.uw-moon .uwm-pick{display:block}
+ /* phones: the section bar stays one row (scrolls sideways if the text is enlarged) so the globe is not pushed further down */
+ body.craft.uw-moon .uwm-bar{flex-wrap:nowrap;overflow-x:auto;margin:6px 0 10px}body.craft.uw-moon .uwm-bar button{flex:1 0 auto;padding:0 10px;font-size:13px;letter-spacing:.03em}}
+/* 768–1279 px: the globe stays first as on the released page; its legends and readings (with their links, e.g. LRO's “change the time”) sit right under it, then turn and zoom, the in-place chooser, tools, sites */
+@media (min-width:768px) and (max-width:1279px){body.craft.uw-moon #mg-globe{order:4}body.craft.uw-moon #mg-read{order:5}body.craft.uw-moon #moon-globe>.uwm-inspect{order:6}body.craft.uw-moon .uwm-cam{order:7}body.craft.uw-moon .uwm-choose{order:8}body.craft.uw-moon .uwm-tools{order:9}body.craft.uw-moon #moon-globe>.uwm-sites{order:10}}
 /* three columns from 1280 px: Choose | globe | Inspect (the globe column is exactly the released 560 px) */
 @media (min-width:1280px){
   body.craft.uw-moon .craftmain{max-width:1260px}
