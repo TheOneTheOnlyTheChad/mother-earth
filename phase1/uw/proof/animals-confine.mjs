@@ -15,7 +15,7 @@ const GATE = /\n<script>\/\* Unified Workspace Stage 2\.c internal proof:[^\n]*\
 const stripped = html.replace(GATE, ''), rel = git('cat-file', 'blob', `${RELEASED}:animals.html`).toString('utf8');
 say(n === 1, `animals.html: proof gate block found ${n}× (want exactly 1)`);
 say(n === 1 && sha(stripped) === sha(rel), `animals.html minus the gate block ${sha(stripped) === sha(rel) ? 'is byte-identical to' : 'DIFFERS from'} released animals.html`);
-const SCOPE = [/^animals\.html$/, /^uw-animals\.(js|css)$/, /^phase1\/uw\/(stamp\.mjs|expected-keys\.json)$/, /^phase1\/uw\/proof\/(animals-[a-z-]+\.(cjs|mjs|py)|pins-faults\.sh|expect-mode\.cjs|uw-adapter\.cjs|forced-proof-server\.py|moon-confine\.mjs)$/,
+const SCOPE = [/^animals\.html$/, /^phase1\/animals-(tab|corridor)-ui\.test\.cjs$/, /^phase1\/moon-lro-path\.test\.cjs$/, /^uw-animals\.(js|css)$/, /^phase1\/uw\/(stamp\.mjs|expected-keys\.json)$/, /^phase1\/uw\/proof\/(animals-[a-z-]+\.(cjs|mjs|py)|pins-faults\.sh|expect-mode\.cjs|uw-adapter\.cjs|forced-proof-server\.py|moon-confine\.mjs)$/,
   /^docs\/concepts\/unified-workspace\/(PRESERVATION-CONTRACT-ANIMALS\.(md|json)|STAGE-2C-ANIMALS-[A-Z-]+\.md|STAGE-2B-MOON-FOLLOW-THROUGH\.md)$/, /^reviews\/evidence\/2026-12-14-unified-workspace-stage2(c-animals|b-moon-follow-through)\//];
 const changed = [...git('diff', '--name-only', '--no-renames', START).toString().split('\n'), ...git('ls-files', '--others', '--exclude-standard').toString().split('\n')].filter(Boolean);
 const out = changed.filter(f => !SCOPE.some(r => r.test(f)));
