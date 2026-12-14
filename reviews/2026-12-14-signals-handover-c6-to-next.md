@@ -1,5 +1,8 @@
 # Mother Earth: handover after the C6 release, verification and close-out (14 Dec 2026)
 
+> **Addendum, 14 Dec 2026, 06:48 SAST (after hand-over; records only).** Chad changed direction in the next thread: **Unified Workspace & Usability** is the selected programme (spec rev 3, `docs/concepts/MOTHER-EARTH-UNIFIED-WORKSPACE-SPEC-REV3-2026-12-14.md`), proposal stage only. The C7 radar assessment named as "prepared next" in §9 below is **paused and superseded as the next action**; the rest of the SIGNALS remainder is paused and tracked, not complete. Record: `reviews/2026-12-14-unified-workspace-programme-selection.md`. The body of this handover is unchanged.
+
+
 C6 (§6 Earth's normal modes) is live and verified. The C7 radar (Sentinel-1) docs-only assessment is prepared but not started. The next thread orients, verifies, reports and HOLDS.
 
 14 Dec 2026 · Claude. Times are SAST. Built from `docs/workflow/THREAD-CLOSEOUT-TEMPLATE.md` **v1.3**.

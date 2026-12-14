@@ -1,15 +1,15 @@
 # Mother Earth: START HERE (current view)
 
-Rev 2 (compact), 10 Dec 2026, current view updated at the C6 close-out 14 Dec 2026 · Claude. **Read this first in a new thread.** This is a condensed current view. The full previous START-HERE (905 lines, every operating fact by thread, §1–§9) is preserved byte-for-byte in **`docs/archive/boot/START-HERE-FULL-2026-12-10.md`** (sha256 `ad669bef…d5a5`) and in Git history. Section references such as "START-HERE §4ab" in older records point into that full copy.
+Rev 2 (compact), 10 Dec 2026, current view updated at the C6 close-out 14 Dec 2026 and at the Unified Workspace programme selection 14 Dec 2026 · Claude. **Read this first in a new thread.** This is a condensed current view. The full previous START-HERE (905 lines, every operating fact by thread, §1–§9) is preserved byte-for-byte in **`docs/archive/boot/START-HERE-FULL-2026-12-10.md`** (sha256 `ad669bef…d5a5`) and in Git history. Section references such as "START-HERE §4ab" in older records point into that full copy.
 
 ## 0. Reading order (a new thread)
 1. Memory, then the Project's `preferences.md` memory file.
 2. This file.
 3. **`docs/WORKING-RULES.md`** (roles, access verbatim, testing, records, privacy, lean-Project rule) and **`docs/workflow/MOTHER-EARTH-WORKFLOW.md`** v1.3 (the stage sequence, docs-only adaptation and practices; templates beside it).
-4. **The current handover**: `reviews/2026-12-14-signals-handover-c6-to-next.md` (Project copy `claude/HANDOVER-CURRENT.md`).
+4. **The current handover**: `reviews/2026-12-14-signals-handover-c6-to-next.md` (Project copy `claude/HANDOVER-CURRENT.md`), read with its 14 Dec addendum and the programme-selection record `reviews/2026-12-14-unified-workspace-programme-selection.md`.
 5. **`docs/PROJECT-INDEX.md`**: architecture, every feature with its governing spec and latest handover or close-out, the roadmap inputs, and how to reach archived material.
 6. `STATUS.md`, newest first (it is the full dated log; read only the top entries for orientation).
-7. For the active programme (SIGNALS completion): `docs/concepts/SIGNALS-COMPLETION-PLAN.md` rev 2.04 (§1, §2 C7, §3, §4c, §9), `docs/concepts/SIGNALS-CHECKLIST.md` (compact current view), and the master spec `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md`.
+7. For the active programme (**Unified Workspace & Usability**, selected 14 Dec): the spec `docs/concepts/MOTHER-EARTH-UNIFIED-WORKSPACE-SPEC-REV3-2026-12-14.md` (rev 2 preserved beside it) and, on branch `unified-workspace-proposal`, the proposal under `docs/concepts/unified-workspace/`. For the paused SIGNALS remainder: `docs/concepts/SIGNALS-COMPLETION-PLAN.md` rev 2.05 (§9), `docs/concepts/SIGNALS-CHECKLIST.md` (compact current view), and the master spec `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md`.
 8. Anything older: `docs/archive/PROJECT-ARCHIVE-INDEX-2026-12-10.md` maps every former Project document to its exact Git path, Git commit or private Mac location.
 
 ## 1. What this is
@@ -23,7 +23,7 @@ One browser globe showing the latest observations of the planet from open feeds,
 ## 2. Live state now (checked 14 Dec 2026)
 | What | Value |
 |---|---|
-| Main | The C6 close-out records commit after `77e866e697d80fc775537b1e730acbd9776cc7b8` (records only; a file cannot hold its own commit sha: the full sha is in the reply and the next STATUS entry). Recheck with `git ls-remote` before work. Release merge `bf914a9` (Pages #1428); release records `0ed28217` (Pages #1429) and `77e866e6`. |
+| Main | The Unified Workspace programme-selection records commit after `170cc8f88bf95fd754663ed285a40d7758890ecf` (records only; full sha in STATUS). Before it: the C6 close-out records commit after `77e866e697d80fc775537b1e730acbd9776cc7b8` (records only; a file cannot hold its own commit sha: the full sha is in the reply and the next STATUS entry). Recheck with `git ls-remote` before work. Release merge `bf914a9` (Pages #1428); release records `0ed28217` (Pages #1429) and `77e866e6`. |
 | Last page release | **SIGNALS C6** (§6 Earth's normal modes after Tohoku 2011, II.SUR.00.LHZ): merge **`bf914a9122a17410026fe74e795a82cbe5584553`** of RC head **`0767ffc5`** (served candidate `12b9297a`), 13 Dec, Pages #1428, on Chad's Approve line after GPT's final RC PASS; GPT's post-merge check PASS. Record `reviews/2026-12-13-signals-c6-release-record.md`; **closed out 14 Dec** (`reviews/2026-12-14-signals-closeout-c6.md`). Before: C7 (merge `2dd1f03`, 13 Dec). |
 | Served comparison in force | manifest `reviews/evidence/2026-12-13-signals-c6-rc-manifest.json` (192 paths, 31,825 B, sha256 `8b74855dfe0d0dee710f9db7c588792db065510da60c6d7ebe807b9f1a23fcb0`); verifier `reviews/evidence/2026-12-13-signals-c6-rc-live-verify.js` (24,211 B, sha256 `7871219be381a5cde340fe97724785f92ac91f94fe4fbad9d48536de45b03334`). Live **192/192 with manifest_ok**: Claude in foreground Chrome, 05:23:00–05:24:02 SAST 14 Dec (receipt `reviews/evidence/2026-12-13-signals-c6-release/c6-live-verifier-chrome-2026-12-14.json`, `9a929447…f704`), and GPT direct-network, 05:15:45–05:16:43 SAST. The three hidden-pane runs of 13 Dec (175–176/192) are kept as history. |
 | Rollback of C6 | `git revert -m 1 bf914a9`, on Chad's authority (C7's manifest `9ef3bd49…6def` and verifier `d39f113d…b42f` then apply). |
@@ -46,7 +46,8 @@ The live-line history of every release since 1 Nov is in the full copy §1 and i
 All standing rules are in **`docs/WORKING-RULES.md`**; the process is **`docs/workflow/MOTHER-EARTH-WORKFLOW.md`**. The two that stop work most often: **production needs Chad's own "Approve: …" line naming the exact commit** (GPT's suggested lines are never his approval), and **secrets in KEYS.md are never typed, printed or pasted.**
 
 ## 5. Active programme and next action
-- **Programme:** SIGNALS completion (plan rev 2.04). C0, C2, C3, C4, C5, C6, C7 (Sentinel-2), C8, C13 and C17 are released; F1, tooling and test debt are closed. **C1 (§10 SUVI imagery) is accepted as a protected private preview (12 Dec), not public** (§2; gates in §6.2). **Prepared next (Chad, 14 Dec): the C7 radar (Sentinel-1) docs-only assessment**, which starts only on Chad's go in the next thread. Governing references: master spec §1, plan §C7 and §9, and the C7 Sentinel-2 assessment rev 2.5. Sentinel-2 is complete; D6 (detail view) stays deferred. The next thread orients, verifies main, pins and access, reports and **HOLDS**.
+- **Programme (Chad, 14 Dec): Unified Workspace & Usability**, proposal stage only (spec rev 3 §20 Stage 1): a coordinated whole-site proposal for all eight pages (inventory, layouts, lifecycle policies, maintenance inventory, implementation order, owner decisions) for GPT and Chad, on branch `unified-workspace-proposal`. Implementation waits for proposal review and Chad's separate build go; no acquisition, contact, collector/infrastructure change or deployment. Record `reviews/2026-12-14-unified-workspace-programme-selection.md`.
+- **SIGNALS completion (plan rev 2.05): paused with its remainder tracked, not complete.** C0, C2, C3, C4, C5, C6, C7 (Sentinel-2), C8, C13 and C17 are released; F1, tooling and test debt are closed. **C1 (§10 SUVI imagery) stays a protected private preview (12 Dec), not public** (§2; gates in §6.2). The C7 radar (Sentinel-1) assessment that the C6 handover named as prepared next is **paused** (not started). D6 stays deferred.
 - **C6 released 13 Dec, verified and closed out 14 Dec** (merge `bf914a9`; live 192/192 in Chrome and by GPT; release record `reviews/2026-12-13-signals-c6-release-record.md`; close-out `reviews/2026-12-14-signals-closeout-c6.md`).
 - **C7 Sentinel-2 released 13 Dec and closed out 13 Dec** (merge `2dd1f03`; live 187/187; release record `reviews/2026-12-13-signals-c7-release-record.md`; close-out `reviews/2026-12-13-signals-closeout-c7.md`). **Radar (Sentinel-1) remains a separate later sub-step; D6 (detail view) stays deferred.**
 - **C5 released 12 Dec and closed out 12 Dec** (merge `d3f35f3`; live 178/178 at release and at the close-out; release record `reviews/2026-12-12-signals-c5-release-record.md`; close-out `reviews/2026-12-12-signals-closeout-c5.md`).
@@ -85,7 +86,7 @@ Nothing listed here is started or authorised by being listed. IDs are the ones a
 | C5 | §6 second seismic station (II.MBAR) | **released 12 Dec and closed out** (merge `d3f35f3`; live 178/178) |
 | C6 | §6 Earth's normal modes | **released 13 Dec, verified and closed out 14 Dec** (merge `bf914a9`; live 192/192) |
 | C7 | §1 Sentinel-2 pairing | **released 13 Dec and closed out** (merge `2dd1f03`; live 187/187). D6 detail view deferred |
-| C7 radar | §1 radar (Sentinel-1) | **docs-only assessment prepared as the next thread (14 Dec), not started; starts on Chad's go.** Assess the access route and any account; actively transmitted microwave; no acquisition without Chad's separate go |
+| C7 radar | §1 radar (Sentinel-1) | **paused (14 Dec, Unified Workspace selected); not started.** Was prepared as the next thread's docs-only assessment. Scope as recorded in the C6 handover §9; no acquisition without Chad's separate go |
 | C8 | §4 soundscape context from NOAA processed levels | **released 10 Dec and closed out** (merge `0154dae`; live 172/172) |
 | C9 | §7 microbarom companion product | optional |
 | C10 | §5 Watkins marine expansion | blocked by external response (application sent 3 Dec) |
@@ -97,7 +98,7 @@ Nothing listed here is started or authorised by being listed. IDs are the ones a
 | C16 | §8 Schumann amplitude | blocked by evidence |
 | §11 receiver capture | cancelled; does not restart | plan §9 |
 
-Remaining items (a list): C1 (public, gated), C7 radar, C9–C12, C14–C16, C3b optional; D6 (C7 detail view) deferred. **Prepared next: the C7 radar (Sentinel-1) docs-only assessment (Chad, 14 Dec), on Chad's go.**
+Remaining items (a list): C1 (public, gated), C7 radar, C9–C12, C14–C16, C3b optional; D6 (C7 detail view) deferred. **All paused since 14 Dec while Unified Workspace runs (spec rev 3 §1.2); each status, blocker and gate is unchanged. C9, C11, C12 and C14 source searches paused.**
 
 ### 6.3 SIGNALS carried limits, investigations and rechecks (plan §4c; compact checklist §3)
 - **V1–V4 untested:** Safari/iPhone, VoiceOver, real bfcache, slow networks, hardware audio timing, compressed transfer sizes (per-section IDs G10, S10, A10, E18, L10, F10, R12, I10, X12, G11(12B) keep their own scopes).

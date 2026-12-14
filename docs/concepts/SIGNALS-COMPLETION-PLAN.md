@@ -1,7 +1,8 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 2.04, 14 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 2.05, 14 Dec 2026)
 
 Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
 
+- **Rev 2.05** (14 Dec, records only): **programme paused, remainder tracked, not complete.** Chad selected Unified Workspace & Usability (spec rev 3, `docs/concepts/MOTHER-EARTH-UNIFIED-WORKSPACE-SPEC-REV3-2026-12-14.md` §1.2). C7 radar, prepared as next in rev 2.04, is paused and not started; C9, C11, C12 and C14 source searches paused; C10, C15, C16 blockers, C1 gates, C3b optional and D6 deferred all unchanged. Released Signals capabilities are in the Unified Workspace scope as a focused explorer. Record `reviews/2026-12-14-unified-workspace-programme-selection.md`. Rev 2.04's text below is kept as written.
 - **Rev 2.04** (14 Dec, **C6 closed out**; records only): cleanup done on Chad's word. The C6 cloud working copies were removed (Mac originals intact). The ten review packets were tidied preserve-first (133 Git-identical copies removed; 19 unique files retained with a log). The three C6 branches were deleted after containment. Current-state rows reconciled: §1 (C6 row; **C6 192-path pins in force**, C7 historical), the §C6 heading, §3 order and §9 rows. **Next: C7 radar (Sentinel-1) docs-only assessment, prepared, not started.** Close-out `reviews/2026-12-14-signals-closeout-c6.md`.
 - **Rev 2.03** (14 Dec): **C6 verified.** Pinned verifier 192/192 in foreground Chrome; GPT post-merge PASS (192/192 direct-network); records updated. Close-out prepared; cleanup on Chad's word.
 - **Rev 2.02** (14 Dec): **C6 released** (merge `bf914a91`, Pages #1428). Live manifest matched; focused checks passed. The pinned verifier is open at 175–176/192 (empty bodies on unchanged files in the hidden pane), held on Chad's choice. Next: GPT's post-merge verification and a clean 192/192 run; then close-out.
@@ -472,7 +473,7 @@ Results become disclosed scope. Nothing is claimed beyond what was run.
 - **C1 (12 Dec close-out): both kept, not merged.** `signals-c1-assessment` (`c20defa8`, the assessment records) and `signals-c1-build` (`b1201089`; accepted preview commit `504a4ded`), neither an ancestor of main. They hold C1 code and records until a public release or Chad's decision.
 - **Preserve:** Animals, Sun, Earth from Space, Cape Town and the widths preview.
 
-## 9. Status of every remaining Signals item (rev 2.04)
+## 9. Status of every remaining Signals item (rev 2.05; **all remaining items paused 14 Dec while Unified Workspace runs**)
 | Item | Status | What it waits for |
 |---|---|---|
 | C0, C17, F1, S12; T1–T3, X14, Schumann check 12; historical gates, sound 1c, Animals separation, `smoke-fixes` lane | **done** | — |
@@ -487,7 +488,7 @@ Results become disclosed scope. Nothing is claimed beyond what was run.
 | C5 §6 second station (A) | **released 12 Dec and closed out** (merge `d3f35f3` of RC head `f09ecfd8`, served candidate `f5aa961a`; Pages #1417; live 178/178 with manifest_ok; manifest `11f49599…e836`, verifier `ecb69b0a…55c0`; record `reviews/2026-12-12-signals-c5-release-record.md`; close-out `reviews/2026-12-12-signals-closeout-c5.md`). Superseded wording ("awaiting acquisition", "nothing downloaded") retired; the history stays in the revision notes and STATUS | none (module headroom 128 B; carried limits in the release record) |
 | C6 §6 normal modes (A, larger) | **released 13 Dec, verified and closed out 14 Dec** (merge `bf914a9` of RC head `0767ffc5`, served candidate `12b9297a`; Pages #1428; live 192/192 with manifest_ok, Chrome 14 Dec, and GPT direct-network 192/192; manifest `8b74855d…fcb0`, verifier `7871219b…3334`; record `reviews/2026-12-13-signals-c6-release-record.md`; close-out `reviews/2026-12-14-signals-closeout-c6.md`). Earlier "assessment prepared / not started" wording retired; history in the revision notes and STATUS | none (module headroom 121 B; carried limits in the release record and REGISTER) |
 | C7 §1 Sentinel-2 (A) | **released 13 Dec and closed out** (merge `2dd1f03` of RC head `70f025a4`, served candidate `769964d8`; Pages #1423; live 187/187 with manifest_ok; manifest `9ef3bd49…6def`, verifier `d39f113d…b42f`; record `reviews/2026-12-13-signals-c7-release-record.md`; close-out `reviews/2026-12-13-signals-closeout-c7.md`). D6 detail view deferred | none |
-| C7 radar (Sentinel-1) sub-step (A) | remaining; **docs-only assessment prepared as the next thread (14 Dec), not started**. Governing: master spec §1 ("actively transmitted"; radar may be deferred without blocking), plan §C7, C7 assessment rev 2.5 (Sentinel-2 pairing, routes, D6 deferred). Access route and any account to be assessed | Chad's go for the docs-only assessment |
+| C7 radar (Sentinel-1) sub-step (A) | remaining; **paused 14 Dec (Unified Workspace selected); not started** (was: docs-only assessment prepared as the next thread). Governing: master spec §1 ("actively transmitted"; radar may be deferred without blocking), plan §C7, C7 assessment rev 2.5 (Sentinel-2 pairing, routes, D6 deferred). Access route and any account to be assessed | Chad's go for the docs-only assessment |
 | C9 §7 microbaroms (A, optional) | remaining | as C1 |
 | C11 §5 terrestrial calls (S) | remaining source search; Xeno-canto route **blocked** (B-acc) | Chad's go (search); access (route) |
 | C12 §3 South African ocean data (S) | remaining source search | Chad's go |

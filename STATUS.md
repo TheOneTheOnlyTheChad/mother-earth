@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 14 Dec 2026
 
+## 14 Dec, 06:48 SAST (clock reading) — **Unified Workspace & Usability selected; SIGNALS paused, remainder tracked** (records only)
+- **Chad (14 Dec), verbatim opening:** "Bro, change of direction: Unified Workspace & Usability is now the next programme. Pause C7 radar and the remaining SIGNALS additions/source searches, keeping every status, blocker and optional/deferred item tracked. SIGNALS is not being declared complete; its released capabilities remain part of the redesign." Full text in the record.
+- **Filed unchanged, hashes checked:** spec rev 3 (`563c8aef…819c`, 59,586 B) and rev 2 (`34ae8b3c…2bc4`, 47,285 B) under `docs/concepts/`; GPT's direction message (`d83a43c3…29ee`). Rev 1 and the original UX review not located (asked).
+- **Baseline:** main `170cc8f8`, one records commit after GPT's `d1dc4468` (C6 handover access wording; 0 served paths). C6 pins unchanged; `--check` equal 192.
+- **Records:** programme-selection record; C6 handover addendum (body unchanged); START-HERE, PROJECT-INDEX, plan rev 2.05, checklist rev 202. C7 radar paused, not started.
+- **Next:** proposal stage on branch `unified-workspace-proposal` (spec rev 3 §20 Stage 1); checkpoint 1 then checkpoint 2 for GPT and Chad. No build, acquisition, contact, infrastructure change or deployment. Raise only: XRS on or after 18 Dec; ATAP after 15 Jan 2027.
+- **Record:** `reviews/2026-12-14-unified-workspace-programme-selection.md`.
+
 ## 14 Dec — handover access wording (records only)
 - On Chad's request, his "Access setup first" paragraph is now in the C6 handover, verbatim (§2), and its steps are in §9 and the opener. The Project copy was replaced from Git.
 
