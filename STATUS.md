@@ -2,6 +2,19 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 14 Dec 2026
+
+## 14 Dec, 04:37 SAST (clock reading) — **SIGNALS C6 released; live verification open** (records only after the merge)
+- **Chad (13 Dec), verbatim:** "Approve: release C6 served candidate 12b9297a484f486ce7d01ab8354c706a2513d5c1 by merging signals-c6-rc at 0767ffc55f4c751590d4482a133302a15d2f71c2 into main and deploying GitHub Pages." With: "Recheck both heads before merging. After Pages succeeds, verify the live manifest, then run the pinned verifier unchanged: require manifest_ok true and 192/192. Complete the focused live checks and return the release evidence to GPT. File GPT’s final review unchanged. Keep cleanup held until independent post-merge verification passes."
+- GPT's final RC review filed unchanged (`31e46674…34a4`; zip `9259ba53…9e64`): PASS.
+- Heads were rechecked. Merge `bf914a91` (tree equals the RC head; served paths equal the candidate). Pages #1428 succeeded at 20:08:20 UTC. Live manifest `8b74855d…fcb0` matched.
+- **Pinned verifier:** three unchanged runs in the hidden built-in pane gave 176, 175 and 175 of 192, with manifest_ok true.
+  - Each run had 16–17 different unchanged files arrive as 200 with empty bodies; each is byte-correct when refetched.
+  - All 7 C6 paths passed every run.
+  - Chad chose: "Hold; send it to GPT as is". A clean 192/192 run is still open.
+- Focused live checks all passed: C6 first use 4 requests, 42,447 B; the seven rows as reviewed; log toggle, readout, Close and reopen; §6 and C5 unchanged; no console errors.
+- Release record §3–§5 completed; REGISTER updated. Cleanup held.
+
 # 13 Dec 2026
 
 ## 13 Dec, 20:11 SAST (clock reading) — **SIGNALS C6 release candidate** (for GPT's final RC review; no merge or deployment)

@@ -1,7 +1,8 @@
-# SIGNALS completion plan: active revision of the remaining work (rev 2.01, 13 Dec 2026)
+# SIGNALS completion plan: active revision of the remaining work (rev 2.02, 14 Dec 2026)
 
 Claude · docs only. **Nothing is built, acquired, contacted, deleted or deployed by this plan.**
 
+- **Rev 2.02** (14 Dec): **C6 released** (merge `bf914a91`, Pages #1428). Live manifest matched; focused checks passed. The pinned verifier is open at 175–176/192 (empty bodies on unchanged files in the hidden pane), held on Chad's choice. Next: GPT's post-merge verification and a clean 192/192 run; then close-out.
 - **Rev 2.01** (13 Dec, C6 RC on Chad's Approve line from `726362a3`): GPT preview PASS filed. Served candidate `12b9297a`, served bytes unchanged. Two historical gates frozen; C4 screenshot restored; REGISTER; manifest 192 paths (+5/~2/−0); pinned verifier. Next: GPT's final RC review, then Chad's production Approve line.
 - **Rev 2.00** (13 Dec, C6 branch preview on Chad's Approve line from `7f74e268`): GPT's spectra recheck (PASS) filed. View built on `signals-c6-build`: reviewed rows exactly, budgets met (first open 42,447 B, module 15,879 B), no audio, §6 and C5 untouched. C7's 0g/0h frozen as historical gates (T1). Next: GPT's preview review; the RC and release only on Chad's own Approve line.
 - **Rev 1.99** (13 Dec, C6 result review; records only): GPT's result review filed unchanged — PASS input integrity, A4, summary consistency; R1 met by copying the two existing full spectra (1,832 points, 0.1904–1.25 mHz, hashes equal) to the private Mac packet; A4 and environment wording corrected. Next: GPT's independent check of all seven rows; preview only on Chad's later go.
