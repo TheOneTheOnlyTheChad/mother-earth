@@ -1,20 +1,22 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MOCKUP · Tides</title><link rel="stylesheet" href="mock.css"></head><body>
-<div class="mockflag">LAYOUT MOCKUP · NON-PRODUCTION · NOT FUNCTIONAL · visuals are screenshots of the released site</div>
+<title>MOCKUP rev 2 · Tides</title><link rel="stylesheet" href="mock.css"></head><body class="">
+<div class="mockflag">LAYOUT MOCKUP rev 2 · NON-PRODUCTION · NOT FUNCTIONAL · each visual is labelled with its provenance</div>
 <header class="top"><div class="brand"><span class="mark" aria-hidden="true"></span><h1>Mother Earth</h1></div>
 <div class="purpose">How the Moon and Sun shape the tides: an idealised model of the mechanism.</div><nav class="tabs" aria-label="Pages"><a href="index.html">Earth now</a><a href="timeline.html">Timeline</a><a href="moon.html">Moon</a><a href="sun.html">Sun</a><a href="tides.html" aria-current=page>Tides</a><a href="animals.html">Animals</a><a href="signals.html">Signals</a></nav><a class="evid" href="sources.html">Sources</a>
-<div class="clock">05:12:40 <small>now · UTC</small></div><div class="menu">Menu</div></header>
+<div class="clock">05:12:40 <small>now · UTC</small></div><a class="phone-src" href="sources.html">Sources</a><div class="menu">Menu</div></header>
 <div class="pagebar"><div><h2>How the Moon and Sun shape the tides</h2><p>The pale blue surface is a model: an ocean covering the whole Earth, land included, pulled only by the Moon and the Sun. Move the Moon and watch the shape change.</p></div></div>
 <div class="banner"><span class="chip model">computed</span> Idealised tide model · Bulges exaggerated · Body sizes and distances not to scale · <b>Not a tide prediction</b> · not measured water</div>
-<main class="ws">
-<aside class="zone choose"><p class="zlabel">Choose · Moon and pull</p>
-<div class="grp"><h3>Moon position</h3><div class="card">0° from the Sun's direction ── slider ──</div><div class="grpinline"><span class="btn">New Moon</span><span class="btn">First quarter</span><span class="btn">Full Moon</span><span class="btn">Last quarter</span></div></div>
-<div class="grp"><h3>Pull shown</h3><div class="grpinline"><div class="radio on"><span class="r"></span>Both</div><div class="radio"><span class="r"></span>Moon only</div><div class="radio"><span class="r"></span>Sun only</div></div></div>
-<div class="grp"><h3>View</h3><div class="grpinline"><span class="btn pri">Play</span><span class="btn">Overhead</span><span class="btn">Angled</span><span class="btn">Reset</span></div></div>
-</aside>
+<main class="ws tides">
 <section class="zone explore"><p class="zlabel">Explore · model scene</p>
-<div class="stage"><img src="img/tides-canvas.png" alt="Tides model scene, released page"></div>
+<div class="stage"><img src="img/tides-canvas.png" alt="Tides model scene"></div>
+<span class="prov">Visual: screenshot of the released Tides scene, local headless render 14 Dec</span>
 <p class="note">Drag the Moon to move it; drag the space around it to look from another side. The Sun's grey half is outside its picture's view, not shadow.</p></section>
+<section class="zone choose"><p class="zlabel">Choose · Moon, pull and view (directly under the scene)</p>
+<div class="card">Moon position: 0° from the Sun's direction ── slider ──</div>
+<div class="ctrlbar"><span class="btn">New Moon</span><span class="btn">First quarter</span><span class="btn">Full Moon</span><span class="btn">Last quarter</span></div>
+<div class="ctrlbar"><div class="radio on"><span class="r"></span>Both</div><div class="radio"><span class="r"></span>Moon only</div><div class="radio"><span class="r"></span>Sun only</div></div>
+<div class="ctrlbar"><span class="btn pri">Play</span><span class="btn">Overhead</span><span class="btn">Angled</span><span class="btn">Reset</span></div>
+</section>
 <aside class="zone inspect"><p class="zlabel">Inspect · cross-section and reading</p>
 <div class="insp"><div class="lab">Moon at 0° · new Moon</div><div class="t">Spring tides</div><span class="v">100%</span><span class="u">of the model's largest high-to-low difference</span>
 <div class="disc">Moon and Sun in line: the two stretches add up …</div><div class="disc">How this works</div><div class="disc">Sources and method</div></div>

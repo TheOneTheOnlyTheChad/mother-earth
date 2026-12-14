@@ -1,5 +1,8 @@
 # Unified Workspace & Usability — proposal, Checkpoint 1 (baseline, inventory, layouts)
 
+> **Correction note, 14 Dec 2026 (after GPT's Checkpoint 1 review, `reviews/2026-12-14-unified-workspace-cp1-review-gpt.md`; this document's body is unchanged).** Superseded for layouts, inventory and lifecycle by `UW-PROPOSAL-CHECKPOINT-2.md`. Corrections: the drift row lists **six** records commits, not five; "887 controls" means 887 **recorded** (643 visible at 1440 px); the claim that "108/108 resolve" was a reference census, not a navigation check — the classified navigation results are in `CLASSIFIED-ROUTES.md`; rev 1 renders moved to `mockups/rev1/` (they are JPEG files).
+
+
 Rev 1 · 14 Dec 2026 · Claude · **docs and labelled non-production mockups only.** Governing spec: `docs/concepts/MOTHER-EARTH-UNIFIED-WORKSPACE-SPEC-REV3-2026-12-14.md` (rev 3; revs 1–2 preserved as historical input). Branch `unified-workspace-proposal`. Nothing here is implemented, built into the site, deployed, acquired or sent. Implementation waits for GPT's proposal review, Chad's design decisions and his separate bounded build go.
 
 **What this checkpoint is for (rev 3 §20 Stage 1):** an early, concrete review of (1) the verified baseline, (2) the capability and meaning inventory with each item's proposed destination, and (3) reviewable layouts for all eight pages at desktop, intermediate and phone widths. **Checkpoint 2** (§9 below) completes the proposal: per-viewer lifecycle/state policies, the dependency and risk map, the time/coverage/cadence/maintenance inventory, measured budgets, implementation order, acceptance tasks, the browser/device matrix and the future-feature convention.

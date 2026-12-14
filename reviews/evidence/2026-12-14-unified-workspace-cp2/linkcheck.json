@@ -1,0 +1,1328 @@
+[
+ {
+  "key": "animals.html#an-panel",
+  "cls": "static-id",
+  "refs": [
+   "animals.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "animals.html#false-killer-whale-hawaii-98364",
+  "cls": "static-id",
+  "refs": [
+   "animals.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "animals.html#journey=",
+  "cls": "template",
+  "refs": [
+   "animals-journey.js"
+  ],
+  "result": "not navigable (template string in script)"
+ },
+ {
+  "key": "animals.html#journey=false-killer-whale-hawaii-98364",
+  "cls": "dynamic-route",
+  "refs": [
+   "animals.html"
+  ],
+  "exists": true,
+  "focusedJourney": "false-killer-whale-hawaii-98364",
+  "anyOn": false
+ },
+ {
+  "key": "animals.html#journey=waved-albatross-galapagos-3275-30662",
+  "cls": "dynamic-route",
+  "refs": [
+   "animals.html"
+  ],
+  "exists": true,
+  "focusedJourney": "waved-albatross-galapagos-3275-30662",
+  "anyOn": false
+ },
+ {
+  "key": "animals.html#journey=white-shark-sa-118845",
+  "cls": "dynamic-route",
+  "refs": [
+   "animals.html"
+  ],
+  "exists": true,
+  "focusedJourney": "white-shark-sa-118845",
+  "anyOn": false
+ },
+ {
+  "key": "animals.html#journey=zebra-botswana-Z3866",
+  "cls": "dynamic-route",
+  "refs": [
+   "animals.html"
+  ],
+  "exists": true,
+  "focusedJourney": "zebra-botswana-Z3866",
+  "anyOn": false
+ },
+ {
+  "key": "animals.html#waved-albatross-galapagos-3275-30662",
+  "cls": "static-id",
+  "refs": [
+   "animals.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 170
+ },
+ {
+  "key": "animals.html#white-shark-sa-118845",
+  "cls": "static-id",
+  "refs": [
+   "animals.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "animals.html#zebra-botswana-Z3866",
+  "cls": "static-id",
+  "refs": [
+   "animals.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": -1
+ },
+ {
+  "key": "moon.html#craft-sources",
+  "cls": "static-id",
+  "refs": [
+   "moon.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "signals.html#calls",
+  "cls": "static-id",
+  "refs": [
+   "signals.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "signals.html#em",
+  "cls": "static-id",
+  "refs": [
+   "signals.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "signals.html#gw",
+  "cls": "static-id",
+  "refs": [
+   "signals.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "signals.html#infrasound",
+  "cls": "static-id",
+  "refs": [
+   "signals.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "signals.html#ionosphere",
+  "cls": "static-id",
+  "refs": [
+   "signals.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "signals.html#magnetic",
+  "cls": "static-id",
+  "refs": [
+   "signals.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "signals.html#radio",
+  "cls": "static-id",
+  "refs": [
+   "signals.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "signals.html#radioastro",
+  "cls": "static-id",
+  "refs": [
+   "signals.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "signals.html#schumann",
+  "cls": "static-id",
+  "refs": [
+   "signals.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "signals.html#seismic",
+  "cls": "static-id",
+  "refs": [
+   "signals.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "signals.html#solar",
+  "cls": "static-id",
+  "refs": [
+   "signals.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "signals.html#sound",
+  "cls": "static-id",
+  "refs": [
+   "signals.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "signals.html#spectral",
+  "cls": "static-id",
+  "refs": [
+   "signals.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "signals.html#swell",
+  "cls": "static-id",
+  "refs": [
+   "signals.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#aircraft",
+  "cls": "static-id",
+  "refs": [
+   "index.html"
+  ],
+  "exists": true,
+  "rendered": false,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#animals",
+  "cls": "static-id",
+  "refs": [
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#arts",
+  "cls": "static-id",
+  "refs": [
+   "index.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#co2",
+  "cls": "script-created-id",
+  "refs": [
+   "index.html"
+  ],
+  "exists": true,
+  "rendered": false,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#comparisons",
+  "cls": "static-id",
+  "refs": [
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#coverage",
+  "cls": "static-id",
+  "refs": [
+   "index.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#dates",
+  "cls": "static-id",
+  "refs": [
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#daynight",
+  "cls": "static-id",
+  "refs": [
+   "index.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#drifters",
+  "cls": "static-id",
+  "refs": [
+   "index.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#dustrgb",
+  "cls": "static-id",
+  "refs": [
+   "index.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#firms",
+  "cls": "script-created-id",
+  "refs": [
+   "index.html"
+  ],
+  "exists": true,
+  "rendered": false,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#forest",
+  "cls": "script-created-id",
+  "refs": [
+   "index.html"
+  ],
+  "exists": true,
+  "rendered": false,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#imagery",
+  "cls": "static-id",
+  "refs": [
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#kept",
+  "cls": "static-id",
+  "refs": [
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#limits",
+  "cls": "static-id",
+  "refs": [
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#measures",
+  "cls": "static-id",
+  "refs": [
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#mooncrater",
+  "cls": "static-id",
+  "refs": [
+   "moon.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#moonglobe",
+  "cls": "static-id",
+  "refs": [
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#moonheight",
+  "cls": "static-id",
+  "refs": [
+   "moon.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#moonlamp",
+  "cls": "static-id",
+  "refs": [
+   "moon.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#moonlend",
+  "cls": "static-id",
+  "refs": [
+   "moon.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#moonlight",
+  "cls": "static-id",
+  "refs": [
+   "moon.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#moonlolapts",
+  "cls": "static-id",
+  "refs": [
+   "moon.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#moonlroc",
+  "cls": "static-id",
+  "refs": [
+   "moon.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#moonminirf",
+  "cls": "static-id",
+  "refs": [
+   "moon.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#moontemp",
+  "cls": "static-id",
+  "refs": [
+   "moon.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#nightlights",
+  "cls": "static-id",
+  "refs": [
+   "index.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#oceanheat",
+  "cls": "static-id",
+  "refs": [
+   "index.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#orbital",
+  "cls": "static-id",
+  "refs": [
+   "index.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#plastic",
+  "cls": "static-id",
+  "refs": [
+   "index.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#report",
+  "cls": "static-id",
+  "refs": [
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#seaice",
+  "cls": "script-created-id",
+  "refs": [
+   "index.html"
+  ],
+  "exists": true,
+  "rendered": false,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#search",
+  "cls": "static-id",
+  "refs": [
+   "index.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#ships",
+  "cls": "script-created-id",
+  "refs": [
+   "index.html"
+  ],
+  "exists": true,
+  "rendered": false,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#signals-animals",
+  "cls": "static-id",
+  "refs": [
+   "signals.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#signals-em",
+  "cls": "static-id",
+  "refs": [
+   "signals.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#signals-em-s2",
+  "cls": "static-id",
+  "refs": [
+   "signals-s2pair.js"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#signals-gw",
+  "cls": "static-id",
+  "refs": [
+   "signals.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#signals-infrasound",
+  "cls": "static-id",
+  "refs": [
+   "signals.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#signals-ionosphere",
+  "cls": "static-id",
+  "refs": [
+   "signals.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#signals-magnetic",
+  "cls": "static-id",
+  "refs": [
+   "signals.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#signals-radio",
+  "cls": "static-id",
+  "refs": [
+   "signals.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#signals-radioastro",
+  "cls": "static-id",
+  "refs": [
+   "signals.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#signals-schumann",
+  "cls": "static-id",
+  "refs": [
+   "signals.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#signals-schumann-longterm",
+  "cls": "static-id",
+  "refs": [
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#signals-seismic",
+  "cls": "static-id",
+  "refs": [
+   "signals.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#signals-solar",
+  "cls": "static-id",
+  "refs": [
+   "signals.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#signals-sound",
+  "cls": "static-id",
+  "refs": [
+   "signals.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#signals-spectral",
+  "cls": "static-id",
+  "refs": [
+   "signals.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#signals-swell",
+  "cls": "static-id",
+  "refs": [
+   "signals.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#signals-swelldir",
+  "cls": "static-id",
+  "refs": [
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#sky",
+  "cls": "static-id",
+  "refs": [
+   "index.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#sky-scene",
+  "cls": "static-id",
+  "refs": [
+   "index.html",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#skycraft",
+  "cls": "static-id",
+  "refs": [
+   "moon.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#soil",
+  "cls": "static-id",
+  "refs": [
+   "index.html",
+   "soil.js",
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#sources",
+  "cls": "static-id",
+  "refs": [
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#sunparkerdata",
+  "cls": "static-id",
+  "refs": [
+   "sun.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#sunreference",
+  "cls": "static-id",
+  "refs": [
+   "sun.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#sunwispr",
+  "cls": "static-id",
+  "refs": [
+   "sun.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#swpc",
+  "cls": "script-created-id",
+  "refs": [
+   "index.html"
+  ],
+  "exists": true,
+  "rendered": false,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#tides",
+  "cls": "static-id",
+  "refs": [
+   "sources.html",
+   "tides.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#tiers",
+  "cls": "static-id",
+  "refs": [
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#usgs",
+  "cls": "script-created-id",
+  "refs": [
+   "index.html"
+  ],
+  "exists": true,
+  "rendered": false,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#wind",
+  "cls": "static-id",
+  "refs": [
+   "index.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "sources.html#windows",
+  "cls": "static-id",
+  "refs": [
+   "sources.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "timeline.html#change-tl-2026-11-R2-1",
+  "cls": "static-id",
+  "refs": [
+   "timeline.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 564
+ },
+ {
+  "key": "timeline.html#change-tl-2026-11-R3-1",
+  "cls": "static-id",
+  "refs": [
+   "timeline.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 308
+ },
+ {
+  "key": "timeline.html#changes",
+  "cls": "static-id",
+  "refs": [
+   "timeline.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 109
+ },
+ {
+  "key": "timeline.html#dated",
+  "cls": "static-id",
+  "refs": [
+   "timeline.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "timeline.html#e-big5-end-cretaceous",
+  "cls": "static-id",
+  "refs": [
+   "timeline.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 113
+ },
+ {
+  "key": "timeline.html#e-big5-end-ordovician",
+  "cls": "static-id",
+  "refs": [
+   "timeline.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 113
+ },
+ {
+  "key": "timeline.html#e-big5-end-permian",
+  "cls": "static-id",
+  "refs": [
+   "timeline.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 113
+ },
+ {
+  "key": "timeline.html#e-big5-end-triassic",
+  "cls": "static-id",
+  "refs": [
+   "timeline.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 113
+ },
+ {
+  "key": "timeline.html#e-big5-frasnian-famennian",
+  "cls": "static-id",
+  "refs": [
+   "timeline.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 113
+ },
+ {
+  "key": "timeline.html#e-pliny-ep-6-16",
+  "cls": "static-id",
+  "refs": [
+   "timeline.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 113
+ },
+ {
+  "key": "timeline.html#e-pliny-ep-6-16-conv",
+  "cls": "static-id",
+  "refs": [
+   "timeline.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 461
+ },
+ {
+  "key": "timeline.html#e-pliny-ep-6-16-debate",
+  "cls": "static-id",
+  "refs": [
+   "timeline.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": false,
+  "top": 984
+ },
+ {
+  "key": "timeline.html#f-dinaledi-chamber",
+  "cls": "static-id",
+  "refs": [
+   "timeline.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 113
+ },
+ {
+  "key": "timeline.html#f-la-ferrassie-bone",
+  "cls": "static-id",
+  "refs": [
+   "timeline.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 113
+ },
+ {
+  "key": "timeline.html#f-omo-1",
+  "cls": "static-id",
+  "refs": [
+   "timeline.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 113
+ },
+ {
+  "key": "timeline.html#f-xiahe-2",
+  "cls": "static-id",
+  "refs": [
+   "timeline.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 113
+ },
+ {
+  "key": "timeline.html#finds",
+  "cls": "static-id",
+  "refs": [
+   "timeline.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ },
+ {
+  "key": "timeline.html#shelf",
+  "cls": "static-id",
+  "refs": [
+   "timeline.html"
+  ],
+  "exists": true,
+  "rendered": true,
+  "hiddenAncestor": null,
+  "inViewport": true,
+  "top": 0
+ }
+]

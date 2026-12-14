@@ -1,0 +1,7985 @@
+[
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "EARTH NOW",
+"href": "index.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "TIMELINE",
+"href": "timeline.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "MOON",
+"href": "moon.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "SUN",
+"href": "sun.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "TIDES",
+"href": "tides.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "ANIMALS",
+"href": "animals.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "SIGNALS",
+"href": "signals.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "menu-btn",
+"label": "MENU",
+"href": "",
+"visible": true,
+"inv": "SH-02"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "World View",
+"href": "index.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "Timeline",
+"href": "timeline.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "Moon",
+"href": "moon.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "Sun",
+"href": "sun.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "Tides",
+"href": "tides.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "Animals",
+"href": "animals.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "Signals",
+"href": "signals.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "Sources & Details",
+"href": "sources.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "layers-btn",
+"label": "Layers \u00b7 none on",
+"href": "",
+"visible": true,
+"inv": "EN-02"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "layers-open-hint",
+"label": "Layers",
+"href": "",
+"visible": true,
+"inv": "EN-02"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "zoom-a",
+"label": "Earth",
+"href": "",
+"visible": false,
+"inv": "EN-11"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "zoom-b",
+"label": "+ Moon",
+"href": "",
+"visible": false,
+"inv": "EN-11"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "zoom-c",
+"label": "+ Sun",
+"href": "",
+"visible": false,
+"inv": "EN-11"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "zoom-reframe",
+"label": "Re-frame",
+"href": "",
+"visible": false,
+"inv": "EN-11"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "zoom-in",
+"label": "Zoom in, toward Earth",
+"href": "",
+"visible": false,
+"inv": "EN-11"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "zoom-out",
+"label": "Zoom out, toward the Moon and Sun",
+"href": "",
+"visible": false,
+"inv": "EN-11"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "zoom-moon",
+"label": "Explore the Moon",
+"href": "moon.html",
+"visible": false,
+"inv": "SH-01"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "zoom-sun",
+"label": "Explore the Sun",
+"href": "sun.html",
+"visible": false,
+"inv": "SH-01"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "zoom-back",
+"label": "Back to Earth",
+"href": "",
+"visible": false,
+"inv": "EN-11"
+},
+{
+"page": "index.html",
+"tag": "summary",
+"id": "",
+"label": "How this is drawn",
+"href": "",
+"visible": false,
+"inv": "EN-11"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "Full details on Sources & Details \u2192",
+"href": "sources.html#sky-scene",
+"visible": false,
+"inv": "EN-16"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "key-btn",
+"label": "Key \u00b7 0 layers",
+"href": "",
+"visible": false,
+"inv": "EN-08"
+},
+{
+"page": "index.html",
+"tag": "summary",
+"id": "",
+"label": "Dated samples \u00b7 2011\u20132024",
+"href": "",
+"visible": false,
+"inv": "EN-08"
+},
+{
+"page": "index.html",
+"tag": "summary",
+"id": "",
+"label": "Cell outlines \u2014 coverage key",
+"href": "",
+"visible": true,
+"inv": "EN-08"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "sources.html#coverage",
+"visible": true,
+"inv": "EN-16"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "USGS",
+"href": "https://earthquake.usgs.gov/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "NASA FIRMS",
+"href": "https://firms.modaps.eosdis.nasa.gov/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "NOAA SWPC",
+"href": "https://www.swpc.noaa.gov/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "NOAA GML",
+"href": "https://gml.noaa.gov/ccgg/trends/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "NSIDC",
+"href": "https://nsidc.org/data/g02135",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "aisstream.io",
+"href": "https://aisstream.io/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "Space-Track.org",
+"href": "https://www.space-track.org/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "NOAA OSMC",
+"href": "https://osmc.noaa.gov/erddap/tabledap/OSMC_flattened.html",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "Global Nature Watch",
+"href": "https://www.globalforestwatch.org/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "Resource Watch",
+"href": "https://resourcewatch.org/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "NASA GIBS",
+"href": "https://earthdata.nasa.gov/gibs",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "The Metropolitan Museum of Art Open Access",
+"href": "https://github.com/metmuseum/openaccess",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "NASA/JPL Horizons",
+"href": "https://ssd.jpl.nasa.gov/horizons/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "EUMETSAT",
+"href": "https://user.eumetsat.int/catalogue/EO:EUM:DAT:0869",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "NOAA Coral Reef Watch",
+"href": "https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta_clim19912020.php",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "NOAA / NESDIS Center for Satellite Applications and Research",
+"href": "https://www.star.nesdis.noaa.gov/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "LANCE",
+"href": "https://earthdata.nasa.gov/lance",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "Sources & Details \u2192",
+"href": "sources.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "insp-x",
+"label": "Close",
+"href": "",
+"visible": false,
+"inv": "EN-09"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "sheet-btn",
+"label": "Readings \u25be",
+"href": "",
+"visible": false,
+"inv": "EN-15"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "tgl-usgs",
+"label": "Earthquakes \u2014 show on the globe",
+"href": "",
+"visible": true,
+"inv": "EN-03"
+},
+{
+"page": "index.html",
+"tag": "summary",
+"id": "",
+"label": "Details",
+"href": "",
+"visible": true,
+"inv": "EN-04"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "sources.html#usgs",
+"visible": true,
+"inv": "EN-16"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "tgl-firms",
+"label": "Fire detections \u2014 show on the globe",
+"href": "",
+"visible": true,
+"inv": "EN-03"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "details",
+"href": "sources.html#firms",
+"visible": true,
+"inv": "EN-16"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "tgl-ships",
+"label": "Ships \u2014 show on the globe",
+"href": "",
+"visible": true,
+"inv": "EN-03"
+},
+{
+"page": "index.html",
+"tag": "summary",
+"id": "",
+"label": "Details",
+"href": "",
+"visible": true,
+"inv": "EN-04"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "sources.html#ships",
+"visible": true,
+"inv": "EN-16"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "tgl-forest",
+"label": "Forest disturbance \u2014 show on the globe",
+"href": "",
+"visible": true,
+"inv": "EN-03"
+},
+{
+"page": "index.html",
+"tag": "summary",
+"id": "",
+"label": "Details",
+"href": "",
+"visible": true,
+"inv": "EN-04"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "sources.html#forest",
+"visible": true,
+"inv": "EN-16"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "details",
+"href": "sources.html#aircraft",
+"visible": true,
+"inv": "EN-16"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "exp-btn",
+"label": "EXPLORE \u25b8",
+"href": "",
+"visible": true,
+"inv": "EN-10"
+},
+{
+"page": "index.html",
+"tag": "input",
+"id": "search-q",
+"label": "",
+"href": "",
+"visible": false,
+"inv": "EN-10"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "",
+"label": "Search",
+"href": "",
+"visible": false,
+"inv": "EN-10"
+},
+{
+"page": "index.html",
+"tag": "summary",
+"id": "",
+"label": "Search scope & limitations",
+"href": "",
+"visible": false,
+"inv": "EN-10"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "Full rules on Sources & Details \u2192",
+"href": "sources.html#search",
+"visible": false,
+"inv": "EN-16"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "find-usgs",
+"label": "Highest magnitude in this feed",
+"href": "",
+"visible": false,
+"inv": "EN-10"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "find-firms",
+"label": "Highest FRP in this snapshot",
+"href": "",
+"visible": false,
+"inv": "EN-10"
+},
+{
+"page": "index.html",
+"tag": "summary",
+"id": "",
+"label": "Details",
+"href": "",
+"visible": true,
+"inv": "EN-04"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "sources.html#swpc",
+"visible": true,
+"inv": "EN-16"
+},
+{
+"page": "index.html",
+"tag": "summary",
+"id": "",
+"label": "Details",
+"href": "",
+"visible": true,
+"inv": "EN-04"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "sources.html#co2",
+"visible": true,
+"inv": "EN-16"
+},
+{
+"page": "index.html",
+"tag": "summary",
+"id": "",
+"label": "Details",
+"href": "",
+"visible": true,
+"inv": "EN-04"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "sources.html#seaice",
+"visible": true,
+"inv": "EN-16"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "tgl-drifters",
+"label": "Drifting buoys \u2014 show on the globe",
+"href": "",
+"visible": true,
+"inv": "EN-05"
+},
+{
+"page": "index.html",
+"tag": "summary",
+"id": "",
+"label": "Details",
+"href": "",
+"visible": true,
+"inv": "EN-04"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "sources.html#drifters",
+"visible": true,
+"inv": "EN-16"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "tgl-plastic",
+"label": "Microplastic samples \u2014 show on the globe",
+"href": "",
+"visible": true,
+"inv": "EN-05"
+},
+{
+"page": "index.html",
+"tag": "summary",
+"id": "",
+"label": "Details",
+"href": "",
+"visible": true,
+"inv": "EN-04"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "sources.html#plastic",
+"visible": true,
+"inv": "EN-16"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "tgl-soil",
+"label": "Organic-soil emissions (modelled) \u2014 2021\u20132024 average",
+"href": "",
+"visible": true,
+"inv": "EN-05"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "",
+"label": "Drained",
+"href": "",
+"visible": true,
+"inv": "EN-05"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "",
+"label": "Burned",
+"href": "",
+"visible": true,
+"inv": "EN-05"
+},
+{
+"page": "index.html",
+"tag": "summary",
+"id": "",
+"label": "What this is and is not",
+"href": "",
+"visible": true,
+"inv": "EN-04"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "sources.html#soil",
+"visible": true,
+"inv": "EN-16"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "tgl-night",
+"label": "Day/night now \u2014 computed",
+"href": "",
+"visible": true,
+"inv": "EN-05"
+},
+{
+"page": "index.html",
+"tag": "summary",
+"id": "",
+"label": "What this is and is not",
+"href": "",
+"visible": true,
+"inv": "EN-04"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "sources.html#daynight",
+"visible": true,
+"inv": "EN-16"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "tgl-oh",
+"label": "Ocean heat \u2014 9 Nov 2026 snapshot",
+"href": "",
+"visible": true,
+"inv": "EN-05"
+},
+{
+"page": "index.html",
+"tag": "summary",
+"id": "",
+"label": "What this is and is not",
+"href": "",
+"visible": true,
+"inv": "EN-04"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "sources.html#oceanheat",
+"visible": true,
+"inv": "EN-16"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "tgl-dustrgb",
+"label": "Dust RGB \u2014 latest frame",
+"href": "",
+"visible": true,
+"inv": "EN-05"
+},
+{
+"page": "index.html",
+"tag": "summary",
+"id": "",
+"label": "What this is and is not",
+"href": "",
+"visible": true,
+"inv": "EN-04"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "sources.html#dustrgb",
+"visible": true,
+"inv": "EN-16"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "tgl-wind",
+"label": "Wind \u2014 newest model field",
+"href": "",
+"visible": true,
+"inv": "EN-05"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "",
+"label": "Near ground",
+"href": "",
+"visible": true,
+"inv": "EN-05"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "",
+"label": "Jet-stream height",
+"href": "",
+"visible": true,
+"inv": "EN-05"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "",
+"label": "Stratosphere",
+"href": "",
+"visible": true,
+"inv": "EN-05"
+},
+{
+"page": "index.html",
+"tag": "input",
+"id": "wind-lat",
+"label": "Latitude, degrees north",
+"href": "",
+"visible": false,
+"inv": "EN-05"
+},
+{
+"page": "index.html",
+"tag": "input",
+"id": "wind-lng",
+"label": "Longitude, degrees east",
+"href": "",
+"visible": false,
+"inv": "EN-05"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "wind-go",
+"label": "Read",
+"href": "",
+"visible": false,
+"inv": "EN-05"
+},
+{
+"page": "index.html",
+"tag": "summary",
+"id": "",
+"label": "What this is and is not",
+"href": "",
+"visible": true,
+"inv": "EN-04"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "sources.html#wind",
+"visible": true,
+"inv": "EN-16"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "tgl-air",
+"label": "Aircraft \u2014 newest count per area",
+"href": "",
+"visible": true,
+"inv": "EN-05"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "tgl-airdots",
+"label": "Aircraft \u2014 positions in the newest snapshot",
+"href": "",
+"visible": true,
+"inv": "EN-05"
+},
+{
+"page": "index.html",
+"tag": "summary",
+"id": "",
+"label": "What this shows and does not show",
+"href": "",
+"visible": true,
+"inv": "EN-04"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "https://opensky-network.org",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "sources.html#aircraft",
+"visible": true,
+"inv": "EN-16"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "tgl-nl",
+"label": "Night lights \u2014 newest complete night",
+"href": "",
+"visible": true,
+"inv": "EN-05"
+},
+{
+"page": "index.html",
+"tag": "summary",
+"id": "",
+"label": "What this is and is not",
+"href": "",
+"visible": true,
+"inv": "EN-04"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "sources.html#nightlights",
+"visible": true,
+"inv": "EN-16"
+},
+{
+"page": "index.html",
+"tag": "summary",
+"id": "",
+"label": "Compare two nights for one place",
+"href": "",
+"visible": true,
+"inv": "EN-04"
+},
+{
+"page": "index.html",
+"tag": "input",
+"id": "nl-lat",
+"label": "0.00",
+"href": "",
+"visible": true,
+"inv": "EN-05"
+},
+{
+"page": "index.html",
+"tag": "input",
+"id": "nl-lng",
+"label": "0.00",
+"href": "",
+"visible": true,
+"inv": "EN-05"
+},
+{
+"page": "index.html",
+"tag": "select",
+"id": "nl-span",
+"label": "0.5",
+"href": "",
+"visible": true,
+"inv": "EN-05"
+},
+{
+"page": "index.html",
+"tag": "input",
+"id": "nl-a",
+"label": "2026-11-13",
+"href": "",
+"visible": true,
+"inv": "EN-05"
+},
+{
+"page": "index.html",
+"tag": "input",
+"id": "nl-b",
+"label": "2026-12-13",
+"href": "",
+"visible": true,
+"inv": "EN-05"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "nl-here",
+"label": "",
+"href": "",
+"visible": true,
+"inv": "EN-05"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "nl-go",
+"label": "",
+"href": "",
+"visible": true,
+"inv": "EN-05"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "",
+"label": "PAYLOADS",
+"href": "",
+"visible": true,
+"inv": "EN-05"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "",
+"label": "ROCKET BODIES",
+"href": "",
+"visible": true,
+"inv": "EN-05"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "",
+"label": "DEBRIS",
+"href": "",
+"visible": true,
+"inv": "EN-05"
+},
+{
+"page": "index.html",
+"tag": "summary",
+"id": "",
+"label": "What this is and is not",
+"href": "",
+"visible": true,
+"inv": "EN-04"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "sources.html#orbital",
+"visible": true,
+"inv": "EN-16"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "tgl-sky",
+"label": "Show the two clocks",
+"href": "",
+"visible": true,
+"inv": "EN-12"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "sky-tab-now",
+"label": "Now",
+"href": "",
+"visible": false,
+"inv": "EN-12"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "sky-tab-deep",
+"label": "Deep Time",
+"href": "",
+"visible": false,
+"inv": "EN-12"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "tgl-zoom",
+"label": "Zoom out to the Moon and Sun",
+"href": "",
+"visible": false,
+"inv": "EN-12"
+},
+{
+"page": "index.html",
+"tag": "summary",
+"id": "",
+"label": "Details",
+"href": "",
+"visible": false,
+"inv": "EN-04"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "Full details on Sources & Details \u2192",
+"href": "sources.html#sky",
+"visible": false,
+"inv": "EN-16"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "Sources and how each figure was traced \u2192",
+"href": "sources.html#sky",
+"visible": false,
+"inv": "EN-16"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "tgl-arts",
+"label": "Show the list by present-day country",
+"href": "",
+"visible": true,
+"inv": "EN-05"
+},
+{
+"page": "index.html",
+"tag": "summary",
+"id": "",
+"label": "What this is and is not",
+"href": "",
+"visible": true,
+"inv": "EN-04"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "sources.html#arts",
+"visible": true,
+"inv": "EN-16"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "USGS",
+"href": "https://earthquake.usgs.gov/",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "NASA FIRMS",
+"href": "https://firms.modaps.eosdis.nasa.gov/",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "NOAA SWPC",
+"href": "https://www.swpc.noaa.gov/",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "NOAA GML",
+"href": "https://gml.noaa.gov/ccgg/trends/",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "NSIDC",
+"href": "https://nsidc.org/data/g02135",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "aisstream.io",
+"href": "https://aisstream.io/",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "Space-Track.org",
+"href": "https://www.space-track.org/",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "NOAA OSMC",
+"href": "https://osmc.noaa.gov/erddap/tabledap/OSMC_flattened.html",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "Global Nature Watch",
+"href": "https://www.globalforestwatch.org/",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "Resource Watch",
+"href": "https://resourcewatch.org/",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "NASA GIBS",
+"href": "https://earthdata.nasa.gov/gibs",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "The Metropolitan Museum of Art Open Access",
+"href": "https://github.com/metmuseum/openaccess",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "NASA/JPL Horizons",
+"href": "https://ssd.jpl.nasa.gov/horizons/",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "EUMETSAT",
+"href": "https://user.eumetsat.int/catalogue/EO:EUM:DAT:0869",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "NOAA Coral Reef Watch",
+"href": "https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta_clim19912020.php",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "NOAA / NESDIS Center for Satellite Applications and Research",
+"href": "https://www.star.nesdis.noaa.gov/",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "LANCE",
+"href": "https://earthdata.nasa.gov/lance",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "index.html",
+"tag": "a",
+"id": "",
+"label": "Sources & Details \u2192",
+"href": "sources.html",
+"visible": false,
+"inv": "SH-01"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "layers-close",
+"label": "Close",
+"href": "",
+"visible": false,
+"inv": "EN-02"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "",
+"label": "Earthquakes",
+"href": "",
+"visible": false,
+"inv": "EN-02"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "",
+"label": "Fire detections",
+"href": "",
+"visible": false,
+"inv": "EN-02"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "",
+"label": "Ships",
+"href": "",
+"visible": false,
+"inv": "EN-02"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "",
+"label": "Forest disturbance",
+"href": "",
+"visible": false,
+"inv": "EN-02"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "",
+"label": "Drifting buoys",
+"href": "",
+"visible": false,
+"inv": "EN-02"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "",
+"label": "Microplastic samples \u2014 dated",
+"href": "",
+"visible": false,
+"inv": "EN-02"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "",
+"label": "Aircraft \u2014 count per area",
+"href": "",
+"visible": false,
+"inv": "EN-02"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "",
+"label": "Aircraft \u2014 positions",
+"href": "",
+"visible": false,
+"inv": "EN-02"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "",
+"label": "Night lights",
+"href": "",
+"visible": false,
+"inv": "EN-02"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "",
+"label": "Dust RGB imagery",
+"href": "",
+"visible": false,
+"inv": "EN-02"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "",
+"label": "Ocean heat",
+"href": "",
+"visible": false,
+"inv": "EN-02"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "",
+"label": "Wind by height",
+"href": "",
+"visible": false,
+"inv": "EN-02"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "",
+"label": "Organic-soil emissions (modelled)",
+"href": "",
+"visible": false,
+"inv": "EN-02"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "",
+"label": "Day/night",
+"href": "",
+"visible": false,
+"inv": "EN-02"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "",
+"label": "Orbital objects \u2014 payloads",
+"href": "",
+"visible": false,
+"inv": "EN-02"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "",
+"label": "Orbital objects \u2014 rocket bodies",
+"href": "",
+"visible": false,
+"inv": "EN-02"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "",
+"label": "Orbital objects \u2014 debris",
+"href": "",
+"visible": false,
+"inv": "EN-02"
+},
+{
+"page": "index.html",
+"tag": "button",
+"id": "layers-off",
+"label": "Switch everything off",
+"href": "",
+"visible": false,
+"inv": "EN-02"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "EARTH NOW",
+"href": "index.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "TIMELINE",
+"href": "timeline.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "MOON",
+"href": "moon.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "SUN",
+"href": "sun.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "TIDES",
+"href": "tides.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "ANIMALS",
+"href": "animals.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "SIGNALS",
+"href": "signals.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "timeline.html",
+"tag": "button",
+"id": "menu-btn",
+"label": "MENU",
+"href": "",
+"visible": true,
+"inv": "SH-02"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "World View",
+"href": "index.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "Timeline",
+"href": "timeline.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "Moon",
+"href": "moon.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "Sun",
+"href": "sun.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "Tides",
+"href": "tides.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "Animals",
+"href": "animals.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "Signals",
+"href": "signals.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "Sources & Details",
+"href": "sources.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "tl-changes-link",
+"label": "What changed",
+"href": "#changes",
+"visible": true,
+"inv": "TL-07"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "ICS chart \u2197 (opens in a new tab)",
+"href": "https://stratigraphy.org/chart/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "CC BY 4.0 \u2197 (opens in a new tab)",
+"href": "https://creativecommons.org/licenses/by/4.0/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "Dated entries (5)",
+"href": "#dated",
+"visible": true,
+"inv": "TL-04"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "Dated finds (4)",
+"href": "#finds",
+"visible": true,
+"inv": "TL-04"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "Dates without a year (1)",
+"href": "#shelf",
+"visible": true,
+"inv": "TL-04"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "End-Ordovician mass extinction",
+"href": "#e-big5-end-ordovician",
+"visible": true,
+"inv": "TL-04"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "Frasnian\u2013Famennian extinction (Late Devonian)",
+"href": "#e-big5-frasnian-famennian",
+"visible": true,
+"inv": "TL-04"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "End-Permian mass extinction",
+"href": "#e-big5-end-permian",
+"visible": true,
+"inv": "TL-04"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "End-Triassic mass extinction",
+"href": "#e-big5-end-triassic",
+"visible": true,
+"inv": "TL-04"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "End-Cretaceous mass extinction",
+"href": "#e-big5-end-cretaceous",
+"visible": true,
+"inv": "TL-04"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "Dinaledi Chamber fossils, Rising Star Cave, South Africa",
+"href": "#f-dinaledi-chamber",
+"visible": true,
+"inv": "TL-04"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "Omo I, Omo-Kibish Formation, Ethiopia",
+"href": "#f-omo-1",
+"visible": true,
+"inv": "TL-04"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "Xiahe 2 rib, Baishiya Karst Cave, Tibetan Plateau",
+"href": "#f-xiahe-2",
+"visible": true,
+"inv": "TL-04"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "Bone fragment from the La Ferrassie 8 burial context, La Fer",
+"href": "#f-la-ferrassie-bone",
+"visible": true,
+"inv": "TL-04"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "Cloud reported over the Bay of Naples, noticed at Misenum",
+"href": "#e-pliny-ep-6-16",
+"visible": true,
+"inv": "TL-04"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "24 August (Julian): how we converted",
+"href": "#e-pliny-ep-6-16-conv",
+"visible": true,
+"inv": "TL-06"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "Date note, withdrawn abstract: see the scholarly note",
+"href": "#e-pliny-ep-6-16-debate",
+"visible": true,
+"inv": "TL-06"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "Read the passage at The Latin Library \u2197 (opens in a new tab)",
+"href": "https://www.thelatinlibrary.com/pliny.ep6.html",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "button",
+"id": "",
+"label": "How we converted",
+"href": "",
+"visible": false,
+"inv": "TL-06"
+},
+{
+"page": "timeline.html",
+"tag": "button",
+"id": "",
+"label": "Scholarly note on the date (separate, attributed)",
+"href": "",
+"visible": false,
+"inv": "TL-06"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.5194/egusphere-egu21-16222 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.5194/egusphere-egu21-16222",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1093/nsr/nwad319 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1093/nsr/nwad319",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1093/nsr/nwad319 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1093/nsr/nwad319",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1038/s41598-018-27847-7 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1038/s41598-018-27847-7",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1038/s41598-018-27847-7 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1038/s41598-018-27847-7",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1038/s41598-018-27847-7 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1038/s41598-018-27847-7",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1038/s41467-017-00083-9 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1038/s41467-017-00083-9",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1126/sciadv.abb6704 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1126/sciadv.abb6704",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "e-big5-end-triassic-chg-tl-2026-11-R2-1",
+"label": "wording clarified",
+"href": "#change-tl-2026-11-R2-1",
+"visible": false,
+"inv": "TL-07"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "Image: NASA/JPL (PIA03379) \u2197 (opens in a new tab)",
+"href": "https://science.nasa.gov/photojournal/shaded-relief-with-height-as-color-yucatan-peninsula-mexico/",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "used under NASA's Images and Media Usage Guidelines \u2197 (opens",
+"href": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "summary",
+"id": "",
+"label": "Sources for these sentences",
+"href": "",
+"visible": false,
+"inv": "TL-08"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1126/sciadv.ado5478 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1126/sciadv.ado5478",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1017/ext.2023.13 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1017/ext.2023.13",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1126/science.1177265 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1126/science.1177265",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "record \u2197 (opens in a new tab)",
+"href": "https://photojournal.jpl.nasa.gov/catalog/PIA01723",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "record \u2197 (opens in a new tab)",
+"href": "https://science.nasa.gov/photojournal/shaded-relief-with-height-as-color-yucatan-peninsula-mexico/",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1126/science.1230492 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1126/science.1230492",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1126/sciadv.ado5478 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1126/sciadv.ado5478",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1017/ext.2023.13 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1017/ext.2023.13",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1126/sciadv.ado5478 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1126/sciadv.ado5478",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1017/ext.2023.13 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1017/ext.2023.13",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1126/science.1177265 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1126/science.1177265",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1126/science.aay5055 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1126/science.aay5055",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1126/sciadv.ado5478 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1126/sciadv.ado5478",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1126/science.aay5055 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1126/science.aay5055",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1126/science.aau2422 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1126/science.aau2422",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1126/science.aau2422 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1126/science.aau2422",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1126/sciadv.ado5478 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1126/sciadv.ado5478",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1126/sciadv.ado5478 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1126/sciadv.ado5478",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "e-big5-end-cretaceous-chg-tl-2026-11-R3-1",
+"label": "account and image added",
+"href": "#change-tl-2026-11-R3-1",
+"visible": false,
+"inv": "TL-07"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.7554/eLife.24231 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.7554/eLife.24231",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.7554/eLife.24231 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.7554/eLife.24231",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.7554/eLife.24231 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.7554/eLife.24231",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1038/s41586-021-04275-8 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1038/s41586-021-04275-8",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1038/s41586-021-04275-8 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1038/s41586-021-04275-8",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1038/s41586-021-04275-8 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1038/s41586-021-04275-8",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1038/s41586-024-07612-9 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1038/s41586-024-07612-9",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1038/s41586-024-07612-9 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1038/s41586-024-07612-9",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1038/s41586-024-07612-9 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1038/s41586-024-07612-9",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1038/s41586-024-07612-9 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1038/s41586-024-07612-9",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1038/s41598-020-77611-z \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1038/s41598-020-77611-z",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1038/s41598-020-77611-z \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1038/s41598-020-77611-z",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.1038/s41598-020-77611-z \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.1038/s41598-020-77611-z",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "",
+"label": "doi 10.48738/2023.iss1.811 \u2197 (opens in a new tab)",
+"href": "https://doi.org/10.48738/2023.iss1.811",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "change-tl-2026-11-R3-1-open",
+"label": "Open the entry",
+"href": "#e-big5-end-cretaceous",
+"visible": true,
+"inv": "TL-04"
+},
+{
+"page": "timeline.html",
+"tag": "a",
+"id": "change-tl-2026-11-R2-1-open",
+"label": "Open the entry",
+"href": "#e-big5-end-triassic",
+"visible": true,
+"inv": "TL-04"
+},
+{
+"page": "timeline.html",
+"tag": "button",
+"id": "d-handle",
+"label": "Close",
+"href": "",
+"visible": false,
+"inv": "TL-01"
+},
+{
+"page": "timeline.html",
+"tag": "button",
+"id": "d-close",
+"label": "Close",
+"href": "",
+"visible": false,
+"inv": "TL-03"
+},
+{
+"page": "timeline.html",
+"tag": "button",
+"id": "d-older",
+"label": "Older plotted entry on this view",
+"href": "",
+"visible": false,
+"inv": "TL-01"
+},
+{
+"page": "timeline.html",
+"tag": "button",
+"id": "d-newer",
+"label": "Newer plotted entry on this view",
+"href": "",
+"visible": false,
+"inv": "TL-01"
+},
+{
+"page": "timeline.html",
+"tag": "button",
+"id": "d-wide",
+"label": "Look in the whole timeline",
+"href": "",
+"visible": false,
+"inv": "TL-01"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "EARTH NOW",
+"href": "index.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "TIMELINE",
+"href": "timeline.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "MOON",
+"href": "moon.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "SUN",
+"href": "sun.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "TIDES",
+"href": "tides.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "ANIMALS",
+"href": "animals.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "SIGNALS",
+"href": "signals.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "menu-btn",
+"label": "MENU",
+"href": "",
+"visible": true,
+"inv": "SH-02"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "World View",
+"href": "index.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "Timeline",
+"href": "timeline.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "Moon",
+"href": "moon.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "Sun",
+"href": "sun.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "Tides",
+"href": "tides.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "Animals",
+"href": "animals.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "Signals",
+"href": "signals.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "Sources & Details",
+"href": "sources.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "craft-back",
+"label": "Back to Earth",
+"href": "index.html",
+"visible": true,
+"inv": "MO-09"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-near",
+"label": "Near side",
+"href": "",
+"visible": true,
+"inv": "MO-01"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-far",
+"label": "Far side",
+"href": "",
+"visible": true,
+"inv": "MO-01"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-west",
+"label": "Turn the view 15 degrees west",
+"href": "",
+"visible": true,
+"inv": "MO-01"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-east",
+"label": "Turn the view 15 degrees east",
+"href": "",
+"visible": true,
+"inv": "MO-01"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-north",
+"label": "Turn the view 15 degrees north",
+"href": "",
+"visible": true,
+"inv": "MO-01"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-south",
+"label": "Turn the view 15 degrees south",
+"href": "",
+"visible": true,
+"inv": "MO-01"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-zin",
+"label": "Zoom in on the Moon",
+"href": "",
+"visible": true,
+"inv": "MO-01"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-zout",
+"label": "Zoom out",
+"href": "",
+"visible": true,
+"inv": "MO-01"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-lro",
+"label": "Show LRO\u2019s dated path",
+"href": "",
+"visible": true,
+"inv": "MO-03b"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-lit",
+"label": "Lit as now",
+"href": "",
+"visible": true,
+"inv": "MO-03"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-earth",
+"label": "As seen from Earth now",
+"href": "",
+"visible": false,
+"inv": "MO-03"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-height",
+"label": "Show height (LOLA)",
+"href": "",
+"visible": true,
+"inv": "MO-02"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-height-centre",
+"label": "Read height at centre",
+"href": "",
+"visible": false,
+"inv": "MO-04"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-temp",
+"label": "Show temperature (Diviner)",
+"href": "",
+"visible": true,
+"inv": "MO-02"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-temp-centre",
+"label": "Read temperature at centre",
+"href": "",
+"visible": false,
+"inv": "MO-04"
+},
+{
+"page": "moon.html",
+"tag": "input",
+"id": "",
+"label": "noon",
+"href": "",
+"visible": true,
+"inv": "MO-02"
+},
+{
+"page": "moon.html",
+"tag": "input",
+"id": "",
+"label": "midnight",
+"href": "",
+"visible": true,
+"inv": "MO-02"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-lend",
+"label": "Show south-polar neutron record (LEND)",
+"href": "",
+"visible": true,
+"inv": "MO-02"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-lend-pole",
+"label": "Turn to the south pole",
+"href": "",
+"visible": false,
+"inv": "MO-02"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-lend-centre",
+"label": "Read neutron record at centre",
+"href": "",
+"visible": false,
+"inv": "MO-04"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-lamp",
+"label": "Show south-polar far-UV albedo (LAMP)",
+"href": "",
+"visible": true,
+"inv": "MO-02"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-lamp-pole",
+"label": "Turn to the south pole",
+"href": "",
+"visible": false,
+"inv": "MO-02"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-lamp-centre",
+"label": "Read far-UV albedo at centre",
+"href": "",
+"visible": false,
+"inv": "MO-04"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-minirf",
+"label": "Show south-polar radar CPR (Mini-RF)",
+"href": "",
+"visible": true,
+"inv": "MO-02"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-minirf-pole",
+"label": "Turn to the south pole",
+"href": "",
+"visible": false,
+"inv": "MO-02"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-minirf-centre",
+"label": "Read radar CPR at centre",
+"href": "",
+"visible": false,
+"inv": "MO-04"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "Sources",
+"href": "#craft-sources",
+"visible": false,
+"inv": "MO-08"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "Sources",
+"href": "#craft-sources",
+"visible": false,
+"inv": "MO-08"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "Sources",
+"href": "#craft-sources",
+"visible": false,
+"inv": "MO-08"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "Details",
+"href": "sources.html#moonlamp",
+"visible": false,
+"inv": "MO-08"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "Sources",
+"href": "#craft-sources",
+"visible": false,
+"inv": "MO-08"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "Details",
+"href": "sources.html#moonminirf",
+"visible": false,
+"inv": "MO-08"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-lroc",
+"label": "Show a detailed site: Apollo 11 (LROC)",
+"href": "",
+"visible": true,
+"inv": "MO-03c"
+},
+{
+"page": "moon.html",
+"tag": "input",
+"id": "",
+"label": "area",
+"href": "",
+"visible": false,
+"inv": "MO-03c"
+},
+{
+"page": "moon.html",
+"tag": "input",
+"id": "",
+"label": "site",
+"href": "",
+"visible": false,
+"inv": "MO-03c"
+},
+{
+"page": "moon.html",
+"tag": "input",
+"id": "mg-lroc-ptr",
+"label": "on",
+"href": "",
+"visible": false,
+"inv": "MO-03c"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-lroc-retry",
+"label": "Retry",
+"href": "",
+"visible": false,
+"inv": "MO-03c"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "Details",
+"href": "sources.html#moonlroc",
+"visible": false,
+"inv": "MO-08"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-pts",
+"label": "Show one pass of laser returns (LOLA, 4 Aug 2013)",
+"href": "",
+"visible": true,
+"inv": "MO-03d"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-pts-prev",
+"label": "\u25c0 Previous frame",
+"href": "",
+"visible": false,
+"inv": "MO-03d"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-pts-next",
+"label": "Next frame \u25b6",
+"href": "",
+"visible": false,
+"inv": "MO-03d"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-pts-ret",
+"label": "Next return in this frame",
+"href": "",
+"visible": false,
+"inv": "MO-03d"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-pts-centre",
+"label": "Read laser return nearest the centre",
+"href": "",
+"visible": false,
+"inv": "MO-03d"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "mg-pts-turn",
+"label": "Turn to the 2013 pass",
+"href": "",
+"visible": false,
+"inv": "MO-03d"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "Sources",
+"href": "#craft-sources",
+"visible": false,
+"inv": "MO-08"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "Details",
+"href": "sources.html#moonlolapts",
+"visible": false,
+"inv": "MO-08"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "craft-prev",
+"label": "Earlier sample",
+"href": "",
+"visible": false,
+"inv": "MO-06"
+},
+{
+"page": "moon.html",
+"tag": "input",
+"id": "craft-range",
+"label": "Time of the position shown",
+"href": "",
+"visible": false,
+"inv": "MO-06"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "craft-next",
+"label": "Later sample",
+"href": "",
+"visible": false,
+"inv": "MO-06"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "cr-toggle",
+"label": "Show CRaTER\u2019s event counts (dated record)",
+"href": "",
+"visible": true,
+"inv": "MO-07"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "cr-retry",
+"label": "Retry",
+"href": "",
+"visible": false,
+"inv": "MO-07"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "10.17189/2c1t-ph72",
+"href": "https://doi.org/10.17189/2c1t-ph72",
+"visible": false,
+"inv": "SH-05"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "Details",
+"href": "sources.html#mooncrater",
+"visible": false,
+"inv": "MO-08"
+},
+{
+"page": "moon.html",
+"tag": "summary",
+"id": "",
+"label": "All 145 groups as a table",
+"href": "",
+"visible": false,
+"inv": "MO-07"
+},
+{
+"page": "moon.html",
+"tag": "button",
+"id": "craft-mission-0",
+"label": "Lunar Reconnaissance Orbiter",
+"href": "",
+"visible": true,
+"inv": "MO-06"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "Archive at NAIF",
+"href": "https://naif.jpl.nasa.gov/pub/naif/pds/data/lro-l-spice-6-v1.0/lrosp_1000/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "Details",
+"href": "sources.html#skycraft",
+"visible": true,
+"inv": "MO-08"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "Details",
+"href": "sources.html#moonlight",
+"visible": true,
+"inv": "MO-08"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "10.17189/tnyt-7007",
+"href": "https://doi.org/10.17189/tnyt-7007",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "Details",
+"href": "sources.html#moonheight",
+"visible": true,
+"inv": "MO-08"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "10.17189/wj0s-w188",
+"href": "https://doi.org/10.17189/wj0s-w188",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "Details",
+"href": "sources.html#moontemp",
+"visible": true,
+"inv": "MO-08"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "Details",
+"href": "sources.html#moonlroc",
+"visible": true,
+"inv": "MO-08"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "10.17189/p89b-8w72",
+"href": "https://doi.org/10.17189/p89b-8w72",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "Details",
+"href": "sources.html#moonlend",
+"visible": true,
+"inv": "MO-08"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "Details",
+"href": "sources.html#moonlamp",
+"visible": true,
+"inv": "MO-08"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "10.17189/1520645",
+"href": "https://doi.org/10.17189/1520645",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "Details",
+"href": "sources.html#moonminirf",
+"visible": true,
+"inv": "MO-08"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "10.17189/2c1t-ph72",
+"href": "https://doi.org/10.17189/2c1t-ph72",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "Details",
+"href": "sources.html#mooncrater",
+"visible": true,
+"inv": "MO-08"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "Details",
+"href": "sources.html#moonlolapts",
+"visible": true,
+"inv": "MO-08"
+},
+{
+"page": "moon.html",
+"tag": "a",
+"id": "",
+"label": "Sources & Details",
+"href": "sources.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sun.html",
+"tag": "a",
+"id": "",
+"label": "EARTH NOW",
+"href": "index.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sun.html",
+"tag": "a",
+"id": "",
+"label": "TIMELINE",
+"href": "timeline.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sun.html",
+"tag": "a",
+"id": "",
+"label": "MOON",
+"href": "moon.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sun.html",
+"tag": "a",
+"id": "",
+"label": "SUN",
+"href": "sun.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sun.html",
+"tag": "a",
+"id": "",
+"label": "TIDES",
+"href": "tides.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sun.html",
+"tag": "a",
+"id": "",
+"label": "ANIMALS",
+"href": "animals.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sun.html",
+"tag": "a",
+"id": "",
+"label": "SIGNALS",
+"href": "signals.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sun.html",
+"tag": "button",
+"id": "menu-btn",
+"label": "MENU",
+"href": "",
+"visible": true,
+"inv": "SH-02"
+},
+{
+"page": "sun.html",
+"tag": "a",
+"id": "",
+"label": "World View",
+"href": "index.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "sun.html",
+"tag": "a",
+"id": "",
+"label": "Timeline",
+"href": "timeline.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "sun.html",
+"tag": "a",
+"id": "",
+"label": "Moon",
+"href": "moon.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "sun.html",
+"tag": "a",
+"id": "",
+"label": "Sun",
+"href": "sun.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "sun.html",
+"tag": "a",
+"id": "",
+"label": "Tides",
+"href": "tides.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "sun.html",
+"tag": "a",
+"id": "",
+"label": "Animals",
+"href": "animals.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "sun.html",
+"tag": "a",
+"id": "",
+"label": "Signals",
+"href": "signals.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "sun.html",
+"tag": "a",
+"id": "",
+"label": "Sources & Details",
+"href": "sources.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "sun.html",
+"tag": "a",
+"id": "craft-back",
+"label": "Back to Earth",
+"href": "index.html",
+"visible": true,
+"inv": "SU-07"
+},
+{
+"page": "sun.html",
+"tag": "input",
+"id": "",
+"label": "reference",
+"href": "",
+"visible": true,
+"inv": "SU-02"
+},
+{
+"page": "sun.html",
+"tag": "input",
+"id": "",
+"label": "recent",
+"href": "",
+"visible": true,
+"inv": "SU-02"
+},
+{
+"page": "sun.html",
+"tag": "input",
+"id": "sg-craft",
+"label": "on",
+"href": "",
+"visible": true,
+"inv": "SU-02"
+},
+{
+"page": "sun.html",
+"tag": "button",
+"id": "sg-near",
+"label": "Earth-facing side on 1 June 2012",
+"href": "",
+"visible": true,
+"inv": "SU-01"
+},
+{
+"page": "sun.html",
+"tag": "button",
+"id": "sg-far",
+"label": "Far side",
+"href": "",
+"visible": true,
+"inv": "SU-01"
+},
+{
+"page": "sun.html",
+"tag": "button",
+"id": "sg-east",
+"label": "Turn the view 15 degrees east",
+"href": "",
+"visible": true,
+"inv": "SU-01"
+},
+{
+"page": "sun.html",
+"tag": "button",
+"id": "sg-west",
+"label": "Turn the view 15 degrees west",
+"href": "",
+"visible": true,
+"inv": "SU-01"
+},
+{
+"page": "sun.html",
+"tag": "button",
+"id": "sg-north",
+"label": "Turn the view 15 degrees north",
+"href": "",
+"visible": true,
+"inv": "SU-01"
+},
+{
+"page": "sun.html",
+"tag": "button",
+"id": "sg-south",
+"label": "Turn the view 15 degrees south",
+"href": "",
+"visible": true,
+"inv": "SU-01"
+},
+{
+"page": "sun.html",
+"tag": "button",
+"id": "sg-zin",
+"label": "Zoom in on the Sun",
+"href": "",
+"visible": true,
+"inv": "SU-01"
+},
+{
+"page": "sun.html",
+"tag": "button",
+"id": "sg-zout",
+"label": "Zoom out",
+"href": "",
+"visible": true,
+"inv": "SU-01"
+},
+{
+"page": "sun.html",
+"tag": "button",
+"id": "sg-reset",
+"label": "Reset the picture choice and the view",
+"href": "",
+"visible": true,
+"inv": "SU-01"
+},
+{
+"page": "sun.html",
+"tag": "button",
+"id": "craft-prev",
+"label": "Earlier sample",
+"href": "",
+"visible": false,
+"inv": "SU-04"
+},
+{
+"page": "sun.html",
+"tag": "input",
+"id": "craft-range",
+"label": "Time of the position shown",
+"href": "",
+"visible": false,
+"inv": "SU-04"
+},
+{
+"page": "sun.html",
+"tag": "button",
+"id": "craft-next",
+"label": "Later sample",
+"href": "",
+"visible": false,
+"inv": "SU-04"
+},
+{
+"page": "sun.html",
+"tag": "button",
+"id": "craft-mission-0",
+"label": "Parker Solar Probe",
+"href": "",
+"visible": true,
+"inv": "SU-04"
+},
+{
+"page": "sun.html",
+"tag": "a",
+"id": "",
+"label": "Horizons",
+"href": "https://ssd.jpl.nasa.gov/horizons/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sun.html",
+"tag": "a",
+"id": "",
+"label": "Details",
+"href": "sources.html#sunreference",
+"visible": true,
+"inv": "SU-07"
+},
+{
+"page": "sun.html",
+"tag": "a",
+"id": "",
+"label": "Details",
+"href": "sources.html#sunparkerdata",
+"visible": true,
+"inv": "SU-07"
+},
+{
+"page": "sun.html",
+"tag": "a",
+"id": "",
+"label": "Details",
+"href": "sources.html#sunwispr",
+"visible": true,
+"inv": "SU-07"
+},
+{
+"page": "sun.html",
+"tag": "a",
+"id": "",
+"label": "Sources & Details",
+"href": "sources.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "tides.html",
+"tag": "a",
+"id": "",
+"label": "EARTH NOW",
+"href": "index.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "tides.html",
+"tag": "a",
+"id": "",
+"label": "TIMELINE",
+"href": "timeline.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "tides.html",
+"tag": "a",
+"id": "",
+"label": "MOON",
+"href": "moon.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "tides.html",
+"tag": "a",
+"id": "",
+"label": "SUN",
+"href": "sun.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "tides.html",
+"tag": "a",
+"id": "",
+"label": "TIDES",
+"href": "tides.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "tides.html",
+"tag": "a",
+"id": "",
+"label": "ANIMALS",
+"href": "animals.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "tides.html",
+"tag": "a",
+"id": "",
+"label": "SIGNALS",
+"href": "signals.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "tides.html",
+"tag": "button",
+"id": "menu-btn",
+"label": "MENU",
+"href": "",
+"visible": true,
+"inv": "SH-02"
+},
+{
+"page": "tides.html",
+"tag": "a",
+"id": "",
+"label": "World View",
+"href": "index.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "tides.html",
+"tag": "a",
+"id": "",
+"label": "Timeline",
+"href": "timeline.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "tides.html",
+"tag": "a",
+"id": "",
+"label": "Moon",
+"href": "moon.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "tides.html",
+"tag": "a",
+"id": "",
+"label": "Sun",
+"href": "sun.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "tides.html",
+"tag": "a",
+"id": "",
+"label": "Tides",
+"href": "tides.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "tides.html",
+"tag": "a",
+"id": "",
+"label": "Animals",
+"href": "animals.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "tides.html",
+"tag": "a",
+"id": "",
+"label": "Signals",
+"href": "signals.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "tides.html",
+"tag": "a",
+"id": "",
+"label": "Sources & Details",
+"href": "sources.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "tides.html",
+"tag": "button",
+"id": "td-handle",
+"label": "Moon. Drag it around Earth, or use the arrow keys.",
+"href": "",
+"visible": true,
+"inv": "TD-01"
+},
+{
+"page": "tides.html",
+"tag": "input",
+"id": "td-slider",
+"label": "0",
+"href": "",
+"visible": true,
+"inv": "TD-02"
+},
+{
+"page": "tides.html",
+"tag": "button",
+"id": "",
+"label": "NEW MOON",
+"href": "",
+"visible": true,
+"inv": "TD-02"
+},
+{
+"page": "tides.html",
+"tag": "button",
+"id": "",
+"label": "FIRST QUARTER",
+"href": "",
+"visible": true,
+"inv": "TD-02"
+},
+{
+"page": "tides.html",
+"tag": "button",
+"id": "",
+"label": "FULL MOON",
+"href": "",
+"visible": true,
+"inv": "TD-02"
+},
+{
+"page": "tides.html",
+"tag": "button",
+"id": "",
+"label": "LAST QUARTER",
+"href": "",
+"visible": true,
+"inv": "TD-02"
+},
+{
+"page": "tides.html",
+"tag": "input",
+"id": "",
+"label": "both",
+"href": "",
+"visible": true,
+"inv": "TD-02"
+},
+{
+"page": "tides.html",
+"tag": "input",
+"id": "",
+"label": "moon",
+"href": "",
+"visible": true,
+"inv": "TD-02"
+},
+{
+"page": "tides.html",
+"tag": "input",
+"id": "",
+"label": "sun",
+"href": "",
+"visible": true,
+"inv": "TD-02"
+},
+{
+"page": "tides.html",
+"tag": "button",
+"id": "td-play",
+"label": "PLAY",
+"href": "",
+"visible": true,
+"inv": "TD-02"
+},
+{
+"page": "tides.html",
+"tag": "button",
+"id": "td-view-over",
+"label": "OVERHEAD",
+"href": "",
+"visible": true,
+"inv": "TD-02"
+},
+{
+"page": "tides.html",
+"tag": "button",
+"id": "td-view-ang",
+"label": "ANGLED",
+"href": "",
+"visible": true,
+"inv": "TD-02"
+},
+{
+"page": "tides.html",
+"tag": "button",
+"id": "td-reset",
+"label": "RESET",
+"href": "",
+"visible": true,
+"inv": "TD-02"
+},
+{
+"page": "tides.html",
+"tag": "summary",
+"id": "",
+"label": "HOW THIS WORKS",
+"href": "",
+"visible": true,
+"inv": "TD-05"
+},
+{
+"page": "tides.html",
+"tag": "summary",
+"id": "",
+"label": "SOURCES AND METHOD",
+"href": "",
+"visible": true,
+"inv": "TD-05"
+},
+{
+"page": "tides.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Physical_Oceanography_(Stewart)/17%3A_Coastal_Processes_and_Tides/17.4%3A_Theory_of_Ocean_Tides",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "tides.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "sun.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "tides.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "https://www.noaa.gov/jetstream/ocean/tides",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "tides.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "https://oceanservice.noaa.gov/education/tutorial_tides/tides06_variations.html",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "tides.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "https://oceanservice.noaa.gov/education/tutorial_tides/tides08_othereffects.html",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "tides.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "https://oceanservice.noaa.gov/education/tutorial_tides/tides04_angle.html",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "tides.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "sources.html#tides",
+"visible": true,
+"inv": "TD-05"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "EARTH NOW",
+"href": "index.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "TIMELINE",
+"href": "timeline.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "MOON",
+"href": "moon.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "SUN",
+"href": "sun.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "TIDES",
+"href": "tides.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "ANIMALS",
+"href": "animals.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "SIGNALS",
+"href": "signals.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "menu-btn",
+"label": "MENU",
+"href": "",
+"visible": true,
+"inv": "SH-02"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "World View",
+"href": "index.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "Timeline",
+"href": "timeline.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "Moon",
+"href": "moon.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "Sun",
+"href": "sun.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "Tides",
+"href": "tides.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "Animals",
+"href": "animals.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "Signals",
+"href": "signals.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "Sources & Details",
+"href": "sources.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "\u2190 World View",
+"href": "index.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "cor-pic-retry",
+"label": "Try the regional picture again",
+"href": "",
+"visible": false,
+"inv": "AN-07"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "Journey switches \u2193",
+"href": "#an-panel",
+"visible": false,
+"inv": "AN-03"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "replay-play",
+"label": "Play",
+"href": "",
+"visible": false,
+"inv": "AN-04"
+},
+{
+"page": "animals.html",
+"tag": "input",
+"id": "replay-range",
+"label": "0",
+"href": "",
+"visible": false,
+"inv": "AN-04"
+},
+{
+"page": "animals.html",
+"tag": "select",
+"id": "replay-speed",
+"label": "",
+"href": "",
+"visible": false,
+"inv": "AN-04"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "replay-goto",
+"label": "Go to the journey area on the globe",
+"href": "",
+"visible": false,
+"inv": "AN-04"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "an-integrity-retry",
+"label": "Retry",
+"href": "",
+"visible": false,
+"inv": "AN-03"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "tgl-zebra-botswana-Z3866",
+"label": "Plains zebra, animal Z3866 (2007\u20132008)",
+"href": "",
+"visible": true,
+"inv": "AN-03"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "",
+"label": "Retry",
+"href": "",
+"visible": false,
+"inv": "AN-03"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "Study, credit, licence and what was left out \u2193",
+"href": "#zebra-botswana-Z3866",
+"visible": true,
+"inv": "AN-10"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "tgl-white-shark-sa-118845",
+"label": "White shark, tag 118845 (2012\u20132013)",
+"href": "",
+"visible": true,
+"inv": "AN-03"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "",
+"label": "Retry",
+"href": "",
+"visible": false,
+"inv": "AN-03"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "Study, credit, licence and what was left out \u2193",
+"href": "#white-shark-sa-118845",
+"visible": true,
+"inv": "AN-10"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "tgl-false-killer-whale-hawaii-98364",
+"label": "False killer whale, tag 98364 (2013\u20132014)",
+"href": "",
+"visible": true,
+"inv": "AN-03"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "",
+"label": "Retry",
+"href": "",
+"visible": false,
+"inv": "AN-03"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "Study, credit, licence and what was left out \u2193",
+"href": "#false-killer-whale-hawaii-98364",
+"visible": true,
+"inv": "AN-10"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "tgl-waved-albatross-galapagos-3275-30662",
+"label": "Waved albatross, animal 3275-30662 (2008)",
+"href": "",
+"visible": true,
+"inv": "AN-03"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "",
+"label": "Retry",
+"href": "",
+"visible": false,
+"inv": "AN-03"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "Study, credit, licence and what was left out \u2193",
+"href": "#waved-albatross-galapagos-3275-30662",
+"visible": true,
+"inv": "AN-10"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "cor-tgl",
+"label": "Mule deer, East Walker herd, California: migration corridor ",
+"href": "",
+"visible": true,
+"inv": "AN-07"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "cor-retry",
+"label": "Retry",
+"href": "",
+"visible": false,
+"inv": "AN-07"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "cor-facts-retry",
+"label": "Retry the corridor record",
+"href": "",
+"visible": false,
+"inv": "AN-07"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "cor-goto",
+"label": "Go to the corridor area",
+"href": "",
+"visible": false,
+"inv": "AN-07"
+},
+{
+"page": "animals.html",
+"tag": "summary",
+"id": "",
+"label": "Areas in words, method, position and source",
+"href": "",
+"visible": true,
+"inv": "AN-07"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "https://doi.org/10.5066/P1ETBSYE",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "cen-retry",
+"label": "Retry",
+"href": "",
+"visible": false,
+"inv": "AN-08"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "cen-card-0",
+"label": "Lamberts Bay 50 occupied nest sites 0 1979 2019 19 of 41 yea",
+"href": "",
+"visible": true,
+"inv": "AN-08"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "cen-card-1",
+"label": "Malgas Island 2,000 occupied nest sites 0 1979 2019 33 of 41",
+"href": "",
+"visible": true,
+"inv": "AN-08"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "cen-card-2",
+"label": "Marcus Island 2,000 occupied nest sites 0 1979 2019 27 of 41",
+"href": "",
+"visible": true,
+"inv": "AN-08"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "cen-card-3",
+"label": "Jutten Island 5,000 occupied nest sites 0 1979 2019 30 of 41",
+"href": "",
+"visible": true,
+"inv": "AN-08"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "cen-card-4",
+"label": "Vondeling Island 1,000 occupied nest sites 0 1979 2019 32 of",
+"href": "",
+"visible": true,
+"inv": "AN-08"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "cen-card-5",
+"label": "Dassen Island 25,000 occupied nest sites 0 1979 2019 31 of 4",
+"href": "",
+"visible": true,
+"inv": "AN-08"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "cen-card-6",
+"label": "Robben Island 10,000 occupied nest sites 0 1979 2019 37 of 4",
+"href": "",
+"visible": true,
+"inv": "AN-08"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "cen-card-7",
+"label": "Simonstown 2,000 occupied nest sites 0 1979 2019 34 of 41 ye",
+"href": "",
+"visible": true,
+"inv": "AN-08"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "cen-card-8",
+"label": "Seal Island False Bay 100 occupied nest sites 0 1979 2019 18",
+"href": "",
+"visible": true,
+"inv": "AN-08"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "cen-card-9",
+"label": "Stony Point 5,000 occupied nest sites 0 1979 2019 31 of 41 y",
+"href": "",
+"visible": true,
+"inv": "AN-08"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "cen-card-10",
+"label": "Dyer Island 25,000 occupied nest sites 0 1979 2019 32 of 41 ",
+"href": "",
+"visible": true,
+"inv": "AN-08"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "cen-card-11",
+"label": "Geyser Island 500 occupied nest sites 0 1979 2019 16 of 41 y",
+"href": "",
+"visible": true,
+"inv": "AN-08"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "cen-card-12",
+"label": "Jahleel Island 1,000 occupied nest sites 0 1979 2019 21 of 4",
+"href": "",
+"visible": true,
+"inv": "AN-08"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "cen-card-13",
+"label": "Brenton Island 50 occupied nest sites 0 1979 2019 20 of 41 y",
+"href": "",
+"visible": true,
+"inv": "AN-08"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "cen-card-14",
+"label": "St Croix Island 20,000 occupied nest sites 0 1979 2019 23 of",
+"href": "",
+"visible": true,
+"inv": "AN-08"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "cen-card-15",
+"label": "Seal Island Algoa Bay 1,000 occupied nest sites 0 1979 2019 ",
+"href": "",
+"visible": true,
+"inv": "AN-08"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "cen-card-16",
+"label": "Stag Island 50 occupied nest sites 0 1979 2019 20 of 41 year",
+"href": "",
+"visible": true,
+"inv": "AN-08"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "cen-card-17",
+"label": "Bird Island 10,000 occupied nest sites 0 1979 2019 26 of 41 ",
+"href": "",
+"visible": true,
+"inv": "AN-08"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "cen-card-18",
+"label": "Mercury 5,000 occupied nest sites 0 1979 2019 33 of 41 years",
+"href": "",
+"visible": true,
+"inv": "AN-08"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "cen-card-19",
+"label": "Ichaboe 5,000 occupied nest sites 0 1979 2019 32 of 41 years",
+"href": "",
+"visible": true,
+"inv": "AN-08"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "cen-card-20",
+"label": "Halifax 2,500 occupied nest sites 0 1979 2019 32 of 41 years",
+"href": "",
+"visible": true,
+"inv": "AN-08"
+},
+{
+"page": "animals.html",
+"tag": "button",
+"id": "cen-card-21",
+"label": "Possession 2,000 occupied nest sites 0 1979 2019 33 of 41 ye",
+"href": "",
+"visible": true,
+"inv": "AN-08"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.5061/dryad.vx0k6djp7",
+"href": "https://doi.org/10.5061/dryad.vx0k6djp7",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "Public domain",
+"href": "https://creativecommons.org/publicdomain/zero/1.0/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "https://dx.doi.org/10.2305/IUCN.UK.2024-2.RLTS.T22697810A256",
+"href": "https://dx.doi.org/10.2305/IUCN.UK.2024-2.RLTS.T22697810A256021744.en",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "Assessment page",
+"href": "https://www.iucnredlist.org/species/22697810/256021744",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "Movebank Data Repository, doi:10.5441/001/1.f3550b4f",
+"href": "https://doi.org/10.5441/001/1.f3550b4f",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "CC0 1.0 Universal",
+"href": "https://creativecommons.org/publicdomain/zero/1.0/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "Go to this journey's switch",
+"href": "#journey=zebra-botswana-Z3866",
+"visible": true,
+"inv": "AN-10"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "https://dx.doi.org/10.2305/IUCN.UK.2016-2.RLTS.T41013A451724",
+"href": "https://dx.doi.org/10.2305/IUCN.UK.2016-2.RLTS.T41013A45172424.en",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "Assessment page",
+"href": "https://www.iucnredlist.org/species/41013/45172424",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "Zenodo, doi:10.5281/zenodo.5575189",
+"href": "https://doi.org/10.5281/zenodo.5575189",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "CC BY 4.0",
+"href": "https://creativecommons.org/licenses/by/4.0/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "Go to this journey's switch",
+"href": "#journey=white-shark-sa-118845",
+"visible": true,
+"inv": "AN-10"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "https://dx.doi.org/10.2305/IUCN.UK.2022-1.RLTS.T3855A2126298",
+"href": "https://dx.doi.org/10.2305/IUCN.UK.2022-1.RLTS.T3855A212629880.en",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "Assessment page",
+"href": "https://www.iucnredlist.org/species/3855/212629880",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "US IOOS Animal Telemetry Network (ATN), ATN deployment 573c6",
+"href": "https://portal.atn.ioos.us/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "CC0 1.0 on the data.gov and OBIS records; the file's own ter",
+"href": "https://creativecommons.org/publicdomain/zero/1.0/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "Go to this journey's switch",
+"href": "#journey=false-killer-whale-hawaii-98364",
+"visible": true,
+"inv": "AN-10"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T18596A145357",
+"href": "https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T18596A145357488.en",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "Assessment page",
+"href": "https://www.iucnredlist.org/species/18596/145357488",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "Movebank Data Repository, doi:10.5441/001/1.3hp3s250",
+"href": "https://doi.org/10.5441/001/1.3hp3s250",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "CC0 1.0 Universal",
+"href": "https://creativecommons.org/publicdomain/zero/1.0/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "Go to this journey's switch",
+"href": "#journey=waved-albatross-galapagos-3275-30662",
+"visible": true,
+"inv": "AN-10"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T22698320A132",
+"href": "https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T22698320A132641638.en",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "animals.html",
+"tag": "a",
+"id": "",
+"label": "Assessment page",
+"href": "https://www.iucnredlist.org/species/22698320/132641638",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "EARTH NOW",
+"href": "index.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "TIMELINE",
+"href": "timeline.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "MOON",
+"href": "moon.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "SUN",
+"href": "sun.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "TIDES",
+"href": "tides.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "ANIMALS",
+"href": "animals.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "SIGNALS",
+"href": "signals.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "menu-btn",
+"label": "MENU",
+"href": "",
+"visible": true,
+"inv": "SH-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "World View",
+"href": "index.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Timeline",
+"href": "timeline.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Moon",
+"href": "moon.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Sun",
+"href": "sun.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Tides",
+"href": "tides.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Animals",
+"href": "animals.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Signals",
+"href": "signals.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Sources & Details",
+"href": "sources.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Electromagnetic frequencies: seeing Earth beyond human visio",
+"href": "#em",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Spectral fingerprints: identifying materials through their i",
+"href": "#spectral",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Ocean swell: frequency that connects directly to your time i",
+"href": "#swell",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Underwater sound: the ocean as an acoustic environment",
+"href": "#sound",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Animal calls: hearing different ecological worlds",
+"href": "#calls",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Seismic frequencies: what Earth\u2019s motion looks like",
+"href": "#seismic",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Infrasound: atmospheric signals below ordinary hearing",
+"href": "#infrasound",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Schumann resonances: a genuine phenomenon we can explain pro",
+"href": "#schumann",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Earth\u2019s magnetic field and the ionosphere",
+"href": "#magnetic",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Solar frequencies: connect the Sun\u2019s appearance with its act",
+"href": "#solar",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Human-made radio: your receiver is already part of this",
+"href": "#radio",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Radio astronomy",
+"href": "#radioastro",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Gravitational waves",
+"href": "#gw",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "summary",
+"id": "",
+"label": "Timescales at a glance: the frequencies, observing bands, sa",
+"href": "",
+"visible": true,
+"inv": "SG-03"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "ov-open",
+"label": "",
+"href": "",
+"visible": true,
+"inv": "SG-03"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#swell",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#sound",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#calls",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#calls",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#calls",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#calls",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#seismic",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#infrasound",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#schumann",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#gw",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#radioastro",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#radio",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#ionosphere",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#em",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#spectral",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#spectral",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#spectral",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#solar",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#gw",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#calls",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#calls",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#calls",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#calls",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#sound",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#seismic",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#magnetic",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#solar",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#swell",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#infrasound",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#schumann",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#gw",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#calls",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#calls",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#calls",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#calls",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#sound",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#seismic",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#solar",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#infrasound",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#magnetic",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#swell",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#schumann",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "em-open",
+"label": "SHOW THE BAND COMPARISON (FOUR FILES, ABOUT 254 KB)",
+"href": "",
+"visible": true,
+"inv": "SG-04"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "s2-open",
+"label": "COMPARE WITH SENTINEL-2C",
+"href": "",
+"visible": true,
+"inv": "SG-04"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Sources & Details",
+"href": "sources.html#signals-em",
+"visible": true,
+"inv": "SG-20"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "sf-open",
+"label": "SHOW THE SPECTRA (ONE FILE, ABOUT 26 KB)",
+"href": "",
+"visible": true,
+"inv": "SG-05"
+},
+{
+"page": "signals.html",
+"tag": "summary",
+"id": "",
+"label": "The three samples",
+"href": "",
+"visible": true,
+"inv": "SG-19"
+},
+{
+"page": "signals.html",
+"tag": "summary",
+"id": "",
+"label": "Table: where each sample absorbs most (seven features)",
+"href": "",
+"visible": true,
+"inv": "SG-19"
+},
+{
+"page": "signals.html",
+"tag": "summary",
+"id": "",
+"label": "Table: Landsat 8 OLI band values for the three samples",
+"href": "",
+"visible": true,
+"inv": "SG-19"
+},
+{
+"page": "signals.html",
+"tag": "summary",
+"id": "",
+"label": "What this is, and what it isn\u2019t",
+"href": "",
+"visible": true,
+"inv": "SG-19"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Sources & Details",
+"href": "sources.html#signals-spectral",
+"visible": true,
+"inv": "SG-20"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "sw-open",
+"label": "SHOW THE OBSERVATION (ONE FILE, ABOUT 80 KB)",
+"href": "",
+"visible": true,
+"inv": "SG-06"
+},
+{
+"page": "signals.html",
+"tag": "input",
+"id": "",
+"label": "f",
+"href": "",
+"visible": false,
+"inv": "SG-06"
+},
+{
+"page": "signals.html",
+"tag": "input",
+"id": "",
+"label": "T",
+"href": "",
+"visible": false,
+"inv": "SG-06"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "swd-open",
+"label": "Show wave directions for this record (one more file, about 1",
+"href": "",
+"visible": false,
+"inv": "SG-06"
+},
+{
+"page": "signals.html",
+"tag": "summary",
+"id": "",
+"label": "Table: the selected record\u2019s 46 values",
+"href": "",
+"visible": false,
+"inv": "SG-19"
+},
+{
+"page": "signals.html",
+"tag": "summary",
+"id": "",
+"label": "What this is, and what it isn\u2019t",
+"href": "",
+"visible": true,
+"inv": "SG-19"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Sources & Details",
+"href": "sources.html#signals-swell",
+"visible": true,
+"inv": "SG-20"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "sd-v1",
+"label": "The recording (1 minute)",
+"href": "",
+"visible": true,
+"inv": "SG-07"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "sd-v2",
+"label": "The whole day (NOAA levels)",
+"href": "",
+"visible": true,
+"inv": "SG-07"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "sd-open",
+"label": "SHOW THE RECORDING (3 FILES, ABOUT 0.54 MB)",
+"href": "",
+"visible": true,
+"inv": "SG-07"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "sdd-retry",
+"label": "Show the whole day",
+"href": "",
+"visible": false,
+"inv": "SG-07"
+},
+{
+"page": "signals.html",
+"tag": "summary",
+"id": "",
+"label": "How this was made, and what is not known",
+"href": "",
+"visible": false,
+"inv": "SG-19"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Sources & Details",
+"href": "sources.html#signals-sound",
+"visible": true,
+"inv": "SG-20"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "",
+"label": "BLUE WHALE \u00b7 60 S",
+"href": "",
+"visible": true,
+"inv": "SG-08"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "",
+"label": "HUMPBACK SONG \u00b7 35 S",
+"href": "",
+"visible": true,
+"inv": "SG-08"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "",
+"label": "MIDSHIPMAN FISH \u00b7 5 S",
+"href": "",
+"visible": true,
+"inv": "SG-08"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "",
+"label": "DOLPHINS \u00b7 5 S",
+"href": "",
+"visible": true,
+"inv": "SG-08"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Sources & Details",
+"href": "sources.html#signals-animals",
+"visible": true,
+"inv": "SG-20"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "ss-open",
+"label": "SHOW THE EARTHQUAKE RECORDING (5 FILES, ABOUT 0.2 MB)",
+"href": "",
+"visible": true,
+"inv": "SG-09"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "sc-open",
+"label": "COMPARE WITH A SECOND STATION (FIRST USE: 4 FILES, ABOUT 0.0",
+"href": "",
+"visible": true,
+"inv": "SG-09"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Schumann resonances (section 8)",
+"href": "#schumann",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "nm-open",
+"label": "EARTH RINGING FOR DAYS AFTER TOHOKU 2011 (FIRST USE: 4 FILES",
+"href": "",
+"visible": true,
+"inv": "SG-09"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Sources & Details",
+"href": "sources.html#signals-seismic",
+"visible": true,
+"inv": "SG-20"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "si-open",
+"label": "SHOW THE DETECTIONS (ONE FILE, ABOUT 2 KB)",
+"href": "",
+"visible": true,
+"inv": "SG-10"
+},
+{
+"page": "signals.html",
+"tag": "summary",
+"id": "",
+"label": "The ten detection summaries in these three days",
+"href": "",
+"visible": true,
+"inv": "SG-19"
+},
+{
+"page": "signals.html",
+"tag": "summary",
+"id": "",
+"label": "What this is, and what it isn\u2019t",
+"href": "",
+"visible": true,
+"inv": "SG-19"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Sources & Details",
+"href": "sources.html#signals-infrasound",
+"visible": true,
+"inv": "SG-20"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "sr-v1",
+"label": "11 days (February 2023)",
+"href": "",
+"visible": true,
+"inv": "SG-11"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "sr-v2",
+"label": "21 years (1994\u20132014)",
+"href": "",
+"visible": true,
+"inv": "SG-11"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "sr-open",
+"label": "SHOW THE FREQUENCIES (ONE FILE, ABOUT 10 KB)",
+"href": "",
+"visible": true,
+"inv": "SG-11"
+},
+{
+"page": "signals.html",
+"tag": "summary",
+"id": "",
+"label": "The three modes in this record",
+"href": "",
+"visible": true,
+"inv": "SG-19"
+},
+{
+"page": "signals.html",
+"tag": "summary",
+"id": "",
+"label": "What this is, and what it isn\u2019t",
+"href": "",
+"visible": true,
+"inv": "SG-19"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "sl-retry",
+"label": "Show the 21 years",
+"href": "",
+"visible": false,
+"inv": "SG-11"
+},
+{
+"page": "signals.html",
+"tag": "summary",
+"id": "",
+"label": "How these values were made, and what is not known",
+"href": "",
+"visible": false,
+"inv": "SG-19"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Sources & Details",
+"href": "sources.html#signals-schumann",
+"visible": true,
+"inv": "SG-20"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "sm-open",
+"label": "SHOW THE MEASUREMENTS (ONE FILE, ABOUT 39 KB)",
+"href": "",
+"visible": true,
+"inv": "SG-12"
+},
+{
+"page": "signals.html",
+"tag": "summary",
+"id": "",
+"label": "The three days at a glance",
+"href": "",
+"visible": true,
+"inv": "SG-19"
+},
+{
+"page": "signals.html",
+"tag": "summary",
+"id": "",
+"label": "What this is, and what it isn\u2019t",
+"href": "",
+"visible": true,
+"inv": "SG-19"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "",
+"href": "#ionosphere",
+"visible": true,
+"inv": "SG-02"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Sources & Details",
+"href": "sources.html#signals-magnetic",
+"visible": true,
+"inv": "SG-20"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "io-open",
+"label": "SHOW THE IONOGRAM (TWO FILES, ABOUT 25 KB)",
+"href": "",
+"visible": true,
+"inv": "SG-13"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "The original source page (LGDC)",
+"href": "https://lgdc.uml.edu/ionoweb/ionoimage?ursiCode=GR13L&mid=56584324&time=2024-05-02T10:25:00",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Sources & Details",
+"href": "sources.html#signals-ionosphere",
+"visible": true,
+"inv": "SG-20"
+},
+{
+"page": "signals.html",
+"tag": "summary",
+"id": "",
+"label": "What the ionogram shows, in words",
+"href": "",
+"visible": true,
+"inv": "SG-19"
+},
+{
+"page": "signals.html",
+"tag": "summary",
+"id": "",
+"label": "A few of the program\u2019s numbers, and what kind each is",
+"href": "",
+"visible": true,
+"inv": "SG-19"
+},
+{
+"page": "signals.html",
+"tag": "summary",
+"id": "",
+"label": "What this is, and what it isn\u2019t",
+"href": "",
+"visible": true,
+"inv": "SG-19"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "sx-open",
+"label": "SHOW THE X-RAY RECORD (ONE FILE, ABOUT 16 KB)",
+"href": "",
+"visible": true,
+"inv": "SG-14"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Sources & Details",
+"href": "sources.html#signals-solar",
+"visible": true,
+"inv": "SG-20"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "ra-open",
+"label": "SHOW SIX DIAGRAMS (CODE ONLY, ABOUT 13 KB)",
+"href": "",
+"visible": true,
+"inv": "SG-15"
+},
+{
+"page": "signals.html",
+"tag": "summary",
+"id": "",
+"label": "One DF17 ADS-B extended-squitter frame",
+"href": "",
+"visible": true,
+"inv": "SG-19"
+},
+{
+"page": "signals.html",
+"tag": "summary",
+"id": "",
+"label": "Message types and how often they are sent",
+"href": "",
+"visible": true,
+"inv": "SG-19"
+},
+{
+"page": "signals.html",
+"tag": "summary",
+"id": "",
+"label": "Where 1090 MHz sits in South Africa\u2019s radio frequency plan",
+"href": "",
+"visible": true,
+"inv": "SG-19"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "bp-open",
+"label": "SHOW THE BAND CHART (CODE ONLY, ABOUT 20 KB)",
+"href": "",
+"visible": true,
+"inv": "SG-15"
+},
+{
+"page": "signals.html",
+"tag": "summary",
+"id": "",
+"label": "What this is, and what it isn\u2019t",
+"href": "",
+"visible": true,
+"inv": "SG-19"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Sources & Details",
+"href": "sources.html#signals-radio",
+"visible": true,
+"inv": "SG-20"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "mk-open",
+"label": "SHOW THE RADIO IMAGE (ABOUT 185 KB)",
+"href": "",
+"visible": true,
+"inv": "SG-16"
+},
+{
+"page": "signals.html",
+"tag": "summary",
+"id": "",
+"label": "The image at a glance",
+"href": "",
+"visible": true,
+"inv": "SG-19"
+},
+{
+"page": "signals.html",
+"tag": "summary",
+"id": "",
+"label": "What this is, and what it isn\u2019t",
+"href": "",
+"visible": true,
+"inv": "SG-19"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "CC BY-NC 4.0",
+"href": "https://creativecommons.org/licenses/by-nc/4.0/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Sources & Details",
+"href": "sources.html#signals-radioastro",
+"visible": true,
+"inv": "SG-20"
+},
+{
+"page": "signals.html",
+"tag": "button",
+"id": "gw-open",
+"label": "SHOW THE DETECTOR DATA (ABOUT 43 KB)",
+"href": "",
+"visible": true,
+"inv": "SG-17"
+},
+{
+"page": "signals.html",
+"tag": "summary",
+"id": "",
+"label": "The event at a glance",
+"href": "",
+"visible": true,
+"inv": "SG-19"
+},
+{
+"page": "signals.html",
+"tag": "summary",
+"id": "",
+"label": "What this is, and what it isn\u2019t",
+"href": "",
+"visible": true,
+"inv": "SG-19"
+},
+{
+"page": "signals.html",
+"tag": "a",
+"id": "",
+"label": "Sources & Details",
+"href": "sources.html#signals-gw",
+"visible": true,
+"inv": "SG-20"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "EARTH NOW",
+"href": "index.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "TIMELINE",
+"href": "timeline.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "MOON",
+"href": "moon.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "SUN",
+"href": "sun.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "TIDES",
+"href": "tides.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "ANIMALS",
+"href": "animals.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "SIGNALS",
+"href": "signals.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sources.html",
+"tag": "button",
+"id": "menu-btn",
+"label": "MENU",
+"href": "",
+"visible": true,
+"inv": "SH-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "World View",
+"href": "index.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Timeline",
+"href": "timeline.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Moon",
+"href": "moon.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Sun",
+"href": "sun.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Tides",
+"href": "tides.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Animals",
+"href": "animals.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Signals",
+"href": "signals.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Sources & Details",
+"href": "sources.html",
+"visible": false,
+"inv": "SH-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "\u2190 World View",
+"href": "index.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Status report",
+"href": "#report",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Sources & attribution",
+"href": "#sources",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "What each layer measures",
+"href": "#measures",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Windows & cadence",
+"href": "#windows",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Observation vs retrieval",
+"href": "#dates",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Coverage",
+"href": "#coverage",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "What is kept",
+"href": "#kept",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Comparisons",
+"href": "#comparisons",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Classification",
+"href": "#tiers",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Imagery",
+"href": "#imagery",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Day/night overlay",
+"href": "#daynight",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Microplastic samples",
+"href": "#plastic",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Organic-soil emissions",
+"href": "#soil",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Moon height",
+"href": "#moonheight",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Moon temperature",
+"href": "#moontemp",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Moon detailed site",
+"href": "#moonlroc",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Moon event counts",
+"href": "#mooncrater",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Moon neutron record",
+"href": "#moonlend",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Moon far-UV albedo",
+"href": "#moonlamp",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Moon radar CPR",
+"href": "#moonminirf",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Moon laser returns",
+"href": "#moonlolapts",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Tides",
+"href": "#tides",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Animals",
+"href": "#animals",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Signals: ocean swell",
+"href": "#signals-swell",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Signals: underwater sound",
+"href": "#signals-sound",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Signals: animal calls",
+"href": "#signals-animals",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Signals: seismic frequencies",
+"href": "#signals-seismic",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Signals: solar X-rays",
+"href": "#signals-solar",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Signals: electromagnetic bands",
+"href": "#signals-em",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Signals: spectral fingerprints",
+"href": "#signals-spectral",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Signals: infrasound",
+"href": "#signals-infrasound",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Signals: Schumann resonances",
+"href": "#signals-schumann",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Signals: Schumann 21 years",
+"href": "#signals-schumann-longterm",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Signals: magnetic field",
+"href": "#signals-magnetic",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Search",
+"href": "#search",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Limitations",
+"href": "#limits",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "USGS",
+"href": "https://earthquake.usgs.gov/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "NASA FIRMS",
+"href": "https://firms.modaps.eosdis.nasa.gov/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "aisstream.io",
+"href": "https://aisstream.io/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Global Nature Watch",
+"href": "https://www.globalforestwatch.org/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "NOAA SWPC",
+"href": "https://www.swpc.noaa.gov/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "NOAA GML",
+"href": "https://gml.noaa.gov/ccgg/trends/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "NSIDC",
+"href": "https://nsidc.org/data/g02135",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "NASA GIBS",
+"href": "https://earthdata.nasa.gov/gibs",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "NASA/JPL Horizons",
+"href": "https://ssd.jpl.nasa.gov/horizons/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "The Sky on Two Clocks",
+"href": "#sky",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "The Metropolitan Museum of Art Open Access",
+"href": "https://github.com/metmuseum/openaccess",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "OpenSky Network",
+"href": "https://opensky-network.org/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "REGISTER.md",
+"href": "https://github.com/TheOneTheOnlyTheChad/mother-earth/blob/main/REGISTER.md",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "What Mother Earth keeps",
+"href": "#kept",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Night lights",
+"href": "#nightlights",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "astronomy-engine",
+"href": "https://github.com/cosinekitty/astronomy",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "globe.gl",
+"href": "https://github.com/vasturiano/globe.gl",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "What Mother Earth keeps",
+"href": "#kept",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "NOAA Coral Reef Watch CoralTemp v3.1",
+"href": "https://coralreefwatch.noaa.gov/product/5km/index_5km_sst.php",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "SST anomaly, 1991\u20132020 baseline",
+"href": "https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta_clim19912020.php",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "10.3390/rs12233856",
+"href": "https://doi.org/10.3390/rs12233856",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "NOAA / NESDIS Center for Satellite Applications and Research",
+"href": "https://www.star.nesdis.noaa.gov/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "disclaimer",
+"href": "https://www.star.nesdis.noaa.gov/star/productdisclaimer.php",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "EO:EUM:DAT:0869",
+"href": "https://user.eumetsat.int/catalogue/EO:EUM:DAT:0869",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "CC BY 4.0",
+"href": "https://creativecommons.org/licenses/by/4.0/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "NASA GIBS",
+"href": "https://earthdata.nasa.gov/gibs",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "registry entry",
+"href": "https://registry.opendata.aws/noaa-gfs-bdp-pds/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Natural Earth",
+"href": "https://www.naturalearthdata.com/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.5281/zenodo.22137130",
+"href": "https://doi.org/10.5281/zenodo.22137130",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.3389/fenvs.2026.1761716",
+"href": "https://doi.org/10.3389/fenvs.2026.1761716",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "CC BY 4.0",
+"href": "https://creativecommons.org/licenses/by/4.0/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "SEANOE 10.17882/86630",
+"href": "https://doi.org/10.17882/86630",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "below",
+"href": "#sky-scene",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "NASA APOD, 4 Jan 2025",
+"href": "https://science.nasa.gov/image-article/apod-2025-january-4-welcome-to-perihelion/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "NASA GSFC, Secular Acceleration of the Moon",
+"href": "https://eclipse.gsfc.nasa.gov/LEcat5/secular.html",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "archived copy captured 4 Jan 2025",
+"href": "https://web.archive.org/web/20250104071831/https://eclipse2017.nasa.gov/what%27s-very-last-solar-eclipse",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Nature Communications 9, 289",
+"href": "https://doi.org/10.1038/s41467-017-02558-1",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "earlier theoretical prediction",
+"href": "https://www.nasa.gov/missions/nasa-team-studies-middle-aged-sun-by-tracking-motion-of-mercury/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "NASA Science",
+"href": "https://science.nasa.gov/exoplanets/resources/life-and-death/chapter-5/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "https://ssd.jpl.nasa.gov",
+"href": "https://ssd.jpl.nasa.gov",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "CGI Moon Kit",
+"href": "https://svs.gsfc.nasa.gov/4720",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Moon globe",
+"href": "#moonglobe",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "the Moon",
+"href": "moon.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "the Sun",
+"href": "sun.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "its report",
+"href": "https://science.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-makes-history-with-closest-pass-to-sun/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "DOI 10.48322/ecnj-rx61",
+"href": "https://doi.org/10.48322/ecnj-rx61",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "the Moon page",
+"href": "moon.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "CGI Moon Kit",
+"href": "https://svs.gsfc.nasa.gov/4720",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "the Moon page",
+"href": "moon.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.17189/tnyt-7007",
+"href": "https://doi.org/10.17189/tnyt-7007",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "the Moon page",
+"href": "moon.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.17189/wj0s-w188",
+"href": "https://doi.org/10.17189/wj0s-w188",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "the Moon page",
+"href": "moon.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.1007/s11214-010-9634-2",
+"href": "https://doi.org/10.1007/s11214-010-9634-2",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.1016/j.icarus.2016.05.012",
+"href": "https://doi.org/10.1016/j.icarus.2016.05.012",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "the Moon page",
+"href": "moon.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "10.17189/2c1t-ph72",
+"href": "https://doi.org/10.17189/2c1t-ph72",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "10.17189/jr9s-6678",
+"href": "https://doi.org/10.17189/jr9s-6678",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.1007/s11214-009-9584-8",
+"href": "https://doi.org/10.1007/s11214-009-9584-8",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "the Moon page",
+"href": "moon.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "10.17189/p89b-8w72",
+"href": "https://doi.org/10.17189/p89b-8w72",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.3847/PSJ/ad5b55",
+"href": "https://doi.org/10.3847/PSJ/ad5b55",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "the Moon page",
+"href": "moon.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "10.17189/1520244",
+"href": "https://doi.org/10.17189/1520244",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "10.1029/2011JE003913",
+"href": "https://doi.org/10.1029/2011JE003913",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "the Moon page",
+"href": "moon.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "10.17189/1520645",
+"href": "https://doi.org/10.17189/1520645",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "10.1002/jgre.20156",
+"href": "https://doi.org/10.1002/jgre.20156",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "10.1029/2018JE005668",
+"href": "https://doi.org/10.1029/2018JE005668",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "the Moon page",
+"href": "moon.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.17189/tnyt-7007",
+"href": "https://doi.org/10.17189/tnyt-7007",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Moon height",
+"href": "#moonheight",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "the Sun page",
+"href": "sun.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "sdo.gsfc.nasa.gov",
+"href": "https://sdo.gsfc.nasa.gov/data/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "the Tides page",
+"href": "tides.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "LibreTexts copy",
+"href": "https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Physical_Oceanography_(Stewart)/17%3A_Coastal_Processes_and_Tides/17.4%3A_Theory_of_Ocean_Tides",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Sun page",
+"href": "sun.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Animals page",
+"href": "animals.html",
+"visible": true,
+"inv": "SH-01"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.5441/001/1.f3550b4f",
+"href": "https://doi.org/10.5441/001/1.f3550b4f",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "CC0 1.0",
+"href": "https://creativecommons.org/publicdomain/zero/1.0/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "NASA FIRMS",
+"href": "https://firms.modaps.eosdis.nasa.gov/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Hansen/UMD/Google/USGS/NASA Global Forest Change 2000\u20132025, ",
+"href": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "CC BY 4.0",
+"href": "https://creativecommons.org/licenses/by/4.0/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.5281/zenodo.5575189",
+"href": "https://doi.org/10.5281/zenodo.5575189",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "CC BY 4.0",
+"href": "https://creativecommons.org/licenses/by/4.0/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "CC0 1.0",
+"href": "https://creativecommons.org/publicdomain/zero/1.0/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.25923/c9qv-2v95",
+"href": "https://doi.org/10.25923/c9qv-2v95",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.5441/001/1.3hp3s250",
+"href": "https://doi.org/10.5441/001/1.3hp3s250",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "CC0 1.0",
+"href": "https://creativecommons.org/publicdomain/zero/1.0/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "the pinned copy",
+"href": "https://github.com/nvkelso/natural-earth-vector/tree/ca96624a56bd078437bca8184e78163e5039ad19",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.5061/dryad.vx0k6djp7",
+"href": "https://doi.org/10.5061/dryad.vx0k6djp7",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "CC0 1.0",
+"href": "https://creativecommons.org/publicdomain/zero/1.0/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.5066/P1ETBSYE",
+"href": "https://doi.org/10.5066/P1ETBSYE",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "CC0 1.0",
+"href": "https://creativecommons.org/publicdomain/zero/1.0/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Terms and Conditions of Use",
+"href": "https://www.iucnredlist.org/terms/terms-of-use",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "the Signals page",
+"href": "signals.html#swell",
+"visible": true,
+"inv": "SD-04"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "data/swden/Oct/41025a2026.txt.gz",
+"href": "https://www.ndbc.noaa.gov/data/swden/Oct/41025a2026.txt.gz",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Description of NDBC wave spectra",
+"href": "https://www.ndbc.noaa.gov/faq/wavespectra.shtml",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "NDBC wave calculations",
+"href": "https://www.ndbc.noaa.gov/faq/wavecalc.shtml",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "next entry",
+"href": "#signals-swelldir",
+"visible": true,
+"inv": "SD-02"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "weather.gov disclaimer",
+"href": "https://www.weather.gov/disclaimer",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "the Signals page",
+"href": "signals.html#swell",
+"visible": true,
+"inv": "SD-04"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "swdir",
+"href": "https://www.ndbc.noaa.gov/data/swdir/Oct/41025a2026.txt.gz",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "swdir2",
+"href": "https://www.ndbc.noaa.gov/data/swdir2/Oct/41025a2026.txt.gz",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "swr1",
+"href": "https://www.ndbc.noaa.gov/data/swr1/Oct/41025a2026.txt.gz",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "swr2",
+"href": "https://www.ndbc.noaa.gov/data/swr2/Oct/41025a2026.txt.gz",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Measurement Descriptions and Units",
+"href": "https://www.ndbc.noaa.gov/faq/measdes.shtml",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Kuik, van Vledder and Holthuijsen (1988)",
+"href": "https://doi.org/10.1175/1520-0485(1988)018%3C1020:AMFTRA%3E2.0.CO;2",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "sensor-accuracy page",
+"href": "https://www.ndbc.noaa.gov/faq/rsa.shtml",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "the Signals page",
+"href": "signals.html#sound",
+"visible": true,
+"inv": "SD-04"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.25921/tr4q-xa94",
+"href": "https://doi.org/10.25921/tr4q-xa94",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.1121/10.0003324",
+"href": "https://doi.org/10.1121/10.0003324",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.1121/10.0005818",
+"href": "https://doi.org/10.1121/10.0005818",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.7289/V5M32T0D",
+"href": "https://doi.org/10.7289/V5M32T0D",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Passive Acoustic Data Open Data Policy",
+"href": "https://www.ngdc.noaa.gov/mgg/pad/docs/pad_fair_use.pdf",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.25921/tr4q-xa94",
+"href": "https://doi.org/10.25921/tr4q-xa94",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "the Signals page",
+"href": "signals.html#calls",
+"visible": true,
+"inv": "SD-04"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.25921/saca-sp25",
+"href": "https://doi.org/10.25921/saca-sp25",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.25921/djfa-qy42",
+"href": "https://doi.org/10.25921/djfa-qy42",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.25921/vnsq-1029",
+"href": "https://doi.org/10.25921/vnsq-1029",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.25921/2tcn-qk55",
+"href": "https://doi.org/10.25921/2tcn-qk55",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.25921/sr6c-cg03",
+"href": "https://doi.org/10.25921/sr6c-cg03",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Passive Acoustic Data Open Data Policy",
+"href": "https://www.ngdc.noaa.gov/mgg/pad/docs/pad_fair_use.pdf",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "the Signals page",
+"href": "signals.html#seismic",
+"visible": true,
+"inv": "SD-04"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.7914/SN/II",
+"href": "https://doi.org/10.7914/SN/II",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "CC BY 4.0",
+"href": "https://creativecommons.org/licenses/by/4.0/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "the Signals page",
+"href": "signals.html#solar",
+"visible": true,
+"inv": "SD-04"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "product page",
+"href": "https://www.ncei.noaa.gov/products/goes-r-extreme-ultraviolet-xray-irradiance",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.1029/2024JA032925",
+"href": "https://doi.org/10.1029/2024JA032925",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.1029/2026JA035181",
+"href": "https://doi.org/10.1029/2026JA035181",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "the Signals page",
+"href": "signals.html#em",
+"visible": true,
+"inv": "SD-04"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "10.5066/P9OGBGM6",
+"href": "https://doi.org/10.5066/P9OGBGM6",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "the Signals page",
+"href": "signals.html#spectral",
+"visible": true,
+"inv": "SD-04"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.5066/F7RR1WDJ",
+"href": "https://doi.org/10.5066/F7RR1WDJ",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.3133/ds1035",
+"href": "https://doi.org/10.3133/ds1035",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "the Signals page",
+"href": "signals.html#infrasound",
+"visible": true,
+"inv": "SD-04"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.25928/bgrseis_bblf-ifsd",
+"href": "https://doi.org/10.25928/bgrseis_bblf-ifsd",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.5194/essd-14-4201-2022",
+"href": "https://doi.org/10.5194/essd-14-4201-2022",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "CC BY 4.0",
+"href": "https://creativecommons.org/licenses/by/4.0/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "the Signals page",
+"href": "signals.html#schumann",
+"visible": true,
+"inv": "SD-04"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.5281/zenodo.13220677",
+"href": "https://doi.org/10.5281/zenodo.13220677",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.1029/2024JD041455",
+"href": "https://doi.org/10.1029/2024JD041455",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "CC BY 4.0",
+"href": "https://creativecommons.org/licenses/by/4.0/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "section 8 on the Signals page",
+"href": "signals.html#schumann",
+"visible": true,
+"inv": "SD-04"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.5281/zenodo.13220677",
+"href": "https://doi.org/10.5281/zenodo.13220677",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "the Signals page",
+"href": "signals.html#magnetic",
+"visible": true,
+"inv": "SD-04"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "USGS, May 10, 2024 Magnetic Disturbance",
+"href": "https://www.usgs.gov/programs/geomagnetism/science/may-10-2024-magnetic-disturbance-peak-dst-351-nt",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "INTERMAGNET data portal",
+"href": "https://imag-data.bgs.ac.uk/GIN_V1/GINForms2",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "IRDS 2020",
+"href": "https://doi.org/10.5880/INTERMAGNET.1991.2020",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "doi:10.5194/gi-14-319-2025",
+"href": "https://doi.org/10.5194/gi-14-319-2025",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "www.intermagnet.org",
+"href": "https://www.intermagnet.org",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "CC BY-NC 4.0",
+"href": "https://creativecommons.org/licenses/by-nc/4.0/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "conditions of use",
+"href": "https://intermagnet.org/data_conditions.html",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "the Signals page",
+"href": "signals.html#radio",
+"visible": true,
+"inv": "SD-04"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "10.34641/mg.11",
+"href": "https://doi.org/10.34641/mg.11",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "v3.16.17",
+"href": "https://github.com/wiedehopf/readsb/tree/094720939c01943de82b14df6f42f67fff1cd514",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "gazette",
+"href": "https://www.gov.za/sites/default/files/gcis_document/202607/55046gen4044.pdf",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "interactive plan",
+"href": "https://app3.icasa.org.za/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "the Signals page",
+"href": "signals.html#radioastro",
+"visible": true,
+"inv": "SD-04"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "10.48479/fyst-hj47",
+"href": "https://doi.org/10.48479/fyst-hj47",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Creative Commons Attribution-NonCommercial 4.0 International",
+"href": "https://creativecommons.org/licenses/by-nc/4.0/",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "the Signals page",
+"href": "signals.html#ionosphere",
+"visible": true,
+"inv": "SD-04"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "GR13L, 2024-05-02 10:25:00 UT",
+"href": "https://lgdc.uml.edu/ionoweb/ionoimage?ursiCode=GR13L&mid=56584324&time=2024-05-02T10:25:00",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "The original source page (LGDC)",
+"href": "https://lgdc.uml.edu/ionoweb/ionoimage?ursiCode=GR13L&mid=56584324&time=2024-05-02T10:25:00",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "Rules of the Road",
+"href": "https://giro.uml.edu/didbase/RulesOfTheRoad.html",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "SPASE GIRO",
+"href": "http://spase.info/SMWG/Observatory/GIRO",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "the Signals page",
+"href": "signals.html#gw",
+"visible": true,
+"inv": "SD-04"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "10.7935/82H3-HH23",
+"href": "https://doi.org/10.7935/82H3-HH23",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "10.7935/qf3a-3z67",
+"href": "https://doi.org/10.7935/qf3a-3z67",
+"visible": true,
+"inv": "SH-05"
+},
+{
+"page": "sources.html",
+"tag": "a",
+"id": "",
+"label": "\u2190 Back to World View",
+"href": "index.html",
+"visible": true,
+"inv": "SH-01"
+}
+]

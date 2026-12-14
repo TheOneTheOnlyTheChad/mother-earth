@@ -1,27 +1,30 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MOCKUP · Moon</title><link rel="stylesheet" href="mock.css"></head><body>
-<div class="mockflag">LAYOUT MOCKUP · NON-PRODUCTION · NOT FUNCTIONAL · visuals are screenshots of the released site</div>
+<title>MOCKUP rev 2 · Moon</title><link rel="stylesheet" href="mock.css"></head><body class="">
+<div class="mockflag">LAYOUT MOCKUP rev 2 · NON-PRODUCTION · NOT FUNCTIONAL · each visual is labelled with its provenance</div>
 <header class="top"><div class="brand"><span class="mark" aria-hidden="true"></span><h1>Mother Earth</h1></div>
 <div class="purpose">The Moon: its surface from archived LRO records, and the spacecraft from its published trajectory.</div><nav class="tabs" aria-label="Pages"><a href="index.html">Earth now</a><a href="timeline.html">Timeline</a><a href="moon.html" aria-current=page>Moon</a><a href="sun.html">Sun</a><a href="tides.html">Tides</a><a href="animals.html">Animals</a><a href="signals.html">Signals</a></nav><a class="evid" href="sources.html">Sources</a>
-<div class="clock">05:12:40 <small>now · UTC</small></div><div class="menu">Menu</div></header>
-<div class="pagebar"><div><h2>The Moon</h2><p>Explore the surface with one map at a time and independent overlays, or follow the Lunar Reconnaissance Orbiter along its dated path. Positions are calculated; nothing here is observed by Mother Earth.</p></div>
-<div class="modes"><button aria-selected="true">Surface</button><button>Spacecraft (LRO)</button></div></div>
-<div class="picker">Surface map: Appearance · Overlays: none ▾</div><main class="ws">
-<aside class="zone choose"><p class="zlabel">Choose · surface map (one at a time)</p>
-<div class="grp"><div class="grpinline"><div class="radio on"><span class="r"></span>Appearance (picture)</div><div class="radio"><span class="r"></span>Height · LOLA, 2009–2016</div><div class="radio"><span class="r"></span>Temperature · Diviner (noon | midnight)</div><div class="radio"><span class="r"></span>Neutron record · LEND, south of 80°S</div><div class="radio"><span class="r"></span>Far-UV albedo · LAMP, south of 80°S</div><div class="radio"><span class="r"></span>Radar CPR · Mini-RF, south of 70°S</div></div></div>
-<div class="grp"><h3>Overlays &amp; sites</h3><div class="grpinline"><div class="sw"><span class="box"></span><span class="dot" style="background:#ffe08a"></span><span class="nm">Lit as now · computed</span><span class="st "></span></div><div class="sw"><span class="box"></span><span class="dot" style="background:var(--space)"></span><span class="nm">LRO's dated path</span><span class="st "></span></div><div class="sw"><span class="box"></span><span class="dot" style="background:#cedeec"></span><span class="nm">Apollo 11 site · LROC, 22 Jan 2011</span><span class="st "></span></div><div class="sw"><span class="box"></span><span class="dot" style="background:#7fd3ff"></span><span class="nm">One laser pass · LOLA, 4 Aug 2013</span><span class="st "></span></div></div></div>
+<div class="clock">05:12:40 <small>now · UTC</small></div><a class="phone-src" href="sources.html">Sources</a><div class="menu">Menu</div></header>
+<div class="pagebar"><div><a class="evlink" href="#" style="margin:0 0 6px;display:inline-block">← Back to Earth</a> <span class="note">(contextual: returns to the Sky stop after a Sky visit)</span><h2>The Moon</h2><p>Explore the surface with one map at a time, or follow the Lunar Reconnaissance Orbiter along its dated path. Positions are calculated; nothing here is observed by Mother Earth.</p></div>
+<div class="secbar"><a aria-current="page" href="#">Surface</a><a href="#">Spacecraft (LRO)</a><span class="k">in-page sections, both rendered</span></div></div>
+<div class="picker">Surface map: Appearance · Lighting off · Sites: none ▾</div>
+<main class="ws">
+<aside class="zone choose"><div class="sheetnote"><span>Surface map, lighting and sites</span><span class="btn">Close</span></div><p class="zlabel">Choose · surface map (Appearance or one measured map)</p>
+<div class="grp"><div class="grpinline"><div class="radio on"><span class="r"></span>Appearance (picture)</div><div class="radio"><span class="r"></span>Height · LOLA, 2009–2016</div><div class="radio"><span class="r"></span>Temperature · Diviner</div><div class="ind note">noon | midnight (sub-choice while Temperature is shown)</div><div class="radio"><span class="r"></span>Neutron record · LEND, south of 80°S</div><div class="radio"><span class="r"></span>Far-UV albedo · LAMP, south of 80°S</div><div class="radio"><span class="r"></span>Radar CPR · Mini-RF, south of 70°S</div></div></div>
+<div class="grp"><h3>Lighting</h3><div class="sw"><span class="box"></span><span class="dot" style="background:#ffe08a"></span><span class="nm">Lit as now · computed</span><span class="st "></span></div><div class="ind note">As seen from Earth now — appears here only while “Lit as now” is on</div><div class="lock">While a measured map is shown, lighting is off and locked; leaving the map restores the earlier lighting (Earth view is not reopened).</div></div>
+<div class="grp"><h3>Overlays &amp; sites</h3><div class="grpinline"><div class="sw"><span class="box"></span><span class="dot" style="background:var(--space)"></span><span class="nm">LRO's dated path (links to the spacecraft time)</span><span class="st "></span></div><div class="sw"><span class="box"></span><span class="dot" style="background:#cedeec"></span><span class="nm">Apollo 11 site · LROC, 22 Jan 2011 · opens an image panel</span><span class="st "></span></div><div class="sw"><span class="box"></span><span class="dot" style="background:#7fd3ff"></span><span class="nm">One laser pass · LOLA, 4 Aug 2013</span><span class="st "></span></div></div></div>
 </aside>
 <section class="zone explore"><p class="zlabel">Explore · Moon globe</p>
-<div class="stage"><img src="img/moon-globe.png" alt="Moon globe, released page" style="width:400px">
+<div class="stage"><img src="img/moon-globe.png" alt="Moon globe" style="width:400px">
 <div class="overlay ov-tl">Appearance picture · a looking view, not a measurement · opens evenly lit (not how the Moon is lit today)</div>
 <div class="overlay ov-br">Legend appears here for the active measured map (existing scales)</div></div>
-<div class="ctrlbar"><span class="btn">Near side</span><span class="btn">Far side</span><span class="btn">◀ 15° W</span><span class="btn">15° E ▶</span><span class="btn">▲ N</span><span class="btn">▼ S</span><span class="btn">Zoom in</span><span class="btn">Zoom out</span><span class="btn">South pole</span></div>
-<div class="credits">Moon picture and maps: NASA / LRO teams (LROC, LOLA, Diviner, LEND, LAMP, Mini-RF) as credited in Sources.</div>
+<span class="prov">Visual: screenshot of the released Moon globe, local headless render 14 Dec</span>
+<div class="ctrlbar"><span class="btn">Near side</span><span class="btn">Far side</span><span class="btn">◀ 15° W</span><span class="btn">15° E ▶</span><span class="btn">▲ N</span><span class="btn">▼ S</span><span class="btn">Zoom in</span><span class="btn">Zoom out</span></div>
+<div class="credits">Moon picture and maps: NASA / LRO teams (LROC, LOLA, Diviner, LEND, LAMP, Mini-RF) as credited in Sources; Moon orientation: JPL DE440 via NAIF.</div>
 </section>
 <aside class="zone inspect"><p class="zlabel">Inspect · reading at the centre of view</p>
 <div class="insp"><div class="lab">Centre of view · 0° 0° · near side</div><div class="t">Appearance picture</div>
-<dl class="kv"><dt>Picture</dt><dd>holds about 5 km to a pixel at the equator; it blurs up close</dd><dt>Evidence</dt><dd><span class="chip ref">looking view · not a measurement</span></dd><dt>Reading</dt><dd>Choose a measured map (height, temperature, neutron, far-UV, radar) to read its value at the centre here, with its units, date range and legend.</dd></dl>
+<dl class="kv"><dt>Picture</dt><dd>about 5 km to a pixel at the equator; it blurs up close</dd><dt>Evidence</dt><dd><span class="chip ref">looking view · not a measurement</span></dd><dt>Reading</dt><dd>Choose a measured map to read its value at the centre here, with units, date range and legend.</dd></dl>
 <div class="qual">Not live, and not measured at the spacecraft position shown on this page.</div>
 <div class="disc">How to read this view · zoom does not add detail</div><a class="evlink" href="#">Evidence: Sources #moonglobe →</a></div>
-<p class="note">No value is invented in this mockup: the inspector shows the existing readout of the active map.</p>
-</aside></main></body></html>
+</aside></main>
+<section class="below" style="grid-template-columns:1fr"><div><h4>Spacecraft (LRO) — section below on the same page</h4><p class="note">Dated trajectory, time slider (earlier/later sample), ?t= opens an exact sample, CRaTER counts with its 145-group table, Mission and Sources and method. Unchanged content; restyled with the shared controls.</p></div></section></body></html>

@@ -1,0 +1,59 @@
+{
+ "what": "Live read-only measurements of the released site (main 2142b685; served files = C6 baseline), 14 Dec 2026 ~05:20-05:45 UTC (07:20-07:45 SAST), Claude.",
+ "conditions": "Claude desktop app built-in browser pane on Chad's MacBook (Durban network), background tab (document.hidden false as reported), HTTP cache state as found (earlier visits in this pane: some 304 revalidations). Resource Timing API. Cross-origin hosts (hub *.workers.dev, unpkg.com, NASA GIBS, Google Fonts CSS) expose no sizes without Timing-Allow-Origin, so they are counted, not sized. encodedBodySize = compressed body bytes (what a cold transfer carries, excluding headers); decodedBodySize = raw bytes after decompression; transferSize = what actually crossed the network in this run (0 = memory/disk cache; ~300 = 304 revalidation headers only). Timings are single samples with 100-200 ms polling resolution: indicative only, not budgets.",
+ "cold_page_same_origin": {
+  "index.html":    {"requests": 15, "encoded": 197172, "decoded": 601633, "transfer": 201672, "cross_origin_requests": {"hub": 11, "gibs": 1, "unpkg": 1, "fonts": 1}, "loadEventEnd_ms": 2115},
+  "timeline.html": {"requests": 4, "encoded": 61942, "decoded": 243672, "transfer": 40952, "cross_origin_requests": {"hub": 1, "fonts": 1}, "loadEventEnd_ms": 1447},
+  "moon.html":     {"requests": 16, "encoded": 1034704, "decoded": 1269452, "transfer": 556766, "cross_origin_requests": {"hub": 1, "unpkg": 1, "fonts": 1}, "loadEventEnd_ms": 2098},
+  "sun.html":      {"requests": 13, "encoded": 338917, "decoded": 476461, "transfer": 320627, "cross_origin_requests": {"hub": 5, "unpkg": 1, "fonts": 1}, "loadEventEnd_ms": 727},
+  "tides.html":    {"requests": 9, "encoded": 1409301, "decoded": 1527063, "transfer": 931569, "cross_origin_requests": {"unpkg": 1, "fonts": 1}, "loadEventEnd_ms": 660},
+  "animals.html":  {"requests": 21, "encoded": 105405, "decoded": 334310, "transfer": 111128, "cross_origin_requests": {"gibs": 1, "unpkg": 1, "fonts": 1}, "loadEventEnd_ms": 910},
+  "signals.html":  {"requests": 5, "encoded": 68402, "decoded": 259354, "transfer": 36133, "cross_origin_requests": {"fonts": 1}},
+  "sources.html":  {"requests": 4, "encoded": 154785, "decoded": 464189, "transfer": 95331, "cross_origin_requests": {"hub": 8, "fonts": 1}, "loadEventEnd_ms": 556}
+ },
+ "signals_first_open_in_one_page_session": [
+  {"id":"ov-open","viewer":"C0 overview","requests":1,"encoded":4608,"decoded":13432},
+  {"id":"em-open","viewer":"§1 Landsat","state":"ready","requests":5,"encoded":261080,"decoded":279157},
+  {"id":"s2-open","viewer":"C7 Sentinel-2C (needs §1 host ready)","state":"ready","requests":4,"encoded":248969,"decoded":262057},
+  {"id":"sf-open","viewer":"§2 spectra (+C2 overlay code on demand)","state":"ready","requests":2,"encoded":15269,"decoded":44596},
+  {"id":"sw-open","viewer":"§3 swell","requests":1,"encoded":25212,"decoded":79960},
+  {"id":"swd-open","viewer":"C4 directions (reads §3 selection)","state":"ready","requests":2,"encoded":74446,"decoded":208202},
+  {"id":"sd-open","viewer":"§4 recording","state":"ready","requests":3,"encoded":523377,"decoded":540397},
+  {"id":"ss-open","viewer":"§6 seismic","state":"ready","requests":5,"encoded":148447,"decoded":199845},
+  {"id":"sc-open","viewer":"C5 second station","state":"ready","requests":4,"encoded":62298,"decoded":77073},
+  {"id":"nm-open","viewer":"C6 normal modes","state":"ready","requests":4,"encoded":28034,"decoded":42447},
+  {"id":"si-open","viewer":"§7 infrasound","state":"ready","requests":2,"encoded":7749,"decoded":19394},
+  {"id":"sr-open","viewer":"§8 Schumann 11 days","state":"ready","requests":2,"encoded":8447,"decoded":23493},
+  {"id":"sm-open","viewer":"§9 magnetic","state":"ready","requests":2,"encoded":20156,"decoded":52135},
+  {"id":"io-open","viewer":"§9 ionosphere","state":"ready","requests":2,"encoded":22068,"decoded":25445},
+  {"id":"sx-open","viewer":"§10 X-rays","state":"ready","requests":2,"encoded":14308,"decoded":41246},
+  {"id":"ra-open","viewer":"§11 diagrams","requests":1,"encoded":5465,"decoded":13199},
+  {"id":"bp-open","viewer":"C13 band chart","requests":1,"encoded":8430,"decoded":19983},
+  {"id":"mk-open","viewer":"§12A MeerKAT","state":"ready","requests":2,"encoded":191470,"decoded":201705},
+  {"id":"gw-open","viewer":"§12B GW150914 (clips fetched on first Play, not measured)","state":"ready","requests":4,"encoded":47279,"decoded":73378}
+ ],
+ "signals_not_measured_here": ["§5 clips (per clip on Play)", "§4 C8 whole-day view (sd-v2)", "§8 C3 21-year view (sr-v2)", "§2 C2 overlay switch", "§3 period axis", "§6 P-excerpt/raw counts options", "audio playback bytes"],
+ "signals_reopen_after_close": [
+  {"viewer":"C5","requests":3,"encoded":55222,"decoded":59201,"note":"equals the release record's reopen figure"},
+  {"viewer":"C6","requests":3,"encoded":21527,"decoded":26568,"note":"equals the release record's reopen figure"}
+ ],
+ "signals_all_opened_session": {"usedJSHeapSize": 8895243, "audio_elements": 2, "canvases": 16, "note": "JS heap only; decoded images, canvases and GPU memory not included"},
+ "moon_first_choice": [
+  {"control":"mg-height","requests":1,"encoded":2127537,"decoded":2127537},
+  {"control":"mg-temp","requests":2,"encoded":2847574,"decoded":2847574},
+  {"control":"mg-lend","requests":2,"encoded":504348,"decoded":602102},
+  {"control":"mg-lamp","requests":2,"encoded":691302,"decoded":691302},
+  {"control":"mg-minirf","requests":2,"encoded":1490189,"decoded":1490189},
+  {"control":"mg-lroc","requests":4,"encoded":731378,"decoded":731378},
+  {"control":"mg-pts","requests":1,"encoded":81554,"decoded":81554},
+  {"control":"cr-toggle","requests":1,"encoded":1688,"decoded":3908}
+ ],
+ "animals_first_choice": [
+  {"control":"tgl-zebra-botswana-Z3866","requests":3,"encoded":148755,"decoded":445233},
+  {"control":"cor-tgl","requests":2,"encoded":38180,"decoded":244650}
+ ],
+ "route_checks_live": [
+  {"route":"moon.html?t=2026-06-10T12%3A00%3A00Z","result":"opened the exact sample: craft-state 'Historical snapshot — 10 Jun 2026, 12:00 UTC.', range 720 of 0-1440; craft-back href index.html (contextual history.back applies only after a Sky outbound visit, not exercised here)"}
+ ],
+ "earth_layers": "Earth now layer data comes from the hub (cross-origin, unsized by Resource Timing). Layer first-switch bytes are therefore not measured here; a hub-side or HAR measurement is named as a Checkpoint 2 gap."
+}

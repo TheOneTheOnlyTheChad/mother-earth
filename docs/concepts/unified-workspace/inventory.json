@@ -9,8 +9,9 @@
   "level": "A",
   "authority": "brand UI release `reviews/2026-12-03-brand-ui-release-record.md`",
   "lifecycle": "static",
-  "proof": "every page: 8 links resolve, exactly one `aria-current`, keyboard order",
-  "disp": "P"
+  "proof": "every page: 8 links resolve, exactly one `aria-current`, keyboard order; Sources shows its own current-page state",
+  "disp": "P",
+  "decisions": "D-01"
  },
  {
   "id": "SH-02",
@@ -23,7 +24,8 @@
   "authority": "style.css `.menu`",
   "lifecycle": "open/close, focus return",
   "proof": "Escape/Tab/focus-return task at 390 and 1440 px",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "SH-03",
@@ -36,7 +38,8 @@
   "authority": "Chad 3 Dec branding decision (memory areas/branding)",
   "lifecycle": "static",
   "proof": "visual comparison against baseline screenshots; logo hash unchanged",
-  "disp": "K"
+  "disp": "K",
+  "decisions": ""
  },
  {
   "id": "SH-04",
@@ -49,7 +52,8 @@
   "authority": "rev 3 §8",
   "lifecycle": "timer 1 s; must stop when hidden? (existing behaviour kept)",
   "proof": "label text present on all pages; no visual time replaced by it",
-  "disp": "F"
+  "disp": "F",
+  "decisions": ""
  },
  {
   "id": "SH-05",
@@ -62,7 +66,8 @@
   "authority": "REGISTER.md per source; rev 3 §16, §19.4",
   "lifecycle": "static",
   "proof": "credit-presence map (one row per REGISTER source) checked per page",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "SH-06",
@@ -74,8 +79,9 @@
   "level": "A",
   "authority": "style.css; rev 3 §6",
   "lifecycle": "n/a",
-  "proof": "contrast ratios measured for --fg/--dim on --bg/--panel; no change to layer colours",
-  "disp": "D"
+  "proof": "contrast ratios measured for --fg/--dim on --bg/--panel; no change to layer colours; font faces actually loaded (document.fonts) and cost measured",
+  "disp": "D",
+  "decisions": "D-03"
  },
  {
   "id": "EN-01",
@@ -88,7 +94,8 @@
   "authority": "BARE-EARTH-LAYERS-PROPOSAL; rev 3 §9",
   "lifecycle": "one instance; render loop as today",
   "proof": "start with zero layers on; globe canvas measured after layout",
-  "disp": "K"
+  "disp": "K",
+  "decisions": ""
  },
  {
   "id": "EN-02",
@@ -96,12 +103,13 @@
   "kind": "control",
   "item": "Layers panel (`Layers · none on`) with 17 switches and \"Switch everything off\"",
   "current": "`#layers-btn`, panel switches `[role=switch]`, `#layers-off`",
-  "proposed": "Choose zone: themed groups (Hazards & events · Fire & land · Ocean · Atmosphere & space · Human activity · Context) with evidence labels; same switches, one state",
+  "proposed": "Choose zone: themed groups with evidence labels; every group stays reachable at every width (narrow: collapsed group headers that open in place, never removed); same switches, one state",
   "level": "A",
   "authority": "rev 3 §9.1; LEGEND-ACTIVE-PROPOSAL",
   "lifecycle": "switch → existing layer state only",
   "proof": "each themed switch and its reading-card switch show the same state after toggling either (duplicate-control test, rev 3 App. A)",
-  "disp": "F"
+  "disp": "F",
+  "decisions": ""
  },
  {
   "id": "EN-03",
@@ -114,7 +122,8 @@
   "authority": "rev 3 §9.3",
   "lifecycle": "shared state",
   "proof": "as EN-02",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "EN-04",
@@ -127,7 +136,22 @@
   "authority": "SPEC-v0.3; FRESHNESS-WORDING-PROPOSAL; Sources #windows #dates",
   "lifecycle": "polling as today (no rate change)",
   "proof": "card text equality for fixture snapshots per state (current/degraded/partial/unknown/no snapshot)",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
+ },
+ {
+  "id": "EN-04b",
+  "page": "index",
+  "kind": "reading",
+  "item": "Reading-only products (Kp, CO₂, sea ice): index readings with no map layer (\"index — planetary, not a map layer\", \"per hemisphere, not a map layer\")",
+  "current": "right-column cards with no globe switch",
+  "proposed": "Inspect zone Readings only; never shown with a layer switch in Choose (R3); Choose may list them under \"Readings without a map\" as links that scroll/focus the card",
+  "level": "A",
+  "authority": "REGISTER NOAA SWPC, NOAA GML, NSIDC entries",
+  "lifecycle": "polling as today",
+  "proof": "no switch rendered for these products; card states FRESH COPY/CURRENT/UNKNOWN identical to baseline under fixtures",
+  "disp": "K",
+  "decisions": ""
  },
  {
   "id": "EN-05",
@@ -140,7 +164,8 @@
   "authority": "per-layer proposals in docs/concepts; Sources #drifters #oceanheat #dustrgb #nightlights #wind #soil #plastic #orbital #arts #sky",
   "lifecycle": "each loads only on its own switch (existing)",
   "proof": "switch-on request count unchanged per layer (fixture); off = no request",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "EN-06",
@@ -153,7 +178,8 @@
   "authority": "rev 3 §7 Level A list",
   "lifecycle": "static",
   "proof": "string-presence map per card, checked visible at 390/1024/1440",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "EN-07",
@@ -166,7 +192,8 @@
   "authority": "Sources #imagery",
   "lifecycle": "static per load",
   "proof": "present and unclipped at 3 widths",
-  "disp": "K"
+  "disp": "K",
+  "decisions": ""
  },
  {
   "id": "EN-08",
@@ -179,7 +206,8 @@
   "authority": "LEGEND-ACTIVE-PROPOSAL",
   "lifecycle": "reflects layer state",
   "proof": "legend rows = drawn layers under fixtures incl. a loading and a failed layer",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "EN-09",
@@ -192,7 +220,8 @@
   "authority": "Sources #place",
   "lifecycle": "selection owned by app.js",
   "proof": "select fixture quake → inspector shows same fields as baseline",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "EN-10",
@@ -205,20 +234,22 @@
   "authority": "Sources #search",
   "lifecycle": "as today",
   "proof": "search fixture returns same results and limitation text",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "EN-11",
   "page": "index",
   "kind": "control",
-  "item": "Sky zoom-out: Earth / +Moon / +Sun, re-frame, zoom in/out, Explore the Moon/Sun links, Back to Earth",
+  "item": "Sky zoom-out: Earth / +Moon / +Sun, re-frame, zoom in/out, Explore the Moon/Sun links (dated `?t=`), Back to Earth, with contextual return state",
   "current": "`#zoom-a/b/c`, `#zoom-reframe`, `#zoom-in/out`, `#zoom-moon/sun`, `#zoom-back`",
-  "proposed": "Explore zone mode (opened from the two-clocks card as today)",
+  "proposed": "Provisional page mode \"Sky\" (D-10) that invokes the SAME existing skyscene entry; the two-clocks card keeps its button; return state, focus and `?t=` links preserved exactly",
   "level": "A",
   "authority": "SKY-ZOOM-OUT-*, Sources #sky-scene",
   "lifecycle": "scene start/stop as today",
-  "proof": "open, operate, back to Earth; globe redraws at visible size",
-  "disp": "P"
+  "proof": "open, operate, back to Earth; globe redraws at visible size; outbound Explore links carry `?t=<date>` (skyscene.js:481); leaving records the stop in history.state.skyReturn and sessionStorage me.sky.out; Back restores the stop and focuses the link (skyscene.js:474–501, pageshow)",
+  "disp": "F",
+  "decisions": "D-10"
  },
  {
   "id": "EN-12",
@@ -231,7 +262,8 @@
   "authority": "SKY-TWO-CLOCKS-PROPOSAL",
   "lifecycle": "as today",
   "proof": "tab semantics and keyboard",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "EN-13",
@@ -243,8 +275,9 @@
   "level": "A",
   "authority": "REGISTER.md",
   "lifecycle": "static",
-  "proof": "credit map: every source in REGISTER that index.html credits today stays reachable within one action at every width",
-  "disp": "D"
+  "proof": "credit map: every source in REGISTER that index.html credits today stays reachable within one action at every width; default = current visible strip until each source's placement terms are mapped",
+  "disp": "D",
+  "decisions": "D-05"
  },
  {
   "id": "EN-14",
@@ -257,7 +290,8 @@
   "authority": "app.js ME.webglMissing",
   "lifecycle": "no globe",
   "proof": "WebGL-off run: readings visible, message shown",
-  "disp": "K"
+  "disp": "K",
+  "decisions": ""
  },
  {
   "id": "EN-15",
@@ -270,7 +304,8 @@
   "authority": "INTERMEDIATE-WIDTHS-PROPOSAL",
   "lifecycle": "as today",
   "proof": "390 px task: switch a layer, see it drawn, read its card",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "EN-16",
@@ -283,7 +318,8 @@
   "authority": "anchor map",
   "lifecycle": "static",
   "proof": "all 108 referenced anchors resolve (baseline: 108/108)",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "TL-01",
@@ -296,7 +332,8 @@
   "authority": "TIMELINE-TRAVEL-PROPOSAL; GPT spec rev 1",
   "lifecycle": "catalogue fetched from hub once",
   "proof": "with fixture catalogue: same plotted entries and positions",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "TL-02",
@@ -309,7 +346,8 @@
   "authority": "timeline.js",
   "lifecycle": "no axis",
   "proof": "hub-blocked run shows message and full list (observed locally 14 Dec)",
-  "disp": "K"
+  "disp": "K",
+  "decisions": ""
  },
  {
   "id": "TL-03",
@@ -322,7 +360,8 @@
   "authority": "TIMELINE-STORY-PROPOSAL",
   "lifecycle": "selection owned by timeline.js",
   "proof": "select entry → inspector fields equal baseline drawer",
-  "disp": "F"
+  "disp": "F",
+  "decisions": ""
  },
  {
   "id": "TL-04",
@@ -335,7 +374,8 @@
   "authority": "rev 3 §14",
   "lifecycle": "static",
   "proof": "all entry anchors resolve and scroll the entry into view",
-  "disp": "K"
+  "disp": "K",
+  "decisions": ""
  },
  {
   "id": "TL-05",
@@ -348,7 +388,8 @@
   "authority": "rev 3 §14",
   "lifecycle": "static",
   "proof": "string-presence map per entry",
-  "disp": "K"
+  "disp": "K",
+  "decisions": ""
  },
  {
   "id": "TL-06",
@@ -361,7 +402,8 @@
   "authority": "TIMELINE R2",
   "lifecycle": "as today",
   "proof": "both open and close; text identical",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "TL-07",
@@ -374,7 +416,8 @@
   "authority": "rev 3 §4 evidence and revision",
   "lifecycle": "static",
   "proof": "anchors resolve",
-  "disp": "K"
+  "disp": "K",
+  "decisions": ""
  },
  {
   "id": "TL-08",
@@ -387,7 +430,8 @@
   "authority": "REGISTER ICS entry",
   "lifecycle": "static",
   "proof": "credit map",
-  "disp": "K"
+  "disp": "K",
+  "decisions": ""
  },
  {
   "id": "MO-01",
@@ -400,7 +444,8 @@
   "authority": "MOON-SUN-GLOBES-PROPOSAL",
   "lifecycle": "one globe instance",
   "proof": "camera buttons operate view; centre readout updates",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "MO-02",
@@ -408,25 +453,69 @@
   "kind": "control",
   "item": "Mutually exclusive surface maps: appearance / height (LOLA) / temperature (Diviner, noon|midnight) / LEND / LAMP / Mini-RF",
   "current": "`#mg-height`, `#mg-temp`(+radio), `#mg-lend`, `#mg-lamp`, `#mg-minirf`",
-  "proposed": "Choose zone \"Surface map\" as one radio group (one map at a time — current behaviour made explicit)",
+  "proposed": "Choose zone \"Surface map\": Appearance (default) or one measured map, as one group; Diviner keeps its noon | midnight sub-choice inside the temperature row; choosing a map runs the existing coordinator (lighting saved/locked, restored on exit)",
   "level": "A",
   "authority": "MOON-LRO-SCIENCE-PROPOSAL; Sources #moonheight #moontemp #moonlend #moonlamp #moonminirf",
   "lifecycle": "each map loads on first choice; switching releases the previous texture (to confirm per D-lifecycle)",
-  "proof": "choose each map in turn: exactly one active, legend matches, sunlight state as today",
-  "disp": "F"
+  "proof": "choose each map in turn: exactly one active, legend matches, lighting lock/restore as MO-03; first-choice bytes as measured (height 2.13 MB, temperature 2.85 MB)",
+  "disp": "F",
+  "decisions": ""
  },
  {
   "id": "MO-03",
   "page": "moon",
   "kind": "control",
-  "item": "Independent overlays and tools: Lit as now, As seen from Earth now, LRO dated path, Apollo 11 site (LROC, area/site, pointer, retry), LOLA laser pass (frames, next return, turn to pass)",
-  "current": "`#mg-lit`, `#mg-earth`, `#mg-lro`, `#mg-lroc*`, `#mg-pts*`",
-  "proposed": "Choose zone \"Overlays & sites\" as independent switches; frame stepping beside the globe when active",
+  "item": "Lighting: \"Lit as now\" and the dependent \"As seen from Earth now\" (shown only while lit; moonglobe.js:234)",
+  "current": "`#mg-lit`, `#mg-earth`",
+  "proposed": "Choose zone \"Lighting\" group: Lit as now switch; As seen from Earth now appears beneath it only while lit (unchanged condition). While a measured map is shown both are locked with the existing reason text; on leaving the map the prior lighting is restored and Earth view is NOT reopened (moonsci.js:661–673)",
   "level": "A",
-  "authority": "Sources #moonlroc #moonlolapts",
-  "lifecycle": "each loads on demand",
-  "proof": "each toggles independently; LROC retry path works under failure fixture",
-  "disp": "P"
+  "authority": "docs/concepts/MOON-LIT-AS-NOW-PROPOSAL.md; moonsci.js; moonglobe.js",
+  "lifecycle": "saved once on entering a map; lock; restore on exit",
+  "proof": "lit on → choose height: lit off and both locked; leave height: lit restored, earth view off; earth view hidden while unlit",
+  "disp": "P",
+  "decisions": ""
+ },
+ {
+  "id": "MO-03b",
+  "page": "moon",
+  "kind": "control",
+  "item": "LRO dated path overlay and its link to the spacecraft time slider (`#mg-lro-time` focuses `#craft-range`)",
+  "current": "`#mg-lro`, moonglobe.js:143",
+  "proposed": "Overlays group; the link to the spacecraft time stays a working in-page link (both sections stay rendered: Moon modes are in-page sections, not hidden panels)",
+  "level": "A",
+  "authority": "docs/concepts/MOON-LRO-DATED-PATH-PROPOSAL.md",
+  "lifecycle": "shared with craft section",
+  "proof": "path on; follow time link: focus lands on the slider; slider change updates the overlay",
+  "disp": "P",
+  "decisions": ""
+ },
+ {
+  "id": "MO-03c",
+  "page": "moon",
+  "kind": "viewer",
+  "item": "Apollo 11 detailed site (LROC): area/site choice, pointer, retry, and its own image panel",
+  "current": "`#mg-lroc`, `#mg-lroc-ptr`, `#mg-lroc-retry`, radios area/site",
+  "proposed": "Sites group; its image panel opens beside/below the globe in Explore (not a globe overlay only)",
+  "level": "A",
+  "authority": "REGISTER NASA PDS LROC entry; Sources #moonlroc",
+  "lifecycle": "loads on first choice (4 requests, 731 KB measured)",
+  "proof": "area/site radio and pointer behave as baseline; failure fixture shows retry",
+  "disp": "P",
+  "decisions": ""
+ },
+ {
+  "id": "MO-03d",
+  "page": "moon",
+  "kind": "viewer",
+  "item": "One LOLA laser pass: frame stepping, next return, read nearest return, turn to the pass",
+  "current": "`#mg-pts*`",
+  "proposed": "Sites group; frame controls appear beside the globe while active",
+  "level": "A",
+  "authority": "REGISTER LOLA RDR entry; Sources #moonlolapts",
+  "lifecycle": "loads on first choice (1 request, 82 KB)",
+  "proof": "frame/return stepping reaches the same readouts as baseline",
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "MO-04",
@@ -439,7 +528,8 @@
   "authority": "per-product Sources anchors",
   "lifecycle": "reads current map state only (no second fetch)",
   "proof": "known-position fixture: value equals baseline readout",
-  "disp": "F"
+  "disp": "F",
+  "decisions": ""
  },
  {
   "id": "MO-05",
@@ -452,7 +542,8 @@
   "authority": "MOON-LRO-SCIENCE-CLOSEOUT §6",
   "lifecycle": "static",
   "proof": "string-presence map tied to the active map",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "MO-06",
@@ -460,12 +551,13 @@
   "kind": "viewer",
   "item": "LRO spacecraft view: dated trajectory, time slider (earlier/later sample), enlarged-marker explanation",
   "current": "`#craft-range`, `#craft-prev/next`",
-  "proposed": "Second mode of the same page: \"Spacecraft\" tab beside \"Surface\"; time, position and instrument record shown together, calculated vs observed kept distinct",
+  "proposed": "In-page section \"Spacecraft (LRO)\" reached from the page section bar (Surface | Spacecraft are in-page sections, both rendered; no hidden globe); `?t=` opens the exact sample as today",
   "level": "A",
   "authority": "MOON-AND-SUN-SPACECRAFT-PROPOSAL; MOON-LRO-DATED-PATH-PROPOSAL",
   "lifecycle": "slider state retained across mode switch",
-  "proof": "slider at fixed sample → position text equals baseline",
-  "disp": "F"
+  "proof": "`moon.html?t=2026-06-10T12:00:00Z` opens \"Historical snapshot — 10 Jun 2026, 12:00 UTC\" (live check 14 Dec)",
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "MO-07",
@@ -478,7 +570,8 @@
   "authority": "Sources #mooncrater",
   "lifecycle": "loads on toggle",
   "proof": "table rows = 145",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "MO-08",
@@ -491,20 +584,22 @@
   "authority": "Sources #skycraft",
   "lifecycle": "static",
   "proof": "anchors resolve",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "MO-09",
   "page": "moon",
   "kind": "control",
-  "item": "\"Back to Earth\" button",
+  "item": "\"Back to Earth\" with contextual return: after a Sky outbound visit (sessionStorage `me.sky.out`, same-origin referrer) a plain click calls `history.back()` and Earth restores the Sky stop and focus; otherwise it is a normal link to index.html (craft.js:49–55)",
   "current": "`#craft-back`",
-  "proposed": "Kept as a secondary link in the page header area; header tabs already provide it (D-07)",
+  "proposed": "Kept at the top of the page (above both in-page sections), behaviour unchanged (D-07 keep)",
   "level": "A",
-  "authority": "sky zoom-out flow",
-  "lifecycle": "static",
-  "proof": "link target index.html",
-  "disp": "D"
+  "authority": "craft.js; skyscene.js:474–501",
+  "lifecycle": "history-based return",
+  "proof": "from Earth Sky stop B → Explore the Moon → Back to Earth: Earth reopens Sky at stop B and focuses the Moon link; direct visit → Back to Earth loads index.html",
+  "disp": "K",
+  "decisions": "D-07, D-10"
  },
  {
   "id": "SU-01",
@@ -517,7 +612,8 @@
   "authority": "SUN-REFERENCE-GLOBE spec rev 1",
   "lifecycle": "one globe",
   "proof": "camera operates; reset restores both picture and view (existing)",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "SU-02",
@@ -530,7 +626,8 @@
   "authority": "Sources #sunreference #sunglobe",
   "lifecycle": "recent picture fetched hourly by hub (read only)",
   "proof": "switching shows the right heading (\"Reference composite — not the Sun now\" / recent date)",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "SU-03",
@@ -543,7 +640,8 @@
   "authority": "rev 3 §11",
   "lifecycle": "static",
   "proof": "string-presence",
-  "disp": "K"
+  "disp": "K",
+  "decisions": ""
  },
  {
   "id": "SU-04",
@@ -551,12 +649,13 @@
   "kind": "viewer",
   "item": "Parker Solar Probe trajectory with time slider",
   "current": "`#craft-range`",
-  "proposed": "Spacecraft mode as MO-06",
+  "proposed": "In-page section \"Parker Solar Probe\" as MO-06; `?t=` behaviour as today",
   "level": "A",
-  "authority": "MOON-AND-SUN-SPACECRAFT-PROPOSAL",
+  "authority": "docs/concepts/MOON-AND-SUN-SPACECRAFT-PROPOSAL.md",
   "lifecycle": "as MO-06",
-  "proof": "as MO-06",
-  "disp": "F"
+  "proof": "as MO-06 with a Parker sample",
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "SU-05",
@@ -569,7 +668,8 @@
   "authority": "Sources #sunparkerdata; rev 3 §11",
   "lifecycle": "chart on view",
   "proof": "gap label text exact; partial-hour distinctions kept",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "SU-06",
@@ -582,20 +682,22 @@
   "authority": "Sources #sunwispr",
   "lifecycle": "image on view",
   "proof": "date label present",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "SU-07",
   "page": "sun",
   "kind": "control",
-  "item": "Back to Earth; Details → sources.html#sunreference",
+  "item": "Back to Earth (contextual return, as MO-09); Details → sources.html#sunreference",
   "current": "`#craft-back`",
-  "proposed": "As MO-09 and SH-05",
+  "proposed": "As MO-09; Details as SH-05",
   "level": "A",
-  "authority": "—",
-  "lifecycle": "static",
-  "proof": "link targets",
-  "disp": "D"
+  "authority": "craft.js",
+  "lifecycle": "history-based return",
+  "proof": "as MO-09 for the Sun stop",
+  "disp": "K",
+  "decisions": "D-07, D-10"
  },
  {
   "id": "TD-01",
@@ -608,7 +710,8 @@
   "authority": "TIDES-EXPLORER-SPEC-GPT-rev1",
   "lifecycle": "render loop; play/pause",
   "proof": "drag/keys move Moon; cross-section updates",
-  "disp": "K"
+  "disp": "K",
+  "decisions": ""
  },
  {
   "id": "TD-02",
@@ -621,7 +724,8 @@
   "authority": "TIDES-EXPLORER-PROPOSAL",
   "lifecycle": "Play stops when hidden (to verify)",
   "proof": "each control → same readout as baseline at fixed angles",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "TD-03",
@@ -634,7 +738,8 @@
   "authority": "TIDES-EXPLORER-PROPOSAL",
   "lifecycle": "reads scene state",
   "proof": "readout at 0/90/180/270°",
-  "disp": "K"
+  "disp": "K",
+  "decisions": ""
  },
  {
   "id": "TD-04",
@@ -647,7 +752,8 @@
   "authority": "rev 3 §12",
   "lifecycle": "static",
   "proof": "string-presence at 3 widths",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "TD-05",
@@ -660,7 +766,8 @@
   "authority": "memory areas/tides (dedication live 25 Nov)",
   "lifecycle": "static",
   "proof": "dedication text present",
-  "disp": "K"
+  "disp": "K",
+  "decisions": ""
  },
  {
   "id": "AN-01",
@@ -673,7 +780,8 @@
   "authority": "ANIMALS-CONCEPT-REV1",
   "lifecycle": "static",
   "proof": "present at 3 widths",
-  "disp": "K"
+  "disp": "K",
+  "decisions": ""
  },
  {
   "id": "AN-02",
@@ -686,7 +794,8 @@
   "authority": "ANIMALS-SATELLITE-PROPOSAL",
   "lifecycle": "one globe",
   "proof": "fallback text present when backdrop blocked (observed locally)",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "AN-03",
@@ -694,12 +803,13 @@
   "kind": "control",
   "item": "Journey switches, one at a time (zebra Z3866; white shark 118845; false killer whale 98364; waved albatross), grouped Land/Sea/Air with evidence badge and per-journey \"Study, credit, licence and what was left out\" link",
   "current": "`#tgl-*`, `#an-panel`",
-  "proposed": "Choose zone \"Journeys\" (radio-like single selection made explicit; current behaviour switches the first off)",
+  "proposed": "Choose zone \"Journeys\": at most one journey active, with an explicit \"None\" (all off) choice that is the default; pressing the active journey (or None) calls the existing `select(null)` path: aborts pending work, stops replay, clears objects (animals-journey.js:353–361, 378); pagehide/pageshow switch off as today (:386–387)",
   "level": "A",
-  "authority": "ANIMALS-PROPOSAL; quality rules FKW/white sharks",
-  "lifecycle": "one journey active",
-  "proof": "switching journeys leaves one active; replay resets as today",
-  "disp": "F"
+  "authority": "docs/concepts/ANIMALS-PROPOSAL.md; animals-journey.js",
+  "lifecycle": "one or none; abort on change; off on pagehide",
+  "proof": "fresh load: None selected, no journey request; choose A then B: A request aborted, one active; choose None: replay stopped, objects cleared, late answer refused; Back after leaving: nothing on",
+  "disp": "F",
+  "decisions": ""
  },
  {
   "id": "AN-04",
@@ -712,7 +822,8 @@
   "authority": "ANIMALS-PROPOSAL",
   "lifecycle": "animation stops on journey change and page hide",
   "proof": "play/stop/return task; no animation after leaving",
-  "disp": "F"
+  "disp": "F",
+  "decisions": ""
  },
  {
   "id": "AN-05",
@@ -725,7 +836,8 @@
   "authority": "rev 3 §13",
   "lifecycle": "reads replay state",
   "proof": "fixture time → same fix text",
-  "disp": "F"
+  "disp": "F",
+  "decisions": ""
  },
  {
   "id": "AN-06",
@@ -738,7 +850,8 @@
   "authority": "ANIMALS-QUALITY-RULE-*",
   "lifecycle": "static",
   "proof": "string-presence",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "AN-07",
@@ -751,7 +864,8 @@
   "authority": "ANIMALS-CORRIDOR-PROPOSAL",
   "lifecycle": "loads on switch",
   "proof": "corridor on/off; failure retry",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "AN-08",
@@ -764,7 +878,8 @@
   "authority": "ANIMALS-PENGUIN-CHART-PROPOSAL",
   "lifecycle": "static",
   "proof": "22 cards; values equal baseline",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "AN-09",
@@ -777,7 +892,8 @@
   "authority": "ANIMALS-ASSESSMENT-CARD-PROPOSAL",
   "lifecycle": "static",
   "proof": "card fields equal baseline",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "AN-10",
@@ -785,12 +901,13 @@
   "kind": "text",
   "item": "Long duplicate \"Recorded animal journeys\" section (study details per journey, anchors `#zebra-botswana-Z3866` etc., \"Go to this journey's switch\")",
   "current": "H2 `#journeys` (page bottom)",
-  "proposed": "Moved into the selected journey's Inspect panel as Level B \"Study, credit, licence\"; anchors kept as compatibility targets (scroll + select)",
+  "proposed": "Moved into each journey's Inspect panel as Level B \"Study, credit, licence\"; the study anchors stay as real targets in the page; `#journey=<id>` keeps its current behaviour: scroll the switch into view and focus it, switching nothing on (animals-journey.js:393–398)",
   "level": "B/C",
   "authority": "rev 3 §13 (\"without navigating a long duplicate layout\")",
   "lifecycle": "static",
-  "proof": "every study anchor resolves; `#journey=` hash still selects",
-  "disp": "F"
+  "proof": "every study anchor renders in view; `#journey=<id>` focuses that switch with nothing switched on (baseline 4/4, linkcheck)",
+  "disp": "F",
+  "decisions": ""
  },
  {
   "id": "AN-11",
@@ -803,7 +920,8 @@
   "authority": "ANIMALS-RELEASE-ASSESSMENT",
   "lifecycle": "as today",
   "proof": "withheld fixture stays withheld",
-  "disp": "K"
+  "disp": "K",
+  "decisions": ""
  },
  {
   "id": "SG-01",
@@ -816,7 +934,8 @@
   "authority": "master spec",
   "lifecycle": "static",
   "proof": "string-presence",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "SG-02",
@@ -829,7 +948,8 @@
   "authority": "rev 3 §15",
   "lifecycle": "selection drives one viewer host",
   "proof": "14 selectable subjects; each selection shows the right section; label ↔ heading map",
-  "disp": "F"
+  "disp": "F",
+  "decisions": ""
  },
  {
   "id": "SG-03",
@@ -842,7 +962,8 @@
   "authority": "SIGNALS-OVERVIEW-PROPOSAL rev 2.1 (C0)",
   "lifecycle": "deliberate open",
   "proof": "four panels; 67 marks; distinctions text present",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "SG-04",
@@ -850,12 +971,13 @@
   "kind": "viewer",
   "item": "§1 Landsat 9 Cape Town four views + C7 Sentinel-2C comparison (`#em-open`, `#s2-open`)",
   "current": "section `#em`",
-  "proposed": "Subject 1 viewer host; C7 as a secondary view tab inside subject 1",
+  "proposed": "Subject 1. C7 stays a dependent view: its control appears only after the §1 Landsat host is ready and it reads the host's selected view and place (signals-s2pair.js:17, 61, 103–131); not a standalone tab",
   "level": "A",
-  "authority": "release records §1, C7",
-  "lifecycle": "deliberate open; C7 budgets",
-  "proof": "first open 4 files; C7 first use 262,057 B (historical cap)",
-  "disp": "F"
+  "authority": "reviews/2026-12-03-signals-landsat-release-record.md; reviews/2026-12-13-signals-c7-release-record.md",
+  "lifecycle": "deliberate open; C7 requires §1 ready; released host releases C7",
+  "proof": "measured first open §1 5 req / 261,080 B encoded; C7 4 req / 248,969 B; with §1 not ready the C7 control is unavailable",
+  "disp": "F",
+  "decisions": ""
  },
  {
   "id": "SG-05",
@@ -868,7 +990,8 @@
   "authority": "§2, C2 records",
   "lifecycle": "deliberate",
   "proof": "kaolinite B5 withheld; bars equal USGS",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "SG-06",
@@ -876,12 +999,13 @@
   "kind": "viewer",
   "item": "§3 Ocean swell spectrogram (f/T axis) + C4 wave directions (`#sw-open`, `#swd-open`)",
   "current": "section `#swell`",
-  "proposed": "Subject 3; C4 as secondary view",
+  "proposed": "Subject 3. C4 stays dependent on the §3 selection through `__swellBridge` (signals.js:38–44; signals-swelldir.js:4) and opens below the spectrum for the selected half-hour",
   "level": "A",
-  "authority": "§3, C4",
-  "lifecycle": "deliberate",
-  "proof": "checkbox reset carried (C4-a)",
-  "disp": "P"
+  "authority": "reviews/2026-12-11-signals-c4-release-record.md",
+  "lifecycle": "reads §3 selection; close available",
+  "proof": "selected record change updates C4; C4-a checkbox reset carried",
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "SG-07",
@@ -894,7 +1018,8 @@
   "authority": "§4, C8",
   "lifecycle": "audio: user action only; outgoing pauses",
   "proof": "switch subject while playing → audio paused, no restart on return",
-  "disp": "F"
+  "disp": "F",
+  "decisions": ""
  },
  {
   "id": "SG-08",
@@ -907,7 +1032,8 @@
   "authority": "§5 release record",
   "lifecycle": "audio user action only",
   "proof": "as SG-07; transformation labels present",
-  "disp": "F"
+  "disp": "F",
+  "decisions": ""
  },
  {
   "id": "SG-09",
@@ -915,12 +1041,13 @@
   "kind": "viewer",
   "item": "§6 Seismic hour at Sutherland (×800 audio, P excerpt) + C5 second station + C6 normal modes",
   "current": "section `#seismic`, `#ss-open`, `#sc-open`, `#nm-open`",
-  "proposed": "Subject 6 with three views (Recording · Second station · Earth ringing)",
+  "proposed": "Subject 6 with three views. §6 recording owns audio; C5 (independent pinned SUR envelope fetch, own close) and C6 (independent LHZ data, own close, no audio) are not tied to the §6 selection",
   "level": "A",
-  "authority": "§6, C5, C6",
-  "lifecycle": "deliberate; C6 no audio",
-  "proof": "C6 seven rows; C5 delay table; audio labels",
-  "disp": "F"
+  "authority": "reviews/2026-12-12-signals-c5-release-record.md; reviews/2026-12-13-signals-c6-release-record.md",
+  "lifecycle": "each its own open/close; reopen 3 requests each (measured)",
+  "proof": "C5 reopen 3 req / 59,201 B decoded; C6 reopen 3 req / 26,568 B (live, equal to records); C6 seven rows",
+  "disp": "F",
+  "decisions": ""
  },
  {
   "id": "SG-10",
@@ -933,7 +1060,8 @@
   "authority": "§7",
   "lifecycle": "deliberate",
   "proof": "ten detections",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "SG-11",
@@ -946,7 +1074,8 @@
   "authority": "§8, C3",
   "lifecycle": "switch cancellation asymmetric (carried)",
   "proof": "as baseline",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "SG-12",
@@ -959,7 +1088,8 @@
   "authority": "§9 magnetic",
   "lifecycle": "deliberate",
   "proof": "selection reaches #magnetic",
-  "disp": "F"
+  "disp": "F",
+  "decisions": ""
  },
  {
   "id": "SG-13",
@@ -972,7 +1102,8 @@
   "authority": "SANSA permission 8 Dec (plan §C17)",
   "lifecycle": "deliberate",
   "proof": "exact acknowledgement string and LGDC link present with the image at every width",
-  "disp": "F"
+  "disp": "F",
+  "decisions": ""
  },
  {
   "id": "SG-14",
@@ -985,7 +1116,8 @@
   "authority": "§10",
   "lifecycle": "deliberate",
   "proof": "no C1 request; five flare markers",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "SG-15",
@@ -998,7 +1130,8 @@
   "authority": "§11, C13",
   "lifecycle": "code only",
   "proof": "12 allocations; reference-only wording",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "SG-16",
@@ -1011,7 +1144,8 @@
   "authority": "§12A (CC BY-NC 4.0)",
   "lifecycle": "deliberate",
   "proof": "credit present",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "SG-17",
@@ -1024,7 +1158,8 @@
   "authority": "§12B",
   "lifecycle": "audio user action",
   "proof": "labels \"+400 Hz\" present",
-  "disp": "F"
+  "disp": "F",
+  "decisions": ""
  },
  {
   "id": "SG-18",
@@ -1037,7 +1172,8 @@
   "authority": "section records",
   "lifecycle": "static",
   "proof": "strip text equality for all 14 subjects",
-  "disp": "K"
+  "disp": "K",
+  "decisions": ""
  },
  {
   "id": "SG-19",
@@ -1050,7 +1186,8 @@
   "authority": "section records",
   "lifecycle": "static",
   "proof": "count of details per subject equals baseline (26)",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "SG-20",
@@ -1058,12 +1195,13 @@
   "kind": "link",
   "item": "Section anchors (#em #spectral #swell #sound #calls #seismic #infrasound #schumann #magnetic #solar #radio #radioastro #gw) as direct links",
   "current": "catalogue hrefs; external links into the page",
-  "proposed": "Kept: loading signals.html#x selects subject x; Back/Forward move between subjects without restarting audio (D-02)",
+  "proposed": "Kept: loading signals.html#x selects subject x (deep link wins over the Overview default); each deliberate subject change is one history step, repeated selection not duplicated; secondary views do not add history; focus moves to the subject heading; audio never restarts (D-02, D-04)",
   "level": "A",
   "authority": "rev 3 §15",
   "lifecycle": "history entry per selection (proposal)",
-  "proof": "each anchor opens its subject; Back returns to the previous subject; audio stays paused",
-  "disp": "F"
+  "proof": "all 15 Signals anchors (incl. #overview, #ionosphere) render in view today (linkcheck); after the build: each opens and shows its subject, Back returns to the previous subject with audio paused",
+  "disp": "F",
+  "decisions": "D-02, D-04"
  },
  {
   "id": "SG-21",
@@ -1076,7 +1214,8 @@
   "authority": "rev 3 §18",
   "lifecycle": "n/a",
   "proof": "no-script run shows all 14 sections; print preview contains all evidence strips",
-  "disp": "F"
+  "disp": "F",
+  "decisions": ""
  },
  {
   "id": "SD-01",
@@ -1089,7 +1228,8 @@
   "authority": "Sources #report",
   "lifecycle": "reads hub snapshots",
   "proof": "report text template unchanged",
-  "disp": "K"
+  "disp": "K",
+  "decisions": ""
  },
  {
   "id": "SD-02",
@@ -1102,7 +1242,8 @@
   "authority": "rev 3 §16",
   "lifecycle": "static",
   "proof": "every one of the 92 ids still reachable from the grouped index",
-  "disp": "F"
+  "disp": "F",
+  "decisions": ""
  },
  {
   "id": "SD-03",
@@ -1115,7 +1256,8 @@
   "authority": "SPEC-v0.3",
   "lifecycle": "static",
   "proof": "anchors resolve",
-  "disp": "K"
+  "disp": "K",
+  "decisions": ""
  },
  {
   "id": "SD-04",
@@ -1128,7 +1270,8 @@
   "authority": "REGISTER.md",
   "lifecycle": "static",
   "proof": "entry count equals baseline; acknowledgement strings identical",
-  "disp": "P"
+  "disp": "P",
+  "decisions": ""
  },
  {
   "id": "SD-05",
@@ -1141,7 +1284,8 @@
   "authority": "carried limit",
   "lifecycle": "n/a",
   "proof": "320 px overflow = 0",
-  "disp": "F"
+  "disp": "F",
+  "decisions": ""
  },
  {
   "id": "SD-06",
@@ -1149,11 +1293,12 @@
   "kind": "state",
   "item": "Page length (117,378 px at 1440; 217,328 px at 390)",
   "current": "single document",
-  "proposed": "Kept as one document (Find/print), with grouped navigation, a sticky \"On this page\" index on desktop and back-to-index links (D-06: split into per-page documents is NOT proposed)",
+  "proposed": "Kept as one document (Find/print/no-script), grouped index beside the text at ≥1024 px and a collapsible index above it on phones",
   "level": "C",
   "authority": "rev 3 §16, §18",
   "lifecycle": "n/a",
-  "proof": "Find works across all entries; print unchanged",
-  "disp": "P"
+  "proof": "Find works across all entries; print unchanged; no-script shows the whole document",
+  "disp": "P",
+  "decisions": "D-06"
  }
 ]
