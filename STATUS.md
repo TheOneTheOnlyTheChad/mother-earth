@@ -4,6 +4,9 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 14 Dec 2026
 
+## 14 Dec — handover access wording (records only)
+- On Chad's request, his "Access setup first" paragraph is now in the C6 handover, verbatim (§2), and its steps are in §9 and the opener. The Project copy was replaced from Git.
+
 ## 14 Dec, 05:45 SAST (clock reading) — C6 close-out addendum (records only)
 - **Mirror:** synced preserve-first from `7c155719` to `897ad329` (147 added, 15 updated, 0 local edits, 162/162 verified).
 - **Project:** replaced from Git; 8 documents; knowledge 83,351 → 89,481.

@@ -33,6 +33,9 @@ Standing authorization (from the opener):
 Earlier wording, still standing (C4 thread, 11 Dec):
 > hey bro starting a new thread for mother earth, you have explicit permission from me for github, cloudflare, any documents and folders you need on the mac and in the project files, this macbook is purely for mother earth there is nothing you cannot access on it, send approvals up front and then orientate and we can carry on
 
+**Access setup first (Chad, 14 Dec, verbatim; the next thread's first step):**
+> Access setup first: GitHub and Cloudflare will be open and signed in in your browser pane. Discover and test your available tools, browser pane and Chrome extension before assuming access is missing. Connect `~/Documents/Mother Earth`, `~/Documents/ChatGPT/Mother Earth`, `~/Downloads` and `~/mother-earth` with the read/write access needed for your role; leave GPT’s originals untouched. Proactively attach `TheOneTheOnlyTheChad/mother-earth` with read and push access, then verify with `ls-remote` and an up-to-date push dry run. Check Cloudflare access without changing anything. Request all genuinely missing session permissions together up front, including delete permission for Mother Earth and Downloads where needed. Reuse existing grants; report any actual refusal precisely. Never print secrets, probe unrelated folders or empty Trash. Access setup authorises no production release. Finish orientation, report your actual access and limits, then HOLD.
+
 **Repository attachment (standing since 11 Dec 2026):**
 - The authorization covers attaching `TheOneTheOnlyTheChad/mother-earth` with read and push access.
 - Attach it **proactively at setup**, then verify with `git ls-remote` and `git push --dry-run` (up to date), changing nothing remote.
@@ -159,13 +162,18 @@ All are carried in **`START-HERE.md` §6** with IDs and sources.
 - **Not authorised:** Unified Workspace (parked).
 
 ## 9. Next agreed action
-- **The next thread orients:**
+- **The next thread sets up access first** (Chad's paragraph in §2, verbatim):
+  - discover and test the tools, the browser pane (GitHub and Cloudflare signed in) and the Chrome extension before assuming anything is missing;
+  - connect `~/Documents/Mother Earth`, `~/Documents/ChatGPT/Mother Earth`, `~/Downloads` and `~/mother-earth` with the read/write access the role needs; GPT's originals stay untouched;
+  - attach the repository with read and push, then verify with `ls-remote` and an up-to-date push dry run;
+  - check Cloudflare access without changing anything;
+  - request every genuinely missing session permission together, up front, including delete for Mother Earth and Downloads where needed; reuse existing grants; report any actual refusal precisely;
+  - never print secrets, probe unrelated folders or empty Trash. Access setup authorises no production release.
+- **It then orients:**
   - preferences, memory, past chats, this handover;
-  - the repository attached with push, and verified;
   - main by `git ls-remote`;
-  - a bounded check of the C6 served comparison (the pinned verifier in foreground Chrome, or `--check` on a clean export);
-  - access discovery, including the scoped delete probe.
-- It then **reports** in a few lines and **HOLDS** for Chad's separate go.
+  - a bounded check of the C6 served comparison (the pinned verifier in foreground Chrome, or `--check` on a clean export).
+- It then **reports** its actual access and limits in a few lines and **HOLDS** for Chad's separate go.
 - **Prepared next item: the C7 radar (Sentinel-1) docs-only assessment** (Chad, 14 Dec). It starts **only on Chad's go**. Its scope, from the master spec §1 and plan §C7:
   - the same Cape Town area and, as near as available, the same period;
   - an actively transmitted microwave view, explained as such;
