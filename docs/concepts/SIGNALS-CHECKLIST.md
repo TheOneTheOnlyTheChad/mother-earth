@@ -1,5 +1,7 @@
 # SIGNALS programme checklist (compact current view)
 
+**Rev 200, 14 Dec 2026 — compact current view.** Rev 200: **C6** ☑ released (`bf914a91`); ☑ verifier 192/192 (Chrome, 14 Dec); ☑ GPT post-merge PASS; ☑ close-out prepared; ☐ cleanup (cloud cache, `_review` packets, merged branches) on Chad's word.
+
 **Rev 199, 14 Dec 2026 — compact current view.** Rev 199: **C6** ☑ GPT final RC PASS filed; ☑ merged `bf914a91`, Pages #1428; ☑ live manifest; ☑ focused live checks; ☐ verifier 192/192 (open: 175–176/192, browser-path empty bodies); ☐ GPT post-merge verification; ☐ cleanup (held).
 
 **Rev 198, 13 Dec 2026 — compact current view.** Rev 198: **C6** ☑ GPT preview PASS filed; ☑ RC (candidate `12b9297a`, manifest 192, verifier pinned, REGISTER, release record prepared); ☐ GPT final RC review; ☐ Chad's production Approve line; ☐ release, live 192/192, post-merge check; ☐ cleanup after verification.

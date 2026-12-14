@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 14 Dec 2026
 
+## 14 Dec, 05:30 SAST (clock reading) — **SIGNALS C6 verified: 192/192 in Chrome; close-out prepared** (records only)
+- **Chad (14 Dec):** "Please retry the unchanged pinned verifier in foreground Chrome and save its complete receipt. Cleanup stays held until that browser run passes. Then file GPT’s review unchanged, update the release records and prepare close-out. Preserve the earlier failed runs as history."
+- GPT's post-merge check filed unchanged (`cb07c18c…6d24`; zip `8c530c73…c1d6`): PASS, 192/192 direct-network.
+- Foreground Chrome ran the pinned verifier once, unchanged (pin checked first), from 05:23:00 to 05:24:02 SAST: **manifest_ok true, 192/192, bad []**. Complete receipt `c6-live-verifier-chrome-2026-12-14.json` (`9a929447…f704`, equal to Chrome's own hash).
+- Pages #1429 (records) succeeded.
+- The 13 Dec hidden-pane runs are kept as history. The stale "final RC review pending" line is corrected.
+- Release record §5a and §6 (close-out plan); REGISTER updated. Cleanup is ready but not done.
+
 ## 14 Dec, 04:37 SAST (clock reading) — **SIGNALS C6 released; live verification open** (records only after the merge)
 - **Chad (13 Dec), verbatim:** "Approve: release C6 served candidate 12b9297a484f486ce7d01ab8354c706a2513d5c1 by merging signals-c6-rc at 0767ffc55f4c751590d4482a133302a15d2f71c2 into main and deploying GitHub Pages." With: "Recheck both heads before merging. After Pages succeeds, verify the live manifest, then run the pinned verifier unchanged: require manifest_ok true and 192/192. Complete the focused live checks and return the release evidence to GPT. File GPT’s final review unchanged. Keep cleanup held until independent post-merge verification passes."
 - GPT's final RC review filed unchanged (`31e46674…34a4`; zip `9259ba53…9e64`): PASS.
