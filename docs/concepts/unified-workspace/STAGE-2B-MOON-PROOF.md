@@ -10,6 +10,13 @@
 
 Every receipt below is from the final tree (`74bb991b`; `uw-moon.js` 202612142005, `uw-moon.css` 202612142012) unless marked otherwise.
 
+**The candidate for review is `4e7e2a5c`.** It adds a one-line ledger fix to `74bb991b`: `phase1/uw/expected-keys.json` now records the stylesheet's current key. The receipts were produced with that line already in place, but `74bb991b` had not committed it. A clean checkout of `4e7e2a5c` was re-verified, with these results:
+- `stamp --check`, `keys-check` and `moon-confine` pass;
+- the 2.a confinement passes;
+- `pins-faults` passes 34 of 34.
+
+No served file differs between `74bb991b` and `4e7e2a5c`.
+
 **Stage 2.a gate receipts:** these are on `uw-stage2a-proof` at `8108fe39` (`reviews/evidence/2026-12-14-unified-workspace-stage2a-gates/GATE-RECEIPTS.md`) and are returned alongside this proof.
 
 ## 1. What was built
