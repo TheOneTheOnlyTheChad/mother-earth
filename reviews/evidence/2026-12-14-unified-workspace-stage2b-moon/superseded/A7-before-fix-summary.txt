@@ -1,0 +1,7 @@
+proof A run 1: moon-lit [A]: 7 passed, 1 failed FAIL  A7 off again: the picture is the evenly lit one       got: 31921 
+base A run 1: moon-lit [A]: 8 passed, 0 failed 
+proof A run 2: moon-lit [A]: 7 passed, 1 failed FAIL  A7 off again: the picture is the evenly lit one       got: 31928 
+base A run 2: moon-lit [A]: 8 passed, 0 failed 
+proof A run 3: moon-lit [A]: 7 passed, 1 failed FAIL  A7 off again: the picture is the evenly lit one       got: 31924 
+base A run 3: moon-lit [A]: 8 passed, 0 failed 
+DONE

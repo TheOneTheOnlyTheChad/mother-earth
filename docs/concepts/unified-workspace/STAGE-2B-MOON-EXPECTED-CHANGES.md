@@ -47,3 +47,20 @@ The proof follows the same pattern as Signals. The regrouped Moon layout loads o
 - `phase1/uw/expected-keys.json`: plus `uw-moon.js` and `uw-moon.css` on `moon.html`.
 - `phase1/uw/proof/moon-census.cjs`, `moon-contract.py`, `moon-preserve.cjs`, `moon-sheet.cjs`, and the proof-forced server for running the existing Moon suites on the proof layout.
 - Docs and evidence under `docs/concepts/unified-workspace/` and `reviews/evidence/2026-12-14-unified-workspace-stage2b-moon/`.
+
+## As built (added 14 Dec 2026, after the proof; the list above is unchanged)
+
+The served changes match the list:
+- `moon.html`, with the gate only;
+- `uw-moon.js` and `uw-moon.css`, both new;
+- no Moon module, stylesheet, other page or Signals file.
+
+`phase1/uw/proof/moon-confine.mjs` checks all of this deterministically.
+
+**Tools added beyond the planned list (not served):**
+- `moon-confine.mjs`;
+- `moon-globe-fail.cjs`;
+- `moon-measure.cjs`;
+- `moon-shots.cjs`;
+- `moon-shift.cjs`;
+- Moon rows M0–M6 and MC0–MC4 in `pins-faults.sh`.

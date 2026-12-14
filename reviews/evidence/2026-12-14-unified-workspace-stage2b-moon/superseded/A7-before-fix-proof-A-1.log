@@ -1,0 +1,3 @@
+FAIL  A7 off again: the picture is the evenly lit one
+      got: 31921
+moon-lit [A]: 7 passed, 1 failed

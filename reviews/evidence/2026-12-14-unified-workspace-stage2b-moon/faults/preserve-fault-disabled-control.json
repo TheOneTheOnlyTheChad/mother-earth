@@ -1,0 +1,319 @@
+{
+ "mode": "proof",
+ "width": 1280,
+ "fault": "disabled-control",
+ "result": "FAIL",
+ "rows": 52,
+ "failed": [
+  "MO-C11@S0",
+  "MO-C11@S1",
+  "MO-C12@S1",
+  "MO-S045@S1",
+  "MO-C11@S2",
+  "MO-C12@S2",
+  "MO-S047@S2",
+  "MO-C11@S6",
+  "MO-C12@S6",
+  "MO-S045@S6",
+  "MO-C11@S7",
+  "MO-C12@S7",
+  "MO-S045@S7",
+  "MO-C11@S7b",
+  "MO-C12@S7b",
+  "MO-S045@S7b",
+  "MO-C11@S7c",
+  "MO-C12@S7c",
+  "MO-S045@S7c",
+  "MO-C11@S8",
+  "MO-C12@S8",
+  "MO-S113@S8",
+  "MO-C11@S8b",
+  "MO-C12@S8b",
+  "MO-S113@S8b",
+  "MO-C11@S9",
+  "MO-C12@S9",
+  "MO-S113@S9",
+  "MO-S119@S9",
+  "MO-C11@S10",
+  "MO-C12@S10",
+  "MO-S113@S10",
+  "MO-S119@S10",
+  "MO-C11@S11",
+  "MO-C12@S11",
+  "MO-S113@S11",
+  "MO-S119@S11"
+ ],
+ "detail": [
+  {
+   "id": "MO-C11@S0",
+   "what": "#mg-lit state",
+   "ok": false,
+   "detail": [
+    "disabled true≠false"
+   ]
+  },
+  {
+   "id": "MO-C11@S1",
+   "what": "#mg-lit state",
+   "ok": false,
+   "detail": [
+    "disabled true≠false",
+    "pressed false≠true"
+   ]
+  },
+  {
+   "id": "MO-C12@S1",
+   "what": "#mg-earth state",
+   "ok": false,
+   "detail": [
+    "not visible or reachable"
+   ]
+  },
+  {
+   "id": "MO-S045@S1",
+   "what": "K C visible: Sunlight calculated for 14 Dec 2026 11:44 UTC · device clock COMPUTED ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "MO-C11@S2",
+   "what": "#mg-lit state",
+   "ok": false,
+   "detail": [
+    "disabled true≠false",
+    "pressed false≠true"
+   ]
+  },
+  {
+   "id": "MO-C12@S2",
+   "what": "#mg-earth state",
+   "ok": false,
+   "detail": [
+    "pressed false≠true",
+    "not visible or reachable"
+   ]
+  },
+  {
+   "id": "MO-S047@S2",
+   "what": "K C visible: Sunlight calculated for 14 Dec 2026 11:44 UTC · device clock COMPUTED ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "MO-C11@S6",
+   "what": "#mg-lit state",
+   "ok": false,
+   "detail": [
+    "pressed false≠true"
+   ]
+  },
+  {
+   "id": "MO-C12@S6",
+   "what": "#mg-earth state",
+   "ok": false,
+   "detail": [
+    "not visible or reachable"
+   ]
+  },
+  {
+   "id": "MO-S045@S6",
+   "what": "K C visible: Sunlight calculated for 14 Dec 2026 11:44 UTC · device clock COMPUTED ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "MO-C11@S7",
+   "what": "#mg-lit state",
+   "ok": false,
+   "detail": [
+    "pressed false≠true"
+   ]
+  },
+  {
+   "id": "MO-C12@S7",
+   "what": "#mg-earth state",
+   "ok": false,
+   "detail": [
+    "not visible or reachable"
+   ]
+  },
+  {
+   "id": "MO-S045@S7",
+   "what": "K C visible: Sunlight calculated for 14 Dec 2026 11:44 UTC · device clock COMPUTED ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "MO-C11@S7b",
+   "what": "#mg-lit state",
+   "ok": false,
+   "detail": [
+    "pressed false≠true"
+   ]
+  },
+  {
+   "id": "MO-C12@S7b",
+   "what": "#mg-earth state",
+   "ok": false,
+   "detail": [
+    "not visible or reachable"
+   ]
+  },
+  {
+   "id": "MO-S045@S7b",
+   "what": "K C visible: Sunlight calculated for 14 Dec 2026 11:44 UTC · device clock COMPUTED ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "MO-C11@S7c",
+   "what": "#mg-lit state",
+   "ok": false,
+   "detail": [
+    "pressed false≠true"
+   ]
+  },
+  {
+   "id": "MO-C12@S7c",
+   "what": "#mg-earth state",
+   "ok": false,
+   "detail": [
+    "not visible or reachable"
+   ]
+  },
+  {
+   "id": "MO-S045@S7c",
+   "what": "K C visible: Sunlight calculated for 14 Dec 2026 11:44 UTC · device clock COMPUTED ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "MO-C11@S8",
+   "what": "#mg-lit state",
+   "ok": false,
+   "detail": [
+    "pressed false≠true"
+   ]
+  },
+  {
+   "id": "MO-C12@S8",
+   "what": "#mg-earth state",
+   "ok": false,
+   "detail": [
+    "not visible or reachable"
+   ]
+  },
+  {
+   "id": "MO-S113@S8",
+   "what": "K C visible: Sunlight calculated for 14 Dec 2026 11:45 UTC · device clock COMPUTED ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "MO-C11@S8b",
+   "what": "#mg-lit state",
+   "ok": false,
+   "detail": [
+    "pressed false≠true"
+   ]
+  },
+  {
+   "id": "MO-C12@S8b",
+   "what": "#mg-earth state",
+   "ok": false,
+   "detail": [
+    "not visible or reachable"
+   ]
+  },
+  {
+   "id": "MO-S113@S8b",
+   "what": "K C visible: Sunlight calculated for 14 Dec 2026 11:45 UTC · device clock COMPUTED ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "MO-C11@S9",
+   "what": "#mg-lit state",
+   "ok": false,
+   "detail": [
+    "pressed false≠true"
+   ]
+  },
+  {
+   "id": "MO-C12@S9",
+   "what": "#mg-earth state",
+   "ok": false,
+   "detail": [
+    "not visible or reachable"
+   ]
+  },
+  {
+   "id": "MO-S113@S9",
+   "what": "K C visible: Sunlight calculated for 14 Dec 2026 11:45 UTC · device clock COMPUTED ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "MO-S119@S9",
+   "what": "K visible: Lighting uses the current UTC minute. The LRO path is a dated example ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "MO-C11@S10",
+   "what": "#mg-lit state",
+   "ok": false,
+   "detail": [
+    "pressed false≠true"
+   ]
+  },
+  {
+   "id": "MO-C12@S10",
+   "what": "#mg-earth state",
+   "ok": false,
+   "detail": [
+    "not visible or reachable"
+   ]
+  },
+  {
+   "id": "MO-S113@S10",
+   "what": "K C visible: Sunlight calculated for 14 Dec 2026 11:45 UTC · device clock COMPUTED ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "MO-S119@S10",
+   "what": "K visible: Lighting uses the current UTC minute. The LRO path is a dated example ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "MO-C11@S11",
+   "what": "#mg-lit state",
+   "ok": false,
+   "detail": [
+    "pressed false≠true"
+   ]
+  },
+  {
+   "id": "MO-C12@S11",
+   "what": "#mg-earth state",
+   "ok": false,
+   "detail": [
+    "not visible or reachable"
+   ]
+  },
+  {
+   "id": "MO-S113@S11",
+   "what": "K C visible: Sunlight calculated for 14 Dec 2026 11:45 UTC · device clock COMPUTED ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "MO-S119@S11",
+   "what": "K visible: Lighting uses the current UTC minute. The LRO path is a dated example ",
+   "ok": false,
+   "detail": "not visible"
+  }
+ ]
+}

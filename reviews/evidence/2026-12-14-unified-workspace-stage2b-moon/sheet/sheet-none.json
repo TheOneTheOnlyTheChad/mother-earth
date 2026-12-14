@@ -1,0 +1,430 @@
+{
+ "fault": "none",
+ "result": "PASS",
+ "runs": [
+  {
+   "width": 320,
+   "text": "100%",
+   "pass": true,
+   "checks": [
+    {
+     "n": "chooser visible above the globe, ≥44 px tall",
+     "ok": true,
+     "d": {
+      "x": 16,
+      "y": 701.921875,
+      "width": 288,
+      "height": 44
+     }
+    },
+    {
+     "n": "sheet is modal, focus inside",
+     "ok": true,
+     "d": {
+      "modal": true,
+      "focusIn": true,
+      "close": {
+       "h": 44,
+       "w": 76,
+       "vis": 1
+      },
+      "heading": 1,
+      "ctls": [
+       44,
+       44,
+       44,
+       62,
+       62,
+       62,
+       44
+      ]
+     }
+    },
+    {
+     "n": "Close ≥44×44 and fully visible; heading fully visible",
+     "ok": true,
+     "d": {
+      "h": 44,
+      "w": 76,
+      "vis": 1
+     }
+    },
+    {
+     "n": "every control in the sheet ≥44 px tall",
+     "ok": true,
+     "d": [
+      44,
+      44,
+      44,
+      62,
+      62,
+      62,
+      44
+     ]
+    },
+    {
+     "n": "Tab / Shift+Tab never reach the page behind",
+     "ok": true,
+     "d": "111111111111111111111111"
+    },
+    {
+     "n": "page behind inert (a globe control cannot take focus or a click)",
+     "ok": true,
+     "d": {
+      "focusable": false,
+      "hitBehind": false
+     }
+    },
+    {
+     "n": "last control reachable and scrolled into view",
+     "ok": true,
+     "d": {
+      "id": "mg-lro",
+      "focused": true,
+      "inView": true
+     }
+    },
+    {
+     "n": "Escape closes; focus returns to the chooser",
+     "ok": true,
+     "d": {
+      "open": false,
+      "focus": "uwm-pick"
+     }
+    },
+    {
+     "n": "choosing a map closes the sheet, the map is on, focus returns to the chooser, its line names the map",
+     "ok": true,
+     "d": {
+      "open": false,
+      "focus": "uwm-pick",
+      "now": "Height (LOLA)",
+      "lit": true
+     }
+    },
+    {
+     "n": "no page overflow from the proof host",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "width": 320,
+   "text": "200%",
+   "pass": true,
+   "checks": [
+    {
+     "n": "chooser visible above the globe, ≥44 px tall",
+     "ok": true,
+     "d": {
+      "x": 16,
+      "y": 1755.125,
+      "width": 288,
+      "height": 102.78125
+     }
+    },
+    {
+     "n": "sheet is modal, focus inside",
+     "ok": true,
+     "d": {
+      "modal": true,
+      "focusIn": true,
+      "close": {
+       "h": 44,
+       "w": 122,
+       "vis": 1
+      },
+      "heading": 1,
+      "ctls": [
+       62,
+       110,
+       158,
+       158,
+       158,
+       158,
+       110
+      ]
+     }
+    },
+    {
+     "n": "Close ≥44×44 and fully visible; heading fully visible",
+     "ok": true,
+     "d": {
+      "h": 44,
+      "w": 122,
+      "vis": 1
+     }
+    },
+    {
+     "n": "every control in the sheet ≥44 px tall",
+     "ok": true,
+     "d": [
+      62,
+      110,
+      158,
+      158,
+      158,
+      158,
+      110
+     ]
+    },
+    {
+     "n": "Tab / Shift+Tab never reach the page behind",
+     "ok": true,
+     "d": "111111111111111111111111"
+    },
+    {
+     "n": "page behind inert (a globe control cannot take focus or a click)",
+     "ok": true,
+     "d": {
+      "focusable": false,
+      "hitBehind": false
+     }
+    },
+    {
+     "n": "last control reachable and scrolled into view",
+     "ok": true,
+     "d": {
+      "id": "mg-lro",
+      "focused": true,
+      "inView": true
+     }
+    },
+    {
+     "n": "Escape closes; focus returns to the chooser",
+     "ok": true,
+     "d": {
+      "open": false,
+      "focus": "uwm-pick"
+     }
+    },
+    {
+     "n": "choosing a map closes the sheet, the map is on, focus returns to the chooser, its line names the map",
+     "ok": true,
+     "d": {
+      "open": false,
+      "focus": "uwm-pick",
+      "now": "Height (LOLA)",
+      "lit": true
+     }
+    },
+    {
+     "n": "no page overflow from the proof host",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "width": 390,
+   "text": "100%",
+   "pass": true,
+   "checks": [
+    {
+     "n": "chooser visible above the globe, ≥44 px tall",
+     "ok": true,
+     "d": {
+      "x": 16,
+      "y": 604.546875,
+      "width": 358,
+      "height": 44
+     }
+    },
+    {
+     "n": "sheet is modal, focus inside",
+     "ok": true,
+     "d": {
+      "modal": true,
+      "focusIn": true,
+      "close": {
+       "h": 44,
+       "w": 76,
+       "vis": 1
+      },
+      "heading": 1,
+      "ctls": [
+       44,
+       44,
+       44,
+       62,
+       44,
+       44,
+       44
+      ]
+     }
+    },
+    {
+     "n": "Close ≥44×44 and fully visible; heading fully visible",
+     "ok": true,
+     "d": {
+      "h": 44,
+      "w": 76,
+      "vis": 1
+     }
+    },
+    {
+     "n": "every control in the sheet ≥44 px tall",
+     "ok": true,
+     "d": [
+      44,
+      44,
+      44,
+      62,
+      44,
+      44,
+      44
+     ]
+    },
+    {
+     "n": "Tab / Shift+Tab never reach the page behind",
+     "ok": true,
+     "d": "111111111111111111111111"
+    },
+    {
+     "n": "page behind inert (a globe control cannot take focus or a click)",
+     "ok": true,
+     "d": {
+      "focusable": false,
+      "hitBehind": false
+     }
+    },
+    {
+     "n": "last control reachable and scrolled into view",
+     "ok": true,
+     "d": {
+      "id": "mg-lro",
+      "focused": true,
+      "inView": true
+     }
+    },
+    {
+     "n": "Escape closes; focus returns to the chooser",
+     "ok": true,
+     "d": {
+      "open": false,
+      "focus": "uwm-pick"
+     }
+    },
+    {
+     "n": "choosing a map closes the sheet, the map is on, focus returns to the chooser, its line names the map",
+     "ok": true,
+     "d": {
+      "open": false,
+      "focus": "uwm-pick",
+      "now": "Height (LOLA)",
+      "lit": true
+     }
+    },
+    {
+     "n": "no page overflow from the proof host",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "width": 390,
+   "text": "200%",
+   "pass": true,
+   "checks": [
+    {
+     "n": "chooser visible above the globe, ≥44 px tall",
+     "ok": true,
+     "d": {
+      "x": 16,
+      "y": 1464.34375,
+      "width": 358,
+      "height": 69.1875
+     }
+    },
+    {
+     "n": "sheet is modal, focus inside",
+     "ok": true,
+     "d": {
+      "modal": true,
+      "focusIn": true,
+      "close": {
+       "h": 44,
+       "w": 122,
+       "vis": 1
+      },
+      "heading": 1,
+      "ctls": [
+       62,
+       62,
+       110,
+       158,
+       158,
+       158,
+       110
+      ]
+     }
+    },
+    {
+     "n": "Close ≥44×44 and fully visible; heading fully visible",
+     "ok": true,
+     "d": {
+      "h": 44,
+      "w": 122,
+      "vis": 1
+     }
+    },
+    {
+     "n": "every control in the sheet ≥44 px tall",
+     "ok": true,
+     "d": [
+      62,
+      62,
+      110,
+      158,
+      158,
+      158,
+      110
+     ]
+    },
+    {
+     "n": "Tab / Shift+Tab never reach the page behind",
+     "ok": true,
+     "d": "111111111111111111111111"
+    },
+    {
+     "n": "page behind inert (a globe control cannot take focus or a click)",
+     "ok": true,
+     "d": {
+      "focusable": false,
+      "hitBehind": false
+     }
+    },
+    {
+     "n": "last control reachable and scrolled into view",
+     "ok": true,
+     "d": {
+      "id": "mg-lro",
+      "focused": true,
+      "inView": true
+     }
+    },
+    {
+     "n": "Escape closes; focus returns to the chooser",
+     "ok": true,
+     "d": {
+      "open": false,
+      "focus": "uwm-pick"
+     }
+    },
+    {
+     "n": "choosing a map closes the sheet, the map is on, focus returns to the chooser, its line names the map",
+     "ok": true,
+     "d": {
+      "open": false,
+      "focus": "uwm-pick",
+      "now": "Height (LOLA)",
+      "lit": true
+     }
+    },
+    {
+     "n": "no page overflow from the proof host",
+     "ok": true
+    }
+   ]
+  }
+ ]
+}

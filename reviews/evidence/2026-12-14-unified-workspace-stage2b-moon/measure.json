@@ -1,0 +1,216 @@
+{
+ "table": {
+  "released@1280": {
+   "requests": [
+    16
+   ],
+   "bytes": [
+    1270330
+   ],
+   "loadEventEnd_ms_median": 450
+  },
+  "proof@1280": {
+   "requests": [
+    18
+   ],
+   "bytes": [
+    1286533
+   ],
+   "loadEventEnd_ms_median": 318
+  },
+  "released@390": {
+   "requests": [
+    16
+   ],
+   "bytes": [
+    1270329
+   ],
+   "loadEventEnd_ms_median": 312
+  },
+  "proof@390": {
+   "requests": [
+    18
+   ],
+   "bytes": [
+    1286532
+   ],
+   "loadEventEnd_ms_median": 300
+  }
+ },
+ "runs": [
+  {
+   "w": 1280,
+   "mode": "released",
+   "run": 1,
+   "requests": 16,
+   "bytes": 1270330,
+   "proofFiles": [],
+   "loadEventEnd_ms": 450,
+   "wall_ms": 3095
+  },
+  {
+   "w": 1280,
+   "mode": "released",
+   "run": 2,
+   "requests": 16,
+   "bytes": 1270330,
+   "proofFiles": [],
+   "loadEventEnd_ms": 500,
+   "wall_ms": 3145
+  },
+  {
+   "w": 1280,
+   "mode": "released",
+   "run": 3,
+   "requests": 16,
+   "bytes": 1270330,
+   "proofFiles": [],
+   "loadEventEnd_ms": 356,
+   "wall_ms": 2958
+  },
+  {
+   "w": 1280,
+   "mode": "proof",
+   "run": 1,
+   "requests": 18,
+   "bytes": 1286533,
+   "proofFiles": [
+    {
+     "u": "/uw-moon.css?v=202612142012",
+     "b": 6799
+    },
+    {
+     "u": "/uw-moon.js?v=202612142005",
+     "b": 9404
+    }
+   ],
+   "loadEventEnd_ms": 318,
+   "wall_ms": 2928
+  },
+  {
+   "w": 1280,
+   "mode": "proof",
+   "run": 2,
+   "requests": 18,
+   "bytes": 1286533,
+   "proofFiles": [
+    {
+     "u": "/uw-moon.css?v=202612142012",
+     "b": 6799
+    },
+    {
+     "u": "/uw-moon.js?v=202612142005",
+     "b": 9404
+    }
+   ],
+   "loadEventEnd_ms": 314,
+   "wall_ms": 2926
+  },
+  {
+   "w": 1280,
+   "mode": "proof",
+   "run": 3,
+   "requests": 18,
+   "bytes": 1286533,
+   "proofFiles": [
+    {
+     "u": "/uw-moon.css?v=202612142012",
+     "b": 6799
+    },
+    {
+     "u": "/uw-moon.js?v=202612142005",
+     "b": 9404
+    }
+   ],
+   "loadEventEnd_ms": 390,
+   "wall_ms": 3009
+  },
+  {
+   "w": 390,
+   "mode": "released",
+   "run": 1,
+   "requests": 16,
+   "bytes": 1270329,
+   "proofFiles": [],
+   "loadEventEnd_ms": 312,
+   "wall_ms": 2881
+  },
+  {
+   "w": 390,
+   "mode": "released",
+   "run": 2,
+   "requests": 16,
+   "bytes": 1270329,
+   "proofFiles": [],
+   "loadEventEnd_ms": 318,
+   "wall_ms": 2879
+  },
+  {
+   "w": 390,
+   "mode": "released",
+   "run": 3,
+   "requests": 16,
+   "bytes": 1270329,
+   "proofFiles": [],
+   "loadEventEnd_ms": 281,
+   "wall_ms": 2828
+  },
+  {
+   "w": 390,
+   "mode": "proof",
+   "run": 1,
+   "requests": 18,
+   "bytes": 1286532,
+   "proofFiles": [
+    {
+     "u": "/uw-moon.css?v=202612142012",
+     "b": 6799
+    },
+    {
+     "u": "/uw-moon.js?v=202612142005",
+     "b": 9404
+    }
+   ],
+   "loadEventEnd_ms": 261,
+   "wall_ms": 2810
+  },
+  {
+   "w": 390,
+   "mode": "proof",
+   "run": 2,
+   "requests": 18,
+   "bytes": 1286532,
+   "proofFiles": [
+    {
+     "u": "/uw-moon.css?v=202612142012",
+     "b": 6799
+    },
+    {
+     "u": "/uw-moon.js?v=202612142005",
+     "b": 9404
+    }
+   ],
+   "loadEventEnd_ms": 300,
+   "wall_ms": 2861
+  },
+  {
+   "w": 390,
+   "mode": "proof",
+   "run": 3,
+   "requests": 18,
+   "bytes": 1286532,
+   "proofFiles": [
+    {
+     "u": "/uw-moon.css?v=202612142012",
+     "b": 6799
+    },
+    {
+     "u": "/uw-moon.js?v=202612142005",
+     "b": 9404
+    }
+   ],
+   "loadEventEnd_ms": 307,
+   "wall_ms": 2863
+  }
+ ]
+}

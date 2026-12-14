@@ -1,0 +1,15 @@
+ M docs/concepts/unified-workspace/STAGE-2B-MOON-EXPECTED-CHANGES.md
+ M phase1/uw/expected-keys.json
+?? docs/concepts/unified-workspace/STAGE-2B-MOON-PROOF.md
+?? reviews/evidence/2026-12-14-unified-workspace-stage2b-moon/diff-confine-2a.txt
+?? reviews/evidence/2026-12-14-unified-workspace-stage2b-moon/globe-fail.json
+?? reviews/evidence/2026-12-14-unified-workspace-stage2b-moon/keys-check.txt
+?? reviews/evidence/2026-12-14-unified-workspace-stage2b-moon/measure.json
+?? reviews/evidence/2026-12-14-unified-workspace-stage2b-moon/moon-confine.txt
+?? reviews/evidence/2026-12-14-unified-workspace-stage2b-moon/moon-lit-flake/
+?? reviews/evidence/2026-12-14-unified-workspace-stage2b-moon/pins-faults.txt
+?? reviews/evidence/2026-12-14-unified-workspace-stage2b-moon/preserve/
+?? reviews/evidence/2026-12-14-unified-workspace-stage2b-moon/sheet/
+?? reviews/evidence/2026-12-14-unified-workspace-stage2b-moon/shots/
+?? reviews/evidence/2026-12-14-unified-workspace-stage2b-moon/stamp-check.txt
+?? reviews/evidence/2026-12-14-unified-workspace-stage2b-moon/suites/

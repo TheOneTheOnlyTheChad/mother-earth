@@ -1,0 +1,5 @@
+FAIL  G10 missing table: unavailable with the reason, evenly lit
+      got: ["the sunlight table could not be loaded.",1071]
+FAIL  G10 table request fails: unavailable with the reason, evenly lit
+      got: ["the sunlight table could not be loaded.",628]
+moon-lit [G]: 27 passed, 2 failed

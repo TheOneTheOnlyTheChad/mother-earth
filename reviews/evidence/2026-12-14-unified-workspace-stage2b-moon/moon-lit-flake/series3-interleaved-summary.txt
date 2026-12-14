@@ -1,0 +1,7 @@
+moon-wt run 1: moon-lit [G]: 27 passed, 2 failed       got: ["the sunlight table could not be loaded.",27801]       got: ["the sunlight table failed its integrity check.",3610] 
+moon-base run 1: moon-lit [G]: 28 passed, 1 failed       got: ["the sunlight table could not be loaded.",2697] 
+moon-wt run 2: moon-lit [G]: 29 passed, 0 failed 
+moon-base run 2: moon-lit [G]: 26 passed, 3 failed       got: ["the sunlight table could not be loaded.",3277]       got: ["the sunlight table failed its integrity check.",639]       got: ["the sunlight table could not be loaded.",1130] 
+moon-wt run 3: moon-lit [G]: 29 passed, 0 failed 
+moon-base run 3: moon-lit [G]: 29 passed, 0 failed 
+DONE

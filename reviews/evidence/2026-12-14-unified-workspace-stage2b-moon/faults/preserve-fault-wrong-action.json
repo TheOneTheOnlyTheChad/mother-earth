@@ -1,0 +1,143 @@
+{
+ "mode": "proof",
+ "width": 1280,
+ "fault": "wrong-action",
+ "result": "FAIL",
+ "rows": 41,
+ "failed": [
+  "MO-C11@S3",
+  "MO-C12@S3",
+  "MO-C13@S3",
+  "MO-C14@S3",
+  "MO-S048@S3",
+  "MO-S049@S3",
+  "MO-S050@S3",
+  "MO-S051@S3",
+  "MO-C11@S3b",
+  "MO-C12@S3b",
+  "MO-C13@S3b",
+  "MO-C14@S3b",
+  "MO-S048@S3b",
+  "MO-S049@S3b",
+  "MO-S050@S3b",
+  "MO-S052@S3b"
+ ],
+ "detail": [
+  {
+   "id": "MO-C11@S3",
+   "what": "#mg-lit state",
+   "ok": false,
+   "detail": [
+    "disabled false≠true",
+    "pressed true≠false"
+   ]
+  },
+  {
+   "id": "MO-C12@S3",
+   "what": "#mg-earth state",
+   "ok": false,
+   "detail": [
+    "disabled false≠true",
+    "visible where the released page hides it"
+   ]
+  },
+  {
+   "id": "MO-C13@S3",
+   "what": "#mg-height state",
+   "ok": false,
+   "detail": [
+    "pressed false≠true"
+   ]
+  },
+  {
+   "id": "MO-C14@S3",
+   "what": "#mg-height-centre state",
+   "ok": false,
+   "detail": [
+    "not visible or reachable"
+   ]
+  },
+  {
+   "id": "MO-S048@S3",
+   "what": "visible: What LRO measured: height MEASURED",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "MO-S049@S3",
+   "what": "K visible: Withheld (north of 89.5°N): inconsistencies were found in the source p",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "MO-S050@S3",
+   "what": "K C visible: Height above or below a 1,737.4 km reference sphere, not above “sea le",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "MO-S051@S3",
+   "what": "K visible: Sunlight is not drawn on the height map, so “Lit as now” is off while ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "MO-C11@S3b",
+   "what": "#mg-lit state",
+   "ok": false,
+   "detail": [
+    "disabled false≠true",
+    "pressed true≠false"
+   ]
+  },
+  {
+   "id": "MO-C12@S3b",
+   "what": "#mg-earth state",
+   "ok": false,
+   "detail": [
+    "disabled false≠true",
+    "visible where the released page hides it"
+   ]
+  },
+  {
+   "id": "MO-C13@S3b",
+   "what": "#mg-height state",
+   "ok": false,
+   "detail": [
+    "pressed false≠true"
+   ]
+  },
+  {
+   "id": "MO-C14@S3b",
+   "what": "#mg-height-centre state",
+   "ok": false,
+   "detail": [
+    "not visible or reachable"
+   ]
+  },
+  {
+   "id": "MO-S048@S3b",
+   "what": "visible: What LRO measured: height MEASURED",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "MO-S049@S3b",
+   "what": "K visible: Withheld (north of 89.5°N): inconsistencies were found in the source p",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "MO-S050@S3b",
+   "what": "K C visible: Height above or below a 1,737.4 km reference sphere, not above “sea le",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "MO-S052@S3b",
+   "what": "K visible: 0.15°N, 5.07°W (centre of view): −900 m relative to the 1,737.4 km ref",
+   "ok": false,
+   "detail": "not visible"
+  }
+ ]
+}

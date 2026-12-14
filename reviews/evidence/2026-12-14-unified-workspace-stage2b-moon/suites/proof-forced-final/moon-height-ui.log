@@ -1,0 +1,3 @@
+MEASURED first load: grid fetch+gunzip+check+decode 304 ms, texture fetch+check+decode 303 ms (SwiftShader container; not a phone)
+MEASURED idle 5 s draw calls: height off 299, height on 596
+moon-height-ui: 120 passed, 0 failed

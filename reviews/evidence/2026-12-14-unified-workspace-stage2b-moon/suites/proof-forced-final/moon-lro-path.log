@@ -1,0 +1,4 @@
+FAIL  a real drag of the globe moved the view
+      got: {"v1":{"lat":10,"lng":40,"altitude":2.199999999999999},"v2":{"lat":10,"lng":40,"altitude":2.199999999999999}}
+FAIL  after the drag, focus is still on “change the time”
+FAIL  suite stopped on an error: page.screenshot: Clipped area is either empty or outside the resulting image | Call log: | [2m  - taking page screenshot[22m

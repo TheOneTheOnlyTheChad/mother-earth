@@ -1,0 +1,28 @@
+{
+ "mode": "proof",
+ "width": 1280,
+ "fault": "hash-bar",
+ "result": "FAIL",
+ "rows": 27,
+ "failed": [
+  "MO-B8"
+ ],
+ "detail": [
+  {
+   "id": "MO-B8",
+   "what": "section bar: no history entry, no hash, focus on the section heading",
+   "ok": false,
+   "detail": {
+    "before": {
+     "h": 2,
+     "hash": ""
+    },
+    "after": {
+     "h": 6,
+     "hash": "#moon-globe",
+     "focus": "mg-h"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+moon-crater-ui exit 0 | moon-crater-ui: 51 passed, 0 failed
+moon-diviner-ui exit 0 | moon-diviner-ui: 178 passed, 0 failed
+moon-globe exit 0 | moon-globe: 67 passed, 0 failed
+moon-height-ui exit 0 | moon-height-ui: 120 passed, 0 failed
+moon-lamp-ui exit 0 | moon-lamp-ui: 108 passed, 0 failed
+moon-lend-ui exit 0 | moon-lend-ui: 89 passed, 0 failed
+moon-lit exit 1 | FAIL  suite stopped on an error: page.click: Timeout 30000ms exceeded. | Call log: | [2m  - waiting for locat
+moon-lolapts-lifecycle exit 0 | 41/41 passed
+moon-lolapts-ui exit 0 | 125/125 passed
+moon-lro-path exit 1 | FAIL  suite stopped on an error: page.screenshot: Clipped area is either empty or outside the resulting image 
+moon-lroc-ui exit 1 | moon-lroc-ui: 77 passed, 1 failed
+moon-minirf-ui exit 1 | moon-minirf-ui: 117 passed, 1 failed
+skycraft-ui exit 0 | PASS  skycraft-ui: 77 passed, 0 failed
+sky-zoom-ui exit 0 | sky-zoom-ui: 351 passed, 0 failed
+sky-ui exit 0 | sky-ui: 79 passed, 0 failed
+sky-moon-texture-ui exit 0 | PASSED  197 passed, 0 failed
+moon-light(mjs) exit 0 | moon-light: 27 passed, 0 failed
+DONE

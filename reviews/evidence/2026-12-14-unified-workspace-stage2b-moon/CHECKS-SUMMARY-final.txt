@@ -1,0 +1,26 @@
+preserve proof@1280: proof@1280 none: PASS; 0 failed: 
+preserve proof@1000: proof@1000 none: PASS; 0 failed: 
+preserve proof@390: proof@390 none: PASS; 0 failed: 
+preserve released@1280: released@1280 none: PASS; 0 failed: 
+fault observer-loop: proof@1280 observer-loop: FAIL; page unresponsive at S2
+fault hidden-caveat: proof@1280 hidden-caveat: FAIL; 2 failed: MO-S051@S3, MO-S052@S3b
+fault disabled-control: proof@1280 disabled-control: FAIL; 37 failed: MO-C11@S0, MO-C11@S1, MO-C12@S1, MO-S045@S1, MO-C11@S2, MO-C12@S2, MO-S047@S2, MO-C11@S6, MO-C12@S6, MO-S045@S6, MO-C11@S7, MO-C12@S7
+fault wrong-action: proof@1280 wrong-action: FAIL; 16 failed: MO-C11@S3, MO-C12@S3, MO-C13@S3, MO-C14@S3, MO-S048@S3, MO-S049@S3, MO-S050@S3, MO-S051@S3, MO-C11@S3b, MO-C12@S3b, MO-C13@S3b, MO-C14@S3b
+fault hash-bar: proof@1280 hash-bar: FAIL; 1 failed: MO-B8
+fault non-modal@390 (preserve, expected to pass): proof@390 non-modal: PASS; 0 failed: 
+sheet none: none PASS 320/100%:P 320/200%:P 390/100%:P 390/200%:P
+sheet fault non-modal: non-modal FAIL 320/100%:F[sheet is modal, focus inside|Close ≥44×44 and fully visib|every control in the sheet ≥|Tab / Shift+Tab never reach |page behind i
+sheet fault no-focus-return: no-focus-return FAIL 320/100%:F[Escape closes; focus returns|choosing a map closes the sh] 320/200%:F[Escape closes; focus returns|choosing a map closes the sh]
+shift none: moon-shift PASS 
+shift fault readings-above: moon-shift FAIL mg-lit@1000 released 0,0 proof 189,189; mg-height@1000 released 0,0 proof 336,336; mg-temp@1000 released 0,0 proof 629,629; mg-lend@1000 release
+proof 1280 {"ov":0,"gw":560,"cw":558} []
+proof 1000 {"ov":0,"gw":560,"cw":558} []
+proof 390 {"ov":0,"gw":319.796875,"cw":318} []
+released 1280 {"ov":0,"gw":560,"cw":558} []
+released 1000 {"ov":0,"gw":560,"cw":558} []
+released 390 {"ov":0,"gw":319.796875,"cw":318} []
+globe-fail: globe-fail PASS {"released":{"unavailabl
+measure: {"released@1280":{"requests":[16],"bytes":[1270330],"loadEventEnd_ms_median":450},"proof@1280":{"requests":[18],"bytes":[1286533],"loadEventEnd_ms_median":318},"released@390":{"requests":[16],"bytes":[1270329],"loadEventEnd_ms_median":312},"proof@390":{"requests":[18],"bytes":[1286532],"loadEventEnd_ms_median":300}}
+CHECKSDONE
+proof moon-lit ABCDFG: moon-lit [ABCDFG]: 104 passed, 0 failed 
+ALLDONE

@@ -1,0 +1,25 @@
+{
+ "mode": "proof",
+ "width": 1280,
+ "fault": "hidden-caveat",
+ "result": "FAIL",
+ "rows": 27,
+ "failed": [
+  "MO-S051@S3",
+  "MO-S052@S3b"
+ ],
+ "detail": [
+  {
+   "id": "MO-S051@S3",
+   "what": "K visible: Sunlight is not drawn on the height map, so “Lit as now” is off while ",
+   "ok": false,
+   "detail": "not visible"
+  },
+  {
+   "id": "MO-S052@S3b",
+   "what": "K visible: 0.15°N, 5.07°W (centre of view): −900 m relative to the 1,737.4 km ref",
+   "ok": false,
+   "detail": "not visible"
+  }
+ ]
+}
