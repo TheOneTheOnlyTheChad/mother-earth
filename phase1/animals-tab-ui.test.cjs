@@ -511,6 +511,7 @@ const noWiSun = t => { let o = t; for (const re of [WI_SEC, WI_LI]) if (once(o, 
   if (o.split(WI_CSS[0]).length === 2) o = o.replace(WI_CSS[0], WI_CSS[1]); return o; };
 const noWiSrc = t => once(t, WI_SRC) ? t.replace(WI_SRC, '') : t;
 const BREAKS = {
+  'uw-switches-below': 'proof layout only: a style rule puts the switches under the globe (section 14)',   // Unified Workspace 2.c fault for 14c's proof variant
   'not-exclusive': [JS, "const prev = st.choice; if (prev) off();", "const prev = null;"],
   // with the request no longer aborted AND the generation check gone, a superseded answer would draw
   'late-answer-draws': [JS, "const abortLoad = () => { const c = st.abort; st.abort = null; if (c) try { c.abort(); } catch (_) { } };", "const abortLoad = () => { st.abort = null; };", "const jr = verify(man, d, ce.animal); if (gen !== st.gen) return;", "const jr = verify(man, d, ce.animal);",
@@ -591,7 +592,7 @@ Object.assign(BREAKS, {
   'tl-page-header-edited': ['timeline.html', '<a href="animals.html" data-view="animals">Animals</a>', '<a href="animals.html" data-view="animals">Animals</a><a href="x.html">X</a>'],
 });
 const EDITS = { 'no-abort': [JS, "const abortLoad = () => { const c = st.abort; st.abort = null; if (c) try { c.abort(); } catch (_) { } };", "const abortLoad = () => { st.abort = null; };"] };
-const EXPECT = { 'not-exclusive': '3b', 'late-answer-draws': '5a', 'off-no-cancel': '5c', 'off-no-abort': '5g', 'load-on-open': '1b', 'deep-link-switches-on': '8a', 'fail-stays-on': '6a', 'list-error-local': '6h',
+const EXPECT = { 'uw-switches-below': '14c', 'not-exclusive': '3b', 'late-answer-draws': '5a', 'off-no-cancel': '5c', 'off-no-abort': '5g', 'load-on-open': '1b', 'deep-link-switches-on': '8a', 'fail-stays-on': '6a', 'list-error-local': '6h',
   'no-catalogue-check': '6h', 'no-manifest-check': '6f', 'no-display-check': '6e', 'no-content-check': '6g', 'marker-next-fix': '2d', 'future-fixes-drawn': '2e', 'join-over-rule': '12a', 'ignore-join-flags': '12c',
   'autoplay': '2b', 'announce-per-frame': '7e', 'disabled-still-loads': '11b', 'no-pagehide-reset': '9a', 'hidden-keeps-playing': '9c', 'date-kept-on-fallback': '10b', 'auto-rotate': '1g', 'coast-always-fetched': '1f',
   'chooser-back': '1d', 'switch-unlabelled': '1c', 'filtered-says-recorded': '12h', 'no-phone-scroll': '16b', 'scroll-on-answer': '16c', 'scroll-on-off': '16e', 'scroll-ignores-reduced-motion': '16b',
@@ -1361,13 +1362,15 @@ const gate = () => { let go; const p = new Promise(r => { go = r; }); return { p
     await ctx.close(); }
 
   // ===== 14. Layout (T16 with §A7): the stated target is NO overlap of the globe at any width (bar and switches are in the page flow)
-  if (want(14)) for (const [w, h] of [[360, 740], [390, 844], [720, 900], [900, 760], [1100, 800], [1280, 860], [1470, 745]]) { reset(); const { ctx, page } = await open(browser, { width: w, height: h }); await on(page, SH);
+  if (want(14)) for (const [w, h] of [[360, 740], [390, 844], [720, 900], [900, 760], [1100, 800], [1280, 860], [1470, 745]]) { reset(); const { ctx, page } = await open(browser, { width: w, height: h }); if (BREAK === 'uw-switches-below') await page.addStyleTag({ content: 'body.uw-animals .an-stage{grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"globe" "pick" "cor"!important}' }); await on(page, SH);
     const m = await page.evaluate(() => { const R = e => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top + scrollY, r: r.right, b: r.bottom + scrollY, w: r.width, h: r.height }; }, hit = (a, b) => a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b;
       const g = R(document.getElementById('an-globe-box')), bar = R(document.getElementById('replay')), panel = R(document.getElementById('an-panel')), sw = [...document.querySelectorAll('button.an-tgl')].map(R), ctl = [...document.querySelectorAll('#replay button,#replay select,#replay input')].map(R);
-      return { over: document.documentElement.scrollWidth - document.documentElement.clientWidth, g, barHit: hit(g, bar), panelHit: hit(g, panel), swMin: Math.min(...sw.map(x => x.h)), ctlMin: Math.min(...ctl.map(x => x.h)), order: g.t < bar.t && (innerWidth <= 900 ? bar.b <= panel.t + 1 : true), side: panel.l >= g.r - 1 }; });
+      return { over: document.documentElement.scrollWidth - document.documentElement.clientWidth, g, barHit: hit(g, bar), panelHit: hit(g, panel), swMin: Math.min(...sw.map(x => x.h)), ctlMin: Math.min(...ctl.map(x => x.h)), order: g.t < bar.t && (innerWidth <= 900 ? bar.b <= panel.t + 1 : true), side: panel.l >= g.r - 1, left: panel.r <= g.l + 1, uw: !!window.__uwAnimals }; });
     ok(`14a ${w} px: nothing overflows sideways`, m.over <= 0, m.over);
     ok(`14b ${w} px: the replay bar and the switch panel cover none of the globe (target: no overlap)`, !m.barHit && !m.panelHit && m.g.w >= 300 && m.g.h >= 240, m);
-    ok(`14c ${w} px: ${w <= 900 ? 'globe, then the bar, then the switches' : 'the switches sit beside the globe, the bar under it'}; every switch and bar control is at least 44 px high`, m.order && (w <= 900 || m.side) && m.swMin >= 44 && m.ctlMin >= 44, m);
+    // Unified Workspace (Stage 2.c, as Moon's J3p): the released page puts the switches to the right of the globe; the proof layout (from
+    // 1280 px) puts them to its left. The purpose — beside the globe, never over or under it — is checked in both; the side is per layout.
+    ok(`14c ${w} px: ${w <= 900 ? 'globe, then the bar, then the switches' : m.uw && w >= 1280 ? 'proof layout: the switches sit beside the globe (on its left), the bar under it' : 'the switches sit beside the globe, the bar under it'}; every switch and bar control is at least 44 px high`, m.order && (w <= 900 || (m.uw && w >= 1280 ? m.left : m.side)) && m.swMin >= 44 && m.ctlMin >= 44, m);
     let reach = true; for (const id of IDS) { await page.locator(tgl(id)).scrollIntoViewIfNeeded(); const top = await page.evaluate(i => { const b = document.getElementById(i), r = b.getBoundingClientRect(), e = document.elementFromPoint(r.left + 20, r.top + r.height / 2); return !!e && (e === b || b.contains(e)); }, 'tgl-' + id); reach = reach && top; }
     ok(`14d ${w} px: the page scrolls to every switch and each can be pressed (nothing lies over it)`, reach);
     await page.click(tgl(Z)); await settle(page, Z); const s = await state(page); ok(`14e ${w} px: a switch pressed at this width works`, checked(s).join() === Z && s.scene === 3, checked(s));

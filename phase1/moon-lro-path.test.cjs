@@ -75,7 +75,7 @@ const MARKS = [['Tycho', -43.30, -11.22], ['Mare Crisium', 16.18, 59.10], ['Mare
     g.scene().traverse(o => {
       if ((o.type === 'Line' || o.type === 'Line2') && o.geometry && o.geometry.attributes.position) { const a = o.geometry.attributes.position.array, v = []; for (let k = 0; k < a.length; k += 3) v.push([a[k], a[k + 1], a[k + 2]]); out.lines.push(v); }
     });
-    for (const d of g.labelsData()) { const c = g.getCoords(d.lat, d.lng, d.alt); out.marks.push(Math.hypot(c.x, c.y, c.z)); }
+    for (const d of g.labelsData()) { const c = g.getCoords(d.lat, d.lng, d.alt); out.marks.push(Math.hypot(c.x, c.y, c.z)); (out.markLL = out.markLL || []).push([d.lat, d.lng]); }
     return out; });
   const px = async (p, x, y) => { const s = await p.screenshot({ clip: { x: x - 1, y: y - 1, width: 3, height: 3 } });
     return p.evaluate(async b64 => { const i = new Image(); i.src = 'data:image/png;base64,' + b64; await i.decode(); const c = document.createElement('canvas'); c.width = 3; c.height = 3; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(1, 1, 1, 1).data; return [d[0], d[1], d[2]]; }, s.toString('base64')); };
@@ -111,6 +111,8 @@ const MARKS = [['Tycho', -43.30, -11.22], ['Mare Crisium', 16.18, 59.10], ['Mare
     let clear = Infinity; for (let k = 0; k + 1 < V.length; k++) { const a = V[k], d = V[k + 1].map((c, j) => c - a[j]), tt = Math.max(0, Math.min(1, -(a[0] * d[0] + a[1] * d[1] + a[2] * d[2]) / (d[0] ** 2 + d[1] ** 2 + d[2] ** 2))); clear = Math.min(clear, Math.hypot(...a.map((c, j) => c + tt * d[j]))); }
     ok('every rendered segment clears the sphere (radius 100)', clear > 100 + 3.5, clear);
     ok('marker drawn at its altitude', Math.abs(G.marks[0] - 100 * (1 + m.alt)) < 1e-6, G.marks[0]);
+    // UW follow-through (GPT 2.b recheck): the DRAWN label's place, not only the module's record of it, equals the catalogue sample
+    ok('marker drawn at the catalogue sample’s place (the globe’s label data, lat/lng)', G.markLL && G.markLL.length === 1 && Math.abs(G.markLL[0][0] - m.lat) < 1e-9 && Math.abs(G.markLL[0][1] - m.lng) < 1e-9, { drawn: G.markLL, want: [m.lat, m.lng] });
     // the window moves with the diagram, the view does not
     const v0 = await p.evaluate(() => MoonGlobe.view());
     await p.click('#craft-next'); await p.waitForTimeout(300);

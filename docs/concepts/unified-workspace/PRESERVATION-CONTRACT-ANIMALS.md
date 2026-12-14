@@ -1,8 +1,8 @@
 # Animals preservation contract — Stage 2.c (curated before any Animals coding, 14 Dec 2026)
 
-Built by `phase1/uw/proof/animals-contract.py` from the released-page census `animals-census-released.json`: the real `animals.html` and its released modules, globe.gl 2.45.0 local, remote imagery unreachable in this sandbox (its own failure text is recorded as such), 13 states operated in order: S0 opened (nothing on); S1 zebra on (replay shown); S2 zebra replay playing; S2b replay paused, stepped one fix; S3 white shark on (zebra switched off); S4 active switch pressed again: none on; S5 corridor on; S6 albatross on with the corridor on; S7 corridor off (albatross stays); S8 albatross off: none on; S9 route #journey=false-killer-whale (focus, nothing on); S10 zebra study: regional land context on screen; S11 census: one count opened. Every row is explicit; nothing is assigned by a catch-all. Level P = preserved as is (identity, state, meaning; placement may change). Caveats (K) must stay **visible** in the states listed; credits (C) must stay visible where listed. Text that changes with the replay clock or a view move is matched as a regex with only its dates and times left open, so the caveats around them are still required (recorded in “match”); replay lines seen only while playing keep just their stable start. Controls without an id are keyed by role and name **and** their nearest id (or journey) ancestor, so equal-named links (“Assessment page”, “Go to this journey’s switch”) stay separate rows. The census tree’s `animals.html`, `animals*.js` and `style.css` were checked byte-identical to the released base `b0b73a45` before the run (`git diff --quiet`), at 1280 px.
+Built by `phase1/uw/proof/animals-contract.py` from the released-page census `animals-census-released.json`: the real `animals.html` and its released modules, globe.gl 2.45.0 local, remote imagery unreachable in this sandbox (its own failure text is recorded as such), 13 states operated in order: S0 opened (nothing on); S1 zebra on (replay shown); S2 zebra replay playing; S2b replay paused, stepped one fix; S3 white shark on (zebra switched off); S4 active switch pressed again: none on; S5 corridor on; S6 albatross on with the corridor on; S7 corridor off (albatross stays); S8 albatross off: none on; S9 route #journey=false-killer-whale (focus, nothing on); S10 zebra study: regional land context on screen; S11 census: one count opened. Every row is explicit; nothing is assigned by a catch-all. Level P = preserved as is (identity, state, meaning; placement may change). Caveats (K) must stay **visible** in the states listed; credits (C) must stay visible where listed. Text that changes with the replay clock or a view move is matched as a regex with only its dates and times left open, so the caveats around them are still required (recorded in “match”); replay lines seen only while playing keep just their stable start. Controls without an id are keyed by role and name **and** their nearest id (or journey) ancestor, so equal-named links (“Assessment page”, “Go to this journey’s switch”) stay separate rows. **Rev 1.1 (14 Dec 2026, found by the hidden-caveat fault during the proof check):** text blocks are keyed by their text **and** their nearest id, so the same caveat on two cards (the two Argos journeys share one) is two rows, each required on its own card. No meaning changed and no row was dropped; the census was re-run on the same released files. The census tree’s `animals.html`, `animals*.js` and `style.css` were checked byte-identical to the released base `b0b73a45` before the run (`git diff --quiet`), at 1280 px.
 
-Counts: 80 controls; 12 behaviour rows; 271 text blocks (170 statements, 81 caveats K, 39 credit-bearing C, 7 dynamic).
+Counts: 80 controls; 12 behaviour rows; 348 text blocks (187 statements, 95 caveats K, 40 credit-bearing C, 7 dynamic).
 
 ## Behaviour rows
 
@@ -121,263 +121,340 @@ Counts: 80 controls; 12 behaviour rows; 271 text blocks (170 statements, 81 cave
 | AN-S009 | an-panel |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Off. Switch on to replay this recorded journey on the globe. |
 | AN-S010 | an-panel |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | SEA |
 | AN-S011 | ev-white-shark-sa-118845 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Argos satellite fixes of one animal, with fixes left out under Mother Earth's experimental rules. A dated record, not current. |
-| AN-S012 | an-panel |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | AIR |
-| AN-S013 | ev-waved-albatross-galapagos-3275-30662 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Recorded movements of one breeding adult, 23 June to 15 September 2008. GPS fixes of one bird; fixes near the tagging site are withheld by Mother Earth. A dated record, not current. |
-| AN-S014 | cor-h |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | PUBLISHED CORRIDORS |
-| AN-S015 | cor-group-note | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | A published map of modelled migration use, drawn on the same globe. It has its own switch and does not switch a journey off. Nothing is on when the page opens. |
-| AN-S016 | cor-card |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | PUBLISHED CORRIDOR OR RANGE |
-| AN-S017 | cor-ev | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Published, modelled areas from a sample of collared animals. A dated product, not current. |
-| AN-S018 | cor-obs |  |  | S0, S1, S2, S3, S4, S7, S8, S9, S10, S11, S2b | exact | Off. Switch on to draw these published areas on the globe. |
-| AN-S019 | cor-about | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Published, modelled migration-use areas from a sample of collared animals. Not the path of any one animal, not the herd's whole range, and not where animals are now. |
-| AN-S020 | cor-about |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | High use: more than 20% of the sampled animals, as the source defines it. |
-| AN-S021 | cor-about |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Medium use: published source class (includes High). |
-| AN-S022 | cor-about | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Not shown: the source's Low class, the broader footprint used by at least one sampled animal. |
-| AN-S023 | cor-about | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Selected higher-use migration areas. The broader Low-use footprint is omitted. Unshaded does not mean unused. |
-| AN-S024 | cor-about | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | In the source's file the Medium polygons contain the High polygons. High is drawn on top, so the lighter band you see is the part of Medium that is not also High. The source's metadata words Medium as 10 to 20% of the sampled animals, yet its Medium polygons include the High areas. No share of animals has been established for the lighter band on its own. |
-| AN-S025 | cor-about |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | The source models a migration-use footprint for each sampled animal, combines the footprints, and classifies areas by the share of sampled animals represented there. |
-| AN-S026 | cor-about | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | The sampled animals are not the whole herd. The areas are modelled use, not observations of animals at every point. |
-| AN-S027 | cor-about |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | 267 migration sequences from 91 collared animals. GPS fixes every 1 to 24 hours. |
-| AN-S028 | cor-about |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Data years: 2017, analysed through August 2024. Release date on the record: 24 March 2026. Record last checked: 21 Nov 2026. |
-| AN-S029 | cor-about | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | This is a fixed, dated product. Nothing on the record says it is refreshed on a schedule. |
-| AN-S030 | cor-about | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Not a navigation, hunting, access or boundary product. |
-| AN-S031 | cor-about | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Also in the release and not shown here: stopovers, winter range and per-animal routes. |
-| AN-S032 | cor-about |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Areas in words, method, position and source |
-| AN-S033 | cen-h |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | POPULATION COUNTS |
-| AN-S034 | an-census | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Dated counts from published records. Nothing here is drawn on the globe, and nothing here is a live feed. |
-| AN-S035 | an-census |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | CENSUS COUNTS |
-| AN-S036 | cen-title |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | AFRICAN PENGUIN: COLONY CENSUS, 1979 TO 2019 |
-| AN-S037 | cen-state |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Census file verified. 22 colonies, 1979 to 2019. |
-| AN-S038 | cen-intro | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Annual colony census: occupied nest sites (used as a breeding-pair proxy). Each yearly value is the highest count available for that colony in that year (the record's methods). It is not a count of individual birds, and it is not doubled into individuals. The record says an occupied site in Namibia was a nest with fresh eggs or chicks, and in South Africa also a site defended by an adult or showing recent signs of use. |
-| AN-S039 | cen-intro | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | A dated record that ends in 2019. Not a live feed and not updated. |
-| AN-S040 | cen-intro |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Historical census data from the 2021 deposit, ending in 2019. The authors' later analysis file extends to 2023 and differs in some overlapping entries. This chart uses the earlier deposit throughout. |
-| AN-S041 | cen-intro | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | A rise at one colony does not show recovery of the species. No total is shown because the colonies counted vary between years; adding the available entries would not compare the same coverage or establish a complete population total. |
-| AN-S042 | cen-intro | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Each chart has its own vertical scale, printed on it. Heights must not be compared between charts. |
-| AN-S043 | cen-intro | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | “No count in this file”: The record's usage notes say NA marks years in which counts were not conducted, for logistical reasons or because a colony had gone or had not yet been colonised or recolonised. Mother Earth does not give a reason for any single missing entry and says nothing here about whether a colony exists today. |
-| AN-S044 | cen-dates |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Period covered |
-| AN-S045 | cen-dates |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | 1979 to 2019 |
-| AN-S046 | cen-dates |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Version of the deposit |
-| AN-S047 | cen-dates |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Published Mar 03, 2021 on Dryad ("Mar 03, 2021 version files") |
-| AN-S048 | cen-dates |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Record last checked by Mother Earth |
-| AN-S049 | cen-dates |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | 21 Nov 2026 |
-| AN-S050 | cen-grid |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | South Africa (18 colonies) |
-| AN-S051 | cen-grid |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Namibia (4 colonies) |
-| AN-S052 | cen-source |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Dataset, cited as given: Sherley, Richard; Crawford, Robert; de Blocq, Andrew et al. (2021). Data from: The conservation status and population decline of the African penguin deconstructed in space and time [Dataset]. Dryad. https://doi.org/10.5061/dryad.vx0k6djp7 doi:10.5061/dryad.vx0k6djp7 |
-| AN-S053 | cen-source |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Paper, cited as given: Sherley, Richard B. et al. (2020), The conservation status and population decline of the African penguin deconstructed in space and time, Ecology and Evolution, Journal-article, https://doi.org/10.1002/ece3.6554 |
-| AN-S054 | cen-source |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Licence, as the record gives it: Public domain |
-| AN-S055 | cen-source | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Evidence type: census counts. none: every cell of the deposit is in the display file as one of three states; nothing is summed, smoothed, filled or reordered. |
-| AN-S056 | cen-source | K | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Later file: the authors' later analysis file, Afr_penguin_2023_JARAinput.csv, in the GitHub repository rbsherley/AP_IUCN_CR. It is not used here. 23 entries differ in the shared years; where a colony is affected its details say how many. Source of that comparison: Mother Earth's audit docs/research/animals-source-audit/PENGUIN-COUNTS.md rev 2.1, section 6 (comparison of the 902 shared colony-years; that file is not stored and not shown). |
-| AN-S057 | as-pen-h |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | AFRICAN PENGUIN: CONSERVATION ASSESSMENT |
-| AN-S058 | as-penguin |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Extinction-risk category: Critically Endangered. IUCN Red List, global assessment of African penguin (Spheniscus demersus), assessed 4 July 2024. Published 2024. Red List edition 2026-2. Checked by Mother Earth on 3 December 2026. |
-| AN-S059 | as-penguin |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Citation: BirdLife International 2024. Spheniscus demersus. The IUCN Red List of Threatened Species 2024: e.T22697810A256021744. https://dx.doi.org/10.2305/IUCN.UK.2024-2.RLTS.T22697810A256021744.en. Accessed on 3 December 2026. Assessment page. |
-| AN-S060 | as-penguin |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | The assessment covers the species as a whole at its date. The charts above are counts of occupied nest sites at named colonies, 1979 to 2019, from a different source. |
-| AN-S061 | as-penguin | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Population trend: not shown here; see the assessment. |
-| AN-S062 | journeys |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | RECORDED ANIMAL JOURNEYS |
-| AN-S063 |  | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | A journey here is a set of positions recorded by a tag on one animal, replayed against the dates they were recorded. It is a dated record, not a live position. The marker is always on a recorded fix. The line joins recorded fixes; the path between fixes was not recorded. |
-| AN-S064 | an-archive | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | An archive feature. Every other layer on Mother Earth shows live or regularly updated data. These journeys are finished studies from past years, shown as dated records. If regularly updated tracking is added later it will carry its own dates and freshness labels. |
-| AN-S065 | an-experimental | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | The two sea journeys are experimental. Their positions are Argos satellite fixes, far less exact than GPS. Mother Earth has left out fixes under rules of its own, listed on each card. They are display choices, not a reconstruction of where the animal went. A gap in a sea journey means no fix is displayed there; the source may hold fixes that were left out. On the globe their fix marks are drawn large so they can be seen; the size of a mark does not show uncertainty. |
-| AN-S066 | zebra-botswana-Z3866-h |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Plains zebra, northern Botswana — animal Z3866 |
-| AN-S067 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Study file verified against its checksum. |
-| AN-S068 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Study |
-| AN-S069 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Migratory Burchell's zebra (Equus burchellii) in northern Botswana |
-| AN-S070 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Place |
-| AN-S071 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Okavango Delta to Makgadikgadi grasslands, northern Botswana |
-| AN-S072 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Species as recorded |
-| AN-S073 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Equus burchellii (taxon detail as recorded: Equus burchelli antiquorum) |
-| AN-S074 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Tracking method |
-| AN-S075 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | GPS collar (Vectronic Aerospace GPS-Plus 4D), fixes hourly or every 15 minutes |
-| AN-S076 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Animals |
-| AN-S077 | zebra-botswana-Z3866 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | 7 animals were tracked in this study. This is a sample size, not a population estimate. |
-| AN-S078 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Shown |
-| AN-S079 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | 1 animal: Z3866, 13,045 recorded fixes. |
-| AN-S080 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Recorded |
-| AN-S081 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | First recorded fix shown 25 Oct 2007 08:01:53 UTC. Last recorded fix shown 22 Oct 2008 23:00:45 UTC: the replay ends there. |
-| AN-S082 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Left out |
-| AN-S083 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | For this animal: 3 fix attempts without a position and 0 fixes flagged by the source. In the whole study: 17 and 1. |
-| AN-S084 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Times |
-| AN-S085 | zebra-botswana-Z3866 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Times are as recorded by the study: UTC, or GPS time, which differs from UTC by a few leap seconds (source README). |
-| AN-S086 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Accuracy |
-| AN-S087 | zebra-botswana-Z3866 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Location uncertainty: not supplied by the dataset. |
-| AN-S088 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Line rule |
-| AN-S089 | zebra-botswana-Z3866 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | The line joins recorded fixes. The path between fixes was not recorded. Mother Earth does not join fixes more than 3 hours apart. This is a display rule, not part of the study. Gaps longer than the rule for this animal: 0. |
-| AN-S090 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Changes made |
-| AN-S091 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | None: every usable recorded fix of the animal is in the display file. |
-| AN-S092 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Dataset |
-| AN-S093 | zebra-botswana-Z3866 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Movebank Data Repository, doi:10.5441/001/1.f3550b4f |
-| AN-S094 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Licence |
-| AN-S095 | zebra-botswana-Z3866 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | CC0 1.0 Universal (as stated on the repository record) |
-| AN-S096 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Citation |
-| AN-S097 | zebra-botswana-Z3866 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Bartlam-Brooks HLA, Harris S. 2013. Data from: In search of greener pastures: using satellite images to predict the effects of environmental change on zebra migration. Movebank Data Repository. https://doi.org/10.5441/001/1.f3550b4f |
-| AN-S098 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Paper or project |
-| AN-S099 | zebra-botswana-Z3866 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Bartlam-Brooks HLA, Beck PSA, Bohrer G, Harris S (2013) In search of greener pastures—using satellite images to predict the effects of environmental change on zebra migration. Journal of Geophysical Research: Biogeosciences v 188, p 1–11. doi:10.1002/jgrg.20096 |
-| AN-S100 | zebra-botswana-Z3866 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Go to this journey's switch — moves to the switch beside the globe. Nothing is switched on for you. |
-| AN-S101 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Conservation assessment |
-| AN-S102 | zebra-botswana-Z3866 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Extinction-risk category: Near Threatened. IUCN Red List, global assessment of plains zebra (Equus quagga), assessed 20 June 2016. Published 2016. Red List edition 2026-2. Checked by Mother Earth on 3 December 2026. |
-| AN-S103 | zebra-botswana-Z3866 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Citation: King, S.R.B. & Moehlman, P.D. 2016. Equus quagga. The IUCN Red List of Threatened Species 2016: e.T41013A45172424. https://dx.doi.org/10.2305/IUCN.UK.2016-2.RLTS.T41013A45172424.en. Accessed on 3 December 2026. Assessment page. |
-| AN-S104 | zebra-botswana-Z3866 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | This is not about the animal shown. The assessment covers the species worldwide; the journey is one collared zebra tracked in northern Botswana, 2007 to 2008. |
-| AN-S105 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Population |
-| AN-S106 | zebra-botswana-Z3866 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Not available yet. No population series has been reviewed. |
-| AN-S107 | zebra-botswana-Z3866-ctx-h |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Historical regional land context |
-| AN-S108 | zebra-botswana-Z3866-context |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S2b | exact | The regional context file is checked when this part of the card is on screen. |
-| AN-S109 | white-shark-sa-118845-h |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | White shark, South African coast — tag 118845 |
-| AN-S110 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Satellite tracking data of white sharks in the southwest Indian Ocean (2012-2014) |
-| AN-S111 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | South African coast to southern Mozambique |
-| AN-S112 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Carcharodon carcharias |
-| AN-S113 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Wildlife Computers SPOT5 satellite transmitter on the dorsal fin; positions by Argos (Doppler) when the fin is at the surface |
-| AN-S114 | white-shark-sa-118845 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | 34 sharks were tagged in this study. This is a sample size, not a population estimate. |
-| AN-S115 | white-shark-sa-118845 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | 755 recorded fixes of one shark (tag 118845). 69% of them are the two weakest Argos classes, A and B. |
-| AN-S116 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | First recorded fix shown 9 May 2012 23:24:04 UTC. Last recorded fix shown 29 Sep 2013 05:02:41 UTC: the replay ends there. |
-| AN-S117 | white-shark-sa-118845 | K | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | 1,004 recorded fixes for this tag. Mother Earth left out 208 under its own speed-consistency rule (3 m/s, the study authors' limit; the rule favours better-rated fixes, is experimental and can remove a correct fix), 1 more than 72 hours from any other, and 40 that fall on land in Natural Earth's 1:10m map. 755 are shown. Fixes more than 12 hours apart, and 2 pairs whose joining line would cross land in that map, are not joined. |
-| AN-S118 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Times are as recorded in the dataset, which the record states are UTC. |
-| AN-S119 | white-shark-sa-118845 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Positions are Argos satellite fixes. Each carries a quality class. The satellite system's nominal error estimates are under 250 m (class 3), 250–500 m (2), 500–1,500 m (1) and over 1,500 m (0); classes A and B have no estimate. These are nominal estimates, not guaranteed limits: real errors can be larger. Recorded Argos fixes after filtering. This is not the study's modelled track, and not a reconstruction of where the shark went. |
-| AN-S120 | white-shark-sa-118845 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | The line joins recorded fixes no more than 12 hours apart: 616 of 754 steps. It is not the shark's route. For most of the period there is no line. Mother Earth does not join fixes more than 12 hours apart, or where the line would cross land in its land map. These are display rules of Mother Earth's, not part of the study. |
-| AN-S121 | white-shark-sa-118845 | K | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Changes made to the dataset (CC BY 4.0): one tag selected; fixes left out by the stages listed; nothing moved, smoothed or interpolated; the tag number is shown in place of the name in the file. |
-| AN-S122 | white-shark-sa-118845 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Zenodo, doi:10.5281/zenodo.5575189 |
-| AN-S123 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | CC BY 4.0 |
-| AN-S124 | white-shark-sa-118845 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Kock, Alison; Lombard, Amanda T; Daly, Ryan; Goodall, Victoria; Meÿer, Michael; Johnson, Ryan; Fischer, Chris; Koen, Pieter; Irion, Dylan; Gennari, Enrico; Towner, Alison; Jewell, Oliver; da Silva, Charlene; Dicken, Matt; Smale, Malcolm; Photopoulou, Theoni (2021). Satellite tracking data of white sharks in the southwest Indian Ocean (2012-2014), version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.5575189 — Credit line composed by Mother Earth from the creators, date, title and version on the Zenodo record. |
-| AN-S125 | white-shark-sa-118845 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Kock AA, Lombard AT, Daly R, Goodall V, Meÿer M, Johnson R, Fischer C, Koen P, Irion D, Gennari E, Towner A, Jewell OJD, da Silva C, Dicken ML, Smale MJ, Photopoulou T (2022) Sex and Size Influence the Spatiotemporal Distribution of White Sharks, With Implications for Interactions With Fisheries and Spatial Management in the Southwest Indian Ocean. Frontiers in Marine Science 9. doi:10.3389/fmars.2022.811985 |
-| AN-S126 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Land map used |
-| AN-S127 | white-shark-sa-118845 | K | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Natural Earth 1:10m land polygons, github.com/nvkelso/natural-earth-vector at commit ca96624a56bd078437bca8184e78163e5039ad19 (VERSION 5.2.0-pre). Mother Earth's land test finds land in that map at that scale only; coast detail it lacks is not detected. |
-| AN-S128 | white-shark-sa-118845 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Extinction-risk category: Vulnerable. IUCN Red List, global assessment of white shark (Carcharodon carcharias), assessed 7 November 2018. This version published 2022, an amended version of the 2019 assessment. Red List edition 2026-2. Checked by Mother Earth on 3 December 2026. |
-| AN-S129 | white-shark-sa-118845 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Citation: Rigby, C.L., Barreto, R., Carlson, J., Fernando, D., Fordham, S., Francis, M.P., Herman, K., Jabado, R.W., Jones, G.C.A., Liu, K.M., Lowe, C.G, Marshall, A., Pacoureau, N., Romanov, E., Sherley, R.B. & Winker, H. 2022. Carcharodon carcharias (amended version of 2019 assessment). The IUCN Red List of Threatened Species 2022: e.T3855A212629880. https://dx.doi.org/10.2305/IUCN.UK.2022-1.RLTS.T3855A212629880.en. Accessed on 3 December 2026. Assessment page. |
-| AN-S130 | white-shark-sa-118845 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | This is not about the animal shown. The assessment covers the species worldwide; the journey is one tagged shark tracked in the waters off South Africa and southern Mozambique, 2012 to 2013. |
-| AN-S131 | false-killer-whale-hawaii-98364-h |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | False killer whale, Hawaiian waters — tag 98364 |
-| AN-S132 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | False killer whale (Pseudorca crassidens) location data from a satellite telemetry tag (ptt id 98364) deployed in the North Pacific Ocean from 2013-10-23 to 2014-02-23 |
-| AN-S133 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Hawaiian Islands and the North Pacific to the east |
-| AN-S134 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Pseudorca crassidens |
-| AN-S135 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Wildlife Computers SPOT5 satellite tag; positions by Argos (Doppler) |
-| AN-S136 | false-killer-whale-hawaii-98364 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | This file is the record of one tagged whale. One animal is not a population estimate. |
-| AN-S137 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | 661 recorded fixes of one whale (tag 98364). 54% of them are Argos classes 0, A or B. |
-| AN-S138 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | First recorded fix shown 23 Oct 2013 03:02:00 UTC. Last recorded fix shown 12 Feb 2014 14:51:34 UTC: the replay ends there. |
-| AN-S139 | false-killer-whale-hawaii-98364 | K | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Shown: Argos fixes that passed the data centre's time, location and speed checks. Mother Earth then left out 1 fix the satellite system marks invalid, 30 fixes under its own speed-consistency rule (20 km/h, favouring better-rated fixes; an experimental rule that can remove a correct fix), 2 fixes more than 72 hours from any other, and 0 on land in Natural Earth's 1:10m map. 661 are shown. Fixes more than 6 hours apart are not joined (0 joining lines refused for crossing land). |
-| AN-S140 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Times are as stored in the file: seconds since 1990-01-01 UTC. |
-| AN-S141 | false-killer-whale-hawaii-98364 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Positions are Argos satellite fixes. Each carries a quality class. The satellite system's nominal error estimates are under 250 m (class 3), 250–500 m (2), 500–1,500 m (1) and over 1,500 m (0); classes A and B have no estimate. These are nominal estimates, not guaranteed limits: real errors can be larger. Recorded Argos fixes after filtering. Not a reconstruction of where the whale went. The file's last fixes, to 22 Feb 2014, stand alone in time and are left out, so the replay ends 12 Feb 2014. |
-| AN-S142 | false-killer-whale-hawaii-98364 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | The line joins recorded fixes no more than 6 hours apart: 554 of 660 steps. It is not the whale's route. Mother Earth does not join fixes more than 6 hours apart, or where the line would cross land in its land map. These are display rules of Mother Earth's, not part of the study. |
-| AN-S143 | false-killer-whale-hawaii-98364 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Changes made: fixes left out by the stages listed; the tagging position is not part of the track (its time in the file is eight hours before the file's own deployment start); nothing moved, smoothed or interpolated. |
-| AN-S144 | false-killer-whale-hawaii-98364 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | US IOOS Animal Telemetry Network (ATN), ATN deployment 573c6646d76c5c52816a4b92 |
-| AN-S145 | false-killer-whale-hawaii-98364 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | CC0 1.0 on the data.gov and OBIS records; the file's own terms ask that ATN or the citation be acknowledged |
-| AN-S146 | false-killer-whale-hawaii-98364 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Baird, Robin; Hanson, M. Bradley; Schorr, Gregory S.; Webster, Daniel L.; McSweeney, Daniel J.; Gorgone, Annie M.; Mahaffy, Sabre D.; Holzer, Damon; Oleson, Erin M.; Andrews, Russel D.; Anderson, David; Bradford, Amanda L.. (2025). False killer whale (Pseudorca crassidens) location data from a satellite telemetry tag (ptt id 98364) deployed in the North Pacific Ocean from 2013-10-23 to 2014-02-23, deployment id 573c6646d76c5c52816a4b92. [Dataset]. US Integrated Ocean Observing System (IOOS) Animal Telemetry Network (ATN). |
-| AN-S147 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Project named in the file: Odontocete Tagging in the Main Hawaiian Islands, 2007-2025. |
-| AN-S148 | false-killer-whale-hawaii-98364 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Extinction-risk category: Near Threatened. IUCN Red List, global assessment of false killer whale (Pseudorca crassidens), assessed 23 July 2018. Published 2018; errata version published in 2019. Red List edition 2026-2. Checked by Mother Earth on 3 December 2026. |
-| AN-S149 | false-killer-whale-hawaii-98364 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Citation: Baird, R.W. 2018. Pseudorca crassidens (errata version published in 2019). The IUCN Red List of Threatened Species 2018: e.T18596A145357488. https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T18596A145357488.en. Accessed on 3 December 2026. Assessment page. |
-| AN-S150 | false-killer-whale-hawaii-98364 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | This is not about the animal shown. The assessment covers the species worldwide; the journey is one tagged whale tracked in Hawaiian waters and the North Pacific to the east, 2013 to 2014. No assessment of this animal’s own stock was verified for this card. |
-| AN-S151 | waved-albatross-galapagos-3275-30662-h |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Waved albatross, animal 3275-30662 |
-| AN-S152 | waved-albatross-galapagos-3275-30662 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Galapagos Albatrosses (the study's name on Movebank) |
-| AN-S153 | waved-albatross-galapagos-3275-30662 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Galápagos (tagged at Punta Cevallos, the source's site name) and the eastern Pacific towards Peru. Tagged 23 Jun 2008 at Punta Cevallos (the source's site name); life stage as recorded: adult; the source's comment: “Nest stage: egg”; deployment comment: “used in analysis and shown in Figs 7-8”. |
-| AN-S154 | waved-albatross-galapagos-3275-30662 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Phoebastria irrorata |
-| AN-S155 | waved-albatross-galapagos-3275-30662 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | GPS tag (e-obs, 22 g), a fix attempted every 90 minutes; read out wirelessly (reference file) |
-| AN-S156 | waved-albatross-galapagos-3275-30662 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | One of 28 birds tagged; nine were used in the paper's analysis. These are sample sizes, not a population estimate. |
-| AN-S157 | waved-albatross-galapagos-3275-30662 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Recorded movements of one breeding adult, 23 June to 15 September 2008. 981 of 1,326 recorded fixes are shown. 345 fixes within 5 km of the tagging-site reference point are withheld by Mother Earth. |
-| AN-S158 | waved-albatross-galapagos-3275-30662 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Recording: 23 Jun 2008 17:58:44 UTC to 15 Sep 2008 13:30:18 UTC; the replay covers all of it. First displayed fix 29 Jun 2008 01:30:54 UTC. Last displayed fix 15 Sep 2008 13:30:18 UTC. |
-| AN-S159 | waved-albatross-galapagos-3275-30662 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Times are rounded to the nearest second. The line never crosses a withheld period. 10 joins span a time when the tag tried and got no position. 12 attempts got no position and are not drawn. Mother Earth withholds every fix within 5 km of the tagging-site reference point. That point is the reference file's deployment location, given to two decimals; it is a tagging-site reference, not a nest position. |
-| AN-S160 | waved-albatross-galapagos-3275-30662 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Times are as recorded by the study: UTC, or GPS time, which differs from UTC by a few leap seconds (source README). Mother Earth rounds each time to the nearest second. |
-| AN-S161 | waved-albatross-galapagos-3275-30662 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Each displayed fix carries the tag's own accuracy estimate (median 4 m, largest 65 m among the 981 displayed). It is the tag's estimate, not a measured error. The path between fixes was not observed. The line is not the bird's flight path. |
-| AN-S162 | waved-albatross-galapagos-3275-30662 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | The line joins displayed fixes no more than 3 hours 15 minutes apart with no withheld fix between them: 966 of 980 steps. Mother Earth does not join fixes more than 3 hours 15 minutes apart, and never joins across a withheld fix. These are display rules of Mother Earth's, not part of the study. |
-| AN-S163 | waved-albatross-galapagos-3275-30662 | K | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Changes made to the dataset (CC0 1.0): one bird selected; fixes near the tagging site withheld; times rounded to the nearest second; nothing moved, smoothed or interpolated. The archived source is unchanged. |
-| AN-S164 | waved-albatross-galapagos-3275-30662 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Movebank Data Repository, doi:10.5441/001/1.3hp3s250 |
-| AN-S165 | waved-albatross-galapagos-3275-30662 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | CC0 1.0 Universal |
-| AN-S166 | waved-albatross-galapagos-3275-30662 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Cruz, S., Proaño, C.B., Anderson, D., Huyvaert, K., Wikelski, M., 2013, Data from: The Environmental-Data Automated Track Annotation (Env-DATA) System--Linking animal tracks with environmental data: Movebank Data Repository. doi:10.5441/001/1.3hp3s250 |
-| AN-S167 | waved-albatross-galapagos-3275-30662 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Dodge, S., Bohrer, G., Weinzierl, R., Davidson, S.C., Kays, R., Douglas, D., Cruz, S., Han, J., Brandes, D., Wikelski, M., 2013, The Environmental-Data Automated Track Annotation (Env-DATA) System--Linking animal tracks with environmental data: Movement Ecology, v. 1:3. doi:10.1186/2051-3933-1-3 |
-| AN-S168 | waved-albatross-galapagos-3275-30662 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Extinction-risk category: Critically Endangered. IUCN Red List, global assessment of waved albatross (Phoebastria irrorata), assessed 7 August 2018. Published 2018. Red List edition 2026-2. Checked by Mother Earth on 3 December 2026. |
-| AN-S169 | waved-albatross-galapagos-3275-30662 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Citation: BirdLife International 2018. Phoebastria irrorata. The IUCN Red List of Threatened Species 2018: e.T22698320A132641638. https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T22698320A132641638.en. Accessed on 3 December 2026. Assessment page. |
-| AN-S170 | waved-albatross-galapagos-3275-30662 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | This is not about the animal shown. The assessment covers the species worldwide; the journey is one tagged bird tracked in the Galápagos and the eastern Pacific, 2008. |
-| AN-S171 | replay-time |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | REPLAY TIME IS NOT TODAY |
-| AN-S172 |  | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | These journeys were recorded between 2007 and 2014. The globe on this page shows no current observations. Its backdrop is a satellite picture with its own date, stated under the globe; it is not from a journey's dates and is not matched to one. If that picture cannot be loaded the globe is plain, with a coastline outline. Nothing on this page says why an animal moved. |
-| AN-S173 | replay |  |  | S1, S2, S3, S2b | exact | Recorded fix (arrow keys step from fix to fix) |
-| AN-S174 | replay |  |  | S1, S2, S3, S6, S7, S2b | exact | Speed: replay time per second |
-| AN-S175 | replay-now |  |  | S1 | regex /Replay\ time\ \(recorded\)\ \d{1,2} [A-Z][a-z]{2} \d{4}( \d\d:\d\d:\d\d UTC)?\ ·\ First\ recorded\ fix\ \d{1,2} [A-Z][a-z]{2} \d{4}( \d\d:\d\d:\d\d UTC)?/ | Replay time (recorded) 25 Oct 2007 08:01:53 UTC · First recorded fix 25 Oct 2007 08:01:53 UTC |
-| AN-S176 | replay-note | K |  | S1, S2, S2b | exact | Replay: recorded 25 Oct 2007 to 22 Oct 2008. The backdrop keeps its own date; it is not matched to this journey. |
-| AN-S177 | replay-rule | K |  | S1, S2, S2b | exact | The line joins recorded fixes. The path between fixes was not recorded. Mother Earth does not join fixes more than 3 hours apart. This is a display rule, not part of the study. |
-| AN-S178 | an-panel |  |  | S1, S2, S3, S6, S7, S2b | exact | replay |
-| AN-S179 | an-panel | K |  | S1, S2, S2b | exact | 13,045 recorded fixes of one animal (Z3866), 25 Oct 2007 to 22 Oct 2008. 7 animals were tracked in this study; 1 is shown. Not drawn for this animal: 3 fix attempts without a position, 0 flagged by the source. Location uncertainty: not supplied by the dataset. |
-| AN-S180 | replay-now |  |  | S2 | regex /Replay\ time\ \(recorded\)\ \d{1,2} [A-Z][a-z]{2} \d{4}( \d\d:\d\d:\d\d UTC)?\ ·\ .+/ | Replay time (recorded) 27 Oct 2007 09:37:38 UTC · Last recorded fix 27 Oct 2007 09:00:41 UTC, 36 min 57 s earlier |
-| AN-S181 | replay-now |  |  | S2b | regex /Replay\ time\ \(recorded\)\ \d{1,2} [A-Z][a-z]{2} \d{4}( \d\d:\d\d:\d\d UTC)?\ ·\ .+/ | Replay time (recorded) 27 Oct 2007 11:00:29 UTC · Last recorded fix 27 Oct 2007 11:00:29 UTC, at this time |
-| AN-S182 | replay-now | K |  | S3 | regex /Replay\ time\ \(recorded\)\ \d{1,2} [A-Z][a-z]{2} \d{4}( \d\d:\d\d:\d\d UTC)?\ ·\ First\ displayed\ fix\ \d{1,2} [A-Z][a-z]{2} \d{4}( \d\d:\d\d:\d\d UTC)?\ ·\ Argos\ class\ 1\ \(nominal\ error\ 500\ to\ 1,500\ m\)/ | Replay time (recorded) 9 May 2012 23:24:04 UTC · First displayed fix 9 May 2012 23:24:04 UTC · Argos class 1 (nominal error 500 to 1,500 m) |
-| AN-S183 | replay-note | K |  | S3 | exact | Replay: recorded 9 May 2012 to 29 Sep 2013. The backdrop keeps its own date; it is not matched to this journey. |
-| AN-S184 | replay-rule | K |  | S3 | exact | The line joins recorded fixes. The path between fixes was not recorded. Mother Earth does not join fixes more than 12 hours apart, or where the line would cross land in its land map. These are display rules of Mother Earth's, not part of the study. |
-| AN-S185 | an-panel | K | C | S3 | exact | 755 recorded fixes of one shark (tag 118845). 69% of them are the two weakest Argos classes, A and B. Recorded Argos fixes after filtering. This is not the study's modelled track, and not a reconstruction of where the shark went. The line joins recorded fixes no more than 12 hours apart: 616 of 754 steps. It is not the shark's route. For most of the period there is no line. 1,004 recorded fixes for this tag. Mother Earth left out 208 under its own speed-consistency rule (3 m/s, the study authors' limit; the rule favours better-rated fixes, is experimental and can remove a correct fix), 1 more than 72 hours from any other, and 40 that fall on land in Natural Earth's 1:10m map. 755 are shown. Fixes more than 12 hours apart, and 2 pairs whose joining line would cross land in that map, are not joined. Positions are Argos satellite fixes. Each carries a quality class. The satellite system's nominal error estimates are under 250 m (class 3), 250–500 m (2), 500–1,500 m (1) and over 1,500 m (0); classes A and B have no estimate. These are nominal estimates, not guaranteed limits: real errors can be larger. The fix marks are drawn large so they can be seen with the whole journey in view. Their size does not show uncertainty. 34 sharks were tagged in this study. This is a sample size, not a population estimate. |
-| AN-S186 | cor-legend |  |  | S5, S6 | exact | High use: more than 20% of the sampled animals, as the source defines it. Medium use: published source class (includes High). |
-| AN-S187 | cor-legend | K |  | S5, S6 | exact | The source's Medium areas contain its High areas; High is drawn on top. The source's text gives Medium as 10 to 20%, but no share has been established for the lighter band alone. |
-| AN-S188 | cor-legend | K |  | S5, S6 | exact | Reference lines: latitude and longitude every quarter of a degree. No place names, roads or borders are drawn. At this close view the whole-globe backdrop is a blur: one picture for the whole Earth, about 20 km a pixel. It is context only and shows nothing about the animals or the study years. Plain globe; no coastline lies in this view. |
-| AN-S189 | cor-legend |  |  | S5 | regex /View\ moved\ to\ the\ corridor\./ | View moved to the corridor. |
-| AN-S190 | cor-pic |  |  | S5, S6 | exact | Regional satellite picture unavailable. Try the regional picture again |
-| AN-S191 | cor-state |  |  | S5, S6 | exact | shown |
-| AN-S192 | cor-obs |  |  | S5, S6 | exact | Shown on the globe. |
-| AN-S193 | replay | K |  | S6, S7 | regex /Replay\ position\ \(arrow\ keys\ step\ between\ displayed\ fixes\ and\ the\ start\ of\ each\ withheld\ period\)/ | Replay position (arrow keys step between displayed fixes and the start of each withheld period) |
-| AN-S194 | replay-now | K |  | S6, S7 | regex /Replay\ time\ \(recorded\)\ \d{1,2} [A-Z][a-z]{2} \d{4}( \d\d:\d\d:\d\d UTC)?\ ·\ Fixes\ near\ the\ tagging\ site\ are\ withheld:\ 86\ fixes\ between\ \d{1,2} [A-Z][a-z]{2} \d{4}( \d\d:\d\d:\d\d UTC)?\ and\ \d{1,2} [A-Z][a-z]{2} \d{4}( \d\d:\d\d:\d\d UTC)?,\ within\ 5\ km\ of\ the\ tagging\-site\ reference\ point,\ are\ not\ shown\.\ No\ marker\ is\ shown\ ·\ Next\ displayed\ fix\ \d{1,2} [A-Z][a-z]{2} \d{4}( \d\d:\d\d:\d\d UTC)?/ | Replay time (recorded) 23 Jun 2008 17:58:44 UTC · Fixes near the tagging site are withheld: 86 fixes between 23 Jun 2008 17:58:44 UTC and 29 Jun 2008 00:01:14 UTC, within 5 km of the tagging-site reference point, are not shown. No marker is shown · Next displayed fix 29 Jun 2008 01:30:54 UTC |
-| AN-S195 | replay-note | K |  | S6, S7 | exact | Replay: recorded 23 Jun 2008 to 15 Sep 2008. The backdrop keeps its own date; it is not matched to this journey. |
-| AN-S196 | replay-rule | K |  | S6, S7 | exact | The line joins recorded fixes. The path between fixes was not recorded. Mother Earth does not join fixes more than 3 hours 15 minutes apart, and never joins across a withheld fix. These are display rules of Mother Earth's, not part of the study. |
-| AN-S197 | an-panel | K |  | S6, S7 | exact | 981 of 1,326 recorded fixes are shown. 345 fixes within 5 km of the tagging-site reference point are withheld by Mother Earth. The path between fixes was not observed. The line is not the bird's flight path. The line joins displayed fixes no more than 3 hours 15 minutes apart with no withheld fix between them: 966 of 980 steps. Times are rounded to the nearest second. The line never crosses a withheld period. 10 joins span a time when the tag tried and got no position. 12 attempts got no position and are not drawn. Each displayed fix carries the tag's own accuracy estimate (median 4 m, largest 65 m among the 981 displayed). It is the tag's estimate, not a measured error. The fix marks are drawn large so they can be seen with the whole journey in view. Their size does not show uncertainty. One of 28 birds tagged; nine were used in the paper's analysis. These are sample sizes, not a population estimate. |
-| AN-S198 | zebra-botswana-Z3866-context |  |  | S10, S11 | exact | Context file verified against its checksum. |
-| AN-S199 | zebra-botswana-Z3866-context |  |  | S10, S11 | exact | Recorded journey: 25 October 2007 to 22 October 2008 (UTC). |
-| AN-S200 | zebra-botswana-Z3866-context |  |  | S10, S11 | exact | Area used for this context: two 4° grid cells, 20–28° E, 18–22° S, about 371,700 km². This is far larger than the area the zebra used. |
-| AN-S201 | zebra-botswana-Z3866-context | K | C | S10, S11 | exact | Presumed vegetation-fire detections (NASA FIRMS; MODIS Collection 6 standard processing, file version 6.03): 21,744 from 25 Oct 2007 08:01 to 22 Oct 2008 23:00 UTC in that area, Terra and Aqua, all confidence levels. A detection marks a satellite pixel with an active fire; it is not a count of fires, and cloud hides some. No dates are listed in the provider's missing-data table for this period. |
-| AN-S202 | zebra-botswana-Z3866-context |  |  | S10, S11 | exact | By month (13 rows) |
-| AN-S203 | zebra-botswana-Z3866-context | K | C | S10, S11 | exact | Mapped tree-cover loss (Hansen/UMD/Google/USGS/NASA, v1.13): about 245.0 ha (2007: 145.1 ha; 2008: 99.9 ha), where tree cover in 2000 was at least 30 %. Mapped tree-cover loss in the calendar years 2007 and 2008; these years extend beyond the recorded journey. A relative indicator, not a measured total; years before 2011 use an older method. |
-| AN-S204 | zebra-botswana-Z3866-context |  |  | S10, S11 | exact | How these figures were made |
-| AN-S205 | zebra-botswana-Z3866-context | K | C | S10, S11 | exact | Sources: fire detections NASA FIRMS (MODIS). We acknowledge the use of data and/or imagery from NASA's Land, Atmosphere Near real-time Capability for Earth observations (LANCE) (https://earthdata.nasa.gov/lance), part of NASA's Earth Science Data and Information System (ESDIS). Tree-cover loss: Hansen/UMD/Google/USGS/NASA Global Forest Change 2000–2025, v1.13 (Source: Hansen/UMD/Google/USGS/NASA), CC BY 4.0. Not for local-scale or tactical decisions. |
-| AN-S206 | zebra-botswana-Z3866-context | K |  | S10, S11 | exact | These are regional observations. They do not show where the zebra went, what it encountered or how it was affected. |
-| AN-S207 | cen-dh |  |  | S11 | exact | Lamberts Bay: yearly entries, 1979 to 2019 |
-| AN-S208 | cen-scaleline | K |  | S11 | exact | Chart scale: 0 to 50 occupied nest sites. Years 1979 to 2019. A dot is one count; a line joins counts in consecutive years only. |
-| AN-S209 | cen-detail | K |  | S11 | exact | South Africa. 19 of 41 years have a count. First count 1979: 50. Last count 2005: 10. Highest 1979: 50. 8 of the years between the first and last count have no count in this file. |
-| AN-S210 | cen-detail | K |  | S11 | exact | The file holds a 0.1 marker at 2019. The record's usage notes say these markers were entered to anchor the authors' model at an end of a series where they knew the population was zero, that they are not count data, and that they should be left out. It is left out here. |
-| AN-S211 | cen-detail | K |  | S11 | exact | The authors' later file has different entries for this colony in 1 of the shared years. Its values are not shown here. |
-| AN-S212 | cen-detail | K |  | S11 | exact | Lamberts Bay: one row per year. Annual colony census: occupied nest sites (used as a breeding-pair proxy). |
-| AN-S213 | cen-detail |  |  | S11 | exact | Year |
-| AN-S214 | cen-detail |  |  | S11 | exact | Entry in the file |
-| AN-S215 | cen-detail |  |  | S11 | exact | 1979 |
-| AN-S216 | cen-detail |  |  | S11 | exact | 50 |
-| AN-S217 | cen-detail |  |  | S11 | exact | 1980 |
-| AN-S218 | cen-detail |  |  | S11 | exact | No count in this file |
-| AN-S219 | cen-detail |  |  | S11 | exact | 1981 |
-| AN-S220 | cen-detail |  |  | S11 | exact | 1982 |
-| AN-S221 | cen-detail |  |  | S11 | exact | 1983 |
-| AN-S222 | cen-detail |  |  | S11 | exact | 1984 |
-| AN-S223 | cen-detail |  |  | S11 | exact | 1985 |
-| AN-S224 | cen-detail |  |  | S11 | exact | 1986 |
-| AN-S225 | cen-detail |  |  | S11 | exact | 1987 |
-| AN-S226 | cen-detail |  |  | S11 | exact | 21 |
-| AN-S227 | cen-detail |  |  | S11 | exact | 1988 |
-| AN-S228 | cen-detail |  |  | S11 | exact | 23 |
-| AN-S229 | cen-detail |  |  | S11 | exact | 1989 |
-| AN-S230 | cen-detail |  |  | S11 | exact | 1990 |
-| AN-S231 | cen-detail |  |  | S11 | exact | 30 |
-| AN-S232 | cen-detail |  |  | S11 | exact | 1991 |
-| AN-S233 | cen-detail |  |  | S11 | exact | 25 |
-| AN-S234 | cen-detail |  |  | S11 | exact | 1992 |
-| AN-S235 | cen-detail |  |  | S11 | exact | 18 |
-| AN-S236 | cen-detail |  |  | S11 | exact | 1993 |
-| AN-S237 | cen-detail |  |  | S11 | exact | 22 |
-| AN-S238 | cen-detail |  |  | S11 | exact | 1994 |
-| AN-S239 | cen-detail |  |  | S11 | exact | 16 |
-| AN-S240 | cen-detail |  |  | S11 | exact | 1995 |
-| AN-S241 | cen-detail |  |  | S11 | exact | 26 |
-| AN-S242 | cen-detail |  |  | S11 | exact | 1996 |
-| AN-S243 | cen-detail |  |  | S11 | exact | 20 |
-| AN-S244 | cen-detail |  |  | S11 | exact | 1997 |
-| AN-S245 | cen-detail |  |  | S11 | exact | 1998 |
-| AN-S246 | cen-detail |  |  | S11 | exact | 27 |
-| AN-S247 | cen-detail |  |  | S11 | exact | 1999 |
-| AN-S248 | cen-detail |  |  | S11 | exact | 11 |
-| AN-S249 | cen-detail |  |  | S11 | exact | 2000 |
-| AN-S250 | cen-detail |  |  | S11 | exact | 10 |
-| AN-S251 | cen-detail |  |  | S11 | exact | 2001 |
-| AN-S252 | cen-detail |  |  | S11 | exact | 9 |
-| AN-S253 | cen-detail |  |  | S11 | exact | 2002 |
-| AN-S254 | cen-detail |  |  | S11 | exact | 2003 |
-| AN-S255 | cen-detail |  |  | S11 | exact | 2004 |
-| AN-S256 | cen-detail |  |  | S11 | exact | 2005 |
-| AN-S257 | cen-detail |  |  | S11 | exact | 2006 |
-| AN-S258 | cen-detail |  |  | S11 | exact | 2007 |
-| AN-S259 | cen-detail |  |  | S11 | exact | 2008 |
-| AN-S260 | cen-detail |  |  | S11 | exact | 2009 |
-| AN-S261 | cen-detail |  |  | S11 | exact | 2010 |
-| AN-S262 | cen-detail |  |  | S11 | exact | 2011 |
-| AN-S263 | cen-detail |  |  | S11 | exact | 2012 |
-| AN-S264 | cen-detail |  |  | S11 | exact | 2013 |
-| AN-S265 | cen-detail |  |  | S11 | exact | 2014 |
-| AN-S266 | cen-detail |  |  | S11 | exact | 2015 |
-| AN-S267 | cen-detail |  |  | S11 | exact | 2016 |
-| AN-S268 | cen-detail |  |  | S11 | exact | 2017 |
-| AN-S269 | cen-detail |  |  | S11 | exact | 2018 |
-| AN-S270 | cen-detail |  |  | S11 | exact | 2019 |
-| AN-S271 | cen-detail | K |  | S11 | exact | Not a count: model marker, left out |
+| AN-S012 | ev-false-killer-whale-hawaii-98364 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Argos satellite fixes of one animal, with fixes left out under Mother Earth's experimental rules. A dated record, not current. |
+| AN-S013 | an-panel |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | AIR |
+| AN-S014 | ev-waved-albatross-galapagos-3275-30662 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Recorded movements of one breeding adult, 23 June to 15 September 2008. GPS fixes of one bird; fixes near the tagging site are withheld by Mother Earth. A dated record, not current. |
+| AN-S015 | cor-h |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | PUBLISHED CORRIDORS |
+| AN-S016 | cor-group-note | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | A published map of modelled migration use, drawn on the same globe. It has its own switch and does not switch a journey off. Nothing is on when the page opens. |
+| AN-S017 | cor-panel |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | LAND |
+| AN-S018 | cor-card |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | PUBLISHED CORRIDOR OR RANGE |
+| AN-S019 | cor-state |  |  | S0, S1, S2, S3, S4, S7, S8, S9, S10, S11, S2b | exact | off |
+| AN-S020 | cor-ev | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Published, modelled areas from a sample of collared animals. A dated product, not current. |
+| AN-S021 | cor-obs |  |  | S0, S1, S2, S3, S4, S7, S8, S9, S10, S11, S2b | exact | Off. Switch on to draw these published areas on the globe. |
+| AN-S022 | cor-about | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Published, modelled migration-use areas from a sample of collared animals. Not the path of any one animal, not the herd's whole range, and not where animals are now. |
+| AN-S023 | cor-about |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | High use: more than 20% of the sampled animals, as the source defines it. |
+| AN-S024 | cor-about |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Medium use: published source class (includes High). |
+| AN-S025 | cor-about | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Not shown: the source's Low class, the broader footprint used by at least one sampled animal. |
+| AN-S026 | cor-about | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Selected higher-use migration areas. The broader Low-use footprint is omitted. Unshaded does not mean unused. |
+| AN-S027 | cor-about | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | In the source's file the Medium polygons contain the High polygons. High is drawn on top, so the lighter band you see is the part of Medium that is not also High. The source's metadata words Medium as 10 to 20% of the sampled animals, yet its Medium polygons include the High areas. No share of animals has been established for the lighter band on its own. |
+| AN-S028 | cor-about |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | The source models a migration-use footprint for each sampled animal, combines the footprints, and classifies areas by the share of sampled animals represented there. |
+| AN-S029 | cor-about | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | The sampled animals are not the whole herd. The areas are modelled use, not observations of animals at every point. |
+| AN-S030 | cor-about |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | 267 migration sequences from 91 collared animals. GPS fixes every 1 to 24 hours. |
+| AN-S031 | cor-about |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Data years: 2017, analysed through August 2024. Release date on the record: 24 March 2026. Record last checked: 21 Nov 2026. |
+| AN-S032 | cor-about | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | This is a fixed, dated product. Nothing on the record says it is refreshed on a schedule. |
+| AN-S033 | cor-about | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Not a navigation, hunting, access or boundary product. |
+| AN-S034 | cor-about | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Also in the release and not shown here: stopovers, winter range and per-animal routes. |
+| AN-S035 | cor-about |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Areas in words, method, position and source |
+| AN-S036 | cen-h |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | POPULATION COUNTS |
+| AN-S037 | an-census | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Dated counts from published records. Nothing here is drawn on the globe, and nothing here is a live feed. |
+| AN-S038 | an-census |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | CENSUS COUNTS |
+| AN-S039 | cen-title |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | AFRICAN PENGUIN: COLONY CENSUS, 1979 TO 2019 |
+| AN-S040 | cen-state |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Census file verified. 22 colonies, 1979 to 2019. |
+| AN-S041 | cen-intro | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Annual colony census: occupied nest sites (used as a breeding-pair proxy). Each yearly value is the highest count available for that colony in that year (the record's methods). It is not a count of individual birds, and it is not doubled into individuals. The record says an occupied site in Namibia was a nest with fresh eggs or chicks, and in South Africa also a site defended by an adult or showing recent signs of use. |
+| AN-S042 | cen-intro | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | A dated record that ends in 2019. Not a live feed and not updated. |
+| AN-S043 | cen-intro |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Historical census data from the 2021 deposit, ending in 2019. The authors' later analysis file extends to 2023 and differs in some overlapping entries. This chart uses the earlier deposit throughout. |
+| AN-S044 | cen-intro | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | A rise at one colony does not show recovery of the species. No total is shown because the colonies counted vary between years; adding the available entries would not compare the same coverage or establish a complete population total. |
+| AN-S045 | cen-intro | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Each chart has its own vertical scale, printed on it. Heights must not be compared between charts. |
+| AN-S046 | cen-intro | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | “No count in this file”: The record's usage notes say NA marks years in which counts were not conducted, for logistical reasons or because a colony had gone or had not yet been colonised or recolonised. Mother Earth does not give a reason for any single missing entry and says nothing here about whether a colony exists today. |
+| AN-S047 | cen-dates |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Period covered |
+| AN-S048 | cen-dates |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | 1979 to 2019 |
+| AN-S049 | cen-dates |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Version of the deposit |
+| AN-S050 | cen-dates |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Published Mar 03, 2021 on Dryad ("Mar 03, 2021 version files") |
+| AN-S051 | cen-dates |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Record last checked by Mother Earth |
+| AN-S052 | cen-dates |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | 21 Nov 2026 |
+| AN-S053 | cen-grid |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | South Africa (18 colonies) |
+| AN-S054 | cen-grid |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Namibia (4 colonies) |
+| AN-S055 | cen-source |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Dataset, cited as given: Sherley, Richard; Crawford, Robert; de Blocq, Andrew et al. (2021). Data from: The conservation status and population decline of the African penguin deconstructed in space and time [Dataset]. Dryad. https://doi.org/10.5061/dryad.vx0k6djp7 doi:10.5061/dryad.vx0k6djp7 |
+| AN-S056 | cen-source |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Paper, cited as given: Sherley, Richard B. et al. (2020), The conservation status and population decline of the African penguin deconstructed in space and time, Ecology and Evolution, Journal-article, https://doi.org/10.1002/ece3.6554 |
+| AN-S057 | cen-source |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Licence, as the record gives it: Public domain |
+| AN-S058 | cen-source | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Evidence type: census counts. none: every cell of the deposit is in the display file as one of three states; nothing is summed, smoothed, filled or reordered. |
+| AN-S059 | cen-source | K | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Later file: the authors' later analysis file, Afr_penguin_2023_JARAinput.csv, in the GitHub repository rbsherley/AP_IUCN_CR. It is not used here. 23 entries differ in the shared years; where a colony is affected its details say how many. Source of that comparison: Mother Earth's audit docs/research/animals-source-audit/PENGUIN-COUNTS.md rev 2.1, section 6 (comparison of the 902 shared colony-years; that file is not stored and not shown). |
+| AN-S060 | as-pen-h |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | AFRICAN PENGUIN: CONSERVATION ASSESSMENT |
+| AN-S061 | as-penguin |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Extinction-risk category: Critically Endangered. IUCN Red List, global assessment of African penguin (Spheniscus demersus), assessed 4 July 2024. Published 2024. Red List edition 2026-2. Checked by Mother Earth on 3 December 2026. |
+| AN-S062 | as-penguin |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Citation: BirdLife International 2024. Spheniscus demersus. The IUCN Red List of Threatened Species 2024: e.T22697810A256021744. https://dx.doi.org/10.2305/IUCN.UK.2024-2.RLTS.T22697810A256021744.en. Accessed on 3 December 2026. Assessment page. |
+| AN-S063 | as-penguin |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | The assessment covers the species as a whole at its date. The charts above are counts of occupied nest sites at named colonies, 1979 to 2019, from a different source. |
+| AN-S064 | as-penguin | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Population trend: not shown here; see the assessment. |
+| AN-S065 | journeys |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | RECORDED ANIMAL JOURNEYS |
+| AN-S066 |  | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | A journey here is a set of positions recorded by a tag on one animal, replayed against the dates they were recorded. It is a dated record, not a live position. The marker is always on a recorded fix. The line joins recorded fixes; the path between fixes was not recorded. |
+| AN-S067 | an-archive | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | An archive feature. Every other layer on Mother Earth shows live or regularly updated data. These journeys are finished studies from past years, shown as dated records. If regularly updated tracking is added later it will carry its own dates and freshness labels. |
+| AN-S068 | an-experimental | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | The two sea journeys are experimental. Their positions are Argos satellite fixes, far less exact than GPS. Mother Earth has left out fixes under rules of its own, listed on each card. They are display choices, not a reconstruction of where the animal went. A gap in a sea journey means no fix is displayed there; the source may hold fixes that were left out. On the globe their fix marks are drawn large so they can be seen; the size of a mark does not show uncertainty. |
+| AN-S069 |  |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | LAND |
+| AN-S070 | zebra-botswana-Z3866-h |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Plains zebra, northern Botswana — animal Z3866 |
+| AN-S071 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Study file verified against its checksum. |
+| AN-S072 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Study |
+| AN-S073 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Migratory Burchell's zebra (Equus burchellii) in northern Botswana |
+| AN-S074 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Place |
+| AN-S075 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Okavango Delta to Makgadikgadi grasslands, northern Botswana |
+| AN-S076 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Species as recorded |
+| AN-S077 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Equus burchellii (taxon detail as recorded: Equus burchelli antiquorum) |
+| AN-S078 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Tracking method |
+| AN-S079 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | GPS collar (Vectronic Aerospace GPS-Plus 4D), fixes hourly or every 15 minutes |
+| AN-S080 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Animals |
+| AN-S081 | zebra-botswana-Z3866 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | 7 animals were tracked in this study. This is a sample size, not a population estimate. |
+| AN-S082 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Shown |
+| AN-S083 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | 1 animal: Z3866, 13,045 recorded fixes. |
+| AN-S084 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Recorded |
+| AN-S085 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | First recorded fix shown 25 Oct 2007 08:01:53 UTC. Last recorded fix shown 22 Oct 2008 23:00:45 UTC: the replay ends there. |
+| AN-S086 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Left out |
+| AN-S087 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | For this animal: 3 fix attempts without a position and 0 fixes flagged by the source. In the whole study: 17 and 1. |
+| AN-S088 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Times |
+| AN-S089 | zebra-botswana-Z3866 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Times are as recorded by the study: UTC, or GPS time, which differs from UTC by a few leap seconds (source README). |
+| AN-S090 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Accuracy |
+| AN-S091 | zebra-botswana-Z3866 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Location uncertainty: not supplied by the dataset. |
+| AN-S092 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Line rule |
+| AN-S093 | zebra-botswana-Z3866 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | The line joins recorded fixes. The path between fixes was not recorded. Mother Earth does not join fixes more than 3 hours apart. This is a display rule, not part of the study. Gaps longer than the rule for this animal: 0. |
+| AN-S094 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Changes made |
+| AN-S095 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | None: every usable recorded fix of the animal is in the display file. |
+| AN-S096 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Dataset |
+| AN-S097 | zebra-botswana-Z3866 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Movebank Data Repository, doi:10.5441/001/1.f3550b4f |
+| AN-S098 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Licence |
+| AN-S099 | zebra-botswana-Z3866 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | CC0 1.0 Universal (as stated on the repository record) |
+| AN-S100 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Citation |
+| AN-S101 | zebra-botswana-Z3866 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Bartlam-Brooks HLA, Harris S. 2013. Data from: In search of greener pastures: using satellite images to predict the effects of environmental change on zebra migration. Movebank Data Repository. https://doi.org/10.5441/001/1.f3550b4f |
+| AN-S102 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Paper or project |
+| AN-S103 | zebra-botswana-Z3866 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Bartlam-Brooks HLA, Beck PSA, Bohrer G, Harris S (2013) In search of greener pastures—using satellite images to predict the effects of environmental change on zebra migration. Journal of Geophysical Research: Biogeosciences v 188, p 1–11. doi:10.1002/jgrg.20096 |
+| AN-S104 | zebra-botswana-Z3866 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Go to this journey's switch — moves to the switch beside the globe. Nothing is switched on for you. |
+| AN-S105 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Conservation assessment |
+| AN-S106 | zebra-botswana-Z3866 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Extinction-risk category: Near Threatened. IUCN Red List, global assessment of plains zebra (Equus quagga), assessed 20 June 2016. Published 2016. Red List edition 2026-2. Checked by Mother Earth on 3 December 2026. |
+| AN-S107 | zebra-botswana-Z3866 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Citation: King, S.R.B. & Moehlman, P.D. 2016. Equus quagga. The IUCN Red List of Threatened Species 2016: e.T41013A45172424. https://dx.doi.org/10.2305/IUCN.UK.2016-2.RLTS.T41013A45172424.en. Accessed on 3 December 2026. Assessment page. |
+| AN-S108 | zebra-botswana-Z3866 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | This is not about the animal shown. The assessment covers the species worldwide; the journey is one collared zebra tracked in northern Botswana, 2007 to 2008. |
+| AN-S109 | zebra-botswana-Z3866 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Population trend: not shown here; see the assessment. |
+| AN-S110 | zebra-botswana-Z3866 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Population |
+| AN-S111 | zebra-botswana-Z3866 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Not available yet. No population series has been reviewed. |
+| AN-S112 | zebra-botswana-Z3866-ctx-h |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Historical regional land context |
+| AN-S113 | zebra-botswana-Z3866-context |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S2b | exact | The regional context file is checked when this part of the card is on screen. |
+| AN-S114 |  |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | SEA |
+| AN-S115 | white-shark-sa-118845-h |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | White shark, South African coast — tag 118845 |
+| AN-S116 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Study file verified against its checksum. |
+| AN-S117 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Study |
+| AN-S118 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Satellite tracking data of white sharks in the southwest Indian Ocean (2012-2014) |
+| AN-S119 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Place |
+| AN-S120 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | South African coast to southern Mozambique |
+| AN-S121 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Species as recorded |
+| AN-S122 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Carcharodon carcharias |
+| AN-S123 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Tracking method |
+| AN-S124 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Wildlife Computers SPOT5 satellite transmitter on the dorsal fin; positions by Argos (Doppler) when the fin is at the surface |
+| AN-S125 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Animals |
+| AN-S126 | white-shark-sa-118845 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | 34 sharks were tagged in this study. This is a sample size, not a population estimate. |
+| AN-S127 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Shown |
+| AN-S128 | white-shark-sa-118845 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | 755 recorded fixes of one shark (tag 118845). 69% of them are the two weakest Argos classes, A and B. |
+| AN-S129 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Recorded |
+| AN-S130 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | First recorded fix shown 9 May 2012 23:24:04 UTC. Last recorded fix shown 29 Sep 2013 05:02:41 UTC: the replay ends there. |
+| AN-S131 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Left out |
+| AN-S132 | white-shark-sa-118845 | K | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | 1,004 recorded fixes for this tag. Mother Earth left out 208 under its own speed-consistency rule (3 m/s, the study authors' limit; the rule favours better-rated fixes, is experimental and can remove a correct fix), 1 more than 72 hours from any other, and 40 that fall on land in Natural Earth's 1:10m map. 755 are shown. Fixes more than 12 hours apart, and 2 pairs whose joining line would cross land in that map, are not joined. |
+| AN-S133 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Times |
+| AN-S134 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Times are as recorded in the dataset, which the record states are UTC. |
+| AN-S135 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Accuracy |
+| AN-S136 | white-shark-sa-118845 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Positions are Argos satellite fixes. Each carries a quality class. The satellite system's nominal error estimates are under 250 m (class 3), 250–500 m (2), 500–1,500 m (1) and over 1,500 m (0); classes A and B have no estimate. These are nominal estimates, not guaranteed limits: real errors can be larger. Recorded Argos fixes after filtering. This is not the study's modelled track, and not a reconstruction of where the shark went. |
+| AN-S137 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Line rule |
+| AN-S138 | white-shark-sa-118845 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | The line joins recorded fixes no more than 12 hours apart: 616 of 754 steps. It is not the shark's route. For most of the period there is no line. Mother Earth does not join fixes more than 12 hours apart, or where the line would cross land in its land map. These are display rules of Mother Earth's, not part of the study. |
+| AN-S139 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Changes made |
+| AN-S140 | white-shark-sa-118845 | K | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Changes made to the dataset (CC BY 4.0): one tag selected; fixes left out by the stages listed; nothing moved, smoothed or interpolated; the tag number is shown in place of the name in the file. |
+| AN-S141 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Dataset |
+| AN-S142 | white-shark-sa-118845 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Zenodo, doi:10.5281/zenodo.5575189 |
+| AN-S143 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Licence |
+| AN-S144 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | CC BY 4.0 |
+| AN-S145 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Citation |
+| AN-S146 | white-shark-sa-118845 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Kock, Alison; Lombard, Amanda T; Daly, Ryan; Goodall, Victoria; Meÿer, Michael; Johnson, Ryan; Fischer, Chris; Koen, Pieter; Irion, Dylan; Gennari, Enrico; Towner, Alison; Jewell, Oliver; da Silva, Charlene; Dicken, Matt; Smale, Malcolm; Photopoulou, Theoni (2021). Satellite tracking data of white sharks in the southwest Indian Ocean (2012-2014), version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.5575189 — Credit line composed by Mother Earth from the creators, date, title and version on the Zenodo record. |
+| AN-S147 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Paper or project |
+| AN-S148 | white-shark-sa-118845 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Kock AA, Lombard AT, Daly R, Goodall V, Meÿer M, Johnson R, Fischer C, Koen P, Irion D, Gennari E, Towner A, Jewell OJD, da Silva C, Dicken ML, Smale MJ, Photopoulou T (2022) Sex and Size Influence the Spatiotemporal Distribution of White Sharks, With Implications for Interactions With Fisheries and Spatial Management in the Southwest Indian Ocean. Frontiers in Marine Science 9. doi:10.3389/fmars.2022.811985 |
+| AN-S149 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Land map used |
+| AN-S150 | white-shark-sa-118845 | K | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Natural Earth 1:10m land polygons, github.com/nvkelso/natural-earth-vector at commit ca96624a56bd078437bca8184e78163e5039ad19 (VERSION 5.2.0-pre). Mother Earth's land test finds land in that map at that scale only; coast detail it lacks is not detected. |
+| AN-S151 | white-shark-sa-118845 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Go to this journey's switch — moves to the switch beside the globe. Nothing is switched on for you. |
+| AN-S152 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Conservation assessment |
+| AN-S153 | white-shark-sa-118845 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Extinction-risk category: Vulnerable. IUCN Red List, global assessment of white shark (Carcharodon carcharias), assessed 7 November 2018. This version published 2022, an amended version of the 2019 assessment. Red List edition 2026-2. Checked by Mother Earth on 3 December 2026. |
+| AN-S154 | white-shark-sa-118845 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Citation: Rigby, C.L., Barreto, R., Carlson, J., Fernando, D., Fordham, S., Francis, M.P., Herman, K., Jabado, R.W., Jones, G.C.A., Liu, K.M., Lowe, C.G, Marshall, A., Pacoureau, N., Romanov, E., Sherley, R.B. & Winker, H. 2022. Carcharodon carcharias (amended version of 2019 assessment). The IUCN Red List of Threatened Species 2022: e.T3855A212629880. https://dx.doi.org/10.2305/IUCN.UK.2022-1.RLTS.T3855A212629880.en. Accessed on 3 December 2026. Assessment page. |
+| AN-S155 | white-shark-sa-118845 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | This is not about the animal shown. The assessment covers the species worldwide; the journey is one tagged shark tracked in the waters off South Africa and southern Mozambique, 2012 to 2013. |
+| AN-S156 | white-shark-sa-118845 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Population trend: not shown here; see the assessment. |
+| AN-S157 | white-shark-sa-118845 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Population |
+| AN-S158 | white-shark-sa-118845 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Not available yet. No population series has been reviewed. |
+| AN-S159 | false-killer-whale-hawaii-98364-h |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | False killer whale, Hawaiian waters — tag 98364 |
+| AN-S160 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Study file verified against its checksum. |
+| AN-S161 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Study |
+| AN-S162 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | False killer whale (Pseudorca crassidens) location data from a satellite telemetry tag (ptt id 98364) deployed in the North Pacific Ocean from 2013-10-23 to 2014-02-23 |
+| AN-S163 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Place |
+| AN-S164 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Hawaiian Islands and the North Pacific to the east |
+| AN-S165 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Species as recorded |
+| AN-S166 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Pseudorca crassidens |
+| AN-S167 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Tracking method |
+| AN-S168 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Wildlife Computers SPOT5 satellite tag; positions by Argos (Doppler) |
+| AN-S169 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Animals |
+| AN-S170 | false-killer-whale-hawaii-98364 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | This file is the record of one tagged whale. One animal is not a population estimate. |
+| AN-S171 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Shown |
+| AN-S172 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | 661 recorded fixes of one whale (tag 98364). 54% of them are Argos classes 0, A or B. |
+| AN-S173 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Recorded |
+| AN-S174 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | First recorded fix shown 23 Oct 2013 03:02:00 UTC. Last recorded fix shown 12 Feb 2014 14:51:34 UTC: the replay ends there. |
+| AN-S175 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Left out |
+| AN-S176 | false-killer-whale-hawaii-98364 | K | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Shown: Argos fixes that passed the data centre's time, location and speed checks. Mother Earth then left out 1 fix the satellite system marks invalid, 30 fixes under its own speed-consistency rule (20 km/h, favouring better-rated fixes; an experimental rule that can remove a correct fix), 2 fixes more than 72 hours from any other, and 0 on land in Natural Earth's 1:10m map. 661 are shown. Fixes more than 6 hours apart are not joined (0 joining lines refused for crossing land). |
+| AN-S177 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Times |
+| AN-S178 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Times are as stored in the file: seconds since 1990-01-01 UTC. |
+| AN-S179 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Accuracy |
+| AN-S180 | false-killer-whale-hawaii-98364 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Positions are Argos satellite fixes. Each carries a quality class. The satellite system's nominal error estimates are under 250 m (class 3), 250–500 m (2), 500–1,500 m (1) and over 1,500 m (0); classes A and B have no estimate. These are nominal estimates, not guaranteed limits: real errors can be larger. Recorded Argos fixes after filtering. Not a reconstruction of where the whale went. The file's last fixes, to 22 Feb 2014, stand alone in time and are left out, so the replay ends 12 Feb 2014. |
+| AN-S181 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Line rule |
+| AN-S182 | false-killer-whale-hawaii-98364 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | The line joins recorded fixes no more than 6 hours apart: 554 of 660 steps. It is not the whale's route. Mother Earth does not join fixes more than 6 hours apart, or where the line would cross land in its land map. These are display rules of Mother Earth's, not part of the study. |
+| AN-S183 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Changes made |
+| AN-S184 | false-killer-whale-hawaii-98364 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Changes made: fixes left out by the stages listed; the tagging position is not part of the track (its time in the file is eight hours before the file's own deployment start); nothing moved, smoothed or interpolated. |
+| AN-S185 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Dataset |
+| AN-S186 | false-killer-whale-hawaii-98364 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | US IOOS Animal Telemetry Network (ATN), ATN deployment 573c6646d76c5c52816a4b92 |
+| AN-S187 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Licence |
+| AN-S188 | false-killer-whale-hawaii-98364 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | CC0 1.0 on the data.gov and OBIS records; the file's own terms ask that ATN or the citation be acknowledged |
+| AN-S189 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Citation |
+| AN-S190 | false-killer-whale-hawaii-98364 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Baird, Robin; Hanson, M. Bradley; Schorr, Gregory S.; Webster, Daniel L.; McSweeney, Daniel J.; Gorgone, Annie M.; Mahaffy, Sabre D.; Holzer, Damon; Oleson, Erin M.; Andrews, Russel D.; Anderson, David; Bradford, Amanda L.. (2025). False killer whale (Pseudorca crassidens) location data from a satellite telemetry tag (ptt id 98364) deployed in the North Pacific Ocean from 2013-10-23 to 2014-02-23, deployment id 573c6646d76c5c52816a4b92. [Dataset]. US Integrated Ocean Observing System (IOOS) Animal Telemetry Network (ATN). |
+| AN-S191 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Paper or project |
+| AN-S192 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Project named in the file: Odontocete Tagging in the Main Hawaiian Islands, 2007-2025. |
+| AN-S193 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Land map used |
+| AN-S194 | false-killer-whale-hawaii-98364 | K | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Natural Earth 1:10m land polygons, github.com/nvkelso/natural-earth-vector at commit ca96624a56bd078437bca8184e78163e5039ad19 (VERSION 5.2.0-pre). Mother Earth's land test finds land in that map at that scale only; coast detail it lacks is not detected. |
+| AN-S195 | false-killer-whale-hawaii-98364 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Go to this journey's switch — moves to the switch beside the globe. Nothing is switched on for you. |
+| AN-S196 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Conservation assessment |
+| AN-S197 | false-killer-whale-hawaii-98364 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Extinction-risk category: Near Threatened. IUCN Red List, global assessment of false killer whale (Pseudorca crassidens), assessed 23 July 2018. Published 2018; errata version published in 2019. Red List edition 2026-2. Checked by Mother Earth on 3 December 2026. |
+| AN-S198 | false-killer-whale-hawaii-98364 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Citation: Baird, R.W. 2018. Pseudorca crassidens (errata version published in 2019). The IUCN Red List of Threatened Species 2018: e.T18596A145357488. https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T18596A145357488.en. Accessed on 3 December 2026. Assessment page. |
+| AN-S199 | false-killer-whale-hawaii-98364 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | This is not about the animal shown. The assessment covers the species worldwide; the journey is one tagged whale tracked in Hawaiian waters and the North Pacific to the east, 2013 to 2014. No assessment of this animal’s own stock was verified for this card. |
+| AN-S200 | false-killer-whale-hawaii-98364 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Population trend: not shown here; see the assessment. |
+| AN-S201 | false-killer-whale-hawaii-98364 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Population |
+| AN-S202 | false-killer-whale-hawaii-98364 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Not available yet. No population series has been reviewed. |
+| AN-S203 |  |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | AIR |
+| AN-S204 | waved-albatross-galapagos-3275-30662-h |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Waved albatross, animal 3275-30662 |
+| AN-S205 | waved-albatross-galapagos-3275-30662 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Study file verified against its checksum. |
+| AN-S206 | waved-albatross-galapagos-3275-30662 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Study |
+| AN-S207 | waved-albatross-galapagos-3275-30662 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Galapagos Albatrosses (the study's name on Movebank) |
+| AN-S208 | waved-albatross-galapagos-3275-30662 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Place |
+| AN-S209 | waved-albatross-galapagos-3275-30662 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Galápagos (tagged at Punta Cevallos, the source's site name) and the eastern Pacific towards Peru. Tagged 23 Jun 2008 at Punta Cevallos (the source's site name); life stage as recorded: adult; the source's comment: “Nest stage: egg”; deployment comment: “used in analysis and shown in Figs 7-8”. |
+| AN-S210 | waved-albatross-galapagos-3275-30662 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Species as recorded |
+| AN-S211 | waved-albatross-galapagos-3275-30662 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Phoebastria irrorata |
+| AN-S212 | waved-albatross-galapagos-3275-30662 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Tracking method |
+| AN-S213 | waved-albatross-galapagos-3275-30662 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | GPS tag (e-obs, 22 g), a fix attempted every 90 minutes; read out wirelessly (reference file) |
+| AN-S214 | waved-albatross-galapagos-3275-30662 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Animals |
+| AN-S215 | waved-albatross-galapagos-3275-30662 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | One of 28 birds tagged; nine were used in the paper's analysis. These are sample sizes, not a population estimate. |
+| AN-S216 | waved-albatross-galapagos-3275-30662 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Shown |
+| AN-S217 | waved-albatross-galapagos-3275-30662 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Recorded movements of one breeding adult, 23 June to 15 September 2008. 981 of 1,326 recorded fixes are shown. 345 fixes within 5 km of the tagging-site reference point are withheld by Mother Earth. |
+| AN-S218 | waved-albatross-galapagos-3275-30662 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Recorded |
+| AN-S219 | waved-albatross-galapagos-3275-30662 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Recording: 23 Jun 2008 17:58:44 UTC to 15 Sep 2008 13:30:18 UTC; the replay covers all of it. First displayed fix 29 Jun 2008 01:30:54 UTC. Last displayed fix 15 Sep 2008 13:30:18 UTC. |
+| AN-S220 | waved-albatross-galapagos-3275-30662 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Left out |
+| AN-S221 | waved-albatross-galapagos-3275-30662 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Times are rounded to the nearest second. The line never crosses a withheld period. 10 joins span a time when the tag tried and got no position. 12 attempts got no position and are not drawn. Mother Earth withholds every fix within 5 km of the tagging-site reference point. That point is the reference file's deployment location, given to two decimals; it is a tagging-site reference, not a nest position. |
+| AN-S222 | waved-albatross-galapagos-3275-30662 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Times |
+| AN-S223 | waved-albatross-galapagos-3275-30662 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Times are as recorded by the study: UTC, or GPS time, which differs from UTC by a few leap seconds (source README). Mother Earth rounds each time to the nearest second. |
+| AN-S224 | waved-albatross-galapagos-3275-30662 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Accuracy |
+| AN-S225 | waved-albatross-galapagos-3275-30662 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Each displayed fix carries the tag's own accuracy estimate (median 4 m, largest 65 m among the 981 displayed). It is the tag's estimate, not a measured error. The path between fixes was not observed. The line is not the bird's flight path. |
+| AN-S226 | waved-albatross-galapagos-3275-30662 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Line rule |
+| AN-S227 | waved-albatross-galapagos-3275-30662 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | The line joins displayed fixes no more than 3 hours 15 minutes apart with no withheld fix between them: 966 of 980 steps. Mother Earth does not join fixes more than 3 hours 15 minutes apart, and never joins across a withheld fix. These are display rules of Mother Earth's, not part of the study. |
+| AN-S228 | waved-albatross-galapagos-3275-30662 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Changes made |
+| AN-S229 | waved-albatross-galapagos-3275-30662 | K | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Changes made to the dataset (CC0 1.0): one bird selected; fixes near the tagging site withheld; times rounded to the nearest second; nothing moved, smoothed or interpolated. The archived source is unchanged. |
+| AN-S230 | waved-albatross-galapagos-3275-30662 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Dataset |
+| AN-S231 | waved-albatross-galapagos-3275-30662 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Movebank Data Repository, doi:10.5441/001/1.3hp3s250 |
+| AN-S232 | waved-albatross-galapagos-3275-30662 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Licence |
+| AN-S233 | waved-albatross-galapagos-3275-30662 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | CC0 1.0 Universal |
+| AN-S234 | waved-albatross-galapagos-3275-30662 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Citation |
+| AN-S235 | waved-albatross-galapagos-3275-30662 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Cruz, S., Proaño, C.B., Anderson, D., Huyvaert, K., Wikelski, M., 2013, Data from: The Environmental-Data Automated Track Annotation (Env-DATA) System--Linking animal tracks with environmental data: Movebank Data Repository. doi:10.5441/001/1.3hp3s250 |
+| AN-S236 | waved-albatross-galapagos-3275-30662 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Paper or project |
+| AN-S237 | waved-albatross-galapagos-3275-30662 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Dodge, S., Bohrer, G., Weinzierl, R., Davidson, S.C., Kays, R., Douglas, D., Cruz, S., Han, J., Brandes, D., Wikelski, M., 2013, The Environmental-Data Automated Track Annotation (Env-DATA) System--Linking animal tracks with environmental data: Movement Ecology, v. 1:3. doi:10.1186/2051-3933-1-3 |
+| AN-S238 | waved-albatross-galapagos-3275-30662 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Go to this journey's switch — moves to the switch beside the globe. Nothing is switched on for you. |
+| AN-S239 | waved-albatross-galapagos-3275-30662 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Conservation assessment |
+| AN-S240 | waved-albatross-galapagos-3275-30662 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Extinction-risk category: Critically Endangered. IUCN Red List, global assessment of waved albatross (Phoebastria irrorata), assessed 7 August 2018. Published 2018. Red List edition 2026-2. Checked by Mother Earth on 3 December 2026. |
+| AN-S241 | waved-albatross-galapagos-3275-30662 |  | C | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Citation: BirdLife International 2018. Phoebastria irrorata. The IUCN Red List of Threatened Species 2018: e.T22698320A132641638. https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T22698320A132641638.en. Accessed on 3 December 2026. Assessment page. |
+| AN-S242 | waved-albatross-galapagos-3275-30662 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | This is not about the animal shown. The assessment covers the species worldwide; the journey is one tagged bird tracked in the Galápagos and the eastern Pacific, 2008. |
+| AN-S243 | waved-albatross-galapagos-3275-30662 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Population trend: not shown here; see the assessment. |
+| AN-S244 | waved-albatross-galapagos-3275-30662 |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Population |
+| AN-S245 | waved-albatross-galapagos-3275-30662 | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | Not available yet. No population series has been reviewed. |
+| AN-S246 | replay-time |  |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | REPLAY TIME IS NOT TODAY |
+| AN-S247 |  | K |  | S0, S1, S2, S3, S4, S5, S6, S7, S8, S9, S10, S11, S2b | exact | These journeys were recorded between 2007 and 2014. The globe on this page shows no current observations. Its backdrop is a satellite picture with its own date, stated under the globe; it is not from a journey's dates and is not matched to one. If that picture cannot be loaded the globe is plain, with a coastline outline. Nothing on this page says why an animal moved. |
+| AN-S248 | replay |  |  | S1, S2, S3, S2b | exact | Recorded fix (arrow keys step from fix to fix) |
+| AN-S249 | replay |  |  | S1, S2, S3, S6, S7, S2b | exact | Speed: replay time per second |
+| AN-S250 | replay-now |  |  | S1 | regex /Replay\ time\ \(recorded\)\ \d{1,2} [A-Z][a-z]{2} \d{4}( \d\d:\d\d:\d\d UTC)?\ ·\ First\ recorded\ fix\ \d{1,2} [A-Z][a-z]{2} \d{4}( \d\d:\d\d:\d\d UTC)?/ | Replay time (recorded) 25 Oct 2007 08:01:53 UTC · First recorded fix 25 Oct 2007 08:01:53 UTC |
+| AN-S251 | replay-note | K |  | S1, S2, S2b | exact | Replay: recorded 25 Oct 2007 to 22 Oct 2008. The backdrop keeps its own date; it is not matched to this journey. |
+| AN-S252 | replay-rule | K |  | S1, S2, S2b | exact | The line joins recorded fixes. The path between fixes was not recorded. Mother Earth does not join fixes more than 3 hours apart. This is a display rule, not part of the study. |
+| AN-S253 | an-panel |  |  | S1, S2, S3, S6, S7, S2b | exact | replay |
+| AN-S254 | an-panel | K |  | S1, S2, S2b | exact | 13,045 recorded fixes of one animal (Z3866), 25 Oct 2007 to 22 Oct 2008. 7 animals were tracked in this study; 1 is shown. Not drawn for this animal: 3 fix attempts without a position, 0 flagged by the source. Location uncertainty: not supplied by the dataset. |
+| AN-S255 | replay-now |  |  | S2 | regex /Replay\ time\ \(recorded\)\ \d{1,2} [A-Z][a-z]{2} \d{4}( \d\d:\d\d:\d\d UTC)?\ ·\ .+/ | Replay time (recorded) 27 Oct 2007 10:25:44 UTC · Last recorded fix 27 Oct 2007 10:00:51 UTC, 24 min 53 s earlier |
+| AN-S256 | replay-now |  |  | S2b | regex /Replay\ time\ \(recorded\)\ \d{1,2} [A-Z][a-z]{2} \d{4}( \d\d:\d\d:\d\d UTC)?\ ·\ .+/ | Replay time (recorded) 27 Oct 2007 16:00:35 UTC · Last recorded fix 27 Oct 2007 16:00:35 UTC, at this time |
+| AN-S257 | replay-now | K |  | S3 | regex /Replay\ time\ \(recorded\)\ \d{1,2} [A-Z][a-z]{2} \d{4}( \d\d:\d\d:\d\d UTC)?\ ·\ First\ displayed\ fix\ \d{1,2} [A-Z][a-z]{2} \d{4}( \d\d:\d\d:\d\d UTC)?\ ·\ Argos\ class\ 1\ \(nominal\ error\ 500\ to\ 1,500\ m\)/ | Replay time (recorded) 9 May 2012 23:24:04 UTC · First displayed fix 9 May 2012 23:24:04 UTC · Argos class 1 (nominal error 500 to 1,500 m) |
+| AN-S258 | replay-note | K |  | S3 | exact | Replay: recorded 9 May 2012 to 29 Sep 2013. The backdrop keeps its own date; it is not matched to this journey. |
+| AN-S259 | replay-rule | K |  | S3 | exact | The line joins recorded fixes. The path between fixes was not recorded. Mother Earth does not join fixes more than 12 hours apart, or where the line would cross land in its land map. These are display rules of Mother Earth's, not part of the study. |
+| AN-S260 | an-panel | K | C | S3 | exact | 755 recorded fixes of one shark (tag 118845). 69% of them are the two weakest Argos classes, A and B. Recorded Argos fixes after filtering. This is not the study's modelled track, and not a reconstruction of where the shark went. The line joins recorded fixes no more than 12 hours apart: 616 of 754 steps. It is not the shark's route. For most of the period there is no line. 1,004 recorded fixes for this tag. Mother Earth left out 208 under its own speed-consistency rule (3 m/s, the study authors' limit; the rule favours better-rated fixes, is experimental and can remove a correct fix), 1 more than 72 hours from any other, and 40 that fall on land in Natural Earth's 1:10m map. 755 are shown. Fixes more than 12 hours apart, and 2 pairs whose joining line would cross land in that map, are not joined. Positions are Argos satellite fixes. Each carries a quality class. The satellite system's nominal error estimates are under 250 m (class 3), 250–500 m (2), 500–1,500 m (1) and over 1,500 m (0); classes A and B have no estimate. These are nominal estimates, not guaranteed limits: real errors can be larger. The fix marks are drawn large so they can be seen with the whole journey in view. Their size does not show uncertainty. 34 sharks were tagged in this study. This is a sample size, not a population estimate. |
+| AN-S261 | cor-legend |  |  | S5, S6 | exact | High use: more than 20% of the sampled animals, as the source defines it. Medium use: published source class (includes High). |
+| AN-S262 | cor-legend | K |  | S5, S6 | exact | The source's Medium areas contain its High areas; High is drawn on top. The source's text gives Medium as 10 to 20%, but no share has been established for the lighter band alone. |
+| AN-S263 | cor-legend | K |  | S5, S6 | exact | Selected higher-use migration areas. The broader Low-use footprint is omitted. Unshaded does not mean unused. |
+| AN-S264 | cor-legend | K |  | S5, S6 | exact | Not shown: the source's Low class, the broader footprint used by at least one sampled animal. |
+| AN-S265 | cor-legend | K |  | S5, S6 | exact | Reference lines: latitude and longitude every quarter of a degree. No place names, roads or borders are drawn. At this close view the whole-globe backdrop is a blur: one picture for the whole Earth, about 20 km a pixel. It is context only and shows nothing about the animals or the study years. Plain globe; no coastline lies in this view. |
+| AN-S266 | cor-legend |  |  | S5 | regex /View\ moved\ to\ the\ corridor\./ | View moved to the corridor. |
+| AN-S267 | cor-pic |  |  | S5, S6 | exact | Regional satellite picture unavailable. Try the regional picture again |
+| AN-S268 | cor-state |  |  | S5, S6 | exact | shown |
+| AN-S269 | cor-obs |  |  | S5, S6 | exact | Shown on the globe. |
+| AN-S270 | replay | K |  | S6, S7 | regex /Replay\ position\ \(arrow\ keys\ step\ between\ displayed\ fixes\ and\ the\ start\ of\ each\ withheld\ period\)/ | Replay position (arrow keys step between displayed fixes and the start of each withheld period) |
+| AN-S271 | replay-now | K |  | S6, S7 | regex /Replay\ time\ \(recorded\)\ \d{1,2} [A-Z][a-z]{2} \d{4}( \d\d:\d\d:\d\d UTC)?\ ·\ Fixes\ near\ the\ tagging\ site\ are\ withheld:\ 86\ fixes\ between\ \d{1,2} [A-Z][a-z]{2} \d{4}( \d\d:\d\d:\d\d UTC)?\ and\ \d{1,2} [A-Z][a-z]{2} \d{4}( \d\d:\d\d:\d\d UTC)?,\ within\ 5\ km\ of\ the\ tagging\-site\ reference\ point,\ are\ not\ shown\.\ No\ marker\ is\ shown\ ·\ Next\ displayed\ fix\ \d{1,2} [A-Z][a-z]{2} \d{4}( \d\d:\d\d:\d\d UTC)?/ | Replay time (recorded) 23 Jun 2008 17:58:44 UTC · Fixes near the tagging site are withheld: 86 fixes between 23 Jun 2008 17:58:44 UTC and 29 Jun 2008 00:01:14 UTC, within 5 km of the tagging-site reference point, are not shown. No marker is shown · Next displayed fix 29 Jun 2008 01:30:54 UTC |
+| AN-S272 | replay-note | K |  | S6, S7 | exact | Replay: recorded 23 Jun 2008 to 15 Sep 2008. The backdrop keeps its own date; it is not matched to this journey. |
+| AN-S273 | replay-rule | K |  | S6, S7 | exact | The line joins recorded fixes. The path between fixes was not recorded. Mother Earth does not join fixes more than 3 hours 15 minutes apart, and never joins across a withheld fix. These are display rules of Mother Earth's, not part of the study. |
+| AN-S274 | an-panel | K |  | S6, S7 | exact | 981 of 1,326 recorded fixes are shown. 345 fixes within 5 km of the tagging-site reference point are withheld by Mother Earth. The path between fixes was not observed. The line is not the bird's flight path. The line joins displayed fixes no more than 3 hours 15 minutes apart with no withheld fix between them: 966 of 980 steps. Times are rounded to the nearest second. The line never crosses a withheld period. 10 joins span a time when the tag tried and got no position. 12 attempts got no position and are not drawn. Each displayed fix carries the tag's own accuracy estimate (median 4 m, largest 65 m among the 981 displayed). It is the tag's estimate, not a measured error. The fix marks are drawn large so they can be seen with the whole journey in view. Their size does not show uncertainty. One of 28 birds tagged; nine were used in the paper's analysis. These are sample sizes, not a population estimate. |
+| AN-S275 | zebra-botswana-Z3866-context |  |  | S10, S11 | exact | Context file verified against its checksum. |
+| AN-S276 | zebra-botswana-Z3866-context |  |  | S10, S11 | exact | Recorded journey: 25 October 2007 to 22 October 2008 (UTC). |
+| AN-S277 | zebra-botswana-Z3866-context |  |  | S10, S11 | exact | Area used for this context: two 4° grid cells, 20–28° E, 18–22° S, about 371,700 km². This is far larger than the area the zebra used. |
+| AN-S278 | zebra-botswana-Z3866-context | K | C | S10, S11 | exact | Presumed vegetation-fire detections (NASA FIRMS; MODIS Collection 6 standard processing, file version 6.03): 21,744 from 25 Oct 2007 08:01 to 22 Oct 2008 23:00 UTC in that area, Terra and Aqua, all confidence levels. A detection marks a satellite pixel with an active fire; it is not a count of fires, and cloud hides some. No dates are listed in the provider's missing-data table for this period. |
+| AN-S279 | zebra-botswana-Z3866-context |  |  | S10, S11 | exact | By month (13 rows) |
+| AN-S280 | zebra-botswana-Z3866-context | K | C | S10, S11 | exact | Mapped tree-cover loss (Hansen/UMD/Google/USGS/NASA, v1.13): about 245.0 ha (2007: 145.1 ha; 2008: 99.9 ha), where tree cover in 2000 was at least 30 %. Mapped tree-cover loss in the calendar years 2007 and 2008; these years extend beyond the recorded journey. A relative indicator, not a measured total; years before 2011 use an older method. |
+| AN-S281 | zebra-botswana-Z3866-context |  |  | S10, S11 | exact | How these figures were made |
+| AN-S282 | zebra-botswana-Z3866-context | K | C | S10, S11 | exact | Sources: fire detections NASA FIRMS (MODIS). We acknowledge the use of data and/or imagery from NASA's Land, Atmosphere Near real-time Capability for Earth observations (LANCE) (https://earthdata.nasa.gov/lance), part of NASA's Earth Science Data and Information System (ESDIS). Tree-cover loss: Hansen/UMD/Google/USGS/NASA Global Forest Change 2000–2025, v1.13 (Source: Hansen/UMD/Google/USGS/NASA), CC BY 4.0. Not for local-scale or tactical decisions. |
+| AN-S283 | zebra-botswana-Z3866-context | K |  | S10, S11 | exact | These are regional observations. They do not show where the zebra went, what it encountered or how it was affected. |
+| AN-S284 | cen-dh |  |  | S11 | exact | Lamberts Bay: yearly entries, 1979 to 2019 |
+| AN-S285 | cen-scaleline | K |  | S11 | exact | Chart scale: 0 to 50 occupied nest sites. Years 1979 to 2019. A dot is one count; a line joins counts in consecutive years only. |
+| AN-S286 | cen-detail | K |  | S11 | exact | South Africa. 19 of 41 years have a count. First count 1979: 50. Last count 2005: 10. Highest 1979: 50. 8 of the years between the first and last count have no count in this file. |
+| AN-S287 | cen-detail | K |  | S11 | exact | The file holds a 0.1 marker at 2019. The record's usage notes say these markers were entered to anchor the authors' model at an end of a series where they knew the population was zero, that they are not count data, and that they should be left out. It is left out here. |
+| AN-S288 | cen-detail | K |  | S11 | exact | The authors' later file has different entries for this colony in 1 of the shared years. Its values are not shown here. |
+| AN-S289 | cen-detail | K |  | S11 | exact | Lamberts Bay: one row per year. Annual colony census: occupied nest sites (used as a breeding-pair proxy). |
+| AN-S290 | cen-detail |  |  | S11 | exact | Year |
+| AN-S291 | cen-detail |  |  | S11 | exact | Entry in the file |
+| AN-S292 | cen-detail |  |  | S11 | exact | 1979 |
+| AN-S293 | cen-detail |  |  | S11 | exact | 50 |
+| AN-S294 | cen-detail |  |  | S11 | exact | 1980 |
+| AN-S295 | cen-detail |  |  | S11 | exact | No count in this file |
+| AN-S296 | cen-detail |  |  | S11 | exact | 1981 |
+| AN-S297 | cen-detail |  |  | S11 | exact | 1982 |
+| AN-S298 | cen-detail |  |  | S11 | exact | 1983 |
+| AN-S299 | cen-detail |  |  | S11 | exact | 1984 |
+| AN-S300 | cen-detail |  |  | S11 | exact | 1985 |
+| AN-S301 | cen-detail |  |  | S11 | exact | 1986 |
+| AN-S302 | cen-detail |  |  | S11 | exact | 1987 |
+| AN-S303 | cen-detail |  |  | S11 | exact | 21 |
+| AN-S304 | cen-detail |  |  | S11 | exact | 1988 |
+| AN-S305 | cen-detail |  |  | S11 | exact | 23 |
+| AN-S306 | cen-detail |  |  | S11 | exact | 1989 |
+| AN-S307 | cen-detail |  |  | S11 | exact | 1990 |
+| AN-S308 | cen-detail |  |  | S11 | exact | 30 |
+| AN-S309 | cen-detail |  |  | S11 | exact | 1991 |
+| AN-S310 | cen-detail |  |  | S11 | exact | 25 |
+| AN-S311 | cen-detail |  |  | S11 | exact | 1992 |
+| AN-S312 | cen-detail |  |  | S11 | exact | 18 |
+| AN-S313 | cen-detail |  |  | S11 | exact | 1993 |
+| AN-S314 | cen-detail |  |  | S11 | exact | 22 |
+| AN-S315 | cen-detail |  |  | S11 | exact | 1994 |
+| AN-S316 | cen-detail |  |  | S11 | exact | 16 |
+| AN-S317 | cen-detail |  |  | S11 | exact | 1995 |
+| AN-S318 | cen-detail |  |  | S11 | exact | 26 |
+| AN-S319 | cen-detail |  |  | S11 | exact | 1996 |
+| AN-S320 | cen-detail |  |  | S11 | exact | 20 |
+| AN-S321 | cen-detail |  |  | S11 | exact | 1997 |
+| AN-S322 | cen-detail |  |  | S11 | exact | 1998 |
+| AN-S323 | cen-detail |  |  | S11 | exact | 27 |
+| AN-S324 | cen-detail |  |  | S11 | exact | 1999 |
+| AN-S325 | cen-detail |  |  | S11 | exact | 11 |
+| AN-S326 | cen-detail |  |  | S11 | exact | 2000 |
+| AN-S327 | cen-detail |  |  | S11 | exact | 10 |
+| AN-S328 | cen-detail |  |  | S11 | exact | 2001 |
+| AN-S329 | cen-detail |  |  | S11 | exact | 9 |
+| AN-S330 | cen-detail |  |  | S11 | exact | 2002 |
+| AN-S331 | cen-detail |  |  | S11 | exact | 2003 |
+| AN-S332 | cen-detail |  |  | S11 | exact | 2004 |
+| AN-S333 | cen-detail |  |  | S11 | exact | 2005 |
+| AN-S334 | cen-detail |  |  | S11 | exact | 2006 |
+| AN-S335 | cen-detail |  |  | S11 | exact | 2007 |
+| AN-S336 | cen-detail |  |  | S11 | exact | 2008 |
+| AN-S337 | cen-detail |  |  | S11 | exact | 2009 |
+| AN-S338 | cen-detail |  |  | S11 | exact | 2010 |
+| AN-S339 | cen-detail |  |  | S11 | exact | 2011 |
+| AN-S340 | cen-detail |  |  | S11 | exact | 2012 |
+| AN-S341 | cen-detail |  |  | S11 | exact | 2013 |
+| AN-S342 | cen-detail |  |  | S11 | exact | 2014 |
+| AN-S343 | cen-detail |  |  | S11 | exact | 2015 |
+| AN-S344 | cen-detail |  |  | S11 | exact | 2016 |
+| AN-S345 | cen-detail |  |  | S11 | exact | 2017 |
+| AN-S346 | cen-detail |  |  | S11 | exact | 2018 |
+| AN-S347 | cen-detail |  |  | S11 | exact | 2019 |
+| AN-S348 | cen-detail | K |  | S11 | exact | Not a count: model marker, left out |

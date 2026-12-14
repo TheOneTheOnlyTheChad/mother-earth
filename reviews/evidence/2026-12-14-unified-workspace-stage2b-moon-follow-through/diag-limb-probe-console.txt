@@ -1,0 +1,20 @@
+Diagnostic runs of section D only (diag-lro-D-section-only.cjs.txt: the suite's own D section with an optional fractional
+globe shift; Claude's console, 14 Dec 2026 ~22:05 SAST, before the final row was added).
+
+1) First attempt: predetermined footprint = the label dot (disc radius 1.1° × 2π·100/360 globe units in the tangent plane at
+   the catalogue marker), projected with the globe's conversion. Result on BOTH layouts and every shift:
+     got: {"n":0,"hit":0,"share":0,"box":[275,71.6,283,71.6],"dpr":1}
+   The projected outline has zero height (271.6…71.6): at the limb pose the dot (and its "LRO" text, same plane) is seen
+   edge-on. No pixel test can see the marker there; the old single pixel was finding the drawn flight path.
+
+2) Final probe: the drawn path at the marker's catalogue samples i−6…i+6 that lie beyond the true limb (12 points),
+   3×3 footprint per point in element space (mapping recorded in the suite):
+     D-only released - SHIFT 0       8 passed 0 failed
+     D-only released - SHIFT -0.218  8 passed 0 failed
+     D-only released - SHIFT 0.4     8 passed 0 failed
+     D-only proof    - SHIFT 0       8 passed 0 failed
+     D-only proof    - SHIFT -0.218  8 passed 0 failed
+     D-only proof    - SHIFT 0.4     8 passed 0 failed
+     D-only released alt0 SHIFT 0    7 passed 1 failed   (path at the surface: 0 of 12 points hit, listed per point)
+     D-only released markeroff       8 passed 0 failed   (expected: the limb probe checks the path; the marker's presence
+                                                          is checked by the geometry rows — see the full-suite fault runs)

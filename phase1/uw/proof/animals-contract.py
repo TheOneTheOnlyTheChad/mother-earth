@@ -60,8 +60,8 @@ def dynre(k):   # the whole text with only its clock values (dates, times) left 
 st = []; seen = set()
 for t in cen['text']:
     k = re.sub(r'\s+', ' ', t['text']).strip()
-    if k in seen: continue
-    seen.add(k); dyn = next((d for d in DYN if re.search(d, k)), None)
+    if (k, t['id']) in seen: continue
+    seen.add((k, t['id'])); dyn = next((d for d in DYN if re.search(d, k)), None)
     kind = 'fragment' if len(k) < 25 and not dyn else 'statement'
     st.append(dict(id=f"AN-S{len(st)+1:03d}", text=k, where=t['id'], tag=t['tag'], visibleIn=sorted(set(t['visibleIn']), key=lambda s: (len(s), s)), kind=kind,
         dynamic=bool(dyn), match=('regex /' + (('Replay\\ time\\ \\(recorded\\)\\ ' + TIME + '\\ ·\\ .+') if k.startswith('Replay time (recorded)') and set(t['visibleIn']) <= {'S2', 'S2b'} else dynre(k)) + '/') if dyn else 'exact', K=bool(KRE.search(k)) and kind == 'statement', credit=bool(CRE.search(k)) and kind == 'statement'))
@@ -73,6 +73,7 @@ with open(OUT + '.md', 'w', encoding='utf-8') as o:
             f"{len(cen['states'])} states operated in order: " + '; '.join(cen['states']) + '. Every row is explicit; nothing is assigned by a catch-all. '
             'Level P = preserved as is (identity, state, meaning; placement may change). Caveats (K) must stay **visible** in the states listed; credits (C) must stay visible where listed. Text that changes with the replay clock or a view move is matched as a regex with only its dates and times left open, so the caveats around them are still required (recorded in “match”); replay lines seen only while playing keep just their stable start. '
             'Controls without an id are keyed by role and name **and** their nearest id (or journey) ancestor, so equal-named links (“Assessment page”, “Go to this journey’s switch”) stay separate rows. '
+            '**Rev 1.1 (14 Dec 2026, found by the hidden-caveat fault during the proof check):** text blocks are keyed by their text **and** their nearest id, so the same caveat on two cards (the two Argos journeys share one) is two rows, each required on its own card. No meaning changed and no row was dropped; the census was re-run on the same released files. '
             'The census tree’s `animals.html`, `animals*.js` and `style.css` were checked byte-identical to the released base `b0b73a45` before the run (`git diff --quiet`), at 1280 px.\n\n')
     o.write(f"Counts: {len(rows)} controls; {len(BEH)} behaviour rows; {len(st)} text blocks ({sum(x['kind']=='statement' for x in st)} statements, {sum(x['K'] for x in st)} caveats K, {sum(x['credit'] for x in st)} credit-bearing C, {sum(x['dynamic'] for x in st)} dynamic).\n\n")
     o.write('## Behaviour rows\n\n| ID | Behaviour | Rule | Check |\n|---|---|---|---|\n')

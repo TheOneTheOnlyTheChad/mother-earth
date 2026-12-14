@@ -16,7 +16,10 @@ const { chromium } = require('playwright'); const fs = require('fs'); const path
 const ROOT = path.join(__dirname, '..', '..', '..'), BASE = process.env.BASE || 'http://127.0.0.1:8897';
 const MODE = process.env.MODE || 'proof', W = +(process.env.W || 1280), FAULT = process.env.FAULT || 'none';
 const C = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/concepts/unified-workspace/PRESERVATION-CONTRACT-ANIMALS.json'), 'utf8'));
-const CEN = JSON.parse(fs.readFileSync(path.join(ROOT, 'reviews/evidence/2026-12-14-unified-workspace-stage2c-animals/animals-census-released.json'), 'utf8'));
+// state expectations come from the released-page census taken at the SAME width (1280 px is the contract's census; 1000 and 390 px
+// censuses were taken the same way, on the same released files, so a control the released page shows only on phones is judged as such)
+const CEN_DIR = path.join(ROOT, 'reviews/evidence/2026-12-14-unified-workspace-stage2c-animals'), CEN_W = fs.existsSync(path.join(CEN_DIR, `animals-census-released-${W}.json`)) ? `animals-census-released-${W}.json` : 'animals-census-released.json';
+const CEN = JSON.parse(fs.readFileSync(path.join(CEN_DIR, CEN_W), 'utf8'));
 const GLOBE_JS = fs.readFileSync('/home/claude/spike/node_modules/globe.gl/dist/globe.gl.min.js', 'utf8');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const Z = 'zebra-botswana-Z3866', SH = 'white-shark-sa-118845', FK = 'false-killer-whale-hawaii-98364', AL = 'waved-albatross-galapagos-3275-30662';
@@ -49,7 +52,8 @@ const Q = MODE === 'proof' ? '?uw=proof' : '';
       disabled: !!e.disabled || e.getAttribute('aria-disabled') === 'true', checked: e.getAttribute('aria-checked'), pressed: e.getAttribute('aria-pressed'), visible: vis(e) }));
     const blocks = [...main.querySelectorAll('p,li,figcaption,legend,h2,h3,h4,h5,dt,dd,th,td,label,summary,caption,.cav,.obs,.state,.ev,.rp-now,.rp-note,.an-status,.an-backdrop,.cor-legend,.cor-pic,.cen-state')]
       .filter(e => vis(e) && ![...e.children].some(c => /^(P|LI|FIGCAPTION|DIV|TABLE|UL|OL|DL)$/.test(c.tagName)));
-    return { ctl, text: blocks.map(e => norm(e.innerText)).join('\n'), j: (({ choice, status, playing }) => ({ choice, status, playing }))(ME.journey.state()) }; });
+    const byId = {}; for (const e of blocks) { const id = e.id || (e.closest('[id]') || {}).id || ''; (byId[id] = byId[id] || []).push(norm(e.innerText)); }
+    return { ctl, text: blocks.map(e => norm(e.innerText)).join('\n'), byId, j: (({ choice, status, playing }) => ({ choice, status, playing }))(ME.journey.state()) }; });
   const JAT = Object.fromEntries(CEN.journeyAt);
   const check = async st => { const s = await snap();
     for (const c of C.controls) { const rec = CEN.controls.find(x => x.key === c.key); const want = rec && rec.states[st]; if (!want) continue;
@@ -59,7 +63,8 @@ const Q = MODE === 'proof' ? '?uw=proof' : '';
       if (want.visible && !got.visible) bad.push('not visible'); if (!want.visible && got.visible) bad.push('visible where the released page hides it');
       if (bad.length) row(`${c.id}@${st}`, `${c.key} state`, false, bad); }
     for (const t of C.statements) { if (t.kind !== 'statement' || !t.visibleIn.includes(st)) continue;
-      const ok = t.dynamic ? new RegExp(t.match.replace(/^regex \//, '').replace(/\/$/, ''), 'm').test(s.text) : s.text.includes(t.text);
+      const here = (s.byId[t.where] || []).join('\n');   // rev 1.1: required on its own element (nearest id), not anywhere on the page
+      const ok = t.dynamic ? new RegExp(t.match.replace(/^regex \//, '').replace(/\/$/, ''), 'm').test(here) : here.includes(t.text);
       if (!ok) row(`${t.id}@${st}`, `${t.K ? 'K ' : ''}${t.credit ? 'C ' : ''}visible: ${t.text.slice(0, 70)}`, false, 'not visible'); }
     const wj = JAT[st]; if (wj && (wj.choice !== s.j.choice || wj.status !== s.j.status || wj.playing !== s.j.playing)) row(`journey@${st}`, 'journey state as on the released page', false, { want: wj, got: s.j }); };
   const done = async label => { const st = label.split(' ')[0];

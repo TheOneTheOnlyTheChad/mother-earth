@@ -2815,6 +2815,32 @@
   },
   {
    "id": "AN-S012",
+   "text": "Argos satellite fixes of one animal, with fixes left out under Mother Earth's experimental rules. A dated record, not current.",
+   "where": "ev-false-killer-whale-hawaii-98364",
+   "tag": "div",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "statement",
+   "dynamic": false,
+   "match": "exact",
+   "K": true,
+   "credit": false
+  },
+  {
+   "id": "AN-S013",
    "text": "AIR",
    "where": "an-panel",
    "tag": "h3",
@@ -2840,7 +2866,7 @@
    "credit": false
   },
   {
-   "id": "AN-S013",
+   "id": "AN-S014",
    "text": "Recorded movements of one breeding adult, 23 June to 15 September 2008. GPS fixes of one bird; fixes near the tagging site are withheld by Mother Earth. A dated record, not current.",
    "where": "ev-waved-albatross-galapagos-3275-30662",
    "tag": "div",
@@ -2866,7 +2892,7 @@
    "credit": false
   },
   {
-   "id": "AN-S014",
+   "id": "AN-S015",
    "text": "PUBLISHED CORRIDORS",
    "where": "cor-h",
    "tag": "h2",
@@ -2892,7 +2918,7 @@
    "credit": false
   },
   {
-   "id": "AN-S015",
+   "id": "AN-S016",
    "text": "A published map of modelled migration use, drawn on the same globe. It has its own switch and does not switch a journey off. Nothing is on when the page opens.",
    "where": "cor-group-note",
    "tag": "p",
@@ -2918,7 +2944,33 @@
    "credit": false
   },
   {
-   "id": "AN-S016",
+   "id": "AN-S017",
+   "text": "LAND",
+   "where": "cor-panel",
+   "tag": "h3",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S018",
    "text": "PUBLISHED CORRIDOR OR RANGE",
    "where": "cor-card",
    "tag": "span",
@@ -2944,7 +2996,31 @@
    "credit": false
   },
   {
-   "id": "AN-S017",
+   "id": "AN-S019",
+   "text": "off",
+   "where": "cor-state",
+   "tag": "span",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S020",
    "text": "Published, modelled areas from a sample of collared animals. A dated product, not current.",
    "where": "cor-ev",
    "tag": "div",
@@ -2970,7 +3046,7 @@
    "credit": false
   },
   {
-   "id": "AN-S018",
+   "id": "AN-S021",
    "text": "Off. Switch on to draw these published areas on the globe.",
    "where": "cor-obs",
    "tag": "div",
@@ -2994,7 +3070,7 @@
    "credit": false
   },
   {
-   "id": "AN-S019",
+   "id": "AN-S022",
    "text": "Published, modelled migration-use areas from a sample of collared animals. Not the path of any one animal, not the herd's whole range, and not where animals are now.",
    "where": "cor-about",
    "tag": "p",
@@ -3020,7 +3096,7 @@
    "credit": false
   },
   {
-   "id": "AN-S020",
+   "id": "AN-S023",
    "text": "High use: more than 20% of the sampled animals, as the source defines it.",
    "where": "cor-about",
    "tag": "li",
@@ -3046,7 +3122,7 @@
    "credit": false
   },
   {
-   "id": "AN-S021",
+   "id": "AN-S024",
    "text": "Medium use: published source class (includes High).",
    "where": "cor-about",
    "tag": "li",
@@ -3072,7 +3148,7 @@
    "credit": false
   },
   {
-   "id": "AN-S022",
+   "id": "AN-S025",
    "text": "Not shown: the source's Low class, the broader footprint used by at least one sampled animal.",
    "where": "cor-about",
    "tag": "li",
@@ -3098,7 +3174,7 @@
    "credit": false
   },
   {
-   "id": "AN-S023",
+   "id": "AN-S026",
    "text": "Selected higher-use migration areas. The broader Low-use footprint is omitted. Unshaded does not mean unused.",
    "where": "cor-about",
    "tag": "p",
@@ -3124,7 +3200,7 @@
    "credit": false
   },
   {
-   "id": "AN-S024",
+   "id": "AN-S027",
    "text": "In the source's file the Medium polygons contain the High polygons. High is drawn on top, so the lighter band you see is the part of Medium that is not also High. The source's metadata words Medium as 10 to 20% of the sampled animals, yet its Medium polygons include the High areas. No share of animals has been established for the lighter band on its own.",
    "where": "cor-about",
    "tag": "p",
@@ -3150,7 +3226,7 @@
    "credit": false
   },
   {
-   "id": "AN-S025",
+   "id": "AN-S028",
    "text": "The source models a migration-use footprint for each sampled animal, combines the footprints, and classifies areas by the share of sampled animals represented there.",
    "where": "cor-about",
    "tag": "p",
@@ -3176,7 +3252,7 @@
    "credit": false
   },
   {
-   "id": "AN-S026",
+   "id": "AN-S029",
    "text": "The sampled animals are not the whole herd. The areas are modelled use, not observations of animals at every point.",
    "where": "cor-about",
    "tag": "p",
@@ -3202,7 +3278,7 @@
    "credit": false
   },
   {
-   "id": "AN-S027",
+   "id": "AN-S030",
    "text": "267 migration sequences from 91 collared animals. GPS fixes every 1 to 24 hours.",
    "where": "cor-about",
    "tag": "p",
@@ -3228,7 +3304,7 @@
    "credit": false
   },
   {
-   "id": "AN-S028",
+   "id": "AN-S031",
    "text": "Data years: 2017, analysed through August 2024. Release date on the record: 24 March 2026. Record last checked: 21 Nov 2026.",
    "where": "cor-about",
    "tag": "p",
@@ -3254,7 +3330,7 @@
    "credit": false
   },
   {
-   "id": "AN-S029",
+   "id": "AN-S032",
    "text": "This is a fixed, dated product. Nothing on the record says it is refreshed on a schedule.",
    "where": "cor-about",
    "tag": "p",
@@ -3280,7 +3356,7 @@
    "credit": false
   },
   {
-   "id": "AN-S030",
+   "id": "AN-S033",
    "text": "Not a navigation, hunting, access or boundary product.",
    "where": "cor-about",
    "tag": "p",
@@ -3306,7 +3382,7 @@
    "credit": false
   },
   {
-   "id": "AN-S031",
+   "id": "AN-S034",
    "text": "Also in the release and not shown here: stopovers, winter range and per-animal routes.",
    "where": "cor-about",
    "tag": "p",
@@ -3332,7 +3408,7 @@
    "credit": false
   },
   {
-   "id": "AN-S032",
+   "id": "AN-S035",
    "text": "Areas in words, method, position and source",
    "where": "cor-about",
    "tag": "summary",
@@ -3358,7 +3434,7 @@
    "credit": false
   },
   {
-   "id": "AN-S033",
+   "id": "AN-S036",
    "text": "POPULATION COUNTS",
    "where": "cen-h",
    "tag": "h2",
@@ -3384,7 +3460,7 @@
    "credit": false
   },
   {
-   "id": "AN-S034",
+   "id": "AN-S037",
    "text": "Dated counts from published records. Nothing here is drawn on the globe, and nothing here is a live feed.",
    "where": "an-census",
    "tag": "p",
@@ -3410,7 +3486,7 @@
    "credit": false
   },
   {
-   "id": "AN-S035",
+   "id": "AN-S038",
    "text": "CENSUS COUNTS",
    "where": "an-census",
    "tag": "span",
@@ -3436,7 +3512,7 @@
    "credit": false
   },
   {
-   "id": "AN-S036",
+   "id": "AN-S039",
    "text": "AFRICAN PENGUIN: COLONY CENSUS, 1979 TO 2019",
    "where": "cen-title",
    "tag": "h3",
@@ -3462,7 +3538,7 @@
    "credit": false
   },
   {
-   "id": "AN-S037",
+   "id": "AN-S040",
    "text": "Census file verified. 22 colonies, 1979 to 2019.",
    "where": "cen-state",
    "tag": "p",
@@ -3488,7 +3564,7 @@
    "credit": false
   },
   {
-   "id": "AN-S038",
+   "id": "AN-S041",
    "text": "Annual colony census: occupied nest sites (used as a breeding-pair proxy). Each yearly value is the highest count available for that colony in that year (the record's methods). It is not a count of individual birds, and it is not doubled into individuals. The record says an occupied site in Namibia was a nest with fresh eggs or chicks, and in South Africa also a site defended by an adult or showing recent signs of use.",
    "where": "cen-intro",
    "tag": "p",
@@ -3514,7 +3590,7 @@
    "credit": false
   },
   {
-   "id": "AN-S039",
+   "id": "AN-S042",
    "text": "A dated record that ends in 2019. Not a live feed and not updated.",
    "where": "cen-intro",
    "tag": "p",
@@ -3540,7 +3616,7 @@
    "credit": false
   },
   {
-   "id": "AN-S040",
+   "id": "AN-S043",
    "text": "Historical census data from the 2021 deposit, ending in 2019. The authors' later analysis file extends to 2023 and differs in some overlapping entries. This chart uses the earlier deposit throughout.",
    "where": "cen-intro",
    "tag": "p",
@@ -3566,7 +3642,7 @@
    "credit": false
   },
   {
-   "id": "AN-S041",
+   "id": "AN-S044",
    "text": "A rise at one colony does not show recovery of the species. No total is shown because the colonies counted vary between years; adding the available entries would not compare the same coverage or establish a complete population total.",
    "where": "cen-intro",
    "tag": "p",
@@ -3592,7 +3668,7 @@
    "credit": false
   },
   {
-   "id": "AN-S042",
+   "id": "AN-S045",
    "text": "Each chart has its own vertical scale, printed on it. Heights must not be compared between charts.",
    "where": "cen-intro",
    "tag": "p",
@@ -3618,7 +3694,7 @@
    "credit": false
   },
   {
-   "id": "AN-S043",
+   "id": "AN-S046",
    "text": "“No count in this file”: The record's usage notes say NA marks years in which counts were not conducted, for logistical reasons or because a colony had gone or had not yet been colonised or recolonised. Mother Earth does not give a reason for any single missing entry and says nothing here about whether a colony exists today.",
    "where": "cen-intro",
    "tag": "p",
@@ -3644,7 +3720,7 @@
    "credit": false
   },
   {
-   "id": "AN-S044",
+   "id": "AN-S047",
    "text": "Period covered",
    "where": "cen-dates",
    "tag": "dt",
@@ -3670,7 +3746,7 @@
    "credit": false
   },
   {
-   "id": "AN-S045",
+   "id": "AN-S048",
    "text": "1979 to 2019",
    "where": "cen-dates",
    "tag": "dd",
@@ -3696,7 +3772,7 @@
    "credit": false
   },
   {
-   "id": "AN-S046",
+   "id": "AN-S049",
    "text": "Version of the deposit",
    "where": "cen-dates",
    "tag": "dt",
@@ -3722,7 +3798,7 @@
    "credit": false
   },
   {
-   "id": "AN-S047",
+   "id": "AN-S050",
    "text": "Published Mar 03, 2021 on Dryad (\"Mar 03, 2021 version files\")",
    "where": "cen-dates",
    "tag": "dd",
@@ -3748,7 +3824,7 @@
    "credit": true
   },
   {
-   "id": "AN-S048",
+   "id": "AN-S051",
    "text": "Record last checked by Mother Earth",
    "where": "cen-dates",
    "tag": "dt",
@@ -3774,7 +3850,7 @@
    "credit": false
   },
   {
-   "id": "AN-S049",
+   "id": "AN-S052",
    "text": "21 Nov 2026",
    "where": "cen-dates",
    "tag": "dd",
@@ -3800,7 +3876,7 @@
    "credit": false
   },
   {
-   "id": "AN-S050",
+   "id": "AN-S053",
    "text": "South Africa (18 colonies)",
    "where": "cen-grid",
    "tag": "h4",
@@ -3826,7 +3902,7 @@
    "credit": false
   },
   {
-   "id": "AN-S051",
+   "id": "AN-S054",
    "text": "Namibia (4 colonies)",
    "where": "cen-grid",
    "tag": "h4",
@@ -3852,7 +3928,7 @@
    "credit": false
   },
   {
-   "id": "AN-S052",
+   "id": "AN-S055",
    "text": "Dataset, cited as given: Sherley, Richard; Crawford, Robert; de Blocq, Andrew et al. (2021). Data from: The conservation status and population decline of the African penguin deconstructed in space and time [Dataset]. Dryad. https://doi.org/10.5061/dryad.vx0k6djp7 doi:10.5061/dryad.vx0k6djp7",
    "where": "cen-source",
    "tag": "p",
@@ -3878,7 +3954,7 @@
    "credit": true
   },
   {
-   "id": "AN-S053",
+   "id": "AN-S056",
    "text": "Paper, cited as given: Sherley, Richard B. et al. (2020), The conservation status and population decline of the African penguin deconstructed in space and time, Ecology and Evolution, Journal-article, https://doi.org/10.1002/ece3.6554",
    "where": "cen-source",
    "tag": "p",
@@ -3904,7 +3980,7 @@
    "credit": true
   },
   {
-   "id": "AN-S054",
+   "id": "AN-S057",
    "text": "Licence, as the record gives it: Public domain",
    "where": "cen-source",
    "tag": "p",
@@ -3930,7 +4006,7 @@
    "credit": true
   },
   {
-   "id": "AN-S055",
+   "id": "AN-S058",
    "text": "Evidence type: census counts. none: every cell of the deposit is in the display file as one of three states; nothing is summed, smoothed, filled or reordered.",
    "where": "cen-source",
    "tag": "p",
@@ -3956,7 +4032,7 @@
    "credit": false
   },
   {
-   "id": "AN-S056",
+   "id": "AN-S059",
    "text": "Later file: the authors' later analysis file, Afr_penguin_2023_JARAinput.csv, in the GitHub repository rbsherley/AP_IUCN_CR. It is not used here. 23 entries differ in the shared years; where a colony is affected its details say how many. Source of that comparison: Mother Earth's audit docs/research/animals-source-audit/PENGUIN-COUNTS.md rev 2.1, section 6 (comparison of the 902 shared colony-years; that file is not stored and not shown).",
    "where": "cen-source",
    "tag": "p",
@@ -3982,7 +4058,7 @@
    "credit": true
   },
   {
-   "id": "AN-S057",
+   "id": "AN-S060",
    "text": "AFRICAN PENGUIN: CONSERVATION ASSESSMENT",
    "where": "as-pen-h",
    "tag": "h3",
@@ -4008,7 +4084,7 @@
    "credit": false
   },
   {
-   "id": "AN-S058",
+   "id": "AN-S061",
    "text": "Extinction-risk category: Critically Endangered. IUCN Red List, global assessment of African penguin (Spheniscus demersus), assessed 4 July 2024. Published 2024. Red List edition 2026-2. Checked by Mother Earth on 3 December 2026.",
    "where": "as-penguin",
    "tag": "p",
@@ -4034,7 +4110,7 @@
    "credit": true
   },
   {
-   "id": "AN-S059",
+   "id": "AN-S062",
    "text": "Citation: BirdLife International 2024. Spheniscus demersus. The IUCN Red List of Threatened Species 2024: e.T22697810A256021744. https://dx.doi.org/10.2305/IUCN.UK.2024-2.RLTS.T22697810A256021744.en. Accessed on 3 December 2026. Assessment page.",
    "where": "as-penguin",
    "tag": "p",
@@ -4060,7 +4136,7 @@
    "credit": true
   },
   {
-   "id": "AN-S060",
+   "id": "AN-S063",
    "text": "The assessment covers the species as a whole at its date. The charts above are counts of occupied nest sites at named colonies, 1979 to 2019, from a different source.",
    "where": "as-penguin",
    "tag": "p",
@@ -4086,7 +4162,7 @@
    "credit": false
   },
   {
-   "id": "AN-S061",
+   "id": "AN-S064",
    "text": "Population trend: not shown here; see the assessment.",
    "where": "as-penguin",
    "tag": "p",
@@ -4112,7 +4188,7 @@
    "credit": false
   },
   {
-   "id": "AN-S062",
+   "id": "AN-S065",
    "text": "RECORDED ANIMAL JOURNEYS",
    "where": "journeys",
    "tag": "h2",
@@ -4138,7 +4214,7 @@
    "credit": false
   },
   {
-   "id": "AN-S063",
+   "id": "AN-S066",
    "text": "A journey here is a set of positions recorded by a tag on one animal, replayed against the dates they were recorded. It is a dated record, not a live position. The marker is always on a recorded fix. The line joins recorded fixes; the path between fixes was not recorded.",
    "where": "",
    "tag": "p",
@@ -4164,7 +4240,7 @@
    "credit": false
   },
   {
-   "id": "AN-S064",
+   "id": "AN-S067",
    "text": "An archive feature. Every other layer on Mother Earth shows live or regularly updated data. These journeys are finished studies from past years, shown as dated records. If regularly updated tracking is added later it will carry its own dates and freshness labels.",
    "where": "an-archive",
    "tag": "p",
@@ -4190,7 +4266,7 @@
    "credit": false
   },
   {
-   "id": "AN-S065",
+   "id": "AN-S068",
    "text": "The two sea journeys are experimental. Their positions are Argos satellite fixes, far less exact than GPS. Mother Earth has left out fixes under rules of its own, listed on each card. They are display choices, not a reconstruction of where the animal went. A gap in a sea journey means no fix is displayed there; the source may hold fixes that were left out. On the globe their fix marks are drawn large so they can be seen; the size of a mark does not show uncertainty.",
    "where": "an-experimental",
    "tag": "p",
@@ -4216,7 +4292,33 @@
    "credit": false
   },
   {
-   "id": "AN-S066",
+   "id": "AN-S069",
+   "text": "LAND",
+   "where": "",
+   "tag": "h3",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S070",
    "text": "Plains zebra, northern Botswana — animal Z3866",
    "where": "zebra-botswana-Z3866-h",
    "tag": "h4",
@@ -4242,7 +4344,7 @@
    "credit": false
   },
   {
-   "id": "AN-S067",
+   "id": "AN-S071",
    "text": "Study file verified against its checksum.",
    "where": "zebra-botswana-Z3866",
    "tag": "p",
@@ -4268,7 +4370,7 @@
    "credit": false
   },
   {
-   "id": "AN-S068",
+   "id": "AN-S072",
    "text": "Study",
    "where": "zebra-botswana-Z3866",
    "tag": "th",
@@ -4294,7 +4396,7 @@
    "credit": false
   },
   {
-   "id": "AN-S069",
+   "id": "AN-S073",
    "text": "Migratory Burchell's zebra (Equus burchellii) in northern Botswana",
    "where": "zebra-botswana-Z3866",
    "tag": "td",
@@ -4320,7 +4422,7 @@
    "credit": false
   },
   {
-   "id": "AN-S070",
+   "id": "AN-S074",
    "text": "Place",
    "where": "zebra-botswana-Z3866",
    "tag": "th",
@@ -4346,7 +4448,7 @@
    "credit": false
   },
   {
-   "id": "AN-S071",
+   "id": "AN-S075",
    "text": "Okavango Delta to Makgadikgadi grasslands, northern Botswana",
    "where": "zebra-botswana-Z3866",
    "tag": "td",
@@ -4372,7 +4474,7 @@
    "credit": false
   },
   {
-   "id": "AN-S072",
+   "id": "AN-S076",
    "text": "Species as recorded",
    "where": "zebra-botswana-Z3866",
    "tag": "th",
@@ -4398,7 +4500,7 @@
    "credit": false
   },
   {
-   "id": "AN-S073",
+   "id": "AN-S077",
    "text": "Equus burchellii (taxon detail as recorded: Equus burchelli antiquorum)",
    "where": "zebra-botswana-Z3866",
    "tag": "td",
@@ -4424,7 +4526,7 @@
    "credit": false
   },
   {
-   "id": "AN-S074",
+   "id": "AN-S078",
    "text": "Tracking method",
    "where": "zebra-botswana-Z3866",
    "tag": "th",
@@ -4450,7 +4552,7 @@
    "credit": false
   },
   {
-   "id": "AN-S075",
+   "id": "AN-S079",
    "text": "GPS collar (Vectronic Aerospace GPS-Plus 4D), fixes hourly or every 15 minutes",
    "where": "zebra-botswana-Z3866",
    "tag": "td",
@@ -4476,7 +4578,7 @@
    "credit": false
   },
   {
-   "id": "AN-S076",
+   "id": "AN-S080",
    "text": "Animals",
    "where": "zebra-botswana-Z3866",
    "tag": "th",
@@ -4502,7 +4604,7 @@
    "credit": false
   },
   {
-   "id": "AN-S077",
+   "id": "AN-S081",
    "text": "7 animals were tracked in this study. This is a sample size, not a population estimate.",
    "where": "zebra-botswana-Z3866",
    "tag": "td",
@@ -4528,7 +4630,7 @@
    "credit": false
   },
   {
-   "id": "AN-S078",
+   "id": "AN-S082",
    "text": "Shown",
    "where": "zebra-botswana-Z3866",
    "tag": "th",
@@ -4554,7 +4656,7 @@
    "credit": false
   },
   {
-   "id": "AN-S079",
+   "id": "AN-S083",
    "text": "1 animal: Z3866, 13,045 recorded fixes.",
    "where": "zebra-botswana-Z3866",
    "tag": "td",
@@ -4580,7 +4682,7 @@
    "credit": false
   },
   {
-   "id": "AN-S080",
+   "id": "AN-S084",
    "text": "Recorded",
    "where": "zebra-botswana-Z3866",
    "tag": "th",
@@ -4606,7 +4708,7 @@
    "credit": false
   },
   {
-   "id": "AN-S081",
+   "id": "AN-S085",
    "text": "First recorded fix shown 25 Oct 2007 08:01:53 UTC. Last recorded fix shown 22 Oct 2008 23:00:45 UTC: the replay ends there.",
    "where": "zebra-botswana-Z3866",
    "tag": "td",
@@ -4632,7 +4734,7 @@
    "credit": false
   },
   {
-   "id": "AN-S082",
+   "id": "AN-S086",
    "text": "Left out",
    "where": "zebra-botswana-Z3866",
    "tag": "th",
@@ -4658,7 +4760,7 @@
    "credit": false
   },
   {
-   "id": "AN-S083",
+   "id": "AN-S087",
    "text": "For this animal: 3 fix attempts without a position and 0 fixes flagged by the source. In the whole study: 17 and 1.",
    "where": "zebra-botswana-Z3866",
    "tag": "td",
@@ -4684,7 +4786,7 @@
    "credit": false
   },
   {
-   "id": "AN-S084",
+   "id": "AN-S088",
    "text": "Times",
    "where": "zebra-botswana-Z3866",
    "tag": "th",
@@ -4710,7 +4812,7 @@
    "credit": false
   },
   {
-   "id": "AN-S085",
+   "id": "AN-S089",
    "text": "Times are as recorded by the study: UTC, or GPS time, which differs from UTC by a few leap seconds (source README).",
    "where": "zebra-botswana-Z3866",
    "tag": "td",
@@ -4736,7 +4838,7 @@
    "credit": false
   },
   {
-   "id": "AN-S086",
+   "id": "AN-S090",
    "text": "Accuracy",
    "where": "zebra-botswana-Z3866",
    "tag": "th",
@@ -4762,7 +4864,7 @@
    "credit": false
   },
   {
-   "id": "AN-S087",
+   "id": "AN-S091",
    "text": "Location uncertainty: not supplied by the dataset.",
    "where": "zebra-botswana-Z3866",
    "tag": "td",
@@ -4788,7 +4890,7 @@
    "credit": false
   },
   {
-   "id": "AN-S088",
+   "id": "AN-S092",
    "text": "Line rule",
    "where": "zebra-botswana-Z3866",
    "tag": "th",
@@ -4814,7 +4916,7 @@
    "credit": false
   },
   {
-   "id": "AN-S089",
+   "id": "AN-S093",
    "text": "The line joins recorded fixes. The path between fixes was not recorded. Mother Earth does not join fixes more than 3 hours apart. This is a display rule, not part of the study. Gaps longer than the rule for this animal: 0.",
    "where": "zebra-botswana-Z3866",
    "tag": "td",
@@ -4840,7 +4942,7 @@
    "credit": false
   },
   {
-   "id": "AN-S090",
+   "id": "AN-S094",
    "text": "Changes made",
    "where": "zebra-botswana-Z3866",
    "tag": "th",
@@ -4866,7 +4968,7 @@
    "credit": false
   },
   {
-   "id": "AN-S091",
+   "id": "AN-S095",
    "text": "None: every usable recorded fix of the animal is in the display file.",
    "where": "zebra-botswana-Z3866",
    "tag": "td",
@@ -4892,7 +4994,7 @@
    "credit": false
   },
   {
-   "id": "AN-S092",
+   "id": "AN-S096",
    "text": "Dataset",
    "where": "zebra-botswana-Z3866",
    "tag": "th",
@@ -4918,7 +5020,7 @@
    "credit": false
   },
   {
-   "id": "AN-S093",
+   "id": "AN-S097",
    "text": "Movebank Data Repository, doi:10.5441/001/1.f3550b4f",
    "where": "zebra-botswana-Z3866",
    "tag": "td",
@@ -4944,7 +5046,7 @@
    "credit": true
   },
   {
-   "id": "AN-S094",
+   "id": "AN-S098",
    "text": "Licence",
    "where": "zebra-botswana-Z3866",
    "tag": "th",
@@ -4970,7 +5072,7 @@
    "credit": false
   },
   {
-   "id": "AN-S095",
+   "id": "AN-S099",
    "text": "CC0 1.0 Universal (as stated on the repository record)",
    "where": "zebra-botswana-Z3866",
    "tag": "td",
@@ -4996,7 +5098,7 @@
    "credit": true
   },
   {
-   "id": "AN-S096",
+   "id": "AN-S100",
    "text": "Citation",
    "where": "zebra-botswana-Z3866",
    "tag": "th",
@@ -5022,7 +5124,7 @@
    "credit": false
   },
   {
-   "id": "AN-S097",
+   "id": "AN-S101",
    "text": "Bartlam-Brooks HLA, Harris S. 2013. Data from: In search of greener pastures: using satellite images to predict the effects of environmental change on zebra migration. Movebank Data Repository. https://doi.org/10.5441/001/1.f3550b4f",
    "where": "zebra-botswana-Z3866",
    "tag": "td",
@@ -5048,7 +5150,7 @@
    "credit": true
   },
   {
-   "id": "AN-S098",
+   "id": "AN-S102",
    "text": "Paper or project",
    "where": "zebra-botswana-Z3866",
    "tag": "th",
@@ -5074,7 +5176,7 @@
    "credit": false
   },
   {
-   "id": "AN-S099",
+   "id": "AN-S103",
    "text": "Bartlam-Brooks HLA, Beck PSA, Bohrer G, Harris S (2013) In search of greener pastures—using satellite images to predict the effects of environmental change on zebra migration. Journal of Geophysical Research: Biogeosciences v 188, p 1–11. doi:10.1002/jgrg.20096",
    "where": "zebra-botswana-Z3866",
    "tag": "td",
@@ -5100,7 +5202,7 @@
    "credit": true
   },
   {
-   "id": "AN-S100",
+   "id": "AN-S104",
    "text": "Go to this journey's switch — moves to the switch beside the globe. Nothing is switched on for you.",
    "where": "zebra-botswana-Z3866",
    "tag": "p",
@@ -5126,7 +5228,7 @@
    "credit": false
   },
   {
-   "id": "AN-S101",
+   "id": "AN-S105",
    "text": "Conservation assessment",
    "where": "zebra-botswana-Z3866",
    "tag": "h5",
@@ -5152,7 +5254,7 @@
    "credit": false
   },
   {
-   "id": "AN-S102",
+   "id": "AN-S106",
    "text": "Extinction-risk category: Near Threatened. IUCN Red List, global assessment of plains zebra (Equus quagga), assessed 20 June 2016. Published 2016. Red List edition 2026-2. Checked by Mother Earth on 3 December 2026.",
    "where": "zebra-botswana-Z3866",
    "tag": "p",
@@ -5178,7 +5280,7 @@
    "credit": true
   },
   {
-   "id": "AN-S103",
+   "id": "AN-S107",
    "text": "Citation: King, S.R.B. & Moehlman, P.D. 2016. Equus quagga. The IUCN Red List of Threatened Species 2016: e.T41013A45172424. https://dx.doi.org/10.2305/IUCN.UK.2016-2.RLTS.T41013A45172424.en. Accessed on 3 December 2026. Assessment page.",
    "where": "zebra-botswana-Z3866",
    "tag": "p",
@@ -5204,7 +5306,7 @@
    "credit": true
   },
   {
-   "id": "AN-S104",
+   "id": "AN-S108",
    "text": "This is not about the animal shown. The assessment covers the species worldwide; the journey is one collared zebra tracked in northern Botswana, 2007 to 2008.",
    "where": "zebra-botswana-Z3866",
    "tag": "p",
@@ -5230,7 +5332,33 @@
    "credit": false
   },
   {
-   "id": "AN-S105",
+   "id": "AN-S109",
+   "text": "Population trend: not shown here; see the assessment.",
+   "where": "zebra-botswana-Z3866",
+   "tag": "p",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "statement",
+   "dynamic": false,
+   "match": "exact",
+   "K": true,
+   "credit": false
+  },
+  {
+   "id": "AN-S110",
    "text": "Population",
    "where": "zebra-botswana-Z3866",
    "tag": "h5",
@@ -5256,7 +5384,7 @@
    "credit": false
   },
   {
-   "id": "AN-S106",
+   "id": "AN-S111",
    "text": "Not available yet. No population series has been reviewed.",
    "where": "zebra-botswana-Z3866",
    "tag": "p",
@@ -5282,7 +5410,7 @@
    "credit": false
   },
   {
-   "id": "AN-S107",
+   "id": "AN-S112",
    "text": "Historical regional land context",
    "where": "zebra-botswana-Z3866-ctx-h",
    "tag": "h5",
@@ -5308,7 +5436,7 @@
    "credit": false
   },
   {
-   "id": "AN-S108",
+   "id": "AN-S113",
    "text": "The regional context file is checked when this part of the card is on screen.",
    "where": "zebra-botswana-Z3866-context",
    "tag": "p",
@@ -5332,7 +5460,33 @@
    "credit": false
   },
   {
-   "id": "AN-S109",
+   "id": "AN-S114",
+   "text": "SEA",
+   "where": "",
+   "tag": "h3",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S115",
    "text": "White shark, South African coast — tag 118845",
    "where": "white-shark-sa-118845-h",
    "tag": "h4",
@@ -5358,7 +5512,59 @@
    "credit": false
   },
   {
-   "id": "AN-S110",
+   "id": "AN-S116",
+   "text": "Study file verified against its checksum.",
+   "where": "white-shark-sa-118845",
+   "tag": "p",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "statement",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S117",
+   "text": "Study",
+   "where": "white-shark-sa-118845",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S118",
    "text": "Satellite tracking data of white sharks in the southwest Indian Ocean (2012-2014)",
    "where": "white-shark-sa-118845",
    "tag": "td",
@@ -5384,7 +5590,33 @@
    "credit": false
   },
   {
-   "id": "AN-S111",
+   "id": "AN-S119",
+   "text": "Place",
+   "where": "white-shark-sa-118845",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S120",
    "text": "South African coast to southern Mozambique",
    "where": "white-shark-sa-118845",
    "tag": "td",
@@ -5410,7 +5642,33 @@
    "credit": false
   },
   {
-   "id": "AN-S112",
+   "id": "AN-S121",
+   "text": "Species as recorded",
+   "where": "white-shark-sa-118845",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S122",
    "text": "Carcharodon carcharias",
    "where": "white-shark-sa-118845",
    "tag": "td",
@@ -5436,7 +5694,33 @@
    "credit": false
   },
   {
-   "id": "AN-S113",
+   "id": "AN-S123",
+   "text": "Tracking method",
+   "where": "white-shark-sa-118845",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S124",
    "text": "Wildlife Computers SPOT5 satellite transmitter on the dorsal fin; positions by Argos (Doppler) when the fin is at the surface",
    "where": "white-shark-sa-118845",
    "tag": "td",
@@ -5462,7 +5746,33 @@
    "credit": false
   },
   {
-   "id": "AN-S114",
+   "id": "AN-S125",
+   "text": "Animals",
+   "where": "white-shark-sa-118845",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S126",
    "text": "34 sharks were tagged in this study. This is a sample size, not a population estimate.",
    "where": "white-shark-sa-118845",
    "tag": "td",
@@ -5488,7 +5798,33 @@
    "credit": false
   },
   {
-   "id": "AN-S115",
+   "id": "AN-S127",
+   "text": "Shown",
+   "where": "white-shark-sa-118845",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S128",
    "text": "755 recorded fixes of one shark (tag 118845). 69% of them are the two weakest Argos classes, A and B.",
    "where": "white-shark-sa-118845",
    "tag": "td",
@@ -5514,7 +5850,33 @@
    "credit": false
   },
   {
-   "id": "AN-S116",
+   "id": "AN-S129",
+   "text": "Recorded",
+   "where": "white-shark-sa-118845",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S130",
    "text": "First recorded fix shown 9 May 2012 23:24:04 UTC. Last recorded fix shown 29 Sep 2013 05:02:41 UTC: the replay ends there.",
    "where": "white-shark-sa-118845",
    "tag": "td",
@@ -5540,7 +5902,33 @@
    "credit": false
   },
   {
-   "id": "AN-S117",
+   "id": "AN-S131",
+   "text": "Left out",
+   "where": "white-shark-sa-118845",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S132",
    "text": "1,004 recorded fixes for this tag. Mother Earth left out 208 under its own speed-consistency rule (3 m/s, the study authors' limit; the rule favours better-rated fixes, is experimental and can remove a correct fix), 1 more than 72 hours from any other, and 40 that fall on land in Natural Earth's 1:10m map. 755 are shown. Fixes more than 12 hours apart, and 2 pairs whose joining line would cross land in that map, are not joined.",
    "where": "white-shark-sa-118845",
    "tag": "td",
@@ -5566,7 +5954,33 @@
    "credit": true
   },
   {
-   "id": "AN-S118",
+   "id": "AN-S133",
+   "text": "Times",
+   "where": "white-shark-sa-118845",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S134",
    "text": "Times are as recorded in the dataset, which the record states are UTC.",
    "where": "white-shark-sa-118845",
    "tag": "td",
@@ -5592,7 +6006,33 @@
    "credit": false
   },
   {
-   "id": "AN-S119",
+   "id": "AN-S135",
+   "text": "Accuracy",
+   "where": "white-shark-sa-118845",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S136",
    "text": "Positions are Argos satellite fixes. Each carries a quality class. The satellite system's nominal error estimates are under 250 m (class 3), 250–500 m (2), 500–1,500 m (1) and over 1,500 m (0); classes A and B have no estimate. These are nominal estimates, not guaranteed limits: real errors can be larger. Recorded Argos fixes after filtering. This is not the study's modelled track, and not a reconstruction of where the shark went.",
    "where": "white-shark-sa-118845",
    "tag": "td",
@@ -5618,7 +6058,33 @@
    "credit": false
   },
   {
-   "id": "AN-S120",
+   "id": "AN-S137",
+   "text": "Line rule",
+   "where": "white-shark-sa-118845",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S138",
    "text": "The line joins recorded fixes no more than 12 hours apart: 616 of 754 steps. It is not the shark's route. For most of the period there is no line. Mother Earth does not join fixes more than 12 hours apart, or where the line would cross land in its land map. These are display rules of Mother Earth's, not part of the study.",
    "where": "white-shark-sa-118845",
    "tag": "td",
@@ -5644,7 +6110,33 @@
    "credit": false
   },
   {
-   "id": "AN-S121",
+   "id": "AN-S139",
+   "text": "Changes made",
+   "where": "white-shark-sa-118845",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S140",
    "text": "Changes made to the dataset (CC BY 4.0): one tag selected; fixes left out by the stages listed; nothing moved, smoothed or interpolated; the tag number is shown in place of the name in the file.",
    "where": "white-shark-sa-118845",
    "tag": "td",
@@ -5670,7 +6162,33 @@
    "credit": true
   },
   {
-   "id": "AN-S122",
+   "id": "AN-S141",
+   "text": "Dataset",
+   "where": "white-shark-sa-118845",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S142",
    "text": "Zenodo, doi:10.5281/zenodo.5575189",
    "where": "white-shark-sa-118845",
    "tag": "td",
@@ -5696,7 +6214,33 @@
    "credit": true
   },
   {
-   "id": "AN-S123",
+   "id": "AN-S143",
+   "text": "Licence",
+   "where": "white-shark-sa-118845",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S144",
    "text": "CC BY 4.0",
    "where": "white-shark-sa-118845",
    "tag": "td",
@@ -5722,7 +6266,33 @@
    "credit": false
   },
   {
-   "id": "AN-S124",
+   "id": "AN-S145",
+   "text": "Citation",
+   "where": "white-shark-sa-118845",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S146",
    "text": "Kock, Alison; Lombard, Amanda T; Daly, Ryan; Goodall, Victoria; Meÿer, Michael; Johnson, Ryan; Fischer, Chris; Koen, Pieter; Irion, Dylan; Gennari, Enrico; Towner, Alison; Jewell, Oliver; da Silva, Charlene; Dicken, Matt; Smale, Malcolm; Photopoulou, Theoni (2021). Satellite tracking data of white sharks in the southwest Indian Ocean (2012-2014), version 1.0.0. Zenodo. https://doi.org/10.5281/zenodo.5575189 — Credit line composed by Mother Earth from the creators, date, title and version on the Zenodo record.",
    "where": "white-shark-sa-118845",
    "tag": "td",
@@ -5748,7 +6318,33 @@
    "credit": true
   },
   {
-   "id": "AN-S125",
+   "id": "AN-S147",
+   "text": "Paper or project",
+   "where": "white-shark-sa-118845",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S148",
    "text": "Kock AA, Lombard AT, Daly R, Goodall V, Meÿer M, Johnson R, Fischer C, Koen P, Irion D, Gennari E, Towner A, Jewell OJD, da Silva C, Dicken ML, Smale MJ, Photopoulou T (2022) Sex and Size Influence the Spatiotemporal Distribution of White Sharks, With Implications for Interactions With Fisheries and Spatial Management in the Southwest Indian Ocean. Frontiers in Marine Science 9. doi:10.3389/fmars.2022.811985",
    "where": "white-shark-sa-118845",
    "tag": "td",
@@ -5774,7 +6370,7 @@
    "credit": true
   },
   {
-   "id": "AN-S126",
+   "id": "AN-S149",
    "text": "Land map used",
    "where": "white-shark-sa-118845",
    "tag": "th",
@@ -5800,7 +6396,7 @@
    "credit": false
   },
   {
-   "id": "AN-S127",
+   "id": "AN-S150",
    "text": "Natural Earth 1:10m land polygons, github.com/nvkelso/natural-earth-vector at commit ca96624a56bd078437bca8184e78163e5039ad19 (VERSION 5.2.0-pre). Mother Earth's land test finds land in that map at that scale only; coast detail it lacks is not detected.",
    "where": "white-shark-sa-118845",
    "tag": "td",
@@ -5826,7 +6422,59 @@
    "credit": true
   },
   {
-   "id": "AN-S128",
+   "id": "AN-S151",
+   "text": "Go to this journey's switch — moves to the switch beside the globe. Nothing is switched on for you.",
+   "where": "white-shark-sa-118845",
+   "tag": "p",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "statement",
+   "dynamic": false,
+   "match": "exact",
+   "K": true,
+   "credit": false
+  },
+  {
+   "id": "AN-S152",
+   "text": "Conservation assessment",
+   "where": "white-shark-sa-118845",
+   "tag": "h5",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S153",
    "text": "Extinction-risk category: Vulnerable. IUCN Red List, global assessment of white shark (Carcharodon carcharias), assessed 7 November 2018. This version published 2022, an amended version of the 2019 assessment. Red List edition 2026-2. Checked by Mother Earth on 3 December 2026.",
    "where": "white-shark-sa-118845",
    "tag": "p",
@@ -5852,7 +6500,7 @@
    "credit": true
   },
   {
-   "id": "AN-S129",
+   "id": "AN-S154",
    "text": "Citation: Rigby, C.L., Barreto, R., Carlson, J., Fernando, D., Fordham, S., Francis, M.P., Herman, K., Jabado, R.W., Jones, G.C.A., Liu, K.M., Lowe, C.G, Marshall, A., Pacoureau, N., Romanov, E., Sherley, R.B. & Winker, H. 2022. Carcharodon carcharias (amended version of 2019 assessment). The IUCN Red List of Threatened Species 2022: e.T3855A212629880. https://dx.doi.org/10.2305/IUCN.UK.2022-1.RLTS.T3855A212629880.en. Accessed on 3 December 2026. Assessment page.",
    "where": "white-shark-sa-118845",
    "tag": "p",
@@ -5878,7 +6526,7 @@
    "credit": true
   },
   {
-   "id": "AN-S130",
+   "id": "AN-S155",
    "text": "This is not about the animal shown. The assessment covers the species worldwide; the journey is one tagged shark tracked in the waters off South Africa and southern Mozambique, 2012 to 2013.",
    "where": "white-shark-sa-118845",
    "tag": "p",
@@ -5904,7 +6552,85 @@
    "credit": false
   },
   {
-   "id": "AN-S131",
+   "id": "AN-S156",
+   "text": "Population trend: not shown here; see the assessment.",
+   "where": "white-shark-sa-118845",
+   "tag": "p",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "statement",
+   "dynamic": false,
+   "match": "exact",
+   "K": true,
+   "credit": false
+  },
+  {
+   "id": "AN-S157",
+   "text": "Population",
+   "where": "white-shark-sa-118845",
+   "tag": "h5",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S158",
+   "text": "Not available yet. No population series has been reviewed.",
+   "where": "white-shark-sa-118845",
+   "tag": "p",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "statement",
+   "dynamic": false,
+   "match": "exact",
+   "K": true,
+   "credit": false
+  },
+  {
+   "id": "AN-S159",
    "text": "False killer whale, Hawaiian waters — tag 98364",
    "where": "false-killer-whale-hawaii-98364-h",
    "tag": "h4",
@@ -5930,7 +6656,59 @@
    "credit": false
   },
   {
-   "id": "AN-S132",
+   "id": "AN-S160",
+   "text": "Study file verified against its checksum.",
+   "where": "false-killer-whale-hawaii-98364",
+   "tag": "p",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "statement",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S161",
+   "text": "Study",
+   "where": "false-killer-whale-hawaii-98364",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S162",
    "text": "False killer whale (Pseudorca crassidens) location data from a satellite telemetry tag (ptt id 98364) deployed in the North Pacific Ocean from 2013-10-23 to 2014-02-23",
    "where": "false-killer-whale-hawaii-98364",
    "tag": "td",
@@ -5956,7 +6734,33 @@
    "credit": false
   },
   {
-   "id": "AN-S133",
+   "id": "AN-S163",
+   "text": "Place",
+   "where": "false-killer-whale-hawaii-98364",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S164",
    "text": "Hawaiian Islands and the North Pacific to the east",
    "where": "false-killer-whale-hawaii-98364",
    "tag": "td",
@@ -5982,7 +6786,33 @@
    "credit": false
   },
   {
-   "id": "AN-S134",
+   "id": "AN-S165",
+   "text": "Species as recorded",
+   "where": "false-killer-whale-hawaii-98364",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S166",
    "text": "Pseudorca crassidens",
    "where": "false-killer-whale-hawaii-98364",
    "tag": "td",
@@ -6008,7 +6838,33 @@
    "credit": false
   },
   {
-   "id": "AN-S135",
+   "id": "AN-S167",
+   "text": "Tracking method",
+   "where": "false-killer-whale-hawaii-98364",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S168",
    "text": "Wildlife Computers SPOT5 satellite tag; positions by Argos (Doppler)",
    "where": "false-killer-whale-hawaii-98364",
    "tag": "td",
@@ -6034,7 +6890,33 @@
    "credit": false
   },
   {
-   "id": "AN-S136",
+   "id": "AN-S169",
+   "text": "Animals",
+   "where": "false-killer-whale-hawaii-98364",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S170",
    "text": "This file is the record of one tagged whale. One animal is not a population estimate.",
    "where": "false-killer-whale-hawaii-98364",
    "tag": "td",
@@ -6060,7 +6942,33 @@
    "credit": false
   },
   {
-   "id": "AN-S137",
+   "id": "AN-S171",
+   "text": "Shown",
+   "where": "false-killer-whale-hawaii-98364",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S172",
    "text": "661 recorded fixes of one whale (tag 98364). 54% of them are Argos classes 0, A or B.",
    "where": "false-killer-whale-hawaii-98364",
    "tag": "td",
@@ -6086,7 +6994,33 @@
    "credit": false
   },
   {
-   "id": "AN-S138",
+   "id": "AN-S173",
+   "text": "Recorded",
+   "where": "false-killer-whale-hawaii-98364",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S174",
    "text": "First recorded fix shown 23 Oct 2013 03:02:00 UTC. Last recorded fix shown 12 Feb 2014 14:51:34 UTC: the replay ends there.",
    "where": "false-killer-whale-hawaii-98364",
    "tag": "td",
@@ -6112,7 +7046,33 @@
    "credit": false
   },
   {
-   "id": "AN-S139",
+   "id": "AN-S175",
+   "text": "Left out",
+   "where": "false-killer-whale-hawaii-98364",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S176",
    "text": "Shown: Argos fixes that passed the data centre's time, location and speed checks. Mother Earth then left out 1 fix the satellite system marks invalid, 30 fixes under its own speed-consistency rule (20 km/h, favouring better-rated fixes; an experimental rule that can remove a correct fix), 2 fixes more than 72 hours from any other, and 0 on land in Natural Earth's 1:10m map. 661 are shown. Fixes more than 6 hours apart are not joined (0 joining lines refused for crossing land).",
    "where": "false-killer-whale-hawaii-98364",
    "tag": "td",
@@ -6138,7 +7098,33 @@
    "credit": true
   },
   {
-   "id": "AN-S140",
+   "id": "AN-S177",
+   "text": "Times",
+   "where": "false-killer-whale-hawaii-98364",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S178",
    "text": "Times are as stored in the file: seconds since 1990-01-01 UTC.",
    "where": "false-killer-whale-hawaii-98364",
    "tag": "td",
@@ -6164,7 +7150,33 @@
    "credit": false
   },
   {
-   "id": "AN-S141",
+   "id": "AN-S179",
+   "text": "Accuracy",
+   "where": "false-killer-whale-hawaii-98364",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S180",
    "text": "Positions are Argos satellite fixes. Each carries a quality class. The satellite system's nominal error estimates are under 250 m (class 3), 250–500 m (2), 500–1,500 m (1) and over 1,500 m (0); classes A and B have no estimate. These are nominal estimates, not guaranteed limits: real errors can be larger. Recorded Argos fixes after filtering. Not a reconstruction of where the whale went. The file's last fixes, to 22 Feb 2014, stand alone in time and are left out, so the replay ends 12 Feb 2014.",
    "where": "false-killer-whale-hawaii-98364",
    "tag": "td",
@@ -6190,7 +7202,33 @@
    "credit": false
   },
   {
-   "id": "AN-S142",
+   "id": "AN-S181",
+   "text": "Line rule",
+   "where": "false-killer-whale-hawaii-98364",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S182",
    "text": "The line joins recorded fixes no more than 6 hours apart: 554 of 660 steps. It is not the whale's route. Mother Earth does not join fixes more than 6 hours apart, or where the line would cross land in its land map. These are display rules of Mother Earth's, not part of the study.",
    "where": "false-killer-whale-hawaii-98364",
    "tag": "td",
@@ -6216,7 +7254,33 @@
    "credit": false
   },
   {
-   "id": "AN-S143",
+   "id": "AN-S183",
+   "text": "Changes made",
+   "where": "false-killer-whale-hawaii-98364",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S184",
    "text": "Changes made: fixes left out by the stages listed; the tagging position is not part of the track (its time in the file is eight hours before the file's own deployment start); nothing moved, smoothed or interpolated.",
    "where": "false-killer-whale-hawaii-98364",
    "tag": "td",
@@ -6242,7 +7306,33 @@
    "credit": false
   },
   {
-   "id": "AN-S144",
+   "id": "AN-S185",
+   "text": "Dataset",
+   "where": "false-killer-whale-hawaii-98364",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S186",
    "text": "US IOOS Animal Telemetry Network (ATN), ATN deployment 573c6646d76c5c52816a4b92",
    "where": "false-killer-whale-hawaii-98364",
    "tag": "td",
@@ -6268,7 +7358,33 @@
    "credit": true
   },
   {
-   "id": "AN-S145",
+   "id": "AN-S187",
+   "text": "Licence",
+   "where": "false-killer-whale-hawaii-98364",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S188",
    "text": "CC0 1.0 on the data.gov and OBIS records; the file's own terms ask that ATN or the citation be acknowledged",
    "where": "false-killer-whale-hawaii-98364",
    "tag": "td",
@@ -6294,7 +7410,33 @@
    "credit": true
   },
   {
-   "id": "AN-S146",
+   "id": "AN-S189",
+   "text": "Citation",
+   "where": "false-killer-whale-hawaii-98364",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S190",
    "text": "Baird, Robin; Hanson, M. Bradley; Schorr, Gregory S.; Webster, Daniel L.; McSweeney, Daniel J.; Gorgone, Annie M.; Mahaffy, Sabre D.; Holzer, Damon; Oleson, Erin M.; Andrews, Russel D.; Anderson, David; Bradford, Amanda L.. (2025). False killer whale (Pseudorca crassidens) location data from a satellite telemetry tag (ptt id 98364) deployed in the North Pacific Ocean from 2013-10-23 to 2014-02-23, deployment id 573c6646d76c5c52816a4b92. [Dataset]. US Integrated Ocean Observing System (IOOS) Animal Telemetry Network (ATN).",
    "where": "false-killer-whale-hawaii-98364",
    "tag": "td",
@@ -6320,7 +7462,33 @@
    "credit": true
   },
   {
-   "id": "AN-S147",
+   "id": "AN-S191",
+   "text": "Paper or project",
+   "where": "false-killer-whale-hawaii-98364",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S192",
    "text": "Project named in the file: Odontocete Tagging in the Main Hawaiian Islands, 2007-2025.",
    "where": "false-killer-whale-hawaii-98364",
    "tag": "td",
@@ -6346,7 +7514,111 @@
    "credit": false
   },
   {
-   "id": "AN-S148",
+   "id": "AN-S193",
+   "text": "Land map used",
+   "where": "false-killer-whale-hawaii-98364",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S194",
+   "text": "Natural Earth 1:10m land polygons, github.com/nvkelso/natural-earth-vector at commit ca96624a56bd078437bca8184e78163e5039ad19 (VERSION 5.2.0-pre). Mother Earth's land test finds land in that map at that scale only; coast detail it lacks is not detected.",
+   "where": "false-killer-whale-hawaii-98364",
+   "tag": "td",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "statement",
+   "dynamic": false,
+   "match": "exact",
+   "K": true,
+   "credit": true
+  },
+  {
+   "id": "AN-S195",
+   "text": "Go to this journey's switch — moves to the switch beside the globe. Nothing is switched on for you.",
+   "where": "false-killer-whale-hawaii-98364",
+   "tag": "p",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "statement",
+   "dynamic": false,
+   "match": "exact",
+   "K": true,
+   "credit": false
+  },
+  {
+   "id": "AN-S196",
+   "text": "Conservation assessment",
+   "where": "false-killer-whale-hawaii-98364",
+   "tag": "h5",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S197",
    "text": "Extinction-risk category: Near Threatened. IUCN Red List, global assessment of false killer whale (Pseudorca crassidens), assessed 23 July 2018. Published 2018; errata version published in 2019. Red List edition 2026-2. Checked by Mother Earth on 3 December 2026.",
    "where": "false-killer-whale-hawaii-98364",
    "tag": "p",
@@ -6372,7 +7644,7 @@
    "credit": true
   },
   {
-   "id": "AN-S149",
+   "id": "AN-S198",
    "text": "Citation: Baird, R.W. 2018. Pseudorca crassidens (errata version published in 2019). The IUCN Red List of Threatened Species 2018: e.T18596A145357488. https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T18596A145357488.en. Accessed on 3 December 2026. Assessment page.",
    "where": "false-killer-whale-hawaii-98364",
    "tag": "p",
@@ -6398,7 +7670,7 @@
    "credit": true
   },
   {
-   "id": "AN-S150",
+   "id": "AN-S199",
    "text": "This is not about the animal shown. The assessment covers the species worldwide; the journey is one tagged whale tracked in Hawaiian waters and the North Pacific to the east, 2013 to 2014. No assessment of this animal’s own stock was verified for this card.",
    "where": "false-killer-whale-hawaii-98364",
    "tag": "p",
@@ -6424,7 +7696,111 @@
    "credit": false
   },
   {
-   "id": "AN-S151",
+   "id": "AN-S200",
+   "text": "Population trend: not shown here; see the assessment.",
+   "where": "false-killer-whale-hawaii-98364",
+   "tag": "p",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "statement",
+   "dynamic": false,
+   "match": "exact",
+   "K": true,
+   "credit": false
+  },
+  {
+   "id": "AN-S201",
+   "text": "Population",
+   "where": "false-killer-whale-hawaii-98364",
+   "tag": "h5",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S202",
+   "text": "Not available yet. No population series has been reviewed.",
+   "where": "false-killer-whale-hawaii-98364",
+   "tag": "p",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "statement",
+   "dynamic": false,
+   "match": "exact",
+   "K": true,
+   "credit": false
+  },
+  {
+   "id": "AN-S203",
+   "text": "AIR",
+   "where": "",
+   "tag": "h3",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S204",
    "text": "Waved albatross, animal 3275-30662",
    "where": "waved-albatross-galapagos-3275-30662-h",
    "tag": "h4",
@@ -6450,7 +7826,59 @@
    "credit": false
   },
   {
-   "id": "AN-S152",
+   "id": "AN-S205",
+   "text": "Study file verified against its checksum.",
+   "where": "waved-albatross-galapagos-3275-30662",
+   "tag": "p",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "statement",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S206",
+   "text": "Study",
+   "where": "waved-albatross-galapagos-3275-30662",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S207",
    "text": "Galapagos Albatrosses (the study's name on Movebank)",
    "where": "waved-albatross-galapagos-3275-30662",
    "tag": "td",
@@ -6476,7 +7904,33 @@
    "credit": true
   },
   {
-   "id": "AN-S153",
+   "id": "AN-S208",
+   "text": "Place",
+   "where": "waved-albatross-galapagos-3275-30662",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S209",
    "text": "Galápagos (tagged at Punta Cevallos, the source's site name) and the eastern Pacific towards Peru. Tagged 23 Jun 2008 at Punta Cevallos (the source's site name); life stage as recorded: adult; the source's comment: “Nest stage: egg”; deployment comment: “used in analysis and shown in Figs 7-8”.",
    "where": "waved-albatross-galapagos-3275-30662",
    "tag": "td",
@@ -6502,7 +7956,33 @@
    "credit": false
   },
   {
-   "id": "AN-S154",
+   "id": "AN-S210",
+   "text": "Species as recorded",
+   "where": "waved-albatross-galapagos-3275-30662",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S211",
    "text": "Phoebastria irrorata",
    "where": "waved-albatross-galapagos-3275-30662",
    "tag": "td",
@@ -6528,7 +8008,33 @@
    "credit": false
   },
   {
-   "id": "AN-S155",
+   "id": "AN-S212",
+   "text": "Tracking method",
+   "where": "waved-albatross-galapagos-3275-30662",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S213",
    "text": "GPS tag (e-obs, 22 g), a fix attempted every 90 minutes; read out wirelessly (reference file)",
    "where": "waved-albatross-galapagos-3275-30662",
    "tag": "td",
@@ -6554,7 +8060,33 @@
    "credit": false
   },
   {
-   "id": "AN-S156",
+   "id": "AN-S214",
+   "text": "Animals",
+   "where": "waved-albatross-galapagos-3275-30662",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S215",
    "text": "One of 28 birds tagged; nine were used in the paper's analysis. These are sample sizes, not a population estimate.",
    "where": "waved-albatross-galapagos-3275-30662",
    "tag": "td",
@@ -6580,7 +8112,33 @@
    "credit": false
   },
   {
-   "id": "AN-S157",
+   "id": "AN-S216",
+   "text": "Shown",
+   "where": "waved-albatross-galapagos-3275-30662",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S217",
    "text": "Recorded movements of one breeding adult, 23 June to 15 September 2008. 981 of 1,326 recorded fixes are shown. 345 fixes within 5 km of the tagging-site reference point are withheld by Mother Earth.",
    "where": "waved-albatross-galapagos-3275-30662",
    "tag": "td",
@@ -6606,7 +8164,33 @@
    "credit": false
   },
   {
-   "id": "AN-S158",
+   "id": "AN-S218",
+   "text": "Recorded",
+   "where": "waved-albatross-galapagos-3275-30662",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S219",
    "text": "Recording: 23 Jun 2008 17:58:44 UTC to 15 Sep 2008 13:30:18 UTC; the replay covers all of it. First displayed fix 29 Jun 2008 01:30:54 UTC. Last displayed fix 15 Sep 2008 13:30:18 UTC.",
    "where": "waved-albatross-galapagos-3275-30662",
    "tag": "td",
@@ -6632,7 +8216,33 @@
    "credit": false
   },
   {
-   "id": "AN-S159",
+   "id": "AN-S220",
+   "text": "Left out",
+   "where": "waved-albatross-galapagos-3275-30662",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S221",
    "text": "Times are rounded to the nearest second. The line never crosses a withheld period. 10 joins span a time when the tag tried and got no position. 12 attempts got no position and are not drawn. Mother Earth withholds every fix within 5 km of the tagging-site reference point. That point is the reference file's deployment location, given to two decimals; it is a tagging-site reference, not a nest position.",
    "where": "waved-albatross-galapagos-3275-30662",
    "tag": "td",
@@ -6658,7 +8268,33 @@
    "credit": false
   },
   {
-   "id": "AN-S160",
+   "id": "AN-S222",
+   "text": "Times",
+   "where": "waved-albatross-galapagos-3275-30662",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S223",
    "text": "Times are as recorded by the study: UTC, or GPS time, which differs from UTC by a few leap seconds (source README). Mother Earth rounds each time to the nearest second.",
    "where": "waved-albatross-galapagos-3275-30662",
    "tag": "td",
@@ -6684,7 +8320,33 @@
    "credit": false
   },
   {
-   "id": "AN-S161",
+   "id": "AN-S224",
+   "text": "Accuracy",
+   "where": "waved-albatross-galapagos-3275-30662",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S225",
    "text": "Each displayed fix carries the tag's own accuracy estimate (median 4 m, largest 65 m among the 981 displayed). It is the tag's estimate, not a measured error. The path between fixes was not observed. The line is not the bird's flight path.",
    "where": "waved-albatross-galapagos-3275-30662",
    "tag": "td",
@@ -6710,7 +8372,33 @@
    "credit": false
   },
   {
-   "id": "AN-S162",
+   "id": "AN-S226",
+   "text": "Line rule",
+   "where": "waved-albatross-galapagos-3275-30662",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S227",
    "text": "The line joins displayed fixes no more than 3 hours 15 minutes apart with no withheld fix between them: 966 of 980 steps. Mother Earth does not join fixes more than 3 hours 15 minutes apart, and never joins across a withheld fix. These are display rules of Mother Earth's, not part of the study.",
    "where": "waved-albatross-galapagos-3275-30662",
    "tag": "td",
@@ -6736,7 +8424,33 @@
    "credit": false
   },
   {
-   "id": "AN-S163",
+   "id": "AN-S228",
+   "text": "Changes made",
+   "where": "waved-albatross-galapagos-3275-30662",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S229",
    "text": "Changes made to the dataset (CC0 1.0): one bird selected; fixes near the tagging site withheld; times rounded to the nearest second; nothing moved, smoothed or interpolated. The archived source is unchanged.",
    "where": "waved-albatross-galapagos-3275-30662",
    "tag": "td",
@@ -6762,7 +8476,33 @@
    "credit": true
   },
   {
-   "id": "AN-S164",
+   "id": "AN-S230",
+   "text": "Dataset",
+   "where": "waved-albatross-galapagos-3275-30662",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S231",
    "text": "Movebank Data Repository, doi:10.5441/001/1.3hp3s250",
    "where": "waved-albatross-galapagos-3275-30662",
    "tag": "td",
@@ -6788,7 +8528,33 @@
    "credit": true
   },
   {
-   "id": "AN-S165",
+   "id": "AN-S232",
+   "text": "Licence",
+   "where": "waved-albatross-galapagos-3275-30662",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S233",
    "text": "CC0 1.0 Universal",
    "where": "waved-albatross-galapagos-3275-30662",
    "tag": "td",
@@ -6814,7 +8580,33 @@
    "credit": false
   },
   {
-   "id": "AN-S166",
+   "id": "AN-S234",
+   "text": "Citation",
+   "where": "waved-albatross-galapagos-3275-30662",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S235",
    "text": "Cruz, S., Proaño, C.B., Anderson, D., Huyvaert, K., Wikelski, M., 2013, Data from: The Environmental-Data Automated Track Annotation (Env-DATA) System--Linking animal tracks with environmental data: Movebank Data Repository. doi:10.5441/001/1.3hp3s250",
    "where": "waved-albatross-galapagos-3275-30662",
    "tag": "td",
@@ -6840,7 +8632,33 @@
    "credit": true
   },
   {
-   "id": "AN-S167",
+   "id": "AN-S236",
+   "text": "Paper or project",
+   "where": "waved-albatross-galapagos-3275-30662",
+   "tag": "th",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S237",
    "text": "Dodge, S., Bohrer, G., Weinzierl, R., Davidson, S.C., Kays, R., Douglas, D., Cruz, S., Han, J., Brandes, D., Wikelski, M., 2013, The Environmental-Data Automated Track Annotation (Env-DATA) System--Linking animal tracks with environmental data: Movement Ecology, v. 1:3. doi:10.1186/2051-3933-1-3",
    "where": "waved-albatross-galapagos-3275-30662",
    "tag": "td",
@@ -6866,7 +8684,59 @@
    "credit": true
   },
   {
-   "id": "AN-S168",
+   "id": "AN-S238",
+   "text": "Go to this journey's switch — moves to the switch beside the globe. Nothing is switched on for you.",
+   "where": "waved-albatross-galapagos-3275-30662",
+   "tag": "p",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "statement",
+   "dynamic": false,
+   "match": "exact",
+   "K": true,
+   "credit": false
+  },
+  {
+   "id": "AN-S239",
+   "text": "Conservation assessment",
+   "where": "waved-albatross-galapagos-3275-30662",
+   "tag": "h5",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S240",
    "text": "Extinction-risk category: Critically Endangered. IUCN Red List, global assessment of waved albatross (Phoebastria irrorata), assessed 7 August 2018. Published 2018. Red List edition 2026-2. Checked by Mother Earth on 3 December 2026.",
    "where": "waved-albatross-galapagos-3275-30662",
    "tag": "p",
@@ -6892,7 +8762,7 @@
    "credit": true
   },
   {
-   "id": "AN-S169",
+   "id": "AN-S241",
    "text": "Citation: BirdLife International 2018. Phoebastria irrorata. The IUCN Red List of Threatened Species 2018: e.T22698320A132641638. https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T22698320A132641638.en. Accessed on 3 December 2026. Assessment page.",
    "where": "waved-albatross-galapagos-3275-30662",
    "tag": "p",
@@ -6918,7 +8788,7 @@
    "credit": true
   },
   {
-   "id": "AN-S170",
+   "id": "AN-S242",
    "text": "This is not about the animal shown. The assessment covers the species worldwide; the journey is one tagged bird tracked in the Galápagos and the eastern Pacific, 2008.",
    "where": "waved-albatross-galapagos-3275-30662",
    "tag": "p",
@@ -6944,7 +8814,85 @@
    "credit": false
   },
   {
-   "id": "AN-S171",
+   "id": "AN-S243",
+   "text": "Population trend: not shown here; see the assessment.",
+   "where": "waved-albatross-galapagos-3275-30662",
+   "tag": "p",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "statement",
+   "dynamic": false,
+   "match": "exact",
+   "K": true,
+   "credit": false
+  },
+  {
+   "id": "AN-S244",
+   "text": "Population",
+   "where": "waved-albatross-galapagos-3275-30662",
+   "tag": "h5",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "fragment",
+   "dynamic": false,
+   "match": "exact",
+   "K": false,
+   "credit": false
+  },
+  {
+   "id": "AN-S245",
+   "text": "Not available yet. No population series has been reviewed.",
+   "where": "waved-albatross-galapagos-3275-30662",
+   "tag": "p",
+   "visibleIn": [
+    "S0",
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S2b"
+   ],
+   "kind": "statement",
+   "dynamic": false,
+   "match": "exact",
+   "K": true,
+   "credit": false
+  },
+  {
+   "id": "AN-S246",
    "text": "REPLAY TIME IS NOT TODAY",
    "where": "replay-time",
    "tag": "h2",
@@ -6970,7 +8918,7 @@
    "credit": false
   },
   {
-   "id": "AN-S172",
+   "id": "AN-S247",
    "text": "These journeys were recorded between 2007 and 2014. The globe on this page shows no current observations. Its backdrop is a satellite picture with its own date, stated under the globe; it is not from a journey's dates and is not matched to one. If that picture cannot be loaded the globe is plain, with a coastline outline. Nothing on this page says why an animal moved.",
    "where": "",
    "tag": "p",
@@ -6996,7 +8944,7 @@
    "credit": false
   },
   {
-   "id": "AN-S173",
+   "id": "AN-S248",
    "text": "Recorded fix (arrow keys step from fix to fix)",
    "where": "replay",
    "tag": "label",
@@ -7013,7 +8961,7 @@
    "credit": false
   },
   {
-   "id": "AN-S174",
+   "id": "AN-S249",
    "text": "Speed: replay time per second",
    "where": "replay",
    "tag": "label",
@@ -7032,7 +8980,7 @@
    "credit": false
   },
   {
-   "id": "AN-S175",
+   "id": "AN-S250",
    "text": "Replay time (recorded) 25 Oct 2007 08:01:53 UTC · First recorded fix 25 Oct 2007 08:01:53 UTC",
    "where": "replay-now",
    "tag": "div",
@@ -7046,7 +8994,7 @@
    "credit": false
   },
   {
-   "id": "AN-S176",
+   "id": "AN-S251",
    "text": "Replay: recorded 25 Oct 2007 to 22 Oct 2008. The backdrop keeps its own date; it is not matched to this journey.",
    "where": "replay-note",
    "tag": "div",
@@ -7062,7 +9010,7 @@
    "credit": false
   },
   {
-   "id": "AN-S177",
+   "id": "AN-S252",
    "text": "The line joins recorded fixes. The path between fixes was not recorded. Mother Earth does not join fixes more than 3 hours apart. This is a display rule, not part of the study.",
    "where": "replay-rule",
    "tag": "div",
@@ -7078,7 +9026,7 @@
    "credit": false
   },
   {
-   "id": "AN-S178",
+   "id": "AN-S253",
    "text": "replay",
    "where": "an-panel",
    "tag": "span",
@@ -7097,7 +9045,7 @@
    "credit": false
   },
   {
-   "id": "AN-S179",
+   "id": "AN-S254",
    "text": "13,045 recorded fixes of one animal (Z3866), 25 Oct 2007 to 22 Oct 2008. 7 animals were tracked in this study; 1 is shown. Not drawn for this animal: 3 fix attempts without a position, 0 flagged by the source. Location uncertainty: not supplied by the dataset.",
    "where": "an-panel",
    "tag": "div",
@@ -7113,8 +9061,8 @@
    "credit": false
   },
   {
-   "id": "AN-S180",
-   "text": "Replay time (recorded) 27 Oct 2007 09:37:38 UTC · Last recorded fix 27 Oct 2007 09:00:41 UTC, 36 min 57 s earlier",
+   "id": "AN-S255",
+   "text": "Replay time (recorded) 27 Oct 2007 10:25:44 UTC · Last recorded fix 27 Oct 2007 10:00:51 UTC, 24 min 53 s earlier",
    "where": "replay-now",
    "tag": "div",
    "visibleIn": [
@@ -7127,8 +9075,8 @@
    "credit": false
   },
   {
-   "id": "AN-S181",
-   "text": "Replay time (recorded) 27 Oct 2007 11:00:29 UTC · Last recorded fix 27 Oct 2007 11:00:29 UTC, at this time",
+   "id": "AN-S256",
+   "text": "Replay time (recorded) 27 Oct 2007 16:00:35 UTC · Last recorded fix 27 Oct 2007 16:00:35 UTC, at this time",
    "where": "replay-now",
    "tag": "div",
    "visibleIn": [
@@ -7141,7 +9089,7 @@
    "credit": false
   },
   {
-   "id": "AN-S182",
+   "id": "AN-S257",
    "text": "Replay time (recorded) 9 May 2012 23:24:04 UTC · First displayed fix 9 May 2012 23:24:04 UTC · Argos class 1 (nominal error 500 to 1,500 m)",
    "where": "replay-now",
    "tag": "div",
@@ -7155,7 +9103,7 @@
    "credit": false
   },
   {
-   "id": "AN-S183",
+   "id": "AN-S258",
    "text": "Replay: recorded 9 May 2012 to 29 Sep 2013. The backdrop keeps its own date; it is not matched to this journey.",
    "where": "replay-note",
    "tag": "div",
@@ -7169,7 +9117,7 @@
    "credit": false
   },
   {
-   "id": "AN-S184",
+   "id": "AN-S259",
    "text": "The line joins recorded fixes. The path between fixes was not recorded. Mother Earth does not join fixes more than 12 hours apart, or where the line would cross land in its land map. These are display rules of Mother Earth's, not part of the study.",
    "where": "replay-rule",
    "tag": "div",
@@ -7183,7 +9131,7 @@
    "credit": false
   },
   {
-   "id": "AN-S185",
+   "id": "AN-S260",
    "text": "755 recorded fixes of one shark (tag 118845). 69% of them are the two weakest Argos classes, A and B. Recorded Argos fixes after filtering. This is not the study's modelled track, and not a reconstruction of where the shark went. The line joins recorded fixes no more than 12 hours apart: 616 of 754 steps. It is not the shark's route. For most of the period there is no line. 1,004 recorded fixes for this tag. Mother Earth left out 208 under its own speed-consistency rule (3 m/s, the study authors' limit; the rule favours better-rated fixes, is experimental and can remove a correct fix), 1 more than 72 hours from any other, and 40 that fall on land in Natural Earth's 1:10m map. 755 are shown. Fixes more than 12 hours apart, and 2 pairs whose joining line would cross land in that map, are not joined. Positions are Argos satellite fixes. Each carries a quality class. The satellite system's nominal error estimates are under 250 m (class 3), 250–500 m (2), 500–1,500 m (1) and over 1,500 m (0); classes A and B have no estimate. These are nominal estimates, not guaranteed limits: real errors can be larger. The fix marks are drawn large so they can be seen with the whole journey in view. Their size does not show uncertainty. 34 sharks were tagged in this study. This is a sample size, not a population estimate.",
    "where": "an-panel",
    "tag": "div",
@@ -7197,7 +9145,7 @@
    "credit": true
   },
   {
-   "id": "AN-S186",
+   "id": "AN-S261",
    "text": "High use: more than 20% of the sampled animals, as the source defines it. Medium use: published source class (includes High).",
    "where": "cor-legend",
    "tag": "p",
@@ -7212,7 +9160,7 @@
    "credit": false
   },
   {
-   "id": "AN-S187",
+   "id": "AN-S262",
    "text": "The source's Medium areas contain its High areas; High is drawn on top. The source's text gives Medium as 10 to 20%, but no share has been established for the lighter band alone.",
    "where": "cor-legend",
    "tag": "p",
@@ -7227,7 +9175,37 @@
    "credit": false
   },
   {
-   "id": "AN-S188",
+   "id": "AN-S263",
+   "text": "Selected higher-use migration areas. The broader Low-use footprint is omitted. Unshaded does not mean unused.",
+   "where": "cor-legend",
+   "tag": "p",
+   "visibleIn": [
+    "S5",
+    "S6"
+   ],
+   "kind": "statement",
+   "dynamic": false,
+   "match": "exact",
+   "K": true,
+   "credit": false
+  },
+  {
+   "id": "AN-S264",
+   "text": "Not shown: the source's Low class, the broader footprint used by at least one sampled animal.",
+   "where": "cor-legend",
+   "tag": "p",
+   "visibleIn": [
+    "S5",
+    "S6"
+   ],
+   "kind": "statement",
+   "dynamic": false,
+   "match": "exact",
+   "K": true,
+   "credit": false
+  },
+  {
+   "id": "AN-S265",
    "text": "Reference lines: latitude and longitude every quarter of a degree. No place names, roads or borders are drawn. At this close view the whole-globe backdrop is a blur: one picture for the whole Earth, about 20 km a pixel. It is context only and shows nothing about the animals or the study years. Plain globe; no coastline lies in this view.",
    "where": "cor-legend",
    "tag": "p",
@@ -7242,7 +9220,7 @@
    "credit": false
   },
   {
-   "id": "AN-S189",
+   "id": "AN-S266",
    "text": "View moved to the corridor.",
    "where": "cor-legend",
    "tag": "p",
@@ -7256,7 +9234,7 @@
    "credit": false
   },
   {
-   "id": "AN-S190",
+   "id": "AN-S267",
    "text": "Regional satellite picture unavailable. Try the regional picture again",
    "where": "cor-pic",
    "tag": "div",
@@ -7271,7 +9249,7 @@
    "credit": false
   },
   {
-   "id": "AN-S191",
+   "id": "AN-S268",
    "text": "shown",
    "where": "cor-state",
    "tag": "span",
@@ -7286,7 +9264,7 @@
    "credit": false
   },
   {
-   "id": "AN-S192",
+   "id": "AN-S269",
    "text": "Shown on the globe.",
    "where": "cor-obs",
    "tag": "div",
@@ -7301,7 +9279,7 @@
    "credit": false
   },
   {
-   "id": "AN-S193",
+   "id": "AN-S270",
    "text": "Replay position (arrow keys step between displayed fixes and the start of each withheld period)",
    "where": "replay",
    "tag": "label",
@@ -7316,7 +9294,7 @@
    "credit": false
   },
   {
-   "id": "AN-S194",
+   "id": "AN-S271",
    "text": "Replay time (recorded) 23 Jun 2008 17:58:44 UTC · Fixes near the tagging site are withheld: 86 fixes between 23 Jun 2008 17:58:44 UTC and 29 Jun 2008 00:01:14 UTC, within 5 km of the tagging-site reference point, are not shown. No marker is shown · Next displayed fix 29 Jun 2008 01:30:54 UTC",
    "where": "replay-now",
    "tag": "div",
@@ -7331,7 +9309,7 @@
    "credit": false
   },
   {
-   "id": "AN-S195",
+   "id": "AN-S272",
    "text": "Replay: recorded 23 Jun 2008 to 15 Sep 2008. The backdrop keeps its own date; it is not matched to this journey.",
    "where": "replay-note",
    "tag": "div",
@@ -7346,7 +9324,7 @@
    "credit": false
   },
   {
-   "id": "AN-S196",
+   "id": "AN-S273",
    "text": "The line joins recorded fixes. The path between fixes was not recorded. Mother Earth does not join fixes more than 3 hours 15 minutes apart, and never joins across a withheld fix. These are display rules of Mother Earth's, not part of the study.",
    "where": "replay-rule",
    "tag": "div",
@@ -7361,7 +9339,7 @@
    "credit": false
   },
   {
-   "id": "AN-S197",
+   "id": "AN-S274",
    "text": "981 of 1,326 recorded fixes are shown. 345 fixes within 5 km of the tagging-site reference point are withheld by Mother Earth. The path between fixes was not observed. The line is not the bird's flight path. The line joins displayed fixes no more than 3 hours 15 minutes apart with no withheld fix between them: 966 of 980 steps. Times are rounded to the nearest second. The line never crosses a withheld period. 10 joins span a time when the tag tried and got no position. 12 attempts got no position and are not drawn. Each displayed fix carries the tag's own accuracy estimate (median 4 m, largest 65 m among the 981 displayed). It is the tag's estimate, not a measured error. The fix marks are drawn large so they can be seen with the whole journey in view. Their size does not show uncertainty. One of 28 birds tagged; nine were used in the paper's analysis. These are sample sizes, not a population estimate.",
    "where": "an-panel",
    "tag": "div",
@@ -7376,7 +9354,7 @@
    "credit": false
   },
   {
-   "id": "AN-S198",
+   "id": "AN-S275",
    "text": "Context file verified against its checksum.",
    "where": "zebra-botswana-Z3866-context",
    "tag": "p",
@@ -7391,7 +9369,7 @@
    "credit": false
   },
   {
-   "id": "AN-S199",
+   "id": "AN-S276",
    "text": "Recorded journey: 25 October 2007 to 22 October 2008 (UTC).",
    "where": "zebra-botswana-Z3866-context",
    "tag": "p",
@@ -7406,7 +9384,7 @@
    "credit": false
   },
   {
-   "id": "AN-S200",
+   "id": "AN-S277",
    "text": "Area used for this context: two 4° grid cells, 20–28° E, 18–22° S, about 371,700 km². This is far larger than the area the zebra used.",
    "where": "zebra-botswana-Z3866-context",
    "tag": "p",
@@ -7421,7 +9399,7 @@
    "credit": false
   },
   {
-   "id": "AN-S201",
+   "id": "AN-S278",
    "text": "Presumed vegetation-fire detections (NASA FIRMS; MODIS Collection 6 standard processing, file version 6.03): 21,744 from 25 Oct 2007 08:01 to 22 Oct 2008 23:00 UTC in that area, Terra and Aqua, all confidence levels. A detection marks a satellite pixel with an active fire; it is not a count of fires, and cloud hides some. No dates are listed in the provider's missing-data table for this period.",
    "where": "zebra-botswana-Z3866-context",
    "tag": "p",
@@ -7436,7 +9414,7 @@
    "credit": true
   },
   {
-   "id": "AN-S202",
+   "id": "AN-S279",
    "text": "By month (13 rows)",
    "where": "zebra-botswana-Z3866-context",
    "tag": "summary",
@@ -7451,7 +9429,7 @@
    "credit": false
   },
   {
-   "id": "AN-S203",
+   "id": "AN-S280",
    "text": "Mapped tree-cover loss (Hansen/UMD/Google/USGS/NASA, v1.13): about 245.0 ha (2007: 145.1 ha; 2008: 99.9 ha), where tree cover in 2000 was at least 30 %. Mapped tree-cover loss in the calendar years 2007 and 2008; these years extend beyond the recorded journey. A relative indicator, not a measured total; years before 2011 use an older method.",
    "where": "zebra-botswana-Z3866-context",
    "tag": "p",
@@ -7466,7 +9444,7 @@
    "credit": true
   },
   {
-   "id": "AN-S204",
+   "id": "AN-S281",
    "text": "How these figures were made",
    "where": "zebra-botswana-Z3866-context",
    "tag": "summary",
@@ -7481,7 +9459,7 @@
    "credit": false
   },
   {
-   "id": "AN-S205",
+   "id": "AN-S282",
    "text": "Sources: fire detections NASA FIRMS (MODIS). We acknowledge the use of data and/or imagery from NASA's Land, Atmosphere Near real-time Capability for Earth observations (LANCE) (https://earthdata.nasa.gov/lance), part of NASA's Earth Science Data and Information System (ESDIS). Tree-cover loss: Hansen/UMD/Google/USGS/NASA Global Forest Change 2000–2025, v1.13 (Source: Hansen/UMD/Google/USGS/NASA), CC BY 4.0. Not for local-scale or tactical decisions.",
    "where": "zebra-botswana-Z3866-context",
    "tag": "p",
@@ -7496,7 +9474,7 @@
    "credit": true
   },
   {
-   "id": "AN-S206",
+   "id": "AN-S283",
    "text": "These are regional observations. They do not show where the zebra went, what it encountered or how it was affected.",
    "where": "zebra-botswana-Z3866-context",
    "tag": "p",
@@ -7511,7 +9489,7 @@
    "credit": false
   },
   {
-   "id": "AN-S207",
+   "id": "AN-S284",
    "text": "Lamberts Bay: yearly entries, 1979 to 2019",
    "where": "cen-dh",
    "tag": "h4",
@@ -7525,7 +9503,7 @@
    "credit": false
   },
   {
-   "id": "AN-S208",
+   "id": "AN-S285",
    "text": "Chart scale: 0 to 50 occupied nest sites. Years 1979 to 2019. A dot is one count; a line joins counts in consecutive years only.",
    "where": "cen-scaleline",
    "tag": "p",
@@ -7539,7 +9517,7 @@
    "credit": false
   },
   {
-   "id": "AN-S209",
+   "id": "AN-S286",
    "text": "South Africa. 19 of 41 years have a count. First count 1979: 50. Last count 2005: 10. Highest 1979: 50. 8 of the years between the first and last count have no count in this file.",
    "where": "cen-detail",
    "tag": "p",
@@ -7553,7 +9531,7 @@
    "credit": false
   },
   {
-   "id": "AN-S210",
+   "id": "AN-S287",
    "text": "The file holds a 0.1 marker at 2019. The record's usage notes say these markers were entered to anchor the authors' model at an end of a series where they knew the population was zero, that they are not count data, and that they should be left out. It is left out here.",
    "where": "cen-detail",
    "tag": "p",
@@ -7567,7 +9545,7 @@
    "credit": false
   },
   {
-   "id": "AN-S211",
+   "id": "AN-S288",
    "text": "The authors' later file has different entries for this colony in 1 of the shared years. Its values are not shown here.",
    "where": "cen-detail",
    "tag": "p",
@@ -7581,7 +9559,7 @@
    "credit": false
   },
   {
-   "id": "AN-S212",
+   "id": "AN-S289",
    "text": "Lamberts Bay: one row per year. Annual colony census: occupied nest sites (used as a breeding-pair proxy).",
    "where": "cen-detail",
    "tag": "caption",
@@ -7595,7 +9573,7 @@
    "credit": false
   },
   {
-   "id": "AN-S213",
+   "id": "AN-S290",
    "text": "Year",
    "where": "cen-detail",
    "tag": "th",
@@ -7609,7 +9587,7 @@
    "credit": false
   },
   {
-   "id": "AN-S214",
+   "id": "AN-S291",
    "text": "Entry in the file",
    "where": "cen-detail",
    "tag": "th",
@@ -7623,7 +9601,7 @@
    "credit": false
   },
   {
-   "id": "AN-S215",
+   "id": "AN-S292",
    "text": "1979",
    "where": "cen-detail",
    "tag": "th",
@@ -7637,7 +9615,7 @@
    "credit": false
   },
   {
-   "id": "AN-S216",
+   "id": "AN-S293",
    "text": "50",
    "where": "cen-detail",
    "tag": "td",
@@ -7651,7 +9629,7 @@
    "credit": false
   },
   {
-   "id": "AN-S217",
+   "id": "AN-S294",
    "text": "1980",
    "where": "cen-detail",
    "tag": "th",
@@ -7665,7 +9643,7 @@
    "credit": false
   },
   {
-   "id": "AN-S218",
+   "id": "AN-S295",
    "text": "No count in this file",
    "where": "cen-detail",
    "tag": "td",
@@ -7679,7 +9657,7 @@
    "credit": false
   },
   {
-   "id": "AN-S219",
+   "id": "AN-S296",
    "text": "1981",
    "where": "cen-detail",
    "tag": "th",
@@ -7693,7 +9671,7 @@
    "credit": false
   },
   {
-   "id": "AN-S220",
+   "id": "AN-S297",
    "text": "1982",
    "where": "cen-detail",
    "tag": "th",
@@ -7707,7 +9685,7 @@
    "credit": false
   },
   {
-   "id": "AN-S221",
+   "id": "AN-S298",
    "text": "1983",
    "where": "cen-detail",
    "tag": "th",
@@ -7721,7 +9699,7 @@
    "credit": false
   },
   {
-   "id": "AN-S222",
+   "id": "AN-S299",
    "text": "1984",
    "where": "cen-detail",
    "tag": "th",
@@ -7735,7 +9713,7 @@
    "credit": false
   },
   {
-   "id": "AN-S223",
+   "id": "AN-S300",
    "text": "1985",
    "where": "cen-detail",
    "tag": "th",
@@ -7749,7 +9727,7 @@
    "credit": false
   },
   {
-   "id": "AN-S224",
+   "id": "AN-S301",
    "text": "1986",
    "where": "cen-detail",
    "tag": "th",
@@ -7763,7 +9741,7 @@
    "credit": false
   },
   {
-   "id": "AN-S225",
+   "id": "AN-S302",
    "text": "1987",
    "where": "cen-detail",
    "tag": "th",
@@ -7777,7 +9755,7 @@
    "credit": false
   },
   {
-   "id": "AN-S226",
+   "id": "AN-S303",
    "text": "21",
    "where": "cen-detail",
    "tag": "td",
@@ -7791,7 +9769,7 @@
    "credit": false
   },
   {
-   "id": "AN-S227",
+   "id": "AN-S304",
    "text": "1988",
    "where": "cen-detail",
    "tag": "th",
@@ -7805,7 +9783,7 @@
    "credit": false
   },
   {
-   "id": "AN-S228",
+   "id": "AN-S305",
    "text": "23",
    "where": "cen-detail",
    "tag": "td",
@@ -7819,7 +9797,7 @@
    "credit": false
   },
   {
-   "id": "AN-S229",
+   "id": "AN-S306",
    "text": "1989",
    "where": "cen-detail",
    "tag": "th",
@@ -7833,7 +9811,7 @@
    "credit": false
   },
   {
-   "id": "AN-S230",
+   "id": "AN-S307",
    "text": "1990",
    "where": "cen-detail",
    "tag": "th",
@@ -7847,7 +9825,7 @@
    "credit": false
   },
   {
-   "id": "AN-S231",
+   "id": "AN-S308",
    "text": "30",
    "where": "cen-detail",
    "tag": "td",
@@ -7861,7 +9839,7 @@
    "credit": false
   },
   {
-   "id": "AN-S232",
+   "id": "AN-S309",
    "text": "1991",
    "where": "cen-detail",
    "tag": "th",
@@ -7875,7 +9853,7 @@
    "credit": false
   },
   {
-   "id": "AN-S233",
+   "id": "AN-S310",
    "text": "25",
    "where": "cen-detail",
    "tag": "td",
@@ -7889,7 +9867,7 @@
    "credit": false
   },
   {
-   "id": "AN-S234",
+   "id": "AN-S311",
    "text": "1992",
    "where": "cen-detail",
    "tag": "th",
@@ -7903,7 +9881,7 @@
    "credit": false
   },
   {
-   "id": "AN-S235",
+   "id": "AN-S312",
    "text": "18",
    "where": "cen-detail",
    "tag": "td",
@@ -7917,7 +9895,7 @@
    "credit": false
   },
   {
-   "id": "AN-S236",
+   "id": "AN-S313",
    "text": "1993",
    "where": "cen-detail",
    "tag": "th",
@@ -7931,7 +9909,7 @@
    "credit": false
   },
   {
-   "id": "AN-S237",
+   "id": "AN-S314",
    "text": "22",
    "where": "cen-detail",
    "tag": "td",
@@ -7945,7 +9923,7 @@
    "credit": false
   },
   {
-   "id": "AN-S238",
+   "id": "AN-S315",
    "text": "1994",
    "where": "cen-detail",
    "tag": "th",
@@ -7959,7 +9937,7 @@
    "credit": false
   },
   {
-   "id": "AN-S239",
+   "id": "AN-S316",
    "text": "16",
    "where": "cen-detail",
    "tag": "td",
@@ -7973,7 +9951,7 @@
    "credit": false
   },
   {
-   "id": "AN-S240",
+   "id": "AN-S317",
    "text": "1995",
    "where": "cen-detail",
    "tag": "th",
@@ -7987,7 +9965,7 @@
    "credit": false
   },
   {
-   "id": "AN-S241",
+   "id": "AN-S318",
    "text": "26",
    "where": "cen-detail",
    "tag": "td",
@@ -8001,7 +9979,7 @@
    "credit": false
   },
   {
-   "id": "AN-S242",
+   "id": "AN-S319",
    "text": "1996",
    "where": "cen-detail",
    "tag": "th",
@@ -8015,7 +9993,7 @@
    "credit": false
   },
   {
-   "id": "AN-S243",
+   "id": "AN-S320",
    "text": "20",
    "where": "cen-detail",
    "tag": "td",
@@ -8029,7 +10007,7 @@
    "credit": false
   },
   {
-   "id": "AN-S244",
+   "id": "AN-S321",
    "text": "1997",
    "where": "cen-detail",
    "tag": "th",
@@ -8043,7 +10021,7 @@
    "credit": false
   },
   {
-   "id": "AN-S245",
+   "id": "AN-S322",
    "text": "1998",
    "where": "cen-detail",
    "tag": "th",
@@ -8057,7 +10035,7 @@
    "credit": false
   },
   {
-   "id": "AN-S246",
+   "id": "AN-S323",
    "text": "27",
    "where": "cen-detail",
    "tag": "td",
@@ -8071,7 +10049,7 @@
    "credit": false
   },
   {
-   "id": "AN-S247",
+   "id": "AN-S324",
    "text": "1999",
    "where": "cen-detail",
    "tag": "th",
@@ -8085,7 +10063,7 @@
    "credit": false
   },
   {
-   "id": "AN-S248",
+   "id": "AN-S325",
    "text": "11",
    "where": "cen-detail",
    "tag": "td",
@@ -8099,7 +10077,7 @@
    "credit": false
   },
   {
-   "id": "AN-S249",
+   "id": "AN-S326",
    "text": "2000",
    "where": "cen-detail",
    "tag": "th",
@@ -8113,7 +10091,7 @@
    "credit": false
   },
   {
-   "id": "AN-S250",
+   "id": "AN-S327",
    "text": "10",
    "where": "cen-detail",
    "tag": "td",
@@ -8127,7 +10105,7 @@
    "credit": false
   },
   {
-   "id": "AN-S251",
+   "id": "AN-S328",
    "text": "2001",
    "where": "cen-detail",
    "tag": "th",
@@ -8141,7 +10119,7 @@
    "credit": false
   },
   {
-   "id": "AN-S252",
+   "id": "AN-S329",
    "text": "9",
    "where": "cen-detail",
    "tag": "td",
@@ -8155,7 +10133,7 @@
    "credit": false
   },
   {
-   "id": "AN-S253",
+   "id": "AN-S330",
    "text": "2002",
    "where": "cen-detail",
    "tag": "th",
@@ -8169,7 +10147,7 @@
    "credit": false
   },
   {
-   "id": "AN-S254",
+   "id": "AN-S331",
    "text": "2003",
    "where": "cen-detail",
    "tag": "th",
@@ -8183,7 +10161,7 @@
    "credit": false
   },
   {
-   "id": "AN-S255",
+   "id": "AN-S332",
    "text": "2004",
    "where": "cen-detail",
    "tag": "th",
@@ -8197,7 +10175,7 @@
    "credit": false
   },
   {
-   "id": "AN-S256",
+   "id": "AN-S333",
    "text": "2005",
    "where": "cen-detail",
    "tag": "th",
@@ -8211,7 +10189,7 @@
    "credit": false
   },
   {
-   "id": "AN-S257",
+   "id": "AN-S334",
    "text": "2006",
    "where": "cen-detail",
    "tag": "th",
@@ -8225,7 +10203,7 @@
    "credit": false
   },
   {
-   "id": "AN-S258",
+   "id": "AN-S335",
    "text": "2007",
    "where": "cen-detail",
    "tag": "th",
@@ -8239,7 +10217,7 @@
    "credit": false
   },
   {
-   "id": "AN-S259",
+   "id": "AN-S336",
    "text": "2008",
    "where": "cen-detail",
    "tag": "th",
@@ -8253,7 +10231,7 @@
    "credit": false
   },
   {
-   "id": "AN-S260",
+   "id": "AN-S337",
    "text": "2009",
    "where": "cen-detail",
    "tag": "th",
@@ -8267,7 +10245,7 @@
    "credit": false
   },
   {
-   "id": "AN-S261",
+   "id": "AN-S338",
    "text": "2010",
    "where": "cen-detail",
    "tag": "th",
@@ -8281,7 +10259,7 @@
    "credit": false
   },
   {
-   "id": "AN-S262",
+   "id": "AN-S339",
    "text": "2011",
    "where": "cen-detail",
    "tag": "th",
@@ -8295,7 +10273,7 @@
    "credit": false
   },
   {
-   "id": "AN-S263",
+   "id": "AN-S340",
    "text": "2012",
    "where": "cen-detail",
    "tag": "th",
@@ -8309,7 +10287,7 @@
    "credit": false
   },
   {
-   "id": "AN-S264",
+   "id": "AN-S341",
    "text": "2013",
    "where": "cen-detail",
    "tag": "th",
@@ -8323,7 +10301,7 @@
    "credit": false
   },
   {
-   "id": "AN-S265",
+   "id": "AN-S342",
    "text": "2014",
    "where": "cen-detail",
    "tag": "th",
@@ -8337,7 +10315,7 @@
    "credit": false
   },
   {
-   "id": "AN-S266",
+   "id": "AN-S343",
    "text": "2015",
    "where": "cen-detail",
    "tag": "th",
@@ -8351,7 +10329,7 @@
    "credit": false
   },
   {
-   "id": "AN-S267",
+   "id": "AN-S344",
    "text": "2016",
    "where": "cen-detail",
    "tag": "th",
@@ -8365,7 +10343,7 @@
    "credit": false
   },
   {
-   "id": "AN-S268",
+   "id": "AN-S345",
    "text": "2017",
    "where": "cen-detail",
    "tag": "th",
@@ -8379,7 +10357,7 @@
    "credit": false
   },
   {
-   "id": "AN-S269",
+   "id": "AN-S346",
    "text": "2018",
    "where": "cen-detail",
    "tag": "th",
@@ -8393,7 +10371,7 @@
    "credit": false
   },
   {
-   "id": "AN-S270",
+   "id": "AN-S347",
    "text": "2019",
    "where": "cen-detail",
    "tag": "th",
@@ -8407,7 +10385,7 @@
    "credit": false
   },
   {
-   "id": "AN-S271",
+   "id": "AN-S348",
    "text": "Not a count: model marker, left out",
    "where": "cen-detail",
    "tag": "td",

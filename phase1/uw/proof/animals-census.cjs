@@ -55,7 +55,8 @@ const Z = 'zebra-botswana-Z3866', SH = 'white-shark-sa-118845', FK = 'false-kill
   for (const s of states) { const st = s.label.split(' ')[0];
     for (const c of s.ctl) { const k = c.id ? '#' + c.id : `${c.tag}${c.type ? '[' + c.type + ']' : ''} “${c.name}” in #${c.anc}`; const e = C.get(k) || { key: k, ...c, seen: [], visibleIn: [], states: {} };
       e.seen.push(st); if (c.visible) e.visibleIn.push(st); e.states[st] = { disabled: c.disabled, checked: c.checked, pressed: c.pressed, busy: c.busy, visible: c.visible }; C.set(k, e); }
-    for (const t of s.text) { const e = T.get(t.text) || { ...t, visibleIn: [] }; e.visibleIn.push(st); T.set(t.text, e); } }
+    // rev 1.1: a text block is keyed by its text AND its nearest id, so the same caveat on two cards (both Argos journeys) is two rows
+    for (const t of s.text) { const k = t.text + '\u0000' + t.id; const e = T.get(k) || { ...t, visibleIn: [] }; e.visibleIn.push(st); T.set(k, e); } }
   const dup = [...C.values()].filter(c => !c.id).reduce((m, c) => (m[c.key] = (m[c.key] || 0) + 1, m), {});
   const out = { when: new Date().toISOString(), base: BASE, width: W, url: '/animals.html', states: states.map(s => s.label), journeyAt: states.map(s => [s.label.split(' ')[0], s.journey]), errors: errs, controls: [...C.values()], text: [...T.values()] };
   fs.writeFileSync(process.argv[2], JSON.stringify(out, null, 1));
