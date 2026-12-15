@@ -119,7 +119,8 @@ def build(out):
     res = {}
     for i, v in enumerate(VIEWS):
         db, excl, reason, zs = decide(A[i], WP[i])
-        if BREAK == "log-before-mean": db = np.where(excl, np.nan, db - 0.5)   # a stand-in shift: any log-domain averaging changes values
+        if BREAK == "log-before-mean": db = np.where(excl, np.nan, db - 0.5)   # a stand-in shift, not the alternative algorithm itself: it shows
+        # the build's output is sensitive to a change of values, not a direct proof about log-domain averaging (GPT preview review)
         res[v] = (db, excl, reason, zs)
     inside = np.zeros((CH, CW), bool); inside[1:1138, 1:826] = True; need(int(inside.sum()) == 938025, "population")
     # cross-checks against the accepted A1 run (pinned)

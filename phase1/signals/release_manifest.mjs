@@ -69,7 +69,7 @@ const changes = {
   removed: base.files.filter(f => !order.includes(f.path)).map(f => f.path),
 };
 const man = {
-  note: 'Served-file manifest for a SIGNALS release candidate (candidate commit below). Every path is fetched from the live site after an approved release and must match bytes and sha256 exactly. C7 (signals-c7-rc): §1 Sentinel-2C comparison beside the Landsat 9 views (ESA Copernicus Sentinel-2C L2A, tile 34HBH, 25 Nov 2025); adds signals-s2pair.js and eight files in assets/signals/s2pair/; changes signals.html, sources.html and signals-landsat.js (the read-only host bridge); no path removed.',
+  note: 'Served-file manifest for a SIGNALS release candidate (candidate commit below). Every path is fetched from the live site after an approved release and must match bytes and sha256 exactly. C7 radar (signals-c7r-rc): §1 Sentinel-1A radar comparison beside the Landsat 9 views (Copernicus Sentinel-1A, Digital Earth Africa s1_rtc, 26 Nov 2025; VV and VH); adds signals-s1pair.js and six files in assets/signals/s1pair/; changes signals.html and sources.html; no path removed.',
   site: base.site, candidate: CAND || null,
   base: { path: BASE, sha256: sha(fs.readFileSync(BASE)), files: base.files.length },
   root_page_files: roots.length, signals_data_files: landsat.length, changes, files,
