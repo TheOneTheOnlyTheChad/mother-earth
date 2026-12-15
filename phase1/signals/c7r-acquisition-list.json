@@ -1,6 +1,6 @@
 {
  "title": "SIGNALS C7 radar acquisition list (Digital Earth Africa s1_rtc, anonymous HTTPS, sequential)",
- "rev": 1,
+ "rev": 2,
  "date": "2026-12-15",
  "governing": [
   "docs/concepts/SIGNALS-C7-RADAR-ASSESSMENT.md rev 2.2 (D0-D12 accepted by Chad, 15 Dec 2026)",
@@ -11,8 +11,9 @@
  "destination": "~/Documents/Mother Earth/_source-data/signals-sentinel1-c7r/ (private, never in Git)",
  "plan_bytes": 414752512,
  "plan_files": 14,
- "transfer_ceiling_bytes": 528873428,
- "transfer_ceiling_rule": "plan bytes plus one complete repeat of the largest file; counts every byte received in every attempt, partial or complete, across all runs (journal)",
+ "reservation_rule": "each attempt reserves its object size + 1 B (the one permitted oversize-probe byte)",
+ "transfer_ceiling_bytes": 528873443,
+ "transfer_ceiling_rule": "every file's reservation once, plus one complete repeat reservation of the largest file; charged in the journal: a verified attempt is charged its exact received bytes, any other attempt whose request was sent (and any uncertain attempt) is charged its full reservation, and charges are never released",
  "run_deadline_s": 3600,
  "per_request_deadline_rule": "120 s + bytes / 250,000 B/s (rounded up)",
  "rows": [

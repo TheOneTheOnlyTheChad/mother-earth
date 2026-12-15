@@ -57,9 +57,12 @@ def main():
             rows.append(row)
     plan = sum(r["bytes"] for r in rows)
     largest = max(r["bytes"] for r in rows)
+    # rev 2 (GPT R2): each attempt reserves bytes + 1 (the one permitted oversize-probe byte); the ceiling is every
+    # file's reservation once plus one complete repeat reservation of the largest file
+    ceiling = sum(r["bytes"] + 1 for r in rows) + largest + 1
     doc = {
         "title": "SIGNALS C7 radar acquisition list (Digital Earth Africa s1_rtc, anonymous HTTPS, sequential)",
-        "rev": 1, "date": "2026-12-15",
+        "rev": 2, "date": "2026-12-15",
         "governing": ["docs/concepts/SIGNALS-C7-RADAR-ASSESSMENT.md rev 2.2 (D0-D12 accepted by Chad, 15 Dec 2026)",
                       "reviews/2026-12-15-signals-c7radar-assessment-r21-recheck-gpt.md (PASS)"],
         "observation": "Sentinel-1A IW, relative orbit 29, datatake 07C36A, 2025-11-26 17:33:58.283137-17:34:52.318032 UTC",
@@ -67,8 +70,9 @@ def main():
         "destination": "~/Documents/Mother Earth/_source-data/signals-sentinel1-c7r/ (private, never in Git)",
         "plan_bytes": plan,
         "plan_files": len(rows),
-        "transfer_ceiling_bytes": plan + largest,
-        "transfer_ceiling_rule": "plan bytes plus one complete repeat of the largest file; counts every byte received in every attempt, partial or complete, across all runs (journal)",
+        "reservation_rule": "each attempt reserves its object size + 1 B (the one permitted oversize-probe byte)",
+        "transfer_ceiling_bytes": ceiling,
+        "transfer_ceiling_rule": "every file's reservation once, plus one complete repeat reservation of the largest file; charged in the journal: a verified attempt is charged its exact received bytes, any other attempt whose request was sent (and any uncertain attempt) is charged its full reservation, and charges are never released",
         "run_deadline_s": 3600,
         "per_request_deadline_rule": f"{FIXED_S} s + bytes / {FLOOR_BPS:,} B/s (rounded up)",
         "rows": rows,
@@ -76,7 +80,7 @@ def main():
     assert plan == 414_752_512 and len(rows) == 14
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(doc, f, indent=1, ensure_ascii=False); f.write("\n")
-    print(f"wrote {OUT}: {len(rows)} rows, plan {plan:,} B, transfer ceiling {plan + largest:,} B, "
+    print(f"wrote {OUT}: {len(rows)} rows, plan {plan:,} B, transfer ceiling {ceiling:,} B, "
           f"sum of per-request deadlines {sum(r['deadline_s'] for r in rows):,} s; sha256 {sha(OUT)}")
 
 
