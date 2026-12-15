@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 15 Dec 2026
 
+## 15 Dec, 21:15 SAST (clock reading) — **Hub 0.6.26 deployed and landed: forest quantity wording**
+- **Chad (15 Dec):** "Approve: deploy hub 0.6.26 from hub-forest-wording-rc 92dbdaac…, phase1/worker.js sha256 a9f1529e…b616, code only …" (verbatim in the release record), after GPT's RC review PASS (filed unchanged).
+- **Preflight 20:38:53:** main `a62c0e5a` and live `d5432318…e24d` unchanged; settings as recorded; no Earth from Space trial window; health 11/11. Waited for the in-flight 18:41 UTC forest run.
+- **Deployed 20:44:36** (content-only upload, code only): read back 20:45:04 `a9f1529e…b616`, 551,905 B, version `1da9aeba`; bindings, crons, compatibility date and `earthview/` objects unchanged; health 11/11 on 0.6.26; Timeline R1–R4 200.
+- **Next normal forest run (19:11 UTC):** `ok`; new quantity in `/cells/forest`, `/snapshot/forest` and `/place`; per-cell `since`/`queried_at`/`version` intact; earlier dated snapshots keep the old wording. Nothing forced or rewritten. Ships `degraded` as before the deploy (watch item).
+- **Landing:** `DEPLOYED-HUB.json` → deployed 0.6.26; main fast-forwarded to the landing commit (no page file). Record `reviews/2026-12-15-hub-forest-wording-release-record.md`. **GPT's post-release check next.**
+
 ## 15 Dec, 20:28 SAST (clock reading) — **Hub 0.6.26 candidate: forest quantity wording** (prepared for GPT; NOT deployed)
 - **Chad (15 Dec):** selected the queued hub forest quantity correction; smallest wording-only candidate for GPT; no deployment. Full text in the packet.
 - **Read back first (20:03:48 SAST):** deployed `d5432318…e24d`, 551,780 B, 0.6.25, active version `52a94772`; = `0235545` and main `a62c0e5a`. Earth from Space: gate `manual`, no window variables, `earthview/` objects unchanged since 22 Nov: **no trial window**. Earth from Space owner: please make no hub change while this candidate is open.

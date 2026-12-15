@@ -1,0 +1,41 @@
+{
+  "note": "Values as returned by the Cloudflare account API (dashboard tab, x-atok session) and the public hub, 15 Dec 2026. Times UTC as returned; SAST = UTC+2. Secrets not read; secret bindings listed by name only.",
+  "preflight": {
+    "at": "2026-12-15T18:38:53Z",
+    "main_ls_remote": "a62c0e5a0422157a4bfe72d468d9d11e3c10e2bb (phase1/worker.js unchanged since the cut)",
+    "live_code": { "bytes": 551780, "sha256": "d54323183ebd49acb1818b2cb68dc31a56e95c6ddc2fc8635303311837e9e24d" },
+    "active_version": "52a94772-49d1-4387-a2f3-37ecc8035f8f",
+    "candidate_from_github_92dbdaac": { "bytes": 551905, "sha256": "a9f1529e1a7f92b10015d30bdf63ccd5e4a008afd528d3eef1998600a202b616" },
+    "bindings": 25, "plain_text": ["AIRCRAFT_POSITIONS=1","DRIFTERS_ENABLED=1","DUSTRGB_ENABLED=1","EARTHVIEW_ENABLED=manual","FIRMS_CREATE_ONLY=verified","FIRMS_PIPELINE=v2","HISTORY_ENABLED=1","ORBITAL_ENABLED=1","PLASTIC_ENABLED=1","SATELLITES_ENABLED=0","SHIPS_FALLBACK=1","SKYCRAFT_ENABLED=1","SUNFACE_ENABLED=1","WIND_ENABLED=1"],
+    "crons": ["11,41 * * * *","*/15 * * * *","*/5 * * * *","7 * * * *"], "compatibility_date": "2026-10-30",
+    "earth_from_space": "EARTHVIEW_ENABLED=manual; no window variables; five earthview/ objects last modified 2026-11-22 (08:09:07-11:51:30Z): no trial window",
+    "health_all_200_healthy_0.6.25": ["/","/health/runs/usgs","/health/runs/firms","/health/runs/earthview","/health/publication/usgs","/health/publication/firms","/health/archive/usgs","/health/archive/firms","/health/coverage/usgs","/health/coverage/firms","/health/trial/earthview"]
+  },
+  "waited_for_in_flight_forest_run": { "scheduled": "2026-12-15T18:41:37Z", "finished": "2026-12-15T18:43:18Z", "status": "ok", "pending_left": ["28_19","28_20"] },
+  "upload": {
+    "pre_read_at": "2026-12-15T18:44:34.731Z", "pre_sha256": "d54323183ebd49acb1818b2cb68dc31a56e95c6ddc2fc8635303311837e9e24d",
+    "candidate_sha256_checked_before_send": "a9f1529e1a7f92b10015d30bdf63ccd5e4a008afd528d3eef1998600a202b616",
+    "method": "PUT /workers/scripts/mother-earth/content (multipart, main_module worker.js); code only",
+    "put_at": "2026-12-15T18:44:36.881Z", "http": 200, "success": true,
+    "deployment": "fe892650-2a45-4632-a491-463e3202f264 created 2026-12-15T18:44:36.605572Z, 100% version 1da9aeba-32af-4a6d-b069-9ff00e96ba28"
+  },
+  "readback": {
+    "at": "2026-12-15T18:45:04Z",
+    "code": { "bytes": 551905, "sha256": "a9f1529e1a7f92b10015d30bdf63ccd5e4a008afd528d3eef1998600a202b616", "equal": true },
+    "bindings_identical_to_preflight": true, "bindings": 25, "crons_unchanged": true, "compatibility_date": "2026-10-30",
+    "earthview_objects_unchanged": true,
+    "health_all_200_healthy_0.6.26": true,
+    "timeline_catalogue_R1_R4": { "tl-2026-11-R1": 200, "tl-2026-11-R2": 200, "tl-2026-11-R3": 200, "tl-2026-11-R4": 200 }
+  },
+  "first_normal_forest_run": {
+    "read_at": "2026-12-15T19:14:02Z", "scheduled": "2026-12-15T19:11:37Z", "finished": "2026-12-15T19:12:28.873Z", "status": "ok", "records": 6, "bytes": 219393,
+    "this_run": ["28_19:194","28_20:37","28_26:191","28_40:0","28_41:0","28_42:0"],
+    "cells_forest": { "collector_version": "0.6.26", "quantity_new": true, "cells": 559, "pending": 0, "distinct_since": ["2026-12-06","2026-12-07","2026-12-08"], "distinct_versions": ["v20261213","v20261214","v20261215"], "distinct_queried_at": 559, "window_days": 7 },
+    "untouched_cell_example": { "28_23": { "queried_at": "2026-12-15T18:43:02.686Z", "since": "2026-12-08", "version": "v20261215", "count": 104 } },
+    "snapshot_forest": { "collector_version": "0.6.26", "quantity_new": true, "records": 559, "fields": ["cell_id","west","south","east","north","nominal","high","highest","since","queried_at","version"] },
+    "place_21_29_forest": { "state": "ok", "collector_version": "0.6.26", "quantity_new": true, "cell": { "count": 39575, "since": "2026-12-07", "queried_at": "2026-12-14T20:12:16.573Z", "version": "v20261214", "coverage": "partial" } },
+    "forest_daily_rows_after_19:00": 6,
+    "dated_snapshots": { "snapshots/forest/2026-12-15T18-11Z.json": "0.6.25, old wording (not rewritten)", "snapshots/forest/2026-12-15T18-41Z.json": "0.6.25, old wording (not rewritten)", "snapshots/forest/2026-12-15T19-11Z.json": "0.6.26, new wording" },
+    "other_runs_after_deploy": "firms 19:00:40 ok; swpc, co2, drifters, sunface, wind 19:07:58 ok; usgs 19:10:07 ok; ships 19:13:01 degraded (as before the deploy: 17:39 degraded, 18:11 down, 18:30 degraded, 18:42 down — Mac connect timeouts and overlong cloud samples, existing watch item)"
+  }
+}
