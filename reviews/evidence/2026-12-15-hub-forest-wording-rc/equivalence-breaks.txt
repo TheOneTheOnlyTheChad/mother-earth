@@ -1,0 +1,8 @@
+conf-merge: RESULT: FAIL
+drop-pending-since: RESULT: FAIL
+filter-gt: RESULT: FAIL
+no-version-bump: RESULT: PASS — only quantity, collector_version and the User-Agent version differ
+per-run-5: RESULT: FAIL
+queried-at-shared: RESULT: FAIL
+since-6d: RESULT: FAIL
+version-dropped: RESULT: FAIL

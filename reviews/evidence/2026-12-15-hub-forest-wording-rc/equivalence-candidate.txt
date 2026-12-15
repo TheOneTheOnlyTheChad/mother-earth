@@ -1,0 +1,32 @@
+
+== scenario normal: 25 R2 writes (25 forest keys), 30 requests, forest_daily 22 rows, collector_runs 5 rows; same write count true, same request count true
+differing paths by kind: {"/writes/*/json/collector_version":20,"/writes/*/json/quantity":20,"/tables/collector_runs/0/bytes":1,"/tables/collector_runs/1/bytes":1,"/tables/collector_runs/2/bytes":1,"/tables/collector_runs/3/bytes":1,"/tables/collector_runs/4/bytes":1,"/reqs/*/headers/user-agent":30}
+quantity old: ["10 m alert pixels published in the last 7 days per 4° cell, by GFW confidence (nominal | high | highest) — counts of pixels, never hectares or trends; detection date ≠ clearing date"]
+quantity new: ["10 m alert pixels first detected on or after each cell’s stated date, as held in its named dataset version, grouped by confidence; pixel counts, not hectares or trends. First detection is not the date of clearing."]
+collector_version: ["0.6.25 -> 0.6.26"]
+user-agent: ["mother-earth-collector/0.6.25 (open project; github.com/TheOneTheOnlyTheChad) -> mother-earth-collector/0.6.26 (open project; github.com/TheOneTheOnlyTheChad)"]
+collector_runs.bytes rows differing: 5 each by [32] = wording length change 32
+unexpected differences: 0 
+per-cell since/queried_at/version/counts identical in every latest/forest.json: true | last new snapshot cells: {"n":22,"distinct_since":["2026-12-07","2026-12-08","2026-12-15"],"distinct_queried_at":5,"distinct_version":["v20261211","v20261212"]}
+
+== scenario all-pending: 25 R2 writes (25 forest keys), 30 requests, forest_daily 0 rows, collector_runs 5 rows; same write count true, same request count true
+differing paths by kind: {"/writes/*/json/collector_version":20,"/writes/*/json/quantity":20,"/tables/collector_runs/0/bytes":1,"/tables/collector_runs/1/bytes":1,"/tables/collector_runs/2/bytes":1,"/tables/collector_runs/3/bytes":1,"/tables/collector_runs/4/bytes":1,"/reqs/*/headers/user-agent":30}
+quantity old: ["10 m alert pixels published in the last 7 days per 4° cell, by GFW confidence (nominal | high | highest) — counts of pixels, never hectares or trends; detection date ≠ clearing date"]
+quantity new: ["10 m alert pixels first detected on or after each cell’s stated date, as held in its named dataset version, grouped by confidence; pixel counts, not hectares or trends. First detection is not the date of clearing."]
+collector_version: ["0.6.25 -> 0.6.26"]
+user-agent: ["mother-earth-collector/0.6.25 (open project; github.com/TheOneTheOnlyTheChad) -> mother-earth-collector/0.6.26 (open project; github.com/TheOneTheOnlyTheChad)"]
+collector_runs.bytes rows differing: 5 each by [32] = wording length change 32
+unexpected differences: 0 
+per-cell since/queried_at/version/counts identical in every latest/forest.json: true | last new snapshot cells: null
+
+== scenario no-key: 10 R2 writes (10 forest keys), 0 requests, forest_daily 0 rows, collector_runs 5 rows; same write count true, same request count true
+differing paths by kind: {"/writes/*/json/collector_version":10}
+quantity old: []
+quantity new: []
+collector_version: ["0.6.25 -> 0.6.26"]
+user-agent: []
+collector_runs.bytes rows differing: 0 each by [] = wording length change 0
+unexpected differences: 0 
+per-cell since/queried_at/version/counts identical in every latest/forest.json: true | last new snapshot cells: null
+
+RESULT: PASS — only quantity, collector_version and the User-Agent version differ

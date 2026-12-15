@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 15 Dec 2026
 
+## 15 Dec, 20:28 SAST (clock reading) — **Hub 0.6.26 candidate: forest quantity wording** (prepared for GPT; NOT deployed)
+- **Chad (15 Dec):** selected the queued hub forest quantity correction; smallest wording-only candidate for GPT; no deployment. Full text in the packet.
+- **Read back first (20:03:48 SAST):** deployed `d5432318…e24d`, 551,780 B, 0.6.25, active version `52a94772`; = `0235545` and main `a62c0e5a`. Earth from Space: gate `manual`, no window variables, `earthview/` objects unchanged since 22 Nov: **no trial window**. Earth from Space owner: please make no hub change while this candidate is open.
+- **Candidate:** branch `hub-forest-wording-rc`, code commit `297fb410`; `worker.js` 551,905 B `a9f1529e…b616` (0.6.26). Wording only plus release metadata (version, record, eight test version expectations, evprobe rebuild). Fixture equivalence PASS (only quantity, collector_version, User-Agent and the matching run-log byte count differ); 7/7 breaks fail; 34 hub suites identical to main except hub-alignment's candidate line.
+- **Packet:** `reviews/2026-12-15-hub-forest-wording-candidate.md`. **Held for GPT, then Chad's own Approve line.**
+
 ## 15 Dec, 19:03 SAST (clock reading) — **SIGNALS completion programme closed out; C1 carried as blocked** (records only)
 - **Chad (15 Dec):** "Confirm C1 is carried as blocked, with its private protection and all public-release gates unchanged. Proceed with the records-only SIGNALS programme close-out under my approved bounded scope." Full text in the close-out.
 - **C1 public: carried as blocked.** Private preview `504a4ded` (Worker `89de899b`, Cloudflare Access, private R2) and every gate unchanged (D4; XRS on or after 18 Dec; public RC; GPT final public review; Chad's public Approve line). Separate release decision when the gates clear; holds up no other spec.
