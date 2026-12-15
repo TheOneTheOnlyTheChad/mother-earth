@@ -1,0 +1,7 @@
+BREAK applied: no-hash
+measured: signals.html +2102 B, sources.html +2221 B, module 14794 B
+measured: first use 251973 B in 4 requests (module 14794, vv-60m.webp 234252, reasons-vv-60m.png 1762, places.json 1165)
+measured: VH selection 255000 B in 2 requests (vh-60m.webp 253062, reasons-vh-60m.png 1938)
+FAIL 3a tampered VV: failed with the fingerprint reason, nothing shown, "Try again" {"state":"failed","view":"","pics":[],"retries":0,"dis":false,"hid":false,"btxt":"Try again","st":"Couldn’t load the radar comparison (the picture could not be decoded). Nothing is shown. Open the Landsat comparison first.","root":true,"vs":"","vt":"","lo":"","hi":"","pressed":""}
+measured: same-page reopen 237179 B in 3 requests (places.json, vv-60m.webp, reasons-vv-60m.png)
+signals-s1pair-ui: 57 passed, 1 failed

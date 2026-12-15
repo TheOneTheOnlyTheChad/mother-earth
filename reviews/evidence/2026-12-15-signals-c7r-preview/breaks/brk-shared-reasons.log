@@ -1,0 +1,9 @@
+BREAK applied: shared-reasons
+measured: signals.html +2102 B, sources.html +2221 B, module 14807 B
+measured: first use 251986 B in 4 requests (module 14807, vv-60m.webp 234252, reasons-vv-60m.png 1762, places.json 1165)
+FAIL 2g selecting VH: exactly 2 requests (picture, its reasons) ≤ 268,000 B {"n":["vh-60m.webp"],"vhB":253062}
+measured: VH selection 253062 B in 2 requests (vh-60m.webp 253062, reasons-vh-60m.png undefined)
+FAIL 2h VH composed with its own reasons {"w":827,"h":1139,"opaque":940821,"bad":0,"under":1132,"badUnder":79}
+measured: same-page reopen 237179 B in 3 requests (places.json, vv-60m.webp, reasons-vv-60m.png)
+FAIL 11c VH after reopen: 2 requests ≤ 268,000 B {"re2":["vh-60m.webp"],"re2B":253062}
+signals-s1pair-ui: 55 passed, 3 failed

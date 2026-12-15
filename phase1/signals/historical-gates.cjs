@@ -53,6 +53,11 @@
  *                                                  merge 2dd1f03 (first parent 1338ff1, second parent the RC head 70f025a)
  *   (Measured "this tree against 1338ff1"; they fail by construction once C6 adds to signals.html. Frozen on 13 Dec 2026 under the C6
  *    branch preview, as C7 froze C5's 15; assertions and caps unchanged.)
+ *   seismic modes 0-insertions, 0-html, 0-sources   §6 C6 page insertions only, signals.html growth > 0 and ≤ 2,500 B, sources.html growth > 0
+ *                       and ≤ 3,000 B   candidate 12b9297 (served candidate)  base 7f74e26 (the C6 preview's base, the suite's base)
+ *                                                  merge bf914a9 (first parent 7c15571, second parent the RC head 0767ffc)
+ *   (Measured "this tree against 7f74e26"; they fail by construction once the C7 radar panel adds to signals.html and sources.html.
+ *    Frozen on 15 Dec 2026 under the C7 radar branch preview, as earlier previews froze their predecessors' gates; predicates and caps unchanged.)
  *   tooling 2a          tooling merge changed no served file
  *                                                  candidate 6da8322 (approved head)     base manifest = F1 manifest
  *                                                  reviews/evidence/2026-12-08-signals-polish-rc-manifest.json (30138af2…e2b8)  merge 076ca70
@@ -106,6 +111,9 @@ const PAIRS = {
   s2pair: { candidate: '769964d8e6f54eb0f640a9afff7c1174155d101d', base: '1338ff1e139abcaa6012f064d7ec4832daeb1cc9',
     merges: ['2dd1f03450550a9e885352e7645211c0563be88b'], what: '§1 C7 Sentinel-2C comparison (served candidate; base = main at the C7 go, which the suite measured against)',
     chain: [['2dd1f03450550a9e885352e7645211c0563be88b', '1338ff1e139abcaa6012f064d7ec4832daeb1cc9', '70f025a4af63f4ecf2d06921fbd77e61c9629a78']], ancestor: true },
+  seismicmodes: { candidate: '12b9297a484f486ce7d01ab8354c706a2513d5c1', base: '7f74e26804aef1177c0499323222da0a0670818d',
+    merges: ['bf914a9122a17410026fe74e795a82cbe5584553'], what: '§6 C6 Earth\'s normal modes (served candidate; base = the preview\'s base, which the suite measured against)',
+    chain: [['bf914a9122a17410026fe74e795a82cbe5584553', '7c155719f6aee3044830c90d8a32eeb9bcdacc00', '0767ffc55f4c751590d4482a133302a15d2f71c2']], ancestor: true },
   tooling: { candidate: '6da83223c9c96c387680ca2e6b8c12ba9143889a', base: '8aa1d0ad8e8654f7b1d7d011f1dc2c5d583aa2fa',
     merges: ['076ca70df7b4c08eaa1638c9037eabf582fc4215'], what: 'tooling and test repairs (approved head; no served change against the F1 manifest)',
     manifest: 'reviews/evidence/2026-12-08-signals-polish-rc-manifest.json', manifestSha: '30138af27de93347e6ad0f25cbf32df05aa086a23a3531f162b7c8c50e5ce2b8' },
@@ -137,6 +145,9 @@ const FAULTS = {
   'spectraloli-0e-section1': 'the candidate signals.html carries one extra space inside section 1',
   'seismiccompare-15-over': 'the candidate signals.html grows to one byte over the 2,500 B budget',
   'seismiccompare-15b-over': 'the candidate sources.html grows to one byte over the 4,000 B budget',
+  'seismicmodes-0-insertions-other': 'the candidate signals.html also changes a line outside §6 and its loader',
+  'seismicmodes-0-html-over': 'the candidate signals.html grows to one byte over the 2,500 B budget',
+  'seismicmodes-0-sources-over': 'the candidate sources.html grows to one byte over the 3,000 B budget',
   'spectraloli-0d-over': 'the candidate signals.html grows to one byte over the 3,000 B A13 html cap (padding at the end of the page, outside section 1)',
   's2pair-0g-over': 'the candidate signals.html grows to one byte over the 2,500 B budget (padding inside the C7 loader, so only 0g moves)',
   's2pair-0h-other': 'the candidate signals.html also changes a line outside the C7 insertion and the host loader',
@@ -352,7 +363,23 @@ function s2pair(root) {   // as in signals-s2pair-ui at 769964d (0g: signals.htm
     { name: `0h (historical) candidate ${short(P.candidate)} signals.html outside the C7 insertion equals its base ${short(P.base)} (host loader key/SRI aside)`, pass: t === m, info: null }];
 }
 
-const GATES = { activation, overview, radioastro, animals, radio, schumannlt, soundscape, bandplan, swelldir, spectraloli, seismiccompare, s2pair, tooling };
+function seismicmodes(root) {   // as in signals-seismic-modes-ui at 12b9297 (insertions only inside §6 and one loader; growth > 0, ≤ 2,500 B and ≤ 3,000 B)
+  const P = PAIRS.seismicmodes; const a = show(root, P.base, 'signals.html').toString('utf8'); let html = show(root, P.candidate, 'signals.html').toString('utf8');
+  let sc = show(root, P.candidate, 'sources.html'); const sb = show(root, P.base, 'sources.html');
+  if (FAULT === 'seismicmodes-0-insertions-other') html = html.replace('<title>', '<title> ');
+  if (FAULT === 'seismicmodes-0-html-over') { const at = "<script>(()=>{const b=document.getElementById('nm-open')"; if (!html.includes(at)) throw new Error('seismicmodes: C6 loader not found in the candidate');
+    html = html.replace(at, at + ';' + ' '.repeat(2500 - (Buffer.byteLength(html) - Buffer.byteLength(a)))); }   // inside the C6 loader, so only 0-html moves
+  if (FAULT === 'seismicmodes-0-sources-over') sc = Buffer.concat([sc, Buffer.alloc(3000 + 1 - (sc.length - sb.length), 0x20)]);
+  const ins = (() => { let i = 0, j = 0; const out = []; const al = a.split('\n'), bl = html.split('\n');
+    while (i < al.length && j < bl.length) { if (al[i] === bl[j]) { i++; j++; } else { out.push(bl[j]); j++; } }
+    return i === al.length && out.length + al.length === bl.length && out.every(l => /nm-|__sgSeismicModes|^const (drop|f|stop)=|^s\.on|^tm=|^b\.(addEventListener|disabled)|^addEventListener\('pagehide'|^document\.addEventListener\('visibilitychange'|^<\/div>$/.test(l)); })();
+  const g1 = Buffer.byteLength(html) - Buffer.byteLength(a), g2 = sc.length - sb.length;
+  return [{ name: `0-insertions (historical) candidate ${short(P.candidate)} signals.html changes its base ${short(P.base)} only by insertions inside §6 and one loader`, pass: ins, info: null },
+    { name: `0-html (historical) signals.html growth of candidate ${short(P.candidate)} over its base ${short(P.base)} above 0 and within 2500 B (C6 §8)`, pass: g1 > 0 && g1 <= 2500, info: g1 },
+    { name: `0-sources (historical) sources.html growth of candidate ${short(P.candidate)} over its base ${short(P.base)} above 0 and within 3000 B (C6 §8)`, pass: g2 > 0 && g2 <= 3000, info: g2 }];
+}
+
+const GATES = { activation, overview, radioastro, animals, radio, schumannlt, soundscape, bandplan, swelldir, spectraloli, seismiccompare, s2pair, seismicmodes, tooling };
 
 // run(id[, root]) -> [{ name, pass, info }]; a missing commit or a broken pair is one failing result naming the problem
 function run(id, root = DEFAULT_ROOT) {

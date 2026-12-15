@@ -164,6 +164,9 @@ addEventListener('pagehide',()=>{stop('when you left');g++;clear();busy=false;b.
     <div id="s2"><div class="sg-load"><button type="button" id="s2-open" disabled>Compare with Sentinel-2C</button>
       <p class="sg-status" id="s2-status" role="status" aria-live="polite">Open the Landsat comparison first. The same morning seen by ESA’s Sentinel-2C about 14 minutes later; nothing is fetched until you ask.</p></div>
     <div class="sg-view" id="s2-view" hidden></div></div></div>
+    <div id="s1"><div class="sg-load"><button type="button" id="s1-open" disabled>Compare with Sentinel-1A radar</button>
+      <p class="sg-status" id="s1-status" role="status" aria-live="polite">Open the Landsat comparison first. The same place seen by radar about 33 hours later; nothing is fetched until you ask.</p></div>
+    <div class="sg-view" id="s1-view" hidden></div></div>
     <p class="dim">Credit: Landsat 9 Collection 2 Level-2 image courtesy of the U.S. Geological Survey (dataset DOI 10.5066/P9OGBGM6). Pictures, readouts and tables by Mother Earth; no USGS endorsement implied. <a href="sources.html#signals-em">Sources &amp; Details</a></p>
   </section>
 
@@ -786,6 +789,19 @@ b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgS2pair)
 b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-s2pair.js?v=202612131100';s.integrity='sha384-vizby+vfMmCbQ644LPnxbVTnFEB/ZIWF09u7gd8vv41kP4eyjY97Oc58syiB4gpx';
 tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgS2pair)return f(k,'its code is not usable');g++;window.__sgS2pair.open(t0)};
+s.onerror=()=>f(k,'its code could not be fetched or did not match its fingerprint');document.body.appendChild(s)});
+addEventListener('pagehide',()=>{if(!s)return;g++;drop();sync(null)})})();</script>
+<script>(()=>{const b=document.getElementById('s1-open'),st=document.getElementById('s1-status');let g=0,s=null,tm=0,bad='';
+const T={idle:'Open the Landsat comparison first.',loading:'Waiting for Landsat…',failed:'Landsat couldn’t load; the comparison needs it.'};
+const sync=d=>{if(window.__sgS1pair||s)return;const k=d&&!d.released?d.state:'idle';b.disabled=k!=='ready';
+st.textContent=k==='ready'?(bad||'Not loaded. Nothing is fetched until you ask (four files, about 0.25 MB; VH only when you choose it).'):(d&&d.released?'Released; open again to reload. ':'')+(T[k]||T.idle)};
+document.addEventListener('sg:landsat',e=>sync(e.detail));
+const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
+const f=(k,w)=>{if(k!==g)return;g++;drop();b.textContent='Try again';bad='Couldn’t load the radar comparison ('+w+'). Nothing is shown.';sync(window.__sgLandsatState&&window.__sgLandsatState.snapshot)};
+b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgS1pair){window.__sgS1pair.open(t0);return}if(s)return;const k=++g;bad='';
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-s1pair.js?v=202612151501';s.integrity='sha384-E+ZV07zJa7tEBkmqX3qdneypNpuorWT+5y+uH2Zi6PHn0xQ1x6LKkJFOPkmaeBpw';
+tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));
+s.onload=()=>{if(k!==g)return;drop();if(!window.__sgS1pair)return f(k,'its code is not usable');g++;window.__sgS1pair.open(t0)};
 s.onerror=()=>f(k,'its code could not be fetched or did not match its fingerprint');document.body.appendChild(s)});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();sync(null)})})();</script>
 <script>(()=>{const b=document.getElementById('si-open'),st=document.getElementById('si-status'),L=b.textContent;let g=0,s=null,tm=0;

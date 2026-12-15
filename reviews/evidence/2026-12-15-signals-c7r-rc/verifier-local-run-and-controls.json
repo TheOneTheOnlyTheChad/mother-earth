@@ -1,0 +1,86 @@
+{
+ "normal": {
+  "manifest_ok": true,
+  "checked": 199,
+  "ok": 199,
+  "bad": []
+ },
+ "tamper signals-s1pair.js": {
+  "manifest_ok": true,
+  "checked": 199,
+  "ok": 198,
+  "bad": [
+   "signals-s1pair.js"
+  ]
+ },
+ "tamper assets/signals/s1pair/vv-60m.webp": {
+  "manifest_ok": true,
+  "checked": 199,
+  "ok": 198,
+  "bad": [
+   "assets/signals/s1pair/vv-60m.webp"
+  ]
+ },
+ "tamper assets/signals/s1pair/vh-60m.webp": {
+  "manifest_ok": true,
+  "checked": 199,
+  "ok": 198,
+  "bad": [
+   "assets/signals/s1pair/vh-60m.webp"
+  ]
+ },
+ "tamper assets/signals/s1pair/reasons-vv-60m.png": {
+  "manifest_ok": true,
+  "checked": 199,
+  "ok": 198,
+  "bad": [
+   "assets/signals/s1pair/reasons-vv-60m.png"
+  ]
+ },
+ "tamper assets/signals/s1pair/reasons-vh-60m.png": {
+  "manifest_ok": true,
+  "checked": 199,
+  "ok": 198,
+  "bad": [
+   "assets/signals/s1pair/reasons-vh-60m.png"
+  ]
+ },
+ "tamper assets/signals/s1pair/places.json": {
+  "manifest_ok": true,
+  "checked": 199,
+  "ok": 198,
+  "bad": [
+   "assets/signals/s1pair/places.json"
+  ]
+ },
+ "tamper assets/signals/s1pair/SOURCE.json": {
+  "manifest_ok": true,
+  "checked": 199,
+  "ok": 198,
+  "bad": [
+   "assets/signals/s1pair/SOURCE.json"
+  ]
+ },
+ "tamper signals.html": {
+  "manifest_ok": true,
+  "checked": 199,
+  "ok": 198,
+  "bad": [
+   "signals.html"
+  ]
+ },
+ "tamper sources.html": {
+  "manifest_ok": true,
+  "checked": 199,
+  "ok": 198,
+  "bad": [
+   "sources.html"
+  ]
+ },
+ "tamper reviews/evidence/2026-12-15-signals-c7r-rc-manifest.json": {
+  "manifest_ok": false,
+  "checked": 199,
+  "ok": 199,
+  "bad": []
+ }
+}

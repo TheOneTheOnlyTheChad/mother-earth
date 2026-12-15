@@ -1,0 +1,7 @@
+BREAK applied: no-final-deadline
+measured: signals.html +2102 B, sources.html +2221 B, module 14770 B
+measured: first use 251949 B in 4 requests (module 14770, vv-60m.webp 234252, reasons-vv-60m.png 1762, places.json 1165)
+measured: VH selection 255000 B in 2 requests (vh-60m.webp 253062, reasons-vh-60m.png 1938)
+FAIL 9b deadline crossed after the panel is built (before the reveal): failed, nothing revealed {"state":"ready","view":"vv","pics":["vv"],"retries":0,"dis":true,"hid":true,"btxt":"Compare with Sentinel-1A radar","st":"Loaded: Sentinel-1A radar, VV first; choose VH to load it. Values at the same eight places.","root":false,"vs":"Showing VV.","vt":"VV, co-polarised: sent and received with vertical polarisation. Grey scale for VV only: black −23.72 dB to white +1.98 dB; about 0.5 % of cells li
+measured: same-page reopen 237179 B in 3 requests (places.json, vv-60m.webp, reasons-vv-60m.png)
+signals-s1pair-ui: 58 passed, 1 failed

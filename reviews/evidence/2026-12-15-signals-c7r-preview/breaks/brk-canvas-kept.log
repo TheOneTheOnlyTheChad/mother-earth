@@ -1,0 +1,8 @@
+BREAK applied: canvas-kept
+measured: signals.html +2102 B, sources.html +2221 B, module 14781 B
+measured: first use 251960 B in 4 requests (module 14781, vv-60m.webp 234252, reasons-vv-60m.png 1762, places.json 1165)
+measured: VH selection 255000 B in 2 requests (vh-60m.webp 253062, reasons-vh-60m.png 1938)
+measured: same-page reopen 237179 B in 3 requests (places.json, vv-60m.webp, reasons-vv-60m.png)
+FAIL 12a after three swaps: one live composed canvas, two live panel canvases (picture, mark) {"composed":4,"panel":2}
+FAIL 12b after release: no live composed or panel canvas {"composed":3,"panel":0}
+signals-s1pair-ui: 56 passed, 2 failed

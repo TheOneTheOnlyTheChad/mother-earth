@@ -1,0 +1,1049 @@
+{
+ "area_conservation": {
+  "max_covered_minus_cell_area_m2": 2.2737367544323206e-12,
+  "vv_vh_covered_area_identical": true
+ },
+ "corner_transform_straight_edge_max_deviation_m": 1.160922048089394e-05,
+ "defer_triggers": [],
+ "display_ranges_proposed_dB": {
+  "VH": [
+   -45.07,
+   -7.06
+  ],
+  "VV": [
+   -23.72,
+   1.98
+  ]
+ },
+ "env": {
+  "gdal": "3.10.3",
+  "numpy": "2.2.6",
+  "pillow": "12.3.0",
+  "pyproj": "3.7.1",
+  "python": "3.13.18",
+  "rasterio": "1.4.4",
+  "scikit-image": "0.25.2",
+  "scipy": "1.15.3"
+ },
+ "fixtures": {
+  "a1": true,
+  "r1_rule": true
+ },
+ "fixtures_a1": {
+  "all_valid_zero_mean": {
+   "dB": null,
+   "excluded": true,
+   "f": 0.6666666666666666,
+   "linear_mean": 0.0,
+   "pass": true,
+   "reason": "noise-corrected mean <= 0",
+   "uncovered_m2": 0.0,
+   "want": "excluded, noise-corrected mean <= 0 (f = 0.667)",
+   "zero_share": 1.0
+  },
+  "cap_guard_controls": {
+   "both_fit": [],
+   "both_over": [
+    "\u00a78.7 T view over the 240,000 B cap at q80 (Chad decides)",
+    "\u00a78.7 T reasons PNG 9,000 B over the 8,000 B cap (Chad decides)"
+   ],
+   "pass": true,
+   "view_fits_reasons_over": [
+    "\u00a78.7 T reasons PNG 9,000 B over the 8,000 B cap (Chad decides)"
+   ],
+   "view_over_reasons_fit": [
+    "\u00a78.7 T view over the 240,000 B cap at q80 (Chad decides)"
+   ]
+  },
+  "classify": {
+   "codes": [
+    0,
+    4,
+    5,
+    3,
+    2,
+    1,
+    4
+   ],
+   "negatives": 1,
+   "pass": true,
+   "want": [
+    0,
+    4,
+    5,
+    3,
+    2,
+    1,
+    4
+   ]
+  },
+  "equal_positive_and_zero": {
+   "a1": {
+    "dB": -40.0,
+    "excluded": false,
+    "f": 1.0,
+    "linear_mean": 0.00010000000000000002,
+    "reason": null,
+    "uncovered_m2": 0.0,
+    "zero_share": 0.5
+   },
+   "a1_minus_r1_dB": -3.0102999566398125,
+   "pass": true,
+   "r1": {
+    "dB": -36.98970004336019,
+    "excluded": false,
+    "f": 0.5,
+    "reason": null,
+    "uncovered_m2": 0.0
+   },
+   "want_a1_dB": -40.0,
+   "want_r1_dB": -36.98970004336019
+  },
+  "half_valid_small_positive_kept": {
+   "dB": -42.552725051033065,
+   "excluded": false,
+   "f": 0.5,
+   "linear_mean": 5.555555555555556e-05,
+   "pass": true,
+   "reason": null,
+   "uncovered_m2": 0.0,
+   "want_dB": -42.552725051033065,
+   "zero_share": 0.9444444444444444
+  },
+  "two_positives_zero_and_shadow_kept": {
+   "dB": -36.55504310554929,
+   "excluded": false,
+   "f": 0.5277777777777778,
+   "linear_mean": 0.00022105263157894738,
+   "pass": true,
+   "reason": null,
+   "uncovered_m2": 0.0,
+   "want_dB": -36.55504310554929,
+   "want_f": 0.5277777777777778,
+   "zero_share": 0.21052631578947367
+  },
+  "unequal_positive_and_zero": {
+   "dB": -35.74031267727719,
+   "excluded": false,
+   "f": 1.0,
+   "linear_mean": 0.0002666666666666667,
+   "pass": true,
+   "reason": null,
+   "uncovered_m2": 0.0,
+   "want_dB": -35.74031267727719,
+   "zero_share": 0.3333333333333333
+  },
+  "zero_area_does_not_win_a_reason_tie": {
+   "dB": null,
+   "excluded": true,
+   "f": 0.36111111111111116,
+   "linear_mean": 0.007692307692307693,
+   "pass": true,
+   "reason": "no data",
+   "uncovered_m2": 0.0,
+   "want": "excluded (f = 0.361), no data",
+   "zero_share": 0.23076923076923073
+  },
+  "zero_is_not_an_exclusion_reason": {
+   "dB": null,
+   "excluded": true,
+   "f": 0.27777777777777785,
+   "linear_mean": 0.0,
+   "pass": true,
+   "reason": "radar shadow",
+   "uncovered_m2": 0.0,
+   "want": "excluded (f = 0.278), radar shadow",
+   "zero_share": 1.0
+  }
+ },
+ "fixtures_r1_rule": {
+  "axis_aligned_known_overlaps": {
+   "got_m2": [
+    [
+     1800.0,
+     600.0
+    ],
+    [
+     900.0,
+     300.0
+    ]
+   ],
+   "pass": true,
+   "want_m2": [
+    [
+     1800.0,
+     600.0
+    ],
+    [
+     900.0,
+     300.0
+    ]
+   ]
+  },
+  "exactly_half_valid_is_kept": {
+   "dB": 0.0,
+   "excluded": false,
+   "f": 0.5,
+   "pass": true,
+   "reason": null,
+   "uncovered_m2": 0.0,
+   "want": "kept (f = 0.5)"
+  },
+  "partly_uncovered": {
+   "dB": null,
+   "excluded": true,
+   "f": 0.4722222222222222,
+   "pass": true,
+   "reason": "not covered",
+   "uncovered_m2": 1800.0,
+   "want": "excluded, not covered (1,800 m2)"
+  },
+  "rotated_diamond_quarters": {
+   "got_m2": [
+    [
+     450.0,
+     450.0
+    ],
+    [
+     450.0,
+     450.0
+    ]
+   ],
+   "pass": true,
+   "quad_area": 1800.0,
+   "want_each_m2": 450.0
+  },
+  "tie_goes_to_order": {
+   "dB": null,
+   "excluded": true,
+   "f": 0.27777777777777785,
+   "pass": true,
+   "reason": "radar shadow",
+   "uncovered_m2": 0.0,
+   "want": "radar shadow (tie with not a number)"
+  },
+  "tie_goes_to_order_exact_binary": {
+   "dB": null,
+   "excluded": true,
+   "f": 0.3333333333333333,
+   "pass": true,
+   "reason": "radar shadow",
+   "uncovered_m2": 0.0,
+   "want": "radar shadow (exact tie with not a number, listed after it)"
+  },
+  "valid_largest_but_below_half": {
+   "dB": null,
+   "excluded": true,
+   "f": 0.4166666666666667,
+   "pass": true,
+   "reason": "no data",
+   "uncovered_m2": 0.0,
+   "want": "excluded, no data"
+  }
+ },
+ "holds": [
+  "\u00a78.7 VH view over the 240,000 B cap at q80 (Chad decides)"
+ ],
+ "info": [],
+ "info_mask1_beyond_polygon_plus_one_cell": {
+  "S34E018": 0,
+  "S35E018": 0
+ },
+ "landsat_grid": {
+  "cell": 30.0,
+  "crop_x0": 250035.0,
+  "crop_y0_epsg32634": -3739305.0,
+  "crop_y0_epsg32734": 6260695.0,
+  "epsg": 32634
+ },
+ "mask_values": {
+  "S34E018": [
+   1,
+   2
+  ],
+  "S35E018": [
+   1,
+   2
+  ]
+ },
+ "negative_values_mask1": {
+  "S34E018_VH": 0,
+  "S34E018_VV": 0,
+  "S35E018_VH": 0,
+  "S35E018_VV": 0
+ },
+ "result": "HOLD",
+ "s8_1_files": {
+  "journal_verified": 14,
+  "note": "sizes, ETag/MD5 and metadata byte identity verified at acquisition (receipt 2026-12-15) and by --verify"
+ },
+ "s8_1_headers": {
+  "S34E018_ANGLE": {
+   "area_or_point": "Area",
+   "dtype": "uint8",
+   "epsg": 4326,
+   "nodata": 255.0,
+   "ok": true,
+   "size": [
+    5000,
+    5000
+   ],
+   "transform": [
+    0.0002,
+    0.0,
+    18.0,
+    0.0,
+    -0.0002,
+    -33.0
+   ]
+  },
+  "S34E018_MASK": {
+   "area_or_point": "Area",
+   "dtype": "uint8",
+   "epsg": 4326,
+   "nodata": 0.0,
+   "ok": true,
+   "size": [
+    5000,
+    5000
+   ],
+   "transform": [
+    0.0002,
+    0.0,
+    18.0,
+    0.0,
+    -0.0002,
+    -33.0
+   ]
+  },
+  "S34E018_VH": {
+   "area_or_point": "Area",
+   "dtype": "float32",
+   "epsg": 4326,
+   "nodata": null,
+   "ok": true,
+   "size": [
+    5000,
+    5000
+   ],
+   "transform": [
+    0.0002,
+    0.0,
+    18.0,
+    0.0,
+    -0.0002,
+    -33.0
+   ]
+  },
+  "S34E018_VV": {
+   "area_or_point": "Area",
+   "dtype": "float32",
+   "epsg": 4326,
+   "nodata": null,
+   "ok": true,
+   "size": [
+    5000,
+    5000
+   ],
+   "transform": [
+    0.0002,
+    0.0,
+    18.0,
+    0.0,
+    -0.0002,
+    -33.0
+   ]
+  },
+  "S35E018_ANGLE": {
+   "area_or_point": "Area",
+   "dtype": "uint8",
+   "epsg": 4326,
+   "nodata": 255.0,
+   "ok": true,
+   "size": [
+    5000,
+    5000
+   ],
+   "transform": [
+    0.0002,
+    0.0,
+    18.0,
+    0.0,
+    -0.0002,
+    -34.0
+   ]
+  },
+  "S35E018_MASK": {
+   "area_or_point": "Area",
+   "dtype": "uint8",
+   "epsg": 4326,
+   "nodata": 0.0,
+   "ok": true,
+   "size": [
+    5000,
+    5000
+   ],
+   "transform": [
+    0.0002,
+    0.0,
+    18.0,
+    0.0,
+    -0.0002,
+    -34.0
+   ]
+  },
+  "S35E018_VH": {
+   "area_or_point": "Area",
+   "dtype": "float32",
+   "epsg": 4326,
+   "nodata": null,
+   "ok": true,
+   "size": [
+    5000,
+    5000
+   ],
+   "transform": [
+    0.0002,
+    0.0,
+    18.0,
+    0.0,
+    -0.0002,
+    -34.0
+   ]
+  },
+  "S35E018_VV": {
+   "area_or_point": "Area",
+   "dtype": "float32",
+   "epsg": 4326,
+   "nodata": null,
+   "ok": true,
+   "size": [
+    5000,
+    5000
+   ],
+   "transform": [
+    0.0002,
+    0.0,
+    18.0,
+    0.0,
+    -0.0002,
+    -34.0
+   ]
+  }
+ },
+ "s8_2_valid_share": {
+  "VH": {
+   "by_reason": {
+    "no data": 0,
+    "noise-corrected mean <= 0": 79,
+    "not a number": 0,
+    "not covered": 0,
+    "radar shadow": 1053
+   },
+   "excluded": 1132,
+   "excluded_pct": 0.1207,
+   "shown": 936893,
+   "trigger": false,
+   "uncovered_area_in_population_m2": 1.2861710274592042e-07
+  },
+  "VV": {
+   "by_reason": {
+    "no data": 0,
+    "noise-corrected mean <= 0": 0,
+    "not a number": 0,
+    "not covered": 0,
+    "radar shadow": 1053
+   },
+   "excluded": 1053,
+   "excluded_pct": 0.1123,
+   "shown": 936972,
+   "trigger": false,
+   "uncovered_area_in_population_m2": 1.3460294212563895e-07
+  },
+  "a1_vs_r1": {
+   "VH": {
+    "a1_minus_r1_dB": {
+     "cells_changed_by_more_than_0_01_dB": 194314,
+     "cells_changed_by_more_than_1_dB": 60418,
+     "cells_changed_by_more_than_3_dB": 108,
+     "max": 0.0,
+     "median": 0.0,
+     "min": -3.0102836561334243,
+     "p1": -2.348040116050144
+    },
+    "cells_shown_in_both": 921308,
+    "newly_excluded_vs_r1": 0,
+    "newly_shown_vs_r1": 15585,
+    "shown_cells_with_zero_area": 213941,
+    "shown_cells_zero_share_ge_0_5": 15580
+   },
+   "VV": {
+    "a1_minus_r1_dB": {
+     "cells_changed_by_more_than_0_01_dB": 70,
+     "cells_changed_by_more_than_1_dB": 6,
+     "cells_changed_by_more_than_3_dB": 0,
+     "max": 0.0,
+     "median": 0.0,
+     "min": -1.654678079390223,
+     "p1": 0.0
+    },
+    "cells_shown_in_both": 936972,
+    "newly_excluded_vs_r1": 0,
+    "newly_shown_vs_r1": 0,
+    "shown_cells_with_zero_area": 72,
+    "shown_cells_zero_share_ge_0_5": 0
+   }
+  },
+  "population": 938025,
+  "r1_frozen_rule_reference": {
+   "VH": {
+    "by_reason": {
+     "no data": 0,
+     "non-positive": 15662,
+     "not a number": 0,
+     "not covered": 0,
+     "radar shadow": 1055
+    },
+    "excluded": 16717
+   },
+   "VV": {
+    "by_reason": {
+     "no data": 0,
+     "non-positive": 0,
+     "not a number": 0,
+     "not covered": 0,
+     "radar shadow": 1053
+    },
+    "excluded": 1053
+   },
+   "vv_vh_difference_cells": 15664
+  },
+  "threshold_rule": "excluded / 938,025 > 0.05 (>= 46,902 cells)",
+  "union_excluded": 1132,
+  "valid_fraction_distribution": {
+   "VH": {
+    "0.5_le_f_lt_1": 913,
+    "f_eq_1": 936059,
+    "f_lt_0.5": 1053
+   },
+   "VV": {
+    "0.5_le_f_lt_1": 913,
+    "f_eq_1": 936059,
+    "f_lt_0.5": 1053
+   }
+  },
+  "vh_only": 79,
+  "vh_only_by_surface": {
+   "land": 0,
+   "neither (mixed or cloudy)": 0,
+   "vh_only_by_reason": {
+    "no data": 0,
+    "noise-corrected mean <= 0": 79,
+    "not a number": 0,
+    "not covered": 0,
+    "radar shadow": 0
+   },
+   "water": 79
+  },
+  "vv_only": 0,
+  "vv_vh_difference_cells": 79,
+  "vv_vh_difference_pct": 0.0084
+ },
+ "s8_3_seam": {
+  "VH": {
+   "control_median_of_medians": 1.5444598197937012,
+   "control_medians_n": 200,
+   "control_p99": 3.7220716094970703,
+   "control_range": [
+    1.1419343948364258,
+    3.87984561920166
+   ],
+   "pass_number": true,
+   "seam_columns_both_valid": 2682,
+   "seam_median_abs_ddB": 1.2853813171386719
+  },
+  "VV": {
+   "control_median_of_medians": 1.0931921005249023,
+   "control_medians_n": 200,
+   "control_p99": 1.3238248300552369,
+   "control_range": [
+    0.9239506721496582,
+    1.3576123714447021
+   ],
+   "pass_number": true,
+   "seam_columns_both_valid": 2682,
+   "seam_median_abs_ddB": 1.2367491722106934
+  },
+  "a1_domain": "individual positive source samples (log domain); zero samples are valid for linear averaging but have no dB",
+  "a1_zero_samples_left_out_of_seam_and_control_pairs": {
+   "VH": 31143,
+   "VV": 14
+  },
+  "display_inspection": "r1 renders passed Claude's and GPT's looks; the A1 renders need the same look",
+  "edge_check": {
+   "S34E018_bottom_lat": -34.0,
+   "S35E018_top_lat": -34.0,
+   "pass": true
+  },
+  "inspection_band_rows": [
+   366,
+   486
+  ],
+  "seam_target_rows": [
+   437.1479771275073,
+   416.7760086350143
+  ]
+ },
+ "s8_4_registration": {
+  "cells_30m_total": 3759952,
+  "defer_trigger_m": 60,
+  "method": "C7 science r2 run_windows/summarise unchanged: 256x256 windows with >=70% usable; Hann-windowed phase correlation, peak ratio >=2, lags within +/-3 cells; subpixel by skimage upsample 20; >=4 confident windows within 0.5 cell of their median. Usable = Landsat QA clear land (no fill, water, cloud, shadow, snow, cirrus, dilated cloud, B5 saturation or terrain occlusion) AND VV not excluded on the 30 m grid, eroded 4 cells (120 m). Excluded/fill cells are set to the image median before filtering; the 120 m erosion keeps them out of every usable cell's 5x5 filter footprint.",
+  "moving": "Sentinel-1A VV dB on the Landsat 30 m crop grid (\u00a75.3 rules; Sobel of 3x3 mean)",
+  "reference": "Landsat 9 SR_B5 reflectance (Sobel of 3x3 mean)",
+  "sign_fixture": {
+   "cases": {
+    "moving_content_2px_east": {
+     "correction_east_px": -2.0,
+     "correction_north_px": -0.0,
+     "dx": -2.0,
+     "dy": 0.0
+    },
+    "moving_content_2px_south": {
+     "correction_east_px": 0.0,
+     "correction_north_px": 2.0,
+     "dx": 0.0,
+     "dy": -2.0
+    }
+   },
+   "pass": true
+  },
+  "summary": {
+   "confident": 13,
+   "consistent_within_tol": 12,
+   "correction_east_m": -7.5,
+   "correction_north_m": -7.5,
+   "dx_range_confident": [
+    -0.85,
+    0.0
+   ],
+   "dy_range_confident": [
+    -0.1,
+    0.6
+   ],
+   "inferred_displacement_east_m": 7.5,
+   "inferred_displacement_north_m": 7.5,
+   "median_dx_cells": -0.25,
+   "median_dy_cells": 0.25,
+   "median_offset_length_m": 10.606601717798213,
+   "peak_ratio_range_confident": [
+    2.042,
+    2.775
+   ],
+   "result": "measured",
+   "windows": 20
+  },
+  "tolerance_cells": 0.5,
+  "usable_30m_cells": 1618538,
+  "vv_excluded_30m_cells": 4369,
+  "windows": [
+   {
+    "c0": 512,
+    "dx": -0.4,
+    "dy": 0.35,
+    "in_lag": true,
+    "peak_ratio": 2.514,
+    "r0": 0,
+    "usable": 0.891
+   },
+   {
+    "c0": 768,
+    "dx": -0.15,
+    "dy": 0.3,
+    "in_lag": true,
+    "peak_ratio": 2.302,
+    "r0": 0,
+    "usable": 0.927
+   },
+   {
+    "c0": 1024,
+    "dx": -0.35,
+    "dy": 0.05,
+    "in_lag": true,
+    "peak_ratio": 2.364,
+    "r0": 0,
+    "usable": 0.935
+   },
+   {
+    "c0": 1280,
+    "dx": -0.25,
+    "dy": 0.0,
+    "in_lag": true,
+    "peak_ratio": 2.357,
+    "r0": 0,
+    "usable": 0.909
+   },
+   {
+    "c0": 768,
+    "dx": -0.4,
+    "dy": 0.3,
+    "in_lag": true,
+    "peak_ratio": 2.142,
+    "r0": 256,
+    "usable": 0.972
+   },
+   {
+    "c0": 1024,
+    "dx": -0.2,
+    "dy": 0.15,
+    "in_lag": true,
+    "peak_ratio": 1.902,
+    "r0": 256,
+    "usable": 0.973
+   },
+   {
+    "c0": 1280,
+    "dx": -0.25,
+    "dy": 0.05,
+    "in_lag": true,
+    "peak_ratio": 2.439,
+    "r0": 256,
+    "usable": 0.897
+   },
+   {
+    "c0": 256,
+    "dx": -0.45,
+    "dy": -0.2,
+    "in_lag": true,
+    "peak_ratio": 1.266,
+    "r0": 512,
+    "usable": 0.749
+   },
+   {
+    "c0": 512,
+    "dx": -0.3,
+    "dy": 0.25,
+    "in_lag": true,
+    "peak_ratio": 2.09,
+    "r0": 512,
+    "usable": 0.969
+   },
+   {
+    "c0": 768,
+    "dx": -0.85,
+    "dy": 0.45,
+    "in_lag": true,
+    "peak_ratio": 2.064,
+    "r0": 512,
+    "usable": 0.963
+   },
+   {
+    "c0": 1024,
+    "dx": -0.55,
+    "dy": 0.6,
+    "in_lag": true,
+    "peak_ratio": 2.092,
+    "r0": 512,
+    "usable": 0.987
+   },
+   {
+    "c0": 1280,
+    "dx": 0.0,
+    "dy": 0.15,
+    "in_lag": true,
+    "peak_ratio": 2.042,
+    "r0": 512,
+    "usable": 0.894
+   },
+   {
+    "c0": 256,
+    "dx": -18.1,
+    "dy": -5.2,
+    "in_lag": false,
+    "peak_ratio": 1.018,
+    "r0": 768,
+    "usable": 0.913
+   },
+   {
+    "c0": 512,
+    "dx": -0.2,
+    "dy": 0.4,
+    "in_lag": true,
+    "peak_ratio": 1.716,
+    "r0": 768,
+    "usable": 0.976
+   },
+   {
+    "c0": 768,
+    "dx": -0.15,
+    "dy": 0.1,
+    "in_lag": true,
+    "peak_ratio": 2.507,
+    "r0": 768,
+    "usable": 0.968
+   },
+   {
+    "c0": 1024,
+    "dx": 0.95,
+    "dy": 4.05,
+    "in_lag": false,
+    "peak_ratio": 1.175,
+    "r0": 768,
+    "usable": 0.981
+   },
+   {
+    "c0": 1280,
+    "dx": -0.1,
+    "dy": -0.1,
+    "in_lag": true,
+    "peak_ratio": 2.335,
+    "r0": 768,
+    "usable": 0.917
+   },
+   {
+    "c0": 256,
+    "dx": -0.25,
+    "dy": 0.4,
+    "in_lag": true,
+    "peak_ratio": 2.775,
+    "r0": 1024,
+    "usable": 0.941
+   },
+   {
+    "c0": 256,
+    "dx": -0.3,
+    "dy": 0.3,
+    "in_lag": true,
+    "peak_ratio": 1.454,
+    "r0": 1280,
+    "usable": 0.732
+   },
+   {
+    "c0": 256,
+    "dx": -0.85,
+    "dy": 0.15,
+    "in_lag": true,
+    "peak_ratio": 1.995,
+    "r0": 1536,
+    "usable": 0.841
+   }
+  ]
+ },
+ "s8_5_value_ranges": {
+  "VH": {
+   "cells": 936893,
+   "clip_share_high": 0.0050027057518841535,
+   "clip_share_low": 0.0050037731096293815,
+   "land": {
+    "cells": 432632,
+    "median_dB": -15.696857331300409,
+    "p0_5_dB": -24.435028108643586,
+    "p99_5_dB": -5.107877665136082
+   },
+   "median_dB": -24.85484827498913,
+   "p0_5_dB": -45.07157202982653,
+   "p99_5_dB": -7.059393407955988,
+   "proposed_display_range_dB": [
+    -45.07,
+    -7.06
+   ],
+   "water": {
+    "cells": 476153,
+    "median_dB": -32.469533713500375,
+    "p0_5_dB": -47.25039322474804,
+    "p99_5_dB": -22.26758284519884
+   }
+  },
+  "VV": {
+   "cells": 936972,
+   "clip_share_high": 0.004991611275470345,
+   "clip_share_low": 0.004989476739966616,
+   "land": {
+    "cells": 432632,
+    "median_dB": -9.771630618268437,
+    "p0_5_dB": -16.159100053124618,
+    "p99_5_dB": 4.146606522031587
+   },
+   "median_dB": -13.691218549537064,
+   "p0_5_dB": -23.717438993062782,
+   "p99_5_dB": 1.9754860952551994,
+   "proposed_display_range_dB": [
+    -23.72,
+    1.98
+   ],
+   "water": {
+    "cells": 476232,
+    "median_dB": -17.379840577088448,
+    "p0_5_dB": -24.884131821025786,
+    "p99_5_dB": -10.087989716526797
+   }
+  },
+  "land_60m_cells": 433668,
+  "land_water_rule": "a 60 m cell is land (water) when all 9 Landsat 30 m cells it overlaps are QA clear land (clear water); mixed or cloudy cells are in neither; styling only",
+  "r1_ranges_history_dB": {
+   "VH": [
+    -40.71,
+    -7.01
+   ],
+   "VV": [
+    -23.72,
+    1.98
+   ]
+  },
+  "water_60m_cells": 476232
+ },
+ "s8_6_local_incidence": {
+  "cells_below_15_deg": 10659,
+  "histogram_5deg": {
+   "0-5": 692,
+   "10-15": 7186,
+   "15-20": 15825,
+   "20-25": 29531,
+   "25-30": 51094,
+   "30-35": 102986,
+   "35-40": 318669,
+   "40-45": 6592063,
+   "45-50": 803135,
+   "5-10": 2781,
+   "50-55": 167120,
+   "55-60": 69345,
+   "60-65": 37838,
+   "65-70": 24244,
+   "70-75": 14621,
+   "75-80": 8544,
+   "80-85": 3530,
+   "85-90": 362,
+   "90-95": 15
+  },
+  "min_max_deg": [
+   0.0,
+   95.0
+  ],
+  "percentiles_deg": {
+   "1": 27.0,
+   "25": 42.0,
+   "5": 38.0,
+   "50": 43.0,
+   "75": 44.0,
+   "95": 48.0,
+   "99": 60.0
+  },
+  "population": "source cells (0.0002 deg) with centre inside the crop, valid in VV, ANGLE != 255; information only, never a mask",
+  "share_below_15_deg": 0.001292065464650209,
+  "source_cells": 8249582
+ },
+ "s8_7_sizes": {
+  "VH": {
+   "first_quality_within_cap": null,
+   "reasons_png_bytes": 1938,
+   "reasons_within_cap": true,
+   "webp_bytes": {
+    "q80": 253062,
+    "q85": 302548,
+    "q89": 355064
+   }
+  },
+  "VV": {
+   "first_quality_within_cap": "q80",
+   "reasons_png_bytes": 1762,
+   "reasons_within_cap": true,
+   "webp_bytes": {
+    "q80": 234252,
+    "q85": 287958,
+    "q89": 330392
+   }
+  },
+  "cap_reasons_B": 8000,
+  "cap_view_B": 240000,
+  "encoder": {
+   "format": "RGBA WebP, grey, excluded alpha 0 and RGB 0, alpha_quality 100, method 6",
+   "pillow": "12.3.0"
+  }
+ },
+ "source_cell_codes_in_windows": {
+  "S34E018": {
+   "VH": {
+    "no data": 0,
+    "not a number": 0,
+    "positive": 3266664,
+    "radar shadow": 4278,
+    "zero (noise-corrected)": 17798
+   },
+   "VV": {
+    "no data": 0,
+    "not a number": 0,
+    "positive": 3284369,
+    "radar shadow": 4278,
+    "zero (noise-corrected)": 93
+   }
+  },
+  "S35E018": {
+   "VH": {
+    "no data": 0,
+    "not a number": 0,
+    "positive": 5066203,
+    "radar shadow": 5341,
+    "zero (noise-corrected)": 363356
+   },
+   "VV": {
+    "no data": 0,
+    "not a number": 0,
+    "positive": 5429559,
+    "radar shadow": 5341,
+    "zero (noise-corrected)": 0
+   }
+  }
+ },
+ "windows": {
+  "assessment_5_1_crop_windows": {
+   "S34E018": {
+    "cols": [
+     1407,
+     4179
+    ],
+    "rows": [
+     3821,
+     5000
+    ]
+   },
+   "S35E018": {
+    "cols": [
+     1407,
+     4179
+    ],
+    "rows": [
+     0,
+     1952
+    ]
+   }
+  },
+  "note": "windows here cover the whole 827 x 1139 target grid plus two source cells, so they contain the \u00a75.1 crop windows",
+  "source_windows_half_open": {
+   "S34E018": {
+    "cols": [
+     1404,
+     4184
+    ],
+    "rows": [
+     3817,
+     5000
+    ]
+   },
+   "S35E018": {
+    "cols": [
+     1404,
+     4184
+    ],
+    "rows": [
+     0,
+     1955
+    ]
+   }
+  },
+  "target_grid_lonlat_bounds": [
+   18.281277466729215,
+   -34.39042566828298,
+   18.836275392570894,
+   -33.76397151807288
+  ]
+ }
+}

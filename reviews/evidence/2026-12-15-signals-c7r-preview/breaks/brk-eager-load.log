@@ -1,0 +1,9 @@
+BREAK applied: eager-load
+measured: signals.html +2102 B, sources.html +2221 B, module 14855 B
+FAIL 2b first use: exactly 4 requests (module, VV, its reasons, table); no VH ["places.json","vv-60m.webp","places.json","vv-60m.webp","reasons-vv-60m.png"]
+FAIL 2c first use ≤ 275,000 B 487451
+measured: first use 487451 B in 6 requests (module 14855, vv-60m.webp 468504, reasons-vv-60m.png 1762, places.json 2330)
+measured: VH selection 255000 B in 2 requests (vh-60m.webp 253062, reasons-vh-60m.png 1938)
+FAIL 7b the late module fetches nothing and shows nothing {"state":"ready","view":"vv","pics":["vv"],"retries":0,"dis":true,"hid":true,"btxt":"Try again","st":"Loaded: Sentinel-1A radar, VV first; choose VH to load it. Values at the same eight places.","root":false,"vs":"Showing VV.","vt":"VV, co-polarised: sent and received with vertical polarisation. Grey scale for VV only: black −23.72 dB to white +1.98 dB; about 0.5 % of cells lie below and 0.5 % abo
+measured: same-page reopen 237179 B in 3 requests (places.json, vv-60m.webp, reasons-vv-60m.png)
+signals-s1pair-ui: 55 passed, 3 failed
