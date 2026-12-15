@@ -1,0 +1,8 @@
+{
+ "where": "foreground Chrome (Claude in Chrome extension, Chad's browser), live site https://theonetheonlythechad.github.io/mother-earth/, tab visibilityState 'visible'",
+ "pins_checked_first_utc": "2026-12-15T15:30:34.815Z",
+ "live_manifest": {"path": "reviews/evidence/2026-12-15-signals-c7r-rc-manifest.json", "status": 200, "bytes": 32862, "sha256_equals_pin": true, "pin": "8e3d8f2894a36be68a2b1be21834acf06406e84944c29a9d2ee2876c0d3873f7"},
+ "live_verifier": {"path": "reviews/evidence/2026-12-15-signals-c7r-rc-live-verify.js", "status": 200, "bytes": 24986, "sha256_equals_pin": true, "pin": "bc821c1369a86ca2a4a43bc3a5ffda74cbd0e392f03e6fa1757e68e4e05b7175"},
+ "verifier_run": {"source": "the fetched live verifier text, after its hash matched the pin, evaluated unchanged", "candidate": "b6835f35f066fd9cd654dd9daea67bec7b38916a", "manifest_ok": true, "manifest_error": null, "checked": 199, "ok": 199, "bad": [], "started_utc": "2026-12-15T15:30:39.087Z", "ended_utc": "2026-12-15T15:32:12.860Z"},
+ "note": "One run. The first tool call that started it timed out at 45 s on the tool side while the verifier kept running in the page; its report was read from the page when it completed. No retry was combined into this result."
+}

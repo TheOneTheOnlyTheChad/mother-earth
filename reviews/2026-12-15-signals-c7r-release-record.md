@@ -1,6 +1,6 @@
 # SIGNALS C7 radar release record: §1 Sentinel-1A radar beside the Landsat views
 
-15 December 2026 · Claude · **PREPARED, NOT RELEASED.** Procedure and rollback are filled in; the approval, merge and live sections stay pending. Production needs Chad's own "Approve: …" line naming the exact candidate.
+15 December 2026 · Claude · **RELEASED AND VERIFIED LIVE.** Merge `99db054c`, Pages #1440 success; the pinned verifier ran unchanged in foreground Chrome: **manifest_ok true, 199/199**, empty bad list. GPT's final RC review (PASS) filed unchanged. **GPT's post-merge check pending; cleanup and handover held until it passes.**
 
 ## 1. Candidate and reviews
 | | |
@@ -38,10 +38,46 @@
 - Revert the merge commit with `git revert -m 1 <merge>` on a branch, review the revert's served diff (must equal the inverse of §1's 7 added and 2 changed paths), and release it only on Chad's Approve line; then confirm the C6 manifest and verifier pass again (192/192).
 
 ## 3. Approval
-Pending.
+Chad, 15 Dec 2026, verbatim: "Approve: release SIGNALS C7 radar served candidate `b6835f35f066fd9cd654dd9daea67bec7b38916a`, including REGISTER, by merging `signals-c7r-rc` at `b786c8db0f4c7fba7ac1b3636f53fdbaf5708219` with `--no-ff`, after confirming main remains `3b0b531d`. Read and file GPT’s final review unchanged. Deploy Pages, check both live pins, run the unchanged verifier in foreground Chrome requiring `manifest_ok: true` and 199/199, then complete the focused live checks. Return for GPT’s post-merge review before cleanup and handover. C1 stays protected; Unified Workspace stays paused."
+
+GPT's final RC review, read before the merge and filed unchanged:
+- `reviews/2026-12-15-signals-c7r-final-rc-review-gpt.md`, 6,687 B, sha256 `55fa645bb31ba77c045749bb0ad2139c7164545b6660888a65a1af02c1d6d37b`, **PASS**;
+- evidence zip, 961,907 B, `c5f86c5fa7fb36cbbdb9029575842154fb3dcd83c13a1ac771d18abc749bd3bf`.
 
 ## 4. Merge and deployment
-Pending.
+- **Heads rechecked at 15:28:08 UTC** with `git ls-remote`: main `3b0b531dc7a39b425926ce5badec4750e2b173ce` (expected), `signals-c7r-rc` `b786c8db0f4c7fba7ac1b3636f53fdbaf5708219` (approved), `signals-c7r-build` `b6835f35f066fd9cd654dd9daea67bec7b38916a` (candidate).
+- **Merge `99db054c4dc866264ea7fe92756d146de25e4e49`** (`--no-ff`; parents `3b0b531d` and `b786c8db`).
+  - Its tree equals the RC head tree.
+  - Every served path equals the candidate; after the candidate only REGISTER and records differ.
+  - Pushed at 15:28:20 UTC.
+- **GitHub Pages:** run #1440 (id 49576282447), 15:28:21–15:29:46 UTC; build, report-build-status and deploy all succeeded.
 
-## 5. Live verification
-Pending.
+## 5. Live verification (foreground Chrome, Claude in Chrome, the live site; tab visible)
+- **Both live pins first** (15:30:34 UTC):
+  - manifest HTTP 200, 32,862 B, sha256 equal to `8e3d8f28…73f7`;
+  - verifier HTTP 200, 24,986 B, sha256 equal to `bc821c13…7175`.
+- **Pinned verifier.** The fetched verifier was evaluated unchanged, after its hash matched, from 15:30:39 to 15:32:13 UTC: **manifest_ok true, 199/199, bad list empty**, candidate `b6835f35`.
+  - One run only. The tool call that started it timed out at 45 s on the tool side while the verifier kept running in the page; its report was read from the page when it completed.
+  - Evidence: `reviews/evidence/2026-12-15-signals-c7r-release/live-verifier-summary.json`.
+- **Focused live checks** (fresh page `signals.html?live-check=c7r#em`):
+
+| Check | Result |
+|---|---|
+| Before Landsat | radar button disabled; "Open the Landsat comparison first…"; no radar request |
+| §1 Landsat first open | unchanged: `signals-landsat.js` plus the same four data files |
+| After Landsat ready | radar and Sentinel-2C buttons enabled; still no radar request |
+| Radar first use | **4 requests**: module, `places.json`, `vv-60m.webp`, `reasons-vv-60m.png`. Payload 251,988 B (module 14,809 decoded, 6,540 B encoded over the wire); VV, scale −23.72…+1.98 dB; no VH request |
+| Choosing VH | **2 requests** (`vh-60m.webp` 253,062 B, `reasons-vh-60m.png` 1,938 B); scale −45.07…−7.06 dB; buttons' pressed state follows |
+| Back and forth between cached views | 0 requests |
+| Readouts | Cape Town CBD cell [293, 191]: VV −6.75 dB, VH −8.65 dB. False Bay centre [700, 555]: VV −20.06 dB, VH −36.62 dB, VH zero-valued share 27 % |
+| Wording | all eleven checked phrases present: time, how radar sees, A1 qualification, offset, credit, DEM credit, separate scales |
+| Sentinel-2C panel | opens as before: 4 requests on natural |
+| Release and reopen | after `pagehide`: radar idle and hidden, "Released…". Reopen: **3 requests** (`places.json`, VV, VV reasons; module not refetched), 237,179 B payload, VV first, two live panel canvases |
+| Sources | `sources.html#signals-em-s1` present with the credit, citation, DEM credit, liability and no-endorsement lines |
+| Console | no errors matching the radar module |
+
+Screenshot: `reviews/evidence/2026-12-15-signals-c7r-release/live-radar-vh-cbd-chrome.jpg`.
+
+**In force from now:** the C7 radar manifest `8e3d8f28…73f7` and verifier `bc821c13…7175` replace C6's.
+
+**Not covered:** phones, Safari, VoiceOver and slow networks; the `pagehide` release was synthetic, not a real back-forward cache.
