@@ -1,16 +1,18 @@
 """Unified Workspace — serve the tree with the proof layout FORCED ON, so the existing page suites (which open the page without
 ?uw=proof) run against the regrouped layout unchanged. Only the page's proof-gate condition is rewritten in the response; every
-other byte is served as committed. Pages: moon.html (Stage 2.b), animals.html (Stage 2.c), when they carry the gate.
+other byte is served as committed. Pages: moon.html (Stage 2.b), animals.html (Stage 2.c), the Earth page on both routes / and
+/index.html (Stage 2.d), when they carry the gate.
 Usage: python3 forced-proof-server.py PORT   (from the repo root)
 Fault for the harness check: UW_SERVER_FAULT=hostless answers 404 for /uw-*.js, so the proof host cannot load; a forced-proof
 run (UW_EXPECT=proof) must then FAIL, never pass as a released-layout run."""
 import http.server, sys, functools, os, io
 GATE = "if(!/(^|&)uw=proof(&|$)/.test(location.search.slice(1)))return;"
-PAGES = ('/moon.html', '/animals.html')
+PAGES = ('/moon.html', '/animals.html', '/index.html')
 FAULT = os.environ.get('UW_SERVER_FAULT', '')
 class H(http.server.SimpleHTTPRequestHandler):
     def send_head(self):
         path = self.path.split('?')[0]
+        if path == '/': path = '/index.html'   # the Earth page's root route (Stage 2.d)
         if FAULT == 'hostless' and path.startswith('/uw-') and path.endswith('.js'):
             self.send_error(404); return None
         if path in PAGES:

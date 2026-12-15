@@ -1,0 +1,12 @@
+/* Mother Earth · Unified Workspace — Stage 2.d internal proof styles (loaded only with ?uw=proof). Only the host's own nodes are styled. */
+.uwe-banner{margin:6px 0;padding:6px 8px;font-size:11.5px;line-height:1.35;color:var(--fg);border:1px dashed var(--accent);background:rgba(120,160,220,.07)}
+.uwe-banner a{color:inherit}
+.uwe-rowst{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:0 0 6px 30px;font-size:11.5px;line-height:1.35;color:var(--dim)}
+.uwe-st{flex:1 1 150px;min-width:0}
+.uwe-go{min-height:32px;padding:0 10px;font:inherit;font-size:11.5px;color:var(--fg);background:transparent;border:1px solid var(--line-strong);cursor:pointer}
+.uwe-go:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.uwe-readings{margin-top:4px}
+.uwe-read{margin-left:0}
+.uwe-rname{flex:0 0 auto;color:var(--fg);min-width:6em}
+.uwe-cardst{margin:2px 0 4px;font-size:11.5px;line-height:1.35;color:var(--dim)}
+@media (max-width:720px){.uwe-go{min-height:44px}}

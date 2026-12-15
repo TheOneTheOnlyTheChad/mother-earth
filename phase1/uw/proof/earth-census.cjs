@@ -25,6 +25,7 @@ const URLQ = MODE === 'proof' ? '?uw=proof' : '';
     await ctx.route('**/cdn.jsdelivr.net/npm/satellite.js**', r => r.fulfill({ status: 200, contentType: 'application/javascript', body: SATJS, headers: { 'Access-Control-Allow-Origin': '*' } }));
     await ctx.route('**/gibs.earthdata.nasa.gov/**', r => r.abort());
     await ctx.route(HUB + '/**', hubRoute({ fail }));
+    if (process.env.FAULT) await require('./earth-faults.cjs').route(ctx, BASE, process.env.FAULT, path.join(__dirname, '..', '..', '..'));
     const p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message.slice(0, 200)));
     await p.goto(BASE + PATHN + URLQ);
     const t0 = Date.now(); while (Date.now() - t0 < 30000) { const ok = await p.evaluate(() => window.ME && ME.layers && ['usgs', 'seaice'].every(k => { const e = document.getElementById('s-' + k); return e && !/loading/.test(e.textContent); })).catch(() => false); if (ok) break; await sleep(250); }

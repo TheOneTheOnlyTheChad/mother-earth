@@ -1,0 +1,3 @@
+06:15 drawn-from-switch | earth-proof [BREAK=drawn-from-switch]: 61 passed, 6 failed BREAK CAUGHT: drawn-from-switch 
+06:16 stale-line | earth-proof [BREAK=stale-line]: 67 passed, 0 failed BREAK MISSED: stale-line 
+06:18 invented-switch | earth-proof [BREAK=invented-switch]: 57 passed, 10 failed BREAK CAUGHT: invented-switch 

@@ -62,5 +62,17 @@
   "sri": true,
   "refs": 1,
   "page": "animals.html"
+ },
+ "uw-earth.js": {
+  "key": "202612150631",
+  "sri": true,
+  "refs": 1,
+  "page": "index.html"
+ },
+ "uw-earth.css": {
+  "key": "202612150612",
+  "sri": true,
+  "refs": 1,
+  "page": "index.html"
  }
 }

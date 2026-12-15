@@ -15,24 +15,32 @@
 //    at load; one with them fails at once. A released document closed before DOMContentLoaded is unconfirmed and fails at exit.
 //  - The summary line lists confirmed / failed / unconfirmed documents. A failed proof host can never pass as a released-layout run,
 //    and a mixed run (one page confirmed, another hostless) fails.
+// Rev 3 (Stage 2.d, 15 Dec 2026): the Earth page joins, on BOTH routes — `/` (any path ending in "/") and `/index.html` — with its own
+//    host (window.__uwEarth, uw-earth.js/.css). Each document is checked for ITS page's host only (a Moon document needs __uwMoon, an
+//    Earth document __uwEarth). UW_EXPECT_PAGES=earth[,moon,animals] requires at least one confirmed document of each named page, so a
+//    run that never opened its target page cannot pass as "no host page was opened". UW_FORCE_PROOF=1 now also rewrites the gate in a
+//    page body that a suite serves itself (route.fulfill with the page's text), because many Earth suites read index.html from disk.
 // Suites are not edited for this; the adapter's mode() applies the same rule inside the adapted suites.
 'use strict';
 const EXPECT = process.env.UW_EXPECT || '';
 if (EXPECT) {
-  const HOSTRE = /\/(moon|animals)\.html(\?|#|$)/, HOSTFILE = /\/uw-(moon|animals)\.js(\?|$)/;
+  const HOSTFILE = /\/uw-(moon|animals|earth)\.js(\?|$)/, PAGE_OF = u => { try { const p = new URL(u).pathname; return /\/moon\.html$/.test(p) ? 'moon' : /\/animals\.html$/.test(p) ? 'animals' : /\/(index\.html)?$/.test(p) ? 'earth' : ''; } catch (e) { return ''; } };
+  const WANT = (process.env.UW_EXPECT_PAGES || '').split(',').map(x => x.trim()).filter(Boolean);
   const pw = require('playwright'); const docs = new Map(); let seq = 0, confirmed = 0;
   const ALLOW_UNLOADED = process.env.UW_EXPECT_UNLOADED_OK === '1';
   const bad = (url, why) => { console.log(`FAIL  UW_EXPECT=${EXPECT}: ${why} on ${url} — the run is not the requested layout`); process.exit(3); };
-  const INIT = `(() => { if (!/\\/(moon|animals)\\.html(\\?|#|$)/.test(location.pathname + location.search + location.hash)) return;
-    const id = Math.random().toString(36).slice(2) + Date.now().toString(36), r = (k, v) => { try { window.__uwExpectReport({ id, k, href: location.href, v }); } catch (e) {} };
-    const look = () => ({ has: !!(window.__uwMoon || window.__uwAnimals),
-      files: !!document.querySelector('script[src*="uw-moon.js"],script[src*="uw-animals.js"],link[href*="uw-moon.css"],link[href*="uw-animals.css"]') });
+  const INIT = `(() => { if (location.protocol !== 'http:' && location.protocol !== 'https:') return; const p = location.pathname;
+    const kind = /\\/moon\\.html$/.test(p) ? 'moon' : /\\/animals\\.html$/.test(p) ? 'animals' : /\\/(index\\.html)?$/.test(p) ? 'earth' : ''; if (!kind) return;
+    const G = { moon: '__uwMoon', animals: '__uwAnimals', earth: '__uwEarth' }[kind];
+    const id = Math.random().toString(36).slice(2) + Date.now().toString(36), r = (k, v) => { try { window.__uwExpectReport({ id, k, kind, href: location.href, v }); } catch (e) {} };
+    const look = () => ({ has: !!window[G],
+      files: !!document.querySelector('script[src*="uw-' + kind + '.js"],link[href*="uw-' + kind + '.css"]') });
     r('start'); addEventListener('DOMContentLoaded', () => r('dcl', look())); addEventListener('load', () => r('load', look())); })();`;
   const onReport = (source, m) => { const page = source.page;
-    if (m.k === 'start') { docs.set(m.id, { page, href: m.href, state: 'started', n: ++seq }); return; }
-    const d = docs.get(m.id) || { page, href: m.href, n: ++seq }; docs.set(m.id, d);
+    if (m.k === 'start') { docs.set(m.id, { page, kind: m.kind, href: m.href, state: 'started', n: ++seq }); return; }
+    const d = docs.get(m.id) || { page, kind: m.kind, href: m.href, n: ++seq }; docs.set(m.id, d);
     if (m.k === 'dcl') { // the gate inserts the host's tags synchronously, so by DOMContentLoaded they are there or never will be
-      if (EXPECT === 'proof') { if (!m.v.files) { d.state = 'hostless'; bad(m.href, 'parsed WITHOUT the proof host files (gate did not fire)'); } else d.state = 'gated'; }
+      if (EXPECT === 'proof') { if (!m.v.files) { d.state = 'hostless'; bad(m.href, 'parsed WITHOUT this page’s own proof host files (gate did not fire, or another page’s host loaded)'); } else d.state = 'gated'; }
       else { if (m.v.has || m.v.files) { d.state = 'present'; bad(m.href, 'parsed WITH the proof host files'); } else if (d.state !== 'confirmed') { d.state = 'confirmed'; confirmed++; } }
       return; }
     if (EXPECT === 'released' && d.state === 'confirmed') { if (m.v.has || m.v.files) { d.state = 'present'; bad(m.href, 'loaded WITH the proof host (or its files)'); } return; }
@@ -44,21 +52,31 @@ if (EXPECT) {
   // by forced-proof-server.py: the page response is fetched unchanged and only its gate condition is rewritten. Registered when the
   // context is created, so a suite's own routes (registered later) still take precedence over it.
   const GATE = "if(!/(^|&)uw=proof(&|$)/.test(location.search.slice(1)))return;";
+  // a suite's own route handler that answers a host page with its text: rewrite the gate there too (exactly one gate, else untouched)
+  const forceBody = (url, o) => { if (!o || !PAGE_OF(url)) return o; const raw = o.body; const t = typeof raw === 'string' ? raw : Buffer.isBuffer(raw) ? raw.toString('utf8') : null;
+    if (t === null || t.split(GATE).length !== 2) return o; return { ...o, body: t.replace(GATE, 'if(false)return;') }; };
+  const wrapHandler = h => typeof h !== 'function' ? h : (route, req) => { if (!route.__uwForced) { route.__uwForced = true; const f = route.fulfill.bind(route); route.fulfill = o => f(forceBody(route.request().url(), o)); } return h(route, req); };
+  const wrapRoute = t => { if (!t || t.__uwRouteWrapped) return; t.__uwRouteWrapped = true; const o = t.route.bind(t); t.route = (url, h, opt) => o(url, wrapHandler(h), opt); };
   const prep = async ctx => { if (ctx.__uwExpect) return ctx; ctx.__uwExpect = true;
     await ctx.exposeBinding('__uwExpectReport', onReport); await ctx.addInitScript(INIT);
     ctx.on('response', onResponse); ctx.on('requestfailed', onFailed);
-    if (process.env.UW_FORCE_PROOF === '1') await ctx.route(/\/(moon|animals)\.html(\?[^#]*)?(#.*)?$/, async r => { const res = await r.fetch(); let body = await res.text();
+    if (process.env.UW_FORCE_PROOF === '1') { wrapRoute(ctx); ctx.on('page', wrapRoute); }
+    if (process.env.UW_FORCE_PROOF === '1') await ctx.route(u => !!PAGE_OF(u.href), async r => { const res = await r.fetch(); let body = await res.text();
       if (body.split(GATE).length - 1 === 1) body = body.replace(GATE, 'if(false)return;'); await r.fulfill({ response: res, body }); });
     return ctx; };
   const wrapBrowser = br => { const nc = br.newContext.bind(br), np = br.newPage.bind(br);
     br.newContext = async (...a) => prep(await nc(...a));
     // browser.newPage() makes its own context: prepare it before the page is used (the page is still about:blank here)
-    br.newPage = async (...a) => { const p = await np(...a); await prep(p.context()); return p; }; return br; };
+    br.newPage = async (...a) => { const p = await np(...a); await prep(p.context()); if (process.env.UW_FORCE_PROOF === '1') wrapRoute(p); return p; }; return br; };
   for (const t of ['chromium', 'firefox', 'webkit']) { const bt = pw[t]; if (!bt) continue; const l = bt.launch.bind(bt); bt.launch = async (...a) => wrapBrowser(await l(...a)); }
   process.on('exit', code => { const all = [...docs.values()], unconf = all.filter(d => d.state === 'started' || d.state === 'gated');
-    const line = `UW_EXPECT=${EXPECT}: ${all.length} host-page document(s): ${confirmed} confirmed ${EXPECT}, ${all.filter(d => d.state === 'hostless' || d.state === 'present').length} failed, ${unconf.length} not confirmed (closed or navigated before the check)`;
+    const per = ['earth', 'moon', 'animals'].map(k => [k, all.filter(d => d.kind === k && d.state === 'confirmed').length]).filter(x => x[1]).map(x => x.join(' ')).join(', ');
+    const line = `UW_EXPECT=${EXPECT}: ${all.length} host-page document(s): ${confirmed} confirmed ${EXPECT}${per ? ' (' + per + ')' : ''}, ${all.filter(d => d.state === 'hostless' || d.state === 'present').length} failed, ${unconf.length} not confirmed (closed or navigated before the check)`;
     if (code !== 0) { console.log(line); return; }
     if (unconf.length && !ALLOW_UNLOADED) { console.log(`FAIL  ${line} — unconfirmed: ${unconf.slice(0, 5).map(d => d.href).join(' ; ')}`); process.exitCode = 3; return; }
+    const conf = k => all.filter(d => d.state === 'confirmed' && d.kind === k).length;
+    const missing = WANT.filter(k => conf(k) === 0);
+    if (missing.length) { console.log(`FAIL  ${line} — no confirmed document of the target page(s) ${missing.join(', ')} (UW_EXPECT_PAGES)`); process.exitCode = 3; return; }
     if (!all.length) { console.log(`${line} (no host page was opened)`); return; }
     console.log(line + (unconf.length ? ' (UW_EXPECT_UNLOADED_OK=1: declared by the run as carrying no assertions)' : '')); });
 }

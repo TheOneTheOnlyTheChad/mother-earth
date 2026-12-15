@@ -1,0 +1,27 @@
+OK  all-good [proof] exit 0 (want 0) — UW_EXPECT=proof: 2 host-page document(s): 2 confirmed proof (moon 2), 0 failed, 0 not confirmed (closed or navigated before the check)
+OK  all-hostless [proof] exit 3 (want 3) — FAIL  UW_EXPECT=proof: proof host file answered 404 on http://127.0.0.1:8911/uw-moon.js?missing — the run is not the requested layout
+OK  mixed-good-hostless [proof] exit 3 (want 3) — FAIL  UW_EXPECT=proof: proof host file answered 404 on http://127.0.0.1:8911/uw-moon.js?missing — the run is not the requested layout
+OK  mixed-hostless-good [proof] exit 3 (want 3) — FAIL  UW_EXPECT=proof: proof host file answered 404 on http://127.0.0.1:8911/uw-moon.js?missing — the run is not the requested layout
+OK  mixed-good-broken [proof] exit 3 (want 3) — FAIL  UW_EXPECT=proof: loaded WITHOUT the proof host on http://127.0.0.1:8911/moon.html?broken — the run is not the requested layout
+OK  quick-close-hostless [proof] exit 3 (want 3) — FAIL  UW_EXPECT=proof: proof host file answered 404 on http://127.0.0.1:8911/uw-moon.js?missing — the run is not the requested layout
+OK  quick-close-slowhost [proof] exit 3 (want 3) — FAIL  UW_EXPECT=proof: 2 host-page document(s): 1 confirmed proof (moon 1), 0 failed, 1 not confirmed (closed or navigated before the check) — unconfirmed: http://127.0.0.1:8911/moon.html?
+OK  navigate-away-slowhost [proof] exit 3 (want 3) — FAIL  UW_EXPECT=proof: 2 host-page document(s): 1 confirmed proof (moon 1), 0 failed, 1 not confirmed (closed or navigated before the check) — unconfirmed: http://127.0.0.1:8911/moon.html?
+OK  declared-unloaded-ok [proof UW_EXPECT_UNLOADED_OK=1] exit 0 (want 0) — UW_EXPECT=proof: 2 host-page document(s): 1 confirmed proof (moon 1), 0 failed, 1 not confirmed (closed or navigated before the check) (UW_EXPECT_UNLOADED_OK=1: declared by the run as carryi
+OK  released-plain [released] exit 0 (want 0) — UW_EXPECT=released: 2 host-page document(s): 2 confirmed released (moon 2), 0 failed, 0 not confirmed (closed or navigated before the check)
+OK  released-mixed [released] exit 3 (want 3) — FAIL  UW_EXPECT=released: parsed WITH the proof host files on http://127.0.0.1:8911/moon.html?good — the run is not the requested layout
+OK  released-quick-close-host [released] exit 3 (want 3) — FAIL  UW_EXPECT=released: parsed WITH the proof host files on http://127.0.0.1:8911/moon.html?slow — the run is not the requested layout
+OK  earth-root-good [proof] exit 0 (want 0) — UW_EXPECT=proof: 1 host-page document(s): 1 confirmed proof (earth 1), 0 failed, 0 not confirmed (closed or navigated before the check)
+OK  earth-index-good [proof] exit 0 (want 0) — UW_EXPECT=proof: 1 host-page document(s): 1 confirmed proof (earth 1), 0 failed, 0 not confirmed (closed or navigated before the check)
+OK  earth-both-routes-good [proof UW_EXPECT_PAGES=earth] exit 0 (want 0) — UW_EXPECT=proof: 2 host-page document(s): 2 confirmed proof (earth 2), 0 failed, 0 not confirmed (closed or navigated before the check)
+OK  earth-root-hostless [proof] exit 3 (want 3) — FAIL  UW_EXPECT=proof: proof host file answered 404 on http://127.0.0.1:8911/uw-earth.js?missing — the run is not the requested layout
+OK  earth-index-hostless [proof] exit 3 (want 3) — FAIL  UW_EXPECT=proof: proof host file answered 404 on http://127.0.0.1:8911/uw-earth.js?missing — the run is not the requested layout
+OK  earth-mixed-root-good-index-hostless [proof] exit 3 (want 3) — FAIL  UW_EXPECT=proof: proof host file answered 404 on http://127.0.0.1:8911/uw-earth.js?missing — the run is not the requested layout
+OK  earth-mixed-index-good-root-broken [proof] exit 3 (want 3) — FAIL  UW_EXPECT=proof: loaded WITHOUT the proof host on http://127.0.0.1:8911/?broken — the run is not the requested layout
+OK  earth-quick-close-slowhost [proof] exit 3 (want 3) — FAIL  UW_EXPECT=proof: 2 host-page document(s): 1 confirmed proof (earth 1), 0 failed, 1 not confirmed (closed or navigated before the check) — unconfirmed: http://127.0.0.1:8911/index.htm
+OK  earth-wrong-host [proof] exit 3 (want 3) — FAIL  UW_EXPECT=proof: parsed WITHOUT the proof host files (gate did not fire) on http://127.0.0.1:8911/?wronghost — the run is not the requested layout
+OK  earth-and-moon-good [proof UW_EXPECT_PAGES=earth,moon] exit 0 (want 0) — UW_EXPECT=proof: 2 host-page document(s): 2 confirmed proof (earth 1, moon 1), 0 failed, 0 not confirmed (closed or navigated before the check)
+OK  moon-only [proof UW_EXPECT_PAGES=earth] exit 3 (want 3) — FAIL  UW_EXPECT=proof: 1 host-page document(s): 1 confirmed proof (moon 1), 0 failed, 0 not confirmed (closed or navigated before the check) — no confirmed document of the target page(s) e
+OK  earth-released-plain-both [released UW_EXPECT_PAGES=earth] exit 0 (want 0) — UW_EXPECT=released: 2 host-page document(s): 2 confirmed released (earth 2), 0 failed, 0 not confirmed (closed or navigated before the check)
+OK  earth-released-host-on-root [released] exit 3 (want 3) — FAIL  UW_EXPECT=released: parsed WITH the proof host files on http://127.0.0.1:8911/?good — the run is not the requested layout
+OK  force-suite-fulfil [proof UW_FORCE_PROOF=1] exit 0 (want 0) — UW_EXPECT=proof: 1 host-page document(s): 1 confirmed proof (earth 1), 0 failed, 0 not confirmed (closed or navigated before the check)
+OK  suite-fulfil-unforced [proof] exit 3 (want 3) — FAIL  UW_EXPECT=proof: parsed WITHOUT the proof host files (gate did not fire) on http://127.0.0.1:8911/index.html?x — the run is not the requested layout
