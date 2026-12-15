@@ -1,0 +1,23 @@
+REPORT 360x640: everything on, Readings open: 24.6 % of the disc (target 8 %; disclosures kept readable)
+REPORT 360x780: everything on, Readings open: 11.9 % of the disc (target 8 %; disclosures kept readable)
+
+AFTER (branch) — share of the globe disc covered by overlays
+  360x640 load                   0 %   {"imgdate":"130×38","key-btn":"148×44"}
+  360x640 everything on       24.6 %   {"imgdate":"130×38","key-btn":"148×44","persist:ps-plastic":"168×40","persist:ps-night":"237×23","persist:ps-orb":"330×23"}
+  360x640 everything on, sheet down     0 %   {"imgdate":"130×38","key-btn":"148×44","persist:ps-plastic":"168×40","persist:ps-night":"237×23","persist:ps-orb":"330×23"}
+  360x780 load                   0 %   {"imgdate":"130×38","key-btn":"148×44"}
+  360x780 everything on       11.9 %   {"imgdate":"130×38","key-btn":"148×44","persist:ps-plastic":"168×40","persist:ps-night":"237×23","persist:ps-orb":"330×23"}
+  360x780 everything on, sheet down     0 %   {"imgdate":"130×38","key-btn":"148×44","persist:ps-plastic":"168×40","persist:ps-night":"237×23","persist:ps-orb":"330×23"}
+  390x844 load                   0 %   {"imgdate":"130×38","key-btn":"148×44"}
+  390x844 everything on        7.2 %   {"imgdate":"130×38","key-btn":"148×44","persist:ps-plastic":"168×40","persist:ps-night":"237×23","persist:ps-orb":"330×23"}
+  390x844 everything on, sheet down     0 %   {"imgdate":"130×38","key-btn":"148×44","persist:ps-plastic":"168×40","persist:ps-night":"237×23","persist:ps-orb":"330×23"}
+  430x932 load                   0 %   {"imgdate":"130×38","key-btn":"148×44"}
+  430x932 everything on        3.5 %   {"imgdate":"130×38","key-btn":"148×44","persist:ps-plastic":"168×40","persist:ps-night":"237×23","persist:ps-orb":"330×23"}
+  430x932 everything on, sheet down     0 %   {"imgdate":"130×38","key-btn":"148×44","persist:ps-plastic":"168×40","persist:ps-night":"237×23","persist:ps-orb":"330×23"}
+  780x360 everything on          0 %   {}
+  844x390 everything on          0 %   {}
+  932x430 everything on          0 %   {}
+  1280x860 everything on       8.3 %   {"legend":"330×191","imgdate":"324×74"}
+
+131 passed, 0 failed
+UW_EXPECT=released: 9 host-page document(s): 9 confirmed released (earth 9), 0 failed, 0 not confirmed (closed or navigated before the check)

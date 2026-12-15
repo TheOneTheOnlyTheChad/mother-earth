@@ -1,0 +1,18 @@
+#!/bin/bash
+# Stage 2.d Earth suites under expected mode rev 3. Usage: eb.sh MODE OUTDIR   (MODE released|proof)
+M=$1; R=$2; mkdir -p $R; : > $R/summary.txt; cd ${TREE:-/home/claude/an-wt}
+export NODE_PATH=/opt/npm-tools/node_modules:/home/claude/spike/node_modules UW_EXPECT=$M UW_EXPECT_PAGES=earth NODE_OPTIONS="--require ${PRE:-/home/claude/an-wt/phase1/uw/proof/expect-mode.cjs}"
+[ $M = proof ] && export UW_FORCE_PROOF=1
+pkill -f "http.server 8899"; pkill -f "forced-proof-server.py 8899"; pkill -f "serve-core-on.py"; sleep 1
+(python3 -m http.server 8899 --bind 127.0.0.1 >/dev/null 2>&1 &); sleep 1
+cl(){ grep -v -e '^\[agent-proxy\]' -e '^- ' -e '^If a host' -e '^Allowed domains' -e '^Use the Read'; }
+run(){ tag=$1; shift; t0=$(date +%s); timeout 900 "$@" 2>&1 | cl > $R/$tag.log; rc=${PIPESTATUS[0]}; echo "$(TZ=Africa/Johannesburg date +%H:%M) $tag exit $rc ($(( $(date +%s)-t0 ))s) | $( (grep -m1 '^FAIL  UW' $R/$tag.log; grep -iE 'passed|failed' $R/$tag.log | tail -1; grep -E '^UW_EXPECT' $R/$tag.log | tail -1) | tr '\n' ' ' | cut -c1-300)" >> $R/summary.txt; }
+S="${SUITES:-bare-earth-ui layer-switches-ui legend-active-ui key-drawn-ui ux-round1 mobile-pass desktop-overflow freshness-wording-ui quakes-ships-status-ui fire-status-ui optional-layers-status-ui status-notes-ui drifters-ui plastic-ui night-lights-ui wind-ui dustrgb-ui oceanheat-ui soil-ui orbital-browser terminator-ui terminator-behaviour buoy-temp-ui fires-wording-ui osmc-reliability-ui nature-context-ui kept-ui arts-ui backdrop-layer search-ui place-ui sky-ui sky-zoom-ui sky-moon-texture-ui cell-perf-ui smoke-fixes}"
+for s in $S; do
+  case $s in
+    orbital-browser|status-notes-ui) run $s node --no-warnings phase1/$s.test.cjs /home/claude/fixtures ;;
+    smoke-fixes) pkill -f "http.server 8899"; sleep 1; (python3 phase1/serve-core-on.py >/dev/null 2>&1 &); sleep 2; run $s node --no-warnings phase1/$s.test.cjs; pkill -f serve-core-on.py; sleep 1; (python3 -m http.server 8899 --bind 127.0.0.1 >/dev/null 2>&1 &); sleep 1 ;;
+    *) run $s node --no-warnings phase1/$s.test.cjs ;;
+  esac
+done
+echo "ALLDONE $(TZ=Africa/Johannesburg date +%H:%M)" >> $R/summary.txt

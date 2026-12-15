@@ -1,0 +1,17 @@
+/home/claude/an-wt/phase1/uw/proof/expect-mode.cjs:43
+      if (EXPECT === 'proof') { if (!m.v.files) { d.state = 'hostless'; bad(m.href, 'parsed WITHOUT this page's own proof host files (gate did not fire, or another page's host loaded)'); } else d.state = 'gated'; }
+                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+SyntaxError: missing ) after argument list
+    at wrapSafe (node:internal/modules/cjs/loader:1713:18)
+    at Module._compile (node:internal/modules/cjs/loader:1755:20)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at node:internal/modules/cjs/loader:2071:12
+    at loadPreloadModules (node:internal/process/pre_execution:756:5)
+    at setupUserModules (node:internal/process/pre_execution:231:5)
+
+Node.js v22.23.5

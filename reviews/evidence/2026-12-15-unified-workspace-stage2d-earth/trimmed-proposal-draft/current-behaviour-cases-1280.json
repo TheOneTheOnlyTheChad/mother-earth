@@ -1,0 +1,331 @@
+{
+ "when": "2026-12-15T04:23:27.978Z",
+ "base": "http://127.0.0.1:8898",
+ "width": 1280,
+ "cases": [
+  {
+   "label": "N0 drawn (control): earthquakes on, fresh data",
+   "layer": "usgs",
+   "switch": [
+    "true",
+    null
+   ],
+   "word": "current",
+   "wordClass": "state ok",
+   "title": "retrieved 61 s ago",
+   "lines": [
+    "EARTHQUAKES",
+    "CURRENT",
+    "Earthquakes — show on the globe",
+    "OBSERVED events in the USGS catalogue",
+    "OBSERVED",
+    "2",
+    "M2.5+ · last 24 h",
+    "feed generated 04:21 UTC, 40 s old at retrieval",
+    "USGS · retrieved 61 s ago",
+    "Details"
+   ],
+   "legend": "earthquake",
+   "legendEmpty": false,
+   "drawn": [
+    "usgs"
+   ],
+   "keyLabel": "Key · 1 layer",
+   "layersLabel": "Layers · 1 on",
+   "errors": []
+  },
+  {
+   "label": "L1 loading: buoys on, hub answers after 20 s",
+   "layer": "drifters",
+   "switch": [
+    "true",
+    null
+   ],
+   "word": "loading",
+   "wordClass": "state",
+   "title": "",
+   "lines": [
+    "DRIFTING BUOYS",
+    "LOADING",
+    "Drifting buoys — show on the globe",
+    "OBSERVED each buoy's own latest fix — different times",
+    "OBSERVED",
+    "–",
+    "buoys · latest fix each, last 24 h",
+    "loading the latest fixes from the hub…",
+    "NOAA OSMC · GTS",
+    "Water temperature at each buoy's latest reported fix (°C). Fix times vary. Not compared with normal.",
+    "below 0 → 30 °C and above · Temperature unavailable",
+    "below 0 → 30 °C and above",
+    "Details"
+   ],
+   "legend": "No layer data is drawn on the globe right now.",
+   "legendEmpty": true,
+   "drawn": [],
+   "keyLabel": "Key · 0 layers",
+   "layersLabel": "Layers · 1 on",
+   "errors": []
+  },
+  {
+   "label": "U1 unavailable: buoys on, hub has no buoy snapshot (404)",
+   "layer": "drifters",
+   "switch": [
+    "true",
+    null
+   ],
+   "word": "unknown",
+   "wordClass": "state bad",
+   "title": "no snapshot from the hub",
+   "lines": [
+    "DRIFTING BUOYS",
+    "UNKNOWN",
+    "Drifting buoys — show on the globe",
+    "OBSERVED each buoy's own latest fix — different times",
+    "OBSERVED",
+    "–",
+    "buoys · latest fix each, last 24 h",
+    "no snapshot from the hub",
+    "NOAA OSMC · GTS · retrieved unknown · no snapshot from the hub",
+    "Water temperature at each buoy's latest reported fix (°C). Fix times vary. Not compared with normal.",
+    "below 0 → 30 °C and above · Temperature unavailable",
+    "below 0 → 30 °C and above",
+    "Details"
+   ],
+   "legend": "No layer data is drawn on the globe right now.",
+   "legendEmpty": true,
+   "drawn": [],
+   "keyLabel": "Key · 0 layers",
+   "layersLabel": "Layers · 1 on",
+   "errors": []
+  },
+  {
+   "label": "U2 unavailable: wind on, hub has no wind run (404)",
+   "layer": "wind",
+   "switch": [
+    "true",
+    null
+   ],
+   "word": "unknown",
+   "wordClass": "state bad",
+   "title": "",
+   "lines": [
+    "WIND BY HEIGHT MODELLED UNKNOWN",
+    "MODELLED",
+    "UNKNOWN",
+    "Wind — newest model field",
+    "Modelled wind from NOAA's global forecast model, at three heights. A model's picture of the air at one moment, not a measurement at each place.",
+    "Near ground",
+    "Jet-stream height",
+    "Stratosphere",
+    "The wind field could not be loaded: the hub did not answer (HTTP 404). Nothing is drawn.",
+    "0",
+    "5",
+    "10",
+    "20",
+    "30",
+    "45",
+    "60",
+    "80",
+    "100",
+    "130",
+    "160",
+    "200",
+    "250",
+    "300",
+    "400+",
+    "km/h · one scale for all three heights (provisional)",
+    "no model value",
+    "What this is and is not"
+   ],
+   "legend": "No layer data is drawn on the globe right now.",
+   "legendEmpty": true,
+   "drawn": [],
+   "keyLabel": "Key · 0 layers",
+   "layersLabel": "Layers · 1 on",
+   "errors": []
+  },
+  {
+   "label": "F1 feed failed: earthquakes on, hub answers HTTP 500",
+   "layer": "usgs",
+   "switch": [
+    "true",
+    null
+   ],
+   "word": "unknown",
+   "wordClass": "state bad",
+   "title": "no snapshot from the hub",
+   "lines": [
+    "EARTHQUAKES",
+    "UNKNOWN",
+    "Earthquakes — show on the globe",
+    "OBSERVED events in the USGS catalogue",
+    "OBSERVED",
+    "–",
+    "M2.5+ · last 24 h",
+    "no snapshot yet",
+    "USGS · retrieved unknown · no snapshot from the hub",
+    "no snapshot from the hub",
+    "Details"
+   ],
+   "legend": "No layer data is drawn on the globe right now.",
+   "legendEmpty": true,
+   "drawn": [],
+   "keyLabel": "Key · 0 layers",
+   "layersLabel": "Layers · 1 on",
+   "errors": []
+  },
+  {
+   "label": "S1 stale: earthquakes on, our copy retrieved 2 h ago (limit 15 min)",
+   "layer": "usgs",
+   "switch": [
+    "true",
+    null
+   ],
+   "word": "unknown",
+   "wordClass": "state bad",
+   "title": "last snapshot is over 15 min old (2.0 h ago)",
+   "lines": [
+    "EARTHQUAKES",
+    "UNKNOWN",
+    "Earthquakes — show on the globe",
+    "OBSERVED events in the USGS catalogue",
+    "OBSERVED",
+    "–",
+    "M2.5+ · last 24 h",
+    "feed generated 04:22 UTC, 40 s old at retrieval",
+    "USGS · retrieved 2.0 h ago · last snapshot is over 15 min old (2.0 h ago)",
+    "last snapshot is over 15 min old (2.0 h ago)",
+    "Details"
+   ],
+   "legend": "No layer data is drawn on the globe right now.",
+   "legendEmpty": true,
+   "drawn": [],
+   "keyLabel": "Key · 0 layers",
+   "layersLabel": "Layers · 1 on",
+   "errors": []
+  },
+  {
+   "label": "D1 source down: ships on, the collector reports the source down",
+   "layer": "ships",
+   "switch": [
+    "true",
+    null
+   ],
+   "word": "unknown",
+   "wordClass": "state bad",
+   "title": "collector reported down: ingested down: Error: websocket error: ",
+   "lines": [
+    "SHIPS",
+    "UNKNOWN",
+    "Ships — show on the globe",
+    "OBSERVED sampled 60 s, terrestrial AIS only",
+    "OBSERVED",
+    "–",
+    "vessel identities in a 60 s AIS sample",
+    "no sample from the latest run",
+    "aisstream.io · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps · current positions unknown — collector reported down: ingested down: Error: websocket error:",
+    "current positions unknown — collector reported down: ingested down: Error: websocket error:",
+    "Details"
+   ],
+   "legend": "No layer data is drawn on the globe right now.",
+   "legendEmpty": true,
+   "drawn": [],
+   "keyLabel": "Key · 0 layers",
+   "layersLabel": "Layers · 1 on",
+   "errors": []
+  },
+  {
+   "label": "W1 withheld: earthquakes on, records and counts from different collector runs",
+   "layer": "usgs",
+   "switch": [
+    "true",
+    null
+   ],
+   "word": "current",
+   "wordClass": "state ok",
+   "title": "retrieved 7 min ago",
+   "lines": [
+    "EARTHQUAKES",
+    "CURRENT",
+    "Earthquakes — show on the globe",
+    "OBSERVED events in the USGS catalogue",
+    "OBSERVED",
+    "2",
+    "M2.5+ · last 24 h",
+    "feed generated 04:22 UTC, 40 s old at retrieval",
+    "USGS · retrieved 7 min ago",
+    "Records withheld: records are from a different collector run (records 04:22 UTC, counts 04:16 UTC) — counts shown alone",
+    "Records withheld:",
+    "Details"
+   ],
+   "legend": "Earthquakes: cell outlines only (records withheld)",
+   "legendEmpty": false,
+   "drawn": [
+    "usgs"
+   ],
+   "keyLabel": "Key · 1 layer",
+   "layersLabel": "Layers · 1 on",
+   "errors": []
+  },
+  {
+   "label": "E1 valid empty: earthquakes on, fresh, no M2.5+ events in the window",
+   "layer": "usgs",
+   "switch": [
+    "true",
+    null
+   ],
+   "word": "current",
+   "wordClass": "state ok",
+   "title": "retrieved 61 s ago",
+   "lines": [
+    "EARTHQUAKES",
+    "CURRENT",
+    "Earthquakes — show on the globe",
+    "OBSERVED events in the USGS catalogue",
+    "OBSERVED",
+    "0",
+    "M2.5+ · last 24 h",
+    "feed generated 04:22 UTC, 40 s old at retrieval",
+    "USGS · retrieved 61 s ago",
+    "Details"
+   ],
+   "legend": "No layer data is drawn on the globe right now.",
+   "legendEmpty": true,
+   "drawn": [],
+   "keyLabel": "Key · 0 layers",
+   "layersLabel": "Layers · 1 on",
+   "errors": []
+  },
+  {
+   "label": "E2 not yet: fires on, today (UTC) has no detections processed yet",
+   "layer": "firms",
+   "switch": [
+    "true",
+    null
+   ],
+   "word": "unknown",
+   "wordClass": "state bad",
+   "title": "source returned an empty file (200 bytes) — not a validated zero",
+   "lines": [
+    "FIRE DETECTIONS",
+    "UNKNOWN",
+    "Fire detections — show on the globe",
+    "OBSERVED per satellite pass — one detection per pass, not one fire",
+    "OBSERVED",
+    "–",
+    "detections · today so far (UTC)",
+    "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+    "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago · source returned an empty file (200 bytes) — not a validated zero",
+    "source returned an empty file (200 bytes) — not a validated zero",
+    "One detection per pass, not one fire; cloud may hide detections. NASA: not for tactical or local-scale decisions. details",
+    "details"
+   ],
+   "legend": "No layer data is drawn on the globe right now.",
+   "legendEmpty": true,
+   "drawn": [],
+   "keyLabel": "Key · 0 layers",
+   "layersLabel": "Layers · 1 on",
+   "errors": []
+  }
+ ]
+}

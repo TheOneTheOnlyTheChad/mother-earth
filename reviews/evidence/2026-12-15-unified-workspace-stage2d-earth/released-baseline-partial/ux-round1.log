@@ -1,0 +1,3 @@
+FAIL  core layers still on by default 
+33 passed, 1 failed
+UW_EXPECT=released: 3 host-page document(s): 3 confirmed released (earth 3), 0 failed, 0 not confirmed (closed or navigated before the check)

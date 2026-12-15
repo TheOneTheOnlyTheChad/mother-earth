@@ -26,7 +26,12 @@ function build() {
 // route handler for ctx.route(HUB + '/**', …)
 // One fixture set per route handler (per page context): snapshot and cells must come from the same build, or the page's own pairing
 // check (usable()) withholds the records as "from a different collector run".
-function hubRoute(opt = {}) { const F = build(); return async route => { const p = new URL(route.request().url()).pathname, H = { 'access-control-allow-origin': '*' };
+// opt.edit(F): change the fixture set before serving (a case); opt.split: layers whose cells come from a SECOND build (a different
+// collector run), so the page withholds their records; opt.delay: { layer: ms } holds that layer's answers (still loading).
+function hubRoute(opt = {}) { const F = build(); if (opt.split) { const G = build(); for (const k of opt.split) { F.L[k] = { ...F.L[k], cells: G.L[k].cells }; F.L[k].cells.retrieved_at = new Date(Date.now() - 7 * 60e3).toISOString(); } }
+  if (opt.edit) opt.edit(F);
+  return async route => { const p = new URL(route.request().url()).pathname, H = { 'access-control-allow-origin': '*' };
+  { const m0 = /^\/(cells|snapshot)\/(\w+)$/.exec(p); if (m0 && opt.delay && opt.delay[m0[2]]) await new Promise(r => setTimeout(r, opt.delay[m0[2]])); }
   const j = b => route.fulfill({ status: 200, contentType: 'application/json', headers: H, body: JSON.stringify(b) });
   const m = /^\/(cells|snapshot)\/(\w+)$/.exec(p);
   if (m && opt.fail && opt.fail[m[2]]) return route.fulfill({ status: opt.fail[m[2]], headers: H, body: '{}' });
