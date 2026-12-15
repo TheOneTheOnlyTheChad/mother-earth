@@ -1,0 +1,13 @@
+04:49 selftest exit 0 (8s) | 
+04:49 proof-crater exit 0 (27s) | moon-crater-ui: 51 passed, 0 failed UW_EXPECT=proof: 20 host-page document(s): 20 confirmed proof, 0 failed, 0 not confirmed (closed or navigated before the check) 
+04:50 released-crater exit 0 (25s) | moon-crater-ui: 51 passed, 0 failed UW_EXPECT=released: 20 host-page document(s): 20 confirmed released, 0 failed, 0 not confirmed (closed or navigated before the check) 
+04:50 wrongmode-crater-proof-on-plain exit 3 (1s) | FAIL  UW_EXPECT=proof: parsed WITHOUT the proof host files (gate did not fire) on http://127.0.0.1:8897/moon.html — the run is not the requested layout UW_EXPECT=proof: 1 host-page document(s): 0 confirmed proof, 1 failed, 0 not confirmed (closed or navigate
+04:51 proof-lroc exit 0 (76s) | moon-lroc-ui [proof]: 78 passed, 0 failed UW_EXPECT=proof: 20 host-page document(s): 20 confirmed proof, 0 failed, 0 not confirmed (closed or navigated before the check) 
+04:58 proof-lro-path-renamed exit 0 (457s) | moon-lro-path [proof]: 70 passed, 0 failed UW_EXPECT=proof: 15 host-page document(s): 15 confirmed proof, 0 failed, 0 not confirmed (closed or navigated before the check) 
+05:06 released-lro-path-renamed exit 0 (454s) | moon-lro-path [released]: 70 passed, 0 failed UW_EXPECT=released: 15 host-page document(s): 15 confirmed released, 0 failed, 0 not confirmed (closed or navigated before the check) 
+05:11 proof-animals-tab-ui exit 0 (291s) | animals-tab-ui: 315 passed, 0 failed UW_EXPECT=proof: 82 host-page document(s): 82 confirmed proof, 0 failed, 0 not confirmed (closed or navigated before the check) 
+05:16 released-animals-tab-ui exit 0 (307s) | animals-tab-ui: 315 passed, 0 failed UW_EXPECT=released: 82 host-page document(s): 82 confirmed released, 0 failed, 0 not confirmed (closed or navigated before the check) 
+SERVERSWAP
+05:16 hostless-crater exit 3 (0s) | FAIL  UW_EXPECT=proof: proof host file answered 404 on http://127.0.0.1:8899/uw-moon.js?v=202612142045 — the run is not the requested layout UW_EXPECT=proof: 1 host-page document(s): 0 confirmed proof, 0 failed, 1 not confirmed (closed or navigated before th
+05:16 hostless-lroc exit 3 (1s) | FAIL  UW_EXPECT=proof: proof host file answered 404 on http://127.0.0.1:8899/uw-moon.js?v=202612142045 — the run is not the requested layout UW_EXPECT=proof: 1 host-page document(s): 0 confirmed proof, 0 failed, 1 not confirmed (closed or navigated before th
+ALLDONE 05:16

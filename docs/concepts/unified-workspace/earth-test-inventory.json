@@ -1,0 +1,910 @@
+[
+ {
+  "file": "animals-assessment-ui.test.cjs",
+  "okRows": 31,
+  "breaks": [
+   "wrong-assessment-date",
+   "wrong-category"
+  ],
+  "routes": 4,
+  "widths": [
+   360,
+   1280
+  ],
+  "gotos": [],
+  "head": "---------- typed from the reviewed evidence record; the check date and edition are that record's too ---------- server. S.fx = a re-pinned fixture body; S.raw = a body served WITHOUT re-pinning; S.status = an HTTP error"
+ },
+ {
+  "file": "animals-census-ui.test.cjs",
+  "okRows": 55,
+  "breaks": [],
+  "routes": 3,
+  "widths": [
+   390,
+   1280
+  ],
+  "gotos": [],
+  "head": "EDIT=no-abort is not a break: requests are no longer aborted, and section 5 must still pass apart from the checks that a request itself was aborted (5b, 5d). It shows the token alone refuses a superseded answer."
+ },
+ {
+  "file": "animals-context-ui.test.cjs",
+  "okRows": 30,
+  "breaks": [],
+  "routes": 3,
+  "widths": [
+   390,
+   1280
+  ],
+  "gotos": [],
+  "head": "---------- expectations, worked out here ---------- server. S.ctx = { body, status, pin } overrides the context file and (if pin) the served script's pin"
+ },
+ {
+  "file": "animals-corridor-ui.test.cjs",
+  "okRows": 85,
+  "breaks": [
+   "uw-corridor-below"
+  ],
+  "routes": 3,
+  "widths": [
+   390,
+   900,
+   1100,
+   1280
+  ],
+  "gotos": [],
+  "head": "Unified Workspace (Stage 2.c recheck pattern, as Moon's LRO drag): keep the suite's own drag point when it hits the globe on screen; otherwise (the page scrolled, or a sticky header covers it) take the shared adapter's on-screen, hit-tested"
+ },
+ {
+  "file": "animals-tab-ui.test.cjs",
+  "okRows": 196,
+  "breaks": [
+   "hist-13m-scope",
+   "uw-switches-below"
+  ],
+  "routes": 5,
+  "widths": [
+   390,
+   700,
+   800,
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + '/'",
+   "goto(BASE + '/index.html#journey='"
+  ],
+  "head": "the globe library is served from a local copy in place of unpkg: ME_GLOBE_JS=<path to globe.gl.min.js>, or the globe.gl package found through NODE_PATH. It must be the version the page pins (2.45.0); check 1k reads the version from the file"
+ },
+ {
+  "file": "arts-ui.test.cjs",
+  "okRows": 40,
+  "breaks": [],
+  "routes": 7,
+  "widths": [
+   390,
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + '/index.html'"
+  ],
+  "head": ""
+ },
+ {
+  "file": "backdrop-layer.test.cjs",
+  "okRows": 19,
+  "breaks": [],
+  "routes": 4,
+  "widths": [
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + path,"
+  ],
+  "head": "The public page loads IBM Plex Mono + Barlow Condensed; serve the real faces (as desktop-overflow does) so chip widths are real."
+ },
+ {
+  "file": "bare-earth-ui.test.cjs",
+  "okRows": 36,
+  "breaks": [
+   "start-on",
+   "hint-stays",
+   "no-mirror",
+   "row-direct",
+   "phone-hint",
+   "narrow-desktop-hint",
+   "tablet-hint"
+  ],
+  "routes": 4,
+  "widths": [],
+  "gotos": [
+   "goto(BASE + '/index.html'"
+  ],
+  "head": ""
+ },
+ {
+  "file": "brand-ui.test.cjs",
+  "okRows": 12,
+  "breaks": [],
+  "routes": 3,
+  "widths": [
+   429,
+   480,
+   721,
+   960
+  ],
+  "gotos": [],
+  "head": ""
+ },
+ {
+  "file": "buoy-temp-ui.test.cjs",
+  "okRows": 23,
+  "breaks": [
+   "fixed-yellow",
+   "key-always",
+   "null-zero"
+  ],
+  "routes": 5,
+  "widths": [
+   390,
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + '/index.html'"
+  ],
+  "head": "Stand-in backdrop: uniform dark ocean (#10233a), so the globe builds (it waits for its image) and the pixel check measures each dot against the colour it has to stand out from."
+ },
+ {
+  "file": "cell-perf-ui.test.cjs",
+  "okRows": 31,
+  "breaks": [
+   "keep-sides",
+   "per-cell",
+   "wrong-opacity",
+   "frontside-a",
+   "url-switch",
+   "cache-across-passes"
+  ],
+  "routes": 5,
+  "widths": [
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + '/index.html'"
+  ],
+  "head": "overlapping cells across layers (as on the live page), three grades, forest counts spanning its log fill, a dateline and a polar cell comparison modes for fixture coverage: the served HTML has its one constant rewritten (test-only); 'releas"
+ },
+ {
+  "file": "desktop-overflow.test.cjs",
+  "okRows": 10,
+  "breaks": [],
+  "routes": 2,
+  "widths": [],
+  "gotos": [
+   "goto(BASE + '/index.html'"
+  ],
+  "head": ""
+ },
+ {
+  "file": "drifters-ui.test.cjs",
+  "okRows": 25,
+  "breaks": [],
+  "routes": 5,
+  "widths": [
+   390,
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + '/index.html'"
+  ],
+  "head": ""
+ },
+ {
+  "file": "dustrgb-ui.test.cjs",
+  "okRows": 61,
+  "breaks": [],
+  "routes": 6,
+  "widths": [
+   160,
+   390,
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + '/index.html'"
+  ],
+  "head": "---------- fixtures: two pictures, one disc-shaped mask a picture with every marker in place (tables, frame size, scan header, end marker) whose compressed data is ruined: it passes the hub's structure check and no browser can decode it"
+ },
+ {
+  "file": "fire-status-ui.test.cjs",
+  "okRows": 43,
+  "breaks": [
+   "no-gate",
+   "no-place-rule",
+   "no-shared-reason",
+   "no-zero-note",
+   "no-clear"
+  ],
+  "routes": 6,
+  "widths": [
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + '/'"
+  ],
+  "head": "---- the hub's own notes, read from worker.js (so the page's pattern is tied to what the hub publishes) ---- page under test (optionally weakened)"
+ },
+ {
+  "file": "fires-wording-ui.test.cjs",
+  "okRows": 23,
+  "breaks": [
+   "match-all",
+   "never-match",
+   "loose-prefix"
+  ],
+  "routes": 6,
+  "widths": [
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + '/index.html'"
+  ],
+  "head": "---- the hub's own notes, read from worker.js ---- fixtures: what the hub serves. writeDown() rewrites /cells (status down + note) and leaves /snapshot at the last good run."
+ },
+ {
+  "file": "freshness-wording-ui.test.cjs",
+  "okRows": 54,
+  "breaks": [
+   "word-current",
+   "no-tip",
+   "one-ice-date",
+   "ships-received",
+   "no-date-check",
+   "nan-fresh",
+   "ships-age-twice",
+   "raw-sources-cell",
+   "loose-date",
+   "ships-age-always"
+  ],
+  "routes": 7,
+  "widths": [
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + '/'"
+  ],
+  "head": "---- fixtures in the live hub's shapes"
+ },
+ {
+  "file": "kept-ui.test.cjs",
+  "okRows": 21,
+  "breaks": [],
+  "routes": 4,
+  "widths": [
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + path,"
+  ],
+  "head": ""
+ },
+ {
+  "file": "key-drawn-ui.test.cjs",
+  "okRows": 44,
+  "breaks": [],
+  "routes": 6,
+  "widths": [
+   160,
+   390,
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + '/index.html'"
+  ],
+  "head": "---------- fixtures aircraft: one snapshot, twenty minutes before the page's aircraft clock"
+ },
+ {
+  "file": "layer-switches-ui.test.cjs",
+  "okRows": 16,
+  "breaks": [
+   "pressed",
+   "no-role",
+   "no-label",
+   "dim-card",
+   "describe-reading"
+  ],
+  "routes": 2,
+  "widths": [],
+  "gotos": [
+   "goto(BASE + '/index.html'"
+  ],
+  "head": "every control that draws a layer on the globe: [selector, on at load in this stage]"
+ },
+ {
+  "file": "legend-active-ui.test.cjs",
+  "okRows": 48,
+  "breaks": [
+   "always-show",
+   "mismatch-as-symbols",
+   "count-old-rule",
+   "count-unknown-cells",
+   "no-hollow-rings",
+   "always-withheld",
+   "never-withheld",
+   "no-empty-line"
+  ],
+  "routes": 6,
+  "widths": [
+   390,
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + '/index.html'"
+  ],
+  "head": "---- page under test (optionally weakened) ---- fixtures (legacy `rows`)"
+ },
+ {
+  "file": "mobile-pass.test.cjs",
+  "okRows": 34,
+  "breaks": [],
+  "routes": 5,
+  "widths": [
+   360,
+   390,
+   430,
+   780,
+   844,
+   932,
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + '/index.html'"
+  ],
+  "head": "small mid-blue PNG as the imagery skin (the day/night overlay refuses to draw without a globe texture)"
+ },
+ {
+  "file": "nature-context-ui.test.cjs",
+  "okRows": 83,
+  "breaks": [
+   "published",
+   "queries",
+   "never-old",
+   "ge-limit",
+   "hub-quantity",
+   "stale-is-failure",
+   "unknown-in-total",
+   "skew-fresh",
+   "no-escape",
+   "card-old",
+   "common-interval",
+   "zero-no-contributors",
+   "inspector-raw-count",
+   "offset-literal",
+   "since-from-envelope"
+  ],
+  "routes": 1,
+  "widths": [
+   360,
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + '/'"
+  ],
+  "head": "---- the files served: this tree, or main's (OLD=1), with one break applied ---- fixed clock and fixtures in the live hub's shapes (live values from the 24 Nov 2026 reads, research notes §2–§3)"
+ },
+ {
+  "file": "night-lights-ui.test.cjs",
+  "okRows": 150,
+  "breaks": [],
+  "routes": 6,
+  "widths": [
+   360,
+   390,
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + '/'"
+  ],
+  "head": "---------- fixtures whole-globe light frames: 'complete' = measured everywhere except south of 60°S (no night pass in November), with one lit"
+ },
+ {
+  "file": "oceanheat-ui.test.cjs",
+  "okRows": 63,
+  "breaks": [],
+  "routes": 5,
+  "widths": [
+   390,
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + '/index.html'"
+  ],
+  "head": "---------- expected text, computed here (rule: nearest hundredth of the exact integer mean, ties away from zero; then one decimal, ties away) ---------- served-source breaks"
+ },
+ {
+  "file": "optional-layers-status-ui.test.cjs",
+  "okRows": 29,
+  "breaks": [
+   "no-gate",
+   "freshness-gate",
+   "old-wording",
+   "no-dates",
+   "no-year",
+   "no-validate",
+   "no-zone",
+   "lenient-day",
+   "stale-key"
+  ],
+  "routes": 7,
+  "widths": [
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + '/'"
+  ],
+  "head": "On-the-day pair for \"same day\": both inside the current UTC day (skipped in the first two minutes of a UTC day). ---- the expected wording, worked out here independently of the page's function"
+ },
+ {
+  "file": "orbital-browser.test.cjs",
+  "okRows": 57,
+  "breaks": [],
+  "routes": 8,
+  "widths": [
+   390,
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + '/index.html'"
+  ],
+  "head": "Deliberate breaks: each is a small, plausible coding mistake. [file, find, replace] Independent reference in Node: per group, what ONE pass at time `at` should report."
+ },
+ {
+  "file": "osmc-reliability-ui.test.cjs",
+  "okRows": 41,
+  "breaks": [],
+  "routes": 6,
+  "widths": [
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + '/index.html'"
+  ],
+  "head": ""
+ },
+ {
+  "file": "place-ui.test.cjs",
+  "okRows": 33,
+  "breaks": [],
+  "routes": 4,
+  "widths": [
+   390,
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + '/index.html'"
+  ],
+  "head": ""
+ },
+ {
+  "file": "plastic-ui.test.cjs",
+  "okRows": 29,
+  "breaks": [],
+  "routes": 6,
+  "widths": [
+   390,
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + '/index.html'"
+  ],
+  "head": ""
+ },
+ {
+  "file": "quakes-ships-status-ui.test.cjs",
+  "okRows": 25,
+  "breaks": [
+   "no-gate",
+   "down-as-sample",
+   "keep-description"
+  ],
+  "routes": 6,
+  "widths": [
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + '/'"
+  ],
+  "head": "---- the hub's down envelope, tied to worker.js"
+ },
+ {
+  "file": "search-ui.test.cjs",
+  "okRows": 110,
+  "breaks": [
+   "pools-on",
+   "no-switch",
+   "search-switches",
+   "no-off-note"
+  ],
+  "routes": 5,
+  "widths": [
+   390,
+   1400
+  ],
+  "gotos": [
+   "goto(BASE + '/index.html'"
+  ],
+  "head": "one globe.gl double for every context: records camera moves WITH their duration argument"
+ },
+ {
+  "file": "ships-retain-ui.test.cjs",
+  "okRows": 42,
+  "breaks": [],
+  "routes": 5,
+  "widths": [
+   1280
+  ],
+  "gotos": [],
+  "head": "---------- the hub: real worker.js on an in-memory R2 with conditional writes"
+ },
+ {
+  "file": "signals-animals-ui.test.cjs",
+  "okRows": 80,
+  "breaks": [],
+  "routes": 4,
+  "widths": [],
+  "gotos": [],
+  "head": "---------- independent expectations the pixel rule: each device pixel shows the highest code among the cells that overlap it (positive area)"
+ },
+ {
+  "file": "signals-bandplan-ui.test.cjs",
+  "okRows": 68,
+  "breaks": [],
+  "routes": 1,
+  "widths": [
+   900,
+   1280
+  ],
+  "gotos": [],
+  "head": "MODULE_FROM=<commit> serves that commit's module instead (loader SRI restamped), to prove new checks fail on an earlier payload. ---------- FIXTURE (hand-authored). Row: 'lo-hi unit | SERVICE/P; Service/S ... | PDF/printed/gazette ...'. App"
+ },
+ {
+  "file": "signals-gw-ui.test.cjs",
+  "okRows": 129,
+  "breaks": [
+   "no-schema"
+  ],
+  "routes": 4,
+  "widths": [],
+  "gotos": [
+   "goto(i)",
+   "goto(sel)"
+  ],
+  "head": "Current module limit 33,000 B: accepted by Chad on 14 Dec 2026 for the reviewed Unified Workspace Stage 2.a adapter (GPT's scoped Option B, recheck review of 85d2631f). The released C-era limit was 30,500 B; its receipts are unchanged. Othe"
+ },
+ {
+  "file": "signals-iono-activated.test.cjs",
+  "okRows": 39,
+  "breaks": [],
+  "routes": 1,
+  "widths": [
+   100,
+   390,
+   1200
+  ],
+  "gotos": [],
+  "head": "0. tree-level checks (no browser) R2 (GPT preview review, 8 Dec): the baseline comparison is by the actual marker set per path or archive member, not by count."
+ },
+ {
+  "file": "signals-iono-disabled.test.cjs",
+  "okRows": 10,
+  "breaks": [],
+  "routes": 1,
+  "widths": [
+   1200
+  ],
+  "gotos": [],
+  "head": "controls for the archive and re-encoding paths: a copy of the tree with (a) the synthetic image re-encoded as PNG inside a zip, checked against the synthetic image's pixels, and (b) payload-shaped content inside a tar; each must be caught"
+ },
+ {
+  "file": "signals-iono-ui.test.cjs",
+  "okRows": 38,
+  "breaks": [],
+  "routes": 5,
+  "widths": [
+   1200
+  ],
+  "gotos": [],
+  "head": "Since the activation (8 Dec 2026) HEAD may already carry the GR13L feature: the base is then HEAD with it removed by the builder's own inverse (build_iono.py disable), so this lifecycle suite keeps building the synthetic fixture onto a feat"
+ },
+ {
+  "file": "signals-nav.test.cjs",
+  "okRows": 15,
+  "breaks": [],
+  "routes": 3,
+  "widths": [],
+  "gotos": [],
+  "head": ""
+ },
+ {
+  "file": "signals-overview-ui.test.cjs",
+  "okRows": 43,
+  "breaks": [],
+  "routes": 1,
+  "widths": [
+   390,
+   1200
+  ],
+  "gotos": [],
+  "head": "---------- breaks ---------- independent expectations (recomputed from released files)"
+ },
+ {
+  "file": "signals-radio-ui.test.cjs",
+  "okRows": 35,
+  "breaks": [
+   "extra-request"
+  ],
+  "routes": 1,
+  "widths": [
+   375,
+   600,
+   1200
+  ],
+  "gotos": [],
+  "head": "---- independent, source-pinned expectations 0. build-level"
+ },
+ {
+  "file": "signals-radioastro-ui.test.cjs",
+  "okRows": 49,
+  "breaks": [],
+  "routes": 1,
+  "widths": [
+   390,
+   1200
+  ],
+  "gotos": [],
+  "head": "test-only variants of the (possibly broken) module: pins pointing at other bytes, a short deadline, the watchdog off 0. build-level"
+ },
+ {
+  "file": "signals-sound-ui.test.cjs",
+  "okRows": 65,
+  "breaks": [],
+  "routes": 6,
+  "widths": [],
+  "gotos": [],
+  "head": "T3 repair (9 Dec 2026): re-stamp exactly the SOUND loader's integrity for the served module. The old harness replaced the first s.integrity in signals.html, which since the overview release (66d8d11, 8 Dec) is the overview's loader, so alte"
+ },
+ {
+  "file": "sky-moon-texture-ui.test.cjs",
+  "okRows": 61,
+  "breaks": [],
+  "routes": 7,
+  "widths": [
+   390,
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + '/index.html'"
+  ],
+  "head": "OLD=<file>: run against another skyscene.js (the old-code control for R1: the candidate before the fix) ---------- expectations computed here, from the files"
+ },
+ {
+  "file": "sky-ui.test.cjs",
+  "okRows": 44,
+  "breaks": [],
+  "routes": 7,
+  "widths": [
+   390,
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + '/index.html'"
+  ],
+  "head": ""
+ },
+ {
+  "file": "sky-zoom-ui.test.cjs",
+  "okRows": 39,
+  "breaks": [],
+  "routes": 6,
+  "widths": [
+   360,
+   390,
+   844,
+   900,
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + '/index.html'"
+  ],
+  "head": "sun-400-full-labels also widens the tag model (rev 2.1 §4.3)"
+ },
+ {
+  "file": "skycraft-ui.test.cjs",
+  "okRows": 62,
+  "breaks": [],
+  "routes": 6,
+  "widths": [
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + '/'"
+  ],
+  "head": "independent expectations from the file's own numbers"
+ },
+ {
+  "file": "smoke-fixes.test.cjs",
+  "okRows": 28,
+  "breaks": [],
+  "routes": 5,
+  "widths": [
+   360,
+   390,
+   430,
+   768,
+   1024,
+   1280,
+   1440
+  ],
+  "gotos": [
+   "goto(BASE + p,"
+  ],
+  "head": "---- 1a. the formatter itself (app.js loaded without a DOM, as place-rows.test does) ---- 1b. place view line (pure; same fixture shape as place-rows.test)"
+ },
+ {
+  "file": "soil-ui.test.cjs",
+  "okRows": 50,
+  "breaks": [
+   "no-hash",
+   "sparse-first",
+   "zero-positive",
+   "zero-drops-coverage",
+   "unknown-counts",
+   "no-soilview",
+   "alpha-only",
+   "combined",
+   "no-outline",
+   "fixture-accepted",
+   "load-at-start",
+   "no-incomplete",
+   "bins-shifted"
+  ],
+  "routes": 1,
+  "widths": [
+   360,
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + '/'"
+  ],
+  "head": "---------------- Part A: soil.js in a VM, against the Python reference ---------------- Part B: the page"
+ },
+ {
+  "file": "status-notes-ui.test.cjs",
+  "okRows": 12,
+  "breaks": [
+   "stale-app",
+   "old-key"
+  ],
+  "routes": 8,
+  "widths": [
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + '/index.html'"
+  ],
+  "head": ""
+ },
+ {
+  "file": "terminator-behaviour.test.cjs",
+  "okRows": 47,
+  "breaks": [],
+  "routes": 4,
+  "widths": [
+   390,
+   560
+  ],
+  "gotos": [
+   "goto(BASE + '/index.html'"
+  ],
+  "head": "Break the Texture constructor harvest without touching the page: strip the globe material's map. Agreement between the RENDERED shading and ME.sunlit, judged RELATIVE to each pixel's own brightness:"
+ },
+ {
+  "file": "terminator-ui.test.cjs",
+  "okRows": 18,
+  "breaks": [],
+  "routes": 4,
+  "widths": [
+   820
+  ],
+  "gotos": [
+   "goto(BASE + '/index.html'"
+  ],
+  "head": "Break the Texture constructor harvest without touching the page: strip the globe material's map. Agreement between the RENDERED shading and ME.sunlit, judged RELATIVE to each pixel's own brightness:"
+ },
+ {
+  "file": "tides-nav.test.cjs",
+  "okRows": 15,
+  "breaks": [],
+  "routes": 3,
+  "widths": [],
+  "gotos": [],
+  "head": ""
+ },
+ {
+  "file": "tides-ui.test.cjs",
+  "okRows": 57,
+  "breaks": [],
+  "routes": 1,
+  "widths": [
+   390,
+   1100,
+   1280
+  ],
+  "gotos": [],
+  "head": ""
+ },
+ {
+  "file": "timeline-mixed-assets.test.cjs",
+  "okRows": 0,
+  "breaks": [
+   "no-style-guard"
+  ],
+  "routes": 7,
+  "widths": [],
+  "gotos": [
+   "goto(BASE + '/'"
+  ],
+  "head": ""
+ },
+ {
+  "file": "timeline-ui.test.cjs",
+  "okRows": 95,
+  "breaks": [
+   "no-focus-return",
+   "close-keeps-fragment",
+   "shortcut-fragment",
+   "no-inert",
+   "switch-pushes",
+   "whole-card",
+   "axis-79",
+   "inline-passage",
+   "script-only",
+   "no-withdrawal",
+   "no-aria-current",
+   "unscoped-card"
+  ],
+  "routes": 4,
+  "widths": [
+   390,
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + '/'",
+   "goto(BASE + '/index.html'"
+  ],
+  "head": "---------- deliberate breaks, served in place of the real files"
+ },
+ {
+  "file": "ux-round1.test.cjs",
+  "okRows": 24,
+  "breaks": [],
+  "routes": 2,
+  "widths": [
+   1200
+  ],
+  "gotos": [
+   "goto(BASE + '/index.html'"
+  ],
+  "head": "probes that read '' / null when an element is missing, so an old build reports FAILs instead of timing out"
+ },
+ {
+  "file": "wind-ui.test.cjs",
+  "okRows": 90,
+  "breaks": [],
+  "routes": 8,
+  "widths": [
+   1280
+  ],
+  "gotos": [
+   "goto(BASE + '/index.html'"
+  ],
+  "head": "---------- fixtures: grids with known cells near ground: 5 m/s eastward (18 km/h from west) everywhere, with: a calm cell, a missing cell, the gate's real Cape Town vector, a cell at 180°, and the poles"
+ }
+]

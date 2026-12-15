@@ -1,0 +1,23 @@
+#!/bin/bash
+# Focused recheck after GPT's 2.c review: expect-mode rev 2 + renamed limb row.
+R=/tmp/m/rc; mkdir -p $R; : > $R/summary.txt; cd /home/claude/an-wt
+export NODE_PATH=/opt/npm-tools/node_modules:/home/claude/spike/node_modules LOLA_SRC="/mnt/user-data/uploads/Documents--Mother Earth/_source-data/moon-lro-science-12a"
+pkill -f "forced-proof-server.py 8899" ; pkill -f "http.server 8897"; sleep 1
+(python3 -m http.server 8897 --bind 127.0.0.1 >/dev/null 2>&1 &); (python3 phase1/uw/proof/forced-proof-server.py 8899 >/dev/null 2>&1 &); sleep 2
+PRE="--require /home/claude/an-wt/phase1/uw/proof/expect-mode.cjs"
+cl(){ grep -v -e '^\[agent-proxy\]' -e '^- ' -e '^If a host' -e '^Allowed domains' -e '^Use the Read'; }
+run(){ tag=$1; shift; t0=$(date +%s); "$@" 2>&1 | cl > $R/$tag.log; rc=${PIPESTATUS[0]}; echo "$(TZ=Africa/Johannesburg date +%H:%M) $tag exit $rc ($(( $(date +%s)-t0 ))s) | $( (grep -m1 '^FAIL  UW' $R/$tag.log; grep -E 'passed, |BREAK (CAUGHT|MISSED)|^UW_EXPECT' $R/$tag.log | tail -2) | tr '\n' ' ' | cut -c1-260)" >> $R/summary.txt; }
+run selftest bash phase1/uw/proof/expect-selftest/run.sh
+UW_EXPECT=proof NODE_OPTIONS="$PRE" run proof-crater node --no-warnings phase1/moon-crater-ui.test.cjs http://127.0.0.1:8899
+UW_EXPECT=released NODE_OPTIONS="$PRE" run released-crater node --no-warnings phase1/moon-crater-ui.test.cjs http://127.0.0.1:8897
+UW_EXPECT=proof NODE_OPTIONS="$PRE" run wrongmode-crater-proof-on-plain node --no-warnings phase1/moon-crater-ui.test.cjs http://127.0.0.1:8897
+UW_EXPECT=proof NODE_OPTIONS="$PRE" run proof-lroc node --no-warnings phase1/moon-lroc-ui.test.cjs http://127.0.0.1:8899
+UW_EXPECT=proof NODE_OPTIONS="$PRE" run proof-lro-path-renamed node --no-warnings phase1/moon-lro-path.test.cjs http://127.0.0.1:8899
+UW_EXPECT=released NODE_OPTIONS="$PRE" run released-lro-path-renamed node --no-warnings phase1/moon-lro-path.test.cjs http://127.0.0.1:8897
+UW_EXPECT=proof UW_FORCE_PROOF=1 NODE_OPTIONS="$PRE" run proof-animals-tab-ui node --no-warnings phase1/animals-tab-ui.test.cjs
+UW_EXPECT=released NODE_OPTIONS="$PRE" run released-animals-tab-ui node --no-warnings phase1/animals-tab-ui.test.cjs
+echo SERVERSWAP >> $R/summary.txt; pkill -f "forced-proof-server.py 8899"; sleep 1; (UW_SERVER_FAULT=hostless python3 phase1/uw/proof/forced-proof-server.py 8899 >/dev/null 2>&1 &); sleep 2
+UW_EXPECT=proof NODE_OPTIONS="$PRE" run hostless-crater node --no-warnings phase1/moon-crater-ui.test.cjs http://127.0.0.1:8899
+UW_EXPECT=proof NODE_OPTIONS="$PRE" run hostless-lroc node --no-warnings phase1/moon-lroc-ui.test.cjs http://127.0.0.1:8899
+pkill -f "forced-proof-server.py 8899"; sleep 1; (python3 phase1/uw/proof/forced-proof-server.py 8899 >/dev/null 2>&1 &)
+echo "ALLDONE $(TZ=Africa/Johannesburg date +%H:%M)" >> $R/summary.txt

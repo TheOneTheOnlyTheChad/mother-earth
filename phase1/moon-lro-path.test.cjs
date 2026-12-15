@@ -112,7 +112,7 @@ const MARKS = [['Tycho', -43.30, -11.22], ['Mare Crisium', 16.18, 59.10], ['Mare
     ok('every rendered segment clears the sphere (radius 100)', clear > 100 + 3.5, clear);
     ok('marker drawn at its altitude', Math.abs(G.marks[0] - 100 * (1 + m.alt)) < 1e-6, G.marks[0]);
     // UW follow-through (GPT 2.b recheck): the DRAWN label's place, not only the module's record of it, equals the catalogue sample
-    ok('marker drawn at the catalogue sample’s place (the globe’s label data, lat/lng)', G.markLL && G.markLL.length === 1 && Math.abs(G.markLL[0][0] - m.lat) < 1e-9 && Math.abs(G.markLL[0][1] - m.lng) < 1e-9, { drawn: G.markLL, want: [m.lat, m.lng] });
+    ok('marker label placed at the catalogue sample’s place (the globe’s rendered-label input data, lat/lng; not a pixel check)', G.markLL && G.markLL.length === 1 && Math.abs(G.markLL[0][0] - m.lat) < 1e-9 && Math.abs(G.markLL[0][1] - m.lng) < 1e-9, { drawn: G.markLL, want: [m.lat, m.lng] });
     // the window moves with the diagram, the view does not
     const v0 = await p.evaluate(() => MoonGlobe.view());
     await p.click('#craft-next'); await p.waitForTimeout(300);
@@ -199,7 +199,8 @@ const MARKS = [['Tycho', -43.30, -11.22], ['Mare Crisium', 16.18, 59.10], ['Mare
     ok('limb pose: the camera ray to the marker misses the sphere (closest approach > radius 100)', geo.miss > 100.5, geo);
     ok('limb pose: the marker lies outside the true limb (angle from the axis > asin(R/D))', geo.ang_deg > geo.limb_deg + 0.3, geo);
     s = await screenOf(p, m.lat, m.lng, m.alt);
-    // limb view: the marker is drawn there — element-space probe (GPT 2.b recheck). The old single viewport pixel depended on the page's
+    // limb view: the drawn PATH beyond the limb — element-space probe (GPT 2.b recheck; renamed after GPT's 2.c review: it checks the path,
+    // not a visible marker dot; the replacement acceptance criterion is ≥ 75 % of 3×3 footprints). The old single viewport pixel depended on the page's
     // sub-pixel position; its failures stay in the receipt history. Found while building this: in the limb pose the label (dot and text)
     // lies in the tangent plane at the marker and is seen EDGE-ON (its projected outline has zero height), so no pixel test can see the
     // dot there; what the old pixel actually found was the drawn path over the limb. The probe therefore checks the drawn flight path at
@@ -218,7 +219,7 @@ const MARKS = [['Tycho', -43.30, -11.22], ['Mare Crisium', 16.18, 59.10], ['Mare
       const img = PNGL.sync.read(await p.locator('#mg-globe').screenshot()), dpr = img.width / fp.w;
       const col = (ix, iy) => { if (ix < 0 || iy < 0 || ix >= img.width || iy >= img.height) return false; const k = 4 * (iy * img.width + ix); return yellow([img.data[k], img.data[k + 1], img.data[k + 2]]); };
       let hit = 0; const per = fp.pts.map(([x, y]) => { const ix = Math.floor(x * dpr), iy = Math.floor(y * dpr); let h = false; for (let dy = -1; dy <= 1 && !h; dy++) for (let dx = -1; dx <= 1 && !h; dx++) h = col(ix + dx, iy + dy); if (h) hit++; return [Math.round(x * 10) / 10, Math.round(y * 10) / 10, h ? 1 : 0]; });
-      ok('limb view: the marker is drawn there (element space: the flight path at the marker’s catalogue samples beyond the limb, ≥ 75 % of predetermined points)', fp.pts.length >= 5 && hit / fp.pts.length >= 0.75, { points: fp.pts.length, hit, dpr, per }); }
+      ok('limb view: the drawn flight path is visible beyond the limb at the marker’s neighbouring catalogue samples (element space, ≥ 75 % of 3×3 footprints at predetermined points; replaces the old single-pixel “marker drawn there” row — the marker itself is checked by the label-data, altitude, facing-pose and occlusion rows)', fp.pts.length >= 5 && hit / fp.pts.length >= 0.75, { points: fp.pts.length, hit, dpr, per }); }
     ok('limb view: the words do not say behind', !/behind the Moon/.test(await text(p)), await text(p));
     await p.locator('#mg-globe').screenshot({ path: '/tmp/lro-limb.png' });   // element capture (was a viewport clip)
     await ctx.close(); }

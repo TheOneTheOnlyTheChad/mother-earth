@@ -42,9 +42,33 @@
 | fault `markeroff` (no marker drawn) | caught by "one flight path and one marker", the marker-altitude row and the drawn-place row (67 / 3) |
 | fault `markeralt0` (marker on the surface) | caught by "marker drawn at its altitude" (69 / 1) |
 | fault `markershift` (marker 2° east) | caught by the new drawn-place row, on proof and on released (69 / 1 each) |
-| fractional-offset diagnostic: globe shifted −0.218, 0 and +0.4 px | new probe passes at every shift on both layouts. `alt0` fails it with 0 of 12 points, as it should |
+| fractional-offset diagnostic: globe shifted −0.218, 0 and +0.4 px | new probe passes at every shift on both layouts. `alt0` (diagnosed at shift 0, released) fails it with 0 of 12 points |
 
 The previous receipts are kept as history: proof 68/1 at `3575c64b`, and the earlier single-pixel diagnostics.
+
+### Correction after GPT's Stage 2.c review (15 Dec 2026, R1)
+
+**The raw receipts.** The packet's `runs/` folder held the **first** follow-through batch for several files (for example markershift 69/0 and not caught). The table above reports the **final** batch. Both are now filed apart, unedited apart from removing the sandbox proxy notice lines, and nothing was rerun for this:
+- `runs/batch1-fu/`: the first batch (superseded). That suite had no drawn-place row yet, so markershift was not caught. It also holds the expected-mode demonstrations (wrong mode, hostless, no expectation) run with preload rev 1.
+- `runs/batch2-fu2-final/`: the final batch behind the table. That is 7 logs: proof and released, alt0, markeroff, markeralt0, and markershift on both layouts.
+- Bytes for batch 2: suite `phase1/moon-lro-path.test.cjs` sha256 `cb1decc4914c0146…` (= its blob at `87b59952`, unchanged since 22:35 SAST, before the batch started at 22:38). Host `uw-moon.js` `e100dc72…`, `uw-moon.css` `cc200c90…`, `moon.html` `a3031416…`, adapter `af4d2654…`, forced server `98ac1958…`, preload `expect-mode.cjs` rev 1 `71be7ea6…`. Proof ran on the forced-proof server (`UW_EXPECT=proof`); released ran on the plain server (`UW_EXPECT=released`). Batch 2's confirmation counts ("15/15") come from preload rev 1, which GPT showed could skip a page closed early. Rev 2 (below and in the Stage 2.c recheck) closes that.
+- `runs/batch3-renamed/`: proof and released runs of the suite after the row rename below, under preload rev 2. These are a **fresh run, stated as such**: the rename changed the suite's bytes, so the receipts are tied to the new bytes. No fault reruns were made. Only row names changed, not any assertion.
+
+**What each row checks (renamed; assertions unchanged):**
+
+| Old row name | New row name | What it actually checks |
+|---|---|---|
+| "limb view: the marker is drawn there (element space: …)" | "limb view: the drawn flight path is visible beyond the limb at the marker's neighbouring catalogue samples (element space, ≥ 75 % of 3×3 footprints at predetermined points; …)" | **the drawn path**, not a visible marker. At this pose the marker is edge-on and cannot be seen. |
+| "marker drawn at the catalogue sample's place (the globe's label data, lat/lng)" | "marker label placed at the catalogue sample's place (the globe's rendered-label input data, lat/lng; not a pixel check)" | the globe's `labelsData`, which is the **input** the renderer draws from. It is not independent pixel verification. |
+
+The marker itself is checked separately by: "one flight path and one marker", "marker drawn at its altitude", the facing-pose marker pixel, the occlusion rows (hidden on the far side and "behind the Moon" in words), and the label-input row above.
+
+**Replacement acceptance criterion (explicit).** The old single-viewport-pixel limb row is **replaced**, not relaxed, by:
+1. *Sample selection:* catalogue samples i−6 … i+6 around the marker (i = 720, `meLL`). A sample is kept only if the camera ray to it misses the Moon sphere (closest approach > 100.5 globe units, the same test as the ray/limb rows). At the limb pose 12 are kept.
+2. *Coordinate mapping:* globe coordinates → CSS point by the globe's own `getScreenCoords`, relative to `#mg-globe`. Image pixel = (⌊x·dpr⌋, ⌊y·dpr⌋) on an element capture, with dpr = capture width ÷ element CSS width.
+3. *Footprint:* that pixel and its 8 neighbours (3×3), because the path is a 1-px line.
+4. *Pass:* ≥ 75 % of the kept samples have at least one footprint pixel in the marker colour rule (unchanged colour rule).
+5. *Fractional-offset diagnostics:* the globe shifted −0.218, 0 and +0.4 px. The probe passes at every shift on both layouts. `alt0` was diagnosed at shift 0 on the released page only: 0 of 12 points hit. In the full-suite fault runs (batch 2) the limb probe fails under `alt0` on proof. The diagnostic ran on the D section alone, before the label-input row existed (`diag-limb-probe-console.txt`, `diag-lro-D-section-only.cjs.txt`). `markeroff` passes the path probe by design, because the probe checks the path; the marker rows catch it.
 
 ## 2. Forced-proof runs must find the proof host
 

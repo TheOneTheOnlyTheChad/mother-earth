@@ -1,0 +1,4 @@
+rev1 mixed-good-hostless exit 0 — UW_EXPECT=proof: 1 of 2 page load(s) confirmed the proof layout (others closed before the check)
+rev1 quick-close-hostless exit 0 — UW_EXPECT=proof: 1 of 2 page load(s) confirmed the proof layout (others closed before the check)
+rev1 quick-close-slowhost exit 0 — UW_EXPECT=proof: 1 of 1 page load(s) confirmed the proof layout (others closed before the check)
+rev1 mixed-good-broken exit 0 — UW_EXPECT=proof: 1 of 2 page load(s) confirmed the proof layout (others closed before the check)

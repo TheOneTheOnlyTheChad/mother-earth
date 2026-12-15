@@ -1,0 +1,13 @@
+FAIL  one flight path and one marker
+      got: {"lines":1,"marks":0}
+FAIL  marker drawn at its altitude
+FAIL  marker drawn at the catalogue sample’s place (the globe’s label data, lat/lng)
+      got: {"want":[46.20073357095322,-159.57826433925163]}
+landmark Tycho {"off_deg":0.061,"corr":0.937,"shift":[-1,1],"ppd":11.6}
+landmark Mare Crisium {"off_deg":0.061,"corr":0.953,"shift":[0,0],"ppd":11.6}
+landmark Mare Imbrium {"off_deg":0.061,"corr":0.944,"shift":[0,0],"ppd":11.6}
+landmark Mare Orientale {"off_deg":0.061,"corr":0.981,"shift":[-1,0],"ppd":11.6}
+landmark Mare Moscoviense {"off_deg":0.061,"corr":0.983,"shift":[0,1],"ppd":11.6}
+landmark Tsiolkovskiy {"off_deg":0.061,"corr":0.963,"shift":[-1,0],"ppd":11.6}
+moon-lro-path [BREAK=markeroff] [proof]: 67 passed, 3 failed
+UW_EXPECT=proof: 15 of 15 page load(s) confirmed the proof layout (others closed before the check)
