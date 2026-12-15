@@ -1,5 +1,4 @@
 81bab3b85c99836f91baf9ba85e288572a9c2b678ff79fa1036a70cf08d24bbe  ./README.md
-5aa7e8a07d633c58aa38232b37e6cc639ec174756cd1f2181fb6410ce6411ef6  ./__pycache__/c7r_science_checks.cpython-313.pyc
 67f2726169a539bdc51fc672c9b7ff2a1ea06882cb84250ad5a9f8905ce3eea8  ./c7r-science-checks-r1-cloud.json
 1dfb5f5df00f40ef26da107156dfb33d28fe2d575c2482036dc887d475279883  ./c7r_science_checks.py
 293efe55b2e0e3e1ca977a75dcb46cdbb048eb7aedcbf5f210cbc78c8dfdf7cb  ./run0/c7r-science-checks-run0-cloud.json
