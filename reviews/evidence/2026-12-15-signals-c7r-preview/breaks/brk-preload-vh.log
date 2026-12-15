@@ -1,0 +1,15 @@
+BREAK applied: preload-vh
+measured: signals.html +2102 B, sources.html +2221 B, module 14866 B
+FAIL 2b first use: exactly 4 requests (module, VV, its reasons, table); no VH ["places.json","vv-60m.webp","reasons-vv-60m.png","vh-60m.webp"]
+measured: first use 252045 B in 5 requests (module 14866, vv-60m.webp 234252, reasons-vv-60m.png 1762, places.json 1165)
+FAIL 2f VH not fetched until chosen ["places.json","vv-60m.webp","reasons-vv-60m.png","vh-60m.webp","vv-60m.webp","reasons-vh-60m.png","reasons-vv-60m.png"]
+FAIL 2g selecting VH: exactly 2 requests (picture, its reasons) ≤ 268,000 B {"n":[],"vhB":255000}
+measured: VH selection 255000 B in 2 requests (vh-60m.webp 253062, reasons-vh-60m.png 1938)
+FAIL 5b an HTTP error is not retried 
+FAIL 10b the late VH bitmap is closed and never shown {"s":{"state":"ready","view":"vv","pics":["vv","vh"],"retries":0,"dis":true,"hid":true,"btxt":"Compare with Sentinel-1A radar","st":"Loaded: Sentinel-1A radar, VV first; choose VH to load it. Values at the same eight places.","root":false,"vs":"Still showing VV: VH couldn’t be loaded (it took longer than 20 seconds).","vt":"VV, co-polarised: sent and received with vertical polarisation. Grey scale
+FAIL 11b same-page reopen: ≤ 3 requests ≤ 280,000 B, module not refetched, VV first again {"re":["places.json","vv-60m.webp","reasons-vv-60m.png","vh-60m.webp"],"reB":490241}
+measured: same-page reopen 490241 B in 4 requests (places.json, vv-60m.webp, reasons-vv-60m.png, vh-60m.webp)
+FAIL 11e a new host generation retires the panel at once and closes its bitmaps {"state":"idle","root":true,"open":1}
+FAIL 12a after three swaps: one live composed canvas, two live panel canvases (picture, mark) {"composed":2,"panel":2}
+FAIL 12b after release: no live composed or panel canvas {"composed":1,"panel":0}
+signals-s1pair-ui: 49 passed, 9 failed

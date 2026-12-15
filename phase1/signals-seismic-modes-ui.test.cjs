@@ -83,15 +83,14 @@ ok('0 §6 asset folder unchanged', fs.readdirSync(path.join(ROOT, 'assets/signal
   && fs.readdirSync(path.join(ROOT, 'assets/signals/seismic')).every(f => sha256(rd('assets/signals/seismic/' + f)) === sha256(git('assets/signals/seismic/' + f))));
 ok('0 §6 and C5 loader lines unchanged', HTML.includes("s.src='signals-seismic.js?v=202612081900';s.integrity='sha384-ej8hoVCUqKiSB7uIGN2stn1d1gPBOmFigCmrKm/xJLku+ufgiiqAUY9RR4V09hfe'")
   && HTML.includes("s.src='signals-seismic-compare.js?v=202612122010';s.integrity='sha384-2C4WpoOgEpf7kwJXGg5dby8n8CXT/KIG/ODWC1v9tShmgTv3F8OjW+IC8z6D8XyH'"));
-ok('0 the page changes only by insertions inside §6 and one loader', (() => { const a = git('signals.html').toString(); let i = 0, j = 0; const out = [];
-  const al = a.split('\n'), bl = HTML.split('\n'); while (i < al.length && j < bl.length) { if (al[i] === bl[j]) { i++; j++; } else { out.push(bl[j]); j++; } }
-  return i === al.length && out.length + al.length === bl.length && out.every(l => /nm-|__sgSeismicModes|^const (drop|f|stop)=|^s\.on|^tm=|^b\.(addEventListener|disabled)|^addEventListener\('pagehide'|^document\.addEventListener\('visibilitychange'|^<\/div>$/.test(l)); })());
+// 0-insertions, 0-html, 0-sources are historical gates (15 Dec 2026, C7 radar preview): measured on the reviewed pair 12b9297 / 7f74e26 in
+// phase1/signals/historical-gates.cjs (same predicates and caps; HIST_FAULT controls; missing history fails). This tree's growth against 7f74e26
+// is printed below for information only.
+for (const r of require('./signals/historical-gates.cjs').run('seismicmodes')) ok(r.name, r.pass, r.info);
 ok('0 module reads no other section’s state; no audio', !/__sgSeismicState|__sgSeismicCompare|__sgSchumann/.test(jsServed) && !/AudioContext|<audio|\.flac|\.mp3|\.wav/.test(jsServed));
 ok('0 no audio file in the folder', fs.readdirSync(path.join(ROOT, DIR)).every(f => !/\.(flac|wav|mp3|ogg)$/.test(f)));
 const g = { html: Buffer.byteLength(HTML) - git('signals.html').length, sources: rd('sources.html').length - git('sources.html').length, source: rd(DIR + 'SOURCE.json').length };
-console.log('measured: signals.html growth', g.html, 'B; sources.html growth', g.sources, 'B; SOURCE.json', g.source, 'B; files', KEYS.map(k => PINS[k][1]).join(' / '), 'B');
-ok('0 signals.html growth within 2,500 B', g.html > 0 && g.html <= BUDGET.html, g.html);
-ok('0 sources.html growth within 3,000 B', g.sources > 0 && g.sources <= BUDGET.sources, g.sources);
+console.log('information: this tree against 7f74e26: signals.html growth', g.html, 'B; sources.html growth', g.sources, 'B; SOURCE.json', g.source, 'B; files', KEYS.map(k => PINS[k][1]).join(' / '), 'B');
 ok('0 SOURCE.json within 3,500 B', g.source <= BUDGET.source, g.source);
 ok('0 data files within their caps', PINS.spec[1] <= BUDGET.spec && PINS.env[1] <= BUDGET.env && PINS.json[1] <= BUDGET.json);
 ok('0 sources.html names the result, the ambiguity and the limits', /consistent with ₀S₂, ₀S₃, ₀S₄, ₀S₀ and the ₃S₁ \/ ₁S₃ region \(ambiguous\); ₂S₁ and ₁S₂ not established by this test/.test(rd('sources.html').toString())

@@ -1,0 +1,8 @@
+BREAK applied: no-release
+measured: signals.html +2102 B, sources.html +2221 B, module 14761 B
+measured: first use 251940 B in 4 requests (module 14761, vv-60m.webp 234252, reasons-vv-60m.png 1762, places.json 1165)
+measured: VH selection 255000 B in 2 requests (vh-60m.webp 253062, reasons-vh-60m.png 1938)
+measured: same-page reopen 237179 B in 3 requests (places.json, vv-60m.webp, reasons-vv-60m.png)
+FAIL 11e a new host generation retires the panel at once and closes its bitmaps {"state":"ready","root":false,"open":2}
+FAIL 11f host ready again: the button is offered again {"state":"ready","view":"vh","pics":["vv","vh"],"retries":0,"dis":true,"hid":true,"btxt":"Compare with Sentinel-1A radar","st":"Loaded: Sentinel-1A radar, VV first; choose VH to load it. Values at the same eight places.","root":false,"vs":"Showing VH.","vt":"VH, cross-polarised: sent vertical, received horizontal. Grey scale for VH only: black −45.07 dB to white −7.06 dB; about 0.5 % of cells lie 
+signals-s1pair-ui: 56 passed, 2 failed

@@ -1,0 +1,8 @@
+BREAK applied: loader-enabled-early
+measured: signals.html +2065 B, sources.html +2221 B, module 14809 B
+FAIL 1a before Landsat: button disabled, "Open the Landsat comparison first" {"state":"none","view":"","pics":[],"retries":0,"dis":false,"hid":false,"btxt":"Compare with Sentinel-1A radar","st":"Open the Landsat comparison first. The same place seen by radar about 33 hours later; nothing is fetched until you ask.","root":true,"vs":"","vt":"","lo":"","hi":"","pressed":""}
+FAIL 1c host pagehide: disabled, "Released" {"state":"none","view":"","pics":[],"retries":0,"dis":false,"hid":false,"btxt":"Compare with Sentinel-1A radar","st":"Not loaded. Nothing is fetched until you ask (four files, about 0.25 MB; VH only when you choose it).","root":true,"vs":"","vt":"","lo":"","hi":"","pressed":""}
+measured: first use 251988 B in 4 requests (module 14809, vv-60m.webp 234252, reasons-vv-60m.png 1762, places.json 1165)
+measured: VH selection 255000 B in 2 requests (vh-60m.webp 253062, reasons-vh-60m.png 1938)
+measured: same-page reopen 237179 B in 3 requests (places.json, vv-60m.webp, reasons-vv-60m.png)
+signals-s1pair-ui: 56 passed, 2 failed
