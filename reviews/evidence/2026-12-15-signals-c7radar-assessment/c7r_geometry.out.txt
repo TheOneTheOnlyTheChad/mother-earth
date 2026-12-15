@@ -1,15 +1,40 @@
-crop area km2 3383.957
-covered by tile geometries (%) 100.0
-share in S34E018 tile (%) 37.55
-share in S35E018 tile (%) 62.45
-swath-edge clearance at crop NE corner (m) 9894
-crop lon 18.2814 18.8358 lat -34.3903 -33.7644
-S34E018 window cols 1407 4179 rows 3821 5000 = 3268188 px of 25,000,000 (13.07 %)
-S35E018 window cols 1407 4179 rows 0 1952 = 5410944 px of 25,000,000 (21.64 %)
-S1A datatake start minus Landsat 9: 1 day, 8:58:00.293137  (32.967 h)
-S1A frame boundary minus Landsat 9: 1 day, 8:58:29.327652  (32.975 h)
-S1A datatake end minus Landsat 9: 1 day, 8:58:54.328032  (32.982 h)
-S1A frame boundary minus S2C N tile average: 1 day, 8:44:25.520534
-Set R (VV, VH, MASK, three metadata files per tile): 406385426 B
-optional ANGLE files: 8367086 B; with them: 414752512 B
-comparison: CDSE GRD COG VV+VH, both 26 Nov frames (whole files): 2098856427 B
+crop EPSG:32734 bounds (250035.0, 6192415.0, 299595.0, 6260695.0) area km2 3383.957
+input gpt-S34E018-metadata.json: 4416 B sha256 f424a1d60ab172e69aef7719a31774ba2536af875076ac936748a5cb73a6f959
+input gpt-S35E018-metadata.json: 4225 B sha256 0442531b1788e73334321e25c59e64056c5e5654dea7f4d1e18afc12a2e3c702
+crop covered by tile valid-data polygons (%) 100.0
+share of crop in S34E018 (%) 37.55
+share of crop in S35E018 (%) 62.45
+clearance, crop NE corner to S34E018 data edge (m) 9894
+target grid EPSG:32734, affine (60, 0, 250020, 0, -60, 6260740), 827 x 1139 cells
+cells fully inside the crop: 825 x 1137 = 938025 (cols 1..825, rows 1..1137)
+cells touching the crop: 941953
+5 % of the fully-inside population = 46901 cells
+source cell at lat -34.08: 18.46 m (E-W) x 22.18 m (N-S); 8.8 source cells per 60 m cell
+input gpt-cdse-grd.json: 132093 B sha256 74841de85ccfa398572b32681ca53591bb110b64237def3afc70f3994faca409
+S1A_IW_GRDH_1SDV_20251114T173359_20251114T173428 orbit 29 ascending 2025-11-14 17:33:59-17:34:28 UTC; start minus Landsat 9 = -255.033 h
+S1A_IW_GRDH_1SDV_20251114T173428_20251114T173453 orbit 29 ascending 2025-11-14 17:34:28-17:34:53 UTC; start minus Landsat 9 = -255.025 h
+S1A_IW_GRDH_1SDV_20251121T172612_20251121T172637 orbit 131 ascending 2025-11-21 17:26:12-17:26:37 UTC; start minus Landsat 9 = -87.163 h
+S1A_IW_GRDH_1SDV_20251126T173358_20251126T173427 orbit 29 ascending 2025-11-26 17:33:58-17:34:27 UTC; start minus Landsat 9 = +32.967 h
+S1A_IW_GRDH_1SDV_20251126T173427_20251126T173452 orbit 29 ascending 2025-11-26 17:34:27-17:34:52 UTC; start minus Landsat 9 = +32.975 h
+S1A_IW_GRDH_1SDV_20251203T172611_20251203T172636 orbit 131 ascending 2025-12-03 17:26:11-17:26:36 UTC; start minus Landsat 9 = +200.837 h
+S1A_IW_GRDH_1SDV_20251208T173357_20251208T173426 orbit 29 ascending 2025-12-08 17:33:57-17:34:26 UTC; start minus Landsat 9 = +320.966 h
+S1A_IW_GRDH_1SDV_20251208T173426_20251208T173451 orbit 29 ascending 2025-12-08 17:34:26-17:34:51 UTC; start minus Landsat 9 = +320.975 h
+26 Nov datatake span 17:33:58.283137-17:34:52.318032 UTC: from Landsat 9 1 day, 8:58:00.293137 to 1 day, 8:58:54.328032; from S2C N tile average 1 day, 8:43:56.486019
+input gpt-S34E018-listing.xml: 3225 B sha256 7d3ae1294e58859dd329f789c61013683de20b112ff4fba3263b0e196949546f
+input gpt-S35E018-listing.xml: 3227 B sha256 d9ceaf0d435cb9aebf89c5e5dc2f395dd4e4e9279f1af72c988ad015e640b6c1
+  s1_rtc_07C36A_S34E018_2025_11_26_ANGLE.tif: 6248370
+  s1_rtc_07C36A_S34E018_2025_11_26_MASK.tif: 130640
+  s1_rtc_07C36A_S34E018_2025_11_26_VH.tif: 94367407
+  s1_rtc_07C36A_S34E018_2025_11_26_VV.tif: 91008809
+  s1_rtc_07C36A_S34E018_2025_11_26_metadata.json: 4416
+  s1_rtc_07C36A_S34E018_2025_11_26_metadata.xml: 21527
+  s1_rtc_07C36A_S34E018_2025_11_26_userdata.json: 3110
+  s1_rtc_07C36A_S35E018_2025_11_26_ANGLE.tif: 2118716
+  s1_rtc_07C36A_S35E018_2025_11_26_MASK.tif: 130479
+  s1_rtc_07C36A_S35E018_2025_11_26_VH.tif: 114120916
+  s1_rtc_07C36A_S35E018_2025_11_26_VV.tif: 106569427
+  s1_rtc_07C36A_S35E018_2025_11_26_metadata.json: 4225
+  s1_rtc_07C36A_S35E018_2025_11_26_metadata.xml: 21360
+  s1_rtc_07C36A_S35E018_2025_11_26_userdata.json: 3110
+recommended set: 14 files, 414752512 B (395.54 MiB); of which ANGLE 8367086 B, the other 12 files 406385426 B
+not proposed (AREA): 152798691 B

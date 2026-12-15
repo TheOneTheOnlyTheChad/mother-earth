@@ -1,30 +1,56 @@
-# C7 radar assessment: metadata responses read (15 Dec 2026)
+# C7 radar assessment: requests, retained bodies and the claims they support (rev 2, 15 Dec 2026)
 
-Claude · read about 07:45–08:45 SAST, 15 Dec 2026, in the built-in browser pane (the cloud workspace and the Mac shell cannot reach these hosts: proxy 403 / no route). Each body was fetched in the page and hashed there (Web Crypto SHA-256). **Bodies were not saved** (no file download); the values below are the in-page digests and the fields extracted from them. Every response is reproducible from its URL. If GPT wants the verbatim bodies retained, that is a small separate save on Chad's word.
+Claude · rev 2 answers GPT's R2 (`reviews/2026-12-15-signals-c7radar-assessment-review-gpt.md`). Rev 1 recorded in-page digests only; rev 2 retains the bodies the assessment relies on, gives each request in full, and maps claims to bodies. Claims whose bodies are not retained are removed from the assessment or marked as such.
 
-**Nothing downloaded:** no image, mask, angle, area or GRD file; no range read of imagery. One `HEAD` of `s1_rtc_07C36A_S35E018_2025_11_26_VV.tif` was attempted in a combined call that returned no result; a HEAD carries no body, and nothing from it is used.
+**Who fetched:**
+- **GPT:** fetched independently on 15 Dec (zip entries timed 09:02–09:03). Taken unchanged from `SIGNALS-C7-RADAR-ASSESSMENT-REVIEW-EVIDENCE-2026-12-15.zip`, folder `independent/`, and renamed with a `gpt-` prefix.
+- **Claude:** fetched in the built-in browser pane on 15 Dec and hashed in the page with Web Crypto SHA-256.
+- **Match:** where both fetched the same request, the digests are compared below.
 
-| # | Request (GET) | Status | Bytes | SHA-256 | Used for |
+No imagery, mask, ANGLE, AREA, GRD or DEM file, and no range of one, was requested by either. Catalogues change over time: these bodies are the record of what was read, not a promise that a re-run returns the same bytes.
+
+## Retained bodies (`bodies/`)
+| File | Request (GET, in full) | Fetched by | Bytes | SHA-256 | Claude's rev 1 digest |
 |---|---|---|---|---|---|
-| 1 | `https://stac.dataspace.copernicus.eu/v1/collections` (paged, limit 100) | 200 | — (paged; ids only) | — | Sentinel-1 collection ids: `sentinel-1-etad, -global-mosaics, -grd, -ocn, -ocn-wv, -slc, -slc-burst, -slc-wv` (443 collections in all) |
-| 2 | `https://stac.dataspace.copernicus.eu/v1/collections/sentinel-1-grd/items?bbox=18.3,-34.39,18.84,-33.76&datetime=2025-11-11T00:00:00Z/2025-12-09T23:59:59Z&limit=100` | 200 | 132,093 | `74841de85ccfa398572b32681ca53591bb110b64237def3afc70f3994faca409` | 8 GRD COG items (all S1A, ascending, orbits 29/131); asset sizes; footprints; incidence |
-| 3 | `https://catalogue.dataspace.copernicus.eu/odata/v1/Products?$filter=Collection/Name eq 'SENTINEL-1' and Intersects(C7 query box) and ContentDate/Start in (2025-11-11, 2025-12-10)&$top=200` | 200 | 107,273 | `ec05eed550cbf9e91cb1af817cc88ea232c7c02e32655c034d029324a5baa1ac` | 56 products, all S1A (RAW, SLC, GRDH, GRDH COG, OCN, ETA; two WV) |
-| 3b | same, with the **exact crop** polygon `(18.2814 -34.3903, 18.8358 -34.3903, 18.8358 -33.7644, 18.2814 -33.7644)` | 200 | 107,273 | `ec05eed5…a1ac` (identical to #3) | confirms #3 for the exact crop |
-| 4 | `https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-1-rtc` | 200 | — | — | licence `CC-BY-4.0`; processor Catalyst; licensor/host Microsoft; PlanetDEM; account needed for SAS tokens; methodology text |
-| 5 | `https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=sentinel-1-rtc&bbox=18.3,-34.39,18.84,-33.76&datetime=2025-11-11T00:00:00Z/2025-12-09T23:59:59Z&limit=50` | 200 | 49,820 | `370f3e43846b080fe54b06a02cd98dda12129ce6e8e509088e25b2e7aeffe993` | the same 8 acquisitions as RTC items; 26 Nov item: EPSG:32733, 10 m, float32 gamma0, VV 1,858,114,455 B |
-| 6 | `https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/?list-type=2&prefix=s1_rtc/S34E018/2025/11/26/` | 200 | — | `7d3ae1294e58859dd329f789c61013683de20b112ff4fba3263b0e196949546f` | 8 objects of datatake 07C36A: sizes, LastModified, ETags (§4 of the assessment) |
-| 7 | same, prefix `s1_rtc/S35E018/2025/11/26/` | 200 | — | `d9ceaf0d435cb9aebf89c5e5dc2f395dd4e4e9279f1af72c988ad015e640b6c1` | 8 objects of datatake 07C36A |
-| 8 | `…/s1_rtc/S34E018/2025/11/26/07C36A/s1_rtc_07C36A_S34E018_2025_11_26_metadata.json` | 200 | 4,416 | `f424a1d60ab172e69aef7719a31774ba2536af875076ac936748a5cb73a6f959` | STAC item: times, orbit, polygon of valid data, `derived_from` GRD ids |
-| 9 | `…/S34E018/…_userdata.json` | 200 | 3,110 | `0f5859c096cc2349cf98abff1e7aa3a40bd56686b942b4a41d9055384d0fbc15` | the two source GRDs with their data footprints; Sentinel Hub service 5.87.2 |
-| 10 | `…/S34E018/…_metadata.xml` (CARD4L NRB) | 200 | 21,527 | `fe7a362b5e2eb63bcfa5e988e02efedbdc57d09500e9806af4bc882278824f2e` | processing record (gamma0, noise removal, GLO-30 2021 DEM, EGM2008, Range-Doppler TC, 2×2 block average, geolocation estimates, mask codes) |
-| 11 | `…/S35E018/…_metadata.json` | 200 | 4,225 | `0442531b1788e73334321e25c59e64056c5e5654dea7f4d1e18afc12a2e3c702` | tile fully covered (polygon = tile) |
-| 12 | `…/S35E018/…_metadata.xml` | 200 | 21,360 | `cfac3caa6deedb22dd473168fb7e751c918f748fd03e30100e33be73b7be9ccd` | same DEM, filter |
-| 13 | `…/S35E018/…_userdata.json` | 200 | 3,110 | `0f5859c0…fc15` (identical to #9) | same two source GRDs |
+| `gpt-S34E018-listing.xml` | `https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/?list-type=2&prefix=s1_rtc/S34E018/2025/11/26/` | GPT | 3,225 | `7d3ae1294e58859dd329f789c61013683de20b112ff4fba3263b0e196949546f` | identical |
+| `gpt-S35E018-listing.xml` | `https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/?list-type=2&prefix=s1_rtc/S35E018/2025/11/26/` | GPT | 3,227 | `d9ceaf0d435cb9aebf89c5e5dc2f395dd4e4e9279f1af72c988ad015e640b6c1` | identical |
+| `gpt-S34E018-metadata.json` | `https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/S34E018/2025/11/26/07C36A/s1_rtc_07C36A_S34E018_2025_11_26_metadata.json` | GPT | 4,416 | `f424a1d60ab172e69aef7719a31774ba2536af875076ac936748a5cb73a6f959` | identical |
+| `gpt-S34E018-metadata.xml` | `…/s1_rtc/S34E018/2025/11/26/07C36A/s1_rtc_07C36A_S34E018_2025_11_26_metadata.xml` (same host) | GPT | 21,527 | `fe7a362b5e2eb63bcfa5e988e02efedbdc57d09500e9806af4bc882278824f2e` | identical |
+| `gpt-S34E018-userdata.json` | `…/s1_rtc/S34E018/2025/11/26/07C36A/s1_rtc_07C36A_S34E018_2025_11_26_userdata.json` | GPT | 3,110 | `0f5859c096cc2349cf98abff1e7aa3a40bd56686b942b4a41d9055384d0fbc15` | identical |
+| `gpt-S35E018-metadata.json` | `…/s1_rtc/S35E018/2025/11/26/07C36A/s1_rtc_07C36A_S35E018_2025_11_26_metadata.json` | GPT | 4,225 | `0442531b1788e73334321e25c59e64056c5e5654dea7f4d1e18afc12a2e3c702` | identical |
+| `gpt-S35E018-metadata.xml` | `…/s1_rtc/S35E018/2025/11/26/07C36A/s1_rtc_07C36A_S35E018_2025_11_26_metadata.xml` | GPT | 21,360 | `cfac3caa6deedb22dd473168fb7e751c918f748fd03e30100e33be73b7be9ccd` | identical |
+| `gpt-S35E018-userdata.json` | `…/s1_rtc/S35E018/2025/11/26/07C36A/s1_rtc_07C36A_S35E018_2025_11_26_userdata.json` | GPT | 3,110 | `0f5859c0…fc15` (identical to S34's) | identical |
+| `gpt-cdse-grd.json` | `https://stac.dataspace.copernicus.eu/v1/collections/sentinel-1-grd/items?bbox=18.3,-34.39,18.84,-33.76&datetime=2025-11-11T00:00:00Z/2025-12-09T23:59:59Z&limit=100` | GPT | 132,093 | `74841de85ccfa398572b32681ca53591bb110b64237def3afc70f3994faca409` | identical |
+| `gpt-pc-collection.json` | `https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-1-rtc` | GPT | 8,760 | `a1a44a77c43cdcc94c98cfce407f80bddc176e6f765a83ca4fd8afda943e0b9c` | not hashed by Claude |
+| `cdse-odata-s1-exactcrop-names.json` | `https://catalogue.dataspace.copernicus.eu/odata/v1/Products?$filter=Collection%2FName%20eq%20'SENTINEL-1'%20and%20OData.CSC.Intersects(area%3Dgeography'SRID%3D4326%3BPOLYGON((18.2814%20-34.3903%2C18.8358%20-34.3903%2C18.8358%20-33.7644%2C18.2814%20-33.7644%2C18.2814%20-34.3903))')%20and%20ContentDate%2FStart%20gt%202025-11-11T00%3A00%3A00.000Z%20and%20ContentDate%2FStart%20lt%202025-12-10T00%3A00%3A00.000Z&$select=Name&$top=200&$orderby=ContentDate/Start asc` | Claude, between about 09:00 and 09:10 SAST (in the page, then copied into Git and checked) | 11,175 | `f822a629fe442e65b1849721eb2c151eca650171e0b943e3228af4c0b44394eb` | new request (rev 2) |
 
-**Documentation read (summarising fetches; discovery only, to be read in full before any final rights wording, per Chad's 24 Nov rule):**
-- Digital Earth Africa Sentinel-1 specification: `https://docs.digitalearthafrica.org/en/latest/data_specs/Sentinel-1_specs.html`.
-- AWS Open Data registry entry: `https://registry.opendata.aws/deafrica-sentinel-1/` (no AWS account required; `--no-sign-request`; citation template; Yuan et al. 2022, doi:10.3390/rs14020351).
-- Copernicus DEM GLO-30 licence (PDF): `https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf` (Article 6 notices).
-- CDSE openEO credits (ESA EO4Society, 18 May 2026: 10,000 free credits a month).
+The OData body was copied from the page into Git and checked: the file's sha256 equals the in-page digest, so it is byte-identical. It holds 56 product names, all prefixed `S1A`.
 
-**Script:** `c7r_geometry.py` (sha256 `08ad546b…fe46`) and its output `c7r_geometry.out.txt` (sha256 `08deeef6…9721`): crop coverage, tile windows, time offsets and byte sums from the values above. Python 3 with shapely 2.2.0 and pyproj 3.8.0.
+## Requests read in rev 1 whose bodies are not retained (claims removed or qualified)
+| Request | Rev 1 digest | What rev 2 does with its claims |
+|---|---|---|
+| CDSE OData, C7 query box and exact crop, all fields, `$top=200` | 107,273 B, `ec05eed5…a1ac` (both identical) | the 56-product, S1A-only claim now rests on the retained `$select=Name` body above (same filter) |
+| `https://stac.dataspace.copernicus.eu/v1/collections` (paged) | not hashed | the list of Sentinel-1 collection ids is dropped (not needed) |
+| `https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=sentinel-1-rtc&bbox=18.3,-34.39,18.84,-33.76&datetime=2025-11-11T00:00:00Z/2025-12-09T23:59:59Z&limit=50` | 49,820 B, `370f3e43…e993` | R3's per-file size and UTM-zone details are dropped; R3 is rejected on the account requirement, which rests on the retained collection body |
+
+## Claims → bodies (assessment rev 2)
+| Claim | Body |
+|---|---|
+| 56 Sentinel-1 products over the exact crop, 11 Nov – 10 Dec 2025, all S1A; both 26 Nov source GRDs listed | `cdse-odata-s1-exactcrop-names.json` |
+| 8 GRD frames on five dates; times, relative orbits, ascending; CDSE COG VV+VH sizes (2,098,856,427 B for the two 26 Nov frames) | `gpt-cdse-grd.json` |
+| Planetary Computer RTC: CC-BY-4.0, Catalyst, PlanetDEM, account needed for SAS tokens | `gpt-pc-collection.json` |
+| `s1_rtc` files, sizes, ETags, LastModified; 14-file set 414,752,512 B; AREA 152,798,691 B | `gpt-S3{4,5}E018-listing.xml` |
+| tile valid-data polygons, times, orbit, `derived_from` GRDs | `gpt-S3{4,5}E018-metadata.json` |
+| CARD4L processing record (γ⁰, noise removal, GLO-30 2021, EGM2008, Range-Doppler, 2×2 block average, mask codes, geolocation and radiometric fields, incidence range) | `gpt-S3{4,5}E018-metadata.xml` |
+| both tiles from the same two source GRDs and service version 5.87.2 | `gpt-S3{4,5}E018-userdata.json` |
+| coverage 100 % / 37.55 % / 62.45 %, clearance, target-grid populations, time offsets, byte sums | `c7r_geometry.py` → `c7r_geometry.out.txt` (parses the bodies above and `assets/signals/s2pair/SOURCE.json`) |
+
+## Documents read in full (not stored in Git; texts extracted in the browser pane)
+| Document | URL | Bytes | SHA-256 of the fetched file |
+|---|---|---|---|
+| Legal notice on the use of Copernicus Sentinel Data and Service Information (PDF, 2 pp.) | `https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice` | 115,881 | `fa2955ff48a1d82e77fc7296d63681670ecdb9d2811a0505ae60d0683b62fa64` |
+| Licence for the use of the Copernicus WorldDEM-30 (PDF, 3 pp.) | `https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf` | 113,786 | `9cd37d37ea654bbcaf0a2e059e6a3a5b5f76072824d8dd860ccf274ada8951bd` |
+| Yuan et al. 2022, Remote Sensing 14(2):351 (HTML, CC BY) | `https://www.mdpi.com/2072-4292/14/2/351/htm` | — | — (read for method sentences; quoted under 15 words) |
+| DE Africa Sentinel-1 specification; AWS registry entry | `https://docs.digitalearthafrica.org/en/latest/data_specs/Sentinel-1_specs.html`; `https://registry.opendata.aws/deafrica-sentinel-1/` | — | — |
+
+**Disclosure:** one attempt to save the full-field OData body through a browser download (shortly before, in the same window) did not land in Downloads; it may have shown a save dialog on Chad's screen. No retry. The retained `$select=Name` body replaces it.

@@ -1,0 +1,98 @@
+{
+  "stac_version" : "1.0.0-beta.2",
+  "stac_extensions" : [ "sat", "sar", "proj" ],
+  "id" : "S35E018_2025_11_26_07C36A",
+  "type" : "Feature",
+  "geometry" : {
+    "type" : "Polygon",
+    "coordinates" : [ [ [ 18.0, -35.0 ], [ 19.0, -35.0 ], [ 19.0, -34.0 ], [ 18.0, -34.0 ], [ 18.0, -35.0 ] ] ]
+  },
+  "bbox" : [ 18.0, -35.0, 19.0, -34.0 ],
+  "properties" : {
+    "datetime" : "2025-11-26T17:33:58.283137Z",
+    "start_datetime" : "2025-11-26T17:33:58.283137Z",
+    "end_datetime" : "2025-11-26T17:34:52.318032Z",
+    "constellation" : "sentinel-1",
+    "instruments" : [ "c-sar" ],
+    "platform" : "sentinel-1a",
+    "proj:epsg" : 4326,
+    "odc:region_code" : "S35E018",
+    "odc:product" : "s1_rtc",
+    "odc:processing_datetime" : "2025-11-26T20:45:23.646681523Z",
+    "sar:instrument_mode" : "IW",
+    "sar:frequency_band" : "C",
+    "sar:center_frequency" : 5.405,
+    "sar:polarizations" : [ "VV", "VH" ],
+    "sar:product_type" : "RTC",
+    "sar:observation_direction" : "right",
+    "sat:orbit_state" : "ascending",
+    "sat:relative_orbit" : 29,
+    "sat:absolute_orbit" : 62051
+  },
+  "assets" : {
+    "vv" : {
+      "href" : "s3://deafrica-sentinel-1/s1_rtc/S35E018/2025/11/26/07C36A/s1_rtc_07C36A_S35E018_2025_11_26_VV.tif",
+      "title" : "s1_rtc_07C36A_S35E018_2025_11_26_VV",
+      "type" : "image/tiff; application=geotiff; profile=cloud-optimized",
+      "description" : "polarization VV",
+      "roles" : [ "data" ],
+      "proj:shape" : [ 5000, 5000 ],
+      "proj:transform" : [ 0.0002, 0.0, 18.0, 0.0, -0.0002, -34.0 ],
+      "sar:polarizations" : [ "VV" ]
+    },
+    "area" : {
+      "href" : "s3://deafrica-sentinel-1/s1_rtc/S35E018/2025/11/26/07C36A/s1_rtc_07C36A_S35E018_2025_11_26_AREA.tif",
+      "title" : "s1_rtc_07C36A_S35E018_2025_11_26_AREA",
+      "type" : "image/tiff; application=geotiff; profile=cloud-optimized",
+      "description" : "normalized scattering area",
+      "roles" : [ "data" ],
+      "proj:shape" : [ 5000, 5000 ],
+      "proj:transform" : [ 0.0002, 0.0, 18.0, 0.0, -0.0002, -34.0 ]
+    },
+    "vh" : {
+      "href" : "s3://deafrica-sentinel-1/s1_rtc/S35E018/2025/11/26/07C36A/s1_rtc_07C36A_S35E018_2025_11_26_VH.tif",
+      "title" : "s1_rtc_07C36A_S35E018_2025_11_26_VH",
+      "type" : "image/tiff; application=geotiff; profile=cloud-optimized",
+      "description" : "polarization VH",
+      "roles" : [ "data" ],
+      "proj:shape" : [ 5000, 5000 ],
+      "proj:transform" : [ 0.0002, 0.0, 18.0, 0.0, -0.0002, -34.0 ],
+      "sar:polarizations" : [ "VH" ]
+    },
+    "metadata" : {
+      "href" : "s3://deafrica-sentinel-1/s1_rtc/S35E018/2025/11/26/07C36A/s1_rtc_07C36A_S35E018_2025_11_26_metadata.xml",
+      "title" : "s1_rtc_07C36A_S35E018_2025_11_26_metadata",
+      "type" : "application/xml",
+      "roles" : [ "metadata", "card4l" ]
+    },
+    "angle" : {
+      "href" : "s3://deafrica-sentinel-1/s1_rtc/S35E018/2025/11/26/07C36A/s1_rtc_07C36A_S35E018_2025_11_26_ANGLE.tif",
+      "title" : "s1_rtc_07C36A_S35E018_2025_11_26_ANGLE",
+      "type" : "image/tiff; application=geotiff; profile=cloud-optimized",
+      "description" : "local incidence angle",
+      "roles" : [ "data" ],
+      "proj:shape" : [ 5000, 5000 ],
+      "proj:transform" : [ 0.0002, 0.0, 18.0, 0.0, -0.0002, -34.0 ]
+    },
+    "mask" : {
+      "href" : "s3://deafrica-sentinel-1/s1_rtc/S35E018/2025/11/26/07C36A/s1_rtc_07C36A_S35E018_2025_11_26_MASK.tif",
+      "title" : "s1_rtc_07C36A_S35E018_2025_11_26_MASK",
+      "type" : "image/tiff; application=geotiff; profile=cloud-optimized",
+      "description" : "data mask",
+      "roles" : [ "data" ],
+      "proj:shape" : [ 5000, 5000 ],
+      "proj:transform" : [ 0.0002, 0.0, 18.0, 0.0, -0.0002, -34.0 ]
+    }
+  },
+  "links" : [ {
+    "href" : "s3://deafrica-sentinel-1/s1_rtc/S35E018/2025/11/26/07C36A/s1_rtc_07C36A_S35E018_2025_11_26_metadata.json",
+    "rel" : "self",
+    "type" : "application/json"
+  }, {
+    "href" : "s3://sentinel-s1-l1c/GRD/2025/11/26/IW/DV/S1A_IW_GRDH_1SDV_20251126T173427_20251126T173452_062051_07C36A_0489",
+    "rel" : "derived_from"
+  }, {
+    "href" : "s3://sentinel-s1-l1c/GRD/2025/11/26/IW/DV/S1A_IW_GRDH_1SDV_20251126T173358_20251126T173427_062051_07C36A_99A1",
+    "rel" : "derived_from"
+  } ]
+}
