@@ -1,0 +1,117 @@
+{
+ "observation": "sig-1-sentinel1a-s1rtc-07C36A-20251126: Sentinel-1A IW, relative orbit 29, ascending, 26 Nov 2025 17:33:58-17:34:52 UTC; tiles S34E018, S35E018",
+ "product": "Digital Earth Africa s1_rtc (gamma0 RTC, Copernicus DEM GLO-30; Yuan et al. 2022, doi:10.3390/rs14020351)",
+ "inputs": {
+  "list": "phase1/signals/c7r-acquisition-list.json",
+  "list_sha256": "8ba5b5d6e5626d48036f313819d7df145bb0c808b3b7d5856b0702626cfd45d6",
+  "files_used": {
+   "s1_rtc_07C36A_S34E018_2025_11_26_VV.tif": 91008809,
+   "s1_rtc_07C36A_S34E018_2025_11_26_VH.tif": 94367407,
+   "s1_rtc_07C36A_S34E018_2025_11_26_MASK.tif": 130640,
+   "s1_rtc_07C36A_S35E018_2025_11_26_VV.tif": 106569427,
+   "s1_rtc_07C36A_S35E018_2025_11_26_VH.tif": 114120916,
+   "s1_rtc_07C36A_S35E018_2025_11_26_MASK.tif": 130479
+  },
+  "checks": "size and MD5 = ETag"
+ },
+ "grid": {
+  "crs": "EPSG:32734",
+  "affine": [
+   60,
+   0,
+   250020,
+   0,
+   -60,
+   6260740
+  ],
+  "cells": [
+   827,
+   1139
+  ],
+  "population": 938025
+ },
+ "method": "assessment rev 2.2 §5 with amendment A1 (zero valid in the linear mean; log after averaging; f >= 0.5; mean <= 0 excluded); exact area weighting, A1 kernel",
+ "a1_script_sha256": "2cad5c73a6d66c5cbcbccaca77ee364e215e42d44ec135bd99db31601107ca38",
+ "a1_run_sha256": "3d00df5d9e1b7918df6b64f40caddfd424d63526f22ba9bd3cc5b8635056a02b",
+ "ranges_db": {
+  "vv": [
+   -23.72,
+   1.98
+  ],
+  "vh": [
+   -45.07,
+   -7.06
+  ]
+ },
+ "ranges_rule": "p0.5 / p99.5 of valid dB over the population, rounded; frozen by Chad 15 Dec 2026",
+ "clip_pct_low_high": {
+  "vv": [
+   0.499,
+   0.499
+  ],
+  "vh": [
+   0.5,
+   0.5
+  ]
+ },
+ "excluded_cells_grid": {
+  "vv": 1053,
+  "vh": 1132
+ },
+ "zero_source_cells": {
+  "vv": 93,
+  "vh": 381154
+ },
+ "reasons_classes": [
+  "not covered",
+  "no data",
+  "radar shadow",
+  "not a number",
+  "noise-corrected mean ≤ 0"
+ ],
+ "qualifications": [
+  "mean of the provider's zero-clipped values: an unknown upward bias remains where clipping happened",
+  "'noise-corrected mean <= 0': non-positive noise-corrected return, consistent with a weak signal near the noise floor",
+  "layover not masked; radar shadow excluded; display ranges are styling, not a sensitivity limit",
+  "about 33 h after Landsat 9: kinds of measurement, not change over time"
+ ],
+ "registration": {
+  "versus": "Landsat 9 SR_B5",
+  "median_offset_m": 10.6,
+  "applied": false,
+  "wording": "estimated median relative offset in tested land windows"
+ },
+ "assets": {
+  "vv-60m.webp": {
+   "bytes": 234252,
+   "sha256": "65cdb76bf0b941c164199eecf04ddb214dcee2cfb2b2ea7933889cad1d8b6411"
+  },
+  "vh-60m.webp": {
+   "bytes": 253062,
+   "sha256": "f4ae7272f0cfdcb08f0555a82d7d133aa6c97b37c74971a7b9baf1e68cf81fe6"
+  },
+  "reasons-vv-60m.png": {
+   "bytes": 1762,
+   "sha256": "a02e8bdbd310fa80ac7a47c9591117228f55d6fd273c2e2dc3589cc04f3b405f"
+  },
+  "reasons-vh-60m.png": {
+   "bytes": 1938,
+   "sha256": "bacd7d1caa996ded3190118f854da29bd48706afa6ab93b34e03ef6d63280ab4"
+  },
+  "places.json": {
+   "bytes": 1165,
+   "sha256": "8cbc772fbb8f91eee39702e6b665e6aa7cd9d2efea6fd24293f65c3d1e678291"
+  }
+ },
+ "encoder": {
+  "webp_quality": 80,
+  "webp_alpha": "lossless (alpha_quality 100)",
+  "method": 6,
+  "pillow": "12.3.0",
+  "numpy": "2.2.6",
+  "rasterio": "1.4.4",
+  "pyproj": "3.7.1"
+ },
+ "last_checked": "2026-12-15",
+ "licence": "Contains modified Copernicus Sentinel data 2025 (EU Legal Notice); processing by Digital Earth Africa (s1_rtc) with Copernicus WorldDEM-30 (credit as Sources); resampling, dB pictures and readouts by Mother Earth"
+}
