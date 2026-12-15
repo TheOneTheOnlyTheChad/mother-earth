@@ -55,7 +55,9 @@ Rows: 91; served use found: 67; unknown: 24; stale "not on a page" headings: 5.
 - **Placement determination:** none — REGISTER line 6 (4 Nov 2026) is an open question, not a determination; current placement is kept
 - **Open questions:** placement (REGISTER line 6); source states required wording — confirm the visible credit carries it verbatim
 
-## C05 · NASA GIBS — WMS imagery (VIIRS NOAA-20 true colour)
+## C05 · NASA GIBS — WMS imagery (VIIRS true colour; NOAA-21 since 8 Nov 2026, NOAA-20 before)
+
+- **Heading corrected 15 Dec 2026 (records only):** reconciled with the REGISTER heading. This row previously read "VIIRS NOAA-20 true colour". The current backdrop is `VIIRS_NOAA21_CorrectedReflectance_TrueColor`, named through `app.js` `IMG_LAYER` (the credit at `app.js:324` and the label at `index.html:552` take the satellite from it). `animals-globe.js:17` holds its own matching constant, a second place to maintain, currently matching. Night lights (`nightlights.js`) and FIRMS remain NOAA-20. The status, lines and open questions below are unchanged.
 
 - **Status:** organisation named only — review (may be another product)
 - **Pages/files using it:** animals-globe.js, app.js, index.html, nightlights.js, sources.html, tides.html (25 lines)

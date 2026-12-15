@@ -311,6 +311,7 @@ All are pinned, with no poll. The full rows are filled from each viewer's status
 
   This is not a page mode. Contract row PC-H13.
 - **Inputs:** the original UX review is **unlocated** and carried as such. The recovered rev 1 spec (`MOTHER-EARTH-UNIFIED-WORKSPACE-SPEC-REV1-ORIGINAL-2026-12-09.txt`) is a separate document and is not that review.
+  - *Correction, 15 Dec 2026 (appended; the line above is kept as the record of 14 Dec):* owner-supplied Gemini review text received 15 December 2026, filed unchanged as `docs/concepts/MOTHER-EARTH-GEMINI-UX-REVIEW-AS-SUPPLIED-2026-12-15.txt` (sha256 `52a667e3…0f81`). Its original file, date and site commit remain unverified. Rev 3 and Chad's later decisions govern. See `INPUTS.md`.
 
 ## Raised, not acted on
 

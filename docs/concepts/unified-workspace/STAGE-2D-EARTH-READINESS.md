@@ -129,3 +129,7 @@ Notes:
 - Imagery: `IMG_DAY` = now − 36 h (UTC date), labelled "not live" with its date and the dark-area caveat; the backdrop is the only direct source call.
 - Optional layers fetch only when switched on; nothing is requested for them at page open.
 - Kept-history statements (`ME.KEPT`, `HIST_LAYERS`) and the comparisons' "source-provided" vs "Mother Earth's subtraction" labels.
+
+## Update, 15 Dec 2026 (after GPT's recheck review)
+- The record reconciliations proposed in §1 and §2 are **applied, records only**: the REGISTER GIBS heading and coverage policy, the C05 credit-map row (md and json), and the NSIDC dated correction and current status, including GPT's independent read of the deployed `/snapshot/seaice` at 05:23 SAST. No page, hub or deployment change was made, and attribution placement stays open.
+- GPT's qualifications: the runtime check above is **phone layout only**; the suite inventory is **static and heuristic**, not a run count. The desktop pass, the width-matched runtime contract and the curated test matrix are in `STAGE-2D-EARTH-PROOF-PREP.md`.

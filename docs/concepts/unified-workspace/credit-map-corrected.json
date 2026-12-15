@@ -232,7 +232,8 @@
   ]
  },
  {
-  "entry": "NASA GIBS — WMS imagery (VIIRS NOAA-20 true colour)",
+  "entry": "NASA GIBS — WMS imagery (VIIRS true colour; NOAA-21 since 8 Nov 2026, NOAA-20 before)",
+  "entry_correction": "15 Dec 2026, records only: heading reconciled with the REGISTER (was \"VIIRS NOAA-20 true colour\"). Current backdrop VIIRS_NOAA21_CorrectedReflectance_TrueColor via app.js IMG_LAYER; animals-globe.js holds its own matching constant (duplicate maintenance point, currently matching). FIRMS and night lights remain NOAA-20. Status, lines and open questions unchanged.",
   "tokens": [
    "NASA GIBS"
   ],

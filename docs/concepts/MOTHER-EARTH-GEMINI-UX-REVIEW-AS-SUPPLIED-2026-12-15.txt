@@ -1,0 +1,53 @@
+I’ve reviewed all seven pages of Mother Earth. The scientific rigor and epistemic honesty here are genuinely impressive—explicitly separating Observed, Computed, Modelled, and Reference data is rare and builds huge trust.
+However, across the seven pages, the site currently feels like seven separate engineering demos sharing a top nav bar rather than one cohesive product. If I were leading the UX/UI cleanup, I would focus on unifying the layout architecture, taming the wall of methodology text, and standardizing your interactive controls.
+
+1. Standardize the Page Anatomy (Layout & Navigation)
+
+Right now, every page introduces slightly different navigation patterns and spatial hierarchies:
+• Inconsistent Wayfinding: Moon and Sun have a Back to Earth button, Animals has ← World View, while Timeline, Tides, and Signals rely solely on the top nav. Drop the ad-hoc back links and highlight the active page cleanly in the main top bar (Earth now / World View should also use one consistent name).
+• Inconsistent Page Headers: Some pages lead with an H1 (Timeline, Signals), while others jump straight into H2 (How the Moon and Sun shape the tides, Animal journeys). Establish a single, predictable header block across all pages: Page Title + One-Line Scope Summary + Epistemic Status Pill (e.g., Live & Dated Feeds, Historical Archive, or Idealised Model).
+• Unify the Stage + Inspector Pattern: World View puts the interactive globe front and center with a collapsible drawer (Readings, Explore, Optional layers). Meanwhile, Moon and Signals dump massive blocks of controls and explanations above or around the visual. Use one universal layout:
+	• Desktop: 65–70% interactive stage on the left; 30–35% tabbed/scrollable control & readout inspector on the right.
+	• Mobile: Sticky top visual stage (45vh) with a bottom sheet drawer for layers, controls, and readouts.
+
+2. Progressive Disclosure for "What this is and is not"
+
+Your methodology notes, caveats, and data provenance are a superpower, but placing 500–1,500 words of dense disclaimers inline breaks the visual flow—especially on Moon and Signals.
+• Move caveats out of the primary flow: Keep a crisp 1–2 sentence plain-English summary visible on the card so users don't misread the data.
+• Create a standardized "Provenance & Limits" drawer/modal: Tuck "What this is and is not", "Sources and method", and "How this was made" behind a consistent ⓘ Data & Limits button on every card or layer. Users who want the DOIs, grid resolutions, and edge-case rules get them in one click; casual explorers aren't visually overwhelmed.
+• Collapse long data tables by default: On Signals (the 4-part frequency/band reference table) and Moon (the 145-group CRaTER table), show a compact summary or sparkline first and keep the full raw table behind an expandable View full table (N rows) toggle.
+
+3. Build a Shared Component & Control System
+
+Across the pages, the same actions use different UI patterns:
+• Standardize Toggles & Radios: World View and Animals use Observed off / switch on cards, Moon and Sun use raw HTML checkboxes [x] and radios [-], and Tides mixes sliders, checkboxes, and buttons. Replace all of these with three clean, styled primitives:
+	1. Toggle Switch (for independent overlays like Day/night or Orbital objects).
+	2. Segmented Pill Control (for mutually exclusive modes like Reference vs. Recent on Sun, Both / Moon / Sun on Tides, or Frequency vs. Period on Signals).
+	3. Unified Timeline Scrubber (currently Moon, Sun, Tides, and Animals each implement different ◀ 0 ▶ playback bars).
+• Color-Code Epistemic Badges: You already tag sections with Observed, Computed, Modelled, Analysed, Reference, and Catalogued. Turn these into a strict, color-coded pill system across the entire site (e.g., emerald for Observed, amber for Computed/Analysed, violet for Modelled, slate for Reference) so users recognize data certainty at a glance.
+• Fix Raw Text Artifacts: Clean up minor rendering glitches like the empty ### heading under Census counts Sea on Animals, literal 1. 1. double-numbering in Signals, and the raw --:--:-- UTC placeholder before JS hydrates.
+
+4. Page-by-Page Quick Wins
+
+
+Page	Core UX Friction	High-Impact Fix
+World View	Overwhelming right-hand drawer mixing live feeds, static models, and Met museum art.	Group layers into three tabs: Live / Near-Real-Time, Atmosphere & Ocean, and Archive & Sky.
+Timeline	Heavy text vertical scroll when the JS axis isn't visible; Pliny's Vesuvius entry is massive compared to extinction entries.	Give every entry a uniform card height with a "Read full evidence & sources" slide-over panel.
+Moon	Button soup (Show height, Show temperature, Turn to south pole, Read at centre all stacked together).	Group surface maps into one Surface Layer dropdown, and move camera shortcuts (South Pole, Apollo 11, 2013 Pass) into a small floating map toolbar.
+Sun	Cleanest layout of the 3D pages, but Parker Solar Probe charts and WISPR imagery sit far below the fold.	Put the Sun globe and Parker's orbit/telemetry in a split or tabbed view so users connect solar activity with the probe's measurements.
+Tides	Great interactive concept, but the 5-point explanation and model equations push the controls around.	Keep the 3D ocean + Phase Presets (New, First Quarter, Full, Last Quarter) locked together in one viewport.
+Animals	Users have to scroll down past 4 journey toggles to read what the study actually tracked.	When a journey is toggled on, dynamically populate a single "Active Journey Inspector" card right beside the globe.
+Signals	Feels like a long academic textbook chapter; jumping between sections 1–12B requires heavy scrolling.	Turn the 12-item Catalogue into a sticky left sidebar or horizontal filter bar so users can switch phenomena without losing their place.
+
+
+Recommended First Step
+
+Start by creating a single design-tokens.css and shell.js (or shared component template) that enforces:
+1. One global header + active state.
+2. One standard CSS grid for the Interactive Stage + Side Inspector.
+3. One reusable <details> / drawer component for all "What this is and is not" blocks.
+Once those three patterns are locked in, every page will immediately feel like part of the same instrument panel.
+If you'd like to dive straight into implementation, let me know:
+• Whether you want a unified design-tokens.css + layout skeleton you can drop into the repo
+• Which specific page (e.g., World View, Moon, or Signals) you want to refactor first
+• Your preferred visual aesthetic (e.g., dark aerospace instrument panel vs. crisp scientific light theme)
