@@ -81,7 +81,7 @@
  */
 
 const SCHEMA_VERSION = 1;
-const COLLECTOR_VERSION = '0.6.25';
+const COLLECTOR_VERSION = '0.6.26';
 const CELL_DEG = 4;                       // §4.2: stay at 4° until needed
 const OPENSKY_DAILY_CREDITS = 4000;       // §4.3
 const OPENSKY_SOFT = 0.80, OPENSKY_HARD = 0.95;
@@ -1258,7 +1258,8 @@ async function collectSeaIce(env, scheduledMs) {
 
 // ---------------------------------------------------------------- Global Forest Watch integrated deforestation alerts (GLAD-L + GLAD-S2 + RADD)
 
-/* Counts of 10 m alert pixels published in the last FOREST_WINDOW_DAYS, per 4° cell, grouped by GFW's confidence
+/* Counts of 10 m alert pixels first detected (gfw_integrated_alerts__date, the earliest detection date) on or after each cell's own
+ * since, per 4° cell, as held in the dataset version that answered, grouped by GFW's confidence
  * (nominal | high | highest — as delivered 1 Nov 2026; the how-to says low/nominal/high). We never pull the pixels.
  * Measured 1 Nov 2026 (Mac, gfw-timing.sh): one 4° cell is 2–25 s cold and hits a 30 s gateway cap (HTTP 504) on
  * roughly half of cold queries; GFW caches the finished result, so the same query answers in 2–11 s on the next ask.
@@ -1344,7 +1345,7 @@ async function collectForest(env, scheduledMs) {
   const answered = Object.keys(cells).length;
   const status = okN ? 'ok' : (stillPending.length === todo.length ? 'degraded' : 'down');
   const e = envelope(layer, scheduledMs, since, today, status, cells, ['cell_id', 'west', 'south', 'east', 'north', 'nominal', 'high', 'highest', 'since', 'queried_at', 'version'], rows,
-    { quantity: `10 m alert pixels published in the last ${FOREST_WINDOW_DAYS} days per 4° cell, by GFW confidence (nominal | high | highest) — counts of pixels, never hectares or trends; detection date ≠ clearing date`,
+    { quantity: '10 m alert pixels first detected on or after each cell’s stated date, as held in its named dataset version, grouped by confidence; pixel counts, not hectares or trends. First detection is not the date of clearing.',
       window_days: FOREST_WINDOW_DAYS, cell_window_note: 'each cell carries its own since/queried_at; the sweep takes ~2 days',
       sweep: { cells_total: FOREST_CELLS.length, answered, queried_today: queriedToday, oldest_queried_at: oldest, pending: stillPending.length, per_run: FOREST_PER_RUN, cursor: st.cursor, this_run: notes },
       coverage_note: 'alert systems operate between 30°N and 30°S only; cells outside are unknown by definition, not zero. Within: partial — cloud and system coverage vary; counts can fall when low-confidence alerts are retracted (GLAD after 180 days, RADD after 90).',

@@ -9,5 +9,14 @@
     "read_back_at": "2026-11-24T18:02:15Z",
     "source": "timeline-r4-hub-rc at 0235545 (reviews/2026-11-24-hub-0.6.25-candidate.md, section 9)",
     "rollback": "0.6.24: phase1/worker.js at 72ea123, sha256 db4f9cdfd351aed3b920d1b0b87c63dfe260ebb150867be8a4772403b9a01aa5, 551400 bytes. Not while the page pins tl-2026-11-R4: roll the page back first"
+  },
+  "candidate": {
+    "version": "0.6.26",
+    "worker_sha256": "a9f1529e1a7f92b10015d30bdf63ccd5e4a008afd528d3eef1998600a202b616",
+    "worker_bytes": 551905,
+    "base_sha256": "d54323183ebd49acb1818b2cb68dc31a56e95c6ddc2fc8635303311837e9e24d",
+    "branch": "hub-forest-wording-rc, cut from main a62c0e5a0422157a4bfe72d468d9d11e3c10e2bb",
+    "what": "forest quantity wording and its source comment; version number. NOT deployed",
+    "packet": "reviews/2026-12-15-hub-forest-wording-candidate.md"
   }
 }
