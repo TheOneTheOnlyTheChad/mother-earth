@@ -1,0 +1,210 @@
+{
+ "S34E018|VH|crop_centres|MASK0": {
+  "cells": 0,
+  "negative": 0,
+  "nonfinite": 0,
+  "positive": 0,
+  "zero": 0
+ },
+ "S34E018|VH|crop_centres|MASK1": {
+  "cells": 3078439,
+  "negative": 0,
+  "nonfinite": 0,
+  "positive": 3065950,
+  "positive_min": 1.2012386918502926e-10,
+  "positive_p0_1": 2.7213663997827098e-06,
+  "zero": 12489,
+  "zero_signbit_negative": 0
+ },
+ "S34E018|VH|crop_centres|MASK2": {
+  "cells": 4278,
+  "negative": 0,
+  "nonfinite": 2385,
+  "positive": 1893,
+  "positive_min": 0.001397155225276947,
+  "positive_p0_1": 0.004400248173624277,
+  "zero": 0
+ },
+ "S34E018|VH|read_window|MASK0": {
+  "cells": 0,
+  "negative": 0,
+  "nonfinite": 0,
+  "positive": 0,
+  "zero": 0
+ },
+ "S34E018|VH|read_window|MASK1": {
+  "cells": 3284462,
+  "negative": 0,
+  "nonfinite": 0,
+  "positive": 3266664,
+  "positive_min": 4.0221822400487994e-11,
+  "positive_p0_1": 1.9672690996230813e-06,
+  "zero": 17798,
+  "zero_signbit_negative": 0
+ },
+ "S34E018|VH|read_window|MASK2": {
+  "cells": 4278,
+  "negative": 0,
+  "nonfinite": 2385,
+  "positive": 1893,
+  "positive_min": 0.001397155225276947,
+  "positive_p0_1": 0.004400248173624277,
+  "zero": 0
+ },
+ "S34E018|VV|crop_centres|MASK0": {
+  "cells": 0,
+  "negative": 0,
+  "nonfinite": 0,
+  "positive": 0,
+  "zero": 0
+ },
+ "S34E018|VV|crop_centres|MASK1": {
+  "cells": 3078439,
+  "negative": 0,
+  "nonfinite": 0,
+  "positive": 3078383,
+  "positive_min": 4.098090400361798e-08,
+  "positive_p0_1": 0.0006126836524344981,
+  "zero": 56,
+  "zero_signbit_negative": 0
+ },
+ "S34E018|VV|crop_centres|MASK2": {
+  "cells": 4278,
+  "negative": 0,
+  "nonfinite": 2385,
+  "positive": 1893,
+  "positive_min": 0.009564239531755447,
+  "positive_p0_1": 0.011122883297502995,
+  "zero": 0
+ },
+ "S34E018|VV|read_window|MASK0": {
+  "cells": 0,
+  "negative": 0,
+  "nonfinite": 0,
+  "positive": 0,
+  "zero": 0
+ },
+ "S34E018|VV|read_window|MASK1": {
+  "cells": 3284462,
+  "negative": 0,
+  "nonfinite": 0,
+  "positive": 3284369,
+  "positive_min": 4.098090400361798e-08,
+  "positive_p0_1": 0.0004762088356073946,
+  "zero": 93,
+  "zero_signbit_negative": 0
+ },
+ "S34E018|VV|read_window|MASK2": {
+  "cells": 4278,
+  "negative": 0,
+  "nonfinite": 2385,
+  "positive": 1893,
+  "positive_min": 0.009564239531755447,
+  "positive_p0_1": 0.011122883297502995,
+  "zero": 0
+ },
+ "S35E018|VH|crop_centres|MASK0": {
+  "cells": 0,
+  "negative": 0,
+  "nonfinite": 0,
+  "positive": 0,
+  "zero": 0
+ },
+ "S35E018|VH|crop_centres|MASK1": {
+  "cells": 5171199,
+  "negative": 0,
+  "nonfinite": 0,
+  "positive": 4820231,
+  "positive_min": 9.572918846512124e-12,
+  "positive_p0_1": 1.27442874031658e-07,
+  "zero": 350968,
+  "zero_signbit_negative": 0
+ },
+ "S35E018|VH|crop_centres|MASK2": {
+  "cells": 5341,
+  "negative": 0,
+  "nonfinite": 2805,
+  "positive": 2448,
+  "positive_min": 1.7649085748416837e-06,
+  "positive_p0_1": 3.236028078390518e-06,
+  "zero": 88,
+  "zero_signbit_negative": 0
+ },
+ "S35E018|VH|read_window|MASK0": {
+  "cells": 0,
+  "negative": 0,
+  "nonfinite": 0,
+  "positive": 0,
+  "zero": 0
+ },
+ "S35E018|VH|read_window|MASK1": {
+  "cells": 5429559,
+  "negative": 0,
+  "nonfinite": 0,
+  "positive": 5066203,
+  "positive_min": 9.572918846512124e-12,
+  "positive_p0_1": 1.2975776542134554e-07,
+  "zero": 363356,
+  "zero_signbit_negative": 0
+ },
+ "S35E018|VH|read_window|MASK2": {
+  "cells": 5341,
+  "negative": 0,
+  "nonfinite": 2805,
+  "positive": 2448,
+  "positive_min": 1.7649085748416837e-06,
+  "positive_p0_1": 3.236028078390518e-06,
+  "zero": 88,
+  "zero_signbit_negative": 0
+ },
+ "S35E018|VV|crop_centres|MASK0": {
+  "cells": 0,
+  "negative": 0,
+  "nonfinite": 0,
+  "positive": 0,
+  "zero": 0
+ },
+ "S35E018|VV|crop_centres|MASK1": {
+  "cells": 5171199,
+  "negative": 0,
+  "nonfinite": 0,
+  "positive": 5171199,
+  "positive_min": 0.00020201025472488254,
+  "positive_p0_1": 0.0033907650504261255,
+  "zero": 0
+ },
+ "S35E018|VV|crop_centres|MASK2": {
+  "cells": 5341,
+  "negative": 0,
+  "nonfinite": 2877,
+  "positive": 2464,
+  "positive_min": 0.0029881729278713465,
+  "positive_p0_1": 0.005612382665276527,
+  "zero": 0
+ },
+ "S35E018|VV|read_window|MASK0": {
+  "cells": 0,
+  "negative": 0,
+  "nonfinite": 0,
+  "positive": 0,
+  "zero": 0
+ },
+ "S35E018|VV|read_window|MASK1": {
+  "cells": 5429559,
+  "negative": 0,
+  "nonfinite": 0,
+  "positive": 5429559,
+  "positive_min": 0.00020201025472488254,
+  "positive_p0_1": 0.0034053372219204903,
+  "zero": 0
+ },
+ "S35E018|VV|read_window|MASK2": {
+  "cells": 5341,
+  "negative": 0,
+  "nonfinite": 2877,
+  "positive": 2464,
+  "positive_min": 0.0029881729278713465,
+  "positive_p0_1": 0.005612382665276527,
+  "zero": 0
+ }
+}
