@@ -1,6 +1,7 @@
 # SIGNALS C7 radar (Sentinel-1): bounded docs-only assessment
 
-**Rev 2.1, 15 Dec 2026** · Claude · **docs and retained metadata only.** Branch `signals-c7radar-assessment` from main `3b0b531d`; rev 1 was `1fd64791`, rev 2 `13b23263`. **Rev 2.1** adds one retained body only: the full-field CDSE OData response (`bodies/cdse-odata-s1-exactcrop-full.json`, 107,273 B, sha256 identical to rev 1's in-page digest), saved by Chad from a browser save dialog. No other change. For GPT's focused recheck, then Chad's decisions.
+**Rev 2.2, 15 Dec 2026** · Claude · **docs and retained metadata only.** Branch `signals-c7radar-assessment` from main `3b0b531d`; rev 1 was `1fd64791`, rev 2 `13b23263`. **Rev 2.1** adds one retained body only: the full-field CDSE OData response (`bodies/cdse-odata-s1-exactcrop-full.json`, 107,273 B, sha256 identical to rev 1's in-page digest), saved by Chad from a browser save dialog. No other change.
+- **Rev 2.2 (decisions and carried clarifications; docs only):** GPT's focused recheck of rev 2.1 at `d4d50106` is **PASS** (R1–R3), filed unchanged: `reviews/2026-12-15-signals-c7radar-assessment-r21-recheck-gpt.md` (sha256 `07470fdf…36c3`) with evidence `reviews/evidence/2026-12-15-signals-c7radar-assessment-r21-recheck-gpt/SIGNALS-C7-RADAR-ASSESSMENT-R21-RECHECK-EVIDENCE-2026-12-15.zip` (`7f017dd2…0d07`). **Chad, 15 Dec 2026 (verbatim): "GPT’s focused recheck is PASS. I accept D0–D12 for the bounded radar route and constraints."** He authorised preparation of the acquisition packet only (script, pinned list, run instructions) for GPT's review; the acquisition go is separate, after GPT checks the exact command. GPT's four implementation clarifications are carried into §5.2, §5.3, §7 and §8.2 (marked "rev 2.2"). The packet: `phase1/signals/fetch_c7r_deafrica.py`, `phase1/signals/c7r-acquisition-list.json` (built by `phase1/signals/build_c7r_list.py`) and `docs/concepts/SIGNALS-C7R-ACQUISITION-RUN.md`. For GPT's focused recheck, then Chad's decisions.
 
 - **Governing record:** Chad's bounded-finish scope decision, `reviews/2026-12-15-signals-bounded-finish-scope-decision.md` on branch `signals-scope-decision` (`ea57ee16`; pointer fix `4a5e23f5`; **not merged into main**; GPT checked `ea57ee16` and agreed). Also master spec §1 ("Explain what is reflected, emitted or actively transmitted"; radar "can be deferred without blocking the first comparison"), plan §C7 and the Sentinel-2 assessment `docs/concepts/SIGNALS-C7-SENTINEL2-PAIRING-ASSESSMENT.md` rev 2.5.
 - **GPT's review of rev 1** (filed unchanged): `reviews/2026-12-15-signals-c7radar-assessment-review-gpt.md` (sha256 `c09afbab…28eb`) with evidence `reviews/evidence/2026-12-15-signals-c7radar-assessment-review-gpt/SIGNALS-C7-RADAR-ASSESSMENT-REVIEW-EVIDENCE-2026-12-15.zip` (`a17cd8c5…91ad`). Verdict: direction and feasibility PASS; REVISE R1–R3 before acquisition approval.
@@ -73,6 +74,7 @@ R1's product and method are published (Yuan et al. 2022, *Remote Sensing* 14(2):
 
 - Not proposed: the AREA files (152,798,691 B together).
 - The six metadata files are already retained (§12). The downloader would fetch all 14 and require them to be byte-identical to the retained copies; its transfer ceiling covers the whole request plan, including any retry, and is stated separately when the command is reviewed.
+- **Packet (rev 2.2, for GPT's review; not run):** `phase1/signals/fetch_c7r_deafrica.py`, `phase1/signals/c7r-acquisition-list.json` and `docs/concepts/SIGNALS-C7R-ACQUISITION-RUN.md`. Plan 414,752,512 B in 14 files; transfer ceiling 528,873,428 B (the plan plus one complete repeat of the largest file); per-request deadlines 121–577 s (sum 3,349 s); run deadline 3,600 s.
 - **Route:** anonymous HTTPS GET, `https://deafrica-sentinel-1.s3.af-south-1.amazonaws.com/s1_rtc/<tile>/2025/11/26/07C36A/<file>`. One reviewed Terminal command Chad runs himself (as for C6/C7), saving into `~/Documents/Mother Earth/_source-data/signals-sentinel1-c7r/` (private, never in Git). Sequential, with write-ahead and outcome checkpoints, size check, and MD5 = ETag where the ETag is a plain 32-hex MD5; any mismatch holds.
 - **Timing:** at Chad's convenience. He is travelling, and nothing else waits on it.
 
@@ -80,7 +82,7 @@ R1's product and method are published (Yuan et al. 2022, *Remote Sensing* 14(2):
 **5.1 Inputs per polarisation P ∈ {VV, VH}.** The two tiles' P, MASK and (for checks only) ANGLE, read over the windows that cover the crop (S34E018 columns 1407–4179, rows 3821–5000; S35E018 the same columns, rows 0–1952; half-open; recomputed from the headers at build).
 
 **5.2 Source-cell validity, in this order; the first that applies is the cell's reason:**
-1. **no data:** MASK = 0, or the cell lies outside the tile's valid-data polygon;
+1. **no data:** MASK = 0;
 2. **radar shadow:** MASK = 2 ("invalid, in/near radar shadow");
 3. **not a number:** P not finite;
 4. **non-positive:** P ≤ 0 (log10 undefined);
@@ -88,12 +90,17 @@ R1's product and method are published (Yuan et al. 2022, *Remote Sensing* 14(2):
 
 Any MASK value other than 0, 1 or 2 stops the build. Validity is per polarisation; a cell can be valid in VV and not in VH.
 
+*Rev 2.2 (GPT recheck clarification):* per-pixel validity comes from the provider MASK alone. The catalogue valid-data polygons are a footprint and coverage constraint, not evidence of valid measurements, and they never decide a pixel's validity. They are used only to report coverage. Any MASK = 1 pixel lying more than one source cell outside its tile's polygon is reported as information, not excluded.
+
 **5.3 Area weighting.** Each source cell is the quadrilateral of its four corners (pixel-centre convention, edges at k × 0.0002°), transformed exactly to EPSG:32734. It is **not** a transformed centre point. For each target cell T (3,600 m²), let wᵢ be the area of each source cell's intersection with T:
 - valid fraction f = Σ wᵢ over valid cells / 3,600 m²;
 - if f ≥ 0.5, the value is γ⁰_T = Σ wᵢ·Pᵢ / Σ wᵢ over valid cells, **in linear power**, then 10·log₁₀(γ⁰_T) dB;
-- if f < 0.5, the cell is **excluded**. Its reason is the reason with the largest intersected area; ties go to the earlier reason in 5.2.
+- if f < 0.5, the cell is **excluded**. *Rev 2.2 (GPT recheck clarification):* its reason is chosen **only from the invalid and uncovered contributions**, never from a larger valid one. The candidates are the four invalid reasons of 5.2 plus **not covered**: target area that no source cell of either tile intersects, computed as 3,600 m² minus the summed intersection area of all source cells. The reason is the candidate with the largest area; ties go to the order not covered, no data, radar shadow, not a number, non-positive.
 
-Over a cell (≈ 18 m), curvature makes the corner-transform error negligible (sub-millimetre; checked at build). The implementation may use exact polygon clipping or an equivalent exact area computation, verified against a fixture of known overlaps.
+Over a cell (≈ 18 m), curvature makes the corner-transform error negligible (sub-millimetre; checked at build). The implementation may use exact polygon clipping or an equivalent exact area computation. It is verified against fixtures:
+- known overlaps;
+- a cell whose valid area is the largest single part but below 0.5, which must take an invalid reason;
+- a partly uncovered cell, whose uncovered area must be counted.
 
 **5.4 Display (styling, not data acceptance).**
 - Greyscale: a fixed dB range per polarisation maps linearly to 0–255; values outside the range clip.
@@ -120,6 +127,7 @@ Over a cell (≈ 18 m), curvature makes the corner-transform error negligible (s
 - Layover not masked (shadow only); ANGLE characterises geometry but is not a validated layover mask.
 - Geolocation as recorded in the CARD4L file: EasternBias −4.4, NorthernBias −0.2, StDev 0.5 each, rRMSE 4.4 and 0.2. The fields carry no unit (presumably metres). Our registration check (§8.4) is a diagnostic.
 - Radiometric accuracy as recorded: Absolute = 1, Relative = 0.1. No unit in the fields (presumably dB); not independently verified.
+- *Rev 2.2 (GPT recheck clarification):* the geolocation and radiometric fields above stay qualified as recorded values with unstated units. The page makes **no public accuracy claim** from them, and no acquisition or processing test promotes "presumably" into a measured accuracy.
 - γ⁰ is a normalised, unitless echo strength (shown in dB). It depends on the viewing geometry (incidence 29.7–45.5° across the swath).
 - Speckle remains (the product has no speckle filter; the 2×2 block average and ≈ 8.8-cell aggregation reduce it).
 
@@ -128,7 +136,7 @@ Each rule is fixed now. A **HOLD** stops work until GPT reviews and Chad decides
 
 1. **Files:** sizes, ETag/MD5 and byte identity of the six metadata files with §12's retained copies. GeoTIFF headers: EPSG:4326, 0.0002°, 5000 × 5000, float32 (VV, VH) and uint8 (MASK, ANGLE). Any mismatch → HOLD.
 2. **Valid share:** over the **938,025 target cells fully inside the crop**, count excluded cells (§5.3) for VV and VH separately, with reasons, plus their union.
-   - **Defer trigger: more than 5 % (46,901 cells) excluded in VV or in VH.**
+   - **Defer trigger: more than 5 % excluded in VV or in VH**, implemented as the fraction excluded / 938,025 > 0.05. That is **46,902 cells or more**; 46,901 does not trigger (rev 2.2, per GPT).
    - A VV/VH difference in the excluded set larger than 1 % of the population → HOLD (unexpected for one product).
 3. **Seam at −34.0°:** both tiles' 5000 × 5000 grids share the edge at −34.0° exactly (checked from the headers; a gap or overlap → HOLD).
    - **Statistic:** for each polarisation, the median of |dB(S34 last row) − dB(S35 first row)| over columns where both cells are valid within the crop's columns.
