@@ -1,0 +1,26 @@
+signals-scope-decision tip 4a5e23f5ad56ae3b0e90e70727f4d9a4ab0b6b7c
+main 7ff08e3bfd855da18ec379c47d5c2e8b6218f406
+ancestor-of-main: yes
+commits outside main: 0
+merged by 99d0fc3 (parents bb30b622f3e13a061e36fe7af635def9a73a0b79 4a5e23f5ad56ae3b0e90e70727f4d9a4ab0b6b7c)
+checked 2026-12-15 19:00:30 SAST
+deleted in GitHub branches page (browser pane) 2026-12-15 19:01 SAST
+ls-remote after: 18 branches
+3760549f refs/heads/animals-prep
+3608a5c6 refs/heads/cape-town-public-proposal
+8012a0fb refs/heads/cape-town-station-rc
+94576229 refs/heads/earth-from-space-fixtures-rc
+e9242a4a refs/heads/earth-from-space-rc
+7ff08e3b refs/heads/main
+c20defa8 refs/heads/signals-c1-assessment
+b1201089 refs/heads/signals-c1-build
+45bc9f0a refs/heads/signals-c13-assessment
+4ede7af4 refs/heads/signals-c13-ui
+95115389 refs/heads/sun-isois-proto
+b0b73a45 refs/heads/unified-workspace-proposal
+8108fe39 refs/heads/uw-stage2a-proof
+739f456c refs/heads/uw-stage2b-moon
+6db20a99 refs/heads/uw-stage2c-animals
+38a7abeb refs/heads/uw-stage2d-earth
+b31991b2 refs/heads/uw-stage2d-earth-draft
+2b20b0ae refs/heads/widths-preview-rc

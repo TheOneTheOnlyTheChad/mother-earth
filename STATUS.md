@@ -4,6 +4,16 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 15 Dec 2026
 
+## 15 Dec, 19:03 SAST (clock reading) — **SIGNALS completion programme closed out; C1 carried as blocked** (records only)
+- **Chad (15 Dec):** "Confirm C1 is carried as blocked, with its private protection and all public-release gates unchanged. Proceed with the records-only SIGNALS programme close-out under my approved bounded scope." Full text in the close-out.
+- **C1 public: carried as blocked.** Private preview `504a4ded` (Worker `89de899b`, Cloudflare Access, private R2) and every gate unchanged (D4; XRS on or after 18 Dec; public RC; GPT final public review; Chad's public Approve line). Separate release decision when the gates clear; holds up no other spec.
+- **Final statuses:** delivered C0, C17, F1, S12, test debt, C2, C3, C8, C13, C4, C5, C7, C6, C7 radar; C16, C3b closed (not delivered); C9, D6, C11, C12, C14 deferred outside the programme; C10, C15 blocked backlog; V1–V4, G11, F11 control-centre track; §11 receiver capture cancelled.
+- **Access (this thread, 18:53):** four Mac folders connected; delete granted for Mother Earth and Downloads after a refused probe (probes removed); repo attached with push, dry run up to date; browser pane signed in to GitHub and Cloudflare; Chrome extension connected; Cloudflare connector read-only `workers_list` OK.
+- **Pins re-checked:** main `7ff08e3b`; manifest `8e3d8f28…73f7` and verifier `bc821c13…7175` re-hashed; `--check` on a clean export equal 199.
+- **Housekeeping:** `signals-scope-decision` `4a5e23f5` re-proven contained (0 outside), deleted 19:01 in the GitHub branches page; 18 branches (O13 resolved). `_review/`: no SIGNALS working packets left; the three private SIGNALS packets kept on purpose; UW and Sun packets untouched. Downloads: nothing SIGNALS-related; nothing deleted. Container: two named scratch paths removed; `/tmp/code-sign` intact. **0 of 199 served paths changed.**
+- **Records:** plan rev 2.08, checklist rev 205, START-HERE, PROJECT-INDEX, HANDOVER.md. Close-out `reviews/2026-12-15-signals-completion-programme-closeout.md`; handover `reviews/2026-12-15-signals-handover-programme-closeout.md`.
+- **Next:** none started; Chad selects the next spec. Raise only: XRS on or after 18 Dec; ATAP after 15 Jan 2027. Unified Workspace paused.
+
 ## 15 Dec, 18:32 SAST (clock reading) — **SIGNALS C7 radar closed out; handover** (records only)
 - **Chad (15 Dec):** "GPT’s post-merge review is PASS. File the review and evidence unchanged, then proceed with bounded radar cleanup and handover." Full text in the close-out.
 - **Filed unchanged:** GPT's post-merge review (PASS, `fd40b85d…0ca8`) and evidence zip (`b81cc75c…a0ce`), commit `bb30b622`.
