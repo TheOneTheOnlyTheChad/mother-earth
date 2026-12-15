@@ -13,6 +13,7 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 - **Records:** plan rev 2.07, checklist rev 204, START-HERE, PROJECT-INDEX, HANDOVER.md, release-record header. In force: C7 radar manifest `8e3d8f28…73f7`, verifier `bc821c13…7175`; rollback `git revert -m 1 99db054c`.
 - **Next:** none started; the next thread reads in, checks access, reports and HOLDS. Raise only: XRS on or after 18 Dec; ATAP after 15 Jan 2027.
 - **Records:** `reviews/2026-12-15-signals-closeout-c7r.md`; handover `reviews/2026-12-15-signals-handover-c7r-to-next.md`.
+- **Addendum (18:38):** mirror synced preserve-first `170cc8f8` → `c666ec18` (131 added, 13 updated, 7 current, 0 true local edits; 151/151 verified); Project replaced from Git `bc8a293b` (10 documents; knowledge 105,509 → 110,193; each copy hash-equal to Git); Project-only text kept in `docs/archive/project-2026-12-15/PROJECT-ONLY-TEXT.md`. Pages #1442 (`99d0fc3e`) and #1443 (`c666ec18`) succeeded; every one records only.
 
 ## 15 Dec, 17:28 SAST (commit time) — **SIGNALS C7 radar released** (merge `99db054c`)
 - On Chad's Approve line after GPT's final RC PASS: merge `99db054c4dc866264ea7fe92756d146de25e4e49` of RC head `b786c8db` (candidate `b6835f35`), Pages #1440. Live pins equal; pinned verifier in foreground Chrome manifest_ok, 199/199 (17:30:39–17:32:13); focused live checks passed. Release record `reviews/2026-12-15-signals-c7r-release-record.md`; records commit `8c79c070` (Pages #1441).

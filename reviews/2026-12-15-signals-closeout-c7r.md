@@ -43,12 +43,13 @@ Claude · times SAST · from `docs/workflow/THREAD-CLOSEOUT-TEMPLATE.md` **v1.3*
 
 ## 6. Project (lean)
 - [x] **Before:** 10 documents, knowledge 105,509. Three copies held Project-only text (the paused-thread handover, the START-HERE pause and scope banners, two PROJECT-INDEX lines). The handover is in Git on `uw-stage2d-earth` (`reviews/2026-12-15-handover-paused.md`); the banners and lines are kept verbatim in `docs/archive/project-2026-12-15/PROJECT-ONLY-TEXT.md`. The plan and checklist copies were the scope-decision versions, now on main.
-- [ ] Replaced from the committed Git files: HANDOVER-CURRENT (from `reviews/2026-12-15-signals-handover-c7r-to-next.md`), START-HERE, PROJECT-INDEX, plan rev 2.07, checklist rev 204. Kept unchanged: WORKING-RULES, MOTHER-EARTH-WORKFLOW, the master spec, the UW spec rev 3 and the UW pause checkpoint (paused work kept at hand). None removed. After-count in STATUS and the reply.
+- [x] **Replaced at 18:36–18:37 from `bc8a293b`**: HANDOVER-CURRENT (from `reviews/2026-12-15-signals-handover-c7r-to-next.md`), START-HERE, PROJECT-INDEX, plan rev 2.07, checklist rev 204. Each Project version hash equals the Git file's sha256. Kept unchanged: WORKING-RULES, MOTHER-EARTH-WORKFLOW, the master spec, the UW spec rev 3 and the UW pause checkpoint (paused work kept at hand). None removed.
+- [x] **After:** 10 documents, knowledge 110,193.
 
 ## 7. Handover
 - [x] `reviews/2026-12-15-signals-handover-c7r-to-next.md`: roles; the access paragraphs verbatim; current pins; reading order; folders; setup and expected results; limits, owner decisions, gates and remaining work.
 - [x] **Next action:** read in, check access, report and HOLD. Nothing prepared or started.
-- [ ] The opener and the final main are in the reply.
+- [x] The opener and the final main are in the reply.
 
 ## Carried (not resolved here)
 - **C7 radar limits:** 191 B module headroom; ~33 h after Landsat; A1's residual upward bias; noise-floor exclusions; layover; relative offset only; untested phones, Safari, VoiceOver, real bfcache, slow networks, Pages compression.
