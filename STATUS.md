@@ -2,6 +2,22 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 15 Dec 2026
+
+## 15 Dec, 18:32 SAST (clock reading) — **SIGNALS C7 radar closed out; handover** (records only)
+- **Chad (15 Dec):** "GPT’s post-merge review is PASS. File the review and evidence unchanged, then proceed with bounded radar cleanup and handover." Full text in the close-out.
+- **Filed unchanged:** GPT's post-merge review (PASS, `fd40b85d…0ca8`) and evidence zip (`b81cc75c…a0ce`), commit `bb30b622`.
+- **Scope decision merged:** `signals-scope-decision` at `4a5e23f5` (Chad's bounded finish; plan rev 2.06, checklist rev 203) → main `99d0fc3e`.
+- **Branches:** the three C7 radar branches re-proven contained in `99d0fc3e`, deleted 18:24 in the GitHub branches page. 19 kept (UW six, C1 two, C13 two, O3 seven, `signals-scope-decision`, main).
+- **Cleanup:** review packets 29 Git-identical removed, 60 unique retained (one set, `_review/_retained-signals-2026-12-15-c7r/`); radar originals 14/14 OK, kept; one Downloads duplicate removed; Mac VM (33 files) and cloud (41 files) working copies removed after their unique run records were retained on the Mac; container 70 named paths (28,223 files, 1.69 GB) removed; `/tmp/code-sign` unchanged.
+- **Records:** plan rev 2.07, checklist rev 204, START-HERE, PROJECT-INDEX, HANDOVER.md, release-record header. In force: C7 radar manifest `8e3d8f28…73f7`, verifier `bc821c13…7175`; rollback `git revert -m 1 99db054c`.
+- **Next:** none started; the next thread reads in, checks access, reports and HOLDS. Raise only: XRS on or after 18 Dec; ATAP after 15 Jan 2027.
+- **Records:** `reviews/2026-12-15-signals-closeout-c7r.md`; handover `reviews/2026-12-15-signals-handover-c7r-to-next.md`.
+
+## 15 Dec, 17:28 SAST (commit time) — **SIGNALS C7 radar released** (merge `99db054c`)
+- On Chad's Approve line after GPT's final RC PASS: merge `99db054c4dc866264ea7fe92756d146de25e4e49` of RC head `b786c8db` (candidate `b6835f35`), Pages #1440. Live pins equal; pinned verifier in foreground Chrome manifest_ok, 199/199 (17:30:39–17:32:13); focused live checks passed. Release record `reviews/2026-12-15-signals-c7r-release-record.md`; records commit `8c79c070` (Pages #1441).
+- Path that day: Chad's bounded-finish scope decision (08:26) → radar assessment rev 1 → 2.2 (GPT PASS; D0–D12 accepted) → downloader r1–r3 (GPT PASS) → acquisition run by Chad (14 files) → science checks (hold) → method amendment A1 (GPT PASS) → A1 runs, Mac VM and cloud (GPT PASS; Chad froze ranges and replaced three caps, assessment rev 2.3) → preview (GPT: accepted with R1) → RC → release. Unified Workspace paused (checkpoint 06:30, on `uw-stage2d-earth`).
+
 # 14 Dec 2026
 
 ## 14 Dec, 07:55 SAST (clock reading) — **Unified Workspace: Checkpoints 1 and 2 on the proposal branch** (records only on main)

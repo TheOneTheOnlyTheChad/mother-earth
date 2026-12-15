@@ -1,0 +1,28 @@
+SIGNALS C7 radar close-out: branch containment (15 Dec 2026)
+Checked against main 99d0fc3ea72beed5cf4c7b4c51694312a9dd77d7 (git ls-remote at 16:23 UTC / 18:23 SAST; merge-base --is-ancestor; rev-list --count main..branch)
+signals-c7radar-assessment 69be0286134fee55f4ec6f517bfc53ab6b94dd41 ancestor-of-main 0 commits-outside -> deleted
+signals-c7r-build          b6835f35f066fd9cd654dd9daea67bec7b38916a ancestor-of-main 0 commits-outside -> deleted
+signals-c7r-rc             b786c8db0f4c7fba7ac1b3636f53fdbaf5708219 ancestor-of-main 0 commits-outside -> deleted
+signals-scope-decision     4a5e23f5ad56ae3b0e90e70727f4d9a4ab0b6b7c ancestor-of-main 0 commits-outside (merged into main as 99d0fc3e at this close-out) -> KEPT (outside this instruction's scope; redundant, for deletion at the next close-out)
+Deleted in the GitHub branches page (browser pane) 16:24 UTC (18:24 SAST); the proxy refused git push --delete ("unexpected disconnect"). Branches page also showed 0 ahead for each before deletion.
+git ls-remote afterwards: no refs/heads/signals-c7*; local copies deleted.
+Remote branches after deletion (19 + HEAD):
+3760549f animals-prep
+3608a5c6 cape-town-public-proposal
+8012a0fb cape-town-station-rc
+94576229 earth-from-space-fixtures-rc
+e9242a4a earth-from-space-rc
+99d0fc3e main
+c20defa8 signals-c1-assessment
+b1201089 signals-c1-build
+45bc9f0a signals-c13-assessment
+4ede7af4 signals-c13-ui
+4a5e23f5 signals-scope-decision
+95115389 sun-isois-proto
+b0b73a45 unified-workspace-proposal
+8108fe39 uw-stage2a-proof
+739f456c uw-stage2b-moon
+6db20a99 uw-stage2c-animals
+38a7abeb uw-stage2d-earth
+b31991b2 uw-stage2d-earth-draft
+2b20b0ae widths-preview-rc

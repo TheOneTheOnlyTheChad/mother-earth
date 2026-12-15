@@ -1,0 +1,23 @@
+SIGNALS C7 radar close-out: cleanup measurements (15 Dec 2026; times SAST from clock readings)
+
+Delete capability (cleanup folders only): probe written and removed in ~/Documents/Mother Earth and ~/Downloads at 18:24:53 (UTC 16:24:53): OK (grant already active this session). No probe in GPT's folder or ~/mother-earth.
+
+Mac _review/ (12 C7 radar packets: 2026-12-15-signals-c7radar-assessment{,-r2,-r2.1}, signals-c7r-downloader-r1/r2/r3, -science, -method-a1, -a1-run, -preview, -rc, -postmerge)
+  before: 89 files, 15,174,506 B (INVENTORY-BEFORE.tsv on the Mac)
+  classified against main's blobs (tree and history 3b0b531d~40..99d0fc3e) by sha256:
+    Git-identical: 29 files, 482,181 B -> re-hashed, then removed (18:25)
+    unique: 60 files, 14,692,325 B -> moved to _review/_retained-signals-2026-12-15-c7r/ and re-hashed 60/60
+  logs on the Mac: RETAINED-LOG.txt, GIT-IDENTICAL-REMOVED.tsv, INVENTORY-BEFORE.tsv, CLASSIFIED.tsv
+  plus retained: cloud-only/c7r-a1-fixtures-cloud.json (4,532 B, d9984cce…dc6f); mac-vm-only/ three JSONs (b133f142…43cb9 A1, 5d56f235…ca0a r1, 930f12c4…7e93 run0), tar 67840086…34ca verified before unpacking
+  UW packets and earlier _retained-* sets untouched.
+
+Mac source originals: _source-data/signals-sentinel1-c7r/ 17 files, 414,767,976 B; SHA256SUMS 14/14 OK (kept, private)
+
+Downloads: c7r-cdse-odata-s1-exactcrop.json (107,273 B, ec05eed5…a1ac) byte-identical to reviews/evidence/2026-12-15-signals-c7radar-assessment/bodies/cdse-odata-s1-exactcrop-full.json in Git -> removed. No other radar file found.
+
+Mac VM claude-science workdir: c7r-science, c7r-science-run0, c7r-a1-mac, c7r-sign-diagnostic.json (Git-identical, 37161d56…) and the packing folder: 33 files, 14,606,251 B removed after the three run JSONs were retained on the Mac. Review renders there were regenerable working copies (differ in bytes from the retained set; produced by the pinned scripts from the private originals).
+
+Cloud claude-science results: c7r-a1-cloud, c7r-a1-fx, c7r-cloud, c7r-cloud-run0: 41 files, 16,591,104 B removed. Of these, the two science JSONs and run0 JSON are in Git or the retained set; the fixtures run (bool vs float form) was retained on the Mac first; the review renders were regenerable working copies. The plugin's own environment.lock.json, log.md and notebook.ipynb kept.
+
+Container (explicit named inventory, 70 paths; no wildcard sweep of /tmp): 28,223 files, 1,688,747,731 B removed, including the staged copies of the Mac sources (Sentinel-1 and Landsat) and GPT files, review-packet exports, RC/preview exports, break logs, screenshots and scratch scripts. /mnt/user-data/outputs (this session's packet outputs only): 161 files, 32,241,307 B removed by its folder. No local server running.
+Kept: /tmp/code-sign (listing identical before and after), the clone, the toolchain, environment-manager paths.

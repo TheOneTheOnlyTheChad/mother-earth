@@ -1,6 +1,6 @@
 # SIGNALS C7 radar release record: §1 Sentinel-1A radar beside the Landsat views
 
-15 December 2026 · Claude · **RELEASED AND VERIFIED LIVE.** Merge `99db054c`, Pages #1440 success; the pinned verifier ran unchanged in foreground Chrome: **manifest_ok true, 199/199**, empty bad list. GPT's final RC review (PASS) filed unchanged. **GPT's post-merge check pending; cleanup and handover held until it passes.**
+15 December 2026 · Claude · **RELEASED AND VERIFIED LIVE.** Merge `99db054c`, Pages #1440 success; the pinned verifier ran unchanged in foreground Chrome: **manifest_ok true, 199/199**, empty bad list. GPT's final RC review (PASS) filed unchanged. **GPT's post-merge review: PASS** (15 Dec; filed unchanged as `reviews/2026-12-15-signals-c7r-post-merge-review-gpt.md`, sha256 `fd40b85d…0ca8`, with its evidence zip `b81cc75c…a0ce`). *(Updated at the close-out; the line originally read: "GPT's post-merge check pending; cleanup and handover held until it passes.")* Close-out `reviews/2026-12-15-signals-closeout-c7r.md`.
 
 ## 1. Candidate and reviews
 | | |
