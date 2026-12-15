@@ -77,7 +77,7 @@ Earlier wording, still standing (C4 thread, 11 Dec):
 4. This handover, then the scope decision `reviews/2026-12-15-signals-bounded-finish-scope-decision.md`.
 5. `docs/PROJECT-INDEX.md`; the top entries of `STATUS.md`.
 6. `docs/concepts/SIGNALS-COMPLETION-PLAN.md` **rev 2.07** (§1, in-force line, §9), `docs/concepts/SIGNALS-CHECKLIST.md` **rev 204**, and the master spec `docs/concepts/SIGNALS-MASTER-SPEC-REV1-2026-11-25.md`.
-7. Paused Unified Workspace, to orient only: `claude/UW-PAUSE-CHECKPOINT-2026-12-15.md` (repository copy on `uw-stage2d-earth`) and the spec rev 3.
+7. Paused Unified Workspace, to orient only: `claude/UW-PAUSE-CHECKPOINT-2026-12-15.md` (repository copy on `uw-stage2d-earth`), the detailed paused-thread handover `reviews/2026-12-15-handover-paused.md` on `uw-stage2d-earth` (proofs, unfinished items, UW test setup; it was the Project's HANDOVER-CURRENT until this close-out) and the spec rev 3. Project-only text replaced at this close-out is kept in `docs/archive/project-2026-12-15/PROJECT-ONLY-TEXT.md`.
 8. C7 radar detail only when needed: the release, RC and preview records; `docs/concepts/SIGNALS-C7-RADAR-ASSESSMENT.md` (rev 2.3); `docs/concepts/SIGNALS-C7R-METHOD-AMENDMENT-A1.md`; the science reports `reviews/2026-12-15-signals-c7r-science-checks{,-a1}.md`; REGISTER's C7 radar entry; GPT's reviews `reviews/2026-12-15-signals-c7r*-gpt.md` and `reviews/2026-12-15-signals-c7radar-*-gpt.md`.
 9. Older material: `docs/archive/PROJECT-ARCHIVE-INDEX-2026-12-10.md`.
 

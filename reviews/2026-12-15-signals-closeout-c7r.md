@@ -33,7 +33,7 @@ Claude · times SAST · from `docs/workflow/THREAD-CLOSEOUT-TEMPLATE.md` **v1.3*
 - [x] **Originals verified:** `_source-data/signals-sentinel1-c7r/` SHA256SUMS **14/14 OK**; kept.
 - [x] **Review packets:** twelve C7 radar packets, 89 files (15,174,506 B). **29 Git-identical** (482,181 B) re-hashed against main's blobs, then removed. **60 unique** (14,692,325 B) moved to `_review/_retained-signals-2026-12-15-c7r/` and re-hashed 60/60. Logs: `RETAINED-LOG.txt`, `GIT-IDENTICAL-REMOVED.tsv`, `INVENTORY-BEFORE.tsv`, `CLASSIFIED.tsv`. The UW packets and earlier retained sets untouched.
 - [x] **Downloads:** one exact duplicate of a Git file (`c7r-cdse-odata-s1-exactcrop.json`, 107,273 B) removed; nothing else radar-related.
-- [ ] **Mirror, preserve-first** from `170cc8f8` (the C6 close-out sync point) to the final commit: done after this record's commit; result in the addendum below and STATUS.
+- [x] **Mirror, preserve-first** from `170cc8f8` (the C6 close-out sync point) to `c666ec18`, at 18:36: **131 added, 13 updated, 7 already current; 151/151 verified by hash.** All 13 earlier copies (2,767,235 B) preserved in `_sync-preserved/20261215T1635Z-c7r-closeout/pre/` with `sync-log.txt`, `list.tsv` and `sync.py`. Five were flagged as differing from `170cc8f8` (START-HERE, STATUS, PROJECT-INDEX, plan, checklist); each is byte-identical to main's own later version (`3b0b531d`, the UW-selection records, synced by the paused thread), so **no true local edits**. Later records commits are synced the same way; the result is in the reply.
 
 ## 5. Cloud, VM and container
 - [x] **Mac VM claude-science workdir:** 33 files (14,606,251 B) removed after the three VM run JSONs (r1, run0, A1) were retained on the Mac (`mac-vm-only/`, hashes verified). The VM renders were regenerable working copies.
@@ -42,7 +42,8 @@ Claude · times SAST · from `docs/workflow/THREAD-CLOSEOUT-TEMPLATE.md` **v1.3*
 - [x] **Kept:** `/tmp/code-sign` (listing identical before and after), the clone, the toolchain. No local server running. The two UW scratch copies named in the pause checkpoint (`/home/claude/base-2d`, `/tmp/m`) were not present in this container.
 
 ## 6. Project (lean)
-- [ ] Replaced from the committed Git files after this commit; before/after counts in the addendum below.
+- [x] **Before:** 10 documents, knowledge 105,509. Three copies held Project-only text (the paused-thread handover, the START-HERE pause and scope banners, two PROJECT-INDEX lines). The handover is in Git on `uw-stage2d-earth` (`reviews/2026-12-15-handover-paused.md`); the banners and lines are kept verbatim in `docs/archive/project-2026-12-15/PROJECT-ONLY-TEXT.md`. The plan and checklist copies were the scope-decision versions, now on main.
+- [ ] Replaced from the committed Git files: HANDOVER-CURRENT (from `reviews/2026-12-15-signals-handover-c7r-to-next.md`), START-HERE, PROJECT-INDEX, plan rev 2.07, checklist rev 204. Kept unchanged: WORKING-RULES, MOTHER-EARTH-WORKFLOW, the master spec, the UW spec rev 3 and the UW pause checkpoint (paused work kept at hand). None removed. After-count in STATUS and the reply.
 
 ## 7. Handover
 - [x] `reviews/2026-12-15-signals-handover-c7r-to-next.md`: roles; the access paragraphs verbatim; current pins; reading order; folders; setup and expected results; limits, owner decisions, gates and remaining work.
