@@ -56,7 +56,7 @@ Safety rules built in:
     an unexpected s1_rtc_ file is a HOLD. Nothing missing or altered is re-fetched automatically.
   * Error bodies are never read, stored or printed. Receipts keep only an allowlist of response headers.
 """
-import argparse, email.utils, hashlib, http.client, json, os, shutil, socket, ssl, sys, time, urllib.parse
+import argparse, email.utils, hashlib, http.client, json, os, shutil, signal, socket, ssl, sys, threading, time, urllib.parse
 from datetime import datetime, timezone
 
 LIST_SHA256 = "8ba5b5d6e5626d48036f313819d7df145bb0c808b3b7d5856b0702626cfd45d6"
@@ -168,9 +168,91 @@ class State:
         return last, verified, changed, charged
 
 
+# ---------- absolute deadline watchdog (r3, GPT R1b) ----------
+class AlarmTimer:
+    """A hard wall-clock bound on everything that blocks in one request (DNS wait, connect, TLS handshake, send,
+    header parsing, body reads, checks). Uses SIGALRM/ITIMER_REAL (Mac and Linux, main thread). When it fires, the
+    handler raises Late inside whatever is blocking; Python does not resume a system call whose signal handler
+    raised (PEP 475). It is switched off before the final time check and before a file is kept, and first thing on
+    every error path, so it can never fire during publication or journalling."""
+
+    def __init__(self):
+        if not hasattr(signal, "setitimer") or threading.current_thread() is not threading.main_thread():
+            raise Stop("an absolute time limit can't be set here (needs SIGALRM in the main thread)")
+        self.prev = None
+
+    @staticmethod
+    def _fire(signum, frame):
+        raise Late("at the absolute deadline (watchdog)")
+
+    def arm(self, seconds):
+        if seconds <= 0:
+            raise Late("before the watchdog could be armed")
+        self.prev = signal.signal(signal.SIGALRM, self._fire)
+        signal.setitimer(signal.ITIMER_REAL, seconds)
+
+    def disarm(self):
+        signal.setitimer(signal.ITIMER_REAL, 0)
+        if self.prev is not None:
+            signal.signal(signal.SIGALRM, self.prev); self.prev = None
+
+
+class NullTimer:
+    """Self-test only: no watchdog, so the post-operation checks can be tested on their own."""
+
+    def arm(self, seconds):
+        if seconds <= 0:
+            raise Late("before the watchdog could be armed")
+
+    def disarm(self):
+        pass
+
+
 # ---------- HTTP ----------
-def https_conn(timeout):
-    return http.client.HTTPSConnection(HOST, timeout=timeout, context=ssl.create_default_context())
+def resolve_bounded(host, port, seconds, resolver=socket.getaddrinfo):
+    """DNS lookup with an absolute bound: getaddrinfo may not return on a signal, so it runs in a daemon thread and
+    is abandoned at the bound."""
+    box = {}
+
+    def work():
+        try:
+            box["ok"] = resolver(host, port, type=socket.SOCK_STREAM)
+        except Exception as e:
+            box["err"] = e
+    th = threading.Thread(target=work, daemon=True); th.start(); th.join(max(0.0, seconds))
+    if th.is_alive():
+        raise Late("while resolving the host name")
+    if "err" in box:
+        raise box["err"]
+    return box["ok"]
+
+
+def https_conn(left):
+    """Open the TLS connection with every phase bounded by the time left: DNS (thread, abandoned at the bound),
+    then connect and TLS handshake (socket timeouts of min(phase limit, time left), all under the armed watchdog).
+    The connection is handed to http.client with its socket already set, so request() does no further connecting."""
+    if left() <= 0:
+        raise Late("before connecting")
+    addrs = resolve_bounded(HOST, 443, min(CONNECT_S, left()))
+    ctx = ssl.create_default_context()
+    err = None
+    for family, stype, proto, _, addr in addrs:
+        if left() <= 0:
+            raise Late("while connecting")
+        s = socket.socket(family, stype, proto)
+        try:
+            s.settimeout(min(CONNECT_S, left()))
+            s.connect(addr)
+            s.settimeout(min(CONNECT_S, left()))
+            ts = ctx.wrap_socket(s, server_hostname=HOST)
+        except (OSError, ssl.SSLError) as e:
+            s.close(); err = e; continue
+        except BaseException:                 # the watchdog (Late) or Ctrl-C: close the socket, then stop
+            s.close(); raise
+        c = http.client.HTTPSConnection(HOST, timeout=min(READ_S, max(0.001, left())), context=ctx)
+        c.sock = ts
+        return c
+    raise err or OSError("no address to connect to")
 
 
 def same_time(http_date, iso):
@@ -190,7 +272,7 @@ def bound(c, seconds):
     sock.settimeout(seconds)
 
 
-def fetch_one(r, out, state, conn_factory, budget_left, run_deadline, clock=time.monotonic):
+def fetch_one(r, out, state, conn_factory, budget_left, run_deadline, clock=time.monotonic, timer=None):
     dest = os.path.join(out, r["file"]); part = dest + ".part"
     if os.path.exists(part) or os.path.exists(dest):
         raise Stop(f"request {r['order']}: {r['file']} or its .part already exists")
@@ -205,12 +287,18 @@ def fetch_one(r, out, state, conn_factory, budget_left, run_deadline, clock=time
 
     if left() <= 0:
         raise Stop(f"request {r['order']}: the run deadline has passed; no request made")
+    timer = timer or AlarmTimer()             # created before the intent, so a refusal leaves no uncertain record
     state.write({"event": "intent", "order": r["order"], "file": r["file"], "url": r["url"],
                  "bytes": r["bytes"], "reserved": reserve})
     sha, md5 = hashlib.sha256(), hashlib.md5()
     n, result, detail, hdrs, summary, c = 0, None, "", {}, None, None
     try:
-        c = conn_factory(max(0.001, min(CONNECT_S, left())))
+        if left() <= 0:                       # r3 (R1a): the journal write may have used the time
+            raise Late("after the journal write, before connecting; no request made")
+        timer.arm(left())                     # r3 (R1b): absolute bound on every blocking step from here on
+        c = conn_factory(left)
+        if left() <= 0:                       # r3 (R1a): connection setup may have used the time
+            raise Late("after connecting, before the request; no request made")
         c.request("GET", "/" + r["key"], headers={"Accept-Encoding": "identity", "User-Agent": USER_AGENT})
         if left() <= 0:
             raise Late("after sending the request")
@@ -268,29 +356,36 @@ def fetch_one(r, out, state, conn_factory, budget_left, run_deadline, clock=time
         except (Stop, ValueError) as e:
             result, detail = "wrong_content", str(e)[:200]
             raise Stop(f"request {r['order']}: content check failed: {e}")
+        timer.disarm()                        # never fire during or after publication
         if left() <= 0:
             raise Late("after the integrity and content checks")
         os.replace(part, dest)
         result = "verified"
         return sha.hexdigest(), n
     except Late as e:
+        timer.disarm()
         result, detail = "deadline", str(e)
         raise Stop(f"request {r['order']}: deadline reached {e}; not kept, not retried")
     except KeyboardInterrupt:
+        timer.disarm()
         result, detail = "interrupted", f"after {n} B"
         raise Stop(f"request {r['order']}: interrupted by Ctrl-C after {n:,} B; partial file set aside")
     except Stop:
+        timer.disarm()
         if result is None:
             result, detail = "unbounded", "read time could not be bounded"
         raise
     except (socket.timeout, TimeoutError):
+        timer.disarm()
         result, detail = "timeout", f"after {n} B"
         raise Stop(f"request {r['order']}: timed out after {n:,} B; not retried")
     except (OSError, http.client.HTTPException) as e:
+        timer.disarm()
         if result is None:
             result, detail = "network_error", type(e).__name__
         raise Stop(f"request {r['order']}: network error ({type(e).__name__}) after {n:,} B; not retried")
     finally:
+        timer.disarm()
         if c is not None:
             try:
                 c.close()
@@ -357,7 +452,7 @@ def write_sums(rows, out, state):
     return sum(1 for r in rows if r["order"] in verified)
 
 
-def run(doc, rows, out, conn_factory=https_conn, clock=time.monotonic, disk_free=None):
+def run(doc, rows, out, conn_factory=https_conn, clock=time.monotonic, disk_free=None, timer_factory=AlarmTimer):
     if not hasattr(http.client.HTTPResponse, "read1"):
         raise Stop("this Python lacks HTTPResponse.read1; the read time can't be bounded")
     os.makedirs(out, exist_ok=True); state = State(out)
@@ -375,7 +470,7 @@ def run(doc, rows, out, conn_factory=https_conn, clock=time.monotonic, disk_free
     run_deadline = clock() + doc["run_deadline_s"]
     for r in todo:
         print(f"  {r['order']:2d} {r['file']} ({r['bytes']:,} B, deadline {r['deadline_s']} s) ...", end=" ", flush=True)
-        _, n = fetch_one(r, out, state, conn_factory, ceiling - charged, run_deadline, clock)
+        _, n = fetch_one(r, out, state, conn_factory, ceiling - charged, run_deadline, clock, timer_factory())
         charged += n
         print("verified")
     k = write_sums(rows, out, state)
@@ -520,8 +615,8 @@ def self_test():
         out = os.path.join(tmp, "out"); log, timeouts, closed = [], [], []
         srv = server_for(files, override)
         try:
-            run(doc, rows, out, conn_factory=lambda t: (timeouts.append(("connect", t)) or Conn(srv, log, timeouts, closed, **(conn_kw or {}))),
-                clock=clock or Clock(), disk_free=disk or (lambda _: 10 ** 12))
+            run(doc, rows, out, conn_factory=lambda left: (timeouts.append(("connect", min(CONNECT_S, left()))) or Conn(srv, log, timeouts, closed, **(conn_kw or {}))),
+                clock=clock or Clock(), disk_free=disk or (lambda _: 10 ** 12), timer_factory=NullTimer)
             err = None
         except Stop as e:
             err = str(e)
@@ -669,6 +764,197 @@ def self_test():
         check("a connection whose read time can't be bounded stops (charged, closed)",
               err and "can't be bounded" in err and oc[-1]["result"] == "unbounded" and
               oc[-1]["charged"] == reservation(rows[0]) and closed)
+
+    # --- 4b remaining R1 gaps (GPT r2 recheck, R1a/R1b): the bound must stop the operation itself
+    class AlarmClock:
+        """Fake clock with a fake watchdog: arm() sets a firing time; tick() raises Late the moment the clock
+        reaches it, as SIGALRM would interrupt a blocking call."""
+        def __init__(self):
+            self.t, self.fire_at = 1000.0, None
+
+        def __call__(self):
+            return self.t
+
+        def tick(self, dt):
+            self.t += dt
+            if self.fire_at is not None and self.t >= self.fire_at:
+                self.fire_at = None
+                raise Late("at the absolute deadline (watchdog)")
+
+    class FakeAlarm:
+        def __init__(self, clk):
+            self.clk = clk
+
+        def arm(self, seconds):
+            if seconds <= 0:
+                raise Late("before the watchdog could be armed")
+            self.clk.fire_at = self.clk.t + seconds
+
+        def disarm(self):
+            self.clk.fire_at = None
+
+    def one_row(deadline_s=121, body=b"II*\x00" + b"x" * 100):
+        name = PREFIX + "TEST_VV.tif"
+        return {"order": 1, "file": name, "key": "fixture/" + name, "url": f"https://{HOST}/fixture/{name}",
+                "kind": "tiff", "bytes": len(body), "etag_md5": hashlib.md5(body).hexdigest(),
+                "last_modified": "2025-11-26T20:26:53.000Z", "deadline_s": deadline_s}, body
+
+    def raw_head(r, body):
+        return ("HTTP/1.1 200 OK\r\nContent-Length: " + str(len(body)) + "\r\nETag: \"" + r["etag_md5"] +
+                "\"\r\nLast-Modified: Wed, 26 Nov 2025 20:26:53 GMT\r\n\r\n").encode()
+
+    class TrickleRaw(io.RawIOBase):
+        """One byte per readinto; `pace` is called before each byte (moves a fake clock or sleeps for real)."""
+        def __init__(self, data, pace):
+            self.data, self.pos, self.pace = data, 0, pace
+
+        def readable(self):
+            return True
+
+        def readinto(self, buf):
+            if self.pos >= len(self.data):
+                return 0
+            self.pace(); buf[0] = self.data[self.pos]; self.pos += 1; return 1
+
+    class MemSock:
+        def __init__(self, raw):
+            self.raw = raw
+
+        def makefile(self, mode):
+            return io.BufferedReader(self.raw, buffer_size=65536)
+
+    class RealConn:
+        """Memory-only connection whose getresponse runs the real http.client header parser."""
+        def __init__(self, raw, log, on_request=None):
+            self.raw, self.log, self.on_request, self.sock, self.closed = raw, log, on_request, Sock([]), False
+
+        def request(self, m, path, headers=None):
+            if self.on_request:
+                self.on_request()
+            self.log.append(path)
+
+        def getresponse(self):
+            resp = http.client.HTTPResponse(MemSock(self.raw)); resp.begin(); return resp
+
+        def close(self):
+            self.closed = True
+
+    # R1a: the journal write or the connection setup uses up the time -> no GET is sent
+    for where in ("intent_write", "connection_factory"):
+        with tempfile.TemporaryDirectory() as out:
+            r, body = one_row(); clk = Clock(); st = State(out); log = []
+            if where == "intent_write":
+                orig = st.write
+
+                def w(rec, orig=orig):
+                    orig(rec)
+                    if rec["event"] == "intent":
+                        clk.t += 200
+                st.write = w
+
+            def factory(left, where=where):
+                if where == "connection_factory":
+                    clk.t += 200
+                return Conn(server_for({r["file"]: body}), log, [], [])
+            try:
+                fetch_one(r, out, st, factory, 10 ** 9, clk.t + 3600, clk, NullTimer()); e = None
+            except Stop as x:
+                e = str(x)
+            oc = outcomes(out)
+            check(f"R1a: time used up during the {where.replace('_', ' ')} -> no GET is sent",
+                  e and log == [] and oc[-1]["result"] == "deadline" and "no request made" in oc[-1]["detail"] and
+                  not os.path.exists(os.path.join(out, r["file"])))
+
+    # R1b (fake clock, real header parser): headers trickle 1 B/s; the watchdog stops the parse AT 121 s
+    with tempfile.TemporaryDirectory() as out:
+        r, body = one_row(); clk = AlarmClock(); log = []
+        raw = TrickleRaw(raw_head(r, body) + body, lambda: clk.tick(1.0))
+        t0 = clk.t
+        try:
+            fetch_one(r, out, State(out), lambda left: RealConn(raw, log), 10 ** 9, clk.t + 3600, clk, FakeAlarm(clk)); e = None
+        except Stop as x:
+            e = str(x)
+        oc = outcomes(out)
+        check("R1b: trickled response headers (1 B/s, real parser) are stopped at the bound: 121 s, 120 of 128 header bytes",
+              e and oc[-1]["result"] == "deadline" and "watchdog" in oc[-1]["detail"] and clk.t - t0 == 121.0 and
+              raw.pos == 120 and raw.pos < len(raw_head(r, body)) and not os.path.exists(os.path.join(out, r["file"])))
+
+    # R1b (fake clock): a send that blocks past the bound is stopped at the bound
+    with tempfile.TemporaryDirectory() as out:
+        r, body = one_row(); clk = AlarmClock(); log = []
+
+        def slow_send():
+            for _ in range(500):
+                clk.tick(1.0)
+        try:
+            fetch_one(r, out, State(out), lambda left: RealConn(TrickleRaw(b"", lambda: None), log, on_request=slow_send),
+                      10 ** 9, clk.t + 3600, clk, FakeAlarm(clk)); e = None
+        except Stop as x:
+            e = str(x)
+        check("R1b: a blocking send is stopped at the bound (fake clock)", e and clk.t - 1000.0 == 121.0 and
+              outcomes(out)[-1]["result"] == "deadline")
+
+    # real SIGALRM watchdog (short real-time runs; memory-only, no sockets)
+    with tempfile.TemporaryDirectory() as out:
+        r, body = one_row(deadline_s=0.3); log = []
+        raw = TrickleRaw(raw_head(r, body) + body, lambda: time.sleep(0.01))
+        t0 = time.monotonic()
+        try:
+            fetch_one(r, out, State(out), lambda left: RealConn(raw, log), 10 ** 9, time.monotonic() + 3600,
+                      time.monotonic, AlarmTimer()); e = None
+        except Stop as x:
+            e = str(x)
+        el = time.monotonic() - t0
+        check(f"real SIGALRM: trickled headers stopped at the 0.3 s bound ({el:.2f} s, {raw.pos} header bytes)",
+              e and outcomes(out)[-1]["result"] == "deadline" and el < 0.6 and raw.pos < len(raw_head(r, body)))
+        check("real SIGALRM: the timer is off and the handler restored afterwards",
+              signal.getitimer(signal.ITIMER_REAL)[0] == 0 and signal.getsignal(signal.SIGALRM) is not AlarmTimer._fire)
+    with tempfile.TemporaryDirectory() as out:
+        r, body = one_row(deadline_s=0.3); log = []
+        t0 = time.monotonic()
+        try:
+            fetch_one(r, out, State(out), lambda left: RealConn(TrickleRaw(b"", lambda: None), log, on_request=lambda: time.sleep(3)),
+                      10 ** 9, time.monotonic() + 3600, time.monotonic, AlarmTimer()); e = None
+        except Stop as x:
+            e = str(x)
+        el = time.monotonic() - t0
+        check(f"real SIGALRM: a 3 s blocking send stopped at the 0.3 s bound ({el:.2f} s)",
+              e and outcomes(out)[-1]["result"] == "deadline" and el < 0.6)
+    t0 = time.monotonic()
+    try:
+        resolve_bounded(HOST, 443, 0.2, resolver=lambda *a, **k: time.sleep(3)); ok = False
+    except Late:
+        ok = time.monotonic() - t0 < 0.5
+    check("DNS lookup is abandoned at its bound (0.2 s; resolver would take 3 s)", ok)
+    with tempfile.TemporaryDirectory() as out:
+        r, body = one_row(); log = []
+        raw = TrickleRaw(raw_head(r, body) + body, lambda: None)
+        h, d = fetch_one(r, out, State(out), lambda left: RealConn(raw, log), 10 ** 9, time.monotonic() + 3600,
+                         time.monotonic, AlarmTimer())
+        check("ordinary response through the real header parser with the real watchdog: verified, timer off",
+              d == r["bytes"] and outcomes(out)[-1]["result"] == "verified" and os.path.exists(os.path.join(out, r["file"])) and
+              signal.getitimer(signal.ITIMER_REAL)[0] == 0)
+    with tempfile.TemporaryDirectory() as out:
+        r, body = one_row(); clk = AlarmClock(); log = []; events = []
+        dest = os.path.join(out, r["file"])
+
+        class WatchAlarm(FakeAlarm):
+            def disarm(self):
+                events.append((os.path.exists(dest + ".part"), os.path.exists(dest))); super().disarm()
+        raw = TrickleRaw(raw_head(r, body) + body, lambda: None)
+        fetch_one(r, out, State(out), lambda left: RealConn(raw, log), 10 ** 9, clk.t + 3600, clk, WatchAlarm(clk))
+        check("the watchdog is switched off after the checks and before the file is published",
+              (True, False) in events and events.index((True, False)) < len(events) - 1 and os.path.exists(dest))
+
+    box = {}
+
+    def in_thread():
+        try:
+            AlarmTimer(); box["r"] = "created"
+        except Stop:
+            box["r"] = "refused"
+    th = threading.Thread(target=in_thread); th.start(); th.join()
+    check("the watchdog refuses to run outside the main thread", box.get("r") == "refused")
 
     # --- 5 accounting (GPT R2): bytes buffered below read1 before a timeout are charged; charge survives resolve
     class TimedRaw(io.RawIOBase):
