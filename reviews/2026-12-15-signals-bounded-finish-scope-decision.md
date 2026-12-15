@@ -4,7 +4,10 @@
 
 ## 1. Context
 - Chad, 15 Dec: Mother Earth returns to the **control-centre-first direction**. The control centre stays the scientific foundation for future tools: its depth, provenance and freshness are preserved. Demonstrated usability problems are addressed as needed; the broader redesign is revisited separately.
-- **Unified Workspace stays paused and preserved** (`claude/UW-PAUSE-CHECKPOINT-2026-12-15.md`; branches `unified-workspace-proposal`, `uw-stage2a-proof`, `uw-stage2b-moon`, `uw-stage2c-animals`, `uw-stage2d-earth`, `uw-stage2d-earth-draft`).
+- **Unified Workspace stays paused and preserved.** Pause checkpoint:
+  - **repository copy (authoritative):** `docs/concepts/unified-workspace/UW-PAUSE-CHECKPOINT-2026-12-15.md` on branch **`uw-stage2d-earth`** (added in commit `9b71059e`; not on main and not on this branch);
+  - **claude.ai Project copy (not a repository path):** `claude/UW-PAUSE-CHECKPOINT-2026-12-15.md`;
+  - preserved branches: `unified-workspace-proposal`, `uw-stage2a-proof`, `uw-stage2b-moon`, `uw-stage2c-animals`, `uw-stage2d-earth`, `uw-stage2d-earth-draft`.
 - Input: Claude's docs-only reconciliation of the SIGNALS remainder (this thread, 15 Dec), from plan rev 2.05 §9, checklist rev 202, the master spec and the C6 handover §9.
 
 ## 2. Chad's decision (verbatim)
