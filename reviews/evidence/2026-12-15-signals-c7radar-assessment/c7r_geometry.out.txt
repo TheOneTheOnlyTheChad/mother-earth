@@ -1,0 +1,15 @@
+crop area km2 3383.957
+covered by tile geometries (%) 100.0
+share in S34E018 tile (%) 37.55
+share in S35E018 tile (%) 62.45
+swath-edge clearance at crop NE corner (m) 9894
+crop lon 18.2814 18.8358 lat -34.3903 -33.7644
+S34E018 window cols 1407 4179 rows 3821 5000 = 3268188 px of 25,000,000 (13.07 %)
+S35E018 window cols 1407 4179 rows 0 1952 = 5410944 px of 25,000,000 (21.64 %)
+S1A datatake start minus Landsat 9: 1 day, 8:58:00.293137  (32.967 h)
+S1A frame boundary minus Landsat 9: 1 day, 8:58:29.327652  (32.975 h)
+S1A datatake end minus Landsat 9: 1 day, 8:58:54.328032  (32.982 h)
+S1A frame boundary minus S2C N tile average: 1 day, 8:44:25.520534
+Set R (VV, VH, MASK, three metadata files per tile): 406385426 B
+optional ANGLE files: 8367086 B; with them: 414752512 B
+comparison: CDSE GRD COG VV+VH, both 26 Nov frames (whole files): 2098856427 B
