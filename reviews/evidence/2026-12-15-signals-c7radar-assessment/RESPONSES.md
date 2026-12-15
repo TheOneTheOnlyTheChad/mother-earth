@@ -23,20 +23,21 @@ No imagery, mask, ANGLE, AREA, GRD or DEM file, and no range of one, was request
 | `gpt-cdse-grd.json` | `https://stac.dataspace.copernicus.eu/v1/collections/sentinel-1-grd/items?bbox=18.3,-34.39,18.84,-33.76&datetime=2025-11-11T00:00:00Z/2025-12-09T23:59:59Z&limit=100` | GPT | 132,093 | `74841de85ccfa398572b32681ca53591bb110b64237def3afc70f3994faca409` | identical |
 | `gpt-pc-collection.json` | `https://planetarycomputer.microsoft.com/api/stac/v1/collections/sentinel-1-rtc` | GPT | 8,760 | `a1a44a77c43cdcc94c98cfce407f80bddc176e6f765a83ca4fd8afda943e0b9c` | not hashed by Claude |
 | `cdse-odata-s1-exactcrop-names.json` | `https://catalogue.dataspace.copernicus.eu/odata/v1/Products?$filter=Collection%2FName%20eq%20'SENTINEL-1'%20and%20OData.CSC.Intersects(area%3Dgeography'SRID%3D4326%3BPOLYGON((18.2814%20-34.3903%2C18.8358%20-34.3903%2C18.8358%20-33.7644%2C18.2814%20-33.7644%2C18.2814%20-34.3903))')%20and%20ContentDate%2FStart%20gt%202025-11-11T00%3A00%3A00.000Z%20and%20ContentDate%2FStart%20lt%202025-12-10T00%3A00%3A00.000Z&$select=Name&$top=200&$orderby=ContentDate/Start asc` | Claude, between about 09:00 and 09:10 SAST (in the page, then copied into Git and checked) | 11,175 | `f822a629fe442e65b1849721eb2c151eca650171e0b943e3228af4c0b44394eb` | new request (rev 2) |
+| `cdse-odata-s1-exactcrop-full.json` | the same filter as the row above, **all fields** (no `$select`), `&$top=200&$orderby=ContentDate/Start asc` | Claude (browser-pane save, 15 Dec, between about 09:00 and 09:10 SAST; the save dialog was completed by Chad, file from his Downloads) | 107,273 | `ec05eed550cbf9e91cb1af817cc88ea232c7c02e32655c034d029324a5baa1ac` | identical to rev 1's in-page digest (both rev 1 OData reads) |
 
-The OData body was copied from the page into Git and checked: the file's sha256 equals the in-page digest, so it is byte-identical. It holds 56 product names, all prefixed `S1A`.
+The OData body was copied from the page into Git and checked: the file's sha256 equals the in-page digest, so it is byte-identical. It holds 56 product names, all prefixed `S1A`. The full-field body holds the same 56 names in the same order (checked in code).
 
 ## Requests read in rev 1 whose bodies are not retained (claims removed or qualified)
 | Request | Rev 1 digest | What rev 2 does with its claims |
 |---|---|---|
-| CDSE OData, C7 query box and exact crop, all fields, `$top=200` | 107,273 B, `ec05eed5…a1ac` (both identical) | the 56-product, S1A-only claim now rests on the retained `$select=Name` body above (same filter) |
+| CDSE OData, C7 query box, all fields, `$top=200` | 107,273 B, `ec05eed5…a1ac` (identical to the exact-crop response; now retained, see below) | — |
 | `https://stac.dataspace.copernicus.eu/v1/collections` (paged) | not hashed | the list of Sentinel-1 collection ids is dropped (not needed) |
 | `https://planetarycomputer.microsoft.com/api/stac/v1/search?collections=sentinel-1-rtc&bbox=18.3,-34.39,18.84,-33.76&datetime=2025-11-11T00:00:00Z/2025-12-09T23:59:59Z&limit=50` | 49,820 B, `370f3e43…e993` | R3's per-file size and UTM-zone details are dropped; R3 is rejected on the account requirement, which rests on the retained collection body |
 
 ## Claims → bodies (assessment rev 2)
 | Claim | Body |
 |---|---|
-| 56 Sentinel-1 products over the exact crop, 11 Nov – 10 Dec 2025, all S1A; both 26 Nov source GRDs listed | `cdse-odata-s1-exactcrop-names.json` |
+| 56 Sentinel-1 products over the exact crop, 11 Nov – 10 Dec 2025, all S1A; both 26 Nov source GRDs listed | `cdse-odata-s1-exactcrop-names.json` and `cdse-odata-s1-exactcrop-full.json` |
 | 8 GRD frames on five dates; times, relative orbits, ascending; CDSE COG VV+VH sizes (2,098,856,427 B for the two 26 Nov frames) | `gpt-cdse-grd.json` |
 | Planetary Computer RTC: CC-BY-4.0, Catalyst, PlanetDEM, account needed for SAS tokens | `gpt-pc-collection.json` |
 | `s1_rtc` files, sizes, ETags, LastModified; 14-file set 414,752,512 B; AREA 152,798,691 B | `gpt-S3{4,5}E018-listing.xml` |
@@ -53,4 +54,4 @@ The OData body was copied from the page into Git and checked: the file's sha256 
 | Yuan et al. 2022, Remote Sensing 14(2):351 (HTML, CC BY) | `https://www.mdpi.com/2072-4292/14/2/351/htm` | — | — (read for method sentences; quoted under 15 words) |
 | DE Africa Sentinel-1 specification; AWS registry entry | `https://docs.digitalearthafrica.org/en/latest/data_specs/Sentinel-1_specs.html`; `https://registry.opendata.aws/deafrica-sentinel-1/` | — | — |
 
-**Disclosure:** one attempt to save the full-field OData body through a browser download (shortly before, in the same window) did not land in Downloads; it may have shown a save dialog on Chad's screen. No retry. The retained `$select=Name` body replaces it.
+**Disclosure:** the full-field OData body was saved through a browser download, which opened a save dialog on the Mac; Chad completed it later and the file landed in his Downloads. Its sha256 equals the in-page digest recorded in rev 1, so it is retained as `cdse-odata-s1-exactcrop-full.json` (rev 2.1). The `$select=Name` body stays as well.

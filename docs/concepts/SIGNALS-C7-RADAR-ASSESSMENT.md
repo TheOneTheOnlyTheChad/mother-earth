@@ -1,6 +1,6 @@
 # SIGNALS C7 radar (Sentinel-1): bounded docs-only assessment
 
-**Rev 2, 15 Dec 2026** · Claude · **docs and retained metadata only.** Branch `signals-c7radar-assessment` from main `3b0b531d`; rev 1 was `1fd64791`. For GPT's focused recheck, then Chad's decisions.
+**Rev 2.1, 15 Dec 2026** · Claude · **docs and retained metadata only.** Branch `signals-c7radar-assessment` from main `3b0b531d`; rev 1 was `1fd64791`, rev 2 `13b23263`. **Rev 2.1** adds one retained body only: the full-field CDSE OData response (`bodies/cdse-odata-s1-exactcrop-full.json`, 107,273 B, sha256 identical to rev 1's in-page digest), saved by Chad from a browser save dialog. No other change. For GPT's focused recheck, then Chad's decisions.
 
 - **Governing record:** Chad's bounded-finish scope decision, `reviews/2026-12-15-signals-bounded-finish-scope-decision.md` on branch `signals-scope-decision` (`ea57ee16`; pointer fix `4a5e23f5`; **not merged into main**; GPT checked `ea57ee16` and agreed). Also master spec §1 ("Explain what is reflected, emitted or actively transmitted"; radar "can be deferred without blocking the first comparison"), plan §C7 and the Sentinel-2 assessment `docs/concepts/SIGNALS-C7-SENTINEL2-PAIRING-ASSESSMENT.md` rev 2.5.
 - **GPT's review of rev 1** (filed unchanged): `reviews/2026-12-15-signals-c7radar-assessment-review-gpt.md` (sha256 `c09afbab…28eb`) with evidence `reviews/evidence/2026-12-15-signals-c7radar-assessment-review-gpt/SIGNALS-C7-RADAR-ASSESSMENT-REVIEW-EVIDENCE-2026-12-15.zip` (`a17cd8c5…91ad`). Verdict: direction and feasibility PASS; REVISE R1–R3 before acquisition approval.
@@ -24,7 +24,7 @@
 - **Defer** if Chad prefers, or if a stop rule in §8 triggers. Deferral is a valid finish.
 
 ## 1. What exists (retained catalogue bodies)
-- **CDSE OData, exact crop, 11 Nov – 10 Dec 2025** (`bodies/cdse-odata-s1-exactcrop-names.json`): 56 Sentinel-1 products, **all Sentinel-1A** (IW RAW/SLC/GRDH/GRDH COG/OCN/ETA; WV). No Sentinel-1C or 1D product intersects the crop in this query (a fact about this query, not about the missions).
+- **CDSE OData, exact crop, 11 Nov – 10 Dec 2025** (`bodies/cdse-odata-s1-exactcrop-names.json`; full fields `…-full.json`): 56 Sentinel-1 products, **all Sentinel-1A** (IW RAW/SLC/GRDH/GRDH COG/OCN/ETA; WV). No Sentinel-1C or 1D product intersects the crop in this query (a fact about this query, not about the missions).
 - **CDSE STAC `sentinel-1-grd`** (`bodies/gpt-cdse-grd.json`, query box 18.3…18.84 E, −34.39…−33.76; no next page): 8 GRD COG frames on five dates, all ascending:
 
 | Date (2025) | Frames (UTC) | Rel. orbit | Start minus Landsat 9 (25 Nov 08:35:57.99) |
@@ -203,9 +203,9 @@ Separation is kept: radar data (Copernicus) → processing and DEM provenance (D
 
 ## 12. Retained evidence (`reviews/evidence/2026-12-15-signals-c7radar-assessment/`)
 - `RESPONSES.md`: every request in full, who fetched it, bytes, sha256, and which claims rest on it.
-- `bodies/`: 11 retained bodies.
+- `bodies/`: 12 retained bodies.
   - 10 fetched by GPT on 15 Dec (from its review evidence): both tile listings, both tiles' `metadata.json`, `metadata.xml` and `userdata.json`, and the CDSE GRD STAC response (these 9 are hash-identical to Claude's in-page digests of the same requests); and the Planetary Computer collection (GPT only; Claude did not hash its own read).
-  - 1 fetched by Claude: the CDSE OData product list with `$select=Name`.
+  - 2 fetched by Claude: the CDSE OData product list with `$select=Name`, and the same request with all fields (saved through Chad's browser save dialog; sha256 equal to rev 1's in-page digest; the same 56 names).
 - `c7r_geometry.py` with `c7r_geometry.out.txt`: a deterministic recomputation from those bodies (not a fresh catalogue query).
 
 Historical catalogue responses may change later; the retained bodies are what this assessment relied on.
