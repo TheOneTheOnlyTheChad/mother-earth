@@ -16,7 +16,7 @@ const stripped = html.replace(GATE, ''), rel = git('cat-file', 'blob', `${RELEAS
 say(n === 1, `animals.html: proof gate block found ${n}× (want exactly 1)`);
 say(n === 1 && sha(stripped) === sha(rel), `animals.html minus the gate block ${sha(stripped) === sha(rel) ? 'is byte-identical to' : 'DIFFERS from'} released animals.html`);
 const SCOPE = [/^animals\.html$/, /^phase1\/animals-(tab|corridor)-ui\.test\.cjs$/, /^phase1\/moon-lro-path\.test\.cjs$/, /^uw-animals\.(js|css)$/, /^phase1\/uw\/(stamp\.mjs|expected-keys\.json)$/, /^phase1\/uw\/proof\/(animals-[a-z-]+\.(cjs|mjs|py)|pins-faults\.sh|expect-mode\.cjs|uw-adapter\.cjs|forced-proof-server\.py|moon-confine\.mjs)$/,
-  /^docs\/concepts\/unified-workspace\/(PRESERVATION-CONTRACT-ANIMALS\.(md|json)|STAGE-2C-ANIMALS-[A-Z-]+\.md|STAGE-2B-MOON-FOLLOW-THROUGH\.md)$/, /^reviews\/evidence\/2026-12-14-unified-workspace-stage2(c-animals|b-moon-follow-through)\//];
+  /^docs\/concepts\/unified-workspace\/(PRESERVATION-CONTRACT-ANIMALS\.(md|json)|STAGE-2C-ANIMALS-[A-Z-]+\.md|STAGE-2B-MOON-FOLLOW-THROUGH\.md)$/, /^reviews\/evidence\/2026-12-14-unified-workspace-stage2(c-animals|b-moon-follow-through)\//, /^reviews\/2026-12-15-unified-workspace-stage2c-animals-review-gpt\.md$/, /^reviews\/evidence\/2026-12-15-unified-workspace-stage2c-animals-review-gpt-evidence\.zip$/];
 const changed = [...git('diff', '--name-only', '--no-renames', START).toString().split('\n'), ...git('ls-files', '--others', '--exclude-standard').toString().split('\n')].filter(Boolean);
 const out = changed.filter(f => !SCOPE.some(r => r.test(f)));
 say(out.length === 0, `files changed since ${START}: ${changed.length}, outside the Stage 2.c scope: ${out.length}${out.length ? ' — ' + out.join(', ') : ''}`);
