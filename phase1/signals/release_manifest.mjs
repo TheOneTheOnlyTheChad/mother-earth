@@ -26,13 +26,14 @@
  * assets/signals/s2pair/ (its new root file signals-s2pair.js is a root .js); nothing else changed. C6 (signals-c6-build preview,
  * 13 Dec 2026): also covers assets/signals/seismic-modes/ (its new root file signals-seismic-modes.js is a root .js); nothing else changed. C7
  * radar (signals-c7r-build preview, 15 Dec 2026): also covers assets/signals/s1pair/ (its new root file signals-s1pair.js is a root .js);
- * nothing else changed. *
+ * nothing else changed. GloTEC (glotec-rc, 16 Dec 2026): also covers assets/glotec/ (the Earth layer's dated frame and manifest; its
+ * new root file glotec.js is a root .js) and names GloTEC in the note; nothing else changed. *
  *   node phase1/signals/release_manifest.mjs --base <in-force manifest> --out <new manifest> [--candidate <commit>] [--verifier <file>]
  *   node phase1/signals/release_manifest.mjs --base <in-force manifest> --out <new manifest> --check
  *
  * Run from the root of a clean export of the exact frozen candidate commit.
  * Paths covered: every path of the in-force manifest (the reviewed Animals assessment refresh manifest, 124 paths), every
- * .html, .js and .css at the site root, and every file under assets/signals/landsat/, assets/signals/spectral/, assets/signals/schumann/, assets/signals/infrasound/, assets/signals/magnetic/, assets/signals/gw/, assets/signals/radioastro/, assets/signals/ionosphere/, assets/signals/spectral-oli/, assets/signals/schumann-longterm/, assets/signals/soundscape/, assets/signals/swelldir/, assets/signals/seismic/, assets/signals/s2pair/, assets/signals/seismic-modes/ and assets/signals/s1pair/. Expected values are read from this tree only.
+ * .html, .js and .css at the site root, and every file under assets/signals/landsat/, assets/signals/spectral/, assets/signals/schumann/, assets/signals/infrasound/, assets/signals/magnetic/, assets/signals/gw/, assets/signals/radioastro/, assets/signals/ionosphere/, assets/signals/spectral-oli/, assets/signals/schumann-longterm/, assets/signals/soundscape/, assets/signals/swelldir/, assets/signals/seismic/, assets/signals/s2pair/, assets/signals/seismic-modes/, assets/signals/s1pair/ and assets/glotec/. Expected values are read from this tree only.
  * The output records, against the in-force manifest, which paths are added and which changed (old and new sha256).
  * It never writes over the in-force manifest or any Moon or Sun record: --out must be a new path, and the script refuses
  * an --out that equals --base or any existing file (except with --check, which only reads it).
@@ -54,7 +55,7 @@ const base = JSON.parse(fs.readFileSync(BASE, 'utf8'));
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 const roots = fs.readdirSync(root).filter(f => /\.(html|js|css)$/.test(f) && fs.statSync(path.join(root, f)).isFile()).sort();
 const dirFiles = d => fs.existsSync(path.join(root, d)) ? fs.readdirSync(path.join(root, d)).filter(f => fs.statSync(path.join(root, d, f)).isFile()).sort().map(f => d + '/' + f) : [];
-const landsat = [...dirFiles('assets/signals/landsat'), ...dirFiles('assets/signals/spectral'), ...dirFiles('assets/signals/schumann'), ...dirFiles('assets/signals/infrasound'), ...dirFiles('assets/signals/magnetic'), ...dirFiles('assets/signals/gw'), ...dirFiles('assets/signals/radioastro'), ...dirFiles('assets/signals/ionosphere'), ...dirFiles('assets/signals/spectral-oli'), ...dirFiles('assets/signals/schumann-longterm'), ...dirFiles('assets/signals/soundscape'), ...dirFiles('assets/signals/swelldir'), ...dirFiles('assets/signals/seismic'), ...dirFiles('assets/signals/s2pair'), ...dirFiles('assets/signals/seismic-modes'), ...dirFiles('assets/signals/s1pair')];
+const landsat = [...dirFiles('assets/signals/landsat'), ...dirFiles('assets/signals/spectral'), ...dirFiles('assets/signals/schumann'), ...dirFiles('assets/signals/infrasound'), ...dirFiles('assets/signals/magnetic'), ...dirFiles('assets/signals/gw'), ...dirFiles('assets/signals/radioastro'), ...dirFiles('assets/signals/ionosphere'), ...dirFiles('assets/signals/spectral-oli'), ...dirFiles('assets/signals/schumann-longterm'), ...dirFiles('assets/signals/soundscape'), ...dirFiles('assets/signals/swelldir'), ...dirFiles('assets/signals/seismic'), ...dirFiles('assets/signals/s2pair'), ...dirFiles('assets/signals/seismic-modes'), ...dirFiles('assets/signals/s1pair'), ...dirFiles('assets/glotec')];
 const order = [...base.files.map(f => f.path)];
 for (const p of [...roots, ...landsat]) if (!order.includes(p)) order.push(p);
 // T2 (9 Dec 2026): the progress line names the folders whose files were actually collected (it was a hand-kept list that
@@ -69,7 +70,7 @@ const changes = {
   removed: base.files.filter(f => !order.includes(f.path)).map(f => f.path),
 };
 const man = {
-  note: 'Served-file manifest for a SIGNALS release candidate (candidate commit below). Every path is fetched from the live site after an approved release and must match bytes and sha256 exactly. C7 radar (signals-c7r-rc): §1 Sentinel-1A radar comparison beside the Landsat 9 views (Copernicus Sentinel-1A, Digital Earth Africa s1_rtc, 26 Nov 2025; VV and VH); adds signals-s1pair.js and six files in assets/signals/s1pair/; changes signals.html and sources.html; no path removed.',
+  note: 'Served-file manifest for a release candidate (candidate commit below). Every path is fetched from the live site after an approved release and must match bytes and sha256 exactly. GloTEC (glotec-rc): an optional Earth-globe layer showing one dated NOAA SWPC GloTEC model frame (15 Dec 2026 12:05 UTC; estimated vertical TEC and observation support) and its explanation in SIGNALS §9; adds glotec.js and two files in assets/glotec/; changes index.html, layers.js, signals.html and sources.html; no path removed.',
   site: base.site, candidate: CAND || null,
   base: { path: BASE, sha256: sha(fs.readFileSync(BASE)), files: base.files.length },
   root_page_files: roots.length, signals_data_files: landsat.length, changes, files,

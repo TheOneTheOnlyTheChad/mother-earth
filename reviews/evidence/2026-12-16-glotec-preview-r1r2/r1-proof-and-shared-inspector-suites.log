@@ -1,0 +1,29 @@
+== new suite against reviewed candidate d35429db (worktree, port 8898)
+FAIL  E1 support key lists 0–5 with NOAA's meaning; no percentages or good/bad words
+FAIL  L2 switch off with the readout open: inspector stays open, same title, GloTEC rows GONE (DOM, not the accessor)
+FAIL  L2 the other rows of the readout are kept
+FAIL  L5 loading with the readout open: status loading, no GloTEC rows shown
+FAIL  L5 failure with the readout open: unavailable, no GloTEC rows, other rows kept, inspector open
+FAIL  L6 ready → off → on → failure: no GloTEC values remain in the open readout
+glotec-ui: 75 passed, 6 failed
+== BREAK=no-inspector-refresh
+FAIL  L2 switch off with the readout open: inspector stays open, same title, GloTEC rows GONE (DOM, not the accessor)
+FAIL  L2 the other rows of the readout are kept
+FAIL  L5 loading with the readout open: status loading, no GloTEC rows shown
+FAIL  L5 failure with the readout open: unavailable, no GloTEC rows, other rows kept, inspector open
+FAIL  L6 ready → off → on → failure: no GloTEC values remain in the open readout
+glotec-ui: 76 passed, 5 failed (BREAK=no-inspector-refresh)
+== place-ui rc=1 secs=32 :: }
+FAIL  1 cell inspector offers "Everything here"
+FAIL  crashed: page.click: Timeout 30000ms exceeded.
+== soil-ui rc=0 secs=85 :: soil-ui: 47 passed, 0 failed
+== nature-context-ui rc=1 secs=0 :: Node.js v22.23.5
+Error: listen EADDRINUSE: address already in use 127.0.0.1:8898
+== plastic-ui rc=0 secs=10 :: 29 passed, 0 failed
+== search-ui rc=1 secs=5 :: 113 passed, 4 failed
+FAIL  a switched-off layer's rows say the layer is off and what choosing does
+FAIL  other layers' rows carry no such line
+FAIL  …and says that it switched the layer on
+FAIL  once on, the rows drop the "layer off" line
+== drifters-ui rc=1 secs=13 :: 24 passed, 1 failed
+FAIL  1 always-on layers rendered

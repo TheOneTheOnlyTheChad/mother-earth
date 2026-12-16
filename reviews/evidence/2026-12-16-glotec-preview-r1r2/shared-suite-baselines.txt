@@ -1,0 +1,10 @@
+Shared-inspector suites (index.html fillInspector / closeInspector touched by R1), run 16 Dec 2026 in this container:
+                    glotec-preview (R1/R2)   reviewed candidate d35429db   main 14769305
+place-ui            crash: 1 failed (same)   crash: same                   crash: same ("cell inspector offers 'Everything here'"; page.click timeout)
+search-ui           113 passed, 4 failed     113 passed, 4 failed (same)   113 passed, 4 failed (same four)
+drifters-ui         24 passed, 1 failed      24 passed, 1 failed (same)    24 passed, 1 failed (same)
+nature-context-ui   78/0                     78/0                           not run
+soil-ui             47/0
+plastic-ui          29/0
+The place-ui, search-ui and drifters-ui failures are identical on main and on the reviewed candidate: pre-existing in this
+environment, not caused by this revision; carried, not investigated here.

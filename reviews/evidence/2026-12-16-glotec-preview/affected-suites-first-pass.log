@@ -1,0 +1,20 @@
+== glotec-ui.test.cjs rc=0 secs=91 :: glotec-ui: 69 passed, 0 failed
+      measured (headless SwiftShader on a 2-core container; not a real GPU or phone): click→ready 781 ms; {"fetchMs":223,"decodeMs":5.2,"paintMs":14}
+      rendered placement: 6/6 looked-down bins nearest their own class colour
+== bare-earth-ui.test.cjs rc=1 secs=28 :: bare-earth-ui: 185 passed, 5 failed
+FAIL  desktop: the panel lists every map-layer switch once (17), each a role="switch" button, all unchecked 18
+FAIL  tablet 1000: the panel lists every map-layer switch once (17), each a role="switch" button, all unchecked 18
+FAIL  tablet 800: the panel lists every map-layer switch once (17), each a role="switch" button, all unchecked 18
+FAIL  phone 390: the panel lists every map-layer switch once (17), each a role="switch" button, all unchecked 18
+FAIL  phone 360: the panel lists every map-layer switch once (17), each a role="switch" button, all unchecked 18
+== legend-active-ui.test.cjs rc=0 secs=65 :: legend-active-ui: 548 passed, 0 failed
+== soil-ui.test.cjs rc=1 secs=0 :: Node.js v22.23.5
+== mobile-pass.test.cjs rc=1 secs=1 :: Node.js v22.23.5
+== night-lights-ui.test.cjs rc=0 secs=112 :: night-lights ui: 152 passed, 0 failed
+== signals-ui.test.cjs rc=0 secs=24 :: signals-ui: 66 passed, 0 failed
+== signals-nav.test.cjs rc=0 secs=136 :: signals-nav: 3886 passed, 0 failed
+== signals-iono-activated.test.cjs rc=0 secs=68 :: signals-iono-activated: 55 passed, 0 failed
+measured: module 6189 image 19256 first open 25445 static growth 13689 base 1476930 (public mode)
+== signals-overview-ui.test.cjs rc=0 secs=20 :: signals-overview-ui: 46/46 passed
+measured: module 13432 B (accepted cap 13500; earlier target 12000); signals.html aggregate growth of HEAD 40005 B vs bdcea3b (information only, includes later releases; the 16500 B cap is gated historically as 0d on aed7627); signals.css growth 0 B; first Ope
+== historical-gates.test.cjs rc=1 secs=0 :: Node.js v22.23.5

@@ -1,0 +1,206 @@
+{
+ "_note": "expected values for glotec-ui taps, read directly from GloTEC_TEC_2026_12_15.nc frame index 72 by nearest grid point (not from the asset)",
+ "_frame_index": 72,
+ "Cape Town": {
+  "tap": [
+   -33.92,
+   18.42
+  ],
+  "row": 22,
+  "col": 39,
+  "grid_lat": -33.75,
+  "grid_lon": 17.5,
+  "tec_source": 28.67839813232422,
+  "support": 0
+ },
+ "Nairobi area": {
+  "tap": [
+   -1.29,
+   36.82
+  ],
+  "row": 35,
+  "col": 43,
+  "grid_lat": -1.25,
+  "grid_lon": 37.5,
+  "tec_source": 39.40166091918945,
+  "support": 0
+ },
+ "Boulder": {
+  "tap": [
+   40.01,
+   -105.27
+  ],
+  "row": 52,
+  "col": 14,
+  "grid_lat": 41.25,
+  "grid_lon": -107.5,
+  "tec_source": 6.844872951507568,
+  "support": 5
+ },
+ "Oslo": {
+  "tap": [
+   59.91,
+   10.75
+  ],
+  "row": 59,
+  "col": 38,
+  "grid_lat": 58.75,
+  "grid_lon": 12.5,
+  "tec_source": 13.521492958068848,
+  "support": 5
+ },
+ "Tokyo": {
+  "tap": [
+   35.68,
+   139.69
+  ],
+  "row": 50,
+  "col": 63,
+  "grid_lat": 36.25,
+  "grid_lon": 137.5,
+  "tec_source": 7.901697158813477,
+  "support": 5
+ },
+ "Lima": {
+  "tap": [
+   -12.05,
+   -77.04
+  ],
+  "row": 31,
+  "col": 20,
+  "grid_lat": -11.25,
+  "grid_lon": -77.5,
+  "tec_source": 27.38673210144043,
+  "support": 2
+ },
+ "South Pole": {
+  "tap": [
+   -89.9,
+   0.1
+  ],
+  "row": 0,
+  "col": 36,
+  "grid_lat": -88.75,
+  "grid_lon": 2.5,
+  "tec_source": 8.614355087280273,
+  "support": 0
+ },
+ "North Pole": {
+  "tap": [
+   89.9,
+   -0.1
+  ],
+  "row": 71,
+  "col": 35,
+  "grid_lat": 88.75,
+  "grid_lon": -2.5,
+  "tec_source": 4.794987678527832,
+  "support": 0
+ },
+ "Date line E": {
+  "tap": [
+   10.3,
+   179.9
+  ],
+  "row": 40,
+  "col": 71,
+  "grid_lat": 11.25,
+  "grid_lon": 177.5,
+  "tec_source": 7.548393249511719,
+  "support": 0
+ },
+ "Date line W": {
+  "tap": [
+   10.3,
+   -179.9
+  ],
+  "row": 40,
+  "col": 0,
+  "grid_lat": 11.25,
+  "grid_lon": -177.5,
+  "tec_source": 7.08625602722168,
+  "support": 0
+ },
+ "Reykjavik": {
+  "tap": [
+   64.15,
+   -21.94
+  ],
+  "row": 61,
+  "col": 31,
+  "grid_lat": 63.75,
+  "grid_lon": -22.5,
+  "tec_source": 8.943268775939941,
+  "support": 4
+ },
+ "Darwin": {
+  "tap": [
+   -12.46,
+   130.84
+  ],
+  "row": 31,
+  "col": 62,
+  "grid_lat": -11.25,
+  "grid_lon": 132.5,
+  "tec_source": 34.51396560668945,
+  "support": 5
+ },
+ "Mid-Pacific": {
+  "tap": [
+   -20.1,
+   -150.2
+  ],
+  "row": 27,
+  "col": 5,
+  "grid_lat": -21.25,
+  "grid_lon": -152.5,
+  "tec_source": 20.860191345214844,
+  "support": 2
+ },
+ "Atlantic eq": {
+  "tap": [
+   0.6,
+   -25.4
+  ],
+  "row": 36,
+  "col": 30,
+  "grid_lat": 1.25,
+  "grid_lon": -27.5,
+  "tec_source": 37.681705474853516,
+  "support": 0
+ },
+ "_class_counts": {
+  "0": 1967,
+  "1": 1496,
+  "2": 893,
+  "3": 547,
+  "4": 258,
+  "5": 23,
+  "6": 0,
+  "7": 0
+ },
+ "_class_counts_stored": {
+  "0": 1967,
+  "1": 1495,
+  "2": 893,
+  "3": 548,
+  "4": 258,
+  "5": 23,
+  "6": 0,
+  "7": 0
+ },
+ "_class_changed_by_quantisation": [
+  {
+   "row": 24,
+   "col": 15,
+   "source": 19.99549674987793,
+   "stored": 20.0
+  },
+  {
+   "row": 24,
+   "col": 41,
+   "source": 29.99542236328125,
+   "stored": 30.0
+  }
+ ]
+}

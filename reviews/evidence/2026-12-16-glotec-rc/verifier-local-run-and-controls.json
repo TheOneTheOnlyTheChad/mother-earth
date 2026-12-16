@@ -1,0 +1,76 @@
+{
+ "normal": {
+  "manifest_ok": true,
+  "checked": 202,
+  "ok": 202,
+  "bad": []
+ },
+ "tamper glotec.js": {
+  "manifest_ok": true,
+  "checked": 202,
+  "ok": 201,
+  "bad": [
+   "glotec.js"
+  ]
+ },
+ "tamper assets/glotec/glotec-20261215T1205Z.bin": {
+  "manifest_ok": true,
+  "checked": 202,
+  "ok": 201,
+  "bad": [
+   "assets/glotec/glotec-20261215T1205Z.bin"
+  ]
+ },
+ "tamper assets/glotec/glotec-20261215T1205Z.json": {
+  "manifest_ok": true,
+  "checked": 202,
+  "ok": 201,
+  "bad": [
+   "assets/glotec/glotec-20261215T1205Z.json"
+  ]
+ },
+ "tamper index.html": {
+  "manifest_ok": true,
+  "checked": 202,
+  "ok": 201,
+  "bad": [
+   "index.html"
+  ]
+ },
+ "tamper layers.js": {
+  "manifest_ok": true,
+  "checked": 202,
+  "ok": 201,
+  "bad": [
+   "layers.js"
+  ]
+ },
+ "tamper signals.html": {
+  "manifest_ok": true,
+  "checked": 202,
+  "ok": 201,
+  "bad": [
+   "signals.html"
+  ]
+ },
+ "tamper sources.html": {
+  "manifest_ok": true,
+  "checked": 202,
+  "ok": 201,
+  "bad": [
+   "sources.html"
+  ]
+ },
+ "tamper reviews/evidence/2026-12-16-glotec-rc-manifest.json": {
+  "manifest_ok": false,
+  "checked": 202,
+  "ok": 202,
+  "bad": []
+ },
+ "after_restore": {
+  "manifest_ok": true,
+  "checked": 202,
+  "ok": 202,
+  "bad": []
+ }
+}

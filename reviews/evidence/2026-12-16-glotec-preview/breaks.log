@@ -1,0 +1,11 @@
+no-clamp rc=1 glotec-ui: 68 passed, 1 failed (BREAK=no-clamp) secs=90 first_fail: FAIL  D1 90°N → top row
+no-wrap rc=1 glotec-ui: 67 passed, 2 failed (BREAK=no-wrap) secs=89 first_fail: FAIL  D1 +180° → column 0
+round-pick rc=1 glotec-ui: 65 passed, 4 failed (BREAK=round-pick) secs=91 first_fail: FAIL  C1 Oslo (59.91,10.75): grid point 58.75, 12.5; TEC 13.521 → shown to 0.01 within 0.0051; support 5
+flip-rows rc=1 glotec-ui: 66 passed, 3 failed (BREAK=flip-rows) secs=92 first_fail: FAIL  B3 all 5,184 TEC bins painted with their grid point's fixed class (±2 per channel: canvas alpha premultiplication), northern row at the top
+no-hash rc=1 glotec-ui: 67 passed, 2 failed (BREAK=no-hash) secs=91 first_fail: FAIL  H tampered asset byte (pinned hash no longer matches) → unavailable with its reason, nothing drawn, no rows, switch off
+no-range rc=1 glotec-ui: 68 passed, 1 failed (BREAK=no-range) secs=91 first_fail: FAIL  H hash-consistent asset with support 6 → unavailable with its reason, nothing drawn, no rows, switch off
+no-stats rc=1 glotec-ui: 68 passed, 1 failed (BREAK=no-stats) secs=92 first_fail: FAIL  H hash-consistent asset disagreeing with its summary (a value below the stated minimum) → unavailable with its reason, nothing drawn, no rows,
+no-gen rc=1 glotec-ui: 68 passed, 1 failed (BREAK=no-gen) secs=93 first_fail: FAIL  I1 off during load: status off, no mesh after the load completes
+tec-off-by-one rc=1     at /home/claude/mother-earth/phase1/glotec-ui.test.cjs:134:20 secs=3 first_fail: FAIL  B1 enable → ready, mesh present
+pickable rc=1 glotec-ui: 68 passed, 1 failed (BREAK=pickable) secs=92 first_fail: FAIL  B2 overlay is never a pick target
+zero-as-support rc=1 glotec-ui: 68 passed, 1 failed (BREAK=zero-as-support) secs=92 first_fail: FAIL  C3 support 0 wording: relies on the model, relaxes toward IRI-2016; never "no instruments nearby" or "pure background"

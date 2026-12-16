@@ -1,0 +1,1 @@
+{"builder": "build_glotec_frame_d35429db.py", "exit": 1, "final_dir_after_failure": ["glotec-20261215T1205Z.bin"]}

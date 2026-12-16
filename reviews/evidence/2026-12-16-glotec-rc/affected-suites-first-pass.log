@@ -1,0 +1,12 @@
+== phase1/signals-ui.test.cjs rc=1 secs=26 :: signals-ui: 65 passed, 1 failed
+FAIL 1e catalogue controls: (since the section 1 preview, 3 Dec 2026) section 1, (since the section 2 preview, 4 Dec 2026) section 2, section 3, (since the section 4 preview, 1 Dec 2026) section 4, (since the section 5 p
+== phase1/signals-nav.test.cjs rc=0 secs=140 :: signals-nav: 3886 passed, 0 failed
+== phase1/signals-overview-ui.test.cjs rc=0 secs=26 :: signals-overview-ui: 46/46 passed
+== phase1/signals-iono-activated.test.cjs rc=1 secs=72 :: signals-iono-activated: 53 passed, 2 failed
+FAIL 0e reproducible: enable(disable(tree)) rebuilds the five activated files byte for byte ["{\"disabled_copy\": \"/tmp/iono-act-mVtS97/disabled\", \"overview\": \"written: 41 rows, 66 marks; key 202612081300; sha384-ip
+FAIL 0f the inverse is clean: disable(tree), whose overview is rebuilt without the §9 row, passes the disabled check (every retained hash and the WebP forbidden) "FAILED FAIL: signals.html contains 'ionogram'; index.htm
+== phase1/signals/historical-gates.test.cjs rc=0 secs=239 :: historical-gates: 66 passed, 0 failed
+== phase1/legend-active-ui.test.cjs rc=0 secs=69 :: legend-active-ui: 548 passed, 0 failed
+== phase1/bare-earth-ui.test.cjs rc=0 secs=29 :: bare-earth-ui: 190 passed, 0 failed
+== phase1/soil-ui.test.cjs rc=0 secs=85 :: soil-ui: 47 passed, 0 failed
+== phase1/nature-context-ui.test.cjs rc=0 secs=65 :: nature-context-ui: 78 passed, 0 failed

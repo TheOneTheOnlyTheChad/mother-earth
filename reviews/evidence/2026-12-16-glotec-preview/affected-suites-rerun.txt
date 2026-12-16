@@ -1,0 +1,6 @@
+Re-run after installing the handover's test packages (fonts, satellite.js) in /home/claude/spike and updating bare-earth-ui's switch count 17 -> 18:
+bare-earth-ui.test.cjs: 190 passed, 0 failed
+soil-ui.test.cjs: 47 passed, 0 failed
+mobile-pass.test.cjs: NOT RUN - needs /home/claude/fixtures/orbital.csv (a GP CSV input), not available in this container
+phase1/signals/historical-gates.test.cjs: 66 passed, 0 failed
+oceanheat-ui.test.cjs: NOT RUN - needs OH_SNAPSHOT_DIR (the Ocean Heat snapshot files), not available in this container

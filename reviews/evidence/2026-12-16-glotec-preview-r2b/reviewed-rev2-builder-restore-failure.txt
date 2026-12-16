@@ -1,0 +1,1 @@
+{"builder": "build_glotec_frame_86f41f2c.py", "exit": 1, "error": "PermissionError: [Errno 13] injected restore failure #1", "everything_left_under_out_dir": []}
