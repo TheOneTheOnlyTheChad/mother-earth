@@ -1,0 +1,76 @@
+{
+ "schema": "me-glotec-frame-1",
+ "product": "NOAA SWPC GloTEC (Global Total Electron Content model)",
+ "classification": "Modelled — informed by observations",
+ "source": {
+  "file": "GloTEC_TEC_2026_12_15.nc",
+  "url": "https://services.swpc.noaa.gov/products/glotec/netcdf_2d_urt/GloTEC_TEC_2026_12_15.nc",
+  "bytes": 15010516,
+  "sha256": "5e7dc60ea63a2b8955e27634ad773e25a42776b9e10b908a52713faf8cb4434d",
+  "last_modified": "2026-12-16T00:10:57Z",
+  "etag": "\"e50ad4-662b51bf11248\"",
+  "retrieved_at": "2026-12-16T04:03:27Z",
+  "retrieved_note": "server Date header of the response (Chad's Terminal, curl)"
+ },
+ "frame": {
+  "time": "2026-12-15T12:05:00Z",
+  "netcdf_index": 72,
+  "time_value": 1797336300,
+  "time_meaning": "NOAA's model time tag; window centre/start/end not stated by the source"
+ },
+ "grid": {
+  "rows": 72,
+  "cols": 72,
+  "lat_first": -88.75,
+  "lat_step": 2.5,
+  "lon_first": -177.5,
+  "lon_step": 5.0,
+  "points": "values are NOAA grid-point values; display bins are Mother Earth's midpoint bins, not NOAA cells"
+ },
+ "layout": {
+  "order": [
+   "tec",
+   "support"
+  ],
+  "row_major": "latitude ascending, then longitude ascending",
+  "tec": {
+   "dtype": "uint16",
+   "endian": "little",
+   "unit": "0.01 TECU",
+   "offset": 0,
+   "length": 10368,
+   "quantisation": "round(TEC_float32_as_float64 * 100), round half to even (numpy.round)"
+  },
+  "support": {
+   "dtype": "uint8",
+   "offset": 10368,
+   "length": 5184,
+   "meaning": "NOAA quality_flag: ceiling-rounded mean number of F-region observations per vertical profile, capped at 5"
+  },
+  "uncompressed_length": 15552,
+  "compression": "none"
+ },
+ "stats": {
+  "tec_min_0p01": 178,
+  "tec_max_0p01": 5659,
+  "support_counts": {
+   "0": 3639,
+   "1": 227,
+   "2": 200,
+   "3": 152,
+   "4": 153,
+   "5": 813
+  }
+ },
+ "asset": {
+  "file": "glotec-20261215T1205Z.bin",
+  "bytes": 15552,
+  "sha256": "4e6d0af204017b47d603b57b94f469a053f3fe7943d3a148e7e2e9b952c5fec8"
+ },
+ "built_by": "phase1/glotec/build_glotec_frame.py",
+ "environment": {
+  "python": "3.10.12",
+  "numpy": "2.2.6",
+  "netCDF4": "1.7.4"
+ }
+}

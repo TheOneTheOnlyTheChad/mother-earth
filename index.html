@@ -91,6 +91,7 @@
       <div id="leg-line"><span class="lg" id="leg-usgs" hidden><span class="lsep" hidden> · </span><span class="lsym"><span class="dot" style="--c:var(--quake)"></span>earthquake</span><span class="lcnt" hidden>Earthquakes: cell outlines only<span class="lwh"> (records withheld)</span></span></span><span class="lg" id="leg-firms" hidden><span class="lsep" hidden> · </span><span class="lsym"><span class="dot" style="--c:var(--fire)"></span>fire detection (per pass)</span><span class="lcnt" hidden>Fire detections: cell outlines only<span class="lwh"> (records withheld)</span></span></span><span class="lg" id="leg-ships" hidden><span class="lsep" hidden> · </span><span class="lsym"><span class="dot" style="--c:var(--ship)"></span>vessel (last sample)</span><span class="lcnt" hidden>Ships: cell outlines only<span class="lwh"> (records withheld)</span></span></span><span class="lg" id="leg-drifters" hidden><span class="lsep" hidden> · </span><span class="lsym"><span id="leg-drifters-sw"></span>drifting buoy · coloured by water temperature (see card)</span><span class="lcnt" hidden>Drifting buoys: cell outlines only<span class="lwh"> (records withheld)</span></span></span><span class="lg" id="leg-plastic" hidden><span class="lsep" hidden> · </span><span class="lsym"><span class="dot" style="--c:var(--plastic)"></span>microplastic samples · 2011–2024 · tow-start locations · dated observations (hollow ring = source reports zero)</span></span><span class="lg" id="leg-forest" hidden><span class="lsep" hidden> · </span><span class="lsym"><span class="sw forest"></span>forest-disturbance alert pixels, last 7 days (tropics only; deeper green = more, log scale)</span></span><span class="lg" id="leg-soil" hidden><span class="lsep" hidden> · </span><span class="lsym">Organic-soil emissions (modelled, 2021–2024, whole 4° cells) — scale on its card</span></span><span class="lg" id="leg-aircraft" hidden><span class="lsep" hidden> · </span><span class="lsym">Aircraft counts per area — scale on its card</span></span><span class="lg" id="leg-airdots" hidden><span class="lsep" hidden> · </span><span class="lsym">Aircraft positions — plain dots — snapshot details on its card</span></span><span class="lg" id="leg-wind" hidden><span class="lsep" hidden> · </span><span class="lsym">Wind by height — scale on its card</span></span><span class="lg" id="leg-dustrgb" hidden><span class="lsep" hidden> · </span><span class="lsym">Dust RGB — false-colour imagery — explanation on its card</span></span><span id="leg-none">No layer data is drawn on the globe right now.</span></div>
       <div class="cov nightleg" id="night-legend" hidden></div>
       <div class="cov nightleg" id="oh-legend" hidden></div>
+      <div class="cov nightleg" id="gt-legend" hidden></div>
       <div class="cov nightleg" id="nl-legend" hidden></div>
       <div class="cov nightleg" id="orb-legend" hidden></div>
       <details class="covkey">
@@ -101,7 +102,7 @@
         <div class="cov">No outline = no records in that cell; not evidence of absence.</div>
         <div><a href="sources.html#coverage">How coverage is graded →</a></div>
       </details>
-      <div class="keydef" id="key-def">“Key · N layers” counts layers drawn on the globe right now: each data layer that draws a symbol or a usable count cell (earthquakes, fires, vessels, forest, drifting buoys, microplastic samples), day/night as one, ocean heat as one, night lights as one, organic-soil emissions (modelled) as one while cells are drawn, and each orbital category (payloads, rocket bodies, debris) as one. Indices (Kp, CO₂, sea ice), switched-off layers, layers still loading or unavailable, a layer that draws nothing, and cells outlined as unknown are not counted.</div>
+      <div class="keydef" id="key-def">“Key · N layers” counts layers drawn on the globe right now: each data layer that draws a symbol or a usable count cell (earthquakes, fires, vessels, forest, drifting buoys, microplastic samples), day/night as one, ocean heat as one, ionosphere TEC (GloTEC, dated model frame) as one, night lights as one, organic-soil emissions (modelled) as one while cells are drawn, and each orbital category (payloads, rocket bodies, debris) as one. Indices (Kp, CO₂, sea ice), switched-off layers, layers still loading or unavailable, a layer that draws nothing, and cells outlined as unknown are not counted.</div>
       </div>
     </div>
     <footer class="credits" id="credits" aria-label="Data sources and acknowledgments">Data: <a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener">USGS</a> · <a href="https://firms.modaps.eosdis.nasa.gov/" target="_blank" rel="noopener">NASA FIRMS</a> · <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA SWPC</a> · <a href="https://gml.noaa.gov/ccgg/trends/" target="_blank" rel="noopener">NOAA GML</a> · <a href="https://nsidc.org/data/g02135" target="_blank" rel="noopener">NSIDC</a> · <a href="https://aisstream.io/" target="_blank" rel="noopener">aisstream.io</a> · orbital element sets <a href="https://www.space-track.org/" target="_blank" rel="noopener">Space-Track.org</a> (US Space Force 18th/19th Space Defense Squadrons) · drifting buoys <a href="https://osmc.noaa.gov/erddap/tabledap/OSMC_flattened.html" target="_blank" rel="noopener">NOAA OSMC</a> (WMO GTS reports; CC0) · <a href="https://www.globalforestwatch.org/" target="_blank" rel="noopener">Global Nature Watch</a> (powered by <a href="https://resourcewatch.org/" target="_blank" rel="noopener">Resource Watch</a>, WRI; integrated deforestation alerts, UMD/GLAD and WUR, CC BY 4.0) · imagery <a href="https://earthdata.nasa.gov/gibs" target="_blank" rel="noopener">NASA GIBS</a> · Collection data: <a href="https://github.com/metmuseum/openaccess" target="_blank" rel="noopener">The Metropolitan Museum of Art Open Access</a> (CC0), source CSV of 2 Nov 2026 (commit e394878) · Moon and Sun distances: <a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener">NASA/JPL Horizons</a> (calculated). Dust RGB imagery: contains modified <a href="https://user.eumetsat.int/catalogue/EO:EUM:DAT:0869" target="_blank" rel="noopener">EUMETSAT</a> Meteosat data 2026 (Dust RGB - MTG - 0 degree, CC BY 4.0). Ocean heat: <a href="https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta_clim19912020.php" target="_blank" rel="noopener">NOAA Coral Reef Watch</a> (CoralTemp v3.1 and SST anomaly, 1991–2020 baseline; methods article DOI 10.3390/rs12233856), files from the <a href="https://www.star.nesdis.noaa.gov/" target="_blank" rel="noopener">NOAA / NESDIS Center for Satellite Applications and Research</a>. We acknowledge the use of data and/or imagery from NASA's Land, Atmosphere Near real-time Capability for Earth observations (<a href="https://earthdata.nasa.gov/lance" target="_blank" rel="noopener">LANCE</a>), part of NASA's Earth Science Data and Information System (ESDIS). <a href="sources.html">Sources &amp; Details →</a></footer>
@@ -301,6 +302,27 @@
                 <p>One warm snapshot does not identify a marine heatwave or coral bleaching. Sea ice, and places with no 1991–2020 normal, are shown as no data — never as zero.</p>
                 <p>Coastlines follow NOAA's 5 km land mask; features narrower than a cell can read as water.</p>
                 <p><a href="sources.html#oceanheat">Sources &amp; Details →</a></p>
+              </div>
+            </details>
+          </div>
+          <div class="ovl opt-oh" id="card-glotec">
+            <div class="ovl-h">Ionosphere TEC <span class="ev comp">Modelled</span><span class="state" id="s-glotec">off</span></div>
+            <button class="ovl-tgl" type="button" id="tgl-glotec" role="switch" aria-checked="false" aria-describedby="glotec-note"><span class="box" aria-hidden="true"></span><span class="t">Ionosphere TEC (GloTEC model) — 15 Dec 2026, 12:05 UTC</span></button>
+            <div class="cav" id="glotec-note">Modelled — informed by observations: NOAA's estimate of the free electrons in a vertical column through the ionosphere, for one past moment. A dated model frame, not live.</div>
+            <div class="wind-levels" id="glotec-view" role="radiogroup" aria-label="What to show">
+              <button type="button" role="radio" aria-checked="false" data-view="tec" disabled>TEC</button>
+              <button type="button" role="radio" aria-checked="false" data-view="support" disabled>Observation support</button>
+            </div>
+            <div class="obs" id="o-glotec" aria-live="polite">Off. Switch on to load the one dated model frame (about 18 KB).</div>
+            <div class="src soilkeybox" id="glotec-key" hidden></div>
+            <details class="scope" id="glotec-scope">
+              <summary>What this is and is not</summary>
+              <div>
+                <p><b>One past moment:</b> 15 Dec 2026 at 12:05 UTC (14:05 SAST), from NOAA SWPC's GloTEC model. Tap the globe to read the value and its observation support. Day/night shading, if on, shows now, not this moment.</p>
+                <p><b>Modelled, informed by observations.</b> GloTEC combines ground GNSS and COSMIC-2 radio-occultation measurements with the IRI-2016 background model. Where no observations are reported (support 0) the value relies on the model. It is not a direct measurement at each place.</p>
+                <p><b>Grid points, shown as bins.</b> NOAA gives one value per grid point, 2.5° of latitude by 5° of longitude apart. Each coloured bin shows its grid point's value; it is not an area average.</p>
+                <p><b>TEC is not</b> a temperature, a radiation level, an aurora forecast or a GPS outage forecast, and it does not say why a feature formed. Unrelated to the ionogram on the Signals page, which measures a different quantity at one station.</p>
+                <p><a href="signals.html#glotec">Explained on the Signals page →</a> · <a href="sources.html#glotec">Sources &amp; Details →</a></p>
               </div>
             </details>
           </div>
@@ -535,6 +557,7 @@
 <script src="moonlight.js?v=202612071100"></script>
 <script src="skyscene.js?v=202612271000"></script>
 <script src="oceanheat.js?v=202611291000"></script>
+<script src="glotec.js?v=202612161200"></script>
 <script src="dustrgb.js?v=202612181000"></script>
 <script src="nightlights.js?v=202612111000"></script>
 <script src="wind.js?v=202612181000"></script>
@@ -733,6 +756,7 @@ function drawnLayers() {
   for (const k of DATA_LAYERS) if (drawnGeom[k].symbols > 0 || drawnGeom[k].cells > 0) out.push(k);
   try { if (night.on && night.at) out.push('daynight'); } catch (_) { /* declared later in this script */ }
   if (ME.oceanHeat && ME.oceanHeat.on()) out.push('oceanheat');
+  if (ME.glotec && ME.glotec.on()) out.push('glotec');   // glotec-preview: one layer while its dated frame is drawn
   if (ME.nightLights && ME.nightLights.on()) out.push('nightlights');
   // smoke-key-hint-rc (18 Nov 2026): the four sheet layers count while their own picture is on the globe — a failed refresh that
   // leaves the earlier picture drawn still counts; on-but-loading, failed with nothing drawn, expired or a snapshot with nothing in it do not.
@@ -812,6 +836,8 @@ function fillInspector(title, rows) {   // content only: no focus change (used w
   // Ocean heat (preview): only for views opened by a tap, read at the tap's own coordinates; omitted without trustworthy coordinates
   const oh = ohTap && ME.oceanHeat ? ME.oceanHeat.rowsAt(ohTap.lat, ohTap.lng) : null;
   if (oh) { main.push(...oh.filter(r => r[2] !== 'more').map((r, i) => i === 0 ? [r[0], r[1]] : r)); more.push(...oh.filter(r => r[2] === 'more')); }
+  const gt = ohTap && ME.glotec ? ME.glotec.rowsAt(ohTap.lat, ohTap.lng) : null;   // GloTEC (glotec-preview): the tap's own lat/lng, same rule as Ocean heat
+  if (gt) { main.push(...gt.filter(r => r[2] !== 'more')); more.push(...gt.filter(r => r[2] === 'more')); }
   $('insp-dl').innerHTML = dl(main);
   $('insp-more').innerHTML = more.length ? `<details class="imore"><summary>Method and full explanation</summary><dl>${dl(more)}</dl></details>` : '';
 }
