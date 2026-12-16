@@ -2,6 +2,14 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 16 Dec 2026
+
+## 16 Dec, 04:54 SAST (clock reading) — **Hub 0.6.26: GPT post-release PASS filed; forest RC branch deleted** (records only)
+- **Chad (16 Dec):** "GPT's post-release check is PASS; no rollback recommended. File the review and evidence unchanged. Sync the Mac mirror preserve-first to current main and verify its hashes. Clarify the ships record as existing down/degraded attempts. Delete the forest RC branch after a fresh containment proof, then hold for the next small fix. Keep final cleanup and handover until that item is resolved."
+- GPT's post-release review and evidence filed unchanged (`f11ff4ed…9f5f`, `96950d3f…04e4`; equal to GPT's Mac originals). Ships wording in the release record and the 15 Dec STATUS entry clarified as existing down/degraded attempts before and after the deploy.
+- `hub-forest-wording-rc` (`09744bbb`): ancestor of main `5162314b`, 0 commits outside; deleted in the GitHub branches page; 18 branches remain (`reviews/evidence/2026-12-16-hub-forest-wording-branch-containment.txt`).
+- Mac mirror synced preserve-first to main after this commit (result in the reply). **Holding for the next small fix**; final cleanup and handover wait until that item is resolved.
+
 # 15 Dec 2026
 
 ## 15 Dec, 21:15 SAST (clock reading) — **Hub 0.6.26 deployed and landed: forest quantity wording**

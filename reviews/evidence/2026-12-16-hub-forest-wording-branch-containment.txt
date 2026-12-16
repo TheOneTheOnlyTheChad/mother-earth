@@ -1,0 +1,7 @@
+Containment proof for deleting hub-forest-wording-rc (2026-12-16T02:53:21Z)
+09744bbbc2a7f4f7c55db8d5c3c5b2d388e7666f	refs/heads/hub-forest-wording-rc
+5162314b2d11198103f1dfc646d11e3693d6fd30	refs/heads/main
+branch tip 09744bbbc2a7f4f7c55db8d5c3c5b2d388e7666f ancestor of main 5162314b2d11198103f1dfc646d11e3693d6fd30: yes
+commits on branch not in main: 0
+tree of branch tip equals a tree in main's history: yes
+Deleted in the GitHub branches page (built-in browser pane; the proxy refuses ref deletes). ls-remote after, 2026-12-16T02:53:50Z: no hub-forest-wording-rc ref; 18 branches.
