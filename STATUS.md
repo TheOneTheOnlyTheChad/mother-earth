@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 16 Dec 2026
 
+## 16 Dec, 05:32 SAST (clock reading) — **Organic-soil version check recorded; hub 0.6.26 thread closed out** (records only)
+- **Chad (16 Dec):** organic-soil source maintenance, records only; file GPT's note unchanged; keep the cadence (monthly while open 30 m outputs are pending, then quarterly, plus errata); no schedule or reminder; today's early check does not reset the planned check around 25 Dec; trigger and separate-decision rules; then the scoped cleanup and handover, then hold (verbatim in the close-out).
+- **GPT's check (16 Dec, relayed; filed unchanged `reviews/2026-12-16-organic-soil-version-check-gpt.md`, `38523b89…9413`):** Zenodo 22137130 lists one version, 1.0.1 `is_last`, CC BY 4.0; open 30 m downloads still being prepared; the three acquired products' catalogue sizes and MD5s unchanged. v1.0.1 kept; no download, contact or display change. Recorded in the soil proposal §5 and REGISTER.
+- **Close-out:** `reviews/2026-12-16-hub-forest-wording-closeout.md`; handover `reviews/2026-12-16-handover-hub-forest-wording-closeout.md` (Project `claude/HANDOVER-CURRENT.md`). Mac `_review` packets tidied (unique files retained), sync tar removed, container scratch 819,920,724 B removed, `/tmp/code-sign` kept. 18 branches. **Next: Chad selects the next spec; the next thread orients and HOLDS.** Raise only: XRS on or after 18 Dec; organic-soil check around 25 Dec; ATAP after 15 Jan 2027.
+
 ## 16 Dec, 04:54 SAST (clock reading) — **Hub 0.6.26: GPT post-release PASS filed; forest RC branch deleted** (records only)
 - **Chad (16 Dec):** "GPT's post-release check is PASS; no rollback recommended. File the review and evidence unchanged. Sync the Mac mirror preserve-first to current main and verify its hashes. Clarify the ships record as existing down/degraded attempts. Delete the forest RC branch after a fresh containment proof, then hold for the next small fix. Keep final cleanup and handover until that item is resolved."
 - GPT's post-release review and evidence filed unchanged (`f11ff4ed…9f5f`, `96950d3f…04e4`; equal to GPT's Mac originals). Ships wording in the release record and the 15 Dec STATUS entry clarified as existing down/degraded attempts before and after the deploy.
