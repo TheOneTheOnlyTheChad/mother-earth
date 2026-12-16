@@ -20,7 +20,7 @@ One browser globe showing the latest observations of the planet from open feeds,
 - **Mac collector:** runtime copy in `~/mother-earth` (launchd `earth.mother.ships`; KEYS.md there). Repo copy `phase1/collector-mac.mjs`, `phase1/run.sh`.
 - Architecture and the full feature list: `docs/PROJECT-INDEX.md` §2–§3.
 
-## 2. Live state now (checked 15 Dec 2026)
+## 2. Live state now (checked 16 Dec 2026)
 | What | Value |
 |---|---|
 | Main | The hub 0.6.26 close-out records commits after `f59bbfdfe4c62cfdbc52984eef2e0c9b2e6fdc32` (records only; a file cannot hold its own commit sha: the full sha is in the reply and the next STATUS entry). Before: `f59bbfdf` and `5162314b` (post-release records), `09744bbb`, the hub landing `b5919851` (fast-forward from `a62c0e5a`). Recheck with `git ls-remote` before work. |
@@ -36,7 +36,7 @@ One browser globe showing the latest observations of the planet from open feeds,
 The live-line history of every release since 1 Nov is in the full copy §1 and in `STATUS.md`.
 
 ## 3. Where things are
-- **Clone:** `/home/claude/mother-earth`, full history (`git fetch --unshallow` if shallow). Setup and expected suite results: current handover §7.
+- **Clone:** `/home/claude/mother-earth`, full history (`git fetch --unshallow` if shallow). Setup and expected suite results: current handover §8.
 - **Mac mirror:** `~/Documents/Mother Earth` (preserve-first sync; review packets in `_review/`; retained unique packets in `_review/_retained-*`; earlier differing copies in `_sync-preserved/`; `_to_delete/` for Chad to empty).
 - **GPT's folder:** `~/Documents/ChatGPT/Mother Earth/` (originals untouched).
 - **Private, Mac only (never commit or publish):** see `docs/WORKING-RULES.md` §8.
@@ -49,7 +49,7 @@ All standing rules are in **`docs/WORKING-RULES.md`**; the process is **`docs/wo
 - **Direction (Chad, 15 Dec): control-centre first.** The control centre stays the scientific foundation (depth, provenance, freshness); demonstrated usability problems are fixed as needed; the broader redesign is revisited separately. **Unified Workspace is paused and preserved** (pause checkpoint on `uw-stage2d-earth`; six branches kept; nothing merged). Record `reviews/2026-12-15-signals-bounded-finish-scope-decision.md` (merged into main at the C7 radar close-out).
 - **SIGNALS completion programme: closed out 15 Dec** (records only; `reviews/2026-12-15-signals-completion-programme-closeout.md`, Chad's instruction verbatim) under Chad's bounded-finish scope decision (plan rev 2.08). **C7 radar delivered** (released 15 Dec, merge `99db054c`; live 199/199; GPT post-merge PASS). **C1 public: carried as blocked** (Chad, 15 Dec): protected private preview `504a4ded` (§2) and every public-release gate (§6.2) unchanged; it returns as a **separate release decision** when its gates clear and holds up no other spec. **Closed by Chad, not delivered:** C16 (this amplitude product) and C3b. **Deferred outside the programme:** C9, D6, C11, C12, C14. **Blocked backlog:** C10, C15 (a reply or access change prompts a decision, not a restart). **Control-centre track:** V1–V4, G11, F11 (pending, evidence intact).
 - **Hub forest quantity wording: done** (0.6.26 deployed 15 Dec, landed, GPT post-release PASS 16 Dec; branch `hub-forest-wording-rc` deleted after containment). **Organic-soil version check (16 Dec, GPT; records only):** v1.0.1 still the only and latest version, open 30 m still pending; cadence unchanged, next planned check around **25 Dec 2026**; trigger rule and separate-decision rule in `docs/concepts/NATURE-CONTEXT-SOIL-PROPOSAL.md` §5. No schedule or automation exists.
-- **Next action: none started. Chad selects the next spec.** The next thread reads in, checks access, reports and **HOLDS** for Chad. Raise only: the NOAA XRS recheck **on or after 18 Dec** (C1 gate; raise, don't act); ATAP **only after 15 Jan 2027**, drafted to Chad first.
+- **Next action: none started. Chad selects the next spec.** The next thread reads in, checks access, reports and **HOLDS** for Chad. Raise only: the NOAA XRS recheck **on or after 18 Dec** (C1 gate; raise, don't act); the organic-soil version check **around 25 Dec** (records-only read; no automation); ATAP **only after 15 Jan 2027**, drafted to Chad first.
 - **C7 radar released 15 Dec and closed out 15 Dec** (merge `99db054c`; release record `reviews/2026-12-15-signals-c7r-release-record.md`; close-out `reviews/2026-12-15-signals-closeout-c7r.md`).
 - History kept as written (14 Dec view): Unified Workspace & Usability had been selected 14 Dec (`reviews/2026-12-14-unified-workspace-programme-selection.md`) with SIGNALS paused; both superseded by the 15 Dec direction above.
 - **C6 released 13 Dec, verified and closed out 14 Dec** (merge `bf914a9`; live 192/192 in Chrome and by GPT; release record `reviews/2026-12-13-signals-c6-release-record.md`; close-out `reviews/2026-12-14-signals-closeout-c6.md`).

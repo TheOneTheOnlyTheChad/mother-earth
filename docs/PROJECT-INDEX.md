@@ -1,13 +1,13 @@
 # Mother Earth: project index (brief, architecture, features, roadmap, archive)
 
-Rev 1, 10 Dec 2026 · Claude; current rows updated at the SIGNALS completion programme close-out, 15 Dec 2026. One map of the project: what it is, how it is built, every feature with its governing spec and latest handover or close-out, the roadmap inputs, and how to reach archived material. Paths are repository paths unless marked "Mac".
+Rev 1, 10 Dec 2026 · Claude; current rows updated at the hub 0.6.26 forest-wording close-out, 16 Dec 2026. One map of the project: what it is, how it is built, every feature with its governing spec and latest handover or close-out, the roadmap inputs, and how to reach archived material. Paths are repository paths unless marked "Mac".
 
 ## 1. Brief
 Mother Earth is Chad's personal control centre: one browser globe showing the latest observations of the planet from open feeds, plus dedicated pages, built so that every later page follows the same rules. Promise: **"See what was observed, what differs from its own comparison period, and what remains unknown — including unknown coverage."** Non-commercial, no advertising, no charge; reachable during development, with access to be restricted later. Chad expects at least 20 more major specs before branching into other things. Original brief (30 Oct 2026): `docs/PROJECT-BRIEF.md`; GPT's copy `docs/GPT-PROJECT-BRIEF.md`. Rules: `docs/WORKING-RULES.md`. Process: `docs/workflow/MOTHER-EARTH-WORKFLOW.md`.
 
 ## 2. Architecture
 - **Pages (GitHub Pages, static):** `index.html` (World View globe, `app.js`, `layers.js`, `style.css`, globe.gl), `sources.html` (Sources and details), `moon.html`, `sun.html`, `timeline.html`, `tides.html`, `animals.html`, `signals.html`. Each feature module is its own file (for example `signals-*.js`, `moon*.js`, `animals-*.js`), loaded lazily with SRI pins where released through a manifest. Served assets under `assets/`.
-- **Hub (Cloudflare Worker `phase1/worker.js`, version 0.6.25):** scheduled collectors, D1 (`phase1/schema.sql`), R2 (`latest/`, `ref/`, archives), `/status` and `/health/*` endpoints, catalogue routes (Timeline). The hub is the product; pages are clients. Deploy rule `docs/HUB-DEPLOY-RULE.md`; read-back `phase1/DEPLOYED-HUB.json`.
+- **Hub (Cloudflare Worker `phase1/worker.js`, version 0.6.26 since 15 Dec 2026):** scheduled collectors, D1 (`phase1/schema.sql`), R2 (`latest/`, `ref/`, archives), `/status` and `/health/*` endpoints, catalogue routes (Timeline). The hub is the product; pages are clients. Deploy rule `docs/HUB-DEPLOY-RULE.md`; read-back `phase1/DEPLOYED-HUB.json`.
 - **Mac collector (`~/mother-earth`, mac-0.3.5):** ships from aisstream into `/ingest/ships` (launchd `earth.mother.ships`); KEYS.md lives there and in the Mac project folder.
 - **Home receiver (Raspberry Pi, ADS-B feeder):** OpenSky receiver; Cape Town station previews (private). Paused while Chad travels.
 - **Monitoring:** UptimeRobot (eight monitors on runs, publication, archive, coverage for usgs and firms).
