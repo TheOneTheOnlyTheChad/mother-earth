@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 16 Dec 2026
 
+## 16 Dec, 17:25 SAST (clock reading) — **GloTEC released and verified live** (main `2d49037d`; served candidate `1a9fe407`)
+- **Chad (16 Dec):** Approve line accepting caps `glotec.js` 23,500 B and `index.html` growth 5,000 B; merge exact `glotec-rc` head `e4743797` with `--no-ff`; publish via Pages; drift check, live manifest, unchanged foreground verifier 202/202, focused live checks; no hub, Worker or collector change.
+- GPT final RC review PASS filed unchanged: `reviews/2026-12-16-glotec-final-rc-review-gpt.md` (`a03f58b9…22e0`) and evidence ZIP (`b5755aba…9c4a`).
+- No drift; merge tree = RC tree; `--check` equal 202. Pages run `49829355116` success 15:13:04 UTC. Live manifest 200 `e90e809c…7b46`; pinned verifier **manifest_ok true, 202/202**. Live: off on load with 0 requests; on → 2 requests; Cape Town tap 33.75°S 17.5°E 28.68 TECU support 0; support view; off removes readout rows; `#glotec` focuses the switch and leaves the layer off; §9 route and order. In-force pins now GloTEC's. Record `reviews/2026-12-16-glotec-release-record.md`. Cleanup of `_review` packet and merged branches pending.
+
 ## 16 Dec, 13:42 SAST (clock reading) — **GloTEC release candidate for GPT's final review** (branch `glotec-rc`; no merge or deployment)
 - **Chad (16 Dec):** address the three carried notes in RC preparation (§9 navigation, compact legend, bounded loading); pinned source, frame, assets and scope unchanged; focused checks incl. loading/cancellation and the inspector regression; carry budgets and limits, disclose overruns; prepare the exact RC, manifest and pinned verifier for GPT's final review; no merge or deployment.
 - **Served candidate `1a9fe4077685e0ab10c0dc0d09791ae6ab5c3c85`.** Manifest 202 paths (`e90e809c…7b46`; added 3, changed 4); verifier `ae1fabb4…4481`; `--check` equal; local verifier 202/202 with per-path tamper controls. `glotec-ui` 100/0; 16/16 breaks fail; affected suites pass.
