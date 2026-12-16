@@ -30,7 +30,7 @@ Read at 21:14:02 SAST. Run scheduled 19:11:37 UTC, finished 19:12:28 UTC, `ok`, 
 - Per-cell fields unchanged in form: 559 cells, each with its own `since` (6–8 Dec), `queried_at` (559 distinct) and `version` (v20261213–v20261215), confidence groups and `partial` coverage. Cells not re-queried keep their earlier values (example `28_23`, queried 18:43:02 UTC).
 - Six new `forest_daily` rows, same form as before.
 - **Dated snapshots not rewritten:** `snapshots/forest/2026-12-15T18-11Z.json` and `…T18-41Z.json` still hold 0.6.25 and the old wording; `…T19-11Z.json` holds the new.
-- Other jobs after the deploy: firms, swpc, co2, drifters, sunface, wind, usgs all `ok`. Ships `degraded`, as in every ships run since 17:39 UTC before the deploy (Mac connect timeouts and overlong cloud samples; the existing watch item, not touched).
+- Other jobs after the deploy: firms, swpc, co2, drifters, sunface, wind, usgs all `ok`. Ships: existing down/degraded attempts before and after the deploy (before: 17:39 degraded, 18:11 down, 18:30 degraded, 18:42 down UTC; after: 19:00 cloud fallback degraded, 19:13 Mac ingest degraded; Mac connect timeouts and overlong cloud samples). The existing watch item; not touched and not a repair authorised by this release. (Clarified 16 Dec at GPT's post-release review: the earlier wording "as in every ships run … degraded" was too narrow.)
 
 ## 6. Rollback (written before the deploy, unchanged)
 Previous file: main's `phase1/worker.js` at `a62c0e5a`, sha256 `d5432318…e24d`, 551,780 B (0.6.25, Cloudflare version `52a94772`). Not triggered: read-back exact, health unchanged, forest run `ok`. A code rollback would not undo forest snapshots already written with the new wording. On Chad's authority; Claude does it.
@@ -40,5 +40,8 @@ Previous file: main's `phase1/worker.js` at `a62c0e5a`, sha256 `d5432318…e24d`
 - Main had not moved (`a62c0e5a`), so main fast-forwards to this branch's landing commit. The landing delta from `a62c0e5a` is: the ten `phase1/` files of code commit `297fb410` (reviewed), the candidate packet and evidence, GPT's review and evidence, this record, its evidence, `DEPLOYED-HUB.json` and STATUS. **No page file**; 0 of the 199 page-manifest paths change.
 - After the push: main's `phase1/worker.js` as served by GitHub is read back and must equal the deployed hash (result in STATUS and the reply).
 
-## 8. Not done
+## 8. GPT post-release check (16 Dec)
+PASS, no rollback recommended; filed unchanged: `reviews/2026-12-16-hub-forest-wording-post-release-review-gpt.md` (sha256 `f11ff4ed194686116a330250102c4a72828b52f41fd1ee483bed651dc24c9f5f`) and `reviews/evidence/2026-12-16-hub-forest-wording-post-release-review-gpt/HUB-FOREST-WORDING-POST-RELEASE-REVIEW-EVIDENCE-2026-12-16.zip` (sha256 `96950d3faae614a38b44788b8078287e04823f79860cc215850aa7b6c77704e4`), both equal to GPT's Mac originals.
+
+## 9. Not done
 No forced collection, no snapshot rewrite, no setting change, no page change, no provider contact. GPT's post-release check is next.
