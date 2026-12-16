@@ -1,0 +1,295 @@
+{
+ "cases": [
+  {
+   "case": "reference build into an empty directory",
+   "exit": 0,
+   "final_dir": {
+    "glotec-20261215T1205Z.bin": "4e6d0af204017b47d603b57b94f469a053f3fe7943d3a148e7e2e9b952c5fec8",
+    "glotec-20261215T1205Z.json": "4dd396dfe73d55d0ce37a6a5e25315912ba033a043070d154afb3e9910073770"
+   },
+   "pass": true
+  },
+  {
+   "case": "empty dir; second final rename fails (the reviewed failure)",
+   "inject": "replace-2",
+   "exit": 1,
+   "error": "GLOTEC BUILD FAILED: PermissionError(13, 'injected replace failure #2')",
+   "before": {},
+   "after": {},
+   "expected": "empty",
+   "pass": true
+  },
+  {
+   "case": "empty dir; first final rename fails",
+   "inject": "replace-1",
+   "exit": 1,
+   "error": "GLOTEC BUILD FAILED: PermissionError(13, 'injected replace failure #1')",
+   "before": {},
+   "after": {},
+   "expected": "empty",
+   "pass": true
+  },
+  {
+   "case": "empty dir; second staged file write fails (disk full)",
+   "inject": "write-2",
+   "exit": 1,
+   "error": "GLOTEC BUILD FAILED: OSError(28, 'injected write failure (disk full) on file #2')",
+   "before": {},
+   "after": {},
+   "expected": "empty",
+   "pass": true
+  },
+  {
+   "case": "existing valid pair; old manifest moved aside, then new payload rename fails",
+   "inject": "replace-3",
+   "exit": 1,
+   "error": "GLOTEC BUILD FAILED: PermissionError(13, 'injected replace failure #3')",
+   "before": {
+    "glotec-20261215T1205Z.bin": "4e6d0af204017b47d603b57b94f469a053f3fe7943d3a148e7e2e9b952c5fec8",
+    "glotec-20261215T1205Z.json": "4dd396dfe73d55d0ce37a6a5e25315912ba033a043070d154afb3e9910073770"
+   },
+   "after": {
+    "glotec-20261215T1205Z.bin": "4e6d0af204017b47d603b57b94f469a053f3fe7943d3a148e7e2e9b952c5fec8",
+    "glotec-20261215T1205Z.json": "4dd396dfe73d55d0ce37a6a5e25315912ba033a043070d154afb3e9910073770"
+   },
+   "expected": "before",
+   "pass": true
+  },
+  {
+   "case": "existing valid pair; second new-file rename fails",
+   "inject": "replace-4",
+   "exit": 1,
+   "error": "GLOTEC BUILD FAILED: PermissionError(13, 'injected replace failure #4')",
+   "before": {
+    "glotec-20261215T1205Z.bin": "4e6d0af204017b47d603b57b94f469a053f3fe7943d3a148e7e2e9b952c5fec8",
+    "glotec-20261215T1205Z.json": "4dd396dfe73d55d0ce37a6a5e25315912ba033a043070d154afb3e9910073770"
+   },
+   "after": {
+    "glotec-20261215T1205Z.bin": "4e6d0af204017b47d603b57b94f469a053f3fe7943d3a148e7e2e9b952c5fec8",
+    "glotec-20261215T1205Z.json": "4dd396dfe73d55d0ce37a6a5e25315912ba033a043070d154afb3e9910073770"
+   },
+   "expected": "before",
+   "pass": true
+  },
+  {
+   "case": "existing different (older) pair; second new-file rename fails",
+   "inject": "replace-4",
+   "exit": 1,
+   "error": "GLOTEC BUILD FAILED: PermissionError(13, 'injected replace failure #4')",
+   "before": {
+    "glotec-20261215T1205Z.bin": "fcc652815b857a8b9b4655d5f44499b6bec602ad0857399edb55c81d82ce68aa",
+    "glotec-20261215T1205Z.json": "1c748f85492d55b3012c343d2d26f47dacf8a0851b1c6718d6b024ebfe70eb10"
+   },
+   "after": {
+    "glotec-20261215T1205Z.bin": "fcc652815b857a8b9b4655d5f44499b6bec602ad0857399edb55c81d82ce68aa",
+    "glotec-20261215T1205Z.json": "1c748f85492d55b3012c343d2d26f47dacf8a0851b1c6718d6b024ebfe70eb10"
+   },
+   "expected": "before",
+   "pass": true
+  },
+  {
+   "case": "existing different (older) pair; first move-aside fails",
+   "inject": "replace-1",
+   "exit": 1,
+   "error": "GLOTEC BUILD FAILED: PermissionError(13, 'injected replace failure #1')",
+   "before": {
+    "glotec-20261215T1205Z.bin": "fcc652815b857a8b9b4655d5f44499b6bec602ad0857399edb55c81d82ce68aa",
+    "glotec-20261215T1205Z.json": "1c748f85492d55b3012c343d2d26f47dacf8a0851b1c6718d6b024ebfe70eb10"
+   },
+   "after": {
+    "glotec-20261215T1205Z.bin": "fcc652815b857a8b9b4655d5f44499b6bec602ad0857399edb55c81d82ce68aa",
+    "glotec-20261215T1205Z.json": "1c748f85492d55b3012c343d2d26f47dacf8a0851b1c6718d6b024ebfe70eb10"
+   },
+   "expected": "before",
+   "pass": true
+  },
+  {
+   "case": "existing different (older) pair; staged write fails",
+   "inject": "write-1",
+   "exit": 1,
+   "error": "GLOTEC BUILD FAILED: OSError(28, 'injected write failure (disk full) on file #1')",
+   "before": {
+    "glotec-20261215T1205Z.bin": "fcc652815b857a8b9b4655d5f44499b6bec602ad0857399edb55c81d82ce68aa",
+    "glotec-20261215T1205Z.json": "1c748f85492d55b3012c343d2d26f47dacf8a0851b1c6718d6b024ebfe70eb10"
+   },
+   "after": {
+    "glotec-20261215T1205Z.bin": "fcc652815b857a8b9b4655d5f44499b6bec602ad0857399edb55c81d82ce68aa",
+    "glotec-20261215T1205Z.json": "1c748f85492d55b3012c343d2d26f47dacf8a0851b1c6718d6b024ebfe70eb10"
+   },
+   "expected": "before",
+   "pass": true
+  },
+  {
+   "case": "older pair; 2nd new-file rename fails, then the 1st restore fails",
+   "inject": "replace-4,restore-1",
+   "exit": 3,
+   "error": "GLOTEC BUILD FAILED - RECOVERY NEEDED: publication failed ([Errno 13] injected replace failure #4); rollback incomplete (could not restore glotec-20261215T1205Z.bin: [Errno 13] injected restore failure #1); earlier files ['glotec-20261215T1",
+   "expected": "exit 3; every earlier file recoverable",
+   "recovery_dir": "RECOVER-glotec-20261216T080356Z-7g11oph7",
+   "named_in_error": true,
+   "where_each_earlier_file_is": {
+    "glotec-20261215T1205Z.bin": "recovery dir",
+    "glotec-20261215T1205Z.json": "in place"
+   },
+   "out_dir_after": [
+    "GLOTEC-BUILD-INCOMPLETE.txt",
+    "RECOVER-glotec-20261216T080356Z-7g11oph7",
+    "glotec-20261215T1205Z.json"
+   ],
+   "recovery_dir_contents": [
+    "RECOVERY-README.txt",
+    "glotec-20261215T1205Z.bin"
+   ],
+   "pass": true
+  },
+  {
+   "case": "older pair; 2nd new-file rename fails, then the 2nd restore fails",
+   "inject": "replace-4,restore-2",
+   "exit": 3,
+   "error": "GLOTEC BUILD FAILED - RECOVERY NEEDED: publication failed ([Errno 13] injected replace failure #4); rollback incomplete (could not restore glotec-20261215T1205Z.json: [Errno 13] injected restore failure #2); earlier files ['glotec-20261215T",
+   "expected": "exit 3; every earlier file recoverable",
+   "recovery_dir": "RECOVER-glotec-20261216T080356Z-i1usim5h",
+   "named_in_error": true,
+   "where_each_earlier_file_is": {
+    "glotec-20261215T1205Z.bin": "in place",
+    "glotec-20261215T1205Z.json": "recovery dir"
+   },
+   "out_dir_after": [
+    "GLOTEC-BUILD-INCOMPLETE.txt",
+    "RECOVER-glotec-20261216T080356Z-i1usim5h",
+    "glotec-20261215T1205Z.bin"
+   ],
+   "recovery_dir_contents": [
+    "RECOVERY-README.txt",
+    "glotec-20261215T1205Z.json"
+   ],
+   "pass": true
+  },
+  {
+   "case": "older pair; 2nd new-file rename fails, then both restores fail",
+   "inject": "replace-4,restore-1,restore-2",
+   "exit": 3,
+   "error": "GLOTEC BUILD FAILED - RECOVERY NEEDED: publication failed ([Errno 13] injected replace failure #4); rollback incomplete (could not restore glotec-20261215T1205Z.bin: [Errno 13] injected restore failure #1; could not restore glotec-20261215T",
+   "expected": "exit 3; every earlier file recoverable",
+   "recovery_dir": "RECOVER-glotec-20261216T080356Z-ueflqeja",
+   "named_in_error": true,
+   "where_each_earlier_file_is": {
+    "glotec-20261215T1205Z.bin": "recovery dir",
+    "glotec-20261215T1205Z.json": "recovery dir"
+   },
+   "out_dir_after": [
+    "GLOTEC-BUILD-INCOMPLETE.txt",
+    "RECOVER-glotec-20261216T080356Z-ueflqeja"
+   ],
+   "recovery_dir_contents": [
+    "RECOVERY-README.txt",
+    "glotec-20261215T1205Z.bin",
+    "glotec-20261215T1205Z.json"
+   ],
+   "pass": true
+  },
+  {
+   "case": "valid pair; 1st new-file rename fails, then the 1st restore fails",
+   "inject": "replace-3,restore-1",
+   "exit": 3,
+   "error": "GLOTEC BUILD FAILED - RECOVERY NEEDED: publication failed ([Errno 13] injected replace failure #3); rollback incomplete (could not restore glotec-20261215T1205Z.bin: [Errno 13] injected restore failure #1); earlier files ['glotec-20261215T1",
+   "expected": "exit 3; every earlier file recoverable",
+   "recovery_dir": "RECOVER-glotec-20261216T080356Z-0cqkk3st",
+   "named_in_error": true,
+   "where_each_earlier_file_is": {
+    "glotec-20261215T1205Z.bin": "recovery dir",
+    "glotec-20261215T1205Z.json": "in place"
+   },
+   "out_dir_after": [
+    "GLOTEC-BUILD-INCOMPLETE.txt",
+    "RECOVER-glotec-20261216T080356Z-0cqkk3st",
+    "glotec-20261215T1205Z.json"
+   ],
+   "recovery_dir_contents": [
+    "RECOVERY-README.txt",
+    "glotec-20261215T1205Z.bin"
+   ],
+   "pass": true
+  },
+  {
+   "case": "valid pair; 1st new-file rename fails, then the 2nd restore fails",
+   "inject": "replace-3,restore-2",
+   "exit": 3,
+   "error": "GLOTEC BUILD FAILED - RECOVERY NEEDED: publication failed ([Errno 13] injected replace failure #3); rollback incomplete (could not restore glotec-20261215T1205Z.json: [Errno 13] injected restore failure #2); earlier files ['glotec-20261215T",
+   "expected": "exit 3; every earlier file recoverable",
+   "recovery_dir": "RECOVER-glotec-20261216T080356Z-u65xbi6z",
+   "named_in_error": true,
+   "where_each_earlier_file_is": {
+    "glotec-20261215T1205Z.bin": "in place",
+    "glotec-20261215T1205Z.json": "recovery dir"
+   },
+   "out_dir_after": [
+    "GLOTEC-BUILD-INCOMPLETE.txt",
+    "RECOVER-glotec-20261216T080356Z-u65xbi6z",
+    "glotec-20261215T1205Z.bin"
+   ],
+   "recovery_dir_contents": [
+    "RECOVERY-README.txt",
+    "glotec-20261215T1205Z.json"
+   ],
+   "pass": true
+  },
+  {
+   "case": "older pair; 2nd move-aside fails, then the 1st (only) restore fails",
+   "inject": "replace-2,restore-1",
+   "exit": 3,
+   "error": "GLOTEC BUILD FAILED - RECOVERY NEEDED: publication failed ([Errno 13] injected replace failure #2); rollback incomplete (could not restore glotec-20261215T1205Z.bin: [Errno 13] injected restore failure #1); earlier files ['glotec-20261215T1",
+   "expected": "exit 3; every earlier file recoverable",
+   "recovery_dir": "RECOVER-glotec-20261216T080356Z-qjpdkzcc",
+   "named_in_error": true,
+   "where_each_earlier_file_is": {
+    "glotec-20261215T1205Z.bin": "recovery dir",
+    "glotec-20261215T1205Z.json": "in place"
+   },
+   "out_dir_after": [
+    "GLOTEC-BUILD-INCOMPLETE.txt",
+    "RECOVER-glotec-20261216T080356Z-qjpdkzcc",
+    "glotec-20261215T1205Z.json"
+   ],
+   "recovery_dir_contents": [
+    "RECOVERY-README.txt",
+    "glotec-20261215T1205Z.bin"
+   ],
+   "pass": true
+  },
+  {
+   "case": "older pair; 2nd new-file rename fails, then removing the new payload fails",
+   "inject": "replace-4,remove-1",
+   "exit": 3,
+   "error": "GLOTEC BUILD FAILED - RECOVERY NEEDED: publication failed ([Errno 13] injected replace failure #4); rollback incomplete (could not remove new glotec-20261215T1205Z.bin: [Errno 13] injected remove failure #1; did not restore glotec-20261215T",
+   "expected": "exit 3; every earlier file recoverable",
+   "recovery_dir": "RECOVER-glotec-20261216T080356Z-2lfbqyj1",
+   "named_in_error": true,
+   "where_each_earlier_file_is": {
+    "glotec-20261215T1205Z.bin": "recovery dir",
+    "glotec-20261215T1205Z.json": "in place"
+   },
+   "out_dir_after": [
+    "GLOTEC-BUILD-INCOMPLETE.txt",
+    "RECOVER-glotec-20261216T080356Z-2lfbqyj1",
+    "glotec-20261215T1205Z.bin",
+    "glotec-20261215T1205Z.json"
+   ],
+   "recovery_dir_contents": [
+    "RECOVERY-README.txt",
+    "glotec-20261215T1205Z.bin"
+   ],
+   "pass": true
+  },
+  {
+   "case": "success over an older pair: both replaced, equal to the reference, no leftovers",
+   "exit": 0,
+   "after": {
+    "glotec-20261215T1205Z.bin": "4e6d0af204017b47d603b57b94f469a053f3fe7943d3a148e7e2e9b952c5fec8",
+    "glotec-20261215T1205Z.json": "4dd396dfe73d55d0ce37a6a5e25315912ba033a043070d154afb3e9910073770"
+   },
+   "pass": true
+  }
+ ],
+ "failed": 0
+}

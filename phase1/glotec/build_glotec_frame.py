@@ -10,12 +10,18 @@ atomically into out_dir:
                               (5,184 x uint8, NOAA quality_flag 0-5); each block row-major, latitude ascending
                               (-88.75 first) then longitude ascending (-177.5 first)
   glotec-20261215T1205Z.json  manifest: source identity, frame, grid, layout, quantisation, asset sha256
-Any failed check raises BuildError before anything is written (B2a). Publication of the pair (preview review R2): both files are
-written in full to a private staging directory inside out_dir; any existing pair is moved aside; the new pair is moved in; on any
-exception during publication every file moved in is removed and the earlier pair (if any) is moved back, so the final out_dir holds
-either the complete new pair or exactly what it held before, and the build exits non-zero. Tested with injected write and rename
-failures (builder_write_controls.py). Not claimed: safety against the process being killed or the machine losing power part-way
-through the moves (the page's pinned hashes refuse a mismatched pair in that case). Pinned environment: requirements.txt.
+Any failed check raises BuildError before anything is written (B2a). Publication of the pair (preview review R2, recheck R2):
+both files are written in full to a private staging directory inside out_dir; any existing pair is moved aside into a backup
+directory; the new pair is moved in. If publication raises, every file moved in is removed and the earlier files are moved back.
+  - Rollback succeeds: out_dir holds exactly what it held before; staging and backup are removed; exit 1.
+  - Rollback itself fails (a removal or a restore raises): nothing earlier is deleted. Every earlier file is either back in place
+    or still in the backup directory, which is kept and renamed to `RECOVER-glotec-<time>-<id>` (visible, not hidden) with a
+    RECOVERY-README.txt listing what it holds; a marker `GLOTEC-BUILD-INCOMPLETE.txt` is written in out_dir (best effort) so the
+    result never looks like a normal publishable pair; the error names the recovery directory; exit 3.
+Tested with injected write, rename, restore and removal failures (builder_write_controls.py). Not claimed: safety if the process is
+killed or the machine loses power part-way through the moves, or recovery when the filesystem refuses every operation (then the
+earlier files stay wherever the last successful move left them: in place or in the backup directory). The page's pinned hashes
+refuse a mismatched pair. Pinned environment: requirements.txt.
 """
 import datetime as dt
 import hashlib
@@ -51,8 +57,17 @@ class BuildError(Exception):
     pass
 
 
+class RecoveryError(BuildError):
+    """Publication failed and rollback could not finish; earlier files are kept in .recovery_dir."""
+    def __init__(self, msg, recovery_dir):
+        super().__init__(msg)
+        self.recovery_dir = recovery_dir
+
+
 # test seams (builder_write_controls.py replaces these to inject failures); production uses the os functions
-_replace = os.replace
+_replace = os.replace   # publication moves
+_restore = os.replace   # rollback moves (backup -> out_dir)
+_remove = os.remove     # rollback removal of files moved in
 _write = None  # None: normal file write
 
 
@@ -82,18 +97,50 @@ def publish_pair(out_dir, files):
         for name in files:
             _replace(os.path.join(stage, name), os.path.join(out_dir, name))
             moved_in.append(name)
-    except BaseException:
-        for name in moved_in:  # undo: remove what was moved in, put back what was moved aside
+    except BaseException as first:
+        problems = []
+        for name in moved_in:  # undo: remove what was moved in ...
             try:
-                os.remove(os.path.join(out_dir, name))
+                _remove(os.path.join(out_dir, name))
             except FileNotFoundError:
                 pass
-        for name in moved_aside:
-            os.replace(os.path.join(backup, name), os.path.join(out_dir, name))
-        raise
-    finally:
-        shutil.rmtree(stage, ignore_errors=True)
-        shutil.rmtree(backup, ignore_errors=True)
+            except BaseException as e:
+                problems.append(f"could not remove new {name}: {e}")
+        for name in moved_aside:  # ... and put back what was moved aside; a failed restore leaves that file in the backup
+            if any(p.startswith(f"could not remove new {name}:") for p in problems):
+                problems.append(f"did not restore {name}: the new file is still in its place")
+                continue
+            try:
+                _restore(os.path.join(backup, name), os.path.join(out_dir, name))
+            except BaseException as e:
+                problems.append(f"could not restore {name}: {e}")
+        shutil.rmtree(stage, ignore_errors=True)  # holds only new, reproducible bytes
+        if not problems:
+            shutil.rmtree(backup, ignore_errors=True)  # everything earlier is back in place
+            raise
+        # rollback failed: keep every earlier byte; never delete the backup directory
+        kept = sorted(os.listdir(backup))
+        stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        recovery = os.path.join(out_dir, f"RECOVER-glotec-{stamp}-{os.path.basename(backup)[6:]}")
+        try:
+            os.rename(backup, recovery)
+        except BaseException:
+            recovery = backup  # cannot rename: report the hidden backup directory itself
+        note = ("GloTEC builder: publication failed and rollback did not finish.\n"
+                f"First error: {first!r}\nRollback problems:\n" + "".join(f"  - {p}\n" for p in problems) +
+                f"Earlier files kept in this directory: {kept}\n"
+                f"Earlier files back in place in {out_dir}: {[n for n in moved_aside if n not in kept]}\n"
+                "Restore by moving the kept files back into the output directory after checking its contents.\n")
+        for where in (os.path.join(recovery, "RECOVERY-README.txt"), os.path.join(out_dir, "GLOTEC-BUILD-INCOMPLETE.txt")):
+            try:
+                with open(where, "w") as f:
+                    f.write(note)
+            except BaseException:
+                pass
+        raise RecoveryError(f"publication failed ({first}); rollback incomplete ({'; '.join(problems)}); "
+                            f"earlier files {kept} kept in RECOVERY DIRECTORY {recovery}", recovery) from first
+    shutil.rmtree(stage, ignore_errors=True)
+    shutil.rmtree(backup, ignore_errors=True)
 
 
 def frame_epoch(iso):
@@ -191,7 +238,21 @@ def build(nc_path, out_dir):
     return manifest, hashlib.sha256(mbytes).hexdigest(), len(mbytes)
 
 
-if __name__ == "__main__":
-    m, msha, mlen = build(sys.argv[1], sys.argv[2])
+def main(argv):
+    """Command line: exit 0 built; 1 any other failure (earlier output untouched or restored); 3 rollback incomplete."""
+    try:
+        m, msha, mlen = build(argv[0], argv[1])
+    except RecoveryError as e:
+        print(f"GLOTEC BUILD FAILED - RECOVERY NEEDED: {e}", file=sys.stderr)
+        print(f"RECOVERY_DIR={e.recovery_dir}", file=sys.stderr)
+        return 3
+    except BaseException as e:
+        print(f"GLOTEC BUILD FAILED: {e!r}", file=sys.stderr)
+        return 1
     print(json.dumps({"asset": m["asset"], "manifest_sha256": msha, "manifest_bytes": mlen, "frame": m["frame"],
                       "stats": m["stats"]}, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

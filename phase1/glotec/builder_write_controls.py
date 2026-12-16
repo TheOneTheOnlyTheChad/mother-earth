@@ -3,10 +3,15 @@
 invalid-source controls in builder_controls.py).
 
 Usage: python3 builder_write_controls.py <GloTEC_TEC_2026_12_15.nc> <scratch_dir>
-Each case runs the builder's command line in a fresh Python process (so the exit status is the real one), with a failure injected
-through the module's test seams (_replace / _write) by a small wrapper. After each case the final out_dir must hold either the
-complete new pair (success) or exactly the bytes it held before (failure), with no staging or backup directories left, and a
-failed build must exit non-zero. Prints a JSON summary; exits 1 on any failure.
+Each case runs the builder's command line (build_glotec_frame.main) in a fresh Python process, so the exit status is the real one,
+with failures injected through the module's test seams (_write, _replace for publication; _restore, _remove for rollback) by a
+small wrapper; a mode may combine several, e.g. "replace-4,restore-1".
+  - Publication failure with a successful rollback: out_dir must hold exactly the bytes it held before, nothing else, exit 1.
+  - Publication failure with a failed rollback (recheck R2): exit 3; the error names a RECOVERY_DIR that exists and holds
+    RECOVERY-README.txt; GLOTEC-BUILD-INCOMPLETE.txt is in out_dir; and EVERY earlier file is recoverable byte-identical, either
+    back in place in out_dir or in the recovery directory; no hidden staging directory is left.
+  - Success: the complete new pair, nothing else, exit 0.
+Prints a JSON summary; exits 1 on any failure.
 """
 import hashlib
 import json
@@ -22,23 +27,30 @@ import os, sys
 sys.path.insert(0, sys.argv[1])
 import build_glotec_frame as B
 mode, nc, out = sys.argv[2], sys.argv[3], sys.argv[4]
-real_replace, n = os.replace, {"replace": 0, "write": 0}
-def bad_replace(a, b):
-    n["replace"] += 1
-    if mode.startswith("replace-") and n["replace"] == int(mode.split("-")[1]):
-        raise OSError(28, "injected rename failure #%d" % n["replace"])
-    return real_replace(a, b)
+inject = {}
+for part in mode.split(","):
+    if part != "none":
+        k, v = part.split("-"); inject.setdefault(k, set()).add(int(v))
+real_replace, real_remove, n = os.replace, os.remove, {"replace": 0, "restore": 0, "remove": 0, "write": 0}
+def seam(kind, real):
+    def f(*a):
+        n[kind] += 1
+        if n[kind] in inject.get(kind, ()):
+            raise OSError(13, "injected %s failure #%d" % (kind, n[kind]))
+        return real(*a)
+    return f
 def bad_write(path, data):
     n["write"] += 1
     with open(path, "wb") as f:
-        if mode.startswith("write-") and n["write"] == int(mode.split("-")[1]):
+        if n["write"] in inject.get("write", ()):
             f.write(data[: len(data) // 2])
             raise OSError(28, "injected write failure (disk full) on file #%d" % n["write"])
         f.write(data)
-B._replace = bad_replace
+B._replace = seam("replace", real_replace)
+B._restore = seam("restore", real_replace)
+B._remove = seam("remove", real_remove)
 B._write = bad_write
-B.build(nc, out)
-print("built")
+sys.exit(B.main([nc, out]))
 '''
 
 
@@ -51,7 +63,24 @@ def snap(d):
 
 def run(mode, nc, out):
     r = subprocess.run([sys.executable, "-c", WRAP, HERE, mode, nc, out], capture_output=True, text=True)
-    return r.returncode, (r.stderr.strip().splitlines() or [""])[-1][:200]
+    return r.returncode, r.stderr.strip()
+
+
+def recovery_check(d, before, rc, err):
+    """Rollback failed: exit 3, named recovery dir with README, marker, every earlier file recoverable byte-identical."""
+    m = [l for l in err.splitlines() if l.startswith("RECOVERY_DIR=")]
+    rdir = m[-1].split("=", 1)[1] if m else None
+    named = bool(rdir) and ("RECOVERY DIRECTORY " + rdir) in err
+    rsnap = snap(rdir) if rdir and os.path.isdir(rdir) else {}
+    after = snap(d)
+    where = {}
+    for name, h in before.items():
+        where[name] = "in place" if after.get(name) == h else "recovery dir" if rsnap.get(name) == h else "LOST"
+    hidden = [f for f in after if f.startswith(".stage-")]
+    ok = (rc == 3 and named and os.path.isdir(rdir) and "RECOVERY-README.txt" in rsnap
+          and "GLOTEC-BUILD-INCOMPLETE.txt" in after and all(v != "LOST" for v in where.values()) and not hidden)
+    return ok, {"recovery_dir": os.path.basename(rdir) if rdir else None, "named_in_error": named, "where_each_earlier_file_is": where,
+                "out_dir_after": sorted(after), "recovery_dir_contents": sorted(rsnap)}
 
 
 def main(nc, scratch):
@@ -79,6 +108,14 @@ def main(nc, scratch):
         ("existing different (older) pair; second new-file rename fails", "replace-4", "older", "before"),
         ("existing different (older) pair; first move-aside fails", "replace-1", "older", "before"),
         ("existing different (older) pair; staged write fails", "write-1", "older", "before"),
+        # recheck R2: publication failure followed by restore (or removal) failure
+        ("older pair; 2nd new-file rename fails, then the 1st restore fails", "replace-4,restore-1", "older", "recoverable"),
+        ("older pair; 2nd new-file rename fails, then the 2nd restore fails", "replace-4,restore-2", "older", "recoverable"),
+        ("older pair; 2nd new-file rename fails, then both restores fail", "replace-4,restore-1,restore-2", "older", "recoverable"),
+        ("valid pair; 1st new-file rename fails, then the 1st restore fails", "replace-3,restore-1", "copy-ref", "recoverable"),
+        ("valid pair; 1st new-file rename fails, then the 2nd restore fails", "replace-3,restore-2", "copy-ref", "recoverable"),
+        ("older pair; 2nd move-aside fails, then the 1st (only) restore fails", "replace-2,restore-1", "older", "recoverable"),
+        ("older pair; 2nd new-file rename fails, then removing the new payload fails", "replace-4,remove-1", "older", "recoverable"),
     ]
     for name, mode, prep, expect in cases:
         d = os.path.join(scratch, "case")
@@ -89,13 +126,19 @@ def main(nc, scratch):
             older_pair(d)
         before = snap(d)
         rc, err = run(mode, nc, d)
+        if expect == "recoverable":
+            ok, detail = recovery_check(d, before, rc, err)
+            failed += not ok
+            results.append({"case": name, "inject": mode, "exit": rc, "error": err.splitlines()[0][:240] if err else "",
+                            "expected": "exit 3; every earlier file recoverable", **detail, "pass": ok})
+            continue
         after = snap(d)
         want = {} if expect == "empty" else before
         leftovers = [f for f in after if f.startswith(".")]
-        ok = rc != 0 and after == want and not leftovers
+        ok = rc == 1 and after == want and not leftovers
         failed += not ok
-        results.append({"case": name, "inject": mode, "exit": rc, "error": err, "before": before, "after": after,
-                        "expected": expect, "pass": ok})
+        results.append({"case": name, "inject": mode, "exit": rc, "error": (err.splitlines() or [""])[-1][:200], "before": before,
+                        "after": after, "expected": expect, "pass": ok})
 
     # success over an older pair replaces both files, nothing left over
     d = os.path.join(scratch, "case")
