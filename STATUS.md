@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 16 Dec 2026
 
+## 16 Dec, 06:52 SAST (clock reading) — **GloTEC Chunk A assessment rev 2 for GPT's focused recheck** (branch `glotec-assessment`; docs and records only)
+- **Chad (16 Dec):** "GPT's numerical review passes; assessment/proposal needs focused revisions R1–R3. … file it and its evidence unchanged, correct the assessment and add the NOAA vertical-integration reference. Return the revised head for focused recheck. Reuse the existing sample and numerical evidence; no further download, UI build, Worker test or deployment yet."
+- Filed unchanged: `reviews/2026-12-16-glotec-chunk-a-assessment-review-gpt.md` (`67134d86…0fcb`) and `reviews/evidence/2026-12-16-glotec-chunk-a-review/GLOTEC-CHUNK-A-ASSESSMENT-REVIEW-EVIDENCE-2026-12-16.zip` (`3f1f1b60…32df`), each equal to GPT's original.
+- Assessment rev 2: R1 grid points and Mother Earth's display bins (picking rule); R2 missingness scoped to the day, validation before packing, byte-layout contract; R3 Last-Modified lags versus first availability, no immutability assumed; NWS SCN 25-04 added for vertical integration. No number changed; no download, build, Worker test or deployment.
+
 ## 16 Dec, 06:07 SAST (clock reading) — **GloTEC Chunk A assessment for GPT** (branch `glotec-assessment`; docs and records only)
 - **Chad (16 Dec):** new spec outside the closed SIGNALS programme: GloTEC ionosphere, Chunk A only (source access and numerical sample); Rev 1 (1 Dec) as direction, his instructions and GPT's 16 Dec intake review taking precedence; no UI, collector, automation, account, contact or deployment; hold for GPT and his choice.
 - Filed unchanged: Rev 1 `reviews/2026-12-01-glotec-handover-rev1-gpt.md` (`f725e3b7…505038`) and GPT's intake review `reviews/2026-12-16-glotec-spec-intake-review-gpt.md` (`d4796f16…af9f3f`), each equal to GPT's original.
