@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 16 Dec 2026
 
+## 16 Dec, 13:42 SAST (clock reading) — **GloTEC release candidate for GPT's final review** (branch `glotec-rc`; no merge or deployment)
+- **Chad (16 Dec):** address the three carried notes in RC preparation (§9 navigation, compact legend, bounded loading); pinned source, frame, assets and scope unchanged; focused checks incl. loading/cancellation and the inspector regression; carry budgets and limits, disclose overruns; prepare the exact RC, manifest and pinned verifier for GPT's final review; no merge or deployment.
+- **Served candidate `1a9fe4077685e0ab10c0dc0d09791ae6ab5c3c85`.** Manifest 202 paths (`e90e809c…7b46`; added 3, changed 4); verifier `ae1fabb4…4481`; `--check` equal; local verifier 202/202 with per-path tamper controls. `glotec-ui` 100/0; 16/16 breaks fail; affected suites pass.
+- Disclosed: `glotec.js` 23,058 B (budget 20,500) and `index.html` growth +4,682 B (budget 3,500) over; replacements proposed (23,500 / 5,000). Found and fixed while preparing: the ionosphere activation tooling had not been run on the preview's files; GloTEC wording now avoids "ionogram" and the §9 GloTEC explanation sits before the ionogram (`signals-iono-activated` 55/0). Records `reviews/2026-12-16-glotec-rc.md`, `reviews/2026-12-16-glotec-release-record.md` (prepared).
+
 ## 16 Dec, 11:02 SAST (clock reading) — **GloTEC Chunk B preview PASS; holding for Chad's RC-preparation instruction** (branch `glotec-preview`; records only)
 - GPT's rev 3 recheck: PASS, R2 closed at `d49359af` (R1 closed earlier). Filed unchanged: `reviews/2026-12-16-glotec-chunk-b-rev3-r2-recheck-gpt.md` (`b7f8a15e…66a3`) and its evidence ZIP (`1eca4a1d…0f53`).
 - Chad: keep the recorded limits and non-blocking notes carried forward (catalogue route, compact legend, loading deadline/abort; platform and suite limits; science Q1–Q9 as listed); hold for his RC-preparation instruction; no deployment authorised. Carried list: `docs/concepts/GLOTEC-CHUNK-B-PREVIEW.md` §9.

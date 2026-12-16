@@ -1,0 +1,16 @@
+no-clamp rc=1 glotec-ui: 98 passed, 1 failed (BREAK=no-clamp) secs=146 first_fail: FAIL  D1 90°N → top row
+no-wrap rc=1 glotec-ui: 97 passed, 2 failed (BREAK=no-wrap) secs=149 first_fail: FAIL  D1 +180° → column 0
+round-pick rc=1 glotec-ui: 95 passed, 4 failed (BREAK=round-pick) secs=149 first_fail: FAIL  C1 Oslo (59.91,10.75): grid point 58.75, 12.5; TEC 13.521 → shown to 0.01 within 0.0051; support 5
+flip-rows rc=1 glotec-ui: 96 passed, 3 failed (BREAK=flip-rows) secs=145 first_fail: FAIL  B3 all 5,184 TEC bins painted with their grid point's fixed class (±2 per channel: canvas alpha premultiplication), northern row at the top
+no-hash rc=1     at /home/claude/mother-earth/phase1/glotec-ui.test.cjs:375:16 secs=178 first_fail: FAIL  H tampered asset byte (pinned hash no longer matches) → unavailable with its reason, nothing drawn, no rows, switch off
+no-range rc=1 glotec-ui: 98 passed, 1 failed (BREAK=no-range) secs=156 first_fail: FAIL  H hash-consistent asset with support 6 → unavailable with its reason, nothing drawn, no rows, switch off
+no-stats rc=1 glotec-ui: 98 passed, 1 failed (BREAK=no-stats) secs=151 first_fail: FAIL  H hash-consistent asset disagreeing with its summary (a value below the stated minimum) → unavailable with its reason, nothing drawn, no rows,
+no-gen rc=1 glotec-ui: 97 passed, 2 failed (BREAK=no-gen) secs=146 first_fail: FAIL  I1 off during load: status off, no mesh after the load completes
+tec-off-by-one rc=1     at /home/claude/mother-earth/phase1/glotec-ui.test.cjs:190:14 secs=66 first_fail: FAIL  B1 enable → ready, mesh present
+pickable rc=1 glotec-ui: 98 passed, 1 failed (BREAK=pickable) secs=148 first_fail: FAIL  B2 overlay is never a pick target
+zero-as-support rc=1 glotec-ui: 98 passed, 1 failed (BREAK=zero-as-support) secs=145 first_fail: FAIL  C3 support 0 wording: relies on the model, relaxes toward IRI-2016; never "no instruments nearby" or "pure background"
+no-inspector-refresh rc=1 glotec-ui: 94 passed, 5 failed (BREAK=no-inspector-refresh) secs=146 first_fail: FAIL  L2 switch off with the readout open: inspector stays open, same title, GloTEC rows GONE (DOM, not the accessor)
+no-deadline rc=1     at /home/claude/mother-earth/phase1/glotec-ui.test.cjs:282:16 secs=133 first_fail: FAIL  harness error: page.waitForFunction: Timeout 30000ms exceeded.
+no-size-limit rc=1 glotec-ui: 96 passed, 3 failed (BREAK=no-size-limit) secs=143 first_fail: FAIL  M3 a body without Content-Length that overruns 15,552 B is stopped and its stream cancelled
+no-abort rc=1 glotec-ui: 97 passed, 2 failed (BREAK=no-abort) secs=145 first_fail: FAIL  M2 switch off while loading: status off, no mesh, one in-flight load cancelled
+legend-no-time rc=1 glotec-ui: 97 passed, 2 failed (BREAK=legend-no-time) secs=147 first_fail: FAIL  B2 Key counts GloTEC as one layer; compact legend shows name, frame time and "modelled, not live"

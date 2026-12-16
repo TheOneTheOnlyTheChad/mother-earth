@@ -1,0 +1,14 @@
+== glotec-ui rc=0 secs=160 :: glotec-ui: 100 passed, 0 failed
+== phase1/signals-ui.test.cjs rc=0 secs=26 :: signals-ui: 66 passed, 0 failed
+== phase1/signals-nav.test.cjs rc=0 secs=141 :: signals-nav: 3886 passed, 0 failed
+== phase1/signals-overview-ui.test.cjs rc=0 secs=21 :: signals-overview-ui: 46/46 passed
+== phase1/signals-iono-activated.test.cjs rc=0 secs=66 :: signals-iono-activated: 55 passed, 0 failed
+== phase1/signals/historical-gates.test.cjs rc=0 secs=240 :: historical-gates: 66 passed, 0 failed
+== phase1/legend-active-ui.test.cjs rc=0 secs=70 :: legend-active-ui: 548 passed, 0 failed
+== phase1/bare-earth-ui.test.cjs rc=0 secs=29 :: bare-earth-ui: 190 passed, 0 failed
+== phase1/soil-ui.test.cjs rc=0 secs=83 :: soil-ui: 47 passed, 0 failed
+== phase1/nature-context-ui.test.cjs rc=0 secs=66 :: nature-context-ui: 78 passed, 0 failed
+== phase1/signals-magnetic-ui.test.cjs rc=1 secs=1 :: 
+Error: ENOENT: no such file or directory, open 'HER_20240510_3d_min_definitive.iaga2002.txt'
+  code: 'ENOENT',
+  path: 'HER_20240510_3d_min_definitive.iaga2002.txt'
