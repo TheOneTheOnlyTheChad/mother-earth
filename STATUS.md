@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 16 Dec 2026
 
+## 16 Dec, 11:02 SAST (clock reading) — **GloTEC Chunk B preview PASS; holding for Chad's RC-preparation instruction** (branch `glotec-preview`; records only)
+- GPT's rev 3 recheck: PASS, R2 closed at `d49359af` (R1 closed earlier). Filed unchanged: `reviews/2026-12-16-glotec-chunk-b-rev3-r2-recheck-gpt.md` (`b7f8a15e…66a3`) and its evidence ZIP (`1eca4a1d…0f53`).
+- Chad: keep the recorded limits and non-blocking notes carried forward (catalogue route, compact legend, loading deadline/abort; platform and suite limits; science Q1–Q9 as listed); hold for his RC-preparation instruction; no deployment authorised. Carried list: `docs/concepts/GLOTEC-CHUNK-B-PREVIEW.md` §9.
+
 ## 16 Dec, 10:04 SAST (clock reading) — **GloTEC Chunk B preview rev 3 (R2 completion) for GPT's focused recheck** (branch `glotec-preview`; builder and records only; no RC or deployment)
 - **Chad (16 Dec):** GPT's recheck R1 PASS, R2 REVISE — "Preserve unrestored backups when rollback fails, report their recovery location and exit non-zero. Narrow the guarantee accordingly. Add controls covering publication failure followed by first/second restore failure, proving every previous file remains recoverable."
 - Filed unchanged: `reviews/2026-12-16-glotec-chunk-b-rev2-recheck-gpt.md` (`25c39a7f…1bd`) and its evidence ZIP (`a777206e…61d2`).
