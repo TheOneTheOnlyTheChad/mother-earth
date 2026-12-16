@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 16 Dec 2026
 
+## 16 Dec, 06:07 SAST (clock reading) — **GloTEC Chunk A assessment for GPT** (branch `glotec-assessment`; docs and records only)
+- **Chad (16 Dec):** new spec outside the closed SIGNALS programme: GloTEC ionosphere, Chunk A only (source access and numerical sample); Rev 1 (1 Dec) as direction, his instructions and GPT's 16 Dec intake review taking precedence; no UI, collector, automation, account, contact or deployment; hold for GPT and his choice.
+- Filed unchanged: Rev 1 `reviews/2026-12-01-glotec-handover-rev1-gpt.md` (`f725e3b7…505038`) and GPT's intake review `reviews/2026-12-16-glotec-spec-intake-review-gpt.md` (`d4796f16…af9f3f`), each equal to GPT's original.
+- Access: browser pane and Chrome extension anonymous and working; workspace and Mac shell refused by this session's allowlist (not NOAA); Worker route untested (proposal A3). Sample (Chad's Terminal command, 04:03 UTC): `GloTEC_TEC_2026_12_15.nc` 15,010,516 B `5e7dc60e…434d` and `glotec_icao_20261215T120500Z.geojson` 2,504,794 B `2f66bdee…0527`, private in `_source-data/glotec-chunk-a/`.
+- Assessment `docs/concepts/GLOTEC-CHUNK-A-ASSESSMENT.md`; check script `docs/research/glotec/glotec_chunk_a_check.py`. Next: GPT review, then Chad's choice. SIGNALS closure, C1 protection and the Unified Workspace pause unchanged.
+
 ## 16 Dec, 05:32 SAST (clock reading) — **Organic-soil version check recorded; hub 0.6.26 thread closed out** (records only)
 - **Chad (16 Dec):** organic-soil source maintenance, records only; file GPT's note unchanged; keep the cadence (monthly while open 30 m outputs are pending, then quarterly, plus errata); no schedule or reminder; today's early check does not reset the planned check around 25 Dec; trigger and separate-decision rules; then the scoped cleanup and handover, then hold (verbatim in the close-out).
 - **GPT's check (16 Dec, relayed; filed unchanged `reviews/2026-12-16-organic-soil-version-check-gpt.md`, `38523b89…9413`):** Zenodo 22137130 lists one version, 1.0.1 `is_last`, CC BY 4.0; open 30 m downloads still being prepared; the three acquired products' catalogue sizes and MD5s unchanged. v1.0.1 kept; no download, contact or display change. Recorded in the soil proposal §5 and REGISTER.
