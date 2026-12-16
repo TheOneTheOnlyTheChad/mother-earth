@@ -5,7 +5,7 @@
  * Run: NODE_PATH=/opt/npm-tools/node_modules node phase1/glotec-ui.test.cjs   (python3 -m http.server 8899 in the repo; /home/claude/spike
  *      with globe.gl@2.45.0 + pngjs)
  * Code breaks (each must make this suite fail): BREAK=no-clamp|no-wrap|round-pick|flip-rows|no-hash|no-range|no-stats|no-gen|
- *      tec-off-by-one|pickable|zero-as-support|no-inspector-refresh
+ *      tec-off-by-one|pickable|zero-as-support|no-inspector-refresh|no-deadline|no-size-limit|no-abort|legend-no-time
  */
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
@@ -47,6 +47,10 @@ function breakJs(src) {
     case 'tec-off-by-one': b('const v = dv.getUint16(2 * i, true);', 'const v = dv.getUint16(2 * i, false);'); break;
     case 'pickable': b('mesh.raycast = () => { };          // never a pick target', ''); break;
     case 'no-inspector-refresh': b("    if (typeof ME.refreshInspectorTapRows === 'function') ME.refreshInspectorTapRows();", ''); break;
+    case 'no-deadline': b('const timer = setTimeout(() => { timedOut = true; ctl.abort(); }, G.DEADLINE_MS);', 'const timer = 0;'); break;
+    case 'no-size-limit': b("if (cl !== null && +cl > max) throw", "if (false) throw"); b("if (n > max) { try { await rd.cancel(); } catch (_) { } throw", "if (false) { throw"); break;
+    case 'no-abort': b("if (st.ctl) { st.aborted++; st.ctl.abort(); st.ctl = null; }", ''); break;
+    case 'legend-no-time': b("return `<b>${LABEL}</b> · ${esc(G.FRAME_TEXT)} · modelled, not live<br>", "return `<b>${LABEL}</b> · modelled, not live<br>"); break;
     case 'zero-as-support': b("? '0 — no F-region observations reported", "? '0 — no instruments nearby; pure background model; no F-region observations reported"); break;
   }
   return src;
@@ -73,8 +77,11 @@ function breakJs(src) {
       }
       if (p === MAN_PATH || p === BIN_PATH) {
         hits.push(p);
-        if (mode.delayMs) await new Promise(r => setTimeout(r, mode.delayMs));
+        const dl = p === MAN_PATH ? (mode.manDelayMs || mode.delayMs) : mode.delayMs;
+        if (dl) await new Promise(r => setTimeout(r, dl));
         const body = p === MAN_PATH ? (mode.man || MAN) : (mode.bin || BIN);
+        try { await route.fulfill({ status: 200, contentType: p.endsWith('.json') ? 'application/json' : 'application/octet-stream', body }); } catch (_) { /* aborted by the page */ }
+        return;
         return route.fulfill({ status: 200, contentType: p.endsWith('.json') ? 'application/json' : 'application/octet-stream', body });
       }
       route.continue();
@@ -87,10 +94,11 @@ function breakJs(src) {
       route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(body) });
     });
     const page = await ctx.newPage(); const perr = []; page.on('pageerror', e => perr.push(String(e).slice(0, 200)));
+    const failed = []; page.on('requestfailed', r => { if (/assets\/glotec\//.test(r.url())) failed.push([new URL(r.url()).pathname, (r.failure() || {}).errorText]); });
     await page.goto(BASE + '/index.html', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => window.ME && ME.glotec && ME.globe && ME.globe() && ME.renderState && ME.renderState(), null, { timeout: 30000 });
     await page.waitForTimeout(1200);
-    return { ctx, page, hits, perr };
+    return { ctx, page, hits, perr, failed };
   };
   const st = page => page.evaluate(() => ME.glotec.test.state());
   const enable = async page => {
@@ -122,8 +130,11 @@ function breakJs(src) {
   const T = await tex(page);
   ok('B2 texture 72 × 72, NEAREST filtering, no mipmaps', T && T.w === 72 && T.h === 72 && T.mag === 1003 && T.min === 1003 && T.mip === false, T && { w: T.w, h: T.h, mag: T.mag });
   ok('B2 overlay is never a pick target', T && T.pickHits === 0, T && T.pickHits);
-  ok('B2 Key counts GloTEC as one layer; legend shows frame time and "modelled, not live"', await page.evaluate(k => document.getElementById('key-n').textContent !== k && /15 Dec 2026, 12:05 UTC/.test(document.getElementById('gt-legend').textContent) && /modelled, not live/.test(document.getElementById('gt-legend').textContent), keyN0));
-  ok('B2 legend states grid points in display bins, not area averages', await page.evaluate(() => /grid-point values in Mother Earth's 2\.5° × 5° display bins; not area averages/.test(document.getElementById('gt-legend').textContent)));
+  ok('B2 Key counts GloTEC as one layer; compact legend shows name, frame time and "modelled, not live"', await page.evaluate(k => document.getElementById('key-n').textContent !== k && /Ionosphere TEC \(GloTEC model\)/.test(document.getElementById('gt-legend').textContent) && /15 Dec 2026, 12:05 UTC/.test(document.getElementById('gt-legend').textContent) && /modelled, not live/.test(document.getElementById('gt-legend').textContent), keyN0));
+  ok('B2 compact legend keeps the scale with units, the bin wording and a link to the full key', await page.evaluate(() => { const l = document.getElementById('gt-legend'); const t = l.textContent; return /TECU/.test(t) && /70\+/.test(t) && /NOAA grid-point values in 2\.5° × 5° bins, not area averages/.test(t) && !!l.querySelector('a[href="#card-glotec"]') && l.querySelectorAll('span[style*="background"]').length === 8; }));
+  const lgBox = await page.evaluate(() => { const r = document.getElementById('gt-legend').getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height) }; });
+  console.log(`      legend (TEC view, 1280 px): ${lgBox.w} × ${lgBox.h} px`);
+  ok('B2 compact legend at 1280 px is at most 140 px tall (support legend was about 300 px in the preview)', lgBox.h > 0 && lgBox.h <= 140, lgBox);
   ok('B2 card status says day/night shows now, not the frame time', await page.evaluate(() => /Day\/night shading, if on, shows now, not this frame's time/.test(document.getElementById('o-glotec').textContent)));
   ok('B2 sibling layers unchanged: polygon and point counts the same with GloTEC on', JSON.stringify(polys0) === JSON.stringify(await page.evaluate(() => [ME.globe().polygonsData().length, ME.globe().pointsData().length])));
   console.log(`      measured (headless SwiftShader on a 2-core container; not a real GPU or phone): click→ready ${en.wallMs} ms; ${JSON.stringify(s.timings)}`);
@@ -181,6 +192,9 @@ function breakJs(src) {
   const T2 = await tex(page); bad = 0;
   for (let row = 0; row < 72; row++) for (let col = 0; col < 72; col++) { const i = row * 72 + col, o = ((71 - row) * 72 + col) * 4, want = rgb(SUP_COL[DEC.sup[i]]); if (Math.abs(T2.px[o] - want[0]) > 2 || Math.abs(T2.px[o + 1] - want[1]) > 2 || Math.abs(T2.px[o + 2] - want[2]) > 2) bad++; }
   ok('E1 support view: every bin painted with its NOAA support integer\'s colour', bad === 0, bad);
+  { const b = await page.evaluate(() => { const l = document.getElementById('gt-legend'), r = l.getBoundingClientRect(); return { w: Math.round(r.width), h: Math.round(r.height), t: l.textContent, n: l.querySelectorAll('span[style*="background"]').length }; });
+    console.log(`      legend (support view, 1280 px): ${b.w} × ${b.h} px`);
+    ok('E1 compact support legend: six swatches 0–5, "0 = none reported", frame time, at most 140 px tall', b.n === 6 && /0 = none reported/.test(b.t) && /15 Dec 2026, 12:05 UTC/.test(b.t) && b.h <= 140, b); }
   ok('E1 support key lists 0–5 with NOAA\'s meaning; no percentages or good/bad words', await page.evaluate(() => { const t = document.getElementById('glotec-key').textContent; return /0 — no F-region observations reported/.test(t) && /5 — top flag \(mean rounded up, capped at 5\)/.test(t) && !/%|good|poor|excellent|confidence/i.test(t); }));
   ok('E2 support radio checked, TEC unchecked; readout still carries TEC and support', await page.evaluate(() => document.querySelector('#glotec-view [data-view="support"]').getAttribute('aria-checked') === 'true' && document.querySelector('#glotec-view [data-view="tec"]').getAttribute('aria-checked') === 'false')
     && !!(await rows(page, 10, 10))['Estimated vertical TEC']);
@@ -251,6 +265,75 @@ function breakJs(src) {
   ok('J1 390 px viewport: ready, same two requests (headless desktop Chromium at phone width — not a phone, Safari or touch test)', pj.s.status === 'ready' && hits.length === 2, pj.s);
   await ctx.close();
 
+  // ================= M. (RC) bounded loading: deadline, body limits, cancellation
+  {
+    // M1 deadline, with the readout open: no GloTEC rows while waiting, "did not arrive within 15 s" after, request aborted
+    const mode = {};
+    ({ ctx, page, hits, perr, failed } = await run({ width: 1280, height: 860 }, mode));
+    await page.evaluate(() => { const g = ME.globe(); g.controls().autoRotate = false; g.pointOfView({ lat: -8.75, lng: -47.5, altitude: 1.2 }, 0); }); await page.waitForTimeout(800);
+    { const sp = await page.evaluate(() => ME.screenAt(-8.75, -47.5, 0)), bx = await page.locator('#globe').boundingBox(); await page.mouse.click(bx.x + sp.x, bx.y + sp.y); }
+    await page.waitForTimeout(1200);
+    const dts0 = await page.evaluate(() => [...document.querySelectorAll('#insp-dl dt')].map(d => d.textContent));
+    mode.manDelayMs = 20000;
+    const t0 = Date.now();
+    await page.click('#tgl-glotec');
+    await page.waitForTimeout(2000);
+    const mid = await page.evaluate(() => ({ s: ME.glotec.test.state().status, dl: document.getElementById('insp-dl').textContent }));
+    await page.waitForFunction(() => ME.glotec.test.state().status === 'unavailable', null, { timeout: 30000 });
+    const took = Date.now() - t0, s1 = await st(page);
+    await page.waitForTimeout(300);
+    const dts1 = await page.evaluate(() => [...document.querySelectorAll('#insp-dl dt')].map(d => d.textContent));
+    console.log(`      deadline: unavailable after ${took} ms`);
+    ok('M1 deadline: still loading at 2 s with no GloTEC rows in the open readout', mid.s === 'loading' && !/Estimated vertical TEC/.test(mid.dl), mid.s);
+    ok('M1 deadline: unavailable within 15–17 s, reason "did not arrive within 15 s", nothing drawn, switch off', s1.status === 'unavailable' && /did not arrive within 15 s/.test(s1.why || '') && !s1.mesh && !s1.on && took >= 14500 && took <= 17500, { s1, took });
+    ok('M1 deadline: the manifest request was aborted by the page', failed.some(([p, e]) => p === MAN_PATH && /ABORT|cancel/i.test(e || '')), failed);
+    ok('M1 deadline: the open readout keeps its other rows and shows no GloTEC rows', JSON.stringify(dts1) === JSON.stringify(dts0) && !dts1.includes('Estimated vertical TEC'), { dts0, dts1 });
+    ok('M1 card says unavailable and nothing is drawn', await page.evaluate(() => /^Unavailable — the frame did not arrive within 15 s\. Nothing is drawn\.$/.test(document.getElementById('o-glotec').textContent)));
+    // M2 cancellation: switch off while the asset is still arriving → request aborted, status off, nothing drawn; then a clean enable works
+    mode.manDelayMs = 0; mode.delayMs = 3000; failed.length = 0;
+    await page.click('#tgl-glotec'); await page.waitForTimeout(500); await page.click('#tgl-glotec'); await page.waitForTimeout(500);
+    const s2 = await st(page);
+    ok('M2 switch off while loading: status off, no mesh, one in-flight load cancelled', s2.status === 'off' && !s2.mesh && s2.aborted >= 1, s2);
+    ok('M2 the in-flight request was aborted by the page (not left running)', failed.some(([p, e]) => p === MAN_PATH && /ABORT|cancel/i.test(e || '')), failed);
+    mode.delayMs = 0;
+    await page.click('#tgl-glotec'); await page.waitForFunction(() => ME.glotec.test.state().status === 'ready', null, { timeout: 30000 });
+    ok('M2 a clean enable afterwards draws exactly one mesh', await page.evaluate(() => { let n = 0; ME.globe().scene().traverse(o => { if (o.__glotec) n++; }); return n; }) === 1);
+    // M3 streaming limit without Content-Length (unit-level, in the page): reading stops and the stream is cancelled
+    const m3 = await page.evaluate(async () => { let cancelled = false, pulled = 0;
+      const rs = new ReadableStream({ pull(c) { pulled++; if (pulled > 50) return c.close(); c.enqueue(new Uint8Array(2000)); }, cancel() { cancelled = true; } });
+      try { await ME.glotec.test.readLimited(new Response(rs), 15552, 'test.bin'); return { threw: false }; } catch (e) { return { threw: true, msg: e.message, cancelled, pulled }; } });
+    ok('M3 a body without Content-Length that overruns 15,552 B is stopped and its stream cancelled', m3.threw && /larger than expected \(more than 15552 B\)/.test(m3.msg) && m3.cancelled && m3.pulled < 15, m3);
+    const m3b = await page.evaluate(async () => { const b = await ME.glotec.test.readLimited(new Response(new ReadableStream({ start(c) { c.enqueue(new Uint8Array(15552)); c.close(); } })), 15552, 'ok.bin'); return b.byteLength; });
+    ok('M3 a body of exactly the limit is read whole', m3b === 15552, m3b);
+    ok('M no page errors', perr.length === 0, perr);
+    await ctx.close();
+  }
+  // M4/M5 oversized bodies with Content-Length: refused before reading, nothing drawn
+  for (const [nm, mode, re] of [
+    ['M4 manifest larger than 8,192 B', { man: Buffer.concat([MAN, Buffer.alloc(9000 - MAN.length, 0x20)]) }, /glotec-20261215T1205Z\.json is larger than expected \(9000 B; limit 8192 B\)/],
+    ['M5 asset larger than 15,552 B', { bin: Buffer.concat([BIN, Buffer.from([0])]) }, /glotec-20261215T1205Z\.bin is larger than expected \(15553 B; limit 15552 B\)/],
+  ]) {
+    ({ ctx, page, hits, perr, failed } = await run({ width: 1000, height: 700 }, mode));
+    const r = await enable(page);
+    ok(`${nm} → unavailable with the size reason, nothing drawn, no rows`, r.s.status === 'unavailable' && re.test(r.s.why || '') && !r.s.mesh && (await rows(page, 0, 0)) === null, r.s);
+    await ctx.close();
+  }
+
+  // ================= N. (RC) navigation between SIGNALS §9 and the Earth card, never switching the layer on
+  for (const vp of [{ width: 1280, height: 860 }, { width: 390, height: 844 }]) {
+    const c = await browser.newContext({ viewport: vp, reducedMotion: 'reduce' }); const gl = [];
+    await c.route('**/unpkg.com/globe.gl**', r => r.fulfill({ status: 200, contentType: 'application/javascript', body: GLOBE_JS }));
+    await c.route('**/fonts.googleapis.com/**', r => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
+    await c.route('**/gibs.earthdata.nasa.gov/**', r => r.fulfill({ status: 200, contentType: 'image/png', body: OCEAN_PNG }));
+    await c.route(HUB + '/**', r => r.fulfill({ status: 404, body: '{}' }));
+    const pg = await c.newPage(); pg.on('request', q => { if (/assets\/glotec\//.test(q.url())) gl.push(q.url()); });
+    await pg.goto(BASE + '/index.html#glotec', { waitUntil: 'domcontentloaded' });
+    await pg.waitForFunction(() => window.ME && ME.glotec, null, { timeout: 30000 }); await pg.waitForTimeout(1500);
+    const n = await pg.evaluate(() => { const c = document.getElementById('card-glotec'), r = c.getBoundingClientRect(); return { focus: document.activeElement && document.activeElement.id, inView: r.bottom > 0 && r.top < innerHeight && r.height > 0, s: ME.glotec.test.state().status, aria: document.getElementById('tgl-glotec').getAttribute('aria-checked') }; });
+    ok(`N1 index.html#glotec at ${vp.width} px: card in view, its switch focused, layer still off, zero GloTEC requests`, n.inView && n.focus === 'tgl-glotec' && n.s === 'off' && n.aria === 'false' && gl.length === 0, { n, gl });
+    await c.close();
+  }
+
   // ================= L. (preview review R1) an OPEN inspector follows GloTEC's state without another tap
   {
     const mode = {};
@@ -309,10 +392,17 @@ function breakJs(src) {
   ({ ctx, page } = await (async () => { const c = await browser.newContext({ viewport: { width: 1280, height: 900 } }); await c.route('**/fonts.googleapis.com/**', r => r.fulfill({ status: 200, contentType: 'text/css', body: '' })); const p = await c.newPage(); await p.goto(BASE + '/signals.html', { waitUntil: 'domcontentloaded' }); return { ctx: c, page: p }; })());
   const k = await page.evaluate(() => { const g = document.getElementById('glotec'), io = document.getElementById('ionosphere'); return { exists: !!g, after: !!(g && io && io.nextElementSibling === g), text: g ? g.textContent : '', ionoHasTEC: io ? /GloTEC|total electron content/i.test(io.textContent) : null }; });
   ok('K1 SIGNALS §9: #glotec section directly after #ionosphere, marked Modelled, frame time, not live', k.exists && k.after && /Modelled/.test(k.text) && /15 December 2026, 12:05 UTC/.test(k.text) && /Not live/.test(k.text), k);
-  ok('K1 the explanation keeps TEC separate from the ionogram and its permission; the ionogram section mentions no TEC', /not the ionogram’s quantity, and the ionogram’s permission does not extend to it/.test(k.text) && k.ionoHasTEC === false);
+  ok('K1 the explanation keeps TEC separate from the ionogram and its permission; the ionogram section mentions no TEC', /not the quantity a single-station sounding measures, and that station image’s permission does not extend to it/.test(k.text) && !/ionogram/i.test(k.text) && k.ionoHasTEC === false);
   const mainSig = require('child_process').execFileSync('git', ['show', '1476930533ab9d184ce5305bb32e53b0445a736d:signals.html'], { cwd: ROOT }).toString();
   const sec = h => { const a = h.indexOf('<section id="ionosphere"'), b = h.indexOf('</section>', a); return h.slice(a, b); };
   ok('K2 the ionogram section is byte-identical to main\'s', sec(mainSig) === sec(fs.readFileSync(path.join(ROOT, 'signals.html'), 'utf8')));
+  const k3 = await page.evaluate(() => { const li = [...document.querySelectorAll('li')].find(l => /^9\./.test((l.querySelector('.sg-n') || {}).textContent || ''));
+    const about = [...document.querySelectorAll('#magnetic li')].find(l => l.querySelector('a[href="#glotec"]'));
+    const w = document.querySelector('#glotec a[href="index.html#glotec"]');
+    return { catLinks: li ? [...li.querySelectorAll('a')].map(a => a.getAttribute('href')) : null, about: about && about.textContent, target: !!document.getElementById('glotec'), earth: !!w }; });
+  ok('K3 §9 catalogue entry unchanged (one link, to §9); §9 itself routes to the GloTEC explanation; the explanation links to the Earth card', JSON.stringify(k3.catLinks) === '["#magnetic"]' && /electron column over the whole globe/.test(k3.about || '') && k3.target && k3.earth, k3);
+  { const added = ['index.html', 'signals.html', 'sources.html'].map(f => require('child_process').execFileSync('git', ['diff', '1476930533ab9d184ce5305bb32e53b0445a736d', '--', f], { cwd: ROOT }).toString().split('\n').filter(l => l.startsWith('+') && !l.startsWith('+++')).join('\n'));
+    ok('K4 no GloTEC addition uses the word "ionogram" (the ionosphere activation tooling forbids it in a disabled tree)', added.every(t => !/ionogram/i.test(t))); }
   await ctx.close();
 
   await browser.close(); clearTimeout(wd);

@@ -30,10 +30,13 @@
     // Observation support: NOAA's integers 0–5. 0 a neutral grey; 1–5 one blue ramp. No good/bad words of our own.
     SUP_COL: ['#59616d', '#c6dbef', '#9ecae1', '#6baed6', '#3182bd', '#08519c'],
     ALPHA: 205,
+    // RC (bounded loading): one deadline for the whole switch-on load; byte limits per file, checked against Content-Length and
+    // while streaming; switching off aborts the requests. Engineering choices for this preview, not source facts.
+    DEADLINE_MS: 15000, MAX_MANIFEST: 8192, MAX_ASSET: 15552,
     ALT: 0.0004,
   };
   const N = G.ROWS * G.COLS, TEC_BYTES = N * 2, LEN = N * 3;
-  const st = { on: false, view: 'tec', status: 'off', why: null, gen: 0, man: null, tec: null, sup: null, mesh: null, requests: [], timings: {}, bytes: {} };
+  const st = { on: false, view: 'tec', status: 'off', why: null, gen: 0, man: null, tec: null, sup: null, mesh: null, requests: [], aborted: 0, ctl: null, timings: {}, bytes: {} };
   const $ = id => document.getElementById(id);
   const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
 
@@ -73,11 +76,27 @@
     for (let s = 0; s <= 5; s++) if (counts[s] !== m.stats.support_counts[String(s)]) return { why: 'the frame disagrees with its manifest (support counts)' };
     return { tec, sup };
   }
-  async function getChecked(url, sha, gen) {
+  // body read with a hard byte limit: refused by Content-Length before reading, and stopped (stream cancelled) as soon as it overruns
+  async function readLimited(r, max, name) {
+    const cl = r.headers.get('content-length');
+    if (cl !== null && +cl > max) throw new Error(`${name} is larger than expected (${cl} B; limit ${max} B)`);
+    if (!r.body || !r.body.getReader) { const b = await r.arrayBuffer(); if (b.byteLength > max) throw new Error(`${name} is larger than expected (${b.byteLength} B; limit ${max} B)`); return b; }
+    const rd = r.body.getReader(), parts = []; let n = 0;
+    for (;;) {
+      const { done, value } = await rd.read(); if (done) break;
+      n += value.byteLength;
+      if (n > max) { try { await rd.cancel(); } catch (_) { } throw new Error(`${name} is larger than expected (more than ${max} B)`); }
+      parts.push(value);
+    }
+    const out = new Uint8Array(n); let o = 0; for (const p of parts) { out.set(p, o); o += p.byteLength; }
+    return out.buffer;
+  }
+  async function getChecked(url, sha, gen, max, signal) {
     st.requests.push(url);
-    const r = await fetch(url, { cache: 'no-cache' });
+    const name = url.split('/').pop();
+    const r = await fetch(url, { cache: 'no-cache', signal });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const buf = await r.arrayBuffer();
+    const buf = await readLimited(r, max, name);
     if (gen !== st.gen) return null;
     if (!(window.crypto && crypto.subtle)) throw new Error('this browser cannot check the file\'s fingerprint');
     if (hex(await crypto.subtle.digest('SHA-256', buf)) !== sha) throw new Error(`${url.split('/').pop()} is not the pinned version`);
@@ -86,10 +105,22 @@
   }
   async function load(gen) {
     const t0 = performance.now();
-    const mb = await getChecked(G.MANIFEST, G.MANIFEST_SHA256, gen); if (!mb) return 'superseded';
+    const ctl = new AbortController(); st.ctl = ctl;
+    let timedOut = false;
+    const timer = setTimeout(() => { timedOut = true; ctl.abort(); }, G.DEADLINE_MS);
+    try {
+      return await loadWith(gen, ctl.signal, t0);
+    } catch (e) {
+      if (timedOut) return `the frame did not arrive within ${G.DEADLINE_MS / 1000} s`;
+      if (gen !== st.gen) return 'superseded';   // aborted because the layer was switched off (or on again)
+      throw e;
+    } finally { clearTimeout(timer); if (st.ctl === ctl) st.ctl = null; }
+  }
+  async function loadWith(gen, signal, t0) {
+    const mb = await getChecked(G.MANIFEST, G.MANIFEST_SHA256, gen, G.MAX_MANIFEST, signal); if (!mb) return 'superseded';
     let m; try { m = JSON.parse(new TextDecoder().decode(mb)); } catch (_) { return 'the manifest is not readable'; }
     const bad = checkManifest(m); if (bad) return bad;
-    const ab = await getChecked(G.BASE + m.asset.file, m.asset.sha256, gen); if (!ab) return 'superseded';
+    const ab = await getChecked(G.BASE + m.asset.file, m.asset.sha256, gen, G.MAX_ASSET, signal); if (!ab) return 'superseded';
     const t1 = performance.now();
     const d = decode(ab, m); if (d.why) return d.why;
     if (gen !== st.gen) return 'superseded';
@@ -149,6 +180,7 @@
   async function setOn(on) {
     if (on === st.on) return;
     st.gen++; const gen = st.gen;
+    if (st.ctl) { st.aborted++; st.ctl.abort(); st.ctl = null; }   // cancel any request still in flight
     if (!on) { st.on = false; st.status = 'off'; st.why = null; destroy(); return paint(); }
     st.on = true; st.why = null; st.status = 'loading'; paint();
     if (!ME.globe || !ME.globe()) return fail('the 3-D globe is not available in this browser');
@@ -200,6 +232,16 @@
     return `<div class="soilcap">Estimated vertical TEC, TECU · fixed scale · ${esc(G.FRAME_TEXT)} · modelled</div><ul class="soilkey">` +
       lab.map((l, k) => `<li>${sw(G.TEC_COL[k])}${esc(l)}</li>`).join('') + '</ul>';
   }
+  // compact legend (RC): name, frame time, modelled/not live, the scale with units, the bin wording; the full key stays in the card
+  function legendHtml() {
+    const sw = (c, t) => `<span style="display:inline-block;min-width:1.9em;padding:0 2px;text-align:center;font-size:10px;line-height:14px;background:${c};color:${c === '#ffffff' || c === '#fde725' || c === '#90d743' || c === '#c6dbef' || c === '#9ecae1' ? '#111' : '#fff'}">${t}</span>`;
+    const strip = st.view === 'support'
+      ? G.SUP_COL.map((c, i) => sw(c, i)).join('') + ' support'
+      : G.TEC_COL.map((c, k) => sw(c, k < G.TEC_EDGES.length - 1 ? G.TEC_EDGES[k] : '70+')).join('') + ' TECU';
+    const note = st.view === 'support' ? 'NOAA observation-support flag; 0 = none reported (relies on the model). ' : '';
+    return `<b>${LABEL}</b> · ${esc(G.FRAME_TEXT)} · modelled, not live<br><span style="white-space:nowrap">${strip}</span><br>` + note +
+      `<span>NOAA grid-point values in 2.5° × 5° bins, not area averages · <a href="#card-glotec">key and details</a></span>`;
+  }
   function paint() {
     const tgl = $('tgl-glotec'); if (tgl) tgl.setAttribute('aria-checked', String(st.on));
     for (const b of document.querySelectorAll('#glotec-view button')) { const v = b.dataset.view; b.setAttribute('aria-checked', String(st.on && st.view === v)); b.disabled = !st.on; b.tabIndex = st.view === v ? 0 : -1; }
@@ -211,7 +253,7 @@
       : show ? `${st.view === 'tec' ? 'Estimated vertical TEC' : 'Observation support'} · dated model frame ${G.FRAME_TEXT} · NOAA SWPC GloTEC · not live. Day/night shading, if on, shows now, not this frame's time.`
       : `Unavailable — ${st.why || 'the frame could not be read'}. Nothing is drawn.`;
     if (k) { k.hidden = !show; if (show) k.innerHTML = keyHtml(); }
-    if (lg) { lg.hidden = !show; if (show) lg.innerHTML = `<b>${LABEL}</b> · dated model frame · ${esc(G.FRAME_TEXT)} · modelled, not live<br>${keyHtml()}<div>Colours show NOAA grid-point values in Mother Earth's 2.5° × 5° display bins; not area averages.</div>`; }
+    if (lg) { lg.hidden = !show; if (show) lg.innerHTML = legendHtml(); }
     if (typeof ME.paintKeyExternal === 'function') ME.paintKeyExternal();
     if (typeof ME.refreshInspectorTapRows === 'function') ME.refreshInspectorTapRows();   // R1: an open readout follows every state change
   }
@@ -225,14 +267,24 @@
         setView(st.view === 'tec' ? 'support' : 'tec'); const b = grp.querySelector(`button[data-view="${st.view}"]`); if (b) b.focus(); });
     }
     paint();
+    showCardFromLink();
+    window.addEventListener('hashchange', showCardFromLink);
+  }
+  // RC navigation: index.html#glotec (from the SIGNALS §9 explanation) brings the card into view and focuses its switch. It never
+  // switches the layer on and requests nothing.
+  function showCardFromLink() {
+    if (!/^#(glotec|card-glotec)$/.test(location.hash)) return;
+    const card = $('card-glotec'), tgl = $('tgl-glotec'); if (!card || !tgl) return;
+    card.scrollIntoView({ block: 'center' }); tgl.focus({ preventScroll: true });
+    card.style.outline = '2px solid #fde725'; setTimeout(() => { card.style.outline = ''; }, 4000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
 
   ME.glotec = {
     on: () => st.on && ready() && !!st.mesh, setOn, setView, rowsAt,
-    test: { binAt, pointOf, boundsOf, tecClass, checkManifest, decode, LEN, G,
+    test: { binAt, pointOf, boundsOf, tecClass, checkManifest, decode, readLimited, LEN, G,
       valueAt: (lat, lng) => { const b = binAt(lat, lng); return b && ready() ? { ...b, tec: st.tec[b.i] / 100, sup: st.sup[b.i] } : null; },
       pixelOf: (row, col) => (G.ROWS - 1 - row) * G.COLS + col,
-      state: () => ({ on: st.on, view: st.view, status: st.status, why: st.why, mesh: !!st.mesh, requests: [...st.requests], timings: { ...st.timings }, bytes: { ...st.bytes } }) },
+      state: () => ({ on: st.on, view: st.view, status: st.status, why: st.why, mesh: !!st.mesh, requests: [...st.requests], aborted: st.aborted, timings: { ...st.timings }, bytes: { ...st.bytes } }) },
   };
 })();

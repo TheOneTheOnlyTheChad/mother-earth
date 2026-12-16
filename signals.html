@@ -513,6 +513,7 @@ addEventListener('pagehide',()=>{stop('when you left');g++;clear();busy=false;b.
         <li><b>Complete, as published:</b> no minute is missing in the published series. That does not prove the instruments recorded without interruption; observatories can fill definitive data from a backup system.</li>
         <li><b>Times:</b> each value is stamped at its minute in UTC; the file does not say how the minute is centred, so no finer timing is claimed.</li>
         <li><b>The ionosphere</b> is a separate part of this section: <a href="#ionosphere">one ionogram, below</a>.</li>
+        <li><b>The electron column over the whole globe</b> (a model, one dated frame) is a further part: <a href="#glotec">its explanation, below</a>.</li>
       </ul>
     </details>
     <p class="dim">Credit: the results presented rely on the data collected at Hermanus. We thank the South African National Space Agency (SANSA) Space Science for supporting its operation and INTERMAGNET for promoting high standards of magnetic observatory practice (www.intermagnet.org). Data: INTERMAGNET data portal (BGS Edinburgh GIN), licence CC BY-NC 4.0. Mother Earth selected one station, three days and three components and stored the values in tenths of a nanotesla (exact). <a href="sources.html#signals-magnetic">Sources &amp; Details</a></p>
@@ -580,13 +581,13 @@ addEventListener('pagehide',()=>{stop('when you left');g++;clear();busy=false;b.
   <section id="glotec" class="sg-obs" aria-labelledby="gt-h">
     <h3 id="gt-h">9. Earth’s magnetic field and the ionosphere: the electron column over the whole globe (a model)</h3>
     <p class="sg-tags"><span class="ev comp">Modelled</span> One dated model frame, 15 December 2026, 12:05 UTC (14:05 SAST) · Whole globe · Not live</p>
-    <p>The ionosphere ionogram above measures echoes at one station, by radio frequency and height. A different quantity describes the whole globe: the total electron content (TEC), the number of free electrons in a vertical column through the ionosphere, counted in TEC units (1 TECU = 10¹⁶ electrons per square metre). Radio signals crossing the ionosphere, including those from navigation satellites, are delayed in proportion to the electrons along their path.</p>
-    <p class="sg-where"><b>Where to see it:</b> on the Earth page, switch on <a href="index.html">Ionosphere TEC (GloTEC model)</a>. It shows one frame of NOAA’s GloTEC model, and NOAA’s observation-support flag for the same frame, then lets you tap a place to read both.</p>
+    <p>A sounding at a single ionosphere station measures echoes by radio frequency and height. A different quantity describes the whole globe: the total electron content (TEC), the number of free electrons in a vertical column through the ionosphere, counted in TEC units (1 TECU = 10¹⁶ electrons per square metre). Radio signals crossing the ionosphere, including those from navigation satellites, are delayed in proportion to the electrons along their path.</p>
+    <p class="sg-where"><b>Where to see it:</b> on the Earth page, switch on <a href="index.html#glotec">Ionosphere TEC (GloTEC model)</a> (the link shows its switch; nothing loads until you switch it on). It shows one frame of NOAA’s GloTEC model, and NOAA’s observation-support flag for the same frame, then lets you tap a place to read both.</p>
     <ul class="sg-where">
       <li><b>Modelled, informed by observations:</b> GloTEC (NOAA Space Weather Prediction Center) combines ground GNSS receivers and COSMIC-2 radio-occultation measurements with the IRI-2016 background model. Where no observations are reported (support 0), the value relies on the model.</li>
       <li><b>Observation support</b> is NOAA’s count summary: the mean number of F-region observations per vertical profile, rounded up and capped at 5. It is not an accuracy or a percentage.</li>
       <li><b>Grid points, shown as bins:</b> one value every 2.5° of latitude and 5° of longitude; each coloured bin shows its grid point’s value, not an area average.</li>
-      <li><b>Not:</b> a temperature, a radiation level, an aurora or GPS outage forecast, or a reason why a feature formed. It is not the ionogram’s quantity, and the ionogram’s permission does not extend to it.</li>
+      <li><b>Not:</b> a temperature, a radiation level, an aurora or GPS outage forecast, or a reason why a feature formed. It is not the quantity a single-station sounding measures, and that station image’s permission does not extend to it.</li>
     </ul>
     <p class="dim">Source: NOAA SWPC, GloTEC (public-domain NWS information); one frame processed by Mother Earth, not endorsed by NOAA. <a href="sources.html#glotec">Sources &amp; Details</a></p>
   </section>
