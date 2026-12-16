@@ -10,12 +10,18 @@ atomically into out_dir:
                               (5,184 x uint8, NOAA quality_flag 0-5); each block row-major, latitude ascending
                               (-88.75 first) then longitude ascending (-177.5 first)
   glotec-20261215T1205Z.json  manifest: source identity, frame, grid, layout, quantisation, asset sha256
-Any failed check raises BuildError and writes nothing (B2a). Pinned environment: requirements.txt beside this file.
+Any failed check raises BuildError before anything is written (B2a). Publication of the pair (preview review R2): both files are
+written in full to a private staging directory inside out_dir; any existing pair is moved aside; the new pair is moved in; on any
+exception during publication every file moved in is removed and the earlier pair (if any) is moved back, so the final out_dir holds
+either the complete new pair or exactly what it held before, and the build exits non-zero. Tested with injected write and rename
+failures (builder_write_controls.py). Not claimed: safety against the process being killed or the machine losing power part-way
+through the moves (the page's pinned hashes refuse a mismatched pair in that case). Pinned environment: requirements.txt.
 """
 import datetime as dt
 import hashlib
 import json
 import os
+import shutil
 import sys
 import tempfile
 
@@ -43,6 +49,51 @@ U16_MAX = 65535
 
 class BuildError(Exception):
     pass
+
+
+# test seams (builder_write_controls.py replaces these to inject failures); production uses the os functions
+_replace = os.replace
+_write = None  # None: normal file write
+
+
+def _write_file(path, data):
+    if _write is not None:
+        return _write(path, data)
+    with open(path, "wb") as f:
+        f.write(data)
+        f.flush()
+        os.fsync(f.fileno())
+
+
+def publish_pair(out_dir, files):
+    """Publish {final_name: bytes} into out_dir all-or-nothing with respect to exceptions (see module docstring)."""
+    os.makedirs(out_dir, exist_ok=True)
+    stage = tempfile.mkdtemp(dir=out_dir, prefix=".stage-")
+    backup = tempfile.mkdtemp(dir=out_dir, prefix=".prev-")
+    moved_in, moved_aside = [], []
+    try:
+        for name, data in files.items():
+            _write_file(os.path.join(stage, name), data)
+        for name in files:
+            final = os.path.join(out_dir, name)
+            if os.path.lexists(final):
+                _replace(final, os.path.join(backup, name))
+                moved_aside.append(name)
+        for name in files:
+            _replace(os.path.join(stage, name), os.path.join(out_dir, name))
+            moved_in.append(name)
+    except BaseException:
+        for name in moved_in:  # undo: remove what was moved in, put back what was moved aside
+            try:
+                os.remove(os.path.join(out_dir, name))
+            except FileNotFoundError:
+                pass
+        for name in moved_aside:
+            os.replace(os.path.join(backup, name), os.path.join(out_dir, name))
+        raise
+    finally:
+        shutil.rmtree(stage, ignore_errors=True)
+        shutil.rmtree(backup, ignore_errors=True)
 
 
 def frame_epoch(iso):
@@ -135,22 +186,8 @@ def build(nc_path, out_dir):
         "built_by": "phase1/glotec/build_glotec_frame.py",
         "environment": {"python": sys.version.split()[0], "numpy": np.__version__, "netCDF4": netCDF4.__version__},
     }
-    os.makedirs(out_dir, exist_ok=True)
     mbytes = (json.dumps(manifest, indent=1, ensure_ascii=False) + "\n").encode("utf-8")
-    # atomic: both files written to temporaries, then renamed; nothing is left behind on failure
-    tmp = []
-    try:
-        for name, data in ((STEM + ".bin", payload), (STEM + ".json", mbytes)):
-            fd, p = tempfile.mkstemp(dir=out_dir, prefix=".tmp-")
-            with os.fdopen(fd, "wb") as f:
-                f.write(data)
-            tmp.append((p, os.path.join(out_dir, name)))
-        for p, final in tmp:
-            os.replace(p, final)
-    finally:
-        for p, _ in tmp:
-            if os.path.exists(p):
-                os.remove(p)
+    publish_pair(out_dir, {STEM + ".bin": payload, STEM + ".json": mbytes})
     return manifest, hashlib.sha256(mbytes).hexdigest(), len(mbytes)
 
 

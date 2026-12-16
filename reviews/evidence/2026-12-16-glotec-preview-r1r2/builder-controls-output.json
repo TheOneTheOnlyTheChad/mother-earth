@@ -1,0 +1,134 @@
+{
+ "controls": [
+  {
+   "control": "NaN TEC",
+   "rejected": true,
+   "reason": "non-finite TEC value in the frame"
+  },
+  {
+   "control": "+inf TEC",
+   "rejected": true,
+   "reason": "non-finite TEC value in the frame"
+  },
+  {
+   "control": "negative TEC",
+   "rejected": true,
+   "reason": "negative TEC value in the frame"
+  },
+  {
+   "control": "TEC overflow (x100 > 65535)",
+   "rejected": true,
+   "reason": "TEC above 655.35 TECU cannot be stored in uint16"
+  },
+  {
+   "control": "masked TEC",
+   "rejected": true,
+   "reason": "masked TEC or quality_flag value in the frame"
+  },
+  {
+   "control": "masked support",
+   "rejected": true,
+   "reason": "masked TEC or quality_flag value in the frame"
+  },
+  {
+   "control": "support 6",
+   "rejected": true,
+   "reason": "quality_flag outside 0-5 in the frame"
+  },
+  {
+   "control": "support -1",
+   "rejected": true,
+   "reason": "quality_flag outside 0-5 in the frame"
+  },
+  {
+   "control": "reversed latitude",
+   "rejected": true,
+   "reason": "latitude values are not -88.75..88.75 ascending in 2.5 degree steps"
+  },
+  {
+   "control": "longitude shifted to 0..355",
+   "rejected": true,
+   "reason": "longitude values are not -177.5..177.5 ascending in 5 degree steps"
+  },
+  {
+   "control": "wrong time (frame absent)",
+   "rejected": true,
+   "reason": "frame time 2026-12-15T12:05:00Z found 0 times, expected exactly once"
+  },
+  {
+   "control": "support from another frame (shape)",
+   "rejected": true,
+   "reason": "variable shapes TEC (144, 72, 72), quality_flag (143, 72, 72), time (144,) do not correspond"
+  },
+  {
+   "control": "wrong grid shape",
+   "rejected": true,
+   "reason": "grid shape (71,) x (72,), expected (72,) x (72,)"
+  },
+  {
+   "control": "non-pinned source file; out_dir left empty",
+   "rejected": true,
+   "reason": "source is not the pinned file (sha256 1a1470e952214014048916bc5f5155957dd686402f42d9b7ea08f6f28272df08, 15010516 B)",
+   "out_dir": []
+  },
+  {
+   "control": "NaN inside build(); out_dir left empty",
+   "rejected": true,
+   "reason": "non-finite TEC value in the frame",
+   "out_dir": []
+  }
+ ],
+ "positive": {
+  "ok": true,
+  "asset_bytes": 15552,
+  "max_abs_err_tecu": 0.0049991607666015625,
+  "asset_sha256": "4e6d0af204017b47d603b57b94f469a053f3fe7943d3a148e7e2e9b952c5fec8",
+  "manifest_sha256": "4dd396dfe73d55d0ce37a6a5e25315912ba033a043070d154afb3e9910073770",
+  "manifest_bytes": 2101,
+  "reference_points": {
+   "-33.75,17.5": {
+    "row": 22,
+    "col": 39,
+    "source_tec": 28.678398,
+    "asset_tec": 28.68,
+    "support": 0
+   },
+   "-88.75,-177.5": {
+    "row": 0,
+    "col": 0,
+    "source_tec": 7.937821,
+    "asset_tec": 7.94,
+    "support": 0
+   },
+   "88.75,177.5": {
+    "row": 71,
+    "col": 71,
+    "source_tec": 5.311802,
+    "asset_tec": 5.31,
+    "support": 0
+   },
+   "-1.25,32.5": {
+    "row": 35,
+    "col": 42,
+    "source_tec": 40.163692,
+    "asset_tec": 40.16,
+    "support": 0
+   },
+   "41.25,-102.5": {
+    "row": 52,
+    "col": 15,
+    "source_tec": 6.766815,
+    "asset_tec": 6.77,
+    "support": 5
+   },
+   "61.25,7.5": {
+    "row": 60,
+    "col": 37,
+    "source_tec": 11.469174,
+    "asset_tec": 11.47,
+    "support": 5
+   }
+  }
+ },
+ "failed": 0
+}

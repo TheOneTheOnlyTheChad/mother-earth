@@ -1,0 +1,133 @@
+{
+ "cases": [
+  {
+   "case": "reference build into an empty directory",
+   "exit": 0,
+   "final_dir": {
+    "glotec-20261215T1205Z.bin": "4e6d0af204017b47d603b57b94f469a053f3fe7943d3a148e7e2e9b952c5fec8",
+    "glotec-20261215T1205Z.json": "4dd396dfe73d55d0ce37a6a5e25315912ba033a043070d154afb3e9910073770"
+   },
+   "pass": true
+  },
+  {
+   "case": "empty dir; second final rename fails (the reviewed failure)",
+   "inject": "replace-2",
+   "exit": 1,
+   "error": "OSError: [Errno 28] injected rename failure #2",
+   "before": {},
+   "after": {},
+   "expected": "empty",
+   "pass": true
+  },
+  {
+   "case": "empty dir; first final rename fails",
+   "inject": "replace-1",
+   "exit": 1,
+   "error": "OSError: [Errno 28] injected rename failure #1",
+   "before": {},
+   "after": {},
+   "expected": "empty",
+   "pass": true
+  },
+  {
+   "case": "empty dir; second staged file write fails (disk full)",
+   "inject": "write-2",
+   "exit": 1,
+   "error": "OSError: [Errno 28] injected write failure (disk full) on file #2",
+   "before": {},
+   "after": {},
+   "expected": "empty",
+   "pass": true
+  },
+  {
+   "case": "existing valid pair; old manifest moved aside, then new payload rename fails",
+   "inject": "replace-3",
+   "exit": 1,
+   "error": "OSError: [Errno 28] injected rename failure #3",
+   "before": {
+    "glotec-20261215T1205Z.bin": "4e6d0af204017b47d603b57b94f469a053f3fe7943d3a148e7e2e9b952c5fec8",
+    "glotec-20261215T1205Z.json": "4dd396dfe73d55d0ce37a6a5e25315912ba033a043070d154afb3e9910073770"
+   },
+   "after": {
+    "glotec-20261215T1205Z.bin": "4e6d0af204017b47d603b57b94f469a053f3fe7943d3a148e7e2e9b952c5fec8",
+    "glotec-20261215T1205Z.json": "4dd396dfe73d55d0ce37a6a5e25315912ba033a043070d154afb3e9910073770"
+   },
+   "expected": "before",
+   "pass": true
+  },
+  {
+   "case": "existing valid pair; second new-file rename fails",
+   "inject": "replace-4",
+   "exit": 1,
+   "error": "OSError: [Errno 28] injected rename failure #4",
+   "before": {
+    "glotec-20261215T1205Z.bin": "4e6d0af204017b47d603b57b94f469a053f3fe7943d3a148e7e2e9b952c5fec8",
+    "glotec-20261215T1205Z.json": "4dd396dfe73d55d0ce37a6a5e25315912ba033a043070d154afb3e9910073770"
+   },
+   "after": {
+    "glotec-20261215T1205Z.bin": "4e6d0af204017b47d603b57b94f469a053f3fe7943d3a148e7e2e9b952c5fec8",
+    "glotec-20261215T1205Z.json": "4dd396dfe73d55d0ce37a6a5e25315912ba033a043070d154afb3e9910073770"
+   },
+   "expected": "before",
+   "pass": true
+  },
+  {
+   "case": "existing different (older) pair; second new-file rename fails",
+   "inject": "replace-4",
+   "exit": 1,
+   "error": "OSError: [Errno 28] injected rename failure #4",
+   "before": {
+    "glotec-20261215T1205Z.bin": "fcc652815b857a8b9b4655d5f44499b6bec602ad0857399edb55c81d82ce68aa",
+    "glotec-20261215T1205Z.json": "1c748f85492d55b3012c343d2d26f47dacf8a0851b1c6718d6b024ebfe70eb10"
+   },
+   "after": {
+    "glotec-20261215T1205Z.bin": "fcc652815b857a8b9b4655d5f44499b6bec602ad0857399edb55c81d82ce68aa",
+    "glotec-20261215T1205Z.json": "1c748f85492d55b3012c343d2d26f47dacf8a0851b1c6718d6b024ebfe70eb10"
+   },
+   "expected": "before",
+   "pass": true
+  },
+  {
+   "case": "existing different (older) pair; first move-aside fails",
+   "inject": "replace-1",
+   "exit": 1,
+   "error": "OSError: [Errno 28] injected rename failure #1",
+   "before": {
+    "glotec-20261215T1205Z.bin": "fcc652815b857a8b9b4655d5f44499b6bec602ad0857399edb55c81d82ce68aa",
+    "glotec-20261215T1205Z.json": "1c748f85492d55b3012c343d2d26f47dacf8a0851b1c6718d6b024ebfe70eb10"
+   },
+   "after": {
+    "glotec-20261215T1205Z.bin": "fcc652815b857a8b9b4655d5f44499b6bec602ad0857399edb55c81d82ce68aa",
+    "glotec-20261215T1205Z.json": "1c748f85492d55b3012c343d2d26f47dacf8a0851b1c6718d6b024ebfe70eb10"
+   },
+   "expected": "before",
+   "pass": true
+  },
+  {
+   "case": "existing different (older) pair; staged write fails",
+   "inject": "write-1",
+   "exit": 1,
+   "error": "OSError: [Errno 28] injected write failure (disk full) on file #1",
+   "before": {
+    "glotec-20261215T1205Z.bin": "fcc652815b857a8b9b4655d5f44499b6bec602ad0857399edb55c81d82ce68aa",
+    "glotec-20261215T1205Z.json": "1c748f85492d55b3012c343d2d26f47dacf8a0851b1c6718d6b024ebfe70eb10"
+   },
+   "after": {
+    "glotec-20261215T1205Z.bin": "fcc652815b857a8b9b4655d5f44499b6bec602ad0857399edb55c81d82ce68aa",
+    "glotec-20261215T1205Z.json": "1c748f85492d55b3012c343d2d26f47dacf8a0851b1c6718d6b024ebfe70eb10"
+   },
+   "expected": "before",
+   "pass": true
+  },
+  {
+   "case": "success over an older pair: both replaced, equal to the reference, no leftovers",
+   "exit": 0,
+   "after": {
+    "glotec-20261215T1205Z.bin": "4e6d0af204017b47d603b57b94f469a053f3fe7943d3a148e7e2e9b952c5fec8",
+    "glotec-20261215T1205Z.json": "4dd396dfe73d55d0ce37a6a5e25315912ba033a043070d154afb3e9910073770"
+   },
+   "pass": true
+  }
+ ],
+ "failed": 0
+}

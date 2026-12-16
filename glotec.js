@@ -169,7 +169,7 @@
   const SUPPORT_MEANING = 'NOAA\'s observation-support flag: the mean number of F-region observations in the model\'s vertical profile at this grid point, rounded up and capped at 5. A count summary, not an accuracy, a percentage or a count of nearby instruments.';
   const supText = s => s === 0
     ? '0 — no F-region observations reported for this grid point at this time; the value relies on the model, which relaxes toward its IRI-2016 background where observations are absent'
-    : `${s}${s === 5 ? ' (5 or more)' : ''} — mean F-region observations per vertical profile, rounded up${s === 5 ? ' and capped at 5' : ''}`;
+    : s === 5 ? '5 — top flag: mean F-region observations per vertical profile, rounded up and capped at 5' : `${s} — mean F-region observations per vertical profile, rounded up`;
   const tecText = v => v.toFixed(2) + ' TECU';   // the stored 0.01 TECU value as stored: no second rounding (a 0.1 display would double-round, e.g. 7.548 → 7.55 → 7.6)
   function rowsAt(lat, lng) {
     if (!st.on || !ready()) return null;
@@ -192,7 +192,7 @@
   function keyHtml() {
     const sw = c => `<span class="soilsw" style="background:${c};border-color:rgba(255,255,255,.25)"></span>`;
     if (st.view === 'support') {
-      const lab = ['0 — no F-region observations reported (relies on the model)', '1', '2', '3', '4', '5 — 5 or more (capped)'];
+      const lab = ['0 — no F-region observations reported (relies on the model)', '1', '2', '3', '4', '5 — top flag (mean rounded up, capped at 5)'];
       return `<div class="soilcap">Observation support · NOAA flag 0–5 (mean F-region observations per profile, rounded up, capped at 5) · ${esc(G.FRAME_TEXT)}</div><ul class="soilkey">` +
         lab.map((l, i) => `<li>${sw(G.SUP_COL[i])}${esc(l)}</li>`).join('') + '</ul>';
     }
@@ -213,6 +213,7 @@
     if (k) { k.hidden = !show; if (show) k.innerHTML = keyHtml(); }
     if (lg) { lg.hidden = !show; if (show) lg.innerHTML = `<b>${LABEL}</b> · dated model frame · ${esc(G.FRAME_TEXT)} · modelled, not live<br>${keyHtml()}<div>Colours show NOAA grid-point values in Mother Earth's 2.5° × 5° display bins; not area averages.</div>`; }
     if (typeof ME.paintKeyExternal === 'function') ME.paintKeyExternal();
+    if (typeof ME.refreshInspectorTapRows === 'function') ME.refreshInspectorTapRows();   // R1: an open readout follows every state change
   }
   function wire() {
     const tgl = $('tgl-glotec'); if (!tgl) return;

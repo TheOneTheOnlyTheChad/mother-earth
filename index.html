@@ -819,6 +819,7 @@ document.querySelectorAll('button.tgl').forEach(b => b.addEventListener('click',
 let lastFocus = null;          // restored when the inspector closes
 var ohTap = null;              // Ocean heat: the tap's own lat/lng for the view it opened (var: assigned by globe handlers set up earlier)
 let inspCtx = null;            // { layer, recs } so a listed record can be opened on its own
+let inspLast = null;           // glotec-preview R1: the title and base rows last shown, so a tap-read layer's rows can be refreshed in place
 function openInspector(title, rows) {
   $('insp').classList.remove('soilview');   // soil (soil-release-rc): only the soil inspector stacks its rows; every other view keeps its layout
   closeKey(false);   // the Key and the inspector never overlap: opening one closes the other
@@ -829,6 +830,7 @@ function openInspector(title, rows) {
   $('insp-x').focus();
 }
 function fillInspector(title, rows) {   // content only: no focus change (used when a place view's data arrives)
+  inspLast = { title, rows };
   $('insp-h').textContent = title;
   // rows tagged 'more' (long method text) go behind one disclosure so the measurement, time, place and source stay findable
   const dl = r => r.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('');
@@ -845,9 +847,24 @@ function closeInspector() {
   if (!$('insp').classList.contains('show')) return;
   $('insp').classList.remove('show');
   if (lastFocus && document.contains(lastFocus) && typeof lastFocus.focus === 'function') lastFocus.focus();
-  lastFocus = null; inspCtx = null; placeCtx = null; ohTap = null; $('insp').classList.remove('placeview'); $('insp').classList.remove('soilview');
+  lastFocus = null; inspCtx = null; placeCtx = null; ohTap = null; inspLast = null; $('insp').classList.remove('placeview'); $('insp').classList.remove('soilview');
   if (ME.soil) ME.soil.clear();   // soil (soil-release-rc): the outline goes with the panel
 }
+// glotec-preview R1: when a tap-read layer (GloTEC) changes state — off, loading, unavailable, ready, view — an open inspector is
+// rebuilt from the same title and base rows at the same tap, so its rows appear or go without another tap. Other layers' rows,
+// the selected place and the tap are kept; keyboard focus inside the rebuilt rows returns to the same control (else to Close),
+// and an open "Method and full explanation" stays open.
+function refreshInspectorTapRows() {
+  if (!$('insp').classList.contains('show') || !inspLast) return false;
+  const a = document.activeElement, inside = a && ($('insp-dl').contains(a) || $('insp-more').contains(a));
+  const key = inside ? (a.matches('summary') ? 'summary' : a.dataset && (a.dataset.cell ? `[data-cell="${a.dataset.cell}"]` : a.dataset.placeLayer ? `[data-place-layer="${a.dataset.placeLayer}"]` : a.dataset.i != null ? `button.reclink[data-i="${a.dataset.i}"]` : null)) : null;
+  const moreOpen = !!$('insp-more').querySelector('details[open]');
+  fillInspector(inspLast.title, inspLast.rows);
+  const d = $('insp-more').querySelector('details'); if (d && moreOpen) d.open = true;
+  if (inside) { const t = key && ($('insp-dl').querySelector(key) || $('insp-more').querySelector(key)); (t || $('insp-x')).focus(); }
+  return true;
+}
+ME.refreshInspectorTapRows = refreshInspectorTapRows;
 $('insp-x').onclick = closeInspector;
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeInspector(); });
 $('insp-dl').addEventListener('click', e => {

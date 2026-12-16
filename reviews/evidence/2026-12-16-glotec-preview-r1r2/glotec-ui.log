@@ -1,0 +1,3 @@
+      measured (headless SwiftShader on a 2-core container; not a real GPU or phone): click→ready 861 ms; {"fetchMs":268,"decodeMs":3,"paintMs":12.9}
+      rendered placement: 6/6 looked-down bins nearest their own class colour
+glotec-ui: 81 passed, 0 failed

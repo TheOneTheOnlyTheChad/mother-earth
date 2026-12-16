@@ -5,12 +5,12 @@
  * Run: NODE_PATH=/opt/npm-tools/node_modules node phase1/glotec-ui.test.cjs   (python3 -m http.server 8899 in the repo; /home/claude/spike
  *      with globe.gl@2.45.0 + pngjs)
  * Code breaks (each must make this suite fail): BREAK=no-clamp|no-wrap|round-pick|flip-rows|no-hash|no-range|no-stats|no-gen|
- *      tec-off-by-one|pickable|zero-as-support
+ *      tec-off-by-one|pickable|zero-as-support|no-inspector-refresh
  */
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
 const { PNG } = require('/home/claude/spike/node_modules/pngjs');
-const BASE = 'http://127.0.0.1:8899', HUB = 'https://mother-earth.chadoberholzer.workers.dev';
+const BASE = process.env.ME_BASE || 'http://127.0.0.1:8899', HUB = 'https://mother-earth.chadoberholzer.workers.dev';
 const GLOBE_JS = fs.readFileSync('/home/claude/spike/node_modules/globe.gl/dist/globe.gl.min.js', 'utf8');
 const ROOT = path.join(__dirname, '..'), BREAK = process.env.BREAK || '';
 const EXP = JSON.parse(fs.readFileSync(path.join(__dirname, 'glotec/expected-taps.json'), 'utf8'));
@@ -46,6 +46,7 @@ function breakJs(src) {
     case 'no-gen': b("if (why === 'superseded' || gen !== st.gen || !st.on) return;", "if (why === 'superseded') return;"); b("if (gen !== st.gen) return null;", ''); b("if (gen !== st.gen) return 'superseded';", ''); break;
     case 'tec-off-by-one': b('const v = dv.getUint16(2 * i, true);', 'const v = dv.getUint16(2 * i, false);'); break;
     case 'pickable': b('mesh.raycast = () => { };          // never a pick target', ''); break;
+    case 'no-inspector-refresh': b("    if (typeof ME.refreshInspectorTapRows === 'function') ME.refreshInspectorTapRows();", ''); break;
     case 'zero-as-support': b("? '0 — no F-region observations reported", "? '0 — no instruments nearby; pure background model; no F-region observations reported"); break;
   }
   return src;
@@ -180,7 +181,7 @@ function breakJs(src) {
   const T2 = await tex(page); bad = 0;
   for (let row = 0; row < 72; row++) for (let col = 0; col < 72; col++) { const i = row * 72 + col, o = ((71 - row) * 72 + col) * 4, want = rgb(SUP_COL[DEC.sup[i]]); if (Math.abs(T2.px[o] - want[0]) > 2 || Math.abs(T2.px[o + 1] - want[1]) > 2 || Math.abs(T2.px[o + 2] - want[2]) > 2) bad++; }
   ok('E1 support view: every bin painted with its NOAA support integer\'s colour', bad === 0, bad);
-  ok('E1 support key lists 0–5 with NOAA\'s meaning; no percentages or good/bad words', await page.evaluate(() => { const t = document.getElementById('glotec-key').textContent; return /0 — no F-region observations reported/.test(t) && /5 — 5 or more \(capped\)/.test(t) && !/%|good|poor|excellent|confidence/i.test(t); }));
+  ok('E1 support key lists 0–5 with NOAA\'s meaning; no percentages or good/bad words', await page.evaluate(() => { const t = document.getElementById('glotec-key').textContent; return /0 — no F-region observations reported/.test(t) && /5 — top flag \(mean rounded up, capped at 5\)/.test(t) && !/%|good|poor|excellent|confidence/i.test(t); }));
   ok('E2 support radio checked, TEC unchecked; readout still carries TEC and support', await page.evaluate(() => document.querySelector('#glotec-view [data-view="support"]').getAttribute('aria-checked') === 'true' && document.querySelector('#glotec-view [data-view="tec"]').getAttribute('aria-checked') === 'false')
     && !!(await rows(page, 10, 10))['Estimated vertical TEC']);
   await page.click('#glotec-view button[data-view="tec"]');
@@ -249,6 +250,60 @@ function breakJs(src) {
   const pj = await enable(page);
   ok('J1 390 px viewport: ready, same two requests (headless desktop Chromium at phone width — not a phone, Safari or touch test)', pj.s.status === 'ready' && hits.length === 2, pj.s);
   await ctx.close();
+
+  // ================= L. (preview review R1) an OPEN inspector follows GloTEC's state without another tap
+  {
+    const mode = {};
+    ({ ctx, page, hits, perr } = await run({ width: 1280, height: 860 }, mode));
+    await enable(page);
+    await page.evaluate(() => { const g = ME.globe(); g.controls().autoRotate = false; g.pointOfView({ lat: -8.75, lng: -47.5, altitude: 1.2 }, 0); }); await page.waitForTimeout(800);
+    { const sp = await page.evaluate(() => ME.screenAt(-8.75, -47.5, 0)), bx = await page.locator('#globe').boundingBox(); await page.mouse.click(bx.x + sp.x, bx.y + sp.y); }
+    await page.waitForTimeout(1500);
+    const dom = () => page.evaluate(() => ({ open: document.getElementById('insp').classList.contains('show'), title: document.getElementById('insp-h').textContent,
+      dl: document.getElementById('insp-dl').textContent, more: document.getElementById('insp-more').textContent,
+      dts: [...document.querySelectorAll('#insp-dl dt')].map(d => d.textContent), focus: document.activeElement && (document.activeElement.id || document.activeElement.tagName),
+      moreOpen: !!document.querySelector('#insp-more details[open]') }));
+    const d0 = await dom();
+    const gp0 = (d0.dl.match(/NOAA grid point([0-9.]+°[NS], [0-9.]+°[EW])/) || [])[1];
+    ok('L1 a real click opens the readout with GloTEC rows', d0.open && /Estimated vertical TEC/.test(d0.dl) && !!gp0, d0);
+    const base0 = d0.dts.slice(0, d0.dts.indexOf('Ionosphere TEC (GloTEC model) here'));   // GloTEC's rows are appended after every other row
+    // switch off with the card switch, no other tap
+    await page.click('#tgl-glotec'); await page.waitForTimeout(300);
+    const d1 = await dom();
+    ok('L2 switch off with the readout open: inspector stays open, same title, GloTEC rows GONE (DOM, not the accessor)', d1.open && d1.title === d0.title && !/Estimated vertical TEC|NOAA grid point|Ionosphere TEC \(GloTEC model\) here|Observation support|Display bin/.test(d1.dl) && !/GloTEC is NOAA/.test(d1.more), { title: d1.title, dts: d1.dts });
+    ok('L2 the other rows of the readout are kept', JSON.stringify(d1.dts) === JSON.stringify(base0) && base0.length > 0, { before: base0, after: d1.dts });
+    // re-enable: rows return at the same tapped point
+    await page.click('#tgl-glotec'); await page.waitForFunction(() => ME.glotec.test.state().status === 'ready', null, { timeout: 30000 }); await page.waitForTimeout(200);
+    const d2 = await dom();
+    ok('L3 re-enable: the GloTEC rows return for the same grid point without another tap', d2.open && (d2.dl.match(/NOAA grid point([0-9.]+°[NS], [0-9.]+°[EW])/) || [])[1] === gp0, { gp0, dl: d2.dl.slice(0, 300) });
+    // view change keeps an open "Method and full explanation" open and keeps keyboard focus on its summary
+    await page.evaluate(() => { const det = document.querySelector('#insp-more details'); det.open = true; det.querySelector('summary').focus(); });
+    await page.evaluate(() => ME.glotec.setView('support')); await page.waitForTimeout(200);
+    const d3 = await dom();
+    ok('L4 a view change while open: rows rebuilt, "Method and full explanation" still open, focus still on its summary', d3.moreOpen && d3.focus === 'SUMMARY' && /Estimated vertical TEC/.test(d3.dl), d3);
+    await page.evaluate(() => { document.getElementById('insp-x').focus(); ME.glotec.setView('tec'); });
+    ok('L4 focus on Close stays on Close through a refresh', (await dom()).focus === 'insp-x');
+    // failure transition while open: off, then on against a tampered asset (slow): no GloTEC rows while loading, none after the failure
+    await page.click('#tgl-glotec'); await page.waitForTimeout(200);
+    mode.bin = (() => { const b = Buffer.from(BIN); b[100] ^= 0xff; return b; })(); mode.delayMs = 1500;
+    await page.click('#tgl-glotec'); await page.waitForTimeout(400);
+    const d4 = await dom(), s4 = await st(page);
+    ok('L5 loading with the readout open: status loading, no GloTEC rows shown', s4.status === 'loading' && d4.open && !/Estimated vertical TEC/.test(d4.dl), { s4, dts: d4.dts });
+    await page.waitForFunction(() => ME.glotec.test.state().status === 'unavailable', null, { timeout: 30000 }); await page.waitForTimeout(200);
+    const d5 = await dom();
+    ok('L5 failure with the readout open: unavailable, no GloTEC rows, other rows kept, inspector open', d5.open && !/Estimated vertical TEC|NOAA grid point/.test(d5.dl) && JSON.stringify(d5.dts) === JSON.stringify(base0), { dts: d5.dts });
+    // ready → failure in one session (enable good, open, then a re-enable that fails) — the obsolete ready values never stay
+    mode.bin = undefined; mode.delayMs = 0;
+    await page.click('#tgl-glotec'); await page.waitForFunction(() => ME.glotec.test.state().status === 'ready', null, { timeout: 30000 }); await page.waitForTimeout(200);
+    ok('L6 good again: rows back', /Estimated vertical TEC/.test((await dom()).dl));
+    mode.bin = (() => { const b = Buffer.from(BIN); b[7] ^= 1; return b; })();
+    await page.click('#tgl-glotec'); await page.waitForTimeout(150); await page.click('#tgl-glotec');
+    await page.waitForFunction(() => ME.glotec.test.state().status === 'unavailable', null, { timeout: 30000 }); await page.waitForTimeout(200);
+    ok('L6 ready → off → on → failure: no GloTEC values remain in the open readout', !/Estimated vertical TEC|NOAA grid point/.test((await dom()).dl));
+    ok('L7 closing the inspector then toggling does not reopen it', await (async () => { await page.click('#insp-x'); mode.bin = undefined; await page.click('#tgl-glotec'); await page.waitForFunction(() => ME.glotec.test.state().status === 'ready', null, { timeout: 30000 }); return !(await dom()).open; })());
+    ok('L no page errors', perr.length === 0, perr);
+    await ctx.close();
+  }
 
   // ================= K. SIGNALS §9 explanation: separate section after the ionogram; the ionogram section unchanged from main
   ({ ctx, page } = await (async () => { const c = await browser.newContext({ viewport: { width: 1280, height: 900 } }); await c.route('**/fonts.googleapis.com/**', r => r.fulfill({ status: 200, contentType: 'text/css', body: '' })); const p = await c.newPage(); await p.goto(BASE + '/signals.html', { waitUntil: 'domcontentloaded' }); return { ctx: c, page: p }; })());
