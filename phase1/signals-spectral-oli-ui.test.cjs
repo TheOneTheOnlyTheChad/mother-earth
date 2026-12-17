@@ -18,7 +18,7 @@ const OD = 'assets/signals/spectral-oli/', OSRC = JSON.parse(rd(OD + 'SOURCE.jso
 const NRAW = rd('assets/signals/spectral/usgs-splib07a-beck-3.json'), N = JSON.parse(NRAW);
 const JS = rd('signals-spectral.js').toString(), OJS = rd('signals-spectral-oli.js').toString(), HTML = rd('signals.html').toString();
 const HTML0 = cp.execSync('git show e4e3e7574dbf0aea3fd8a1f90264a06159c49a69:signals.html', { cwd: ROOT, maxBuffer: 1 << 26 }).toString();
-const CAP = { overlay: 9000, data: 9000, module: 18500, firstOpen: 45000, increment: 18000, cumulative: 63000, html: 3000 };   // D8 B1 + §2 D7
+const CAP = { overlay: 9000, data: 9000, module: 19000,   /* module: Chad's accepted cap, 17 Dec 2026 (SIGNALS tiles) */ firstOpen: 45000, increment: 18000, cumulative: 63000, html: 3000 };   // D8 B1 + §2 D7
 const KEYS = ['kaolinite', 'hematite', 'grass'], NAMES = ['Kaolinite CM9', 'Hematite GDS27', 'Lawn grass GDS91'], IDS = OB.bands.map(b => b.id);
 
 // fault controls: [file, group, edits]; js = §2 module, oli = overlay module, html = page
@@ -100,7 +100,7 @@ async function page(o = {}) {
     let body = data; if (o.tamper && n === 1) { body = Buffer.from(body); body[body.length - 30] ^= 1; }
     try { await r.fulfill({ body, contentType: 'application/json' }); } catch (e) { /* aborted */ } });
   if (o.init) await p.addInitScript(o.init);
-  await p.goto(BASE + '/signals.html'); await p.waitForTimeout(200);
+  await p.goto(BASE + '/signals.html?design=full'); await p.waitForTimeout(200);
   return { b, p, log, errs };
 }
 const openReady = async p => { await p.click('#sf-open'); await p.waitForFunction(() => window.__sgSpectralState.state === 'ready', null, { timeout: 30000 }); };

@@ -97,7 +97,7 @@ async function page(opts = {}) {
     return r.fulfill({ body: fs.readFileSync(f) });
   });
   if (opts.init) await p.addInitScript(opts.init);
-  await p.goto('http://localhost/signals.html'); await p.waitForTimeout(300);
+  await p.goto('http://localhost/signals.html?design=full'); await p.waitForTimeout(300);
   return { b, p, log, errs };
 }
 const settle = p => p.waitForFunction(() => window.__sgIonoState && ['ready', 'failed'].includes(window.__sgIonoState.state), null, { timeout: 30000 });
@@ -175,7 +175,7 @@ const ui = p => p.evaluate(() => ({ btnHidden: document.getElementById('io-open'
       await p.route('**/signals.html', r => r.fulfill({ contentType: 'text/html', body: HTML_EN.replace(/(s\.src='signals-iono\.js\?v=[^']+';s\.integrity=')[^']+'/, `$1${sri(js2)}'`) }));
       await p.route('**/signals-iono.js*', r => r.fulfill({ contentType: 'application/javascript', body: js2 }));
       await p.route('**/assets/signals/ionosphere/**', r => r.fulfill({ body: tiny, contentType: 'image/webp' }));
-      await p.goto('http://localhost/signals.html'); await p.click('#io-open'); await settle(p); const s = await St(p), u = await ui(p);
+      await p.goto('http://localhost/signals.html?design=full'); await p.click('#io-open'); await settle(p); const s = await St(p), u = await ui(p);
       ok('7a image with unexpected dimensions: failed (integrity), nothing shown', s.state === 'failed' && s.kind === 'integrity' && /dimensions/.test(s.why) && u.viewEmpty, [s, u]);
     } } finally { await b.close(); } }
   console.log(`signals-iono-ui: ${pass} passed, ${fail} failed`); fs.rmSync(TMP, { recursive: true, force: true }); process.exit(fail ? 1 : 0);

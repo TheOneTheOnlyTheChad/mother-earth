@@ -86,7 +86,7 @@ async function page(opts = {}) {
     if (opts.tamper && opts.tamper[f]) { body = Buffer.from(body); body[body.length - 30] ^= 1; }
     log.bytes[f] = body.length;
     try { await r.fulfill({ body, contentType: f.endsWith('.webp') ? 'image/webp' : f.endsWith('.png') ? 'image/png' : 'application/json' }); } catch (e) { /* aborted */ } });
-  await p.goto(BASE + '/signals.html#em');
+  await p.goto(BASE + '/signals.html?design=full#em');
   return { b, p, log };
 }
 const st = p => p.evaluate(() => { const s = window.__sgLandsatState; return s ? { state: s.state, why: s.why, view: s.view, vstate: s.vstate, ov: s.ov, ovWhy: s.ovWhy, un: s.un, overlayOn: s.overlayOn, mark: s.mark, retries: s.retries } : null; });

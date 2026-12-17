@@ -82,7 +82,13 @@ for (const r of require('./signals/historical-gates.cjs').run('schumannlt')) ok(
   const blk = (a, z) => { const i = bs.indexOf(a); return bs.slice(i, bs.indexOf(z, i) + z.length); };
   const feb = [blk('<div class="sg-load" id="sr-load">', '</div>'), blk('<details class="sg-tablebox" id="sr-summary" open>', '</details>'), blk('<section id="schumann"', '</figure>')];
   ok('0i the released Feb 2023 load block, table and intro are byte-identical to the frozen base', feb.every(x => x.length > 200 && HTML.includes(x))); }
-ok('0g released Feb 2023 module and data unchanged against the frozen base', cp.execSync(`git diff --quiet ${BASE_REF} -- signals-schumann.js assets/signals/schumann/ ; echo $?`, { cwd: ROOT }).toString().trim() === '0');
+// SIGNALS tiles RC (17 Dec 2026): a frozen-file identity gate is kept as a historical row (the original comparison, made on the file as
+// released before the tiles release, from Git objects) plus a current successor: the file is that released file plus only the reviewed
+// tiles lifecycle delta (phase1/signals/tiles/reviewed-deltas.json). Accepted size caps are Chad's (17 Dec).
+const TD = require('./signals/tiles/reviewed-deltas.cjs'), REL = f => require('child_process').execFileSync('git', ['-C', ROOT, 'show', `${TD.BASE}:${f}`], { maxBuffer: 1 << 26 });   // the release before SIGNALS tiles
+ok('0g (historical, as released before the tiles release) Feb 2023 module and data unchanged against the frozen base', cp.execSync(`git diff --quiet ${BASE_REF} ${TD.BASE} -- signals-schumann.js assets/signals/schumann/ ; echo $?`, { cwd: ROOT }).toString().trim() === '0');
+ok('0g (current successor) Feb 2023 data unchanged; module = its released file plus only the reviewed tiles delta', cp.execSync(`git diff --quiet ${BASE_REF} -- assets/signals/schumann/ ; echo $?`, { cwd: ROOT }).toString().trim() === '0'
+  && TD.reviewedOnly('signals-schumann.js', REL('signals-schumann.js'), fs.readFileSync(path.join(ROOT, 'signals-schumann.js'))));
 
 async function page(opts = {}) {
   const b = await chromium.launch();
@@ -105,7 +111,7 @@ async function page(opts = {}) {
     if (opts.tamper) { body = Buffer.from(body); body[body.length - 20] ^= 1; }
     try { await r.fulfill({ body, contentType: 'application/json' }); } catch (e) { /* aborted */ } });
   if (opts.init) await p.addInitScript(opts.init);
-  await p.goto(BASE + '/signals.html' + (opts.hash || '')); await p.waitForTimeout(300);
+  await p.goto(BASE + '/signals.html?design=full' + (opts.hash || '')); await p.waitForTimeout(300);
   return { b, p, log, errs };
 }
 const St = p => p.evaluate(() => { const s = window.__sgSchumannLTState; return s ? { state: s.state, why: s.why, kind: s.kind, gen: s.gen, m: s.sel.m, h: s.sel.h, win: s.win, wide: s.wide } : { state: 'none' }; });

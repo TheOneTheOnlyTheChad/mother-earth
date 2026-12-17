@@ -116,7 +116,7 @@ async function page(opts = {}) {
     const f = path.join(TMP, rel); if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.fulfill({ status: 404, body: '' });
     return r.fulfill({ body: fs.readFileSync(f) });
   });
-  await p.goto('http://localhost/signals.html'); await p.waitForTimeout(120);
+  await p.goto('http://localhost/signals.html?design=full'); await p.waitForTimeout(120);
   return { b, p, log, errs };
 }
 const collisions = () => { const out = [];   // pairwise overlap of tick/axis labels within each panel (CSS px boxes)

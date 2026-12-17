@@ -77,7 +77,7 @@ async function page(opts = {}) {
     const f = path.join(TMP, rel); if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.fulfill({ status: 404, body: '' });
     return r.fulfill({ body: fs.readFileSync(f) });
   });
-  await p.goto('http://localhost/signals.html'); await p.waitForTimeout(150);
+  await p.goto('http://localhost/signals.html?design=full'); await p.waitForTimeout(150);
   return { b, p, log, errs };
 }
 const shown = p => p.evaluate(() => document.querySelectorAll('#ra-view figure.ra-fig').length);

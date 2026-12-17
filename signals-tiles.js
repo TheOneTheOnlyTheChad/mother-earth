@@ -1,17 +1,17 @@
-/* Mother Earth · Signals tiles host: branch-only preview (D-1 17 Dec 2026; D-2 the same day: all fourteen subjects and the
- * overview). Loaded only on signals.html?design=tiles (the released page is unchanged without it; the flag is a preview
- * selector, not a deployment safeguard). Every subject's released sections move, unchanged and in released order, into one
- * central viewer; "All sections, one page" stays an ordinary link to the released page, and an anchor the host doesn't own
- * (the catalogue) goes there too. The host calls only the modules' exported open/pause/resume/release (or a released
- * close) and each loader's cancel; it never dispatches synthetic lifecycle events, never fetches subject data and never
- * starts sound. Status is derived from the modules' own state getters, on events (no timers, no polling). */
+/* Mother Earth · Signals viewer (tiles host). The default view of signals.html; signals.html?design=full is the full page
+ * without this host (and the page a visitor gets if the host cannot load or start). D-1 and D-2 were reviewed as a flagged
+ * preview (17 Dec 2026); the RC makes it the default. Every subject's released sections move, unchanged and in released
+ * order, into one central viewer; "All sections, one page" links to the full page, and an anchor the host doesn't own (the
+ * catalogue) goes there too. The host calls only the modules' exported open/pause/resume/release (or a released close)
+ * and each loader's cancel; it never dispatches synthetic lifecycle events, never fetches subject data and never starts
+ * sound. Status is derived from the modules' own state getters, on events (no timers, no polling). */
 (() => {
 'use strict';
 if (window.__sgTiles) return;
 const $ = id => document.getElementById(id);
 const P = new URLSearchParams(location.search);
-const CAP = Math.min(15, Math.max(1, parseInt(P.get('cap'), 10) || 3));   // provisional subject cap 3; ?cap=1..15 exists only to test eviction and measure retention
-const FULL = a => 'signals.html' + (a ? '#' + a : '');                     // the released page (no flag): normal navigation and teardown
+const CAP = Math.min(3, Math.max(1, parseInt(P.get('cap'), 10) || 3));   // at most 3 loaded subjects (Chad, 17 Dec); ?cap=1|2 exist only to test eviction
+const FULL = a => 'signals.html?design=full' + (a ? '#' + a : '');         // the full page (no host): normal navigation and teardown
 const st = g => { try { const o = g(); return o ? o : null; } catch (e) { return null; } };
 const L = k => (window.__sgLoaders || {})[k];
 // hosted subjects (D-2: all fourteen and the overview); views listed dependants first (pause and release in this order,
@@ -79,14 +79,14 @@ const MODULE_GLOBALS = ['__sgSpectral', '__sgSwellDir', '__sgAnimals', '__sgSeis
 const busy = () => !!document.querySelector('audio') || MODULE_GLOBALS.some(k => window[k]) || (window.__signals && window.__signals.state !== 'idle')
   || Object.values(window.__sgLoaders || {}).some(l => l.pending) || Object.values(HOSTED).some(s => s.views.some(v => { const x = v.state(); return x && x.state && x.state !== 'idle'; }));
 const banner = msg => { const p = document.createElement('p'); p.className = 'st-banner'; p.setAttribute('role', 'status'); p.textContent = msg; $('sg-main').prepend(p); };
-if (busy()) { banner('The tiles preview did not start because a section was already open. The page below is the released page.'); return; }
+if (busy()) { banner('The signal viewer did not start because a section was already open. The page below is the full page, with every section.'); return; }
 
 // ---------- build (in memory first, then one commit)
 const main = $('sg-main'), lede = main.querySelector('.sg-lede'), cat = main.querySelector('.sg-cat');
 const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const k in a) { if (k === 'text') e.textContent = a[k]; else e.setAttribute(k, a[k]); } e.append(...kids); return e; };
 const skip = el('div', { class: 'st-skip' },
   el('a', { href: '#st-viewer-h', id: 'st-skip-viewer', text: 'Skip to viewer' }), el('a', { href: '#st-choose', id: 'st-skip-choose', text: 'Choose a signal' }));
-const bar = el('div', { class: 'st-bar' }, el('b', { text: 'Signals' }), el('span', { class: 'dim st-note', text: '14 subjects and an overview · preview' }),
+const bar = el('div', { class: 'st-bar' }, el('b', { text: 'Signals' }), el('span', { class: 'dim st-note', text: '14 subjects and an overview' }),
   el('a', { href: '#overview', id: 'st-glance', text: 'At a glance' }), el('a', { href: FULL(''), id: 'st-all', text: 'All sections, one page' }),
   el('a', { href: '#st-choose', class: 'st-jump', id: 'st-jump', text: 'Choose another signal ↓' }));
 const viewer = el('section', { id: 'st-viewer', class: 'st-viewer', 'aria-labelledby': 'st-viewer-h' });
@@ -221,7 +221,7 @@ function undo(e) {
   document.body.className = BODY.join(' '); document.title = TITLE;
   for (const h of ADDED_TABINDEX) h.removeAttribute('tabindex');
   try { delete window.__sgTiles; } catch (x) { /* frozen */ }
-  banner('The tiles preview could not start (' + ((e && e.message) || 'error') + '), so this is the released page.');
+  banner('The signal viewer could not start (' + ((e && e.message) || 'error') + '), so this is the full page, with every section.');
 }
 try {
   for (const id in SUBJ) if (!$(id)) throw new Error('missing section ' + id);

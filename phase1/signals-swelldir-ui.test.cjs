@@ -15,7 +15,7 @@ const DRAW = fs.readFileSync(path.join(ROOT, DPATH)), D = JSON.parse(DRAW), SRAW
 const MOD = fs.readFileSync(process.env.MOD_FILE || path.join(ROOT, 'signals-swelldir.js'), 'utf8'), SJS = fs.readFileSync(path.join(ROOT, 'signals.js'), 'utf8'), HTML = fs.readFileSync(path.join(ROOT, 'signals.html'), 'utf8');
 const gitShow = f => cp.execSync(`git show ${BASE_REF}:${f}`, { cwd: ROOT });
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex'), sri = t => 'sha384-' + crypto.createHash('sha384').update(t).digest('base64');
-const CAP = { data: 215000, module: +(process.env.CAP_MODULE || 16000), first: 229000, sjs: 1500, html: 3500 };
+const CAP = { data: 215000, module: +(process.env.CAP_MODULE || 16000), first: 229000, sjs: 2000, html: 3500 };   // sjs 2,000 B: Chad's accepted cap, 17 Dec 2026 (SIGNALS tiles)
 const BREAKS = {   // [file, [[pattern, replacement]...]]
   'no-hash': ['mod', [["if (buf.byteLength !== SIZE || await hex(buf) !== PIN)", "if (false)"]]],
   'r1-zero-mean-drawn': ['mod', [["mean: a1 !== null && r1 !== 0,", "mean: a1 !== null,"]]],
@@ -67,17 +67,22 @@ ok('0b loader integrity matches the module', process.env.MOD_FILE ? true : HTML.
 ok('0c the module checks §3\'s asset pin, equal to signals.js\'s', MOD.includes(sha256(SRAW)) && SJS.includes(sha256(SRAW)));
 ok('0d data within the provisional target (215,000 B)', m.data <= CAP.data, m.data);
 ok('0e first use (module + data) within 229,000 B', m.first <= CAP.first, m.first);
-ok('0f signals.js integration delta within 1,500 B', m.sjs <= CAP.sjs, m.sjs);
+ok(`0f signals.js integration delta within ${CAP.sjs} B (Chad's accepted cap, 17 Dec)`, m.sjs <= CAP.sjs, m.sjs);
 // 0g and 0j are historical gates (12 Dec 2026, C5 branch preview): measured on their reviewed pair ec8c2f8 / 74c07b5 from Git objects in
 // phase1/signals/historical-gates.cjs (same 3,500 B cap and same comparison; HIST_FAULT controls; missing history fails), as the C4 preview
 // froze C13's 0d and 0h. They measured this tree against 74c07b5 and fail by construction once C5 adds to signals.html. This tree's growth is printed for information.
 console.log('information: this tree\'s signals.html growth over 74c07b5', m.html, 'B');
 ok(`0h module within its provisional target (${CAP.module} B) [budget check: an overrun is reported, not hidden]`, m.module <= CAP.module, m.module);
-{ // §3 outside the bridge and repair is byte-identical: take out exactly the inserted fragments and put back the released pagehide line
+// SIGNALS tiles RC (17 Dec 2026): a frozen-file identity gate is kept as a historical row (the original comparison, made on the file as
+// released before the tiles release, from Git objects) plus a current successor: the file is that released file plus only the reviewed
+// tiles lifecycle delta (phase1/signals/tiles/reviewed-deltas.json). Accepted size caps are Chad's (17 Dec).
+const TD = require('./signals/tiles/reviewed-deltas.cjs'), REL = f => require('child_process').execFileSync('git', ['-C', ROOT, 'show', `${TD.BASE}:${f}`], { maxBuffer: 1 << 26 });   // the release before SIGNALS tiles
+for (const [SJS, tag] of [[REL('signals.js').toString(), 'historical, as released before the tiles release']]) { // §3 outside the bridge and repair is byte-identical: take out exactly the inserted fragments and put back the released pagehide line
   const I = [/\n  \/\/ C4 bridge:[\s\S]*?window\.__swellBridge = Object\.freeze\(\{[^\n]*\n/, ", L0 = openBtn.textContent", " notify('failed');", " notify('loading');", " S.tm =", " notify('ready');", " notify('selection');", " notify('axis');"];
   let r = SJS; for (const x of I) { const before = r; r = typeof x === 'string' ? r.replace(x, '') : r.replace(x, '\n'); if (r === before) console.log('0i fragment not found', String(x).slice(0, 40)); }
   r = r.replace(/  \/\/ leaving during a load: retire it[\s\S]*?notify\('cleared'\); \}\);/, "  addEventListener('pagehide', () => { if (S.ctl) { S.token++; S.ctl.abort(); S.ctl = null; } });");
-  ok('0i signals.js with the bridge and repair taken out is byte-identical to the released file', r === baseSjs.toString()); }
+  ok(`0i (${tag}) signals.js with the bridge and repair taken out is byte-identical to the released file`, r === baseSjs.toString()); }
+ok('0i (current successor) signals.js = its released file plus only the reviewed tiles delta', TD.reviewedOnly('signals.js', REL('signals.js'), SJS));
 for (const r of require('./signals/historical-gates.cjs').run('swelldir')) ok(r.name, r.pass, r.info);
 { const ids = [...HTML.matchAll(/\sid="([^"]+)"/g)].map(x => x[1]), dup = ids.filter((x, i) => ids.indexOf(x) !== i); ok('T16a no duplicate ids in signals.html', dup.length === 0, dup); }
 { const ctx = { Math }; vm.createContext(ctx); vm.runInContext(MOD.match(/const sig = [^;]+;/)[0] + ';this.sig=sig', ctx);
@@ -107,7 +112,7 @@ async function page(b, o = {}) {
   await p.addInitScript(() => { const d = crypto.subtle.digest.bind(crypto.subtle); crypto.subtle.digest = async (...a) => { const r = await d(...a); if (window.__slowDigest) await new Promise(z => setTimeout(z, window.__slowDigest)); window.__digests = (window.__digests || 0) + 1; return r; };
     window.__titles = []; addEventListener('DOMContentLoaded', () => { const v = document.getElementById('swd-view'); new MutationObserver(() => { const t = document.getElementById('swd-t'); if (t && !v.hidden) window.__titles.push(t.textContent); }).observe(v, { childList: true, subtree: true, attributes: true }); }); });
   await p.addInitScript(() => { window.__notes = []; window.__timers = []; const st = window.setTimeout; window.setTimeout = (f, d, ...a) => { const h = st(f, d, ...a); if (d === 20000) window.__timers.push(f); return h; }; });
-  await p.goto(`${BASE}/signals.html#swell`); await p.waitForTimeout(200); return { p, ctx, log };
+  await p.goto(`${BASE}/signals.html?design=full#swell`); await p.waitForTimeout(200); return { p, ctx, log };
 }
 const parentReady = p => p.waitForFunction(() => window.__signals.state === 'ready', null, { timeout: 30000 });
 const childSettled = p => p.waitForFunction(() => window.__sgSwellDirState && ['ready', 'failed', 'idle'].includes(window.__sgSwellDirState.state) && window.__sgSwellDirState.state !== 'loading', null, { timeout: 30000 });

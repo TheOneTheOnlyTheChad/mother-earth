@@ -46,7 +46,7 @@ async function page(opts = {}) {
     await p.route(/signals-seismic\.js(\?|$)/, r => r.fulfill({ contentType: 'application/javascript', body: jsServed }));
   }
   await p.addInitScript(HOLD);
-  await p.goto(BASE + '/signals.html'); await p.waitForTimeout(300);
+  await p.goto(BASE + '/signals.html?design=full'); await p.waitForTimeout(300);
   return { b, p, errs };
 }
 const settle = p => p.waitForFunction(() => window.__sgSeismicState && ['ready', 'visual-only', 'text-only', 'failed'].includes(window.__sgSeismicState.state), null, { timeout: 30000 });

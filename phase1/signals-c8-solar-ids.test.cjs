@@ -30,7 +30,7 @@ async function page(opts = {}) {
   p.on('pageerror', e => errs.push(e.message));
   await p.route(/fonts\.googleapis|fonts\.gstatic|workers\.dev|storage\.googleapis/, r => r.abort());
   let n = 0; if (opts.c8Fail) await p.route(/assets\/signals\/soundscape\/.*\.bin/, r => (++n === 1 ? r.fulfill({ status: 503, body: 'x' }) : r.continue()));
-  await p.goto(BASE + '/signals.html#sound'); await p.waitForTimeout(300); return { b, p, errs };
+  await p.goto(BASE + '/signals.html?design=full#sound'); await p.waitForTimeout(300); return { b, p, errs };
 }
 const openC8 = async p => { await p.click('#sd-v2'); await p.waitForFunction(() => window.__sgSoundscapeState && ['ready', 'failed'].includes(window.__sgSoundscapeState.state), null, { timeout: 30000 }).catch(() => {}); await p.waitForTimeout(300); };
 const openSolar = async p => { await p.click('#sx-open'); await p.waitForFunction(() => window.__sgSolarState && ['ready', 'failed'].includes(window.__sgSolarState.state), null, { timeout: 30000 }).catch(() => {}); await p.waitForTimeout(300); };

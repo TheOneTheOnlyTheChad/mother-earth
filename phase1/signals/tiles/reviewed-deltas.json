@@ -1,0 +1,302 @@
+{
+ "note": "Reviewed SIGNALS tiles lifecycle deltas (D-1, D-2, D-2 R1) against each module as released at base. See make_deltas.py.",
+ "base": "d5a9e2f74c6c878aeb0cf33ee468426ddb01deaa",
+ "files": {
+  "signals.js": [
+   [
+    "    S.state = 'idle'; S.why = ''; clearView(); openBtn.hidden = false; openBtn.disabled = false; openBtn.textContent = L0;\n    status.textContent = 'Loading stopped when you left the page. Nothing is shown; you can load it again.'; notify('cleared'); });\n\n",
+    "    S.state = 'idle'; S.why = ''; clearView(); openBtn.hidden = false; openBtn.disabled = false; openBtn.textContent = L0;\n    status.textContent = m; notify('cleared'); };\n  addEventListener('pagehide', () => stop('Loading stopped when you left the page. Nothing is shown; you can load it again.'));\n  window.__signalsLife = Object.freeze({ pause: () => stop('Stopped when you left this subject. Nothing was loaded; open it again to load.'), resume() {}, release: m => stop(m, true) });\n\n"
+   ],
+   [
+    "  // leaving during a load: retire it and return to a usable, truthful idle state (C4 parent repair)\n  addEventListener('pagehide', () => { if (S.state !== 'loading') return; S.token++; if (S.ctl) S.ctl.abort(); S.ctl = null; clearTimeout(S.tm);\n    S.state = 'idle'; S.why = ''; clearView(); openBtn.hidden = false; openBtn.disabled = false; openBtn.textContent = L0;\n",
+    "  // leaving during a load: retire it and return to a usable, truthful idle state (C4 parent repair)\n  // tiles host (D-2): stop (loading only) and release (any state) share the released pagehide steps; pagehide is unchanged\n  const stop = (m, any) => { if (S.state === 'idle' || (!any && S.state !== 'loading')) return; S.token++; if (S.ctl) S.ctl.abort(); S.ctl = null; clearTimeout(S.tm);\n    S.state = 'idle'; S.why = ''; clearView(); openBtn.hidden = false; openBtn.disabled = false; openBtn.textContent = L0;\n"
+   ]
+  ],
+  "signals-landsat.js": [
+   [
+    "  btn.hidden = false; btn.disabled = false; btn.textContent = 'Show the band comparison again';\n  status.textContent = 'Released when you left the page. Nothing is loaded; open it again to reload.'; emit(true);\n});\nwindow.__sgLandsat = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); } });\n})();\n",
+    "  btn.hidden = false; btn.disabled = false; btn.textContent = 'Show the band comparison again';\n  status.textContent = msg || 'Released when you left the page. Nothing is loaded; open it again to reload.'; emit(true);\n}\n// pause (subject hidden): a load in progress is cancelled to a usable Open (snapshot idle, so C7 waits); on a ready panel\n// only pending view pictures are cancelled; pictures, view, overlay and marked place stay; the snapshot does not change.\nfunction pause() {\n  S.paused = true;\n  if (S.state === 'loading') { retire(); clearView(); S.state = 'idle'; S.why = '';\n    btn.hidden = false; btn.disabled = false; btn.textContent = 'Show the band comparison (four files, about 254 KB)';\n    status.textContent = 'Stopped when you left this subject. Nothing was loaded; open it again to load.'; emit(); return; }\n  if (S.state === 'ready') for (const k of Object.keys(S.fly)) { const f = S.fly[k]; if (f && f.stop) f.stop(); }\n}\n// resume: a view whose picture was cancelled while hidden is requested again (a fresh 20 s deadline), never left loading\nfunction resume() {\n  S.paused = false;\n  if (S.state === 'ready' && S.bmp[S.view] === undefined && !S.fly[S.view]) show(S.view);\n}\naddEventListener('pagehide', () => releaseAll());\nwindow.__sgLandsat = Object.freeze({ open: t0 => { S.paused = false; open(typeof t0 === 'number' ? t0 : performance.now()); }, pause, resume, release: msg => releaseAll(msg) });\n})();\n"
+   ],
+   [
+    "}\naddEventListener('pagehide', () => {\n  if (S.state === 'idle') return;\n",
+    "}\n// Tiles-host lifecycle adapter (ported 17 Dec 2026 from the paused UW Stage 2.a proof; re-reviewed) (host calls only these; no synthetic lifecycle events). C7 follows the snapshot.\nfunction releaseAll(msg) {\n  if (S.state === 'idle') return;\n"
+   ],
+   [
+    "  get vwhy() { return S.vwhy; }, get ov() { return S.ov; }, get ovWhy() { return S.ovWhy; }, get un() { return S.un; }, get overlayOn() { return S.overlayOn; },\n  get sel() { return S.sel; }, get snapshot() { return S.snap; }, get mark() { return S.mark && S.mark.slice(); }, get gen() { return S.gen; }, get retries() { return S.retries; }, get bytes() { return Object.assign({}, S.bytes); } });\n\n",
+    "  get vwhy() { return S.vwhy; }, get ov() { return S.ov; }, get ovWhy() { return S.ovWhy; }, get un() { return S.un; }, get overlayOn() { return S.overlayOn; },\n  get sel() { return S.sel; }, get snapshot() { return S.snap; }, get mark() { return S.mark && S.mark.slice(); }, get gen() { return S.gen; }, get retries() { return S.retries; }, get bytes() { return Object.assign({}, S.bytes); },\n  get paused() { return S.paused; }, get flying() { return Object.keys(S.fly); } });\n\n"
+   ],
+   [
+    "const S = { state: 'idle', why: '', gen: 0, ctl: null, view: 'natural', vstate: 'idle', vwhy: '', ov: 'idle', ovWhy: '', un: 'idle', overlayOn: true,\n  sel: -1, P: null, bmp: {}, fly: {}, ctl2: null, ovCanvas: null, underBmp: null, mark: null, retries: 0, bytes: {}, on: false, snap: null };\nconst emit = (released = false) => { S.snap = Object.freeze({ gen: S.gen, state: S.state, view: S.view, vstate: S.vstate, sel: S.sel, released });\n",
+    "const S = { state: 'idle', why: '', gen: 0, ctl: null, view: 'natural', vstate: 'idle', vwhy: '', ov: 'idle', ovWhy: '', un: 'idle', overlayOn: true,\n  sel: -1, P: null, bmp: {}, fly: {}, ctl2: null, ovCanvas: null, underBmp: null, mark: null, retries: 0, bytes: {}, on: false, snap: null, paused: false };\nconst emit = (released = false) => { S.snap = Object.freeze({ gen: S.gen, state: S.state, view: S.view, vstate: S.vstate, sel: S.sel, released });\n"
+   ],
+   [
+    "'use strict';\nconst $ = id => document.getElementById(id);\n",
+    "'use strict';\nif (window.__sgLandsat) return;   // a second evaluation (a script re-requested after a cancel) adds nothing (tiles host)\nconst $ = id => document.getElementById(id);\n"
+   ]
+  ],
+  "signals-s2pair.js": [
+   [
+    "window.__sgS2pairState = Object.freeze({ get state() { return S.state; }, get view() { return S.view; }, get gen() { return S.gen; },\n  get pics() { return Object.keys(S.pics); }, get bytes() { return Object.assign({}, S.bytes); }, get retries() { return S.retries; } });\nwindow.__sgS2pair = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); } });\n})();\n",
+    "window.__sgS2pairState = Object.freeze({ get state() { return S.state; }, get view() { return S.view; }, get gen() { return S.gen; },\n  get pics() { return Object.keys(S.pics); }, get bytes() { return Object.assign({}, S.bytes); }, get retries() { return S.retries; },\n  get paused() { return !!S.paused; }, get want() { return S.want; }, get switching() { return !!S.sw; } });\nwindow.__sgS2pair = Object.freeze({ open: t0 => { S.paused = false; open(typeof t0 === 'number' ? t0 : performance.now()); }, pause, resume, release: msg => releaseAll(msg) });\n})();\n"
+   ],
+   [
+    "});\naddEventListener('pagehide', () => { if (S.state === 'idle') return; retire(); clear(); S.state = 'idle'; idle('Released when you left the page; open again to reload.'); });\nwindow.__sgS2pairState = Object.freeze({ get state() { return S.state; }, get view() { return S.view; }, get gen() { return S.gen; },\n",
+    "});\n// Tiles-host lifecycle adapter (ported 17 Dec 2026 from the paused UW Stage 2.a proof; re-reviewed) (host calls only these). Dependent on §1: the host pauses C7 before Landsat.\nfunction releaseAll(msg) { if (S.state === 'idle') return; retire(); clear(); S.state = 'idle'; idle(msg || 'Released when you left the page; open again to reload.'); }\n// pause: a load in progress is cancelled to a usable state; on a ready pair a pending view switch is cancelled and\n// the wanted view is kept, so resume fetches it again rather than leaving \"Loading…\" behind\nfunction pause() {\n  S.paused = true;\n  if (S.state === 'loading') { retire(); clear(); S.state = 'idle'; idle('Stopped when you left this subject. Nothing was loaded.'); return; }\n  if (S.state === 'ready' && S.sw) { S.sw.abort(); S.sw = null; }\n}\nfunction resume() { S.paused = false; if (S.state === 'ready' && S.want && S.want !== S.view && !S.sw) follow(S.want, performance.now()).catch(() => {}); }\naddEventListener('pagehide', () => releaseAll());\nwindow.__sgS2pairState = Object.freeze({ get state() { return S.state; }, get view() { return S.view; }, get gen() { return S.gen; },\n"
+   ]
+  ],
+  "signals-s1pair.js": [
+   [
+    "window.__sgS1pairState = Object.freeze({ get state() { return S.state; }, get view() { return S.view; }, get gen() { return S.gen; },\n  get pics() { return Object.keys(S.pics); }, get bytes() { return Object.assign({}, S.bytes); }, get retries() { return S.retries; } });\nwindow.__sgS1pair = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); }, pick: v => pick(v, performance.now()) });\n})();\n",
+    "window.__sgS1pairState = Object.freeze({ get state() { return S.state; }, get view() { return S.view; }, get gen() { return S.gen; },\n  get pics() { return Object.keys(S.pics); }, get bytes() { return Object.assign({}, S.bytes); }, get retries() { return S.retries; },\n  get paused() { return !!S.paused; }, get want() { return S.want; }, get switching() { return !!S.sw; } });\nwindow.__sgS1pair = Object.freeze({ open: t0 => { S.paused = false; open(typeof t0 === 'number' ? t0 : performance.now()); }, pick: v => pick(v, performance.now()),\n  pause, resume, release: msg => releaseAll(msg) });\n})();\n"
+   ],
+   [
+    "});\naddEventListener('pagehide', () => { if (S.state === 'idle') return; retire(); clear(); S.state = 'idle'; idle('Released when you left the page; open again to reload.'); });\nwindow.__sgS1pairState = Object.freeze({ get state() { return S.state; }, get view() { return S.view; }, get gen() { return S.gen; },\n",
+    "});\n// Tiles-host lifecycle adapter (new 17 Dec 2026, same contract as the ported Sentinel-2 adapter; host calls only these).\n// Dependent on §1: the host pauses radar before Landsat. release: everything back to a usable Open (pagehide and eviction).\nfunction releaseAll(msg) { if (S.state === 'idle') return; retire(); clear(); S.state = 'idle'; idle(msg || 'Released when you left the page; open again to reload.'); }\n// pause: a load in progress is cancelled to a usable state; on a ready pair a pending VV/VH switch is cancelled and the\n// wanted view is kept, so resume fetches it again (fresh deadline) rather than leaving \"Loading…\" behind; nothing else changes\nfunction pause() {\n  S.paused = true;\n  if (S.state === 'loading') { retire(); clear(); S.state = 'idle'; idle('Stopped when you left this subject. Nothing was loaded.'); return; }\n  if (S.state === 'ready' && S.sw) { S.sw.abort(); S.sw = null; labels(); }\n}\nfunction resume() { S.paused = false; if (S.state === 'ready' && S.want && S.want !== S.view && !S.sw) pick(S.want, performance.now()); }\naddEventListener('pagehide', () => releaseAll());\nwindow.__sgS1pairState = Object.freeze({ get state() { return S.state; }, get view() { return S.view; }, get gen() { return S.gen; },\n"
+   ],
+   [
+    "async function pick(v, t0) {\n  if (S.state !== 'ready' || !VW[v]) return;\n  if (S.sw) S.sw.abort(); S.sw = null; S.want = v; S.nw = ''; if (v === S.view) { labels(); return; }\n",
+    "async function pick(v, t0) {\n  if (S.state !== 'ready' || !VW[v] || S.paused) return;\n  if (S.sw) S.sw.abort(); S.sw = null; S.want = v; S.nw = ''; if (v === S.view) { labels(); return; }\n"
+   ]
+  ],
+  "signals-sound.js": [
+   [
+    "\nwindow.__sgSound = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); } });\n})();\n",
+    "\nwindow.__sgSound = Object.freeze({ open: t0 => { S.paused = false; open(typeof t0 === 'number' ? t0 : performance.now()); }, pause, resume, release: msg => releaseAll(msg) });\n})();\n"
+   ],
+   [
+    "  btn.hidden = false; btn.disabled = false; btn.textContent = 'Show the recording again';\n  status.textContent = 'Released when you left the page. Nothing is loaded or playing; open it again to reload.';\n});\nlet rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || !S.codes) return; rz = requestAnimationFrame(() => { rz = 0; if (S.codes) { try { drawAll(); } catch (e) { fail(S.gen, 'the observation could not be shown'); } } }); }).observe(view);\n\n",
+    "  btn.hidden = false; btn.disabled = false; btn.textContent = 'Show the recording again';\n  status.textContent = msg || 'Released when you left the page. Nothing is loaded or playing; open it again to reload.';\n}\n// pause (subject hidden): a load in progress is cancelled to a usable Open state; a loaded recording is kept with its\n// position and selection, audio paused, no animation, redraws deferred. Nothing restarts on resume; Play is the only start.\nfunction pause() {\n  S.paused = true; stopLoop();\n  if (S.state === 'loading') { retire(); clearView(); S.state = 'idle'; S.audio = 'none'; S.why = ''; S.dirty = false;\n    btn.hidden = false; btn.disabled = false; btn.textContent = 'Show the recording (3 files, about 0.54 MB)';\n    status.textContent = 'Stopped when you left this subject. Nothing was loaded; open it again to load.'; return; }\n  if (S.el && !S.el.paused) { S.el.pause(); if ($('sd-pmsg')) $('sd-pmsg').textContent = 'Paused because you left this subject. Press Play to continue.'; }\n}\nfunction resume() {\n  S.paused = false;\n  if (S.dirty && S.codes && view.clientWidth) { S.dirty = false; try { drawAll(); } catch (e) { fail(S.gen, 'the observation could not be shown'); } }\n  else if (S.codes) drawCursor();\n}\naddEventListener('pagehide', () => releaseAll());\n// zero-size (hidden subject) or paused: defer the redraw; it runs on resume or on the next real size\nlet rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || !S.codes) return; if (S.paused || !view.clientWidth) { S.dirty = true; return; }\n  rz = requestAnimationFrame(() => { rz = 0; if (!S.codes) return; if (S.paused || !view.clientWidth) { S.dirty = true; return; } S.dirty = false; try { drawAll(); } catch (e) { fail(S.gen, 'the observation could not be shown'); } }); }).observe(view);\n\n"
+   ],
+   [
+    "  if (S.state === 'idle') return;\n  retire(); clearView(); S.state = 'idle'; S.audio = 'none'; S.why = '';\n  btn.hidden = false; btn.disabled = false; btn.textContent = 'Show the recording again';\n",
+    "  if (S.state === 'idle') return;\n  retire(); clearView(); S.state = 'idle'; S.audio = 'none'; S.why = ''; S.dirty = false;\n  btn.hidden = false; btn.disabled = false; btn.textContent = 'Show the recording again';\n"
+   ],
+   [
+    "document.addEventListener('visibilitychange', () => { if (document.hidden && S.el && !S.el.paused) { S.el.pause(); if ($('sd-pmsg')) $('sd-pmsg').textContent = 'Paused because the page was hidden. Press Play to continue.'; } });\naddEventListener('pagehide', () => {   // leave nothing that looks ready: release everything, offer a working Open again\n  if (S.state === 'idle') return;\n",
+    "document.addEventListener('visibilitychange', () => { if (document.hidden && S.el && !S.el.paused) { S.el.pause(); if ($('sd-pmsg')) $('sd-pmsg').textContent = 'Paused because the page was hidden. Press Play to continue.'; } });\n// Tiles-host lifecycle adapter (ported 17 Dec 2026 from the paused UW Stage 2.a proof; re-reviewed) (host calls only these; no synthetic lifecycle events).\n// release: leave nothing that looks ready: release everything, offer a working Open again (pagehide and host eviction).\nfunction releaseAll(msg) {\n  if (S.state === 'idle') return;\n"
+   ],
+   [
+    "function play() {\n  if ((S.state !== 'ready' && S.state !== 'text-only') || !S.el) return;\n  const p = S.el.play(); $('sd-pmsg').textContent = 'Playing: original recording, original speed, recorded digital level.';\n",
+    "function play() {\n  if ((S.state !== 'ready' && S.state !== 'text-only') || !S.el || S.paused) return;\n  const p = S.el.play(); $('sd-pmsg').textContent = 'Playing: original recording, original speed, recorded digital level.';\n"
+   ],
+   [
+    "  get sel() { return Object.freeze({ ...S.sel }); }, get loopOn() { return S.loopOn; },\n  get urls() { return S.urls.length; }, get hasAudio() { return !!S.el; }, get mode() { return S.mode; } });\n\n",
+    "  get sel() { return Object.freeze({ ...S.sel }); }, get loopOn() { return S.loopOn; },\n  get urls() { return S.urls.length; }, get hasAudio() { return !!S.el; }, get mode() { return S.mode; },\n  get paused() { return S.paused; }, get dirty() { return S.dirty; }, get playing() { return !!(S.el && !S.el.paused); }, get position() { return S.el ? S.el.currentTime : 0; } });\n\n"
+   ],
+   [
+    "const S = { state: 'idle', why: '', audio: 'none', gen: 0, ctl: null, urls: [], el: null, codes: null, sel: { col: 416, row: ROWS - 1 - (79 - K0), nocell: '' },\n  raf: 0, loopOn: false, mode: '' };\nwindow.__sgSoundState = Object.freeze({ get state() { return S.state; }, get why() { return S.why; }, get audio() { return S.audio; }, get gen() { return S.gen; },\n",
+    "const S = { state: 'idle', why: '', audio: 'none', gen: 0, ctl: null, urls: [], el: null, codes: null, sel: { col: 416, row: ROWS - 1 - (79 - K0), nocell: '' },\n  raf: 0, loopOn: false, mode: '', paused: false, dirty: false };\nwindow.__sgSoundState = Object.freeze({ get state() { return S.state; }, get why() { return S.why; }, get audio() { return S.audio; }, get gen() { return S.gen; },\n"
+   ],
+   [
+    "'use strict';\nconst $ = id => document.getElementById(id);\n",
+    "'use strict';\nif (window.__sgSound) return;   // a second evaluation (a script re-requested after a cancel) adds nothing (tiles host)\nconst $ = id => document.getElementById(id);\n"
+   ]
+  ],
+  "signals-soundscape.js": [
+   [
+    "  if (document.hidden && S.state === 'loading') close('Stopped: the page was hidden. Nothing is drawn; open it again to load.');\n  else if (!document.hidden && S.state === 'ready' && S.dirty) { try { draw(); } catch (e) { fail(S.gen, 'a drawing step failed', 'draw'); } }\n});\n",
+    "  if (document.hidden && S.state === 'loading') close('Stopped: the page was hidden. Nothing is drawn; open it again to load.');\n  else if (!document.hidden && S.state === 'ready' && S.dirty && view.clientWidth) { S.dirty = false; try { draw(); } catch (e) { fail(S.gen, 'a drawing step failed', 'draw'); } }\n});\n"
+   ],
+   [
+    "}\nlet rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || S.state !== 'ready') return; rz = requestAnimationFrame(() => { rz = 0;\n  if (document.hidden) { S.dirty = true; return; } if (S.G) { try { draw(); } catch (e) { fail(S.gen, 'a drawing step failed', 'draw'); } } }); }).observe(view);\ndocument.addEventListener('visibilitychange', () => {\n",
+    "}\n// zero-size (a hidden subject in the tiles host): defer; the next real size redraws (tiles host)\nlet rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || S.state !== 'ready') return; if (!view.clientWidth) { S.dirty = true; return; } rz = requestAnimationFrame(() => { rz = 0;\n  if (!view.clientWidth) { S.dirty = true; return; } if (document.hidden) { S.dirty = true; return; } S.dirty = false; if (S.G) { try { draw(); } catch (e) { fail(S.gen, 'a drawing step failed', 'draw'); } } }); }).observe(view);\ndocument.addEventListener('visibilitychange', () => {\n"
+   ],
+   [
+    "'use strict';\nconst $ = id => document.getElementById(id);\n",
+    "'use strict';\nif (window.__sgSoundscape) return;   // a second evaluation (a script re-requested after a cancel) adds nothing (tiles host)\nconst $ = id => document.getElementById(id);\n"
+   ]
+  ],
+  "signals-gw.js": [
+   [
+    "\nwindow.__sgGw = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); } });\n})();\n",
+    "\nwindow.__sgGw = Object.freeze({ open: t0 => { S.paused = false; open(typeof t0 === 'number' ? t0 : performance.now()); }, pause, resume, release: msg => releaseAll(msg) });\n})();\n"
+   ],
+   [
+    "  btn.hidden = false; btn.disabled = false; btn.textContent = LABEL;\n  status.textContent = 'Released when you left the page. Nothing is loaded or playing; open it again to reload.';\n});\nlet rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || S.state !== 'ready') return; rz = requestAnimationFrame(() => { rz = 0; if (S.V) { try { draw(); } catch (e) { fail(S.gen, 'the chart could not be drawn', 'draw'); } } }); }).observe(view);\n\n",
+    "  btn.hidden = false; btn.disabled = false; btn.textContent = LABEL;\n  status.textContent = msg || 'Released when you left the page. Nothing is loaded or playing; open it again to reload.';\n}\n// pause (subject hidden): a main load in progress is cancelled to a usable Open; on a ready chart the pending clip job\n// is cancelled (its late canplay can no longer start sound: live() fails and start() refuses while paused), playing clips\n// pause in place, pending spectrogram pictures are cancelled to a retryable state, redraws are deferred.\nfunction pause() {\n  S.paused = true;\n  if (S.state === 'loading') { retire(); clearView(); S.state = 'idle'; S.why = ''; S.kind = ''; S.dirty = false;\n    btn.hidden = false; btn.disabled = false; btn.textContent = LABEL;\n    status.textContent = 'Stopped when you left this subject. Nothing was loaded; open it again to load.'; return; }\n  if (S.state !== 'ready') return;\n  if (S.job) { cancelJob(); note(`Stopped loading the sound when you left this subject. Press Play to load it.`); }\n  for (const k in S.el) if (!S.el[k].paused) { S.el[k].pause(); note('Paused because you left this subject. Press Play to continue.'); }\n  let g = false; for (const d in S.gc) { clearTimeout(S.gc[d].tm); S.gc[d].ctl.abort(); delete S.gc[d]; S.gs[d] = 'failed:cancelled'; g = true; }\n  if (g) { try { drawSpec(); } catch (e) { /* the retry stays offered */ } }\n}\nfunction resume() {\n  S.paused = false;\n  if (S.dirty && S.V && view.clientWidth) { S.dirty = false; try { draw(); } catch (e) { fail(S.gen, 'the chart could not be drawn', 'draw'); } }\n}\naddEventListener('pagehide', () => releaseAll());\n// zero-size (hidden subject) or paused: defer the redraw; it runs on resume or on the next real size\nlet rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || S.state !== 'ready') return; if (S.paused || !view.clientWidth) { S.dirty = true; return; }\n  rz = requestAnimationFrame(() => { rz = 0; if (!S.V) return; if (S.paused || !view.clientWidth) { S.dirty = true; return; } S.dirty = false; try { draw(); } catch (e) { fail(S.gen, 'the chart could not be drawn', 'draw'); } }); }).observe(view);\n\n"
+   ],
+   [
+    "  if (S.state === 'idle') return;\n  retire(); clearView(); S.state = 'idle'; S.why = ''; S.kind = '';\n  btn.hidden = false; btn.disabled = false; btn.textContent = LABEL;\n",
+    "  if (S.state === 'idle') return;\n  retire(); clearView(); S.state = 'idle'; S.why = ''; S.kind = ''; S.dirty = false;\n  btn.hidden = false; btn.disabled = false; btn.textContent = LABEL;\n"
+   ],
+   [
+    "  for (const k in S.el) if (!S.el[k].paused) { S.el[k].pause(); note('Paused because the page was hidden. Press Play to continue.'); } });\naddEventListener('pagehide', () => {   // leave nothing that looks ready: release everything, offer a working Open again\n  if (S.state === 'idle') return;\n",
+    "  for (const k in S.el) if (!S.el[k].paused) { S.el[k].pause(); note('Paused because the page was hidden. Press Play to continue.'); } });\n// Tiles-host lifecycle adapter (ported 17 Dec 2026 from the paused UW Stage 2.a proof; re-reviewed) (host calls only these; no synthetic lifecycle events).\n// release: leave nothing that looks ready: release everything, offer a working Open again (pagehide and host eviction).\nfunction releaseAll(msg) {\n  if (S.state === 'idle') return;\n"
+   ],
+   [
+    "function play() {\n  if (S.state !== 'ready') return; const k = S.clip;\n  if (S.el[k]) return start(k);\n",
+    "function play() {\n  if (S.state !== 'ready' || S.paused) return; const k = S.clip;\n  if (S.el[k]) return start(k);\n"
+   ],
+   [
+    "document.addEventListener('play', ev => { for (const k in S.el) { const a = S.el[k]; if (ev.target !== a && !a.paused) { a.pause(); note('Paused because another recording started.'); } } }, true);\nfunction start(k) { const a = S.el[k]; if (document.hidden) return note('Loaded. Press Play to listen.'); pauseOthers(a); a.volume = +$('gw-vol').value; a.currentTime = 0; $('gw-stop').disabled = false;\n  const p = a.play(); note(`Playing: ${CLIP[k][2]} (${CLIP[k][3]}).`); if (p && p.catch) p.catch(e => note(`Loaded. The browser needs another press (${e && e.name || 'blocked'}): press Play again.`)); }\n",
+    "document.addEventListener('play', ev => { for (const k in S.el) { const a = S.el[k]; if (ev.target !== a && !a.paused) { a.pause(); note('Paused because another recording started.'); } } }, true);\nfunction start(k) { const a = S.el[k]; if (S.paused) return note('Loaded. Press Play to listen.'); if (document.hidden) return note('Loaded. Press Play to listen.'); pauseOthers(a); a.volume = +$('gw-vol').value; a.currentTime = 0; $('gw-stop').disabled = false;\n  const p = a.play(); note(`Playing: ${CLIP[k][2]} (${CLIP[k][3]}).`); if (p && p.catch) p.catch(e => note(`Loaded. The browser needs another press (${e && e.name || 'blocked'}): press Play again.`)); }\n"
+   ],
+   [
+    "  if (st !== 'ready') { const k = st.split(':')[1], term = k === 'integrity' || k === 'decode';\n    m.textContent = st === 'loading' ? 'Loading the spectrogram…' : `Spectrogram unavailable (${k === 'integrity' ? 'the file does not match its fingerprint' : k === 'decode' ? 'the picture could not be read' : k === 'timeout' ? 'it took longer than 15 seconds' : k === 'draw' ? 'drawing failed' : 'it could not be fetched'}).`\n      + (term ? ' The same file would fail again; the chart and tables are unaffected.' : ' The chart and tables are unaffected.');\n",
+    "  if (st !== 'ready') { const k = st.split(':')[1], term = k === 'integrity' || k === 'decode';\n    m.textContent = st === 'loading' ? 'Loading the spectrogram…' : `Spectrogram unavailable (${k === 'integrity' ? 'the file does not match its fingerprint' : k === 'decode' ? 'the picture could not be read' : k === 'timeout' ? 'it took longer than 15 seconds' : k === 'draw' ? 'drawing failed' : k === 'cancelled' ? 'loading stopped when you left this subject' : 'it could not be fetched'}).`\n      + (term ? ' The same file would fail again; the chart and tables are unaffected.' : ' The chart and tables are unaffected.');\n"
+   ],
+   [
+    "  get sel() { return S.sel; }, get view() { return S.view; }, get model() { return S.model; }, get align() { return S.align; }, get spec() { return S.spec; },\n  get grids() { return { ...S.gs }; }, get clips() { return { ...S.cs }; }, get urls() { return S.urls.length; }, get job() { return !!S.job; } });\nconst btn = $('gw-open'), status = $('gw-status'), view = $('gw-view'), LABEL = btn.textContent;\n",
+    "  get sel() { return S.sel; }, get view() { return S.view; }, get model() { return S.model; }, get align() { return S.align; }, get spec() { return S.spec; },\n  get grids() { return { ...S.gs }; }, get clips() { return { ...S.cs }; }, get urls() { return S.urls.length; }, get job() { return !!S.job; },\n  get paused() { return S.paused; }, get dirty() { return S.dirty; }, get playing() { return Object.values(S.el).some(a => !a.paused); } });\nconst btn = $('gw-open'), status = $('gw-status'), view = $('gw-view'), LABEL = btn.textContent;\n"
+   ],
+   [
+    "const S = { state: 'idle', why: '', kind: '', gen: 0, ctl: null, V: null, sel: 0, view: 'strain_filtered', model: false, align: false, spec: 'H1',\n  gs: { H1: 'none', L1: 'none' }, gc: {}, codes: {}, clip: 'H1_orig', el: {}, cs: {}, job: null, urls: [] };\nwindow.__sgGwState = Object.freeze({ get state() { return S.state; }, get why() { return S.why; }, get kind() { return S.kind; }, get gen() { return S.gen; },\n",
+    "const S = { state: 'idle', why: '', kind: '', gen: 0, ctl: null, V: null, sel: 0, view: 'strain_filtered', model: false, align: false, spec: 'H1',\n  gs: { H1: 'none', L1: 'none' }, gc: {}, codes: {}, clip: 'H1_orig', el: {}, cs: {}, job: null, urls: [], paused: false, dirty: false };\nwindow.__sgGwState = Object.freeze({ get state() { return S.state; }, get why() { return S.why; }, get kind() { return S.kind; }, get gen() { return S.gen; },\n"
+   ],
+   [
+    "'use strict';\nconst $ = id => document.getElementById(id);\n",
+    "'use strict';\nif (window.__sgGw) return;   // a second evaluation (a script re-requested after a cancel) adds nothing (tiles host)\nconst $ = id => document.getElementById(id);\n"
+   ]
+  ],
+  "signals-spectral.js": [
+   [
+    "\nwindow.__sgSpectral = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); } });\n})();\n",
+    "\nwindow.__sgSpectral = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); }, pause: () => { if (S.state === 'loading') rel('Stopped when you left this subject. Nothing was loaded; open it again to load.'); }, resume() {}, release: m => rel(m) });\n})();\n"
+   ],
+   [
+    "  btn.hidden = false; btn.disabled = false; btn.textContent = LABEL;\n  status.textContent = 'Released when you left the page. Nothing is loaded; open it again to reload.';\n});\nlet rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || S.state !== 'ready') return; rz = requestAnimationFrame(() => { rz = 0; if (S.D) redraw(); }); }).observe(view);\n",
+    "  btn.hidden = false; btn.disabled = false; btn.textContent = LABEL;\n  status.textContent = m || 'Released when you left the page. Nothing is loaded; open it again to reload.';\n};\naddEventListener('pagehide', () => rel());\nlet rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || S.state !== 'ready') return; rz = requestAnimationFrame(() => { rz = 0; if (S.D) redraw(); }); }).observe(view);\n"
+   ],
+   [
+    "}\naddEventListener('pagehide', () => {   // leave nothing that looks ready: release everything, offer a working Open again\n  if (S.state === 'idle') return;\n",
+    "}\n// tiles host (D-2): the same release, with the host's message; pagehide unchanged\nconst rel = m => {   // leave nothing that looks ready: release everything, offer a working Open again\n  if (S.state === 'idle') return;\n"
+   ]
+  ],
+  "signals-animals.js": [
+   [
+    "\nwindow.__sgAnimals = Object.freeze({ open: (rec, t0) => { open(rec, typeof t0 === 'number' ? t0 : performance.now()); } });\n})();\n",
+    "\nwindow.__sgAnimals = Object.freeze({ open: (rec, t0) => { open(rec, typeof t0 === 'number' ? t0 : performance.now()); }, pause: () => { if (S.state === 'loading') rel('Stopped when you left this subject. Nothing was loaded; open it again to load.'); const a = cur(); if (a && !a.paused) { a.pause(); if ($('sa-pmsg')) $('sa-pmsg').textContent = 'Paused because you left this subject. Press Play to continue.'; } }, resume() {}, release: m => rel(m) });\n})();\n"
+   ],
+   [
+    "  retire(); clearView(); S.state = 'idle'; S.audio = 'none'; S.why = ''; S.rec = null; setPicks(null, false);\n  status.textContent = 'Released when you left the page. Nothing is loaded or playing; choose a recording to load it again.';\n});\nlet rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || !S.codes) return; rz = requestAnimationFrame(() => { rz = 0; if (S.codes) { try { drawAll(); } catch (e) { fail(S.gen, 'the observation could not be shown'); } } }); }).observe(view);\n\n",
+    "  retire(); clearView(); S.state = 'idle'; S.audio = 'none'; S.why = ''; S.rec = null; setPicks(null, false);\n  status.textContent = m || 'Released when you left the page. Nothing is loaded or playing; choose a recording to load it again.';\n};\naddEventListener('pagehide', () => rel());\nlet rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || !S.codes) return; rz = requestAnimationFrame(() => { rz = 0; if (S.codes && view.clientWidth) { try { drawAll(); } catch (e) { fail(S.gen, 'the observation could not be shown'); } } }); }).observe(view);\n\n"
+   ],
+   [
+    "document.addEventListener('visibilitychange', () => { const a = cur(); if (document.hidden && a && !a.paused) { a.pause(); if ($('sa-pmsg')) $('sa-pmsg').textContent = 'Paused because the page was hidden. Press Play to continue.'; } });\naddEventListener('pagehide', () => {\n  if (S.state === 'idle') return;\n",
+    "document.addEventListener('visibilitychange', () => { const a = cur(); if (document.hidden && a && !a.paused) { a.pause(); if ($('sa-pmsg')) $('sa-pmsg').textContent = 'Paused because the page was hidden. Press Play to continue.'; } });\n// tiles host (D-2): the same release, with the host's message; pagehide unchanged\nconst rel = m => {\n  if (S.state === 'idle') return;\n"
+   ]
+  ],
+  "signals-seismic.js": [
+   [
+    "\nwindow.__sgSeismic = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); } });\n})();\n",
+    "\nwindow.__sgSeismic = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); }, pause: () => { if (S.state === 'loading') rel('Stopped when you left this subject. Nothing was loaded; open it again to load.'); for (const a of [S.el, S.elx]) if (a && !a.paused) { a.pause(); if ($('ss-pmsg')) $('ss-pmsg').textContent = 'Paused because you left this subject. Press Play to continue.'; } }, resume() {}, release: m => rel(m) });\n})();\n"
+   ],
+   [
+    "  btn.hidden = false; btn.disabled = false; btn.textContent = 'Show the earthquake recording again';\n  status.textContent = 'Released when you left the page. Nothing is loaded or playing; open it again to reload.';\n});\nlet rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || !S.codes) return; rz = requestAnimationFrame(() => { rz = 0; if (S.codes) { try { drawAll(); } catch (e) { fail(S.gen, 'the observation could not be shown'); } } }); }).observe(view);\n\n",
+    "  btn.hidden = false; btn.disabled = false; btn.textContent = 'Show the earthquake recording again';\n  status.textContent = m || 'Released when you left the page. Nothing is loaded or playing; open it again to reload.';\n};\naddEventListener('pagehide', () => rel());\nlet rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || !S.codes) return; rz = requestAnimationFrame(() => { rz = 0; if (S.codes && view.clientWidth) { try { drawAll(); } catch (e) { fail(S.gen, 'the observation could not be shown'); } } }); }).observe(view);\n\n"
+   ],
+   [
+    "document.addEventListener('visibilitychange', () => { if (!document.hidden) return; for (const a of [S.el, S.elx]) if (a && !a.paused) { a.pause(); if ($('ss-pmsg')) $('ss-pmsg').textContent = 'Paused because the page was hidden. Press Play to continue.'; } });\naddEventListener('pagehide', () => {   // leave nothing that looks ready: release everything, offer a working Open again\n  if (S.state === 'idle') return;\n",
+    "document.addEventListener('visibilitychange', () => { if (!document.hidden) return; for (const a of [S.el, S.elx]) if (a && !a.paused) { a.pause(); if ($('ss-pmsg')) $('ss-pmsg').textContent = 'Paused because the page was hidden. Press Play to continue.'; } });\n// tiles host (D-2): the same release, with the host's message; pagehide unchanged\nconst rel = m => {   // leave nothing that looks ready: release everything, offer a working Open again\n  if (S.state === 'idle') return;\n"
+   ]
+  ],
+  "signals-seismic-compare.js": [
+   [
+    "addEventListener('resize', () => { if (S.state === 'ready') draw(); });\nEXPORT('__sgSeismicCompare', Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); }, close: () => close() }));\n})();\n",
+    "addEventListener('resize', () => { if (S.state === 'ready') draw(); });\nEXPORT('__sgSeismicCompare', Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); }, close: m => close(m) }));\n})();\n"
+   ]
+  ],
+  "signals-seismic-modes.js": [
+   [
+    "addEventListener('resize', () => { if (S.state === 'ready') draw(); });\nEX('__sgSeismicModes', Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); }, close: () => close() }));\n})();\n",
+    "addEventListener('resize', () => { if (S.state === 'ready') draw(); });\nEX('__sgSeismicModes', Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); }, close: m => close(m) }));\n})();\n"
+   ]
+  ],
+  "signals-infrasound.js": [
+   [
+    "\nwindow.__sgInfrasound = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); } });\n})();\n",
+    "\nwindow.__sgInfrasound = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); }, pause: () => { if (S.state === 'loading') rel('Stopped when you left this subject. Nothing was loaded; open it again to load.'); }, resume() {}, release: m => rel(m) });\n})();\n"
+   ],
+   [
+    "  btn.hidden = false; btn.disabled = false; btn.textContent = LABEL;\n  status.textContent = 'Released when you left the page. Nothing is loaded; open it again to reload.';\n});\nlet rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || S.state !== 'ready') return; rz = requestAnimationFrame(() => { rz = 0; if (S.D) { try { draw(); } catch (e) { fail(S.gen, 'the chart could not be drawn', 'draw'); } } }); }).observe(view);\n",
+    "  btn.hidden = false; btn.disabled = false; btn.textContent = LABEL;\n  status.textContent = m || 'Released when you left the page. Nothing is loaded; open it again to reload.';\n};\naddEventListener('pagehide', () => rel());\nlet rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || S.state !== 'ready') return; rz = requestAnimationFrame(() => { rz = 0; if (S.D) { try { draw(); } catch (e) { fail(S.gen, 'the chart could not be drawn', 'draw'); } } }); }).observe(view);\n"
+   ],
+   [
+    "}\naddEventListener('pagehide', () => {   // leave nothing that looks ready: release everything, offer a working Open again\n  if (S.state === 'idle') return;\n",
+    "}\n// tiles host (D-2): the same release, with the host's message; pagehide unchanged\nconst rel = m => {   // leave nothing that looks ready: release everything, offer a working Open again\n  if (S.state === 'idle') return;\n"
+   ]
+  ],
+  "signals-schumann.js": [
+   [
+    "\nwindow.__sgSchumann = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); } });\n})();\n",
+    "\nwindow.__sgSchumann = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); }, pause: () => { if (S.state === 'loading') rel('Stopped when you left this subject. Nothing was loaded; open it again to load.'); }, resume() {}, release: m => rel(m) });\n})();\n"
+   ],
+   [
+    "  btn.hidden = false; btn.disabled = false; btn.textContent = LABEL;\n  status.textContent = 'Released when you left the page. Nothing is loaded; open it again to reload.';\n});\nlet rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || S.state !== 'ready') return; rz = requestAnimationFrame(() => { rz = 0; if (S.D) { try { draw(); } catch (e) { fail(S.gen, 'the chart could not be drawn', 'draw'); } } }); }).observe(view);\n",
+    "  btn.hidden = false; btn.disabled = false; btn.textContent = LABEL;\n  status.textContent = m || 'Released when you left the page. Nothing is loaded; open it again to reload.';\n};\naddEventListener('pagehide', () => rel());\nlet rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || S.state !== 'ready') return; rz = requestAnimationFrame(() => { rz = 0; if (S.D) { try { draw(); } catch (e) { fail(S.gen, 'the chart could not be drawn', 'draw'); } } }); }).observe(view);\n"
+   ],
+   [
+    "}\naddEventListener('pagehide', () => {   // leave nothing that looks ready: release everything, offer a working Open again\n  if (S.state === 'idle') return;\n",
+    "}\n// tiles host (D-2): the same release, with the host's message; pagehide unchanged\nconst rel = m => {   // leave nothing that looks ready: release everything, offer a working Open again\n  if (S.state === 'idle') return;\n"
+   ]
+  ],
+  "signals-magnetic.js": [
+   [
+    "\nwindow.__sgMagnetic = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); } });\n})();\n",
+    "\nwindow.__sgMagnetic = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); }, pause: () => { if (S.state === 'loading') rel('Stopped when you left this subject. Nothing was loaded; open it again to load.'); }, resume() {}, release: m => rel(m) });\n})();\n"
+   ],
+   [
+    "  btn.hidden = false; btn.disabled = false; btn.textContent = LABEL;\n  status.textContent = 'Released when you left the page. Nothing is loaded; open it again to reload.';\n});\nlet rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || S.state !== 'ready') return; rz = requestAnimationFrame(() => { rz = 0; if (S.V) { try { draw(); } catch (e) { fail(S.gen, 'the chart could not be drawn', 'draw'); } } }); }).observe(view);\n",
+    "  btn.hidden = false; btn.disabled = false; btn.textContent = LABEL;\n  status.textContent = m || 'Released when you left the page. Nothing is loaded; open it again to reload.';\n};\naddEventListener('pagehide', () => rel());\nlet rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || S.state !== 'ready') return; rz = requestAnimationFrame(() => { rz = 0; if (S.V) { try { draw(); } catch (e) { fail(S.gen, 'the chart could not be drawn', 'draw'); } } }); }).observe(view);\n"
+   ],
+   [
+    "}\naddEventListener('pagehide', () => {   // leave nothing that looks ready: release everything, offer a working Open again\n  if (S.state === 'idle') return;\n",
+    "}\n// tiles host (D-2): the same release, with the host's message; pagehide unchanged\nconst rel = m => {   // leave nothing that looks ready: release everything, offer a working Open again\n  if (S.state === 'idle') return;\n"
+   ]
+  ],
+  "signals-iono.js": [
+   [
+    "  retire(); clearView(); S.state = 'idle'; btn.hidden = false; btn.disabled = false; btn.textContent = 'Show the ionogram';\n  st.textContent = 'Closed when you left. Nothing is shown; open it again to load.';\n});\nwindow.__sgIono = Object.freeze({ open });\n})();\n",
+    "  retire(); clearView(); S.state = 'idle'; btn.hidden = false; btn.disabled = false; btn.textContent = 'Show the ionogram';\n  st.textContent = m || 'Closed when you left. Nothing is shown; open it again to load.';\n};\naddEventListener('pagehide', () => rel());\nwindow.__sgIono = Object.freeze({ open, pause: () => { if (S.state === 'loading') rel('Stopped when you left this subject. Nothing was loaded; open it again to load.'); }, resume() {}, release: m => rel(m) });\n})();\n"
+   ],
+   [
+    "}\naddEventListener('pagehide', () => {\n  if (S.state === 'idle') return;\n",
+    "}\n// tiles host (D-2): the same release, with the host's message; pagehide unchanged\nconst rel = m => {\n  if (S.state === 'idle') return;\n"
+   ]
+  ],
+  "signals-solar.js": [
+   [
+    "\nwindow.__sgSolar = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); } });\n})();\n",
+    "\nwindow.__sgSolar = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); }, pause: () => { if (S.state === 'loading') rel('Stopped when you left this subject. Nothing was loaded; open it again to load.'); }, resume() {}, release: m => rel(m) });\n})();\n"
+   ],
+   [
+    "  btn.hidden = false; btn.disabled = false; btn.textContent = 'Show the X-ray record again';\n  status.textContent = 'Released when you left the page. Nothing is loaded; open it again to reload.';\n});\nlet rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || !S.D) return; rz = requestAnimationFrame(() => { rz = 0; if (S.D) { try { draw(); } catch (e) { fail(S.gen, 'the observation could not be shown'); } } }); }).observe(view);\n",
+    "  btn.hidden = false; btn.disabled = false; btn.textContent = 'Show the X-ray record again';\n  status.textContent = m || 'Released when you left the page. Nothing is loaded; open it again to reload.';\n};\naddEventListener('pagehide', () => rel());\nlet rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || !S.D) return; rz = requestAnimationFrame(() => { rz = 0; if (S.D) { try { draw(); } catch (e) { fail(S.gen, 'the observation could not be shown'); } } }); }).observe(view);\n"
+   ],
+   [
+    "}\naddEventListener('pagehide', () => {   // leave nothing that looks ready: release everything, offer a working Open again\n  if (S.state === 'idle') return;\n",
+    "}\n// tiles host (D-2): the same release, with the host's message; pagehide unchanged\nconst rel = m => {   // leave nothing that looks ready: release everything, offer a working Open again\n  if (S.state === 'idle') return;\n"
+   ]
+  ],
+  "signals-radioastro.js": [
+   [
+    "\nwindow.__sgRadioAstro = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); } });\n})();\n",
+    "\nwindow.__sgRadioAstro = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); }, pause: () => { if (S.state === 'loading') release('Stopped when you left this subject. Nothing was loaded; open it again to load.'); }, resume() {}, release: m => release(m || 'Released. Nothing is loaded; open it again to reload.') });\n})();\n"
+   ]
+  ],
+  "signals-radio.js": [
+   [
+    "\nwindow.__sgRadio = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); } });\n})();\n",
+    "\nwindow.__sgRadio = Object.freeze({ get state() { return S.state; }, open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); }, pause: () => { if (S.state === 'loading' || S.state === 'building') rel('Stopped when you left this subject. Nothing was loaded; open it again to load.'); }, resume() {}, release: m => rel(m) });\n})();\n"
+   ],
+   [
+    "  btn.hidden = false; btn.disabled = false; btn.textContent = LABEL;\n  status.textContent = 'Cleared when you left the page; open it again to show the diagrams.';\n});\n\n",
+    "  btn.hidden = false; btn.disabled = false; btn.textContent = LABEL;\n  status.textContent = m || 'Cleared when you left the page; open it again to show the diagrams.';\n};\naddEventListener('pagehide', () => rel());\n\n"
+   ],
+   [
+    "}\naddEventListener('pagehide', () => {\n  if (S.state === 'idle') return;\n",
+    "}\n// tiles host (D-2): the same release, with the host's message; pagehide unchanged\nconst rel = m => {\n  if (S.state === 'idle') return;\n"
+   ]
+  ],
+  "signals-bandplan.js": [
+   [
+    "  btn.hidden = false; btn.disabled = false; btn.textContent = LABEL;\n  status.textContent = 'Cleared when you left the page; open it again to show the chart.';\n});\nwindow.__sgBandPlan = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); } });\n})();\n",
+    "  btn.hidden = false; btn.disabled = false; btn.textContent = LABEL;\n  status.textContent = m || 'Cleared when you left the page; open it again to show the chart.';\n};\naddEventListener('pagehide', () => rel());\nwindow.__sgBandPlan = Object.freeze({ get state() { return S.state; }, open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); }, pause: () => { if (S.state === 'loading' || S.state === 'building') rel('Stopped when you left this subject. Nothing was loaded; open it again to load.'); }, resume() {}, release: m => rel(m) });\n})();\n"
+   ],
+   [
+    "}\naddEventListener('pagehide', () => {\n  if (S.state === 'idle') return;\n",
+    "}\n// tiles host (D-2): the same release, with the host's message; pagehide unchanged\nconst rel = m => {\n  if (S.state === 'idle') return;\n"
+   ]
+  ]
+ }
+}

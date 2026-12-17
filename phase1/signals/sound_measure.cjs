@@ -5,7 +5,7 @@ const BASE = process.argv[2] || 'http://127.0.0.1:8899';
 (async () => { const b = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] }); const out = { browser: 'chromium ' + b.version() };
   for (const w of [1280, 390]) { const p = await b.newPage({ viewport: { width: w, height: 900 } }); await p.route(/fonts\.g/, r => r.abort());
     const reqs = []; p.on('response', async r => { const u = r.url(); if (!u.startsWith(BASE)) return; let n = 0; try { n = (await r.body()).length; } catch (e) { n = -1; } reqs.push([u.replace(BASE + '/', ''), r.status(), n, r.headers()['content-encoding'] || '']); });
-    await p.goto(`${BASE}/signals.html`); await p.waitForLoadState('networkidle'); const initial = reqs.slice();
+    await p.goto(`${BASE}/signals.html?design=full`); await p.waitForLoadState('networkidle'); const initial = reqs.slice();
     const t0 = Date.now(); await p.click('#sd-open'); await p.waitForFunction(() => window.__sgSoundState && window.__sgSoundState.state === 'ready'); const tReady = Date.now() - t0;
     const opt = reqs.slice(initial.length);
     // one redraw, timed in the page (draw = grid pooling + axes + selection + cursor)

@@ -101,7 +101,7 @@ async function page(b, opts = {}) {
     URL.createObjectURL = x => { window.__urls.made++; return c(x); }; URL.revokeObjectURL = u => { window.__urls.revoked++; return v(u); };
     const pn = performance.now.bind(performance); window.__skew = 0; performance.now = () => pn() + window.__skew; });
   if (opts.init) await p.addInitScript(opts.init);
-  await p.goto(`${BASE}/signals.html`); return { p, ctx, log };
+  await p.goto(`${BASE}/signals.html?design=full`); return { p, ctx, log };
 }
 const settle = (p, ms = 30000) => p.waitForFunction(() => (window.__sgAnimalsState && !['loading', 'idle'].includes(window.__sgAnimalsState.state)) || /Couldn’t load the animal-calls panel/.test(document.getElementById('sa-status').textContent), null, { timeout: ms }).catch(() => 'timeout');
 const st = p => p.evaluate(() => { const S = window.__sgAnimalsState, v = document.getElementById('sa-view');
@@ -352,7 +352,7 @@ const repin = (js, k, field, from, to) => modJS(js, [[`"${field}":"${from}"`, `"
   // 19. budgets (preview measurements; the RC fixes the final numbers)
   { const mod = Buffer.byteLength(jsServed);
     const per = { A: 0, B: 0, C: 0, D: 0 }; for (const k of 'ABCD') per[k] = SRC.recordings[k].audio.bytes + SRC.recordings[k].grid.bytes;
-    ok('19a module within the preview budget (≤ 55,000 B; assessment estimate was 30,000 B)', mod <= 55000, mod);
+    ok('19a module within 55,500 B (Chad\'s accepted cap, 17 Dec 2026, SIGNALS tiles; was 55,000 B; assessment estimate 30,000 B)', mod <= 55500, mod);
     // 19b is a historical gate (9 Dec 2026): §5's static growth is measured on its reviewed pair, candidate 302a370 against base aae04b0,
     // from Git objects in phase1/signals/historical-gates.cjs (same ≤ 3,500 B test; HIST_FAULT controls; missing history fails).
     // Measured as "working tree against origin/main" it stopped being §5's growth once §5 merged. 19a and 19c examine the current files.

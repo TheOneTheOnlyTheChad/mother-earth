@@ -96,7 +96,7 @@ async function page(b, opts = {}) {
     const pn = performance.now.bind(performance); window.__skew = 0; performance.now = () => pn() + window.__skew;
     window.__ps = []; addEventListener('pageshow', e => window.__ps.push(e.persisted)); });
   if (opts.init) await p.addInitScript(opts.init);
-  await p.goto(`${BASE}/signals.html`); return { p, ctx, log };
+  await p.goto(`${BASE}/signals.html?design=full`); return { p, ctx, log };
 }
 const settle = (p, ms = 30000) => p.waitForFunction(() => window.__sgSoundState && !['loading', 'idle'].includes(window.__sgSoundState.state), null, { timeout: ms }).catch(() => 'timeout');
 const st = p => p.evaluate(() => ({ st: window.__sgSoundState && window.__sgSoundState.state, why: window.__sgSoundState && window.__sgSoundState.why, audio: window.__sgSoundState && window.__sgSoundState.audio,

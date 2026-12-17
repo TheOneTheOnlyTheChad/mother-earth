@@ -52,7 +52,7 @@ async function page(b, opts = {}) {
   // record whether the load button was ever hidden (it is hidden only on a committed success): a failure must never pass through "ready"
   await p.addInitScript(() => { window.__btnHiddenSeen = false; addEventListener('DOMContentLoaded', () => { const bt = document.getElementById('sw-open');
     new MutationObserver(() => { if (bt.hidden) window.__btnHiddenSeen = true; }).observe(bt, { attributes: true, attributeFilter: ['hidden'] }); }); });
-  await p.goto(`${BASE}/signals.html`); return { p, ctx, log };
+  await p.goto(`${BASE}/signals.html?design=full`); return { p, ctx, log };
 }
 const ready = p => p.waitForFunction(() => window.__signals && window.__signals.state !== 'loading' && window.__signals.state !== 'idle', null, { timeout: 30000 });
 const pix = (p, i, f) => p.evaluate(([i, f]) => { const cv = document.getElementById('sw-canvas'), cx = cv.getContext('2d'), S = window.__signals, n = S.data.nslots, w = cv.width, h = cv.height;

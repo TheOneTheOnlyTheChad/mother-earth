@@ -23,7 +23,7 @@ const BREAKS = {
   'skip-missing': ['signals-tiles.js', [["el('a', { href: '#st-choose', id: 'st-skip-choose', text: 'Choose a signal' })", "el('span', { id: 'st-skip-choose', text: '' })"]]],
   'status-static': ['signals-tiles.js', [["function statusText(k) {", "function statusText(k) { return k ? 'Ready' : '';"]]],
   'no-busy-guard': ['signals-tiles.js', [["if (busy()) {", "if (false) {"]]],
-  'no-undo': ['signals-tiles.js', [["} catch (e) { undo(e); return; }", "} catch (e) { banner('The tiles preview could not start, so this is the released page.'); return; }"]]],
+  'no-undo': ['signals-tiles.js', [["} catch (e) { undo(e); return; }", "} catch (e) { banner('The signal viewer could not start, so this is the full page, with every section.'); return; }"]]],
   'layout-css-off': ['signals-tiles.css', [["> #em-view.sg-view{display:grid;", "> #em-view.sg-view{display:block;"], ["body.st-on #sd-view>.sg-fig{display:grid;", "body.st-on #sd-view>.sg-fig{display:block;"], ["body.st-on #gw-view.sg-view{display:grid;", "body.st-on #gw-view.sg-view{display:block;"]]],
   'pick-wrong-column': ['signals-tiles.js', [["thermal: ['Surface temperature', 'Quality']", "thermal: ['B4', 'Quality']"]]],
   'about-stays': ['signals-tiles.js', [["function aboutAfterStage(sec) {", "function aboutAfterStage(sec) { return;"]]],
@@ -47,6 +47,11 @@ const BREAKS = {
   'd2-about-without-stage': ['signals-tiles.js', [["if (!sec.querySelector('button, .sg-load, .sg-ctl')) return;", ""]]],
   'd2-fit-zero': ['signals-tiles.js', [["if (fit === null || H.active !== 'em') return;", "if (!fit || H.active !== 'em') return;"]]],
   'd2-second-section-hidden': ['signals-tiles.js', [["for (const id of HOSTED[k].secs) { const s = $(id); s.hidden = false;", "for (const id of HOSTED[k].secs.slice(0, 1)) { const s = $(id); s.hidden = false;"]]],
+  // RC
+  'rc-default-off': ['signals.html', [["(()=>{if(/(^|&)design=full(&|$)/.test(location.search.slice(1)))return;", "(()=>{if(!/(^|&)design=tiles(&|$)/.test(location.search.slice(1)))return;"]]],
+  'rc-full-loads-viewer': ['signals.html', [["(()=>{if(/(^|&)design=full(&|$)/.test(location.search.slice(1)))return;", "(()=>{"]]],
+  'rc-full-link-bare': ['signals-tiles.js', [["const FULL = a => 'signals.html?design=full' + (a ? '#' + a : '');", "const FULL = a => 'signals.html' + (a ? '#' + a : '');"]]],
+  'rc-cap-unbounded': ['signals-tiles.js', [["const CAP = Math.min(3, Math.max(1,", "const CAP = Math.min(15, Math.max(1,"]]],
   'n1-late-update': ['signals-tiles.js', [["if (raf) { cancelAnimationFrame(raf); raf = 0; }", ""], ["raf = requestAnimationFrame(() => { raf = 0; if (!live) return; track();", "raf = requestAnimationFrame(() => { raf = 0; track();"]]],
   'handlers-not-inert': ['signals-tiles.js', [["addEventListener('hashchange', () => { if (live) route(true); });", "addEventListener('hashchange', () => route(true));"]]],
   'restore-not-released': ['signals-tiles.js', [["for (const k of H.ever) if (!loaded(k)) H.released.add(k);", ""]]],
@@ -67,7 +72,7 @@ let pass = 0, fail = 0; const fails = [];
 // BREAK runs stop at the first detected failure (they only need to show the break is caught); normal runs check everything
 const ok = (c, m) => { if (c) pass++; else { fail++; fails.push(m); console.log('  FAIL ' + m); if (BREAK) throw new Error('BREAK detected: ' + m); } };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const FLAG = '/signals.html?design=tiles';
+const FLAG = '/signals.html', FULLP = '/signals.html?design=full', LEGACY = '/signals.html?design=tiles';   // RC: the viewer is the default; ?design=full is the full page
 const HOSTED = ['em', 'sound', 'gw'], HEAD = { em: 'em-h', sound: 'sd-h', gw: 'gw-h' };
 const UNPORTED = ['spectral', 'swell', 'calls', 'seismic', 'infrasound', 'schumann', 'magnetic', 'ionosphere', 'solar', 'radioastro', 'radio'];   // D-2: now hosted too
 // D-2 plan: every subject, its released sections, heading, and each view's Open control, data path and code file (released order)
@@ -112,13 +117,24 @@ const visibleFocus = p => p.evaluate(() => { const a = document.activeElement; i
   const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
   const M = {};
   try {
-    // ---------- A. the unflagged page is the released page
-    console.log('A. unflagged page');
-    { const { p, ctx, log } = await newPage(browser); await p.goto(BASE + '/signals.html#em'); await sleep(500);
-      ok(!log.reqs.some(u => /signals-tiles/.test(u)), 'A1 unflagged page requests no tiles host file');
-      ok(await p.evaluate(() => !document.querySelector('.st-shell') && !window.__sgTiles), 'A2 no host on the unflagged page');
-      ok(await p.evaluate(() => [...document.querySelectorAll('#sg-main > section')].every(s => !s.hidden)), 'A3 every section visible on the unflagged page');
+    // ---------- A. RC routes: signals.html is the viewer; ?design=full is the full page (the released page, without the host);
+    // the preview's ?design=tiles still opens the viewer
+    console.log('A. routes');
+    { const { p, ctx, log } = await newPage(browser); await p.goto(BASE + FULLP + '#em'); await sleep(500);
+      ok(!log.reqs.some(u => /signals-tiles/.test(u)), 'A1 ?design=full requests no viewer file');
+      ok(await p.evaluate(() => !document.querySelector('.st-shell') && !window.__sgTiles), 'A2 no viewer on the full page');
+      ok(await p.evaluate(() => [...document.querySelectorAll('#sg-main > section')].every(s => !s.hidden)), 'A3 every section visible on the full page');
       ok(log.errors.length === 0, 'A4 no page errors (' + log.errors.join('; ') + ')'); await ctx.close(); }
+    for (const [route, tag] of [[FLAG, 'A5 signals.html (no query) is the viewer'], [LEGACY, 'A6 the preview route ?design=tiles still opens the viewer'], ['/signals.html?design=other', 'A7 any other design value opens the viewer']]) {
+      const { p, ctx, log } = await newPage(browser); await p.goto(BASE + route + '#em'); const up = await waitFor(p, () => !!window.__sgTiles, 5000);
+      ok(up && (await T(p)).active === 'em' && log.errors.length === 0, tag); await ctx.close(); }
+    { const { p, ctx } = await newPage(browser); await p.goto(BASE + FLAG); await waitFor(p, () => !!window.__sgTiles, 5000);
+      ok(await p.evaluate(() => [...document.querySelectorAll('#sg-main a[href]')].filter(a => /^signals\.html(\?|#|$)/.test(a.getAttribute('href'))).every(a => /^signals\.html\?design=full/.test(a.getAttribute('href')))), 'A8 every link in the viewer to the full page carries ?design=full (the site header\'s Signals tab opens the viewer)'); await ctx.close(); }
+    // A9 the measurement override is bounded (Chad, 17 Dec: keep 1..3): ?cap=15 cannot raise retention above the default
+    for (const [q, want] of [['?cap=15', 3], ['?cap=2', 2], ['?cap=1', 1], ['', 3]]) { const { p, ctx } = await newPage(browser); await p.goto(BASE + FLAG + q); await waitFor(p, () => !!window.__sgTiles, 5000);
+      ok(await p.evaluate(w => __sgTiles.cap === w, want), `A9 ${q || 'no query'}: at most ${want} loaded subjects`); await ctx.close(); }
+    // A10 accepted size cap (Chad, 17 Dec): viewer JS + CSS together within 42,000 B
+    { const n = fs.statSync(path.join(ROOT, 'signals-tiles.js')).size + fs.statSync(path.join(ROOT, 'signals-tiles.css')).size; ok(n <= 42000, `A10 viewer JS + CSS ${n} B within the accepted 42,000 B`); }
 
     // ---------- B. host start, no hash: compact welcome, tiles, links
     console.log('B. host start');
@@ -130,7 +146,7 @@ const visibleFocus = p => p.evaluate(() => { const a = document.activeElement; i
       ok(tiles.length === 14, 'B4 14 tiles'); ok(tiles.filter(x => x[2] === 'st-rail-l').length === 7 && tiles.filter(x => x[2] === 'st-rail-r').length === 7, 'B5 7 + 7 rails');
       for (const h of HOSTED) ok(tiles.some(x => x[0] === h && x[1] === '#' + h), 'B6 hosted tile ' + h + ' routes in the host');
       for (const u of UNPORTED) ok(tiles.some(x => x[0] === u && x[1] === '#' + u), 'B7 (D-2) tile ' + u + ' routes in the host');
-      ok(await p.evaluate(() => document.getElementById('st-glance').getAttribute('href') === '#overview' && document.getElementById('st-all').getAttribute('href') === 'signals.html'), 'B8 (D-2) At a glance routes in the host; All sections opens the released full page');
+      ok(await p.evaluate(() => document.getElementById('st-glance').getAttribute('href') === '#overview' && document.getElementById('st-all').getAttribute('href') === 'signals.html?design=full'), 'B8 At a glance routes in the viewer; All sections opens the full page (?design=full)');
       const io = await p.evaluate(() => [...document.querySelector('.st-tile[data-s=ionosphere]').querySelectorAll('.st-row')].map(r => r.textContent));
       ok(io.length === 2 && /Observed/.test(io[0]) && /2 May 2024/.test(io[0]) && /Modelled/.test(io[1]) && /15 Dec 2026/.test(io[1]) && /Earth page/.test(io[1]), 'B9 ionosphere tile: two separately dated entries');
       ok(await p.evaluate(() => [...document.querySelectorAll('#sg-main section.sg-obs, #sg-main section.sg-ovw')].every(s => s.closest('#st-viewer') && s.hidden) && [...document.querySelectorAll('#sg-main section.sg-cat')].every(s => s.hidden && !s.closest('#st-viewer'))), 'B10 (D-2) every subject section in the viewer, hidden until chosen; the catalogue hidden, never moved');
@@ -273,7 +289,7 @@ const visibleFocus = p => p.evaluate(() => { const a = document.activeElement; i
 
     // ---------- G. eviction (cap=1 test hook)
     console.log('G. eviction');
-    { const { p, ctx } = await newPage(browser); await p.goto(BASE + FLAG + '&cap=1#em'); await waitFor(p, () => !!window.__sgTiles, 5000);
+    { const { p, ctx } = await newPage(browser); await p.goto(BASE + FLAG + '?cap=1#em'); await waitFor(p, () => !!window.__sgTiles, 5000);
       await p.click('#em-open'); await waitFor(p, () => window.__sgLandsatState && __sgLandsatState.state === 'ready');
       let heapA = 0; const cdp = await ctx.newCDPSession(p); if (MEASURE) { await cdp.send('HeapProfiler.collectGarbage'); heapA = (await cdp.send('Runtime.getHeapUsage')).usedSize; }
       await p.click('.st-tile[data-s=sound]'); await sleep(200); await p.click('#sd-open'); await waitFor(p, () => window.__sgSoundState && __sgSoundState.state === 'ready');
@@ -297,7 +313,7 @@ const visibleFocus = p => p.evaluate(() => { const a = document.activeElement; i
       await p.click('#sd-open'); await waitFor(p, () => window.__sgSoundState && __sgSoundState.state === 'ready'); await p.click('#sd-play'); await waitFor(p, () => __sgSoundState.playing, 5000);
       await p.evaluate(() => { window.__mark = 1; addEventListener('pageshow', e => { window.__persisted = e.persisted; }); });
       await Promise.all([p.waitForNavigation(), p.click('#st-all')]);
-      ok(p.url() === BASE + '/signals.html', 'H4 (D-2) All sections: same-tab released full page ' + p.url());
+      ok(p.url() === BASE + FULLP, 'H4 All sections: same-tab full page ' + p.url());
       ok(await p.evaluate(() => !window.__sgTiles && !document.querySelector('.st-shell') && !document.getElementById('seismic').hidden), 'H5 the full page is the released page');
       const n = log.reqs.length; await p.goBack({ waitUntil: 'commit' }); await sleep(1000);
       const back = await p.evaluate(() => ({ mark: window.__mark === 1, persisted: window.__persisted === true }));
@@ -317,7 +333,7 @@ const visibleFocus = p => p.evaluate(() => { const a = document.activeElement; i
       const st = await T(p); ok(st.active === 'gw' && st.status === 'Not loaded' && (await focusId(p)) === 'gw-h', `H12 reload path (no bfcache): #gw, "Not loaded", focus on its heading (${st.status})`);
       await ctx.close(); await b2.close(); }
     { const { p, ctx } = await newPage(browser); await p.goto(BASE + FLAG + '#sg-cat-h'); await sleep(800);
-      ok(p.url() === BASE + '/signals.html#sg-cat-h', 'H13 (D-2) an anchor the host does not own (the catalogue) opens the released full page'); await ctx.close(); }
+      ok(p.url() === BASE + FULLP + '#sg-cat-h', 'H13 an anchor the viewer does not own (the catalogue) opens the full page'); await ctx.close(); }
     // H14 (D-2) anchors: every section anchor linked from other pages and every in-page link target in a hosted section opens
     // its subject with the target shown below the header (released anchors keep working)
     { const { p, ctx, log } = await newPage(browser); await p.goto(BASE + FLAG); await waitFor(p, () => !!window.__sgTiles, 5000);
@@ -355,7 +371,7 @@ const visibleFocus = p => p.evaluate(() => { const a = document.activeElement; i
     const hdrB = p => p.evaluate(() => document.querySelector('header.top').getBoundingClientRect().bottom);
     // K0 statements preserved: the hosted sections hold the same texts as on the released page (before loading)
     { const texts = sel => `[...document.querySelectorAll('${sel} :is(p,li,dt,dd,h3,h4,summary,button,label,th,td,a)')].filter(e => !e.closest('.st-about-h') && !e.classList.contains('st-about-h')).map(e => e.textContent.replace(/\s+/g, ' ').trim()).filter(Boolean).sort()`;
-      const a = await newPage(browser); await a.p.goto(BASE + '/signals.html'); await sleep(300);
+      const a = await newPage(browser); await a.p.goto(BASE + FULLP); await sleep(300);
       const b2 = await newPage(browser); await b2.p.goto(BASE + FLAG); await waitFor(b2.p, () => !!window.__sgTiles, 5000);
       for (const id of HOSTED) { const x = await a.p.evaluate(texts('#' + id)), y = await b2.p.evaluate(texts('#' + id));
         ok(JSON.stringify(x) === JSON.stringify(y) && x.length > 5, `K0 ${id}: every released text kept (${x.length} items)`);
@@ -534,7 +550,7 @@ const visibleFocus = p => p.evaluate(() => { const a = document.activeElement; i
       ok(s[0][1] === 'not loaded' && s[s.length - 1][1] === 'ready', `D2j ${k}: the dependent view stopped, the main view kept (${JSON.stringify(s)})`);
       ok(log.errors.length === 0, `D2j ${k}: no page errors`); await ctx.close(); }
     // D2k eviction (cap=1): the previous subject is released by its own release; returning says so; Open reloads it
-    { const { p, ctx, log } = await newPage(browser); await p.goto(BASE + FLAG + '&cap=1#magnetic'); await waitFor(p, () => !!window.__sgTiles, 5000);
+    { const { p, ctx, log } = await newPage(browser); await p.goto(BASE + FLAG + '?cap=1#magnetic'); await waitFor(p, () => !!window.__sgTiles, 5000);
       let prev = null;
       for (const k of ['magnetic', 'infrasound', 'spectral', 'solar', 'swell', 'calls', 'seismic', 'schumann', 'ionosphere', 'radioastro', 'radio', 'overview']) {
         await p.evaluate(k => { location.hash = '#' + k; }, k); await sleep(250); await openView(p, D2[k].views[0][0]); await readyIn(p, k, 20000); await sleep(300);
@@ -559,7 +575,7 @@ const visibleFocus = p => p.evaluate(() => { const a = document.activeElement; i
     // D2m statements kept and placed: every released text of every subject section is on the flagged page; each "Where:" line
     // stays a direct child before its stage, never in About; explanation-only sections are not rearranged
     { const texts = sel => `[...document.querySelectorAll('${sel} :is(p,li,dt,dd,h3,h4,summary,button,label,th,td,a,caption,figcaption)')].filter(e => !e.closest('.st-about-h') && !e.classList.contains('st-about-h')).map(e => e.textContent.replace(/\\s+/g, ' ').trim()).filter(Boolean).sort()`;
-      const a = await newPage(browser); await a.p.goto(BASE + '/signals.html'); await sleep(300);
+      const a = await newPage(browser); await a.p.goto(BASE + FULLP); await sleep(300);
       const b2 = await newPage(browser); await b2.p.goto(BASE + FLAG); await waitFor(b2.p, () => !!window.__sgTiles, 5000);
       for (const k of D2KEYS) for (const id of D2[k].secs) {
         const x = await a.p.evaluate(texts('#' + id)), y = await b2.p.evaluate(texts('#' + id));
@@ -592,7 +608,7 @@ const visibleFocus = p => p.evaluate(() => { const a = document.activeElement; i
         ['before-route', '#em', "live = true;\nroute(!!location.hash);", "throw new Error('fault: before route');\nlive = true;\nroute(!!location.hash);"],
         ['after-route', '#sound', "route(!!location.hash);\n\nwindow.__sgTiles", "route(!!location.hash);\nthrow new Error('fault: after route');\nwindow.__sgTiles"]];
       // the released order of #sg-main's children, from the unflagged page
-      let order; { const { p, ctx } = await newPage(browser); await p.goto(BASE + '/signals.html'); await sleep(300);
+      let order; { const { p, ctx } = await newPage(browser); await p.goto(BASE + FULLP); await sleep(300);
         order = await p.evaluate(() => [...document.getElementById('sg-main').children].map(c => c.id || c.className || c.tagName)); await ctx.close(); }
       for (const [name, hash, find, rep] of FAULTS) {
         if (!base.includes(find)) { ok(false, `J ${name}: fault point not found in the served host`); continue; }
@@ -607,7 +623,7 @@ const visibleFocus = p => p.evaluate(() => { const a = document.activeElement; i
           once: ['em', 'sound', 'gw', 'seismic', 'overview'].every(id => document.querySelectorAll('#' + id).length === 1),
           tabindex: ['em-h', 'sd-h', 'gw-h'].filter(id => !document.getElementById(id) || document.getElementById(id).hasAttribute('tabindex')),
           audio: document.querySelectorAll('audio').length, pending: Object.values(window.__sgLoaders || {}).filter(l => l.pending).length, mod: !!window.__sgLandsat }));
-        ok(/could not start/.test(r.banner) && /released page/.test(r.banner), `J ${name}: honest notice (${r.banner})`);
+        ok(/could not start/.test(r.banner) && /full page, with every section/.test(r.banner), `J ${name}: honest notice (${r.banner})`);
         ok(!r.host && r.added === 0 && !/st-on|st-home/.test(r.body), `J ${name}: every host addition removed`);
         ok(JSON.stringify(r.kids.map(k => k[0])) === JSON.stringify(order), `J ${name}: original order of the page restored`);
         ok(r.kids.every(k => !k[1] && !k[2] && !k[3]), `J ${name}: every section visible, unmarked: ` + JSON.stringify(r.kids.filter(k => k[1] || k[2] || k[3])));
@@ -615,7 +631,7 @@ const visibleFocus = p => p.evaluate(() => { const a = document.activeElement; i
         ok(r.audio === 0 && r.pending === 0 && !r.mod, `J ${name}: nothing loading or playing`);
         await sleep(300); ok(log.errors.length === 0, `J ${name}: no page error after rollback (no queued host update): ${log.errors.join('; ')}`);
         await p.evaluate(() => { location.hash = '#gw'; }); await sleep(300);
-        ok(await p.evaluate(() => [...document.getElementById('sg-main').children].every(c => !c.hidden) && location.search === '?design=tiles'), `J ${name}: anchors work; no host reaction`);
+        ok(await p.evaluate(() => [...document.getElementById('sg-main').children].every(c => !c.hidden) && location.search === ''), `J ${name}: anchors work; no host reaction`);
         const n = log.reqs.length; if (!(await p.$('#em-open:visible'))) { ok(false, `J ${name}: the released Open action works (Open not on the page)`); await ctx.close(); continue; } await p.click('#em-open'); const got = await waitFor(p, () => window.__sgLandsatState && __sgLandsatState.state === 'ready', 15000);
         ok(got && log.reqs.slice(n).some(u => /assets\/signals\/landsat\//.test(u)), `J ${name}: the released Open action works`);
         await ctx.close(); }

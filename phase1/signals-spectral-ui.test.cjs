@@ -14,7 +14,7 @@ const DIR = 'assets/signals/spectral/', SRC = JSON.parse(fs.readFileSync(path.jo
 const RAW = fs.readFileSync(path.join(ROOT, DIR + A.file)), D = JSON.parse(RAW);
 const JS = fs.readFileSync(path.join(ROOT, 'signals-spectral.js'), 'utf8'), HTML = fs.readFileSync(path.join(ROOT, 'signals.html'), 'utf8');
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex'), sri = t => 'sha384-' + crypto.createHash('sha384').update(t).digest('base64');
-const BUDGET = { data: 26500, module: 18500, firstOpen: 45000 };   // D7, accepted by Chad 4 Dec 2026 (module figure: preview target)
+const BUDGET = { data: 26500, module: 19000, firstOpen: 45000 };   // module 19,000 B: Chad's accepted cap, 17 Dec 2026 (SIGNALS tiles);   // D7, accepted by Chad 4 Dec 2026 (module figure: preview target)
 const BREAKS = {
   'eager-load': [["window.__sgSpectral = Object.freeze({", "setTimeout(() => open(performance.now()), 0); window.__sgSpectral = Object.freeze({"]],
   'no-hash': [["if (buf.byteLength !== PINS.data[1] || await hex(buf) !== PINS.data[2])", "if (false)"]],
@@ -83,7 +83,7 @@ async function page(opts = {}) {
     if (opts.tamper) { body = Buffer.from(body); body[body.length - 20] ^= 1; }
     try { await r.fulfill({ body, contentType: 'application/json' }); } catch (e) { /* aborted */ } });
   if (opts.init) await p.addInitScript(opts.init);
-  await p.goto(BASE + '/signals.html'); await p.waitForTimeout(300);
+  await p.goto(BASE + '/signals.html?design=full'); await p.waitForTimeout(300);
   return { b, p, log, errs };
 }
 const settle = p => p.waitForFunction(() => window.__sgSpectralState && ['ready', 'failed'].includes(window.__sgSpectralState.state), null, { timeout: 30000 });
@@ -107,7 +107,7 @@ const bandUi = p => p.evaluate(() => ({ state: window.__sgSpectralState.state, b
     ok('1e ready, one generation for one Open', s.state === 'ready' && s.gen === 1, s);
     ok('1f exactly module + 1 asset on Open', log.mod === 1 && log.a === 1, log);
     const first = log.bytes.mod + log.bytes.data;
-    ok('1g module within 18,500 B target', log.bytes.mod <= BUDGET.module, log.bytes.mod);
+    ok(`1g module within ${BUDGET.module} B (accepted cap)`, log.bytes.mod <= BUDGET.module, log.bytes.mod);
     ok('1h first open within 45,000 B', first <= BUDGET.firstOpen, first);
     console.log('measured: module', log.bytes.mod, 'data', log.bytes.data, 'first open', first);
     const u1 = await ui(p); ok('1i open button hidden, static text intact', u1.btnHidden && u1.staticOk, u1);

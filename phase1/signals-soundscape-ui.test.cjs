@@ -15,7 +15,7 @@ const GRID = fs.readFileSync(path.join(ROOT, DIR + META.bin[0])), JRAW = fs.read
 const BASE_REF = 'be0638800311fbf7b2ae6178c4caf2913a0878f4';   // frozen HTML comparison base (assessment rev 2 D9)
 const BASE_HTML = cp.execSync(`git show ${BASE_REF}:signals.html`, { cwd: ROOT });
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex'), sri = t => 'sha384-' + crypto.createHash('sha384').update(t).digest('base64');
-const CAP = { module: 15000, grid: 230400, json: 19000, firstUse: 265000, html: +(process.env.CAP_HTML || 4600) };   // D9; static growth 4,600 B against be06388 by Chad's decision, 10 Dec 2026 (was 4,000 B)
+const CAP = { module: 16000,   /* Chad's accepted cap, 17 Dec 2026 (SIGNALS tiles) */ grid: 230400, json: 19000, firstUse: 265000, html: +(process.env.CAP_HTML || 4600) };   // D9; static growth 4,600 B against be06388 by Chad's decision, 10 Dec 2026 (was 4,000 B)
 const LOADER_AT = "<script>(()=>{const $=i=>document.getElementById(i),v1=$('sd-v1')";
 const BREAKS = {
   'no-hash': [["if (b.byteLength !== pin[1] || await hex(b) !== pin[2])", "if (false)"]],
@@ -87,7 +87,7 @@ ok('0a module pins equal the committed grid and JSON', META.bin[1] === GRID.leng
 ok('0b loader integrity matches the module', HTML.includes(sri(JS)));
 ok('0c grid within its cap (230,400 B exact)', GRID.length === CAP.grid, GRID.length);
 ok('0d comparison JSON within its cap (19,000 B)', JRAW.length <= CAP.json, JRAW.length);
-ok('0e served module within its cap (15,000 B)', Buffer.byteLength(jsServed) <= CAP.module, Buffer.byteLength(jsServed));
+ok(`0e served module within its cap (${CAP.module} B, accepted 17 Dec)`, Buffer.byteLength(jsServed) <= CAP.module, Buffer.byteLength(jsServed));
 const growth = Buffer.byteLength(HTML) - BASE_HTML.length; console.log('measured: signals.html growth over the frozen base', growth, 'B; module', Buffer.byteLength(JS), 'grid', GRID.length, 'json', JRAW.length);
 // 0f is a historical gate (11 Dec 2026, C13): measured on its reviewed pair bba73d2 / be06388 from Git objects in phase1/signals/historical-gates.cjs
 // (same ≤ 4,600 B test; HIST_FAULT controls; missing history fails). The growth printed above is this tree against the old base, for information.
@@ -98,7 +98,13 @@ for (const r of require('./signals/historical-gates.cjs').run('soundscape')) ok(
   void loaders;
   const blk = (a, z) => { const i = bs.indexOf(a); return bs.slice(i, bs.indexOf(z, i) + z.length); };
   ok('0h the released §4 load block is byte-identical to the frozen base', HTML.includes(blk('<div class="sg-load" id="sd-load">', '</div>'))); }
-ok('0i released §4 module, FLAC, PNG and SOURCE byte-identical to the frozen base', cp.execSync(`git diff --quiet ${BASE_REF} -- signals-sound.js assets/signals/sound/ ; echo $?`, { cwd: ROOT }).toString().trim() === '0');
+// SIGNALS tiles RC (17 Dec 2026): a frozen-file identity gate is kept as a historical row (the original comparison, made on the file as
+// released before the tiles release, from Git objects) plus a current successor: the file is that released file plus only the reviewed
+// tiles lifecycle delta (phase1/signals/tiles/reviewed-deltas.json). Accepted size caps are Chad's (17 Dec).
+const TD = require('./signals/tiles/reviewed-deltas.cjs'), REL = f => require('child_process').execFileSync('git', ['-C', ROOT, 'show', `${TD.BASE}:${f}`], { maxBuffer: 1 << 26 });   // the release before SIGNALS tiles
+ok('0i (historical, as released before the tiles release) §4 module, FLAC, PNG and SOURCE byte-identical to the frozen base', cp.execSync(`git diff --quiet ${BASE_REF} ${TD.BASE} -- signals-sound.js assets/signals/sound/ ; echo $?`, { cwd: ROOT }).toString().trim() === '0');
+ok('0i (current successor) §4 FLAC, PNG and SOURCE unchanged; module = its released file plus only the reviewed tiles delta', cp.execSync(`git diff --quiet ${BASE_REF} -- assets/signals/sound/ ; echo $?`, { cwd: ROOT }).toString().trim() === '0'
+  && TD.reviewedOnly('signals-sound.js', REL('signals-sound.js'), fs.readFileSync(path.join(ROOT, 'signals-sound.js'))));
 { // the module's own schema check, run in isolation for every byte value: exactly 162–254 must be rejected
   const src = JS.slice(JS.indexOf('function check(G, J)'), JS.indexOf('function retire()'));
   const ctx = { META, NM, R, NB: 1088, CLIP, SRC: JSON.stringify(J.source), Error, JSON, Array, Number, Object, out: [] };
@@ -130,7 +136,7 @@ async function page(opts = {}) {
   if (opts.stall) await p.addInitScript(() => { const f = window.fetch; window.fetch = (u, o) => /\.bin/.test(String(u)) ? Promise.resolve(new Response(new ReadableStream({ start(c) { c.enqueue(new Uint8Array(4096)); } }), { status: 200, headers: { 'content-length': '230400' } })) : f(u, o); });
   await p.addInitScript(() => { window.__puts = 0; window.__failPut = 0; window.__slowPut = 0; const o = CanvasRenderingContext2D.prototype.putImageData;
     CanvasRenderingContext2D.prototype.putImageData = function (...a) { if (this.canvas.id === 'sdd-day') { window.__puts++; if (window.__failPut > 0) { window.__failPut--; throw new Error('put failed'); } if (window.__slowPut > 0) { const t = performance.now() + window.__slowPut; window.__slowPut = 0; while (performance.now() < t) { /* busy */ } } } return o.apply(this, a); }; });
-  await p.goto(BASE + '/signals.html' + (opts.hash || '#sound')); await p.waitForTimeout(300);
+  await p.goto(BASE + '/signals.html?design=full' + (opts.hash || '#sound')); await p.waitForTimeout(300);
   return { b, p, log, errs };
 }
 const St = p => p.evaluate(() => { const s = window.__sgSoundscapeState; return s ? { state: s.state, why: s.why, kind: s.kind, gen: s.gen, m: s.sel.m, r: s.sel.r, g: s.geom } : { state: 'none' }; });
