@@ -4,6 +4,22 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 17 Dec 2026
 
+## 17 Dec, 19:42 SAST (clock reading) — **SIGNALS tiles CLOSED OUT** (GPT post-release PASS filed; retention wording corrected; branches retired after custody; next: Moon, then Sun)
+- **Chad (17 Dec):** "Bro, GPT's post-release review is PASS. File his review and evidence unchanged, correct the retention wording, then proceed with scoped cleanup and close-out. Preserve recoverable tips and unique content before retiring superseded preview branches; keep C1 and paused Unified Workspace work untouched. Update the governing records to the current 204-path pins, sync the Mac and Project preserve-first, and prepare the handover with final main and branch inventory. Record Moon as next, Sun after it. Finish this close-out before starting the Moon assessment; no Moon build yet."
+- **GPT post-release review PASS, no rollback**, filed unchanged (a145e358, evidence b61927df).
+- **Retention wording corrected** (live-smoke S4; record §12): eviction runs on subject change and after observed loads. The hidden-pane observation is labelled as such. No code change.
+- **Branches:** the five SIGNALS tiles branches were retired in the GitHub branches page after custody.
+  - The RC is merged; the other four are not ancestors, and no tip content is missing from main except the excluded ionogram render.
+  - Private bundle on the Mac: _preserved/2026-12-17-signals-tiles-branches/, 242d160f…c74c, verified with full history.
+  - 18 branches remain; C1 and Unified Workspace are untouched.
+- **Mac _review/** (eleven packets): 59 Git-identical files deleted (18.5 MB); 40 unique files retained in _review/_retained-2026-12-17-signals-tiles/ (71.6 MB).
+- **Records now carry the RC2 204-path pins** (d9e7780b / 3ac4d1c6): START-HERE §0/§2/§5/§6 (O16, §6.3b, Moon), HANDOVER.md, PROJECT-INDEX, record §13.
+  - Close-out: reviews/2026-12-17-signals-tiles-closeout.md.
+  - Handover: reviews/2026-12-17-handover-signals-tiles-closeout.md.
+  - Project-only text archived: docs/archive/project-2026-12-17/.
+- **Next (Chad): Moon, then Sun.** The next thread orients, then prepares a bounded docs-only Moon layout assessment for GPT. No Moon build.
+- **Raise only:** XRS on/after 18 Dec; organic soil around 25 Dec; ATAP after 15 Jan 2027.
+
 ## 17 Dec, 19:08 SAST (clock reading) — **SIGNALS tiles RELEASED: merge d33dfd75 live, 204/204** (HOLD for GPT post-release review)
 - **Chad (17 Dec):** "Approve: merge and publish SIGNALS tiles candidate 620da741cf6da2b08eb68520e80e5f91ae66d8f1 from signals-tiles-rc, using the reviewed RC2 manifest and pinned verifier. File GPT's PASS first, check for drift, then verify the Pages build, live manifest, 204/204 pinned verification and focused smoke checks. No Worker, collector, settings or data changes. Hold for GPT's post-release review before cleanup and handover."
 - GPT final recheck PASS filed unchanged (e3014ec8, evidence 8ee8fbf4). No drift (main d5a9e2f7, branch e9ccb7e6).

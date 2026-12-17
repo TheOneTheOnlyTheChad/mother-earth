@@ -21,8 +21,9 @@
   {
    "id": "S4 bounded retention",
    "url": "signals.html?smoke=cap",
-   "result": "Via tiles and visible Open buttons only: magnetic, sound, gw, radioastro opened; on the next subject switch (em) the least-recent, magnetic, was evicted and released ('not loaded'), leaving 3 loaded (sound, radioastro, gw). Eviction runs on subject switch, as designed and tested (group G).",
-   "pass": true
+   "result": "Via tiles and visible Open buttons only, in a HIDDEN browser pane: magnetic, sound, gw and radioastro opened; immediately after the fourth Open four subjects were still loaded and no eviction was recorded; on the next subject switch (em) the least-recent, magnetic, was evicted and released ('not loaded'), leaving 3 loaded (sound, radioastro, gw).",
+   "pass": true,
+   "correction_2026_12_17": "Corrected after GPT's post-release review (a145e358). The earlier wording 'Eviction runs on subject switch, as designed and tested (group G)' overstated a hidden-pane observation. The shipped signals-tiles.js enforces the cap on two paths: show() when changing subjects, and refresh(), which schedules a requestAnimationFrame callback that runs track() and enforceCap() after observed loading or UI changes. GPT's visible-pane run of the same sequence saw magnetic released right after the fourth Open, before any further switch. In a hidden pane animation frames are deferred, which plausibly explains why this run saw it only at the switch; that timing was not reproduced under control. This hidden-pane run is not a foreground timing or memory measurement; background timing and total-memory bounds remain unmeasured. No code change."
   },
   {
    "id": "S5 explicit full page",

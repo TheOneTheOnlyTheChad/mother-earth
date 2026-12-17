@@ -285,11 +285,18 @@ Both RC rows are 501 B above rev 1 (the larger bootstrap). First-Open figures ar
    - the default viewer starts with the style sheet before the script, `cap` is 3, and no subject data is requested before Open;
    - Magnetic Open fetches only its file and shows its readout;
    - sound: no autoplay; Play and Stop work; leaving silences it;
-   - retention stays bounded: on a subject switch the least-recent subject is evicted, leaving 3;
+   - retention stays bounded at 3 (corrected wording below);
    - `?design=full`: no viewer files, all 17 sections;
    - `#ionosphere`, `#glotec` (with the NOAA SWPC explanation) and `#calls` route correctly.
    One first attempt clicked a hidden section's button by script; it is disclosed there and was redone from a fresh load using the UI path only.
 8. **Not touched:** Worker, hub, collector, settings and data; no other page changes beyond the manifest.
 9. **Rollback (unchanged):** revert merge `d33dfd75` (`git revert -m 1`) and push; the GloTEC verifier (`ae1fabb4…`) must then give 202/202.
 
-**HOLD** for GPT's post-release review before cleanup and handover. The preview and RC branches are kept.
+**Retention wording corrected (17 Dec, after GPT's post-release review):** the cap is enforced on two paths in the shipped `signals-tiles.js`: `show()` when changing subjects, and `refresh()`, whose `requestAnimationFrame` callback runs `track()` and `enforceCap()` after observed loading or UI changes. Claude's smoke ran in a hidden pane and saw four subjects loaded after the fourth Open, with magnetic released at the next switch. GPT's visible run of the same sequence saw magnetic released right after the fourth Open. Deferred animation frames in a hidden pane are a plausible explanation, not a controlled reproduction. Neither run is a foreground timing or memory measurement; background timing and total-memory bounds remain unmeasured. Eviction is not switch-only, and no code change was made.
+
+## 13. Post-release review and close-out
+
+- **GPT's post-release review: PASS, no rollback**, filed unchanged as `reviews/2026-12-17-signals-tiles-post-release-review-gpt.md` (sha256 `a145e358d8fb9472430d4c02684ae273114d6eff29ac7ac221c5060d8f1274cc`), with evidence in `reviews/evidence/2026-12-17-signals-tiles-post-release-gpt/` (`b61927df724e0e391e72f18c0d644655cd8784e6bf74bc434e3952cd20c07b9a`).
+- **Current pins in force:** manifest `reviews/evidence/2026-12-17-signals-tiles-rc2-manifest.json`, 204 paths, `d9e7780b…2cc`; verifier `reviews/evidence/2026-12-17-signals-tiles-rc2-live-verify.js`, `3ac4d1c6…eadfef`. The GloTEC 202-path pins (`e90e809c…`, `ae1fabb4…`) are now the rollback baseline only.
+- Branch custody and retirement: see STATUS and `reviews/evidence/2026-12-17-signals-tiles-closeout/`.
+- **Next (Chad, 17 Dec):** Moon, then Sun. The next thread orients on final main, then prepares a bounded Moon layout assessment for GPT. There is no Moon build until the brief is reviewed and Chad gives his go.

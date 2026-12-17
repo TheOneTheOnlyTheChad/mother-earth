@@ -1,0 +1,6 @@
+Mac ~/Documents/Mother Earth/_review/ — this thread's eleven packets (2026-12-17-signals-design-assessment, -design-assessment-rev2, -tiles-d1-proof, -tiles-d1-r1, -tiles-layout, -tiles-layout-fixes, -tiles-d2, -tiles-d2-r1, -tiles-rc, -tiles-rc2, -tiles-release), 99 files:
+- 59 files (18,501,142 B) whose Git blob is in main's history: deleted (delete granted; probe 19:36 SAST 17 Dec in Mother Earth and Downloads).
+- 40 files (71,558,783 B) not in Git (packet zips, pointers, checksum lists, screenshots, the opened-ionogram render d2-1440-ionosphere.png kept private): moved unchanged to _review/_retained-2026-12-17-signals-tiles/ (sha256 re-verified after each move); per-file log RETENTION-LOG.txt inside.
+- Not touched: the private SIGNALS packets of 6 and 8 Dec, the paused Unified Workspace packets (14-15 Dec), the Sun packets, all earlier _retained-* folders, _to_delete/ (Chad's), Trash.
+- Private branch bundle: _preserved/2026-12-17-signals-tiles-branches/ (bundle sha256 242d160f86b6f0a9f396eb740292b05c78ec883c987ba1aefb7c3da23e5fc74c; BRANCH-MAPPING.md; SHA256SUMS OK; restored all five tips with complete history on the Mac).
+- Downloads: nothing from this thread; untouched.
