@@ -1,0 +1,26 @@
+GloTEC close-out containment, 2026-12-17T03:14:21Z (UTC); tips from git ls-remote
+main cd94e6047916853c9516f4d96ad5f88f54289322
+glotec-assessment fd43ea7d31206b71964d3d9a4669beefb91b21f3 ancestor-of-main=yes commits-outside-main=0
+glotec-preview 69dc916ced0f5bb96d701f3fd731f98645d50817 ancestor-of-main=yes commits-outside-main=0
+glotec-rc e47437976b9eaa5fad1d5bb548cb6202fab0e4c9 ancestor-of-main=yes commits-outside-main=0
+remote branches before: 21
+Deleted 17 Dec 2026 in the GitHub branches page (browser pane); git push --delete refused by the proxy (HTTP 403).
+after (2026-12-17T03:15:04Z UTC): 18 remote branches; glotec refs: 0
+3760549f406b7cd1ca0c19b5821894aeca733049	animals-prep
+3608a5c69bc9b99eabbf43d4883a637422b220aa	cape-town-public-proposal
+8012a0fb778511539a25caa209a838afdf8ac5a4	cape-town-station-rc
+94576229cddb7202553f997cea443e243bfa22f7	earth-from-space-fixtures-rc
+e9242a4aa8810f5947a6c20b13dad8b1851ccdd6	earth-from-space-rc
+cd94e6047916853c9516f4d96ad5f88f54289322	main
+c20defa86e18829235bc75bf48f76a160ddde8ae	signals-c1-assessment
+b12010899abaf378419b09208383131698fd78d6	signals-c1-build
+45bc9f0a952d6aee71670a0a3dd5f1fd03880c25	signals-c13-assessment
+4ede7af4c92af3d28ae3f46fcaed9ee71a9628f2	signals-c13-ui
+951153898be1c59b8dea4d6937218604aa898d24	sun-isois-proto
+b0b73a45189200443c05043da76a31bc73201c15	unified-workspace-proposal
+8108fe3963cd3ba1bfea56da498c19a672289967	uw-stage2a-proof
+739f456cbf0441e1eee703483d8fcfe17bff75e5	uw-stage2b-moon
+6db20a99b4fc3592592b9fe30a6370679b417510	uw-stage2c-animals
+38a7abeb6dcbc79a80d4af7562ca153448aaecc0	uw-stage2d-earth
+b31991b2d9cda0212ad649702cef9295218c354e	uw-stage2d-earth-draft
+2b20b0ae532199f4964e11be61eaba58dc1c5537	widths-preview-rc

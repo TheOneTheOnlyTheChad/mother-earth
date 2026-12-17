@@ -2,6 +2,15 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 17 Dec 2026
+
+## 17 Dec, 05:17 SAST (clock reading) — **GloTEC closed out; handover; HOLD** (records only; served paths unchanged)
+- **Chad (17 Dec):** GPT's post-release check PASS; file it unchanged; scoped cleanup and handover; correct the stale GloTEC startup line and the current pointers; recheck containment and delete only the three merged GloTEC branches (expected 18); preserve the private source, unique evidence, C1 protections and paused Unified Workspace branches; sync the Mac preserve-first; update the Project; carry limits and direction notes; HOLD, no next spec selected.
+- GPT post-release review PASS filed unchanged: `reviews/2026-12-17-glotec-post-release-review-gpt.md` (`3798a18c…0d1d`) and evidence ZIP (`c4337237…e0a9`). GPT: 202/202 live by direct HTTP, pins re-fetched equal, live legends 308 × 82.5 / 308 × 115.5 px.
+- Stale START-HERE §5 "branch work only" line replaced; START-HERE (header, §0, §2, §5, O15, §6.3a), HANDOVER.md pointer (also stale since 16 Dec), PROJECT-INDEX, release record §6, REGISTER updated.
+- Branches: containment 05:14 (each ancestor of `cd94e604`, 0 outside); `glotec-assessment`, `glotec-preview`, `glotec-rc` deleted in the GitHub branches page (proxy refuses `push --delete`); **18** remain.
+- Mac `_review`: 31 Git-identical files deleted, 18 unique retained in `_review/_retained-2026-12-16-glotec/`; `_source-data/glotec-chunk-a/` SHA256SUMS OK. Mirror sync, container cleanup and Project figures: close-out reply. Records `reviews/2026-12-17-glotec-closeout.md`, handover `reviews/2026-12-17-handover-glotec-closeout.md`.
+
 # 16 Dec 2026
 
 ## 16 Dec, 17:25 SAST (clock reading) — **GloTEC released and verified live** (main `2d49037d`; served candidate `1a9fe407`)

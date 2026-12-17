@@ -1465,6 +1465,6 @@ Common to all six: **licence CC BY 4.0**; **commercial use: with attribution** (
 - **Commercial use:** public domain on the NWS terms above (Mother Earth is non-commercial).
 - **Assessment and reviews:** `docs/concepts/GLOTEC-CHUNK-A-ASSESSMENT.md` rev 2; GPT reviews `reviews/2026-12-16-glotec-chunk-a-assessment-review-gpt.md` and `reviews/2026-12-16-glotec-chunk-a-rev2-recheck-gpt.md`.
 - **Not used:** anomaly, NmF2, hmF2, other frames, GeoJSON, quicklook images, Kp. No collector, schedule or hub route.
-- **Release:** Chad's Approve line 16 Dec 2026; GPT final RC review PASS (`reviews/2026-12-16-glotec-final-rc-review-gpt.md`); live manifest `e90e809c…7b46` and pinned verifier 202/202; record `reviews/2026-12-16-glotec-release-record.md`.
+- **Release:** Chad's Approve line 16 Dec 2026; GPT final RC review PASS (`reviews/2026-12-16-glotec-final-rc-review-gpt.md`) and post-release PASS 17 Dec (`reviews/2026-12-17-glotec-post-release-review-gpt.md`); live manifest `e90e809c…7b46` and pinned verifier 202/202; record `reviews/2026-12-16-glotec-release-record.md`.
 - **Loading:** off on load; on switch-on two files with a 15 s deadline and byte limits (8,192 B manifest, 15,552 B frame); switching off cancels. RC record `reviews/2026-12-16-glotec-rc.md`; manifest `reviews/evidence/2026-12-16-glotec-rc-manifest.json` (`e90e809c…7b46`).
 - **Review cadence:** none while it stays one dated frame; any updating capability is a separate decision (Chad's direction note, `reviews/2026-12-16-chad-direction-current-state-and-history-gpt.md`).
