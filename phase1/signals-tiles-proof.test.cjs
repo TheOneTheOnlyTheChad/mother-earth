@@ -52,6 +52,8 @@ const BREAKS = {
   'rc-full-loads-viewer': ['signals.html', [["(()=>{if(/(^|&)design=full(&|$)/.test(location.search.slice(1)))return;", "(()=>{"]]],
   'rc-full-link-bare': ['signals-tiles.js', [["const FULL = a => 'signals.html?design=full' + (a ? '#' + a : '');", "const FULL = a => 'signals.html' + (a ? '#' + a : '');"]]],
   'rc-cap-unbounded': ['signals-tiles.js', [["const CAP = Math.min(3, Math.max(1,", "const CAP = Math.min(15, Math.max(1,"]]],
+  'rc-css-no-barrier': ['signals.html', [["document.head.appendChild(c)})();</script>", "document.head.appendChild(c);c.onload()})();</script>"]]],
+  'rc-css-error-ignored': ['signals.html', [["c.onerror=()=>{if(done)return;done=true;c.remove();note(", "c.onerror=()=>{if(done)return;done=true;c.onload&&(done=false,c.onload());note("]]],
   'n1-late-update': ['signals-tiles.js', [["if (raf) { cancelAnimationFrame(raf); raf = 0; }", ""], ["raf = requestAnimationFrame(() => { raf = 0; if (!live) return; track();", "raf = requestAnimationFrame(() => { raf = 0; track();"]]],
   'handlers-not-inert': ['signals-tiles.js', [["addEventListener('hashchange', () => { if (live) route(true); });", "addEventListener('hashchange', () => route(true));"]]],
   'restore-not-released': ['signals-tiles.js', [["for (const k of H.ever) if (!loaded(k)) H.released.add(k);", ""]]],
@@ -136,6 +138,52 @@ const visibleFocus = p => p.evaluate(() => { const a = document.activeElement; i
     // A10 accepted size cap (Chad, 17 Dec): viewer JS + CSS together within 42,000 B
     { const n = fs.statSync(path.join(ROOT, 'signals-tiles.js')).size + fs.statSync(path.join(ROOT, 'signals-tiles.css')).size; ok(n <= 42000, `A10 viewer JS + CSS ${n} B within the accepted 42,000 B`); }
 
+
+    // ---------- L. viewer loading (GPT final RC review R1): the host starts only after its style sheet has loaded and passed
+    // its fingerprint; a style sheet or script that cannot be fetched or fails its fingerprint leaves the full page, usable,
+    // with an honest notice; while the style sheet is pending the full page is usable; one outcome only
+    console.log('L. viewer loading');
+    const fullPageUsable = async (p, log, tag) => {
+      const r = await p.evaluate(() => ({ host: !!window.__sgTiles, shell: !!document.querySelector('.st-shell'), body: document.body.className,
+        secs: [...document.querySelectorAll('#sg-main > section')].length, visible: [...document.querySelectorAll('#sg-main > section')].every(s => !s.hidden && s.getBoundingClientRect().height > 0) }));
+      ok(!r.host && !r.shell && !/st-on/.test(r.body) && r.secs === 17 && r.visible, `${tag}: the full page, all 17 sections visible, no viewer ` + JSON.stringify(r));
+      await p.click('#sg-main .sg-cat a[href="#calls"]'); await sleep(300);
+      ok(await p.evaluate(() => location.hash === '#calls' && Math.abs(document.getElementById('calls').getBoundingClientRect().top) < innerHeight), `${tag}: section links work`);
+      ok(subjectReqs(log, 0).filter(u => /^assets\//.test(u)).length === 0, `${tag}: no subject data requested before an Open`);
+      const n = log.reqs.length; await p.click('#em-open'); const up = await waitFor(p, () => window.__sgLandsatState && __sgLandsatState.state === 'ready', 20000);
+      ok(up && log.reqs.slice(n).some(u => /assets\/signals\/landsat\//.test(u)) && !(await p.evaluate(() => !!window.__sgTiles)), `${tag}: Open buttons work; still no viewer`); };
+    const routeWith = async (p, re, fn) => p.route(re, fn);
+    { const { p, ctx, log } = await newPage(browser); await p.goto(BASE + FLAG); const up = await waitFor(p, () => !!window.__sgTiles, 8000);
+      const order = log.reqs.filter(u => /signals-tiles\.(css|js)/.test(u)).map(u => u.split('?')[0]);
+      ok(up && JSON.stringify(order) === JSON.stringify(['signals-tiles.css', 'signals-tiles.js']) && !(await p.$('.st-banner')), 'L1 normal: style sheet first, then the script; viewer started; no notice ' + JSON.stringify(order));
+      await p.reload(); ok(await waitFor(p, () => !!window.__sgTiles, 8000) && !(await p.$('.st-banner')), 'L2 warm cache (reload): viewer started; no notice');
+      ok(log.errors.length === 0, 'L1/L2 no page errors'); await ctx.close(); }
+    for (const [tag, kind] of [['L3 style sheet 404', '404'], ['L4 style sheet fails its fingerprint', 'sri']]) {
+      const { p, ctx, log } = await newPage(browser);
+      await routeWith(p, /signals-tiles\.css(\?|$)/, r => kind === '404' ? r.fulfill({ status: 404, body: '' }) : r.fulfill({ contentType: 'text/css', body: read('signals-tiles.css') + ' ' }));
+      await p.goto(BASE + FLAG + '#em'); await sleep(1500);
+      const b = await p.evaluate(() => (document.querySelector('.st-banner') || {}).textContent || '');
+      ok(/could not be loaded \(its style sheet could not be fetched or did not match its fingerprint\)/.test(b) && /full page, with every section/.test(b), `${tag}: honest notice (${b})`);
+      ok(!log.reqs.some(u => /signals-tiles\.js/.test(u)), `${tag}: the viewer script is never requested`);
+      await fullPageUsable(p, log, tag); await sleep(1500);
+      ok(!(await p.evaluate(() => !!window.__sgTiles)) && (await p.$$('.st-banner')).length === 1 && log.errors.length === 0, `${tag}: nothing starts later; one notice; no page errors (${log.errors.join('; ')})`); await ctx.close(); }
+    { const { p, ctx, log } = await newPage(browser); let rel; const gate = new Promise(x => { rel = x; });
+      await routeWith(p, /signals-tiles\.css(\?|$)/, async r => { await gate; try { await r.fallback(); } catch (e) { /* aborted */ } });
+      await p.goto(BASE + FLAG, { waitUntil: 'domcontentloaded' }); await sleep(1500);   // the held style sheet delays the load event, not rendering
+      const r = await p.evaluate(() => ({ host: !!window.__sgTiles, visible: [...document.querySelectorAll('#sg-main > section')].every(s => !s.hidden), banner: !!document.querySelector('.st-banner') }));
+      ok(!r.host && r.visible && !r.banner && !log.reqs.some(u => /signals-tiles\.js/.test(u)), 'L5 style sheet delayed: meanwhile the full page is shown and the script is not requested ' + JSON.stringify(r));
+      await p.click('#sg-main .sg-cat a[href="#calls"]'); await sleep(200);
+      ok(await p.evaluate(() => location.hash === '#calls'), 'L5 meanwhile section links work');
+      rel(); const up = await waitFor(p, () => !!window.__sgTiles, 8000);
+      ok(up && (await T(p)).active === 'calls' && !(await p.$('.st-banner')), 'L5 once it arrives the viewer starts, on the anchor the visitor chose');
+      ok(subjectReqs(log, 0).filter(u => /^assets\//.test(u)).length === 0 && log.errors.length === 0, 'L5 no subject data requested; no page errors'); await ctx.close(); }
+    for (const [tag, kind] of [['L6 script 404', '404'], ['L7 script fails its fingerprint', 'sri']]) {
+      const { p, ctx, log } = await newPage(browser);
+      await routeWith(p, /signals-tiles\.js(\?|$)/, r => kind === '404' ? r.fulfill({ status: 404, body: '' }) : r.fulfill({ contentType: 'application/javascript', body: read('signals-tiles.js') + '\n' }));
+      await p.goto(BASE + FLAG + '#em'); await sleep(1500);
+      const b = await p.evaluate(() => (document.querySelector('.st-banner') || {}).textContent || '');
+      ok(/could not be loaded \(its script could not be fetched or did not match its fingerprint\)/.test(b), `${tag}: honest notice (${b})`);
+      await fullPageUsable(p, log, tag); ok(log.errors.length === 0, `${tag}: no page errors`); await ctx.close(); }
     // ---------- B. host start, no hash: compact welcome, tiles, links
     console.log('B. host start');
     { const { p, ctx, log } = await newPage(browser); await p.goto(BASE + FLAG); await waitFor(p, () => !!window.__sgTiles, 5000);

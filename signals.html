@@ -956,8 +956,13 @@ const stop=w=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textC
 (window.__sgLoaders=window.__sgLoaders||{}).mk=Object.freeze({get pending(){return!!s},cancel(m){if(!s)return false;g++;drop();b.disabled=false;b.textContent=L;st.textContent=m;return true}});
 addEventListener('pagehide',()=>stop('when you left'));addEventListener('hashchange',()=>{if(location.hash!=='#radioastro')stop('when you left this section')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop('because the page was hidden')})})();</script>
-<script>/* Signals viewer (tiles host), the default view since the SIGNALS tiles release. signals.html?design=full is the full page: every section on one page, without the host. */
-(()=>{if(/(^|&)design=full(&|$)/.test(location.search.slice(1)))return;const c=document.createElement('link');c.rel='stylesheet';c.href='signals-tiles.css?v=202612171500';c.integrity='sha384-hmZ1cl78UsEA6DWZS02lJeMH8QuOzIhMWVGw7UjoAT2eFXUX/eWa5EXrz2UK+kD/';document.head.appendChild(c);
-const s=document.createElement('script');s.src='signals-tiles.js?v=202612171500';s.integrity='sha384-UQCa97mRPPPWgnNr3mnSPYe6J6yp+aBye3O8TUSkJHOFdJOMTXuJDZGd6soXyE0k';s.onerror=()=>{const p=document.createElement('p');p.className='st-banner';p.setAttribute('role','status');p.textContent='The signal viewer could not be loaded (fetch or fingerprint). The page below is the full page, with every section.';document.getElementById('sg-main').prepend(p)};document.body.appendChild(s)})();</script>
+<script>/* Signals viewer (tiles host), the default view since the SIGNALS tiles release. signals.html?design=full is the full page: every section on one page, without the host.
+ The host starts only after its style sheet has loaded and passed its fingerprint; if either file cannot be fetched or fails its fingerprint, this stays the full page with a notice. One outcome only: a late load or error changes nothing. */
+(()=>{if(/(^|&)design=full(&|$)/.test(location.search.slice(1)))return;let done=false;
+const note=w=>{const p=document.createElement('p');p.className='st-banner';p.setAttribute('role','status');p.textContent='The signal viewer could not be loaded ('+w+'). The page below is the full page, with every section.';document.getElementById('sg-main').prepend(p)};
+const c=document.createElement('link');c.rel='stylesheet';c.href='signals-tiles.css?v=202612171500';c.integrity='sha384-hmZ1cl78UsEA6DWZS02lJeMH8QuOzIhMWVGw7UjoAT2eFXUX/eWa5EXrz2UK+kD/';
+c.onerror=()=>{if(done)return;done=true;c.remove();note('its style sheet could not be fetched or did not match its fingerprint')};
+c.onload=()=>{if(done)return;done=true;const s=document.createElement('script');s.src='signals-tiles.js?v=202612171500';s.integrity='sha384-UQCa97mRPPPWgnNr3mnSPYe6J6yp+aBye3O8TUSkJHOFdJOMTXuJDZGd6soXyE0k';s.onerror=()=>{note('its script could not be fetched or did not match its fingerprint')};document.body.appendChild(s)};
+document.head.appendChild(c)})();</script>
 </body>
 </html>
