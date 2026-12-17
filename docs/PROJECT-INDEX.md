@@ -1,6 +1,6 @@
 # Mother Earth: project index (brief, architecture, features, roadmap, archive)
 
-Rev 1, 10 Dec 2026 · Claude; current rows updated at the GloTEC close-out, 17 Dec 2026. One map of the project: what it is, how it is built, every feature with its governing spec and latest handover or close-out, the roadmap inputs, and how to reach archived material. Paths are repository paths unless marked "Mac".
+Rev 1, 10 Dec 2026 · Claude; current rows updated at the SIGNALS tiles close-out, 17 Dec 2026. One map of the project: what it is, how it is built, every feature with its governing spec and latest handover or close-out, the roadmap inputs, and how to reach archived material. Paths are repository paths unless marked "Mac".
 
 ## 1. Brief
 Mother Earth is Chad's personal control centre: one browser globe showing the latest observations of the planet from open feeds, plus dedicated pages, built so that every later page follows the same rules. Promise: **"See what was observed, what differs from its own comparison period, and what remains unknown — including unknown coverage."** Non-commercial, no advertising, no charge; reachable during development, with access to be restricted later. Chad expects at least 20 more major specs before branching into other things. Original brief (30 Oct 2026): `docs/PROJECT-BRIEF.md`; GPT's copy `docs/GPT-PROJECT-BRIEF.md`. Rules: `docs/WORKING-RULES.md`. Process: `docs/workflow/MOTHER-EARTH-WORKFLOW.md`.

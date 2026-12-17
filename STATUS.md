@@ -19,6 +19,16 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
   - Project-only text archived: docs/archive/project-2026-12-17/.
 - **Next (Chad): Moon, then Sun.** The next thread orients, then prepares a bounded docs-only Moon layout assessment for GPT. No Moon build.
 - **Raise only:** XRS on/after 18 Dec; organic soil around 25 Dec; ATAP after 15 Jan 2027.
+- **Addendum (19:46 SAST, clock reading):**
+  - **Mac mirror:** synced preserve-first to 8ebcbe5a; log in _sync-preserved/2026-12-17-signals-tiles-closeout/.
+    - 4,811 paths were already identical.
+    - 58 differed, and all were earlier Git blobs (no true local edits); each was copied to before/ first.
+    - 538 were missing.
+    - 596 written; after the sync, 5,407/5,407 equal by Git blob.
+  - **Project:** 14 → 10 documents (the four SIGNALS tiles documents removed after proof); knowledge 148,518 → 114,491. START-HERE, PROJECT-INDEX and HANDOVER-CURRENT replaced from Git.
+  - **Pages:** run 50117041633 for 8ebcbe5a, success; 0/204 served paths changed since d33dfd75; signals-iono-activated 55/0 after the records commit.
+  - **Container:** named scratch removed; /tmp/code-sign present.
+  - **Records:** PROJECT-INDEX header line updated in this commit; the mirror then takes this commit's two files.
 
 ## 17 Dec, 19:08 SAST (clock reading) — **SIGNALS tiles RELEASED: merge d33dfd75 live, 204/204** (HOLD for GPT post-release review)
 - **Chad (17 Dec):** "Approve: merge and publish SIGNALS tiles candidate 620da741cf6da2b08eb68520e80e5f91ae66d8f1 from signals-tiles-rc, using the reviewed RC2 manifest and pinned verifier. File GPT's PASS first, check for drift, then verify the Pages build, live manifest, 204/204 pinned verification and focused smoke checks. No Worker, collector, settings or data changes. Hold for GPT's post-release review before cleanup and handover."
