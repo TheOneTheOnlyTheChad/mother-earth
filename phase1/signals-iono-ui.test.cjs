@@ -172,7 +172,7 @@ const ui = p => p.evaluate(() => ({ btnHidden: document.getElementById('io-open'
     {
       const js2 = JS.replace(`"${C.image[0]}",${C.image[1]},"${C.image[2]}"`, `"${C.image[0]}",${tiny.length},"${sha256(tiny)}"`);
       ok('7 setup: re-pinned module differs (pins replaced)', js2 !== JS);
-      await p.route('**/signals.html', r => r.fulfill({ contentType: 'text/html', body: HTML_EN.replace(/(s\.src='signals-iono\.js\?v=[^']+';s\.integrity=')[^']+'/, `$1${sri(js2)}'`) }));
+      await p.route('**/signals.html*', r => r.fulfill({ contentType: 'text/html', body: HTML_EN.replace(/(s\.src='signals-iono\.js\?v=[^']+';s\.integrity=')[^']+'/, `$1${sri(js2)}'`) }));
       await p.route('**/signals-iono.js*', r => r.fulfill({ contentType: 'application/javascript', body: js2 }));
       await p.route('**/assets/signals/ionosphere/**', r => r.fulfill({ body: tiny, contentType: 'image/webp' }));
       await p.goto('http://localhost/signals.html?design=full'); await p.click('#io-open'); await settle(p); const s = await St(p), u = await ui(p);
