@@ -1,0 +1,6 @@
+      legend (TEC view, 1280 px): 308 × 83 px
+      measured (headless SwiftShader on a 2-core container; not a real GPU or phone): click→ready 808 ms; {"fetchMs":188,"decodeMs":0.7,"paintMs":21.8}
+      legend (support view, 1280 px): 308 × 116 px
+      rendered placement: 6/6 looked-down bins nearest their own class colour
+      deadline: unavailable after 15704 ms
+glotec-ui: 102 passed, 0 failed

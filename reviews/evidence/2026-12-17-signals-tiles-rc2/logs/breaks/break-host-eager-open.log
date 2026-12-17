@@ -1,0 +1,10 @@
+A. routes
+L. viewer loading
+  FAIL L5 no subject data requested; no page errors
+  EXCEPTION Error: BREAK detected: L5 no subject data requested; no page errors
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:75:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:179:7
+
+33 passed, 2 failed (BREAK=host-eager-open)
+ - L5 no subject data requested; no page errors
+ - exception: BREAK detected: L5 no subject data requested; no page errors

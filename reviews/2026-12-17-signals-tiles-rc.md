@@ -1,6 +1,6 @@
 # SIGNALS tiles release candidate: the central signal viewer as the default view of signals.html
 
-17 December 2026 · Claude · **RELEASE CANDIDATE for GPT's final review.** No merge or deployment. Production needs Chad's own `Approve:` line naming the exact candidate.
+17 December 2026 · Claude · **RC rev 2 for GPT's focused recheck** (rev 1, candidate `e88bdba4`: GPT REVISE R1, §11). No merge or deployment. Production needs Chad's own `Approve:` line naming the exact candidate.
 
 ## 0. Instruction
 
@@ -19,10 +19,11 @@
 | Passed preview | `signals-tiles-d2` at `ffd1c02c14249bbc087b84fabb39e9303f1b01cf` (GPT: PASS for RC preparation); records head `3a0dc695` |
 | RC branch | `signals-tiles-rc`, from main |
 | Part 1 | `8e45764e`: one commit on main carrying the preview's tree (as at `3a0dc695`; served files byte-identical to `ffd1c02c`) and the design-assessment records (`signals-design-assessment` `2dd13794`, including R12 parked) |
-| **Served candidate** | **`e88bdba43d2a6131bb8ca016a5c351c40e11628c`**: part 1 plus the RC changes (§2). Later commits change tests and records only. |
+| **Served candidate (rev 2)** | **`620da741cf6da2b08eb68520e80e5f91ae66d8f1`**: rev 1's candidate plus the R1 bootstrap fix (§11). Later commits change tests and records only. |
+| Rev 1 candidate (superseded) | `e88bdba43d2a6131bb8ca016a5c351c40e11628c`: part 1 plus the RC changes (§2). Its manifest (`5178ddbd…`) and verifier (`09d60b32…`) are kept as records and **must not be used for release**. |
 | RC branch head | given in the RC hand-back |
-| Manifest | `reviews/evidence/2026-12-17-signals-tiles-rc-manifest.json` (§7) |
-| Pinned verifier | `reviews/evidence/2026-12-17-signals-tiles-rc-live-verify.js` (§7) |
+| Manifest (rev 2) | `reviews/evidence/2026-12-17-signals-tiles-rc2-manifest.json` (§11) |
+| Pinned verifier (rev 2) | `reviews/evidence/2026-12-17-signals-tiles-rc2-live-verify.js` (§11) |
 
 **Ancestry:** the candidate's only parent chain is part 1 → main. No preview-branch commit is an ancestor, including `679f4071`, which carried the opened-ionogram render; checked with `git merge-base --is-ancestor`.
 - Merging the candidate brings none of that history into main.
@@ -36,7 +37,7 @@ These are the served changes since `ffd1c02c`, in `signals.html` (bootstrap) and
 - **The viewer is the default.**
   - The bootstrap loads the viewer unless the query contains `design=full`.
   - `signals.html?design=full` is the full page, with every section and without the viewer.
-  - The full page is also what a visitor gets when the viewer's files can't be fetched or fail their fingerprint (bootstrap banner), or when the viewer can't start (the guarded rollback, unchanged).
+  - The full page is also what a visitor gets when the viewer's files can't be fetched or fail their fingerprint (bootstrap banner), or when the viewer can't start (the guarded rollback, unchanged). *(Rev 1 claimed this for both files but only handled the script; GPT R1 found the style-sheet path. Fixed in rev 2, §11.)*
   - `?design=tiles`, the preview's route, still opens the viewer; so does any other `design` value.
 - **Links:** "All sections, one page" and every viewer route to the full page (an anchor the viewer doesn't own, such as the catalogue) now carry `?design=full`. The site header's Signals tab stays `signals.html`, so it opens the viewer.
 - **`?cap`** is clamped to 1–3 (it was 1–15 in the preview, for measurement). The default is 3.
@@ -163,7 +164,7 @@ Logs are in `reviews/evidence/2026-12-17-signals-tiles-rc/logs/`.
 - `signals.js` grows by 379 B.
 - Section module growth is in the cap table (§3).
 
-## 7. Served comparison
+## 7. Served comparison (rev 1, superseded; rev 2 in §11)
 
 | | |
 |---|---|
@@ -199,3 +200,73 @@ The release is one merge of the RC branch into main.
   - `signals-s1pair-ui` 0e–0h fail on main too (carried).
 - **Pre-existing wording:** §2 Spectral's "about 15 KB" is not changed in this release.
 - **Still parked or paused:** R12 parked; Unified Workspace paused; C1 blocked and protected; GloTEC unchanged.
+
+## 11. Rev 2: GPT's final RC review (REVISE R1) and the fix
+
+**GPT's final RC review** of rev 1 (`e88bdba4`) is **REVISE, R1 only**. It is filed unchanged:
+- review: `reviews/2026-12-17-signals-tiles-rc-final-review-gpt.md` (`a1d27567…a1c0`);
+- evidence ZIP: `reviews/evidence/2026-12-17-signals-tiles-rc-final-review-gpt/` (`ab04a070…2384`).
+
+The ZIP holds no image or payload, and the activation export check passes with it in the tree.
+
+**Chad (17 Dec, verbatim):** "Bro, GPT's final RC review is REVISE for R1 only. File his review and evidence unchanged. Confirm the viewer stylesheet loads successfully before starting the host. If it fails fetch or integrity, retain the full page with an honest notice and working controls. Add focused failure and delayed-load checks, preserving the existing script/startup fallback. Return a new exact candidate, manifest and pinned verifier for GPT's focused recheck. The accepted limits and previously passed subject work stand. No deployment yet."
+
+**R1 (found by GPT):** rev 1's bootstrap appended the style sheet and immediately appended the self-starting script. A style sheet that returned 404, or failed its fingerprint, still let the host start: the full page's sections were hidden, the viewer was unstyled, and no notice appeared. Rev 1's §2 claim covered both files but was only true for the script.
+
+**Fix (`signals.html` bootstrap only; +501 B, 148,895 → 149,396 B):**
+- The viewer's script is requested only from the style sheet's `load` event, that is, after it was fetched and passed its SRI.
+- On the style sheet's `error` (fetch or fingerprint), the link is removed and the page stays the full page. The notice reads: "The signal viewer could not be loaded (its style sheet could not be fetched or did not match its fingerprint). The page below is the full page, with every section."
+- **One outcome only:** a single `done` flag, so a late load or error changes nothing.
+- The script failure path is unchanged: the same honest notice, naming the script, with the full page kept. The viewer's style sheet stays, because every rule in it is scoped to the viewer's own classes and it styles the notice. Checked: no selector outside `.st-*`, `#st-*` or `body.st-on`.
+- The guarded startup rollback and `?design=full` are unchanged.
+- No module, data, layout or other page changed. The viewer files are byte-identical to rev 1 (39,123 B, within the accepted 42,000 B).
+
+**New focused checks (group L, tiles suite):**
+- **L1:** normal default: the style sheet, then the script; the viewer starts; no notice.
+- **L2:** warm cache (reload): same.
+- **L3:** style sheet 404. **L4:** style sheet fails its fingerprint (one changed byte, unchanged pin). In both:
+  - the honest notice, and the viewer script never requested;
+  - the full page with all 17 sections visible and no viewer;
+  - catalogue section links work, and an Open button loads its section;
+  - no subject data before an Open; nothing starts later; one notice; no page errors.
+- **L5:** style sheet delayed by 1.5 s:
+  - meanwhile the full page shows, links work, and the script isn't requested;
+  - when it arrives the viewer starts, on the anchor the visitor chose;
+  - no subject data; no errors.
+- **L6:** script 404. **L7:** script fails its fingerprint. Each: the honest notice naming the script, and the full page usable as in L3.
+- **Existing, unchanged and passing:** J (partial startup failure at six stages), I1/I2, A1–A4 (`?design=full`), A9 (cap 1–3) and H14 (anchors).
+- **New breaks:**
+  - `rc-css-no-barrier` (the script starts without waiting for the style sheet) fails L3, with no notice;
+  - `rc-css-error-ignored` (a style-sheet error still starts the viewer) fails L3, because the script is requested.
+
+**Results on rev 2:**
+- Focused suite **550 passed, 0 failed (`logs/signals-tiles-proof.log`)**; deliberate breaks **46/46 make the suite fail (the 44 of rev 1 plus the two new; `logs/breaks/SUMMARY.txt`). `host-eager-open` is now caught first by L5 (it loads subject data by itself)**.
+- Every SIGNALS suite as in rev 1 (§5), re-run on rev 2:
+  - animals 108/0, bandplan 81/0, c8 29/0, gw 179/0, infrasound 122/0, iono-activated 55/0, iono-ui 38/0, landsat 95/0, magnetic 110/0, nav 3,886/0, overview 46/46, radio 35/0, radioastro 57/57;
+  - s1pair 56/4 (0e–0h carried, as on main);
+  - s2pair 89/0, schumann-longterm 112/0, schumann 153/0, seismic-compare 93/0, seismic-modes 108/0, seismic-targeted 53/0, seismic 80/0, solar 76/0, sound 87/0, soundscape 81/0, spectral-oli 85/0, spectral 87/0, swelldir 83/0, signals-ui 66/0;
+  - glotec-ui 102/0, brand-ui 2,204/0, historical gates 66/0;
+  - animals-tab-ui and timeline-ui fail identically on main (environment).
+- Logs are in `reviews/evidence/2026-12-17-signals-tiles-rc2/`.
+
+**Page accounting (rev 2):** first visit with no Open (local, uncompressed; `page-accounting.json`):
+
+| Route | Requests | Bytes | Subject data |
+|---|---|---|---|
+| main default | 5 | 263,939 | 0 |
+| RC default (viewer) | 7 | 312,167 (+48,228) | 0 |
+| RC `?design=full` | 5 | 273,044 (+9,105) | 0 |
+
+Both RC rows are 501 B above rev 1 (the larger bootstrap). First-Open figures are unchanged (§6).
+
+**Served comparison (rev 2):**
+
+| | |
+|---|---|
+| Manifest | `reviews/evidence/2026-12-17-signals-tiles-rc2-manifest.json`, **204 paths**, 37,920 B, sha256 **`d9e7780bb47bbf867d3d46b0ddbcb54249c81ab571f63fe113ef6262adf4b2cc`**; base: in-force GloTEC `e90e809c…7b46`; candidate **`620da741`**; **added 2, changed 21, removed 0**; only `signals.html` differs from the rev 1 manifest |
+| Pinned verifier | `reviews/evidence/2026-12-17-signals-tiles-rc2-live-verify.js`, 25,501 B, sha256 **`3ac4d1c69aae38de057866727770a07b9f408c86328770861bdf8dfeb88adfef`** |
+| Written from | a clean `git archive` export of `620da741` |
+| `--check` | on a second clean export with the manifest added: **equal: 204 paths; added 2, changed 21, removed 0** |
+| Local run | the verifier unchanged except its `SITE` constant, against a local server of the export: **manifest_ok true, 204/204**. **Controls:** tampering each of the 23 added or changed paths fails exactly that path (203/204), a tampered manifest gives manifest_ok false, and all 204 pass again after restoring (`reviews/evidence/2026-12-17-signals-tiles-rc2/verifier-local-run-and-controls.json`). |
+
+**Rollback:** unchanged from §8. Revert the merge, then the in-force GloTEC verifier must give 202/202.

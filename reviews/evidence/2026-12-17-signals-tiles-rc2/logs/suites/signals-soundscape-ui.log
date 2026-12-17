@@ -1,0 +1,3 @@
+measured: signals.html growth over the frozen base 28325 B; module 15343 grid 230400 json 17723
+measured: C8 first use 263466 B (module 15343 + grid 230400 + JSON 17723 )
+signals-soundscape-ui: 81 passed, 0 failed

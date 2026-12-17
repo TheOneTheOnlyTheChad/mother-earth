@@ -1,0 +1,10 @@
+A. routes
+L. viewer loading
+  FAIL L3 style sheet 404: the viewer script is never requested
+  EXCEPTION Error: BREAK detected: L3 style sheet 404: the viewer script is never requested
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:75:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:167:7
+
+17 passed, 2 failed (BREAK=rc-css-error-ignored)
+ - L3 style sheet 404: the viewer script is never requested
+ - exception: BREAK detected: L3 style sheet 404: the viewer script is never requested

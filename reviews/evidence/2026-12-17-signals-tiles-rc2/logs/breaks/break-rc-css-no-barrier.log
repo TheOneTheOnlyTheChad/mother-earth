@@ -1,0 +1,10 @@
+A. routes
+L. viewer loading
+  FAIL L3 style sheet 404: honest notice ()
+  EXCEPTION Error: BREAK detected: L3 style sheet 404: honest notice ()
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:75:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:166:7
+
+16 passed, 2 failed (BREAK=rc-css-no-barrier)
+ - L3 style sheet 404: honest notice ()
+ - exception: BREAK detected: L3 style sheet 404: honest notice ()

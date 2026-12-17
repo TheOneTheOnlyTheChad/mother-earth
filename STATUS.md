@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 17 Dec 2026
 
+## 17 Dec, 18:35 SAST (clock reading) — **SIGNALS tiles RC rev 2: GPT final review R1 fixed; for focused recheck** (branch `signals-tiles-rc`; no merge or deployment)
+- **Chad (17 Dec):** "Bro, GPT's final RC review is REVISE for R1 only. File his review and evidence unchanged. Confirm the viewer stylesheet loads successfully before starting the host. If it fails fetch or integrity, retain the full page with an honest notice and working controls. Add focused failure and delayed-load checks, preserving the existing script/startup fallback. Return a new exact candidate, manifest and pinned verifier for GPT's focused recheck. The accepted limits and previously passed subject work stand. No deployment yet."
+- GPT final RC review (REVISE R1) filed unchanged (`a1d27567…a1c0`, evidence `ab04a070…2384`).
+- **Fix (bootstrap only, +501 B):** the viewer script is requested only after its style sheet has loaded and passed its fingerprint. A style-sheet failure keeps the full page with an honest notice; one outcome only.
+- **Checks:** L1–L7 (normal, warm cache, CSS 404, CSS SRI, CSS delayed, JS 404, JS SRI) and two new breaks. Focused 550/0; 46/46 breaks; every SIGNALS suite as in rev 1.
+- **Served candidate `620da741cf6da2b08eb68520e80e5f91ae66d8f1`.** Manifest `…-rc2-manifest.json` 204 paths, added 2 / changed 21 / removed 0, `d9e7780bb47bbf867d3d46b0ddbcb54249c81ab571f63fe113ef6262adf4b2cc`. Verifier `…-rc2-live-verify.js` `3ac4d1c69aae38de057866727770a07b9f408c86328770861bdf8dfeb88adfef`: local 204/204; 24/24 tamper controls; `--check` equal.
+- Rev 1's candidate, manifest and verifier are superseded and not for release. Record `reviews/2026-12-17-signals-tiles-rc.md` §11. HOLD for GPT's focused recheck, then Chad's own exact-candidate Approve line.
+
 ## 17 Dec, 16:36 SAST (clock reading) — **SIGNALS tiles RC for GPT's final review** (branch `signals-tiles-rc`; no merge or deployment)
 - **Chad (17 Dec):** "Bro, GPT's focused recheck is PASS at ffd1c02c14249bbc087b84fabb39e9303f1b01cf. File his recheck, evidence and separately labelled public-filing derivative. Correct the hash and stale cap wording identified in his report. Record that the duplicate-copy restriction is our export safeguard; don't describe it as an explicit SANSA screenshot ban. Keep the screenshot excluded. Don't rewrite or force-push history. Prepare a clean RC from current main carrying the reviewed changes without the image-containing preview ancestry. Return the exact RC, manifest and pinned verifier for GPT's final review. No deployment yet."
 - **Chad's decisions:** tiles become the default, with `?design=full` as the full-page fallback; `?cap` kept to 1–3. Earlier: §8 caps accepted; default retention 3.

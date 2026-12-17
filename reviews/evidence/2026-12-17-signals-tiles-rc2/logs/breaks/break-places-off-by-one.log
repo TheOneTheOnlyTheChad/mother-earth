@@ -1,0 +1,20 @@
+A. routes
+L. viewer loading
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+I. fail-safes
+K. layout
+  FAIL K20 1440x900: keyboard choice (first place) marks its pixel, selects its table row and fills the readout {"v":"1","sel":1,"head":"Atlantic off Sea Point"}
+  EXCEPTION Error: BREAK detected: K20 1440x900: keyboard choice (first place) marks its pixel, selects its table row and fills the readout {"v":"1","sel":1,"head":"Atlantic off Sea Point"}
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:75:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:452:9
+
+186 passed, 2 failed (BREAK=places-off-by-one)
+ - K20 1440x900: keyboard choice (first place) marks its pixel, selects its table row and fills the readout {"v":"1","sel":1,"head":"Atlantic off Sea Point"}
+ - exception: BREAK detected: K20 1440x900: keyboard choice (first place) marks its pixel, selects its table row and fills the readout {"v":"1","sel":1,"head":"Atlantic off Sea Point"}
