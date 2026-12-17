@@ -270,3 +270,26 @@ Both RC rows are 501 B above rev 1 (the larger bootstrap). First-Open figures ar
 | Local run | the verifier unchanged except its `SITE` constant, against a local server of the export: **manifest_ok true, 204/204**. **Controls:** tampering each of the 23 added or changed paths fails exactly that path (203/204), a tampered manifest gives manifest_ok false, and all 204 pass again after restoring (`reviews/evidence/2026-12-17-signals-tiles-rc2/verifier-local-run-and-controls.json`). |
 
 **Rollback:** unchanged from §8. Revert the merge, then the in-force GloTEC verifier must give 202/202.
+
+## 12. Release (17 Dec 2026)
+
+**Chad (17 Dec), verbatim:** "Approve: merge and publish SIGNALS tiles candidate 620da741cf6da2b08eb68520e80e5f91ae66d8f1 from signals-tiles-rc, using the reviewed RC2 manifest and pinned verifier. File GPT's PASS first, check for drift, then verify the Pages build, live manifest, 204/204 pinned verification and focused smoke checks. No Worker, collector, settings or data changes. Hold for GPT's post-release review before cleanup and handover."
+
+1. **GPT's PASS filed first, unchanged:** `reviews/2026-12-17-signals-tiles-rc2-final-recheck-gpt.md` (sha256 `e3014ec85c63f8a28838fd6242e7e7999590593983dda718ffef18d9ff34ff9a`) and its evidence ZIP (`8ee8fbf45ebe9525da4b05679a350e19d8ab6a8c2e597416bcfb4a782e04ec6b`), on `signals-tiles-rc` as a records-only commit. `signals-iono-activated` gave 55/0 after filing.
+2. **Drift check:** `main` was `d5a9e2f7` and `signals-tiles-rc` was the reviewed `e9ccb7e6`, both unchanged. Since the candidate, only `reviews/` and `STATUS.md` changed.
+3. **Merge:** `d33dfd7542d1c45e379546586422ab9657edd769` (a `--no-ff` merge of `signals-tiles-rc` into `d5a9e2f7`). Before pushing, a clean export of the merge matched all 204 manifest paths (bytes and sha256); the manifest and verifier hashes are the pinned ones; `679f4071` is not an ancestor. Pushed `d5a9e2f7..d33dfd75`.
+4. **Pages build:** run 50108102405, "pages build and deployment", head `d33dfd75`: **completed, success** (17:02:01 UTC).
+5. **Live manifest and verifier, fetched from the site before running:** manifest 37,920 B `d9e7780b…2cc`; verifier 25,501 B `3ac4d1c6…eadfef`; both equal the pins.
+6. **Pinned verifier, unchanged, on the live site** (Claude desktop app's built-in browser): **manifest_ok true, 204/204**, no failures, 19:03:56–19:05:32 SAST (`reviews/evidence/2026-12-17-signals-tiles-release/live-verify-report.json`).
+7. **Focused live smoke checks, all pass** (`live-smoke.json`):
+   - the default viewer starts with the style sheet before the script, `cap` is 3, and no subject data is requested before Open;
+   - Magnetic Open fetches only its file and shows its readout;
+   - sound: no autoplay; Play and Stop work; leaving silences it;
+   - retention stays bounded: on a subject switch the least-recent subject is evicted, leaving 3;
+   - `?design=full`: no viewer files, all 17 sections;
+   - `#ionosphere`, `#glotec` (with the NOAA SWPC explanation) and `#calls` route correctly.
+   One first attempt clicked a hidden section's button by script; it is disclosed there and was redone from a fresh load using the UI path only.
+8. **Not touched:** Worker, hub, collector, settings and data; no other page changes beyond the manifest.
+9. **Rollback (unchanged):** revert merge `d33dfd75` (`git revert -m 1`) and push; the GloTEC verifier (`ae1fabb4…`) must then give 202/202.
+
+**HOLD** for GPT's post-release review before cleanup and handover. The preview and RC branches are kept.

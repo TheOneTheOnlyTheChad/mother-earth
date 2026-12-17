@@ -4,6 +4,16 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 17 Dec 2026
 
+## 17 Dec, 19:08 SAST (clock reading) — **SIGNALS tiles RELEASED: merge d33dfd75 live, 204/204** (HOLD for GPT post-release review)
+- **Chad (17 Dec):** "Approve: merge and publish SIGNALS tiles candidate 620da741cf6da2b08eb68520e80e5f91ae66d8f1 from signals-tiles-rc, using the reviewed RC2 manifest and pinned verifier. File GPT's PASS first, check for drift, then verify the Pages build, live manifest, 204/204 pinned verification and focused smoke checks. No Worker, collector, settings or data changes. Hold for GPT's post-release review before cleanup and handover."
+- GPT final recheck PASS filed unchanged (e3014ec8, evidence 8ee8fbf4). No drift (main d5a9e2f7, branch e9ccb7e6).
+- Merge d33dfd75: served bytes equal the manifest at 204/204 before push.
+- Pages run 50108102405 succeeded. Live manifest d9e7780b and verifier 3ac4d1c6 both equal their pins.
+- Pinned verifier on the live site: manifest_ok true, 204/204. Six focused smoke checks pass.
+- Record: reviews/2026-12-17-signals-tiles-rc.md §12; evidence reviews/evidence/2026-12-17-signals-tiles-release/.
+- No Worker, collector, settings or data change. Rollback: revert d33dfd75, then the GloTEC verifier must give 202/202.
+- HOLD: GPT post-release review, then cleanup and handover. Raise only: XRS on/after 18 Dec; organic soil around 25 Dec; ATAP after 15 Jan 2027 (drafted to Chad first).
+
 ## 17 Dec, 18:35 SAST (clock reading) — **SIGNALS tiles RC rev 2: GPT final review R1 fixed; for focused recheck** (branch `signals-tiles-rc`; no merge or deployment)
 - **Chad (17 Dec):** "Bro, GPT's final RC review is REVISE for R1 only. File his review and evidence unchanged. Confirm the viewer stylesheet loads successfully before starting the host. If it fails fetch or integrity, retain the full page with an honest notice and working controls. Add focused failure and delayed-load checks, preserving the existing script/startup fallback. Return a new exact candidate, manifest and pinned verifier for GPT's focused recheck. The accepted limits and previously passed subject work stand. No deployment yet."
 - GPT final RC review (REVISE R1) filed unchanged (`a1d27567…a1c0`, evidence `ab04a070…2384`).

@@ -1,0 +1,40 @@
+{
+ "site": "https://theonetheonlythechad.github.io/mother-earth/",
+ "browser": "Claude desktop app built-in browser (pane hidden), 17 Dec 2026 ~19:06-19:15 SAST",
+ "checks": [
+  {
+   "id": "S1 default route",
+   "url": "signals.html",
+   "result": "viewer started (window.__sgTiles, body.st-on), no notice; signals-tiles.css requested before signals-tiles.js; 14 tiles; cap 3; all subjects hidden until chosen; no /assets/signals or /assets/glotec request; no audio playing; 'All sections, one page' href signals.html?design=full",
+   "pass": true
+  },
+  {
+   "id": "S2 representative Open/readout",
+   "result": "Magnetic: 'Not loaded' and no data before Open; Open (#sm-open) fetched her-2024-05-10-12-min.json only; state ready; status 'Ready'; readout 'Loaded: three days of one-minute magnetic-field values at Hermanus (definitive, INTERMAGNET).'",
+   "pass": true
+  },
+  {
+   "id": "S3 sound",
+   "result": "No audio before or after Open (sound ready with audio, not playing); Play starts, Stop stops; leaving while playing silences it (sound playing false, viewer playing 0, no unpaused audio element)",
+   "pass": true
+  },
+  {
+   "id": "S4 bounded retention",
+   "url": "signals.html?smoke=cap",
+   "result": "Via tiles and visible Open buttons only: magnetic, sound, gw, radioastro opened; on the next subject switch (em) the least-recent, magnetic, was evicted and released ('not loaded'), leaving 3 loaded (sound, radioastro, gw). Eviction runs on subject switch, as designed and tested (group G).",
+   "pass": true
+  },
+  {
+   "id": "S5 explicit full page",
+   "url": "signals.html?design=full",
+   "result": "no viewer file requested, no host, no notice; all 17 sections visible; no subject data",
+   "pass": true
+  },
+  {
+   "id": "S6 old anchors and GloTEC explanation",
+   "result": "#ionosphere opens the ionosphere subject with focus on io-h, 'Not loaded', no data; the GloTEC explanation (#glotec, NOAA SWPC) is visible there and #glotec scrolls it into view in the same subject; #calls opens Animal calls",
+   "pass": true
+  }
+ ],
+ "disclosed": "A first attempt clicked #mk-open by script while Magnetic was shown; that button belongs to the hidden Radio sky section, so the script loaded Radio sky outside the viewer's routing (not a path a visitor can take; hidden sections are not displayed). That run was discarded and S2/S4 were redone from a fresh load using only tiles and visible buttons. Desktop Chromium only; the pane was hidden, so no timing or visual claims."
+}
