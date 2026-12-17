@@ -1,0 +1,20 @@
+A. unflagged page
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+I. fail-safes
+K. layout
+D2. all subjects
+  FAIL D2i magnetic #sm-open: leaving cancels its code load; nothing opens later (ready)
+  EXCEPTION Error: BREAK detected: D2i magnetic #sm-open: leaving cancels its code load; nothing opens later (ready)
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:68:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:524:7
+
+380 passed, 2 failed (BREAK=d2-loader-cancel-noop)
+ - D2i magnetic #sm-open: leaving cancels its code load; nothing opens later (ready)
+ - exception: BREAK detected: D2i magnetic #sm-open: leaving cancels its code load; nothing opens later (ready)

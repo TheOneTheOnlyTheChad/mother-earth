@@ -1,0 +1,14 @@
+A. unflagged page
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+  FAIL F14 leaving pauses the recording and keeps its position [{"paused":false,"t":1.57}]
+  EXCEPTION Error: BREAK detected: F14 leaving pauses the recording and keeps its position [{"paused":false,"t":1.57}]
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:68:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:240:39
+
+97 passed, 2 failed (BREAK=host-resume-plays)
+ - F14 leaving pauses the recording and keeps its position [{"paused":false,"t":1.57}]
+ - exception: BREAK detected: F14 leaving pauses the recording and keeps its position [{"paused":false,"t":1.57}]

@@ -1,0 +1,11 @@
+A. unflagged page
+B. host start
+C. selection
+  FAIL C2 em: focus on the subject heading (got BODY)
+  EXCEPTION Error: BREAK detected: C2 em: focus on the subject heading (got BODY)
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:68:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:147:9
+
+29 passed, 2 failed (BREAK=host-no-focus)
+ - C2 em: focus on the subject heading (got BODY)
+ - exception: BREAK detected: C2 em: focus on the subject heading (got BODY)

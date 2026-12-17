@@ -1,0 +1,44 @@
+A. unflagged page
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+I. fail-safes
+K. layout
+  FAIL K1 1440px: the picture sits beside its view buttons
+  FAIL K3 1440px: the whole picture fits the window below the header (1138 ≤ 844)
+  FAIL K4 1440px: the selected-place readout sits beside the picture
+  FAIL K5 1440px: the legend and band explanation sit beside the picture
+  FAIL K6b 1440px: thermal readout beside the picture, with the table's own uncertainty heading (Kirstenbosch Garden: values in this view (from the table below)Surface temperature ± USGS estimated uncertainty35.6 ± 2.)
+  FAIL K7 1440px: after a subject switch the picture is redrawn beside its controls
+  FAIL K1 1280px: the picture sits beside its view buttons
+  FAIL K3 1280px: the whole picture fits the window below the header (1011 ≤ 744)
+  FAIL K4 1280px: the selected-place readout sits beside the picture
+  FAIL K5 1280px: the legend and band explanation sit beside the picture
+  FAIL K6b 1280px: thermal readout beside the picture, with the table's own uncertainty heading (Kirstenbosch Garden: values in this view (from the table below)Surface temperature ± USGS estimated uncertainty35.6 ± 2.)
+  FAIL K7 1280px: after a subject switch the picture is redrawn beside its controls
+  FAIL K10 the player sits directly under the spectrogram
+  FAIL K11 the cursor readout sits beside the spectrogram
+  FAIL K13 the labelled player sits beside the spectrogram, under the strain chart
+J. partial start failure
+
+218 passed, 15 failed (BREAK=layout-css-off)
+ - K1 1440px: the picture sits beside its view buttons
+ - K3 1440px: the whole picture fits the window below the header (1138 ≤ 844)
+ - K4 1440px: the selected-place readout sits beside the picture
+ - K5 1440px: the legend and band explanation sit beside the picture
+ - K6b 1440px: thermal readout beside the picture, with the table's own uncertainty heading (Kirstenbosch Garden: values in this view (from the table below)Surface temperature ± USGS estimated uncertainty35.6 ± 2.)
+ - K7 1440px: after a subject switch the picture is redrawn beside its controls
+ - K1 1280px: the picture sits beside its view buttons
+ - K3 1280px: the whole picture fits the window below the header (1011 ≤ 744)
+ - K4 1280px: the selected-place readout sits beside the picture
+ - K5 1280px: the legend and band explanation sit beside the picture
+ - K6b 1280px: thermal readout beside the picture, with the table's own uncertainty heading (Kirstenbosch Garden: values in this view (from the table below)Surface temperature ± USGS estimated uncertainty35.6 ± 2.)
+ - K7 1280px: after a subject switch the picture is redrawn beside its controls
+ - K10 the player sits directly under the spectrogram
+ - K11 the cursor readout sits beside the spectrogram
+ - K13 the labelled player sits beside the spectrogram, under the strain chart

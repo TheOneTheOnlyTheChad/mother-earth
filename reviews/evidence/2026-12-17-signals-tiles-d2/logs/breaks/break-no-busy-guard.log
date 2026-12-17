@@ -1,0 +1,18 @@
+A. unflagged page
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+I. fail-safes
+  FAIL I2 something already running: host refuses, released page
+  EXCEPTION Error: BREAK detected: I2 something already running: host refuses, released page
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:68:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:347:7
+
+130 passed, 2 failed (BREAK=no-busy-guard)
+ - I2 something already running: host refuses, released page
+ - exception: BREAK detected: I2 something already running: host refuses, released page

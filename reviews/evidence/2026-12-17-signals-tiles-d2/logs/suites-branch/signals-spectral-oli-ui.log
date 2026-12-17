@@ -1,0 +1,3 @@
+FAIL 0d A13 module within its cap (18760 <= 18500) 18760
+measured {"overlay":8989,"data":8741,"module":18760,"html":34424,"firstOpen":44875,"increment":17730,"cumulative":62605}
+signals-spectral-oli-ui: 84 passed, 1 failed

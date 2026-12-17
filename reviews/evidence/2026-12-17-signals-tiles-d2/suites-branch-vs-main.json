@@ -1,0 +1,212 @@
+[
+ {
+  "suite": "signals-animals-ui",
+  "branch": "107/1",
+  "main": "108/0",
+  "branch_only_fails": [
+   "19a module within the preview budget (≤ 55,000 B; assessment estimate was 30,000 B) 55290"
+  ]
+ },
+ {
+  "suite": "signals-bandplan-ui",
+  "branch": "77/3",
+  "main": "80/0",
+  "branch_only_fails": [
+   "0b module within 20000 B (Chad's cap, 11 Dec) 20321",
+   "0c first Open (module only) within 20000 B (Chad's cap, 11 Dec) 20321",
+   "0g released radio module bytes (as served) unchanged against the base"
+  ]
+ },
+ {
+  "suite": "signals-c8-solar-ids",
+  "branch": "29/0",
+  "main": "29/0",
+  "branch_only_fails": []
+ },
+ {
+  "suite": "signals-gw-ui",
+  "branch": "178/1",
+  "main": "179/0",
+  "branch_only_fails": [
+   "1h module within 30500 B (P1, raised by Chad after revision r1, 5 Dec) 32843"
+  ]
+ },
+ {
+  "suite": "signals-infrasound-ui",
+  "branch": "122/0",
+  "main": "122/0",
+  "branch_only_fails": []
+ },
+ {
+  "suite": "signals-iono-activated",
+  "branch": "54/1",
+  "main": "55/0",
+  "branch_only_fails": [
+   "0e reproducible: enable(disable(tree)) rebuilds the five activated files byte for byte [\"{\\\"disabled_copy\\\": \\\"/tmp/iono-act-ABohNm/disabled\\\", \\\"over"
+  ]
+ },
+ {
+  "suite": "signals-iono-disabled",
+  "branch": "not run",
+  "main": "not run",
+  "branch_only_fails": []
+ },
+ {
+  "suite": "signals-iono-ui",
+  "branch": "38/0",
+  "main": "38/0",
+  "branch_only_fails": []
+ },
+ {
+  "suite": "signals-landsat-ui",
+  "branch": "95/0",
+  "main": "95/0",
+  "branch_only_fails": []
+ },
+ {
+  "suite": "signals-magnetic-ui",
+  "branch": "110/0",
+  "main": "110/0",
+  "branch_only_fails": []
+ },
+ {
+  "suite": "signals-nav",
+  "branch": "3886/0",
+  "main": "3886/0",
+  "branch_only_fails": []
+ },
+ {
+  "suite": "signals-overview-ui",
+  "branch": "46/0",
+  "main": "46/0",
+  "branch_only_fails": []
+ },
+ {
+  "suite": "signals-radio-ui",
+  "branch": "35/0",
+  "main": "35/0",
+  "branch_only_fails": []
+ },
+ {
+  "suite": "signals-radioastro-ui",
+  "branch": "57/0",
+  "main": "57/0",
+  "branch_only_fails": []
+ },
+ {
+  "suite": "signals-s1pair-ui",
+  "branch": "52/7",
+  "main": "55/4",
+  "branch_only_fails": [
+   "0b loader integrity matches signals-s1pair.js",
+   "0c module ≤ 15,000 B 15936",
+   "0e signals.html growth against 3b0b531 > 0 and ≤ 2,500 B 12776",
+   "0i signals-landsat.js, signals-s2pair.js, §1 and Sentinel-2C data unchanged"
+  ]
+ },
+ {
+  "suite": "signals-s2pair-ui",
+  "branch": "88/1",
+  "main": "89/0",
+  "branch_only_fails": [
+   "0d module ≤ 15,000 B 15998"
+  ]
+ },
+ {
+  "suite": "signals-schumann-longterm-ui",
+  "branch": "110/1",
+  "main": "111/0",
+  "branch_only_fails": [
+   "0g released Feb 2023 module and data unchanged against the frozen base"
+  ]
+ },
+ {
+  "suite": "signals-schumann-ui",
+  "branch": "153/0",
+  "main": "153/0",
+  "branch_only_fails": []
+ },
+ {
+  "suite": "signals-seismic-compare-ui",
+  "branch": "89/2",
+  "main": "91/0",
+  "branch_only_fails": [
+   "§6 module byte-identical to main",
+   "§6 loader line unchanged"
+  ]
+ },
+ {
+  "suite": "signals-seismic-modes-ui",
+  "branch": "101/3",
+  "main": "104/0",
+  "branch_only_fails": [
+   "0 signals-seismic.js byte-identical to the base",
+   "0 signals-seismic-compare.js byte-identical to the base",
+   "0 §6 and C5 loader lines unchanged"
+  ]
+ },
+ {
+  "suite": "signals-seismic-targeted",
+  "branch": "53/0",
+  "main": "53/0",
+  "branch_only_fails": []
+ },
+ {
+  "suite": "signals-seismic-ui",
+  "branch": "80/0",
+  "main": "80/0",
+  "branch_only_fails": []
+ },
+ {
+  "suite": "signals-solar-ui",
+  "branch": "76/0",
+  "main": "76/0",
+  "branch_only_fails": []
+ },
+ {
+  "suite": "signals-sound-ui",
+  "branch": "87/0",
+  "main": "87/0",
+  "branch_only_fails": []
+ },
+ {
+  "suite": "signals-soundscape-ui",
+  "branch": "78/2",
+  "main": "80/0",
+  "branch_only_fails": [
+   "0e served module within its cap (15,000 B) 15343",
+   "0i released §4 module, FLAC, PNG and SOURCE byte-identical to the frozen base"
+  ]
+ },
+ {
+  "suite": "signals-spectral-oli-ui",
+  "branch": "84/1",
+  "main": "85/0",
+  "branch_only_fails": [
+   "0d A13 module within its cap (18760 <= 18500) 18760"
+  ]
+ },
+ {
+  "suite": "signals-spectral-ui",
+  "branch": "86/1",
+  "main": "87/0",
+  "branch_only_fails": [
+   "1g module within 18,500 B target 18760"
+  ]
+ },
+ {
+  "suite": "signals-swelldir-ui",
+  "branch": "80/2",
+  "main": "82/0",
+  "branch_only_fails": [
+   "0f signals.js integration delta within 1,500 B 1802",
+   "0i signals.js with the bridge and repair taken out is byte-identical to the released file"
+  ]
+ },
+ {
+  "suite": "signals-ui",
+  "branch": "66/0",
+  "main": "66/0",
+  "branch_only_fails": []
+ }
+]

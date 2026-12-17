@@ -1,0 +1,21 @@
+A. routes
+L. viewer loading
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+I. fail-safes
+K. layout
+D2. all subjects
+  FAIL D2h magnetic #sm-open: leaving during its data load stops it honestly and it never turns ready later (loading → ready)
+  EXCEPTION Error: BREAK detected: D2h magnetic #sm-open: leaving during its data load stops it honestly and it never turns ready later (loading → ready)
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:75:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:575:7
+
+396 passed, 2 failed (BREAK=d2-module-pause-noop)
+ - D2h magnetic #sm-open: leaving during its data load stops it honestly and it never turns ready later (loading → ready)
+ - exception: BREAK detected: D2h magnetic #sm-open: leaving during its data load stops it honestly and it never turns ready later (loading → ready)

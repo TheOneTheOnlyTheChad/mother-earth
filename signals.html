@@ -142,13 +142,14 @@ const fail=(k,w)=>{if(k!==g)return;g++;drop();clear();busy=false;b.hidden=false;
 const show=(k,t0)=>{if(k!==g)return;if(performance.now()-t0>MS)return fail(k,LATE);let n;try{n=window.__sgOverview.draw(v)}catch(e){return fail(k,'its drawing failed')}
 if(k!==g||performance.now()-t0>MS)return fail(k,LATE);g++;busy=false;v.hidden=false;b.hidden=true;st.textContent='Shown: '+n+' marks in four panels. The table below has every value.'};
 b.addEventListener('click',()=>{if(busy)return;const t0=performance.now(),k=++g;busy=true;b.disabled=true;st.textContent='Loading…';
-if(window.__sgOverview)return show(k,t0);drop();s=document.createElement('script');s.src='signals-overview.js?v=202612081300';s.integrity='sha384-z2b904b3QwTk8qDmocyzccD3ic4xa7i2tmtKW7CCerQnvg014OiL/XMGGF18qsr2';
+if(window.__sgOverview)return show(k,t0);drop();s=document.createElement('script');s.src='signals-overview.js?v=202612171500';s.integrity='sha384-z2b904b3QwTk8qDmocyzccD3ic4xa7i2tmtKW7CCerQnvg014OiL/XMGGF18qsr2';
 tm=setTimeout(()=>fail(k,LATE),MS);s.onload=()=>{if(k!==g)return;drop();if(!window.__sgOverview)return fail(k,'its code is not usable');show(k,t0)};
 s.onerror=()=>fail(k,'its code could not be fetched or did not match its fingerprint');document.body.appendChild(s)});
 const stop=w=>{if(!busy)return;g++;drop();clear();busy=false;b.disabled=false;b.textContent=L;st.textContent='Stopped '+w+'. Nothing was shown; open it again to load.'};
 d.addEventListener('toggle',()=>{if(!d.open)stop('when you closed the overview')});
 addEventListener('hashchange',()=>{if(location.hash!=='#overview')stop('when you went to another section')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop('because the page was hidden')});
+(window.__sgLoaders=window.__sgLoaders||{}).ov=Object.freeze({get pending(){return busy},get state(){return busy?'loading':v.hidden?'idle':'ready'},cancel(m){if(!busy)return false;g++;drop();clear();busy=false;b.disabled=false;b.textContent=L;st.textContent=m;return true},release(m){g++;drop();clear();busy=false;b.hidden=false;b.disabled=false;b.textContent=L;st.textContent=m}});
 addEventListener('pagehide',()=>{stop('when you left');g++;clear();busy=false;b.hidden=false;b.disabled=false;b.textContent=L;st.textContent=S0})})();</script>
 
   <section id="em" class="sg-obs" aria-labelledby="em-h">
@@ -158,7 +159,7 @@ addEventListener('pagehide',()=>{stop('when you left');g++;clear();busy=false;b.
     <p class="sg-where"><b>Where:</b> the area shown is the ground, from Robben Island and the city to Cape Point and False Bay. The instruments were on Landsat 9, about 705 km up, passing over at 10:36 South African time.</p>
     <div class="sg-load" id="em-load">
       <button type="button" id="em-open">Show the band comparison (four files, about 254 KB)</button>
-      <p class="sg-status" id="em-status" role="status" aria-live="polite">Not loaded. Nothing is fetched until you ask; the first time also loads this section’s code, about 22 KB. Other views are fetched when you choose them.</p>
+      <p class="sg-status" id="em-status" role="status" aria-live="polite">Not loaded. Nothing is fetched until you ask; the first time also loads this section’s code, about 26 KB. Other views are fetched when you choose them.</p>
     </div>
     <div class="s2-pair"><div class="sg-view" id="em-view" hidden></div>
     <div id="s2"><div class="sg-load"><button type="button" id="s2-open" disabled>Compare with Sentinel-2C</button>
@@ -546,7 +547,7 @@ addEventListener('pagehide',()=>{stop('when you left');g++;clear();busy=false;b.
       <li><b>The source:</b> the image is shown as the Lowell GIRO Data Center rendered it. Mother Earth’s numbered labels are a separate layer drawn on top, and can be switched off to see the original alone. Numbers quoted from the program are marked autoscaled — not manually verified.</li>
     </ol>
     <div class="sg-load" id="io-load">
-      <button type="button" id="io-open">Show the ionogram (two files, about 25 KB)</button>
+      <button type="button" id="io-open">Show the ionogram (two files, about 26 KB)</button>
       <p class="sg-status" id="io-status" role="status" aria-live="polite">Not loaded. Nothing is fetched until you ask. The description below is available without loading anything.</p>
     </div>
     <p class="dim" id="io-keyh">Mother Earth’s numbered labels on the image:</p>
@@ -683,7 +684,7 @@ addEventListener('pagehide',()=>{stop('when you left');g++;clear();busy=false;b.
     <p class="sg-where" id="gw-explain"><b>How to read it:</b> two traces share one time axis, in seconds from 09:50:45.4 UTC. The default view is the <b>measured strain, filtered</b> to 35–350 Hz with selected narrow spectral peaks attenuated, because the raw data are dominated by noise at other frequencies and the signal cannot be seen in them. The <b>whitened</b> view flattens each detector’s noise and shows the result in units of the noise in a quiet stretch (σ); that σ is not the detection significance. A <b>model</b> curve (numerical relativity, published with the detection paper) can be switched on; it is a calculation, not a measurement. The <b>spectrogram</b> shows the signal rising in frequency (a “chirp”); the <b>sound</b> plays detector strain as sound, which is not a recording.</p>
     <div class="sg-load" id="gw-load">
       <button type="button" id="gw-open">Show the detector data (about 43 KB)</button>
-      <p class="sg-status" id="gw-status" role="status" aria-live="polite">Not loaded. Nothing is fetched until you ask; the first time also loads this section’s code (about 30 KB), so about 73 KB in all. Sound is fetched only when you press Play. The description and tables are available without loading anything.</p>
+      <p class="sg-status" id="gw-status" role="status" aria-live="polite">Not loaded. Nothing is fetched until you ask; the first time also loads this section’s code (about 33 KB), so about 76 KB in all. Sound is fetched only when you press Play. The description and tables are available without loading anything.</p>
     </div>
     <div class="sg-view" id="gw-view" hidden></div>
     <details class="sg-tablebox" id="gw-summary" open>
@@ -715,7 +716,7 @@ addEventListener('pagehide',()=>{stop('when you left');g++;clear();busy=false;b.
     <p class="dim">Credit: this research has made use of data or software obtained from the Gravitational Wave Open Science Center (gwosc.org), a service of the LIGO Scientific Collaboration, the Virgo Collaboration, and KAGRA. Data: GWOSC strain release for GWTC-1, doi:10.7935/82H3-HH23, licence CC BY 4.0; model: Abbott et al. 2016, Physical Review Letters 116, 061102, Figure 1. Processed by Mother Earth. <a href="sources.html#signals-gw">Sources &amp; Details</a></p>
   </section>
 </main>
-<script src="signals.js?v=202612111800"></script>
+<script src="signals.js?v=202612171500"></script>
 <script>(()=>{const $=i=>document.getElementById(i),b=$('swd-open'),st=$('swd-status'),B=window.__swellBridge,M=()=>window.__sgSwellDir,L=b.textContent;let g=0,s=null,tm=0;
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}},rd=()=>B.snapshot().state==='ready';
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=!rd();b.textContent='Try again';st.textContent='Couldn’t load the directions ('+w+').'};
@@ -726,41 +727,46 @@ s=document.createElement('script');s.src='signals-swelldir.js?v=202612111800';s.
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!M())return f(k,'its code is not usable');M().open(t0)};
 s.onerror=()=>f(k,'code not fetched or not matching');document.body.appendChild(s)});
+(window.__sgLoaders=window.__sgLoaders||{}).swd=Object.freeze({get pending(){return!!s},cancel(m){if(!s)return false;g++;drop();b.disabled=!rd();b.textContent=L;st.textContent=m;return true}});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=!rd();b.textContent=L;st.textContent='Stopped when you left the page. Nothing was loaded.'})})();</script>
-<script>(()=>{const b=document.getElementById('sd-open'),st=document.getElementById('sd-status');let g=0;
-b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSound){window.__sgSound.open(t0);return}const k=++g;
-b.disabled=true;st.textContent='Loading…';const s=document.createElement('script');s.src='signals-sound.js?v=202612011600';s.integrity='sha384-xqDhq0s5UBCzM9FwbRTYuPALp3eS5Vn4Whwksk72RCJZc6BipanU3uHGV31HAsIC';
-const f=w=>{if(k!==g)return;g++;s.remove();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the sound panel ('+w+'). Nothing is shown.'};
-const tm=setTimeout(()=>f('it took longer than 20 seconds'),20000);
-s.onload=()=>{clearTimeout(tm);if(k!==g)return;if(!window.__sgSound)return f('its code is not usable');g++;window.__sgSound.open(t0)};
-s.onerror=()=>{clearTimeout(tm);f('its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
-addEventListener('pageshow',e=>{if(e.persisted&&!window.__sgSound&&b.disabled){g++;b.disabled=false;b.textContent='Try again';st.textContent='Stopped when you left. Nothing is shown.'}})})();</script>
+<script>(()=>{const b=document.getElementById('sd-open'),st=document.getElementById('sd-status'),L=b.textContent;let g=0,s=null,tm=0,orph=false;
+const f=(k,w)=>{if(k!==g)return;g++;clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}orph=false;b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the sound panel ('+w+'). Nothing is shown.'};
+const arm=(k,t0)=>{orph=false;tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),20000);
+s.onload=()=>{clearTimeout(tm);if(k!==g)return;s=null;if(!window.__sgSound)return f(k,'its code is not usable');g++;window.__sgSound.open(t0)};
+s.onerror=()=>{clearTimeout(tm);f(k,'its code could not be fetched or did not match its fingerprint')}};
+b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSound){window.__sgSound.open(t0);return}if(s&&!orph)return;const k=++g;
+b.disabled=true;st.textContent='Loading…';if(s){arm(k,t0);return}s=document.createElement('script');s.src='signals-sound.js?v=202612171500';s.integrity='sha384-ygYfhNsopdylb+fTFvEQxOssY+Z6zQ+YEmSxyB5xehnNqtr98HU+uYiUhespHy7+';arm(k,t0);document.body.appendChild(s)});
+addEventListener('pageshow',e=>{if(e.persisted&&!window.__sgSound&&b.disabled){g++;clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}orph=false;b.disabled=false;b.textContent='Try again';st.textContent='Stopped when you left. Nothing is shown.'}});
+(window.__sgLoaders=window.__sgLoaders||{}).sound=Object.freeze({get pending(){return!!s&&!orph},cancel(m){if(!s||orph)return false;g++;clearTimeout(tm);orph=true;const o=s;o.onload=o.onerror=()=>{if(s===o){s=null;orph=false}};b.disabled=false;b.textContent=L;st.textContent=m;return true}})})();</script>
 <script>(()=>{const bs=[...document.querySelectorAll('.sa-open')],st=document.getElementById('sa-status');let g=0,s=null,tm=0,want='',t0=0;
 const f=(k,w)=>{if(k!==g)return;g++;clearTimeout(tm);if(s){s.remove();s=null}st.textContent='Couldn’t load the animal-calls panel ('+w+'). Nothing is shown. Choose a recording to try again.'};
 const arm=k=>{clearTimeout(tm);tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)))};
 const go=(rec,t)=>{if(window.__sgAnimals){window.__sgAnimals.open(rec,t);return}want=rec;t0=t;st.textContent='Loading…';if(s){arm(g);return}const k=++g;
-s=document.createElement('script');s.src='signals-animals.js?v=202612021300';s.integrity='sha384-CpUbKzAUe7y+gf9Kc44hqhXDG4zoaI5JK1BtM84pgRL3ffR/A8VFgX/sx8feWBgZ';arm(k);
+s=document.createElement('script');s.src='signals-animals.js?v=202612171500';s.integrity='sha384-Zpv99Zt5upDbSya0l3vjc5tGbHRMGmZLhb3cJ1j4V2Cv7qbQv8RkR+imAk5IR+cP';arm(k);
 s.onload=()=>{clearTimeout(tm);if(k!==g)return;if(!window.__sgAnimals)return f(k,'its code is not usable');g++;s=null;window.__sgAnimals.open(want,t0)};
 s.onerror=()=>{clearTimeout(tm);f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)};
 for(const b of bs)b.addEventListener('click',()=>go(b.dataset.rec,performance.now()));
+(window.__sgLoaders=window.__sgLoaders||{}).sa=Object.freeze({get pending(){return!!s},cancel(m){if(!s)return false;g++;clearTimeout(tm);s.onload=s.onerror=null;s.remove();s=null;st.textContent=m;return true}});
 addEventListener('pageshow',e=>{if(e.persisted&&!window.__sgAnimals&&s){g++;clearTimeout(tm);s.remove();s=null;st.textContent='Stopped when you left. Nothing is shown.'}})})();</script>
 <script>(()=>{const b=document.getElementById('ss-open'),st=document.getElementById('ss-status');let g=0;
 b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSeismic){window.__sgSeismic.open(t0);return}const k=++g;
-b.disabled=true;st.textContent='Loading…';const s=document.createElement('script');s.src='signals-seismic.js?v=202612081900';s.integrity='sha384-ej8hoVCUqKiSB7uIGN2stn1d1gPBOmFigCmrKm/xJLku+ufgiiqAUY9RR4V09hfe';
+b.disabled=true;st.textContent='Loading…';const s=document.createElement('script');s.src='signals-seismic.js?v=202612171500';s.integrity='sha384-9kwUnYEeacMdgmPrL60LM9gzdIdIBkKVNHlv0WRjMlUoohUQkiYFgHgWpzb4p2MG';
 const f=w=>{if(k!==g)return;g++;s.remove();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the earthquake panel ('+w+'). Nothing is shown.'};
 const tm=setTimeout(()=>f('it took longer than 20 seconds'),20000);
 s.onload=()=>{clearTimeout(tm);if(k!==g)return;if(!window.__sgSeismic)return f('its code is not usable');g++;window.__sgSeismic.open(t0)};
 s.onerror=()=>{clearTimeout(tm);f('its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+(window.__sgLoaders=window.__sgLoaders||{}).ss=Object.freeze({get pending(){return b.disabled&&!window.__sgSeismic},cancel(m){if(!(b.disabled&&!window.__sgSeismic))return false;g++;b.disabled=false;st.textContent=m;return true}});
 addEventListener('pageshow',e=>{if(e.persisted&&!window.__sgSeismic&&b.disabled){g++;b.disabled=false;b.textContent='Try again';st.textContent='Stopped when you left. Nothing is shown.'}})})();</script>
 <script>(()=>{const b=document.getElementById('sc-open'),st=document.getElementById('sc-status'),L=b.textContent;let g=0,s=null,tm=0;
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the comparison ('+w+'). Nothing is shown.'};
 const stop=m=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent=m};
 b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSeismicCompare){window.__sgSeismicCompare.open(t0);return}if(s)return;const k=++g;
-b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-seismic-compare.js?v=202612122010';s.integrity='sha384-2C4WpoOgEpf7kwJXGg5dby8n8CXT/KIG/ODWC1v9tShmgTv3F8OjW+IC8z6D8XyH';
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-seismic-compare.js?v=202612171500';s.integrity='sha384-KphARoxkDBAMJ4X/RXaJn84tKAtgDRueGEelFN4xUM0Tvhr+uQVMv2C+sHKYD87P';
 tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgSeismicCompare)return f(k,'its code is not usable');if(performance.now()-t0>=20000)return f(k,'it took longer than 20 seconds');g++;window.__sgSeismicCompare.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+(window.__sgLoaders=window.__sgLoaders||{}).sc=Object.freeze({get pending(){return!!s},cancel(m){if(!s)return false;stop(m);return true}});
 addEventListener('pagehide',()=>stop('Stopped when you left. Nothing was loaded; open it again to load.'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop('Stopped because the page was hidden. Nothing was loaded; open it again to load.')})})();</script>
 <script>(()=>{const b=document.getElementById('nm-open'),st=document.getElementById('nm-status'),L=b.textContent,T='it took longer than 20 seconds';let g=0,s=null,tm=0;
@@ -768,29 +774,33 @@ const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load this view ('+w+'). Nothing is shown.'};
 const stop=m=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent=m};
 b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSeismicModes){window.__sgSeismicModes.open(t0);return}if(s)return;const k=++g;
-b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-seismic-modes.js?v=202612131930';s.integrity='sha384-BXwawvKMqw2Fu5a5IRRnQveVXWMNVtk12Om0l2cyral/rkOtjj0wTvCa+bALfL7e';
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-seismic-modes.js?v=202612171500';s.integrity='sha384-nCVEbhQERlbjSl3oMzPdI1Sh1i3buFvnTHvqYltoC6WfTNmuyvG00/RfH3gYZLsY';
 tm=setTimeout(()=>f(k,T),Math.max(0,20000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgSeismicModes)return f(k,'its code is not usable');if(performance.now()-t0>=20000)return f(k,T);g++;window.__sgSeismicModes.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+(window.__sgLoaders=window.__sgLoaders||{}).nm=Object.freeze({get pending(){return!!s},cancel(m){if(!s)return false;stop(m);return true}});
 addEventListener('pagehide',()=>stop('Stopped when you left; open it again to load.'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop('Stopped because the page was hidden; open it again to load.')})})();</script>
 <script>(()=>{const b=document.getElementById('sx-open'),st=document.getElementById('sx-status'),L=b.textContent;let g=0,s=null,tm=0;
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the X-ray panel ('+w+'). Nothing is shown.'};
 b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSolar){window.__sgSolar.open(t0);return}if(s)return;const k=++g;
-b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-solar.js?v=202612031200';s.integrity='sha384-ZbEPW35/4jbNMmZF9vOet+DYbM6tvPnIQ0pjQrDWTCWaOQxC9ET0Gt+MFXifDCco';
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-solar.js?v=202612171500';s.integrity='sha384-fUhsb+B/h4uPiOEtCvu+3GMOi1jxZ3SgWuam/iexFFu3547ERGB6W4v9nDrw+h5P';
 tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgSolar)return f(k,'its code is not usable');g++;window.__sgSolar.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+(window.__sgLoaders=window.__sgLoaders||{}).sx=Object.freeze({get pending(){return!!s},cancel(m){if(!s)return false;g++;drop();b.disabled=false;b.textContent=L;st.textContent=m;return true}});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
 <script>(()=>{const b=document.getElementById('em-open'),st=document.getElementById('em-status'),L=b.textContent;let g=0,s=null,tm=0;
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the band comparison ('+w+'). Nothing is shown.'};
-b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgLandsat){window.__sgLandsat.open(t0);return}if(s)return;const k=++g;
-b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-landsat.js?v=202612130700';s.integrity='sha384-3FIxEEkUzTkW4GM5/V9yOEOR0NP9fzZ4frFw4X7jSZJpydMzEuS6neuwQYsW1nGC';
+b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgLandsat){window.__sgLandsat.open(t0);return}if(s&&s===orphS){orphS=null;const k=++g;b.disabled=true;st.textContent='Loading…';adopt(k,t0);return}if(s)return;const k=++g;
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-landsat.js?v=202612171500';s.integrity='sha384-JMRFrx0XTpfec86uu2JodiDgtroSXZ6d5ISJNu0ryGQ/l9JgO7ke7UdFI3RjMw1T';
 tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgLandsat)return f(k,'its code is not usable');g++;window.__sgLandsat.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+let orphS=null;const adopt=(k,t0)=>{tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));s.onload=()=>{if(k!==g)return;drop();if(!window.__sgLandsat)return f(k,'its code is not usable');g++;window.__sgLandsat.open(t0)};s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')}};
+(window.__sgLoaders=window.__sgLoaders||{}).em=Object.freeze({get pending(){return!!s&&s!==orphS},cancel(m){if(!s||s===orphS)return false;g++;clearTimeout(tm);orphS=s;const o=s;o.onload=o.onerror=()=>{if(s===o){s=null;orphS=null}};b.disabled=false;b.textContent=L;st.textContent=m;return true}});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
 <script>(()=>{const b=document.getElementById('s2-open'),st=document.getElementById('s2-status');let g=0,s=null,tm=0,bad='';
 const T={idle:'Open the Landsat comparison first.',loading:'Waiting for Landsat…',failed:'Landsat couldn’t load; the comparison needs it.'};
@@ -799,11 +809,14 @@ st.textContent=k==='ready'?(bad||'Not loaded. Nothing is fetched until you ask (
 document.addEventListener('sg:landsat',e=>sync(e.detail));
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.textContent='Try again';bad='Couldn’t load the Sentinel-2C comparison ('+w+'). Nothing is shown.';sync(window.__sgLandsatState&&window.__sgLandsatState.snapshot)};
-b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgS2pair){window.__sgS2pair.open(t0);return}if(s)return;const k=++g;bad='';
-b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-s2pair.js?v=202612131100';s.integrity='sha384-vizby+vfMmCbQ644LPnxbVTnFEB/ZIWF09u7gd8vv41kP4eyjY97Oc58syiB4gpx';
+b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgS2pair){window.__sgS2pair.open(t0);return}if(s&&s===orphS){orphS=null;const k=++g;bad='';b.disabled=true;st.textContent='Loading…';adopt(k,t0);return}if(s)return;const k=++g;bad='';
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-s2pair.js?v=202612171500';s.integrity='sha384-Sj0DqRCWVgeywdw9WPq5rEfzc84x+6Gx7x/nPAlbl47YrJLYPXBlnTmdIRi47w6a';
 tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgS2pair)return f(k,'its code is not usable');g++;window.__sgS2pair.open(t0)};
 s.onerror=()=>f(k,'its code could not be fetched or did not match its fingerprint');document.body.appendChild(s)});
+let orphS=null;const adopt=(k,t0)=>{tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));s.onload=()=>{if(k!==g)return;drop();if(!window.__sgS2pair)return f(k,'its code is not usable');g++;window.__sgS2pair.open(t0)};s.onerror=()=>f(k,'its code could not be fetched or did not match its fingerprint')};
+const bare=d=>{const o=s;s=null;try{sync(d)}finally{s=o}};document.addEventListener('sg:landsat',e=>{if(s&&s===orphS)bare(e.detail)});
+(window.__sgLoaders=window.__sgLoaders||{}).s2=Object.freeze({get pending(){return!!s&&s!==orphS},cancel(m){if(!s||s===orphS)return false;g++;clearTimeout(tm);orphS=s;const o=s;o.onload=o.onerror=()=>{if(s===o){s=null;orphS=null}};bad=m;bare(window.__sgLandsatState&&window.__sgLandsatState.snapshot);return true}});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();sync(null)})})();</script>
 <script>(()=>{const b=document.getElementById('s1-open'),st=document.getElementById('s1-status');let g=0,s=null,tm=0,bad='';
 const T={idle:'Open the Landsat comparison first.',loading:'Waiting for Landsat…',failed:'Landsat couldn’t load; the comparison needs it.'};
@@ -812,29 +825,34 @@ st.textContent=k==='ready'?(bad||'Not loaded. Nothing is fetched until you ask (
 document.addEventListener('sg:landsat',e=>sync(e.detail));
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.textContent='Try again';bad='Couldn’t load the radar comparison ('+w+'). Nothing is shown.';sync(window.__sgLandsatState&&window.__sgLandsatState.snapshot)};
-b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgS1pair){window.__sgS1pair.open(t0);return}if(s)return;const k=++g;bad='';
-b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-s1pair.js?v=202612151501';s.integrity='sha384-E+ZV07zJa7tEBkmqX3qdneypNpuorWT+5y+uH2Zi6PHn0xQ1x6LKkJFOPkmaeBpw';
+b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgS1pair){window.__sgS1pair.open(t0);return}if(s&&s===orphS){orphS=null;const k=++g;bad='';b.disabled=true;st.textContent='Loading…';adopt(k,t0);return}if(s)return;const k=++g;bad='';
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-s1pair.js?v=202612171500';s.integrity='sha384-4xsW39QPwal8TfSC3qe6lElZwUolMdJU4soLNos7QqOOGCp5G5JEln495qrPIpNh';
 tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgS1pair)return f(k,'its code is not usable');g++;window.__sgS1pair.open(t0)};
 s.onerror=()=>f(k,'its code could not be fetched or did not match its fingerprint');document.body.appendChild(s)});
+let orphS=null;const adopt=(k,t0)=>{tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));s.onload=()=>{if(k!==g)return;drop();if(!window.__sgS1pair)return f(k,'its code is not usable');g++;window.__sgS1pair.open(t0)};s.onerror=()=>f(k,'its code could not be fetched or did not match its fingerprint')};
+const bare=d=>{const o=s;s=null;try{sync(d)}finally{s=o}};document.addEventListener('sg:landsat',e=>{if(s&&s===orphS)bare(e.detail)});
+(window.__sgLoaders=window.__sgLoaders||{}).s1=Object.freeze({get pending(){return!!s&&s!==orphS},cancel(m){if(!s||s===orphS)return false;g++;clearTimeout(tm);orphS=s;const o=s;o.onload=o.onerror=()=>{if(s===o){s=null;orphS=null}};bad=m;bare(window.__sgLandsatState&&window.__sgLandsatState.snapshot);return true}});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();sync(null)})})();</script>
 <script>(()=>{const b=document.getElementById('si-open'),st=document.getElementById('si-status'),L=b.textContent;let g=0,s=null,tm=0;
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the detection chart ('+w+'). The chart is not shown; the description and table stay available.'};
 b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgInfrasound){window.__sgInfrasound.open(t0);return}if(s)return;const k=++g;
-b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-infrasound.js?v=202612041135';s.integrity='sha384-jkVMQDc8FB+QoVoMZaP73jwd+CyhwhcXxd/DDYEnQ9K3W/W7+OjFFSvaMEOnPRhd';
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-infrasound.js?v=202612171500';s.integrity='sha384-LiZcJ7BGUPUUq3CiQpCGnB8v7MPCr4IWx7YZAt2rGty6s8m5RBFz9OOVZV0gPUkt';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgInfrasound)return f(k,'its code is not usable');g++;window.__sgInfrasound.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+(window.__sgLoaders=window.__sgLoaders||{}).si=Object.freeze({get pending(){return!!s},cancel(m){if(!s)return false;g++;drop();b.disabled=false;b.textContent=L;st.textContent=m;return true}});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
 <script>(()=>{const b=document.getElementById('sr-open'),st=document.getElementById('sr-status'),L=b.textContent;let g=0,s=null,tm=0;
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the frequency chart ('+w+'). The chart is not shown; the description, diagram and table stay available.'};
 b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSchumann){window.__sgSchumann.open(t0);return}if(s)return;const k=++g;
-b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-schumann.js?v=202612081900';s.integrity='sha384-hc2U0eX9UNRQTPEypJpogVlc7hwlGq80EQG5qRjfmlUxlepaTtUoBVgXfO/1vBv4';
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-schumann.js?v=202612171500';s.integrity='sha384-liKfRJuP/tZ+1JvlslMz+Q3jRdu0gphPHzNAQbJahyeaQpTsormZtApNyvuHavs6';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgSchumann)return f(k,'its code is not usable');g++;window.__sgSchumann.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+(window.__sgLoaders=window.__sgLoaders||{}).sr=Object.freeze({get pending(){return!!s},cancel(m){if(!s)return false;g++;drop();b.disabled=false;b.textContent=L;st.textContent=m;return true}});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
 <script>(()=>{const $=i=>document.getElementById(i),v1=$('sr-v1'),v2=$('sr-v2'),D=$('sr-days'),Y=$('sr-years'),st=$('sl-status'),r=$('sl-retry');let g=0,s=null,tm=0;
 const M=()=>window.__sgSchumannLT,drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
@@ -848,13 +866,14 @@ s.onerror=()=>f(k,'its code could not be fetched or did not match its fingerprin
 const pick=y=>{v1.setAttribute('aria-pressed',!y);v2.setAttribute('aria-pressed',y);D.hidden=y;Y.hidden=!y;if(y)go();else stop('Stopped: you switched view.')};
 v1.addEventListener('click',()=>{if(Y.hidden)return;pick(false)});v2.addEventListener('click',()=>{if(!Y.hidden)return;pick(true)});r.addEventListener('click',go);
 addEventListener('hashchange',()=>{if(location.hash!=='#schumann')stop('Stopped: you left this section.')});
+(window.__sgLoaders=window.__sgLoaders||{}).sl=Object.freeze({get pending(){return!!s},cancel(m){if(!s)return false;g++;drop();r.hidden=false;r.textContent='Show the 21 years';st.textContent=m;return true}});
 addEventListener('pagehide',()=>stop('Stopped: you left the page.'))})();</script>
 <script>(()=>{const $=i=>document.getElementById(i),v1=$('sd-v1'),v2=$('sd-v2'),D=$('sd-rec'),Y=$('sd-day'),st=$('sdd-status'),r=$('sdd-retry');let g=0,s=null,tm=0;
 const M=()=>window.__sgSoundscape,drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();r.hidden=false;r.textContent='Try again';st.textContent='Couldn’t load ('+w+').'};
 const stop=w=>{g++;if(s){drop();r.hidden=false;r.textContent='Show the whole day';st.textContent=w}if(M())M().close(w)};
 const go=()=>{const t0=performance.now();if(M()){M().open(t0);return}if(s)return;const k=++g;r.hidden=true;st.textContent='Loading…';
-s=document.createElement('script');s.src='signals-soundscape.js?v=202612101600';s.integrity='sha384-LMexbd/LJ71uzw5BaXUTsHsE0PoksIfzuvBXy+KjKmvaZzbm/j1x4DN+0v9YllgF';
+s=document.createElement('script');s.src='signals-soundscape.js?v=202612171500';s.integrity='sha384-MLyDn+vB3WMkcAaVFQ1WTwe7xVsdDEd040J1+L7l2h9Cg5A4LTEYVvQhUW4V3/1j';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!M())return f(k,'its code is not usable');M().open(t0)};
 s.onerror=()=>f(k,'code not fetched or not matching');document.body.appendChild(s)};
@@ -862,71 +881,88 @@ const pick=y=>{v1.setAttribute('aria-pressed',!y);v2.setAttribute('aria-pressed'
 v1.addEventListener('click',()=>{if(Y.hidden)return;pick(false)});v2.addEventListener('click',()=>{if(!Y.hidden)return;pick(true)});r.addEventListener('click',go);
 addEventListener('hashchange',()=>{if(location.hash!=='#sound')stop('Stopped: you left this section.')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&s)stop('Stopped: the page was hidden.')});
+(window.__sgLoaders=window.__sgLoaders||{}).sdd=Object.freeze({get pending(){return!!s},cancel(m){if(!s)return false;stop(m);return true}});
 addEventListener('pagehide',()=>stop('Stopped: you left the page.'))})();</script>
 <script>(()=>{const b=document.getElementById('sm-open'),st=document.getElementById('sm-status'),L=b.textContent;let g=0,s=null,tm=0;
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the magnetic-field chart ('+w+'). The chart is not shown; the description and table stay available.'};
 b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgMagnetic){window.__sgMagnetic.open(t0);return}if(s)return;const k=++g;
-b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-magnetic.js?v=202612041700';s.integrity='sha384-OL2JrhLl1nsrihLWZsbZlE5a1bljBATPy+JjbvDxieWzDbOTPuUah0HlZUEw++pv';
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-magnetic.js?v=202612171500';s.integrity='sha384-WmKxx+DrCGyLPduw4O0K0HdaI7NHOeeyLZEikIPxLJULOYbN5K7Is0RJAarHADdz';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgMagnetic)return f(k,'its code is not usable');g++;window.__sgMagnetic.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+(window.__sgLoaders=window.__sgLoaders||{}).sm=Object.freeze({get pending(){return!!s},cancel(m){if(!s)return false;g++;drop();b.disabled=false;b.textContent=L;st.textContent=m;return true}});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
 <script>(()=>{const b=document.getElementById('io-open'),st=document.getElementById('io-status'),L=b.textContent;let g=0,s=null,tm=0;
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the ionogram ('+w+'). Nothing is shown; the description stays available.'};
 b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgIono){window.__sgIono.open(t0);return}if(s)return;const k=++g;
-b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-iono.js?v=202612081300';s.integrity='sha384-mvUVRp/yU7wdgaTzyVvHEatRccOBIPByVmG5uyVT2ie9AEsgPc7zq9W1kdrLMhOC';
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-iono.js?v=202612171500';s.integrity='sha384-KOKraGNnXU2+87JRhzPEIjhS5Fnq3VEIM6kUGSshPOgXHWdrggf2wz6uXV8FZ8h4';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgIono)return f(k,'its code is not usable');g++;window.__sgIono.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+(window.__sgLoaders=window.__sgLoaders||{}).io=Object.freeze({get pending(){return!!s},cancel(m){if(!s)return false;g++;drop();b.disabled=false;b.textContent=L;st.textContent=m;return true}});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
 <script>(()=>{const b=document.getElementById('sf-open'),st=document.getElementById('sf-status'),L=b.textContent;let g=0,s=null,tm=0;
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the spectra viewer ('+w+'). The graph is not shown; the description, samples and feature table stay available.'};
 b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgSpectral){window.__sgSpectral.open(t0);return}if(s)return;const k=++g;
-b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-spectral.js?v=202612091705';s.integrity='sha384-lTChBHpD8woQKhV6LziT+gs5X9ndnZfkgLJcVnRJmHoFTmmbRnKumC4DkzMjXww2';
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-spectral.js?v=202612171500';s.integrity='sha384-clugYbAw4i7TE0XdDEptZx5ojfzDLzQiLit4sN4/uWNRUaNWot6Cvv7V7W3X3eiW';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgSpectral)return f(k,'its code is not usable');g++;window.__sgSpectral.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+(window.__sgLoaders=window.__sgLoaders||{}).sf=Object.freeze({get pending(){return!!s},cancel(m){if(!s)return false;g++;drop();b.disabled=false;b.textContent=L;st.textContent=m;return true}});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
 <script>(()=>{const b=document.getElementById('gw-open'),st=document.getElementById('gw-status'),L=b.textContent;let g=0,s=null,tm=0;
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the detector-data viewer ('+w+'). The chart is not shown; the description and tables stay available.'};
-b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgGw){window.__sgGw.open(t0);return}if(s)return;const k=++g;
-b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-gw.js?v=202612050915';s.integrity='sha384-fEE1zjiN3H5pLBEs/LTkV+V04VZga10tx4dfsqI6JRX4KiLW9/z7x6RbF7Xq0R5I';
+b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgGw){window.__sgGw.open(t0);return}if(s&&s===orphS){orphS=null;const k=++g;b.disabled=true;st.textContent='Loading…';adopt(k,t0);return}if(s)return;const k=++g;
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-gw.js?v=202612171500';s.integrity='sha384-lRIhpguCyxTt/1JrzOXFj8gMzzZpdOzTxWh44tye6yAKgxiIvRuPWXsJ/Z3XwhtG';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgGw)return f(k,'its code is not usable');g++;window.__sgGw.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+let orphS=null;const adopt=(k,t0)=>{tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));s.onload=()=>{if(k!==g)return;drop();if(!window.__sgGw)return f(k,'its code is not usable');g++;window.__sgGw.open(t0)};s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')}};
+(window.__sgLoaders=window.__sgLoaders||{}).gw=Object.freeze({get pending(){return!!s&&s!==orphS},cancel(m){if(!s||s===orphS)return false;g++;clearTimeout(tm);orphS=s;const o=s;o.onload=o.onerror=()=>{if(s===o){s=null;orphS=null}};b.disabled=false;b.textContent=L;st.textContent=m;return true}});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
 <script>(()=>{const b=document.getElementById('ra-open'),st=document.getElementById('ra-status'),L=b.textContent;let g=0,s=null,tm=0;
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the diagrams ('+w+'). The text and tables stay available.'};
 b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgRadio){window.__sgRadio.open(t0);return}if(s)return;const k=++g;
-b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-radio.js?v=202612061400';s.integrity='sha384-WjC++/O/PGd/fimxFhiB0mzwNgfmBUW11a+Erceri6DO562i3We1lTeJY8z8koPA';
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-radio.js?v=202612171500';s.integrity='sha384-mYurQedWqGYy1UC54RsP2FX0HwulB5ycAV7nBakIWCo0J+3Rs1fuB6TVQebBqOBF';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgRadio)return f(k,'its code is not usable');g++;window.__sgRadio.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+(window.__sgLoaders=window.__sgLoaders||{}).ra=Object.freeze({get pending(){return!!s},cancel(m){if(!s)return false;g++;drop();b.disabled=false;b.textContent=L;st.textContent=m;return true}});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
 <script>(()=>{const b=document.getElementById('bp-open'),st=document.getElementById('bp-status'),L=b.textContent;let g=0,s=null,tm=0;
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the band chart ('+w+'). The rest of this section stays available.'};
 b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgBandPlan){window.__sgBandPlan.open(t0);return}if(s)return;const k=++g;
-b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-bandplan.js?v=202612111500';s.integrity='sha384-yTPDOvZUfmWeb77nIQ4XWy9t3/+R6p/x/wvw8N1QKPjtZTROls15FCDEsFuU3SgN';
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-bandplan.js?v=202612171500';s.integrity='sha384-seUB0h9zomMViCzcmKJhkX7r8KZALR7DBTDCSs5ZMrN5cSCTfen5Ormy2pxTkzs/';
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgBandPlan)return f(k,'its code is not usable');g++;window.__sgBandPlan.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+(window.__sgLoaders=window.__sgLoaders||{}).bp=Object.freeze({get pending(){return!!s},cancel(m){if(!s)return false;g++;drop();b.disabled=false;b.textContent=L;st.textContent=m;return true}});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>
 <script>(()=>{const b=document.getElementById('mk-open'),st=document.getElementById('mk-status'),L=b.textContent;let g=0,s=null,tm=0;
 const drop=()=>{clearTimeout(tm);if(s){s.onload=s.onerror=null;s.remove();s=null}};
 const f=(k,w)=>{if(k!==g)return;g++;drop();b.disabled=false;b.textContent='Try again';st.textContent='Couldn’t load the radio-image viewer ('+w+'). Nothing is shown; the description and table stay available.'};
 b.addEventListener('click',()=>{const t0=performance.now();if(window.__sgRadioAstro){window.__sgRadioAstro.open(t0);return}if(s)return;const k=++g;
-b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-radioastro.js?v=202612071715';s.integrity='sha384-mEWtiDFtqjQmshToV3VK0ZaaQHW+IMIvJKxkife61G7k0fF0xp4GZ0aLzEoalmd4';
+b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s.src='signals-radioastro.js?v=202612171500';s.integrity='sha384-JJfMI3XCvUfbQ0Ualh7lF1XpxenT81+pw5nm5QYovWkEiq4JfXz4nCFIUzaVo35M';
 tm=setTimeout(()=>f(k,'it took longer than 20 seconds'),Math.max(0,20000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgRadioAstro)return f(k,'its code is not usable');g++;window.__sgRadioAstro.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
 const stop=w=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped '+w+'. Nothing was loaded; open it again to load.'};
+(window.__sgLoaders=window.__sgLoaders||{}).mk=Object.freeze({get pending(){return!!s},cancel(m){if(!s)return false;g++;drop();b.disabled=false;b.textContent=L;st.textContent=m;return true}});
 addEventListener('pagehide',()=>stop('when you left'));addEventListener('hashchange',()=>{if(location.hash!=='#radioastro')stop('when you left this section')});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop('because the page was hidden')})})();</script>
+<script>/* Signals viewer (tiles host), the default view since the SIGNALS tiles release. signals.html?design=full is the full page: every section on one page, without the host.
+ The host starts only after its style sheet has loaded and passed its fingerprint; if either file cannot be fetched or fails its fingerprint, this stays the full page with a notice. One outcome only: a late load or error changes nothing. */
+(()=>{if(/(^|&)design=full(&|$)/.test(location.search.slice(1)))return;let done=false;
+const note=w=>{const p=document.createElement('p');p.className='st-banner';p.setAttribute('role','status');p.textContent='The signal viewer could not be loaded ('+w+'). The page below is the full page, with every section.';document.getElementById('sg-main').prepend(p)};
+const c=document.createElement('link');c.rel='stylesheet';c.href='signals-tiles.css?v=202612171500';c.integrity='sha384-hmZ1cl78UsEA6DWZS02lJeMH8QuOzIhMWVGw7UjoAT2eFXUX/eWa5EXrz2UK+kD/';
+c.onerror=()=>{if(done)return;done=true;c.remove();note('its style sheet could not be fetched or did not match its fingerprint')};
+c.onload=()=>{if(done)return;done=true;const s=document.createElement('script');s.src='signals-tiles.js?v=202612171500';s.integrity='sha384-UQCa97mRPPPWgnNr3mnSPYe6J6yp+aBye3O8TUSkJHOFdJOMTXuJDZGd6soXyE0k';s.onerror=()=>{note('its script could not be fetched or did not match its fingerprint')};document.body.appendChild(s)};
+document.head.appendChild(c)})();</script>
 </body>
 </html>

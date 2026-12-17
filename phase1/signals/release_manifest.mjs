@@ -28,7 +28,8 @@
  * radar (signals-c7r-build preview, 15 Dec 2026): also covers assets/signals/s1pair/ (its new root file signals-s1pair.js is a root .js);
  * nothing else changed. GloTEC (glotec-rc, 16 Dec 2026): also covers assets/glotec/ (the Earth layer's dated frame and manifest; its
  * new root file glotec.js is a root .js) and names GloTEC in the note; nothing else changed. *
- *   node phase1/signals/release_manifest.mjs --base <in-force manifest> --out <new manifest> [--candidate <commit>] [--verifier <file>]
+ *   node phase1/signals/release_manifest.mjs --base <in-force manifest> --out <new manifest> [--candidate <commit>] [--verifier <file>] [--note <release text>]
+ *   (--note, added for the SIGNALS tiles RC: the release's own description; without it the GloTEC text of the in-force release is kept)
  *   node phase1/signals/release_manifest.mjs --base <in-force manifest> --out <new manifest> --check
  *
  * Run from the root of a clean export of the exact frozen candidate commit.
@@ -70,7 +71,7 @@ const changes = {
   removed: base.files.filter(f => !order.includes(f.path)).map(f => f.path),
 };
 const man = {
-  note: 'Served-file manifest for a release candidate (candidate commit below). Every path is fetched from the live site after an approved release and must match bytes and sha256 exactly. GloTEC (glotec-rc): an optional Earth-globe layer showing one dated NOAA SWPC GloTEC model frame (15 Dec 2026 12:05 UTC; estimated vertical TEC and observation support) and its explanation in SIGNALS §9; adds glotec.js and two files in assets/glotec/; changes index.html, layers.js, signals.html and sources.html; no path removed.',
+  note: 'Served-file manifest for a release candidate (candidate commit below). Every path is fetched from the live site after an approved release and must match bytes and sha256 exactly. ' + (arg('--note') || 'GloTEC (glotec-rc): an optional Earth-globe layer showing one dated NOAA SWPC GloTEC model frame (15 Dec 2026 12:05 UTC; estimated vertical TEC and observation support) and its explanation in SIGNALS §9; adds glotec.js and two files in assets/glotec/; changes index.html, layers.js, signals.html and sources.html; no path removed.'),
   site: base.site, candidate: CAND || null,
   base: { path: BASE, sha256: sha(fs.readFileSync(BASE)), files: base.files.length },
   root_page_files: roots.length, signals_data_files: landsat.length, changes, files,

@@ -1,0 +1,15 @@
+A. unflagged page
+B. host start
+C. selection
+D. keyboard
+  FAIL D3 1440px: second Tab reaches "Choose a signal"
+  FAIL D4 1440px: Choose a signal focuses the chooser
+  FAIL D5 1440px: next Tab is the first tile
+  EXCEPTION TypeError: Cannot read properties of null (reading 'active')
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:126:74
+
+51 passed, 4 failed (BREAK=skip-missing)
+ - D3 1440px: second Tab reaches "Choose a signal"
+ - D4 1440px: Choose a signal focuses the chooser
+ - D5 1440px: next Tab is the first tile
+ - exception: Cannot read properties of null (reading 'active')

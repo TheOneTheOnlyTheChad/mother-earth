@@ -1,0 +1,19 @@
+A. unflagged page
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+I. fail-safes
+K. layout
+  FAIL K18 em: the Where line stays with the experience, after the date line and before the stage {"n":1,"inAbout":true,"direct":false,"beforeStage":false,"afterTags":true,"text":"Where: the area shown is the ground, from Robben Island and "}
+  EXCEPTION Error: BREAK detected: K18 em: the Where line stays with the experience, after the date line and before the stage {"n":1,"inAbout":true,"direct":false,"beforeStage":false,"afterTags":true,"text":"Where: the area shown is the ground, from Robben Island and "}
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:68:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:370:9
+
+133 passed, 2 failed (BREAK=where-moved)
+ - K18 em: the Where line stays with the experience, after the date line and before the stage {"n":1,"inAbout":true,"direct":false,"beforeStage":false,"afterTags":true,"text":"Where: the area shown is the ground, from Robben Island and "}
+ - exception: BREAK detected: K18 em: the Where line stays with the experience, after the date line and before the stage {"n":1,"inAbout":true,"direct":false,"beforeStage":false,"afterTags":true,"text":"Where: the area shown is the ground, from Robben Island and "}

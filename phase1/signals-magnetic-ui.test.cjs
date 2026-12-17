@@ -114,7 +114,7 @@ async function page(opts = {}) {
     if (opts.tamper) { body = Buffer.from(body); body[body.length - 20] ^= 1; }
     try { await r.fulfill({ body, contentType: 'application/json' }); } catch (e) { /* aborted */ } });
   if (opts.init) await p.addInitScript(opts.init);
-  await p.goto(BASE + '/signals.html'); await p.waitForTimeout(300);
+  await p.goto(BASE + '/signals.html?design=full'); await p.waitForTimeout(300);
   return { b, p, log, errs };
 }
 const settle = p => p.waitForFunction(() => window.__sgMagneticState && ['ready', 'failed'].includes(window.__sgMagneticState.state), null, { timeout: 30000 });

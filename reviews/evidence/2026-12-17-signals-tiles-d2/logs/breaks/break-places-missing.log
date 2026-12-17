@@ -1,0 +1,22 @@
+A. unflagged page
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+I. fail-safes
+K. layout
+  EXCEPTION page.evaluate: TypeError: Cannot read properties of null (reading 'value')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:110)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:381:60
+
+142 passed, 1 failed (BREAK=places-missing)
+ - exception: page.evaluate: TypeError: Cannot read properties of null (reading 'value')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:110)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)

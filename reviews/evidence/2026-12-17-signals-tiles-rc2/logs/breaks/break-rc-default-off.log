@@ -1,0 +1,9 @@
+A. routes
+  FAIL A5 signals.html (no query) is the viewer
+  EXCEPTION Error: BREAK detected: A5 signals.html (no query) is the viewer
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:75:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:132:7
+
+4 passed, 2 failed (BREAK=rc-default-off)
+ - A5 signals.html (no query) is the viewer
+ - exception: BREAK detected: A5 signals.html (no query) is the viewer

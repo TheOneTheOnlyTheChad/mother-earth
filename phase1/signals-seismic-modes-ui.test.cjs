@@ -77,12 +77,18 @@ const EV = A.subarray(0, 1832), BG = A.subarray(1832), F = k => (329 + k) / 1728
 ok('0 spectra finite and positive; envelope min <= max', [...A].every(v => v > 0 && Number.isFinite(v)) && E.every((v, i) => Number.isFinite(v) && (i % 2 === 0 || v >= E[i - 1])));
 { const m = [...HTML.matchAll(/s\.src='signals-seismic-modes\.js\?v=(\d{12})';s\.integrity='([^']+)'/g)];
   ok('0 page SRI equals the module on disk (one loader, new key)', m.length === 1 && m[0][2] === sri(JS) && !git('signals.html').toString().includes(m[0][1]), m.map(x => x[1])); }
+// SIGNALS tiles RC (17 Dec 2026): a frozen-file identity gate is kept as a historical row (the original comparison, made on the file as
+// released before the tiles release, from Git objects) plus a current successor: the file is that released file plus only the reviewed
+// tiles lifecycle delta (phase1/signals/tiles/reviewed-deltas.json). Accepted size caps are Chad's (17 Dec).
+const TD = require('./signals/tiles/reviewed-deltas.cjs'), REL = f => require('child_process').execFileSync('git', ['-C', ROOT, 'show', `${TD.BASE}:${f}`], { maxBuffer: 1 << 26 });   // the release before SIGNALS tiles
 for (const f of ['signals-seismic.js', 'signals-seismic-compare.js', 'phase1/signals/build_seismic.py', 'assets/signals/seismic/SOURCE.json'])
-  ok(`0 ${f} byte-identical to the base`, sha256(rd(f)) === sha256(git(f)));
+  ok(`0 ${f} byte-identical to the base` + (/^signals-/.test(f) ? ' (historical, as released before the tiles release)' : ''), sha256(/^signals-/.test(f) ? REL(f) : rd(f)) === sha256(git(f)));
+for (const f of ['signals-seismic.js', 'signals-seismic-compare.js']) ok(`0 ${f} (current successor) = its released file plus only the reviewed tiles delta`, TD.reviewedOnly(f, REL(f), rd(f)));
 ok('0 §6 asset folder unchanged', fs.readdirSync(path.join(ROOT, 'assets/signals/seismic')).sort().join() === execSync(`git -C ${ROOT} ls-tree --name-only ${BASEC} assets/signals/seismic/`).toString().trim().split('\n').map(x => x.split('/').pop()).sort().join()
   && fs.readdirSync(path.join(ROOT, 'assets/signals/seismic')).every(f => sha256(rd('assets/signals/seismic/' + f)) === sha256(git('assets/signals/seismic/' + f))));
-ok('0 §6 and C5 loader lines unchanged', HTML.includes("s.src='signals-seismic.js?v=202612081900';s.integrity='sha384-ej8hoVCUqKiSB7uIGN2stn1d1gPBOmFigCmrKm/xJLku+ufgiiqAUY9RR4V09hfe'")
-  && HTML.includes("s.src='signals-seismic-compare.js?v=202612122010';s.integrity='sha384-2C4WpoOgEpf7kwJXGg5dby8n8CXT/KIG/ODWC1v9tShmgTv3F8OjW+IC8z6D8XyH'"));
+ok('0 §6 and C5 loader lines unchanged (historical, as released before the tiles release)', REL('signals.html').toString().includes("s.src='signals-seismic.js?v=202612081900';s.integrity='sha384-ej8hoVCUqKiSB7uIGN2stn1d1gPBOmFigCmrKm/xJLku+ufgiiqAUY9RR4V09hfe'")
+  && REL('signals.html').toString().includes("s.src='signals-seismic-compare.js?v=202612122010';s.integrity='sha384-2C4WpoOgEpf7kwJXGg5dby8n8CXT/KIG/ODWC1v9tShmgTv3F8OjW+IC8z6D8XyH'"));
+for (const [id, f] of [['ss-open', 'signals-seismic.js'], ['sc-open', 'signals-seismic-compare.js']]) ok(`0 ${id} loader (current successor): released loader plus only the tiles cancel hook; its pin is the module on disk`, TD.loaderNorm(TD.loaderOf(HTML, id)) === TD.loaderNorm(TD.loaderOf(REL('signals.html'), id)) && TD.loaderOf(HTML, id).includes(sri(rd(f))));
 // 0-insertions, 0-html, 0-sources are historical gates (15 Dec 2026, C7 radar preview): measured on the reviewed pair 12b9297 / 7f74e26 in
 // phase1/signals/historical-gates.cjs (same predicates and caps; HIST_FAULT controls; missing history fails). This tree's growth against 7f74e26
 // is printed below for information only.
@@ -120,7 +126,7 @@ async function page(opts = {}) {
     log.bytes[f] = body.length;
     try { await r.fulfill({ body, contentType: f.endsWith('.json') ? 'application/json' : 'application/octet-stream' }); } catch (e) { /* page gone */ } });
   if (opts.init) await p.addInitScript(opts.init);
-  await p.goto(BASE + '/signals.html'); await p.waitForTimeout(250);
+  await p.goto(BASE + '/signals.html?design=full'); await p.waitForTimeout(250);
   return { b, p, log, errs };
 }
 const St = p => p.evaluate(() => window.__sgSeismicModesState ? { ...window.__sgSeismicModesState } : null);
@@ -265,7 +271,7 @@ const sum = log => Object.values(log.bytes).reduce((x, y) => x + y, 0);
     await p.route(/fonts\.googleapis|fonts\.gstatic|workers\.dev|storage\.googleapis/, r => r.abort());
     await p.route(/signals\.html(\?|$)/, r => r.fulfill({ contentType: 'text/html', body: htmlServed.replace(/(s\.src='signals-seismic-modes\.js\?v=[^']+';s\.integrity=')[^']+'/, `$1${sri(jsServed)}'`) }));
     await p.route(/signals-seismic-modes\.js(\?|$)/, r => r.fulfill({ contentType: 'application/javascript', body: jsServed }));
-    await p.goto(BASE + '/signals.html'); await p.click('#nm-open'); await ready(p);
+    await p.goto(BASE + '/signals.html?design=full'); await p.click('#nm-open'); await ready(p);
     ok('14 phone width: ready, canvases sized, no page error', await p.evaluate(() => [...document.querySelectorAll('#nm-view canvas')].every(c => c.width > 100)) && errs.length === 0, errs);
     await p.screenshot({ path: '/tmp/c6-phone.png', fullPage: false }); await b.close(); }
   console.log(`signals-seismic-modes-ui: ${pass} passed, ${fail} failed`); process.exit(fail ? 1 : 0);

@@ -1,0 +1,19 @@
+A. unflagged page
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+I. fail-safes
+K. layout
+  FAIL K0b em: introduction once, after the stage, before the credit {"one":false,"after":false,"before":false,"n":0}
+  EXCEPTION Error: BREAK detected: K0b em: introduction once, after the stage, before the credit {"one":false,"after":false,"before":false,"n":0}
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:68:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:364:9
+
+132 passed, 2 failed (BREAK=about-stays)
+ - K0b em: introduction once, after the stage, before the credit {"one":false,"after":false,"before":false,"n":0}
+ - exception: BREAK detected: K0b em: introduction once, after the stage, before the credit {"one":false,"after":false,"before":false,"n":0}

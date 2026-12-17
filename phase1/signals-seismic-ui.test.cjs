@@ -76,7 +76,7 @@ async function page(opts = {}) {
     if (opts.tamper === k) { body = Buffer.from(body); body[body.length - 3] ^= 1; }
     try { await r.fulfill({ body, contentType: f.endsWith('.png') ? 'image/png' : f.endsWith('.json') ? 'application/json' : f.endsWith('.flac') ? 'audio/flac' : 'application/octet-stream' }); } catch (e) { /* aborted */ } });
   if (opts.init) await p.addInitScript(opts.init);
-  await p.goto(BASE + '/signals.html'); await p.waitForTimeout(300);
+  await p.goto(BASE + '/signals.html?design=full'); await p.waitForTimeout(300);
   return { b, p, log, errs };
 }
 const settle = p => p.waitForFunction(() => window.__sgSeismicState && ['ready', 'visual-only', 'text-only', 'failed'].includes(window.__sgSeismicState.state), null, { timeout: 30000 });

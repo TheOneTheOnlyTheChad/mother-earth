@@ -172,11 +172,13 @@ function onKey(ev) {
   const all = [...view.querySelectorAll('.bp-e')], k = all.indexOf(b) + (/Right|Down/.test(ev.key) ? 1 : -1);
   if (all[k]) { ev.preventDefault(); all[k].focus(); }
 }
-addEventListener('pagehide', () => {
+// tiles host (D-2): the same release, with the host's message; pagehide unchanged
+const rel = m => {
   if (S.state === 'idle') return;
   retire(); clearView(); S.state = 'idle';
   btn.hidden = false; btn.disabled = false; btn.textContent = LABEL;
-  status.textContent = 'Cleared when you left the page; open it again to show the chart.';
-});
-window.__sgBandPlan = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); } });
+  status.textContent = m || 'Cleared when you left the page; open it again to show the chart.';
+};
+addEventListener('pagehide', () => rel());
+window.__sgBandPlan = Object.freeze({ get state() { return S.state; }, open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); }, pause: () => { if (S.state === 'loading' || S.state === 'building') rel('Stopped when you left this subject. Nothing was loaded; open it again to load.'); }, resume() {}, release: m => rel(m) });
 })();

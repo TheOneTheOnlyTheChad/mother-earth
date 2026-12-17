@@ -1,0 +1,9 @@
+A. routes
+  FAIL A8 every link in the viewer to the full page carries ?design=full (the site header's Signals tab opens the viewer)
+  EXCEPTION Error: BREAK detected: A8 every link in the viewer to the full page carries ?design=full (the site header's Signals tab opens the viewer)
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:73:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:132:7
+
+7 passed, 2 failed (BREAK=rc-full-link-bare)
+ - A8 every link in the viewer to the full page carries ?design=full (the site header's Signals tab opens the viewer)
+ - exception: BREAK detected: A8 every link in the viewer to the full page carries ?design=full (the site header's Signals tab opens the viewer)

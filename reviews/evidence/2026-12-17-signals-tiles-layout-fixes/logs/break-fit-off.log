@@ -1,0 +1,24 @@
+A. unflagged page
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+I. fail-safes
+K. layout
+  FAIL K3 1440x900: after Open the whole picture is in the window below the header (top 407 ≥ 56, bottom 1097 ≤ 900), view buttons visible
+  FAIL K3 1280x800: after Open the whole picture is in the window below the header (top 407 ≥ 56, bottom 973 ≤ 800), view buttons visible
+  FAIL K3 1280x720: after Open the whole picture is in the window below the header (top 407 ≥ 56, bottom 937 ≤ 720), view buttons visible
+  FAIL K15b 1024px: after Open the whole picture is on screen; place list above it, readout directly after it
+  FAIL K15b 390px: after Open the whole picture is on screen; place list above it, readout directly after it
+J. partial start failure
+
+274 passed, 5 failed (BREAK=fit-off)
+ - K3 1440x900: after Open the whole picture is in the window below the header (top 407 ≥ 56, bottom 1097 ≤ 900), view buttons visible
+ - K3 1280x800: after Open the whole picture is in the window below the header (top 407 ≥ 56, bottom 973 ≤ 800), view buttons visible
+ - K3 1280x720: after Open the whole picture is in the window below the header (top 407 ≥ 56, bottom 937 ≤ 720), view buttons visible
+ - K15b 1024px: after Open the whole picture is on screen; place list above it, readout directly after it
+ - K15b 390px: after Open the whole picture is on screen; place list above it, readout directly after it

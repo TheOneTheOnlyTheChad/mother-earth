@@ -11,7 +11,7 @@ const { execFileSync } = require('child_process');
 const ROOT = path.join(__dirname, '..'), BREAK = process.env.BREAK || '', BASE = 'c1d4fae80f225c52ebaaed1e1e24356335500bdb';
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'bandplan-ui-')); execFileSync('sh', ['-c', `git -C "${ROOT}" archive HEAD | tar -x -C "${TMP}"`]);
 const sri = t => 'sha384-' + crypto.createHash('sha384').update(t).digest('base64');
-const CAP = { module: +(process.env.CAP_MODULE || 20000), first: +(process.env.CAP_FIRST || 20000), html: 2500, sources: 1500 };   // Chad, 11 Dec 2026
+const CAP = { module: +(process.env.CAP_MODULE || 20500), first: +(process.env.CAP_FIRST || 20500), html: 2500, sources: 1500 };   // Chad, 11 Dec 2026; module and first Open 20,500 B: Chad's accepted cap, 17 Dec 2026 (SIGNALS tiles)
 // MODULE_FROM=<commit> serves that commit's module instead (loader SRI restamped), to prove new checks fail on an earlier payload.
 const MODULE_FROM = process.env.MODULE_FROM || '';
 
@@ -93,8 +93,8 @@ if (MODULE_FROM) console.log('MODULE_FROM', MODULE_FROM, '(served module replace
 ok('0a committed loader SRI matches the committed module', committedSri === sri(fs.readFileSync(path.join(TMP, 'signals-bandplan.js'))), committedSri);
 const MB = Buffer.byteLength(JS), gHtml = Buffer.byteLength(HTML_RAW) - execFileSync('git', ['-C', ROOT, 'show', `${BASE}:signals.html`]).length;
 const gSrc = fs.statSync(path.join(TMP, 'sources.html')).size - execFileSync('git', ['-C', ROOT, 'show', `${BASE}:sources.html`]).length;
-ok(`0b module within ${CAP.module} B (Chad's cap, 11 Dec)`, MB <= CAP.module, MB);
-ok(`0c first Open (module only) within ${CAP.first} B (Chad's cap, 11 Dec)`, MB <= CAP.first, MB);
+ok(`0b module within ${CAP.module} B (Chad's cap, 11 Dec; raised 17 Dec)`, MB <= CAP.module, MB);
+ok(`0c first Open (module only) within ${CAP.first} B (Chad's cap, 11 Dec; raised 17 Dec)`, MB <= CAP.first, MB);
 // 0d and 0h are historical gates (11 Dec 2026, C4 preview r1): measured on their reviewed pair 2e8f625 / c1d4fae from Git objects in
 // phase1/signals/historical-gates.cjs (same 2,500 B cap and same comparison; HIST_FAULT controls; missing history fails). The growth of this tree is printed for information.
 console.log('information: this tree\'s signals.html growth over c1d4fae', gHtml, 'B');
@@ -102,7 +102,12 @@ console.log('information: this tree\'s signals.html growth over c1d4fae', gHtml,
 // reviewed pair 2e8f625 / c1d4fae with the same 1,500 B cap (historical-gates.cjs bandplan 0e). This tree's growth is printed for information.
 console.log('information: this tree\'s sources.html growth over c1d4fae', gSrc, 'B');
 ok('0f module makes no network call and names no provider, receiver or hub host', !/fetch\(|XMLHttpRequest|sendBeacon|adsb|opensky|workers\.dev|icasa|gov\.za/.test(JS));
-ok('0g released radio module bytes (as served) unchanged against the base', Buffer.from(RJS).equals(execFileSync('git', ['-C', ROOT, 'show', `${BASE}:signals-radio.js`])));
+// SIGNALS tiles RC (17 Dec 2026): a frozen-file identity gate is kept as a historical row (the original comparison, made on the file as
+// released before the tiles release, from Git objects) plus a current successor: the file is that released file plus only the reviewed
+// tiles lifecycle delta (phase1/signals/tiles/reviewed-deltas.json). Accepted size caps are Chad's (17 Dec).
+const TD = require('./signals/tiles/reviewed-deltas.cjs'), REL = f => require('child_process').execFileSync('git', ['-C', ROOT, 'show', `${TD.BASE}:${f}`], { maxBuffer: 1 << 26 });   // the release before SIGNALS tiles
+ok('0g (historical, as released before the tiles release) radio module bytes unchanged against the base', REL('signals-radio.js').equals(execFileSync('git', ['-C', ROOT, 'show', `${BASE}:signals-radio.js`])));
+ok('0g (current successor) radio module = its released file plus only the reviewed tiles delta', TD.reviewedOnly('signals-radio.js', REL('signals-radio.js'), RJS));
 const otherLoaders = s => s.replace(/<script>\(\(\)=>\{const b=document\.getElementById\('bp-open'\)[\s\S]*?<\/script>\n?/, '').replace(/    <h4 id="bp-h">[\s\S]*?<div class="sg-view" id="bp-view" hidden><\/div>\n/, '');
 for (const r of require('./signals/historical-gates.cjs').run('bandplan')) ok(r.name, r.pass, r.info);
 const privateHit = execFileSync('git', ['-C', ROOT, 'ls-tree', '-r', '--name-only', 'HEAD']).toString().split('\n').filter(f => /55046gen4044|nrfp-layout|_source-data|signals-c13\/renders|\.pdf$/i.test(f));
@@ -126,7 +131,7 @@ async function page(o = {}) {
     const f = path.join(TMP, rel); if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.fulfill({ status: 404, body: '' });
     return r.fulfill({ body: fs.readFileSync(f) });
   });
-  await p.goto('http://localhost/signals.html'); await p.waitForTimeout(150);
+  await p.goto('http://localhost/signals.html?design=full'); await p.waitForTimeout(150);
   return { b, p, log, errs };
 }
 const st = p => p.textContent('#bp-status');

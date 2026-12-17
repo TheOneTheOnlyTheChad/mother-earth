@@ -173,7 +173,7 @@ async function page(vp = { width: 1200, height: 900 }) {
     const f = path.join(T, rel); if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.fulfill({ status: 404, body: '' });
     return r.fulfill({ body: fs.readFileSync(f) });
   });
-  await p.goto('http://localhost/signals.html'); await p.waitForTimeout(400);
+  await p.goto('http://localhost/signals.html?design=full'); await p.waitForTimeout(400);
   return { b, p, log, errs };
 }
 

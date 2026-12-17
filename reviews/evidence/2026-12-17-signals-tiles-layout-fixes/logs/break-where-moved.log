@@ -1,0 +1,20 @@
+A. unflagged page
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+I. fail-safes
+K. layout
+  FAIL K18 em: the Where line stays with the experience, after the date line and before the stage {"n":1,"inAbout":true,"direct":false,"beforeStage":false,"afterTags":true,"text":"Where: the area shown is the ground, from Robben Island and "}
+  FAIL K18 sound: the Where line stays with the experience, after the date line and before the stage {"n":1,"inAbout":true,"direct":false,"beforeStage":false,"afterTags":true,"text":"Where: NOAA Ocean Noise Reference Station NRS11, Cordell Ban"}
+  FAIL K18 gw: the Where line stays with the experience, after the date line and before the stage {"n":1,"inAbout":true,"direct":false,"beforeStage":false,"afterTags":true,"text":"Where: the detectors, LIGO Hanford (H1, Washington) and LIGO"}
+J. partial start failure
+
+276 passed, 3 failed (BREAK=where-moved)
+ - K18 em: the Where line stays with the experience, after the date line and before the stage {"n":1,"inAbout":true,"direct":false,"beforeStage":false,"afterTags":true,"text":"Where: the area shown is the ground, from Robben Island and "}
+ - K18 sound: the Where line stays with the experience, after the date line and before the stage {"n":1,"inAbout":true,"direct":false,"beforeStage":false,"afterTags":true,"text":"Where: NOAA Ocean Noise Reference Station NRS11, Cordell Ban"}
+ - K18 gw: the Where line stays with the experience, after the date line and before the stage {"n":1,"inAbout":true,"direct":false,"beforeStage":false,"afterTags":true,"text":"Where: the detectors, LIGO Hanford (H1, Washington) and LIGO"}

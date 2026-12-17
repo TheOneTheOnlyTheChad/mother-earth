@@ -1,0 +1,17 @@
+A. routes
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+  FAIL H14 16 anchors (16 inbound, 15 in-page) open their subject with the target on screen ionosphere:{"sub":"ionosphere","shown":false,"active":"ionosphere","onScreen":false}
+  EXCEPTION Error: BREAK detected: H14 16 anchors (16 inbound, 15 in-page) open their subject with the target on screen ionosphere:{"sub":"ionosphere","shown":false,"active":"ionosphere","onScreen":false}
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:73:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:347:7
+
+135 passed, 2 failed (BREAK=d2-second-section-hidden)
+ - H14 16 anchors (16 inbound, 15 in-page) open their subject with the target on screen ionosphere:{"sub":"ionosphere","shown":false,"active":"ionosphere","onScreen":false}
+ - exception: BREAK detected: H14 16 anchors (16 inbound, 15 in-page) open their subject with the target on screen ionosphere:{"sub":"ionosphere","shown":false,"active":"ionosphere","onScreen":false}

@@ -1,0 +1,9 @@
+A. routes
+  FAIL A9 ?cap=15: at most 3 loaded subjects
+  EXCEPTION Error: BREAK detected: A9 ?cap=15: at most 3 loaded subjects
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:73:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:135:7
+
+8 passed, 2 failed (BREAK=rc-cap-unbounded)
+ - A9 ?cap=15: at most 3 loaded subjects
+ - exception: BREAK detected: A9 ?cap=15: at most 3 loaded subjects

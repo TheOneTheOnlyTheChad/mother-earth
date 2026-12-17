@@ -1,0 +1,20 @@
+A. routes
+L. viewer loading
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+I. fail-safes
+K. layout
+  FAIL K3 1440x900: after Open the whole picture is in the window below the header (top 64 ≥ 56, bottom 1202 ≤ 900), view buttons visible
+  EXCEPTION Error: BREAK detected: K3 1440x900: after Open the whole picture is in the window below the header (top 64 ≥ 56, bottom 1202 ≤ 900), view buttons visible
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:75:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:443:9
+
+183 passed, 2 failed (BREAK=layout-css-off)
+ - K3 1440x900: after Open the whole picture is in the window below the header (top 64 ≥ 56, bottom 1202 ≤ 900), view buttons visible
+ - exception: BREAK detected: K3 1440x900: after Open the whole picture is in the window below the header (top 64 ≥ 56, bottom 1202 ≤ 900), view buttons visible

@@ -1,0 +1,46 @@
+A. unflagged page
+B. host start
+  FAIL B7 unported tile spectral opens the released full page
+  FAIL B7 unported tile swell opens the released full page
+  FAIL B7 unported tile calls opens the released full page
+  FAIL B7 unported tile seismic opens the released full page
+  FAIL B7 unported tile infrasound opens the released full page
+  FAIL B7 unported tile schumann opens the released full page
+  FAIL B7 unported tile magnetic opens the released full page
+  FAIL B7 unported tile ionosphere opens the released full page
+  FAIL B7 unported tile solar opens the released full page
+  FAIL B7 unported tile radioastro opens the released full page
+  FAIL B7 unported tile radio opens the released full page
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+  FAIL H4 unported tile: same-tab released full page http://127.0.0.1:8766/signals.html?design=tiles#seismic
+  FAIL H5 the full page is the released page
+  EXCEPTION page.goBack: net::ERR_ABORTED; maybe frame was detached?
+Call log:
+[2m  - waiting for navigation until "commit"[22m
+
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:271:42
+
+104 passed, 14 failed (BREAK=host-hides-unported)
+ - B7 unported tile spectral opens the released full page
+ - B7 unported tile swell opens the released full page
+ - B7 unported tile calls opens the released full page
+ - B7 unported tile seismic opens the released full page
+ - B7 unported tile infrasound opens the released full page
+ - B7 unported tile schumann opens the released full page
+ - B7 unported tile magnetic opens the released full page
+ - B7 unported tile ionosphere opens the released full page
+ - B7 unported tile solar opens the released full page
+ - B7 unported tile radioastro opens the released full page
+ - B7 unported tile radio opens the released full page
+ - H4 unported tile: same-tab released full page http://127.0.0.1:8766/signals.html?design=tiles#seismic
+ - H5 the full page is the released page
+ - exception: page.goBack: net::ERR_ABORTED; maybe frame was detached?
+Call log:
+[2m  - waiting for navigation until "commit"[22m
+

@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SIGNALS rev 2: satellite (1024, intermediate)</title><link rel="stylesheet" href="mock.css"></head><body class="mid"><div class="mockbanner">MOCKUP rev 2 for design review (17 Dec 2026): a static picture of a proposed layout, not the released page. Released pictures are used read-only; panels marked “drawn by the existing module” are stand-ins; status lines show what tracked state would report.</div><header class="top"><h1>Mother Earth</h1><div class="promise">Signals · measured, not imagined</div>
+<nav class="tabs" aria-label="Views"><a>Earth now</a><a>Timeline</a><a>Moon</a><a>Sun</a><a>Tides</a><a>Animals</a><a class="cur" aria-current="page">Signals</a></nav>
+<span class="menu">Menu</span></header><div class="sgbar"><b>Signals</b><span class="dim">14 subjects</span><a href="#overview">At a glance: all timescales</a><a href="#all">All sections, one page</a>
+<span class="sp"></span><a class="jump" href="#subjects">Choose another signal ↓</a></div><div class="shell"><main class="viewer" aria-labelledby="v-h"><div class="vh"><h2 id="v-h">Cape Town beyond visible light</h2><span class="anchor">1 · Electromagnetic frequencies · signals.html#em</span></div>
+ <div class="ctx"><span class="chip obs">Observed</span><span class="chip time">Historical · one overpass · not live</span>
+  <span>Landsat 9 · 25 Nov 2025, 08:35:58 UTC / 10:35:58 SAST · Cape Town and the peninsula</span></div>
+ <p class="premise">One satellite overpass seen four ways. Three views are sunlight reflected in bands your eyes can’t see; the fourth is a surface temperature retrieved from emitted heat.</p>
+ <div class="stage"><div class="pic"><img src="../../../../assets/signals/landsat/nir-60m.webp" alt="Near-infrared view of Cape Town (released picture)"><span class="mk" style="left:25.73%;top:35.85%"></span><span class="lbl" style="left:calc(25.73% + 14px);top:calc(35.85% - 8px)">Kirstenbosch Garden</span><span class="credit">Landsat 9 C2 L2 courtesy of the U.S. Geological Survey · picture by Mother Earth · 60 m display cells</span></div>
+  <div class="ctl"><div class="seg" role="group" aria-label="View"><button aria-pressed="false">Natural colour</button><button aria-pressed="true">Near infrared</button><button aria-pressed="false">Shortwave infrared</button><button aria-pressed="false">Surface temperature</button></div>
+   <div class="box"><h3>What you’re seeing</h3>
+    <p>Near-infrared reflectance is shown as <b>red</b>. Red = band 5 (0.85–0.88 µm), green = band 4, blue = band 3. Vegetation reflects strongly in band 5, so it shows red here.</p>
+    <p class="dim small">Reflected sunlight, not heat. Red is an assigned display colour. Switching views changes what was measured, not the time.</p></div>
+   <div class="box"><h3>Selected place · this view</h3>
+    <select class="sel-in" aria-label="Reference place"><option>Kirstenbosch Garden</option></select>
+    <div class="read" style="margin-top:6px"><span>Band 4 (red) reflectance</span><b>0.0479</b><span>Band 5 (NIR) reflectance</span><b>0.4390</b></div>
+    <p class="dim small" style="margin-top:4px">One 30 m product pixel, not the 60 m cell average. Different reflectance by band at this place; not a plant-health diagnosis. Its surface temperature appears in the Surface temperature view, with its resolution and uncertainty notes.</p></div>
+   <div class="box"><h3>Quality</h3>
+    <div class="legend"><span class="sw" style="background:repeating-linear-gradient(45deg,#ffe60099 0 2px,transparent 2px 5px)"></span>Yellow hatching (on): USGS rates aerosol “high”; reflectance there not for analysis</div>
+    <div class="legend"><span class="sw" style="background:#5a5a5a"></span>Excluded cells keep their reason: cloud, shadow, missing, saturated…</div></div>
+   <div><span class="btn">Compare with Sentinel-2C · 14 min later</span> <span class="btn">Compare with Sentinel-1A radar · 33 h later</span>
+    <p class="dim small">Each opens only when chosen and keeps its own time, grid and measurement basis.</p></div>
+   <details><summary>All eight reference places <span class="dim">(table: bands 2–7, temperature, flags)</span></summary></details>
+   <details><summary>Bands, wavelengths, frequencies and processing <span class="dim">(stretches, masks, hashes)</span></summary></details>
+   <div><a href="#">Sources &amp; Details ↗</a> · <a href="#">REGISTER entry ↗</a></div>
+   <div class="loadline">Status (read from tracked state): this subject loaded, 4 files, about 254 KB (code about 22 KB) · other subjects loading: 0 · playing: 0</div>
+  </div></div></main><h2 class="tilehead" id="choose">Choose another signal</h2><nav aria-label="Signals subjects: light, ocean, solid Earth and air" class="rail l" id=subjects>
+<div class="grp">Light and materials</div>
+<a class="tile sel" href="#em" aria-current="true"><span class="n">1</span><span class="name">Beyond visible light</span><span class="row"><span class="chip obs">Observed</span><span class="tm">Image · 25 Nov 2025</span></span><span class="inv">Cape Town in four measured views from one overpass</span></a>
+<a class="tile" href="#spectral"><span class="n">2</span><span class="name">Spectral fingerprints</span><span class="row"><span class="chip ref">Reference</span><span class="tm">Laboratory spectra</span></span><span class="inv">How three materials reflect light, band by band</span></a>
+<div class="grp">Ocean</div>
+<a class="tile" href="#swell"><span class="n">3</span><span class="name">Ocean swell</span><span class="row"><span class="chip obs">Observed</span><span class="tm">Replay · 18–25 Oct 2026</span></span><span class="inv">A week of wave energy at one buoy</span></a>
+<a class="tile" href="#sound"><span class="n">4</span><span class="name">Underwater sound</span><span class="row"><span class="chip obs">Observed</span><span class="tm">Recording · 15 Nov 2020</span></span><span class="inv">One minute under the sea, at its own speed</span></a>
+<a class="tile" href="#calls"><span class="n">5</span><span class="name">Animal calls</span><span class="row"><span class="chip obs">Observed</span><span class="tm">Recordings · four</span></span><span class="inv">Four marine voices, each labelled with its processing</span></a>
+<div class="grp">Solid Earth and air</div>
+<a class="tile" href="#seismic"><span class="n">6</span><span class="name">Seismic waves</span><span class="row"><span class="chip obs">Observed</span><span class="tm">Recording · 6 Feb 2023</span></span><span class="inv">An earthquake arriving at Sutherland, and Earth ringing</span></a>
+<a class="tile" href="#infrasound"><span class="n">7</span><span class="name">Infrasound</span><span class="row"><span class="chip obs">Observed</span><span class="tm">Detections · Feb 2013</span></span><span class="inv">Air pressure waves below hearing, at one station</span></a>
+</nav><nav aria-label="Signals subjects: fields, Sun and space, human-made" class="rail r" >
+<div class="grp">Fields and upper air</div>
+<a class="tile" href="#schumann"><span class="n">8</span><span class="name">Schumann resonances</span><span class="row"><span class="chip obs">Observed</span><span class="tm">Records · Feb 2023; 1994–2014</span></span><span class="inv">The resonant cavity between ground and ionosphere</span></a>
+<a class="tile" href="#magnetic"><span class="n">9</span><span class="name">Magnetic field</span><span class="row"><span class="chip obs">Observed</span><span class="tm">Record · 10–12 May 2024</span></span><span class="inv">A geomagnetic storm measured at Hermanus</span></a>
+<a class="tile" href="#ionosphere"><span class="n">9</span><span class="name">Ionosphere</span><span class="row"><span class="chip obs">Observed</span><span class="tm">Ionogram · 2 May 2024 · Grahamstown</span></span><span class="row"><span class="chip mod">Modelled</span><span class="tm">GloTEC frame · 15 Dec 2026 12:05 UTC · on the Earth page</span></span><span class="inv">One station’s radio echoes; the GloTEC model is explained here and shown on the Earth page</span></a>
+<div class="grp">Sun and space</div>
+<a class="tile" href="#solar"><span class="n">10</span><span class="name">Solar X-rays</span><span class="row"><span class="chip obs">Observed</span><span class="tm">Replay · 11 Nov 2025</span></span><span class="inv">An X5.1 flare in two X-ray bands</span></a>
+<a class="tile" href="#radioastro"><span class="n">12A</span><span class="name">Radio sky</span><span class="row"><span class="chip obs">Observed</span><span class="tm">Image · one field</span></span><span class="inv">The Galactic Centre at 1.28 GHz</span></a>
+<a class="tile" href="#gw"><span class="n">12B</span><span class="name">Gravitational waves</span><span class="row"><span class="chip obs">Observed</span><span class="tm">Replay · 14 Sep 2015</span></span><span class="inv">The first detection, in two detectors</span></a>
+<div class="grp">Human-made</div>
+<a class="tile" href="#radio"><span class="n">11</span><span class="name">Human-made radio</span><span class="row"><span class="chip ref">Reference</span><span class="tm">Explanation only</span></span><span class="inv">How a 1090 MHz aircraft message is sent and decoded</span></a>
+</nav></div></body></html>

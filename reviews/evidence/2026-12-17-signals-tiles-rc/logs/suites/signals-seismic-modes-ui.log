@@ -1,0 +1,4 @@
+measured: largest dB difference float32 vs reviewed float64 5.65e-7
+information: this tree against 7f74e26: signals.html growth 15277 B; sources.html growth 7732 B; SOURCE.json 3473 B; files 6152 / 14656 / 5760 B
+measured: module 15879 B; first open 42447 B in 4 requests; 179 ms
+signals-seismic-modes-ui: 108 passed, 0 failed

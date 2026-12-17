@@ -16,7 +16,7 @@ const SRC = JSON.parse(fs.readFileSync(path.join(ROOT, DIR + 'SOURCE.json'))), T
 const JS = fs.readFileSync(path.join(ROOT, 'signals-s1pair.js'), 'utf8'), HTML = fs.readFileSync(path.join(ROOT, 'signals.html'), 'utf8');
 const sha256 = b => crypto.createHash('sha256').update(b).digest('hex'), sri = t => 'sha384-' + crypto.createHash('sha384').update(t).digest('base64');
 const git = f => execSync(`git -C ${ROOT} show ${MAIN}:${f}`, { maxBuffer: 1 << 26 });
-const CAP = { module: 15000, first: 275000, vh: 268000, reopen: 280000, vvPic: 240000, vhPic: 260000, reasons: 8000, table: 8000, source: 6500, html: 2500, sources: 2500 };
+const CAP = { module: 16500,   /* Chad's accepted cap, 17 Dec 2026 (SIGNALS tiles) */ first: 275000, vh: 268000, reopen: 280000, vvPic: 240000, vhPic: 260000, reasons: 8000, table: 8000, source: 6500, html: 2500, sources: 2500 };
 const FIRST = ['vv-60m.webp', 'reasons-vv-60m.png', 'places.json'], VHF = ['vh-60m.webp', 'reasons-vh-60m.png'];
 const BREAKS = {
   'eager-load': [["window.__sgS1pair = Object.freeze({", "setTimeout(() => open(performance.now()), 0); window.__sgS1pair = Object.freeze({"]],
@@ -50,8 +50,8 @@ let pass = 0, fail = 0; const ok = (name, cond, info) => { if (cond) pass++; els
 
 // ---------- 0. static expectations
 for (const [f, a] of Object.entries(SRC.assets)) { const b = fs.readFileSync(path.join(ROOT, DIR + f)); ok(`0a pin ${f}`, sha256(b) === a.sha256 && b.length === a.bytes && JS.includes(`"${f}":[${a.bytes},"${a.sha256}"]`)); }
-ok('0b loader integrity matches signals-s1pair.js', HTML.includes(`s.src='signals-s1pair.js?v=202612151501';s.integrity='${sri(JS)}'`));
-ok('0c module ≤ 15,000 B', Buffer.byteLength(jsServed) <= CAP.module, Buffer.byteLength(jsServed));
+ok('0b loader integrity matches signals-s1pair.js (any ?v= key; the tiles release re-keys it)', /s\.src='signals-s1pair\.js\?v=\d{12}';s\.integrity='/.test(HTML) && HTML.includes(`;s.integrity='${sri(JS)}'`));
+ok(`0c module ≤ ${CAP.module} B (Chad's accepted cap, 17 Dec)`, Buffer.byteLength(jsServed) <= CAP.module, Buffer.byteLength(jsServed));
 const sz = f => fs.statSync(path.join(ROOT, DIR + f)).size;
 ok('0d VV picture ≤ 240,000 B, VH picture ≤ 260,000 B, each reasons ≤ 8,000 B, table ≤ 8,000 B, SOURCE.json ≤ 6,500 B',
   sz('vv-60m.webp') <= CAP.vvPic && sz('vh-60m.webp') <= CAP.vhPic && sz('reasons-vv-60m.png') <= CAP.reasons && sz('reasons-vh-60m.png') <= CAP.reasons && sz('places.json') <= CAP.table && sz('SOURCE.json') <= CAP.source);
@@ -64,7 +64,12 @@ console.log(`measured: signals.html +${gHtml} B, sources.html +${gSrc} B, module
   ok('0g signals.html outside the radar panel and its loader equals 3b0b531', strip(htmlServed) === base);
   const srcBase = git('sources.html').toString('utf8'), srcNow = fs.readFileSync(path.join(ROOT, 'sources.html'), 'utf8');
   ok('0h sources.html outside the new #signals-em-s1 paragraph equals 3b0b531', srcNow.replace(/\n  <p id="signals-em-s1">[\s\S]*?<\/p>/, '') === srcBase); }
-ok('0i signals-landsat.js, signals-s2pair.js, §1 and Sentinel-2C data unchanged', ['signals-landsat.js', 'signals-s2pair.js'].every(f => sha256(fs.readFileSync(path.join(ROOT, f))) === sha256(git(f)))
+// SIGNALS tiles RC (17 Dec 2026): a frozen-file identity gate is kept as a historical row (the original comparison, made on the file as
+// released before the tiles release, from Git objects) plus a current successor: the file is that released file plus only the reviewed
+// tiles lifecycle delta (phase1/signals/tiles/reviewed-deltas.json). Accepted size caps are Chad's (17 Dec).
+const TD = require('./signals/tiles/reviewed-deltas.cjs'), REL = f => require('child_process').execFileSync('git', ['-C', ROOT, 'show', `${TD.BASE}:${f}`], { maxBuffer: 1 << 26 });   // the release before SIGNALS tiles
+ok('0i (historical, as released before the tiles release) signals-landsat.js and signals-s2pair.js unchanged', ['signals-landsat.js', 'signals-s2pair.js'].every(f => sha256(REL(f)) === sha256(git(f))));
+ok('0i (current successor) §1 and Sentinel-2C data unchanged; signals-landsat.js and signals-s2pair.js = their released files plus only the reviewed tiles delta', ['signals-landsat.js', 'signals-s2pair.js'].every(f => TD.reviewedOnly(f, REL(f), fs.readFileSync(path.join(ROOT, f))))
   && [LDIR, S2DIR].every(d => fs.readdirSync(path.join(ROOT, d)).every(f => sha256(fs.readFileSync(path.join(ROOT, d + f))) === sha256(git(d + f)))));
 ok('0j table: eight places, six reason names, frozen ranges', TB.places.length === 8 && TB.reasons.length === 6 && JSON.stringify(TB.ranges) === JSON.stringify({ vv: [-23.72, 1.98], vh: [-45.07, -7.06] })
   && JSON.stringify(SRC.ranges_db) === JSON.stringify(TB.ranges) && SRC.encoder.webp_quality === 80);
@@ -92,7 +97,7 @@ async function page(o = {}) {
     if (o.tamper && o.tamper[f]) { body = Buffer.from(body); body[body.length - 30] ^= 1; }
     log.bytes[f] = (log.bytes[f] || 0) + body.length;
     try { await r.fulfill({ body, contentType: f.endsWith('.webp') ? 'image/webp' : f.endsWith('.png') ? 'image/png' : 'application/json' }); } catch (e) { /* aborted */ } });
-  await p.goto(BASE + '/signals.html#em');
+  await p.goto(BASE + '/signals.html?design=full#em');
   return { b, p, log };
 }
 const CTRL = () => {

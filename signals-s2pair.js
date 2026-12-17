@@ -147,8 +147,19 @@ document.addEventListener('sg:landsat', e => {
     if (S.state === 'ready') { const v = target(h.view); if (v !== S.want) follow(v, t0).catch(() => {}); else labels(); readout(); }
   } else idle();
 });
-addEventListener('pagehide', () => { if (S.state === 'idle') return; retire(); clear(); S.state = 'idle'; idle('Released when you left the page; open again to reload.'); });
+// Tiles-host lifecycle adapter (ported 17 Dec 2026 from the paused UW Stage 2.a proof; re-reviewed) (host calls only these). Dependent on §1: the host pauses C7 before Landsat.
+function releaseAll(msg) { if (S.state === 'idle') return; retire(); clear(); S.state = 'idle'; idle(msg || 'Released when you left the page; open again to reload.'); }
+// pause: a load in progress is cancelled to a usable state; on a ready pair a pending view switch is cancelled and
+// the wanted view is kept, so resume fetches it again rather than leaving "Loading…" behind
+function pause() {
+  S.paused = true;
+  if (S.state === 'loading') { retire(); clear(); S.state = 'idle'; idle('Stopped when you left this subject. Nothing was loaded.'); return; }
+  if (S.state === 'ready' && S.sw) { S.sw.abort(); S.sw = null; }
+}
+function resume() { S.paused = false; if (S.state === 'ready' && S.want && S.want !== S.view && !S.sw) follow(S.want, performance.now()).catch(() => {}); }
+addEventListener('pagehide', () => releaseAll());
 window.__sgS2pairState = Object.freeze({ get state() { return S.state; }, get view() { return S.view; }, get gen() { return S.gen; },
-  get pics() { return Object.keys(S.pics); }, get bytes() { return Object.assign({}, S.bytes); }, get retries() { return S.retries; } });
-window.__sgS2pair = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); } });
+  get pics() { return Object.keys(S.pics); }, get bytes() { return Object.assign({}, S.bytes); }, get retries() { return S.retries; },
+  get paused() { return !!S.paused; }, get want() { return S.want; }, get switching() { return !!S.sw; } });
+window.__sgS2pair = Object.freeze({ open: t0 => { S.paused = false; open(typeof t0 === 'number' ? t0 : performance.now()); }, pause, resume, release: msg => releaseAll(msg) });
 })();

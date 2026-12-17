@@ -1,0 +1,49 @@
+A. unflagged page
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+  FAIL F1 leaving during load cancels; no late commit ({"st":"ready","paused":false,"btn":true,"status":"Loaded: one Landsat 9 overpass of Cape Town, 25 November 2025, in four views, with values at eight places.","cv":2})
+  FAIL F2 truthful "stopped" wording on the cancelled Open
+  EXCEPTION page.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#em-open')[22m
+[2m    - locator resolved to <button disabled hidden="" id="em-open" type="button">Show the band comparison (four files, about 254 K…</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    58 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not visible[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:178:71
+
+84 passed, 3 failed (BREAK=host-no-pause)
+ - F1 leaving during load cancels; no late commit ({"st":"ready","paused":false,"btn":true,"status":"Loaded: one Landsat 9 overpass of Cape Town, 25 November 2025, in four views, with values at eight places.","cv":2})
+ - F2 truthful "stopped" wording on the cancelled Open
+ - exception: page.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#em-open')[22m
+[2m    - locator resolved to <button disabled hidden="" id="em-open" type="button">Show the band comparison (four files, about 254 K…</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    58 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not visible[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+

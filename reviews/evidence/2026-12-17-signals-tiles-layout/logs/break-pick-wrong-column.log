@@ -1,0 +1,22 @@
+A. unflagged page
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+I. fail-safes
+K. layout
+  FAIL K6b 1440px: thermal readout beside the picture, with the table's own uncertainty heading (Kirstenbosch Garden: values in this view (from the table below)B4 red0.0479Quality flagsnone)
+  FAIL K6c the readout value is the table row value, unchanged
+  FAIL K6b 1280px: thermal readout beside the picture, with the table's own uncertainty heading (Kirstenbosch Garden: values in this view (from the table below)B4 red0.0479Quality flagsnone)
+  FAIL K6c the readout value is the table row value, unchanged
+J. partial start failure
+
+229 passed, 4 failed (BREAK=pick-wrong-column)
+ - K6b 1440px: thermal readout beside the picture, with the table's own uncertainty heading (Kirstenbosch Garden: values in this view (from the table below)B4 red0.0479Quality flagsnone)
+ - K6c the readout value is the table row value, unchanged
+ - K6b 1280px: thermal readout beside the picture, with the table's own uncertainty heading (Kirstenbosch Garden: values in this view (from the table below)B4 red0.0479Quality flagsnone)
+ - K6c the readout value is the table row value, unchanged

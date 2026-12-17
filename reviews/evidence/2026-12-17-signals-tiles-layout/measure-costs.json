@@ -1,0 +1,126 @@
+{
+ "environment": "headless Chromium (Playwright), python http.server, no compression, 1440x900 unless stated",
+ "hostOverhead": [
+  [
+   "signals-tiles.css?v=202612171100",
+   7787
+  ],
+  [
+   "signals-tiles.js?v=202612171100",
+   22426
+  ]
+ ],
+ "heapHostIdle": 759236,
+ "domHostIdle": {
+  "audio": 0,
+  "canvases": 1,
+  "canvasPixels": 45000,
+  "images": 1
+ },
+ "heapReleasedPageIdle": 674560,
+ "subjects": {
+  "em": {
+   "steps": [
+    [
+     "#em-open",
+     280650,
+     5
+    ],
+    [
+     "#s2-open",
+     263069,
+     4
+    ],
+    [
+     "#s1-open",
+     253115,
+     4
+    ]
+   ],
+   "totalBytes": 796834,
+   "requests": 13,
+   "heapDelta": 1120904,
+   "dom": {
+    "audio": 0,
+    "canvases": 8,
+    "canvasPixels": 6634741,
+    "images": 1
+   }
+  },
+  "sound": {
+   "steps": [
+    [
+     "#sd-open",
+     542336,
+     3
+    ],
+    [
+     "#sd-play",
+     0,
+     0
+    ]
+   ],
+   "totalBytes": 542336,
+   "requests": 3,
+   "heapDelta": 1183264,
+   "dom": {
+    "audio": 1,
+    "canvases": 2,
+    "canvasPixels": 198172,
+    "images": 1
+   }
+  },
+  "gw": {
+   "steps": [
+    [
+     "#gw-open",
+     75765,
+     4
+    ],
+    [
+     "#gw-play",
+     15106,
+     1
+    ]
+   ],
+   "totalBytes": 90871,
+   "requests": 5,
+   "heapDelta": 1091024,
+   "dom": {
+    "audio": 1,
+    "canvases": 2,
+    "canvasPixels": 64680,
+    "images": 1
+   }
+  }
+ },
+ "allThree": {
+  "heapDelta": 1651724,
+  "dom": {
+   "audio": 2,
+   "canvases": 10,
+   "canvasPixels": 6807593,
+   "images": 1
+  },
+  "playing": 0
+ },
+ "capOneAfterThree": {
+  "heapDelta": 1621072,
+  "dom": {
+   "audio": 1,
+   "canvases": 2,
+   "canvasPixels": 64680,
+   "images": 1
+  },
+  "loaded": [
+   "gw"
+  ]
+ },
+ "codeIdentity": {
+  "head": "49a8dcc67d74e1961fe926cb036de2ec313b5e8b",
+  "worktreeClean": true,
+  "signals-tiles.js": "c7e471980ff91cee19d2015fd8f747aa1cb1f6382e9570a7b232b416ec9a3c60",
+  "signals-tiles.css": "a38d9e061392555e49c0ccd8841fc6a693bbd96e8d2e36ae2424e893fb939891",
+  "signals.html": "5ea6c1c08ec11c1ca08a6d5cdc492418fc26c9f69aea56b25b60c7db07f7f34a"
+ }
+}

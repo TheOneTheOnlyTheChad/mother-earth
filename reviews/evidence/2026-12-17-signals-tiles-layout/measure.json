@@ -1,0 +1,68 @@
+{
+ "phoneWelcomeFirstTileTop": 474,
+ "phoneSatelliteOpenButtonY": 451,
+ "allThreeRetained": {
+  "audio": 2,
+  "canvases": 10,
+  "canvasMpx": 6.81,
+  "loaded": [
+   "em",
+   "sound",
+   "gw"
+  ],
+  "jsHeapUsedBytes": 2484988
+ },
+ "subjectBytes": {
+  "signals.html?design=tiles": 145615,
+  "style.css?v=202612311200": 92447,
+  "signals.css?v=202612311000": 7068,
+  "assets/brand/me-mark.svg": 450,
+  "signals.js?v=202612111800": 23304,
+  "signals-tiles.css?v=202612171100": 7787,
+  "signals-tiles.js?v=202612171100": 22426,
+  "signals-landsat.js?v=202612171100": 26489,
+  "assets/signals/landsat/reasons-60m.png": 8234,
+  "assets/signals/landsat/aerosol-high-60m.png": 20578,
+  "assets/signals/landsat/natural-60m.webp": 220860,
+  "assets/signals/landsat/places.json": 4489,
+  "signals-s2pair.js?v=202612171100": 15998,
+  "assets/signals/s2pair/places.json": 6016,
+  "assets/signals/s2pair/natural-60m.webp": 237624,
+  "assets/signals/s2pair/reasons-natural-60m.png": 3431,
+  "signals-s1pair.js?v=202612171100": 15936,
+  "assets/signals/s1pair/vv-60m.webp": 234252,
+  "assets/signals/s1pair/places.json": 1165,
+  "assets/signals/s1pair/reasons-vv-60m.png": 1762,
+  "assets/signals/s1pair/vh-60m.webp": 253062,
+  "assets/signals/s1pair/reasons-vh-60m.png": 1938,
+  "signals-sound.js?v=202612171100": 29790,
+  "assets/signals/sound/nrs11-20201115T120600Z-60s-R1.flac": 344241,
+  "assets/signals/sound/nrs11-20201115T120600Z-60s-grid-R1.png": 168305,
+  "signals-gw.js?v=202612171100": 32843,
+  "assets/signals/gw/gw150914-grid-H1.png": 9639,
+  "assets/signals/gw/gw150914-R1.json": 24031,
+  "assets/signals/gw/gw150914-grid-L1.png": 9252,
+  "assets/signals/gw/gw150914-H1-orig-8k.flac": 15106
+ },
+ "capOneHeapAfterSwitch": 2012092,
+ "capOneHeapSatelliteReady": 1725500,
+ "bfcacheRestored": true,
+ "files": {
+  "signals-tiles.js": 22426,
+  "signals-tiles.css": 7787,
+  "signals.html": 145615,
+  "signals-landsat.js": 26489,
+  "signals-s2pair.js": 15998,
+  "signals-s1pair.js": 15936,
+  "signals-sound.js": 29790,
+  "signals-soundscape.js": 15343,
+  "signals-gw.js": 32843
+ },
+ "codeIdentity": {
+  "head": "49a8dcc67d74e1961fe926cb036de2ec313b5e8b",
+  "worktreeClean": true,
+  "signals-tiles.js": "c7e471980ff91cee19d2015fd8f747aa1cb1f6382e9570a7b232b416ec9a3c60",
+  "signals-tiles.css": "a38d9e061392555e49c0ccd8841fc6a693bbd96e8d2e36ae2424e893fb939891",
+  "signals.html": "5ea6c1c08ec11c1ca08a6d5cdc492418fc26c9f69aea56b25b60c7db07f7f34a"
+ }
+}

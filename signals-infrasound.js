@@ -186,13 +186,15 @@ function onPointer(ev) {
   const b = $('si-svg').getBoundingClientRect(), g = S.g, x = ((ev.clientX - b.left) / b.width * g.w - g.L) / g.pw * N;
   select(Math.floor(x)); $('si-svg').focus();
 }
-addEventListener('pagehide', () => {   // leave nothing that looks ready: release everything, offer a working Open again
+// tiles host (D-2): the same release, with the host's message; pagehide unchanged
+const rel = m => {   // leave nothing that looks ready: release everything, offer a working Open again
   if (S.state === 'idle') return;
   retire(); clearView(); S.state = 'idle'; S.why = ''; S.kind = '';
   btn.hidden = false; btn.disabled = false; btn.textContent = LABEL;
-  status.textContent = 'Released when you left the page. Nothing is loaded; open it again to reload.';
-});
+  status.textContent = m || 'Released when you left the page. Nothing is loaded; open it again to reload.';
+};
+addEventListener('pagehide', () => rel());
 let rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || S.state !== 'ready') return; rz = requestAnimationFrame(() => { rz = 0; if (S.D) { try { draw(); } catch (e) { fail(S.gen, 'the chart could not be drawn', 'draw'); } } }); }).observe(view);
 
-window.__sgInfrasound = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); } });
+window.__sgInfrasound = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); }, pause: () => { if (S.state === 'loading') rel('Stopped when you left this subject. Nothing was loaded; open it again to load.'); }, resume() {}, release: m => rel(m) });
 })();

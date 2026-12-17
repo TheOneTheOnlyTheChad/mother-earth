@@ -149,9 +149,12 @@
   }
   openBtn.addEventListener('click', load);
   // leaving during a load: retire it and return to a usable, truthful idle state (C4 parent repair)
-  addEventListener('pagehide', () => { if (S.state !== 'loading') return; S.token++; if (S.ctl) S.ctl.abort(); S.ctl = null; clearTimeout(S.tm);
+  // tiles host (D-2): stop (loading only) and release (any state) share the released pagehide steps; pagehide is unchanged
+  const stop = (m, any) => { if (S.state === 'idle' || (!any && S.state !== 'loading')) return; S.token++; if (S.ctl) S.ctl.abort(); S.ctl = null; clearTimeout(S.tm);
     S.state = 'idle'; S.why = ''; clearView(); openBtn.hidden = false; openBtn.disabled = false; openBtn.textContent = L0;
-    status.textContent = 'Loading stopped when you left the page. Nothing is shown; you can load it again.'; notify('cleared'); });
+    status.textContent = m; notify('cleared'); };
+  addEventListener('pagehide', () => stop('Loading stopped when you left the page. Nothing is shown; you can load it again.'));
+  window.__signalsLife = Object.freeze({ pause: () => stop('Stopped when you left this subject. Nothing was loaded; open it again to load.'), resume() {}, release: m => stop(m, true) });
 
   // ---------- record card
   function renderCard() {

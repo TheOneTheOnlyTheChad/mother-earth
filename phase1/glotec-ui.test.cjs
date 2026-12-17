@@ -389,20 +389,27 @@ function breakJs(src) {
   }
 
   // ================= K. SIGNALS §9 explanation: separate section after the ionogram; the ionogram section unchanged from main
-  ({ ctx, page } = await (async () => { const c = await browser.newContext({ viewport: { width: 1280, height: 900 } }); await c.route('**/fonts.googleapis.com/**', r => r.fulfill({ status: 200, contentType: 'text/css', body: '' })); const p = await c.newPage(); await p.goto(BASE + '/signals.html', { waitUntil: 'domcontentloaded' }); return { ctx: c, page: p }; })());
+  ({ ctx, page } = await (async () => { const c = await browser.newContext({ viewport: { width: 1280, height: 900 } }); await c.route('**/fonts.googleapis.com/**', r => r.fulfill({ status: 200, contentType: 'text/css', body: '' })); const p = await c.newPage(); await p.goto(BASE + '/signals.html?design=full', { waitUntil: 'domcontentloaded' }); return { ctx: c, page: p }; })());
   const k = await page.evaluate(() => { const g = document.getElementById('glotec'), io = document.getElementById('ionosphere'); return { exists: !!g, before: !!(g && io && g.nextElementSibling === io), text: g ? g.textContent : '', ionoHasTEC: io ? /GloTEC|total electron content/i.test(io.textContent) : null }; });
   ok('K1 SIGNALS §9: #glotec section directly before #ionosphere (so the ionosphere tooling\'s rebuild keeps the order), marked Modelled, frame time, not live', k.exists && k.before && /Modelled/.test(k.text) && /15 December 2026, 12:05 UTC/.test(k.text) && /Not live/.test(k.text), k);
   ok('K1 the explanation keeps TEC separate from the ionogram and its permission; the ionogram section mentions no TEC', /not the quantity a single-station sounding measures, and that station image’s permission does not extend to it/.test(k.text) && !/ionogram/i.test(k.text) && k.ionoHasTEC === false);
   const mainSig = require('child_process').execFileSync('git', ['show', '1476930533ab9d184ce5305bb32e53b0445a736d:signals.html'], { cwd: ROOT }).toString();
   const sec = h => { const a = h.indexOf('<section id="ionosphere"'), b = h.indexOf('</section>', a); return h.slice(a, b); };
-  ok('K2 the ionogram section is byte-identical to main\'s', sec(mainSig) === sec(fs.readFileSync(path.join(ROOT, 'signals.html'), 'utf8')));
+  // SIGNALS tiles RC (17 Dec 2026): K2 and K4 are kept as historical rows, measured on the release before SIGNALS tiles, plus current
+  // successors. The tiles release regenerates the ionogram section with build_iono.py, whose Open label states the module + image size.
+  const TDB = 'd5a9e2f74c6c878aeb0cf33ee468426ddb01deaa', relSig = require('child_process').execFileSync('git', ['show', TDB + ':signals.html'], { cwd: ROOT }).toString(), curSig = fs.readFileSync(path.join(ROOT, 'signals.html'), 'utf8');
+  ok('K2 (historical, as released before SIGNALS tiles) the ionogram section is byte-identical to main\'s', sec(mainSig) === sec(relSig));
+  ok('K2 (current successor) the ionogram section is main\'s except the builder-generated Open size', sec(curSig).replace(/two files, about \d+ KB/, 'S') === sec(mainSig).replace(/two files, about \d+ KB/, 'S') && sec(curSig) !== '');
   const k3 = await page.evaluate(() => { const li = [...document.querySelectorAll('li')].find(l => /^9\./.test((l.querySelector('.sg-n') || {}).textContent || ''));
     const about = [...document.querySelectorAll('#magnetic li')].find(l => l.querySelector('a[href="#glotec"]'));
     const w = document.querySelector('#glotec a[href="index.html#glotec"]');
     return { catLinks: li ? [...li.querySelectorAll('a')].map(a => a.getAttribute('href')) : null, about: about && about.textContent, target: !!document.getElementById('glotec'), earth: !!w }; });
   ok('K3 §9 catalogue entry unchanged (one link, to §9); §9 itself routes to the GloTEC explanation; the explanation links to the Earth card', JSON.stringify(k3.catLinks) === '["#magnetic"]' && /electron column over the whole globe/.test(k3.about || '') && k3.target && k3.earth, k3);
   { const added = ['index.html', 'signals.html', 'sources.html'].map(f => require('child_process').execFileSync('git', ['diff', '1476930533ab9d184ce5305bb32e53b0445a736d', '--', f], { cwd: ROOT }).toString().split('\n').filter(l => l.startsWith('+') && !l.startsWith('+++')).join('\n'));
-    ok('K4 no GloTEC addition uses the word "ionogram" (the ionosphere activation tooling forbids it in a disabled tree)', added.every(t => !/ionogram/i.test(t))); }
+    const addedAt = (from, to) => ['index.html', 'signals.html', 'sources.html'].map(f => require('child_process').execFileSync('git', ['diff', from, to, '--', f], { cwd: ROOT }).toString().split('\n').filter(l => l.startsWith('+') && !l.startsWith('+++')).join('\n'));
+    ok('K4 (historical, GloTEC as released, to d5a9e2f) no GloTEC addition uses the word "ionogram" (the ionosphere activation tooling forbids it in a disabled tree)', addedAt('1476930533ab9d184ce5305bb32e53b0445a736d', 'd5a9e2f74c6c878aeb0cf33ee468426ddb01deaa').every(t => !/ionogram/i.test(t)));
+    const later = require('child_process').execFileSync('git', ['diff', 'd5a9e2f74c6c878aeb0cf33ee468426ddb01deaa', '--', 'index.html', 'signals.html', 'sources.html'], { cwd: ROOT }).toString().split('\n').filter(l => l.startsWith('+') && !l.startsWith('+++') && /ionogram/i.test(l));
+    ok('K4 (current successor) since then, the only added line with the word is the builder-generated ionogram Open label', later.every(l => /^\+\s*<button type="button" id="io-open">Show the ionogram \(two files, about \d+ KB\)<\/button>$/.test(l)), later); }
   await ctx.close();
 
   await browser.close(); clearTimeout(wd);

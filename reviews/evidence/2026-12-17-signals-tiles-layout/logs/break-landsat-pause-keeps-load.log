@@ -1,0 +1,17 @@
+A. unflagged page
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+  EXCEPTION page.evaluate: ReferenceError: __sgLandsatState is not defined
+    at eval (eval at evaluate (:311:30), <anonymous>:1:14)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:174:26
+
+84 passed, 1 failed (BREAK=landsat-pause-keeps-load)
+ - exception: page.evaluate: ReferenceError: __sgLandsatState is not defined
+    at eval (eval at evaluate (:311:30), <anonymous>:1:14)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)

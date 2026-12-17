@@ -1,0 +1,10 @@
+A. unflagged page
+B. host start
+  FAIL B6 hosted tile em routes in the host
+  EXCEPTION Error: BREAK detected: B6 hosted tile em routes in the host
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:68:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:131:31
+
+9 passed, 2 failed (BREAK=host-hides-unported)
+ - B6 hosted tile em routes in the host
+ - exception: BREAK detected: B6 hosted tile em routes in the host

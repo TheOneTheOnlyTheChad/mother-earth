@@ -1,0 +1,20 @@
+A. routes
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+I. fail-safes
+K. layout
+D2. all subjects
+  FAIL D2e calls: leaving keeps its loaded views; none fails while hidden [["recordings","failed"]]
+  EXCEPTION Error: BREAK detected: D2e calls: leaving keeps its loaded views; none fails while hidden [["recordings","failed"]]
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:73:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:507:7
+
+276 passed, 2 failed (BREAK=d2-hidden-redraw-fails)
+ - D2e calls: leaving keeps its loaded views; none fails while hidden [["recordings","failed"]]
+ - exception: BREAK detected: D2e calls: leaving keeps its loaded views; none fails while hidden [["recordings","failed"]]

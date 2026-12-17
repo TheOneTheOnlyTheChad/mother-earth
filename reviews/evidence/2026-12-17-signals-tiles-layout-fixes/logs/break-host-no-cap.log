@@ -1,0 +1,20 @@
+A. unflagged page
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+  FAIL G1 cap 1: the inactive satellite subject is released
+  FAIL G2 eviction recorded
+  FAIL G3 return: "Released" with a working Open
+H. routing
+I. fail-safes
+K. layout
+J. partial start failure
+
+276 passed, 3 failed (BREAK=host-no-cap)
+ - G1 cap 1: the inactive satellite subject is released
+ - G2 eviction recorded
+ - G3 return: "Released" with a working Open

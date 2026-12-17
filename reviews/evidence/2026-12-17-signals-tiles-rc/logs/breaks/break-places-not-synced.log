@@ -1,0 +1,19 @@
+A. routes
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+I. fail-safes
+K. layout
+  FAIL K22 1440x900: a choice in the table is reflected in the list and readout
+  EXCEPTION Error: BREAK detected: K22 1440x900: a choice in the table is reflected in the list and readout
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:73:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:431:7
+
+166 passed, 2 failed (BREAK=places-not-synced)
+ - K22 1440x900: a choice in the table is reflected in the list and readout
+ - exception: BREAK detected: K22 1440x900: a choice in the table is reflected in the list and readout

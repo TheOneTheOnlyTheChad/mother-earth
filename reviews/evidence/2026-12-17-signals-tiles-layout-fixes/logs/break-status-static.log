@@ -1,0 +1,32 @@
+A. unflagged page
+B. host start
+C. selection
+  FAIL C5 em: status "Not loaded" (got "Ready")
+  FAIL C5 sound: status "Not loaded" (got "Ready")
+  FAIL C5 gw: status "Not loaded" (got "Ready")
+D. keyboard
+E. phone welcome
+F. lifecycle
+  FAIL F13 status "Playing"
+  FAIL F17 status "Paused at m:ss" (got "Ready")
+F'. whole day
+G. eviction
+  FAIL G3 return: "Released" with a working Open
+H. routing
+  FAIL H8 truthful state after Back (got "Ready"; bfcache true)
+  FAIL H9 bfcache restore says "Released"
+  FAIL H12 reload path (no bfcache): #gw, "Not loaded", focus on its heading (Ready)
+I. fail-safes
+K. layout
+J. partial start failure
+
+270 passed, 9 failed (BREAK=status-static)
+ - C5 em: status "Not loaded" (got "Ready")
+ - C5 sound: status "Not loaded" (got "Ready")
+ - C5 gw: status "Not loaded" (got "Ready")
+ - F13 status "Playing"
+ - F17 status "Paused at m:ss" (got "Ready")
+ - G3 return: "Released" with a working Open
+ - H8 truthful state after Back (got "Ready"; bfcache true)
+ - H9 bfcache restore says "Released"
+ - H12 reload path (no bfcache): #gw, "Not loaded", focus on its heading (Ready)

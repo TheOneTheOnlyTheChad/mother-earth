@@ -1,0 +1,114 @@
+/* SIGNALS tiles + central viewer, rev 2: static design mockup for review (17 Dec 2026). Not used by any served page.
+   DOM order everywhere: subject bar, viewer, then the two tile lists; CSS grid places the lists on both sides on wide screens
+   and below the viewer on phones. */
+:root{
+  --bg:#070a0f; --panel:rgba(12,17,26,.92); --card:rgba(7,10,15,.62); --line:rgba(140,170,200,.16); --line-strong:rgba(140,170,200,.4);
+  --fg:#d6dde8; --dim:#7f8da3; --accent:#ffb347; --obs:#7fd3ff; --mod:#c58bff; --ref:#9ad0a4;
+  --display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --rail:232px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:13px/1.45 var(--mono)}
+a{color:var(--accent)}
+.mockbanner{background:#3a2a00;color:#ffd98a;font:600 12px/1.3 var(--mono);padding:5px 12px;border-bottom:1px solid #6b4c00}
+.top{height:56px;display:flex;align-items:center;gap:16px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+.top h1{font:700 24px/1 var(--display);letter-spacing:.03em;margin:0;text-transform:uppercase}
+.top .promise{font-size:11px;color:var(--dim);flex:1}
+.tabs{display:flex;gap:2px}.tabs a{padding:8px 10px;color:var(--dim);text-decoration:none;font:600 14px/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
+.tabs a.cur{color:var(--fg);border-bottom:2px solid var(--accent)}
+.menu{border:1px solid var(--line-strong);padding:10px 14px;font:600 14px/1 var(--display);text-transform:uppercase;letter-spacing:.06em}
+
+/* subject bar: shared position for At a glance and All sections */
+.sgbar{display:flex;align-items:center;gap:14px;padding:8px 12px 0;font-size:12px;flex-wrap:wrap}
+.sgbar b{font:700 18px/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
+.sgbar .sp{flex:1}
+.sgbar .jump{display:none}
+
+.shell{display:grid;grid-template-columns:var(--rail) minmax(0,1fr) var(--rail);grid-template-areas:"left viewer right";gap:12px;padding:10px 12px 12px;align-items:start}
+.viewer{grid-area:viewer}
+.rail.l{grid-area:left}.rail.r{grid-area:right}
+.rail{display:flex;flex-direction:column;gap:5px;margin:0;padding:0;list-style:none}
+.rail .grp{font:600 11px/1 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin:6px 2px 1px}
+.rail .grp:first-child{margin-top:0}
+.tile{border:1px solid var(--line);background:var(--card);padding:6px 8px;display:grid;grid-template-columns:26px 1fr;column-gap:4px;row-gap:3px;text-decoration:none;color:var(--fg);min-height:44px}
+.tile .n{font:600 12px/1.5 var(--mono);color:var(--dim)}
+.tile .name{font:600 16px/1.1 var(--display);letter-spacing:.05em;text-transform:uppercase}
+.tile .inv{grid-column:2;font-size:11px;color:var(--dim);line-height:1.3;display:none}
+.tile .row{grid-column:2;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.tile.sel{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent);background:rgba(255,179,71,.07)}
+.chip{font:600 10px/1.2 var(--mono);padding:2px 5px;border:1px solid var(--line-strong);border-radius:2px;color:var(--dim)}
+.chip.obs{color:var(--obs);border-color:rgba(127,211,255,.45)}
+.chip.mod{color:var(--mod);border-color:rgba(197,139,255,.45)}
+.chip.ref{color:var(--ref);border-color:rgba(154,208,164,.45)}
+.chip.time{color:var(--fg)}
+.tm{font-size:10.5px;color:var(--fg);line-height:1.25}
+
+.viewer{border:1px solid var(--line-strong);background:var(--panel);padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0;container-type:inline-size}
+.vh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.vh h2{font:700 26px/1.05 var(--display);letter-spacing:.03em;margin:0;text-transform:uppercase}
+.vh .anchor{font-size:11px;color:var(--dim)}
+.ctx{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px}
+.premise{margin:0;max-width:78ch}
+.stage{display:grid;grid-template-columns:auto minmax(280px,1fr);gap:16px;align-items:start}
+.pic{position:relative;border:1px solid var(--line);background:#000;line-height:0;justify-self:start}
+.pic img{display:block;height:600px;width:auto}
+.pic .mk{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #000}
+.pic .lbl{position:absolute;font:600 11px/1.2 var(--mono);color:#fff;background:rgba(0,0,0,.65);padding:2px 4px}
+.pic .credit{position:absolute;left:0;right:0;bottom:0;font-size:10px;line-height:1.3;color:#cfd7e3;background:rgba(0,0,0,.6);padding:3px 6px}
+.ctl{display:flex;flex-direction:column;gap:10px;min-width:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.seg button{border:1px solid var(--line-strong);background:var(--card);padding:8px;font:600 14px/1.05 var(--display);letter-spacing:.04em;text-transform:uppercase;min-height:44px;color:var(--fg)}
+.seg button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:rgba(255,179,71,.08)}
+.box{border:1px solid var(--line);background:var(--card);padding:8px 10px}
+.box h3{margin:0 0 4px;font:600 13px/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.box p{margin:0 0 4px}
+.read{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-variant-numeric:tabular-nums}
+.read b{font-weight:600}
+.dim{color:var(--dim)}.small{font-size:11px}
+.btn{display:inline-block;border:1px solid var(--line-strong);background:var(--card);padding:9px 12px;font:600 14px/1.1 var(--display);letter-spacing:.05em;text-transform:uppercase;min-height:40px;color:var(--fg)}
+.btn.primary{border-color:var(--accent);color:var(--accent)}
+.sel-in{border:1px solid var(--line-strong);background:var(--card);padding:8px;color:var(--fg);font:inherit;width:100%}
+details{border-top:1px solid var(--line);padding:6px 0}
+summary{cursor:pointer}
+summary .dim{font-size:11px}
+.legend{display:flex;align-items:center;gap:6px;font-size:11px}
+.sw{width:14px;height:10px;display:inline-block;border:1px solid var(--line-strong);flex:none}
+.cbar{height:12px;border:1px solid var(--line-strong);background:linear-gradient(to right,#00224e,#1a386f,#434e6c,#61656f,#7d7c78,#9a9376,#bbad6d,#ddc858,#fee838)}
+.cbl{display:flex;justify-content:space-between;font-size:10.5px;color:var(--dim)}
+.loadline{font-size:11px;color:var(--dim);border-top:1px dashed var(--line);padding-top:6px}
+
+/* audio */
+.spec{position:relative;border:1px solid var(--line);background:#000}
+.spec img{display:block;width:100%;height:320px;image-rendering:pixelated;filter:sepia(1) saturate(4) hue-rotate(170deg) brightness(.9)}
+.spec .yl{position:absolute;left:4px;top:4px;font-size:10px;color:#cfd7e3;background:rgba(0,0,0,.6);padding:1px 3px}
+.spec .cur{position:absolute;top:0;bottom:0;width:2px;background:var(--accent);left:31%}
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.player .t{font-variant-numeric:tabular-nums}
+.bar{flex:1;min-width:140px;height:6px;background:var(--line-strong);position:relative}.bar i{position:absolute;left:0;top:0;bottom:0;width:31%;background:var(--accent)}
+.modes{display:flex;gap:4px;flex-wrap:wrap}.modes button{border:1px solid var(--line-strong);background:var(--card);padding:7px 10px;font:600 14px/1 var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--fg);min-height:40px}
+.modes button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.astage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+
+/* welcome (no hash) */
+.welcome .keys{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:start}
+
+/* intermediate widths (about 900–1199 px): narrower rails, same order */
+.mid{--rail:184px}
+.mid .tile .name{font-size:14px}
+
+/* phone (< 900 px): viewer first, tiles below in one column, same order */
+.narrow .top{height:auto;flex-wrap:wrap;padding:8px 10px;gap:8px}
+.narrow .top .promise,.narrow .tabs{display:none}
+.narrow .sgbar .jump{display:inline}
+.narrow .shell{grid-template-columns:1fr;grid-template-areas:"viewer" "head" "left" "right";padding:8px 10px}
+.narrow .viewer{padding:10px}
+.narrow .vh h2{font-size:22px}
+.narrow .tile .inv{display:block}
+.narrow .tilehead{font:700 18px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;margin:8px 0 0}
+.tilehead{display:none;grid-area:head}
+.narrow .tilehead{display:block}
+
+/* container rules last, so they override the base sizes above */
+@container (max-width:700px){.stage{grid-template-columns:1fr}.pic{justify-self:center}.pic img{width:auto;height:min(560px,calc((100cqw - 2px) * 1138 / 826))}}
+@container (max-width:760px){.astage{grid-template-columns:1fr}}

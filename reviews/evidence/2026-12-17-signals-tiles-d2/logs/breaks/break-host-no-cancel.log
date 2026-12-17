@@ -1,0 +1,14 @@
+A. unflagged page
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+  FAIL F0a leaving during code load: the loader is no longer pending
+  EXCEPTION Error: BREAK detected: F0a leaving during code load: the loader is no longer pending
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:68:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:203:9
+
+81 passed, 2 failed (BREAK=host-no-cancel)
+ - F0a leaving during code load: the loader is no longer pending
+ - exception: BREAK detected: F0a leaving during code load: the loader is no longer pending

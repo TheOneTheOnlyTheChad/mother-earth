@@ -1,0 +1,21 @@
+A. routes
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+I. fail-safes
+K. layout
+D2. all subjects
+J. partial start failure
+  FAIL J after-route: no page error after rollback (no queued host update): Cannot read properties of null (reading 'textContent')
+  EXCEPTION Error: BREAK detected: J after-route: no page error after rollback (no queued host update): Cannot read properties of null (reading 'textContent')
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:73:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:632:27
+
+514 passed, 2 failed (BREAK=n1-late-update)
+ - J after-route: no page error after rollback (no queued host update): Cannot read properties of null (reading 'textContent')
+ - exception: BREAK detected: J after-route: no page error after rollback (no queued host update): Cannot read properties of null (reading 'textContent')

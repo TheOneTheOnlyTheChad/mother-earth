@@ -129,12 +129,14 @@ async function open(t0) {
     fail(gen, e.message || 'the diagrams could not be built');
   }
 }
-addEventListener('pagehide', () => {
+// tiles host (D-2): the same release, with the host's message; pagehide unchanged
+const rel = m => {
   if (S.state === 'idle') return;
   retire(); clearView(); S.state = 'idle';
   btn.hidden = false; btn.disabled = false; btn.textContent = LABEL;
-  status.textContent = 'Cleared when you left the page; open it again to show the diagrams.';
-});
+  status.textContent = m || 'Cleared when you left the page; open it again to show the diagrams.';
+};
+addEventListener('pagehide', () => rel());
 
-window.__sgRadio = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); } });
+window.__sgRadio = Object.freeze({ get state() { return S.state; }, open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); }, pause: () => { if (S.state === 'loading' || S.state === 'building') rel('Stopped when you left this subject. Nothing was loaded; open it again to load.'); }, resume() {}, release: m => rel(m) });
 })();

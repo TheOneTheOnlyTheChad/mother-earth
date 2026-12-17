@@ -1,0 +1,50 @@
+A. unflagged page
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+I. fail-safes
+K. layout
+  FAIL K20 1440x900: keyboard choice (first place) marks its pixel, selects its table row and fills the readout {"v":"1","sel":1,"head":"Atlantic off Sea Point"}
+  FAIL K4 1440x900: the selected-place readout sits beside the picture
+  FAIL K4b 1440x900: near-infrared readout shows that view's bands only (Muizenberg, beach sand (land pixel): values in this view (from the table below)B5 NIR0.2090B4 red0.1)
+  FAIL K6b 1440x900: thermal readout beside the picture, with the table's own uncertainty heading (Muizenberg, beach sand (land pixel): values in this view (from the table below)Surface temperature ± USGS estimated unce)
+  FAIL K21 1440x900: second place in the thermal view: list, marker, table row and readout agree (17.4 ± 2.1 °C)
+  FAIL K23 1440x900: returning from another subject keeps the chosen place in list, table and readout
+  FAIL K20 1280x800: keyboard choice (first place) marks its pixel, selects its table row and fills the readout {"v":"1","sel":1,"head":"Atlantic off Sea Point"}
+  FAIL K4 1280x800: the selected-place readout sits beside the picture
+  FAIL K4b 1280x800: near-infrared readout shows that view's bands only (Muizenberg, beach sand (land pixel): values in this view (from the table below)B5 NIR0.2090B4 red0.1)
+  FAIL K6b 1280x800: thermal readout beside the picture, with the table's own uncertainty heading (Muizenberg, beach sand (land pixel): values in this view (from the table below)Surface temperature ± USGS estimated unce)
+  FAIL K21 1280x800: second place in the thermal view: list, marker, table row and readout agree (17.4 ± 2.1 °C)
+  FAIL K23 1280x800: returning from another subject keeps the chosen place in list, table and readout
+  FAIL K20 1280x720: keyboard choice (first place) marks its pixel, selects its table row and fills the readout {"v":"1","sel":1,"head":"Atlantic off Sea Point"}
+  FAIL K4 1280x720: the selected-place readout sits beside the picture
+  FAIL K4b 1280x720: near-infrared readout shows that view's bands only (Muizenberg, beach sand (land pixel): values in this view (from the table below)B5 NIR0.2090B4 red0.1)
+  FAIL K6b 1280x720: thermal readout beside the picture, with the table's own uncertainty heading (Muizenberg, beach sand (land pixel): values in this view (from the table below)Surface temperature ± USGS estimated unce)
+  FAIL K21 1280x720: second place in the thermal view: list, marker, table row and readout agree (17.4 ± 2.1 °C)
+  FAIL K23 1280x720: returning from another subject keeps the chosen place in list, table and readout
+J. partial start failure
+
+261 passed, 18 failed (BREAK=places-off-by-one)
+ - K20 1440x900: keyboard choice (first place) marks its pixel, selects its table row and fills the readout {"v":"1","sel":1,"head":"Atlantic off Sea Point"}
+ - K4 1440x900: the selected-place readout sits beside the picture
+ - K4b 1440x900: near-infrared readout shows that view's bands only (Muizenberg, beach sand (land pixel): values in this view (from the table below)B5 NIR0.2090B4 red0.1)
+ - K6b 1440x900: thermal readout beside the picture, with the table's own uncertainty heading (Muizenberg, beach sand (land pixel): values in this view (from the table below)Surface temperature ± USGS estimated unce)
+ - K21 1440x900: second place in the thermal view: list, marker, table row and readout agree (17.4 ± 2.1 °C)
+ - K23 1440x900: returning from another subject keeps the chosen place in list, table and readout
+ - K20 1280x800: keyboard choice (first place) marks its pixel, selects its table row and fills the readout {"v":"1","sel":1,"head":"Atlantic off Sea Point"}
+ - K4 1280x800: the selected-place readout sits beside the picture
+ - K4b 1280x800: near-infrared readout shows that view's bands only (Muizenberg, beach sand (land pixel): values in this view (from the table below)B5 NIR0.2090B4 red0.1)
+ - K6b 1280x800: thermal readout beside the picture, with the table's own uncertainty heading (Muizenberg, beach sand (land pixel): values in this view (from the table below)Surface temperature ± USGS estimated unce)
+ - K21 1280x800: second place in the thermal view: list, marker, table row and readout agree (17.4 ± 2.1 °C)
+ - K23 1280x800: returning from another subject keeps the chosen place in list, table and readout
+ - K20 1280x720: keyboard choice (first place) marks its pixel, selects its table row and fills the readout {"v":"1","sel":1,"head":"Atlantic off Sea Point"}
+ - K4 1280x720: the selected-place readout sits beside the picture
+ - K4b 1280x720: near-infrared readout shows that view's bands only (Muizenberg, beach sand (land pixel): values in this view (from the table below)B5 NIR0.2090B4 red0.1)
+ - K6b 1280x720: thermal readout beside the picture, with the table's own uncertainty heading (Muizenberg, beach sand (land pixel): values in this view (from the table below)Surface temperature ± USGS estimated unce)
+ - K21 1280x720: second place in the thermal view: list, marker, table row and readout agree (17.4 ± 2.1 °C)
+ - K23 1280x720: returning from another subject keeps the chosen place in list, table and readout

@@ -1,0 +1,42 @@
+A. unflagged page
+B. host start
+  FAIL B7 unported tile spectral opens the released full page
+  FAIL B7 unported tile swell opens the released full page
+  FAIL B7 unported tile calls opens the released full page
+  FAIL B7 unported tile seismic opens the released full page
+  FAIL B7 unported tile infrasound opens the released full page
+  FAIL B7 unported tile schumann opens the released full page
+  FAIL B7 unported tile magnetic opens the released full page
+  FAIL B7 unported tile ionosphere opens the released full page
+  FAIL B7 unported tile solar opens the released full page
+  FAIL B7 unported tile radioastro opens the released full page
+  FAIL B7 unported tile radio opens the released full page
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+  EXCEPTION page.evaluate: TypeError: Cannot read properties of null (reading 'hidden')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:103)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:255:18
+
+105 passed, 12 failed (BREAK=host-hides-unported)
+ - B7 unported tile spectral opens the released full page
+ - B7 unported tile swell opens the released full page
+ - B7 unported tile calls opens the released full page
+ - B7 unported tile seismic opens the released full page
+ - B7 unported tile infrasound opens the released full page
+ - B7 unported tile schumann opens the released full page
+ - B7 unported tile magnetic opens the released full page
+ - B7 unported tile ionosphere opens the released full page
+ - B7 unported tile solar opens the released full page
+ - B7 unported tile radioastro opens the released full page
+ - B7 unported tile radio opens the released full page
+ - exception: page.evaluate: TypeError: Cannot read properties of null (reading 'hidden')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:103)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)

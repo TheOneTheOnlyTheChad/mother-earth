@@ -57,11 +57,17 @@ for (const k of KEYS) ok(`pin ${k}`, sha256(FILE(k)) === PINS[k][2] && FILE(k).l
 ok('pins agree with SOURCE.mbar and the comparison JSON', PINS.mbar[2] === SRC.mbar.assets.mbar_vel.sha256 && PINS.cmp[2] === SRC.mbar.assets.compare.sha256
   && CMP.stations[0].file[2] === PINS.sur[2] && CMP.stations[1].file[2] === PINS.mbar[2]);
 ok('SUR envelope pin equals §6’s own pin', PINS.sur[2] === SRC.assets.vel.sha256);
-ok('§6 module byte-identical to main', sha256(rd('signals-seismic.js')) === sha256(git('signals-seismic.js')));
+// SIGNALS tiles RC (17 Dec 2026): a frozen-file identity gate is kept as a historical row (the original comparison, made on the file as
+// released before the tiles release, from Git objects) plus a current successor: the file is that released file plus only the reviewed
+// tiles lifecycle delta (phase1/signals/tiles/reviewed-deltas.json). Accepted size caps are Chad's (17 Dec).
+const TD = require('./signals/tiles/reviewed-deltas.cjs'), REL = f => require('child_process').execFileSync('git', ['-C', ROOT, 'show', `${TD.BASE}:${f}`], { maxBuffer: 1 << 26 });   // the release before SIGNALS tiles
+ok('§6 module byte-identical to main (historical, as released before the tiles release)', sha256(REL('signals-seismic.js')) === sha256(git('signals-seismic.js')));
+ok('§6 module (current successor) = its released file plus only the reviewed tiles delta', TD.reviewedOnly('signals-seismic.js', REL('signals-seismic.js'), rd('signals-seismic.js')));
 for (const f of ['vel', 'counts', 'grid', 'data', 'audio', 'pexc']) ok(`§6 asset ${f} byte-identical to main`, sha256(rd(DIR + SRC.assets[f].file)) === sha256(git(DIR + SRC.assets[f].file)));
 { const m = [...HTML.matchAll(/s\.src='signals-seismic-compare\.js\?v=(\d{12})';s\.integrity='([^']+)'/g)];   // the file on disk, not the restamped copy the routes serve
   ok('page SRI for the comparison module equals the module file on disk (one loader)', m.length === 1 && m[0][2] === sri(JS) && m[0][1] !== '202612121800', m.map(x => x[1])); }
-ok('§6 loader line unchanged', HTML.includes("s.src='signals-seismic.js?v=202612081900';s.integrity='sha384-ej8hoVCUqKiSB7uIGN2stn1d1gPBOmFigCmrKm/xJLku+ufgiiqAUY9RR4V09hfe'"));
+ok('§6 loader line unchanged (historical, as released before the tiles release)', REL('signals.html').toString().includes("s.src='signals-seismic.js?v=202612081900';s.integrity='sha384-ej8hoVCUqKiSB7uIGN2stn1d1gPBOmFigCmrKm/xJLku+ufgiiqAUY9RR4V09hfe'"));
+ok('§6 loader (current successor): released loader plus only the tiles cancel hook; its pin is the module on disk', TD.loaderNorm(TD.loaderOf(HTML, 'ss-open')) === TD.loaderNorm(TD.loaderOf(REL('signals.html'), 'ss-open')) && TD.loaderOf(HTML, 'ss-open').includes(sri(rd('signals-seismic.js'))));
 ok('comparison module does not read §6 state', !/__sgSeismicState|__sgSeismic\./.test(jsServed));
 ok('no automatic trigger in the comparison file', !/trigger/i.test(FILE('cmp').toString()));
 const E = { sur: new Float32Array(new Uint8Array(FILE('sur')).buffer.slice(0)), mbar: new Float32Array(new Uint8Array(FILE('mbar')).buffer.slice(0)) };
@@ -96,7 +102,7 @@ async function page(opts = {}) {
     log.bytes[f] = body.length;
     try { await r.fulfill({ body, contentType: f.endsWith('.json') ? 'application/json' : 'application/octet-stream' }); } catch (e) { /* page gone */ } });
   if (opts.init) await p.addInitScript(opts.init);
-  await p.goto(BASE + '/signals.html'); await p.waitForTimeout(250);
+  await p.goto(BASE + '/signals.html?design=full'); await p.waitForTimeout(250);
   return { b, p, log, errs };
 }
 const St = p => p.evaluate(() => window.__sgSeismicCompareState ? { ...window.__sgSeismicCompareState } : null);

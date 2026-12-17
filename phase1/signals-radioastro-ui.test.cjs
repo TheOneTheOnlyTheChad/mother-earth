@@ -102,7 +102,7 @@ async function page(opts = {}) {
     const f = path.join(TMP, rel); if (!fs.existsSync(f) || fs.statSync(f).isDirectory()) return r.fulfill({ status: 404, body: '' });
     return r.fulfill({ body: fs.readFileSync(f) });
   });
-  await p.goto('http://localhost/signals.html'); await p.waitForTimeout(150);
+  await p.goto('http://localhost/signals.html?design=full'); await p.waitForTimeout(150);
   return { b, p, log, errs };
 }
 const st = p => p.evaluate(() => { const s = window.__sgRadioAstroState; return s ? { state: s.state, why: s.why, kind: s.kind, readout: s.readout, gen: s.gen } : null; });

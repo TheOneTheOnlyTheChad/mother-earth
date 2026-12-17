@@ -419,12 +419,14 @@ function play() {
 }
 function stop() { const a = cur(); if (!a) return; a.pause(); stopLoop(); a.currentTime = 0; drawCursor(); $('sa-pmsg').textContent = 'Stopped.'; }
 document.addEventListener('visibilitychange', () => { const a = cur(); if (document.hidden && a && !a.paused) { a.pause(); if ($('sa-pmsg')) $('sa-pmsg').textContent = 'Paused because the page was hidden. Press Play to continue.'; } });
-addEventListener('pagehide', () => {
+// tiles host (D-2): the same release, with the host's message; pagehide unchanged
+const rel = m => {
   if (S.state === 'idle') return;
   retire(); clearView(); S.state = 'idle'; S.audio = 'none'; S.why = ''; S.rec = null; setPicks(null, false);
-  status.textContent = 'Released when you left the page. Nothing is loaded or playing; choose a recording to load it again.';
-});
-let rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || !S.codes) return; rz = requestAnimationFrame(() => { rz = 0; if (S.codes) { try { drawAll(); } catch (e) { fail(S.gen, 'the observation could not be shown'); } } }); }).observe(view);
+  status.textContent = m || 'Released when you left the page. Nothing is loaded or playing; choose a recording to load it again.';
+};
+addEventListener('pagehide', () => rel());
+let rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || !S.codes) return; rz = requestAnimationFrame(() => { rz = 0; if (S.codes && view.clientWidth) { try { drawAll(); } catch (e) { fail(S.gen, 'the observation could not be shown'); } } }); }).observe(view);
 
-window.__sgAnimals = Object.freeze({ open: (rec, t0) => { open(rec, typeof t0 === 'number' ? t0 : performance.now()); } });
+window.__sgAnimals = Object.freeze({ open: (rec, t0) => { open(rec, typeof t0 === 'number' ? t0 : performance.now()); }, pause: () => { if (S.state === 'loading') rel('Stopped when you left this subject. Nothing was loaded; open it again to load.'); const a = cur(); if (a && !a.paused) { a.pause(); if ($('sa-pmsg')) $('sa-pmsg').textContent = 'Paused because you left this subject. Press Play to continue.'; } }, resume() {}, release: m => rel(m) });
 })();

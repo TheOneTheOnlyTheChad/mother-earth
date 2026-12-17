@@ -1,0 +1,19 @@
+A. routes
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+I. fail-safes
+K. layout
+  FAIL K19b 1440x900: no place chosen for the visitor; the readout says what to do
+  EXCEPTION Error: BREAK detected: K19b 1440x900: no place chosen for the visitor; the readout says what to do
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:73:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:399:9
+
+152 passed, 2 failed (BREAK=no-place-prompt)
+ - K19b 1440x900: no place chosen for the visitor; the readout says what to do
+ - exception: BREAK detected: K19b 1440x900: no place chosen for the visitor; the readout says what to do

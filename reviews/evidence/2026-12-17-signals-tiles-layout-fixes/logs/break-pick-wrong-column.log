@@ -1,0 +1,32 @@
+A. unflagged page
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+I. fail-safes
+K. layout
+  FAIL K6b 1440x900: thermal readout beside the picture, with the table's own uncertainty heading (Kirstenbosch Garden: values in this view (from the table below)B4 red0.0479Quality flagsnone)
+  FAIL K6c the readout value is the table row value, unchanged
+  FAIL K21 1440x900: second place in the thermal view: list, marker, table row and readout agree (11.4 ± 2.2 °C)
+  FAIL K6b 1280x800: thermal readout beside the picture, with the table's own uncertainty heading (Kirstenbosch Garden: values in this view (from the table below)B4 red0.0479Quality flagsnone)
+  FAIL K6c the readout value is the table row value, unchanged
+  FAIL K21 1280x800: second place in the thermal view: list, marker, table row and readout agree (11.4 ± 2.2 °C)
+  FAIL K6b 1280x720: thermal readout beside the picture, with the table's own uncertainty heading (Kirstenbosch Garden: values in this view (from the table below)B4 red0.0479Quality flagsnone)
+  FAIL K6c the readout value is the table row value, unchanged
+  FAIL K21 1280x720: second place in the thermal view: list, marker, table row and readout agree (11.4 ± 2.2 °C)
+J. partial start failure
+
+270 passed, 9 failed (BREAK=pick-wrong-column)
+ - K6b 1440x900: thermal readout beside the picture, with the table's own uncertainty heading (Kirstenbosch Garden: values in this view (from the table below)B4 red0.0479Quality flagsnone)
+ - K6c the readout value is the table row value, unchanged
+ - K21 1440x900: second place in the thermal view: list, marker, table row and readout agree (11.4 ± 2.2 °C)
+ - K6b 1280x800: thermal readout beside the picture, with the table's own uncertainty heading (Kirstenbosch Garden: values in this view (from the table below)B4 red0.0479Quality flagsnone)
+ - K6c the readout value is the table row value, unchanged
+ - K21 1280x800: second place in the thermal view: list, marker, table row and readout agree (11.4 ± 2.2 °C)
+ - K6b 1280x720: thermal readout beside the picture, with the table's own uncertainty heading (Kirstenbosch Garden: values in this view (from the table below)B4 red0.0479Quality flagsnone)
+ - K6c the readout value is the table row value, unchanged
+ - K21 1280x720: second place in the thermal view: list, marker, table row and readout agree (11.4 ± 2.2 °C)
