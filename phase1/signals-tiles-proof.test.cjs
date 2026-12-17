@@ -233,7 +233,7 @@ const visibleFocus = p => p.evaluate(() => { const a = document.activeElement; i
       await p.click('.st-tile[data-s=em]'); await sleep(200); await p.click('#em-open'); ok(await waitFor(p, () => __sgLandsatState.state === 'ready'), 'F3 Landsat ready');
       await p.click('#s2-open'); ok(await waitFor(p, () => window.__sgS2pairState && __sgS2pairState.state === 'ready'), 'F4 Sentinel-2C ready');
       await p.click('#s1-open'); ok(await waitFor(p, () => window.__sgS1pairState && __sgS1pairState.state === 'ready'), 'F5 radar ready');
-      ok((await T(p)).status === 'Ready', 'F6 status "Ready"');
+      ok(await waitFor(p, () => __sgTiles.status === 'Ready', 3000), 'F6 status "Ready" (the status updates on the next frame)');
       await p.click('.st-tile[data-s=gw]'); await sleep(300);
       const hid = await p.evaluate(() => [__sgLandsatState.paused, __sgS2pairState.paused, __sgS1pairState.paused, __sgLandsatState.state, __sgS2pairState.state, __sgS1pairState.state]);
       ok(hid.slice(0, 3).every(Boolean) && hid.slice(3).every(s => s === 'ready'), 'F7 hidden satellite views paused, kept ready: ' + hid.join(','));

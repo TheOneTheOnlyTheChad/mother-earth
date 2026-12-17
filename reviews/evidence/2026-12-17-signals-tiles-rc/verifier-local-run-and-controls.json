@@ -1,0 +1,204 @@
+{
+ "normal": {
+  "manifest_ok": true,
+  "checked": 204,
+  "ok": 204,
+  "bad": []
+ },
+ "tamper signals-tiles.css": {
+  "manifest_ok": true,
+  "checked": 204,
+  "ok": 203,
+  "bad": [
+   "signals-tiles.css"
+  ]
+ },
+ "tamper signals-tiles.js": {
+  "manifest_ok": true,
+  "checked": 204,
+  "ok": 203,
+  "bad": [
+   "signals-tiles.js"
+  ]
+ },
+ "tamper signals-animals.js": {
+  "manifest_ok": true,
+  "checked": 204,
+  "ok": 203,
+  "bad": [
+   "signals-animals.js"
+  ]
+ },
+ "tamper signals-seismic.js": {
+  "manifest_ok": true,
+  "checked": 204,
+  "ok": 203,
+  "bad": [
+   "signals-seismic.js"
+  ]
+ },
+ "tamper signals-solar.js": {
+  "manifest_ok": true,
+  "checked": 204,
+  "ok": 203,
+  "bad": [
+   "signals-solar.js"
+  ]
+ },
+ "tamper signals-sound.js": {
+  "manifest_ok": true,
+  "checked": 204,
+  "ok": 203,
+  "bad": [
+   "signals-sound.js"
+  ]
+ },
+ "tamper signals.html": {
+  "manifest_ok": true,
+  "checked": 204,
+  "ok": 203,
+  "bad": [
+   "signals.html"
+  ]
+ },
+ "tamper signals.js": {
+  "manifest_ok": true,
+  "checked": 204,
+  "ok": 203,
+  "bad": [
+   "signals.js"
+  ]
+ },
+ "tamper signals-landsat.js": {
+  "manifest_ok": true,
+  "checked": 204,
+  "ok": 203,
+  "bad": [
+   "signals-landsat.js"
+  ]
+ },
+ "tamper signals-spectral.js": {
+  "manifest_ok": true,
+  "checked": 204,
+  "ok": 203,
+  "bad": [
+   "signals-spectral.js"
+  ]
+ },
+ "tamper signals-schumann.js": {
+  "manifest_ok": true,
+  "checked": 204,
+  "ok": 203,
+  "bad": [
+   "signals-schumann.js"
+  ]
+ },
+ "tamper signals-infrasound.js": {
+  "manifest_ok": true,
+  "checked": 204,
+  "ok": 203,
+  "bad": [
+   "signals-infrasound.js"
+  ]
+ },
+ "tamper signals-magnetic.js": {
+  "manifest_ok": true,
+  "checked": 204,
+  "ok": 203,
+  "bad": [
+   "signals-magnetic.js"
+  ]
+ },
+ "tamper signals-gw.js": {
+  "manifest_ok": true,
+  "checked": 204,
+  "ok": 203,
+  "bad": [
+   "signals-gw.js"
+  ]
+ },
+ "tamper signals-radio.js": {
+  "manifest_ok": true,
+  "checked": 204,
+  "ok": 203,
+  "bad": [
+   "signals-radio.js"
+  ]
+ },
+ "tamper signals-radioastro.js": {
+  "manifest_ok": true,
+  "checked": 204,
+  "ok": 203,
+  "bad": [
+   "signals-radioastro.js"
+  ]
+ },
+ "tamper signals-iono.js": {
+  "manifest_ok": true,
+  "checked": 204,
+  "ok": 203,
+  "bad": [
+   "signals-iono.js"
+  ]
+ },
+ "tamper signals-soundscape.js": {
+  "manifest_ok": true,
+  "checked": 204,
+  "ok": 203,
+  "bad": [
+   "signals-soundscape.js"
+  ]
+ },
+ "tamper signals-bandplan.js": {
+  "manifest_ok": true,
+  "checked": 204,
+  "ok": 203,
+  "bad": [
+   "signals-bandplan.js"
+  ]
+ },
+ "tamper signals-seismic-compare.js": {
+  "manifest_ok": true,
+  "checked": 204,
+  "ok": 203,
+  "bad": [
+   "signals-seismic-compare.js"
+  ]
+ },
+ "tamper signals-s2pair.js": {
+  "manifest_ok": true,
+  "checked": 204,
+  "ok": 203,
+  "bad": [
+   "signals-s2pair.js"
+  ]
+ },
+ "tamper signals-seismic-modes.js": {
+  "manifest_ok": true,
+  "checked": 204,
+  "ok": 203,
+  "bad": [
+   "signals-seismic-modes.js"
+  ]
+ },
+ "tamper signals-s1pair.js": {
+  "manifest_ok": true,
+  "checked": 204,
+  "ok": 203,
+  "bad": [
+   "signals-s1pair.js"
+  ]
+ },
+ "tamper reviews/evidence/2026-12-17-signals-tiles-rc-manifest.json": {
+  "manifest_ok": false,
+  "checked": 204,
+  "ok": 204,
+  "bad": []
+ },
+ "after_restore": {
+  "manifest_ok": true,
+  "checked": 204,
+  "ok": 204,
+  "bad": []
+ }
+}

@@ -1,0 +1,21 @@
+A. routes
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+I. fail-safes
+K. layout
+D2. all subjects
+J. partial start failure
+  FAIL J partial-move: original order of the page restored
+  EXCEPTION Error: BREAK detected: J partial-move: original order of the page restored
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:73:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:628:9
+
+474 passed, 2 failed (BREAK=no-undo)
+ - J partial-move: original order of the page restored
+ - exception: BREAK detected: J partial-move: original order of the page restored

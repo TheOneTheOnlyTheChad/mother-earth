@@ -1,0 +1,9 @@
+A. routes
+  FAIL A1 ?design=full requests no viewer file
+  EXCEPTION Error: BREAK detected: A1 ?design=full requests no viewer file
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:73:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:124:7
+
+0 passed, 2 failed (BREAK=rc-full-loads-viewer)
+ - A1 ?design=full requests no viewer file
+ - exception: BREAK detected: A1 ?design=full requests no viewer file

@@ -1,0 +1,94 @@
+{
+ "main default (signals.html)": {
+  "requests": 5,
+  "bytes": 263939,
+  "files": [
+   [
+    "signals.html",
+    140670
+   ],
+   [
+    "signals.css",
+    7068
+   ],
+   [
+    "style.css",
+    92447
+   ],
+   [
+    "assets/brand/me-mark.svg",
+    450
+   ],
+   [
+    "signals.js",
+    23304
+   ]
+  ],
+  "subjectData": 0,
+  "viewer": false
+ },
+ "RC default: viewer (signals.html)": {
+  "requests": 7,
+  "bytes": 311666,
+  "files": [
+   [
+    "signals.html",
+    148895
+   ],
+   [
+    "style.css",
+    92447
+   ],
+   [
+    "signals.css",
+    7068
+   ],
+   [
+    "assets/brand/me-mark.svg",
+    450
+   ],
+   [
+    "signals.js",
+    23683
+   ],
+   [
+    "signals-tiles.css",
+    8195
+   ],
+   [
+    "signals-tiles.js",
+    30928
+   ]
+  ],
+  "subjectData": 0,
+  "viewer": true
+ },
+ "RC full page (signals.html?design=full)": {
+  "requests": 5,
+  "bytes": 272543,
+  "files": [
+   [
+    "signals.html",
+    148895
+   ],
+   [
+    "style.css",
+    92447
+   ],
+   [
+    "signals.css",
+    7068
+   ],
+   [
+    "assets/brand/me-mark.svg",
+    450
+   ],
+   [
+    "signals.js",
+    23683
+   ]
+  ],
+  "subjectData": 0,
+  "viewer": false
+ }
+}

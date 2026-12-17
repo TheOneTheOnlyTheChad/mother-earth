@@ -1,0 +1,20 @@
+A. routes
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+I. fail-safes
+K. layout
+D2. all subjects
+  FAIL D2h swell #sw-open: leaving during its data load stops it honestly and it never turns ready later (not loaded,loading → not loaded,ready)
+  EXCEPTION Error: BREAK detected: D2h swell #sw-open: leaving during its data load stops it honestly and it never turns ready later (not loaded,loading → not loaded,ready)
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:73:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:527:7
+
+347 passed, 2 failed (BREAK=d2-swell-pause-noop)
+ - D2h swell #sw-open: leaving during its data load stops it honestly and it never turns ready later (not loaded,loading → not loaded,ready)
+ - exception: BREAK detected: D2h swell #sw-open: leaving during its data load stops it honestly and it never turns ready later (not loaded,loading → not loaded,ready)

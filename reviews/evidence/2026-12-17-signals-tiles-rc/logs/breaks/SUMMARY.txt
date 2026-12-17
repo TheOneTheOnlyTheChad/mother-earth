@@ -1,0 +1,45 @@
+host-no-pause: caught — F1 leaving during load cancels; no late commit ({"st":"ready","paused":false,"btn":true,"status":"Loaded: one Landsat 9 overpass of Cape Tow
+host-no-cancel: caught — F0a leaving during code load: the loader is no longer pending
+host-eager-open: caught — C3 em: no subject data or module request on selection: signals-landsat.js?v=202612171500 assets/signals/landsat/aerosol-high-60m.png assets/
+host-resume-plays: caught — F14 leaving pauses the recording and keeps its position [{"paused":false,"t":1.56}]
+host-hides-unported: caught — B6 hosted tile em routes in the host
+host-no-focus: caught — C2 em: focus on the subject heading (got BODY)
+host-no-cap: caught — G1 cap 1: the inactive satellite subject is released
+skip-missing: caught — D3 1440px: second Tab reaches "Choose a signal"
+status-static: caught — C5 em: status "Not loaded" (got "Ready")
+no-busy-guard: caught — I2 something already running: host refuses, released page
+no-undo: caught — J partial-move: original order of the page restored
+layout-css-off: caught — K3 1440x900: after Open the whole picture is in the window below the header (top 64 ≥ 56, bottom 1202 ≤ 900), view buttons visible
+pick-wrong-column: caught — K6b 1440x900: thermal readout beside the picture, with the table's own uncertainty heading (Kirstenbosch Garden: values in this view (from t
+about-stays: caught — K0b em: introduction once, after the stage, before the credit {"one":false,"after":false,"before":false,"n":0}
+header-covers-bar: caught — K17 1440px em: subject bar below the header, its links clickable {"clear":false,"hits":false,"focus":"em-h"}
+places-missing: caught — page.evaluate: TypeError: Cannot read properties of null (reading 'value')
+places-off-by-one: caught — K20 1440x900: keyboard choice (first place) marks its pixel, selects its table row and fills the readout {"v":"1","sel":1,"head":"Atlantic o
+places-not-synced: caught — K22 1440x900: a choice in the table is reflected in the list and readout
+no-place-prompt: caught — K19b 1440x900: no place chosen for the visitor; the readout says what to do
+where-moved: caught — K18 em: the Where line stays with the experience, after the date line and before the stage {"n":1,"inAbout":true,"direct":false,"beforeStage
+fit-off: caught — K3 1440x900: after Open the whole picture is in the window below the header (top 407 ≥ 56, bottom 1097 ≤ 900), view buttons visible
+fit-ignores-visitor: caught — K24 a visitor who scrolls during loading is not moved (42)
+fit-every-draw: caught — K24 a visitor who scrolls during loading is not moved (42)
+d2-module-pause-noop: caught — D2h magnetic #sm-open: leaving during its data load stops it honestly and it never turns ready later (loading → ready)
+d2-release-noop: caught — D2k cap=1: magnetic released when infrasound loaded (ready)
+d2-loader-cancel-noop: caught — D2i magnetic #sm-open: leaving cancels its code load; nothing opens later (ready)
+d2-hidden-redraw-fails: caught — D2e calls: leaving keeps its loaded views; none fails while hidden [["recordings","failed"]]
+d2-audio-keeps-playing: caught — D2l seismic: leaving pauses it and says so (Playing the full hour (800×, one gain for the whole file).)
+d2-swell-pause-noop: caught — D2h swell #sw-open: leaving during its data load stops it honestly and it never turns ready later (not loaded,loading → not loaded,ready)
+d2-anchor-to-full: caught — page.evaluate: ReferenceError: __sgTiles is not defined
+d2-about-without-stage: caught — D2m glotec: Where lines in place (0); About only where there is a stage (1)
+d2-fit-zero: caught — D2o Open from scroll position 0 still fits the whole picture ({"t":408.84375,"b":938.828125,"hb":56,"y":0})
+d2-second-section-hidden: caught — H14 16 anchors (16 inbound, 15 in-page) open their subject with the target on screen ionosphere:{"sub":"ionosphere","shown":false,"active":"
+rc-default-off: caught — A5 signals.html (no query) is the viewer
+rc-full-loads-viewer: caught — A1 ?design=full requests no viewer file
+rc-full-link-bare: caught — A8 every link in the viewer to the full page carries ?design=full (the site header's Signals tab opens the viewer)
+rc-cap-unbounded: caught — A9 ?cap=15: at most 3 loaded subjects
+n1-late-update: caught — J after-route: no page error after rollback (no queued host update): Cannot read properties of null (reading 'textContent')
+handlers-not-inert: caught — J after-route: anchors work; no host reaction
+restore-not-released: caught — H9 bfcache restore says "Released"
+sound-no-pause: caught — F14 leaving pauses the recording and keeps its position [{"paused":false,"t":1.57}]
+landsat-pause-keeps-load: caught — F1 leaving during load cancels; no late commit ({"st":"ready","paused":true,"btn":true,"status":"Loaded: one Landsat 9 overpass of Cape Town
+s1-pause-noop: caught — F8 radar: pending VH cancelled while hidden, VV kept, VH still wanted {"sw":true,"want":"vh","view":"vv"}
+gw-resume-plays: caught — F22 returning to gw resumes nothing; no overlap
+(places-off-by-one rerun after F6 was made to wait for the next-frame status; its first run was caught by an F6 timing race)

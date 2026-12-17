@@ -1,0 +1,14 @@
+A. routes
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+  FAIL F8 radar: pending VH cancelled while hidden, VV kept, VH still wanted {"sw":true,"want":"vh","view":"vv"}
+  EXCEPTION Error: BREAK detected: F8 radar: pending VH cancelled while hidden, VV kept, VH still wanted {"sw":true,"want":"vh","view":"vv"}
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:73:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:247:7
+
+100 passed, 2 failed (BREAK=s1-pause-noop)
+ - F8 radar: pending VH cancelled while hidden, VV kept, VH still wanted {"sw":true,"want":"vh","view":"vv"}
+ - exception: BREAK detected: F8 radar: pending VH cancelled while hidden, VV kept, VH still wanted {"sw":true,"want":"vh","view":"vv"}

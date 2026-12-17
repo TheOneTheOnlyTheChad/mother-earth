@@ -1,0 +1,11 @@
+A. routes
+B. host start
+C. selection
+  FAIL C5 em: status "Not loaded" (got "Ready")
+  EXCEPTION Error: BREAK detected: C5 em: status "Not loaded" (got "Ready")
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:73:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:166:9
+
+41 passed, 2 failed (BREAK=status-static)
+ - C5 em: status "Not loaded" (got "Ready")
+ - exception: BREAK detected: C5 em: status "Not loaded" (got "Ready")

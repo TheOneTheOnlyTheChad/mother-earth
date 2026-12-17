@@ -4,6 +4,21 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 17 Dec 2026
 
+## 17 Dec, 16:36 SAST (clock reading) — **SIGNALS tiles RC for GPT's final review** (branch `signals-tiles-rc`; no merge or deployment)
+- **Chad (17 Dec):** "Bro, GPT's focused recheck is PASS at ffd1c02c14249bbc087b84fabb39e9303f1b01cf. File his recheck, evidence and separately labelled public-filing derivative. Correct the hash and stale cap wording identified in his report. Record that the duplicate-copy restriction is our export safeguard; don't describe it as an explicit SANSA screenshot ban. Keep the screenshot excluded. Don't rewrite or force-push history. Prepare a clean RC from current main carrying the reviewed changes without the image-containing preview ancestry. Return the exact RC, manifest and pinned verifier for GPT's final review. No deployment yet."
+- **Chad's decisions:** tiles become the default, with `?design=full` as the full-page fallback; `?cap` kept to 1–3. Earlier: §8 caps accepted; default retention 3.
+- **Filed unchanged:** GPT rev 2 recheck (`aeb0f158`, evidence `860a4b48`). Also filed: his separately labelled public-filing derivative of the D-2 evidence (`ef020564`; the original `2aa0c45b…d713` is not committed). The D-2 record is corrected to rev 2.1 on `signals-tiles-d2` (`3a0dc695`).
+- **RC branch, clean ancestry from main `d5a9e2f7`:**
+  - part 1 `8e45764e` carries the reviewed tree and the design records (no preview commit is an ancestor);
+  - **served candidate `e88bdba43d2a6131bb8ca016a5c351c40e11628c`**: viewer default, full-page fallback, `?cap` 1–3, accepted caps in suites, frozen-file gates as historical rows plus reviewed-delta successors, section suites on `?design=full`.
+- **Results:**
+  - focused 517/0; 44/44 breaks;
+  - every SIGNALS suite equal to or better than main (s1pair 0e–0h carried); iono-activated 55/0; glotec-ui 102/0; historical gates 66/0.
+- **Manifest** `reviews/evidence/2026-12-17-signals-tiles-rc-manifest.json`: 204 paths, added 2 / changed 21 / removed 0, `5178ddbd94a994e39791d3b1a9c29dbed2ff42b7e1cb8cc2c3549b00f182069b`.
+- **Verifier** `…-rc-live-verify.js` `09d60b32174f89b000773a3296438a8e20559b291e4a63bb41d072bb209381d7`: local 204/204, 24/24 tamper controls; `--check` equal.
+- **First visit:** viewer +47,727 B; full page +8,604 B; no subject data. Record `reviews/2026-12-17-signals-tiles-rc.md`.
+- HOLD for GPT's final review, then Chad's own exact-candidate Approve line. R12 parked; UW paused; C1 protected; GloTEC pins in force until release.
+
 ## 17 Dec, 14:22 SAST (clock reading) — **SIGNALS tiles D-2 rev 2: GPT review R1, R2, N1 corrected; for focused recheck** (branch `signals-tiles-d2`; branch only)
 - **Chad (17 Dec):** "Bro, GPT's D-2 review is REVISE for focused corrections. File his review and evidence unchanged. Update the ionogram source and loader templates so regeneration preserves the lifecycle hooks, and pass the existing current-tree round-trip check—don't rebase that check into history. Restore the unrelated C4 PNG and qualify the cost/memory statements. My acceptance of the §8 size caps stands; keep default retention at three. Return the exact patched head with focused evidence for GPT's recheck before RC."
 - GPT D-2 review filed unchanged (`daff745b…b800`). Its original evidence ZIP (`2aa0c45b…d713`; first written here as "…d42db" in error) is not committed: it holds a copy of the ionogram payload, which check-activated refuses in the tree; the original stays in GPT's folder.

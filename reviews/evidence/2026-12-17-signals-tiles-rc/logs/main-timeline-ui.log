@@ -1,0 +1,2 @@
+FAIL requests: no fetch of data on the Timeline page ["http://127.0.0.1:8899/timeline.html","https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap","http://127.0.0.1:8899/style.css?v=202612311200","http://127.0.0.1:8899/timeline.js?v=202612250900","http://127.0.0.1:8899/assets/brand/me-mark.svg","https://mother-earth.chadoberholzer.workers.dev/catalogue/timeline/tl-2026-11-R4"]
+timeline-ui: 593 pass, 1 fail
