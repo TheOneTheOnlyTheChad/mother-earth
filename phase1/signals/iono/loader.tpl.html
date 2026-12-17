@@ -6,4 +6,5 @@ b.disabled=true;st.textContent='Loading…';s=document.createElement('script');s
 tm=setTimeout(()=>f(k,'it took longer than 15 seconds'),Math.max(0,15000-(performance.now()-t0)));
 s.onload=()=>{if(k!==g)return;drop();if(!window.__sgIono)return f(k,'its code is not usable');g++;window.__sgIono.open(t0)};
 s.onerror=()=>{f(k,'its code could not be fetched or did not match its fingerprint')};document.body.appendChild(s)});
+(window.__sgLoaders=window.__sgLoaders||{}).io=Object.freeze({get pending(){return!!s},cancel(m){if(!s)return false;g++;drop();b.disabled=false;b.textContent=L;st.textContent=m;return true}});
 addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})})();</script>

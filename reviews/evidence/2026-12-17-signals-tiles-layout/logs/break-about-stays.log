@@ -1,0 +1,20 @@
+A. unflagged page
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+I. fail-safes
+K. layout
+  FAIL K0b em: introduction once, after the stage, before the credit {"one":false,"after":false,"before":false,"n":0}
+  FAIL K0b sound: introduction once, after the stage, before the credit {"one":false,"after":false,"before":false,"n":0}
+  FAIL K0b gw: introduction once, after the stage, before the credit {"one":false,"after":false,"before":false,"n":0}
+J. partial start failure
+
+230 passed, 3 failed (BREAK=about-stays)
+ - K0b em: introduction once, after the stage, before the credit {"one":false,"after":false,"before":false,"n":0}
+ - K0b sound: introduction once, after the stage, before the credit {"one":false,"after":false,"before":false,"n":0}
+ - K0b gw: introduction once, after the stage, before the credit {"one":false,"after":false,"before":false,"n":0}

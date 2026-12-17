@@ -1,0 +1,28 @@
+A. unflagged page
+B. host start
+C. selection
+  FAIL C2 em: focus on the subject heading (got BODY)
+  FAIL C2 sound: focus on the subject heading (got BODY)
+  FAIL C2 gw: focus on the subject heading (got BODY)
+D. keyboard
+  FAIL D6 1440px: Enter on a tile selects it and focuses its heading
+  FAIL D6 390px: Enter on a tile selects it and focuses its heading
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+  FAIL H3 Forward, focus on its heading
+  FAIL H10 focus on the subject heading after Back
+  FAIL H12 reload path (no bfcache): #gw, "Not loaded", focus on its heading (Not loaded)
+I. fail-safes
+
+120 passed, 8 failed (BREAK=host-no-focus)
+ - C2 em: focus on the subject heading (got BODY)
+ - C2 sound: focus on the subject heading (got BODY)
+ - C2 gw: focus on the subject heading (got BODY)
+ - D6 1440px: Enter on a tile selects it and focuses its heading
+ - D6 390px: Enter on a tile selects it and focuses its heading
+ - H3 Forward, focus on its heading
+ - H10 focus on the subject heading after Back
+ - H12 reload path (no bfcache): #gw, "Not loaded", focus on its heading (Not loaded)

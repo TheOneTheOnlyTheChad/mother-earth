@@ -25,12 +25,13 @@ Tiers are GPT's recommended order (5 Nov 2026), not approvals. "Gate" = the firs
 | R8 | Ionospheric TEC | NOAA GloTEC | 3 — later | Not started | Model label; obs counts + quality |
 | R9 | Neutron monitors | NMDB | 3 — later | Blocked — account required, real-time files unavailable | Recheck service status + reuse |
 | R11 | FIRMS: previous-day observations arriving after midnight | NASA FIRMS (existing layer) | — internal data-quality item *(not a new source; no tier)* | Not started — one data point only (5 Nov latest observation 21:36 UTC) | Measure across several days; compare `day_range=2` with an explicit previous-date query (payload, cost) |
+| R12 | SIGNALS current feeds and bounded history | Per SIGNALS subject (sources to be identified) | — parked *(Chad, 17 Dec; no tier)* | **Parked, not started** — recorded for later investigation | On Chad's selection only: per-candidate assessment of freshness, permissions, usefulness, retention and measured costs (see R12) |
 
 ---|---|
 | First priorities | R2 fireballs · R3 Earth rotation / polar motion · R4 Argo profiles |
 | Next candidates | R5 coral heat stress · R6 ozone · R7 coastal water level vs predicted tide |
 | Later feasibility | R8 ionospheric TEC (GloTEC) · R9 neutron monitors (NMDB) |
-| Added later | R10 solar flares / X-ray (5 Nov) · R11 FIRMS previous-day arrivals after midnight (6 Nov) |
+| Added later | R10 solar flares / X-ray (5 Nov) · R11 FIRMS previous-day arrivals after midnight (6 Nov) · R12 SIGNALS current feeds and bounded history (17 Dec, parked) |
 | Added earlier | R1 Schumann resonance / ELF (5 Nov) |
 
 ---
@@ -255,3 +256,22 @@ Keep explicit: continuous measurements vs detected/catalogued events · observat
 | 7 Nov | 1,942 | 11,914 | 14,147 |
 
 6 Nov still closed at 50,634 detections (5 Nov: 46,009), so its NOAA-20 passes arrived late. This fits NASA's active VIIRS processing-delay alert (Level-0 gaps from 27 Oct; SNPP, NOAA-20, NOAA-21; resolution TBD — https://www.earthdata.nasa.gov/data/alerts-outages/viirs-processing-delay) and the 6 Nov pass removals above. **Correlation only; cause unconfirmed.** The same days show NOAA-20 swath gaps in the GIBS backdrop (REGISTER, GIBS entry). Recorded in the FIRMS v2 stage log (`firms-memory` 6f5667f) as a source condition.
+
+---
+
+## R12. SIGNALS current feeds and bounded history  *(parked — added 17 Dec 2026)*
+
+**Added:** 17 Dec 2026, on Chad's instruction ("add 'SIGNALS current feeds and bounded history' to the research backlog, parked for later investigation. Assess freshness, permissions, usefulness, retention and measured costs when selected; don't start collection or automation now."). Scope and questions from GPT's brief `reviews/2026-12-17-signals-tiles-and-central-view-brief-gpt.md` (filed unchanged), section "Parked backlog entry".
+**Status: parked, not started.** No schedule, automation, collection, download, provider contact, account action, purchase, infrastructure or deployment follows from this entry. It starts only when Chad selects it.
+
+**Aim:** identify which SIGNALS subjects could usefully show the latest trustworthy available state alongside their deliberate historical examples or a bounded trail. "Live" is a question to assess, not a promise of streaming or seconds-level freshness.
+
+**When selected, assess per candidate subject:**
+1. **Freshness and meaning:** quantity, spatial/temporal coverage, what the timestamp means, publication delay, normal cadence, revisions, missingness, quality flags.
+2. **Permissions:** actual access, automated-use and redistribution terms. A historical sample's permission does not establish permission for an ongoing feed.
+3. **Usefulness:** whether a current view adds understanding; cadence recommended from the phenomenon and source availability; current-but-delayed, dated, stale, unavailable and unsupported kept distinct; absent data never treated as zero.
+4. **Measured costs:** a small representative sample, then measured acquisition, processing, storage, delivery and rendering costs before recommending infrastructure or spending; reuse suitable existing hub data where justified; no presumption that every subject needs its own collector.
+5. **Retention:** a purposeful option (latest state, capped history/aggregates, selected case studies); neither unlimited raw retention nor funding assumed as a prerequisite; measure the actual proposal.
+6. **Presentation:** how current and historical views would be labelled and selected in the SIGNALS central viewer (see the design assessment `docs/concepts/SIGNALS-TILES-CENTRAL-VIEWER-ASSESSMENT.md`), with honest outage/failure states; source adoption and display remain separate decisions.
+
+**Standing context:** owner direction `reviews/2026-12-16-chad-direction-current-state-and-history-gpt.md`. **Boundaries carried:** GloTEC stays its reviewed dated frame until a separate updating proposal is assessed and approved (R8's "Not started" index row predates that release and is left as written); C1 public stays blocked with all permission, security and release gates intact.

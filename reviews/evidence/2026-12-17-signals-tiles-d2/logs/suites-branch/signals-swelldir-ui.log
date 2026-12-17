@@ -1,0 +1,5 @@
+measured: {"data":192506,"module":15696,"first":208202,"sjs":1802,"html":21411} targets: {"data":215000,"module":16000,"first":229000,"sjs":1500,"html":3500}
+FAIL 0f signals.js integration delta within 1,500 B 1802
+information: this tree's signals.html growth over 74c07b5 21411 B
+FAIL 0i signals.js with the bridge and repair taken out is byte-identical to the released file 
+signals-swelldir-ui: 80 passed, 2 failed

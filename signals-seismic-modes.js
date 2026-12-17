@@ -162,5 +162,5 @@ function pick(k) {
 document.addEventListener('visibilitychange', () => { if (document.hidden && S.state === 'loading') close('Stopped: the page was hidden. Open it again to load.'); });
 addEventListener('pagehide', () => { if (S.state === 'loading' || S.state === 'ready') close('Stopped when you left. Open it again to load.'); });
 addEventListener('resize', () => { if (S.state === 'ready') draw(); });
-EX('__sgSeismicModes', Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); }, close: () => close() }));
+EX('__sgSeismicModes', Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); }, close: m => close(m) }));
 })();

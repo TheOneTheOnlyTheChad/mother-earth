@@ -192,5 +192,5 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && S.s
 addEventListener('hashchange', () => { if (S.state === 'loading' && location.hash !== '#radioastro') release('Stopped loading when you moved to another section. Nothing is shown; open it again to load.'); });
 addEventListener('pagehide', () => release('Released when you left the page. Nothing is loaded; open it again to reload.'));
 
-window.__sgRadioAstro = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); } });
+window.__sgRadioAstro = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); }, pause: () => { if (S.state === 'loading') release('Stopped when you left this subject. Nothing was loaded; open it again to load.'); }, resume() {}, release: m => release(m || 'Released. Nothing is loaded; open it again to reload.') });
 })();

@@ -1,0 +1,16 @@
+A. unflagged page
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+I. fail-safes
+  FAIL I2 something already running: host refuses, released page
+K. layout
+J. partial start failure
+
+232 passed, 1 failed (BREAK=no-busy-guard)
+ - I2 something already running: host refuses, released page

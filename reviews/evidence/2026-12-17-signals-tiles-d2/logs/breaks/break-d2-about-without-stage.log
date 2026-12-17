@@ -1,0 +1,20 @@
+A. unflagged page
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+I. fail-safes
+K. layout
+D2. all subjects
+  FAIL D2m glotec: Where lines in place (0); About only where there is a stage (1)
+  EXCEPTION Error: BREAK detected: D2m glotec: Where lines in place (0); About only where there is a stage (1)
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:68:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:569:9
+
+439 passed, 2 failed (BREAK=d2-about-without-stage)
+ - D2m glotec: Where lines in place (0); About only where there is a stage (1)
+ - exception: BREAK detected: D2m glotec: Where lines in place (0); About only where there is a stage (1)

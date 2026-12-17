@@ -1,0 +1,24 @@
+A. unflagged page
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+  FAIL F14 leaving pauses the recording and keeps its position [{"paused":false,"t":1.58}]
+  FAIL F15 nothing playing after the switch
+  FAIL F16 return: still paused at the same position (no auto resume) [{"paused":false,"t":3.43}]
+  FAIL F17 status "Paused at m:ss" (got "Playing")
+  FAIL F22 returning to gw resumes nothing; no overlap
+F'. whole day
+G. eviction
+H. routing
+I. fail-safes
+K. layout
+J. partial start failure
+
+228 passed, 5 failed (BREAK=sound-no-pause)
+ - F14 leaving pauses the recording and keeps its position [{"paused":false,"t":1.58}]
+ - F15 nothing playing after the switch
+ - F16 return: still paused at the same position (no auto resume) [{"paused":false,"t":3.43}]
+ - F17 status "Paused at m:ss" (got "Playing")
+ - F22 returning to gw resumes nothing; no overlap

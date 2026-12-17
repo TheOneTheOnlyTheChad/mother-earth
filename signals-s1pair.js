@@ -122,7 +122,7 @@ async function open(t0) {
   } catch (e) { clearTimeout(timer); if (!alive()) return; fail(gen, e.name === 'AbortError' ? 'cancelled' : (e.message || 'it could not be shown')); }
 }
 async function pick(v, t0) {
-  if (S.state !== 'ready' || !VW[v]) return;
+  if (S.state !== 'ready' || !VW[v] || S.paused) return;
   if (S.sw) S.sw.abort(); S.sw = null; S.want = v; S.nw = ''; if (v === S.view) { labels(); return; }
   const gen = S.gen, ctl = new AbortController(); S.sw = ctl; $('s1-vs').textContent = `Loading ${VW[v][0]}…`;
   const alive = () => gen === S.gen && S.sw === ctl && !ctl.signal.aborted && performance.now() - t0 <= MS;
@@ -138,8 +138,21 @@ document.addEventListener('sg:landsat', e => {
     if (S.state === 'ready') readout();
   } else idle();
 });
-addEventListener('pagehide', () => { if (S.state === 'idle') return; retire(); clear(); S.state = 'idle'; idle('Released when you left the page; open again to reload.'); });
+// Tiles-host lifecycle adapter (new 17 Dec 2026, same contract as the ported Sentinel-2 adapter; host calls only these).
+// Dependent on §1: the host pauses radar before Landsat. release: everything back to a usable Open (pagehide and eviction).
+function releaseAll(msg) { if (S.state === 'idle') return; retire(); clear(); S.state = 'idle'; idle(msg || 'Released when you left the page; open again to reload.'); }
+// pause: a load in progress is cancelled to a usable state; on a ready pair a pending VV/VH switch is cancelled and the
+// wanted view is kept, so resume fetches it again (fresh deadline) rather than leaving "Loading…" behind; nothing else changes
+function pause() {
+  S.paused = true;
+  if (S.state === 'loading') { retire(); clear(); S.state = 'idle'; idle('Stopped when you left this subject. Nothing was loaded.'); return; }
+  if (S.state === 'ready' && S.sw) { S.sw.abort(); S.sw = null; labels(); }
+}
+function resume() { S.paused = false; if (S.state === 'ready' && S.want && S.want !== S.view && !S.sw) pick(S.want, performance.now()); }
+addEventListener('pagehide', () => releaseAll());
 window.__sgS1pairState = Object.freeze({ get state() { return S.state; }, get view() { return S.view; }, get gen() { return S.gen; },
-  get pics() { return Object.keys(S.pics); }, get bytes() { return Object.assign({}, S.bytes); }, get retries() { return S.retries; } });
-window.__sgS1pair = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); }, pick: v => pick(v, performance.now()) });
+  get pics() { return Object.keys(S.pics); }, get bytes() { return Object.assign({}, S.bytes); }, get retries() { return S.retries; },
+  get paused() { return !!S.paused; }, get want() { return S.want; }, get switching() { return !!S.sw; } });
+window.__sgS1pair = Object.freeze({ open: t0 => { S.paused = false; open(typeof t0 === 'number' ? t0 : performance.now()); }, pick: v => pick(v, performance.now()),
+  pause, resume, release: msg => releaseAll(msg) });
 })();

@@ -1,0 +1,62 @@
+A. unflagged page
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+I. fail-safes
+K. layout
+J. partial start failure
+  FAIL J partial-move: original order of the page restored
+  FAIL J partial-move: one copy of each section; no leftover focus targets
+  FAIL J partial-move: the released Open action works (Open not on the page)
+  FAIL J after-hide: original order of the page restored
+  FAIL J after-hide: every section visible, unmarked: [["H2",true,false,"1"],["sg-cat",true,false,"1"],["overview",true,false,"1"],["SCRIPT",true,false,"1"],["spectral",true,false,"1"],["swell",true,false,"1"],["calls",true,false,"1"],["seismic",true,false,"1"],["infrasound",true,false,"1"],["schumann",true,false,"1"],["magnetic",true,false,"1"],["glotec",true,false,"1"],["ionosphere",true,false,"1"],["solar",true,false,"1"],["radio",true,false,"1"],["radioastro",true,false,"1"]]
+  FAIL J after-hide: one copy of each section; no leftover focus targets
+  FAIL J after-hide: anchors work; no host reaction
+  FAIL J after-hide: the released Open action works (Open not on the page)
+  FAIL J after-insertion: every host addition removed
+  FAIL J after-insertion: original order of the page restored
+  FAIL J after-insertion: every section visible, unmarked: [["H2",true,false,"1"],["sg-lede",true,false,""],["sg-cat",true,false,"1"],["overview",true,false,"1"],["SCRIPT",true,false,"1"],["spectral",true,false,"1"],["swell",true,false,"1"],["calls",true,false,"1"],["seismic",true,false,"1"],["infrasound",true,false,"1"],["schumann",true,false,"1"],["magnetic",true,false,"1"],["glotec",true,false,"1"],["ionosphere",true,false,"1"],["solar",true,false,"1"],["radio",true,false,"1"],["radioastro",true,false,"1"]]
+  FAIL J after-insertion: anchors work; no host reaction
+  FAIL J after-insertion: the released Open action works (Open not on the page)
+  FAIL J before-route: every host addition removed
+  FAIL J before-route: original order of the page restored
+  FAIL J before-route: every section visible, unmarked: [["H2",true,false,"1"],["sg-lede",true,false,""],["sg-cat",true,false,"1"],["overview",true,false,"1"],["SCRIPT",true,false,"1"],["spectral",true,false,"1"],["swell",true,false,"1"],["calls",true,false,"1"],["seismic",true,false,"1"],["infrasound",true,false,"1"],["schumann",true,false,"1"],["magnetic",true,false,"1"],["glotec",true,false,"1"],["ionosphere",true,false,"1"],["solar",true,false,"1"],["radio",true,false,"1"],["radioastro",true,false,"1"]]
+  FAIL J before-route: anchors work; no host reaction
+  FAIL J before-route: the released Open action works (Open not on the page)
+  FAIL J after-route: every host addition removed
+  FAIL J after-route: original order of the page restored
+  FAIL J after-route: every section visible, unmarked: [["H2",true,false,"1"],["sg-lede",true,false,""],["sg-cat",true,false,"1"],["overview",true,false,"1"],["SCRIPT",true,false,"1"],["spectral",true,false,"1"],["swell",true,false,"1"],["calls",true,false,"1"],["seismic",true,false,"1"],["infrasound",true,false,"1"],["schumann",true,false,"1"],["magnetic",true,false,"1"],["glotec",true,false,"1"],["ionosphere",true,false,"1"],["solar",true,false,"1"],["radio",true,false,"1"],["radioastro",true,false,"1"]]
+  FAIL J after-route: one copy of each section; no leftover focus targets
+  FAIL J after-route: anchors work; no host reaction
+  FAIL J after-route: the released Open action works (Open not on the page)
+
+209 passed, 24 failed (BREAK=no-undo)
+ - J partial-move: original order of the page restored
+ - J partial-move: one copy of each section; no leftover focus targets
+ - J partial-move: the released Open action works (Open not on the page)
+ - J after-hide: original order of the page restored
+ - J after-hide: every section visible, unmarked: [["H2",true,false,"1"],["sg-cat",true,false,"1"],["overview",true,false,"1"],["SCRIPT",true,false,"1"],["spectral",true,false,"1"],["swell",true,false,"1"],["calls",true,false,"1"],["seismic",true,false,"1"],["infrasound",true,false,"1"],["schumann",true,false,"1"],["magnetic",true,false,"1"],["glotec",true,false,"1"],["ionosphere",true,false,"1"],["solar",true,false,"1"],["radio",true,false,"1"],["radioastro",true,false,"1"]]
+ - J after-hide: one copy of each section; no leftover focus targets
+ - J after-hide: anchors work; no host reaction
+ - J after-hide: the released Open action works (Open not on the page)
+ - J after-insertion: every host addition removed
+ - J after-insertion: original order of the page restored
+ - J after-insertion: every section visible, unmarked: [["H2",true,false,"1"],["sg-lede",true,false,""],["sg-cat",true,false,"1"],["overview",true,false,"1"],["SCRIPT",true,false,"1"],["spectral",true,false,"1"],["swell",true,false,"1"],["calls",true,false,"1"],["seismic",true,false,"1"],["infrasound",true,false,"1"],["schumann",true,false,"1"],["magnetic",true,false,"1"],["glotec",true,false,"1"],["ionosphere",true,false,"1"],["solar",true,false,"1"],["radio",true,false,"1"],["radioastro",true,false,"1"]]
+ - J after-insertion: anchors work; no host reaction
+ - J after-insertion: the released Open action works (Open not on the page)
+ - J before-route: every host addition removed
+ - J before-route: original order of the page restored
+ - J before-route: every section visible, unmarked: [["H2",true,false,"1"],["sg-lede",true,false,""],["sg-cat",true,false,"1"],["overview",true,false,"1"],["SCRIPT",true,false,"1"],["spectral",true,false,"1"],["swell",true,false,"1"],["calls",true,false,"1"],["seismic",true,false,"1"],["infrasound",true,false,"1"],["schumann",true,false,"1"],["magnetic",true,false,"1"],["glotec",true,false,"1"],["ionosphere",true,false,"1"],["solar",true,false,"1"],["radio",true,false,"1"],["radioastro",true,false,"1"]]
+ - J before-route: anchors work; no host reaction
+ - J before-route: the released Open action works (Open not on the page)
+ - J after-route: every host addition removed
+ - J after-route: original order of the page restored
+ - J after-route: every section visible, unmarked: [["H2",true,false,"1"],["sg-lede",true,false,""],["sg-cat",true,false,"1"],["overview",true,false,"1"],["SCRIPT",true,false,"1"],["spectral",true,false,"1"],["swell",true,false,"1"],["calls",true,false,"1"],["seismic",true,false,"1"],["infrasound",true,false,"1"],["schumann",true,false,"1"],["magnetic",true,false,"1"],["glotec",true,false,"1"],["ionosphere",true,false,"1"],["solar",true,false,"1"],["radio",true,false,"1"],["radioastro",true,false,"1"]]
+ - J after-route: one copy of each section; no leftover focus targets
+ - J after-route: anchors work; no host reaction
+ - J after-route: the released Open action works (Open not on the page)

@@ -72,10 +72,12 @@ async function open(t0) {
     fail(gen, e.message || 'the ionogram could not be shown', e.kind || 'network');
   }
 }
-addEventListener('pagehide', () => {
+// tiles host (D-2): the same release, with the host's message; pagehide unchanged
+const rel = m => {
   if (S.state === 'idle') return;
   retire(); clearView(); S.state = 'idle'; btn.hidden = false; btn.disabled = false; btn.textContent = 'Show the ionogram';
-  st.textContent = 'Closed when you left. Nothing is shown; open it again to load.';
-});
-window.__sgIono = Object.freeze({ open });
+  st.textContent = m || 'Closed when you left. Nothing is shown; open it again to load.';
+};
+addEventListener('pagehide', () => rel());
+window.__sgIono = Object.freeze({ open, pause: () => { if (S.state === 'loading') rel('Stopped when you left this subject. Nothing was loaded; open it again to load.'); }, resume() {}, release: m => rel(m) });
 })();

@@ -1,0 +1,20 @@
+A. unflagged page
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+I. fail-safes
+K. layout
+  FAIL K19b 1440x900: no place chosen for the visitor; the readout says what to do
+  FAIL K19b 1280x800: no place chosen for the visitor; the readout says what to do
+  FAIL K19b 1280x720: no place chosen for the visitor; the readout says what to do
+J. partial start failure
+
+276 passed, 3 failed (BREAK=no-place-prompt)
+ - K19b 1440x900: no place chosen for the visitor; the readout says what to do
+ - K19b 1280x800: no place chosen for the visitor; the readout says what to do
+ - K19b 1280x720: no place chosen for the visitor; the readout says what to do

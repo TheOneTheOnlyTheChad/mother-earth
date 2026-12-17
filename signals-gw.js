@@ -6,6 +6,7 @@
  * draw failures retryable. One generation per Open; leaving retires everything. Measured strain, processed views and the model differ. */
 (() => {
 'use strict';
+if (window.__sgGw) return;   // a second evaluation (a script re-requested after a cancel) adds nothing (tiles host)
 const $ = id => document.getElementById(id);
 /* BEGIN BUILDER DATA */
 const PINS = {"data":["gw150914-R1.json",24031,"950f8875ce709314ee6a343d74630e2a681ac131f8ec4de6f6266d1ce74f5842"],"grid_H1":["gw150914-grid-H1.png",9639,"9f9b5aab9d1974a2ec0125f9d01233a95e885880656ea594a5361b458b3c1273"],"grid_L1":["gw150914-grid-L1.png",9252,"72be52a04e4f07ab918a2149de37e10f7378945aa52ecf30f7cb12d6e7139d60"],"H1_orig":["gw150914-H1-orig-8k.flac",15106,"a429ff1aed2d774c685556601c0c10ec53a7e4fb8f744ad1391d336ee6cdbe51"],"L1_orig":["gw150914-L1-orig-8k.flac",16044,"47dc49ff6cf68817ec4deaccb9642ac7b88ee5d026b6594e28cf152707f84eca"],"H1_ssb400":["gw150914-H1-ssb400-8k.flac",19469,"3e92ed6971d2c7ba00632642c2dabf9822544d013dbfa15f73ac68b6874dddaa"],"L1_ssb400":["gw150914-L1-ssb400-8k.flac",21498,"5335de53cb475f608b8646a59ff5fc9094f498fc36d0114e5ba8ba747bb0f7d0"]};
@@ -21,10 +22,11 @@ const CLIP = { H1_orig: ['H1', 'none', 'H1 (Hanford), original pitch and speed',
   H1_ssb400: ['H1', 'ssb+400Hz', 'H1, every frequency raised by 400 Hz (transformed)', '35–350 Hz heard as 435–750 Hz; timing unchanged'],
   L1_ssb400: ['L1', 'ssb+400Hz', 'L1, every frequency raised by 400 Hz (transformed)', '35–350 Hz heard as 435–750 Hz; timing unchanged'] };
 const S = { state: 'idle', why: '', kind: '', gen: 0, ctl: null, V: null, sel: 0, view: 'strain_filtered', model: false, align: false, spec: 'H1',
-  gs: { H1: 'none', L1: 'none' }, gc: {}, codes: {}, clip: 'H1_orig', el: {}, cs: {}, job: null, urls: [] };
+  gs: { H1: 'none', L1: 'none' }, gc: {}, codes: {}, clip: 'H1_orig', el: {}, cs: {}, job: null, urls: [], paused: false, dirty: false };
 window.__sgGwState = Object.freeze({ get state() { return S.state; }, get why() { return S.why; }, get kind() { return S.kind; }, get gen() { return S.gen; },
   get sel() { return S.sel; }, get view() { return S.view; }, get model() { return S.model; }, get align() { return S.align; }, get spec() { return S.spec; },
-  get grids() { return { ...S.gs }; }, get clips() { return { ...S.cs }; }, get urls() { return S.urls.length; }, get job() { return !!S.job; } });
+  get grids() { return { ...S.gs }; }, get clips() { return { ...S.cs }; }, get urls() { return S.urls.length; }, get job() { return !!S.job; },
+  get paused() { return S.paused; }, get dirty() { return S.dirty; }, get playing() { return Object.values(S.el).some(a => !a.paused); } });
 const btn = $('gw-open'), status = $('gw-status'), view = $('gw-view'), LABEL = btn.textContent;
 const hex = async b => [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join('');
 const E = (m, kind) => Object.assign(new Error(m), { kind });
@@ -228,7 +230,7 @@ function drawSpec() {
   if (!cx) { m.textContent = 'The spectrogram can’t be drawn in this browser (no 2D canvas). The chart and tables hold the observation.'; return; }
   cx.clearRect(0, 0, 615, 32); delete c.dataset.d;
   if (st !== 'ready') { const k = st.split(':')[1], term = k === 'integrity' || k === 'decode';
-    m.textContent = st === 'loading' ? 'Loading the spectrogram…' : `Spectrogram unavailable (${k === 'integrity' ? 'the file does not match its fingerprint' : k === 'decode' ? 'the picture could not be read' : k === 'timeout' ? 'it took longer than 15 seconds' : k === 'draw' ? 'drawing failed' : 'it could not be fetched'}).`
+    m.textContent = st === 'loading' ? 'Loading the spectrogram…' : `Spectrogram unavailable (${k === 'integrity' ? 'the file does not match its fingerprint' : k === 'decode' ? 'the picture could not be read' : k === 'timeout' ? 'it took longer than 15 seconds' : k === 'draw' ? 'drawing failed' : k === 'cancelled' ? 'loading stopped when you left this subject' : 'it could not be fetched'}).`
       + (term ? ' The same file would fail again; the chart and tables are unaffected.' : ' The chart and tables are unaffected.');
     if (st.startsWith('failed:') && !term) { const b = document.createElement('button'); b.type = 'button'; b.id = 'gw-sretry'; b.textContent = 'Try the spectrogram again';
       b.addEventListener('click', () => { if (S.state !== 'ready') return; loadGrids(S.gen, performance.now(), ['H1', 'L1'].filter(x => S.gs[x].startsWith('failed:') && !/integrity|decode/.test(S.gs[x]))); drawSpec(); }); m.append(' ', b); }
@@ -265,10 +267,10 @@ function onPointer(ev) { const b = $('gw-svg').getBoundingClientRect(), g = S.g,
 function note(msg) { const k = S.clip; $('gw-pmsg').textContent = msg || `${CLIP[k][2]}: ${CLIP[k][3]}. 4 s around the merger; detector strain rendered as sound, not a recording.`; }
 function pauseOthers(mine) { for (const a of document.querySelectorAll('audio')) if (a !== mine && !a.paused) { try { a.pause(); } catch (e) { /* ignore */ } } }
 document.addEventListener('play', ev => { for (const k in S.el) { const a = S.el[k]; if (ev.target !== a && !a.paused) { a.pause(); note('Paused because another recording started.'); } } }, true);
-function start(k) { const a = S.el[k]; if (document.hidden) return note('Loaded. Press Play to listen.'); pauseOthers(a); a.volume = +$('gw-vol').value; a.currentTime = 0; $('gw-stop').disabled = false;
+function start(k) { const a = S.el[k]; if (S.paused) return note('Loaded. Press Play to listen.'); if (document.hidden) return note('Loaded. Press Play to listen.'); pauseOthers(a); a.volume = +$('gw-vol').value; a.currentTime = 0; $('gw-stop').disabled = false;
   const p = a.play(); note(`Playing: ${CLIP[k][2]} (${CLIP[k][3]}).`); if (p && p.catch) p.catch(e => note(`Loaded. The browser needs another press (${e && e.name || 'blocked'}): press Play again.`)); }
 function play() {
-  if (S.state !== 'ready') return; const k = S.clip;
+  if (S.state !== 'ready' || S.paused) return; const k = S.clip;
   if (S.el[k]) return start(k);
   if (S.cs[k] && /^failed:(integrity|decode)/.test(S.cs[k])) return note(`This clip is unavailable (${S.cs[k].slice(7)}); the same file would fail again. The chart and tables hold the observation.`);
   if (S.job) return;
@@ -298,13 +300,36 @@ function stop() { const a = S.el[S.clip]; if (!a) return; a.pause(); a.currentTi
 document.addEventListener('visibilitychange', () => { if (!document.hidden) return;
   if (S.job) { cancelJob(); note('Stopped loading because the page was hidden. Press Play to load it.'); }
   for (const k in S.el) if (!S.el[k].paused) { S.el[k].pause(); note('Paused because the page was hidden. Press Play to continue.'); } });
-addEventListener('pagehide', () => {   // leave nothing that looks ready: release everything, offer a working Open again
+// Tiles-host lifecycle adapter (ported 17 Dec 2026 from the paused UW Stage 2.a proof; re-reviewed) (host calls only these; no synthetic lifecycle events).
+// release: leave nothing that looks ready: release everything, offer a working Open again (pagehide and host eviction).
+function releaseAll(msg) {
   if (S.state === 'idle') return;
-  retire(); clearView(); S.state = 'idle'; S.why = ''; S.kind = '';
+  retire(); clearView(); S.state = 'idle'; S.why = ''; S.kind = ''; S.dirty = false;
   btn.hidden = false; btn.disabled = false; btn.textContent = LABEL;
-  status.textContent = 'Released when you left the page. Nothing is loaded or playing; open it again to reload.';
-});
-let rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || S.state !== 'ready') return; rz = requestAnimationFrame(() => { rz = 0; if (S.V) { try { draw(); } catch (e) { fail(S.gen, 'the chart could not be drawn', 'draw'); } } }); }).observe(view);
+  status.textContent = msg || 'Released when you left the page. Nothing is loaded or playing; open it again to reload.';
+}
+// pause (subject hidden): a main load in progress is cancelled to a usable Open; on a ready chart the pending clip job
+// is cancelled (its late canplay can no longer start sound: live() fails and start() refuses while paused), playing clips
+// pause in place, pending spectrogram pictures are cancelled to a retryable state, redraws are deferred.
+function pause() {
+  S.paused = true;
+  if (S.state === 'loading') { retire(); clearView(); S.state = 'idle'; S.why = ''; S.kind = ''; S.dirty = false;
+    btn.hidden = false; btn.disabled = false; btn.textContent = LABEL;
+    status.textContent = 'Stopped when you left this subject. Nothing was loaded; open it again to load.'; return; }
+  if (S.state !== 'ready') return;
+  if (S.job) { cancelJob(); note(`Stopped loading the sound when you left this subject. Press Play to load it.`); }
+  for (const k in S.el) if (!S.el[k].paused) { S.el[k].pause(); note('Paused because you left this subject. Press Play to continue.'); }
+  let g = false; for (const d in S.gc) { clearTimeout(S.gc[d].tm); S.gc[d].ctl.abort(); delete S.gc[d]; S.gs[d] = 'failed:cancelled'; g = true; }
+  if (g) { try { drawSpec(); } catch (e) { /* the retry stays offered */ } }
+}
+function resume() {
+  S.paused = false;
+  if (S.dirty && S.V && view.clientWidth) { S.dirty = false; try { draw(); } catch (e) { fail(S.gen, 'the chart could not be drawn', 'draw'); } }
+}
+addEventListener('pagehide', () => releaseAll());
+// zero-size (hidden subject) or paused: defer the redraw; it runs on resume or on the next real size
+let rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || S.state !== 'ready') return; if (S.paused || !view.clientWidth) { S.dirty = true; return; }
+  rz = requestAnimationFrame(() => { rz = 0; if (!S.V) return; if (S.paused || !view.clientWidth) { S.dirty = true; return; } S.dirty = false; try { draw(); } catch (e) { fail(S.gen, 'the chart could not be drawn', 'draw'); } }); }).observe(view);
 
-window.__sgGw = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); } });
+window.__sgGw = Object.freeze({ open: t0 => { S.paused = false; open(typeof t0 === 'number' ? t0 : performance.now()); }, pause, resume, release: msg => releaseAll(msg) });
 })();

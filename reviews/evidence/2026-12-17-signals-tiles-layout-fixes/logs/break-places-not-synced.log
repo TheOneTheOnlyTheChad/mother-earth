@@ -1,0 +1,20 @@
+A. unflagged page
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+I. fail-safes
+K. layout
+  FAIL K22 1440x900: a choice in the table is reflected in the list and readout
+  FAIL K22 1280x800: a choice in the table is reflected in the list and readout
+  FAIL K22 1280x720: a choice in the table is reflected in the list and readout
+J. partial start failure
+
+276 passed, 3 failed (BREAK=places-not-synced)
+ - K22 1440x900: a choice in the table is reflected in the list and readout
+ - K22 1280x800: a choice in the table is reflected in the list and readout
+ - K22 1280x720: a choice in the table is reflected in the list and readout

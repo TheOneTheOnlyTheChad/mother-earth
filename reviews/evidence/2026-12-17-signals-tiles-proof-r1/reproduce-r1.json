@@ -1,0 +1,18 @@
+{
+ "9f4076e5af4fb05d8f27f8cf4b14881784b5b252": {
+  "banner": "The tiles preview could not start (injected). The page below is the released page.",
+  "visibleSections": 0,
+  "hostedInDocument": [],
+  "viewerInDocument": false
+ },
+ "f2f1bc7ec1e99472d8fc780bf517082b2227680d": {
+  "banner": "The tiles preview could not start (injected), so this is the released page.",
+  "visibleSections": 17,
+  "hostedInDocument": [
+   "em",
+   "sound",
+   "gw"
+  ],
+  "viewerInDocument": false
+ }
+}

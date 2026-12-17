@@ -10,6 +10,7 @@
  * the latest snapshot is kept as __sgLandsatState.snapshot. Nothing outside this module writes its state. */
 (() => {
 'use strict';
+if (window.__sgLandsat) return;   // a second evaluation (a script re-requested after a cancel) adds nothing (tiles host)
 const $ = id => document.getElementById(id);
 /* BEGIN BUILDER DATA */
 const PINS = {"a":{"natural-60m.webp":["natural-60m.webp",220860,"364bca11883aa46c4d9e424ac1bba2c7a5072397e4836030c8531f3e2b45373b"],"nir-60m.webp":["nir-60m.webp",204140,"f590d4a9956af053f44612b3ce1d676c4ea1cfad77c2fe0a14e9bae75f08a8db"],"swir-60m.webp":["swir-60m.webp",231258,"b265994fa61a88405092026f79d768d245b859d024308de1532c364b6d9df9b7"],"thermal-60m.webp":["thermal-60m.webp",80406,"f84077bbd13181553b6c68237d407bd5e3eac44d4aebf97c034aaa478009f3af"],"reasons-60m.png":["reasons-60m.png",8234,"a964119733fb52caddf98e2e169c1020069c81eaff4f45b6fc88eef24080ab7f"],"aerosol-high-60m.png":["aerosol-high-60m.png",20578,"748c132c59464ba36a546805605258cf38dd5b1f95e16db7267c231e45b3481c"],"places.json":["places.json",4489,"6575c8b74f70073659bb2eca46d08014edb85d39a051693994d94c9918d1b8ab"]},"cb":["#00224e","#1a386f","#434e6c","#61656f","#7d7c78","#9a9376","#bbad6d","#ddc858","#fee838"],"ex":{"natural":17975,"nir":17948,"swir":17991,"thermal":17938},"hc":58996};
@@ -42,12 +43,13 @@ const CARD = [
 
 const LATE = 'it took longer than 20 seconds';
 const S = { state: 'idle', why: '', gen: 0, ctl: null, view: 'natural', vstate: 'idle', vwhy: '', ov: 'idle', ovWhy: '', un: 'idle', overlayOn: true,
-  sel: -1, P: null, bmp: {}, fly: {}, ctl2: null, ovCanvas: null, underBmp: null, mark: null, retries: 0, bytes: {}, on: false, snap: null };
+  sel: -1, P: null, bmp: {}, fly: {}, ctl2: null, ovCanvas: null, underBmp: null, mark: null, retries: 0, bytes: {}, on: false, snap: null, paused: false };
 const emit = (released = false) => { S.snap = Object.freeze({ gen: S.gen, state: S.state, view: S.view, vstate: S.vstate, sel: S.sel, released });
   document.dispatchEvent(new CustomEvent('sg:landsat', { detail: S.snap })); };
 window.__sgLandsatState = Object.freeze({ get state() { return S.state; }, get why() { return S.why; }, get view() { return S.view; }, get vstate() { return S.vstate; },
   get vwhy() { return S.vwhy; }, get ov() { return S.ov; }, get ovWhy() { return S.ovWhy; }, get un() { return S.un; }, get overlayOn() { return S.overlayOn; },
-  get sel() { return S.sel; }, get snapshot() { return S.snap; }, get mark() { return S.mark && S.mark.slice(); }, get gen() { return S.gen; }, get retries() { return S.retries; }, get bytes() { return Object.assign({}, S.bytes); } });
+  get sel() { return S.sel; }, get snapshot() { return S.snap; }, get mark() { return S.mark && S.mark.slice(); }, get gen() { return S.gen; }, get retries() { return S.retries; }, get bytes() { return Object.assign({}, S.bytes); },
+  get paused() { return S.paused; }, get flying() { return Object.keys(S.fly); } });
 
 const btn = $('em-open'), status = $('em-status'), root = $('em-view');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -250,11 +252,27 @@ async function open(t0) {
     fail(gen, e.name === 'AbortError' ? 'the request was cancelled' : (e.message || 'the observation could not be shown'));
   }
 }
-addEventListener('pagehide', () => {
+// Tiles-host lifecycle adapter (ported 17 Dec 2026 from the paused UW Stage 2.a proof; re-reviewed) (host calls only these; no synthetic lifecycle events). C7 follows the snapshot.
+function releaseAll(msg) {
   if (S.state === 'idle') return;
   retire(); clearView(); S.state = 'idle'; S.why = '';
   btn.hidden = false; btn.disabled = false; btn.textContent = 'Show the band comparison again';
-  status.textContent = 'Released when you left the page. Nothing is loaded; open it again to reload.'; emit(true);
-});
-window.__sgLandsat = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); } });
+  status.textContent = msg || 'Released when you left the page. Nothing is loaded; open it again to reload.'; emit(true);
+}
+// pause (subject hidden): a load in progress is cancelled to a usable Open (snapshot idle, so C7 waits); on a ready panel
+// only pending view pictures are cancelled; pictures, view, overlay and marked place stay; the snapshot does not change.
+function pause() {
+  S.paused = true;
+  if (S.state === 'loading') { retire(); clearView(); S.state = 'idle'; S.why = '';
+    btn.hidden = false; btn.disabled = false; btn.textContent = 'Show the band comparison (four files, about 254 KB)';
+    status.textContent = 'Stopped when you left this subject. Nothing was loaded; open it again to load.'; emit(); return; }
+  if (S.state === 'ready') for (const k of Object.keys(S.fly)) { const f = S.fly[k]; if (f && f.stop) f.stop(); }
+}
+// resume: a view whose picture was cancelled while hidden is requested again (a fresh 20 s deadline), never left loading
+function resume() {
+  S.paused = false;
+  if (S.state === 'ready' && S.bmp[S.view] === undefined && !S.fly[S.view]) show(S.view);
+}
+addEventListener('pagehide', () => releaseAll());
+window.__sgLandsat = Object.freeze({ open: t0 => { S.paused = false; open(typeof t0 === 'number' ? t0 : performance.now()); }, pause, resume, release: msg => releaseAll(msg) });
 })();

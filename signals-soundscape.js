@@ -1,6 +1,7 @@
 /* Signals §4 C8 day view, lazy, SRI-pinned. Contract: C8 assessment rev 2 §5–§6; D1–D11 (10 Dec 2026). */
 (() => {
 'use strict';
+if (window.__sgSoundscape) return;   // a second evaluation (a script re-requested after a cancel) adds nothing (tiles host)
 const $ = id => document.getElementById(id);
 /* BEGIN BUILDER DATA */
 const META = {"bin":["nrs11-20201115-hmd-day-r160.bin",230400,"e2884454db4edee2f646e58df4a0260c3847b61c15e7b791692e83c0ec88b426"],"json":["nrs11-20201115-hmd-clip-vs-day.json",17723,"f9b7c7c556c6c29ba2a0f904fe4c0d4f9d2e5e978c55abab434f28ef37a5d3d0"],"nb":"1211212112121212212122122212222222222223223223233233333333433443444445454555556566667677878789899:9::;;;<<<<=>>>???@??@?@??@?@??@??@?@??@??@?@??@?@??@??@?@??@??","chk":"2*113,1,0*46","short":[[194,57,""],[195,54,"03:15:06"],[413,59,""],[435,52,""],[675,51,""],[679,59,""],[863,59,""],[915,51,""],[1155,52,""],[1395,51,""]]};
@@ -170,11 +171,12 @@ function onPointer(ev) {
   if (x < 0 || y < 0 || x >= b.width || y >= R * RH) return;
   select(Math.floor(x / b.width * NM), R - 1 - Math.floor(y / RH)); $('sdd-day').focus();
 }
-let rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || S.state !== 'ready') return; rz = requestAnimationFrame(() => { rz = 0;
-  if (document.hidden) { S.dirty = true; return; } if (S.G) { try { draw(); } catch (e) { fail(S.gen, 'a drawing step failed', 'draw'); } } }); }).observe(view);
+// zero-size (a hidden subject in the tiles host): defer; the next real size redraws (tiles host)
+let rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || S.state !== 'ready') return; if (!view.clientWidth) { S.dirty = true; return; } rz = requestAnimationFrame(() => { rz = 0;
+  if (!view.clientWidth) { S.dirty = true; return; } if (document.hidden) { S.dirty = true; return; } S.dirty = false; if (S.G) { try { draw(); } catch (e) { fail(S.gen, 'a drawing step failed', 'draw'); } } }); }).observe(view);
 document.addEventListener('visibilitychange', () => {
   if (document.hidden && S.state === 'loading') close('Stopped: the page was hidden. Nothing is drawn; open it again to load.');
-  else if (!document.hidden && S.state === 'ready' && S.dirty) { try { draw(); } catch (e) { fail(S.gen, 'a drawing step failed', 'draw'); } }
+  else if (!document.hidden && S.state === 'ready' && S.dirty && view.clientWidth) { S.dirty = false; try { draw(); } catch (e) { fail(S.gen, 'a drawing step failed', 'draw'); } }
 });
 window.__sgSoundscape = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); }, close });
 })();

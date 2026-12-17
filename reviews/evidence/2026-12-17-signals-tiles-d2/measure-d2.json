@@ -1,0 +1,427 @@
+{
+ "environment": "headless Chromium (Playwright), python http.server, no compression, 1440x900 unless stated",
+ "subjects": {
+  "overview": {
+   "states": [
+    [
+     "figure",
+     "ready"
+    ]
+   ],
+   "firstOpenBytes": 13432,
+   "requests": 1,
+   "code": 13432,
+   "data": 0,
+   "heapDelta": 1019644,
+   "canvases": 0,
+   "canvasPixels": 0,
+   "svgNodes": 510,
+   "audio": 0
+  },
+  "em": {
+   "states": [
+    [
+     "radar",
+     "ready"
+    ],
+    [
+     "sentinel-2",
+     "ready"
+    ],
+    [
+     "landsat",
+     "ready"
+    ]
+   ],
+   "firstOpenBytes": 796834,
+   "requests": 13,
+   "code": 58423,
+   "data": 738411,
+   "heapDelta": 1155224,
+   "canvases": 7,
+   "canvasPixels": 6589741,
+   "svgNodes": 0,
+   "audio": 0
+  },
+  "spectral": {
+   "states": [
+    [
+     "spectra",
+     "ready"
+    ]
+   ],
+   "firstOpenBytes": 44875,
+   "requests": 2,
+   "code": 18760,
+   "data": 26115,
+   "heapDelta": 1089252,
+   "canvases": 0,
+   "canvasPixels": 0,
+   "svgNodes": 36,
+   "audio": 0
+  },
+  "swell": {
+   "states": [
+    [
+     "directions",
+     "ready"
+    ],
+    [
+     "observation",
+     "ready"
+    ]
+   ],
+   "firstOpenBytes": 288162,
+   "requests": 3,
+   "code": 15696,
+   "data": 272466,
+   "heapDelta": 1658200,
+   "canvases": 0,
+   "canvasPixels": 155724,
+   "svgNodes": 206,
+   "audio": 0
+  },
+  "sound": {
+   "states": [
+    [
+     "whole day",
+     "ready"
+    ],
+    [
+     "recording",
+     "ready"
+    ]
+   ],
+   "firstOpenBytes": 805802,
+   "requests": 6,
+   "code": 45133,
+   "data": 760669,
+   "heapDelta": 1272176,
+   "canvases": 2,
+   "canvasPixels": 444616,
+   "svgNodes": 24,
+   "audio": 1
+  },
+  "calls": {
+   "states": [
+    [
+     "recordings",
+     "ready"
+    ]
+   ],
+   "firstOpenBytes": 219053,
+   "requests": 3,
+   "code": 55290,
+   "data": 163763,
+   "heapDelta": 1201488,
+   "canvases": 1,
+   "canvasPixels": 262032,
+   "svgNodes": 0,
+   "audio": 1
+  },
+  "seismic": {
+   "states": [
+    [
+     "normal modes",
+     "ready"
+    ],
+    [
+     "two stations",
+     "ready"
+    ],
+    [
+     "recording",
+     "ready"
+    ]
+   ],
+   "firstOpenBytes": 319840,
+   "requests": 13,
+   "code": 86060,
+   "data": 233780,
+   "heapDelta": 1479804,
+   "canvases": 7,
+   "canvasPixels": 1186596,
+   "svgNodes": 0,
+   "audio": 1
+  },
+  "infrasound": {
+   "states": [
+    [
+     "detections",
+     "ready"
+    ]
+   ],
+   "firstOpenBytes": 19673,
+   "requests": 2,
+   "code": 17931,
+   "data": 1742,
+   "heapDelta": 1046784,
+   "canvases": 0,
+   "canvasPixels": 0,
+   "svgNodes": 189,
+   "audio": 0
+  },
+  "schumann": {
+   "states": [
+    [
+     "21 years",
+     "ready"
+    ],
+    [
+     "days",
+     "ready"
+    ]
+   ],
+   "firstOpenBytes": 74736,
+   "requests": 4,
+   "code": 28112,
+   "data": 46624,
+   "heapDelta": 1242820,
+   "canvases": 0,
+   "canvasPixels": 0,
+   "svgNodes": 5610,
+   "audio": 0
+  },
+  "magnetic": {
+   "states": [
+    [
+     "record",
+     "ready"
+    ]
+   ],
+   "firstOpenBytes": 52414,
+   "requests": 2,
+   "code": 13914,
+   "data": 38500,
+   "heapDelta": 1036360,
+   "canvases": 0,
+   "canvasPixels": 0,
+   "svgNodes": 67,
+   "audio": 0
+  },
+  "ionosphere": {
+   "states": [
+    [
+     "ionogram",
+     "ready"
+    ]
+   ],
+   "firstOpenBytes": 25724,
+   "requests": 2,
+   "code": 6468,
+   "data": 19256,
+   "heapDelta": 974628,
+   "canvases": 0,
+   "canvasPixels": 0,
+   "svgNodes": 25,
+   "audio": 0
+  },
+  "solar": {
+   "states": [
+    [
+     "record",
+     "ready"
+    ]
+   ],
+   "firstOpenBytes": 41525,
+   "requests": 2,
+   "code": 25270,
+   "data": 16255,
+   "heapDelta": 1114512,
+   "canvases": 0,
+   "canvasPixels": 0,
+   "svgNodes": 59,
+   "audio": 0
+  },
+  "radioastro": {
+   "states": [
+    [
+     "image",
+     "ready"
+    ]
+   ],
+   "firstOpenBytes": 201939,
+   "requests": 2,
+   "code": 17283,
+   "data": 184656,
+   "heapDelta": 1004356,
+   "canvases": 1,
+   "canvasPixels": 669124,
+   "svgNodes": 29,
+   "audio": 0
+  },
+  "gw": {
+   "states": [
+    [
+     "detector data",
+     "ready"
+    ]
+   ],
+   "firstOpenBytes": 75765,
+   "requests": 4,
+   "code": 32843,
+   "data": 42922,
+   "heapDelta": 1036012,
+   "canvases": 1,
+   "canvasPixels": 19680,
+   "svgNodes": 34,
+   "audio": 0
+  },
+  "radio": {
+   "states": [
+    [
+     "band plan",
+     "ready"
+    ],
+    [
+     "diagrams",
+     "ready"
+    ]
+   ],
+   "firstOpenBytes": 33858,
+   "requests": 2,
+   "code": 33858,
+   "data": 0,
+   "heapDelta": 1116892,
+   "canvases": 0,
+   "canvasPixels": 0,
+   "svgNodes": 279,
+   "audio": 0
+  }
+ },
+ "hostOverhead": [
+  [
+   "signals-tiles.css?v=202612171500",
+   8195
+  ],
+  [
+   "signals-tiles.js?v=202612171500",
+   30928
+  ]
+ ],
+ "heapHostIdle": 794744,
+ "domHostIdle": {
+  "audio": 0,
+  "canvases": 1,
+  "canvasPixels": 45000,
+  "svgNodes": 14,
+  "images": 1
+ },
+ "heapReleasedPageIdle": 684392,
+ "domReleasedPageIdle": {
+  "audio": 0,
+  "canvases": 1,
+  "canvasPixels": 45000,
+  "svgNodes": 14,
+  "images": 1
+ },
+ "walkCap15": {
+  "heapDelta": 4046440,
+  "canvases": 18,
+  "canvasPixels": 8835345,
+  "svgNodes": 1472,
+  "audio": 3,
+  "loadedSubjects": [
+   "overview",
+   "em",
+   "spectral",
+   "swell",
+   "sound",
+   "calls",
+   "seismic",
+   "infrasound",
+   "schumann",
+   "magnetic",
+   "ionosphere",
+   "solar",
+   "radioastro",
+   "gw",
+   "radio"
+  ],
+  "evictions": 0
+ },
+ "walkCap3": {
+  "heapDelta": 3288352,
+  "canvases": 2,
+  "canvasPixels": 643804,
+  "svgNodes": 342,
+  "audio": 0,
+  "loadedSubjects": [
+   "radioastro",
+   "gw",
+   "radio"
+  ],
+  "evictions": 12
+ },
+ "walkCap1": {
+  "heapDelta": 3285164,
+  "canvases": 0,
+  "canvasPixels": -45000,
+  "svgNodes": 279,
+  "audio": 0,
+  "loadedSubjects": [
+   "radio"
+  ],
+  "evictions": 14
+ },
+ "files": {
+  "signals-tiles.js": 30928,
+  "signals-tiles.css": 8195,
+  "signals.html": 148861,
+  "signals.js": 23683,
+  "signals-animals.js": 55290,
+  "signals-bandplan.js": 20321,
+  "signals-gw.js": 32843,
+  "signals-infrasound.js": 17931,
+  "signals-iono.js": 6468,
+  "signals-landsat.js": 26489,
+  "signals-magnetic.js": 13914,
+  "signals-overview.js": 13432,
+  "signals-radio.js": 13537,
+  "signals-radioastro.js": 17283,
+  "signals-s1pair.js": 15936,
+  "signals-s2pair.js": 15998,
+  "signals-schumann-longterm.js": 13995,
+  "signals-schumann.js": 14117,
+  "signals-seismic-compare.js": 17872,
+  "signals-seismic-modes.js": 15879,
+  "signals-seismic.js": 52309,
+  "signals-solar.js": 25270,
+  "signals-sound.js": 29790,
+  "signals-soundscape.js": 15343,
+  "signals-spectral-oli.js": 8989,
+  "signals-spectral.js": 18760,
+  "signals-swelldir.js": 15696
+ },
+ "codeIdentity": {
+  "head": "7cbd0fb0c4ba1eafdca90adc4fb7c5bb054187a5",
+  "worktreeClean": true,
+  "signals-tiles.js": "f50ff2cc83100d35985209105e5dce47cb9397f3fb7d72fbb734b4b282e2d7f2",
+  "signals-tiles.css": "32e01b3e4e1977e5ada648f0b3cf0a09aa1b41f1bdfdb19888db9f088724c39f",
+  "signals.html": "ceaa373b9974379eac1e9558da2cd1575cf6f7855462c1ae24ef33f2b3c5f845",
+  "signals.js": "f48701c3758b0422a950b317d3cdd405549a10c2e3e3b977b4f23f4a55c47000",
+  "signals-animals.js": "88432594dff8b11abe5b59d1b14b05825fbe107bc6632ab50d11d924c2b654eb",
+  "signals-bandplan.js": "684babd8e2e62a989ee9fc38d7af811c55b78a2d8354aafa4e9ef9e773f0cc24",
+  "signals-gw.js": "e8071df022f14b9c7388dcec7c9d11fde05731a0d04552b53dd5195383b4ce6d",
+  "signals-infrasound.js": "4c9611966ff4fe6cee24c9d76dde963123c81eaec32edcd7d93f77e970f15ecf",
+  "signals-iono.js": "899f5fa09f5f7a0c3bcdfcb0e403a75bdecad9af266bd2f3d283be3a3513a8ea",
+  "signals-landsat.js": "156ad459da1cab1fa81f2a51549707a932eeb3ae5f1a1a25c3a99bf44726520a",
+  "signals-magnetic.js": "c8a024a6265ba48997fa153301c804ca2150f2d1aa99dbab90223806b13d2ec3",
+  "signals-overview.js": "eb07dee95a48ff26ef466e853ee671fda3e918edfbc52861394d9c7dd51582a5",
+  "signals-radio.js": "a75e66959109da8a814e7acc6f448db1e98fae0cb5acf1e18322c9c895dcd178",
+  "signals-radioastro.js": "f1a789a7b9d40fcce118c52b50fd52b0bb4bee61d32204221162b52cc7e1d7cf",
+  "signals-s1pair.js": "c94dbee89b6e46c9c2c56d9b2d13590bc169cb68dbc3004c2c1634b3eb1224b1",
+  "signals-s2pair.js": "a1a03c407fc830df3e5af6462c9a87d9ecfb835008abb7be6d9d7c9980fc120d",
+  "signals-schumann-longterm.js": "fa4ffbdea667f50fa640776469dbbf9cc704f9c5812107034b08f5f6a158d1c5",
+  "signals-schumann.js": "32da908444f6b95a5e2b4e3cf3a6e87f2b7de2781e638a794856b8b004edd3d8",
+  "signals-seismic-compare.js": "d2e0267344352160b8498759e3b834d4b7a9b277c028a5a62f5a28cdc2f8178b",
+  "signals-seismic-modes.js": "8434cf825be8894309bcc0aa5e128c37e01c36f703fb9a3eaf32b1b4abc82155",
+  "signals-seismic.js": "353083fc8020f4da830eeea0a3b6b31733cbd38b871d9a1a29e813b4d43b3086",
+  "signals-solar.js": "b59441d16bdb8cffa2670a0e72f5cf61d9501c60c88059c5ec6ea4f594abe236",
+  "signals-sound.js": "3bf4baa539e41489f15cbf2a64971d4061959e8104c5db69c5edfe76e8cd1f36",
+  "signals-soundscape.js": "42b7df15b38bb55d92270c08f0e700cff55dd03a7b608ec3afe8c877ba84c81a",
+  "signals-spectral-oli.js": "46a30534b0db9da5eae63c422026824356ffac535352fb26fbd70b2a85ec07b7",
+  "signals-spectral.js": "dec53c0f8b7e194490ae5f2004b5f7635c0fe0e0e2147cf345d9b0a7ea7751a2",
+  "signals-swelldir.js": "f1355455aada08c95af881b9cdfd122c0a1f719630aa2b99644bb042d687ce98"
+ }
+}

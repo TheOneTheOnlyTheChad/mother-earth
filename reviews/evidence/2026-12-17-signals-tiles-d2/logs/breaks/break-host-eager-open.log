@@ -1,0 +1,11 @@
+A. unflagged page
+B. host start
+C. selection
+  FAIL C3 em: no subject data or module request on selection: signals-landsat.js?v=202612171500 assets/signals/landsat/aerosol-high-60m.png assets/signals/landsat/reasons-60m.png assets/signals/landsat/natural-60m.webp assets/signals/landsat/places.json
+  EXCEPTION Error: BREAK detected: C3 em: no subject data or module request on selection: signals-landsat.js?v=202612171500 assets/signals/landsat/aerosol-high-60m.png assets/signals/landsat/reasons-60m.png assets/signals/landsat/natural-60m.webp assets/signals/landsat/places.json
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:68:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:148:9
+
+30 passed, 2 failed (BREAK=host-eager-open)
+ - C3 em: no subject data or module request on selection: signals-landsat.js?v=202612171500 assets/signals/landsat/aerosol-high-60m.png assets/signals/landsat/reasons-60m.png assets/signals/landsat/natural-60m.webp assets/signals/landsat/places.json
+ - exception: BREAK detected: C3 em: no subject data or module request on selection: signals-landsat.js?v=202612171500 assets/signals/landsat/aerosol-high-60m.png assets/signals/landsat/reasons-60m.png assets/signals/landsat/natural-60m.webp assets/signals/landsat/places.json

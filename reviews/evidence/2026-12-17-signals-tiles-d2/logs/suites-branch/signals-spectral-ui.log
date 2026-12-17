@@ -1,0 +1,3 @@
+FAIL 1g module within 18,500 B target 18760
+measured: module 18760 data 26115 first open 44875
+signals-spectral-ui: 86 passed, 1 failed

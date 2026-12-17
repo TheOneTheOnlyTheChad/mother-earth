@@ -1,0 +1,69 @@
+A. unflagged page
+B. host start
+C. selection
+  FAIL C3 em: no subject data or module request on selection: signals-landsat.js?v=202612170900 assets/signals/landsat/aerosol-high-60m.png assets/signals/landsat/reasons-60m.png assets/signals/landsat/natural-60m.webp assets/signals/landsat/places.json
+  FAIL C5 em: status "Not loaded" (got "Ready")
+  FAIL C3 sound: no subject data or module request on selection: signals-sound.js?v=202612170900 assets/signals/sound/nrs11-20201115T120600Z-60s-R1.flac assets/signals/sound/nrs11-20201115T120600Z-60s-grid-R1.png
+  FAIL C4 sound: no audio on selection
+  FAIL C5 sound: status "Not loaded" (got "Loading…")
+  FAIL C3 gw: no subject data or module request on selection: signals-gw.js?v=202612170900 assets/signals/gw/gw150914-grid-H1.png assets/signals/gw/gw150914-grid-L1.png assets/signals/gw/gw150914-R1.json
+  FAIL C5 gw: status "Not loaded" (got "Ready")
+D. keyboard
+  FAIL D7 1440px: next Tab is the subject's first control (got BUTTON)
+  FAIL D7 390px: next Tab is the subject's first control (got BUTTON)
+E. phone welcome
+F. lifecycle
+  EXCEPTION page.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#em-open')[22m
+[2m    - locator resolved to <button disabled id="em-open" type="button">Show the band comparison (four files, about 254 K…</button>[22m
+[2m  - attempting click action[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is not stable[22m
+[2m  - retrying click action[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is not visible[22m
+[2m  - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    58 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not visible[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:155:45
+
+72 passed, 10 failed (BREAK=host-eager-open)
+ - C3 em: no subject data or module request on selection: signals-landsat.js?v=202612170900 assets/signals/landsat/aerosol-high-60m.png assets/signals/landsat/reasons-60m.png assets/signals/landsat/natural-60m.webp assets/signals/landsat/places.json
+ - C5 em: status "Not loaded" (got "Ready")
+ - C3 sound: no subject data or module request on selection: signals-sound.js?v=202612170900 assets/signals/sound/nrs11-20201115T120600Z-60s-R1.flac assets/signals/sound/nrs11-20201115T120600Z-60s-grid-R1.png
+ - C4 sound: no audio on selection
+ - C5 sound: status "Not loaded" (got "Loading…")
+ - C3 gw: no subject data or module request on selection: signals-gw.js?v=202612170900 assets/signals/gw/gw150914-grid-H1.png assets/signals/gw/gw150914-grid-L1.png assets/signals/gw/gw150914-R1.json
+ - C5 gw: status "Not loaded" (got "Ready")
+ - D7 1440px: next Tab is the subject's first control (got BUTTON)
+ - D7 390px: next Tab is the subject's first control (got BUTTON)
+ - exception: page.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#em-open')[22m
+[2m    - locator resolved to <button disabled id="em-open" type="button">Show the band comparison (four files, about 254 K…</button>[22m
+[2m  - attempting click action[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is not stable[22m
+[2m  - retrying click action[22m
+[2m    - waiting for element to be visible, enabled and stable[22m
+[2m    - element is not visible[22m
+[2m  - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    58 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not visible[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+

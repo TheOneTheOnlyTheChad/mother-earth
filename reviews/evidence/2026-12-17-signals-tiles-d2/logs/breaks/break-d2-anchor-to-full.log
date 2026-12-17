@@ -1,0 +1,20 @@
+A. unflagged page
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+  EXCEPTION page.evaluate: ReferenceError: __sgTiles is not defined
+    at eval (eval at evaluate (:311:30), <anonymous>:2:71)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:328:27
+
+126 passed, 1 failed (BREAK=d2-anchor-to-full)
+ - exception: page.evaluate: ReferenceError: __sgTiles is not defined
+    at eval (eval at evaluate (:311:30), <anonymous>:2:71)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)

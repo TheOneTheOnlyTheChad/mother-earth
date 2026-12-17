@@ -1,0 +1,28 @@
+A. unflagged page
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+  FAIL F14 leaving pauses the recording and keeps its position [{"paused":false,"t":1.57}]
+  FAIL F15 nothing playing after the switch
+  FAIL F16 return: still paused at the same position (no auto resume) [{"paused":false,"t":3.12}]
+  FAIL F17 status "Paused at m:ss" (got "Playing")
+  FAIL F21 leaving gw pauses its clip; nothing playing
+  FAIL F22 returning to gw resumes nothing; no overlap
+F'. whole day
+G. eviction
+  FAIL G3 return: "Released" with a working Open
+H. routing
+I. fail-safes
+K. layout
+J. partial start failure
+
+272 passed, 7 failed (BREAK=host-resume-plays)
+ - F14 leaving pauses the recording and keeps its position [{"paused":false,"t":1.57}]
+ - F15 nothing playing after the switch
+ - F16 return: still paused at the same position (no auto resume) [{"paused":false,"t":3.12}]
+ - F17 status "Paused at m:ss" (got "Playing")
+ - F21 leaving gw pauses its clip; nothing playing
+ - F22 returning to gw resumes nothing; no overlap
+ - G3 return: "Released" with a working Open

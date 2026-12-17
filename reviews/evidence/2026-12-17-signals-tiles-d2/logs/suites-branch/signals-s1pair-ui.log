@@ -1,0 +1,12 @@
+FAIL 0b loader integrity matches signals-s1pair.js 
+FAIL 0c module ≤ 15,000 B 15936
+FAIL 0e signals.html growth against 3b0b531 > 0 and ≤ 2,500 B 12776
+FAIL 0f sources.html growth against 3b0b531 > 0 and ≤ 2,500 B 5393
+measured: signals.html +12776 B, sources.html +5393 B, module 15936 B
+FAIL 0g signals.html outside the radar panel and its loader equals 3b0b531 
+FAIL 0h sources.html outside the new #signals-em-s1 paragraph equals 3b0b531 
+FAIL 0i signals-landsat.js, signals-s2pair.js, §1 and Sentinel-2C data unchanged 
+measured: first use 253115 B in 4 requests (module 15936, vv-60m.webp 234252, reasons-vv-60m.png 1762, places.json 1165)
+measured: VH selection 255000 B in 2 requests (vh-60m.webp 253062, reasons-vh-60m.png 1938)
+measured: same-page reopen 237179 B in 3 requests (places.json, vv-60m.webp, reasons-vv-60m.png)
+signals-s1pair-ui: 52 passed, 7 failed

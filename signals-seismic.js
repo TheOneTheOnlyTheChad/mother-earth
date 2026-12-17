@@ -527,13 +527,15 @@ function play() {
 }
 function stop() { const a = cur(); if (!a) return; a.pause(); stopLoop(); a.currentTime = 0; drawCursor(); $('ss-pmsg').textContent = 'Stopped.'; }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) return; for (const a of [S.el, S.elx]) if (a && !a.paused) { a.pause(); if ($('ss-pmsg')) $('ss-pmsg').textContent = 'Paused because the page was hidden. Press Play to continue.'; } });
-addEventListener('pagehide', () => {   // leave nothing that looks ready: release everything, offer a working Open again
+// tiles host (D-2): the same release, with the host's message; pagehide unchanged
+const rel = m => {   // leave nothing that looks ready: release everything, offer a working Open again
   if (S.state === 'idle') return;
   retire(); clearView(); S.state = 'idle'; S.why = '';
   btn.hidden = false; btn.disabled = false; btn.textContent = 'Show the earthquake recording again';
-  status.textContent = 'Released when you left the page. Nothing is loaded or playing; open it again to reload.';
-});
-let rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || !S.codes) return; rz = requestAnimationFrame(() => { rz = 0; if (S.codes) { try { drawAll(); } catch (e) { fail(S.gen, 'the observation could not be shown'); } } }); }).observe(view);
+  status.textContent = m || 'Released when you left the page. Nothing is loaded or playing; open it again to reload.';
+};
+addEventListener('pagehide', () => rel());
+let rz = 0; if (window.ResizeObserver) new ResizeObserver(() => { if (rz || !S.codes) return; rz = requestAnimationFrame(() => { rz = 0; if (S.codes && view.clientWidth) { try { drawAll(); } catch (e) { fail(S.gen, 'the observation could not be shown'); } } }); }).observe(view);
 
-window.__sgSeismic = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); } });
+window.__sgSeismic = Object.freeze({ open: t0 => { open(typeof t0 === 'number' ? t0 : performance.now()); }, pause: () => { if (S.state === 'loading') rel('Stopped when you left this subject. Nothing was loaded; open it again to load.'); for (const a of [S.el, S.elx]) if (a && !a.paused) { a.pause(); if ($('ss-pmsg')) $('ss-pmsg').textContent = 'Paused because you left this subject. Press Play to continue.'; } }, resume() {}, release: m => rel(m) });
 })();

@@ -1,0 +1,355 @@
+{
+ "note": "Static map of the released SIGNALS sections in the D-2 preview (branch signals-tiles-d2). Each section moves unchanged into the viewer under its subject; only its leading explanatory paragraphs move into \"About this signal\" when it has a stage. Lifecycle: each view is reached through the module export or released close named in signals-tiles.js HOSTED; code loads through the loader cancel hooks listed.",
+ "subjects": [
+  "calls",
+  "em",
+  "gw",
+  "infrasound",
+  "ionosphere",
+  "magnetic",
+  "overview",
+  "radio",
+  "radioastro",
+  "schumann",
+  "seismic",
+  "solar",
+  "sound",
+  "spectral",
+  "swell"
+ ],
+ "loader_hooks": [
+  "bp",
+  "em",
+  "gw",
+  "io",
+  "mk",
+  "nm",
+  "ov",
+  "ra",
+  "s1",
+  "s2",
+  "sa",
+  "sc",
+  "sdd",
+  "sf",
+  "si",
+  "sl",
+  "sm",
+  "sound",
+  "sr",
+  "ss",
+  "swd",
+  "sx"
+ ],
+ "sections": [
+  {
+   "section": "overview",
+   "subject": "overview",
+   "heading": "ov-h",
+   "ids": 7,
+   "links_in": 42,
+   "controls": [
+    "ov-open"
+   ],
+   "tags": [],
+   "where": [],
+   "credit": [],
+   "released_bytes_equal_to_main": true
+  },
+  {
+   "section": "em",
+   "subject": "em",
+   "heading": "em-h",
+   "ids": 14,
+   "links_in": 0,
+   "controls": [
+    "em-open",
+    "s2-open",
+    "s1-open"
+   ],
+   "tags": [
+    "Observed Historical image, 25 November 2025, 08:35:58 UTC · One overpass · Not live"
+   ],
+   "where": [
+    "Where: the area shown is the ground, from Robben Island and the city to Cape Point and False Bay. The instruments were on Landsat 9, about 705 km up, passing over at 10:36 South African time."
+   ],
+   "credit": [
+    "Credit: Landsat 9 Collection 2 Level-2 image courtesy of the U.S. Geological Survey (dataset DOI 10.5066/P9OGBGM6). Pictures, readouts and tables by Mother Eart"
+   ],
+   "released_bytes_equal_to_main": false
+  },
+  {
+   "section": "spectral",
+   "subject": "spectral",
+   "heading": "sf-h",
+   "ids": 13,
+   "links_in": 0,
+   "controls": [
+    "sf-open"
+   ],
+   "tags": [
+    "Reference Laboratory measurements · USGS Spectral Library Version 7 (2017) · Not live, not a place"
+   ],
+   "where": [],
+   "credit": [
+    "Credit: U.S. Geological Survey, USGS Spectral Library Version 7 Data (Kokaly and others, 2017; doi:10.5066/F7RR1WDJ), public domain; Landsat 8 OLI band values a"
+   ],
+   "released_bytes_equal_to_main": true
+  },
+  {
+   "section": "swell",
+   "subject": "swell",
+   "heading": "sw-h",
+   "ids": 27,
+   "links_in": 0,
+   "controls": [
+    "sw-open",
+    "swd-open"
+   ],
+   "tags": [
+    "Observed Historical replay, 18–25 October 2026 (UTC) · Not current conditions · One buoy, not a forecast"
+   ],
+   "where": [
+    "Where: NOAA buoy 41025, Diamond Shoals, off Cape Hatteras, North Carolina (station reference 35.026 N 75.380 W, water depth 61 m). Platform: NDBC 3-metre foam buoy (SCOOP payload). Position is the station’s reference position today, not a measured position for each half-hour."
+   ],
+   "credit": [
+    "Credit: NOAA NDBC. Display and calculations by Mother Earth. Public domain data (NWS); no endorsement by NOAA is implied. Sources &amp; Details"
+   ],
+   "released_bytes_equal_to_main": true
+  },
+  {
+   "section": "sound",
+   "subject": "sound",
+   "heading": "sd-h",
+   "ids": 17,
+   "links_in": 0,
+   "controls": [
+    "sd-v1",
+    "sd-v2",
+    "sd-open",
+    "sdd-retry"
+   ],
+   "tags": [
+    "Observed Historical recording, 15 November 2020 (nominal UTC) · 60 seconds · Not live"
+   ],
+   "where": [
+    "Where: NOAA Ocean Noise Reference Station NRS11, Cordell Bank, off California; hydrophone at a nominal 500 m depth (sea floor 550 m), about 37.88 N 123.44 W. This is the recorder, not the source of any sound."
+   ],
+   "credit": [
+    "Credit: NOAA NCEI, NRS (doi:10.7289/V5M32T0D); day view: NRS Hybrid Millidecade Spectra (doi:10.25921/tr4q-xa94). Spectrogram and excerpt by Mother Earth; no NO"
+   ],
+   "released_bytes_equal_to_main": true
+  },
+  {
+   "section": "calls",
+   "subject": "calls",
+   "heading": "sa-h",
+   "ids": 5,
+   "links_in": 0,
+   "controls": [],
+   "tags": [
+    "Observed Four historical recordings, 2018–2020 (nominal UTC) · NOAA’s example clips · Not live"
+   ],
+   "where": [],
+   "credit": [
+    "Credit: NOAA Office of National Marine Sanctuaries and U.S. Navy, SanctSound (doi:10.25921/saca-sp25), via NOAA NCEI. Spectrograms and derivatives by Mother Ear"
+   ],
+   "released_bytes_equal_to_main": true
+  },
+  {
+   "section": "seismic",
+   "subject": "seismic",
+   "heading": "ss-h",
+   "ids": 17,
+   "links_in": 1,
+   "controls": [
+    "ss-open",
+    "sc-open",
+    "nm-open"
+   ],
+   "tags": [
+    "Observed Historical recording, 6 February 2023, 01:15–02:15 UTC · One station · Not live"
+   ],
+   "where": [
+    "Where: Global Seismograph Network station SUR, Sutherland, Northern Cape (vertical broadband seismometer, about 32.38 S 20.81 E). This is the sensor, not the earthquake."
+   ],
+   "credit": [
+    "Credit: EarthScope Consortium, Global Seismograph Network II (doi:10.7914/SN/II), via the NSF NGF data archive operated by EarthScope Consortium (NSF award 2435"
+   ],
+   "released_bytes_equal_to_main": true
+  },
+  {
+   "section": "infrasound",
+   "subject": "infrasound",
+   "heading": "si-h",
+   "ids": 11,
+   "links_in": 0,
+   "controls": [
+    "si-open"
+   ],
+   "tags": [
+    "Observed Historical detection summaries, 14–16 February 2013 · One station · 30-minute windows · Not live"
+   ],
+   "where": [
+    "Where: station IS26 at Freyung, Germany (48.85° N, 13.71° E as rounded by the provider; 1,110 m), an array of the International Monitoring System. The detections come from BGR’s array processing (PMCC) of its recordings; BGR is Germany’s National Data Centre."
+   ],
+   "credit": [
+    "Credit: infrasound detection summaries: Hupe, P., Ceranna, L., Le Pichon, A., Matoza, R. S., Mialle, P., Very low frequency data products of the International M"
+   ],
+   "released_bytes_equal_to_main": true
+  },
+  {
+   "section": "schumann",
+   "subject": "schumann",
+   "heading": "sr-h",
+   "ids": 24,
+   "links_in": 0,
+   "controls": [
+    "sr-v1",
+    "sr-v2",
+    "sr-open",
+    "sl-retry"
+   ],
+   "tags": [
+    "Observed Historical record, 10–20 February 2023 · One station · 30-minute values · Not live"
+   ],
+   "where": [
+    "Where: the Széchenyi István Geophysical Observatory at Nagycenk, Hungary (47.6° N, 16.7° E), which records the vertical electric field (Ez) with a ball antenna, sampled 100 times a second. The frequencies below are what that one station measured; they are not a global map."
+   ],
+   "credit": [
+    "Credit: Schumann-resonance peak frequencies measured at the Széchenyi István (Nagycenk) Geophysical Observatory, HUN-REN Institute of Earth Physics and Space Sc"
+   ],
+   "released_bytes_equal_to_main": true
+  },
+  {
+   "section": "magnetic",
+   "subject": "magnetic",
+   "heading": "sm-h",
+   "ids": 11,
+   "links_in": 2,
+   "controls": [
+    "sm-open"
+   ],
+   "tags": [
+    "Observed Historical record, 10–12 May 2024 · One station · One-minute values · Not live"
+   ],
+   "where": [
+    "Where: the Hermanus Magnetic Observatory, South Africa (34.425° S, 19.225° E, 26 m, as reported in the provider’s file), about 100 km south-east of Cape Town, run by the South African National Space Agency (SANSA) Space Science and a member of INTERMAGNET, the worldwide network of magnetic observatories."
+   ],
+   "credit": [
+    "Credit: the results presented rely on the data collected at Hermanus. We thank the South African National Space Agency (SANSA) Space Science for supporting its "
+   ],
+   "released_bytes_equal_to_main": true
+  },
+  {
+   "section": "glotec",
+   "subject": "ionosphere",
+   "heading": "gt-h",
+   "ids": 2,
+   "links_in": 0,
+   "controls": [],
+   "tags": [
+    "Modelled One dated model frame, 15 December 2026, 12:05 UTC (14:05 SAST) · Whole globe · Not live"
+   ],
+   "where": [],
+   "credit": [],
+   "released_bytes_equal_to_main": true
+  },
+  {
+   "section": "ionosphere",
+   "subject": "ionosphere",
+   "heading": "io-h",
+   "ids": 15,
+   "links_in": 0,
+   "controls": [
+    "io-open"
+   ],
+   "tags": [
+    "Observed Historical record, 2 May 2024, 10:25 UT (12:25 SAST) · One station · One sounding · Not live"
+   ],
+   "where": [
+    "Where: the ionosonde at Grahamstown/Makhanda, station GR13L (33.3° S, 26.5° E), a Digisonde DPS-4D operated by the South African National Space Agency (SANSA). The echoes come from the ionosphere above the station."
+   ],
+   "credit": [],
+   "released_bytes_equal_to_main": true
+  },
+  {
+   "section": "solar",
+   "subject": "solar",
+   "heading": "sx-h",
+   "ids": 6,
+   "links_in": 0,
+   "controls": [
+    "sx-open"
+   ],
+   "tags": [
+    "Observed Historical replay, 11 November 2025, 08:00–12:00 UTC · One spacecraft · Not live"
+   ],
+   "where": [
+    "Where: the X-Ray Sensor on GOES-18, in geostationary orbit about 35,800 km above the equator (NOAA’s spacecraft named in every value). This is the instrument, not the flare, which was on the Sun near the centre of its disc."
+   ],
+   "credit": [
+    "Credit: NOAA NCEI, GOES-R XRS Level 2 science-quality 1-minute averages and flare summary, data version 2-2-2 (GOES-18). Display, readouts and tables by Mother "
+   ],
+   "released_bytes_equal_to_main": true
+  },
+  {
+   "section": "radio",
+   "subject": "radio",
+   "heading": "ra-h",
+   "ids": 15,
+   "links_in": 0,
+   "controls": [
+    "ra-open",
+    "bp-open"
+   ],
+   "tags": [
+    "Reference No receiver measurements · Illustrative diagrams"
+   ],
+   "where": [],
+   "credit": [],
+   "released_bytes_equal_to_main": true
+  },
+  {
+   "section": "radioastro",
+   "subject": "radioastro",
+   "heading": "mk-h",
+   "ids": 9,
+   "links_in": 0,
+   "controls": [
+    "mk-open"
+   ],
+   "tags": [
+    "Observed Historical image from observations in May–July 2018 · One field, 0.5° across · Not live"
+   ],
+   "where": [
+    "Where: a field on the sky, centred at RA 17h45m56s, Dec −28°55′11″ (FK5 J2000), Galactic l 0.05°, b −0.05°, about 26,000 light-years (8.2 kpc) away. The Karoo is where the telescope is, not the source; no map marker."
+   ],
+   "credit": [
+    "Credit: Heywood et al. (2022), The 1.28 GHz MeerKAT Galactic Center Mosaic, 1.0, SARAO, doi:10.48479/fyst-hj47; Heywood et al. 2022, The Astrophysical Journal 9"
+   ],
+   "released_bytes_equal_to_main": true
+  },
+  {
+   "section": "gw",
+   "subject": "gw",
+   "heading": "gw-h",
+   "ids": 9,
+   "links_in": 0,
+   "controls": [
+    "gw-open"
+   ],
+   "tags": [
+    "Observed Historical replay, 14 September 2015, 09:50:45.4 UTC · Two detectors · Released data · Not live"
+   ],
+   "where": [
+    "Where: the detectors, LIGO Hanford (H1, Washington) and LIGO Livingston (L1, Louisiana). These are where the measurements were made, not where the source is. The source was about 1.3 billion light-years away, and with only two detectors its direction is known only as a long arc of sky (see below); there is no map marker for it."
+   ],
+   "credit": [
+    "Credit: this research has made use of data or software obtained from the Gravitational Wave Open Science Center (gwosc.org), a service of the LIGO Scientific Co"
+   ],
+   "released_bytes_equal_to_main": false
+  }
+ ],
+ "catalogue": "sg-cat stays hidden in the preview (the tiles replace it) and is intact on the released page via \"All sections, one page\"."
+}

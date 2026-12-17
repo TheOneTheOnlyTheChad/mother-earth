@@ -1,0 +1,20 @@
+A. unflagged page
+B. host start
+C. selection
+D. keyboard
+E. phone welcome
+F. lifecycle
+F'. whole day
+G. eviction
+H. routing
+I. fail-safes
+K. layout
+D2. all subjects
+  FAIL D2k cap=1: magnetic released when infrasound loaded (ready)
+  EXCEPTION Error: BREAK detected: D2k cap=1: magnetic released when infrasound loaded (ready)
+    at ok (/home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:68:114)
+    at /home/claude/mother-earth/phase1/signals-tiles-proof.test.cjs:542:11
+
+396 passed, 2 failed (BREAK=d2-release-noop)
+ - D2k cap=1: magnetic released when infrasound loaded (ready)
+ - exception: BREAK detected: D2k cap=1: magnetic released when infrasound loaded (ready)

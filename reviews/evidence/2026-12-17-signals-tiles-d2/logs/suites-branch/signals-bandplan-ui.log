@@ -1,0 +1,7 @@
+FAIL 0b module within 20000 B (Chad's cap, 11 Dec) 20321
+FAIL 0c first Open (module only) within 20000 B (Chad's cap, 11 Dec) 20321
+information: this tree's signals.html growth over c1d4fae 23193 B
+information: this tree's sources.html growth over c1d4fae 17840 B
+FAIL 0g released radio module bytes (as served) unchanged against the base 
+measured: module 20321 B; signals.html growth 23193 B; sources.html growth 17840 B (against c1d4fae)
+signals-bandplan-ui: 77 passed, 3 failed
