@@ -1,0 +1,672 @@
+{
+ "versions": {
+  "main": {
+   "sunglobe.js": "202612301800",
+   "wisprstill.js": "202612302200",
+   "parkerdata.js": "202612302101"
+  },
+  "preview": {
+   "sunglobe.js": "202612301800",
+   "wisprstill.js": "202612302200",
+   "parkerdata.js": "202612302101"
+  },
+  "rc": {
+   "sunglobe.js": "202612181930",
+   "wisprstill.js": "202612181930",
+   "parkerdata.js": "202612181930"
+  }
+ },
+ "scenarios": {
+  "A fresh RC": {
+   "tree": "rc",
+   "desc": "new context, RC tree, no prior cache",
+   "state": {
+    "viewer": true,
+    "stOn": true,
+    "drawnApi": true,
+    "wisprApi": true,
+    "map": "reference",
+    "globeLine": "On the globe now: the reference picture.",
+    "stillLine": null,
+    "refBadge": "on the globe",
+    "show": true,
+    "wisprReady": null,
+    "defer": true,
+    "order": [
+     "sun-globe",
+     "craft-view",
+     "wispr-still",
+     "parker-data",
+     "craft-missions",
+     "craft-sources"
+    ]
+   },
+   "served": [
+    "/sun.html",
+    "/style.css?v=202612311200",
+    "/sunref.css?v=202612302200",
+    "/craft.js?v=202612031000",
+    "/sunref.js?v=202612301800",
+    "/sunglobe.js?v=202612181930",
+    "/parkerdata.js?v=202612181930",
+    "/wisprstill.js?v=202612181930",
+    "/sun-tiles.css?v=202612181900",
+    "/sun-tiles.js?v=202612181900"
+   ],
+   "checks": [
+    {
+     "name": "sunglobe.js: the rc URL (?v=202612181930) fetched from the site",
+     "ok": true,
+     "detail": [
+      "/sunglobe.js?v=202612181930"
+     ]
+    },
+    {
+     "name": "wisprstill.js: the rc URL (?v=202612181930) fetched from the site",
+     "ok": true,
+     "detail": [
+      "/wisprstill.js?v=202612181930"
+     ]
+    },
+    {
+     "name": "parkerdata.js: the rc URL (?v=202612181930) fetched from the site",
+     "ok": true,
+     "detail": [
+      "/parkerdata.js?v=202612181930"
+     ]
+    },
+    {
+     "name": "no request for any of main's three module URLs",
+     "ok": true,
+     "detail": [
+      "/sunglobe.js?v=202612181930",
+      "/parkerdata.js?v=202612181930",
+      "/wisprstill.js?v=202612181930"
+     ]
+    },
+    {
+     "name": "viewer running with the new APIs (SunGlobe.drawn, WisprStill.load)",
+     "ok": true,
+     "detail": {
+      "viewer": true,
+      "stOn": true,
+      "drawnApi": true,
+      "wisprApi": true,
+      "map": "reference",
+      "globeLine": "On the globe now: the reference picture.",
+      "stillLine": null,
+      "refBadge": "on the globe",
+      "show": true,
+      "wisprReady": null,
+      "defer": true,
+      "order": [
+       "sun-globe",
+       "craft-view",
+       "wispr-still",
+       "parker-data",
+       "craft-missions",
+       "craft-sources"
+      ]
+     }
+    },
+    {
+     "name": "globe committed Reference and the scene line says so (not \"starting\")",
+     "ok": true,
+     "detail": "On the globe now: the reference picture."
+    },
+    {
+     "name": "Reference badge filled from committed state",
+     "ok": true,
+     "detail": "on the globe"
+    },
+    {
+     "name": "WISPR tile selected: not loaded, the host says \"not loaded\", an explicit Show offered, nothing requested",
+     "ok": true,
+     "detail": [
+      true,
+      null,
+      "The still now: not loaded."
+     ]
+    },
+    {
+     "name": "Show loads the still and the host says \"shown\"",
+     "ok": true,
+     "detail": [
+      "1",
+      "The still now: shown."
+     ]
+    }
+   ]
+  },
+  "B old cache, reload, RC": {
+   "tree": "rc",
+   "desc": "main primed (modules at main URLs cached), site switched to RC, page reloaded",
+   "state": {
+    "viewer": true,
+    "stOn": true,
+    "drawnApi": true,
+    "wisprApi": true,
+    "map": "reference",
+    "globeLine": "On the globe now: the reference picture.",
+    "stillLine": null,
+    "refBadge": "on the globe",
+    "show": true,
+    "wisprReady": null,
+    "defer": true,
+    "order": [
+     "sun-globe",
+     "craft-view",
+     "wispr-still",
+     "parker-data",
+     "craft-missions",
+     "craft-sources"
+    ]
+   },
+   "served": [
+    "/sun.html",
+    "/sunglobe.js?v=202612181930",
+    "/parkerdata.js?v=202612181930",
+    "/wisprstill.js?v=202612181930",
+    "/sun-tiles.css?v=202612181900",
+    "/sun-tiles.js?v=202612181900"
+   ],
+   "checks": [
+    {
+     "name": "the page itself was revalidated (new sun.html served)",
+     "ok": true,
+     "detail": [
+      "/sun.html",
+      "/sunglobe.js?v=202612181930",
+      "/parkerdata.js?v=202612181930"
+     ]
+    },
+    {
+     "name": "sunglobe.js: the rc URL (?v=202612181930) fetched from the site",
+     "ok": true,
+     "detail": [
+      "/sunglobe.js?v=202612181930"
+     ]
+    },
+    {
+     "name": "wisprstill.js: the rc URL (?v=202612181930) fetched from the site",
+     "ok": true,
+     "detail": [
+      "/wisprstill.js?v=202612181930"
+     ]
+    },
+    {
+     "name": "parkerdata.js: the rc URL (?v=202612181930) fetched from the site",
+     "ok": true,
+     "detail": [
+      "/parkerdata.js?v=202612181930"
+     ]
+    },
+    {
+     "name": "no request for any of main's three module URLs",
+     "ok": true,
+     "detail": [
+      "/sunglobe.js?v=202612181930",
+      "/parkerdata.js?v=202612181930",
+      "/wisprstill.js?v=202612181930"
+     ]
+    },
+    {
+     "name": "viewer running with the new APIs (SunGlobe.drawn, WisprStill.load)",
+     "ok": true,
+     "detail": {
+      "viewer": true,
+      "stOn": true,
+      "drawnApi": true,
+      "wisprApi": true,
+      "map": "reference",
+      "globeLine": "On the globe now: the reference picture.",
+      "stillLine": null,
+      "refBadge": "on the globe",
+      "show": true,
+      "wisprReady": null,
+      "defer": true,
+      "order": [
+       "sun-globe",
+       "craft-view",
+       "wispr-still",
+       "parker-data",
+       "craft-missions",
+       "craft-sources"
+      ]
+     }
+    },
+    {
+     "name": "globe committed Reference and the scene line says so (not \"starting\")",
+     "ok": true,
+     "detail": "On the globe now: the reference picture."
+    },
+    {
+     "name": "Reference badge filled from committed state",
+     "ok": true,
+     "detail": "on the globe"
+    },
+    {
+     "name": "WISPR tile selected: not loaded, the host says \"not loaded\", an explicit Show offered, nothing requested",
+     "ok": true,
+     "detail": [
+      true,
+      null,
+      "The still now: not loaded."
+     ]
+    },
+    {
+     "name": "Show loads the still and the host says \"shown\"",
+     "ok": true,
+     "detail": [
+      "1",
+      "The still now: shown."
+     ]
+    }
+   ]
+  },
+  "C old cache, fresh navigation, RC": {
+   "tree": "rc",
+   "desc": "main primed, site switched to RC, navigation to a new page URL",
+   "state": {
+    "viewer": true,
+    "stOn": true,
+    "drawnApi": true,
+    "wisprApi": true,
+    "map": "reference",
+    "globeLine": "On the globe now: the reference picture.",
+    "stillLine": null,
+    "refBadge": "on the globe",
+    "show": true,
+    "wisprReady": null,
+    "defer": true,
+    "order": [
+     "sun-globe",
+     "craft-view",
+     "wispr-still",
+     "parker-data",
+     "craft-missions",
+     "craft-sources"
+    ]
+   },
+   "served": [
+    "/sun.html?t=2024-12-24T12:00:00Z",
+    "/sunglobe.js?v=202612181930",
+    "/parkerdata.js?v=202612181930",
+    "/wisprstill.js?v=202612181930",
+    "/sun-tiles.css?v=202612181900",
+    "/sun-tiles.js?v=202612181900"
+   ],
+   "checks": [
+    {
+     "name": "sunglobe.js: the rc URL (?v=202612181930) fetched from the site",
+     "ok": true,
+     "detail": [
+      "/sunglobe.js?v=202612181930"
+     ]
+    },
+    {
+     "name": "wisprstill.js: the rc URL (?v=202612181930) fetched from the site",
+     "ok": true,
+     "detail": [
+      "/wisprstill.js?v=202612181930"
+     ]
+    },
+    {
+     "name": "parkerdata.js: the rc URL (?v=202612181930) fetched from the site",
+     "ok": true,
+     "detail": [
+      "/parkerdata.js?v=202612181930"
+     ]
+    },
+    {
+     "name": "no request for any of main's three module URLs",
+     "ok": true,
+     "detail": [
+      "/sunglobe.js?v=202612181930",
+      "/parkerdata.js?v=202612181930",
+      "/wisprstill.js?v=202612181930"
+     ]
+    },
+    {
+     "name": "viewer running with the new APIs (SunGlobe.drawn, WisprStill.load)",
+     "ok": true,
+     "detail": {
+      "viewer": true,
+      "stOn": true,
+      "drawnApi": true,
+      "wisprApi": true,
+      "map": "reference",
+      "globeLine": "On the globe now: the reference picture.",
+      "stillLine": null,
+      "refBadge": "on the globe",
+      "show": true,
+      "wisprReady": null,
+      "defer": true,
+      "order": [
+       "sun-globe",
+       "craft-view",
+       "wispr-still",
+       "parker-data",
+       "craft-missions",
+       "craft-sources"
+      ]
+     }
+    },
+    {
+     "name": "globe committed Reference and the scene line says so (not \"starting\")",
+     "ok": true,
+     "detail": "On the globe now: the reference picture."
+    },
+    {
+     "name": "Reference badge filled from committed state",
+     "ok": true,
+     "detail": "on the globe"
+    },
+    {
+     "name": "WISPR tile selected: not loaded, the host says \"not loaded\", an explicit Show offered, nothing requested",
+     "ok": true,
+     "detail": [
+      true,
+      null,
+      "The still now: not loaded."
+     ]
+    },
+    {
+     "name": "Show loads the still and the host says \"shown\"",
+     "ok": true,
+     "detail": [
+      "1",
+      "The still now: shown."
+     ]
+    }
+   ]
+  },
+  "N negative control: old cache, reload, passed preview": {
+   "tree": "preview",
+   "desc": "as B, but the preview tree, whose sun.html keeps main's module URLs",
+   "state": {
+    "viewer": true,
+    "stOn": true,
+    "drawnApi": false,
+    "wisprApi": false,
+    "map": "reference",
+    "globeLine": "On the globe now: starting.",
+    "stillLine": null,
+    "refBadge": null,
+    "show": false,
+    "wisprReady": null,
+    "defer": true,
+    "order": [
+     "sun-globe",
+     "craft-view",
+     "wispr-still",
+     "parker-data",
+     "craft-missions",
+     "craft-sources"
+    ]
+   },
+   "served": [
+    "/sun.html",
+    "/sun-tiles.css?v=202612181900",
+    "/sun-tiles.js?v=202612181900"
+   ],
+   "checks": [
+    {
+     "name": "cached main modules reused (their URLs not fetched)",
+     "ok": true,
+     "detail": []
+    },
+    {
+     "name": "stale composition reproduced: viewer running without the new APIs, scene line \"starting\", no Show",
+     "ok": true,
+     "detail": {
+      "viewer": true,
+      "stOn": true,
+      "drawnApi": false,
+      "wisprApi": false,
+      "map": "reference",
+      "globeLine": "On the globe now: starting.",
+      "stillLine": null,
+      "refBadge": null,
+      "show": false,
+      "wisprReady": null,
+      "defer": true,
+      "order": [
+       "sun-globe",
+       "craft-view",
+       "wispr-still",
+       "parker-data",
+       "craft-missions",
+       "craft-sources"
+      ]
+     }
+    }
+   ]
+  },
+  "D fresh ?design=full on RC": {
+   "tree": "rc",
+   "desc": "new context, RC tree, real ?design=full navigation",
+   "state": {
+    "viewer": false,
+    "stOn": false,
+    "drawnApi": true,
+    "wisprApi": true,
+    "map": "reference",
+    "globeLine": null,
+    "stillLine": null,
+    "refBadge": null,
+    "show": false,
+    "wisprReady": null,
+    "defer": false,
+    "order": [
+     "sun-globe",
+     "craft-view",
+     "parker-data",
+     "wispr-still",
+     "craft-missions",
+     "craft-sources"
+    ]
+   },
+   "served": [
+    "/sun.html?design=full",
+    "/style.css?v=202612311200",
+    "/sunref.css?v=202612302200",
+    "/craft.js?v=202612031000",
+    "/sunref.js?v=202612301800",
+    "/sunglobe.js?v=202612181930",
+    "/parkerdata.js?v=202612181930",
+    "/wisprstill.js?v=202612181930"
+   ],
+   "checks": [
+    {
+     "name": "sunglobe.js: the rc URL fetched",
+     "ok": true,
+     "detail": [
+      "/sunglobe.js?v=202612181930"
+     ]
+    },
+    {
+     "name": "wisprstill.js: the rc URL fetched",
+     "ok": true,
+     "detail": [
+      "/wisprstill.js?v=202612181930"
+     ]
+    },
+    {
+     "name": "parkerdata.js: the rc URL fetched",
+     "ok": true,
+     "detail": [
+      "/parkerdata.js?v=202612181930"
+     ]
+    },
+    {
+     "name": "released page: no viewer, no host files requested",
+     "ok": true,
+     "detail": []
+    },
+    {
+     "name": "no deferral and no Show button (released WISPR behaviour)",
+     "ok": true,
+     "detail": [
+      false,
+      false
+     ]
+    },
+    {
+     "name": "globe committed Reference",
+     "ok": true,
+     "detail": "reference"
+    },
+    {
+     "name": "the still loads on scroll, as released",
+     "ok": true,
+     "detail": null
+    }
+   ]
+  },
+  "E old cache, ?design=full on RC": {
+   "tree": "rc",
+   "desc": "main primed, site switched to RC, real ?design=full navigation",
+   "state": {
+    "viewer": false,
+    "stOn": false,
+    "drawnApi": true,
+    "wisprApi": true,
+    "map": "reference",
+    "globeLine": null,
+    "stillLine": null,
+    "refBadge": null,
+    "show": false,
+    "wisprReady": null,
+    "defer": false,
+    "order": [
+     "sun-globe",
+     "craft-view",
+     "parker-data",
+     "wispr-still",
+     "craft-missions",
+     "craft-sources"
+    ]
+   },
+   "served": [
+    "/sun.html?design=full",
+    "/sunglobe.js?v=202612181930",
+    "/parkerdata.js?v=202612181930",
+    "/wisprstill.js?v=202612181930"
+   ],
+   "checks": [
+    {
+     "name": "sunglobe.js: the rc URL fetched",
+     "ok": true,
+     "detail": [
+      "/sunglobe.js?v=202612181930"
+     ]
+    },
+    {
+     "name": "wisprstill.js: the rc URL fetched",
+     "ok": true,
+     "detail": [
+      "/wisprstill.js?v=202612181930"
+     ]
+    },
+    {
+     "name": "parkerdata.js: the rc URL fetched",
+     "ok": true,
+     "detail": [
+      "/parkerdata.js?v=202612181930"
+     ]
+    },
+    {
+     "name": "released page: no viewer, no host files requested",
+     "ok": true,
+     "detail": []
+    },
+    {
+     "name": "no deferral and no Show button (released WISPR behaviour)",
+     "ok": true,
+     "detail": [
+      false,
+      false
+     ]
+    },
+    {
+     "name": "globe committed Reference",
+     "ok": true,
+     "detail": "reference"
+    },
+    {
+     "name": "the still loads on scroll, as released",
+     "ok": true,
+     "detail": null
+    }
+   ]
+  },
+  "F old page still cached": {
+   "tree": "rc",
+   "desc": "main primed, site switched to RC, same URL navigated within max-age: the browser reuses main's page and modules",
+   "state": {
+    "viewer": false,
+    "stOn": false,
+    "drawnApi": false,
+    "wisprApi": false,
+    "map": "reference",
+    "globeLine": null,
+    "stillLine": null,
+    "refBadge": null,
+    "show": false,
+    "wisprReady": null,
+    "defer": false,
+    "order": [
+     "sun-globe",
+     "craft-view",
+     "parker-data",
+     "wispr-still",
+     "craft-missions",
+     "craft-sources"
+    ]
+   },
+   "served": [],
+   "checks": [
+    {
+     "name": "nothing re-fetched: the visitor still has exact main, whole",
+     "ok": true,
+     "detail": []
+    },
+    {
+     "name": "coherent released page (no viewer, no new APIs mixed in)",
+     "ok": true,
+     "detail": {
+      "viewer": false,
+      "stOn": false,
+      "drawnApi": false,
+      "wisprApi": false,
+      "map": "reference",
+      "globeLine": null,
+      "stillLine": null,
+      "refBadge": null,
+      "show": false,
+      "wisprReady": null,
+      "defer": false,
+      "order": [
+       "sun-globe",
+       "craft-view",
+       "parker-data",
+       "wispr-still",
+       "craft-missions",
+       "craft-sources"
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "primed": [
+  "/sunglobe.js?v=202612301800",
+  "/parkerdata.js?v=202612302101",
+  "/wisprstill.js?v=202612302200"
+ ],
+ "total": {
+  "pass": 46,
+  "fail": 0
+ }
+}
