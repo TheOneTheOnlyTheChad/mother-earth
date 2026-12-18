@@ -1,0 +1,19 @@
+# git ls-remote --heads origin, 18 Dec 2026 11:14 SAST (after retiring the three Moon branches): 18 heads; main moves with records commits
+3760549f animals-prep
+3608a5c6 cape-town-public-proposal
+8012a0fb cape-town-station-rc
+94576229 earth-from-space-fixtures-rc
+e9242a4a earth-from-space-rc
+e8cd2dee main
+c20defa8 signals-c1-assessment
+b1201089 signals-c1-build
+45bc9f0a signals-c13-assessment
+4ede7af4 signals-c13-ui
+95115389 sun-isois-proto
+b0b73a45 unified-workspace-proposal
+8108fe39 uw-stage2a-proof
+739f456c uw-stage2b-moon
+6db20a99 uw-stage2c-animals
+38a7abeb uw-stage2d-earth
+b31991b2 uw-stage2d-earth-draft
+2b20b0ae widths-preview-rc

@@ -4,6 +4,15 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 18 Dec 2026
 
+## 18 Dec, 11:19 SAST (clock reading) — **Moon viewer CLOSED OUT** (GPT post-release PASS filed; branches retired after verified custody; Mac packets tidied; next: Sun)
+- **Chad (18 Dec):** "GPT’s post-release review is PASS. File his review and evidence unchanged, then complete Moon records, scoped cleanup, preserve-first Mac sync and handover. Preserve and verify recovery of unique assessment/preview history before retiring Moon branches. Keep served bytes and pins unchanged; preserve C1 and Unified Workspace protections and carry the texture finding, availability observations and existing limits. Return final main, branch inventory and measured cleanup results. Close Moon fully, then we’ll tackle the Sun layout assessment."
+- **GPT post-release PASS, no rollback**, filed unchanged (e8cd2dee: review 8337f98d, zip e99ef889). Availability carried as composed coverage (recovered 503s/timeouts on unchanged SIGNALS files, no cause asserted); run-2 rows stay labelled expected-derived.
+- **Branches:** `moon-tiles-rc` merged; `moon-layout-assessment` (5 commits) and `moon-tiles-preview` (4) not ancestors. Full-history bundle on the Mac, _preserved/2026-12-18-moon-branches/ (048298da…1041); recovery verified in fresh repos in the container and on the Mac (fsck clean, 2,529 commits, all Moon commits). A first bundle from a shallow clone failed that test and was replaced after `--unshallow`. Retired 11:14 in the GitHub branches page. **18 branches** remain; `uw-stage2b-moon`, the other UW branches and both C1 branches untouched.
+- **Mac _review/** (seven Moon packets, 28 files, 5,134,545 B): 5 Git-identical files deleted (130,392 B); 23 retained in _review/_retained-2026-12-18-moon-tiles/ (5,004,153 B, sha256-verified); 7 empty folders removed. UW stage2b-moon packets untouched. Downloads: nothing from this work.
+- **Records:** RC record §11; close-out reviews/2026-12-18-moon-tiles-closeout.md; handover reviews/2026-12-18-handover-moon-tiles-closeout.md; START-HERE §0/§2/§5/§6 (O17, §6.3c, §6.4); HANDOVER.md; PROJECT-INDEX; evidence reviews/evidence/2026-12-18-moon-tiles-closeout/.
+- **Served:** unchanged; 206-path pins c158d77f / 0ba4f2b2 in force. No hub, Worker or settings change.
+- **Next (Chad): Sun**, a bounded docs-only layout assessment on his go. **Raise only:** XRS recheck due now (C1 gate); organic soil around 25 Dec; ATAP after 15 Jan 2027.
+
 ## 18 Dec, 10:22 SAST (clock reading) — **Moon viewer RELEASED: merge ea84d311 live, 206/206** (HOLD for GPT post-release review)
 - **Chad (18 Dec):** "Approve: merge and release Moon viewer candidate 0f40780dcc0fff0b7a3a7bbd199ee4179e341dad from moon-tiles-rc, after filing GPT’s final PASS and evidence unchanged. Preserve the reviewed served bytes and pins, confirm Pages success, run the pinned 206-path live verification and focused smoke checks, and return the evidence for GPT’s post-release review before cleanup. No hub, Worker or settings changes."
 - GPT final RC PASS filed unchanged (b1d1f784, zip bb6a186d). No drift (main 44a5f9ea, RC 671d35c0).
