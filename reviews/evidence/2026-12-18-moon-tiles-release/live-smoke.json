@@ -1,0 +1,79 @@
+{
+ "site": "https://theonetheonlythechad.github.io/mother-earth/",
+ "browser": "built-in browser pane on the Mac, viewport 1440x900",
+ "results": [
+  {
+   "check": "S1 viewer on moon.html",
+   "when": "2026-12-18T08:19:56.769Z",
+   "host": true,
+   "started": true,
+   "S": "picture",
+   "tiles": 11,
+   "banner": false,
+   "globeReady": "1",
+   "title": "Picture",
+   "resources": [
+    "moon-tiles.css?v=202612311300",
+    "moon-tiles.js?v=202612311300"
+   ],
+   "pass": true
+  },
+  {
+   "check": "S2 map Show then scene-key Off (Temperature)",
+   "when": "2026-12-18T08:20:06.683Z",
+   "tileRequests": 0,
+   "before": "Not on the globe now.",
+   "shown": true,
+   "on": "On the globe now. Its key is under the globe.",
+   "sceneKey": [
+    "Temperature around local noon · Diviner 2009–2015About thisOff"
+   ],
+   "legendVisible": true,
+   "offWorked": true,
+   "focusAfterOff": "mt-sk-h",
+   "sceneKeyAfter": [
+    "The picture, evenly lit · NASA SVS mapAbout this"
+   ],
+   "temperatureFetches": 1,
+   "pass": true
+  },
+  {
+   "check": "S3 R3 full-page link round trip",
+   "start": "moon.html?t=2026-07-01T00:00:00Z&keep=1",
+   "x0_on_load": {
+    "t": "2026-07-01T00:00:00Z",
+    "link_t": "2026-07-01T00:00:00Z",
+    "keep": "1",
+    "design": "full"
+   },
+   "x1_LRO_tile_then_View_a_dated_example": {
+    "t": "2026-06-10T12:00:00Z",
+    "link_t": "2026-06-10T12:00:00Z",
+    "keep": "1",
+    "design": "full"
+   },
+   "x2_slider_two_real_ArrowRight_presses": {
+    "t": "2026-06-10T12:02:00Z",
+    "link_t": "2026-06-10T12:02:00Z",
+    "keep": "1",
+    "design": "full",
+    "href": "https://theonetheonlythechad.github.io/mother-earth/moon.html?t=2026-06-10T12%3A02%3A00Z&keep=1&design=full"
+   },
+   "followed": {
+    "when": "2026-12-18T08:20:49.087Z",
+    "url": "https://theonetheonlythechad.github.io/mother-earth/moon.html?t=2026-06-10T12%3A02%3A00Z&keep=1&design=full",
+    "host": false,
+    "moonTilesRequested": 0,
+    "craftKind": "example",
+    "craftT": "2026-06-10T12:02:00Z"
+   },
+   "method_note": "Script-dispatched ArrowRight keydown events did not move the native range input (no change at 12:00); the steps were then made with real key presses in the pane. The first two-key sequence was cut after one press by the page's own update, so a second single press was sent: two presses in total.",
+   "pass": true
+  },
+  {
+   "check": "S4 ?design=full shows the full page with no host",
+   "evidence": "the followed link in S3 is a ?design=full load: body has no mt-on, __mtTiles absent, no moon-tiles resource requested",
+   "pass": true
+  }
+ ]
+}

@@ -2,6 +2,17 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 18 Dec 2026
+
+## 18 Dec, 10:22 SAST (clock reading) — **Moon viewer RELEASED: merge ea84d311 live, 206/206** (HOLD for GPT post-release review)
+- **Chad (18 Dec):** "Approve: merge and release Moon viewer candidate 0f40780dcc0fff0b7a3a7bbd199ee4179e341dad from moon-tiles-rc, after filing GPT’s final PASS and evidence unchanged. Preserve the reviewed served bytes and pins, confirm Pages success, run the pinned 206-path live verification and focused smoke checks, and return the evidence for GPT’s post-release review before cleanup. No hub, Worker or settings changes."
+- GPT final RC PASS filed unchanged (b1d1f784, zip bb6a186d). No drift (main 44a5f9ea, RC 671d35c0).
+- Merge ea84d311: --check equal at 206 before push. Pages run 50254895802 succeeded.
+- Live manifest c158d77f and verifier 0ba4f2b2 equal their pins. Pinned verifier: run 1 205/206 (transient 503 on an unchanged SIGNALS PNG, refetched equal); run 2 206/206, manifest_ok true.
+- Four focused smoke checks pass (viewer, map Show/Off, R3 round trip, ?design=full).
+- Record: reviews/2026-12-18-moon-tiles-rc.md §10; evidence reviews/evidence/2026-12-18-moon-tiles-release/.
+- No hub, Worker or settings change. Rollback: revert ea84d311, then the SIGNALS tiles verifier (d9e7780b / 3ac4d1c6) must give 204/204.
+
 # 17 Dec 2026
 
 ## 17 Dec, 19:42 SAST (clock reading) — **SIGNALS tiles CLOSED OUT** (GPT post-release PASS filed; retention wording corrected; branches retired after custody; next: Moon, then Sun)

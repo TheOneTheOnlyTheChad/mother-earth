@@ -117,3 +117,19 @@ SIGNALS is closed. C1 public is carried as blocked, its protected preview untouc
 - **GPT final RC review: PASS** for served candidate `0f40780d` (RC records head `671d35c0`). Filed unchanged as `reviews/2026-12-18-moon-tiles-rc-final-review-gpt.md` (sha256 `b1d1f784…`), with its zip `reviews/evidence/2026-12-18-moon-tiles-rc-final-review-gpt/` (`bb6a186d…`), both equal to his originals.
 - **Chad's Approve line (18 Dec), verbatim:** "Approve: merge and release Moon viewer candidate 0f40780dcc0fff0b7a3a7bbd199ee4179e341dad from moon-tiles-rc, after filing GPT’s final PASS and evidence unchanged. Preserve the reviewed served bytes and pins, confirm Pages success, run the pinned 206-path live verification and focused smoke checks, and return the evidence for GPT’s post-release review before cleanup. No hub, Worker or settings changes."
 - **Before the merge:** main `44a5f9ea` and `moon-tiles-rc` `671d35c0` were unchanged (`git ls-remote`). This filing commit is records only. The release merge, Pages run and live verification are in §10.
+
+## 10. Release and live verification
+- **Merge:** `ea84d3119f96ce3f36910208a115f428c2055ef2`, `--no-ff`, parents `44a5f9ea` (main) and `455e3122` (`moon-tiles-rc` with §9). Before the push, the manifest tool's `--check` on a clean export of the merge was equal at 206 paths, and the merge had no served diff against candidate `0f40780d`. Pushed 10:14:08 SAST.
+- **Pages:** run `50254895802`, completed, **success**, 10:14:09–10:15:37 SAST.
+- **Live pins first (10:16:04 SAST):** manifest 200, 34,260 B, `c158d77f…` equal; verifier 200, 25,675 B, `0ba4f2b2…` equal.
+- **Pinned verifier, unchanged, in the built-in browser:**
+  - run 1 (10:16:07–10:17:12): `manifest_ok` true, **205/206**. One transient HTTP 503 on the unchanged SIGNALS file `assets/signals/animals/sa-b-humpback-ci02-20200225T123154Z-grid-R1.png`; three refetches gave 200, 53,753 B, `fd7e79b8…`, equal to the manifest;
+  - run 2 (10:18:03–10:19:10): **206/206, `manifest_ok` true, bad []**.
+- **Focused live smoke checks (1440×900), all pass:**
+  - S1 `moon.html`: viewer on (`body.mt-on`), 11 tiles, default Picture, globe ready, no banner; `moon-tiles.css` and `moon-tiles.js` loaded at `?v=202612311300`;
+  - S2 Temperature: Show draws the map and its key (scene key "Temperature around local noon · Diviner 2009–2015"); scene-key Off clears it, focus falls back to `#mt-sk-h`; the tile click itself made no request;
+  - S3 R3 round trip from `?t=2026-07-01T00:00:00Z&keep=1`: the link carried 00:00 on load, 12:00 after LRO → View a dated example, and 12:02 after two slider steps (real key presses), with `keep=1` and `design=full`; following it opened the full page at 12:02 with the LRO example and no host;
+  - S4 `?design=full`: no host, no `moon-tiles` request (the S3 load).
+- **Evidence:** `reviews/evidence/2026-12-18-moon-tiles-release/`. The run-1 report object was not saved to disk (lost on navigation); its facts are recorded there. Run 2's rows were written from the manifest entries they matched, with spot checks; see the file's note.
+- **No hub, Worker or settings change.** Limits in §7 are carried unchanged, including the separate texture-count finding.
+- **Rollback (§5) not needed.** HOLD for GPT's post-release review before cleanup, branch retirement, handover or Mac sync.
