@@ -112,3 +112,8 @@ All checks ran from clean `git archive` exports: the candidate in `/tmp/rc-exp` 
 
 ## 8. Unchanged
 SIGNALS is closed. C1 public is carried as blocked, its protected preview untouched. Unified Workspace is paused. Hub 0.6.26, GloTEC and every other page and asset are unchanged. Sun is next, as its own decision.
+
+## 9. Final RC review and release approval
+- **GPT final RC review: PASS** for served candidate `0f40780d` (RC records head `671d35c0`). Filed unchanged as `reviews/2026-12-18-moon-tiles-rc-final-review-gpt.md` (sha256 `b1d1f784…`), with its zip `reviews/evidence/2026-12-18-moon-tiles-rc-final-review-gpt/` (`bb6a186d…`), both equal to his originals.
+- **Chad's Approve line (18 Dec), verbatim:** "Approve: merge and release Moon viewer candidate 0f40780dcc0fff0b7a3a7bbd199ee4179e341dad from moon-tiles-rc, after filing GPT’s final PASS and evidence unchanged. Preserve the reviewed served bytes and pins, confirm Pages success, run the pinned 206-path live verification and focused smoke checks, and return the evidence for GPT’s post-release review before cleanup. No hub, Worker or settings changes."
+- **Before the merge:** main `44a5f9ea` and `moon-tiles-rc` `671d35c0` were unchanged (`git ls-remote`). This filing commit is records only. The release merge, Pages run and live verification are in §10.
