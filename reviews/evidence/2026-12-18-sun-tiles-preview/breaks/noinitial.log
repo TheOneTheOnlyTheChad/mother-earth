@@ -1,0 +1,4 @@
+FAIL  K9a: no WebGL, before the host starts: viewer runs; globe tiles "unavailable"
+      got: ["",{"S":"reference","T":"globe","g":null,"full":"http://127.0.0.1:8899/sun.html?design=full"}]
+
+BREAK=noinitial caught after 85 passes

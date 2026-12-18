@@ -1,0 +1,73 @@
+Private-material scan, candidate 31b87843 vs main 8bfffe22 (git diff, added and changed text files; zips listed and their members scanned)
+71
+-- emails (any @domain.tld):
+      3 cjjoyce@princeton.edu
+      1 contact-cneos@jpl.nasa.gov
+      3 dmccomas@princeton.edu
+      1 eopcp@us.navy.mil
+      1 jinmeng@lmsal.com
+      1 noreply@anthropic.com
+-- phone-like (+27 / 0xx xxx xxxx):
+0
+-- private paths and secrets (_source-data, _private, KEYS.md, api key/token/secret):
+      8 KEYS.md
+      2 _private-history/2026-12-10-c8-original/
+      1 _private-history/2026-12-10-c8-original/review-packets/
+      3 _source-data/animals-expansion/
+      2 _source-data/animals-journeys/
+      3 _source-data/glotec-chunk-a/
+      2 _source-data/moon-lro-science-12a/
+      1 _source-data/moon-lro-science-12b/
+      1 _source-data/moon-lro-science-12c/b1-caps.tgz
+      1 _source-data/moon-lro-science-2026-11-26/
+      1 _source-data/moon-lro-science-2026-11-26/diviner/
+      1 _source-data/moon-lro-science-2026-11-26/diviner/ghrm-sites-20-R1.f32
+      1 _source-data/moon-lro-science-crater/
+      1 _source-data/moon-lro-science-diviner-gcp/
+      1 _source-data/moon-lro-science-lamp/
+      1 _source-data/moon-lro-science-lend/
+      2 _source-data/moon-lro-science-lroc/
+      1 _source-data/moon-lro-science-minirf/
+      1 _source-data/signals-animals/
+      1 _source-data/signals-animals/SHA256SUMS
+      2 _source-data/signals-gw/
+      2 _source-data/signals-infrasound/
+      1 _source-data/signals-ionosphere/
+      2 _source-data/signals-ionosphere/pending-payload/
+      2 _source-data/signals-landsat/
+      1 _source-data/signals-landsat/check-rev2/
+      2 _source-data/signals-magnetic/
+      2 _source-data/signals-ndbc/
+      1 _source-data/signals-radio/
+      1 _source-data/signals-radioastro/
+      2 _source-data/signals-schumann/
+      1 _source-data/signals-seismic-c5/
+      2 _source-data/signals-seismic-c6/
+      2 _source-data/signals-seismic/
+      1 _source-data/signals-seismic/SHA256SUMS
+      1 _source-data/signals-sentinel1-c7r/
+      4 _source-data/signals-sentinel2-c7/
+      4 _source-data/signals-sound/
+      4 _source-data/signals-spectral/
+      2 _source-data/signals-suvi/
+      1 _source-data/sun-additions-b/
+      1 _source-data/sun-additions-c/
+      2 _source-data/sun-parker-b/
+      1 _source-data/sun-parker-b/step2/
+      1 _source-data/sun-reference-a/step2-release-inputs/
+      1 _source-data/sun-reference-a/sun-a-sources-20120601.tar
+-- binary/image files added:
+reviews/evidence/2026-12-18-sun-layout-assessment-rev1-review-gpt/SUN-LAYOUT-ASSESSMENT-REV1-REVIEW-EVIDENCE-2026-12-18.zip
+reviews/evidence/2026-12-18-sun-layout-assessment-rev2-recheck-gpt/SUN-LAYOUT-ASSESSMENT-REV2-RECHECK-EVIDENCE-2026-12-18.zip
+reviews/evidence/2026-12-18-sun-tiles-preview-rev2-recheck-gpt/SUN-TILES-PREVIEW-REV2-RECHECK-EVIDENCE-2026-12-18.zip
+reviews/evidence/2026-12-18-sun-tiles-preview-review-gpt/SUN-TILES-PREVIEW-REVIEW-EVIDENCE-2026-12-18.zip
+reviews/evidence/2026-12-18-sun-tiles-preview/shot-desktop-drawing.png
+reviews/evidence/2026-12-18-sun-tiles-preview/shot-desktop-globe.png
+reviews/evidence/2026-12-18-sun-tiles-preview/shot-phone-still.png
+reviews/evidence/2026-12-18-sun-tiles-preview/shot-phone-top.png
+reviews/evidence/2026-12-18-sun-tiles-preview/shot-tablet-globe.png
+-- disposition (Claude, 18 Dec):
+   emails: all five provider/instrument contacts already appear on main 8bfffe22 (public source and credit records); noreply@anthropic.com is the commit author address.
+   private-folder strings: 45 of 45 path names already appear on main (records naming where inputs are kept); names only, no private file contents in the diff.
+   KEYS.md: the file name only, as already on main (the rule that secrets stay there); no secret values.
+   binaries: GPT's four evidence zips (filed unchanged) and the five rev 1 preview screenshots (fixture views); no provider image or audio bytes beyond released assets.

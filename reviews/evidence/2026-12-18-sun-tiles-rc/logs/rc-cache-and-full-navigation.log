@@ -1,0 +1,48 @@
+PASS  [A fresh RC] sunglobe.js: the rc URL (?v=202612181930) fetched from the site
+PASS  [A fresh RC] wisprstill.js: the rc URL (?v=202612181930) fetched from the site
+PASS  [A fresh RC] parkerdata.js: the rc URL (?v=202612181930) fetched from the site
+PASS  [A fresh RC] no request for any of main's three module URLs
+PASS  [A fresh RC] viewer running with the new APIs (SunGlobe.drawn, WisprStill.load)
+PASS  [A fresh RC] globe committed Reference and the scene line says so (not "starting")
+PASS  [A fresh RC] Reference badge filled from committed state
+PASS  [A fresh RC] WISPR tile selected: not loaded, the host says "not loaded", an explicit Show offered, nothing requested
+PASS  [A fresh RC] Show loads the still and the host says "shown"
+PASS  [B old cache, reload, RC] the page itself was revalidated (new sun.html served)
+PASS  [B old cache, reload, RC] sunglobe.js: the rc URL (?v=202612181930) fetched from the site
+PASS  [B old cache, reload, RC] wisprstill.js: the rc URL (?v=202612181930) fetched from the site
+PASS  [B old cache, reload, RC] parkerdata.js: the rc URL (?v=202612181930) fetched from the site
+PASS  [B old cache, reload, RC] no request for any of main's three module URLs
+PASS  [B old cache, reload, RC] viewer running with the new APIs (SunGlobe.drawn, WisprStill.load)
+PASS  [B old cache, reload, RC] globe committed Reference and the scene line says so (not "starting")
+PASS  [B old cache, reload, RC] Reference badge filled from committed state
+PASS  [B old cache, reload, RC] WISPR tile selected: not loaded, the host says "not loaded", an explicit Show offered, nothing requested
+PASS  [B old cache, reload, RC] Show loads the still and the host says "shown"
+PASS  [C old cache, fresh navigation, RC] sunglobe.js: the rc URL (?v=202612181930) fetched from the site
+PASS  [C old cache, fresh navigation, RC] wisprstill.js: the rc URL (?v=202612181930) fetched from the site
+PASS  [C old cache, fresh navigation, RC] parkerdata.js: the rc URL (?v=202612181930) fetched from the site
+PASS  [C old cache, fresh navigation, RC] no request for any of main's three module URLs
+PASS  [C old cache, fresh navigation, RC] viewer running with the new APIs (SunGlobe.drawn, WisprStill.load)
+PASS  [C old cache, fresh navigation, RC] globe committed Reference and the scene line says so (not "starting")
+PASS  [C old cache, fresh navigation, RC] Reference badge filled from committed state
+PASS  [C old cache, fresh navigation, RC] WISPR tile selected: not loaded, the host says "not loaded", an explicit Show offered, nothing requested
+PASS  [C old cache, fresh navigation, RC] Show loads the still and the host says "shown"
+PASS  [N negative control: old cache, reload, passed preview] cached main modules reused (their URLs not fetched)
+PASS  [N negative control: old cache, reload, passed preview] stale composition reproduced: viewer running without the new APIs, scene line "starting", no Show
+PASS  [D fresh ?design=full on RC] sunglobe.js: the rc URL fetched
+PASS  [D fresh ?design=full on RC] wisprstill.js: the rc URL fetched
+PASS  [D fresh ?design=full on RC] parkerdata.js: the rc URL fetched
+PASS  [D fresh ?design=full on RC] released page: no viewer, no host files requested
+PASS  [D fresh ?design=full on RC] no deferral and no Show button (released WISPR behaviour)
+PASS  [D fresh ?design=full on RC] globe committed Reference
+PASS  [D fresh ?design=full on RC] the still loads on scroll, as released
+PASS  [E old cache, ?design=full on RC] sunglobe.js: the rc URL fetched
+PASS  [E old cache, ?design=full on RC] wisprstill.js: the rc URL fetched
+PASS  [E old cache, ?design=full on RC] parkerdata.js: the rc URL fetched
+PASS  [E old cache, ?design=full on RC] released page: no viewer, no host files requested
+PASS  [E old cache, ?design=full on RC] no deferral and no Show button (released WISPR behaviour)
+PASS  [E old cache, ?design=full on RC] globe committed Reference
+PASS  [E old cache, ?design=full on RC] the still loads on scroll, as released
+PASS  [F old page still cached] nothing re-fetched: the visitor still has exact main, whole
+PASS  [F old page still cached] coherent released page (no viewer, no new APIs mixed in)
+
+46 passed, 0 failed

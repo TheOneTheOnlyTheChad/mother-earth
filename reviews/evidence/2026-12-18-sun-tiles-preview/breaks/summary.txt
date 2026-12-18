@@ -1,0 +1,14 @@
+badge exit=1 33s :: FAIL  K1d while loading: "Loading the reference picture…", reference badge loading
+caveat exit=1 5s :: FAIL  A1 stages are the released sections moved whole (globe, drawing + #pd-state/#pd-read/measurement caveat, still; charts in the inspector; Mission
+pdread exit=1 4s :: FAIL  A1 stages are the released sections moved whole (globe, drawing + #pd-state/#pd-read/measurement caveat, still; charts in the inspector; Mission
+tiledate exit=1 10s :: FAIL  A4(d) tile recent: its own date line is not placed in the stage
+noexpiry exit=1 51s :: FAIL  K3 expiry while the drawing shows: recent badge "expired"
+noresize exit=1 62s :: FAIL  K4 globe hidden at start (1440px), revealed: box 560 and the renderer fills it
+syncemit exit=1 32s :: FAIL  A4(g) every me:sun-map arrived after the module wrote its words
+noinitial exit=1 69s :: FAIL  K9a: no WebGL, before the host starts: viewer runs; globe tiles "unavailable"
+split exit=1 4s :: FAIL  A1 stages are the released sections moved whole (globe, drawing + #pd-state/#pd-read/measurement caveat, still; charts in the inspector; Mission
+orphan exit=1 5s :: FAIL  A1 stages are the released sections moved whole (globe, drawing + #pd-state/#pd-read/measurement caveat, still; charts in the inspector; Mission
+stalehref exit=1 84s :: FAIL  K11 after "View a dated example": href carries the new time
+push exit=1 8s :: FAIL  A3 tile moves add no history entries (hand-typed fragments may)
+fetch exit=1 7s :: FAIL  A2 tiles, fragments, hashchange and Mission/Sources jump: zero requests
+DONE

@@ -1,0 +1,17 @@
+# Sizes and fingerprints, sun-tiles-preview working tree (Claude, 18 Dec 2026)
+# file	base(8bfffe22)	now	delta	gzip-9 base	gzip-9 now	sha256
+sun.html	16401	17531	+1130	5881	6495	34d0f73e314da00b36627a04f619cbb1d8ed782f8b2188f4197416b86d046dd5
+sunglobe.js	31077	32145	+1068	11526	11922	97a769a9d8bbb9d2bd2cc88ca1f2f7945301ae8de839aa63a8bab5c0c575d07a
+wisprstill.js	5579	6579	+1000	2631	3038	ccf918dd11b675a54382e8b713140fe4e8efb3ba14214695705892d6becde685
+parkerdata.js	13358	13362	+4	5491	5503	6e4cebfe3f45c8882cb638aaa9d2aff2f468c3878e841189953c724f55a2370b
+sun-tiles.js	-	12914	(new)	-	4670	c87af3246b911b9219321d8b075e1847843811cf9d583ab57718da6ae003c889
+sun-tiles.css	-	3206	(new)	-	1269	7d8955098e9519d769a17d7c8440a98759ad3d2109b84dbf59bfe006305ca8f9
+
+# SRI in sun.html bootstrap
+integrity='sha384-HtBrZ9g9rWfuBvw2vSgeOTdnEbaK+Um6ylyipQvwsvqFXEY1FsnVfaXE9bhhaJ4O'
+integrity='sha384-WcKqE918RJazOLp/vEtrsjzDLvN3/AEnin2aEPtEsFCYe65Os4RsEc8i+wSOileR'
+# unchanged shared files
+craft.js unchanged
+style.css unchanged
+sunref.js unchanged
+sunref.css unchanged

@@ -1,0 +1,4 @@
+FAIL  K11 after "View a dated example": href carries the new time
+      got: ["/sun.html?t=2020-01-01T00:00:00Z&x=1&design=full#parker-data","2024-12-24T12:00:00Z"]
+
+BREAK=stalehref caught after 106 passes

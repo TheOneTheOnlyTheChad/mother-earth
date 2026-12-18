@@ -1,0 +1,68 @@
+{
+ "normal": {
+  "manifest_ok": true,
+  "checked": 208,
+  "ok": 208,
+  "bad": []
+ },
+ "tamper sun.html": {
+  "manifest_ok": true,
+  "checked": 208,
+  "ok": 207,
+  "bad": [
+   "sun.html"
+  ]
+ },
+ "tamper sun-tiles.js": {
+  "manifest_ok": true,
+  "checked": 208,
+  "ok": 207,
+  "bad": [
+   "sun-tiles.js"
+  ]
+ },
+ "tamper sun-tiles.css": {
+  "manifest_ok": true,
+  "checked": 208,
+  "ok": 207,
+  "bad": [
+   "sun-tiles.css"
+  ]
+ },
+ "tamper sunglobe.js": {
+  "manifest_ok": true,
+  "checked": 208,
+  "ok": 207,
+  "bad": [
+   "sunglobe.js"
+  ]
+ },
+ "tamper wisprstill.js": {
+  "manifest_ok": true,
+  "checked": 208,
+  "ok": 207,
+  "bad": [
+   "wisprstill.js"
+  ]
+ },
+ "tamper parkerdata.js": {
+  "manifest_ok": true,
+  "checked": 208,
+  "ok": 207,
+  "bad": [
+   "parkerdata.js"
+  ]
+ },
+ "tamper reviews/evidence/2026-12-18-sun-tiles-rc-manifest.json": {
+  "manifest_ok": false,
+  "checked": 208,
+  "ok": 208,
+  "bad": []
+ },
+ "after_restore": {
+  "manifest_ok": true,
+  "checked": 208,
+  "ok": 208,
+  "bad": []
+ }
+}

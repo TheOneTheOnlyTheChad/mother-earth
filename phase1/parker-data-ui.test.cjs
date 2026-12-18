@@ -206,7 +206,7 @@ const T0 = Date.UTC(2024, 11, 22), HOUR = 3600000;
   for (const [name, data] of [['missing (404)', { status: 404 }], ['corrupt (one byte changed)', { body: (() => { const x = Buffer.from(DATA_BYTES); x[200] = x[200] === 0x31 ? 0x32 : 0x31; return x; })() }], ['wrong shape (120 rows), however its sha', { body: Buffer.from(JSON.stringify({ ...DATA, time: { ...DATA.time, n: 120 } })) }]]) {
     const o = await mk({ data }); await open(o);
     await o.p.waitForFunction(() => document.getElementById('parker-data').dataset.ready, null, { timeout: 15000 }).catch(() => {});
-    ok(`E data file ${name}: "Measurements unavailable", no charts`, (await o.p.textContent('#pd-state')) === 'Measurements unavailable' && (await o.p.locator('.pdchart').count()) === 0 && /orbit and the slider above are unaffected/.test(await o.p.textContent('#pd-read')));
+    ok(`E data file ${name}: "Measurements unavailable", no charts`, (await o.p.textContent('#pd-state')) === 'Measurements unavailable' && (await o.p.locator('.pdchart').count()) === 0 && /orbit and the slider are unaffected/   /* D6 position-free wording (Sun viewer, 18 Dec 2026) */.test(await o.p.textContent('#pd-read')));
     await o.p.evaluate(() => { const r = document.getElementById('craft-range'); r.value = 500; r.dispatchEvent(new Event('input')); });
     ok(`E data file ${name}: the slider and orbit still work, and no arc is drawn`, (await o.p.evaluate(() => ME.craftState().i)) === 500 && (await o.p.locator('#craft-svg .cm').count()) === 1 && (await o.p.locator('#craft-svg .parc').count()) === 0);
     await o.ctx.close();

@@ -1,0 +1,43 @@
+# Sizes, SRI and module URLs from the candidate blobs (31b8784345b0748c7f1baf30fe304e280113008e) against main 8bfffe22
+file	main	candidate	delta	sha256
+sun.html	16401	17531	+1130	aaa155c9c8b85946b2e3d75096a7df7cd9519ef591bee7b18879d85ffb82c9e3
+sun-tiles.js	0	13308	+13308	b7078df1bd71051ae122c40b498ee3774a08c689e330b1873c128a81f5c2a388
+sun-tiles.css	0	3206	+3206	7d8955098e9519d769a17d7c8440a98759ad3d2109b84dbf59bfe006305ca8f9
+sunglobe.js	31077	32145	+1068	97a769a9d8bbb9d2bd2cc88ca1f2f7945301ae8de839aa63a8bab5c0c575d07a
+wisprstill.js	5579	6683	+1104	ea7bc8f78522e889b3c049bcd7e3c103dc168582cf8109e4c8f78f9151f42430
+parkerdata.js	13358	13362	+4	6e4cebfe3f45c8882cb638aaa9d2aff2f468c3878e841189953c724f55a2370b
+craft.js	21326	21326	+0	d1b9fe967d50611c24a2bf5366669b4f1e3f1599e46afca3d97737f2be93bbd7
+moon.html	43657	43657	+0	8cac7dc4cd5a5599451432938c331ef81f27e8565359d5c5d4b6a8f50bb5993c
+
+supporting modules (sunglobe+wisprstill+parkerdata): +2176 B / 2,200 B
+
+SRI in candidate sun.html:
+sun-tiles.css sha384-HtBrZ9g9rWfuBvw2vSgeOTdnEbaK+Um6ylyipQvwsvqFXEY1FsnVfaXE9bhhaJ4O present: 1
+sun-tiles.js sha384-5QolbUueW3m0y7fV1EhEzY7eM7RYOxK4x1wxvv7998Jd9ISm1fhturdp2ALkx3Kv present: 1
+
+Module URLs in candidate sun.html (main in brackets):
+sunglobe.js ?v=202612181930 [202612301800]
+wisprstill.js ?v=202612181930 [202612302200]
+parkerdata.js ?v=202612181930 [202612302101]
+sun-tiles.js ?v=202612181900 []
+sun-tiles.css ?v=202612181900 []
+
+Served diff vs passed preview 65b6e72f (root html/js/css):
+ sun.html | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+diff --git a/sun.html b/sun.html
+index cfeaaee1..fb5ca33d 100644
+--- a/sun.html
++++ b/sun.html
+@@ -158,8 +158,8 @@ document.head.appendChild(c);setTimeout(()=>{if(!window.__stTiles)back('timeout'
+ </script>
+ <script src="craft.js?v=202612031000"></script>
+ <script src="sunref.js?v=202612301800"></script>
+-<script src="sunglobe.js?v=202612301800"></script>
+-<script src="parkerdata.js?v=202612302101"></script>
+-<script src="wisprstill.js?v=202612302200"></script>
++<script src="sunglobe.js?v=202612181930"></script>
++<script src="parkerdata.js?v=202612181930"></script>
++<script src="wisprstill.js?v=202612181930"></script>
+ </body>
+ </html>

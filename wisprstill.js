@@ -20,7 +20,13 @@
     const buf = await r.arrayBuffer(); if (await sha(buf) !== want) throw new Error('integrity'); return buf;
   }
   let settled = false;   // one outcome per page: shown or failed, never both, never revisited
-  function fail() { if (settled) return; settled = true; state.textContent = 'Image unavailable'; fig.hidden = true; box.dataset.ready = 'failed'; }
+  // Sun viewer (SUN-LAYOUT-ASSESSMENT §3.6, D4(a)): ME_WISPR_DEFER = load only on Show (idempotent); auto() = released scroll loading
+  let st = 'not-requested', started = false, io = null;
+  const set = v => { st = v; box.dataset.wstate = v; document.dispatchEvent(new CustomEvent('me:wispr', { detail: v })); };
+  const start = () => { if (started) return; started = true; const b = $('ws-show'); if (b) { const f = document.activeElement === b; b.remove(); if (f) { const h = $('ws-h'); h.tabIndex = -1; h.focus(); } } state.textContent = 'loading…'; set('loading'); load(); };
+  const auto = () => { if (started || io) return; const b = $('ws-show'); if (b) { b.remove(); state.textContent = 'loading…'; }
+    if ('IntersectionObserver' in window) { io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); start(); } }, { rootMargin: '400px' }); io.observe(box); } else start(); };
+  function fail() { if (settled) return; settled = true; state.textContent = 'Image unavailable'; fig.hidden = true; box.dataset.ready = 'failed'; set('failed'); }
   /** One deadline (WAIT_MS) covers the whole operation: both fetches, the checks and the image decoding (GPT C1, 30 Nov 2026).
    * Ownership: the object URL belongs to this function; it is revoked once the image has decoded (the decoded picture stays on screen) or on
    * any failure or the deadline, and the image's handlers are detached first so a late load can never reveal it. */
@@ -51,11 +57,13 @@
         + `<text x="${(cx + (L + 26) * Math.sin(a)).toFixed(1)}" y="${(cy - (L + 26) * Math.cos(a) + 10).toFixed(1)}" text-anchor="middle">N</text></g>`
         + `<g class="wss" data-row="${j.sun_row_from_top}"><text x="12" y="${(j.sun_row_from_top + 12).toFixed(1)}">◀ Sun (off the edge)</text></g>`;
       settled = true; state.textContent = 'A dated view from Parker: 24 Dec 2024, 11:50:47 UTC';
-      fig.hidden = false; box.dataset.ready = '1';
+      fig.hidden = false; box.dataset.ready = '1'; set('shown');
     } catch (e) { cleanup(false); fail(); work.catch(() => {}); }
     finally { clearTimeout(timer); }
   }
-  // load when the panel is near the screen (it sits low on the page); without IntersectionObserver, load at once
-  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); load(); } }, { rootMargin: '400px' }); io.observe(box); }
-  else load();
+  // released: load when the panel is near the screen (it sits low on the page); without IntersectionObserver, load at once
+  window.WisprStill = { load: start, state: () => st, auto };
+  if (window.ME_WISPR_DEFER) { state.textContent = 'Not loaded. ';
+    const b = document.createElement('button'); b.type = 'button'; b.id = 'ws-show'; b.textContent = 'Show the image (39 KB)'; b.addEventListener('click', start); state.after(b); box.dataset.wstate = st; }
+  else auto();
 })();

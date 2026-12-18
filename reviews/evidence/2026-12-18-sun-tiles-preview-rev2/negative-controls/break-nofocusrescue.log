@@ -1,0 +1,4 @@
+FAIL  R1 same, where the browser blurs the hidden control to the body (emulated): focus moves to the globe heading
+      got: ["sg-mode","BODY"]
+
+14 passed, 1 failed (BREAK=nofocusrescue) [rev 2 R1/R2 block only]

@@ -30,20 +30,6 @@ Earlier wording, still standing (C4 thread, 11 Dec):
 
 **Folders and delete (standing):** probe **only** `~/Documents/Mother Earth` and `~/Downloads`; delete needs a per-session grant (one batched request naming both). Never probe GPT's folder or `~/mother-earth`. Never empty Trash. `_to_delete/` is Chad's.
 
-## 2. Access (Chad, verbatim)
-Standing authorization:
-> Access (mine, standing): you may use the Mac files and folders, Chrome extension, browser pane, GitHub and Cloudflare for this project, including creating, editing and deleting within the agreed scope. Production still needs my own "Approve: …" line naming the exact candidate commit; GPT's suggested lines are never my approval. Secrets are in KEYS.md: never typed, printed or pasted.
-
-Earlier wording, still standing (C4 thread, 11 Dec):
-> hey bro starting a new thread for mother earth, you have explicit permission from me for github, cloudflare, any documents and folders you need on the mac and in the project files, this macbook is purely for mother earth there is nothing you cannot access on it, send approvals up front and then orientate and we can carry on
-
-**Access setup first (Chad, 14 Dec, verbatim):**
-> Access setup first: GitHub and Cloudflare will be open and signed in in your browser pane. Discover and test your available tools, browser pane and Chrome extension before assuming access is missing. Connect `~/Documents/Mother Earth`, `~/Documents/ChatGPT/Mother Earth`, `~/Downloads` and `~/mother-earth` with the read/write access needed for your role; leave GPT’s originals untouched. Proactively attach `TheOneTheOnlyTheChad/mother-earth` with read and push access, then verify with `ls-remote` and an up-to-date push dry run. Check Cloudflare access without changing anything. Request all genuinely missing session permissions together up front, including delete permission for Mother Earth and Downloads where needed. Reuse existing grants; report any actual refusal precisely. Never print secrets, probe unrelated folders or empty Trash. Access setup authorises no production release. Finish orientation, report your actual access and limits, then HOLD.
-
-**Repository attachment (standing since 11 Dec):** attach `TheOneTheOnlyTheChad/mother-earth` with read and push at setup; verify with `git ls-remote` and `git push --dry-run`; don't ask Chad again; if blocked, report the rejection and the step needed. Attachment authorises no release.
-
-**Folders and delete (standing):** probe **only** `~/Documents/Mother Earth` and `~/Downloads`; delete needs a per-session grant (one batched request naming both). Never probe GPT's folder or `~/mother-earth`. Never empty Trash. `_to_delete/` is Chad's.
-
 **What this thread (18 Dec) had, as a guide to what to test:**
 - **Mac bridge:** the four folders mounted under `$HOME/mnt/` in `device_bash` (Linux, UTC) as `Documents--Mother Earth`, `ChatGPT--Mother Earth`, `Downloads`, `mother-earth`; delete worked in Mother Earth and Downloads once granted. Stage with `device_stage_files` (→ `/mnt/user-data/uploads/<mount>/`); write back with `device_commit_files` from `/mnt/user-data/outputs/` (≤ 25 MB per file: send a hash list and a delta tar for a mirror sync).
 - **Built-in browser pane:** signed in to GitHub (TheOneTheOnlyTheChad) and Cloudflare. Used for the live verifier (fetch the pinned verifier from the site, check its sha256, run it unchanged with `(0,eval)`; the 206-path run takes about 1–1.5 minutes and outlasts the tool's 45 s wait, so read `window.<report>` afterwards rather than rerunning), the live smoke checks, and **branch deletion** (GitHub branches page, search the exact branch name; in the narrow pane widen the tab with `resize_window` 1400 × 900, then click the row's button whose `aria-labelledby` text is "Delete branch"; reset to desktop afterwards). A hidden pane defers animation frames: don't use it for timing claims.

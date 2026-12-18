@@ -1,0 +1,4 @@
+FAIL  A4(g) every me:sun-map arrived after the module wrote its words
+      got: [{"d":{"available":true,"reason":"","requested":"reference","committed":"reference","reference":"ready","refReason":"","recent":"ready","craft":false},"state":"Loading the reference picture…"},{"d":{"available":true,"reason":"","requested":"recent","committed":"reference","reference":"ready","refReason":"","recent":"ready","craft":false},"state":"The Sun · drag to turn, or use the buttons"},{"d":{"available":true,"reason":"","requested":"reference","committed":"reference","reference":"ready","re
+
+BREAK=syncemit caught after 51 passes

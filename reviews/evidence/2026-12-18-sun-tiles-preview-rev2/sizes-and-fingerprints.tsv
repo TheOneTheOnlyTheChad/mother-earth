@@ -1,0 +1,17 @@
+# Sizes and fingerprints, sun-tiles-preview rev 2 working tree (Claude, 18 Dec 2026); reviewed head ad85809d for comparison
+# file	base(8bfffe22)	ad85809d	now	delta vs base	gzip-9 now	sha256 now
+sun.html	16401	17531	17531	+1130	6498	5d14af315b5476d5768e39be76cae4876afbcbf2bb2f6e136d879e3addb27aa6
+sunglobe.js	31077	32145	32145	+1068	11922	97a769a9d8bbb9d2bd2cc88ca1f2f7945301ae8de839aa63a8bab5c0c575d07a
+wisprstill.js	5579	6579	6683	+1104	3083	ea7bc8f78522e889b3c049bcd7e3c103dc168582cf8109e4c8f78f9151f42430
+parkerdata.js	13358	13362	13362	+4	5503	6e4cebfe3f45c8882cb638aaa9d2aff2f468c3878e841189953c724f55a2370b
+sun-tiles.js	-	12914	13308	+13308	4814	b7078df1bd71051ae122c40b498ee3774a08c689e330b1873c128a81f5c2a388
+sun-tiles.css	-	3206	3206	+3206	1269	7d8955098e9519d769a17d7c8440a98759ad3d2109b84dbf59bfe006305ca8f9
+craft.js	21326	21326	21326	+0	8102	d1b9fe967d50611c24a2bf5366669b4f1e3f1599e46afca3d97737f2be93bbd7
+moon.html	43657	43657	43657	+0	13858	8cac7dc4cd5a5599451432938c331ef81f27e8565359d5c5d4b6a8f50bb5993c
+
+# Supporting-module changes vs main (sunglobe.js + wisprstill.js + parkerdata.js): 2176 B against the 2,200 B cap
+# craft.js and moon.html identical to main: yes
+
+# SRI in sun.html bootstrap (recomputed with openssl sha384)
+sun-tiles.css sha384-HtBrZ9g9rWfuBvw2vSgeOTdnEbaK+Um6ylyipQvwsvqFXEY1FsnVfaXE9bhhaJ4O in sun.html: 1
+sun-tiles.js sha384-5QolbUueW3m0y7fV1EhEzY7eM7RYOxK4x1wxvv7998Jd9ISm1fhturdp2ALkx3Kv in sun.html: 1

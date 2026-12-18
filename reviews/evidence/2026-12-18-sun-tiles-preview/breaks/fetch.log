@@ -1,0 +1,4 @@
+FAIL  A2 tiles, fragments, hashchange and Mission/Sources jump: zero requests
+      got: ["http://127.0.0.1:8899/assets/sun/wispr/wispr-inner-20241224T115047.json","http://127.0.0.1:8899/assets/sun/wispr/wispr-inner-20241224T115047.webp"]
+
+BREAK=fetch caught after 7 passes

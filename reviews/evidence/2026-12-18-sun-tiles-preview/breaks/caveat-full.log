@@ -1,0 +1,8 @@
+FAIL  A1 stages are the released sections moved whole (globe, drawing + #pd-state/#pd-read/measurement caveat, still; charts in the inspector; Mission and Sources outside)
+      got: {"g":true,"d":true,"w":true,"pd":true,"pdnote":true,"charts":true,"opts":true,"ctl":true,"cav":1,"mission":true}
+FAIL  A1 science text identical between the full page and the viewer
+FAIL  K1 Reference caveat visible in the globe stage
+FAIL  K1c Reference caveat visible throughout
+FAIL  K1d caveats visible while loading
+
+153 passed, 5 failed (BREAK=caveat)

@@ -1,6 +1,6 @@
 # Sun programme checklist
 
-**Rev 2, 1 Dec 2026** (after the Sun additions A + C release; rev 1, 30 Nov, was written after the first Sun release). Statuses: done, closed, deferred, remaining.
+**Rev 3, 18 Dec 2026** (adds S16, the layout assessment; rev 2, 1 Dec, after the Sun additions A + C release; rev 1, 30 Nov, after the first Sun release). Statuses: done, closed, deferred, remaining.
 Live main and release identities: `reviews/2026-12-01-sun-additions-ac-release-record.md` (additions A + C, merge `c9c565a`) and `reviews/2026-11-30-sun-release-record.md` (first release, merge `6e2e41a`).
 
 | # | Item | Status | Record |
@@ -23,5 +23,6 @@ Live main and release identities: `reviews/2026-12-01-sun-additions-ac-release-r
 | S14a | Clean-tree guard: belongs to the outer test runner, not the suite scripts; not independently tested by GPT | carried | 1 Dec release record §6 |
 | S14b | Spacecraft-drawing suite not rerun on C's tree | carried (code byte-identical) | 1 Dec release record §4 |
 | S15 | Overall Sun close-out | **remaining: held for B's disposition** (Chad, 30 Nov; GPT 1 Dec) | release record |
+| S16 | Layout: tiles and one central viewer (docs-only assessment, Chad's go 18 Dec) | **remaining: assessment rev 2.1 PASS; D1–D10 decided; preview `ad85809d` reviewed by GPT (REVISE R1, R2, E1); rev 2 `65b6e72f` PASS (GPT focused recheck); **RC served candidate `31b87843` on `sun-tiles-rc` (`reviews/2026-12-18-sun-tiles-rc.md`), with GPT for final RC review**; no merge or deployment | `docs/concepts/SUN-LAYOUT-ASSESSMENT.md` |
 
-Next programme: **Animals** (Chad, 1 Dec close-out). Animals first item per the earlier order: assessment card first, then the IWC-only whale summary; then the control-centre tidy. Each item only on Chad's go.
+Current (18 Dec): S16, the layout assessment, on its own branch for GPT. Earlier note (1 Dec): next programme **Animals** (Chad, 1 Dec close-out). Animals first item per the earlier order: assessment card first, then the IWC-only whale summary; then the control-centre tidy. Each item only on Chad's go.
