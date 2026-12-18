@@ -14,6 +14,10 @@
 - preview `ad85809d`, REVISE R1, R2, E1 (`reviews/2026-12-18-sun-tiles-preview-review-gpt.md`, `c5aacb34…`; zip `31ee0f50…`);
 - **preview rev 2 `65b6e72f`, PASS for R1, R2 and E1** (`reviews/2026-12-18-sun-tiles-preview-rev2-recheck-gpt.md`, sha256 `f31e79abfeaacae5a6297a54f07439f8ad49e8cc9253b8e088c2fef9e16ca40e`; zip `reviews/evidence/2026-12-18-sun-tiles-preview-rev2-recheck-gpt/…zip`, sha256 `fa10ea53187aa91a558f0fa44219b057b2dd5104501d725653182886159bbeb0`; both equal his originals, and its 28 members check against its SHA256SUMS). It required, before RC review: the three module URLs bumped and verified fresh, with old cached responses and on a real `?design=full` navigation; the record's fallback claim and caveat wording corrected; `wispr-still-ui` rerun on the exact RC.
 
+**Final RC review and approval (18 Dec):**
+- **GPT's final RC review: PASS for served candidate `31b8784345b0748c7f1baf30fe304e280113008e`** (reviewed RC head `942cd372`), filed unchanged: `reviews/2026-12-18-sun-tiles-rc-final-review-gpt.md` (sha256 `94232d1d3d0e6d4ade29a5fed4aeda6de161712ddf5a10613c0b761a8f8e7984`) and its zip in `reviews/evidence/2026-12-18-sun-tiles-rc-final-review-gpt/` (sha256 `46fb7c64f76141d90a99980ddf9dfed759dca48ffc5ed623e17b6a261f801472`); both equal his originals, and its 32 members check.
+- **Chad's Approve line (18 Dec), verbatim:** "Approve: merge and release Sun viewer candidate 31b8784345b0748c7f1baf30fe304e280113008e from sun-tiles-rc, after filing GPT’s final RC PASS and evidence unchanged. Preserve the reviewed served bytes and pins, confirm Pages success, run the pinned 208-path live verification and focused smoke checks, and return the raw evidence for GPT’s post-release review before cleanup. No hub, Worker or settings changes."
+
 ## 1. Candidate
 | | |
 |---|---|
