@@ -1,0 +1,10 @@
+2024-12-22T00:00:00Z  dlon  0.0792 deg  rate  0.00840 deg/min  implied  9.43 min
+2024-12-22T01:00:00Z  dlon  0.0813 deg  rate  0.00850 deg/min  implied  9.56 min
+2024-12-22T02:00:00Z  dlon  0.0827 deg  rate  0.00861 deg/min  implied  9.61 min
+2024-12-24T11:00:00Z  dlon  0.8528 deg  rate  0.09567 deg/min  implied  8.91 min
+2024-12-24T12:00:00Z  dlon  0.8552 deg  rate  0.09554 deg/min  implied  8.95 min
+2024-12-24T13:00:00Z  dlon  0.8501 deg  rate  0.09542 deg/min  implied  8.91 min
+2024-12-26T21:00:00Z  dlon  0.0796 deg  rate  0.00866 deg/min  implied  9.19 min
+2024-12-26T22:00:00Z  dlon  0.0774 deg  rate  0.00856 deg/min  implied  9.04 min
+2024-12-26T23:00:00Z  dlon  0.0757 deg  rate  0.00846 deg/min  implied  8.95 min
+fit: dlon = 0.0035 deg + 8.89 min x rate; max residual 0.0029 deg; n = 9
