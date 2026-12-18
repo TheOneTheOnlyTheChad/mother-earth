@@ -1,0 +1,18 @@
+FAIL  R1 WISPR Show by Enter: focus on the visible still heading while loading
+      got: "BODY"
+FAIL  R1 WISPR Show by Enter: focus still there after success; image shown
+      got: "BODY"
+FAIL  R1 WISPR Show by Space: focus on the visible still heading while loading
+      got: "BODY"
+FAIL  R1 WISPR Show by Space: focus still there after success; image shown
+      got: "BODY"
+FAIL  R1 WISPR Show then failure: focus on the visible still heading, not the body
+      got: "BODY"
+FAIL  R1 same, where the browser blurs the hidden control to the body (emulated): focus moves to the globe heading
+      got: ["sg-mode","BODY"]
+FAIL  R2 late chart failure (Measured already selected): the measured badge becomes "unavailable" with no click
+      got: ["",""]
+FAIL  R2 late chart failure (another stage selected): the measured badge becomes "unavailable" with no click
+      got: ["",""]
+
+7 passed, 8 failed (REVIEWED_HEAD=ad85809d35eb33059b6367bca82cf18e7cd29caf) [rev 2 R1/R2 block only]

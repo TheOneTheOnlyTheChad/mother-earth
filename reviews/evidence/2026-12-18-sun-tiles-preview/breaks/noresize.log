@@ -1,0 +1,4 @@
+FAIL  K4 globe hidden at start (1440px), revealed: box 560 and the renderer fills it
+      got: {"box":[560,560],"inner":558,"canvas":[1440,900]}
+
+BREAK=noresize caught after 65 passes

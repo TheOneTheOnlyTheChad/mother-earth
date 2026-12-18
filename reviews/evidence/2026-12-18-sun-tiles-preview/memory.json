@@ -1,0 +1,183 @@
+{
+ "main": [
+  {
+   "label": "after load",
+   "jsHeapUsed": 6224680,
+   "jsHeapTotal": 6877184,
+   "nodes": 695,
+   "listeners": 59,
+   "renderer": {
+    "textures": 4,
+    "geometries": 1
+   },
+   "canvases": 1,
+   "map": "reference",
+   "recentTex": false,
+   "wispr": "",
+   "requests": 20,
+   "browserTreeRss": 894627840
+  },
+  {
+   "label": "after cycle 1",
+   "jsHeapUsed": 7160240,
+   "jsHeapTotal": 8249344,
+   "nodes": 708,
+   "listeners": 72,
+   "renderer": {
+    "textures": 5,
+    "geometries": 1
+   },
+   "canvases": 1,
+   "map": "reference",
+   "recentTex": true,
+   "wispr": "1",
+   "requests": 22,
+   "browserTreeRss": 912687104
+  },
+  {
+   "label": "after cycle 2",
+   "jsHeapUsed": 7327332,
+   "jsHeapTotal": 8249344,
+   "nodes": 708,
+   "listeners": 72,
+   "renderer": {
+    "textures": 5,
+    "geometries": 1
+   },
+   "canvases": 1,
+   "map": "reference",
+   "recentTex": true,
+   "wispr": "1",
+   "requests": 22,
+   "browserTreeRss": 919203840
+  },
+  {
+   "framesIn2s": {
+    "globeShown": 121
+   },
+   "pageErrors": [],
+   "webglContextLost": false
+  }
+ ],
+ "released": [
+  {
+   "label": "after load",
+   "jsHeapUsed": 6225184,
+   "jsHeapTotal": 6877184,
+   "nodes": 698,
+   "listeners": 59,
+   "renderer": {
+    "textures": 4,
+    "geometries": 1
+   },
+   "canvases": 1,
+   "map": "reference",
+   "recentTex": false,
+   "wispr": "",
+   "requests": 20,
+   "browserTreeRss": 893677568
+  },
+  {
+   "label": "after cycle 1",
+   "jsHeapUsed": 7178520,
+   "jsHeapTotal": 8249344,
+   "nodes": 711,
+   "listeners": 72,
+   "renderer": {
+    "textures": 5,
+    "geometries": 1
+   },
+   "canvases": 1,
+   "map": "reference",
+   "recentTex": true,
+   "wispr": "1",
+   "requests": 22,
+   "browserTreeRss": 919711744
+  },
+  {
+   "label": "after cycle 2",
+   "jsHeapUsed": 7374784,
+   "jsHeapTotal": 8249344,
+   "nodes": 711,
+   "listeners": 72,
+   "renderer": {
+    "textures": 5,
+    "geometries": 1
+   },
+   "canvases": 1,
+   "map": "reference",
+   "recentTex": true,
+   "wispr": "1",
+   "requests": 22,
+   "browserTreeRss": 884797440
+  },
+  {
+   "framesIn2s": {
+    "globeShown": 119
+   },
+   "pageErrors": [],
+   "webglContextLost": false
+  }
+ ],
+ "preview": [
+  {
+   "label": "after load",
+   "jsHeapUsed": 6276872,
+   "jsHeapTotal": 7139328,
+   "nodes": 806,
+   "listeners": 70,
+   "renderer": {
+    "textures": 4,
+    "geometries": 1
+   },
+   "canvases": 1,
+   "map": "reference",
+   "recentTex": false,
+   "wispr": "",
+   "requests": 22,
+   "browserTreeRss": 876756992
+  },
+  {
+   "label": "after cycle 1",
+   "jsHeapUsed": 7306152,
+   "jsHeapTotal": 8249344,
+   "nodes": 846,
+   "listeners": 83,
+   "renderer": {
+    "textures": 5,
+    "geometries": 1
+   },
+   "canvases": 1,
+   "map": "reference",
+   "recentTex": true,
+   "wispr": "1",
+   "requests": 24,
+   "browserTreeRss": 918429696
+  },
+  {
+   "label": "after cycle 2",
+   "jsHeapUsed": 7513112,
+   "jsHeapTotal": 8249344,
+   "nodes": 846,
+   "listeners": 83,
+   "renderer": {
+    "textures": 5,
+    "geometries": 1
+   },
+   "canvases": 1,
+   "map": "reference",
+   "recentTex": true,
+   "wispr": "1",
+   "requests": 24,
+   "browserTreeRss": 922492928
+  },
+  {
+   "framesIn2s": {
+    "globeShown": 122,
+    "globeStageHidden": 120
+   },
+   "pageErrors": [],
+   "webglContextLost": false
+  }
+ ]
+}

@@ -4,6 +4,69 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 18 Dec 2026
 
+## 18 Dec (clock reading unavailable) — **Sun viewer preview rev 2 for GPT's focused review** (branch `sun-tiles-preview` `65b6e72f`; HOLD)
+- **GPT's preview review of `ad85809d`: REVISE (R1, R2, E1)**, filed unchanged on `sun-tiles-preview`: `reviews/2026-12-18-sun-tiles-preview-review-gpt.md` and its evidence zip (26 members check).
+- **Chad (18 Dec):** "happy with gpts's recommendation: File GPT’s review and evidence unchanged. Fix preview R1/R2, add regressions and negative controls proving they fail on the reviewed head, then rerun the focused viewer suite once. Complete E1’s missing memory accounting and qualify the record wording. Recheck sizes and fingerprints; return the exact patched preview for focused review. Reuse unchanged evidence with attribution. No merge or deployment." Recorded with it: **D7 supporting-module cap 2,200 B** (fits: +2,176 B) and **phone jump-link layout kept as built**.
+- **R1:** WISPR Show keeps focus on the still's heading; the host moves focus lost from a hidden control to its stage heading only when that control was in the stage. **R2:** badges repaint on `#parker-data`'s `data-ready`.
+- **Tests:** 15 new checks pass on the patch and **fail 8 of 15 on the reviewed head**; breaks `focusdrop`, `nofocusrescue`, `nochartobs` each caught. **Focused suite once: 173/0.**
+- **E1:** retained backing stores measured or dimension-derived on exact main, the full page and the viewer: identical sets (≈24 MiB off-DOM canvases, 2 MiB mask, 32 MiB globe.gl buffer), stable; the viewer adds none. Wording limited to the metrics measured; the full-page server vs `?design=full` difference stated.
+- **Record:** `docs/concepts/SUN-TILES-PREVIEW.md` rev 2 (also in the Project). Evidence: `reviews/evidence/2026-12-18-sun-tiles-preview-rev2/`; rev 1 evidence reused with attribution to `ad85809d`.
+- **Raised for the RC, not acted on:** bump the version strings of `sunglobe.js`, `wisprstill.js` and `parkerdata.js` in `sun.html`; rerun `wispr-still-ui` against rev 2's `wisprstill.js`.
+- **No merge or deployment.** Main `8bfffe22` (206 served paths equal on recheck), the hub, C1, Unified Workspace and `sun-isois-proto` are unchanged.
+
+## 18 Dec, 13:47 SAST (clock reading) — **Sun viewer preview built for GPT's review** (branch `sun-tiles-preview` `ad85809d`; HOLD)
+- **Chad (18 Dec):** "Yes go ahead now and when you are done Gpt can review as we normally do".
+- **Built on branch `sun-tiles-preview` from main `8bfffe22`** to assessment rev 2.1 and D1–D10:
+  - six tiles; one viewer showing the globe, drawing or WISPR still (each a released section moved whole);
+  - tiles never load; an explicit WISPR Show; a real full-page `href`; the viewer starts even if the globe fails.
+- **Record:** `docs/concepts/SUN-TILES-PREVIEW.md` rev 1. Evidence: `reviews/evidence/2026-12-18-sun-tiles-preview/`.
+- **Tests:**
+  - focused suite **158/0**; all **13 deliberate breaks** caught at named checks;
+  - released Sun suites on the full page: sun-globe 103/0, sun-reference-ui 120/0, parker-data-ui 52/0, wispr-still-ui 22/0 (two one-line test updates for the D6 wording and full-page serving);
+  - skycraft-ui stops at the Moon page identically on exact main (carried).
+- **Memory:** exact main, the full page and the viewer behave the same (textures 4 → 5 → 5; heap +0.2 MB on cycle 2).
+- **Caps:** host JS 12,914 / 14,000 B, CSS 3,206 / 5,000 B, `sun.html` +1,130 / 3,000 B, `craft.js` +0. **Supporting modules +2,072 B, over the 1,800 B cap by 272 B**; Chad's D7 options in the record §5.
+- **Phone trade-off measured:** tiles at 2,862 px at 390 px, after the whole globe section; the jump link at 361 px reaches them in one tap.
+- **No merge or deployment.** Main, the 206 served pins, the hub, C1, Unified Workspace and `sun-isois-proto` are unchanged.
+
+## 18 Dec, 12:43 SAST (clock reading) — **Sun layout: Chad's D1–D10 decisions recorded** (records only; preview build awaits his go)
+- **Chad (18 Dec):** "I agree with all the recommendations".
+- **D1–D10 are decided as recommended** in `docs/concepts/SUN-LAYOUT-ASSESSMENT.md` §9:
+  - D1 viewer; D2 3+3 tiles; D3(a) Reference default;
+  - D4(a) explicit WISPR Show; D5(a) keep the recent prefetch, with its deferral tracked separately;
+  - D6 position-free wording; D7 caps of host JS 14,000, CSS 5,000, `sun.html` +3,000 and modules 1,800 B, with `craft.js` +0;
+  - D8 bounded memory measurement; D9 independent start; D10 idle pausing deferred.
+- **No build started.** No merge or deployment. Served files, hub, C1, Unified Workspace and `sun-isois-proto` are unchanged.
+
+## 18 Dec, 12:42 SAST (clock reading) — **Sun layout assessment: GPT focused recheck PASS** (rev 2.1 records; HOLD for Chad's D1–D10 and preview go)
+- **Chad (18 Dec):** "File GPT’s focused PASS and evidence unchanged. Record his WISPR startup-order and coherent-state-event clarifications; no further assessment recheck is needed solely for those. HOLD for my D1–D10 decisions and preview build go. Note D7 now proposes 1,800 B for supporting-module changes. No merge or deployment."
+- **GPT: PASS, with R1–R3 closed at the assessment-contract level** for head 898c79b6. It isn't a preview PASS, an owner decision or a build approval. Filed unchanged: `reviews/2026-12-18-sun-layout-assessment-rev2-recheck-gpt.md` (b40e79fa…902a) and its evidence zip (cc1a8794…eaec). Both equal his originals, and all 6 members pass.
+- **Recorded in the assessment, now rev 2.1:**
+  - the WISPR start order on fallback (A6);
+  - coherent `me:sun-map` events, with no emit before the words are written (§3.5, A4(g));
+  - the measured layout trade-off, with no compactness claims before preview (§3.3);
+  - §12, the PASS record.
+- **D7 now proposes ≤ 1,800 B for supporting-module changes** (rev 1: 1,000 B). The other caps are unchanged, and the cap is Chad's decision.
+- **HOLD.** Served files, hub, C1, Unified Workspace and `sun-isois-proto` are unchanged. No merge or deployment.
+
+## 18 Dec, 12:31 SAST (clock reading) — **Sun layout assessment rev 2 for GPT's focused recheck** (docs only; HOLD)
+- **Chad (18 Dec):** "File GPT’s review and evidence unchanged. Revise the assessment and acceptance cases for R1–R3, incorporating his answers and small record clarifications. Keep it docs only and return the exact revised head for focused recheck. No broad test reruns or acquisition needed. Build stays on HOLD until the assessment passes and I give my decisions and go."
+- **GPT rev 1 review: REVISE (R1–R3)**, filed unchanged: `reviews/2026-12-18-sun-layout-assessment-rev1-review-gpt.md` (sha256 0b0051ef…f01b) and `reviews/evidence/2026-12-18-sun-layout-assessment-rev1-review-gpt/` zip (163c02fa…6b3f), both equal to his originals; all 15 zip members pass its SHA256SUMS.
+- **Rev 2:** each stage is a released section moved whole.
+  - R1: both globe caveat paragraphs stay visible with the globe.
+  - R2: the `#sg-opts` radio group, spacecraft row and `#sg-ctl` keep their containers, so the module's failure hiding works unchanged; there's a keyboard contract.
+  - R3: the full-page link is a real `href`, current after every `me:craft-select`, host change and `pageshow`, with host fragments translated.
+  - D4(a) gating and D9 independent start are detailed. A2 counts requests by triggering action. K7, K9 and K11 use pinned hub fixtures. K1b–K1d and K12 are new, with negative controls. The Moon is described as "one common globe with independently dated layers". The module-change cap is proposed at ≤ 1,800 B (was 1,000). It's "preview until reviewed PASS, then RC". GPT's §10 answers are recorded.
+- **Unchanged:** served files (206 pins), hub, C1, Unified Workspace, `sun-isois-proto`. No tests, acquisition or build.
+
+## 18 Dec, 11:59 SAST (clock reading) — **Sun layout assessment rev 1 for GPT** (docs only, branch `sun-layout-assessment` from `8bfffe22`; HOLD)
+- **Chad (18 Dec):** go for the bounded docs-only Sun layout assessment on a new branch from main `8bfffe226cab505643e2e196088f78ed8c3b78b8` (verbatim in the assessment header); no build, acquisition, prototype activation, merge or deployment; C1 and Unified Workspace unchanged; fix the duplicated handover Access block.
+- **Orientation (same thread):** main `8bfffe22` unchanged since hand-over; pins c158d77f / 0ba4f2b2 match; `--check` on a clean export "equal: 206 paths; added 2, changed 5, removed 0". Access: repo attached (read, push; dry runs only), four Mac folders connected, delete granted in Mother Earth and Downloads (probe file removed), pane signed in to GitHub and Cloudflare, Chrome extension connected, Cloudflare read-only (hub last modified 15 Dec 20:44:36 SAST = 0.6.26).
+- **Assessment:** `docs/concepts/SUN-LAYOUT-ASSESSMENT.md` rev 1: six tiles (3 The Sun + 3 Parker), one central viewer with three stages (globe, drawing, WISPR still) and a per-stage scene key; tiles never fetch; released findings F1 recent prefetch in Reference mode, F2 eight positional sentences, F3 globe sizing, F4 no SRI on Sun scripts; caps proposed host JS ≤ 14,000 B, CSS ≤ 5,000 B, `sun.html` ≤ +3,000 B, modules ≤ +1,000 B, `craft.js` +0; decisions D1–D10; questions for GPT.
+- **Evidence:** `reviews/evidence/2026-12-18-sun-layout-assessment/` (live layout and requests at 1440 and 390 px measured in the pane, ~11:53 SAST; sizes and hashes; source line references; served comparison at start).
+- **Records fix:** the duplicated §2 Access block removed from `reviews/2026-12-18-handover-moon-tiles-closeout.md` (the two blocks were byte-identical).
+- **Unchanged:** served files, hub, Worker, settings; C1; Unified Workspace; `sun-isois-proto`. Raise only: XRS recheck due now (C1 gate); organic soil around 25 Dec; ATAP after 15 Jan 2027.
+
 ## 18 Dec, 11:19 SAST (clock reading) — **Moon viewer CLOSED OUT** (GPT post-release PASS filed; branches retired after verified custody; Mac packets tidied; next: Sun)
 - **Chad (18 Dec):** "GPT’s post-release review is PASS. File his review and evidence unchanged, then complete Moon records, scoped cleanup, preserve-first Mac sync and handover. Preserve and verify recovery of unique assessment/preview history before retiring Moon branches. Keep served bytes and pins unchanged; preserve C1 and Unified Workspace protections and carry the texture finding, availability observations and existing limits. Return final main, branch inventory and measured cleanup results. Close Moon fully, then we’ll tackle the Sun layout assessment."
 - **GPT post-release PASS, no rollback**, filed unchanged (e8cd2dee: review 8337f98d, zip e99ef889). Availability carried as composed coverage (recovered 503s/timeouts on unchanged SIGNALS files, no cause asserted); run-2 rows stay labelled expected-derived.

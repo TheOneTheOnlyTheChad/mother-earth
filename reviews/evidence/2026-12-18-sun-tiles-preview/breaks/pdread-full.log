@@ -1,0 +1,8 @@
+FAIL  A1 stages are the released sections moved whole (globe, drawing + #pd-state/#pd-read/measurement caveat, still; charts in the inspector; Mission and Sources outside)
+      got: {"g":true,"d":true,"w":true,"pd":false,"pdnote":true,"charts":true,"opts":true,"ctl":true,"cav":2,"mission":true}
+FAIL  K5 (measured) #pd-read and the measurement caveat under the drawing name 06:00–07:00
+      got: "23 Dec 2024, 06:00 to 07:00 UTCThe hour that contains the slider’s time (06:10 UTC); it is drawn as an arc on the orbit.Field: 398.39 nTProton speed: unavailable in this hourly productProton density: unavailable in this hourly productRadial proton temperature: unavailable in this hourly product"
+FAIL  K5 (parker) #pd-read and the measurement caveat under the drawing name 06:00–07:00
+      got: "23 Dec 2024, 06:00 to 07:00 UTCThe hour that contains the slider’s time (06:10 UTC); it is drawn as an arc on the orbit.Field: 398.39 nTProton speed: unavailable in this hourly productProton density: unavailable in this hourly productRadial proton temperature: unavailable in this hourly product"
+
+155 passed, 3 failed (BREAK=pdread)

@@ -1,0 +1,8 @@
+FAIL  A1 stages are the released sections moved whole (globe, drawing + #pd-state/#pd-read/measurement caveat, still; charts in the inspector; Mission and Sources outside)
+      got: {"g":true,"d":true,"w":true,"pd":true,"pdnote":true,"charts":true,"opts":false,"ctl":true,"cav":2,"mission":true}
+FAIL  K9a: no WebGL, before the host starts: controls hidden together by the module, reason visible
+      got: {"opts":false,"radios":true,"craft":false,"ctl":false,"read":false,"times":false,"why":true,"whyText":"This browser or device has no WebGL, which the globe needs. The spacecraft drawing does not need it."}
+FAIL  K9b: library fails after the host started, Recent selected: controls hidden together by the module, reason visible
+      got: {"opts":false,"radios":true,"craft":false,"ctl":false,"read":false,"times":false,"why":true,"whyText":"The globe library did not load (blocked, or no network when the page opened). The spacecraft drawing does not need it."}
+
+155 passed, 3 failed (BREAK=orphan)

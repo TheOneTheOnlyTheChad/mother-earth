@@ -1,0 +1,6 @@
+FAIL  R2 late chart failure (Measured already selected): the measured badge becomes "unavailable" with no click
+      got: ["",""]
+FAIL  R2 late chart failure (another stage selected): the measured badge becomes "unavailable" with no click
+      got: ["",""]
+
+13 passed, 2 failed (BREAK=nochartobs) [rev 2 R1/R2 block only]

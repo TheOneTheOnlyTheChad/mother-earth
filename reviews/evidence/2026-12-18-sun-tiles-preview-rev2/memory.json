@@ -1,0 +1,423 @@
+{
+ "main": [
+  {
+   "label": "after load",
+   "jsHeapUsed": 6232572,
+   "jsHeapTotal": 6877184,
+   "nodes": 695,
+   "listeners": 59,
+   "renderer": {
+    "textures": 4,
+    "geometries": 1
+   },
+   "canvases": 1,
+   "backing": {
+    "canvasesLive": 4,
+    "canvasBytesDerived": 25165828,
+    "offDomCanvases": [
+     "2048x1024",
+     "1x1",
+     "2048x1024",
+     "2048x1024"
+    ],
+    "offDomCanvasBytesDerived": 25165828,
+    "largeArraysLive": [
+     "Uint8Array:33554432",
+     "Uint8Array:2097152"
+    ],
+    "largeArrayBytesMeasured": 35651584,
+    "imageBitmapsLive": [],
+    "imageBitmapBytesDerived": 0,
+    "decodedImages": [
+     "120x120"
+    ],
+    "decodedImageBytesDerived": 57600,
+    "globeTextures": [
+     "2048x1024"
+    ],
+    "globeTextureBytesDerived": 8388608
+   },
+   "map": "reference",
+   "recentTex": false,
+   "wispr": "",
+   "requests": 20,
+   "browserTreeRss": 867545088
+  },
+  {
+   "label": "after cycle 1",
+   "jsHeapUsed": 7173176,
+   "jsHeapTotal": 8249344,
+   "nodes": 708,
+   "listeners": 72,
+   "renderer": {
+    "textures": 5,
+    "geometries": 1
+   },
+   "canvases": 1,
+   "backing": {
+    "canvasesLive": 4,
+    "canvasBytesDerived": 25165828,
+    "offDomCanvases": [
+     "2048x1024",
+     "1x1",
+     "2048x1024",
+     "2048x1024"
+    ],
+    "offDomCanvasBytesDerived": 25165828,
+    "largeArraysLive": [
+     "Uint8Array:33554432",
+     "Uint8Array:2097152"
+    ],
+    "largeArrayBytesMeasured": 35651584,
+    "imageBitmapsLive": [],
+    "imageBitmapBytesDerived": 0,
+    "decodedImages": [
+     "120x120",
+     "960x1024"
+    ],
+    "decodedImageBytesDerived": 3989760,
+    "globeTextures": [
+     "2048x1024"
+    ],
+    "globeTextureBytesDerived": 8388608
+   },
+   "map": "reference",
+   "recentTex": true,
+   "wispr": "1",
+   "requests": 22,
+   "browserTreeRss": 893956096
+  },
+  {
+   "label": "after cycle 2",
+   "jsHeapUsed": 7382340,
+   "jsHeapTotal": 8249344,
+   "nodes": 708,
+   "listeners": 72,
+   "renderer": {
+    "textures": 5,
+    "geometries": 1
+   },
+   "canvases": 1,
+   "backing": {
+    "canvasesLive": 4,
+    "canvasBytesDerived": 25165828,
+    "offDomCanvases": [
+     "2048x1024",
+     "1x1",
+     "2048x1024",
+     "2048x1024"
+    ],
+    "offDomCanvasBytesDerived": 25165828,
+    "largeArraysLive": [
+     "Uint8Array:33554432",
+     "Uint8Array:2097152"
+    ],
+    "largeArrayBytesMeasured": 35651584,
+    "imageBitmapsLive": [],
+    "imageBitmapBytesDerived": 0,
+    "decodedImages": [
+     "120x120",
+     "960x1024"
+    ],
+    "decodedImageBytesDerived": 3989760,
+    "globeTextures": [
+     "2048x1024"
+    ],
+    "globeTextureBytesDerived": 8388608
+   },
+   "map": "reference",
+   "recentTex": true,
+   "wispr": "1",
+   "requests": 22,
+   "browserTreeRss": 857956352
+  },
+  {
+   "framesIn2s": {
+    "globeShown": 116
+   },
+   "pageErrors": [],
+   "webglContextLost": false
+  }
+ ],
+ "released": [
+  {
+   "label": "after load",
+   "jsHeapUsed": 6242540,
+   "jsHeapTotal": 6877184,
+   "nodes": 698,
+   "listeners": 59,
+   "renderer": {
+    "textures": 4,
+    "geometries": 1
+   },
+   "canvases": 1,
+   "backing": {
+    "canvasesLive": 4,
+    "canvasBytesDerived": 25165828,
+    "offDomCanvases": [
+     "2048x1024",
+     "1x1",
+     "2048x1024",
+     "2048x1024"
+    ],
+    "offDomCanvasBytesDerived": 25165828,
+    "largeArraysLive": [
+     "Uint8Array:33554432",
+     "Uint8Array:2097152"
+    ],
+    "largeArrayBytesMeasured": 35651584,
+    "imageBitmapsLive": [],
+    "imageBitmapBytesDerived": 0,
+    "decodedImages": [
+     "120x120"
+    ],
+    "decodedImageBytesDerived": 57600,
+    "globeTextures": [
+     "2048x1024"
+    ],
+    "globeTextureBytesDerived": 8388608
+   },
+   "map": "reference",
+   "recentTex": false,
+   "wispr": "",
+   "requests": 20,
+   "browserTreeRss": 859779072
+  },
+  {
+   "label": "after cycle 1",
+   "jsHeapUsed": 7192068,
+   "jsHeapTotal": 8249344,
+   "nodes": 711,
+   "listeners": 72,
+   "renderer": {
+    "textures": 5,
+    "geometries": 1
+   },
+   "canvases": 1,
+   "backing": {
+    "canvasesLive": 4,
+    "canvasBytesDerived": 25165828,
+    "offDomCanvases": [
+     "2048x1024",
+     "1x1",
+     "2048x1024",
+     "2048x1024"
+    ],
+    "offDomCanvasBytesDerived": 25165828,
+    "largeArraysLive": [
+     "Uint8Array:33554432",
+     "Uint8Array:2097152"
+    ],
+    "largeArrayBytesMeasured": 35651584,
+    "imageBitmapsLive": [],
+    "imageBitmapBytesDerived": 0,
+    "decodedImages": [
+     "120x120",
+     "960x1024"
+    ],
+    "decodedImageBytesDerived": 3989760,
+    "globeTextures": [
+     "2048x1024"
+    ],
+    "globeTextureBytesDerived": 8388608
+   },
+   "map": "reference",
+   "recentTex": true,
+   "wispr": "1",
+   "requests": 22,
+   "browserTreeRss": 886255616
+  },
+  {
+   "label": "after cycle 2",
+   "jsHeapUsed": 7358004,
+   "jsHeapTotal": 8249344,
+   "nodes": 711,
+   "listeners": 72,
+   "renderer": {
+    "textures": 5,
+    "geometries": 1
+   },
+   "canvases": 1,
+   "backing": {
+    "canvasesLive": 4,
+    "canvasBytesDerived": 25165828,
+    "offDomCanvases": [
+     "2048x1024",
+     "1x1",
+     "2048x1024",
+     "2048x1024"
+    ],
+    "offDomCanvasBytesDerived": 25165828,
+    "largeArraysLive": [
+     "Uint8Array:33554432",
+     "Uint8Array:2097152"
+    ],
+    "largeArrayBytesMeasured": 35651584,
+    "imageBitmapsLive": [],
+    "imageBitmapBytesDerived": 0,
+    "decodedImages": [
+     "120x120",
+     "960x1024"
+    ],
+    "decodedImageBytesDerived": 3989760,
+    "globeTextures": [
+     "2048x1024"
+    ],
+    "globeTextureBytesDerived": 8388608
+   },
+   "map": "reference",
+   "recentTex": true,
+   "wispr": "1",
+   "requests": 22,
+   "browserTreeRss": 888193024
+  },
+  {
+   "framesIn2s": {
+    "globeShown": 118
+   },
+   "pageErrors": [],
+   "webglContextLost": false
+  }
+ ],
+ "preview": [
+  {
+   "label": "after load",
+   "jsHeapUsed": 6294932,
+   "jsHeapTotal": 6877184,
+   "nodes": 806,
+   "listeners": 71,
+   "renderer": {
+    "textures": 4,
+    "geometries": 1
+   },
+   "canvases": 1,
+   "backing": {
+    "canvasesLive": 4,
+    "canvasBytesDerived": 25165828,
+    "offDomCanvases": [
+     "2048x1024",
+     "1x1",
+     "2048x1024",
+     "2048x1024"
+    ],
+    "offDomCanvasBytesDerived": 25165828,
+    "largeArraysLive": [
+     "Uint8Array:33554432",
+     "Uint8Array:2097152"
+    ],
+    "largeArrayBytesMeasured": 35651584,
+    "imageBitmapsLive": [],
+    "imageBitmapBytesDerived": 0,
+    "decodedImages": [
+     "120x120"
+    ],
+    "decodedImageBytesDerived": 57600,
+    "globeTextures": [
+     "2048x1024"
+    ],
+    "globeTextureBytesDerived": 8388608
+   },
+   "map": "reference",
+   "recentTex": false,
+   "wispr": "",
+   "requests": 22,
+   "browserTreeRss": 875659264
+  },
+  {
+   "label": "after cycle 1",
+   "jsHeapUsed": 7338360,
+   "jsHeapTotal": 8249344,
+   "nodes": 846,
+   "listeners": 84,
+   "renderer": {
+    "textures": 5,
+    "geometries": 1
+   },
+   "canvases": 1,
+   "backing": {
+    "canvasesLive": 4,
+    "canvasBytesDerived": 25165828,
+    "offDomCanvases": [
+     "2048x1024",
+     "1x1",
+     "2048x1024",
+     "2048x1024"
+    ],
+    "offDomCanvasBytesDerived": 25165828,
+    "largeArraysLive": [
+     "Uint8Array:33554432",
+     "Uint8Array:2097152"
+    ],
+    "largeArrayBytesMeasured": 35651584,
+    "imageBitmapsLive": [],
+    "imageBitmapBytesDerived": 0,
+    "decodedImages": [
+     "120x120",
+     "960x1024"
+    ],
+    "decodedImageBytesDerived": 3989760,
+    "globeTextures": [
+     "2048x1024"
+    ],
+    "globeTextureBytesDerived": 8388608
+   },
+   "map": "reference",
+   "recentTex": true,
+   "wispr": "1",
+   "requests": 24,
+   "browserTreeRss": 917487616
+  },
+  {
+   "label": "after cycle 2",
+   "jsHeapUsed": 7538856,
+   "jsHeapTotal": 8249344,
+   "nodes": 846,
+   "listeners": 84,
+   "renderer": {
+    "textures": 5,
+    "geometries": 1
+   },
+   "canvases": 1,
+   "backing": {
+    "canvasesLive": 4,
+    "canvasBytesDerived": 25165828,
+    "offDomCanvases": [
+     "2048x1024",
+     "1x1",
+     "2048x1024",
+     "2048x1024"
+    ],
+    "offDomCanvasBytesDerived": 25165828,
+    "largeArraysLive": [
+     "Uint8Array:33554432",
+     "Uint8Array:2097152"
+    ],
+    "largeArrayBytesMeasured": 35651584,
+    "imageBitmapsLive": [],
+    "imageBitmapBytesDerived": 0,
+    "decodedImages": [
+     "120x120",
+     "960x1024"
+    ],
+    "decodedImageBytesDerived": 3989760,
+    "globeTextures": [
+     "2048x1024"
+    ],
+    "globeTextureBytesDerived": 8388608
+   },
+   "map": "reference",
+   "recentTex": true,
+   "wispr": "1",
+   "requests": 24,
+   "browserTreeRss": 915910656
+  },
+  {
+   "framesIn2s": {
+    "globeShown": 120,
+    "globeStageHidden": 120
+   },
+   "pageErrors": [],
+   "webglContextLost": false
+  }
+ ]
+}

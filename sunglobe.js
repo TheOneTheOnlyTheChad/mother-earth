@@ -122,10 +122,17 @@
   let stubTex = null /* the mask uniform's 1 x 1 placeholder */, badRecent = null /* id of a recent picture that could not be placed */;
   // Clock: the hub's time at the last pointer read, plus elapsed time here (see the header). Before any read: the device clock.
   let sync = null /* { hub, perf, wall } */;
+  // Sun viewer (SUN-LAYOUT-ASSESSMENT §3.5): drawn() snapshot; me:sun-map once the words are written (end of turn, deduplicated)
+  let expired = false, lastSnap = '', emitQ = false;
+  const snap = () => ({ available: !dead, reason: dead ? why.textContent : '', requested: mode, committed: el.dataset.map || 'plain', reference: refState,
+    refReason: refState === 'failed' ? refWhy : '', recent: shown ? (badRecent === shown.image.id ? 'could-not-place' : 'ready') : expired ? 'expired' : 'none', craft: !!(U && U.meCraft.value) });
+  const queue = () => { if (emitQ) return; emitQ = true; queueMicrotask(() => { emitQ = false; const s = snap(), j = JSON.stringify(s); if (j === lastSnap) return; lastSnap = j;
+    document.dispatchEvent(new CustomEvent('me:sun-map', { detail: s })); }); };
   const now = () => sync ? sync.hub + Math.max(performance.now() - sync.perf, Date.now() - sync.wall, 0) : Date.now();
   const ALT = () => innerWidth <= 720 ? 2.6 : 2.2, ALT_MIN = 0.5;
   const alt = () => globe ? Math.max(ALT_MIN, Math.min(ALT(), globe.pointOfView().altitude)) : ALT();
-  const fail = msg => { if (dead) return; dead = true; el.hidden = true; $('sg-ctl').hidden = true; if ($('sg-opts')) $('sg-opts').hidden = true; read.hidden = true; times.hidden = true; state.textContent = 'Sun globe unavailable'; why.hidden = false; why.textContent = msg + ' The spacecraft drawing below does not need it.'; };
+  const fail = msg => { if (dead) return; dead = true; el.hidden = true; $('sg-ctl').hidden = true; if ($('sg-opts')) $('sg-opts').hidden = true; read.hidden = true; times.hidden = true; state.textContent = 'Sun globe unavailable'; why.hidden = false; why.textContent = msg + ' The spacecraft drawing does not need it.'; queue(); };
+  Object.assign(window.SunGlobe, { drawn: snap, resize: () => { if (globe && el.clientWidth) { globe.width(el.clientWidth).height(el.clientHeight); globe.controls().maxDistance = 100 * (1 + ALT()); } } });
   const webgl = () => { try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; } };
   const toUrl = px => { const c = document.createElement('canvas'); c.width = TW; c.height = TH; c.getContext('2d').putImageData(new ImageData(px, TW, TH), 0, 0); return c.toDataURL('image/png'); };
   const ageS = im => (now() - Date.parse(im.file_updated)) / 1000;
@@ -145,7 +152,7 @@
     if (dead) return;
     clearTimeout(deadline); deadline = 0;
     if (shown && !valid(shown.image)) {   // the picture has reached its limit: remove it, whether or not the hub answers
-      const im = shown.image; shown = null; note = `The last picture’s file was updated at ${utc(Date.parse(im.file_updated))}, more than ${Math.round(limitS / 3600)} hours ago.`;
+      const im = shown.image; shown = null; expired = true; note = `The last picture’s file was updated at ${utc(Date.parse(im.file_updated))}, more than ${Math.round(limitS / 3600)} hours ago.`;
       applyMap();
     }
     if (mode === 'reference') { refWords(); el.dataset.image = shown ? shown.image.id : ''; }
@@ -158,6 +165,7 @@
     // the picture's own deadline: a timer for the instant its age reaches the limit (timers cap at 2^31 ms; ours is at most three hours)
     if (shown) deadline = setTimeout(tick, Math.max(0, Math.ceil(limitS * 1000 - (now() - Date.parse(shown.image.file_updated)))));
     if (now() - lastMeta > REFETCH_MS) refresh();
+    queue();
   }
   const loadImage = url => new Promise((res, rej) => { const i = new Image(); i.crossOrigin = 'anonymous'; const t = setTimeout(() => rej(new Error('picture timed out')), IMG_WAIT_MS); i.onload = () => { clearTimeout(t); res(i); }; i.onerror = () => { clearTimeout(t); rej(new Error('picture did not load')); }; i.src = url; });
   /** Load and place one image. Resolves to { image, geom, b0, url } or throws; never touches what is on screen. */
@@ -182,7 +190,7 @@
         if (!valid(im)) continue;
         if (shown && shown.image.id === im.id) break;                                          // already up
         if (shown && Date.parse(im.file_updated) <= Date.parse(shown.image.file_updated)) break;   // never step back to an older picture
-        try { const p = await prepare(im); if (!valid(im)) continue; shown = p; note = ''; applyMap(); if (globe && mode === 'recent') globe.pointOfView({ lat: p.b0, lng: 0, altitude: alt() }, 0); break; }
+        try { const p = await prepare(im); if (!valid(im)) continue; shown = p; expired = false; note = ''; applyMap(); if (globe && mode === 'recent') globe.pointOfView({ lat: p.b0, lng: 0, altitude: alt() }, 0); break; }
         catch (e) { if (!shown) note = 'A picture is on the hub but could not be shown here: ' + e.message + '.'; }
       }
     } catch (e) { if (!shown && !note) note = 'The hub could not be reached for the Sun’s picture.'; }
@@ -271,7 +279,7 @@
           map = recentTex.tex; what = 'recent:' + shown.image.id; }
       } else if (ref) { map = ref.tex; mask = ref.maskTex; on = 1; what = 'reference'; }
       place(map, mask, on);
-      el.dataset.map = what; el.dataset.craft = U.meCraft.value ? '1' : '0';
+      el.dataset.map = what; el.dataset.craft = U.meCraft.value ? '1' : '0'; queue();
       return true;
     } catch (e) {
       try { place(plainTex, stubTex, 0); } catch (_) {}   // a coherent plain globe first
@@ -282,7 +290,7 @@
         r.dispose(); }   // detached above; freed once (dispose is idempotent)
       else if (mode === 'recent' && shown) { badRecent = shown.image.id; if (recentTex) { recentTex.tex.dispose(); recentTex = null; }
         note = 'A picture is on the hub but could not be placed on the globe here: ' + why + '.'; }
-      return false;
+      queue(); return false;
     }
   }
   function refWords() {

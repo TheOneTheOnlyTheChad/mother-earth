@@ -1,0 +1,18 @@
+# Source line references cited in the assessment (main 8bfffe22)
+82:    <span>Use Zoom in and Zoom out, or pinch on supported devices, to look closer. Drawn to fill the view: sizes are not comparable between the Earth, Moon and Sun pages, and the spacecraft drawing below is a separate view at its own scale.</span></p>
+122:    <p class="cscale"><span>A single dated view; it does not change with the hour above. It shows sunlight scattered by electrons around the Sun, as seen from beside it by Parker’s wide-field imager, with a slowly changing background removed by the WISPR team; we set its contrast for viewing. It is not a measurement at the spacecraft, not a temperature map and not part of the Sun globe. The image is NASA’s archived copy; whether it matches the WISPR team’s current release was not verified.</span></p>
+146:      <li><b>What Parker measured:</b> NASA SPDF COHOWeb hourly merged product PSP_COHO1HR_MERGED_MAG_PLASMA (DOI 10.48322/19ed-kz70), from the Parker Solar Probe FIELDS and SWEAP/SPC teams; data provided by N. E. Papitashvili and CDAWeb; values as published, rounded as published. These are measurements, kept apart from the calculated positions above. <a href="sources.html#sunparkerdata">Details</a></li>
+128:  const fail = msg => { if (dead) return; dead = true; el.hidden = true; $('sg-ctl').hidden = true; if ($('sg-opts')) $('sg-opts').hidden = true; read.hidden = true; times.hidden = true; state.textContent = 'Sun globe unavailable'; why.hidden = false; why.textContent = msg + ' The spacecraft drawing below does not need it.'; };
+125:      read.innerHTML = sel ? '<span class="pds">The drawing above shows a position outside 22–27 December 2024, so no measurement is attached to it. These charts are a historical example.</span>
+126:        : '<span class="pds">Choose a time in 22–27 December 2024 with the slider above to read that hour.</span>';
+145:    if (d && d.kind !== 'example') read.innerHTML = '<span class="pds">The drawing above shows a predicted current position. These measurements are a historical example (22–27 December 2024) and
+151:    catch (e) { data = false; state.textContent = 'Measurements unavailable'; read.innerHTML = '<span class="pds">The measurement file could not be loaded or did not pass its checks. The orbit and
+174:  async function refresh() {
+195:      globe = Globe()(el).width(el.clientWidth).height(el.clientHeight).globeImageUrl(plainUrl).backgroundColor('#05070b').showAtmosphere(false)
+211:  refresh();
+225:  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (globe) { globe.width(el.clientWidth).height(el.clientHeight); glo
+58:  // load when the panel is near the screen (it sits low on the page); without IntersectionObserver, load at once
+59:  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); load(); } }, { r
+481:    for (const b of ['moon', 'sun']) { const a = $(EXPLORE[b]); if (!a) continue; a.hidden = !show[b]; a.href = show[b] ? `${b}.html?t=${st.date}T00%3A00%3A00Z` : `${b}.html`; }
+10: *   Selecting a sample rewrites ?t in place (replaceState), so a copied link reproduces the view and Back still leaves the page.
+126:  function setUrl() { try { const u = new URL(location.href); if (st.t === null) u.searchParams.delete('t'); else u.searchParams.set('t', iso(st.t)); histor

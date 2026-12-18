@@ -1,0 +1,19 @@
+{
+  "note": "Transcribed from the built-in browser pane's javascript results (Claude, 18 Dec 2026, live site https://theonetheonlythechad.github.io/mother-earth/sun.html, desktop Chromium, single observations). Transfer sizes were 0 (cache) or hidden (cross-origin), so sizes are from repository bytes or a direct fetch in the pane. Hub clock at the meta read: 2026-12-18T09:53:55.429Z (11:53:55 SAST).",
+  "desktop_1440x900": {
+    "url": "sun.html", "docH": 6172,
+    "sections": {"sun-globe": [236,1716], "sg-opts": [266,126], "sg-globe": [431,560,"560 wide"], "sg-ctl": [1080,88], "craft-view": [1978,1314], "craft-stage": [2039,670], "craft-controls": [2719,71], "craft-read": [2802,489], "parker-data": [3317,1280], "pd-charts": [3542,655], "wispr-still": [4624,207], "ws-fig": "hidden (not yet loaded)", "craft-missions": [4857,253], "craft-sources": [5136,942]},
+    "states": {"sg-state": "Reference composite — not the Sun now", "data-map": "reference", "data-image": "20261218T090006Z-f4e223a1bf8445a2", "craft-state": "Historical snapshot — 24 Dec 2024, 12:00 UTC.", "pd-state": "Historical example: 22–27 Dec 2024 · one hour selected", "ws-state": "loading…"},
+    "craftState": {"kind": "example", "i": 360, "n": 721, "t": "2024-12-24T12:00:00Z", "hasToday": true},
+    "resources_in_order": ["style.css", "fonts css", "sunref.css", "assets/brand/me-mark.svg", "sunref.js", "craft.js", "parkerdata.js", "wisprstill.js", "sunglobe.js", "HUB /catalogue/skycraft/craft-sun-2024-12-R1", "HUB /snapshot/skycraft/meta", "unpkg globe.gl@2.45.0", "HUB /snapshot/sunface/meta", "assets/sun/parker-coho-2024-12-22_27.json", "HUB /snapshot/skycraft/20261218T050816Z-903217383198d9c0", "HUB /snapshot/sunface/20261218T090006Z-f4e223a1bf8445a2/sun.jpg (img, Reference mode)", "assets/sun/SOURCE.json", "assets/sun/sun-ref-2012-06-01-euv.jpg", "assets/sun/sun-ref-2012-06-01-mask.png"],
+    "resource_count": 19
+  },
+  "phone_390x844": {
+    "url": "sun.html?t=2026-12-18T09:00:00Z", "docH": 8155, "horizontal_overflow": false,
+    "sections": {"sun-globe": [346,2047], "sg-globe": [567,320,"320 wide"], "sg-ctl": [1009,184], "craft-view": [2419,1315], "craft-controls": [3020,71], "parker-data": [3760,1346], "wispr-still": [5131,290], "craft-missions": [5447,469], "craft-sources": [5942,2118]},
+    "states": {"craft-state": "Predicted position — 18 Dec 2026, 09:00 UTC.", "pd-state": "Historical example: 22–27 Dec 2024", "pd-read": "The drawing above shows a predicted current position. These measurements are a historical example (22–27 December 2024) and are not attached to it.", "sg-state": "Reference composite — not the Sun now"},
+    "craftState": {"kind": "hub", "i": 33, "n": 193, "t": "2026-12-18T09:00:00Z"}
+  },
+  "direct_fetch_sizes_bytes": {"hub sun.jpg (20261218T090006Z)": 202978, "globe.gl.min.js decoded (gzip on the wire)": 1774253, "catalogue craft-sun-2024-12-R1": 26074, "skycraft meta": 1203, "skycraft snapshot 20261218T050816Z": 8901},
+  "sunface_meta": {"age_limit_s": 10800, "image_file_updated": "2026-12-18T09:00:06Z", "has_previous": true}
+}

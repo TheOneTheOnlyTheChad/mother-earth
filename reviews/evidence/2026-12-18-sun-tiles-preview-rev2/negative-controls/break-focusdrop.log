@@ -1,0 +1,12 @@
+FAIL  R1 WISPR Show by Enter: focus on the visible still heading while loading
+      got: "BODY"
+FAIL  R1 WISPR Show by Enter: focus still there after success; image shown
+      got: "BODY"
+FAIL  R1 WISPR Show by Space: focus on the visible still heading while loading
+      got: "BODY"
+FAIL  R1 WISPR Show by Space: focus still there after success; image shown
+      got: "BODY"
+FAIL  R1 WISPR Show then failure: focus on the visible still heading, not the body
+      got: "BODY"
+
+10 passed, 5 failed (BREAK=focusdrop) [rev 2 R1/R2 block only]

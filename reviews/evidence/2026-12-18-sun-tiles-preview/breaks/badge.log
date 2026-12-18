@@ -1,0 +1,4 @@
+FAIL  K1d while loading: "Loading the reference picture…", reference badge loading
+      got: ["Loading the reference picture…","on the globe"]
+
+BREAK=badge caught after 54 passes

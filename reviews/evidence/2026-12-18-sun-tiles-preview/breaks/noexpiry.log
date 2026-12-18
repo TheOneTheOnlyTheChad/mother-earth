@@ -1,0 +1,4 @@
+FAIL  K3 expiry while the drawing shows: recent badge "expired"
+      got: "on the globe"
+
+BREAK=noexpiry caught after 63 passes

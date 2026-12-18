@@ -1,0 +1,4 @@
+FAIL  A3 tile moves add no history entries (hand-typed fragments may)
+      got: [{"len":2,"url":"sun.html"},{"len":14,"url":"sun.html#craft-controls"}]
+
+BREAK=push caught after 9 passes

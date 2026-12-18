@@ -1,0 +1,4 @@
+FAIL  A1 stages are the released sections moved whole (globe, drawing + #pd-state/#pd-read/measurement caveat, still; charts in the inspector; Mission and Sources outside)
+      got: {"g":true,"d":true,"w":true,"pd":true,"pdnote":true,"charts":true,"opts":false,"ctl":true,"cav":2,"mission":true}
+
+BREAK=split caught after 4 passes

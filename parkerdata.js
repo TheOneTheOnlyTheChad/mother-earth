@@ -122,13 +122,13 @@
       const a = X(T0 + row * HOUR), b = X(T0 + (row + 1) * HOUR); c.toggleAttribute('hidden', false); c.setAttribute('x', a.toFixed(1)); c.setAttribute('width', Math.max(2, b - a).toFixed(1)); }
     if (row < 0) {
       state.textContent = 'Historical example: 22–27 Dec 2024';
-      read.innerHTML = sel ? '<span class="pds">The drawing above shows a position outside 22–27 December 2024, so no measurement is attached to it. These charts are a historical example.</span>'
-        : '<span class="pds">Choose a time in 22–27 December 2024 with the slider above to read that hour.</span>';
+      read.innerHTML = sel ? '<span class="pds">The spacecraft drawing shows a position outside 22–27 December 2024, so no measurement is attached to it. These charts are a historical example.</span>'
+        : '<span class="pds">Choose a time in 22–27 December 2024 with the drawing’s slider to read that hour.</span>';
     } else {
       const a = T0 + row * HOUR, b = a + HOUR, t = Date.parse(sel.t);
       state.textContent = 'Historical example: 22–27 Dec 2024 · one hour selected';
       let h = `<span class="pdh">${day(a)}, ${hm(a)} to ${row === N - 1 ? '01:00 on 27 Dec' : hm(b)} UTC</span>`
-        + `<span class="pds dim">The hour that contains the slider’s time (${hm(t)} UTC); ${row === N - 1 ? 'this hour continues beyond the checked path, so the orbit shows only its start.' : 'it is drawn as an arc on the orbit above.'}</span>`;
+        + `<span class="pds dim">The hour that contains the slider’s time (${hm(t)} UTC); ${row === N - 1 ? 'this hour continues beyond the checked path, so the orbit shows only its start.' : 'it is drawn as an arc on the orbit.'}</span>`;
       for (const [k, , name, unit, dp] of SERIES) { const s = data.series[k], c = s.status[row], v = s.values[row];
         h += `<span class="pds" data-series="${k}" data-status="${c}">${name}: ` + (c === 'u' ? `<span class="pdst">${WORDS.u}</span>`
           : `<b>${v.toLocaleString('en-GB', { minimumFractionDigits: dp, maximumFractionDigits: dp })} ${unit}</b>` + (c === 'p' || c === 'q' ? ` <span class="pdst">— ${WORDS[c]}</span>` : '')) + '</span>'; }
@@ -142,13 +142,13 @@
     row = sel ? rowOf(Date.parse(sel.t)) : -1;
     box.dataset.kind = d ? d.kind : '';
     render();
-    if (d && d.kind !== 'example') read.innerHTML = '<span class="pds">The drawing above shows a predicted current position. These measurements are a historical example (22–27 December 2024) and are not attached to it.</span>';
+    if (d && d.kind !== 'example') read.innerHTML = '<span class="pds">The spacecraft drawing shows a predicted current position. These measurements are a historical example (22–27 December 2024) and are not attached to it.</span>';
   }
   document.addEventListener('me:craft-select', e => onSelect(e.detail));
 
   (async () => {
     try { data = await load(); }
-    catch (e) { data = false; state.textContent = 'Measurements unavailable'; read.innerHTML = '<span class="pds">The measurement file could not be loaded or did not pass its checks. The orbit and the slider above are unaffected.</span>'; charts.innerHTML = ''; box.dataset.ready = 'failed'; return; }
+    catch (e) { data = false; state.textContent = 'Measurements unavailable'; read.innerHTML = '<span class="pds">The measurement file could not be loaded or did not pass its checks. The orbit and the slider are unaffected.</span>'; charts.innerHTML = ''; box.dataset.ready = 'failed'; return; }
     charts.innerHTML = SERIES.map(chart).join('');
     box.dataset.ready = '1';
     onSelect(window.ME && window.ME.craftSelection !== undefined ? window.ME.craftSelection : null);

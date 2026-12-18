@@ -1,0 +1,5 @@
+Served comparison at branch start (Claude, 18 Dec 2026, clean export of 8bfffe22):
+manifest sha256 c158d77f22fca9848d58634df0b409a90e9e2dc6bdb7a927816c361ca070a012; verifier sha256 0ba4f2b2e738b99d9b27247ce3d8743922ecd61533b5392bd71e3f4b6d4d079a
+node phase1/signals/release_manifest.mjs --base reviews/evidence/2026-12-17-signals-tiles-rc2-manifest.json --out reviews/evidence/2026-12-18-moon-tiles-rc-manifest.json --candidate 0f40780dcc0fff0b7a3a7bbd199ee4179e341dad --check
+=> equal: 206 paths; added 2, changed 5, removed 0 (exit 0)
+Files changed ea84d311..8bfffe22 outside reviews/, docs/, STATUS.md, START-HERE.md, HANDOVER.md: 0

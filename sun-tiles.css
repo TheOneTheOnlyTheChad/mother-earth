@@ -1,0 +1,43 @@
+/* Mother Earth · Sun viewer (tiles host), preview. Page-scoped to body.st-on; sun.html?design=full never loads it.
+   DOM order: subject bar, viewer (one stage at a time, then the inspector), "Choose a view", the two rails.
+   ≥ 1200 px: rails either side of the viewer; 900–1199 px: the rails as one row above the viewer; < 900 px: DOM order. */
+body.st-on .craftmain{max-width:1440px}
+.st-bar{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;font-size:13px;margin:4px 0 8px}
+.st-bar b{font:700 20px/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
+.st-bar .st-jump{display:none}
+.st-shell{display:grid;grid-template-columns:232px minmax(0,1fr) 232px;grid-template-areas:"l v r";gap:12px;align-items:start}
+.st-viewer{grid-area:v;border:1px solid var(--line-strong);background:var(--panel);padding:12px 14px;min-width:0}
+.st-l{grid-area:l}.st-r{grid-area:r}
+.st-tiles-h,.st-back{display:none}
+body.st-on #st-title,body.st-on .st-tiles-h,body.st-on #craft-mh,body.st-on #craft-sh{scroll-margin-top:72px}
+.st-rail{display:flex;flex-direction:column;gap:5px}
+.st-grp{font:600 11px/1 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin:0 2px 1px}
+.st-tile{position:relative;border:1px solid var(--line);background:var(--card);padding:6px 10px 18px;display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--fg);min-height:44px}
+.st-tile:hover{border-color:var(--line-strong)}
+.st-tile[aria-current=true]{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent);background:rgba(255,179,71,.07)}
+.st-name{font:600 16px/1.1 var(--display);letter-spacing:.05em;text-transform:uppercase}
+.st-row{display:flex;gap:4px 8px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--dim)}
+.st-g{position:absolute;right:8px;bottom:4px;color:#ffd27a;font:600 10px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em}   /* fixed spot: a badge never changes a tile's height */
+.st-g[hidden],.st-stage[hidden],#st-pd[hidden]{display:none}
+body.st-on .st-stage>section>h3:first-child{margin-top:0}
+.st-insp{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
+.st-k{font:600 11px/1 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin:0 0 4px}
+body.st-on .craftmain .st-insp h2{font:700 20px/1.1 var(--display);letter-spacing:.05em;text-transform:uppercase;margin:0}
+.st-insp p{margin:4px 0;font-size:14px;line-height:1.5}
+.st-meta,.st-ptr{color:var(--dim);font-size:13px}
+.st-now{font-weight:600}
+body.st-on #st-pd #pd-h{margin-top:8px}
+.st-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:1199px){
+  .st-shell{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"l r" "v v"}
+  .st-rail{flex-flow:row wrap}.st-rail .st-grp{flex:1 0 100%}.st-tile{flex:1 1 150px}.st-name{font-size:14px}
+}
+@media (max-width:899px){
+  .st-shell{grid-template-columns:minmax(0,1fr);grid-template-areas:none}
+  .st-viewer,.st-l,.st-r{grid-area:auto}
+  .st-viewer{padding:10px}
+  .st-rail{flex-flow:column}.st-tile{flex:none}
+  .st-bar .st-jump{display:inline}
+  .st-tiles-h{display:block;margin:14px 0 2px}
+  .st-back{display:block}
+}

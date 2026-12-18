@@ -1,0 +1,4 @@
+FAIL  A4(d) tile recent: its own date line is not placed in the stage
+      got: "Observed · updated hourly · at most 3 h old"
+
+BREAK=tiledate caught after 10 passes
