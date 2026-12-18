@@ -1,0 +1,66 @@
+{
+ "note": "Raw return values of the in-page reads made by Claude during the live smoke checks, built-in browser pane on Chad's Mac (tab-3, pane width 592 px, so the narrow layout), 18 Dec 2026, copied as returned. UI actions were real (pane clicks and key presses) except where 'js' says a script did it. Site: https://theonetheonlythechad.github.io/mother-earth/ after merge c92b39db (Pages run 50311082613 success).",
+ "S0_pins_before_verifier": {
+  "at": "2026-12-18T14:05:47.044Z",
+  "reviews/evidence/2026-12-18-sun-tiles-rc-live-verify.js": { "bytes": 25853, "sha256": "76c58a2de0f3497dc3dbb7af03962b71d34325effda584d633c905aa2c97cb86", "status": 200 },
+  "reviews/evidence/2026-12-18-sun-tiles-rc-manifest.json": { "bytes": 34458, "sha256": "6800446f515242d50582b38038774eda22538c6bdea7ac83a3526750e6fbff0c", "status": 200 },
+  "verSrcSha": "76c58a2de0f3497dc3dbb7af03962b71d34325effda584d633c905aa2c97cb86",
+  "how": "fetched with cache: no-store from sources.html; the verifier source run next is exactly the text hashed here (window.__verSrc), evaluated unchanged"
+ },
+ "S0b_verifier_run": {
+  "started": "2026-12-18T14:05:50.145Z (eval of the unchanged pinned source)",
+  "first_poll": "a 45 s wait call timed out in the tool before the result was set; later polls read 'pending 2026-12-18T14:06:42.785Z' and 'pending 2026-12-18T14:06:56.183Z'; no rerun was made",
+  "result_summary": { "bad": [], "candidate": "31b8784345b0748c7f1baf30fe304e280113008e", "checked": 208, "ended_utc": "2026-12-18T14:06:57.836Z", "manifest_ok": true, "ok": 208, "started_utc": "2026-12-18T14:05:50.143Z" },
+  "raw_files": "live-verify-raw-compact.json = JSON.stringify(result), 33,388 B, sha256 551eef10f0271a9a337409d72f12c122a301893e6a3dafe0c8e3e10b09a76b9f, equal to the in-page sha256 of the same string; live-verify-raw-pretty.json = JSON.stringify(result, null, 2), 43,844 B, sha256 c9cea4a4e748203c80d3eac4f74c30632b70f996fc7d9ee1ff58a378128fe355, equal to the in-page value. The compact text was transcribed from the in-page return value and accepted only because its sha256 equals the page's.",
+  "download_attempt": "an in-page Blob download was triggered at about 14:07 UTC; the pane showed a save dialog that Claude cannot answer, and no file reached Downloads. Not used."
+ },
+ "S1_viewer_live": {
+  "action": "navigate to sun.html; js read after 6 s",
+  "at": "2026-12-18T14:10:54.141Z",
+  "drawn": { "available": true, "committed": "reference", "craft": false, "reason": "", "recent": "ready", "refReason": "", "reference": "ready", "requested": "reference" },
+  "full": "https://theonetheonlythechad.github.io/mother-earth/sun.html?design=full",
+  "globeLine": "On the globe now: the reference picture.",
+  "map": "reference",
+  "resources": ["style.css?v=202612311200", "sunref.css?v=202612302200", "craft.js?v=202612031000", "sunref.js?v=202612301800", "sunglobe.js?v=202612181930", "parkerdata.js?v=202612181930", "wisprstill.js?v=202612181930", "sun-tiles.css?v=202612181900", "sun-tiles.js?v=202612181900"],
+  "scripts": ["https://unpkg.com/globe.gl@2.45.0/dist/globe.gl.min.js", "sun-tiles.js?v=202612181900", "craft.js?v=202612031000", "sunref.js?v=202612301800", "sunglobe.js?v=202612181930", "parkerdata.js?v=202612181930", "wisprstill.js?v=202612181930"],
+  "show": true, "stOn": true,
+  "tiles": [["reference", "on the globe"], ["recent", ""], ["spacecraft", ""], ["parker", ""], ["measured", ""], ["wispr", ""]],
+  "url": "https://theonetheonlythechad.github.io/mother-earth/sun.html", "viewer": true, "wisprApi": true, "wisprReq": 0
+ },
+ "S2_wispr_tile": {
+  "action": "real click on the 'What Parker saw' tile (ref_217); then js read; then js focus() on #ws-show",
+  "at": "2026-12-18T14:11:09.128Z", "focusedBeforeKey": "ws-show", "hash": "#wispr", "historyLen": 2, "selected": {},
+  "show": "Show the image (39 KB)", "state": "not-requested", "stillLine": "The still now: not loaded.", "wisprReq": 0,
+  "historyLen_note": "2 = sources.html then sun.html in this tab; the tile added none"
+ },
+ "S3_wispr_show_enter": {
+  "action": "real Enter key on the focused Show button; js read immediately, then after the load settled",
+  "early": { "active": "ws-h", "at": "2026-12-18T14:11:16.823Z", "state": "loading" },
+  "after": { "active": "ws-h", "at": "2026-12-18T14:11:17.027Z", "img": [960, 1024, true], "ready": "1", "showGone": true, "state": "shown", "stillLine": "The still now: shown.", "wisprReq": ["wispr-inner-20241224T115047.json", "wispr-inner-20241224T115047.webp"] }
+ },
+ "S4_full_link_follows_time": {
+  "action": "real click on the 'Where Parker flew' tile (ref_209); js focus() on #craft-range; real ArrowRight presses",
+  "before": { "active": "craft-range", "at": "2026-12-18T14:11:27.343Z", "full": "https://theonetheonlythechad.github.io/mother-earth/sun.html?design=full#craft-view", "readout": "In the drawing now: the dated example.", "slider": { "aria": "24 Dec 2024, 12:00 UTC", "id": "craft-range", "value": "360" } },
+  "attempt_repeat3": "a key call with repeat 3 sent 1 press, then the tool reported 'The page changed during the key sequence: 1 sent, the rest not' (the page's replaceState); not retried as a batch",
+  "after_1_step": { "aria": "24 Dec 2024, 12:10 UTC", "at": "2026-12-18T14:11:33.466Z", "full": "https://theonetheonlythechad.github.io/mother-earth/sun.html?t=2024-12-24T12%3A10%3A00Z&design=full#craft-view", "historyLen": 2, "pageUrl": "https://theonetheonlythechad.github.io/mother-earth/sun.html?t=2024-12-24T12%3A10%3A00Z#parker", "value": "361", "pdRead_start": "24 Dec 2024, 12:00 to 13:00 UTCThe hour that contains the slider’s time (12:10 UTC); it is drawn as an arc on the orbit." },
+  "after_3_steps": { "aria": "24 Dec 2024, 12:30 UTC", "at": "2026-12-18T14:11:42.325Z", "full": "https://theonetheonlythechad.github.io/mother-earth/sun.html?t=2024-12-24T12%3A30%3A00Z&design=full#craft-view", "fullRef": true, "historyLen": 2, "pageUrl": "https://theonetheonlythechad.github.io/mother-earth/sun.html?t=2024-12-24T12%3A30%3A00Z#parker" }
+ },
+ "S5_full_page_arrival": {
+  "action": "real click on the 'All on one page' link (ref_40, href /mother-earth/sun.html?t=2024-12-24T12%3A30%3A00Z&design=full#craft-view); js read after 6 s",
+  "at": "2026-12-18T14:12:03.002Z", "craftTop": 0, "defer": false, "historyLen": 2, "map": "reference",
+  "modules": ["sunglobe.js?v=202612181930", "wisprstill.js?v=202612181930", "parkerdata.js?v=202612181930"],
+  "scrollY": 1989, "sections": ["sun-globe", "craft-view", "parker-data", "wispr-still", "craft-missions", "craft-sources"],
+  "show": false, "sliderAt": "24 Dec 2024, 12:30 UTC", "stOn": false, "sunTilesRequested": [],
+  "url": "https://theonetheonlythechad.github.io/mother-earth/sun.html?t=2024-12-24T12%3A30%3A00Z&design=full#craft-view", "viewer": false
+ },
+ "S6_full_page_wispr_scroll_attempt1_FAILED": {
+  "action": "js scrollIntoView on #wispr-still, then waited up to 20 s, tab not fronted in the pane",
+  "result": { "after": null, "at": "2026-12-18T14:12:28.373Z", "before": null, "show": false, "wisprReq": [] },
+  "diagnosis_read": { "focus": false, "h": 207, "hidden": false, "state": null, "top": 0, "txt": "loading…", "vh": 841, "vis": "visible" },
+  "reading": "the section was in view but its IntersectionObserver had not fired; the tab was a background tab of the pane ('this tab is not fronted'), which does not paint frames. Kept as a failed attempt, not removed."
+ },
+ "S6_full_page_wispr_scroll_attempt2": {
+  "action": "fronted tab-3 in the pane (tabs_select), no reload; waited up to 15 s",
+  "result": { "at": "2026-12-18T14:12:41.531Z", "img": [960, 1024], "ready": "1", "show": false, "txt": "WHAT PARKER SAW\n\nA dated view from Parker: 24 Dec 2024, 11:50:47 UTC\n\nN\n◀ Sun (o", "wisprReq": ["wispr-inner-20241224T115047.json", "wispr-inner-20241224T115047.webp"] }
+ }
+}

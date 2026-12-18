@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 18 Dec 2026
 
+## 18 Dec, about 16:13 SAST — **Sun viewer released** (merge `c92b39db`, served candidate `31b87843`; live verification 208/208; awaiting GPT's post-release review)
+- **Chad (18 Dec), verbatim:** "Approve: merge and release Sun viewer candidate 31b8784345b0748c7f1baf30fe304e280113008e from sun-tiles-rc, after filing GPT’s final RC PASS and evidence unchanged. Preserve the reviewed served bytes and pins, confirm Pages success, run the pinned 208-path live verification and focused smoke checks, and return the raw evidence for GPT’s post-release review before cleanup. No hub, Worker or settings changes."
+- GPT's final RC review **PASS** filed unchanged (`94232d1d…`, zip `46fb7c64…`); merged `--no-ff` as `c92b39db`; Pages run `50311082613` success.
+- **Live:** pins equal (`6800446f…`, `76c58a2d…`); pinned verifier **208/208, manifest_ok true**; smoke checks: viewer on the new module URLs, WISPR only on Show with focus kept on the heading, full-page link follows the slider and lands on the released page at that time; the full page's scroll-loading still failed once in a background tab and loaded once fronted (both recorded).
+- Record: `reviews/2026-12-18-sun-tiles-rc.md` §10; raw evidence `reviews/evidence/2026-12-18-sun-tiles-release/`. No hub, Worker or settings change. **HOLD** for GPT's post-release review before cleanup.
+
 ## 18 Dec (clock reading unavailable) — **Sun viewer RC prepared for GPT's final review** (served candidate `31b87843`, branch `sun-tiles-rc`; HOLD)
 - **GPT's focused recheck of preview rev 2 `65b6e72f`: PASS for R1, R2 and E1**, filed unchanged (`reviews/2026-12-18-sun-tiles-preview-rev2-recheck-gpt.md`, `f31e79ab…`; zip `fa10ea53…`, 28 members check).
 - **Chad (18 Dec):** "File GPT’s focused PASS and evidence unchanged. Prepare the RC, bumping the three changed-module URLs and correcting the cache/fallback wording. Verify fresh loading, loading with old cached responses, and actual ?design=full navigation; rerun wispr-still-ui on the exact candidate. Preserve attribution for reused evidence. Return the candidate, pins and bounded checks for GPT’s final RC review. No merge or deployment."

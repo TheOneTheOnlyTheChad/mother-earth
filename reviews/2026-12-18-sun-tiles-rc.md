@@ -113,3 +113,16 @@ From clean `git archive` exports (candidate `/tmp/rc-exp2`, main `/tmp/main-exp`
 
 ## 9. Unchanged
 Main, hub 0.6.26, Cloudflare, C1 (blocked public, protected preview untouched), Unified Workspace (paused), `sun-isois-proto` and every other page and asset.
+
+## 10. Release and live verification (18 Dec 2026)
+- **Filed first:** GPT's final RC review (PASS on `31b87843`) and its zip, unchanged, with Chad's Approve line (§0), in records-only commit `a447c7a5` on `sun-tiles-rc`. Before pushing: the merge tip's served files equal the candidate's, the two pins equal the reviewed head `942cd372`, and the manifest `--check` on a clean export of the merge tip reads "equal: 208 paths; added 2, changed 4, removed 0". Main had not moved (`8bfffe22`, the candidate's parent).
+- **Merge:** `c92b39db1bcd5e061c19521126dd1da82d67be49` (`--no-ff`, parents `8bfffe22` and `a447c7a5`), pushed about 14:03:31 UTC.
+- **Pages:** run `50311082613` (pages-build-deployment) for `c92b39db`: build, deploy and report all **success**, completed 14:05:31 UTC (`release/pages-run-50311082613.json`).
+- **Pins, live, before running anything:** manifest 34,458 B sha256 `6800446f…0c`, verifier 25,853 B sha256 `76c58a2d…86`, both equal to §1 (fetched with `no-store`, 14:05:47 UTC).
+- **Pinned verifier, live and unchanged** (the hashed source evaluated as is, built-in browser on Chad's Mac): **208/208, `manifest_ok` true, `bad` []**, 14:05:50–14:06:57 UTC. Raw result object: `release/live-verify-raw-compact.json` (sha256 `551eef10…9b9f`) and `live-verify-raw-pretty.json` (`c9cea4a4…e355`), each equal to the page's own sha256 of that string. An in-page download attempt hit a save dialog and is not used; polling that timed out is recorded; there was no rerun.
+- **Live smoke checks** (`release/live-smoke-raw.json`, raw returns; real clicks and keys; the pane was 592 px wide, so the narrow layout):
+  - `sun.html` opens the viewer and loads `sunglobe.js`, `parkerdata.js`, `wisprstill.js` at `?v=202612181930`; `SunGlobe.drawn()` reports Reference committed; "On the globe now: the reference picture."; Reference badge "on the globe"; no WISPR request.
+  - The WISPR tile (real click): "The still now: not loaded.", Show offered, no request, no history entry. **Enter on Show (real key): focus on `#ws-h` while loading and after**; the still shown (960×1024) with exactly its two files.
+  - The drawing's slider (real ArrowRight, 12:00 → 12:30 in three single steps; one batched attempt sent only its first press, recorded): **"All on one page" follows each step** (`?t=2024-12-24T12:30:00Z&design=full#craft-view`). A real click arrives on the full page at 12:30: no viewer and no host file requested, released section order, the new module URLs, history length unchanged.
+  - The full page's WISPR still loads on scroll as released: **the first attempt failed** while the tab was in the background (not painting; the observer never fired; recorded as a failed attempt); **after fronting the tab it loaded** with its two files and no Show button.
+- **No hub, Worker, collector, Cloudflare or settings change.** Branches are not retired and nothing is cleaned up until GPT's post-release review.

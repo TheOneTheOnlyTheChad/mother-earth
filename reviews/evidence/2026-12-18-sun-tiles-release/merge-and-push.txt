@@ -1,0 +1,3 @@
+merge: c92b39db1bcd5e061c19521126dd1da82d67be49 parents: 8bfffe226cab505643e2e196088f78ed8c3b78b8 a447c7a58e6588d176cdeec9877c276f7871c8a5
+pushed: 8bfffe22..c92b39db main -> main at about 2026-12-18T14:03:31Z
+pre-push checks: served files of the merge tip vs candidate 31b87843: none outside reviews/, docs/, phase1/, STATUS.md, START-HERE.md; pins equal to reviewed head 942cd372 (6800446f…, 76c58a2d…); manifest --check on a clean export of c92b39db: equal: 208 paths; added 2, changed 4, removed 0
