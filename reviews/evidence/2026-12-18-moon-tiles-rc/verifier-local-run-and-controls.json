@@ -1,0 +1,76 @@
+{
+ "normal": {
+  "manifest_ok": true,
+  "checked": 206,
+  "ok": 206,
+  "bad": []
+ },
+ "tamper moon.html": {
+  "manifest_ok": true,
+  "checked": 206,
+  "ok": 205,
+  "bad": [
+   "moon.html"
+  ]
+ },
+ "tamper moon-tiles.js": {
+  "manifest_ok": true,
+  "checked": 206,
+  "ok": 205,
+  "bad": [
+   "moon-tiles.js"
+  ]
+ },
+ "tamper moon-tiles.css": {
+  "manifest_ok": true,
+  "checked": 206,
+  "ok": 205,
+  "bad": [
+   "moon-tiles.css"
+  ]
+ },
+ "tamper moonglobe.js": {
+  "manifest_ok": true,
+  "checked": 206,
+  "ok": 205,
+  "bad": [
+   "moonglobe.js"
+  ]
+ },
+ "tamper moonsci.js": {
+  "manifest_ok": true,
+  "checked": 206,
+  "ok": 205,
+  "bad": [
+   "moonsci.js"
+  ]
+ },
+ "tamper moonpts.js": {
+  "manifest_ok": true,
+  "checked": 206,
+  "ok": 205,
+  "bad": [
+   "moonpts.js"
+  ]
+ },
+ "tamper moonlroc.js": {
+  "manifest_ok": true,
+  "checked": 206,
+  "ok": 205,
+  "bad": [
+   "moonlroc.js"
+  ]
+ },
+ "tamper reviews/evidence/2026-12-18-moon-tiles-rc-manifest.json": {
+  "manifest_ok": false,
+  "checked": 206,
+  "ok": 206,
+  "bad": []
+ },
+ "after_restore": {
+  "manifest_ok": true,
+  "checked": 206,
+  "ok": 206,
+  "bad": []
+ }
+}

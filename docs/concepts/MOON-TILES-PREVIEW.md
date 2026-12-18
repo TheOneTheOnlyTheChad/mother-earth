@@ -40,7 +40,7 @@ Rev 3, 18 Dec 2026 · Claude. Times are SAST. Branch `moon-tiles-preview` from m
 | `moon-tiles.css` (new) | Page-scoped to `body.mt-on`. Rails are 232 px at ≥ 1200 px and 184 px at 900–1199 px; below 900 px the page is one column with the viewer first and the tiles below. A container query places the inspector beside the globe when the viewer is ≥ 880 px wide and under it otherwise. |
 | `moon.html` | A bootstrap after the released scripts, as on SIGNALS: the stylesheet with SRI, then the script with SRI. Either failing gives the full page with a notice. `?design=full` skips the host. The four changed modules get `?v=202612311300`. |
 | `moonglobe.js`, `moonsci.js`, `moonpts.js`, `moonlroc.js` | **Public entry points only** (§4). No science, text or behaviour changes. |
-| `phase1/moon-tiles-preview.test.cjs` (new) | Focused suite A1–A11 and K1–K8, with 8 BREAK modes and a fault-after-moves control. |
+| `phase1/moon-tiles-preview.test.cjs` (new) | Focused suite A1–A11, K1–K8, R1 and R2, with 11 BREAK modes and a fault-after-moves control. 10 of the BREAK modes are discriminating controls (each fails the suite); `stale` is a disclosed passing observer-scope ablation and is not counted as a control (§3). |
 | `phase1/moon-tiles-memory.cjs` (new) | The §5 memory comparison. |
 
 **Layout as built.**
@@ -153,7 +153,7 @@ The `about` and `rebuild` breaks were adjusted so they don't feed back into the 
   - JS (rev 3) `sha384-F1X3VE7dhzzlXI927VUkDssbQSTjtEkNWp9kiDwsVReSJhL+dUNa9GlWrCFay8x/`.
 - **First load:** released plus `moon-tiles.css` and `moon-tiles.js` (A10). The total added is 23,992 B uncompressed (rev 3), about 9.0 KB with gzip -9.
 - **Cap decided (rev 3):** Chad set the host JS cap at **18,000 B**. The rev 2 options are kept below for the record.
-- **Rev 2 cap options:** The R1/R2 fixes add 1,726 B to the host: state derivation for four modules, keyed list updates and the focus fallback. GPT's instruction was not to drop a necessary fix to fit. Options:
+- **Historical, resolved (rev 3): the rev 2 cap options**, kept for the record only: The R1/R2 fixes add 1,726 B to the host: state derivation for four modules, keyed list updates and the focus fallback. GPT's instruction was not to drop a necessary fix to fit. Options:
   - **(a)** Raise the host JS cap to **18,000 B** (397 B headroom over the measured 17,603). **Recommended.** The code stays maintainable, and the cost is about +650 B with gzip.
   - **(b)** Keep 16,000 B and cut user-facing text (the premises and status phrases) and readability by about 1.6 KB. Not recommended: that removes explanation the viewer relies on.
 
