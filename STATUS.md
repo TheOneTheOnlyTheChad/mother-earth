@@ -12,6 +12,16 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 - **Records:** RC record §11; close-out reviews/2026-12-18-moon-tiles-closeout.md; handover reviews/2026-12-18-handover-moon-tiles-closeout.md; START-HERE §0/§2/§5/§6 (O17, §6.3c, §6.4); HANDOVER.md; PROJECT-INDEX; evidence reviews/evidence/2026-12-18-moon-tiles-closeout/.
 - **Served:** unchanged; 206-path pins c158d77f / 0ba4f2b2 in force. No hub, Worker or settings change.
 - **Next (Chad): Sun**, a bounded docs-only layout assessment on his go. **Raise only:** XRS recheck due now (C1 gate); organic soil around 25 Dec; ATAP after 15 Jan 2027.
+- **Addendum (11:22 SAST, clock reading):**
+  - **Records commit** 96a6ecc8: Pages run 50265077728 success (e8cd2dee: 50263568686 success); `--check` on a clean export "equal: 206 paths; added 2, changed 5, removed 0"; nothing outside records changed since ea84d311.
+  - **Mac mirror:** synced preserve-first to 96a6ecc8; log in _sync-preserved/20261218T0920Z-moon-closeout/.
+    - 5,398 paths were already identical.
+    - 9 differed, all earlier Git blobs (no true local edits); each copied to before/ first and hash-checked.
+    - 114 were missing.
+    - 123 written from a delta tar (270bb970…db7b, removed after extraction); after the sync, 5,521/5,521 equal by Git blob, 0 mismatched, 0 missing.
+  - **Project:** 11 → 10 documents (`claude/concepts/MOON-LAYOUT-ASSESSMENT.md`, the rev 2 text of ddeead98, removed; rev 2.1 on main, rev 2 in the bundle and the Mac retained folder); knowledge 117,641 B. START-HERE, PROJECT-INDEX and HANDOVER-CURRENT replaced from Git (the earlier Project copies matched the 17 Dec Git versions).
+  - **Container:** named scratch removed; /tmp/code-sign present.
+  - **Records:** this addendum's commit; the mirror then takes STATUS.md.
 
 ## 18 Dec, 10:22 SAST (clock reading) — **Moon viewer RELEASED: merge ea84d311 live, 206/206** (HOLD for GPT post-release review)
 - **Chad (18 Dec):** "Approve: merge and release Moon viewer candidate 0f40780dcc0fff0b7a3a7bbd199ee4179e341dad from moon-tiles-rc, after filing GPT’s final PASS and evidence unchanged. Preserve the reviewed served bytes and pins, confirm Pages success, run the pinned 206-path live verification and focused smoke checks, and return the evidence for GPT’s post-release review before cleanup. No hub, Worker or settings changes."
