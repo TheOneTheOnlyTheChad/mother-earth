@@ -1,0 +1,13 @@
+FAIL  A1/rule 2 mg-height-leg lives in the scene key (under the globe, outside every inspector)
+FAIL  K1 height legend visible under the globe
+  layout 1440: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 1280: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 1200: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 1199: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 1024: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 900: globe 446 px, canvas 444 px, first tile at 270 px
+  layout 899: globe 560 px, canvas 558 px, first tile at 1438 px
+  layout 390: globe 320 px, canvas 318 px, first tile at 1478 px
+  layout 360: globe 295 px, canvas 293 px, first tile at 1518 px
+
+166 passed, 2 failed (BREAK=legend)

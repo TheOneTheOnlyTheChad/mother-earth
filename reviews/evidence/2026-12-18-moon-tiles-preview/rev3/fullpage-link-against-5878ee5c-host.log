@@ -1,0 +1,9 @@
+FAIL  R3 after the dated example: link carries the current ?t=, keep=1 and design=full, no fragment
+      got: {"t":"2026-06-10T12:00:00Z","href":"http://127.0.0.1:8899/moon.html?t=2026-07-01T00%3A00%3A00Z&keep=1&design=full","ht":"2026-07-01T00:00:00Z","keep":"1","design":"full","hash":""}
+FAIL  R3 after the slider: link carries the current ?t=, keep=1 and design=full, no fragment
+      got: {"t":"2026-06-10T12:02:00Z","href":"http://127.0.0.1:8899/moon.html?t=2026-07-01T00%3A00%3A00Z&keep=1&design=full","ht":"2026-07-01T00:00:00Z","keep":"1","design":"full","hash":""}
+FAIL  R3 following the link opens the full page at the current time with the other parameter
+      got: "http://127.0.0.1:8899/moon.html?t=2026-07-01T00%3A00%3A00Z&keep=1&design=full"
+  full page craft state: {"body":"moon","status":"ready","problem":null,"hubNote":null,"t":"2026-07-01T00:00:00Z","tRaw":"2026-07-01T00:00:00Z","kind":null,"i":-1,"n":0,"geo":null,"hasExample":true,"hasToday":false,"rev":"craft-moon-2026-06-R1"}
+
+6 passed, 3 failed (HOSTJS=<5878ee5c moon-tiles.js>)

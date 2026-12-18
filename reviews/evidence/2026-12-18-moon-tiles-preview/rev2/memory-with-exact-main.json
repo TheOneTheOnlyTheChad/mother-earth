@@ -1,0 +1,455 @@
+{
+ "main": [
+  {
+   "label": "after load",
+   "jsHeapUsed": 6939620,
+   "heapUsage": {
+    "usedSize": 6998736,
+    "totalSize": 7725056,
+    "embedderHeapUsedSize": 1719848,
+    "backingStorageSize": 38802503
+   },
+   "jsHeapTotal": 7725056,
+   "nodes": 1102,
+   "listeners": 106,
+   "documents": 2,
+   "renderer": {
+    "textures": 1,
+    "geometries": 1
+   },
+   "caches": {
+    "height": {
+     "grid": false,
+     "tex": false
+    },
+    "temp": {
+     "grid": false,
+     "noon": false,
+     "mid": false
+    },
+    "lend": {
+     "grid": false,
+     "tex": false
+    },
+    "lamp": {
+     "grid": false,
+     "tex": false
+    },
+    "minirf": {
+     "grid": false,
+     "tex": false
+    },
+    "pts": false
+   },
+   "scene": null,
+   "requests": 19,
+   "browserTreeRss": 843542528
+  },
+  {
+   "label": "after cycle 1",
+   "jsHeapUsed": 8845476,
+   "heapUsage": {
+    "usedSize": 8860548,
+    "totalSize": 9822208,
+    "embedderHeapUsedSize": 1990608,
+    "backingStorageSize": 56483407
+   },
+   "jsHeapTotal": 9822208,
+   "nodes": 1169,
+   "listeners": 106,
+   "documents": 2,
+   "renderer": {
+    "textures": 9,
+    "geometries": 1
+   },
+   "caches": {
+    "height": {
+     "grid": true,
+     "tex": true
+    },
+    "temp": {
+     "grid": true,
+     "noon": true,
+     "mid": true
+    },
+    "lend": {
+     "grid": true,
+     "tex": true
+    },
+    "lamp": {
+     "grid": true,
+     "tex": true
+    },
+    "minirf": {
+     "grid": true,
+     "tex": true
+    },
+    "pts": true
+   },
+   "scene": null,
+   "requests": 35,
+   "browserTreeRss": 1052082176
+  },
+  {
+   "label": "after cycle 2",
+   "jsHeapUsed": 9003540,
+   "heapUsage": {
+    "usedSize": 9011076,
+    "totalSize": 9822208,
+    "embedderHeapUsedSize": 1883592,
+    "backingStorageSize": 56483407
+   },
+   "jsHeapTotal": 9822208,
+   "nodes": 1169,
+   "listeners": 106,
+   "documents": 2,
+   "renderer": {
+    "textures": 17,
+    "geometries": 1
+   },
+   "caches": {
+    "height": {
+     "grid": true,
+     "tex": true
+    },
+    "temp": {
+     "grid": true,
+     "noon": true,
+     "mid": true
+    },
+    "lend": {
+     "grid": true,
+     "tex": true
+    },
+    "lamp": {
+     "grid": true,
+     "tex": true
+    },
+    "minirf": {
+     "grid": true,
+     "tex": true
+    },
+    "pts": true
+   },
+   "scene": null,
+   "requests": 39,
+   "browserTreeRss": 1084612608
+  },
+  {
+   "pageErrors": [],
+   "webglContextLost": false
+  }
+ ],
+ "released": [
+  {
+   "label": "after load",
+   "jsHeapUsed": 6934668,
+   "heapUsage": {
+    "usedSize": 6998660,
+    "totalSize": 7987200,
+    "embedderHeapUsedSize": 1643952,
+    "backingStorageSize": 38803226
+   },
+   "jsHeapTotal": 7987200,
+   "nodes": 1105,
+   "listeners": 106,
+   "documents": 2,
+   "renderer": {
+    "textures": 1,
+    "geometries": 1
+   },
+   "caches": {
+    "height": {
+     "grid": false,
+     "tex": false
+    },
+    "temp": {
+     "grid": false,
+     "noon": false,
+     "mid": false
+    },
+    "lend": {
+     "grid": false,
+     "tex": false
+    },
+    "lamp": {
+     "grid": false,
+     "tex": false
+    },
+    "minirf": {
+     "grid": false,
+     "tex": false
+    },
+    "pts": false
+   },
+   "scene": null,
+   "requests": 19,
+   "browserTreeRss": 828354560
+  },
+  {
+   "label": "after cycle 1",
+   "jsHeapUsed": 8859236,
+   "heapUsage": {
+    "usedSize": 8875836,
+    "totalSize": 9822208,
+    "embedderHeapUsedSize": 1930424,
+    "backingStorageSize": 56484130
+   },
+   "jsHeapTotal": 9822208,
+   "nodes": 1172,
+   "listeners": 106,
+   "documents": 2,
+   "renderer": {
+    "textures": 9,
+    "geometries": 1
+   },
+   "caches": {
+    "height": {
+     "grid": true,
+     "tex": true
+    },
+    "temp": {
+     "grid": true,
+     "noon": true,
+     "mid": true
+    },
+    "lend": {
+     "grid": true,
+     "tex": true
+    },
+    "lamp": {
+     "grid": true,
+     "tex": true
+    },
+    "minirf": {
+     "grid": true,
+     "tex": true
+    },
+    "pts": true
+   },
+   "scene": null,
+   "requests": 35,
+   "browserTreeRss": 1015853056
+  },
+  {
+   "label": "after cycle 2",
+   "jsHeapUsed": 9010396,
+   "heapUsage": {
+    "usedSize": 9027092,
+    "totalSize": 10084352,
+    "embedderHeapUsedSize": 1810288,
+    "backingStorageSize": 56484130
+   },
+   "jsHeapTotal": 10084352,
+   "nodes": 1172,
+   "listeners": 106,
+   "documents": 2,
+   "renderer": {
+    "textures": 17,
+    "geometries": 1
+   },
+   "caches": {
+    "height": {
+     "grid": true,
+     "tex": true
+    },
+    "temp": {
+     "grid": true,
+     "noon": true,
+     "mid": true
+    },
+    "lend": {
+     "grid": true,
+     "tex": true
+    },
+    "lamp": {
+     "grid": true,
+     "tex": true
+    },
+    "minirf": {
+     "grid": true,
+     "tex": true
+    },
+    "pts": true
+   },
+   "scene": null,
+   "requests": 38,
+   "browserTreeRss": 1056571392
+  },
+  {
+   "pageErrors": [],
+   "webglContextLost": false
+  }
+ ],
+ "preview": [
+  {
+   "label": "after load",
+   "jsHeapUsed": 7028488,
+   "heapUsage": {
+    "usedSize": 7087684,
+    "totalSize": 7725056,
+    "embedderHeapUsedSize": 1799120,
+    "backingStorageSize": 38824299
+   },
+   "jsHeapTotal": 7725056,
+   "nodes": 1349,
+   "listeners": 112,
+   "documents": 2,
+   "renderer": {
+    "textures": 1,
+    "geometries": 1
+   },
+   "caches": {
+    "height": {
+     "grid": false,
+     "tex": false
+    },
+    "temp": {
+     "grid": false,
+     "noon": false,
+     "mid": false
+    },
+    "lend": {
+     "grid": false,
+     "tex": false
+    },
+    "lamp": {
+     "grid": false,
+     "tex": false
+    },
+    "minirf": {
+     "grid": false,
+     "tex": false
+    },
+    "pts": false
+   },
+   "scene": {
+    "M": null,
+    "P": null,
+    "saved": false,
+    "earth": false,
+    "lit": "",
+    "lro": "",
+    "pts": "",
+    "lroc": "",
+    "cr": false
+   },
+   "requests": 21,
+   "browserTreeRss": 815898624
+  },
+  {
+   "label": "after cycle 1",
+   "jsHeapUsed": 8997300,
+   "heapUsage": {
+    "usedSize": 9012360,
+    "totalSize": 10084352,
+    "embedderHeapUsedSize": 2289960,
+    "backingStorageSize": 56506264
+   },
+   "jsHeapTotal": 10084352,
+   "nodes": 1448,
+   "listeners": 112,
+   "documents": 2,
+   "renderer": {
+    "textures": 9,
+    "geometries": 1
+   },
+   "caches": {
+    "height": {
+     "grid": true,
+     "tex": true
+    },
+    "temp": {
+     "grid": true,
+     "noon": true,
+     "mid": true
+    },
+    "lend": {
+     "grid": true,
+     "tex": true
+    },
+    "lamp": {
+     "grid": true,
+     "tex": true
+    },
+    "minirf": {
+     "grid": true,
+     "tex": true
+    },
+    "pts": true
+   },
+   "scene": {
+    "M": null,
+    "P": null,
+    "saved": false,
+    "earth": false,
+    "lit": "",
+    "lro": "",
+    "pts": "",
+    "lroc": "",
+    "cr": false
+   },
+   "requests": 37,
+   "browserTreeRss": 1047212032
+  },
+  {
+   "label": "after cycle 2",
+   "jsHeapUsed": 9168304,
+   "heapUsage": {
+    "usedSize": 9189032,
+    "totalSize": 10084352,
+    "embedderHeapUsedSize": 2270760,
+    "backingStorageSize": 56506264
+   },
+   "jsHeapTotal": 10084352,
+   "nodes": 1448,
+   "listeners": 112,
+   "documents": 2,
+   "renderer": {
+    "textures": 17,
+    "geometries": 1
+   },
+   "caches": {
+    "height": {
+     "grid": true,
+     "tex": true
+    },
+    "temp": {
+     "grid": true,
+     "noon": true,
+     "mid": true
+    },
+    "lend": {
+     "grid": true,
+     "tex": true
+    },
+    "lamp": {
+     "grid": true,
+     "tex": true
+    },
+    "minirf": {
+     "grid": true,
+     "tex": true
+    },
+    "pts": true
+   },
+   "scene": {
+    "M": null,
+    "P": null,
+    "saved": false,
+    "earth": false,
+    "lit": "",
+    "lro": "",
+    "pts": "",
+    "lroc": "",
+    "cr": false
+   },
+   "requests": 41,
+   "browserTreeRss": 1085472768
+  },
+  {
+   "pageErrors": [],
+   "webglContextLost": false
+  }
+ ]
+}

@@ -246,5 +246,6 @@
     const ctl = $('mg-ctl'); if (ctl && ctl.hidden) { clearInterval(poll); row.hidden = true; if (why0) why0.hidden = true; } }, 200);
   paint();
   window.MoonPts = { state: () => ({ on: S.on, state: S.state, why: S.why, sel: S.sel, cur: S.cur, drawn: S.drawn, sets: S.sets, owned: OWN.size, freed: S.freed, draws: S.draws, subscribed: !!S.unsub, cached: !!S.data, ms: { ...S.ms } }),
-    data: () => S.data, nearest, facing, lutIndex, LUT, F };   // test aids
+    data: () => S.data, nearest, facing, lutIndex, LUT, F,   // test aids
+    off: () => { if (S.on) close(); } };   // the released Hide action, for the Moon viewer's scene key
 })();

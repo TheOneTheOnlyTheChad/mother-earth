@@ -273,10 +273,18 @@
 </main>
 <script src="craft.js?v=202612071000"></script>
 <script src="moonlight.js?v=202612071100"></script>
-<script src="moonglobe.js?v=202612291900"></script>
-<script src="moonsci.js?v=202612291000"></script>
-<script src="moonpts.js?v=202612300400"></script>
-<script src="moonlroc.js?v=202612261700"></script>
+<script src="moonglobe.js?v=202612311300"></script>
+<script src="moonsci.js?v=202612311300"></script>
+<script src="moonpts.js?v=202612311300"></script>
+<script src="moonlroc.js?v=202612311300"></script>
 <script src="mooncrater.js?v=202612271200"></script>
+<script>/* Moon viewer (tiles host), preview. moon.html?design=full is the released page without it. The host starts only after its style sheet has loaded
+ and passed its fingerprint; if either file fails, this stays the full page with a notice. One outcome only. */
+(()=>{if(/(^|&)design=full(&|$)/.test(location.search.slice(1)))return;let done=false;
+const note=w=>{const p=document.createElement('p');p.className='mt-banner';p.setAttribute('role','status');p.textContent='The Moon viewer could not be loaded ('+w+'). The page below is the full page, with every part.';document.getElementById('craft-main').prepend(p)};
+const c=document.createElement('link');c.rel='stylesheet';c.href='moon-tiles.css?v=202612311300';c.integrity='sha384-cKSofmkXOhNWq89EoIFrO8vkU2f8GNx7W34ijZMxFYnSrO1Fy9svFofZYtXQYQpu';
+c.onerror=()=>{if(done)return;done=true;c.remove();note('its style sheet could not be fetched or did not match its fingerprint')};
+c.onload=()=>{if(done)return;done=true;const s=document.createElement('script');s.src='moon-tiles.js?v=202612311300';s.integrity='sha384-F1X3VE7dhzzlXI927VUkDssbQSTjtEkNWp9kiDwsVReSJhL+dUNa9GlWrCFay8x/';s.onerror=()=>{note('its script could not be fetched or did not match its fingerprint')};document.body.appendChild(s)};
+document.head.appendChild(c)})();</script>
 </body>
 </html>

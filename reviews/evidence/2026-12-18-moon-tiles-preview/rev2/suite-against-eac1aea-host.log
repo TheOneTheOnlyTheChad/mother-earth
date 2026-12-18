@@ -1,0 +1,24 @@
+FAIL  R1 unsupported time: no "on the globe" claim in the inspector
+      got: "The dated path is on the globe now."
+FAIL  R1 unsupported time: LRO tile badge hidden
+FAIL  R1 unsupported time: scene key keeps the item with Off and says nothing is drawn
+      got: ["The picture, evenly lit · NASA SVS mapAbout this","LRO dated path · 10–11 June 2026About thisOff"]
+FAIL  R1 LRO file loading: loading, no claim, no badge
+      got: "The dated path is on the globe now."
+FAIL  R1 LRO file fails (late, other inspector): scene key says it could not be loaded, Off kept, no badge
+      got: ["The picture, evenly lit · NASA SVS mapAbout this","LRO dated path · 10–11 June 2026About thisOff"]
+FAIL  R1 laser loading: no claim, no badge
+      got: "On the globe now."
+FAIL  R1 laser failed: no claim, no badge, Off kept, released message under the globe
+      got: ["On the globe now.","Laser returns unavailable — the file could not be loaded (HTTP 500). Everything else works as before."]
+FAIL  R1 lighting unavailable: no claim, no badge, picture evenly lit, Off kept, reason visible
+      got: ["On the globe now.",["The picture, lit as now · your clock’s current UTC minuteAbout thisOff"]]
+FAIL  R2 keyboard Off on LRO: focus on the visible scene-key heading, Height still selected
+      got: "BODY"
+FAIL  R2 keyboard Off on height: focus on the heading, Temperature still selected, map off
+      got: "BODY"
+FAIL  R2 keyboard Off on the Apollo 11 site (released handler focuses a hidden button): focus on the heading
+      got: "BODY"
+FAIL  R2 keyboard Cancel: focus on the heading, Neutron record still selected
+      got: "BODY"
+FAIL  suite stopped on an error: page.focus: Timeout 30000ms exceeded. | Call log: | [2m  - waiting for locator('#mt-sum li[data-k=lro] .mt-off')[22m
