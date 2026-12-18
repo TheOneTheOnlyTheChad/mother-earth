@@ -726,7 +726,8 @@
   const hookUp = setInterval(() => { const h = MG(); if (h) { clearInterval(hookUp); h.onClick((lat, lng) => { if (MS.active) LAYER[MS.active].readAt(lat, lng, 'clicked'); }); } }, 200);
   paint();
   // test aids
-  window.MoonScience = { state: () => ({ active: MS.active, saved: MS.saved, entry: MS.entry, pending: MS.pend && MS.pend.target, token: MS.tok, commits: MS.commits }) };
+  window.MoonScience = { state: () => ({ active: MS.active, saved: MS.saved, entry: MS.entry, pending: MS.pend && MS.pend.target, token: MS.tok, commits: MS.commits }),
+    off: () => { if (MS.active) leave(); }, cancel: () => cancel() };   // the released Hide and cancel actions, for the Moon viewer's scene key
   window.MoonHeight = { state: () => ({ on: MS.active === 'height' || (MS.pend && MS.pend.target === 'height') || false, phase: MS.pend && MS.pend.target === 'height' ? 'loading' : MS.active === 'height' ? 'on' : 'off',
       token: MS.tok, cached: { grid: !!H.grid, tex: !!H.texUrl }, prev: MS.saved, revoked: H.revoked, decodeMs: H.decodeMs, texMs: H.texMs }),
     value: (lat, lng) => H.grid ? H.grid[hIndex(lat, lng)] : null, index: hIndex, grid: () => H.grid };

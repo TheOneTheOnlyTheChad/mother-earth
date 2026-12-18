@@ -1,0 +1,2 @@
+FAIL F the carried LAMP wording is in place ("included in", not "copied into"); the Sources page prints no NaN or undefined {"sec":"<h2 id=\"moonminirf\">Moon radar polarization ratio — Mini-RF on LRO, south of 70°S (archived radar mosaic; optional map on the Moon page)</h2>\n  <p><b>What it is.</b> <span class=\"ev obs\">Measured</span> On <a href=\"moon.html\">the Moon page</a>, “Show south-polar radar CPR (Mini-RF)” d
+moon-minirf-ui: 117 passed, 1 failed

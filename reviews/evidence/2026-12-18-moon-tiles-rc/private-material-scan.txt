@@ -1,0 +1,29 @@
+Private-material scan, candidate 0f40780d vs main 44a5f9ea (git diff, added and changed text files; zips listed and their members scanned)
+88
+-- emails (any @domain.tld):
+-- phone-like (+27 / 0xx xxx xxxx):
+0
+-- private paths and secrets (_source-data, _private, KEYS.md, api key/token/secret):
+      2 _source-data/moon-lro-science-12b
+      4 _source-data/moon-lro-science-12b/lolardr_132161507.
+-- binary/image files added:
+reviews/evidence/2026-12-18-moon-layout-assessment-rev1-review-gpt/MOON-LAYOUT-ASSESSMENT-REV1-REVIEW-EVIDENCE-2026-12-18.zip
+reviews/evidence/2026-12-18-moon-layout-assessment-rev2-recheck-gpt/MOON-LAYOUT-ASSESSMENT-REV2-RECHECK-EVIDENCE-2026-12-18.zip
+reviews/evidence/2026-12-18-moon-tiles-preview-rev2-recheck-gpt/MOON-TILES-PREVIEW-REV2-RECHECK-EVIDENCE-2026-12-18.zip
+reviews/evidence/2026-12-18-moon-tiles-preview-rev3-recheck-gpt/MOON-TILES-PREVIEW-REV3-RECHECK-EVIDENCE-2026-12-18.zip
+reviews/evidence/2026-12-18-moon-tiles-preview-review-gpt/MOON-TILES-PREVIEW-REVIEW-EVIDENCE-2026-12-18.zip
+reviews/evidence/2026-12-18-moon-tiles-preview/1024-picture.png
+reviews/evidence/2026-12-18-moon-tiles-preview/1440-K1-height-shown-temperature-inspector.png
+reviews/evidence/2026-12-18-moon-tiles-preview/1440-lro-lit-path.png
+reviews/evidence/2026-12-18-moon-tiles-preview/1440-picture.png
+reviews/evidence/2026-12-18-moon-tiles-preview/390-tiles.png
+reviews/evidence/2026-12-18-moon-tiles-preview/390-top.png
+-- zip members scanned for emails:
+reviews/evidence/2026-12-18-moon-layout-assessment-rev1-review-gpt/MOON-LAYOUT-ASSESSMENT-REV1-REVIEW-EVIDENCE-2026-12-18.zip: none
+reviews/evidence/2026-12-18-moon-layout-assessment-rev2-recheck-gpt/MOON-LAYOUT-ASSESSMENT-REV2-RECHECK-EVIDENCE-2026-12-18.zip: none
+reviews/evidence/2026-12-18-moon-tiles-preview-rev2-recheck-gpt/MOON-TILES-PREVIEW-REV2-RECHECK-EVIDENCE-2026-12-18.zip: none
+reviews/evidence/2026-12-18-moon-tiles-preview-rev3-recheck-gpt/MOON-TILES-PREVIEW-REV3-RECHECK-EVIDENCE-2026-12-18.zip: none
+reviews/evidence/2026-12-18-moon-tiles-preview-review-gpt/MOON-TILES-PREVIEW-REVIEW-EVIDENCE-2026-12-18.zip: none
+-- ionogram render / opened-ionogram paths:
+(end)
+-- note: the only private-folder strings are the path name '_source-data/moon-lro-science-12b' in two copied released-suite logs (the suite prints which private input is absent); the same path name is already public on main in REGISTER.md, STATUS.md and an archived handover. No file contents, emails, phone numbers, keys or tokens.

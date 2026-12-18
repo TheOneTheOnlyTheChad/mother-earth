@@ -1,0 +1,40 @@
+FAIL  K2 lighting paused while the map is shown
+      got: ["The picture, lit as now · your clock’s current UTC minuteAbout thisOff"]
+FAIL  K3 success: pending shown with Cancel
+      got: ["The picture, evenly lit · NASA SVS mapAbout this"]
+FAIL  K3 late success commits height and the scene key updates
+      got: ["Loading height…About thisCancel","The picture, evenly lit · NASA SVS mapAbout this"]
+FAIL  K3 announced once
+FAIL  K3 fail: pending shown with Cancel
+      got: ["The picture, evenly lit · NASA SVS mapAbout this"]
+FAIL  K3 cancel: pending shown with Cancel
+      got: ["The picture, evenly lit · NASA SVS mapAbout this"]
+FAIL  R1 unsupported time: no "on the globe" claim in the inspector
+      got: "Not on the globe now."
+FAIL  R1 unsupported time: scene key keeps the item with Off and says nothing is drawn
+      got: ["The picture, evenly lit · NASA SVS mapAbout this"]
+FAIL  R1 back to a valid dated time: labels follow the drawn state without another tile click
+      got: ["Requested · on, but no dated position at this time: nothing drawn.",["The picture, evenly lit · NASA SVS mapAbout this","LRO dated path · 10–11 June 2026 · on, but no dated position at this time: nothing drawnAbout thisOff"]]
+FAIL  R1 LRO file loading: loading, no claim, no badge
+      got: "Not on the globe now."
+FAIL  R1 LRO file fails (late, other inspector): scene key says it could not be loaded, Off kept, no badge
+      got: ["The picture, evenly lit · NASA SVS mapAbout this","LRO dated path · 10–11 June 2026 · loading…About thisOff"]
+FAIL  R1 laser loading: no claim, no badge
+      got: "Not on the globe now."
+FAIL  R1 laser failed: no claim, no badge, Off kept, released message under the globe
+      got: ["Not on the globe now.","Laser returns unavailable — the file could not be loaded (HTTP 500). Everything else works as before."]
+FAIL  R1 lighting unavailable: no claim, no badge, picture evenly lit, Off kept, reason visible
+      got: ["Not on the globe now.",["The picture, evenly lit · NASA SVS mapAbout this"]]
+FAIL  R2 ... and the laser item now reads as drawn
+      got: ["The picture, evenly lit · NASA SVS mapAbout this","LRO dated path · 10–11 June 2026About thisOff"]
+  layout 1440: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 1280: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 1200: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 1199: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 1024: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 900: globe 446 px, canvas 444 px, first tile at 270 px
+  layout 899: globe 560 px, canvas 558 px, first tile at 1438 px
+  layout 390: globe 320 px, canvas 318 px, first tile at 1478 px
+  layout 360: globe 295 px, canvas 293 px, first tile at 1518 px
+
+177 passed, 15 failed (BREAK=nolate)

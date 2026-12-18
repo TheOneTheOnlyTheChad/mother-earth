@@ -1,0 +1,11 @@
+measure: upload 29 ms; ready after 1597 ms (incl. a 1,500 ms routed delay); colour space srgb
+Error: Cannot find module 'astronomy-engine'
+Require stack:
+- /tmp/exp-main/phase1/sky-moon-texture-ui.test.cjs
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    at Function.resolve (node:internal/modules/helpers:157:19)
+    at refRotation (/tmp/exp-main/phase1/sky-moon-texture-ui.test.cjs:73:32)
+    at /tmp/exp-main/phase1/sky-moon-texture-ui.test.cjs:200:35 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [ '/tmp/exp-main/phase1/sky-moon-texture-ui.test.cjs' ]
+}

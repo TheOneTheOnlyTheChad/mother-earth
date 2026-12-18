@@ -72,7 +72,8 @@
   $('mg-near').addEventListener('click', () => go(0, 0));
   $('mg-far').addEventListener('click', () => go(0, 180));
   for (const [id, dlat, dlng] of [['mg-west', 0, -15], ['mg-east', 0, 15], ['mg-north', 15, 0], ['mg-south', -15, 0]]) $(id).addEventListener('click', () => turn(dlat, dlng));
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (globe) { globe.width(el.clientWidth).height(el.clientHeight); globe.controls().maxDistance = 100 * (1 + ALT()); if (lit.earth) enterEarth(); } }, 120); });
+  const fit = () => { if (globe) { globe.width(el.clientWidth).height(el.clientHeight); globe.controls().maxDistance = 100 * (1 + ALT()); if (lit.earth) enterEarth(); } };   // also MoonGlobe.resize(): the Moon viewer calls it when the globe's box changes size
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(fit, 120); });
 
   // ---------- LRO's dated path (off by default)
   const LRO = { url: 'assets/moon/craft-moon-me-2026-06-R1.json?v=1', rev: 'craft-moon-me-2026-06-R1', from: 'craft-moon-2026-06-R1',
@@ -304,5 +305,7 @@
       cam: globe ? { fov: globe.camera().fov, far: globe.camera().far, dist: globe.camera().position.length(), maxDistance: globe.controls().maxDistance } : null }),
     lightTick: () => tickLit(), shade: v => { if (lit.uni) lit.uni.mgOn.value = v ? 1 : 0; }, screen: (lat, lng) => globe ? globe.getScreenCoords(lat, lng, 0) : null,
     lro: () => ({ on: ov.on, err: ov.err, loaded: !!ov.data, drawn: ov.drawn ? { ...ov.drawn, behind: behind(ov.drawn.marker) } : null }),
-    toGlobe, globe: () => globe, height };
+    toGlobe, globe: () => globe, height,
+    // public entry points for the Moon viewer (moon-tiles.js): the released actions, without synthetic clicks
+    resize: fit, lroOff: () => { if (ov.on) { ov.on = false; drawOverlay(); } }, litOff: () => { if (litB && !litB.disabled && lit.on) litTo(false); } };
 })();

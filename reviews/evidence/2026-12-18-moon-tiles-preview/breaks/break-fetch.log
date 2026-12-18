@@ -1,0 +1,31 @@
+FAIL  A2 tile height: no scene change
+      got: {"M":null,"P":"height","saved":false,"lit":false,"earth":false,"lro":false,"pts":false,"lroc":false,"cr":false}
+FAIL  A2 tile temperature: no scene change
+      got: {"M":"height","P":null,"saved":false,"lit":false,"earth":false,"lro":false,"pts":false,"lroc":false,"cr":false}
+FAIL  A2 tile neutron: no scene change
+      got: {"M":"height","P":null,"saved":false,"lit":false,"earth":false,"lro":false,"pts":false,"lroc":false,"cr":false}
+FAIL  A2 tile farUV: no scene change
+      got: {"M":"height","P":null,"saved":false,"lit":false,"earth":false,"lro":false,"pts":false,"lroc":false,"cr":false}
+FAIL  A2 tile radar: no scene change
+      got: {"M":"height","P":null,"saved":false,"lit":false,"earth":false,"lro":false,"pts":false,"lroc":false,"cr":false}
+FAIL  A2 tile lro: no scene change
+      got: {"M":"height","P":null,"saved":false,"lit":false,"earth":false,"lro":false,"pts":false,"lroc":false,"cr":false}
+FAIL  A2 tile crater: no scene change
+      got: {"M":"height","P":null,"saved":false,"lit":false,"earth":false,"lro":false,"pts":false,"lroc":false,"cr":false}
+FAIL  A2 tile laser: no scene change
+      got: {"M":"height","P":null,"saved":false,"lit":false,"earth":false,"lro":false,"pts":false,"lroc":false,"cr":false}
+FAIL  A2 tile apollo11: no scene change
+      got: {"M":"height","P":null,"saved":false,"lit":false,"earth":false,"lro":false,"pts":false,"lroc":false,"cr":false}
+FAIL  A2 tile picture: no scene change
+      got: {"M":"height","P":null,"saved":false,"lit":false,"earth":false,"lro":false,"pts":false,"lroc":false,"cr":false}
+FAIL  A3 history.state and ?t= kept by tiles and About this; no entries
+      got: {"len":2,"state":{"keep":1},"url":"moon.html?t=2026-06-10T12:00:00Z#height"}
+FAIL  A3 Back across a manual fragment selects again without a scene change
+      got: {"S":"picture","started":true,"dead":false,"scene":{"M":"height","P":null,"saved":false,"lit":false,"earth":false,"lro":false,"pts":false,"lroc":false,"cr":false}}
+FAIL  A2 zero requests from tiles, About this, fragments and hashchange
+      got: ["http://127.0.0.1:8899/assets/moon/lola/ldem8-v31-m-R1.i16.gz?v=1","http://127.0.0.1:8899/assets/moon/lola/ldem8-v31-colour-R1.png?v=1"]
+FAIL  A3 the 4 manual fragment changes are the only added entries
+      got: [2,5]
+FAIL  A2 still zero requests
+      got: ["http://127.0.0.1:8899/assets/moon/lola/ldem8-v31-m-R1.i16.gz?v=1","http://127.0.0.1:8899/assets/moon/lola/ldem8-v31-colour-R1.png?v=1"]
+FAIL  suite stopped on an error: page.waitForFunction: Timeout 30000ms exceeded. |     at waitM (phase1/moon-tiles-preview.test.cjs:65:29) |     at phase1/moon-tiles-preview.test.cjs:131:65

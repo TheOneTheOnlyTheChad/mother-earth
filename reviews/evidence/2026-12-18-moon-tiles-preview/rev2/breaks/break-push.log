@@ -1,0 +1,25 @@
+FAIL  A3 history.state and ?t= kept by tiles and About this; no entries
+      got: {"len":14,"state":{"keep":1},"url":"moon.html?t=2026-06-10T12:00:00Z#picture"}
+FAIL  A3 the 4 manual fragment changes are the only added entries
+      got: [2,18]
+FAIL  A3 Mission and sources jump focuses Sources, no entry
+FAIL  A3 legend Sources link adds no entry
+FAIL  K5 no history entry, ?t= kept, #lro
+      got: {"len":8,"state":null,"url":"moon.html?t=2026-06-10T12:00:00Z#lro"}
+FAIL  K5b the spacecraft drawing: LRO view, example button focused, no entry
+      got: "craft-example"
+FAIL  K7 no entries added
+      got: [3,6]
+FAIL  K7 Back to Earth returns to the Sky (history.back)
+      got: "http://127.0.0.1:8899/moon.html#lro"
+  layout 1440: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 1280: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 1200: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 1199: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 1024: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 900: globe 446 px, canvas 444 px, first tile at 270 px
+  layout 899: globe 560 px, canvas 558 px, first tile at 1438 px
+  layout 390: globe 320 px, canvas 318 px, first tile at 1478 px
+  layout 360: globe 295 px, canvas 293 px, first tile at 1518 px
+
+184 passed, 8 failed (BREAK=push)

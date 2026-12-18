@@ -1,0 +1,20 @@
+FAIL  R1 unsupported time: no "on the globe" claim in the inspector
+      got: "The dated path is on the globe now."
+FAIL  R1 unsupported time: LRO tile badge hidden
+FAIL  R1 unsupported time: scene key keeps the item with Off and says nothing is drawn
+      got: ["The picture, evenly lit · NASA SVS mapAbout this","LRO dated path · 10–11 June 2026About thisOff"]
+FAIL  R1 LRO file loading: loading, no claim, no badge
+      got: "The dated path is on the globe now."
+FAIL  R1 LRO file fails (late, other inspector): scene key says it could not be loaded, Off kept, no badge
+      got: ["The picture, evenly lit · NASA SVS mapAbout this","LRO dated path · 10–11 June 2026About thisOff"]
+  layout 1440: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 1280: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 1200: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 1199: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 1024: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 900: globe 446 px, canvas 444 px, first tile at 270 px
+  layout 899: globe 560 px, canvas 558 px, first tile at 1438 px
+  layout 390: globe 320 px, canvas 318 px, first tile at 1478 px
+  layout 360: globe 295 px, canvas 293 px, first tile at 1518 px
+
+187 passed, 5 failed (BREAK=enabled)

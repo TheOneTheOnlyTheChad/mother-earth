@@ -1,0 +1,22 @@
+FAIL  K2 lighting paused while the map is shown
+      got: ["The picture, lit as now · your clock’s current UTC minuteAbout thisOff"]
+FAIL  K3 success: pending shown with Cancel
+      got: ["The picture, evenly lit · NASA SVS mapAbout this"]
+FAIL  K3 late success commits height and the scene key updates
+      got: ["Loading height…About thisCancel","The picture, evenly lit · NASA SVS mapAbout this"]
+FAIL  K3 announced once
+FAIL  K3 fail: pending shown with Cancel
+      got: ["The picture, evenly lit · NASA SVS mapAbout this"]
+FAIL  K3 cancel: pending shown with Cancel
+      got: ["The picture, evenly lit · NASA SVS mapAbout this"]
+  layout 1440: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 1280: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 1200: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 1199: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 1024: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 900: globe 446 px, canvas 444 px, first tile at 270 px
+  layout 899: globe 560 px, canvas 558 px, first tile at 1438 px
+  layout 390: globe 320 px, canvas 318 px, first tile at 1478 px
+  layout 360: globe 295 px, canvas 293 px, first tile at 1518 px
+
+162 passed, 6 failed (BREAK=nolate)

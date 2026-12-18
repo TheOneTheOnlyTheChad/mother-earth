@@ -124,5 +124,6 @@
   // re-runs and hides or restores the locator; nothing else is needed here.
 
   window.MoonLroc = { state: () => ({ on: S.on, view: S.view, state: S.state, why: S.why, tok: S.tok, earth: S.earth, locVisible: S.locVisible, shown: S.shown,
-    ring: S.ring ? { visibility: S.ring.style.visibility, inDom: document.body.contains(S.ring) } : null, libVis: S.libVis, front: front(), loc: S.loc, waiting: !!S.waitTimer, turns: S.turns }), SITE, FP, PTR, TIMEOUT_MS, GLOBE_WAIT_MS };   // test aids
+    ring: S.ring ? { visibility: S.ring.style.visibility, inDom: document.body.contains(S.ring) } : null, libVis: S.libVis, front: front(), loc: S.loc, waiting: !!S.waitTimer, turns: S.turns }), SITE, FP, PTR, TIMEOUT_MS, GLOBE_WAIT_MS,   // test aids
+    off: () => { if (S.on) setOn(false); } };   // the released Hide action, for the Moon viewer's scene key
 })();
