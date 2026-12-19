@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 19 Dec 2026
 
+## 19 Dec, 10:47 SAST (clock reading) — **Timeline layout assessment rev 1 (docs only), for GPT's review; HOLD**
+- **Chad (19 Dec):** Timeline is next — a docs-only assessment of the tiles and central viewer approach (full text in the assessment). Selected in the backlog as **ME-045**.
+- Branch `timeline-layout-assessment` from main `d0185dfa` (`git ls-remote` checked first): `docs/concepts/TIMELINE-LAYOUT-ASSESSMENT.md` rev 1; evidence and 13 annotated mockups in `reviews/evidence/2026-12-19-timeline-layout-assessment/`.
+- Recommendation: one viewer with the released axis section moved whole; four tiles in a strip under the axis; entries in the released panel ≥ 900 px, inline at 721–899, released sheet ≤ 720; small counted `timeline.js` hooks; `style.css` +0. Decisions D1–D10 for Chad after GPT.
+- **Served:** none changed (clean-export `--check` against the 208-path manifest); catalogue, hub, R2, settings untouched. C1, Unified Workspace, `sun-isois-proto` untouched. **HOLD** for GPT review and Chad's decision on a branch preview.
+
 ## 19 Dec, about 10:05 SAST (clock readings) — **Sun programme closed out (S15)**; then backlog adoption; HOLD
 - **Chad (19 Dec), verbatim:** in `reviews/2026-12-19-sun-programme-closeout.md` §0 (WP4 explicitly deferred; Safari/iPhone/VoiceOver untested).
 - **Sun globe pausing released 09:23:54 SAST** (merge `4f4f797d`, RC `7e4e36ea`, Chad's Approve line); Pages 09:25:10; Claude's pinned verifier 208/208 09:25:27–09:26:30; GPT's 208-path audit 09:44–09:47.

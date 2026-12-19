@@ -1,0 +1,212 @@
+[
+ {
+  "w": 390,
+  "complex": {
+   "lane": 356,
+   "marks": 5,
+   "clusters": 0,
+   "win": "Showing 538.8 to 0 Ma (million years ago). Span 538.8 millio",
+   "tbarH": 281,
+   "xplTop": 877,
+   "xplH": 451,
+   "keyBottom": 1736,
+   "introH": 265
+  },
+  "earth": {
+   "lane": 356,
+   "marks": 5,
+   "clusters": 1,
+   "win": "Showing 4567 to 0 Ma (million years ago). Span 4567 million ",
+   "tbarH": 281,
+   "xplTop": 920,
+   "xplH": 451,
+   "keyBottom": 1778,
+   "introH": 265
+  },
+  "recent": {
+   "lane": 356,
+   "marks": 0,
+   "clusters": 0,
+   "win": "Showing 400,000 to 0 years ago. Span 400,000 years. Older on",
+   "tbarH": 281,
+   "xplTop": 877,
+   "xplH": 640,
+   "keyBottom": 1925,
+   "introH": 265
+  },
+  "openFromMark": {
+   "lane": 356,
+   "xplVisibleTop": 336,
+   "detail": "detail tlsheet",
+   "dw": 390
+  }
+ },
+ {
+  "w": 768,
+  "complex": {
+   "lane": 734,
+   "marks": 5,
+   "clusters": 0,
+   "win": "Showing 538.8 to 0 Ma (million years ago). Span 538.8 millio",
+   "tbarH": 115,
+   "xplTop": 538,
+   "xplH": 378,
+   "keyBottom": 1192,
+   "introH": 189
+  },
+  "earth": {
+   "lane": 734,
+   "marks": 5,
+   "clusters": 2,
+   "win": "Showing 4567 to 0 Ma (million years ago). Span 4567 million ",
+   "tbarH": 115,
+   "xplTop": 560,
+   "xplH": 378,
+   "keyBottom": 1213,
+   "introH": 189
+  },
+  "recent": {
+   "lane": 734,
+   "marks": 0,
+   "clusters": 0,
+   "win": "Showing 400,000 to 0 years ago. Span 400,000 years. Older on",
+   "tbarH": 115,
+   "xplTop": 538,
+   "xplH": 525,
+   "keyBottom": 1339,
+   "introH": 189
+  },
+  "openFromMark": {
+   "lane": 350,
+   "xplVisibleTop": 858,
+   "detail": "detail tlpanel",
+   "dw": 384
+  }
+ },
+ {
+  "w": 900,
+  "complex": {
+   "lane": 866,
+   "marks": 5,
+   "clusters": 0,
+   "win": "Showing 538.8 to 0 Ma (million years ago). Span 538.8 millio",
+   "tbarH": 115,
+   "xplTop": 501,
+   "xplH": 378,
+   "keyBottom": 1136,
+   "introH": 170
+  },
+  "earth": {
+   "lane": 866,
+   "marks": 5,
+   "clusters": 2,
+   "win": "Showing 4567 to 0 Ma (million years ago). Span 4567 million ",
+   "tbarH": 115,
+   "xplTop": 522,
+   "xplH": 378,
+   "keyBottom": 1157,
+   "introH": 170
+  },
+  "recent": {
+   "lane": 866,
+   "marks": 0,
+   "clusters": 0,
+   "win": "Showing 400,000 to 0 years ago. Span 400,000 years. Older on",
+   "tbarH": 115,
+   "xplTop": 501,
+   "xplH": 493,
+   "keyBottom": 1251,
+   "introH": 170
+  },
+  "openFromMark": {
+   "lane": 446,
+   "xplVisibleTop": 732,
+   "detail": "detail tlpanel",
+   "dw": 420
+  }
+ },
+ {
+  "w": 1024,
+  "complex": {
+   "lane": 990,
+   "marks": 5,
+   "clusters": 0,
+   "win": "Showing 538.8 to 0 Ma (million years ago). Span 538.8 millio",
+   "tbarH": 115,
+   "xplTop": 501,
+   "xplH": 378,
+   "keyBottom": 1117,
+   "introH": 170
+  },
+  "earth": {
+   "lane": 990,
+   "marks": 5,
+   "clusters": 2,
+   "win": "Showing 4567 to 0 Ma (million years ago). Span 4567 million ",
+   "tbarH": 115,
+   "xplTop": 522,
+   "xplH": 378,
+   "keyBottom": 1138,
+   "introH": 170
+  },
+  "recent": {
+   "lane": 990,
+   "marks": 0,
+   "clusters": 0,
+   "win": "Showing 400,000 to 0 years ago. Span 400,000 years. Older on",
+   "tbarH": 115,
+   "xplTop": 501,
+   "xplH": 493,
+   "keyBottom": 1232,
+   "introH": 170
+  },
+  "openFromMark": {
+   "lane": 570,
+   "xplVisibleTop": 629,
+   "detail": "detail tlpanel",
+   "dw": 420
+  }
+ },
+ {
+  "w": 1440,
+  "complex": {
+   "lane": 1366,
+   "marks": 5,
+   "clusters": 0,
+   "win": "Showing 538.8 to 0 Ma (million years ago). Span 538.8 millio",
+   "tbarH": 65,
+   "xplTop": 451,
+   "xplH": 378,
+   "keyBottom": 1048,
+   "introH": 170
+  },
+  "earth": {
+   "lane": 1366,
+   "marks": 5,
+   "clusters": 1,
+   "win": "Showing 4567 to 0 Ma (million years ago). Span 4567 million ",
+   "tbarH": 65,
+   "xplTop": 451,
+   "xplH": 378,
+   "keyBottom": 1048,
+   "introH": 170
+  },
+  "recent": {
+   "lane": 1366,
+   "marks": 0,
+   "clusters": 0,
+   "win": "Showing 400,000 to 0 years ago. Span 400,000 years. Older on",
+   "tbarH": 65,
+   "xplTop": 451,
+   "xplH": 493,
+   "keyBottom": 1164,
+   "introH": 170
+  },
+  "openFromMark": {
+   "lane": 830,
+   "xplVisibleTop": 519,
+   "detail": "detail tlpanel",
+   "dw": 576
+  }
+ }
+]
