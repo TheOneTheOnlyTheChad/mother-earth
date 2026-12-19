@@ -1,0 +1,112 @@
+{
+    "viewer_shown_2s": 105,
+    "viewer_stage_hidden_2s": 0,
+    "viewer_reveal": {
+        "first_draw_ms": 17.4,
+        "first_visible_ms": 17.7
+    },
+    "viewer_cycles": [
+        [
+            0,
+            114
+        ],
+        [
+            0,
+            108
+        ],
+        [
+            0,
+            102
+        ],
+        [
+            0,
+            87
+        ],
+        [
+            0,
+            96
+        ],
+        [
+            0,
+            98
+        ],
+        [
+            0,
+            104
+        ],
+        [
+            0,
+            100
+        ],
+        [
+            0,
+            104
+        ],
+        [
+            0,
+            92
+        ]
+    ],
+    "controls_while_hidden_frames_2_5s": 0,
+    "full_scroll_cycles": [
+        [
+            0,
+            102
+        ],
+        [
+            0,
+            104
+        ],
+        [
+            0,
+            108
+        ],
+        [
+            0,
+            111
+        ],
+        [
+            0,
+            99
+        ],
+        [
+            0,
+            97
+        ],
+        [
+            0,
+            107
+        ],
+        [
+            0,
+            103
+        ],
+        [
+            0,
+            110
+        ],
+        [
+            0,
+            97
+        ]
+    ],
+    "full_reveal": {
+        "first_draw_ms": 17.8,
+        "first_visible_ms": 18.1
+    },
+    "full_doc_hidden_emulated_2s": 0,
+    "late_start_hidden_2s": 0,
+    "late_start_reveal": {
+        "first_draw_ms": 69.4,
+        "first_visible_ms": 136.7,
+        "size_at_first_draw": [
+            1440,
+            900
+        ],
+        "box": [
+            558,
+            558
+        ]
+    },
+    "no_io_stage_hidden_2s": 120
+}

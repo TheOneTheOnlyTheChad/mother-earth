@@ -1,0 +1,7 @@
+FAIL  2 between samples: nothing drawn, the requested time stays visible, the example is offered
+      got: ["Historical snapshot — 10 Jun 2026, 11:46 UTC.",""]
+FAIL  2 between samples: drawing and time controls are not rendered; mission and sources still are
+      got: {"craft-stage":true,"craft-controls":true,"craft-unavail":false}
+FAIL  4 between the hub's hourly samples: unavailable, nothing drawn
+      got: "Predicted position — 13 Nov 2026, 01:00 UTC."
+FAIL  skycraft-ui [BREAK=nearest-sample]: 85 passed, 3 failed

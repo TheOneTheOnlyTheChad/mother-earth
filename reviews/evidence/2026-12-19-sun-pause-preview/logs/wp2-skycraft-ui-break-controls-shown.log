@@ -1,0 +1,9 @@
+FAIL  2 between samples: drawing and time controls are not rendered; mission and sources still are
+      got: {"craft-stage":false,"craft-controls":true,"craft-unavail":true}
+FAIL  2 one sample before the start: drawing and time controls are not rendered; mission and sources still are
+      got: {"craft-stage":false,"craft-controls":true,"craft-unavail":true}
+FAIL  2 one sample after the end: drawing and time controls are not rendered; mission and sources still are
+      got: {"craft-stage":false,"craft-controls":true,"craft-unavail":true}
+FAIL  2 the current Sky date: drawing and time controls are not rendered; mission and sources still are
+      got: {"craft-stage":false,"craft-controls":true,"craft-unavail":true}
+FAIL  skycraft-ui [BREAK=controls-shown]: 84 passed, 4 failed

@@ -1,0 +1,16 @@
+FAIL  1 viewer, globe stage hidden (Parker tile): settled frames <= 2 in 2 s; canvas hidden
+      got: [121,"hidden"]
+FAIL  1 ten stage hide/reveal cycles: each hidden <= 2, each shown >= 30
+      got: [[120,116],[120,120],[120,104],[120,108],[120,107],[120,118],[120,121],[120,119],[120,118],[120,95]]
+FAIL  1 controls used while the stage is hidden do not resume drawing (<= 2 frames)
+      got: [150,"hidden"]
+FAIL  2 ten scroll-away/return cycles: scrolled away <= 2, returned >= 30
+      got: [[120,107],[120,114],[120,112],[120,121],[120,116],[120,116],[121,120],[120,121],[120,110],[120,109]]
+FAIL  2 emulated hidden document: <= 2 frames (emulation, not a real background tab)
+      got: 120
+FAIL  4 started while hidden: settled frames <= 2, canvas hidden
+      got: 120
+FAIL  5 without IntersectionObserver: an (emulated) hidden document still pauses (<= 2)
+      got: 120
+MEASUREMENTS {"viewer_shown_2s":116,"viewer_stage_hidden_2s":121,"viewer_reveal":{"first_draw_ms":12.2,"first_visible_ms":14.4},"viewer_cycles":[[120,116],[120,120],[120,104],[120,108],[120,107],[120,118],[120,121],[120,119],[120,118],[120,95]],"controls_while_hidden_frames_2_5s":150,"full_scroll_cycles":[[120,107],[120,114],[120,112],[120,121],[120,116],[120,116],[121,120],[120,121],[120,110],[120,109]],"full_reveal":{"first_draw_ms":7,"first_visible_ms":9},"full_doc_hidden_emulated_2s":120,"late_start_hidden_2s":120,"late_start_reveal":{"first_draw_ms":8.8,"first_visible_ms":4271.2,"size_at_first_draw":[1440,900],"box":[558,558]},"no_io_stage_hidden_2s":120}
+FAIL  sun-pause-preview [BREAK=no-pause]: 22 passed, 7 failed

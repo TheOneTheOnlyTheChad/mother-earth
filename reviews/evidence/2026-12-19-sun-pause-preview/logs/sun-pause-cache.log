@@ -1,0 +1,19 @@
+PASS  [A fresh candidate] sunglobe.js fetched at the cand URL (?v=202612191300)
+PASS  [A fresh candidate] pausing active (the new sunglobe.js is running): shown >= 30, hidden <= 2
+PASS  [B old cache, reload, candidate] the page itself was revalidated (sun.html served)
+PASS  [B old cache, reload, candidate] sunglobe.js fetched at the cand URL (?v=202612191300)
+PASS  [B old cache, reload, candidate] pausing active (the new sunglobe.js is running): shown >= 30, hidden <= 2
+PASS  [C old cache, new URL, candidate] sunglobe.js fetched at the cand URL (?v=202612191300)
+PASS  [C old cache, new URL, candidate] pausing active (the new sunglobe.js is running): shown >= 30, hidden <= 2
+PASS  [D fresh ?design=full, candidate] released page: no viewer, no host files
+PASS  [D fresh ?design=full, candidate] sunglobe.js fetched at the cand URL (?v=202612191300)
+PASS  [D fresh ?design=full, candidate] pausing active (the new sunglobe.js is running): shown >= 30, hidden <= 2
+PASS  [E old cache, ?design=full, candidate] released page: no viewer
+PASS  [E old cache, ?design=full, candidate] sunglobe.js fetched at the cand URL (?v=202612191300)
+PASS  [E old cache, ?design=full, candidate] pausing active (the new sunglobe.js is running): shown >= 30, hidden <= 2
+PASS  [N negative control: old key, old cache, reload] the cached released sunglobe.js is reused (its URL not re-fetched)
+PASS  [N negative control: old key, old cache, reload] pausing NOT active (the released sunglobe.js is running): hidden still draws >= 30
+PASS  [F old page still cached] nothing re-fetched: the visitor still has exact main, whole
+PASS  [F old page still cached] pausing NOT active (the released sunglobe.js is running): hidden still draws >= 30
+
+17 passed, 0 failed

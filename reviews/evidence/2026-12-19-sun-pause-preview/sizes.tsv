@@ -1,0 +1,8 @@
+file	base e3fc3b51	candidate	growth	cap
+sunglobe.js	32145	33334	+1189	+1,200 (<= 33,345)
+sun-tiles.js	13308	13308	+0	+0 expected; 14,000 abs
+sun-tiles.css	3206	3206	+0	+0
+sun.html	17531	17531	+0	<= +64 (cache/SRI strings only)
+craft.js	21326	21326	+0	+0
+parkerdata.js	13362	13362	+0	+0
+wisprstill.js	6683	6683	+0	+0

@@ -1,0 +1,18 @@
+FAIL  1 viewer, globe stage hidden (Parker tile): settled frames <= 2 in 2 s; canvas hidden
+      got: [0,""]
+FAIL  1 reveal: the canvas was still hidden when the stage was unhidden (the retained frame cannot be painted)
+      got: ""
+FAIL  1 reveal: at the first visible frame the canvas fills its container
+      got: null
+FAIL  1 controls used while the stage is hidden do not resume drawing (<= 2 frames)
+      got: [0,""]
+FAIL  2 return by scrolling: an actual draw follows, then the canvas is shown filling its container
+      got: {"t0":164969.30000000005,"t1":165007.80000000005,"t2":null,"at":{"image":"FX1","state":"Reference composite — not the Sun now","map":"reference","cw":558,"ch":558,"ew":558,"eh":558,"visAtDraw":""},"vis":null,"unhide":null}
+FAIL  3 at the first visible frame: still no expired picture, and the canvas fills its container
+      got: null
+FAIL  3 the canvas was hidden when the stage was unhidden
+      got: ""
+FAIL  4 started while hidden: settled frames <= 2, canvas hidden
+      got: 0
+MEASUREMENTS {"viewer_shown_2s":101,"viewer_stage_hidden_2s":0,"viewer_reveal":{"first_draw_ms":33.1,"first_visible_ms":null},"viewer_cycles":[[0,108],[0,115],[0,108],[0,121],[0,107],[0,101],[0,104],[0,109],[0,109],[0,95]],"controls_while_hidden_frames_2_5s":0,"full_scroll_cycles":[[0,84],[0,92],[0,87],[0,90],[0,81],[0,93],[0,96],[0,115],[0,100],[0,90]],"full_reveal":{"first_draw_ms":38.5,"first_visible_ms":null},"full_doc_hidden_emulated_2s":0,"late_start_hidden_2s":0,"late_start_reveal":{"first_draw_ms":92.6,"first_visible_ms":196.7,"size_at_first_draw":[1440,900],"box":[558,558]},"no_io_stage_hidden_2s":121}
+FAIL  sun-pause-preview [BREAK=canvas-shown]: 21 passed, 8 failed
