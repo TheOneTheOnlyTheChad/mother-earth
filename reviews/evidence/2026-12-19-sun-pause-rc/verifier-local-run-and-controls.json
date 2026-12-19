@@ -1,0 +1,36 @@
+{
+ "normal": {
+  "manifest_ok": true,
+  "checked": 208,
+  "ok": 208,
+  "bad": []
+ },
+ "tamper sun.html": {
+  "manifest_ok": true,
+  "checked": 208,
+  "ok": 207,
+  "bad": [
+   "sun.html"
+  ]
+ },
+ "tamper sunglobe.js": {
+  "manifest_ok": true,
+  "checked": 208,
+  "ok": 207,
+  "bad": [
+   "sunglobe.js"
+  ]
+ },
+ "tamper reviews/evidence/2026-12-19-sun-pause-rc-manifest.json": {
+  "manifest_ok": false,
+  "checked": 208,
+  "ok": 208,
+  "bad": []
+ },
+ "after_restore": {
+  "manifest_ok": true,
+  "checked": 208,
+  "ok": 208,
+  "bad": []
+ }
+}
