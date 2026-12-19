@@ -220,8 +220,8 @@
   setInterval(tick, TICK_MS);
   for (const ev of ['visibilitychange', 'pageshow', 'focus']) addEventListener(ev, () => { if (document.visibilityState !== 'hidden') tick(); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'hidden') tick(); });
-  // ---------- idle pausing (SUN-COMPLETION-ASSESSMENT §2.2): draw only while seen (no IntersectionObserver: page visibility only).
-  // Paused, the canvas is hidden (no old or expired frame on reveal). Return: tick, size, draw; show after a frame at the box's size.
+  // ---------- idle pausing (SUN-COMPLETION-ASSESSMENT §2.2): draw only while seen (no IntersectionObserver: page visibility).
+  // Paused, the canvas is hidden (no stale frame on reveal). Return: tick, size, draw; shown after a frame at box size.
   const IO = 'IntersectionObserver' in window;
   let inView = 1, paused = 0, gen = 0;
   function gate() {
@@ -234,7 +234,7 @@
     fit(); paused = 0; globe.resumeAnimation();
     const un = () => { if (g - gen || paused || dead) return; const k = r.info.render.frame;
       if (cv.clientWidth == el.clientWidth && cv.clientHeight == el.clientHeight) { if (f < 0) f = k; else if (k > f) return cv.style.visibility = ''; }
-      else if (f = -1, ++n > 80) return fail('The globe could not be sized.'); else if (n % 20 < 1) fit();
+      else if (f = -1, ++n > 80) return globe.pauseAnimation(), fail('The globe could not be sized.'); else n % 20 || fit();
       requestAnimationFrame(un); };
     un();
   }

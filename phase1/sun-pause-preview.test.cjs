@@ -17,7 +17,8 @@
  *   hidden document  EMULATED (document.visibilityState overridden and a visibilitychange dispatched); not a real background tab.
  * Run: (python3 -m http.server 8899 --bind 127.0.0.1 &); NODE_PATH=/opt/npm-tools/node_modules node phase1/sun-pause-preview.test.cjs
  * BREAK=<name> serves a weakened sunglobe.js; each must fail: no-pause no-resume resume-before-fresh control-resumes canvas-shown
- *   width-only show-on-limit no-generation no-draw-wait slow-resume
+ *   width-only show-on-limit no-generation no-draw-wait slow-resume no-fail-stop
+ * Rev 3 (GPT rev 2 recheck): after the exhausted-size failure the renderer stays stopped, through later page, tile, control and resize events.
  * Rev 2 (GPT preview review R1-R3): size/draw guard, superseded reveals and the exhausted-wait failure (section 6); no-IntersectionObserver
  *   recovery paths (section 7); timing asserted: first draw <= 100 ms everywhere; first visible frame <= 100 ms for ordinary reveals, and
  *   for the late-start first reveal <= 250 ms, a PROPOSED bounded exception pending Chad (not an accepted target). Missing times fail. */
@@ -37,9 +38,10 @@ const BREAKS = {   // each: list of [from, to] edits to sunglobe.js
   'control-resumes': [["const set = (lat, lng, a) => { if (!globe) return;", "const set = (lat, lng, a) => { if (!globe) return; globe.resumeAnimation();"]],
   'canvas-shown': [["if (!paused) { globe.pauseAnimation(); cv.style.visibility = 'hidden';", "if (!paused) { globe.pauseAnimation();"]],
   'width-only': [[" && cv.clientHeight == el.clientHeight) {", ") {"]],
-  'show-on-limit': [["return fail('The globe could not be sized.');", "return cv.style.visibility = '';"]],
+  'show-on-limit': [["return globe.pauseAnimation(), fail('The globe could not be sized.');", "return cv.style.visibility = '';"]],
   'no-generation': [["if (g - gen || paused || dead) return;", "if (paused || dead) return;"]],
   'no-draw-wait': [["if (f < 0) f = k; else if (k > f) return cv.style.visibility = '';", "return cv.style.visibility = '';"]],
+  'no-fail-stop': [["return globe.pauseAnimation(), fail('The globe could not be sized.');", "return fail('The globe could not be sized.');"]],
   'slow-resume': [["fit(); paused = 0; globe.resumeAnimation();", "paused = 0; setTimeout(() => { fit(); globe.resumeAnimation(); }, 150);"]],
 };
 if (BREAK) { const b = BREAKS[BREAK]; if (!b) { console.log('FAIL  unknown break ' + BREAK); process.exit(1); }
@@ -207,6 +209,18 @@ for (const ev of ['uncaughtException', 'unhandledRejection']) process.on(ev, e =
     MEAS.superseded_then_exhausted = { ms_after_second_reveal: dt, frames_after_second_reveal: f1 - f0, end };
     ok('6 exhausted wait: a globe that cannot be sized fails closed ("Sun globe unavailable", with the reason) and is never shown at the wrong size', !end.avail && /Sun globe unavailable/.test(end.state) && /could not be sized/.test(end.why) && end.shows === 0, end);
     ok('6 superseded reveal: the failure counts only the latest reveal\'s wait (>= 75 frames after it; the earlier reveal had waited about 36)', f1 - f0 >= 75, f1 - f0);
+    // after the failure the renderer is stopped, and later events cannot restart it (GPT rev 2 recheck)
+    await p.waitForTimeout(500); const a0 = await count(p);
+    await p.evaluate(() => { window.__vis = 'hidden'; document.dispatchEvent(new Event('visibilitychange')); window.__vis = 'visible'; document.dispatchEvent(new Event('visibilitychange'));
+      for (const v of ['parker', 'reference', 'recent', 'reference']) document.querySelector(`.st-tile[data-v="${v}"]`).click();
+      for (const id of ['sg-west', 'sg-zin', 'sg-near']) document.getElementById(id).click();
+      for (const r of document.querySelectorAll('input[name="sg-mode"]')) r.click();
+      document.getElementById('sg-globe').scrollIntoView({ block: 'center' }); window.SunGlobe.resize(); });
+    await p.setViewportSize({ width: 1300, height: 860 }); await p.waitForTimeout(400); await p.setViewportSize({ width: 1440, height: 900 }); await p.waitForTimeout(500);
+    const a1 = await count(p), after = await p.evaluate(() => ({ avail: SunGlobe.drawn().available, state: document.getElementById('sg-state').textContent, shows: window.__shows.length }));
+    MEAS.after_failure_frames_2s = { settled: a0, after_events: a1, after };
+    ok('6 after the failure the renderer is stopped: 0 frames in a settled 2 s', a0 === 0, a0);
+    ok('6 page hidden/visible, tile choices, controls, mode radios, SunGlobe.resize() and a window resize do not restart it (0 frames in 2 s; still unavailable; never shown)', a1 === 0 && !after.avail && after.shows === 0, [a1, after]);
     await ctx.close(); }
 
   // ---------- 7. Without IntersectionObserver (R2): the disclosed contract is page visibility only; recovery paths
