@@ -1,0 +1,19 @@
+index.html 1280: 945 elements; old vs old again: 0 differ; old vs branch stylesheet: 6 differ
+index.html 390: 945 elements; old vs old again: 0 differ; old vs branch stylesheet: 4 differ
+sources.html 1280: 2190 elements; old vs old again: 0 differ; old vs branch stylesheet: 5 differ
+sources.html 390: 2190 elements; old vs old again: 0 differ; old vs branch stylesheet: 4 differ
+moon.html 1280: 391 elements; old vs old again: 0 differ; old vs branch stylesheet: 5 differ
+moon.html 390: 391 elements; old vs old again: 0 differ; old vs branch stylesheet: 4 differ
+sun.html 1280: 312 elements; old vs old again: 0 differ; old vs branch stylesheet: 5 differ
+sun.html 390: 312 elements; old vs old again: 0 differ; old vs branch stylesheet: 4 differ
+animals.html 1280: 1458 elements; old vs old again: 0 differ; old vs branch stylesheet: 326 differ
+animals.html 390: 1458 elements; old vs old again: 0 differ; old vs branch stylesheet: 325 differ
+ok   mixed 1280: new page + new script + OLD stylesheet: axis off:stylesheet; overflow false; list cards 5; a card opens true; page errors 0
+FAIL mixed 390: new page + new script + OLD stylesheet: axis off:stylesheet; overflow true; list cards 5; a card opens true; page errors 0
+ok   mixed 1280: OLD page + OLD script + new stylesheet: axis on; overflow false; list cards 5; a card opens true; page errors 0
+ok   mixed 390: OLD page + OLD script + new stylesheet: axis on; overflow false; list cards 5; a card opens true; page errors 0
+ok   mixed 1280: new page + OLD script: axis off:build; overflow false; list cards 5; a card opens true; page errors 0
+ok   mixed 390: new page + OLD script: axis off:build; overflow false; list cards 5; a card opens true; page errors 0
+ok   mixed 1280: OLD page + new script: axis off:build; overflow false; list cards 5; a card opens true; page errors 0
+ok   mixed 390: OLD page + new script: axis off:build; overflow false; list cards 5; a card opens true; page errors 0
+timeline-mixed-assets: 7 pass, 11 fail

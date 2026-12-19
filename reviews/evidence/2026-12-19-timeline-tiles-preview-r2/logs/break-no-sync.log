@@ -1,0 +1,19 @@
+FAIL  [H] K7 1440: on Back the previous list is already shown when focus lands on the link (sync before the module acts)
+      got: "changes"
+FAIL  [H] K7 1440: Back -> previous list (Mass extinctions)
+      got: {"tile":"changes","shown":["changes"],"len":4,"st":{"entry":"e-big5-end-cretaceous","x":null,"opener":"mark","oid":null,"k":1797689467617,"p":1797689467616,"win":[1077.6,0],"tile":"changes"},"hash":"#e-big5-end-cretaceous","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1","fhref":"#change-tl-2026-11-R3-1","fvis":true,"view":[1077.6,0],"inertBody
+FAIL  [H] K7 1024: on Back the previous list is already shown when focus lands on the link (sync before the module acts)
+      got: "changes"
+FAIL  [H] K7 1024: Back -> previous list (Mass extinctions)
+      got: {"tile":"changes","shown":["changes"],"len":4,"st":{"entry":"e-big5-end-cretaceous","x":null,"opener":"mark","oid":null,"k":1797689470522,"p":1797689470521,"win":[1077.6,0],"tile":"changes"},"hash":"#e-big5-end-cretaceous","dcls":"detail tlinline","dhid":false,"dpar":"tv-read","focus":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1","fhref":"#change-tl-2026-11-R3-1","fvis":true,"view":[1077.6,0],"inert
+FAIL  [H] K7 768: on Back the previous list is already shown when focus lands on the link (sync before the module acts)
+      got: "changes"
+FAIL  [H] K7 768: Back -> previous list (Mass extinctions)
+      got: {"tile":"changes","shown":["changes"],"len":4,"st":{"entry":"e-big5-end-cretaceous","x":null,"opener":"mark","oid":null,"k":1797689473304,"p":1797689473303,"win":[1077.6,0],"tile":"changes"},"hash":"#e-big5-end-cretaceous","dcls":"detail tlinline","dhid":false,"dpar":"tv-read","focus":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1","fhref":"#change-tl-2026-11-R3-1","fvis":true,"view":[1077.6,0],"inert
+FAIL  [H] K7 390: on Back the previous list is already shown when focus lands on the link (sync before the module acts)
+      got: "changes"
+FAIL  [H] K7 390: Back -> previous list (Mass extinctions)
+      got: {"tile":"changes","shown":["changes"],"len":4,"st":{"entry":"e-big5-end-cretaceous","x":null,"opener":"mark","oid":null,"k":1797689476128,"p":1797689476127,"win":[1077.6,0],"tile":"changes"},"hash":"#e-big5-end-cretaceous","dcls":"detail tlsheet","dhid":false,"dpar":"BODY","focus":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1","fhref":"#change-tl-2026-11-R3-1","fvis":true,"view":[1077.6,0],"inertBody
+MEASUREMENTS {"requests":{"released_same_origin":4,"viewer_same_origin":6,"catalogue":1,"extra":["/timeline-tiles.css","/timeline-tiles.js"]},"k7_len_1440":[4,4],"k7_len_1024":[4,4],"k7_len_768":[4,4],"k7_len_390":[4,4],"links_360":[["tv-full",117,44],["tv-jump",55,44],["tv-back",212,44]],"links_390":[["tv-full",117,44],["tv-jump",55,44],["tv-back",212,44]],"links_600":[["tv-full",117,44],["tv-jump",55,44],["tv-back",212,44]],"links_720":[["tv-full",117,44],["tv-jump",55,44],["tv-back",212,44]],"links_721":[["tv-full",117,44]],"links_768":[["tv-full",117,44]],"links_899":[["tv-full",117,44]],"links_900":[["tv-full",117,44]],"links_1024":[["tv-full",117,44]],"links_1199":[["tv-full",117,44]],"links_1200":[["tv-full",117,44]],"links_1440":[["tv-full",117,44]]}
+TAGS H 106 passed 8 failed · R 203 passed 0 failed
+FAIL  timeline-tiles-preview [BREAK=no-sync]: 309 passed, 8 failed

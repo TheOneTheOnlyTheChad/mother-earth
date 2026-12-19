@@ -14,7 +14,7 @@ const LISTS = [   // tile id = the released section id; name; chip; the tile's o
 const IDS = LISTS.map(l => l[0]);
 const INLINE = W.matchMedia('(min-width:721px) and (max-width:1199px)');
 const moved = [], made = [];
-let cur = 'dated', all = false, dead = false, detail = null, slot = null;
+let cur = 'dated', all = false, dead = false, detail = null, slot = null, mo = null;
 
 const el = (tag, attrs = {}, html = '') => { const e = D.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); e.innerHTML = html; return e; };
 const move = (node, parent, before = null) => { moved.push([node, node.parentNode, node.nextSibling]); parent.insertBefore(node, before); };
@@ -47,7 +47,7 @@ function fullUrl() {
 const updFull = () => { const a = $('tv-full'); if (a) a.setAttribute('href', fullUrl()); };
 // a history step onto a tile fragment lets the browser's fragment handling drop the focus timeline.js just placed (as its
 // focusSoon notes for entry links): put it back once, only if focus fell to <body> within that step
-let lost = null; D.addEventListener('focusout', e => { lost = [e.target, performance.now()]; }, true);
+let lost = null; const onOut = e => { lost = [e.target, performance.now()]; }; D.addEventListener('focusout', onOut, true);
 const keepFocus = () => setTimeout(() => { if (dead || !lost) return; const [n, t] = lost; lost = null;
   if ((!D.activeElement || D.activeElement === D.body) && n.isConnected && n.offsetParent && performance.now() - t < 600) n.focus({ preventScroll: true }); }, 0);
 const entryOrChange = () => { const st = history.state; return !!(st && (st.entry || st.change)); };
@@ -85,6 +85,7 @@ const HOOKS = {
 function teardown(why) {
   if (dead) return; dead = true;
   if (W.ME_TL === HOOKS) W.ME_TL = null;
+  if (mo) mo.disconnect(); D.removeEventListener('focusout', onOut, true);   // nothing of the host keeps working after retirement
   if (detail && detail.parentNode !== D.body) D.body.appendChild(detail);
   D.body.classList.remove('tv-on', 'tv-all');
   for (const id of IDS) { const s = $(id); if (s) s.hidden = false; }
@@ -131,7 +132,7 @@ function start() {
     if (st && IDS.includes(st.tile)) select(st.tile); else route(location.hash.slice(1)); updFull(); keepFocus(); });
   addEventListener('popstate', () => { if (!dead) { updFull(); queueMicrotask(chip); keepFocus(); } });
   addEventListener('pageshow', () => { if (!dead) updFull(); });
-  const mo = new MutationObserver(() => { if (!dead) chip(); }); mo.observe(detail, { attributes: true, attributeFilter: ['hidden'] }); mo.observe($('d-body'), { childList: true });
+  mo = new MutationObserver(() => { if (!dead) chip(); }); mo.observe(detail, { attributes: true, attributeFilter: ['hidden'] }); mo.observe($('d-body'), { childList: true });
   for (const ev of ['focus', 'pointerenter', 'contextmenu']) $('tv-full').addEventListener(ev, updFull);
   const ax = W.TL_AXIS;
   all = !!(ax && ax.state === 'off'); D.body.classList.toggle('tv-all', all);

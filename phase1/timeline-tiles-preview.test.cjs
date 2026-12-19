@@ -28,6 +28,7 @@ const BREAKS = {   // name: [file, from, to] edits; the assertion each must fail
   'stale-full': [['timeline-tiles.js', "const updFull = () => { const a = $('tv-full'); if (a) a.setAttribute('href', fullUrl()); };", "const updFull = () => {};"]],   // K12
   'axis-off-one': [['timeline-tiles.js', "axis(a) { if (dead) return;", "axis(a) { if (true) return;"]],   // K10 all four lists
   'short-label': [['timeline-tiles.js', "  W.ME_TL = HOOKS;\n", "  W.ME_TL = HOOKS; for (const b of D.querySelectorAll('[data-preset=\"recent\"]')) b.textContent = 'Last 400k';\n"]],   // K15 labels
+  'place-cached-inl': [['timeline.js', "  if (!window.ME_TL) inl = false;", '']],   // K11 place() faults: released panel/sheet after the whole call (GPT preview R1)
   'expose-rewrites-url': [['timeline-tiles.js', "const t = listOf(node); if (t) select(t, { merge: true });", "const t = listOf(node); if (t) select(t, { merge: true, url: location.pathname + '#' + t });"]],   // clarification 1 fragment kept
 };
 const FILES = {};
@@ -287,7 +288,32 @@ for (const ev of ['uncaughtException', 'unhandledRejection']) process.on(ev, e =
     ok('R', 'K11 1024 expose fault: the record is still revealed and focused (released path)', await p.evaluate(() => document.activeElement && document.activeElement.id === 'change-tl-2026-11-R3-1' && !!document.activeElement.offsetParent));
     await back(p); s = await S(p); ok('R', 'K11 1024 expose fault: released Back -> the same link', !s.dhid && s.focus === 'e-big5-end-cretaceous-chg-tl-2026-11-R3-1', s);
     await ctx.close(); }
-  { const { ctx, p } = await mk(1024); await openMark(p, 'e-big5-end-permian');   // fault while placing (inline() throws during a resize)
+  // place() itself throws (GPT preview review R1): before its move and after it, on open and across breakpoints; the final state is
+  // asserted after the whole applyMode() call has returned, then the released Close/Back and "Changed in …" paths are exercised
+  const placeFault = async (p, when) => p.evaluate(w => { const H = window.ME_TL; if (!H) return; const f = H.place;
+    H.place = w === 'before' ? () => { throw new Error('injected place fault (before)'); } : (d, m) => { f(d, m); throw new Error('injected place fault (after)'); }; }, when);
+  const released = async (p, label, mode) => { const s = await S(p), role = await p.evaluate(() => document.getElementById('detail').getAttribute('role'));
+    const want = mode === 'sheet' ? s.dcls.includes('tlsheet') && role === 'dialog' && s.locked && s.inertBody.length > 0 && !s.dInert : s.dcls.includes('tlpanel') && role === 'region' && s.dopen && !s.inertBody.length && !s.locked;
+    ok('H', `K11 ${label}: after the whole call returned: host retired (hooks off, host nodes gone, lists restored)`, String(s.dead).startsWith('hook:') && !s.ME && s.tv === 0 && await mainOrder(p) === relOrder && s.shown.length === 4, [s, await mainOrder(p)]);
+    ok('R', `K11 ${label}: final released ${mode}: detail under <body>, never tlinline, ${mode === 'sheet' ? 'modal with inert page and lock' : 'region with panel margin, no inert, no lock'}`, !s.dhid && s.dpar === 'BODY' && !s.dcls.includes('tlinline') && want, [s, role]); };
+  const releasedPaths = async (p, label, mode) => {
+    await close(p); let s = await S(p);
+    ok('R', `K11 ${label}: released Close -> mark focused, nothing inert, no lock`, s.dhid && !s.inertBody.length && !s.locked && await p.evaluate(() => document.activeElement.matches('#axis a.mk[data-entry="e-big5-end-cretaceous"]')), s);
+    await openMark(p, 'e-big5-end-cretaceous'); s = await S(p);
+    ok('R', `K11 ${label}: reopened in the released ${mode}`, s.dcls.includes(mode === 'sheet' ? 'tlsheet' : 'tlpanel') && s.dpar === 'BODY', s);
+    await p.click('a[data-change="change-tl-2026-11-R3-1"]'); await p.waitForTimeout(250);
+    ok('R', `K11 ${label}: released "Changed in …" reveals and focuses the record`, await p.evaluate(() => document.activeElement && document.activeElement.id === 'change-tl-2026-11-R3-1' && !!document.activeElement.offsetParent));
+    await back(p); s = await S(p); ok('R', `K11 ${label}: released Back -> the same link`, !s.dhid && s.focus === 'e-big5-end-cretaceous-chg-tl-2026-11-R3-1', s); };
+  for (const when of ['before', 'after']) {
+    { const { ctx, p } = await mk(1024); await placeFault(p, when); await openMark(p, 'e-big5-end-cretaceous');
+      await released(p, `1024 place() throws ${when} its move while an entry opens`, 'panel'); await releasedPaths(p, `1024 place() ${when}`, 'panel'); await ctx.close(); }
+    // into the inline range (1440 -> 1024, 1024 -> 800: inline() is true when place() throws, the path R1 found) and out of it (-> 1440, -> 600)
+    for (const [from, to, mode] of [[1440, 1024, 'panel'], [1024, 800, 'panel'], [1024, 1440, 'panel'], [1024, 600, 'sheet']]) {
+      const { ctx, p } = await mk(from); await openMark(p, 'e-big5-end-cretaceous');
+      ok(from >= 1200 ? 'R' : 'H', `K11 ${from} entry open as ${from >= 1200 ? 'panel' : 'inline'} before the ${from} -> ${to} fault`, (await S(p)).dcls.includes(from >= 1200 ? 'tlpanel' : 'tlinline'));
+      await placeFault(p, when); await p.setViewportSize({ width: to, height: to <= 720 ? 844 : 900 }); await p.waitForTimeout(250);
+      await released(p, `${from} -> ${to} place() throws ${when} its move`, mode); await releasedPaths(p, `${from} -> ${to} place() ${when}`, mode); await ctx.close(); } }
+  { const { ctx, p } = await mk(1024); await openMark(p, 'e-big5-end-permian');   // control kept: inline() throws during a resize (before any placement) (inline() throws during a resize)
     await p.evaluate(() => { if (window.ME_TL) window.ME_TL.inline = () => { throw new Error('injected inline fault'); }; });
     await p.setViewportSize({ width: 1100, height: 900 }); await p.waitForTimeout(250); const s = await S(p);
     ok('H', 'K11 inline fault with the entry open: torn down, detail under <body> as the released panel, no inert', String(s.dead).startsWith('hook:') && s.dpar === 'BODY' && s.dcls.includes('tlpanel') && !s.dcls.includes('tlinline') && !s.inertBody.length && s.tv === 0, s);
@@ -317,8 +343,9 @@ for (const ev of ['uncaughtException', 'unhandledRejection']) process.on(ev, e =
       ok('R', `K14 ${w}: cluster list inside the explorer`, inside === true, inside); await p.keyboard.press('Escape'); }
     await ctx.close(); }
   for (const w of [360, 390, 600, 720, 721, 768, 899, 900, 1024, 1199, 1200, 1440]) {
-    const { ctx, p } = await mk(w); const r = await p.evaluate(() => ({ docW: document.documentElement.scrollWidth, small: [...document.querySelectorAll('#axis .tbar button, #axis .tbar .tlist, .tv-tile')].filter(b => { const q = b.getBoundingClientRect(); return q.height < 44 - 0.5 || q.width < 44 - 0.5; }).map(b => b.textContent) }));
-    ok('R', `K15 ${w}: no horizontal overflow; toolbar controls and tiles at least 44 × 44 px`, r.docW <= w && !r.small.length && !(await S(p)).dead, r);
+    const { ctx, p } = await mk(w); const r = await p.evaluate(() => ({ docW: document.documentElement.scrollWidth, links: [...document.querySelectorAll('#tv-full, #tv-jump, #tv-back')].filter(b => b.offsetParent).map(b => { const q = b.getBoundingClientRect(); return [b.id, Math.round(q.width), Math.round(q.height)]; }), small: [...document.querySelectorAll('#axis .tbar button, #axis .tbar .tlist, .tv-tile, #tv-full, #tv-jump, #tv-back')].filter(b => b.offsetParent).filter(b => { const q = b.getBoundingClientRect(); return q.height < 44 - 0.5 || q.width < 44 - 0.5; }).map(b => b.textContent) }));
+    ok('R', `K15 ${w}: no horizontal overflow; toolbar controls and tiles at least 44 × 44 px`, r.docW <= w && !r.small.filter(t => !/^(All on one page|Lists ↓|Back to the timeline ↑)$/.test(t)).length && !(await S(p)).dead, r);
+    if (HOST) { ok('H', `K15 ${w}: the host's own links (All on one page${w <= 720 ? ', Lists, Back to the timeline' : ''}) are at least 44 × 44 px`, r.links.length === (w <= 720 ? 3 : 1) && r.links.every(([, a, b]) => a >= 44 && b >= 44), r.links); MEAS['links_' + w] = r.links; }
     ok('R', `K15 ${w}: toolbar labels equal the released page`, JSON.stringify(await labels(p)) === JSON.stringify(tabHtml.labels), await labels(p));
     await ctx.close(); }
 

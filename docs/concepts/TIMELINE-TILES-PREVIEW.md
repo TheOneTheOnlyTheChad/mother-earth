@@ -1,6 +1,53 @@
 # Timeline viewer (tiles and one central viewer): branch preview record
 
-**Rev 1, 19 Dec 2026 · Claude.** Branch `timeline-tiles-preview` from fresh main `d0185dfada57064bf80c71770af8ed38c5194d86` (checked with `git ls-remote` first), with the assessment records merged in (`timeline-layout-assessment` rev 2 `dec3d3e5`). **Preview only:** no merge, no deployment, no hub, Worker, R2, catalogue or setting change. The live 208-path release and its pins (manifest `e7c2547e…2927`, verifier `b1f62851…fd4a`) are unchanged. Backlog item **ME-045**.
+**Rev 2, 19 Dec 2026 · Claude** (rev 1 at `1ee7d2aa`; §0 is the rev 2 change set, §§1–7 are rev 1 kept as history except where §0 supersedes them). Branch `timeline-tiles-preview` from fresh main `d0185dfada57064bf80c71770af8ed38c5194d86` (checked with `git ls-remote` first), with the assessment records merged in (`timeline-layout-assessment` rev 2 `dec3d3e5`). **Preview only:** no merge, no deployment, no hub, Worker, R2, catalogue or setting change. The live 208-path release and its pins (manifest `e7c2547e…2927`, verifier `b1f62851…fd4a`) are unchanged. Backlog item **ME-045**.
+
+
+## 0. Rev 2: GPT's preview review (REVISE, R1) answered
+**Chad (19 Dec), verbatim:**
+> GPT's preview review at `1ee7d2aa…` is REVISE before RC, with one blocking finding. R1: In `applyMode()`, a throwing `place()` triggers teardown and released-mode reapplication, but the original call continues with cached `inl=true`… Fix that ordering on the existing preview branch. Add faults thrown from `place()` itself, both before and after normal placement, including a breakpoint transition. Assert the final released mode after the whole call returns, then test Close/Back and Changed-in. Keep the existing inline-throw control and add a fault control specific to this repair. The disclosed history refinements and D9(b) toolbar fallback are supported. Keep the agreed design and caps. Also measure the new navigation links against the target-size requirement; retain fresh/old-cache module-delivery checks for RC. File GPT's review and evidence unchanged. Read the latest master backlog and preserve ME-010/SPEC-013, which arrived while you built. Return the revised exact head, bytes and proportionate test evidence for recheck. Hold RC preparation and deployment.
+
+**Filed unchanged:** `reviews/2026-12-19-timeline-tiles-preview-review-gpt.md` (sha256 `c108dd54…6fcb`) and `reviews/evidence/2026-12-19-timeline-tiles-preview-review-gpt/TIMELINE-TILES-PREVIEW-REVIEW-EVIDENCE-2026-12-19.zip` (sha256 `4006bef3…527e`; its own `SHA256SUMS` 98/98 OK). `docs/BACKLOG.md` = GPT's latest master (sha256 `b5e2bb4c…0645`, with ME-010 · SPEC-013), with only the ME-045 row then updated.
+
+**R1 fix (`timeline.js`, `applyMode`).** After `hk('place', …)` returns, the function rereads the host: `if (!window.ME_TL) inl = false;`. A `place()` that threw (before or after its own move) has already run the teardown, which reapplied the released mode; the interrupted call now finishes in the released mode (panel above 720 px, sheet at 720 px and below) instead of reinstating the cached `tlinline`. No other behaviour changed.
+
+**New tests (K11, all [H] for the host retirement, [R] for the released end state).** `place()` is made to throw **before** and **after** its normal move:
+- at 1024 px while an entry opens (inline);
+- across breakpoints with the entry open: 1440 → 1024 and 1024 → 800 (into or within the inline range, where `inline()` is still true when `place()` throws: the path R1 found), 1024 → 1440 (panel) and 1024 → 600 (sheet).
+For each, after the whole call returns: detail is a direct child of `<body>`, never `tlinline`; panel = region with the panel margin, nothing inert, no lock; sheet = modal with inert page and lock. Then released Close returns focus to the mark, Back closes the entry, and Changed in opens and closes. The existing `inline()`-throw control is kept (relabelled).
+
+**Fault controls (15 breaks; 14 from rev 1 plus one new).** New `place-cached-inl` removes the R1 line: **305 passed, 18 failed**, all in the K11 `place()` cases that end in the panel (final mode, Close reachable, Close → mark focused). The sheet cases pass under this break because the phone branch never uses `inl`; they guard the sheet path, not R1. `teardown-no-reapply` and `sheet-in-main` were rerun after the fix (each fails a named assertion); the other 12 breaks were rerun against this revision (logs in the r2 evidence folder).
+
+**Negative control (main export, host absent):** host assertions **0 passed / 117 failed**; released assertions **199 passed / 0 failed**. On the first run 8 end-state or precondition assertions tagged [H] passed on main. They describe released behaviour, so they are now tagged [R]; the matching host-retirement assertions stay [H].
+
+**Focused suite:** **317 passed, 0 failed** (H 116, R 201).
+
+**Navigation link targets** (new `.tv-bar a,.tv-back a{display:inline-flex;align-items:center;min-height:44px}`; the phone rule for `.tv-jump` changed from `inline` to `inline-flex` so it no longer overrides). Each link was measured at 12 widths (box w×h, px):
+
+| Width | Full page link (`#tv-full`) | Jump to the list (`#tv-jump`) | Back to the subjects (`#tv-back`) |
+|---|---|---|---|
+| 360, 390, 600, 720 | 117×44 | 55×44 | 212×44 |
+| 721, 768, 899, 900, 1024, 1199, 1200, 1440 | 117×44 | not shown | not shown |
+
+Every link meets the 44 px target height used for the released controls.
+
+**Released Timeline suites** (host off and host on, rerun on this revision because `timeline.js` changed). Failures match rev 1 by name. These are the carried failures on main (timeline-ui 1, travel-ui 1, mixed-assets 11, finds-ui 3, with the build-key artefact), plus, with the host on, the 6 panel-layout checks that D3(d) replaces. The other seven Timeline suites pass. Logs and `summary.txt`: `reviews/evidence/2026-12-19-timeline-tiles-preview-r2/`.
+
+**Bytes (rev 2; main → preview; caps unchanged):**
+
+| File | Bytes | Change | Cap |
+|---|---|---|---|
+| `timeline.js` | 78,004 | +1,143 | ≤ +1,200 |
+| `timeline.html` | 74,923 | +1,009 (outside the generated region; region regenerated for `data-build` only) | ≤ +1,800 |
+| `timeline-tiles.js` | 11,671 | gzip −9: 4,573 | ≤ 14,000 |
+| `timeline-tiles.css` | 3,161 | gzip −9: 1,347 | ≤ 5,500 |
+| `style.css` | 92,447 | +0 | +0 |
+
+`BUILD` 202612192100 (`timeline.js` = `?v=` = `data-build`; `build_timeline.py --check` passes). The host files keep `?v=202612191700` with recomputed SRI. Catalogue `tl-2026-11-R4.json` is unchanged and requested once.
+
+**Also changed:** the host teardown now disconnects its MutationObserver and removes its named `focusout` listener.
+
+**Carried to RC (not done here):** the fresh-cache and old-cache module-delivery checks (new page with old `timeline.js`/host files and the reverse), plus the manifest, the pinned verifier and the clean-export comparison. The limitations in §6 still apply.
 
 ## 1. Authority and inputs
 **Chad (19 Dec), verbatim:**

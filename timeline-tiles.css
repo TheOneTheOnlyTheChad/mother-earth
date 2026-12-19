@@ -4,6 +4,7 @@
    panel ≥ 1200 px, released sheet ≤ 720 px (D3(d)). Phone toolbar: exactly as released (D9(b): the measured compaction gave no gain); on phones the viewer frame is flush, so the
    toolbar keeps the released width. */
 .tv-bar{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;font-size:13px;color:var(--dim);margin:2px 0 8px}
+.tv-bar a,.tv-back a{display:inline-flex;align-items:center;min-height:44px}   /* the host's own links meet the 44 px target, as the toolbar does */
 .tv-bar .tv-jump{display:none}
 .tv-viewer{border:1px solid var(--line-strong);background:var(--panel);padding:10px 14px 12px;min-width:0}
 body.tv-on .tv-stage>#axis-wrap{margin-top:0}
@@ -31,6 +32,6 @@ body.tv-on .detail.tlinline .dbody{overflow:visible;padding:0 14px 16px}
 @media (max-width:720px){
   .tv-viewer{padding:8px 0 10px;border-width:1px 0;background:none}
   .tv-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tv-bar .tv-jump{display:inline}
+  .tv-bar .tv-jump{display:inline-flex}
   .tv-back{display:block}
 }

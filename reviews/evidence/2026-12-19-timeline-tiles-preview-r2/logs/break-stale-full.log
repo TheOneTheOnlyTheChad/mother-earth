@@ -1,0 +1,21 @@
+FAIL  [H] K7 1440: full-page link carries the #change fragment
+      got: {"tile":"changes","shown":["changes"],"len":4,"st":{"change":"change-tl-2026-11-R3-1","k":1797690043239,"p":1797690043238,"from":{"entryK":1797690043238,"link":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1"},"win":[1077.6,0],"tile":"changes"},"hash":"#change-tl-2026-11-R3-1","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"change-tl-2026-11-R3-1","fhref":null,"fvis":true,"view":[1077.6,0],
+FAIL  [H] K7 1024: full-page link carries the #change fragment
+      got: {"tile":"changes","shown":["changes"],"len":4,"st":{"change":"change-tl-2026-11-R3-1","k":1797690046023,"p":1797690046022,"from":{"entryK":1797690046022,"link":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1"},"win":[1077.6,0],"tile":"changes"},"hash":"#change-tl-2026-11-R3-1","dcls":"detail tlinline","dhid":false,"dpar":"tv-read","focus":"change-tl-2026-11-R3-1","fhref":null,"fvis":true,"view":[1077.6
+FAIL  [H] K7 768: full-page link carries the #change fragment
+      got: {"tile":"changes","shown":["changes"],"len":4,"st":{"change":"change-tl-2026-11-R3-1","k":1797690048779,"p":1797690048778,"from":{"entryK":1797690048778,"link":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1"},"win":[1077.6,0],"tile":"changes"},"hash":"#change-tl-2026-11-R3-1","dcls":"detail tlinline","dhid":false,"dpar":"tv-read","focus":"change-tl-2026-11-R3-1","fhref":null,"fvis":true,"view":[1077.6
+FAIL  [H] K7 390: full-page link carries the #change fragment
+      got: {"tile":"changes","shown":["changes"],"len":4,"st":{"change":"change-tl-2026-11-R3-1","k":1797690051641,"p":1797690051640,"from":{"entryK":1797690051640,"link":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1"},"win":[1077.6,0],"tile":"changes"},"hash":"#change-tl-2026-11-R3-1","dcls":"detail tlsheet","dhid":true,"dpar":"BODY","focus":"change-tl-2026-11-R3-1","fhref":null,"fvis":true,"view":[1077.6,0],"
+FAIL  [H] K12 start: query kept, design=full set, fragment kept
+      got: "?design=full"
+FAIL  [H] K12 after a tile
+      got: "?design=full"
+FAIL  [H] K12 after opening an entry
+      got: "?design=full"
+FAIL  [H] K12 after Back
+      got: "?design=full"
+FAIL  [H] K12 after Forward
+      got: "?design=full"
+MEASUREMENTS {"requests":{"released_same_origin":4,"viewer_same_origin":6,"catalogue":1,"extra":["/timeline-tiles.css","/timeline-tiles.js"]},"k7_len_1440":[4,4],"k7_len_1024":[4,4],"k7_len_768":[4,4],"k7_len_390":[4,4],"links_360":[["tv-full",117,44],["tv-jump",55,44],["tv-back",212,44]],"links_390":[["tv-full",117,44],["tv-jump",55,44],["tv-back",212,44]],"links_600":[["tv-full",117,44],["tv-jump",55,44],["tv-back",212,44]],"links_720":[["tv-full",117,44],["tv-jump",55,44],["tv-back",212,44]],"links_721":[["tv-full",117,44]],"links_768":[["tv-full",117,44]],"links_899":[["tv-full",117,44]],"links_900":[["tv-full",117,44]],"links_1024":[["tv-full",117,44]],"links_1199":[["tv-full",117,44]],"links_1200":[["tv-full",117,44]],"links_1440":[["tv-full",117,44]]}
+TAGS H 105 passed 9 failed · R 203 passed 0 failed
+FAIL  timeline-tiles-preview [BREAK=stale-full]: 308 passed, 9 failed

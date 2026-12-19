@@ -21,7 +21,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const PHONE = 720;
-const BUILD = '202612191700';   // = the ?v= of this file in timeline.html (build_timeline.py --check enforces it)
+const BUILD = '202612192100';   // = the ?v= of this file in timeline.html (build_timeline.py --check enforces it)
 const HUB = 'https://mother-earth.chadoberholzer.workers.dev';
 const TIMEOUT_MS = 10000;
 
@@ -95,8 +95,9 @@ const others = () => [...document.body.children].filter(n => n !== detail && n.t
 
 function applyMode() {
   if (detail.hidden) { others().forEach(n => { n.inert = false; }); document.documentElement.classList.remove('locked'); return; }
-  const phone = isPhone(), art = body.firstElementChild, inl = !phone && !!hk('inline');
+  const phone = isPhone(), art = body.firstElementChild; let inl = !phone && !!hk('inline');
   hk('place', detail, phone ? 'sheet' : inl ? 'inline' : 'panel');   // before inert: a sheet is a direct child of <body>
+  if (!window.ME_TL) inl = false;   // a hook that threw has retired the host (GPT R1): finish in the released mode, never the cached inline
   detail.classList.toggle('tlsheet', phone); detail.classList.toggle('tlpanel', !phone && !inl); detail.classList.toggle('tlinline', inl);
   detail.setAttribute('role', phone ? 'dialog' : 'region');
   if (phone) detail.setAttribute('aria-modal', 'true'); else detail.removeAttribute('aria-modal');

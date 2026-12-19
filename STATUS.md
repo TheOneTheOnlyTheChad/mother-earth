@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 19 Dec 2026
 
+## 19 Dec, 16:27 SAST (clock reading) — **Timeline viewer preview rev 2 (ME-045, GPT R1), returned for GPT's recheck; HOLD**
+- **GPT's preview review (REVISE, R1)** filed unchanged: `reviews/2026-12-19-timeline-tiles-preview-review-gpt.md` (sha256 `c108dd54…6fcb`) and its evidence zip (sha256 `4006bef3…527e`, its SHA256SUMS 98/98 OK). `docs/BACKLOG.md` = GPT's latest master (`b5e2bb4c…0645`, ME-010/SPEC-013 kept), then ME-045 only.
+- **R1 fixed:** `applyMode()` drops the cached inline mode when a throwing `place()` has retired the host (`timeline.js` BUILD 202612192100, +1,143 B vs main). New K11 `place()` faults (before/after its move; 1024, 1440→1024, 1024→800, 1024→1440, 1024→600) assert the final released mode, then Close/Back and Changed in; inline-throw control kept.
+- Tests: focused suite **317/0**; 15 breaks each fail named assertions (new `place-cached-inl`: 18); negative control on main H 0/117, R 199/0 (8 released end-state checks retagged [R]); released Timeline suites, host off/on: failures equal to rev 1 by name. Nav links 44 px high at all 12 widths. Record `docs/concepts/TIMELINE-TILES-PREVIEW.md` rev 2 §0; evidence `reviews/evidence/2026-12-19-timeline-tiles-preview-r2/`.
+- **Served:** nothing deployed; catalogue, hub, R2, settings, C1, Unified Workspace untouched. Fresh/old-cache delivery checks carried to RC. **HOLD** for GPT's recheck; no RC.
+
 ## 19 Dec, 15:03 SAST (clock reading) — **Timeline viewer branch preview (ME-045), returned for GPT's review; HOLD**
 - **Chad (19 Dec):** accepted D1–D10 (D3(d), corrected D9, caps) and gave the go for the bounded `timeline-tiles-preview` branch, with three clarifications (verbatim in `docs/concepts/TIMELINE-TILES-PREVIEW.md` §1). GPT's rev 2 recheck (PASS for preview preparation) filed unchanged with its evidence zip (28/28 OK).
 - Built: `timeline-tiles.js` 11,514 B, `timeline-tiles.css` 3,007 B, `timeline.html` +1,009 B (SRI bootstrap; generated region regenerated for the build id only), `timeline.js` +998 B (`ME_TL` hooks, BUILD 202612191700), `style.css` +0. `build_timeline.py --check` passes with the unchanged R4 catalogue.
