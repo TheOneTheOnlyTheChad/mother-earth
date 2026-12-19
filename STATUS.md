@@ -2,6 +2,15 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 19 Dec 2026
+
+## 19 Dec, about 10:05 SAST (clock readings) — **Sun programme closed out (S15)**; then backlog adoption; HOLD
+- **Chad (19 Dec), verbatim:** in `reviews/2026-12-19-sun-programme-closeout.md` §0 (WP4 explicitly deferred; Safari/iPhone/VoiceOver untested).
+- **Sun globe pausing released 09:23:54 SAST** (merge `4f4f797d`, RC `7e4e36ea`, Chad's Approve line); Pages 09:25:10; Claude's pinned verifier 208/208 09:25:27–09:26:30; GPT's 208-path audit 09:44–09:47.
+- **GPT RC review (PASS, saved 09:17:57) and post-release review (PASS, saved 09:48:57) filed unchanged at close-out**, hashes and zip manifests checked (27/27, 19/19). **Correction:** the release-time line "RC review was not returned" was wrong; RC record §8.
+- **S12 delivered; S13 deferred (ME-014); S15 closed;** B blocked (ME-003); qualifications and S14b history kept. Checklist rev 6.
+- **Branches:** `sun-pause-preview`, `sun-pause-rc` retired about 10:00 SAST (ancestors, 0 outside); 19 remain; `sun-completion-assessment` kept for Chad.
+
 # 18 Dec 2026
 
 ## 18 Dec, 16:48 SAST (clock reading) — **Sun viewer release closed out** (GPT post-release PASS; branches retired after custody; HOLD)

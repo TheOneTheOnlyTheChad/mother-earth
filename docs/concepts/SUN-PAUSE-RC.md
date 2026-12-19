@@ -61,9 +61,23 @@ On a branch, `git revert -m 1 <release merge commit>`, released only on Chad's A
 
 Pages build on `4f4f797d` succeeded (07:25 UTC). The pinned verifier, fetched from the site (sha256 matched) and run unchanged in the browser pane, 09:25:27–09:26:30 SAST: 208/208, `manifest_ok` true, nothing bad (`reviews/evidence/2026-12-19-sun-pause-rc/live-verify-after-release.json`). `sun.html` loads `sunglobe.js?v=202612191300`; globe ready and shown. Rollback per §6 with merge `4f4f797d`.
 
-## 8. Still open
+## 8. Reviews and correction
 
-- GPT's post-release review. His RC review was not returned before Chad's Approve line.
-- WP4 device smoke after the final candidate, when Chad is available (E6).
-- S15 Sun close-out (E7), then the records-only backlog consolidation.
-- Carried, accepted: the no-IO late-start sizing delay (pre-existing on main); the `no-draw-wait` break not caught by the suite (draw guard kept).
+**Correction (19 Dec, close-out).** The line first written here at release, "His RC review was not returned before Chad's Approve line", was wrong. GPT returned a **PASS** for this exact RC head `7e4e36ea…` and saved it on the Mac at 09:17:57 SAST (07:17:57 UTC), before Chad's Approve line and the merge at 09:23:54 SAST. Claude had not read or filed it when merging, and wrote the wrong line from not having seen it. Claude read and filed it unchanged only at close-out, after the release, 19 Dec about 10:00 SAST. It was not filed before the release.
+
+| Review | Saved on the Mac (SAST) | Filed (unchanged) | sha256 |
+|---|---|---|---|
+| GPT RC review, PASS for Chad's exact-candidate decision | 09:17:57 (zip 09:18) | close-out, 19 Dec, after the release | report `9150c3e8…324b` (7,749 B); evidence zip `d4cc8117…60b5` (77,823 B, 27 manifest entries verified) |
+| GPT post-release review, PASS for the released payload, no rollback | 09:48:57 (zip 09:50) | close-out, 19 Dec | report `9a623d4e…7dfc` (8,753 B); evidence zip `2710ef5a…98e5` (88,742 B, 19 manifest entries verified) |
+
+Paths: `reviews/2026-12-19-sun-pause-rc-review-gpt.md` + `reviews/evidence/2026-12-19-sun-pause-rc-review-gpt/`; `reviews/2026-12-19-sun-pause-post-release-review-gpt.md` + `reviews/evidence/2026-12-19-sun-pause-post-release-gpt/`.
+
+GPT's post-release review: Pages run 50459538498 succeeded for `4f4f797d` (09:25:10 SAST); a fresh HTTP audit of all 208 served paths passed (09:44:25–09:47:24 SAST); a desktop Chrome functional look on Chad's Mac passed (globe shown, hide on scroll, return from another tab, Recent times). Hub `/status` read `collector_version` 0.6.26; no deployed-Worker source readback was done.
+
+**Current release pins** (in force from 19 Dec): manifest `reviews/evidence/2026-12-19-sun-pause-rc-manifest.json` `e7c2547e…2927`, verifier `reviews/evidence/2026-12-19-sun-pause-rc-live-verify.js` `b1f62851…fd4a`. The Sun viewer pins `6800446f…` / `76c58a2d…` are now historical and the rollback reference (§6).
+
+## 9. Close-out dispositions
+
+- **WP4 device smoke: explicitly deferred** by Chad, 19 Dec, under E6: "I explicitly defer WP4 and accept Safari/iPhone/VoiceOver and remaining device checks as untested." Safari, real iPhone touch and rotation, VoiceOver and the other bounded hardware checks are **untested**, not passed. The gap is carried in backlog item **ME-014**. GPT's desktop Chrome look does not stand in for WP4.
+- Carried, accepted: the no-IO late-start sizing delay (pre-existing on main); the `no-draw-wait` break not caught by the suite (draw guard kept); without IntersectionObserver, pausing follows page visibility only. A visible idle globe still draws by design. Canvas unhide is not proof of screen paint.
+- Sun programme close-out (S15): `docs/concepts/SUN-CHECKLIST.md` rev 6.
