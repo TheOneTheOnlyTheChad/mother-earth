@@ -1,0 +1,184 @@
+FAIL  [H] K1 host started, default list Mass extinctions, only it shown
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":2,"st":null,"hash":"","dcls":"detail","dhid":true,"dpar":"BODY","focus":"BODY","fhref":null,"fvis":false,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] K1 requests = released (?design=full) + timeline-tiles.css + timeline-tiles.js
+      got: {"extra":[],"missing":[]}
+FAIL  [H] tile reachable: finds
+FAIL  [H] K2 tile: list shown, aria-current, hash #finds, focus on its heading
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":2,"st":null,"hash":"","dcls":"detail","dhid":true,"dpar":"BODY","focus":"BODY","fhref":null,"fvis":false,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] K2 tile: no history entry; state gains tile
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":2,"st":null,"hash":"","dcls":"detail","dhid":true,"dpar":"BODY","focus":"BODY","fhref":null,"fvis":false,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] tile reachable: changes
+FAIL  [H] K3 1024: opens as tlinline, heading focused
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":3,"st":{"entry":"e-big5-end-cretaceous","x":null,"opener":"mark","oid":null,"k":1797684464404,"p":1797684464403,"win":[1077.6,0]},"hash":"#e-big5-end-cretaceous","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"e-big5-end-cretaceous-h","fhref":null,"fvis":true,"view":[1077.6,0],"inertBody":[],"dInert":false,"tilesInert":null
+FAIL  [H] K3 1024: inline in the viewer above the list, list still rendered; no inert, no lock, no panel margin
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":3,"st":{"entry":"e-big5-end-cretaceous","x":null,"opener":"mark","oid":null,"k":1797684464404,"p":1797684464403,"win":[1077.6,0]},"hash":"#e-big5-end-cretaceous","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"e-big5-end-cretaceous-h","fhref":null,"fvis":true,"view":[1077.6,0],"inertBody":[],"dInert":false,"tilesInert":null
+FAIL  [H] tile reachable: finds
+FAIL  [H] tile reachable: changes
+FAIL  [H] K4 1440 (c): tile while open: list changes, focus on its heading, entry still open, no history entry
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":3,"st":{"entry":"f-omo-1","x":null,"opener":"title","oid":null,"k":1797684465670,"p":1797684465668,"win":[0.4,0]},"hash":"#f-omo-1","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"f-omo-1-h","fhref":null,"fvis":true,"view":[0.4,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":true,"full":null,"dead"
+FAIL  [H] K4 1440 (c): Back -> Humans list shown and the exact card focused
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":3,"st":{"k":1797684465668,"win":[538.8,0]},"hash":"","dcls":"detail tlpanel","dhid":true,"dpar":"BODY","focus":"A","fhref":"#f-omo-1","fvis":true,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] tile reachable: shelf
+FAIL  [H] tile reachable: finds
+FAIL  [H] K4 1024: opened from the card (inline)
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":3,"st":{"entry":"f-omo-1","x":null,"opener":"title","oid":null,"k":1797684473485,"p":0,"win":[0.4,0]},"hash":"#f-omo-1","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"f-omo-1-h","fhref":null,"fvis":true,"view":[0.4,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":true,"full":null,"dead":null,"ME":f
+FAIL  [H] tile reachable: changes
+FAIL  [H] K4 1024 (c): tile while open: list changes, focus on its heading, entry still open, no history entry
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":3,"st":{"entry":"f-omo-1","x":null,"opener":"title","oid":null,"k":1797684473488,"p":1797684473486,"win":[0.4,0]},"hash":"#f-omo-1","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"f-omo-1-h","fhref":null,"fvis":true,"view":[0.4,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":true,"full":null,"dead"
+FAIL  [H] K4 1024 (c): Back -> Humans list shown and the exact card focused
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":3,"st":{"k":1797684473486,"win":[538.8,0]},"hash":"","dcls":"detail tlpanel","dhid":true,"dpar":"BODY","focus":"A","fhref":"#f-omo-1","fvis":true,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] tile reachable: shelf
+FAIL  [H] tile reachable: finds
+FAIL  [H] K4 768: opened from the card (inline)
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":3,"st":{"entry":"f-omo-1","x":null,"opener":"title","oid":null,"k":1797684481332,"p":0,"win":[0.4,0]},"hash":"#f-omo-1","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"f-omo-1-h","fhref":null,"fvis":true,"view":[0.4,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":true,"full":null,"dead":null,"ME":f
+FAIL  [H] tile reachable: changes
+FAIL  [H] K4 768 (c): tile while open: list changes, focus on its heading, entry still open, no history entry
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":3,"st":{"entry":"f-omo-1","x":null,"opener":"title","oid":null,"k":1797684481335,"p":1797684481333,"win":[0.4,0]},"hash":"#f-omo-1","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"f-omo-1-h","fhref":null,"fvis":true,"view":[0.4,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":true,"full":null,"dead"
+FAIL  [H] K4 768 (c): Back -> Humans list shown and the exact card focused
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":3,"st":{"k":1797684481333,"win":[538.8,0]},"hash":"","dcls":"detail tlpanel","dhid":true,"dpar":"BODY","focus":"A","fhref":"#f-omo-1","fvis":true,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] tile reachable: shelf
+FAIL  [H] tile reachable: finds
+FAIL  [H] K4 390: tiles are inert behind the modal sheet
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":3,"st":{"entry":"f-omo-1","x":null,"opener":"title","oid":null,"k":1797684489173,"p":0,"win":[0.4,0]},"hash":"#f-omo-1","dcls":"detail tlsheet","dhid":false,"dpar":"BODY","focus":"f-omo-1-h","fhref":null,"fvis":true,"view":[0.4,0],"inertBody":["HEADER","tl-main"],"dInert":false,"tilesInert":null,"locked":true,"dopen":false,"full":null,
+FAIL  [H] tile reachable: shelf
+FAIL  [H] K4 t5: direct link selects the list holding its card
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":2,"st":{"entry":"e-pliny-ep-6-16","x":null,"opener":null,"direct":true,"k":1797684494314,"p":0},"hash":"#e-pliny-ep-6-16","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"e-pliny-ep-6-16-h","fhref":null,"fvis":true,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":true,"full":null,"dead"
+FAIL  [H] tile reachable: dated
+FAIL  [H] tile reachable: shelf
+FAIL  [H] K4 t5: ✕ after a direct link -> Dated entries list exposed and the exact card focused
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":2,"st":{"win":[538.8,0]},"hash":"","dcls":"detail tlpanel","dhid":true,"dpar":"BODY","focus":"A","fhref":"#e-big5-end-permian","fvis":true,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] K4 t5: a state without tile does not reset the list to the default
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":2,"st":{"win":[538.8,0]},"hash":"","dcls":"detail tlpanel","dhid":true,"dpar":"BODY","focus":"A","fhref":"#e-big5-end-permian","fvis":true,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] K5 resize to 768: tlinline in tv-read, one #detail
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":3,"st":{"entry":"e-big5-end-permian","x":null,"opener":"mark","oid":null,"k":1797684498355,"p":0,"win":[538.8,0]},"hash":"#e-big5-end-permian","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"e-big5-end-permian-h","fhref":null,"fvis":true,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen"
+FAIL  [H] K5 resize to 1024: tlinline in tv-read, one #detail
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":3,"st":{"entry":"e-big5-end-permian","x":null,"opener":"mark","oid":null,"k":1797684498355,"p":0,"win":[538.8,0]},"hash":"#e-big5-end-permian","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"e-big5-end-permian-h","fhref":null,"fvis":true,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen"
+FAIL  [H] K5 resize to 768: tlinline in tv-read, one #detail
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":3,"st":{"entry":"e-big5-end-permian","x":null,"opener":"mark","oid":null,"k":1797684498355,"p":0,"win":[538.8,0]},"hash":"#e-big5-end-permian","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"e-big5-end-permian-h","fhref":null,"fvis":true,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen"
+FAIL  [H] K7 1440: What changed list shown, exact #change fragment and released jump state kept
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":4,"st":{"change":"change-tl-2026-11-R3-1","k":1797684501672,"p":1797684501671,"from":{"entryK":1797684501671,"link":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1"},"win":[1077.6,0]},"hash":"#change-tl-2026-11-R3-1","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"change-tl-2026-11-R3-1","fhref":null,"fvis":true,"view":[1077.6,0
+FAIL  [H] K7 1440: full-page link carries the #change fragment
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":4,"st":{"change":"change-tl-2026-11-R3-1","k":1797684501672,"p":1797684501671,"from":{"entryK":1797684501671,"link":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1"},"win":[1077.6,0]},"hash":"#change-tl-2026-11-R3-1","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"change-tl-2026-11-R3-1","fhref":null,"fvis":true,"view":[1077.6,0
+FAIL  [H] K7 1440: on Back the previous list is already shown when focus lands on the link (sync before the module acts)
+      got: null
+FAIL  [H] K7 1440: Back -> previous list (Mass extinctions)
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":4,"st":{"entry":"e-big5-end-cretaceous","x":null,"opener":"mark","oid":null,"k":1797684501671,"p":1797684501670,"win":[1077.6,0]},"hash":"#e-big5-end-cretaceous","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1","fhref":"#change-tl-2026-11-R3-1","fvis":true,"view":[1077.6,0],"inertBo
+FAIL  [H] K7 1440: Forward -> What changed list
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":4,"st":{"change":"change-tl-2026-11-R3-1","k":1797684501672,"p":1797684501671,"from":{"entryK":1797684501671,"link":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1"},"win":[1077.6,0]},"hash":"#change-tl-2026-11-R3-1","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"change-tl-2026-11-R3-1","fhref":null,"fvis":true,"view":[1077.6,0
+FAIL  [H] K7 1440: after reload and Forward: fragment, tile and state still the jump's
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":4,"st":{"change":"change-tl-2026-11-R3-1","k":1797684501672,"p":1797684501671,"from":{"entryK":1797684501671,"link":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1"},"win":[1077.6,0]},"hash":"#change-tl-2026-11-R3-1","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"change-tl-2026-11-R3-1","fhref":null,"fvis":true,"view":[1077.6,0
+FAIL  [H] K7 1024: What changed list shown, exact #change fragment and released jump state kept
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":4,"st":{"change":"change-tl-2026-11-R3-1","k":1797684504496,"p":1797684504495,"from":{"entryK":1797684504495,"link":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1"},"win":[1077.6,0]},"hash":"#change-tl-2026-11-R3-1","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"change-tl-2026-11-R3-1","fhref":null,"fvis":true,"view":[1077.6,0
+FAIL  [H] K7 1024: full-page link carries the #change fragment
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":4,"st":{"change":"change-tl-2026-11-R3-1","k":1797684504496,"p":1797684504495,"from":{"entryK":1797684504495,"link":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1"},"win":[1077.6,0]},"hash":"#change-tl-2026-11-R3-1","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"change-tl-2026-11-R3-1","fhref":null,"fvis":true,"view":[1077.6,0
+FAIL  [H] K7 1024: on Back the previous list is already shown when focus lands on the link (sync before the module acts)
+      got: null
+FAIL  [H] K7 1024: Back -> previous list (Mass extinctions)
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":4,"st":{"entry":"e-big5-end-cretaceous","x":null,"opener":"mark","oid":null,"k":1797684504495,"p":1797684504494,"win":[1077.6,0]},"hash":"#e-big5-end-cretaceous","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1","fhref":"#change-tl-2026-11-R3-1","fvis":true,"view":[1077.6,0],"inertBo
+FAIL  [H] K7 1024: Forward -> What changed list
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":4,"st":{"change":"change-tl-2026-11-R3-1","k":1797684504496,"p":1797684504495,"from":{"entryK":1797684504495,"link":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1"},"win":[1077.6,0]},"hash":"#change-tl-2026-11-R3-1","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"change-tl-2026-11-R3-1","fhref":null,"fvis":true,"view":[1077.6,0
+FAIL  [H] K7 1024: after reload and Forward: fragment, tile and state still the jump's
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":4,"st":{"change":"change-tl-2026-11-R3-1","k":1797684504496,"p":1797684504495,"from":{"entryK":1797684504495,"link":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1"},"win":[1077.6,0]},"hash":"#change-tl-2026-11-R3-1","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"change-tl-2026-11-R3-1","fhref":null,"fvis":true,"view":[1077.6,0
+FAIL  [H] K7 768: What changed list shown, exact #change fragment and released jump state kept
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":4,"st":{"change":"change-tl-2026-11-R3-1","k":1797684507273,"p":1797684507272,"from":{"entryK":1797684507272,"link":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1"},"win":[1077.6,0]},"hash":"#change-tl-2026-11-R3-1","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"change-tl-2026-11-R3-1","fhref":null,"fvis":true,"view":[1077.6,0
+FAIL  [H] K7 768: full-page link carries the #change fragment
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":4,"st":{"change":"change-tl-2026-11-R3-1","k":1797684507273,"p":1797684507272,"from":{"entryK":1797684507272,"link":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1"},"win":[1077.6,0]},"hash":"#change-tl-2026-11-R3-1","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"change-tl-2026-11-R3-1","fhref":null,"fvis":true,"view":[1077.6,0
+FAIL  [H] K7 768: on Back the previous list is already shown when focus lands on the link (sync before the module acts)
+      got: null
+FAIL  [H] K7 768: Back -> previous list (Mass extinctions)
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":4,"st":{"entry":"e-big5-end-cretaceous","x":null,"opener":"mark","oid":null,"k":1797684507272,"p":1797684507271,"win":[1077.6,0]},"hash":"#e-big5-end-cretaceous","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1","fhref":"#change-tl-2026-11-R3-1","fvis":true,"view":[1077.6,0],"inertBo
+FAIL  [H] K7 768: Forward -> What changed list
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":4,"st":{"change":"change-tl-2026-11-R3-1","k":1797684507273,"p":1797684507272,"from":{"entryK":1797684507272,"link":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1"},"win":[1077.6,0]},"hash":"#change-tl-2026-11-R3-1","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"change-tl-2026-11-R3-1","fhref":null,"fvis":true,"view":[1077.6,0
+FAIL  [H] K7 768: after reload and Forward: fragment, tile and state still the jump's
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":4,"st":{"change":"change-tl-2026-11-R3-1","k":1797684507273,"p":1797684507272,"from":{"entryK":1797684507272,"link":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1"},"win":[1077.6,0]},"hash":"#change-tl-2026-11-R3-1","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"change-tl-2026-11-R3-1","fhref":null,"fvis":true,"view":[1077.6,0
+FAIL  [H] K7 390: What changed list shown, exact #change fragment and released jump state kept
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":4,"st":{"change":"change-tl-2026-11-R3-1","k":1797684510017,"p":1797684510016,"from":{"entryK":1797684510016,"link":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1"},"win":[1077.6,0]},"hash":"#change-tl-2026-11-R3-1","dcls":"detail tlsheet","dhid":true,"dpar":"BODY","focus":"change-tl-2026-11-R3-1","fhref":null,"fvis":true,"view":[1077.6,0]
+FAIL  [H] K7 390: full-page link carries the #change fragment
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":4,"st":{"change":"change-tl-2026-11-R3-1","k":1797684510017,"p":1797684510016,"from":{"entryK":1797684510016,"link":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1"},"win":[1077.6,0]},"hash":"#change-tl-2026-11-R3-1","dcls":"detail tlsheet","dhid":true,"dpar":"BODY","focus":"change-tl-2026-11-R3-1","fhref":null,"fvis":true,"view":[1077.6,0]
+FAIL  [H] K7 390: on Back the previous list is already shown when focus lands on the link (sync before the module acts)
+      got: null
+FAIL  [H] K7 390: Back -> previous list (Mass extinctions)
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":4,"st":{"entry":"e-big5-end-cretaceous","x":null,"opener":"mark","oid":null,"k":1797684510016,"p":1797684510015,"win":[1077.6,0]},"hash":"#e-big5-end-cretaceous","dcls":"detail tlsheet","dhid":false,"dpar":"BODY","focus":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1","fhref":"#change-tl-2026-11-R3-1","fvis":true,"view":[1077.6,0],"inertBo
+FAIL  [H] K7 390: Forward -> What changed list
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":4,"st":{"change":"change-tl-2026-11-R3-1","k":1797684510017,"p":1797684510016,"from":{"entryK":1797684510016,"link":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1"},"win":[1077.6,0]},"hash":"#change-tl-2026-11-R3-1","dcls":"detail tlsheet","dhid":true,"dpar":"BODY","focus":"change-tl-2026-11-R3-1","fhref":null,"fvis":true,"view":[1077.6,0]
+FAIL  [H] K7 390: after reload and Forward: fragment, tile and state still the jump's
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":4,"st":{"change":"change-tl-2026-11-R3-1","k":1797684510017,"p":1797684510016,"from":{"entryK":1797684510016,"link":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1"},"win":[1077.6,0]},"hash":"#change-tl-2026-11-R3-1","dcls":"detail tlsheet","dhid":true,"dpar":"BODY","focus":"change-tl-2026-11-R3-1","fhref":null,"fvis":true,"view":[1077.6,0]
+FAIL  [H] K8 #e-big5-end-cretaceous: list dated
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":2,"st":{"entry":"e-big5-end-cretaceous","x":null,"opener":null,"direct":true,"k":1797684513667,"p":0},"hash":"#e-big5-end-cretaceous","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"e-big5-end-cretaceous-h","fhref":null,"fvis":true,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":true,
+FAIL  [H] K8 #f-omo-1: list finds
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":2,"st":{"entry":"f-omo-1","x":null,"opener":null,"direct":true,"k":1797684514018,"p":0},"hash":"#f-omo-1","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"f-omo-1-h","fhref":null,"fvis":true,"view":[0.4,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":true,"full":null,"dead":null,"ME":false,"nDetail"
+FAIL  [H] K8 #e-pliny-ep-6-16-conv: list shelf
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":2,"st":{"entry":"e-pliny-ep-6-16","x":"conv","opener":null,"direct":true,"k":1797684514362,"p":0},"hash":"#e-pliny-ep-6-16","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"e-pliny-ep-6-16-h","fhref":null,"fvis":true,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":true,"full":null,"dea
+FAIL  [H] K8 #e-pliny-ep-6-16-debate: list shelf
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":2,"st":{"entry":"e-pliny-ep-6-16","x":"debate","opener":null,"direct":true,"k":1797684514687,"p":0},"hash":"#e-pliny-ep-6-16","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"e-pliny-ep-6-16-h","fhref":null,"fvis":true,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":true,"full":null,"d
+FAIL  [H] K8 #changes: list changes
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":2,"st":null,"hash":"#changes","dcls":"detail","dhid":true,"dpar":"BODY","focus":"BODY","fhref":null,"fvis":false,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] K8 #rel-tl-2026-11-R2: list changes
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":2,"st":null,"hash":"#rel-tl-2026-11-R2","dcls":"detail","dhid":true,"dpar":"BODY","focus":"BODY","fhref":null,"fvis":false,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] K8 #change-tl-2026-11-R3-1: list changes
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":2,"st":null,"hash":"#change-tl-2026-11-R3-1","dcls":"detail","dhid":true,"dpar":"BODY","focus":"change-tl-2026-11-R3-1","fhref":null,"fvis":true,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] K8 #dated: list dated
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":2,"st":null,"hash":"#dated","dcls":"detail","dhid":true,"dpar":"BODY","focus":"BODY","fhref":null,"fvis":false,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] K8 #finds: list finds
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":2,"st":null,"hash":"#finds","dcls":"detail","dhid":true,"dpar":"BODY","focus":"BODY","fhref":null,"fvis":false,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] K8 #shelf: list shelf
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":2,"st":null,"hash":"#shelf","dcls":"detail","dhid":true,"dpar":"BODY","focus":"BODY","fhref":null,"fvis":false,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] K8 #card-f-omo-1: list finds
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":2,"st":null,"hash":"#card-f-omo-1","dcls":"detail","dhid":true,"dpar":"BODY","focus":"BODY","fhref":null,"fvis":false,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] K8 #card-e-pliny-ep-6-16: list shelf
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":2,"st":null,"hash":"#card-e-pliny-ep-6-16","dcls":"detail","dhid":true,"dpar":"BODY","focus":"BODY","fhref":null,"fvis":false,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] K8 #nonsense: list dated
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":2,"st":null,"hash":"#nonsense","dcls":"detail","dhid":true,"dpar":"BODY","focus":"BODY","fhref":null,"fvis":false,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] K8 (none): list dated
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":2,"st":null,"hash":"","dcls":"detail","dhid":true,"dpar":"BODY","focus":"BODY","fhref":null,"fvis":false,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] tile reachable: shelf
+FAIL  [H] K8 same-page #card change: its list selected first, card scrolled into view, fragment kept
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":3,"st":null,"hash":"#card-e-big5-end-permian","dcls":"detail","dhid":true,"dpar":"BODY","focus":"BODY","fhref":null,"fvis":false,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] K9 #axis-wrap a[href="#changes"] -> changes
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":3,"st":null,"hash":"#changes","dcls":"detail","dhid":true,"dpar":"BODY","focus":"BODY","fhref":null,"fvis":false,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] K9 #axis .tbar .tlist -> dated
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":4,"st":null,"hash":"#dated","dcls":"detail","dhid":true,"dpar":"BODY","focus":"BODY","fhref":null,"fvis":false,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] K9 p.counts a[href="#finds"] -> finds
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":5,"st":null,"hash":"#finds","dcls":"detail","dhid":true,"dpar":"BODY","focus":"BODY","fhref":null,"fvis":false,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] K9 p.counts a[href="#shelf"] -> shelf
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":6,"st":null,"hash":"#shelf","dcls":"detail","dhid":true,"dpar":"BODY","focus":"BODY","fhref":null,"fvis":false,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] K10 http 503: viewer still running
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":2,"st":null,"hash":"","dcls":"detail","dhid":true,"dpar":"BODY","focus":"BODY","fhref":null,"fvis":false,"view":null,"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] tile reachable: changes
+FAIL  [H] K10 tiles act as jump links (no hiding, no history)
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":2,"st":null,"hash":"","dcls":"detail","dhid":true,"dpar":"BODY","focus":"BODY","fhref":null,"fvis":false,"view":null,"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] K10 revision mismatch: viewer still running
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":2,"st":null,"hash":"","dcls":"detail","dhid":true,"dpar":"BODY","focus":"BODY","fhref":null,"fvis":false,"view":null,"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] K10 network: viewer still running
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":2,"st":null,"hash":"","dcls":"detail","dhid":true,"dpar":"BODY","focus":"BODY","fhref":null,"fvis":false,"view":null,"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] K10 delayed failure: host started while the axis was pending
+FAIL  [H] K10 http 503 after the host started: viewer still running
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":2,"st":null,"hash":"","dcls":"detail","dhid":true,"dpar":"BODY","focus":"BODY","fhref":null,"fvis":false,"view":null,"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] K10 build: viewer still running
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":2,"st":null,"hash":"","dcls":"detail","dhid":true,"dpar":"BODY","focus":"BODY","fhref":null,"fvis":false,"view":null,"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] K10 stylesheet: viewer still running
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":2,"st":null,"hash":"","dcls":"detail","dhid":true,"dpar":"BODY","focus":"BODY","fhref":null,"fvis":false,"view":null,"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0}
+FAIL  [H] K11 1024: a hook throwing after activation tears the host down (hooks off, host nodes gone, released order)
+      got: [{"tile":null,"shown":["dated","finds","shelf","changes"],"len":3,"st":{"k":1797684528001,"win":[538.8,0]},"hash":"","dcls":"detail tlpanel","dhid":true,"dpar":"BODY","focus":"A","fhref":"#e-big5-end-cretaceous","fvis":true,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0},"tl-heading,P,axis-wrap,P,d
+FAIL  [H] K11 390: a hook throwing after activation tears the host down (hooks off, host nodes gone, released order)
+      got: [{"tile":null,"shown":["dated","finds","shelf","changes"],"len":3,"st":{"k":1797684529775,"win":[538.8,0]},"hash":"","dcls":"detail tlsheet","dhid":true,"dpar":"BODY","focus":"A","fhref":"#e-big5-end-cretaceous","fvis":true,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen":false,"full":null,"dead":null,"ME":false,"nDetail":1,"tv":0},"tl-heading,P,axis-wrap,P,d
+FAIL  [H] K11 1024 expose fault during "Changed in …" with the inline entry open: torn down; the entry stays open as the released panel (reapplied)
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":4,"st":{"change":"change-tl-2026-11-R3-1","k":1797684531513,"p":1797684531511,"from":{"entryK":1797684531511,"link":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1"},"win":[538.8,0]},"hash":"#change-tl-2026-11-R3-1","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"change-tl-2026-11-R3-1","fhref":null,"fvis":true,"view":[538.8,0],
+FAIL  [H] K11 inline fault with the entry open: torn down, detail under <body> as the released panel, no inert
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":3,"st":{"entry":"e-big5-end-permian","x":null,"opener":"mark","oid":null,"k":1797684532728,"p":0,"win":[538.8,0]},"hash":"#e-big5-end-permian","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"e-big5-end-permian-h","fhref":null,"fvis":true,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":null,"locked":false,"dopen"
+FAIL  [H] K12 start: query kept, design=full set, fragment kept
+      got: null
+FAIL  [H] tile reachable: shelf
+FAIL  [H] K12 after a tile
+      got: null
+FAIL  [H] K12 after opening an entry
+      got: null
+FAIL  [H] K12 after Back
+      got: null
+FAIL  [H] K12 after Forward
+      got: null
+FAIL  [H] tile focusable
+FAIL  [H] K14 Enter on a tile shows its list and focuses its heading
+MEASUREMENTS {"requests":{"released_same_origin":4,"viewer_same_origin":4,"catalogue":1,"extra":[]},"k7_len_1440":[4,4],"k7_len_1024":[4,4],"k7_len_768":[4,4],"k7_len_390":[4,4]}
+TAGS H 0 passed 101 failed · R 147 passed 0 failed
+FAIL  timeline-tiles-preview [no host: negative control]: 147 passed, 101 failed

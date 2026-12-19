@@ -1,0 +1,5 @@
+FAIL  [R] K10 http 503 after the host started: all four lists shown
+      got: {"tile":"dated","shown":["dated"],"len":2,"st":null,"hash":"","dcls":"detail","dhid":true,"dpar":"BODY","focus":"BODY","fhref":null,"fvis":false,"view":null,"inertBody":[],"dInert":false,"tilesInert":false,"locked":false,"dopen":false,"full":"/timeline.html?design=full","dead":null,"ME":true,"nDetail":1,"tv":8}
+MEASUREMENTS {"requests":{"released_same_origin":4,"viewer_same_origin":6,"catalogue":1,"extra":["/timeline-tiles.css","/timeline-tiles.js"]},"k7_len_1440":[4,4],"k7_len_1024":[4,4],"k7_len_768":[4,4],"k7_len_390":[4,4]}
+TAGS H 86 passed 0 failed · R 150 passed 1 failed
+FAIL  timeline-tiles-preview [BREAK=axis-off-one]: 236 passed, 1 failed

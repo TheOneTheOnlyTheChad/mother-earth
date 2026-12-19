@@ -1,0 +1,36 @@
+/* Mother Earth · Timeline viewer (tiles host), preview. Page-scoped to body.tv-on; timeline.html?design=full never loads it.
+   DOM order: subject bar, viewer (the released axis section, then the tiles, then the open entry when inline, then the lists).
+   Tiles: one strip under the axis at ≥ 721 px, 2 × 2 on phones (D1(b), D4(a)). Entries: inline 721–1199 px, released side
+   panel ≥ 1200 px, released sheet ≤ 720 px (D3(d)). Phone toolbar: exactly as released (D9(b): the measured compaction gave no gain); on phones the viewer frame is flush, so the
+   toolbar keeps the released width. */
+.tv-bar{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;font-size:13px;color:var(--dim);margin:2px 0 8px}
+.tv-bar .tv-jump{display:none}
+.tv-viewer{border:1px solid var(--line-strong);background:var(--panel);padding:10px 14px 12px;min-width:0}
+body.tv-on .tv-stage>#axis-wrap{margin-top:0}
+body.tv-on .tv-stage>.counts{margin:10px 0 0}
+body.tv-on .tlmain .tv-tiles-h{font:600 11px/1 var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.08em;margin:14px 0 6px}
+.tv-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.tv-tile{position:relative;border:1px solid var(--line);background:var(--card);padding:7px 10px 20px;display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--fg);min-height:44px}
+.tv-tile:hover{border-color:var(--line-strong)}
+.tv-tile[aria-current=true]{border-color:var(--accent);box-shadow:inset 3px 0 0 var(--accent);background:rgba(255,179,71,.07)}
+.tv-name{font:600 15px/1.1 var(--display);letter-spacing:.05em;text-transform:uppercase}
+.tv-line{font-size:12px;color:var(--dim)}
+.tv-g{position:absolute;right:8px;bottom:4px;color:#ffd27a;font:600 10px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em}
+body.tv-all .tv-g{display:none}
+.tv-lists{border-top:1px solid var(--line);margin-top:12px;padding-top:4px}
+body.tv-on .tv-lists>section[hidden]{display:none}
+body.tv-on .tv-lists>section>h2:first-child,body.tv-on .tv-lists>section>h3:first-child{margin-top:8px}
+body.tv-on #tl-heading,body.tv-on .tv-lists h2,body.tv-on .tv-lists h3,body.tv-on .tv-tiles-h,body.tv-on .chgrec,body.tv-on .rel,body.tv-on .card{scroll-margin-top:72px}
+.tv-back{display:none;margin:10px 0 0}
+.tv-live{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* inline entry (721–1199 px): in the viewer above the lists, non-modal, scrolling with the page */
+body.tv-on .detail.tlinline{position:relative;z-index:auto;display:block;margin-top:12px;border:1px solid var(--line-strong);border-left-width:1px}
+body.tv-on .detail.tlinline[hidden]{display:none}
+body.tv-on .detail.tlinline .dbody{overflow:visible;padding:0 14px 16px}
+@media (max-width:899px){.tv-name{font-size:13px}}
+@media (max-width:720px){
+  .tv-viewer{padding:8px 0 10px;border-width:1px 0;background:none}
+  .tv-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tv-bar .tv-jump{display:inline}
+  .tv-back{display:block}
+}

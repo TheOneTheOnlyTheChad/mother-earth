@@ -1,0 +1,5 @@
+FAIL  [H] K11 1024 expose fault during "Changed in …" with the inline entry open: torn down; the entry stays open as the released panel (reapplied)
+      got: {"tile":null,"shown":["dated","finds","shelf","changes"],"len":4,"st":{"change":"change-tl-2026-11-R3-1","k":1797683990953,"p":1797683990951,"from":{"entryK":1797683990951,"link":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1"},"win":[538.8,0]},"hash":"#change-tl-2026-11-R3-1","dcls":"detail tlinline","dhid":false,"dpar":"BODY","focus":"change-tl-2026-11-R3-1","fhref":null,"fvis":true,"view":[538.8,0]
+MEASUREMENTS {"requests":{"released_same_origin":4,"viewer_same_origin":6,"catalogue":1,"extra":["/timeline-tiles.css","/timeline-tiles.js"]},"k7_len_1440":[4,4],"k7_len_1024":[4,4],"k7_len_768":[4,4],"k7_len_390":[4,4]}
+TAGS H 85 passed 1 failed · R 151 passed 0 failed
+FAIL  timeline-tiles-preview [BREAK=teardown-no-reapply]: 236 passed, 1 failed

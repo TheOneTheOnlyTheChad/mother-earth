@@ -1,0 +1,8 @@
+FAIL requests: no fetch of data on the Timeline page ["http://127.0.0.1:8899/timeline.html","https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap","http://127.0.0.1:8899/style.css?v=202612311200","http://127.0.0.1:8899/timeline.js?v=202612191700","http://127.0.0.1:8899/assets/brand/me-mark.svg","https://mother-earth.chadoberholzer.workers.dev/catalogue/timeline/tl-2026-11-R4","http://127.0.0.1:8899/timeline-tiles.css?v=202612191700","http://127.0.0.1:8899/timeline-tiles.js?v=202612191700"]
+FAIL layout 721: panel and card both fully visible, side by side {"dl":31,"dr":690,"dt":325.359375,"db":1717.0625,"cr":690,"cl":31,"ih":860,"iw":721}
+FAIL layout 721: tablet panel width min(420px, 50vw) 659
+FAIL layout 800: panel and card both fully visible, side by side {"dl":31,"dr":769,"dt":339.265625,"db":1651.796875,"cr":394,"cl":31,"ih":860,"iw":800}
+FAIL layout 1024: panel and card both fully visible, side by side {"dl":31,"dr":993,"dt":338.984375,"db":1651.515625,"cr":506,"cl":31,"ih":860,"iw":1024}
+FAIL layout 1100: panel and card both fully visible, side by side {"dl":31,"dr":1069,"dt":338.984375,"db":1651.515625,"cr":544,"cl":31,"ih":860,"iw":1100}
+FAIL layout 1100: tablet panel width min(420px, 50vw) 1038
+timeline-ui: 587 pass, 7 fail

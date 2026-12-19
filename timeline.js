@@ -21,7 +21,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const PHONE = 720;
-const BUILD = '202612250900';   // = the ?v= of this file in timeline.html (build_timeline.py --check enforces it)
+const BUILD = '202612191700';   // = the ?v= of this file in timeline.html (build_timeline.py --check enforces it)
 const HUB = 'https://mother-earth.chadoberholzer.workers.dev';
 const TIMEOUT_MS = 10000;
 
@@ -80,7 +80,12 @@ const put = (st, hash) => { saveWin(); st = withWin(st); history.pushState(st, '
 const swap = (st, url) => { st = withWin(st); history.replaceState(st, '', url); at = st; };
 const openers = new Map();    // history key -> the control that opened it (page memory only)
 const isPhone = () => innerWidth <= PHONE;
-const cardTitle = id => { const a = document.querySelector(`#card-${CSS.escape(id)} .ctitle a`); return a && a.offsetParent ? a : null; };
+// optional layout host (TIMELINE-LAYOUT-ASSESSMENT rev 2 §3.7, §7.3): it only shows lists and places the detail; this
+// module keeps every date, window and history decision. A missing hook is the released path; a throw retires the host.
+const hk = (n, a, b) => { const H = window.ME_TL; if (!H || typeof H[n] !== 'function') return; try { return H[n](a, b); }
+  catch (err) { window.ME_TL = null; try { if (typeof H.fail === 'function') H.fail(err); } catch (_) {} } };
+const ex = el => { if (el) hk('expose', el); return el; };
+const cardTitle = id => { const a = ex(document.querySelector(`#card-${CSS.escape(id)} .ctitle a`)); return a && a.offsetParent ? a : null; };
 // where focus returns when there is no recorded opener: the entry's axis mark, else its cluster button, else its card title
 const visible = el => el && el.offsetParent ? el : null;
 const backTarget = id => visible(document.querySelector(`#axis a.mk[data-entry="${CSS.escape(id)}"]`)) || visible(document.querySelector(`#axis .ftrack a.fzl[data-entry="${CSS.escape(id)}"]`))
@@ -90,15 +95,17 @@ const others = () => [...document.body.children].filter(n => n !== detail && n.t
 
 function applyMode() {
   if (detail.hidden) { others().forEach(n => { n.inert = false; }); document.documentElement.classList.remove('locked'); return; }
-  const phone = isPhone(), art = body.firstElementChild;
-  detail.classList.toggle('tlsheet', phone); detail.classList.toggle('tlpanel', !phone);
+  const phone = isPhone(), art = body.firstElementChild, inl = !phone && !!hk('inline');
+  hk('place', detail, phone ? 'sheet' : inl ? 'inline' : 'panel');   // before inert: a sheet is a direct child of <body>
+  detail.classList.toggle('tlsheet', phone); detail.classList.toggle('tlpanel', !phone && !inl); detail.classList.toggle('tlinline', inl);
   detail.setAttribute('role', phone ? 'dialog' : 'region');
   if (phone) detail.setAttribute('aria-modal', 'true'); else detail.removeAttribute('aria-modal');
   if (art) detail.setAttribute('aria-labelledby', art.id + '-h');
   others().forEach(n => { n.inert = phone; });
   document.documentElement.classList.toggle('locked', phone);
-  document.body.classList.toggle('dopen', !phone);
+  document.body.classList.toggle('dopen', !phone && !inl);
 }
+window.MeTimeline = { reapply: applyMode };
 
 // An entry's image is fetched only when its story is first opened: the pre-rendered <img> has no src (a <noscript> copy
 // serves readers without JavaScript). One rendition is chosen by the browser from srcset. A failed load leaves the caption
@@ -145,7 +152,7 @@ function closeVisual() {
   detail.hidden = true; document.body.classList.remove('dopen'); applyMode();   // inert and scroll lock released
   cur = null; wide = false; markSel(); paintNav(); refreshStat();
 }
-function reveal(rec) { rec.scrollIntoView({ block: 'start' }); rec.focus({ preventScroll: true }); }
+function reveal(rec) { ex(rec); rec.scrollIntoView({ block: 'start' }); rec.focus({ preventScroll: true }); }
 
 // "Changed in …" inside an entry -> its record under What changed. The jump gets its own history entry, so Back
 // returns to the entry's own entry (still in history) and reopens it.
@@ -192,7 +199,7 @@ function userClose() {
   if (!cur.direct && history.state && history.state.entry === cur.id) { history.back(); return; }   // popstate closes and restores focus
   const id = cur.id, k = cur.k;
   swap(null, location.pathname + location.search);   // clears the fragment
-  hide(openers.get(k) || backTarget(id));   // a control used after a direct link, else the mark / cluster / card title
+  hide(ex(openers.get(k)) || backTarget(id));   // a control used after a direct link, else the mark / cluster / card title
 }
 $('d-close').addEventListener('click', userClose);
 $('d-handle').addEventListener('click', userClose);
@@ -211,6 +218,7 @@ document.addEventListener('keydown', ev => {
 
 // Back / Forward
 addEventListener('popstate', ev => {
+  hk('sync', ev.state);                                   // the host shows the list this state recorded (never a date or window)
   const st = ev.state, left = at;                         // left = the state of the entry we came from
   at = st || null;
   clearTimeout(saveT); pending = false;                   // a pending save belongs to the entry we left (its window is in winMem), never to this one
@@ -218,7 +226,7 @@ addEventListener('popstate', ev => {
   if (st && st.change) {                                  // onto a "Changed in …" jump
     const rec = $(st.change); if (!rec) return;
     if (left && left.entry && left.p === st.k) {          // Back from an entry that was opened FROM this record: close it, focus its opener
-      const o = visible(openers.get(left.k)) || visible(left.oid ? $(left.oid) : null);
+      const o = visible(ex(openers.get(left.k))) || visible(ex(left.oid ? $(left.oid) : null));
       hide(o || rec); if (!o) reveal(rec);
     } else {                                              // Forward into the jump (or arriving from further away)
       if (cur && isPhone()) closeVisual();
@@ -236,7 +244,7 @@ addEventListener('popstate', ev => {
     return;
   }
   const leaving = cur;
-  if (leaving) hide((visible(openers.get(leaving.k)) ? openers.get(leaving.k) : null) || backTarget(leaving.id));
+  if (leaving) hide((visible(ex(openers.get(leaving.k))) ? openers.get(leaving.k) : null) || backTarget(leaving.id));
   if (!st || (!st.entry && !st.change)) fromHash(false);   // a hand-typed or followed entry fragment on this page
 });
 
@@ -957,6 +965,7 @@ function off(reason) {
   axisState.state = 'off'; axisState.reason = reason;
   axis.hidden = true; axis.innerHTML = ''; axisOff.hidden = false;
   wrap.classList.remove('on');
+  hk('axis', axisState);
 }
 async function loadAxis() {
   if (!wrap || !axis || !axisOff) return;
@@ -989,6 +998,7 @@ async function loadAxis() {
   axisOff.hidden = true;
   axisState.state = 'on'; axisState.reason = null;
   paintNav();
+  hk('axis', axisState);
 }
 loadAxis();
 

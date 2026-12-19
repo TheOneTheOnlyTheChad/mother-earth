@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 19 Dec 2026
 
+## 19 Dec, 15:03 SAST (clock reading) — **Timeline viewer branch preview (ME-045), returned for GPT's review; HOLD**
+- **Chad (19 Dec):** accepted D1–D10 (D3(d), corrected D9, caps) and gave the go for the bounded `timeline-tiles-preview` branch, with three clarifications (verbatim in `docs/concepts/TIMELINE-TILES-PREVIEW.md` §1). GPT's rev 2 recheck (PASS for preview preparation) filed unchanged with its evidence zip (28/28 OK).
+- Built: `timeline-tiles.js` 11,514 B, `timeline-tiles.css` 3,007 B, `timeline.html` +1,009 B (SRI bootstrap; generated region regenerated for the build id only), `timeline.js` +998 B (`ME_TL` hooks, BUILD 202612191700), `style.css` +0. `build_timeline.py --check` passes with the unchanged R4 catalogue.
+- Tests: focused suite **237/0**; 14 breaks each fail a named assertion; negative control on main: 101 host assertions fail, 147 released pass; released Timeline suites equal to main with the host off; with it on only `timeline-ui`'s 6 panel-layout checks differ (D3(d) by design). D9(b) applied: measured compaction gave no gain; toolbar identical to the released page.
+- **Served:** nothing deployed; live 208-path pins unchanged; catalogue, hub, R2, settings, C1, Unified Workspace, `sun-isois-proto` untouched. **HOLD** for GPT's preview review.
+
 ## 19 Dec, 12:44 SAST (clock reading) — **Timeline layout assessment rev 2 (docs only), for GPT's recheck; HOLD**
 - **GPT's rev 1 review (REVISE, docs only)** filed unchanged: `reviews/2026-12-19-timeline-layout-assessment-review-gpt.md` (sha256 `4b9f1eb3…c877`) and its evidence zip (sha256 `3c88460c…36d5`, its own SHA256SUMS 31/31 OK).
 - Rev 2 answers R1 (compact wrapping toolbar: released labels, order and 44 px targets, no promised row count or gain; mockups redrawn) and R2 (§3.7 ordering contract: lists never hidden by an open entry, `expose`/`sync` hooks, seven transitions across panel, inline and sheet, ordered host teardown), plus `#card-…`/`#change-…` fragments, "Year unstated", the scoped percentage rule and named negative controls. Rev 2 recommends D3(d) (GPT's preference). 14 mockups regenerated.

@@ -1,0 +1,6 @@
+FAIL  [H] K4 390: tiles are inert behind the modal sheet
+      got: {"tile":"finds","shown":["finds"],"len":3,"st":{"entry":"f-omo-1","x":null,"opener":"title","oid":null,"k":1797683896022,"p":0,"win":[0.4,0],"tile":"finds"},"hash":"#f-omo-1","dcls":"detail tlsheet","dhid":false,"dpar":"tv-read","focus":"BODY","fhref":null,"fvis":false,"view":[0.4,0],"inertBody":["HEADER","tl-main"],"dInert":true,"tilesInert":true,"locked":true,"dopen":false,"full":"/timeline.html
+FAIL  [R] Close button reachable
+FAIL  [R] K4 390 (a): Close -> exact card title focused
+      got: {"tile":"finds","shown":["finds"],"len":3,"st":{"entry":"f-omo-1","x":null,"opener":"title","oid":null,"k":1797683896022,"p":0,"win":[0.4,0],"tile":"finds"},"hash":"#f-omo-1","dcls":"detail tlsheet","dhid":false,"dpar":"tv-read","focus":"BODY","fhref":null,"fvis":false,"view":[0.4,0],"inertBody":["HEADER","tl-main"],"dInert":true,"tilesInert":true,"locked":true,"dopen":false,"full":"/timeline.html
+FAIL  suite stopped on an error: page.click: Timeout 30000ms exceeded. | Call log: | [2m  - waiting for locator('#card-f-omo-1 .ctitle a')[22m

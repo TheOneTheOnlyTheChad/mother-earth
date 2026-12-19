@@ -1,0 +1,5 @@
+FAIL  [R] K1 axis section order equals the released page
+      got: ["H3#axis-h,P#tl-updated,DIV#axis,P#axis-off,NOSCRIPT#,UL#lanes,P#credit,P#coverage","H3#axis-h,P#coverage,P#tl-updated,DIV#axis,P#axis-off,NOSCRIPT#,UL#lanes,P#credit"]
+MEASUREMENTS {"requests":{"released_same_origin":4,"viewer_same_origin":6,"catalogue":1,"extra":["/timeline-tiles.css","/timeline-tiles.js"]},"k7_len_1440":[4,4],"k7_len_1024":[4,4],"k7_len_768":[4,4],"k7_len_390":[4,4]}
+TAGS H 86 passed 0 failed · R 150 passed 1 failed
+FAIL  timeline-tiles-preview [BREAK=reorder-axis]: 236 passed, 1 failed
