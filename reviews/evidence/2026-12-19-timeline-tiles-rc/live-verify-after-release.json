@@ -1,0 +1,43 @@
+{
+ "release": {
+  "approved_rc_head": "e486786b18cfa8750bf3491bd443212ae7e0cf89",
+  "merge_commit": "e18856ac96fa91bf18ac99cef5c66f45e703b070",
+  "merge_tree_equals_rc_tree": true,
+  "merge_pushed_utc": "2026-12-19T15:23:38Z",
+  "merge_pushed_sast": "2026-12-19 17:23:38 SAST",
+  "pages_run": 50504514605,
+  "pages_run_head_sha": "e18856ac96fa91bf18ac99cef5c66f45e703b070",
+  "pages_build": { "conclusion": "success", "started_utc": "2026-12-19T15:23:48Z", "completed_utc": "2026-12-19T15:24:43Z" },
+  "pages_deploy": { "conclusion": "success", "started_utc": "2026-12-19T15:24:49Z", "completed_utc": "2026-12-19T15:25:04Z" },
+  "pages_run_completed_utc": "2026-12-19T15:25:05Z"
+ },
+ "verifier": {
+  "path": "reviews/evidence/2026-12-19-timeline-tiles-rc-live-verify.js",
+  "fetched_from_site": true, "status": 200, "bytes": 26053,
+  "sha256": "9239ce6ba704af570db7c35daaffa76d22ce7271bd5eb02e2c493e8241a0f711", "pinned_sha256_matched": true,
+  "run": "unchanged, in the Claude desktop browser pane, on https://theonetheonlythechad.github.io/mother-earth/sources.html"
+ },
+ "report": {
+  "candidate": "b2ed7442b2ef8707aeee91b342a06dcad0bb3816",
+  "manifest": "reviews/evidence/2026-12-19-timeline-tiles-rc-manifest.json",
+  "manifest_sha256": "670a11eaf2b1837cebc6dcaf5d4ea42ab567c357b04941320d5d1243a5589c11",
+  "manifest_ok": true, "manifest_error": null, "checked": 210, "ok": 210, "bad": [],
+  "started_sast": "2026/12/19, 17:25:24 SAST", "ended_sast": "2026/12/19, 17:26:33 SAST",
+  "started_utc": "2026-12-19T15:25:24.394Z", "ended_utc": "2026-12-19T15:26:33.460Z",
+  "all_statuses": [200],
+  "results_path_bytes_sha256_digest": "9db750b8e210ad28a4ef33a903019adf054b0953459c018079423a9adbd7bfce",
+  "results_digest_note": "sha256 of JSON.stringify(results.map(r => [r.path, r.bytes, r.sha256])) computed in the page; equals the same digest of the manifest's files list (computed in the repo), so all 210 live paths, bytes and sha256 equal the manifest in order",
+  "timeline_files": [
+   { "path": "timeline.html", "status": 200, "bytes": 74923, "sha256": "52063f4e79d776ac95958331ca7c13ab1ce98eb56c24e4cdb561364452836f6f", "ok": true },
+   { "path": "timeline.js", "status": 200, "bytes": 78004, "sha256": "42e6f6d7cc40dd865b0d4d1bb28e4e29eb7394639e248ab2ad2097ba81c78065", "ok": true },
+   { "path": "timeline-tiles.css", "status": 200, "bytes": 3161, "sha256": "8262009de180391567fbef37fa3a4e23c92de5c9ab2463c946110ca455b0f668", "ok": true },
+   { "path": "timeline-tiles.js", "status": 200, "bytes": 11671, "sha256": "e369966fab29e5cf61650f6c439b85d8d6c637283275881ec5191541399b3d27", "ok": true }
+  ]
+ },
+ "live_page_check": {
+  "url": "https://theonetheonlythechad.github.io/mother-earth/timeline.html", "pane_width": 592,
+  "newModule": true, "build": "202612192100", "tvOn": true, "viewer": true, "dead": null, "hooks": true, "axis": "on", "tiles": 4,
+  "catalogue": ["tl-2026-11-R4"], "loaded": ["timeline.js?v=202612192100", "timeline-tiles.css?v=202612191700", "timeline-tiles.js?v=202612191700"],
+  "note": "one load in the browser pane (desktop Chromium); not a device or Safari check"
+ }
+}

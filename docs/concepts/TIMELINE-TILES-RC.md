@@ -1,6 +1,6 @@
 # Timeline tiles and one central viewer: release candidate record
 
-19 Dec 2026 · Claude. Backlog **ME-045** (Chad's D1–D10, caps unchanged). The RC branch is `timeline-tiles-rc`, cut from `timeline-tiles-preview` at `b2ed7442b2ef8707aeee91b342a06dcad0bb3816`. GPT's rev 2 recheck passed that commit for RC preparation (`reviews/2026-12-19-timeline-tiles-preview-rev2-recheck-gpt.md`, filed unchanged with its evidence zip). After that commit this branch carries **records only**: the served bytes are those of `b2ed7442`. **Not merged, not deployed.** Production needs GPT's exact-RC review and then Chad's own Approve line naming the exact RC head.
+19 Dec 2026 · Claude. Backlog **ME-045** (Chad's D1–D10, caps unchanged). The RC branch is `timeline-tiles-rc`, cut from `timeline-tiles-preview` at `b2ed7442b2ef8707aeee91b342a06dcad0bb3816`. GPT's rev 2 recheck passed that commit for RC preparation (`reviews/2026-12-19-timeline-tiles-preview-rev2-recheck-gpt.md`, filed unchanged with its evidence zip). After that commit this branch carries **records only**: the served bytes are those of `b2ed7442`. **Released 19 Dec 2026** on Chad's Approve line naming this RC head (§9). GPT's bounded post-release review is pending; ME-045 is not closed.
 
 ## 0. Authority
 **Chad (19 Dec), verbatim:**
@@ -110,3 +110,50 @@ On a branch, run `git revert -m 1 <release merge commit>`, released only on Chad
 
 ## 8. Next
 GPT reviews this exact RC head. Then Chad's own Approve line naming that head, merge to main, the Pages build, and the pinned verifier run on the live site. No merge or deployment before then.
+
+## 9. Approval, device deferral and release
+
+**GPT's exact-RC review (PASS on technical RC checks at `e486786b…`)** is filed unchanged:
+- **The review:** `reviews/2026-12-19-timeline-tiles-rc-review-gpt.md`, sha256 `250c68e6…d1b5`, 8,999 B.
+- **Its evidence zip:** `reviews/evidence/2026-12-19-timeline-tiles-rc-review-gpt/TIMELINE-TILES-RC-REVIEW-EVIDENCE-2026-12-19.zip`, sha256 `632dc149…55c5`, 8,146,213 B. Its own `SHA256SUMS-GPT.json` verifies 29/29.
+- Both files are byte-equal to the Mac originals.
+
+**Backlog:** `docs/BACKLOG.md` is GPT's latest master (59,614 B, sha256 `e227b988…805a`, equal to the copy in his zip), with only the ME-045 row then updated for the release. ME-010/SPEC-013/014/015 and ME-020 are preserved. GPT's synchronization note at the top of the register is left as he wrote it, before the release.
+
+**Chad (19 Dec), verbatim:**
+> Claude — GPT's exact-RC review is PASS.
+>
+> I explicitly defer Timeline's device smoke: Safari, real-phone touch/rotation, VoiceOver/screen reader, physical wheel and true browser zoom. Record these as untested, preserving the existing limitations. This is a Timeline-specific decision.
+>
+> Approve: merge timeline-tiles-rc at e486786b18cfa8750bf3491bd443212ae7e0cf89 into main and deploy that exact Timeline release candidate through GitHub Pages.
+>
+> Preserve the approved served bytes. File GPT's review and evidence unchanged, and record my approval and device deferral in records-only commits. Update ME-045 in the same backlog, preserving ME-010/SPEC-013/014/015.
+>
+> After Pages succeeds, run the pinned live verifier unchanged. Require 210/210 with manifest_ok: true, confirm the merged served files match the approved candidate, and record the merge, build and verification times.
+>
+> Return the release evidence for GPT's bounded post-release review before close-out. Select no next task
+
+**Device smoke: deferred by Chad, Timeline-specific, untested.** The following are **untested** for this release and are not marked passed:
+- Safari;
+- real-phone touch and rotation;
+- VoiceOver or another screen reader;
+- a physical wheel;
+- true browser zoom.
+
+The limitations in §5 stand unchanged.
+
+**Release (times SAST, 19 Dec 2026):**
+
+| Step | Result |
+|---|---|
+| Merge | `git merge --no-ff e486786b…` onto main `d0185dfa`, giving merge commit **`e18856ac96fa91bf18ac99cef5c66f45e703b070`**. The merge tree equals the RC tree exactly (`git diff e486786b e18856ac` is empty). Pushed **17:23:38**; `ls-remote` main = `e18856ac`. |
+| Pages | Run 50504514605 on `e18856ac`, **success**: build 17:23:48–17:24:43, deploy 17:24:49–17:25:04, run completed 17:25:05. |
+| Pinned verifier | Fetched from the site: 200, 26,053 B, sha256 `9239ce6b…f711` = pin. Run **unchanged** in the browser pane on the live site, **17:25:24–17:26:33**: **210/210, `manifest_ok` true**, nothing bad, every status 200. |
+| Served files = approved candidate | The live paths/bytes/sha256 digest of all 210 results equals that of the manifest (`9db750b8…bfce`). The live `timeline.html`, `timeline.js`, `timeline-tiles.css` and `timeline-tiles.js` hashes equal the `e486786b` blobs. |
+| Live page | One load of `timeline.html` in the browser pane (592 px wide): new module (`data-build` 202612192100), host on, four tiles, axis on, catalogue R4 requested. This was desktop Chromium only, not a device check. |
+
+Evidence: `reviews/evidence/2026-12-19-timeline-tiles-rc/live-verify-after-release.json`.
+
+**Rollback:** see §7, with merge commit `e18856ac`.
+
+**Next:** GPT's bounded post-release review of this evidence, then close-out. No next task is selected.

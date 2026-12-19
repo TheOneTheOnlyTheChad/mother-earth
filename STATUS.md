@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 19 Dec 2026
 
+## 19 Dec, 17:28 SAST (clock reading) — **Timeline viewer released (ME-045)**; live verifier 210/210; awaiting GPT's post-release review
+- **Chad (19 Dec):** Approve line for `timeline-tiles-rc` at `e486786b…` (verbatim in `docs/concepts/TIMELINE-TILES-RC.md` §9). He **explicitly deferred Timeline's device smoke**: Safari, real-phone touch/rotation, VoiceOver/screen reader, physical wheel and true browser zoom are recorded as untested (a Timeline-specific decision). He selected no next task.
+- **GPT's exact-RC review (PASS)** filed unchanged (`250c68e6…d1b5`; zip `632dc149…55c5`, 29/29 OK). `docs/BACKLOG.md` = GPT's latest master (59,614 B, `e227b988…805a`), then ME-045 updated to Released.
+- **Merge** `e18856ac` (tree = RC tree), pushed 17:23:38. **Pages** run 50504514605 success; deploy done 17:25:04. **Pinned verifier** fetched from the site (sha matched) and run unchanged 17:25:24–17:26:33: **210/210, manifest_ok true**; live Timeline files equal the RC blobs. Evidence `reviews/evidence/2026-12-19-timeline-tiles-rc/live-verify-after-release.json`.
+- Records only after the merge. Rollback: revert `e18856ac` → Sun pause pins, 208/208. **HOLD** for GPT's bounded post-release review before close-out.
+
 ## 19 Dec, 16:48 SAST (clock reading) — **Timeline viewer RC prepared (ME-045), returned for GPT's exact-RC review; HOLD**
 - **GPT's rev 2 recheck (PASS for RC preparation at `b2ed7442`)** filed unchanged: `reviews/2026-12-19-timeline-tiles-preview-rev2-recheck-gpt.md` (sha256 `1935b20a…c62c`) and its evidence zip (`b036dee4…2f0c`; its SHA256SUMS-GPT 71/71 OK). `docs/BACKLOG.md` = GPT's latest master unchanged (59,542 B, `3e77afbd…bd41`; ME-010, SPEC-013/014/015 kept; ME-045 already at PASS for RC preparation).
 - Branch `timeline-tiles-rc` from `b2ed7442` (records only after it). Manifest 210 paths, added 2 (`timeline-tiles.js`, `.css`), changed 2 (`timeline.html`, `timeline.js`), removed 0: `670a11ea…9c11`; pinned verifier `9239ce6b…f711`. Clean-export `--check` equal; local verifier 210/210 with tamper controls.
