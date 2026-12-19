@@ -1,0 +1,26 @@
+FAIL  1 viewer, globe stage hidden (Parker tile): settled frames <= 2 in 2 s; canvas hidden
+      got: [0,""]
+FAIL  1 reveal: the canvas was still hidden when the stage was unhidden (the retained frame cannot be painted)
+      got: ""
+FAIL  1 reveal: at the first visible frame the canvas fills its container
+      got: null
+FAIL  1 viewer reveal: first visible frame <= 100 ms after the reveal
+      got: null
+FAIL  1 controls used while the stage is hidden do not resume drawing (<= 2 frames)
+      got: [0,""]
+FAIL  2 return by scrolling: an actual draw follows, then the canvas is shown filling its container
+      got: {"t0":165016.6000000001,"t1":165047.7999999998,"t2":null,"at":{"image":"FX1","state":"Reference composite — not the Sun now","map":"reference","cw":558,"ch":558,"ew":558,"eh":558,"visAtDraw":""},"vis":null,"unhide":null}
+FAIL  2 scroll reveal: first visible frame <= 100 ms after the reveal
+      got: null
+FAIL  3 at the first visible frame: still no expired picture, and the canvas fills its container
+      got: null
+FAIL  3 the canvas was hidden when the stage was unhidden
+      got: ""
+FAIL  4 started while hidden: settled frames <= 2, canvas hidden
+      got: 0
+FAIL  6 height-only mismatch: the canvas stays hidden while its height differs from its box (no wrong-size reveal)
+      got: {"vis":"","shows":1,"avail":true}
+FAIL  6 exhausted wait: a globe that cannot be sized fails closed ("Sun globe unavailable", with the reason) and is never shown at the wrong size
+      got: {"avail":false,"state":"Sun globe unavailable","why":"The globe could not be sized. The spacecraft drawing does not need it.","shows":1}
+MEASUREMENTS {"viewer_shown_2s":119,"viewer_stage_hidden_2s":0,"viewer_reveal":{"first_draw_ms":35.7,"first_visible_ms":null},"viewer_cycles":[[0,121],[0,120],[0,121],[0,121],[0,118],[0,121],[0,121],[0,119],[0,117],[0,115]],"controls_while_hidden_frames_2_5s":0,"full_scroll_cycles":[[0,104],[0,109],[0,103],[0,105],[0,109],[0,115],[0,104],[0,110],[0,112],[0,105]],"full_reveal":{"first_draw_ms":31.2,"first_visible_ms":null},"full_doc_hidden_emulated_2s":0,"late_start_hidden_2s":0,"late_start_reveal":{"first_draw_ms":75.9,"first_visible_ms":127.6,"size_at_first_draw":[1440,900],"box":[558,558]},"height_mismatch_then_fixed_first_show":{"t":12005.899999999907,"cw":0,"ch":0,"ew":0,"eh":0},"superseded_then_exhausted":{"ms_after_second_reveal":4077,"frames_after_second_reveal":82,"end":{"avail":false,"state":"Sun globe unavailable","why":"The globe could not be sized. The spacecraft drawing does not need it.","shows":1}},"no_io_stage_hidden_2s":120,"no_io_doc_return_then_tile":{"v":{"vis":"","cw":558,"ch":558,"ew":558,"eh":558},"frames":121},"no_io_late_start_tile":{"vis":"","cw":558,"ch":558,"ew":558,"eh":558,"ms_to_size":4327}}
+FAIL  sun-pause-preview [BREAK=canvas-shown]: 32 passed, 12 failed

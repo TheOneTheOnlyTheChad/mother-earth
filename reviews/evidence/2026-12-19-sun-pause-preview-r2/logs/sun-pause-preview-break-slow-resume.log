@@ -1,0 +1,14 @@
+FAIL  1 viewer reveal: first actual draw <= 100 ms after the reveal
+      got: 163.29999999981374
+FAIL  1 viewer reveal: first visible frame <= 100 ms after the reveal
+      got: 178.19999999925494
+FAIL  2 scroll reveal: first actual draw <= 100 ms after the reveal
+      got: 162.90000000037253
+FAIL  2 scroll reveal: first visible frame <= 100 ms after the reveal
+      got: 178.5
+FAIL  4 late-start first reveal (visible: proposed exception <= 250 ms, pending Chad): first actual draw <= 100 ms after the reveal
+      got: 202.20000000018626
+FAIL  6 superseded reveal: the failure counts only the latest reveal's wait (>= 75 frames after it; the earlier reveal had waited about 36)
+      got: 72
+MEASUREMENTS {"viewer_shown_2s":105,"viewer_stage_hidden_2s":0,"viewer_reveal":{"first_draw_ms":163.3,"first_visible_ms":178.2},"viewer_cycles":[[0,109],[0,116],[0,112],[0,105],[0,109],[0,106],[0,107],[0,100],[0,111],[0,97]],"controls_while_hidden_frames_2_5s":0,"full_scroll_cycles":[[0,100],[0,102],[0,112],[0,113],[0,121],[0,118],[0,121],[0,121],[0,121],[0,120]],"full_reveal":{"first_draw_ms":162.9,"first_visible_ms":178.5},"full_doc_hidden_emulated_2s":0,"late_start_hidden_2s":0,"late_start_reveal":{"first_draw_ms":202.2,"first_visible_ms":204.9,"size_at_first_draw":[558,558],"box":[558,558]},"height_mismatch_then_fixed_first_show":{"t":3366.5,"cw":558,"ch":558,"ew":558,"eh":558},"superseded_then_exhausted":{"ms_after_second_reveal":1334,"frames_after_second_reveal":72,"end":{"avail":false,"state":"Sun globe unavailable","why":"The globe could not be sized. The spacecraft drawing does not need it.","shows":0}},"no_io_stage_hidden_2s":120,"no_io_doc_return_then_tile":{"v":{"vis":"","cw":558,"ch":558,"ew":558,"eh":558},"frames":114},"no_io_late_start_tile":{"vis":"","cw":558,"ch":558,"ew":558,"eh":558,"ms_to_size":4700}}
+FAIL  sun-pause-preview [BREAK=slow-resume]: 38 passed, 6 failed

@@ -1,6 +1,6 @@
 # Sun globe idle pausing: WP1 records, WP2 harness repair, WP3 branch preview
 
-**Rev 1, 19 Dec 2026 · Claude · for GPT's review.** Branch `sun-pause-preview` (from the assessment head `712ef375`, which is from main `e3fc3b51eb01afef7a30ce0c4306764253b9d447`).
+**Rev 2, 19 Dec 2026 · Claude · for GPT's focused recheck** (rev 1 at `0af7a8974bc0612b5f883941a30ab5634ef939e6` was reviewed REVISE R1–R3; §R answers it; §3 is kept as the rev 1 record where it is not superseded). Branch `sun-pause-preview` (from the assessment head `712ef375`, which is from main `e3fc3b51eb01afef7a30ce0c4306764253b9d447`).
 - **Not merged or deployed.** Main and the live site are unchanged, and the 208-path pins (`6800446f…bfff0c` / `76c58a2d…cb86`) stay in force.
 - **Unchanged:** `sun-isois-proto`, Moon pages and modules, C1 and Unified Workspace. No acquisition or provider contact.
 - **Authority:** Chad's 19 Dec message, recorded verbatim in `docs/concepts/SUN-COMPLETION-ASSESSMENT.md` §8, with his E1–E8 and GPT's rev 2 recheck PASS (filed unchanged).
@@ -12,9 +12,119 @@
 | WP1 records | `261e65615c516425cde424b757f94da5bd855a16` | GPT's recheck and evidence filed unchanged; E1–E8 recorded; Sun checklist rev 5; START-HERE §6.3d/§6.4 |
 | WP2 harness | `2c3cffe07c6a4fa33d3f177677b0c8f9d605bc95` | `phase1/skycraft-ui.test.cjs` only |
 | WP3 page and suite | `83438314273b1cc80e527675557827e69ea1ebf1` | `sunglobe.js`, `sun.html` (cache key), `phase1/sun-pause-preview.test.cjs` |
-| This record and evidence | the branch head reported with it | this file, `phase1/sun-pause-cache.cjs`, `reviews/evidence/2026-12-19-sun-pause-preview/` |
+| Rev 1 record and evidence | `0af7a8974bc0612b5f883941a30ab5634ef939e6` | this file (rev 1), `phase1/sun-pause-cache.cjs`, `reviews/evidence/2026-12-19-sun-pause-preview/` |
+| Rev 2 code and suite | `f92337e85d354a1a5eec0ed8ea23f53549095223` | GPT's review filed unchanged; `sunglobe.js` gate rev 2; `phase1/sun-pause-preview.test.cjs` rev 2 |
+| Rev 2 record and evidence | the branch head reported with it | this file (rev 2), S14b checklist row, `reviews/evidence/2026-12-19-sun-pause-preview-r2/` |
 
 Times are SAST. Runs are headless desktop Chromium with SwiftShader (Playwright 1243 build), 1440 × 900 unless stated, with pinned hub fixtures.
+
+## R. Rev 2: GPT's review R1–R3 answered
+
+**GPT's review: REVISE before RC** (`reviews/2026-12-19-sun-pause-preview-review-gpt.md`, sha256 `76b95f6d…cab`; evidence zip `reviews/evidence/2026-12-19-sun-pause-preview-review-gpt/SUN-PAUSE-PREVIEW-REVIEW-EVIDENCE-2026-12-19.zip`, sha256 `17f15acb…`). Both filed unchanged; all 16 entries of its evidence manifest check.
+
+**Chad (19 Dec), verbatim:** "Bro, GPT reviewed exact preview head `0af7a8974bc0612b5f883941a30ab5634ef939e6`: REVISE before RC. Read his review and evidence directly in `~/Documents/ChatGPT/Mother Earth/` and file them unchanged. Address R1–R3: safe sizing/reveal, no-IntersectionObserver recovery, and explicit timing checks. Return the revised head and focused browser/fault evidence under the existing caps; report any necessary departure. Backlog alignment is confirmed. Leave repository consolidation until Sun is reviewed and closed out. GPT will continue reviewing incoming specs and updating the same master meanwhile. No production merge or deployment yet."
+
+### R.1 The gate, rev 2 (`sunglobe.js`)
+- **Eligibility.**
+  - With IntersectionObserver: the page isn't hidden, the globe is in view, and it has a box.
+  - **Without IntersectionObserver: page visibility only.** A zero box no longer pauses, so the no-IO page behaves exactly as released (R2); the disclosed contract is unchanged.
+- **Pause:** `pauseAnimation()`, canvas hidden, generation `gen++`.
+- **Return:**
+  1. `tick()` (freshness);
+  2. `fit()` (width and height of the box, skipped while the box is zero);
+  3. `resumeAnimation()`;
+  4. then a per-frame wait.
+- **The wait shows the canvas only when, at that moment,** the canvas's width **and height** equal the box's, **and** the renderer has drawn a frame since that match was first seen (`renderer.info.render.frame` advanced). A mismatch resets the "draw after match" requirement (R1).
+- **Superseded reveals:** each wait belongs to its generation; a pause or a newer reveal retires it (R1).
+- **No unconditional reveal.** Every 20 frames without a match, `fit()` is applied again. After 80 frames (about 1.3 s at 60 frames a second) the globe **fails closed** through the module's existing `fail()`: "Sun globe unavailable — The globe could not be sized. The spacecraft drawing does not need it." The canvas is never shown at the wrong size, and the page isn't left blank without words (R1).
+- Controls still never call the gate. Freshness, timers and fetches are unchanged.
+
+### R.2 Sizes against E8: **a cap departure** (base `e3fc3b51`, committed bytes)
+
+| File | Base | Rev 1 | **Rev 2** | Cap (E8) |
+|---|---|---|---|---|
+| `sunglobe.js` | 32,145 | 33,334 (+1,189) | **33,595 (+1,450)** | +1,200 (≤ 33,345): **exceeded by 250 B** |
+| `sun.html` | 17,531 | +0 | +0 | ≤ +64: met |
+| `sun-tiles.js`, `sun-tiles.css`, `craft.js`, `parkerdata.js`, `wisprstill.js`, Moon | — | +0 | +0 | +0: met |
+
+- **How the 250 B arises:** GPT's R1 requirements (height check, draw-after-match, generations, re-fit and the fail-closed exit) add about 260 B to rev 1's +1,189 B.
+- **What was tried:** a first readable rev 2 measured +1,613 B and was tightened to +1,450 B (shorter comment, compact retry structure). Going lower means minified-style code with the rule's explanation removed, which the project's readability rule rules out.
+- **No byte was taken from unrelated released code.**
+- **Chad's decision (E8 departure):** raise the `sunglobe.js` allowance to **+1,450 B (≤ 33,595 B)** for this change, with every other cap unchanged; or send it back for a different design.
+
+### R.3 Timing (R3): asserted, and what each number is
+- **First actual draw:** ≤ 100 ms after the reveal, asserted for the viewer, scroll and late-start reveals. This is the assessment's original target.
+- **First visible frame** (the gate showing the canvas, timed by a MutationObserver; not a measured paint or composite):
+  - ≤ 100 ms asserted for ordinary reveals;
+  - ≤ 250 ms asserted for the **late-start first reveal only**, as a **proposed bounded exception pending Chad**, not an accepted target.
+- **Missing or non-finite times fail.**
+- **Timing fault control:** `BREAK=slow-resume` delays the resume by 150 ms and must fail the timing checks.
+
+### R.4 New checks (suite rev 2: **44 passed, 0 failed**, `phase1/sun-pause-preview.test.cjs`)
+- **Section 6, height-only mismatch.** globe.gl's width and height setters are stubbed (its width setter re-applies its stored height, which would mask the case), then the renderer is set to 558 × 900 in a 558 × 558 box while paused. On reveal, the canvas **stays hidden** (0 shows in 700 ms, globe still available). Once the size is corrected, it's shown, filling its box at that moment.
+- **Section 6, superseded then exhausted.** Both setters are stubbed with a 1440 × 900 renderer, and a reveal starts waiting. After 600 ms, a pause and resume **in one task** (emulated page hidden then visible) starts a new generation. The failure comes **81 frames / 1.33 s after the second reveal**, so only its own wait counted; the earlier wait had about 36 frames. The end state is "Sun globe unavailable — The globe could not be sized…", with **0 shows**.
+- **Section 7, no IntersectionObserver:**
+  - a hidden stage keeps drawing (120 in 2 s), as released;
+  - an emulated hidden page pauses (0);
+  - page visible again while the stage is still hidden: drawing resumes;
+  - then a **globe tile** (the visitor path, no test event): visible, filling its box, drawing (115 in 2 s);
+  - **late start while hidden, then a tile:** not paused or hidden, and sized by the host's resize in **4.40 s** in the run of record (4.08 s in another). See the finding below.
+- **Timing (section R.3)**, run of record `reviews/evidence/2026-12-19-sun-pause-preview-r2/logs/sun-pause-preview.log` (values vary by run):
+  - viewer reveal: draw 8.2 / visible 23.2 ms;
+  - scroll reveal: 15.1 / 30.7 ms;
+  - late start: 56.9 / 115.1 ms.
+- **Earlier figures:** other full runs gave late start 66 / 127 ms and 89.7 / 161.7 ms.
+
+### R.5 A pre-existing released defect, demonstrated on exact main (not caused by this change)
+- **What happens:** after the globe library arrives while the Sun viewer's globe stage is hidden (late start), globe.gl can **ignore the first resize** when the stage is revealed. The canvas then stays at the window's size (1440 × 900 in a 558 box) **until a later resize**.
+- **Measured** in a full-order run of the same suite against **exact main `e3fc3b51`** (main's `sunglobe.js` and tree): the host's `SunGlobe.resize()` → `globe.width(558)` ran at the reveal, but the size took about **4.3 s**, corrected only by the next resize. In isolation, main sized within about 150–200 ms. Evidence, in `reviews/evidence/2026-12-19-sun-pause-preview-r2/`: `late-start-compare.json` (with its script), `full-order-on-main.cjs`, `logs/full-order-on-main.log` and `logs/full-order-candidate-instrumented.log`.
+- **On this candidate:**
+  - **with IntersectionObserver (normal browsers):** the gate's re-fit corrects it and the canvas stays hidden until it fits (115.1 ms to the first visible frame in the run of record). This change improves the released behaviour here.
+  - **without IntersectionObserver:** behaviour is as released (4.40 s in the run of record).
+- It is not fixed separately. It's reported for Chad's disposition (carry as a released limitation, or a separate small item).
+
+### R.6 Deliberate breaks, rev 2 (each must fail)
+All in `reviews/evidence/2026-12-19-sun-pause-preview-r2/logs/sun-pause-preview-break-*.log`.
+
+| Break | Result | Caught by |
+|---|---|---|
+| `no-pause` | 35/9 | hidden frames |
+| `no-resume` | 23/21 | no drawing after a reveal |
+| `resume-before-fresh` | 43/1 | expired picture at the first draw |
+| `control-resumes` | 43/1 | controls while hidden |
+| `canvas-shown` | 32/12 | retained frame on reveal |
+| `width-only` | 42/2 | height-only mismatch shown |
+| `show-on-limit` | 43/1 | exhausted wait reveals instead of failing closed |
+| `no-generation` | 43/1 | superseded reveal's wait counted (failure after fewer than 75 frames) |
+| `slow-resume` (timing fault) | 38/6 | ≤ 100 ms draw and visible assertions; superseded timing |
+| **`no-draw-wait`** | **44/0: not caught** | — |
+
+- **Why `no-draw-wait` isn't caught.** globe.gl re-registers its animation-frame callback before the gate's wait re-registers its own, so within any frame the globe draws first and the wait checks after. A size match the wait sees therefore always already has a frame drawn at that size, in Chromium with globe.gl 2.45. The draw-after-match requirement adds nothing observable here.
+- **Why it's kept anyway.** It's a guard for other callback orderings (library or browser), as GPT's R1 asks: "the corresponding correctly sized renderer draw before exposing content". It costs about 60 B of the 250 B departure.
+- **Options:** keep it untested by a break, as now; or remove it and save those bytes, relying on the observed ordering. Chad and GPT's choice.
+
+### R.7 Reused suites and cache check on the rev 2 candidate
+| Suite | Rev 2 result | How run |
+|---|---|---|
+| `sun-pause-preview` | **44/0** | rev 2 suite |
+| `sun-tiles-preview` | **173/0** | default (viewer) |
+| `wispr-still-ui` | **22/0** | default |
+| `skycraft-ui` | **88/0** | WP2 version |
+| `sun-globe` | **103/0** | full page via `fullpage-server.cjs` |
+| `sun-reference-ui` | **120/0** | full page via `fullpage-server.cjs` |
+| `parker-data-ui` | **52/0** | full page via `fullpage-server.cjs` |
+| `sun-pause-cache` | **17/0** | real HTTP cache; main, negative control and rev 2 trees; the new module is fetched and running in fresh, old-cache reload, old-cache navigation and both `?design=full` cases; negative control and old-page-cached stay released |
+
+Logs in `reviews/evidence/2026-12-19-sun-pause-preview-r2/logs/`; sizes in `sizes.tsv`; measurements in `measurements.json`.
+
+
+### R.8 For Chad and GPT
+1. **E8 cap departure:** `sunglobe.js` +1,450 B (≤ 33,595 B) instead of +1,200 B. Accept it, or send it back.
+2. **Timing:** accept the late-start first-reveal visible frame as a bounded exception (proposed ≤ 250 ms; measured 115–162 ms across runs) with ordinary reveals at ≤ 100 ms (GPT's recommendation), or set another bound.
+3. **`no-draw-wait`:** keep the guard untested by a break, or remove it (about −60 B).
+4. **The pre-existing late-start sizing defect on main (R.5):** carry it as a released limitation, fixed for IntersectionObserver browsers by this change, or open a separate small item.
+
+**Unchanged in rev 2:** `sun.html` (+0), the served set (2 changed paths), the pins in force, Moon, B, C1 and Unified Workspace. No merge or deployment.
 
 ## 1. WP1 records (done)
 - GPT's rev 2 recheck: `reviews/2026-12-19-sun-completion-assessment-rev2-recheck-gpt.md` (`10228a5a…0708`) and its zip (`5732ea03…`), filed unchanged; 11/11 zip entries check.
