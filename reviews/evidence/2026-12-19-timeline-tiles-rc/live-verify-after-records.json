@@ -1,0 +1,8 @@
+{
+ "note": "Second run of the pinned verifier after the records-only commit 2bdafa78 was deployed (Pages run 50504955266, success, completed 2026-12-19T15:29:36Z; the Actions API lists that run's head_sha as e18856ac, while the site was serving 2bdafa78's new records files, both HTTP 200 at 15:30:24Z). Fetched from the site and run unchanged in the browser pane.",
+ "verifier_sha256_matched_pin": true,
+ "manifest_ok": true, "checked": 210, "ok": 210, "bad": [],
+ "started_sast": "2026/12/19, 17:30:30 SAST", "ended_sast": "2026/12/19, 17:31:39 SAST",
+ "results_path_bytes_sha256_digest": "9db750b8e210ad28a4ef33a903019adf054b0953459c018079423a9adbd7bfce",
+ "clean_export_check_at_2bdafa78": "equal: 210 paths; added 2, changed 2, removed 0"
+}

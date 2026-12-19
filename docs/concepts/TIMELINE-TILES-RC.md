@@ -154,6 +154,8 @@ The limitations in §5 stand unchanged.
 
 Evidence: `reviews/evidence/2026-12-19-timeline-tiles-rc/live-verify-after-release.json`.
 
+**After the records commit** `2bdafa78` was deployed (Pages run 50504955266, success at 17:29:36), `--check` on its clean export was still equal at 210. The pinned verifier was run again unchanged, 17:30:30–17:31:39: **210/210, `manifest_ok` true**, with the same digest (`…/live-verify-after-records.json`). The Actions API lists that run's head as `e18856ac`, but the site was then serving the new records files.
+
 **Rollback:** see §7, with merge commit `e18856ac`.
 
 **Next:** GPT's bounded post-release review of this evidence, then close-out. No next task is selected.
