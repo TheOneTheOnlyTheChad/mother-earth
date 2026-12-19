@@ -10,6 +10,7 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 - **GPT RC review (PASS, saved 09:17:57) and post-release review (PASS, saved 09:48:57) filed unchanged at close-out**, hashes and zip manifests checked (27/27, 19/19). **Correction:** the release-time line "RC review was not returned" was wrong; RC record §8.
 - **S12 delivered; S13 deferred (ME-014); S15 closed;** B blocked (ME-003); qualifications and S14b history kept. Checklist rev 6.
 - **Branches:** `sun-pause-preview`, `sun-pause-rc` retired about 10:00 SAST (ancestors, 0 outside); 19 remain; `sun-completion-assessment` kept for Chad.
+- **Backlog adopted:** GPT's master (53 items, `f9e64814…0bf3`) filed unchanged as `docs/BACKLOG.md` (`96ca056d`), then ME-001 reconciled to closed; `docs/RESEARCH-BACKLOG.md` and `docs/BACKLOG-VIEW-2026-11-08.md` archived intact to `docs/archive/backlog-2026-12-19/` with redirects; START-HERE §6, PROJECT-INDEX point to it. **HOLD before the next tab.**
 
 # 18 Dec 2026
 

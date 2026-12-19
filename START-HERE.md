@@ -78,6 +78,8 @@ All standing rules are in **`docs/WORKING-RULES.md`**; the process is **`docs/wo
 - **Tracking rule (Chad, 10 Dec):** every remaining completion item stays tracked here and in plan §9 until released or explicitly closed or deferred by Chad.
 
 ## 6. Open items register (everything unresolved, with stable IDs and sources)
+**From 19 Dec 2026 the single queue is [`docs/BACKLOG.md`](docs/BACKLOG.md)** (GPT's master register, 53 items, ME IDs with old IDs kept as aliases). The tables below stay as carried records (owner decisions, limits, branch custody and sources) and are indexed there; where a status here differs, `docs/BACKLOG.md` governs. Old backlog bodies: `docs/archive/backlog-2026-12-19/`.
+
 Nothing listed here is started or authorised by being listed. IDs are the ones already used in the source records; "O" numbers are local to this section. Where a status is marked **as recorded**, it is carried from the cited record and was not re-verified in this pass.
 
 ### 6.1 Owner decisions (Chad)
@@ -207,9 +209,9 @@ Nothing listed here is started or authorised by being listed. IDs are the ones a
 | Layout and control centre | `widths-preview-rc` awaiting Chad's look on a real screen. Bare Earth stage C parked, stage D deferred. Control-centre review and tidy (30 Nov work order: after Animals, before the next major feature; not started, as recorded). | full HANDOVER §1; `docs/concepts/CONTROL-CENTRE-USABILITY-BRIEF.md` |
 | Live-site watch items | Kp false "degraded"; sea-ice last-good fallback (on watch); GIBS measured selection (proposal rev 3); Wind colour scale provisional and stale threshold unset; aircraft counts colour bands; Ships: the read-only check for a Mac failure after an eligible sample, the Mac's aisstream connect timeouts (cause not established), fallback samples a second or two over the 75 s limit. | full HANDOVER §1 (19 Nov block) |
 | Left open by decision (Nov) | FIRMS empty-input retry; raising the 8 MiB guard; R11; open-page imagery date until reload; browser HTTP status codes; week-one FIRMS CPU review; R2 48 h retention job (D12); NSIDC citation paste; polar-cap imagery decision. | full HANDOVER §1 (9 Nov list, items 4–5); full START-HERE §8 |
-| Research backlog | R2 fireballs, R3 Earth rotation, R4 Argo, R6 ozone parked after their gates; R1 Schumann, R5 coral heat stress, R7 water level, R8 ionosphere, R10 solar flares not started; R9 neutron monitors blocked (several later overlap SIGNALS). | `docs/RESEARCH-BACKLOG.md`; `docs/BACKLOG-VIEW-2026-11-08.md` |
+| Research backlog | Moved into `docs/BACKLOG.md` (R1–R12 kept as aliases; R1, R8, R10 reconciled there as delivered or superseded). History as written 18 Dec: R2, R3, R4, R6 parked; R1, R5, R7, R8, R10 not started; R9 blocked. | `docs/BACKLOG.md`; old bodies `docs/archive/backlog-2026-12-19/` (redirects at `docs/RESEARCH-BACKLOG.md`, `docs/BACKLOG-VIEW-2026-11-08.md`) |
 | Ideas, no source work yet | Follow the Swell; the 50/100-year model; Arts and the other domains; a domain name; restricting access (private-access assessment, kept privately on the Mac; parked, raised only by Chad). | full HANDOVER §1; memory |
-| Cross-site | Real phone, Safari and screen reader for the whole site: after features (Chad: desktop first). | WORKING-RULES §5 |
+| Cross-site | Real phone, Safari and screen reader for the whole site: after features (Chad: desktop first). Backlog **ME-014**, which now also carries the Sun WP4 checks Chad deferred 19 Dec. | WORKING-RULES §5 |
 
 ## 7. Historical operating reference (in the full copy)
 The full START-HERE keeps subsystem procedures and lessons by thread: collector deploys and Cloudflare (§4, §4a, §4e), monitoring (§4f), D1 schema history (§4d), browser-pane facts (§5), page testing (§5a), ships duration contract (§5b), collector conventions (§6), register discipline (§7), and thread facts §4b–§4aj (FIRMS, Kp, Arts and Timeline, Sky, Ocean Heat, globe performance, Fires and OSMC, `/status`, Dust, Moon and Sun, Control Centre usability, Night lights, aircraft and Bare Earth, Animals, Timeline story and finds, ships, lockdown). Read the relevant section there before touching that subsystem.
