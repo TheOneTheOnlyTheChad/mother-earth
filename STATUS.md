@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 19 Dec 2026
 
+## 19 Dec, 16:48 SAST (clock reading) — **Timeline viewer RC prepared (ME-045), returned for GPT's exact-RC review; HOLD**
+- **GPT's rev 2 recheck (PASS for RC preparation at `b2ed7442`)** filed unchanged: `reviews/2026-12-19-timeline-tiles-preview-rev2-recheck-gpt.md` (sha256 `1935b20a…c62c`) and its evidence zip (`b036dee4…2f0c`; its SHA256SUMS-GPT 71/71 OK). `docs/BACKLOG.md` = GPT's latest master unchanged (59,542 B, `3e77afbd…bd41`; ME-010, SPEC-013/014/015 kept; ME-045 already at PASS for RC preparation).
+- Branch `timeline-tiles-rc` from `b2ed7442` (records only after it). Manifest 210 paths, added 2 (`timeline-tiles.js`, `.css`), changed 2 (`timeline.html`, `timeline.js`), removed 0: `670a11ea…9c11`; pinned verifier `9239ce6b…f711`. Clean-export `--check` equal; local verifier 210/210 with tamper controls.
+- Delivery checks (real HTTP cache, max-age=600): **67/0** across 18 scenarios, covering fresh, main-cached reload and navigation, `?design=full` (fresh and cached), a negative control, and mismatches (old module, missing host, SRI failures), which all fail closed to the released page. A cached rev 1 private-preview host (same keys) fails closed by SRI; no public visitor can have it. Record `docs/concepts/TIMELINE-TILES-RC.md`.
+- Carried failures and container-only limitations are listed in the record (§5). **Served:** nothing deployed; main `d0185dfa` unchanged. **HOLD** for GPT's exact-RC review, then Chad's own Approve line.
+
 ## 19 Dec, 16:27 SAST (clock reading) — **Timeline viewer preview rev 2 (ME-045, GPT R1), returned for GPT's recheck; HOLD**
 - **GPT's preview review (REVISE, R1)** filed unchanged: `reviews/2026-12-19-timeline-tiles-preview-review-gpt.md` (sha256 `c108dd54…6fcb`) and its evidence zip (sha256 `4006bef3…527e`, its SHA256SUMS 98/98 OK). `docs/BACKLOG.md` = GPT's latest master (`b5e2bb4c…0645`, ME-010/SPEC-013 kept), then ME-045 only.
 - **R1 fixed:** `applyMode()` drops the cached inline mode when a throwing `place()` has retired the host (`timeline.js` BUILD 202612192100, +1,143 B vs main). New K11 `place()` faults (before/after its move; 1024, 1440→1024, 1024→800, 1024→1440, 1024→600) assert the final released mode, then Close/Back and Changed in; inline-throw control kept.

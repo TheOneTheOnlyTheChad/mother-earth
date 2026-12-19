@@ -1,0 +1,52 @@
+{
+ "normal": {
+  "manifest_ok": true,
+  "checked": 210,
+  "ok": 210,
+  "bad": []
+ },
+ "tamper timeline.html": {
+  "manifest_ok": true,
+  "checked": 210,
+  "ok": 209,
+  "bad": [
+   "timeline.html"
+  ]
+ },
+ "tamper timeline.js": {
+  "manifest_ok": true,
+  "checked": 210,
+  "ok": 209,
+  "bad": [
+   "timeline.js"
+  ]
+ },
+ "tamper timeline-tiles.js": {
+  "manifest_ok": true,
+  "checked": 210,
+  "ok": 209,
+  "bad": [
+   "timeline-tiles.js"
+  ]
+ },
+ "tamper timeline-tiles.css": {
+  "manifest_ok": true,
+  "checked": 210,
+  "ok": 209,
+  "bad": [
+   "timeline-tiles.css"
+  ]
+ },
+ "tamper reviews/evidence/2026-12-19-timeline-tiles-rc-manifest.json": {
+  "manifest_ok": false,
+  "checked": 210,
+  "ok": 210,
+  "bad": []
+ },
+ "after_restore": {
+  "manifest_ok": true,
+  "checked": 210,
+  "ok": 210,
+  "bad": []
+ }
+}

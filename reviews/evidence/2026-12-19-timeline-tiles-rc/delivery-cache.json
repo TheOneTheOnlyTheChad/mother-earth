@@ -1,0 +1,1637 @@
+{
+ "keys": {
+  "main": {
+   "timeline.js": "202612250900",
+   "timeline-tiles.js": null,
+   "timeline-tiles.css": null
+  },
+  "prev": {
+   "timeline.js": "202612191700",
+   "timeline-tiles.js": "202612191700",
+   "timeline-tiles.css": "202612191700"
+  },
+  "rc": {
+   "timeline.js": "202612192100",
+   "timeline-tiles.js": "202612191700",
+   "timeline-tiles.css": "202612191700"
+  },
+  "neg": {
+   "timeline.js": "202612250900",
+   "timeline-tiles.js": null,
+   "timeline-tiles.css": null
+  },
+  "oldmod": {
+   "timeline.js": "202612192100",
+   "timeline-tiles.js": "202612191700",
+   "timeline-tiles.css": "202612191700"
+  },
+  "nohost": {
+   "timeline.js": "202612192100",
+   "timeline-tiles.js": "202612191700",
+   "timeline-tiles.css": "202612191700"
+  },
+  "prevjs": {
+   "timeline.js": "202612192100",
+   "timeline-tiles.js": "202612191700",
+   "timeline-tiles.css": "202612191700"
+  },
+  "prevcss": {
+   "timeline.js": "202612192100",
+   "timeline-tiles.js": "202612191700",
+   "timeline-tiles.css": "202612191700"
+  }
+ },
+ "scenarios": {
+  "A fresh RC, 1440": {
+   "tree": "rc",
+   "desc": "new context, RC, no cache",
+   "primed": null,
+   "state": {
+    "newModule": true,
+    "build": "202612192100",
+    "tvOn": true,
+    "viewer": true,
+    "dead": null,
+    "hooks": true,
+    "hostDom": 7,
+    "axis": "on",
+    "axisWhy": null,
+    "marks": 5,
+    "lists": [
+     "dated"
+    ]
+   },
+   "served": [
+    "/timeline.html",
+    "/style.css?v=202612311200",
+    "/timeline.js?v=202612192100",
+    "/timeline-tiles.css?v=202612191700",
+    "/timeline-tiles.js?v=202612191700"
+   ],
+   "checks": [
+    {
+     "name": "timeline.js fetched at this page's key (?v=202612192100)",
+     "ok": true,
+     "detail": [
+      "/timeline.js?v=202612192100"
+     ]
+    },
+    {
+     "name": "the new module is executing (MeTimeline.reapply present; data-build 202612192100)",
+     "ok": true,
+     "detail": {
+      "newModule": true,
+      "build": "202612192100"
+     }
+    },
+    {
+     "name": "host on: body.tv-on, viewer started, hooks installed, not retired",
+     "ok": true,
+     "detail": {
+      "newModule": true,
+      "build": "202612192100",
+      "tvOn": true,
+      "viewer": true,
+      "dead": null,
+      "hooks": true,
+      "hostDom": 7,
+      "axis": "on",
+      "axisWhy": null,
+      "marks": 5,
+      "lists": [
+       "dated"
+      ]
+     }
+    },
+    {
+     "name": "host files fetched at the page keys",
+     "ok": true,
+     "detail": [
+      "/timeline-tiles.css?v=202612191700",
+      "/timeline-tiles.js?v=202612191700"
+     ]
+    },
+    {
+     "name": "an entry opens as tlpanel from the axis and closes, focus back on its opener",
+     "ok": true,
+     "detail": {
+      "opened": true,
+      "cls": "detail tlpanel",
+      "closed": true,
+      "focus": "e-big5-end-cretaceous",
+      "from": "axis"
+     }
+    }
+   ],
+   "entry": {
+    "opened": true,
+    "cls": "detail tlpanel",
+    "closed": true,
+    "focus": "e-big5-end-cretaceous",
+    "from": "axis"
+   }
+  },
+  "A2 fresh RC, 1024": {
+   "tree": "rc",
+   "desc": "new context, RC, no cache",
+   "primed": null,
+   "state": {
+    "newModule": true,
+    "build": "202612192100",
+    "tvOn": true,
+    "viewer": true,
+    "dead": null,
+    "hooks": true,
+    "hostDom": 7,
+    "axis": "on",
+    "axisWhy": null,
+    "marks": 5,
+    "lists": [
+     "dated"
+    ]
+   },
+   "served": [
+    "/timeline.html",
+    "/style.css?v=202612311200",
+    "/timeline.js?v=202612192100",
+    "/timeline-tiles.css?v=202612191700",
+    "/timeline-tiles.js?v=202612191700"
+   ],
+   "checks": [
+    {
+     "name": "timeline.js fetched at this page's key (?v=202612192100)",
+     "ok": true,
+     "detail": [
+      "/timeline.js?v=202612192100"
+     ]
+    },
+    {
+     "name": "the new module is executing (MeTimeline.reapply present; data-build 202612192100)",
+     "ok": true,
+     "detail": {
+      "newModule": true,
+      "build": "202612192100"
+     }
+    },
+    {
+     "name": "host on: body.tv-on, viewer started, hooks installed, not retired",
+     "ok": true,
+     "detail": {
+      "newModule": true,
+      "build": "202612192100",
+      "tvOn": true,
+      "viewer": true,
+      "dead": null,
+      "hooks": true,
+      "hostDom": 7,
+      "axis": "on",
+      "axisWhy": null,
+      "marks": 5,
+      "lists": [
+       "dated"
+      ]
+     }
+    },
+    {
+     "name": "an entry opens as tlinline from the axis and closes, focus back on its opener",
+     "ok": true,
+     "detail": {
+      "opened": true,
+      "cls": "detail tlinline",
+      "closed": true,
+      "focus": "e-big5-end-cretaceous",
+      "from": "axis"
+     }
+    }
+   ],
+   "entry": {
+    "opened": true,
+    "cls": "detail tlinline",
+    "closed": true,
+    "focus": "e-big5-end-cretaceous",
+    "from": "axis"
+   }
+  },
+  "A3 fresh RC, 390": {
+   "tree": "rc",
+   "desc": "new context, RC, no cache",
+   "primed": null,
+   "state": {
+    "newModule": true,
+    "build": "202612192100",
+    "tvOn": true,
+    "viewer": true,
+    "dead": null,
+    "hooks": true,
+    "hostDom": 7,
+    "axis": "on",
+    "axisWhy": null,
+    "marks": 5,
+    "lists": [
+     "dated"
+    ]
+   },
+   "served": [
+    "/timeline.html",
+    "/style.css?v=202612311200",
+    "/timeline.js?v=202612192100",
+    "/timeline-tiles.css?v=202612191700",
+    "/timeline-tiles.js?v=202612191700"
+   ],
+   "checks": [
+    {
+     "name": "timeline.js fetched at this page's key (?v=202612192100)",
+     "ok": true,
+     "detail": [
+      "/timeline.js?v=202612192100"
+     ]
+    },
+    {
+     "name": "the new module is executing (MeTimeline.reapply present; data-build 202612192100)",
+     "ok": true,
+     "detail": {
+      "newModule": true,
+      "build": "202612192100"
+     }
+    },
+    {
+     "name": "host on: body.tv-on, viewer started, hooks installed, not retired",
+     "ok": true,
+     "detail": {
+      "newModule": true,
+      "build": "202612192100",
+      "tvOn": true,
+      "viewer": true,
+      "dead": null,
+      "hooks": true,
+      "hostDom": 7,
+      "axis": "on",
+      "axisWhy": null,
+      "marks": 5,
+      "lists": [
+       "dated"
+      ]
+     }
+    },
+    {
+     "name": "an entry opens as tlsheet from the axis and closes, focus back on its opener",
+     "ok": true,
+     "detail": {
+      "opened": true,
+      "cls": "detail tlsheet",
+      "closed": true,
+      "focus": "e-big5-end-cretaceous",
+      "from": "axis"
+     }
+    }
+   ],
+   "entry": {
+    "opened": true,
+    "cls": "detail tlsheet",
+    "closed": true,
+    "focus": "e-big5-end-cretaceous",
+    "from": "axis"
+   }
+  },
+  "B old cache (main), reload, RC": {
+   "tree": "rc",
+   "desc": "main primed, site switched to the RC, reload",
+   "primed": {
+    "tree": "main",
+    "served": [
+     "/timeline.html",
+     "/style.css?v=202612311200",
+     "/timeline.js?v=202612250900"
+    ]
+   },
+   "state": {
+    "newModule": true,
+    "build": "202612192100",
+    "tvOn": true,
+    "viewer": true,
+    "dead": null,
+    "hooks": true,
+    "hostDom": 7,
+    "axis": "on",
+    "axisWhy": null,
+    "marks": 5,
+    "lists": [
+     "dated"
+    ]
+   },
+   "served": [
+    "/timeline.html",
+    "/timeline.js?v=202612192100",
+    "/timeline-tiles.css?v=202612191700",
+    "/timeline-tiles.js?v=202612191700"
+   ],
+   "checks": [
+    {
+     "name": "the page itself was revalidated (timeline.html served)",
+     "ok": true,
+     "detail": [
+      "/timeline.html",
+      "/timeline.js?v=202612192100",
+      "/timeline-tiles.css?v=202612191700",
+      "/timeline-tiles.js?v=202612191700"
+     ]
+    },
+    {
+     "name": "timeline.js fetched at this page's key (?v=202612192100)",
+     "ok": true,
+     "detail": [
+      "/timeline.js?v=202612192100"
+     ]
+    },
+    {
+     "name": "the new module is executing (MeTimeline.reapply present; data-build 202612192100)",
+     "ok": true,
+     "detail": {
+      "newModule": true,
+      "build": "202612192100"
+     }
+    },
+    {
+     "name": "host on: body.tv-on, viewer started, hooks installed, not retired",
+     "ok": true,
+     "detail": {
+      "newModule": true,
+      "build": "202612192100",
+      "tvOn": true,
+      "viewer": true,
+      "dead": null,
+      "hooks": true,
+      "hostDom": 7,
+      "axis": "on",
+      "axisWhy": null,
+      "marks": 5,
+      "lists": [
+       "dated"
+      ]
+     }
+    },
+    {
+     "name": "an entry opens as tlpanel from the axis and closes, focus back on its opener",
+     "ok": true,
+     "detail": {
+      "opened": true,
+      "cls": "detail tlpanel",
+      "closed": true,
+      "focus": "e-big5-end-cretaceous",
+      "from": "axis"
+     }
+    }
+   ],
+   "entry": {
+    "opened": true,
+    "cls": "detail tlpanel",
+    "closed": true,
+    "focus": "e-big5-end-cretaceous",
+    "from": "axis"
+   }
+  },
+  "C old cache (main), new page URL, RC": {
+   "tree": "rc",
+   "desc": "main primed, RC, navigation to a new page URL",
+   "primed": {
+    "tree": "main",
+    "served": [
+     "/timeline.html",
+     "/style.css?v=202612311200",
+     "/timeline.js?v=202612250900"
+    ]
+   },
+   "state": {
+    "newModule": true,
+    "build": "202612192100",
+    "tvOn": true,
+    "viewer": true,
+    "dead": null,
+    "hooks": true,
+    "hostDom": 7,
+    "axis": "on",
+    "axisWhy": null,
+    "marks": 5,
+    "lists": [
+     "dated"
+    ]
+   },
+   "served": [
+    "/timeline.html?from=cache-check",
+    "/timeline.js?v=202612192100",
+    "/timeline-tiles.css?v=202612191700",
+    "/timeline-tiles.js?v=202612191700"
+   ],
+   "checks": [
+    {
+     "name": "timeline.js fetched at this page's key (?v=202612192100)",
+     "ok": true,
+     "detail": [
+      "/timeline.js?v=202612192100"
+     ]
+    },
+    {
+     "name": "the new module is executing (MeTimeline.reapply present; data-build 202612192100)",
+     "ok": true,
+     "detail": {
+      "newModule": true,
+      "build": "202612192100"
+     }
+    },
+    {
+     "name": "host on: body.tv-on, viewer started, hooks installed, not retired",
+     "ok": true,
+     "detail": {
+      "newModule": true,
+      "build": "202612192100",
+      "tvOn": true,
+      "viewer": true,
+      "dead": null,
+      "hooks": true,
+      "hostDom": 7,
+      "axis": "on",
+      "axisWhy": null,
+      "marks": 5,
+      "lists": [
+       "dated"
+      ]
+     }
+    },
+    {
+     "name": "an entry opens as tlpanel from the axis and closes, focus back on its opener",
+     "ok": true,
+     "detail": {
+      "opened": true,
+      "cls": "detail tlpanel",
+      "closed": true,
+      "focus": "e-big5-end-cretaceous",
+      "from": "axis"
+     }
+    }
+   ],
+   "entry": {
+    "opened": true,
+    "cls": "detail tlpanel",
+    "closed": true,
+    "focus": "e-big5-end-cretaceous",
+    "from": "axis"
+   }
+  },
+  "D fresh ?design=full, RC": {
+   "tree": "rc",
+   "desc": "new context, RC, real ?design=full",
+   "primed": null,
+   "state": {
+    "newModule": true,
+    "build": "202612192100",
+    "tvOn": false,
+    "viewer": false,
+    "dead": null,
+    "hooks": false,
+    "hostDom": 0,
+    "axis": "on",
+    "axisWhy": null,
+    "marks": 5,
+    "lists": [
+     "dated",
+     "finds",
+     "shelf",
+     "changes"
+    ]
+   },
+   "served": [
+    "/timeline.html?design=full",
+    "/style.css?v=202612311200",
+    "/timeline.js?v=202612192100"
+   ],
+   "checks": [
+    {
+     "name": "released page: host files not requested, no viewer, no tv-on",
+     "ok": true,
+     "detail": {
+      "served": [],
+      "st": {
+       "newModule": true,
+       "build": "202612192100",
+       "tvOn": false,
+       "viewer": false,
+       "dead": null,
+       "hooks": false,
+       "hostDom": 0,
+       "axis": "on",
+       "axisWhy": null,
+       "marks": 5,
+       "lists": [
+        "dated",
+        "finds",
+        "shelf",
+        "changes"
+       ]
+      }
+     }
+    },
+    {
+     "name": "timeline.js fetched at this page's key (?v=202612192100)",
+     "ok": true,
+     "detail": [
+      "/timeline.js?v=202612192100"
+     ]
+    },
+    {
+     "name": "the new module is executing (MeTimeline.reapply present; data-build 202612192100)",
+     "ok": true,
+     "detail": {
+      "newModule": true,
+      "build": "202612192100"
+     }
+    },
+    {
+     "name": "an entry opens as tlpanel from the axis and closes, focus back on its opener",
+     "ok": true,
+     "detail": {
+      "opened": true,
+      "cls": "detail tlpanel",
+      "closed": true,
+      "focus": "e-big5-end-cretaceous",
+      "from": "axis"
+     }
+    }
+   ],
+   "entry": {
+    "opened": true,
+    "cls": "detail tlpanel",
+    "closed": true,
+    "focus": "e-big5-end-cretaceous",
+    "from": "axis"
+   }
+  },
+  "D2 fresh ?design=full, RC, 1024": {
+   "tree": "rc",
+   "desc": "new context, RC, real ?design=full at 1024 (released panel, not inline)",
+   "primed": null,
+   "state": {
+    "newModule": true,
+    "build": "202612192100",
+    "tvOn": false,
+    "viewer": false,
+    "dead": null,
+    "hooks": false,
+    "hostDom": 0,
+    "axis": "on",
+    "axisWhy": null,
+    "marks": 5,
+    "lists": [
+     "dated",
+     "finds",
+     "shelf",
+     "changes"
+    ]
+   },
+   "served": [
+    "/timeline.html?design=full",
+    "/style.css?v=202612311200",
+    "/timeline.js?v=202612192100"
+   ],
+   "checks": [
+    {
+     "name": "released page: host files not requested, no viewer, no tv-on",
+     "ok": true,
+     "detail": {
+      "served": [],
+      "st": {
+       "newModule": true,
+       "build": "202612192100",
+       "tvOn": false,
+       "viewer": false,
+       "dead": null,
+       "hooks": false,
+       "hostDom": 0,
+       "axis": "on",
+       "axisWhy": null,
+       "marks": 5,
+       "lists": [
+        "dated",
+        "finds",
+        "shelf",
+        "changes"
+       ]
+      }
+     }
+    },
+    {
+     "name": "timeline.js fetched at this page's key (?v=202612192100)",
+     "ok": true,
+     "detail": [
+      "/timeline.js?v=202612192100"
+     ]
+    },
+    {
+     "name": "the new module is executing (MeTimeline.reapply present; data-build 202612192100)",
+     "ok": true,
+     "detail": {
+      "newModule": true,
+      "build": "202612192100"
+     }
+    },
+    {
+     "name": "an entry opens as tlpanel from the axis and closes, focus back on its opener",
+     "ok": true,
+     "detail": {
+      "opened": true,
+      "cls": "detail tlpanel",
+      "closed": true,
+      "focus": "e-big5-end-cretaceous",
+      "from": "axis"
+     }
+    }
+   ],
+   "entry": {
+    "opened": true,
+    "cls": "detail tlpanel",
+    "closed": true,
+    "focus": "e-big5-end-cretaceous",
+    "from": "axis"
+   }
+  },
+  "E old cache (main), ?design=full, RC": {
+   "tree": "rc",
+   "desc": "main primed, RC, real ?design=full",
+   "primed": {
+    "tree": "main",
+    "served": [
+     "/timeline.html",
+     "/style.css?v=202612311200",
+     "/timeline.js?v=202612250900"
+    ]
+   },
+   "state": {
+    "newModule": true,
+    "build": "202612192100",
+    "tvOn": false,
+    "viewer": false,
+    "dead": null,
+    "hooks": false,
+    "hostDom": 0,
+    "axis": "on",
+    "axisWhy": null,
+    "marks": 5,
+    "lists": [
+     "dated",
+     "finds",
+     "shelf",
+     "changes"
+    ]
+   },
+   "served": [
+    "/timeline.html?design=full",
+    "/timeline.js?v=202612192100"
+   ],
+   "checks": [
+    {
+     "name": "released page: host files not requested, no viewer, no tv-on",
+     "ok": true,
+     "detail": {
+      "served": [],
+      "st": {
+       "newModule": true,
+       "build": "202612192100",
+       "tvOn": false,
+       "viewer": false,
+       "dead": null,
+       "hooks": false,
+       "hostDom": 0,
+       "axis": "on",
+       "axisWhy": null,
+       "marks": 5,
+       "lists": [
+        "dated",
+        "finds",
+        "shelf",
+        "changes"
+       ]
+      }
+     }
+    },
+    {
+     "name": "timeline.js fetched at this page's key (?v=202612192100)",
+     "ok": true,
+     "detail": [
+      "/timeline.js?v=202612192100"
+     ]
+    },
+    {
+     "name": "the new module is executing (MeTimeline.reapply present; data-build 202612192100)",
+     "ok": true,
+     "detail": {
+      "newModule": true,
+      "build": "202612192100"
+     }
+    },
+    {
+     "name": "an entry opens as tlpanel from the axis and closes, focus back on its opener",
+     "ok": true,
+     "detail": {
+      "opened": true,
+      "cls": "detail tlpanel",
+      "closed": true,
+      "focus": "e-big5-end-cretaceous",
+      "from": "axis"
+     }
+    }
+   ],
+   "entry": {
+    "opened": true,
+    "cls": "detail tlpanel",
+    "closed": true,
+    "focus": "e-big5-end-cretaceous",
+    "from": "axis"
+   }
+  },
+  "E2 old cache (RC host), ?design=full, RC": {
+   "tree": "rc",
+   "desc": "RC primed (host files cached), real ?design=full",
+   "primed": {
+    "tree": "rc",
+    "served": [
+     "/timeline.html",
+     "/style.css?v=202612311200",
+     "/timeline.js?v=202612192100",
+     "/timeline-tiles.css?v=202612191700",
+     "/timeline-tiles.js?v=202612191700"
+    ]
+   },
+   "state": {
+    "newModule": true,
+    "build": "202612192100",
+    "tvOn": false,
+    "viewer": false,
+    "dead": null,
+    "hooks": false,
+    "hostDom": 0,
+    "axis": "on",
+    "axisWhy": null,
+    "marks": 5,
+    "lists": [
+     "dated",
+     "finds",
+     "shelf",
+     "changes"
+    ]
+   },
+   "served": [
+    "/timeline.html?design=full"
+   ],
+   "checks": [
+    {
+     "name": "released page from cache: no host code runs, no viewer, no tv-on, no host DOM",
+     "ok": true,
+     "detail": {
+      "newModule": true,
+      "build": "202612192100",
+      "tvOn": false,
+      "viewer": false,
+      "dead": null,
+      "hooks": false,
+      "hostDom": 0,
+      "axis": "on",
+      "axisWhy": null,
+      "marks": 5,
+      "lists": [
+       "dated",
+       "finds",
+       "shelf",
+       "changes"
+      ]
+     }
+    },
+    {
+     "name": "the new module is executing",
+     "ok": true,
+     "detail": {
+      "newModule": true,
+      "build": "202612192100",
+      "tvOn": false,
+      "viewer": false,
+      "dead": null,
+      "hooks": false,
+      "hostDom": 0,
+      "axis": "on",
+      "axisWhy": null,
+      "marks": 5,
+      "lists": [
+       "dated",
+       "finds",
+       "shelf",
+       "changes"
+      ]
+     }
+    },
+    {
+     "name": "an entry opens as tlpanel from the axis and closes, focus back on its opener",
+     "ok": true,
+     "detail": {
+      "opened": true,
+      "cls": "detail tlpanel",
+      "closed": true,
+      "focus": "e-big5-end-cretaceous",
+      "from": "axis"
+     }
+    }
+   ],
+   "entry": {
+    "opened": true,
+    "cls": "detail tlpanel",
+    "closed": true,
+    "focus": "e-big5-end-cretaceous",
+    "from": "axis"
+   }
+  },
+  "F old page still cached (main)": {
+   "tree": "rc",
+   "desc": "main primed, RC, same URL within max-age",
+   "primed": {
+    "tree": "main",
+    "served": [
+     "/timeline.html",
+     "/style.css?v=202612311200",
+     "/timeline.js?v=202612250900"
+    ]
+   },
+   "state": {
+    "newModule": false,
+    "build": "202612250900",
+    "tvOn": false,
+    "viewer": false,
+    "dead": null,
+    "hooks": false,
+    "hostDom": 0,
+    "axis": "on",
+    "axisWhy": null,
+    "marks": 5,
+    "lists": [
+     "dated",
+     "finds",
+     "shelf",
+     "changes"
+    ]
+   },
+   "served": [],
+   "checks": [
+    {
+     "name": "nothing re-fetched: the visitor still has exact main, whole (old module, no host)",
+     "ok": true,
+     "detail": {
+      "sv": [],
+      "st": {
+       "newModule": false,
+       "build": "202612250900",
+       "tvOn": false,
+       "viewer": false,
+       "dead": null,
+       "hooks": false,
+       "hostDom": 0,
+       "axis": "on",
+       "axisWhy": null,
+       "marks": 5,
+       "lists": [
+        "dated",
+        "finds",
+        "shelf",
+        "changes"
+       ]
+      }
+     }
+    },
+    {
+     "name": "an entry opens as tlpanel from the axis and closes, focus back on its opener",
+     "ok": true,
+     "detail": {
+      "opened": true,
+      "cls": "detail tlpanel",
+      "closed": true,
+      "focus": "e-big5-end-cretaceous",
+      "from": "axis"
+     }
+    }
+   ],
+   "entry": {
+    "opened": true,
+    "cls": "detail tlpanel",
+    "closed": true,
+    "focus": "e-big5-end-cretaceous",
+    "from": "axis"
+   }
+  },
+  "N negative control: old key, old cache, reload": {
+   "tree": "neg",
+   "desc": "as B, but the page keeps main's timeline.js key while the site serves the new bytes",
+   "primed": {
+    "tree": "main",
+    "served": [
+     "/timeline.html",
+     "/style.css?v=202612311200",
+     "/timeline.js?v=202612250900"
+    ]
+   },
+   "state": {
+    "newModule": false,
+    "build": "202612250900",
+    "tvOn": false,
+    "viewer": false,
+    "dead": null,
+    "hooks": false,
+    "hostDom": 0,
+    "axis": "on",
+    "axisWhy": null,
+    "marks": 5,
+    "lists": [
+     "dated",
+     "finds",
+     "shelf",
+     "changes"
+    ]
+   },
+   "served": [
+    "/timeline.html"
+   ],
+   "checks": [
+    {
+     "name": "the cached released timeline.js is reused (its URL not re-fetched) and the new module is NOT running",
+     "ok": true,
+     "detail": {
+      "sv": [],
+      "st": {
+       "newModule": false,
+       "build": "202612250900",
+       "tvOn": false,
+       "viewer": false,
+       "dead": null,
+       "hooks": false,
+       "hostDom": 0,
+       "axis": "on",
+       "axisWhy": null,
+       "marks": 5,
+       "lists": [
+        "dated",
+        "finds",
+        "shelf",
+        "changes"
+       ]
+      }
+     }
+    }
+   ]
+  },
+  "G page new, module old": {
+   "tree": "oldmod",
+   "desc": "RC page with main's timeline.js bytes at the new key",
+   "primed": null,
+   "state": {
+    "newModule": false,
+    "build": "202612192100",
+    "tvOn": false,
+    "viewer": false,
+    "dead": "host: page structure",
+    "hooks": false,
+    "hostDom": 0,
+    "axis": "off",
+    "axisWhy": "build",
+    "marks": 0,
+    "lists": [
+     "dated",
+     "finds",
+     "shelf",
+     "changes"
+    ]
+   },
+   "served": [
+    "/timeline.html",
+    "/style.css?v=202612311200",
+    "/timeline.js?v=202612192100",
+    "/timeline-tiles.css?v=202612191700",
+    "/timeline-tiles.js?v=202612191700"
+   ],
+   "checks": [
+    {
+     "name": "the old module is what runs (no MeTimeline)",
+     "ok": true,
+     "detail": {
+      "newModule": false,
+      "build": "202612192100",
+      "tvOn": false,
+      "viewer": false,
+      "dead": "host: page structure",
+      "hooks": false,
+      "hostDom": 0,
+      "axis": "off",
+      "axisWhy": "build",
+      "marks": 0,
+      "lists": [
+       "dated",
+       "finds",
+       "shelf",
+       "changes"
+      ]
+     }
+    },
+    {
+     "name": "host retired ('page structure': no MeTimeline), no tv-on, no hooks, no host DOM",
+     "ok": true,
+     "detail": {
+      "newModule": false,
+      "build": "202612192100",
+      "tvOn": false,
+      "viewer": false,
+      "dead": "host: page structure",
+      "hooks": false,
+      "hostDom": 0,
+      "axis": "off",
+      "axisWhy": "build",
+      "marks": 0,
+      "lists": [
+       "dated",
+       "finds",
+       "shelf",
+       "changes"
+      ]
+     }
+    },
+    {
+     "name": "released mismatch guard: axis off with reason 'build', all four lists shown (as timeline-mixed-assets 'new page + OLD script')",
+     "ok": true,
+     "detail": {
+      "newModule": false,
+      "build": "202612192100",
+      "tvOn": false,
+      "viewer": false,
+      "dead": "host: page structure",
+      "hooks": false,
+      "hostDom": 0,
+      "axis": "off",
+      "axisWhy": "build",
+      "marks": 0,
+      "lists": [
+       "dated",
+       "finds",
+       "shelf",
+       "changes"
+      ]
+     }
+    },
+    {
+     "name": "an entry opens as tlpanel from the list and closes, focus back on its opener",
+     "ok": true,
+     "detail": {
+      "opened": true,
+      "cls": "detail tlpanel",
+      "closed": true,
+      "focus": "e-big5-end-cretaceous",
+      "from": "list"
+     }
+    }
+   ],
+   "entry": {
+    "opened": true,
+    "cls": "detail tlpanel",
+    "closed": true,
+    "focus": "e-big5-end-cretaceous",
+    "from": "list"
+   }
+  },
+  "H old private-preview cache (rev 1 host), reload, RC": {
+   "tree": "rc",
+   "desc": "rev 1 preview (1ee7d2aa) primed: same host keys, different bytes; site switched to the RC, reload",
+   "primed": {
+    "tree": "prev",
+    "served": [
+     "/timeline.html",
+     "/style.css?v=202612311200",
+     "/timeline.js?v=202612191700",
+     "/timeline-tiles.css?v=202612191700",
+     "/timeline-tiles.js?v=202612191700"
+    ]
+   },
+   "state": {
+    "newModule": true,
+    "build": "202612192100",
+    "tvOn": false,
+    "viewer": false,
+    "dead": "style sheet",
+    "hooks": false,
+    "hostDom": 0,
+    "axis": "on",
+    "axisWhy": null,
+    "marks": 5,
+    "lists": [
+     "dated",
+     "finds",
+     "shelf",
+     "changes"
+    ]
+   },
+   "served": [
+    "/timeline.html",
+    "/timeline.js?v=202612192100"
+   ],
+   "checks": [
+    {
+     "name": "timeline.js fetched at this page's key (?v=202612192100)",
+     "ok": true,
+     "detail": [
+      "/timeline.js?v=202612192100"
+     ]
+    },
+    {
+     "name": "the new module is executing (MeTimeline.reapply present; data-build 202612192100)",
+     "ok": true,
+     "detail": {
+      "newModule": true,
+      "build": "202612192100"
+     }
+    },
+    {
+     "name": "host on with the RC host, or fail-closed if the rev 1 host bytes came from cache (SRI mismatch)",
+     "ok": true,
+     "detail": {
+      "st": {
+       "newModule": true,
+       "build": "202612192100",
+       "tvOn": false,
+       "viewer": false,
+       "dead": "style sheet",
+       "hooks": false,
+       "hostDom": 0,
+       "axis": "on",
+       "axisWhy": null,
+       "marks": 5,
+       "lists": [
+        "dated",
+        "finds",
+        "shelf",
+        "changes"
+       ]
+      },
+      "host": []
+     }
+    },
+    {
+     "name": "an entry opens as tlpanel from the axis and closes, focus back on its opener",
+     "ok": true,
+     "detail": {
+      "opened": true,
+      "cls": "detail tlpanel",
+      "closed": true,
+      "focus": "e-big5-end-cretaceous",
+      "from": "axis"
+     }
+    }
+   ],
+   "host_refetched": [],
+   "entry": {
+    "opened": true,
+    "cls": "detail tlpanel",
+    "closed": true,
+    "focus": "e-big5-end-cretaceous",
+    "from": "axis"
+   }
+  },
+  "H2 old private-preview cache, same URL within max-age": {
+   "tree": "rc",
+   "desc": "rev 1 preview primed, RC, navigation to a new page URL (host URLs unchanged, may be served from cache)",
+   "primed": {
+    "tree": "prev",
+    "served": [
+     "/timeline.html",
+     "/style.css?v=202612311200",
+     "/timeline.js?v=202612191700",
+     "/timeline-tiles.css?v=202612191700",
+     "/timeline-tiles.js?v=202612191700"
+    ]
+   },
+   "state": {
+    "newModule": true,
+    "build": "202612192100",
+    "tvOn": false,
+    "viewer": false,
+    "dead": "style sheet",
+    "hooks": false,
+    "hostDom": 0,
+    "axis": "on",
+    "axisWhy": null,
+    "marks": 5,
+    "lists": [
+     "dated",
+     "finds",
+     "shelf",
+     "changes"
+    ]
+   },
+   "served": [
+    "/timeline.html?nav=2",
+    "/timeline.js?v=202612192100"
+   ],
+   "checks": [
+    {
+     "name": "timeline.js fetched at this page's key (?v=202612192100)",
+     "ok": true,
+     "detail": [
+      "/timeline.js?v=202612192100"
+     ]
+    },
+    {
+     "name": "the new module is executing (MeTimeline.reapply present; data-build 202612192100)",
+     "ok": true,
+     "detail": {
+      "newModule": true,
+      "build": "202612192100"
+     }
+    },
+    {
+     "name": "rev 1 host bytes from cache fail the RC page SRI: fail-closed (script or style sheet)",
+     "ok": true,
+     "detail": {
+      "st": {
+       "newModule": true,
+       "build": "202612192100",
+       "tvOn": false,
+       "viewer": false,
+       "dead": "style sheet",
+       "hooks": false,
+       "hostDom": 0,
+       "axis": "on",
+       "axisWhy": null,
+       "marks": 5,
+       "lists": [
+        "dated",
+        "finds",
+        "shelf",
+        "changes"
+       ]
+      },
+      "host": []
+     }
+    },
+    {
+     "name": "an entry opens as tlpanel from the axis and closes, focus back on its opener",
+     "ok": true,
+     "detail": {
+      "opened": true,
+      "cls": "detail tlpanel",
+      "closed": true,
+      "focus": "e-big5-end-cretaceous",
+      "from": "axis"
+     }
+    }
+   ],
+   "host_refetched": [],
+   "entry": {
+    "opened": true,
+    "cls": "detail tlpanel",
+    "closed": true,
+    "focus": "e-big5-end-cretaceous",
+    "from": "axis"
+   }
+  },
+  "I host files missing": {
+   "tree": "nohost",
+   "desc": "RC page and module; host files 404",
+   "primed": null,
+   "state": {
+    "newModule": true,
+    "build": "202612192100",
+    "tvOn": false,
+    "viewer": false,
+    "dead": "style sheet",
+    "hooks": false,
+    "hostDom": 0,
+    "axis": "on",
+    "axisWhy": null,
+    "marks": 5,
+    "lists": [
+     "dated",
+     "finds",
+     "shelf",
+     "changes"
+    ]
+   },
+   "served": [
+    "/timeline.html",
+    "/style.css?v=202612311200",
+    "/timeline.js?v=202612192100",
+    "/timeline-tiles.css?v=202612191700"
+   ],
+   "checks": [
+    {
+     "name": "timeline.js fetched at this page's key (?v=202612192100)",
+     "ok": true,
+     "detail": [
+      "/timeline.js?v=202612192100"
+     ]
+    },
+    {
+     "name": "the new module is executing (MeTimeline.reapply present; data-build 202612192100)",
+     "ok": true,
+     "detail": {
+      "newModule": true,
+      "build": "202612192100"
+     }
+    },
+    {
+     "name": "fail-closed (style sheet): host retired, no tv-on, no hooks, no host DOM, axis and lists as released",
+     "ok": true,
+     "detail": {
+      "newModule": true,
+      "build": "202612192100",
+      "tvOn": false,
+      "viewer": false,
+      "dead": "style sheet",
+      "hooks": false,
+      "hostDom": 0,
+      "axis": "on",
+      "axisWhy": null,
+      "marks": 5,
+      "lists": [
+       "dated",
+       "finds",
+       "shelf",
+       "changes"
+      ]
+     }
+    },
+    {
+     "name": "an entry opens as tlpanel from the axis and closes, focus back on its opener",
+     "ok": true,
+     "detail": {
+      "opened": true,
+      "cls": "detail tlpanel",
+      "closed": true,
+      "focus": "e-big5-end-cretaceous",
+      "from": "axis"
+     }
+    }
+   ],
+   "entry": {
+    "opened": true,
+    "cls": "detail tlpanel",
+    "closed": true,
+    "focus": "e-big5-end-cretaceous",
+    "from": "axis"
+   }
+  },
+  "I2 host files missing, 390": {
+   "tree": "nohost",
+   "desc": "as I at 390 (released sheet)",
+   "primed": null,
+   "state": {
+    "newModule": true,
+    "build": "202612192100",
+    "tvOn": false,
+    "viewer": false,
+    "dead": "style sheet",
+    "hooks": false,
+    "hostDom": 0,
+    "axis": "on",
+    "axisWhy": null,
+    "marks": 5,
+    "lists": [
+     "dated",
+     "finds",
+     "shelf",
+     "changes"
+    ]
+   },
+   "served": [
+    "/timeline.html",
+    "/style.css?v=202612311200",
+    "/timeline.js?v=202612192100",
+    "/timeline-tiles.css?v=202612191700"
+   ],
+   "checks": [
+    {
+     "name": "fail-closed (style sheet): host retired, no tv-on, no hooks, no host DOM, axis and lists as released",
+     "ok": true,
+     "detail": {
+      "newModule": true,
+      "build": "202612192100",
+      "tvOn": false,
+      "viewer": false,
+      "dead": "style sheet",
+      "hooks": false,
+      "hostDom": 0,
+      "axis": "on",
+      "axisWhy": null,
+      "marks": 5,
+      "lists": [
+       "dated",
+       "finds",
+       "shelf",
+       "changes"
+      ]
+     }
+    },
+    {
+     "name": "an entry opens as tlsheet from the axis and closes, focus back on its opener",
+     "ok": true,
+     "detail": {
+      "opened": true,
+      "cls": "detail tlsheet",
+      "closed": true,
+      "focus": "e-big5-end-cretaceous",
+      "from": "axis"
+     }
+    }
+   ],
+   "entry": {
+    "opened": true,
+    "cls": "detail tlsheet",
+    "closed": true,
+    "focus": "e-big5-end-cretaceous",
+    "from": "axis"
+   }
+  },
+  "J host script bytes differ (SRI)": {
+   "tree": "prevjs",
+   "desc": "RC page; timeline-tiles.js = rev 1 bytes at the same key",
+   "primed": null,
+   "state": {
+    "newModule": true,
+    "build": "202612192100",
+    "tvOn": false,
+    "viewer": false,
+    "dead": "script",
+    "hooks": false,
+    "hostDom": 0,
+    "axis": "on",
+    "axisWhy": null,
+    "marks": 5,
+    "lists": [
+     "dated",
+     "finds",
+     "shelf",
+     "changes"
+    ]
+   },
+   "served": [
+    "/timeline.html",
+    "/style.css?v=202612311200",
+    "/timeline.js?v=202612192100",
+    "/timeline-tiles.css?v=202612191700",
+    "/timeline-tiles.js?v=202612191700"
+   ],
+   "checks": [
+    {
+     "name": "timeline.js fetched at this page's key (?v=202612192100)",
+     "ok": true,
+     "detail": [
+      "/timeline.js?v=202612192100"
+     ]
+    },
+    {
+     "name": "the new module is executing (MeTimeline.reapply present; data-build 202612192100)",
+     "ok": true,
+     "detail": {
+      "newModule": true,
+      "build": "202612192100"
+     }
+    },
+    {
+     "name": "fail-closed (script): host retired, no tv-on, no hooks, no host DOM, axis and lists as released",
+     "ok": true,
+     "detail": {
+      "newModule": true,
+      "build": "202612192100",
+      "tvOn": false,
+      "viewer": false,
+      "dead": "script",
+      "hooks": false,
+      "hostDom": 0,
+      "axis": "on",
+      "axisWhy": null,
+      "marks": 5,
+      "lists": [
+       "dated",
+       "finds",
+       "shelf",
+       "changes"
+      ]
+     }
+    },
+    {
+     "name": "an entry opens as tlpanel from the axis and closes, focus back on its opener",
+     "ok": true,
+     "detail": {
+      "opened": true,
+      "cls": "detail tlpanel",
+      "closed": true,
+      "focus": "e-big5-end-cretaceous",
+      "from": "axis"
+     }
+    }
+   ],
+   "entry": {
+    "opened": true,
+    "cls": "detail tlpanel",
+    "closed": true,
+    "focus": "e-big5-end-cretaceous",
+    "from": "axis"
+   }
+  },
+  "K host style sheet bytes differ (SRI)": {
+   "tree": "prevcss",
+   "desc": "RC page; timeline-tiles.css = rev 1 bytes at the same key",
+   "primed": null,
+   "state": {
+    "newModule": true,
+    "build": "202612192100",
+    "tvOn": false,
+    "viewer": false,
+    "dead": "style sheet",
+    "hooks": false,
+    "hostDom": 0,
+    "axis": "on",
+    "axisWhy": null,
+    "marks": 5,
+    "lists": [
+     "dated",
+     "finds",
+     "shelf",
+     "changes"
+    ]
+   },
+   "served": [
+    "/timeline.html",
+    "/style.css?v=202612311200",
+    "/timeline.js?v=202612192100",
+    "/timeline-tiles.css?v=202612191700"
+   ],
+   "checks": [
+    {
+     "name": "timeline.js fetched at this page's key (?v=202612192100)",
+     "ok": true,
+     "detail": [
+      "/timeline.js?v=202612192100"
+     ]
+    },
+    {
+     "name": "the new module is executing (MeTimeline.reapply present; data-build 202612192100)",
+     "ok": true,
+     "detail": {
+      "newModule": true,
+      "build": "202612192100"
+     }
+    },
+    {
+     "name": "fail-closed (style sheet): host retired, no tv-on, no hooks, no host DOM, axis and lists as released",
+     "ok": true,
+     "detail": {
+      "newModule": true,
+      "build": "202612192100",
+      "tvOn": false,
+      "viewer": false,
+      "dead": "style sheet",
+      "hooks": false,
+      "hostDom": 0,
+      "axis": "on",
+      "axisWhy": null,
+      "marks": 5,
+      "lists": [
+       "dated",
+       "finds",
+       "shelf",
+       "changes"
+      ]
+     }
+    },
+    {
+     "name": "the host script is never requested when its style sheet fails",
+     "ok": true,
+     "detail": [
+      "/timeline-tiles.css?v=202612191700"
+     ]
+    },
+    {
+     "name": "an entry opens as tlpanel from the axis and closes, focus back on its opener",
+     "ok": true,
+     "detail": {
+      "opened": true,
+      "cls": "detail tlpanel",
+      "closed": true,
+      "focus": "e-big5-end-cretaceous",
+      "from": "axis"
+     }
+    }
+   ],
+   "entry": {
+    "opened": true,
+    "cls": "detail tlpanel",
+    "closed": true,
+    "focus": "e-big5-end-cretaceous",
+    "from": "axis"
+   }
+  }
+ },
+ "total": {
+  "pass": 67,
+  "fail": 0
+ }
+}
