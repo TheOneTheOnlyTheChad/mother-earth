@@ -1,0 +1,6 @@
+FAIL  3 at the first draw after the reveal the expired picture is gone: no image, "No recent picture", plain map
+      got: {"image":"FX1","state":"The Sun · drag to turn, or use the buttons","map":"recent:FX1","cw":558,"ch":558,"ew":558,"eh":558,"visAtDraw":"hidden"}
+FAIL  4 first reveal: an actual draw, then the first visible frame fills its container (a first draw at the old size stays hidden)
+      got: [{"image":"FX1","state":"Reference composite — not the Sun now","map":"reference","cw":1440,"ch":900,"ew":558,"eh":558,"visAtDraw":"hidden"},{"image":"FX1","state":"Reference composite — not the Sun now","map":"reference","cw":1440,"ch":900,"ew":558,"eh":558}]
+MEASUREMENTS {"viewer_shown_2s":113,"viewer_stage_hidden_2s":0,"viewer_reveal":{"first_draw_ms":7.1,"first_visible_ms":7.7},"viewer_cycles":[[0,101],[0,106],[0,104],[0,104],[0,104],[0,103],[0,105],[0,106],[0,104],[0,114]],"controls_while_hidden_frames_2_5s":0,"full_scroll_cycles":[[0,91],[0,96],[0,103],[0,104],[0,115],[0,119],[0,105],[0,95],[0,100],[0,101]],"full_reveal":{"first_draw_ms":5.3,"first_visible_ms":5.8},"full_doc_hidden_emulated_2s":0,"late_start_hidden_2s":0,"late_start_reveal":{"first_draw_ms":74.3,"first_visible_ms":77.5,"size_at_first_draw":[1440,900],"box":[558,558]},"no_io_stage_hidden_2s":120}
+FAIL  sun-pause-preview [BREAK=resume-before-fresh]: 27 passed, 2 failed

@@ -1,0 +1,147 @@
+{
+    "viewer_shown_2s": 121,
+    "viewer_stage_hidden_2s": 0,
+    "viewer_reveal": {
+        "first_draw_ms": 8.2,
+        "first_visible_ms": 23.2
+    },
+    "viewer_cycles": [
+        [
+            0,
+            121
+        ],
+        [
+            0,
+            120
+        ],
+        [
+            0,
+            121
+        ],
+        [
+            0,
+            117
+        ],
+        [
+            0,
+            119
+        ],
+        [
+            0,
+            121
+        ],
+        [
+            0,
+            115
+        ],
+        [
+            0,
+            118
+        ],
+        [
+            0,
+            117
+        ],
+        [
+            0,
+            119
+        ]
+    ],
+    "controls_while_hidden_frames_2_5s": 0,
+    "full_scroll_cycles": [
+        [
+            0,
+            106
+        ],
+        [
+            0,
+            113
+        ],
+        [
+            0,
+            111
+        ],
+        [
+            0,
+            116
+        ],
+        [
+            0,
+            116
+        ],
+        [
+            0,
+            118
+        ],
+        [
+            0,
+            121
+        ],
+        [
+            0,
+            120
+        ],
+        [
+            0,
+            121
+        ],
+        [
+            0,
+            118
+        ]
+    ],
+    "full_reveal": {
+        "first_draw_ms": 15.1,
+        "first_visible_ms": 30.7
+    },
+    "full_doc_hidden_emulated_2s": 0,
+    "late_start_hidden_2s": 0,
+    "late_start_reveal": {
+        "first_draw_ms": 56.9,
+        "first_visible_ms": 115.1,
+        "size_at_first_draw": [
+            1440,
+            900
+        ],
+        "box": [
+            558,
+            558
+        ]
+    },
+    "height_mismatch_then_fixed_first_show": {
+        "t": 3554.100000000093,
+        "cw": 558,
+        "ch": 558,
+        "ew": 558,
+        "eh": 558
+    },
+    "superseded_then_exhausted": {
+        "ms_after_second_reveal": 1328,
+        "frames_after_second_reveal": 81,
+        "end": {
+            "avail": false,
+            "state": "Sun globe unavailable",
+            "why": "The globe could not be sized. The spacecraft drawing does not need it.",
+            "shows": 0
+        }
+    },
+    "no_io_stage_hidden_2s": 120,
+    "no_io_doc_return_then_tile": {
+        "v": {
+            "vis": "",
+            "cw": 558,
+            "ch": 558,
+            "ew": 558,
+            "eh": 558
+        },
+        "frames": 117
+    },
+    "no_io_late_start_tile": {
+        "vis": "",
+        "cw": 558,
+        "ch": 558,
+        "ew": 558,
+        "eh": 558,
+        "ms_to_size": 4397
+    }
+}

@@ -1,0 +1,22 @@
+2024-12-22T00:00:00.000Z  r 0.16 AU  dlon  0.06 deg  rate 0.0083 deg/min  implied   7.2 min
+2024-12-22T06:00:00.000Z  r 0.14 AU  dlon  0.08 deg  rate 0.0097 deg/min  implied   8.3 min
+2024-12-22T12:00:00.000Z  r 0.13 AU  dlon  0.06 deg  rate 0.0117 deg/min  implied   5.1 min
+2024-12-22T18:00:00.000Z  r 0.12 AU  dlon  0.18 deg  rate 0.0140 deg/min  implied  12.9 min
+2024-12-23T00:00:00.000Z  r 0.11 AU  dlon  0.11 deg  rate 0.0173 deg/min  implied   6.3 min
+2024-12-23T06:00:00.000Z  r 0.10 AU  dlon  0.20 deg  rate 0.0223 deg/min  implied   9.0 min
+2024-12-23T12:00:00.000Z  r 0.08 AU  dlon  0.25 deg  rate 0.0297 deg/min  implied   8.4 min
+2024-12-23T18:00:00.000Z  r 0.07 AU  dlon  0.36 deg  rate 0.0417 deg/min  implied   8.6 min
+2024-12-24T00:00:00.000Z  r 0.06 AU  dlon  0.49 deg  rate 0.0603 deg/min  implied   8.1 min
+2024-12-24T06:00:00.000Z  r 0.05 AU  dlon  0.79 deg  rate 0.0840 deg/min  implied   9.4 min
+2024-12-24T12:00:00.000Z  r 0.05 AU  dlon  0.82 deg  rate 0.0953 deg/min  implied   8.6 min
+2024-12-24T18:00:00.000Z  r 0.05 AU  dlon  0.77 deg  rate 0.0800 deg/min  implied   9.6 min
+2024-12-25T00:00:00.000Z  r 0.06 AU  dlon  0.53 deg  rate 0.0563 deg/min  implied   9.4 min
+2024-12-25T06:00:00.000Z  r 0.07 AU  dlon  0.32 deg  rate 0.0390 deg/min  implied   8.2 min
+2024-12-25T12:00:00.000Z  r 0.08 AU  dlon  0.30 deg  rate 0.0283 deg/min  implied  10.6 min
+2024-12-25T18:00:00.000Z  r 0.10 AU  dlon  0.18 deg  rate 0.0210 deg/min  implied   8.6 min
+2024-12-26T00:00:00.000Z  r 0.11 AU  dlon  0.17 deg  rate 0.0167 deg/min  implied  10.2 min
+2024-12-26T06:00:00.000Z  r 0.12 AU  dlon  0.08 deg  rate 0.0133 deg/min  implied   6.0 min
+2024-12-26T12:00:00.000Z  r 0.13 AU  dlon  0.10 deg  rate 0.0110 deg/min  implied   9.1 min
+2024-12-26T18:00:00.000Z  r 0.15 AU  dlon  0.10 deg  rate 0.0093 deg/min  implied  10.7 min
+n = 20; implied minutes min 5.1, median 8.6, max 12.9
+COHO longitude is printed to 0.1 deg, so far from the Sun (low rate) the implied offset is dominated by that rounding.

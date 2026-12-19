@@ -3,6 +3,9 @@
  * The hub is routed: dated examples = the committed catalogue files; the Parker snapshot = what the REAL worker.js publishes
  * (phase1/skycraft-fixture.mjs). Expected marker positions and distances are computed HERE from the catalogue numbers, not read
  * back from the page.
+ * Since the Moon (18 Dec) and Sun (18 Dec) viewers, moon.html and sun.html open a tiles viewer by default; the section checks below
+ *   open the released full page (?design=full, added by full() unless o.viewer), and section 10 checks the viewer path itself
+ *   (Sun completion assessment WP2, 19 Dec). The address checks compare ?t with the design parameter set aside.
  * Run: (python3 -m http.server 8899 --bind 127.0.0.1 &) ; NODE_PATH=/opt/npm-tools/node_modules:/home/claude/spike/node_modules node --no-warnings phase1/skycraft-ui.test.cjs
  * BREAK=<name> serves a weakened craft.js or skyscene.js; each must fail:
  *   no-pin nearest-sample hub-any-time edge-shown no-snap-hash push-history lro-today wrong-axis no-far no-break controls-shown
@@ -51,6 +54,7 @@ const R1 = fs.readFileSync(path.join(REPO, 'phase1/sky/catalogue/sky-2026-11-R1.
 // independent expectations from the file's own numbers
 const proj = (j, i) => { const r = j.xyz_km.slice(3 * i, 3 * i + 3), V = j.frame.view.rows; return V.map(row => row[0] * r[0] + row[1] * r[1] + row[2] * r[2]); };
 const dist = (j, i) => Math.hypot(...j.xyz_km.slice(3 * i, 3 * i + 3));
+const full = u => /^(moon|sun)\.html/.test(u) ? u.replace(/^((?:moon|sun)\.html)(\?)?/, (m, f, q) => f + '?design=full' + (q ? '&' : '')) : u;
 const kmText = v => Math.round(v).toLocaleString('en-GB') + ' km';
 
 (async () => {
@@ -76,12 +80,12 @@ const kmText = v => Math.round(v).toLocaleString('en-GB') + ' km';
     }
     const page = await ctx.newPage(); const perr = []; page.on('pageerror', e => perr.push(String(e).slice(0, 300)));
     if (o.time) await page.clock.install({ time: new Date(o.time) });
-    await page.goto(BASE + '/' + url, { waitUntil: 'domcontentloaded' });
+    await page.goto(BASE + '/' + (o.viewer ? url : full(url)), { waitUntil: 'domcontentloaded' });
     if (!o.noWait) await page.waitForFunction(() => window.ME && ME.craftState && ME.craftState().status === 'ready', null, { timeout: 15000 });
     return { ctx, page, perr, hits };
   };
   const S = page => page.evaluate(() => ({ s: ME.craftState(), state: document.getElementById('craft-state').textContent, read: document.getElementById('craft-read').innerText, scale: document.getElementById('craft-scale').innerText,
-    unavail: document.getElementById('craft-unavail').innerText, search: location.search, hist: history.length, svg: document.getElementById('craft-svg').innerHTML,
+    unavail: document.getElementById('craft-unavail').innerText, search: (q => { q.delete('design'); const t = q.toString(); return t ? '?' + t : ''; })(new URLSearchParams(location.search)), design: new URLSearchParams(location.search).get('design'), hist: history.length, svg: document.getElementById('craft-svg').innerHTML,
     shown: Object.fromEntries(['craft-stage', 'craft-controls', 'craft-unavail'].map(id => [id, !!document.getElementById(id).offsetParent])), over: document.documentElement.scrollWidth - innerWidth,
     missions: document.getElementById('craft-missions').innerText.length, sources: document.getElementById('craft-sources').innerText.length, focus: document.activeElement && document.activeElement.id }));
   const markerKm = v => { const sc = v.s.geo.scale_km_per_px; return [(v.s.geo.marker[0] - 300) * sc, (300 - v.s.geo.marker[1]) * sc]; };
@@ -102,6 +106,7 @@ const kmText = v => Math.round(v).toLocaleString('en-GB') + ' km';
     await page.focus('#craft-range'); const h0 = v.hist; await page.keyboard.press('ArrowRight'); const a = await S(page);
     ok('1 ArrowRight on the slider selects the next sample; marker, label and address move together', a.s.i === 721 && a.s.t === '2026-06-10T12:01:00Z' && a.search === '?t=2026-06-10T12%3A01%3A00Z' && /12:01 UTC/.test(a.state) && /12:01 UTC/.test(a.read) && a.svg !== v.svg, [a.s.t, a.search]);
     ok('1 selecting a sample does not add a history entry', a.hist === h0, [h0, a.hist]);
+    ok('1 the full page keeps design=full in the address when a sample is selected (a reload stays on the full page)', a.design === 'full', a.design);
     await page.click('#craft-prev'); await page.click('#craft-prev'); const b = await S(page);
     ok('1 the earlier/later buttons step one sample', b.s.i === 719 && b.hist === h0);
     await ctx.close(); }
@@ -143,7 +148,7 @@ const kmText = v => Math.round(v).toLocaleString('en-GB') + ' km';
   { // a sample at a trajectory-segment change is withheld: not selectable, and the line breaks there
     const { ctx, page } = await open('sun.html?t=2026-11-14T00%3A00%3A00Z', { fx: FXEDGE }); const v = await S(page);
     ok('4 edge: the sample at a segment change is unavailable', v.s.kind === null && v.svg === '', v.state);
-    await page.goto(BASE + '/sun.html?t=2026-11-13T23%3A00%3A00Z'); await page.waitForFunction(() => ME.craftState().status === 'ready'); const a = await S(page);
+    await page.goto(BASE + '/' + full('sun.html?t=2026-11-13T23%3A00%3A00Z')); await page.waitForFunction(() => ME.craftState().status === 'ready'); const a = await S(page);
     ok('4 edge: the path is drawn as two runs with a gap, and says so', a.s.geo.runs === 2 && (a.svg.match(/<polyline/g) || []).length === 2 && /line breaks where a sample is withheld/.test(a.scale), [a.s.geo.runs, a.scale]);
     await page.click('#craft-next'); const b = await S(page);
     ok('4 edge: stepping later skips the withheld sample', b.s.t === '2026-11-14T01:00:00Z', b.s.t); await ctx.close(); }
@@ -165,7 +170,7 @@ const kmText = v => Math.round(v).toLocaleString('en-GB') + ' km';
     ok('5 altered example: geometry withheld with the reason; mission and sources readable', v.svg === '' && /^Geometry unavailable\.$/.test(v.state) && /integrity check/.test(v.unavail) && v.missions > 100 && v.sources > 100 && perr.length === 0, [v.state, v.unavail]); await ctx.close(); }
   { const { ctx, page } = await open('sun.html', { sunCat: null }); const v = await S(page);
     ok('5 example missing (Sun): geometry withheld on a direct visit', v.svg === '' && /could not be loaded/.test(v.unavail), v.unavail);
-    await page.goto(BASE + '/sun.html?t=2026-11-13T00%3A00%3A00Z'); await page.waitForFunction(() => ME.craftState().status === 'ready');
+    await page.goto(BASE + '/' + full('sun.html?t=2026-11-13T00%3A00%3A00Z')); await page.waitForFunction(() => ME.craftState().status === 'ready');
     ok('5 …but the hub\'s read still shows for a time it covers', (await S(page)).s.kind === 'hub'); await ctx.close(); }
   // ---------- 6. phone widths
   for (const w of [360, 390]) for (const url of ['moon.html', 'sun.html?t=2026-11-13T00%3A00%3A00Z', 'moon.html?t=2026-11-13T00%3A00%3A00Z']) {
@@ -213,6 +218,9 @@ const kmText = v => Math.round(v).toLocaleString('en-GB') + ' km';
     // again by the browser's Back button, from the Moon stop
     await page.click('#zoom-b'); await page.waitForFunction(() => ME.zoomState().stop === 'B');
     await page.click('#zoom-moon'); await page.waitForFunction(() => window.ME && ME.craftState && ME.craftState().status === 'ready', null, { timeout: 15000 });
+    // since the Moon viewer (18 Dec) this lands on the viewer's default inspector (MOON-LAYOUT-ASSESSMENT rev 2.1 §4); the visitor chooses the LRO tile,
+    // which adds no history entry (replaceState), so the one-press Back below still proves the round trip (K7)
+    await page.click('.mt-tile[data-v="lro"]'); await page.waitForFunction(() => !!document.getElementById('craft-example').offsetParent, null, { timeout: 10000 }).catch(() => {});
     const m = await S(page);
     ok('8 the Moon page from Sky shows "unavailable" for the Sky time and offers the example', m.s.kind === null && m.s.t === '2026-11-13T00:00:00Z' && /View a dated example/.test(m.unavail), m.state);
     await page.click('#craft-example'); await page.goBack(); await page.waitForURL(BASE + '/index.html');
@@ -233,6 +241,20 @@ const kmText = v => Math.round(v).toLocaleString('en-GB') + ' km';
   // ---------- 9. the globe page still loads its orbital card (rev 1's regression ask)
   { const { ctx, page } = await open('index.html', { time: '2026-11-13T10:00:00Z', noWait: true }); await page.waitForFunction(() => window.ME && ME.globe && ME.zoomState, null, { timeout: 30000 });
     ok('9 Earth page: Orbital objects card and Sky controls present', await page.evaluate(() => !!document.getElementById('card-orb') && !!document.getElementById('tgl-zoom') && !!document.getElementById('zoom-explore'))); await ctx.close(); }
+  // ---------- 10. the viewers (default moon.html and sun.html): the spacecraft drawing is reached through its tile (WP2, 19 Dec)
+  for (const [pg, tileSel, i0, t1] of [['moon.html', '.mt-tile[data-v="lro"]', 720, '2026-06-10T12:01:00Z'], ['sun.html', '.st-tile[data-v="parker"]', 360, '2024-12-24T12:10:00Z']]) {
+    const { ctx, page, perr } = await open(pg, { viewer: true });
+    await page.waitForSelector(tileSel, { timeout: 15000 });
+    const before = await page.evaluate(() => ({ shown: !!document.getElementById('craft-range').offsetParent, design: new URLSearchParams(location.search).get('design') }));
+    ok(`10 ${pg} viewer: opens as the viewer (no design parameter), the drawing's controls hidden until its tile is chosen`, before.design === null && !before.shown, before);
+    await page.click(tileSel); await page.waitForFunction(() => !!document.getElementById('craft-range').offsetParent, null, { timeout: 10000 }).catch(() => {});
+    const v = await S(page);
+    ok(`10 ${pg} viewer: choosing the tile shows the drawing, its slider and its earlier/later buttons, at the dated example`, v.shown['craft-stage'] && v.shown['craft-controls'] && v.s.i === i0 && v.s.kind === 'example', [v.shown, v.s.i, v.s.kind]);
+    await page.focus('#craft-range'); await page.keyboard.press('ArrowRight'); const a = await S(page);
+    ok(`10 ${pg} viewer: ArrowRight selects the next sample; label and address move together`, a.s.i === i0 + 1 && a.s.t === t1 && a.search.startsWith('?t=' + encodeURIComponent(t1)) && a.svg !== v.svg, [a.s.i, a.s.t, a.search]);
+    await page.click('#craft-prev'); await page.click('#craft-prev'); const b = await S(page);
+    ok(`10 ${pg} viewer: the earlier button steps back one sample per press`, b.s.i === i0 - 1, b.s.i);
+    ok(`10 ${pg} viewer: no page error`, perr.length === 0, perr); await ctx.close(); }
   await browser.close();
   console.log(`${fail ? 'FAIL' : 'PASS'}  skycraft-ui${BREAK ? ' [BREAK=' + BREAK + ']' : ''}: ${pass} passed, ${fail} failed`);
   process.exit(fail ? 1 : 0);

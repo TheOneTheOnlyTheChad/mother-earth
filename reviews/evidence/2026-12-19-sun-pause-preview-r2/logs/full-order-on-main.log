@@ -1,0 +1,40 @@
+FAIL  1 viewer, globe stage hidden (Parker tile): settled frames <= 2 in 2 s; canvas hidden
+      got: [120,""]
+FAIL  1 reveal: the canvas was still hidden when the stage was unhidden (the retained frame cannot be painted)
+      got: ""
+FAIL  1 reveal: at the first visible frame the canvas fills its container
+      got: null
+FAIL  1 viewer reveal: first visible frame <= 100 ms after the reveal
+      got: null
+FAIL  1 ten stage hide/reveal cycles: each hidden <= 2, each shown >= 30
+      got: [[120,98],[121,78],[120,79],[120,75],[121,84],[120,86],[120,75],[120,86],[120,90],[120,87]]
+FAIL  1 controls used while the stage is hidden do not resume drawing (<= 2 frames)
+      got: [150,""]
+FAIL  2 ten scroll-away/return cycles: scrolled away <= 2, returned >= 30
+      got: [[120,92],[121,94],[120,99],[120,97],[121,104],[121,99],[120,107],[121,97],[120,103],[120,87]]
+FAIL  2 return by scrolling: an actual draw follows, then the canvas is shown filling its container
+      got: {"t0":228212.30000000005,"t1":228221.5,"t2":null,"at":{"image":"FX1","state":"Reference composite — not the Sun now","map":"reference","cw":558,"ch":558,"ew":558,"eh":558,"visAtDraw":""},"vis":null,"unhide":null}
+FAIL  2 scroll reveal: first visible frame <= 100 ms after the reveal
+      got: null
+FAIL  2 emulated hidden document: <= 2 frames (emulation, not a real background tab)
+      got: 98
+FAIL  3 at the first draw after the reveal the expired picture is gone: no image, "No recent picture", plain map
+      got: {"image":"FX1","state":"The Sun · drag to turn, or use the buttons","map":"recent:FX1","cw":558,"ch":558,"ew":558,"eh":558,"visAtDraw":""}
+FAIL  3 at the first visible frame: still no expired picture, and the canvas fills its container
+      got: null
+FAIL  3 the canvas was hidden when the stage was unhidden
+      got: ""
+FAIL  4 started while hidden: settled frames <= 2, canvas hidden
+      got: 120
+FAIL  4 first reveal: an actual draw, then the first visible frame fills its container (a first draw at the old size stays hidden)
+      got: [{"image":"FX1","state":"Reference composite — not the Sun now","map":"reference","cw":1440,"ch":900,"ew":558,"eh":558,"visAtDraw":""},null]
+FAIL  4 late-start first reveal (visible: proposed exception <= 250 ms, pending Chad): first visible frame <= 250 ms after the reveal
+      got: null
+FAIL  6 height-only mismatch: the canvas stays hidden while its height differs from its box (no wrong-size reveal)
+      got: {"vis":"","shows":1,"avail":true}
+FAIL  6 exhausted wait: a globe that cannot be sized fails closed ("Sun globe unavailable", with the reason) and is never shown at the wrong size
+      got: {"avail":true,"state":"Reference composite — not the Sun now","why":"","shows":1}
+FAIL  7 no IntersectionObserver: an (emulated) hidden document pauses (<= 2)
+      got: 120
+MEASUREMENTS {"viewer_shown_2s":90,"viewer_stage_hidden_2s":120,"viewer_reveal":{"first_draw_ms":12.5,"first_visible_ms":null},"viewer_cycles":[[120,98],[121,78],[120,79],[120,75],[121,84],[120,86],[120,75],[120,86],[120,90],[120,87]],"controls_while_hidden_frames_2_5s":150,"full_scroll_cycles":[[120,92],[121,94],[120,99],[120,97],[121,104],[121,99],[120,107],[121,97],[120,103],[120,87]],"full_reveal":{"first_draw_ms":9.2,"first_visible_ms":null},"full_doc_hidden_emulated_2s":98,"late_start_hidden_2s":120,"late_start_reveal":{"first_draw_ms":6.7,"first_visible_ms":null,"size_at_first_draw":[1440,900],"box":[558,558]},"height_mismatch_then_fixed_first_show":{"t":17187.5,"cw":0,"ch":0,"ew":0,"eh":0},"superseded_then_exhausted":{"ms_after_second_reveal":8048,"frames_after_second_reveal":130,"end":{"avail":true,"state":"Reference composite — not the Sun now","why":"","shows":1}},"no_io_stage_hidden_2s":120,"no_io_doc_return_then_tile":{"v":{"vis":"","cw":558,"ch":558,"ew":558,"eh":558},"frames":119},"no_io_late_start_tile":{"vis":"","cw":558,"ch":558,"ew":558,"eh":558,"ms_to_size":4298,"rz":[["R",558,3448],["w",558,3448],["R",558,7670],["w",558,7670]]}}
+FAIL  sun-pause-preview: 25 passed, 19 failed

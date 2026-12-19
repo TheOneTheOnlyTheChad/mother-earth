@@ -1,0 +1,44 @@
+FAIL  1 reveal: an actual renderer draw follows the reveal (timed on the page clock)
+      got: {"t0":6071,"t1":null,"t2":null,"at":null,"vis":null,"unhide":"hidden"}
+FAIL  1 reveal: at the first visible frame the canvas fills its container
+      got: null
+FAIL  1 viewer reveal: first actual draw <= 100 ms after the reveal
+      got: null
+FAIL  1 viewer reveal: first visible frame <= 100 ms after the reveal
+      got: null
+FAIL  1 after the reveal drawing continues (>= 30 frames in 2 s)
+      got: 0
+FAIL  1 ten stage hide/reveal cycles: each hidden <= 2, each shown >= 30
+      got: [[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]]
+FAIL  1 a control used while shown turns the globe and drawing continues
+      got: [92.86000000000001,107.86000000000001]
+FAIL  2 ten scroll-away/return cycles: scrolled away <= 2, returned >= 30
+      got: [[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]]
+FAIL  2 return by scrolling: an actual draw follows, then the canvas is shown filling its container
+      got: {"t0":154305.7000000002,"t1":null,"t2":null,"at":null,"vis":null,"unhide":null}
+FAIL  2 scroll reveal: first actual draw <= 100 ms after the reveal
+      got: null
+FAIL  2 scroll reveal: first visible frame <= 100 ms after the reveal
+      got: null
+FAIL  2 emulated return to visible: drawing resumes (>= 30)
+      got: 0
+FAIL  3 at the first draw after the reveal the expired picture is gone: no image, "No recent picture", plain map
+      got: null
+FAIL  3 at the first visible frame: still no expired picture, and the canvas fills its container
+      got: null
+FAIL  4 first reveal: an actual draw, then the first visible frame fills its container (a first draw at the old size stays hidden)
+      got: [null,null]
+FAIL  4 late-start first reveal (visible: proposed exception <= 250 ms, pending Chad): first actual draw <= 100 ms after the reveal
+      got: null
+FAIL  4 late-start first reveal (visible: proposed exception <= 250 ms, pending Chad): first visible frame <= 250 ms after the reveal
+      got: null
+FAIL  6 once the height is corrected, the canvas is shown, filling its box at that moment
+      got: []
+FAIL  6 superseded reveal: the failure counts only the latest reveal's wait (>= 75 frames after it; the earlier reveal had waited about 36)
+      got: 0
+FAIL  7 no IntersectionObserver: document visible again while the stage is still hidden: drawing resumes, as released
+      got: [0,{"vis":"hidden"}]
+FAIL  7 no IntersectionObserver: then choosing a globe tile (the visitor path, no test event) shows a drawing globe filling its box
+      got: [{"vis":"hidden","cw":558,"ch":558,"ew":558,"eh":558},0]
+MEASUREMENTS {"viewer_shown_2s":112,"viewer_stage_hidden_2s":0,"viewer_reveal":{"first_draw_ms":null,"first_visible_ms":null},"viewer_cycles":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"controls_while_hidden_frames_2_5s":0,"full_scroll_cycles":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"full_reveal":{"first_draw_ms":null,"first_visible_ms":null},"full_doc_hidden_emulated_2s":0,"late_start_hidden_2s":0,"late_start_reveal":{"first_draw_ms":null,"first_visible_ms":null,"size_at_first_draw":null,"box":null},"height_mismatch_then_fixed_first_show":null,"superseded_then_exhausted":{"ms_after_second_reveal":1333,"frames_after_second_reveal":0,"end":{"avail":false,"state":"Sun globe unavailable","why":"The globe could not be sized. The spacecraft drawing does not need it.","shows":0}},"no_io_stage_hidden_2s":120,"no_io_doc_return_then_tile":{"v":{"vis":"hidden","cw":558,"ch":558,"ew":558,"eh":558},"frames":0},"no_io_late_start_tile":{"vis":"","cw":558,"ch":558,"ew":558,"eh":558,"ms_to_size":4547}}
+FAIL  sun-pause-preview [BREAK=no-resume]: 23 passed, 21 failed

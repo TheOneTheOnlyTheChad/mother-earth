@@ -1,0 +1,454 @@
+{
+ "versions": {
+  "main": {
+   "sunglobe.js": "202612181930",
+   "wisprstill.js": "202612181930",
+   "parkerdata.js": "202612181930"
+  },
+  "neg": {
+   "sunglobe.js": "202612181930",
+   "wisprstill.js": "202612181930",
+   "parkerdata.js": "202612181930"
+  },
+  "cand": {
+   "sunglobe.js": "202612191300",
+   "wisprstill.js": "202612181930",
+   "parkerdata.js": "202612181930"
+  }
+ },
+ "scenarios": {
+  "A fresh candidate": {
+   "tree": "cand",
+   "desc": "new context, candidate, no cache",
+   "state": {
+    "viewer": true,
+    "stOn": true,
+    "drawnApi": true,
+    "wisprApi": true,
+    "map": "reference",
+    "globeLine": "On the globe now: the reference picture.",
+    "stillLine": null,
+    "refBadge": "on the globe",
+    "show": true,
+    "wisprReady": null,
+    "defer": true,
+    "order": [
+     "sun-globe",
+     "craft-view",
+     "wispr-still",
+     "parker-data",
+     "craft-missions",
+     "craft-sources"
+    ]
+   },
+   "served": [
+    "/sun.html",
+    "/style.css?v=202612311200",
+    "/sunref.css?v=202612302200",
+    "/craft.js?v=202612031000",
+    "/sunref.js?v=202612301800",
+    "/sunglobe.js?v=202612191300",
+    "/parkerdata.js?v=202612181930",
+    "/wisprstill.js?v=202612181930",
+    "/sun-tiles.css?v=202612181900",
+    "/sun-tiles.js?v=202612181900"
+   ],
+   "checks": [
+    {
+     "name": "sunglobe.js fetched at the cand URL (?v=202612191300)",
+     "ok": true,
+     "detail": [
+      "/sunglobe.js?v=202612191300"
+     ]
+    },
+    {
+     "name": "pausing active (the new sunglobe.js is running): shown >= 30, hidden <= 2",
+     "ok": true,
+     "detail": {
+      "shown": 99,
+      "hidden": 0
+     }
+    }
+   ],
+   "unchanged_modules_fetched": [
+    [
+     "wisprstill.js",
+     true
+    ],
+    [
+     "parkerdata.js",
+     true
+    ]
+   ],
+   "frames": {
+    "shown": 99,
+    "hidden": 0
+   }
+  },
+  "B old cache, reload, candidate": {
+   "tree": "cand",
+   "desc": "main primed, site switched to the candidate, reload",
+   "state": {
+    "viewer": true,
+    "stOn": true,
+    "drawnApi": true,
+    "wisprApi": true,
+    "map": "reference",
+    "globeLine": "On the globe now: the reference picture.",
+    "stillLine": null,
+    "refBadge": "on the globe",
+    "show": true,
+    "wisprReady": null,
+    "defer": true,
+    "order": [
+     "sun-globe",
+     "craft-view",
+     "wispr-still",
+     "parker-data",
+     "craft-missions",
+     "craft-sources"
+    ]
+   },
+   "served": [
+    "/sun.html",
+    "/sunglobe.js?v=202612191300"
+   ],
+   "checks": [
+    {
+     "name": "the page itself was revalidated (sun.html served)",
+     "ok": true,
+     "detail": [
+      "/sun.html",
+      "/sunglobe.js?v=202612191300"
+     ]
+    },
+    {
+     "name": "sunglobe.js fetched at the cand URL (?v=202612191300)",
+     "ok": true,
+     "detail": [
+      "/sunglobe.js?v=202612191300"
+     ]
+    },
+    {
+     "name": "pausing active (the new sunglobe.js is running): shown >= 30, hidden <= 2",
+     "ok": true,
+     "detail": {
+      "shown": 109,
+      "hidden": 0
+     }
+    }
+   ],
+   "unchanged_modules_fetched": [
+    [
+     "wisprstill.js",
+     false
+    ],
+    [
+     "parkerdata.js",
+     false
+    ]
+   ],
+   "frames": {
+    "shown": 109,
+    "hidden": 0
+   }
+  },
+  "C old cache, new URL, candidate": {
+   "tree": "cand",
+   "desc": "main primed, candidate, navigation to a new page URL",
+   "state": {
+    "viewer": true,
+    "stOn": true,
+    "drawnApi": true,
+    "wisprApi": true,
+    "map": "reference",
+    "globeLine": "On the globe now: the reference picture.",
+    "stillLine": null,
+    "refBadge": "on the globe",
+    "show": true,
+    "wisprReady": null,
+    "defer": true,
+    "order": [
+     "sun-globe",
+     "craft-view",
+     "wispr-still",
+     "parker-data",
+     "craft-missions",
+     "craft-sources"
+    ]
+   },
+   "served": [
+    "/sun.html?t=2024-12-24T12:00:00Z",
+    "/sunglobe.js?v=202612191300"
+   ],
+   "checks": [
+    {
+     "name": "sunglobe.js fetched at the cand URL (?v=202612191300)",
+     "ok": true,
+     "detail": [
+      "/sunglobe.js?v=202612191300"
+     ]
+    },
+    {
+     "name": "pausing active (the new sunglobe.js is running): shown >= 30, hidden <= 2",
+     "ok": true,
+     "detail": {
+      "shown": 110,
+      "hidden": 0
+     }
+    }
+   ],
+   "unchanged_modules_fetched": [
+    [
+     "wisprstill.js",
+     false
+    ],
+    [
+     "parkerdata.js",
+     false
+    ]
+   ],
+   "frames": {
+    "shown": 110,
+    "hidden": 0
+   }
+  },
+  "D fresh ?design=full, candidate": {
+   "tree": "cand",
+   "desc": "new context, candidate, real ?design=full",
+   "state": {
+    "viewer": false,
+    "stOn": false,
+    "drawnApi": true,
+    "wisprApi": true,
+    "map": "reference",
+    "globeLine": null,
+    "stillLine": null,
+    "refBadge": null,
+    "show": false,
+    "wisprReady": null,
+    "defer": false,
+    "order": [
+     "sun-globe",
+     "craft-view",
+     "parker-data",
+     "wispr-still",
+     "craft-missions",
+     "craft-sources"
+    ]
+   },
+   "served": [
+    "/sun.html?design=full",
+    "/style.css?v=202612311200",
+    "/sunref.css?v=202612302200",
+    "/craft.js?v=202612031000",
+    "/sunref.js?v=202612301800",
+    "/sunglobe.js?v=202612191300",
+    "/parkerdata.js?v=202612181930",
+    "/wisprstill.js?v=202612181930"
+   ],
+   "checks": [
+    {
+     "name": "released page: no viewer, no host files",
+     "ok": true,
+     "detail": []
+    },
+    {
+     "name": "sunglobe.js fetched at the cand URL (?v=202612191300)",
+     "ok": true,
+     "detail": [
+      "/sunglobe.js?v=202612191300"
+     ]
+    },
+    {
+     "name": "pausing active (the new sunglobe.js is running): shown >= 30, hidden <= 2",
+     "ok": true,
+     "detail": {
+      "shown": 107,
+      "hidden": 0
+     }
+    }
+   ],
+   "unchanged_modules_fetched": [
+    [
+     "wisprstill.js",
+     true
+    ],
+    [
+     "parkerdata.js",
+     true
+    ]
+   ],
+   "frames": {
+    "shown": 107,
+    "hidden": 0
+   }
+  },
+  "E old cache, ?design=full, candidate": {
+   "tree": "cand",
+   "desc": "main primed, candidate, real ?design=full",
+   "state": {
+    "viewer": false,
+    "stOn": false,
+    "drawnApi": true,
+    "wisprApi": true,
+    "map": "reference",
+    "globeLine": null,
+    "stillLine": null,
+    "refBadge": null,
+    "show": false,
+    "wisprReady": null,
+    "defer": false,
+    "order": [
+     "sun-globe",
+     "craft-view",
+     "parker-data",
+     "wispr-still",
+     "craft-missions",
+     "craft-sources"
+    ]
+   },
+   "served": [
+    "/sun.html?design=full",
+    "/sunglobe.js?v=202612191300"
+   ],
+   "checks": [
+    {
+     "name": "released page: no viewer",
+     "ok": true,
+     "detail": false
+    },
+    {
+     "name": "sunglobe.js fetched at the cand URL (?v=202612191300)",
+     "ok": true,
+     "detail": [
+      "/sunglobe.js?v=202612191300"
+     ]
+    },
+    {
+     "name": "pausing active (the new sunglobe.js is running): shown >= 30, hidden <= 2",
+     "ok": true,
+     "detail": {
+      "shown": 106,
+      "hidden": 0
+     }
+    }
+   ],
+   "unchanged_modules_fetched": [
+    [
+     "wisprstill.js",
+     false
+    ],
+    [
+     "parkerdata.js",
+     false
+    ]
+   ],
+   "frames": {
+    "shown": 106,
+    "hidden": 0
+   }
+  },
+  "N negative control: old key, old cache, reload": {
+   "tree": "neg",
+   "desc": "as B, but sun.html keeps the old sunglobe.js key while the site serves the new bytes",
+   "state": {
+    "viewer": true,
+    "stOn": true,
+    "drawnApi": true,
+    "wisprApi": true,
+    "map": "reference",
+    "globeLine": "On the globe now: the reference picture.",
+    "stillLine": null,
+    "refBadge": "on the globe",
+    "show": true,
+    "wisprReady": null,
+    "defer": true,
+    "order": [
+     "sun-globe",
+     "craft-view",
+     "wispr-still",
+     "parker-data",
+     "craft-missions",
+     "craft-sources"
+    ]
+   },
+   "served": [
+    "/sun.html"
+   ],
+   "checks": [
+    {
+     "name": "the cached released sunglobe.js is reused (its URL not re-fetched)",
+     "ok": true,
+     "detail": []
+    },
+    {
+     "name": "pausing NOT active (the released sunglobe.js is running): hidden still draws >= 30",
+     "ok": true,
+     "detail": {
+      "shown": 112,
+      "hidden": 120
+     }
+    }
+   ],
+   "frames": {
+    "shown": 112,
+    "hidden": 120
+   }
+  },
+  "F old page still cached": {
+   "tree": "cand",
+   "desc": "main primed, candidate, same URL within max-age",
+   "state": {
+    "viewer": true,
+    "stOn": true,
+    "drawnApi": true,
+    "wisprApi": true,
+    "map": "reference",
+    "globeLine": "On the globe now: the reference picture.",
+    "stillLine": null,
+    "refBadge": "on the globe",
+    "show": true,
+    "wisprReady": null,
+    "defer": true,
+    "order": [
+     "sun-globe",
+     "craft-view",
+     "wispr-still",
+     "parker-data",
+     "craft-missions",
+     "craft-sources"
+    ]
+   },
+   "served": [],
+   "checks": [
+    {
+     "name": "nothing re-fetched: the visitor still has exact main, whole",
+     "ok": true,
+     "detail": []
+    },
+    {
+     "name": "pausing NOT active (the released sunglobe.js is running): hidden still draws >= 30",
+     "ok": true,
+     "detail": {
+      "shown": 106,
+      "hidden": 120
+     }
+    }
+   ],
+   "frames": {
+    "shown": 106,
+    "hidden": 120
+   }
+  }
+ },
+ "primed": [
+  "/sunglobe.js?v=202612181930",
+  "/parkerdata.js?v=202612181930",
+  "/wisprstill.js?v=202612181930"
+ ],
+ "total": {
+  "pass": 17,
+  "fail": 0
+ }
+}

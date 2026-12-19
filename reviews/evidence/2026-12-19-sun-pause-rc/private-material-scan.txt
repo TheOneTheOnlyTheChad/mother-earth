@@ -1,0 +1,8 @@
+Private-material scan, RC branch head vs main e3fc3b51 (git diff, added and changed text files)
+88
+-- emails:
+-- phone-like:
+0
+-- private paths and secrets:
+      2 _source-data
+Note: both _source-data hits are one prose line in docs/concepts/SUN-COMPLETION-ASSESSMENT.md (K2 row and the 'Privacy kept' line) naming the folder where data stays; no data, path content or file from it is added. No zip is added by this RC beyond GPT's filed evidence zips (unchanged, scanned by GPT).

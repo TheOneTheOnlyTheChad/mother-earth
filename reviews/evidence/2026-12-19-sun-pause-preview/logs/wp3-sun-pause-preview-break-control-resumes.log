@@ -1,0 +1,4 @@
+FAIL  1 controls used while the stage is hidden do not resume drawing (<= 2 frames)
+      got: [152,"hidden"]
+MEASUREMENTS {"viewer_shown_2s":111,"viewer_stage_hidden_2s":0,"viewer_reveal":{"first_draw_ms":13.5,"first_visible_ms":13.8},"viewer_cycles":[[0,111],[0,101],[0,105],[0,96],[0,110],[0,113],[0,106],[0,97],[0,111],[0,110]],"controls_while_hidden_frames_2_5s":152,"full_scroll_cycles":[[0,97],[0,110],[0,117],[0,111],[0,111],[0,107],[0,115],[0,119],[0,105],[0,107]],"full_reveal":{"first_draw_ms":9.7,"first_visible_ms":9.8},"full_doc_hidden_emulated_2s":0,"late_start_hidden_2s":0,"late_start_reveal":{"first_draw_ms":61.3,"first_visible_ms":119.6,"size_at_first_draw":[1440,900],"box":[558,558]},"no_io_stage_hidden_2s":120}
+FAIL  sun-pause-preview [BREAK=control-resumes]: 28 passed, 1 failed

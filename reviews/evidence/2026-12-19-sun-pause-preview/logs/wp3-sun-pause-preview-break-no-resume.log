@@ -1,0 +1,20 @@
+FAIL  1 reveal: an actual renderer draw follows the reveal (timed on the page clock)
+      got: {"t0":6071.40000000014,"t1":null,"t2":6086.40000000014,"at":null,"vis":{"image":"FX1","state":"Reference composite — not the Sun now","map":"reference","cw":558,"ch":558,"ew":558,"eh":558},"unhide":"hidden"}
+FAIL  1 after the reveal drawing continues (>= 30 frames in 2 s)
+      got: 0
+FAIL  1 ten stage hide/reveal cycles: each hidden <= 2, each shown >= 30
+      got: [[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]]
+FAIL  1 a control used while shown turns the globe and drawing continues
+      got: [92.86000000000001,107.86000000000001]
+FAIL  2 ten scroll-away/return cycles: scrolled away <= 2, returned >= 30
+      got: [[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]]
+FAIL  2 return by scrolling: an actual draw follows, then the canvas is shown filling its container
+      got: {"t0":54622.69999999995,"t1":null,"t2":54633.5,"at":null,"vis":{"image":"FX1","state":"Reference composite — not the Sun now","map":"reference","cw":558,"ch":558,"ew":558,"eh":558},"unhide":null}
+FAIL  2 emulated return to visible: drawing resumes (>= 30)
+      got: 0
+FAIL  3 at the first draw after the reveal the expired picture is gone: no image, "No recent picture", plain map
+      got: null
+FAIL  4 first reveal: an actual draw, then the first visible frame fills its container (a first draw at the old size stays hidden)
+      got: [null,{"image":"FX1","state":"Reference composite — not the Sun now","map":"reference","cw":558,"ch":558,"ew":558,"eh":558}]
+MEASUREMENTS {"viewer_shown_2s":116,"viewer_stage_hidden_2s":0,"viewer_reveal":{"first_draw_ms":null,"first_visible_ms":15},"viewer_cycles":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"controls_while_hidden_frames_2_5s":0,"full_scroll_cycles":[[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0],[0,0]],"full_reveal":{"first_draw_ms":null,"first_visible_ms":10.8},"full_doc_hidden_emulated_2s":0,"late_start_hidden_2s":0,"late_start_reveal":{"first_draw_ms":null,"first_visible_ms":36.5,"size_at_first_draw":null,"box":null},"no_io_stage_hidden_2s":120}
+FAIL  sun-pause-preview [BREAK=no-resume]: 20 passed, 9 failed

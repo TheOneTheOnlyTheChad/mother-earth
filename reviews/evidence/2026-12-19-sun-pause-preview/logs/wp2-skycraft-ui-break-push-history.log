@@ -1,0 +1,6 @@
+FAIL  1 selecting a sample does not add a history entry
+      got: [2,3]
+FAIL  1 the earlier/later buttons step one sample
+FAIL  2 "View a dated example" opens the example explicitly, updates the address in place, and moves focus to the time control
+      got: [{"body":"moon","status":"ready","problem":null,"hubNote":null,"t":"2026-06-10T12:00:00Z","tRaw":null,"kind":"example","i":720,"n":1441,"geo":{"lo":600,"hi":840,"enlarged":1,"far":false,"runs":1,"scale_km_per_px":7.275886816373179,"marker":[476.5114012334021,122.58261184348507],"bodyPx":238.788761266911},"hasExample":true,"hasToday":false,"rev":"craft-moon-2026-06-R1"},"?t=2026-06-10T12%3A00%3A00Z",3,"craft-range"]
+FAIL  suite stopped on an error: page.waitForURL: Timeout 30000ms exceeded. | =========================== logs =========================== | waiting for navigation to "http://127.0.0.1:8899/index.html" until "load"

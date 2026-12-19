@@ -1,0 +1,20 @@
+FAIL  1 viewer, globe stage hidden (Parker tile): settled frames <= 2 in 2 s; canvas hidden
+      got: [120,"hidden"]
+FAIL  1 ten stage hide/reveal cycles: each hidden <= 2, each shown >= 30
+      got: [[120,117],[120,121],[120,116],[121,120],[120,118],[120,120],[120,121],[120,121],[120,118],[120,119]]
+FAIL  1 controls used while the stage is hidden do not resume drawing (<= 2 frames)
+      got: [150,"hidden"]
+FAIL  2 ten scroll-away/return cycles: scrolled away <= 2, returned >= 30
+      got: [[120,117],[120,119],[120,121],[120,121],[120,121],[121,121],[120,118],[121,121],[120,120],[120,120]]
+FAIL  2 emulated hidden document: <= 2 frames (emulation, not a real background tab)
+      got: 120
+FAIL  3 at the first draw after the reveal the expired picture is gone: no image, "No recent picture", plain map
+      got: {"image":"FX1","state":"The Sun · drag to turn, or use the buttons","map":"recent:FX1","cw":0,"ch":0,"ew":0,"eh":0,"visAtDraw":"hidden"}
+FAIL  4 started while hidden: settled frames <= 2, canvas hidden
+      got: 120
+FAIL  4 late-start first reveal (visible: proposed exception <= 250 ms, pending Chad): first visible frame <= 250 ms after the reveal
+      got: 4067.8000000002794
+FAIL  7 no IntersectionObserver: an (emulated) hidden document pauses (<= 2)
+      got: 120
+MEASUREMENTS {"viewer_shown_2s":121,"viewer_stage_hidden_2s":120,"viewer_reveal":{"first_draw_ms":14,"first_visible_ms":30.9},"viewer_cycles":[[120,117],[120,121],[120,116],[121,120],[120,118],[120,120],[120,121],[120,121],[120,118],[120,119]],"controls_while_hidden_frames_2_5s":150,"full_scroll_cycles":[[120,117],[120,119],[120,121],[120,121],[120,121],[121,121],[120,118],[121,121],[120,120],[120,120]],"full_reveal":{"first_draw_ms":0.6,"first_visible_ms":34.5},"full_doc_hidden_emulated_2s":120,"late_start_hidden_2s":120,"late_start_reveal":{"first_draw_ms":9.1,"first_visible_ms":4067.8,"size_at_first_draw":[1440,900],"box":[558,558]},"height_mismatch_then_fixed_first_show":{"t":4058.3000000002794,"cw":558,"ch":558,"ew":558,"eh":558},"superseded_then_exhausted":{"ms_after_second_reveal":1322,"frames_after_second_reveal":80,"end":{"avail":false,"state":"Sun globe unavailable","why":"The globe could not be sized. The spacecraft drawing does not need it.","shows":0}},"no_io_stage_hidden_2s":120,"no_io_doc_return_then_tile":{"v":{"vis":"","cw":558,"ch":558,"ew":558,"eh":558},"frames":112},"no_io_late_start_tile":{"vis":"","cw":558,"ch":558,"ew":558,"eh":558,"ms_to_size":4715}}
+FAIL  sun-pause-preview [BREAK=no-pause]: 35 passed, 9 failed
