@@ -1,0 +1,13 @@
+no-tile-merge :: FAIL  timeline-tiles-preview [BREAK=no-tile-merge]: 305 passed, 12 failed :: FAIL  [H] K2 tile: list shown, aria-current, hash #finds, focus on its heading
+no-sync :: FAIL  timeline-tiles-preview [BREAK=no-sync]: 309 passed, 8 failed :: FAIL  [H] K7 1440: on Back the previous list is already shown when focus lands on the link (sync before the module acts)
+no-expose-opener :: FAIL  timeline-tiles-preview [BREAK=no-expose-opener]: 315 passed, 2 failed :: FAIL  [H] K4 t5: ✕ after a direct link -> Dated entries list exposed and the exact card focused
+no-expose-reveal :: FAIL  timeline-tiles-preview [BREAK=no-expose-reveal]: 303 passed, 14 failed :: FAIL  [R] K7 1440: record visible and focused
+inline-hides-list :: FAIL  timeline-tiles-preview [BREAK=inline-hides-list]: 294 passed, 23 failed :: FAIL  [H] K3 1024: inline in the viewer above the list, list still rendered; no inert, no lock, no panel margin
+tile-moves-window :: FAIL  suite stopped on an error: page.click: Timeout 30000ms exceeded. | Call log: | [2m  - waiting for locat :: FAIL  [R] K2 window unchanged by a tile
+copy-section :: FAIL  timeline-tiles-preview [BREAK=copy-section]: 315 passed, 2 failed :: FAIL  [R] K1 each id once (no copied section)
+reorder-axis :: FAIL  timeline-tiles-preview [BREAK=reorder-axis]: 316 passed, 1 failed :: FAIL  [R] K1 axis section order equals the released page
+stale-full :: FAIL  timeline-tiles-preview [BREAK=stale-full]: 308 passed, 9 failed :: FAIL  [H] K7 1440: full-page link carries the #change fragment
+axis-off-one :: FAIL  timeline-tiles-preview [BREAK=axis-off-one]: 316 passed, 1 failed :: FAIL  [R] K10 http 503 after the host started: all four lists shown
+short-label :: FAIL  timeline-tiles-preview [BREAK=short-label]: 305 passed, 12 failed :: FAIL  [R] K15 360: toolbar labels equal the released page
+expose-rewrites-url :: FAIL  timeline-tiles-preview [BREAK=expose-rewrites-url]: 303 passed, 14 failed :: FAIL  [R] K4 t5: fragment cleared (released)
+DONE

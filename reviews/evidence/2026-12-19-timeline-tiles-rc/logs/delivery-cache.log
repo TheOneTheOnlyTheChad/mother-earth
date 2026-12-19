@@ -1,0 +1,69 @@
+PASS  [A fresh RC, 1440] timeline.js fetched at this page's key (?v=202612192100)
+PASS  [A fresh RC, 1440] the new module is executing (MeTimeline.reapply present; data-build 202612192100)
+PASS  [A fresh RC, 1440] host on: body.tv-on, viewer started, hooks installed, not retired
+PASS  [A fresh RC, 1440] host files fetched at the page keys
+PASS  [A fresh RC, 1440] an entry opens as tlpanel from the axis and closes, focus back on its opener
+PASS  [A2 fresh RC, 1024] timeline.js fetched at this page's key (?v=202612192100)
+PASS  [A2 fresh RC, 1024] the new module is executing (MeTimeline.reapply present; data-build 202612192100)
+PASS  [A2 fresh RC, 1024] host on: body.tv-on, viewer started, hooks installed, not retired
+PASS  [A2 fresh RC, 1024] an entry opens as tlinline from the axis and closes, focus back on its opener
+PASS  [A3 fresh RC, 390] timeline.js fetched at this page's key (?v=202612192100)
+PASS  [A3 fresh RC, 390] the new module is executing (MeTimeline.reapply present; data-build 202612192100)
+PASS  [A3 fresh RC, 390] host on: body.tv-on, viewer started, hooks installed, not retired
+PASS  [A3 fresh RC, 390] an entry opens as tlsheet from the axis and closes, focus back on its opener
+PASS  [B old cache (main), reload, RC] the page itself was revalidated (timeline.html served)
+PASS  [B old cache (main), reload, RC] timeline.js fetched at this page's key (?v=202612192100)
+PASS  [B old cache (main), reload, RC] the new module is executing (MeTimeline.reapply present; data-build 202612192100)
+PASS  [B old cache (main), reload, RC] host on: body.tv-on, viewer started, hooks installed, not retired
+PASS  [B old cache (main), reload, RC] an entry opens as tlpanel from the axis and closes, focus back on its opener
+PASS  [C old cache (main), new page URL, RC] timeline.js fetched at this page's key (?v=202612192100)
+PASS  [C old cache (main), new page URL, RC] the new module is executing (MeTimeline.reapply present; data-build 202612192100)
+PASS  [C old cache (main), new page URL, RC] host on: body.tv-on, viewer started, hooks installed, not retired
+PASS  [C old cache (main), new page URL, RC] an entry opens as tlpanel from the axis and closes, focus back on its opener
+PASS  [D fresh ?design=full, RC] released page: host files not requested, no viewer, no tv-on
+PASS  [D fresh ?design=full, RC] timeline.js fetched at this page's key (?v=202612192100)
+PASS  [D fresh ?design=full, RC] the new module is executing (MeTimeline.reapply present; data-build 202612192100)
+PASS  [D fresh ?design=full, RC] an entry opens as tlpanel from the axis and closes, focus back on its opener
+PASS  [D2 fresh ?design=full, RC, 1024] released page: host files not requested, no viewer, no tv-on
+PASS  [D2 fresh ?design=full, RC, 1024] timeline.js fetched at this page's key (?v=202612192100)
+PASS  [D2 fresh ?design=full, RC, 1024] the new module is executing (MeTimeline.reapply present; data-build 202612192100)
+PASS  [D2 fresh ?design=full, RC, 1024] an entry opens as tlpanel from the axis and closes, focus back on its opener
+PASS  [E old cache (main), ?design=full, RC] released page: host files not requested, no viewer, no tv-on
+PASS  [E old cache (main), ?design=full, RC] timeline.js fetched at this page's key (?v=202612192100)
+PASS  [E old cache (main), ?design=full, RC] the new module is executing (MeTimeline.reapply present; data-build 202612192100)
+PASS  [E old cache (main), ?design=full, RC] an entry opens as tlpanel from the axis and closes, focus back on its opener
+PASS  [E2 old cache (RC host), ?design=full, RC] released page from cache: no host code runs, no viewer, no tv-on, no host DOM
+PASS  [E2 old cache (RC host), ?design=full, RC] the new module is executing
+PASS  [E2 old cache (RC host), ?design=full, RC] an entry opens as tlpanel from the axis and closes, focus back on its opener
+PASS  [F old page still cached (main)] nothing re-fetched: the visitor still has exact main, whole (old module, no host)
+PASS  [F old page still cached (main)] an entry opens as tlpanel from the axis and closes, focus back on its opener
+PASS  [N negative control: old key, old cache, reload] the cached released timeline.js is reused (its URL not re-fetched) and the new module is NOT running
+PASS  [G page new, module old] the old module is what runs (no MeTimeline)
+PASS  [G page new, module old] host retired ('page structure': no MeTimeline), no tv-on, no hooks, no host DOM
+PASS  [G page new, module old] released mismatch guard: axis off with reason 'build', all four lists shown (as timeline-mixed-assets 'new page + OLD script')
+PASS  [G page new, module old] an entry opens as tlpanel from the list and closes, focus back on its opener
+PASS  [H old private-preview cache (rev 1 host), reload, RC] timeline.js fetched at this page's key (?v=202612192100)
+PASS  [H old private-preview cache (rev 1 host), reload, RC] the new module is executing (MeTimeline.reapply present; data-build 202612192100)
+PASS  [H old private-preview cache (rev 1 host), reload, RC] host on with the RC host, or fail-closed if the rev 1 host bytes came from cache (SRI mismatch)
+PASS  [H old private-preview cache (rev 1 host), reload, RC] an entry opens as tlpanel from the axis and closes, focus back on its opener
+PASS  [H2 old private-preview cache, same URL within max-age] timeline.js fetched at this page's key (?v=202612192100)
+PASS  [H2 old private-preview cache, same URL within max-age] the new module is executing (MeTimeline.reapply present; data-build 202612192100)
+PASS  [H2 old private-preview cache, same URL within max-age] rev 1 host bytes from cache fail the RC page SRI: fail-closed (script or style sheet)
+PASS  [H2 old private-preview cache, same URL within max-age] an entry opens as tlpanel from the axis and closes, focus back on its opener
+PASS  [I host files missing] timeline.js fetched at this page's key (?v=202612192100)
+PASS  [I host files missing] the new module is executing (MeTimeline.reapply present; data-build 202612192100)
+PASS  [I host files missing] fail-closed (style sheet): host retired, no tv-on, no hooks, no host DOM, axis and lists as released
+PASS  [I host files missing] an entry opens as tlpanel from the axis and closes, focus back on its opener
+PASS  [I2 host files missing, 390] fail-closed (style sheet): host retired, no tv-on, no hooks, no host DOM, axis and lists as released
+PASS  [I2 host files missing, 390] an entry opens as tlsheet from the axis and closes, focus back on its opener
+PASS  [J host script bytes differ (SRI)] timeline.js fetched at this page's key (?v=202612192100)
+PASS  [J host script bytes differ (SRI)] the new module is executing (MeTimeline.reapply present; data-build 202612192100)
+PASS  [J host script bytes differ (SRI)] fail-closed (script): host retired, no tv-on, no hooks, no host DOM, axis and lists as released
+PASS  [J host script bytes differ (SRI)] an entry opens as tlpanel from the axis and closes, focus back on its opener
+PASS  [K host style sheet bytes differ (SRI)] timeline.js fetched at this page's key (?v=202612192100)
+PASS  [K host style sheet bytes differ (SRI)] the new module is executing (MeTimeline.reapply present; data-build 202612192100)
+PASS  [K host style sheet bytes differ (SRI)] fail-closed (style sheet): host retired, no tv-on, no hooks, no host DOM, axis and lists as released
+PASS  [K host style sheet bytes differ (SRI)] the host script is never requested when its style sheet fails
+PASS  [K host style sheet bytes differ (SRI)] an entry opens as tlpanel from the axis and closes, focus back on its opener
+
+67 passed, 0 failed

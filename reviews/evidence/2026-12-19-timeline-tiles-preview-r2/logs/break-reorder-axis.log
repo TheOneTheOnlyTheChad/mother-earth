@@ -1,0 +1,5 @@
+FAIL  [R] K1 axis section order equals the released page
+      got: ["H3#axis-h,P#tl-updated,DIV#axis,P#axis-off,NOSCRIPT#,UL#lanes,P#credit,P#coverage","H3#axis-h,P#coverage,P#tl-updated,DIV#axis,P#axis-off,NOSCRIPT#,UL#lanes,P#credit"]
+MEASUREMENTS {"requests":{"released_same_origin":4,"viewer_same_origin":6,"catalogue":1,"extra":["/timeline-tiles.css","/timeline-tiles.js"]},"k7_len_1440":[4,4],"k7_len_1024":[4,4],"k7_len_768":[4,4],"k7_len_390":[4,4],"links_360":[["tv-full",117,44],["tv-jump",55,44],["tv-back",212,44]],"links_390":[["tv-full",117,44],["tv-jump",55,44],["tv-back",212,44]],"links_600":[["tv-full",117,44],["tv-jump",55,44],["tv-back",212,44]],"links_720":[["tv-full",117,44],["tv-jump",55,44],["tv-back",212,44]],"links_721":[["tv-full",117,44]],"links_768":[["tv-full",117,44]],"links_899":[["tv-full",117,44]],"links_900":[["tv-full",117,44]],"links_1024":[["tv-full",117,44]],"links_1199":[["tv-full",117,44]],"links_1200":[["tv-full",117,44]],"links_1440":[["tv-full",117,44]]}
+TAGS H 114 passed 0 failed · R 202 passed 1 failed
+FAIL  timeline-tiles-preview [BREAK=reorder-axis]: 316 passed, 1 failed

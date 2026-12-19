@@ -1,0 +1,27 @@
+FAIL  [H] K2 tile: list shown, aria-current, hash #finds, focus on its heading
+      got: {"tile":"finds","shown":["finds"],"len":2,"st":null,"hash":"","dcls":"detail","dhid":true,"dpar":"BODY","focus":"finds-h","fhref":null,"fvis":true,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":false,"locked":false,"dopen":false,"full":"/timeline.html?design=full","dead":null,"ME":true,"nDetail":1,"tv":8}
+FAIL  [H] K2 tile: no history entry; state gains tile
+      got: {"tile":"finds","shown":["finds"],"len":2,"st":null,"hash":"","dcls":"detail","dhid":true,"dpar":"BODY","focus":"finds-h","fhref":null,"fvis":true,"view":[538.8,0],"inertBody":[],"dInert":false,"tilesInert":false,"locked":false,"dopen":false,"full":"/timeline.html?design=full","dead":null,"ME":true,"nDetail":1,"tv":8}
+FAIL  [H] K7 1440: What changed list shown, exact #change fragment and released jump state kept
+      got: {"tile":"changes","shown":["changes"],"len":4,"st":{"change":"change-tl-2026-11-R3-1","k":1797683555161,"p":1797683555160,"from":{"entryK":1797683555160,"link":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1"},"win":[1077.6,0]},"hash":"#change-tl-2026-11-R3-1","dcls":"detail tlpanel","dhid":false,"dpar":"BODY","focus":"change-tl-2026-11-R3-1","fhref":null,"fvis":true,"view":[1077.6,0],"inertBody":[],"d
+FAIL  [H] K7 1440: on Back the previous list is already shown when focus lands on the link (sync before the module acts)
+      got: "changes"
+FAIL  [H] K7 1024: What changed list shown, exact #change fragment and released jump state kept
+      got: {"tile":"changes","shown":["changes"],"len":4,"st":{"change":"change-tl-2026-11-R3-1","k":1797683558026,"p":1797683558025,"from":{"entryK":1797683558025,"link":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1"},"win":[1077.6,0]},"hash":"#change-tl-2026-11-R3-1","dcls":"detail tlinline","dhid":false,"dpar":"tv-read","focus":"change-tl-2026-11-R3-1","fhref":null,"fvis":true,"view":[1077.6,0],"inertBody":[
+FAIL  [H] K7 1024: on Back the previous list is already shown when focus lands on the link (sync before the module acts)
+      got: "changes"
+FAIL  [H] K7 768: What changed list shown, exact #change fragment and released jump state kept
+      got: {"tile":"changes","shown":["changes"],"len":4,"st":{"change":"change-tl-2026-11-R3-1","k":1797683560869,"p":1797683560868,"from":{"entryK":1797683560868,"link":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1"},"win":[1077.6,0]},"hash":"#change-tl-2026-11-R3-1","dcls":"detail tlinline","dhid":false,"dpar":"tv-read","focus":"change-tl-2026-11-R3-1","fhref":null,"fvis":true,"view":[1077.6,0],"inertBody":[
+FAIL  [H] K7 768: on Back the previous list is already shown when focus lands on the link (sync before the module acts)
+      got: "changes"
+FAIL  [H] K7 390: What changed list shown, exact #change fragment and released jump state kept
+      got: {"tile":"changes","shown":["changes"],"len":4,"st":{"change":"change-tl-2026-11-R3-1","k":1797683563743,"p":1797683563742,"from":{"entryK":1797683563742,"link":"e-big5-end-cretaceous-chg-tl-2026-11-R3-1"},"win":[1077.6,0]},"hash":"#change-tl-2026-11-R3-1","dcls":"detail tlsheet","dhid":true,"dpar":"BODY","focus":"change-tl-2026-11-R3-1","fhref":null,"fvis":true,"view":[1077.6,0],"inertBody":[],"dI
+FAIL  [H] K7 390: on Back the previous list is already shown when focus lands on the link (sync before the module acts)
+      got: "changes"
+FAIL  [H] K12 after a tile
+      got: "/timeline.html?x=1&design=full#finds"
+FAIL  [H] K12 after Back
+      got: "/timeline.html?x=1&design=full#finds"
+MEASUREMENTS {"requests":{"released_same_origin":4,"viewer_same_origin":6,"catalogue":1,"extra":["/timeline-tiles.css","/timeline-tiles.js"]},"k7_len_1440":[4,4],"k7_len_1024":[4,4],"k7_len_768":[4,4],"k7_len_390":[4,4]}
+TAGS H 74 passed 12 failed · R 151 passed 0 failed
+FAIL  timeline-tiles-preview [BREAK=no-tile-merge]: 225 passed, 12 failed

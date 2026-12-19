@@ -1,0 +1,502 @@
+{
+ "layout": [
+  {
+   "w": 360,
+   "page": "released",
+   "docW": 360,
+   "docH": 6151,
+   "explorer_top": 836,
+   "lane": 326,
+   "tiles_top": null,
+   "list_top": 2008,
+   "open": {
+    "mode": "sheet",
+    "w": 360,
+    "lane": 326
+   }
+  },
+  {
+   "w": 360,
+   "page": "viewer",
+   "docW": 360,
+   "docH": 3286,
+   "explorer_top": 892,
+   "lane": 326,
+   "tiles_top": 2081,
+   "list_top": 2330,
+   "open": {
+    "mode": "sheet",
+    "w": 360,
+    "lane": 326
+   }
+  },
+  {
+   "w": 390,
+   "page": "released",
+   "docW": 390,
+   "docH": 5806,
+   "explorer_top": 777,
+   "lane": 356,
+   "tiles_top": null,
+   "list_top": 1862,
+   "open": {
+    "mode": "sheet",
+    "w": 390,
+    "lane": 356
+   }
+  },
+  {
+   "w": 390,
+   "page": "viewer",
+   "docW": 390,
+   "docH": 3074,
+   "explorer_top": 806,
+   "lane": 356,
+   "tiles_top": 1908,
+   "list_top": 2117,
+   "open": {
+    "mode": "sheet",
+    "w": 390,
+    "lane": 356
+   }
+  },
+  {
+   "w": 600,
+   "page": "released",
+   "docW": 600,
+   "docH": 4341,
+   "explorer_top": 635,
+   "lane": 566,
+   "tiles_top": null,
+   "list_top": 1481,
+   "open": {
+    "mode": "sheet",
+    "w": 600,
+    "lane": 566
+   }
+  },
+  {
+   "w": 600,
+   "page": "viewer",
+   "docW": 600,
+   "docH": 2421,
+   "explorer_top": 664,
+   "lane": 566,
+   "tiles_top": 1527,
+   "list_top": 1697,
+   "open": {
+    "mode": "sheet",
+    "w": 600,
+    "lane": 566
+   }
+  },
+  {
+   "w": 720,
+   "page": "released",
+   "docW": 720,
+   "docH": 3934,
+   "explorer_top": 576,
+   "lane": 686,
+   "tiles_top": null,
+   "list_top": 1355,
+   "open": {
+    "mode": "sheet",
+    "w": 720,
+    "lane": 686
+   }
+  },
+  {
+   "w": 720,
+   "page": "viewer",
+   "docW": 720,
+   "docH": 2294,
+   "explorer_top": 605,
+   "lane": 686,
+   "tiles_top": 1400,
+   "list_top": 1570,
+   "open": {
+    "mode": "sheet",
+    "w": 720,
+    "lane": 686
+   }
+  },
+  {
+   "w": 721,
+   "page": "released",
+   "docW": 721,
+   "docH": 3923,
+   "explorer_top": 538,
+   "lane": 687,
+   "tiles_top": null,
+   "list_top": 1344,
+   "open": {
+    "mode": "panel",
+    "w": 361,
+    "lane": 327
+   }
+  },
+  {
+   "w": 721,
+   "page": "viewer",
+   "docW": 721,
+   "docH": 2250,
+   "explorer_top": 590,
+   "lane": 657,
+   "tiles_top": 1413,
+   "list_top": 1551,
+   "open": {
+    "mode": "inline",
+    "w": 659,
+    "lane": 657
+   }
+  },
+  {
+   "w": 768,
+   "page": "released",
+   "docW": 768,
+   "docH": 3938,
+   "explorer_top": 538,
+   "lane": 734,
+   "tiles_top": null,
+   "list_top": 1344,
+   "open": {
+    "mode": "panel",
+    "w": 384,
+    "lane": 350
+   }
+  },
+  {
+   "w": 768,
+   "page": "viewer",
+   "docW": 768,
+   "docH": 2229,
+   "explorer_top": 569,
+   "lane": 704,
+   "tiles_top": 1392,
+   "list_top": 1529,
+   "open": {
+    "mode": "inline",
+    "w": 706,
+    "lane": 704
+   }
+  },
+  {
+   "w": 899,
+   "page": "released",
+   "docW": 899,
+   "docH": 3769,
+   "explorer_top": 451,
+   "lane": 865,
+   "tiles_top": null,
+   "list_top": 1238,
+   "open": {
+    "mode": "panel",
+    "w": 420,
+    "lane": 445
+   }
+  },
+  {
+   "w": 899,
+   "page": "viewer",
+   "docW": 899,
+   "docH": 2153,
+   "explorer_top": 531,
+   "lane": 835,
+   "tiles_top": 1336,
+   "list_top": 1453,
+   "open": {
+    "mode": "inline",
+    "w": 837,
+    "lane": 835
+   }
+  },
+  {
+   "w": 900,
+   "page": "released",
+   "docW": 900,
+   "docH": 3769,
+   "explorer_top": 451,
+   "lane": 866,
+   "tiles_top": null,
+   "list_top": 1238,
+   "open": {
+    "mode": "panel",
+    "w": 420,
+    "lane": 446
+   }
+  },
+  {
+   "w": 900,
+   "page": "viewer",
+   "docW": 900,
+   "docH": 2155,
+   "explorer_top": 531,
+   "lane": 836,
+   "tiles_top": 1336,
+   "list_top": 1455,
+   "open": {
+    "mode": "inline",
+    "w": 838,
+    "lane": 836
+   }
+  },
+  {
+   "w": 1024,
+   "page": "released",
+   "docW": 1024,
+   "docH": 3698,
+   "explorer_top": 451,
+   "lane": 990,
+   "tiles_top": null,
+   "list_top": 1219,
+   "open": {
+    "mode": "panel",
+    "w": 420,
+    "lane": 570
+   }
+  },
+  {
+   "w": 1024,
+   "page": "viewer",
+   "docW": 1024,
+   "docH": 2059,
+   "explorer_top": 481,
+   "lane": 960,
+   "tiles_top": 1286,
+   "list_top": 1386,
+   "open": {
+    "mode": "inline",
+    "w": 962,
+    "lane": 960
+   }
+  },
+  {
+   "w": 1199,
+   "page": "released",
+   "docW": 1199,
+   "docH": 3666,
+   "explorer_top": 451,
+   "lane": 1165,
+   "tiles_top": null,
+   "list_top": 1219,
+   "open": {
+    "mode": "panel",
+    "w": 480,
+    "lane": 685
+   }
+  },
+  {
+   "w": 1199,
+   "page": "viewer",
+   "docW": 1199,
+   "docH": 2013,
+   "explorer_top": 481,
+   "lane": 1135,
+   "tiles_top": 1267,
+   "list_top": 1367,
+   "open": {
+    "mode": "inline",
+    "w": 1137,
+    "lane": 1135
+   }
+  },
+  {
+   "w": 1200,
+   "page": "released",
+   "docW": 1200,
+   "docH": 3666,
+   "explorer_top": 451,
+   "lane": 1166,
+   "tiles_top": null,
+   "list_top": 1219,
+   "open": {
+    "mode": "panel",
+    "w": 480,
+    "lane": 686
+   }
+  },
+  {
+   "w": 1200,
+   "page": "viewer",
+   "docW": 1200,
+   "docH": 2013,
+   "explorer_top": 481,
+   "lane": 1136,
+   "tiles_top": 1267,
+   "list_top": 1367,
+   "open": {
+    "mode": "panel",
+    "w": 480,
+    "lane": 656
+   }
+  },
+  {
+   "w": 1440,
+   "page": "released",
+   "docW": 1440,
+   "docH": 3626,
+   "explorer_top": 451,
+   "lane": 1366,
+   "tiles_top": null,
+   "list_top": 1201,
+   "open": {
+    "mode": "panel",
+    "w": 576,
+    "lane": 830
+   }
+  },
+  {
+   "w": 1440,
+   "page": "viewer",
+   "docW": 1440,
+   "docH": 1995,
+   "explorer_top": 481,
+   "lane": 1336,
+   "tiles_top": 1248,
+   "list_top": 1348,
+   "open": {
+    "mode": "panel",
+    "w": 576,
+    "lane": 800
+   }
+  }
+ ],
+ "toolbar": [
+  {
+   "fonts": "intended",
+   "w": 360,
+   "page": "released (?design=full)",
+   "rows": 3,
+   "toolbar_h": 181,
+   "explorer_top": 836,
+   "min_control": 44,
+   "overflow": false,
+   "fonts_loaded": true
+  },
+  {
+   "fonts": "intended",
+   "w": 360,
+   "page": "viewer",
+   "rows": 3,
+   "toolbar_h": 181,
+   "explorer_top": 892,
+   "min_control": 44,
+   "overflow": false,
+   "fonts_loaded": true
+  },
+  {
+   "fonts": "intended",
+   "w": 390,
+   "page": "released (?design=full)",
+   "rows": 3,
+   "toolbar_h": 181,
+   "explorer_top": 777,
+   "min_control": 44,
+   "overflow": false,
+   "fonts_loaded": true
+  },
+  {
+   "fonts": "intended",
+   "w": 390,
+   "page": "viewer",
+   "rows": 3,
+   "toolbar_h": 181,
+   "explorer_top": 806,
+   "min_control": 44,
+   "overflow": false,
+   "fonts_loaded": true
+  },
+  {
+   "fonts": "intended",
+   "w": 600,
+   "page": "released (?design=full)",
+   "rows": 2,
+   "toolbar_h": 115,
+   "explorer_top": 635,
+   "min_control": 44,
+   "overflow": false,
+   "fonts_loaded": true
+  },
+  {
+   "fonts": "intended",
+   "w": 600,
+   "page": "viewer",
+   "rows": 2,
+   "toolbar_h": 115,
+   "explorer_top": 664,
+   "min_control": 44,
+   "overflow": false,
+   "fonts_loaded": true
+  },
+  {
+   "fonts": "fallback",
+   "w": 360,
+   "page": "released (?design=full)",
+   "rows": 5,
+   "toolbar_h": 281,
+   "explorer_top": 936,
+   "min_control": 44,
+   "overflow": false,
+   "fonts_loaded": true
+  },
+  {
+   "fonts": "fallback",
+   "w": 360,
+   "page": "viewer",
+   "rows": 5,
+   "toolbar_h": 281,
+   "explorer_top": 992,
+   "min_control": 44,
+   "overflow": false,
+   "fonts_loaded": true
+  },
+  {
+   "fonts": "fallback",
+   "w": 390,
+   "page": "released (?design=full)",
+   "rows": 5,
+   "toolbar_h": 281,
+   "explorer_top": 877,
+   "min_control": 44,
+   "overflow": false,
+   "fonts_loaded": true
+  },
+  {
+   "fonts": "fallback",
+   "w": 390,
+   "page": "viewer",
+   "rows": 5,
+   "toolbar_h": 281,
+   "explorer_top": 906,
+   "min_control": 44,
+   "overflow": false,
+   "fonts_loaded": true
+  },
+  {
+   "fonts": "fallback",
+   "w": 600,
+   "page": "released (?design=full)",
+   "rows": 2,
+   "toolbar_h": 115,
+   "explorer_top": 635,
+   "min_control": 44,
+   "overflow": false,
+   "fonts_loaded": true
+  },
+  {
+   "fonts": "fallback",
+   "w": 600,
+   "page": "viewer",
+   "rows": 2,
+   "toolbar_h": 115,
+   "explorer_top": 664,
+   "min_control": 44,
+   "overflow": false,
+   "fonts_loaded": true
+  }
+ ],
+ "requests": {
+  "released": 7,
+  "viewer": 9
+ }
+}

@@ -1,0 +1,5 @@
+43aac27d94108ca874ed34e3f3937eca462bdefdc6476e92455740f508cc3015  ./delivery-cache.json
+22e83cd72605fc336727f73829e31aa85a9d187231f848fdaece11a9bc61c2c3  ./logs/delivery-cache.log
+fc26771cbcaa93d3e02b66a400d188cbebe513ff4e7213d141c06e0e761bcf92  ./private-material-scan.txt
+2048f9662fc825c5f83a8e71c74ae31c721b475db1255a6d049d86970d13cc53  ./verifier-local-run-and-controls.json
+28db4528ba8154fec647795448a7cf3ac25de6c1daaed54e8bf3741fe3dbd851  ./verifier_local_run.cjs

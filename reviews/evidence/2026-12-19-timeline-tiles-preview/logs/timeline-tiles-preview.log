@@ -1,0 +1,3 @@
+MEASUREMENTS {"requests":{"released_same_origin":4,"viewer_same_origin":6,"catalogue":1,"extra":["/timeline-tiles.css","/timeline-tiles.js"]},"k7_len_1440":[4,4],"k7_len_1024":[4,4],"k7_len_768":[4,4],"k7_len_390":[4,4]}
+TAGS H 86 passed 0 failed · R 151 passed 0 failed
+PASS  timeline-tiles-preview: 237 passed, 0 failed

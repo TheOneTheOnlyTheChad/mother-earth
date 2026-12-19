@@ -1,0 +1,6 @@
+Private-material scan, RC (staged records) vs main d0185dfa: ADDED LINES only (git diff), text files; zips excluded (GPT's filed evidence, unchanged)
+files: 137; added lines: 11836
+-- emails:
+-- phone-like:
+0
+-- private paths and secrets:

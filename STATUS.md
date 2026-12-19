@@ -4,6 +4,36 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 19 Dec 2026
 
+## 19 Dec, 16:48 SAST (clock reading) — **Timeline viewer RC prepared (ME-045), returned for GPT's exact-RC review; HOLD**
+- **GPT's rev 2 recheck (PASS for RC preparation at `b2ed7442`)** filed unchanged: `reviews/2026-12-19-timeline-tiles-preview-rev2-recheck-gpt.md` (sha256 `1935b20a…c62c`) and its evidence zip (`b036dee4…2f0c`; its SHA256SUMS-GPT 71/71 OK). `docs/BACKLOG.md` = GPT's latest master unchanged (59,542 B, `3e77afbd…bd41`; ME-010, SPEC-013/014/015 kept; ME-045 already at PASS for RC preparation).
+- Branch `timeline-tiles-rc` from `b2ed7442` (records only after it). Manifest 210 paths, added 2 (`timeline-tiles.js`, `.css`), changed 2 (`timeline.html`, `timeline.js`), removed 0: `670a11ea…9c11`; pinned verifier `9239ce6b…f711`. Clean-export `--check` equal; local verifier 210/210 with tamper controls.
+- Delivery checks (real HTTP cache, max-age=600): **67/0** across 18 scenarios, covering fresh, main-cached reload and navigation, `?design=full` (fresh and cached), a negative control, and mismatches (old module, missing host, SRI failures), which all fail closed to the released page. A cached rev 1 private-preview host (same keys) fails closed by SRI; no public visitor can have it. Record `docs/concepts/TIMELINE-TILES-RC.md`.
+- Carried failures and container-only limitations are listed in the record (§5). **Served:** nothing deployed; main `d0185dfa` unchanged. **HOLD** for GPT's exact-RC review, then Chad's own Approve line.
+
+## 19 Dec, 16:27 SAST (clock reading) — **Timeline viewer preview rev 2 (ME-045, GPT R1), returned for GPT's recheck; HOLD**
+- **GPT's preview review (REVISE, R1)** filed unchanged: `reviews/2026-12-19-timeline-tiles-preview-review-gpt.md` (sha256 `c108dd54…6fcb`) and its evidence zip (sha256 `4006bef3…527e`, its SHA256SUMS 98/98 OK). `docs/BACKLOG.md` = GPT's latest master (`b5e2bb4c…0645`, ME-010/SPEC-013 kept), then ME-045 only.
+- **R1 fixed:** `applyMode()` drops the cached inline mode when a throwing `place()` has retired the host (`timeline.js` BUILD 202612192100, +1,143 B vs main). New K11 `place()` faults (before/after its move; 1024, 1440→1024, 1024→800, 1024→1440, 1024→600) assert the final released mode, then Close/Back and Changed in; inline-throw control kept.
+- Tests: focused suite **317/0**; 15 breaks each fail named assertions (new `place-cached-inl`: 18); negative control on main H 0/117, R 199/0 (8 released end-state checks retagged [R]); released Timeline suites, host off/on: failures equal to rev 1 by name. Nav links 44 px high at all 12 widths. Record `docs/concepts/TIMELINE-TILES-PREVIEW.md` rev 2 §0; evidence `reviews/evidence/2026-12-19-timeline-tiles-preview-r2/`.
+- **Served:** nothing deployed; catalogue, hub, R2, settings, C1, Unified Workspace untouched. Fresh/old-cache delivery checks carried to RC. **HOLD** for GPT's recheck; no RC.
+
+## 19 Dec, 15:03 SAST (clock reading) — **Timeline viewer branch preview (ME-045), returned for GPT's review; HOLD**
+- **Chad (19 Dec):** accepted D1–D10 (D3(d), corrected D9, caps) and gave the go for the bounded `timeline-tiles-preview` branch, with three clarifications (verbatim in `docs/concepts/TIMELINE-TILES-PREVIEW.md` §1). GPT's rev 2 recheck (PASS for preview preparation) filed unchanged with its evidence zip (28/28 OK).
+- Built: `timeline-tiles.js` 11,514 B, `timeline-tiles.css` 3,007 B, `timeline.html` +1,009 B (SRI bootstrap; generated region regenerated for the build id only), `timeline.js` +998 B (`ME_TL` hooks, BUILD 202612191700), `style.css` +0. `build_timeline.py --check` passes with the unchanged R4 catalogue.
+- Tests: focused suite **237/0**; 14 breaks each fail a named assertion; negative control on main: 101 host assertions fail, 147 released pass; released Timeline suites equal to main with the host off; with it on only `timeline-ui`'s 6 panel-layout checks differ (D3(d) by design). D9(b) applied: measured compaction gave no gain; toolbar identical to the released page.
+- **Served:** nothing deployed; live 208-path pins unchanged; catalogue, hub, R2, settings, C1, Unified Workspace, `sun-isois-proto` untouched. **HOLD** for GPT's preview review.
+
+## 19 Dec, 12:44 SAST (clock reading) — **Timeline layout assessment rev 2 (docs only), for GPT's recheck; HOLD**
+- **GPT's rev 1 review (REVISE, docs only)** filed unchanged: `reviews/2026-12-19-timeline-layout-assessment-review-gpt.md` (sha256 `4b9f1eb3…c877`) and its evidence zip (sha256 `3c88460c…36d5`, its own SHA256SUMS 31/31 OK).
+- Rev 2 answers R1 (compact wrapping toolbar: released labels, order and 44 px targets, no promised row count or gain; mockups redrawn) and R2 (§3.7 ordering contract: lists never hidden by an open entry, `expose`/`sync` hooks, seven transitions across panel, inline and sheet, ordered host teardown), plus `#card-…`/`#change-…` fragments, "Year unstated", the scoped percentage rule and named negative controls. Rev 2 recommends D3(d) (GPT's preference). 14 mockups regenerated.
+- `docs/BACKLOG.md` synchronized from GPT's master (sha256 `8a4cf187…eb3`), then ME-045 updated for rev 2.
+- **Served:** none changed. Catalogue, hub, R2, settings, C1, Unified Workspace and `sun-isois-proto` untouched. **HOLD** for GPT's recheck and Chad's D1–D10 and preview go.
+
+## 19 Dec, 10:47 SAST (clock reading) — **Timeline layout assessment rev 1 (docs only), for GPT's review; HOLD**
+- **Chad (19 Dec):** Timeline is next — a docs-only assessment of the tiles and central viewer approach (full text in the assessment). Selected in the backlog as **ME-045**.
+- Branch `timeline-layout-assessment` from main `d0185dfa` (`git ls-remote` checked first): `docs/concepts/TIMELINE-LAYOUT-ASSESSMENT.md` rev 1; evidence and 13 annotated mockups in `reviews/evidence/2026-12-19-timeline-layout-assessment/`.
+- Recommendation: one viewer with the released axis section moved whole; four tiles in a strip under the axis; entries in the released panel ≥ 900 px, inline at 721–899, released sheet ≤ 720; small counted `timeline.js` hooks; `style.css` +0. Decisions D1–D10 for Chad after GPT.
+- **Served:** none changed (clean-export `--check` against the 208-path manifest); catalogue, hub, R2, settings untouched. C1, Unified Workspace, `sun-isois-proto` untouched. **HOLD** for GPT review and Chad's decision on a branch preview.
+
 ## 19 Dec, about 10:05 SAST (clock readings) — **Sun programme closed out (S15)**; then backlog adoption; HOLD
 - **Chad (19 Dec), verbatim:** in `reviews/2026-12-19-sun-programme-closeout.md` §0 (WP4 explicitly deferred; Safari/iPhone/VoiceOver untested).
 - **Sun globe pausing released 09:23:54 SAST** (merge `4f4f797d`, RC `7e4e36ea`, Chad's Approve line); Pages 09:25:10; Claude's pinned verifier 208/208 09:25:27–09:26:30; GPT's 208-path audit 09:44–09:47.

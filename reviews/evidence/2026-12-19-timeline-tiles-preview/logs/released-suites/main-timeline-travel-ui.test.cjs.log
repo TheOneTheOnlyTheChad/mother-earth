@@ -1,0 +1,2 @@
+FAIL K 390 with WCAG text spacing: no page overflow, no clipped control or band label {"sw":399,"iw":391,"bandClip":0,"clipped":0}
+timeline-travel-ui: 208 pass, 1 fail

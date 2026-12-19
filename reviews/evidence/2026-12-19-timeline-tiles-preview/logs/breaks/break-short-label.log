@@ -1,0 +1,27 @@
+FAIL  [R] K15 360: toolbar labels equal the released page
+      got: ["◀ Older","Newer ▶","＋ Zoom in","− Zoom out","Whole Earth","Complex life","Last 400k","Reset view","List"]
+FAIL  [R] K15 390: toolbar labels equal the released page
+      got: ["◀ Older","Newer ▶","＋ Zoom in","− Zoom out","Whole Earth","Complex life","Last 400k","Reset view","List"]
+FAIL  [R] K15 600: toolbar labels equal the released page
+      got: ["◀ Older","Newer ▶","＋ Zoom in","− Zoom out","Whole Earth","Complex life","Last 400k","Reset view","List"]
+FAIL  [R] K15 720: toolbar labels equal the released page
+      got: ["◀ Older","Newer ▶","＋ Zoom in","− Zoom out","Whole Earth","Complex life","Last 400k","Reset view","List"]
+FAIL  [R] K15 721: toolbar labels equal the released page
+      got: ["◀ Older","Newer ▶","＋ Zoom in","− Zoom out","Whole Earth","Complex life","Last 400k","Reset view","List"]
+FAIL  [R] K15 768: toolbar labels equal the released page
+      got: ["◀ Older","Newer ▶","＋ Zoom in","− Zoom out","Whole Earth","Complex life","Last 400k","Reset view","List"]
+FAIL  [R] K15 899: toolbar labels equal the released page
+      got: ["◀ Older","Newer ▶","＋ Zoom in","− Zoom out","Whole Earth","Complex life","Last 400k","Reset view","List"]
+FAIL  [R] K15 900: toolbar labels equal the released page
+      got: ["◀ Older","Newer ▶","＋ Zoom in","− Zoom out","Whole Earth","Complex life","Last 400k","Reset view","List"]
+FAIL  [R] K15 1024: toolbar labels equal the released page
+      got: ["◀ Older","Newer ▶","＋ Zoom in","− Zoom out","Whole Earth","Complex life","Last 400k","Reset view","List"]
+FAIL  [R] K15 1199: toolbar labels equal the released page
+      got: ["◀ Older","Newer ▶","＋ Zoom in","− Zoom out","Whole Earth","Complex life","Last 400k","Reset view","List"]
+FAIL  [R] K15 1200: toolbar labels equal the released page
+      got: ["◀ Older","Newer ▶","＋ Zoom in","− Zoom out","Whole Earth","Complex life","Last 400k","Reset view","List"]
+FAIL  [R] K15 1440: toolbar labels equal the released page
+      got: ["◀ Older","Newer ▶","＋ Zoom in","− Zoom out","Whole Earth","Complex life","Last 400k","Reset view","List"]
+MEASUREMENTS {"requests":{"released_same_origin":4,"viewer_same_origin":6,"catalogue":1,"extra":["/timeline-tiles.css","/timeline-tiles.js"]},"k7_len_1440":[4,4],"k7_len_1024":[4,4],"k7_len_768":[4,4],"k7_len_390":[4,4]}
+TAGS H 86 passed 0 failed · R 139 passed 12 failed
+FAIL  timeline-tiles-preview [BREAK=short-label]: 225 passed, 12 failed
