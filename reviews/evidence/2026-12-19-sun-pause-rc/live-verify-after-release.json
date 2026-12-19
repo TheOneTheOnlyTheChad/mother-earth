@@ -1,0 +1,8 @@
+{
+  "release_merge": "4f4f797d9ca37bd4b0cb9897055a1a28b97dab78",
+  "pages_build": "pages build and deployment on 4f4f797d: completed success (gh run list, 07:25 UTC)",
+  "verifier": {"path": "reviews/evidence/2026-12-19-sun-pause-rc-live-verify.js", "fetched_from_site_sha256": "b1f62851abc27118987b38f4d113a21982f312be9b2a699182b12a5b7315fd4a", "bytes": 25853, "pinned": true, "run": "unchanged, browser pane, on https://theonetheonlythechad.github.io/mother-earth/sources.html"},
+  "report": {"candidate": "ef83ebe40aefbf1b6bbcb611c72cdce98e1a5b03", "manifest_ok": true, "checked": 208, "ok": 208, "bad": [], "started_sast": "2026/12/19, 09:25:27 SAST", "ended_sast": "2026/12/19, 09:26:30 SAST",
+    "sun": [{"path": "sun.html", "status": 200, "bytes": 17531, "sha256": "7b69a46a883df9ce22c644f831861eb25c40a43f75a21cf40145ac0c24f91f7c", "ok": true}, {"path": "sunglobe.js", "status": 200, "bytes": 33594, "sha256": "8a352400147287378a79cce8d43e1347e306a9e2fd75370795cf493ce6ea2066", "ok": true}]},
+  "page_look": "sun.html in the browser pane after 8 s: sunglobe.js?v=202612191300 loaded; #sg-globe ready; one canvas 1116x1116, visible; no 'unavailable' text. Not a device smoke (WP4)."
+}

@@ -1,6 +1,6 @@
 # Sun pause — release candidate record
 
-19 Dec 2026. Sun completion WP3 (Chad's E2, E8). Branch `sun-pause-rc`, cut from `sun-pause-preview` at `ef83ebe40aefbf1b6bbcb611c72cdce98e1a5b03`, which GPT's rev 3 recheck passed for RC preparation (`reviews/2026-12-19-sun-pause-preview-r3-recheck-gpt.md`, filed unchanged with its evidence zip). Records only on this branch after that commit: served bytes are those of `ef83ebe4`. Not approved for production; nothing merged or deployed.
+19 Dec 2026. Sun completion WP3 (Chad's E2, E8). Branch `sun-pause-rc`, cut from `sun-pause-preview` at `ef83ebe40aefbf1b6bbcb611c72cdce98e1a5b03`, which GPT's rev 3 recheck passed for RC preparation (`reviews/2026-12-19-sun-pause-preview-r3-recheck-gpt.md`, filed unchanged with its evidence zip). Records only on this branch after that commit: served bytes are those of `ef83ebe4`. **Released 19 Dec 2026** on Chad's line: "Approve: merge sun-pause-rc 7e4e36ea991ad14067b0c7af1b51700b1016bad5 into main for the Sun globe pausing release, including its reviewed records and harness repair. No hub deployment." Merge `4f4f797d9ca37bd4b0cb9897055a1a28b97dab78` (tree equal to `7e4e36ea`); hub untouched (0.6.26).
 
 ## 1. What changes on the site
 
@@ -57,10 +57,13 @@ After an approved release, run `reviews/evidence/2026-12-19-sun-pause-rc-live-ve
 
 On a branch, `git revert -m 1 <release merge commit>`, released only on Chad's Approve line; the Sun viewer pins `6800446f…bfff0c` / `76c58a2d…cb86` then apply, 208/208. The pause is additive to `sunglobe.js`, so a revert returns the released Sun viewer unchanged.
 
-## 7. Still open
+## 7. Release
 
-- GPT's independent review of this RC (exact head and pins in the reply).
-- Chad's own `Approve: …` line naming the exact candidate commit. GPT's suggested lines are not approval.
+Pages build on `4f4f797d` succeeded (07:25 UTC). The pinned verifier, fetched from the site (sha256 matched) and run unchanged in the browser pane, 09:25:27–09:26:30 SAST: 208/208, `manifest_ok` true, nothing bad (`reviews/evidence/2026-12-19-sun-pause-rc/live-verify-after-release.json`). `sun.html` loads `sunglobe.js?v=202612191300`; globe ready and shown. Rollback per §6 with merge `4f4f797d`.
+
+## 8. Still open
+
+- GPT's post-release review. His RC review was not returned before Chad's Approve line.
 - WP4 device smoke after the final candidate, when Chad is available (E6).
 - S15 Sun close-out (E7), then the records-only backlog consolidation.
 - Carried, accepted: the no-IO late-start sizing delay (pre-existing on main); the `no-draw-wait` break not caught by the suite (draw guard kept).
