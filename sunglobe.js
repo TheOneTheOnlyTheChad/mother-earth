@@ -220,21 +220,25 @@
   setInterval(tick, TICK_MS);
   for (const ev of ['visibilitychange', 'pageshow', 'focus']) addEventListener(ev, () => { if (document.visibilityState !== 'hidden') tick(); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'hidden') tick(); });
-  // ---------- idle pausing (SUN-COMPLETION-ASSESSMENT §2.2): draw only while the globe can be seen (no IntersectionObserver, or before
-  // its first answer: document visibility only). Paused, the canvas is hidden: a reveal can't show an old (maybe expired)
-  // picture. On return: freshness (tick), size, drawing; the canvas is shown once it fills its box (at most 30 frames on).
-  let inView = true, paused = false;
+  // ---------- idle pausing (SUN-COMPLETION-ASSESSMENT §2.2): draw only while seen (no IntersectionObserver: page visibility only).
+  // Paused, the canvas is hidden (no old or expired frame on reveal). Return: tick, size, draw; show after a frame at the box's size.
+  const IO = 'IntersectionObserver' in window;
+  let inView = 1, paused = 0, gen = 0;
   function gate() {
     if (!globe || dead) return;
-    const cv = globe.renderer().domElement, W = el.clientWidth;
-    if (document.hidden || !inView || !W || !el.clientHeight) {
-      if (!paused) { globe.pauseAnimation(); cv.style.visibility = 'hidden'; paused = true; } return; }
+    const r = globe.renderer(), cv = r.domElement, W = el.clientWidth, H = el.clientHeight;
+    if (document.hidden || IO && !(inView && W && H)) { if (!paused) { globe.pauseAnimation(); cv.style.visibility = 'hidden'; paused = 1; gen++; } return; }
     if (!paused) return;
     tick(); if (dead) return;
-    globe.width(W).height(el.clientHeight); paused = false; globe.resumeAnimation();
-    let n = 0; const un = () => { if (!paused) cv.clientWidth === W || ++n > 30 ? cv.style.visibility = '' : requestAnimationFrame(un); }; un();
+    const g = ++gen, fit = () => el.clientWidth && globe.width(el.clientWidth).height(el.clientHeight); let n = 0, f = -1;
+    fit(); paused = 0; globe.resumeAnimation();
+    const un = () => { if (g - gen || paused || dead) return; const k = r.info.render.frame;
+      if (cv.clientWidth == el.clientWidth && cv.clientHeight == el.clientHeight) { if (f < 0) f = k; else if (k > f) return cv.style.visibility = ''; }
+      else if (f = -1, ++n > 80) return fail('The globe could not be sized.'); else if (n % 20 < 1) fit();
+      requestAnimationFrame(un); };
+    un();
   }
-  if ('IntersectionObserver' in window) new IntersectionObserver(es => { inView = es.pop().isIntersecting; gate(); }).observe(el);
+  if (IO) new IntersectionObserver(es => { inView = es.pop().isIntersecting; gate(); }).observe(el);
   document.addEventListener('visibilitychange', gate);
 
   // ---------- controls: every button moves the view at once
