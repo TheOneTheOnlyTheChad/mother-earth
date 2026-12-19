@@ -11,6 +11,7 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 - **S12 delivered; S13 deferred (ME-014); S15 closed;** B blocked (ME-003); qualifications and S14b history kept. Checklist rev 6.
 - **Branches:** `sun-pause-preview`, `sun-pause-rc` retired about 10:00 SAST (ancestors, 0 outside); 19 remain; `sun-completion-assessment` kept for Chad.
 - **Backlog adopted:** GPT's master (53 items, `f9e64814…0bf3`) filed unchanged as `docs/BACKLOG.md` (`96ca056d`), then ME-001 reconciled to closed; `docs/RESEARCH-BACKLOG.md` and `docs/BACKLOG-VIEW-2026-11-08.md` archived intact to `docs/archive/backlog-2026-12-19/` with redirects; START-HERE §6, PROJECT-INDEX point to it. **HOLD before the next tab.**
+- **Handover:** `reviews/2026-12-19-handover-sun-programme-closeout.md` (Project `claude/HANDOVER-CURRENT.md`); HANDOVER.md pointer and START-HERE §0 updated. Mac `_review/`: this thread's six packets tidied (15 Git-identical deleted, 37 retained in `_retained-2026-12-19-sun-pause/`).
 
 # 18 Dec 2026
 
