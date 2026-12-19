@@ -1,6 +1,9 @@
 # Sun globe idle pausing: WP1 records, WP2 harness repair, WP3 branch preview
 
-**Rev 2, 19 Dec 2026 · Claude · for GPT's focused recheck** (rev 1 at `0af7a8974bc0612b5f883941a30ab5634ef939e6` was reviewed REVISE R1–R3; §R answers it; §3 is kept as the rev 1 record where it is not superseded). Branch `sun-pause-preview` (from the assessment head `712ef375`, which is from main `e3fc3b51eb01afef7a30ce0c4306764253b9d447`).
+**Rev 3, 19 Dec 2026 · Claude · for GPT's focused recheck.**
+- Rev 1 (`0af7a8974bc0612b5f883941a30ab5634ef939e6`): REVISE R1–R3, answered in §R.
+- Rev 2 (`75dcbeb1172494adbf91be45b41d3bb3191ee7d6`): REVISE one failure path, answered in §R3; Chad's decisions are recorded there.
+- §3 is kept as the rev 1 record where it is not superseded. Branch `sun-pause-preview` (from the assessment head `712ef375`, which is from main `e3fc3b51eb01afef7a30ce0c4306764253b9d447`).
 - **Not merged or deployed.** Main and the live site are unchanged, and the 208-path pins (`6800446f…bfff0c` / `76c58a2d…cb86`) stay in force.
 - **Unchanged:** `sun-isois-proto`, Moon pages and modules, C1 and Unified Workspace. No acquisition or provider contact.
 - **Authority:** Chad's 19 Dec message, recorded verbatim in `docs/concepts/SUN-COMPLETION-ASSESSMENT.md` §8, with his E1–E8 and GPT's rev 2 recheck PASS (filed unchanged).
@@ -14,9 +17,49 @@
 | WP3 page and suite | `83438314273b1cc80e527675557827e69ea1ebf1` | `sunglobe.js`, `sun.html` (cache key), `phase1/sun-pause-preview.test.cjs` |
 | Rev 1 record and evidence | `0af7a8974bc0612b5f883941a30ab5634ef939e6` | this file (rev 1), `phase1/sun-pause-cache.cjs`, `reviews/evidence/2026-12-19-sun-pause-preview/` |
 | Rev 2 code and suite | `f92337e85d354a1a5eec0ed8ea23f53549095223` | GPT's review filed unchanged; `sunglobe.js` gate rev 2; `phase1/sun-pause-preview.test.cjs` rev 2 |
-| Rev 2 record and evidence | the branch head reported with it | this file (rev 2), S14b checklist row, `reviews/evidence/2026-12-19-sun-pause-preview-r2/` |
+| Rev 2 record and evidence | `75dcbeb1172494adbf91be45b41d3bb3191ee7d6` | this file (rev 2), S14b checklist row, `reviews/evidence/2026-12-19-sun-pause-preview-r2/` |
+| Rev 3 code and suite | `e170ce60eebac186975384c8d1e54174afe7b55a` | GPT's rev 2 recheck filed unchanged; failure shutdown; suite rev 3 |
+| Rev 3 record and evidence | the branch head reported with it | this file (rev 3), `reviews/evidence/2026-12-19-sun-pause-preview-r3/` |
 
 Times are SAST. Runs are headless desktop Chromium with SwiftShader (Playwright 1243 build), 1440 × 900 unless stated, with pinned hub fixtures.
+
+## R3. Rev 3: GPT's rev 2 recheck (one failure path) and Chad's decisions
+
+- **GPT's rev 2 recheck:** REVISE one failure path before RC; R1–R3 otherwise supported. Filed unchanged: `reviews/2026-12-19-sun-pause-preview-r2-recheck-gpt.md` (sha256 `26fc97e1…9200`) and evidence `reviews/evidence/2026-12-19-sun-pause-preview-r2-recheck-gpt/SUN-PAUSE-PREVIEW-R2-RECHECK-EVIDENCE-2026-12-19.zip` (sha256 `65bd669c…`). All 36 entries of its `SHA256-MANIFEST.json` check.
+- **Chad (19 Dec), verbatim:** "i accept the +1,450 B allowance, ≤250 ms late-start unhide exception, retaining the draw guard, and carrying the pre-existing no-IO sizing defect without separate work. GPT rechecked exact head `75dcbeb1172494adbf91be45b41d3bb3191ee7d6`: REVISE one failure path before RC. Read and file his recheck/evidence unchanged. Stop rendering when sizing retries fail, and add a focused check proving the renderer stays stopped after failure and subsequent events. Preserve R1–R3 and report any further byte departure. Return the revised head; no production approval yet. Backlog consolidation still waits for Sun close-out."
+- **Decisions now recorded:**
+  - `sunglobe.js` allowance **+1,450 B (≤ 33,595 B)** for this change; all other allowances unchanged.
+  - Late-start first-reveal canvas unhide **≤ 250 ms** (bounded headless desktop evidence, not a paint/composite guarantee). Ordinary unhide ≤ 100 ms and actual first draw ≤ 100 ms are kept.
+  - The draw-after-match guard is **kept**; its browser mutation (`no-draw-wait`) is still not caught and stays a disclosed gap.
+  - The pre-existing no-IntersectionObserver late-start sizing defect is **carried as a known limitation**, with no separate work.
+
+### R3.1 The correction
+- **Before:** the exhausted-size exit called `fail()`, which sets `dead` and hides the globe but didn't stop the renderer. With `dead` set, the gate (the only thing that pauses or resumes) returns early, so a hidden failed globe kept drawing.
+- **Now:** the exit is `return globe.pauseAnimation(), fail('The globe could not be sized.')`. It stops first, then fails closed.
+- **Nothing can restart it afterwards.** `resumeAnimation()` is called only from the gate, and the gate returns for a `dead` globe. Controls, mode radios, `SunGlobe.resize()` and the window resize handler only set the view or size; none starts drawing.
+- **Bytes:** `sunglobe.js` **33,594 B, +1,449 B** against the accepted +1,450 B. The added 24 B were offset by `n % 20 || fit()` and two shorter comment phrases (meaning kept). `sun.html` and the other files are unchanged. **No further byte departure.**
+
+### R3.2 Focused evidence (rev 3, `reviews/evidence/2026-12-19-sun-pause-preview-r3/`)
+| Check | Result |
+|---|---|
+| Focused suite rev 3 (`logs/sun-pause-preview.log`) | **46 passed, 0 failed** (44 + 2 new) |
+| New: after the exhausted-size failure, settled 2 s | **0 frames** |
+| New: after page hidden/visible, tile choices (Parker, Reference, Recent, Reference), controls (west, zoom in, near), both mode radios, scroll into view, `SunGlobe.resize()`, and a window resize 1440→1300→1440 | **0 frames in 2 s**; still "Sun globe unavailable"; canvas never shown |
+| Failure itself | "The globe could not be sized. The spacecraft drawing does not need it.", 81 frames / 1320 ms after the latest reveal; 0 shows |
+| Timing, this run | viewer draw 19.7 / visible 34.4 ms; scroll 13.5 / 27.4 ms; late start 81.5 / 146.5 ms (≤ 100 / ≤ 100, and ≤ 100 / ≤ 250 accepted) |
+| No-IntersectionObserver late start (carried limitation) | sized in 5.17 s, as released |
+| **BREAK `no-fail-stop`** (the shutdown removed) | **fails 44/2**: the hidden failed globe draws 120 frames in 2 s |
+| BREAK `show-on-limit` (string updated to the new line) | fails 43/3 |
+| BREAK `no-generation` | fails 45/1 |
+| Cache check (`sun-pause-cache.cjs`, rev 3 trees) | **17/0** |
+
+
+**Reused, not rerun (attributed to rev 2, Claude).** The rev 3 code change is limited to the exhausted-size exit line and two comment phrases, so these are reused:
+- the other seven break results;
+- `sun-tiles-preview` 173/0, `wispr-still-ui` 22/0, `skycraft-ui` 88/0;
+- full-page `sun-globe` 103/0, `sun-reference-ui` 120/0, `parker-data-ui` 52/0.
+
+They were run on `f92337e8`. They are not presented as fresh.
 
 ## R. Rev 2: GPT's review R1–R3 answered
 
