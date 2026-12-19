@@ -207,7 +207,7 @@
       const c = globe.controls(); c.autoRotate = false; c.enablePan = false; c.enableZoom = true; c.minDistance = 100 * (1 + ALT_MIN); c.maxDistance = 100 * (1 + ALT());
       globe.pointOfView(home(), 0);
       c.addEventListener('change', show);
-      el.dataset.ready = '1'; tick();
+      el.dataset.ready = '1'; tick(); gate();
     } catch (e) { globe = null; fail('The globe could not start on this device.'); }
   }
   if (!webgl()) { fail('This browser or device has no WebGL, which the globe needs.'); return; }
@@ -220,6 +220,22 @@
   setInterval(tick, TICK_MS);
   for (const ev of ['visibilitychange', 'pageshow', 'focus']) addEventListener(ev, () => { if (document.visibilityState !== 'hidden') tick(); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState !== 'hidden') tick(); });
+  // ---------- idle pausing (SUN-COMPLETION-ASSESSMENT §2.2): draw only while the globe can be seen (no IntersectionObserver, or before
+  // its first answer: document visibility only). Paused, the canvas is hidden: a reveal can't show an old (maybe expired)
+  // picture. On return: freshness (tick), size, drawing; the canvas is shown once it fills its box (at most 30 frames on).
+  let inView = true, paused = false;
+  function gate() {
+    if (!globe || dead) return;
+    const cv = globe.renderer().domElement, W = el.clientWidth;
+    if (document.hidden || !inView || !W || !el.clientHeight) {
+      if (!paused) { globe.pauseAnimation(); cv.style.visibility = 'hidden'; paused = true; } return; }
+    if (!paused) return;
+    tick(); if (dead) return;
+    globe.width(W).height(el.clientHeight); paused = false; globe.resumeAnimation();
+    let n = 0; const un = () => { if (!paused) cv.clientWidth === W || ++n > 30 ? cv.style.visibility = '' : requestAnimationFrame(un); }; un();
+  }
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { inView = es.pop().isIntersecting; gate(); }).observe(el);
+  document.addEventListener('visibilitychange', gate);
 
   // ---------- controls: every button moves the view at once
   const set = (lat, lng, a) => { if (!globe) return; globe.pointOfView({ lat: Math.max(-85, Math.min(85, lat)), lng: norm(lng), altitude: Math.max(ALT_MIN, Math.min(ALT(), a)) }, 0); show(); };
