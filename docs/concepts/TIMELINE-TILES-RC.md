@@ -1,6 +1,6 @@
 # Timeline tiles and one central viewer: release candidate record
 
-19 Dec 2026 · Claude. Backlog **ME-045** (Chad's D1–D10, caps unchanged). The RC branch is `timeline-tiles-rc`, cut from `timeline-tiles-preview` at `b2ed7442b2ef8707aeee91b342a06dcad0bb3816`. GPT's rev 2 recheck passed that commit for RC preparation (`reviews/2026-12-19-timeline-tiles-preview-rev2-recheck-gpt.md`, filed unchanged with its evidence zip). After that commit this branch carries **records only**: the served bytes are those of `b2ed7442`. **Released 19 Dec 2026** on Chad's Approve line naming this RC head (§9). GPT's bounded post-release review is pending; ME-045 is not closed.
+19 Dec 2026 · Claude. Backlog **ME-045** (Chad's D1–D10, caps unchanged). The RC branch is `timeline-tiles-rc`, cut from `timeline-tiles-preview` at `b2ed7442b2ef8707aeee91b342a06dcad0bb3816`. GPT's rev 2 recheck passed that commit for RC preparation (`reviews/2026-12-19-timeline-tiles-preview-rev2-recheck-gpt.md`, filed unchanged with its evidence zip). After that commit this branch carries **records only**: the served bytes are those of `b2ed7442`. **Released 19 Dec 2026** on Chad's Approve line naming this RC head (§9); GPT post-release PASS; **closed 19 Dec** (§10).
 
 ## 0. Authority
 **Chad (19 Dec), verbatim:**
@@ -158,4 +158,11 @@ Evidence: `reviews/evidence/2026-12-19-timeline-tiles-rc/live-verify-after-relea
 
 **Rollback:** see §7, with merge commit `e18856ac`.
 
-**Next:** GPT's bounded post-release review of this evidence, then close-out. No next task is selected.
+**Next (at release):** GPT's bounded post-release review of this evidence, then close-out. No next task is selected.
+
+## 10. Close-out (19 Dec 2026)
+GPT's bounded post-release review is **PASS**, with no rollback recommended. It was filed unchanged: `reviews/2026-12-19-timeline-tiles-post-release-review-gpt.md` (`686028b7…0bd4`) and its zip (`ff3b72e5…9263`, 28/28 OK). The review found:
+- a fresh independent live HTTP audit, 210/210 (18:21:59–18:26:32 SAST);
+- a bounded desktop Chrome functional smoke.
+
+ME-045 is closed. Device smoke stays deferred and untested under ME-014, and the limitations in §5 and the Actions-head discrepancy in §9 stand. The three Timeline branches were retired after recovery checks (ancestors of main, 0 commits outside). Close-out record: `reviews/2026-12-19-timeline-tiles-closeout.md`. HOLD, no next task selected.

@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 19 Dec 2026
 
+## 19 Dec, 18:57 SAST (clock reading) — **Timeline viewer closed out (ME-045)**; records only; HOLD, no next task selected
+- **GPT's post-release review (PASS; no rollback)** filed unchanged: `reviews/2026-12-19-timeline-tiles-post-release-review-gpt.md` (`686028b7…0bd4`) and zip (`ff3b72e5…9263`, 28/28 OK). It covers a fresh live HTTP audit (210/210, 18:21:59–18:26:32) and a bounded desktop Chrome smoke.
+- `docs/BACKLOG.md` = GPT's latest master (59,824 B, `7629fb4a…f71e`; Timeline device deferral in ME-014; SPEC-010–015, ME-020 kept), then ME-045 → **Closed** and the current-work line → none / HOLD.
+- Pointers: START-HERE §2 (main, last release, pins in force `670a11ea…`/`9239ce6b…`, rollback via `e18856ac`, O20), PROJECT-INDEX, RC record §10. Limitations and the Actions-head discrepancy (run 50504955266) kept.
+- **Branches:** `timeline-layout-assessment`, `timeline-tiles-preview`, `timeline-tiles-rc` re-proven ancestors of main `13bb9bc4` with 0 commits outside, then deleted in the GitHub branches page (push delete refused 403); 19 branches remain. Close-out `reviews/2026-12-19-timeline-tiles-closeout.md`.
+
 ## 19 Dec, 17:28 SAST (clock reading) — **Timeline viewer released (ME-045)**; live verifier 210/210; awaiting GPT's post-release review
 - **Chad (19 Dec):** Approve line for `timeline-tiles-rc` at `e486786b…` (verbatim in `docs/concepts/TIMELINE-TILES-RC.md` §9). He **explicitly deferred Timeline's device smoke**: Safari, real-phone touch/rotation, VoiceOver/screen reader, physical wheel and true browser zoom are recorded as untested (a Timeline-specific decision). He selected no next task.
 - **GPT's exact-RC review (PASS)** filed unchanged (`250c68e6…d1b5`; zip `632dc149…55c5`, 29/29 OK). `docs/BACKLOG.md` = GPT's latest master (59,614 B, `e227b988…805a`), then ME-045 updated to Released.
