@@ -29,7 +29,7 @@ const CSS = `
 .dim{color:#8b93a1}.small{font-size:12px}
 .viewer{border:1px solid #4a5160;background:#10141c;padding:10px 12px}
 .st{font:600 10px/1 "DejaVu Sans",sans-serif;color:#8b93a1;letter-spacing:.08em;text-transform:uppercase;margin:0 0 4px}
-.tbar{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0 4px}.tbar i{font:600 11px/1 sans-serif;font-style:normal;border:1px solid #39404d;padding:9px 9px;min-height:34px;display:inline-flex;align-items:center}
+.tbar{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px;align-items:center}.tbar i{font:600 13px/1 "DejaVu Sans Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;font-style:normal;border:1px solid #39404d;padding:6px 12px;min-height:44px;min-width:44px;display:inline-flex;align-items:center;white-space:nowrap}.ph .tbar i{font-size:12px;padding:6px 9px}.ph .tbar.cmp{gap:4px}.tbar .plans{font:12px/1.4 "DejaVu Sans Mono",monospace;color:#8b93a1;flex-basis:100%}
 .tbar i.on{border-color:#ffb347;box-shadow:inset 0 -2px #ffb347}.tbar i.off{color:#5c6370}
 .ov{height:8px;background:#232936;position:relative;margin:6px 0 2px}.ov:after{content:"";position:absolute;right:0;top:0;bottom:0;width:12%;background:#8a6a2a}
 .win{margin:6px 0}
@@ -78,16 +78,14 @@ const CSS = `
 const BANDS = [['Ep', '#7fa056', 1], ['Ordovician', '#009270', 1], ['S', '#b3e1b6', .5], ['Devonian', '#cb8c37', 1.2], ['Carboniferous', '#67a599', 1.3], ['Permian', '#f04028', .9], ['Triassic', '#812b92', 1], ['Jurassic', '#34b2c9', 1.1], ['Cretaceous', '#7fc64e', 1.6], ['Paleogene', '#fd9a52', .9], ['N', '#ffe619', .4]];
 const MARKS = [['End-Ordovician', 82.4], ['Frasnian–Famennian', 69.1], ['End-Permian', 46.7], ['End-Triassic', 37.4], ['End-Cretaceous', 12.3, 1]];
 const header = (w) => `<div class="hdr"><span class="brand">${w < 600 ? 'MOTHER EARTH' : '◐ MOTHER EARTH'}</span>${w >= 900 ? `<span class="tabs"><i>EARTH NOW</i><i class="on">TIMELINE</i><i>MOON</i><i>SUN</i><i>TIDES</i><i>ANIMALS</i><i>SIGNALS</i></span>` : '<span style="margin-left:auto" class="dim">08:35:22 UTC</span>'}<span class="menu">MENU</span></div>`;
-const toolbar = (compact) => compact
-  ? `<div class="tbar"><i>◀ Older</i><i class="off">Newer ▶</i><i>＋ Zoom in</i><i>− Zoom out</i></div><div class="tbar" style="margin-top:0"><i>Whole Earth</i><i class="on">Complex life</i><i>Last 400,000 yrs</i><i>Reset</i><i>List</i></div>`
-  : `<div class="tbar"><i>◀ Older</i><i class="off">Newer ▶</i><i>＋ Zoom in</i><i>− Zoom out</i><i>Whole Earth</i><i class="on">Complex life</i><i>Last 400,000 years</i><i>Reset view</i><i>List</i></div>`;
+const toolbar = (compact) => `<div class="tbar${compact ? ' cmp' : ''}"><i>◀ Older</i><i class="off">Newer ▶</i><i>＋ Zoom in</i><i>− Zoom out</i><i>Whole Earth</i><i class="on">Complex life</i><i>Last 400,000 years</i><i>Reset view</i><i>List</i><span class="plans">Not on the timeline yet: Human history (no dated entries on the axis yet)</span></div>`;
 function axis(w, o = {}) {
   const narrow = w < 700;
   const bands = BANDS.map(([n, c, f]) => `<i style="--c:${c};flex:${f}">${narrow && n.length > 3 ? n[0] : n}</i>`).join('');
   const marks = MARKS.map(([n, x, sel], i) => `<span class="mk${i === 4 ? ' f' : ''}${o.sel && sel ? ' sel' : ''}" style="left:${100 - x}%"></span><span class="ml" style="left:${100 - x}%;top:${i % 2 ? 58 : 42}px">${narrow ? n.split(/[ –]/)[0].replace('End-', 'E-') : n}</span>`).join('');
   return `<p class="small"><span class="dim">Revision tl-2026-11-R4, released 25 Nov 2026 ·</span> <span class="lk">What changed</span></p>
 <p class="small dim" style="margin:2px 0">This release shows the conventional Big Five mass extinctions, placed on the ICS chart, and 4 dated finds of humans and human relatives reviewed for this page. Other finds are not yet reviewed, or their full text is not yet verified. Empty stretches are not periods where nothing happened.</p>
-${toolbar(o.compact)}<p class="small dim" style="margin:2px 0">Not on the timeline yet: Human history (no dated entries on the axis yet)</p>
+${toolbar(o.compact)}
 <div class="ov"></div><div class="small dim" style="display:flex;justify-content:space-between"><span>Overview 4567 Ma</span><span>today</span></div>
 <p class="win">Showing 538.8 to 0 Ma (million years ago). Span 538.8 million years. Older on the left.</p>
 <div class="xpl"><div class="bands">${bands}</div>
@@ -104,7 +102,7 @@ ${toolbar(o.compact)}<p class="small dim" style="margin:2px 0">Not on the timeli
 const TILES = [
   ['Mass extinctions', '5 entries · the conventional Big Five on the ICS chart', 'dated', 'Dated'],
   ['Humans and human relatives', '4 dated finds · one row each', 'finds', 'Dated finds'],
-  ['Dates without a year', '1 account · year unstated', 'shelf', 'Undated'],
+  ['Dates without a year', '1 account · year unstated', 'shelf', 'Year unstated'],
   ['What changed', '4 revisions · latest tl-2026-11-R4, released 25 Nov 2026', 'changes', 'Records']];
 const tiles = (sel, cols, opened) => `<div class="tiles" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${TILES.map(([n, r, id, g], i) => `<div class="tile"${i === sel ? ' aria-current="true"' : ''}><div class="tn">${n}</div><div class="tr">${r}</div><span class="g">${opened && i === sel ? 'entry open' : g}</span></div>`).join('')}</div>`;
 const ECARDS = [['End-Ordovician mass extinction', 'Approximate extinction interval: ~445–443 Ma'], ['Frasnian–Famennian extinction (Late Devonian)', 'Boundary age: no older than 372.4 Ma'], ['End-Permian mass extinction', 'Estimated extinction onset: 251.941 ± 0.037 Ma (uncertainty as stated by the source)'], ['End-Triassic mass extinction', 'Approximate age of the extinction level in the rock record: ~201.5 Ma (approximate, as stated)'], ['End-Cretaceous mass extinction', 'Impact age: 66.02 Ma (uncertainty not stated)']];
@@ -130,7 +128,7 @@ function page(w, st) {
   const phone = w <= 720, tab = w > 720 && w < 1200;
   const cols = w >= 1200 ? 4 : w > 720 ? 4 : 2;
   const cardCols = w >= 1200 ? 3 : w >= 900 ? 2 : 1;
-  let h = header(w) + `<div class="pg"${st.panel ? ` style="margin-right:${Math.min(Math.round(w * .4), 600)}px"` : ''}>`;
+  let h = header(w) + `<div class="pg${phone ? ' ph' : ''}"${st.panel ? ` style="margin-right:${Math.min(Math.round(w * .4), 600)}px"` : ''}>`;
   h += `<div class="bar"><b>Timeline</b><span class="dim small">Deep time · 4 views</span><span class="lk small">All on one page</span>${phone ? '<span class="jump">Lists ↓</span>' : ''}</div>`;
   h += `<p class="small dim" style="margin:0 0 8px">What written and physical sources state, with their dates as given. Each line says whether it is the source’s statement, our conversion, our model, our present-day reference or a gap. No lines or arrows connect entries.</p>`;
   if (st.railsA) {
@@ -138,7 +136,7 @@ function page(w, st) {
   } else {
     h += `<div class="viewer"><p class="st">Viewer · deep time (the released axis section, moved whole)</p>${axis(st.panel ? w * .6 : w, { compact: phone, sel: st.sel })}`;
     h += `<p class="st" style="margin-top:12px">${phone ? 'Choose a list' : 'Lists and records'}</p>${tiles(0, cols, st.inline)}`;
-    if (st.inline) h += `<div class="reading"><div class="dbar" style="justify-content:space-between"><span class="small dim">Open entry · reading area (detail moved into the viewer, non-modal)</span><span style="display:flex;gap:6px"><i>↑ Back to the timeline</i><i>✕ Close</i></span></div>${dnav()}${entry({ evidence: st.evidence, imgH: Math.round((w - 90) * 581 / 1024 * .62) })}</div>`;
+    if (st.inline) h += `<div class="reading"><div class="dbar" style="justify-content:space-between"><span class="small dim">Open entry · inline reading area above the list (non-modal; the list stays rendered below)</span><span style="display:flex;gap:6px"><i>↑ Back to the timeline</i><i>✕ Close</i></span></div>${dnav()}${entry({ evidence: st.evidence, imgH: Math.round((w - 90) * 581 / 1024 * .62) })}</div>` + insp(cardCols);
     else h += insp(cardCols);
     if (phone) h += `<p style="margin-top:10px"><span class="jump">Back to the timeline ↑</span></p>`;
     h += `</div><div class="below small dim"><p>Released below the viewer, unchanged: none (all Timeline sections are inside the viewer); footer and Sources link as released.</p></div>`;
@@ -153,56 +151,60 @@ const FRAMES = [
   { f: 'D1-1440-initial', w: 1440, h: 1240, fold: 900, st: {}, t: 'Desktop 1440 × 900 · initial view (recommended: B, tile strip)', notes: [
     [2, 92, 'Subject bar: page name, “4 views”, and “All on one page” = a real link to timeline.html?design=full (the released page).'],
     [16, 190, 'The released axis section (#axis-wrap) moved whole into the viewer: revision line, coverage statement, toolbar, overview, window line, explorer, key, credit. Nothing copied.'],
-    [1200, 260, 'Toolbar keeps every released control and label (Older/Newer, zoom, three presets, Reset, List).'],
-    [16, 470, 'Explorer at full viewer width: lane width ≈ 1,340 px (released 1,366 px). Rails beside it (option A) would cut it to ≈ 850 px (estimate).'],
-    [16, 930, 'Tile strip: four tiles under the axis select which released list section shows below. Tiles never move the time window and never load anything. Tile lines carry counts and kinds only, no date spans.'],
-    [16, 1030, 'Inspector: the released “Dated entries” section moved whole (heading, note, cards). Card titles still open entries exactly as released.']] },
+    [1200, 260, 'Toolbar as released: same buttons, labels, order and 44 px targets; the “Not on the timeline yet” note sits inside it, as released.'],
+    [16, 520, 'Explorer at full viewer width: lane ≈ 1,340 px (released 1,366 px). Rails beside it (option A) would cut it to ≈ 850 px (estimate).'],
+    [16, 960, 'Tile strip: four tiles under the axis select which released list section shows below. Tiles never move the time window and never load. Tile lines: counts and kinds only.'],
+    [16, 1070, 'Inspector: the released “Dated entries” section moved whole. Card titles open entries exactly as released.']] },
   { f: 'D1A-1440-rails', w: 1440, h: 1100, fold: 900, st: { railsA: true }, t: 'Desktop 1440 · option A for comparison (family rails)', notes: [
     [20, 150, 'Option A: SIGNALS/Moon/Sun rails, two tiles each side (only four tiles: rails are sparse).'],
-    [700, 470, 'The axis is squeezed to ≈ 850 px (estimate): dense labels and clusters arrive sooner; the main scientific display loses 38 % of its width.'],
+    [700, 520, 'The axis is squeezed to ≈ 850 px (estimate): dense labels and clusters arrive sooner.'],
     [20, 330, 'Not recommended for Timeline; recorded so the trade-off is visible (D1).']] },
-  { f: 'D2-1440-entry-open', w: 1440, h: 1100, fold: 900, st: { panel: true, sel: true }, t: 'Desktop 1440 · an entry opened from its mark (≥ 1200 px: released side panel kept)', notes: [
-    [1000, 75, 'Released detail panel kept at ≥ 1200 px (non-modal region, 40 vw ≤ 600 px, its own scroll; ✕, Esc and Back close it).'],
-    [380, 560, 'The axis stays visible beside the entry with the selected mark ringed: the time context never scrolls away while reading.'],
+  { f: 'D2-1440-entry-open', w: 1440, h: 1100, fold: 900, st: { panel: true, sel: true }, t: 'Desktop 1440 · an entry opened from its mark (≥ 1200 px: released side panel)', notes: [
+    [1000, 75, 'Released detail panel at ≥ 1200 px (non-modal region, 40 vw ≤ 600 px, own scroll; ✕, Esc and Back close it).'],
+    [380, 600, 'The axis stays visible beside the entry with the selected mark ringed.'],
     [880, 128, 'Older / Newer entry and “Look in the whole timeline” unchanged.'],
-    [20, 930, 'Tiles and the inspector reflow into the narrower main column (the panel’s released margin), nothing hidden.']] },
+    [20, 960, 'Tiles and the inspector reflow into the narrower main column (the panel’s released margin); nothing hidden.']] },
   { f: 'D3-1440-evidence', w: 1440, h: 1100, fold: 900, st: { panel: true, sel: true, evidence: true }, t: 'Desktop 1440 · the same entry, evidence and details', notes: [
-    [880, 76, 'Evidence stays inside the entry, in the released order: sources list (citation buttons open it), “How we know” claims with each source’s own wording, attributed accounts, chart boundary, review/“Changed in”.'],
-    [880, 330, 'Every claim keeps its label, value, stated uncertainty (or “not stated”), source, section, DOI and licence.'],
-    [880, 760, '“Changed in revision tl-2026-11-R3” jumps to its record: the viewer selects the What changed tile first, then the released jump runs (needs the module hook, D5).']] },
-  { f: 'T1-1024-initial', w: 1024, h: 1500, fold: 768, st: {}, t: 'Tablet landscape 1024 × 768 (900–1199) · initial view', notes: [
+    [880, 76, 'Evidence stays inside the entry in released order: sources (citation buttons open the list), “How we know” claims with each source’s own wording, attributed accounts, chart boundary, review and changes.'],
+    [880, 330, 'Every claim keeps label, value, stated uncertainty (or “not stated”), source, section, DOI and licence.'],
+    [880, 760, '“Changed in revision tl-2026-11-R3”: the module asks the host to expose the What changed list (hook), then pushes the jump and reveals the record; the panel stays open, as released.']] },
+  { f: 'T1-1024-initial', w: 1024, h: 1540, fold: 768, st: {}, t: 'Tablet landscape 1024 × 768 · initial view', notes: [
     [2, 220, 'Same order as desktop. Axis full width (lane ≈ 960 px; released 990).'],
-    [16, 930, 'Four tiles in one row; two-column cards.'],
+    [16, 1000, 'Four tiles in one row; two-column cards.'],
     [900, 30, 'Header tabs as released.']] },
-  { f: 'T2-1024-entry-open', w: 1024, h: 1300, fold: 768, st: { panel: true, sel: true }, t: 'Tablet 1024 · entry open (900–1199: released side panel kept, recommended D3(c))', notes: [
-    [600, 75, 'Released panel (420 px) kept from 900 px up: the axis stays visible beside the entry, at ≈ 570 px lane width (measured on the released page).'],
-    [20, 470, 'Selected mark ringed; Back and ✕ return focus to the mark or card that opened it.'],
-    [20, 930, 'Tiles and inspector reflow into the narrower column. Inline (as at 721–899) is the alternative if Chad prefers full-width reading here (D3(d)).']] },
-  { f: 'T3-768-initial', w: 768, h: 1600, fold: 1024, st: {}, t: 'Tablet portrait 768 × 1024 (721–899) · initial view', notes: [
-    [2, 220, 'Axis full width (lane ≈ 700 px).'],
-    [16, 990, 'Four tiles in one row (names wrap to two lines); one-column cards.']] },
-  { f: 'T4-768-entry-open', w: 768, h: 2100, fold: 1024, st: { inline: true }, t: 'Tablet 768 · entry open inline', notes: [
-    [16, 950, 'Recommended D3(c) at 721–899: the entry opens inline in the viewer, full width, replacing the inspector. Released today: a 384 px panel halves the page, the axis lane drops to 350 px and the axis sits below the first screen.'],
-    [560, 1010, 'Opening moves focus to the entry heading (scrolls to it); “↑ Back to the timeline” and ✕ (focus back to the opener) return.'],
-    [2, 220, 'Axis above, unchanged by opening an entry.']] },
-  { f: 'P0-600-initial', w: 600, h: 1900, fold: 960, st: {}, t: 'Large phone / small tablet 600 (≤ 720) · initial view', notes: [
+  { f: 'T2-1024-entry-open', w: 1024, h: 2300, fold: 768, st: { inline: true }, t: 'Tablet 1024 · entry open inline (D3(d), GPT’s and Claude’s rev 2 recommendation)', notes: [
+    [2, 220, 'Axis keeps its full width above. Released panel here: 420 px, axis lane 570 px.'],
+    [16, 1000, 'Inline reading area placed ABOVE the selected list; the list stays rendered below it (never hidden), so openers and records are always visible to the module’s checks.'],
+    [560, 1090, 'Opening focuses the entry heading (scrolls to it). “↑ Back to the timeline” only scrolls; ✕ and Back close as released.']] },
+  { f: 'T2c-1024-panel', w: 1024, h: 1300, fold: 768, st: { panel: true, sel: true }, t: 'Tablet 1024 · alternative D3(c): released panel from 900 px', notes: [
+    [600, 75, 'Released 420 px panel: the axis stays visible beside the entry, but its lane drops to ≈ 570 px (measured) and the tile strip narrows.'],
+    [20, 960, 'Tiles wrap into the narrower column. Owner choice between this and inline (T2).']] },
+  { f: 'T3-768-initial', w: 768, h: 1700, fold: 1024, st: {}, t: 'Tablet portrait 768 × 1024 · initial view', notes: [
+    [2, 220, 'Axis full width (lane ≈ 700 px). Toolbar wraps by the real labels (two rows here).'],
+    [16, 1050, 'Four tiles in one row (names wrap); one-column cards.']] },
+  { f: 'T4-768-entry-open', w: 768, h: 2700, fold: 1024, st: { inline: true }, t: 'Tablet 768 · entry open inline (D3(c) and D3(d))', notes: [
+    [16, 1030, 'Inline at full width, above the list. Released today: a 384 px panel halves the page, the axis lane drops to 350 px and the axis sits below the first screen.'],
+    [2, 220, 'Axis above, unchanged by opening an entry.'],
+    [16, 2050, 'The selected list stays below the entry. Choosing another tile changes this list and moves focus to its heading; the entry stays open above.']] },
+  { f: 'P0-600-initial', w: 600, h: 2000, fold: 960, st: {}, t: 'Large phone 600 (≤ 720) · initial view', notes: [
     [2, 64, '“Lists ↓” jump link in the subject bar.'],
-    [2, 380, 'Toolbar in two rows (CSS only, same controls and names, 44 px targets kept).'],
-    [16, 1050, 'Tiles 2 × 2 directly above the list they choose (D4).']] },
-  { f: 'P1-390-initial', w: 390, h: 2200, fold: 844, st: {}, t: 'Phone 390 × 844 · initial view (stacked)', notes: [
+    [2, 380, 'Toolbar: released labels, order and 44 px targets; it wraps into as many rows as the labels need. Compaction (D9) only tightens gaps; any gain is measured at preview.'],
+    [2, 1150, 'Tiles 2 × 2 directly above the list they choose (D4).']] },
+  { f: 'P1-390-initial', w: 390, h: 2400, fold: 844, st: {}, t: 'Phone 390 × 844 · initial view (stacked)', notes: [
     [2, 64, 'Subject bar with “Lists ↓”.'],
     [2, 300, 'Coverage statement and revision stay first, beside the axis they qualify.'],
-    [2, 470, 'Two-row toolbar: explorer starts ≈ 140 px higher than released (877 px), to be measured at preview.'],
-    [2, 1430, 'Tiles 2 × 2, then the selected list, then “Back to the timeline ↑”.']] },
-  { f: 'P2-390-entry-open', w: 390, h: 844, fold: 844, st: { sheet: true }, t: 'Phone 390 · entry open: released bottom sheet (modal) kept', notes: [
+    [2, 470, 'Toolbar with the real labels and 44 px targets wraps to the rows it needs (here four plus the note). Released: 281 px tall. No row count or gain is promised; both are measured at preview at 360, 390 and 600 px with the intended and the fallback fonts.'],
+    [2, 1560, 'Tiles 2 × 2, then the selected list, then “Back to the timeline ↑”.']] },
+  { f: 'P2-390-entry-open', w: 390, h: 844, fold: 844, st: { sheet: true }, t: 'Phone 390 · entry open: released bottom sheet (modal)', notes: [
     [20, 20, 'Released sheet (≤ 720 px): modal dialog, focus kept inside, page behind inert and scroll-locked; handle, ✕, Esc and Back close it; focus returns to the opener.'],
-    [20, 120, 'Older / Newer entry as released.']] },
+    [20, 120, 'Older / Newer entry as released. The released story text, including its reviewed sentences, is unchanged.']] },
   { f: 'P3-390-evidence', w: 390, h: 844, fold: 844, st: { sheet: true, evidence: true }, t: 'Phone 390 · entry evidence in the sheet', notes: [
     [20, 140, 'Sources and claims scroll inside the sheet in released order; nothing moves to a tile.'],
-    [20, 700, 'A “Changed in …” link closes the sheet visually and reveals the record (released); the viewer must select What changed first (D5 hook).']] },
-  { f: 'P4-360-initial', w: 360, h: 2300, fold: 640, st: {}, t: 'Small phone 360 × 640 · initial view', notes: [
-    [2, 470, 'Same order; toolbar wraps to three rows at 360 if labels do not fit (measured at preview).'],
-    [16, 1400, 'Tiles stay 2 × 2; long tile lines wrap, tile height grows, no truncation.']] }];
+    [20, 700, '“Changed in …”: the released visual close of the sheet, then the jump; the host exposes What changed before the record is revealed (hook).']] },
+  { f: 'P4-360-initial', w: 360, h: 2500, fold: 640, st: {}, t: 'Small phone 360 × 640 · initial view', notes: [
+    [2, 470, 'Same order; the toolbar wraps by its real labels (rows not fixed; measured at preview).'],
+    [2, 1650, 'Tiles stay 2 × 2; long tile lines wrap and the tile grows, no truncation.']] }];
+
 
 (async () => {
   const b = await chromium.launch();
