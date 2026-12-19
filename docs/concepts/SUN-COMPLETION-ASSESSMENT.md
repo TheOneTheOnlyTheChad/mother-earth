@@ -1,6 +1,6 @@
 # Sun programme: completion assessment
 
-**Rev 2, 19 Dec 2026 · Claude · docs only, for GPT's focused recheck and Chad's decisions.** Branch `sun-completion-assessment` from main `e3fc3b51eb01afef7a30ce0c4306764253b9d447`. Rev 1 was `cf5a591b4f3ce6bb7fdc79ec6d2cfee64e3527af` (18 Dec).
+**Rev 2, 19 Dec 2026 · Claude · docs only. GPT focused recheck PASS (19 Dec); Chad's decisions E1–E8 recorded in §8.** Branch `sun-completion-assessment` from main `e3fc3b51eb01afef7a30ce0c4306764253b9d447`. Rev 1 was `cf5a591b4f3ce6bb7fdc79ec6d2cfee64e3527af` (18 Dec).
 
 **What it is:** an assessment of the remaining Sun work, so that the programme can reach a deliberate close-out (S15).
 - **Not a build, merge, deployment, acquisition or provider message.** Served bytes and the 208-path pins (`6800446f…bfff0c` / `76c58a2d…cb86`) are unchanged.
@@ -267,4 +267,20 @@ GPT's recommendations are from his review. Neither column is a decision or a bui
   - GPT has not independently verified this branch's commit identity.
 - **Not done:** no suite run; no device check; no SPDF or Horizons data request; no IS☉IS file opened; no provider contact.
 
-**HOLD** for GPT's focused recheck and Chad's E1–E8.
+## 8. GPT's recheck and Chad's decisions (19 Dec 2026)
+- **GPT's focused recheck: PASS, R1–R3 closed** at the assessment-contract level (not an implementation or RC): `reviews/2026-12-19-sun-completion-assessment-rev2-recheck-gpt.md` (sha256 `10228a5a…0708`) and evidence `reviews/evidence/2026-12-19-sun-completion-assessment-rev2-recheck-gpt/SUN-COMPLETION-ASSESSMENT-REV2-RECHECK-EVIDENCE-2026-12-19.zip` (sha256 `5732ea03…`), filed unchanged; 11/11 zip entries check.
+- **GPT's implementation clarification (carried into WP3):** reveal latency is timed to an actual renderer draw (a renderer frame-count change), paired with the page clock; an external `requestAnimationFrame` probe alone doesn't prove the globe drew. Correct size and valid first visible content are separate assertions, including expiry across a delayed-timer clock jump. Revealing a retained canvas must not briefly expose an expired Recent image before the freshness/resume path completes. The `IntersectionObserver`-missing behaviour and drawing before the first callback are disclosed degraded/startup exceptions, not proof that drawing happens only while visible; settled thresholds do not establish zero frames during transitions.
+- **Chad (19 Dec), verbatim:** "Bro, GPT’s rev 2 focused recheck is PASS, with R1–R3 closed. Read his report and evidence directly in ~/Documents/ChatGPT/Mother Earth/ and file them unchanged. Record my acceptance of E1–E8, including the byte limits exactly as stated in rev 2 §2.2. Go ahead with WP1 records, then WP2’s harness repair and meaningful checks. If those pass, proceed with the Sun-only WP3 branch preview under the reviewed contract and accepted caps. Incorporate GPT’s actual-render measurement and retained-image expiry clarifications. Return the exact preview head, measurements, checks and deliberate-break evidence for GPT review. Report any demonstrated page failure or required scope/cap departure before proceeding beyond it. Keep Recent prefetch and _probe() as agreed. Preserve B’s prototype/assets/gates, Moon, C1 and Unified Workspace. No acquisitions, provider contact, production merge or deployment. Device smoke follows the final candidate when I’m available; production still needs my own exact-candidate Approve line."
+
+| # | Accepted disposition |
+|---|---|
+| E1 | (b) B is **blocked backlog outside the Sun programme**; prototype, private assets and all use/publication gates preserved; a reply prompts Chad's decision; no automatic restart or follow-up |
+| E2 | (a) Sun-only hidden/offscreen pausing (WP3), after the repaired drawing checks (WP2); Moon a separate decision |
+| E3 | (a) Recent prefetch kept as released |
+| E4 | (a)+(c) research/records and provider documentation; page wording, catalogue and B matching unchanged; no empirical timing correction |
+| E5 | (a) `_probe()` kept, described as live references |
+| E6 | (a) bounded device smoke after the final candidate, when Chad chooses; explicit deferral if unavailable |
+| E7 | Fuller: WP1 → WP2 → WP3 (preview, review, RC) → WP4 → programme close-out, subject to findings |
+| E8 | The §2.2 table exactly: from base `e3fc3b51`, `sunglobe.js` +1,200 B (≤ 33,345 B); `sun-tiles.js` +0 expected, 14,000 B cap kept, any growth reported separately; `sun-tiles.css` +0; `sun.html` ≤ +64 B, cache-key and SRI strings only; `craft.js`, `parkerdata.js`, `wisprstill.js` and Moon files +0 |
+
+Production still needs Chad's own exact-candidate Approve line.
