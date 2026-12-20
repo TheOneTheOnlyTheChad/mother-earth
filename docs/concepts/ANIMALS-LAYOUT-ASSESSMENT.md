@@ -1,5 +1,19 @@
 # Animals: layout assessment against the viewer family (docs only, for GPT's review)
 
+**Rev 3, 20 Dec 2026 · Claude.** This revision answers GPT's focused recheck of rev 2 (REVISE, docs and evidence only; R1 keyboard evidence, R2 late-host focus exception), filed unchanged:
+- **The recheck:** `reviews/2026-12-20-animals-layout-assessment-rev2-recheck-gpt.md` (sha256 `bb029e72…f9d2`, equal to the Mac original).
+- **Its evidence zip:** `reviews/evidence/2026-12-20-animals-layout-assessment-rev2-recheck-gpt/ANIMALS-LAYOUT-ASSESSMENT-REV2-RECHECK-EVIDENCE-2026-12-20.zip` (sha256 `3dd53792…2e05`).
+- **The backlog:** `docs/BACKLOG.md` = GPT's updated master, unchanged (62,000 B, sha256 `30c0ce10…4795`).
+
+Changes are in §12 (rev 3). The mockups are reused unchanged: the layout did not change, and the late-host fix does not affect any frame.
+
+**Chad (20 Dec), verbatim:**
+> GPT’s focused recheck is REVISE, docs/evidence only:
+> 1. Correct the keyboard harness: it counts BODY as a control and truncates reverse traversal when lazy content adds stops. Demonstrate complete traversal in both directions and correct the recorded counts.
+> 2. Narrow the late-host focus exception to the matching initial journey deep link. Currently it also permits activation with an unrelated journey switch focused.
+>
+> File the review/evidence unchanged and adopt the updated master. Fix these on the same docs branch, reuse unchanged mockups, then return for focused recheck. No implementation go yet.
+
 **Rev 2, 20 Dec 2026 · Claude.** This revision answers GPT's rev 1 review (REVISE, docs only; supports option B's direction, R1–R4), filed unchanged:
 - **The review:** `reviews/2026-12-20-animals-layout-assessment-review-gpt.md` (sha256 `a1f0ec23…4d29`, equal to the Mac original).
 - **Its evidence zip:** `reviews/evidence/2026-12-20-animals-layout-assessment-review-gpt/ANIMALS-LAYOUT-ASSESSMENT-REVIEW-EVIDENCE-2026-12-20.zip` (sha256 `f14c8899…319c`; its own `SHA256SUMS-GPT.json` 63/63 OK).
@@ -357,21 +371,38 @@ The reading view holds four released blocks, each moved whole: `.an-doc`, `#cor-
 **Fallback:** `animals.html?design=full` is the released page; the host checks it before anything else.
 
 ## 5. Keyboard and focus
-**Full forward traversal, rev 2** (real Tab until focus wraps, `keyboard-rev2.json`):
+### 5.1 Complete traversal in both directions (rev 3)
+**Method** (`scripts/keyboard3.cjs`, results `keyboard-rev3.json`):
+- **Boundaries:** each direction starts with focus on BODY and ends when focus genuinely returns to BODY. BODY is identified by element identity, never counted as a control, and recorded only as the boundary.
+- **No truncation:** neither direction is cut to the other's length. Reaching a ceiling of 400 presses fails the run; none did.
+- **Two passes per state:**
+  - **cold:** straight after load;
+  - **settled:** after scrolling through the whole page and waiting 3 s, so lazy blocks (the zebra regional context) have loaded.
+- **Per stop:** tag, id, class, href, text, `checkVisibility()`, and whether a focus indicator is drawn (outline or box-shadow), in both directions.
 
-| State | 1440 px | 390 px |
-|---|---|---|
-| released, overview | 66 stops | 67 stops |
-| B, overview | 16 stops | 17 stops (the kept link included) |
-| B, zebra chosen | 23 stops | 24 stops |
+**Results** (control stops; complete in every run):
 
-- **Invisible stops:** none in any run.
-- **Order:** header (8 stops) → "← World View" → (390: "Journey switches ↓") → 6 tiles → the chosen switch → its study link → the visible reading's links.
+| State | Cold, forward / backward, 1440 px | Settled, forward = backward, 1440 px | Cold, 390 px | Settled, 390 px |
+|---|---|---|---|---|
+| released, overview | 65 / 70 | **70** | 66 / 66 | **71** |
+| B, overview | 15 / 15 | **15** | 16 / 16 | **16** |
+| B, zebra chosen | 22 / 27 | **27** | 23 / 28 | **28** |
+
+- **Settled pass:**
+  - every settled backward pass is the **exact reverse** of its forward pass;
+  - all seven header page links are reached in both directions in every state;
+  - **no stop is invisible** and **every stop draws a focus indicator**, in either direction, in every state.
+- **Cold pass:**
+  - forward and backward differ only where scrolling during the pass loads the released zebra regional context, which adds five stops ("By month (13 rows)", "How these figures were made" and three source or licence links);
+  - every cold forward stop also appears in the cold backward pass.
+- **Corrected rev 2 figures:**
+  - rev 2 counted BODY as a stop: the recorded rev 2 passes hold 65 / 66 (released), 15 / 16 (B overview) and 22 / 23 (B zebra) controls, as GPT computed, not 66 / 67, 16 / 17 and 23 / 24;
+  - rev 2's backward loop stopped at the forward count, so its reverse logs missed header links whenever the lazy context had added stops;
+  - `keyboard-rev2.json` and `keyboard2.cjs` stay in the evidence as the rev 2 record, superseded by rev 3.
+
+### 5.2 Order and keys
+- **Order:** header (8 stops: seven page links and Menu) → "← World View" → (390 px: "Journey switches ↓") → 6 tiles → the chosen switch → its study link → the visible reading's links.
 - **Replay controls:** with a journey on, they come before the tiles, as in the released DOM order.
-- **Shift+Tab:**
-  - **Matches exactly:** in the overview states, released and B, the reverse run is the exact reverse.
-  - **Differs:** with the zebra card visible, and on the released page at 1440, it differs only because scrolling during the forward run brings the zebra regional context into view. That context is a released lazy block, and loading it adds its own stops (a "By month" table, "How these figures were made", source links).
-  - **Common stops:** they keep the same order in both directions in every B state.
 - **Unchanged keys:** the slider's arrow keys, Play/Pause, speed, "Journey area", the census detail's Escape (measured in C2), and the switch semantics.
 - **Focus is moved only by:** `#journey=` targets, retirement, the released scroll to the globe on a phone switch press, and the released census detail.
 
@@ -398,7 +429,7 @@ The family host pattern (Tides 2,568 B, Moon 17,827 B):
 - a host that moves released nodes whole, keeps a `moved` list, and tears down in reverse;
 - `window.__anv = {state, why, sel, teardown}`;
 - no timers and no fetches;
-- `MutationObserver`s only on the released state spans (`[data-f=sw-state]`, `#cor-state`).
+- `MutationObserver`s only on the released sources of tile names and states listed in §3.7: each journey's `[data-f=sw-state]` and label, `#cor-state`, `#cor-label`, `#cen-title`, `#an-census` (`aria-busy`) and `#cen-retry` (`hidden`).
 
 ### 7.2 Files
 - **New:** `animals-viewer.js`, `animals-viewer.css`.
@@ -413,7 +444,23 @@ The family host pattern (Tides 2,568 B, Moon 17,827 B):
 - **Bootstrap:** placed after the released scripts. It does not wait for data. The modules' own startup acquisition goes on unchanged (§8.1 A1).
 - **Start (one synchronous step):**
   1. `?design=full` → stay out.
-  2. **Late rule:** if the visitor has already switched a journey or the corridor on, opened a census detail, or focused anything in `main` other than a switch revealed by `#journey=`, stay out (`state: skipped`). The page stays released. No deadline is needed: the rule tests state, not time.
+  2. **Late rule (rev 3, narrowed):** stay out (`state: skipped`, page released) if the visitor has already:
+     - switched a journey or the corridor on, or
+     - opened a census detail, or
+     - focused anything in `main`.
+
+     The **only** focus exception: the initial fragment is a recognised `#journey=<id>` (a known journey), and the focused element is exactly that journey's own switch `#tgl-<id>` inside its released row. That is what the released `reveal()` focuses. Any other focused switch, including another journey's switch under a `#journey=` fragment or any switch with no fragment, makes the host stay out. No deadline is needed: the rule tests state, not time.
+     - **Measured in the browser** (rev 3, `late-host-rev3.json`, 8 cases: the released page loaded, visitor state set, then the host injected):
+       - zebra switch focused with an empty fragment → skip;
+       - shark switch focused under `#journey=zebra…` → skip;
+       - the matching zebra deep link with its switch focused → start;
+       - focus moved to a card link under `#journey=zebra…` → skip;
+       - zebra on → skip;
+       - corridor on → skip;
+       - census detail open → skip;
+       - nothing touched → start.
+       In every case the module state and the focused element (and its visibility) were the same before and after. With the matching deep link, the focused zebra switch stays focused and visible after the host starts.
+     - **Rev 2's mock exempted every `tgl-` element**, as GPT found. Fixed in `scripts/mock/animals-viewer.mock.js.txt` (now 12,571 B with comments).
   3. Check that all moved nodes exist, move them, build the tiles, apply the initial fragment.
   4. Any throw → retire.
 - **Later faults:** every observer, click, `hashchange` and `pageshow` callback is wrapped; a throw retires the host. Measured (C4b): an injected observer fault retired the host; the replay bar was hidden by the released code after the visitor's own press, and the module state stayed the modules'.
@@ -457,7 +504,10 @@ These are proposed caps, against the rev 2 mock: 12,192 B with comments, 10,288 
 - **A5** Corridor independence: zebra on, corridor on, choose zebra again. Both stay on and the replay continues.
 - **A6** The replay bar comes directly after the status line under the backdrop line, with the corridor on and off, at 1440, 1024, 768 and 390 px.
 - **A7** Every row of the §4 mapping and transition table, reached through visitor links and real Back/Forward. The final choice, focus and visibility are checked after both the released listener and the host listener have finished. Nothing switches on.
-- **A8** Late host: zebra on (and, separately, the corridor on, a census detail open, focus in a card) before the bootstrap → host skipped, page released, state untouched.
+- **A8** Late host, the eight rev 3 cases (§7.3), plus a focused card link with no fragment:
+  - the matching initial `#journey=` switch is the only focus that allows start;
+  - every skip leaves module state, the focused control and its visibility unchanged, and the page released;
+  - the start cases change no module state.
 - **A9** Failures, each as a fixture:
   - journey-list checksum → integrity line visible above the tiles in every chosen state, with Retry, and Retry works (F3);
   - one journey display file failing and retried → its tile "not shown", then "replay" after a good Retry;
@@ -470,7 +520,14 @@ These are proposed caps, against the rev 2 mock: 12,192 B with comments, 10,288 
 - **A10** Announcements still come from the same code while the inspector or reading parts are hidden by the host. `#an-say`, `#cor-say` and `#cen-say` are never under a host-hidden ancestor.
 - **A11 Context, scoped.** With IntersectionObserver, the zebra context file is requested only when its block intersects the viewport, which in B needs the zebra chosen and the card scrolled. Without IntersectionObserver, it is requested at startup as released (C7: 1 request in both). The host requests nothing itself.
 - **A12 Return from another page (emulated):** per module as §6. A journey comes back off. A shown corridor with no request comes back shown, and its tile reads "shown". The chosen tile is kept. This is **not** an "all off" assertion.
-- **A13** Keyboard: full forward traversal at 1440, 1024, 768 and 390 px, with the counts of §5 for the same states, no invisible stop and a focus ring on every stop. Shift+Tab is the exact reverse for states with no lazy content in view, and the order of common stops matches otherwise.
+- **A13** Keyboard, both directions to their own genuine boundary at 1440, 1024, 768 and 390 px, in a cold and a settled pass:
+  - BODY is the boundary, never a control;
+  - reaching the press ceiling is a failure;
+  - after settling, the backward pass is the exact reverse of the forward pass and contains every header link;
+  - no stop is invisible and every stop draws a focus indicator, in both directions;
+  - counts are recorded per state (§5.1 for 1440 and 390 px).
+
+  The preview suite adds 1024 and 768 px.
 - **A14** The slider's arrow keys, Play/Pause, speed, "Journey area", the census detail's Escape and return focus, and the corridor disclosure behave as released.
 - **A15** The order a screen reader reads in (accessibility tree) matches the visual order at 390 px.
 - **A16** Layout at 360, 390, 768, 1024, 1280, 1440 and 1920 px:
@@ -485,7 +542,7 @@ These are proposed caps, against the rev 2 mock: 12,192 B with comments, 10,288 
   - SRI mismatch, missing host file → page untouched;
   - a throw at start → retired before any visible change;
   - a later callback fault → retired, with module state as the modules left it (C4b).
-- **A20** Retirement restores exactly what the host changed (§7.3), compared with a `?design=full` DOM snapshot taken in the same module states. Focus goes to the counterpart (C4a).
+- **A20** Retirement restores exactly what the host changed (§7.3), compared with a `?design=full` DOM snapshot taken in the same module states. Focus goes to the counterpart (C4a). **Focus recovery covers moved released controls as well as host-created tiles** (GPT's recheck note): after a later fault, a focused journey switch, `#cor-tgl`, census Retry, a census chart button and the open census detail must stay focused (or return to their opener) and usable. C4a measured only the new-tile route. This is a preview requirement.
 - **A21** The host itself makes no request and starts no timer (request initiators, timer hooks).
 - **A22** Byte caps (§7.4); every other served file byte-identical (manifest `--check`).
 
@@ -505,6 +562,9 @@ These are proposed caps, against the rev 2 mock: 12,192 B with comments, 10,288 
 | `no-same-link` (no same-fragment click handling) | A7 (repeat link) |
 | `jump-to-panel` (phone link left at `#an-panel`) | A7 (phone link with corridor or counts chosen) |
 | `ignore-late` (no late rule) | A8 |
+| `any-switch-focus-exempt` (rev 2 guard: any `tgl-` focus exempt) | A8 (empty fragment with the zebra switch focused; shark switch under `#journey=zebra`) |
+| `count-body` (BODY counted as a stop) | A13 (counts) |
+| `truncate-reverse` (backward loop stopped at the forward count) | A13 (settled exact reverse; header links) |
 | `integrity-in-panel` | A9 (integrity line hidden with counts chosen) |
 | `live-in-panel` | A10 |
 | `hide-with-hidden-attr` (host uses `hidden`) | A20 (module-owned `hidden` overwritten on retirement) |
@@ -553,6 +613,7 @@ Implementation, a branch preview, merge and deployment each wait for Chad's sepa
     - `mockup-layout-rev2.json` (separate `globeBox`, `globeCanvas` and `globeState` fields), `checks-rev2.json` (C1–C7), `keyboard-rev2.json`, `mockups-rev2/` (15 frames);
     - scripts `harness.cjs`, `anno2.cjs`, `frames2.json`, `checks2.cjs`, `keyboard2.cjs`, `compose2.py`;
     - the rev 2 mock `scripts/mock/animals-viewer.mock.js.txt` (12,192 B) and `.css.txt` (2,100 B).
+  - **Rev 3:** `keyboard-rev3.json` (`scripts/keyboard3.cjs`), `late-host-rev3.json` (`scripts/late3.cjs`); the mock updated in place (12,571 B). The mockups (`mockups-rev2/`) are reused unchanged.
   - **How to rerun:** the tools run from `scripts/` with the mock files at those `.txt` paths.
 - **Inputs at main `00b9c778`** (unchanged), sha256 prefixes as rev 1:
   - `animals.html` `98bbb427`, `animals.js` `8068ed5b`, `animals-journey.js` `e5d54d29`;
@@ -599,3 +660,17 @@ Implementation, a branch preview, merge and deployment each wait for Chad's sepa
   - First-screen, chosen-switch and page-length figures and D11 are updated from the rev 2 runs.
   - Tool paths fixed (§10).
   - The review packet README now limits its identity claim to committed files.
+
+## 12b. Changes from rev 2 (GPT's focused recheck)
+- **R1 · Keyboard evidence.** New harness `keyboard3.cjs`:
+  - BODY is the boundary by identity;
+  - each direction runs to its own end, with a failing ceiling;
+  - cold and settled passes;
+  - visibility and focus-indicator results kept for both directions.
+- Counts corrected (§5.1): settled 70 / 15 / 27 at 1440 px and 71 / 16 / 28 at 390 px; exact reverse after settling; all header links in both directions. The rev 2 counts are corrected to GPT's figures.
+- A13 rewritten. Breaks `count-body` and `truncate-reverse` added.
+- **R2 · Late-host focus exception** narrowed to the matching initial `#journey=` switch: the mock, the written rule (§7.3) and A8 were updated together. The new browser probe passed 8/8 with no module or focus change. Break `any-switch-focus-exempt` added.
+- **Small notes:**
+  - §7.1 now lists every observed source (as §3.7);
+  - A20 now requires focus recovery for moved released controls (switch, corridor switch, census Retry, chart button, open detail), not only tiles.
+- **Unchanged:** layout, mockups, budgets and decisions D1–D11. The rev 3 mock is 12,571 B with comments and 10,538 B without; the JS cap stays 12,000 B.

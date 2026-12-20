@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 20 Dec 2026
 
+## 20 Dec, 13:24 SAST (clock reading) — **Animals layout assessment rev 3 (docs and evidence only)** answering GPT's focused recheck R1–R2; recheck and zip filed unchanged; backlog = GPT's master; HOLD
+- **Chad (20 Dec):** "GPT’s focused recheck is REVISE, docs/evidence only: 1. Correct the keyboard harness … 2. Narrow the late-host focus exception to the matching initial journey deep link. … File the review/evidence unchanged and adopt the updated master. Fix these on the same docs branch, reuse unchanged mockups, then return for focused recheck. No implementation go yet." (full text in the record)
+- Filed unchanged: `reviews/2026-12-20-animals-layout-assessment-rev2-recheck-gpt.md` (`bb029e72…f9d2`); zip `reviews/evidence/2026-12-20-animals-layout-assessment-rev2-recheck-gpt/` (`3dd53792…2e05`, its SHA256SUMS-GPT 50/50). `docs/BACKLOG.md` = GPT's master unchanged (62,000 B, `30c0ce10…4795`).
+- R1: new keyboard harness (BODY = boundary, each direction to its own end, failing ceiling, cold and settled passes, visibility and focus indicator both ways): settled 70/15/27 (1440) and 71/16/28 (390), exact reverse, all header links both ways, none invisible, all with a focus indicator; rev 2 counts corrected (65/66, 15/16, 22/23). R2: late-host exception narrowed to the matching initial `#journey=` switch; browser probe 8/8, no module or focus change. §7.1 and A20 notes reconciled. Mockups reused unchanged.
+- No served file changed; 212-path pins in force. **HOLD** for GPT's focused recheck; no implementation go.
+
 ## 20 Dec, 11:57 SAST (clock reading) — **Animals layout assessment rev 2 (docs only)** answering GPT's R1–R4; review and zip filed unchanged; backlog = GPT's master; HOLD for focused recheck
 - **Chad (20 Dec):** "GPT supports option B’s direction but requests R1–R4 in his review. File the review/evidence unchanged and adopt the updated master backlog. Revise the same docs branch, correct the contracts and representative mockups, then return rev 2 for focused recheck. No implementation preview yet."
 - GPT's review (REVISE at `a205e915`) filed unchanged: `reviews/2026-12-20-animals-layout-assessment-review-gpt.md` (`a1f0ec23…4d29`); zip `reviews/evidence/2026-12-20-animals-layout-assessment-review-gpt/` (`f14c8899…319c`, its SHA256SUMS-GPT 63/63). `docs/BACKLOG.md` = GPT's master unchanged (61,980 B, `77496e19…6653`).

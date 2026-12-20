@@ -13,11 +13,14 @@
   if (W.__anv) return;
   const T = W.__anv = { state: 'off', why: '', sel: null, log: [] };
   if (/(^|[?&])design=full(&|$)/.test(location.search)) { T.state = 'skipped'; T.why = 'design=full'; return; }
-  // ---- late-host rule: stay out if the visitor has already started anything the host would rearrange
+  // ---- late-host rule: stay out if the visitor has already started anything the host would rearrange.
+  // The only focus exception (rev 3): the switch of a recognised initial #journey=<id> link, focused by the released reveal().
+  const deepLinkSwitch = el => { const m = /^#journey=([A-Za-z0-9-]+)$/.exec(location.hash); if (!m) return false;
+    const sw = D.getElementById('tgl-' + m[1]); return !!sw && el === sw && !!sw.closest('#an-panel .an-sw[data-journey="' + m[1] + '"]'); };
   try {
     const J = W.ME && ME.journey && ME.journey.state(), Co = W.ME && ME.corridor && ME.corridor.state(), Ce = W.ME && ME.census && ME.census.state();
     const busy = (J && J.choice) || (Co && Co.on) || (Ce && Ce.open >= 0) ||
-      (D.activeElement && D.activeElement !== D.body && D.querySelector('main').contains(D.activeElement) && !/^tgl-/.test(D.activeElement.id || ''));
+      (D.activeElement && D.activeElement !== D.body && D.querySelector('main').contains(D.activeElement) && !deepLinkSwitch(D.activeElement));
     if (busy) { T.state = 'skipped'; T.why = 'late: visitor state present'; return; }
   } catch (e) { T.state = 'skipped'; T.why = 'late check: ' + (e && e.message || e); return; }
   const moved = [], attrs = [], obs = [], listeners = [], made = [];
