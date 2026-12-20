@@ -5,7 +5,7 @@
 - **Release:** Chad's Approve line on 20 Dec; merge `97a21ccb` of RC `9bde0f7c` (served candidate `2aa38ad9`).
 - **Checks:** GPT's preview, RC and post-release reviews passed. Live 212/212 (Claude's pinned verifier, runs 2 and 3; GPT's fresh HTTPS audit).
 - **Device smoke:** Chad explicitly deferred all of it into ME-014: real-phone touch and rotation, Safari, a screen reader, a physical wheel or trackpad and true browser zoom are **untested, not passed**.
-- **Backlog:** `docs/BACKLOG.md` = GPT's 61,432 B master, adopted unchanged. **No next task is selected.**
+- **Backlog:** `docs/BACKLOG.md` = GPT's 61,015 B master (refreshed after the close-out sync; top status none/HOLD), adopted unchanged. **No next task is selected.**
 - **Branches:** 13 remote heads including main (8 retired 20 Dec after recovery checks).
 - **Unchanged elsewhere:** Sun closed with B / IS☉IS blocked (ME-003); SIGNALS closed with C1 public blocked; Unified Workspace paused; hub 0.6.26.
 - **Next thread:** read in, bounded checks, report, HOLD (§10).
@@ -74,7 +74,7 @@ Earlier wording, still standing (C4 thread, 11 Dec):
 | **Sun B / IS☉IS (blocked, ME-003)** | `sun-isois-proto` `95115389` kept, untouched. |
 | **Unified Workspace (paused)** | `uw-stage2a-proof` `8108fe39`, `uw-stage2d-earth` `38a7abeb` (pause checkpoint), `uw-stage2d-earth-draft` `b31991b2`. The proposal, Stage 2.b and 2.c tips are inside these (retired names, §7). |
 | **Branches: 13 remote heads** | • `main`<br>• the seven parked: `animals-prep`, `cape-town-public-proposal`, `cape-town-station-rc`, `earth-from-space-fixtures-rc`, `earth-from-space-rc`, `sun-isois-proto`, `widths-preview-rc`<br>• `signals-c1-build`, `signals-c13-ui`<br>• `uw-stage2a-proof`, `uw-stage2d-earth`, `uw-stage2d-earth-draft`.<br>Retired 20 Dec after recovery checks: `tides-layout-assessment` `51aadd6e`, `tides-viewer-preview` `2aa38ad9`, `tides-viewer-rc` `9bde0f7c` (inside main); `signals-c1-assessment` `c20defa8` (in `signals-c1-build`), `signals-c13-assessment` `45bc9f0a` (in `signals-c13-ui`), `unified-workspace-proposal` `b0b73a45` (in `uw-stage2a-proof`), `uw-stage2b-moon` `739f456c` and `uw-stage2c-animals` `6db20a99` (in `uw-stage2d-earth`). Evidence `reviews/evidence/2026-12-20-tides-closeout/`; Mac bundle of the five older tips in `_preserved/2026-12-20-tides-closeout/`. |
-| **Backlog** | `docs/BACKLOG.md` = GPT's master, 61,432 B, sha256 `0515aae60cb2535712462349c277bb539330f78f51f7e9a37aef442965fb4626`, adopted unchanged 20 Dec. ME-014 carries all Tides device smoke untested. Nothing in it is selected. |
+| **Backlog** | `docs/BACKLOG.md` = GPT's master, 61,015 B, sha256 `d56b918a58a28111ee1db0f4c64ac9e673eb29f951a264202efbe41ef0721e40`, adopted unchanged 20 Dec after GPT's close-out sync (`reviews/2026-12-20-tides-closeout-sync-gpt.md`, PASS; only the top status paragraphs changed from the 61,432 B `0515aae6…4626` adopted at close-out). ME-014 carries all Tides device smoke untested. Nothing in it is selected. |
 | Organic-soil source | Zenodo 22137130 v1.0.1 pinned; next planned check around 25 Dec. |
 
 ## 4. Tides viewer: what is live and what is not

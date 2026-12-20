@@ -9,7 +9,7 @@ Rev 2 (compact), 10 Dec 2026 · Claude. This file no longer accumulates thread b
 - **Live:** the Timeline tiles and one central viewer, since 19 Dec. Merge `e18856ac`, RC `e486786b`, served candidate `b2ed7442`, Pages run `50504514605`. GPT's RC and post-release reviews passed, and ME-045 is closed.
 - **Pins in force:** the **210-path** manifest `670a11ea…9c11` with verifier `9239ce6b…f711`. Live 210/210.
 - **Device smoke:** Chad deferred the Timeline checks into ME-014 (Safari, real-phone touch and rotation, VoiceOver, physical wheel, true browser zoom), so they are **untested**.
-- **Single backlog:** `docs/BACKLOG.md`, GPT's master, adopted unchanged at 60,027 B on 20 Dec.
+- **Single backlog:** `docs/BACKLOG.md`, GPT's master, adopted unchanged at 61,015 B (`d56b918a…1e40`) on 20 Dec after GPT's Tides close-out sync.
 - **Also live and unchanged:** Sun globe pausing, the Sun, Moon and SIGNALS viewers, GloTEC and **hub 0.6.26**. Sun is closed with B / IS☉IS blocked (ME-003). SIGNALS is closed with C1 public carried as blocked. Unified Workspace is paused.
 - **Next (Chad, 20 Dec):** a Tides layout assessment, docs only, in the new thread; implementation is a later decision.
 - **Raise only, don't act:**

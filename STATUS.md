@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 20 Dec 2026
 
+## 20 Dec, 10:37 SAST (clock reading) — **GPT's Tides close-out sync filed; refreshed master backlog adopted**; records only; HOLD
+- **Chad (20 Dec):** "Adopt his refreshed master backlog: 61,015 B, sha256 `d56b918a58a28111ee1db0f4c64ac9e673eb29f951a264202efbe41ef0721e40`. Only the top status paragraphs changed to none/HOLD; every queue row and spec is unchanged. File his sync note/evidence, update associated backlog pointers, report the new records head, then HOLD. No next task selected."
+- GPT's sync note (PASS at main `462e31ab`) filed unchanged as `reviews/2026-12-20-tides-closeout-sync-gpt.md` (`cbc4e7cb…9810`); evidence zip `reviews/evidence/2026-12-20-tides-closeout-sync-gpt/TIDES-CLOSEOUT-SYNC-EVIDENCE-2026-12-20.zip` (`df0ab7a9…f03d`, its own SHA256SUMS 14/14). Both match the Mac originals byte for byte.
+- `docs/BACKLOG.md` = GPT's master unchanged (61,015 B, `d56b918a…1e40`); diff against the 61,432 B copy is the two top status paragraphs only. Pointers updated: START-HERE §5 next line, PROJECT-INDEX, HANDOVER.md, handover §0/§3 (Project copy too).
+- Served bytes and the 212-path pins unchanged. **HOLD; no next task selected.**
+
 ## 20 Dec, 10:05 SAST (clock reading) — **Tides close-out and thread handover**; GPT post-release PASS filed; 8 branches retired (13 heads); records only; HOLD
 - **Chad (20 Dec):** full Tides close-out and handover after GPT's post-release PASS; "Then HOLD—no next task selected." (verbatim in `reviews/2026-12-20-tides-viewer-closeout.md`).
 - GPT's post-release review (**PASS, no rollback**) filed unchanged (`d363f298…9453`; zip `6e6b55e0…2a9c`, 24/24); `docs/BACKLOG.md` = GPT's 61,432 B master (`0515aae6…4626`), ME-014 = all Tides device smoke deferred, untested.
