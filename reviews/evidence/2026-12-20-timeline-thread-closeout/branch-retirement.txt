@@ -1,0 +1,23 @@
+Retirement of sun-completion-assessment (Chad, 20 Dec: "retire only sun-completion-assessment, after rechecking its containment in fresh main")
+Recheck 06:15:32 SAST (clock reading) after git fetch --prune: main cd8ddfdca7cc08135d880a3168fd99a8fed6c997; sun-completion-assessment 712ef37558af78867e26614630db242a74a16fa1; ancestor_of_main=yes; commits_outside_main=0 (history recoverable from main).
+Deleted in the GitHub branches page (browser pane; ?query=sun-completion-assessment showed exactly that one row) about 06:15:45 SAST; git push --delete is refused by the proxy (403).
+Remote heads after (git ls-remote --heads, 06:15:52 SAST):
+3760549f animals-prep
+3608a5c6 cape-town-public-proposal
+8012a0fb cape-town-station-rc
+94576229 earth-from-space-fixtures-rc
+e9242a4a earth-from-space-rc
+cd8ddfdc main
+c20defa8 signals-c1-assessment
+b1201089 signals-c1-build
+45bc9f0a signals-c13-assessment
+4ede7af4 signals-c13-ui
+95115389 sun-isois-proto
+b0b73a45 unified-workspace-proposal
+8108fe39 uw-stage2a-proof
+739f456c uw-stage2b-moon
+6db20a99 uw-stage2c-animals
+38a7abeb uw-stage2d-earth
+b31991b2 uw-stage2d-earth-draft
+2b20b0ae widths-preview-rc
+count: 18; sun-isois-proto 95115389 and every other retained branch present.

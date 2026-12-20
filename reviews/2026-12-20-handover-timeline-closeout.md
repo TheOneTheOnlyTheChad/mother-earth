@@ -5,7 +5,8 @@
 - **Release:** Chad's Approve line on 19 Dec; merge `e18856ac` of RC `e486786b` (served candidate `b2ed7442`).
 - **Checks:** GPT's RC and post-release reviews passed. The live check passed 210/210 (Claude's pinned verifier twice, GPT's HTTP audit once).
 - **Device smoke:** Chad explicitly deferred it into ME-014, so Safari, real-phone touch and rotation, VoiceOver or another screen reader, a physical wheel and true browser zoom are **untested, not passed**.
-- **Backlog:** the single backlog is `docs/BACKLOG.md`, GPT's master, adopted unchanged at 60,027 B.
+- **Backlog:** the single backlog is `docs/BACKLOG.md`, GPT's master (60,027 B, adopted unchanged). Its current-work line now names the Tides docs-only assessment for the next thread (Chad, 20 Dec); no implementation is approved.
+- **Branches:** 18 remote heads. `sun-completion-assessment` was retired 20 Dec (O21).
 - **Unchanged elsewhere:** Sun stays closed with B / IS☉IS blocked (ME-003). SIGNALS stays closed with C1 public carried as blocked. Unified Workspace stays paused. Hub 0.6.26 is unchanged.
 - **Next thread (Chad, 20 Dec):** a **docs-only Tides layout assessment** after orientation (§10).
 
@@ -73,7 +74,7 @@ Earlier wording, still standing (C4 thread, 11 Dec):
 ## 3. State and in-force evidence (current pins)
 | | |
 |---|---|
-| Main | The thread close-out and handover records commits after `40cebabf88ce8c9356c0ba0a8339afa011449710` (records only; the full final sha is in the close-out reply). Recheck with `git ls-remote`. |
+| Main | The thread close-out, handover and branch-retirement records commits after `40cebabf88ce8c9356c0ba0a8339afa011449710` (records only; the full final sha is in the close-out reply). Recheck with `git ls-remote`. |
 | **Last page release** | **Timeline tiles and one central viewer**: merge `e18856ac96fa91bf18ac99cef5c66f45e703b070` (parents `d0185dfa` and RC `e486786b18cfa8750bf3491bd443212ae7e0cf89`; served candidate `b2ed7442b2ef8707aeee91b342a06dcad0bb3816`). Pushed 19 Dec 17:23:38; Pages run `50504514605`, deploy done 17:25:04. Approve line verbatim in `docs/concepts/TIMELINE-TILES-RC.md` §9. |
 | **Manifest in force** | `reviews/evidence/2026-12-19-timeline-tiles-rc-manifest.json`: **210 paths**, 34,349 B, sha256 `670a11eaf2b1837cebc6dcaf5d4ea42ab567c357b04941320d5d1243a5589c11`. Base Sun pause `e7c2547e…2927`; added 2 (`timeline-tiles.js`, `timeline-tiles.css`), changed 2 (`timeline.html`, `timeline.js`), removed 0. |
 | **Verifier in force** | `reviews/evidence/2026-12-19-timeline-tiles-rc-live-verify.js`: 26,053 B, sha256 `9239ce6ba704af570db7c35daaffa76d22ce7271bd5eb02e2c493e8241a0f711`.<br>• Claude: **210/210 with manifest_ok**, 17:25:24–17:26:33, and again after the records deploy, 17:30:30–17:31:39 (`reviews/evidence/2026-12-19-timeline-tiles-rc/live-verify-after-*.json`).<br>• GPT: a fresh HTTP audit, 210/210 (18:21:59–18:26:32), and a bounded desktop Chrome smoke.<br>• A clean-export `--check` at `40cebabf` gave "equal: 210 paths; added 2, changed 2, removed 0". |
@@ -84,8 +85,8 @@ Earlier wording, still standing (C4 thread, 11 Dec):
 | **C1 (carried as blocked)** | Protected private preview `504a4ded` on `signals-c1-build` (records head `b1201089`). Untouched. Gates: the NOAA/NCEI answer (D4); the XRS byte-identity check, **due now**; a public RC; GPT's final public review; Chad's public Approve line. |
 | **Sun B / IS☉IS (blocked, ME-003)** | `sun-isois-proto` `95115389` kept, untouched. |
 | **Unified Workspace (paused)** | `unified-workspace-proposal` `b0b73a45`, `uw-stage2a-proof` `8108fe39`, `uw-stage2b-moon` `739f456c`, `uw-stage2c-animals` `6db20a99`, `uw-stage2d-earth` `38a7abeb`, `uw-stage2d-earth-draft` `b31991b2`. Untouched. |
-| **Branches: 19 remote heads** | • `main`<br>• O3's seven: `animals-prep`, `cape-town-public-proposal`, `cape-town-station-rc`, `earth-from-space-fixtures-rc`, `earth-from-space-rc`, `sun-isois-proto`, `widths-preview-rc`<br>• O8's two C13 branches: `signals-c13-assessment`, `signals-c13-ui`<br>• O9's two C1 branches: `signals-c1-assessment`, `signals-c1-build`<br>• the six Unified Workspace branches above<br>• `sun-completion-assessment` `712ef375`: records only, 0 commits outside main; retirement is Chad's call.<br>The three Timeline branches were retired 19 Dec after recovery checks: all ancestors of main with 0 commits outside (O20). |
-| **Backlog** | `docs/BACKLOG.md` = GPT's latest master, **adopted unchanged**: 60,027 B, sha256 `88dd175afd69dcbe3d6ef41ab48d96f73b2a5c90db5f8728080bf5b59044fb1c`. It holds ME-045 closed, ME-014 with the Timeline and Sun device deferrals, SPEC-010–015 and ME-020. |
+| **Branches: 18 remote heads** | • `main`<br>• O3's seven: `animals-prep`, `cape-town-public-proposal`, `cape-town-station-rc`, `earth-from-space-fixtures-rc`, `earth-from-space-rc`, `sun-isois-proto`, `widths-preview-rc`<br>• O8's two C13 branches: `signals-c13-assessment`, `signals-c13-ui`<br>• O9's two C1 branches: `signals-c1-assessment`, `signals-c1-build`<br>• the six Unified Workspace branches above<br>`sun-completion-assessment` `712ef375` was retired 20 Dec about 06:16 on Chad's instruction, after a fresh-main recheck: an ancestor of main `cd8ddfdc` with 0 commits outside (O21; `reviews/evidence/2026-12-20-timeline-thread-closeout/branch-retirement.txt`).<br>The three Timeline branches were retired 19 Dec after recovery checks: all ancestors of main with 0 commits outside (O20). |
+| **Backlog** | `docs/BACKLOG.md` = GPT's latest master (60,027 B, sha256 `88dd175a…fb1c`), adopted unchanged 20 Dec; then, on Chad's instruction, only its current-work line was aligned to the Tides docs-only assessment (no implementation approved). It holds ME-045 closed, ME-014 with the Timeline and Sun device deferrals, SPEC-010–015 and ME-020. |
 | Organic-soil source | Zenodo 22137130 v1.0.1 pinned; next planned check around 25 Dec. |
 
 ## 4. Timeline viewer: what is live and what is not
@@ -180,7 +181,7 @@ There are ten documents, the same number as before:
   - Earth from Space: unreleased.
   - Cape Town station: private and parked.
   - The kept branches (§3).
-- **Owner decisions:** O1, O2, O3, O5, O6, O7, O8, O9, O14; and the retirement of `sun-completion-assessment`.
+- **Owner decisions:** O1, O2, O3, O5, O6, O7, O8, O9, O14. (The retirement of `sun-completion-assessment` was decided and done 20 Dec, O21.)
 - **Rechecks and dated items (raise, don't act):**
   - The NOAA GOES XRS re-release check is **due now**: a C1 gate that needs a separate instruction.
   - The organic-soil version check is due **around 25 Dec**: a records-only read, with no schedule or automation.

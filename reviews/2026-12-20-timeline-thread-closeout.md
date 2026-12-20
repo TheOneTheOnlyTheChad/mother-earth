@@ -32,12 +32,12 @@
   - the note: `reviews/2026-12-20-timeline-closeout-sync-gpt.md`, sha256 `b6cae147…cd0f`, 6,005 B;
   - its evidence zip: `reviews/evidence/2026-12-20-timeline-closeout-sync-gpt/TIMELINE-CLOSEOUT-SYNC-EVIDENCE-2026-12-20.zip`, sha256 `c5306201…a4ca`, 720,363 B; its own `SHA256SUMS-GPT.json` verifies 13/13.
   - Both are byte-equal to the Mac originals.
-- **Backlog:** `docs/BACKLOG.md` is GPT's latest master, adopted **unchanged**: 60,027 B, sha256 `88dd175a…fb1c`, equal to the copy in his zip. It differs from the previous repository copy only in GPT's dated synchronization paragraph. ME-010, SPEC-010–015, ME-014 (with the Timeline and Sun deferrals), ME-020 and ME-045 (closed) are kept.
+- **Backlog:** `docs/BACKLOG.md` is GPT's latest master, adopted **unchanged**: 60,027 B, sha256 `88dd175a…fb1c`, equal to the copy in his zip. It differs from the previous repository copy only in GPT's dated synchronization paragraph. Later, on Chad's instruction (20 Dec), only its current-work line was aligned to the Tides docs-only assessment in the next thread. ME-010, SPEC-010–015, ME-014 (with the Timeline and Sun deferrals), ME-020 and ME-045 (closed) are kept.
 - **Other records updated:** STATUS, START-HERE (§0, §2 Main, §5 Next) and PROJECT-INDEX. The handover replaces `claude/HANDOVER-CURRENT.md`.
 - **Private correspondence:** none this thread.
 
 ## 3. Branches
-Nothing new to retire. There are 19 remote heads; the three Timeline branches were retired on 19 Dec with containment evidence (O20; `reviews/evidence/2026-12-19-timeline-tiles-closeout/`). The kept branches and their reasons are in handover §3.
+On Chad's later instruction (20 Dec), `sun-completion-assessment` `712ef375` was rechecked in fresh main (ancestor of `cd8ddfdc`, 0 commits outside) and retired in the GitHub branches page about 06:16 SAST (O21; `reviews/evidence/2026-12-20-timeline-thread-closeout/branch-retirement.txt`). There are now **18** remote heads; the three Timeline branches were retired on 19 Dec with containment evidence (O20; `reviews/evidence/2026-12-19-timeline-tiles-closeout/`). The kept branches and their reasons are in handover §3.
 
 ## 4. Mac and Downloads
 - **`_review/`:** this thread's six packets and three tars were verified and moved to `_to_delete/2026-12-20-timeline-review-packets/`.

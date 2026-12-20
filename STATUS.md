@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 20 Dec 2026
 
+## 20 Dec, 06:16 SAST (clock reading) — **`sun-completion-assessment` retired (O21)**; 18 branches; backlog current-work aligned to the Tides docs-only assessment
+- On Chad's instruction: `sun-completion-assessment` `712ef375` re-proven an ancestor of fresh main `cd8ddfdc` with 0 commits outside (06:15:32), then deleted in the GitHub branches page (about 06:16). `ls-remote` lists **18** heads; `sun-isois-proto` and every other retained branch kept. Evidence `reviews/evidence/2026-12-20-timeline-thread-closeout/branch-retirement.txt`.
+- `docs/BACKLOG.md`: only the current-work line changed, to the Tides layout assessment (docs only) in the next thread; no implementation approved.
+- Handover, START-HERE (§2, O21), PROJECT-INDEX, thread close-out record updated; Project copies and Mac governing copies resynced. Served files unchanged (clean-export check equal, 210 paths).
+
 ## 20 Dec, 06:05 SAST (clock reading) — **Timeline thread closed out and handed over**; next thread: Tides layout assessment (docs only)
 - GPT's Timeline close-out synchronization (PASS) filed unchanged (`reviews/2026-12-20-timeline-closeout-sync-gpt.md`, `b6cae147…cd0f`; zip `c5306201…a4ca`, 13/13 OK). `docs/BACKLOG.md` = GPT's latest master adopted unchanged (60,027 B, `88dd175a…fb1c`).
 - Mac `_review/`: six Timeline packets and three tars (210 files, 75.2 MB; 195 Git-identical files, tars = folders) moved to `_to_delete/2026-12-20-timeline-review-packets/`; 12 unique metadata files kept in `_review/_retained-2026-12-19-timeline/` (12/12). Mirror synced preserve-first to the final head (governing copies START-HERE and BACKLOG included).
