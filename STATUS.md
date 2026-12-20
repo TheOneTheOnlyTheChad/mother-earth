@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 20 Dec 2026
 
+## 20 Dec, 06:36 SAST (clock reading) — **Tides layout assessment rev 1 (docs only)**, branch `tides-layout-assessment`; for GPT's review; HOLD
+- On Chad's go (20 Dec, the opener item 6): assessed the released Tides page against the SIGNALS/Moon/Sun/Timeline viewer family. `docs/concepts/TIDES-LAYOUT-ASSESSMENT.md` rev 1: inventory of the released page at main `d8f0b4d8`, measured layout at 12 viewports with and without WebGL, released findings F1–F8, options A (keep), B (one viewer regrouped, recommended), C (tile rails, not recommended; Earth drawn 16 % smaller at 1440 px), decisions D1–D8, files, budgets (host JS ≤ 3,000 B, CSS ≤ 2,500 B, `tides.html` ≤ +1,100 B, all else +0), acceptance cases A1–A17 and named breaks.
+- Evidence `reviews/evidence/2026-12-20-tides-layout-assessment/`: released screenshots and JSON; 16 annotated mockups rendered in the container from the released page with the proposed stylesheet and host injected (not the page); scripts, with the mockup sources kept as `.txt`.
+- Docs and records only: no served file, model, image, hub, Worker or setting change; `docs/BACKLOG.md` unchanged (its current-work line already names this assessment). Clean-export `--check` on main: equal, 210 paths. **HOLD** for GPT's review and Chad's decision; no preview, build or release.
+
 ## 20 Dec, 06:16 SAST (clock reading) — **`sun-completion-assessment` retired (O21)**; 18 branches; backlog current-work aligned to the Tides docs-only assessment
 - On Chad's instruction: `sun-completion-assessment` `712ef375` re-proven an ancestor of fresh main `cd8ddfdc` with 0 commits outside (06:15:32), then deleted in the GitHub branches page (about 06:16). `ls-remote` lists **18** heads; `sun-isois-proto` and every other retained branch kept. Evidence `reviews/evidence/2026-12-20-timeline-thread-closeout/branch-retirement.txt`.
 - `docs/BACKLOG.md`: only the current-work line changed, to the Tides layout assessment (docs only) in the next thread; no implementation approved.

@@ -1,0 +1,7 @@
+/* MOCKUP ONLY (container). Proposed optional host: moves the readout and explanation (released nodes, whole) into one block after the scene; marks the no-3-D state; restores on failure. */
+(()=>{'use strict';if(window.__tdv)return;window.__tdv=1;const D=document,$=id=>D.getElementById(id);
+const grid=D.querySelector('.td-grid'),ctl=D.querySelector('.td-ctl'),rd=$('td-readout'),ex=$('td-explain'),box=$('td-box');
+if(!grid||!ctl||!rd||!ex||!box)return;const moved=[];const move=(n,p,b=null)=>{moved.push([n,n.parentNode,n.nextSibling]);p.insertBefore(n,b)};
+const say=D.createElement('div');say.className='tdv-say';grid.insertBefore(say,ctl);move(rd,say);move(ex,say);
+const flat=()=>D.body.classList.toggle('tdv-flat',box.dataset.three==='none');new MutationObserver(flat).observe(box,{attributes:true,attributeFilter:['data-three']});flat();
+D.body.classList.add('tdv-on');})();
