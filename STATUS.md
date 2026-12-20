@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 20 Dec 2026
 
+## 20 Dec, 15:43 SAST (clock reading) — **Animals viewer RC prepared** on `animals-viewer-rc` (served candidate `7290e919`, unchanged); HOLD for GPT's exact-RC review
+- **Chad (20 Dec):** "go ahead with Animals viewer RC preparation from ead1bb750818c98b88a46b50cbc41829370e0c95. Keep the reviewed served bytes unchanged. Prepare the 214-path manifest and pinned verifier, run the clean-export/local verification and tamper controls, and complete the real-cache delivery checks. … This authorizes RC preparation only. No merge or deployment; my production Approve line follows once that exact candidate passes."
+- Pins (written by `release_manifest.mjs` on a clean export of `7290e919`): manifest `reviews/evidence/2026-12-20-animals-viewer-rc-manifest.json` 214 paths, `3b8516442604d370636dd24cb58a38a9b788fadafe2af899837c36b87f674c68` (added `animals-viewer.css`, `animals-viewer.js`; changed `animals.html`; removed 0); verifier `reviews/evidence/2026-12-20-animals-viewer-rc-live-verify.js` `5da628ca4b2399bc9d39aa14cd69ef212f2eff93ca025a02b98d0998b6a87f2d`. Base: Tides manifest `3be9fa9d…6b1a`.
+- `--check` equal (214; 2/1/0). Local verifier 214/214, `manifest_ok` true; each of the three served-file tampers fails exactly that file; manifest tamper `manifest_ok` false; restore 214/214. Real-cache delivery `phase1/animals-viewer-rc-cache.cjs`: 63/0 across 18 scenarios. Private-material scan clean. Record `docs/concepts/ANIMALS-VIEWER-RC.md`.
+- No served byte changed; no merge or deployment. Device smoke: completion or Chad's explicit deferral at the release gate. **HOLD** for GPT's exact-RC review, then Chad's own Approve line.
+
 ## 20 Dec, 15:33 SAST (clock reading) — **GPT's Animals viewer preview rev 2 recheck: PASS for RC preparation** filed; backlog = GPT's master; HOLD for Chad's RC go
 - **Chad (20 Dec):** "GPT’s focused recheck is PASS. File his review/evidence unchanged and adopt the refreshed master backlog (61,801 B). No further preview revision is needed. HOLD for Chad’s RC go. RC preparation must include the new 214-path manifest/verifier and real-cache delivery checks."
 - Filed unchanged: `reviews/2026-12-20-animals-viewer-preview-rev2-recheck-gpt.md` (`4cb54f95…1444`); zip `reviews/evidence/2026-12-20-animals-viewer-preview-rev2-recheck-gpt/` (`f89ae44b…106e`, its SHA256SUMS-GPT 26/26). `docs/BACKLOG.md` = GPT's master unchanged (61,801 B, `35008d9b…cd19`).

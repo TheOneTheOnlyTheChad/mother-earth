@@ -1,0 +1,44 @@
+{
+ "normal": {
+  "manifest_ok": true,
+  "checked": 214,
+  "ok": 214,
+  "bad": []
+ },
+ "tamper animals.html": {
+  "manifest_ok": true,
+  "checked": 214,
+  "ok": 213,
+  "bad": [
+   "animals.html"
+  ]
+ },
+ "tamper animals-viewer.js": {
+  "manifest_ok": true,
+  "checked": 214,
+  "ok": 213,
+  "bad": [
+   "animals-viewer.js"
+  ]
+ },
+ "tamper animals-viewer.css": {
+  "manifest_ok": true,
+  "checked": 214,
+  "ok": 213,
+  "bad": [
+   "animals-viewer.css"
+  ]
+ },
+ "tamper reviews/evidence/2026-12-20-animals-viewer-rc-manifest.json": {
+  "manifest_ok": false,
+  "checked": 214,
+  "ok": 214,
+  "bad": []
+ },
+ "after_restore": {
+  "manifest_ok": true,
+  "checked": 214,
+  "ok": 214,
+  "bad": []
+ }
+}
