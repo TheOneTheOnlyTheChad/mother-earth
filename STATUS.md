@@ -2,6 +2,14 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 20 Dec 2026
+
+## 20 Dec, 06:05 SAST (clock reading) — **Timeline thread closed out and handed over**; next thread: Tides layout assessment (docs only)
+- GPT's Timeline close-out synchronization (PASS) filed unchanged (`reviews/2026-12-20-timeline-closeout-sync-gpt.md`, `b6cae147…cd0f`; zip `c5306201…a4ca`, 13/13 OK). `docs/BACKLOG.md` = GPT's latest master adopted unchanged (60,027 B, `88dd175a…fb1c`).
+- Mac `_review/`: six Timeline packets and three tars (210 files, 75.2 MB; 195 Git-identical files, tars = folders) moved to `_to_delete/2026-12-20-timeline-review-packets/`; 12 unique metadata files kept in `_review/_retained-2026-12-19-timeline/` (12/12). Mirror synced preserve-first to the final head (governing copies START-HERE and BACKLOG included).
+- Handover `reviews/2026-12-20-handover-timeline-closeout.md` (Project `claude/HANDOVER-CURRENT.md`); thread close-out `reviews/2026-12-20-timeline-thread-closeout.md`. Main pins unchanged: 210 paths `670a11ea…`/`9239ce6b…`; 19 branches; hub 0.6.26.
+- **Next (Chad, 20 Dec):** Tides layout assessment, docs only, in the new thread; implementation a later decision.
+
 # 19 Dec 2026
 
 ## 19 Dec, 18:57 SAST (clock reading) — **Timeline viewer closed out (ME-045)**; records only; HOLD, no next task selected
