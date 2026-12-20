@@ -1,0 +1,44 @@
+PASS  C1 Moon coefficient 1, Sun coefficient 0.46
+PASS  C2 display constants frozen: base 1.15, factor 0.12, model tides-model-R1
+PASS  C3 the surface never reaches the globe: lowest radius over all states > 1
+PASS  T3a Moon only at 0°: equals P2(n·uMoon) at every grid direction (independent formula)
+PASS  T3b Moon only at 0°: opposite points equal, q(n) = q(−n)
+PASS  T3a Moon only at 37°: equals P2(n·uMoon) at every grid direction (independent formula)
+PASS  T3b Moon only at 37°: opposite points equal, q(n) = q(−n)
+PASS  T3a Moon only at 90°: equals P2(n·uMoon) at every grid direction (independent formula)
+PASS  T3b Moon only at 90°: opposite points equal, q(n) = q(−n)
+PASS  T3a Moon only at 211.5°: equals P2(n·uMoon) at every grid direction (independent formula)
+PASS  T3b Moon only at 211.5°: opposite points equal, q(n) = q(−n)
+PASS  T3c Moon only: high 1 toward the Moon and away from it, low −0.5 at right angles
+PASS  T3d rotating directions and both bodies together leaves the value unchanged (both)
+PASS  T3d rotating directions and both bodies together leaves the value unchanged (moon)
+PASS  T3d rotating directions and both bodies together leaves the value unchanged (sun)
+PASS  T4a Sun only at Moon 0°: equals 0.46 × P2(n·uSun) and does not move with the Moon
+PASS  T4a Sun only at Moon 90°: equals 0.46 × P2(n·uSun) and does not move with the Moon
+PASS  T4a Sun only at Moon 222°: equals 0.46 × P2(n·uSun) and does not move with the Moon
+PASS  T4b Sun-only shape = 0.46 × the Moon-only shape in the same geometry (Moon placed at the Sun direction)
+PASS  T4c the display factor is the same in every mode: radius − base = factor × value
+PASS  T5a Both at 0° = Moon only + Sun only at every grid direction
+PASS  T5a Both at 33° = Moon only + Sun only at every grid direction
+PASS  T5a Both at 90° = Moon only + Sun only at every grid direction
+PASS  T5a Both at 145° = Moon only + Sun only at every grid direction
+PASS  T5a Both at 180° = Moon only + Sun only at every grid direction
+PASS  T5a Both at 270° = Moon only + Sun only at every grid direction
+PASS  T5a Both at 301.25° = Moon only + Sun only at every grid direction
+PASS  T5b new Moon and full Moon give the same shape everywhere
+PASS  T5c first and last quarter give the same shape everywhere
+PASS  T5d spring, orbit plane: high 1.46, low −0.73, range 2.19 (module and independent sampling agree)
+PASS  T5e neap, orbit plane: high 0.77, low −0.04, range 0.81 (reduced, not zero)
+PASS  T5f neap range is 36.986% of spring range
+PASS  T5g pole value by mode, at every Moon angle: Both −0.73, Moon −0.5, Sun −0.23
+PASS  T5h the drawn radius at spring is wider than at neap by exactly factor × (range difference)
+PASS  T5i spring constant SPRING_RANGE = 2.19
+PASS  T6a 0° and 360° are exactly the same state
+PASS  T6b samples either side of the wrap differ by a small bounded amount (359.5° vs 0.5° equals the same 1° step across 180°, which has no wrap)
+PASS  T6c 359° and 0° are not the same state
+PASS  T6d phase names at the four presets and between
+PASS  X1 cross-section path starts at the Sun direction with the model radius (neap low, 1.15 − 0.12 × 0.04)
+PASS  X2 cross-section draws the reference level at the base radius
+PASS  X3 a switched-off body is marked "not counted"
+
+42 passed, 0 failed

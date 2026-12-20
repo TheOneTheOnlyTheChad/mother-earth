@@ -1,0 +1,9 @@
+PASS  A18 5 s late script: until it runs, the stylesheet alone leaves the released layout
+FAIL  A18 5 s late script after use: activation whole from its first frame (151 frames sampled)  [["on",true,"tdv-say","td-side"],["on",true,"tdv-say","td-side"],["on",true,"tdv-say","td-side"],["on",true,"tdv-say","td-side"],["on",true,"tdv-say","td-side"],["on",true,"tdv-say","td-side"]]
+PASS  A18 5 s late: mode and Play kept across activation (angle advances only by Play)
+PASS  A18 15 s late script: until it runs, the stylesheet alone leaves the released layout
+FAIL  A18 15 s late script after use: activation whole from its first frame (151 frames sampled)  [["on",true,"tdv-say","td-side"],["on",true,"tdv-say","td-side"],["on",true,"tdv-say","td-side"],["on",true,"tdv-say","td-side"],["on",true,"tdv-say","td-side"],["on",true,"tdv-say","td-side"]]
+PASS  A18 15 s late: mode and Play kept across activation (angle advances only by Play)
+
+4 passed, 2 failed  (BREAK=half-late, must fail: A18)
+failed: A18

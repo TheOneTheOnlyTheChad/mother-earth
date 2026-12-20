@@ -144,5 +144,11 @@
 </main>
 <script src="tides-model.js?v=202612260100"></script>
 <script src="tides.js?v=202612260100"></script>
+<script>/* Tides viewer (layout host), preview. tides.html?design=full is the released page without it. The host starts only after its style sheet has loaded; on any failure the released page stays (TIDES-LAYOUT-ASSESSMENT rev 2, D7). */
+(()=>{if(/(^|&)design=full(&|$)/.test(location.search.slice(1)))return;const d=document;
+const c=d.createElement('link');c.rel='stylesheet';c.href='tides-viewer.css?v=202612201000';c.integrity='sha384-tyaXYNr2kl4XHZvJGWTOkdWlVZOt5OFF/116DcygXc12Y2wKNMi7pj9XhWZvbz7m';
+c.onload=()=>{const s=d.createElement('script');s.src='tides-viewer.js?v=202612201000';s.integrity='sha384-wpIjyk2OBLGWXXv5jvIAq1RgHgVEEE149wWNGC/+WTsceawRc4xjb3MvUfdNvI20';d.head.appendChild(s);};
+d.head.appendChild(c);})();
+</script>
 </body>
 </html>

@@ -1,0 +1,16 @@
+PASS  A12 SRI mismatch on the stylesheet: the released page (expected fallback, a pass)
+PASS  A12 SRI mismatch on the stylesheet: controls still work
+PASS  A12 SRI mismatch on the script: the released page (expected fallback, a pass)
+PASS  A12 SRI mismatch on the script: controls still work
+PASS  A12 stylesheet missing: the released page (expected fallback, a pass)
+PASS  A12 stylesheet missing: controls still work
+PASS  A12 script missing: the released page (expected fallback, a pass)
+PASS  A12 script missing: controls still work
+PASS  A12 host throws after a partial move: the released page (expected fallback, a pass)
+PASS  A12 host throws after a partial move: controls still work
+PASS  A12 observer fault after activation: started on, then released order, label, no classes, no wrapper
+FAIL  A12 observer fault: observer disconnected (a later no-3-D change sets no class)
+PASS  A12 observer fault: mode and Play kept through teardown
+
+12 passed, 1 failed  (BREAK=observer-leak, must fail: A12)
+failed: A12

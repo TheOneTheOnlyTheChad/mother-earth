@@ -1,0 +1,13 @@
+say-not-moved rc=1 ONLY=A1 | 57 passed, 17 failed  (BREAK=say-not-moved, must fail: A1 A2) failed: A1 | A2 
+ctl-before-scene rc=1 ONLY=A1,A4 | 66 passed, 19 failed  (BREAK=ctl-before-scene, must fail: A1 A4) failed: A1 | A4 
+flat-ignored rc=1 ONLY=A7 | 14 passed, 6 failed  (BREAK=flat-ignored, must fail: A7) failed: A7 
+full-ignored rc=1 ONLY=A11 | 3 passed, 1 failed  (BREAK=full-ignored, must fail: A11 A13) failed: A11 
+throw-no-restore rc=1 ONLY=A12 | 12 passed, 1 failed  (BREAK=throw-no-restore, must fail: A12) failed: A12 
+label-kept rc=1 ONLY=A12 | 12 passed, 1 failed  (BREAK=label-kept, must fail: A12) failed: A12 
+observer-leak rc=1 ONLY=A12 | 12 passed, 1 failed  (BREAK=observer-leak, must fail: A12) failed: A12 
+half-late rc=1 ONLY=A18 | 4 passed, 2 failed  (BREAK=half-late, must fail: A18) failed: A18 
+transition-added rc=1 ONLY=A9 | 1 passed, 1 failed  (BREAK=transition-added, must fail: A9) failed: A9 
+width-kept rc=1 ONLY=A1 | 71 passed, 3 failed  (BREAK=width-kept, must fail: A3) failed: A3 
+camera-grid rc=1 ONLY=A7 | 17 passed, 3 failed  (BREAK=camera-grid, must fail: A7) failed: A7 
+host-fetch rc=1 ONLY=A11 | 3 passed, 1 failed  (BREAK=host-fetch, must fail: A13) failed: A13 
+DONE

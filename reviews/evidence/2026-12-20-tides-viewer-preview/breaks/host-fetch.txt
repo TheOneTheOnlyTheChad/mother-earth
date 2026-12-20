@@ -1,0 +1,7 @@
+PASS  A11 ?design=full: no host request, no host classes, and <main> identical to the released page (main d8f0b4d8) after load
+FAIL  A13 requests at load = released + exactly the two host files  {"extra":["/assets/tides/SOURCE.json","/tides-viewer.css","/tides-viewer.js"],"n":[11,14]}
+PASS  A13 no request on any control, Play or resize
+PASS  A14 model line, lede, "How this works", "Sources and method" (picture dates and credits), dedication and header identical to released; dedication last in <main>; no clock
+
+3 passed, 1 failed  (BREAK=host-fetch, must fail: A13)
+failed: A13
