@@ -1,0 +1,5 @@
+FAIL  A9 reduced motion: nothing renders while idle; no transition or animation on host-arranged blocks; host started no timer  {"r0":14,"r1":14,"css":["0.3s/none","0s/none","0s/none","0s/none"],"timers":0}
+PASS  A10 Play runs; a hidden tab stops it and it stays stopped; no frames while idle for 3 s
+
+1 passed, 1 failed  (BREAK=transition-added, must fail: A9)
+failed: A9

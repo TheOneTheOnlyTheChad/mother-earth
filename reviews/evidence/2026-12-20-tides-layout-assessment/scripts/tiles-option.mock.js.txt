@@ -1,0 +1,8 @@
+/* MOCKUP ONLY (container): option C, family tile rails, released words only. Schematic, for comparison. */
+(()=>{const D=document,grid=D.querySelector('.td-grid');const t=(n,k,d)=>`<div class="oc-t"><b>${n}</b><span class="ev comp">${k}</span> <i>${d}</i></div>`;
+const L=D.createElement('nav');L.className='oc-rail oc-l';L.innerHTML='<p class="oc-g">How this works</p>'+t('Why two bulges','Computed','')+t('The Sun does it too','Computed','')+t('In line: spring tides','Computed','')+t('At right angles: neap tides','Computed','')+t('Real oceans are different','Computed','');
+const R=D.createElement('nav');R.className='oc-rail oc-r';R.innerHTML='<p class="oc-g">The pictures: reference images, not live</p>'+t('Earth','Reference','22 June 2026')+t('Moon','Reference','2025 version')+t('Sun','Reference','file updated 25 Nov 2026')+'<p class="oc-g">More</p>'+t('Sources and method ↓','','');
+grid.prepend(L);grid.append(R);D.body.classList.add('oc-on');
+const s=D.createElement('style');s.textContent=`body.tides.oc-on .tdmain{max-width:1680px}body.tides.oc-on .td-grid{grid-template-columns:232px minmax(0,1fr) 300px 232px;grid-template-areas:"l scene side r" "l ctl side r"}
+.oc-l{grid-area:l}.oc-r{grid-area:r}.oc-g{font:600 11px/1 var(--mono,monospace);letter-spacing:.08em;text-transform:uppercase;margin:6px 0}
+.oc-t{border:1px solid var(--line);background:var(--card);padding:8px 10px;margin:0 0 6px;font-size:12px}.oc-t b{display:block;font:600 15px/1.15 var(--display);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}`;D.head.append(s);})();

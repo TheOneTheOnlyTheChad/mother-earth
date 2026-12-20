@@ -1,0 +1,23 @@
+PASS  A7 390x844 no WebGL: tdv-flat; state line text as released; cross-section directly under it
+PASS  A7 390x844 no WebGL: camera group exactly as released (F9 carried: hidden=true, display flex)
+PASS  A7 390x844 no WebGL: presets and modes drive the cross-section and readout
+PASS  A7 1024x768 no WebGL: tdv-flat; state line text as released; cross-section directly under it
+PASS  A7 1024x768 no WebGL: camera group exactly as released (F9 carried: hidden=true, display flex)
+PASS  A7 1024x768 no WebGL: presets and modes drive the cross-section and readout
+PASS  A7 1440x900 no WebGL: tdv-flat; state line text as released; cross-section directly under it
+FAIL  A7 1440x900 no WebGL: camera group exactly as released (F9 carried: hidden=true, display flex)  {"viewer":[true,"grid","true,true"],"released":[true,"flex","true,true"]}
+PASS  A7 1440x900 no WebGL: presets and modes drive the cross-section and readout
+PASS  A7 390x844 library blocked: tdv-flat; state line text as released; cross-section directly under it
+PASS  A7 390x844 library blocked: camera group exactly as released (F9 carried: hidden=true, display flex)
+PASS  A7 390x844 library blocked: presets and modes drive the cross-section and readout
+PASS  A7 1024x768 library blocked: tdv-flat; state line text as released; cross-section directly under it
+PASS  A7 1024x768 library blocked: camera group exactly as released (F9 carried: hidden=true, display flex)
+PASS  A7 1024x768 library blocked: presets and modes drive the cross-section and readout
+PASS  A7 1440x900 library blocked: tdv-flat; state line text as released; cross-section directly under it
+FAIL  A7 1440x900 library blocked: camera group exactly as released (F9 carried: hidden=true, display flex)  {"viewer":[true,"grid","true,true"],"released":[true,"flex","true,true"]}
+PASS  A7 1440x900 library blocked: presets and modes drive the cross-section and readout
+FAIL  A7 1440x900 with 3-D: camera group display grid equals released flex
+PASS  A7 1024x768 with 3-D: camera group display flex equals released flex
+
+17 passed, 3 failed  (BREAK=camera-grid, must fail: A7)
+failed: A7

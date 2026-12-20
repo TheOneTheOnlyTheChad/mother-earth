@@ -1,0 +1,147 @@
+PASS  A1 360x780 host on; DOM order scene, say, controls, cross-section; band 1 placement; no horizontal overflow
+PASS  A1b 360x780 ?design=full is the released arrangement
+PASS  A3 360x780 scene size: rE 53 vs released 53 (1.000)
+PASS  A1c 360x780 viewer no page errors
+PASS  A1c 360x780 full no page errors
+PASS  A1 390x844 host on; DOM order scene, say, controls, cross-section; band 1 placement; no horizontal overflow
+PASS  A1b 390x844 ?design=full is the released arrangement
+PASS  A3 390x844 scene size: rE 58 vs released 58 (1.000)
+PASS  A2 390x844 readout within 30 px under the scene; readout top to last preset bottom ≤ 480 px
+PASS  A1c 390x844 viewer no page errors
+PASS  A1c 390x844 full no page errors
+PASS  A1 600x844 host on; DOM order scene, say, controls, cross-section; band 1 placement; no horizontal overflow
+PASS  A1b 600x844 ?design=full is the released arrangement
+PASS  A3 600x844 scene size: rE 81 vs released 81 (1.000)
+PASS  A1c 600x844 viewer no page errors
+PASS  A1c 600x844 full no page errors
+PASS  A1 768x1024 host on; DOM order scene, say, controls, cross-section; band 1 placement; no horizontal overflow
+PASS  A1b 768x1024 ?design=full is the released arrangement
+PASS  A3 768x1024 scene size: rE 87 vs released 87 (1.000)
+PASS  A1c 768x1024 viewer no page errors
+PASS  A1c 768x1024 full no page errors
+PASS  A1 980x900 host on; DOM order scene, say, controls, cross-section; band 1 placement; no horizontal overflow
+PASS  A1b 980x900 ?design=full is the released arrangement
+PASS  A3 980x900 scene size: rE 86 vs released 86 (1.000)
+PASS  A1c 980x900 viewer no page errors
+PASS  A1c 980x900 full no page errors
+PASS  A1 981x900 host on; DOM order scene, say, controls, cross-section; band 2 placement; no horizontal overflow
+PASS  A1b 981x900 ?design=full is the released arrangement
+PASS  A3 981x900 scene size: rE 89 vs released 86 (1.035)
+PASS  A1c 981x900 viewer no page errors
+PASS  A1c 981x900 full no page errors
+PASS  A1 1024x768 host on; DOM order scene, say, controls, cross-section; band 2 placement; no horizontal overflow
+PASS  A1b 1024x768 ?design=full is the released arrangement
+PASS  A3 1024x768 scene size: rE 93 vs released 93 (1.000)
+PASS  A1c 1024x768 viewer no page errors
+PASS  A1c 1024x768 full no page errors
+PASS  A1 1279x800 host on; DOM order scene, say, controls, cross-section; band 2 placement; no horizontal overflow
+PASS  A1b 1279x800 ?design=full is the released arrangement
+PASS  A3 1279x800 scene size: rE 97 vs released 97 (1.000)
+PASS  A1c 1279x800 viewer no page errors
+PASS  A1c 1279x800 full no page errors
+PASS  A1 1280x800 host on; DOM order scene, say, controls, cross-section; band 3 placement; no horizontal overflow
+PASS  A1b 1280x800 ?design=full is the released arrangement
+PASS  A3 1280x800 scene size: rE 93 vs released 97 (0.959)
+PASS  A2 1280x800 presets, modes, Play, Overhead, Angled, Reset, readout and explanation on the first screen
+PASS  A1c 1280x800 viewer no page errors
+PASS  A1c 1280x800 full no page errors
+PASS  A1 1300x800 host on; DOM order scene, say, controls, cross-section; band 3 placement; no horizontal overflow
+PASS  A1b 1300x800 ?design=full is the released arrangement
+PASS  A3 1300x800 scene size: rE 96 vs released 97 (0.990)
+PASS  A1c 1300x800 viewer no page errors
+PASS  A1c 1300x800 full no page errors
+PASS  A1 1366x768 host on; DOM order scene, say, controls, cross-section; band 3 placement; no horizontal overflow
+PASS  A1b 1366x768 ?design=full is the released arrangement
+PASS  A3 1366x768 scene size: rE 93 vs released 93 (1.000)
+PASS  A1c 1366x768 viewer no page errors
+PASS  A1c 1366x768 full no page errors
+PASS  A1 1440x900 host on; DOM order scene, say, controls, cross-section; band 3 placement; no horizontal overflow
+PASS  A1b 1440x900 ?design=full is the released arrangement
+PASS  A3 1440x900 scene size: rE 109 vs released 109 (1.000)
+PASS  A2 1440x900 presets, modes, Play, Overhead, Angled, Reset, readout and explanation on the first screen
+PASS  A1c 1440x900 viewer no page errors
+PASS  A1c 1440x900 full no page errors
+PASS  A1 1536x864 host on; DOM order scene, say, controls, cross-section; band 3 placement; no horizontal overflow
+PASS  A1b 1536x864 ?design=full is the released arrangement
+PASS  A3 1536x864 scene size: rE 104 vs released 104 (1.000)
+PASS  A1c 1536x864 viewer no page errors
+PASS  A1c 1536x864 full no page errors
+PASS  A1 1920x1080 host on; DOM order scene, say, controls, cross-section; band 3 placement; no horizontal overflow
+PASS  A1b 1920x1080 ?design=full is the released arrangement
+PASS  A3 1920x1080 scene size: rE 129 vs released 129 (1.000)
+PASS  A1c 1920x1080 viewer no page errors
+PASS  A1c 1920x1080 full no page errors
+PASS  A1 320x700 no horizontal overflow, host on
+PASS  A4 390x844 Tab sequence equals released (13 stops), Shift+Tab is its reverse, every stop visible with a focus ring
+PASS  A4 390x844 no3d Tab sequence equals released (12 stops), Shift+Tab is its reverse, every stop visible with a focus ring
+PASS  A4 768x1024 Tab sequence equals released (13 stops), Shift+Tab is its reverse, every stop visible with a focus ring
+PASS  A4 768x1024 no3d Tab sequence equals released (12 stops), Shift+Tab is its reverse, every stop visible with a focus ring
+PASS  A4 1024x768 Tab sequence equals released (13 stops), Shift+Tab is its reverse, every stop visible with a focus ring
+PASS  A4 1024x768 no3d Tab sequence equals released (12 stops), Shift+Tab is its reverse, every stop visible with a focus ring
+PASS  A4 1440x900 Tab sequence equals released (13 stops), Shift+Tab is its reverse, every stop visible with a focus ring
+PASS  A4 1440x900 viewer: radio arrows move the checked mode (moon, sun); handle keys +1, +10, Home
+PASS  A4 1440x900 full: radio arrows move the checked mode (moon, sun); handle keys +1, +10, Home
+PASS  A4 1440x900 with both disclosures open: same Tab sequence as released, links included (20 stops)
+PASS  A4 1440x900 no3d Tab sequence equals released (12 stops), Shift+Tab is its reverse, every stop visible with a focus ring
+PASS  A5 preset, slider keys and handle keys reach exactly 90° with identical surfaces on the viewer
+PASS  A5 the wheel over the scene scrolls the page (no zoom)
+PASS  A6 readout and explanation byte-identical to released at 6 angles × 3 modes
+PASS  A6 the handle is described by the moved readout; the cross-section's labels resolve exactly as released (F10: the SVG title is already missing on the released page, carried)
+PASS  A6 D8: the aside is named "Cross-section" on the viewer, released name under ?design=full
+PASS  A7 390x844 no WebGL: tdv-flat; state line text as released; cross-section directly under it
+PASS  A7 390x844 no WebGL: camera group exactly as released (F9 carried: hidden=true, display flex)
+PASS  A7 390x844 no WebGL: presets and modes drive the cross-section and readout
+PASS  A7 1024x768 no WebGL: tdv-flat; state line text as released; cross-section directly under it
+PASS  A7 1024x768 no WebGL: camera group exactly as released (F9 carried: hidden=true, display flex)
+PASS  A7 1024x768 no WebGL: presets and modes drive the cross-section and readout
+PASS  A7 1440x900 no WebGL: tdv-flat; state line text as released; cross-section directly under it
+PASS  A7 1440x900 no WebGL: camera group exactly as released (F9 carried: hidden=true, display flex)
+PASS  A7 1440x900 no WebGL: presets and modes drive the cross-section and readout
+PASS  A7 390x844 library blocked: tdv-flat; state line text as released; cross-section directly under it
+PASS  A7 390x844 library blocked: camera group exactly as released (F9 carried: hidden=true, display flex)
+PASS  A7 390x844 library blocked: presets and modes drive the cross-section and readout
+PASS  A7 1024x768 library blocked: tdv-flat; state line text as released; cross-section directly under it
+PASS  A7 1024x768 library blocked: camera group exactly as released (F9 carried: hidden=true, display flex)
+PASS  A7 1024x768 library blocked: presets and modes drive the cross-section and readout
+PASS  A7 1440x900 library blocked: tdv-flat; state line text as released; cross-section directly under it
+PASS  A7 1440x900 library blocked: camera group exactly as released (F9 carried: hidden=true, display flex)
+PASS  A7 1440x900 library blocked: presets and modes drive the cross-section and readout
+PASS  A7 1440x900 with 3-D: camera group display flex equals released flex
+PASS  A7 1024x768 with 3-D: camera group display flex equals released flex
+PASS  A8 earth-2026-06-22 blocked: messages and plain-body names as released; 3-D kept; host on
+PASS  A8 lroc_color_2k blocked: messages and plain-body names as released; 3-D kept; host on
+PASS  A8 sun-2026-11-25 blocked: messages and plain-body names as released; 3-D kept; host on
+PASS  A9 reduced motion: nothing renders while idle; no transition or animation on host-arranged blocks; host started no timer
+PASS  A10 Play runs; a hidden tab stops it and it stays stopped; no frames while idle for 3 s
+PASS  A11 ?design=full: no host request, no host classes, and <main> identical to the released page (main d8f0b4d8) after load
+PASS  A13 requests at load = released + exactly the two host files
+PASS  A13 no request on any control, Play or resize
+PASS  A14 model line, lede, "How this works", "Sources and method" (picture dates and credits), dedication and header identical to released; dedication last in <main>; no clock
+PASS  A12 SRI mismatch on the stylesheet: the released page (expected fallback, a pass)
+PASS  A12 SRI mismatch on the stylesheet: controls still work
+PASS  A12 SRI mismatch on the script: the released page (expected fallback, a pass)
+PASS  A12 SRI mismatch on the script: controls still work
+PASS  A12 stylesheet missing: the released page (expected fallback, a pass)
+PASS  A12 stylesheet missing: controls still work
+PASS  A12 script missing: the released page (expected fallback, a pass)
+PASS  A12 script missing: controls still work
+PASS  A12 host throws after a partial move: the released page (expected fallback, a pass)
+PASS  A12 host throws after a partial move: controls still work
+PASS  A12 observer fault after activation: started on, then released order, label, no classes, no wrapper
+PASS  A12 observer fault: observer disconnected (a later no-3-D change sets no class)
+PASS  A12 observer fault: mode and Play kept through teardown
+PASS  A15 crossing 1280, 981 and back keeps angle, mode, Play and camera preset; host stays on; no errors
+PASS  A16 touch at 390 px with the host on: a vertical swipe on the scene scrolls the page; the angle stays
+PASS  A17 build_tides.mjs --check passes (generated regions and image records)
+PASS  A17 tides.js, tides-model.js, tides.css, style.css, pictures, SOURCE.json, sources.html, REGISTER.md byte-identical to main
+PASS  A17 tides.html differs from main only by the bootstrap; growth ≤ 1,100 B
+PASS  A17 budgets: tides-viewer.js 2568 B ≤ 3,000; tides-viewer.css 1630 B ≤ 2,500
+PASS  A18 5 s late script: until it runs, the stylesheet alone leaves the released layout
+PASS  A18 5 s late script after use: activation whole from its first frame (151 frames sampled)
+PASS  A18 5 s late: mode and Play kept across activation (angle advances only by Play)
+PASS  A18 15 s late script: until it runs, the stylesheet alone leaves the released layout
+PASS  A18 15 s late script after use: activation whole from its first frame (151 frames sampled)
+PASS  A18 15 s late: mode and Play kept across activation (angle advances only by Play)
+
+144 passed, 0 failed
+exit 0

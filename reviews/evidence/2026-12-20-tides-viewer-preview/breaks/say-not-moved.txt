@@ -1,0 +1,77 @@
+FAIL  A1 360x780 host on; DOM order scene, say, controls, cross-section; band 1 placement; no horizontal overflow  {"host":"on","order":["td-box","tdv-say","td-ctl","td-side"],"place":true,"overflow":false}
+PASS  A1b 360x780 ?design=full is the released arrangement
+PASS  A3 360x780 scene size: rE 53 vs released 53 (1.000)
+PASS  A1c 360x780 viewer no page errors
+PASS  A1c 360x780 full no page errors
+FAIL  A1 390x844 host on; DOM order scene, say, controls, cross-section; band 1 placement; no horizontal overflow  {"host":"on","order":["td-box","tdv-say","td-ctl","td-side"],"place":true,"overflow":false}
+PASS  A1b 390x844 ?design=full is the released arrangement
+PASS  A3 390x844 scene size: rE 58 vs released 58 (1.000)
+FAIL  A2 390x844 readout within 30 px under the scene; readout top to last preset bottom ≤ 480 px  {"gap":952,"span":-705}
+PASS  A1c 390x844 viewer no page errors
+PASS  A1c 390x844 full no page errors
+FAIL  A1 600x844 host on; DOM order scene, say, controls, cross-section; band 1 placement; no horizontal overflow  {"host":"on","order":["td-box","tdv-say","td-ctl","td-side"],"place":true,"overflow":false}
+PASS  A1b 600x844 ?design=full is the released arrangement
+PASS  A3 600x844 scene size: rE 81 vs released 81 (1.000)
+PASS  A1c 600x844 viewer no page errors
+PASS  A1c 600x844 full no page errors
+FAIL  A1 768x1024 host on; DOM order scene, say, controls, cross-section; band 1 placement; no horizontal overflow  {"host":"on","order":["td-box","tdv-say","td-ctl","td-side"],"place":true,"overflow":false}
+PASS  A1b 768x1024 ?design=full is the released arrangement
+PASS  A3 768x1024 scene size: rE 87 vs released 87 (1.000)
+PASS  A1c 768x1024 viewer no page errors
+PASS  A1c 768x1024 full no page errors
+FAIL  A1 980x900 host on; DOM order scene, say, controls, cross-section; band 1 placement; no horizontal overflow  {"host":"on","order":["td-box","tdv-say","td-ctl","td-side"],"place":true,"overflow":false}
+PASS  A1b 980x900 ?design=full is the released arrangement
+PASS  A3 980x900 scene size: rE 86 vs released 86 (1.000)
+PASS  A1c 980x900 viewer no page errors
+PASS  A1c 980x900 full no page errors
+FAIL  A1 981x900 host on; DOM order scene, say, controls, cross-section; band 2 placement; no horizontal overflow  {"host":"on","order":["td-box","tdv-say","td-ctl","td-side"],"place":true,"overflow":false}
+PASS  A1b 981x900 ?design=full is the released arrangement
+PASS  A3 981x900 scene size: rE 89 vs released 86 (1.035)
+PASS  A1c 981x900 viewer no page errors
+PASS  A1c 981x900 full no page errors
+FAIL  A1 1024x768 host on; DOM order scene, say, controls, cross-section; band 2 placement; no horizontal overflow  {"host":"on","order":["td-box","tdv-say","td-ctl","td-side"],"place":true,"overflow":false}
+PASS  A1b 1024x768 ?design=full is the released arrangement
+PASS  A3 1024x768 scene size: rE 93 vs released 93 (1.000)
+PASS  A1c 1024x768 viewer no page errors
+PASS  A1c 1024x768 full no page errors
+FAIL  A1 1279x800 host on; DOM order scene, say, controls, cross-section; band 2 placement; no horizontal overflow  {"host":"on","order":["td-box","tdv-say","td-ctl","td-side"],"place":true,"overflow":false}
+PASS  A1b 1279x800 ?design=full is the released arrangement
+PASS  A3 1279x800 scene size: rE 97 vs released 97 (1.000)
+PASS  A1c 1279x800 viewer no page errors
+PASS  A1c 1279x800 full no page errors
+FAIL  A1 1280x800 host on; DOM order scene, say, controls, cross-section; band 3 placement; no horizontal overflow  {"host":"on","order":["td-box","tdv-say","td-ctl","td-side"],"place":true,"overflow":false}
+PASS  A1b 1280x800 ?design=full is the released arrangement
+PASS  A3 1280x800 scene size: rE 93 vs released 97 (0.959)
+FAIL  A2 1280x800 presets, modes, Play, Overhead, Angled, Reset, readout and explanation on the first screen  {"p0":395,"p270":447,"modes":615,"play":671,"over":671,"ang":671,"reset":723,"readout":745,"explain":931}
+PASS  A1c 1280x800 viewer no page errors
+PASS  A1c 1280x800 full no page errors
+FAIL  A1 1300x800 host on; DOM order scene, say, controls, cross-section; band 3 placement; no horizontal overflow  {"host":"on","order":["td-box","tdv-say","td-ctl","td-side"],"place":true,"overflow":false}
+PASS  A1b 1300x800 ?design=full is the released arrangement
+PASS  A3 1300x800 scene size: rE 96 vs released 97 (0.990)
+PASS  A1c 1300x800 viewer no page errors
+PASS  A1c 1300x800 full no page errors
+FAIL  A1 1366x768 host on; DOM order scene, say, controls, cross-section; band 3 placement; no horizontal overflow  {"host":"on","order":["td-box","tdv-say","td-ctl","td-side"],"place":true,"overflow":false}
+PASS  A1b 1366x768 ?design=full is the released arrangement
+PASS  A3 1366x768 scene size: rE 93 vs released 93 (1.000)
+PASS  A1c 1366x768 viewer no page errors
+PASS  A1c 1366x768 full no page errors
+FAIL  A1 1440x900 host on; DOM order scene, say, controls, cross-section; band 3 placement; no horizontal overflow  {"host":"on","order":["td-box","tdv-say","td-ctl","td-side"],"place":true,"overflow":false}
+PASS  A1b 1440x900 ?design=full is the released arrangement
+PASS  A3 1440x900 scene size: rE 109 vs released 109 (1.000)
+FAIL  A2 1440x900 presets, modes, Play, Overhead, Angled, Reset, readout and explanation on the first screen  {"p0":395,"p270":447,"modes":615,"play":671,"over":671,"ang":671,"reset":723,"readout":745,"explain":931}
+PASS  A1c 1440x900 viewer no page errors
+PASS  A1c 1440x900 full no page errors
+FAIL  A1 1536x864 host on; DOM order scene, say, controls, cross-section; band 3 placement; no horizontal overflow  {"host":"on","order":["td-box","tdv-say","td-ctl","td-side"],"place":true,"overflow":false}
+PASS  A1b 1536x864 ?design=full is the released arrangement
+PASS  A3 1536x864 scene size: rE 104 vs released 104 (1.000)
+PASS  A1c 1536x864 viewer no page errors
+PASS  A1c 1536x864 full no page errors
+FAIL  A1 1920x1080 host on; DOM order scene, say, controls, cross-section; band 3 placement; no horizontal overflow  {"host":"on","order":["td-box","tdv-say","td-ctl","td-side"],"place":true,"overflow":false}
+PASS  A1b 1920x1080 ?design=full is the released arrangement
+PASS  A3 1920x1080 scene size: rE 129 vs released 129 (1.000)
+PASS  A1c 1920x1080 viewer no page errors
+PASS  A1c 1920x1080 full no page errors
+PASS  A1 320x700 no horizontal overflow, host on
+
+57 passed, 17 failed  (BREAK=say-not-moved, must fail: A1 A2)
+failed: A1 | A2

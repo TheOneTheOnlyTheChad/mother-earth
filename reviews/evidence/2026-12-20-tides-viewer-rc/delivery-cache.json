@@ -1,0 +1,1491 @@
+{
+ "keys": {
+  "main": {
+   "tides.js": "202612260100",
+   "tides-model.js": "202612260100",
+   "tides.css": "202612260100",
+   "tides-viewer.js": null,
+   "tides-viewer.css": null
+  },
+  "rc": {
+   "tides.js": "202612260100",
+   "tides-model.js": "202612260100",
+   "tides.css": "202612260100",
+   "tides-viewer.js": "202612201000",
+   "tides-viewer.css": "202612201000"
+  }
+ },
+ "scenarios": {
+  "A fresh RC, 1440": {
+   "tree": "rc",
+   "desc": "new context, RC, no cache",
+   "primed": null,
+   "state": {
+    "host": "on",
+    "why": "",
+    "on": true,
+    "flat": false,
+    "rd": "tdv-say",
+    "ex": "tdv-say",
+    "says": 1,
+    "label": "Cross-section",
+    "three": "ok",
+    "bootstrap": true,
+    "cssApplied": "1680px"
+   },
+   "served": [
+    "/tides.html",
+    "/style.css?v=202612311200",
+    "/tides.css?v=202612260100",
+    "/tides-model.js?v=202612260100",
+    "/tides.js?v=202612260100",
+    "/tides-viewer.css?v=202612201000",
+    "/tides-viewer.js?v=202612201000"
+   ],
+   "checks": [
+    {
+     "name": "the RC page with its bootstrap",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "host on and fetched at the page's keys (?v=202612201000)",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "on",
+       "why": "",
+       "on": true,
+       "flat": false,
+       "rd": "tdv-say",
+       "ex": "tdv-say",
+       "says": 1,
+       "label": "Cross-section",
+       "three": "ok",
+       "bootstrap": true,
+       "cssApplied": "1680px"
+      },
+      "sv": [
+       "/tides.html",
+       "/style.css?v=202612311200",
+       "/tides.css?v=202612260100",
+       "/tides-model.js?v=202612260100",
+       "/tides.js?v=202612260100",
+       "/tides-viewer.css?v=202612201000",
+       "/tides-viewer.js?v=202612201000"
+      ]
+     }
+    },
+    {
+     "name": "3-D scene running",
+     "ok": true,
+     "detail": "ok"
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "on",
+      "why": "",
+      "on": true,
+      "flat": false,
+      "rd": "tdv-say",
+      "ex": "tdv-say",
+      "says": 1,
+      "label": "Cross-section",
+      "three": "ok",
+      "bootstrap": true,
+      "cssApplied": "1680px"
+     }
+    },
+    {
+     "name": "controls work: First quarter → 90°, readout says so",
+     "ok": true,
+     "detail": [
+      90,
+      "Moon at 90° from the Sun’s direction · first quarter · high-to-low difference 37% of the model’s largest"
+     ]
+    }
+   ]
+  },
+  "A fresh RC, 1024": {
+   "tree": "rc",
+   "desc": "new context, RC, no cache",
+   "primed": null,
+   "state": {
+    "host": "on",
+    "why": "",
+    "on": true,
+    "flat": false,
+    "rd": "tdv-say",
+    "ex": "tdv-say",
+    "says": 1,
+    "label": "Cross-section",
+    "three": "ok",
+    "bootstrap": true,
+    "cssApplied": "1680px"
+   },
+   "served": [
+    "/tides.html",
+    "/style.css?v=202612311200",
+    "/tides.css?v=202612260100",
+    "/tides-model.js?v=202612260100",
+    "/tides.js?v=202612260100",
+    "/tides-viewer.css?v=202612201000",
+    "/tides-viewer.js?v=202612201000"
+   ],
+   "checks": [
+    {
+     "name": "the RC page with its bootstrap",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "host on and fetched at the page's keys (?v=202612201000)",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "on",
+       "why": "",
+       "on": true,
+       "flat": false,
+       "rd": "tdv-say",
+       "ex": "tdv-say",
+       "says": 1,
+       "label": "Cross-section",
+       "three": "ok",
+       "bootstrap": true,
+       "cssApplied": "1680px"
+      },
+      "sv": [
+       "/tides.html",
+       "/style.css?v=202612311200",
+       "/tides.css?v=202612260100",
+       "/tides-model.js?v=202612260100",
+       "/tides.js?v=202612260100",
+       "/tides-viewer.css?v=202612201000",
+       "/tides-viewer.js?v=202612201000"
+      ]
+     }
+    },
+    {
+     "name": "3-D scene running",
+     "ok": true,
+     "detail": "ok"
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "on",
+      "why": "",
+      "on": true,
+      "flat": false,
+      "rd": "tdv-say",
+      "ex": "tdv-say",
+      "says": 1,
+      "label": "Cross-section",
+      "three": "ok",
+      "bootstrap": true,
+      "cssApplied": "1680px"
+     }
+    },
+    {
+     "name": "controls work: First quarter → 90°, readout says so",
+     "ok": true,
+     "detail": [
+      90,
+      "Moon at 90° from the Sun’s direction · first quarter · high-to-low difference 37% of the model’s largest"
+     ]
+    }
+   ]
+  },
+  "A fresh RC, 390": {
+   "tree": "rc",
+   "desc": "new context, RC, no cache",
+   "primed": null,
+   "state": {
+    "host": "on",
+    "why": "",
+    "on": true,
+    "flat": false,
+    "rd": "tdv-say",
+    "ex": "tdv-say",
+    "says": 1,
+    "label": "Cross-section",
+    "three": "ok",
+    "bootstrap": true,
+    "cssApplied": "1680px"
+   },
+   "served": [
+    "/tides.html",
+    "/style.css?v=202612311200",
+    "/tides.css?v=202612260100",
+    "/tides-model.js?v=202612260100",
+    "/tides.js?v=202612260100",
+    "/tides-viewer.css?v=202612201000",
+    "/tides-viewer.js?v=202612201000"
+   ],
+   "checks": [
+    {
+     "name": "the RC page with its bootstrap",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "host on and fetched at the page's keys (?v=202612201000)",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "on",
+       "why": "",
+       "on": true,
+       "flat": false,
+       "rd": "tdv-say",
+       "ex": "tdv-say",
+       "says": 1,
+       "label": "Cross-section",
+       "three": "ok",
+       "bootstrap": true,
+       "cssApplied": "1680px"
+      },
+      "sv": [
+       "/tides.html",
+       "/style.css?v=202612311200",
+       "/tides.css?v=202612260100",
+       "/tides-model.js?v=202612260100",
+       "/tides.js?v=202612260100",
+       "/tides-viewer.css?v=202612201000",
+       "/tides-viewer.js?v=202612201000"
+      ]
+     }
+    },
+    {
+     "name": "3-D scene running",
+     "ok": true,
+     "detail": "ok"
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "on",
+      "why": "",
+      "on": true,
+      "flat": false,
+      "rd": "tdv-say",
+      "ex": "tdv-say",
+      "says": 1,
+      "label": "Cross-section",
+      "three": "ok",
+      "bootstrap": true,
+      "cssApplied": "1680px"
+     }
+    },
+    {
+     "name": "controls work: First quarter → 90°, readout says so",
+     "ok": true,
+     "detail": [
+      90,
+      "Moon at 90° from the Sun’s direction · first quarter · high-to-low difference 37% of the model’s largest"
+     ]
+    }
+   ]
+  },
+  "A4 fresh RC, 1440, no WebGL": {
+   "tree": "rc",
+   "desc": "new context, RC, WebGL refused",
+   "primed": null,
+   "state": {
+    "host": "on",
+    "why": "",
+    "on": true,
+    "flat": true,
+    "rd": "tdv-say",
+    "ex": "tdv-say",
+    "says": 1,
+    "label": "Cross-section",
+    "three": "none",
+    "bootstrap": true,
+    "cssApplied": "1680px"
+   },
+   "served": [
+    "/tides.html",
+    "/style.css?v=202612311200",
+    "/tides.css?v=202612260100",
+    "/tides-model.js?v=202612260100",
+    "/tides.js?v=202612260100",
+    "/tides-viewer.css?v=202612201000",
+    "/tides-viewer.js?v=202612201000"
+   ],
+   "checks": [
+    {
+     "name": "host on and fetched at the page's keys (?v=202612201000)",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "on",
+       "why": "",
+       "on": true,
+       "flat": true,
+       "rd": "tdv-say",
+       "ex": "tdv-say",
+       "says": 1,
+       "label": "Cross-section",
+       "three": "none",
+       "bootstrap": true,
+       "cssApplied": "1680px"
+      },
+      "sv": [
+       "/tides.html",
+       "/style.css?v=202612311200",
+       "/tides.css?v=202612260100",
+       "/tides-model.js?v=202612260100",
+       "/tides.js?v=202612260100",
+       "/tides-viewer.css?v=202612201000",
+       "/tides-viewer.js?v=202612201000"
+      ]
+     }
+    },
+    {
+     "name": "no-3-D: tdv-flat set",
+     "ok": true,
+     "detail": {
+      "host": "on",
+      "why": "",
+      "on": true,
+      "flat": true,
+      "rd": "tdv-say",
+      "ex": "tdv-say",
+      "says": 1,
+      "label": "Cross-section",
+      "three": "none",
+      "bootstrap": true,
+      "cssApplied": "1680px"
+     }
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "on",
+      "why": "",
+      "on": true,
+      "flat": true,
+      "rd": "tdv-say",
+      "ex": "tdv-say",
+      "says": 1,
+      "label": "Cross-section",
+      "three": "none",
+      "bootstrap": true,
+      "cssApplied": "1680px"
+     }
+    },
+    {
+     "name": "controls work: First quarter → 90°, readout says so",
+     "ok": true,
+     "detail": [
+      90,
+      "Moon at 90° from the Sun’s direction · first quarter · high-to-low difference 37% of the model’s largest"
+     ]
+    }
+   ]
+  },
+  "B old cache (main), reload, RC": {
+   "tree": "rc",
+   "desc": "main primed, site switched to the RC, reload",
+   "primed": {
+    "tree": "main",
+    "url": "http://127.0.0.1:8899/tides.html",
+    "served": [
+     "/tides.html",
+     "/style.css?v=202612311200",
+     "/tides.css?v=202612260100",
+     "/tides-model.js?v=202612260100",
+     "/tides.js?v=202612260100"
+    ]
+   },
+   "state": {
+    "host": "on",
+    "why": "",
+    "on": true,
+    "flat": false,
+    "rd": "tdv-say",
+    "ex": "tdv-say",
+    "says": 1,
+    "label": "Cross-section",
+    "three": "ok",
+    "bootstrap": true,
+    "cssApplied": "1680px"
+   },
+   "served": [
+    "/tides.html",
+    "/tides-viewer.css?v=202612201000",
+    "/tides-viewer.js?v=202612201000"
+   ],
+   "checks": [
+    {
+     "name": "the page itself was revalidated (tides.html served)",
+     "ok": true,
+     "detail": [
+      "/tides.html",
+      "/tides-viewer.css?v=202612201000",
+      "/tides-viewer.js?v=202612201000"
+     ]
+    },
+    {
+     "name": "host on and fetched at the page's keys (?v=202612201000)",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "on",
+       "why": "",
+       "on": true,
+       "flat": false,
+       "rd": "tdv-say",
+       "ex": "tdv-say",
+       "says": 1,
+       "label": "Cross-section",
+       "three": "ok",
+       "bootstrap": true,
+       "cssApplied": "1680px"
+      },
+      "sv": [
+       "/tides.html",
+       "/tides-viewer.css?v=202612201000",
+       "/tides-viewer.js?v=202612201000"
+      ]
+     }
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "on",
+      "why": "",
+      "on": true,
+      "flat": false,
+      "rd": "tdv-say",
+      "ex": "tdv-say",
+      "says": 1,
+      "label": "Cross-section",
+      "three": "ok",
+      "bootstrap": true,
+      "cssApplied": "1680px"
+     }
+    },
+    {
+     "name": "controls work: First quarter → 90°, readout says so",
+     "ok": true,
+     "detail": [
+      90,
+      "Moon at 90° from the Sun’s direction · first quarter · high-to-low difference 37% of the model’s largest"
+     ]
+    }
+   ]
+  },
+  "C old cache (main), new page URL, RC": {
+   "tree": "rc",
+   "desc": "main primed, RC, navigation to a new page URL",
+   "primed": {
+    "tree": "main",
+    "url": "http://127.0.0.1:8899/tides.html",
+    "served": [
+     "/tides.html",
+     "/style.css?v=202612311200",
+     "/tides.css?v=202612260100",
+     "/tides-model.js?v=202612260100",
+     "/tides.js?v=202612260100"
+    ]
+   },
+   "state": {
+    "host": "on",
+    "why": "",
+    "on": true,
+    "flat": false,
+    "rd": "tdv-say",
+    "ex": "tdv-say",
+    "says": 1,
+    "label": "Cross-section",
+    "three": "ok",
+    "bootstrap": true,
+    "cssApplied": "1680px"
+   },
+   "served": [
+    "/tides.html?from=cache-check",
+    "/tides-viewer.css?v=202612201000",
+    "/tides-viewer.js?v=202612201000"
+   ],
+   "checks": [
+    {
+     "name": "host on and fetched at the page's keys (?v=202612201000)",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "on",
+       "why": "",
+       "on": true,
+       "flat": false,
+       "rd": "tdv-say",
+       "ex": "tdv-say",
+       "says": 1,
+       "label": "Cross-section",
+       "three": "ok",
+       "bootstrap": true,
+       "cssApplied": "1680px"
+      },
+      "sv": [
+       "/tides.html?from=cache-check",
+       "/tides-viewer.css?v=202612201000",
+       "/tides-viewer.js?v=202612201000"
+      ]
+     }
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "on",
+      "why": "",
+      "on": true,
+      "flat": false,
+      "rd": "tdv-say",
+      "ex": "tdv-say",
+      "says": 1,
+      "label": "Cross-section",
+      "three": "ok",
+      "bootstrap": true,
+      "cssApplied": "1680px"
+     }
+    },
+    {
+     "name": "controls work: First quarter → 90°, readout says so",
+     "ok": true,
+     "detail": [
+      90,
+      "Moon at 90° from the Sun’s direction · first quarter · high-to-low difference 37% of the model’s largest"
+     ]
+    }
+   ]
+  },
+  "C2 old cache (main), new page URL, RC, 390": {
+   "tree": "rc",
+   "desc": "main primed at 390, RC, navigation to a new page URL",
+   "primed": {
+    "tree": "main",
+    "url": "http://127.0.0.1:8899/tides.html",
+    "served": [
+     "/tides.html",
+     "/style.css?v=202612311200",
+     "/tides.css?v=202612260100",
+     "/tides-model.js?v=202612260100",
+     "/tides.js?v=202612260100"
+    ]
+   },
+   "state": {
+    "host": "on",
+    "why": "",
+    "on": true,
+    "flat": false,
+    "rd": "tdv-say",
+    "ex": "tdv-say",
+    "says": 1,
+    "label": "Cross-section",
+    "three": "ok",
+    "bootstrap": true,
+    "cssApplied": "1680px"
+   },
+   "served": [
+    "/tides.html?from=cache-check-390",
+    "/tides-viewer.css?v=202612201000",
+    "/tides-viewer.js?v=202612201000"
+   ],
+   "checks": [
+    {
+     "name": "host on and fetched at the page's keys (?v=202612201000)",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "on",
+       "why": "",
+       "on": true,
+       "flat": false,
+       "rd": "tdv-say",
+       "ex": "tdv-say",
+       "says": 1,
+       "label": "Cross-section",
+       "three": "ok",
+       "bootstrap": true,
+       "cssApplied": "1680px"
+      },
+      "sv": [
+       "/tides.html?from=cache-check-390",
+       "/tides-viewer.css?v=202612201000",
+       "/tides-viewer.js?v=202612201000"
+      ]
+     }
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "on",
+      "why": "",
+      "on": true,
+      "flat": false,
+      "rd": "tdv-say",
+      "ex": "tdv-say",
+      "says": 1,
+      "label": "Cross-section",
+      "three": "ok",
+      "bootstrap": true,
+      "cssApplied": "1680px"
+     }
+    },
+    {
+     "name": "controls work: First quarter → 90°, readout says so",
+     "ok": true,
+     "detail": [
+      90,
+      "Moon at 90° from the Sun’s direction · first quarter · high-to-low difference 37% of the model’s largest"
+     ]
+    }
+   ]
+  },
+  "D fresh ?design=full, 1440": {
+   "tree": "rc",
+   "desc": "new context, RC, ?design=full",
+   "primed": null,
+   "state": {
+    "host": "absent",
+    "why": null,
+    "on": false,
+    "flat": false,
+    "rd": "td-side",
+    "ex": "td-side",
+    "says": 0,
+    "label": "Cross-section and explanation",
+    "three": "ok",
+    "bootstrap": true,
+    "cssApplied": "1320px"
+   },
+   "served": [
+    "/tides.html?design=full",
+    "/style.css?v=202612311200",
+    "/tides.css?v=202612260100",
+    "/tides-model.js?v=202612260100",
+    "/tides.js?v=202612260100"
+   ],
+   "checks": [
+    {
+     "name": "released page and no host file requested",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "absent",
+       "why": null,
+       "on": false,
+       "flat": false,
+       "rd": "td-side",
+       "ex": "td-side",
+       "says": 0,
+       "label": "Cross-section and explanation",
+       "three": "ok",
+       "bootstrap": true,
+       "cssApplied": "1320px"
+      },
+      "host": []
+     }
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "absent",
+      "why": null,
+      "on": false,
+      "flat": false,
+      "rd": "td-side",
+      "ex": "td-side",
+      "says": 0,
+      "label": "Cross-section and explanation",
+      "three": "ok",
+      "bootstrap": true,
+      "cssApplied": "1320px"
+     }
+    },
+    {
+     "name": "controls work: First quarter → 90°, readout says so",
+     "ok": true,
+     "detail": [
+      90,
+      "Moon at 90° from the Sun’s direction · first quarter · high-to-low difference 37% of the model’s largest"
+     ]
+    }
+   ]
+  },
+  "E ?design=full, main cached": {
+   "tree": "rc",
+   "desc": "main primed, RC, ?design=full",
+   "primed": {
+    "tree": "main",
+    "url": "http://127.0.0.1:8899/tides.html",
+    "served": [
+     "/tides.html",
+     "/style.css?v=202612311200",
+     "/tides.css?v=202612260100",
+     "/tides-model.js?v=202612260100",
+     "/tides.js?v=202612260100"
+    ]
+   },
+   "state": {
+    "host": "absent",
+    "why": null,
+    "on": false,
+    "flat": false,
+    "rd": "td-side",
+    "ex": "td-side",
+    "says": 0,
+    "label": "Cross-section and explanation",
+    "three": "ok",
+    "bootstrap": true,
+    "cssApplied": "1320px"
+   },
+   "served": [
+    "/tides.html?design=full"
+   ],
+   "checks": [
+    {
+     "name": "released page and no host file requested",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "absent",
+       "why": null,
+       "on": false,
+       "flat": false,
+       "rd": "td-side",
+       "ex": "td-side",
+       "says": 0,
+       "label": "Cross-section and explanation",
+       "three": "ok",
+       "bootstrap": true,
+       "cssApplied": "1320px"
+      },
+      "host": []
+     }
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "absent",
+      "why": null,
+      "on": false,
+      "flat": false,
+      "rd": "td-side",
+      "ex": "td-side",
+      "says": 0,
+      "label": "Cross-section and explanation",
+      "three": "ok",
+      "bootstrap": true,
+      "cssApplied": "1320px"
+     }
+    },
+    {
+     "name": "controls work: First quarter → 90°, readout says so",
+     "ok": true,
+     "detail": [
+      90,
+      "Moon at 90° from the Sun’s direction · first quarter · high-to-low difference 37% of the model’s largest"
+     ]
+    }
+   ]
+  },
+  "E2 ?design=full, RC host cached": {
+   "tree": "rc",
+   "desc": "RC primed (host cached), then ?design=full",
+   "primed": {
+    "tree": "rc",
+    "url": "http://127.0.0.1:8899/tides.html",
+    "served": [
+     "/tides.html",
+     "/style.css?v=202612311200",
+     "/tides.css?v=202612260100",
+     "/tides-model.js?v=202612260100",
+     "/tides.js?v=202612260100",
+     "/tides-viewer.css?v=202612201000",
+     "/tides-viewer.js?v=202612201000"
+    ]
+   },
+   "state": {
+    "host": "absent",
+    "why": null,
+    "on": false,
+    "flat": false,
+    "rd": "td-side",
+    "ex": "td-side",
+    "says": 0,
+    "label": "Cross-section and explanation",
+    "three": "ok",
+    "bootstrap": true,
+    "cssApplied": "1320px"
+   },
+   "served": [
+    "/tides.html?design=full"
+   ],
+   "checks": [
+    {
+     "name": "released page; no host code runs although its files are cached",
+     "ok": true,
+     "detail": {
+      "host": "absent",
+      "why": null,
+      "on": false,
+      "flat": false,
+      "rd": "td-side",
+      "ex": "td-side",
+      "says": 0,
+      "label": "Cross-section and explanation",
+      "three": "ok",
+      "bootstrap": true,
+      "cssApplied": "1320px"
+     }
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "absent",
+      "why": null,
+      "on": false,
+      "flat": false,
+      "rd": "td-side",
+      "ex": "td-side",
+      "says": 0,
+      "label": "Cross-section and explanation",
+      "three": "ok",
+      "bootstrap": true,
+      "cssApplied": "1320px"
+     }
+    },
+    {
+     "name": "controls work: First quarter → 90°, readout says so",
+     "ok": true,
+     "detail": [
+      90,
+      "Moon at 90° from the Sun’s direction · first quarter · high-to-low difference 37% of the model’s largest"
+     ]
+    }
+   ]
+  },
+  "F main page still cached, same URL, RC on the site": {
+   "tree": "rc",
+   "desc": "main primed, RC on the site, navigation to the same URL within max-age",
+   "primed": {
+    "tree": "main",
+    "url": "http://127.0.0.1:8899/tides.html",
+    "served": [
+     "/tides.html",
+     "/style.css?v=202612311200",
+     "/tides.css?v=202612260100",
+     "/tides-model.js?v=202612260100",
+     "/tides.js?v=202612260100"
+    ]
+   },
+   "state": {
+    "host": "absent",
+    "why": null,
+    "on": false,
+    "flat": false,
+    "rd": "td-side",
+    "ex": "td-side",
+    "says": 0,
+    "label": "Cross-section and explanation",
+    "three": "ok",
+    "bootstrap": false,
+    "cssApplied": "1320px"
+   },
+   "served": [],
+   "checks": [
+    {
+     "name": "nothing re-fetched; the cached main page runs whole: no bootstrap, released page",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "absent",
+       "why": null,
+       "on": false,
+       "flat": false,
+       "rd": "td-side",
+       "ex": "td-side",
+       "says": 0,
+       "label": "Cross-section and explanation",
+       "three": "ok",
+       "bootstrap": false,
+       "cssApplied": "1320px"
+      },
+      "sv": []
+     }
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "absent",
+      "why": null,
+      "on": false,
+      "flat": false,
+      "rd": "td-side",
+      "ex": "td-side",
+      "says": 0,
+      "label": "Cross-section and explanation",
+      "three": "ok",
+      "bootstrap": false,
+      "cssApplied": "1320px"
+     }
+    },
+    {
+     "name": "controls work: First quarter → 90°, readout says so",
+     "ok": true,
+     "detail": [
+      90,
+      "Moon at 90° from the Sun’s direction · first quarter · high-to-low difference 37% of the model’s largest"
+     ]
+    }
+   ]
+  },
+  "N negative control: main page, RC files on the site": {
+   "tree": "neg",
+   "desc": "new context, main tides.html while the host files exist",
+   "primed": null,
+   "state": {
+    "host": "absent",
+    "why": null,
+    "on": false,
+    "flat": false,
+    "rd": "td-side",
+    "ex": "td-side",
+    "says": 0,
+    "label": "Cross-section and explanation",
+    "three": "ok",
+    "bootstrap": false,
+    "cssApplied": "1320px"
+   },
+   "served": [
+    "/tides.html",
+    "/style.css?v=202612311200",
+    "/tides.css?v=202612260100",
+    "/tides-model.js?v=202612260100",
+    "/tides.js?v=202612260100"
+   ],
+   "checks": [
+    {
+     "name": "released page and no host file requested",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "absent",
+       "why": null,
+       "on": false,
+       "flat": false,
+       "rd": "td-side",
+       "ex": "td-side",
+       "says": 0,
+       "label": "Cross-section and explanation",
+       "three": "ok",
+       "bootstrap": false,
+       "cssApplied": "1320px"
+      },
+      "host": []
+     }
+    },
+    {
+     "name": "so the bootstrap is what delivers the host",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "absent",
+      "why": null,
+      "on": false,
+      "flat": false,
+      "rd": "td-side",
+      "ex": "td-side",
+      "says": 0,
+      "label": "Cross-section and explanation",
+      "three": "ok",
+      "bootstrap": false,
+      "cssApplied": "1320px"
+     }
+    },
+    {
+     "name": "controls work: First quarter → 90°, readout says so",
+     "ok": true,
+     "detail": [
+      90,
+      "Moon at 90° from the Sun’s direction · first quarter · high-to-low difference 37% of the model’s largest"
+     ]
+    }
+   ]
+  },
+  "R main page after the RC host was cached (rollback shape)": {
+   "tree": "main",
+   "desc": "RC primed (host cached), site switched to main, new page URL",
+   "primed": {
+    "tree": "rc",
+    "url": "http://127.0.0.1:8899/tides.html",
+    "served": [
+     "/tides.html",
+     "/style.css?v=202612311200",
+     "/tides.css?v=202612260100",
+     "/tides-model.js?v=202612260100",
+     "/tides.js?v=202612260100",
+     "/tides-viewer.css?v=202612201000",
+     "/tides-viewer.js?v=202612201000"
+    ]
+   },
+   "state": {
+    "host": "absent",
+    "why": null,
+    "on": false,
+    "flat": false,
+    "rd": "td-side",
+    "ex": "td-side",
+    "says": 0,
+    "label": "Cross-section and explanation",
+    "three": "ok",
+    "bootstrap": false,
+    "cssApplied": "1320px"
+   },
+   "served": [
+    "/tides.html?from=rollback"
+   ],
+   "checks": [
+    {
+     "name": "released page; cached host files are never used without the bootstrap",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "absent",
+       "why": null,
+       "on": false,
+       "flat": false,
+       "rd": "td-side",
+       "ex": "td-side",
+       "says": 0,
+       "label": "Cross-section and explanation",
+       "three": "ok",
+       "bootstrap": false,
+       "cssApplied": "1320px"
+      },
+      "sv": [
+       "/tides.html?from=rollback"
+      ]
+     }
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "absent",
+      "why": null,
+      "on": false,
+      "flat": false,
+      "rd": "td-side",
+      "ex": "td-side",
+      "says": 0,
+      "label": "Cross-section and explanation",
+      "three": "ok",
+      "bootstrap": false,
+      "cssApplied": "1320px"
+     }
+    },
+    {
+     "name": "controls work: First quarter → 90°, readout says so",
+     "ok": true,
+     "detail": [
+      90,
+      "Moon at 90° from the Sun’s direction · first quarter · high-to-low difference 37% of the model’s largest"
+     ]
+    }
+   ]
+  },
+  "I host files missing, 1440": {
+   "tree": "nohost",
+   "desc": "RC page, both host files 404",
+   "primed": null,
+   "state": {
+    "host": "absent",
+    "why": null,
+    "on": false,
+    "flat": false,
+    "rd": "td-side",
+    "ex": "td-side",
+    "says": 0,
+    "label": "Cross-section and explanation",
+    "three": "ok",
+    "bootstrap": true,
+    "cssApplied": "1320px"
+   },
+   "served": [
+    "/tides.html",
+    "/style.css?v=202612311200",
+    "/tides.css?v=202612260100",
+    "/tides-model.js?v=202612260100",
+    "/tides.js?v=202612260100",
+    "/tides-viewer.css?v=202612201000"
+   ],
+   "checks": [
+    {
+     "name": "expected fallback: released page; the script is never requested (it waits for the style sheet)",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "absent",
+       "why": null,
+       "on": false,
+       "flat": false,
+       "rd": "td-side",
+       "ex": "td-side",
+       "says": 0,
+       "label": "Cross-section and explanation",
+       "three": "ok",
+       "bootstrap": true,
+       "cssApplied": "1320px"
+      },
+      "sv": [
+       "/tides-viewer.css?v=202612201000"
+      ]
+     }
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "absent",
+      "why": null,
+      "on": false,
+      "flat": false,
+      "rd": "td-side",
+      "ex": "td-side",
+      "says": 0,
+      "label": "Cross-section and explanation",
+      "three": "ok",
+      "bootstrap": true,
+      "cssApplied": "1320px"
+     }
+    },
+    {
+     "name": "controls work: First quarter → 90°, readout says so",
+     "ok": true,
+     "detail": [
+      90,
+      "Moon at 90° from the Sun’s direction · first quarter · high-to-low difference 37% of the model’s largest"
+     ]
+    }
+   ]
+  },
+  "I host files missing, 390": {
+   "tree": "nohost",
+   "desc": "RC page, both host files 404",
+   "primed": null,
+   "state": {
+    "host": "absent",
+    "why": null,
+    "on": false,
+    "flat": false,
+    "rd": "td-side",
+    "ex": "td-side",
+    "says": 0,
+    "label": "Cross-section and explanation",
+    "three": "ok",
+    "bootstrap": true,
+    "cssApplied": "1320px"
+   },
+   "served": [
+    "/tides.html",
+    "/style.css?v=202612311200",
+    "/tides.css?v=202612260100",
+    "/tides-model.js?v=202612260100",
+    "/tides.js?v=202612260100",
+    "/tides-viewer.css?v=202612201000"
+   ],
+   "checks": [
+    {
+     "name": "expected fallback: released page; the script is never requested (it waits for the style sheet)",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "absent",
+       "why": null,
+       "on": false,
+       "flat": false,
+       "rd": "td-side",
+       "ex": "td-side",
+       "says": 0,
+       "label": "Cross-section and explanation",
+       "three": "ok",
+       "bootstrap": true,
+       "cssApplied": "1320px"
+      },
+      "sv": [
+       "/tides-viewer.css?v=202612201000"
+      ]
+     }
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "absent",
+      "why": null,
+      "on": false,
+      "flat": false,
+      "rd": "td-side",
+      "ex": "td-side",
+      "says": 0,
+      "label": "Cross-section and explanation",
+      "three": "ok",
+      "bootstrap": true,
+      "cssApplied": "1320px"
+     }
+    },
+    {
+     "name": "controls work: First quarter → 90°, readout says so",
+     "ok": true,
+     "detail": [
+      90,
+      "Moon at 90° from the Sun’s direction · first quarter · high-to-low difference 37% of the model’s largest"
+     ]
+    }
+   ]
+  },
+  "J host script bytes differ (SRI)": {
+   "tree": "badjs",
+   "desc": "RC page, script bytes altered",
+   "primed": null,
+   "state": {
+    "host": "absent",
+    "why": null,
+    "on": false,
+    "flat": false,
+    "rd": "td-side",
+    "ex": "td-side",
+    "says": 0,
+    "label": "Cross-section and explanation",
+    "three": "ok",
+    "bootstrap": true,
+    "cssApplied": "1320px"
+   },
+   "served": [
+    "/tides.html",
+    "/style.css?v=202612311200",
+    "/tides.css?v=202612260100",
+    "/tides-model.js?v=202612260100",
+    "/tides.js?v=202612260100",
+    "/tides-viewer.css?v=202612201000",
+    "/tides-viewer.js?v=202612201000"
+   ],
+   "checks": [
+    {
+     "name": "expected fallback: script requested and refused by SRI; released page; style sheet inert",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "absent",
+       "why": null,
+       "on": false,
+       "flat": false,
+       "rd": "td-side",
+       "ex": "td-side",
+       "says": 0,
+       "label": "Cross-section and explanation",
+       "three": "ok",
+       "bootstrap": true,
+       "cssApplied": "1320px"
+      }
+     }
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "absent",
+      "why": null,
+      "on": false,
+      "flat": false,
+      "rd": "td-side",
+      "ex": "td-side",
+      "says": 0,
+      "label": "Cross-section and explanation",
+      "three": "ok",
+      "bootstrap": true,
+      "cssApplied": "1320px"
+     }
+    },
+    {
+     "name": "controls work: First quarter → 90°, readout says so",
+     "ok": true,
+     "detail": [
+      90,
+      "Moon at 90° from the Sun’s direction · first quarter · high-to-low difference 37% of the model’s largest"
+     ]
+    }
+   ]
+  },
+  "K host style sheet bytes differ (SRI)": {
+   "tree": "badcss",
+   "desc": "RC page, style sheet bytes altered",
+   "primed": null,
+   "state": {
+    "host": "absent",
+    "why": null,
+    "on": false,
+    "flat": false,
+    "rd": "td-side",
+    "ex": "td-side",
+    "says": 0,
+    "label": "Cross-section and explanation",
+    "three": "ok",
+    "bootstrap": true,
+    "cssApplied": "1320px"
+   },
+   "served": [
+    "/tides.html",
+    "/style.css?v=202612311200",
+    "/tides.css?v=202612260100",
+    "/tides-model.js?v=202612260100",
+    "/tides.js?v=202612260100",
+    "/tides-viewer.css?v=202612201000"
+   ],
+   "checks": [
+    {
+     "name": "expected fallback: style sheet refused; the script is never requested; released page",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "absent",
+       "why": null,
+       "on": false,
+       "flat": false,
+       "rd": "td-side",
+       "ex": "td-side",
+       "says": 0,
+       "label": "Cross-section and explanation",
+       "three": "ok",
+       "bootstrap": true,
+       "cssApplied": "1320px"
+      },
+      "sv": [
+       "/tides-viewer.css?v=202612201000"
+      ]
+     }
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "absent",
+      "why": null,
+      "on": false,
+      "flat": false,
+      "rd": "td-side",
+      "ex": "td-side",
+      "says": 0,
+      "label": "Cross-section and explanation",
+      "three": "ok",
+      "bootstrap": true,
+      "cssApplied": "1320px"
+     }
+    },
+    {
+     "name": "controls work: First quarter → 90°, readout says so",
+     "ok": true,
+     "detail": [
+      90,
+      "Moon at 90° from the Sun’s direction · first quarter · high-to-low difference 37% of the model’s largest"
+     ]
+    }
+   ]
+  },
+  "L style sheet served, script missing": {
+   "tree": "nojs",
+   "desc": "RC page, script 404",
+   "primed": null,
+   "state": {
+    "host": "absent",
+    "why": null,
+    "on": false,
+    "flat": false,
+    "rd": "td-side",
+    "ex": "td-side",
+    "says": 0,
+    "label": "Cross-section and explanation",
+    "three": "ok",
+    "bootstrap": true,
+    "cssApplied": "1320px"
+   },
+   "served": [
+    "/tides.html",
+    "/style.css?v=202612311200",
+    "/tides.css?v=202612260100",
+    "/tides-model.js?v=202612260100",
+    "/tides.js?v=202612260100",
+    "/tides-viewer.css?v=202612201000",
+    "/tides-viewer.js?v=202612201000"
+   ],
+   "checks": [
+    {
+     "name": "expected fallback: the style sheet alone changes nothing (max-width as released, no class)",
+     "ok": true,
+     "detail": {
+      "host": "absent",
+      "why": null,
+      "on": false,
+      "flat": false,
+      "rd": "td-side",
+      "ex": "td-side",
+      "says": 0,
+      "label": "Cross-section and explanation",
+      "three": "ok",
+      "bootstrap": true,
+      "cssApplied": "1320px"
+     }
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "absent",
+      "why": null,
+      "on": false,
+      "flat": false,
+      "rd": "td-side",
+      "ex": "td-side",
+      "says": 0,
+      "label": "Cross-section and explanation",
+      "three": "ok",
+      "bootstrap": true,
+      "cssApplied": "1320px"
+     }
+    },
+    {
+     "name": "controls work: First quarter → 90°, readout says so",
+     "ok": true,
+     "detail": [
+      90,
+      "Moon at 90° from the Sun’s direction · first quarter · high-to-low difference 37% of the model’s largest"
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "pass": 63,
+  "fail": 0
+ }
+}

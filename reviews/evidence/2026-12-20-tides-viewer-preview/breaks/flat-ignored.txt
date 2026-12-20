@@ -1,0 +1,23 @@
+FAIL  A7 390x844 no WebGL: tdv-flat; state line text as released; cross-section directly under it  {"flat":false,"gap":754}
+PASS  A7 390x844 no WebGL: camera group exactly as released (F9 carried: hidden=true, display flex)
+PASS  A7 390x844 no WebGL: presets and modes drive the cross-section and readout
+FAIL  A7 1024x768 no WebGL: tdv-flat; state line text as released; cross-section directly under it  {"flat":false,"gap":236}
+PASS  A7 1024x768 no WebGL: camera group exactly as released (F9 carried: hidden=true, display flex)
+PASS  A7 1024x768 no WebGL: presets and modes drive the cross-section and readout
+FAIL  A7 1440x900 no WebGL: tdv-flat; state line text as released; cross-section directly under it  {"flat":false,"gap":258}
+PASS  A7 1440x900 no WebGL: camera group exactly as released (F9 carried: hidden=true, display flex)
+PASS  A7 1440x900 no WebGL: presets and modes drive the cross-section and readout
+FAIL  A7 390x844 library blocked: tdv-flat; state line text as released; cross-section directly under it  {"flat":false,"gap":754}
+PASS  A7 390x844 library blocked: camera group exactly as released (F9 carried: hidden=true, display flex)
+PASS  A7 390x844 library blocked: presets and modes drive the cross-section and readout
+FAIL  A7 1024x768 library blocked: tdv-flat; state line text as released; cross-section directly under it  {"flat":false,"gap":236}
+PASS  A7 1024x768 library blocked: camera group exactly as released (F9 carried: hidden=true, display flex)
+PASS  A7 1024x768 library blocked: presets and modes drive the cross-section and readout
+FAIL  A7 1440x900 library blocked: tdv-flat; state line text as released; cross-section directly under it  {"flat":false,"gap":258}
+PASS  A7 1440x900 library blocked: camera group exactly as released (F9 carried: hidden=true, display flex)
+PASS  A7 1440x900 library blocked: presets and modes drive the cross-section and readout
+PASS  A7 1440x900 with 3-D: camera group display flex equals released flex
+PASS  A7 1024x768 with 3-D: camera group display flex equals released flex
+
+14 passed, 6 failed  (BREAK=flat-ignored, must fail: A7)
+failed: A7

@@ -1,0 +1,7 @@
+FAIL  A11 ?design=full: no host request, no host classes, and <main> identical to the released page (main d8f0b4d8) after load
+PASS  A13 requests at load = released + exactly the two host files
+PASS  A13 no request on any control, Play or resize
+PASS  A14 model line, lede, "How this works", "Sources and method" (picture dates and credits), dedication and header identical to released; dedication last in <main>; no clock
+
+3 passed, 1 failed  (BREAK=full-ignored, must fail: A11 A13)
+failed: A11

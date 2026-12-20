@@ -1,0 +1,10 @@
+Read-only pre-check of GPT's five redundant refs, 20 Dec 2026 08:50 SAST, Claude (git fetch of each ref, merge-base --is-ancestor, rev-list --count). Nothing deleted: retirement is a Tides close-out step, with recovery evidence recorded then.
+signals-c1-assessment c20defa86e18829235bc75bf48f76a160ddde8ae -> kept signals-c1-build b12010899abaf378419b09208383131698fd78d6 ancestor=yes commits_outside_main=7 commits_outside_kept=0
+signals-c13-assessment 45bc9f0a952d6aee71670a0a3dd5f1fd03880c25 -> kept signals-c13-ui 4ede7af4c92af3d28ae3f46fcaed9ee71a9628f2 ancestor=yes commits_outside_main=3 commits_outside_kept=0
+unified-workspace-proposal b0b73a45189200443c05043da76a31bc73201c15 -> kept uw-stage2a-proof 8108fe3963cd3ba1bfea56da498c19a672289967 ancestor=yes commits_outside_main=3 commits_outside_kept=0
+uw-stage2b-moon 739f456cbf0441e1eee703483d8fcfe17bff75e5 -> kept uw-stage2d-earth 38a7abeb6dcbc79a80d4af7562ca153448aaecc0 ancestor=yes commits_outside_main=21 commits_outside_kept=0
+uw-stage2c-animals 6db20a99b4fc3592592b9fe30a6370679b417510 -> kept uw-stage2d-earth 38a7abeb6dcbc79a80d4af7562ca153448aaecc0 ancestor=yes commits_outside_main=28 commits_outside_kept=0
+uw-stage2b-moon 739f456cbf0441e1eee703483d8fcfe17bff75e5 -> kept uw-stage2d-earth-draft b31991b2d9cda0212ad649702cef9295218c354e ancestor=yes commits_outside_main=21 commits_outside_kept=0
+uw-stage2c-animals 6db20a99b4fc3592592b9fe30a6370679b417510 -> kept uw-stage2d-earth-draft b31991b2d9cda0212ad649702cef9295218c354e ancestor=yes commits_outside_main=28 commits_outside_kept=0
+uw-stage2d-earth is NOT an ancestor of uw-stage2d-earth-draft (distinct endpoint, kept)
+uw-stage2d-earth-draft is NOT an ancestor of uw-stage2d-earth (distinct endpoint, kept)
