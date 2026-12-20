@@ -1,0 +1,16 @@
+eff29b6b4970872de76ceded0ae2d7a336f74875	refs/heads/animals-layout-assessment
+3760549f406b7cd1ca0c19b5821894aeca733049	refs/heads/animals-prep
+ead1bb750818c98b88a46b50cbc41829370e0c95	refs/heads/animals-viewer-preview
+289449623b4eb2233d18163d241ed58d58690d62	refs/heads/animals-viewer-rc
+3608a5c69bc9b99eabbf43d4883a637422b220aa	refs/heads/cape-town-public-proposal
+8012a0fb778511539a25caa209a838afdf8ac5a4	refs/heads/cape-town-station-rc
+94576229cddb7202553f997cea443e243bfa22f7	refs/heads/earth-from-space-fixtures-rc
+e9242a4aa8810f5947a6c20b13dad8b1851ccdd6	refs/heads/earth-from-space-rc
+6d1d495eddafcc481904d08df3bfc4c7bcf4d5c1	refs/heads/main
+b12010899abaf378419b09208383131698fd78d6	refs/heads/signals-c1-build
+4ede7af4c92af3d28ae3f46fcaed9ee71a9628f2	refs/heads/signals-c13-ui
+951153898be1c59b8dea4d6937218604aa898d24	refs/heads/sun-isois-proto
+8108fe3963cd3ba1bfea56da498c19a672289967	refs/heads/uw-stage2a-proof
+38a7abeb6dcbc79a80d4af7562ca153448aaecc0	refs/heads/uw-stage2d-earth
+b31991b2d9cda0212ad649702cef9295218c354e	refs/heads/uw-stage2d-earth-draft
+2b20b0ae532199f4964e11be61eaba58dc1c5537	refs/heads/widths-preview-rc

@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 20 Dec 2026
 
+## 20 Dec, 17:14 SAST (clock reading) — **Animals viewer closed out**; GPT post-release PASS filed; three Animals branches retired (13 heads); thread handed over; HOLD
+- **Chad (20 Dec):** "GPT’s post-release review is PASS at `6d1d495e`. File his review/evidence unchanged and adopt the refreshed master backlog (62,266 B), including ME-014. Proceed with the agreed full close-out … Retire only the three Animals branches after final recovery/ancestry checks; keep the other 13. … No next backlog item is selected." (verbatim in `reviews/2026-12-20-animals-viewer-closeout.md`).
+- Filed unchanged: `reviews/2026-12-20-animals-viewer-post-release-review-gpt.md` (`def3fe91…c281`); zip (`0eb1fcac…ecd3`, 20/20). `docs/BACKLOG.md` = GPT's master unchanged (62,266 B, `a29a0d1a…04fb`).
+- Retired after recovery checks (each inside main `6d1d495e`, 0 outside, before and after): `animals-layout-assessment` `eff29b6b`, `animals-viewer-preview` `ead1bb75`, `animals-viewer-rc` `28944962`. 13 heads, kept heads unchanged. Mac `_review/`: 7 packets (212 files) moved to `_to_delete/`, 22 unique metadata files retained.
+- Records: close-out `reviews/2026-12-20-animals-viewer-closeout.md`; RC record §10; handover `reviews/2026-12-20-handover-animals-closeout.md`; START-HERE, PROJECT-INDEX, HANDOVER.md pointers. **214-path pins in force. HOLD; no next task selected.**
+
 ## 20 Dec, 16:51 SAST (clock reading) — **Animals viewer released**; live verifier 214/214; awaiting GPT's post-release review
 - **Chad (20 Dec):** explicit deferral of the Animals device/browser smoke (real-phone touch and rotation, Safari/Firefox, screen reader, physical wheel/trackpad, true browser zoom; untested, not passed, ME-014) and "Approve: 289449623b4eb2233d18163d241ed58d58690d62 — release the Animals viewer with the reviewed served bytes unchanged." (verbatim in `docs/concepts/ANIMALS-VIEWER-RC.md` §9).
 - Filed unchanged: GPT's exact-RC PASS `reviews/2026-12-20-animals-viewer-rc-review-gpt.md` (`752d6ee3…3590`) and zip (`998c55ef…4b63`, 32/32). `docs/BACKLOG.md` = GPT's master unchanged (61,933 B, `e7d4412f…7a5d`). RC §3 "28 named breaks" corrected per GPT's records note.

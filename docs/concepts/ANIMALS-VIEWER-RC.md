@@ -99,3 +99,9 @@ node phase1/animals-viewer-rc-cache.cjs <main export> <clean dir> <dir with alte
 - **The 214-path pins are now in force** (manifest `3b851644…4c68`, verifier `5da628ca…7f2d`); rollback as §6 (Tides pins at 212/212).
 
 **HOLD** for GPT's post-release review. Then the Animals close-out (records, master backlog, scoped cleanup, Mac mirror, Project pointers, handover; retire only `animals-layout-assessment`, `animals-viewer-preview` and `animals-viewer-rc` after recovery and ancestry checks; keep the other 13 heads).
+
+## 10. Post-release review and close-out (20 Dec 2026)
+- **GPT post-release review: PASS, no rollback**, filed unchanged (`reviews/2026-12-20-animals-viewer-post-release-review-gpt.md`, `def3fe91…c281`; zip `0eb1fcac…ecd3`, own manifest 20/20). GPT audited the retained 214 rows and ran a native Chrome functional smoke. Provenance qualification carried: `live-verify-report-raw.json` was rebuilt from the pinned rows and run metadata; its hash equals the in-page report hash recorded by Claude, not one GPT captured.
+- `docs/BACKLOG.md` = GPT's 62,266 B master (`a29a0d1a…04fb`), adopted unchanged; ME-014 records the full Animals deferral, all untested.
+- **Branches retired** after recovery checks: the three Animals branches (inside main); 13 heads remain. Table and evidence: `reviews/2026-12-20-animals-viewer-closeout.md` §3, `reviews/evidence/2026-12-20-animals-closeout/`.
+- **Closed:** the accepted Animals layout scope. Carried: F1–F7, ME-014. In force: the 214-path pins. Rollback as §6. HOLD; no next task selected.

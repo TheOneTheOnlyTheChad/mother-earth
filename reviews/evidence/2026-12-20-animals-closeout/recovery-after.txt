@@ -1,0 +1,5 @@
+after deletion 17:11:22 SAST, main 6d1d495eddafcc481904d08df3bfc4c7bcf4d5c1
+eff29b6b4970872de76ceded0ae2d7a336f74875 ancestor-of-main yes; eff29b6b 2026-12-20 Animals layout assessment rev 3 (docs/evidence onl
+ead1bb750818c98b88a46b50cbc41829370e0c95 ancestor-of-main yes; ead1bb75 2026-12-20 Records: GPT's Animals viewer preview rev 2 rechec
+289449623b4eb2233d18163d241ed58d58690d62 ancestor-of-main yes; 28944962 2026-12-20 Animals viewer RC: record, real-cache delivery har
+Restore a name with: git push origin <sha>:refs/heads/<name>
