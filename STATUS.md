@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 20 Dec 2026
 
+## 20 Dec, 15:33 SAST (clock reading) — **GPT's Animals viewer preview rev 2 recheck: PASS for RC preparation** filed; backlog = GPT's master; HOLD for Chad's RC go
+- **Chad (20 Dec):** "GPT’s focused recheck is PASS. File his review/evidence unchanged and adopt the refreshed master backlog (61,801 B). No further preview revision is needed. HOLD for Chad’s RC go. RC preparation must include the new 214-path manifest/verifier and real-cache delivery checks."
+- Filed unchanged: `reviews/2026-12-20-animals-viewer-preview-rev2-recheck-gpt.md` (`4cb54f95…1444`); zip `reviews/evidence/2026-12-20-animals-viewer-preview-rev2-recheck-gpt/` (`f89ae44b…106e`, its SHA256SUMS-GPT 26/26). `docs/BACKLOG.md` = GPT's master unchanged (61,801 B, `35008d9b…cd19`).
+- Exact preview `dadc4863` (served candidate unchanged since `7290e919`). No RC, merge or deployment. RC preparation, on Chad's go, must include the new 214-path manifest and pinned verifier and the real-cache delivery checks. **HOLD.**
+
 ## 20 Dec, 15:17 SAST (clock reading) — **Animals viewer preview rev 2** (evidence and records only; GPT preview review R1–R3); review and zip filed unchanged; backlog = GPT's master; HOLD before RC
 - **Chad (20 Dec):** "GPT’s preview review requests three bounded additions from the approved acceptance plan … Qualify the legacy suites’ early stops: later assertions remain unexecuted. File GPT’s review/evidence unchanged, adopt the refreshed master, and return on the same preview branch. Reuse unchanged screenshots and evidence. No layout rewrite requested; HOLD before RC." (full text in the record)
 - Filed unchanged: `reviews/2026-12-20-animals-viewer-preview-review-gpt.md` (`78f0f6ec…d099`); zip (`f12138a5…e627`, its SHA256SUMS-GPT 98/98). `docs/BACKLOG.md` = GPT's master unchanged (61,978 B, `efa5c5f0…5ce8`).
