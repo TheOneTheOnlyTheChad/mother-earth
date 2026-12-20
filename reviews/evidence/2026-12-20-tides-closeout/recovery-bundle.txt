@@ -1,0 +1,10 @@
+Private recovery bundle (Mac only, not in Git): ~/Documents/Mother Earth/_preserved/2026-12-20-tides-closeout/retired-2026-12-20.bundle
+sha256 ca74ec3cde7f606e33e25b342694f840eb4e2fdbe238abda6f38978a0739eb7d, 31,156,222 B; created 2026-12-20 10:02 SAST by Claude with: git bundle create <file> refs/heads/retired/<8 names> ^fb814d7bd9c9dd56ece90bb6772f66371505cc34
+Prerequisite: fb814d7b (main records head). git bundle verify: OK (sha1).
+Contents: the five older tips (the three Tides tips are ancestors of fb814d7b, so git leaves them out; they are recoverable from main itself):
+c20defa86e18829235bc75bf48f76a160ddde8ae retired/signals-c1-assessment
+45bc9f0a952d6aee71670a0a3dd5f1fd03880c25 retired/signals-c13-assessment
+b0b73a45189200443c05043da76a31bc73201c15 retired/unified-workspace-proposal
+739f456cbf0441e1eee703483d8fcfe17bff75e5 retired/uw-stage2b-moon
+6db20a99b4fc3592592b9fe30a6370679b417510 retired/uw-stage2c-animals
+Recovery test: fresh clone at fb814d7b, git fetch <bundle> 'refs/heads/retired/*:refs/heads/recovered/*' -> 5/5 tips equal the remote tips before retirement.

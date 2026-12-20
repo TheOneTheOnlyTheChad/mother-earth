@@ -1,0 +1,13 @@
+Branch recovery checks before retirement, 2026-12-20 10:01:36 SAST, Claude. Fresh git ls-remote (heads-before.txt, 21 heads) and git fetch of each ref.
+Columns: retired ref | its tip | kept ref (recovery) | kept tip | tip is ancestor of kept | commits of tip outside kept | git cat-file -t tip | commits outside main
+tides-layout-assessment | 51aadd6efa94ec73dab99b624b0705c5f84bde26 | main | fb814d7bd9c9dd56ece90bb6772f66371505cc34 | yes | 0 | commit | 0
+tides-viewer-preview | 2aa38ad9b6a636954595bec79a77d538f7115a78 | main | fb814d7bd9c9dd56ece90bb6772f66371505cc34 | yes | 0 | commit | 0
+tides-viewer-rc | 9bde0f7cfcf1dfe5e95d9e0196842821c9d0fc00 | main | fb814d7bd9c9dd56ece90bb6772f66371505cc34 | yes | 0 | commit | 0
+signals-c1-assessment | c20defa86e18829235bc75bf48f76a160ddde8ae | signals-c1-build | b12010899abaf378419b09208383131698fd78d6 | yes | 0 | commit | 7
+signals-c13-assessment | 45bc9f0a952d6aee71670a0a3dd5f1fd03880c25 | signals-c13-ui | 4ede7af4c92af3d28ae3f46fcaed9ee71a9628f2 | yes | 0 | commit | 3
+unified-workspace-proposal | b0b73a45189200443c05043da76a31bc73201c15 | uw-stage2a-proof | 8108fe3963cd3ba1bfea56da498c19a672289967 | yes | 0 | commit | 3
+uw-stage2b-moon | 739f456cbf0441e1eee703483d8fcfe17bff75e5 | uw-stage2d-earth | 38a7abeb6dcbc79a80d4af7562ca153448aaecc0 | yes | 0 | commit | 21
+uw-stage2c-animals | 6db20a99b4fc3592592b9fe30a6370679b417510 | uw-stage2d-earth | 38a7abeb6dcbc79a80d4af7562ca153448aaecc0 | yes | 0 | commit | 28
+Further containment: unified-workspace-proposal in uw-stage2d-earth: yes; in uw-stage2d-earth-draft: yes; uw-stage2b-moon in draft: yes; uw-stage2c-animals in draft: yes
+Distinct endpoints kept: uw-stage2d-earth in draft: no; draft in uw-stage2d-earth: no; uw-stage2a-proof in uw-stage2d-earth: no
+Tides release: merge 97a21ccb parents: d8f0b4d8bad5ee79fb97c6cd4b19e38b217c4f18 9bde0f7cfcf1dfe5e95d9e0196842821c9d0fc00 

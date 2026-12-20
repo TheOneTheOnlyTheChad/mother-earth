@@ -111,3 +111,9 @@ node phase1/tides-viewer-rc-cache.cjs <main export> <clean dir> <dir with altere
 - **The 212-path pins are now in force** (manifest `3be9fa9d…6b1a`, verifier `2538411e…2267`); rollback as §6 (Timeline pins at 210/210).
 
 **HOLD** for GPT's post-release review. Then the Tides close-out: branch retirement under the recorded recovery checks (§8), records, Mac mirror and handover. No other work is started.
+
+## 10. Post-release review and close-out (20 Dec 2026)
+- **GPT post-release review: PASS, no rollback**, filed unchanged (`reviews/2026-12-20-tides-viewer-post-release-review-gpt.md`, `d363f298…9453`; zip `6e6b55e0…2a9c`, own manifest 24/24). GPT's fresh HTTPS audit 212/212, manifest OK; native Chrome smoke with the host on and with `?design=full`. Preservation limit carried: Claude's verifier runs kept summaries and report hashes, not the raw per-row arrays (run 3's inventory hash matches).
+- `docs/BACKLOG.md` = GPT's 61,432 B master (`0515aae6…4626`), adopted unchanged; ME-014 records the full Tides deferral, all untested.
+- **Branches retired** after recovery checks: the three Tides branches (inside main) and the five redundant older refs (each inside its kept descendant); 13 heads remain. Table and evidence: `reviews/2026-12-20-tides-viewer-closeout.md` §3, `reviews/evidence/2026-12-20-tides-closeout/`.
+- **Closed:** the accepted Tides layout scope. Carried: F5/F6, F8, F9, F10, ME-014. In force: the 212-path pins. Rollback as §6. HOLD; no next task selected.

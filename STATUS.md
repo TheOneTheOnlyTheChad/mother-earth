@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 20 Dec 2026
 
+## 20 Dec, 10:05 SAST (clock reading) — **Tides close-out and thread handover**; GPT post-release PASS filed; 8 branches retired (13 heads); records only; HOLD
+- **Chad (20 Dec):** full Tides close-out and handover after GPT's post-release PASS; "Then HOLD—no next task selected." (verbatim in `reviews/2026-12-20-tides-viewer-closeout.md`).
+- GPT's post-release review (**PASS, no rollback**) filed unchanged (`d363f298…9453`; zip `6e6b55e0…2a9c`, 24/24); `docs/BACKLOG.md` = GPT's 61,432 B master (`0515aae6…4626`), ME-014 = all Tides device smoke deferred, untested.
+- **Branches:** recovery-checked before and after (each old tip an ancestor of its kept head, 0 outside; Mac bundle of the five older tips, restored 5/5), then retired on GitHub's branches page: `tides-layout-assessment`, `tides-viewer-preview`, `tides-viewer-rc`, `signals-c1-assessment`, `signals-c13-assessment`, `unified-workspace-proposal`, `uw-stage2b-moon`, `uw-stage2c-animals`. **Observed 13 heads** incl. main; kept heads unchanged 13/13. Evidence `reviews/evidence/2026-12-20-tides-closeout/`.
+- Mac `_review/`: five Tides packets (166 files, 153 Git-identical) moved to `_to_delete/`; 13 unique metadata files retained (13/13 OK).
+- New handover `reviews/2026-12-20-handover-tides-closeout.md` (supersedes the Timeline handover); START-HERE §0/§2/§5/§6 (O22), PROJECT-INDEX, `TIDES-VIEWER-RC.md` §10 updated. 212-path pins in force; rollback `git revert -m 1 97a21ccb` → Timeline pins 210/210. **HOLD; no next task selected.**
+
 ## 20 Dec, 09:21 SAST (clock reading) — **Tides viewer released**; live verifier 212/212; awaiting GPT's post-release review
 - **Chad (20 Dec):** explicit deferral of the remaining Tides device smoke (real-phone touch/rotation, Safari, screen reader, physical wheel/trackpad, true zoom; untested, ME-014) and "Approve: 9bde0f7cfcf1dfe5e95d9e0196842821c9d0fc00" (verbatim in `docs/concepts/TIDES-VIEWER-RC.md` §9). GPT's master (61,619 B, `38ec5d39…8150`) adopted unchanged; it extends the exact-RC PASS to `9bde0f7c` by a records-only identity check.
 - **Merge** `97a21ccb` (tree = RC tree), pushed 09:09:42. **Pages** run 50594875833 success 09:11:12. **Pinned verifier** fetched from the site (sha matched) and run unchanged: run 1 211/212 (transient CDN 503 on an unchanged SIGNALS file), **runs 2 and 3 212/212 with manifest_ok**; run 3's rows hash-equal the pinned inventory. Live: host on, `?design=full` released. Evidence `reviews/evidence/2026-12-20-tides-viewer-rc/live-verify-after-release.json`.

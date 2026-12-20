@@ -1,0 +1,21 @@
+After retirement, 2026-12-20 10:03:59 SAST. Deleted on GitHub's branches page (built-in browser pane; the workspace proxy refuses push deletes). git ls-remote: 13 heads (heads-after.txt).
+Removed (diff of heads-before vs heads-after):
+  signals-c1-assessment
+  signals-c13-assessment
+  tides-layout-assessment
+  tides-viewer-preview
+  tides-viewer-rc
+  unified-workspace-proposal
+  uw-stage2b-moon
+  uw-stage2c-animals
+Kept heads unchanged from before: 13/13
+Recovery proof after deletion (objects still reachable from a kept remote head):
+  51aadd6efa94ec73dab99b624b0705c5f84bde26 in main (fb814d7bd9c9dd56ece90bb6772f66371505cc34): yes; git show -s: 51aadd6e 2026-12-20 Tides layout assessment rev 2 (GPT R1-R3; docs only): GPT review and z
+  2aa38ad9b6a636954595bec79a77d538f7115a78 in main (fb814d7bd9c9dd56ece90bb6772f66371505cc34): yes; git show -s: 2aa38ad9 2026-12-20 Tides viewer preview (branch only, D1-D8 as decided): tides-viewer.js 
+  9bde0f7cfcf1dfe5e95d9e0196842821c9d0fc00 in main (fb814d7bd9c9dd56ece90bb6772f66371505cc34): yes; git show -s: 9bde0f7c 2026-12-20 Records: GPT exact-RC review (PASS at b1927475) and zip filed unchange
+  c20defa86e18829235bc75bf48f76a160ddde8ae in signals-c1-build (b12010899abaf378419b09208383131698fd78d6): yes; git show -s: c20defa8 2026-12-12 SIGNALS C1: file GPT display-v1 recheck unchanged; correct stale froze
+  45bc9f0a952d6aee71670a0a3dd5f1fd03880c25 in signals-c13-ui (4ede7af4c92af3d28ae3f46fcaed9ee71a9628f2): yes; git show -s: 45bc9f0a 2026-12-11 C13 assessment rev 2 for GPT's focused recheck: GPT's review and evide
+  b0b73a45189200443c05043da76a31bc73201c15 in uw-stage2a-proof (8108fe3963cd3ba1bfea56da498c19a672289967): yes; git show -s: b0b73a45 2026-12-14 Unified Workspace: CP2 corrections R1–R5 for GPT recheck; file GPT C
+  739f456cbf0441e1eee703483d8fcfe17bff75e5 in uw-stage2d-earth (38a7abeb6dcbc79a80d4af7562ca153448aaecc0): yes; git show -s: 739f456c 2026-12-14 moon-confine scope: GPT's recheck review files and the follow-through 
+  6db20a99b4fc3592592b9fe30a6370679b417510 in uw-stage2d-earth (38a7abeb6dcbc79a80d4af7562ca153448aaecc0): yes; git show -s: 6db20a99 2026-12-15 Stage 2.c recheck: expected mode rev 2 (every page document confirmed;
+To restore a retired name: git push origin <sha>:refs/heads/<name> (or GitHub's Restore button while it lasts); the Mac bundle (recovery-bundle.txt) is a second copy of the five older tips.
