@@ -4,9 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 20 Dec 2026
 
+## 20 Dec, 08:50 SAST (clock reading) — **Tides viewer exact-RC review PASS filed**; N1 count corrected; phone smoke deferred by Chad; records only; HOLD
+- GPT's exact-RC review (PASS at `b1927475`) filed unchanged (`092e7da1…f11c`; zip `0d641c79…2e83`, 26/26); `docs/BACKLOG.md` = GPT's 61,036 B master (`31ea7b55…f5bd`). N1: the delivery run has 18 scenarios (63/0 stands); corrected in the RC record and STATUS.
+- **Chad (20 Dec), verbatim:** "we can retire the smoke test for the phone for now". Real-phone Tides smoke deferred (untested); Safari, screen reader, physical wheel/trackpad and true zoom remain open for his release-gate decision.
+- Close-out plan recorded (RC record §8): retire the three Tides branches and GPT's five redundant older refs after recovery checks; read-only pre-check agrees (each tip inside its named kept descendant, 0 outside; the two Earth endpoints distinct): `reviews/evidence/2026-12-20-tides-viewer-rc/branch-precheck.txt`. Served bytes and pins unchanged. **HOLD** for Chad's device-smoke decision and exact-candidate Approve line.
+
 ## 20 Dec, 08:36 SAST (clock reading) — **Tides viewer RC prepared** on `tides-viewer-rc` (served candidate `2aa38ad9`, bytes unchanged); for GPT's exact-RC review; HOLD
 - GPT's preview review (PASS at `2aa38ad9`) filed unchanged (`9bf19066…b087a`; zip `26e55430…18e8`, 52/52); `docs/BACKLOG.md` = GPT's 60,751 B master (`c4e0a425…5d84`).
-- Pins on a clean export of `2aa38ad9`: manifest `reviews/evidence/2026-12-20-tides-viewer-rc-manifest.json` (212 paths: added 2, changed 1, removed 0; `3be9fa9d…6b1a`); verifier `reviews/evidence/2026-12-20-tides-viewer-rc-live-verify.js` (`2538411e…2267`). Clean-export `--check` equal at 212; local pinned verifier 212/212 with per-file and manifest tamper controls; real-cache delivery 63/0 across 19 scenarios (fresh, old-cache reload and navigation, `?design=full`, cached old page kept whole, negative control, rollback shape, missing and altered host files); private-material scan clean. Record `docs/concepts/TIDES-VIEWER-RC.md`.
+- Pins on a clean export of `2aa38ad9`: manifest `reviews/evidence/2026-12-20-tides-viewer-rc-manifest.json` (212 paths: added 2, changed 1, removed 0; `3be9fa9d…6b1a`); verifier `reviews/evidence/2026-12-20-tides-viewer-rc-live-verify.js` (`2538411e…2267`). Clean-export `--check` equal at 212; local pinned verifier 212/212 with per-file and manifest tamper controls; real-cache delivery 63/0 across 18 scenarios (corrected from 19 under GPT's N1) (fresh, old-cache reload and navigation, `?design=full`, cached old page kept whole, negative control, rollback shape, missing and altered host files); private-material scan clean. Record `docs/concepts/TIDES-VIEWER-RC.md`.
 - Carried: F5/F6, F8, F9, F10 (no accessibility or model fix). Tides device smoke needs completion or Chad's explicit deferral at the release gate. **HOLD:** no merge or deployment.
 
 ## 20 Dec, 08:01 SAST (clock reading) — **Tides viewer preview** on `tides-viewer-preview` (branch only); for GPT's review; HOLD
