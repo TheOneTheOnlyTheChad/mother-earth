@@ -1,0 +1,54 @@
+/* MOCKUP host for the Animals layout assessment (container only; not a proposed implementation file).
+ * Option B: one globe viewer; compact selection tiles beside it (desktop) or under it (phone); the selected subject's released
+ * switch row (or the corridor's, or the penguin assessment) in an inspector; that subject's released reading (study card,
+ * corridor record or population counts) in one reading view under the viewer. Moves released nodes whole; writes only tile
+ * text copied from released labels plus group headings; fetches nothing; switches nothing on. window.__ANV_OPT='C' puts the
+ * counts reading in the viewer's place (comparison). */
+(() => {
+  const D = document, $ = id => D.getElementById(id), W = window, opt = W.__ANV_OPT || 'B';
+  const stage = $('an-stage'), col = D.querySelector('.an-globe-col'), panel = $('an-panel'), cor = $('cor-panel');
+  const rows = [...panel.querySelectorAll('.an-sw')], cards = [...D.querySelectorAll('.an-study')];
+  const T = W.__anv = { state: 'off', sel: null };
+  // live regions to a container that is never hidden (they are visually hidden already)
+  const live = D.createElement('div'); live.className = 'anv-live'; [$('an-say'), $('cor-say'), $('cen-say')].forEach(n => n && live.append(n));
+  // D5: the replay bar directly under the backdrop line; the corridor legend and picture line after it
+  const st = $('an-status'), rp = $('replay'); col.insertBefore(st, $('cor-legend')); col.insertBefore(rp, $('cor-legend'));
+  // rail: tiles then inspector
+  const rail = D.createElement('div'); rail.className = 'anv-rail';
+  const tiles = D.createElement('div'); tiles.className = 'anv-tiles'; tiles.setAttribute('role', 'group'); tiles.setAttribute('aria-label', 'Choose what to show');
+  const insp = D.createElement('div'); insp.className = 'anv-insp';
+  const read = D.createElement('section'); read.className = 'anv-read'; read.setAttribute('aria-label', 'Reading');
+  const subj = [];
+  const head = t => { const h = D.createElement('p'); h.className = 'anv-gh'; h.textContent = t; tiles.append(h); };
+  const tile = (id, name, badge, stateEl) => { const b = D.createElement('button'); b.type = 'button'; b.className = 'anv-tile'; b.dataset.s = id; b.setAttribute('aria-pressed', 'false');
+    const n = D.createElement('span'); n.className = 'anv-n'; n.textContent = name; const m = D.createElement('span'); m.className = 'anv-m'; b.append(n, m);
+    const paint = () => { m.textContent = badge + (stateEl ? ' · ' + stateEl.textContent.trim() : ''); b.classList.toggle('anv-live-on', !!stateEl && /replay|loading|shown|on\b/.test(stateEl.textContent)); };
+    paint(); if (stateEl) new MutationObserver(paint).observe(stateEl, { childList: true, characterData: true, subtree: true });
+    b.addEventListener('click', () => select(b.getAttribute('aria-pressed') === 'true' ? null : id)); tiles.append(b); subj.push(id); };
+  head('Journeys on the globe · one at a time');
+  for (const r of rows) tile(r.dataset.journey, r.querySelector('.ovl-tgl .t').textContent.trim(), r.querySelector('.ev').textContent.trim(), r.querySelector('[data-f=sw-state]'));
+  head('Corridor on the globe · its own switch');
+  tile('corridor', $('cor-label').textContent.trim(), D.querySelector('#cor-card .ev').textContent.trim(), $('cor-state'));
+  head('Counts · not drawn on the globe');
+  tile('census', ($('cen-title').textContent.trim() || 'African penguin') , 'Census counts', null);
+  rail.append(tiles, insp); stage.append(rail); insp.append(panel, cor);
+  stage.after(read);
+  const doc = D.querySelector('.an-doc');
+  const intro = [$('journeys'), $('an-archive'), $('an-experimental'), $('replay-time'), $('replay-time').nextElementSibling];
+  const ov = D.createElement('div'); ov.className = 'anv-ov'; intro.forEach(n => n && ov.append(n)); read.append(ov);
+  cards.forEach(c => read.append(c)); read.append($('an-census'), $('as-penguin'));
+  const corAbout = $('cor-about'); read.append(corAbout);
+  doc.hidden = true;
+  function select(id) { T.sel = id;
+    for (const b of tiles.querySelectorAll('.anv-tile')) b.setAttribute('aria-pressed', String(b.dataset.s === id));
+    const isJ = id && id !== 'corridor' && id !== 'census';
+    panel.hidden = !(isJ || !id); cor.hidden = !(id === 'corridor' || !id); $('as-penguin').hidden = id !== 'census'; insp.hidden = id === 'census';
+    rows.forEach(r => r.hidden = !!id && r.dataset.journey !== id);
+    panel.querySelectorAll('h3.an-grp').forEach(h => { let n = h.nextElementSibling, any = false; while (n && !n.matches('h3')) { if (n.matches('.an-sw') && !n.hidden) any = true; n = n.nextElementSibling; } h.hidden = !any; });
+    D.getElementById('cor-card').hidden = !id; if (!id) rows.forEach(r => r.hidden = true);
+    ov.hidden = !!id; cards.forEach(c => c.hidden = c.id !== id); $('an-census').hidden = id !== 'census'; corAbout.hidden = id !== 'corridor';
+    D.body.classList.toggle('anv-c-read', opt === 'C' && id === 'census');
+    if (opt === 'C' && id === 'census') col.append($('an-census'), $('as-penguin')); else if ($('an-census').parentNode !== read) read.append($('an-census'), $('as-penguin'));
+  }
+  D.body.classList.add('anv-on'); D.body.append(live); select(null); T.state = 'on'; T.select = select;
+})();

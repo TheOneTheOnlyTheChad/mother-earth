@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 20 Dec 2026
 
+## 20 Dec, 11:25 SAST (clock reading) — **Animals layout assessment rev 1 (docs only)** on `animals-layout-assessment`, for GPT's review; ME-046 selected; HOLD
+- **Chad (20 Dec):** "go ahead with a docs-only Animals layout assessment on its own branch … Record the docs-only selection in the same backlog, then HOLD for GPT’s review and my decisions. No implementation preview, merge or deployment yet." (full text in the record).
+- Record `docs/concepts/ANIMALS-LAYOUT-ASSESSMENT.md` rev 1: released page measured (9 widths, no-WebGL at 2, journey and corridor on at 4); findings F1–F7 (two switches below the first screen on desktop; corridor legend pushes the replay bar off screen; study cards 5,195 px from their switch on desktop and 11,661 px on a phone; page 15,197 / 27,352 px); options A/B/C, **B recommended** (six tiles, inspector with the chosen released switch row, one reading view; nothing switches on by choosing); D1–D11; budgets JS ≤ 9,000 B, CSS ≤ 4,000 B, `animals.html` ≤ +1,100 B, all else +0; acceptance A1–A22 with named breaks. 18 annotated container mockups (backdrop a stand-in; not the page).
+- `docs/BACKLOG.md`: ME-046 added (the docs-only selection) and the top status line updated. No served file changed; 212-path pins in force. **HOLD** for GPT's review and Chad's decisions.
+
 ## 20 Dec, 10:37 SAST (clock reading) — **GPT's Tides close-out sync filed; refreshed master backlog adopted**; records only; HOLD
 - **Chad (20 Dec):** "Adopt his refreshed master backlog: 61,015 B, sha256 `d56b918a58a28111ee1db0f4c64ac9e673eb29f951a264202efbe41ef0721e40`. Only the top status paragraphs changed to none/HOLD; every queue row and spec is unchanged. File his sync note/evidence, update associated backlog pointers, report the new records head, then HOLD. No next task selected."
 - GPT's sync note (PASS at main `462e31ab`) filed unchanged as `reviews/2026-12-20-tides-closeout-sync-gpt.md` (`cbc4e7cb…9810`); evidence zip `reviews/evidence/2026-12-20-tides-closeout-sync-gpt/TIDES-CLOSEOUT-SYNC-EVIDENCE-2026-12-20.zip` (`df0ab7a9…f03d`, its own SHA256SUMS 14/14). Both match the Mac originals byte for byte.

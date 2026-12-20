@@ -1,0 +1,178 @@
+{
+ "390": {
+  "rows": {
+   "zebra-botswana-Z3866": {
+    "row": 206,
+    "head": 25,
+    "tgl": 44,
+    "cav": 35,
+    "obs": 23,
+    "more": 43
+   },
+   "white-shark-sa-118845": {
+    "row": 223,
+    "head": 25,
+    "tgl": 44,
+    "cav": 52,
+    "obs": 23,
+    "more": 43
+   },
+   "false-killer-whale-hawaii-98364": {
+    "row": 223,
+    "head": 25,
+    "tgl": 44,
+    "cav": 52,
+    "obs": 23,
+    "more": 43
+   },
+   "waved-albatross-galapagos-3275-30662": {
+    "row": 241,
+    "head": 25,
+    "tgl": 44,
+    "cav": 70,
+    "obs": 23,
+    "more": 43
+   }
+  },
+  "cor": {
+   "card": 1000,
+   "about": 827,
+   "tgl": 61,
+   "cav": 35,
+   "obs": 35,
+   "head": 96
+  },
+  "cards": {
+   "zebra-botswana-Z3866": {
+    "card": 2932,
+    "facts": 1666,
+    "assess": 593,
+    "ctx": 131
+   },
+   "white-shark-sa-118845": {
+    "card": 3963,
+    "facts": 2584,
+    "assess": 857,
+    "ctx": null
+   },
+   "false-killer-whale-hawaii-98364": {
+    "card": 3788,
+    "facts": 2541,
+    "assess": 725,
+    "ctx": null
+   },
+   "waved-albatross-galapagos-3275-30662": {
+    "card": 3430,
+    "facts": 2288,
+    "assess": 645,
+    "ctx": null
+   }
+  },
+  "census": {
+   "sec": 7964,
+   "grid": 6280,
+   "intro": 729,
+   "dates": 169,
+   "source": 494,
+   "cards": 22
+  },
+  "tabStops": 0,
+  "panelHead": 77,
+  "corAboutText": 5655,
+  "penguinAssess": 613,
+  "docIntro": [
+   39,
+   211,
+   343
+  ],
+  "focusables": 66
+ },
+ "1440": {
+  "rows": {
+   "zebra-botswana-Z3866": {
+    "row": 184,
+    "head": 25,
+    "tgl": 44,
+    "cav": 35,
+    "obs": 23,
+    "more": 21
+   },
+   "white-shark-sa-118845": {
+    "row": 202,
+    "head": 25,
+    "tgl": 44,
+    "cav": 52,
+    "obs": 23,
+    "more": 21
+   },
+   "false-killer-whale-hawaii-98364": {
+    "row": 202,
+    "head": 25,
+    "tgl": 44,
+    "cav": 52,
+    "obs": 23,
+    "more": 21
+   },
+   "waved-albatross-galapagos-3275-30662": {
+    "row": 219,
+    "head": 25,
+    "tgl": 44,
+    "cav": 70,
+    "obs": 23,
+    "more": 21
+   }
+  },
+  "cor": {
+   "card": 949,
+   "about": 793,
+   "tgl": 44,
+   "cav": 35,
+   "obs": 35,
+   "head": 96
+  },
+  "cards": {
+   "zebra-botswana-Z3866": {
+    "card": 1912,
+    "facts": 1086,
+    "assess": 329,
+    "ctx": 105
+   },
+   "white-shark-sa-118845": {
+    "card": 2550,
+    "facts": 1768,
+    "assess": 408,
+    "ctx": null
+   },
+   "false-killer-whale-hawaii-98364": {
+    "card": 2455,
+    "facts": 1699,
+    "assess": 381,
+    "ctx": null
+   },
+   "waved-albatross-galapagos-3275-30662": {
+    "card": 2341,
+    "facts": 1617,
+    "assess": 329,
+    "ctx": null
+   }
+  },
+  "census": {
+   "sec": 2374,
+   "grid": 1555,
+   "intro": 309,
+   "dates": 66,
+   "source": 233,
+   "cards": 22
+  },
+  "tabStops": 0,
+  "panelHead": 77,
+  "corAboutText": 5655,
+  "penguinAssess": 244,
+  "docIntro": [
+   39,
+   106,
+   185
+  ],
+  "focusables": 65
+ }
+}
