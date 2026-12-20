@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 20 Dec 2026
 
+## 20 Dec, 09:21 SAST (clock reading) — **Tides viewer released**; live verifier 212/212; awaiting GPT's post-release review
+- **Chad (20 Dec):** explicit deferral of the remaining Tides device smoke (real-phone touch/rotation, Safari, screen reader, physical wheel/trackpad, true zoom; untested, ME-014) and "Approve: 9bde0f7cfcf1dfe5e95d9e0196842821c9d0fc00" (verbatim in `docs/concepts/TIDES-VIEWER-RC.md` §9). GPT's master (61,619 B, `38ec5d39…8150`) adopted unchanged; it extends the exact-RC PASS to `9bde0f7c` by a records-only identity check.
+- **Merge** `97a21ccb` (tree = RC tree), pushed 09:09:42. **Pages** run 50594875833 success 09:11:12. **Pinned verifier** fetched from the site (sha matched) and run unchanged: run 1 211/212 (transient CDN 503 on an unchanged SIGNALS file), **runs 2 and 3 212/212 with manifest_ok**; run 3's rows hash-equal the pinned inventory. Live: host on, `?design=full` released. Evidence `reviews/evidence/2026-12-20-tides-viewer-rc/live-verify-after-release.json`.
+- 212-path pins in force (`3be9fa9d…6b1a` / `2538411e…2267`); rollback `git revert -m 1 97a21ccb` → Timeline pins 210/210. **HOLD** for GPT's post-release review; branch retirement at close-out.
+
 ## 20 Dec, 08:50 SAST (clock reading) — **Tides viewer exact-RC review PASS filed**; N1 count corrected; phone smoke deferred by Chad; records only; HOLD
 - GPT's exact-RC review (PASS at `b1927475`) filed unchanged (`092e7da1…f11c`; zip `0d641c79…2e83`, 26/26); `docs/BACKLOG.md` = GPT's 61,036 B master (`31ea7b55…f5bd`). N1: the delivery run has 18 scenarios (63/0 stands); corrected in the RC record and STATUS.
 - **Chad (20 Dec), verbatim:** "we can retire the smoke test for the phone for now". Real-phone Tides smoke deferred (untested); Safari, screen reader, physical wheel/trackpad and true zoom remain open for his release-gate decision.

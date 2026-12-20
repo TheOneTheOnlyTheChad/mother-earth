@@ -93,4 +93,21 @@ node phase1/tides-viewer-rc-cache.cjs <main export> <clean dir> <dir with altere
 - **Device smoke (Chad, 20 Dec), verbatim:** "we can retire the smoke test for the phone for now". Recorded as Chad's explicit deferral of the **real-phone** Tides smoke (untested, not passed). Safari, a screen reader, a physical wheel or trackpad and true browser zoom are not named in that line and **remain open for Chad's release-gate decision** (complete or defer).
 - **Close-out plan (Chad, 20 Dec), not done yet:** at Tides close-out, after the approved release and GPT's post-release review, retire `tides-layout-assessment`, `tides-viewer-preview` and `tides-viewer-rc` after recovery checks; also retire the five redundant older refs in GPT's branch audit (`signals-c1-assessment` → kept `signals-c1-build`; `signals-c13-assessment` → kept `signals-c13-ui`; `unified-workspace-proposal` → kept `uw-stage2a-proof`; `uw-stage2b-moon` and `uw-stage2c-animals` → kept `uw-stage2d-earth`), each after rechecking the named kept descendant and recording recovery evidence. Every distinct paused or unreleased endpoint is preserved (`uw-stage2a-proof`, `uw-stage2d-earth`, `uw-stage2d-earth-draft`, `signals-c1-build`, `signals-c13-ui`, the seven other parked branches). Expected result: 13 heads including main.
 
-**HOLD** for Chad's decision on the remaining device-smoke items and his own exact-candidate Approve line. No deployment.
+## 9. Release (20 Dec 2026)
+**Chad (20 Dec), verbatim:**
+> Bro — explicitly defer the remaining Tides device smoke: real-phone touch/rotation, Safari, screen reader, physical wheel/trackpad and true browser zoom. Keep everything recorded as untested under ME-014 for later testing when I’m home.
+> Approve: 9bde0f7cfcf1dfe5e95d9e0196842821c9d0fc00
+> Release this exact Tides candidate, run the pinned live verifier unchanged and return the 212/212 result for GPT’s post-release review. Branch retirement follows that review and close-out, under the recorded recovery checks.
+
+- **Device smoke:** all Tides device items explicitly deferred by Chad (with his earlier phone line, §8): real-phone touch and rotation, Safari, a screen reader, a physical wheel or trackpad, true browser zoom. **Untested, not passed**; carried under ME-014 for testing when he is home.
+- **Before merging:** GPT's folder listed for the exact head. No separate review file exists for `9bde0f7c`; GPT's master backlog (saved 07:06 SAST, 61,619 B, `38ec5d39…8150`, adopted unchanged) records the exact-RC PASS at `b1927475` extended by a records-only identity check to `9bde0f7c`.
+- **Merge** `97a21ccbbcb1d5ffd38025646db24f5609eebe4a` (`--no-ff`; parents main `d8f0b4d8` and RC `9bde0f7c`; tree = RC tree), pushed **09:09:42 SAST** (clock reading). **Pages** run `50594875833`, success 07:11:12 UTC (09:11:12 SAST).
+- **Pinned verifier** fetched from the site: 200, 26,234 B, sha256 `2538411e…2267` = pin; run **unchanged** in the built-in browser pane:
+  - run 1, 09:11:46–09:13:59: 211/212, `manifest_ok` true; the one failure was an HTTP 503 error body (54,887 B) from the CDN on the unchanged SIGNALS file `assets/signals/seismic-modes/sur-lhz-20110311T1200-modes-R1.json` (pinned 6,152 B), transient; every Tides path ok;
+  - **run 2, 09:14:37–09:16:47: 212/212, `manifest_ok` true**, every status 200;
+  - **run 3, 09:18:28–09:20:58: 212/212, `manifest_ok` true**, every status 200, verifier re-fetched and pin-matched; the 212 result rows (path, bytes, sha256) hash to `90a58678…ab5e`, equal to the pinned verifier's own inventory.
+- **Live function:** `tides.html` host on, 3-D and all three pictures loaded, First quarter → 90° with the 37 % readout, dedication last; `tides.html?design=full` released arrangement, host files not requested.
+- Evidence: `reviews/evidence/2026-12-20-tides-viewer-rc/live-verify-after-release.json`. The in-page copy of run 2's raw rows was lost when the tab navigated (Claude's slip); its summary and JSON hash are kept, and run 3 binds every row by hash.
+- **The 212-path pins are now in force** (manifest `3be9fa9d…6b1a`, verifier `2538411e…2267`); rollback as §6 (Timeline pins at 210/210).
+
+**HOLD** for GPT's post-release review. Then the Tides close-out: branch retirement under the recorded recovery checks (§8), records, Mac mirror and handover. No other work is started.

@@ -1,0 +1,49 @@
+{
+ "release": {
+  "approve_line_verbatim": "Approve: 9bde0f7cfcf1dfe5e95d9e0196842821c9d0fc00",
+  "rc_head": "9bde0f7cfcf1dfe5e95d9e0196842821c9d0fc00",
+  "served_candidate": "2aa38ad9b6a636954595bec79a77d538f7115a78",
+  "merge": "97a21ccbbcb1d5ffd38025646db24f5609eebe4a",
+  "merge_tree_equals_rc_tree": true,
+  "push_sast": "2026-12-20 09:09:42 (clock reading)",
+  "pages_run": 50594875833,
+  "pages_success_utc": "2026-12-20T07:11:12Z"
+ },
+ "verifier": {
+  "path": "reviews/evidence/2026-12-20-tides-viewer-rc-live-verify.js",
+  "fetched_from_site_status": 200,
+  "bytes": 26234,
+  "sha256": "2538411e7940ed9184074e4666d30652ec9d3975efc89596a6309d9f46d22267",
+  "pin_match": true,
+  "how_run": "unchanged, (0,eval) of the fetched source in the built-in browser pane on https://theonetheonlythechad.github.io/mother-earth/sources.html; result read from window afterwards"
+ },
+ "runs": [
+  {
+   "run": 1, "started_sast": "2026/12/20, 09:11:46", "ended_sast": "2026/12/20, 09:13:59",
+   "manifest_ok": true, "checked": 212, "ok": 211,
+   "bad": [{"path": "assets/signals/seismic-modes/sur-lhz-20110311T1200-modes-R1.json", "status": 503, "bytes": 54887, "sha256": "27927b33ebee49d7f096737f4a7dab00e26a6e03c5490c66377bcaf383a247a4", "note": "HTTP 503 from the CDN: an error body, not the file (pinned 6,152 B, de3a4b4e...3f49); an unchanged SIGNALS path, released 13 Dec. Transient; ok in runs 2 and 3."}],
+   "tides_paths_ok": ["tides.html", "tides.js", "tides-model.js", "tides.css", "tides-viewer.js", "tides-viewer.css", "assets/tides/SOURCE.json", "assets/tides/earth-2026-06-22.jpg", "assets/tides/sun-2026-11-25.jpg"],
+   "report_json_bytes": 34145, "report_json_sha256": "f1c8e2cd5b9fd683454ce09b8d16229fe6d527f209dfb66eb22cf01f698b37fc"
+  },
+  {
+   "run": 2, "started_sast": "2026/12/20, 09:14:37", "ended_sast": "2026/12/20, 09:16:47",
+   "manifest_ok": true, "checked": 212, "ok": 212, "bad": [], "statuses": [200],
+   "report_json_bytes": 33954, "report_json_sha256": "3bf057edb65b5318eb73f5d2f2a9f54069f28f0e1f09068ee0401595295e57d2"
+  },
+  {
+   "run": 3, "started_sast": "2026/12/20, 09:18:28", "ended_sast": "2026/12/20, 09:20:58",
+   "verifier_refetched_and_pin_match": true,
+   "manifest_ok": true, "checked": 212, "ok": 212, "bad": [], "statuses": [200],
+   "results_list_sha256": "90a58678e2df75cf2f1ac8ee19353569619a4a077d49b5ffee79f6840bedab5e",
+   "results_list_definition": "sha256 of the 212 result rows as 'path bytes sha256' lines joined by newline, in verifier order",
+   "pinned_inventory_list_sha256": "90a58678e2df75cf2f1ac8ee19353569619a4a077d49b5ffee79f6840bedab5e",
+   "results_equal_pinned_inventory": true,
+   "report_json_sha256": "2ec7e92316215fc3b0a3ff8f02baab631261f1d8234f83a9855fc93041eacf8b"
+  }
+ ],
+ "live_function_check": {
+  "tides.html": {"host": "on", "body_tdv_on": true, "readout_in": "tdv-say", "aside_label": "Cross-section", "three": "ok", "images": {"earth": "ok", "moon": "ok", "sun": "ok"}, "first_quarter": [90, "Moon at 90° from the Sun’s direction · first quarter · high-to-low difference 37% of the model’s largest"], "last_line_of_main": "Dedicated to my friend Mark Tobias", "pane_width_px": 592},
+  "tides.html?design=full": {"host": "absent", "host_files_requested": false, "readout_in": "td-side", "aside_label": "Cross-section and explanation", "three": "ok"}
+ },
+ "note": "Raw per-row results of runs 1 and 2 were read in the page and are recorded here by summary and JSON hash; the in-page copy of run 2 was lost when the tab navigated to tides.html (Claude's slip), so run 3 was made to bind every row to the pinned inventory by hash. Claude, 20 Dec 2026."
+}
