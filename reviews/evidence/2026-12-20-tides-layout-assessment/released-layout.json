@@ -1,0 +1,1586 @@
+{
+ "360x780": {
+  "header": {
+   "top": 0,
+   "h": 94,
+   "left": 0,
+   "w": 360
+  },
+  "lede": {
+   "top": 253,
+   "h": 163,
+   "left": 10,
+   "w": 340
+  },
+  "box": {
+   "top": 430,
+   "h": 448,
+   "left": 10,
+   "w": 340
+  },
+  "scene": {
+   "top": 431,
+   "h": 359,
+   "left": 11,
+   "w": 338
+  },
+  "state3": {
+   "top": 789,
+   "h": 87,
+   "left": 11,
+   "w": 338
+  },
+  "ctl": {
+   "top": 892,
+   "h": 518,
+   "left": 10,
+   "w": 340
+  },
+  "slider": {
+   "top": 949,
+   "h": 32,
+   "left": 25,
+   "w": 310
+  },
+  "presets": {
+   "top": 1000,
+   "h": 44,
+   "left": 25,
+   "w": 104
+  },
+  "lastq": {
+   "top": 1052,
+   "h": 44,
+   "left": 139,
+   "w": 131
+  },
+  "modes": {
+   "top": 1108,
+   "h": 68,
+   "left": 25,
+   "w": 310
+  },
+  "play": {
+   "top": 1188,
+   "h": 44,
+   "left": 25,
+   "w": 59
+  },
+  "reset": {
+   "top": 1240,
+   "h": 44,
+   "left": 25,
+   "w": 67
+  },
+  "side": {
+   "top": 1424,
+   "h": 663,
+   "left": 10,
+   "w": 340
+  },
+  "xsec": {
+   "top": 1433,
+   "h": 249,
+   "left": 19,
+   "w": 322
+  },
+  "readout": {
+   "top": 1833,
+   "h": 60,
+   "left": 10,
+   "w": 340
+  },
+  "explain": {
+   "top": 1899,
+   "h": 180,
+   "left": 10,
+   "w": 340
+  },
+  "how": {
+   "top": 2101,
+   "h": 46,
+   "left": 10,
+   "w": 340
+  },
+  "dedication": {
+   "top": 2222,
+   "h": 23,
+   "left": 10,
+   "w": 340
+  },
+  "page": 2340,
+  "three": "ok",
+  "rE": 53,
+  "btnMinH": 44,
+  "overflowX": false,
+  "tabOrder": [
+   "td-handle",
+   "td-slider",
+   "0",
+   "90",
+   "180",
+   "270",
+   "both",
+   "moon",
+   "sun",
+   "td-play",
+   "td-view-over",
+   "td-view-ang",
+   "td-reset",
+   "SUMMARY"
+  ],
+  "vh": 780
+ },
+ "390x844": {
+  "header": {
+   "top": 0,
+   "h": 94,
+   "left": 0,
+   "w": 390
+  },
+  "lede": {
+   "top": 253,
+   "h": 140,
+   "left": 10,
+   "w": 370
+  },
+  "box": {
+   "top": 406,
+   "h": 459,
+   "left": 10,
+   "w": 370
+  },
+  "scene": {
+   "top": 407,
+   "h": 388,
+   "left": 11,
+   "w": 368
+  },
+  "state3": {
+   "top": 796,
+   "h": 69,
+   "left": 11,
+   "w": 368
+  },
+  "ctl": {
+   "top": 879,
+   "h": 466,
+   "left": 10,
+   "w": 370
+  },
+  "slider": {
+   "top": 937,
+   "h": 32,
+   "left": 25,
+   "w": 340
+  },
+  "presets": {
+   "top": 988,
+   "h": 44,
+   "left": 25,
+   "w": 104
+  },
+  "lastq": {
+   "top": 1040,
+   "h": 44,
+   "left": 139,
+   "w": 131
+  },
+  "modes": {
+   "top": 1096,
+   "h": 68,
+   "left": 25,
+   "w": 340
+  },
+  "play": {
+   "top": 1176,
+   "h": 44,
+   "left": 25,
+   "w": 59
+  },
+  "reset": {
+   "top": 1176,
+   "h": 44,
+   "left": 288,
+   "w": 67
+  },
+  "side": {
+   "top": 1360,
+   "h": 664,
+   "left": 10,
+   "w": 370
+  },
+  "xsec": {
+   "top": 1369,
+   "h": 272,
+   "left": 19,
+   "w": 352
+  },
+  "readout": {
+   "top": 1791,
+   "h": 60,
+   "left": 10,
+   "w": 370
+  },
+  "explain": {
+   "top": 1858,
+   "h": 157,
+   "left": 10,
+   "w": 370
+  },
+  "how": {
+   "top": 2037,
+   "h": 46,
+   "left": 10,
+   "w": 370
+  },
+  "dedication": {
+   "top": 2158,
+   "h": 23,
+   "left": 10,
+   "w": 370
+  },
+  "page": 2276,
+  "three": "ok",
+  "rE": 58,
+  "btnMinH": 44,
+  "overflowX": false,
+  "tabOrder": [
+   "td-handle",
+   "td-slider",
+   "0",
+   "90",
+   "180",
+   "270",
+   "both",
+   "moon",
+   "sun",
+   "td-play",
+   "td-view-over",
+   "td-view-ang",
+   "td-reset",
+   "SUMMARY"
+  ],
+  "vh": 844
+ },
+ "600x844": {
+  "header": {
+   "top": 0,
+   "h": 94,
+   "left": 0,
+   "w": 600
+  },
+  "lede": {
+   "top": 245,
+   "h": 93,
+   "left": 16,
+   "w": 568
+  },
+  "box": {
+   "top": 352,
+   "h": 440,
+   "left": 16,
+   "w": 568
+  },
+  "scene": {
+   "top": 353,
+   "h": 388,
+   "left": 17,
+   "w": 566
+  },
+  "state3": {
+   "top": 742,
+   "h": 50,
+   "left": 17,
+   "w": 566
+  },
+  "ctl": {
+   "top": 807,
+   "h": 409,
+   "left": 16,
+   "w": 568
+  },
+  "slider": {
+   "top": 844,
+   "h": 32,
+   "left": 31,
+   "w": 538
+  },
+  "presets": {
+   "top": 895,
+   "h": 44,
+   "left": 31,
+   "w": 119
+  },
+  "lastq": {
+   "top": 947,
+   "h": 44,
+   "left": 31,
+   "w": 147
+  },
+  "modes": {
+   "top": 1003,
+   "h": 68,
+   "left": 31,
+   "w": 538
+  },
+  "play": {
+   "top": 1083,
+   "h": 44,
+   "left": 31,
+   "w": 69
+  },
+  "reset": {
+   "top": 1083,
+   "h": 44,
+   "left": 331,
+   "w": 79
+  },
+  "side": {
+   "top": 1230,
+   "h": 593,
+   "left": 16,
+   "w": 568
+  },
+  "xsec": {
+   "top": 1239,
+   "h": 340,
+   "left": 25,
+   "w": 550
+  },
+  "readout": {
+   "top": 1679,
+   "h": 40,
+   "left": 16,
+   "w": 568
+  },
+  "explain": {
+   "top": 1725,
+   "h": 90,
+   "left": 16,
+   "w": 568
+  },
+  "how": {
+   "top": 1837,
+   "h": 46,
+   "left": 16,
+   "w": 568
+  },
+  "dedication": {
+   "top": 1958,
+   "h": 23,
+   "left": 16,
+   "w": 568
+  },
+  "page": 2076,
+  "three": "ok",
+  "rE": 81,
+  "btnMinH": 44,
+  "overflowX": false,
+  "tabOrder": [
+   "td-handle",
+   "td-slider",
+   "0",
+   "90",
+   "180",
+   "270",
+   "both",
+   "moon",
+   "sun",
+   "td-play",
+   "td-view-over",
+   "td-view-ang",
+   "td-reset",
+   "SUMMARY"
+  ],
+  "vh": 844
+ },
+ "768x1024": {
+  "header": {
+   "top": 0,
+   "h": 56,
+   "left": 0,
+   "w": 768
+  },
+  "lede": {
+   "top": 179,
+   "h": 70,
+   "left": 16,
+   "w": 722
+  },
+  "box": {
+   "top": 263,
+   "h": 472,
+   "left": 16,
+   "w": 736
+  },
+  "scene": {
+   "top": 264,
+   "h": 420,
+   "left": 17,
+   "w": 734
+  },
+  "state3": {
+   "top": 684,
+   "h": 50,
+   "left": 17,
+   "w": 734
+  },
+  "ctl": {
+   "top": 749,
+   "h": 357,
+   "left": 16,
+   "w": 736
+  },
+  "slider": {
+   "top": 786,
+   "h": 32,
+   "left": 31,
+   "w": 706
+  },
+  "presets": {
+   "top": 837,
+   "h": 44,
+   "left": 31,
+   "w": 119
+  },
+  "lastq": {
+   "top": 837,
+   "h": 44,
+   "left": 445,
+   "w": 147
+  },
+  "modes": {
+   "top": 893,
+   "h": 68,
+   "left": 31,
+   "w": 706
+  },
+  "play": {
+   "top": 973,
+   "h": 44,
+   "left": 31,
+   "w": 69
+  },
+  "reset": {
+   "top": 973,
+   "h": 44,
+   "left": 331,
+   "w": 79
+  },
+  "side": {
+   "top": 1120,
+   "h": 593,
+   "left": 16,
+   "w": 736
+  },
+  "xsec": {
+   "top": 1129,
+   "h": 340,
+   "left": 25,
+   "w": 718
+  },
+  "readout": {
+   "top": 1569,
+   "h": 40,
+   "left": 16,
+   "w": 736
+  },
+  "explain": {
+   "top": 1615,
+   "h": 90,
+   "left": 16,
+   "w": 736
+  },
+  "how": {
+   "top": 1727,
+   "h": 46,
+   "left": 16,
+   "w": 736
+  },
+  "dedication": {
+   "top": 1848,
+   "h": 23,
+   "left": 16,
+   "w": 736
+  },
+  "page": 1966,
+  "three": "ok",
+  "rE": 87,
+  "btnMinH": 44,
+  "overflowX": false,
+  "tabOrder": [
+   "td-handle",
+   "td-slider",
+   "0",
+   "90",
+   "180",
+   "270",
+   "both",
+   "moon",
+   "sun",
+   "td-play",
+   "td-view-over",
+   "td-view-ang",
+   "td-reset",
+   "SUMMARY"
+  ],
+  "vh": 1024
+ },
+ "900x900": {
+  "header": {
+   "top": 0,
+   "h": 56,
+   "left": 0,
+   "w": 900
+  },
+  "lede": {
+   "top": 179,
+   "h": 70,
+   "left": 16,
+   "w": 722
+  },
+  "box": {
+   "top": 263,
+   "h": 466,
+   "left": 16,
+   "w": 868
+  },
+  "scene": {
+   "top": 264,
+   "h": 414,
+   "left": 17,
+   "w": 866
+  },
+  "state3": {
+   "top": 678,
+   "h": 50,
+   "left": 17,
+   "w": 866
+  },
+  "ctl": {
+   "top": 743,
+   "h": 357,
+   "left": 16,
+   "w": 868
+  },
+  "slider": {
+   "top": 780,
+   "h": 32,
+   "left": 31,
+   "w": 838
+  },
+  "presets": {
+   "top": 831,
+   "h": 44,
+   "left": 31,
+   "w": 119
+  },
+  "lastq": {
+   "top": 831,
+   "h": 44,
+   "left": 445,
+   "w": 147
+  },
+  "modes": {
+   "top": 887,
+   "h": 68,
+   "left": 31,
+   "w": 838
+  },
+  "play": {
+   "top": 967,
+   "h": 44,
+   "left": 31,
+   "w": 69
+  },
+  "reset": {
+   "top": 967,
+   "h": 44,
+   "left": 331,
+   "w": 79
+  },
+  "side": {
+   "top": 1114,
+   "h": 551,
+   "left": 16,
+   "w": 868
+  },
+  "xsec": {
+   "top": 1123,
+   "h": 340,
+   "left": 25,
+   "w": 850
+  },
+  "readout": {
+   "top": 1563,
+   "h": 20,
+   "left": 16,
+   "w": 868
+  },
+  "explain": {
+   "top": 1589,
+   "h": 67,
+   "left": 16,
+   "w": 868
+  },
+  "how": {
+   "top": 1678,
+   "h": 46,
+   "left": 16,
+   "w": 868
+  },
+  "dedication": {
+   "top": 1799,
+   "h": 23,
+   "left": 16,
+   "w": 868
+  },
+  "page": 1918,
+  "three": "ok",
+  "rE": 86,
+  "btnMinH": 44,
+  "overflowX": false,
+  "tabOrder": [
+   "td-handle",
+   "td-slider",
+   "0",
+   "90",
+   "180",
+   "270",
+   "both",
+   "moon",
+   "sun",
+   "td-play",
+   "td-view-over",
+   "td-view-ang",
+   "td-reset",
+   "SUMMARY"
+  ],
+  "vh": 900
+ },
+ "980x900": {
+  "header": {
+   "top": 0,
+   "h": 56,
+   "left": 0,
+   "w": 980
+  },
+  "lede": {
+   "top": 159,
+   "h": 70,
+   "left": 16,
+   "w": 722
+  },
+  "box": {
+   "top": 242,
+   "h": 466,
+   "left": 16,
+   "w": 948
+  },
+  "scene": {
+   "top": 243,
+   "h": 414,
+   "left": 17,
+   "w": 946
+  },
+  "state3": {
+   "top": 657,
+   "h": 50,
+   "left": 17,
+   "w": 946
+  },
+  "ctl": {
+   "top": 723,
+   "h": 357,
+   "left": 16,
+   "w": 948
+  },
+  "slider": {
+   "top": 760,
+   "h": 32,
+   "left": 31,
+   "w": 918
+  },
+  "presets": {
+   "top": 811,
+   "h": 44,
+   "left": 31,
+   "w": 119
+  },
+  "lastq": {
+   "top": 811,
+   "h": 44,
+   "left": 445,
+   "w": 147
+  },
+  "modes": {
+   "top": 867,
+   "h": 68,
+   "left": 31,
+   "w": 918
+  },
+  "play": {
+   "top": 947,
+   "h": 44,
+   "left": 31,
+   "w": 69
+  },
+  "reset": {
+   "top": 947,
+   "h": 44,
+   "left": 331,
+   "w": 79
+  },
+  "side": {
+   "top": 1094,
+   "h": 534,
+   "left": 16,
+   "w": 948
+  },
+  "xsec": {
+   "top": 1103,
+   "h": 340,
+   "left": 25,
+   "w": 930
+  },
+  "readout": {
+   "top": 1526,
+   "h": 20,
+   "left": 16,
+   "w": 948
+  },
+  "explain": {
+   "top": 1552,
+   "h": 67,
+   "left": 16,
+   "w": 948
+  },
+  "how": {
+   "top": 1641,
+   "h": 46,
+   "left": 16,
+   "w": 948
+  },
+  "dedication": {
+   "top": 1762,
+   "h": 23,
+   "left": 16,
+   "w": 948
+  },
+  "page": 1881,
+  "three": "ok",
+  "rE": 86,
+  "btnMinH": 44,
+  "overflowX": false,
+  "tabOrder": [
+   "td-handle",
+   "td-slider",
+   "0",
+   "90",
+   "180",
+   "270",
+   "both",
+   "moon",
+   "sun",
+   "td-play",
+   "td-view-over",
+   "td-view-ang",
+   "td-reset",
+   "SUMMARY"
+  ],
+  "vh": 900
+ },
+ "981x900": {
+  "header": {
+   "top": 0,
+   "h": 56,
+   "left": 0,
+   "w": 981
+  },
+  "lede": {
+   "top": 159,
+   "h": 70,
+   "left": 16,
+   "w": 722
+  },
+  "box": {
+   "top": 242,
+   "h": 574,
+   "left": 16,
+   "w": 551
+  },
+  "scene": {
+   "top": 243,
+   "h": 522,
+   "left": 17,
+   "w": 549
+  },
+  "state3": {
+   "top": 765,
+   "h": 50,
+   "left": 17,
+   "w": 549
+  },
+  "ctl": {
+   "top": 831,
+   "h": 409,
+   "left": 16,
+   "w": 551
+  },
+  "slider": {
+   "top": 868,
+   "h": 32,
+   "left": 31,
+   "w": 521
+  },
+  "presets": {
+   "top": 919,
+   "h": 44,
+   "left": 31,
+   "w": 119
+  },
+  "lastq": {
+   "top": 971,
+   "h": 44,
+   "left": 31,
+   "w": 147
+  },
+  "modes": {
+   "top": 1027,
+   "h": 68,
+   "left": 31,
+   "w": 521
+  },
+  "play": {
+   "top": 1107,
+   "h": 44,
+   "left": 31,
+   "w": 69
+  },
+  "reset": {
+   "top": 1107,
+   "h": 44,
+   "left": 331,
+   "w": 79
+  },
+  "side": {
+   "top": 242,
+   "h": 671,
+   "left": 585,
+   "w": 380
+  },
+  "xsec": {
+   "top": 251,
+   "h": 280,
+   "left": 594,
+   "w": 362
+  },
+  "readout": {
+   "top": 682,
+   "h": 60,
+   "left": 585,
+   "w": 380
+  },
+  "explain": {
+   "top": 749,
+   "h": 157,
+   "left": 585,
+   "w": 380
+  },
+  "how": {
+   "top": 1254,
+   "h": 46,
+   "left": 16,
+   "w": 949
+  },
+  "dedication": {
+   "top": 1375,
+   "h": 23,
+   "left": 16,
+   "w": 949
+  },
+  "page": 1493,
+  "three": "ok",
+  "rE": 86,
+  "btnMinH": 44,
+  "overflowX": false,
+  "tabOrder": [
+   "td-handle",
+   "td-slider",
+   "0",
+   "90",
+   "180",
+   "270",
+   "both",
+   "moon",
+   "sun",
+   "td-play",
+   "td-view-over",
+   "td-view-ang",
+   "td-reset",
+   "SUMMARY"
+  ],
+  "vh": 900
+ },
+ "1024x768": {
+  "header": {
+   "top": 0,
+   "h": 56,
+   "left": 0,
+   "w": 1024
+  },
+  "lede": {
+   "top": 159,
+   "h": 70,
+   "left": 16,
+   "w": 722
+  },
+  "box": {
+   "top": 242,
+   "h": 498,
+   "left": 16,
+   "w": 594
+  },
+  "scene": {
+   "top": 243,
+   "h": 445,
+   "left": 17,
+   "w": 592
+  },
+  "state3": {
+   "top": 689,
+   "h": 50,
+   "left": 17,
+   "w": 592
+  },
+  "ctl": {
+   "top": 754,
+   "h": 357,
+   "left": 16,
+   "w": 594
+  },
+  "slider": {
+   "top": 791,
+   "h": 32,
+   "left": 31,
+   "w": 564
+  },
+  "presets": {
+   "top": 843,
+   "h": 44,
+   "left": 31,
+   "w": 119
+  },
+  "lastq": {
+   "top": 843,
+   "h": 44,
+   "left": 445,
+   "w": 147
+  },
+  "modes": {
+   "top": 899,
+   "h": 68,
+   "left": 31,
+   "w": 564
+  },
+  "play": {
+   "top": 979,
+   "h": 44,
+   "left": 31,
+   "w": 69
+  },
+  "reset": {
+   "top": 979,
+   "h": 44,
+   "left": 331,
+   "w": 79
+  },
+  "side": {
+   "top": 242,
+   "h": 671,
+   "left": 628,
+   "w": 380
+  },
+  "xsec": {
+   "top": 251,
+   "h": 280,
+   "left": 637,
+   "w": 362
+  },
+  "readout": {
+   "top": 682,
+   "h": 60,
+   "left": 628,
+   "w": 380
+  },
+  "explain": {
+   "top": 749,
+   "h": 157,
+   "left": 628,
+   "w": 380
+  },
+  "how": {
+   "top": 1125,
+   "h": 46,
+   "left": 16,
+   "w": 992
+  },
+  "dedication": {
+   "top": 1246,
+   "h": 23,
+   "left": 16,
+   "w": 992
+  },
+  "page": 1364,
+  "three": "ok",
+  "rE": 93,
+  "btnMinH": 44,
+  "overflowX": false,
+  "tabOrder": [
+   "td-handle",
+   "td-slider",
+   "0",
+   "90",
+   "180",
+   "270",
+   "both",
+   "moon",
+   "sun",
+   "td-play",
+   "td-view-over",
+   "td-view-ang",
+   "td-reset",
+   "SUMMARY"
+  ],
+  "vh": 768
+ },
+ "1279x800": {
+  "header": {
+   "top": 0,
+   "h": 56,
+   "left": 0,
+   "w": 1279
+  },
+  "lede": {
+   "top": 159,
+   "h": 70,
+   "left": 16,
+   "w": 722
+  },
+  "box": {
+   "top": 242,
+   "h": 516,
+   "left": 16,
+   "w": 849
+  },
+  "scene": {
+   "top": 243,
+   "h": 464,
+   "left": 17,
+   "w": 847
+  },
+  "state3": {
+   "top": 707,
+   "h": 50,
+   "left": 17,
+   "w": 847
+  },
+  "ctl": {
+   "top": 773,
+   "h": 357,
+   "left": 16,
+   "w": 849
+  },
+  "slider": {
+   "top": 810,
+   "h": 32,
+   "left": 31,
+   "w": 819
+  },
+  "presets": {
+   "top": 861,
+   "h": 44,
+   "left": 31,
+   "w": 119
+  },
+  "lastq": {
+   "top": 861,
+   "h": 44,
+   "left": 445,
+   "w": 147
+  },
+  "modes": {
+   "top": 917,
+   "h": 68,
+   "left": 31,
+   "w": 819
+  },
+  "play": {
+   "top": 997,
+   "h": 44,
+   "left": 31,
+   "w": 69
+  },
+  "reset": {
+   "top": 997,
+   "h": 44,
+   "left": 331,
+   "w": 79
+  },
+  "side": {
+   "top": 242,
+   "h": 671,
+   "left": 883,
+   "w": 380
+  },
+  "xsec": {
+   "top": 251,
+   "h": 280,
+   "left": 892,
+   "w": 362
+  },
+  "readout": {
+   "top": 682,
+   "h": 60,
+   "left": 883,
+   "w": 380
+  },
+  "explain": {
+   "top": 749,
+   "h": 157,
+   "left": 883,
+   "w": 380
+  },
+  "how": {
+   "top": 1144,
+   "h": 46,
+   "left": 16,
+   "w": 1247
+  },
+  "dedication": {
+   "top": 1265,
+   "h": 23,
+   "left": 16,
+   "w": 1247
+  },
+  "page": 1383,
+  "three": "ok",
+  "rE": 97,
+  "btnMinH": 44,
+  "overflowX": false,
+  "tabOrder": [
+   "td-handle",
+   "td-slider",
+   "0",
+   "90",
+   "180",
+   "270",
+   "both",
+   "moon",
+   "sun",
+   "td-play",
+   "td-view-over",
+   "td-view-ang",
+   "td-reset",
+   "SUMMARY"
+  ],
+  "vh": 800
+ },
+ "1280x800": {
+  "header": {
+   "top": 0,
+   "h": 56,
+   "left": 0,
+   "w": 1280
+  },
+  "lede": {
+   "top": 159,
+   "h": 70,
+   "left": 16,
+   "w": 722
+  },
+  "box": {
+   "top": 242,
+   "h": 516,
+   "left": 16,
+   "w": 850
+  },
+  "scene": {
+   "top": 243,
+   "h": 464,
+   "left": 17,
+   "w": 848
+  },
+  "state3": {
+   "top": 707,
+   "h": 50,
+   "left": 17,
+   "w": 848
+  },
+  "ctl": {
+   "top": 773,
+   "h": 357,
+   "left": 16,
+   "w": 850
+  },
+  "slider": {
+   "top": 810,
+   "h": 32,
+   "left": 31,
+   "w": 820
+  },
+  "presets": {
+   "top": 861,
+   "h": 44,
+   "left": 31,
+   "w": 119
+  },
+  "lastq": {
+   "top": 861,
+   "h": 44,
+   "left": 445,
+   "w": 147
+  },
+  "modes": {
+   "top": 917,
+   "h": 68,
+   "left": 31,
+   "w": 820
+  },
+  "play": {
+   "top": 997,
+   "h": 44,
+   "left": 31,
+   "w": 69
+  },
+  "reset": {
+   "top": 997,
+   "h": 44,
+   "left": 331,
+   "w": 79
+  },
+  "side": {
+   "top": 242,
+   "h": 671,
+   "left": 884,
+   "w": 380
+  },
+  "xsec": {
+   "top": 251,
+   "h": 280,
+   "left": 893,
+   "w": 362
+  },
+  "readout": {
+   "top": 682,
+   "h": 60,
+   "left": 884,
+   "w": 380
+  },
+  "explain": {
+   "top": 749,
+   "h": 157,
+   "left": 884,
+   "w": 380
+  },
+  "how": {
+   "top": 1144,
+   "h": 46,
+   "left": 16,
+   "w": 1248
+  },
+  "dedication": {
+   "top": 1265,
+   "h": 23,
+   "left": 16,
+   "w": 1248
+  },
+  "page": 1383,
+  "three": "ok",
+  "rE": 97,
+  "btnMinH": 44,
+  "overflowX": false,
+  "tabOrder": [
+   "td-handle",
+   "td-slider",
+   "0",
+   "90",
+   "180",
+   "270",
+   "both",
+   "moon",
+   "sun",
+   "td-play",
+   "td-view-over",
+   "td-view-ang",
+   "td-reset",
+   "SUMMARY"
+  ],
+  "vh": 800
+ },
+ "1440x900": {
+  "header": {
+   "top": 0,
+   "h": 56,
+   "left": 0,
+   "w": 1440
+  },
+  "lede": {
+   "top": 159,
+   "h": 70,
+   "left": 76,
+   "w": 722
+  },
+  "box": {
+   "top": 242,
+   "h": 574,
+   "left": 76,
+   "w": 890
+  },
+  "scene": {
+   "top": 243,
+   "h": 522,
+   "left": 77,
+   "w": 888
+  },
+  "state3": {
+   "top": 765,
+   "h": 50,
+   "left": 77,
+   "w": 888
+  },
+  "ctl": {
+   "top": 831,
+   "h": 357,
+   "left": 76,
+   "w": 890
+  },
+  "slider": {
+   "top": 868,
+   "h": 32,
+   "left": 91,
+   "w": 860
+  },
+  "presets": {
+   "top": 919,
+   "h": 44,
+   "left": 91,
+   "w": 119
+  },
+  "lastq": {
+   "top": 919,
+   "h": 44,
+   "left": 505,
+   "w": 147
+  },
+  "modes": {
+   "top": 975,
+   "h": 68,
+   "left": 91,
+   "w": 860
+  },
+  "play": {
+   "top": 1055,
+   "h": 44,
+   "left": 91,
+   "w": 69
+  },
+  "reset": {
+   "top": 1055,
+   "h": 44,
+   "left": 391,
+   "w": 79
+  },
+  "side": {
+   "top": 242,
+   "h": 671,
+   "left": 984,
+   "w": 380
+  },
+  "xsec": {
+   "top": 251,
+   "h": 280,
+   "left": 993,
+   "w": 362
+  },
+  "readout": {
+   "top": 682,
+   "h": 60,
+   "left": 984,
+   "w": 380
+  },
+  "explain": {
+   "top": 749,
+   "h": 157,
+   "left": 984,
+   "w": 380
+  },
+  "how": {
+   "top": 1202,
+   "h": 46,
+   "left": 76,
+   "w": 1288
+  },
+  "dedication": {
+   "top": 1323,
+   "h": 23,
+   "left": 76,
+   "w": 1288
+  },
+  "page": 1441,
+  "three": "ok",
+  "rE": 109,
+  "btnMinH": 44,
+  "overflowX": false,
+  "tabOrder": [
+   "td-handle",
+   "td-slider",
+   "0",
+   "90",
+   "180",
+   "270",
+   "both",
+   "moon",
+   "sun",
+   "td-play",
+   "td-view-over",
+   "td-view-ang",
+   "td-reset",
+   "SUMMARY"
+  ],
+  "vh": 900
+ },
+ "1920x1080": {
+  "header": {
+   "top": 0,
+   "h": 56,
+   "left": 0,
+   "w": 1920
+  },
+  "lede": {
+   "top": 159,
+   "h": 70,
+   "left": 316,
+   "w": 722
+  },
+  "box": {
+   "top": 242,
+   "h": 672,
+   "left": 316,
+   "w": 890
+  },
+  "scene": {
+   "top": 243,
+   "h": 620,
+   "left": 317,
+   "w": 888
+  },
+  "state3": {
+   "top": 863,
+   "h": 50,
+   "left": 317,
+   "w": 888
+  },
+  "ctl": {
+   "top": 929,
+   "h": 357,
+   "left": 316,
+   "w": 890
+  },
+  "slider": {
+   "top": 966,
+   "h": 32,
+   "left": 331,
+   "w": 860
+  },
+  "presets": {
+   "top": 1017,
+   "h": 44,
+   "left": 331,
+   "w": 119
+  },
+  "lastq": {
+   "top": 1017,
+   "h": 44,
+   "left": 745,
+   "w": 147
+  },
+  "modes": {
+   "top": 1073,
+   "h": 68,
+   "left": 331,
+   "w": 860
+  },
+  "play": {
+   "top": 1153,
+   "h": 44,
+   "left": 331,
+   "w": 69
+  },
+  "reset": {
+   "top": 1153,
+   "h": 44,
+   "left": 631,
+   "w": 79
+  },
+  "side": {
+   "top": 242,
+   "h": 671,
+   "left": 1224,
+   "w": 380
+  },
+  "xsec": {
+   "top": 251,
+   "h": 280,
+   "left": 1233,
+   "w": 362
+  },
+  "readout": {
+   "top": 682,
+   "h": 60,
+   "left": 1224,
+   "w": 380
+  },
+  "explain": {
+   "top": 749,
+   "h": 157,
+   "left": 1224,
+   "w": 380
+  },
+  "how": {
+   "top": 1300,
+   "h": 46,
+   "left": 316,
+   "w": 1288
+  },
+  "dedication": {
+   "top": 1421,
+   "h": 23,
+   "left": 316,
+   "w": 1288
+  },
+  "page": 1539,
+  "three": "ok",
+  "rE": 129,
+  "btnMinH": 44,
+  "overflowX": false,
+  "tabOrder": [
+   "td-handle",
+   "td-slider",
+   "0",
+   "90",
+   "180",
+   "270",
+   "both",
+   "moon",
+   "sun",
+   "td-play",
+   "td-view-over",
+   "td-view-ang",
+   "td-reset",
+   "SUMMARY"
+  ],
+  "vh": 1080
+ }
+}

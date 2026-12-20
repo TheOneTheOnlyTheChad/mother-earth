@@ -1,0 +1,19 @@
+/* MOCKUP ONLY (container). Proposed optional host stylesheet for tides.html: layout only, page-scoped to body.tides.tdv-on. */
+body.tides.tdv-on .tdmain{max-width:1680px}
+body.tides.tdv-on .td-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"scene" "say" "ctl" "side";gap:12px}
+body.tides.tdv-on .tdv-say{grid-area:say;min-width:0;border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--card);padding:8px 12px}
+body.tides.tdv-on .tdv-say .td-readout{margin:0 0 6px}
+body.tides.tdv-on .tdv-say .td-explain{margin:0}
+body.tides.tdv-on .td-side{grid-area:side}
+body.tides.tdv-on.tdv-flat .td-grid{grid-template-areas:"scene" "side" "say" "ctl"}
+@media (min-width:981px){
+ body.tides.tdv-on .td-grid{grid-template-columns:minmax(0,1fr) minmax(300px,362px);grid-template-areas:"scene say" "scene side" "ctl side";grid-template-rows:auto auto 1fr;gap:14px 18px}
+ body.tides.tdv-on.tdv-flat .td-grid{grid-template-areas:"scene say" "side say" "ctl say"}
+}
+@media (min-width:1280px){
+ body.tides.tdv-on .td-grid{grid-template-columns:minmax(280px,320px) minmax(0,1fr) minmax(270px,300px);grid-template-areas:"say scene ctl" "side scene ctl";grid-template-rows:auto 1fr;gap:14px 16px}
+ body.tides.tdv-on.tdv-flat .td-grid{grid-template-areas:"say scene ctl" "say side ctl"}
+ body.tides.tdv-on .td-ctl .td-row.td-btns[role=group]{display:grid;grid-template-columns:1fr 1fr}
+ body.tides.tdv-on .td-ctl button{padding:0 8px;white-space:normal;line-height:1.1}
+ body.tides.tdv-on .td-modes label{display:flex;margin:0}
+}

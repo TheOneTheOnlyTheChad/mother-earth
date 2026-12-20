@@ -1,0 +1,18 @@
+[
+{"id":"R1-1440-released","w":1440,"h":900,"mock":"none","badges":[["#td-box",1],[".td-ctl",2],[".td-fig",3],["#td-readout",4]]},
+{"id":"R2-768-released","w":768,"h":1024,"mock":"none","full":true,"badges":[["#td-box",1],[".td-ctl",2],[".td-fig",3],["#td-readout",4]]},
+{"id":"R3-390-released","w":390,"h":844,"mock":"none","full":true,"badges":[["#td-box",1],[".td-ctl",2],[".td-fig",3],["#td-readout",4]]},
+{"id":"D1-1440-initial","w":1440,"h":900,"mock":"viewer","badges":[[".td-model",1],[".tdv-say",2],["#td-box",3],[".td-ctl",4],[".td-fig",5]]},
+{"id":"D2-1440-first-quarter","w":1440,"h":900,"mock":"viewer","deg":90,"badges":[[".tdv-say",2],[".td-btns[role=group]",4]]},
+{"id":"D3-1280-initial","w":1280,"h":800,"mock":"viewer","badges":[[".tdv-say",2],["#td-box",3],[".td-ctl",4],[".td-fig",5]]},
+{"id":"D4-1440-full","w":1440,"h":900,"mock":"viewer","full":true,"badges":[["#td-how",6],["#td-sources",6],["main > p.dim:last-of-type",7]]},
+{"id":"T1-1024-initial","w":1024,"h":768,"mock":"viewer","badges":[[".tdv-say",2],["#td-box",3],[".td-fig",5],[".td-ctl",4]]},
+{"id":"T2-768-full","w":768,"h":1024,"mock":"viewer","full":true,"badges":[["#td-box",3],[".tdv-say",2],[".td-ctl",4],[".td-fig",5],["#td-how",6]]},
+{"id":"P0-600-full","w":600,"h":844,"mock":"viewer","full":true,"badges":[["#td-box",3],[".tdv-say",2],[".td-ctl",4],[".td-fig",5]]},
+{"id":"P1-390-initial","w":390,"h":844,"mock":"viewer","badges":[[".td-model",1],["#td-box",3]]},
+{"id":"P2-390-full","w":390,"h":844,"mock":"viewer","full":true,"badges":[["#td-box",3],[".tdv-say",2],[".td-ctl",4],[".td-fig",5],["#td-how",6],["main > p.dim:last-of-type",7]]},
+{"id":"P3-360-full","w":360,"h":780,"mock":"viewer","full":true,"badges":[["#td-box",3],[".tdv-say",2],[".td-ctl",4],[".td-fig",5]]},
+{"id":"F1-1440-no3d","w":1440,"h":900,"mock":"viewer","nogl":true,"badges":[["#td-3d",8],[".td-fig",5],[".tdv-say",2],[".td-ctl",4]]},
+{"id":"F2-390-no3d","w":390,"h":844,"mock":"viewer","nogl":true,"full":true,"badges":[["#td-3d",8],[".td-fig",5],[".tdv-say",2],[".td-ctl",4]]},
+{"id":"C1-1440-option-c-tiles","w":1440,"h":900,"mock":"tiles","badges":[[".oc-l",9],[".oc-r",9],["#td-box",3],[".td-ctl",4]]}
+]
