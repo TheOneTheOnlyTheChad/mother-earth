@@ -114,7 +114,7 @@ Earlier wording, still standing (C4 thread, 11 Dec):
 ## 5. Reading order
 1. Memory, then the Project's `preferences.md` memory file and past chats.
 2. `START-HERE.md`: §2 live state; §5 direction and next action; §6 carried records. Limits are in §6.3a–§6.3e and in `docs/concepts/TIMELINE-TILES-RC.md` §5.
-3. **`docs/BACKLOG.md`**: the single queue. Nothing in it is selected.
+3. **`docs/BACKLOG.md`**: the single queue. Its current-work line names only the Tides docs-only assessment; nothing else in it is selected.
 4. `docs/WORKING-RULES.md` and `docs/workflow/MOTHER-EARTH-WORKFLOW.md` v1.3. Read `docs/HUB-DEPLOY-RULE.md` before any hub work.
 5. This thread's records:
    - this handover;
