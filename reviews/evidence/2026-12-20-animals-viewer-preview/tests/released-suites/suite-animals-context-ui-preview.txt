@@ -1,0 +1,24 @@
+PASS  0 the committed context file is the pinned one (6b67818b4fb2…) and the served script carries that pin
+FAIL  1a the context file is not requested while the block is off screen, and is requested once it comes on screen
+      got: {"early":0,"inView":true}
+FAIL  crashed: locator.scrollIntoViewIfNeeded: Timeout 29968.367ms exceeded.
+Call log:
+[2m  - attempting scroll into view action[22m
+[2m    2 × waiting for element to be stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying scroll into view action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying scroll into view action[22m
+[2m      - waiting 100ms[22m
+[2m    58 × waiting for element to be stable[22m
+[2m       - element is not visible[22m
+[2m     - retrying scroll into view action[22m
+[2m       - waiting 500ms[22m
+
+    at show (/home/claude/mother-earth/phase1/animals-context-ui.test.cjs:79:53)
+    at /home/claude/mother-earth/phase1/animals-context-ui.test.cjs:98:13
+
+1 passed, 2 failed
+exit 1 secs 32

@@ -1,0 +1,19 @@
+/* MOCKUP stylesheet (container only). Scoped under body.animals.anv-on. */
+body.anv-on .an-stage{grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);margin-bottom:18px}
+body.anv-on .an-globe-col{grid-row:auto}
+body.anv-on .anv-rail{min-width:0;display:flex;flex-direction:column;gap:12px}
+body.anv-on .anv-tiles{border:1px solid var(--line);background:var(--card);padding:8px 10px;display:grid;grid-template-columns:1fr;gap:6px}
+body.anv-on .anv-gh{margin:4px 0 0;font:600 13px/1.2 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+body.anv-on .anv-tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:44px;text-align:left;padding:6px 10px;background:transparent;border:1px solid var(--line);color:var(--fg);font:500 13px/1.3 var(--mono);cursor:pointer}
+body.anv-on .anv-tile .anv-m{font-size:11px;color:var(--dim)}
+body.anv-on .anv-tile[aria-pressed=true]{border-color:var(--accent,#ffb347);box-shadow:inset 3px 0 0 var(--accent,#ffb347)}
+body.anv-on .anv-tile.anv-live-on .anv-m{color:var(--accent,#ffb347)}
+body.anv-on .anv-tile:focus-visible{outline:2px solid var(--accent,#ffb347);outline-offset:2px}
+body.anv-on .anv-insp>.an-panel{margin:0}
+body.anv-on .anv-read>.as-sec{max-width:1140px;margin:14px auto 0}
+body.anv-on .anv-read{max-width:1140px;margin:0 auto 28px;border-top:1px solid var(--line-strong);padding-top:14px}
+body.anv-on .anv-read>.an-study,body.anv-on .anv-read>.anv-ov,body.anv-on .anv-read>.cor-about{max-width:76ch;margin:0 auto}
+body.anv-on .anv-read>.an-census{border-top:0;padding-top:0}
+body.anv-on.anv-c-read .an-globe-box,body.anv-on.anv-c-read .an-backdrop{display:none}
+body.anv-on.anv-c-read .an-globe-col>.an-census{margin:0;max-height:none}
+@media (max-width:900px){body.anv-on .an-stage{grid-template-columns:minmax(0,1fr)}body.anv-on .anv-tiles{grid-template-columns:1fr 1fr}body.anv-on .anv-gh,body.anv-on .anv-tile[data-s=corridor],body.anv-on .anv-tile[data-s=census]{grid-column:1/-1}body.anv-on .an-toswitches{display:none}}

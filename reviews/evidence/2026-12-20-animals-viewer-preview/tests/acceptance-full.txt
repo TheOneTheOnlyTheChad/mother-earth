@@ -1,0 +1,119 @@
+PASS  A1 startup requests under assets/animals equal released (11)
+PASS  A1 no journey or corridor display file before any press
+PASS  A1 backdrop requests equal released
+PASS  A1 choosing tiles requests no display file or regional picture
+PASS  A2a no released element in main (408) is lost or cloned by the host (disconnected set equals ?design=full: 5); no duplicate ids
+PASS  A2a 96 released id elements: same text as ?design=full; the only new ids are the host's
+PASS  A2b overview: required content visible (8)
+PASS  A2b white-shark-sa-118845: required content visible (13)
+PASS  A2b corridor: required content visible (4)
+PASS  A2b census: required content visible (4)
+PASS  A3 load: nothing chosen, nothing on, no row or card, introduction shown, both group notes
+PASS  A3 zebra-botswana-Z3866: exactly its row/panel and reading; nothing switched
+PASS  A3 white-shark-sa-118845: exactly its row/panel and reading; nothing switched
+PASS  A3 false-killer-whale-hawaii-98364: exactly its row/panel and reading; nothing switched
+PASS  A3 waved-albatross-galapagos-3275-30662: exactly its row/panel and reading; nothing switched
+PASS  A3 corridor: exactly its row/panel and reading; nothing switched
+PASS  A3 census: exactly its row/panel and reading; nothing switched
+PASS  A3 pressing the chosen tile again returns to the overview
+PASS  A4 shark on switches zebra off; tiles read "off" and "replay"
+PASS  A5 zebra and corridor both stay on across tile choices; replay continues
+PASS  A6 1440x900 order backdrop, status, replay, legend; replay above legend with both on
+PASS  A6 1024x768 order backdrop, status, replay, legend; replay above legend with both on
+PASS  A6 768x1024 order backdrop, status, replay, legend; replay above legend with both on
+PASS  A6 390x844 order backdrop, status, replay, legend; replay above legend with both on
+PASS  A7 1440 initial #journey=shark: chosen, its switch focused and in view, nothing on
+PASS  A7 1440 #journey=zebra while corridor chosen: zebra chosen, its switch focused
+PASS  A7 1440 study link: zebra card scrolled to
+PASS  A7 1440 card link "Go to this journey's switch": zebra switch focused
+PASS  A7 1440 same-fragment link click (#journey=zebra again): switch refocused
+PASS  A7 1440 Back: zebra card entry
+PASS  A7 1440 Forward: zebra switch focused
+PASS  A7 1440 unknown fragment: unchanged
+PASS  A7 1440 #an-census: counts
+PASS  A7 1440 #replay-time from counts: overview
+PASS  A7 1440 census detail Escape: released close, focus back on its chart
+PASS  A7 1440 nothing ever switched on; no page errors
+PASS  A7 390 initial #journey=shark: chosen, its switch focused and in view, nothing on
+PASS  A7 390 #journey=zebra while corridor chosen: zebra chosen, its switch focused
+PASS  A7 390 phone link with counts chosen leads to the tiles
+PASS  A7 390 the same link again (no hashchange) still leads to the tiles
+PASS  A7 390 study link: zebra card scrolled to
+PASS  A7 390 card link "Go to this journey's switch": zebra switch focused
+PASS  A7 390 same-fragment link click (#journey=zebra again): switch refocused
+PASS  A7 390 Back: zebra card entry
+PASS  A7 390 Forward: zebra switch focused
+PASS  A7 390 unknown fragment: unchanged
+PASS  A7 390 #an-census: counts
+PASS  A7 390 #replay-time from counts: overview
+PASS  A7 390 census detail Escape: released close, focus back on its chart
+PASS  A7 390 nothing ever switched on; no page errors
+PASS  A8 zebra switch focused, empty fragment: host skipped; module state, focus and its visibility unchanged
+PASS  A8 shark switch focused, #journey=zebra: host skipped; module state, focus and its visibility unchanged
+PASS  A8 matching deep link, zebra switch focused by reveal: host on; module state, focus and its visibility unchanged
+PASS  A8 #journey=zebra, focus on a card link: host skipped; module state, focus and its visibility unchanged
+PASS  A8 card link focused, no fragment: host skipped; module state, focus and its visibility unchanged
+PASS  A8 zebra on: host skipped; module state, focus and its visibility unchanged
+PASS  A8 corridor on: host skipped; module state, focus and its visibility unchanged
+PASS  A8 census detail open: host skipped; module state, focus and its visibility unchanged
+PASS  A8 nothing touched: host on; module state, focus and its visibility unchanged
+PASS  A9 journey-list checksum: integrity line with Retry above the tiles, visible with counts chosen
+PASS  A9 journey file fails: tile "not shown" (failure style); after Retry "replay"
+PASS  A9 corridor record fails: tile "unavailable" (failure style)
+PASS  A9 census list fails: tile "Population counts · Census counts · not shown"; Retry visible
+PASS  A9 delayed census: "Population counts · checking" (busy), then the verified title · ready
+PASS  A9 assessment file fails: the released failure text, as ?design=full
+PASS  A9 no WebGL: released 3-D message; switch disabled; tiles still open readings
+PASS  A9 backdrop picture fails: the released backdrop line, as ?design=full
+PASS  A10 live regions outside host-hidden nodes in every state; switch announcement produced with counts chosen
+PASS  A11 IO: no context request until the zebra context block is in view; one after
+PASS  A11 no IO: context requested at startup, as released
+PASS  A12 emulated return: journey off, shown corridor stays shown, tiles repainted, chosen tile kept
+PASS  A13 1440x900 overview: complete both ways (15/15), exact reverse, header links, all visible with a focus indicator, BODY never a stop
+PASS  A13 1440x900 zebra: complete both ways (27/27), exact reverse, header links, all visible with a focus indicator, BODY never a stop
+PASS  A13 1024x768 overview: complete both ways (15/15), exact reverse, header links, all visible with a focus indicator, BODY never a stop
+PASS  A13 1024x768 zebra: complete both ways (27/27), exact reverse, header links, all visible with a focus indicator, BODY never a stop
+PASS  A13 768x1024 overview: complete both ways (16/16), exact reverse, header links, all visible with a focus indicator, BODY never a stop
+PASS  A13 768x1024 zebra: complete both ways (28/28), exact reverse, header links, all visible with a focus indicator, BODY never a stop
+PASS  A13 390x844 overview: complete both ways (16/16), exact reverse, header links, all visible with a focus indicator, BODY never a stop
+PASS  A13 390x844 zebra: complete both ways (28/28), exact reverse, header links, all visible with a focus indicator, BODY never a stop
+PASS  A14 Play/Pause toggles; slider arrow keys step fixes; corridor disclosure opens
+PASS  A15 390: 15 focusable elements in DOM order never jump up the page
+PASS  A16 360x780 tiles >=44 px, no overflow, phone link where released
+PASS  A17 360x780 globe box equals released (336x390 at 283)
+PASS  A18 360x780 ?design=full: no host, no class, released stage
+PASS  A16 390x844 tiles >=44 px, no overflow, phone link where released and on the first screen
+PASS  A17 390x844 globe box equals released (366x420 at 283)
+PASS  A18 390x844 ?design=full: no host, no class, released stage
+PASS  A16 768x1024 tiles >=44 px, no overflow, phone link where released
+PASS  A17 768x1024 globe box equals released (728x520 at 192)
+PASS  A18 768x1024 ?design=full: no host, no class, released stage
+PASS  A16 1024x768 tiles >=44 px, no overflow, all tiles on the first screen
+PASS  A17 1024x768 globe box equals released (628x415 at 192)
+PASS  A18 1024x768 ?design=full: no host, no class, released stage
+PASS  A16 1280x800 tiles >=44 px, no overflow, all tiles on the first screen, chosen switch on the first screen
+PASS  A17 1280x800 globe box equals released (729x432 at 136)
+PASS  A18 1280x800 ?design=full: no host, no class, released stage
+PASS  A16 1440x900 tiles >=44 px, no overflow, all tiles on the first screen, chosen switch on the first screen
+PASS  A17 1440x900 globe box equals released (729x486 at 136)
+PASS  A18 1440x900 ?design=full: no host, no class, released stage
+PASS  A16 1920x1080 tiles >=44 px, no overflow, all tiles on the first screen, chosen switch on the first screen
+PASS  A17 1920x1080 globe box equals released (729x583 at 136)
+PASS  A18 1920x1080 ?design=full: no host, no class, released stage
+PASS  A19 SRI mismatch (JS): released page (host absent)
+PASS  A19 SRI mismatch (CSS): released page (host absent)
+PASS  A19 host file missing: released page (host absent)
+PASS  A19 throw during start: released page (host retired)
+PASS  A19 later callback fault: retired to the released page; module state as the modules left it
+PASS  A20 retirement: DOM shape equals ?design=full in the same module state; focus from a tile goes to its released switch
+PASS  A20 journey switch: still focused and visible after retirement, and usable
+PASS  A20 corridor switch: still focused and visible after retirement, and usable
+PASS  A20 census chart button: still focused and visible after retirement, and usable
+PASS  A20 open census detail: still focused and visible after retirement, and usable
+PASS  A20 census Retry: still focused and visible after retirement
+PASS  A21 host-attributed fetches 0, timers 0; only its two files requested for it
+PASS  A22 caps: animals-viewer.js 10879 <= 12000, animals-viewer.css 2002 <= 4000, animals.html +753 <= 1100
+PASS  A22 served files changed against main: only animals-viewer.css, animals-viewer.js, animals.html
+
+116 passed, 0 failed
+exit 0

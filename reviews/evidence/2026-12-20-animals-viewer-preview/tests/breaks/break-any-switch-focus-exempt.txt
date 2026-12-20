@@ -1,0 +1,13 @@
+FAIL  A8 zebra switch focused, empty fragment: host skipped; module state, focus and its visibility unchanged  {"h":{"state":"on","why":"","sel":null},"before":{"j":[null,"off"],"c":[false,"off"],"open":-1,"focus":"tgl-zebra-botswana-Z3866","focusVis":true},"after":{"j":[null,"off"],"c":[false,"off"],"open":-1,"focus":"BODY","focusVis":null}}
+FAIL  A8 shark switch focused, #journey=zebra: host skipped; module state, focus and its visibility unchanged  {"h":{"state":"on","why":"","sel":"zebra-botswana-Z3866"},"before":{"j":[null,"off"],"c":[false,"off"],"open":-1,"focus":"tgl-white-shark-sa-118845","focusVis":true},"after":{"j":[null,"off"],"c":[false,"off"],"open":-1,"focus":"tgl-zebra-botswana-Z3866","focusVis":true}}
+PASS  A8 matching deep link, zebra switch focused by reveal: host on; module state, focus and its visibility unchanged
+PASS  A8 #journey=zebra, focus on a card link: host skipped; module state, focus and its visibility unchanged
+PASS  A8 card link focused, no fragment: host skipped; module state, focus and its visibility unchanged
+PASS  A8 zebra on: host skipped; module state, focus and its visibility unchanged
+PASS  A8 corridor on: host skipped; module state, focus and its visibility unchanged
+PASS  A8 census detail open: host skipped; module state, focus and its visibility unchanged
+PASS  A8 nothing touched: host on; module state, focus and its visibility unchanged
+
+7 passed, 2 failed (BREAK=any-switch-focus-exempt, must fail A8)
+failed sections: A8
+exit 1

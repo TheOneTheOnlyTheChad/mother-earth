@@ -1,0 +1,8264 @@
+{
+ "1440-released-overview": {
+  "summary": {
+   "cold": {
+    "forward": 65,
+    "backward": 70,
+    "complete": true,
+    "onlyForward": [],
+    "onlyBackward": [
+     "A#.|https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html|Hansen/UMD/Google/USGS/NASA Global Fores",
+     "A#.|https://firms.modaps.eosdis.nasa.gov/|NASA FIRMS (MODIS)",
+     "SUMMARY#.||How these figures were made",
+     "SUMMARY#.||By month (13 rows)"
+    ]
+   },
+   "settled": {
+    "forward": 70,
+    "backward": 70,
+    "complete": true,
+    "exactReverse": true,
+    "headerInForward": true,
+    "headerInBackward": true,
+    "invisible": [],
+    "noRing": []
+   },
+   "coldSettledDiff": {
+    "addedBySettling": [
+     "SUMMARY#.||By month (13 rows)",
+     "SUMMARY#.||How these figures were made",
+     "A#.|https://firms.modaps.eosdis.nasa.gov/|NASA FIRMS (MODIS)",
+     "A#.|https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html|Hansen/UMD/Google/USGS/NASA Global Fores"
+    ]
+   }
+  },
+  "raw": {
+   "coldF": {
+    "complete": true,
+    "stops": [
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "index.html",
+      "text": "Earth now",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "timeline.html",
+      "text": "Timeline",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "moon.html",
+      "text": "Moon",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "sun.html",
+      "text": "Sun",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "tides.html",
+      "text": "Tides",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "animals.html",
+      "text": "Animals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "signals.html",
+      "text": "Signals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "menu-btn",
+      "cls": "",
+      "href": "",
+      "text": "Menu",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "small",
+      "href": "index.html",
+      "text": "← World View",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-zebra-botswana-Z3866",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#zebra-botswana-Z3866",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-white-shark-sa-118845",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "White shark, tag 118845 (2012–2013)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#white-shark-sa-118845",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-false-killer-whale-hawaii-98364",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "False killer whale, tag 98364 (2013–2014",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#false-killer-whale-hawaii-98364",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-waved-albatross-galapagos-3275-30662",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Waved albatross, animal 3275-30662 (2008",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#waved-albatross-galapagos-3275-30662",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cor-tgl",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Mule deer, East Walker herd, California:",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "Areas in words, method, position and sou",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-0",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Lamberts Bay50 occupied nest sites019792",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-1",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Malgas Island2,000 occupied nest sites01",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-2",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Marcus Island2,000 occupied nest sites01",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-3",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Jutten Island5,000 occupied nest sites01",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-4",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Vondeling Island1,000 occupied nest site",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-5",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Dassen Island25,000 occupied nest sites0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-6",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Robben Island10,000 occupied nest sites0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-7",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Simonstown2,000 occupied nest sites01979",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-8",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Seal Island False Bay100 occupied nest s",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-9",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Stony Point5,000 occupied nest sites0197",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-10",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Dyer Island25,000 occupied nest sites019",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-11",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Geyser Island500 occupied nest sites0197",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-12",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Jahleel Island1,000 occupied nest sites0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-13",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Brenton Island50 occupied nest sites0197",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-14",
+      "cls": "cen-card",
+      "href": "",
+      "text": "St Croix Island20,000 occupied nest site",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-15",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Seal Island Algoa Bay1,000 occupied nest",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-16",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Stag Island50 occupied nest sites0197920",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-17",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Bird Island10,000 occupied nest sites019",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-18",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Mercury5,000 occupied nest sites01979201",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-19",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Ichaboe5,000 occupied nest sites01979201",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-20",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Halifax2,500 occupied nest sites01979201",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-21",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Possession2,000 occupied nest sites01979",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5061/dryad.vx0k6djp7",
+      "text": "doi:10.5061/dryad.vx0k6djp7",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "Public domain",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2024-2.RLTS.T22697810A256021744.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2024-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/22697810/256021744",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5441/001/1.f3550b4f",
+      "text": "Movebank Data Repository, doi:10.5441/00",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 Universal",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=zebra-botswana-Z3866",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2016-2.RLTS.T41013A45172424.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2016-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/41013/45172424",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5281/zenodo.5575189",
+      "text": "Zenodo, doi:10.5281/zenodo.5575189",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "text": "CC BY 4.0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=white-shark-sa-118845",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2022-1.RLTS.T3855A212629880.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2022-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/3855/212629880",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://portal.atn.ioos.us/",
+      "text": "US IOOS Animal Telemetry Network (ATN), ",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 on the data.gov and OBIS records",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=false-killer-whale-hawaii-98364",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T18596A145357488.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2018-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/18596/145357488",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5441/001/1.3hp3s250",
+      "text": "Movebank Data Repository, doi:10.5441/00",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 Universal",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=waved-albatross-galapagos-3275-30662",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T22698320A132641638.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2018-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/22698320/132641638",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     }
+    ]
+   },
+   "coldB": {
+    "complete": true,
+    "stops": [
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/22698320/132641638",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T22698320A132641638.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2018-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=waved-albatross-galapagos-3275-30662",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 Universal",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5441/001/1.3hp3s250",
+      "text": "Movebank Data Repository, doi:10.5441/00",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/18596/145357488",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T18596A145357488.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2018-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=false-killer-whale-hawaii-98364",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 on the data.gov and OBIS records",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://portal.atn.ioos.us/",
+      "text": "US IOOS Animal Telemetry Network (ATN), ",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/3855/212629880",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2022-1.RLTS.T3855A212629880.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2022-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=white-shark-sa-118845",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "text": "CC BY 4.0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5281/zenodo.5575189",
+      "text": "Zenodo, doi:10.5281/zenodo.5575189",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "text": "CC BY 4.0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html",
+      "text": "Hansen/UMD/Google/USGS/NASA Global Fores",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://firms.modaps.eosdis.nasa.gov/",
+      "text": "NASA FIRMS (MODIS)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "How these figures were made",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "By month (13 rows)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/41013/45172424",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2016-2.RLTS.T41013A45172424.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2016-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=zebra-botswana-Z3866",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 Universal",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5441/001/1.f3550b4f",
+      "text": "Movebank Data Repository, doi:10.5441/00",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/22697810/256021744",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2024-2.RLTS.T22697810A256021744.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2024-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "Public domain",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5061/dryad.vx0k6djp7",
+      "text": "doi:10.5061/dryad.vx0k6djp7",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-21",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Possession2,000 occupied nest sites01979",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-20",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Halifax2,500 occupied nest sites01979201",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-19",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Ichaboe5,000 occupied nest sites01979201",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-18",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Mercury5,000 occupied nest sites01979201",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-17",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Bird Island10,000 occupied nest sites019",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-16",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Stag Island50 occupied nest sites0197920",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-15",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Seal Island Algoa Bay1,000 occupied nest",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-14",
+      "cls": "cen-card",
+      "href": "",
+      "text": "St Croix Island20,000 occupied nest site",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-13",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Brenton Island50 occupied nest sites0197",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-12",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Jahleel Island1,000 occupied nest sites0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-11",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Geyser Island500 occupied nest sites0197",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-10",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Dyer Island25,000 occupied nest sites019",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-9",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Stony Point5,000 occupied nest sites0197",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-8",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Seal Island False Bay100 occupied nest s",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-7",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Simonstown2,000 occupied nest sites01979",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-6",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Robben Island10,000 occupied nest sites0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-5",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Dassen Island25,000 occupied nest sites0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-4",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Vondeling Island1,000 occupied nest site",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-3",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Jutten Island5,000 occupied nest sites01",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-2",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Marcus Island2,000 occupied nest sites01",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-1",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Malgas Island2,000 occupied nest sites01",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-0",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Lamberts Bay50 occupied nest sites019792",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "Areas in words, method, position and sou",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cor-tgl",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Mule deer, East Walker herd, California:",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#waved-albatross-galapagos-3275-30662",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-waved-albatross-galapagos-3275-30662",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Waved albatross, animal 3275-30662 (2008",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#false-killer-whale-hawaii-98364",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-false-killer-whale-hawaii-98364",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "False killer whale, tag 98364 (2013–2014",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#white-shark-sa-118845",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-white-shark-sa-118845",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "White shark, tag 118845 (2012–2013)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#zebra-botswana-Z3866",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-zebra-botswana-Z3866",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "small",
+      "href": "index.html",
+      "text": "← World View",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "menu-btn",
+      "cls": "",
+      "href": "",
+      "text": "Menu",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "signals.html",
+      "text": "Signals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "animals.html",
+      "text": "Animals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "tides.html",
+      "text": "Tides",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "sun.html",
+      "text": "Sun",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "moon.html",
+      "text": "Moon",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "timeline.html",
+      "text": "Timeline",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "index.html",
+      "text": "Earth now",
+      "vis": true,
+      "ring": true
+     }
+    ]
+   },
+   "setF": {
+    "complete": true,
+    "stops": [
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "index.html",
+      "text": "Earth now",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "timeline.html",
+      "text": "Timeline",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "moon.html",
+      "text": "Moon",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "sun.html",
+      "text": "Sun",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "tides.html",
+      "text": "Tides",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "animals.html",
+      "text": "Animals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "signals.html",
+      "text": "Signals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "menu-btn",
+      "cls": "",
+      "href": "",
+      "text": "Menu",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "small",
+      "href": "index.html",
+      "text": "← World View",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-zebra-botswana-Z3866",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#zebra-botswana-Z3866",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-white-shark-sa-118845",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "White shark, tag 118845 (2012–2013)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#white-shark-sa-118845",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-false-killer-whale-hawaii-98364",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "False killer whale, tag 98364 (2013–2014",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#false-killer-whale-hawaii-98364",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-waved-albatross-galapagos-3275-30662",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Waved albatross, animal 3275-30662 (2008",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#waved-albatross-galapagos-3275-30662",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cor-tgl",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Mule deer, East Walker herd, California:",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "Areas in words, method, position and sou",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-0",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Lamberts Bay50 occupied nest sites019792",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-1",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Malgas Island2,000 occupied nest sites01",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-2",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Marcus Island2,000 occupied nest sites01",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-3",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Jutten Island5,000 occupied nest sites01",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-4",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Vondeling Island1,000 occupied nest site",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-5",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Dassen Island25,000 occupied nest sites0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-6",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Robben Island10,000 occupied nest sites0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-7",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Simonstown2,000 occupied nest sites01979",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-8",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Seal Island False Bay100 occupied nest s",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-9",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Stony Point5,000 occupied nest sites0197",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-10",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Dyer Island25,000 occupied nest sites019",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-11",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Geyser Island500 occupied nest sites0197",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-12",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Jahleel Island1,000 occupied nest sites0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-13",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Brenton Island50 occupied nest sites0197",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-14",
+      "cls": "cen-card",
+      "href": "",
+      "text": "St Croix Island20,000 occupied nest site",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-15",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Seal Island Algoa Bay1,000 occupied nest",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-16",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Stag Island50 occupied nest sites0197920",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-17",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Bird Island10,000 occupied nest sites019",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-18",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Mercury5,000 occupied nest sites01979201",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-19",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Ichaboe5,000 occupied nest sites01979201",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-20",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Halifax2,500 occupied nest sites01979201",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-21",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Possession2,000 occupied nest sites01979",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5061/dryad.vx0k6djp7",
+      "text": "doi:10.5061/dryad.vx0k6djp7",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "Public domain",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2024-2.RLTS.T22697810A256021744.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2024-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/22697810/256021744",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5441/001/1.f3550b4f",
+      "text": "Movebank Data Repository, doi:10.5441/00",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 Universal",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=zebra-botswana-Z3866",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2016-2.RLTS.T41013A45172424.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2016-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/41013/45172424",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "By month (13 rows)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "How these figures were made",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://firms.modaps.eosdis.nasa.gov/",
+      "text": "NASA FIRMS (MODIS)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html",
+      "text": "Hansen/UMD/Google/USGS/NASA Global Fores",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "text": "CC BY 4.0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5281/zenodo.5575189",
+      "text": "Zenodo, doi:10.5281/zenodo.5575189",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "text": "CC BY 4.0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=white-shark-sa-118845",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2022-1.RLTS.T3855A212629880.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2022-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/3855/212629880",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://portal.atn.ioos.us/",
+      "text": "US IOOS Animal Telemetry Network (ATN), ",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 on the data.gov and OBIS records",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=false-killer-whale-hawaii-98364",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T18596A145357488.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2018-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/18596/145357488",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5441/001/1.3hp3s250",
+      "text": "Movebank Data Repository, doi:10.5441/00",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 Universal",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=waved-albatross-galapagos-3275-30662",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T22698320A132641638.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2018-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/22698320/132641638",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     }
+    ]
+   },
+   "setB": {
+    "complete": true,
+    "stops": [
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/22698320/132641638",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T22698320A132641638.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2018-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=waved-albatross-galapagos-3275-30662",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 Universal",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5441/001/1.3hp3s250",
+      "text": "Movebank Data Repository, doi:10.5441/00",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/18596/145357488",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T18596A145357488.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2018-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=false-killer-whale-hawaii-98364",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 on the data.gov and OBIS records",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://portal.atn.ioos.us/",
+      "text": "US IOOS Animal Telemetry Network (ATN), ",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/3855/212629880",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2022-1.RLTS.T3855A212629880.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2022-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=white-shark-sa-118845",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "text": "CC BY 4.0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5281/zenodo.5575189",
+      "text": "Zenodo, doi:10.5281/zenodo.5575189",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "text": "CC BY 4.0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html",
+      "text": "Hansen/UMD/Google/USGS/NASA Global Fores",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://firms.modaps.eosdis.nasa.gov/",
+      "text": "NASA FIRMS (MODIS)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "How these figures were made",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "By month (13 rows)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/41013/45172424",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2016-2.RLTS.T41013A45172424.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2016-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=zebra-botswana-Z3866",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 Universal",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5441/001/1.f3550b4f",
+      "text": "Movebank Data Repository, doi:10.5441/00",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/22697810/256021744",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2024-2.RLTS.T22697810A256021744.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2024-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "Public domain",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5061/dryad.vx0k6djp7",
+      "text": "doi:10.5061/dryad.vx0k6djp7",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-21",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Possession2,000 occupied nest sites01979",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-20",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Halifax2,500 occupied nest sites01979201",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-19",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Ichaboe5,000 occupied nest sites01979201",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-18",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Mercury5,000 occupied nest sites01979201",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-17",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Bird Island10,000 occupied nest sites019",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-16",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Stag Island50 occupied nest sites0197920",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-15",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Seal Island Algoa Bay1,000 occupied nest",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-14",
+      "cls": "cen-card",
+      "href": "",
+      "text": "St Croix Island20,000 occupied nest site",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-13",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Brenton Island50 occupied nest sites0197",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-12",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Jahleel Island1,000 occupied nest sites0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-11",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Geyser Island500 occupied nest sites0197",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-10",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Dyer Island25,000 occupied nest sites019",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-9",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Stony Point5,000 occupied nest sites0197",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-8",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Seal Island False Bay100 occupied nest s",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-7",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Simonstown2,000 occupied nest sites01979",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-6",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Robben Island10,000 occupied nest sites0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-5",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Dassen Island25,000 occupied nest sites0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-4",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Vondeling Island1,000 occupied nest site",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-3",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Jutten Island5,000 occupied nest sites01",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-2",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Marcus Island2,000 occupied nest sites01",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-1",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Malgas Island2,000 occupied nest sites01",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-0",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Lamberts Bay50 occupied nest sites019792",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "Areas in words, method, position and sou",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cor-tgl",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Mule deer, East Walker herd, California:",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#waved-albatross-galapagos-3275-30662",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-waved-albatross-galapagos-3275-30662",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Waved albatross, animal 3275-30662 (2008",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#false-killer-whale-hawaii-98364",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-false-killer-whale-hawaii-98364",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "False killer whale, tag 98364 (2013–2014",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#white-shark-sa-118845",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-white-shark-sa-118845",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "White shark, tag 118845 (2012–2013)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#zebra-botswana-Z3866",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-zebra-botswana-Z3866",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "small",
+      "href": "index.html",
+      "text": "← World View",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "menu-btn",
+      "cls": "",
+      "href": "",
+      "text": "Menu",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "signals.html",
+      "text": "Signals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "animals.html",
+      "text": "Animals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "tides.html",
+      "text": "Tides",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "sun.html",
+      "text": "Sun",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "moon.html",
+      "text": "Moon",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "timeline.html",
+      "text": "Timeline",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "index.html",
+      "text": "Earth now",
+      "vis": true,
+      "ring": true
+     }
+    ]
+   }
+  }
+ },
+ "1440-mock-overview": {
+  "summary": {
+   "cold": {
+    "forward": 15,
+    "backward": 15,
+    "complete": true,
+    "onlyForward": [],
+    "onlyBackward": []
+   },
+   "settled": {
+    "forward": 15,
+    "backward": 15,
+    "complete": true,
+    "exactReverse": true,
+    "headerInForward": true,
+    "headerInBackward": true,
+    "invisible": [],
+    "noRing": []
+   },
+   "coldSettledDiff": {
+    "addedBySettling": []
+   }
+  },
+  "raw": {
+   "coldF": {
+    "complete": true,
+    "stops": [
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "index.html",
+      "text": "Earth now",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "timeline.html",
+      "text": "Timeline",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "moon.html",
+      "text": "Moon",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "sun.html",
+      "text": "Sun",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "tides.html",
+      "text": "Tides",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "animals.html",
+      "text": "Animals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "signals.html",
+      "text": "Signals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "menu-btn",
+      "cls": "",
+      "href": "",
+      "text": "Menu",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "small",
+      "href": "index.html",
+      "text": "← World View",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)Ob",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "White shark, tag 118845 (2012–2013)Obser",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "False killer whale, tag 98364 (2013–2014",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Waved albatross, animal 3275-30662 (2008",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Mule deer, East Walker herd, California:",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "African penguin: colony census, 1979 to ",
+      "vis": true,
+      "ring": true
+     }
+    ]
+   },
+   "coldB": {
+    "complete": true,
+    "stops": [
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "African penguin: colony census, 1979 to ",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Mule deer, East Walker herd, California:",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Waved albatross, animal 3275-30662 (2008",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "False killer whale, tag 98364 (2013–2014",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "White shark, tag 118845 (2012–2013)Obser",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)Ob",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "small",
+      "href": "index.html",
+      "text": "← World View",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "menu-btn",
+      "cls": "",
+      "href": "",
+      "text": "Menu",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "signals.html",
+      "text": "Signals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "animals.html",
+      "text": "Animals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "tides.html",
+      "text": "Tides",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "sun.html",
+      "text": "Sun",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "moon.html",
+      "text": "Moon",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "timeline.html",
+      "text": "Timeline",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "index.html",
+      "text": "Earth now",
+      "vis": true,
+      "ring": true
+     }
+    ]
+   },
+   "setF": {
+    "complete": true,
+    "stops": [
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "index.html",
+      "text": "Earth now",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "timeline.html",
+      "text": "Timeline",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "moon.html",
+      "text": "Moon",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "sun.html",
+      "text": "Sun",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "tides.html",
+      "text": "Tides",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "animals.html",
+      "text": "Animals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "signals.html",
+      "text": "Signals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "menu-btn",
+      "cls": "",
+      "href": "",
+      "text": "Menu",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "small",
+      "href": "index.html",
+      "text": "← World View",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)Ob",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "White shark, tag 118845 (2012–2013)Obser",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "False killer whale, tag 98364 (2013–2014",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Waved albatross, animal 3275-30662 (2008",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Mule deer, East Walker herd, California:",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "African penguin: colony census, 1979 to ",
+      "vis": true,
+      "ring": true
+     }
+    ]
+   },
+   "setB": {
+    "complete": true,
+    "stops": [
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "African penguin: colony census, 1979 to ",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Mule deer, East Walker herd, California:",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Waved albatross, animal 3275-30662 (2008",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "False killer whale, tag 98364 (2013–2014",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "White shark, tag 118845 (2012–2013)Obser",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)Ob",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "small",
+      "href": "index.html",
+      "text": "← World View",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "menu-btn",
+      "cls": "",
+      "href": "",
+      "text": "Menu",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "signals.html",
+      "text": "Signals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "animals.html",
+      "text": "Animals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "tides.html",
+      "text": "Tides",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "sun.html",
+      "text": "Sun",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "moon.html",
+      "text": "Moon",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "timeline.html",
+      "text": "Timeline",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "index.html",
+      "text": "Earth now",
+      "vis": true,
+      "ring": true
+     }
+    ]
+   }
+  }
+ },
+ "1440-mock-zebra-botswana-Z3866": {
+  "summary": {
+   "cold": {
+    "forward": 22,
+    "backward": 27,
+    "complete": true,
+    "onlyForward": [],
+    "onlyBackward": [
+     "A#.|https://creativecommons.org/licenses/by/4.0/|CC BY 4.0",
+     "A#.|https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html|Hansen/UMD/Google/USGS/NASA Global Fores",
+     "A#.|https://firms.modaps.eosdis.nasa.gov/|NASA FIRMS (MODIS)",
+     "SUMMARY#.||How these figures were made",
+     "SUMMARY#.||By month (13 rows)"
+    ]
+   },
+   "settled": {
+    "forward": 27,
+    "backward": 27,
+    "complete": true,
+    "exactReverse": true,
+    "headerInForward": true,
+    "headerInBackward": true,
+    "invisible": [],
+    "noRing": []
+   },
+   "coldSettledDiff": {
+    "addedBySettling": [
+     "SUMMARY#.||By month (13 rows)",
+     "SUMMARY#.||How these figures were made",
+     "A#.|https://firms.modaps.eosdis.nasa.gov/|NASA FIRMS (MODIS)",
+     "A#.|https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html|Hansen/UMD/Google/USGS/NASA Global Fores",
+     "A#.|https://creativecommons.org/licenses/by/4.0/|CC BY 4.0"
+    ]
+   }
+  },
+  "raw": {
+   "coldF": {
+    "complete": true,
+    "stops": [
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "index.html",
+      "text": "Earth now",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "timeline.html",
+      "text": "Timeline",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "moon.html",
+      "text": "Moon",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "sun.html",
+      "text": "Sun",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "tides.html",
+      "text": "Tides",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "animals.html",
+      "text": "Animals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "signals.html",
+      "text": "Signals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "menu-btn",
+      "cls": "",
+      "href": "",
+      "text": "Menu",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "small",
+      "href": "index.html",
+      "text": "← World View",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)Ob",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "White shark, tag 118845 (2012–2013)Obser",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "False killer whale, tag 98364 (2013–2014",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Waved albatross, animal 3275-30662 (2008",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Mule deer, East Walker herd, California:",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "African penguin: colony census, 1979 to ",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-zebra-botswana-Z3866",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#zebra-botswana-Z3866",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5441/001/1.f3550b4f",
+      "text": "Movebank Data Repository, doi:10.5441/00",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 Universal",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=zebra-botswana-Z3866",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2016-2.RLTS.T41013A45172424.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2016-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/41013/45172424",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     }
+    ]
+   },
+   "coldB": {
+    "complete": true,
+    "stops": [
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "text": "CC BY 4.0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html",
+      "text": "Hansen/UMD/Google/USGS/NASA Global Fores",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://firms.modaps.eosdis.nasa.gov/",
+      "text": "NASA FIRMS (MODIS)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "How these figures were made",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "By month (13 rows)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/41013/45172424",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2016-2.RLTS.T41013A45172424.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2016-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=zebra-botswana-Z3866",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 Universal",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5441/001/1.f3550b4f",
+      "text": "Movebank Data Repository, doi:10.5441/00",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#zebra-botswana-Z3866",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-zebra-botswana-Z3866",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "African penguin: colony census, 1979 to ",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Mule deer, East Walker herd, California:",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Waved albatross, animal 3275-30662 (2008",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "False killer whale, tag 98364 (2013–2014",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "White shark, tag 118845 (2012–2013)Obser",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)Ob",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "small",
+      "href": "index.html",
+      "text": "← World View",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "menu-btn",
+      "cls": "",
+      "href": "",
+      "text": "Menu",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "signals.html",
+      "text": "Signals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "animals.html",
+      "text": "Animals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "tides.html",
+      "text": "Tides",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "sun.html",
+      "text": "Sun",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "moon.html",
+      "text": "Moon",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "timeline.html",
+      "text": "Timeline",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "index.html",
+      "text": "Earth now",
+      "vis": true,
+      "ring": true
+     }
+    ]
+   },
+   "setF": {
+    "complete": true,
+    "stops": [
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "index.html",
+      "text": "Earth now",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "timeline.html",
+      "text": "Timeline",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "moon.html",
+      "text": "Moon",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "sun.html",
+      "text": "Sun",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "tides.html",
+      "text": "Tides",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "animals.html",
+      "text": "Animals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "signals.html",
+      "text": "Signals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "menu-btn",
+      "cls": "",
+      "href": "",
+      "text": "Menu",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "small",
+      "href": "index.html",
+      "text": "← World View",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)Ob",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "White shark, tag 118845 (2012–2013)Obser",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "False killer whale, tag 98364 (2013–2014",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Waved albatross, animal 3275-30662 (2008",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Mule deer, East Walker herd, California:",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "African penguin: colony census, 1979 to ",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-zebra-botswana-Z3866",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#zebra-botswana-Z3866",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5441/001/1.f3550b4f",
+      "text": "Movebank Data Repository, doi:10.5441/00",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 Universal",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=zebra-botswana-Z3866",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2016-2.RLTS.T41013A45172424.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2016-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/41013/45172424",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "By month (13 rows)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "How these figures were made",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://firms.modaps.eosdis.nasa.gov/",
+      "text": "NASA FIRMS (MODIS)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html",
+      "text": "Hansen/UMD/Google/USGS/NASA Global Fores",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "text": "CC BY 4.0",
+      "vis": true,
+      "ring": true
+     }
+    ]
+   },
+   "setB": {
+    "complete": true,
+    "stops": [
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "text": "CC BY 4.0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html",
+      "text": "Hansen/UMD/Google/USGS/NASA Global Fores",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://firms.modaps.eosdis.nasa.gov/",
+      "text": "NASA FIRMS (MODIS)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "How these figures were made",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "By month (13 rows)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/41013/45172424",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2016-2.RLTS.T41013A45172424.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2016-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=zebra-botswana-Z3866",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 Universal",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5441/001/1.f3550b4f",
+      "text": "Movebank Data Repository, doi:10.5441/00",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#zebra-botswana-Z3866",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-zebra-botswana-Z3866",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "African penguin: colony census, 1979 to ",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Mule deer, East Walker herd, California:",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Waved albatross, animal 3275-30662 (2008",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "False killer whale, tag 98364 (2013–2014",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "White shark, tag 118845 (2012–2013)Obser",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)Ob",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "small",
+      "href": "index.html",
+      "text": "← World View",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "menu-btn",
+      "cls": "",
+      "href": "",
+      "text": "Menu",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "signals.html",
+      "text": "Signals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "animals.html",
+      "text": "Animals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "tides.html",
+      "text": "Tides",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "sun.html",
+      "text": "Sun",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "moon.html",
+      "text": "Moon",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "timeline.html",
+      "text": "Timeline",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "index.html",
+      "text": "Earth now",
+      "vis": true,
+      "ring": true
+     }
+    ]
+   }
+  }
+ },
+ "390-released-overview": {
+  "summary": {
+   "cold": {
+    "forward": 66,
+    "backward": 66,
+    "complete": true,
+    "onlyForward": [],
+    "onlyBackward": []
+   },
+   "settled": {
+    "forward": 71,
+    "backward": 71,
+    "complete": true,
+    "exactReverse": true,
+    "headerInForward": true,
+    "headerInBackward": true,
+    "invisible": [],
+    "noRing": []
+   },
+   "coldSettledDiff": {
+    "addedBySettling": [
+     "SUMMARY#.||By month (13 rows)",
+     "SUMMARY#.||How these figures were made",
+     "A#.|https://firms.modaps.eosdis.nasa.gov/|NASA FIRMS (MODIS)",
+     "A#.|https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html|Hansen/UMD/Google/USGS/NASA Global Fores"
+    ]
+   }
+  },
+  "raw": {
+   "coldF": {
+    "complete": true,
+    "stops": [
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "index.html",
+      "text": "Earth now",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "timeline.html",
+      "text": "Timeline",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "moon.html",
+      "text": "Moon",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "sun.html",
+      "text": "Sun",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "tides.html",
+      "text": "Tides",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "animals.html",
+      "text": "Animals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "signals.html",
+      "text": "Signals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "menu-btn",
+      "cls": "",
+      "href": "",
+      "text": "Menu",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "small",
+      "href": "index.html",
+      "text": "← World View",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "#an-panel",
+      "text": "Journey switches ↓",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-zebra-botswana-Z3866",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#zebra-botswana-Z3866",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-white-shark-sa-118845",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "White shark, tag 118845 (2012–2013)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#white-shark-sa-118845",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-false-killer-whale-hawaii-98364",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "False killer whale, tag 98364 (2013–2014",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#false-killer-whale-hawaii-98364",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-waved-albatross-galapagos-3275-30662",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Waved albatross, animal 3275-30662 (2008",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#waved-albatross-galapagos-3275-30662",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cor-tgl",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Mule deer, East Walker herd, California:",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "Areas in words, method, position and sou",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-0",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Lamberts Bay50 occupied nest sites019792",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-1",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Malgas Island2,000 occupied nest sites01",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-2",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Marcus Island2,000 occupied nest sites01",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-3",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Jutten Island5,000 occupied nest sites01",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-4",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Vondeling Island1,000 occupied nest site",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-5",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Dassen Island25,000 occupied nest sites0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-6",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Robben Island10,000 occupied nest sites0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-7",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Simonstown2,000 occupied nest sites01979",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-8",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Seal Island False Bay100 occupied nest s",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-9",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Stony Point5,000 occupied nest sites0197",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-10",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Dyer Island25,000 occupied nest sites019",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-11",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Geyser Island500 occupied nest sites0197",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-12",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Jahleel Island1,000 occupied nest sites0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-13",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Brenton Island50 occupied nest sites0197",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-14",
+      "cls": "cen-card",
+      "href": "",
+      "text": "St Croix Island20,000 occupied nest site",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-15",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Seal Island Algoa Bay1,000 occupied nest",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-16",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Stag Island50 occupied nest sites0197920",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-17",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Bird Island10,000 occupied nest sites019",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-18",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Mercury5,000 occupied nest sites01979201",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-19",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Ichaboe5,000 occupied nest sites01979201",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-20",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Halifax2,500 occupied nest sites01979201",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-21",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Possession2,000 occupied nest sites01979",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5061/dryad.vx0k6djp7",
+      "text": "doi:10.5061/dryad.vx0k6djp7",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "Public domain",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2024-2.RLTS.T22697810A256021744.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2024-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/22697810/256021744",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5441/001/1.f3550b4f",
+      "text": "Movebank Data Repository, doi:10.5441/00",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 Universal",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=zebra-botswana-Z3866",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2016-2.RLTS.T41013A45172424.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2016-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/41013/45172424",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5281/zenodo.5575189",
+      "text": "Zenodo, doi:10.5281/zenodo.5575189",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "text": "CC BY 4.0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=white-shark-sa-118845",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2022-1.RLTS.T3855A212629880.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2022-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/3855/212629880",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://portal.atn.ioos.us/",
+      "text": "US IOOS Animal Telemetry Network (ATN), ",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 on the data.gov and OBIS records",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=false-killer-whale-hawaii-98364",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T18596A145357488.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2018-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/18596/145357488",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5441/001/1.3hp3s250",
+      "text": "Movebank Data Repository, doi:10.5441/00",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 Universal",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=waved-albatross-galapagos-3275-30662",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T22698320A132641638.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2018-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/22698320/132641638",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     }
+    ]
+   },
+   "coldB": {
+    "complete": true,
+    "stops": [
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/22698320/132641638",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T22698320A132641638.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2018-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=waved-albatross-galapagos-3275-30662",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 Universal",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5441/001/1.3hp3s250",
+      "text": "Movebank Data Repository, doi:10.5441/00",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/18596/145357488",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T18596A145357488.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2018-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=false-killer-whale-hawaii-98364",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 on the data.gov and OBIS records",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://portal.atn.ioos.us/",
+      "text": "US IOOS Animal Telemetry Network (ATN), ",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/3855/212629880",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2022-1.RLTS.T3855A212629880.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2022-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=white-shark-sa-118845",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "text": "CC BY 4.0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5281/zenodo.5575189",
+      "text": "Zenodo, doi:10.5281/zenodo.5575189",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/41013/45172424",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2016-2.RLTS.T41013A45172424.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2016-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=zebra-botswana-Z3866",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 Universal",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5441/001/1.f3550b4f",
+      "text": "Movebank Data Repository, doi:10.5441/00",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/22697810/256021744",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2024-2.RLTS.T22697810A256021744.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2024-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "Public domain",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5061/dryad.vx0k6djp7",
+      "text": "doi:10.5061/dryad.vx0k6djp7",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-21",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Possession2,000 occupied nest sites01979",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-20",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Halifax2,500 occupied nest sites01979201",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-19",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Ichaboe5,000 occupied nest sites01979201",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-18",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Mercury5,000 occupied nest sites01979201",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-17",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Bird Island10,000 occupied nest sites019",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-16",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Stag Island50 occupied nest sites0197920",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-15",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Seal Island Algoa Bay1,000 occupied nest",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-14",
+      "cls": "cen-card",
+      "href": "",
+      "text": "St Croix Island20,000 occupied nest site",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-13",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Brenton Island50 occupied nest sites0197",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-12",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Jahleel Island1,000 occupied nest sites0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-11",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Geyser Island500 occupied nest sites0197",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-10",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Dyer Island25,000 occupied nest sites019",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-9",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Stony Point5,000 occupied nest sites0197",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-8",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Seal Island False Bay100 occupied nest s",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-7",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Simonstown2,000 occupied nest sites01979",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-6",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Robben Island10,000 occupied nest sites0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-5",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Dassen Island25,000 occupied nest sites0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-4",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Vondeling Island1,000 occupied nest site",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-3",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Jutten Island5,000 occupied nest sites01",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-2",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Marcus Island2,000 occupied nest sites01",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-1",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Malgas Island2,000 occupied nest sites01",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-0",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Lamberts Bay50 occupied nest sites019792",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "Areas in words, method, position and sou",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cor-tgl",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Mule deer, East Walker herd, California:",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#waved-albatross-galapagos-3275-30662",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-waved-albatross-galapagos-3275-30662",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Waved albatross, animal 3275-30662 (2008",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#false-killer-whale-hawaii-98364",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-false-killer-whale-hawaii-98364",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "False killer whale, tag 98364 (2013–2014",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#white-shark-sa-118845",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-white-shark-sa-118845",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "White shark, tag 118845 (2012–2013)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#zebra-botswana-Z3866",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-zebra-botswana-Z3866",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "#an-panel",
+      "text": "Journey switches ↓",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "small",
+      "href": "index.html",
+      "text": "← World View",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "menu-btn",
+      "cls": "",
+      "href": "",
+      "text": "Menu",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "signals.html",
+      "text": "Signals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "animals.html",
+      "text": "Animals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "tides.html",
+      "text": "Tides",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "sun.html",
+      "text": "Sun",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "moon.html",
+      "text": "Moon",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "timeline.html",
+      "text": "Timeline",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "index.html",
+      "text": "Earth now",
+      "vis": true,
+      "ring": true
+     }
+    ]
+   },
+   "setF": {
+    "complete": true,
+    "stops": [
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "index.html",
+      "text": "Earth now",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "timeline.html",
+      "text": "Timeline",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "moon.html",
+      "text": "Moon",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "sun.html",
+      "text": "Sun",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "tides.html",
+      "text": "Tides",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "animals.html",
+      "text": "Animals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "signals.html",
+      "text": "Signals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "menu-btn",
+      "cls": "",
+      "href": "",
+      "text": "Menu",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "small",
+      "href": "index.html",
+      "text": "← World View",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "#an-panel",
+      "text": "Journey switches ↓",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-zebra-botswana-Z3866",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#zebra-botswana-Z3866",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-white-shark-sa-118845",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "White shark, tag 118845 (2012–2013)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#white-shark-sa-118845",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-false-killer-whale-hawaii-98364",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "False killer whale, tag 98364 (2013–2014",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#false-killer-whale-hawaii-98364",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-waved-albatross-galapagos-3275-30662",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Waved albatross, animal 3275-30662 (2008",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#waved-albatross-galapagos-3275-30662",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cor-tgl",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Mule deer, East Walker herd, California:",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "Areas in words, method, position and sou",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-0",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Lamberts Bay50 occupied nest sites019792",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-1",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Malgas Island2,000 occupied nest sites01",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-2",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Marcus Island2,000 occupied nest sites01",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-3",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Jutten Island5,000 occupied nest sites01",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-4",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Vondeling Island1,000 occupied nest site",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-5",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Dassen Island25,000 occupied nest sites0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-6",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Robben Island10,000 occupied nest sites0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-7",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Simonstown2,000 occupied nest sites01979",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-8",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Seal Island False Bay100 occupied nest s",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-9",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Stony Point5,000 occupied nest sites0197",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-10",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Dyer Island25,000 occupied nest sites019",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-11",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Geyser Island500 occupied nest sites0197",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-12",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Jahleel Island1,000 occupied nest sites0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-13",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Brenton Island50 occupied nest sites0197",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-14",
+      "cls": "cen-card",
+      "href": "",
+      "text": "St Croix Island20,000 occupied nest site",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-15",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Seal Island Algoa Bay1,000 occupied nest",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-16",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Stag Island50 occupied nest sites0197920",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-17",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Bird Island10,000 occupied nest sites019",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-18",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Mercury5,000 occupied nest sites01979201",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-19",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Ichaboe5,000 occupied nest sites01979201",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-20",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Halifax2,500 occupied nest sites01979201",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-21",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Possession2,000 occupied nest sites01979",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5061/dryad.vx0k6djp7",
+      "text": "doi:10.5061/dryad.vx0k6djp7",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "Public domain",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2024-2.RLTS.T22697810A256021744.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2024-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/22697810/256021744",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5441/001/1.f3550b4f",
+      "text": "Movebank Data Repository, doi:10.5441/00",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 Universal",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=zebra-botswana-Z3866",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2016-2.RLTS.T41013A45172424.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2016-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/41013/45172424",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "By month (13 rows)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "How these figures were made",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://firms.modaps.eosdis.nasa.gov/",
+      "text": "NASA FIRMS (MODIS)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html",
+      "text": "Hansen/UMD/Google/USGS/NASA Global Fores",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "text": "CC BY 4.0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5281/zenodo.5575189",
+      "text": "Zenodo, doi:10.5281/zenodo.5575189",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "text": "CC BY 4.0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=white-shark-sa-118845",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2022-1.RLTS.T3855A212629880.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2022-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/3855/212629880",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://portal.atn.ioos.us/",
+      "text": "US IOOS Animal Telemetry Network (ATN), ",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 on the data.gov and OBIS records",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=false-killer-whale-hawaii-98364",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T18596A145357488.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2018-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/18596/145357488",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5441/001/1.3hp3s250",
+      "text": "Movebank Data Repository, doi:10.5441/00",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 Universal",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=waved-albatross-galapagos-3275-30662",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T22698320A132641638.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2018-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/22698320/132641638",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     }
+    ]
+   },
+   "setB": {
+    "complete": true,
+    "stops": [
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/22698320/132641638",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T22698320A132641638.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2018-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=waved-albatross-galapagos-3275-30662",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 Universal",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5441/001/1.3hp3s250",
+      "text": "Movebank Data Repository, doi:10.5441/00",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/18596/145357488",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2018-2.RLTS.T18596A145357488.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2018-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=false-killer-whale-hawaii-98364",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 on the data.gov and OBIS records",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://portal.atn.ioos.us/",
+      "text": "US IOOS Animal Telemetry Network (ATN), ",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/3855/212629880",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2022-1.RLTS.T3855A212629880.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2022-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=white-shark-sa-118845",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "text": "CC BY 4.0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5281/zenodo.5575189",
+      "text": "Zenodo, doi:10.5281/zenodo.5575189",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "text": "CC BY 4.0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html",
+      "text": "Hansen/UMD/Google/USGS/NASA Global Fores",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://firms.modaps.eosdis.nasa.gov/",
+      "text": "NASA FIRMS (MODIS)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "How these figures were made",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "By month (13 rows)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/41013/45172424",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2016-2.RLTS.T41013A45172424.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2016-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=zebra-botswana-Z3866",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 Universal",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5441/001/1.f3550b4f",
+      "text": "Movebank Data Repository, doi:10.5441/00",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/22697810/256021744",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2024-2.RLTS.T22697810A256021744.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2024-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "Public domain",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5061/dryad.vx0k6djp7",
+      "text": "doi:10.5061/dryad.vx0k6djp7",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-21",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Possession2,000 occupied nest sites01979",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-20",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Halifax2,500 occupied nest sites01979201",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-19",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Ichaboe5,000 occupied nest sites01979201",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-18",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Mercury5,000 occupied nest sites01979201",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-17",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Bird Island10,000 occupied nest sites019",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-16",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Stag Island50 occupied nest sites0197920",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-15",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Seal Island Algoa Bay1,000 occupied nest",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-14",
+      "cls": "cen-card",
+      "href": "",
+      "text": "St Croix Island20,000 occupied nest site",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-13",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Brenton Island50 occupied nest sites0197",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-12",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Jahleel Island1,000 occupied nest sites0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-11",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Geyser Island500 occupied nest sites0197",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-10",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Dyer Island25,000 occupied nest sites019",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-9",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Stony Point5,000 occupied nest sites0197",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-8",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Seal Island False Bay100 occupied nest s",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-7",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Simonstown2,000 occupied nest sites01979",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-6",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Robben Island10,000 occupied nest sites0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-5",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Dassen Island25,000 occupied nest sites0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-4",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Vondeling Island1,000 occupied nest site",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-3",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Jutten Island5,000 occupied nest sites01",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-2",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Marcus Island2,000 occupied nest sites01",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-1",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Malgas Island2,000 occupied nest sites01",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cen-card-0",
+      "cls": "cen-card",
+      "href": "",
+      "text": "Lamberts Bay50 occupied nest sites019792",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "Areas in words, method, position and sou",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "cor-tgl",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Mule deer, East Walker herd, California:",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#waved-albatross-galapagos-3275-30662",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-waved-albatross-galapagos-3275-30662",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Waved albatross, animal 3275-30662 (2008",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#false-killer-whale-hawaii-98364",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-false-killer-whale-hawaii-98364",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "False killer whale, tag 98364 (2013–2014",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#white-shark-sa-118845",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-white-shark-sa-118845",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "White shark, tag 118845 (2012–2013)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#zebra-botswana-Z3866",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-zebra-botswana-Z3866",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "#an-panel",
+      "text": "Journey switches ↓",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "small",
+      "href": "index.html",
+      "text": "← World View",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "menu-btn",
+      "cls": "",
+      "href": "",
+      "text": "Menu",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "signals.html",
+      "text": "Signals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "animals.html",
+      "text": "Animals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "tides.html",
+      "text": "Tides",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "sun.html",
+      "text": "Sun",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "moon.html",
+      "text": "Moon",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "timeline.html",
+      "text": "Timeline",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "index.html",
+      "text": "Earth now",
+      "vis": true,
+      "ring": true
+     }
+    ]
+   }
+  }
+ },
+ "390-mock-overview": {
+  "summary": {
+   "cold": {
+    "forward": 16,
+    "backward": 16,
+    "complete": true,
+    "onlyForward": [],
+    "onlyBackward": []
+   },
+   "settled": {
+    "forward": 16,
+    "backward": 16,
+    "complete": true,
+    "exactReverse": true,
+    "headerInForward": true,
+    "headerInBackward": true,
+    "invisible": [],
+    "noRing": []
+   },
+   "coldSettledDiff": {
+    "addedBySettling": []
+   }
+  },
+  "raw": {
+   "coldF": {
+    "complete": true,
+    "stops": [
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "index.html",
+      "text": "Earth now",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "timeline.html",
+      "text": "Timeline",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "moon.html",
+      "text": "Moon",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "sun.html",
+      "text": "Sun",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "tides.html",
+      "text": "Tides",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "animals.html",
+      "text": "Animals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "signals.html",
+      "text": "Signals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "menu-btn",
+      "cls": "",
+      "href": "",
+      "text": "Menu",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "small",
+      "href": "index.html",
+      "text": "← World View",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "#anv-choose",
+      "text": "Journey switches ↓",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)Ob",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "White shark, tag 118845 (2012–2013)Obser",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "False killer whale, tag 98364 (2013–2014",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Waved albatross, animal 3275-30662 (2008",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Mule deer, East Walker herd, California:",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "African penguin: colony census, 1979 to ",
+      "vis": true,
+      "ring": true
+     }
+    ]
+   },
+   "coldB": {
+    "complete": true,
+    "stops": [
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "African penguin: colony census, 1979 to ",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Mule deer, East Walker herd, California:",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Waved albatross, animal 3275-30662 (2008",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "False killer whale, tag 98364 (2013–2014",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "White shark, tag 118845 (2012–2013)Obser",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)Ob",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "#anv-choose",
+      "text": "Journey switches ↓",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "small",
+      "href": "index.html",
+      "text": "← World View",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "menu-btn",
+      "cls": "",
+      "href": "",
+      "text": "Menu",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "signals.html",
+      "text": "Signals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "animals.html",
+      "text": "Animals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "tides.html",
+      "text": "Tides",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "sun.html",
+      "text": "Sun",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "moon.html",
+      "text": "Moon",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "timeline.html",
+      "text": "Timeline",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "index.html",
+      "text": "Earth now",
+      "vis": true,
+      "ring": true
+     }
+    ]
+   },
+   "setF": {
+    "complete": true,
+    "stops": [
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "index.html",
+      "text": "Earth now",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "timeline.html",
+      "text": "Timeline",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "moon.html",
+      "text": "Moon",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "sun.html",
+      "text": "Sun",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "tides.html",
+      "text": "Tides",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "animals.html",
+      "text": "Animals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "signals.html",
+      "text": "Signals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "menu-btn",
+      "cls": "",
+      "href": "",
+      "text": "Menu",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "small",
+      "href": "index.html",
+      "text": "← World View",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "#anv-choose",
+      "text": "Journey switches ↓",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)Ob",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "White shark, tag 118845 (2012–2013)Obser",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "False killer whale, tag 98364 (2013–2014",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Waved albatross, animal 3275-30662 (2008",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Mule deer, East Walker herd, California:",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "African penguin: colony census, 1979 to ",
+      "vis": true,
+      "ring": true
+     }
+    ]
+   },
+   "setB": {
+    "complete": true,
+    "stops": [
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "African penguin: colony census, 1979 to ",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Mule deer, East Walker herd, California:",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Waved albatross, animal 3275-30662 (2008",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "False killer whale, tag 98364 (2013–2014",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "White shark, tag 118845 (2012–2013)Obser",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)Ob",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "#anv-choose",
+      "text": "Journey switches ↓",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "small",
+      "href": "index.html",
+      "text": "← World View",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "menu-btn",
+      "cls": "",
+      "href": "",
+      "text": "Menu",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "signals.html",
+      "text": "Signals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "animals.html",
+      "text": "Animals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "tides.html",
+      "text": "Tides",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "sun.html",
+      "text": "Sun",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "moon.html",
+      "text": "Moon",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "timeline.html",
+      "text": "Timeline",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "index.html",
+      "text": "Earth now",
+      "vis": true,
+      "ring": true
+     }
+    ]
+   }
+  }
+ },
+ "390-mock-zebra-botswana-Z3866": {
+  "summary": {
+   "cold": {
+    "forward": 23,
+    "backward": 28,
+    "complete": true,
+    "onlyForward": [],
+    "onlyBackward": [
+     "A#.|https://creativecommons.org/licenses/by/4.0/|CC BY 4.0",
+     "A#.|https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html|Hansen/UMD/Google/USGS/NASA Global Fores",
+     "A#.|https://firms.modaps.eosdis.nasa.gov/|NASA FIRMS (MODIS)",
+     "SUMMARY#.||How these figures were made",
+     "SUMMARY#.||By month (13 rows)"
+    ]
+   },
+   "settled": {
+    "forward": 28,
+    "backward": 28,
+    "complete": true,
+    "exactReverse": true,
+    "headerInForward": true,
+    "headerInBackward": true,
+    "invisible": [],
+    "noRing": []
+   },
+   "coldSettledDiff": {
+    "addedBySettling": [
+     "SUMMARY#.||By month (13 rows)",
+     "SUMMARY#.||How these figures were made",
+     "A#.|https://firms.modaps.eosdis.nasa.gov/|NASA FIRMS (MODIS)",
+     "A#.|https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html|Hansen/UMD/Google/USGS/NASA Global Fores",
+     "A#.|https://creativecommons.org/licenses/by/4.0/|CC BY 4.0"
+    ]
+   }
+  },
+  "raw": {
+   "coldF": {
+    "complete": true,
+    "stops": [
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "index.html",
+      "text": "Earth now",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "timeline.html",
+      "text": "Timeline",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "moon.html",
+      "text": "Moon",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "sun.html",
+      "text": "Sun",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "tides.html",
+      "text": "Tides",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "animals.html",
+      "text": "Animals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "signals.html",
+      "text": "Signals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "menu-btn",
+      "cls": "",
+      "href": "",
+      "text": "Menu",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "small",
+      "href": "index.html",
+      "text": "← World View",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "#anv-choose",
+      "text": "Journey switches ↓",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)Ob",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "White shark, tag 118845 (2012–2013)Obser",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "False killer whale, tag 98364 (2013–2014",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Waved albatross, animal 3275-30662 (2008",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Mule deer, East Walker herd, California:",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "African penguin: colony census, 1979 to ",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-zebra-botswana-Z3866",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#zebra-botswana-Z3866",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5441/001/1.f3550b4f",
+      "text": "Movebank Data Repository, doi:10.5441/00",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 Universal",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=zebra-botswana-Z3866",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2016-2.RLTS.T41013A45172424.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2016-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/41013/45172424",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     }
+    ]
+   },
+   "coldB": {
+    "complete": true,
+    "stops": [
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "text": "CC BY 4.0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html",
+      "text": "Hansen/UMD/Google/USGS/NASA Global Fores",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://firms.modaps.eosdis.nasa.gov/",
+      "text": "NASA FIRMS (MODIS)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "How these figures were made",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "By month (13 rows)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/41013/45172424",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2016-2.RLTS.T41013A45172424.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2016-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=zebra-botswana-Z3866",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 Universal",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5441/001/1.f3550b4f",
+      "text": "Movebank Data Repository, doi:10.5441/00",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#zebra-botswana-Z3866",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-zebra-botswana-Z3866",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "African penguin: colony census, 1979 to ",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Mule deer, East Walker herd, California:",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Waved albatross, animal 3275-30662 (2008",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "False killer whale, tag 98364 (2013–2014",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "White shark, tag 118845 (2012–2013)Obser",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)Ob",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "#anv-choose",
+      "text": "Journey switches ↓",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "small",
+      "href": "index.html",
+      "text": "← World View",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "menu-btn",
+      "cls": "",
+      "href": "",
+      "text": "Menu",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "signals.html",
+      "text": "Signals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "animals.html",
+      "text": "Animals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "tides.html",
+      "text": "Tides",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "sun.html",
+      "text": "Sun",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "moon.html",
+      "text": "Moon",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "timeline.html",
+      "text": "Timeline",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "index.html",
+      "text": "Earth now",
+      "vis": true,
+      "ring": true
+     }
+    ]
+   },
+   "setF": {
+    "complete": true,
+    "stops": [
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "index.html",
+      "text": "Earth now",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "timeline.html",
+      "text": "Timeline",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "moon.html",
+      "text": "Moon",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "sun.html",
+      "text": "Sun",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "tides.html",
+      "text": "Tides",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "animals.html",
+      "text": "Animals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "signals.html",
+      "text": "Signals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "menu-btn",
+      "cls": "",
+      "href": "",
+      "text": "Menu",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "small",
+      "href": "index.html",
+      "text": "← World View",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "#anv-choose",
+      "text": "Journey switches ↓",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)Ob",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "White shark, tag 118845 (2012–2013)Obser",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "False killer whale, tag 98364 (2013–2014",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Waved albatross, animal 3275-30662 (2008",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Mule deer, East Walker herd, California:",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "African penguin: colony census, 1979 to ",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-zebra-botswana-Z3866",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#zebra-botswana-Z3866",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5441/001/1.f3550b4f",
+      "text": "Movebank Data Repository, doi:10.5441/00",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 Universal",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=zebra-botswana-Z3866",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2016-2.RLTS.T41013A45172424.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2016-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/41013/45172424",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "By month (13 rows)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "How these figures were made",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://firms.modaps.eosdis.nasa.gov/",
+      "text": "NASA FIRMS (MODIS)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html",
+      "text": "Hansen/UMD/Google/USGS/NASA Global Fores",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "text": "CC BY 4.0",
+      "vis": true,
+      "ring": true
+     }
+    ]
+   },
+   "setB": {
+    "complete": true,
+    "stops": [
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/licenses/by/4.0/",
+      "text": "CC BY 4.0",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html",
+      "text": "Hansen/UMD/Google/USGS/NASA Global Fores",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://firms.modaps.eosdis.nasa.gov/",
+      "text": "NASA FIRMS (MODIS)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "How these figures were made",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "SUMMARY",
+      "id": "",
+      "cls": "",
+      "href": "",
+      "text": "By month (13 rows)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://www.iucnredlist.org/species/41013/45172424",
+      "text": "Assessment page",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://dx.doi.org/10.2305/IUCN.UK.2016-2.RLTS.T41013A45172424.en",
+      "text": "https://dx.doi.org/10.2305/IUCN.UK.2016-",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-go",
+      "href": "#journey=zebra-botswana-Z3866",
+      "text": "Go to this journey's switch",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "text": "CC0 1.0 Universal",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "https://doi.org/10.5441/001/1.f3550b4f",
+      "text": "Movebank Data Repository, doi:10.5441/00",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "an-more small",
+      "href": "#zebra-botswana-Z3866",
+      "text": "Study, credit, licence and what was left",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "tgl-zebra-botswana-Z3866",
+      "cls": "ovl-tgl tgl an-tgl",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "African penguin: colony census, 1979 to ",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Mule deer, East Walker herd, California:",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Waved albatross, animal 3275-30662 (2008",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "False killer whale, tag 98364 (2013–2014",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "White shark, tag 118845 (2012–2013)Obser",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "",
+      "cls": "anv-tile",
+      "href": "",
+      "text": "Plains zebra, animal Z3866 (2007–2008)Ob",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "#anv-choose",
+      "text": "Journey switches ↓",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "small",
+      "href": "index.html",
+      "text": "← World View",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "BUTTON",
+      "id": "menu-btn",
+      "cls": "",
+      "href": "",
+      "text": "Menu",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "signals.html",
+      "text": "Signals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "animals.html",
+      "text": "Animals",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "tides.html",
+      "text": "Tides",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "sun.html",
+      "text": "Sun",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "moon.html",
+      "text": "Moon",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "timeline.html",
+      "text": "Timeline",
+      "vis": true,
+      "ring": true
+     },
+     {
+      "tag": "A",
+      "id": "",
+      "cls": "",
+      "href": "index.html",
+      "text": "Earth now",
+      "vis": true,
+      "ring": true
+     }
+    ]
+   }
+  }
+ }
+}

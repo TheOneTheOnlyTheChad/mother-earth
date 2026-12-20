@@ -1,0 +1,30 @@
+FAIL  A7 1440 initial #journey=shark: chosen, its switch focused and in view, nothing on  {"hash":"#journey=white-shark-sa-118845","sel":"white-shark-sa-118845","focus":"BODY","inView":true,"on":0}
+FAIL  A7 1440 #journey=zebra while corridor chosen: zebra chosen, its switch focused  {"hash":"#journey=zebra-botswana-Z3866","sel":"zebra-botswana-Z3866","focus":"anv-tile","inView":true,"on":0}
+PASS  A7 1440 study link: zebra card scrolled to
+PASS  A7 1440 card link "Go to this journey's switch": zebra switch focused
+FAIL  A7 1440 same-fragment link click (#journey=zebra again): switch refocused  {"hash":"#journey=zebra-botswana-Z3866","sel":"zebra-botswana-Z3866","focus":"an-go","inView":false,"on":0}
+PASS  A7 1440 Back: zebra card entry
+PASS  A7 1440 Forward: zebra switch focused
+PASS  A7 1440 unknown fragment: unchanged
+PASS  A7 1440 #an-census: counts
+PASS  A7 1440 #replay-time from counts: overview
+PASS  A7 1440 census detail Escape: released close, focus back on its chart
+PASS  A7 1440 nothing ever switched on; no page errors
+FAIL  A7 390 initial #journey=shark: chosen, its switch focused and in view, nothing on  {"hash":"#journey=white-shark-sa-118845","sel":"white-shark-sa-118845","focus":"BODY","inView":true,"on":0}
+FAIL  A7 390 #journey=zebra while corridor chosen: zebra chosen, its switch focused  {"hash":"#journey=zebra-botswana-Z3866","sel":"zebra-botswana-Z3866","focus":"anv-tile","inView":true,"on":0}
+PASS  A7 390 phone link with counts chosen leads to the tiles
+PASS  A7 390 the same link again (no hashchange) still leads to the tiles
+PASS  A7 390 study link: zebra card scrolled to
+PASS  A7 390 card link "Go to this journey's switch": zebra switch focused
+FAIL  A7 390 same-fragment link click (#journey=zebra again): switch refocused  {"hash":"#journey=zebra-botswana-Z3866","sel":"zebra-botswana-Z3866","focus":"an-go","inView":false,"on":0}
+PASS  A7 390 Back: zebra card entry
+PASS  A7 390 Forward: zebra switch focused
+PASS  A7 390 unknown fragment: unchanged
+PASS  A7 390 #an-census: counts
+PASS  A7 390 #replay-time from counts: overview
+PASS  A7 390 census detail Escape: released close, focus back on its chart
+PASS  A7 390 nothing ever switched on; no page errors
+
+20 passed, 6 failed (BREAK=no-refocus, must fail A7)
+failed sections: A7
+exit 1

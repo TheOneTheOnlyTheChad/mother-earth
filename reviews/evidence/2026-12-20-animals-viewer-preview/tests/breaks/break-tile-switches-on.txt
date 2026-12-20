@@ -1,0 +1,12 @@
+PASS  A3 load: nothing chosen, nothing on, no row or card, introduction shown, both group notes
+FAIL  A3 zebra-botswana-Z3866: exactly its row/panel and reading; nothing switched  {"rows":["zebra-botswana-Z3866"],"cards":["zebra-botswana-Z3866"],"corCard":false,"corAbout":false,"census":false,"pen":false,"intro":true,"pressed":["zebra-botswana-Z3866"],"checked":["tgl-zebra-botswana-Z3866"]}
+FAIL  A3 white-shark-sa-118845: exactly its row/panel and reading; nothing switched  {"rows":["white-shark-sa-118845"],"cards":["white-shark-sa-118845"],"corCard":false,"corAbout":false,"census":false,"pen":false,"intro":true,"pressed":["white-shark-sa-118845"],"checked":["tgl-white-shark-sa-118845"]}
+FAIL  A3 false-killer-whale-hawaii-98364: exactly its row/panel and reading; nothing switched  {"rows":["false-killer-whale-hawaii-98364"],"cards":["false-killer-whale-hawaii-98364"],"corCard":false,"corAbout":false,"census":false,"pen":false,"intro":true,"pressed":["false-killer-whale-hawaii-98364"],"checked":["tgl-false-killer-whale-hawaii-98364"]}
+FAIL  A3 waved-albatross-galapagos-3275-30662: exactly its row/panel and reading; nothing switched  {"rows":["waved-albatross-galapagos-3275-30662"],"cards":["waved-albatross-galapagos-3275-30662"],"corCard":false,"corAbout":false,"census":false,"pen":false,"intro":true,"pressed":["waved-albatross-galapagos-3275-30662"],"checked":["tgl-waved-albatross-galapagos-3275-30662"]}
+FAIL  A3 corridor: exactly its row/panel and reading; nothing switched  {"rows":[],"cards":[],"corCard":true,"corAbout":true,"census":false,"pen":false,"intro":false,"pressed":["corridor"],"checked":["tgl-waved-albatross-galapagos-3275-30662","cor-tgl"]}
+FAIL  A3 census: exactly its row/panel and reading; nothing switched  {"rows":[],"cards":[],"corCard":false,"corAbout":false,"census":true,"pen":true,"intro":false,"pressed":["census"],"checked":["tgl-waved-albatross-galapagos-3275-30662"]}
+PASS  A3 pressing the chosen tile again returns to the overview
+
+2 passed, 6 failed (BREAK=tile-switches-on, must fail A3)
+failed sections: A3
+exit 1

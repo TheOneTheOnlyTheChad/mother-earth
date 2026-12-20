@@ -1,0 +1,12 @@
+FAIL  A13 1440x900 overview: complete both ways (16/1), exact reverse, header links, all visible with a focus indicator, BODY never a stop  {"complete":true,"forward":16,"backward":1,"exact":false,"header":false,"invisible":[],"noRing":[],"body":1}
+FAIL  A13 1440x900 zebra: complete both ways (28/1), exact reverse, header links, all visible with a focus indicator, BODY never a stop  {"complete":true,"forward":28,"backward":1,"exact":false,"header":false,"invisible":[],"noRing":[],"body":1}
+FAIL  A13 1024x768 overview: complete both ways (16/1), exact reverse, header links, all visible with a focus indicator, BODY never a stop  {"complete":true,"forward":16,"backward":1,"exact":false,"header":false,"invisible":[],"noRing":[],"body":1}
+FAIL  A13 1024x768 zebra: complete both ways (28/1), exact reverse, header links, all visible with a focus indicator, BODY never a stop  {"complete":true,"forward":28,"backward":1,"exact":false,"header":false,"invisible":[],"noRing":[],"body":1}
+FAIL  A13 768x1024 overview: complete both ways (17/1), exact reverse, header links, all visible with a focus indicator, BODY never a stop  {"complete":true,"forward":17,"backward":1,"exact":false,"header":false,"invisible":[],"noRing":[],"body":1}
+FAIL  A13 768x1024 zebra: complete both ways (29/1), exact reverse, header links, all visible with a focus indicator, BODY never a stop  {"complete":true,"forward":29,"backward":1,"exact":false,"header":false,"invisible":[],"noRing":[],"body":1}
+FAIL  A13 390x844 overview: complete both ways (17/1), exact reverse, header links, all visible with a focus indicator, BODY never a stop  {"complete":true,"forward":17,"backward":1,"exact":false,"header":false,"invisible":[],"noRing":[],"body":1}
+FAIL  A13 390x844 zebra: complete both ways (29/1), exact reverse, header links, all visible with a focus indicator, BODY never a stop  {"complete":true,"forward":29,"backward":1,"exact":false,"header":false,"invisible":[],"noRing":[],"body":1}
+
+0 passed, 8 failed (BREAK=count-body, must fail A13)
+failed sections: A13
+exit 1

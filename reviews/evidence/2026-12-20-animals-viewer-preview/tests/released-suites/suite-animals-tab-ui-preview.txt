@@ -1,0 +1,9 @@
+FAIL  1c each animal has one labelled switch: role="switch", unchecked, a visible label that begins with the journey list's label and carries the years, described by its evidence line, at least 44 px high
+      got: [{"id":"zebra-botswana-Z3866","role":"switch","checked":"false","label":"Plains zebra, animal Z3866 (2007–2008)","acc":null,"desc":"Recorded GPS fixes of one animal. A dated record, not current.","h":0},{"id":"white-shark-sa-118845","role":"switch","checked":"false","label":"White shark, tag 118845 (2012–2013)","acc":null,"desc":"Argos satellite fixes of one animal, with fixes left out under Mother Earth's experimental rules. A dated record, not current.","h":0},{"id":"false-killer-whale-hawaii-98364","role":"switch","checked":"false","label":"False killer whale, tag 98364 (2013–2014)","acc":null,"desc":"Argos satellite fixes of one animal, with fixes left out under Mother Earth's experimental rules. A dated record, not current.","h":0},{"id":"waved-albatross-galapagos-3275-30662","role":"switch","checked":"false","label":"Waved albatross, animal 3275-30662 (2008)","acc":null,"desc":"Recorded movements of one breeding adult, 23 June to 15 September 2008. GPS fixes of one bird; fixes near the tagging site are withheld by Mother Earth. A dated record, not current.","h":0}]
+FAIL  suite error: page.waitForFunction: Timeout 30000ms exceeded.
+    at settle (/home/claude/mother-earth/phase1/animals-tab-ui.test.cjs:680:49)
+    at /home/claude/mother-earth/phase1/animals-tab-ui.test.cjs:726:85
+section 13: current 0 passed, 0 failed; historical 0 passed, 0 failed. Whole run, current checks: 15 passed, 2 failed
+
+animals-tab-ui: 15 passed, 2 failed
+exit 1 secs 38

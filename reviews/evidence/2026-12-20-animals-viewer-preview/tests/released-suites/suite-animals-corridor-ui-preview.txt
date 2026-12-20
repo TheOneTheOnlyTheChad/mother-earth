@@ -1,0 +1,26 @@
+FAIL  1b K11, K12 the card shows, without opening anything and from the manifest: the three legend lines, the omission notice, "Unshaded does not mean unused", the plain method sentence, the sample and "not a navigation…" line
+      got: "PUBLISHED CORRIDORS\n\nA published map of modelled migration use, drawn on the same globe. It has its own switch and does not switch a journey off. Nothing is on when the page opens."
+FAIL  1c K12 when the source file is nested, the card says Medium contains High; the datum sentence is in the page word for word
+FAIL  1d release: the card says a dated product, not current; the record calls it a dated archive item; neither the card, the legend nor the record says private preview
+FAIL  suite error: page.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#cor-tgl')[22m
+[2m    - locator resolved to <button id="cor-tgl" type="button" role="switch" aria-busy="false" aria-checked="false" aria-describedby="cor-ev" class="ovl-tgl tgl an-tgl">…</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    40 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not visible[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at /home/claude/mother-earth/phase1/anim
+
+animals-corridor-ui: 1 passed, 4 failed
+exit 1 secs 32

@@ -1,0 +1,132 @@
+/* MOCKUP host for the Animals layout assessment, rev 2 (container only; not a proposed implementation file).
+ * Option B: one globe viewer; compact tiles (choose what to read and which switch to show); an inspector with the chosen
+ * subject's released switch row or panel; one reading view under the viewer. Released nodes are moved whole and hidden only with
+ * the host class `anv-x` (never the `hidden` attribute, which the released modules own). Fetches nothing, starts no timer,
+ * never switches anything on, never writes the URL. Rev 2 (GPT R1-R4): the whole `.an-doc` moves into the reading view; the
+ * integrity line sits above the tiles; the phone link targets the tiles while the host runs; live tile names and states are
+ * mapped exactly from released text and attributes; hash and in-page links are handled by one transition function; a late host
+ * stays out; teardown restores only host-owned DOM and attributes and recovers focus. window.__ANV_OPT='C' puts counts in the
+ * viewer frame (comparison only). */
+(() => {
+  'use strict';
+  const D = document, W = window, $ = id => D.getElementById(id), opt = W.__ANV_OPT || 'B';
+  if (W.__anv) return;
+  const T = W.__anv = { state: 'off', why: '', sel: null, log: [] };
+  if (/(^|[?&])design=full(&|$)/.test(location.search)) { T.state = 'skipped'; T.why = 'design=full'; return; }
+  // ---- late-host rule: stay out if the visitor has already started anything the host would rearrange.
+  // The only focus exception (rev 3): the switch of a recognised initial #journey=<id> link, focused by the released reveal().
+  const deepLinkSwitch = el => { const m = /^#journey=([A-Za-z0-9-]+)$/.exec(location.hash); if (!m) return false;
+    const sw = D.getElementById('tgl-' + m[1]); return !!sw && el === sw && !!sw.closest('#an-panel .an-sw[data-journey="' + m[1] + '"]'); };
+  try {
+    const J = W.ME && ME.journey && ME.journey.state(), Co = W.ME && ME.corridor && ME.corridor.state(), Ce = W.ME && ME.census && ME.census.state();
+    const busy = (J && J.choice) || (Co && Co.on) || (Ce && Ce.open >= 0) ||
+      (D.activeElement && D.activeElement !== D.body && D.querySelector('main').contains(D.activeElement) && !deepLinkSwitch(D.activeElement));
+    if (busy) { T.state = 'skipped'; T.why = 'late: visitor state present'; return; }
+  } catch (e) { T.state = 'skipped'; T.why = 'late check: ' + (e && e.message || e); return; }
+  const moved = [], attrs = [], obs = [], listeners = [], made = [];
+  const X = 'anv-x', hide = (n, h) => n && n.classList.toggle(X, !!h);
+  const move = (n, p, before) => { if (!n) return; moved.push([n, n.parentNode, n.nextSibling]); p.insertBefore(n, before || null); };
+  const setAttr = (n, a, v) => { attrs.push([n, a, n.getAttribute(a)]); n.setAttribute(a, v); };
+  const on = (t, ev, f, o) => { const g = e => { try { f(e); } catch (er) { retire('callback: ' + (er && er.message || er)); } }; t.addEventListener(ev, g, o); listeners.push([t, ev, g, o]); };
+  let tilesEl = null, focusMap = null;
+  function retire(why) {
+    if (T.state === 'dead') return;
+    const a = D.activeElement, inHost = a && made.some(m => m.contains(a)), back = inHost && focusMap ? focusMap(a) : null;
+    obs.forEach(o => { try { o.disconnect(); } catch (_) {} }); obs.length = 0;
+    listeners.forEach(([t, ev, g, o]) => { try { t.removeEventListener(ev, g, o); } catch (_) {} }); listeners.length = 0;
+    for (let i = moved.length - 1; i >= 0; i--) { const [n, p, nx] = moved[i]; try { p.insertBefore(n, nx && nx.parentNode === p ? nx : null); } catch (_) {} } moved.length = 0;
+    for (let i = attrs.length - 1; i >= 0; i--) { const [n, k, v] = attrs[i]; try { if (v === null) n.removeAttribute(k); else n.setAttribute(k, v); } catch (_) {} } attrs.length = 0;
+    D.querySelectorAll('.' + X).forEach(n => n.classList.remove(X));
+    made.forEach(m => { try { m.remove(); } catch (_) {} });
+    D.body.classList.remove('anv-on', 'anv-c-read');
+    if (back) { try { back.focus({ preventScroll: true }); back.scrollIntoView({ block: 'center' }); } catch (_) {} }
+    T.state = 'dead'; T.why = String(why || 'fallback');
+  }
+  T.teardown = retire;
+  function start() {
+    const stage = $('an-stage'), col = D.querySelector('.an-globe-col'), panel = $('an-panel'), cor = $('cor-panel'), doc = D.querySelector('.an-doc'),
+      census = $('an-census'), pen = $('as-penguin'), corAbout = $('cor-about'), integ = $('an-integrity'), jump = D.querySelector('.an-toswitches a');
+    const rows = [...panel.querySelectorAll('.an-sw[data-journey]')], cards = [...doc.querySelectorAll('.an-study[data-journey]')];
+    if (!stage || !col || !doc || !census || !pen || !corAbout || !integ || !jump || rows.length !== 4 || cards.length !== 4) throw new Error('nodes');
+    // live regions to a container that is never hidden by the host (they are visually hidden already)
+    const live = D.createElement('div'); live.className = 'anv-live'; made.push(live); D.body.append(live);
+    ['an-say', 'cor-say', 'cen-say'].forEach(id => move($(id), live));
+    // D5: replay bar and status line directly under the backdrop line, before the corridor legend
+    move($('an-status'), col, $('cor-legend')); move($('replay'), col, $('cor-legend'));
+    // rail: integrity line, tiles, inspector
+    const rail = D.createElement('div'); rail.className = 'anv-rail'; made.push(rail);
+    tilesEl = D.createElement('div'); tilesEl.className = 'anv-tiles'; tilesEl.id = 'anv-choose'; tilesEl.setAttribute('role', 'group'); tilesEl.setAttribute('aria-label', 'Choose what to show');
+    const insp = D.createElement('div'); insp.className = 'anv-insp';
+    const read = D.createElement('section'); read.className = 'anv-read'; read.setAttribute('aria-label', 'Reading'); made.push(read);
+    rail.append(tilesEl, insp); stage.append(rail); stage.after(read);
+    move(integ, tilesEl);
+    const head = t => { const h = D.createElement('p'); h.className = 'anv-gh'; h.textContent = t; tilesEl.append(h); };
+    // exact state -> style map (R3): text equality only
+    const STYLE = { off: '', loading: 'busy', checking: 'busy', replay: 'active', shown: 'active', ready: '', 'not shown': 'fail', unavailable: 'fail' };
+    const tile = (id, nameFn, metaFn, watch) => { const b = D.createElement('button'); b.type = 'button'; b.className = 'anv-tile'; b.dataset.s = id; b.setAttribute('aria-pressed', 'false');
+      const n = D.createElement('span'), m = D.createElement('span'); n.className = 'anv-n'; m.className = 'anv-m'; b.append(n, m);
+      const paint = () => { const [badge, st] = metaFn(); n.textContent = nameFn(); m.textContent = badge + (st ? ' · ' + st : ''); b.dataset.st = STYLE[st] !== undefined ? STYLE[st] : 'unknown'; };
+      paint(); for (const [el, o] of watch) { const ob = new MutationObserver(() => { try { paint(); } catch (er) { retire('observer: ' + er.message); } }); ob.observe(el, o); obs.push(ob); }
+      on(b, 'click', () => choose(b.getAttribute('aria-pressed') === 'true' ? null : id)); tilesEl.append(b); };
+    const TXT = { childList: true, characterData: true, subtree: true };
+    head('Journeys on the globe · one at a time');
+    for (const r of rows) { const s = r.querySelector('[data-f=sw-state]'), lab = r.querySelector('.ovl-tgl .t'), ev = r.querySelector('.ev');
+      tile(r.dataset.journey, () => lab.textContent.trim(), () => [ev.textContent.trim(), s.textContent.trim()], [[s, TXT], [lab, TXT]]); }
+    head('Corridor on the globe · its own switch');
+    const cs = $('cor-state'), cl = $('cor-label'), cev = D.querySelector('#cor-card .ev');
+    tile('corridor', () => cl.textContent.trim(), () => [cev.textContent.trim(), cs.textContent.trim()], [[cs, TXT], [cl, TXT]]);
+    head('Counts · not drawn on the globe');
+    const ct = $('cen-title'), ch = $('cen-h'), cr = $('cen-retry'), cbadge = census.querySelector('.cen-card-head .ev');
+    tile('census', () => ct.textContent.trim() || ch.textContent.trim(),
+      () => [cbadge.textContent.trim(), census.getAttribute('aria-busy') === 'true' ? 'checking' : !cr.hidden ? 'not shown' : 'ready'],
+      [[ct, TXT], [census, { attributes: true, attributeFilter: ['aria-busy'] }], [cr, { attributes: true, attributeFilter: ['hidden'] }]]);
+    move(panel, insp); move(cor, insp);
+    move(doc, read); move(corAbout, read); move(census, read); move(pen, read);
+    // the phone jump goes to the choices while the host runs (R2, D9); restored on retirement
+    setAttr(jump, 'href', '#anv-choose');
+    const groupOf = card => { let h = card.previousElementSibling; while (h && h.tagName !== 'H3') h = h.previousElementSibling; return h; };
+    const docKids = [...doc.children];
+    function choose(id, why) {
+      T.sel = id; T.log.push(['choose', id, why || 'tile']);
+      for (const b of tilesEl.querySelectorAll('.anv-tile')) b.setAttribute('aria-pressed', String(b.dataset.s === id));
+      const isJ = !!id && id !== 'corridor' && id !== 'census';
+      hide(panel, !(isJ || !id)); hide(cor, !(id === 'corridor' || !id)); hide(insp, id === 'census');
+      rows.forEach(r => hide(r, r.dataset.journey !== id));
+      panel.querySelectorAll('h3.an-grp').forEach(h => { let n = h.nextElementSibling, any = false; while (n && n.tagName !== 'H3') { if (n.matches('.an-sw') && !n.classList.contains(X)) any = true; n = n.nextElementSibling; } hide(h, !any); });
+      hide($('cor-card'), id !== 'corridor'); D.querySelectorAll('#cor-panel h3.an-grp').forEach(h => hide(h, id !== 'corridor'));
+      // reading: the whole .an-doc for overview and journeys (shared notes always with a journey), the chosen card only
+      hide(doc, !(isJ || !id));
+      const chosenCard = isJ ? cards.find(c => c.dataset.journey === id) : null, g = chosenCard ? groupOf(chosenCard) : null;
+      docKids.forEach(k => { if (k.matches('.an-study')) hide(k, k !== chosenCard); else if (k.tagName === 'H3') hide(k, k !== g); });
+      hide(corAbout, id !== 'corridor'); hide(census, id !== 'census'); hide(pen, id !== 'census');
+      D.body.classList.toggle('anv-c-read', opt === 'C' && id === 'census');
+    }
+    T.choose = choose;
+    // ---- one transition function for fragments and same-page links (R2)
+    const CARD = Object.fromEntries(cards.map(c => [c.id, c.dataset.journey]));
+    const target = h => { if (!h) return null; let m = /^#journey=([A-Za-z0-9-]+)$/.exec(h); if (m) return rows.some(r => r.dataset.journey === m[1]) ? { s: m[1], focus: 'tgl-' + m[1] } : null;
+      const id = decodeURIComponent(h.slice(1)); const el = $(id); if (!el) return null;
+      for (const [cid, j] of Object.entries(CARD)) if (id === cid || $(cid).contains(el)) return { s: j, el };
+      if (census.contains(el) || pen.contains(el)) return { s: 'census', el };
+      if (cor.contains(el) || corAbout.contains(el)) return { s: 'corridor', el };
+      if (doc.contains(el)) return { s: (T.sel && T.sel !== 'corridor' && T.sel !== 'census') ? T.sel : null, el, keep: true };
+      if (el === tilesEl || tilesEl.contains(el)) return { s: T.sel, el, keep: true };
+      if (panel.contains(el)) return { s: (T.sel && T.sel !== 'corridor' && T.sel !== 'census') ? T.sel : null, el, keep: true };
+      return null; };
+    function go(h, why) { const t = target(h); if (!t) return false; if (!(t.keep && t.s === T.sel)) choose(t.s, why);
+      if (t.focus) { const b = $(t.focus); if (b) { try { b.scrollIntoView({ block: 'center' }); } catch (_) {} b.focus({ preventScroll: true }); } }
+      else if (t.el) { try { t.el.scrollIntoView({ block: 'start' }); } catch (_) {} }
+      return true; }
+    T.go = go;
+    on(W, 'hashchange', () => go(location.hash, 'hashchange'));
+    // a same-page link whose fragment equals the current one fires no hashchange: apply the transition on the click itself
+    on(D, 'click', e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || !D.querySelector('main').contains(a)) return; if (a.getAttribute('href') === location.hash) go(location.hash, 'repeat-link'); });
+    on(W, 'pageshow', e => { if (e.persisted) tilesEl.querySelectorAll('.anv-tile').forEach(() => {}); });   // observers keep tiles current; nothing to reset
+    focusMap = a => { const b = a.closest('.anv-tile'); if (!b) return null; const s = b.dataset.s;
+      return s === 'corridor' ? $('cor-tgl') : s === 'census' ? ($('cen-card-0') || $('cen-retry')) : $('tgl-' + s); };
+    choose(null, 'start'); D.body.classList.add('anv-on');
+    if (location.hash) go(location.hash, 'initial');
+    T.state = 'on';
+  }
+  try { start(); } catch (e) { retire('start: ' + (e && e.message || e)); }
+})();

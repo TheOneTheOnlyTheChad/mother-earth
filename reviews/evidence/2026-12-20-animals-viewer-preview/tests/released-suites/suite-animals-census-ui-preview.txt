@@ -1,0 +1,24 @@
+FAIL  2a 22 charts in the file's own order, each a button named by its colony, with its summary in words
+      got: ["Lamberts Bay","Malgas Island","Marcus Island","Jutten Island","Vondeling Island","Dassen Island","Robben Island","Simonstown","Seal Island False Bay","Stony Point","Dyer Island","Geyser Island","Jahleel Island","Brenton Island","St Croix Island","Seal Island Algoa Bay","Stag Island","Bird Island","Mercury","Ichaboe","Halifax","Possession"]
+FAIL  suite error: page.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#cen-card-0')[22m
+[2m    - locator resolved to <button type="button" data-colony="0" id="cen-card-0" class="cen-card" aria-expanded="false" aria-controls="cen-detail">…</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not visible[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    41 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not visible[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at /home/claude/mother-earth/phase1/animals-census-ui.test
+
+animals-census-ui: 13 passed, 2 failed
+exit 1 secs 36

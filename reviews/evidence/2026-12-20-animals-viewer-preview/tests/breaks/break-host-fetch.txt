@@ -1,0 +1,5 @@
+FAIL  A21 host-attributed fetches 0, timers 0; only its two files requested for it  {"h":{"t":0,"f":1},"viewerReq":2}
+
+0 passed, 1 failed (BREAK=host-fetch, must fail A21)
+failed sections: A21
+exit 1

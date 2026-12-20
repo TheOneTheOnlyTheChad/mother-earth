@@ -1,0 +1,1581 @@
+{
+ "B1-1440-overview": {
+  "globe": "ok",
+  "backdrop": {
+   "top": 628,
+   "h": 31,
+   "left": 150,
+   "w": 729
+  },
+  "replay": null,
+  "legend": null,
+  "tiles": {
+   "top": 136,
+   "h": 425,
+   "left": 897,
+   "w": 393
+  },
+  "tile1": {
+   "top": 171,
+   "h": 47,
+   "left": 908,
+   "w": 371
+  },
+  "tileCensus": {
+   "top": 505,
+   "h": 47,
+   "left": 908,
+   "w": 371
+  },
+  "insp": {
+   "top": 573,
+   "h": 349,
+   "left": 897,
+   "w": 393
+  },
+  "panel": {
+   "top": 573,
+   "h": 195,
+   "left": 897,
+   "w": 393
+  },
+  "corPanel": {
+   "top": 769,
+   "h": 154,
+   "left": 897,
+   "w": 393
+  },
+  "corTgl": null,
+  "read": {
+   "top": 940,
+   "h": 616,
+   "left": 150,
+   "w": 1140
+  },
+  "census": null,
+  "zebraSw": null,
+  "zebraCard": null,
+  "page": 1664,
+  "scrollY": 0,
+  "tilesAll": [
+   [
+    "zebra-botswana-Z3866",
+    171,
+    47
+   ],
+   [
+    "white-shark-sa-118845",
+    224,
+    47
+   ],
+   [
+    "false-killer-whale-hawaii-98364",
+    277,
+    47
+   ],
+   [
+    "waved-albatross-galapagos-3275-30662",
+    331,
+    47
+   ],
+   [
+    "corridor",
+    409,
+    64
+   ],
+   [
+    "census",
+    505,
+    47
+   ]
+  ],
+  "j": "off",
+  "cor": "off",
+  "vh": 900
+ },
+ "B2-1440-zebra-on": {
+  "globe": "ok",
+  "backdrop": {
+   "top": 628,
+   "h": 31,
+   "left": 150,
+   "w": 729
+  },
+  "replay": {
+   "top": 667,
+   "h": 150,
+   "left": 150,
+   "w": 729
+  },
+  "legend": null,
+  "tiles": {
+   "top": 136,
+   "h": 425,
+   "left": 897,
+   "w": 393
+  },
+  "tile1": {
+   "top": 171,
+   "h": 47,
+   "left": 908,
+   "w": 371
+  },
+  "tileCensus": {
+   "top": 505,
+   "h": 47,
+   "left": 908,
+   "w": 371
+  },
+  "insp": {
+   "top": 573,
+   "h": 389,
+   "left": 897,
+   "w": 393
+  },
+  "panel": {
+   "top": 573,
+   "h": 389,
+   "left": 897,
+   "w": 393
+  },
+  "corPanel": null,
+  "corTgl": null,
+  "read": {
+   "top": 980,
+   "h": 1927,
+   "left": 150,
+   "w": 1140
+  },
+  "census": null,
+  "zebraSw": {
+   "top": 730,
+   "h": 44,
+   "left": 910,
+   "w": 367
+  },
+  "zebraCard": {
+   "top": 995,
+   "h": 1912,
+   "left": 355,
+   "w": 730
+  },
+  "page": 3016,
+  "scrollY": 0,
+  "tilesAll": [
+   [
+    "zebra-botswana-Z3866",
+    171,
+    47
+   ],
+   [
+    "white-shark-sa-118845",
+    224,
+    47
+   ],
+   [
+    "false-killer-whale-hawaii-98364",
+    277,
+    47
+   ],
+   [
+    "waved-albatross-galapagos-3275-30662",
+    331,
+    47
+   ],
+   [
+    "corridor",
+    409,
+    64
+   ],
+   [
+    "census",
+    505,
+    47
+   ]
+  ],
+  "j": "ready",
+  "cor": "off",
+  "vh": 900
+ },
+ "B3-1440-corridor-with-zebra": {
+  "globe": "ok",
+  "backdrop": {
+   "top": 628,
+   "h": 31,
+   "left": 150,
+   "w": 729
+  },
+  "replay": {
+   "top": 667,
+   "h": 150,
+   "left": 150,
+   "w": 729
+  },
+  "legend": {
+   "top": 823,
+   "h": 218,
+   "left": 150,
+   "w": 729
+  },
+  "tiles": {
+   "top": 136,
+   "h": 425,
+   "left": 897,
+   "w": 393
+  },
+  "tile1": {
+   "top": 171,
+   "h": 47,
+   "left": 908,
+   "w": 371
+  },
+  "tileCensus": {
+   "top": 505,
+   "h": 47,
+   "left": 908,
+   "w": 371
+  },
+  "insp": {
+   "top": 573,
+   "h": 343,
+   "left": 897,
+   "w": 393
+  },
+  "panel": null,
+  "corPanel": {
+   "top": 573,
+   "h": 343,
+   "left": 897,
+   "w": 393
+  },
+  "corTgl": {
+   "top": 741,
+   "h": 44,
+   "left": 910,
+   "w": 367
+  },
+  "read": {
+   "top": 1129,
+   "h": 502,
+   "left": 150,
+   "w": 1140
+  },
+  "census": null,
+  "zebraSw": null,
+  "zebraCard": null,
+  "page": 1739,
+  "scrollY": 0,
+  "tilesAll": [
+   [
+    "zebra-botswana-Z3866",
+    171,
+    47
+   ],
+   [
+    "white-shark-sa-118845",
+    224,
+    47
+   ],
+   [
+    "false-killer-whale-hawaii-98364",
+    277,
+    47
+   ],
+   [
+    "waved-albatross-galapagos-3275-30662",
+    331,
+    47
+   ],
+   [
+    "corridor",
+    409,
+    64
+   ],
+   [
+    "census",
+    505,
+    47
+   ]
+  ],
+  "j": "ready",
+  "cor": "shown",
+  "vh": 900
+ },
+ "B4-1440-census": {
+  "globe": "ok",
+  "backdrop": {
+   "top": 628,
+   "h": 31,
+   "left": 150,
+   "w": 729
+  },
+  "replay": null,
+  "legend": null,
+  "tiles": {
+   "top": 136,
+   "h": 425,
+   "left": 897,
+   "w": 393
+  },
+  "tile1": {
+   "top": 171,
+   "h": 47,
+   "left": 908,
+   "w": 371
+  },
+  "tileCensus": {
+   "top": 505,
+   "h": 47,
+   "left": 908,
+   "w": 371
+  },
+  "insp": null,
+  "panel": null,
+  "corPanel": null,
+  "corTgl": null,
+  "read": {
+   "top": 677,
+   "h": 2646,
+   "left": 150,
+   "w": 1140
+  },
+  "census": {
+   "top": 704,
+   "h": 2347,
+   "left": 150,
+   "w": 1140
+  },
+  "zebraSw": null,
+  "zebraCard": null,
+  "page": 3431,
+  "scrollY": 0,
+  "tilesAll": [
+   [
+    "zebra-botswana-Z3866",
+    171,
+    47
+   ],
+   [
+    "white-shark-sa-118845",
+    224,
+    47
+   ],
+   [
+    "false-killer-whale-hawaii-98364",
+    277,
+    47
+   ],
+   [
+    "waved-albatross-galapagos-3275-30662",
+    331,
+    47
+   ],
+   [
+    "corridor",
+    409,
+    64
+   ],
+   [
+    "census",
+    505,
+    47
+   ]
+  ],
+  "j": "off",
+  "cor": "off",
+  "vh": 900
+ },
+ "B5-1280x800-zebra-on": {
+  "globe": "ok",
+  "backdrop": {
+   "top": 574,
+   "h": 31,
+   "left": 70,
+   "w": 729
+  },
+  "replay": {
+   "top": 613,
+   "h": 150,
+   "left": 70,
+   "w": 729
+  },
+  "legend": null,
+  "tiles": {
+   "top": 136,
+   "h": 425,
+   "left": 817,
+   "w": 393
+  },
+  "tile1": {
+   "top": 171,
+   "h": 47,
+   "left": 828,
+   "w": 371
+  },
+  "tileCensus": {
+   "top": 505,
+   "h": 47,
+   "left": 828,
+   "w": 371
+  },
+  "insp": {
+   "top": 573,
+   "h": 389,
+   "left": 817,
+   "w": 393
+  },
+  "panel": {
+   "top": 573,
+   "h": 389,
+   "left": 817,
+   "w": 393
+  },
+  "corPanel": null,
+  "corTgl": null,
+  "read": {
+   "top": 980,
+   "h": 1927,
+   "left": 70,
+   "w": 1140
+  },
+  "census": null,
+  "zebraSw": {
+   "top": 730,
+   "h": 44,
+   "left": 830,
+   "w": 367
+  },
+  "zebraCard": {
+   "top": 995,
+   "h": 1912,
+   "left": 275,
+   "w": 730
+  },
+  "page": 3016,
+  "scrollY": 0,
+  "tilesAll": [
+   [
+    "zebra-botswana-Z3866",
+    171,
+    47
+   ],
+   [
+    "white-shark-sa-118845",
+    224,
+    47
+   ],
+   [
+    "false-killer-whale-hawaii-98364",
+    277,
+    47
+   ],
+   [
+    "waved-albatross-galapagos-3275-30662",
+    331,
+    47
+   ],
+   [
+    "corridor",
+    409,
+    64
+   ],
+   [
+    "census",
+    505,
+    47
+   ]
+  ],
+  "j": "ready",
+  "cor": "off",
+  "vh": 800
+ },
+ "B6-1024x768-zebra": {
+  "globe": "ok",
+  "backdrop": {
+   "top": 613,
+   "h": 31,
+   "left": 20,
+   "w": 628
+  },
+  "replay": null,
+  "legend": null,
+  "tiles": {
+   "top": 192,
+   "h": 509,
+   "left": 666,
+   "w": 338
+  },
+  "tile1": {
+   "top": 227,
+   "h": 64,
+   "left": 677,
+   "w": 316
+  },
+  "tileCensus": {
+   "top": 628,
+   "h": 64,
+   "left": 677,
+   "w": 316
+  },
+  "insp": {
+   "top": 713,
+   "h": 359,
+   "left": 666,
+   "w": 338
+  },
+  "panel": {
+   "top": 713,
+   "h": 359,
+   "left": 666,
+   "w": 338
+  },
+  "corPanel": null,
+  "corTgl": null,
+  "read": {
+   "top": 1091,
+   "h": 1927,
+   "left": 20,
+   "w": 984
+  },
+  "census": null,
+  "zebraSw": {
+   "top": 888,
+   "h": 44,
+   "left": 679,
+   "w": 312
+  },
+  "zebraCard": {
+   "top": 1106,
+   "h": 1912,
+   "left": 147,
+   "w": 730
+  },
+  "page": 3126,
+  "scrollY": 0,
+  "tilesAll": [
+   [
+    "zebra-botswana-Z3866",
+    227,
+    64
+   ],
+   [
+    "white-shark-sa-118845",
+    297,
+    47
+   ],
+   [
+    "false-killer-whale-hawaii-98364",
+    350,
+    64
+   ],
+   [
+    "waved-albatross-galapagos-3275-30662",
+    420,
+    64
+   ],
+   [
+    "corridor",
+    516,
+    81
+   ],
+   [
+    "census",
+    628,
+    64
+   ]
+  ],
+  "j": "off",
+  "cor": "off",
+  "vh": 768
+ },
+ "B7-768-overview-full": {
+  "globe": "ok",
+  "backdrop": {
+   "top": 718,
+   "h": 31,
+   "left": 20,
+   "w": 728
+  },
+  "replay": null,
+  "legend": null,
+  "tiles": {
+   "top": 767,
+   "h": 302,
+   "left": 20,
+   "w": 728
+  },
+  "tile1": {
+   "top": 802,
+   "h": 47,
+   "left": 31,
+   "w": 350
+  },
+  "tileCensus": {
+   "top": 1012,
+   "h": 47,
+   "left": 31,
+   "w": 706
+  },
+  "insp": {
+   "top": 1081,
+   "h": 295,
+   "left": 20,
+   "w": 728
+  },
+  "panel": {
+   "top": 1081,
+   "h": 177,
+   "left": 20,
+   "w": 728
+  },
+  "corPanel": {
+   "top": 1258,
+   "h": 117,
+   "left": 20,
+   "w": 728
+  },
+  "corTgl": null,
+  "read": {
+   "top": 1393,
+   "h": 616,
+   "left": 20,
+   "w": 728
+  },
+  "census": null,
+  "zebraSw": null,
+  "zebraCard": null,
+  "page": 2117,
+  "scrollY": 0,
+  "tilesAll": [
+   [
+    "zebra-botswana-Z3866",
+    802,
+    47
+   ],
+   [
+    "white-shark-sa-118845",
+    802,
+    47
+   ],
+   [
+    "false-killer-whale-hawaii-98364",
+    855,
+    47
+   ],
+   [
+    "waved-albatross-galapagos-3275-30662",
+    855,
+    47
+   ],
+   [
+    "corridor",
+    934,
+    47
+   ],
+   [
+    "census",
+    1012,
+    47
+   ]
+  ],
+  "j": "off",
+  "cor": "off",
+  "vh": 1024
+ },
+ "B8-390-overview": {
+  "globe": "ok",
+  "backdrop": {
+   "top": 709,
+   "h": 62,
+   "left": 12,
+   "w": 366
+  },
+  "replay": null,
+  "legend": null,
+  "tiles": {
+   "top": 789,
+   "h": 403,
+   "left": 12,
+   "w": 366
+  },
+  "tile1": {
+   "top": 823,
+   "h": 81,
+   "left": 23,
+   "w": 169
+  },
+  "tileCensus": {
+   "top": 1118,
+   "h": 64,
+   "left": 23,
+   "w": 344
+  },
+  "insp": {
+   "top": 1203,
+   "h": 349,
+   "left": 12,
+   "w": 366
+  },
+  "panel": {
+   "top": 1203,
+   "h": 195,
+   "left": 12,
+   "w": 366
+  },
+  "corPanel": {
+   "top": 1399,
+   "h": 154,
+   "left": 12,
+   "w": 366
+  },
+  "corTgl": null,
+  "read": {
+   "top": 1570,
+   "h": 1012,
+   "left": 12,
+   "w": 366
+  },
+  "census": null,
+  "zebraSw": null,
+  "zebraCard": null,
+  "page": 2690,
+  "scrollY": 0,
+  "tilesAll": [
+   [
+    "zebra-botswana-Z3866",
+    823,
+    81
+   ],
+   [
+    "white-shark-sa-118845",
+    823,
+    81
+   ],
+   [
+    "false-killer-whale-hawaii-98364",
+    910,
+    81
+   ],
+   [
+    "waved-albatross-galapagos-3275-30662",
+    910,
+    81
+   ],
+   [
+    "corridor",
+    1023,
+    64
+   ],
+   [
+    "census",
+    1118,
+    64
+   ]
+  ],
+  "j": "off",
+  "cor": "off",
+  "vh": 844
+ },
+ "B9-390-zebra-selected-full": {
+  "globe": "ok",
+  "backdrop": {
+   "top": 709,
+   "h": 62,
+   "left": 12,
+   "w": 366
+  },
+  "replay": null,
+  "legend": null,
+  "tiles": {
+   "top": 789,
+   "h": 403,
+   "left": 12,
+   "w": 366
+  },
+  "tile1": {
+   "top": 823,
+   "h": 81,
+   "left": 23,
+   "w": 169
+  },
+  "tileCensus": {
+   "top": 1118,
+   "h": 64,
+   "left": 23,
+   "w": 344
+  },
+  "insp": {
+   "top": 1203,
+   "h": 341,
+   "left": 12,
+   "w": 366
+  },
+  "panel": {
+   "top": 1203,
+   "h": 341,
+   "left": 12,
+   "w": 366
+  },
+  "corPanel": null,
+  "corTgl": null,
+  "read": {
+   "top": 1563,
+   "h": 2947,
+   "left": 12,
+   "w": 366
+  },
+  "census": null,
+  "zebraSw": {
+   "top": 1360,
+   "h": 44,
+   "left": 25,
+   "w": 340
+  },
+  "zebraCard": {
+   "top": 1578,
+   "h": 2932,
+   "left": 12,
+   "w": 366
+  },
+  "page": 4617,
+  "scrollY": 0,
+  "tilesAll": [
+   [
+    "zebra-botswana-Z3866",
+    823,
+    81
+   ],
+   [
+    "white-shark-sa-118845",
+    823,
+    81
+   ],
+   [
+    "false-killer-whale-hawaii-98364",
+    910,
+    81
+   ],
+   [
+    "waved-albatross-galapagos-3275-30662",
+    910,
+    81
+   ],
+   [
+    "corridor",
+    1023,
+    64
+   ],
+   [
+    "census",
+    1118,
+    64
+   ]
+  ],
+  "j": "off",
+  "cor": "off",
+  "vh": 844
+ },
+ "B10-390-zebra-on": {
+  "globe": "ok",
+  "backdrop": {
+   "top": 709,
+   "h": 62,
+   "left": 12,
+   "w": 366
+  },
+  "replay": {
+   "top": 779,
+   "h": 197,
+   "left": 12,
+   "w": 366
+  },
+  "legend": null,
+  "tiles": {
+   "top": 994,
+   "h": 403,
+   "left": 12,
+   "w": 366
+  },
+  "tile1": {
+   "top": 1028,
+   "h": 81,
+   "left": 23,
+   "w": 169
+  },
+  "tileCensus": {
+   "top": 1324,
+   "h": 64,
+   "left": 23,
+   "w": 344
+  },
+  "insp": {
+   "top": 1409,
+   "h": 411,
+   "left": 12,
+   "w": 366
+  },
+  "panel": {
+   "top": 1409,
+   "h": 411,
+   "left": 12,
+   "w": 366
+  },
+  "corPanel": null,
+  "corTgl": null,
+  "read": {
+   "top": 1837,
+   "h": 2947,
+   "left": 12,
+   "w": 366
+  },
+  "census": null,
+  "zebraSw": {
+   "top": 1565,
+   "h": 44,
+   "left": 25,
+   "w": 340
+  },
+  "zebraCard": {
+   "top": 1852,
+   "h": 2932,
+   "left": 12,
+   "w": 366
+  },
+  "page": 4892,
+  "scrollY": 275,
+  "tilesAll": [
+   [
+    "zebra-botswana-Z3866",
+    1028,
+    81
+   ],
+   [
+    "white-shark-sa-118845",
+    1028,
+    81
+   ],
+   [
+    "false-killer-whale-hawaii-98364",
+    1115,
+    81
+   ],
+   [
+    "waved-albatross-galapagos-3275-30662",
+    1115,
+    81
+   ],
+   [
+    "corridor",
+    1228,
+    64
+   ],
+   [
+    "census",
+    1324,
+    64
+   ]
+  ],
+  "j": "ready",
+  "cor": "off",
+  "vh": 844
+ },
+ "B11-360-overview": {
+  "globe": "ok",
+  "backdrop": {
+   "top": 679,
+   "h": 62,
+   "left": 12,
+   "w": 336
+  },
+  "replay": null,
+  "legend": null,
+  "tiles": {
+   "top": 759,
+   "h": 420,
+   "left": 12,
+   "w": 336
+  },
+  "tile1": {
+   "top": 793,
+   "h": 81,
+   "left": 23,
+   "w": 154
+  },
+  "tileCensus": {
+   "top": 1105,
+   "h": 64,
+   "left": 23,
+   "w": 314
+  },
+  "insp": {
+   "top": 1190,
+   "h": 367,
+   "left": 12,
+   "w": 336
+  },
+  "panel": {
+   "top": 1190,
+   "h": 214,
+   "left": 12,
+   "w": 336
+  },
+  "corPanel": {
+   "top": 1404,
+   "h": 154,
+   "left": 12,
+   "w": 336
+  },
+  "corTgl": null,
+  "read": {
+   "top": 1575,
+   "h": 1117,
+   "left": 12,
+   "w": 336
+  },
+  "census": null,
+  "zebraSw": null,
+  "zebraCard": null,
+  "page": 2801,
+  "scrollY": 0,
+  "tilesAll": [
+   [
+    "zebra-botswana-Z3866",
+    793,
+    81
+   ],
+   [
+    "white-shark-sa-118845",
+    793,
+    81
+   ],
+   [
+    "false-killer-whale-hawaii-98364",
+    880,
+    81
+   ],
+   [
+    "waved-albatross-galapagos-3275-30662",
+    880,
+    81
+   ],
+   [
+    "corridor",
+    993,
+    81
+   ],
+   [
+    "census",
+    1105,
+    64
+   ]
+  ],
+  "j": "off",
+  "cor": "off",
+  "vh": 780
+ },
+ "F1-1440-nogl": {
+  "globe": "failed",
+  "backdrop": null,
+  "replay": null,
+  "legend": null,
+  "tiles": {
+   "top": 136,
+   "h": 425,
+   "left": 897,
+   "w": 393
+  },
+  "tile1": {
+   "top": 171,
+   "h": 47,
+   "left": 908,
+   "w": 371
+  },
+  "tileCensus": {
+   "top": 505,
+   "h": 47,
+   "left": 908,
+   "w": 371
+  },
+  "insp": {
+   "top": 573,
+   "h": 337,
+   "left": 897,
+   "w": 393
+  },
+  "panel": {
+   "top": 573,
+   "h": 337,
+   "left": 897,
+   "w": 393
+  },
+  "corPanel": null,
+  "corTgl": null,
+  "read": {
+   "top": 928,
+   "h": 2565,
+   "left": 150,
+   "w": 1140
+  },
+  "census": null,
+  "zebraSw": null,
+  "zebraCard": null,
+  "page": 3602,
+  "scrollY": 0,
+  "tilesAll": [
+   [
+    "zebra-botswana-Z3866",
+    171,
+    47
+   ],
+   [
+    "white-shark-sa-118845",
+    224,
+    47
+   ],
+   [
+    "false-killer-whale-hawaii-98364",
+    277,
+    47
+   ],
+   [
+    "waved-albatross-galapagos-3275-30662",
+    331,
+    47
+   ],
+   [
+    "corridor",
+    409,
+    64
+   ],
+   [
+    "census",
+    505,
+    47
+   ]
+  ],
+  "j": "off",
+  "cor": "off",
+  "vh": 900
+ },
+ "F2-390-nogl": {
+  "globe": "failed",
+  "backdrop": null,
+  "replay": null,
+  "legend": null,
+  "tiles": {
+   "top": 721,
+   "h": 403,
+   "left": 12,
+   "w": 366
+  },
+  "tile1": {
+   "top": 756,
+   "h": 81,
+   "left": 23,
+   "w": 169
+  },
+  "tileCensus": {
+   "top": 1051,
+   "h": 64,
+   "left": 23,
+   "w": 344
+  },
+  "insp": {
+   "top": 1136,
+   "h": 349,
+   "left": 12,
+   "w": 366
+  },
+  "panel": {
+   "top": 1136,
+   "h": 195,
+   "left": 12,
+   "w": 366
+  },
+  "corPanel": {
+   "top": 1331,
+   "h": 154,
+   "left": 12,
+   "w": 366
+  },
+  "corTgl": null,
+  "read": {
+   "top": 1503,
+   "h": 1012,
+   "left": 12,
+   "w": 366
+  },
+  "census": null,
+  "zebraSw": null,
+  "zebraCard": null,
+  "page": 2622,
+  "scrollY": 0,
+  "tilesAll": [
+   [
+    "zebra-botswana-Z3866",
+    756,
+    81
+   ],
+   [
+    "white-shark-sa-118845",
+    756,
+    81
+   ],
+   [
+    "false-killer-whale-hawaii-98364",
+    843,
+    81
+   ],
+   [
+    "waved-albatross-galapagos-3275-30662",
+    843,
+    81
+   ],
+   [
+    "corridor",
+    955,
+    64
+   ],
+   [
+    "census",
+    1051,
+    64
+   ]
+  ],
+  "j": "off",
+  "cor": "off",
+  "vh": 844
+ },
+ "C1-1440-census-in-viewer": {
+  "globe": "ok",
+  "backdrop": null,
+  "replay": null,
+  "legend": null,
+  "tiles": {
+   "top": 136,
+   "h": 425,
+   "left": 897,
+   "w": 393
+  },
+  "tile1": {
+   "top": 171,
+   "h": 47,
+   "left": 908,
+   "w": 371
+  },
+  "tileCensus": {
+   "top": 505,
+   "h": 47,
+   "left": 908,
+   "w": 371
+  },
+  "insp": null,
+  "panel": null,
+  "corPanel": null,
+  "corTgl": null,
+  "read": {
+   "top": 3693,
+   "h": 15,
+   "left": 150,
+   "w": 1140
+  },
+  "census": {
+   "top": 136,
+   "h": 3169,
+   "left": 150,
+   "w": 729
+  },
+  "zebraSw": null,
+  "zebraCard": null,
+  "page": 3816,
+  "scrollY": 0,
+  "tilesAll": [
+   [
+    "zebra-botswana-Z3866",
+    171,
+    47
+   ],
+   [
+    "white-shark-sa-118845",
+    224,
+    47
+   ],
+   [
+    "false-killer-whale-hawaii-98364",
+    277,
+    47
+   ],
+   [
+    "waved-albatross-galapagos-3275-30662",
+    331,
+    47
+   ],
+   [
+    "corridor",
+    409,
+    64
+   ],
+   [
+    "census",
+    505,
+    47
+   ]
+  ],
+  "j": "off",
+  "cor": "off",
+  "vh": 900
+ },
+ "C2-390-census-in-viewer": {
+  "globe": "ok",
+  "backdrop": null,
+  "replay": null,
+  "legend": null,
+  "tiles": {
+   "top": 8899,
+   "h": 403,
+   "left": 12,
+   "w": 366
+  },
+  "tile1": {
+   "top": 8933,
+   "h": 81,
+   "left": 23,
+   "w": 169
+  },
+  "tileCensus": {
+   "top": 9229,
+   "h": 64,
+   "left": 23,
+   "w": 344
+  },
+  "insp": null,
+  "panel": null,
+  "corPanel": null,
+  "corTgl": null,
+  "read": {
+   "top": 9320,
+   "h": 15,
+   "left": 12,
+   "w": 366
+  },
+  "census": {
+   "top": 283,
+   "h": 7964,
+   "left": 12,
+   "w": 366
+  },
+  "zebraSw": null,
+  "zebraCard": null,
+  "page": 9443,
+  "scrollY": 0,
+  "tilesAll": [
+   [
+    "zebra-botswana-Z3866",
+    8933,
+    81
+   ],
+   [
+    "white-shark-sa-118845",
+    8933,
+    81
+   ],
+   [
+    "false-killer-whale-hawaii-98364",
+    9020,
+    81
+   ],
+   [
+    "waved-albatross-galapagos-3275-30662",
+    9020,
+    81
+   ],
+   [
+    "corridor",
+    9133,
+    64
+   ],
+   [
+    "census",
+    9229,
+    64
+   ]
+  ],
+  "j": "off",
+  "cor": "off",
+  "vh": 844
+ },
+ "R1-1440-released": {
+  "globe": "ok",
+  "backdrop": {
+   "top": 628,
+   "h": 31,
+   "left": 150,
+   "w": 729
+  },
+  "replay": null,
+  "legend": null,
+  "tiles": null,
+  "tile1": null,
+  "tileCensus": null,
+  "insp": null,
+  "panel": {
+   "top": 136,
+   "h": 1006,
+   "left": 897,
+   "w": 393
+  },
+  "corPanel": {
+   "top": 1161,
+   "h": 1103,
+   "left": 897,
+   "w": 393
+  },
+  "corTgl": {
+   "top": 1328,
+   "h": 44,
+   "left": 910,
+   "w": 367
+  },
+  "read": null,
+  "census": {
+   "top": 2292,
+   "h": 2374,
+   "left": 150,
+   "w": 1140
+  },
+  "zebraSw": {
+   "top": 293,
+   "h": 44,
+   "left": 910,
+   "w": 367
+  },
+  "zebraCard": {
+   "top": 5488,
+   "h": 1912,
+   "left": 355,
+   "w": 730
+  },
+  "page": 15197,
+  "scrollY": 0,
+  "tilesAll": [],
+  "j": "off",
+  "cor": "off",
+  "vh": 900
+ },
+ "R2-768-released": {
+  "globe": "ok",
+  "backdrop": {
+   "top": 718,
+   "h": 31,
+   "left": 20,
+   "w": 728
+  },
+  "replay": null,
+  "legend": null,
+  "tiles": null,
+  "tile1": null,
+  "tileCensus": null,
+  "insp": null,
+  "panel": {
+   "top": 818,
+   "h": 832,
+   "left": 20,
+   "w": 728
+  },
+  "corPanel": {
+   "top": 1668,
+   "h": 721,
+   "left": 20,
+   "w": 728
+  },
+  "corTgl": {
+   "top": 1800,
+   "h": 44,
+   "left": 33,
+   "w": 702
+  },
+  "read": null,
+  "census": {
+   "top": 2417,
+   "h": 3168,
+   "left": 20,
+   "w": 728
+  },
+  "zebraSw": {
+   "top": 957,
+   "h": 44,
+   "left": 33,
+   "w": 702
+  },
+  "zebraCard": {
+   "top": 6513,
+   "h": 1912,
+   "left": 20,
+   "w": 728
+  },
+  "page": 16221,
+  "scrollY": 0,
+  "tilesAll": [],
+  "j": "off",
+  "cor": "off",
+  "vh": 1024
+ },
+ "R3-390-released": {
+  "globe": "ok",
+  "backdrop": {
+   "top": 709,
+   "h": 62,
+   "left": 12,
+   "w": 366
+  },
+  "replay": null,
+  "legend": null,
+  "tiles": null,
+  "tile1": null,
+  "tileCensus": null,
+  "insp": null,
+  "panel": {
+   "top": 840,
+   "h": 1092,
+   "left": 12,
+   "w": 366
+  },
+  "corPanel": {
+   "top": 1950,
+   "h": 1154,
+   "left": 12,
+   "w": 366
+  },
+  "corTgl": {
+   "top": 2118,
+   "h": 61,
+   "left": 25,
+   "w": 340
+  },
+  "read": null,
+  "census": {
+   "top": 3132,
+   "h": 7964,
+   "left": 12,
+   "w": 366
+  },
+  "zebraSw": {
+   "top": 997,
+   "h": 44,
+   "left": 25,
+   "w": 340
+  },
+  "zebraCard": {
+   "top": 12658,
+   "h": 2932,
+   "left": 12,
+   "w": 366
+  },
+  "page": 27352,
+  "scrollY": 0,
+  "tilesAll": [],
+  "j": "off",
+  "cor": "off",
+  "vh": 844
+ }
+}

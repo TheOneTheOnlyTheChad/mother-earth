@@ -1,0 +1,4 @@
+Branch precheck, Animals viewer RC
+RC branch animals-viewer-rc from ead1bb750818c98b88a46b50cbc41829370e0c95 (records head after GPT preview rev 2 PASS).
+Served candidate: 7290e91935e1b90cc2d00c128a44780e4d78c1b0 (preview rev 1). Served diff 7290e919 -> RC head, outside docs/, reviews/, phase1/, STATUS.md: none.
+main at RC start: 00b9c778794133c601b0285830cae11fe61882a7.

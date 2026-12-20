@@ -1,0 +1,8 @@
+FAIL  A6 1440x900 order backdrop, status, replay, legend; replay above legend with both on  {"order":["an-globe-box","an-backdrop","an-status","cor-legend","cor-pic","an-toswitches","replay"],"g":{"backdrop":628,"replay":961,"legend":665}}
+FAIL  A6 1024x768 order backdrop, status, replay, legend; replay above legend with both on  {"order":["an-globe-box","an-backdrop","an-status","cor-legend","cor-pic","an-toswitches","replay"],"g":{"backdrop":613,"replay":960,"legend":650}}
+FAIL  A6 768x1024 order backdrop, status, replay, legend; replay above legend with both on  {"order":["an-globe-box","an-backdrop","an-status","cor-legend","cor-pic","an-toswitches","replay"],"g":{"backdrop":718,"replay":1103,"legend":755}}
+FAIL  A6 390x844 order backdrop, status, replay, legend; replay above legend with both on  {"order":["an-globe-box","an-backdrop","an-status","cor-legend","cor-pic","an-toswitches","replay"],"g":{"backdrop":709,"replay":1303,"legend":777}}
+
+0 passed, 4 failed (BREAK=replay-under-legend, must fail A6)
+failed sections: A6
+exit 1

@@ -1,0 +1,2074 @@
+{
+ "R1-1440-released": {
+  "globeBox": {
+   "top": 136,
+   "h": 486,
+   "left": 150,
+   "w": 729
+  },
+  "globeCanvas": {
+   "top": 137,
+   "h": 484,
+   "left": 151,
+   "w": 727
+  },
+  "backdrop": {
+   "top": 628,
+   "h": 31,
+   "left": 150,
+   "w": 729
+  },
+  "replay": null,
+  "legend": null,
+  "jump": null,
+  "integrity": null,
+  "tiles": null,
+  "insp": null,
+  "panel": {
+   "top": 136,
+   "h": 1006,
+   "left": 897,
+   "w": 393
+  },
+  "corPanel": {
+   "top": 1161,
+   "h": 1103,
+   "left": 897,
+   "w": 393
+  },
+  "corTgl": {
+   "top": 1328,
+   "h": 44,
+   "left": 910,
+   "w": 367
+  },
+  "read": null,
+  "doc": {
+   "top": 4952,
+   "h": 10149,
+   "left": 355,
+   "w": 730
+  },
+  "census": "ready",
+  "introP": {
+   "top": 5007,
+   "h": 106,
+   "left": 355,
+   "w": 730
+  },
+  "experimental": {
+   "top": 5250,
+   "h": 185,
+   "left": 355,
+   "w": 730
+  },
+  "replayTime": {
+   "top": 14913,
+   "h": 40,
+   "left": 355,
+   "w": 730
+  },
+  "chosenSwitch": {
+   "top": 293,
+   "h": 44,
+   "left": 910,
+   "w": 367
+  },
+  "chosenCard": {
+   "top": 5488,
+   "h": 1912,
+   "left": 355,
+   "w": 730
+  },
+  "tiles_": [],
+  "page": 15197,
+  "scrollY": 0,
+  "vh": 900,
+  "globeState": "ok",
+  "journey": "off",
+  "corridor": "off",
+  "host": null,
+  "focus": "doc animals"
+ },
+ "R3-390-released": {
+  "globeBox": {
+   "top": 283,
+   "h": 420,
+   "left": 12,
+   "w": 366
+  },
+  "globeCanvas": {
+   "top": 284,
+   "h": 418,
+   "left": 13,
+   "w": 364
+  },
+  "backdrop": {
+   "top": 709,
+   "h": 62,
+   "left": 12,
+   "w": 366
+  },
+  "replay": null,
+  "legend": null,
+  "jump": {
+   "top": 777,
+   "h": 45,
+   "left": 12,
+   "w": 366
+  },
+  "integrity": null,
+  "tiles": null,
+  "insp": null,
+  "panel": {
+   "top": 840,
+   "h": 1092,
+   "left": 12,
+   "w": 366
+  },
+  "corPanel": {
+   "top": 1950,
+   "h": 1154,
+   "left": 12,
+   "w": 366
+  },
+  "corTgl": {
+   "top": 2118,
+   "h": 61,
+   "left": 25,
+   "w": 340
+  },
+  "read": null,
+  "doc": {
+   "top": 11752,
+   "h": 15505,
+   "left": 12,
+   "w": 366
+  },
+  "census": "ready",
+  "introP": {
+   "top": 11806,
+   "h": 211,
+   "left": 12,
+   "w": 366
+  },
+  "experimental": {
+   "top": 12261,
+   "h": 343,
+   "left": 12,
+   "w": 366
+  },
+  "replayTime": {
+   "top": 26937,
+   "h": 40,
+   "left": 12,
+   "w": 366
+  },
+  "chosenSwitch": {
+   "top": 997,
+   "h": 44,
+   "left": 25,
+   "w": 340
+  },
+  "chosenCard": {
+   "top": 12658,
+   "h": 2932,
+   "left": 12,
+   "w": 366
+  },
+  "tiles_": [],
+  "page": 27352,
+  "scrollY": 0,
+  "vh": 844,
+  "globeState": "ok",
+  "journey": "off",
+  "corridor": "off",
+  "host": null,
+  "focus": "doc animals"
+ },
+ "B1-1440-overview": {
+  "globeBox": {
+   "top": 136,
+   "h": 486,
+   "left": 150,
+   "w": 729
+  },
+  "globeCanvas": {
+   "top": 137,
+   "h": 484,
+   "left": 151,
+   "w": 727
+  },
+  "backdrop": {
+   "top": 628,
+   "h": 31,
+   "left": 150,
+   "w": 729
+  },
+  "replay": null,
+  "legend": null,
+  "jump": null,
+  "integrity": null,
+  "tiles": {
+   "top": 136,
+   "h": 425,
+   "left": 897,
+   "w": 393
+  },
+  "insp": {
+   "top": 573,
+   "h": 241,
+   "left": 897,
+   "w": 393
+  },
+  "panel": {
+   "top": 573,
+   "h": 111,
+   "left": 897,
+   "w": 393
+  },
+  "corPanel": {
+   "top": 685,
+   "h": 130,
+   "left": 897,
+   "w": 393
+  },
+  "corTgl": null,
+  "read": {
+   "top": 832,
+   "h": 737,
+   "left": 150,
+   "w": 1140
+  },
+  "doc": {
+   "top": 859,
+   "h": 710,
+   "left": 355,
+   "w": 730
+  },
+  "census": "ready",
+  "introP": {
+   "top": 914,
+   "h": 106,
+   "left": 355,
+   "w": 730
+  },
+  "experimental": {
+   "top": 1157,
+   "h": 185,
+   "left": 355,
+   "w": 730
+  },
+  "replayTime": {
+   "top": 1382,
+   "h": 40,
+   "left": 355,
+   "w": 730
+  },
+  "chosenSwitch": null,
+  "chosenCard": null,
+  "tiles_": [
+   {
+    "s": "zebra-botswana-Z3866",
+    "top": 171,
+    "h": 47,
+    "name": "Plains zebra, animal Z3866 (2007–2008)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "white-shark-sa-118845",
+    "top": 224,
+    "h": 47,
+    "name": "White shark, tag 118845 (2012–2013)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "false-killer-whale-hawaii-98364",
+    "top": 277,
+    "h": 47,
+    "name": "False killer whale, tag 98364 (2013–2014)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "waved-albatross-galapagos-3275-30662",
+    "top": 331,
+    "h": 47,
+    "name": "Waved albatross, animal 3275-30662 (2008)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "corridor",
+    "top": 409,
+    "h": 64,
+    "name": "Mule deer, East Walker herd, California: migration corridor (data 2017 to 2024)",
+    "meta": "Published corridor or range · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "census",
+    "top": 505,
+    "h": 47,
+    "name": "African penguin: colony census, 1979 to 2019",
+    "meta": "Census counts · ready",
+    "st": "",
+    "pressed": "false"
+   }
+  ],
+  "page": 1677,
+  "scrollY": 0,
+  "vh": 900,
+  "globeState": "ok",
+  "journey": "off",
+  "corridor": "off",
+  "host": {
+   "state": "on",
+   "why": "",
+   "sel": null
+  },
+  "focus": "doc animals anv-on"
+ },
+ "B2-1440-zebra-on": {
+  "globeBox": {
+   "top": 136,
+   "h": 486,
+   "left": 150,
+   "w": 729
+  },
+  "globeCanvas": {
+   "top": 137,
+   "h": 484,
+   "left": 151,
+   "w": 727
+  },
+  "backdrop": {
+   "top": 628,
+   "h": 31,
+   "left": 150,
+   "w": 729
+  },
+  "replay": {
+   "top": 667,
+   "h": 150,
+   "left": 150,
+   "w": 729
+  },
+  "legend": null,
+  "jump": null,
+  "integrity": null,
+  "tiles": {
+   "top": 136,
+   "h": 425,
+   "left": 897,
+   "w": 393
+  },
+  "insp": {
+   "top": 573,
+   "h": 389,
+   "left": 897,
+   "w": 393
+  },
+  "panel": {
+   "top": 573,
+   "h": 389,
+   "left": 897,
+   "w": 393
+  },
+  "corPanel": null,
+  "corTgl": null,
+  "read": {
+   "top": 980,
+   "h": 2704,
+   "left": 150,
+   "w": 1140
+  },
+  "doc": {
+   "top": 1007,
+   "h": 2677,
+   "left": 355,
+   "w": 730
+  },
+  "census": "ready",
+  "introP": {
+   "top": 1062,
+   "h": 106,
+   "left": 355,
+   "w": 730
+  },
+  "experimental": {
+   "top": 1305,
+   "h": 185,
+   "left": 355,
+   "w": 730
+  },
+  "replayTime": {
+   "top": 3496,
+   "h": 40,
+   "left": 355,
+   "w": 730
+  },
+  "chosenSwitch": {
+   "top": 730,
+   "h": 44,
+   "left": 910,
+   "w": 367
+  },
+  "chosenCard": {
+   "top": 1544,
+   "h": 1912,
+   "left": 355,
+   "w": 730
+  },
+  "tiles_": [
+   {
+    "s": "zebra-botswana-Z3866",
+    "top": 171,
+    "h": 47,
+    "name": "Plains zebra, animal Z3866 (2007–2008)",
+    "meta": "Observed · replay",
+    "st": "active",
+    "pressed": "true"
+   },
+   {
+    "s": "white-shark-sa-118845",
+    "top": 224,
+    "h": 47,
+    "name": "White shark, tag 118845 (2012–2013)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "false-killer-whale-hawaii-98364",
+    "top": 277,
+    "h": 47,
+    "name": "False killer whale, tag 98364 (2013–2014)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "waved-albatross-galapagos-3275-30662",
+    "top": 331,
+    "h": 47,
+    "name": "Waved albatross, animal 3275-30662 (2008)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "corridor",
+    "top": 409,
+    "h": 64,
+    "name": "Mule deer, East Walker herd, California: migration corridor (data 2017 to 2024)",
+    "meta": "Published corridor or range · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "census",
+    "top": 505,
+    "h": 47,
+    "name": "African penguin: colony census, 1979 to 2019",
+    "meta": "Census counts · ready",
+    "st": "",
+    "pressed": "false"
+   }
+  ],
+  "page": 3792,
+  "scrollY": 0,
+  "vh": 900,
+  "globeState": "ok",
+  "journey": "ready",
+  "corridor": "off",
+  "host": {
+   "state": "on",
+   "why": "",
+   "sel": "zebra-botswana-Z3866"
+  },
+  "focus": "tgl-zebra-botswana-Z3866"
+ },
+ "B3-1440-corridor-with-zebra": {
+  "globeBox": {
+   "top": 136,
+   "h": 486,
+   "left": 150,
+   "w": 729
+  },
+  "globeCanvas": {
+   "top": 137,
+   "h": 484,
+   "left": 151,
+   "w": 727
+  },
+  "backdrop": {
+   "top": 628,
+   "h": 31,
+   "left": 150,
+   "w": 729
+  },
+  "replay": {
+   "top": 667,
+   "h": 150,
+   "left": 150,
+   "w": 729
+  },
+  "legend": {
+   "top": 823,
+   "h": 218,
+   "left": 150,
+   "w": 729
+  },
+  "jump": null,
+  "integrity": null,
+  "tiles": {
+   "top": 136,
+   "h": 425,
+   "left": 897,
+   "w": 393
+  },
+  "insp": {
+   "top": 573,
+   "h": 343,
+   "left": 897,
+   "w": 393
+  },
+  "panel": null,
+  "corPanel": {
+   "top": 573,
+   "h": 343,
+   "left": 897,
+   "w": 393
+  },
+  "corTgl": {
+   "top": 741,
+   "h": 44,
+   "left": 910,
+   "w": 367
+  },
+  "read": {
+   "top": 1129,
+   "h": 502,
+   "left": 150,
+   "w": 1140
+  },
+  "doc": null,
+  "census": "ready",
+  "introP": null,
+  "experimental": null,
+  "replayTime": null,
+  "chosenSwitch": {
+   "top": 741,
+   "h": 44,
+   "left": 910,
+   "w": 367
+  },
+  "chosenCard": null,
+  "tiles_": [
+   {
+    "s": "zebra-botswana-Z3866",
+    "top": 171,
+    "h": 47,
+    "name": "Plains zebra, animal Z3866 (2007–2008)",
+    "meta": "Observed · replay",
+    "st": "active",
+    "pressed": "false"
+   },
+   {
+    "s": "white-shark-sa-118845",
+    "top": 224,
+    "h": 47,
+    "name": "White shark, tag 118845 (2012–2013)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "false-killer-whale-hawaii-98364",
+    "top": 277,
+    "h": 47,
+    "name": "False killer whale, tag 98364 (2013–2014)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "waved-albatross-galapagos-3275-30662",
+    "top": 331,
+    "h": 47,
+    "name": "Waved albatross, animal 3275-30662 (2008)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "corridor",
+    "top": 409,
+    "h": 64,
+    "name": "Mule deer, East Walker herd, California: migration corridor (data 2017 to 2024)",
+    "meta": "Published corridor or range · shown",
+    "st": "active",
+    "pressed": "true"
+   },
+   {
+    "s": "census",
+    "top": 505,
+    "h": 47,
+    "name": "African penguin: colony census, 1979 to 2019",
+    "meta": "Census counts · ready",
+    "st": "",
+    "pressed": "false"
+   }
+  ],
+  "page": 1739,
+  "scrollY": 0,
+  "vh": 900,
+  "globeState": "ok",
+  "journey": "ready",
+  "corridor": "shown",
+  "host": {
+   "state": "on",
+   "why": "",
+   "sel": "corridor"
+  },
+  "focus": "cor-tgl"
+ },
+ "B4-1440-census": {
+  "globeBox": {
+   "top": 136,
+   "h": 486,
+   "left": 150,
+   "w": 729
+  },
+  "globeCanvas": {
+   "top": 137,
+   "h": 484,
+   "left": 151,
+   "w": 727
+  },
+  "backdrop": {
+   "top": 628,
+   "h": 31,
+   "left": 150,
+   "w": 729
+  },
+  "replay": null,
+  "legend": null,
+  "jump": null,
+  "integrity": null,
+  "tiles": {
+   "top": 136,
+   "h": 425,
+   "left": 897,
+   "w": 393
+  },
+  "insp": null,
+  "panel": null,
+  "corPanel": null,
+  "corTgl": null,
+  "read": {
+   "top": 677,
+   "h": 2646,
+   "left": 150,
+   "w": 1140
+  },
+  "doc": null,
+  "census": "ready",
+  "introP": null,
+  "experimental": null,
+  "replayTime": null,
+  "chosenSwitch": null,
+  "chosenCard": null,
+  "tiles_": [
+   {
+    "s": "zebra-botswana-Z3866",
+    "top": 171,
+    "h": 47,
+    "name": "Plains zebra, animal Z3866 (2007–2008)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "white-shark-sa-118845",
+    "top": 224,
+    "h": 47,
+    "name": "White shark, tag 118845 (2012–2013)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "false-killer-whale-hawaii-98364",
+    "top": 277,
+    "h": 47,
+    "name": "False killer whale, tag 98364 (2013–2014)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "waved-albatross-galapagos-3275-30662",
+    "top": 331,
+    "h": 47,
+    "name": "Waved albatross, animal 3275-30662 (2008)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "corridor",
+    "top": 409,
+    "h": 64,
+    "name": "Mule deer, East Walker herd, California: migration corridor (data 2017 to 2024)",
+    "meta": "Published corridor or range · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "census",
+    "top": 505,
+    "h": 47,
+    "name": "African penguin: colony census, 1979 to 2019",
+    "meta": "Census counts · ready",
+    "st": "",
+    "pressed": "true"
+   }
+  ],
+  "page": 3431,
+  "scrollY": 0,
+  "vh": 900,
+  "globeState": "ok",
+  "journey": "off",
+  "corridor": "off",
+  "host": {
+   "state": "on",
+   "why": "",
+   "sel": "census"
+  },
+  "focus": "anv-tile"
+ },
+ "B6-1024x768-zebra": {
+  "globeBox": {
+   "top": 192,
+   "h": 415,
+   "left": 20,
+   "w": 628
+  },
+  "globeCanvas": {
+   "top": 193,
+   "h": 413,
+   "left": 21,
+   "w": 626
+  },
+  "backdrop": {
+   "top": 613,
+   "h": 31,
+   "left": 20,
+   "w": 628
+  },
+  "replay": null,
+  "legend": null,
+  "jump": null,
+  "integrity": null,
+  "tiles": {
+   "top": 192,
+   "h": 509,
+   "left": 666,
+   "w": 338
+  },
+  "insp": {
+   "top": 713,
+   "h": 359,
+   "left": 666,
+   "w": 338
+  },
+  "panel": {
+   "top": 713,
+   "h": 359,
+   "left": 666,
+   "w": 338
+  },
+  "corPanel": null,
+  "corTgl": null,
+  "read": {
+   "top": 1091,
+   "h": 2704,
+   "left": 20,
+   "w": 984
+  },
+  "doc": {
+   "top": 1118,
+   "h": 2677,
+   "left": 147,
+   "w": 730
+  },
+  "census": "ready",
+  "introP": {
+   "top": 1173,
+   "h": 106,
+   "left": 147,
+   "w": 730
+  },
+  "experimental": {
+   "top": 1416,
+   "h": 185,
+   "left": 147,
+   "w": 730
+  },
+  "replayTime": {
+   "top": 3607,
+   "h": 40,
+   "left": 147,
+   "w": 730
+  },
+  "chosenSwitch": {
+   "top": 888,
+   "h": 44,
+   "left": 679,
+   "w": 312
+  },
+  "chosenCard": {
+   "top": 1654,
+   "h": 1912,
+   "left": 147,
+   "w": 730
+  },
+  "tiles_": [
+   {
+    "s": "zebra-botswana-Z3866",
+    "top": 227,
+    "h": 64,
+    "name": "Plains zebra, animal Z3866 (2007–2008)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "true"
+   },
+   {
+    "s": "white-shark-sa-118845",
+    "top": 297,
+    "h": 47,
+    "name": "White shark, tag 118845 (2012–2013)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "false-killer-whale-hawaii-98364",
+    "top": 350,
+    "h": 64,
+    "name": "False killer whale, tag 98364 (2013–2014)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "waved-albatross-galapagos-3275-30662",
+    "top": 420,
+    "h": 64,
+    "name": "Waved albatross, animal 3275-30662 (2008)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "corridor",
+    "top": 516,
+    "h": 81,
+    "name": "Mule deer, East Walker herd, California: migration corridor (data 2017 to 2024)",
+    "meta": "Published corridor or range · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "census",
+    "top": 628,
+    "h": 64,
+    "name": "African penguin: colony census, 1979 to 2019",
+    "meta": "Census counts · ready",
+    "st": "",
+    "pressed": "false"
+   }
+  ],
+  "page": 3902,
+  "scrollY": 0,
+  "vh": 768,
+  "globeState": "ok",
+  "journey": "off",
+  "corridor": "off",
+  "host": {
+   "state": "on",
+   "why": "",
+   "sel": "zebra-botswana-Z3866"
+  },
+  "focus": "anv-tile"
+ },
+ "B7-768-overview": {
+  "globeBox": {
+   "top": 192,
+   "h": 520,
+   "left": 20,
+   "w": 728
+  },
+  "globeCanvas": {
+   "top": 193,
+   "h": 518,
+   "left": 21,
+   "w": 726
+  },
+  "backdrop": {
+   "top": 718,
+   "h": 31,
+   "left": 20,
+   "w": 728
+  },
+  "replay": null,
+  "legend": null,
+  "jump": {
+   "top": 755,
+   "h": 45,
+   "left": 20,
+   "w": 728
+  },
+  "integrity": null,
+  "tiles": {
+   "top": 818,
+   "h": 302,
+   "left": 20,
+   "w": 728
+  },
+  "insp": {
+   "top": 1132,
+   "h": 187,
+   "left": 20,
+   "w": 728
+  },
+  "panel": {
+   "top": 1132,
+   "h": 93,
+   "left": 20,
+   "w": 728
+  },
+  "corPanel": {
+   "top": 1225,
+   "h": 93,
+   "left": 20,
+   "w": 728
+  },
+  "corTgl": null,
+  "read": {
+   "top": 1336,
+   "h": 737,
+   "left": 20,
+   "w": 728
+  },
+  "doc": {
+   "top": 1363,
+   "h": 710,
+   "left": 20,
+   "w": 728
+  },
+  "census": "ready",
+  "introP": {
+   "top": 1418,
+   "h": 106,
+   "left": 20,
+   "w": 728
+  },
+  "experimental": {
+   "top": 1661,
+   "h": 185,
+   "left": 20,
+   "w": 728
+  },
+  "replayTime": {
+   "top": 1886,
+   "h": 40,
+   "left": 20,
+   "w": 728
+  },
+  "chosenSwitch": null,
+  "chosenCard": null,
+  "tiles_": [
+   {
+    "s": "zebra-botswana-Z3866",
+    "top": 853,
+    "h": 47,
+    "name": "Plains zebra, animal Z3866 (2007–2008)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "white-shark-sa-118845",
+    "top": 853,
+    "h": 47,
+    "name": "White shark, tag 118845 (2012–2013)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "false-killer-whale-hawaii-98364",
+    "top": 906,
+    "h": 47,
+    "name": "False killer whale, tag 98364 (2013–2014)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "waved-albatross-galapagos-3275-30662",
+    "top": 906,
+    "h": 47,
+    "name": "Waved albatross, animal 3275-30662 (2008)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "corridor",
+    "top": 985,
+    "h": 47,
+    "name": "Mule deer, East Walker herd, California: migration corridor (data 2017 to 2024)",
+    "meta": "Published corridor or range · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "census",
+    "top": 1064,
+    "h": 47,
+    "name": "African penguin: colony census, 1979 to 2019",
+    "meta": "Census counts · ready",
+    "st": "",
+    "pressed": "false"
+   }
+  ],
+  "page": 2182,
+  "scrollY": 0,
+  "vh": 1024,
+  "globeState": "ok",
+  "journey": "off",
+  "corridor": "off",
+  "host": {
+   "state": "on",
+   "why": "",
+   "sel": null
+  },
+  "focus": "doc animals anv-on"
+ },
+ "B8-390-overview": {
+  "globeBox": {
+   "top": 283,
+   "h": 420,
+   "left": 12,
+   "w": 366
+  },
+  "globeCanvas": {
+   "top": 284,
+   "h": 418,
+   "left": 13,
+   "w": 364
+  },
+  "backdrop": {
+   "top": 709,
+   "h": 62,
+   "left": 12,
+   "w": 366
+  },
+  "replay": null,
+  "legend": null,
+  "jump": {
+   "top": 777,
+   "h": 45,
+   "left": 12,
+   "w": 366
+  },
+  "integrity": null,
+  "tiles": {
+   "top": 840,
+   "h": 403,
+   "left": 12,
+   "w": 366
+  },
+  "insp": {
+   "top": 1255,
+   "h": 241,
+   "left": 12,
+   "w": 366
+  },
+  "panel": {
+   "top": 1255,
+   "h": 111,
+   "left": 12,
+   "w": 366
+  },
+  "corPanel": {
+   "top": 1366,
+   "h": 130,
+   "left": 12,
+   "w": 366
+  },
+  "corTgl": null,
+  "read": {
+   "top": 1514,
+   "h": 1239,
+   "left": 12,
+   "w": 366
+  },
+  "doc": {
+   "top": 1541,
+   "h": 1212,
+   "left": 12,
+   "w": 366
+  },
+  "census": "ready",
+  "introP": {
+   "top": 1596,
+   "h": 211,
+   "left": 12,
+   "w": 366
+  },
+  "experimental": {
+   "top": 2050,
+   "h": 343,
+   "left": 12,
+   "w": 366
+  },
+  "replayTime": {
+   "top": 2433,
+   "h": 40,
+   "left": 12,
+   "w": 366
+  },
+  "chosenSwitch": null,
+  "chosenCard": null,
+  "tiles_": [
+   {
+    "s": "zebra-botswana-Z3866",
+    "top": 875,
+    "h": 81,
+    "name": "Plains zebra, animal Z3866 (2007–2008)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "white-shark-sa-118845",
+    "top": 875,
+    "h": 81,
+    "name": "White shark, tag 118845 (2012–2013)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "false-killer-whale-hawaii-98364",
+    "top": 962,
+    "h": 81,
+    "name": "False killer whale, tag 98364 (2013–2014)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "waved-albatross-galapagos-3275-30662",
+    "top": 962,
+    "h": 81,
+    "name": "Waved albatross, animal 3275-30662 (2008)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "corridor",
+    "top": 1074,
+    "h": 64,
+    "name": "Mule deer, East Walker herd, California: migration corridor (data 2017 to 2024)",
+    "meta": "Published corridor or range · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "census",
+    "top": 1170,
+    "h": 64,
+    "name": "African penguin: colony census, 1979 to 2019",
+    "meta": "Census counts · ready",
+    "st": "",
+    "pressed": "false"
+   }
+  ],
+  "page": 2861,
+  "scrollY": 0,
+  "vh": 844,
+  "globeState": "ok",
+  "journey": "off",
+  "corridor": "off",
+  "host": {
+   "state": "on",
+   "why": "",
+   "sel": null
+  },
+  "focus": "doc animals anv-on"
+ },
+ "B9-390-zebra-full": {
+  "globeBox": {
+   "top": 283,
+   "h": 420,
+   "left": 12,
+   "w": 366
+  },
+  "globeCanvas": {
+   "top": 284,
+   "h": 418,
+   "left": 13,
+   "w": 364
+  },
+  "backdrop": {
+   "top": 709,
+   "h": 62,
+   "left": 12,
+   "w": 366
+  },
+  "replay": null,
+  "legend": null,
+  "jump": {
+   "top": 777,
+   "h": 45,
+   "left": 12,
+   "w": 366
+  },
+  "integrity": null,
+  "tiles": {
+   "top": 840,
+   "h": 403,
+   "left": 12,
+   "w": 366
+  },
+  "insp": {
+   "top": 1255,
+   "h": 341,
+   "left": 12,
+   "w": 366
+  },
+  "panel": {
+   "top": 1255,
+   "h": 341,
+   "left": 12,
+   "w": 366
+  },
+  "corPanel": null,
+  "corTgl": null,
+  "read": {
+   "top": 1614,
+   "h": 4225,
+   "left": 12,
+   "w": 366
+  },
+  "doc": {
+   "top": 1641,
+   "h": 4198,
+   "left": 12,
+   "w": 366
+  },
+  "census": "ready",
+  "introP": {
+   "top": 1696,
+   "h": 211,
+   "left": 12,
+   "w": 366
+  },
+  "experimental": {
+   "top": 2150,
+   "h": 343,
+   "left": 12,
+   "w": 366
+  },
+  "replayTime": {
+   "top": 5519,
+   "h": 40,
+   "left": 12,
+   "w": 366
+  },
+  "chosenSwitch": {
+   "top": 1412,
+   "h": 44,
+   "left": 25,
+   "w": 340
+  },
+  "chosenCard": {
+   "top": 2547,
+   "h": 2932,
+   "left": 12,
+   "w": 366
+  },
+  "tiles_": [
+   {
+    "s": "zebra-botswana-Z3866",
+    "top": 875,
+    "h": 81,
+    "name": "Plains zebra, animal Z3866 (2007–2008)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "true"
+   },
+   {
+    "s": "white-shark-sa-118845",
+    "top": 875,
+    "h": 81,
+    "name": "White shark, tag 118845 (2012–2013)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "false-killer-whale-hawaii-98364",
+    "top": 962,
+    "h": 81,
+    "name": "False killer whale, tag 98364 (2013–2014)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "waved-albatross-galapagos-3275-30662",
+    "top": 962,
+    "h": 81,
+    "name": "Waved albatross, animal 3275-30662 (2008)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "corridor",
+    "top": 1074,
+    "h": 64,
+    "name": "Mule deer, East Walker herd, California: migration corridor (data 2017 to 2024)",
+    "meta": "Published corridor or range · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "census",
+    "top": 1170,
+    "h": 64,
+    "name": "African penguin: colony census, 1979 to 2019",
+    "meta": "Census counts · ready",
+    "st": "",
+    "pressed": "false"
+   }
+  ],
+  "page": 5947,
+  "scrollY": 0,
+  "vh": 844,
+  "globeState": "ok",
+  "journey": "off",
+  "corridor": "off",
+  "host": {
+   "state": "on",
+   "why": "",
+   "sel": "zebra-botswana-Z3866"
+  },
+  "focus": "anv-tile"
+ },
+ "B12-390-shark-full": {
+  "globeBox": {
+   "top": 283,
+   "h": 420,
+   "left": 12,
+   "w": 366
+  },
+  "globeCanvas": {
+   "top": 284,
+   "h": 418,
+   "left": 13,
+   "w": 364
+  },
+  "backdrop": {
+   "top": 709,
+   "h": 62,
+   "left": 12,
+   "w": 366
+  },
+  "replay": null,
+  "legend": null,
+  "jump": {
+   "top": 777,
+   "h": 45,
+   "left": 12,
+   "w": 366
+  },
+  "integrity": null,
+  "tiles": {
+   "top": 840,
+   "h": 403,
+   "left": 12,
+   "w": 366
+  },
+  "insp": {
+   "top": 1255,
+   "h": 359,
+   "left": 12,
+   "w": 366
+  },
+  "panel": {
+   "top": 1255,
+   "h": 359,
+   "left": 12,
+   "w": 366
+  },
+  "corPanel": null,
+  "corTgl": null,
+  "read": {
+   "top": 1631,
+   "h": 5256,
+   "left": 12,
+   "w": 366
+  },
+  "doc": {
+   "top": 1658,
+   "h": 5229,
+   "left": 12,
+   "w": 366
+  },
+  "census": "ready",
+  "introP": {
+   "top": 1713,
+   "h": 211,
+   "left": 12,
+   "w": 366
+  },
+  "experimental": {
+   "top": 2167,
+   "h": 343,
+   "left": 12,
+   "w": 366
+  },
+  "replayTime": {
+   "top": 6568,
+   "h": 40,
+   "left": 12,
+   "w": 366
+  },
+  "chosenSwitch": {
+   "top": 1412,
+   "h": 44,
+   "left": 25,
+   "w": 340
+  },
+  "chosenCard": {
+   "top": 2565,
+   "h": 3963,
+   "left": 12,
+   "w": 366
+  },
+  "tiles_": [
+   {
+    "s": "zebra-botswana-Z3866",
+    "top": 875,
+    "h": 81,
+    "name": "Plains zebra, animal Z3866 (2007–2008)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "white-shark-sa-118845",
+    "top": 875,
+    "h": 81,
+    "name": "White shark, tag 118845 (2012–2013)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "true"
+   },
+   {
+    "s": "false-killer-whale-hawaii-98364",
+    "top": 962,
+    "h": 81,
+    "name": "False killer whale, tag 98364 (2013–2014)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "waved-albatross-galapagos-3275-30662",
+    "top": 962,
+    "h": 81,
+    "name": "Waved albatross, animal 3275-30662 (2008)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "corridor",
+    "top": 1074,
+    "h": 64,
+    "name": "Mule deer, East Walker herd, California: migration corridor (data 2017 to 2024)",
+    "meta": "Published corridor or range · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "census",
+    "top": 1170,
+    "h": 64,
+    "name": "African penguin: colony census, 1979 to 2019",
+    "meta": "Census counts · ready",
+    "st": "",
+    "pressed": "false"
+   }
+  ],
+  "page": 6995,
+  "scrollY": 0,
+  "vh": 844,
+  "globeState": "ok",
+  "journey": "off",
+  "corridor": "off",
+  "host": {
+   "state": "on",
+   "why": "",
+   "sel": "white-shark-sa-118845"
+  },
+  "focus": "anv-tile"
+ },
+ "F1-1440-nogl": {
+  "globeBox": {
+   "top": 136,
+   "h": 486,
+   "left": 150,
+   "w": 729
+  },
+  "globeCanvas": null,
+  "backdrop": null,
+  "replay": null,
+  "legend": null,
+  "jump": null,
+  "integrity": null,
+  "tiles": {
+   "top": 136,
+   "h": 425,
+   "left": 897,
+   "w": 393
+  },
+  "insp": {
+   "top": 573,
+   "h": 337,
+   "left": 897,
+   "w": 393
+  },
+  "panel": {
+   "top": 573,
+   "h": 337,
+   "left": 897,
+   "w": 393
+  },
+  "corPanel": null,
+  "corTgl": null,
+  "read": {
+   "top": 928,
+   "h": 3342,
+   "left": 150,
+   "w": 1140
+  },
+  "doc": {
+   "top": 955,
+   "h": 3315,
+   "left": 355,
+   "w": 730
+  },
+  "census": "ready",
+  "introP": {
+   "top": 1010,
+   "h": 106,
+   "left": 355,
+   "w": 730
+  },
+  "experimental": {
+   "top": 1253,
+   "h": 185,
+   "left": 355,
+   "w": 730
+  },
+  "replayTime": {
+   "top": 4082,
+   "h": 40,
+   "left": 355,
+   "w": 730
+  },
+  "chosenSwitch": {
+   "top": 730,
+   "h": 44,
+   "left": 910,
+   "w": 367
+  },
+  "chosenCard": {
+   "top": 1492,
+   "h": 2550,
+   "left": 355,
+   "w": 730
+  },
+  "tiles_": [
+   {
+    "s": "zebra-botswana-Z3866",
+    "top": 171,
+    "h": 47,
+    "name": "Plains zebra, animal Z3866 (2007–2008)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "white-shark-sa-118845",
+    "top": 224,
+    "h": 47,
+    "name": "White shark, tag 118845 (2012–2013)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "true"
+   },
+   {
+    "s": "false-killer-whale-hawaii-98364",
+    "top": 277,
+    "h": 47,
+    "name": "False killer whale, tag 98364 (2013–2014)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "waved-albatross-galapagos-3275-30662",
+    "top": 331,
+    "h": 47,
+    "name": "Waved albatross, animal 3275-30662 (2008)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "corridor",
+    "top": 409,
+    "h": 64,
+    "name": "Mule deer, East Walker herd, California: migration corridor (data 2017 to 2024)",
+    "meta": "Published corridor or range · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "census",
+    "top": 505,
+    "h": 47,
+    "name": "African penguin: colony census, 1979 to 2019",
+    "meta": "Census counts · ready",
+    "st": "",
+    "pressed": "false"
+   }
+  ],
+  "page": 4378,
+  "scrollY": 0,
+  "vh": 900,
+  "globeState": "failed",
+  "journey": "off",
+  "corridor": "off",
+  "host": {
+   "state": "on",
+   "why": "",
+   "sel": "white-shark-sa-118845"
+  },
+  "focus": "anv-tile"
+ },
+ "F2-390-nogl": {
+  "globeBox": {
+   "top": 283,
+   "h": 420,
+   "left": 12,
+   "w": 366
+  },
+  "globeCanvas": null,
+  "backdrop": null,
+  "replay": null,
+  "legend": null,
+  "jump": {
+   "top": 709,
+   "h": 45,
+   "left": 12,
+   "w": 366
+  },
+  "integrity": null,
+  "tiles": {
+   "top": 772,
+   "h": 403,
+   "left": 12,
+   "w": 366
+  },
+  "insp": {
+   "top": 1187,
+   "h": 241,
+   "left": 12,
+   "w": 366
+  },
+  "panel": {
+   "top": 1187,
+   "h": 111,
+   "left": 12,
+   "w": 366
+  },
+  "corPanel": {
+   "top": 1299,
+   "h": 130,
+   "left": 12,
+   "w": 366
+  },
+  "corTgl": null,
+  "read": {
+   "top": 1446,
+   "h": 1239,
+   "left": 12,
+   "w": 366
+  },
+  "doc": {
+   "top": 1473,
+   "h": 1212,
+   "left": 12,
+   "w": 366
+  },
+  "census": "ready",
+  "introP": {
+   "top": 1528,
+   "h": 211,
+   "left": 12,
+   "w": 366
+  },
+  "experimental": {
+   "top": 1982,
+   "h": 343,
+   "left": 12,
+   "w": 366
+  },
+  "replayTime": {
+   "top": 2365,
+   "h": 40,
+   "left": 12,
+   "w": 366
+  },
+  "chosenSwitch": null,
+  "chosenCard": null,
+  "tiles_": [
+   {
+    "s": "zebra-botswana-Z3866",
+    "top": 807,
+    "h": 81,
+    "name": "Plains zebra, animal Z3866 (2007–2008)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "white-shark-sa-118845",
+    "top": 807,
+    "h": 81,
+    "name": "White shark, tag 118845 (2012–2013)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "false-killer-whale-hawaii-98364",
+    "top": 894,
+    "h": 81,
+    "name": "False killer whale, tag 98364 (2013–2014)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "waved-albatross-galapagos-3275-30662",
+    "top": 894,
+    "h": 81,
+    "name": "Waved albatross, animal 3275-30662 (2008)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "corridor",
+    "top": 1007,
+    "h": 64,
+    "name": "Mule deer, East Walker herd, California: migration corridor (data 2017 to 2024)",
+    "meta": "Published corridor or range · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "census",
+    "top": 1102,
+    "h": 64,
+    "name": "African penguin: colony census, 1979 to 2019",
+    "meta": "Census counts · ready",
+    "st": "",
+    "pressed": "false"
+   }
+  ],
+  "page": 2793,
+  "scrollY": 0,
+  "vh": 844,
+  "globeState": "failed",
+  "journey": "off",
+  "corridor": "off",
+  "host": {
+   "state": "on",
+   "why": "",
+   "sel": null
+  },
+  "focus": "doc animals anv-on"
+ },
+ "F3-1440-integrity-failure": {
+  "globeBox": {
+   "top": 136,
+   "h": 486,
+   "left": 150,
+   "w": 729
+  },
+  "globeCanvas": {
+   "top": 137,
+   "h": 484,
+   "left": 151,
+   "w": 727
+  },
+  "backdrop": {
+   "top": 628,
+   "h": 31,
+   "left": 150,
+   "w": 729
+  },
+  "replay": null,
+  "legend": null,
+  "jump": null,
+  "integrity": {
+   "top": 145,
+   "h": 110,
+   "left": 908,
+   "w": 371
+  },
+  "tiles": {
+   "top": 136,
+   "h": 541,
+   "left": 897,
+   "w": 393
+  },
+  "insp": null,
+  "panel": null,
+  "corPanel": null,
+  "corTgl": null,
+  "read": {
+   "top": 720,
+   "h": 2646,
+   "left": 150,
+   "w": 1140
+  },
+  "doc": null,
+  "census": "ready",
+  "introP": null,
+  "experimental": null,
+  "replayTime": null,
+  "chosenSwitch": null,
+  "chosenCard": null,
+  "tiles_": [
+   {
+    "s": "zebra-botswana-Z3866",
+    "top": 287,
+    "h": 47,
+    "name": "Plains zebra, animal Z3866 (2007–2008)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "white-shark-sa-118845",
+    "top": 340,
+    "h": 47,
+    "name": "White shark, tag 118845 (2012–2013)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "false-killer-whale-hawaii-98364",
+    "top": 394,
+    "h": 47,
+    "name": "False killer whale, tag 98364 (2013–2014)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "waved-albatross-galapagos-3275-30662",
+    "top": 447,
+    "h": 47,
+    "name": "Waved albatross, animal 3275-30662 (2008)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "corridor",
+    "top": 526,
+    "h": 64,
+    "name": "Mule deer, East Walker herd, California: migration corridor (data 2017 to 2024)",
+    "meta": "Published corridor or range · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "census",
+    "top": 621,
+    "h": 47,
+    "name": "African penguin: colony census, 1979 to 2019",
+    "meta": "Census counts · ready",
+    "st": "",
+    "pressed": "true"
+   }
+  ],
+  "page": 3474,
+  "scrollY": 0,
+  "vh": 900,
+  "globeState": "ok",
+  "journey": "off",
+  "corridor": "off",
+  "host": {
+   "state": "on",
+   "why": "",
+   "sel": "census"
+  },
+  "focus": "anv-tile"
+ },
+ "F4-390-census-failure": {
+  "globeBox": {
+   "top": 283,
+   "h": 420,
+   "left": 12,
+   "w": 366
+  },
+  "globeCanvas": {
+   "top": 284,
+   "h": 418,
+   "left": 13,
+   "w": 364
+  },
+  "backdrop": {
+   "top": 709,
+   "h": 62,
+   "left": 12,
+   "w": 366
+  },
+  "replay": null,
+  "legend": null,
+  "jump": {
+   "top": 777,
+   "h": 45,
+   "left": 12,
+   "w": 366
+  },
+  "integrity": null,
+  "tiles": {
+   "top": 840,
+   "h": 386,
+   "left": 12,
+   "w": 366
+  },
+  "insp": null,
+  "panel": null,
+  "corPanel": null,
+  "corTgl": null,
+  "read": {
+   "top": 1244,
+   "h": 911,
+   "left": 12,
+   "w": 366
+  },
+  "doc": null,
+  "census": "unverified",
+  "introP": null,
+  "experimental": null,
+  "replayTime": null,
+  "chosenSwitch": null,
+  "chosenCard": null,
+  "tiles_": [
+   {
+    "s": "zebra-botswana-Z3866",
+    "top": 875,
+    "h": 81,
+    "name": "Plains zebra, animal Z3866 (2007–2008)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "white-shark-sa-118845",
+    "top": 875,
+    "h": 81,
+    "name": "White shark, tag 118845 (2012–2013)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "false-killer-whale-hawaii-98364",
+    "top": 962,
+    "h": 81,
+    "name": "False killer whale, tag 98364 (2013–2014)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "waved-albatross-galapagos-3275-30662",
+    "top": 962,
+    "h": 81,
+    "name": "Waved albatross, animal 3275-30662 (2008)",
+    "meta": "Observed · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "corridor",
+    "top": 1074,
+    "h": 64,
+    "name": "Mule deer, East Walker herd, California: migration corridor (data 2017 to 2024)",
+    "meta": "Published corridor or range · off",
+    "st": "",
+    "pressed": "false"
+   },
+   {
+    "s": "census",
+    "top": 1170,
+    "h": 47,
+    "name": "Population counts",
+    "meta": "Census counts · not shown",
+    "st": "fail",
+    "pressed": "true"
+   }
+  ],
+  "page": 2263,
+  "scrollY": 840,
+  "vh": 844,
+  "globeState": "ok",
+  "journey": "off",
+  "corridor": "off",
+  "host": {
+   "state": "on",
+   "why": "",
+   "sel": "census"
+  },
+  "focus": "anv-tile"
+ }
+}

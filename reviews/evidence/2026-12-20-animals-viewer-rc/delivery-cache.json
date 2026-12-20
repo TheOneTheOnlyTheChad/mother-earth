@@ -1,0 +1,1808 @@
+{
+ "keys": {
+  "main": {
+   "animals-globe.js": "202612230100",
+   "animals-journey.js": "202612220100",
+   "animals.js": "202612250100",
+   "animals-census.js": "202612220100",
+   "animals-corridor.js": "202612240100",
+   "animals-context.js": "202612250100",
+   "animals-assessment.js": "202612310100",
+   "animals-viewer.js": null,
+   "animals-viewer.css": null
+  },
+  "rc": {
+   "animals-globe.js": "202612230100",
+   "animals-journey.js": "202612220100",
+   "animals.js": "202612250100",
+   "animals-census.js": "202612220100",
+   "animals-corridor.js": "202612240100",
+   "animals-context.js": "202612250100",
+   "animals-assessment.js": "202612310100",
+   "animals-viewer.js": "202612201500",
+   "animals-viewer.css": "202612201500"
+  }
+ },
+ "scenarios": {
+  "A fresh RC, 1440": {
+   "tree": "rc",
+   "desc": "new context, RC, no cache",
+   "primed": null,
+   "state": {
+    "host": "on",
+    "why": "",
+    "on": true,
+    "tiles": 6,
+    "rails": 1,
+    "reads": 1,
+    "lives": 1,
+    "panelIn": "anv-insp",
+    "corIn": "anv-insp",
+    "docIn": "anv-read",
+    "jump": "#anv-choose",
+    "hidden": 19,
+    "globe": "ok",
+    "bootstrap": true,
+    "stageMargin": "18px"
+   },
+   "served": [
+    "/animals.html",
+    "/style.css?v=202612311300",
+    "/animals-globe.js?v=202612230100",
+    "/animals-journey.js?v=202612220100",
+    "/animals.js?v=202612250100",
+    "/animals-census.js?v=202612220100",
+    "/animals-corridor.js?v=202612240100",
+    "/animals-context.js?v=202612250100",
+    "/animals-assessment.js?v=202612310100",
+    "/animals-viewer.css?v=202612201500",
+    "/animals-viewer.js?v=202612201500"
+   ],
+   "checks": [
+    {
+     "name": "the RC page with its bootstrap",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "host on and fetched at the page's keys (?v=202612201500)",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "on",
+       "why": "",
+       "on": true,
+       "tiles": 6,
+       "rails": 1,
+       "reads": 1,
+       "lives": 1,
+       "panelIn": "anv-insp",
+       "corIn": "anv-insp",
+       "docIn": "anv-read",
+       "jump": "#anv-choose",
+       "hidden": 19,
+       "globe": "ok",
+       "bootstrap": true,
+       "stageMargin": "18px"
+      },
+      "sv": [
+       "/animals.html",
+       "/style.css?v=202612311300",
+       "/animals-globe.js?v=202612230100",
+       "/animals-journey.js?v=202612220100",
+       "/animals.js?v=202612250100",
+       "/animals-census.js?v=202612220100",
+       "/animals-corridor.js?v=202612240100",
+       "/animals-context.js?v=202612250100",
+       "/animals-assessment.js?v=202612310100",
+       "/animals-viewer.css?v=202612201500",
+       "/animals-viewer.js?v=202612201500"
+      ]
+     }
+    },
+    {
+     "name": "globe running",
+     "ok": true,
+     "detail": "ok"
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "on",
+      "why": "",
+      "on": true,
+      "tiles": 6,
+      "rails": 1,
+      "reads": 1,
+      "lives": 1,
+      "panelIn": "anv-insp",
+      "corIn": "anv-insp",
+      "docIn": "anv-read",
+      "jump": "#anv-choose",
+      "hidden": 19,
+      "globe": "ok",
+      "bootstrap": true,
+      "stageMargin": "18px"
+     }
+    },
+    {
+     "name": "a journey switches on and replays (zebra, ready, replay bar shown)",
+     "ok": true,
+     "detail": [
+      "zebra-botswana-Z3866",
+      "ready",
+      false
+     ]
+    }
+   ]
+  },
+  "A fresh RC, 1024": {
+   "tree": "rc",
+   "desc": "new context, RC, no cache",
+   "primed": null,
+   "state": {
+    "host": "on",
+    "why": "",
+    "on": true,
+    "tiles": 6,
+    "rails": 1,
+    "reads": 1,
+    "lives": 1,
+    "panelIn": "anv-insp",
+    "corIn": "anv-insp",
+    "docIn": "anv-read",
+    "jump": "#anv-choose",
+    "hidden": 19,
+    "globe": "ok",
+    "bootstrap": true,
+    "stageMargin": "18px"
+   },
+   "served": [
+    "/animals.html",
+    "/style.css?v=202612311300",
+    "/animals-context.js?v=202612250100",
+    "/animals-globe.js?v=202612230100",
+    "/animals-assessment.js?v=202612310100",
+    "/animals-journey.js?v=202612220100",
+    "/animals.js?v=202612250100",
+    "/animals-census.js?v=202612220100",
+    "/animals-corridor.js?v=202612240100",
+    "/animals-viewer.css?v=202612201500",
+    "/animals-viewer.js?v=202612201500"
+   ],
+   "checks": [
+    {
+     "name": "the RC page with its bootstrap",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "host on and fetched at the page's keys (?v=202612201500)",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "on",
+       "why": "",
+       "on": true,
+       "tiles": 6,
+       "rails": 1,
+       "reads": 1,
+       "lives": 1,
+       "panelIn": "anv-insp",
+       "corIn": "anv-insp",
+       "docIn": "anv-read",
+       "jump": "#anv-choose",
+       "hidden": 19,
+       "globe": "ok",
+       "bootstrap": true,
+       "stageMargin": "18px"
+      },
+      "sv": [
+       "/animals.html",
+       "/style.css?v=202612311300",
+       "/animals-context.js?v=202612250100",
+       "/animals-globe.js?v=202612230100",
+       "/animals-assessment.js?v=202612310100",
+       "/animals-journey.js?v=202612220100",
+       "/animals.js?v=202612250100",
+       "/animals-census.js?v=202612220100",
+       "/animals-corridor.js?v=202612240100",
+       "/animals-viewer.css?v=202612201500",
+       "/animals-viewer.js?v=202612201500"
+      ]
+     }
+    },
+    {
+     "name": "globe running",
+     "ok": true,
+     "detail": "ok"
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "on",
+      "why": "",
+      "on": true,
+      "tiles": 6,
+      "rails": 1,
+      "reads": 1,
+      "lives": 1,
+      "panelIn": "anv-insp",
+      "corIn": "anv-insp",
+      "docIn": "anv-read",
+      "jump": "#anv-choose",
+      "hidden": 19,
+      "globe": "ok",
+      "bootstrap": true,
+      "stageMargin": "18px"
+     }
+    },
+    {
+     "name": "a journey switches on and replays (zebra, ready, replay bar shown)",
+     "ok": true,
+     "detail": [
+      "zebra-botswana-Z3866",
+      "ready",
+      false
+     ]
+    }
+   ]
+  },
+  "A fresh RC, 390": {
+   "tree": "rc",
+   "desc": "new context, RC, no cache",
+   "primed": null,
+   "state": {
+    "host": "on",
+    "why": "",
+    "on": true,
+    "tiles": 6,
+    "rails": 1,
+    "reads": 1,
+    "lives": 1,
+    "panelIn": "anv-insp",
+    "corIn": "anv-insp",
+    "docIn": "anv-read",
+    "jump": "#anv-choose",
+    "hidden": 19,
+    "globe": "ok",
+    "bootstrap": true,
+    "stageMargin": "18px"
+   },
+   "served": [
+    "/animals.html",
+    "/style.css?v=202612311300",
+    "/animals-globe.js?v=202612230100",
+    "/animals-journey.js?v=202612220100",
+    "/animals.js?v=202612250100",
+    "/animals-census.js?v=202612220100",
+    "/animals-corridor.js?v=202612240100",
+    "/animals-context.js?v=202612250100",
+    "/animals-assessment.js?v=202612310100",
+    "/animals-viewer.css?v=202612201500",
+    "/animals-viewer.js?v=202612201500"
+   ],
+   "checks": [
+    {
+     "name": "the RC page with its bootstrap",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "host on and fetched at the page's keys (?v=202612201500)",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "on",
+       "why": "",
+       "on": true,
+       "tiles": 6,
+       "rails": 1,
+       "reads": 1,
+       "lives": 1,
+       "panelIn": "anv-insp",
+       "corIn": "anv-insp",
+       "docIn": "anv-read",
+       "jump": "#anv-choose",
+       "hidden": 19,
+       "globe": "ok",
+       "bootstrap": true,
+       "stageMargin": "18px"
+      },
+      "sv": [
+       "/animals.html",
+       "/style.css?v=202612311300",
+       "/animals-globe.js?v=202612230100",
+       "/animals-journey.js?v=202612220100",
+       "/animals.js?v=202612250100",
+       "/animals-census.js?v=202612220100",
+       "/animals-corridor.js?v=202612240100",
+       "/animals-context.js?v=202612250100",
+       "/animals-assessment.js?v=202612310100",
+       "/animals-viewer.css?v=202612201500",
+       "/animals-viewer.js?v=202612201500"
+      ]
+     }
+    },
+    {
+     "name": "globe running",
+     "ok": true,
+     "detail": "ok"
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "on",
+      "why": "",
+      "on": true,
+      "tiles": 6,
+      "rails": 1,
+      "reads": 1,
+      "lives": 1,
+      "panelIn": "anv-insp",
+      "corIn": "anv-insp",
+      "docIn": "anv-read",
+      "jump": "#anv-choose",
+      "hidden": 19,
+      "globe": "ok",
+      "bootstrap": true,
+      "stageMargin": "18px"
+     }
+    },
+    {
+     "name": "a journey switches on and replays (zebra, ready, replay bar shown)",
+     "ok": true,
+     "detail": [
+      "zebra-botswana-Z3866",
+      "ready",
+      false
+     ]
+    }
+   ]
+  },
+  "A4 fresh RC, 1440, no WebGL": {
+   "tree": "rc",
+   "desc": "new context, RC, WebGL refused",
+   "primed": null,
+   "state": {
+    "host": "on",
+    "why": "",
+    "on": true,
+    "tiles": 6,
+    "rails": 1,
+    "reads": 1,
+    "lives": 1,
+    "panelIn": "anv-insp",
+    "corIn": "anv-insp",
+    "docIn": "anv-read",
+    "jump": "#anv-choose",
+    "hidden": 19,
+    "globe": "failed",
+    "bootstrap": true,
+    "stageMargin": "18px"
+   },
+   "served": [
+    "/animals.html",
+    "/style.css?v=202612311300",
+    "/animals-globe.js?v=202612230100",
+    "/animals-journey.js?v=202612220100",
+    "/animals.js?v=202612250100",
+    "/animals-census.js?v=202612220100",
+    "/animals-corridor.js?v=202612240100",
+    "/animals-context.js?v=202612250100",
+    "/animals-assessment.js?v=202612310100",
+    "/animals-viewer.css?v=202612201500",
+    "/animals-viewer.js?v=202612201500"
+   ],
+   "checks": [
+    {
+     "name": "host on and fetched at the page's keys (?v=202612201500)",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "on",
+       "why": "",
+       "on": true,
+       "tiles": 6,
+       "rails": 1,
+       "reads": 1,
+       "lives": 1,
+       "panelIn": "anv-insp",
+       "corIn": "anv-insp",
+       "docIn": "anv-read",
+       "jump": "#anv-choose",
+       "hidden": 19,
+       "globe": "failed",
+       "bootstrap": true,
+       "stageMargin": "18px"
+      },
+      "sv": [
+       "/animals.html",
+       "/style.css?v=202612311300",
+       "/animals-globe.js?v=202612230100",
+       "/animals-journey.js?v=202612220100",
+       "/animals.js?v=202612250100",
+       "/animals-census.js?v=202612220100",
+       "/animals-corridor.js?v=202612240100",
+       "/animals-context.js?v=202612250100",
+       "/animals-assessment.js?v=202612310100",
+       "/animals-viewer.css?v=202612201500",
+       "/animals-viewer.js?v=202612201500"
+      ]
+     }
+    },
+    {
+     "name": "no WebGL: released globe failure state under the host",
+     "ok": true,
+     "detail": "failed"
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "on",
+      "why": "",
+      "on": true,
+      "tiles": 6,
+      "rails": 1,
+      "reads": 1,
+      "lives": 1,
+      "panelIn": "anv-insp",
+      "corIn": "anv-insp",
+      "docIn": "anv-read",
+      "jump": "#anv-choose",
+      "hidden": 19,
+      "globe": "failed",
+      "bootstrap": true,
+      "stageMargin": "18px"
+     }
+    },
+    {
+     "name": "tiles still choose: the zebra tile is pressed and the journeys panel shown",
+     "ok": true,
+     "detail": [
+      "true",
+      true
+     ]
+    }
+   ]
+  },
+  "B old cache (main), reload, RC": {
+   "tree": "rc",
+   "desc": "main primed, site switched to the RC, reload",
+   "primed": {
+    "tree": "main",
+    "url": "http://127.0.0.1:8899/animals.html",
+    "served": [
+     "/animals.html",
+     "/style.css?v=202612311300",
+     "/animals-globe.js?v=202612230100",
+     "/animals-journey.js?v=202612220100",
+     "/animals.js?v=202612250100",
+     "/animals-census.js?v=202612220100",
+     "/animals-corridor.js?v=202612240100",
+     "/animals-context.js?v=202612250100",
+     "/animals-assessment.js?v=202612310100"
+    ]
+   },
+   "state": {
+    "host": "on",
+    "why": "",
+    "on": true,
+    "tiles": 6,
+    "rails": 1,
+    "reads": 1,
+    "lives": 1,
+    "panelIn": "anv-insp",
+    "corIn": "anv-insp",
+    "docIn": "anv-read",
+    "jump": "#anv-choose",
+    "hidden": 19,
+    "globe": "ok",
+    "bootstrap": true,
+    "stageMargin": "18px"
+   },
+   "served": [
+    "/animals.html",
+    "/animals-viewer.css?v=202612201500",
+    "/animals-viewer.js?v=202612201500"
+   ],
+   "checks": [
+    {
+     "name": "the page itself was revalidated (animals.html served)",
+     "ok": true,
+     "detail": [
+      "/animals.html",
+      "/animals-viewer.css?v=202612201500",
+      "/animals-viewer.js?v=202612201500"
+     ]
+    },
+    {
+     "name": "host on and fetched at the page's keys (?v=202612201500)",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "on",
+       "why": "",
+       "on": true,
+       "tiles": 6,
+       "rails": 1,
+       "reads": 1,
+       "lives": 1,
+       "panelIn": "anv-insp",
+       "corIn": "anv-insp",
+       "docIn": "anv-read",
+       "jump": "#anv-choose",
+       "hidden": 19,
+       "globe": "ok",
+       "bootstrap": true,
+       "stageMargin": "18px"
+      },
+      "sv": [
+       "/animals.html",
+       "/animals-viewer.css?v=202612201500",
+       "/animals-viewer.js?v=202612201500"
+      ]
+     }
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "on",
+      "why": "",
+      "on": true,
+      "tiles": 6,
+      "rails": 1,
+      "reads": 1,
+      "lives": 1,
+      "panelIn": "anv-insp",
+      "corIn": "anv-insp",
+      "docIn": "anv-read",
+      "jump": "#anv-choose",
+      "hidden": 19,
+      "globe": "ok",
+      "bootstrap": true,
+      "stageMargin": "18px"
+     }
+    },
+    {
+     "name": "a journey switches on and replays (zebra, ready, replay bar shown)",
+     "ok": true,
+     "detail": [
+      "zebra-botswana-Z3866",
+      "ready",
+      false
+     ]
+    }
+   ]
+  },
+  "C old cache (main), new page URL, RC": {
+   "tree": "rc",
+   "desc": "main primed, RC, navigation to a new page URL",
+   "primed": {
+    "tree": "main",
+    "url": "http://127.0.0.1:8899/animals.html",
+    "served": [
+     "/animals.html",
+     "/style.css?v=202612311300",
+     "/animals-globe.js?v=202612230100",
+     "/animals-journey.js?v=202612220100",
+     "/animals.js?v=202612250100",
+     "/animals-census.js?v=202612220100",
+     "/animals-corridor.js?v=202612240100",
+     "/animals-context.js?v=202612250100",
+     "/animals-assessment.js?v=202612310100"
+    ]
+   },
+   "state": {
+    "host": "on",
+    "why": "",
+    "on": true,
+    "tiles": 6,
+    "rails": 1,
+    "reads": 1,
+    "lives": 1,
+    "panelIn": "anv-insp",
+    "corIn": "anv-insp",
+    "docIn": "anv-read",
+    "jump": "#anv-choose",
+    "hidden": 19,
+    "globe": "ok",
+    "bootstrap": true,
+    "stageMargin": "18px"
+   },
+   "served": [
+    "/animals.html?from=cache-check",
+    "/animals-viewer.css?v=202612201500",
+    "/animals-viewer.js?v=202612201500"
+   ],
+   "checks": [
+    {
+     "name": "host on and fetched at the page's keys (?v=202612201500)",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "on",
+       "why": "",
+       "on": true,
+       "tiles": 6,
+       "rails": 1,
+       "reads": 1,
+       "lives": 1,
+       "panelIn": "anv-insp",
+       "corIn": "anv-insp",
+       "docIn": "anv-read",
+       "jump": "#anv-choose",
+       "hidden": 19,
+       "globe": "ok",
+       "bootstrap": true,
+       "stageMargin": "18px"
+      },
+      "sv": [
+       "/animals.html?from=cache-check",
+       "/animals-viewer.css?v=202612201500",
+       "/animals-viewer.js?v=202612201500"
+      ]
+     }
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "on",
+      "why": "",
+      "on": true,
+      "tiles": 6,
+      "rails": 1,
+      "reads": 1,
+      "lives": 1,
+      "panelIn": "anv-insp",
+      "corIn": "anv-insp",
+      "docIn": "anv-read",
+      "jump": "#anv-choose",
+      "hidden": 19,
+      "globe": "ok",
+      "bootstrap": true,
+      "stageMargin": "18px"
+     }
+    },
+    {
+     "name": "a journey switches on and replays (zebra, ready, replay bar shown)",
+     "ok": true,
+     "detail": [
+      "zebra-botswana-Z3866",
+      "ready",
+      false
+     ]
+    }
+   ]
+  },
+  "C2 old cache (main), new page URL, RC, 390": {
+   "tree": "rc",
+   "desc": "main primed at 390, RC, navigation to a new page URL",
+   "primed": {
+    "tree": "main",
+    "url": "http://127.0.0.1:8899/animals.html",
+    "served": [
+     "/animals.html",
+     "/style.css?v=202612311300",
+     "/animals-globe.js?v=202612230100",
+     "/animals-journey.js?v=202612220100",
+     "/animals.js?v=202612250100",
+     "/animals-census.js?v=202612220100",
+     "/animals-corridor.js?v=202612240100",
+     "/animals-context.js?v=202612250100",
+     "/animals-assessment.js?v=202612310100"
+    ]
+   },
+   "state": {
+    "host": "on",
+    "why": "",
+    "on": true,
+    "tiles": 6,
+    "rails": 1,
+    "reads": 1,
+    "lives": 1,
+    "panelIn": "anv-insp",
+    "corIn": "anv-insp",
+    "docIn": "anv-read",
+    "jump": "#anv-choose",
+    "hidden": 19,
+    "globe": "ok",
+    "bootstrap": true,
+    "stageMargin": "18px"
+   },
+   "served": [
+    "/animals.html?from=cache-check-390",
+    "/animals-viewer.css?v=202612201500",
+    "/animals-viewer.js?v=202612201500"
+   ],
+   "checks": [
+    {
+     "name": "host on and fetched at the page's keys (?v=202612201500)",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "on",
+       "why": "",
+       "on": true,
+       "tiles": 6,
+       "rails": 1,
+       "reads": 1,
+       "lives": 1,
+       "panelIn": "anv-insp",
+       "corIn": "anv-insp",
+       "docIn": "anv-read",
+       "jump": "#anv-choose",
+       "hidden": 19,
+       "globe": "ok",
+       "bootstrap": true,
+       "stageMargin": "18px"
+      },
+      "sv": [
+       "/animals.html?from=cache-check-390",
+       "/animals-viewer.css?v=202612201500",
+       "/animals-viewer.js?v=202612201500"
+      ]
+     }
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "on",
+      "why": "",
+      "on": true,
+      "tiles": 6,
+      "rails": 1,
+      "reads": 1,
+      "lives": 1,
+      "panelIn": "anv-insp",
+      "corIn": "anv-insp",
+      "docIn": "anv-read",
+      "jump": "#anv-choose",
+      "hidden": 19,
+      "globe": "ok",
+      "bootstrap": true,
+      "stageMargin": "18px"
+     }
+    },
+    {
+     "name": "a journey switches on and replays (zebra, ready, replay bar shown)",
+     "ok": true,
+     "detail": [
+      "zebra-botswana-Z3866",
+      "ready",
+      false
+     ]
+    }
+   ]
+  },
+  "D fresh ?design=full, 1440": {
+   "tree": "rc",
+   "desc": "new context, RC, ?design=full",
+   "primed": null,
+   "state": {
+    "host": "absent",
+    "why": null,
+    "on": false,
+    "tiles": 0,
+    "rails": 0,
+    "reads": 0,
+    "lives": 0,
+    "panelIn": "an-stage",
+    "corIn": "an-stage",
+    "docIn": "",
+    "jump": "#an-panel",
+    "hidden": 0,
+    "globe": "ok",
+    "bootstrap": true,
+    "stageMargin": "28px"
+   },
+   "served": [
+    "/animals.html?design=full",
+    "/style.css?v=202612311300",
+    "/animals-globe.js?v=202612230100",
+    "/animals-journey.js?v=202612220100",
+    "/animals.js?v=202612250100",
+    "/animals-census.js?v=202612220100",
+    "/animals-assessment.js?v=202612310100",
+    "/animals-corridor.js?v=202612240100",
+    "/animals-context.js?v=202612250100"
+   ],
+   "checks": [
+    {
+     "name": "released page and no host file requested",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "absent",
+       "why": null,
+       "on": false,
+       "tiles": 0,
+       "rails": 0,
+       "reads": 0,
+       "lives": 0,
+       "panelIn": "an-stage",
+       "corIn": "an-stage",
+       "docIn": "",
+       "jump": "#an-panel",
+       "hidden": 0,
+       "globe": "ok",
+       "bootstrap": true,
+       "stageMargin": "28px"
+      },
+      "host": []
+     }
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "absent",
+      "why": null,
+      "on": false,
+      "tiles": 0,
+      "rails": 0,
+      "reads": 0,
+      "lives": 0,
+      "panelIn": "an-stage",
+      "corIn": "an-stage",
+      "docIn": "",
+      "jump": "#an-panel",
+      "hidden": 0,
+      "globe": "ok",
+      "bootstrap": true,
+      "stageMargin": "28px"
+     }
+    },
+    {
+     "name": "a journey switches on and replays (zebra, ready, replay bar shown)",
+     "ok": true,
+     "detail": [
+      "zebra-botswana-Z3866",
+      "ready",
+      false
+     ]
+    }
+   ]
+  },
+  "E ?design=full, main cached": {
+   "tree": "rc",
+   "desc": "main primed, RC, ?design=full",
+   "primed": {
+    "tree": "main",
+    "url": "http://127.0.0.1:8899/animals.html",
+    "served": [
+     "/animals.html",
+     "/style.css?v=202612311300",
+     "/animals-globe.js?v=202612230100",
+     "/animals-journey.js?v=202612220100",
+     "/animals.js?v=202612250100",
+     "/animals-census.js?v=202612220100",
+     "/animals-corridor.js?v=202612240100",
+     "/animals-context.js?v=202612250100",
+     "/animals-assessment.js?v=202612310100"
+    ]
+   },
+   "state": {
+    "host": "absent",
+    "why": null,
+    "on": false,
+    "tiles": 0,
+    "rails": 0,
+    "reads": 0,
+    "lives": 0,
+    "panelIn": "an-stage",
+    "corIn": "an-stage",
+    "docIn": "",
+    "jump": "#an-panel",
+    "hidden": 0,
+    "globe": "ok",
+    "bootstrap": true,
+    "stageMargin": "28px"
+   },
+   "served": [
+    "/animals.html?design=full"
+   ],
+   "checks": [
+    {
+     "name": "released page and no host file requested",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "absent",
+       "why": null,
+       "on": false,
+       "tiles": 0,
+       "rails": 0,
+       "reads": 0,
+       "lives": 0,
+       "panelIn": "an-stage",
+       "corIn": "an-stage",
+       "docIn": "",
+       "jump": "#an-panel",
+       "hidden": 0,
+       "globe": "ok",
+       "bootstrap": true,
+       "stageMargin": "28px"
+      },
+      "host": []
+     }
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "absent",
+      "why": null,
+      "on": false,
+      "tiles": 0,
+      "rails": 0,
+      "reads": 0,
+      "lives": 0,
+      "panelIn": "an-stage",
+      "corIn": "an-stage",
+      "docIn": "",
+      "jump": "#an-panel",
+      "hidden": 0,
+      "globe": "ok",
+      "bootstrap": true,
+      "stageMargin": "28px"
+     }
+    },
+    {
+     "name": "a journey switches on and replays (zebra, ready, replay bar shown)",
+     "ok": true,
+     "detail": [
+      "zebra-botswana-Z3866",
+      "ready",
+      false
+     ]
+    }
+   ]
+  },
+  "E2 ?design=full, RC host cached": {
+   "tree": "rc",
+   "desc": "RC primed (host cached), then ?design=full",
+   "primed": {
+    "tree": "rc",
+    "url": "http://127.0.0.1:8899/animals.html",
+    "served": [
+     "/animals.html",
+     "/style.css?v=202612311300",
+     "/animals-globe.js?v=202612230100",
+     "/animals-journey.js?v=202612220100",
+     "/animals.js?v=202612250100",
+     "/animals-census.js?v=202612220100",
+     "/animals-corridor.js?v=202612240100",
+     "/animals-context.js?v=202612250100",
+     "/animals-assessment.js?v=202612310100",
+     "/animals-viewer.css?v=202612201500",
+     "/animals-viewer.js?v=202612201500"
+    ]
+   },
+   "state": {
+    "host": "absent",
+    "why": null,
+    "on": false,
+    "tiles": 0,
+    "rails": 0,
+    "reads": 0,
+    "lives": 0,
+    "panelIn": "an-stage",
+    "corIn": "an-stage",
+    "docIn": "",
+    "jump": "#an-panel",
+    "hidden": 0,
+    "globe": "ok",
+    "bootstrap": true,
+    "stageMargin": "28px"
+   },
+   "served": [
+    "/animals.html?design=full"
+   ],
+   "checks": [
+    {
+     "name": "released page; no host code runs although its files are cached",
+     "ok": true,
+     "detail": {
+      "host": "absent",
+      "why": null,
+      "on": false,
+      "tiles": 0,
+      "rails": 0,
+      "reads": 0,
+      "lives": 0,
+      "panelIn": "an-stage",
+      "corIn": "an-stage",
+      "docIn": "",
+      "jump": "#an-panel",
+      "hidden": 0,
+      "globe": "ok",
+      "bootstrap": true,
+      "stageMargin": "28px"
+     }
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "absent",
+      "why": null,
+      "on": false,
+      "tiles": 0,
+      "rails": 0,
+      "reads": 0,
+      "lives": 0,
+      "panelIn": "an-stage",
+      "corIn": "an-stage",
+      "docIn": "",
+      "jump": "#an-panel",
+      "hidden": 0,
+      "globe": "ok",
+      "bootstrap": true,
+      "stageMargin": "28px"
+     }
+    },
+    {
+     "name": "a journey switches on and replays (zebra, ready, replay bar shown)",
+     "ok": true,
+     "detail": [
+      "zebra-botswana-Z3866",
+      "ready",
+      false
+     ]
+    }
+   ]
+  },
+  "F main page still cached, same URL, RC on the site": {
+   "tree": "rc",
+   "desc": "main primed, RC on the site, navigation to the same URL within max-age",
+   "primed": {
+    "tree": "main",
+    "url": "http://127.0.0.1:8899/animals.html",
+    "served": [
+     "/animals.html",
+     "/style.css?v=202612311300",
+     "/animals-globe.js?v=202612230100",
+     "/animals-journey.js?v=202612220100",
+     "/animals.js?v=202612250100",
+     "/animals-census.js?v=202612220100",
+     "/animals-assessment.js?v=202612310100",
+     "/animals-corridor.js?v=202612240100",
+     "/animals-context.js?v=202612250100"
+    ]
+   },
+   "state": {
+    "host": "absent",
+    "why": null,
+    "on": false,
+    "tiles": 0,
+    "rails": 0,
+    "reads": 0,
+    "lives": 0,
+    "panelIn": "an-stage",
+    "corIn": "an-stage",
+    "docIn": "",
+    "jump": "#an-panel",
+    "hidden": 0,
+    "globe": "ok",
+    "bootstrap": false,
+    "stageMargin": "28px"
+   },
+   "served": [],
+   "checks": [
+    {
+     "name": "nothing re-fetched; the cached main page runs whole: no bootstrap, released page",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "absent",
+       "why": null,
+       "on": false,
+       "tiles": 0,
+       "rails": 0,
+       "reads": 0,
+       "lives": 0,
+       "panelIn": "an-stage",
+       "corIn": "an-stage",
+       "docIn": "",
+       "jump": "#an-panel",
+       "hidden": 0,
+       "globe": "ok",
+       "bootstrap": false,
+       "stageMargin": "28px"
+      },
+      "sv": []
+     }
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "absent",
+      "why": null,
+      "on": false,
+      "tiles": 0,
+      "rails": 0,
+      "reads": 0,
+      "lives": 0,
+      "panelIn": "an-stage",
+      "corIn": "an-stage",
+      "docIn": "",
+      "jump": "#an-panel",
+      "hidden": 0,
+      "globe": "ok",
+      "bootstrap": false,
+      "stageMargin": "28px"
+     }
+    },
+    {
+     "name": "a journey switches on and replays (zebra, ready, replay bar shown)",
+     "ok": true,
+     "detail": [
+      "zebra-botswana-Z3866",
+      "ready",
+      false
+     ]
+    }
+   ]
+  },
+  "N negative control: main page, RC files on the site": {
+   "tree": "neg",
+   "desc": "new context, main animals.html while the host files exist",
+   "primed": null,
+   "state": {
+    "host": "absent",
+    "why": null,
+    "on": false,
+    "tiles": 0,
+    "rails": 0,
+    "reads": 0,
+    "lives": 0,
+    "panelIn": "an-stage",
+    "corIn": "an-stage",
+    "docIn": "",
+    "jump": "#an-panel",
+    "hidden": 0,
+    "globe": "ok",
+    "bootstrap": false,
+    "stageMargin": "28px"
+   },
+   "served": [
+    "/animals.html",
+    "/style.css?v=202612311300",
+    "/animals-globe.js?v=202612230100",
+    "/animals-journey.js?v=202612220100",
+    "/animals.js?v=202612250100",
+    "/animals-census.js?v=202612220100",
+    "/animals-corridor.js?v=202612240100",
+    "/animals-context.js?v=202612250100",
+    "/animals-assessment.js?v=202612310100"
+   ],
+   "checks": [
+    {
+     "name": "released page and no host file requested",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "absent",
+       "why": null,
+       "on": false,
+       "tiles": 0,
+       "rails": 0,
+       "reads": 0,
+       "lives": 0,
+       "panelIn": "an-stage",
+       "corIn": "an-stage",
+       "docIn": "",
+       "jump": "#an-panel",
+       "hidden": 0,
+       "globe": "ok",
+       "bootstrap": false,
+       "stageMargin": "28px"
+      },
+      "host": []
+     }
+    },
+    {
+     "name": "so the bootstrap is what delivers the host",
+     "ok": true,
+     "detail": null
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "absent",
+      "why": null,
+      "on": false,
+      "tiles": 0,
+      "rails": 0,
+      "reads": 0,
+      "lives": 0,
+      "panelIn": "an-stage",
+      "corIn": "an-stage",
+      "docIn": "",
+      "jump": "#an-panel",
+      "hidden": 0,
+      "globe": "ok",
+      "bootstrap": false,
+      "stageMargin": "28px"
+     }
+    },
+    {
+     "name": "a journey switches on and replays (zebra, ready, replay bar shown)",
+     "ok": true,
+     "detail": [
+      "zebra-botswana-Z3866",
+      "ready",
+      false
+     ]
+    }
+   ]
+  },
+  "R main page after the RC host was cached (rollback shape)": {
+   "tree": "main",
+   "desc": "RC primed (host cached), site switched to main, new page URL",
+   "primed": {
+    "tree": "rc",
+    "url": "http://127.0.0.1:8899/animals.html",
+    "served": [
+     "/animals.html",
+     "/style.css?v=202612311300",
+     "/animals-globe.js?v=202612230100",
+     "/animals-journey.js?v=202612220100",
+     "/animals.js?v=202612250100",
+     "/animals-census.js?v=202612220100",
+     "/animals-corridor.js?v=202612240100",
+     "/animals-context.js?v=202612250100",
+     "/animals-assessment.js?v=202612310100",
+     "/animals-viewer.css?v=202612201500",
+     "/animals-viewer.js?v=202612201500"
+    ]
+   },
+   "state": {
+    "host": "absent",
+    "why": null,
+    "on": false,
+    "tiles": 0,
+    "rails": 0,
+    "reads": 0,
+    "lives": 0,
+    "panelIn": "an-stage",
+    "corIn": "an-stage",
+    "docIn": "",
+    "jump": "#an-panel",
+    "hidden": 0,
+    "globe": "ok",
+    "bootstrap": false,
+    "stageMargin": "28px"
+   },
+   "served": [
+    "/animals.html?from=rollback"
+   ],
+   "checks": [
+    {
+     "name": "released page; cached host files are never used without the bootstrap",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "absent",
+       "why": null,
+       "on": false,
+       "tiles": 0,
+       "rails": 0,
+       "reads": 0,
+       "lives": 0,
+       "panelIn": "an-stage",
+       "corIn": "an-stage",
+       "docIn": "",
+       "jump": "#an-panel",
+       "hidden": 0,
+       "globe": "ok",
+       "bootstrap": false,
+       "stageMargin": "28px"
+      },
+      "sv": [
+       "/animals.html?from=rollback"
+      ]
+     }
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "absent",
+      "why": null,
+      "on": false,
+      "tiles": 0,
+      "rails": 0,
+      "reads": 0,
+      "lives": 0,
+      "panelIn": "an-stage",
+      "corIn": "an-stage",
+      "docIn": "",
+      "jump": "#an-panel",
+      "hidden": 0,
+      "globe": "ok",
+      "bootstrap": false,
+      "stageMargin": "28px"
+     }
+    },
+    {
+     "name": "a journey switches on and replays (zebra, ready, replay bar shown)",
+     "ok": true,
+     "detail": [
+      "zebra-botswana-Z3866",
+      "ready",
+      false
+     ]
+    }
+   ]
+  },
+  "I host files missing, 1440": {
+   "tree": "nohost",
+   "desc": "RC page, both host files 404",
+   "primed": null,
+   "state": {
+    "host": "absent",
+    "why": null,
+    "on": false,
+    "tiles": 0,
+    "rails": 0,
+    "reads": 0,
+    "lives": 0,
+    "panelIn": "an-stage",
+    "corIn": "an-stage",
+    "docIn": "",
+    "jump": "#an-panel",
+    "hidden": 0,
+    "globe": "ok",
+    "bootstrap": true,
+    "stageMargin": "28px"
+   },
+   "served": [
+    "/animals.html",
+    "/style.css?v=202612311300",
+    "/animals-globe.js?v=202612230100",
+    "/animals-journey.js?v=202612220100",
+    "/animals.js?v=202612250100",
+    "/animals-census.js?v=202612220100",
+    "/animals-corridor.js?v=202612240100",
+    "/animals-context.js?v=202612250100",
+    "/animals-assessment.js?v=202612310100",
+    "/animals-viewer.css?v=202612201500"
+   ],
+   "checks": [
+    {
+     "name": "expected fallback: released page; the script is never requested (it waits for the style sheet)",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "absent",
+       "why": null,
+       "on": false,
+       "tiles": 0,
+       "rails": 0,
+       "reads": 0,
+       "lives": 0,
+       "panelIn": "an-stage",
+       "corIn": "an-stage",
+       "docIn": "",
+       "jump": "#an-panel",
+       "hidden": 0,
+       "globe": "ok",
+       "bootstrap": true,
+       "stageMargin": "28px"
+      },
+      "sv": [
+       "/animals-viewer.css?v=202612201500"
+      ]
+     }
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "absent",
+      "why": null,
+      "on": false,
+      "tiles": 0,
+      "rails": 0,
+      "reads": 0,
+      "lives": 0,
+      "panelIn": "an-stage",
+      "corIn": "an-stage",
+      "docIn": "",
+      "jump": "#an-panel",
+      "hidden": 0,
+      "globe": "ok",
+      "bootstrap": true,
+      "stageMargin": "28px"
+     }
+    },
+    {
+     "name": "a journey switches on and replays (zebra, ready, replay bar shown)",
+     "ok": true,
+     "detail": [
+      "zebra-botswana-Z3866",
+      "ready",
+      false
+     ]
+    }
+   ]
+  },
+  "I host files missing, 390": {
+   "tree": "nohost",
+   "desc": "RC page, both host files 404",
+   "primed": null,
+   "state": {
+    "host": "absent",
+    "why": null,
+    "on": false,
+    "tiles": 0,
+    "rails": 0,
+    "reads": 0,
+    "lives": 0,
+    "panelIn": "an-stage",
+    "corIn": "an-stage",
+    "docIn": "",
+    "jump": "#an-panel",
+    "hidden": 0,
+    "globe": "ok",
+    "bootstrap": true,
+    "stageMargin": "28px"
+   },
+   "served": [
+    "/animals.html",
+    "/style.css?v=202612311300",
+    "/animals-globe.js?v=202612230100",
+    "/animals-journey.js?v=202612220100",
+    "/animals.js?v=202612250100",
+    "/animals-census.js?v=202612220100",
+    "/animals-corridor.js?v=202612240100",
+    "/animals-context.js?v=202612250100",
+    "/animals-assessment.js?v=202612310100",
+    "/animals-viewer.css?v=202612201500"
+   ],
+   "checks": [
+    {
+     "name": "expected fallback: released page; the script is never requested (it waits for the style sheet)",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "absent",
+       "why": null,
+       "on": false,
+       "tiles": 0,
+       "rails": 0,
+       "reads": 0,
+       "lives": 0,
+       "panelIn": "an-stage",
+       "corIn": "an-stage",
+       "docIn": "",
+       "jump": "#an-panel",
+       "hidden": 0,
+       "globe": "ok",
+       "bootstrap": true,
+       "stageMargin": "28px"
+      },
+      "sv": [
+       "/animals-viewer.css?v=202612201500"
+      ]
+     }
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "absent",
+      "why": null,
+      "on": false,
+      "tiles": 0,
+      "rails": 0,
+      "reads": 0,
+      "lives": 0,
+      "panelIn": "an-stage",
+      "corIn": "an-stage",
+      "docIn": "",
+      "jump": "#an-panel",
+      "hidden": 0,
+      "globe": "ok",
+      "bootstrap": true,
+      "stageMargin": "28px"
+     }
+    },
+    {
+     "name": "a journey switches on and replays (zebra, ready, replay bar shown)",
+     "ok": true,
+     "detail": [
+      "zebra-botswana-Z3866",
+      "ready",
+      false
+     ]
+    }
+   ]
+  },
+  "J host script bytes differ (SRI)": {
+   "tree": "badjs",
+   "desc": "RC page, script bytes altered",
+   "primed": null,
+   "state": {
+    "host": "absent",
+    "why": null,
+    "on": false,
+    "tiles": 0,
+    "rails": 0,
+    "reads": 0,
+    "lives": 0,
+    "panelIn": "an-stage",
+    "corIn": "an-stage",
+    "docIn": "",
+    "jump": "#an-panel",
+    "hidden": 0,
+    "globe": "ok",
+    "bootstrap": true,
+    "stageMargin": "28px"
+   },
+   "served": [
+    "/animals.html",
+    "/style.css?v=202612311300",
+    "/animals-globe.js?v=202612230100",
+    "/animals-journey.js?v=202612220100",
+    "/animals.js?v=202612250100",
+    "/animals-census.js?v=202612220100",
+    "/animals-corridor.js?v=202612240100",
+    "/animals-context.js?v=202612250100",
+    "/animals-assessment.js?v=202612310100",
+    "/animals-viewer.css?v=202612201500",
+    "/animals-viewer.js?v=202612201500"
+   ],
+   "checks": [
+    {
+     "name": "expected fallback: script requested and refused by SRI; released page; style sheet inert",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "absent",
+       "why": null,
+       "on": false,
+       "tiles": 0,
+       "rails": 0,
+       "reads": 0,
+       "lives": 0,
+       "panelIn": "an-stage",
+       "corIn": "an-stage",
+       "docIn": "",
+       "jump": "#an-panel",
+       "hidden": 0,
+       "globe": "ok",
+       "bootstrap": true,
+       "stageMargin": "28px"
+      }
+     }
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "absent",
+      "why": null,
+      "on": false,
+      "tiles": 0,
+      "rails": 0,
+      "reads": 0,
+      "lives": 0,
+      "panelIn": "an-stage",
+      "corIn": "an-stage",
+      "docIn": "",
+      "jump": "#an-panel",
+      "hidden": 0,
+      "globe": "ok",
+      "bootstrap": true,
+      "stageMargin": "28px"
+     }
+    },
+    {
+     "name": "a journey switches on and replays (zebra, ready, replay bar shown)",
+     "ok": true,
+     "detail": [
+      "zebra-botswana-Z3866",
+      "ready",
+      false
+     ]
+    }
+   ]
+  },
+  "K host style sheet bytes differ (SRI)": {
+   "tree": "badcss",
+   "desc": "RC page, style sheet bytes altered",
+   "primed": null,
+   "state": {
+    "host": "absent",
+    "why": null,
+    "on": false,
+    "tiles": 0,
+    "rails": 0,
+    "reads": 0,
+    "lives": 0,
+    "panelIn": "an-stage",
+    "corIn": "an-stage",
+    "docIn": "",
+    "jump": "#an-panel",
+    "hidden": 0,
+    "globe": "ok",
+    "bootstrap": true,
+    "stageMargin": "28px"
+   },
+   "served": [
+    "/animals.html",
+    "/style.css?v=202612311300",
+    "/animals-globe.js?v=202612230100",
+    "/animals-journey.js?v=202612220100",
+    "/animals.js?v=202612250100",
+    "/animals-census.js?v=202612220100",
+    "/animals-corridor.js?v=202612240100",
+    "/animals-context.js?v=202612250100",
+    "/animals-assessment.js?v=202612310100",
+    "/animals-viewer.css?v=202612201500"
+   ],
+   "checks": [
+    {
+     "name": "expected fallback: style sheet refused; the script is never requested; released page",
+     "ok": true,
+     "detail": {
+      "st": {
+       "host": "absent",
+       "why": null,
+       "on": false,
+       "tiles": 0,
+       "rails": 0,
+       "reads": 0,
+       "lives": 0,
+       "panelIn": "an-stage",
+       "corIn": "an-stage",
+       "docIn": "",
+       "jump": "#an-panel",
+       "hidden": 0,
+       "globe": "ok",
+       "bootstrap": true,
+       "stageMargin": "28px"
+      },
+      "sv": [
+       "/animals-viewer.css?v=202612201500"
+      ]
+     }
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "absent",
+      "why": null,
+      "on": false,
+      "tiles": 0,
+      "rails": 0,
+      "reads": 0,
+      "lives": 0,
+      "panelIn": "an-stage",
+      "corIn": "an-stage",
+      "docIn": "",
+      "jump": "#an-panel",
+      "hidden": 0,
+      "globe": "ok",
+      "bootstrap": true,
+      "stageMargin": "28px"
+     }
+    },
+    {
+     "name": "a journey switches on and replays (zebra, ready, replay bar shown)",
+     "ok": true,
+     "detail": [
+      "zebra-botswana-Z3866",
+      "ready",
+      false
+     ]
+    }
+   ]
+  },
+  "L style sheet served, script missing": {
+   "tree": "nojs",
+   "desc": "RC page, script 404",
+   "primed": null,
+   "state": {
+    "host": "absent",
+    "why": null,
+    "on": false,
+    "tiles": 0,
+    "rails": 0,
+    "reads": 0,
+    "lives": 0,
+    "panelIn": "an-stage",
+    "corIn": "an-stage",
+    "docIn": "",
+    "jump": "#an-panel",
+    "hidden": 0,
+    "globe": "ok",
+    "bootstrap": true,
+    "stageMargin": "28px"
+   },
+   "served": [
+    "/animals.html",
+    "/style.css?v=202612311300",
+    "/animals-globe.js?v=202612230100",
+    "/animals-journey.js?v=202612220100",
+    "/animals.js?v=202612250100",
+    "/animals-census.js?v=202612220100",
+    "/animals-corridor.js?v=202612240100",
+    "/animals-context.js?v=202612250100",
+    "/animals-assessment.js?v=202612310100",
+    "/animals-viewer.css?v=202612201500",
+    "/animals-viewer.js?v=202612201500"
+   ],
+   "checks": [
+    {
+     "name": "expected fallback: the style sheet alone changes nothing (stage margin as released, no class)",
+     "ok": true,
+     "detail": {
+      "host": "absent",
+      "why": null,
+      "on": false,
+      "tiles": 0,
+      "rails": 0,
+      "reads": 0,
+      "lives": 0,
+      "panelIn": "an-stage",
+      "corIn": "an-stage",
+      "docIn": "",
+      "jump": "#an-panel",
+      "hidden": 0,
+      "globe": "ok",
+      "bootstrap": true,
+      "stageMargin": "28px"
+     }
+    },
+    {
+     "name": "coherent: exactly the host-on page or exactly the released page (never mixed)",
+     "ok": true,
+     "detail": {
+      "host": "absent",
+      "why": null,
+      "on": false,
+      "tiles": 0,
+      "rails": 0,
+      "reads": 0,
+      "lives": 0,
+      "panelIn": "an-stage",
+      "corIn": "an-stage",
+      "docIn": "",
+      "jump": "#an-panel",
+      "hidden": 0,
+      "globe": "ok",
+      "bootstrap": true,
+      "stageMargin": "28px"
+     }
+    },
+    {
+     "name": "a journey switches on and replays (zebra, ready, replay bar shown)",
+     "ok": true,
+     "detail": [
+      "zebra-botswana-Z3866",
+      "ready",
+      false
+     ]
+    }
+   ]
+  }
+ },
+ "summary": {
+  "pass": 63,
+  "fail": 0
+ }
+}

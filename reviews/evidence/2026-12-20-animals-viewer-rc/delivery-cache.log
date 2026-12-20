@@ -1,0 +1,65 @@
+PASS  [A fresh RC, 1440] the RC page with its bootstrap
+PASS  [A fresh RC, 1440] host on and fetched at the page's keys (?v=202612201500)
+PASS  [A fresh RC, 1440] globe running
+PASS  [A fresh RC, 1440] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [A fresh RC, 1440] a journey switches on and replays (zebra, ready, replay bar shown)
+PASS  [A fresh RC, 1024] the RC page with its bootstrap
+PASS  [A fresh RC, 1024] host on and fetched at the page's keys (?v=202612201500)
+PASS  [A fresh RC, 1024] globe running
+PASS  [A fresh RC, 1024] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [A fresh RC, 1024] a journey switches on and replays (zebra, ready, replay bar shown)
+PASS  [A fresh RC, 390] the RC page with its bootstrap
+PASS  [A fresh RC, 390] host on and fetched at the page's keys (?v=202612201500)
+PASS  [A fresh RC, 390] globe running
+PASS  [A fresh RC, 390] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [A fresh RC, 390] a journey switches on and replays (zebra, ready, replay bar shown)
+PASS  [A4 fresh RC, 1440, no WebGL] host on and fetched at the page's keys (?v=202612201500)
+PASS  [A4 fresh RC, 1440, no WebGL] no WebGL: released globe failure state under the host
+PASS  [A4 fresh RC, 1440, no WebGL] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [A4 fresh RC, 1440, no WebGL] tiles still choose: the zebra tile is pressed and the journeys panel shown
+PASS  [B old cache (main), reload, RC] the page itself was revalidated (animals.html served)
+PASS  [B old cache (main), reload, RC] host on and fetched at the page's keys (?v=202612201500)
+PASS  [B old cache (main), reload, RC] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [B old cache (main), reload, RC] a journey switches on and replays (zebra, ready, replay bar shown)
+PASS  [C old cache (main), new page URL, RC] host on and fetched at the page's keys (?v=202612201500)
+PASS  [C old cache (main), new page URL, RC] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [C old cache (main), new page URL, RC] a journey switches on and replays (zebra, ready, replay bar shown)
+PASS  [C2 old cache (main), new page URL, RC, 390] host on and fetched at the page's keys (?v=202612201500)
+PASS  [C2 old cache (main), new page URL, RC, 390] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [C2 old cache (main), new page URL, RC, 390] a journey switches on and replays (zebra, ready, replay bar shown)
+PASS  [D fresh ?design=full, 1440] released page and no host file requested
+PASS  [D fresh ?design=full, 1440] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [D fresh ?design=full, 1440] a journey switches on and replays (zebra, ready, replay bar shown)
+PASS  [E ?design=full, main cached] released page and no host file requested
+PASS  [E ?design=full, main cached] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [E ?design=full, main cached] a journey switches on and replays (zebra, ready, replay bar shown)
+PASS  [E2 ?design=full, RC host cached] released page; no host code runs although its files are cached
+PASS  [E2 ?design=full, RC host cached] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [E2 ?design=full, RC host cached] a journey switches on and replays (zebra, ready, replay bar shown)
+PASS  [F main page still cached, same URL, RC on the site] nothing re-fetched; the cached main page runs whole: no bootstrap, released page
+PASS  [F main page still cached, same URL, RC on the site] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [F main page still cached, same URL, RC on the site] a journey switches on and replays (zebra, ready, replay bar shown)
+PASS  [N negative control: main page, RC files on the site] released page and no host file requested
+PASS  [N negative control: main page, RC files on the site] so the bootstrap is what delivers the host
+PASS  [N negative control: main page, RC files on the site] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [N negative control: main page, RC files on the site] a journey switches on and replays (zebra, ready, replay bar shown)
+PASS  [R main page after the RC host was cached (rollback shape)] released page; cached host files are never used without the bootstrap
+PASS  [R main page after the RC host was cached (rollback shape)] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [R main page after the RC host was cached (rollback shape)] a journey switches on and replays (zebra, ready, replay bar shown)
+PASS  [I host files missing, 1440] expected fallback: released page; the script is never requested (it waits for the style sheet)
+PASS  [I host files missing, 1440] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [I host files missing, 1440] a journey switches on and replays (zebra, ready, replay bar shown)
+PASS  [I host files missing, 390] expected fallback: released page; the script is never requested (it waits for the style sheet)
+PASS  [I host files missing, 390] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [I host files missing, 390] a journey switches on and replays (zebra, ready, replay bar shown)
+PASS  [J host script bytes differ (SRI)] expected fallback: script requested and refused by SRI; released page; style sheet inert
+PASS  [J host script bytes differ (SRI)] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [J host script bytes differ (SRI)] a journey switches on and replays (zebra, ready, replay bar shown)
+PASS  [K host style sheet bytes differ (SRI)] expected fallback: style sheet refused; the script is never requested; released page
+PASS  [K host style sheet bytes differ (SRI)] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [K host style sheet bytes differ (SRI)] a journey switches on and replays (zebra, ready, replay bar shown)
+PASS  [L style sheet served, script missing] expected fallback: the style sheet alone changes nothing (stage margin as released, no class)
+PASS  [L style sheet served, script missing] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [L style sheet served, script missing] a journey switches on and replays (zebra, ready, replay bar shown)
+
+63 passed, 0 failed

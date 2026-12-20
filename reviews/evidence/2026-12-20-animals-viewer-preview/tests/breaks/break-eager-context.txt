@@ -1,0 +1,6 @@
+FAIL  A11 IO: no context request until the zebra context block is in view; one after  {"n0":1,"n1":1}
+PASS  A11 no IO: context requested at startup, as released
+
+1 passed, 1 failed (BREAK=eager-context, must fail A11)
+failed sections: A11
+exit 1

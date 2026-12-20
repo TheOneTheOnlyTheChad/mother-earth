@@ -1,0 +1,306 @@
+[
+ {
+  "case": "zebra switch focused, empty fragment",
+  "expect": "skip",
+  "got": "skip",
+  "pass": true,
+  "host": {
+   "state": "skipped",
+   "why": "late: visitor state present",
+   "tiles": 0
+  },
+  "before": {
+   "journey": [
+    null,
+    "off"
+   ],
+   "corridor": [
+    false,
+    "off"
+   ],
+   "censusOpen": -1,
+   "focus": "tgl-zebra-botswana-Z3866",
+   "focusVisible": true
+  },
+  "after": {
+   "journey": [
+    null,
+    "off"
+   ],
+   "corridor": [
+    false,
+    "off"
+   ],
+   "censusOpen": -1,
+   "focus": "tgl-zebra-botswana-Z3866",
+   "focusVisible": true
+  },
+  "moduleStateAndFocusUnchanged": true
+ },
+ {
+  "case": "shark switch focused, #journey=zebra",
+  "expect": "skip",
+  "got": "skip",
+  "pass": true,
+  "host": {
+   "state": "skipped",
+   "why": "late: visitor state present",
+   "tiles": 0
+  },
+  "before": {
+   "journey": [
+    null,
+    "off"
+   ],
+   "corridor": [
+    false,
+    "off"
+   ],
+   "censusOpen": -1,
+   "focus": "tgl-white-shark-sa-118845",
+   "focusVisible": true
+  },
+  "after": {
+   "journey": [
+    null,
+    "off"
+   ],
+   "corridor": [
+    false,
+    "off"
+   ],
+   "censusOpen": -1,
+   "focus": "tgl-white-shark-sa-118845",
+   "focusVisible": true
+  },
+  "moduleStateAndFocusUnchanged": true
+ },
+ {
+  "case": "matching deep link: #journey=zebra, zebra switch focused by released reveal",
+  "expect": "start",
+  "got": "start",
+  "pass": true,
+  "host": {
+   "state": "on",
+   "why": "",
+   "tiles": 6
+  },
+  "before": {
+   "journey": [
+    null,
+    "off"
+   ],
+   "corridor": [
+    false,
+    "off"
+   ],
+   "censusOpen": -1,
+   "focus": "tgl-zebra-botswana-Z3866",
+   "focusVisible": true
+  },
+  "after": {
+   "journey": [
+    null,
+    "off"
+   ],
+   "corridor": [
+    false,
+    "off"
+   ],
+   "censusOpen": -1,
+   "focus": "tgl-zebra-botswana-Z3866",
+   "focusVisible": true
+  },
+  "moduleStateAndFocusUnchanged": true
+ },
+ {
+  "case": "#journey=zebra, focus moved to a card link",
+  "expect": "skip",
+  "got": "skip",
+  "pass": true,
+  "host": {
+   "state": "skipped",
+   "why": "late: visitor state present",
+   "tiles": 0
+  },
+  "before": {
+   "journey": [
+    null,
+    "off"
+   ],
+   "corridor": [
+    false,
+    "off"
+   ],
+   "censusOpen": -1,
+   "focus": "an-go",
+   "focusVisible": true
+  },
+  "after": {
+   "journey": [
+    null,
+    "off"
+   ],
+   "corridor": [
+    false,
+    "off"
+   ],
+   "censusOpen": -1,
+   "focus": "an-go",
+   "focusVisible": true
+  },
+  "moduleStateAndFocusUnchanged": true
+ },
+ {
+  "case": "zebra switched on (no fragment)",
+  "expect": "skip",
+  "got": "skip",
+  "pass": true,
+  "host": {
+   "state": "skipped",
+   "why": "late: visitor state present",
+   "tiles": 0
+  },
+  "before": {
+   "journey": [
+    "zebra-botswana-Z3866",
+    "ready"
+   ],
+   "corridor": [
+    false,
+    "off"
+   ],
+   "censusOpen": -1,
+   "focus": "BODY",
+   "focusVisible": null
+  },
+  "after": {
+   "journey": [
+    "zebra-botswana-Z3866",
+    "ready"
+   ],
+   "corridor": [
+    false,
+    "off"
+   ],
+   "censusOpen": -1,
+   "focus": "BODY",
+   "focusVisible": null
+  },
+  "moduleStateAndFocusUnchanged": true
+ },
+ {
+  "case": "corridor switched on",
+  "expect": "skip",
+  "got": "skip",
+  "pass": true,
+  "host": {
+   "state": "skipped",
+   "why": "late: visitor state present",
+   "tiles": 0
+  },
+  "before": {
+   "journey": [
+    null,
+    "off"
+   ],
+   "corridor": [
+    true,
+    "shown"
+   ],
+   "censusOpen": -1,
+   "focus": "BODY",
+   "focusVisible": null
+  },
+  "after": {
+   "journey": [
+    null,
+    "off"
+   ],
+   "corridor": [
+    true,
+    "shown"
+   ],
+   "censusOpen": -1,
+   "focus": "BODY",
+   "focusVisible": null
+  },
+  "moduleStateAndFocusUnchanged": true
+ },
+ {
+  "case": "census detail open",
+  "expect": "skip",
+  "got": "skip",
+  "pass": true,
+  "host": {
+   "state": "skipped",
+   "why": "late: visitor state present",
+   "tiles": 0
+  },
+  "before": {
+   "journey": [
+    null,
+    "off"
+   ],
+   "corridor": [
+    false,
+    "off"
+   ],
+   "censusOpen": 1,
+   "focus": "BODY",
+   "focusVisible": null
+  },
+  "after": {
+   "journey": [
+    null,
+    "off"
+   ],
+   "corridor": [
+    false,
+    "off"
+   ],
+   "censusOpen": 1,
+   "focus": "BODY",
+   "focusVisible": null
+  },
+  "moduleStateAndFocusUnchanged": true
+ },
+ {
+  "case": "nothing touched, no fragment",
+  "expect": "start",
+  "got": "start",
+  "pass": true,
+  "host": {
+   "state": "on",
+   "why": "",
+   "tiles": 6
+  },
+  "before": {
+   "journey": [
+    null,
+    "off"
+   ],
+   "corridor": [
+    false,
+    "off"
+   ],
+   "censusOpen": -1,
+   "focus": "BODY",
+   "focusVisible": null
+  },
+  "after": {
+   "journey": [
+    null,
+    "off"
+   ],
+   "corridor": [
+    false,
+    "off"
+   ],
+   "censusOpen": -1,
+   "focus": "BODY",
+   "focusVisible": null
+  },
+  "moduleStateAndFocusUnchanged": true
+ }
+]

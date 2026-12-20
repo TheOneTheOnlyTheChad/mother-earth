@@ -1,0 +1,12 @@
+FAIL  A13 1440x900 overview: complete both ways (15/10), exact reverse, header links, all visible with a focus indicator, BODY never a stop  {"complete":true,"forward":15,"backward":10,"exact":false,"header":false,"invisible":[],"noRing":[],"body":0}
+FAIL  A13 1440x900 zebra: complete both ways (27/22), exact reverse, header links, all visible with a focus indicator, BODY never a stop  {"complete":true,"forward":27,"backward":22,"exact":false,"header":false,"invisible":[],"noRing":[],"body":0}
+FAIL  A13 1024x768 overview: complete both ways (15/10), exact reverse, header links, all visible with a focus indicator, BODY never a stop  {"complete":true,"forward":15,"backward":10,"exact":false,"header":false,"invisible":[],"noRing":[],"body":0}
+FAIL  A13 1024x768 zebra: complete both ways (27/22), exact reverse, header links, all visible with a focus indicator, BODY never a stop  {"complete":true,"forward":27,"backward":22,"exact":false,"header":false,"invisible":[],"noRing":[],"body":0}
+FAIL  A13 768x1024 overview: complete both ways (16/11), exact reverse, header links, all visible with a focus indicator, BODY never a stop  {"complete":true,"forward":16,"backward":11,"exact":false,"header":false,"invisible":[],"noRing":[],"body":0}
+FAIL  A13 768x1024 zebra: complete both ways (28/23), exact reverse, header links, all visible with a focus indicator, BODY never a stop  {"complete":true,"forward":28,"backward":23,"exact":false,"header":false,"invisible":[],"noRing":[],"body":0}
+FAIL  A13 390x844 overview: complete both ways (16/11), exact reverse, header links, all visible with a focus indicator, BODY never a stop  {"complete":true,"forward":16,"backward":11,"exact":false,"header":false,"invisible":[],"noRing":[],"body":0}
+FAIL  A13 390x844 zebra: complete both ways (28/23), exact reverse, header links, all visible with a focus indicator, BODY never a stop  {"complete":true,"forward":28,"backward":23,"exact":false,"header":false,"invisible":[],"noRing":[],"body":0}
+
+0 passed, 8 failed (BREAK=truncate-reverse, must fail A13)
+failed sections: A13
+exit 1

@@ -1,0 +1,12 @@
+PASS  A9 journey-list checksum: integrity line with Retry above the tiles, visible with counts chosen
+FAIL  A9 journey file fails: tile "not shown" (failure style); after Retry "replay"  {"t1":{"name":"White shark, tag 118845 (2012–2013)","meta":"Observed · not shown","st":"active"},"t2":{"name":"White shark, tag 118845 (2012–2013)","meta":"Observed · replay","st":"active"},"retry":true}
+FAIL  A9 corridor record fails: tile "unavailable" (failure style)  {"name":"Mule deer, East Walker herd, California: migration corridor","meta":"Published corridor or range · unavailable","st":""}
+FAIL  A9 census list fails: tile "Population counts · Census counts · not shown"; Retry visible  {"t":{"name":"Population counts","meta":"Census counts · not shown","st":"active"},"r":true}
+PASS  A9 delayed census: "Population counts · checking" (busy), then the verified title · ready
+PASS  A9 assessment file fails: the released failure text, as ?design=full
+PASS  A9 no WebGL: released 3-D message; switch disabled; tiles still open readings
+PASS  A9 backdrop picture fails: the released backdrop line, as ?design=full
+
+5 passed, 3 failed (BREAK=substring-style, must fail A9)
+failed sections: A9
+exit 1

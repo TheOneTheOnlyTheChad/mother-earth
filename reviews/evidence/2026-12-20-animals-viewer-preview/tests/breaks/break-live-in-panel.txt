@@ -1,0 +1,5 @@
+FAIL  A10 live regions outside host-hidden nodes in every state; switch announcement produced with counts chosen  {"res":[false,false,false,false],"said":"Plains zebra shown. Replay is at the first recorded fix."}
+
+0 passed, 1 failed (BREAK=live-in-panel, must fail A10)
+failed sections: A10
+exit 1

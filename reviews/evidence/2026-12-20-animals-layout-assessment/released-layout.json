@@ -1,0 +1,2793 @@
+{
+ "released": {
+  "360x780": {
+   "header": {
+    "top": 0,
+    "h": 94,
+    "left": 0,
+    "w": 360
+   },
+   "top": {
+    "top": 118,
+    "h": 153,
+    "left": 12,
+    "w": 336
+   },
+   "stage": {
+    "top": 283,
+    "h": 2913,
+    "left": 12,
+    "w": 336
+   },
+   "globe": {
+    "top": 283,
+    "h": 390,
+    "left": 12,
+    "w": 336
+   },
+   "backdrop": {
+    "top": 679,
+    "h": 62,
+    "left": 12,
+    "w": 336
+   },
+   "status": null,
+   "toswitches": {
+    "top": 747,
+    "h": 45,
+    "left": 12,
+    "w": 336
+   },
+   "replay": null,
+   "panel": {
+    "top": 810,
+    "h": 1162,
+    "left": 12,
+    "w": 336
+   },
+   "sw1": {
+    "top": 985,
+    "h": 44,
+    "left": 25,
+    "w": 310
+   },
+   "sw4": {
+    "top": 1736,
+    "h": 44,
+    "left": 25,
+    "w": 310
+   },
+   "cor": {
+    "top": 1990,
+    "h": 1206,
+    "left": 12,
+    "w": 336
+   },
+   "corTgl": {
+    "top": 2158,
+    "h": 61,
+    "left": 25,
+    "w": 310
+   },
+   "corLegend": null,
+   "census": "ready",
+   "cenGrid": {
+    "top": 4492,
+    "h": 6239,
+    "left": 12,
+    "w": 336
+   },
+   "penguinAssess": {
+    "top": 11280,
+    "h": 640,
+    "left": 12,
+    "w": 336
+   },
+   "doc": {
+    "top": 11947,
+    "h": 16748,
+    "left": 12,
+    "w": 336
+   },
+   "zebra": {
+    "top": 12933,
+    "h": 3128,
+    "left": 12,
+    "w": 336
+   },
+   "shark": {
+    "top": 16115,
+    "h": 4267,
+    "left": 12,
+    "w": 336
+   },
+   "fkw": {
+    "top": 20399,
+    "h": 4097,
+    "left": 12,
+    "w": 336
+   },
+   "alb": {
+    "top": 24550,
+    "h": 3733,
+    "left": 12,
+    "w": 336
+   },
+   "replayTime": {
+    "top": 28323,
+    "h": 40,
+    "left": 12,
+    "w": 336
+   },
+   "page": 28792,
+   "scrollY": 0,
+   "globeState": {
+    "globe": "ok",
+    "why": "",
+    "technical": "",
+    "backdrop": "imagery",
+    "imgErr": "",
+    "coast": "idle",
+    "coastErr": "",
+    "coastSegs": 0,
+    "coastInScene": false,
+    "note": "Backdrop: NASA satellite imagery for 18 Dec 2026 (NASA GIBS, VIIRS NOAA-21), not the journey dates. Dark areas: low sunlight or no imagery; the cause of gaps is not established.",
+    "noteHidden": false,
+    "autoRotate": false,
+    "size": [
+     334,
+     388
+    ]
+   },
+   "journey": {
+    "choice": null,
+    "status": "off"
+   },
+   "headerSticky": "static",
+   "vh": 780
+  },
+  "390x844": {
+   "header": {
+    "top": 0,
+    "h": 94,
+    "left": 0,
+    "w": 390
+   },
+   "top": {
+    "top": 118,
+    "h": 153,
+    "left": 12,
+    "w": 366
+   },
+   "stage": {
+    "top": 283,
+    "h": 2821,
+    "left": 12,
+    "w": 366
+   },
+   "globe": {
+    "top": 283,
+    "h": 420,
+    "left": 12,
+    "w": 366
+   },
+   "backdrop": {
+    "top": 709,
+    "h": 62,
+    "left": 12,
+    "w": 366
+   },
+   "status": null,
+   "toswitches": {
+    "top": 777,
+    "h": 45,
+    "left": 12,
+    "w": 366
+   },
+   "replay": null,
+   "panel": {
+    "top": 840,
+    "h": 1092,
+    "left": 12,
+    "w": 366
+   },
+   "sw1": {
+    "top": 997,
+    "h": 44,
+    "left": 25,
+    "w": 340
+   },
+   "sw4": {
+    "top": 1713,
+    "h": 44,
+    "left": 25,
+    "w": 340
+   },
+   "cor": {
+    "top": 1950,
+    "h": 1154,
+    "left": 12,
+    "w": 366
+   },
+   "corTgl": {
+    "top": 2118,
+    "h": 61,
+    "left": 25,
+    "w": 340
+   },
+   "corLegend": null,
+   "census": "ready",
+   "cenGrid": {
+    "top": 4317,
+    "h": 6280,
+    "left": 12,
+    "w": 366
+   },
+   "penguinAssess": {
+    "top": 11110,
+    "h": 613,
+    "left": 12,
+    "w": 366
+   },
+   "doc": {
+    "top": 11752,
+    "h": 15505,
+    "left": 12,
+    "w": 366
+   },
+   "zebra": {
+    "top": 12658,
+    "h": 2932,
+    "left": 12,
+    "w": 366
+   },
+   "shark": {
+    "top": 15644,
+    "h": 3963,
+    "left": 12,
+    "w": 366
+   },
+   "fkw": {
+    "top": 19625,
+    "h": 3788,
+    "left": 12,
+    "w": 366
+   },
+   "alb": {
+    "top": 23467,
+    "h": 3430,
+    "left": 12,
+    "w": 366
+   },
+   "replayTime": {
+    "top": 26937,
+    "h": 40,
+    "left": 12,
+    "w": 366
+   },
+   "page": 27352,
+   "scrollY": 0,
+   "globeState": {
+    "globe": "ok",
+    "why": "",
+    "technical": "",
+    "backdrop": "imagery",
+    "imgErr": "",
+    "coast": "idle",
+    "coastErr": "",
+    "coastSegs": 0,
+    "coastInScene": false,
+    "note": "Backdrop: NASA satellite imagery for 18 Dec 2026 (NASA GIBS, VIIRS NOAA-21), not the journey dates. Dark areas: low sunlight or no imagery; the cause of gaps is not established.",
+    "noteHidden": false,
+    "autoRotate": false,
+    "size": [
+     364,
+     418
+    ]
+   },
+   "journey": {
+    "choice": null,
+    "status": "off"
+   },
+   "headerSticky": "static",
+   "vh": 844
+  },
+  "600x844": {
+   "header": {
+    "top": 0,
+    "h": 94,
+    "left": 0,
+    "w": 600
+   },
+   "top": {
+    "top": 118,
+    "h": 100,
+    "left": 12,
+    "w": 576
+   },
+   "stage": {
+    "top": 230,
+    "h": 2303,
+    "left": 12,
+    "w": 576
+   },
+   "globe": {
+    "top": 230,
+    "h": 420,
+    "left": 12,
+    "w": 576
+   },
+   "backdrop": {
+    "top": 656,
+    "h": 46,
+    "left": 12,
+    "w": 576
+   },
+   "status": null,
+   "toswitches": {
+    "top": 708,
+    "h": 45,
+    "left": 12,
+    "w": 576
+   },
+   "replay": null,
+   "panel": {
+    "top": 772,
+    "h": 849,
+    "left": 12,
+    "w": 576
+   },
+   "sw1": {
+    "top": 910,
+    "h": 44,
+    "left": 25,
+    "w": 550
+   },
+   "sw4": {
+    "top": 1458,
+    "h": 44,
+    "left": 25,
+    "w": 550
+   },
+   "cor": {
+    "top": 1639,
+    "h": 894,
+    "left": 12,
+    "w": 576
+   },
+   "corTgl": {
+    "top": 1788,
+    "h": 44,
+    "left": 25,
+    "w": 550
+   },
+   "corLegend": null,
+   "census": "ready",
+   "cenGrid": {
+    "top": 3341,
+    "h": 2848,
+    "left": 12,
+    "w": 576
+   },
+   "penguinAssess": {
+    "top": 6511,
+    "h": 402,
+    "left": 12,
+    "w": 576
+   },
+   "doc": {
+    "top": 6941,
+    "h": 11360,
+    "left": 12,
+    "w": 576
+   },
+   "zebra": {
+    "top": 7557,
+    "h": 2234,
+    "left": 12,
+    "w": 576
+   },
+   "shark": {
+    "top": 9845,
+    "h": 2843,
+    "left": 12,
+    "w": 576
+   },
+   "fkw": {
+    "top": 12707,
+    "h": 2716,
+    "left": 12,
+    "w": 576
+   },
+   "alb": {
+    "top": 15477,
+    "h": 2544,
+    "left": 12,
+    "w": 576
+   },
+   "replayTime": {
+    "top": 18061,
+    "h": 40,
+    "left": 12,
+    "w": 576
+   },
+   "page": 18398,
+   "scrollY": 0,
+   "globeState": {
+    "globe": "ok",
+    "why": "",
+    "technical": "",
+    "backdrop": "imagery",
+    "imgErr": "",
+    "coast": "idle",
+    "coastErr": "",
+    "coastSegs": 0,
+    "coastInScene": false,
+    "note": "Backdrop: NASA satellite imagery for 18 Dec 2026 (NASA GIBS, VIIRS NOAA-21), not the journey dates. Dark areas: low sunlight or no imagery; the cause of gaps is not established.",
+    "noteHidden": false,
+    "autoRotate": false,
+    "size": [
+     574,
+     418
+    ]
+   },
+   "journey": {
+    "choice": null,
+    "status": "off"
+   },
+   "headerSticky": "static",
+   "vh": 844
+  },
+  "768x1024": {
+   "header": {
+    "top": 0,
+    "h": 56,
+    "left": 0,
+    "w": 768
+   },
+   "top": {
+    "top": 80,
+    "h": 100,
+    "left": 20,
+    "w": 728
+   },
+   "stage": {
+    "top": 192,
+    "h": 2196,
+    "left": 20,
+    "w": 728
+   },
+   "globe": {
+    "top": 192,
+    "h": 520,
+    "left": 20,
+    "w": 728
+   },
+   "backdrop": {
+    "top": 718,
+    "h": 31,
+    "left": 20,
+    "w": 728
+   },
+   "status": null,
+   "toswitches": {
+    "top": 755,
+    "h": 45,
+    "left": 20,
+    "w": 728
+   },
+   "replay": null,
+   "panel": {
+    "top": 818,
+    "h": 832,
+    "left": 20,
+    "w": 728
+   },
+   "sw1": {
+    "top": 957,
+    "h": 44,
+    "left": 33,
+    "w": 702
+   },
+   "sw4": {
+    "top": 1505,
+    "h": 44,
+    "left": 33,
+    "w": 702
+   },
+   "cor": {
+    "top": 1668,
+    "h": 721,
+    "left": 20,
+    "w": 728
+   },
+   "corTgl": {
+    "top": 1800,
+    "h": 44,
+    "left": 33,
+    "w": 702
+   },
+   "corLegend": null,
+   "census": "ready",
+   "cenGrid": {
+    "top": 3136,
+    "h": 2175,
+    "left": 20,
+    "w": 728
+   },
+   "penguinAssess": {
+    "top": 5598,
+    "h": 350,
+    "left": 20,
+    "w": 728
+   },
+   "doc": {
+    "top": 5976,
+    "h": 10149,
+    "left": 20,
+    "w": 728
+   },
+   "zebra": {
+    "top": 6513,
+    "h": 1912,
+    "left": 20,
+    "w": 728
+   },
+   "shark": {
+    "top": 8479,
+    "h": 2550,
+    "left": 20,
+    "w": 728
+   },
+   "fkw": {
+    "top": 11047,
+    "h": 2455,
+    "left": 20,
+    "w": 728
+   },
+   "alb": {
+    "top": 13556,
+    "h": 2341,
+    "left": 20,
+    "w": 728
+   },
+   "replayTime": {
+    "top": 15937,
+    "h": 40,
+    "left": 20,
+    "w": 728
+   },
+   "page": 16221,
+   "scrollY": 0,
+   "globeState": {
+    "globe": "ok",
+    "why": "",
+    "technical": "",
+    "backdrop": "imagery",
+    "imgErr": "",
+    "coast": "idle",
+    "coastErr": "",
+    "coastSegs": 0,
+    "coastInScene": false,
+    "note": "Backdrop: NASA satellite imagery for 18 Dec 2026 (NASA GIBS, VIIRS NOAA-21), not the journey dates. Dark areas: low sunlight or no imagery; the cause of gaps is not established.",
+    "noteHidden": false,
+    "autoRotate": false,
+    "size": [
+     726,
+     518
+    ]
+   },
+   "journey": {
+    "choice": null,
+    "status": "off"
+   },
+   "headerSticky": "static",
+   "vh": 1024
+  },
+  "900x900": {
+   "header": {
+    "top": 0,
+    "h": 56,
+    "left": 0,
+    "w": 900
+   },
+   "top": {
+    "top": 80,
+    "h": 100,
+    "left": 20,
+    "w": 860
+   },
+   "stage": {
+    "top": 192,
+    "h": 2146,
+    "left": 20,
+    "w": 860
+   },
+   "globe": {
+    "top": 192,
+    "h": 504,
+    "left": 20,
+    "w": 860
+   },
+   "backdrop": {
+    "top": 702,
+    "h": 31,
+    "left": 20,
+    "w": 860
+   },
+   "status": null,
+   "toswitches": {
+    "top": 739,
+    "h": 45,
+    "left": 20,
+    "w": 860
+   },
+   "replay": null,
+   "panel": {
+    "top": 802,
+    "h": 832,
+    "left": 20,
+    "w": 860
+   },
+   "sw1": {
+    "top": 941,
+    "h": 44,
+    "left": 33,
+    "w": 834
+   },
+   "sw4": {
+    "top": 1489,
+    "h": 44,
+    "left": 33,
+    "w": 834
+   },
+   "cor": {
+    "top": 1652,
+    "h": 686,
+    "left": 20,
+    "w": 860
+   },
+   "corTgl": {
+    "top": 1784,
+    "h": 44,
+    "left": 33,
+    "w": 834
+   },
+   "corLegend": null,
+   "census": "ready",
+   "cenGrid": {
+    "top": 2967,
+    "h": 2070,
+    "left": 20,
+    "w": 860
+   },
+   "penguinAssess": {
+    "top": 5290,
+    "h": 270,
+    "left": 20,
+    "w": 860
+   },
+   "doc": {
+    "top": 5589,
+    "h": 10149,
+    "left": 85,
+    "w": 730
+   },
+   "zebra": {
+    "top": 6125,
+    "h": 1912,
+    "left": 85,
+    "w": 730
+   },
+   "shark": {
+    "top": 8091,
+    "h": 2550,
+    "left": 85,
+    "w": 730
+   },
+   "fkw": {
+    "top": 10660,
+    "h": 2455,
+    "left": 85,
+    "w": 730
+   },
+   "alb": {
+    "top": 13169,
+    "h": 2341,
+    "left": 85,
+    "w": 730
+   },
+   "replayTime": {
+    "top": 15550,
+    "h": 40,
+    "left": 85,
+    "w": 730
+   },
+   "page": 15834,
+   "scrollY": 0,
+   "globeState": {
+    "globe": "ok",
+    "why": "",
+    "technical": "",
+    "backdrop": "imagery",
+    "imgErr": "",
+    "coast": "idle",
+    "coastErr": "",
+    "coastSegs": 0,
+    "coastInScene": false,
+    "note": "Backdrop: NASA satellite imagery for 18 Dec 2026 (NASA GIBS, VIIRS NOAA-21), not the journey dates. Dark areas: low sunlight or no imagery; the cause of gaps is not established.",
+    "noteHidden": false,
+    "autoRotate": false,
+    "size": [
+     858,
+     502
+    ]
+   },
+   "journey": {
+    "choice": null,
+    "status": "off"
+   },
+   "headerSticky": "static",
+   "vh": 900
+  },
+  "1024x768": {
+   "header": {
+    "top": 0,
+    "h": 56,
+    "left": 0,
+    "w": 1024
+   },
+   "top": {
+    "top": 80,
+    "h": 100,
+    "left": 20,
+    "w": 984
+   },
+   "stage": {
+    "top": 192,
+    "h": 2386,
+    "left": 20,
+    "w": 984
+   },
+   "globe": {
+    "top": 192,
+    "h": 415,
+    "left": 20,
+    "w": 628
+   },
+   "backdrop": {
+    "top": 613,
+    "h": 31,
+    "left": 20,
+    "w": 628
+   },
+   "status": null,
+   "toswitches": null,
+   "replay": null,
+   "panel": {
+    "top": 192,
+    "h": 1162,
+    "left": 666,
+    "w": 338
+   },
+   "sw1": {
+    "top": 367,
+    "h": 44,
+    "left": 679,
+    "w": 312
+   },
+   "sw4": {
+    "top": 1118,
+    "h": 44,
+    "left": 679,
+    "w": 312
+   },
+   "cor": {
+    "top": 1373,
+    "h": 1206,
+    "left": 666,
+    "w": 338
+   },
+   "corTgl": {
+    "top": 1540,
+    "h": 61,
+    "left": 679,
+    "w": 312
+   },
+   "corLegend": null,
+   "census": "ready",
+   "cenGrid": {
+    "top": 3187,
+    "h": 1648,
+    "left": 20,
+    "w": 984
+   },
+   "penguinAssess": {
+    "top": 5088,
+    "h": 270,
+    "left": 20,
+    "w": 984
+   },
+   "doc": {
+    "top": 5386,
+    "h": 10149,
+    "left": 147,
+    "w": 730
+   },
+   "zebra": {
+    "top": 5923,
+    "h": 1912,
+    "left": 147,
+    "w": 730
+   },
+   "shark": {
+    "top": 7889,
+    "h": 2550,
+    "left": 147,
+    "w": 730
+   },
+   "fkw": {
+    "top": 10458,
+    "h": 2455,
+    "left": 147,
+    "w": 730
+   },
+   "alb": {
+    "top": 12966,
+    "h": 2341,
+    "left": 147,
+    "w": 730
+   },
+   "replayTime": {
+    "top": 15348,
+    "h": 40,
+    "left": 147,
+    "w": 730
+   },
+   "page": 15631,
+   "scrollY": 0,
+   "globeState": {
+    "globe": "ok",
+    "why": "",
+    "technical": "",
+    "backdrop": "imagery",
+    "imgErr": "",
+    "coast": "idle",
+    "coastErr": "",
+    "coastSegs": 0,
+    "coastInScene": false,
+    "note": "Backdrop: NASA satellite imagery for 18 Dec 2026 (NASA GIBS, VIIRS NOAA-21), not the journey dates. Dark areas: low sunlight or no imagery; the cause of gaps is not established.",
+    "noteHidden": false,
+    "autoRotate": false,
+    "size": [
+     626,
+     413
+    ]
+   },
+   "journey": {
+    "choice": null,
+    "status": "off"
+   },
+   "headerSticky": "static",
+   "vh": 768
+  },
+  "1280x800": {
+   "header": {
+    "top": 0,
+    "h": 56,
+    "left": 0,
+    "w": 1280
+   },
+   "top": {
+    "top": 80,
+    "h": 44,
+    "left": 70,
+    "w": 1140
+   },
+   "stage": {
+    "top": 136,
+    "h": 2127,
+    "left": 70,
+    "w": 1140
+   },
+   "globe": {
+    "top": 136,
+    "h": 432,
+    "left": 70,
+    "w": 729
+   },
+   "backdrop": {
+    "top": 574,
+    "h": 31,
+    "left": 70,
+    "w": 729
+   },
+   "status": null,
+   "toswitches": null,
+   "replay": null,
+   "panel": {
+    "top": 136,
+    "h": 1006,
+    "left": 817,
+    "w": 393
+   },
+   "sw1": {
+    "top": 293,
+    "h": 44,
+    "left": 830,
+    "w": 367
+   },
+   "sw4": {
+    "top": 945,
+    "h": 44,
+    "left": 830,
+    "w": 367
+   },
+   "cor": {
+    "top": 1161,
+    "h": 1103,
+    "left": 817,
+    "w": 393
+   },
+   "corTgl": {
+    "top": 1328,
+    "h": 44,
+    "left": 830,
+    "w": 367
+   },
+   "corLegend": null,
+   "census": "ready",
+   "cenGrid": {
+    "top": 2872,
+    "h": 1555,
+    "left": 70,
+    "w": 1140
+   },
+   "penguinAssess": {
+    "top": 4680,
+    "h": 244,
+    "left": 70,
+    "w": 1140
+   },
+   "doc": {
+    "top": 4952,
+    "h": 10149,
+    "left": 275,
+    "w": 730
+   },
+   "zebra": {
+    "top": 5488,
+    "h": 1912,
+    "left": 275,
+    "w": 730
+   },
+   "shark": {
+    "top": 7455,
+    "h": 2550,
+    "left": 275,
+    "w": 730
+   },
+   "fkw": {
+    "top": 10023,
+    "h": 2455,
+    "left": 275,
+    "w": 730
+   },
+   "alb": {
+    "top": 12532,
+    "h": 2341,
+    "left": 275,
+    "w": 730
+   },
+   "replayTime": {
+    "top": 14913,
+    "h": 40,
+    "left": 275,
+    "w": 730
+   },
+   "page": 15197,
+   "scrollY": 0,
+   "globeState": {
+    "globe": "ok",
+    "why": "",
+    "technical": "",
+    "backdrop": "imagery",
+    "imgErr": "",
+    "coast": "idle",
+    "coastErr": "",
+    "coastSegs": 0,
+    "coastInScene": false,
+    "note": "Backdrop: NASA satellite imagery for 18 Dec 2026 (NASA GIBS, VIIRS NOAA-21), not the journey dates. Dark areas: low sunlight or no imagery; the cause of gaps is not established.",
+    "noteHidden": false,
+    "autoRotate": false,
+    "size": [
+     727,
+     430
+    ]
+   },
+   "journey": {
+    "choice": null,
+    "status": "off"
+   },
+   "headerSticky": "static",
+   "vh": 800
+  },
+  "1440x900": {
+   "header": {
+    "top": 0,
+    "h": 56,
+    "left": 0,
+    "w": 1440
+   },
+   "top": {
+    "top": 80,
+    "h": 44,
+    "left": 150,
+    "w": 1140
+   },
+   "stage": {
+    "top": 136,
+    "h": 2127,
+    "left": 150,
+    "w": 1140
+   },
+   "globe": {
+    "top": 136,
+    "h": 486,
+    "left": 150,
+    "w": 729
+   },
+   "backdrop": {
+    "top": 628,
+    "h": 31,
+    "left": 150,
+    "w": 729
+   },
+   "status": null,
+   "toswitches": null,
+   "replay": null,
+   "panel": {
+    "top": 136,
+    "h": 1006,
+    "left": 897,
+    "w": 393
+   },
+   "sw1": {
+    "top": 293,
+    "h": 44,
+    "left": 910,
+    "w": 367
+   },
+   "sw4": {
+    "top": 945,
+    "h": 44,
+    "left": 910,
+    "w": 367
+   },
+   "cor": {
+    "top": 1161,
+    "h": 1103,
+    "left": 897,
+    "w": 393
+   },
+   "corTgl": {
+    "top": 1328,
+    "h": 44,
+    "left": 910,
+    "w": 367
+   },
+   "corLegend": null,
+   "census": "ready",
+   "cenGrid": {
+    "top": 2872,
+    "h": 1555,
+    "left": 150,
+    "w": 1140
+   },
+   "penguinAssess": {
+    "top": 4680,
+    "h": 244,
+    "left": 150,
+    "w": 1140
+   },
+   "doc": {
+    "top": 4952,
+    "h": 10149,
+    "left": 355,
+    "w": 730
+   },
+   "zebra": {
+    "top": 5488,
+    "h": 1912,
+    "left": 355,
+    "w": 730
+   },
+   "shark": {
+    "top": 7455,
+    "h": 2550,
+    "left": 355,
+    "w": 730
+   },
+   "fkw": {
+    "top": 10023,
+    "h": 2455,
+    "left": 355,
+    "w": 730
+   },
+   "alb": {
+    "top": 12532,
+    "h": 2341,
+    "left": 355,
+    "w": 730
+   },
+   "replayTime": {
+    "top": 14913,
+    "h": 40,
+    "left": 355,
+    "w": 730
+   },
+   "page": 15197,
+   "scrollY": 0,
+   "globeState": {
+    "globe": "ok",
+    "why": "",
+    "technical": "",
+    "backdrop": "imagery",
+    "imgErr": "",
+    "coast": "idle",
+    "coastErr": "",
+    "coastSegs": 0,
+    "coastInScene": false,
+    "note": "Backdrop: NASA satellite imagery for 18 Dec 2026 (NASA GIBS, VIIRS NOAA-21), not the journey dates. Dark areas: low sunlight or no imagery; the cause of gaps is not established.",
+    "noteHidden": false,
+    "autoRotate": false,
+    "size": [
+     727,
+     484
+    ]
+   },
+   "journey": {
+    "choice": null,
+    "status": "off"
+   },
+   "headerSticky": "static",
+   "vh": 900
+  },
+  "1920x1080": {
+   "header": {
+    "top": 0,
+    "h": 56,
+    "left": 0,
+    "w": 1920
+   },
+   "top": {
+    "top": 80,
+    "h": 44,
+    "left": 390,
+    "w": 1140
+   },
+   "stage": {
+    "top": 136,
+    "h": 2127,
+    "left": 390,
+    "w": 1140
+   },
+   "globe": {
+    "top": 136,
+    "h": 583,
+    "left": 390,
+    "w": 729
+   },
+   "backdrop": {
+    "top": 726,
+    "h": 31,
+    "left": 390,
+    "w": 729
+   },
+   "status": null,
+   "toswitches": null,
+   "replay": null,
+   "panel": {
+    "top": 136,
+    "h": 1006,
+    "left": 1137,
+    "w": 393
+   },
+   "sw1": {
+    "top": 293,
+    "h": 44,
+    "left": 1150,
+    "w": 367
+   },
+   "sw4": {
+    "top": 945,
+    "h": 44,
+    "left": 1150,
+    "w": 367
+   },
+   "cor": {
+    "top": 1161,
+    "h": 1103,
+    "left": 1137,
+    "w": 393
+   },
+   "corTgl": {
+    "top": 1328,
+    "h": 44,
+    "left": 1150,
+    "w": 367
+   },
+   "corLegend": null,
+   "census": "ready",
+   "cenGrid": {
+    "top": 2872,
+    "h": 1555,
+    "left": 390,
+    "w": 1140
+   },
+   "penguinAssess": {
+    "top": 4680,
+    "h": 244,
+    "left": 390,
+    "w": 1140
+   },
+   "doc": {
+    "top": 4952,
+    "h": 10149,
+    "left": 595,
+    "w": 730
+   },
+   "zebra": {
+    "top": 5488,
+    "h": 1912,
+    "left": 595,
+    "w": 730
+   },
+   "shark": {
+    "top": 7455,
+    "h": 2550,
+    "left": 595,
+    "w": 730
+   },
+   "fkw": {
+    "top": 10023,
+    "h": 2455,
+    "left": 595,
+    "w": 730
+   },
+   "alb": {
+    "top": 12532,
+    "h": 2341,
+    "left": 595,
+    "w": 730
+   },
+   "replayTime": {
+    "top": 14913,
+    "h": 40,
+    "left": 595,
+    "w": 730
+   },
+   "page": 15197,
+   "scrollY": 0,
+   "globeState": {
+    "globe": "ok",
+    "why": "",
+    "technical": "",
+    "backdrop": "imagery",
+    "imgErr": "",
+    "coast": "idle",
+    "coastErr": "",
+    "coastSegs": 0,
+    "coastInScene": false,
+    "note": "Backdrop: NASA satellite imagery for 18 Dec 2026 (NASA GIBS, VIIRS NOAA-21), not the journey dates. Dark areas: low sunlight or no imagery; the cause of gaps is not established.",
+    "noteHidden": false,
+    "autoRotate": false,
+    "size": [
+     727,
+     581
+    ]
+   },
+   "journey": {
+    "choice": null,
+    "status": "off"
+   },
+   "headerSticky": "static",
+   "vh": 1080
+  }
+ },
+ "nogl": {
+  "1440x900": {
+   "header": {
+    "top": 0,
+    "h": 56,
+    "left": 0,
+    "w": 1440
+   },
+   "top": {
+    "top": 80,
+    "h": 44,
+    "left": 150,
+    "w": 1140
+   },
+   "stage": {
+    "top": 136,
+    "h": 2127,
+    "left": 150,
+    "w": 1140
+   },
+   "globe": {
+    "top": 136,
+    "h": 486,
+    "left": 150,
+    "w": 729
+   },
+   "backdrop": null,
+   "status": null,
+   "toswitches": null,
+   "replay": null,
+   "panel": {
+    "top": 136,
+    "h": 1006,
+    "left": 897,
+    "w": 393
+   },
+   "sw1": {
+    "top": 293,
+    "h": 44,
+    "left": 910,
+    "w": 367
+   },
+   "sw4": {
+    "top": 945,
+    "h": 44,
+    "left": 910,
+    "w": 367
+   },
+   "cor": {
+    "top": 1161,
+    "h": 1103,
+    "left": 897,
+    "w": 393
+   },
+   "corTgl": {
+    "top": 1328,
+    "h": 44,
+    "left": 910,
+    "w": 367
+   },
+   "corLegend": null,
+   "census": "ready",
+   "cenGrid": {
+    "top": 2872,
+    "h": 1555,
+    "left": 150,
+    "w": 1140
+   },
+   "penguinAssess": {
+    "top": 4680,
+    "h": 244,
+    "left": 150,
+    "w": 1140
+   },
+   "doc": {
+    "top": 4952,
+    "h": 10149,
+    "left": 355,
+    "w": 730
+   },
+   "zebra": {
+    "top": 5488,
+    "h": 1912,
+    "left": 355,
+    "w": 730
+   },
+   "shark": {
+    "top": 7455,
+    "h": 2550,
+    "left": 355,
+    "w": 730
+   },
+   "fkw": {
+    "top": 10023,
+    "h": 2455,
+    "left": 355,
+    "w": 730
+   },
+   "alb": {
+    "top": 12532,
+    "h": 2341,
+    "left": 355,
+    "w": 730
+   },
+   "replayTime": {
+    "top": 14913,
+    "h": 40,
+    "left": 355,
+    "w": 730
+   },
+   "page": 15197,
+   "scrollY": 0,
+   "globeState": {
+    "globe": "failed",
+    "why": "This browser or device has 3-D graphics (WebGL) turned off or unavailable.",
+    "technical": "",
+    "backdrop": "none",
+    "imgErr": "",
+    "coast": "idle",
+    "coastErr": "",
+    "coastSegs": 0,
+    "coastInScene": false,
+    "note": "Backdrop: loading satellite imagery…",
+    "noteHidden": true,
+    "autoRotate": null,
+    "size": null
+   },
+   "journey": {
+    "choice": null,
+    "status": "off"
+   },
+   "headerSticky": "static",
+   "vh": 900
+  },
+  "390x844": {
+   "header": {
+    "top": 0,
+    "h": 94,
+    "left": 0,
+    "w": 390
+   },
+   "top": {
+    "top": 118,
+    "h": 153,
+    "left": 12,
+    "w": 366
+   },
+   "stage": {
+    "top": 283,
+    "h": 2753,
+    "left": 12,
+    "w": 366
+   },
+   "globe": {
+    "top": 283,
+    "h": 420,
+    "left": 12,
+    "w": 366
+   },
+   "backdrop": null,
+   "status": null,
+   "toswitches": {
+    "top": 709,
+    "h": 45,
+    "left": 12,
+    "w": 366
+   },
+   "replay": null,
+   "panel": {
+    "top": 772,
+    "h": 1092,
+    "left": 12,
+    "w": 366
+   },
+   "sw1": {
+    "top": 929,
+    "h": 44,
+    "left": 25,
+    "w": 340
+   },
+   "sw4": {
+    "top": 1645,
+    "h": 44,
+    "left": 25,
+    "w": 340
+   },
+   "cor": {
+    "top": 1883,
+    "h": 1154,
+    "left": 12,
+    "w": 366
+   },
+   "corTgl": {
+    "top": 2050,
+    "h": 61,
+    "left": 25,
+    "w": 340
+   },
+   "corLegend": null,
+   "census": "ready",
+   "cenGrid": {
+    "top": 4249,
+    "h": 6280,
+    "left": 12,
+    "w": 366
+   },
+   "penguinAssess": {
+    "top": 11043,
+    "h": 613,
+    "left": 12,
+    "w": 366
+   },
+   "doc": {
+    "top": 11684,
+    "h": 15505,
+    "left": 12,
+    "w": 366
+   },
+   "zebra": {
+    "top": 12590,
+    "h": 2932,
+    "left": 12,
+    "w": 366
+   },
+   "shark": {
+    "top": 15576,
+    "h": 3963,
+    "left": 12,
+    "w": 366
+   },
+   "fkw": {
+    "top": 19557,
+    "h": 3788,
+    "left": 12,
+    "w": 366
+   },
+   "alb": {
+    "top": 23399,
+    "h": 3430,
+    "left": 12,
+    "w": 366
+   },
+   "replayTime": {
+    "top": 26869,
+    "h": 40,
+    "left": 12,
+    "w": 366
+   },
+   "page": 27285,
+   "scrollY": 0,
+   "globeState": {
+    "globe": "failed",
+    "why": "This browser or device has 3-D graphics (WebGL) turned off or unavailable.",
+    "technical": "",
+    "backdrop": "none",
+    "imgErr": "",
+    "coast": "idle",
+    "coastErr": "",
+    "coastSegs": 0,
+    "coastInScene": false,
+    "note": "Backdrop: loading satellite imagery…",
+    "noteHidden": true,
+    "autoRotate": null,
+    "size": null
+   },
+   "journey": {
+    "choice": null,
+    "status": "off"
+   },
+   "headerSticky": "static",
+   "vh": 844
+  }
+ },
+ "on": {
+  "zebra-1440x900": {
+   "header": {
+    "top": 0,
+    "h": 56,
+    "left": 0,
+    "w": 1440
+   },
+   "top": {
+    "top": 80,
+    "h": 44,
+    "left": 150,
+    "w": 1140
+   },
+   "stage": {
+    "top": 136,
+    "h": 2197,
+    "left": 150,
+    "w": 1140
+   },
+   "globe": {
+    "top": 136,
+    "h": 486,
+    "left": 150,
+    "w": 729
+   },
+   "backdrop": {
+    "top": 628,
+    "h": 31,
+    "left": 150,
+    "w": 729
+   },
+   "status": null,
+   "toswitches": null,
+   "replay": {
+    "top": 667,
+    "h": 150,
+    "left": 150,
+    "w": 729
+   },
+   "panel": {
+    "top": 136,
+    "h": 1076,
+    "left": 897,
+    "w": 393
+   },
+   "sw1": {
+    "top": 293,
+    "h": 44,
+    "left": 910,
+    "w": 367
+   },
+   "sw4": {
+    "top": 1015,
+    "h": 44,
+    "left": 910,
+    "w": 367
+   },
+   "cor": {
+    "top": 1230,
+    "h": 1103,
+    "left": 897,
+    "w": 393
+   },
+   "corTgl": {
+    "top": 1398,
+    "h": 44,
+    "left": 910,
+    "w": 367
+   },
+   "corLegend": null,
+   "census": "ready",
+   "cenGrid": {
+    "top": 2942,
+    "h": 1555,
+    "left": 150,
+    "w": 1140
+   },
+   "penguinAssess": {
+    "top": 4749,
+    "h": 244,
+    "left": 150,
+    "w": 1140
+   },
+   "doc": {
+    "top": 5021,
+    "h": 10149,
+    "left": 355,
+    "w": 730
+   },
+   "zebra": {
+    "top": 5558,
+    "h": 1912,
+    "left": 355,
+    "w": 730
+   },
+   "shark": {
+    "top": 7524,
+    "h": 2550,
+    "left": 355,
+    "w": 730
+   },
+   "fkw": {
+    "top": 10093,
+    "h": 2455,
+    "left": 355,
+    "w": 730
+   },
+   "alb": {
+    "top": 12601,
+    "h": 2341,
+    "left": 355,
+    "w": 730
+   },
+   "replayTime": {
+    "top": 14983,
+    "h": 40,
+    "left": 355,
+    "w": 730
+   },
+   "page": 15266,
+   "scrollY": 0,
+   "globeState": {
+    "globe": "ok",
+    "why": "",
+    "technical": "",
+    "backdrop": "imagery",
+    "imgErr": "",
+    "coast": "idle",
+    "coastErr": "",
+    "coastSegs": 0,
+    "coastInScene": false,
+    "note": "Backdrop: NASA satellite imagery for 18 Dec 2026 (NASA GIBS, VIIRS NOAA-21), not the journey dates. Dark areas: low sunlight or no imagery; the cause of gaps is not established.",
+    "noteHidden": false,
+    "autoRotate": false,
+    "size": [
+     727,
+     484
+    ]
+   },
+   "journey": {
+    "choice": "zebra-botswana-Z3866",
+    "status": "ready"
+   },
+   "headerSticky": "static",
+   "vh": 900,
+   "js": {
+    "status": "ready",
+    "bar": "Replay time (recorded) 25 Oct 2007 08:01:53 UTC · First recorded fix 25 Oct 2007 08:01:53 UTC"
+   }
+  },
+  "zebra+corridor-1440x900": {
+   "header": {
+    "top": 0,
+    "h": 56,
+    "left": 0,
+    "w": 1440
+   },
+   "top": {
+    "top": 80,
+    "h": 44,
+    "left": 150,
+    "w": 1140
+   },
+   "stage": {
+    "top": 136,
+    "h": 2235,
+    "left": 150,
+    "w": 1140
+   },
+   "globe": {
+    "top": 136,
+    "h": 486,
+    "left": 150,
+    "w": 729
+   },
+   "backdrop": {
+    "top": 628,
+    "h": 31,
+    "left": 150,
+    "w": 729
+   },
+   "status": null,
+   "toswitches": null,
+   "replay": {
+    "top": 961,
+    "h": 150,
+    "left": 150,
+    "w": 729
+   },
+   "panel": {
+    "top": 136,
+    "h": 1076,
+    "left": 897,
+    "w": 393
+   },
+   "sw1": {
+    "top": 293,
+    "h": 44,
+    "left": 910,
+    "w": 367
+   },
+   "sw4": {
+    "top": 1015,
+    "h": 44,
+    "left": 910,
+    "w": 367
+   },
+   "cor": {
+    "status": "shown",
+    "on": true,
+    "pic": "failed"
+   },
+   "corTgl": {
+    "top": 1398,
+    "h": 44,
+    "left": 910,
+    "w": 367
+   },
+   "corLegend": {
+    "top": 665,
+    "h": 218,
+    "left": 150,
+    "w": 729
+   },
+   "census": "ready",
+   "cenGrid": {
+    "top": 2980,
+    "h": 1555,
+    "left": 150,
+    "w": 1140
+   },
+   "penguinAssess": {
+    "top": 4788,
+    "h": 244,
+    "left": 150,
+    "w": 1140
+   },
+   "doc": {
+    "top": 5060,
+    "h": 10149,
+    "left": 355,
+    "w": 730
+   },
+   "zebra": {
+    "top": 5597,
+    "h": 1912,
+    "left": 355,
+    "w": 730
+   },
+   "shark": {
+    "top": 7563,
+    "h": 2550,
+    "left": 355,
+    "w": 730
+   },
+   "fkw": {
+    "top": 10131,
+    "h": 2455,
+    "left": 355,
+    "w": 730
+   },
+   "alb": {
+    "top": 12640,
+    "h": 2341,
+    "left": 355,
+    "w": 730
+   },
+   "replayTime": {
+    "top": 15021,
+    "h": 40,
+    "left": 355,
+    "w": 730
+   },
+   "page": 15305,
+   "scrollY": 128,
+   "globeState": {
+    "globe": "ok",
+    "why": "",
+    "technical": "",
+    "backdrop": "imagery",
+    "imgErr": "",
+    "coast": "idle",
+    "coastErr": "",
+    "coastSegs": 0,
+    "coastInScene": false,
+    "note": "Backdrop: NASA satellite imagery for 18 Dec 2026 (NASA GIBS, VIIRS NOAA-21), not the journey dates. Dark areas: low sunlight or no imagery; the cause of gaps is not established.",
+    "noteHidden": false,
+    "autoRotate": false,
+    "size": [
+     727,
+     484
+    ]
+   },
+   "journey": {
+    "choice": "zebra-botswana-Z3866",
+    "status": "ready"
+   },
+   "headerSticky": "static",
+   "vh": 900
+  },
+  "zebra-1024x768": {
+   "header": {
+    "top": 0,
+    "h": 56,
+    "left": 0,
+    "w": 1024
+   },
+   "top": {
+    "top": 80,
+    "h": 100,
+    "left": 20,
+    "w": 984
+   },
+   "stage": {
+    "top": 192,
+    "h": 2473,
+    "left": 20,
+    "w": 984
+   },
+   "globe": {
+    "top": 192,
+    "h": 415,
+    "left": 20,
+    "w": 628
+   },
+   "backdrop": {
+    "top": 613,
+    "h": 31,
+    "left": 20,
+    "w": 628
+   },
+   "status": null,
+   "toswitches": null,
+   "replay": {
+    "top": 652,
+    "h": 166,
+    "left": 20,
+    "w": 628
+   },
+   "panel": {
+    "top": 192,
+    "h": 1249,
+    "left": 666,
+    "w": 338
+   },
+   "sw1": {
+    "top": 367,
+    "h": 44,
+    "left": 679,
+    "w": 312
+   },
+   "sw4": {
+    "top": 1205,
+    "h": 44,
+    "left": 679,
+    "w": 312
+   },
+   "cor": {
+    "top": 1460,
+    "h": 1206,
+    "left": 666,
+    "w": 338
+   },
+   "corTgl": {
+    "top": 1627,
+    "h": 61,
+    "left": 679,
+    "w": 312
+   },
+   "corLegend": null,
+   "census": "ready",
+   "cenGrid": {
+    "top": 3274,
+    "h": 1648,
+    "left": 20,
+    "w": 984
+   },
+   "penguinAssess": {
+    "top": 5175,
+    "h": 270,
+    "left": 20,
+    "w": 984
+   },
+   "doc": {
+    "top": 5473,
+    "h": 10149,
+    "left": 147,
+    "w": 730
+   },
+   "zebra": {
+    "top": 6010,
+    "h": 1912,
+    "left": 147,
+    "w": 730
+   },
+   "shark": {
+    "top": 7976,
+    "h": 2550,
+    "left": 147,
+    "w": 730
+   },
+   "fkw": {
+    "top": 10545,
+    "h": 2455,
+    "left": 147,
+    "w": 730
+   },
+   "alb": {
+    "top": 13053,
+    "h": 2341,
+    "left": 147,
+    "w": 730
+   },
+   "replayTime": {
+    "top": 15435,
+    "h": 40,
+    "left": 147,
+    "w": 730
+   },
+   "page": 15718,
+   "scrollY": 0,
+   "globeState": {
+    "globe": "ok",
+    "why": "",
+    "technical": "",
+    "backdrop": "imagery",
+    "imgErr": "",
+    "coast": "idle",
+    "coastErr": "",
+    "coastSegs": 0,
+    "coastInScene": false,
+    "note": "Backdrop: NASA satellite imagery for 18 Dec 2026 (NASA GIBS, VIIRS NOAA-21), not the journey dates. Dark areas: low sunlight or no imagery; the cause of gaps is not established.",
+    "noteHidden": false,
+    "autoRotate": false,
+    "size": [
+     626,
+     413
+    ]
+   },
+   "journey": {
+    "choice": "zebra-botswana-Z3866",
+    "status": "ready"
+   },
+   "headerSticky": "static",
+   "vh": 768,
+   "js": {
+    "status": "ready",
+    "bar": "Replay time (recorded) 25 Oct 2007 08:01:53 UTC · First recorded fix 25 Oct 2007 08:01:53 UTC"
+   }
+  },
+  "zebra+corridor-1024x768": {
+   "header": {
+    "top": 0,
+    "h": 56,
+    "left": 0,
+    "w": 1024
+   },
+   "top": {
+    "top": 80,
+    "h": 100,
+    "left": 20,
+    "w": 984
+   },
+   "stage": {
+    "top": 192,
+    "h": 2512,
+    "left": 20,
+    "w": 984
+   },
+   "globe": {
+    "top": 192,
+    "h": 415,
+    "left": 20,
+    "w": 628
+   },
+   "backdrop": {
+    "top": 613,
+    "h": 31,
+    "left": 20,
+    "w": 628
+   },
+   "status": null,
+   "toswitches": null,
+   "replay": {
+    "top": 993,
+    "h": 166,
+    "left": 20,
+    "w": 628
+   },
+   "panel": {
+    "top": 192,
+    "h": 1249,
+    "left": 666,
+    "w": 338
+   },
+   "sw1": {
+    "top": 367,
+    "h": 44,
+    "left": 679,
+    "w": 312
+   },
+   "sw4": {
+    "top": 1205,
+    "h": 44,
+    "left": 679,
+    "w": 312
+   },
+   "cor": {
+    "status": "shown",
+    "on": true,
+    "pic": "failed"
+   },
+   "corTgl": {
+    "top": 1627,
+    "h": 61,
+    "left": 679,
+    "w": 312
+   },
+   "corLegend": {
+    "top": 650,
+    "h": 266,
+    "left": 20,
+    "w": 628
+   },
+   "census": "ready",
+   "cenGrid": {
+    "top": 3312,
+    "h": 1648,
+    "left": 20,
+    "w": 984
+   },
+   "penguinAssess": {
+    "top": 5214,
+    "h": 270,
+    "left": 20,
+    "w": 984
+   },
+   "doc": {
+    "top": 5512,
+    "h": 10149,
+    "left": 147,
+    "w": 730
+   },
+   "zebra": {
+    "top": 6049,
+    "h": 1912,
+    "left": 147,
+    "w": 730
+   },
+   "shark": {
+    "top": 8015,
+    "h": 2550,
+    "left": 147,
+    "w": 730
+   },
+   "fkw": {
+    "top": 10583,
+    "h": 2455,
+    "left": 147,
+    "w": 730
+   },
+   "alb": {
+    "top": 13092,
+    "h": 2341,
+    "left": 147,
+    "w": 730
+   },
+   "replayTime": {
+    "top": 15473,
+    "h": 40,
+    "left": 147,
+    "w": 730
+   },
+   "page": 15757,
+   "scrollY": 184,
+   "globeState": {
+    "globe": "ok",
+    "why": "",
+    "technical": "",
+    "backdrop": "imagery",
+    "imgErr": "",
+    "coast": "idle",
+    "coastErr": "",
+    "coastSegs": 0,
+    "coastInScene": false,
+    "note": "Backdrop: NASA satellite imagery for 18 Dec 2026 (NASA GIBS, VIIRS NOAA-21), not the journey dates. Dark areas: low sunlight or no imagery; the cause of gaps is not established.",
+    "noteHidden": false,
+    "autoRotate": false,
+    "size": [
+     626,
+     413
+    ]
+   },
+   "journey": {
+    "choice": "zebra-botswana-Z3866",
+    "status": "ready"
+   },
+   "headerSticky": "static",
+   "vh": 768
+  },
+  "zebra-768x1024": {
+   "header": {
+    "top": 0,
+    "h": 56,
+    "left": 0,
+    "w": 768
+   },
+   "top": {
+    "top": 80,
+    "h": 100,
+    "left": 20,
+    "w": 728
+   },
+   "stage": {
+    "top": 192,
+    "h": 2389,
+    "left": 20,
+    "w": 728
+   },
+   "globe": {
+    "top": 192,
+    "h": 520,
+    "left": 20,
+    "w": 728
+   },
+   "backdrop": {
+    "top": 718,
+    "h": 31,
+    "left": 20,
+    "w": 728
+   },
+   "status": null,
+   "toswitches": {
+    "top": 755,
+    "h": 45,
+    "left": 20,
+    "w": 728
+   },
+   "replay": {
+    "top": 808,
+    "h": 150,
+    "left": 20,
+    "w": 728
+   },
+   "panel": {
+    "top": 976,
+    "h": 866,
+    "left": 20,
+    "w": 728
+   },
+   "sw1": {
+    "top": 1115,
+    "h": 44,
+    "left": 33,
+    "w": 702
+   },
+   "sw4": {
+    "top": 1697,
+    "h": 44,
+    "left": 33,
+    "w": 702
+   },
+   "cor": {
+    "top": 1860,
+    "h": 721,
+    "left": 20,
+    "w": 728
+   },
+   "corTgl": {
+    "top": 1992,
+    "h": 44,
+    "left": 33,
+    "w": 702
+   },
+   "corLegend": null,
+   "census": "ready",
+   "cenGrid": {
+    "top": 3329,
+    "h": 2175,
+    "left": 20,
+    "w": 728
+   },
+   "penguinAssess": {
+    "top": 5791,
+    "h": 350,
+    "left": 20,
+    "w": 728
+   },
+   "doc": {
+    "top": 6168,
+    "h": 10149,
+    "left": 20,
+    "w": 728
+   },
+   "zebra": {
+    "top": 6705,
+    "h": 1912,
+    "left": 20,
+    "w": 728
+   },
+   "shark": {
+    "top": 8671,
+    "h": 2550,
+    "left": 20,
+    "w": 728
+   },
+   "fkw": {
+    "top": 11240,
+    "h": 2455,
+    "left": 20,
+    "w": 728
+   },
+   "alb": {
+    "top": 13749,
+    "h": 2341,
+    "left": 20,
+    "w": 728
+   },
+   "replayTime": {
+    "top": 16130,
+    "h": 40,
+    "left": 20,
+    "w": 728
+   },
+   "page": 16413,
+   "scrollY": 0,
+   "globeState": {
+    "globe": "ok",
+    "why": "",
+    "technical": "",
+    "backdrop": "imagery",
+    "imgErr": "",
+    "coast": "idle",
+    "coastErr": "",
+    "coastSegs": 0,
+    "coastInScene": false,
+    "note": "Backdrop: NASA satellite imagery for 18 Dec 2026 (NASA GIBS, VIIRS NOAA-21), not the journey dates. Dark areas: low sunlight or no imagery; the cause of gaps is not established.",
+    "noteHidden": false,
+    "autoRotate": false,
+    "size": [
+     726,
+     518
+    ]
+   },
+   "journey": {
+    "choice": "zebra-botswana-Z3866",
+    "status": "ready"
+   },
+   "headerSticky": "static",
+   "vh": 1024,
+   "js": {
+    "status": "ready",
+    "bar": "Replay time (recorded) 25 Oct 2007 08:01:53 UTC · First recorded fix 25 Oct 2007 08:01:53 UTC"
+   }
+  },
+  "zebra+corridor-768x1024": {
+   "header": {
+    "top": 0,
+    "h": 56,
+    "left": 0,
+    "w": 768
+   },
+   "top": {
+    "top": 80,
+    "h": 100,
+    "left": 20,
+    "w": 728
+   },
+   "stage": {
+    "top": 192,
+    "h": 2739,
+    "left": 20,
+    "w": 728
+   },
+   "globe": {
+    "top": 192,
+    "h": 520,
+    "left": 20,
+    "w": 728
+   },
+   "backdrop": {
+    "top": 718,
+    "h": 31,
+    "left": 20,
+    "w": 728
+   },
+   "status": null,
+   "toswitches": {
+    "top": 1049,
+    "h": 45,
+    "left": 20,
+    "w": 728
+   },
+   "replay": {
+    "top": 1103,
+    "h": 150,
+    "left": 20,
+    "w": 728
+   },
+   "panel": {
+    "top": 1270,
+    "h": 866,
+    "left": 20,
+    "w": 728
+   },
+   "sw1": {
+    "top": 1409,
+    "h": 44,
+    "left": 33,
+    "w": 702
+   },
+   "sw4": {
+    "top": 1991,
+    "h": 44,
+    "left": 33,
+    "w": 702
+   },
+   "cor": {
+    "status": "shown",
+    "on": true,
+    "pic": "failed"
+   },
+   "corTgl": {
+    "top": 2286,
+    "h": 44,
+    "left": 33,
+    "w": 702
+   },
+   "corLegend": {
+    "top": 755,
+    "h": 218,
+    "left": 20,
+    "w": 728
+   },
+   "census": "ready",
+   "cenGrid": {
+    "top": 3679,
+    "h": 2175,
+    "left": 20,
+    "w": 728
+   },
+   "penguinAssess": {
+    "top": 6141,
+    "h": 350,
+    "left": 20,
+    "w": 728
+   },
+   "doc": {
+    "top": 6519,
+    "h": 10149,
+    "left": 20,
+    "w": 728
+   },
+   "zebra": {
+    "top": 7055,
+    "h": 1912,
+    "left": 20,
+    "w": 728
+   },
+   "shark": {
+    "top": 9021,
+    "h": 2550,
+    "left": 20,
+    "w": 728
+   },
+   "fkw": {
+    "top": 11590,
+    "h": 2455,
+    "left": 20,
+    "w": 728
+   },
+   "alb": {
+    "top": 14099,
+    "h": 2341,
+    "left": 20,
+    "w": 728
+   },
+   "replayTime": {
+    "top": 16480,
+    "h": 40,
+    "left": 20,
+    "w": 728
+   },
+   "page": 16764,
+   "scrollY": 184,
+   "globeState": {
+    "globe": "ok",
+    "why": "",
+    "technical": "",
+    "backdrop": "imagery",
+    "imgErr": "",
+    "coast": "idle",
+    "coastErr": "",
+    "coastSegs": 0,
+    "coastInScene": false,
+    "note": "Backdrop: NASA satellite imagery for 18 Dec 2026 (NASA GIBS, VIIRS NOAA-21), not the journey dates. Dark areas: low sunlight or no imagery; the cause of gaps is not established.",
+    "noteHidden": false,
+    "autoRotate": false,
+    "size": [
+     726,
+     518
+    ]
+   },
+   "journey": {
+    "choice": "zebra-botswana-Z3866",
+    "status": "ready"
+   },
+   "headerSticky": "static",
+   "vh": 1024
+  },
+  "zebra-390x844": {
+   "header": {
+    "top": 0,
+    "h": 94,
+    "left": 0,
+    "w": 390
+   },
+   "top": {
+    "top": 118,
+    "h": 153,
+    "left": 12,
+    "w": 366
+   },
+   "stage": {
+    "top": 283,
+    "h": 3096,
+    "left": 12,
+    "w": 366
+   },
+   "globe": {
+    "top": 283,
+    "h": 420,
+    "left": 12,
+    "w": 366
+   },
+   "backdrop": {
+    "top": 709,
+    "h": 62,
+    "left": 12,
+    "w": 366
+   },
+   "status": null,
+   "toswitches": {
+    "top": 777,
+    "h": 45,
+    "left": 12,
+    "w": 366
+   },
+   "replay": {
+    "top": 830,
+    "h": 197,
+    "left": 12,
+    "w": 366
+   },
+   "panel": {
+    "top": 1045,
+    "h": 1162,
+    "left": 12,
+    "w": 366
+   },
+   "sw1": {
+    "top": 1202,
+    "h": 44,
+    "left": 25,
+    "w": 340
+   },
+   "sw4": {
+    "top": 1988,
+    "h": 44,
+    "left": 25,
+    "w": 340
+   },
+   "cor": {
+    "top": 2225,
+    "h": 1154,
+    "left": 12,
+    "w": 366
+   },
+   "corTgl": {
+    "top": 2393,
+    "h": 61,
+    "left": 25,
+    "w": 340
+   },
+   "corLegend": null,
+   "census": "ready",
+   "cenGrid": {
+    "top": 4592,
+    "h": 6280,
+    "left": 12,
+    "w": 366
+   },
+   "penguinAssess": {
+    "top": 11385,
+    "h": 613,
+    "left": 12,
+    "w": 366
+   },
+   "doc": {
+    "top": 12026,
+    "h": 15505,
+    "left": 12,
+    "w": 366
+   },
+   "zebra": {
+    "top": 12933,
+    "h": 2932,
+    "left": 12,
+    "w": 366
+   },
+   "shark": {
+    "top": 15918,
+    "h": 3963,
+    "left": 12,
+    "w": 366
+   },
+   "fkw": {
+    "top": 19899,
+    "h": 3788,
+    "left": 12,
+    "w": 366
+   },
+   "alb": {
+    "top": 23742,
+    "h": 3430,
+    "left": 12,
+    "w": 366
+   },
+   "replayTime": {
+    "top": 27212,
+    "h": 40,
+    "left": 12,
+    "w": 366
+   },
+   "page": 27627,
+   "scrollY": 275,
+   "globeState": {
+    "globe": "ok",
+    "why": "",
+    "technical": "",
+    "backdrop": "imagery",
+    "imgErr": "",
+    "coast": "idle",
+    "coastErr": "",
+    "coastSegs": 0,
+    "coastInScene": false,
+    "note": "Backdrop: NASA satellite imagery for 18 Dec 2026 (NASA GIBS, VIIRS NOAA-21), not the journey dates. Dark areas: low sunlight or no imagery; the cause of gaps is not established.",
+    "noteHidden": false,
+    "autoRotate": false,
+    "size": [
+     364,
+     418
+    ]
+   },
+   "journey": {
+    "choice": "zebra-botswana-Z3866",
+    "status": "ready"
+   },
+   "headerSticky": "static",
+   "vh": 844,
+   "js": {
+    "status": "ready",
+    "bar": "Replay time (recorded) 25 Oct 2007 08:01:53 UTC · First recorded fix 25 Oct 2007 08:01:53 UTC"
+   }
+  },
+  "zebra+corridor-390x844": {
+   "header": {
+    "top": 0,
+    "h": 94,
+    "left": 0,
+    "w": 390
+   },
+   "top": {
+    "top": 118,
+    "h": 153,
+    "left": 12,
+    "w": 366
+   },
+   "stage": {
+    "top": 283,
+    "h": 3607,
+    "left": 12,
+    "w": 366
+   },
+   "globe": {
+    "top": 283,
+    "h": 420,
+    "left": 12,
+    "w": 366
+   },
+   "backdrop": {
+    "top": 709,
+    "h": 62,
+    "left": 12,
+    "w": 366
+   },
+   "status": null,
+   "toswitches": {
+    "top": 1250,
+    "h": 45,
+    "left": 12,
+    "w": 366
+   },
+   "replay": {
+    "top": 1303,
+    "h": 197,
+    "left": 12,
+    "w": 366
+   },
+   "panel": {
+    "top": 1519,
+    "h": 1162,
+    "left": 12,
+    "w": 366
+   },
+   "sw1": {
+    "top": 1675,
+    "h": 44,
+    "left": 25,
+    "w": 340
+   },
+   "sw4": {
+    "top": 2461,
+    "h": 44,
+    "left": 25,
+    "w": 340
+   },
+   "cor": {
+    "status": "shown",
+    "on": true,
+    "pic": "failed"
+   },
+   "corTgl": {
+    "top": 2866,
+    "h": 61,
+    "left": 25,
+    "w": 340
+   },
+   "corLegend": {
+    "top": 777,
+    "h": 380,
+    "left": 12,
+    "w": 366
+   },
+   "census": "ready",
+   "cenGrid": {
+    "top": 5104,
+    "h": 6280,
+    "left": 12,
+    "w": 366
+   },
+   "penguinAssess": {
+    "top": 11897,
+    "h": 613,
+    "left": 12,
+    "w": 366
+   },
+   "doc": {
+    "top": 12538,
+    "h": 15505,
+    "left": 12,
+    "w": 366
+   },
+   "zebra": {
+    "top": 13444,
+    "h": 2932,
+    "left": 12,
+    "w": 366
+   },
+   "shark": {
+    "top": 16430,
+    "h": 3963,
+    "left": 12,
+    "w": 366
+   },
+   "fkw": {
+    "top": 20411,
+    "h": 3788,
+    "left": 12,
+    "w": 366
+   },
+   "alb": {
+    "top": 24254,
+    "h": 3430,
+    "left": 12,
+    "w": 366
+   },
+   "replayTime": {
+    "top": 27723,
+    "h": 40,
+    "left": 12,
+    "w": 366
+   },
+   "page": 28139,
+   "scrollY": 275,
+   "globeState": {
+    "globe": "ok",
+    "why": "",
+    "technical": "",
+    "backdrop": "imagery",
+    "imgErr": "",
+    "coast": "idle",
+    "coastErr": "",
+    "coastSegs": 0,
+    "coastInScene": false,
+    "note": "Backdrop: NASA satellite imagery for 18 Dec 2026 (NASA GIBS, VIIRS NOAA-21), not the journey dates. Dark areas: low sunlight or no imagery; the cause of gaps is not established.",
+    "noteHidden": false,
+    "autoRotate": false,
+    "size": [
+     364,
+     418
+    ]
+   },
+   "journey": {
+    "choice": "zebra-botswana-Z3866",
+    "status": "ready"
+   },
+   "headerSticky": "static",
+   "vh": 844
+  }
+ }
+}

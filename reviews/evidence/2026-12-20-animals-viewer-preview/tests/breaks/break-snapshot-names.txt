@@ -1,0 +1,12 @@
+PASS  A9 journey-list checksum: integrity line with Retry above the tiles, visible with counts chosen
+PASS  A9 journey file fails: tile "not shown" (failure style); after Retry "replay"
+PASS  A9 corridor record fails: tile "unavailable" (failure style)
+PASS  A9 census list fails: tile "Population counts · Census counts · not shown"; Retry visible
+FAIL  A9 delayed census: "Population counts · checking" (busy), then the verified title · ready  {"t0":{"name":"Population counts","meta":"Census counts · checking","st":"busy"},"t1":{"name":"Population counts","meta":"Census counts · ready","st":""}}
+PASS  A9 assessment file fails: the released failure text, as ?design=full
+PASS  A9 no WebGL: released 3-D message; switch disabled; tiles still open readings
+PASS  A9 backdrop picture fails: the released backdrop line, as ?design=full
+
+7 passed, 1 failed (BREAK=snapshot-names, must fail A9)
+failed sections: A9
+exit 1

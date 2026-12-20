@@ -1,0 +1,10 @@
+FAIL  A2a no released element in main (408) is lost or cloned by the host (disconnected set equals ?design=full: 5); no duplicate ids  {"v":["A#.an-go","A#.an-go","A#.an-go","A#.an-go","DIV#.","DIV#.an-assess","DIV#.an-assess","DIV#.an-assess"],"f":["P#.an-na","P#.an-na","P#.an-na","P#.an-na","P#.an-na"],"dup":[]}
+FAIL  A2a 96 released id elements: same text as ?design=full; the only new ids are the host's  {"diff":["zebra-botswana-Z3866","zebra-botswana-Z3866-h","zebra-botswana-Z3866-context","zebra-botswana-Z3866-ctx-h","white-shark-sa-118845","white-shark-sa-118845-h"],"extra":["anv-choose"]}
+PASS  A2b overview: required content visible (8)
+FAIL  A2b white-shark-sa-118845: required content visible (13)  ["#white-shark-sa-118845 [data-f=notdrawn]","#white-shark-sa-118845 [data-f=rule]","#white-shark-sa-118845 [data-f=unc]","#white-shark-sa-118845 [data-f=doi]","#white-shark-sa-118845 [data-f=lic]","#white-shark-sa-118845 [data-f=cite]"]
+PASS  A2b corridor: required content visible (4)
+PASS  A2b census: required content visible (4)
+
+3 passed, 3 failed (BREAK=remove-cards, must fail A2)
+failed sections: A2a A2b
+exit 1
