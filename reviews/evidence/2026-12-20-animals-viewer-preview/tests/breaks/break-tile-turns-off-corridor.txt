@@ -1,0 +1,5 @@
+FAIL  A5 zebra and corridor both stay on across tile choices; replay continues  {"m":{"journey":"zebra-botswana-Z3866","jStatus":"ready","corOn":false,"corStatus":"off","census":"ready","open":-1},"i0":0,"i1":0}
+
+0 passed, 1 failed (BREAK=tile-turns-off-corridor, must fail A5)
+failed sections: A5
+exit 1

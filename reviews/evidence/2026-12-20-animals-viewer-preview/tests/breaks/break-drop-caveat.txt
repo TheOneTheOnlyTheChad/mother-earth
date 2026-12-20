@@ -1,0 +1,10 @@
+PASS  A2a no released element in main (408) is lost or cloned by the host (disconnected set equals ?design=full: 5); no duplicate ids
+PASS  A2a 96 released id elements: same text as ?design=full; the only new ids are the host's
+PASS  A2b overview: required content visible (8)
+FAIL  A2b white-shark-sa-118845: required content visible (13)  ["#ev-white-shark-sa-118845"]
+FAIL  A2b corridor: required content visible (4)  ["#cor-ev"]
+PASS  A2b census: required content visible (4)
+
+4 passed, 2 failed (BREAK=drop-caveat, must fail A2)
+failed sections: A2b
+exit 1

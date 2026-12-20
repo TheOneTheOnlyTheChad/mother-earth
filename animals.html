@@ -298,5 +298,11 @@
 <script src="animals-corridor.js?v=202612240100"></script>
 <script src="animals-context.js?v=202612250100"></script>
 <script src="animals-assessment.js?v=202612310100"></script>
+<script>/* Animals viewer (layout host), preview. animals.html?design=full is the released page without it. The host starts only after its style sheet has loaded; on any failure the released page stays (ANIMALS-LAYOUT-ASSESSMENT rev 3, D10). */
+(()=>{if(/(^|&)design=full(&|$)/.test(location.search.slice(1)))return;const d=document;
+const c=d.createElement('link');c.rel='stylesheet';c.href='animals-viewer.css?v=202612201500';c.integrity='sha384-u2T5X/P6Kx9kl5njQpRid69Ucc1bDJ4YF4fbB+yADLa2Kk4k0zcToGNEqD5XB8KC';
+c.onload=()=>{const s=d.createElement('script');s.src='animals-viewer.js?v=202612201500';s.integrity='sha384-xkWR2mBZWCVL7GZ92CaDBPMAjh7c7zs674FW+0GNg0yQSrNNqkbiEJi2TT+5V2LF';d.head.appendChild(s);};
+d.head.appendChild(c);})();
+</script>
 </body>
 </html>

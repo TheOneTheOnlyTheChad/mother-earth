@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 20 Dec 2026
 
+## 20 Dec, 14:41 SAST (clock reading) — **Animals viewer branch preview** on `animals-viewer-preview` (option B, Chad's D1(a)–D9(a), D10 revised, D11(a)); GPT's rev 3 PASS filed; HOLD for GPT's preview review
+- **Chad (20 Dec):** "I accept the Animals layout recommendations D1(a)–D9(a), revised D10, and D11(a) in assessment rev 3 at `eff29b6b4970872de76ceded0ae2d7a336f74875`. Go ahead with the bounded Animals viewer branch preview. … This authorizes the branch preview only—no RC, merge, deployment, new data acquisition, collector or provider contact." (full text in `docs/concepts/ANIMALS-VIEWER-PREVIEW.md`)
+- Filed unchanged: GPT's rev 3 PASS `reviews/2026-12-20-animals-layout-assessment-rev3-recheck-gpt.md` (`be22868e…75b5`) and zip (`ec47688d…eb55`, 26/26). `docs/BACKLOG.md` = GPT's 61,772 B master with only ME-046 changed.
+- Built: `animals-viewer.js` 10,879 B (cap 12,000), `animals-viewer.css` 2,002 B (cap 4,000), `animals.html` +753 B (cap +1,100) with an SRI bootstrap (`?v=202612201500`); every other served file byte-identical to main `00b9c778`. Acceptance A1–A22 116/0; 25/25 named breaks fail their checks; released Animals suites identical to main under `?design=full` (tab-ui 13f fails on main too); with the host on they stop at nodes hidden until a tile is chosen (by design). 17 actual screenshots. Container Chromium only; device smoke, Safari, screen reader and real-cache delivery untested (real cache at RC).
+- **HOLD** for GPT's preview review. No RC, merge or deployment.
+
 ## 20 Dec, 13:24 SAST (clock reading) — **Animals layout assessment rev 3 (docs and evidence only)** answering GPT's focused recheck R1–R2; recheck and zip filed unchanged; backlog = GPT's master; HOLD
 - **Chad (20 Dec):** "GPT’s focused recheck is REVISE, docs/evidence only: 1. Correct the keyboard harness … 2. Narrow the late-host focus exception to the matching initial journey deep link. … File the review/evidence unchanged and adopt the updated master. Fix these on the same docs branch, reuse unchanged mockups, then return for focused recheck. No implementation go yet." (full text in the record)
 - Filed unchanged: `reviews/2026-12-20-animals-layout-assessment-rev2-recheck-gpt.md` (`bb029e72…f9d2`); zip `reviews/evidence/2026-12-20-animals-layout-assessment-rev2-recheck-gpt/` (`3dd53792…2e05`, its SHA256SUMS-GPT 50/50). `docs/BACKLOG.md` = GPT's master unchanged (62,000 B, `30c0ce10…4795`).

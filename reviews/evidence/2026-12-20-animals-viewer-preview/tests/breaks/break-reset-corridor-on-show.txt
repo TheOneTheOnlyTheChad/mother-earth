@@ -1,0 +1,5 @@
+FAIL  A12 emulated return: journey off, shown corridor stays shown, tiles repainted, chosen tile kept  {"m":{"journey":null,"jStatus":"off","corOn":false,"corStatus":"off","census":"ready","open":-1},"tz":{"name":"Plains zebra, animal Z3866 (2007–2008)","meta":"Observed · off","st":""},"tc":{"name":"Mule deer, East Walker herd, California: migration corridor (data 2017 to 2024)","meta":"Published corridor or range · off","st":""},"h":{"state":"on","why":"","sel":"corridor"}}
+
+0 passed, 1 failed (BREAK=reset-corridor-on-show, must fail A12)
+failed sections: A12
+exit 1

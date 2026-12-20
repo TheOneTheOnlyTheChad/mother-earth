@@ -1,0 +1,12 @@
+FAIL  A9 journey-list checksum: integrity line with Retry above the tiles, visible with counts chosen  {"vis":false,"text":"The list of journeys could not be verified. No journey can b","inTiles":false,"retry":false}
+PASS  A9 journey file fails: tile "not shown" (failure style); after Retry "replay"
+PASS  A9 corridor record fails: tile "unavailable" (failure style)
+PASS  A9 census list fails: tile "Population counts · Census counts · not shown"; Retry visible
+PASS  A9 delayed census: "Population counts · checking" (busy), then the verified title · ready
+PASS  A9 assessment file fails: the released failure text, as ?design=full
+PASS  A9 no WebGL: released 3-D message; switch disabled; tiles still open readings
+PASS  A9 backdrop picture fails: the released backdrop line, as ?design=full
+
+7 passed, 1 failed (BREAK=integrity-in-panel, must fail A9)
+failed sections: A9
+exit 1

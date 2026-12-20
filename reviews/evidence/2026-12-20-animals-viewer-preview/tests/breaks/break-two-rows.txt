@@ -1,0 +1,12 @@
+PASS  A3 load: nothing chosen, nothing on, no row or card, introduction shown, both group notes
+FAIL  A3 zebra-botswana-Z3866: exactly its row/panel and reading; nothing switched  {"rows":["zebra-botswana-Z3866","white-shark-sa-118845","false-killer-whale-hawaii-98364","waved-albatross-galapagos-3275-30662"],"cards":["zebra-botswana-Z3866"],"corCard":false,"corAbout":false,"census":false,"pen":false,"intro":true,"pressed":["zebra-botswana-Z3866"],"checked":[]}
+FAIL  A3 white-shark-sa-118845: exactly its row/panel and reading; nothing switched  {"rows":["zebra-botswana-Z3866","white-shark-sa-118845","false-killer-whale-hawaii-98364","waved-albatross-galapagos-3275-30662"],"cards":["white-shark-sa-118845"],"corCard":false,"corAbout":false,"census":false,"pen":false,"intro":true,"pressed":["white-shark-sa-118845"],"checked":[]}
+FAIL  A3 false-killer-whale-hawaii-98364: exactly its row/panel and reading; nothing switched  {"rows":["zebra-botswana-Z3866","white-shark-sa-118845","false-killer-whale-hawaii-98364","waved-albatross-galapagos-3275-30662"],"cards":["false-killer-whale-hawaii-98364"],"corCard":false,"corAbout":false,"census":false,"pen":false,"intro":true,"pressed":["false-killer-whale-hawaii-98364"],"checked":[]}
+FAIL  A3 waved-albatross-galapagos-3275-30662: exactly its row/panel and reading; nothing switched  {"rows":["zebra-botswana-Z3866","white-shark-sa-118845","false-killer-whale-hawaii-98364","waved-albatross-galapagos-3275-30662"],"cards":["waved-albatross-galapagos-3275-30662"],"corCard":false,"corAbout":false,"census":false,"pen":false,"intro":true,"pressed":["waved-albatross-galapagos-3275-30662"],"checked":[]}
+PASS  A3 corridor: exactly its row/panel and reading; nothing switched
+PASS  A3 census: exactly its row/panel and reading; nothing switched
+PASS  A3 pressing the chosen tile again returns to the overview
+
+4 passed, 4 failed (BREAK=two-rows, must fail A3)
+failed sections: A3
+exit 1

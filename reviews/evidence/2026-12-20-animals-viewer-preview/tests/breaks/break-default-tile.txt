@@ -1,0 +1,18 @@
+PASS  A2a no released element in main (408) is lost or cloned by the host (disconnected set equals ?design=full: 5); no duplicate ids
+PASS  A2a 96 released id elements: same text as ?design=full; the only new ids are the host's
+FAIL  A2b overview: required content visible (8)  ["#cor-group-note"]
+PASS  A2b white-shark-sa-118845: required content visible (13)
+PASS  A2b corridor: required content visible (4)
+PASS  A2b census: required content visible (4)
+FAIL  A3 load: nothing chosen, nothing on, no row or card, introduction shown, both group notes  {"rows":["zebra-botswana-Z3866"],"cards":["zebra-botswana-Z3866"],"corCard":false,"corAbout":false,"census":false,"pen":false,"intro":true,"pressed":["zebra-botswana-Z3866"],"checked":[]}
+FAIL  A3 zebra-botswana-Z3866: exactly its row/panel and reading; nothing switched  {"rows":[],"cards":[],"corCard":false,"corAbout":false,"census":false,"pen":false,"intro":true,"pressed":[],"checked":[]}
+PASS  A3 white-shark-sa-118845: exactly its row/panel and reading; nothing switched
+PASS  A3 false-killer-whale-hawaii-98364: exactly its row/panel and reading; nothing switched
+PASS  A3 waved-albatross-galapagos-3275-30662: exactly its row/panel and reading; nothing switched
+PASS  A3 corridor: exactly its row/panel and reading; nothing switched
+PASS  A3 census: exactly its row/panel and reading; nothing switched
+PASS  A3 pressing the chosen tile again returns to the overview
+
+11 passed, 3 failed (BREAK=default-tile, must fail A3 A2)
+failed sections: A2b A3
+exit 1

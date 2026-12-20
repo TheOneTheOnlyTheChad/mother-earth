@@ -1,0 +1,10 @@
+FAIL  A20 retirement: DOM shape equals ?design=full in the same module state; focus from a tile goes to its released switch  {"r":{"stage":"an-globe-col,an-panel,cor-panel","x":0,"on":false,"jump":"#an-panel","doc":"MAIN","say":"an-panel","host":"retired"},"fo":"","diff":0}
+FAIL  A20 journey switch: still focused and visible after retirement, and usable  {"f0":"tgl-white-shark-sa-118845","f1":{"id":"","vis":true},"used":false}
+FAIL  A20 corridor switch: still focused and visible after retirement, and usable  {"f0":"cor-tgl","f1":{"id":"","vis":true},"used":false}
+FAIL  A20 census chart button: still focused and visible after retirement, and usable  {"f0":"cen-card-2","f1":{"id":"","vis":true},"used":false}
+FAIL  A20 open census detail: still focused and visible after retirement, and usable  {"f0":"cen-dh","f1":{"id":"","vis":true},"used":false}
+FAIL  A20 census Retry: still focused and visible after retirement  {"id":"","vis":true}
+
+0 passed, 6 failed (BREAK=no-focus-recovery, must fail A20)
+failed sections: A20
+exit 1
