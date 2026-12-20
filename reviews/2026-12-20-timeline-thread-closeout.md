@@ -45,7 +45,7 @@ Nothing new to retire. There are 19 remote heads; the three Timeline branches we
   - In total 210 files, 75,212,314 B were moved.
   - The 12 unique metadata files are kept in `_review/_retained-2026-12-19-timeline/` (12/12 OK).
   - Log: `reviews/evidence/2026-12-20-timeline-thread-closeout/mac-review-cleanup.md`.
-- **Mirror:** synced preserve-first to the final records head after this commit. That includes the governing copies GPT flagged (`START-HERE.md`, `docs/BACKLOG.md`). Results are in `mirror-sync.md` beside the cleanup log, written in the final records commit, and in the close-out reply.
+- **Mirror:** synced preserve-first to `b969582f`: 5,917/5,917 equal after the sync. 202 files were missing; 7 differed, and each differing copy was an older Git blob with no local edits, including the governing `START-HERE.md` and `docs/BACKLOG.md` GPT flagged. Log: `reviews/evidence/2026-12-20-timeline-thread-closeout/mirror-sync.md`. The mirror was then brought to the final records head. That includes the governing copies GPT flagged (`START-HERE.md`, `docs/BACKLOG.md`). Results are in `mirror-sync.md` beside the cleanup log, written in the final records commit, and in the close-out reply.
 - **Downloads:** only this thread's temporary inventory and sync files were used there, and they were removed. Trash and `_to_delete/` are left for Chad.
 
 ## 5. Container
