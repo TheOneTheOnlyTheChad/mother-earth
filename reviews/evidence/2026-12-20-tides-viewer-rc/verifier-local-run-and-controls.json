@@ -1,0 +1,44 @@
+{
+ "normal": {
+  "manifest_ok": true,
+  "checked": 212,
+  "ok": 212,
+  "bad": []
+ },
+ "tamper tides.html": {
+  "manifest_ok": true,
+  "checked": 212,
+  "ok": 211,
+  "bad": [
+   "tides.html"
+  ]
+ },
+ "tamper tides-viewer.js": {
+  "manifest_ok": true,
+  "checked": 212,
+  "ok": 211,
+  "bad": [
+   "tides-viewer.js"
+  ]
+ },
+ "tamper tides-viewer.css": {
+  "manifest_ok": true,
+  "checked": 212,
+  "ok": 211,
+  "bad": [
+   "tides-viewer.css"
+  ]
+ },
+ "tamper reviews/evidence/2026-12-20-tides-viewer-rc-manifest.json": {
+  "manifest_ok": false,
+  "checked": 212,
+  "ok": 212,
+  "bad": []
+ },
+ "after_restore": {
+  "manifest_ok": true,
+  "checked": 212,
+  "ok": 212,
+  "bad": []
+ }
+}

@@ -1,0 +1,65 @@
+PASS  [A fresh RC, 1440] the RC page with its bootstrap
+PASS  [A fresh RC, 1440] host on and fetched at the page's keys (?v=202612201000)
+PASS  [A fresh RC, 1440] 3-D scene running
+PASS  [A fresh RC, 1440] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [A fresh RC, 1440] controls work: First quarter → 90°, readout says so
+PASS  [A fresh RC, 1024] the RC page with its bootstrap
+PASS  [A fresh RC, 1024] host on and fetched at the page's keys (?v=202612201000)
+PASS  [A fresh RC, 1024] 3-D scene running
+PASS  [A fresh RC, 1024] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [A fresh RC, 1024] controls work: First quarter → 90°, readout says so
+PASS  [A fresh RC, 390] the RC page with its bootstrap
+PASS  [A fresh RC, 390] host on and fetched at the page's keys (?v=202612201000)
+PASS  [A fresh RC, 390] 3-D scene running
+PASS  [A fresh RC, 390] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [A fresh RC, 390] controls work: First quarter → 90°, readout says so
+PASS  [A4 fresh RC, 1440, no WebGL] host on and fetched at the page's keys (?v=202612201000)
+PASS  [A4 fresh RC, 1440, no WebGL] no-3-D: tdv-flat set
+PASS  [A4 fresh RC, 1440, no WebGL] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [A4 fresh RC, 1440, no WebGL] controls work: First quarter → 90°, readout says so
+PASS  [B old cache (main), reload, RC] the page itself was revalidated (tides.html served)
+PASS  [B old cache (main), reload, RC] host on and fetched at the page's keys (?v=202612201000)
+PASS  [B old cache (main), reload, RC] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [B old cache (main), reload, RC] controls work: First quarter → 90°, readout says so
+PASS  [C old cache (main), new page URL, RC] host on and fetched at the page's keys (?v=202612201000)
+PASS  [C old cache (main), new page URL, RC] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [C old cache (main), new page URL, RC] controls work: First quarter → 90°, readout says so
+PASS  [C2 old cache (main), new page URL, RC, 390] host on and fetched at the page's keys (?v=202612201000)
+PASS  [C2 old cache (main), new page URL, RC, 390] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [C2 old cache (main), new page URL, RC, 390] controls work: First quarter → 90°, readout says so
+PASS  [D fresh ?design=full, 1440] released page and no host file requested
+PASS  [D fresh ?design=full, 1440] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [D fresh ?design=full, 1440] controls work: First quarter → 90°, readout says so
+PASS  [E ?design=full, main cached] released page and no host file requested
+PASS  [E ?design=full, main cached] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [E ?design=full, main cached] controls work: First quarter → 90°, readout says so
+PASS  [E2 ?design=full, RC host cached] released page; no host code runs although its files are cached
+PASS  [E2 ?design=full, RC host cached] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [E2 ?design=full, RC host cached] controls work: First quarter → 90°, readout says so
+PASS  [F main page still cached, same URL, RC on the site] nothing re-fetched; the cached main page runs whole: no bootstrap, released page
+PASS  [F main page still cached, same URL, RC on the site] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [F main page still cached, same URL, RC on the site] controls work: First quarter → 90°, readout says so
+PASS  [N negative control: main page, RC files on the site] released page and no host file requested
+PASS  [N negative control: main page, RC files on the site] so the bootstrap is what delivers the host
+PASS  [N negative control: main page, RC files on the site] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [N negative control: main page, RC files on the site] controls work: First quarter → 90°, readout says so
+PASS  [R main page after the RC host was cached (rollback shape)] released page; cached host files are never used without the bootstrap
+PASS  [R main page after the RC host was cached (rollback shape)] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [R main page after the RC host was cached (rollback shape)] controls work: First quarter → 90°, readout says so
+PASS  [I host files missing, 1440] expected fallback: released page; the script is never requested (it waits for the style sheet)
+PASS  [I host files missing, 1440] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [I host files missing, 1440] controls work: First quarter → 90°, readout says so
+PASS  [I host files missing, 390] expected fallback: released page; the script is never requested (it waits for the style sheet)
+PASS  [I host files missing, 390] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [I host files missing, 390] controls work: First quarter → 90°, readout says so
+PASS  [J host script bytes differ (SRI)] expected fallback: script requested and refused by SRI; released page; style sheet inert
+PASS  [J host script bytes differ (SRI)] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [J host script bytes differ (SRI)] controls work: First quarter → 90°, readout says so
+PASS  [K host style sheet bytes differ (SRI)] expected fallback: style sheet refused; the script is never requested; released page
+PASS  [K host style sheet bytes differ (SRI)] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [K host style sheet bytes differ (SRI)] controls work: First quarter → 90°, readout says so
+PASS  [L style sheet served, script missing] expected fallback: the style sheet alone changes nothing (max-width as released, no class)
+PASS  [L style sheet served, script missing] coherent: exactly the host-on page or exactly the released page (never mixed)
+PASS  [L style sheet served, script missing] controls work: First quarter → 90°, readout says so
+
+63 passed, 0 failed
