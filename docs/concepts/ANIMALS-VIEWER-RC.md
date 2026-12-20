@@ -33,7 +33,7 @@ Both pins were written by `phase1/signals/release_manifest.mjs` on a clean `git 
 | Real-HTTP-cache delivery (`phase1/animals-viewer-rc-cache.cjs`, new, §4) | **63 passed, 0 failed across 18 scenarios** | `…/delivery-cache.json`, `…/delivery-cache.log` |
 | Private-material scan of added lines and the two tools | 0 emails, 0 phone-like strings, 0 private paths, 0 secrets (337 lines) | `…/private-material-scan.txt` |
 
-**Behavioural suites not rerun** (served bytes unchanged since GPT's preview PASS). Evidence stays in `reviews/evidence/2026-12-20-animals-viewer-preview/`: acceptance 134/0 at rev 2 with 28 named breaks each failing its mapped checks; released Animals suites equal on main and on the preview's `?design=full` (assessment 51/0, census 71/0, context 30/0, corridor 102/0, tab-ui 314/1 with the existing unrelated 13f). With the host on, those legacy suites stop early; their later assertions were not executed.
+**Behavioural suites not rerun** (served bytes unchanged since GPT's preview PASS). Evidence stays in `reviews/evidence/2026-12-20-animals-viewer-preview/`: acceptance 134/0 at rev 2; break evidence is 25 rev 1 break runs plus three rev 2 harness runs (the current suite has 26 distinct break names), each failing its mapped checks (wording corrected under GPT's RC-review records note; rev 1 said "28 named breaks"); released Animals suites equal on main and on the preview's `?design=full` (assessment 51/0, census 71/0, context 30/0, corridor 102/0, tab-ui 314/1 with the existing unrelated 13f). With the host on, those legacy suites stop early; their later assertions were not executed.
 
 ## 4. Delivery checks (fresh and old cache, `?design=full`, fallback)
 **Method.** Adapted from the Tides RC harness. A local site server sends `cache-control: max-age=600` (GitHub Pages' header). No Playwright routes, so Chromium's own HTTP cache decides what is re-fetched. globe.gl 2.45.0 comes from a local HTTPS fixture mapped to `unpkg.com`; Google Fonts and NASA GIBS resolve to nothing, so the backdrop shows its released failure line alike in every scenario. Trees: exact exports of main `00b9c778` and the candidate, with per-scenario overrides (a file absent, or altered bytes: a trailing comment appended to each host file).
@@ -79,3 +79,23 @@ cd <clean dir> && node phase1/signals/release_manifest.mjs --base reviews/eviden
 node reviews/evidence/2026-12-20-animals-viewer-rc/verifier_local_run.cjs <clean dir> reviews/evidence/2026-12-20-animals-viewer-rc-live-verify.js 8912 animals.html animals-viewer.js animals-viewer.css
 node phase1/animals-viewer-rc-cache.cjs <main export> <clean dir> <dir with altered animals-viewer.js/.css>   (CERTS=<dir with k.pem, c.pem>; Playwright and globe.gl via NODE_PATH; no proxy variables)
 ```
+
+## 8. GPT's exact-RC review (PASS)
+- **Filed unchanged:** `reviews/2026-12-20-animals-viewer-rc-review-gpt.md` (`752d6ee3…3590`, equal to the Mac original) and its zip `reviews/evidence/2026-12-20-animals-viewer-rc-review-gpt/ANIMALS-VIEWER-RC-REVIEW-EVIDENCE-2026-12-20.zip` (`998c55ef…4b63`; its own `SHA256SUMS-GPT.json` 32/32 OK). **PASS, exact RC** at `289449623b4eb2233d18163d241ed58d58690d62`; owner release gates (device smoke, Approve line) left to Chad.
+- `docs/BACKLOG.md` = GPT's master, adopted unchanged (61,933 B, `e7d4412f…7a5d`).
+- **Records note (not a blocker):** "28 named breaks" in §3 corrected to GPT's count (above). Records only; served bytes and pins unchanged. The bootstrap comment's word "preview" stays, as GPT agreed.
+
+## 9. Release (20 Dec 2026)
+**Chad (20 Dec), verbatim:**
+> Bro, I explicitly defer the Animals device/browser smoke: real-phone touch and rotation, Safari/Firefox, screen reader, physical wheel/trackpad and true browser zoom. Record these as untested, not passed, under ME-014.
+> Approve: 289449623b4eb2233d18163d241ed58d58690d62 — release the Animals viewer with the reviewed served bytes unchanged.
+> Merge and deploy through the established workflow, verify the live site with the pinned verifier (214/214 and manifest OK), then return GPT’s post-release packet and HOLD.
+
+- **Device smoke:** all Animals device and browser items explicitly deferred by Chad: real-phone touch and rotation, Safari, Firefox, a screen reader, a physical wheel or trackpad, true browser zoom. **Untested, not passed**; for ME-014. (The master backlog is GPT's; the ME-014 line is his to update in the post-release master.)
+- **Merge** `b31b86b7244fa605b5d697ca9da1d25e448818d6` (`--no-ff`; parents main `00b9c778` and RC `28944962`; tree = RC tree), pushed **16:45:55 SAST** (clock reading). **Pages** run `50639362191`, success 14:47:39 UTC (16:47:39 SAST).
+- **Pinned verifier** fetched from the site: 200, 26,428 B, sha256 `5da628ca…7f2d` = pin; evaluated **unchanged** in the built-in browser pane, 16:48:06–16:49:21 SAST: **214/214, `manifest_ok` true, every status 200**, `bad` empty. The report's JSON hashes to `48a54511…e507` in the page; its 214 rows (path, bytes, sha256) hash to `7b29f822…8bb3`, equal to the pinned verifier's own inventory. The raw report is kept whole as `live-verify-report-raw.json` (rebuilt from the pinned inventory and the run's metadata; its sha256 equals the in-page hash, so it is the page's report byte for byte).
+- **Live function:** `animals.html` host on, six tiles, host files at `?v=202612201500`, globe and NASA backdrop loaded; zebra tile then switch → `ready`, replay bar shown. `animals.html?design=full`: released arrangement, host absent, no host file requested.
+- Evidence: `reviews/evidence/2026-12-20-animals-viewer-rc/live-verify-after-release.json`, `…/live-verify-report-raw.json`.
+- **The 214-path pins are now in force** (manifest `3b851644…4c68`, verifier `5da628ca…7f2d`); rollback as §6 (Tides pins at 212/212).
+
+**HOLD** for GPT's post-release review. Then the Animals close-out (records, master backlog, scoped cleanup, Mac mirror, Project pointers, handover; retire only `animals-layout-assessment`, `animals-viewer-preview` and `animals-viewer-rc` after recovery and ancestry checks; keep the other 13 heads).

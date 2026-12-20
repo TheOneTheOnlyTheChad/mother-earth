@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 20 Dec 2026
 
+## 20 Dec, 16:51 SAST (clock reading) — **Animals viewer released**; live verifier 214/214; awaiting GPT's post-release review
+- **Chad (20 Dec):** explicit deferral of the Animals device/browser smoke (real-phone touch and rotation, Safari/Firefox, screen reader, physical wheel/trackpad, true browser zoom; untested, not passed, ME-014) and "Approve: 289449623b4eb2233d18163d241ed58d58690d62 — release the Animals viewer with the reviewed served bytes unchanged." (verbatim in `docs/concepts/ANIMALS-VIEWER-RC.md` §9).
+- Filed unchanged: GPT's exact-RC PASS `reviews/2026-12-20-animals-viewer-rc-review-gpt.md` (`752d6ee3…3590`) and zip (`998c55ef…4b63`, 32/32). `docs/BACKLOG.md` = GPT's master unchanged (61,933 B, `e7d4412f…7a5d`). RC §3 "28 named breaks" corrected per GPT's records note.
+- Merge `b31b86b7` (`--no-ff`, tree = RC `28944962`), pushed 16:45:55 SAST; Pages run `50639362191` success 16:47:39 SAST. Pinned verifier (fetched, sha = pin, unchanged): **214/214, `manifest_ok` true**, every status 200; raw report kept whole (`48a54511…e507`). Live: host on with six tiles, zebra journey ready; `?design=full` released, no host request.
+- **214-path pins in force.** **HOLD** for GPT's post-release review; then close-out.
+
 ## 20 Dec, 15:43 SAST (clock reading) — **Animals viewer RC prepared** on `animals-viewer-rc` (served candidate `7290e919`, unchanged); HOLD for GPT's exact-RC review
 - **Chad (20 Dec):** "go ahead with Animals viewer RC preparation from ead1bb750818c98b88a46b50cbc41829370e0c95. Keep the reviewed served bytes unchanged. Prepare the 214-path manifest and pinned verifier, run the clean-export/local verification and tamper controls, and complete the real-cache delivery checks. … This authorizes RC preparation only. No merge or deployment; my production Approve line follows once that exact candidate passes."
 - Pins (written by `release_manifest.mjs` on a clean export of `7290e919`): manifest `reviews/evidence/2026-12-20-animals-viewer-rc-manifest.json` 214 paths, `3b8516442604d370636dd24cb58a38a9b788fadafe2af899837c36b87f674c68` (added `animals-viewer.css`, `animals-viewer.js`; changed `animals.html`; removed 0); verifier `reviews/evidence/2026-12-20-animals-viewer-rc-live-verify.js` `5da628ca4b2399bc9d39aa14cd69ef212f2eff93ca025a02b98d0998b6a87f2d`. Base: Tides manifest `3be9fa9d…6b1a`.

@@ -1,0 +1,49 @@
+{
+ "what": "Pinned live verifier run after the Animals viewer release (merge b31b86b7)",
+ "site": "https://theonetheonlythechad.github.io/mother-earth/",
+ "pages_run": 50639362191,
+ "pages_success_utc": "2026-12-20T14:47:39Z",
+ "verifier_fetched_from_site": {
+  "status": 200,
+  "bytes": 26428,
+  "sha256": "5da628ca4b2399bc9d39aa14cd69ef212f2eff93ca025a02b98d0998b6a87f2d",
+  "equals_pin": true
+ },
+ "run": {
+  "browser": "Claude desktop built-in browser pane, Chad's Mac",
+  "code": "fetched verifier evaluated unchanged",
+  "started_sast": "16:48:06",
+  "ended_sast": "16:49:21",
+  "manifest_ok": true,
+  "checked": 214,
+  "ok": 214,
+  "bad": [],
+  "every_status_200": true,
+  "report_json_sha256_in_page": "48a545114e1543fac95a714dbd3f73b207dad85103509fa5b0e4edc7cd7de507",
+  "report_json_bytes": 34240,
+  "rows_path_bytes_sha256_hash_in_page": "7b29f8227028111a422d8c660d90bfb9f1558631ed3d15cc09568960c2e68bb3",
+  "rows_hash_equals_pinned_verifier_inventory": true,
+  "raw_report_file": "live-verify-report-raw.json (rebuilt from the pinned inventory plus the run's metadata; its sha256 equals the in-page report hash, so it is byte-identical to the page's JSON.stringify(report))"
+ },
+ "live_function": {
+  "animals.html": {
+   "host": "on",
+   "tiles": 6,
+   "host_files": [
+    "animals-viewer.css?v=202612201500",
+    "animals-viewer.js?v=202612201500"
+   ],
+   "globe": "ok",
+   "backdrop": "imagery",
+   "zebra": "tile then switch: choice zebra-botswana-Z3866, status ready, replay bar shown"
+  },
+  "animals.html?design=full": {
+   "host": "absent",
+   "tiles": 0,
+   "host_requests": 0,
+   "panel_in": "an-stage",
+   "jump": "#an-panel",
+   "globe": "ok"
+  }
+ }
+}
