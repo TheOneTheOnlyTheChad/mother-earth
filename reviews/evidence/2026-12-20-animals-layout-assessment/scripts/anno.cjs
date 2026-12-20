@@ -1,7 +1,7 @@
 // node anno.cjs <root> <outdir> <frames.json>: render each frame of the mockup (released page + mock host injected) and measure it
 const {chromium}=require('playwright');const fs=require('fs');const route=require('./serve.cjs');
 const [ROOT,OUT,FR]=process.argv.slice(2);const frames=JSON.parse(fs.readFileSync(FR));
-const MJS=fs.readFileSync(__dirname+'/mock/animals-viewer.mock.js','utf8'),MCSS=fs.readFileSync(__dirname+'/mock/animals-viewer.mock.css','utf8');
+const MJS=fs.readFileSync(__dirname+'/mock/rev1/animals-viewer.mock.js.txt','utf8'),MCSS=fs.readFileSync(__dirname+'/mock/rev1/animals-viewer.mock.css.txt','utf8');
 const SEL={globe:'#an-globe-box',backdrop:'#an-backdrop',replay:'#replay',legend:'#cor-legend',tiles:'.anv-tiles',tile1:'.anv-tile',tileCensus:'.anv-tile[data-s=census]',insp:'.anv-insp',panel:'#an-panel',corPanel:'#cor-panel',corTgl:'#cor-tgl',read:'.anv-read',census:'#an-census',zebraSw:'#tgl-zebra-botswana-Z3866',zebraCard:'#zebra-botswana-Z3866'};
 (async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const res={};
 for(const fr of frames){const ctx=await b.newContext({viewport:{width:fr.w,height:fr.h},hasTouch:fr.w<768});

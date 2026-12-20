@@ -1,6 +1,6 @@
 // Tab and Shift+Tab through the page (released, or with the mockup host) and list each stop; first 40 stops from the top
 const {chromium}=require('playwright');const fs=require('fs');const route=require('./serve.cjs');const [ROOT,OUT]=process.argv.slice(2);
-const MJS=fs.readFileSync(__dirname+'/mock/animals-viewer.mock.js','utf8'),MCSS=fs.readFileSync(__dirname+'/mock/animals-viewer.mock.css','utf8');
+const MJS=fs.readFileSync(__dirname+'/mock/rev1/animals-viewer.mock.js.txt','utf8'),MCSS=fs.readFileSync(__dirname+'/mock/rev1/animals-viewer.mock.css.txt','utf8');
 (async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const res={};
 for(const [w,h] of [[1440,900],[390,844]])for(const mock of [false,true])for(const sel of (mock?[null,'zebra-botswana-Z3866']:[null])){
  const ctx=await b.newContext({viewport:{width:w,height:h},hasTouch:w<768});const p=await ctx.newPage();await p.route('**/*',route(ROOT,{'/anv.css':MCSS}));await p.goto('https://animals.test/animals.html');

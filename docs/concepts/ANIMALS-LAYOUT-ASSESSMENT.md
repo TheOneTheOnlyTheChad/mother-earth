@@ -1,5 +1,16 @@
 # Animals: layout assessment against the viewer family (docs only, for GPT's review)
 
+**Rev 2, 20 Dec 2026 · Claude.** This revision answers GPT's rev 1 review (REVISE, docs only; supports option B's direction, R1–R4), filed unchanged:
+- **The review:** `reviews/2026-12-20-animals-layout-assessment-review-gpt.md` (sha256 `a1f0ec23…4d29`, equal to the Mac original).
+- **Its evidence zip:** `reviews/evidence/2026-12-20-animals-layout-assessment-review-gpt/ANIMALS-LAYOUT-ASSESSMENT-REVIEW-EVIDENCE-2026-12-20.zip` (sha256 `f14c8899…319c`; its own `SHA256SUMS-GPT.json` 63/63 OK).
+- **The backlog:** `docs/BACKLOG.md` = GPT's updated master, unchanged (61,980 B, sha256 `77496e19…6653`).
+
+The change list is §12. Every figure marked **rev 2** comes from a new container run of the rev 2 mock host (`scripts/mock/animals-viewer.mock.js.txt`), loaded by a bootstrap appended after the released scripts, as the proposal places it. Rev 1 figures are kept where they describe the released page.
+
+**Chad (20 Dec), verbatim, on the review:**
+> GPT supports option B’s direction but requests R1–R4 in his review. File the review/evidence unchanged and adopt the updated master backlog.
+> Revise the same docs branch, correct the contracts and representative mockups, then return rev 2 for focused recheck. No implementation preview yet.
+
 **Rev 1, 20 Dec 2026 · Claude.** Branch `animals-layout-assessment` from main `00b9c778794133c601b0285830cae11fe61882a7` (checked with `git ls-remote` before branching). This is docs and records only. No served file, data file, manifest, hub, Worker or setting changed, and nothing was acquired, built, merged or deployed. The 212-path pins (manifest `3be9fa9d…6b1a`, verifier `2538411e…2267`) stay in force. A clean-export `--check` on main gave "equal: 212 paths; added 2, changed 1, removed 0".
 
 **Chad (20 Dec), verbatim:**
@@ -43,34 +54,45 @@
 
 ## 0. Bottom line
 - **The released page is right about its rules and weak on layout.** The globe, the five switches and their rules work, and they are well guarded. What hurts is distance: what you choose and what it means are thousands of pixels apart (§1.3).
-  - **Desktop, 1440 × 900:** two of the five switches (albatross at 945 px, corridor at 1,328 px) are below the first screen. The study card for a journey starts at **5,488 px**. The page is 15,197 px.
-  - **Phone, 390 × 844:** the first switch is at 997 px, the study cards start at **12,658 px**, and the page is **27,352 px** (the penguin chart grid alone is 6,280 px).
-  - **Corridor on:** its legend (218 px desktop, 380 px phone) is inserted above the replay bar. At 1440 × 900 that pushes Play and the slider to 961 px, off the screen.
-- **Recommended: option B.**
-  - **Tiles:** six compact tiles (four journeys, the corridor, the penguin counts) open one subject at a time.
-  - **Viewer:** the globe stays the one viewer for journeys and the corridor.
-  - **Inspector:** shows the chosen subject's **released switch row, moved whole**.
-  - **Reading view:** directly under the viewer, it shows that subject's **released reading, moved whole**: a journey's study card (facts, assessment, population, regional context), the corridor record, or the penguin counts with the penguin assessment.
-  - **Nothing switches on by choosing a tile; the page opens all off.**
-- **What B changes, measured on container mockups** (the released page with a mock host injected; not the page):
-  - all six choices on the first screen at 1440 × 900 (tiles 171–552 px);
+  - **Desktop, 1440 × 900:** two of the five switches are below the first screen. A journey's study card starts at 5,488 px. The page is 15,197 px.
+  - **Phone, 390 × 844:** the first switch is at 997 px, the first study card at 12,658 px, and the page is 27,352 px.
+  - **Corridor on:** the corridor legend pushes the replay bar off the first screen at 1440 × 900.
+- **Still recommended: option B** (rev 2 contract).
+  - **Tiles:** six tiles choose **what to read and which switch to show**. They never switch anything on, and the page opens all off.
+  - **Viewer:** the globe stays the one viewer.
+  - **Inspector:** the chosen subject's **released switch row, moved whole**.
+  - **Reading view:**
+    - **for the overview and every journey:** the **whole released journeys text** (`.an-doc`). It keeps the shared introduction ("A journey here is a set of positions…", the archive note, the experimental sea-journey note) and "Replay time is not today" in place, and shows only the chosen journey's card (R1);
+    - **for the corridor:** its record;
+    - **for counts:** the census and the penguin assessment.
+- **Rev 2 contract** (R1–R3):
+  - **Hiding:** with a host class only. Released `hidden` attributes stay the modules' own.
+  - **Always visible:** the catalogue integrity line, above the tiles; and the live regions, in a container the host never hides.
+  - **Tile names and states:** follow released text and attributes through an exact mapping, including the census title, which only arrives after verification.
+  - **Phone link:** "Journey switches ↓" points to the tiles while the host runs.
+  - **Navigation:** one transition function handles every fragment, link, Back and Forward. Navigation never switches anything on.
+  - **A late host stays out:** if the visitor has already switched something on, opened a census detail or focused something in the page, it does not start.
+  - **Retirement** restores only what the host changed and returns focus to the released counterpart.
+- **Measured (rev 2 mockups at 1440 × 900):**
+  - all six choices on the first screen (171–552 px);
   - the chosen switch at 730 px;
-  - the replay bar under the backdrop line (667 px) with the corridor on or off;
-  - the chosen study card from 980 px instead of 5,488 px;
-  - the counts heading on the first screen (704 px instead of 2,292 px);
-  - page length with one subject open: 1,664–3,431 px on desktop and 2,690–4,617 px at 390 px.
-- **What B costs:**
-  - **Two presses to replay** (choose the tile, then press its switch). This is the family rule from Moon and SIGNALS: tiles never load.
-  - **At 1024 × 768** the tiles wrap and the chosen switch drops to 888 px, one scroll (released: 367 px).
-  - **On a phone** the first tile row starts at 823 px, only partly on the first screen (released first switch: 997 px).
-  - **Delivery:** a new optional host, two served files and the usual preview, RC and live-check cycle.
-- **Option C** (counts replacing the globe in the viewer frame) **is not recommended.** It hides the globe while a journey may be replaying, and on a phone it pushes the tiles to 8,933 px.
-- **Keeping the released layout (option A) remains a valid choice.** Its cost is the measured distances above.
-- **How, if chosen (D10):**
-  - an optional SRI-loaded host (`animals-viewer.js`, `animals-viewer.css`) started by a small bootstrap in `animals.html`;
-  - `animals.html?design=full` as the released page and the fallback, as on the other five pages;
-  - every released script, `style.css`, the data and the globe library stay byte-identical.
-  - **Budgets:** host JS ≤ 9,000 B, host CSS ≤ 4,000 B, `animals.html` ≤ +1,100 B. The host fetches nothing and switches nothing on.
+  - the replay bar at 667 px with the corridor on;
+  - the counts heading on the first screen (677 px);
+  - the chosen journey's card at 1,544 px, after the shared introduction (released 5,488 px);
+  - page 1,677–3,792 px.
+- **Measured (rev 2, phone 390 × 844):**
+  - the kept link at 777 px;
+  - tiles from 840 px, with the first row at 875 px, so **the tiles are below the first screen** and the link is the way to them;
+  - the chosen switch at 1,412 px;
+  - the zebra card at 2,547 px (released 12,658 px);
+  - page 2,861–6,995 px (released 27,352 px).
+- **The globe box is identical to the released one at every width measured** (A17).
+- **Costs:**
+  - two presses to replay a journey;
+  - at 1024 × 768 the chosen switch is at 888 px, one scroll down;
+  - on a phone the tiles start under the fold;
+  - the host is larger than rev 1 assumed. The rev 2 mock is 12,192 B with comments and 10,288 B without, so the proposed JS cap rises to 12,000 B (D10).
+- **Option C stays rejected. Keeping the released layout (option A) remains a valid choice.**
 
 ## 1. Inventory (main `00b9c778`)
 ### 1.1 Page structure (released order)
@@ -149,6 +171,8 @@ At 390 px, pressing a switch scrolls the globe to the top once (released `showGl
 - **390 px:** the "Journey switches ↓" link comes after "← World View".
 - **Focusables:** 65 at 1440 px, 66 at 390 px.
 
+**Globe box** (rev 2 run, separate box and state fields, R4): 1440 × 900: 729 × 486 at 136; 1024 × 768: 628 × 415 at 192; 768 × 1024: 728 × 520 at 192; 390 × 844: 366 × 420 at 283. Canvas 2 px smaller in each dimension (border).
+
 ### 1.3 Released findings that bear on the layout (none caused by this assessment)
 - **F1 · Switches below the first screen (desktop).** At 1440 × 900 and 1280 × 800 the albatross switch (945 px) and the corridor switch (1,328 px) are below the first screen; at 1024 × 768 they are at 1,118 and 1,540 px. Each switch row carries its full caveat and observation line, so five rows plus the corridor record cannot fit beside the globe.
 - **F2 · The corridor pushes the replay controls away.** The legend sits between the backdrop line and the replay bar. With a journey replaying, switching the corridor on moves Play and the slider down by the legend's height (294 px at 1440 px, 341 px at 1024 px, 473 px at 390 px), off the first screen at 1440 × 900 and 1024 × 768.
@@ -183,108 +207,189 @@ At 390 px, pressing a switch scrolls the globe to the top once (released `showGl
 - **Tides showed that tiles are wrong when there is one subject.** Animals has six (four journeys, one corridor, one count series), so tiles earn their place here.
 
 ## 3. Proposed layout
-### 3.1 Options compared (measured on container mockups)
+### 3.1 Options compared (A released; B rev 2 mock; C rev 1 mock)
 
-| | A · released | **B · tiles, inspector, reading view (recommended)** | C · counts in the viewer frame |
+| | A · released | **B · rev 2 (recommended)** | C · counts in the viewer frame |
 |---|---|---|---|
 | Choices on the first screen, 1440 × 900 | 3 of 5 switches | **all 6 tiles (171–552)** | all 6 tiles |
 | Chosen switch, 1440 × 900 | 293 (zebra) | 730 | 730 |
 | Replay bar, zebra + corridor, 1440 × 900 | 961 (off the screen) | **667** | 667 |
-| Chosen study card, 1440 × 900 | 5,488 | **980** | 980 |
-| Counts heading, 1440 × 900 | 2,292 | **704** | 136 (globe hidden) |
-| Page, 1440 × 900 | 15,197 | 1,664 (overview) – 3,431 (counts) | 3,816 (counts) |
-| First choice, 390 × 844 | 997 (switch) | 823 (tile row) | 823 |
-| Chosen study card, 390 × 844 | 12,658 | **1,563** | 1,563 |
-| Page, 390 × 844 | 27,352 | 2,690 (overview) – 4,617 (zebra chosen) | **9,443** (counts; tiles at 8,933) |
-| Presses to replay a journey | 1 | 2 (tile, then its switch) | 2 |
+| Chosen study card, 1440 × 900 | 5,488 | **1,544** (after the shared introduction) | — |
+| Counts heading, 1440 × 900 | 2,292 | **677** | 136 (globe hidden) |
+| Page, 1440 × 900 | 15,197 | 1,677 (overview) – 3,792 (zebra on) | 3,816 (counts) |
+| First choice, 390 × 844 | 997 (switch); link 777 | tiles 840 (first row 875); link 777 | — |
+| Chosen study card, 390 × 844 | 12,658 | **2,547** | — |
+| Page, 390 × 844 | 27,352 | 2,861 (overview) – 6,995 (shark chosen) | 9,443 (counts; tiles at 8,933) |
+| Presses to replay a journey | 1 | 2 | 2 |
 | Globe visible while reading counts | yes | **yes** | **no** |
+| Globe box, 1440 / 390 | 729 × 486 / 366 × 420 | **identical** | identical |
 
-- **A** keeps everything and pays F1–F6.
-- **B** fixes F1, F2, F4 and F5, and narrows F6. Its costs are the second press and the 1024 × 768 band (§3.2).
-- **C** puts counts in the frame. That works on desktop but hides the globe during a replay, and on a phone it puts the 7,964 px counts section above the tiles. Rejected.
-- **B′** (tiles are the released switches, compacted) was not mocked. Fitting five rows beside the globe would mean hiding the caveat and observation lines of the off rows, which takes dated-archive wording off the screen. Recorded as the D2(b) alternative.
+- **B fixes:** F1, F2, F4 and F5.
+- **B leaves F6 with a different shape on a phone:** the choices are still under the fold. The released link now leads to them.
+- **C** was measured with the rev 1 mock only. It stays rejected for the reasons in rev 1.
+- **B′** (tiles as compacted switches) stays unmocked and is the D2(b) alternative.
 
-### 3.2 Placement by width (D1, D2, D11)
-One DOM order serves every width: **globe column → tiles → inspector → reading view**. The globe column is as released, with the replay bar moved up (D5).
+### 3.2 Placement by width (D1, D2, D11; rev 2 measurements)
+One DOM order serves every width: **globe column → rail (integrity line, tiles, inspector) → reading view**. The globe column is as released, except that the status line and replay bar move up (D5).
 
-| Width | Layout (B) | Measured (mockups) |
+| Width | Layout (B) | Measured (rev 2) |
 |---|---|---|
-| ≥ 1280 px | Globe column (729 px) and a right rail (393 px). Tiles at the top of the rail, inspector under them; reading view full width under the stage. | 1440 × 900: tiles 171–552; zebra switch 730; replay 667; study card 980. 1280 × 800: tiles 171–552; switch 730; replay 613. |
-| 901–1279 px | Same two columns (released breakpoint). Tile names wrap to two lines. | 1024 × 768: tiles 192–701 (all on the first screen); chosen switch **888** (one scroll; released 367). |
-| ≤ 900 px | One column: globe column, then tiles in two columns (corridor and counts full width), inspector, reading view. | 768 × 1024: tiles 767–1,069; page 2,117 at load. 390 × 844: tiles 789–1,192 (first row 823); chosen switch 1,360; study card 1,563. 360 × 780: tiles from 759. |
+| ≥ 1280 px | Globe column (729 px) and right rail (393 px): integrity line (when shown), tiles, inspector; reading view full width under the stage. | 1440 × 900: tiles 171–552; inspector 573; zebra switch 730; replay 667; reading 980; card 1,544; page 3,792 (zebra on). |
+| 901–1279 px | Same two columns (released breakpoint). Tile names wrap. | 1024 × 768: tiles 192–701 (all on the first screen); chosen switch **888**; card 1,654. |
+| ≤ 900 px | One column: globe column (with the kept link), tiles in two columns (corridor and counts full width), inspector, reading view. | 768 × 1024: link 755; tiles 818 (first row 853); page 2,182. 390 × 844: link 777; tiles 840 (first row 875); chosen switch 1,412; page 2,861–6,995. |
 
-**Tiles:**
-- **Names:** copied at start-up from the released labels: the four switch labels, the corridor label and the census title ("African penguin: colony census, 1979 to 2019").
-- **Second line:** the released badge text plus the **live released state**: off / loading / replay / not shown for journeys; checking / unavailable / off / loading / shown / not shown for the corridor; "Census counts" for the counts. A failure therefore shows on its tile even when another subject is open.
-- **Groups:** three small group headings (D8):
-  - "Journeys on the globe · one at a time";
-  - "Corridor on the globe · its own switch";
-  - "Counts · not drawn on the globe".
-- **Behaviour:** tiles are buttons with `aria-pressed`, 44 px minimum height. Pressing the chosen tile again returns to the overview.
+D11 is now a measured trade-off: at 1024 × 768 the chosen switch is one scroll down, and on a phone the tiles are one link or one scroll down. Chad may accept either.
 
 ### 3.3 The inspector (D2, D3)
-- **Nothing chosen (startup, all off):** the released journeys heading and note ("Switch one journey on… Switching another on switches the first off. Nothing is on when the page opens.") and the released corridor heading and note ("…has its own switch and does not switch a journey off. Nothing is on when the page opens."). No switch row is shown.
-- **A journey chosen:** `#an-panel` with only that journey's row shown, moved whole, with its Land, Sea or Air heading. The other rows stay in the DOM, hidden. The one-at-a-time rule is in `animals-journey.js` by switch id, so it does not depend on where the rows are.
-- **The corridor chosen:** `#cor-panel` with its card. The record `#cor-about` moves to the reading view.
-- **Counts chosen:** the inspector is empty and hidden. The reading view starts directly under the globe column (704 px at 1440 px).
-- **Always visible, whatever is chosen:**
-  - the catalogue integrity line `#an-integrity` (moved whole to the top of the tile group);
-  - the three live regions `#an-say`, `#cor-say` and `#cen-say`. They are visually hidden already, and they move to a container that is never `hidden`, so announcements still reach screen readers. `#replay-say` stays inside the replay bar, which only the released code shows or hides, as released.
+- **Nothing chosen (startup, all off):** the released journeys and corridor headings and notes only. Land, Sea and Air headings are hidden while no row of theirs is shown (R4). In rev 1 the mock computed heading visibility before hiding the rows and left empty headings.
+- **A journey chosen:** `#an-panel` with only that journey's row and its group heading.
+- **The corridor chosen:** `#cor-panel` with its card.
+- **Counts chosen:** the inspector is hidden.
+- **Above the tiles, always:** the catalogue integrity line `#an-integrity` (moved whole). Rev 2 frame F3 shows it after a checksum failure, with counts chosen.
+- **Never hidden:** `#an-say`, `#cor-say` and `#cen-say` move to a host container that is never hidden. `#replay-say` stays in the replay bar, as released.
+- **How the host hides things:** only with its own class `anv-x`. It never sets or clears the `hidden` attribute, which the released modules own on the replay bar, legend, Retry buttons, `#cen-body`, `#cen-detail` and the integrity line.
 
-### 3.4 The reading view (D4, D6)
-One subject at a time, under the stage, full content width, each part moved whole:
-- **Nothing chosen:** the released introduction: "Recorded animal journeys", the archive note, the experimental note, and "Replay time is not today" with its paragraph.
-- **A journey:** its study card (facts, assessment, population, sample size; the zebra's regional context loads when it comes on screen, as released).
-- **The corridor:** `#cor-about` (areas in words, method, position and source).
-- **Counts:** `#an-census` (intro, dates, 22 charts, detail region), then `#as-penguin`, in the released order.
-- **Unchanged:** the dated-archive banner stays above the viewer. Every attribution, licence, citation, exclusion, gap and line-rule statement stays in its released card.
+### 3.4 The reading view (D4, D6; R1)
+The reading view holds four released blocks, each moved whole: `.an-doc`, `#cor-about`, `#an-census` and `#as-penguin`. What shows per state:
+
+| Chosen | Visible in the reading view |
+|---|---|
+| nothing | the whole `.an-doc` except the four study cards and their Land/Sea/Air headings: "Recorded animal journeys" and its paragraph ("A journey here is a set of positions recorded by a tag on one animal… the path between fixes was not recorded."), the archive note, the experimental note, and "Replay time is not today" with its paragraph |
+| a journey | the same shared text, **plus** the chosen card and its group heading, in released order (the card between the experimental note and "Replay time is not today") |
+| the corridor | `#cor-about` |
+| counts | `#an-census` then `#as-penguin` |
+
+- **Shared qualifications stay readable whenever a journey is chosen.** No released text is left in a container that stays hidden: every `.an-doc` paragraph is visible at the overview and with every journey.
+- **Measured (rev 2):**
+  - the experimental note at 1,305 px with the zebra chosen at 1440 px;
+  - the same note at 2,167 px, above the shark card (2,565 px), at 390 px (frame B12).
+- **The corridor and counts carry their own dated and attribution wording.** The journey introduction is not about them, so it is not shown with them.
 
 ### 3.5 The replay bar (D5)
-- **Move:** the bar goes directly under the backdrop line, followed by the status line, then the corridor legend and picture line. This is a move inside the globe column.
-- **Measured:** at 1440 × 900 the replay bar stays at 667 px with the corridor on (released 961 px). At 390 px it stays at 779 px after the press scroll.
-- **Unchanged:** the bar's own content, keys and live region.
+- **Move:** under the backdrop line come the status line (loading or failure), then the replay bar, then the corridor legend and picture line. These are moves inside the globe column.
+- **Measured (rev 2):** at 1440 × 900 the replay bar is at 667 px with the corridor on (legend 823 px; released replay 961 px).
+- **Unchanged:** the bar's content, keys and live region.
 
 ### 3.6 Without 3-D (F7)
-- **Released behaviour:** the globe box says "The globe needs 3-D graphics … The study details, sources and licences below remain available", and each switch row explains why it cannot be shown.
-- **In B:** tiles still open readings and the chosen row keeps its released explanation (mockups F1, F2).
-- **F7, a wording note:** in B the details "below" are shown one subject at a time. The sentence stays true, but a visitor must choose a tile to see a card. No wording change is proposed. It is flagged for GPT and Chad.
+- **Unchanged:** the released 3-D message stays in the globe box, and each row keeps its released explanation.
+- **Rev 2 frames:** F1 (1440, shark chosen: switch 730, card 1,492) and F2 (390: link 709, tiles 772).
+- **F7 stays a wording note:** "below remain available" is true, one subject at a time.
 
-## 4. Routing, history and fallback (D7)
-- **URL:** choosing a tile writes nothing to the URL, so the released anchors keep their meaning.
-- **`#journey=<id>`:** the host chooses that journey's tile first, then gives the switch focus and scrolls it to the centre, which is what `reveal()` does on the released page. Nothing is switched on. On `hashchange`, `animals-journey.js`'s own `reveal()` runs before the host's listener (it was registered first). The host therefore repeats the focus after showing the row. An unknown id does nothing.
-- **`#<study id>`** (the "Study, credit…" links), `#<study id>-context`: choose that journey's tile and scroll to the card.
-- **`#an-census`, `#cen-h`, `#as-penguin`:** choose counts.
-- **`#journeys`, `#an-archive`, `#an-experimental`, `#replay-time`:** the overview.
-- **`#an-panel`** (the phone link "Journey switches ↓"): kept. It moves to the inspector (D9).
-- **Hidden behaviour:** hidden cards are `hidden`, never removed.
-- **Moon comparison:** Moon used `replaceState` for tiles. Animals already has meaningful hashes, so D7(b) (`?show=`) is offered only as an alternative.
-- **Fallback:** `animals.html?design=full` is the released page. A late, broken or SRI-failed host leaves the released page untouched.
-- **Teardown:** restores every moved node, every `hidden` attribute and every attribute the host changed, in reverse order.
+### 3.7 Tile names and states: exact contract (R3)
+- **Timing:** the host starts when its bootstrap runs, after the released scripts have run, **not** when their data are ready. Names and states are therefore **live**: one `MutationObserver` per source watches it. Nothing is snapshotted.
+- **Names:**
+
+| Tile | Name | Source watched |
+|---|---|---|
+| each journey | the switch label `.ovl-tgl .t` (static in the page) | the label's text |
+| corridor | `#cor-label` (page text first, then repainted from the verified manifest) | `#cor-label` text |
+| counts | `#cen-title` once it is non-empty (filled only after verification), otherwise the section heading `#cen-h` ("Population counts") | `#cen-title` text |
+
+- **Meta:** released badge text · released state word.
+
+| Tile | State word | Derived from |
+|---|---|---|
+| journey | off · loading · replay · not shown | `[data-f=sw-state]` text |
+| corridor | checking · unavailable · off · loading · shown · not shown | `#cor-state` text |
+| counts | checking · ready · not shown | `#an-census[aria-busy="true"]` → checking; else `#cen-retry` not hidden → not shown; else ready |
+
+- **Style:** an exact-word table: active = replay, shown; busy = loading, checking; fail = not shown, unavailable; plain = off, ready. Any other word → `unknown`, a test failure. Rev 1's substring match wrongly treated "not shown" as active.
+- **Measured (rev 2):**
+  - **cold start (C5):** with the census answer delayed 3 s, the counts tile read "Population counts · Census counts · checking" at 0.3 s and 1.5 s, then "African penguin: colony census, 1979 to 2019 · Census counts · ready" at 5 s;
+  - **census failure (F4):** "Population counts · Census counts · not shown", in the failure style.
+- **Narrowed claim:**
+  - **What a tile shows:** its own subject's state word. A journey that fails to load reads "not shown" (the released row word).
+  - **What a tile does not show:** a journey-list checksum failure. The released rows still read "off" with their explanation (F3), so that failure is carried by the integrity line above the tiles, not by each tile.
+
+## 4. Routing, history and fallback (D7, D9; R2)
+- **The URL:** choosing a tile writes nothing to it.
+- **One transition function** maps a fragment to a chosen subject, plus a focus or scroll target. It runs on start (initial fragment), on `hashchange` (links, Back, Forward, typed fragments), and on a click on an in-page link whose fragment equals the current one (no `hashchange` fires then).
+- **Navigation never changes a switch.**
+
+**Mapping:**
+
+| Fragment | Chosen afterwards | Final target |
+|---|---|---|
+| `#journey=<known id>` | that journey | its switch focused, centred (the released `reveal()` runs first; the host repeats the focus after showing the row) |
+| `#journey=<unknown>`, an unknown id, empty | unchanged | nothing |
+| `#<study id>`, anything inside a study card (for example `#…-context`) | that journey | the card or element scrolled to the top; focus unchanged (as released anchors) |
+| `#an-census`, `#cen-h`, `#as-penguin`, inside them | counts | scrolled |
+| inside `#cor-panel` or `#cor-about` | corridor | scrolled |
+| `#journeys`, `#an-archive`, `#an-experimental`, `#replay-time` (the shared `.an-doc` text) | the current journey if one is chosen; otherwise the overview | scrolled |
+| `#an-panel` (typed) | the current journey if one is chosen; otherwise the overview | scrolled |
+| `#anv-choose` (the phone link while the host runs) | unchanged | the tiles scrolled to the top |
+
+**Phone link (D9 revised):**
+- While the host runs, "Journey switches ↓" has `href="#anv-choose"`. That target is the tile group: visible in every state, and always the way to the choices.
+- On retirement the released `#an-panel` is restored. `#an-panel` itself is not renamed or re-pointed.
+- Rev 1's choice (keep `#an-panel`) would have pointed at a hidden panel with the corridor or counts chosen.
+
+**Transitions, measured in the container with real link clicks and real history** (rev 2 check C2, 1440 and 390 px; `checks-rev2.json`):
+
+| Case | Result (both widths unless noted) |
+|---|---|
+| Initial `#journey=white-shark…` (host after released `reveal`) | shark chosen; its switch focused and in view; nothing on |
+| Choose the corridor tile while that hash remains | corridor chosen; focus on the tile; hash unchanged; nothing on |
+| Same fragment set again by script or address bar (no `hashchange`, no click) | choice unchanged (corridor). **Limit:** browsers fire nothing; only same-fragment *link clicks* are caught |
+| Phone link (390) | `#anv-choose`; tiles scrolled; choice unchanged |
+| Zebra tile, then its released study link | `#zebra-…`; zebra chosen; card scrolled; focus on the page (as released) |
+| Card link "Go to this journey's switch" | `#journey=zebra…`; zebra switch focused, in view; nothing on |
+| Back · Back again · Forward | each restores that entry's mapping (zebra card; shark switch focused at 1440, tiles at 390; zebra card) |
+| Unknown fragment | choice unchanged |
+| `#an-census` | counts chosen |
+| Back to the empty fragment | choice unchanged (counts) |
+| `#replay-time` while counts are chosen | the overview |
+| Census detail opened, Escape | detail closed by the released code; focus back on its chart button (`cen-card-1`) |
+
+**Late host and retirement:**
+- **Late host (C3):** with the zebra switched on before the host arrives, the host stays out (`state: skipped`, no tiles) and the page stays released.
+- **Retirement with focus on a tile (C4a):** focus moves to the tile's released counterpart (here `tgl-white-shark…`). After retirement:
+  - no host class remains;
+  - stage order is restored (`an-globe-col`, `an-panel`, `cor-panel`);
+  - the link `href` is `#an-panel` again;
+  - `.an-doc` is back in `main`;
+  - the live region is back in `#an-panel`.
+- **Counterparts:**
+  - a journey tile → its switch;
+  - corridor → `#cor-tgl`;
+  - counts → the first chart button, or Retry if the census failed.
+
+**Fallback:** `animals.html?design=full` is the released page; the host checks it before anything else.
 
 ## 5. Keyboard and focus
-- **Tab order (mock, real Tab presses):**
-  - 1440 px: header (8 stops) → "← World View" → **6 tiles** → (chosen) switch → study link → the card's links ("Go to this journey's switch", dataset, licence, assessment links) → …;
-  - at the overview, the tiles are followed directly by the next page content;
-  - 390 px: the same sequence.
-- **Replay controls:** they keep their place in the globe column, so with a journey on they come before the tiles, as in the released DOM.
-- **Unchanged:** the slider's arrow keys (fix to fix), Play/Pause, speed, "Journey area", the census detail's Escape, the corridor disclosure and the switch semantics (`role="switch"`, `aria-checked`, `aria-busy`, `aria-disabled`).
-- **Focus is never moved by choosing a tile.** Exceptions: the hash rules (§4), and the released scroll to the globe on a phone switch press.
-- **Gate:** the mock was measured for Tab order only. Shift+Tab, focus rings at every width, and the order a screen reader reads in are preview acceptance checks (A13–A15), not claims made here.
+**Full forward traversal, rev 2** (real Tab until focus wraps, `keyboard-rev2.json`):
+
+| State | 1440 px | 390 px |
+|---|---|---|
+| released, overview | 66 stops | 67 stops |
+| B, overview | 16 stops | 17 stops (the kept link included) |
+| B, zebra chosen | 23 stops | 24 stops |
+
+- **Invisible stops:** none in any run.
+- **Order:** header (8 stops) → "← World View" → (390: "Journey switches ↓") → 6 tiles → the chosen switch → its study link → the visible reading's links.
+- **Replay controls:** with a journey on, they come before the tiles, as in the released DOM order.
+- **Shift+Tab:**
+  - **Matches exactly:** in the overview states, released and B, the reverse run is the exact reverse.
+  - **Differs:** with the zebra card visible, and on the released page at 1440, it differs only because scrolling during the forward run brings the zebra regional context into view. That context is a released lazy block, and loading it adds its own stops (a "By month" table, "How these figures were made", source links).
+  - **Common stops:** they keep the same order in both directions in every B state.
+- **Unchanged keys:** the slider's arrow keys, Play/Pause, speed, "Journey area", the census detail's Escape (measured in C2), and the switch semantics.
+- **Focus is moved only by:** `#journey=` targets, retirement, the released scroll to the globe on a phone switch press, and the released census detail.
 
 ## 6. What must be preserved (map)
 
 | Chad's item | Where it lives (released) | In B |
 |---|---|---|
-| Dated-archive wording | banner `.an-top`; each caveat "A dated record, not current"; corridor "A dated product, not current"; census "nothing here is a live feed"; introduction; "Replay time is not today" | banner unchanged above the viewer; caveats in their rows (inspector); census and introduction in the reading view. No word changed. |
+| Dated-archive wording | banner `.an-top`; each caveat "A dated record, not current"; corridor "A dated product, not current"; census "nothing here is a live feed"; the journeys introduction (all paragraphs); "Replay time is not today" | banner unchanged above the viewer; caveats in their rows (inspector); the whole journeys text with every journey and at the overview (§3.4); census with counts. No word changed. |
 | Source attribution | facts rows dataset, licence, citation, paper; corridor record; census source; assessment citations | moved whole with their cards and sections |
 | Quality exclusions and gaps | "Left out", "Accuracy", "Line rule", "Changes made" rows; observation lines ("Not drawn for this animal…"); Argos experimental note; census missing-years note | unchanged inside moved nodes |
 | Replay controls | `#replay` | unchanged content, keys and live region; moved directly under the backdrop line (D5) |
 | One journey at a time | `animals-journey.js` (by switch id) | unchanged code; one row visible at a time in the inspector; tile states mirror it |
 | Independent corridor switch | `animals-corridor.js` | unchanged; its own tile and row; choosing another tile never switches it off |
-| All off at startup | both scripts; pagehide/pageshow reset | unchanged; no tile chosen at load (D3); tiles never switch on |
-| Deep links | `#journey=<id>`; card and section ids | honoured by choosing the matching tile first (§4) |
+| All off at startup | both scripts at page load | unchanged; no tile chosen at load (D3); tiles never switch on |
+| Return from another page (back/forward cache), per module (R3) | journey: `pagehide` switches the journey off and `pageshow` (persisted) repeats it. Corridor: `pagehide` cancels an in-flight request or a loading corridor; **a shown corridor with no request stays shown** on restore, and `pageshow` reloads its record only if it was not ready. Census: `pagehide` cancels an in-flight request | unchanged: the host adds no reset. The chosen tile is kept, and observers repaint tile states. A restored shown corridor reads "shown" on its tile. Source reading plus GPT's listener check; not a native bfcache test |
+| Deep links | `#journey=<id>`; card and section ids | §4 mapping and transitions (measured) |
 | Keyboard | as §1.2 | §5; tiles add 6 stops before the inspector |
-| Failure states | integrity line; per-row errors and Retry; status line; corridor record Retry; census Retry; no-3-D message; backdrop failure line | integrity line always visible; per-row errors in the chosen row and as "not shown"/"unavailable" on tiles; the rest unchanged in place |
+| Failure states | integrity line; per-row errors and Retry; status line; corridor record Retry; census Retry; no-3-D message; backdrop failure line | integrity line above the tiles, always visible (F3); per-row errors in the chosen row and as the row's own state word on its tile (§3.7); census failure on its tile (F4); the rest unchanged in place |
 
 ## 7. Implementation proposal (for a later branch preview, after decisions)
 ### 7.1 Reusable patterns
@@ -304,19 +409,31 @@ The family host pattern (Tides 2,568 B, Moon 17,827 B):
   - a real-cache delivery harness as for Tides;
   - a manifest and pinned verifier at RC.
 
-### 7.3 Loading and lifecycle
-- **Start-up:** the host starts after the released scripts have built the page. It reads labels, moves nodes, chooses nothing (or the hash's subject) and adds `body.anv-on`.
-- **Activation:** one synchronous step. Any fault calls teardown, and the page is the released page.
-- **No new state for the globe:** the host never calls into `ME.journey`, `ME.corridor` or `ME.census`. It only reads the state text they already paint.
+### 7.3 Loading, readiness and retirement (R3)
+- **Bootstrap:** placed after the released scripts. It does not wait for data. The modules' own startup acquisition goes on unchanged (§8.1 A1).
+- **Start (one synchronous step):**
+  1. `?design=full` → stay out.
+  2. **Late rule:** if the visitor has already switched a journey or the corridor on, opened a census detail, or focused anything in `main` other than a switch revealed by `#journey=`, stay out (`state: skipped`). The page stays released. No deadline is needed: the rule tests state, not time.
+  3. Check that all moved nodes exist, move them, build the tiles, apply the initial fragment.
+  4. Any throw → retire.
+- **Later faults:** every observer, click, `hashchange` and `pageshow` callback is wrapped; a throw retires the host. Measured (C4b): an injected observer fault retired the host; the replay bar was hidden by the released code after the visitor's own press, and the module state stayed the modules'.
+- **Retirement:** restores only what the host changed:
+  - moved nodes, to their recorded places, in reverse order;
+  - the attributes it set (only the phone link's `href`);
+  - its class `anv-x`, removed everywhere;
+  - the nodes it made, removed;
+  - focus, moved to the released counterpart when it was inside host DOM (§4).
+- **What retirement never restores:** snapshots of module-owned state (loading, Retry, detail, replay), because the host never wrote them.
+- **No new state for the globe:** the host reads the read-only `ME.*.state()` aids only for the late rule. It never calls into the modules otherwise.
 
-### 7.4 Budgets (D10)
-These are proposed caps, measured against the mock (5,252 B JS, 2,033 B CSS). The mock lacks teardown, hash handling and the integrity move, so the caps carry headroom for those.
+### 7.4 Budgets (D10, revised)
+These are proposed caps, against the rev 2 mock: 12,192 B with comments, 10,288 B without, and it covers the full rev 2 contract except SRI and the cache key.
 
 | File | Cap |
 |---|---|
-| `animals-viewer.js` | ≤ 9,000 B |
-| `animals-viewer.css` | ≤ 4,000 B |
-| `animals.html` | ≤ +1,100 B (Tides' bootstrap was 742 B) |
+| `animals-viewer.js` | ≤ **12,000 B** (rev 1 proposed 9,000 B, which the rev 2 contract does not fit) |
+| `animals-viewer.css` | ≤ 4,000 B (mock 2,100 B) |
+| `animals.html` | ≤ +1,100 B |
 | everything else served | +0 B |
 
 ### 7.5 Bounded preview sequence (only on Chad's go)
@@ -327,56 +444,74 @@ These are proposed caps, measured against the mock (5,252 B JS, 2,033 B CSS). Th
 
 ## 8. Validation plan
 ### 8.1 Acceptance cases (focused suite, on the preview)
-- **A1** At load nothing is on (journey `off`, corridor `off`), no tile is pressed, and the inspector shows the two released notes. The reading view shows the released introduction. No request is made for any journey or corridor file before a switch press: same request log as released.
-- **A2** Every released word in the stage, census, assessment and `.an-doc` is still in the DOM exactly once, and visible text is a subset of it: a text-inventory comparison against `?design=full`, allowing only the three group headings and the tile meta lines.
-- **A3** Choosing each tile shows exactly its row (or panel) and its reading. Choosing it again returns to the overview. No tile press changes `aria-checked` anywhere.
-- **A4** One at a time: zebra on, then choose shark and press its switch. Zebra switches off, its tile reads "off", shark loads, and the zebra tile never reads "replay" again. This is the released rule, checked through the tiles.
-- **A5** Corridor independence: zebra on, choose corridor, switch it on, choose zebra again. Both stay on and the replay continues.
-- **A6** The replay bar sits directly under the backdrop line, with the corridor on and off, at 1440, 1024, 768 and 390 px. Its content and keys are unchanged.
-- **A7** `#journey=<each id>` on load and on `hashchange`: that tile is chosen, its switch has focus and is in view, and nothing switches on. An unknown id leaves the page as is.
-- **A8** Every card and section anchor (§4) chooses the right subject and scrolls to it.
-- **A9** Failures:
-  - catalogue checksum failure: the integrity line is visible whatever is chosen, with Retry;
-  - a journey file failure: "not shown" on its tile, the error and Retry in its row when chosen;
-  - corridor record failure: "unavailable", both Retries;
-  - census failure;
-  - assessment file failure;
-  - no WebGL: the released message, and tiles still open readings;
-  - backdrop failure: the released line.
-- **A10** Announcements: live-region text for switch on/off, failure and census detail is still produced, by the same code, with the inspector hidden (`#an-say`, `#cor-say` and `#cen-say` never inside an ancestor the host hides; `#replay-say` as released).
-- **A11** The zebra regional context still waits until its card is on screen, and loads when the zebra tile is chosen and the card is scrolled to.
-- **A12** pagehide/pageshow (bfcache emulation): the page comes back all off, as released, with the tile states repainted.
-- **A13** Keyboard: Tab and Shift+Tab run through the whole page at 1440, 1024, 768 and 390 px. The sequence matches §5, every stop shows a focus ring, and nothing focusable is hidden.
-- **A14** The slider's arrow keys, Play/Pause, speed, "Journey area", the census detail's Escape and the corridor disclosure behave as released.
+- **A1 Requests at startup and on demand (R3).** Startup requests under `assets/animals/` equal the released set: rev 2 C1 measured 11 files in both (journey list, four study manifests, corridor list and manifest, population list, census manifest and data, assessments). The globe backdrop request equals released (1). No journey display file, corridor display file or regional picture is requested before its own switch press.
+- **A2a Node identity.** Every released element in `main` before the host starts is the same object afterwards (no clones), present exactly once. Its text equals `?design=full`. Copied tile names and meta, the three group headings and the tiles' container are the only new text, and are exempt by name.
+- **A2b Required visible content per chosen state.** Each listed element must pass `checkVisibility()` with non-empty text:
+  - **overview:** banner; `#journeys`; its paragraph; archive; experimental; `#replay-time`; both group notes;
+  - **each journey:** banner; the shared paragraphs; `#replay-time`; the row's caveat and observation line; the card's left-out, line-rule, accuracy, dataset, licence and citation rows;
+  - **corridor:** banner; `#cor-ev`; `#cor-obs`; `#cor-about`;
+  - **counts:** banner; the census note; `#cen-source`; the assessment.
+  - **Measured in the container (C6):** mock 0 missing in all four states; the `drop-caveat` break made `#ev-white-shark…` and `#cor-ev` fail.
+- **A3** Choosing each tile shows exactly its row or panel and its reading (§3.4). Choosing it again returns to the overview. No tile press changes `aria-checked`.
+- **A4** One at a time through the tiles: zebra on, then choose shark and press its switch. Zebra goes off, its tile reads "off", shark loads.
+- **A5** Corridor independence: zebra on, corridor on, choose zebra again. Both stay on and the replay continues.
+- **A6** The replay bar comes directly after the status line under the backdrop line, with the corridor on and off, at 1440, 1024, 768 and 390 px.
+- **A7** Every row of the §4 mapping and transition table, reached through visitor links and real Back/Forward. The final choice, focus and visibility are checked after both the released listener and the host listener have finished. Nothing switches on.
+- **A8** Late host: zebra on (and, separately, the corridor on, a census detail open, focus in a card) before the bootstrap → host skipped, page released, state untouched.
+- **A9** Failures, each as a fixture:
+  - journey-list checksum → integrity line visible above the tiles in every chosen state, with Retry, and Retry works (F3);
+  - one journey display file failing and retried → its tile "not shown", then "replay" after a good Retry;
+  - corridor record failing → "unavailable" with Retry, then ready;
+  - census failing → tile "Population counts · not shown", Retry, then the verified title (F4);
+  - assessment file failing;
+  - no WebGL;
+  - backdrop failure;
+  - delayed census → "checking" until ready (C5).
+- **A10** Announcements still come from the same code while the inspector or reading parts are hidden by the host. `#an-say`, `#cor-say` and `#cen-say` are never under a host-hidden ancestor.
+- **A11 Context, scoped.** With IntersectionObserver, the zebra context file is requested only when its block intersects the viewport, which in B needs the zebra chosen and the card scrolled. Without IntersectionObserver, it is requested at startup as released (C7: 1 request in both). The host requests nothing itself.
+- **A12 Return from another page (emulated):** per module as §6. A journey comes back off. A shown corridor with no request comes back shown, and its tile reads "shown". The chosen tile is kept. This is **not** an "all off" assertion.
+- **A13** Keyboard: full forward traversal at 1440, 1024, 768 and 390 px, with the counts of §5 for the same states, no invisible stop and a focus ring on every stop. Shift+Tab is the exact reverse for states with no lazy content in view, and the order of common stops matches otherwise.
+- **A14** The slider's arrow keys, Play/Pause, speed, "Journey area", the census detail's Escape and return focus, and the corridor disclosure behave as released.
 - **A15** The order a screen reader reads in (accessibility tree) matches the visual order at 390 px.
 - **A16** Layout at 360, 390, 768, 1024, 1280, 1440 and 1920 px:
-  - all tiles on the first screen from 1024 px up;
-  - the chosen switch on the first screen at ≥ 1280 × 800;
+  - tiles ≥ 44 px tall;
   - no horizontal overflow;
-  - tiles ≥ 44 px tall.
-- **A17** The globe keeps its released size at every width (the globe column is untouched).
-- **A18** `?design=full` serves the released page byte for byte in behaviour: no host, no class, released layout.
-- **A19** Fail-closed: SRI mismatch, a missing host file, a late host, or a thrown error during start each leave or restore the released page completely.
-- **A20** Teardown restores DOM order, `hidden` attributes and classes exactly: a DOM snapshot equals `?design=full`.
-- **A21** The host makes no request and starts no timer. The request logs are equal apart from the two host files.
-- **A22** Byte caps (§7.4) and served files: everything else byte-identical (manifest `--check`).
+  - at ≥ 1024 × 768 all tiles on the first screen;
+  - at ≥ 1280 × 800 the chosen switch on the first screen;
+  - at ≤ 900 px the phone link on the first screen (390 × 844: 777 px).
+- **A17** Globe box size and position equal released at every width, with box and state recorded in separate fields (rev 2: 729 × 486 at 1440; 628 × 415 at 1024; 728 × 520 at 768; 366 × 420 at 390).
+- **A18** `?design=full`: no host state, no class, released layout.
+- **A19** Fail-closed:
+  - SRI mismatch, missing host file → page untouched;
+  - a throw at start → retired before any visible change;
+  - a later callback fault → retired, with module state as the modules left it (C4b).
+- **A20** Retirement restores exactly what the host changed (§7.3), compared with a `?design=full` DOM snapshot taken in the same module states. Focus goes to the counterpart (C4a).
+- **A21** The host itself makes no request and starts no timer (request initiators, timer hooks).
+- **A22** Byte caps (§7.4); every other served file byte-identical (manifest `--check`).
 
-### 8.2 Failure checks (named breaks, each must make its assertion fail)
+### 8.2 Failure checks (named breaks, each must make the named check fail)
 | Break | Must fail |
 |---|---|
-| `tile-switches-on` (a tile press clicks the switch) | A1, A3 |
-| `default-tile` (first tile chosen at load) | A1 |
-| `drop-caveat` (hide `.cav` in the chosen row) | A2 |
+| `tile-switches-on` (a tile press clicks the switch) | A3 (`aria-checked` changed) |
+| `default-tile` (first tile chosen at load) | A3 (overview state), A2b (overview content) |
+| `drop-caveat` (hide `.cav`) | **A2b** (measured C6) |
+| `drop-intro-para` (leave the `#journeys` paragraph out of the reading) | A2b (overview and journey states) |
+| `snapshot-names` (tile names read once at start) | A9 (census tile stays "Population counts" after verification) |
+| `substring-style` (style by substring) | A9 ("not shown" styled active) |
 | `two-rows` (two journey rows visible) | A3 |
 | `tile-turns-off-corridor` | A5 |
 | `replay-under-legend` (released order kept) | A6 |
-| `no-hash-choose` | A7 |
-| `no-refocus` | A7 |
-| `integrity-in-panel` (integrity line left inside `#an-panel`) | A9 |
-| `live-in-panel` (live regions left in hidden ancestors) | A10 |
-| `remove-cards` (cards removed, not hidden) | A2, A20 |
+| `no-refocus` (rely on released `reveal` only) | A7 (`#journey=` with another subject chosen) |
+| `no-same-link` (no same-fragment click handling) | A7 (repeat link) |
+| `jump-to-panel` (phone link left at `#an-panel`) | A7 (phone link with corridor or counts chosen) |
+| `ignore-late` (no late rule) | A8 |
+| `integrity-in-panel` | A9 (integrity line hidden with counts chosen) |
+| `live-in-panel` | A10 |
+| `hide-with-hidden-attr` (host uses `hidden`) | A20 (module-owned `hidden` overwritten on retirement) |
+| `reset-corridor-on-show` | A12 |
+| `remove-cards` | A2a |
+| `no-focus-recovery` | A20 (focus left on `body`) |
 | `eager-context` | A11 |
-| `no-teardown` | A19, A20 |
 | `host-fetch` | A21 |
 | `oversize` | A22 |
 
@@ -386,13 +521,10 @@ These are proposed caps, measured against the mock (5,252 B JS, 2,033 B CSS). Th
 
 ### 8.4 Known limits (carried, not solved here)
 - No device, Safari, screen reader or real GPU (ME-014).
-- The mock is a layout probe: it lacks teardown, hash handling, the integrity move and focus restoration. Its Tab runs cover 40 stops from the top only.
-- **Mock differences from this proposal:**
-  - the mock hid the phone "Journey switches ↓" link; the proposal keeps it (D9);
-  - the mock left `#an-integrity` inside the journeys panel;
-  - the backdrop picture in the container was a stand-in, and the regional corridor picture failed (a container artefact).
+- The rev 2 container checks (C1–C7, `checks-rev2.json`) are bounded probes, not the preview suite. Back/forward-cache behaviour is from source reading, not a native test.
+- **Rev 2 mock** implements the proposal's contract (moves, class hiding, integrity line, link, live regions, mapping and transitions, late rule, retirement and focus recovery) but not SRI, the cache key or the bootstrap file. Option C was not re-mocked. The backdrop picture was a stand-in, and the regional corridor picture failed in the container (fixtures).
 
-## 9. Decisions for Chad (after GPT's review)
+## 9. Decisions for Chad (after GPT's recheck)
 | # | Decision | Options | Recommended |
 |---|---|---|---|
 | D1 | Layout | (a) B: tiles, inspector, reading view · (b) A: keep released · (c) C: counts in the viewer frame | **(a)** |
@@ -400,51 +532,70 @@ These are proposed caps, measured against the mock (5,252 B JS, 2,033 B CSS). Th
 | D3 | Startup | (a) nothing chosen: released notes in the inspector, released introduction in the reading view · (b) first tile chosen (still all off) | **(a)** |
 | D4 | Counts and assessments | (a) reading view under the viewer, globe kept · (b) in the viewer frame (option C) | **(a)** |
 | D5 | Replay bar | (a) directly under the backdrop line, before the corridor legend · (b) released order | **(a)** |
-| D6 | Reading view content | (a) one subject at a time (others hidden, not removed) · (b) the chosen card first, then all the others | **(a)** |
+| D6 | Reading view content | (a) one subject at a time, with the whole shared journeys text at the overview and with every journey (§3.4) · (b) the chosen card first, then all the others | **(a)** |
 | D7 | URL | (a) choosing writes nothing; released anchors choose their subject · (b) `replaceState ?show=<id>` as on Moon | **(a)** |
 | D8 | New words | (a) three group headings (§3.2) and tile meta built from released text · (b) no group headings | **(a)** |
-| D9 | Phone link "Journey switches ↓" | (a) keep (to the inspector) · (b) hide while the host runs | **(a)** |
-| D10 | Delivery and budgets | optional SRI host, `?design=full` fallback; JS ≤ 9,000 B, CSS ≤ 4,000 B, `animals.html` ≤ +1,100 B, all else +0 | **accept** |
-| D11 | 901–1279 px band | (a) accept the chosen switch one scroll down at 1024 × 768 (tiles on screen) · (b) tighten tiles at that band (preview measurement) | **(a)** |
+| D9 | Phone link "Journey switches ↓" | (a) kept, pointing to the tiles (`#anv-choose`) while the host runs; `#an-panel` restored on retirement · (b) kept at `#an-panel` (hidden with the corridor or counts chosen) · (c) hidden while the host runs | **(a)** (revised) |
+| D10 | Delivery and budgets | optional SRI host, `?design=full` fallback; JS ≤ **12,000 B**, CSS ≤ 4,000 B, `animals.html` ≤ +1,100 B, all else +0 | **accept** (revised) |
+| D11 | Measured scrolling trade-offs | (a) accept: at 1024 × 768 the chosen switch at 888 px (one scroll); at 390 × 844 the tiles from 840 px, reached by the kept link at 777 px · (b) tighten tiles at those widths (a preview measurement) | **(a)** |
 
 Implementation, a branch preview, merge and deployment each wait for Chad's separate go.
 
 ## 10. Records
-- This file; `STATUS.md` (20 Dec entry); `docs/BACKLOG.md` (ME-046, the docs-only selection; top status line).
-- **Evidence:** `reviews/evidence/2026-12-20-animals-layout-assessment/`:
-  - `released-layout.json` and `released-parts.json` (measure1/2);
-  - `mockup-layout.json` (anno);
-  - `keyboard-first40.json`;
-  - `released/` (10 raw released frames);
-  - `mockups/` (18 annotated frames);
-  - `scripts/` (route handler, measurement, mock host `animals-viewer.mock.js.txt` 5,252 B and `.css.txt` 2,033 B, compose).
-- **Inputs at main `00b9c778`** (sha256 prefixes):
+- This file; `STATUS.md` (20 Dec entries); `docs/BACKLOG.md` (GPT's master, unchanged, including ME-046).
+- **GPT's rev 1 review and zip** (filed unchanged; §0 preamble).
+- **Evidence:** `reviews/evidence/2026-12-20-animals-layout-assessment/`.
+  - **Rev 1:**
+    - `released-layout.json`, `released-parts.json`, `mockup-layout.json`, `keyboard-first40.json`, `released/` and `mockups/` (18 rev 1 frames);
+    - scripts `serve.cjs`, `fonts.css.js`, `measure1.cjs`, `measure2.cjs`, `anno.cjs`, `keyboard.cjs`, `compose.py`, `frames.json`;
+    - the rev 1 mock at `scripts/mock/rev1/animals-viewer.mock.js.txt` and `.css.txt`. `anno.cjs` and `keyboard.cjs` now read those paths (R4; the tools previously named a `mock/…js` path that was not committed).
+  - **Rev 2:**
+    - `mockup-layout-rev2.json` (separate `globeBox`, `globeCanvas` and `globeState` fields), `checks-rev2.json` (C1–C7), `keyboard-rev2.json`, `mockups-rev2/` (15 frames);
+    - scripts `harness.cjs`, `anno2.cjs`, `frames2.json`, `checks2.cjs`, `keyboard2.cjs`, `compose2.py`;
+    - the rev 2 mock `scripts/mock/animals-viewer.mock.js.txt` (12,192 B) and `.css.txt` (2,100 B).
+  - **How to rerun:** the tools run from `scripts/` with the mock files at those `.txt` paths.
+- **Inputs at main `00b9c778`** (unchanged), sha256 prefixes as rev 1:
   - `animals.html` `98bbb427`, `animals.js` `8068ed5b`, `animals-journey.js` `e5d54d29`;
   - `animals-corridor.js` `79eca28b`, `animals-census.js` `b0de8bbe`, `animals-context.js` `a12594c1`;
   - `animals-assessment.js` `83829f94`, `animals-globe.js` `c196b738`, `style.css` `18d36674`.
 
-## 11. Mockup index (what each frame shows)
-`reviews/evidence/2026-12-20-animals-layout-assessment/mockups/`. Pink header: mockup. Grey header: released render. Every frame carries its own numbered legend.
+## 11. Mockup index (rev 2 representative frames)
+`reviews/evidence/2026-12-20-animals-layout-assessment/mockups-rev2/`. Pink header: rev 2 mockup. Grey header: released render. Each frame has its own numbered legend. The rev 1 frames in `mockups/` stay as the rev 1 record; C1 and C2 (option C) exist only there.
 
 | Frame | Shows |
 |---|---|
-| R1-1440-released | Released first screen; F1 (switches below the screen) |
-| R2-768-released | Released, one column |
-| R3-390-released | Released phone; F6 |
-| B1-1440-overview | B at load: tiles, released notes, released introduction |
-| B2-1440-zebra-on | Zebra chosen and on: row in the inspector, replay under the globe, study card from 980 px |
-| B3-1440-corridor-with-zebra | Corridor on while the zebra replays; replay bar above the legend (F2 fixed) |
-| B4-1440-census | Counts chosen: census from 704 px, penguin assessment after it |
-| B5-1280x800-zebra-on | 1280 × 800: everything pressed is on the first screen |
-| B6-1024x768-zebra | The 901–1279 px band cost (D11) |
-| B7-768-overview-full | Tablet, one column, whole page |
-| B8-390-overview | Phone first screen |
-| B9-390-zebra-selected-full | Phone, zebra chosen, whole page (4,617 px) |
-| B10-390-zebra-on | Phone after the press: released scroll to the globe |
-| B11-360-overview | 360 × 780 |
-| F1-1440-nogl | No WebGL, shark chosen (F7) |
-| F2-390-nogl | No WebGL, phone |
-| C1-1440-census-in-viewer | Option C, desktop (comparison) |
-| C2-390-census-in-viewer | Option C, phone: tiles at 8,933 px (rejected) |
+| R1-1440-released, R3-390-released | Released, with globe box geometry |
+| B1-1440-overview | Load: tiles, notes only (no empty headings), the full journeys introduction |
+| B2-1440-zebra-on | Zebra chosen and on: switch 730, replay 667, shared text then card 1,544 |
+| B3-1440-corridor-with-zebra | Corridor on while the zebra replays; replay above the legend |
+| B4-1440-census | Counts chosen: reading from 677 |
+| B6-1024x768-zebra | D11: chosen switch at 888 |
+| B7-768-overview | Tablet: kept link to the tiles |
+| B8-390-overview | Phone first screen with the kept link (777); tiles from 840 |
+| B9-390-zebra-full | Phone, zebra chosen: shared text then card |
+| B12-390-shark-full | Phone, shark chosen: experimental note above the card (R1) |
+| F1-1440-nogl, F2-390-nogl | No WebGL |
+| F3-1440-integrity-failure | Journey-list checksum failure: integrity line above the tiles, counts chosen |
+| F4-390-census-failure | Census failure on its tile |
 
-Released raw frames (in `released/`): 1440, 1024, 768 and 390 first screens; no-WebGL 1440 and 390; zebra on, and zebra plus corridor, at 1440 and 390.
+## 12. Changes from rev 1 (GPT's review)
+- **R1 · The complete introduction.**
+  - The whole `.an-doc` moves into the reading view, so nothing is left in a container that stays hidden. That includes the omitted paragraph "A journey here is a set of positions…".
+  - The shared text is visible at the overview and with every journey (§3.4). The experimental note is measured above the shark card (B12).
+  - A2 is split into A2a (node identity and text, with copied tile text exempt by name) and A2b (required visible content per state). `drop-caveat` now fails A2b, measured (C6). Every break is tied to the check it can fail (§8.2).
+- **R2 · Routing and focus.**
+  - D9 revised: the phone link targets the tiles while the host runs, and `#an-panel` is restored on retirement.
+  - The mapping table and a measured transition table (§4) cover: initial deep link; corridor chosen while an old hash remains; a same fragment set without a click (a limit); the phone link; the study and card links; Back, Back again and Forward; an unknown fragment; the empty fragment; shared-text fragments from counts; census Escape; late host; and retirement with focus on a tile.
+- **R3 · Readiness, requests and lifecycle.**
+  - Tile names and states are live and exact (§3.7), including the census title after verification, census and corridor failure, and the exact style words. The failure claim is narrowed (the integrity line carries a list failure).
+  - A1 now matches the released startup acquisition (11 files) and gates only display files and pictures. The context is scoped with and without IntersectionObserver (C7).
+  - Return from another page is described per module: a shown corridor stays shown (A12).
+  - Added: the late-host rule, wrapped callbacks, and retirement that touches host-owned changes only, with hiding by host class.
+  - JS cap revised to 12,000 B.
+- **R4 · Measured proposal.**
+  - 15 representative frames regenerated with the kept link and the integrity line above the tiles, including integrity and census failures and no WebGL.
+  - Separate `globeBox`, `globeCanvas` and `globeState` fields; A17 is stated in those terms.
+  - The empty Land/Sea/Air headings at the overview are fixed.
+  - First-screen, chosen-switch and page-length figures and D11 are updated from the rev 2 runs.
+  - Tool paths fixed (§10).
+  - The review packet README now limits its identity claim to committed files.

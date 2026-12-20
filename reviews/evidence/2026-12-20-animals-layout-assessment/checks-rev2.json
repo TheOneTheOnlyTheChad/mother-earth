@@ -1,0 +1,494 @@
+{
+ "C1-released": {
+  "startup": [
+   "/assets/animals/african-penguin-census-R1.json",
+   "/assets/animals/african-penguin-census-R1.manifest.json",
+   "/assets/animals/assessments-R1.json",
+   "/assets/animals/corridors-R1.catalog.json",
+   "/assets/animals/false-killer-whale-hawaii-R1.manifest.json",
+   "/assets/animals/journeys-R1.catalog.json",
+   "/assets/animals/mule-deer-east-walker-corridor-R1.manifest.json",
+   "/assets/animals/populations-R1.catalog.json",
+   "/assets/animals/waved-albatross-galapagos-R1.manifest.json",
+   "/assets/animals/white-shark-sa-R1.manifest.json",
+   "/assets/animals/zebra-botswana-R1.manifest.json"
+  ],
+  "afterBrowse": [
+   "/assets/animals/african-penguin-census-R1.json",
+   "/assets/animals/african-penguin-census-R1.manifest.json",
+   "/assets/animals/assessments-R1.json",
+   "/assets/animals/corridors-R1.catalog.json",
+   "/assets/animals/false-killer-whale-hawaii-R1.manifest.json",
+   "/assets/animals/journeys-R1.catalog.json",
+   "/assets/animals/mule-deer-east-walker-corridor-R1.manifest.json",
+   "/assets/animals/populations-R1.catalog.json",
+   "/assets/animals/waved-albatross-galapagos-R1.manifest.json",
+   "/assets/animals/white-shark-sa-R1.manifest.json",
+   "/assets/animals/zebra-botswana-R1.manifest.json",
+   "/assets/animals/zebra-botswana-Z3866-context-R1.json"
+  ],
+  "ondemandBeforeAnyPress": [
+   "/assets/animals/zebra-botswana-Z3866-context-R1.json"
+  ],
+  "gibs": 1
+ },
+ "C1-mock": {
+  "startup": [
+   "/assets/animals/african-penguin-census-R1.json",
+   "/assets/animals/african-penguin-census-R1.manifest.json",
+   "/assets/animals/assessments-R1.json",
+   "/assets/animals/corridors-R1.catalog.json",
+   "/assets/animals/false-killer-whale-hawaii-R1.manifest.json",
+   "/assets/animals/journeys-R1.catalog.json",
+   "/assets/animals/mule-deer-east-walker-corridor-R1.manifest.json",
+   "/assets/animals/populations-R1.catalog.json",
+   "/assets/animals/waved-albatross-galapagos-R1.manifest.json",
+   "/assets/animals/white-shark-sa-R1.manifest.json",
+   "/assets/animals/zebra-botswana-R1.manifest.json"
+  ],
+  "afterBrowse": [
+   "/assets/animals/african-penguin-census-R1.json",
+   "/assets/animals/african-penguin-census-R1.manifest.json",
+   "/assets/animals/assessments-R1.json",
+   "/assets/animals/corridors-R1.catalog.json",
+   "/assets/animals/false-killer-whale-hawaii-R1.manifest.json",
+   "/assets/animals/journeys-R1.catalog.json",
+   "/assets/animals/mule-deer-east-walker-corridor-R1.manifest.json",
+   "/assets/animals/populations-R1.catalog.json",
+   "/assets/animals/waved-albatross-galapagos-R1.manifest.json",
+   "/assets/animals/white-shark-sa-R1.manifest.json",
+   "/assets/animals/zebra-botswana-R1.manifest.json",
+   "/assets/animals/zebra-botswana-Z3866-context-R1.json"
+  ],
+  "ondemandBeforeAnyPress": [
+   "/assets/animals/zebra-botswana-Z3866-context-R1.json"
+  ],
+  "gibs": 1
+ },
+ "C2-1440": [
+  [
+   "initial #journey=shark (host after released reveal)",
+   {
+    "hash": "#journey=white-shark-sa-118845",
+    "sel": "white-shark-sa-118845",
+    "state": "on",
+    "focus": "tgl-white-shark-sa-118845",
+    "focusInView": true,
+    "j": "off",
+    "cor": "off",
+    "on": 0
+   }
+  ],
+  [
+   "tile corridor while #journey=shark remains",
+   {
+    "hash": "#journey=white-shark-sa-118845",
+    "sel": "corridor",
+    "state": "on",
+    "focus": "anv-tile",
+    "focusInView": true,
+    "j": "off",
+    "cor": "off",
+    "on": 0
+   }
+  ],
+  [
+   "same hash set again (no hashchange)",
+   {
+    "hash": "#journey=white-shark-sa-118845",
+    "sel": "corridor",
+    "state": "on",
+    "focus": "anv-tile",
+    "focusInView": true,
+    "j": "off",
+    "cor": "off",
+    "on": 0
+   }
+  ],
+  [
+   "zebra tile, then its study link #zebra-…",
+   {
+    "hash": "#zebra-botswana-Z3866",
+    "sel": "zebra-botswana-Z3866",
+    "state": "on",
+    "focus": "doc animals anv-on",
+    "focusInView": true,
+    "j": "off",
+    "cor": "off",
+    "on": 0
+   }
+  ],
+  [
+   "card link \"Go to this journey's switch\" #journey=zebra",
+   {
+    "hash": "#journey=zebra-botswana-Z3866",
+    "sel": "zebra-botswana-Z3866",
+    "state": "on",
+    "focus": "tgl-zebra-botswana-Z3866",
+    "focusInView": true,
+    "j": "off",
+    "cor": "off",
+    "on": 0
+   }
+  ],
+  [
+   "Back",
+   {
+    "hash": "#zebra-botswana-Z3866",
+    "sel": "zebra-botswana-Z3866",
+    "state": "on",
+    "focus": "doc animals anv-on",
+    "focusInView": true,
+    "j": "off",
+    "cor": "off",
+    "on": 0
+   }
+  ],
+  [
+   "Back again",
+   {
+    "hash": "#journey=white-shark-sa-118845",
+    "sel": "white-shark-sa-118845",
+    "state": "on",
+    "focus": "tgl-white-shark-sa-118845",
+    "focusInView": true,
+    "j": "off",
+    "cor": "off",
+    "on": 0
+   }
+  ],
+  [
+   "Forward",
+   {
+    "hash": "#zebra-botswana-Z3866",
+    "sel": "zebra-botswana-Z3866",
+    "state": "on",
+    "focus": "doc animals anv-on",
+    "focusInView": true,
+    "j": "off",
+    "cor": "off",
+    "on": 0
+   }
+  ],
+  [
+   "unknown fragment",
+   {
+    "hash": "#no-such-id",
+    "sel": "zebra-botswana-Z3866",
+    "state": "on",
+    "focus": "doc animals anv-on",
+    "focusInView": true,
+    "j": "off",
+    "cor": "off",
+    "on": 0
+   }
+  ],
+  [
+   "#an-census",
+   {
+    "hash": "#an-census",
+    "sel": "census",
+    "state": "on",
+    "focus": "doc animals anv-on",
+    "focusInView": true,
+    "j": "off",
+    "cor": "off",
+    "on": 0
+   }
+  ],
+  [
+   "Back to empty fragment",
+   {
+    "hash": "",
+    "sel": "census",
+    "state": "on",
+    "focus": "doc animals anv-on",
+    "focusInView": true,
+    "j": "off",
+    "cor": "off",
+    "on": 0
+   }
+  ],
+  [
+   "#replay-time from counts",
+   {
+    "hash": "#replay-time",
+    "sel": null,
+    "state": "on",
+    "focus": "doc animals anv-on",
+    "focusInView": true,
+    "j": "off",
+    "cor": "off",
+    "on": 0
+   }
+  ],
+  [
+   "census detail opened, Escape",
+   {
+    "hash": "#replay-time",
+    "sel": "census",
+    "state": "on",
+    "focus": "cen-card-1",
+    "focusInView": true,
+    "j": "off",
+    "cor": "off",
+    "on": 0
+   }
+  ]
+ ],
+ "C2-390": [
+  [
+   "initial #journey=shark (host after released reveal)",
+   {
+    "hash": "#journey=white-shark-sa-118845",
+    "sel": "white-shark-sa-118845",
+    "state": "on",
+    "focus": "tgl-white-shark-sa-118845",
+    "focusInView": true,
+    "j": "off",
+    "cor": "off",
+    "on": 0
+   }
+  ],
+  [
+   "tile corridor while #journey=shark remains",
+   {
+    "hash": "#journey=white-shark-sa-118845",
+    "sel": "corridor",
+    "state": "on",
+    "focus": "anv-tile",
+    "focusInView": true,
+    "j": "off",
+    "cor": "off",
+    "on": 0
+   }
+  ],
+  [
+   "same hash set again (no hashchange)",
+   {
+    "hash": "#journey=white-shark-sa-118845",
+    "sel": "corridor",
+    "state": "on",
+    "focus": "anv-tile",
+    "focusInView": true,
+    "j": "off",
+    "cor": "off",
+    "on": 0
+   }
+  ],
+  [
+   "phone jump link",
+   {
+    "hash": "#anv-choose",
+    "sel": "corridor",
+    "state": "on",
+    "focus": "doc animals anv-on",
+    "focusInView": true,
+    "j": "off",
+    "cor": "off",
+    "on": 0
+   }
+  ],
+  [
+   "zebra tile, then its study link #zebra-…",
+   {
+    "hash": "#zebra-botswana-Z3866",
+    "sel": "zebra-botswana-Z3866",
+    "state": "on",
+    "focus": "doc animals anv-on",
+    "focusInView": true,
+    "j": "off",
+    "cor": "off",
+    "on": 0
+   }
+  ],
+  [
+   "card link \"Go to this journey's switch\" #journey=zebra",
+   {
+    "hash": "#journey=zebra-botswana-Z3866",
+    "sel": "zebra-botswana-Z3866",
+    "state": "on",
+    "focus": "tgl-zebra-botswana-Z3866",
+    "focusInView": true,
+    "j": "off",
+    "cor": "off",
+    "on": 0
+   }
+  ],
+  [
+   "Back",
+   {
+    "hash": "#zebra-botswana-Z3866",
+    "sel": "zebra-botswana-Z3866",
+    "state": "on",
+    "focus": "doc animals anv-on",
+    "focusInView": true,
+    "j": "off",
+    "cor": "off",
+    "on": 0
+   }
+  ],
+  [
+   "Back again",
+   {
+    "hash": "#anv-choose",
+    "sel": "zebra-botswana-Z3866",
+    "state": "on",
+    "focus": "doc animals anv-on",
+    "focusInView": true,
+    "j": "off",
+    "cor": "off",
+    "on": 0
+   }
+  ],
+  [
+   "Forward",
+   {
+    "hash": "#zebra-botswana-Z3866",
+    "sel": "zebra-botswana-Z3866",
+    "state": "on",
+    "focus": "doc animals anv-on",
+    "focusInView": true,
+    "j": "off",
+    "cor": "off",
+    "on": 0
+   }
+  ],
+  [
+   "unknown fragment",
+   {
+    "hash": "#no-such-id",
+    "sel": "zebra-botswana-Z3866",
+    "state": "on",
+    "focus": "doc animals anv-on",
+    "focusInView": true,
+    "j": "off",
+    "cor": "off",
+    "on": 0
+   }
+  ],
+  [
+   "#an-census",
+   {
+    "hash": "#an-census",
+    "sel": "census",
+    "state": "on",
+    "focus": "doc animals anv-on",
+    "focusInView": true,
+    "j": "off",
+    "cor": "off",
+    "on": 0
+   }
+  ],
+  [
+   "Back to empty fragment",
+   {
+    "hash": "",
+    "sel": "census",
+    "state": "on",
+    "focus": "doc animals anv-on",
+    "focusInView": true,
+    "j": "off",
+    "cor": "off",
+    "on": 0
+   }
+  ],
+  [
+   "#replay-time from counts",
+   {
+    "hash": "#replay-time",
+    "sel": null,
+    "state": "on",
+    "focus": "doc animals anv-on",
+    "focusInView": true,
+    "j": "off",
+    "cor": "off",
+    "on": 0
+   }
+  ],
+  [
+   "census detail opened, Escape",
+   {
+    "hash": "#replay-time",
+    "sel": "census",
+    "state": "on",
+    "focus": "cen-card-1",
+    "focusInView": true,
+    "j": "off",
+    "cor": "off",
+    "on": 0
+   }
+  ]
+ ],
+ "C3": {
+  "host": "skipped",
+  "why": "late: visitor state present",
+  "tiles": 0,
+  "j": "ready"
+ },
+ "C4a": {
+  "host": "dead",
+  "focus": "tgl-white-shark-sa-118845",
+  "hiddenByHost": 0,
+  "tiles": 0,
+  "order": [
+   "an-globe-col",
+   "an-panel",
+   "cor-panel"
+  ],
+  "jumpHref": "#an-panel",
+  "docParent": "MAIN",
+  "live": "an-panel"
+ },
+ "C4b": {
+  "host": "dead",
+  "why": "observer: injected",
+  "j": "off",
+  "replayHidden": true,
+  "tiles": 0
+ },
+ "C5": [
+  [
+   300,
+   [
+    "Population counts",
+    "Census counts · checking",
+    "busy"
+   ]
+  ],
+  [
+   1500,
+   [
+    "Population counts",
+    "Census counts · checking",
+    "busy"
+   ]
+  ],
+  [
+   5000,
+   [
+    "African penguin: colony census, 1979 to 2019",
+    "Census counts · ready",
+    ""
+   ]
+  ]
+ ],
+ "C6-mock": {
+  "overview": [],
+  "white-shark-sa-118845": [],
+  "corridor": [],
+  "census": []
+ },
+ "C6-drop-caveat": {
+  "overview": [],
+  "white-shark-sa-118845": [
+   "#ev-white-shark-sa-118845"
+  ],
+  "corridor": [
+   "#cor-ev"
+  ],
+  "census": []
+ },
+ "C7-released": 1,
+ "C7-mock": 1
+}
