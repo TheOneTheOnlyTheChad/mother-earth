@@ -1,5 +1,14 @@
 # Tides: layout assessment against the viewer family (docs only, for GPT's review)
 
+**Rev 2, 20 Dec 2026 · Claude.** Answers GPT's rev 1 review (REVISE, docs only; supports option B and D1–D8), filed unchanged as `reviews/2026-12-20-tides-layout-assessment-review-gpt.md` (sha256 `d5bb30d2…1778`, equal to the Mac original) with its evidence zip `reviews/evidence/2026-12-20-tides-layout-assessment-review-gpt/TIDES-LAYOUT-ASSESSMENT-REVIEW-EVIDENCE-2026-12-20.zip` (sha256 `b1c33d91…6e50`; its own `SHA256SUMS-GPT.json` 56/56 OK). R1 (keyboard), R2 (no-3-D Camera group) and R3 (target and scene-size contract) are answered with new bounded evidence and corrected text; what changed is listed in §12. The layout, option B, D1–D8 and the caps are unchanged (Chad, 20 Dec). `docs/BACKLOG.md` = GPT's latest master, adopted unchanged (60,314 B, `33b3aeb0…31d6`). Rev 1 was `7b3be734`.
+
+**Chad (20 Dec), verbatim, on the review:**
+> GPT supports option B and the recommended decisions, with R1–R3 corrections detailed in his review. File the review/evidence unchanged, correct the assessment and acceptance plan on the same docs branch, and return the revised exact head for focused recheck.
+>
+> Keep the layout and caps. Unsupported measured claims can become explicit preview gates; the existing camera limitation can be carried without expanding scope.
+>
+> Adopt GPT’s latest 60,314 B master backlog, preserving all specs and the recorded Sun branch retirement. Hold implementation pending recheck and my preview go.
+
 **Rev 1, 20 Dec 2026 · Claude.** Branch `tides-layout-assessment` from main `d8f0b4d8bad5ee79fb97c6cd4b19e38b217c4f18` (rechecked with `git ls-remote` before branching). Docs and records only: no served file, model, image, hub, Worker or setting changes. Nothing was acquired, built, merged or deployed. The 210-path pins (manifest `670a11ea…9c11`, verifier `9239ce6b…f711`) stay in force: a clean-export `--check` on main gave "equal: 210 paths; added 2, changed 2, removed 0".
 
 **Chad (20 Dec), verbatim (the opener, item 6):**
@@ -18,13 +27,14 @@ Where each point is answered: control grouping → §3.2–§3.3 (D3); viewer la
   - **tablet and phone:** the readout and explanation sit **after the whole cross-section**, 732 px below the first preset button at 768 × 1024 and **803 px** below it at 390 × 844. Pressing a preset never shows what it means on the same screen.
 - **Recommended (option B): keep the page and its order of meaning, regroup it as one viewer in the family's frame** (§3.2):
   - **"What you see now"**: the released readout and explanation, moved **whole** into one block next to the scene (left rail from 1280 px; top of the right column at 981–1279 px; **directly under the scene** up to 980 px). No new words.
-  - **Controls**: released controls, labels, order, keys and 44 px targets. They move into a **right rail from 1280 px**, so everything you press is on the first screen; under the scene below that, as released.
+  - **Controls**: released controls, labels, order and keys (buttons and radio rows 44 px tall; the slider 32 px, as released). They move into a **right rail from 1280 px**, so everything you press is on the first screen; under the scene below that, as released.
   - **Cross-section**: unchanged, beside the scene from 981 px (as released), after the controls on narrower screens (as released). **Without 3-D it takes the scene's place at every width**, so the released status line "The cross-section below is the same model" becomes true on desktop too (released finding F3).
   - **Scene**: untouched. The drawn Earth keeps its released on-screen size at 1440 px and above, and is 4 % smaller at exactly 1280–1439 px (measured, §3.1).
   - **Above the viewer** the model line and lede stay first, unchanged. **Below** it, "How this works" and "Sources and method" stay closed `<details>`, and the dedication stays the last line of the page.
-- **One DOM order serves every width**: scene → what you see now → controls → cross-section. Tab order is therefore **identical to the released page** (14 stops, measured at every band), and screen-reader reading order matches the phone's visual order (§5).
+- **One DOM order serves every width**: scene → what you see now → controls → cross-section. **Real keyboard runs (rev 2, R1)** give the same sequence on the released page and the mockup: **13 Tab stops** with 3-D, 12 without (the Moon handle hides), Shift+Tab the exact reverse, every stop visible with a focus ring, at 390, 768, 1024 and 1440 px (`keyboard-runs.json`). Screen-reader reading order matches the phone's visual order (§5).
+- **At 1024 × 768 the controls still begin at 754 px, as released:** in the 981–1279 px band the gain is the explanation beside the scene; the first-screen controls gain starts at 1280 px.
 - **Measured on container mockups** (the released page with a proposed stylesheet and an 884 B host injected; not the page):
-  - at 1440 × 900 the presets (351 px), modes, Play, Overhead/Angled and Reset (731 px), the explanation (ends 520 px) and the cross-section (552 px) are all on the first screen;
+  - at 1440 × 900 the presets (351 px), modes, Play, Overhead/Angled and Reset (679 px), the explanation (ends 520 px) and the cross-section (552 px) are all on the first screen;
   - at 390 × 844 the explanation sits directly under the scene (886–1110 px), and the span from the readout's top to the last preset's bottom is 450 px, inside the 750 px under the sticky header.
 - **How (D7):** an optional, SRI-loaded host (`tides-viewer.css` and `tides-viewer.js`), started by a small bootstrap in `tides.html`, with `tides.html?design=full` as the released page and the fallback, as on the other four pages. **`tides.js`, `tides-model.js`, `tides.css`, `style.css`, the pictures and `SOURCE.json` stay byte-identical**, and the model is not touched. Budgets (§7.4): host JS ≤ 3,000 B, host CSS ≤ 2,500 B, `tides.html` ≤ +1,100 B, everything else +0. The host fetches nothing; no request on any control.
 - **Keeping the released layout (option A) remains a valid choice.** Its cost is the two measured gaps above. Option B's cost is two new served files, a bootstrap and the usual preview, RC and live-check cycle.
@@ -64,7 +74,7 @@ Scripts: `tides-model.js?v=202612260100` then `tides.js?v=202612260100`, neither
 | 1440 × 900 | 242 · 888 × 522 | **831** | 919 | 682 | 906 | 251 | 1,441 | 109 |
 | 1920 × 1080 | 242 · 888 × 620 | 929 | 1,017 | 682 | 906 | 251 | 1,539 | 129 |
 
-Opened, "How this works" is 684 px tall at 1440 px and 1,405 px at 390 px; "Sources and method" is 1,294 px and 2,477 px. Every control target is at least 44 px tall at every width. No horizontal overflow from 360 to 1920 px. Without WebGL (`released-no3d-layout.json`): the state line replaces the scene; at 1440 px the cross-section is **beside** it (top 251 px, right column), at 768 px and 390 px it comes **after the controls** (709 px and 980 px).
+Opened, "How this works" is 684 px tall at 1440 px and 1,405 px at 390 px; "Sources and method" is 1,294 px and 2,477 px. Measured heights (`keyboard-runs.json`, all four widths, released and mockup alike): every button 44 px, each radio row 44 px (the native radio itself 18 px), the Moon handle 48 px, **the slider 32 px**. This assessment does not propose enlarging the slider. No horizontal overflow from 360 to 1920 px. Without WebGL (`released-no3d-layout.json`): the state line replaces the scene; at 1440 px the cross-section is **beside** it (top 251 px, right column), at 768 px and 390 px it comes **after the controls** (709 px and 980 px).
 
 ### 1.3 Delivered behaviour (as released; all preserved, §6)
 - **Model** `tides-model-R1`: value = P2(cos angle to the Moon) + 0.46 × P2(cos angle to the Sun); a body switched off counts zero; the two parts are added before drawing; drawn radius 1.15 + 0.12 × value Earth radii, the same in every mode and angle; relative shape only, no heights, no place, no clock. Stated simplifications: equator in the orbit plane, fixed Sun direction, no lag, friction, basins, declination, changing distances, solid-Earth response or self-gravity; Earth does not turn; playback speed means nothing.
@@ -72,7 +82,7 @@ Opened, "How this works" is 684 px tall at 1440 px and 1,405 px at 390 px; "Sour
 - **Rendering on demand:** the library loop runs only while something moves and pauses shortly after (`TIDES.renders()` counts frames). **Hidden tab pauses Play and it stays paused** on return. **Reduced motion:** nothing moves until Play is pressed; camera moves are instant.
 - **Controls and keys:** slider (arrow keys native, spoken value "90°, first quarter"); Moon handle (pointer drag in the orbit plane with pointer capture; Arrow keys ±1°, Shift ±10°, Home 0°); four presets (`aria-pressed`); three modes (radios); Play/Pause; Overhead/Angled; Reset (angle, mode, camera, Play off). Every input goes through `setDeg`/`setMode`; the same state by every route (T6). The polite status line speaks only when a change has ended, never per frame.
 - **Words:** readout "Moon at N° from the Sun's direction · phase · high-to-low difference N% of the model's largest"; explanation sentences chosen by state, with exact geometry claimed only within 0.5° of a preset (GPT R2); the neap share 37 % generated from the model.
-- **Fallbacks:** no WebGL, library blocked, library late (12 s) or scene build failure → the state line explains why, the scene and handle hide, the Camera group hides, and "the cross-section below is the same model and every control still works"; each picture can fail alone and its body is drawn plain and named ("Earth (image unavailable)"); without JavaScript the pre-rendered cross-section (new Moon, both pulls), the explanation and the sources remain.
+- **Fallbacks:** no WebGL, library blocked, library late (12 s) or scene build failure → the state line explains why, the scene and handle hide, and the state line says "the cross-section below is the same model and every control still works". `no3d()` also sets `hidden` on the Camera group `#td-view-ctl`, **but it still renders**: its class `.td-btns` sets `display:flex`, which overrides the `hidden` attribute, so Overhead and Angled stay visible and reachable by Tab while doing nothing useful (F9; measured, rev 2); each picture can fail alone and its body is drawn plain and named ("Earth (image unavailable)"); without JavaScript the pre-rendered cross-section (new Moon, both pulls), the explanation and the sources remain.
 - **Pictures:** reference images, not live, not part of the calculation; dates and credits in "Sources and method" and in `SOURCE.json`, served unchanged and hash-checked by `build_tides.mjs --check`.
 - **Untimed:** no clock, no date, no timer, no fetch while the page is open; the only requests are the page's own files, fonts, globe.gl and the three pictures.
 
@@ -89,6 +99,7 @@ Opened, "How this works" is 684 px tall at 1440 px and 1,405 px at 390 px; "Sour
 - **F4 (Tides header):** the header is the shared one and outside this layout (no clock on this page, the two-cell first row at ≤ 720 px from `tides.css`). At 768 px the shared tab row is tight (screenshot `released-768x1024-full.png`); that is the shared header's, not this assessment's.
 - **F5 (cross-section label, cosmetic):** at new Moon and full Moon the cross-section's "Moon" label is written over the model surface line (label at x = ∓1.52, the surface reaches 1.325). In `tides-model.js` `xsec()`.
 - **F6 (cross-section label, cosmetic):** at first quarter the label's baseline is at y = 2.06, outside the viewBox (bottom 2.05), so its lowest pixels are clipped (`mockups/D2-1440-first-quarter.png`). Same function.
+- **F9 (no-3-D Camera group, released limitation; rev 2, R2):** without 3-D, `#td-view-ctl` has `hidden = true` but computed `display: flex` (188–215 × 44 px), and Tab reaches Overhead and Angled at every measured width (`keyboard-runs.json`, `released-no3d *`). Released since 25 Nov; shown in `F1-1440-no3d` and `F2-390-no3d`. **Carried as a released limitation** (Chad, 20 Dec: "the existing camera limitation can be carried without expanding scope"). A fix (one rule such as `body.tides #td-view-ctl[hidden]{display:none}`) would be a separate, bounded behaviour change for Chad's decision with its own visibility and focus checks; it is not part of D1–D8, and the preview must neither fix nor worsen it silently.
 - **F7:** `tides.html` loads `tides-model.js` and `tides.js` without SRI, as `sun.html` and `timeline.html` did before their viewers. The proposed bootstrap adds SRI for the host files only, as on those pages.
 - **F8:** `tides.js`'s `ResizeObserver` re-applies the current camera preset after any size change of the scene (released behaviour: a window resize resets a hand-turned camera). Any layout that changes the scene's width at a breakpoint inherits this; it changes no angle, mode or Play state.
 
@@ -121,8 +132,9 @@ Measured (`mockup-B-layout.json`, `mockup-C-layout.json`, `released-layout.json`
 |---|---|---|---|
 | 1440 × 900: Earth drawn radius rE | 109 | **109** | 92 (−16 %) |
 | 1280 × 800: rE | 97 | 93 (−4 %) | 67 (−31 %) |
+| 1300 / 1366 / 1400 / 1536 px: rE (rev 2) | 97 / 93 / 109 / 104 | 96 / 93 / 109 / 104 | not measured |
 | 1920 × 1080: rE | 129 | 129 | not measured |
-| 1440 × 900: controls top / Reset top | 831 / 1,055 | **242 / 731** | 831 / not on screen |
+| 1440 × 900: controls top / Reset top | 831 / 1,055 | **242 / 679** | 831 / not on screen |
 | 1440 × 900: explanation ends | 906 (cut) | **520** | 883 |
 | 1440 × 900: cross-section top | 251 | 552 (key partly below 900) | 251 |
 | 1024 × 768: readout top / explanation ends | 682 / 906 | **251 / 498** | not measured |
@@ -139,14 +151,14 @@ One DOM order: `#td-box` (scene) → `div.tdv-say` (the released `#td-readout` a
 
 | Band | Grid | First screen (measured on the mockup) |
 |---|---|---|
-| **≥ 1280 px** | three columns: what you see now and the cross-section (left, 280–320 px) · scene (centre) · controls (right, 270–300 px) | 1440 × 900: everything but the last lines of the cross-section's key and of the phase-names note (`D1`, `D2`). 1280 × 800: scene, explanation, presets, modes, Play, camera, Reset (ends 775 px) (`D3`). |
+| **≥ 1280 px** | three columns: what you see now and the cross-section (left, 280–320 px) · scene (centre) · controls (right, 270–300 px) | 1440 × 900: everything but the last lines of the cross-section's key and of the phase-names note (`D1`, `D2`). 1280 × 800: scene, explanation, presets, modes, Play, camera, Reset (ends 723 px) (`D3`). |
 | **981–1279 px** | two columns as released: scene with the controls under it (left) · what you see now, then the cross-section (right) | 1024 × 768: scene, readout, explanation, top of the cross-section; controls start at 754 px as released (`T1`). |
 | **≤ 980 px** | one column: scene → what you see now → controls → cross-section | 768 × 1024: scene, readout, explanation, presets (`T2`). 390 × 844: scene first (95 % on the first screen, unchanged), explanation directly under it (`P1`, `P2`). |
 
 Why the explanation goes on the **left** from 1280 px: it keeps one DOM order for every width (§5). Controls on the left would make Tab go centre (Moon handle) → left (controls) while the eye goes left → centre. That is the alternative D2(b), achievable with CSS only, but it puts the visual and focus orders apart.
 
 ### 3.3 Control grouping (D3)
-The released grouping is already the right one: Moon position (slider), Moon phase presets (group), Whose pull is counted (fieldset), then Play / Camera (group) / Reset, the illustrative cycle and the phase-names note. Recommended: **keep the groups, their labels, their order and their 44 px targets**. In the right rail (≥ 1280 px) only the arrangement changes: presets 2 × 2, the three modes one per row, buttons wrapping. The exact wrapping is set at preview within these constraints (released labels, order, targets; no row count promised). No visible group headings are added: the released `aria-label`s stay as they are, and new visible words would need Chad's wording.
+The released grouping is already the right one: Moon position (slider), Moon phase presets (group), Whose pull is counted (fieldset), then Play / Camera (group) / Reset, the illustrative cycle and the phase-names note. Recommended: **keep the groups, their labels, their order and their 44 px targets**. In the right rail (≥ 1280 px) only the arrangement changes: presets 2 × 2, the three modes one per row, buttons wrapping. The exact wrapping is set at preview within these constraints (released labels, order, targets; no row count promised). **The preset 2 × 2 grid must target the presets group only** (`.td-ctl .td-row.td-btns[role=group]`), never `#td-view-ctl`: the rev 1 mockup's selector also caught the Camera group (`display: grid` in `keyboard-runs.json`, mock 1440), which would change it at ≥ 1280 px and, like `flex`, override `hidden` (F9). No visible group headings are added: the released `aria-label`s stay as they are, and new visible words would need Chad's wording.
 
 ### 3.4 Progressive disclosure (D6)
 - **Always visible, above the viewer:** the heading, the model line with the Computed chip and "Not a tide prediction", and the lede. They state what the page is before anything moves, and stay first in reading order.
@@ -163,10 +175,12 @@ When the module sets `#td-box[data-three="none"]`, the host adds `tdv-flat` and 
 - **`tides.html?design=full`** is the released page exactly: the bootstrap returns before loading anything.
 - **Host failure:** if the host stylesheet or script fails to load or fails its SRI check, or the host throws, the released page stays or is restored (moved nodes back in their released places, `tdv-*` classes removed), as on the other four pages. All host CSS is scoped to `body.tides.tdv-on`, so a stylesheet that loads without its script changes nothing.
 - **Order of start:** the host does not wait for the 3-D scene. If it starts first, the module's `ResizeObserver` fits the camera to the new box once (F8), before any input. Neither file waits for the other.
+- **Slow or late host (rev 2):** the bootstrap loads the stylesheet, then the script, with no timeout of its own. Whenever the script runs, the host checks that the nodes it needs are present, then moves them and adds `tdv-on` in one synchronous step, so the visitor never sees a half state; until then the released layout is in use and fully working. A late activation after the visitor has used the controls keeps angle, mode and Play (the host never touches the model state); the scene's width change triggers the module's existing camera re-fit once (F8, released behaviour, attributed, not promised away). Tested by A18.
+- **Teardown (rev 2):** on any host fault, in reverse order: disconnect the observer, move nodes back to their recorded places, restore the aside's released `aria-label`, remove `div.tdv-say` and the `tdv-*` classes. A fault partway through a move restores what was moved. Tested by A12 and its breaks.
 - **Visible link to `?design=full` (D7, as part of the implementation choice):** not recommended. Nothing is hidden or moved off the page, so the family words "All on one page" would not be accurate, and other words would be new. The address stays the documented fallback.
 
 ## 5. Keyboard and focus
-- **Tab order is unchanged:** Moon handle → slider → four presets → radio group (Both, Moon only, Sun only) → Play → Overhead → Angled → Reset → "How this works" → "Sources and method" and their links. Measured on the released page and on the mockup at 1440 px (14 stops, identical); the host moves only non-focusable text.
+- **Tab order is unchanged (measured with real key presses, rev 2):** from a non-tabbable start point before the heading, Tab gives Moon handle → slider → New Moon → First quarter → Full Moon → Last quarter → the radio group (one stop, on the checked "Both") → Play → Overhead → Angled → Reset → "How this works" → "Sources and method": **13 stops**. Without 3-D the handle is hidden: **12 stops**, Overhead and Angled still included (F9). Shift+Tab gives the exact reverse. Identical on the released page and the mockup at 390 × 844, 768 × 1024, 1024 × 768 and 1440 × 900, with and without 3-D; every stop visible, matching `:focus-visible` and drawing a ring (`keyboard-runs.json`, script `scripts/keyboard.cjs`). The links inside the closed `<details>` are not stops until opened, as released. Rev 1's "14 stops" was a DOM enumeration (all three radios, truncated), not a keyboard run; it is withdrawn.
 - **Keys unchanged:** the slider's native keys; the handle's Arrow ±1°, Shift ±10°, Home 0°; Space/Enter on buttons; arrow keys within the radio group. The host adds no key handler.
 - **Focus is never moved by the host,** and no focused element is reparented (only the readout and explanation move, once, at start).
 - **Accessible names:** `#td-handle` `aria-describedby="td-readout"` and `#td-xsec` `aria-labelledby="td-xsec-t td-readout"` resolve by id and keep working after the move. The aside's accessible name "Cross-section and explanation" would no longer match its content once the explanation moves out (D8).
@@ -194,7 +208,7 @@ When the module sets `#td-box[data-three="none"]`, the host adds `tdv-flat` and 
 | File | Change |
 |---|---|
 | `tides-viewer.css` | **New.** Grid placement by band, the "what you see now" block, the right-rail arrangement of the released controls, `main` width under the host, the `tdv-flat` placement. Every rule under `body.tides.tdv-on`. |
-| `tides-viewer.js` | **New.** Creates `div.tdv-say` after `#td-box`; moves `#td-readout` and `#td-explain` into it whole; watches `#td-box[data-three]` and sets `tdv-flat`; sets the aside's accessible name per D8; adds `tdv-on`; restores everything on failure. No fetch, no timer, no key or pointer handler, no words. |
+| `tides-viewer.js` | **New.** Creates `div.tdv-say` after `#td-box`; moves `#td-readout` and `#td-explain` into it whole; watches `#td-box[data-three]` and sets `tdv-flat`; sets the aside's accessible name per D8; adds `tdv-on`; restores everything on failure in the order of §4 (observer, nodes, label, wrapper, classes). No fetch, no timer, no key or pointer handler, no words. |
 | `tides.html` | **Bootstrap only**, outside the generated `TIDES-XSEC`, `TIDES-NEAP` and `TIDES-DRAW` regions: about 900–1,100 B, as `timeline.html`'s +1,009 B. New cache keys for the two host files, never reused. |
 | `tides.js`, `tides-model.js`, `tides.css`, `style.css`, `assets/tides/*`, `assets/moon/lroc_color_2k.jpg`, `sources.html`, `REGISTER.md` | **+0, byte-identical.** |
 | `phase1/tides-viewer.test.cjs` | **New** focused suite (§8.1) with named `BREAK=` modes. |
@@ -223,24 +237,40 @@ When the module sets `#td-box[data-three="none"]`, the host adds `tdv-flat` and 
 ### 8.1 Acceptance cases (focused suite, on the preview)
 - **A1 placement:** at every measured band the four blocks are where §3.2 says (rectangles), the DOM order is scene → say → controls → aside, and nothing overflows horizontally from 320 to 1920 px.
 - **A2 first screen:** at 1440 × 900 the presets, the three modes, Play, Overhead, Angled, Reset, the readout and the explanation are above 900 px. At 1280 × 800 the presets, modes, Play, camera buttons, Reset, readout and explanation are above 800 px. At 390 × 844 the readout's top is within 30 px below the scene box (21 px on the mockup), and the span from the readout's top to the last preset's bottom is ≤ 480 px (450 px on the mockup).
-- **A3 scene size:** rE ≥ the released value at 1440 and 1920 px; ≥ 0.95 × released at 1280–1439 px; equal to released at ≤ 1279 px.
-- **A4 tab order** identical to the released page (the 14-stop list) at 390, 768, 1024, 1440 px; nothing gains or loses a tab stop.
+- **A3 scene size (no-shrink rule, rev 2):** rE ≥ the released value at every width except 1280–1439 px, where rE ≥ 0.95 × released. Measured on the mockup at 16 widths (`mockup-B-layout.json`, `mockup-B-extra-layout.json`): equal or larger everywhere outside that band (981 px: 89 against 86, a larger scene, not a defect); inside it 1280 px 0.96, 1300 px 0.99, 1366 and 1400 px 1.00. Other widths are inferred from the fit rule in §3.1 and must be measured at preview at least at 981, 1024, 1279, 1280, 1366, 1440, 1920 px.
+- **A4 keyboard (preview gate):** real Tab and Shift+Tab runs on the released page and the preview at 390, 768, 1024, 1440 px, with and without 3-D, give identical sequences of focused elements (id or preset value, radio checked state, accessible name): 13 and 12 stops as measured in rev 2; every stop visible with a focus ring. Then Arrow keys in the radio group move the checked radio and the mode, and the handle's keys work, as released. Pointer, screen-reader and real-device behaviour are separate (§8.4).
 - **A5 keys and state:** the released T6 equivalence on the viewer: preset, slider keys and handle keys reach exactly 90° with identical surfaces; wrap 0 → 359 → 0; drag never moves the camera; the wheel scrolls the page.
 - **A6 words:** readout and explanation text byte-identical to the released page for 0°, 45°, 90°, 135°, 180°, 270° × three modes; `aria-describedby` and `aria-labelledby` resolve to the moved readout.
-- **A7 no 3-D:** no WebGL, library blocked, library late: the released state line text unchanged; the cross-section directly under it at every band; all presets, modes and the slider still drive the cross-section.
+- **A7 no 3-D:** no WebGL, library blocked, library late: the released state line text unchanged; the cross-section directly under it at every band; **the model controls** (slider, presets, modes, Play, Reset) still drive the cross-section, readout and explanation. The 3-D-only camera buttons stay exactly as released (visible and focusable, F9, carried): the preview neither hides them nor changes them.
 - **A8 pictures:** each picture blocked alone gives the released message and plain body; the layout is unchanged.
 - **A9 motion:** with reduced motion nothing moves until Play; the host's elements have no transition or animation (computed style); no host timer exists.
 - **A10 pause:** hidden tab stops Play and it stays stopped; `TIDES.renders()` is constant over 3 s idle, before and after the host starts.
 - **A11 `?design=full`:** no host request; the released `tides-ui` suite passes there as on main.
-- **A12 failure:** SRI mismatch on either host file, a missing host file, and a host that throws after moving nodes each leave the released DOM order and no `tdv-*` class.
+- **A12 failure and teardown:** SRI mismatch on either host file, a missing host file, a host that throws after moving only the readout (partial move), and an observer callback that throws later, each end with the released DOM order, the aside's released accessible name, no `tdv-*` class, the observer disconnected, and angle, mode and Play state unchanged. An SRI failure that leaves the released page is the **expected** fallback (pass); a fallback that leaves moved nodes or classes is the failure.
+- **A18 late or slow host:** host stylesheet and script delayed 5 s and 15 s, after the visitor has already moved the slider, chosen a mode and pressed Play: the host either activates whole (angle, mode and Play kept; at most F8's camera re-fit) or stays out entirely; never a half state. The stylesheet arriving without the script changes nothing (all rules under `.tdv-on`).
 - **A13 network:** requests = the released set + the two host files; none after load on any control or resize.
 - **A14 meaning:** the model line, lede, Sources' picture lines and credits, and the dedication are byte-identical nodes; the dedication is the last child of `<main>`; there is no clock element.
 - **A15 resize:** crossing 980/981 and 1279/1280 keeps angle, mode, Play and camera preset (F8's re-fit allowed); no console errors.
 - **A16 touch:** a vertical swipe on the scene scrolls the page at 390 px with the host on (released T9 method, CDP touch).
 - **A17 build:** `node phase1/tides/build_tides.mjs --check` passes; `tides.js`, `tides-model.js`, `tides.css`, `style.css` hashes equal main's.
 
-### 8.2 Failure checks (named breaks that must fail the suite)
-`say-not-moved` (host skips the move), `ctl-before-scene` (host reorders the controls: A4 fails), `flat-ignored` (no `tdv-flat`: A7 fails), `full-ignored` (bootstrap loads the host under `?design=full`), `sri-wrong`, `throw-no-restore`, `transition-added` (A9), `width-kept` (`main` stays 1320 px: A3 fails at 1440), `host-fetch` (host requests anything: A13).
+### 8.2 Failure checks (named breaks, each tied to the assertion it must fail)
+| Break | What it does | Must fail |
+|---|---|---|
+| `say-not-moved` | host skips the move | A1, A2 |
+| `ctl-before-scene` | host moves the controls before the scene | A1, A4 |
+| `flat-ignored` | no `tdv-flat` | A7 |
+| `full-ignored` | bootstrap loads the host under `?design=full` | A11, A13 |
+| `throw-no-restore` | host throws after a partial move and skips restore | A12 |
+| `label-kept` | teardown leaves the D8 label | A12 |
+| `observer-leak` | teardown leaves the observer connected | A12 |
+| `half-late` | late host applies the class before moving nodes | A18 |
+| `transition-added` | host CSS adds a transition | A9 |
+| `width-kept` | `main` stays 1320 px | A3 (1440) |
+| `camera-grid` | preset grid selector also matches `#td-view-ctl` | A7 (camera group changed), A4 |
+| `host-fetch` | host requests anything | A13 |
+
+`sri-wrong` is not a break: a wrong hash must produce the released page, which is A12's expected pass.
 
 ### 8.3 Released suites on the preview
 `tides-ui.test.cjs` on `?design=full` (must pass as on main) and on the viewer where layout-independent; `tides-model.test.mjs` and `tides-load-compare.cjs` reused (files unchanged; attributed as reused, not rerun, unless the preview touches them); `tides-nav.test.cjs` not rerun (header unchanged; its 448 failures stay carried, per the Moon close-out). Selected tests only, per `docs/WORKING-RULES.md` §5.
@@ -270,6 +300,7 @@ Container Chromium with SwiftShader and local copies of the page's fonts, so pos
   - **mockups** `mockups/` (annotated PNG, released words only, rendered from the released page with the proposed stylesheet and host injected in the container; not the page): `R1-1440-released`, `R2-768-released`, `R3-390-released` (the released page, annotated with F1/F2); `D1-1440-initial`, `D2-1440-first-quarter`, `D3-1280-initial`, `D4-1440-full`; `T1-1024-initial`, `T2-768-full`; `P0-600-full`, `P1-390-initial`, `P2-390-full`, `P3-360-full`; `F1-1440-no3d`, `F2-390-no3d`; `C1-1440-option-c-tiles` (option C for comparison);
   - scripts `scripts/`: `measure1.cjs`, `measure2.cjs`, `measure3.cjs`, `anno.cjs`, `compose.py`, `frames.json`, `fonts.css.js`, `cmp.py`, and the mockup sources as text (`tides-viewer.mock.css.txt`, `tides-viewer.mock.js.txt`, `tiles-option.mock.js.txt`; kept as `.txt` so nothing under `reviews/` is a loadable stylesheet or script).
 - **Served comparison:** 0 served paths changed (clean-export `--check` against the 210-path manifest, recorded in STATUS).
+- **Rev 2 additions:** `keyboard-runs.json` (real Tab/Shift+Tab runs, released and mockup, 4 widths, with and without 3-D, plus each run's Camera-group state and control heights; script `scripts/keyboard.cjs`); `released-extra-layout.json` and `mockup-B-extra-layout.json` (rE at 1300, 1366, 1400, 1536 px). GPT's review and zip filed unchanged (above); `docs/BACKLOG.md` = GPT's 60,314 B master.
 - C1, Unified Workspace, `sun-isois-proto` and the other retained branches untouched. No hub, Worker, R2 or setting change.
 
 ## 11. Mockup index (what each frame shows)
@@ -279,6 +310,7 @@ Container Chromium with SwiftShader and local copies of the page's fonts, so pos
 | `R2-768-released` | 768 × 1024, full | Released order: readout 732 px below the first preset (F2) |
 | `R3-390-released` | 390 × 844, full | Released phone: readout 803 px below the first preset (F2) |
 | `D1-1440-initial` | 1440 × 900 | Recommended: text left, scene centre, controls right; all on one screen |
+| (all no-3-D frames) | | Show the released Camera group still visible (F9, carried) |
 | `D2-1440-first-quarter` | 1440 × 900 | Same after pressing "First quarter": readout and neap explanation update beside the scene; F6 visible in the cross-section |
 | `D3-1280-initial` | 1280 × 800 | Recommended at the three-column threshold (rE −4 %) |
 | `D4-1440-full` | 1440 × 900, full | Below the viewer: the two closed `<details>` and the dedication |
@@ -288,3 +320,16 @@ Container Chromium with SwiftShader and local copies of the page's fonts, so pos
 | `P1-390-initial` | 390 × 844 | Phone first screen (unchanged from released) |
 | `F1-1440-no3d`, `F2-390-no3d` | no WebGL | The cross-section directly under the released state line |
 | `C1-1440-option-c-tiles` | 1440 × 900 | Option C for comparison: tile rails cost scene width; controls still below the fold |
+
+## 12. Changes from rev 1 (GPT's rev 1 review)
+| Item | Change |
+|---|---|
+| R1 keyboard | Rev 1's "14 stops" (a DOM enumeration of all three radios, truncated before the second summary) withdrawn. Real Tab and Shift+Tab runs added on the released page and the mockup at four widths, with and without 3-D: 13 stops (12 without 3-D), identical, exact reverse, focus visible (§0, §5, `keyboard-runs.json`). A4 is now a real-keyboard preview gate. |
+| R2 Camera group | §1.3 corrected: `no3d()` sets `hidden`, but `.td-btns{display:flex}` keeps Overhead and Angled visible and focusable (measured). New F9, carried as a released limitation on Chad's instruction; any fix is a separate decision. A7 now distinguishes the model controls from the 3-D-only camera buttons. §3.3: the preset grid must not match `#td-view-ctl` (the rev 1 mockup's selector did; break `camera-grid`). |
+| R3 targets | "Every control target ≥ 44 px" narrowed to what was measured: buttons and radio rows 44 px, handle 48 px, native radio 18 px, slider 32 px (§0, §1.2). No enlargement proposed. |
+| R3 scene size | A3 is now a no-shrink rule with the 1280–1439 px tolerance (≥ 0.95); 981 px's larger scene (89 against 86) passes. Four more widths measured (1300, 1366, 1400, 1536 px); measured and inferred widths separated; preview gate widths named. |
+| R3 1024 × 768 | Bottom line now states that the controls still start at 754 px there; the gain in that band is the explanation beside the scene. |
+| Preview clarifications | Late or slow host behaviour and the teardown order (§4); A12 extended (partial move, later observer fault, label, observer, state); new A18 (late activation after use); each named break tied to the assertion it must fail; an SRI fault producing the released page is an expected pass, not a break (§8.2). |
+| Records | GPT's review and zip filed unchanged; `docs/BACKLOG.md` = GPT's 60,314 B master (ME-001 records the `sun-completion-assessment` retirement; SPEC-010–015 kept). Packet README wording corrected: every packet file except README and SHA256SUMS equals its Git blob. |
+| Mockups regenerated | All 16 frames and the mockup measurements rerun with the corrected preset-grid selector (Camera group keeps its released `flex`); the rail is shorter (Reset at 679 px instead of 731 px at 1440 and 1280 px); every other number is unchanged. Annotations now state the measured heights and F9. |
+| Unchanged | Option B, D1–D8 and their recommendations, the caps (§7.4), the affected-file boundary, F5/F6 as separate questions. No served file, model, image or setting change. |
