@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 20 Dec 2026
 
+## 20 Dec, 08:36 SAST (clock reading) — **Tides viewer RC prepared** on `tides-viewer-rc` (served candidate `2aa38ad9`, bytes unchanged); for GPT's exact-RC review; HOLD
+- GPT's preview review (PASS at `2aa38ad9`) filed unchanged (`9bf19066…b087a`; zip `26e55430…18e8`, 52/52); `docs/BACKLOG.md` = GPT's 60,751 B master (`c4e0a425…5d84`).
+- Pins on a clean export of `2aa38ad9`: manifest `reviews/evidence/2026-12-20-tides-viewer-rc-manifest.json` (212 paths: added 2, changed 1, removed 0; `3be9fa9d…6b1a`); verifier `reviews/evidence/2026-12-20-tides-viewer-rc-live-verify.js` (`2538411e…2267`). Clean-export `--check` equal at 212; local pinned verifier 212/212 with per-file and manifest tamper controls; real-cache delivery 63/0 across 19 scenarios (fresh, old-cache reload and navigation, `?design=full`, cached old page kept whole, negative control, rollback shape, missing and altered host files); private-material scan clean. Record `docs/concepts/TIDES-VIEWER-RC.md`.
+- Carried: F5/F6, F8, F9, F10 (no accessibility or model fix). Tides device smoke needs completion or Chad's explicit deferral at the release gate. **HOLD:** no merge or deployment.
+
 ## 20 Dec, 08:01 SAST (clock reading) — **Tides viewer preview** on `tides-viewer-preview` (branch only); for GPT's review; HOLD
 - Chad accepted D1(b), D2(a), D3(a), D4(a), D5(a), D6(a), D7(a), D8(b) after GPT's rev 2 recheck PASS (filed unchanged, `04060460…30ab`; zip `5b7dae9f…795d`, 53/53); `docs/BACKLOG.md` = GPT's 60,566 B master (`578349f3…6b8b`).
 - Built from fresh main `d8f0b4d8` (assessment carried by a records-only merge): `tides-viewer.js` 2,568 B, `tides-viewer.css` 1,630 B, `tides.html` +742 B (bootstrap with SRI, `?design=full` fallback); everything else byte-identical. Focused suite `phase1/tides-viewer.test.cjs` 144/0 (A1–A18: placement at 14 widths, real keyboard 13/12 stops identical to released, late activation at 5 s and 15 s after use, state preservation, complete teardown incl. observer fault); 12 named breaks each fail their mapped check; `tides-ui` 60/0 on the preview, `tides-model` 42/0. Record `docs/concepts/TIDES-VIEWER-PREVIEW.md`, evidence `reviews/evidence/2026-12-20-tides-viewer-preview/`.

@@ -1,0 +1,6 @@
+Private-material scan, Tides viewer RC: added lines of tides.html, tides-viewer.js, tides-viewer.css, phase1/tides-viewer.test.cjs (vs main d8f0b4d8) and the new phase1/tides-viewer-rc-cache.cjs
+emails: 0
+phone-like (+digits or 10+ digit runs): 0
+private paths (/Users/, KEYS.md, _source-data, PRIVATE): 0
+secrets (key=, token, Bearer, sk-): 0
+lines scanned: 516
