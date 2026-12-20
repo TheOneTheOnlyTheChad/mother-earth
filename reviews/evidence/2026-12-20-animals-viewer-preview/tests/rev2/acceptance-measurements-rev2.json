@@ -1,0 +1,510 @@
+{
+ "A1": {
+  "startup": 11,
+  "files": [
+   "animals.test/assets/animals/african-penguin-census-R1.json",
+   "animals.test/assets/animals/african-penguin-census-R1.manifest.json",
+   "animals.test/assets/animals/assessments-R1.json",
+   "animals.test/assets/animals/corridors-R1.catalog.json",
+   "animals.test/assets/animals/false-killer-whale-hawaii-R1.manifest.json",
+   "animals.test/assets/animals/journeys-R1.catalog.json",
+   "animals.test/assets/animals/mule-deer-east-walker-corridor-R1.manifest.json",
+   "animals.test/assets/animals/populations-R1.catalog.json",
+   "animals.test/assets/animals/waved-albatross-galapagos-R1.manifest.json",
+   "animals.test/assets/animals/white-shark-sa-R1.manifest.json",
+   "animals.test/assets/animals/zebra-botswana-R1.manifest.json"
+  ]
+ },
+ "A6-1440": {
+  "backdrop": 628,
+  "replay": 667,
+  "legend": 823
+ },
+ "A6-1024": {
+  "backdrop": 613,
+  "replay": 652,
+  "legend": 823
+ },
+ "A6-768": {
+  "backdrop": 718,
+  "replay": 757,
+  "legend": 913
+ },
+ "A6-390": {
+  "backdrop": 709,
+  "replay": 779,
+  "legend": 982
+ },
+ "A13-1440-overview": {
+  "cold": {
+   "complete": true,
+   "forward": 15,
+   "backward": 15,
+   "exact": true,
+   "header": true,
+   "forwardMissingBackward": [],
+   "addedBackward": [],
+   "invisible": [],
+   "noRing": [],
+   "body": 0
+  },
+  "settled": {
+   "complete": true,
+   "forward": 15,
+   "backward": 15,
+   "exact": true,
+   "header": true,
+   "forwardMissingBackward": [],
+   "addedBackward": [],
+   "invisible": [],
+   "noRing": [],
+   "body": 0
+  }
+ },
+ "A13-1440-zebra": {
+  "cold": {
+   "complete": true,
+   "forward": 22,
+   "backward": 27,
+   "exact": false,
+   "header": true,
+   "forwardMissingBackward": [],
+   "addedBackward": [
+    "A#.|https://creativecommons.org/licenses/by/4.0/|CC BY 4.0",
+    "A#.|https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html|Hansen/UMD/Google/USGS/NASA Glob",
+    "A#.|https://firms.modaps.eosdis.nasa.gov/|NASA FIRMS (MODIS)",
+    "SUMMARY#.||How these figures were made",
+    "SUMMARY#.||By month (13 rows)"
+   ],
+   "invisible": [],
+   "noRing": [],
+   "body": 0
+  },
+  "settled": {
+   "complete": true,
+   "forward": 27,
+   "backward": 27,
+   "exact": true,
+   "header": true,
+   "forwardMissingBackward": [],
+   "addedBackward": [],
+   "invisible": [],
+   "noRing": [],
+   "body": 0
+  }
+ },
+ "A13-1024-overview": {
+  "cold": {
+   "complete": true,
+   "forward": 15,
+   "backward": 15,
+   "exact": true,
+   "header": true,
+   "forwardMissingBackward": [],
+   "addedBackward": [],
+   "invisible": [],
+   "noRing": [],
+   "body": 0
+  },
+  "settled": {
+   "complete": true,
+   "forward": 15,
+   "backward": 15,
+   "exact": true,
+   "header": true,
+   "forwardMissingBackward": [],
+   "addedBackward": [],
+   "invisible": [],
+   "noRing": [],
+   "body": 0
+  }
+ },
+ "A13-1024-zebra": {
+  "cold": {
+   "complete": true,
+   "forward": 22,
+   "backward": 27,
+   "exact": false,
+   "header": true,
+   "forwardMissingBackward": [],
+   "addedBackward": [
+    "A#.|https://creativecommons.org/licenses/by/4.0/|CC BY 4.0",
+    "A#.|https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html|Hansen/UMD/Google/USGS/NASA Glob",
+    "A#.|https://firms.modaps.eosdis.nasa.gov/|NASA FIRMS (MODIS)",
+    "SUMMARY#.||How these figures were made",
+    "SUMMARY#.||By month (13 rows)"
+   ],
+   "invisible": [],
+   "noRing": [],
+   "body": 0
+  },
+  "settled": {
+   "complete": true,
+   "forward": 27,
+   "backward": 27,
+   "exact": true,
+   "header": true,
+   "forwardMissingBackward": [],
+   "addedBackward": [],
+   "invisible": [],
+   "noRing": [],
+   "body": 0
+  }
+ },
+ "A13-768-overview": {
+  "cold": {
+   "complete": true,
+   "forward": 16,
+   "backward": 16,
+   "exact": true,
+   "header": true,
+   "forwardMissingBackward": [],
+   "addedBackward": [],
+   "invisible": [],
+   "noRing": [],
+   "body": 0
+  },
+  "settled": {
+   "complete": true,
+   "forward": 16,
+   "backward": 16,
+   "exact": true,
+   "header": true,
+   "forwardMissingBackward": [],
+   "addedBackward": [],
+   "invisible": [],
+   "noRing": [],
+   "body": 0
+  }
+ },
+ "A13-768-zebra": {
+  "cold": {
+   "complete": true,
+   "forward": 23,
+   "backward": 28,
+   "exact": false,
+   "header": true,
+   "forwardMissingBackward": [],
+   "addedBackward": [
+    "A#.|https://creativecommons.org/licenses/by/4.0/|CC BY 4.0",
+    "A#.|https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html|Hansen/UMD/Google/USGS/NASA Glob",
+    "A#.|https://firms.modaps.eosdis.nasa.gov/|NASA FIRMS (MODIS)",
+    "SUMMARY#.||How these figures were made",
+    "SUMMARY#.||By month (13 rows)"
+   ],
+   "invisible": [],
+   "noRing": [],
+   "body": 0
+  },
+  "settled": {
+   "complete": true,
+   "forward": 28,
+   "backward": 28,
+   "exact": true,
+   "header": true,
+   "forwardMissingBackward": [],
+   "addedBackward": [],
+   "invisible": [],
+   "noRing": [],
+   "body": 0
+  }
+ },
+ "A13-390-overview": {
+  "cold": {
+   "complete": true,
+   "forward": 16,
+   "backward": 16,
+   "exact": true,
+   "header": true,
+   "forwardMissingBackward": [],
+   "addedBackward": [],
+   "invisible": [],
+   "noRing": [],
+   "body": 0
+  },
+  "settled": {
+   "complete": true,
+   "forward": 16,
+   "backward": 16,
+   "exact": true,
+   "header": true,
+   "forwardMissingBackward": [],
+   "addedBackward": [],
+   "invisible": [],
+   "noRing": [],
+   "body": 0
+  }
+ },
+ "A13-390-zebra": {
+  "cold": {
+   "complete": true,
+   "forward": 23,
+   "backward": 28,
+   "exact": false,
+   "header": true,
+   "forwardMissingBackward": [],
+   "addedBackward": [
+    "A#.|https://creativecommons.org/licenses/by/4.0/|CC BY 4.0",
+    "A#.|https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html|Hansen/UMD/Google/USGS/NASA Glob",
+    "A#.|https://firms.modaps.eosdis.nasa.gov/|NASA FIRMS (MODIS)",
+    "SUMMARY#.||How these figures were made",
+    "SUMMARY#.||By month (13 rows)"
+   ],
+   "invisible": [],
+   "noRing": [],
+   "body": 0
+  },
+  "settled": {
+   "complete": true,
+   "forward": 28,
+   "backward": 28,
+   "exact": true,
+   "header": true,
+   "forwardMissingBackward": [],
+   "addedBackward": [],
+   "invisible": [],
+   "noRing": [],
+   "body": 0
+  }
+ },
+ "A13L": {
+  "forward": 22,
+  "backward": 27,
+  "added": [
+   "A#.|https://creativecommons.org/licenses/by/4.0/|CC BY 4.0",
+   "A#.|https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html|Hansen/UMD/Google/USGS/NASA Glob",
+   "A#.|https://firms.modaps.eosdis.nasa.gov/|NASA FIRMS (MODIS)",
+   "SUMMARY#.||How these figures were made",
+   "SUMMARY#.||By month (13 rows)"
+  ],
+  "asked": 1,
+  "contextControlsDuringForward": false
+ },
+ "A15T-overview": {
+  "idx": [
+   63,
+   113,
+   132,
+   136,
+   173
+  ],
+  "tops": [
+   849,
+   1266,
+   1549,
+   1596,
+   2442
+  ],
+  "live": [
+   {
+    "id": "an-say",
+    "inTree": true,
+    "hiddenReason": [],
+    "live": "polite"
+   },
+   {
+    "id": "cor-say",
+    "inTree": true,
+    "hiddenReason": [],
+    "live": "polite"
+   },
+   {
+    "id": "cen-say",
+    "inTree": true,
+    "hiddenReason": [],
+    "live": "polite"
+   }
+  ],
+  "nodes": 192
+ },
+ "A15T-zebra-botswana-Z3866": {
+  "idx": [
+   63,
+   128,
+   144,
+   148,
+   189,
+   424
+  ],
+  "tops": [
+   356,
+   923,
+   1156,
+   1203,
+   2080,
+   5035
+  ],
+  "live": [
+   {
+    "id": "an-say",
+    "inTree": true,
+    "hiddenReason": [],
+    "live": "polite"
+   },
+   {
+    "id": "cor-say",
+    "inTree": true,
+    "hiddenReason": [],
+    "live": "polite"
+   },
+   {
+    "id": "cen-say",
+    "inTree": true,
+    "hiddenReason": [],
+    "live": "polite"
+   }
+  ],
+  "nodes": 443
+ },
+ "A15T-census": {
+  "idx": [
+   63,
+   114,
+   447
+  ],
+  "tops": [
+   69,
+   516,
+   8473
+  ],
+  "live": [
+   {
+    "id": "an-say",
+    "inTree": true,
+    "hiddenReason": [],
+    "live": "polite"
+   },
+   {
+    "id": "cor-say",
+    "inTree": true,
+    "hiddenReason": [],
+    "live": "polite"
+   },
+   {
+    "id": "cen-say",
+    "inTree": true,
+    "hiddenReason": [],
+    "live": "polite"
+   }
+  ],
+  "nodes": 498
+ },
+ "A16-360x780": {
+  "box": {
+   "t": 283,
+   "b": 673,
+   "w": 336,
+   "h": 390
+  },
+  "tilesTop": 845,
+  "tilesBottom": 1221,
+  "jump": {
+   "t": 747,
+   "b": 792,
+   "w": 140,
+   "h": 45
+  },
+  "chosenSwitchBottom": 1461,
+  "page": 2998,
+  "releasedPage": 28792
+ },
+ "A16-390x844": {
+  "box": {
+   "t": 283,
+   "b": 703,
+   "w": 366,
+   "h": 420
+  },
+  "tilesTop": 875,
+  "tilesBottom": 1234,
+  "jump": {
+   "t": 777,
+   "b": 822,
+   "w": 140,
+   "h": 45
+  },
+  "chosenSwitchBottom": 1456,
+  "page": 2861,
+  "releasedPage": 27352
+ },
+ "A16-768x1024": {
+  "box": {
+   "t": 192,
+   "b": 712,
+   "w": 728,
+   "h": 520
+  },
+  "tilesTop": 853,
+  "tilesBottom": 1111,
+  "jump": {
+   "t": 755,
+   "b": 800,
+   "w": 140,
+   "h": 45
+  },
+  "chosenSwitchBottom": 1315,
+  "page": 2182,
+  "releasedPage": 16221
+ },
+ "A16-1024x768": {
+  "box": {
+   "t": 192,
+   "b": 607,
+   "w": 628,
+   "h": 415
+  },
+  "tilesTop": 227,
+  "tilesBottom": 692,
+  "jump": null,
+  "chosenSwitchBottom": 932,
+  "page": 1836,
+  "releasedPage": 15631
+ },
+ "A16-1280x800": {
+  "box": {
+   "t": 136,
+   "b": 568,
+   "w": 729,
+   "h": 432
+  },
+  "tilesTop": 171,
+  "tilesBottom": 552,
+  "jump": null,
+  "chosenSwitchBottom": 774,
+  "page": 1677,
+  "releasedPage": 15197
+ },
+ "A16-1440x900": {
+  "box": {
+   "t": 136,
+   "b": 622,
+   "w": 729,
+   "h": 486
+  },
+  "tilesTop": 171,
+  "tilesBottom": 552,
+  "jump": null,
+  "chosenSwitchBottom": 774,
+  "page": 1677,
+  "releasedPage": 15197
+ },
+ "A16-1920x1080": {
+  "box": {
+   "t": 136,
+   "b": 720,
+   "w": 729,
+   "h": 583
+  },
+  "tilesTop": 171,
+  "tilesBottom": 552,
+  "jump": null,
+  "chosenSwitchBottom": 774,
+  "page": 1677,
+  "releasedPage": 15197
+ },
+ "A22": {
+  "js": 10879,
+  "css": 2002,
+  "grow": 753
+ }
+}

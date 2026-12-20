@@ -7,7 +7,10 @@
  * Container Chromium with SwiftShader: not a phone, not Safari, not a screen reader, no real GPU.
  * The served animals.html carries SRI hashes of the host bytes actually served, except in the SRI fault scenario.
  * BREAK=<name> serves a deliberately weakened host; each must FAIL the checks named in BREAKS. LIST=1 prints them.
- * ONLY=A3,A7 runs those sections. A break run runs only its sections. */
+ * ONLY=A3,A7 runs those sections. A break run runs only its sections.
+ * Preview rev 2 (GPT preview review R1-R3): A13 runs cold and settled pairs; A13L is a deterministic lazy-arrival case;
+ * A14 adds speed and "Journey area" through the moved controls at two widths; A9R exercises the Retry recovery paths with
+ * failing-then-good fixtures; A15T reads the browser accessibility tree at 390 px. */
 const fs = require('fs'), path = require('path'), os = require('os'), crypto = require('crypto'), { execFileSync } = require('child_process');
 const { chromium } = require('playwright');
 const ROOT = path.join(__dirname, '..');
@@ -50,7 +53,8 @@ const BREAKS = {
   'host-fetch': [[JS, "T.state = 'on';\n", "T.state = 'on'; fetch('assets/animals/assessments-R1.json');\n"], 'A21'],
   'oversize': [[JS, '})();\n', '})();\n/*' + 'x'.repeat(1300) + '*/\n'], 'A22'],
   'count-body': [['harness', 'count-body'], 'A13'],
-  'truncate-reverse': [['harness', 'truncate-reverse'], 'A13'],
+  'shortened-reverse': [['harness', 'shortened-reverse'], 'A13'],          // a generic shortened reverse list (rev 1's minus-five control)
+  'forward-count-cap': [['harness', 'forward-count-cap'], 'A13L'],          // the old error: backward loop capped at the forward count
 };
 if (process.env.LIST) { for (const k in BREAKS) console.log(k.padEnd(26), 'must fail', BREAKS[k][1]); process.exit(0); }
 if (B && !BREAKS[B]) { console.log('unknown BREAK ' + B); process.exit(2); }
@@ -76,6 +80,7 @@ function served(root, rel, o) {
     s = Buffer.from(t);
   }
   if (o.tamper && rel === o.tamper) s = Buffer.from(s.toString('utf8').replace(/"/, ' "'));   // one byte changed: checksum fails
+  if (o.tamperOnce && rel === o.tamperOnce) { o.served1 = o.served1 || {}; o.served1[rel] = (o.served1[rel] || 0) + 1; if (o.served1[rel] <= (o.tamperTimes || 1)) s = Buffer.from(s.toString('utf8').replace(/"/, ' "')); }   // first answer(s) bad, later good
   return s;
 }
 const TYPES = { '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.webp': 'image/webp' };
@@ -109,6 +114,7 @@ async function open(browser, o = {}) {
       const rel = decodeURIComponent(u.pathname).replace(/^\//, '');
       if (o.missing === rel) return r.fulfill({ status: 404, body: '' });
       if (o.fail500 && o.fail500 === rel) return r.fulfill({ status: 500, body: '' });
+      if (o.fail500Once && o.fail500Once === rel && !o.failed1) { o.failed1 = true; return r.fulfill({ status: 500, body: '' }); }
       if (o.failJourney && rel === o.failJourney && journeyFails > 0) { journeyFails--; return r.fulfill({ status: 500, body: '' }); }
       if (o.delay && o.delay[rel]) await sleep(o.delay[rel]);
       if (!fs.existsSync(path.join(root, rel))) return r.fulfill({ status: 404, body: '' });
@@ -151,7 +157,7 @@ const REQ = {
 const stopOf = () => { const e = document.activeElement; if (!e || e === document.body || e === document.documentElement) return null; const c = getComputedStyle(e);
   return { k: `${e.tagName}#${e.id}.${(typeof e.className === 'string' ? e.className : '').split(' ')[0]}|${e.getAttribute('href') || ''}|${(e.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 32)}`,
     vis: e.checkVisibility(), ring: (c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) > 0) || c.boxShadow !== 'none' }; };
-async function traverse(p, key, limit) {
+async function traverse(p, key, limit) {   // limit: a harness-break cap only
   // reset the sequential focus starting point to the document (a click on a tile would otherwise remain the starting point)
   await p.evaluate(() => { const d = document.body; d.tabIndex = -1; d.focus(); d.removeAttribute('tabindex'); scrollTo(0, 0); });
   const L = []; for (let i = 0; i < 400; i++) { await p.keyboard.press(key); const s = await p.evaluate(stopOf);
@@ -159,15 +165,20 @@ async function traverse(p, key, limit) {
     L.push(s); if (limit && L.length >= limit) return { complete: true, L }; }
   return { complete: false, L };
 }
-async function keyboard(p) {
-  const H = await p.evaluate(() => document.documentElement.scrollHeight);   // settle: bring lazy blocks into view, then wait
-  for (let y = 0; y < H + 900; y += 500) { await p.evaluate(y => scrollTo(0, y), y); await sleep(60); } await sleep(2500);
-  const f = await traverse(p, 'Tab'), b = await traverse(p, 'Shift+Tab', HARNESS === 'truncate-reverse' ? f.L.length - 5 : 0);
-  const fk = f.L.map(s => s.k), bk = b.L.map(s => s.k);
-  const header = ['index.html|Earth now', 'timeline.html|Timeline', 'moon.html|Moon', 'sun.html|Sun', 'tides.html|Tides', 'animals.html|Animals', 'signals.html|Signals'];
+const HEADER = ['index.html|Earth now', 'timeline.html|Timeline', 'moon.html|Moon', 'sun.html|Sun', 'tides.html|Tides', 'animals.html|Animals', 'signals.html|Signals'];
+async function pair(p) {
+  const f = await traverse(p, 'Tab');
+  const cap = HARNESS === 'shortened-reverse' ? f.L.length - 5 : HARNESS === 'forward-count-cap' ? f.L.length : 0;
+  const b = await traverse(p, 'Shift+Tab', cap);
+  const fk = f.L.map(s => s.k), bk = b.L.map(s => s.k), left = [...bk];
+  const missing = fk.filter(k => { const i = left.indexOf(k); if (i < 0) return true; left.splice(i, 1); return false; });   // by occurrence
   return { complete: f.complete && b.complete, forward: fk.length, backward: bk.length, exact: JSON.stringify(bk) === JSON.stringify([...fk].reverse()),
-    header: header.every(h => fk.some(k => k.includes(h)) && bk.some(k => k.includes(h))), invisible: [...f.L, ...b.L].filter(s => !s.vis).map(s => s.k),
-    noRing: [...f.L, ...b.L].filter(s => !s.ring).map(s => s.k), body: fk.filter(k => k === 'BODY').length, fk };
+    header: HEADER.every(h => fk.some(k => k.includes(h)) && bk.some(k => k.includes(h))), forwardMissingBackward: missing, addedBackward: left,
+    invisible: [...f.L, ...b.L].filter(s => !s.vis).map(s => s.k), noRing: [...f.L, ...b.L].filter(s => !s.ring).map(s => s.k), body: fk.filter(k => k === 'BODY').length, fk, bk };
+}
+async function settlePage(p) {   // bring lazy blocks into view, then wait
+  const H = await p.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y < H + 900; y += 500) { await p.evaluate(y => scrollTo(0, y), y); await sleep(60); } await sleep(2500);
 }
 
 (async () => {
@@ -362,12 +373,32 @@ async function keyboard(p) {
       ok('A12 emulated return: journey off, shown corridor stays shown, tiles repainted, chosen tile kept', !m.journey && m.corOn && m.corStatus === 'shown' && tz.meta.endsWith('· off') && tc.meta.endsWith('· shown') && h.sel === 'corridor' && h.state === 'on', { m, tz, tc, h });
       await V.ctx.close();
     }
-    // ---------- A13 keyboard, both directions, settled, at four widths and two states
+    // ---------- A13 keyboard: cold pair (straight after load) and settled pair, at four widths and two states
     if (want('A13')) for (const [w, h] of [[1440, 900], [1024, 768], [768, 1024], [390, 844]]) for (const s of [null, Z]) {
       const V = await open(browser, { vp: { width: w, height: h } }); if (s) await tile(V.page, s);
-      const k = await keyboard(V.page); const { fk, ...rest } = k; MEAS[`A13-${w}-${s ? 'zebra' : 'overview'}`] = rest;
-      ok(`A13 ${w}x${h} ${s ? 'zebra' : 'overview'}: complete both ways (${k.forward}/${k.backward}), exact reverse, header links, all visible with a focus indicator, BODY never a stop`,
-        k.complete && k.exact && k.header && !k.invisible.length && !k.noRing.length && !k.body, rest);
+      const c = await pair(V.page); await settlePage(V.page); const k = await pair(V.page);
+      const id = `${w}x${h} ${s ? 'zebra' : 'overview'}`, strip = ({ fk, bk, ...r }) => r;
+      MEAS[`A13-${w}-${s ? 'zebra' : 'overview'}`] = { cold: strip(c), settled: strip(k) };
+      ok(`A13 ${id} cold: both directions complete (${c.forward}/${c.backward}); every forward control also backward; header links both ways; all visible with a focus indicator; BODY never a stop` + (c.addedBackward.length ? `; ${c.addedBackward.length} added by lazy content` : ''),
+        c.complete && !c.forwardMissingBackward.length && c.header && !c.invisible.length && !c.noRing.length && !c.body, strip(c));
+      ok(`A13 ${id} settled: complete (${k.forward}/${k.backward}), exact reverse, header links, all visible with a focus indicator, BODY never a stop`,
+        k.complete && k.exact && k.header && !k.invisible.length && !k.noRing.length && !k.body, strip(k));
+      await V.ctx.close();
+    }
+    // ---------- A13L deterministic lazy arrival: the context answer is delayed so its controls arrive between the passes
+    if (want('A13L')) {
+      const V = await open(browser, { delay: { 'assets/animals/zebra-botswana-Z3866-context-R1.json': 4000 } }), p = V.page; await tile(p, Z);
+      const f = await traverse(p, 'Tab'); const asked = V.log.filter(x => /context-R1/.test(x)).length;
+      const fCtx = await p.evaluate(z => !!document.querySelector(`#${z}-context a, #${z}-context summary`), Z);
+      await p.waitForFunction(z => !!document.querySelector(`#${z}-context a, #${z}-context summary`), Z, { timeout: 20000 }).catch(() => {}); await sleep(300);
+      const cap = HARNESS === 'forward-count-cap' ? f.L.length : HARNESS === 'shortened-reverse' ? f.L.length - 5 : 0;
+      const b = await traverse(p, 'Shift+Tab', cap);
+      const fk = f.L.map(x => x.k), bk = b.L.map(x => x.k), left = [...bk];
+      const missing = fk.filter(k => { const i = left.indexOf(k); if (i < 0) return true; left.splice(i, 1); return false; });
+      const header = HEADER.every(hh => bk.some(k => k.includes(hh)));
+      MEAS.A13L = { forward: fk.length, backward: bk.length, added: left, asked, contextControlsDuringForward: fCtx };
+      ok(`A13L lazy arrival: context requested during the forward pass (${asked}), its controls absent then; backward pass complete with every forward control, all header links and ${left.length} added controls (${fk.length}/${bk.length})`,
+        asked === 1 && !fCtx && b.complete && !missing.length && header && left.length > 0, MEAS.A13L);
       await V.ctx.close();
     }
     // ---------- A14 released controls behave as released
@@ -380,11 +411,95 @@ async function keyboard(p) {
       ok('A14 Play/Pause toggles; slider arrow keys step fixes; corridor disclosure opens', !!play && pl0 !== pl1 && i1 !== i0 && opened === true, { pl0, pl1, i0, i1, opened });
       await V.ctx.close();
     }
+    // ---------- A14b speed and "Journey area" through the moved controls, with the corridor on, at two widths
+    if (want('A14')) {
+      const Dz = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/animals/zebra-botswana-Z3866-R1.json'), 'utf8'));
+      for (const [w, h] of [[1440, 900], [390, 844]]) {
+        const V = await open(browser, { vp: { width: w, height: h } }), p = V.page;
+        await tile(p, 'corridor'); await p.click('#cor-tgl'); await p.waitForFunction(() => ME.corridor.state().on && ME.corridor.state().status === 'shown', null, { timeout: 30000 });
+        await tile(p, Z); await p.click('#tgl-' + Z); await p.waitForFunction(() => ME.journey.state().status === 'ready', null, { timeout: 30000 });
+        const opts = await p.$$eval('#replay-speed option', o => o.map(x => x.value)), cur = await p.$eval('#replay-speed', e => e.value), next = opts.find(v => v !== cur);
+        await p.selectOption('#replay-speed', next); await sleep(100);
+        const sp = await p.evaluate(() => ME.journey.state().speed);
+        const box = { s: Math.min(...Dz.lat.filter(x => x != null)), n: Math.max(...Dz.lat.filter(x => x != null)), w: Math.min(...Dz.lon.filter(x => x != null)), e: Math.max(...Dz.lon.filter(x => x != null)) };
+        const cLat = (box.s + box.n) / 2, cLng = (box.w + box.e) / 2;
+        await p.evaluate(() => ME.animalsGlobe.raw().pointOfView({ lat: 55, lng: -100, altitude: 2.5 }, 0)); await sleep(300);
+        const pov0 = await p.evaluate(() => ME.animalsGlobe.raw().pointOfView());
+        await p.click('#replay-goto'); await sleep(2500);
+        const pov1 = await p.evaluate(() => ME.animalsGlobe.raw().pointOfView());
+        const out1 = await p.evaluate(([la, lo]) => { const g = ME.animalsGlobe.raw(), cv = document.querySelector('#an-globe canvas').getBoundingClientRect(); let out = 0, n = 0;
+          for (let i = 0; i < la.length; i += 25) { if (la[i] == null) continue; n++; const c = g.getScreenCoords(la[i], lo[i], 0.004); if (!(c.x >= 0 && c.x <= cv.width && c.y >= 0 && c.y <= cv.height)) out++; } return [out, n]; }, [Dz.lat, Dz.lon]);
+        const away = Math.abs(pov0.lat - cLat) > 30, centred = Math.abs(pov1.lat - cLat) <= 2 && Math.abs(pov1.lng - cLng) <= 2;
+        const out0 = away ? 'view moved away' : 'not moved';
+        const m = await mods(p);
+        ok(`A14b ${w}x${h} speed select (moved control) sets the released speed (${cur} -> ${next}); "Journey area" re-centres a view moved away (${pov0.lat.toFixed(0)},${pov0.lng.toFixed(0)} -> ${pov1.lat.toFixed(1)},${pov1.lng.toFixed(1)}) with every sampled fix (${out1[1]}) in the globe box (${out1[0]} out); zebra and corridor unchanged`,
+          String(sp) === String(+next) && away && centred && out1[0] === 0 && m.journey === Z && m.jStatus === 'ready' && m.corOn && m.corStatus === 'shown', { cur, next, sp, pov0, pov1, centre: [cLat, cLng], out1, m });
+        await V.ctx.close();
+      }
+    }
+    // ---------- A9R Retry recovery through the moved controls (failing-then-good fixtures)
+    if (want('A9R')) {
+      { const V = await open(browser, { tamperOnce: 'assets/animals/journeys-R1.catalog.json', tamperTimes: 2 }), p = V.page;   // startup list (animals.js) and the first switch press (animals-journey.js)
+        await tile(p, S); await p.click('#tgl-' + S); await p.waitForFunction(() => document.getElementById('an-integrity').checkVisibility(), null, { timeout: 15000 }).catch(() => {});
+        const before = await p.evaluate(() => document.getElementById('an-integrity').checkVisibility());
+        await p.click('#an-integrity-retry'); await p.waitForFunction(() => !document.getElementById('an-integrity').checkVisibility(), null, { timeout: 15000 }).catch(() => {});
+        if (await p.evaluate(s => ME.journey.state().choice !== s, S)) await p.click('#tgl-' + S);
+        await p.waitForFunction(() => ME.journey.state().status === 'ready', null, { timeout: 30000 }).catch(() => {}); const t = await tileOf(p, S);
+        ok('A9R journey list: integrity line Retry (above the tiles) recovers; then the shark replays and its tile reads "replay"', before && !(await p.evaluate(() => document.getElementById('an-integrity').checkVisibility())) && t.meta.endsWith('· replay'), { before, t });
+        await V.ctx.close(); }
+      { const V = await open(browser, { fail500Once: 'assets/animals/mule-deer-east-walker-corridor-R1.manifest.json' }), p = V.page;
+        const t0 = await tileOf(p, 'corridor'); await tile(p, 'corridor'); await p.click('#cor-facts-retry');
+        await p.waitForFunction(() => ME.corridor.state().facts === 'ready', null, { timeout: 30000 }).catch(() => {}); await sleep(200);
+        const t1 = await tileOf(p, 'corridor'), rec = await p.evaluate(() => document.getElementById('cor-about').checkVisibility() && document.getElementById('cor-about').textContent.trim().length);
+        await p.click('#cor-tgl'); await p.waitForFunction(() => ME.corridor.state().status === 'shown', null, { timeout: 30000 }).catch(() => {}); const t2 = await tileOf(p, 'corridor');
+        ok('A9R corridor record: "Retry the corridor record" in the inspector recovers (unavailable -> off, record shown); the corridor then switches on (shown)', t0.meta.endsWith('· unavailable') && t1.meta.endsWith('· off') && rec > 100 && t2.meta.endsWith('· shown'), { t0, t1, rec, t2 });
+        await V.ctx.close(); }
+      { const V = await open(browser, { tamperOnce: 'assets/animals/populations-R1.catalog.json' }), p = V.page;
+        const t0 = await tileOf(p, 'census'); await tile(p, 'census'); await p.click('#cen-retry');
+        await p.waitForFunction(() => ME.census.state().status === 'ready', null, { timeout: 30000 }).catch(() => {}); await sleep(200);
+        const t1 = await tileOf(p, 'census'), charts = await p.evaluate(() => document.querySelectorAll('#cen-grid button').length);
+        ok('A9R census (host on): Retry recovers; tile "Population counts · not shown" -> verified title · ready; 22 charts', t0.meta.endsWith('· not shown') && t1.name.startsWith('African penguin') && t1.meta.endsWith('· ready') && charts === 22, { t0, t1, charts });
+        await V.ctx.close(); }
+      { const V = await open(browser, { tamperOnce: 'assets/animals/populations-R1.catalog.json' }), p = V.page;
+        await tile(p, 'census'); await p.focus('#cen-retry'); await p.evaluate(() => __anv.teardown('test'));
+        const f = await p.evaluate(() => document.activeElement.id); await p.keyboard.press('Enter');
+        await p.waitForFunction(() => ME.census.state().status === 'ready', null, { timeout: 30000 }).catch(() => {}); await sleep(200);
+        const r = await p.evaluate(() => ({ st: ME.census.state().status, charts: document.querySelectorAll('#cen-grid button').length, vis: document.getElementById('cen-grid').checkVisibility() }));
+        ok('A9R census Retry after retirement (direct teardown): focused, Enter recovers the census on the released page', f === 'cen-retry' && r.st === 'ready' && r.charts === 22 && r.vis, { f, r });
+        await V.ctx.close(); }
+    }
+    // ---------- A15T accessibility tree at 390 px (CDP), overview, zebra chosen, counts chosen
+    if (want('A15T')) for (const s of [null, Z, 'census']) {
+      const V = await open(browser, { vp: { width: 390, height: 844 } }), p = V.page; if (s) await tile(p, s); await sleep(300);
+      const cdp = await V.ctx.newCDPSession(p); await cdp.send('DOM.getDocument', { depth: -1 });
+      const { nodes } = await cdp.send('Accessibility.getFullAXTree');
+      const byId = new Map(nodes.map(n => [n.nodeId, n])), root = nodes.find(n => !n.parentId), seq = [];
+      (function walk(n) { if (!n) return; if (!n.ignored) seq.push(n); (n.childIds || []).forEach(c => walk(byId.get(c))); })(root);
+      const role = n => n.role && n.role.value, name = n => (n.name && n.name.value || '').trim();
+      const find = (r, re, from = 0) => seq.findIndex((n, i) => i >= from && role(n) === r && re.test(name(n)));
+      const want_ = s === null ? [['group', /^Choose what to show$/i], ['heading', /^Animal journeys/i], ['heading', /^Recorded animal journeys$/i], ['StaticText', /^A journey here is a set of positions/i], ['heading', /^Replay time is not today$/i]]
+        : s === Z ? [['group', /^Choose what to show$/i], ['switch', /^Plains zebra/i], ['heading', /^Recorded animal journeys$/i], ['StaticText', /^A journey here is a set of positions/i], ['heading', /^Plains zebra, northern Botswana/i], ['heading', /^Replay time is not today$/i]]
+        : [['group', /^Choose what to show$/i], ['heading', /^Population counts$/i], ['heading', /^African penguin: conservation assessment$/i]];
+      let at = 0; const idx = want_.map(([r, re]) => { const i = find(r, re, at); if (i >= 0) at = i + 1; return i; });
+      const tops = []; for (const i of idx) { if (i < 0) { tops.push(null); continue; } const n = seq[i]; let b = n.backendDOMNodeId;
+        if (role(n) === 'StaticText') { const pn = byId.get(n.parentId); b = pn && pn.backendDOMNodeId; }
+        try { const bm = await cdp.send('DOM.getBoxModel', { backendNodeId: b }); tops.push(Math.round(bm.model.content[1])); } catch (_) { tops.push(null); } }
+      const excluded = s === null ? !seq.some(n => role(n) === 'switch') : s === Z ? !seq.some(n => role(n) === 'switch' && /^White shark/.test(name(n))) && find('heading', /^Population counts$/i) < 0 : !seq.some(n => role(n) === 'switch') && find('heading', /^Recorded animal journeys$/i) < 0;
+      const live = []; for (const id of ['an-say', 'cor-say', 'cen-say']) { const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: (await cdp.send('DOM.getDocument', { depth: 0 })).root.nodeId, selector: '#' + id });
+        const { node } = await cdp.send('DOM.describeNode', { nodeId }); const ax = nodes.find(n => n.backendDOMNodeId === node.backendNodeId);
+        const reasons = ax && ax.ignoredReasons ? ax.ignoredReasons.map(r => r.name) : []; const lv = ax && (ax.properties || []).find(q => q.name === 'live');
+        live.push({ id, inTree: !!ax, hiddenReason: reasons.filter(r => /notRendered|notVisible|ariaHidden/.test(r)), live: lv && lv.value.value }); }
+      const inOrder = idx.every(i => i >= 0) && tops.every((t, i) => t !== null && (i === 0 || t >= tops[i - 1]));
+      const liveOk = live.every(l => l.inTree && !l.hiddenReason.length && /polite|assertive/.test(l.live || ''));
+      MEAS['A15T-' + (s || 'overview')] = { idx, tops, live, nodes: seq.length };
+      ok(`A15T 390 ${s || 'overview'}: accessibility tree has the expected headings, text and controls in visual order; host-hidden content absent; live regions exposed`, inOrder && excluded && liveOk, { idx, tops, excluded, live });
+      await V.ctx.close();
+    }
     // ---------- A15 reading order equals visual order at 390 px (one column)
     if (want('A15')) {
       const V = await open(browser, { vp: { width: 390, height: 844 } }); await tile(V.page, Z);
       const o = await V.page.evaluate(() => [...document.querySelectorAll('main a[href], main button, main input, main [role=switch]')].filter(e => e.checkVisibility()).map(e => Math.round(e.getBoundingClientRect().top + scrollY)));
-      const bad = o.findIndex((t, i) => i && t < o[i - 1] - 30); ok(`A15 390: ${o.length} focusable elements in DOM order never jump up the page`, bad < 0, { bad, at: o.slice(Math.max(0, bad - 2), bad + 2) }); await V.ctx.close();
+      const bad = o.findIndex((t, i) => i && t < o[i - 1] - 30); ok(`A15 (DOM-order proxy, not the accessibility tree) 390: ${o.length} focusable elements in DOM order never jump up the page`, bad < 0, { bad, at: o.slice(Math.max(0, bad - 2), bad + 2) }); await V.ctx.close();
     }
     // ---------- A16 layout; A17 globe box equals released; A18 ?design=full
     if (want('A16') || want('A17') || want('A18')) for (const [w, h] of [[360, 780], [390, 844], [768, 1024], [1024, 768], [1280, 800], [1440, 900], [1920, 1080]]) {

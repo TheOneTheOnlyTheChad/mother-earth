@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 20 Dec 2026
 
+## 20 Dec, 15:17 SAST (clock reading) — **Animals viewer preview rev 2** (evidence and records only; GPT preview review R1–R3); review and zip filed unchanged; backlog = GPT's master; HOLD before RC
+- **Chad (20 Dec):** "GPT’s preview review requests three bounded additions from the approved acceptance plan … Qualify the legacy suites’ early stops: later assertions remain unexecuted. File GPT’s review/evidence unchanged, adopt the refreshed master, and return on the same preview branch. Reuse unchanged screenshots and evidence. No layout rewrite requested; HOLD before RC." (full text in the record)
+- Filed unchanged: `reviews/2026-12-20-animals-viewer-preview-review-gpt.md` (`78f0f6ec…d099`); zip (`f12138a5…e627`, its SHA256SUMS-GPT 98/98). `docs/BACKLOG.md` = GPT's master unchanged (61,978 B, `efa5c5f0…5ce8`).
+- No served file changed (host, stylesheet and `animals.html` byte-identical to `7290e919`). Suite now 134/0: A13 cold and settled pairs at four widths and two states; A13L deterministic lazy arrival (the real `forward-count-cap` fault fails it; the minus-five control renamed `shortened-reverse`); A14b speed and "Journey area" through the moved controls at 1440 and 390 with the corridor on; A9R Retry recovery for the journey list, corridor record, census and census after retirement; A15T accessibility tree at 390 (overview, zebra, counts). Legacy host-on stops qualified as unexecuted later coverage. Screenshots and rev 1 evidence reused.
+- **HOLD** for GPT's recheck; no RC, merge or deployment.
+
 ## 20 Dec, 14:41 SAST (clock reading) — **Animals viewer branch preview** on `animals-viewer-preview` (option B, Chad's D1(a)–D9(a), D10 revised, D11(a)); GPT's rev 3 PASS filed; HOLD for GPT's preview review
 - **Chad (20 Dec):** "I accept the Animals layout recommendations D1(a)–D9(a), revised D10, and D11(a) in assessment rev 3 at `eff29b6b4970872de76ceded0ae2d7a336f74875`. Go ahead with the bounded Animals viewer branch preview. … This authorizes the branch preview only—no RC, merge, deployment, new data acquisition, collector or provider contact." (full text in `docs/concepts/ANIMALS-VIEWER-PREVIEW.md`)
 - Filed unchanged: GPT's rev 3 PASS `reviews/2026-12-20-animals-layout-assessment-rev3-recheck-gpt.md` (`be22868e…75b5`) and zip (`ec47688d…eb55`, 26/26). `docs/BACKLOG.md` = GPT's 61,772 B master with only ME-046 changed.

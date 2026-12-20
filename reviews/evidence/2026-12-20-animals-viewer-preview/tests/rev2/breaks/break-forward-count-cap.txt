@@ -1,0 +1,5 @@
+FAIL  A13L lazy arrival: context requested during the forward pass (1), its controls absent then; backward pass complete with every forward control, all header links and 5 added controls (22/22)  {"forward":22,"backward":22,"added":["A#.|https://creativecommons.org/licenses/by/4.0/|CC BY 4.0","A#.|https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/download.html|Hansen/UMD/Google/USGS/NASA Glob","A#.|https://firms.modaps.eosdis.nasa.gov/|NASA FIRMS (MODIS)","SUMMARY#.||How these figures were made","SUMMARY#.||By month (13 rows)"],"asked":1,"contextControlsDuringForward":false}
+
+0 passed, 1 failed (BREAK=forward-count-cap, must fail A13L)
+failed sections: A13L
+exit 1
