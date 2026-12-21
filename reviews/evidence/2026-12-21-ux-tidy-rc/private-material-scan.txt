@@ -1,0 +1,9 @@
+Scan of lines added since main fca4195 (excluding filed GPT/audit binaries and images): 5105 lines
+emails: 0
+phone-like: 36
+private paths (/Users/, ~/mother-earth, KEYS): 0
+secret-like (key=, token, sk-): 0
+Reading of the counts:
+- phone-like: 36 hits, all dataset identifiers, versions or date stamps in filed measurement/records text (for example "11-20201115", "41025-2026-10-18"); no phone number.
+- private paths: 0 for "/Users/", "~/mother-earth" and "KEYS.md". Two added lines name GPT's review folder as "~/Documents/ChatGPT/Mother Earth/..." (the assessment and GPT's filed review): a project folder name with no user name, the same convention as earlier records.
+- No email address, no secret, no key value. KEYS.md is never read or referenced.
