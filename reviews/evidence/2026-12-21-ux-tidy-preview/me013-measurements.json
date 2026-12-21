@@ -1,0 +1,795 @@
+{
+ "bytes": {
+  "animals.html": 20,
+  "moon-tiles.css": 488,
+  "moon.html": 4,
+  "signals.html": -5,
+  "sun.html": 4
+ },
+ "gw-viewer-390": {
+  "closed": 35
+ },
+ "gw-viewer-1440": {
+  "closed": 35
+ },
+ "gw-full-390": {
+  "closed": 35
+ },
+ "gw-full-1440": {
+  "closed": 35
+ },
+ "gw-no-js-390": {
+  "closed": 35
+ },
+ "gw-no-js-1440": {
+  "closed": 35
+ },
+ "moon-360-picture": {
+  "cand": {
+   "k": 430,
+   "title": 455,
+   "meta": 487,
+   "globe": 605,
+   "globeBtn": 932,
+   "ctl": null,
+   "text": 1306,
+   "stage": null,
+   "vh": 740
+  },
+  "main": {
+   "k": 436,
+   "title": 483,
+   "meta": 511,
+   "globe": 719,
+   "globeBtn": 1046,
+   "ctl": null,
+   "text": 536,
+   "stage": null,
+   "vh": 740
+  }
+ },
+ "moon-360-lro": {
+  "cand": {
+   "k": 430,
+   "title": 455,
+   "meta": 487,
+   "globe": 605,
+   "globeBtn": 932,
+   "ctl": 1228,
+   "text": 1286,
+   "stage": 1399,
+   "vh": 740
+  },
+  "main": {
+   "k": 436,
+   "title": 483,
+   "meta": 511,
+   "globe": 719,
+   "globeBtn": 1046,
+   "ctl": 1342,
+   "text": 536,
+   "stage": 1415,
+   "vh": 740
+  }
+ },
+ "moon-360-crater": {
+  "cand": {
+   "k": 430,
+   "title": 455,
+   "meta": 487,
+   "globe": 605,
+   "globeBtn": 932,
+   "ctl": 1276,
+   "text": 1402,
+   "stage": 1515,
+   "vh": 740
+  },
+  "main": {
+   "k": 436,
+   "title": 483,
+   "meta": 511,
+   "globe": 719,
+   "globeBtn": 1046,
+   "ctl": 1390,
+   "text": 536,
+   "stage": 1531,
+   "vh": 740
+  }
+ },
+ "moon-360-apollo11": {
+  "cand": {
+   "k": 430,
+   "title": 455,
+   "meta": 487,
+   "globe": 605,
+   "globeBtn": 932,
+   "ctl": 1228,
+   "text": 1376,
+   "stage": 1456,
+   "vh": 740
+  },
+  "main": {
+   "k": 436,
+   "title": 483,
+   "meta": 511,
+   "globe": 698,
+   "globeBtn": 1025,
+   "ctl": 1321,
+   "text": 536,
+   "stage": 1472,
+   "vh": 740
+  }
+ },
+ "moon-390-picture": {
+  "cand": {
+   "k": 401,
+   "title": 426,
+   "meta": 458,
+   "globe": 576,
+   "globeBtn": 928,
+   "ctl": null,
+   "text": 1266,
+   "stage": null,
+   "vh": 844
+  },
+  "main": {
+   "k": 407,
+   "title": 454,
+   "meta": 482,
+   "globe": 690,
+   "globeBtn": 1042,
+   "ctl": null,
+   "text": 507,
+   "stage": null,
+   "vh": 844
+  }
+ },
+ "moon-390-lro": {
+  "cand": {
+   "k": 401,
+   "title": 426,
+   "meta": 458,
+   "globe": 576,
+   "globeBtn": 928,
+   "ctl": 1209,
+   "text": 1267,
+   "stage": 1380,
+   "vh": 844
+  },
+  "main": {
+   "k": 407,
+   "title": 454,
+   "meta": 482,
+   "globe": 690,
+   "globeBtn": 1042,
+   "ctl": 1323,
+   "text": 507,
+   "stage": 1396,
+   "vh": 844
+  }
+ },
+ "moon-390-crater": {
+  "cand": {
+   "k": 401,
+   "title": 426,
+   "meta": 458,
+   "globe": 576,
+   "globeBtn": 928,
+   "ctl": 1257,
+   "text": 1383,
+   "stage": 1475,
+   "vh": 844
+  },
+  "main": {
+   "k": 407,
+   "title": 454,
+   "meta": 482,
+   "globe": 669,
+   "globeBtn": 1021,
+   "ctl": 1350,
+   "text": 507,
+   "stage": 1491,
+   "vh": 844
+  }
+ },
+ "moon-390-apollo11": {
+  "cand": {
+   "k": 401,
+   "title": 426,
+   "meta": 458,
+   "globe": 576,
+   "globeBtn": 928,
+   "ctl": 1209,
+   "text": 1357,
+   "stage": 1437,
+   "vh": 844
+  },
+  "main": {
+   "k": 407,
+   "title": 454,
+   "meta": 482,
+   "globe": 669,
+   "globeBtn": 1021,
+   "ctl": 1302,
+   "text": 507,
+   "stage": 1453,
+   "vh": 844
+  }
+ },
+ "moon-600-picture": {
+  "cand": {
+   "k": 326,
+   "title": 351,
+   "meta": 383,
+   "globe": 478,
+   "globeBtn": 1002,
+   "ctl": null,
+   "text": 1283,
+   "stage": null,
+   "vh": 900
+  },
+  "main": {
+   "k": 332,
+   "title": 379,
+   "meta": 407,
+   "globe": 571,
+   "globeBtn": 1095,
+   "ctl": null,
+   "text": 432,
+   "stage": null,
+   "vh": 900
+  }
+ },
+ "moon-600-lro": {
+  "cand": {
+   "k": 326,
+   "title": 351,
+   "meta": 383,
+   "globe": 478,
+   "globeBtn": 1002,
+   "ctl": 1225,
+   "text": 1283,
+   "stage": 1354,
+   "vh": 900
+  },
+  "main": {
+   "k": 332,
+   "title": 379,
+   "meta": 407,
+   "globe": 550,
+   "globeBtn": 1074,
+   "ctl": 1297,
+   "text": 432,
+   "stage": 1370,
+   "vh": 900
+  }
+ },
+ "moon-600-crater": {
+  "cand": {
+   "k": 326,
+   "title": 351,
+   "meta": 383,
+   "globe": 478,
+   "globeBtn": 1002,
+   "ctl": 1249,
+   "text": 1353,
+   "stage": 1424,
+   "vh": 900
+  },
+  "main": {
+   "k": 332,
+   "title": 379,
+   "meta": 407,
+   "globe": 550,
+   "globeBtn": 1074,
+   "ctl": 1321,
+   "text": 432,
+   "stage": 1440,
+   "vh": 900
+  }
+ },
+ "moon-600-apollo11": {
+  "cand": {
+   "k": 326,
+   "title": 351,
+   "meta": 383,
+   "globe": 478,
+   "globeBtn": 1002,
+   "ctl": 1225,
+   "text": 1331,
+   "stage": 1390,
+   "vh": 900
+  },
+  "main": {
+   "k": 332,
+   "title": 379,
+   "meta": 407,
+   "globe": 550,
+   "globeBtn": 1074,
+   "ctl": 1297,
+   "text": 432,
+   "stage": 1406,
+   "vh": 900
+  }
+ },
+ "moon-768-picture": {
+  "cand": {
+   "k": 288,
+   "title": 313,
+   "meta": 345,
+   "globe": 440,
+   "globeBtn": 1032,
+   "ctl": null,
+   "text": 1292,
+   "stage": null,
+   "vh": 1024
+  },
+  "main": {
+   "k": 294,
+   "title": 341,
+   "meta": 369,
+   "globe": 512,
+   "globeBtn": 1104,
+   "ctl": null,
+   "text": 394,
+   "stage": null,
+   "vh": 1024
+  }
+ },
+ "moon-768-lro": {
+  "cand": {
+   "k": 288,
+   "title": 313,
+   "meta": 345,
+   "globe": 440,
+   "globeBtn": 1032,
+   "ctl": 1255,
+   "text": 1313,
+   "stage": 1384,
+   "vh": 1024
+  },
+  "main": {
+   "k": 294,
+   "title": 341,
+   "meta": 369,
+   "globe": 512,
+   "globeBtn": 1104,
+   "ctl": 1327,
+   "text": 394,
+   "stage": 1400,
+   "vh": 1024
+  }
+ },
+ "moon-768-crater": {
+  "cand": {
+   "k": 288,
+   "title": 313,
+   "meta": 345,
+   "globe": 440,
+   "globeBtn": 1032,
+   "ctl": 1279,
+   "text": 1362,
+   "stage": 1433,
+   "vh": 1024
+  },
+  "main": {
+   "k": 294,
+   "title": 341,
+   "meta": 369,
+   "globe": 512,
+   "globeBtn": 1104,
+   "ctl": 1351,
+   "text": 394,
+   "stage": 1449,
+   "vh": 1024
+  }
+ },
+ "moon-768-apollo11": {
+  "cand": {
+   "k": 288,
+   "title": 313,
+   "meta": 345,
+   "globe": 440,
+   "globeBtn": 1032,
+   "ctl": 1255,
+   "text": 1340,
+   "stage": 1399,
+   "vh": 1024
+  },
+  "main": {
+   "k": 294,
+   "title": 341,
+   "meta": 369,
+   "globe": 512,
+   "globeBtn": 1104,
+   "ctl": 1327,
+   "text": 394,
+   "stage": 1415,
+   "vh": 1024
+  }
+ },
+ "moon-899-picture": {
+  "cand": {
+   "k": 264,
+   "title": 289,
+   "meta": 321,
+   "globe": 416,
+   "globeBtn": 1008,
+   "ctl": null,
+   "text": 1268,
+   "stage": null,
+   "vh": 900
+  },
+  "main": {
+   "k": 270,
+   "title": 317,
+   "meta": 345,
+   "globe": 488,
+   "globeBtn": 1080,
+   "ctl": null,
+   "text": 370,
+   "stage": null,
+   "vh": 900
+  }
+ },
+ "moon-899-lro": {
+  "cand": {
+   "k": 264,
+   "title": 289,
+   "meta": 321,
+   "globe": 416,
+   "globeBtn": 1008,
+   "ctl": 1231,
+   "text": 1289,
+   "stage": 1360,
+   "vh": 900
+  },
+  "main": {
+   "k": 270,
+   "title": 317,
+   "meta": 345,
+   "globe": 488,
+   "globeBtn": 1080,
+   "ctl": 1303,
+   "text": 370,
+   "stage": 1376,
+   "vh": 900
+  }
+ },
+ "moon-899-crater": {
+  "cand": {
+   "k": 264,
+   "title": 289,
+   "meta": 321,
+   "globe": 416,
+   "globeBtn": 1008,
+   "ctl": 1231,
+   "text": 1314,
+   "stage": 1385,
+   "vh": 900
+  },
+  "main": {
+   "k": 270,
+   "title": 317,
+   "meta": 345,
+   "globe": 488,
+   "globeBtn": 1080,
+   "ctl": 1303,
+   "text": 370,
+   "stage": 1401,
+   "vh": 900
+  }
+ },
+ "moon-899-apollo11": {
+  "cand": {
+   "k": 264,
+   "title": 289,
+   "meta": 321,
+   "globe": 416,
+   "globeBtn": 1008,
+   "ctl": 1231,
+   "text": 1316,
+   "stage": 1354,
+   "vh": 900
+  },
+  "main": {
+   "k": 270,
+   "title": 317,
+   "meta": 345,
+   "globe": 467,
+   "globeBtn": 1059,
+   "ctl": 1282,
+   "text": 370,
+   "stage": 1370,
+   "vh": 900
+  }
+ },
+ "moon-900-picture": {
+  "cand": {
+   "k": 272,
+   "title": 319,
+   "meta": 347,
+   "globe": 511,
+   "globeBtn": 989,
+   "ctl": null,
+   "text": 372,
+   "stage": null,
+   "vh": 900
+  },
+  "main": {
+   "k": 272,
+   "title": 319,
+   "meta": 347,
+   "globe": 511,
+   "globeBtn": 989,
+   "ctl": null,
+   "text": 372,
+   "stage": null,
+   "vh": 900
+  }
+ },
+ "moon-900-lro": {
+  "cand": {
+   "k": 272,
+   "title": 319,
+   "meta": 347,
+   "globe": 511,
+   "globeBtn": 989,
+   "ctl": 1212,
+   "text": 372,
+   "stage": 1285,
+   "vh": 900
+  },
+  "main": {
+   "k": 272,
+   "title": 319,
+   "meta": 347,
+   "globe": 511,
+   "globeBtn": 989,
+   "ctl": 1212,
+   "text": 372,
+   "stage": 1285,
+   "vh": 900
+  }
+ },
+ "moon-900-crater": {
+  "cand": {
+   "k": 272,
+   "title": 319,
+   "meta": 347,
+   "globe": 511,
+   "globeBtn": 989,
+   "ctl": 1236,
+   "text": 372,
+   "stage": 1355,
+   "vh": 900
+  },
+  "main": {
+   "k": 272,
+   "title": 319,
+   "meta": 347,
+   "globe": 511,
+   "globeBtn": 989,
+   "ctl": 1236,
+   "text": 372,
+   "stage": 1355,
+   "vh": 900
+  }
+ },
+ "moon-900-apollo11": {
+  "cand": {
+   "k": 272,
+   "title": 319,
+   "meta": 347,
+   "globe": 490,
+   "globeBtn": 968,
+   "ctl": 1191,
+   "text": 372,
+   "stage": 1300,
+   "vh": 900
+  },
+  "main": {
+   "k": 272,
+   "title": 319,
+   "meta": 347,
+   "globe": 490,
+   "globeBtn": 968,
+   "ctl": 1191,
+   "text": 372,
+   "stage": 1300,
+   "vh": 900
+  }
+ },
+ "moon-1280-picture": {
+  "cand": {
+   "k": 272,
+   "title": 319,
+   "meta": 347,
+   "globe": 490,
+   "globeBtn": 1082,
+   "ctl": null,
+   "text": 372,
+   "stage": null,
+   "vh": 800
+  },
+  "main": {
+   "k": 272,
+   "title": 319,
+   "meta": 347,
+   "globe": 490,
+   "globeBtn": 1082,
+   "ctl": null,
+   "text": 372,
+   "stage": null,
+   "vh": 800
+  }
+ },
+ "moon-1280-lro": {
+  "cand": {
+   "k": 272,
+   "title": 319,
+   "meta": 347,
+   "globe": 490,
+   "globeBtn": 1082,
+   "ctl": 1305,
+   "text": 372,
+   "stage": 1378,
+   "vh": 800
+  },
+  "main": {
+   "k": 272,
+   "title": 319,
+   "meta": 347,
+   "globe": 490,
+   "globeBtn": 1082,
+   "ctl": 1305,
+   "text": 372,
+   "stage": 1378,
+   "vh": 800
+  }
+ },
+ "moon-1280-crater": {
+  "cand": {
+   "k": 272,
+   "title": 319,
+   "meta": 347,
+   "globe": 490,
+   "globeBtn": 1082,
+   "ctl": 1329,
+   "text": 372,
+   "stage": 1427,
+   "vh": 800
+  },
+  "main": {
+   "k": 272,
+   "title": 319,
+   "meta": 347,
+   "globe": 490,
+   "globeBtn": 1082,
+   "ctl": 1329,
+   "text": 372,
+   "stage": 1427,
+   "vh": 800
+  }
+ },
+ "moon-1280-apollo11": {
+  "cand": {
+   "k": 272,
+   "title": 319,
+   "meta": 347,
+   "globe": 490,
+   "globeBtn": 1082,
+   "ctl": 1305,
+   "text": 372,
+   "stage": 1393,
+   "vh": 800
+  },
+  "main": {
+   "k": 272,
+   "title": 319,
+   "meta": 347,
+   "globe": 490,
+   "globeBtn": 1082,
+   "ctl": 1305,
+   "text": 372,
+   "stage": 1393,
+   "vh": 800
+  }
+ },
+ "moon-1440-picture": {
+  "cand": {
+   "k": 272,
+   "title": 319,
+   "meta": 347,
+   "globe": 328,
+   "globeBtn": 920,
+   "ctl": null,
+   "text": 372,
+   "stage": null,
+   "vh": 900
+  },
+  "main": {
+   "k": 272,
+   "title": 319,
+   "meta": 347,
+   "globe": 328,
+   "globeBtn": 920,
+   "ctl": null,
+   "text": 372,
+   "stage": null,
+   "vh": 900
+  }
+ },
+ "moon-1440-lro": {
+  "cand": {
+   "k": 272,
+   "title": 319,
+   "meta": 347,
+   "globe": 328,
+   "globeBtn": 920,
+   "ctl": 524,
+   "text": 372,
+   "stage": 1106,
+   "vh": 900
+  },
+  "main": {
+   "k": 272,
+   "title": 319,
+   "meta": 347,
+   "globe": 328,
+   "globeBtn": 920,
+   "ctl": 524,
+   "text": 372,
+   "stage": 1106,
+   "vh": 900
+  }
+ },
+ "moon-1440-crater": {
+  "cand": {
+   "k": 272,
+   "title": 319,
+   "meta": 347,
+   "globe": 328,
+   "globeBtn": 920,
+   "ctl": 572,
+   "text": 372,
+   "stage": 1106,
+   "vh": 900
+  },
+  "main": {
+   "k": 272,
+   "title": 319,
+   "meta": 347,
+   "globe": 328,
+   "globeBtn": 920,
+   "ctl": 572,
+   "text": 372,
+   "stage": 1106,
+   "vh": 900
+  }
+ },
+ "moon-1440-apollo11": {
+  "cand": {
+   "k": 272,
+   "title": 319,
+   "meta": 347,
+   "globe": 328,
+   "globeBtn": 920,
+   "ctl": 503,
+   "text": 372,
+   "stage": 1094,
+   "vh": 900
+  },
+  "main": {
+   "k": 272,
+   "title": 319,
+   "meta": 347,
+   "globe": 328,
+   "globeBtn": 920,
+   "ctl": 503,
+   "text": 372,
+   "stage": 1094,
+   "vh": 900
+  }
+ }
+}

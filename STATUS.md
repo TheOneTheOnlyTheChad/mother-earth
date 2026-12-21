@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 21 Dec 2026
 
+## 21 Dec, 09:38 SAST (clock reading): **ME-013 preview ready** on branch `ux-tidy-preview`; HOLD for GPT's review
+- **Chad (21 Dec):** "I accept D1–D4, including dropping the Animals arrow. Go ahead with the bounded branch preview for GPT." … "Return the tested preview for GPT, then HOLD. No RC, merge or deployment yet."
+- Filed unchanged: GPT's assessment review (`561f3af9…dbd3f`), the reconciliation (`c6da39e1…c622`), the original audit report (`5a8f76c8…e5fe5`) and zip (`907b94d0…7565b`; 18/18 screenshots pass). Backlog adopted unchanged (63,045 B, `d4d9d7d7…bdd8`); its changed rows also include ME-046, ME-018 and the reconciliation note (GPT's records refresh).
+- Five served files: `animals.html` +20, `moon.html` +4, `moon-tiles.css` +488, `sun.html` +4, `signals.html` −5. Checks: new ME-013 checks 122/0 (real Tab/Shift+Tab, visible focus, Chromium accessibility tree equal to main); GW 179/0 and its updated break FAILS as required; SIGNALS tiles 550/0; Moon tiles 192/0; Sun tiles 173/0; skycraft 88/0; Animals viewer 133/1 (historical A22 scope gate lists the four other pages; kept, not loosened). ME-014 untested. Record `docs/concepts/UX-TIDY-PREVIEW.md`; assessment rev 1.1. **HOLD.**
+
 ## 21 Dec, 08:36 SAST (clock reading): **ME-013 bounded UX tidy assessment** (docs only) on branch `ux-tidy-assessment`; HOLD for GPT and Chad's scope decision
 - **Chad (21 Dec):** "Claude — select ME-013 for a bounded UX tidy-up assessment before we continue with other backlog features. Docs only first." No implementation, RC, merge, deployment, collector action or Unified Workspace restart.
 - Main `fca4195c` (ls-remote 08:22 SAST, 13 heads); no work already under way on these lines. Inputs: GPT's `LIVE-UX-AUDIT-RECONCILIATION-2026-12-21.md` (`c6da39e1…c622`). The independent audit and its evidence zip are in ChatGPT's Library only, not on the Mac: **not read** (access gap; findings used as GPT relays them).
