@@ -2,6 +2,14 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 21 Dec 2026
+
+## 21 Dec, 08:36 SAST (clock reading): **ME-013 bounded UX tidy assessment** (docs only) on branch `ux-tidy-assessment`; HOLD for GPT and Chad's scope decision
+- **Chad (21 Dec):** "Claude — select ME-013 for a bounded UX tidy-up assessment before we continue with other backlog features. Docs only first." No implementation, RC, merge, deployment, collector action or Unified Workspace restart.
+- Main `fca4195c` (ls-remote 08:22 SAST, 13 heads); no work already under way on these lines. Inputs: GPT's `LIVE-UX-AUDIT-RECONCILIATION-2026-12-21.md` (`c6da39e1…c622`). The independent audit and its evidence zip are in ChatGPT's Library only, not on the Mac: **not read** (access gap; findings used as GPT relays them).
+- Assessment `docs/concepts/UX-TIDY-ASSESSMENT.md` rev 1: D1 Animals `#an-archive` wording (GPT's text, +17 B); D2 Moon phone reorder, CSS only, ≤899 px (globe up 70–92 px; tab order identical 32/32); D3 `#gw-summary` starts closed in all three states (887 → 35 px at 390 px, 8 rows kept); D4 "Back to Earth now" on Moon, Sun, Animals. One candidate, 5 served files, about +500 B. Evidence `reviews/evidence/2026-12-21-ux-tidy-assessment/`.
+- ME-013 carries the work; ME-014 untested; feed health separate (ME-015/016). Animals 214-path pins in force. **HOLD.**
+
 # 20 Dec 2026
 
 ## 20 Dec, 17:14 SAST (clock reading) — **Animals viewer closed out**; GPT post-release PASS filed; three Animals branches retired (13 heads); thread handed over; HOLD
