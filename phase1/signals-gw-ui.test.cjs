@@ -76,7 +76,7 @@ const BREAKS = {
 const HTML_BREAKS = {
   'loader-no-pagehide': [["addEventListener('pagehide',()=>{if(!s)return;g++;drop();b.disabled=false;b.textContent=L;st.textContent='Stopped when you left. Nothing was loaded; open it again to load.'})", "addEventListener('pagehide',()=>{})", true]],
   'loader-no-gen-check': [["s.onload=()=>{if(k!==g)return;drop();if(!window.__sgGw)", "s.onload=()=>{drop();if(!window.__sgGw)", true], ["addEventListener('pagehide',()=>{if(!s)return;g++;drop();", "addEventListener('pagehide',()=>{if(!s)return;g++;clearTimeout(tm);", true]],
-  'static-table-hidden': [['<details class="sg-tablebox" id="gw-summary" open>', '<details class="sg-tablebox" id="gw-summary" open hidden>', false]],
+  'static-table-hidden': [['<details class="sg-tablebox" id="gw-summary">', '<details class="sg-tablebox" id="gw-summary" hidden>', false]],   // ME-013 D3: the box starts closed (was matched on the open markup)
   'static-wrong-peak': [["<td>H1 09:50:45.424 UTC; L1 09:50:45.419 UTC</td>", "<td>H1 09:50:45.400 UTC; L1 09:50:45.400 UTC</td>", false]],
   'wording-latest-catalogue': [["GWTC-2.1 values for GW150914, event version GW150914-v4, checked 5 December 2026:", "the latest catalogue values:", false]],
   'wording-recording': [["the <b>sound</b> plays detector strain as sound, which is not a recording.", "the <b>sound</b> is what the black holes sounded like.", false]],

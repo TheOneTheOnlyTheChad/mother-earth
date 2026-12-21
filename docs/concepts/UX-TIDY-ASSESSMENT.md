@@ -1,6 +1,6 @@
 # ME-013 bounded UX tidy-up: assessment (docs only)
 
-Rev 1, 21 Dec 2026, 08:36 SAST (clock reading) · Claude · for GPT's review and Chad's scope decision. **Docs only: no implementation, RC, merge, deployment, collector action or Unified Workspace restart.** Branch `ux-tidy-assessment` from main `fca4195cb14ee7fb1640315881c1dff22557fd83`.
+Rev 1.1, 21 Dec 2026 · Claude. Rev 1 was written at 08:36 SAST (clock reading) for GPT's review and Chad's scope decision; rev 1.1 carries GPT's review clarifications and Chad's decisions (§10). **D1–D4 accepted by Chad 21 Dec; preview on branch `ux-tidy-preview`, record `docs/concepts/UX-TIDY-PREVIEW.md`.** **Docs only: no implementation, RC, merge, deployment, collector action or Unified Workspace restart.** Branch `ux-tidy-assessment` from main `fca4195cb14ee7fb1640315881c1dff22557fd83`.
 
 ## 0. Bottom line
 - **One small candidate, four independent parts (D1–D4).** Chad can drop any part without touching the others.
@@ -15,7 +15,7 @@ Rev 1, 21 Dec 2026, 08:36 SAST (clock reading) · Claude · for GPT's review and
 ## 1. Inputs and current state
 - **Chad's instruction (21 Dec, verbatim, start):** "Claude — select ME-013 for a bounded UX tidy-up assessment before we continue with other backlog features. Docs only first."
 - **GPT's reconciliation:** `~/Documents/ChatGPT/Mother Earth/LIVE-UX-AUDIT-RECONCILIATION-2026-12-21.md`, 10,102 B, sha256 `c6da39e1…c622`. Read in full and not copied into Git.
-- **Independent audit:** `MOTHER-EARTH-LIVE-UX-UI-AUDIT-2026-12-21.md` (13,186 B) and its evidence zip (1,431,906 B). **Not read by Claude.**
+- **Independent audit:** `MOTHER-EARTH-LIVE-UX-UI-AUDIT-2026-12-21.md` (13,186 B) and its evidence zip (1,431,906 B). **At rev 1 these could not be read** (the access limit below, now history: resolved and read at rev 1.1, §10).
   - Both exist only in ChatGPT's Library, which is not a Mac folder this session can reach.
   - They are not in GPT's folder (`reviewer/2026-12-21-live-ux-reconciliation/source/` is empty), in the Mother Earth mirror or in Downloads.
   - This is an **access gap, not a missing file**. Its findings are used here only as GPT relays them. If Chad puts both files on the Mac, rev 2 reads them and reconciles them against this assessment.
@@ -59,16 +59,17 @@ Rev 1, 21 Dec 2026, 08:36 SAST (clock reading) · Claude · for GPT's review and
 - `.mt-about{display:contents}`, so its four children become grid items.
 - Areas become `"k" "h" "m" "g" "i" "t"`. The result:
   1. label, title, evidence chip and date;
-  2. the selected globe or visual with its key;
+  2. the globe with its own buttons and scene key;
   3. the controls in the inspector;
   4. the longer explanation.
+- **Corrected at rev 1.1 (GPT):** the separate LRO, CRaTER and Apollo 11 stages sit outside `.mt-cols` and **stay below the explanation** (390 px: 1396 → 1398, 1491 → 1493, 1453 → 1455). Only the globe moves above it. Moving those stages, or trimming the header and lede (N1), is outside this candidate.
 - The accent left rule moves onto the four children. The rev 1 scratch leaves small breaks in the rule between them; the candidate closes those with padding in place of margins. Cosmetic only.
 
 **Deliberately unchanged:**
 - **DOM order.** The explanation stays before the globe in the source.
-  - So keyboard focus order is unchanged. The explanation is `textContent` only, with nothing focusable in it.
-  - Screen-reader reading order is also unchanged.
-  - Measured: the tab sequence inside the viewer is identical before and after in all 32 width × view pairs.
+  - The explanation is `textContent` only, with nothing focusable in it, so the focus sequence is expected to be unchanged.
+  - Rev 1 evidence is **DOM-derived**: `moon-measure.cjs` enumerates focusable elements in source order (identical in 32/32 pairs). It is not a keyboard run. **Corrected at rev 1.1:** the preview uses real Tab and Shift+Tab presses with a visible-focus check.
+  - **Withdrawn at rev 1.1:** the unqualified rev 1 claim that screen-reader reading order is unchanged. Unchanged authored DOM order is not proof of screen-reader behaviour, particularly with `display:contents`. The preview compares Chromium's accessibility tree with main; real screen-reader and device checks stay deferred and untested (ME-014).
 - **Selection:** `focusTo('#mt-title')` on selection, with the title still first.
 - **Behaviour:** routing, `replaceState` history, Show gates (choosing a view downloads nothing), all 11 views, teardown and restore.
 - **Full and fallback pages:** `moon.html?design=full` never loads `moon-tiles.css`, and the host-failure and no-JavaScript pages have no `.mt-cols`.
@@ -201,3 +202,8 @@ So no new visible summary text is needed.
 - **D3** `#gw-summary` starts closed in the default viewer, the full page and no-JavaScript: yes/no.
 - **D4** "Back to Earth now" on Moon, Sun and Animals: yes/no. Animals arrow: drop (recommended) or keep.
 - **Build go:** then a branch preview for GPT, and an RC only after that. Production still needs Chad's own exact-candidate Approve line.
+
+## 10. Rev 1.1: GPT's review, the original audit and Chad's decisions (21 Dec)
+- **GPT's review:** `reviews/2026-12-21-ux-tidy-assessment-review-gpt.md` (5,177 B, sha256 `561f3af9…dbd3f`), filed unchanged. PASS for a bounded branch preview with four D2 clarifications, carried above (§3.2): DOM-derived keyboard evidence, the withdrawn screen-reader claim, separate stages stay below the explanation, no first-screen-controls claim.
+- **Original audit, now read:** report (`5a8f76c8…e5fe5`, 13,186 B) and evidence zip (`907b94d0…7565b`, 1,431,906 B), filed unchanged in `reviews/evidence/2026-12-21-live-ux-audit/`. Claude confirmed the embedded report equals the standalone copy and all 18 screenshot size/hash entries pass, and looked at the Moon narrow (13) and SIGNALS narrow (08) screenshots, which match Claude's local renders. **No material scope conflict.** Finding 2 asks for the visual and its controls before the longer text; the globe's own buttons now precede it. Finding 3's optional "What you will see" sentence beside the load control is not taken up (no new wording in this candidate).
+- **Chad (21 Dec, verbatim):** "I accept D1–D4, including dropping the Animals arrow. Go ahead with the bounded branch preview for GPT." Five-file scope and byte allowances kept; loading gates, scientific wording, fallback and Sky return behaviour preserved.
