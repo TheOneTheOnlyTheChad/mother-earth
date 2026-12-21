@@ -1,0 +1,60 @@
+{
+ "normal": {
+  "manifest_ok": true,
+  "checked": 214,
+  "ok": 214,
+  "bad": []
+ },
+ "tamper animals.html": {
+  "manifest_ok": true,
+  "checked": 214,
+  "ok": 213,
+  "bad": [
+   "animals.html"
+  ]
+ },
+ "tamper moon.html": {
+  "manifest_ok": true,
+  "checked": 214,
+  "ok": 213,
+  "bad": [
+   "moon.html"
+  ]
+ },
+ "tamper moon-tiles.css": {
+  "manifest_ok": true,
+  "checked": 214,
+  "ok": 213,
+  "bad": [
+   "moon-tiles.css"
+  ]
+ },
+ "tamper sun.html": {
+  "manifest_ok": true,
+  "checked": 214,
+  "ok": 213,
+  "bad": [
+   "sun.html"
+  ]
+ },
+ "tamper signals.html": {
+  "manifest_ok": true,
+  "checked": 214,
+  "ok": 213,
+  "bad": [
+   "signals.html"
+  ]
+ },
+ "tamper reviews/evidence/2026-12-21-ux-tidy-rc-manifest.json": {
+  "manifest_ok": false,
+  "checked": 214,
+  "ok": 214,
+  "bad": []
+ },
+ "after_restore": {
+  "manifest_ok": true,
+  "checked": 214,
+  "ok": 214,
+  "bad": []
+ }
+}

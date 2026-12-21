@@ -20,6 +20,7 @@
 - **Backlog:** `docs/BACKLOG.md` is GPT's master, adopted unchanged: 63,045 B, `d4d9d7d7…bdd8`.
   - Changed rows: the current-work line, ME-013, the 20 December reconciliation note, ME-046 (now "Closed 20 Dec 2026; GPT close-out sync PASS") and ME-018's inventory sentence.
   - That is more than "current-work status and ME-013", but all of it is GPT's own records refresh. Reported, not edited.
+  - **Clarified at RC (GPT's preview review, clarification 1):** the two accounts used different baselines and are compatible. Against GPT's immediately preceding v43 master (62,324 B), the v44 edit changed only current-work and ME-013. Against the older repository-adopted copy (62,266 B), the difference also includes the earlier Animals close-out reconciliation, ME-046 and ME-018 corrections. No unrecorded extra edit.
 
 ## 2. The candidate delta (five served files; everything else byte-identical to main)
 
@@ -91,7 +92,7 @@ What this shows:
 - **Order** at ≤899 px: label, title, date; globe; globe buttons; inspector; text. Each separate stage stays below the text. At 900, 1280 and 1440 the layout matches main exactly.
 - **Real keyboard:** 14 **Tab** presses from the selected title, repeated, then 14 **Shift+Tab** presses, at all 8 widths for picture and LRO. They visit the same elements as main in both directions. Every stop has a visible focus indicator (outline or box shadow) and is scrolled into view.
 - **Accessibility tree:** Chromium's ARIA snapshot of `#mt-viewer` is **identical to main**, with the level-3 view heading present. This is Chromium's tree only: **no screen reader was run, and no claim is made about any.**
-- **Requests:** the set is identical to main (no new fetch; Show gates unchanged). Choosing Height at 390 downloads nothing and focuses the title.
+- **Requests:** the compared set is identical to main. **Qualified at RC (GPT's preview review, clarification 2):** T5d compares *local fixture requests* only: the local-origin request pathnames recorded by `mk()`, with the hub and the globe library stubbed. It is **not an all-origin network audit.** Preserved Show gates rest on that comparison together with the unchanged served scripts, the static scope check and the focused loading checks. Choosing Height at 390 downloads nothing and focuses the title.
 - **Fallback:** `?design=full` and the host-failure page are the same as main at 390. The full page never loads the stylesheet.
 
 **Not rerun (and why):**
