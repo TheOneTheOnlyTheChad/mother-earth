@@ -35,3 +35,8 @@ The backlog was written before the merge, so its current-work and ME-004 lines s
 - **Mirror and Project pointers:** synced after this commit; results are in the close-out reply.
 
 No further download, email, provider contact, deployment of site changes, repinning, derivative, hub or collector change. **HOLD.**
+
+## 6. GPT's close-out sync (added 10:03 SAST, 22 Dec 2026)
+- **PASS**, bounded records and identity check, at `18dd68b658084470022e2be051874aedb4fc5d2e`. Filed unchanged: `reviews/2026-12-22-xrs-r6-closeout-sync-gpt.md` (3,227 B, `2e12ea122a58bffaa69f7e3b9f8791f766f1cfb031d11b6a950ffa179e10b49e`) and `reviews/evidence/2026-12-22-xrs-r6-closeout-sync-gpt/XRS-R6-CLOSEOUT-SYNC-EVIDENCE-2026-12-22.zip` (`d06523ce62327c21e838116a51974df0c1eabf24e8af4bc52f789b8725d59a89`). Its limits are stated in the note.
+- **Backlog:** GPT's newer master adopted unchanged, 68,181 B, `04c0a131e3acf663a5ab825d2be7b2d4002131a96e917910fe837e92e5156a60`. It replaces the 65,144 B copy in §3, records R6 as merged and completed, and adds ME-047 / SPEC-016 (Atlantic Sargassum), which is **unselected**.
+- C1 public stays blocked, and the check before any C1 RC freeze stays required. **HOLD.**

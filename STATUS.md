@@ -4,6 +4,9 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 22 Dec 2026
 
+## 22 Dec, 10:03 SAST (clock reading): **GPT's R6 close-out sync PASS filed; backlog refreshed** (records only); HOLD, no next task selected
+- GPT's sync note (`2e12ea12…b49e`) and zip (`d06523ce…9a89`) filed unchanged. Backlog = GPT's master (68,181 B, `04c0a131…6a60`): R6 recorded as merged and completed; new ME-047 / SPEC-016 Atlantic Sargassum, **unselected**. Pointers updated in START-HERE and PROJECT-INDEX. C1 public stays blocked. No source check, contact or deployment of site changes. Record `reviews/2026-12-22-xrs-r6-closeout.md` §6. **HOLD.**
+
 ## 22 Dec, 09:46 SAST (clock reading): **ME-004 R6 XRS recheck merged and closed out** (records only); C1 public blocked; HOLD, no next task selected
 - **Chad (22 Dec, verbatim):** "Approve: merge records-only candidate 87629458ebece76696043451c74eaad665643fe1 from xrs-r6-recheck into main, with no served-file, source-data, derivative, hub or collector changes."
 - Merge `0aeadbfb` (tree = candidate); Pages run `51003007410` success 09:45:00 SAST; 214 served paths and both pins unchanged. GPT's rev 2 review (`40d379e5…2a5b`) and zip (`a2351770…179a`, 9/9) filed unchanged; backlog = GPT's master (65,144 B, `01536061…f1a4`; written before the merge).
