@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 22 Dec 2026
 
+## 22 Dec, 11:11 SAST (clock reading): **records alignment and R6 thread close-out** (records only); HOLD, no next task selected
+- **Chad (22 Dec):** "finish the records-only alignment and full thread close-out." … "Sargassum and Mars HCl remain unselected; no priorities change." … "New thread: orient, check, report and HOLD."
+- Backlog = GPT's master (71,115 B, `5864c9d7…5fa3`). Filed unchanged: Sargassum spec rev 3, Mars HCl spec rev 2, the access report, the earlier Sargassum audit, GPT's custody README and his instruction; index `docs/research/2026-12-22-sargassum-mars-hcl-intake/SOURCE-INDEX.md`. Raw data and private archives are not in Git.
+- New handover `reviews/2026-12-22-handover-r6-closed-backlog-hold.md`; thread close-out `reviews/2026-12-22-thread-closeout-r6.md`; START-HERE, HANDOVER.md and PROJECT-INDEX updated. 13 branches and both pins unchanged. C1 public blocked. **HOLD.**
+
 ## 22 Dec, 10:03 SAST (clock reading): **GPT's R6 close-out sync PASS filed; backlog refreshed** (records only); HOLD, no next task selected
 - GPT's sync note (`2e12ea12…b49e`) and zip (`d06523ce…9a89`) filed unchanged. Backlog = GPT's master (68,181 B, `04c0a131…6a60`): R6 recorded as merged and completed; new ME-047 / SPEC-016 Atlantic Sargassum, **unselected**. Pointers updated in START-HERE and PROJECT-INDEX. C1 public stays blocked. No source check, contact or deployment of site changes. Record `reviews/2026-12-22-xrs-r6-closeout.md` §6. **HOLD.**
 

@@ -1,0 +1,30 @@
+Claude — R6 is closed. No spec has been selected or given priority. Please finish a records-only alignment and full thread handover, then HOLD.
+
+1. Recheck fresh main (last reported 3008faf77ac0805d9a73d82db2016360260dc9bf). Explain any unexpected movement. Adopt GPT's latest SAME master unchanged as docs/BACKLOG.md:
+   ~/Documents/ChatGPT/Mother Earth/MOTHER-EARTH-BACKLOG.md
+   71,115 B
+   SHA256 5864c9d7b49c528ada2712107d1e60fe139fd9e6c462a68910c06afd84015fa3
+
+   It was built from your adopted 68,181 B copy and preserves R6 closure. It refreshes Sargassum ME-047 / SPEC-016 and adds Mars HCl ME-048 / SPEC-017, both unselected, with shared-Mars cross-references. It changes no backlog priority.
+
+2. Read the dated source-intake folder in GPT's workspace:
+   ~/Documents/ChatGPT/Mother Earth/source-intake/2026-12-22-mars-hcl-sargassum/
+   Start with README.md and verify SHA256SUMS.
+   Current planning text is under specs/:
+   - SARGASSUM-SPEC-REV3-2026-12-22.md
+   - MARS-HCL-SPEC-REV2-2026-12-22.md
+   The four original supplied inputs and access report are preserved under records/.
+
+   File the current two planning specs and necessary text access/overlap records using the normal docs/reviews pattern; record their exact identities and source pointers. Mark historical drafts as source evidence, never additional queues. Preserve the earlier Sargassum source/overlap audit and evidence where needed, with their dates visible.
+
+   IMPORTANT custody: the intake's raw/copernicus/ contains a retained 92,295 B candidate file, scientifically unparsed. The PRIVATE-MARS-HCL-SARGASSUM-INTAKE-2026-12-22.zip recovery copy includes raw bytes. Keep raw material and private archives out of public Git/site assets; leave GPT's originals untouched. Use explicit private local pointers. Do not bulk-copy the intake or private ZIP into the repository.
+
+3. Keep the scope clear: NOAA-first Sargassum proof unchanged; historical charts/Copernicus optional. No Mars page already exists; Mars HCl is a proposed dated evidence case alongside the separate rover/orbiter plans. Browser access, rights, transferred bytes, parsing and scientific validation remain separate. Netherlands-VPN-enabled success does not prove a VPN was required. No account, source acquisition, contact, collector, feature assessment/build or production action starts from this sync.
+
+4. Update governing pointers, preserve-first Mac mirror and Project copies. Verify the 214 served paths and existing pins unchanged. No further R6 review round, live verifier or broad test is needed for these records-only changes. Keep all thirteen existing branches; do not invent another cleanup target.
+
+5. Finish your scoped cleanup and write a fresh current handover plus a complete copy-and-paste new-thread opener. Preserve unique evidence and private source data; never touch GPT's originals, empty Trash or delete kept branches. Report final main, backlog bytes/hash, branch count and exact handover path. New thread: orientation checks, report and HOLD, no task selected.
+
+Carry: C1 public blocked and pre-freeze check retained, GOES-19 last checked 3 Dec, Sun B blocked, Unified Workspace paused, hub 0.6.26, all device/browser smoke deferred/untested. Raise only: organic-soil version check around 25 Dec; ATAP after 15 Jan 2027, drafted to me first.
+
+After both fresh threads are oriented, I will choose the next item from the single backlog. Sargassum and Mars HCl have not jumped the queue.
