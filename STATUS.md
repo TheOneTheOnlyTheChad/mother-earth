@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 22 Dec 2026
 
+## 22 Dec, 09:29 SAST (clock reading): **NOAA XRS recheck (ME-004, R6/C28): PASS, bounded**; GPT PASS; HOLD (branch `xrs-r6-recheck`, not merged)
+- **Chad (22 Dec):** "this is my go for the bounded NOAA XRS recheck, ME-004 / R6." Then: "Record the two GOES-18 bodies as byte-identical at retrieval on 22 Dec. Do not imply NOAA’s announced re-release occurred or did not occur."
+- The two GOES-18 v2-2-2 files (346,913 B) were retrieved from `data.ngdc.noaa.gov` at 09:07 SAST (07:07 UTC) and were byte-identical to the retained pins; C28 passed. Whether NOAA's previously announced 18 December re-release occurred, completed, affected these files or left their contents unchanged remains unverified. GOES-19 was not rechecked (last 3 Dec).
+- GPT's review (`04faecfb…3138`) and zip (`07e220cc…9288`, 12/12) filed unchanged; his wording qualifications applied; backlog = GPT's master (65,000 B, `77391099…af94`). The source check before any C1 RC freeze stays required. **C1 public stays blocked.** No merge, deployment, derivative change, repinning, further download, schedule or provider contact. Record `reviews/2026-12-22-xrs-r6-recheck.md`.
+
 ## 22 Dec, 08:30–08:50 SAST (clock readings): **thread wrap-up and handover** (records only); HOLD, next on Chad's go: the NOAA XRS recheck
 - **Chad (22 Dec):** "GPT has verified the bounded UX close-out at b530d13ea5e565879a834a2e7d1a79cb5112b31a. Finish this thread's records-only wrap-up and return the complete copy-and-paste opener for a new thread." … "No source work, provider contact, implementation or deployment during this wrap-up."
 - GPT's close-out sync (`2a19935f…cb90`) and zip (`a47667dd…e460`, 22/22) filed unchanged; backlog = GPT's master (64,425 B, `b08b0023…c0a`; current-work, ME-013, ME-018 changed). New handover `reviews/2026-12-22-handover-ux-tidy-closed-xrs-next.md` (Project `claude/HANDOVER-CURRENT.md` replaced in full); thread close-out `reviews/2026-12-22-thread-closeout-ux-tidy.md`; HANDOVER.md, START-HERE and PROJECT-INDEX updated. Delete grant had lapsed and was re-granted once (08:35). 13 branches; pins unchanged (`f2ab5275…6cc5` / `72865535…eba7`). Carried: reconstructed 07:18 report, summary-only 07:23 run, GPT's bounded Chrome check, Animals 133/1, ME-014 untested. **HOLD.**

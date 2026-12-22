@@ -15,7 +15,7 @@ Rev 2 (compact), 10 Dec 2026 · Claude. This file no longer accumulates thread b
 - **Single backlog:** `docs/BACKLOG.md`, GPT's master, adopted unchanged at 64,425 B (`b08b0023…c0a`). The bounded UX release is closed; other ME-013 ideas stay unselected.
 - **Also live and unchanged:** the Animals, Tides, Timeline, Sun, Moon and SIGNALS viewers, Sun globe pausing, GloTEC and **hub 0.6.26**. Sun is closed with B / IS☉IS blocked (ME-003). SIGNALS is closed with C1 public carried as blocked. Unified Workspace is paused.
 - **Branches:** 13 remote heads including main.
-- **Next (Chad, 22 Dec):** the new thread reads in, checks, reports and HOLDS. The intended next task is the bounded NOAA XRS recheck (ME-004), not started. It is not an email and not C1 public clearance.
+- **After the handover (22 Dec):** the bounded NOAA XRS recheck (ME-004, R6/C28) passed for two GOES-18 files at retrieval (`reviews/2026-12-22-xrs-r6-recheck.md`; GPT PASS). It is not C1 public clearance, and the source check before any C1 RC freeze stays required. **HOLD:** no next task is selected.
 - **Raise only, don't act:**
   - the organic-soil check is due around 25 Dec;
   - ATAP only after 15 Jan 2027, drafted to Chad first.
