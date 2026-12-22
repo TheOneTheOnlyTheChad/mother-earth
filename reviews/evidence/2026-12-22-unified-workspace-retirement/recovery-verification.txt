@@ -1,0 +1,38 @@
+Unified Workspace retirement: recovery verification, 22 Dec 2026 (SAST, clock readings). Run by Claude.
+
+BUNDLE
+  Mac: ~/Documents/Mother Earth/_preserved/2026-12-22-unified-workspace-branches/uw-branches-2026-12-22.bundle
+  173,563,211 B, sha256 636293e38dfd41ee2fc69288e90275f9c0e30081d1040e61585fbb29395d289e
+  Made on the Mac at 11:25 from a fresh bare clone of GitHub. Full history; needs no other repository.
+  refs: uw-stage2a-proof       8108fe3963cd3ba1bfea56da498c19a672289967
+        uw-stage2d-earth       38a7abeb6dcbc79a80d4af7562ca153448aaecc0
+        uw-stage2d-earth-draft b31991b2d9cda0212ad649702cef9295218c354e
+
+UNIQUE WORK
+  34 commits are reachable from the three heads and not from main (unique-commits.txt).
+  The branches are not ancestors of main. Containment in main was NOT claimed; the bundle is the custody.
+  changed-files.tsv lists every changed path per branch with its blob id.
+
+RESTORE TEST 1, on the Mac, fresh empty bare repository, 11:25:50-11:25:56
+  git bundle verify: okay, complete history. Fetch: the three refs at the shas above.
+  git fsck --full: exit 0. Commits: 2,487. Unique commits present with their trees: 34 of 34.
+  Head trees equal GitHub's: b5436212..., 56054dde..., 81284210...
+
+RESTORE TEST 2, in the cloud container, fresh empty bare repository, 11:27:03-11:27:21
+  Input: the Mac file itself, staged back; sha256 equal.
+  Verify okay; fsck clean; 2,487 commits. Tree ids equal for 34 of 34 unique commits.
+  Full file listings equal GitHub's: 4,987 / 5,379 / 5,336 files.
+  Two files were extracted from the restored draft branch as a working example.
+
+PROJECT COPIES (claude.ai), checked before removal
+  claude/UW-PAUSE-CHECKPOINT-2026-12-15.md: full text transcribed from the Project read and compared with
+    the Git blob by cmp: IDENTICAL (6,107 B, sha256 42d0ccfc92e9f5e37348ce19cfef102c54299e4ebd9eafa9e3dcfbaf764f3d3c).
+  claude/concepts/MOTHER-EARTH-UNIFIED-WORKSPACE-SPEC-REV3-2026-12-14.md: read in full. The tool returns text
+    inline, so the Project copy was NOT byte-hashed. 30 of 30 sampled lines across its sections are exact in
+    the Git file (project-spec-sampled-lines.txt). Created 14 Dec 04:50:21 UTC, 36 s after the commit that filed
+    it (0a9c39be), and the Project shows no later update. Git original: 59,586 B, sha256
+    563c8aefa9fac48528013f0bce941a3a93ea37478f116e7a2c70af481bf0819c.
+
+LIMIT
+  Once the branch names are gone, the Mac bundle is the only complete copy we control. The documents
+  in docs/archive/unified-workspace-2026-12-22/ are also on main.

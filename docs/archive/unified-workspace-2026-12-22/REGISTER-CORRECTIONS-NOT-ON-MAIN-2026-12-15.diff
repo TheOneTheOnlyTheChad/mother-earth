@@ -1,0 +1,33 @@
+diff --git a/REGISTER.md b/REGISTER.md
+index 85c51f8d..b80d5001 100644
+--- a/REGISTER.md
++++ b/REGISTER.md
+@@ -50,10 +50,11 @@ Rule (1 Nov 2026): every row ends with a **Commercial use** line — yes / with
+ - **Status:** ✅ cleared for public, automated use with the LANCE acknowledgment and the local-scale caveat shown.
+ - **Commercial use:** yes — NASA full and open data; LANCE acknowledgment required; local-scale caveat shown.
+ 
+-## NASA GIBS — WMS imagery (VIIRS NOAA-20 true colour)
++## NASA GIBS — WMS imagery (VIIRS true colour; NOAA-21 since 8 Nov 2026, NOAA-20 before)
++- **Heading corrected 15 Dec 2026** (records only; GPT's Stage 2.c recheck review; Chad's go). Until then it read "VIIRS NOAA-20 true colour", the layer in use until 8 Nov. The page backdrop is `VIIRS_NOAA21_CorrectedReflectance_TrueColor` (`app.js` `IMG_LAYER`; seen live 15 Dec 2026 02:51 UTC). The dated NOAA-20 readings below are kept as history. FIRMS fire detections and the night-lights layers remain NOAA-20, correctly.
+ - **Read:** 30 Oct 2026 by Chad — same LANCE pages as FIRMS; the disclaimer names GIBS explicitly ("The information presented through LANCE, GIBS, Worldview, and FIRMS are provided 'as is'…").
+ - **Terms / attribution:** as FIRMS — the single LANCE acknowledgment sentence covers "data and/or imagery", so one footer sentence credits both.
+-- **Coverage statement:** daily composite; the page labels it "previous day, not live" with the date. Not an observation layer; never graded.
++- **Coverage statement:** daily composite. Not an observation layer; never graded. *As first recorded (30 Oct):* "the page labels it 'previous day, not live' with the date". *Current policy (corrected 15 Dec 2026):* the image date is the UTC date of page-load time minus 36 hours (`app.js` `IMG_DAY`), and it is labelled by that date and "not live" (e.g. "Imagery 13 Dec / NOAA-21 · not live", seen 15 Dec), with the dark-area caveat.
+ - **Status:** ✅ cleared.
+ - **Commercial use:** yes — as FIRMS (same LANCE terms).
+ - **⚠ Coverage concern (unconfirmed cause; no backdrop change authorised), 7 Nov 2026, measured read-only from the live page's request (`VIIRS_NOAA20_CorrectedReflectance_TrueColor`, WMS EPSG:4326, near-black pixel share):**
+@@ -94,11 +95,12 @@ Rule (1 Nov 2026): every row ends with a **Commercial use** line — yes / with
+ - **Required citation (verbatim, NSIDC's form):** "Fetterer, F., Knowles, K., Meier, W. N., Savoie, M., Windnagel, A. K. & Stafford, T. (2025). Sea Ice Index. (G02135, Version 4). [Data Set]. Boulder, Colorado USA. National Snow and Ice Data Center. https://doi.org/10.7265/a98x-0f50. [describe subset used if applicable]. Date Accessed 11-03-2026." (the access date is NSIDC's placeholder; we fill our own.)
+ - **Gap found 4 Nov 2026:** the hub's carried citation (worker.js) is the older form — no Stafford, no year, no DOI. Fix = a one-line hub change, deployed only on Chad's go. Placement on the page (where the citation must appear) is not stated by NSIDC; recorded as part of the open attribution-placement question.
+ - **Service level (verbatim notice, 4 Nov 2026):** "Due to funding limitations, this data set was recently changed to a “Basic” Level of Service." Recorded as a watch item for continuity, not a reason to change anything now.
+-- **Terms:** NOAA-hosted NSIDC product; header points to source products nsidc-0081 / nsidc-0051. Citation form carried in the snapshot (older form, see gap above): Fetterer, F., K. Knowles, W. N. Meier, M. Savoie, and A. K. Windnagel. Sea Ice Index, Version 4. NSIDC. https://nsidc.org/data/g02135.
++- **Correction, 15 Dec 2026 (the 4 Nov gap above is kept as history):** the carried citation is now NSIDC's 2025 form. (1) The repository hub's citation generator (`phase1/worker.js`) produces the 2025 form. (2) Claude saw the 2025 form at runtime on 15 Dec 2026 (~02:51 UTC, phone layout) in `ME.SOURCE.seaice` and in the Sources table at `sources.html#seaice`. (3) GPT independently read the **deployed** hub: `GET /snapshot/seaice`, 15 Dec 2026 05:23 SAST, HTTP 200, top-level citation with Stafford, 2025, DOI `10.7265/a98x-0f50` and "Date Accessed 12-15-2026" (receipt 11,444 B, sha256 `277f361a…4df3`, in `reviews/evidence/2026-12-15-unified-workspace-stage2c-recheck-review-gpt-evidence.zip`). This covers that observed snapshot only. It does not claim that earlier snapshots were rewritten, and no deployment date is asserted. Placement stays the open question.
++- **Terms:** NOAA-hosted NSIDC product; header points to source products nsidc-0081 / nsidc-0051. Citation carried in the snapshot: NSIDC's 2025 form (see the correction above). *Former carried form, history (as recorded 4 Nov 2026):* Fetterer, F., K. Knowles, W. N. Meier, M. Savoie, and A. K. Windnagel. Sea Ice Index, Version 4. NSIDC. https://nsidc.org/data/g02135.
+ - **Cadence (measured):** file updated once a day (~14:20 UTC on 29–30 Oct); we fetch at 03/09/15/21 UTC. Daily files ≈1.9 MB each (tail-parsed), climatology 34 KB.
+ - **Coverage statement:** passive microwave; extent = ocean with ≥15 % concentration; one number per hemisphere; ~1 day latency. Not a map layer.
+ - **Map layer (measured 30 Oct 2026, GIBS WMS, 2048×1024, day 29 Oct):** VIIRS_NOAA20_Sea_Ice (observation) painted 0.76 % of the globe — polar night + cloud; AMSRU2_Sea_Ice_Concentration_12km ended 2025-09-01; GHRSST_L4_MUR_Sea_Ice_Concentration (L4 analysis, model tier) painted 12.2 %, 133 KB, 2.2 s. **Decision pending:** show MUR labelled "analysis, not observation", or no cap imagery.
+-- **Status:** ✅ data in use (attributed); citation required as a condition of use — carried form needs updating to NSIDC's 2025 form (hub change pending Chad's go).
++- **Status:** ✅ data in use (attributed); citation required as a condition of use. The carried citation is NSIDC's 2025 form, observed deployed 15 Dec 2026 (correction above). *Until 15 Dec this line read: "carried form needs updating to NSIDC's 2025 form (hub change pending Chad's go)".* Placement remains open (attribution-placement question, line 6); no placement or legal clearance is implied.
+ - **Commercial use:** yes (NOAA-hosted, open) — citation required as a condition of use.
+ 
+ ## NOAA NCEI Marine Microplastics — Oceaneye surface samples (Accession 0276422) + Oceaneye original (SEANOE 10.17882/86630)

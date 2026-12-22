@@ -1,0 +1,30 @@
+# Mother Earth — Unified Workspace & Usability Specification
+**Revision 3 — programme direction selected; proposal required · 14 December 2026 · GPT**
+Education is central. Explain the measurement, its scale, place, time, comparison and meaning. Show damage, recovery, ordinary variability, remarkable phenomena and successful interventions according to the evidence. The interface should support curiosity, scrutiny and informed action without selecting for alarm or reassurance.
+| C9 microbaroms | Optional addition, paused; not an automatic completion obligation. |
+Production still requires Chad's own explicit **“Approve: …”** line naming the exact reviewed candidate and the production action. A positive direction review, a handover or a preview-build go is not a production approval.
+Inventory only the released baseline and its existing capabilities. Parked branches, private prototypes and permission-held products remain outside the programme unless Chad separately brings them into scope.
+Consistency means predictable placement, terminology and behaviour. Different instruments and tasks can retain appropriate layouts.
+A selected-value inspector must read the feature's existing authoritative selection and data state. It must not independently fetch another snapshot, perform a competing calculation or maintain a second copy of the selected value.
+Avoid using smaller or dimmer text as the main way to reduce clutter.
+* A missing marker does not establish absence.
+Do not introduce a universal “under 24 hours means live” rule. Keep the existing product-specific freshness, quality and withholding rules. A recent retrieval does not make historical observations current. An enabled layer is not necessarily loaded, available or drawn.
+Preserve the intentional bare-Earth start unless Chad separately chooses a different preference.
+Do not imply that displayed quantities are measured at the current spacecraft position unless the evidence supports that relationship.
+The default reference composite is dated 1 June 2012. Do not relabel it as the live Sun.
+Preserve the scientific model, presets, playback, camera controls, keyboard operation, explanations and dedication.
+Selecting an animal must not suggest a live position or establish why it moved.
+Do not introduce connecting arrows, playback or narratives that imply unsupported relationships.
+Audio controls must retain transformation, levelling and comparability labels.
+Operational status and detailed source records should be distinguishable without obscuring either.
+A component that currently exposes only `open()` may need a small reviewed lifecycle extension. That frontend change is permitted within the approved plan; scientific processing and validation semantics remain protected by section 19.
+“No horizontal overflow” is one check, not proof of usability. Exercise tasks that require operating a control, seeing its visual result and reading the corresponding selected value without losing the context.
+Preserve the original records and reviews. Follow the existing retention and preserve-first sync rules rather than rewriting history to make the new presentation appear to have always existed.
+A changed reviewed candidate needs the appropriate focused recheck and exact new identity under the existing workflow. Neither a long thread nor a handover silently waives a gate.
+Do not claim success through an arbitrary percentage reduction in text or page height. Judge usable tasks, preserved meaning and demonstrated behavior.
+Report results and genuine coverage gaps before release approval. An unavailable environment is a carried limitation requiring a visible disposition, not a passed test.
+Document new-feature acceptance alongside the design conventions. This programme should make later work easier to integrate; it does not authorize building a speculative widget framework or extracting new standalone products now.
+The result should feel like the same Mother Earth, with its existing depth and honesty intact, organised into a clearer, more consistent working experience.
+| An old or parked branch leaks into the preview | Integrate only the verified baseline and approved changes; keep private/permission-held products excluded. |
+No one needs to promise that a large frontend change has zero risk. The release decision must instead be based on a reviewable whole-site result and explicit preservation evidence, with remaining uncertainty visible.
+**Review status:** GPT checked this revision for internal sequencing contradictions and retained technical sections; it is a specification revision, not an independent implementation review or a fresh whole-site regression. Claude must report ambiguities and scope issues during the proposal rather than inventing owner decisions.
