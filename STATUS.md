@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 22 Dec 2026
 
+## 22 Dec, 11:58 SAST (clock reading): **REGISTER corrections merged and closed** (records only); HOLD, no next feature selected
+- **Chad (22 Dec, verbatim):** "Approve: merge REGISTER-only candidate a9670d2f96599023d07eb5f499ab0ecff6470f93 from register-corrections-rc into main."
+- Merge `60ff1e46` (tree = candidate; `REGISTER.md` only) after GPT's exact-candidate PASS. Review (`75e8d7a6…3b2b`) and zip (`eba68558…6d0d`) filed unchanged. Backlog = GPT's master (74,223 B, `b337ee20…07b9`; written before the merge). 214 served paths and pins unchanged. `register-corrections-rc` retired after containment; **10 heads**. Attribution placement stays open. Record `reviews/2026-12-22-register-corrections-closeout.md`. **HOLD.**
+
 ## 22 Dec, 11:47 SAST (clock reading): **GPT's Unified Workspace retirement review PASS filed; backlog 73,566 B adopted; REGISTER candidate prepared** (records only); HOLD
 - Review (`8116ca29…d1d9`) and zip (`e9dbe2f0…487f`) filed unchanged. Backlog = GPT's master (`d0637959…5dc1`). Limits kept: the deleted Project spec copy was sampled, not proven identical; the bundle needs a second independent backup.
 - REGISTER corrections (GIBS heading and date policy; NSIDC citation history) are a separate candidate on `register-corrections-rc`, **not merged**: awaiting Chad's exact-candidate Approve line. Attribution placement stays open. No hub deployment, source retrieval or site change. No next feature selected. **HOLD.**
