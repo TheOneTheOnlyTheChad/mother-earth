@@ -1,0 +1,4 @@
+after deletion 07:51:14 SAST: the three retired tips remain reachable from main
+8649683144b0dda7b4397bcff1ec2d9ae32643df contained-in-main=yes
+afe837bc7fe8b45e22d0b3b18e48ba74ac507676 contained-in-main=yes
+36a92e72b5086e968fd7c4cb7fced3b1e80aac3b contained-in-main=yes

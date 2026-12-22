@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 22 Dec 2026
 
+## 22 Dec, 07:49–08:05 SAST (clock readings): **ME-013 bounded UX tidy closed out**; HOLD (next: NOAA XRS recheck, not started)
+- **Chad (22 Dec):** "GPT's post-release review is PASS. Complete the bounded UX close-out." … "Retire only ux-tidy-assessment, ux-tidy-preview and ux-tidy-rc after recovery/containment checks. Keep the other thirteen branches."
+- GPT's post-release review (`1032a77c…3cec9`) and zip (`243991a9…600e`, 13/13) filed unchanged; backlog = GPT's master (64,174 B, `9df38181…ec89`). RC record's opening corrected (released and closed out; §1–§8 pre-release context). Only the bounded release is closed; N1/N2 and other ME-013 ideas stay open.
+- Branches: the three UX tips contained in main (0 outside) and retired 07:50–07:51 on GitHub's branches page; **13 heads** remain. Mac `_review/` UX packets moved to `_to_delete/` (12,124 KB), one unique diff retained. Carried: reconstructed 07:18 report (equal hash, not a direct export); Animals 133/1 (historical A22); ME-014 device/browser checks untested, not passed. Record `reviews/2026-12-22-ux-tidy-closeout.md`. **HOLD.**
+
 ## 22 Dec, 07:15–07:19 SAST (clock readings): **ME-013 UX tidy released** (merge `5f84b953`, RC `36a92e72`); live 214/214; HOLD for GPT's post-release review
 - **Chad (22 Dec, verbatim):** "Approve: release ME-013 UX tidy from exact candidate 36a92e72b5086e968fd7c4cb7fced3b1e80aac3b on ux-tidy-rc, with the reviewed served bytes unchanged." Device deferral (verbatim): "I explicitly defer the device/browser smoke for this change: real-phone touch and rotation, Safari, Firefox, screen readers, physical wheel/trackpad and true browser zoom. Record these as untested, not passed, under ME-014."
 - GPT's exact-RC PASS filed unchanged. Pins re-hashed before acting (equal); main had not moved. Merge tree = RC tree; Pages run `50979332629` success 07:17:42; pinned verifier from the site (hash equal) run once 07:18:05–07:19:09: **214/214, manifest_ok true**. Desktop check of the changed pages and Moon `?design=full`: as expected (`reviews/evidence/2026-12-22-ux-tidy-release/`). Backlog = GPT's 63,429 B master (`4e708751…8c61`).

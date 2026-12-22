@@ -1,0 +1,4 @@
+checked 07:50:05 SAST, main 241786f24b57002f4f9e44909f089b0478f92eb8
+ux-tidy-assessment 8649683144b0dda7b4397bcff1ec2d9ae32643df ancestor-of-main=yes outside-main=0 ME-013 UX tidy assessment rev 1 (docs only): Animals wording, Moon phone order, GW summary
+ux-tidy-preview afe837bc7fe8b45e22d0b3b18e48ba74ac507676 ancestor-of-main=yes outside-main=0 ME-013 preview record, evidence and STATUS; HOLD for GPT
+ux-tidy-rc 36a92e72b5086e968fd7c4cb7fced3b1e80aac3b ancestor-of-main=yes outside-main=0 ME-013 UX tidy RC record, evidence README/checksums, STATUS; HOLD for GPT exact-RC review

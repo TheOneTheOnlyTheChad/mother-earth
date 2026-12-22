@@ -3,7 +3,7 @@
 **Rev 1, 21 Dec 2026, 10:28 SAST (clock reading) · Claude.**
 - **Branch:** `ux-tidy-rc`, cut from `ux-tidy-preview` `afe837bc7fe8b45e22d0b3b18e48ba74ac507676`, the exact head GPT passed for RC preparation.
 - **Served candidate:** **`afe837bc7fe8b45e22d0b3b18e48ba74ac507676`**. Its served bytes are unchanged on the RC; every RC commit is records or tools only.
-- **Not merged or deployed.** The release needs GPT's exact-RC review, then Chad's own `Approve:` line naming the exact RC head.
+- **Current status (updated at the close-out, 22 Dec 2026): released and closed out.** GPT's exact-RC review PASS; Chad's Approve line (verbatim in §9); merge `5f84b953` (merge tree = RC tree); live 214/214; GPT post-release PASS; close-out `reviews/2026-12-22-ux-tidy-closeout.md` (§10). The §1–§8 text below is the RC as prepared on 21 Dec and is kept as written; where it says "not merged" or calls the Animals manifest the pin "in force", that is **pre-release context**.
 
 > **Chad (21 Dec, verbatim, opening):** "Claude — GPT passed the exact UX preview afe837bc7fe8b45e22d0b3b18e48ba74ac507676 for RC preparation. Go ahead." … "Prepare the RC with the reviewed served bytes unchanged: 214 paths, 0 added, 5 changed, 0 removed. Include new pins, clean-export verification, tamper controls and fresh/old-cache delivery checks for the changed Moon stylesheet URL and integrity barrier." … "Return the exact RC for GPT, then HOLD. No merge or deployment before my own exact-candidate Approve line."
 
@@ -39,7 +39,7 @@
 |---|---|---|
 | **RC manifest** (214 paths, 35,351 B) | `reviews/evidence/2026-12-21-ux-tidy-rc-manifest.json` | **`f2ab5275f6456b13d449b464745f8ed13d087bdbc75de8341cae704cb3076cc5`** |
 | **Live verifier** (26,414 B) | `reviews/evidence/2026-12-21-ux-tidy-rc-live-verify.js` | **`7286553523e8058b2df247f0e7a219fbcac09811d874117cdb73932d5230eba7`** |
-| Base manifest (in force; becomes the rollback baseline) | `reviews/evidence/2026-12-20-animals-viewer-rc-manifest.json` | `3b8516442604d370636dd24cb58a38a9b788fadafe2af899837c36b87f674c68` |
+| Base manifest (in force at RC time, pre-release context; now the rollback baseline) | `reviews/evidence/2026-12-20-animals-viewer-rc-manifest.json` | `3b8516442604d370636dd24cb58a38a9b788fadafe2af899837c36b87f674c68` |
 
 - **How they were written:** by `phase1/signals/release_manifest.mjs` on a clean `git archive` export of `afe837bc`, with `--candidate afe837bc…` and an ME-013 `--note`.
 - **Tool output:** "214 paths … added 0, changed 5, removed 0".
@@ -124,3 +124,10 @@
 - **Rollback:** `git revert -m 1 5f84b953` on a branch, released only on Chad's separate exact-candidate Approve line; the Animals pins `3b851644…4c68` / `5da628ca…7f2d` then apply, 214/214.
 - **Backlog:** GPT's latest master adopted unchanged (63,124 → 63,429 B, `4e708751…8c61`; current-work line and ME-013 changed).
 - **Next:** GPT's bounded post-release review; then the close-out (retire only `ux-tidy-assessment`, `ux-tidy-preview`, `ux-tidy-rc` after recovery checks; keep the other 13). Then the bounded NOAA XRS recheck (ME-004), not started, no contact. **HOLD.**
+
+## 10. Close-out (22 Dec 2026)
+- **GPT's post-release review:** PASS for bounded UX close-out; no rollback. Filed unchanged: `reviews/2026-12-22-ux-tidy-post-release-review-gpt.md` (6,095 B, `1032a77c…3cec9`; equals the copy in his zip) and `reviews/evidence/2026-12-22-ux-tidy-post-release-review-gpt/UX-TIDY-POST-RELEASE-REVIEW-EVIDENCE-2026-12-22.zip` (687,672 B, `243991a9…600e`; 14 members, 13/13 of its SHA256SUMS pass). His own native desktop Chrome check, 07:43:25–07:44:36 SAST.
+- **Provenance kept:** the retained 07:18 live report is a **reconstruction** from the pinned rows and page-read metadata with an equal hash, not a direct export; the 07:23 run is summary-only.
+- **Carried:** Animals 133/1 (historical A22 gate; not a green suite); ME-014: real-phone touch and rotation, Safari, Firefox, screen readers, physical wheel/trackpad and true browser zoom **untested, not passed** (Chad's deferral, §9).
+- **Branches:** `ux-tidy-assessment`, `ux-tidy-preview`, `ux-tidy-rc` retired 07:50–07:51 SAST after recovery checks; 13 remain.
+- **Backlog:** GPT's master adopted unchanged (64,174 B, `9df38181…ec89`).
