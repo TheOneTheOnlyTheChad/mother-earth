@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 22 Dec 2026
 
+## 22 Dec, 08:30–08:50 SAST (clock readings): **thread wrap-up and handover** (records only); HOLD, next on Chad's go: the NOAA XRS recheck
+- **Chad (22 Dec):** "GPT has verified the bounded UX close-out at b530d13ea5e565879a834a2e7d1a79cb5112b31a. Finish this thread's records-only wrap-up and return the complete copy-and-paste opener for a new thread." … "No source work, provider contact, implementation or deployment during this wrap-up."
+- GPT's close-out sync (`2a19935f…cb90`) and zip (`a47667dd…e460`, 22/22) filed unchanged; backlog = GPT's master (64,425 B, `b08b0023…c0a`; current-work, ME-013, ME-018 changed). New handover `reviews/2026-12-22-handover-ux-tidy-closed-xrs-next.md` (Project `claude/HANDOVER-CURRENT.md` replaced in full); thread close-out `reviews/2026-12-22-thread-closeout-ux-tidy.md`; HANDOVER.md, START-HERE and PROJECT-INDEX updated. Delete grant had lapsed and was re-granted once (08:35). 13 branches; pins unchanged (`f2ab5275…6cc5` / `72865535…eba7`). Carried: reconstructed 07:18 report, summary-only 07:23 run, GPT's bounded Chrome check, Animals 133/1, ME-014 untested. **HOLD.**
+
 ## 22 Dec, 07:49–08:05 SAST (clock readings): **ME-013 bounded UX tidy closed out**; HOLD (next: NOAA XRS recheck, not started)
 - **Chad (22 Dec):** "GPT's post-release review is PASS. Complete the bounded UX close-out." … "Retire only ux-tidy-assessment, ux-tidy-preview and ux-tidy-rc after recovery/containment checks. Keep the other thirteen branches."
 - GPT's post-release review (`1032a77c…3cec9`) and zip (`243991a9…600e`, 13/13) filed unchanged; backlog = GPT's master (64,174 B, `9df38181…ec89`). RC record's opening corrected (released and closed out; §1–§8 pre-release context). Only the bounded release is closed; N1/N2 and other ME-013 ideas stay open.
