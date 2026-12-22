@@ -42,7 +42,14 @@ These were recorded on the branches and do not depend on the programme. None was
 **ME-014 is unchanged:** Safari, iPhone, VoiceOver, touch, true zoom, real bfcache and every other deferred check stay **untested, not passed**. The Moon and SIGNALS qualifications stay in their own registers.
 
 ## 5. Backlog
-`docs/BACKLOG.md` is GPT's master, unchanged here (71,115 B, `5864c9d7…5fa3`). It still says the programme is paused in ME-013 and ME-018, and its branch count is older. **Reconciliation is pending with GPT**; until his refreshed master is adopted, this record is the later state on that point. Request: `reviews/2026-12-22-unified-workspace-backlog-reconciliation-request.md`.
+`docs/BACKLOG.md` is GPT's master, unchanged here (71,115 B, `5864c9d7…5fa3`). It still says the programme is paused in ME-013 and ME-018, and its branch count is older. *As first written:* reconciliation was pending with GPT. **Done the same day:** see §7. Request: `reviews/2026-12-22-unified-workspace-backlog-reconciliation-request.md`.
 
 ## 6. Unchanged
 Served comparison on a clean export: "equal: 214 paths; added 0, changed 5, removed 0". Both pins, hub 0.6.26, C1's private protection and Sun B are unchanged. No tests or live verifier were run. **HOLD.**
+
+## 7. GPT's review (added 22 Dec, 11:47 SAST)
+**PASS**, with the preservation limits kept. Filed unchanged: `reviews/2026-12-22-unified-workspace-retirement-review-gpt.md` (3,881 B, `8116ca29c67cf758d70bc1d53bb21e1dc500962c6dfc0559dd13728d79a7d1d9`) and its zip in the evidence folder (20,636 B, `e9dbe2f02577570a69cfa1f02983e0ddbf28e035da4f38b928087473eb1e487f`). Both match his originals. The zip carries no checksum manifest of its own; its four copies of Claude's receipts equal the committed files.
+- **Project spec copy:** sampled, 30 of 30 lines. **Its complete identity was not proven**, and it cannot be recovered now that the copy is deleted. The canonical specification is preserved.
+- **Second backup outstanding:** two restore tests are not storage redundancy. The bundle is still on one disk.
+- **Backlog:** GPT's reconciled master adopted unchanged, 73,566 B, `d06379594bb080225612e8629f859fcfce8139113c7cda9863fc6228d2af5dc1`. Its current-work line says filing is pending because it was written first.
+- **K1, more precise history:** the hub's 2025-form NSIDC citation dates from **4 Nov 2026**, not December. It was committed as `9d23c63f`, deployed as hub 0.3.6 and verified live that day (`docs/STATUS-ARCHIVE.md`). GPT's 15 Dec read confirmed it again. REGISTER was never updated. The candidate on `register-corrections-rc` is written from current main; the archived diff is not used.

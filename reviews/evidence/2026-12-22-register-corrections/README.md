@@ -1,0 +1,3 @@
+# REGISTER corrections: supporting receipt (22 Dec 2026)
+
+`live-seaice-snapshot-2026-12-15-gpt.json` is GPT's saved response from the deployed hub, `GET /snapshot/seaice`, 15 Dec 2026 05:23 SAST: 11,444 B, sha256 `277f361a70c0dc50561d0c90f6468adb786859003e4ae15901670d19958d4df3`. It was extracted unchanged on 22 Dec from GPT's Stage 2.c recheck evidence zip (sha256 `11c2edeeba12a23e3feedf7a0c410e88ce037c59e50310501919e8dc6189216c`), which was filed only on the retired branch `uw-stage2d-earth` and is now in the Mac recovery bundle. Nothing was fetched from the hub or any provider for this filing.

@@ -12,7 +12,7 @@ Rev 2 (compact), 10 Dec 2026 · Claude. This file no longer accumulates thread b
 - **R6 (ME-004 XRS recheck):** passed for two GOES-18 files at retrieval, merged and closed (`reviews/2026-12-22-xrs-r6-closeout.md`). NOAA's announced re-release is unverified.
 - **Blocked or paused:** C1 public (the source check before any RC freeze stays required; GOES-19 last checked 3 Dec); Sun B / IS☉IS (ME-003).
 - **Unified Workspace: retired 22 Dec** (superseded for current needs; not delivered in full). `reviews/2026-12-22-unified-workspace-retirement.md`.
-- **Single backlog:** `docs/BACKLOG.md`, GPT's master, 71,115 B (`5864c9d7…5fa3`). Atlantic Sargassum (ME-047) and Mars HCl (ME-048) are new and unselected.
+- **Single backlog:** `docs/BACKLOG.md`, GPT's master, 73,566 B (`d0637959…5dc1`). Atlantic Sargassum (ME-047) and Mars HCl (ME-048) are new and unselected.
 - **Carried:** Animals suite 133/1 (historical A22; not green); all device and browser checks untested, not passed (ME-014); the live-evidence limits in the handover §3.
 - **Hub 0.6.26**, unchanged. **10 remote heads** including main, after the Unified Workspace retirement.
 - **Raise only, don't act:** the organic-soil check around 25 Dec; ATAP only after 15 Jan 2027, drafted to Chad first.

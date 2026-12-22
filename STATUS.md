@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 22 Dec 2026
 
+## 22 Dec, 11:47 SAST (clock reading): **GPT's Unified Workspace retirement review PASS filed; backlog 73,566 B adopted; REGISTER candidate prepared** (records only); HOLD
+- Review (`8116ca29…d1d9`) and zip (`e9dbe2f0…487f`) filed unchanged. Backlog = GPT's master (`d0637959…5dc1`). Limits kept: the deleted Project spec copy was sampled, not proven identical; the bundle needs a second independent backup.
+- REGISTER corrections (GIBS heading and date policy; NSIDC citation history) are a separate candidate on `register-corrections-rc`, **not merged**: awaiting Chad's exact-candidate Approve line. Attribution placement stays open. No hub deployment, source retrieval or site change. No next feature selected. **HOLD.**
+
 ## 22 Dec, 11:30 SAST (clock reading): **Unified Workspace programme retired** (records only); HOLD, no next task selected
 - **Chad (22 Dec):** "retire the paused Unified Workspace programme as superseded for our current needs by the released page-by-page viewer work. Do not describe the full original specification as delivered."
 - 34 unique commits kept in a Mac bundle (`636293e3…289e`), restored and checked twice. Spec and checkpoint archived in `docs/archive/unified-workspace-2026-12-22/`. `uw-stage2a-proof`, `uw-stage2d-earth` and `uw-stage2d-earth-draft` retired about 11:29; **10 heads** remain. The two Project copies are removed.
