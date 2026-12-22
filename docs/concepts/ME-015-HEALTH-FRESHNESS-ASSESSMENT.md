@@ -10,7 +10,7 @@ Main was checked and had not moved: `dbc790454f500ba6a68b5fd3465311b91278f211`. 
 
 - **Kp, fires and ships were all working when captured (10:35–10:41 UTC), and their status badges matched the data.**
 - **The recorded Kp false "degraded" is historical.** It was fixed on 8 November, and all 1,059 runs since the last affected one are ok.
-- **Our Fires layer had no usable file for 37 h 45 min on 20–21 December.** It recovered at 13:30 UTC on 21 December.
+- **Our Fires layer went about 37 h 45 min between successful run finishes, 19–21 December.** It recovered at 13:30 UTC on 21 December.
 - **Four small presentation defects are current.** None changes data or collection. They fit in one small page-only release (`app.js`, `index.html`).
 
 ## Evidence table
