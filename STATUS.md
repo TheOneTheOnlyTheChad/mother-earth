@@ -2,6 +2,24 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 21 Dec 2026
+
+## 21 Dec, 10:28 SAST (clock reading): **ME-013 UX tidy RC prepared** on `ux-tidy-rc` (served candidate `afe837bc`, unchanged); HOLD for GPT's exact-RC review
+- **Chad (21 Dec):** "GPT passed the exact UX preview afe837bc7fe8b45e22d0b3b18e48ba74ac507676 for RC preparation. Go ahead." … "No merge or deployment before my own exact-candidate Approve line."
+- Filed unchanged: GPT's preview review (`32aebbc1…4f87`) and zip (`afa002e7…5612`, 29/29). Backlog = GPT's master (63,124 B, `badc38ae…cad9`; vs the preceding master only current-work and ME-013 changed). Records clarifications (backlog baselines; local fixture requests, not an all-origin audit) applied in the preview record.
+- Pins: manifest `reviews/evidence/2026-12-21-ux-tidy-rc-manifest.json` (214 paths; added 0, changed 5, removed 0; `f2ab5275…6cc5`), verifier `…-live-verify.js` (`72865535…eba7`). Local pinned run 214/214; five file tampers fail exactly that file; manifest tamper fails; Moon delivery cache 38/0 (fresh, old cache, held old page, ?design=full, stylesheet integrity and 404 fallbacks, rollback shape). Animals 133/1 (historical A22) and ME-014 deferrals carried. Record `docs/concepts/UX-TIDY-RC.md`. **HOLD.**
+
+## 21 Dec, 09:38 SAST (clock reading): **ME-013 preview ready** on branch `ux-tidy-preview`; HOLD for GPT's review
+- **Chad (21 Dec):** "I accept D1–D4, including dropping the Animals arrow. Go ahead with the bounded branch preview for GPT." … "Return the tested preview for GPT, then HOLD. No RC, merge or deployment yet."
+- Filed unchanged: GPT's assessment review (`561f3af9…dbd3f`), the reconciliation (`c6da39e1…c622`), the original audit report (`5a8f76c8…e5fe5`) and zip (`907b94d0…7565b`; 18/18 screenshots pass). Backlog adopted unchanged (63,045 B, `d4d9d7d7…bdd8`); its changed rows also include ME-046, ME-018 and the reconciliation note (GPT's records refresh).
+- Five served files: `animals.html` +20, `moon.html` +4, `moon-tiles.css` +488, `sun.html` +4, `signals.html` −5. Checks: new ME-013 checks 122/0 (real Tab/Shift+Tab, visible focus, Chromium accessibility tree equal to main); GW 179/0 and its updated break FAILS as required; SIGNALS tiles 550/0; Moon tiles 192/0; Sun tiles 173/0; skycraft 88/0; Animals viewer 133/1 (historical A22 scope gate lists the four other pages; kept, not loosened). ME-014 untested. Record `docs/concepts/UX-TIDY-PREVIEW.md`; assessment rev 1.1. **HOLD.**
+
+## 21 Dec, 08:36 SAST (clock reading): **ME-013 bounded UX tidy assessment** (docs only) on branch `ux-tidy-assessment`; HOLD for GPT and Chad's scope decision
+- **Chad (21 Dec):** "Claude — select ME-013 for a bounded UX tidy-up assessment before we continue with other backlog features. Docs only first." No implementation, RC, merge, deployment, collector action or Unified Workspace restart.
+- Main `fca4195c` (ls-remote 08:22 SAST, 13 heads); no work already under way on these lines. Inputs: GPT's `LIVE-UX-AUDIT-RECONCILIATION-2026-12-21.md` (`c6da39e1…c622`). The independent audit and its evidence zip are in ChatGPT's Library only, not on the Mac: **not read** (access gap; findings used as GPT relays them).
+- Assessment `docs/concepts/UX-TIDY-ASSESSMENT.md` rev 1: D1 Animals `#an-archive` wording (GPT's text, +17 B); D2 Moon phone reorder, CSS only, ≤899 px (globe up 70–92 px; tab order identical 32/32); D3 `#gw-summary` starts closed in all three states (887 → 35 px at 390 px, 8 rows kept); D4 "Back to Earth now" on Moon, Sun, Animals. One candidate, 5 served files, about +500 B. Evidence `reviews/evidence/2026-12-21-ux-tidy-assessment/`.
+- ME-013 carries the work; ME-014 untested; feed health separate (ME-015/016). Animals 214-path pins in force. **HOLD.**
+
 # 20 Dec 2026
 
 ## 20 Dec, 17:14 SAST (clock reading) — **Animals viewer closed out**; GPT post-release PASS filed; three Animals branches retired (13 heads); thread handed over; HOLD

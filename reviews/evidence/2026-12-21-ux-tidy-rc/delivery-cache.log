@@ -1,0 +1,40 @@
+PASS  [A fresh RC 1440] the RC stylesheet and script fetched at the RC key ?v=202612211300
+PASS  [A fresh RC 1440] no request for main's host URLs
+PASS  [A fresh RC 1440] new viewer running (mt-on, started, not torn down), "Back to Earth now"
+PASS  [A fresh RC 1440] wide: two-column layout as main (globe beside About)
+PASS  [A fresh RC 390] the RC stylesheet and script fetched at the RC key ?v=202612211300
+PASS  [A fresh RC 390] no request for main's host URLs
+PASS  [A fresh RC 390] new viewer running (mt-on, started, not torn down), "Back to Earth now"
+PASS  [A fresh RC 390] narrow: RC stylesheet applied, About text drawn after the globe (no mixed layout)
+PASS  [B old cache, reload, RC] the page itself was revalidated (new moon.html served)
+PASS  [B old cache, reload, RC] the RC stylesheet and script fetched at the RC key ?v=202612211300
+PASS  [B old cache, reload, RC] no request for main's host URLs
+PASS  [B old cache, reload, RC] new viewer running (mt-on, started, not torn down), "Back to Earth now"
+PASS  [B old cache, reload, RC] narrow: RC stylesheet applied, About text drawn after the globe (no mixed layout)
+PASS  [C old cache, navigation to a new page URL, RC] the RC stylesheet and script fetched at the RC key ?v=202612211300
+PASS  [C old cache, navigation to a new page URL, RC] no request for main's host URLs
+PASS  [C old cache, navigation to a new page URL, RC] new viewer running (mt-on, started, not torn down), "Back to Earth now"
+PASS  [C old cache, navigation to a new page URL, RC] narrow: RC stylesheet applied, About text drawn after the globe (no mixed layout)
+PASS  [D fresh ?design=full, RC] released full page: no host, no .mt-cols, no banner, no host file requested
+PASS  [D fresh ?design=full, RC] full page carries "Back to Earth now" (new page served)
+PASS  [E old cache, ?design=full, RC] released full page: no host, no .mt-cols, no banner, no host file requested
+PASS  [E old cache, ?design=full, RC] full page carries "Back to Earth now" (new page served)
+PASS  [F old page still cached (same URL within max-age)] nothing re-fetched from the site: the browser reuses main's page and host files
+PASS  [F old page still cached (same URL within max-age)] coherent old viewer, wholly main (main stylesheet order, "Back to Earth"): expected until normal expiry, not a defect
+PASS  [G RC page, stylesheet bytes altered (integrity barrier), fresh] stylesheet requested at the RC key; script never requested (it waits for the stylesheet)
+PASS  [G RC page, stylesheet bytes altered (integrity barrier), fresh] released page, whole: no mt-on, no .mt-cols, nothing mixed; main's cached host files not used
+PASS  [G RC page, stylesheet bytes altered (integrity barrier), fresh] new page text present ("Back to Earth now")
+PASS  [G RC page, stylesheet bytes altered (integrity barrier), after main primed] stylesheet requested at the RC key; script never requested (it waits for the stylesheet)
+PASS  [G RC page, stylesheet bytes altered (integrity barrier), after main primed] released page, whole: no mt-on, no .mt-cols, nothing mixed; main's cached host files not used
+PASS  [G RC page, stylesheet bytes altered (integrity barrier), after main primed] new page text present ("Back to Earth now")
+PASS  [H RC page, stylesheet missing, fresh] stylesheet requested at the RC key; script never requested (it waits for the stylesheet)
+PASS  [H RC page, stylesheet missing, fresh] released page, whole: no mt-on, no .mt-cols, nothing mixed; main's cached host files not used
+PASS  [H RC page, stylesheet missing, fresh] new page text present ("Back to Earth now")
+PASS  [H RC page, stylesheet missing, after main primed] stylesheet requested at the RC key; script never requested (it waits for the stylesheet)
+PASS  [H RC page, stylesheet missing, after main primed] released page, whole: no mt-on, no .mt-cols, nothing mixed; main's cached host files not used
+PASS  [H RC page, stylesheet missing, after main primed] new page text present ("Back to Earth now")
+PASS  [R rollback shape: main page after the RC host was cached] main page fetches main's host URLs; the cached RC stylesheet is not used
+PASS  [R rollback shape: main page after the RC host was cached] coherent main viewer (main order, "Back to Earth")
+PASS  [S script at the new URL] moon-tiles.js at the RC key is byte-identical to main's released script (only its URL key changed)
+
+38 passed, 0 failed

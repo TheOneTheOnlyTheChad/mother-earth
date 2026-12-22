@@ -1,6 +1,7 @@
 /* Mother Earth · Moon viewer (tiles host), preview. Page-scoped to body.mt-on; moon.html?design=full never loads it.
    DOM order: subject bar, viewer (about, globe with its scene key, inspectors, stage, how-to), "Choose a view", rails.
-   Wide screens put the rails either side of the viewer; phones keep the DOM order (viewer first, tiles below). */
+   Wide screens put the rails either side of the viewer; phones keep the DOM order (viewer first, tiles below), except that
+   at 899px and below the About text is drawn after the globe and its controls (DOM order unchanged). */
 body.mt-on .craftmain{max-width:1440px}
 .mt-banner{border:1px solid var(--warn);color:var(--warn);padding:8px 12px;margin:0 0 12px}
 .mt-bar{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;font-size:13px;margin:4px 0 8px}
@@ -52,4 +53,12 @@ body.mt-on #craft-view h3{margin-top:12px}
   .mt-bar .mt-jump{display:inline}
   .mt-tiles-h{display:block;margin:14px 0 2px}
   .mt-back{display:block}
+  .mt-cols{grid-template-areas:"k" "h" "m" "g" "i" "t";row-gap:0}
+  .mt-about{display:contents}
+  .mt-cols .mt-about>*{border-left:3px solid var(--accent);padding:2px 0 2px 10px;margin:0}
+  .mt-k{grid-area:k}
+  #mt-title{grid-area:h;margin:0;padding-top:8px}
+  .mt-meta{grid-area:m}
+  body.mt-on #moon-globe,.mt-insps{margin-top:8px}
+  #mt-text{grid-area:t;margin:10px 0 0}
 }

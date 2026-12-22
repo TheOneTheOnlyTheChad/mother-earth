@@ -1,0 +1,39 @@
+BREAK applied to the page (pattern found): static-table-hidden
+measured: data 24031 grids 18891 audio [ 15106, 16044, 19469, 21498 ] total 72117 (caps 75000 total / 22000 per clip; original D9 60000 / 20000)
+FAIL 1c static explanation and the 8-row table present before any load {"btnHidden":false,"btnText":"Show the detector data (about 43 KB)","btnDis":false,"status":"Not loaded. Nothing is fetched until you ask; the first time also loads this section’s code (about 33 KB), so about 76 KB in all. Sound is fetched only when you press Play. The description and tables are available without loading anything.","viewEmpty":true,"staticOk":false}
+measured: module 32843 first open 75765 (caps: module 33000, first open 80000; original D9 20000 / 70000)
+FAIL 1j open button hidden, static text intact {"btnHidden":true,"btnText":"Show the detector data (about 43 KB)","btnDis":true,"status":"Loaded: GW150914 as measured by LIGO Hanford (H1) and Livingston (L1), processed for display. Historical data, not live.","viewEmpty":false,"staticOk":false}
+FAIL 7a pagehide releases the panel, the clips and their object URLs; static text intact [{"state":"idle","why":"","kind":"","gen":2,"sel":900,"view":"strain_filtered","model":true,"align":false,"spec":"L1","grids":{"H1":"none","L1":"none"},"clips":{},"urls":0,"job":false},{"btnHidden":false,"btnText":"Show the detector data (about 43 KB)","btnDis":false,"status":"Released when you left the page. Nothing is loaded or playing; open it again to reload.","viewEmpty":true,"staticOk":false
+FAIL 8a tampered data: integrity failure, nothing drawn, no retry, static text stays [{"state":"failed","why":"gw150914-R1.json does not match its fingerprint","kind":"integrity","gen":2,"sel":0,"view":"strain_filtered","model":false,"align":false,"spec":"H1","grids":{"H1":"none","L1":"none"},"clips":{},"urls":0,"job":false},{"btnHidden":true,"btnText":"Try again","btnDis":false,"status":"Couldn’t load the detector data (gw150914-R1.json does not match its fingerprint). Nothing is
+FAIL 9 schema: extra key fails, nothing drawn, no retry ["failed","schema","the data file is not valid (keys)"]
+FAIL 9 schema: identity: event version v4 fails, nothing drawn, no retry ["failed","schema","the data file is not valid (identity)"]
+FAIL 9 schema: identity: detectors reversed fails, nothing drawn, no retry ["failed","schema","the data file is not valid (identity)"]
+FAIL 9 schema: sources: a different raw sha fails, nothing drawn, no retry ["failed","schema","the data file is not valid (sources)"]
+FAIL 9 schema: window T_REF-relative (rev 1) fails, nothing drawn, no retry ["failed","schema","the data file is not valid (window)"]
+FAIL 9 schema: series start shifted 0.4 s fails, nothing drawn, no retry ["failed","schema","the data file is not valid (H1 strain_filtered times, count, scale or units)"]
+FAIL 9 schema: series n as string fails, nothing drawn, no retry ["failed","schema","the data file is not valid (L1 whitened times, count, scale or units)"]
+FAIL 9 schema: series n 1638 fails, nothing drawn, no retry ["failed","schema","the data file is not valid (H1 whitened times, count, scale or units)"]
+FAIL 9 schema: series scale null fails, nothing drawn, no retry ["failed","schema","the data file is not valid (H1 strain_filtered times, count, scale or units)"]
+FAIL 9 schema: series scale negative fails, nothing drawn, no retry ["failed","schema","the data file is not valid (L1 strain_filtered times, count, scale or units)"]
+FAIL 9 schema: series units changed fails, nothing drawn, no retry ["failed","schema","the data file is not valid (H1 whitened times, count, scale or units)"]
+FAIL 9 schema: decoded byte length short fails, nothing drawn, no retry ["failed","schema","the data file is not valid (decoded byte length)"]
+FAIL 9 schema: series data not base64 fails, nothing drawn, no retry ["failed","schema","the data file is not valid (series encoding)"]
+FAIL 9 schema: dt 1/4096 fails, nothing drawn, no retry ["failed","schema","the data file is not valid (H1 strain_filtered times, count, scale or units)"]
+FAIL 9 schema: model at nominal +0.25 s fails, nothing drawn, no retry ["failed","schema","the data file is not valid (H1 model times, count, scale or units)"]
+FAIL 9 schema: model start outside the window fails, nothing drawn, no retry ["failed","schema","the data file is not valid (L1 model times, count, scale or units)"]
+FAIL 9 schema: model n unsafe fails, nothing drawn, no retry ["failed","schema","the data file is not valid (H1 model times, count, scale or units)"]
+FAIL 9 schema: model units fails, nothing drawn, no retry ["failed","schema","the data file is not valid (L1 model times, count, scale or units)"]
+FAIL 9 schema: peak outside the window fails, nothing drawn, no retry ["failed","schema","the data file is not valid (H1 peak)"]
+FAIL 9 schema: peak sigma string fails, nothing drawn, no retry ["failed","schema","the data file is not valid (L1 peak)"]
+FAIL 9 schema: grid pin mismatch fails, nothing drawn, no retry ["failed","schema","the data file is not valid (H1 grid)"]
+FAIL 9 schema: grid autoscale (hi 49) fails, nothing drawn, no retry ["failed","schema","the data file is not valid (L1 grid)"]
+FAIL 9 schema: grid c0 T_REF-relative fails, nothing drawn, no retry ["failed","schema","the data file is not valid (H1 grid)"]
+FAIL 9 schema: audio rate 4096 fails, nothing drawn, no retry ["failed","schema","the data file is not valid (H1_orig audio)"]
+FAIL 9 schema: audio transform mislabelled fails, nothing drawn, no retry ["failed","schema","the data file is not valid (H1_ssb400 audio)"]
+FAIL 9 schema: audio window shifted fails, nothing drawn, no retry ["failed","schema","the data file is not valid (L1_orig audio)"]
+FAIL 9 schema: audio keys reordered fails, nothing drawn, no retry ["failed","schema","the data file is not valid (audio keys)"]
+FAIL 9 schema: quiet interval changed fails, nothing drawn, no retry ["failed","schema","the data file is not valid (quiet interval or alignment)"]
+FAIL 9 schema: alignment not inverted fails, nothing drawn, no retry ["failed","schema","the data file is not valid (quiet interval or alignment)"]
+FAIL 10a HTTP 503: failed, Try again offered [{"state":"failed","why":"gw150914-R1.json: HTTP 503","kind":"network","gen":2,"sel":0,"view":"strain_filtered","model":false,"align":false,"spec":"H1","grids":{"H1":"none","L1":"none"},"clips":{},"urls":0,"job":false},{"btnHidden":false,"btnText":"Try again","btnDis":false,"status":"Couldn’t load the detector data (gw150914-R1.json: HTTP 503). Nothing is drawn.","viewEmpty":true,"staticOk":false}
+FAIL 12a draw failure: failed (draw), withdrawn, static text stays, Try again [{"state":"failed","why":"the chart could not be drawn","kind":"draw","gen":2,"sel":1279,"view":"strain_filtered","model":false,"align":false,"spec":"H1","grids":{"H1":"none","L1":"none"},"clips":{},"urls":0,"job":false},{"btnHidden":false,"btnText":"Try again","btnDis":false,"status":"Drawing failed (the chart could not be drawn). The chart is not shown; the description and tables stay available.
+signals-gw-ui: 144 passed, 35 failed (BREAK static-table-hidden)

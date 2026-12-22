@@ -1,0 +1,10 @@
+@media (max-width:899px){
+ .mt-cols{grid-template-areas:"k" "h" "m" "g" "i" "t";row-gap:0}
+ .mt-about{display:contents}
+ .mt-about>*{border-left:3px solid var(--accent);padding-left:10px}
+ .mt-about>.mt-k{grid-area:k;margin:0;padding-top:2px}
+ #mt-title{grid-area:h}
+ .mt-about>.mt-meta{grid-area:m;margin:0;padding:4px 0 2px 10px}
+ body.mt-on #moon-globe,.mt-insps{margin-top:8px}
+ #mt-text{grid-area:t;margin:10px 0 0}
+}

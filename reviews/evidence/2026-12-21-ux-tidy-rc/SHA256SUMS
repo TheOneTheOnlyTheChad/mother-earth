@@ -1,0 +1,8 @@
+aa1a5ff1fbc6e389b027833079a6bb8850df6e156e029b2553c5c366171e1c91  ./README.txt
+7e81c3eed28bdeaf8a283776f4847dccf768fb43073823751ec9ffb298348aee  ./branch-precheck.txt
+7ea1e044c775828c87c0968649bb5291ea20e2f38f3e812b138b19f21c0d46bd  ./delivery-cache.json
+51b3af49e5fd6788dec5fd7242c17f0f50f88df616f61ced4de4628eac658a4d  ./delivery-cache.log
+760c14ca67c66fb805b90f337c62bbba95e34775a06aa276d321cd3d0b794569  ./private-material-scan.txt
+c30c014c9af0cce1b752e219e2572cdb29347b3e4d49a4cf53433cbedb419a40  ./verifier-local-run-and-controls.json
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  ./verifier-local.err
+728c66d5f2f493df2084c5557b601dcf9eb58c8a6601aad401ad3a0eae1d18b8  ./verifier_local_run.cjs

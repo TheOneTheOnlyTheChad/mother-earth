@@ -43,7 +43,7 @@
   </nav>
 </header>
 <main id="craft-main" class="craftmain">
-  <p class="cback"><a id="craft-back" href="index.html">Back to Earth</a></p>
+  <p class="cback"><a id="craft-back" href="index.html">Back to Earth now</a></p>
   <h2 id="craft-h">The Moon · spacecraft</h2>
   <p class="lede">One spacecraft at the Moon, drawn from its published trajectory. Positions are calculated from the source named beside them; nothing here is observed by Mother Earth.</p>
 
@@ -282,9 +282,9 @@
  and passed its fingerprint; if either file fails, this stays the full page with a notice. One outcome only. */
 (()=>{if(/(^|&)design=full(&|$)/.test(location.search.slice(1)))return;let done=false;
 const note=w=>{const p=document.createElement('p');p.className='mt-banner';p.setAttribute('role','status');p.textContent='The Moon viewer could not be loaded ('+w+'). The page below is the full page, with every part.';document.getElementById('craft-main').prepend(p)};
-const c=document.createElement('link');c.rel='stylesheet';c.href='moon-tiles.css?v=202612311300';c.integrity='sha384-cKSofmkXOhNWq89EoIFrO8vkU2f8GNx7W34ijZMxFYnSrO1Fy9svFofZYtXQYQpu';
+const c=document.createElement('link');c.rel='stylesheet';c.href='moon-tiles.css?v=202612211300';c.integrity='sha384-KFPMXr3XiiATlFd3dk/GFeu+UwfuZJQwXW8tR9sYcNly+HWPmb7jK0ZSJrItGtOx';
 c.onerror=()=>{if(done)return;done=true;c.remove();note('its style sheet could not be fetched or did not match its fingerprint')};
-c.onload=()=>{if(done)return;done=true;const s=document.createElement('script');s.src='moon-tiles.js?v=202612311300';s.integrity='sha384-F1X3VE7dhzzlXI927VUkDssbQSTjtEkNWp9kiDwsVReSJhL+dUNa9GlWrCFay8x/';s.onerror=()=>{note('its script could not be fetched or did not match its fingerprint')};document.body.appendChild(s)};
+c.onload=()=>{if(done)return;done=true;const s=document.createElement('script');s.src='moon-tiles.js?v=202612211300';s.integrity='sha384-F1X3VE7dhzzlXI927VUkDssbQSTjtEkNWp9kiDwsVReSJhL+dUNa9GlWrCFay8x/';s.onerror=()=>{note('its script could not be fetched or did not match its fingerprint')};document.body.appendChild(s)};
 document.head.appendChild(c)})();</script>
 </body>
 </html>

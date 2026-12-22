@@ -1,0 +1,6 @@
+js ?design=full 390 {"tiles":"signals","visible":true,"open":853,"closed":35,"rows":8,"inViewerSubject":false}
+js ?design=full 1440 {"tiles":"signals","visible":true,"open":418,"closed":35,"rows":8,"inViewerSubject":false}
+js default 390 {"tiles":"signals st-on","visible":true,"open":887,"closed":35,"rows":8,"inViewerSubject":true}
+js default 1440 {"tiles":"signals st-on","visible":true,"open":474,"closed":35,"rows":8,"inViewerSubject":true}
+nojs default 390 {"tiles":"signals","visible":true,"open":853,"closed":35,"rows":8,"inViewerSubject":false}
+nojs default 1440 {"tiles":"signals","visible":true,"open":418,"closed":35,"rows":8,"inViewerSubject":false}

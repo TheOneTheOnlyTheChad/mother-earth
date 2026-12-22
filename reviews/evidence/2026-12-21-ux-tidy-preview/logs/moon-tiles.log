@@ -1,0 +1,11 @@
+  layout 1440: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 1280: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 1200: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 1199: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 1024: globe 560 px, canvas 558 px, first tile at 270 px
+  layout 900: globe 446 px, canvas 444 px, first tile at 270 px
+  layout 899: globe 560 px, canvas 558 px, first tile at 1422 px
+  layout 390: globe 320 px, canvas 318 px, first tile at 1462 px
+  layout 360: globe 295 px, canvas 293 px, first tile at 1502 px
+
+192 passed, 0 failed

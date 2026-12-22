@@ -1,0 +1,720 @@
+{
+ "keys": {
+  "main": "202612311300",
+  "rc": "202612211300"
+ },
+ "script_bytes_equal_main": true,
+ "scenarios": {
+  "A fresh RC 1440": {
+   "tree": "rc",
+   "desc": "new context, RC tree, no prior cache",
+   "state": {
+    "on": true,
+    "started": true,
+    "dead": false,
+    "cols": true,
+    "areas": "\"g a\" \"g i\"",
+    "banner": "",
+    "globe": 328,
+    "text": 372,
+    "title": "Picture",
+    "cback": "Back to Earth now",
+    "w": 1440
+   },
+   "served": [
+    "/moon.html",
+    "/style.css?v=202612311200",
+    "/moonsci.css?v=202612300400",
+    "/moonlroc.css?v=202612261700",
+    "/mooncrater.css?v=202612271200",
+    "/craft.js?v=202612071000",
+    "/moonlight.js?v=202612071100",
+    "/moonglobe.js?v=202612311300",
+    "/moonsci.js?v=202612311300",
+    "/moonpts.js?v=202612311300",
+    "/moonlroc.js?v=202612311300",
+    "/mooncrater.js?v=202612271200",
+    "/moon-tiles.css?v=202612211300",
+    "/moon-tiles.js?v=202612211300"
+   ],
+   "checks": [
+    {
+     "name": "the RC stylesheet and script fetched at the RC key ?v=202612211300",
+     "ok": true,
+     "detail": [
+      "/moon-tiles.css?v=202612211300",
+      "/moon-tiles.js?v=202612211300"
+     ]
+    },
+    {
+     "name": "no request for main's host URLs",
+     "ok": true,
+     "detail": []
+    },
+    {
+     "name": "new viewer running (mt-on, started, not torn down), \"Back to Earth now\"",
+     "ok": true,
+     "detail": {
+      "on": true,
+      "started": true,
+      "dead": false,
+      "cols": true,
+      "areas": "\"g a\" \"g i\"",
+      "banner": "",
+      "globe": 328,
+      "text": 372,
+      "title": "Picture",
+      "cback": "Back to Earth now",
+      "w": 1440
+     }
+    },
+    {
+     "name": "wide: two-column layout as main (globe beside About)",
+     "ok": true,
+     "detail": "\"g a\" \"g i\""
+    }
+   ]
+  },
+  "A fresh RC 390": {
+   "tree": "rc",
+   "desc": "new context, RC tree, no prior cache",
+   "state": {
+    "on": true,
+    "started": true,
+    "dead": false,
+    "cols": true,
+    "areas": "\"k\" \"h\" \"m\" \"g\" \"i\" \"t\"",
+    "banner": "",
+    "globe": 576,
+    "text": 1266,
+    "title": "Picture",
+    "cback": "Back to Earth now",
+    "w": 390
+   },
+   "served": [
+    "/moon.html",
+    "/style.css?v=202612311200",
+    "/moonsci.css?v=202612300400",
+    "/moonlroc.css?v=202612261700",
+    "/mooncrater.css?v=202612271200",
+    "/craft.js?v=202612071000",
+    "/moonlight.js?v=202612071100",
+    "/moonglobe.js?v=202612311300",
+    "/moonsci.js?v=202612311300",
+    "/moonpts.js?v=202612311300",
+    "/moonlroc.js?v=202612311300",
+    "/mooncrater.js?v=202612271200",
+    "/moon-tiles.css?v=202612211300",
+    "/moon-tiles.js?v=202612211300"
+   ],
+   "checks": [
+    {
+     "name": "the RC stylesheet and script fetched at the RC key ?v=202612211300",
+     "ok": true,
+     "detail": [
+      "/moon-tiles.css?v=202612211300",
+      "/moon-tiles.js?v=202612211300"
+     ]
+    },
+    {
+     "name": "no request for main's host URLs",
+     "ok": true,
+     "detail": []
+    },
+    {
+     "name": "new viewer running (mt-on, started, not torn down), \"Back to Earth now\"",
+     "ok": true,
+     "detail": {
+      "on": true,
+      "started": true,
+      "dead": false,
+      "cols": true,
+      "areas": "\"k\" \"h\" \"m\" \"g\" \"i\" \"t\"",
+      "banner": "",
+      "globe": 576,
+      "text": 1266,
+      "title": "Picture",
+      "cback": "Back to Earth now",
+      "w": 390
+     }
+    },
+    {
+     "name": "narrow: RC stylesheet applied, About text drawn after the globe (no mixed layout)",
+     "ok": true,
+     "detail": "\"k\" \"h\" \"m\" \"g\" \"i\" \"t\""
+    }
+   ]
+  },
+  "B old cache, reload, RC": {
+   "tree": "rc",
+   "desc": "main primed (host files at main's key cached), site switched to RC, page reloaded",
+   "state": {
+    "on": true,
+    "started": true,
+    "dead": false,
+    "cols": true,
+    "areas": "\"k\" \"h\" \"m\" \"g\" \"i\" \"t\"",
+    "banner": "",
+    "globe": 576,
+    "text": 1266,
+    "title": "Picture",
+    "cback": "Back to Earth now",
+    "w": 390
+   },
+   "served": [
+    "/moon.html",
+    "/moon-tiles.css?v=202612211300",
+    "/moon-tiles.js?v=202612211300"
+   ],
+   "checks": [
+    {
+     "name": "the page itself was revalidated (new moon.html served)",
+     "ok": true,
+     "detail": [
+      "/moon.html",
+      "/moon-tiles.css?v=202612211300",
+      "/moon-tiles.js?v=202612211300"
+     ]
+    },
+    {
+     "name": "the RC stylesheet and script fetched at the RC key ?v=202612211300",
+     "ok": true,
+     "detail": [
+      "/moon-tiles.css?v=202612211300",
+      "/moon-tiles.js?v=202612211300"
+     ]
+    },
+    {
+     "name": "no request for main's host URLs",
+     "ok": true,
+     "detail": []
+    },
+    {
+     "name": "new viewer running (mt-on, started, not torn down), \"Back to Earth now\"",
+     "ok": true,
+     "detail": {
+      "on": true,
+      "started": true,
+      "dead": false,
+      "cols": true,
+      "areas": "\"k\" \"h\" \"m\" \"g\" \"i\" \"t\"",
+      "banner": "",
+      "globe": 576,
+      "text": 1266,
+      "title": "Picture",
+      "cback": "Back to Earth now",
+      "w": 390
+     }
+    },
+    {
+     "name": "narrow: RC stylesheet applied, About text drawn after the globe (no mixed layout)",
+     "ok": true,
+     "detail": "\"k\" \"h\" \"m\" \"g\" \"i\" \"t\""
+    }
+   ]
+  },
+  "C old cache, navigation to a new page URL, RC": {
+   "tree": "rc",
+   "desc": "main primed, site switched to RC, navigation to a new page URL",
+   "state": {
+    "on": true,
+    "started": true,
+    "dead": false,
+    "cols": true,
+    "areas": "\"k\" \"h\" \"m\" \"g\" \"i\" \"t\"",
+    "banner": "",
+    "globe": 576,
+    "text": 1266,
+    "title": "Picture",
+    "cback": "Back to Earth now",
+    "w": 390
+   },
+   "served": [
+    "/moon.html?from=sky",
+    "/moon-tiles.css?v=202612211300",
+    "/moon-tiles.js?v=202612211300"
+   ],
+   "checks": [
+    {
+     "name": "the RC stylesheet and script fetched at the RC key ?v=202612211300",
+     "ok": true,
+     "detail": [
+      "/moon-tiles.css?v=202612211300",
+      "/moon-tiles.js?v=202612211300"
+     ]
+    },
+    {
+     "name": "no request for main's host URLs",
+     "ok": true,
+     "detail": []
+    },
+    {
+     "name": "new viewer running (mt-on, started, not torn down), \"Back to Earth now\"",
+     "ok": true,
+     "detail": {
+      "on": true,
+      "started": true,
+      "dead": false,
+      "cols": true,
+      "areas": "\"k\" \"h\" \"m\" \"g\" \"i\" \"t\"",
+      "banner": "",
+      "globe": 576,
+      "text": 1266,
+      "title": "Picture",
+      "cback": "Back to Earth now",
+      "w": 390
+     }
+    },
+    {
+     "name": "narrow: RC stylesheet applied, About text drawn after the globe (no mixed layout)",
+     "ok": true,
+     "detail": "\"k\" \"h\" \"m\" \"g\" \"i\" \"t\""
+    }
+   ]
+  },
+  "D fresh ?design=full, RC": {
+   "tree": "rc",
+   "desc": "new context, RC tree, ?design=full",
+   "state": {
+    "on": false,
+    "started": false,
+    "dead": false,
+    "cols": false,
+    "areas": null,
+    "banner": "",
+    "globe": 430,
+    "text": null,
+    "title": null,
+    "cback": "Back to Earth now",
+    "w": 390
+   },
+   "served": [
+    "/moon.html?design=full",
+    "/style.css?v=202612311200",
+    "/moonsci.css?v=202612300400",
+    "/moonlroc.css?v=202612261700",
+    "/mooncrater.css?v=202612271200",
+    "/craft.js?v=202612071000",
+    "/moonlight.js?v=202612071100",
+    "/moonglobe.js?v=202612311300",
+    "/moonsci.js?v=202612311300",
+    "/moonpts.js?v=202612311300",
+    "/moonlroc.js?v=202612311300",
+    "/mooncrater.js?v=202612271200"
+   ],
+   "checks": [
+    {
+     "name": "released full page: no host, no .mt-cols, no banner, no host file requested",
+     "ok": true,
+     "detail": [
+      {
+       "on": false,
+       "started": false,
+       "dead": false,
+       "cols": false,
+       "areas": null,
+       "banner": "",
+       "globe": 430,
+       "text": null,
+       "title": null,
+       "cback": "Back to Earth now",
+       "w": 390
+      },
+      []
+     ]
+    },
+    {
+     "name": "full page carries \"Back to Earth now\" (new page served)",
+     "ok": true,
+     "detail": "Back to Earth now"
+    }
+   ]
+  },
+  "E old cache, ?design=full, RC": {
+   "tree": "rc",
+   "desc": "main primed, site switched to RC, ?design=full",
+   "state": {
+    "on": false,
+    "started": false,
+    "dead": false,
+    "cols": false,
+    "areas": null,
+    "banner": "",
+    "globe": 430,
+    "text": null,
+    "title": null,
+    "cback": "Back to Earth now",
+    "w": 390
+   },
+   "served": [
+    "/moon.html?design=full"
+   ],
+   "checks": [
+    {
+     "name": "released full page: no host, no .mt-cols, no banner, no host file requested",
+     "ok": true,
+     "detail": [
+      {
+       "on": false,
+       "started": false,
+       "dead": false,
+       "cols": false,
+       "areas": null,
+       "banner": "",
+       "globe": 430,
+       "text": null,
+       "title": null,
+       "cback": "Back to Earth now",
+       "w": 390
+      },
+      []
+     ]
+    },
+    {
+     "name": "full page carries \"Back to Earth now\" (new page served)",
+     "ok": true,
+     "detail": "Back to Earth now"
+    }
+   ]
+  },
+  "F old page still cached (same URL within max-age)": {
+   "tree": "rc",
+   "desc": "main primed, site switched to RC, same URL navigated within max-age",
+   "state": {
+    "on": true,
+    "started": true,
+    "dead": false,
+    "cols": true,
+    "areas": "\"a\" \"g\" \"i\"",
+    "banner": "",
+    "globe": 690,
+    "text": 507,
+    "title": "Picture",
+    "cback": "Back to Earth",
+    "w": 390
+   },
+   "served": [],
+   "checks": [
+    {
+     "name": "nothing re-fetched from the site: the browser reuses main's page and host files",
+     "ok": true,
+     "detail": []
+    },
+    {
+     "name": "coherent old viewer, wholly main (main stylesheet order, \"Back to Earth\"): expected until normal expiry, not a defect",
+     "ok": true,
+     "detail": {
+      "on": true,
+      "started": true,
+      "dead": false,
+      "cols": true,
+      "areas": "\"a\" \"g\" \"i\"",
+      "banner": "",
+      "globe": 690,
+      "text": 507,
+      "title": "Picture",
+      "cback": "Back to Earth",
+      "w": 390
+     }
+    }
+   ]
+  },
+  "G RC page, stylesheet bytes altered (integrity barrier), fresh": {
+   "tree": "badcss",
+   "desc": "RC page; the site serves moon-tiles.css with one extra comment",
+   "state": {
+    "on": false,
+    "started": false,
+    "dead": false,
+    "cols": false,
+    "areas": null,
+    "banner": "The Moon viewer could not be loaded (its style sheet could not be fetched or did not match its fingerprint). The page below is the full page, with every part.",
+    "globe": 580,
+    "text": null,
+    "title": null,
+    "cback": "Back to Earth now",
+    "w": 390
+   },
+   "served": [
+    "/moon.html",
+    "/style.css?v=202612311200",
+    "/moonsci.css?v=202612300400",
+    "/moonlroc.css?v=202612261700",
+    "/mooncrater.css?v=202612271200",
+    "/craft.js?v=202612071000",
+    "/moonlight.js?v=202612071100",
+    "/moonglobe.js?v=202612311300",
+    "/moonsci.js?v=202612311300",
+    "/moonpts.js?v=202612311300",
+    "/moonlroc.js?v=202612311300",
+    "/mooncrater.js?v=202612271200",
+    "/moon-tiles.css?v=202612211300"
+   ],
+   "checks": [
+    {
+     "name": "stylesheet requested at the RC key; script never requested (it waits for the stylesheet)",
+     "ok": true,
+     "detail": [
+      "/moon-tiles.css?v=202612211300"
+     ]
+    },
+    {
+     "name": "released page, whole: no mt-on, no .mt-cols, nothing mixed; main's cached host files not used",
+     "ok": true,
+     "detail": {
+      "on": false,
+      "started": false,
+      "dead": false,
+      "cols": false,
+      "areas": null,
+      "banner": "The Moon viewer could not be loaded (its style sheet could not be fetched or did not match its fingerprint). The page below is the full page, with every part.",
+      "globe": 580,
+      "text": null,
+      "title": null,
+      "cback": "Back to Earth now",
+      "w": 390
+     }
+    },
+    {
+     "name": "new page text present (\"Back to Earth now\")",
+     "ok": true,
+     "detail": "Back to Earth now"
+    }
+   ]
+  },
+  "G RC page, stylesheet bytes altered (integrity barrier), after main primed": {
+   "tree": "badcss",
+   "desc": "RC page; the site serves moon-tiles.css with one extra comment; main's host files cached at main's key",
+   "state": {
+    "on": false,
+    "started": false,
+    "dead": false,
+    "cols": false,
+    "areas": null,
+    "banner": "The Moon viewer could not be loaded (its style sheet could not be fetched or did not match its fingerprint). The page below is the full page, with every part.",
+    "globe": 580,
+    "text": null,
+    "title": null,
+    "cback": "Back to Earth now",
+    "w": 390
+   },
+   "served": [
+    "/moon.html?n=2",
+    "/moon-tiles.css?v=202612211300"
+   ],
+   "checks": [
+    {
+     "name": "stylesheet requested at the RC key; script never requested (it waits for the stylesheet)",
+     "ok": true,
+     "detail": [
+      "/moon-tiles.css?v=202612211300"
+     ]
+    },
+    {
+     "name": "released page, whole: no mt-on, no .mt-cols, nothing mixed; main's cached host files not used",
+     "ok": true,
+     "detail": {
+      "on": false,
+      "started": false,
+      "dead": false,
+      "cols": false,
+      "areas": null,
+      "banner": "The Moon viewer could not be loaded (its style sheet could not be fetched or did not match its fingerprint). The page below is the full page, with every part.",
+      "globe": 580,
+      "text": null,
+      "title": null,
+      "cback": "Back to Earth now",
+      "w": 390
+     }
+    },
+    {
+     "name": "new page text present (\"Back to Earth now\")",
+     "ok": true,
+     "detail": "Back to Earth now"
+    }
+   ]
+  },
+  "H RC page, stylesheet missing, fresh": {
+   "tree": "nocss",
+   "desc": "RC page; moon-tiles.css answers 404",
+   "state": {
+    "on": false,
+    "started": false,
+    "dead": false,
+    "cols": false,
+    "areas": null,
+    "banner": "The Moon viewer could not be loaded (its style sheet could not be fetched or did not match its fingerprint). The page below is the full page, with every part.",
+    "globe": 580,
+    "text": null,
+    "title": null,
+    "cback": "Back to Earth now",
+    "w": 390
+   },
+   "served": [
+    "/moon.html",
+    "/style.css?v=202612311200",
+    "/moonsci.css?v=202612300400",
+    "/moonlroc.css?v=202612261700",
+    "/mooncrater.css?v=202612271200",
+    "/craft.js?v=202612071000",
+    "/moonlight.js?v=202612071100",
+    "/moonpts.js?v=202612311300",
+    "/moonsci.js?v=202612311300",
+    "/moonglobe.js?v=202612311300",
+    "/moonlroc.js?v=202612311300",
+    "/mooncrater.js?v=202612271200",
+    "/moon-tiles.css?v=202612211300"
+   ],
+   "checks": [
+    {
+     "name": "stylesheet requested at the RC key; script never requested (it waits for the stylesheet)",
+     "ok": true,
+     "detail": [
+      "/moon-tiles.css?v=202612211300"
+     ]
+    },
+    {
+     "name": "released page, whole: no mt-on, no .mt-cols, nothing mixed; main's cached host files not used",
+     "ok": true,
+     "detail": {
+      "on": false,
+      "started": false,
+      "dead": false,
+      "cols": false,
+      "areas": null,
+      "banner": "The Moon viewer could not be loaded (its style sheet could not be fetched or did not match its fingerprint). The page below is the full page, with every part.",
+      "globe": 580,
+      "text": null,
+      "title": null,
+      "cback": "Back to Earth now",
+      "w": 390
+     }
+    },
+    {
+     "name": "new page text present (\"Back to Earth now\")",
+     "ok": true,
+     "detail": "Back to Earth now"
+    }
+   ]
+  },
+  "H RC page, stylesheet missing, after main primed": {
+   "tree": "nocss",
+   "desc": "RC page; moon-tiles.css answers 404; main's host files cached at main's key",
+   "state": {
+    "on": false,
+    "started": false,
+    "dead": false,
+    "cols": false,
+    "areas": null,
+    "banner": "The Moon viewer could not be loaded (its style sheet could not be fetched or did not match its fingerprint). The page below is the full page, with every part.",
+    "globe": 580,
+    "text": null,
+    "title": null,
+    "cback": "Back to Earth now",
+    "w": 390
+   },
+   "served": [
+    "/moon.html?n=2",
+    "/moon-tiles.css?v=202612211300"
+   ],
+   "checks": [
+    {
+     "name": "stylesheet requested at the RC key; script never requested (it waits for the stylesheet)",
+     "ok": true,
+     "detail": [
+      "/moon-tiles.css?v=202612211300"
+     ]
+    },
+    {
+     "name": "released page, whole: no mt-on, no .mt-cols, nothing mixed; main's cached host files not used",
+     "ok": true,
+     "detail": {
+      "on": false,
+      "started": false,
+      "dead": false,
+      "cols": false,
+      "areas": null,
+      "banner": "The Moon viewer could not be loaded (its style sheet could not be fetched or did not match its fingerprint). The page below is the full page, with every part.",
+      "globe": 580,
+      "text": null,
+      "title": null,
+      "cback": "Back to Earth now",
+      "w": 390
+     }
+    },
+    {
+     "name": "new page text present (\"Back to Earth now\")",
+     "ok": true,
+     "detail": "Back to Earth now"
+    }
+   ]
+  },
+  "R rollback shape: main page after the RC host was cached": {
+   "tree": "main",
+   "desc": "RC primed (host at the RC key cached), site switched to main, new page URL",
+   "state": {
+    "on": true,
+    "started": true,
+    "dead": false,
+    "cols": true,
+    "areas": "\"a\" \"g\" \"i\"",
+    "banner": "",
+    "globe": 690,
+    "text": 507,
+    "title": "Picture",
+    "cback": "Back to Earth",
+    "w": 390
+   },
+   "served": [
+    "/moon.html?n=3",
+    "/moon-tiles.css?v=202612311300",
+    "/moon-tiles.js?v=202612311300"
+   ],
+   "checks": [
+    {
+     "name": "main page fetches main's host URLs; the cached RC stylesheet is not used",
+     "ok": true,
+     "detail": [
+      "/moon-tiles.css?v=202612311300",
+      "/moon-tiles.js?v=202612311300"
+     ]
+    },
+    {
+     "name": "coherent main viewer (main order, \"Back to Earth\")",
+     "ok": true,
+     "detail": {
+      "on": true,
+      "started": true,
+      "dead": false,
+      "cols": true,
+      "areas": "\"a\" \"g\" \"i\"",
+      "banner": "",
+      "globe": 690,
+      "text": 507,
+      "title": "Picture",
+      "cback": "Back to Earth",
+      "w": 390
+     }
+    }
+   ]
+  },
+  "S script at the new URL": {
+   "desc": "moon-tiles.js bytes in the RC tree versus main",
+   "checks": [
+    {
+     "name": "moon-tiles.js at the RC key is byte-identical to main's released script (only its URL key changed)",
+     "ok": true,
+     "detail": null
+    }
+   ]
+  }
+ },
+ "primed": [
+  "/moon-tiles.css?v=202612311300",
+  "/moon-tiles.js?v=202612311300"
+ ],
+ "total": {
+  "pass": 38,
+  "fail": 0
+ }
+}

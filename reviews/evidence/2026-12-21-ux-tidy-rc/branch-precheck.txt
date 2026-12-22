@@ -1,0 +1,9 @@
+Start point: ux-tidy-preview afe837bc7fe8b45e22d0b3b18e48ba74ac507676 (GPT preview PASS); main fca4195cb14ee7fb1640315881c1dff22557fd83.
+Served diff afe837bc -> RC head (paths outside docs/, reviews/, phase1/, STATUS.md):
+  none
+Served diff main -> RC head:
+animals.html
+moon-tiles.css
+moon.html
+signals.html
+sun.html
