@@ -187,7 +187,7 @@ Status words as recorded. "Resolved later" names the record that closed the item
 | X12 (§10) | Real bfcache, Safari/iOS, phones, screen readers, second engine | deferred (V1–V4) |
 | X13 (§10) | `animals-tab-ui` not run in that workspace | resolved later: Animals separation |
 | X14 (§10) | `nine-markers` mutation harness error | resolved later: repaired (`076ca70`) |
-| X15 (§10) | NOAA v2-2-2 re-release 18 Dec 2026 | recheck the server's bytes before any rebuild, then yearly |
+| X15 (§10) | NOAA v2-2-2 re-release announced for 18 Dec 2026 (whether it occurred is unverified) | two GOES-18 files byte-identical at retrieval 22 Dec (`reviews/2026-12-22-xrs-r6-recheck.md`); GOES-19 last checked 3 Dec; recheck the server's bytes and version before any C1 RC freeze or rebuild, then yearly |
 | X16 (§10) | Science limits | carried, shown in Sources |
 | X17 (§10) | Solar imagery pairing | now C1: accepted as a protected private preview 12 Dec (`504a4ded`); public activation gated |
 | G10 (§12B) | Independent GPT live smoke | optional, not done |

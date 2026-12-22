@@ -1,0 +1,4 @@
+End-to-end negative run, Mac bridge shell, 22 Dec 2026, directly after the gate run (09:09 SAST).
+The C28 one-byte fixture was placed in the fresh avg1m slot of a temporary folder; the same script was run.
+exit code 1; avg1m "changed"; flsum "identical"; C28 pass true; all_fresh_identical false; pass false.
+Temporary folder removed. The result JSON of this run was not kept; this is a summary.
