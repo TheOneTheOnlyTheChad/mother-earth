@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 22 Dec 2026
 
+## 22 Dec, 09:46 SAST (clock reading): **ME-004 R6 XRS recheck merged and closed out** (records only); C1 public blocked; HOLD, no next task selected
+- **Chad (22 Dec, verbatim):** "Approve: merge records-only candidate 87629458ebece76696043451c74eaad665643fe1 from xrs-r6-recheck into main, with no served-file, source-data, derivative, hub or collector changes."
+- Merge `0aeadbfb` (tree = candidate); Pages run `51003007410` success 09:45:00 SAST; 214 served paths and both pins unchanged. GPT's rev 2 review (`40d379e5…2a5b`) and zip (`a2351770…179a`, 9/9) filed unchanged; backlog = GPT's master (65,144 B, `01536061…f1a4`; written before the merge).
+- `xrs-r6-recheck` retired 09:45 after ancestry checks; **13 heads** remain. NetCDF files and fixtures stay private on the Mac. NOAA's announced re-release stays unverified; the check before any C1 RC freeze stays required. Record `reviews/2026-12-22-xrs-r6-closeout.md`. **HOLD.**
+
 ## 22 Dec, 09:29 SAST (clock reading): **NOAA XRS recheck (ME-004, R6/C28): PASS, bounded**; GPT PASS; HOLD (branch `xrs-r6-recheck`, not merged)
 - **Chad (22 Dec):** "this is my go for the bounded NOAA XRS recheck, ME-004 / R6." Then: "Record the two GOES-18 bodies as byte-identical at retrieval on 22 Dec. Do not imply NOAA’s announced re-release occurred or did not occur."
 - The two GOES-18 v2-2-2 files (346,913 B) were retrieved from `data.ngdc.noaa.gov` at 09:07 SAST (07:07 UTC) and were byte-identical to the retained pins; C28 passed. Whether NOAA's previously announced 18 December re-release occurred, completed, affected these files or left their contents unchanged remains unverified. GOES-19 was not rechecked (last 3 Dec).

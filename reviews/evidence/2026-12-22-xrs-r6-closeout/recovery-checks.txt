@@ -1,0 +1,9 @@
+22 Dec 2026 09:43:39 SAST (clock reading), before deletion
+main 0aeadbfb489e17bbd7509ffd29bbb2d712c2cb84
+xrs-r6-recheck 87629458ebece76696043451c74eaad665643fe1
+ancestor of main: yes
+commits outside main: 0
+
+22 Dec 2026 09:45:35 SAST (clock reading), after deletion on GitHub's branches page (browser pane)
+heads: 13; xrs-r6-recheck gone; every other head except main unchanged (heads-before.txt, heads-after.txt)
+tip 87629458 is still an ancestor of main: yes

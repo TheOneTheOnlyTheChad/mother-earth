@@ -50,3 +50,6 @@ Total 346,913 B. Each hash was computed twice: in the page from the response bod
 - **In Git** (`reviews/evidence/2026-12-22-xrs-r6-recheck/`): `acquisition-receipts.json`, `xrs_r6_gate.py`, `r6-gate-result.json`, `negative-run.txt`, `SHA256SUMS`.
 - **Private, Mac only:** `~/Documents/Mother Earth/_source-data/signals-goes-r6-2026-12-22/`, with `fresh/` and `c28-fixtures/` kept apart. Retained originals stay in `_source-data/signals-goes/`.
 - **Branch:** `xrs-r6-recheck`, records and evidence only. No NetCDF file, site file, derivative, hub, collector, schedule or account change. Nothing merged or deployed. **HOLD.**
+
+## 6. Completed (added at the close-out, 22 Dec 2026)
+GPT's focused recheck of rev 2 passed at `87629458`; on Chad's Approve line it was merged as `0aeadbfb489e17bbd7509ffd29bbb2d712c2cb84` and the branch was retired. The text above is as GPT reviewed it. Close-out: `reviews/2026-12-22-xrs-r6-closeout.md`. C1 public stays blocked, and the pre-freeze check stays required.
