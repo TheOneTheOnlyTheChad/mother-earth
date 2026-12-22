@@ -1,5 +1,7 @@
 # Mother Earth: handover after the R6 close-out; backlog on HOLD (22 Dec 2026)
 
+> **Addendum, 22 Dec 2026, after this handover: Unified Workspace retired.** Read "paused" below as history. The programme is superseded for current needs by the released page-by-page viewers and was **not delivered in full**. Its three branches were retired after verified recovery: **10 remote heads**. The Project holds **eight** documents. Two REGISTER corrections are not on main and await Chad's go. The backlog wording is pending GPT's reconciliation. ME-014 is unchanged. Record: `reviews/2026-12-22-unified-workspace-retirement.md`. The rest of this handover is as written. **HOLD.**
+
 **Nothing is in progress and no next task is selected.** Chad chooses the next item from `docs/BACKLOG.md` after the new threads are oriented.
 - **Last page release:** the bounded ME-013 UX tidy, 22 Dec (merge `5f84b953`). No served file has changed since.
 - **R6 (ME-004 NOAA XRS recheck): completed, merged and closed 22 Dec.** The two GOES-18 files were byte-identical to the pins at retrieval. Whether NOAA's announced 18 Dec re-release occurred is unverified. No further R6 review round is needed.

@@ -1,0 +1,12 @@
+Branch retirement, 22 Dec 2026, about 11:29 SAST. GitHub branches page, browser pane, on Chad's instruction.
+Before: 13 heads. The three heads were at the bundled commits (ls-remote 11:29:03). The page search "uw-stage"
+showed exactly three rows; each button was matched to one exact branch name before clicking.
+Deleted: uw-stage2a-proof 8108fe39, uw-stage2d-earth 38a7abeb, uw-stage2d-earth-draft b31991b2.
+After (ls-remote 11:29:33): 10 heads.
+  main 2a688e3c (archive commit)            animals-prep 3760549f
+  cape-town-public-proposal 3608a5c6        cape-town-station-rc 8012a0fb
+  earth-from-space-fixtures-rc 94576229     earth-from-space-rc e9242a4a
+  signals-c1-build b1201089                 signals-c13-ui 4ede7af4
+  sun-isois-proto 95115389                  widths-preview-rc 2b20b0ae
+Every kept head except main is at its previous commit.
+These tips were NOT inside main (34 unique commits). Custody is the verified bundle: recovery-verification.txt.

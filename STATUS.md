@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 22 Dec 2026
 
+## 22 Dec, 11:30 SAST (clock reading): **Unified Workspace programme retired** (records only); HOLD, no next task selected
+- **Chad (22 Dec):** "retire the paused Unified Workspace programme as superseded for our current needs by the released page-by-page viewer work. Do not describe the full original specification as delivered."
+- 34 unique commits kept in a Mac bundle (`636293e3…289e`), restored and checked twice. Spec and checkpoint archived in `docs/archive/unified-workspace-2026-12-22/`. `uw-stage2a-proof`, `uw-stage2d-earth` and `uw-stage2d-earth-draft` retired about 11:29; **10 heads** remain. The two Project copies are removed.
+- Kept: five independent findings (K1–K5) and every ME-014 untested check. K1: two REGISTER corrections of 15 Dec are not on main; not applied. Backlog unchanged, reconciliation pending with GPT. 214 served paths and pins unchanged. Record `reviews/2026-12-22-unified-workspace-retirement.md`. **HOLD.**
+
 ## 22 Dec, 11:11 SAST (clock reading): **records alignment and R6 thread close-out** (records only); HOLD, no next task selected
 - **Chad (22 Dec):** "finish the records-only alignment and full thread close-out." … "Sargassum and Mars HCl remain unselected; no priorities change." … "New thread: orient, check, report and HOLD."
 - Backlog = GPT's master (71,115 B, `5864c9d7…5fa3`). Filed unchanged: Sargassum spec rev 3, Mars HCl spec rev 2, the access report, the earlier Sargassum audit, GPT's custody README and his instruction; index `docs/research/2026-12-22-sargassum-mars-hcl-intake/SOURCE-INDEX.md`. Raw data and private archives are not in Git.
