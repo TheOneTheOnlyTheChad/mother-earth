@@ -12,3 +12,6 @@ Claude · records only · times SAST from clock readings.
 - **Backlog:** GPT's master adopted unchanged, 74,223 B, `b337ee207c1dd4a4cb2298382275aabba06aafbb625301d18e4295c8ceed07b9`. It was written before the merge, so its current-work, ME-015 and ME-018 lines still say "not merged" and eleven heads. **This record is the later state.**
 - **Branch:** `register-corrections-rc` was an ancestor of main with 0 commits outside, then deleted on GitHub's branches page (one matching row). **Ten heads remain**; the nine kept feature heads are unchanged.
 - **Still carried:** the unproven identity of the deleted Project spec copy, the bundle's single disk, ME-014 untested checks, C1 public and Sun B blocked. **No next feature selected. HOLD.**
+
+## GPT's close-out sync (added 22 Dec, 12:09 SAST)
+**PASS** at `5c376d7e9c7db0e22985dfdd981062053050d7ad`. Filed unchanged: `reviews/2026-12-22-register-corrections-closeout-sync-gpt.md` (2,032 B, `a3cebfaefd048b9a34fa58505b2c2104c60e588f30b872f1ba11e9ff53c311eb`). His refreshed master is adopted unchanged: 74,095 B, `10770dabb20bcacc005cf66dca42794ba6ed81d6f0759cf2658887eddbd81076`. Only the current-work, ME-015 and ME-018 lines changed: K1 closed, ten heads, none / HOLD. This replaces the 74,223 B copy above. No further review round is needed. **HOLD.**

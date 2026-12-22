@@ -4,6 +4,9 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 22 Dec 2026
 
+## 22 Dec, 12:09 SAST (clock reading): **GPT's REGISTER close-out sync PASS filed; backlog 74,095 B adopted** (records only); HOLD, no next feature selected
+- Sync note (`a3cebfae…11eb`) filed unchanged. Backlog = GPT's master (`10770dab…1076`): K1 closed, ten heads, none / HOLD. Branches, gates, served files and pins unchanged. **HOLD.**
+
 ## 22 Dec, 11:58 SAST (clock reading): **REGISTER corrections merged and closed** (records only); HOLD, no next feature selected
 - **Chad (22 Dec, verbatim):** "Approve: merge REGISTER-only candidate a9670d2f96599023d07eb5f499ab0ecff6470f93 from register-corrections-rc into main."
 - Merge `60ff1e46` (tree = candidate; `REGISTER.md` only) after GPT's exact-candidate PASS. Review (`75e8d7a6…3b2b`) and zip (`eba68558…6d0d`) filed unchanged. Backlog = GPT's master (74,223 B, `b337ee20…07b9`; written before the merge). 214 served paths and pins unchanged. `register-corrections-rc` retired after containment; **10 heads**. Attribution placement stays open. Record `reviews/2026-12-22-register-corrections-closeout.md`. **HOLD.**
