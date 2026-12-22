@@ -1,0 +1,479 @@
+{
+ "when": "2026-12-22T10:38:33.143Z",
+ "width": 1280,
+ "cases": [
+  {
+   "label": "fires drawn (control)",
+   "layers": [
+    "firms"
+   ],
+   "badge": "current",
+   "title": "retrieved 61 s ago",
+   "value": "2",
+   "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago",
+   "withheld": "",
+   "legend": "fire detection (per pass)",
+   "legendInView": true,
+   "key": "Key · 1 layer",
+   "keyInView": false,
+   "layersBtn": "Layers · 1 on",
+   "drawn": [
+    "firms"
+   ],
+   "globe": [
+    284,
+    56,
+    996,
+    740
+   ],
+   "reasonBox": [
+    23,
+    538,
+    260,
+    570
+   ],
+   "reasonInView": true,
+   "vh": 900,
+   "layersPanelRow": null,
+   "errs": []
+  },
+  {
+   "label": "fires: empty source file, as 20-21 Dec",
+   "layers": [
+    "firms"
+   ],
+   "badge": "unknown",
+   "title": "collector reported down: empty response (header only) at 10:xx UTC: not a validated zero",
+   "value": "–",
+   "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago · collector reported down: empty response (header only) at 10:xx UTC: not a validated zero",
+   "withheld": "",
+   "legend": "No layer data is drawn on the globe right now.",
+   "legendInView": true,
+   "key": "Key · 0 layers",
+   "keyInView": false,
+   "layersBtn": "Layers · 1 on",
+   "drawn": [],
+   "globe": [
+    284,
+    56,
+    996,
+    740
+   ],
+   "reasonBox": [
+    23,
+    538,
+    260,
+    618
+   ],
+   "reasonInView": true,
+   "vh": 900,
+   "layersPanelRow": null,
+   "errs": []
+  },
+  {
+   "label": "fires: before first pass of the day",
+   "layers": [
+    "firms"
+   ],
+   "badge": "unknown",
+   "title": "Today’s detections aren’t available yet.",
+   "value": "–",
+   "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago · Today’s detections aren’t available yet.",
+   "withheld": "",
+   "legend": "No layer data is drawn on the globe right now.",
+   "legendInView": true,
+   "key": "Key · 0 layers",
+   "keyInView": false,
+   "layersBtn": "Layers · 1 on",
+   "drawn": [],
+   "globe": [
+    284,
+    56,
+    996,
+    740
+   ],
+   "reasonBox": [
+    23,
+    538,
+    260,
+    586
+   ],
+   "reasonInView": true,
+   "vh": 900,
+   "layersPanelRow": null,
+   "errs": []
+  },
+  {
+   "label": "fires: stale copy (50 min, limit 40)",
+   "layers": [
+    "firms"
+   ],
+   "badge": "unknown",
+   "title": "last snapshot is over 40 min old (50 min ago)",
+   "value": "–",
+   "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 50 min ago · last snapshot is over 40 min old (50 min ago)",
+   "withheld": "",
+   "legend": "No layer data is drawn on the globe right now.",
+   "legendInView": true,
+   "key": "Key · 0 layers",
+   "keyInView": false,
+   "layersBtn": "Layers · 1 on",
+   "drawn": [],
+   "globe": [
+    284,
+    56,
+    996,
+    740
+   ],
+   "reasonBox": [
+    23,
+    538,
+    260,
+    602
+   ],
+   "reasonInView": true,
+   "vh": 900,
+   "layersPanelRow": null,
+   "errs": []
+  },
+  {
+   "label": "fires: hub answers HTTP 500",
+   "layers": [
+    "firms"
+   ],
+   "badge": "unknown",
+   "title": "no snapshot from the hub",
+   "value": "–",
+   "meta": "NASA FIRMS · VIIRS NOAA-20 · · retrieved unknown · no snapshot from the hub",
+   "withheld": "",
+   "legend": "No layer data is drawn on the globe right now.",
+   "legendInView": true,
+   "key": "Key · 0 layers",
+   "keyInView": false,
+   "layersBtn": "Layers · 1 on",
+   "drawn": [],
+   "globe": [
+    284,
+    56,
+    996,
+    740
+   ],
+   "reasonBox": [
+    23,
+    505,
+    260,
+    552
+   ],
+   "reasonInView": true,
+   "vh": 900,
+   "layersPanelRow": null,
+   "errs": []
+  },
+  {
+   "label": "fires: hub answers HTTP 404",
+   "layers": [
+    "firms"
+   ],
+   "badge": "unknown",
+   "title": "no snapshot from the hub",
+   "value": "–",
+   "meta": "NASA FIRMS · VIIRS NOAA-20 · · retrieved unknown · no snapshot from the hub",
+   "withheld": "",
+   "legend": "No layer data is drawn on the globe right now.",
+   "legendInView": true,
+   "key": "Key · 0 layers",
+   "keyInView": false,
+   "layersBtn": "Layers · 1 on",
+   "drawn": [],
+   "globe": [
+    284,
+    56,
+    996,
+    740
+   ],
+   "reasonBox": [
+    23,
+    505,
+    260,
+    552
+   ],
+   "reasonInView": true,
+   "vh": 900,
+   "layersPanelRow": null,
+   "errs": []
+  },
+  {
+   "label": "fires: loading (answer held)",
+   "layers": [
+    "firms"
+   ],
+   "badge": "unknown",
+   "title": "no snapshot from the hub",
+   "value": "–",
+   "meta": "NASA FIRMS · VIIRS NOAA-20 · · retrieved unknown · no snapshot from the hub",
+   "withheld": "",
+   "legend": "No layer data is drawn on the globe right now.",
+   "legendInView": true,
+   "key": "Key · 0 layers",
+   "keyInView": false,
+   "layersBtn": "Layers · 1 on",
+   "drawn": [],
+   "globe": [
+    284,
+    56,
+    996,
+    740
+   ],
+   "reasonBox": [
+    23,
+    505,
+    260,
+    552
+   ],
+   "reasonInView": true,
+   "vh": 900,
+   "layersPanelRow": null,
+   "errs": []
+  },
+  {
+   "label": "fires: withheld (two runs)",
+   "layers": [
+    "firms"
+   ],
+   "badge": "current",
+   "title": "retrieved 7 min ago",
+   "value": "2",
+   "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 7 min ago",
+   "withheld": "Records withheld: records are from a different collector run (records 10:36 UTC, counts 10:30 UTC) — counts shown alone",
+   "legend": "Fire detections: cell outlines only (records withheld)",
+   "legendInView": true,
+   "key": "Key · 1 layer",
+   "keyInView": false,
+   "layersBtn": "Layers · 1 on",
+   "drawn": [
+    "firms"
+   ],
+   "globe": [
+    284,
+    56,
+    996,
+    740
+   ],
+   "reasonBox": [
+    23,
+    538,
+    260,
+    570
+   ],
+   "reasonInView": true,
+   "vh": 900,
+   "layersPanelRow": null,
+   "errs": []
+  },
+  {
+   "label": "earthquakes: valid empty",
+   "layers": [
+    "usgs"
+   ],
+   "badge": "current",
+   "title": "retrieved 61 s ago",
+   "value": "0",
+   "meta": "USGS · retrieved 61 s ago",
+   "withheld": "",
+   "legend": "No layer data is drawn on the globe right now.",
+   "legendInView": true,
+   "key": "Key · 0 layers",
+   "keyInView": false,
+   "layersBtn": "Layers · 1 on",
+   "drawn": [],
+   "globe": [
+    284,
+    56,
+    996,
+    740
+   ],
+   "reasonBox": [
+    23,
+    252,
+    260,
+    268
+   ],
+   "reasonInView": true,
+   "vh": 900,
+   "layersPanelRow": null,
+   "errs": []
+  },
+  {
+   "label": "ships: collector failed, nothing retained",
+   "layers": [
+    "ships"
+   ],
+   "badge": "unknown",
+   "title": "collector reported down: connect timeout (15 s)",
+   "value": "–",
+   "meta": "aisstream.io · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps · current positions unknown — collector reported down: connect timeout (15 s)",
+   "withheld": "",
+   "legend": "No layer data is drawn on the globe right now.",
+   "legendInView": true,
+   "key": "Key · 0 layers",
+   "keyInView": false,
+   "layersBtn": "Layers · 1 on",
+   "drawn": [],
+   "globe": [
+    284,
+    56,
+    996,
+    740
+   ],
+   "reasonBox": [
+    23,
+    856,
+    260,
+    983
+   ],
+   "reasonInView": true,
+   "vh": 900,
+   "layersPanelRow": null,
+   "errs": []
+  },
+  {
+   "label": "ships: retained sample over 3 h",
+   "layers": [
+    "ships"
+   ],
+   "badge": "unknown",
+   "title": "last sample is over 3 h old (3.4 h ago); current positions unknown",
+   "value": "1",
+   "meta": "aisstream.io · retrieved 3.4 h ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps · current positions unknown — last sample is over 3 h old; current positions unknown",
+   "withheld": "",
+   "legend": "No layer data is drawn on the globe right now.",
+   "legendInView": true,
+   "key": "Key · 0 layers",
+   "keyInView": false,
+   "layersBtn": "Layers · 1 on",
+   "drawn": [],
+   "globe": [
+    284,
+    56,
+    996,
+    740
+   ],
+   "reasonBox": [
+    23,
+    889,
+    260,
+    1017
+   ],
+   "reasonInView": true,
+   "vh": 900,
+   "layersPanelRow": null,
+   "errs": []
+  },
+  {
+   "label": "ships: failed attempt, sample retained (drawn)",
+   "layers": [
+    "ships"
+   ],
+   "badge": "degraded",
+   "title": "Latest attempt, scheduled for 10:30 UTC, failed. The sample in use ended 09:58 UTC",
+   "value": "1",
+   "meta": "aisstream.io · retrieved 40 min ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps · Latest attempt, scheduled for 10:30 UTC, failed. Showing ships from the 09:58 UTC sample.",
+   "withheld": "",
+   "legend": "vessel (last sample)",
+   "legendInView": true,
+   "key": "Key · 1 layer",
+   "keyInView": false,
+   "layersBtn": "Layers · 1 on",
+   "drawn": [
+    "ships"
+   ],
+   "globe": [
+    284,
+    56,
+    996,
+    740
+   ],
+   "reasonBox": [
+    23,
+    889,
+    260,
+    1017
+   ],
+   "reasonInView": true,
+   "vh": 900,
+   "layersPanelRow": null,
+   "errs": []
+  },
+  {
+   "label": "ships: 51 of 60 s, no gaps, as 22 Dec 10:08",
+   "layers": [
+    "ships"
+   ],
+   "badge": "degraded",
+   "title": "messages flowed for 85% of the 60 s sample (inferred from arrival gaps), below our 90% standard — our sampling standard, not a statement about the source or the sea",
+   "value": "1",
+   "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps",
+   "withheld": "",
+   "legend": "vessel (last sample)",
+   "legendInView": true,
+   "key": "Key · 1 layer",
+   "keyInView": false,
+   "layersBtn": "Layers · 1 on",
+   "drawn": [
+    "ships"
+   ],
+   "globe": [
+    284,
+    56,
+    996,
+    740
+   ],
+   "reasonBox": [
+    23,
+    889,
+    260,
+    969
+   ],
+   "reasonInView": true,
+   "vh": 900,
+   "layersPanelRow": null,
+   "errs": []
+  },
+  {
+   "label": "mixed: ships drawn, fires empty",
+   "layers": [
+    "ships",
+    "firms"
+   ],
+   "badge": "unknown",
+   "title": "collector reported down: empty response (header only) at 10:xx UTC: not a validated zero",
+   "value": "–",
+   "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago · collector reported down: empty response (header only) at 10:xx UTC: not a validated zero",
+   "withheld": "",
+   "legend": "vessel (last sample)",
+   "legendInView": true,
+   "key": "Key · 1 layer",
+   "keyInView": false,
+   "layersBtn": "Layers · 2 on",
+   "drawn": [
+    "ships"
+   ],
+   "globe": [
+    284,
+    56,
+    996,
+    740
+   ],
+   "reasonBox": [
+    23,
+    538,
+    260,
+    618
+   ],
+   "reasonInView": true,
+   "vh": 900,
+   "layersPanelRow": null,
+   "errs": []
+  }
+ ]
+}
