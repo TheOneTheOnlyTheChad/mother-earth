@@ -1,0 +1,59 @@
+{
+ "gate": "R6 XRS byte identity",
+ "basis": "sha256 of file bodies only",
+ "run_utc": "2026-12-22T07:09:07+00:00",
+ "script_sha256": "e0a4f67a599c692296e0e48b901d974d840e989b3dc5f2dfd39e62960fef8b94",
+ "python": "3.10.12",
+ "fresh": {
+  "sci_xrsf-l2-avg1m_g18_d20251111_v2-2-2.nc": {
+   "file": "sci_xrsf-l2-avg1m_g18_d20251111_v2-2-2.nc",
+   "bytes": 300960,
+   "sha256": "81394ea3cb5c88ab79408c4517e626ab33a6a885ab9cac660418e16d8f87050a",
+   "pinned_bytes": 300960,
+   "pinned_sha256": "81394ea3cb5c88ab79408c4517e626ab33a6a885ab9cac660418e16d8f87050a",
+   "size_equal": true,
+   "verdict": "identical"
+  },
+  "sci_xrsf-l2-flsum_g18_d20251111_v2-2-2.nc": {
+   "file": "sci_xrsf-l2-flsum_g18_d20251111_v2-2-2.nc",
+   "bytes": 45953,
+   "sha256": "cc36df6bb93f85f30cd31f94df111b630dc3ea0d11a1cb75d64800202411d47f",
+   "pinned_bytes": 45953,
+   "pinned_sha256": "cc36df6bb93f85f30cd31f94df111b630dc3ea0d11a1cb75d64800202411d47f",
+   "size_equal": true,
+   "verdict": "identical"
+  }
+ },
+ "fresh_total_bytes": 346913,
+ "c28": {
+  "one_byte_fixture": {
+   "file": "c28-one-byte-sci_xrsf-l2-avg1m_g18_d20251111_v2-2-2.nc",
+   "bytes": 300960,
+   "sha256": "560f9b3a02ee375416112809d5c16bef07f7d19e1a441c8e2a115d2a4fa7469a",
+   "pinned_bytes": 300960,
+   "pinned_sha256": "81394ea3cb5c88ab79408c4517e626ab33a6a885ab9cac660418e16d8f87050a",
+   "size_equal": true,
+   "verdict": "changed",
+   "offset": 150480,
+   "byte_before": 0,
+   "byte_after": 1,
+   "bytes_differing": 1,
+   "last_modified_equal": true,
+   "expected": "changed"
+  },
+  "retained_original": {
+   "file": "sci_xrsf-l2-avg1m_g18_d20251111_v2-2-2.nc",
+   "bytes": 300960,
+   "sha256": "81394ea3cb5c88ab79408c4517e626ab33a6a885ab9cac660418e16d8f87050a",
+   "pinned_bytes": 300960,
+   "pinned_sha256": "81394ea3cb5c88ab79408c4517e626ab33a6a885ab9cac660418e16d8f87050a",
+   "size_equal": true,
+   "verdict": "identical",
+   "expected": "identical"
+  },
+  "retained_unchanged_by_run": true,
+  "pass": true
+ },
+ "all_fresh_identical": true,
+ "pass": true
+}
