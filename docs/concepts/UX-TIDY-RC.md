@@ -108,7 +108,19 @@
 - `node reviews/evidence/2026-12-21-ux-tidy-rc/verifier_local_run.cjs <export> reviews/evidence/2026-12-21-ux-tidy-rc-live-verify.js 8877 animals.html moon.html moon-tiles.css sun.html signals.html`
 - `node phase1/moon-ux-rc-cache.cjs <main export> <rc export>` (certificates in `/tmp/certs`; ports 8899 and 8443 free).
 
-## 8. Next
+## 8. Next (written at RC; superseded by §9)
 - GPT's exact-RC review of the RC head.
 - Then Chad's own exact-candidate Approve line, the merge, live verification with the pinned verifier, and a bounded close-out. The close-out retires only the UX branches, after recovery checks, and keeps the other 13.
 - After the close-out, the next task is the **bounded NOAA XRS recheck** (ME-004). It is not started, and no one is contacted. **HOLD.**
+
+## 9. Release (22 Dec 2026)
+- **GPT's exact-RC review:** PASS for `36a92e72b5086e968fd7c4cb7fced3b1e80aac3b`. Filed unchanged: `reviews/2026-12-21-ux-tidy-rc-review-gpt.md` (5,461 B, `1db0bbc5…0ceb`; equals the copy in his zip) and `reviews/evidence/2026-12-21-ux-tidy-rc-review-gpt/UX-TIDY-RC-REVIEW-EVIDENCE-2026-12-21.zip` (764,240 B, `762551bb…69b1`; 26 members, 25/25 of its SHA256SUMS pass).
+- **Chad's device deferral (22 Dec, verbatim):** "I explicitly defer the device/browser smoke for this change: real-phone touch and rotation, Safari, Firefox, screen readers, physical wheel/trackpad and true browser zoom. Record these as untested, not passed, under ME-014."
+- **Chad's Approve line (22 Dec, verbatim):** "Approve: release ME-013 UX tidy from exact candidate 36a92e72b5086e968fd7c4cb7fced3b1e80aac3b on ux-tidy-rc, with the reviewed served bytes unchanged."
+- **Before acting:** `ux-tidy-rc` named `36a92e72…`; main still `fca4195c…` (no movement); manifest pin `f2ab5275…6cc5` and verifier pin `72865535…eba7` re-hashed at the RC head: equal.
+- **Merge:** `5f84b953a2e81194ce68f074061cf482a1a7cca7` (no-ff; parents `fca4195c` and RC `36a92e72`; **merge tree = RC tree**, so served bytes = the reviewed `afe837bc` bytes), pushed 07:15:49 SAST. Pages run `50979332629` success 07:17:42 SAST.
+- **Live:** pinned verifier fetched from the site, hash equal, run unchanged once 07:18:05–07:19:09 SAST: **214/214, manifest_ok true**, every status 200. Report and provenance: `reviews/evidence/2026-12-22-ux-tidy-release/` (retained report rebuilt from the pinned rows with an equal hash; not an independent export). Bounded desktop check of the changed pages and Moon's full-page fallback: same folder.
+- **Carried:** Animals 133/1 (A22 historical scope gate; not a green suite). Real-phone touch and rotation, Safari, Firefox, screen readers, physical wheel/trackpad and true browser zoom for this change: **untested, not passed (ME-014)**, deferred by Chad. Chromium ARIA evidence is not a screen-reader pass.
+- **Rollback:** `git revert -m 1 5f84b953` on a branch, released only on Chad's separate exact-candidate Approve line; the Animals pins `3b851644…4c68` / `5da628ca…7f2d` then apply, 214/214.
+- **Backlog:** GPT's latest master adopted unchanged (63,124 → 63,429 B, `4e708751…8c61`; current-work line and ME-013 changed).
+- **Next:** GPT's bounded post-release review; then the close-out (retire only `ux-tidy-assessment`, `ux-tidy-preview`, `ux-tidy-rc` after recovery checks; keep the other 13). Then the bounded NOAA XRS recheck (ME-004), not started, no contact. **HOLD.**

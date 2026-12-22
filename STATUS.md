@@ -2,6 +2,13 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 22 Dec 2026
+
+## 22 Dec, 07:15–07:19 SAST (clock readings): **ME-013 UX tidy released** (merge `5f84b953`, RC `36a92e72`); live 214/214; HOLD for GPT's post-release review
+- **Chad (22 Dec, verbatim):** "Approve: release ME-013 UX tidy from exact candidate 36a92e72b5086e968fd7c4cb7fced3b1e80aac3b on ux-tidy-rc, with the reviewed served bytes unchanged." Device deferral (verbatim): "I explicitly defer the device/browser smoke for this change: real-phone touch and rotation, Safari, Firefox, screen readers, physical wheel/trackpad and true browser zoom. Record these as untested, not passed, under ME-014."
+- GPT's exact-RC PASS filed unchanged. Pins re-hashed before acting (equal); main had not moved. Merge tree = RC tree; Pages run `50979332629` success 07:17:42; pinned verifier from the site (hash equal) run once 07:18:05–07:19:09: **214/214, manifest_ok true**. Desktop check of the changed pages and Moon `?design=full`: as expected (`reviews/evidence/2026-12-22-ux-tidy-release/`). Backlog = GPT's 63,429 B master (`4e708751…8c61`).
+- Carried: Animals 133/1 (historical A22); ME-014 device/browser checks untested, not passed. Record `docs/concepts/UX-TIDY-RC.md` §9. Next: GPT post-release review, close-out, then the NOAA XRS recheck (not started). **HOLD.**
+
 # 21 Dec 2026
 
 ## 21 Dec, 10:28 SAST (clock reading): **ME-013 UX tidy RC prepared** on `ux-tidy-rc` (served candidate `afe837bc`, unchanged); HOLD for GPT's exact-RC review
