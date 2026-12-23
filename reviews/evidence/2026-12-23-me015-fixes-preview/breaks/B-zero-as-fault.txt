@@ -1,0 +1,3 @@
+FAIL  B 1280 valid empty: its own reason near the globe
+FAIL  B 390 valid empty: its own reason near the globe
+192 passed, 2 failed

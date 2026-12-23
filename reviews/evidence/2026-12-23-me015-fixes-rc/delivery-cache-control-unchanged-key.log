@@ -1,0 +1,11 @@
+PASS  [A fresh RC, index] wholly rc: page and app.js agree
+FAIL  [A fresh RC, index] no request for the other app.js  ["/app.js?v=202612241000"]
+PASS  [A fresh RC, index] fires wording matches that version
+PASS  [A fresh RC, index] app.js fetched once at the RC key
+PASS  [A fresh RC, index] no page error
+FAIL page.waitForFunction: Timeout 30000ms exceeded.
+    at settle (/home/claude/mother-earth/phase1/me015-rc-cache.cjs:23:69)
+    at go (/home/claude/mother-earth/phase1/me015-rc-cache.cjs:24:81)
+    at async /home/claude/mother-earth/phase1/me015-rc-cache.cjs:30:161
+    at async run (/home/claude/mother-earth/phase1/me015-rc-cache.cjs:26:249)
+    at async /home/claude/mother-earth/phase1/me015-rc-cache.cjs:30:5

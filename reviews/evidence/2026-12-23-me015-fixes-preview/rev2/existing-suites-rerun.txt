@@ -1,0 +1,4 @@
+freshness-wording-ui exit=0 | freshness-wording-ui: 156 passed, 0 failed
+quakes-ships-status-ui exit=1 | quakes-ships-status-ui: 123 passed, 1 failed
+ships-retain-ui exit=0 | ships-retain-ui: 42 passed, 0 failed
+fire-status-ui exit=0 | fire-status-ui: 279 passed, 0 failed

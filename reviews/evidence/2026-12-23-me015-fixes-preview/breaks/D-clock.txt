@@ -1,0 +1,10 @@
+FAIL  B 1280 fires empty file later in the day: its own reason near the globe
+FAIL  B 1280 ships drawn, fires empty: its own reason near the globe
+FAIL  B 390 fires empty file later in the day: its own reason near the globe
+FAIL  B 390 ships drawn, fires empty: its own reason near the globe
+FAIL  D header-only note: card
+FAIL  D header-only note: tooltip
+FAIL  D header-only note: near
+FAIL  D header-only note: report
+FAIL  D header-only note: place
+185 passed, 9 failed

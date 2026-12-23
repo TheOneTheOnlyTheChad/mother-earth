@@ -1,0 +1,267 @@
+{
+ "keys": {
+  "main": "202612241000",
+  "rc": "202612230600"
+ },
+ "scenarios": {
+  "A fresh RC, index": {
+   "desc": "empty cache",
+   "checks": [
+    {
+     "name": "wholly rc: page and app.js agree",
+     "ok": true
+    },
+    {
+     "name": "no request for the other app.js",
+     "ok": true
+    },
+    {
+     "name": "fires wording matches that version",
+     "ok": true
+    },
+    {
+     "name": "app.js fetched once at the RC key",
+     "ok": true
+    },
+    {
+     "name": "no page error",
+     "ok": true
+    }
+   ]
+  },
+  "B main cached, reload, index": {
+   "desc": "main visited, site switched, page reloaded",
+   "checks": [
+    {
+     "name": "wholly rc: page and app.js agree",
+     "ok": true
+    },
+    {
+     "name": "no request for the other app.js",
+     "ok": true
+    },
+    {
+     "name": "fires wording matches that version",
+     "ok": true
+    },
+    {
+     "name": "the new key was fetched",
+     "ok": true
+    },
+    {
+     "name": "no page error",
+     "ok": true
+    }
+   ]
+  },
+  "C main cached, new page URL, index": {
+   "desc": "main visited, then a page URL not in the cache",
+   "checks": [
+    {
+     "name": "wholly rc: page and app.js agree",
+     "ok": true
+    },
+    {
+     "name": "no request for the other app.js",
+     "ok": true
+    },
+    {
+     "name": "fires wording matches that version",
+     "ok": true
+    }
+   ]
+  },
+  "D main page still cached, same URL, index": {
+   "desc": "within max-age: the visitor keeps main whole until it expires",
+   "checks": [
+    {
+     "name": "wholly main: page and app.js agree",
+     "ok": true
+    },
+    {
+     "name": "no request for the other app.js",
+     "ok": true
+    },
+    {
+     "name": "fires wording matches that version",
+     "ok": true
+    },
+    {
+     "name": "nothing re-fetched",
+     "ok": true
+    }
+   ]
+  },
+  "F rollback shape, index": {
+   "desc": "RC visited, site returned to main, page reloaded",
+   "checks": [
+    {
+     "name": "wholly main: page and app.js agree",
+     "ok": true
+    },
+    {
+     "name": "no request for the other app.js",
+     "ok": true
+    },
+    {
+     "name": "fires wording matches that version",
+     "ok": true
+    }
+   ]
+  },
+  "G RC app.js missing with main cached, index": {
+   "desc": "app.js answers 404 at the RC key",
+   "checks": [
+    {
+     "name": "main's cached app.js is not used under the RC page",
+     "ok": true
+    }
+   ]
+  },
+  "A fresh RC, sources": {
+   "desc": "empty cache",
+   "checks": [
+    {
+     "name": "wholly rc: page and app.js agree",
+     "ok": true
+    },
+    {
+     "name": "no request for the other app.js",
+     "ok": true
+    },
+    {
+     "name": "fires wording matches that version",
+     "ok": true
+    },
+    {
+     "name": "app.js fetched once at the RC key",
+     "ok": true
+    },
+    {
+     "name": "no page error",
+     "ok": true
+    }
+   ]
+  },
+  "B main cached, reload, sources": {
+   "desc": "main visited, site switched, page reloaded",
+   "checks": [
+    {
+     "name": "wholly rc: page and app.js agree",
+     "ok": true
+    },
+    {
+     "name": "no request for the other app.js",
+     "ok": true
+    },
+    {
+     "name": "fires wording matches that version",
+     "ok": true
+    },
+    {
+     "name": "the new key was fetched",
+     "ok": true
+    },
+    {
+     "name": "no page error",
+     "ok": true
+    }
+   ]
+  },
+  "C main cached, new page URL, sources": {
+   "desc": "main visited, then a page URL not in the cache",
+   "checks": [
+    {
+     "name": "wholly rc: page and app.js agree",
+     "ok": true
+    },
+    {
+     "name": "no request for the other app.js",
+     "ok": true
+    },
+    {
+     "name": "fires wording matches that version",
+     "ok": true
+    }
+   ]
+  },
+  "D main page still cached, same URL, sources": {
+   "desc": "within max-age: the visitor keeps main whole until it expires",
+   "checks": [
+    {
+     "name": "wholly main: page and app.js agree",
+     "ok": true
+    },
+    {
+     "name": "no request for the other app.js",
+     "ok": true
+    },
+    {
+     "name": "fires wording matches that version",
+     "ok": true
+    },
+    {
+     "name": "nothing re-fetched",
+     "ok": true
+    }
+   ]
+  },
+  "F rollback shape, sources": {
+   "desc": "RC visited, site returned to main, page reloaded",
+   "checks": [
+    {
+     "name": "wholly main: page and app.js agree",
+     "ok": true
+    },
+    {
+     "name": "no request for the other app.js",
+     "ok": true
+    },
+    {
+     "name": "fires wording matches that version",
+     "ok": true
+    }
+   ]
+  },
+  "G RC app.js missing with main cached, sources": {
+   "desc": "app.js answers 404 at the RC key",
+   "checks": [
+    {
+     "name": "main's cached app.js is not used under the RC page",
+     "ok": true
+    }
+   ]
+  },
+  "E old Earth page cached, then a new Sources page, then back": {
+   "desc": "mixed visit across the release",
+   "checks": [
+    {
+     "name": "wholly rc: page and app.js agree",
+     "ok": true
+    },
+    {
+     "name": "no request for the other app.js",
+     "ok": true
+    },
+    {
+     "name": "fires wording matches that version",
+     "ok": true
+    },
+    {
+     "name": "wholly main: page and app.js agree",
+     "ok": true
+    },
+    {
+     "name": "no request for the other app.js",
+     "ok": true
+    },
+    {
+     "name": "fires wording matches that version",
+     "ok": true
+    }
+   ]
+  }
+ },
+ "pass": 48,
+ "fail": 0
+}

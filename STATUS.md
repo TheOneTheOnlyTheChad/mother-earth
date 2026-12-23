@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 23 Dec 2026
 
+## 23 Dec, 07:43 SAST (clock reading): **ME-015 fixes A–D: RC prepared on `me015-fixes-rc`** (not merged, not deployed); HOLD for GPT's RC review
+- GPT's preview review (REVISE, fix C) and recheck (PASS at `963faf59`) filed unchanged; backlog v60 (79,518 B, `778b555e…ab2b`) adopted on the branch.
+- Served candidate `b52a800d`: `app.js`, `index.html`, `sources.html`. Manifest `100717bc…6842`, verifier `976b17d1…9845`; 214/214 locally, tamper controls and 13 cache scenarios pass. Three failures carried from main; live hub and devices untested. Record `docs/concepts/ME-015-FIXES-RC.md`.
+
 ## 23 Dec, 05:29 SAST (clock reading): **GPT's ME-015 close-out sync PASS filed; backlog 78,083 B (v59) adopted** (records only)
 - Note (`599fbc87…9823`) filed unchanged. Backlog = GPT's master (`d4fb7728…a649`). Served files, pins and branches unchanged. **Chad has selected a branch preview of ME-015 fixes A–D** (no merge or deployment); it follows on its own branch. ME-002 unselected.
 

@@ -1,0 +1,41 @@
+FAIL  A 1280: after success → current, line gone
+FAIL  A 390: after success → current, line gone
+FAIL  A: records failed → current count, records withheld, not loading
+FAIL  A+B: switched off → off, no line
+FAIL  B 1280 drawn (control): drawn → no line
+FAIL  B 1280 valid empty: exactly one place, one line
+FAIL  B 1280 fires before the first pass: exactly one place, one line
+FAIL  B 1280 fires empty file later in the day: exactly one place, one line
+FAIL  B 1280 fires failed fetch: exactly one place, one line
+FAIL  B 1280 fires stale copy: exactly one place, one line
+FAIL  B 1280 ships nothing kept: exactly one place, one line
+FAIL  B 1280 ships sample over 3 h: exactly one place, one line
+FAIL  B 1280 ships attempt failed, sample kept: drawn → no line
+FAIL  B 1280 records withheld (two runs): drawn → no line
+FAIL  B 1280 ships drawn, fires empty: exactly one place, one line
+FAIL  B 1280 forest not swept: exactly one place, one line
+FAIL  B 1280 buoys: no snapshot: exactly one place, one line
+FAIL  B 1280 microplastic withheld: exactly one place, one line
+FAIL  B 390 drawn (control): drawn → no line
+FAIL  B 390 valid empty: exactly one place, one line
+FAIL  B 390 fires before the first pass: exactly one place, one line
+FAIL  B 390 fires empty file later in the day: exactly one place, one line
+FAIL  B 390 fires failed fetch: exactly one place, one line
+FAIL  B 390 fires stale copy: exactly one place, one line
+FAIL  B 390 ships nothing kept: exactly one place, one line
+FAIL  B 390 ships sample over 3 h: exactly one place, one line
+FAIL  B 390 ships attempt failed, sample kept: drawn → no line
+FAIL  B 390 records withheld (two runs): drawn → no line
+FAIL  B 390 ships drawn, fires empty: exactly one place, one line
+FAIL  B 390 forest not swept: exactly one place, one line
+FAIL  B 390 buoys: no snapshot: exactly one place, one line
+FAIL  B 390 microplastic withheld: exactly one place, one line
+FAIL  B: layers that are off get no line
+FAIL  C connection loss only (22 Dec 10:07 sample): badge and drawing unchanged
+FAIL  C gaps only: badge and drawing unchanged
+FAIL  C both: badge and drawing unchanged
+FAIL  C gap figure missing: badge and drawing unchanged
+FAIL  C older record, neither figure: badge and drawing unchanged
+FAIL  C cloud reason code: badge and drawing unchanged
+FAIL  C overlong sample: badge and drawing unchanged
+154 passed, 40 failed

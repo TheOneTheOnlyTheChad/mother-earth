@@ -1,0 +1,49 @@
+PASS  [A fresh RC, index] wholly rc: page and app.js agree
+PASS  [A fresh RC, index] no request for the other app.js
+PASS  [A fresh RC, index] fires wording matches that version
+PASS  [A fresh RC, index] app.js fetched once at the RC key
+PASS  [A fresh RC, index] no page error
+PASS  [B main cached, reload, index] wholly rc: page and app.js agree
+PASS  [B main cached, reload, index] no request for the other app.js
+PASS  [B main cached, reload, index] fires wording matches that version
+PASS  [B main cached, reload, index] the new key was fetched
+PASS  [B main cached, reload, index] no page error
+PASS  [C main cached, new page URL, index] wholly rc: page and app.js agree
+PASS  [C main cached, new page URL, index] no request for the other app.js
+PASS  [C main cached, new page URL, index] fires wording matches that version
+PASS  [D main page still cached, same URL, index] wholly main: page and app.js agree
+PASS  [D main page still cached, same URL, index] no request for the other app.js
+PASS  [D main page still cached, same URL, index] fires wording matches that version
+PASS  [D main page still cached, same URL, index] nothing re-fetched
+PASS  [F rollback shape, index] wholly main: page and app.js agree
+PASS  [F rollback shape, index] no request for the other app.js
+PASS  [F rollback shape, index] fires wording matches that version
+PASS  [G RC app.js missing with main cached, index] main's cached app.js is not used under the RC page
+PASS  [A fresh RC, sources] wholly rc: page and app.js agree
+PASS  [A fresh RC, sources] no request for the other app.js
+PASS  [A fresh RC, sources] fires wording matches that version
+PASS  [A fresh RC, sources] app.js fetched once at the RC key
+PASS  [A fresh RC, sources] no page error
+PASS  [B main cached, reload, sources] wholly rc: page and app.js agree
+PASS  [B main cached, reload, sources] no request for the other app.js
+PASS  [B main cached, reload, sources] fires wording matches that version
+PASS  [B main cached, reload, sources] the new key was fetched
+PASS  [B main cached, reload, sources] no page error
+PASS  [C main cached, new page URL, sources] wholly rc: page and app.js agree
+PASS  [C main cached, new page URL, sources] no request for the other app.js
+PASS  [C main cached, new page URL, sources] fires wording matches that version
+PASS  [D main page still cached, same URL, sources] wholly main: page and app.js agree
+PASS  [D main page still cached, same URL, sources] no request for the other app.js
+PASS  [D main page still cached, same URL, sources] fires wording matches that version
+PASS  [D main page still cached, same URL, sources] nothing re-fetched
+PASS  [F rollback shape, sources] wholly main: page and app.js agree
+PASS  [F rollback shape, sources] no request for the other app.js
+PASS  [F rollback shape, sources] fires wording matches that version
+PASS  [G RC app.js missing with main cached, sources] main's cached app.js is not used under the RC page
+PASS  [E old Earth page cached, then a new Sources page, then back] wholly rc: page and app.js agree
+PASS  [E old Earth page cached, then a new Sources page, then back] no request for the other app.js
+PASS  [E old Earth page cached, then a new Sources page, then back] fires wording matches that version
+PASS  [E old Earth page cached, then a new Sources page, then back] wholly main: page and app.js agree
+PASS  [E old Earth page cached, then a new Sources page, then back] no request for the other app.js
+PASS  [E old Earth page cached, then a new Sources page, then back] fires wording matches that version
+48 passed, 0 failed, 13 scenarios

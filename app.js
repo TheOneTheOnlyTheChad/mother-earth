@@ -328,6 +328,9 @@ const TIER = ME.TIER = { usgs: 'observation', firms: 'observation (per satellite
 // ---------- state
 const state = ME.state = { usgs: null, firms: null, ships: null, forest: null, swpc: null, co2: null, seaice: null, drifters: null, plastic: null };
 ME.loadedAt = null;
+// ME-015 fix A: which layers have finished their first load (counts, and records where the layer has them), successful or not.
+// Until then a layer is loading, never "no snapshot". Once set it stays set, so a later failed refresh cannot go back to loading.
+ME.tried = {};
 
 async function getJson(path) { const r = await fetch(HUB + path, { cache: 'no-store' }); if (!r.ok) throw new Error(path + ' ' + r.status); return r.json(); }
 ME.getJson = getJson;
@@ -335,7 +338,7 @@ ME.getJson = getJson;
 // and committed as validated cells+records pairs by the page (review round 5). Sources & Details calls it with no
 // argument and gets all seven, because it renders counts and wording only.
 ME.loadCells = async function (layers) {
-  for (const layer of (layers || LAYERS)) { try { state[layer] = await getJson('/cells/' + layer); } catch (e) { state[layer] = null; } }
+  for (const layer of (layers || LAYERS)) { try { state[layer] = await getJson('/cells/' + layer); } catch (e) { state[layer] = null; } ME.tried[layer] = true; }
   ME.loadedAt = new Date().toISOString();
 };
 
@@ -346,11 +349,15 @@ ME.loadCells = async function (layers) {
 // "no detections processed yet for today (UTC)" (worker.js collectFirms and fvRun). That is the expected daily state, so the card,
 // its tooltip, Find, the search notes, the summary report and the place row all give the same plain sentence. Every other down
 // note (a failed fetch, a processing failure, an empty file later in the day) keeps "collector reported down: <note>".
+// ME-015 fix D: a header-only file later in the day (the hub's note starts "empty response (header only") is a file we did receive,
+// so it says that, and that it is not a confirmed zero. The run's own note decides, never the visitor's clock.
 // `s` is anything that carries source_status and note: a counts envelope, or a /place section.
 ME.FIRMS_NOT_YET = /^no detections processed yet for today \(UTC\)/;
 ME.FIRMS_NOT_YET_COPY = 'Today’s detections aren’t available yet';   // no full stop: it is used inside longer sentences
 ME.firmsNotYet = s => !!(s && s.source_status === 'down' && ME.FIRMS_NOT_YET.test(s.note || ''));
-ME.downWhy = (layer, s) => layer === 'firms' && ME.firmsNotYet(s) ? ME.FIRMS_NOT_YET_COPY : 'collector reported down: ' + ((s && s.note) || '');
+ME.FIRMS_EMPTY = /^empty response \(header only/;
+ME.FIRMS_EMPTY_COPY = 'the latest file from NASA FIRMS listed no detections; this is not a confirmed zero';
+ME.downWhy = (layer, s) => layer === 'firms' && ME.firmsNotYet(s) ? ME.FIRMS_NOT_YET_COPY : layer === 'firms' && ME.FIRMS_EMPTY.test((s && s.note) || '') ? ME.FIRMS_EMPTY_COPY : 'collector reported down: ' + ((s && s.note) || '');
 // Ships (hub >= 0.6.19): the hub keeps the last eligible sample when the latest attempt failed or ran past its window, and records
 // that attempt beside it (last_attempt). One sentence says so, for every surface. The sample's own time is never the attempt's:
 // elapsed and window come from the attempt, the "sample that ended" time from the retained sample. '' when there is none to report.
@@ -366,7 +373,7 @@ ME.shipsAttempt = function (s) {
 ME.shipsSampleTime = s => { const t = (s && (s.window_end || s.retrieved_at)) || '', la = s && s.last_attempt, cross = la && typeof la.run === 'string' && la.run.slice(0, 10) !== String(t).slice(0, 10); return hhmm(t) + (cross ? ', ' + ME.dayMonth(t) : ''); };
 ME.freshness = function (layer) {
   const snap = state[layer];
-  if (!snap) return { grade: 'unknown', why: 'no snapshot from the hub' };
+  if (!snap) return ME.tried[layer] ? { grade: 'unknown', why: 'no snapshot from the hub' } : { grade: 'unknown', pending: true, why: 'still loading from the hub' };
   const ageS = (Date.now() - Date.parse(snap.retrieved_at)) / 1000;
   if (snap.source_status === 'down') return { grade: 'unknown', why: ME.downWhy(layer, snap) };
   // No readable retrieval time, no freshness claim (freshness-wording-rc round 2): an age that cannot be computed is never "within its limit".
@@ -408,7 +415,14 @@ ME.degradedWhy = function (layer, snap) {
     const shown = secs(el, lim);
     if (Number.isFinite(el) && parseFloat(shown) > lim) return `the sample ran ${shown} against a ${secs(w)} window, over our ${secs(lim)} limit (1.25 × the window)${tail}`;
     return `the sample exceeded our ${secs(lim)} limit (1.25 × the ${secs(w)} window)${reportedTenths && Number.isFinite(el) ? `; its reported duration, ${secs(el)}, is rounded to 0.1 s` : ''}${tail}`; };
-  const flowWhy = (f, w) => `messages flowed for ${pct(f)} of the ${secs(w)} sample (inferred from arrival gaps), below our 90% standard — our sampling standard, not a statement about the source or the sea`;
+  // ME-015 fix C: the shortfall has two measured parts, time connected and gaps between messages. State what was reported; a gap figure
+  // that is missing is said to be missing, never shown as zero, and no cause is given for a short connection. Each figure stands on its
+  // own: with neither, the sentence says so and does not claim where the fraction came from (GPT preview review, 23 Dec).
+  const c = snap && (snap.socket_connected_s ?? snap.socket_up_s), g = snap && snap.message_gap_s;
+  const hasC = Number.isFinite(c), hasG = Number.isFinite(g);
+  const flowParts = w => !hasC && !hasG ? 'time connected and message gaps not reported; '
+    : `${hasC ? `connected for ${secs(c)} of the ${secs(w)} sample` : 'time connected not reported'}; ${!hasG ? 'time lost to message gaps not reported' : g > 0 ? `message gaps over 10 s added up to ${secs(g)}` : 'no message gaps over 10 s'}; `;
+  const flowWhy = (f, w) => `${flowParts(w)}messages flowed for ${pct(f)} of the ${secs(w)} sample, below our 90% standard — our sampling standard, not a statement about the source or the sea`;
   if (r && r.code === 'sample_overlong') return overlongWhy(r.elapsed_s, r.window_s);
   if (r && r.code === 'sample_flow_below_standard') return flowWhy(r.fraction || 0, r.window_s);
   if (layer === 'ships' && snap) {                     // the Mac collector's envelope carries the facts but no reason code
@@ -451,7 +465,7 @@ ME.freshTip = function (layer, f) {
   const v = ME.valueFor(layer); return `Our copy was retrieved ${ago(s.retrieved_at)}.` + (v ? ' ' + v : '');
 };
 ME.stateWord = (f, layer) => f.grade === 'adequate' ? [layer === 'plastic' ? 'loaded' : ME.DATED_INDICES.includes(layer) ? 'fresh copy' : 'current', 'ok']   // plastic: the badge is about our retrieval, and beside 2011–2024 samples 'current' would read as current observations (GPT review, 4 Nov)
-   : f.grade === 'partial' ? (layer === 'forest' ? [f.sweeping ? 'sweeping' : 'partial', 'warn'] : ['degraded', 'warn']) : ['unknown', 'bad'];   // forest is partial by design (REGISTER): say what it is, not 'degraded'
+   : f.grade === 'partial' ? (layer === 'forest' ? [f.sweeping ? 'sweeping' : 'partial', 'warn'] : ['degraded', 'warn']) : f.pending ? ['loading', ''] : ['unknown', 'bad'];   // forest is partial by design (REGISTER): say what it is, not 'degraded'
 
 // ---------- readings: one object per layer that both pages render from (value, unit, observed, source, freshness, coverage, comparison)
 ME.readings = function () {

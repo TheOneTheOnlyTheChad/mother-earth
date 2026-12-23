@@ -1,0 +1,10 @@
+FAIL  A: 404 → unknown, "no snapshot from the hub"
+FAIL  B: 404 → the same reason near the globe
+FAIL  A: 500 → unknown, "no snapshot from the hub"
+FAIL  B: 500 → the same reason near the globe
+FAIL  A: net → unknown, "no snapshot from the hub"
+FAIL  B: net → the same reason near the globe
+FAIL  A: a later failed refresh → unknown, never back to loading
+FAIL  B 1280 buoys: no snapshot: its own reason near the globe
+FAIL  B 390 buoys: no snapshot: its own reason near the globe
+185 passed, 9 failed

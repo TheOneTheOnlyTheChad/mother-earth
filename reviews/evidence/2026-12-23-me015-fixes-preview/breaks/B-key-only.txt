@@ -1,0 +1,39 @@
+FAIL  A+B 390: near the globe says still loading
+FAIL  B 390 valid empty: its own reason near the globe
+FAIL  B 390 valid empty: exactly one place, one line
+FAIL  B 390 valid empty: in view, no overlap, no overflow
+FAIL  B 390 fires before the first pass: its own reason near the globe
+FAIL  B 390 fires before the first pass: exactly one place, one line
+FAIL  B 390 fires before the first pass: in view, no overlap, no overflow
+FAIL  B 390 fires empty file later in the day: its own reason near the globe
+FAIL  B 390 fires empty file later in the day: exactly one place, one line
+FAIL  B 390 fires empty file later in the day: in view, no overlap, no overflow
+FAIL  B 390 fires failed fetch: its own reason near the globe
+FAIL  B 390 fires failed fetch: exactly one place, one line
+FAIL  B 390 fires failed fetch: in view, no overlap, no overflow
+FAIL  B 390 fires stale copy: its own reason near the globe
+FAIL  B 390 fires stale copy: exactly one place, one line
+FAIL  B 390 fires stale copy: in view, no overlap, no overflow
+FAIL  B 390 ships nothing kept: its own reason near the globe
+FAIL  B 390 ships nothing kept: exactly one place, one line
+FAIL  B 390 ships nothing kept: in view, no overlap, no overflow
+FAIL  B 390 ships sample over 3 h: its own reason near the globe
+FAIL  B 390 ships sample over 3 h: exactly one place, one line
+FAIL  B 390 ships sample over 3 h: in view, no overlap, no overflow
+FAIL  B 390 ships drawn, fires empty: its own reason near the globe
+FAIL  B 390 ships drawn, fires empty: exactly one place, one line
+FAIL  B 390 ships drawn, fires empty: in view, no overlap, no overflow
+FAIL  B 390 forest not swept: its own reason near the globe
+FAIL  B 390 forest not swept: exactly one place, one line
+FAIL  B 390 forest not swept: in view, no overlap, no overflow
+FAIL  B 390 buoys: no snapshot: its own reason near the globe
+FAIL  B 390 buoys: no snapshot: exactly one place, one line
+FAIL  B 390 buoys: no snapshot: in view, no overlap, no overflow
+FAIL  B 390 microplastic withheld: its own reason near the globe
+FAIL  B 390 microplastic withheld: exactly one place, one line
+FAIL  B 390 microplastic withheld: in view, no overlap, no overflow
+FAIL  B 720: six layers, six lines, no overlap or sideways overflow
+FAIL  B 390: six layers, six lines, no overlap or sideways overflow
+FAIL  B 360: six layers, six lines, no overlap or sideways overflow
+FAIL  B 320: six layers, six lines, no overlap or sideways overflow
+156 passed, 38 failed

@@ -1,0 +1,100 @@
+FAIL  A 1280: fires held → badge "loading", not a fault colour
+FAIL  A 1280: ships queued behind fires → "loading"
+FAIL  A 1280: no "no snapshot" while pending
+FAIL  A+B 1280: near the globe says still loading
+FAIL  A 390: fires held → badge "loading", not a fault colour
+FAIL  A 390: ships queued behind fires → "loading"
+FAIL  A 390: no "no snapshot" while pending
+FAIL  A+B 390: near the globe says still loading
+FAIL  A: counts answered but records still held → still "loading"
+FAIL  B: 404 → the same reason near the globe
+FAIL  B: 500 → the same reason near the globe
+FAIL  B: net → the same reason near the globe
+FAIL  A: a later failed refresh → unknown, never back to loading
+FAIL  A+B: an optional layer loads → card and globe both say loading
+FAIL  B 1280 valid empty: its own reason near the globe
+FAIL  B 1280 valid empty: exactly one place, one line
+FAIL  B 1280 valid empty: in view, no overlap, no overflow
+FAIL  B 1280 fires before the first pass: its own reason near the globe
+FAIL  B 1280 fires before the first pass: exactly one place, one line
+FAIL  B 1280 fires before the first pass: in view, no overlap, no overflow
+FAIL  B 1280 fires empty file later in the day: its own reason near the globe
+FAIL  B 1280 fires empty file later in the day: exactly one place, one line
+FAIL  B 1280 fires empty file later in the day: in view, no overlap, no overflow
+FAIL  B 1280 fires failed fetch: its own reason near the globe
+FAIL  B 1280 fires failed fetch: exactly one place, one line
+FAIL  B 1280 fires failed fetch: in view, no overlap, no overflow
+FAIL  B 1280 fires stale copy: its own reason near the globe
+FAIL  B 1280 fires stale copy: exactly one place, one line
+FAIL  B 1280 fires stale copy: in view, no overlap, no overflow
+FAIL  B 1280 ships nothing kept: its own reason near the globe
+FAIL  B 1280 ships nothing kept: exactly one place, one line
+FAIL  B 1280 ships nothing kept: in view, no overlap, no overflow
+FAIL  B 1280 ships sample over 3 h: its own reason near the globe
+FAIL  B 1280 ships sample over 3 h: exactly one place, one line
+FAIL  B 1280 ships sample over 3 h: in view, no overlap, no overflow
+FAIL  B 1280 ships drawn, fires empty: its own reason near the globe
+FAIL  B 1280 ships drawn, fires empty: exactly one place, one line
+FAIL  B 1280 ships drawn, fires empty: in view, no overlap, no overflow
+FAIL  B 1280 forest not swept: its own reason near the globe
+FAIL  B 1280 forest not swept: exactly one place, one line
+FAIL  B 1280 forest not swept: in view, no overlap, no overflow
+FAIL  B 1280 buoys: no snapshot: its own reason near the globe
+FAIL  B 1280 buoys: no snapshot: exactly one place, one line
+FAIL  B 1280 buoys: no snapshot: in view, no overlap, no overflow
+FAIL  B 1280 microplastic withheld: its own reason near the globe
+FAIL  B 1280 microplastic withheld: exactly one place, one line
+FAIL  B 1280 microplastic withheld: in view, no overlap, no overflow
+FAIL  B 390 valid empty: its own reason near the globe
+FAIL  B 390 valid empty: exactly one place, one line
+FAIL  B 390 valid empty: in view, no overlap, no overflow
+FAIL  B 390 fires before the first pass: its own reason near the globe
+FAIL  B 390 fires before the first pass: exactly one place, one line
+FAIL  B 390 fires before the first pass: in view, no overlap, no overflow
+FAIL  B 390 fires empty file later in the day: its own reason near the globe
+FAIL  B 390 fires empty file later in the day: exactly one place, one line
+FAIL  B 390 fires empty file later in the day: in view, no overlap, no overflow
+FAIL  B 390 fires failed fetch: its own reason near the globe
+FAIL  B 390 fires failed fetch: exactly one place, one line
+FAIL  B 390 fires failed fetch: in view, no overlap, no overflow
+FAIL  B 390 fires stale copy: its own reason near the globe
+FAIL  B 390 fires stale copy: exactly one place, one line
+FAIL  B 390 fires stale copy: in view, no overlap, no overflow
+FAIL  B 390 ships nothing kept: its own reason near the globe
+FAIL  B 390 ships nothing kept: exactly one place, one line
+FAIL  B 390 ships nothing kept: in view, no overlap, no overflow
+FAIL  B 390 ships sample over 3 h: its own reason near the globe
+FAIL  B 390 ships sample over 3 h: exactly one place, one line
+FAIL  B 390 ships sample over 3 h: in view, no overlap, no overflow
+FAIL  B 390 ships drawn, fires empty: its own reason near the globe
+FAIL  B 390 ships drawn, fires empty: exactly one place, one line
+FAIL  B 390 ships drawn, fires empty: in view, no overlap, no overflow
+FAIL  B 390 forest not swept: its own reason near the globe
+FAIL  B 390 forest not swept: exactly one place, one line
+FAIL  B 390 forest not swept: in view, no overlap, no overflow
+FAIL  B 390 buoys: no snapshot: its own reason near the globe
+FAIL  B 390 buoys: no snapshot: exactly one place, one line
+FAIL  B 390 buoys: no snapshot: in view, no overlap, no overflow
+FAIL  B 390 microplastic withheld: its own reason near the globe
+FAIL  B 390 microplastic withheld: exactly one place, one line
+FAIL  B 390 microplastic withheld: in view, no overlap, no overflow
+FAIL  B 1440: six layers, six lines, no overlap or sideways overflow
+FAIL  B 900: six layers, six lines, no overlap or sideways overflow
+FAIL  B 768: six layers, six lines, no overlap or sideways overflow
+FAIL  B 721: six layers, six lines, no overlap or sideways overflow
+FAIL  B 720: six layers, six lines, no overlap or sideways overflow
+FAIL  B 390: six layers, six lines, no overlap or sideways overflow
+FAIL  B 360: six layers, six lines, no overlap or sideways overflow
+FAIL  B 320: six layers, six lines, no overlap or sideways overflow
+FAIL  C connection loss only (22 Dec 10:07 sample): reason
+FAIL  C gaps only: reason
+FAIL  C both: reason
+FAIL  C gap figure missing: reason
+FAIL  C cloud reason code: reason
+FAIL  D header-only note: card
+FAIL  D header-only note: tooltip
+FAIL  D header-only note: near
+FAIL  D header-only note: report
+FAIL  D header-only note: place
+FAIL  D failed fetch: near
+FAIL  D early-day note: near

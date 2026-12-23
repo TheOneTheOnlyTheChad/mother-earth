@@ -1,0 +1,44 @@
+{
+ "normal": {
+  "manifest_ok": true,
+  "checked": 214,
+  "ok": 214,
+  "bad": []
+ },
+ "tamper app.js": {
+  "manifest_ok": true,
+  "checked": 214,
+  "ok": 213,
+  "bad": [
+   "app.js"
+  ]
+ },
+ "tamper index.html": {
+  "manifest_ok": true,
+  "checked": 214,
+  "ok": 213,
+  "bad": [
+   "index.html"
+  ]
+ },
+ "tamper sources.html": {
+  "manifest_ok": true,
+  "checked": 214,
+  "ok": 213,
+  "bad": [
+   "sources.html"
+  ]
+ },
+ "tamper reviews/evidence/2026-12-23-me015-fixes-rc-manifest.json": {
+  "manifest_ok": false,
+  "checked": 214,
+  "ok": 214,
+  "bad": []
+ },
+ "after_restore": {
+  "manifest_ok": true,
+  "checked": 214,
+  "ok": 214,
+  "bad": []
+ }
+}

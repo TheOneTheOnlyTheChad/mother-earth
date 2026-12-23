@@ -1,0 +1,13 @@
+me015-fixes-ui exit=0 | 203 passed, 0 failed
+fire-status-ui exit=0 | fire-status-ui: 279 passed, 0 failed 0 FAIL lines
+fires-wording-ui exit=0 | fires-wording-ui: 35 passed, 0 failed 0 FAIL lines
+freshness-wording-ui exit=0 | freshness-wording-ui: 156 passed, 0 failed 0 FAIL lines
+quakes-ships-status-ui exit=1 | quakes-ships-status-ui: 123 passed, 1 failed 1 FAIL lines
+ships-retain-ui exit=0 | ships-retain-ui: 42 passed, 0 failed 0 FAIL lines
+legend-active-ui exit=0 | legend-active-ui: 548 passed, 0 failed 0 FAIL lines
+key-drawn-ui exit=0 | key-drawn-ui: 70 passed, 0 failed 0 FAIL lines
+optional-layers-status-ui exit=0 | optional-layers-status-ui: 230 passed, 0 failed 0 FAIL lines
+osmc-reliability-ui exit=1 | osmc-reliability-ui: 40 passed, 1 failed 1 FAIL lines
+place-ui exit=1 |  2 FAIL lines
+bare-earth-ui exit=0 | bare-earth-ui: 190 passed, 0 failed 0 FAIL lines
+status-notes-ui exit=0 | status-notes-ui: 17 passed, 0 failed 0 FAIL lines

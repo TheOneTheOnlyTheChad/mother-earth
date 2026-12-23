@@ -85,10 +85,12 @@
         <details class="pd" id="ps-plastic" hidden><summary>Dated samples · <span id="ps-plastic-yrs">2011–2024</span></summary><div>Each marker is one sample on its own date, at the place the tow started — not where plastic is now. A missing marker does not establish plastic-free water. Full explanation in the Key.</div></details>
         <div class="pl" id="ps-night" hidden></div>
         <div class="pl" id="ps-orb" hidden></div>
+        <div class="pl" id="ps-why" hidden></div>
       </div>
       <div class="legend" id="legend" role="region" aria-label="Map key">
       <div class="imgfull" id="img-full"></div>
       <div id="leg-line"><span class="lg" id="leg-usgs" hidden><span class="lsep" hidden> · </span><span class="lsym"><span class="dot" style="--c:var(--quake)"></span>earthquake</span><span class="lcnt" hidden>Earthquakes: cell outlines only<span class="lwh"> (records withheld)</span></span></span><span class="lg" id="leg-firms" hidden><span class="lsep" hidden> · </span><span class="lsym"><span class="dot" style="--c:var(--fire)"></span>fire detection (per pass)</span><span class="lcnt" hidden>Fire detections: cell outlines only<span class="lwh"> (records withheld)</span></span></span><span class="lg" id="leg-ships" hidden><span class="lsep" hidden> · </span><span class="lsym"><span class="dot" style="--c:var(--ship)"></span>vessel (last sample)</span><span class="lcnt" hidden>Ships: cell outlines only<span class="lwh"> (records withheld)</span></span></span><span class="lg" id="leg-drifters" hidden><span class="lsep" hidden> · </span><span class="lsym"><span id="leg-drifters-sw"></span>drifting buoy · coloured by water temperature (see card)</span><span class="lcnt" hidden>Drifting buoys: cell outlines only<span class="lwh"> (records withheld)</span></span></span><span class="lg" id="leg-plastic" hidden><span class="lsep" hidden> · </span><span class="lsym"><span class="dot" style="--c:var(--plastic)"></span>microplastic samples · 2011–2024 · tow-start locations · dated observations (hollow ring = source reports zero)</span></span><span class="lg" id="leg-forest" hidden><span class="lsep" hidden> · </span><span class="lsym"><span class="sw forest"></span>forest-disturbance alert pixels, last 7 days (tropics only; deeper green = more, log scale)</span></span><span class="lg" id="leg-soil" hidden><span class="lsep" hidden> · </span><span class="lsym">Organic-soil emissions (modelled, 2021–2024, whole 4° cells) — scale on its card</span></span><span class="lg" id="leg-aircraft" hidden><span class="lsep" hidden> · </span><span class="lsym">Aircraft counts per area — scale on its card</span></span><span class="lg" id="leg-airdots" hidden><span class="lsep" hidden> · </span><span class="lsym">Aircraft positions — plain dots — snapshot details on its card</span></span><span class="lg" id="leg-wind" hidden><span class="lsep" hidden> · </span><span class="lsym">Wind by height — scale on its card</span></span><span class="lg" id="leg-dustrgb" hidden><span class="lsep" hidden> · </span><span class="lsym">Dust RGB — false-colour imagery — explanation on its card</span></span><span id="leg-none">No layer data is drawn on the globe right now.</span></div>
+      <div class="cov nightleg" id="why-legend" hidden></div>
       <div class="cov nightleg" id="night-legend" hidden></div>
       <div class="cov nightleg" id="oh-legend" hidden></div>
       <div class="cov nightleg" id="gt-legend" hidden></div>
@@ -550,7 +552,7 @@
   <div id="layers-list"></div>
   <button type="button" class="lp-off" id="layers-off">Switch everything off</button>
 </div>
-<script src="app.js?v=202612241000"></script>
+<script src="app.js?v=202612230600"></script>
 <script src="soil.js?v=202611251600"></script>
 <script src="arts.js?v=202611291000"></script>
 <script src="sky.js?v=202611291000"></script>
@@ -707,9 +709,10 @@ const ringAround = (lat, lng, r = .35, n = 24) => Array.from({ length: n + 1 }, 
 //   microplastic cell carries no value, so it is not one either).
 const DATA_LAYERS = MAP_LAYERS.concat(OPTIONAL_LAYERS);
 const drawnGeom = Object.fromEntries(DATA_LAYERS.map(k => [k, { symbols: 0, cells: 0 }]));
+const outlineOnly = {};   // ME-015 fix B: cells outlined without a usable value (unknown coverage, or microplastic's faint outlines)
 let driftDrawnGrade = null;   // the buoy layer's freshness grade at its last draw (see the 30 s timer: a fallback that expires is redrawn without waiting for a data poll)
 function render() {
-  const polys = [], matFor = cellMaterials(), tally = Object.fromEntries(DATA_LAYERS.map(k => [k, { symbols: 0, cells: 0 }]));
+  const polys = [], matFor = cellMaterials(), tally = Object.fromEntries(DATA_LAYERS.map(k => [k, { symbols: 0, cells: 0 }])), outl = {};
   for (const layer of shownMapLayers()) {
     const snap = state[layer]; if (!snap || !on[layer]) continue;
     const fresh = ME.freshness(layer);
@@ -721,7 +724,7 @@ function render() {
       let grade = (cell.coverage && cell.coverage.grade) || 'unknown';
       if (fresh.grade === 'unknown') grade = 'unknown';
       // plastic: no shading, no value in the cell — a faint outline only, so the samples inside can be listed and opened
-      if (layer !== 'plastic' && grade !== 'unknown' && tally[layer]) tally[layer].cells++;
+      if (layer !== 'plastic' && grade !== 'unknown' && tally[layer]) tally[layer].cells++; else outl[layer] = (outl[layer] || 0) + 1;
       const fill = layer === 'plastic' ? 'rgba(0,0,0,0)' : layer === 'forest' && grade !== 'unknown' ? forestFill(cell.count) : FILL[grade];
       polys.push({ mat: matFor ? matFor(fill) : undefined, geom: cellGeom(id), layer, id, cell, grade, stroke: layer === 'plastic' ? 'rgba(206,222,236,.14)' : layer === 'forest' && grade !== 'unknown' ? 'rgba(111,211,122,.55)' : STROKE[grade], fill,
         label: `<div style="font:12px IBM Plex Mono,monospace"><b>${LABEL[layer]}</b> · cell ${id}<br>${cell.count} ${windowText(layer, snap)} · coverage: ${grade}<br><span style="color:#7f8da3">${esc(cell.coverage ? cell.coverage.evidence : '')}</span></div>` });
@@ -742,7 +745,8 @@ function render() {
   // rings are drawn from records too, so they obey the same identity check
   globe.ringsData(on.usgs && usable('usgs') && ME.freshness('usgs').grade !== 'unknown' ? points.usgs.filter(q => q.mag >= 5) : []);
   for (const k of DATA_LAYERS) drawnGeom[k] = globeOk ? tally[k] : { symbols: 0, cells: 0 };   // no globe, nothing drawn
-  paintLegend(); paintKey();
+  for (const k of DATA_LAYERS) outlineOnly[k] = globeOk ? outl[k] || 0 : 0;
+  paintLegend(); paintKey(); paintWhy();
 }
 
 // ---------- phone Key (mobile pass, 4 Nov 2026): the legend sits behind one button; state that must stay visible
@@ -782,6 +786,25 @@ function paintLegend() {
   for (const [k] of SHEET_DRAWN) { const e = $('leg-' + k); e.hidden = !d.includes(k); if (e.hidden) continue; e.querySelector('.lsep').hidden = first; first = false; }
   $('leg-none').hidden = d.length > 0;   // the sentence is true only when no layer at all is drawn: day/night, ocean heat, night lights and orbital count too
 }
+// ME-015 fix B: beside the globe, one line for each data layer that is switched on and shows no usable data, with the card's own reason.
+// Read from the same tally as the legend, so it cannot say "not drawn" about a layer that is. Off layers get no line; "records withheld"
+// with outlines drawn is already said by the legend entry. On phones the line is on the globe, outside the closed Key.
+const ZERO_OF = { usgs: 'the count is 0: no M2.5+ earthquakes in the last 24 h', firms: 'the count is 0 so far today (UTC)', ships: 'the count is 0: no vessels heard in the last sample', forest: 'no cells to draw', drifters: 'the count is 0: no buoy fixes in the last 24 h', plastic: 'the count is 0: no samples' };
+function whyNotDrawn(k) {
+  const s = state[k], f = ME.freshness(k);
+  if (f.pending || (optLoading[k] && !s)) return 'still loading from the hub';
+  if (k === 'ships' && f.attempt && !usable('ships')) return f.attempt;            // the card's words: the kept sample's records cannot be used either
+  if (k === 'drifters' && driftFallback(s, f) && !usable(k)) return driftFallback(s, f);
+  if (f.grade === 'unknown') return f.why;
+  if (ME.total(s) === 0) return ZERO_OF[k];                                         // a valid zero is a reading, not a fault
+  return k !== 'forest' && !usable(k) ? `records withheld: ${unusableWhy(k)}` : 'nothing to draw in the latest data';
+}
+const missingLines = () => !globeOk ? [] : DATA_LAYERS.filter(k => on[k] && !drawnGeom[k].symbols && !drawnGeom[k].cells).map(k => [LABEL[k], outlineOnly[k] ? 'outlines only' : 'not drawn', whyNotDrawn(k).replace(/\.$/, '')]);
+function paintWhy() {
+  const L = missingLines(), html = L.map(([n, w, y]) => `<div><b>${esc(n)}</b> ${w}: ${esc(y)}.</div>`).join('');
+  for (const id of ['why-legend', 'ps-why']) { const e = $(id); if (e.innerHTML !== html) e.innerHTML = html; e.hidden = !L.length; }
+}
+ME.missingState = () => missingLines().map(x => x.join(' | '));   // read-only test aid
 ME.redraw = () => render();   // soil (soil-release-rc): soil.js redraws through the one render path
 ME.legendState = () => { const vis = n => [...n.childNodes].map(c => c.nodeType === 3 ? c.textContent : c.nodeType === 1 && !c.hidden ? vis(c) : '').join('');   // the text a reader sees: hidden parts left out at any depth
   return { line: vis($('leg-line')).replace(/\s+/g, ' ').trim(), geom: JSON.parse(JSON.stringify(drawnGeom)), empty: !$('leg-none').hidden }; };   // read-only test aid
@@ -1636,6 +1659,8 @@ function pairNote(layer) {
   const why = unusableWhy(layer), show = !!why && why !== 'not read yet' && why !== 'off' && !noCount;
   e.hidden = !show; if (show) e.innerHTML = `<b>Records withheld:</b> ${esc(why)}`; else e.textContent = '';   // a hidden line keeps no stale sentence
 }
+// the words each card is served with ("loading…"), put back while that layer's first load has not finished
+const CARD0 = Object.fromEntries(ME.LAYERS.map(k => [k, Object.fromEntries(['o-', 'm-', 'c-'].map(p => $(p + k)).filter(Boolean).map(e => [e.id, e.innerHTML]))]));
 function cards() {
   const R = ME.readings();
   setState('usgs', R.usgs.fresh); cardCount.usgs = R.usgs.value; $('v-usgs').textContent = cardCount.usgs === null ? '–' : cardCount.usgs.toLocaleString();
@@ -1674,7 +1699,9 @@ function cards() {
   $('c-seaice').innerHTML = R.seaice.north === null ? 'comparison: unknown' : `Arctic <b>${esc(R.seaice.pctN)}</b> · Antarctic <b>${esc(R.seaice.pctS)}</b> — baseline NSIDC's 1981–2010 climatology; the subtraction is ours`;
   driftCard();
   plasticCard();
+  for (const k in CARD0) if (R[k].fresh.pending) for (const id in CARD0[k]) $(id).innerHTML = CARD0[k][id];   // ME-015 fix A: first load not finished, so the card keeps its own loading text
   RECORD_LAYERS.concat(OPTIONAL_LAYERS).forEach(pairNote);
+  paintWhy();   // reasons change with time as well as with data
   reviewResults();   // freshness can lapse purely through time passing, so open results are re-judged here too
 }
 
@@ -1729,6 +1756,9 @@ const toPoints = {
 // are not replaced until the records that belong with them are in hand and validated. Until then the previous validated
 // pair stays on screen — consistent, and labelled with its own run — instead of new totals beside old records.
 async function refreshPair(layer) {
+  try { await loadPair(layer); } finally { ME.tried[layer] = true; }   // ME-015 fix A: counts AND records have both been tried
+}
+async function loadPair(layer) {
   let cells = null, snap = null, snapErr = null;
   try { cells = await ME.getJson('/cells/' + layer); } catch (e) { cells = null; }
   try { snap = await ME.getJson('/snapshot/' + layer); } catch (e) { snapErr = e; }
