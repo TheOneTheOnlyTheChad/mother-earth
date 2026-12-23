@@ -1,0 +1,41 @@
+main fire-status-ui exit=0 0 FAIL | fire-status-ui: 279 passed, 0 failed
+main fires-wording-ui exit=0 0 FAIL | fires-wording-ui: 35 passed, 0 failed
+main freshness-wording-ui exit=0 0 FAIL | freshness-wording-ui: 156 passed, 0 failed
+main quakes-ships-status-ui exit=1 1 FAIL | quakes-ships-status-ui: 123 passed, 1 failed
+main ships-retain-ui exit=1 1 FAIL |     at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+main legend-active-ui exit=0 0 FAIL | legend-active-ui: 548 passed, 0 failed
+main key-drawn-ui exit=1 0 FAIL | Node.js v22.24.0
+main optional-layers-status-ui exit=0 0 FAIL | optional-layers-status-ui: 230 passed, 0 failed
+main osmc-reliability-ui exit=1 1 FAIL | }
+main place-ui exit=1 2 FAIL | }
+main bare-earth-ui exit=0 0 FAIL | bare-earth-ui: 190 passed, 0 failed
+main status-notes-ui exit=1 0 FAIL | Node.js v22.24.0
+preview fire-status-ui exit=0 0 FAIL | fire-status-ui: 279 passed, 0 failed
+preview fires-wording-ui exit=1 1 FAIL | fires-wording-ui: 34 passed, 1 failed
+preview freshness-wording-ui exit=0 0 FAIL | freshness-wording-ui: 156 passed, 0 failed
+preview quakes-ships-status-ui exit=1 1 FAIL | quakes-ships-status-ui: 123 passed, 1 failed
+preview ships-retain-ui exit=0 0 FAIL | ships-retain-ui: 42 passed, 0 failed
+preview legend-active-ui exit=0 0 FAIL | legend-active-ui: 548 passed, 0 failed
+preview key-drawn-ui exit=1 0 FAIL | Node.js v22.24.0
+preview optional-layers-status-ui exit=0 0 FAIL | optional-layers-status-ui: 230 passed, 0 failed
+preview osmc-reliability-ui exit=1 1 FAIL | osmc-reliability-ui: 40 passed, 1 failed
+preview place-ui exit=1 2 FAIL | }
+preview bare-earth-ui exit=0 0 FAIL | bare-earth-ui: 190 passed, 0 failed
+preview status-notes-ui exit=1 0 FAIL | Node.js v22.24.0
+done
+main ships-retain-ui exit=0 0 FAIL | ships-retain-ui: 42 passed, 0 failed
+main key-drawn-ui exit=1 0 FAIL | Node.js v22.24.0
+main osmc-reliability-ui exit=1 1 FAIL | osmc-reliability-ui: 40 passed, 1 failed
+main place-ui exit=1 2 FAIL | }
+main status-notes-ui exit=1 0 FAIL | Node.js v22.24.0
+preview fires-wording-ui exit=0 0 FAIL | fires-wording-ui: 35 passed, 0 failed
+preview key-drawn-ui exit=1 0 FAIL | Node.js v22.24.0
+preview osmc-reliability-ui exit=1 1 FAIL | osmc-reliability-ui: 40 passed, 1 failed
+preview place-ui exit=1 2 FAIL | }
+preview status-notes-ui exit=1 0 FAIL | Node.js v22.24.0
+done
+main key-drawn-ui exit=0 0 FAIL | key-drawn-ui: 70 passed, 0 failed
+main status-notes-ui exit=0 0 FAIL | status-notes-ui: 17 passed, 0 failed
+preview key-drawn-ui exit=0 0 FAIL | key-drawn-ui: 70 passed, 0 failed
+preview status-notes-ui exit=0 0 FAIL | status-notes-ui: 17 passed, 0 failed
+done

@@ -1,0 +1,7 @@
+FAIL  B 1280 ships drawn, fires empty: its own reason near the globe
+FAIL  B 1280 ships drawn, fires empty: exactly one place, one line
+FAIL  B 1280 ships drawn, fires empty: in view, no overlap, no overflow
+FAIL  B 390 ships drawn, fires empty: its own reason near the globe
+FAIL  B 390 ships drawn, fires empty: exactly one place, one line
+FAIL  B 390 ships drawn, fires empty: in view, no overlap, no overflow
+188 passed, 6 failed

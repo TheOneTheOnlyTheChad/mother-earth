@@ -1,0 +1,10 @@
+FAIL  A 1280: fires held → badge "loading", not a fault colour
+FAIL  A 1280: ships queued behind fires → "loading"
+FAIL  A 1280: no "no snapshot" while pending
+FAIL  A+B 1280: near the globe says still loading
+FAIL  A 390: fires held → badge "loading", not a fault colour
+FAIL  A 390: ships queued behind fires → "loading"
+FAIL  A 390: no "no snapshot" while pending
+FAIL  A+B 390: near the globe says still loading
+FAIL  A: counts answered but records still held → still "loading"
+185 passed, 9 failed

@@ -1,0 +1,4834 @@
+{
+ "when": "2026-12-23T04:04:55.693Z",
+ "tree": "this",
+ "break": null,
+ "pass": 194,
+ "fail": 0,
+ "failed": [],
+ "rows": [
+  {
+   "name": "A first load held",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:01 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "loading",
+     "bad": false,
+     "title": "still loading from the hub",
+     "value": "–",
+     "obs": "loading…",
+     "meta": "NASA FIRMS · VIIRS NOAA-20"
+    },
+    "ships": {
+     "badge": "loading",
+     "bad": false,
+     "title": "still loading from the hub",
+     "value": "–",
+     "obs": "loading…",
+     "meta": "aisstream.io"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.0 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 0,
+   "lines": [],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · none on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "A fires on while held",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:01 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "loading",
+     "bad": false,
+     "title": "still loading from the hub",
+     "value": "–",
+     "obs": "loading…",
+     "meta": "NASA FIRMS · VIIRS NOAA-20"
+    },
+    "ships": {
+     "badge": "loading",
+     "bad": false,
+     "title": "still loading from the hub",
+     "value": "–",
+     "obs": "loading…",
+     "meta": "aisstream.io"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.0 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Fire detections not drawn: still loading from the hub."
+   ],
+   "box": [
+    665,
+    662,
+    973,
+    695
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "A after the answer",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 63 s ago",
+     "value": "1",
+     "obs": "feed generated 04:01 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 63 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 63 s ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 63 s ago"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 63 s ago",
+     "value": "1",
+     "obs": "sample ended 04:01 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 63 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 63 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 63 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 63 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.0 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 63 s ago"
+    }
+   },
+   "near": 0,
+   "lines": [],
+   "clash": [],
+   "overflow": false,
+   "legend": "fire detection (per pass)",
+   "key": "Key · 1 layer",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "A first load held",
+   "width": 390,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:01 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "loading",
+     "bad": false,
+     "title": "still loading from the hub",
+     "value": "–",
+     "obs": "loading…",
+     "meta": "NASA FIRMS · VIIRS NOAA-20"
+    },
+    "ships": {
+     "badge": "loading",
+     "bad": false,
+     "title": "still loading from the hub",
+     "value": "–",
+     "obs": "loading…",
+     "meta": "aisstream.io"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.0 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 0,
+   "lines": [],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · none on",
+   "pageOverflow": false,
+   "vh": 844,
+   "errs": []
+  },
+  {
+   "name": "A fires on while held",
+   "width": 390,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:01 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "loading",
+     "bad": false,
+     "title": "still loading from the hub",
+     "value": "–",
+     "obs": "loading…",
+     "meta": "NASA FIRMS · VIIRS NOAA-20"
+    },
+    "ships": {
+     "badge": "loading",
+     "bad": false,
+     "title": "still loading from the hub",
+     "value": "–",
+     "obs": "loading…",
+     "meta": "aisstream.io"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.0 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Fire detections not drawn: still loading from the hub."
+   ],
+   "box": [
+    16,
+    423,
+    374,
+    446
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 844,
+   "errs": []
+  },
+  {
+   "name": "A after the answer",
+   "width": 390,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 63 s ago",
+     "value": "1",
+     "obs": "feed generated 04:01 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 63 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 63 s ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 63 s ago"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 63 s ago",
+     "value": "1",
+     "obs": "sample ended 04:01 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 63 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 63 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 63 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 63 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.0 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 63 s ago"
+    }
+   },
+   "near": 0,
+   "lines": [],
+   "clash": [],
+   "overflow": false,
+   "legend": "fire detection (per pass)",
+   "key": "Key · 1 layer",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 844,
+   "errs": []
+  },
+  {
+   "name": "A counts in, records held",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:01 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "loading",
+     "bad": false,
+     "title": "still loading from the hub",
+     "value": "–",
+     "obs": "loading…",
+     "meta": "NASA FIRMS · VIIRS NOAA-20"
+    },
+    "ships": {
+     "badge": "loading",
+     "bad": false,
+     "title": "still loading from the hub",
+     "value": "–",
+     "obs": "loading…",
+     "meta": "aisstream.io"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.0 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 0,
+   "lines": [],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · none on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "A first load fails (404)",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:01 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "no snapshot from the hub",
+     "value": "–",
+     "obs": "no snapshot yet",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · · retrieved unknown · no snapshot from the hub"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:01 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.0 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Fire detections not drawn: no snapshot from the hub."
+   ],
+   "box": [
+    665,
+    662,
+    973,
+    695
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "A first load fails (500)",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:01 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "no snapshot from the hub",
+     "value": "–",
+     "obs": "no snapshot yet",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · · retrieved unknown · no snapshot from the hub"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:01 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.0 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Fire detections not drawn: no snapshot from the hub."
+   ],
+   "box": [
+    665,
+    662,
+    973,
+    695
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "A first load fails (net)",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:01 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "no snapshot from the hub",
+     "value": "–",
+     "obs": "no snapshot yet",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · · retrieved unknown · no snapshot from the hub"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:01 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.0 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Fire detections not drawn: no snapshot from the hub."
+   ],
+   "box": [
+    665,
+    662,
+    973,
+    695
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "A records fail, counts fine",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:01 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:01 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.0 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 0,
+   "lines": [],
+   "clash": [],
+   "overflow": false,
+   "legend": "Fire detections: cell outlines only (records withheld)",
+   "key": "Key · 1 layer",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "A later failure: before",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:01 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:01 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.0 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 0,
+   "lines": [],
+   "clash": [],
+   "overflow": false,
+   "legend": "fire detection (per pass)",
+   "key": "Key · 1 layer",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "A later failure: after",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 64 s ago",
+     "value": "1",
+     "obs": "feed generated 04:01 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 64 s ago"
+    },
+    "firms": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "no snapshot from the hub",
+     "value": "–",
+     "obs": "no snapshot yet",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · · retrieved unknown · no snapshot from the hub"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 64 s ago",
+     "value": "1",
+     "obs": "sample ended 04:01 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 64 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 64 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 64 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 64 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.0 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 64 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Fire detections not drawn: no snapshot from the hub."
+   ],
+   "box": [
+    665,
+    662,
+    973,
+    695
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "A buoys on, held",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 62 s ago",
+     "value": "1",
+     "obs": "feed generated 04:02 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 62 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 62 s ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 62 s ago"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 62 s ago",
+     "value": "1",
+     "obs": "sample ended 04:02 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 62 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 62 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 62 s ago"
+    },
+    "drifters": {
+     "badge": "loading",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "loading the latest fixes from the hub…",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 62 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 62 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Drifting buoys not drawn: still loading from the hub."
+   ],
+   "box": [
+    665,
+    662,
+    973,
+    695
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "A buoys off again",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 63 s ago",
+     "value": "1",
+     "obs": "feed generated 04:02 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 63 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 63 s ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 63 s ago"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 63 s ago",
+     "value": "1",
+     "obs": "sample ended 04:02 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 63 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 63 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 63 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 63 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 63 s ago"
+    }
+   },
+   "near": 0,
+   "lines": [],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · none on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "B 1280 drawn (control)",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:02 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:02 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 0,
+   "lines": [],
+   "clash": [],
+   "overflow": false,
+   "legend": "fire detection (per pass)",
+   "key": "Key · 1 layer",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "B 1280 valid empty",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "0",
+     "obs": "feed generated 04:02 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:02 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Earthquakes not drawn: the count is 0: no M2.5+ earthquakes in the last 24 h."
+   ],
+   "box": [
+    665,
+    662,
+    973,
+    695
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "B 1280 fires before the first pass",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:02 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "Today’s detections aren’t available yet.",
+     "value": "–",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago · Today’s detections aren’t available yet."
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:02 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Fire detections not drawn: Today’s detections aren’t available yet."
+   ],
+   "box": [
+    665,
+    662,
+    973,
+    695
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "B 1280 fires empty file later in the day",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:02 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "the latest file from NASA FIRMS listed no detections; this is not a confirmed zero",
+     "value": "–",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago · the latest file from NASA FIRMS listed no detections; this is not a confirmed zero"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:02 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Fire detections not drawn: the latest file from NASA FIRMS listed no detections; this is not a confirmed zero."
+   ],
+   "box": [
+    665,
+    646,
+    973,
+    695
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "B 1280 fires failed fetch",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:02 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "collector reported down: TypeError: fetch failed",
+     "value": "–",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago · collector reported down: TypeError: fetch failed"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:02 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Fire detections not drawn: collector reported down: TypeError: fetch failed."
+   ],
+   "box": [
+    665,
+    662,
+    973,
+    695
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "B 1280 fires stale copy",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:02 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "last snapshot is over 40 min old (50 min ago)",
+     "value": "–",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 50 min ago · last snapshot is over 40 min old (50 min ago)"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:02 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Fire detections outlines only: last snapshot is over 40 min old (50 min ago)."
+   ],
+   "box": [
+    665,
+    662,
+    973,
+    695
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "B 1280 ships nothing kept",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:02 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago"
+    },
+    "ships": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "collector reported down: connect timeout (15 s)",
+     "value": "–",
+     "obs": "no sample from the latest run",
+     "meta": "aisstream.io · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps · current positions unknown — collector reported down: connect timeout (15 s)"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Ships not drawn: collector reported down: connect timeout (15 s)."
+   ],
+   "box": [
+    665,
+    662,
+    973,
+    695
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "B 1280 ships sample over 3 h",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:02 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago"
+    },
+    "ships": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "last sample is over 3 h old (3.4 h ago); current positions unknown",
+     "value": "1",
+     "obs": "sample ended 00:39 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 3.4 h ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps · current positions unknown — last sample is over 3 h old; current positions unknown"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Ships outlines only: last sample is over 3 h old (3.4 h ago); current positions unknown."
+   ],
+   "box": [
+    665,
+    662,
+    973,
+    695
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "B 1280 ships attempt failed, sample kept",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:02 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago"
+    },
+    "ships": {
+     "badge": "degraded",
+     "bad": false,
+     "title": "Latest attempt, scheduled for 03:55 UTC, failed. The sample in use ended 03:23 UTC",
+     "value": "1",
+     "obs": "sample ended 03:23 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 40 min ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps · Latest attempt, scheduled for 03:55 UTC, failed. Showing ships from the 03:23 UTC sample."
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 0,
+   "lines": [],
+   "clash": [],
+   "overflow": false,
+   "legend": "vessel (last sample)",
+   "key": "Key · 1 layer",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "B 1280 records withheld (two runs)",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:02 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 7 min ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 7 min ago"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:02 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 0,
+   "lines": [],
+   "clash": [],
+   "overflow": false,
+   "legend": "Fire detections: cell outlines only (records withheld)",
+   "key": "Key · 1 layer",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "B 1280 ships drawn, fires empty",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:02 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "the latest file from NASA FIRMS listed no detections; this is not a confirmed zero",
+     "value": "–",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago · the latest file from NASA FIRMS listed no detections; this is not a confirmed zero"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:02 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Fire detections not drawn: the latest file from NASA FIRMS listed no detections; this is not a confirmed zero."
+   ],
+   "box": [
+    665,
+    646,
+    973,
+    695
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "vessel (last sample)",
+   "key": "Key · 1 layer",
+   "layers": "Layers · 2 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "B 1280 forest not swept",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:02 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:02 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "no cell has answered yet — the sweep has not started",
+     "value": "–",
+     "obs": "0 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved",
+     "meta": "Global Nature Watch · integrated alerts · last run 61 s ago · no cell has answered yet — the sweep has not started"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Forest disturbance not drawn: no cell has answered yet — the sweep has not started."
+   ],
+   "box": [
+    665,
+    662,
+    973,
+    695
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "B 1280 buoys: no snapshot",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:02 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:02 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "no snapshot from the hub",
+     "value": "–",
+     "obs": "no snapshot from the hub",
+     "meta": "NOAA OSMC · GTS · retrieved unknown · no snapshot from the hub"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Drifting buoys not drawn: no snapshot from the hub."
+   ],
+   "box": [
+    665,
+    662,
+    973,
+    695
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "B 1280 microplastic withheld",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 62 s ago",
+     "value": "1",
+     "obs": "feed generated 04:02 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 62 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 62 s ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 62 s ago"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 62 s ago",
+     "value": "1",
+     "obs": "sample ended 04:02 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 62 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 62 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 62 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "loaded",
+     "bad": false,
+     "title": "the hub's copy is fresh — says nothing about when the samples were taken; retrieved 7 min ago",
+     "value": "1",
+     "obs": "sampled 2011-01-01 to 2024-10-31, each on its own date",
+     "meta": "Oceaneye · published by NOAA NCEI · retrieved 7 min ago"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 62 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 62 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Microplastic samples outlines only: records withheld: records are from a different collector run (records 04:02 UTC, counts 03:56 UTC) — counts shown alone."
+   ],
+   "box": [
+    665,
+    629,
+    973,
+    695
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "B 390 drawn (control)",
+   "width": 390,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:02 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:02 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 0,
+   "lines": [],
+   "clash": [],
+   "overflow": false,
+   "legend": "fire detection (per pass)",
+   "key": "Key · 1 layer",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 844,
+   "errs": []
+  },
+  {
+   "name": "B 390 valid empty",
+   "width": 390,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "0",
+     "obs": "feed generated 04:02 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:02 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Earthquakes not drawn: the count is 0: no M2.5+ earthquakes in the last 24 h."
+   ],
+   "box": [
+    12,
+    409,
+    378,
+    446
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 844,
+   "errs": []
+  },
+  {
+   "name": "B 390 fires before the first pass",
+   "width": 390,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:02 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "Today’s detections aren’t available yet.",
+     "value": "–",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago · Today’s detections aren’t available yet."
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:02 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Fire detections not drawn: Today’s detections aren’t available yet."
+   ],
+   "box": [
+    12,
+    409,
+    378,
+    446
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 844,
+   "errs": []
+  },
+  {
+   "name": "B 390 fires empty file later in the day",
+   "width": 390,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:02 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "the latest file from NASA FIRMS listed no detections; this is not a confirmed zero",
+     "value": "–",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago · the latest file from NASA FIRMS listed no detections; this is not a confirmed zero"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:02 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Fire detections not drawn: the latest file from NASA FIRMS listed no detections; this is not a confirmed zero."
+   ],
+   "box": [
+    12,
+    394,
+    378,
+    446
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 844,
+   "errs": []
+  },
+  {
+   "name": "B 390 fires failed fetch",
+   "width": 390,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:02 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "collector reported down: TypeError: fetch failed",
+     "value": "–",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago · collector reported down: TypeError: fetch failed"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:02 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Fire detections not drawn: collector reported down: TypeError: fetch failed."
+   ],
+   "box": [
+    12,
+    409,
+    378,
+    446
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 844,
+   "errs": []
+  },
+  {
+   "name": "B 390 fires stale copy",
+   "width": 390,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:02 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "last snapshot is over 40 min old (50 min ago)",
+     "value": "–",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 50 min ago · last snapshot is over 40 min old (50 min ago)"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:02 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Fire detections outlines only: last snapshot is over 40 min old (50 min ago)."
+   ],
+   "box": [
+    12,
+    409,
+    378,
+    446
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 844,
+   "errs": []
+  },
+  {
+   "name": "B 390 ships nothing kept",
+   "width": 390,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:02 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago"
+    },
+    "ships": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "collector reported down: connect timeout (15 s)",
+     "value": "–",
+     "obs": "no sample from the latest run",
+     "meta": "aisstream.io · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps · current positions unknown — collector reported down: connect timeout (15 s)"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Ships not drawn: collector reported down: connect timeout (15 s)."
+   ],
+   "box": [
+    12,
+    409,
+    378,
+    446
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 844,
+   "errs": []
+  },
+  {
+   "name": "B 390 ships sample over 3 h",
+   "width": 390,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:02 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago"
+    },
+    "ships": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "last sample is over 3 h old (3.4 h ago); current positions unknown",
+     "value": "1",
+     "obs": "sample ended 00:39 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 3.4 h ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps · current positions unknown — last sample is over 3 h old; current positions unknown"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Ships outlines only: last sample is over 3 h old (3.4 h ago); current positions unknown."
+   ],
+   "box": [
+    12,
+    409,
+    378,
+    446
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 844,
+   "errs": []
+  },
+  {
+   "name": "B 390 ships attempt failed, sample kept",
+   "width": 390,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:02 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago"
+    },
+    "ships": {
+     "badge": "degraded",
+     "bad": false,
+     "title": "Latest attempt, scheduled for 03:55 UTC, failed. The sample in use ended 03:23 UTC",
+     "value": "1",
+     "obs": "sample ended 03:23 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 40 min ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps · Latest attempt, scheduled for 03:55 UTC, failed. Showing ships from the 03:23 UTC sample."
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 0,
+   "lines": [],
+   "clash": [],
+   "overflow": false,
+   "legend": "vessel (last sample)",
+   "key": "Key · 1 layer",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 844,
+   "errs": []
+  },
+  {
+   "name": "B 390 records withheld (two runs)",
+   "width": 390,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:02 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 7 min ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 7 min ago"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:02 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 0,
+   "lines": [],
+   "clash": [],
+   "overflow": false,
+   "legend": "Fire detections: cell outlines only (records withheld)",
+   "key": "Key · 1 layer",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 844,
+   "errs": []
+  },
+  {
+   "name": "B 390 ships drawn, fires empty",
+   "width": 390,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:03 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "the latest file from NASA FIRMS listed no detections; this is not a confirmed zero",
+     "value": "–",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago · the latest file from NASA FIRMS listed no detections; this is not a confirmed zero"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:03 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Fire detections not drawn: the latest file from NASA FIRMS listed no detections; this is not a confirmed zero."
+   ],
+   "box": [
+    12,
+    394,
+    378,
+    446
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "vessel (last sample)",
+   "key": "Key · 1 layer",
+   "layers": "Layers · 2 on",
+   "pageOverflow": false,
+   "vh": 844,
+   "errs": []
+  },
+  {
+   "name": "B 390 forest not swept",
+   "width": 390,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:03 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:03 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "no cell has answered yet — the sweep has not started",
+     "value": "–",
+     "obs": "0 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved",
+     "meta": "Global Nature Watch · integrated alerts · last run 61 s ago · no cell has answered yet — the sweep has not started"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Forest disturbance not drawn: no cell has answered yet — the sweep has not started."
+   ],
+   "box": [
+    12,
+    409,
+    378,
+    446
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 844,
+   "errs": []
+  },
+  {
+   "name": "B 390 buoys: no snapshot",
+   "width": 390,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:03 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:03 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "no snapshot from the hub",
+     "value": "–",
+     "obs": "no snapshot from the hub",
+     "meta": "NOAA OSMC · GTS · retrieved unknown · no snapshot from the hub"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Drifting buoys not drawn: no snapshot from the hub."
+   ],
+   "box": [
+    26,
+    423,
+    364,
+    446
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 844,
+   "errs": []
+  },
+  {
+   "name": "B 390 microplastic withheld",
+   "width": 390,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:03 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:03 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "loaded",
+     "bad": false,
+     "title": "the hub's copy is fresh — says nothing about when the samples were taken; retrieved 7 min ago",
+     "value": "1",
+     "obs": "sampled 2011-01-01 to 2024-10-31, each on its own date",
+     "meta": "Oceaneye · published by NOAA NCEI · retrieved 7 min ago"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Microplastic samples outlines only: records withheld: records are from a different collector run (records 04:03 UTC, counts 03:57 UTC) — counts shown alone."
+   ],
+   "box": [
+    12,
+    394,
+    378,
+    446
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 844,
+   "errs": []
+  },
+  {
+   "name": "B nothing on",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:03 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "the latest file from NASA FIRMS listed no detections; this is not a confirmed zero",
+     "value": "–",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago · the latest file from NASA FIRMS listed no detections; this is not a confirmed zero"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:03 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 0,
+   "lines": [],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · none on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "B six layers missing at 1440",
+   "width": 1440,
+   "c": {
+    "usgs": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "last snapshot is over 15 min old (2.0 h ago)",
+     "value": "–",
+     "obs": "feed generated 04:03 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 2.0 h ago · last snapshot is over 15 min old (2.0 h ago)"
+    },
+    "firms": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "the latest file from NASA FIRMS listed no detections; this is not a confirmed zero",
+     "value": "–",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 62 s ago · the latest file from NASA FIRMS listed no detections; this is not a confirmed zero"
+    },
+    "ships": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "collector reported down: connect timeout (15 s)",
+     "value": "–",
+     "obs": "no sample from the latest run",
+     "meta": "aisstream.io · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps · current positions unknown — collector reported down: connect timeout (15 s)"
+    },
+    "forest": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "no snapshot from the hub",
+     "value": "–",
+     "obs": "no sweep yet",
+     "meta": "Global Nature Watch · integrated alerts · last run unknown · no snapshot from the hub"
+    },
+    "drifters": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "no snapshot from the hub",
+     "value": "–",
+     "obs": "no snapshot from the hub",
+     "meta": "NOAA OSMC · GTS · retrieved unknown · no snapshot from the hub"
+    },
+    "plastic": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "the hub's copy is fresh — says nothing about when the samples were taken; no snapshot from the hub",
+     "value": "–",
+     "obs": "no snapshot from the hub",
+     "meta": "Oceaneye · published by NOAA NCEI · retrieved unknown · no snapshot from the hub"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 62 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 62 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Earthquakes outlines only: last snapshot is over 15 min old (2.0 h ago).",
+    "Fire detections not drawn: the latest file from NASA FIRMS listed no detections; this is not a confirmed zero.",
+    "Ships not drawn: collector reported down: connect timeout (15 s).",
+    "Forest disturbance not drawn: no snapshot from the hub.",
+    "Drifting buoys not drawn: no snapshot from the hub.",
+    "Microplastic samples not drawn: no snapshot from the hub."
+   ],
+   "box": [
+    825,
+    510,
+    1133,
+    725
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 6 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "B six layers missing at 900",
+   "width": 900,
+   "c": {
+    "usgs": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "last snapshot is over 15 min old (2.0 h ago)",
+     "value": "–",
+     "obs": "feed generated 04:03 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 2.0 h ago · last snapshot is over 15 min old (2.0 h ago)"
+    },
+    "firms": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "the latest file from NASA FIRMS listed no detections; this is not a confirmed zero",
+     "value": "–",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago · the latest file from NASA FIRMS listed no detections; this is not a confirmed zero"
+    },
+    "ships": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "collector reported down: connect timeout (15 s)",
+     "value": "–",
+     "obs": "no sample from the latest run",
+     "meta": "aisstream.io · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps · current positions unknown — collector reported down: connect timeout (15 s)"
+    },
+    "forest": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "no snapshot from the hub",
+     "value": "–",
+     "obs": "no sweep yet",
+     "meta": "Global Nature Watch · integrated alerts · last run unknown · no snapshot from the hub"
+    },
+    "drifters": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "no snapshot from the hub",
+     "value": "–",
+     "obs": "no snapshot from the hub",
+     "meta": "NOAA OSMC · GTS · retrieved unknown · no snapshot from the hub"
+    },
+    "plastic": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "the hub's copy is fresh — says nothing about when the samples were taken; no snapshot from the hub",
+     "value": "–",
+     "obs": "no snapshot from the hub",
+     "meta": "Oceaneye · published by NOAA NCEI · retrieved unknown · no snapshot from the hub"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Earthquakes outlines only: last snapshot is over 15 min old (2.0 h ago).",
+    "Fire detections not drawn: the latest file from NASA FIRMS listed no detections; this is not a confirmed zero.",
+    "Ships not drawn: collector reported down: connect timeout (15 s).",
+    "Forest disturbance not drawn: no snapshot from the hub.",
+    "Drifting buoys not drawn: no snapshot from the hub.",
+    "Microplastic samples not drawn: no snapshot from the hub."
+   ],
+   "box": [
+    23,
+    660,
+    321,
+    874
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 6 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "B six layers missing at 768",
+   "width": 768,
+   "c": {
+    "usgs": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "last snapshot is over 15 min old (2.0 h ago)",
+     "value": "–",
+     "obs": "feed generated 04:03 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 2.0 h ago · last snapshot is over 15 min old (2.0 h ago)"
+    },
+    "firms": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "the latest file from NASA FIRMS listed no detections; this is not a confirmed zero",
+     "value": "–",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 62 s ago · the latest file from NASA FIRMS listed no detections; this is not a confirmed zero"
+    },
+    "ships": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "collector reported down: connect timeout (15 s)",
+     "value": "–",
+     "obs": "no sample from the latest run",
+     "meta": "aisstream.io · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps · current positions unknown — collector reported down: connect timeout (15 s)"
+    },
+    "forest": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "no snapshot from the hub",
+     "value": "–",
+     "obs": "no sweep yet",
+     "meta": "Global Nature Watch · integrated alerts · last run unknown · no snapshot from the hub"
+    },
+    "drifters": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "no snapshot from the hub",
+     "value": "–",
+     "obs": "no snapshot from the hub",
+     "meta": "NOAA OSMC · GTS · retrieved unknown · no snapshot from the hub"
+    },
+    "plastic": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "the hub's copy is fresh — says nothing about when the samples were taken; no snapshot from the hub",
+     "value": "–",
+     "obs": "no snapshot from the hub",
+     "meta": "Oceaneye · published by NOAA NCEI · retrieved unknown · no snapshot from the hub"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 62 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 62 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Earthquakes outlines only: last snapshot is over 15 min old (2.0 h ago).",
+    "Fire detections not drawn: the latest file from NASA FIRMS listed no detections; this is not a confirmed zero.",
+    "Ships not drawn: collector reported down: connect timeout (15 s).",
+    "Forest disturbance not drawn: no snapshot from the hub.",
+    "Drifting buoys not drawn: no snapshot from the hub.",
+    "Microplastic samples not drawn: no snapshot from the hub."
+   ],
+   "box": [
+    23,
+    660,
+    321,
+    874
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 6 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "B six layers missing at 721",
+   "width": 721,
+   "c": {
+    "usgs": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "last snapshot is over 15 min old (2.0 h ago)",
+     "value": "–",
+     "obs": "feed generated 04:03 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 2.0 h ago · last snapshot is over 15 min old (2.0 h ago)"
+    },
+    "firms": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "the latest file from NASA FIRMS listed no detections; this is not a confirmed zero",
+     "value": "–",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago · the latest file from NASA FIRMS listed no detections; this is not a confirmed zero"
+    },
+    "ships": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "collector reported down: connect timeout (15 s)",
+     "value": "–",
+     "obs": "no sample from the latest run",
+     "meta": "aisstream.io · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps · current positions unknown — collector reported down: connect timeout (15 s)"
+    },
+    "forest": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "no snapshot from the hub",
+     "value": "–",
+     "obs": "no sweep yet",
+     "meta": "Global Nature Watch · integrated alerts · last run unknown · no snapshot from the hub"
+    },
+    "drifters": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "no snapshot from the hub",
+     "value": "–",
+     "obs": "no snapshot from the hub",
+     "meta": "NOAA OSMC · GTS · retrieved unknown · no snapshot from the hub"
+    },
+    "plastic": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "the hub's copy is fresh — says nothing about when the samples were taken; no snapshot from the hub",
+     "value": "–",
+     "obs": "no snapshot from the hub",
+     "meta": "Oceaneye · published by NOAA NCEI · retrieved unknown · no snapshot from the hub"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Earthquakes outlines only: last snapshot is over 15 min old (2.0 h ago).",
+    "Fire detections not drawn: the latest file from NASA FIRMS listed no detections; this is not a confirmed zero.",
+    "Ships not drawn: collector reported down: connect timeout (15 s).",
+    "Forest disturbance not drawn: no snapshot from the hub.",
+    "Drifting buoys not drawn: no snapshot from the hub.",
+    "Microplastic samples not drawn: no snapshot from the hub."
+   ],
+   "box": [
+    23,
+    660,
+    321,
+    874
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 6 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "B six layers missing at 720",
+   "width": 720,
+   "c": {
+    "usgs": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "last snapshot is over 15 min old (2.0 h ago)",
+     "value": "–",
+     "obs": "feed generated 04:03 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 2.0 h ago · last snapshot is over 15 min old (2.0 h ago)"
+    },
+    "firms": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "the latest file from NASA FIRMS listed no detections; this is not a confirmed zero",
+     "value": "–",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago · the latest file from NASA FIRMS listed no detections; this is not a confirmed zero"
+    },
+    "ships": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "collector reported down: connect timeout (15 s)",
+     "value": "–",
+     "obs": "no sample from the latest run",
+     "meta": "aisstream.io · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps · current positions unknown — collector reported down: connect timeout (15 s)"
+    },
+    "forest": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "no snapshot from the hub",
+     "value": "–",
+     "obs": "no sweep yet",
+     "meta": "Global Nature Watch · integrated alerts · last run unknown · no snapshot from the hub"
+    },
+    "drifters": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "no snapshot from the hub",
+     "value": "–",
+     "obs": "no snapshot from the hub",
+     "meta": "NOAA OSMC · GTS · retrieved unknown · no snapshot from the hub"
+    },
+    "plastic": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "the hub's copy is fresh — says nothing about when the samples were taken; no snapshot from the hub",
+     "value": "–",
+     "obs": "no snapshot from the hub",
+     "meta": "Oceaneye · published by NOAA NCEI · retrieved unknown · no snapshot from the hub"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Earthquakes outlines only: last snapshot is over 15 min old (2.0 h ago).",
+    "Fire detections not drawn: the latest file from NASA FIRMS listed no detections; this is not a confirmed zero.",
+    "Ships not drawn: collector reported down: connect timeout (15 s).",
+    "Forest disturbance not drawn: no snapshot from the hub.",
+    "Drifting buoys not drawn: no snapshot from the hub.",
+    "Microplastic samples not drawn: no snapshot from the hub."
+   ],
+   "box": [
+    12,
+    335,
+    708,
+    446
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 6 on",
+   "pageOverflow": false,
+   "vh": 844,
+   "errs": []
+  },
+  {
+   "name": "B six layers missing at 390",
+   "width": 390,
+   "c": {
+    "usgs": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "last snapshot is over 15 min old (2.0 h ago)",
+     "value": "–",
+     "obs": "feed generated 04:03 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 2.0 h ago · last snapshot is over 15 min old (2.0 h ago)"
+    },
+    "firms": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "the latest file from NASA FIRMS listed no detections; this is not a confirmed zero",
+     "value": "–",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago · the latest file from NASA FIRMS listed no detections; this is not a confirmed zero"
+    },
+    "ships": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "collector reported down: connect timeout (15 s)",
+     "value": "–",
+     "obs": "no sample from the latest run",
+     "meta": "aisstream.io · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps · current positions unknown — collector reported down: connect timeout (15 s)"
+    },
+    "forest": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "no snapshot from the hub",
+     "value": "–",
+     "obs": "no sweep yet",
+     "meta": "Global Nature Watch · integrated alerts · last run unknown · no snapshot from the hub"
+    },
+    "drifters": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "no snapshot from the hub",
+     "value": "–",
+     "obs": "no snapshot from the hub",
+     "meta": "NOAA OSMC · GTS · retrieved unknown · no snapshot from the hub"
+    },
+    "plastic": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "the hub's copy is fresh — says nothing about when the samples were taken; no snapshot from the hub",
+     "value": "–",
+     "obs": "no snapshot from the hub",
+     "meta": "Oceaneye · published by NOAA NCEI · retrieved unknown · no snapshot from the hub"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Earthquakes outlines only: last snapshot is over 15 min old (2.0 h ago).",
+    "Fire detections not drawn: the latest file from NASA FIRMS listed no detections; this is not a confirmed zero.",
+    "Ships not drawn: collector reported down: connect timeout (15 s).",
+    "Forest disturbance not drawn: no snapshot from the hub.",
+    "Drifting buoys not drawn: no snapshot from the hub.",
+    "Microplastic samples not drawn: no snapshot from the hub."
+   ],
+   "box": [
+    12,
+    276,
+    378,
+    446
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 6 on",
+   "pageOverflow": false,
+   "vh": 844,
+   "errs": []
+  },
+  {
+   "name": "B six layers missing at 360",
+   "width": 360,
+   "c": {
+    "usgs": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "last snapshot is over 15 min old (2.0 h ago)",
+     "value": "–",
+     "obs": "feed generated 04:03 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 2.0 h ago · last snapshot is over 15 min old (2.0 h ago)"
+    },
+    "firms": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "the latest file from NASA FIRMS listed no detections; this is not a confirmed zero",
+     "value": "–",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago · the latest file from NASA FIRMS listed no detections; this is not a confirmed zero"
+    },
+    "ships": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "collector reported down: connect timeout (15 s)",
+     "value": "–",
+     "obs": "no sample from the latest run",
+     "meta": "aisstream.io · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps · current positions unknown — collector reported down: connect timeout (15 s)"
+    },
+    "forest": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "no snapshot from the hub",
+     "value": "–",
+     "obs": "no sweep yet",
+     "meta": "Global Nature Watch · integrated alerts · last run unknown · no snapshot from the hub"
+    },
+    "drifters": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "no snapshot from the hub",
+     "value": "–",
+     "obs": "no snapshot from the hub",
+     "meta": "NOAA OSMC · GTS · retrieved unknown · no snapshot from the hub"
+    },
+    "plastic": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "the hub's copy is fresh — says nothing about when the samples were taken; no snapshot from the hub",
+     "value": "–",
+     "obs": "no snapshot from the hub",
+     "meta": "Oceaneye · published by NOAA NCEI · retrieved unknown · no snapshot from the hub"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Earthquakes outlines only: last snapshot is over 15 min old (2.0 h ago).",
+    "Fire detections not drawn: the latest file from NASA FIRMS listed no detections; this is not a confirmed zero.",
+    "Ships not drawn: collector reported down: connect timeout (15 s).",
+    "Forest disturbance not drawn: no snapshot from the hub.",
+    "Drifting buoys not drawn: no snapshot from the hub.",
+    "Microplastic samples not drawn: no snapshot from the hub."
+   ],
+   "box": [
+    12,
+    247,
+    348,
+    446
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 6 on",
+   "pageOverflow": false,
+   "vh": 844,
+   "errs": []
+  },
+  {
+   "name": "B six layers missing at 320",
+   "width": 320,
+   "c": {
+    "usgs": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "last snapshot is over 15 min old (2.0 h ago)",
+     "value": "–",
+     "obs": "feed generated 04:03 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 2.0 h ago · last snapshot is over 15 min old (2.0 h ago)"
+    },
+    "firms": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "the latest file from NASA FIRMS listed no detections; this is not a confirmed zero",
+     "value": "–",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago · the latest file from NASA FIRMS listed no detections; this is not a confirmed zero"
+    },
+    "ships": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "collector reported down: connect timeout (15 s)",
+     "value": "–",
+     "obs": "no sample from the latest run",
+     "meta": "aisstream.io · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps · current positions unknown — collector reported down: connect timeout (15 s)"
+    },
+    "forest": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "no snapshot from the hub",
+     "value": "–",
+     "obs": "no sweep yet",
+     "meta": "Global Nature Watch · integrated alerts · last run unknown · no snapshot from the hub"
+    },
+    "drifters": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "no snapshot from the hub",
+     "value": "–",
+     "obs": "no snapshot from the hub",
+     "meta": "NOAA OSMC · GTS · retrieved unknown · no snapshot from the hub"
+    },
+    "plastic": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "the hub's copy is fresh — says nothing about when the samples were taken; no snapshot from the hub",
+     "value": "–",
+     "obs": "no snapshot from the hub",
+     "meta": "Oceaneye · published by NOAA NCEI · retrieved unknown · no snapshot from the hub"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Earthquakes outlines only: last snapshot is over 15 min old (2.0 h ago).",
+    "Fire detections not drawn: the latest file from NASA FIRMS listed no detections; this is not a confirmed zero.",
+    "Ships not drawn: collector reported down: connect timeout (15 s).",
+    "Forest disturbance not drawn: no snapshot from the hub.",
+    "Drifting buoys not drawn: no snapshot from the hub.",
+    "Microplastic samples not drawn: no snapshot from the hub."
+   ],
+   "box": [
+    12,
+    247,
+    308,
+    446
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 6 on",
+   "pageOverflow": false,
+   "vh": 844,
+   "errs": []
+  },
+  {
+   "name": "C connection loss only (22 Dec 10:07 sample)",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:03 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago"
+    },
+    "ships": {
+     "badge": "degraded",
+     "bad": false,
+     "title": "connected for 51 s of the 60 s sample; no message gaps over 10 s; messages flowed for 85% of the 60 s sample, below our 90% standard — our sampling standard, not a statement about the source or the sea",
+     "value": "1",
+     "obs": "sample ended 04:03 UTC; 1 Class A + 0 Class B; socket connected 51 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 0,
+   "lines": [],
+   "clash": [],
+   "overflow": false,
+   "legend": "vessel (last sample)",
+   "key": "Key · 1 layer",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "C gaps only",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:03 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago"
+    },
+    "ships": {
+     "badge": "degraded",
+     "bad": false,
+     "title": "connected for 60 s of the 60 s sample; message gaps over 10 s added up to 14 s; messages flowed for 76.6% of the 60 s sample, below our 90% standard — our sampling standard, not a statement about the source or the sea",
+     "value": "1",
+     "obs": "sample ended 04:03 UTC; 1 Class A + 0 Class B; socket connected 60 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 0,
+   "lines": [],
+   "clash": [],
+   "overflow": false,
+   "legend": "vessel (last sample)",
+   "key": "Key · 1 layer",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "C both",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:03 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago"
+    },
+    "ships": {
+     "badge": "degraded",
+     "bad": false,
+     "title": "connected for 51 s of the 60 s sample; message gaps over 10 s added up to 12 s; messages flowed for 65% of the 60 s sample, below our 90% standard — our sampling standard, not a statement about the source or the sea",
+     "value": "1",
+     "obs": "sample ended 04:03 UTC; 1 Class A + 0 Class B; socket connected 51 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 0,
+   "lines": [],
+   "clash": [],
+   "overflow": false,
+   "legend": "vessel (last sample)",
+   "key": "Key · 1 layer",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "C gap figure missing",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:03 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago"
+    },
+    "ships": {
+     "badge": "degraded",
+     "bad": false,
+     "title": "connected for 51 s of the 60 s sample; time lost to message gaps not reported; messages flowed for 85% of the 60 s sample, below our 90% standard — our sampling standard, not a statement about the source or the sea",
+     "value": "1",
+     "obs": "sample ended 04:03 UTC; 1 Class A + 0 Class B; socket connected 51 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 0,
+   "lines": [],
+   "clash": [],
+   "overflow": false,
+   "legend": "vessel (last sample)",
+   "key": "Key · 1 layer",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "C older record, neither figure",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:03 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago"
+    },
+    "ships": {
+     "badge": "degraded",
+     "bad": false,
+     "title": "messages flowed for 85% of the 60 s sample (inferred from arrival gaps), below our 90% standard — our sampling standard, not a statement about the source or the sea",
+     "value": "1",
+     "obs": "sample ended 04:03 UTC; 1 Class A + 0 Class B; socket connected – s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 0,
+   "lines": [],
+   "clash": [],
+   "overflow": false,
+   "legend": "vessel (last sample)",
+   "key": "Key · 1 layer",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "C cloud reason code",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:03 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago"
+    },
+    "ships": {
+     "badge": "degraded",
+     "bad": false,
+     "title": "connected for 50.2 s of the 60 s sample; no message gaps over 10 s; messages flowed for 83.6% of the 60 s sample, below our 90% standard — our sampling standard, not a statement about the source or the sea",
+     "value": "1",
+     "obs": "sample ended 04:03 UTC; 1 Class A + 0 Class B; socket connected 50 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · this sample was taken by the cloud hub because no home sample arrived in the last 40 min — in our tests the cloud connection hears fewer vessels than the home collector (1,873 vs 3,408 on 3 Nov), so a lower count here is not fewer ships"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 0,
+   "lines": [],
+   "clash": [],
+   "overflow": false,
+   "legend": "vessel (last sample)",
+   "key": "Key · 1 layer",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "C overlong sample",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:03 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "2",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago"
+    },
+    "ships": {
+     "badge": "degraded",
+     "bad": false,
+     "title": "the sample ran 80 s against a 60 s window, over our 75 s limit (1.25 × the window), so it is not counted as a full sample — our sampling standard, not a statement about the source or the sea",
+     "value": "1",
+     "obs": "sample ended 04:03 UTC; 1 Class A + 0 Class B; socket connected 51 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 0,
+   "lines": [],
+   "clash": [],
+   "overflow": false,
+   "legend": "vessel (last sample)",
+   "key": "Key · 1 layer",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "D header-only note",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:03 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "the latest file from NASA FIRMS listed no detections; this is not a confirmed zero",
+     "value": "–",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago · the latest file from NASA FIRMS listed no detections; this is not a confirmed zero"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:03 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Fire detections not drawn: the latest file from NASA FIRMS listed no detections; this is not a confirmed zero."
+   ],
+   "box": [
+    665,
+    646,
+    973,
+    695
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "D failed fetch",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:03 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "collector reported down: TypeError: fetch failed",
+     "value": "–",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago · collector reported down: TypeError: fetch failed"
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:03 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Fire detections not drawn: collector reported down: TypeError: fetch failed."
+   ],
+   "box": [
+    665,
+    662,
+    973,
+    695
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  },
+  {
+   "name": "D early-day note",
+   "width": 1280,
+   "c": {
+    "usgs": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "feed generated 04:03 UTC, 40 s old at retrieval",
+     "meta": "USGS · retrieved 61 s ago"
+    },
+    "firms": {
+     "badge": "unknown",
+     "bad": true,
+     "title": "Today’s detections aren’t available yet.",
+     "value": "–",
+     "obs": "VIIRS NOAA-20, world; passes since 00:00 UTC that NRT has processed (~2–3 h behind)",
+     "meta": "NASA FIRMS · VIIRS NOAA-20 · world · retrieved 61 s ago · Today’s detections aren’t available yet."
+    },
+    "ships": {
+     "badge": "current",
+     "bad": false,
+     "title": "retrieved 61 s ago",
+     "value": "1",
+     "obs": "sample ended 04:03 UTC; 1 Class A + 0 Class B; socket connected 59 s of 60 s",
+     "meta": "aisstream.io · retrieved 61 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps"
+    },
+    "forest": {
+     "badge": "partial",
+     "bad": false,
+     "title": "coverage partial by design: 559 of 559 cells answered; oldest query 3.0 h ago; last run 61 s ago",
+     "value": "12",
+     "obs": "559 of 559 tropical land cells answered, each with its own first-detection date and query time; dataset versions none resolved; version not resolved for 1 cell",
+     "meta": "Global Nature Watch · integrated alerts · 0 highest-confidence across the 1 of 1 cells with a complete count · last run 61 s ago"
+    },
+    "drifters": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the latest fixes",
+     "meta": "NOAA OSMC · GTS"
+    },
+    "plastic": {
+     "badge": "off",
+     "bad": false,
+     "title": "",
+     "value": "–",
+     "obs": "off — switch on to load the samples",
+     "meta": "Oceaneye · published by NOAA NCEI"
+    },
+    "swpc": {
+     "badge": "fresh copy",
+     "bad": false,
+     "title": "Our copy was retrieved 61 s ago. This value is for the interval 00:00–03:00 UTC on 23 December 2026.",
+     "value": "2.00",
+     "obs": "interval 00:00–03:00 UTC, began 4.1 h ago; 3-hourly product, timestamped at the interval start",
+     "meta": "NOAA SWPC · retrieved 61 s ago"
+    }
+   },
+   "near": 1,
+   "lines": [
+    "Fire detections not drawn: Today’s detections aren’t available yet."
+   ],
+   "box": [
+    665,
+    662,
+    973,
+    695
+   ],
+   "clash": [],
+   "overflow": false,
+   "legend": "No layer data is drawn on the globe right now.",
+   "key": "Key · 0 layers",
+   "layers": "Layers · 1 on",
+   "pageOverflow": false,
+   "vh": 900,
+   "errs": []
+  }
+ ]
+}
