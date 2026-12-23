@@ -1,0 +1,5 @@
+imerg_proof (synthetic): 23 passed, 0 failed
+imerg_proof (synthetic) [BREAK=missing-as-zero]: 19 passed, 4 failed
+imerg_proof (synthetic) [BREAK=transpose]: 15 passed, 8 failed
+imerg_proof (synthetic) [BREAK=flat-area]: 21 passed, 2 failed
+imerg_proof (synthetic) [BREAK=cutoff-loose]: 21 passed, 2 failed

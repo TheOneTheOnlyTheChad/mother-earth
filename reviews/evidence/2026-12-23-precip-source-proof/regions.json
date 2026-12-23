@@ -1,0 +1,122 @@
+{
+ "Southern Africa and Mozambique Channel": {
+  "0.1": {
+   "max": 83.22,
+   "area_pct_at_or_above_0.1": 9.1,
+   "area_pct_at_or_above_1": 4.0,
+   "mean": 0.2225
+  },
+  "0.5": {
+   "max": 45.43,
+   "area_pct_at_or_above_0.1": 13.3,
+   "area_pct_at_or_above_1": 4.2,
+   "mean": 0.2225
+  },
+  "1": {
+   "max": 32.78,
+   "area_pct_at_or_above_0.1": 17.1,
+   "area_pct_at_or_above_1": 4.7,
+   "mean": 0.2225
+  }
+ },
+ "Florida": {
+  "0.1": {
+   "max": 19.61,
+   "area_pct_at_or_above_0.1": 11.6,
+   "area_pct_at_or_above_1": 3.1,
+   "mean": 0.1089
+  },
+  "0.5": {
+   "max": 7.16,
+   "area_pct_at_or_above_0.1": 19.3,
+   "area_pct_at_or_above_1": 2.4,
+   "mean": 0.1089
+  },
+  "1": {
+   "max": 3.5,
+   "area_pct_at_or_above_0.1": 28.7,
+   "area_pct_at_or_above_1": 1.7,
+   "mean": 0.1089
+  }
+ },
+ "Open Pacific": {
+  "0.1": {
+   "max": 41.82,
+   "area_pct_at_or_above_0.1": 8.7,
+   "area_pct_at_or_above_1": 2.8,
+   "mean": 0.1369
+  },
+  "0.5": {
+   "max": 14.7,
+   "area_pct_at_or_above_0.1": 11.6,
+   "area_pct_at_or_above_1": 3.1,
+   "mean": 0.1369
+  },
+  "1": {
+   "max": 9.57,
+   "area_pct_at_or_above_0.1": 14.6,
+   "area_pct_at_or_above_1": 3.4,
+   "mean": 0.1369
+  }
+ },
+ "Across the dateline": {
+  "0.1": {
+   "max": 39.59,
+   "area_pct_at_or_above_0.1": 15.5,
+   "area_pct_at_or_above_1": 6.1,
+   "mean": 0.2403
+  },
+  "0.5": {
+   "max": 15.88,
+   "area_pct_at_or_above_0.1": 22.3,
+   "area_pct_at_or_above_1": 6.5,
+   "mean": 0.2403
+  },
+  "1": {
+   "max": 9.39,
+   "area_pct_at_or_above_0.1": 27.1,
+   "area_pct_at_or_above_1": 7.5,
+   "mean": 0.2403
+  }
+ },
+ "High north, Greenland to Siberia": {
+  "0.1": {
+   "max": 10.35,
+   "area_pct_at_or_above_0.1": 7.0,
+   "area_pct_at_or_above_1": 1.7,
+   "mean": 0.0604
+  },
+  "0.5": {
+   "max": 6.16,
+   "area_pct_at_or_above_0.1": 7.7,
+   "area_pct_at_or_above_1": 1.6,
+   "mean": 0.0604
+  },
+  "1": {
+   "max": 3.3,
+   "area_pct_at_or_above_0.1": 8.6,
+   "area_pct_at_or_above_1": 1.6,
+   "mean": 0.0604
+  }
+ },
+ "High south, East Antarctica": {
+  "0.1": {
+   "max": 5.91,
+   "area_pct_at_or_above_0.1": 6.5,
+   "area_pct_at_or_above_1": 2.7,
+   "mean": 0.0651
+  },
+  "0.5": {
+   "max": 3.24,
+   "area_pct_at_or_above_0.1": 7.0,
+   "area_pct_at_or_above_1": 2.7,
+   "mean": 0.0651
+  },
+  "1": {
+   "max": 2.57,
+   "area_pct_at_or_above_0.1": 7.6,
+   "area_pct_at_or_above_1": 2.6,
+   "mean": 0.0651
+  }
+ }
+}

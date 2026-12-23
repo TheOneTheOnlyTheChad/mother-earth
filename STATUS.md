@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 23 Dec 2026
 
+## 23 Dec, 12:33 SAST (clock reading): **ME-002 precipitation source proof complete on `precip-source-assessment`** (assessment only; not merged); HOLD for GPT review
+- One real IMERG Early V07C file (21 Dec 23:30 to 24:00 UTC; 6,879,366 B, `003149e2…9735`) retrieved through Chad's own login, kept privately on the Mac and recovered from there with the same hash. All 6,480,000 cells match a second decoder; 49 match NASA's own server. Real-file checks 16/0, synthetic 23/0, every break fails as required.
+- Open decision (P3/P5): 0.5° cells at 777,600 B decoded, recommended, or 1° at 194,400 B within the spec's 250,000 target. 1° smears scattered showers. Unattended access, phones and drawing cost are untested.
+- Served comparison on a clean export: equal, 214 paths; in-force manifest `100717bc…6842` and verifier `976b17d1…9845` unchanged. Same master 98,665 B, `fdabc318…f003`, awaiting GPT's sync. Packet `docs/concepts/PRECIPITATION-SOURCE-ASSESSMENT.md`. No UI, collector, merge or deployment. **HOLD.**
+
 ## 23 Dec, 11:34 SAST (clock reading): **Carried-test repair pass merged and closed out** (tests and records only); HOLD, precipitation next on Chad's go
 - **Chad (23 Dec, verbatim):** "Approve: merge tests-and-records candidate 0b0ae3982a13800e2b41be2405b5ed77a17679bc from carried-test-repair into main."
 - Merge `6ee907d9` (tree = approved tree) after GPT's PASS. His review, evidence and master v67 (97,442 B, `dad1d81f…60ee`) filed unchanged at `8d3d35af`; the same master reconciled to 97,882 B, `6105af3d…0134`, awaiting his sync. 214 served paths and pins unchanged. Branch retired after containment; **10 heads**.

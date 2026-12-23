@@ -70,6 +70,8 @@ def report(d):
     p, v = d['p'], d['valid']; x = p[v]; lat = d['lat']
     band = lambda a, b: (lat >= a) & (lat < b)
     out = {k: d[k] for k in ('name', 'bytes', 'sha256', 'header', 'grid_header', 'inventory')}
+    fh = str(d['header'].get('FileHeader', '')); m = re.search(r'ProductVersion=([^;]+);', fh); inner = m[1].strip() if m else None
+    out['version'] = {'file_name': NAME.match(d['name'])[5], 'header_ProductVersion': inner, 'agree': inner is not None and 'V' + inner == NAME.match(d['name'])[5]}   # reported, not refused: see the packet
     out['interval_utc'] = [d['start'].isoformat(), d['end'].isoformat()]; out['interval_note'] = d['tinfo']; out['decode_seconds'] = round(d['decode_s'], 3)
     out['cells'] = {'total': int(p.size), 'missing': int((~v).sum()), 'zero': int((x == 0).sum()), 'positive': int((x > 0).sum()),
                     'positive_below_0.03': int(((x > 0) & (x < .03)).sum()), 'min_positive': float(x[x > 0].min()) if (x > 0).any() else None, 'max': float(x.max()) if x.size else None}
@@ -87,5 +89,5 @@ def report(d):
 if __name__ == '__main__':
     a = argparse.ArgumentParser(); a.add_argument('file'); a.add_argument('--out'); a = a.parse_args()
     try: R = json.dumps(report(read(a.file)), indent=1, default=str)
-    except Refused as e: print('REFUSED:', e); sys.exit(2)
+    except (Refused, OSError) as e: print('REFUSED:', e); sys.exit(2)                    # OSError: h5py on a truncated or damaged file
     open(a.out, 'w').write(R + '\n') if a.out else print(R)
