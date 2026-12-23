@@ -7,14 +7,14 @@ Rev 2 (compact), 10 Dec 2026 · Claude. This file no longer accumulates thread b
 
 ## Summary at hand-over (22 Dec 2026, after the R6 thread close-out)
 - **HOLD: no next task is selected.** Chad chooses from `docs/BACKLOG.md` after the new threads are oriented.
-- **Last page release:** the bounded ME-013 UX tidy, 22 Dec (merge `5f84b953`). No served file has changed since.
-- **Pins in force:** the **214-path** manifest `reviews/evidence/2026-12-21-ux-tidy-rc-manifest.json` (`f2ab5275…6cc5`) with verifier `reviews/evidence/2026-12-21-ux-tidy-rc-live-verify.js` (`72865535…eba7`). Rollback baseline: the Animals pins `3b851644…4c68` / `5da628ca…7f2d`.
+- **Last page release:** ME-015 fixes A–D, 23 Dec (merge `233523aa`), live 214/214. GPT's post-release review is pending.
+- **Pins in force:** the **214-path** manifest `reviews/evidence/2026-12-23-me015-fixes-rc-manifest.json` (`100717bc…6842`) with verifier `reviews/evidence/2026-12-23-me015-fixes-rc-live-verify.js` (`976b17d1…9845`). Rollback baseline: the UX tidy pins `f2ab5275…6cc5` / `72865535…eba7`.
 - **R6 (ME-004 XRS recheck):** passed for two GOES-18 files at retrieval, merged and closed (`reviews/2026-12-22-xrs-r6-closeout.md`). NOAA's announced re-release is unverified.
 - **Blocked or paused:** C1 public (the source check before any RC freeze stays required; GOES-19 last checked 3 Dec); Sun B / IS☉IS (ME-003).
 - **Unified Workspace: retired 22 Dec** (superseded for current needs; not delivered in full). `reviews/2026-12-22-unified-workspace-retirement.md`.
-- **Single backlog:** `docs/BACKLOG.md`, GPT's master, 78,083 B (`d4fb7728…a649`). Atlantic Sargassum (ME-047) and Mars HCl (ME-048) are new and unselected.
+- **Single backlog:** `docs/BACKLOG.md`, GPT's master, 80,584 B (`87f17583…bec9`). Atlantic Sargassum (ME-047) and Mars HCl (ME-048) are new and unselected.
 - **Carried:** Animals suite 133/1 (historical A22; not green); all device and browser checks untested, not passed (ME-014); the live-evidence limits in the handover §3.
-- **ME-015 health/freshness assessment: complete and filed 23 Dec.** ME-015 stays open; fixes A–D are proposed and unselected. `reviews/2026-12-23-me015-assessment-closeout.md`.
+- **ME-015 health/freshness assessment: complete and filed 23 Dec.** ME-015 stays open; fixes A–D were released 23 Dec (`docs/concepts/ME-015-FIXES-RC.md` §9). `reviews/2026-12-23-me015-assessment-closeout.md`.
 - **Hub 0.6.26**, unchanged. **10 remote heads** including main, after the Unified Workspace retirement.
 - **Raise only, don't act:** the organic-soil check around 25 Dec; ATAP only after 15 Jan 2027, drafted to Chad first.
 

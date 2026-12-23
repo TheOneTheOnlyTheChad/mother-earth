@@ -1,0 +1,77 @@
+{
+ "what": "Bounded live smoke by Claude, built-in browser on the Mac: the released page in a frame, live hub, 23 Dec 2026 about 09:20 SAST. Transcribed from the tool output.",
+ "app_js": "app.js?v=202612230600",
+ "page_errors": 0,
+ "sideways_overflow": false,
+ "first_load_ms": {
+  "1280": [
+   [
+    362,
+    "usgs, firms, ships, swpc: loading"
+   ],
+   [
+    1792,
+    "swpc fresh copy"
+   ],
+   [
+    2735,
+    "usgs current"
+   ],
+   [
+    3363,
+    "firms current"
+   ],
+   [
+    3969,
+    "ships current"
+   ]
+  ],
+  "390": [
+   [
+    103,
+    "all loading"
+   ],
+   [
+    1249,
+    "swpc fresh copy"
+   ],
+   [
+    1775,
+    "usgs current"
+   ],
+   [
+    2305,
+    "firms current"
+   ],
+   [
+    2847,
+    "ships current"
+   ]
+  ]
+ },
+ "visible_no_snapshot_text": {
+  "note": "The first probe read the whole document, including the page's own script, and flagged the phrase throughout. A second probe read visible text only.",
+  "samples": 48,
+  "visible_hits": 0,
+  "scripts_containing_phrase": 1
+ },
+ "three_layers_on_both_widths": {
+  "legend": "earthquake · fire detection (per pass) · vessel (last sample)",
+  "counts": {
+   "earthquakes": 30,
+   "fires": 5812,
+   "ships": 2999
+  },
+  "missing_lines": 0
+ },
+ "simulated_in_the_frame_only": {
+  "change": "the fires state in memory set to the recorded header-only note, then restored",
+  "line": "Fire detections not drawn: the latest file from NASA FIRMS listed no detections; this is not a confirmed zero.",
+  "shown_in": {
+   "1280": "why-legend",
+   "390": "ps-why"
+  },
+  "after_restore": "no line, fires drawn"
+ },
+ "afterwards": "all three layers switched off, Layers · none on, frames removed"
+}

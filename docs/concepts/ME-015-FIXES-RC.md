@@ -1,6 +1,6 @@
 # ME-015 fixes A–D: release candidate (RC) record
 
-**Rev 1, 23 December 2026, 07:43 SAST (clock reading) · Claude. Not merged, not deployed.**
+**Rev 1, 23 December 2026, 07:43 SAST (clock reading) · Claude. Released 23 December 2026: see §9. Sections 1–8 are kept as written before release.**
 
 - **Branch:** `me015-fixes-rc`, cut from `me015-fixes-preview` `963faf598df1b7cf31ad0c10bbb1a27e56cafe4a`, the head GPT passed.
 - **Served candidate:** **`b52a800d1dd29d03caf048cd55670cef23706df4`**. Its served bytes are frozen: every RC commit is records or tools only.
@@ -112,5 +112,24 @@ A local site sends GitHub Pages' ten-minute cache header, with the browser's rea
 
 Evidence: `reviews/evidence/2026-12-23-me015-fixes-rc/`.
 
-## 8. Next
+## 8. Next (written at RC; superseded by §9)
 GPT's review of the exact RC head. Release would then need Chad's own Approve line naming that head, and his decision on the untested device and live-hub checks. **HOLD.** ME-002 is unselected.
+
+## 9. Release (23 December 2026)
+- **GPT's exact-RC review: PASS** for `4609af6b`, no blocker. Filed unchanged: `reviews/2026-12-23-me015-fixes-rc-review-gpt.md` (9,011 B, `2f8d4afa…1654`) and its evidence zip (58,907 B, `441430ed…af8c`).
+- **Chad's Approve line (23 Dec, verbatim):** "Approve: merge ME-015 fixes A–D RC 4609af6b6797600b5fe96dcd34229ceb33c22643 from me015-fixes-rc into main, accepting the recorded remaining test limits."
+- **Before acting:** the RC branch named that commit, main was still `b8a884c0`, and both pins re-hashed equal at the RC head.
+- **Merge:** `233523aa5dc90bce505bfe667d4fd4ed9dbfea5c` (no-ff, merge tree = RC tree), 09:16 SAST. Pages run `51274266327` success, 09:18:44 SAST.
+- **Live verification:** the verifier and manifest were fetched from the site and their hashes matched first. The verifier then ran unchanged, 09:19:01–09:20:12 SAST: **214/214, `manifest_ok` true**, every status 200.
+- **Its retained report** is rebuilt from the pinned rows and the run's own metadata. Its hash equals the in-page report (`1fdc19c6…017e`). It is not an independent export.
+- **Bounded live smoke** at 1280 and 390 px, with the real hub:
+  - First load showed "loading" for every layer until its data arrived. "No snapshot" never appeared in the visible text.
+  - Earthquakes (30), fires (5,812) and ships (2,999) were current and drawn, with no missing-layer line, page error or sideways overflow.
+  - An empty fires file, simulated in the test frame only, gave the new line beside the globe at both widths. It went away on restore.
+- **What this closes:** the released page against the live hub, for those three layers and Kp, in one desktop browser. The other layers' new lines were not exercised live.
+- **Still untested, accepted by Chad for this release:** real phone and touch, Safari, Firefox, screen readers, physical wheel or trackpad, true browser zoom (ME-014), and Pages performance.
+- **Carried failures:** unchanged from §6.
+- **Pins now in force:** manifest `100717bc…6842` and verifier `976b17d1…9845`.
+- **Rollback:** `git revert -m 1 233523aa` on a branch, released only on Chad's own exact-candidate Approve line. The UX tidy pins `f2ab5275…6cc5` / `72865535…eba7` then apply, 214/214.
+- **Backlog:** GPT's master v61 adopted unchanged (80,584 B, `87f17583…bec9`).
+- **Next:** GPT's post-release review, then the close-out, including the preview and RC branches. **HOLD.** ME-002 is unselected.

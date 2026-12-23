@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 23 Dec 2026
 
+## 23 Dec, 09:21 SAST (clock reading): **ME-015 fixes A–D RELEASED and verified live**; HOLD for GPT's post-release review
+- **Chad (23 Dec, verbatim):** "Approve: merge ME-015 fixes A–D RC 4609af6b6797600b5fe96dcd34229ceb33c22643 from me015-fixes-rc into main, accepting the recorded remaining test limits."
+- Merge `233523aa` (tree = RC tree), 09:16 SAST, after GPT's RC PASS. Pages run `51274266327` success. Pinned verifier on the live site **214/214**, `manifest_ok` true. Live smoke with the real hub passed at 1280 and 390 px.
+- Pins now in force: `100717bc…6842` / `976b17d1…9845`. Backlog v61 (80,584 B, `87f17583…bec9`) adopted. Three carried suite failures and the untested device checks (ME-014) stand. 12 heads; branches retire at the close-out. ME-002 unselected. Record `docs/concepts/ME-015-FIXES-RC.md` §9.
+
 ## 23 Dec, 07:43 SAST (clock reading): **ME-015 fixes A–D: RC prepared on `me015-fixes-rc`** (not merged, not deployed); HOLD for GPT's RC review
 - GPT's preview review (REVISE, fix C) and recheck (PASS at `963faf59`) filed unchanged; backlog v60 (79,518 B, `778b555e…ab2b`) adopted on the branch.
 - Served candidate `b52a800d`: `app.js`, `index.html`, `sources.html`. Manifest `100717bc…6842`, verifier `976b17d1…9845`; 214/214 locally, tamper controls and 13 cache scenarios pass. Three failures carried from main; live hub and devices untested. Record `docs/concepts/ME-015-FIXES-RC.md`.
