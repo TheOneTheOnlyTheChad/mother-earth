@@ -2,6 +2,8 @@
 
 > **Addendum, 22 Dec 2026, after this handover: Unified Workspace retired.** Read "paused" below as history. The programme is superseded for current needs by the released page-by-page viewers and was **not delivered in full**. Its three branches were retired after verified recovery: **10 remote heads**. The Project holds **eight** documents. The two REGISTER corrections were then merged on Chad's Approve line (`60ff1e46`) and their branch retired: `reviews/2026-12-22-register-corrections-closeout.md`. GPT's retirement review is PASS, and his reconciled master is adopted: 74,095 B, sha256 `10770dabb20bcacc005cf66dca42794ba6ed81d6f0759cf2658887eddbd81076` (this replaces the 71,115 B figure below). ME-014 is unchanged. Record: `reviews/2026-12-22-unified-workspace-retirement.md`. The rest of this handover is as written. **HOLD.**
 
+> **Addendum, 23 Dec 2026: ME-015 health/freshness assessment complete and filed** (merge `c36ed5cf`, records only). ME-015 stays open; fixes A–D and ME-002 are unselected. The current backlog is GPT's master, 77,644 B, sha256 `8ffe6af4ad370c888e48bfd1b2f4435a1f1dfcbe825b11ebadb5b23bf3914a62` (this replaces the figures above and below). 10 remote heads. Record: `reviews/2026-12-23-me015-assessment-closeout.md`. **HOLD.**
+
 **Nothing is in progress and no next task is selected.** Chad chooses the next item from `docs/BACKLOG.md` after the new threads are oriented.
 - **Last page release:** the bounded ME-013 UX tidy, 22 Dec (merge `5f84b953`). No served file has changed since.
 - **R6 (ME-004 NOAA XRS recheck): completed, merged and closed 22 Dec.** The two GOES-18 files were byte-identical to the pins at retrieval. Whether NOAA's announced 18 Dec re-release occurred is unverified. No further R6 review round is needed.

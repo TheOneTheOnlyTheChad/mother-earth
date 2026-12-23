@@ -2,6 +2,13 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 23 Dec 2026
+
+## 23 Dec, 05:00 SAST (clock reading): **ME-015 health/freshness assessment complete and filed** (records only); ME-015 stays open; HOLD
+- **Chad (23 Dec, verbatim):** "Approve: merge records-only ME-015 assessment 7a1115008f31ad5f5b546d5ef960649c81b5fc54 from me015-health-assessment into main."
+- Merge `c36ed5cf` (tree = approved tree; `docs/` and `reviews/` only) after GPT's recheck PASS. Backlog = GPT's master (77,644 B, `8ffe6af4…4a62`). 214 served paths and pins unchanged. Branch retired after containment; **10 heads**.
+- Kp, fires and ships were working when captured on 22 Dec. The Kp false "degraded" is historical (fixed 8 Nov). Four small page-only fixes, A–D, are **proposed, not selected**. ME-002 unselected. Record `reviews/2026-12-23-me015-assessment-closeout.md`. **HOLD.**
+
 # 22 Dec 2026
 
 ## 22 Dec, 12:09 SAST (clock reading): **GPT's REGISTER close-out sync PASS filed; backlog 74,095 B adopted** (records only); HOLD, no next feature selected
