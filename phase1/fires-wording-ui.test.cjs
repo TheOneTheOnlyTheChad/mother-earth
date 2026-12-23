@@ -87,13 +87,19 @@ let cells = downCells(NOTE_BOUNDARY), snap = goodSnap(GOOD);
   ok('A scope: another card is untouched', !r.quakeMeta.includes(COPY), r.quakeMeta);
 
   // ---- B. genuine failures keep the existing wording
-  for (const [name, note] of [['B1 processing error (malformed row)', NOTE_MALFORMED], ['B2 resource guard', NOTE_GUARD], ['B3 fetch failure', NOTE_FETCH], ['B4 empty file later in the day', NOTE_EMPTY_LATER], ['B5 down with no note', undefined]]) {
+  for (const [name, note] of [['B1 processing error (malformed row)', NOTE_MALFORMED], ['B2 resource guard', NOTE_GUARD], ['B3 fetch failure', NOTE_FETCH], ['B5 down with no note', undefined]]) {
     cells = downCells(note); await page.reload({ waitUntil: 'domcontentloaded' }); await loaded();
     r = await read();
     ok(`${name}: existing wording "collector reported down: <note>"`, r.bold === 'collector reported down: ' + (note || ''), r.meta);
     ok(`${name}: the new sentence is absent (card and tooltip)`, !r.meta.includes(COPY) && r.title !== COPY, [r.meta, r.title]);
     ok(`${name}: UNKNOWN, "–", records withheld`, r.state === 'unknown' && r.value === '–' && r.pair.usable === false, [r.state, r.value, r.pair]);
   }
+
+  // B4 (ME-015 fix D, 23 Dec 2026): a header-only file later in the day is a file we did receive, so it no longer reads "collector reported down"
+  cells = downCells(NOTE_EMPTY_LATER); await page.reload({ waitUntil: 'domcontentloaded' }); await loaded(); r = await read();
+  ok('B4 empty file later in the day: says the file listed no detections, not a confirmed zero', r.bold === 'the latest file from NASA FIRMS listed no detections; this is not a confirmed zero', r.meta);
+  ok('B4 empty file later in the day: the early-day sentence is absent (card and tooltip)', !r.meta.includes(COPY) && r.title !== COPY, [r.meta, r.title]);
+  ok('B4 empty file later in the day: UNKNOWN, "–", records withheld', r.state === 'unknown' && r.value === '–' && r.pair.usable === false, [r.state, r.value, r.pair]);
 
   // ---- C. hub unreachable for this layer (no snapshot at all): existing wording
   cells = null; await ctx.route(HUB + '/cells/firms', route => cells ? route.fallback() : route.fulfill({ status: 503, body: 'x' }));
