@@ -1,0 +1,9 @@
+FAIL  C gaps reported, connection missing: reason
+      got: "messages flowed for 80% of the 60 s sample (inferred from arrival gaps), below our 90% standard — our sampling standard, not a statement about the source or the sea"
+FAIL  C zero gaps reported, connection missing: reason
+      got: "messages flowed for 85% of the 60 s sample (inferred from arrival gaps), below our 90% standard — our sampling standard, not a statement about the source or the sea"
+FAIL  C older record, neither figure: reason
+      got: "messages flowed for 85% of the 60 s sample (inferred from arrival gaps), below our 90% standard — our sampling standard, not a statement about the source or the sea"
+FAIL  C cloud reason code, neither figure: reason
+      got: "messages flowed for 83.6% of the 60 s sample (inferred from arrival gaps), below our 90% standard — our sampling standard, not a statement about the source or the sea"
+199 passed, 4 failed

@@ -2,9 +2,26 @@
 
 23 December 2026, 06:05 SAST (clock reading) · Claude. **Preview only. No merge or deployment authorised.**
 
+## Revision 2 (07:11 SAST)
+
+GPT reviewed `890020a4` and asked for one correction, to fix C when timing figures are missing. Choices 1, 2 and 4 below were accepted within the recorded limits. His review reached Claude as text pasted by Chad; no review file was in his folder at that time.
+
+| Ships record | Revision 1 said | Revision 2 says |
+|---|---|---|
+| Neither figure | "messages flowed for 85% of the 60 s sample (inferred from arrival gaps)" | "time connected and message gaps not reported; messages flowed for 85% of the 60 s sample" |
+| Gaps only | The same sentence, dropping the reported gaps | "time connected not reported; message gaps over 10 s added up to 12 s; messages flowed for 80% of the 60 s sample" |
+| Connection only | Already correct | Unchanged |
+
+- Only `app.js` changed among served files. A, B, D, the 90% and overlong rules, `index.html` and `sources.html` are unchanged.
+- **New checks:** the older-record expectation was replaced, and three cases added: gaps present with connection missing, zero gaps with connection missing, and a cloud record with neither figure.
+- **On `890020a4`: 199 passed, 4 failed**, exactly those four. **On revision 2: 203 passed, 0 failed.**
+- **Breaks:** claiming arrival gaps with no evidence fails 2 checks. Dropping a known gap figure fails 2. Reading a missing gap as zero still fails 1.
+- **Rerun on revision 2:** `ships-retain-ui` 42/0, `freshness-wording-ui` 156/0, `fire-status-ui` 279/0, `quakes-ships-status-ui` 123/1 (the same failure as main). Everything else below is revision 1 evidence, reused.
+- Evidence: `reviews/evidence/2026-12-23-me015-fixes-preview/rev2/`.
+
 - **Chad (23 Dec, verbatim):** "Go: build the preview of ME-015 fixes A–D on its own branch from latest main, using the passed assessment and GPT's acceptance guidance."
 - **Branch:** `me015-fixes-preview`, from main `b8a884c0a2f5c392eb2491624818cf9252ed1ed3` (GPT's v59 records sync).
-- **Served candidate:** `39243e68242cd997981b942f858fac8519aad3f4`. Later commits on the branch are records only.
+- **Served candidate, revision 2:** `b52a800d1dd29d03caf048cd55670cef23706df4`. Later commits on the branch are records only. (Revision 1, reviewed at `890020a4`: `39243e68242cd997981b942f858fac8519aad3f4`.)
 - **Assessment:** `docs/concepts/ME-015-HEALTH-FRESHNESS-ASSESSMENT.md`, with GPT's guidance in `reviews/2026-12-22-me015-health-assessment-review-gpt.md`.
 
 ## What changes
@@ -20,7 +37,7 @@
 
 | File | Main → preview | Change |
 |---|---|---|
-| `app.js` | 108,397 → 109,954 B (+1,557) | A, C, D |
+| `app.js` | 108,397 → 110,186 B (+1,789); revision 1 was 109,954 B | A, C, D |
 | `index.html` | 168,682 → 171,740 B (+3,058) | A, B; `app.js` cache key |
 | `sources.html` | 268,288 → 268,288 B (0) | `app.js` cache key only |
 
@@ -30,10 +47,10 @@ The new key is `?v=202612230600`. `sources.html` was not in the assessment's fil
 
 1. **"Outlines only" beside "not drawn".** A stale layer still draws its cells as unknown outlines, so "not drawn" would be untrue. The line says "outlines only" in that case.
 2. **Withheld microplastic gets a line.** Its legend has no "records withheld" entry, unlike the other layers. Theirs is unchanged and gets no second line.
-3. **Older ships records with neither figure** keep the previous sentence, including "inferred from arrival gaps".
+3. **Older ships records with neither figure** kept the previous sentence in revision 1. **Not accepted; corrected in revision 2.**
 4. **Not announced to screen readers.** The lines contain ages that change every 30 s, so a live region would repeat itself. They can be read normally.
 
-## Checks
+## Checks (revision 1)
 
 New suite `phase1/me015-fixes-ui.test.cjs`, with fixture answers only:
 
@@ -93,4 +110,4 @@ My first version of the second break did not weaken anything and passed 194/0. I
 
 Evidence: `reviews/evidence/2026-12-23-me015-fixes-preview/` (all readings, old-main failures, each break, raw suite results, screenshots, served diff).
 
-**HOLD for GPT's review.** ME-002 is unselected.
+**HOLD for GPT's focused recheck.** ME-002 is unselected.
