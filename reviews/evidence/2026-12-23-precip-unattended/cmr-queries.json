@@ -1,0 +1,81 @@
+{
+ "read": "2026-12-23 14:05 to 14:06 UTC, public catalogue, no login, no data file",
+ "raw_pages_kept": false,
+ "note": "Receipts of the responses the CSV was extracted from. The pages themselves were not kept; the CSV holds every row.",
+ "versions": {
+  "V07B": {
+   "files": 493872,
+   "first": "1998-01-01 00:00",
+   "last": "2026-03-03 23:30",
+   "first_query_sha256": "ddde150ca7998b0b30ececb0b38dbcafab1fffe2a68e7dc07d4fa374c7c01e67",
+   "last_query_sha256": "427c03fb8fcabbbf7e77c3c1b6c71251cfbb38bab0dc628a8e95e00f7b5cb082"
+  },
+  "V07C": {
+   "files": 14130,
+   "first": "2026-03-04 00:00",
+   "last": "2026-12-23 08:30",
+   "first_query_sha256": "e84d49eb50f595683a8fea681d3922e32c3ac7e882e80cf987fd5480f21f4f67",
+   "last_query_sha256": "bdf4cf84d0f8c3e20d4e0ce530e8d5301e563576f726ad422b83757769dfabd8"
+  },
+  "V07D": {
+   "files": 0
+  },
+  "V08A": {
+   "files": 0
+  },
+  "V08B": {
+   "files": 0
+  }
+ },
+ "version_query_first": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?collection_concept_id=C2723758340-GES_DISC&readable_granule_name[]=*V07C*&options[readable_granule_name][pattern]=true&page_size=1&sort_key=start_date",
+ "version_query_last": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?collection_concept_id=C2723758340-GES_DISC&readable_granule_name[]=*V07C*&options[readable_granule_name][pattern]=true&page_size=1&sort_key=-start_date",
+ "season_query": "https://cmr.earthdata.nasa.gov/search/granules.umm_json?collection_concept_id=C2723758340-GES_DISC&temporal=2026-03-04T00:00:00Z,2026-12-23T08:59:59Z&sort_key=start_date&page_size=2000 (paged with CMR-Search-After)",
+ "season_hits": 14130,
+ "season_pages": [
+  {
+   "page": 0,
+   "bytes": 4783762,
+   "sha256": "6e916132dbca6d0ec472bfa53e7143f36a0a27dd035fbe5422622c585020d99a"
+  },
+  {
+   "page": 1,
+   "bytes": 4783750,
+   "sha256": "450b82c2f2317515360912e8ddcee01b8abb167357fd47d29a8af2802c2763ca"
+  },
+  {
+   "page": 2,
+   "bytes": 4783803,
+   "sha256": "756c83609fb8d1de20727928d20aa2afd36d609d524dafb8dd56016671349935"
+  },
+  {
+   "page": 3,
+   "bytes": 4783766,
+   "sha256": "0836b2d20e02c92c06d637a99c09b330d99d83db0a455a0ab4b10de43e727ee2"
+  },
+  {
+   "page": 4,
+   "bytes": 4783764,
+   "sha256": "f1a27f49c7022b5a31c935b24d0ec5e560a1557d2391268a3b61ea65430f735a"
+  },
+  {
+   "page": 5,
+   "bytes": 4783791,
+   "sha256": "c19d8d8114bbcde373b6a131c5331b7a031116f11f109d9a814acfe2d9b712dd"
+  },
+  {
+   "page": 6,
+   "bytes": 4783797,
+   "sha256": "7da7d18f570614c2c47d31f7a901baa2fc7d141a0a173a85eca3b542b0083745"
+  },
+  {
+   "page": 7,
+   "bytes": 310976,
+   "sha256": "d263d3f6a62656f5969784beb14349b6acb5b29fa48c341c31527ac593ee2665"
+  }
+ ],
+ "csv": {
+  "file": "cmr-v07c-delays.csv",
+  "bytes": 656247,
+  "sha256": "889e3c2cb793c5b4e6a3fc49e204d0b96992bcf3a5c5b17eb09c76674365becc"
+ }
+}

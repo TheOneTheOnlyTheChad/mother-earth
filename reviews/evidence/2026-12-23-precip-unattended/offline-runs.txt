@@ -1,0 +1,43 @@
+precip-job (offline): 44 passed, 0 failed
+FAIL  overlapping runs: the older one finishing last does not replace the newer {"r":{"status":"ok","reason":"published","slot":"2026-12-21T23:30:00.000Z","sha256":"9382e455ec46204611ad08097f856193d2ede3df9a9a973c938a66bc291ce5fd","skipped_slots":0},"c":"2026-12-21T23:30:00.000Z"}
+precip-job (offline) [BREAK=rollback]: 43 passed, 1 failed
+exit 1
+FAIL  first run publishes {"status":"ok","reason":"superseded by a newer picture"}
+FAIL  missed slots: jumps to the newest, says how many it skipped, invents none {"status":"ok","reason":"superseded by a newer picture"}
+FAIL  overlapping runs: the older one finishing last does not replace the newer {"r":{"status":"ok","reason":"superseded by a newer picture"},"c":"2026-12-21T23:30:00.000Z"}
+FAIL  NASA revision of the same slot: later production time and new bytes replace it, the old one is kept as previous {"status":"ok","reason":"superseded by a newer picture"}
+FAIL  catalogue down: next run recovers by itself {"status":"ok","reason":"superseded by a newer picture"}
+FAIL  catalogue 500: next run recovers by itself {"status":"ok","reason":"superseded by a newer picture"}
+FAIL  catalogue nonsense: next run recovers by itself {"status":"ok","reason":"superseded by a newer picture"}
+FAIL  file host down: next run recovers by itself {"status":"ok","reason":"superseded by a newer picture"}
+FAIL  token expired (401): next run recovers by itself {"status":"ok","reason":"superseded by a newer picture"}
+FAIL  login page instead of the file: next run recovers by itself {"status":"ok","reason":"superseded by a newer picture"}
+FAIL  file 503: next run recovers by itself {"status":"ok","reason":"superseded by a newer picture"}
+FAIL  oversized file: next run recovers by itself {"status":"ok","reason":"superseded by a newer picture"}
+FAIL  redirect loop: next run recovers by itself {"status":"ok","reason":"superseded by a newer picture"}
+FAIL  redirect to plain http: next run recovers by itself {"status":"ok","reason":"superseded by a newer picture"}
+FAIL  file fails its checks: next run recovers by itself {"status":"ok","reason":"superseded by a newer picture"}
+FAIL  frame write fails: pointer untouched {"status":"down","reason":"frame write failed","detail":"store down"}
+FAIL  half-written frame is caught on read-back; pointer untouched {"status":"ok","reason":"nothing newer","detail":""}
+FAIL  stopped between frame and pointer: visitors keep the old picture {"threw":false,"n":2}
+FAIL  the rerun reuses the stored frame and finishes {"status":"ok","reason":"nothing newer","detail":""}
+FAIL  pruning keeps the current and previous pictures, whatever their age {"n0":6,"gone":5}
+precip-job (offline) [BREAK=pointer-first]: 24 passed, 20 failed
+exit 1
+FAIL  the token goes to NASA and not to the storage host it redirects to [["https://cmr.earthdata.nasa.gov/search/granules.umm_json?collection_concept_id=C2723758340-GES_DISC&sort_key=-start_date&page_size=6",false],["https://data.gesdisc.earthdata.nasa.gov/data/GPM_L3/GPM_3IMERGHHE.07/2026/355/3B-HHR-E.MS.MRG.3IMERG.20261221-S233000-E235959.1410.V07C.HDF5",true],["https
+precip-job (offline) [BREAK=token-leak]: 43 passed, 1 failed
+exit 1
+FAIL  half-written frame is caught on read-back; pointer untouched {"status":"ok","reason":"published","slot":"2026-12-22T00:30:00.000Z","sha256":"5fed13a41380129fbf5446ba7892add9d88dec119690e5eb715dc4c915826768","skipped_slots":1}
+FAIL  stopped between frame and pointer: visitors keep the old picture {"threw":false,"n":2}
+FAIL  the rerun reuses the stored frame and finishes {"status":"ok","reason":"nothing newer","detail":""}
+precip-job (offline) [BREAK=no-verify]: 41 passed, 3 failed
+exit 1
+FAIL  18 h after the slot ended: unavailable "stale"
+precip-job (offline) [BREAK=refetch-age]: 43 passed, 1 failed
+exit 1
+FAIL  pruning keeps the current and previous pictures, whatever their age {"n0":6,"gone":6}
+precip-job (offline) [BREAK=prune-live]: 43 passed, 1 failed
+exit 1
+FAIL  V08 alone: refused and named, never adopted {"status":"ok","reason":"published","slot":"2026-12-21T23:30:00.000Z","sha256":"9382e455ec46204611ad08097f856193d2ede3df9a9a973c938a66bc291ce5fd","skipped_slots":0}
+precip-job (offline) [BREAK=silent-v08]: 43 passed, 1 failed
+exit 1

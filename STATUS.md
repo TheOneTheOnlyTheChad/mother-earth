@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 23 Dec 2026
 
+## 23 Dec, 16:13 SAST (clock reading): **Unattended precipitation assessment ready on `precip-unattended-assessment`** (assessment only; not merged or deployed); HOLD for GPT review
+- **Chad (23 Dec, verbatim):** "Go: start the bounded unattended precipitation assessment". GPT's preview recheck (PASS at `fb345302`), master v76 (116,304 B, `417988ce…3427`) and the public Life Changes Earth documents filed unchanged at `7ae2d280`; both private archives stay out of Git. The same master is reconciled to 116,879 B, `046c48d7…b685`, awaiting GPT's sync.
+- The raw NASA file gives the exact reviewed frame in the local Cloudflare runtime (15/0). Publishing and recovery 44/0 offline; seven of seven breaks fail. 14,130 catalogue rows retained, none missing. Expected extra cost $0 a month.
+- **Not proved:** a real unattended download, the enforced 128 MB limit, live successive half hours or outage recovery. Recommended next, on Chad's go only: one download from a temporary Worker.
+- No granule download, account, secret, collector, hub change, spending, merge or deployment. No served file changed against `fb345302`; in-force manifest and verifier untouched. Packet `docs/concepts/PRECIPITATION-UNATTENDED-ASSESSMENT.md`. **HOLD.**
+
 ## 23 Dec, 15:38 SAST (clock reading): **Precipitation preview rev 2: visible overlap warning** on `precip-dated-preview` (branch only); HOLD for GPT's focused recheck
 - GPT's review of `c9bbead7` (relayed by Chad): REVISE for one UI finding. The overlap warning now shows directly under the precipitation legend and names the other layers; on a narrow screen a short version stays on the globe while the Key is closed. No switch or readout changes.
 - The new checks fail 5 times on the reviewed head; now 69/0 in three runs, 22 of 22 breaks fail, twelve neighbouring suites pass. An intermittent phone-width test tap was traced to the test's own timing, layer on or off; quick taps on a real phone are a watch item under ME-014.

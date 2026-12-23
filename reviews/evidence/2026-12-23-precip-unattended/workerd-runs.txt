@@ -1,0 +1,6 @@
+{"runtime":"workerd 1.20261217.1","bundle_bytes":94446,"decode_cpu_ms_mean_of_20":283,"decode_wall_ms_mean_of_20":206,"process_mb":{"idle":90,"peak_after_first_full_run":153,"peak_after_31_files":195},"frame_on_the_wire_bytes":69340,"frame_decoded_bytes":777600}
+workerd (local runtime, real file): 15 passed, 0 failed
+{"runtime":"workerd 1.20261217.1","bundle_bytes":94446,"decode_cpu_ms_mean_of_20":286,"decode_wall_ms_mean_of_20":215,"process_mb":{"idle":97,"peak_after_first_full_run":157,"peak_after_31_files":191},"frame_on_the_wire_bytes":69340,"frame_decoded_bytes":777600}
+workerd (local runtime, real file): 15 passed, 0 failed
+{"runtime":"workerd 1.20261217.1","bundle_bytes":94446,"decode_cpu_ms_mean_of_20":484,"decode_wall_ms_mean_of_20":441,"process_mb":{"idle":93,"peak_after_first_full_run":154,"peak_after_31_files":199},"frame_on_the_wire_bytes":69340,"frame_decoded_bytes":777600}
+workerd (local runtime, real file): 15 passed, 0 failed
