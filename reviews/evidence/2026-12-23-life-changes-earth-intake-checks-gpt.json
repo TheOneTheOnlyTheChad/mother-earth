@@ -1,0 +1,141 @@
+{
+  "actor": "GPT",
+  "date": "2026-12-23",
+  "status": "ACCEPT FOR QUEUED FILING; UNSELECTED, not source-proof PASS",
+  "originals": [
+    {
+      "name": "LIFE-CHANGES-EARTH-SPEC-REV1-2026-12-23.md",
+      "library_file_id": "libfile_08834893432881919ff6339196bd8161",
+      "version": 0,
+      "path": "/Users/chadobie/Documents/ChatGPT/Mother Earth/source-intake/2026-12-23-life-changes-earth/originals/library-read-bzk63l3o/LIFE-CHANGES-EARTH-SPEC-REV1-2026-12-23.md",
+      "bytes": 35243,
+      "sha256": "b5211381ef1f3f0990f7add906a02e01aea35c24be4b3ecb8cc7bcd83ec47fc3"
+    },
+    {
+      "name": "LIFE-CHANGES-EARTH-SOURCE-CHECKS-2026-12-23.md",
+      "library_file_id": "libfile_0c2a407ceb1c8191870798c4d20fe58d",
+      "version": 0,
+      "path": "/Users/chadobie/Documents/ChatGPT/Mother Earth/source-intake/2026-12-23-life-changes-earth/originals/library-read-cihs1l5t/LIFE-CHANGES-EARTH-SOURCE-CHECKS-2026-12-23.md",
+      "bytes": 8433,
+      "sha256": "45b4aea2b53d564ced55e4600971c249d54dd006aedf487431eaf837512d49ef"
+    },
+    {
+      "name": "PRIVATE-LIFE-CHANGES-EARTH-RESEARCH-EVIDENCE-2026-12-23.zip",
+      "library_file_id": "libfile_9c2b0ac3d44c81919bc899408c3f6798",
+      "version": 0,
+      "path": "/Users/chadobie/Documents/ChatGPT/Mother Earth/source-intake/2026-12-23-life-changes-earth/originals/library-read-21taj15z/PRIVATE-LIFE-CHANGES-EARTH-RESEARCH-EVIDENCE-2026-12-23.zip",
+      "bytes": 18789,
+      "sha256": "decfdba0072fbb5412c645fd2588be7eccd2a6f18e05e37e80d1cea853e02d20"
+    }
+  ],
+  "archive_members": [
+    {
+      "name": "LIFE-CHANGES-EARTH-SPEC-REV1-2026-12-23.md",
+      "bytes": 35243,
+      "sha256": "b5211381ef1f3f0990f7add906a02e01aea35c24be4b3ecb8cc7bcd83ec47fc3"
+    },
+    {
+      "name": "LIFE-CHANGES-EARTH-SOURCE-CHECKS-2026-12-23.md",
+      "bytes": 8433,
+      "sha256": "45b4aea2b53d564ced55e4600971c249d54dd006aedf487431eaf837512d49ef"
+    },
+    {
+      "name": "LIFE-CHANGES-EARTH-PACKET-VALIDATION-2026-12-23.json",
+      "bytes": 881,
+      "sha256": "aed2f5f41e4a32de01158f815c1cee64f134f4f77756a88350f74e8f503e3092"
+    },
+    {
+      "name": "LIFE-CHANGES-EARTH-SHA256SUMS-2026-12-23.txt",
+      "bytes": 341,
+      "sha256": "1a896af7379bd1cbbbacce61d7dba541f0d9d8010fb575ae8db7363a79939bf0"
+    }
+  ],
+  "archive_crc_sha_lists_sizes_standalone_equality": "all pass; authored records only",
+  "integration": {
+    "main": "b43b68b6e263af92e5fab780c62064044bb652f4",
+    "scope": "bounded listed files only; not whole-repository absence proof",
+    "files": [
+      {
+        "path": "docs/PROJECT-INDEX.md",
+        "bytes": 19654,
+        "sha256": "9b168908eadaa6cab3b1ec77ad3eda8b631af650cdd1191541143131fe1dfc6c",
+        "equal_to_main": true
+      },
+      {
+        "path": "REGISTER.md",
+        "bytes": 376321,
+        "sha256": "29c585f58a6b35c9427640c6d1e155f47f63e22cd02ecf8cce0025f3ab79eca6",
+        "equal_to_main": true
+      },
+      {
+        "path": "timeline.html",
+        "bytes": 74923,
+        "sha256": "52063f4e79d776ac95958331ca7c13ab1ce98eb56c24e4cdb561364452836f6f",
+        "equal_to_main": true
+      },
+      {
+        "path": "timeline.js",
+        "bytes": 78004,
+        "sha256": "42e6f6d7cc40dd865b0d4d1bb28e4e29eb7394639e248ab2ad2097ba81c78065",
+        "equal_to_main": true
+      },
+      {
+        "path": "animals.html",
+        "bytes": 25063,
+        "sha256": "1ea9dff610bfd483a1224fbf4cc023251ab4e94d8035d55e99d508ff7e572b80",
+        "equal_to_main": true
+      },
+      {
+        "path": "animals.js",
+        "bytes": 7980,
+        "sha256": "8068ed5b30cb1242a63bc3ea57f99a1b0a6fce93eb1edd6a8b2a5b3bff405f3d",
+        "equal_to_main": true
+      },
+      {
+        "path": "sources.html",
+        "bytes": 268288,
+        "sha256": "a4977e7ee63892a58542a8dd53c549cf4ca2ef0b669031e50033bbbf6db5337d",
+        "equal_to_main": true
+      }
+    ],
+    "matches": []
+  },
+  "ownership": {
+    "SPEC-024": "ME-043, The Air Life Made; existing SPEC-011 preserved",
+    "SPEC-025": "ME-008, St Matthew companion; cross-reference ME-043 only"
+  },
+  "existing_parent_spec": {
+    "name": "EARTH-THROUGH-TIME-SPEC-REV2-2026-12-19.md",
+    "bytes": 18825,
+    "sha256": "d5416a1554430a266495b252494ffad5b4d65f11643f220adff86ca964ef73f6",
+    "unchanged": true
+  },
+  "fresh_browser_spot_checks": [
+    {
+      "url": "https://www.nature.com/articles/s43247-026-03518-8",
+      "finding": "published review and uncertainty framing readable; NC-ND notice; no figure/data acquisition"
+    },
+    {
+      "url": "https://www.frames.gov/catalog/4236",
+      "finding": "original 1968 abstract reproduced; winter crash distinct from 1966 count; full methods not read"
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19260341/",
+      "finding": "2009 abstract uses Hall Island comparison for both dated lichen figures; full methods untested"
+    },
+    {
+      "url": "https://www.usgs.gov/media/images/rise-and-fall-st-matthew-reindeer",
+      "finding": "public-domain notice for candidate photograph; original bytes not acquired"
+    }
+  ],
+  "access_limits": "initial web routes errored or browser-verification pages; Chrome rendered four bounded sources; no CAPTCHA/auth/paywall bypass; 2017 numerical/SI checks remain attributed",
+  "temporary_tabs_closed": 4,
+  "new_source_file_downloads": 0,
+  "master": {
+    "version": 75,
+    "bytes": 115439,
+    "sha256": "48e0ff090fe6dc58bcaa34e25cbe39424944f22cc905b63edca05c0a39a837bd",
+    "same_ME_R_rows_and_order": true,
+    "rain_current_work_and_work_order_status_unchanged_from_v74": true
+  }
+}
