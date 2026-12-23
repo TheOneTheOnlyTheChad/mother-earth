@@ -7,7 +7,7 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 ## 23 Dec, 18:59 SAST (clock reading): **ME-002 one-shot probe PASSED and cleaned up** (temporary Worker, now deleted); HOLD for GPT review
 - GPT's recheck (PASS at `2f9915f1`), evidence and master v78 (119,681 B, `2dbab2e4…bfe3`) filed unchanged at `b4021830`. The same master is reconciled to 119,930 B, `1744b440…499d`, awaiting GPT's sync.
 - One attempt, 16:50:54 UTC inside the recorded 16:50 to 17:50 window: the approved file arrived at exactly 6,710,214 B and the frame is byte-identical to the reviewed Python's (`858c985b…7f7b`). Three requests, 481 ms of processor time, no errors. Peak memory not measured.
-- Raw file, frame, result and claim are private on the Mac, hashes checked. Worker, secret, timer, objects and bucket deleted; the original two Workers and two buckets are unchanged. **Chad still has to revoke the NASA tokens.**
+- Raw file, frame, result and claim are private on the Mac, hashes checked. Worker, secret, timer, objects and bucket deleted; the original two Workers and two buckets are unchanged. Chad reports both NASA tokens deleted (19:07 SAST).
 - No permanent collector, page or hub change, merge or release. No served file changed against `fb345302`; in-force manifest and verifier untouched. Record `reviews/2026-12-23-precip-probe-result.md`. **HOLD.**
 
 ## 23 Dec, 18:22 SAST (clock reading): **Unattended precipitation assessment rev 2: GPT's R1/R2 answered** on `precip-unattended-assessment` (assessment only); HOLD for his focused recheck

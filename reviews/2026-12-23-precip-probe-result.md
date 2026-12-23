@@ -30,7 +30,7 @@ The reviewed probe code, with only its window line filled in (`585274d2…083b`;
 
 Deleted: the Worker with its secret and timer, the four objects and the bucket. Two separate read-backs show only the original two Workers and two buckets, with the same versions and dates as before.
 
-**Still open: Chad revokes the token.** An earlier, unused token also needs revoking.
+**Tokens:** Chad reports that he deleted both of today's NASA tokens, the one used and an earlier unused one (told to Claude 23 December, about 19:07 SAST; not checked at NASA).
 
 ## Kept
 
