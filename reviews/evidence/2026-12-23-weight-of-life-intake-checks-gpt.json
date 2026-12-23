@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-23",
+  "status": "ACCEPT FOR QUEUED FILING; UNSELECTED; not source-proof PASS",
+  "parent": "ME-008",
+  "spec": "SPEC-023",
+  "original_saved_versions": 0,
+  "original_spec": {
+    "id": "libfile_a3a4d3d6809081919b83f11ef1dc9bc5",
+    "bytes": 29016,
+    "sha256": "dc584dc691642d8417c8d0ab4d3230614bcf4d439f78026c4f3251cdcbb712a2"
+  },
+  "original_source_checks": {
+    "id": "libfile_36c02c4933e88191910d04cdbfef6e85",
+    "bytes": 7688,
+    "sha256": "80ef1d5ed0b6ad9739db4a8cd7ca46f6c3fcca67bb3edac3d724e316a721fc26"
+  },
+  "private_original_archive": {
+    "id": "libfile_2f48ad156a5481918ac0a5b8c6ffba8d",
+    "bytes": 15913,
+    "sha256": "1debfc89a29ee2f001fa83225787c78f784ac92b67dd54c958c074f4a5d8a20d",
+    "private": true
+  },
+  "packet_verification": {
+    "zip_crc": "all members pass",
+    "provided_manifest": "all three authored member hashes match",
+    "standalone_originals": [
+      {
+        "name": "WEIGHT-OF-LIFE-SPEC-REV1-2026-12-23.md",
+        "bytes_match": true,
+        "hash_match": true,
+        "standalone_equal": true
+      },
+      {
+        "name": "WEIGHT-OF-LIFE-SOURCE-CHECKS-2026-12-23.md",
+        "bytes_match": true,
+        "hash_match": true,
+        "standalone_equal": true
+      }
+    ],
+    "arithmetic_on_supplied_rounded_numbers_only": {
+      "2018_mammal_shares_percent": [
+        35.92814371257485,
+        59.88023952095808,
+        4.191616766467066
+      ],
+      "2018_bird_poultry_share_percent": 71.42857142857143,
+      "illustrative_wild_decline_percent": 82.5,
+      "2023_rounded_wild_share_percent": 5.555555555555555
+    },
+    "not_upstream_scientific_validation": true
+  },
+  "implementation_check": {
+    "main": "b43b68b6e263af92e5fab780c62064044bb652f4",
+    "checked_sast": "2026-12-23T14:33:18.627225+02:00",
+    "scope": "bounded navigation/index/Animals/source check; no source proof or application tests",
+    "files": [
+      {
+        "path": "START-HERE.md",
+        "bytes": 94459,
+        "sha256": "469adba67edcd5c5b4c459f5382c071dc9cf08cd0794ed161ae411c4fd1bd884",
+        "mac_equal": true
+      },
+      {
+        "path": "docs/PROJECT-INDEX.md",
+        "bytes": 19654,
+        "sha256": "9b168908eadaa6cab3b1ec77ad3eda8b631af650cdd1191541143131fe1dfc6c",
+        "mac_equal": true
+      },
+      {
+        "path": "REGISTER.md",
+        "bytes": 376321,
+        "sha256": "29c585f58a6b35c9427640c6d1e155f47f63e22cd02ecf8cce0025f3ab79eca6",
+        "mac_equal": true
+      },
+      {
+        "path": "animals.html",
+        "bytes": 25063,
+        "sha256": "1ea9dff610bfd483a1224fbf4cc023251ab4e94d8035d55e99d508ff7e572b80",
+        "mac_equal": true
+      },
+      {
+        "path": "animals.js",
+        "bytes": 7980,
+        "sha256": "8068ed5b30cb1242a63bc3ea57f99a1b0a6fce93eb1edd6a8b2a5b3bff405f3d",
+        "mac_equal": true
+      },
+      {
+        "path": "sources.html",
+        "bytes": 268288,
+        "sha256": "a4977e7ee63892a58542a8dd53c549cf4ca2ef0b669031e50033bbbf6db5337d",
+        "mac_equal": true
+      },
+      {
+        "path": "index.html",
+        "bytes": 171740,
+        "sha256": "e207581775f955d053a9b8324348b5a97e8d561e0ee07dd3fabcb03e13b52a73",
+        "mac_equal": true
+      }
+    ]
+  },
+  "browser_checks": {
+    "browser": "Chrome extension",
+    "mode": "read-only rendered pages; no credentials/account/CAPTCHA/file download",
+    "verified": [
+      "2023 and 2025 GitLab MIT texts",
+      "2025 publisher NC-ND notice and reference-year discussion"
+    ],
+    "unresolved": [
+      "2023 PMC browser-verification page; not bypassed",
+      "other original research checks not independently replayed",
+      "source inputs/output rights and series endpoints remain open"
+    ],
+    "temporary_tabs_closed": 3
+  },
+  "master": {
+    "version": 73,
+    "bytes": 110634,
+    "sha256": "a3ec31a307d697e4de056495d8313cf235a5a808eab6d08713febcd6dd06513e",
+    "prior_version": 72,
+    "entry_rows_unchanged": 63,
+    "current_work_and_order_unchanged": true
+  }
+}
