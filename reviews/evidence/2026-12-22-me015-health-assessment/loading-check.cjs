@@ -1,0 +1,11 @@
+// ME-015: is "unknown" shown while the first answer is still pending? Reads the fires card before and after pressing its switch, then after the answer.
+const { chromium } = require('playwright'), fs = require('fs'); const { hubRoute, HUB } = require('./earth-fixtures.cjs'); const G = fs.readFileSync('/home/claude/spike/node_modules/globe.gl/dist/globe.gl.min.js', 'utf8');
+(async () => { const b = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), out = [];
+ for (const [name, tgl] of [['fires pending, press fires', 'tgl-firms'], ['fires pending, press ships', 'tgl-ships']]) {
+ const ctx = await b.newContext({ viewport: { width: 1280, height: 900 } }); let answered = 0; const h = hubRoute({ delay: { firms: 12000 } });
+ await ctx.route(/fonts\.|gibs\.earthdata/, r => r.abort()); await ctx.route('**/unpkg.com/globe.gl**', r => r.fulfill({ status: 200, contentType: 'application/javascript', body: G }));
+ await ctx.route(HUB + '/**', async r => { await h(r); if (/firms/.test(r.request().url())) answered++; }); const p = await ctx.newPage(); await p.goto(process.argv[3] + '/index.html', { waitUntil: 'domcontentloaded' });
+ await p.waitForFunction(() => window.ME && ME.legendState); await p.waitForTimeout(3000);
+ const rd = async s => { const v = await p.evaluate(() => ({ fires: document.getElementById('s-firms').textContent, firesObs: document.getElementById('o-firms').textContent.slice(0, 60), ships: document.getElementById('s-ships').textContent, meta: document.getElementById('m-firms').textContent.replace(/\s+/g, ' ').trim(), legend: ME.legendState().line, loadedAt: ME.loadedAt })); out.push({ name, step: s, firmsAnswered: answered, ...v }); console.log(name, '|', s, JSON.stringify(out.at(-1))); };
+ await rd('before press'); await p.evaluate(t => document.getElementById(t).click(), tgl); await p.waitForTimeout(400); await rd('after press, still pending'); await p.waitForFunction(() => ME.loadedAt, null, { timeout: 60000 }); await p.waitForTimeout(14000); await rd('after the answer'); await ctx.close(); }
+ fs.writeFileSync(process.argv[2], JSON.stringify({ when: new Date().toISOString(), out }, null, 1)); await b.close(); })().catch(e => { console.log('FAIL', e.message); process.exit(1); });
