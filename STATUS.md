@@ -4,6 +4,9 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 23 Dec 2026
 
+## 23 Dec, 05:29 SAST (clock reading): **GPT's ME-015 close-out sync PASS filed; backlog 78,083 B (v59) adopted** (records only)
+- Note (`599fbc87…9823`) filed unchanged. Backlog = GPT's master (`d4fb7728…a649`). Served files, pins and branches unchanged. **Chad has selected a branch preview of ME-015 fixes A–D** (no merge or deployment); it follows on its own branch. ME-002 unselected.
+
 ## 23 Dec, 05:00 SAST (clock reading): **ME-015 health/freshness assessment complete and filed** (records only); ME-015 stays open; HOLD
 - **Chad (23 Dec, verbatim):** "Approve: merge records-only ME-015 assessment 7a1115008f31ad5f5b546d5ef960649c81b5fc54 from me015-health-assessment into main."
 - Merge `c36ed5cf` (tree = approved tree; `docs/` and `reviews/` only) after GPT's recheck PASS. Backlog = GPT's master (77,644 B, `8ffe6af4…4a62`). 214 served paths and pins unchanged. Branch retired after containment; **10 heads**.
