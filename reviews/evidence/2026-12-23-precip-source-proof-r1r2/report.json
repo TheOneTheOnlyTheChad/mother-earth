@@ -1,0 +1,507 @@
+{
+ "name": "3B-HHR-E.MS.MRG.3IMERG.20261221-S233000-E235959.1410.V07C.HDF5",
+ "bytes": 6879366,
+ "sha256": "003149e2bdf34d3dc9fd83bf57f49b1a6350b6e3de8c4ada6c71dc73b0d69735",
+ "header": {
+  "FileHeader": "DOI=10.5067/GPM/IMERG/3B-HH-E/07;\nDOIauthority=http://dx.doi.org/;\nDOIshortName=3IMERGHHE_07;\nAlgorithmID=3IMERGHH;\nAlgorithmVersion=3IMERGH_7.0;\nFileName=3B-HHR-E.MS.MRG.3IMERG.20261221-S233000-E235959.1410.V07C.RT-H5;\nSatelliteName=MULTI;\nInstrumentName=MERGED;\nGenerationDateTime=2026-12-22T04:05:25.000Z;\nStartGranuleDateTime=2026-12-21T23:30:00.000Z;\nStopGranuleDateTime=2026-12-21T23:59:59.999Z;\nGranuleNumber=;\nNumberOfSwaths=0;\nNumberOfGrids=1;\nGranuleStart=;\nTimeInterval=HALF_HOUR;\nProcessingSystem=PPS-NRT;\nProductVersion=07B;\nEmptyGranule=NOT_EMPTY;\nMissingData=;\n",
+  "FileInfo": "DataFormatVersion=7e;\nTKCodeBuildVersion=0;\nMetadataVersion=7e;\nFormatPackage=HDF5-1.10.9;\nBlueprintFilename=GPM.V7.3IMERGHH.blueprint.xml;\nBlueprintVersion=BV_69;\nTKIOVersion=3.101;\nMetadataStyle=PVL;\nEndianType=LITTLE_ENDIAN;\n"
+ },
+ "grid_header": {
+  "GridHeader": "BinMethod=ARITHMETIC_MEAN;\nRegistration=CENTER;\nLatitudeResolution=0.1;\nLongitudeResolution=0.1;\nNorthBoundingCoordinate=90;\nSouthBoundingCoordinate=-90;\nEastBoundingCoordinate=180;\nWestBoundingCoordinate=-180;\nOrigin=SOUTHWEST;\n"
+ },
+ "inventory": [
+  {
+   "name": "Grid/Intermediate/IRinfluence",
+   "shape": [
+    1,
+    3600,
+    1800
+   ],
+   "dtype": "int16",
+   "chunks": [
+    1,
+    291,
+    1800
+   ],
+   "compression": "gzip",
+   "stored_bytes": 175832,
+   "attrs": {
+    "DimensionNames": "time,lon,lat",
+    "coordinates": "time lon lat",
+    "_FillValue": -9999,
+    "CodeMissingValue": "-9999",
+    "LongName": "\nRelative influence of infrared precipitation in the merged\n                        microwave-infrared precipitation estimate\n"
+   }
+  },
+  {
+   "name": "Grid/Intermediate/IRprecipitation",
+   "shape": [
+    1,
+    3600,
+    1800
+   ],
+   "dtype": "float32",
+   "chunks": [
+    1,
+    145,
+    1800
+   ],
+   "compression": "gzip",
+   "stored_bytes": 1292340,
+   "attrs": {
+    "DimensionNames": "time,lon,lat",
+    "Units": "mm/hr",
+    "units": "mm/hr",
+    "coordinates": "time lon lat",
+    "_FillValue": -9999.900390625,
+    "CodeMissingValue": "-9999.9",
+    "LongName": "Infrared precipitation estimate"
+   }
+  },
+  {
+   "name": "Grid/Intermediate/MWobservationTime",
+   "shape": [
+    1,
+    3600,
+    1800
+   ],
+   "dtype": "int16",
+   "chunks": [
+    1,
+    291,
+    1800
+   ],
+   "compression": "gzip",
+   "stored_bytes": 94582,
+   "attrs": {
+    "DimensionNames": "time,lon,lat",
+    "Units": "minutes",
+    "units": "minutes",
+    "coordinates": "time lon lat",
+    "_FillValue": -9999,
+    "CodeMissingValue": "-9999",
+    "LongName": "\nObserved merged microwave observation time after\n                        dataset start time;  formerly HQobservationTime\n"
+   }
+  },
+  {
+   "name": "Grid/Intermediate/MWprecipSource",
+   "shape": [
+    1,
+    3600,
+    1800
+   ],
+   "dtype": "int16",
+   "chunks": [
+    1,
+    291,
+    1800
+   ],
+   "compression": "gzip",
+   "stored_bytes": 55106,
+   "attrs": {
+    "DimensionNames": "time,lon,lat",
+    "coordinates": "time lon lat",
+    "_FillValue": -9999,
+    "CodeMissingValue": "-9999",
+    "LongName": "Observed merged microwave satellite source;\n                        formerly HQprecipSource"
+   }
+  },
+  {
+   "name": "Grid/Intermediate/MWprecipitation",
+   "shape": [
+    1,
+    3600,
+    1800
+   ],
+   "dtype": "float32",
+   "chunks": [
+    1,
+    145,
+    1800
+   ],
+   "compression": "gzip",
+   "stored_bytes": 442948,
+   "attrs": {
+    "DimensionNames": "time,lon,lat",
+    "Units": "mm/hr",
+    "units": "mm/hr",
+    "coordinates": "time lon lat",
+    "_FillValue": -9999.900390625,
+    "CodeMissingValue": "-9999.9",
+    "LongName": "Observed merged microwave precipitation estimate;\n                        formerly HQprecipitation"
+   }
+  },
+  {
+   "name": "Grid/Intermediate/precipitationUncal",
+   "shape": [
+    1,
+    3600,
+    1800
+   ],
+   "dtype": "float32",
+   "chunks": [
+    1,
+    145,
+    1800
+   ],
+   "compression": "gzip",
+   "stored_bytes": 1202722,
+   "attrs": {
+    "DimensionNames": "time,lon,lat",
+    "Units": "mm/hr",
+    "units": "mm/hr",
+    "coordinates": "time lon lat",
+    "_FillValue": -9999.900390625,
+    "CodeMissingValue": "-9999.9",
+    "LongName": "Merged microwave-infrared \n                        precipitation estimate"
+   }
+  },
+  {
+   "name": "Grid/lat",
+   "shape": [
+    1800
+   ],
+   "dtype": "float32",
+   "chunks": [
+    1800
+   ],
+   "compression": "gzip",
+   "stored_bytes": 3344,
+   "attrs": {
+    "DimensionNames": "lat",
+    "Units": "degrees_north",
+    "units": "degrees_north",
+    "standard_name": "latitude",
+    "LongName": "Latitude at the center of\n\t\t\t0.10 degree grid intervals of latitude\n\t\t\tfrom -90 to 90.",
+    "bounds": "lat_bnds",
+    "axis": "Y",
+    "CLASS": "DIMENSION_SCALE"
+   }
+  },
+  {
+   "name": "Grid/lat_bnds",
+   "shape": [
+    1800,
+    2
+   ],
+   "dtype": "float32",
+   "chunks": [
+    1800,
+    2
+   ],
+   "compression": "gzip",
+   "stored_bytes": 6255,
+   "attrs": {
+    "DimensionNames": "lat,latv",
+    "Units": "degrees_north",
+    "units": "degrees_north",
+    "coordinates": "lat latv"
+   }
+  },
+  {
+   "name": "Grid/latv",
+   "shape": [
+    2
+   ],
+   "dtype": "int32",
+   "chunks": [
+    2
+   ],
+   "compression": "gzip",
+   "stored_bytes": 0,
+   "attrs": {
+    "DimensionNames": "latv",
+    "standard_name": "numberlatbnds",
+    "LongName": "Number of latitude bounds.",
+    "CLASS": "DIMENSION_SCALE",
+    "NAME": "This is a netCDF dimension but not a netCDF variable.         2"
+   }
+  },
+  {
+   "name": "Grid/lon",
+   "shape": [
+    3600
+   ],
+   "dtype": "float32",
+   "chunks": [
+    3600
+   ],
+   "compression": "gzip",
+   "stored_bytes": 6546,
+   "attrs": {
+    "DimensionNames": "lon",
+    "Units": "degrees_east",
+    "units": "degrees_east",
+    "standard_name": "longitude",
+    "LongName": "Longitude at the center of\n\t\t\t0.10 degree grid intervals of longitude \n\t\t\tfrom -180 to 180.",
+    "bounds": "lon_bnds",
+    "axis": "X",
+    "CLASS": "DIMENSION_SCALE"
+   }
+  },
+  {
+   "name": "Grid/lon_bnds",
+   "shape": [
+    3600,
+    2
+   ],
+   "dtype": "float32",
+   "chunks": [
+    3600,
+    2
+   ],
+   "compression": "gzip",
+   "stored_bytes": 12188,
+   "attrs": {
+    "DimensionNames": "lon,lonv",
+    "Units": "degrees_east",
+    "units": "degrees_east",
+    "coordinates": "lon lonv"
+   }
+  },
+  {
+   "name": "Grid/lonv",
+   "shape": [
+    2
+   ],
+   "dtype": "int32",
+   "chunks": [
+    2
+   ],
+   "compression": "gzip",
+   "stored_bytes": 0,
+   "attrs": {
+    "DimensionNames": "lonv",
+    "standard_name": "numberlonbnds",
+    "LongName": "Number of longitude bounds.",
+    "CLASS": "DIMENSION_SCALE",
+    "NAME": "This is a netCDF dimension but not a netCDF variable.         2"
+   }
+  },
+  {
+   "name": "Grid/nv",
+   "shape": [
+    2
+   ],
+   "dtype": "int32",
+   "chunks": [
+    2
+   ],
+   "compression": "gzip",
+   "stored_bytes": 0,
+   "attrs": {
+    "DimensionNames": "nv",
+    "standard_name": "numbertimebnds",
+    "LongName": "Number of time bounds.",
+    "CLASS": "DIMENSION_SCALE",
+    "NAME": "This is a netCDF dimension but not a netCDF variable.         2"
+   }
+  },
+  {
+   "name": "Grid/precipitation",
+   "shape": [
+    1,
+    3600,
+    1800
+   ],
+   "dtype": "float32",
+   "chunks": [
+    1,
+    145,
+    1800
+   ],
+   "compression": "gzip",
+   "stored_bytes": 1220827,
+   "attrs": {
+    "DimensionNames": "time,lon,lat",
+    "Units": "mm/hr",
+    "units": "mm/hr",
+    "coordinates": "time lon lat",
+    "_FillValue": -9999.900390625,
+    "CodeMissingValue": "-9999.9",
+    "LongName": "\nComplete merged microwave-infrared (gauge-adjusted)\n                        precipitation estimate;  formerly precipitationCal\n"
+   }
+  },
+  {
+   "name": "Grid/precipitationQualityIndex",
+   "shape": [
+    1,
+    3600,
+    1800
+   ],
+   "dtype": "float32",
+   "chunks": [
+    1,
+    145,
+    1800
+   ],
+   "compression": "gzip",
+   "stored_bytes": 365641,
+   "attrs": {
+    "DimensionNames": "time,lon,lat",
+    "coordinates": "time lon lat",
+    "_FillValue": -9999.900390625,
+    "CodeMissingValue": "-9999.9",
+    "LongName": "\nPrecipitation quality index; qualitative indicator\n                        of skill based on the microwave-infrared merging process\n"
+   }
+  },
+  {
+   "name": "Grid/probabilityLiquidPrecipitation",
+   "shape": [
+    1,
+    3600,
+    1800
+   ],
+   "dtype": "int16",
+   "chunks": [
+    1,
+    291,
+    1800
+   ],
+   "compression": "gzip",
+   "stored_bytes": 535687,
+   "attrs": {
+    "DimensionNames": "time,lon,lat",
+    "Units": "percent",
+    "units": "percent",
+    "coordinates": "time lon lat",
+    "_FillValue": -9999,
+    "CodeMissingValue": "-9999",
+    "LongName": "\nProbability of liquid precipitation;  estimated with\n                        a diagnostic parameterization using ancillary data\n"
+   }
+  },
+  {
+   "name": "Grid/randomError",
+   "shape": [
+    1,
+    3600,
+    1800
+   ],
+   "dtype": "float32",
+   "chunks": [
+    1,
+    145,
+    1800
+   ],
+   "compression": "gzip",
+   "stored_bytes": 1389034,
+   "attrs": {
+    "DimensionNames": "time,lon,lat",
+    "Units": "mm/hr",
+    "units": "mm/hr",
+    "coordinates": "time lon lat",
+    "_FillValue": -9999.900390625,
+    "CodeMissingValue": "-9999.9",
+    "LongName": "\nRoot-mean-square error estimate for \n                        complete merged microwave-infrared (gauge-adjusted)\n                        precipitation\n"
+   }
+  },
+  {
+   "name": "Grid/time",
+   "shape": [
+    1
+   ],
+   "dtype": "int32",
+   "chunks": [
+    32
+   ],
+   "compression": "gzip",
+   "stored_bytes": 15,
+   "attrs": {
+    "DimensionNames": "time",
+    "Units": "seconds since 1980-01-06 00:00:00 UTC",
+    "units": "seconds since 1980-01-06 00:00:00 UTC",
+    "standard_name": "time",
+    "LongName": "\nRepresentative time of data in \n\t\t\tseconds since 1980-01-06 00:00:00 UTC.\n\t\t\tThe calculation of time does not add leap seconds.\n\t\t\tThe difference due to leap seconds grows with time \n\t\t\tand in 2019 is less than 30 seconds.\n",
+    "bounds": "time_bnds",
+    "axis": "T",
+    "calendar": "julian",
+    "CLASS": "DIMENSION_SCALE"
+   }
+  },
+  {
+   "name": "Grid/time_bnds",
+   "shape": [
+    1,
+    2
+   ],
+   "dtype": "int32",
+   "chunks": [
+    32,
+    2
+   ],
+   "compression": "gzip",
+   "stored_bytes": 18,
+   "attrs": {
+    "DimensionNames": "time,nv",
+    "Units": "seconds since 1980-01-06 00:00:00 UTC",
+    "units": "seconds since 1980-01-06 00:00:00 UTC",
+    "coordinates": "time nv"
+   }
+  }
+ ],
+ "version": {
+  "file_name": "V07C",
+  "header_ProductVersion": "07B",
+  "header_FileName": "3B-HHR-E.MS.MRG.3IMERG.20261221-S233000-E235959.1410.V07C.RT-H5",
+  "produced": "2026-12-22T04:05:25.000Z"
+ },
+ "interval_utc": [
+  "2026-12-21T23:30:00+00:00",
+  "2026-12-22T00:00:00+00:00"
+ ],
+ "interval_note": {
+  "time_bnds_raw": [
+   1481931000,
+   1481932800
+  ],
+  "normalised_by_s": 0
+ },
+ "decode_seconds": 0.126,
+ "cells": {
+  "total": 6480000,
+  "missing": 5806,
+  "zero": 5966135,
+  "positive": 508059,
+  "positive_below_0.03": 31175,
+  "min_positive": 0.009999999776482582,
+  "max": 83.22000122070312
+ },
+ "missing_by_band": {
+  "-90..-80": 0.0,
+  "-80..-60": 0.0,
+  "-60..0": 0.0,
+  "0..60": 0.0,
+  "60..80": 0.0,
+  "80..90": 0.01613
+ },
+ "quality_index": {
+  "missing": 5806,
+  "min": 0.0,
+  "max": 0.9550000429153442,
+  "missing_where_rate_valid": 0,
+  "present_where_rate_missing": 0
+ },
+ "liquid_probability": {
+  "missing": 0,
+  "min": 0,
+  "max": 100
+ },
+ "grid_1deg": {
+  "cells": 64800,
+  "usable": 64750,
+  "partly_sampled": 75,
+  "zero": 48717,
+  "trace_below_0.03": 6759,
+  "at_or_above_0.03": 9274,
+  "max": 32.77997898351367
+ },
+ "grid_0.5deg": {
+  "cells": 259200,
+  "usable": 258932,
+  "partly_sampled": 68,
+  "zero": 216909,
+  "trace_below_0.03": 12635,
+  "at_or_above_0.03": 29388,
+  "max": 45.42598257081595
+ }
+}

@@ -1,0 +1,21 @@
+ok   size and SHA-256 are the pinned ones 
+ok   all 6,480,000 cells bit-identical to the second decoder 
+ok   49 cells equal the provider server (its 2 decimals) max 83.22 at 49.35E -23.25
+ok   the wettest 1-degree cell, 49-50E 24-23S 32.78 mm/h, valid area 1.000000
+ok   Cape Town cell 0.0 mm/h, valid area 1.000000
+ok   Durban cell 0.0 mm/h, valid area 1.000000
+ok   Miami cell 0.0467 mm/h, valid area 1.000000
+ok   just east of the dateline 0.0 mm/h, valid area 1.000000
+ok   just west of the dateline 0.0533 mm/h, valid area 1.000000
+ok   68-69E 88-89N, partly missing 0.0 mm/h, valid area 0.993000
+ok   34-35E 89-90N, 0.749995 valid, just below the cutoff None mm/h, valid area 0.749995
+ok   refused: renamed V07B REFUSED: file name is not an IMERG Early V07C half hour: 3B-HHR-E.MS.MRG.3IMERG.20261221-S233000-E235959.1410.
+ok   refused: renamed Late run REFUSED: file name is not an IMERG Early V07C half hour: 3B-HHR-L.MS.MRG.3IMERG.20261221-S233000-E235959.1410.
+ok   refused: renamed to the previous half hour REFUSED: time_bnds start 2026-12-21 23:30:00+00:00 is not the file name start 2026-12-21 23:00:00+00:00
+ok   refused: renamed to end at 00:00:00 REFUSED: file name end E000000 is not the last second of this half hour, E235959
+ok   refused: cut to 3,000,000 bytes REFUSED: Unable to synchronously open file (truncated file: eof = 3000000, sblock->base_addr = 0, stored_eof =
+ok   refused: units changed to an amount REFUSED: units 'mm': not a rate in mm/h
+imerg_realcheck: 17 passed, 0 failed
+imerg_realcheck [BREAK=transpose]: 9 passed, 8 failed
+imerg_realcheck [BREAK=shift-one]: 11 passed, 6 failed
+imerg_realcheck [BREAK=north-first]: 10 passed, 7 failed

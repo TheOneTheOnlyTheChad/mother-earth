@@ -1,0 +1,44 @@
+{
+ "read_and_validate_s": 0.104,
+ "source_bytes": 6879366,
+ "precipitation_stored_bytes": 1220827,
+ "1deg": {
+  "cells": 64800,
+  "bytes": 194400,
+  "gzip9": 23816,
+  "max_error_mm_h": 0.0019999561156231207,
+  "positive_cells": 16033,
+  "positive_below_half_step_shown_as_0.004": 1654,
+  "max_mm_h": 32.77997898351367,
+  "aggregate_and_encode_s": 0.118,
+  "brotli11": 19448
+ },
+ "0.5deg": {
+  "cells": 259200,
+  "bytes": 777600,
+  "gzip9": 70019,
+  "max_error_mm_h": 0.001999999776482582,
+  "positive_cells": 42023,
+  "positive_below_half_step_shown_as_0.004": 2008,
+  "max_mm_h": 45.42598257081595,
+  "aggregate_and_encode_s": 0.184,
+  "brotli11": 55929
+ },
+ "0.1deg": {
+  "cells": 6480000,
+  "bytes": 19440000,
+  "gzip9": 809415,
+  "max_error_mm_h": 0.0020000000000024443,
+  "positive_cells": 508059,
+  "positive_below_half_step_shown_as_0.004": 0,
+  "max_mm_h": 83.22000122070312,
+  "aggregate_and_encode_s": 1.013,
+  "brotli11": 628129
+ },
+ "smoothing": {
+  "1deg_cells_with_a_native_cell_at_or_above_10": 639,
+  "median_1deg_mean_there": 2.4704931883574752,
+  "median_native_max_there": 15.670000076293945
+ },
+ "peak_rss_mb_this_whole_measurement": 455
+}

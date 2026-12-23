@@ -11,10 +11,10 @@ def ok(n, c, got=''):
     else: nfail += 1; print('FAIL ', n, got)
 NAME = '3B-HHR-E.MS.MRG.3IMERG.20261221-S233000-E235959.1410.V07C.HDF5'; F = T.FILL
 START = int((T.dt.datetime(2026, 12, 21, 23, 30, tzinfo=T.dt.timezone.utc) - T.EPOCH).total_seconds())
-def make(d, name=NAME, p=None, units='mm/hr', fill=F, tb=(START, START + 1799), latflip=False, shape=None, extra=None):
+def make(d, name=NAME, p=None, units='mm/hr', fill=F, tb=(START, START + 1799), latflip=False, shape=None, extra=None, head=None):
     f = os.path.join(d, name)
     with h5py.File(f, 'w') as h:
-        g = h.create_group('Grid'); a = np.zeros((1, 3600, 1800), 'f4') if p is None else p[None]
+        h.attrs['FileHeader'] = np.bytes_(head or f'AlgorithmID=3IMERGHH;\nFileName={name[:-5]}.RT-H5;\nProductVersion=07B;\n'); g = h.create_group('Grid'); a = np.zeros((1, 3600, 1800), 'f4') if p is None else p[None]
         if shape: a = a.reshape(shape)
         s = g.create_dataset('precipitation', data=a, compression='gzip', compression_opts=1); s.attrs['units'] = np.bytes_(units); s.attrs['_FillValue'] = np.float32(fill)
         for k, v in (extra or {}).items(): s.attrs[k] = v
@@ -55,10 +55,14 @@ ok('polar cell: half the rows but only a quarter of the area is valid', abs(s[17
 ok('polar cell: unequal areas weight the mean', abs(r[179, 20] - 6 * (1 - num / den)) < 1e-5, (r[179, 20], 6 * (1 - num / den)))
 ok('a trace stays above zero', 0 < r[170, 10] < .03 and abs(r[170, 10] - .01 * area(1700) / 10 / sum(area(j) for j in range(1700, 1710))) < 1e-9, r[170, 10])
 q = np.zeros((3600, 1800), 'f4'); q[0:5, 900:905] = F; _, sq = agg(q, q != F)
-ok('exactly at the cutoff is judged on full precision', bool(np.isfinite(agg(q, q != F)[0][90, 0])) == bool(sq[90, 0] >= .75), sq[90, 0])
+ok('a real near-miss, 0.749995, is refused though it rounds to 75 %', .7499 < sq[90, 0] < .75 and round(sq[90, 0] * 100) == 75 and np.isnan(agg(q, q != F)[0][90, 0]), sq[90, 0])   # exactly at the cutoff: imerg_measure.test.py
 refuse('Late run refused', 'file name', name=NAME.replace('HHR-E', 'HHR-L')); refuse('V07B refused', 'file name', name=NAME.replace('V07C', 'V07B')); refuse('V08 refused', 'file name', name=NAME.replace('V07C', 'V08A'))
 refuse('accumulation in mm refused', 'units', units='mm'); refuse('rounded fill refused', 'fill', fill=-9999.9 + .5); refuse('scale factor refused', 'scale', extra={'scale_factor': .1})
 refuse('lat-lon order refused', 'shape', shape=(1, 1800, 3600)); refuse('north-first latitudes refused', 'latitudes', latflip=True)
 refuse('hour-long bounds refused', 'span', tb=(START, START + 3600)); refuse('bounds from another slot refused', 'start', tb=(START + 1800, START + 3600))
+refuse('a file name ending at 00:00:00 refused', 'end', name=NAME.replace('E235959', 'E000000'))
+refuse('header that says 07C refused', 'ProductVersion', head='AlgorithmID=3IMERGHH;\nFileName=' + NAME[:-5] + '.RT-H5;\nProductVersion=07C;\n'); refuse('header naming another file refused', 'FileName', head='AlgorithmID=3IMERGHH;\nFileName=' + NAME[:-5].replace('V07C', 'V07B') + '.RT-H5;\nProductVersion=07B;\n')
+refuse('an all-missing file refused as no data', 'no data', p=np.full((3600, 1800), F, 'f4'))
+with tempfile.TemporaryDirectory() as d: Z = T.report(T.read(make(d))); ok('an all-zero file is valid and reads as zero', Z['cells']['zero'] == 6480000 and Z['cells']['min_positive'] is None and Z['grid_0.5deg']['zero'] == 259200, Z['cells'])
 n = np.zeros((3600, 1800), 'f4'); n[5, 5] = -1; refuse('a negative that is not the fill refused', 'neither', p=n)
 print(f'imerg_proof (synthetic){" [BREAK=" + B + "]" if B else ""}: {npass} passed, {nfail} failed'); sys.exit(1 if nfail else 0)

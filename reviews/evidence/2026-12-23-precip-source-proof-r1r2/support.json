@@ -1,0 +1,49 @@
+{
+ "valid_cells_with_both_same_cell_intermediate_fields_missing": {
+  "cells": 1290931,
+  "pct_of_native_cells": 19.9218,
+  "of_those_zero_pct": 96.7809
+ },
+ "quality_index_0": {
+  "cells": 40205,
+  "zero_rate": 40205,
+  "northernmost_lat": -80.04999542236328
+ },
+ "positive_cells_below_50pct_liquid_pct": 22.2,
+ "missing_lat_range": [
+  88.94999694824219,
+  89.94999694824219
+ ],
+ "bands": {
+  "-90..-60": {
+   "IR": 0.0,
+   "MW": 0.313,
+   "zero": 0.966,
+   "median_QI": 0.37
+  },
+  "-60..-30": {
+   "IR": 0.987,
+   "MW": 0.286,
+   "zero": 0.892,
+   "median_QI": 0.64
+  },
+  "-30..30": {
+   "IR": 1.0,
+   "MW": 0.264,
+   "zero": 0.912,
+   "median_QI": 0.49
+  },
+  "30..60": {
+   "IR": 0.987,
+   "MW": 0.357,
+   "zero": 0.889,
+   "median_QI": 0.52
+  },
+  "60..90": {
+   "IR": 0.0,
+   "MW": 0.504,
+   "zero": 0.959,
+   "median_QI": 0.27
+  }
+ }
+}

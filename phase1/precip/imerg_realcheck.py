@@ -23,20 +23,20 @@ for l in rows:
 ok('49 cells equal the provider server (its 2 decimals)', len(got) == 49 and all(abs(float(p[i, j]) - x) < 1e-5 for i, j, x in got), f'max {max(x for *_, x in got)} at {d["lon"][2293]:.2f}E {d["lat"][667]:.2f}')
 r, s = T.aggregate(p, v)
 area = lambda j: math.sin(math.radians(-90 + (j + 1) / 10)) - math.sin(math.radians(-90 + j / 10))
-for i, j, name in ((229, 66, 'the wettest 1-degree cell, 49-50E 24-23S'), (198, 56, 'Cape Town cell'), (210, 60, 'Durban cell'), (99, 115, 'Miami cell'), (0, 89, 'just east of the dateline'), (359, 89, 'just west of the dateline'), (248, 178, '68-69E 88-89N, partly missing'), (214, 179, '34-35E 89-90N, below the 75 % cutoff')):
+for i, j, name in ((229, 66, 'the wettest 1-degree cell, 49-50E 24-23S'), (198, 56, 'Cape Town cell'), (210, 60, 'Durban cell'), (99, 115, 'Miami cell'), (0, 89, 'just east of the dateline'), (359, 89, 'just west of the dateline'), (248, 178, '68-69E 88-89N, partly missing'), (214, 179, '34-35E 89-90N, 0.749995 valid, just below the cutoff')):
     a = g = t = 0.
     for x in range(i * 10, i * 10 + 10):
         for y in range(j * 10, j * 10 + 10):
             w = area(y); t += w
             if q[x, y] != T.FILL: g += w; a += w * float(q[x, y])
     want = a / g if g / t >= .75 else None; mine = float(r[j, i]) if np.isfinite(r[j, i]) else None
-    ok(name, (want is None) == (mine is None) and (want is None or mine is None or abs(want - mine) < 1e-9) and abs(g / t - s[j, i]) < 1e-9, f'{want if want is None else round(want, 4)} mm/h, valid area {g / t:.4f}')
+    ok(name, (want is None) == (mine is None) and (want is None or mine is None or abs(want - mine) < 1e-9) and abs(g / t - s[j, i]) < 1e-9, f'{want if want is None else round(want, 4)} mm/h, valid area {g / t:.6f}')
 name = os.path.basename(path)
 with tempfile.TemporaryDirectory() as t:
     amt = os.path.join(t, 'edit.h5'); open(amt, 'wb').write(raw)
     with h5py.File(amt, 'r+') as h: h['Grid/precipitation'].attrs['units'] = np.bytes_('mm')
     allu = open(amt, 'rb').read()
-    for why, nm, data in (('renamed V07B', name.replace('V07C', 'V07B'), raw), ('renamed Late run', name.replace('HHR-E', 'HHR-L'), raw), ('renamed to the previous half hour', name.replace('S233000-E235959.1410', 'S230000-E232959.1380'), raw), ('cut to 3,000,000 bytes', name, raw[:3000000]), ('units changed to an amount', name, allu)):
+    for why, nm, data in (('renamed V07B', name.replace('V07C', 'V07B'), raw), ('renamed Late run', name.replace('HHR-E', 'HHR-L'), raw), ('renamed to the previous half hour', name.replace('S233000-E235959.1410', 'S230000-E232959.1380'), raw), ('renamed to end at 00:00:00', name.replace('E235959', 'E000000'), raw), ('cut to 3,000,000 bytes', name, raw[:3000000]), ('units changed to an amount', name, allu)):
         g = os.path.join(t, nm); open(g, 'wb').write(data); R = subprocess.run([sys.executable, os.path.join(HERE, 'imerg_proof.py'), g], capture_output=True, text=True)
         ok('refused: ' + why, R.returncode == 2 and R.stdout.startswith('REFUSED'), R.stdout.strip()[:110].replace(t, ''))
 print(f'imerg_realcheck{" [BREAK=" + B + "]" if B else ""}: {n[0]} passed, {n[1]} failed'); sys.exit(1 if n[1] else 0)

@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 23 Dec 2026
 
+## 23 Dec, 13:11 SAST (clock reading): **ME-002 assessment rev 2: GPT's R1/R2 corrected on `precip-source-assessment`** (assessment only; not merged); HOLD for his focused recheck
+- **Chad's decision (23 Dec), P3/P5:** "use 0.5° cells and raise the decoded numerical-frame ceiling to 800,000 bytes, including required state/coverage channels and any frame header." Compressed transfer is reported separately. The intended feature is an interactive, automatically updating layer; a dated fixture is only its first validation step.
+- GPT's review (REVISE) and evidence filed unchanged; master v69 (99,610 B, `c9c833ac…d7d4`) adopted unchanged at `e607a560`, then reconciled in the same file: 100,497 B, `ba2da262…d62b`, awaiting his sync.
+- **R1:** zero-only frames encode; no-data frames, wrong file-name ends, negative rates and frames over the ceiling are refused; the V07C-name/07B-header contract is checked. New tests: 25/11 on `5fc9f6ed`, 36/0 now. Reader 28/0, real file 17/0, all breaks fail. **R2:** the 682 catalogue records were never kept, so those figures are marked not reproducible; memory and unpack figures remeasured with a kept harness.
+- Served comparison on a clean export: equal, 214 paths; in-force manifest `100717bc…6842` and verifier `976b17d1…9845` unchanged. No granule download, account step, UI, collector, spending, merge or deployment. **HOLD.**
+
 ## 23 Dec, 12:33 SAST (clock reading): **ME-002 precipitation source proof complete on `precip-source-assessment`** (assessment only; not merged); HOLD for GPT review
 - One real IMERG Early V07C file (21 Dec 23:30 to 24:00 UTC; 6,879,366 B, `003149e2…9735`) retrieved through Chad's own login, kept privately on the Mac and recovered from there with the same hash. All 6,480,000 cells match a second decoder; 49 match NASA's own server. Real-file checks 16/0, synthetic 23/0, every break fails as required.
 - Open decision (P3/P5): 0.5° cells at 777,600 B decoded, recommended, or 1° at 194,400 B within the spec's 250,000 target. 1° smears scattered showers. Unattended access, phones and drawing cost are untested.

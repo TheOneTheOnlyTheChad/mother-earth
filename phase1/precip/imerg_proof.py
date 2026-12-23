@@ -26,8 +26,16 @@ def interval(name, tb):
     a, b = int(tb[0]), int(tb[1]); s = EPOCH + dt.timedelta(seconds=a)
     need(s == start, f'time_bnds start {s} is not the file name start {start}')
     need(b - a in (1799, 1800), f'time_bnds span {b - a} s is not a half hour')
+    last = (start + dt.timedelta(seconds=1799)).strftime('%H%M%S'); need(m[3] == last, f'file name end E{m[3]} is not the last second of this half hour, E{last}')
     need(int(m[4]) == start.hour * 60 + start.minute, 'minute-of-day field disagrees with the start')
     return start, start + dt.timedelta(minutes=30), {'time_bnds_raw': [a, b], 'normalised_by_s': 1800 - (b - a)}
+
+def contract(name, header):
+    """The V07C contract seen on 23 Dec 2026: the NAME says V07C, the header says ProductVersion=07B and repeats the name. The header alone cannot identify V07C."""
+    h = dict(x.strip().split('=', 1) for x in str(header.get('FileHeader', '')).split(';') if '=' in x)
+    need(h.get('AlgorithmID') == '3IMERGHH' and h.get('ProductVersion') == '07B', f"header AlgorithmID/ProductVersion {h.get('AlgorithmID')}/{h.get('ProductVersion')}, expected 3IMERGHH/07B")
+    need(h.get('FileName', '').rsplit('.', 1)[0] == name.rsplit('.', 1)[0], f"header FileName {h.get('FileName')} is not this file's name")
+    return h
 
 def read(path):
     raw = open(path, 'rb').read(); name = re.split(r'[\\/]', path)[-1]; t0 = time.perf_counter()
@@ -49,8 +57,9 @@ def read(path):
         p = P[0]; q = G['precipitationQualityIndex'][0] if 'precipitationQualityIndex' in G else None
         liq = G['probabilityLiquidPrecipitation'][0] if 'probabilityLiquidPrecipitation' in G else None
         header = attrs(f); gh = attrs(G)
+    contract(name, header)
     bad = ~np.isfinite(p) | ((p < 0) & (p != FILL)); need(not bad.any(), f'{int(bad.sum())} values are neither valid nor the fill')
-    valid = p != FILL
+    valid = p != FILL; need(valid.any(), 'no data: every cell is missing')                 # deliberate: never a successful, empty picture
     return dict(name=name, bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest(), start=start, end=end, tinfo=tinfo, header=header, grid_header=gh,
                 inventory=inv, p=p, valid=valid, q=q, liq=liq, lon=lon, lat=lat, decode_s=time.perf_counter() - t0)
 
@@ -70,8 +79,7 @@ def report(d):
     p, v = d['p'], d['valid']; x = p[v]; lat = d['lat']
     band = lambda a, b: (lat >= a) & (lat < b)
     out = {k: d[k] for k in ('name', 'bytes', 'sha256', 'header', 'grid_header', 'inventory')}
-    fh = str(d['header'].get('FileHeader', '')); m = re.search(r'ProductVersion=([^;]+);', fh); inner = m[1].strip() if m else None
-    out['version'] = {'file_name': NAME.match(d['name'])[5], 'header_ProductVersion': inner, 'agree': inner is not None and 'V' + inner == NAME.match(d['name'])[5]}   # reported, not refused: see the packet
+    h = contract(d['name'], d['header']); out['version'] = {'file_name': NAME.match(d['name'])[5], 'header_ProductVersion': h['ProductVersion'], 'header_FileName': h['FileName'], 'produced': h.get('GenerationDateTime')}
     out['interval_utc'] = [d['start'].isoformat(), d['end'].isoformat()]; out['interval_note'] = d['tinfo']; out['decode_seconds'] = round(d['decode_s'], 3)
     out['cells'] = {'total': int(p.size), 'missing': int((~v).sum()), 'zero': int((x == 0).sum()), 'positive': int((x > 0).sum()),
                     'positive_below_0.03': int(((x > 0) & (x < .03)).sum()), 'min_positive': float(x[x > 0].min()) if (x > 0).any() else None, 'max': float(x.max()) if x.size else None}

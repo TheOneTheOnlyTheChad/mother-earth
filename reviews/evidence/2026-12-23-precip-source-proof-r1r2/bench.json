@@ -1,0 +1,61 @@
+{
+ "machine": "Linux x86_64, 2 cores, Python 3.13.18, Node v22.24.0",
+ "reader_and_report_peak_mb": {
+  "runs": [
+   281,
+   281,
+   281,
+   281,
+   281
+  ],
+  "median": 281
+ },
+ "whole_measurement_peak_mb": {
+  "runs": [
+   455,
+   455,
+   455,
+   455,
+   455
+  ],
+  "median": 455
+ },
+ "frame_bytes_decoded": 777600,
+ "node_unpack_0.5deg": [
+  {
+   "cells": 259200,
+   "usable": 258932,
+   "first_ms": 27.714,
+   "median_ms": 0.822,
+   "max_ms": 27.714
+  },
+  {
+   "cells": 259200,
+   "usable": 258932,
+   "first_ms": 5.078,
+   "median_ms": 0.876,
+   "max_ms": 7.722
+  },
+  {
+   "cells": 259200,
+   "usable": 258932,
+   "first_ms": 5.716,
+   "median_ms": 0.926,
+   "max_ms": 11.883
+  },
+  {
+   "cells": 259200,
+   "usable": 258932,
+   "first_ms": 5.99,
+   "median_ms": 1.35,
+   "max_ms": 9.197
+  },
+  {
+   "cells": 259200,
+   "usable": 258932,
+   "first_ms": 4.562,
+   "median_ms": 0.831,
+   "max_ms": 6.767
+  }
+ ]
+}

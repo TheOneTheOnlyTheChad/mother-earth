@@ -1,0 +1,13 @@
+New tests against the reviewed head 5fc9f6ed
+FAIL  all-zero 0.5-degree frame encodes crashed: ValueError: zero-size array to reduction operation maximum which has no identity
+FAIL  ... to 777,600 bytes, every cell a complete zero 
+FAIL  all-missing frame is refused as no data crashed: ValueError: zero-size array to reduction operation maximum which has no identity
+FAIL  data everywhere below the cutoff is also no data crashed: ValueError: zero-size array to reduction operation maximum which has no identity
+FAIL  one valid zero among missing: one zero, the rest missing crashed: ValueError: zero-size array to reduction operation maximum which has no identity
+FAIL  a negative rate is refused, not read as zero None
+FAIL  a frame over 800,000 decoded bytes is refused crashed: ValueError: zero-size array to reduction operation maximum which has no identity
+FAIL  S233000-E000000 refused accepted
+FAIL  S233000-E235958 refused accepted
+FAIL  S233000-E232959 refused accepted
+FAIL  S233000-E002959 refused accepted
+imerg_measure (synthetic): 25 passed, 11 failed

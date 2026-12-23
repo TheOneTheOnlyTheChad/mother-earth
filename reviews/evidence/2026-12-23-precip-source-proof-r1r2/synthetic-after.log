@@ -1,0 +1,10 @@
+imerg_measure (synthetic): 36 passed, 0 failed
+imerg_measure (synthetic) [BREAK=missing-as-zero]: 34 passed, 2 failed
+imerg_measure (synthetic) [BREAK=trace-to-zero]: 34 passed, 2 failed
+imerg_measure (synthetic) [BREAK=partial-lost]: 33 passed, 3 failed
+imerg_measure (synthetic) [BREAK=strict-cutoff]: 33 passed, 3 failed
+imerg_proof (synthetic): 28 passed, 0 failed
+imerg_proof (synthetic) [BREAK=missing-as-zero]: 23 passed, 5 failed
+imerg_proof (synthetic) [BREAK=transpose]: 19 passed, 9 failed
+imerg_proof (synthetic) [BREAK=flat-area]: 26 passed, 2 failed
+imerg_proof (synthetic) [BREAK=cutoff-loose]: 26 passed, 2 failed
