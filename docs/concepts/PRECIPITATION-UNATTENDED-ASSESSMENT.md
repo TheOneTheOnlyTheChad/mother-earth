@@ -24,8 +24,8 @@
 | Renew tokens without the password, and survive a failed save | **Proved with synthetic tokens** against NASA's published rules; **never tried live** |
 | How late NASA's files arrive | **Measured** on 14,130 retained catalogue rows |
 | Cost | **Calculated** from current prices; not metered |
-| A Worker can reach NASA, and a token works through its redirects | **Not proved** |
-| Memory inside Cloudflare's 128 MB limit | **Not proved**: local runs do not enforce it |
+| A Worker can reach NASA, and a token works through its redirects | **Proved once, live**, 23 December (`reviews/2026-12-23-precip-probe-result.md`) |
+| Memory inside Cloudflare's 128 MB limit | **One live file ran without a limit error**; peak not measured |
 | Real successive half hours, and a real outage and recovery | **Not proved** (operational gate) |
 
 ## 1. Login and retrieval
@@ -170,7 +170,9 @@ The allowances are shared with the hub. The last account reading, from November,
 
 Decision 4 does not depend on 1 to 3.
 
-## 7. Proposed probe: one real download (not started)
+## 7. Probe: one real download (done 23 December, passed)
+
+**Result: `reviews/2026-12-23-precip-probe-result.md`.** The text below is the plan as GPT reviewed it.
 
 | | |
 |---|---|

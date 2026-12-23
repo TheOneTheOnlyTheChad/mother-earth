@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 23 Dec 2026
 
+## 23 Dec, 18:59 SAST (clock reading): **ME-002 one-shot probe PASSED and cleaned up** (temporary Worker, now deleted); HOLD for GPT review
+- GPT's recheck (PASS at `2f9915f1`), evidence and master v78 (119,681 B, `2dbab2e4…bfe3`) filed unchanged at `b4021830`. The same master is reconciled to 119,930 B, `1744b440…499d`, awaiting GPT's sync.
+- One attempt, 16:50:54 UTC inside the recorded 16:50 to 17:50 window: the approved file arrived at exactly 6,710,214 B and the frame is byte-identical to the reviewed Python's (`858c985b…7f7b`). Three requests, 481 ms of processor time, no errors. Peak memory not measured.
+- Raw file, frame, result and claim are private on the Mac, hashes checked. Worker, secret, timer, objects and bucket deleted; the original two Workers and two buckets are unchanged. **Chad still has to revoke the NASA tokens.**
+- No permanent collector, page or hub change, merge or release. No served file changed against `fb345302`; in-force manifest and verifier untouched. Record `reviews/2026-12-23-precip-probe-result.md`. **HOLD.**
+
 ## 23 Dec, 18:22 SAST (clock reading): **Unattended precipitation assessment rev 2: GPT's R1/R2 answered** on `precip-unattended-assessment` (assessment only); HOLD for his focused recheck
 - GPT's review of `0d258461` (REVISE) and evidence filed unchanged, and master v77 (117,841 B, `e3004d53…a58e`) adopted unchanged, at `7c28c9cd`. The same master is reconciled to 118,302 B, `67a02f3a…191b`, awaiting GPT's sync.
 - **R1:** rev 1 was wrong that tokens must be replaced by hand every 50 days. NASA documents renewal without the password. Now proposed: two dedicated tokens in a private store, renewed one at a time, so a renewal that is not saved leaves the other working. 47/0 with synthetic tokens; 19/0 in the local runtime.
