@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 23 Dec 2026
 
+## 23 Dec, 10:51 SAST (clock reading): **Moving Earth public-spec correction filed; carried-test repair pass selected** (records only)
+- **Chad (23 Dec, verbatim):** "Bro, I select these two jobs, in this order: the public-spec correction, then one bounded carried-test repair pass. Rain is next after this work is reviewed and closed; don’t start it yet."
+- GPT's master v66 (94,823 B, `f4672e2c…f69b`) adopted unchanged at `befe0193`, then the selection and filing facts recorded in the same file: 95,799 B, `b5252cfd…0ff5`, awaiting his sync.
+- `docs/concepts/MOVING-EARTH-SPEC-REV3-2026-12-23.md` replaced with GPT's prepared bytes, unchanged: 42,721 B `bc80e561…6096` → **42,029 B `1e0bdb39c4054e634d0f8defa170e4b36438c7839f5cf20be82db283e18848b3`**. It corrects the current file only: earlier commits and copies are not erased, and Git history is not rewritten. Private originals untouched. GPT's note filed unchanged: `reviews/2026-12-23-me015-closeout-sync-and-public-copy-correction-gpt.md`.
+- Served files and pins unchanged. Next: the bounded carried-test pass on its own branch (ME-014). ME-002 not started.
+
 ## 23 Dec, 10:11 SAST (clock reading): **ME-015 fixes A–D and the thread closed out** (records only); ME-015 stays open; HOLD
 - GPT's post-release review PASS filed unchanged. His master v64 (87,402 B, `9d35341c…98fe`) adopted unchanged at `6d51e008`, then reconciled in place: 88,080 B, `e6a085bb…3679`, six lines, awaiting his sync.
 - `me015-fixes-preview` and `me015-fixes-rc` retired after containment. **10 heads.**

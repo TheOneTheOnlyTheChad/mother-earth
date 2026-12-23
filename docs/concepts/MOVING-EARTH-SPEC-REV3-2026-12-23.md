@@ -4,7 +4,7 @@
 Project specification revision 3 — 23 December 2026
 Single backlog: ME-049 / SPEC-018. Status: research revision completed for filing; candidate remains unselected. Source-product assessment and the normal preview/review/release process are still required before implementation or publication.
 
-Owner-supplied draft, revision 2 and the exact revision 3 are retained in the private reviewer intake. This repository filing copy replaces private Library identifiers and the owner-specific Downloads path with portable custody references; scientific scope, source outcomes, specimen identity, limitations and acceptance requirements are unchanged. This revision incorporates the recorded Chrome access checks, preserved NGL history, bounded GeoNet response, owner-reported Netherlands VPN comparison and delayed page observations. It remains unselected; research completion is not scientific-data validation or implementation approval. The single master backlog is authoritative.
+Owner-supplied draft, revision 2 and the exact revision 3 are retained in the private reviewer intake. This repository filing copy replaces private Library identifiers and the owner-specific Downloads path with portable custody references; scientific scope, source outcomes, specimen identity, limitations and acceptance requirements are unchanged. This revision incorporates recorded source-access checks, the preserved NGL history, a bounded GeoNet response and delayed page observations. Personal connection details and session housekeeping are retained only in the private access record. It remains unselected; research completion is not scientific-data validation or implementation approval. The single master backlog is authoritative.
 
 This document authorises no production changes, new subscriptions, institutional enquiries or recurring collectors. Follow the project's current owner-approval and release process. Reconcile this proposal with the current repository and single backlog; do not assume older project status remains current.
 
@@ -64,9 +64,9 @@ Global context may include the Mid-Atlantic Ridge, East Pacific Rise, Red Sea an
 
 ## 4. Actual sources, access, registration and permissions
 
-The source findings below combine the earlier documented review with the owner's Chrome checks on 23 December 2026. A real NGL ASCII history was downloaded and inspected for bytes, header, row count and date bounds. A bounded GeoNet response was read and summarised. No SAR raster, raw RINEX, plate bundle or authenticated scientific service was acquired or numerically validated. No account was created, provider contacted, payment made, or production changed.
+The source findings below combine the earlier documented review with recorded browser checks on 23 December 2026. A real NGL ASCII history was downloaded and inspected for bytes, header, row count and date bounds. A bounded GeoNet response was read and summarised. No SAR raster, raw RINEX, plate bundle or authenticated scientific service was acquired or numerically validated. No account was created, provider contacted, payment made, or production changed.
 
-Initial Chrome network conditions were not independently measured. The owner later reported enabling a Netherlands VPN. Some earlier tabs finished loading after their navigation calls had timed out; the final observations below supersede any shorthand that those homepages were wholly inaccessible. The full sequence is in MOVING-EARTH-CHROME-ACCESS-CHECK-2026-12-23.md. A timeout, client block, server error, account gate and published geographic restriction remain distinct.
+Access results are specific to the tested routes and network conditions. Some pages finished loading after navigation timeouts; their final readable content supersedes initial timeout-only conclusions. Personal connection details and the full diagnostic sequence are retained privately. A timeout, client block, server error, account gate and published geographic restriction remain distinct.
 
 | Source/product | Demonstrated access | Registration and reuse position | Assessment still needed |
 |---|---|---|---|
@@ -105,7 +105,7 @@ Separate real-time terms: https://www.earthscope.org/data/gnss-realtime/
 
 Use: selected GNSS, borehole strain and related instruments. The prior review read the archive-origin CC BY 4.0 policy, with attribution/change notices and exceptions for previously more restrictive contributing-provider terms. Check each selected product; this is not a blanket grant for every EarthScope-associated dataset.
 
-The 2 December 2026 notice was read directly in Chrome. It permits anonymous downloads up to 1 GB/day from 15 December, tracked by IP; registered users have a stated 1 TB/day quota. It exempts station metadata such as fdsnws-station and identifies direct-cloud/AWS Open Data exceptions. Confirm the selected geodetic endpoint's applicability. No EarthScope archive file or sign-in workflow was tested here. A shared exit IP may share the anonymous quota; VPN use is not a way to evade quotas.
+The 2 December 2026 notice was read directly in Chrome. It permits anonymous downloads up to 1 GB/day from 15 December, tracked by IP; registered users have a stated 1 TB/day quota. It exempts station metadata such as fdsnws-station and identifies direct-cloud/AWS Open Data exceptions. Confirm the selected geodetic endpoint's applicability. No EarthScope archive file or sign-in workflow was tested here. Anonymous usage limits apply to the shared public IP, not separately to each user behind it.
 
 Dedicated real-time GNSS streams have separate account/licence arrangements, including free qualifying noncommercial access and commercial terms. They remain outside the first increment. Verify exact endpoint/product terms if selected; keep tokens server-side.
 
@@ -137,7 +137,7 @@ Official catalogue mirror: https://catalog.data.gov/dataset/interferometric-synt
 
 Use: a dated Sentinel-1 radar case study. The XML metadata and eventually loaded direct USGS release page explicitly identify CC0 1.0; the XML states no access constraints. Credit Bagnardi et al. (2026), USGS, the DOI and applicable Sentinel attribution. No paid-access or account requirement was established for this release.
 
-Access sequence: initial navigations timed out; with the owner-reported Netherlands VPN, the DOI reached ScienceBase but displayed Cloudflare 502 Bad Gateway with host error. USGS XML remained readable. At close-out the earlier direct release-page tab had finished loading and its title, description, rights and release link were read. That later result supersedes a blanket “USGS landing page inaccessible” statement. Delayed load and VPN effects cannot be separated from these observations. The ScienceBase assets still were not retrieved; a readable landing page is not an asset-download test.
+Access result: initial navigations timed out; a subsequent DOI attempt reached ScienceBase and returned a 502 host error. USGS XML remained readable, and the direct release page eventually loaded. This does not establish a working ScienceBase asset transfer or identify why access differed between attempts. A readable landing page is not an asset-download test.
 
 Metadata describes ascending T087 (5 December 2024–23 March 2025) and descending T079 (17 December 2024–27 February 2025), wrapped phase near ±π radians, approximately 12 m pixels, and no applied masking, filtering or atmospheric correction. These are source descriptions, not independently validated raster properties. Inspect acquisition pairs, units, NoData/coherence semantics and actual files before implementation. Any application mask or correction must be distinguished from upstream processing.
 
@@ -184,9 +184,9 @@ Registration-page link exposed by homepage: http://www.trignet.co.za/RegisterAcc
 
 The official NGI description and later loaded TrigNet homepage were read. The homepage, carrying a stated update date of 12 February 2026, describes free RINEX post-processing data, a Reference Data Shop, station information and real-time corrections. It expressly requires website registration for the free real-time service and describes username/password authentication. No registration form was submitted or account created. Do not assume that registration is mandatory for every FTP file or that the availability of the form settles archive authentication.
 
-Geographic restriction now documented: TrigNet's homepage says FTP access is restricted to users within Africa; outside-Africa users may email a public IP address to request whitelisting. This restriction is stated for FTP, not inferred from the HTTPS failure or assigned to the whole website. Do not contact the provider or disclose the owner's IP without a specific instruction. A Netherlands VPN is outside the stated region and should not be proposed as a remedy for this FTP restriction.
+Geographic restriction now documented: TrigNet's homepage says FTP access is restricted to users within Africa; outside-Africa users may email a public IP address to request whitelisting. This restriction is stated for FTP, not inferred from the HTTPS failure or assigned to the whole website. Any provider contact or IP disclosure requires a specific owner instruction. Connections outside Africa do not satisfy the advertised FTP access region; the published whitelisting process is a separate option.
 
-Access sequence: HTTPS returned connection refused initially and connection reset during the Netherlands comparison. HTTP initially reported blocked by client, but that same earlier tab later became readable. The final readable homepage supersedes “TrigNet wholly inaccessible”; it does not prove that a login, archive transfer or data service worked. Do not disable browser protections or enter credentials over an unverified insecure route. If authenticated use is later selected, establish an appropriate secure official route first.
+Access result: tested HTTPS attempts returned connection failures; the HTTP homepage eventually became readable. This demonstrates homepage access only, not a successful login, archive transfer or data service. If authenticated use is later selected, establish an appropriate secure official route first.
 
 The homepage advertises station information, coordinate lists and raw RINEX products, not a ready validated plate-motion history. Raw observations require a separate processing plan. Current station continuity, archive availability, redistribution/derived-public-display rights and automated-use terms remain open. Free of charge is not a redistribution licence.
 
@@ -302,7 +302,7 @@ The NGL file has already been downloaded. Do not ask the owner to keep it indefi
 - Recover from the saved evidence archive, verify the member hash, and extract to the selected repository's dated assessment/evidence directory when this programme is picked up. Keep private intake packets out of public Git. Ship only independently reviewed, appropriately licensed selected assets and source notices.
 - Keep source bytes unchanged, preserve transformations separately and record which exact product is assessed. A new upstream file may differ and must not overwrite this evidence sample.
 - The completed ZIP contains the NGL sample, access report, this revision 3 specification, manifest and cleanup record. It does not contain SAR rasters, the GPlates bundle, raw TrigNet files or the full GeoNet response.
-- Cleanup outcome: the archived sample was hash-verified before attempting removal of the loose Downloads copy. macOS returned Operation not permitted, so the loose original still remained at close-out; the owner can move that one file to Trash. All 20 research tabs were closed.
+- Loose working copies may be removed after verifying the preserved archive member. Detailed session cleanup outcomes are private records; the archive, not a Downloads copy, is the recovery source.
 - Owner preference: preserve and verify the durable evidence copy before cleaning loose downloads; remove only known task files and do not clear unrelated Downloads contents.
 
 ## 10. Explicit verification register
@@ -315,7 +315,7 @@ V03 EarthScope: exact product licences, contributing-provider restrictions, arch
 
 V04 GeoNet — partially resolved: both dataset records explicitly list CC BY 3.0 NZ; anonymous AUCK query returned three metre-valued series. Still preserve a fixed dated sample, verify reference/epoch and formal-error semantics, and assess rate limits/cache cadence.
 
-V05 USGS Ethiopia — CC0 and descriptive metadata directly confirmed; direct release page eventually read. ScienceBase returned a 502 host error in the Netherlands comparison. Actual radar retrieval, acquisition inventory, phase/NoData/coherence semantics and application masks remain open. An unwrapped displacement product is not established.
+V05 USGS Ethiopia — CC0 and descriptive metadata directly confirmed; direct release page eventually read. A tested ScienceBase request returned a 502 host error. Actual radar retrieval, acquisition inventory, phase/NoData/coherence semantics and application masks remain open. An unwrapped displacement product is not established.
 
 V06 Sentinel route, if needed: correct account, API, quota, required attribution, compute needs and DEM rights.
 
@@ -329,9 +329,9 @@ V10 Interpretation: published support for each caption; clearly attribute contes
 
 V11 Delivery: actual bytes, browser behaviour, accessibility and scheduled-update cost.
 
-V12 Access diagnosis — completed bounded Chrome check and owner-reported Netherlands VPN comparison, with later delayed-page reads. Preserve the sequence; do not promote initial failures to permanent unavailability or attribute late success solely to the VPN. No further VPN country is needed for this intake.
+V12 Access diagnosis — bounded browser checks completed, including delayed-page reads. Preserve the diagnostic evidence privately; initial failures do not establish permanent unavailability, and later success does not isolate a network-related cause.
 
-The Netherlands VPN did not establish radar-asset or TrigNet-service access. The initial exit environment was not measured, so this is not a controlled proof of regional availability. Do not pay, create accounts, accept new account terms or contact institutions without the appropriate owner direction. Existing permissions should not be requested again.
+Radar-asset and TrigNet-service access remain unproven. These observations are not a controlled proof of regional availability. Do not pay, create accounts, accept new account terms or contact institutions without the appropriate owner direction. Existing permissions should not be requested again.
 
 ## 11. Delivery sequence
 
