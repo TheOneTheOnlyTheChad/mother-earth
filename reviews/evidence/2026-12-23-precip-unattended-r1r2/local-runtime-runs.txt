@@ -1,0 +1,6 @@
+local runtime (Durable Object token store, one-shot probe): 19 passed, 0 failed
+local runtime (Durable Object token store, one-shot probe): 19 passed, 0 failed
+local runtime (Durable Object token store, one-shot probe): 19 passed, 0 failed
+{"runtime":"workerd 1.20261217.1","bundle_bytes":96186,"decode_cpu_ms_mean_of_20":445,"decode_wall_ms_mean_of_20":384,"process_mb":{"idle":102,"peak_after_first_full_run":160,"peak_after_31_files":205},"frame_on_the_wire_bytes":69340,"frame_decoded_bytes":777600}
+workerd (local runtime, real file): 15 passed, 0 failed
+probe bundle, minified bytes: 92137

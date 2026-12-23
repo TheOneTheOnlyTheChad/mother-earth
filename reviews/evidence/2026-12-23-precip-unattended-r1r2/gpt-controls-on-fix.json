@@ -1,0 +1,32 @@
+[
+  {
+    "name": "valid control",
+    "result": "accepted",
+    "reason": null
+  },
+  {
+    "name": "null row",
+    "result": "named refusal",
+    "reason": "catalogue records invalid"
+  },
+  {
+    "name": "missing UMM",
+    "result": "named refusal",
+    "reason": "catalogue records invalid"
+  },
+  {
+    "name": "ProviderDates object",
+    "result": "named refusal",
+    "reason": "catalogue records invalid"
+  },
+  {
+    "name": "missing DataGranule",
+    "result": "named refusal",
+    "reason": "catalogue records invalid"
+  },
+  {
+    "name": "invalid production time",
+    "result": "named refusal",
+    "reason": "catalogue records invalid"
+  }
+]

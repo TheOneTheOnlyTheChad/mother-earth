@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 23 Dec 2026
 
+## 23 Dec, 18:22 SAST (clock reading): **Unattended precipitation assessment rev 2: GPT's R1/R2 answered** on `precip-unattended-assessment` (assessment only); HOLD for his focused recheck
+- GPT's review of `0d258461` (REVISE) and evidence filed unchanged, and master v77 (117,841 B, `e3004d53…a58e`) adopted unchanged, at `7c28c9cd`. The same master is reconciled to 118,302 B, `67a02f3a…191b`, awaiting GPT's sync.
+- **R1:** rev 1 was wrong that tokens must be replaced by hand every 50 days. NASA documents renewal without the password. Now proposed: two dedicated tokens in a private store, renewed one at a time, so a renewal that is not saved leaves the other working. 47/0 with synthetic tokens; 19/0 in the local runtime.
+- **R2:** malformed catalogue records are refused by name; last picture and original expiry kept; recovery shown. 143/0, against 75/68 on the reviewed head. GPT's five failing controls now refuse by name.
+- **Not proved:** live renewal, a real unattended download, the enforced memory limit, a reliable warning to Chad. The probe is specified (one file, 6,710,214 B) and not started.
+- No real token, granule download, account, secret, schedule, hub change, spending, merge or deployment. No served file changed against `fb345302`; in-force manifest and verifier untouched. **HOLD.**
+
 ## 23 Dec, 16:13 SAST (clock reading): **Unattended precipitation assessment ready on `precip-unattended-assessment`** (assessment only; not merged or deployed); HOLD for GPT review
 - **Chad (23 Dec, verbatim):** "Go: start the bounded unattended precipitation assessment". GPT's preview recheck (PASS at `fb345302`), master v76 (116,304 B, `417988ce…3427`) and the public Life Changes Earth documents filed unchanged at `7ae2d280`; both private archives stay out of Git. The same master is reconciled to 116,879 B, `046c48d7…b685`, awaiting GPT's sync.
 - The raw NASA file gives the exact reviewed frame in the local Cloudflare runtime (15/0). Publishing and recovery 44/0 offline; seven of seven breaks fail. 14,130 catalogue rows retained, none missing. Expected extra cost $0 a month.

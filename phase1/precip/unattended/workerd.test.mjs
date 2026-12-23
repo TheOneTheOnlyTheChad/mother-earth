@@ -1,7 +1,7 @@
 /* The real decoder and the whole chain in the local Workers runtime (workerd through miniflare), with the preserved file and a fake NASA. No outside request.
  * Run in a folder with miniflare, jsfive and esbuild installed: node workerd.test.mjs GRANULE.HDF5 */
-import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { execSync } from 'node:child_process'; import { createRequire } from 'node:module';
-const need = createRequire(process.cwd() + '/x.js'), { Miniflare, Response: R } = need('miniflare'), here = path.dirname(new URL(import.meta.url).pathname), file = process.argv[2], raw = fs.readFileSync(file), name = path.basename(file), WANT = '6f8662e13ddda1e2e4c5fef32876f1e774a4615c0c500a4940e8762c8a7dcead';
+import fs from 'node:fs'; import path from 'node:path'; import http from 'node:http'; import { execSync } from 'node:child_process'; import { fileURLToPath } from 'node:url'; import { createRequire } from 'node:module';
+const need = createRequire(process.cwd() + '/x.js'), { Miniflare, Response: R } = need('miniflare'), here = path.dirname(fileURLToPath(import.meta.url)), file = process.argv[2], raw = fs.readFileSync(file), name = path.basename(file), WANT = '6f8662e13ddda1e2e4c5fef32876f1e774a4615c0c500a4940e8762c8a7dcead';
 const out = need('esbuild').buildSync({ entryPoints: [here + '/worker.mjs'], bundle: true, format: 'esm', minify: true, write: false, nodePaths: [process.cwd() + '/node_modules'] }).outputFiles[0].text;
 let pass = 0, bad = 0; const ok = (n, c, g) => { c ? pass++ : (bad++, console.log('FAIL ', n, JSON.stringify(g)?.slice(0, 300))); }, asked = []; let serve = raw;
 const now = Date.parse('2026-12-22T05:07:00Z'), token = 'x.' + Buffer.from(JSON.stringify({ exp: now / 1e3 + 86400 * 30 })).toString('base64url') + '.y';

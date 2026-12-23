@@ -1,0 +1,98 @@
+== precip-job, this branch
+precip-job (offline): 143 passed, 0 failed
+== same tests on the reviewed head 0d258461
+FAIL  null record: named failure, no download {"status":"THREW","reason":"Cannot read properties of null (reading 'umm')"}
+FAIL  null record: beside a valid record it is skipped and reported {"d":{"status":"THREW","reason":"Cannot read properties of null (reading 'umm')"},"l":{"at":"2026-12-22T08:00:00.000Z","status":"ok","reason":"published
+FAIL  text instead of a record: named failure, no download {"status":"THREW","reason":"Cannot read properties of undefined (reading 'GranuleUR')"}
+FAIL  text instead of a record: beside a valid record it is skipped and reported {"d":{"status":"THREW","reason":"Cannot read properties of undefined (reading 'GranuleUR')"},"l":{"at":"2026-12-22T08:00:00.000Z","status":
+FAIL  list instead of a record: named failure, no download {"status":"THREW","reason":"Cannot read properties of undefined (reading 'GranuleUR')"}
+FAIL  list instead of a record: beside a valid record it is skipped and reported {"d":{"status":"THREW","reason":"Cannot read properties of undefined (reading 'GranuleUR')"},"l":{"at":"2026-12-22T08:00:00.000Z","status":
+FAIL  no umm: named failure, no download {"status":"THREW","reason":"Cannot read properties of undefined (reading 'GranuleUR')"}
+FAIL  no umm: beside a valid record it is skipped and reported {"d":{"status":"THREW","reason":"Cannot read properties of undefined (reading 'GranuleUR')"},"l":{"at":"2026-12-22T08:00:00.000Z","status":"ok","reason":"pub
+FAIL  umm is null: named failure, no download {"status":"THREW","reason":"Cannot read properties of null (reading 'GranuleUR')"}
+FAIL  umm is null: beside a valid record it is skipped and reported {"d":{"status":"THREW","reason":"Cannot read properties of null (reading 'GranuleUR')"},"l":{"at":"2026-12-22T08:00:00.000Z","status":"ok","reason":"pub
+FAIL  file name missing: named failure, no download {"status":"down","reason":"no V07C file listed","detail":"undefined"}
+FAIL  file name missing: beside a valid record it is skipped and reported {"d":{"status":"ok","reason":"published","slot":"2026-12-22T02:30:00.000Z","sha256":"95b31064faed8dc56110cf0cd324f8685a17ad43bb0d7d28f83351472d809
+FAIL  file name is an object: named failure, no download {"status":"down","reason":"no V07C file listed","detail":"[object Object]"}
+FAIL  file name is an object: beside a valid record it is skipped and reported {"d":{"status":"ok","reason":"published","slot":"2026-12-22T02:30:00.000Z","sha256":"95b31064faed8dc56110cf0cd324f8685a17ad43bb0d7d28f8335147
+FAIL  unrelated file name: named failure, no download {"status":"down","reason":"no V07C file listed","detail":"<b>hello</b>"}
+FAIL  unrelated file name: beside a valid record it is skipped and reported {"d":{"status":"ok","reason":"published","slot":"2026-12-22T02:30:00.000Z","sha256":"95b31064faed8dc56110cf0cd324f8685a17ad43bb0d7d28f83351472d8
+FAIL  impossible half hour in the name: named failure, no download {"status":"down","reason":"no V07C file listed","detail":""}
+FAIL  impossible half hour in the name: beside a valid record it is skipped and reported {"d":{"status":"ok","reason":"published","slot":"2026-12-22T02:30:00.000Z","sha256":"95b31064faed8dc56110cf0cd324f8685a17ad43bb0d7d
+FAIL  half hour in the future: named failure, no download {"status":"down","reason":"no V07C file listed","detail":""}
+FAIL  half hour in the future: beside a valid record it is skipped and reported {"d":{"status":"ok","reason":"published","slot":"2026-12-22T02:30:00.000Z","sha256":"95b31064faed8dc56110cf0cd324f8685a17ad43bb0d7d28f833514
+FAIL  DataGranule is null: named failure, no download {"status":"THREW","reason":"Cannot read properties of null (reading 'ProductionDateTime')"}
+FAIL  DataGranule is null: beside a valid record it is skipped and reported {"d":{"status":"THREW","reason":"Cannot read properties of null (reading 'ProductionDateTime')"},"l":{"at":"2026-12-22T08:00:00.000Z","status":"
+FAIL  DataGranule missing: named failure, no download {"status":"THREW","reason":"Cannot read properties of undefined (reading 'ProductionDateTime')"}
+FAIL  DataGranule missing: beside a valid record it is skipped and reported {"d":{"status":"THREW","reason":"Cannot read properties of undefined (reading 'ProductionDateTime')"},"l":{"at":"2026-12-22T08:00:00.000Z","stat
+FAIL  production time missing: named failure, no download {"status":"ok","reason":"published","slot":"2026-12-22T01:30:00.000Z","sha256":"9d1e55214a24d4e91c2439aa82ee92a57fdc375a37c4d5d9d7fc982a4d4bd242","skipped_slots":
+FAIL  production time missing: last picture, its age and its original expiry unchanged {"slot_start":"2026-12-22T01:30:00.000Z","slot_end":"2026-12-22T02:00:00.000Z","start":1797903000000,"sha256":"9d1e55214a24d4e91c2439
+FAIL  production time missing: the next valid answer recovers {"status":"ok","reason":"nothing newer","detail":""}
+FAIL  production time missing: beside a valid record it is skipped and reported {"d":{"status":"ok","reason":"published","slot":"2026-12-22T02:30:00.000Z","sha256":"95b31064faed8dc56110cf0cd324f8685a17ad43bb0d7d28f833514
+FAIL  production time is not a date: named failure, no download {"status":"ok","reason":"published","slot":"2026-12-22T01:30:00.000Z","sha256":"9d1e55214a24d4e91c2439aa82ee92a57fdc375a37c4d5d9d7fc982a4d4bd242","skipped_s
+FAIL  production time is not a date: last picture, its age and its original expiry unchanged {"slot_start":"2026-12-22T01:30:00.000Z","slot_end":"2026-12-22T02:00:00.000Z","start":1797903000000,"sha256":"9d1e55214a24d4e9
+FAIL  production time is not a date: the next valid answer recovers {"status":"ok","reason":"nothing newer","detail":""}
+FAIL  production time is not a date: beside a valid record it is skipped and reported {"d":{"status":"ok","reason":"published","slot":"2026-12-22T02:30:00.000Z","sha256":"95b31064faed8dc56110cf0cd324f8685a17ad43bb0d7d28f
+FAIL  production time is a number: named failure, no download {"status":"ok","reason":"published","slot":"2026-12-22T01:30:00.000Z","sha256":"9d1e55214a24d4e91c2439aa82ee92a57fdc375a37c4d5d9d7fc982a4d4bd242","skipped_slo
+FAIL  production time is a number: last picture, its age and its original expiry unchanged {"slot_start":"2026-12-22T01:30:00.000Z","slot_end":"2026-12-22T02:00:00.000Z","start":1797903000000,"sha256":"9d1e55214a24d4e91c
+FAIL  production time is a number: the next valid answer recovers {"status":"ok","reason":"superseded by a newer picture"}
+FAIL  production time is a number: beside a valid record it is skipped and reported {"d":{"status":"ok","reason":"published","slot":"2026-12-22T02:30:00.000Z","sha256":"95b31064faed8dc56110cf0cd324f8685a17ad43bb0d7d28f83
+FAIL  production time without a zone: named failure, no download {"status":"ok","reason":"published","slot":"2026-12-22T01:30:00.000Z","sha256":"9d1e55214a24d4e91c2439aa82ee92a57fdc375a37c4d5d9d7fc982a4d4bd242","skipped_
+FAIL  production time without a zone: last picture, its age and its original expiry unchanged {"slot_start":"2026-12-22T01:30:00.000Z","slot_end":"2026-12-22T02:00:00.000Z","start":1797903000000,"sha256":"9d1e55214a24d4e
+FAIL  production time without a zone: the next valid answer recovers {"status":"ok","reason":"superseded by a newer picture"}
+FAIL  production time without a zone: beside a valid record it is skipped and reported {"d":{"status":"ok","reason":"published","slot":"2026-12-22T02:30:00.000Z","sha256":"95b31064faed8dc56110cf0cd324f8685a17ad43bb0d7d28
+FAIL  production time on 30 February: named failure, no download {"status":"ok","reason":"published","slot":"2026-12-22T01:30:00.000Z","sha256":"9d1e55214a24d4e91c2439aa82ee92a57fdc375a37c4d5d9d7fc982a4d4bd242","skipped_
+FAIL  production time on 30 February: last picture, its age and its original expiry unchanged {"slot_start":"2026-12-22T01:30:00.000Z","slot_end":"2026-12-22T02:00:00.000Z","start":1797903000000,"sha256":"9d1e55214a24d4e
+FAIL  production time on 30 February: the next valid answer recovers {"status":"ok","reason":"superseded by a newer picture"}
+FAIL  production time on 30 February: beside a valid record it is skipped and reported {"d":{"status":"ok","reason":"published","slot":"2026-12-22T02:30:00.000Z","sha256":"95b31064faed8dc56110cf0cd324f8685a17ad43bb0d7d28
+FAIL  produced before the half hour ended: named failure, no download {"status":"ok","reason":"published","slot":"2026-12-22T01:30:00.000Z","sha256":"9d1e55214a24d4e91c2439aa82ee92a57fdc375a37c4d5d9d7fc982a4d4bd242","ski
+FAIL  produced before the half hour ended: last picture, its age and its original expiry unchanged {"slot_start":"2026-12-22T01:30:00.000Z","slot_end":"2026-12-22T02:00:00.000Z","start":1797903000000,"sha256":"9d1e55214a
+FAIL  produced before the half hour ended: the next valid answer recovers {"status":"ok","reason":"superseded by a newer picture"}
+FAIL  produced before the half hour ended: beside a valid record it is skipped and reported {"d":{"status":"ok","reason":"published","slot":"2026-12-22T02:30:00.000Z","sha256":"95b31064faed8dc56110cf0cd324f8685a17ad43bb0
+FAIL  produced in the future: named failure, no download {"status":"ok","reason":"published","slot":"2026-12-22T01:30:00.000Z","sha256":"9d1e55214a24d4e91c2439aa82ee92a57fdc375a37c4d5d9d7fc982a4d4bd242","skipped_slots":3
+FAIL  produced in the future: last picture, its age and its original expiry unchanged {"slot_start":"2026-12-22T01:30:00.000Z","slot_end":"2026-12-22T02:00:00.000Z","start":1797903000000,"sha256":"9d1e55214a24d4e91c2439a
+FAIL  produced in the future: the next valid answer recovers {"status":"ok","reason":"nothing newer","detail":""}
+FAIL  produced in the future: beside a valid record it is skipped and reported {"d":{"status":"ok","reason":"published","slot":"2026-12-22T02:30:00.000Z","sha256":"95b31064faed8dc56110cf0cd324f8685a17ad43bb0d7d28f8335147
+FAIL  ProviderDates is an object: named failure, no download {"status":"THREW","reason":"(i.umm.ProviderDates || []).map is not a function"}
+FAIL  ProviderDates is an object: beside a valid record it is skipped and reported {"d":{"status":"THREW","reason":"(i.umm.ProviderDates || []).map is not a function"},"l":{"at":"2026-12-22T08:00:00.000Z","status":"ok","
+FAIL  ProviderDates holds null: named failure, no download {"status":"THREW","reason":"Cannot read properties of null (reading 'Type')"}
+FAIL  ProviderDates holds null: beside a valid record it is skipped and reported {"d":{"status":"THREW","reason":"Cannot read properties of null (reading 'Type')"},"l":{"at":"2026-12-22T08:00:00.000Z","status":"ok","reas
+FAIL  archive time is not a date: named failure, no download {"status":"ok","reason":"published","slot":"2026-12-22T01:30:00.000Z","sha256":"9d1e55214a24d4e91c2439aa82ee92a57fdc375a37c4d5d9d7fc982a4d4bd242","skipped_slot
+FAIL  archive time is not a date: last picture, its age and its original expiry unchanged {"slot_start":"2026-12-22T01:30:00.000Z","slot_end":"2026-12-22T02:00:00.000Z","start":1797903000000,"sha256":"9d1e55214a24d4e91c2
+FAIL  archive time is not a date: the next valid answer recovers {"status":"ok","reason":"nothing newer","detail":""}
+FAIL  archive time is not a date: beside a valid record it is skipped and reported {"d":{"status":"ok","reason":"published","slot":"2026-12-22T02:30:00.000Z","sha256":"95b31064faed8dc56110cf0cd324f8685a17ad43bb0d7d28f833
+FAIL  items is an object: named failure, picture kept {"status":"down","reason":"catalogue empty","detail":""}
+FAIL  items is missing: named failure, picture kept {"status":"down","reason":"catalogue empty","detail":""}
+FAIL  nothing newer, but a bad record is still reported {"status":"THREW","reason":"Cannot read properties of null (reading 'umm')"}
+FAIL  the same half hour listed twice: the later production is used 
+FAIL  one token refused: the standby fetches in the same run, both outcomes reported {"r":{"status":"ok","reason":"published","slot":"2026-12-21T23:30:00.000Z","sha256":"9382e455ec46204611ad08097f856193d2ede3df9a9a973c93
+FAIL  both refused: two tries, no more, picture kept {"status":"down","reason":"login refused","detail":"401 at data.gesdisc.earthdata.nasa.gov"}
+FAIL  token store down: named failure {"status":"ok","reason":"published","slot":"2026-12-21T23:30:00.000Z","sha256":"9382e455ec46204611ad08097f856193d2ede3df9a9a973c938a66bc291ce5fd","skipped_slots":0}
+FAIL  the public answer says nothing about tokens 
+precip-job (offline): 75 passed, 68 failed
+precip-job (offline) [BREAK=rollback]: 142 passed, 1 failed
+precip-job (offline) [BREAK=pointer-first]: 78 passed, 65 failed
+precip-job (offline) [BREAK=token-leak]: 142 passed, 1 failed
+precip-job (offline) [BREAK=no-verify]: 140 passed, 3 failed
+precip-job (offline) [BREAK=refetch-age]: 142 passed, 1 failed
+precip-job (offline) [BREAK=prune-live]: 142 passed, 1 failed
+precip-job (offline) [BREAK=silent-v08]: 140 passed, 3 failed
+precip-job (offline) [BREAK=any-time]: 115 passed, 28 failed
+precip-job (offline) [BREAK=raw-record]: 132 passed, 11 failed
+precip-job (offline) [BREAK=made-up-time]: 133 passed, 10 failed
+precip-job (offline) [BREAK=quiet-skip]: 98 passed, 45 failed
+precip-job (offline) [BREAK=no-standby]: 141 passed, 2 failed
+== token-vault
+  400 pretend days: 26 renewals, 0 failed logins
+token-vault (offline, synthetic): 47 passed, 0 failed
+token-vault (offline, synthetic) [BREAK=no-intention]: 45 passed, 2 failed
+token-vault (offline, synthetic) [BREAK=no-standby-rule]: 43 passed, 4 failed
+token-vault (offline, synthetic) [BREAK=late-report]: 46 passed, 1 failed
+token-vault (offline, synthetic) [BREAK=plain-storage]: 46 passed, 1 failed
+token-vault (offline, synthetic) [BREAK=one-save]: 46 passed, 1 failed
+token-vault (offline, synthetic) [BREAK=reseed]: 46 passed, 1 failed
+token-vault (offline, synthetic) [BREAK=in-use]: 46 passed, 1 failed
+token-vault (offline, synthetic) [BREAK=no-readback]: 46 passed, 1 failed
+token-vault (offline, synthetic) [BREAK=no-flush]: 46 passed, 1 failed
+token-vault (offline, synthetic) [BREAK=follow-redirect]: 46 passed, 1 failed
+token-vault (offline, synthetic) [BREAK=guess-expiry]: 46 passed, 1 failed

@@ -1,0 +1,17 @@
+// ME-002 one-shot probe. REFERENCE CONFIGURATION for review: nothing is deployed from this file without Chad's explicit go; each value is read back after the upload.
+{
+  "name": "mother-earth-rainprobe",
+  "main": "probe.mjs",
+  "compatibility_date": "2026-10-30",
+  "compatibility_flags": [],
+  // No way in: no workers.dev address, no preview addresses, no routes.
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [],
+  // One private, empty, Standard bucket made for this probe. No other binding. Secret: EDL_TOKEN, entered by Chad in the dashboard.
+  "r2_buckets": [{ "binding": "PROBE", "bucket_name": "mother-earth-rainprobe" }],
+  // Only wakes it. The code acts once, inside its fixed window, and never again. (A single-firing cron did not fire in our 23 Nov test.)
+  "triggers": { "crons": ["* * * * *"] },
+  "limits": { "cpu_ms": 10000, "subrequests": 20 },
+  "observability": { "enabled": true, "head_sampling_rate": 1, "logs": { "enabled": true, "invocation_logs": true, "head_sampling_rate": 1 } }
+}
