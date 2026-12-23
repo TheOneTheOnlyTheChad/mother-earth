@@ -3,11 +3,13 @@
  * with OSMC stubbed and a controllable clock. The new hub (this branch's worker.js) is on 8898; the old hub (main's worker.js,
  * 0.6.7) on 8897. The browser's clock is skewed to the hub's clock; timers stay real, and the page's own refresh (tick) and
  * its 30-second timer are captured and called directly, so "no data poll" can be asserted from the hub's request log.
- * Old page and old hub = index.html / app.js / sources.html / worker.js at commit 0386058 (the last main before this change), from git.
+ * Old page and old hub = the page and worker.js at commit 0386058 (the last main before this change), from git. Since 23 Dec 2026 (ME-014
+ * carried-test pass) EVERY file the old page asks this site for comes from that commit; before, only index.html, app.js and sources.html did,
+ * so the 11 Nov page ran today's skyscene.js, whose button it does not have, and threw. A file absent at that commit is a 404.
  * Run: NODE_PATH=/opt/npm-tools/node_modules:/home/claude/spike/node_modules node --no-warnings phase1/osmc-reliability-ui.test.cjs
  *      (8899 static server on the repo root). BREAK=drop-line | showing-without-records | no-redraw | keep-cells |
  *      missing-field-is-failure | failed-at-run | no-degraded | degraded-without-records | cells-without-records |
- *      count-without-records | positions-copy-without-records  — each must fail. */
+ *      count-without-records | positions-copy-without-records | old-page-mixed-assets | old-page-throws  — each must fail. */
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path'); const cp = require('child_process');
 const ROOT = path.join(__dirname, '..'), BASE = 'http://127.0.0.1:8899', HUB = 'https://mother-earth.chadoberholzer.workers.dev';
 const GLOBE_JS = fs.readFileSync('/home/claude/spike/node_modules/globe.gl/dist/globe.gl.min.js', 'utf8');
@@ -15,6 +17,8 @@ const BREAK = process.env.BREAK || '', MAIN = process.env.OLD_REF || '0386058'; 
 let pass = 0, fail = 0; const ok = (n, c, got) => { if (c) pass++; else { fail++; console.log(`FAIL  ${n}${got !== undefined ? `\n      got: ${JSON.stringify(got).slice(0, 900)}` : ''}`); } };
 const wd = setTimeout(() => { console.log('FAIL  suite exceeded 8 min'); process.exit(1); }, 8 * 60e3);
 const git = f => cp.execFileSync('git', ['show', `${MAIN}:${f}`], { cwd: ROOT, maxBuffer: 64 << 20 }).toString();
+const TYPE = f => ({ '.html': 'text/html', '.js': 'application/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg' })[path.extname(f)] || 'application/octet-stream';
+const OLD_ONLY = ['old-page-mixed-assets', 'old-page-throws'];   // breaks of the old-page fixture itself, not of the page under test
 const BREAKS = {
   'drop-line': ['index.html', "const la = s && s.last_attempt; if (!la ||", "const la = null; if (!la ||"],
   'showing-without-records': ['index.html', "(usable('drifters') ? ` Showing buoys from", "(true ? ` Showing buoys from"],
@@ -26,9 +30,10 @@ const BREAKS = {
   'degraded-without-records': ['index.html', "if (noRecords) { st.textContent = 'unknown'; st.className = 'state bad'; st.title = fb; }", "if (noRecords) { st.textContent = 'degraded'; st.className = 'state warn'; st.title = fb; }"],
   'cells-without-records': ['index.html', "(fresh.grade === 'unknown' || !usable('drifters'))) continue;", "(fresh.grade === 'unknown')) continue;"],
   'count-without-records': ['index.html', "f.grade !== 'unknown' && s && !noRecords ? ME.total(s)", "f.grade !== 'unknown' && s ? ME.total(s)"],
-  'positions-copy-without-records': ['index.html', "noRecords ? 'buoy positions not shown' : s && s.window_end", "s && s.window_end"],
+  'positions-copy-without-records': ['index.html', "noRecords ? 'buoy positions not shown' : down ?", "down ?"],   // anchor moved 15 Nov 2026 (optional-layers-status-rc); re-anchored 23 Dec
 };
 const PORT_NEW = 8898, PORT_OLD = 8897;
+const oldServed = new Set();
 const ctl = async (port, q) => { const r = await fetch(`http://127.0.0.1:${port}/${q}`); return r.json(); };
 
 (async () => {
@@ -50,8 +55,12 @@ const ctl = async (port, q) => { const r = await fetch(`http://127.0.0.1:${port}
     await ctx.route('**/gibs.earthdata.nasa.gov/**', r => r.abort());
     await ctx.route(HUB + '/**', async route => { const u = new URL(route.request().url());
       try { const r = await fetch(`http://127.0.0.1:${port}${u.pathname}${u.search}`); route.fulfill({ status: r.status, contentType: 'application/json', body: await r.text() }); } catch (e) { route.abort(); } });
-    if (files === 'old') for (const f of ['index.html', 'app.js', 'sources.html']) await ctx.route(new RegExp('^' + BASE + '/' + f.replace('.', '\\.') + '(\\?.*)?$'), r => r.fulfill({ status: 200, contentType: f.endsWith('.js') ? 'application/javascript' : 'text/html', body: git(f) }));
-    else if (BREAK) { const [f, a, b] = BREAKS[BREAK]; const srcF = fs.readFileSync(path.join(ROOT, f), 'utf8'); if (!srcF.includes(a)) { console.log('FAIL  break anchor missing'); process.exit(2); }
+    if (files === 'old') await ctx.route(BASE + '/**', r => { const f = decodeURIComponent(new URL(r.request().url()).pathname.slice(1));
+      if (BREAK === 'old-page-mixed-assets' && !['index.html', 'app.js', 'sources.html'].includes(f)) return r.continue();
+      let body; try { body = cp.execFileSync('git', ['show', `${MAIN}:${f}`], { cwd: ROOT, maxBuffer: 64 << 20, stdio: ['ignore', 'pipe', 'ignore'] }); } catch (_) { return r.fulfill({ status: 404, body: '' }); }
+      if (BREAK === 'old-page-throws' && f === 'app.js') body = Buffer.concat([body, Buffer.from("\nsetTimeout(() => { throw new Error('deliberate old-page error'); }, 0);")]);
+      oldServed.add(f); return r.fulfill({ status: 200, contentType: TYPE(f), body }); });
+    else if (BREAK && !OLD_ONLY.includes(BREAK)) { const [f, a, b] = BREAKS[BREAK]; const srcF = fs.readFileSync(path.join(ROOT, f), 'utf8'); if (!srcF.includes(a)) { console.log('FAIL  break anchor missing'); process.exit(2); }
       await ctx.route(new RegExp('^' + BASE + '/' + f.replace('.', '\\.') + '(\\?.*)?$'), r => r.fulfill({ status: 200, contentType: f.endsWith('.js') ? 'application/javascript' : 'text/html', body: srcF.replace(a, b) })); }
     // browser clock = hub clock (Date only; timers real). The page's intervals are recorded so the suite can fire them itself.
     await ctx.addInitScript(now => { const R = Date; let skew = now - R.now();
@@ -160,6 +169,7 @@ const ctl = async (port, q) => { const r = await fetch(`http://127.0.0.1:${port}
   ok('7 old page at its next 5-min refresh: the points are gone', r.badge === 'unknown' && r.points === 0, [r.badge, r.points, r.cells]);
   pr = await placeRow(w.page, cellsWith(c)[0]);
   ok('7 old page: a fresh place request stops listing at 4 h (the hub\'s cutoff)', /^withheld — the latest update failed and the last successful update is over 4 h old/.test(pr || ''), pr);
+  ok('old page: its own scripts and stylesheet were the ones served (all from the old commit)', ['index.html', 'app.js', 'arts.js', 'sky.js', 'skyscene.js', 'oceanheat.js', 'style.css'].every(f => oldServed.has(f)), [...oldServed]);
   ok('old page: no page errors', w.perr.length === 0, w.perr); await w.ctx.close();
 
   // ---- 8. NEW page on the OLD hub (0.6.7): exactly today's behaviour

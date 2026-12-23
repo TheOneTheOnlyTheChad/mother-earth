@@ -7,7 +7,10 @@
  * Real page; the hub's answers are fixtures shaped as the hub publishes them (writeDown: status down, cells {}, note).
  * Run: 8899 static server on the repo root, then
  *      NODE_PATH=/home/claude/spike/node_modules node --no-warnings phase1/quakes-ships-status-ui.test.cjs
- * BREAK=no-gate | down-as-sample | keep-description   each must fail. */
+ * BREAK=no-gate | down-as-sample | keep-description | sources-undefined | sources-nan | sources-word-search   each must fail.
+ * Sources page (23 Dec 2026, ME-014 carried-test pass): the "prints no undefined / NaN" check reads the text the page GENERATES (every
+ * rendered text node that is not in the served sources.html), not the authored prose. A whole-page, any-case word search had failed
+ * since the 1 Dec prose ("resonance", "dominant", "the mean is undefined"); sources-word-search restores it and must fail. */
 const { chromium } = require('playwright');
 const coreOn = h => { if (!h.includes("const START_ON = [];")) throw new Error('index.html: START_ON = [] not found'); return h.replace("const START_ON = [];", "const START_ON = ['usgs', 'firms', 'ships', 'forest'];"); };   // this suite was written for the page with the four core layers on at load; the bare default is tested in bare-earth-ui.test.cjs
 const fs = require('fs'); const path = require('path');
@@ -30,6 +33,8 @@ const served = { index: coreOn(fs.readFileSync(path.join(ROOT, 'index.html'), 'u
 { const rep = (k, a, b) => { const before = served[k]; served[k] = served[k].replace(a, b); if (served[k] === before) { console.log('FAIL  break did not apply'); process.exit(1); } };
   if (BREAK === 'no-gate') rep('index', "const noCount = layer in cardCount && cardCount[layer] === null;", "const noCount = layer === 'firms' && cardCount.firms === null;");   // main's behaviour for earthquakes and ships
   if (BREAK === 'down-as-sample') rep('app', "sample = s && !sDown ? s : null;", "sample = s;");                                                                        // main's behaviour: the empty down envelope totalled as a sample
+  if (BREAK === 'sources-undefined') rep('app', "'collector reported down: ' + ((", "'collector reported down: undefined ' + ((");
+  if (BREAK === 'sources-nan') rep('app', "'collector reported down: ' + ((", "'collector reported down: NaN ' + ((");
   if (BREAK === 'keep-description') rep('index', "(R.ships.down ? 'no sample from the latest run' : 'no sample yet')", "'sample ended –; undefined Class A'"); }
 const FAST_APP = served.app.replace('5 * 60e3', '4e3');
 
@@ -116,8 +121,11 @@ const down = (layer, note) => ({ schema_version: 1, collector_version: '0.6.14',
   // ---- Sources page with ships down; cache key
   { const { ctx, page, perr } = await open({ usgs: U(NOW), ships: { cells: down('ships', 'ingested down: Error: websocket error: '), snap: S(GOOD).snap } }, { page: 'sources.html' });
     await page.waitForFunction(() => /ingested down/.test(document.body.innerText), null, { timeout: 20000 }).catch(() => { });
+    const gen = await page.evaluate(async () => { const nodes = d => { const o = [], w = d.createTreeWalker(d.body, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (!/^(SCRIPT|STYLE)$/.test(n.parentElement.tagName) && n.nodeValue.trim()) o.push(n.nodeValue); return o; };
+      const authored = new Set(nodes(new DOMParser().parseFromString(await (await fetch('sources.html')).text(), 'text/html'))); return nodes(document).filter(x => !authored.has(x)); });
     const t = await page.evaluate(() => ({ text: document.body.innerText, app: [...document.scripts].map(s => s.getAttribute('src')).find(s => s && s.startsWith('app.js')) }));
-    ok('Sources page, ships down: says so, prints no "undefined", "NaN" or "last sample 0"', /ingested down/.test(t.text) && !/undefined|NaN|last sample 0/i.test(t.text), t.text.split('\n').filter(l => /ship|vessel/i.test(l)).slice(0, 5));
+    const BAD = /undefined|NaN|last sample 0/, bad = BREAK === 'sources-word-search' ? (/undefined|NaN|last sample 0/i.test(t.text) ? ['whole-page word search'] : []) : gen.filter(x => BAD.test(x));
+    ok('Sources page, ships down: says so, and the text the page generates holds no "undefined", "NaN" or "last sample 0"', gen.some(x => /ingested down/.test(x)) && bad.length === 0, { generated: gen.length, bad: bad.slice(0, 5) });
     ok('Sources page: no page error', !perr.length, perr);
     const ix = (served.index.match(/app\.js\?v=(\d+)/) || [])[1]; ok('app.js cache key is the same on both pages and newer than the fire-status release', t.app === 'app.js?v=' + ix && ix > '202611301000', { sources: t.app, index: ix });
     await ctx.close(); }
