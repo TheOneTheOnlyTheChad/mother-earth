@@ -1,0 +1,6 @@
+Scan of text lines added since main b8a884c0 (binary zips and images excluded; GPT zip member names read separately): 22057 lines
+emails: 0 []
+private paths: 0 []
+secret-like: 0 []
+phone-like: 0 []
+GPT evidence zip members: no email address and no user path found.

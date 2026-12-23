@@ -1,0 +1,10 @@
+f9b7994d1cbe66bc569a5cb8e4731626922018c96b41dcc1796edf61cb3fd48b  ./branch-precheck.txt
+cb091478faa6e091918b4d0c0e026977ead4b2709b0b2311e448c6cae0075ba2  ./carried-failures.txt
+7bdcca1fc105e17444cee93f16e2a6f832d73905300b9a6dfefee208dc279c63  ./delivery-cache-control-unchanged-key.log
+3230fbcf208ef650c3317ad924b960fa95656688da6bf2bb26dff7e4d9ac56b2  ./delivery-cache.json
+848ffa508618175d7bf199baf36d1c18423fb0b1077c86c74a55a0beb79d6892  ./delivery-cache.log
+8afd06830bb7249993ab07fa7f519fc67c6b8fa1744529083ba145695e94cbd7  ./new-suite-on-frozen-candidate.json
+a65d94598176e4b89f625be6586b5258e891085dd700d8b37dd13d356851c66d  ./private-material-scan.txt
+4793b08d8345ebaa2e6e3e043647fc894c7a013bc300cf902645ef7e68917163  ./suites-on-frozen-candidate.txt
+ccc095e2a92a48a6a11dd5e26907390a7da484cdd08020fed68a8a0ff968863d  ./verifier-local-run-and-controls.json
+728c66d5f2f493df2084c5557b601dcf9eb58c8a6601aad401ad3a0eae1d18b8  ./verifier_local_run.cjs

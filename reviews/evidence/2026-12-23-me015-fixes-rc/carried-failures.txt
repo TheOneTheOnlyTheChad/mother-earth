@@ -1,0 +1,10 @@
+== quakes-ships-status-ui
+FAIL  Sources page, ships down: says so, prints no "undefined", "NaN" or "last sample 0"
+      got: ["STATUSAs of 05:37 UTC: 1 earthquakes M2.5+ observed in the last 24 h (USGS; feed generated 05:36 UTC, 40 s old at retrieval; retrieved 89 s ago); fires: unknown — source returned an empty file (0 bytes) — not a validated zero; ships: unknown — collector reported down: ingested dow
+== osmc-reliability-ui
+FAIL  old page: no page errors
+      got: ["TypeError: Cannot read properties of null (reading 'addEventListener')"]
+== place-ui
+FAIL  1 cell inspector offers "Everything here"
+FAIL  crashed: page.click: Timeout 30000ms exceeded.
+Call log:
