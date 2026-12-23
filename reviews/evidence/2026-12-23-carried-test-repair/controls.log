@@ -1,0 +1,271 @@
+### quakes-ships-status-ui BREAK=no-gate
+FAIL  Q1 earthquakes down, last good records: withheld line hidden
+      got: {"state":"unknown","label":"","count":"–","lineShown":true,"line":"Records withheld: records are from a different collector run (records 06:05 UTC, counts 09:04 UTC) — counts shown alone","obs":"feed generated –, 0 s old at retrieval","src":"USGS · retrieved 31 s ago · collector reported down: fetch failed: TypeError: fetch failed","unit":""}
+FAIL  Q1 earthquakes down, last good records: the hidden line holds no text and "counts shown alone" is nowhere on the visible page
+      got: "Records withheld: records are from a different collector run (records 06:05 UTC, counts 09:04 UTC) — counts shown alone"
+FAIL  Q2 earthquakes stale, mismatched records: withheld line hidden
+      got: {"state":"unknown","label":"","count":"–","lineShown":true,"line":"Records withheld: records are from a different collector run (records 06:05 UTC, counts 07:05 UTC) — counts shown alone","obs":"feed generated 09:04 UTC, 40 s old at retrieval","src":"USGS · retrieved 2.0 h ago · last snapshot is over 15 min old (2.0 h ago)","unit":""}
+FAIL  Q2 earthquakes stale, mismatched records: the hidden line holds no text and "counts shown alone" is nowhere on the visible page
+      got: "Records withheld: records are from a different collector run (records 06:05 UTC, counts 07:05 UTC) — counts shown alone"
+FAIL  S1 ships down, last good records: withheld line hidden
+      got: {"state":"unknown","label":"","count":"–","lineShown":true,"line":"Records withheld: records are from a different collector run (records 06:05 UTC, counts 09:04 UTC) — counts shown alone","obs":"no sample from the latest run","src":"aisstream.io · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps · current positions unknown — collector reported down: ingested down: Error: websocket error: ","unit":"vessel identities in a 60 s AIS sample"}
+FAIL  S1 ships down, last good records: the hidden line holds no text and "counts shown alone" is nowhere on the visible page
+      got: "Records withheld: records are from a different collector run (records 06:05 UTC, counts 09:04 UTC) — counts shown alone"
+FAIL  S2 ships stale, mismatched records: withheld line hidden
+      got: {"state":"unknown","label":"Last sample:","count":"2","lineShown":true,"line":"Records withheld: records are from a different collector run (records 04:05 UTC, counts 05:05 UTC) — counts shown alone","obs":"sample ended 05:05 UTC; 1 Class A + 1 Class B; socket connected 60 s of 60 s","src":"aisstream.io · retrieved 4.0 h ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps · current positions unknown — last sample is over 3 h old; current positions unknown","unit":"vessel identities in a 60 s AIS sample"}
+FAIL  S2 ships stale, mismatched records: the hidden line holds no text and "counts shown alone" is nowhere on the visible page
+      got: "Records withheld: records are from a different collector run (records 04:05 UTC, counts 05:05 UTC) — counts shown alone"
+FAIL  T ships down on the next refresh: dash, no label, no line, no sample description
+      got: {"state":"unknown","label":"","count":"–","lineShown":true,"line":"Records withheld: records are from a different collector run (records 09:04 UTC, counts 09:04 UTC) — counts shown alone","obs":"no sample from the latest run","src":"aisstream.io · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps · current positions unknown — collector reported down: ingested down: Error: websocket error: ","unit":"vessel identities in a 60 s AIS sample"}
+quakes-ships-status-ui [BREAK=no-gate]: 115 passed, 9 failed
+exit 1
+### quakes-ships-status-ui BREAK=down-as-sample
+FAIL  S1 ships down, last good records: count "–", label ""
+      got: {"state":"unknown","label":"Last sample:","count":"0","lineShown":false,"line":"","obs":"sample ended –; undefined Class A + undefined Class B; socket connected – s of undefined s","src":"aisstream.io · retrieved 39 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps · current positions unknown — collector reported down: ingested down: Error: websocket error: ","unit":"vessel identities in a 60 s AIS sample"}
+FAIL  S1 ships down, last good records: nothing prints "undefined" or "NaN" on the card or in the report
+      got: ["sample ended –; undefined Class A + undefined Class B; socket connected – s of undefined s","vessel identities in a 60 s AIS sample",{"usgs":"As of 09:05 UTC: 1 earthquakes M2.5+ observed in the last 24 h (USGS","ships":"last sample 0 vessels ending –, current positions unknown"}]
+FAIL  S1 ships down, last good records: no sample claim on the card — no "Last sample", no "sample ended", no class counts, no zero
+      got: {"state":"unknown","label":"Last sample:","count":"0","lineShown":false,"line":"","obs":"sample ended –; undefined Class A + undefined Class B; socket connected – s of undefined s","src":"aisstream.io · retrieved 39 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps · current positions unknown — collector reported down: ingested down: Error: websocket error: ","unit":"vessel identities in a 60 s AIS sample"}
+FAIL  S1 ships down, last good records: the report says ships are unknown and makes no sample claim
+      got: "last sample 0 vessels ending –, current positions unknown"
+FAIL  T ships down on the next refresh: dash, no label, no line, no sample description
+      got: {"state":"unknown","label":"Last sample:","count":"0","lineShown":false,"line":"","obs":"sample ended –; undefined Class A + undefined Class B; socket connected – s of undefined s","src":"aisstream.io · retrieved 71 s ago · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps · current positions unknown — collector reported down: ingested down: Error: websocket error: ","unit":"vessel identities in a 60 s AIS sample"}
+FAIL  Sources page, ships down: says so, and the text the page generates holds no "undefined", "NaN" or "last sample 0"
+      got: {"generated":409,"bad":["As of 09:06 UTC: 1 earthquakes M2.5+ observed in the last 24 h (USGS; feed generated 09:04 UTC, 40 s old at retrieval; retrieved 2 min ago); fires: unknown — source returned an empty file (0 bytes) — not a validated zero; ships: unknown — collector reported down: ingested down: Error: websocket error: ; last sample 0 vessels ending –, current positions unknown; forest disturbance: unknown — no cell has answered yet — the sweep has not started; Kp: unknown — retrieved 2 min ago; CO₂: unknown — retrieved 2 min ago; sea ice: unknown — retrieved 2 min ago; aircraft: optional layers, off on load — counts per 4° cell, and positions as plain dots, from the OpenSky Network about ten times a day; not part of this report.","undefined s listening sample per snapshot (duty cycle ≈ 3.3% at a 30-min cadence)","sample ended –; undefined Class A + undefined Class B; socket conne
+quakes-ships-status-ui [BREAK=down-as-sample]: 118 passed, 6 failed
+exit 1
+### quakes-ships-status-ui BREAK=keep-description
+FAIL  S1 ships down, last good records: nothing prints "undefined" or "NaN" on the card or in the report
+      got: ["sample ended –; undefined Class A","vessel identities in a 60 s AIS sample",{"usgs":"As of 09:06 UTC: 1 earthquakes M2.5+ observed in the last 24 h (USGS","ships":"ships: unknown — collector reported down: ingested down: Error: websocket error: "}]
+FAIL  S1 ships down, last good records: no sample claim on the card — no "Last sample", no "sample ended", no class counts, no zero
+      got: {"state":"unknown","label":"","count":"–","lineShown":false,"line":"","obs":"sample ended –; undefined Class A","src":"aisstream.io · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps · current positions unknown — collector reported down: ingested down: Error: websocket error: ","unit":"vessel identities in a 60 s AIS sample"}
+FAIL  T ships down on the next refresh: dash, no label, no line, no sample description
+      got: {"state":"unknown","label":"","count":"–","lineShown":false,"line":"","obs":"sample ended –; undefined Class A","src":"aisstream.io · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps · current positions unknown — collector reported down: ingested down: Error: websocket error: ","unit":"vessel identities in a 60 s AIS sample"}
+quakes-ships-status-ui [BREAK=keep-description]: 121 passed, 3 failed
+exit 1
+### quakes-ships-status-ui BREAK=sources-undefined
+FAIL  Q1 earthquakes down, last good records: nothing prints "undefined" or "NaN" on the card or in the report
+      got: ["feed generated –, 0 s old at retrieval","",{"usgs":"As of 09:06 UTC: earthquakes: unknown — collector reported down: undefined fetch failed: TypeError: fetch failed","ships":"2 vessel identities received during a 60 s AIS sample ending 09:05 UTC (aisstream.io, 1 Class A + 1 Class B"}]
+FAIL  S1 ships down, last good records: nothing prints "undefined" or "NaN" on the card or in the report
+      got: ["no sample from the latest run","vessel identities in a 60 s AIS sample",{"usgs":"As of 09:07 UTC: 1 earthquakes M2.5+ observed in the last 24 h (USGS","ships":"ships: unknown — collector reported down: undefined ingested down: Error: websocket error: "}]
+FAIL  S1 ships down, last good records: the card still gives the down reason
+      got: "aisstream.io · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps · current positions unknown — collector reported down: undefined ingested down: Error: websocket error: "
+FAIL  S1 ships down, last good records: the report says ships are unknown and makes no sample claim
+      got: "ships: unknown — collector reported down: undefined ingested down: Error: websocket error: "
+FAIL  Sources page, ships down: says so, and the text the page generates holds no "undefined", "NaN" or "last sample 0"
+      got: {"generated":409,"bad":["As of 09:07 UTC: 1 earthquakes M2.5+ observed in the last 24 h (USGS; feed generated 09:05 UTC, 40 s old at retrieval; retrieved 89 s ago); fires: unknown — source returned an empty file (0 bytes) — not a validated zero; ships: unknown — collector reported down: undefined ingested down: Error: websocket error: ; forest disturbance: unknown — no cell has answered yet — the sweep has not started; Kp: unknown — retrieved 89 s ago; CO₂: unknown — retrieved 89 s ago; sea ice: unknown — retrieved 89 s ago; aircraft: optional layers, off on load — counts per 4° cell, and positions as plain dots, from the OpenSky Network about ten times a day; not part of this report.",": unknown — collector reported down: undefined ingested down: Error: websocket error:  · ","unknown — collector reported down: undefined ingested down: Error: websocket error: "]}
+quakes-ships-status-ui [BREAK=sources-undefined]: 119 passed, 5 failed
+exit 1
+### quakes-ships-status-ui BREAK=sources-nan
+FAIL  Q1 earthquakes down, last good records: nothing prints "undefined" or "NaN" on the card or in the report
+      got: ["feed generated –, 0 s old at retrieval","",{"usgs":"As of 09:07 UTC: earthquakes: unknown — collector reported down: NaN fetch failed: TypeError: fetch failed","ships":"2 vessel identities received during a 60 s AIS sample ending 09:06 UTC (aisstream.io, 1 Class A + 1 Class B"}]
+FAIL  S1 ships down, last good records: nothing prints "undefined" or "NaN" on the card or in the report
+      got: ["no sample from the latest run","vessel identities in a 60 s AIS sample",{"usgs":"As of 09:07 UTC: 1 earthquakes M2.5+ observed in the last 24 h (USGS","ships":"ships: unknown — collector reported down: NaN ingested down: Error: websocket error: "}]
+FAIL  S1 ships down, last good records: the card still gives the down reason
+      got: "aisstream.io · about every 30 min while the home Mac is awake and online (launchd; verified by two unattended samples, 1 Nov 2026) — gaps when it sleeps · current positions unknown — collector reported down: NaN ingested down: Error: websocket error: "
+FAIL  S1 ships down, last good records: the report says ships are unknown and makes no sample claim
+      got: "ships: unknown — collector reported down: NaN ingested down: Error: websocket error: "
+FAIL  Sources page, ships down: says so, and the text the page generates holds no "undefined", "NaN" or "last sample 0"
+      got: {"generated":409,"bad":["As of 09:07 UTC: 1 earthquakes M2.5+ observed in the last 24 h (USGS; feed generated 09:06 UTC, 40 s old at retrieval; retrieved 89 s ago); fires: unknown — source returned an empty file (0 bytes) — not a validated zero; ships: unknown — collector reported down: NaN ingested down: Error: websocket error: ; forest disturbance: unknown — no cell has answered yet — the sweep has not started; Kp: unknown — retrieved 89 s ago; CO₂: unknown — retrieved 89 s ago; sea ice: unknown — retrieved 89 s ago; aircraft: optional layers, off on load — counts per 4° cell, and positions as plain dots, from the OpenSky Network about ten times a day; not part of this report.",": unknown — collector reported down: NaN ingested down: Error: websocket error:  · ","unknown — collector reported down: NaN ingested down: Error: websocket error: "]}
+quakes-ships-status-ui [BREAK=sources-nan]: 119 passed, 5 failed
+exit 1
+### quakes-ships-status-ui BREAK=sources-word-search
+FAIL  Sources page, ships down: says so, and the text the page generates holds no "undefined", "NaN" or "last sample 0"
+      got: {"generated":409,"bad":["whole-page word search"]}
+quakes-ships-status-ui [BREAK=sources-word-search]: 123 passed, 1 failed
+exit 1
+### osmc-reliability-ui BREAK=drop-line
+FAIL  1 fallback: the full line with both times
+      got: "NOAA OSMC · GTS · retrieved 72 min ago"
+FAIL  1 fallback: badge "degraded" (warn), tooltip = the line
+      got: ["current","state ok","retrieved 72 min ago"]
+FAIL  1 fallback: "retrieved … ago" counts from the good run (15:08:15 → 72 min)
+      got: "NOAA OSMC · GTS · retrieved 72 min ago"
+FAIL  2 midnight: both times carry their UTC date
+      got: "NOAA OSMC · GTS · retrieved 72 min ago"
+FAIL  3a records unreadable: badge UNKNOWN (bad), not degraded
+      got: ["current","state ok"]
+FAIL  3a records unreadable: no count shown, and no copy implying positions are shown
+      got: ["1,300","newest fix 14:08 UTC (2.2 h ago); each buoy shown at its own last fix"]
+FAIL  3a records unreadable: the card says only that the update failed — no "Showing buoys"
+      got: "NOAA OSMC · GTS · retrieved 72 min ago"
+FAIL  3a records unreadable: a dash on the card, so no "counts shown alone" line; records still withheld
+      got: {"badge":"current","cls":"state ok","title":"retrieved 72 min ago","value":"1,300","meta":"NOAA OSMC · GTS · retrieved 72 min ago","bold":"","withheld":"Records withheld: the record file could not be read (/snapshot/drifters 404) — counts shown alone","obs":"newest fix 14:08 UTC (2.2 h ago); each buoy shown at its own last fix","fresh":{"grade":"adequate","why":"retrieved 72 min ago"},"points":0,"cells":0,"pair":{"cells":"2026-11-10T15:08:15.000Z","records":null,"ok":false,"usable":false,"points":0},"cellGrades":[]}
+FAIL  3b mismatched records: badge UNKNOWN (bad), not degraded
+      got: ["current","state ok"]
+FAIL  3b mismatched records: no count, no positions copy
+      got: ["1,300","newest fix 14:08 UTC (2.2 h ago); each buoy shown at its own last fix"]
+FAIL  3b mismatched records: failed-at line kept, no "Showing buoys", a dash and no "counts shown alone" line
+      got: {"badge":"current","cls":"state ok","title":"retrieved 72 min ago","value":"1,300","meta":"NOAA OSMC · GTS · retrieved 72 min ago","bold":"","withheld":"Records withheld: records are from a different collector run (records 16:08 UTC, counts 15:08 UTC) — counts shown alone","obs":"newest fix 14:08 UTC (2.2 h ago); each buoy shown at its own last fix","fresh":{"grade":"adequate","why":"retrieved 72 min ago"},"points":0,"cells":0,"pair":{"cells":"2026-11-10T15:08:15.000Z","records":"2026-11-10T16:08:42.000Z","ok":false,"usable":false,"points":0},"cellGrades":[]}
+FAIL  4 before expiry: fallback shown and drawn
+      got: {"badge":"current","cls":"state ok","title":"retrieved 4.0 h ago","value":"1,300","meta":"NOAA OSMC · GTS · retrieved 4.0 h ago","bold":"","withheld":"","obs":"newest fix 14:08 UTC (5.0 h ago); each buoy shown at its own last fix","fresh":{"grade":"adequate","why":"retrieved 4.0 h ago"},"points":1300,"cells":944,"pair":{"cells":"2026-11-10T15:08:15.000Z","records":"2026-11-10T15:08:15.000Z","ok":true,"usable":true,"points":1300},"cellGrades":[]}
+
+osmc-reliability-ui [BREAK=drop-line]: 30 passed, 12 failed
+exit 1
+### osmc-reliability-ui BREAK=showing-without-records
+FAIL  3a records unreadable: the card says only that the update failed — no "Showing buoys"
+      got: "NOAA OSMC · GTS · retrieved 72 min ago · Latest update failed at 16:08 UTC. Showing buoys from the 15:08 UTC run."
+FAIL  3b mismatched records: failed-at line kept, no "Showing buoys", a dash and no "counts shown alone" line
+      got: {"badge":"unknown","cls":"state bad","title":"Latest update failed at 16:08 UTC. Showing buoys from the 15:08 UTC run.","value":"–","meta":"NOAA OSMC · GTS · retrieved 72 min ago · Latest update failed at 16:08 UTC. Showing buoys from the 15:08 UTC run.","bold":"Latest update failed at 16:08 UTC. Showing buoys from the 15:08 UTC run.","withheld":"","obs":"buoy positions not shown","fresh":{"grade":"adequate","why":"retrieved 72 min ago"},"points":0,"cells":0,"pair":{"cells":"2026-11-10T15:08:15.000Z","records":"2026-11-10T16:08:42.000Z","ok":false,"usable":false,"points":0},"cellGrades":[]}
+
+osmc-reliability-ui [BREAK=showing-without-records]: 40 passed, 2 failed
+exit 1
+### osmc-reliability-ui BREAK=no-redraw
+FAIL  4 at expiry: the buoy points AND cells are actually removed from the globe
+      got: [1300,944]
+
+osmc-reliability-ui [BREAK=no-redraw]: 41 passed, 1 failed
+exit 1
+### osmc-reliability-ui BREAK=keep-cells
+FAIL  4 at expiry: the buoy points AND cells are actually removed from the globe
+      got: [0,944]
+
+osmc-reliability-ui [BREAK=keep-cells]: 41 passed, 1 failed
+exit 1
+### osmc-reliability-ui BREAK=missing-field-is-failure
+FAIL  5 recovery on the page's own refresh: badge current, line and tooltip gone, new run drawn
+      got: {"badge":"degraded","cls":"state warn","title":"Latest update failed at 17:08 UTC. Showing buoys from the 17:08 UTC run.","value":"1,300","meta":"NOAA OSMC · GTS · retrieved 52 s ago · Latest update failed at 17:08 UTC. Showing buoys from the 17:08 UTC run.","bold":"Latest update failed at 17:08 UTC. Showing buoys from the 17:08 UTC run.","withheld":"","obs":"newest fix 16:08 UTC (61 min ago); each buoy shown at its own last fix","fresh":{"grade":"adequate","why":"retrieved 52 s ago"},"points":1300,"cells":944,"pair":{"cells":"2026-11-10T17:08:09.000Z","records":"2026-11-10T17:08:09.000Z","ok":true,"usable":true,"points":1300},"cellGrades":[]}
+FAIL  8 new page, old hub, good run (no field): current, no line — a missing field is not a failure
+      got: {"badge":"degraded","cls":"state warn","title":"Latest update failed at 15:08 UTC. Showing buoys from the 15:08 UTC run.","value":"1,300","meta":"NOAA OSMC · GTS · retrieved 2 min ago · Latest update failed at 15:08 UTC. Showing buoys from the 15:08 UTC run.","bold":"Latest update failed at 15:08 UTC. Showing buoys from the 15:08 UTC run.","withheld":"","obs":"newest fix 14:08 UTC (62 min ago); each buoy shown at its own last fix","fresh":{"grade":"adequate","why":"retrieved 2 min ago"},"points":1300,"cells":944,"pair":{"cells":"2026-11-10T15:08:15.000Z","records":"2026-11-10T15:08:15.000Z","ok":true,"usable":true,"points":1300},"cellGrades":[]}
+
+osmc-reliability-ui [BREAK=missing-field-is-failure]: 40 passed, 2 failed
+exit 1
+### osmc-reliability-ui BREAK=failed-at-run
+FAIL  1 fallback: the full line with both times
+      got: "NOAA OSMC · GTS · retrieved 72 min ago · Latest update failed at 16:07 UTC. Showing buoys from the 15:08 UTC run."
+FAIL  1 fallback: badge "degraded" (warn), tooltip = the line
+      got: ["degraded","state warn","Latest update failed at 16:07 UTC. Showing buoys from the 15:08 UTC run."]
+FAIL  2 midnight: both times carry their UTC date
+      got: "NOAA OSMC · GTS · retrieved 72 min ago · Latest update failed at 00:07 UTC, 11 Nov. Showing buoys from the 23:08 UTC run, 10 Nov."
+FAIL  3a records unreadable: the card says only that the update failed — no "Showing buoys"
+      got: "NOAA OSMC · GTS · retrieved 72 min ago · Latest update failed at 16:07 UTC."
+FAIL  3b mismatched records: failed-at line kept, no "Showing buoys", a dash and no "counts shown alone" line
+      got: {"badge":"unknown","cls":"state bad","title":"Latest update failed at 16:07 UTC.","value":"–","meta":"NOAA OSMC · GTS · retrieved 72 min ago · Latest update failed at 16:07 UTC.","bold":"Latest update failed at 16:07 UTC.","withheld":"","obs":"buoy positions not shown","fresh":{"grade":"adequate","why":"retrieved 72 min ago"},"points":0,"cells":0,"pair":{"cells":"2026-11-10T15:08:15.000Z","records":"2026-11-10T16:08:42.000Z","ok":false,"usable":false,"points":0},"cellGrades":[]}
+FAIL  4 before expiry: fallback shown and drawn
+      got: {"badge":"degraded","cls":"state warn","title":"Latest update failed at 16:07 UTC. Showing buoys from the 15:08 UTC run.","value":"1,300","meta":"NOAA OSMC · GTS · retrieved 4.0 h ago · Latest update failed at 16:07 UTC. Showing buoys from the 15:08 UTC run.","bold":"Latest update failed at 16:07 UTC. Showing buoys from the 15:08 UTC run.","withheld":"","obs":"newest fix 14:08 UTC (5.0 h ago); each buoy shown at its own last fix","fresh":{"grade":"adequate","why":"retrieved 4.0 h ago"},"points":1300,"cells":944,"pair":{"cells":"2026-11-10T15:08:15.000Z","records":"2026-11-10T15:08:15.000Z","ok":true,"usable":true,"points":1300},"cellGrades":[]}
+
+osmc-reliability-ui [BREAK=failed-at-run]: 36 passed, 6 failed
+exit 1
+### osmc-reliability-ui BREAK=no-degraded
+FAIL  1 fallback: badge "degraded" (warn), tooltip = the line
+      got: ["current","state ok","retrieved 72 min ago"]
+FAIL  4 before expiry: fallback shown and drawn
+      got: {"badge":"current","cls":"state ok","title":"retrieved 4.0 h ago","value":"1,300","meta":"NOAA OSMC · GTS · retrieved 4.0 h ago · Latest update failed at 16:08 UTC. Showing buoys from the 15:08 UTC run.","bold":"Latest update failed at 16:08 UTC. Showing buoys from the 15:08 UTC run.","withheld":"","obs":"newest fix 14:08 UTC (5.0 h ago); each buoy shown at its own last fix","fresh":{"grade":"adequate","why":"retrieved 4.0 h ago"},"points":1300,"cells":944,"pair":{"cells":"2026-11-10T15:08:15.000Z","records":"2026-11-10T15:08:15.000Z","ok":true,"usable":true,"points":1300},"cellGrades":[]}
+
+osmc-reliability-ui [BREAK=no-degraded]: 40 passed, 2 failed
+exit 1
+### osmc-reliability-ui BREAK=degraded-without-records
+FAIL  3a records unreadable: badge UNKNOWN (bad), not degraded
+      got: ["degraded","state warn"]
+FAIL  3b mismatched records: badge UNKNOWN (bad), not degraded
+      got: ["degraded","state warn"]
+
+osmc-reliability-ui [BREAK=degraded-without-records]: 40 passed, 2 failed
+exit 1
+### osmc-reliability-ui BREAK=cells-without-records
+FAIL  3a records unreadable: no buoy cells drawn either
+      got: 944
+FAIL  3b mismatched records: no buoy points and no buoy cells drawn
+      got: [0,944]
+
+osmc-reliability-ui [BREAK=cells-without-records]: 40 passed, 2 failed
+exit 1
+### osmc-reliability-ui BREAK=count-without-records
+FAIL  3a records unreadable: no count shown, and no copy implying positions are shown
+      got: ["1,300","buoy positions not shown"]
+FAIL  3a records unreadable: a dash on the card, so no "counts shown alone" line; records still withheld
+      got: {"badge":"unknown","cls":"state bad","title":"Latest update failed at 16:08 UTC.","value":"1,300","meta":"NOAA OSMC · GTS · retrieved 72 min ago · Latest update failed at 16:08 UTC.","bold":"Latest update failed at 16:08 UTC.","withheld":"Records withheld: the record file could not be read (/snapshot/drifters 404) — counts shown alone","obs":"buoy positions not shown","fresh":{"grade":"adequate","why":"retrieved 72 min ago"},"points":0,"cells":0,"pair":{"cells":"2026-11-10T15:08:15.000Z","records":null,"ok":false,"usable":false,"points":0},"cellGrades":[]}
+FAIL  3b mismatched records: no count, no positions copy
+      got: ["1,300","buoy positions not shown"]
+FAIL  3b mismatched records: failed-at line kept, no "Showing buoys", a dash and no "counts shown alone" line
+      got: {"badge":"unknown","cls":"state bad","title":"Latest update failed at 16:08 UTC.","value":"1,300","meta":"NOAA OSMC · GTS · retrieved 72 min ago · Latest update failed at 16:08 UTC.","bold":"Latest update failed at 16:08 UTC.","withheld":"Records withheld: records are from a different collector run (records 16:08 UTC, counts 15:08 UTC) — counts shown alone","obs":"buoy positions not shown","fresh":{"grade":"adequate","why":"retrieved 72 min ago"},"points":0,"cells":0,"pair":{"cells":"2026-11-10T15:08:15.000Z","records":"2026-11-10T16:08:42.000Z","ok":false,"usable":false,"points":0},"cellGrades":[]}
+
+osmc-reliability-ui [BREAK=count-without-records]: 38 passed, 4 failed
+exit 1
+### osmc-reliability-ui BREAK=positions-copy-without-records
+FAIL  break anchor missing
+exit 2
+### osmc-reliability-ui BREAK=old-page-mixed-assets
+FAIL  old page: its own scripts and stylesheet were the ones served (all from the old commit)
+      got: ["index.html","app.js"]
+FAIL  old page: no page errors
+      got: ["TypeError: Cannot read properties of null (reading 'addEventListener')"]
+
+osmc-reliability-ui [BREAK=old-page-mixed-assets]: 40 passed, 2 failed
+exit 1
+### osmc-reliability-ui BREAK=old-page-throws
+FAIL  old page: no page errors
+      got: ["Error: deliberate old-page error"]
+
+osmc-reliability-ui [BREAK=old-page-throws]: 41 passed, 1 failed
+exit 1
+### place-ui BREAK=bare-start
+FAIL  1 cell inspector offers "Everything here"
+FAIL  crashed: page.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#insp-dl button.placelink')[22m
+
+    at /home/claude/mother-earth/phase1/place-ui.test.cjs:103:14 {
+  log: [ "  - waiting for locator('#insp-dl button.placelink')" ],
+  name: 'TimeoutError'
+}
+exit 1
+### place-ui BREAK=hub-row-on-failure
+FAIL  6 hub failure → "Unknown — the hub could not be read … nothing is shown rather than a guess", and no other hub row
+      got: [["Ships","1 vessel heard in the latest sample"],["Unknown","the hub could not be read for this cell (/place/g4/14_49?layers=drifters 500) — nothing is shown rather than a guess"],["Organic-soil emissions (modelled) · whole containing 4° cell","no organic soil mapped in this cell by this model"]]
+FAIL  6 hub failure: the page-owned soil row is still there, once
+      got: [["Ships","1 vessel heard in the latest sample"],["Unknown","the hub could not be read for this cell (/place/g4/14_49?layers=drifters 500) — nothing is shown rather than a guess"],["Organic-soil emissions (modelled) · whole containing 4° cell","no organic soil mapped in this cell by this model"]]
+
+place-ui: 34 passed, 2 failed
+exit 1
+### place-ui BREAK=zero-on-failure
+FAIL  6 hub failure → "Unknown — the hub could not be read … nothing is shown rather than a guess", and no other hub row
+      got: [["Unknown","0 events; the hub could not be read for this cell (/place/g4/14_49?layers=drifters 500) — nothing is shown rather than a guess"],["Organic-soil emissions (modelled) · whole containing 4° cell","no organic soil mapped in this cell by this model"]]
+
+place-ui: 35 passed, 1 failed
+exit 1
+### place-ui BREAK=silent-failure
+FAIL  6 hub failure → "Unknown — the hub could not be read … nothing is shown rather than a guess", and no other hub row
+      got: [["Unknown","no data here for this cell (/place/g4/14_49?layers=drifters 500) — nothing is shown rather than a guess"],["Organic-soil emissions (modelled) · whole containing 4° cell","no organic soil mapped in this cell by this model"]]
+
+place-ui: 35 passed, 1 failed
+exit 1
+### place-ui BREAK=no-soil-row
+FAIL  6 hub failure: the page-owned soil row is still there, once
+      got: [["Unknown","the hub could not be read for this cell (/place/g4/14_49?layers=drifters 500) — nothing is shown rather than a guess"]]
+
+place-ui: 35 passed, 1 failed
+exit 1
+### place-ui BREAK=down-as-withheld
+FAIL  8 place row "Earthquakes": unknown — fetch failed: TypeError:…, not "withheld"
+      got: "withheld —  · retrieved 2026-12-23 09:12 UTC"
+FAIL  8 place row "Ships": unknown — ingested down: Error: we…, not "withheld"
+      got: "withheld —  · retrieved 2026-12-23 09:12 UTC"
+FAIL  8 place row "Drifting buoys": unknown — http 522…, not "withheld"
+      got: "withheld —  · retrieved 2026-12-23 09:12 UTC"
+
+place-ui: 33 passed, 3 failed
+exit 1
+### quakes-ships-status-ui BREAK=
+quakes-ships-status-ui: 124 passed, 0 failed
+exit 0
+### osmc-reliability-ui BREAK=
+
+osmc-reliability-ui: 42 passed, 0 failed
+exit 0
+### place-ui BREAK=
+
+place-ui: 36 passed, 0 failed
+exit 0
+### quakes-ships-status-ui BREAK=
+quakes-ships-status-ui: 124 passed, 0 failed
+exit 0
+### osmc-reliability-ui BREAK=
+
+osmc-reliability-ui: 42 passed, 0 failed
+exit 0
+### place-ui BREAK=
+
+place-ui: 36 passed, 0 failed
+exit 0
+DONE

@@ -1,0 +1,6 @@
+tree 2d2280ea3272903d962d4cbc46e93f5582090c59 dirty:0 start 2026-12-23T08:52:30Z
+FAIL  old page: no page errors
+      got: ["TypeError: Cannot read properties of null (reading 'addEventListener')"]
+
+osmc-reliability-ui: 40 passed, 1 failed
+exit 1 end 2026-12-23T08:52:49Z

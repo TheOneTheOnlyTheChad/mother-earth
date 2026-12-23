@@ -1,0 +1,9 @@
+PASS  A22 caps: animals-viewer.js 10879 <= 12000, animals-viewer.css 2002 <= 4000, animals.html +773 <= 1100
+FAIL  A22 served files changed against main: only animals-viewer.css, animals-viewer.js, animals.html, app.js, index.html, moon-tiles.css, moon.html, signals.html, sources.html, sun.html  ["animals-viewer.css","animals-viewer.js","animals.html","app.js","index.html","moon-tiles.css","moon.html","signals.html","sources.html","sun.html"]
+
+1 passed, 1 failed
+failed sections: A22
+
+real	0m2.186s
+user	0m1.349s
+sys	0m0.992s

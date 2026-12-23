@@ -4,6 +4,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 23 Dec 2026
 
+## 23 Dec, 11:18 SAST (clock reading): **Carried-test repair packet ready on `carried-test-repair`** (tests and records only; not merged); HOLD for GPT review
+- All four carried results reproduced on main `2d2280ea` and explained; **no product defect**. After test-only repairs (`ad0d98fa`): `quakes-ships-status-ui` 124/0, `osmc-reliability-ui` 42/0, `place-ui` 36/0 with every later section reached. Animals stays 133/1: A22 is a historical release check, unchanged.
+- Every control fails as required; one dead control found and re-anchored. Served files and pins unchanged. Packet `docs/concepts/ME-014-CARRIED-TEST-REPAIR.md`. ME-002 not started. **HOLD.**
+
 ## 23 Dec, 10:51 SAST (clock reading): **Moving Earth public-spec correction filed; carried-test repair pass selected** (records only)
 - **Chad (23 Dec, verbatim):** "Bro, I select these two jobs, in this order: the public-spec correction, then one bounded carried-test repair pass. Rain is next after this work is reviewed and closed; don’t start it yet."
 - GPT's master v66 (94,823 B, `f4672e2c…f69b`) adopted unchanged at `befe0193`, then the selection and filing facts recorded in the same file: 95,799 B, `b5252cfd…0ff5`, awaiting his sync.

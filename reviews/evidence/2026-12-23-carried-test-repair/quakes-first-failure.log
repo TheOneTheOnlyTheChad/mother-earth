@@ -1,0 +1,6 @@
+### quakes-ships at c9c565a9^1 = 684f03f2 2026-11-30
+quakes-ships-status-ui: 124 passed, 0 failed
+### quakes-ships at c9c565a9 = c9c565a9 2026-12-01
+FAIL  Sources page, ships down: says so, prints no "undefined", "NaN" or "last sample 0"
+      got: ["STATUSAs of 09:17 UTC: 1 earthquakes M2.5+ observed in the last 24 h (USGS; feed generated 09:16 UTC, 40 s old at retrieval; retrieved 90 s ago); f
+quakes-ships-status-ui: 123 passed, 1 failed
