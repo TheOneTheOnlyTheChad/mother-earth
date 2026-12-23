@@ -416,10 +416,13 @@ ME.degradedWhy = function (layer, snap) {
     if (Number.isFinite(el) && parseFloat(shown) > lim) return `the sample ran ${shown} against a ${secs(w)} window, over our ${secs(lim)} limit (1.25 × the window)${tail}`;
     return `the sample exceeded our ${secs(lim)} limit (1.25 × the ${secs(w)} window)${reportedTenths && Number.isFinite(el) ? `; its reported duration, ${secs(el)}, is rounded to 0.1 s` : ''}${tail}`; };
   // ME-015 fix C: the shortfall has two measured parts, time connected and gaps between messages. State what was reported; a gap figure
-  // that is missing is said to be missing, never shown as zero, and no cause is given for a short connection.
+  // that is missing is said to be missing, never shown as zero, and no cause is given for a short connection. Each figure stands on its
+  // own: with neither, the sentence says so and does not claim where the fraction came from (GPT preview review, 23 Dec).
   const c = snap && (snap.socket_connected_s ?? snap.socket_up_s), g = snap && snap.message_gap_s;
-  const flowParts = w => !Number.isFinite(c) ? '' : `connected for ${secs(c)} of the ${secs(w)} sample; ${!Number.isFinite(g) ? 'time lost to message gaps not reported' : g > 0 ? `message gaps over 10 s added up to ${secs(g)}` : 'no message gaps over 10 s'}; `;
-  const flowWhy = (f, w) => `${flowParts(w)}messages flowed for ${pct(f)} of the ${secs(w)} sample${flowParts(w) ? '' : ' (inferred from arrival gaps)'}, below our 90% standard — our sampling standard, not a statement about the source or the sea`;
+  const hasC = Number.isFinite(c), hasG = Number.isFinite(g);
+  const flowParts = w => !hasC && !hasG ? 'time connected and message gaps not reported; '
+    : `${hasC ? `connected for ${secs(c)} of the ${secs(w)} sample` : 'time connected not reported'}; ${!hasG ? 'time lost to message gaps not reported' : g > 0 ? `message gaps over 10 s added up to ${secs(g)}` : 'no message gaps over 10 s'}; `;
+  const flowWhy = (f, w) => `${flowParts(w)}messages flowed for ${pct(f)} of the ${secs(w)} sample, below our 90% standard — our sampling standard, not a statement about the source or the sea`;
   if (r && r.code === 'sample_overlong') return overlongWhy(r.elapsed_s, r.window_s);
   if (r && r.code === 'sample_flow_below_standard') return flowWhy(r.fraction || 0, r.window_s);
   if (layer === 'ships' && snap) {                     // the Mac collector's envelope carries the facts but no reason code

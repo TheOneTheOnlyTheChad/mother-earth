@@ -23,7 +23,9 @@ const BREAKS = {
   'B-any-drawn': ['index.html', "const missingLines = () => !globeOk ?", "const missingLines = () => !globeOk || drawnLayers().length ?"],   // silent once anything is drawn
   'B-zero-as-fault': ['index.html', "if (ME.total(s) === 0) return ZERO_OF[k];", ""],
   'B-key-only': ['index.html', "for (const id of ['why-legend', 'ps-why'])", "for (const id of ['why-legend'])"],     // phones: only inside the closed Key
-  'C-gap-zero': ['app.js', "!Number.isFinite(g) ? 'time lost to message gaps not reported' : g > 0", "g > 0"],
+  'C-gap-zero': ['app.js', "!hasG ? 'time lost to message gaps not reported' : g > 0", "g > 0"],
+  'C-assume-gaps': ['app.js', "'time connected and message gaps not reported; '", "'(inferred from arrival gaps) '"],          // blames gaps with no evidence
+  'C-hide-known-gap': ['app.js', "!hasC && !hasG", "!hasC"],                                                              // drops a reported gap because the connection figure is missing
   'D-clock': ['app.js', "ME.FIRMS_EMPTY.test((s && s.note) || '')", "new Date().getUTCHours() >= 4"],                 // the visitor's clock instead of the note: a failed fetch reads as an empty file
 };
 if (BREAK) { const b = BREAKS[BREAK]; if (!b || !files[b[0]].includes(b[1])) { console.log('FAIL  break did not apply'); process.exit(1); } files[b[0]] = files[b[0]].replace(b[1], b[2]); }
@@ -131,7 +133,10 @@ const sleep = ms => new Promise(r => setTimeout(r, ms)), rows = [];
     ['gaps only', { socket_connected_s: 60, message_gap_s: 14, connection_fraction_of_sample: .7667 }, 'connected for 60 s of the 60 s sample; message gaps over 10 s added up to 14 s; messages flowed for 76.6% of the 60 s sample, ' + tail],
     ['both', { socket_connected_s: 51, message_gap_s: 12, connection_fraction_of_sample: .65 }, 'connected for 51 s of the 60 s sample; message gaps over 10 s added up to 12 s; messages flowed for 65% of the 60 s sample, ' + tail],
     ['gap figure missing', { socket_connected_s: 51 }, 'connected for 51 s of the 60 s sample; time lost to message gaps not reported; messages flowed for 85% of the 60 s sample, ' + tail],
-    ['older record, neither figure', {}, 'messages flowed for 85% of the 60 s sample (inferred from arrival gaps), ' + tail],
+    ['gaps reported, connection missing', { message_gap_s: 12, connection_fraction_of_sample: .8 }, 'time connected not reported; message gaps over 10 s added up to 12 s; messages flowed for 80% of the 60 s sample, ' + tail],
+    ['zero gaps reported, connection missing', { message_gap_s: 0 }, 'time connected not reported; no message gaps over 10 s; messages flowed for 85% of the 60 s sample, ' + tail],
+    ['older record, neither figure', {}, 'time connected and message gaps not reported; messages flowed for 85% of the 60 s sample, ' + tail],
+    ['cloud reason code, neither figure', { collected_by: 'cloud', status_reason: { code: 'sample_flow_below_standard', fraction: .8367, window_s: 60 } }, 'time connected and message gaps not reported; messages flowed for 83.6% of the 60 s sample, ' + tail],
     ['cloud reason code', { collected_by: 'cloud', socket_connected_s: 50.2, message_gap_s: 0, status_reason: { code: 'sample_flow_below_standard', fraction: .8367, window_s: 60 } }, 'connected for 50.2 s of the 60 s sample; no message gaps over 10 s; messages flowed for 83.6% of the 60 s sample, ' + tail],
     ['overlong sample', { overlong_sample: true, elapsed_wall_s: 80, socket_connected_s: 51, message_gap_s: 0 }, 'the sample ran 80 s against a 60 s window, over our 75 s limit (1.25 × the window), so it is not counted as a full sample — our sampling standard, not a statement about the source or the sea'],
   ]) { const v = await one('C ' + name, ['ships'], deg(x)); ok(`C ${name}: reason`, v.c.ships.title === want, v.c.ships.title); ok(`C ${name}: badge and drawing unchanged`, v.c.ships.badge === 'degraded' && v.legend === 'vessel (last sample)' && !v.lines.length, [v.c.ships.badge, v.legend]); }
