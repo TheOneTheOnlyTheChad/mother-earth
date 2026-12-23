@@ -1,0 +1,206 @@
+{
+ "Cape Town": {
+  "tap": [
+   -33.92,
+   18.42
+  ],
+  "row": 112,
+  "col": 396,
+  "estimate": "zero",
+  "coverage": "complete",
+  "mean": 0.0,
+  "share": 1.0
+ },
+ "Durban": {
+  "tap": [
+   -29.86,
+   31.02
+  ],
+  "row": 120,
+  "col": 422,
+  "estimate": "zero",
+  "coverage": "complete",
+  "mean": 0.0,
+  "share": 1.0
+ },
+ "Miami": {
+  "tap": [
+   25.77,
+   -80.19
+  ],
+  "row": 231,
+  "col": 199,
+  "estimate": "zero",
+  "coverage": "complete",
+  "mean": 0.0,
+  "share": 1.0
+ },
+ "wettest cell, off Madagascar": {
+  "tap": [
+   -23.25,
+   49.25
+  ],
+  "row": 133,
+  "col": 458,
+  "estimate": "rate",
+  "coverage": "complete",
+  "mean": 45.425982570816046,
+  "share": 1.0
+ },
+ "open Pacific": {
+  "tap": [
+   0.25,
+   -150.25
+  ],
+  "row": 180,
+  "col": 59,
+  "estimate": "zero",
+  "coverage": "complete",
+  "mean": 0.0,
+  "share": 1.0
+ },
+ "west of the dateline": {
+  "tap": [
+   -7.75,
+   179.75
+  ],
+  "row": 164,
+  "col": 719,
+  "estimate": "rate",
+  "coverage": "complete",
+  "mean": 0.5654836410789628,
+  "share": 1.0
+ },
+ "east of the dateline": {
+  "tap": [
+   -7.75,
+   -179.75
+  ],
+  "row": 164,
+  "col": 0,
+  "estimate": "rate",
+  "coverage": "complete",
+  "mean": 1.5571456695600505,
+  "share": 1.0
+ },
+ "exactly +180": {
+  "tap": [
+   -7.75,
+   180
+  ],
+  "row": 164,
+  "col": 0,
+  "estimate": "rate",
+  "coverage": "complete",
+  "mean": 1.5571456695600505,
+  "share": 1.0
+ },
+ "exactly -180": {
+  "tap": [
+   -7.75,
+   -180
+  ],
+  "row": 164,
+  "col": 0,
+  "estimate": "rate",
+  "coverage": "complete",
+  "mean": 1.5571456695600505,
+  "share": 1.0
+ },
+ "North Pole point": {
+  "tap": [
+   90,
+   10
+  ],
+  "row": 359,
+  "col": 380,
+  "estimate": "zero",
+  "coverage": "complete",
+  "mean": 0.0,
+  "share": 1.0
+ },
+ "South Pole point": {
+  "tap": [
+   -90,
+   10
+  ],
+  "row": 0,
+  "col": 380,
+  "estimate": "zero",
+  "coverage": "complete",
+  "mean": 0.0,
+  "share": 1.0
+ },
+ "Svalbard": {
+  "tap": [
+   78.25,
+   15.6
+  ],
+  "row": 336,
+  "col": 391,
+  "estimate": "rate",
+  "coverage": "complete",
+  "mean": 1.215903395497919,
+  "share": 1.0
+ },
+ "Antarctic coast": {
+  "tap": [
+   -66.25,
+   24.25
+  ],
+  "row": 47,
+  "col": 408,
+  "estimate": "rate",
+  "coverage": "complete",
+  "mean": 1.6297578977167266,
+  "share": 1.0
+ },
+ "no usable estimate": {
+  "tap": [
+   89.75,
+   -142.25
+  ],
+  "row": 359,
+  "col": 75,
+  "estimate": "none",
+  "coverage": "insufficient",
+  "mean": null,
+  "share": 0.7199987815258299
+ },
+ "partly sampled": {
+  "tap": [
+   89.75,
+   -144.75
+  ],
+  "row": 359,
+  "col": 70,
+  "estimate": "zero",
+  "coverage": "partial",
+  "mean": 0.0,
+  "share": 0.9839999025219918
+ },
+ "trace": {
+  "tap": [
+   89.75,
+   -161.75
+  ],
+  "row": 359,
+  "col": 36,
+  "estimate": "trace",
+  "coverage": "complete",
+  "mean": 0.00032000194240756425,
+  "share": 1.0
+ },
+ "complete zero": {
+  "tap": [
+   89.75,
+   -179.75
+  ],
+  "row": 359,
+  "col": 0,
+  "estimate": "zero",
+  "coverage": "complete",
+  "mean": 0.0,
+  "share": 1.0
+ }
+}

@@ -94,6 +94,7 @@
       <div class="cov nightleg" id="night-legend" hidden></div>
       <div class="cov nightleg" id="oh-legend" hidden></div>
       <div class="cov nightleg" id="gt-legend" hidden></div>
+      <div class="cov nightleg" id="pr-legend" hidden></div>
       <div class="cov nightleg" id="nl-legend" hidden></div>
       <div class="cov nightleg" id="orb-legend" hidden></div>
       <details class="covkey">
@@ -104,7 +105,7 @@
         <div class="cov">No outline = no records in that cell; not evidence of absence.</div>
         <div><a href="sources.html#coverage">How coverage is graded →</a></div>
       </details>
-      <div class="keydef" id="key-def">“Key · N layers” counts layers drawn on the globe right now: each data layer that draws a symbol or a usable count cell (earthquakes, fires, vessels, forest, drifting buoys, microplastic samples), day/night as one, ocean heat as one, ionosphere TEC (GloTEC, dated model frame) as one, night lights as one, organic-soil emissions (modelled) as one while cells are drawn, and each orbital category (payloads, rocket bodies, debris) as one. Indices (Kp, CO₂, sea ice), switched-off layers, layers still loading or unavailable, a layer that draws nothing, and cells outlined as unknown are not counted.</div>
+      <div class="keydef" id="key-def">“Key · N layers” counts layers drawn on the globe right now: each data layer that draws a symbol or a usable count cell (earthquakes, fires, vessels, forest, drifting buoys, microplastic samples), day/night as one, ocean heat as one, ionosphere TEC (GloTEC, dated model frame) as one, precipitation (dated satellite estimate) as one, night lights as one, organic-soil emissions (modelled) as one while cells are drawn, and each orbital category (payloads, rocket bodies, debris) as one. Indices (Kp, CO₂, sea ice), switched-off layers, layers still loading or unavailable, a layer that draws nothing, and cells outlined as unknown are not counted.</div>
       </div>
     </div>
     <footer class="credits" id="credits" aria-label="Data sources and acknowledgments">Data: <a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener">USGS</a> · <a href="https://firms.modaps.eosdis.nasa.gov/" target="_blank" rel="noopener">NASA FIRMS</a> · <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA SWPC</a> · <a href="https://gml.noaa.gov/ccgg/trends/" target="_blank" rel="noopener">NOAA GML</a> · <a href="https://nsidc.org/data/g02135" target="_blank" rel="noopener">NSIDC</a> · <a href="https://aisstream.io/" target="_blank" rel="noopener">aisstream.io</a> · orbital element sets <a href="https://www.space-track.org/" target="_blank" rel="noopener">Space-Track.org</a> (US Space Force 18th/19th Space Defense Squadrons) · drifting buoys <a href="https://osmc.noaa.gov/erddap/tabledap/OSMC_flattened.html" target="_blank" rel="noopener">NOAA OSMC</a> (WMO GTS reports; CC0) · <a href="https://www.globalforestwatch.org/" target="_blank" rel="noopener">Global Nature Watch</a> (powered by <a href="https://resourcewatch.org/" target="_blank" rel="noopener">Resource Watch</a>, WRI; integrated deforestation alerts, UMD/GLAD and WUR, CC BY 4.0) · imagery <a href="https://earthdata.nasa.gov/gibs" target="_blank" rel="noopener">NASA GIBS</a> · Collection data: <a href="https://github.com/metmuseum/openaccess" target="_blank" rel="noopener">The Metropolitan Museum of Art Open Access</a> (CC0), source CSV of 2 Nov 2026 (commit e394878) · Moon and Sun distances: <a href="https://ssd.jpl.nasa.gov/horizons/" target="_blank" rel="noopener">NASA/JPL Horizons</a> (calculated). Dust RGB imagery: contains modified <a href="https://user.eumetsat.int/catalogue/EO:EUM:DAT:0869" target="_blank" rel="noopener">EUMETSAT</a> Meteosat data 2026 (Dust RGB - MTG - 0 degree, CC BY 4.0). Ocean heat: <a href="https://coralreefwatch.noaa.gov/product/5km/index_5km_ssta_clim19912020.php" target="_blank" rel="noopener">NOAA Coral Reef Watch</a> (CoralTemp v3.1 and SST anomaly, 1991–2020 baseline; methods article DOI 10.3390/rs12233856), files from the <a href="https://www.star.nesdis.noaa.gov/" target="_blank" rel="noopener">NOAA / NESDIS Center for Satellite Applications and Research</a>. We acknowledge the use of data and/or imagery from NASA's Land, Atmosphere Near real-time Capability for Earth observations (<a href="https://earthdata.nasa.gov/lance" target="_blank" rel="noopener">LANCE</a>), part of NASA's Earth Science Data and Information System (ESDIS). <a href="sources.html">Sources &amp; Details →</a></footer>
@@ -307,6 +308,24 @@
               </div>
             </details>
           </div>
+          <div class="ovl opt-oh" id="card-precip">
+            <div class="ovl-h">Precipitation <span class="ev comp">Estimated</span><span class="state" id="s-precip">off</span></div>
+            <button class="ovl-tgl" type="button" id="tgl-precip" role="switch" aria-checked="false" aria-describedby="precip-note"><span class="box" aria-hidden="true"></span><span class="t">Precipitation (satellite estimate) — 21 Dec 2026, 23:30–24:00 UTC</span></button>
+            <div class="cav" id="precip-note">Rain and snow estimated from satellites for one past half-hour slot, averaged over 0.5° cells. Not live, and not a reading for your street.</div>
+            <div class="obs" id="o-precip" aria-live="polite">Off. Switch on to load one past half hour (about 780 KB).</div>
+            <div class="src soilkeybox" id="precip-key" hidden></div>
+            <details class="scope" id="precip-scope">
+              <summary>What this is and is not</summary>
+              <div>
+                <p><b>One past slot:</b> 21 Dec 2026, 23:30–24:00 UTC (22 Dec, 01:30–02:00 SAST), from NASA's IMERG Early Run. It does not update. Tap the globe for a cell's estimate, time and coverage.</p>
+                <p><b>A snapshot rate, not a total.</b> The number is how hard it was falling, in mm per hour, not how much fell in the half hour. Snow counts as its water equivalent.</p>
+                <p><b>No colour means zero was estimated.</b> That does not prove it was dry. A grey check means there is no usable estimate.</p>
+                <p><b>Broad cells.</b> Each cell is up to about 56 km across, so short, local downpours are smoothed. Estimates are weaker over snow, ice and the poles.</p>
+                <p>If another filled layer is on, its colours show through and change these. Switch it off to read this key.</p>
+                <p><a href="sources.html#precipitation">Sources &amp; Details →</a></p>
+              </div>
+            </details>
+          </div>
           <div class="ovl opt-oh" id="card-glotec">
             <div class="ovl-h">Ionosphere TEC <span class="ev comp">Modelled</span><span class="state" id="s-glotec">off</span></div>
             <button class="ovl-tgl" type="button" id="tgl-glotec" role="switch" aria-checked="false" aria-describedby="glotec-note"><span class="box" aria-hidden="true"></span><span class="t">Ionosphere TEC (GloTEC model) — 15 Dec 2026, 12:05 UTC</span></button>
@@ -427,7 +446,7 @@
                 <form id="nl-form" class="nl-form" novalidate>
                   <label for="nl-lat">Latitude<input id="nl-lat" type="number" inputmode="decimal" min="-90" max="90" step="0.01"></label>
                   <label for="nl-lng">Longitude<input id="nl-lng" type="number" inputmode="decimal" min="-180" max="180" step="0.01"></label>
-                  <label for="nl-span">Box size<select id="nl-span"><option value="0.5">0.5° (about 55 km)</option><option value="1">1°</option><option value="2">2°</option><option value="5">5°</option><option value="10">10°</option></select></label>
+                  <label for="nl-span">Box size<select id="nl-span"><option value="0.5">0.5° (about 56 km)</option><option value="1">1°</option><option value="2">2°</option><option value="5">5°</option><option value="10">10°</option></select></label>
                   <label for="nl-a">First night (UTC date)<input id="nl-a" type="date"></label>
                   <label for="nl-b">Second night (UTC date)<input id="nl-b" type="date"></label>
                   <div class="nl-btns"><button type="button" id="nl-here">Use the centre of the globe view</button><button type="submit" id="nl-go">Compare the two nights</button></div>
@@ -560,11 +579,12 @@
 <script src="skyscene.js?v=202612271000"></script>
 <script src="oceanheat.js?v=202611291000"></script>
 <script src="glotec.js?v=202612161200"></script>
+<script src="precip.js?v=202612231500"></script>
 <script src="dustrgb.js?v=202612181000"></script>
 <script src="nightlights.js?v=202612111000"></script>
 <script src="wind.js?v=202612181000"></script>
 <script src="aircraft.js?v=202612181000"></script>
-<script src="layers.js?v=202611251000"></script>
+<script src="layers.js?v=202612231500"></script>
 <script>
 (() => {
 const { $, esc, ago, hhmm, when, state, LABEL, SOURCE, MAP_LAYERS, IMG_DAY, IMG_LABEL, IMG_LAYER, fmt, has, snapId, samePair, MISSING } = ME;
@@ -761,6 +781,7 @@ function drawnLayers() {
   try { if (night.on && night.at) out.push('daynight'); } catch (_) { /* declared later in this script */ }
   if (ME.oceanHeat && ME.oceanHeat.on()) out.push('oceanheat');
   if (ME.glotec && ME.glotec.on()) out.push('glotec');   // glotec-preview: one layer while its dated frame is drawn
+  if (ME.precip && ME.precip.on()) out.push('precip');   // precip-dated-preview: one layer while its dated picture is drawn
   if (ME.nightLights && ME.nightLights.on()) out.push('nightlights');
   // smoke-key-hint-rc (18 Nov 2026): the four sheet layers count while their own picture is on the globe — a failed refresh that
   // leaves the earlier picture drawn still counts; on-but-loading, failed with nothing drawn, expired or a snapshot with nothing in it do not.
@@ -863,6 +884,8 @@ function fillInspector(title, rows) {   // content only: no focus change (used w
   if (oh) { main.push(...oh.filter(r => r[2] !== 'more').map((r, i) => i === 0 ? [r[0], r[1]] : r)); more.push(...oh.filter(r => r[2] === 'more')); }
   const gt = ohTap && ME.glotec ? ME.glotec.rowsAt(ohTap.lat, ohTap.lng) : null;   // GloTEC (glotec-preview): the tap's own lat/lng, same rule as Ocean heat
   if (gt) { main.push(...gt.filter(r => r[2] !== 'more')); more.push(...gt.filter(r => r[2] === 'more')); }
+  const pr = ohTap && ME.precip ? ME.precip.rowsAt(ohTap.lat, ohTap.lng) : null;   // Precipitation (precip-dated-preview): same rule
+  if (pr) { main.push(...pr.filter(r => r[2] !== 'more')); more.push(...pr.filter(r => r[2] === 'more')); }
   $('insp-dl').innerHTML = dl(main);
   $('insp-more').innerHTML = more.length ? `<details class="imore"><summary>Method and full explanation</summary><dl>${dl(more)}</dl></details>` : '';
 }
