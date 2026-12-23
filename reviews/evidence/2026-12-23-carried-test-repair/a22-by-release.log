@@ -1,0 +1,29 @@
+### b31b86b7
+PASS  A22 caps: animals-viewer.js 10879 <= 12000, animals-viewer.css 2002 <= 4000, animals.html +753 <= 1100
+PASS  A22 served files changed against main: only animals-viewer.css, animals-viewer.js, animals.html
+
+2 passed, 0 failed
+### 5f84b953
+PASS  A22 caps: animals-viewer.js 10879 <= 12000, animals-viewer.css 2002 <= 4000, animals.html +773 <= 1100
+FAIL  A22 served files changed against main: only animals-viewer.css, animals-viewer.js, animals.html, moon-tiles.css, moon.html, signals.html, sun.html  ["animals-viewer.css","animals-viewer.js","animals.html","moon-tiles.css","moon.html","signals.html","sun.html"]
+
+1 passed, 1 failed
+failed sections: A22
+### 233523aa
+PASS  A22 caps: animals-viewer.js 10879 <= 12000, animals-viewer.css 2002 <= 4000, animals.html +773 <= 1100
+FAIL  A22 served files changed against main: only animals-viewer.css, animals-viewer.js, animals.html, app.js, index.html, moon-tiles.css, moon.html, signals.html, sources.html, sun.html  ["animals-viewer.css","animals-viewer.js","animals.html","app.js","index.html","moon-tiles.css","moon.html","signals.html","sources.html","sun.html"]
+
+1 passed, 1 failed
+failed sections: A22
+### 2d2280ea
+PASS  A22 caps: animals-viewer.js 10879 <= 12000, animals-viewer.css 2002 <= 4000, animals.html +773 <= 1100
+FAIL  A22 served files changed against main: only animals-viewer.css, animals-viewer.js, animals.html, app.js, index.html, moon-tiles.css, moon.html, signals.html, sources.html, sun.html  ["animals-viewer.css","animals-viewer.js","animals.html","app.js","index.html","moon-tiles.css","moon.html","signals.html","sources.html","sun.html"]
+
+1 passed, 1 failed
+failed sections: A22
+### b31b86b7 + stray tides.html edit (control)
+PASS  A22 caps: animals-viewer.js 10879 <= 12000, animals-viewer.css 2002 <= 4000, animals.html +753 <= 1100
+FAIL  A22 served files changed against main: only animals-viewer.css, animals-viewer.js, animals.html, tides.html  ["animals-viewer.css","animals-viewer.js","animals.html","tides.html"]
+
+1 passed, 1 failed
+failed sections: A22

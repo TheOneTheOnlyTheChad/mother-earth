@@ -5,12 +5,24 @@
  * statement; collection evidence labelled; off layers: no request until "Load", then panel only (globe + toggle unchanged);
  * an ON optional layer is included automatically; hub failure → unknown, never zero; late response after close ignored;
  * keyboard; phone.  Run: node --no-warnings phase1/place-ui.test.cjs   (8899 server + /home/claude/spike, as the other suites)
- */
+ * Since 23 Dec 2026 (ME-014 carried-test pass) the suite serves index.html itself with the four core layers on, as the other page suites do,
+ * so it runs the same on a plain static server and on serve-core-on.py. On a plain server it used to stop at its first click: with every
+ * layer off at load (Bare Earth, 17 Nov) there is no earthquake cell to open. The bare default is tested in bare-earth-ui.test.cjs.
+ * BREAK=bare-start | hub-row-on-failure | zero-on-failure | silent-failure | no-soil-row | down-as-withheld   each must fail. VERBOSE=1 lists passes. */
 const { chromium } = require('playwright');
 const fs = require('fs'); const { pathToFileURL } = require('url'); const { DatabaseSync } = require('node:sqlite');
 const BASE = 'http://127.0.0.1:8899', HUB = 'https://mother-earth.chadoberholzer.workers.dev';
 const GLOBE_JS = fs.readFileSync('/home/claude/spike/node_modules/globe.gl/dist/globe.gl.min.js', 'utf8');
-let pass = 0, fail = 0; const ok = (n, c, got) => { if (c) pass++; else { fail++; console.log(`FAIL  ${n}${got !== undefined ? `\n      got: ${JSON.stringify(got).slice(0, 600)}` : ''}`); } };
+const BREAK = process.env.BREAK || '';
+const INDEX = (() => { let h = fs.readFileSync(__dirname + '/../index.html', 'utf8'); const rep = (a, b) => { if (h.split(a).length !== 2) { console.log('FAIL  index.html: expected exactly one: ' + a); process.exit(1); } h = h.replace(a, () => b); };
+  if (BREAK !== 'bare-start') rep("const START_ON = [];", "const START_ON = ['usgs', 'firms', 'ships', 'forest'];");
+  const F = "soilRow([['Unknown', `the hub could not be read";
+  if (BREAK === 'hub-row-on-failure') rep(F, "soilRow([['Ships', '1 vessel heard in the latest sample'], ['Unknown', `the hub could not be read");
+  if (BREAK === 'zero-on-failure') rep(F, "soilRow([['Unknown', `0 events; the hub could not be read");
+  if (BREAK === 'silent-failure') rep(F, "soilRow([['Unknown', `no data here");
+  if (BREAK === 'no-soil-row') rep("if (err || !P || !P.layers) { fillInspector(`Everything here · cell ${ctx.id}`, soilRow(", "if (err || !P || !P.layers) { fillInspector(`Everything here · cell ${ctx.id}`, (");
+  return h; })();
+let pass = 0, fail = 0; const ok = (n, c, got) => { if (c) { pass++; if (process.env.VERBOSE) console.log('PASS  ' + n); } else { fail++; console.log(`FAIL  ${n}${got !== undefined ? `\n      got: ${JSON.stringify(got).slice(0, 600)}` : ''}`); } };
 const wd = setTimeout(() => { console.log('FAIL  suite exceeded 6 min — failure, not a hang'); process.exit(1); }, 6 * 60e3);
 const cellOf = (lat, lng) => `${Math.floor((lat + 90) / 4)}_${Math.floor((lng + 180) / 4)}`;
 
@@ -53,13 +65,15 @@ const cellOf = (lat, lng) => `${Math.floor((lat + 90) / 4)}_${Math.floor((lng + 
     await ctx.route('**/unpkg.com/globe.gl**', r => r.fulfill({ status: 200, contentType: 'application/javascript', body: GLOBE_JS }));
     await ctx.route('**/fonts.googleapis.com/**', r => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
     await ctx.route('**/gibs.earthdata.nasa.gov/**', r => r.abort());
+    await ctx.route(BASE + '/index.html', r => r.fulfill({ status: 200, contentType: 'text/html', body: INDEX }));
     await ctx.route(HUB + '/**', async route => {
       const u = new URL(route.request().url()); const p = u.pathname; hits.push(p + u.search);
       if (p.startsWith('/place/')) {
         if (placeDelay) await new Promise(r => setTimeout(r, placeDelay));
         if (placeMode === '500') return route.fulfill({ status: 500, body: '{}' });
-        const res = await W.default.fetch(new Request(HUB + p + u.search), HENV);
-        return route.fulfill({ status: res.status, contentType: 'application/json', body: await res.text() });
+        const res = await W.default.fetch(new Request(HUB + p + u.search), HENV); let body = await res.text();
+        if (BREAK === 'down-as-withheld') body = body.replace(/"state":"down"/g, '"state":"withheld"');
+        return route.fulfill({ status: res.status, contentType: 'application/json', body });
       }
       const m = /^\/(cells|snapshot)\/(\w+)$/.exec(p);
       if (m) { const k = (m[1] === 'cells' ? 'latest-cells/' : 'latest/') + m[2] + '.json'; const b = store.get(k) || store.get('latest-cells/' + m[2] + '.json');
@@ -133,7 +147,11 @@ const cellOf = (lat, lng) => `${Math.floor((lat + 90) / 4)}_${Math.floor((lng + 
   await page.keyboard.press('Escape');
   // 6. hub failure → unknown, never zero
   placeMode = '500'; await page.evaluate(() => ME.openPlace('14_49')); await waitPlace(page); P = await panel(page); placeMode = 'ok';
-  ok('6 hub failure → "Unknown — the hub could not be read … nothing is shown rather than a guess"', P.rows.length === 1 && /could not be read/.test(row(P, 'Unknown')), P.rows);
+  // since soil-release-rc (25 Nov 2026) the panel also has one page-owned row, organic-soil emissions, read from a pinned file on this site and not from the hub
+  // (index.html loadPlace: "it never waits on the hub"). It stays; nothing the hub would supply may be listed.
+  const SOIL6 = 'Organic-soil emissions (modelled) · whole containing 4° cell', hubRows = P.rows.filter(r => r[0] !== SOIL6);
+  ok('6 hub failure → "Unknown — the hub could not be read … nothing is shown rather than a guess", and no other hub row', hubRows.length === 1 && hubRows[0][0] === 'Unknown' && /^the hub could not be read for this cell \(.*500\) — nothing is shown rather than a guess$/.test(hubRows[0][1]), P.rows);
+  ok('6 hub failure: the page-owned soil row is still there, once', P.rows.length === 2 && P.rows.filter(r => r[0] === SOIL6).length === 1, P.rows);
   await page.keyboard.press('Escape');
   // 7. keyboard: reach the Load button with Tab and press Enter
   await page.evaluate(() => ME.openPlace('14_49')); await waitPlace(page);

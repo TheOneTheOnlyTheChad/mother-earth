@@ -1,0 +1,6 @@
+baseline, serve-core-on.py, start 2026-12-23T08:54:35Z
+FAIL  6 hub failure → "Unknown — the hub could not be read … nothing is shown rather than a guess"
+      got: [["Unknown","the hub could not be read for this cell (/place/g4/14_49?layers=drifters 500) — nothing is shown rather than a guess"],["Organic-soil emissions (modelled) · whole containing 4° cell","no organic soil mapped in this cell by this model"]]
+
+place-ui: 34 passed, 1 failed
+exit 1

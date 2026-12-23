@@ -1,0 +1,11 @@
+tree 2d2280ea3272903d962d4cbc46e93f5582090c59 dirty:0 start 2026-12-23T08:52:49Z
+FAIL  1 cell inspector offers "Everything here"
+FAIL  crashed: page.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('#insp-dl button.placelink')[22m
+
+    at /home/claude/me-base/phase1/place-ui.test.cjs:89:14 {
+  log: [ "  - waiting for locator('#insp-dl button.placelink')" ],
+  name: 'TimeoutError'
+}
+exit 1 end 2026-12-23T08:53:21Z

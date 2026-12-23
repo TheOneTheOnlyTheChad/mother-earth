@@ -1,0 +1,40 @@
+after, plain server, start 2026-12-23T09:04:42Z
+PASS  1 cell inspector offers "Everything here"
+PASS  1 place panel open for the same cell
+PASS  1 fixed statement shown
+PASS  1 every layer has its own row
+PASS  1 quake listed with its own time, text escaped (no markup from the source)
+PASS  1 fire with a MISSING FRP says "not provided", never 0 MW
+PASS  1 ship heard, coverage stated
+PASS  1 forest outside the sweep says not covered (not zero)
+PASS  1 off optional layers: "layer off" with a Load button each
+PASS  1 NO request for an off layer: /place without ?layers=, no /cells|/snapshot for plastic or drifters
+PASS  1 collection evidence labelled: collector ran vs records here vs retention vs first report; "Neither is the source's geographic coverage."
+PASS  1 not-place-based layers listed with reasons (behind the disclosure)
+PASS  2 Load → one request with ?layers=plastic, still no /snapshot|/cells for plastic
+PASS  2 plastic samples listed: reported zero shown as such; check named
+PASS  2 globe and toggle unchanged: plastic still OFF, no plastic markers/cells, same points as before
+PASS  2 drifters still off and unrequested
+PASS  3 Escape closes; place context cleared
+PASS  3 a response arriving after close does not reopen or repaint the panel
+PASS  4 clicking the bare globe surface opens the place view for THAT cell (any place selectable)
+PASS  4 empty-ocean cell: "none … not a statement that none occurred", fires not "no fires", ships not "empty sea"
+PASS  4 no zero claims anywhere in the panel ("0 events", "0 fires", "0 vessels")
+PASS  5 drifters ON → /place request carries ?layers=drifters; buoy listed with its own fix time
+PASS  5 plastic (off) still needs its own press — the earlier press was for the earlier panel only
+PASS  6 hub failure → "Unknown — the hub could not be read … nothing is shown rather than a guess", and no other hub row
+PASS  6 hub failure: the page-owned soil row is still there, once
+PASS  7 keyboard reaches a Load button
+PASS  7 Enter on Load requests that layer for this place
+PASS  8 hub: down counts are answered state "down" with the note, no count and no records (earthquakes, ships, buoys)
+PASS  8 place row "Earthquakes": unknown — fetch failed: TypeError:…, not "withheld"
+PASS  8 place row "Ships": unknown — ingested down: Error: we…, not "withheld"
+PASS  8 place row "Drifting buoys": unknown — http 522…, not "withheld"
+PASS  8 a layer that is not down is unaffected (fires still listed)
+PASS  desktop: no page errors
+PASS  phone: no sideways scroll; Load button ≥ 44 px tall
+PASS  phone: the panel ends above the Readings sheet and scrolls inside itself
+PASS  phone: no page errors
+
+place-ui: 36 passed, 0 failed
+exit 0
