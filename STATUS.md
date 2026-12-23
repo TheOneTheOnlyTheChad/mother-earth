@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 23 Dec 2026
 
+## 23 Dec, 14:33 SAST (clock reading): **ME-002 dated interactive precipitation preview built on `precip-dated-preview`** (branch only; not merged or deployed); HOLD for GPT review
+- **Chad (23 Dec, verbatim):** "Go: build the bounded dated interactive precipitation preview."
+- GPT's source recheck (PASS at `65daa6c3`) and evidence, master v72 (107,667 B, `cc485fd6…6f00`) and the queued public soil, data-centre and pollination documents filed unchanged at `de5ba800`; those programmes stay unselected and the private archive stays out of Git. The same master is reconciled to 107,946 B, `14e526a5…9077`, awaiting GPT's sync.
+- One past half hour at 0.5°, 777,600 of 800,000 decoded bytes, byte-identical to the rechecked frame. Off by default; two requests on switch-on; map and inspector share one lookup; estimate and coverage are separate.
+- New suite 61/0; 19 of 19 breaks fail; twelve neighbouring suites pass; `key-drawn-ui` not run (missing fixture, same on main). Measured on one Apple M3 and headless. Phones, touch, Safari, Firefox, screen readers, visible-window smoothness and delivery compression untested.
+- Served files: 211 of 214 identical to main; `index.html`, `layers.js`, `sources.html` changed; `precip.js` and two assets added. In-force manifest and verifier untouched. Packet `docs/concepts/PRECIPITATION-PREVIEW.md`. **HOLD.**
+
 ## 23 Dec, 13:11 SAST (clock reading): **ME-002 assessment rev 2: GPT's R1/R2 corrected on `precip-source-assessment`** (assessment only; not merged); HOLD for his focused recheck
 - **Chad's decision (23 Dec), P3/P5:** "use 0.5° cells and raise the decoded numerical-frame ceiling to 800,000 bytes, including required state/coverage channels and any frame header." Compressed transfer is reported separately. The intended feature is an interactive, automatically updating layer; a dated fixture is only its first validation step.
 - GPT's review (REVISE) and evidence filed unchanged; master v69 (99,610 B, `c9c833ac…d7d4`) adopted unchanged at `e607a560`, then reconciled in the same file: 100,497 B, `ba2da262…d62b`, awaiting his sync.

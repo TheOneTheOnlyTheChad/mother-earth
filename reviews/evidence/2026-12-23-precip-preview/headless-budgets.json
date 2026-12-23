@@ -1,0 +1,72 @@
+{
+ "cpu_slowed_x1": {
+  "runs": [
+   {
+    "fetchAndCheckMs": 112.1,
+    "decodeMs": 7.5,
+    "paintMs": 27.6
+   },
+   {
+    "fetchAndCheckMs": 114.5,
+    "decodeMs": 3.5,
+    "paintMs": 20.1
+   },
+   {
+    "fetchAndCheckMs": 96.2,
+    "decodeMs": 4.2,
+    "paintMs": 13.6
+   },
+   {
+    "fetchAndCheckMs": 115.4,
+    "decodeMs": 7.6,
+    "paintMs": 18.4
+   },
+   {
+    "fetchAndCheckMs": 97.5,
+    "decodeMs": 1.1,
+    "paintMs": 11.7
+   }
+  ],
+  "js_heap_added_while_on_bytes": 1658462,
+  "js_heap_left_after_off_bytes": 385638
+ },
+ "cpu_slowed_x4": {
+  "runs": [
+   {
+    "fetchAndCheckMs": 209.5,
+    "decodeMs": 13.1,
+    "paintMs": 66.6
+   },
+   {
+    "fetchAndCheckMs": 182.4,
+    "decodeMs": 13,
+    "paintMs": 78.5
+   },
+   {
+    "fetchAndCheckMs": 184.7,
+    "decodeMs": 17.1,
+    "paintMs": 63.5
+   },
+   {
+    "fetchAndCheckMs": 174.6,
+    "decodeMs": 16.1,
+    "paintMs": 51.5
+   },
+   {
+    "fetchAndCheckMs": 173.2,
+    "decodeMs": 7.5,
+    "paintMs": 77.7
+   }
+  ],
+  "js_heap_added_while_on_bytes": 1628050,
+  "js_heap_left_after_off_bytes": 360542
+ },
+ "fixed_sizes_bytes": {
+  "decoded_numerical_frame": 777600,
+  "ceiling": 800000,
+  "manifest": 1767,
+  "canvas_rgba_computed": 4147200,
+  "gpu_texture_rgba_computed": 4147200,
+  "precip_js": 19906
+ }
+}
