@@ -1,6 +1,13 @@
 # Mother Earth: handover after the ME-015 fixes A–D close-out; HOLD (23 Dec 2026)
 
-**Nothing is in progress and no next feature is selected.** Chad chooses the next item from `docs/BACKLOG.md` after the new thread is oriented.
+> **Addendum, 23 Dec 2026, 11:34 SAST: the two jobs Chad then selected are closed** (records and tests only, no served change).
+> - Moving Earth public spec corrected (`2d2280ea`). ME-014 carried-test pass merged (`6ee907d9`). Record: `reviews/2026-12-23-carried-test-repair-closeout.md`.
+> - **Backlog now:** GPT's v67 plus close-out facts, 97,882 B, sha256 `6105af3dfe958b59a8d2306fd0af5ed8e4159ab9a6dd245c334ecf31c3ea0134`, awaiting his sync. This replaces the figure below.
+> - **Suites now:** `quakes-ships-status-ui` 124/0, `osmc-reliability-ui` 42/0, `place-ui` 36/0. Animals stays 133/1 (A22, an explained historical release check; not green).
+> - **Pins, live page and the ten branches are unchanged.** Main is the close-out records commit after `8d3d35af`; recheck with `git ls-remote`.
+> - **Next: precipitation (ME-002), on Chad's go. Not started. HOLD.**
+
+**Nothing is in progress.** Chad chooses the next item from `docs/BACKLOG.md` after the new thread is oriented.
 - **Last page release:** ME-015 fixes A–D, 23 Dec (merge `233523aa`), live 214/214. GPT's post-release review is PASS, with no rollback recommended.
 - **ME-015 itself stays open.** Only the health assessment and fixes A–D are closed.
 - **ME-002 (precipitation) and Moving Earth (ME-049) are unselected.** Chad said on 23 Dec that ME-002's bounded data-access and readability proof would be considered after A–D closed. That is a consideration, not a go.
@@ -127,7 +134,7 @@ Earlier wording, still standing (C4 thread, 11 Dec):
 - **Playwright:** `NODE_PATH=/opt/npm-tools/node_modules:/home/claude/spike/node_modules`, with the proxy variables unset.
   - In `/home/claude/spike`, run one install naming every package together: `npm install --no-save pngjs globe.gl@2.45.0 satellite.js@<version the page uses> @fontsource/ibm-plex-mono @fontsource/barlow-condensed`.
   - `key-drawn-ui` also needs `mkdir -p /home/claude/fixtures && node phase1/orbital-fixture.build.mjs`.
-  - Most older suites need a static server for the tree on port 8899. `ships-retain-ui` and `osmc-reliability-ui` need a real Git checkout, not an export.
+  - Most older suites need a server for the tree on port 8899. **Page suites written before 17 Nov that don't turn the core layers on themselves need `python3 phase1/serve-core-on.py`, not a plain static server** (`ux-round1`, `search-ui`, `drifters-ui`, `kept-ui`, `terminator-ui`, `smoke-fixes`). `place-ui` now works on either. `ships-retain-ui` and `osmc-reliability-ui` need a real Git checkout, not an export.
 - **Never delete `/tmp/code-sign`.** Clean only named scratch paths. Stage explicit paths.
 - **Served comparison on a clean export:** `git archive HEAD | tar -x -C <dir>`, then in that directory run `node phase1/signals/release_manifest.mjs --base reviews/evidence/2026-12-21-ux-tidy-rc-manifest.json --out reviews/evidence/2026-12-23-me015-fixes-rc-manifest.json --check`. Expected: **"equal: 214 paths; added 0, changed 3, removed 0"**.
 - **Expected on main.** Rerun only when a change touches them:
@@ -145,9 +152,9 @@ Earlier wording, still standing (C4 thread, 11 Dec):
 | `optional-layers-status-ui` | 230/0 |
 | `bare-earth-ui` | 190/0 |
 | `status-notes-ui` | 17/0 |
-| **`quakes-ships-status-ui`** | **123/1**, carried |
-| **`osmc-reliability-ui`** | **40/1**, carried |
-| **`place-ui`** | **stops at its first inspector check**, carried |
+| `quakes-ships-status-ui` | 124/0 since 23 Dec |
+| `osmc-reliability-ui` | 42/0 since 23 Dec |
+| `place-ui` | 36/0 since 23 Dec |
 
   Other suites are as in the R6 handover §8 and the feature handovers.
 
@@ -156,7 +163,7 @@ Earlier wording, still standing (C4 thread, 11 Dec):
 - **Who it is for (Chad, 23 Dec):** asked who he would help first with Mother Earth, he said "my kids and their future". Use it as context when he weighs what to build. It selects nothing.
 - **Standing context:** Chad's direction notes of 16 Dec, `reviews/2026-12-16-chad-direction-current-state-and-history-gpt.md` and `reviews/2026-12-16-signals-experience-direction-gpt.md`, with GPT's satellite worked example, a design proposal only.
 - **Untested, not passed (ME-014):** real phone and touch, Safari, Firefox, screen readers, physical wheel or trackpad, true browser zoom, for ME-015's fixes and the earlier viewers. Chad accepted these limits for the ME-015 release. Pages performance is also untested.
-- **Carried suite failures:** the three in §8, and Animals 133/1 (A22 historical). None is a pass.
+- **Carried suite result:** Animals 133/1. A22 is an explained historical release check, kept unchanged; the suite is not fully green.
 - **ME-015 watch items still open:** short ships connections, the buoy source wording, sea-ice fallback, NSIDC attribution placement and the others listed in the backlog.
 - **Blocked:** C1 public; Sun B (ME-003). **Unreleased or parked:** Earth from Space; Cape Town station.
 - **Raise only, don't act:**

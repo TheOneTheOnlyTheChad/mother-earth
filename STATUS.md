@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 23 Dec 2026
 
+## 23 Dec, 11:34 SAST (clock reading): **Carried-test repair pass merged and closed out** (tests and records only); HOLD, precipitation next on Chad's go
+- **Chad (23 Dec, verbatim):** "Approve: merge tests-and-records candidate 0b0ae3982a13800e2b41be2405b5ed77a17679bc from carried-test-repair into main."
+- Merge `6ee907d9` (tree = approved tree) after GPT's PASS. His review, evidence and master v67 (97,442 B, `dad1d81f…60ee`) filed unchanged at `8d3d35af`; the same master reconciled to 97,882 B, `6105af3d…0134`, awaiting his sync. 214 served paths and pins unchanged. Branch retired after containment; **10 heads**.
+- `quakes-ships-status-ui` 124/0, `osmc-reliability-ui` 42/0, `place-ui` 36/0. **Animals stays 133/1**: A22 is an explained historical release check, not a current defect and not a green suite. ME-014 device and browser checks stay untested, not passed. ME-002 not started. Record `reviews/2026-12-23-carried-test-repair-closeout.md`. **HOLD.**
+
 ## 23 Dec, 11:18 SAST (clock reading): **Carried-test repair packet ready on `carried-test-repair`** (tests and records only; not merged); HOLD for GPT review
 - All four carried results reproduced on main `2d2280ea` and explained; **no product defect**. After test-only repairs (`ad0d98fa`): `quakes-ships-status-ui` 124/0, `osmc-reliability-ui` 42/0, `place-ui` 36/0 with every later section reached. Animals stays 133/1: A22 is a historical release check, unchanged.
 - Every control fails as required; one dead control found and re-anchored. Served files and pins unchanged. Packet `docs/concepts/ME-014-CARRIED-TEST-REPAIR.md`. ME-002 not started. **HOLD.**

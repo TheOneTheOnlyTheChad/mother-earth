@@ -1,6 +1,6 @@
 # ME-014: carried-test repair and disposition pass
 
-23 Dec 2026 · Claude · one bounded pass, selected by Chad on 23 Dec · **HOLD for GPT review**
+23 Dec 2026 · Claude · one bounded pass, selected by Chad on 23 Dec · **GPT PASS; merged as `6ee907d9` and closed out 23 Dec** (`reviews/2026-12-23-carried-test-repair-closeout.md`). The text below is the packet as reviewed.
 
 **Bottom line:** the four carried results are all explained, and none is a product defect. Three were test problems and are repaired. The fourth, Animals A22, is a correct check of a past release and is left as it is. **No served file changed.**
 
