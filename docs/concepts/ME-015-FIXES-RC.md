@@ -132,4 +132,12 @@ GPT's review of the exact RC head. Release would then need Chad's own Approve li
 - **Pins now in force:** manifest `100717bc…6842` and verifier `976b17d1…9845`.
 - **Rollback:** `git revert -m 1 233523aa` on a branch, released only on Chad's own exact-candidate Approve line. The UX tidy pins `f2ab5275…6cc5` / `72865535…eba7` then apply, 214/214.
 - **Backlog:** GPT's master v61 adopted unchanged (80,584 B, `87f17583…bec9`).
-- **Next:** GPT's post-release review, then the close-out, including the preview and RC branches. **HOLD.** ME-002 is unselected.
+- **Next (written at release; done in §10):** GPT's post-release review, then the close-out, including the preview and RC branches.
+
+## 10. Close-out (23 December 2026)
+- **GPT's post-release review: PASS** within its stated scope, no rollback recommended. Filed unchanged: `reviews/2026-12-23-me015-fixes-post-release-review-gpt.md` (7,984 B, `cac68819…6d5e`) and its evidence zip (80,213 B, `0b274f35…fd12`; 16 of 16 listed payloads match).
+- **His own checks:** the unchanged verifier run from Node against the live site, 214/214, 09:41:32–09:42:44 SAST; and a desktop browser smoke at 1280 and 390 px with all six affected layers drawn.
+- **Fix C on a real degraded sample:** 49.9 of 60 s connected, no message gaps, 83.1%. The page's sentence matched those figures. The cause of the short connection is unknown.
+- **Branches:** `me015-fixes-preview` and `me015-fixes-rc` retired 10:08 SAST after containment. Ten heads.
+- **Unchanged:** carried failures, untested checks, pins in force and rollback, as in §6 and §9.
+- **ME-015 itself stays open.** Thread close-out: `reviews/2026-12-23-thread-closeout-me015.md`. **HOLD.** ME-002 and Moving Earth are unselected.

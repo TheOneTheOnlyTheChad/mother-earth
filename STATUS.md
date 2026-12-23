@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 23 Dec 2026
 
+## 23 Dec, 10:11 SAST (clock reading): **ME-015 fixes A–D and the thread closed out** (records only); ME-015 stays open; HOLD
+- GPT's post-release review PASS filed unchanged. His master v64 (87,402 B, `9d35341c…98fe`) adopted unchanged at `6d51e008`, then reconciled in place: 88,080 B, `e6a085bb…3679`, six lines, awaiting his sync.
+- `me015-fixes-preview` and `me015-fixes-rc` retired after containment. **10 heads.**
+- Moving Earth revision 3 filed (ME-049 / SPEC-018), **unselected**. Served files and pins unchanged.
+- Handover `reviews/2026-12-23-handover-me015-fixes-closed-hold.md`; record `reviews/2026-12-23-thread-closeout-me015.md`. **No next feature is selected. HOLD.**
+
 ## 23 Dec, 09:21 SAST (clock reading): **ME-015 fixes A–D RELEASED and verified live**; HOLD for GPT's post-release review
 - **Chad (23 Dec, verbatim):** "Approve: merge ME-015 fixes A–D RC 4609af6b6797600b5fe96dcd34229ceb33c22643 from me015-fixes-rc into main, accepting the recorded remaining test limits."
 - Merge `233523aa` (tree = RC tree), 09:16 SAST, after GPT's RC PASS. Pages run `51274266327` success. Pinned verifier on the live site **214/214**, `manifest_ok` true. Live smoke with the real hub passed at 1280 and 390 px.
