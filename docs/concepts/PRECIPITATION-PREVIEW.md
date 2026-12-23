@@ -1,6 +1,8 @@
 # ME-002: dated interactive precipitation preview
 
-23 Dec 2026 · Claude · branch `precip-dated-preview`, from the assessed head `65daa6c3771df18adfa7755f87d86ec452341a3c`; main is `b43b68b6e263af92e5fab780c62064044bb652f4` · **HOLD for GPT review**
+23 Dec 2026 · Claude · branch `precip-dated-preview`, from the assessed head `65daa6c3771df18adfa7755f87d86ec452341a3c`; main is `b43b68b6e263af92e5fab780c62064044bb652f4` · **Rev 2: HOLD for GPT's focused recheck**
+
+**What changed in rev 2:** GPT reviewed `c9bbead7` and asked for one fix (`reviews/2026-12-23-precip-dated-preview-review-gpt-relayed.md`): the overlap warning was hidden in a closed disclosure. It now shows beside the legend; see §5. He accepted the colours, state patterns and preview limits. Evidence: `reviews/evidence/2026-12-23-precip-preview-r1/`.
 
 **The layer works on the existing globe.** It shows one past half hour, 21 Dec 2026, 23:30–24:00 UTC. It is off by default, turns, zooms and answers taps. This is the first checkpoint of the intended automatically updating layer, not the finished feature.
 
@@ -9,7 +11,7 @@
 ## 1. What was built
 | File | |
 |---|---|
-| `precip.js` (new, 19,906 B) | The layer, following `glotec.js` |
+| `precip.js` (new, 21,136 B) | The layer, following `glotec.js` |
 | `assets/precip/imerg-early-20261221T2330Z.bin` (new) | **777,600 B** frame, SHA-256 `6f8662e1…dcead`: byte-identical to the one GPT rechecked |
 | `assets/precip/imerg-early-20261221T2330Z.json` (new, 1,767 B) | Manifest: source, slot, grid, layout, counts, hash |
 | `index.html`, `layers.js`, `sources.html` | Card, legend, Key count, inspector rows, Layers row, source entry |
@@ -36,8 +38,8 @@
 ## 3. Checks
 | | Result |
 |---|---|
-| New browser suite, `phase1/precip-ui.test.cjs` | **61/0** |
-| Deliberate breaks | **19 of 19 fail**, each on a named check |
+| New browser suite, `phase1/precip-ui.test.cjs` | **69/0**, three runs in a row |
+| Deliberate breaks | **22 of 22 fail**, each on a named check |
 | Twelve neighbouring suites | all pass (`regressions.log`) |
 | `key-drawn-ui` | **not run:** needs a fixture file missing from this workspace; stops the same way on main |
 
@@ -45,6 +47,8 @@
 - **Named taps:** 17 places match values computed from NASA's file by a different route (`make_expected_taps.py`: other decoder, one source cell at a time). They cover both dateline sides, both poles, trace, partial and missing.
 - **2,000 random taps** read the cell they fall in.
 - **Refusals:** 11 bad files or replies give "unavailable", with nothing drawn and no value.
+- **The new overlap checks fail on the reviewed head:** the same suite gives 64 passed, 5 failed at `c9bbead7`.
+- **Test tap corrected:** at phone width the test's instant tap sometimes missed. It missed with the layer off too, so the layer is not the cause. With a normal pause, 14 of 14 taps land. Emulated instant touches still miss about half the time, layer on or off, in this slow test browser (`tap-probe.txt`). **Check this on a real phone (ME-014).**
 - **Changed test:** `bare-earth-ui` counted 18 layer switches and now expects 19.
 
 ## 4. Budgets, measured
@@ -64,7 +68,10 @@
 ## 5. Other layers
 - All five other filled or shaded layers draw together with precipitation on the Mac. Switching precipitation off and on leaves them on.
 - It sits above Ocean heat and GloTEC and beneath day/night shading.
-- **Overlap (P8):** colours mix when two filled layers are on, so the key can't be read exactly. The card says so. Nothing is switched off for the user. **Recommendation:** keep it that way.
+- **Overlap (P8), rev 2:** when another layer that tints the globe is drawn, an amber line appears directly under the precipitation legend. It names the layers, says the colours can't be read against the scale, and offers the cell's number or switching the others off.
+- It covers Forest disturbance, Day/night, Ocean heat, Ionosphere TEC, Night lights, Aircraft counts, Wind, Dust RGB and Organic-soil emissions. Tested in the browser with Ionosphere TEC and Day/night.
+- **On a narrow screen** the legend sits behind the Key button, so a short warning stays on the globe while the Key is closed.
+- It changes no switch, and each layer's number stays its own.
 
 ## 6. Limits and open points
 - **Not tested:** real phones and touch, Safari, Firefox, screen readers, and smoothness in a visible window. The Mac pane was hidden, so the browser throttled it with the layer on or off.

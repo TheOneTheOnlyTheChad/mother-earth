@@ -85,6 +85,7 @@
         <details class="pd" id="ps-plastic" hidden><summary>Dated samples · <span id="ps-plastic-yrs">2011–2024</span></summary><div>Each marker is one sample on its own date, at the place the tow started — not where plastic is now. A missing marker does not establish plastic-free water. Full explanation in the Key.</div></details>
         <div class="pl" id="ps-night" hidden></div>
         <div class="pl" id="ps-orb" hidden></div>
+        <div class="pl" id="ps-precip" style="color:#ffb74d" hidden></div>
         <div class="pl" id="ps-why" hidden></div>
       </div>
       <div class="legend" id="legend" role="region" aria-label="Map key">
@@ -95,6 +96,7 @@
       <div class="cov nightleg" id="oh-legend" hidden></div>
       <div class="cov nightleg" id="gt-legend" hidden></div>
       <div class="cov nightleg" id="pr-legend" hidden></div>
+      <div class="cov nightleg" id="pr-mix" role="status" style="color:#ffb74d" hidden></div>
       <div class="cov nightleg" id="nl-legend" hidden></div>
       <div class="cov nightleg" id="orb-legend" hidden></div>
       <details class="covkey">
@@ -579,7 +581,7 @@
 <script src="skyscene.js?v=202612271000"></script>
 <script src="oceanheat.js?v=202611291000"></script>
 <script src="glotec.js?v=202612161200"></script>
-<script src="precip.js?v=202612231500"></script>
+<script src="precip.js?v=202612231630"></script>
 <script src="dustrgb.js?v=202612181000"></script>
 <script src="nightlights.js?v=202612111000"></script>
 <script src="wind.js?v=202612181000"></script>
@@ -832,6 +834,7 @@ ME.legendState = () => { const vis = n => [...n.childNodes].map(c => c.nodeType 
 function paintKey() {
   const d = drawnLayers();
   $('key-n').textContent = d.length + (d.length === 1 ? ' layer' : ' layers');
+  if (ME.precip) ME.precip.overlap(d);   // precipitation: says beside its legend when another filled layer mixes with its colours
   const pp = $('ps-plastic'); pp.hidden = !d.includes('plastic');
   if (!pp.hidden && state.plastic) $('ps-plastic-yrs').textContent = String(state.plastic.window_start || '2011').slice(0, 4) + '–' + String(state.plastic.window_end || '2024').slice(0, 4);
   const pn = $('ps-night'); pn.hidden = !d.includes('daynight');
@@ -846,7 +849,7 @@ function closeKey(focusBtn) { if (!keyOpen()) return; $('legend').classList.remo
 $('key-btn').addEventListener('click', () => keyOpen() ? closeKey(false) : openKey());
 // Escape: the inspector closes first (its own listener); the Key closes only when no inspector is open
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && keyOpen() && !$('insp').classList.contains('show')) closeKey(true); }, true);
-ME.keyState = () => ({ open: keyOpen(), label: $('key-btn').textContent, drawn: drawnLayers(), persist: ['ps-plastic', 'ps-night', 'ps-orb'].filter(id => !$(id).hidden) });
+ME.keyState = () => ({ open: keyOpen(), label: $('key-btn').textContent, drawn: drawnLayers(), persist: ['ps-plastic', 'ps-night', 'ps-orb', 'ps-precip'].filter(id => !$(id).hidden) });
 
 document.querySelectorAll('button.tgl').forEach(b => b.addEventListener('click', () => {
   const k = b.dataset.layer; on[k] = !on[k];

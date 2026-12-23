@@ -1,0 +1,11 @@
+Final tests against the reviewed head c9bbead7
+FAIL  G0 with GloTEC on: a visible warning directly beside the legend names it, says the colours can't be read against the scale, and offers the number or switching off
+      got: {"seen":false,"t":""}
+FAIL  G0 day/night shading too: both are named
+      got: {"seen":false,"t":""}
+FAIL  G0 it follows the layers as they go off, and goes when precipitation is alone; the warning itself never moved a switch
+      got: {"only":false,"w":{"seen":false,"t":""},"a":"tgl-usgsfalse,tgl-firmsfalse,tgl-shipsfalse,tgl-forestfalse,tgl-driftersfalse,tgl-plasticfalse,tgl-soilfalse,tgl-nighttrue,tgl-ohfalse,tgl-preciptrue,tgl-glotectrue,tgl-dustrgbfalse,tgl-windfalse,tgl-airfalse,tgl-airdotsfalse,tgl-nlfalse,tgl-skyfalse,tgl-zoomnull,tgl-artsfalse"}
+FAIL  G0 every drawn layer that tints areas is covered
+FAIL  K 390 px wide, Key closed: a short overlap warning stays beside the Key button
+      got: null
+precip-ui: 64 passed, 5 failed

@@ -1,0 +1,5 @@
+Phone-width (390 px) taps, headless Chromium with software drawing, fresh page each time, 23 Dec 2026. Opened / tried:
+move and click in the same instant   layer on by its switch 1/8 · layer on by script 6/8 · layer off 1/8
+move, 400 ms pause, 80 ms press      layer on 7/7 · layer off 7/7
+emulated instant touch               layer on 2/7 · layer off 4/7
+Reading: the globe library works out what is under the pointer when it draws a frame, and this test browser draws slowly. It happens with precipitation off, so it is not caused by the layer. Real phones: not tested.

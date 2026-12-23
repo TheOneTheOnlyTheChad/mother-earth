@@ -1,0 +1,5 @@
+precip-ui: 69 passed, 0 failed
+precip-ui: 69 passed, 0 failed
+FAIL  K 390 px wide: a tap opens the readout with the estimate
+      got: {"vis":{"show":false,"top":0,"h":0,"w":0},"t":""}
+precip-ui: 68 passed, 1 failed

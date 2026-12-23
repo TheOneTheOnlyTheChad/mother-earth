@@ -209,6 +209,15 @@
     return `<b>${LABEL}</b> · ${esc(P.UTC)} · past, not live<br><span style="white-space:nowrap">${sw(P.TRACE, '&gt;0', 1) + P.COL.map((c, k) => sw(c, k < P.EDGES.length - 1 ? P.EDGES[k] : '20+', k > 3)).join('')} mm/h</span><br>`
       + '<span>No colour = zero estimated · grey check = no estimate · <a href="#card-precip">key and details</a></span>';
   }
+  // Overlap (GPT preview review): every layer that tints whole areas of the globe changes these colours, so the scale can't be read by eye. Said beside the
+  // legend, and beside the closed Key on a phone. Fed by the page's own list of drawn layers; it changes no switch, and readouts are unaffected.
+  const FILLED = { forest: 'Forest disturbance', daynight: 'Day/night', oceanheat: 'Ocean heat', glotec: 'Ionosphere TEC', nightlights: 'Night lights', aircraft: 'Aircraft counts', wind: 'Wind', dustrgb: 'Dust RGB', soil: 'Organic-soil emissions' };
+  function overlap(drawn) {
+    const mix = st.on && ready() && st.mesh ? drawn.filter(k => FILLED[k]).map(k => FILLED[k]) : [], names = mix.length > 1 ? mix.slice(0, -1).join(', ') + ' and ' + mix[mix.length - 1] : mix[0];
+    const put = (id, t) => { const e = $(id); if (!e) return; e.hidden = !t; if (e.textContent !== t) e.textContent = t; };
+    put('pr-mix', mix.length ? `⚠ Colours are mixed with ${names}, so they can't be read against this scale. Tap a cell for its number, or switch the other filled layer${mix.length > 1 ? 's' : ''} off.` : '');
+    put('ps-precip', mix.length ? '⚠ Precipitation colours are mixed: tap for numbers' : '');
+  }
   const OFF_TEXT = 'Off. Switch on to load one past half hour (about 780 KB).';
   function paint() {
     const show = st.on && ready() && !!st.mesh, t = $('tgl-precip'), s = $('s-precip'), o = $('o-precip'), k = $('precip-key'), lg = $('pr-legend');
@@ -225,8 +234,8 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wire); else wire();
 
   ME.precip = {
-    on: () => st.on && ready() && !!st.mesh, setOn, rowsAt,
-    test: { P, LEN, CODE_EDGE, cellAt, boundsOf, classOf, checkManifest, decode, readLimited, estimateText, coverText,
+    on: () => st.on && ready() && !!st.mesh, setOn, rowsAt, overlap,
+    test: { P, FILLED, LEN, CODE_EDGE, cellAt, boundsOf, classOf, checkManifest, decode, readLimited, estimateText, coverText,
       factsAt: (lat, lng) => { const c = cellAt(lat, lng); return c && ready() ? { ...c, ...factsAt(c.i) } : null; },
       state: () => ({ on: st.on, status: st.status, why: st.why, mesh: !!st.mesh, held: !!st.code, requests: [...st.requests], aborted: st.aborted, timings: { ...st.timings }, bytes: { ...st.bytes } }) },
   };

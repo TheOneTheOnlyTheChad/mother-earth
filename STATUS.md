@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 23 Dec 2026
 
+## 23 Dec, 15:38 SAST (clock reading): **Precipitation preview rev 2: visible overlap warning** on `precip-dated-preview` (branch only); HOLD for GPT's focused recheck
+- GPT's review of `c9bbead7` (relayed by Chad): REVISE for one UI finding. The overlap warning now shows directly under the precipitation legend and names the other layers; on a narrow screen a short version stays on the globe while the Key is closed. No switch or readout changes.
+- The new checks fail 5 times on the reviewed head; now 69/0 in three runs, 22 of 22 breaks fail, twelve neighbouring suites pass. An intermittent phone-width test tap was traced to the test's own timing, layer on or off; quick taps on a real phone are a watch item under ME-014.
+- GPT's master v73 (110,634 B, `a3ec31a3…513e`) adopted unchanged and the public Weight of Life documents (SPEC-023, unselected) filed unchanged at `07218a28`; its private archive stays out of Git. The same master is reconciled to 111,371 B, `b7355855…8793`, awaiting GPT's sync.
+- Same six served paths differ from main as before; in-force manifest and verifier untouched. Automatic-download and cost assessment waits for Chad's go. **HOLD.**
+
 ## 23 Dec, 14:33 SAST (clock reading): **ME-002 dated interactive precipitation preview built on `precip-dated-preview`** (branch only; not merged or deployed); HOLD for GPT review
 - **Chad (23 Dec, verbatim):** "Go: build the bounded dated interactive precipitation preview."
 - GPT's source recheck (PASS at `65daa6c3`) and evidence, master v72 (107,667 B, `cc485fd6…6f00`) and the queued public soil, data-centre and pollination documents filed unchanged at `de5ba800`; those programmes stay unselected and the private archive stays out of Git. The same master is reconciled to 107,946 B, `14e526a5…9077`, awaiting GPT's sync.
