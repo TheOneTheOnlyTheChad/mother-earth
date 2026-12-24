@@ -1,0 +1,486 @@
+{
+ "format": "mother-earth-investigation/0-draft-2",
+ "id": "night-sky-example",
+ "version": 2,
+ "parent": "night-sky-example version 1, commit 6069e3e6",
+ "mode": "frozen",
+ "copy": "shared copy",
+ "warning": "Packet example of a shared copy.",
+ "title": "What is changing our night sky?",
+ "saved_at": "2026-12-24",
+ "evidence": [
+  {
+   "id": "E1",
+   "rev": 1,
+   "title": "Objects in our orbital catalogue query, one count a day",
+   "kind": "computed",
+   "state": "catalogued",
+   "admitted": true,
+   "visibility": "shareable",
+   "supersedes": null,
+   "withdrawn": null,
+   "source": "Space-Track.org general-perturbations elements, counted by the Mother Earth hub",
+   "edition": "50 daily first counts, extracted 24 Dec 2026",
+   "locator": "orbital-counts-2026-11-05-to-2026-12-24.csv",
+   "item": "whole file",
+   "sha256": "8770e2625916ac46f96461fc69d39ecedfad8c4420f7d61377347edc730831ed",
+   "retrieved_at": "2026-12-24, between 09:42 and 10:06 SAST",
+   "valid_time": "2026-11-05 to 2026-12-24",
+   "event_time": "not applicable",
+   "population": "public catalogue, not decayed, elements under 10 days old, by object type",
+   "value": "32584 to 32828 objects; payloads 19675 to 19832",
+   "limits": [
+    "not launches",
+    "working status not known",
+    "brightness not known",
+    "completeness unverified",
+    "extracted by Claude, not independently validated"
+   ],
+   "rights": {
+    "retain": "yes",
+    "export": "yes, with Space-Track citation",
+    "basis": "REGISTER.md, Space-Track approval for basic data"
+   },
+   "reopen": "check the hash of the file kept beside this one",
+   "read": "full"
+  },
+  {
+   "id": "E2",
+   "rev": 1,
+   "title": "Entries CelesTrak listed as active, one frozen day",
+   "kind": "catalogue",
+   "state": "catalogued",
+   "admitted": true,
+   "visibility": "shareable",
+   "supersedes": null,
+   "withdrawn": null,
+   "source": "CelesTrak active group",
+   "edition": "frozen 2 Nov 2026",
+   "locator": "REGISTER.md",
+   "item": "CelesTrak entry, \"What active means\"",
+   "sha256": null,
+   "retrieved_at": "2026-11-02",
+   "valid_time": "2026-11-02",
+   "event_time": "not applicable",
+   "population": "catalogue entries CelesTrak lists as active",
+   "value": "17376 entries; 16847 with elements",
+   "limits": [
+    "different population from E1",
+    "4 entries are rocket bodies",
+    "commercial reuse unknown"
+   ],
+   "rights": {
+    "retain": "yes",
+    "export": "figures only",
+    "basis": "REGISTER.md, owner decision of 3 Nov 2026"
+   },
+   "reopen": "cited; the figures are kept here, the source file is not",
+   "read": "full"
+  },
+  {
+   "id": "E3",
+   "rev": 1,
+   "title": "Night lights",
+   "kind": "observation",
+   "state": "observed",
+   "admitted": true,
+   "visibility": "shareable",
+   "supersedes": null,
+   "withdrawn": null,
+   "source": "NASA GIBS, VIIRS NOAA-20 Day/Night Band",
+   "edition": "layer as read 15 Nov 2026",
+   "locator": "REGISTER.md",
+   "item": "NASA GIBS entry, night lights",
+   "sha256": null,
+   "retrieved_at": "2026-11-15",
+   "valid_time": "daily from 2024-03-25",
+   "event_time": "not applicable",
+   "population": "light leaving the ground that reaches the satellite",
+   "value": "pictures by date; none is kept in this investigation",
+   "limits": [
+    "not sky brightness seen from the ground",
+    "moon, cloud and fires change it",
+    "not advised for local-scale statements"
+   ],
+   "rights": {
+    "retain": "not kept here",
+    "export": "link only",
+    "basis": "REGISTER.md, NASA GIBS terms"
+   },
+   "reopen": "asked for again by date; if NASA no longer serves it, say so",
+   "read": "full"
+  },
+  {
+   "id": "E4",
+   "rev": 1,
+   "title": "Large or bright satellite constellations: effects on observations",
+   "kind": "projection",
+   "state": "modelled",
+   "admitted": true,
+   "visibility": "shareable",
+   "supersedes": null,
+   "withdrawn": null,
+   "source": "O. R. Hainaut, European Southern Observatory",
+   "edition": "arXiv 2604.09427 v2, 29 May 2026; journal edition not compared",
+   "locator": "https://arxiv.org/html/2604.09427v2",
+   "item": "Table 1; sections 2.1 to 2.6, 3.1 to 3.5 and 4",
+   "sha256": null,
+   "retrieved_at": "2026-12-24, between 09:42 and 10:05 SAST; passages with the numbers read again about 10:30 SAST",
+   "valid_time": "scenarios labelled 2027, 2030 and 2035; no 50-year result",
+   "event_time": "not applicable",
+   "population": "named constellations, modelled for two observatories in Chile",
+   "value": "scattered light added, as a share of a natural dark sky, for each scenario",
+   "scenarios": {
+    "faint-60k": {
+     "text": "about 0.01%",
+     "table": [
+      0.00011,
+      0.00018
+     ],
+     "agree": true
+    },
+    "faint-1m": {
+     "text": "0.1 to 0.2%",
+     "table": [
+      0.0011,
+      0.0015
+     ],
+     "agree": true
+    },
+    "mirrors-2030": {
+     "text": "20 to 30%",
+     "table": [
+      0.27,
+      0.37
+     ],
+     "agree": false
+    },
+    "mirrors-2035": {
+     "text": "200 to 300%",
+     "table": [
+      2.7,
+      3.7
+     ],
+     "agree": false
+    }
+   },
+   "table_columns": [
+    "zenith",
+    "30 degrees above the horizon towards the Sun"
+   ],
+   "discrepancy": "Mirror scenarios: the abstract and section 3.4 give lower figures than Table 1. Not resolved. Compare the journal edition before release.",
+   "assumptions": [
+    "V band, natural dark sky of 22 mag per square arcsecond",
+    "Table 1: Sun 21 degrees below the horizon",
+    "faint means V 7 at 550 km; the author says this may be optimistic",
+    "no mirror pointed at or near the observatory",
+    "mirror reflectivity and some orbits assumed"
+   ],
+   "limits": [
+    "optical astronomy only",
+    "scattered light is one effect; trails and diffuse light are separate",
+    "the two table columns are viewing directions, not an uncertainty range"
+   ],
+   "rights": {
+    "retain": "yes, CC BY 4.0 with credit",
+    "export": "yes, with credit",
+    "basis": "licence line on the arXiv page"
+   },
+   "reopen": "no copy kept yet; reopen by version number and say if it has changed",
+   "read": "main text, abstract to conclusions; appendices and code not read"
+  },
+  {
+   "id": "E5",
+   "rev": 1,
+   "title": "ESO reports a US approval of a one-million-satellite constellation",
+   "kind": "report of a decision",
+   "state": "reported",
+   "admitted": true,
+   "visibility": "shareable",
+   "supersedes": null,
+   "withdrawn": null,
+   "source": "European Southern Observatory statement eso2614",
+   "edition": "26 Nov 2026",
+   "locator": "https://www.eso.org/public/news/eso2614/",
+   "item": "first paragraph",
+   "sha256": null,
+   "retrieved_at": "2026-12-24, between 09:42 and 10:05 SAST",
+   "valid_time": "not applicable",
+   "event_time": "2026-11-25, as reported",
+   "population": "SpaceX data-centre constellation",
+   "value": "ESO reports that the US Federal Communications Commission authorised it",
+   "limits": [
+    "the primary order is not read; its scope and conditions are unknown to us",
+    "approved is not launched",
+    "ESO operates telescopes and took part in the consultation"
+   ],
+   "rights": {
+    "retain": "no copy kept",
+    "export": "link and our own summary",
+    "basis": "reuse terms not read"
+   },
+   "reopen": "cited; if the page changes or goes, keep our summary and say so",
+   "read": "full page; primary order not read"
+  },
+  {
+   "id": "E6",
+   "rev": 1,
+   "title": "Market analysis of growth in low-orbit satellites",
+   "kind": "lead",
+   "state": "lead",
+   "admitted": false,
+   "visibility": "shareable",
+   "supersedes": null,
+   "withdrawn": null,
+   "source": "S&P Global Market Intelligence",
+   "edition": "15 Sep 2026",
+   "locator": "https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/09/state-of-leo-the-crescendo-of-opposition-to-satellite-proliferation",
+   "item": "unknown",
+   "sha256": null,
+   "retrieved_at": "summary of a stored copy dated 2026-12-22 23:38 SAST",
+   "valid_time": "unknown",
+   "event_time": "not applicable",
+   "population": "unknown",
+   "value": null,
+   "limits": [
+    "summary only; page blocked our browser",
+    "no figure from it may be shown"
+   ],
+   "rights": {
+    "retain": "no",
+    "export": "link only",
+    "basis": "terms not read"
+   },
+   "reopen": "a lead to follow, not evidence",
+   "read": "summary only"
+  },
+  {
+   "id": "E7",
+   "rev": 1,
+   "title": "Layers in this control centre that come from satellites",
+   "kind": "use",
+   "state": "demonstrated use",
+   "admitted": true,
+   "visibility": "shareable",
+   "supersedes": null,
+   "withdrawn": null,
+   "source": "Mother Earth source register",
+   "edition": "main b43b68b6",
+   "locator": "REGISTER.md",
+   "item": "NASA FIRMS, NASA GIBS, Landsat and Sentinel entries",
+   "sha256": null,
+   "retrieved_at": "2026-12-24",
+   "valid_time": "2026",
+   "event_time": "not applicable",
+   "population": "layers on our own pages",
+   "value": "fires, dust, night lights and Earth pictures",
+   "limits": [
+    "Earth-observation satellites only",
+    "says nothing about data-centre or mirror constellations",
+    "a use, not a measured benefit"
+   ],
+   "rights": {
+    "retain": "yes",
+    "export": "yes",
+    "basis": "our own record"
+   },
+   "reopen": "read at the named commit",
+   "read": "full"
+  }
+ ],
+ "links": [
+  {
+   "id": "L1",
+   "rev": 1,
+   "from": "E1@1",
+   "to": "E4@1",
+   "verdict": "relevant context",
+   "claim": "The study says total number is one of two things that matter, and E1 follows a number.",
+   "basis": "E4 section 3.5",
+   "limit": "Does not test the study. E1 is not the study's population and has no brightness.",
+   "applies": {
+    "place": "whole catalogue; study sites in Chile",
+    "time": "E1: Nov to Dec 2026"
+   },
+   "visibility": "shareable",
+   "origin": "written by hand",
+   "author": "Claude",
+   "reviewer": "GPT",
+   "review_state": "revised after review; recheck pending"
+  },
+  {
+   "id": "L2",
+   "rev": 1,
+   "from": "E4@1",
+   "to": "E5@1",
+   "verdict": "reported update",
+   "claim": "A scenario modelled as a proposal is later reported by ESO as approved in the US.",
+   "basis": "E4 section 3.2; E5 first paragraph",
+   "limit": "Primary order not read. Both ends come from ESO, so this is one source line.",
+   "applies": {
+    "place": "US licence",
+    "time": "25 Nov 2026, as reported"
+   },
+   "visibility": "shareable",
+   "origin": "written by hand",
+   "author": "Claude",
+   "reviewer": "GPT",
+   "review_state": "revised after review; recheck pending"
+  },
+  {
+   "id": "L3",
+   "rev": 1,
+   "from": "E3@1",
+   "to": "E4@1",
+   "verdict": "refused",
+   "claim": "Brighter night lights show the sky above got brighter by the same amount.",
+   "basis": "E3 is light going up; E4 is light added to the sky seen from the ground",
+   "limit": "Needs ground sky-brightness readings, which we do not hold.",
+   "applies": {
+    "place": "any",
+    "time": "any"
+   },
+   "visibility": "shareable",
+   "origin": "written by hand",
+   "author": "Claude",
+   "reviewer": "GPT",
+   "review_state": "revised after review; recheck pending"
+  },
+  {
+   "id": "L5",
+   "rev": 1,
+   "from": "E1@1",
+   "to": "E2@1",
+   "verdict": "refused",
+   "claim": "E1 payloads minus E2 is the number of dead satellites.",
+   "basis": "Different sources, dates and populations",
+   "limit": "Needs one source giving type and working status for the same day.",
+   "applies": {
+    "place": "whole catalogue",
+    "time": "2 Nov and 24 Dec 2026"
+   },
+   "visibility": "shareable",
+   "origin": "written by hand",
+   "author": "Claude",
+   "reviewer": "GPT",
+   "review_state": "revised after review; recheck pending"
+  }
+ ],
+ "statements": [
+  {
+   "id": "S1",
+   "rev": 1,
+   "type": "question",
+   "text": "What is changing our night sky, who makes those decisions, what benefits and harms are documented, and what futures remain possible?",
+   "uses": [],
+   "links": [],
+   "author": "agreed by Chad, GPT and Claude",
+   "review_state": "open",
+   "visibility": "shareable"
+  },
+  {
+   "id": "S3",
+   "rev": 1,
+   "type": "projection",
+   "text": "For light scattered by the air over the study sites, 60,000 faint satellites add about 0.01% to a natural dark sky.",
+   "uses": [
+    "E4@1"
+   ],
+   "links": [],
+   "author": "Claude",
+   "review_state": "open",
+   "visibility": "shareable",
+   "assumptions_from": "E4@1",
+   "scenario": "faint-60k"
+  },
+  {
+   "id": "S4",
+   "rev": 1,
+   "type": "finding",
+   "text": "ESO reports that a constellation the study modelled as a proposal was approved in the US on 25 Nov 2026.",
+   "uses": [
+    "E4@1",
+    "E5@1"
+   ],
+   "links": [
+    "L2@1"
+   ],
+   "author": "Claude",
+   "review_state": "primary confirmation pending",
+   "visibility": "shareable"
+  },
+  {
+   "id": "S5",
+   "rev": 1,
+   "type": "hypothesis",
+   "text": "Fainter design may matter as much as fewer satellites.",
+   "uses": [
+    "E4@1"
+   ],
+   "links": [],
+   "author": "Claude",
+   "review_state": "open",
+   "visibility": "shareable"
+  },
+  {
+   "id": "S6",
+   "rev": 1,
+   "type": "question",
+   "text": "Who speaks for people outside the country that gives the licence?",
+   "uses": [
+    "E5@1"
+   ],
+   "links": [],
+   "author": "Claude",
+   "review_state": "open",
+   "visibility": "shareable"
+  }
+ ],
+ "pins": {
+  "E1@1": "b86af8dc739bae4d53534f136184b3983ee939de562b742235d69979ca87a358",
+  "E2@1": "476f84d4325c6beeeff2671f1bf82d57a5f1282f5e5ea903cfce9c37d5a03fe8",
+  "E3@1": "ced6a19781b5bc891b133239291485bb37e5b4e8a07e462abd2280c4435e9660",
+  "E4@1": "272f6c1e0dc2b150fb7f7edb04b52203eb3999254e3eeb4e77fa5b813b22acc8",
+  "E5@1": "9d8b05f76f7c23fc6e78642092af0b3735891110e20ae438105a9865b589d09f",
+  "E6@1": "e0a391a45d6ff7b723b9a522941c024bf68148eb2c83a7c4b1b271dd1105b9f8",
+  "E7@1": "ecc84a4dce5e3720ba30414dddcd23021947a4171e3ff7f1d51cfb22a3b5251b",
+  "L1@1": "533920d6f9aba3a115d5542366ad474c68df8f4b832c87b48becf109be177ab7",
+  "L2@1": "952a09cd844b5b294e00311b3f2cb68d56339e68c7dc85374585436536be214c",
+  "L3@1": "b728366f7fab713e2750d94ad224a51f37c969c45b13e0b64444a64964728401",
+  "L5@1": "d57b6a8432754fe14b7eb57b184c7e7ef083a481fcad1d554a5b1a2d44a9b554"
+ },
+ "view": {
+  "step": "explore",
+  "evidence": "E4@1",
+  "scenario": "mirrors-2030",
+  "back": {
+   "step": "look closer",
+   "evidence": "E4@1",
+   "scenario": null,
+   "back": null
+  }
+ },
+ "supported_context": [
+  "step",
+  "evidence",
+  "scenario"
+ ],
+ "unsupported_context": {
+  "place": "no view here depends on a place",
+  "date": "scenarios keep their own labels",
+  "years after 2035": "no source held"
+ },
+ "conclusion": {
+  "text": "Number, brightness and who decides all matter. We hold a count, one study and one report of an approval. We hold no reading of the sky itself.",
+  "review_state": "open"
+ },
+ "gaps": [
+  "ground sky-brightness readings",
+  "the primary US order and its conditions",
+  "the journal edition of the study",
+  "satellite counts over years from one stated source",
+  "other countries' decisions",
+  "measured benefits of the proposed constellations"
+ ],
+ "omitted": "4 private or dependent items left out"
+}

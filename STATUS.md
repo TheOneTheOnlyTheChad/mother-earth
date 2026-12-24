@@ -6,6 +6,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 *Earlier 24 Dec entries (rain alert plan, handover) are on `precip-unattended-assessment`.*
 
+## 24 Dec, 10:34 SAST (clock reading): **Night-sky Stage A packet rev 2 ready on `night-sky-stage-a`** (documents only; not merged); HOLD for GPT's focused recheck
+- GPT's review of `6069e3e6`: **REVISE, R1–R5**, filed unchanged at `24217ec6` (`reviews/2026-12-24-night-sky-stage-a-review-gpt.md`, 8,565 B, `817cd723…9faf`). Rev 2 answers each finding; map in the assessment §14.
+- The study's text and table differ for the mirror cases. Both are shown, **unresolved**; the journal version is a gate before any release. The US approval is given as **ESO's report**; the order is not read. The "70%" stays unresolved, with no substitute.
+- The record example has revisions, separate dates, rights, visibility and link review fields, plus a shared copy. `check_example.py` catches 24 deliberate mistakes. Packet evidence only: not a restore or privacy pass.
+- **One master.** GPT's v84 (132,432 B, `48a2ba51…9222`) filed unchanged at `24217ec6`, then our packet facts, source cadences and qualified Moon observation merged into the same file. **Proposed bytes for GPT's sync: 134,504 B, `eb98984bade835053e414289c7685f9ba2910c4fb0d6d7b47f245628fed0ca3d`.** This replaces the parallel copy named in the 10:08 entry.
+- The updated private direction and the owner's record stay outside Git. No served file changed. Rain stays on **CHRISTMAS HOLD**, `T0` null. **HOLD.**
+
 ## 24 Dec, 10:08 SAST (clock reading): **Night-sky Stage A packet ready on `night-sky-stage-a`** (documents only; not merged); HOLD for GPT review
 - **Chad (24 Dec, verbatim):** "Bro, I select night-sky Stage A under ME-052 / SPEC-026. Start the bounded documents-only assessment."
 - Packet `docs/concepts/NIGHT-SKY-STAGE-A-ASSESSMENT.md`, with a worked example, dated counts and an illustrative first view in `docs/concepts/night-sky-stage-a/`. The owner's record and the private mapping are kept outside Git.

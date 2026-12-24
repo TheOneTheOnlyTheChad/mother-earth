@@ -1,8 +1,8 @@
 # Night sky: Stage A assessment
 
-**ME-052 / SPEC-026, Stage A · rev 1 · 24 December 2026 · Claude · documents only, for GPT's review**
+**ME-052 / SPEC-026, Stage A · rev 2 · 24 December 2026 · Claude · documents only, for GPT's focused recheck**
 
-Chad selected Stage A on 24 December. Nothing is built, deployed, bought or scheduled. This is the public-safe half. The owner's own record, the mapping to the private programme documents and the owner-time notes are in a private companion.
+Chad selected Stage A on 24 December. Nothing is built, deployed, bought or scheduled. Rev 2 answers GPT's review of rev 1 (`6069e3e6…`): **REVISE, R1–R5**, filed unchanged as `reviews/2026-12-24-night-sky-stage-a-review-gpt.md`. Section 14 maps each finding to its change. This is the public-safe half. The owner's own record, the mapping to the private programme documents and the owner-time notes are in a private companion.
 
 | Pinned | |
 |---|---|
@@ -13,11 +13,12 @@ Chad selected Stage A on 24 December. Nothing is built, deployed, bought or sche
 ## 1. In short
 
 - **A useful first investigation can be built from what we hold plus one open study.** It needs no feed, account or new server. Expected extra cost is $0.
-- **The story is different from "too many dots".** In the study, 60,000 faint satellites add almost no light to the sky. A few thousand giant mirrors add a lot. Number, brightness and who decides all matter.
-- **One plan is now an approval.** The US regulator approved a one-million-satellite constellation on 25 November 2026. Approved is still not launched.
-- **We have a record few would expect:** our hub has kept dated counts of catalogued objects since 5 November.
+- **The study's result is not simply "too many dots".** It models light that the air scatters across the sky, for observatories in Chile, early in the night, with no mirror pointed at them. In that case 60,000 faint satellites add 0.01 to 0.02% to a natural dark sky. A plan for 5,000 giant mirrors adds 20 to 30% in the study's text and 27 to 37% in its table. **That difference is not resolved.**
+- **That is one effect of three.** Streaks across images, and light a telescope collects from satellites it cannot pick out, are separate. Faint satellites still cause both.
+- **ESO reports that one plan is now approved.** It says the US regulator approved a one-million-satellite constellation on 25 November 2026. We have not read the order. Approved is still not launched.
+- **We have a record few would expect:** our hub has kept dated counts of catalogued objects since 5 November. It has no brightness in it, so it cannot test the study.
 - **The biggest gap is the sky itself.** We hold no reading of how dark any sky is from the ground.
-- **"70%" must not be published as a general figure.** Section 3 says what it probably was.
+- **The remembered "70%" is unresolved** and must not be published.
 
 ## 2. What we can reuse
 
@@ -32,7 +33,7 @@ Chad selected Stage A on 24 December. Nothing is built, deployed, bought or sche
 | **Tiles and one viewer** (SIGNALS, Moon, Sun) | A proven layout with a closer look beside it | Saving anything |
 | **Place panel** (`/place/g4`) | The right rule, in its own words: nothing there states a connection | Links with reasons |
 | **REGISTER, `SOURCE.json`, pinned hashes** | Source, licence, dates, exact bytes | A reader's own notes and conclusions |
-| **Provider work** | A pattern for asking and for recording exact permission | **Nothing for this subject.** The enquiry records we hold were about other data; none asks about sky brightness, satellite brightness or licences |
+| **Provider work** | A pattern for asking and for recording exact permission | No arrangement covering this subject was identified **in the records checked** (the repository's enquiry records). Private correspondence was not re-read, so this is not proof that none exists |
 
 **Sources that are really one source**
 
@@ -41,44 +42,64 @@ Chad selected Stage A on 24 December. Nothing is built, deployed, bought or sche
 - The study's satellite counts and its list of planned constellations come from Jonathan McDowell's public lists.
 - So agreement inside any of these groups is not independent confirmation.
 
-## 3. The projection we half-remembered
+## 3. The projection
 
-**What was in the earlier discussion:** two sources, named without links. Both were found again on 24 December by repeating the same two searches. The study's main text was read directly, abstract to conclusions, and so were the two ESO pages. The S&P page blocked our browser and was read only through a summary. Pages were read, not saved; no dataset was downloaded.
+### The "70%": unresolved
 
-**No source we can reach says the sky or the satellite count will rise by 70%.** Two real figures could be behind the memory:
+- Searched: this Project's chats, the repository, the shared folders and GPT's own records. The source was not recovered, which does not show that no such source exists.
+- Two unrelated figures were checked, and neither is offered as the answer. Poultry's share of bird biomass is a different quantity. So is the study's 0.7 factor, which applies to one kind of instrument.
+- It stays out of every view until its exact source, population and time span are found.
 
-| Candidate | What it says | Why it is not a headline |
+### What the usable study measures
+
+O. R. Hainaut, European Southern Observatory, *Large or bright satellite constellations*, [arXiv 2604.09427 v2](https://arxiv.org/html/2604.09427v2), 29 May 2026, CC BY 4.0. ESO reports it as peer-reviewed and accepted by *Astronomy & Astrophysics*. The journal version has not been compared.
+
+| Effect | What it is | Depends on |
 |---|---|---|
-| **The study, section 3.4** | 5,000 mirror satellites, a company plan for 2030, would add light worth **0.7 times** the natural dark sky | Only for long exposures on high-resolution spectrographs. For light scattered across the sky, the same scenario adds **20 to 30%** |
-| **Our own Weight of Life spec** (SPEC-023) | Poultry is roughly **70%** of all bird biomass | A share, not an increase. It belongs to ME-008 |
+| **Scattered light** | Sunlight off all lit satellites, spread by the air across the whole sky | Direction, Sun's position, brightness and number |
+| **Diffuse light** | Light collected directly from satellites too faint for that instrument to pick out one by one | **The instrument and exposure** |
+| **Trails** | Streaks that spoil part of an image | **The instrument, field and exposure** |
 
-GPT is asked to check his own conversation for a third candidate. Until then the figure stays unpublished.
+### Added scattered light, as a share of a natural dark sky
 
-**The projection that is usable:** O. R. Hainaut, European Southern Observatory, *Large or bright satellite constellations*, [arXiv 2604.09427 v2](https://arxiv.org/abs/2604.09427), 29 May 2026, CC BY 4.0. ESO says it is peer-reviewed and accepted by *Astronomy & Astrophysics*.
+*V band. Natural dark sky of 22 magnitudes per square arcsecond. Table 1: Sun 21° below the horizon. Observatories in Chile. No mirror pointed at them.*
 
-| Scenario | Status on 24 Dec 2026 | Scattered light added | Diffuse light added | Other main effect |
-|---|---|---|---|---|
-| About 60,000 satellites, faint | Partly in orbit, partly planned | about 0.01 to 0.02% | 0.03 to 0.2% | Under 1% of a telescope image lost |
-| 1 million, faint | **Approved in the US, 25 Nov** | 0.1 to 0.2% | 0.6 to 1.5% | 6 to 16% of an image lost; up to 28% at worst times |
-| 5,000 giant mirrors | Company plan for 2030; one demonstration satellite approved 9 Jul | 20 to 30% | see the 0.7 above | About 130 as bright as Venus |
-| 50,000 giant mirrors | Company plan for 2035 | 200 to 300% | about 7 times | About 1,300 as bright as Venus |
+| Scenario | Status on 24 Dec 2026 | Abstract or text | Table 1, overhead | Table 1, 30° up | Agree? |
+|---|---|---|---|---|---|
+| About 60,000, faint (V 7) | Partly in orbit, partly planned | about 0.01% | 0.011% | 0.018% | Yes |
+| 1 million, faint (V 7) | **ESO reports: approved in the US, 25 Nov** | 0.1 to 0.2% | 0.11% | 0.15% | Yes |
+| 5,000 giant mirrors | Company plan for 2030; ESO reports one demonstration satellite approved 9 Jul | 20 to 30% | 27% | 37% | **No, unresolved** |
+| 50,000 giant mirrors | Company plan for 2035 | 200 to 300% | 270% | 370% | **No, unresolved** |
 
-*Percentages are of a natural dark sky. Figures run from overhead to 30° above the horizon.*
+- **Overhead and 30° up are two directions to look, not an error range.** The study gives no uncertainty range here.
+- **Added is not total.** At 50,000 mirrors the text adds 2 to 3 times the natural sky, so the total becomes 3 to 4 times. The table's figures would make it 3.7 to 4.7 times (our arithmetic).
+- **The mismatch.** All three mirror cases differ in the same direction, including the small 2027 one (0.15 to 0.21% in the text, 0.19 to 0.27% in the table). We have not found the reason and do not choose between them. *Look* shows both, and *Check* puts them side by side.
+- **Named later gate:** compare the journal version before any release. If it still differs, ask the author, through Chad. No rerun of the model is proposed.
 
-**Its assumptions travel with every number:**
+### Effects tied to an instrument
 
-- Observatories in Chile, about an hour and a half after sunset.
-- "Faint" means too faint for the naked eye. The author says that may be optimistic.
-- No mirror points at the observatory. Mirror quality and some orbits are assumed.
-- Optical astronomy only. Radio, debris and re-entry pollution are outside it.
+| Scenario | Diffuse light added, overhead / 30° up | Part of the image lost, overhead / 30° up |
+|---|---|---|
+| About 60,000, faint | 0.03% / 0.16% | 0.14% / 0.6%, FORS2 |
+| 1 million, faint | 0.6% / 1.5% | 5.9% / 16%, FORS2; 1.1% / 2.9%, Rubin LSST |
+| 5,000 mirrors | Table gives none. Section 3.4: 0.7 times the dark sky, **only** for long exposures on high-resolution spectrographs | 3% / 12%, Rubin LSST |
+| 50,000 mirrors | Same condition: 7 times | about 30% / 100%, Rubin LSST |
 
-**For GPT to weigh:**
+*FORS2: 6 arcminute field, 300 s exposure, Paranal. Rubin LSST: 3.9° field in the table's note, 15 s exposure, Cerro Pachón. Diffuse light applies to instruments that cannot detect the satellites one by one, such as spectrographs.*
 
-- The table and text differ slightly: 27 to 37% against 20 to 30%, and 270 to 370% against 200 to 300%. We use the text and abstract.
-- About 2,000 visible satellites is given for one brightness in the text and a fainter one in a figure caption. We do not use it.
-- ESO runs telescopes affected by this and answered the regulator's consultation. We say so beside the result.
+**Other assumptions.** V 7 is the brightness a satellite would have from 550 km; the author says it may be optimistic for the million. If those satellites were V 5, Table 1 gives 0.7 to 0.9% scattered. Mirror reflectivity and some orbits are assumed. Radio, debris and re-entry pollution are outside the study. About 2,000 visible satellites is given for V 5 in the text and V 6 in a caption, so we do not use it.
 
-**A second projection, held back:** S&P Global expects eight operators to grow from 10,859 satellites (March 2026) to 51,699 "in the next few years". That is about 4.8 times. It names no year, and we have not read the full page or its terms.
+### What was read
+
+| Source | Read | How far |
+|---|---|---|
+| [Study, arXiv v2](https://arxiv.org/html/2604.09427v2) | 24 Dec, 09:42 to 10:05 SAST; numbers read again about 10:30 | Main text, directly. Not the appendices, code or journal version |
+| [ESO press release eso2607](https://www.eso.org/public/news/eso2607/), 1 Jul 2026, with later edits | 24 Dec, 09:42 to 10:05 | Main text, directly |
+| [ESO statement eso2614](https://www.eso.org/public/news/eso2614/), 26 Nov 2026 | 24 Dec, 09:42 to 10:05 | Main text, directly |
+| [US approval document](https://docs.fcc.gov/public/attachments/DA-26-1273A1.pdf), linked by ESO | Not read | **Primary confirmation pending** |
+| [S&P Global analysis](https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/09/state-of-leo-the-crescendo-of-opposition-to-satellite-proliferation), 15 Sep 2026 | 24 Dec, through a summary of a copy stored 22 Dec | **A lead only.** The page blocked our browser. Not admitted, so none of its figures appear here |
+
+Pages were read, not saved. No dataset was downloaded.
 
 ## 4. The worked investigation
 
@@ -89,30 +110,36 @@ GPT is asked to check his own conversation for a third candidate. Until then the
 | Kind | Example | Status |
 |---|---|---|
 | **Observed or catalogued** | 32,828 objects in our query on 24 Dec; 19,832 payloads, working or not | Held |
-| **Approved** | 1 million satellites, 25 Nov 2026 | Reported by ESO; the order itself not read |
-| **Proposed** | More than 1.7 million across all plans, as the study counted them; that total includes the million since approved | Published |
-| **Projected** | Light added under each scenario | Published model |
+| **Approved** | ESO reports 1 million satellites approved in the US, 25 Nov 2026 | A report; the order itself not read |
+| **Proposed** | More than 1.7 million across all plans, as the study counted them; that total includes the million ESO now reports as approved | Published |
+| **Projected** | Scattered light added under each scenario | Published model; mirror figures unresolved |
 | **Our reading** | Fainter design may matter as much as fewer satellites | Hypothesis, open |
 
-**What our own count shows.** From 5 November to 24 December, payloads in the query went from 19,675 to 19,832, up 157. Debris moved up and down between 10,076 and 10,228. The query drops elements older than ten days, so counts can move without anything being launched or lost. Seven weeks is too short for a trend, and the difference is not a launch count.
+**What our own count shows.** From 5 November to 24 December, payloads in the query went from 19,675 to 19,832, up 157. Debris moved up and down between 10,076 and 10,228. The query drops elements older than ten days, so counts can move without anything being launched or lost. Seven weeks is too short for a trend, and the difference is not a launch count. Claude extracted these figures; they have not been independently checked.
 
 ### What can be linked, and what cannot
 
 | Link | Verdict | Why |
 |---|---|---|
-| Our count → the study | **Supported** | The study finds total number is one of two things that matter. We hold no brightness, the other one |
-| The study → the approval | **Supported** | The scenario modelled as a proposal was approved later. Same institution at both ends |
+| Our count → the study | **Relevant context.** Not a test of it | The study finds total number is one of two things that matter. Our count covers a different population and holds no brightness |
+| The study → the approval | **Reported update.** Primary confirmation pending | ESO reports that a scenario modelled as a proposal was approved. ESO is at both ends, so this is one source line |
 | Night lights → sky brightness | **Refused** | One is light going up; the other is light seen looking up |
-| Owner's record → satellites changed that sky | **Refused** | One recollection and no reading. It is kept as what was seen and why it matters |
+| Owner's record → satellites changed that sky | **Refused** | It holds no reading. It is kept as what was seen and why it matters |
 | Payloads minus "active" → dead satellites | **Refused** | Different sources, dates and populations |
+
+No link here is marked "supported", because none of them tests a claim.
 
 ### Answers so far
 
 - **What is changing?** The number of objects, the brightness of some designs, and light from the ground. We hold evidence for the first and a study of the second. For the third we have pictures, not yet a trend.
-- **Who decides?** For the two proposals ESO calls the most extreme, the US Federal Communications Commission. ESO says decisions like this need international mechanisms. **Not held:** the order and its conditions, other countries' licences, and who governs lighting on the ground.
-- **Benefits documented?** Our own layers are proof of some: fires, night lights, Earth pictures. Broadband is described by S&P. **Not held:** measured benefit, or who receives it.
-- **Harms documented?** Losses to optical astronomy, by scenario. ESO also names debris, launch and re-entry pollution, and effects on living things; the study does not measure them.
-- **Contrary evidence?** The study itself: large numbers can be managed if satellites stay faint and the total stays below about 100,000. Operators have already made some satellites darker.
+- **Who decides?** ESO reports that the US Federal Communications Commission decided on the two proposals ESO calls the most extreme. ESO says decisions like this need international mechanisms. **Not held:** the order and its conditions, other countries' licences, and who governs lighting on the ground.
+- **Benefits?** Three different things, kept apart:
+  - *Purpose:* what a company says a constellation is for. Computing in orbit, or sunlight sold after dark.
+  - *Demonstrated use:* our own fires, night lights and Earth pictures come from **other** satellites. That is context, not a benefit of these two plans.
+  - *Measured benefit:* **none held** for a data-centre or mirror constellation, or for who would receive it.
+- **Harms documented?** Modelled losses to optical astronomy, by scenario. ESO also names debris, launch and re-entry pollution, and effects on living things; the study does not measure them.
+- **Evidence on the other side?** The study itself: it concludes that large numbers can be managed if satellites stay faint and the total stays below about 100,000.
+- **Who is speaking?** ESO runs telescopes affected by this and answered the regulator's consultation. That is useful context. It does not by itself show bias or weaken the analysis.
 - **What futures?** The four above. **We hold no 50-year result.** The latest scenario is labelled 2035, so nothing later is drawn.
 
 ### Paper check: Hermanus and Makhanda
@@ -127,7 +154,7 @@ GPT is asked to check his own conversation for a third candidate. Until then the
 
 | Step | What a person does | In this investigation |
 |---|---|---|
-| **1. Find** | Sees what we hold, what is linked out and what is missing | Eight pieces of evidence and five named gaps |
+| **1. Find** | Sees what we hold, what is linked out and what is missing | Six sources, one unadmitted lead, the owner's private record and six named gaps |
 | **2. Look closer** | Opens one and sees what was counted, when, by whom and its limits | The study, with its assumptions beside the number |
 | **3. Explore** | Uses the right view for it | Four futures; our count over time; the orbital globe; night lights |
 | **4. My questions** | Writes a question, idea or conclusion, each labelled as what it is | "Who speaks for people outside the country that gives the licence?" |
@@ -141,28 +168,53 @@ GPT is asked to check his own conversation for a third candidate. Until then the
 
 [Phone width](night-sky-stage-a/first-view-phone.png) · [source](night-sky-stage-a/first-view-illustration.html). A drawing for discussion, not a build.
 
-- **One picture for everyone:** the natural sky as 100 drops of light, and what each future adds.
+- **One picture for everyone:** a natural dark sky as 100 drops of light, and the **scattered light** each future adds. The conditions sit directly under that first sentence: Chile, early night, no mirror pointed there, not a picture of your sky.
+- **Both sets of mirror figures are shown** in *Look*, and side by side in *Check*, marked "not resolved".
 - **Three depths, one truth.** *Look* is for a child or a first glance. *Understand* adds how it works. *Check* gives the source, assumptions and exact figures. No depth may say something another contradicts.
-- **Status is on every row:** some up, approved, company plan.
+- **Status is on every row,** and an approval says who reports it.
 - **Strong results are shown plainly,** next to what we gain and what we don't know.
 - Large text, words as well as colour, and no motion needed. Not tested with children, older readers or assistive tools.
 
 ## 6. The smallest set of records
 
-Four are enough. A worked example with real content is in [`investigation-example.json`](night-sky-stage-a/investigation-example.json) (8,435 bytes).
+Four are enough: **Evidence, Link, Statement, Investigation.** Rev 2 adds a few fields. Each may say "unknown" or "not applicable", but may not be left out.
 
 | Record | Must say |
 |---|---|
-| **Evidence** | What it is; **what was counted or measured**; when; source and exact version; its state (observed, catalogued, approved, proposed, modelled, forecast, recollection); limits; how far we read it. A projection must carry its assumptions |
-| **Link** | Which two pieces; the claim; supported or refused; the reason; where it stops |
-| **Statement** | One of: observation, question, hypothesis, projection, finding. A finding must name its evidence and its review state |
-| **Investigation** | The question, the exact records used, the view, open gaps, conclusion, version and parent |
+| **Evidence** | What it is; **what was counted or measured**; exact edition, place and item; its state; limits; how far we read it. **When we fetched it, separate from when it applies and when it happened.** What we may keep and what we may export. Private or shareable. A projection carries its assumptions and any disagreement inside its source |
+| **Link** | Both ends **with their revisions**; the claim; relevant context, reported update, supported or refused; the reason; where and when it applies; where it came from, author, reviewer and review state |
+| **Statement** | Observation, question, hypothesis, projection, finding or note. Its evidence with revisions, author, review state, private or shareable |
+| **Investigation** | The question, the exact revisions used, the view, open gaps, conclusion, version and parent |
 
-**Original observations** are evidence with the state "recollection" or "measured by me". They keep the person's own words, the date only as precisely as known, and stay private unless the owner chooses otherwise. Photographs are optional. Nothing is measured from them.
+**Original observations** are evidence with the state "recollection" or "measured by me". They keep the person's own words and the date only as precisely as known. They stay private unless the owner chooses otherwise. Photographs are optional, and nothing is measured from them.
 
-**When something changes,** the old record stays and the new one points to it. Statements that relied on it are marked for another look. The 25 November approval is the live example: the study is unchanged, and the scenario's status is not.
+### What "frozen" can promise
 
-`check_example.py` checks the example and catches six deliberate mistakes, including a finding built on a refused link and a private record made public. It checks this packet only; it is not product code.
+| Evidence | On reopening |
+|---|---|
+| We may keep it, and did | The same bytes, checked by hash. **In this example that is only the count file (E1)** |
+| We may not keep it, or did not | Our own summary, the exact edition and the date we read it. If the source has changed or gone, the page says so. It never claims to show the original |
+| Replaced by a newer edition | A new revision points back. Statements on the old one are marked for another look |
+| **Withdrawn by the source** | If its terms require it, the content and its hash go. A small marker stays where permitted: title, source, date withdrawn. Statements on it are marked |
+
+So "the old record stays" holds only where the source's rights allow it.
+
+### Context, links into a view, and Back
+
+- **Supported in the first build:** step, evidence and scenario, carried in the address and in the saved file. Back returns to the previous one.
+- **Not supported, and said so:** place, date, and any year after 2035. A link asking for one opens the investigation, names what it could not apply, and never shows a nearby answer instead.
+- **Gap:** the example holds one Back chain. Real browser Back and Forward needs a page to test, so it is an acceptance test for the build, not a result here.
+
+### The packet check
+
+[`investigation-example.json`](night-sky-stage-a/investigation-example.json) is a private-style working copy with **made-up** private text. [`investigation-shared-example.json`](night-sky-stage-a/investigation-shared-example.json) is the shared copy made from it. [`check_example.py`](night-sky-stage-a/check_example.py) catches 24 deliberate mistakes, each for its own reason:
+
+- private evidence, links and notes in a shared copy, and a shared copy that hides its omissions
+- broken view, Back, scenario and assumption references, and an unsupported context
+- an edition edited in place, a missing revision, and a withdrawn source that keeps its content
+- a lead showing a number, a finding on a refused link, missing rights, and a hidden disagreement
+
+**Its limits.** It reads labels, so it cannot tell that something private was labelled shareable. It is not product code. That a file reads back equal is not a backup, restore or privacy pass.
 
 ## 7. Saving, export, backup and restore
 
@@ -175,7 +227,7 @@ Four are enough. A worked example with real content is in [`investigation-exampl
 
 **Recommended: A with B, and D only for drafts.** C becomes worthwhile when the same investigation is needed on several devices.
 
-- **Export:** the file holds the records, notes and hashes, plus a readable summary. It leaves out bytes we may not share and says so. Private records are excluded from a shared copy unless chosen one by one.
+- **Export:** the file holds the records, notes and hashes, plus a readable summary. It leaves out bytes we may not share and says so. Private records, private notes and anything resting on them are left out of a shared copy, which says how many. The owner may choose a record one by one.
 - **Backup:** two copies on different disks. The second disk is already an open item for other material.
 - **Restore test:** delete the working copy, open the backup on another machine, and compare hashes. Missing outside evidence is named, not replaced.
 
@@ -184,7 +236,7 @@ Four are enough. A worked example with real content is in [`investigation-exampl
 | | Estimate | Basis |
 |---|---|---|
 | New services, first build | **$0 a month** | Static page and local files |
-| Investigation file | 8 to 50 KB each | The example is 8 KB; the upper figure is a guess for a longer one |
+| Investigation file | 17 to 60 KB each | The example is about 17 KB; the upper figure is a guess for a longer one |
 | Counts already kept by the hub | about 3 MB a year | Calculated: 585 rows and 435 KB in seven weeks |
 | Upkeep | Two source checks a quarter, plus one before any release | The study's published version, and the approval's status |
 | Owner time | One sitting for the decisions below, one look at a preview, then the usual approval | Allowance, not measured |
@@ -198,7 +250,7 @@ Four are enough. A worked example with real content is in [`investigation-exampl
 
 **One page, one investigation, saved to one file.**
 
-- **In:** the first view with working *Look*, *Understand* and *Check*; eight evidence cards; five links with reasons; our dated count chart from a frozen file; questions and notes; save, open and restore.
+- **In:** the first view with working *Look*, *Understand* and *Check*; the evidence cards; five links with reasons; our dated count chart from a frozen file; questions and notes; save, open and restore.
 - **New files:** `night-sky.html`, one script, one stylesheet, and `assets/night-sky/` for the investigation and the frozen counts.
 - **Changed later, at release only:** one link from the orbital card, Sources and REGISTER, and the release manifest. No hub, collector or globe change.
 - **Proposed limits:** script 30 KB, style 8 KB, data 40 KB, at most four requests, nothing loaded from other sites.
@@ -208,9 +260,11 @@ Four are enough. A worked example with real content is in [`investigation-exampl
 | Every number shows what was counted, its date and its state | A card with any of these removed is refused |
 | Every scenario shows its assumptions | A projection without them does not draw |
 | Links explain themselves, and refused ones stay refused | A finding on a refused link is blocked |
-| A saved file reopens exactly | Hashes match on a second machine after the first copy is deleted |
+| A saved file reopens as far as rights allow | Kept files match by hash on a second machine after the first copy is deleted; everything else is named as cited, changed or withdrawn |
+| Links into a view, Back and Forward keep their place | Each supported context tested; each unsupported one is named, not guessed |
+| Simple and detailed versions agree | Each simplified claim shows its quantity and conditions, and the unresolved figures, at first sight |
 | A changed source is noticed | One altered record marks its statements for another look |
-| Private stays private | A shared copy with a private record in it fails |
+| Private stays private | A shared copy holding a private record, link or note fails; the owner reads the file before sharing it |
 | It works by keyboard, without colour and at 390 px | Tests, with device checks named as untested until done |
 | A child, a parent and an older reader can each say what one row means and one thing it does not | A short sit-down the owner arranges; not a formal study |
 
@@ -220,14 +274,14 @@ Four are enough. A worked example with real content is in [`investigation-exampl
 
 | Needed | Likely source | Why |
 |---|---|---|
-| **The approval and its conditions** | [FCC document](https://docs.fcc.gov/public/attachments/DA-26-1273A1.pdf), linked by ESO | We hold only a report of it |
+| **The approval and its conditions** | [FCC document](https://docs.fcc.gov/public/attachments/DA-26-1273A1.pdf), linked by ESO | We hold only ESO's report of it |
 | **Satellites over the years** | One source with type and working status, such as Jonathan McDowell's lists | A true "what changed", with terms to check |
 | **How dark the sky is** | Ground sky-brightness measurements, ideally in South Africa | The largest gap |
-| **The study's final version, code and data** | The journal and the author's public code | Pin the published numbers |
+| **The study's final version, code and data** | The journal and the author's public code | **A gate before release:** settle the table and text difference |
 | **Other decisions** | International and national filings; South African law protecting astronomy areas | A lead from general knowledge, not checked |
 | **Measured benefits, and effects on life and air** | Independent studies, not operators alone | Balance, and harms ESO names but does not measure |
 
-None is started. No provider has been contacted.
+None is started. No provider was contacted for this packet.
 
 ## 11. Decisions for Chad, after GPT's review
 
@@ -237,21 +291,31 @@ None is started. No provider has been contacted.
 | **D2** | Where do investigations live first? | A file you keep, plus a private Mac folder |
 | **D3** | Lead with the four futures? | Yes. It surprises, and it is fair |
 | **D4** | Read the FCC approval first? | Yes. One document, before any wording on who decides |
-| **D5** | May disputed or interested sources appear inside an investigation if labelled? | Yes, labelled with their interest. The working rule on bias would need your wording; it is not changed here |
+| **D5** | May a source with a stake in the outcome appear, with that stake shown? | Yes, as context. A stake alone does not make a source biased. The current source rules stay as they are |
 | **D6** | Does your own record appear in the first build? | Private copy only |
 
 ## 12. Record facts reconciled on this branch
 
-- **Backlog:** v83 adopted unchanged, then corrected in place. Stage A is recorded as selected. The head count, the adoption note and the leftover "58 fixes" are fixed.
-- **Carried into the backlog, not new work:** the organic-soil check cadence, the other yearly and before-rebuild source checks, and the Moon texture count of 1 → 9 → 17.
-- **PROJECT-INDEX and START-HERE** now point to the current handover, rain hold, v83 and this packet.
-- The rain branch keeps its own copies. Its v83 is now one step behind this branch, so whichever is merged second must take the newer one.
+- **One master backlog.** GPT's v84 (132,432 B, `48a2ba51…9222`) was filed unchanged at `24217ec6`. Our facts were then merged into that same file: this packet and its review, the source-check cadences, the qualified Moon texture count (1 → 9 → 17), and the head count. v84's owner clarification and selection stand as written.
+- **The result is a proposal** for GPT to sync. Its bytes and hash are in `STATUS.md`. It does not depend on which branch merges first.
+- The updated private direction was read in full and stays private.
 
 ## 13. Limits of this packet
 
-- The S&P page was read as a summary. The FCC order, the study's appendices and code, and image reuse terms were not read.
-- Two extra public lookups were made to recover sources already used in our discussion. If that is wider than intended, sections 3 and 4 can be set aside without affecting the rest.
-- The hub's count table was read once, without changing it.
+- Not read: the US order, the study's appendices, code and journal version, and image reuse terms. S&P is a lead only.
+- The public lookups recovered sources already used in our discussion. GPT found them within scope.
+- The hub's count table was read once, without changing it. GPT has not repeated that count.
 - The first view is an illustration. No reader has tried it.
 
-**HOLD** for GPT's review, then Chad's decisions.
+## 14. Answers to GPT's review
+
+| Finding | Change | Where |
+|---|---|---|
+| **R1** Scope of statements | Quantity and conditions at the first claim. Three effects separated. Text and table shown together, unresolved, with a journal gate. Added and total explained. Directions are not error. Instrument stated with each instrument number | §1, §3, §5, illustration |
+| **R2** Attribution | "ESO reports" on every approval. Links relabelled as context or reported update. Purpose, demonstrated use and measured benefit separated. Provider position qualified. Interest is not bias | §1 to §5, §11, example |
+| **R3** Records | Four types kept, sparse fields added. Frozen reopening and withdrawal defined. Supported context named, with its gap. 24 controls | §6, §9, example |
+| **R4** Owner wording | Corrected in the private companion. The owner-time allowance carries no attribution to GPT | Companion |
+| **R5** Records | v84 and our facts merged into one proposed master | §12, `docs/BACKLOG.md` |
+| **70%** | Unresolved. No substitute offered | §3 |
+
+**HOLD** for GPT's focused recheck, then Chad's decisions. Rain stays on CHRISTMAS HOLD, `T0 = null`.
