@@ -9,5 +9,6 @@ let h = rd('night-sky.html').split('assets/brand/me-mark-small.svg').join('data:
 const css = h.match(/<link rel="stylesheet" href="night-sky\.css[^>]*>/)[0], js = h.match(/<script src="night-sky\.js[^>]*><\/script>/)[0], src = h.match(/ data-src="[^"]*"/)[0], code = rd('night-sky.js'); if (/<\/script/i.test(code)) throw new Error('the script would end itself');
 h = swap(h, css, '<style>' + rd('night-sky.css') + '</style>'); h = swap(h, src, '');
 h = swap(h, js, '<script type="application/json" id="data">' + rd('assets/night-sky/investigation.json').trim().replace(/</g, '\\u003c') + '</script>\n<script>' + code + '</script>');
-h = swap(h, '<a href="index.html">Back to Earth now</a>', '<span class="end">Try-it copy</span>'); h = swap(h, 'Preview for review. Not released.', 'Try-it copy of the preview, all in one file. Not released.');
+h = swap(h, '<a href="index.html">Back to Earth now</a>', '<span class="end">Try-it copy</span>'); h = swap(h, 'A dated investigation, not a live feed.', 'Try-it copy, all in one file: not the website, and it does not update.');
+h = swap(h, '<a href="sources.html#nightsky">How this page is sourced</a>', 'The website’s Sources page says how it was made.');
 writeFileSync(out, h); console.log(`${out}: ${Buffer.byteLength(h)} B, sha256 ${createHash('sha256').update(h).digest('hex')}`);

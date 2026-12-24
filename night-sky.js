@@ -1,11 +1,11 @@
-/* Night sky investigation (ME-052 / SPEC-026), branch preview. First the rules, also used by phase1/night-sky/*.mjs; then the page.
+/* Night sky investigation (ME-052 / SPEC-026). First the rules, also used by phase1/night-sky/*.mjs; then the page.
  * Values from a file go on the page as text, never as markup. Nothing is sent anywhere. */
 (() => { 'use strict';
 const STEPS = ['find', 'closer', 'explore', 'questions', 'keep'], DEPTHS = ['look', 'understand', 'check'];
 const VERDICTS = { context: 'Relevant context', update: 'Status update', same: 'Reports the same decision', origin: 'Shared origin', refused: 'Not supported' };
 const EV = ['title', 'kind', 'state', 'source', 'edition', 'locator', 'item', 'retrieved_at', 'valid_time', 'event_time', 'population', 'limits', 'rights', 'visibility', 'reopen', 'read', 'role', 'lineage', 'method'];
 const LN = ['claim', 'basis', 'limit', 'applies', 'origin', 'author', 'reviewer', 'review_state', 'visibility'];
-const FORMAT = 'mother-earth-investigation/0-draft-3', MAX = 1048576, AGAIN = 'needs another look';
+const FORMAT = 'mother-earth-investigation/1', MAX = 1048576, AGAIN = 'needs another look';
 const key = x => x.id + '@' + x.rev, copy = x => JSON.parse(JSON.stringify(x));
 const canon = x => Array.isArray(x) ? '[' + x.map(canon).join() + ']' : x && typeof x === 'object' ? '{' + Object.keys(x).sort().map(k => JSON.stringify(k) + ':' + canon(x[k])).join() + '}' : JSON.stringify(x === undefined ? null : x);
 const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -123,7 +123,7 @@ const go = (label, o, cls) => h('a', { href: to(o), class: cls }, label);
 const see = (label, id, cls) => go(label, { step: 'closer', evidence: id }, cls), chip = (t, cls) => h('span', { class: 'chip ' + (cls || '') }, t), stamp = t => { const d = new Date(t); return isNaN(d) ? 'date not readable' : d.toLocaleString(GB, { dateStyle: 'medium', timeStyle: 'short' }); };
 const out = e => /^https:\/\//.test(e.locator) ? h('a', { href: e.locator, rel: 'noopener noreferrer', target: '_blank' }, M('src')) : 'Kept in our records: ' + e.locator;
 const dl = rows => h('dl', {}, rows.filter(r => r[1] instanceof Node || !empty(r[1])).map(([k, x]) => [h('dt', {}, k), h('dd', {}, Array.isArray(x) ? ul(x) : x)]));
-const pairs = a => a.map(([t, x]) => [h('h4', {}, t), p(x)]);
+const pairs = (a, k = 'h4') => a.map(([t, x]) => [h(k, {}, t), p(x)]);
 const table = (head, rows, label) => h('div', { class: 'tbl', tabindex: 0, role: 'region', 'aria-label': label }, h('table', {}, h('thead', {}, h('tr', {}, head.map(t => h('th', { scope: 'col' }, t)))), h('tbody', {}, rows.map(r => h('tr', { class: r.on && 'on' }, r.c.map((c, i) => h(i ? 'td' : 'th', i ? {} : { scope: 'row' }, c)))))));
 const depths = r => h('nav', { class: 'depth', 'aria-label': 'How deep to go' }, DEPTHS.map(d => h('a', { href: to({ step: 'explore', depth: d, scenario: r.scenario }), 'aria-current': r.depth === d ? 'true' : null }, d[0].toUpperCase() + d.slice(1))));
 
@@ -137,7 +137,7 @@ function explore(r) {
   const main = d === 'look' ? [p(w.drops), cond(bo(w.not_yours[0]), ' ', w.not_yours[1]), e.scenarios.map(row),
   $('key').content.cloneNode(true),
   warn(bo(w.two_sets[0]), ' ', w.two_sets[1])]
-  : d === 'understand' ? [cond(w.not_yours[1]), table(UI().heads[2], w.effects.map(c => ({ c })), 'Three different effects'), pairs(w.understand)]
+  : d === 'understand' ? [cond(w.not_yours[1]), table(UI().heads[2], w.effects.map(c => ({ c })), 'Three different effects'), pairs(w.understand, 'h3')]
   : [p(bo(w.share[0]), ' ', w.share[1]),
   table(UI().heads[0], e.scenarios.map(s => ({ on: r.scenario === s.id, c: [s.name, s.text_words, pct(s.table[0]), pct(s.table[1]), s.agree ? 'Yes' : bo('No. Not resolved')] })), 'Scattered light in each future'),
   warn(e.discrepancy), h3(M('h_inst')),
@@ -162,7 +162,7 @@ function chart(e) {
   const s = g('svg', { viewBox: `0 0 ${W} ${T}`, role: 'img', 'aria-label': `${name}: ${num(first)} on ${day(rows[0].t)}, ${num(last)} on ${day(rows[rows.length - 1].t)}. Every count is in the table below.` }), cur = g('line', { class: 'cur', y1: 10, y2: 108, x1: -9, x2: -9 }), dot = g('circle', { class: 'dot', r: 4, cx: -9, cy: -9 });
   for (const n of [a, b]) s.append(g('line', { class: 'grid', x1: 58, x2: W - 12, y1: Y(n), y2: Y(n) }), g('text', { x: 52, y: Y(n) + 4, 'text-anchor': 'end' }, num(n)));
   s.append(g('polyline', { class: 'ln', points: y.map((n, k) => X(k).toFixed(1) + ',' + Y(n).toFixed(1)).join(' ') }), g('text', { x: 58, y: 124 }, day(rows[0].t)), g('text', { x: W - 12, y: 124, 'text-anchor': 'end' }, day(rows[rows.length - 1].t)), cur, dot);
-  s.addEventListener('pointermove', q => { const b2 = s.getBoundingClientRect(), k = Math.max(0, Math.min(rows.length - 1, Math.round(((q.clientX - b2.left) / b2.width * W - 58) / (W - 70) * (rows.length - 1)))); for (const c of ['x1', 'x2']) cur.setAttribute(c, X(k)); dot.setAttribute('cx', X(k)); dot.setAttribute('cy', Y(y[k])); say.textContent = `${day(rows[k].t)}: ${name}, ${num(y[k])}`; });
+  s.onpointermove = s.onpointerdown = q => { const b2 = s.getBoundingClientRect(), k = Math.max(0, Math.min(rows.length - 1, Math.round(((q.clientX - b2.left) / b2.width * W - 58) / (W - 70) * (rows.length - 1)))); for (const c of ['x1', 'x2']) cur.setAttribute(c, X(k)); dot.setAttribute('cx', X(k)); dot.setAttribute('cy', Y(y[k])); say.textContent = `${day(rows[k].t)}: ${name}, ${num(y[k])}`; };
   return h('figure', {}, h('figcaption', {}, bo(name), ` ${num(first)} → ${num(last)}`), s); };
   return [h3(M('h_chart')), cond(V().words.chart), h('div', { class: 'figs' }, one(M('c1'), 1), one('Debris', 3)), say, h('details', {}, h('summary', {}, M('table')), table(UI().heads[3], rows.map(r => ({ c: [day(r.t), ...r.v.map(n => num(n))] })), 'Daily counts'))];
 }
