@@ -32,7 +32,7 @@ Chad selected Stage A on 24 December. Nothing is built, deployed, bought or sche
 | **Tiles and one viewer** (SIGNALS, Moon, Sun) | A proven layout with a closer look beside it | Saving anything |
 | **Place panel** (`/place/g4`) | The right rule, in its own words: nothing there states a connection | Links with reasons |
 | **REGISTER, `SOURCE.json`, pinned hashes** | Source, licence, dates, exact bytes | A reader's own notes and conclusions |
-| **Provider work** | A pattern for asking and for recording exact permission | **Nothing for this subject.** No astronomy or satellite operator has been asked |
+| **Provider work** | A pattern for asking and for recording exact permission | **Nothing for this subject.** The enquiry records we hold were about other data; none asks about sky brightness, satellite brightness or licences |
 
 **Sources that are really one source**
 
