@@ -4,6 +4,14 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 24 Dec 2026
 
+## 24 Dec, 05:56 SAST (clock reading): **CHRISTMAS HOLD. ME-002 alert proof plan rev 3: last R2 case fixed** on `precip-unattended-assessment`, for GPT's recheck
+- **HOLD on Chad's instruction:** the alert test waits until after Christmas and his return. No start date, no automatic resumption, `T0 = null`. A passed review is not a go. Rain branches stay unmerged and are not deleted; private samples stay.
+- **When he is back:** re-read the branch, main and pins, Cloudflare and UptimeRobot (contacts for Down and Up), and his phone. Then the run needs his fresh explicit go.
+- GPT's recheck of `db02cdf6` (R1 PASS, one R2 case), evidence and master v81 (124,269 B, `176733cc…e7c3`) filed unchanged at `66430455`. The same master is reconciled to 124,418 B, `287f8a64…848d`, awaiting GPT's sync.
+- **Fixed:** an Up first seen before the recovery now grades PARTIAL, for every incident and channel. 85/0; the reviewed head gives 78/7. Health rules and test bundle unchanged (`70f9560c…6fc8`).
+- GPT's 05:45 SAST inventory: the original two Workers and two buckets, eight monitors all Up, no rain-test resources.
+- Nothing deployed, created or sent. No served file changed against `fb345302`; in-force manifest and verifier untouched. Chad will send a separate reading; it selects no work. **HOLD.**
+
 ## 24 Dec, 05:39 SAST (clock reading): **ME-002 alert proof plan rev 2: GPT's R1/R2 answered** on `precip-unattended-assessment`; HOLD for his focused recheck
 - GPT's review of `50b6c4e5` (REVISE), evidence and master v80 (122,708 B, `db67836c…a5ef`) filed unchanged at `1a2bb265`. The same master is reconciled to 122,977 B, `c5f8aa69…fcfd`, awaiting GPT's sync.
 - **R1:** a renewal left hanging no longer hides a login with under 14 days left or no readable expiry. 87/0; the reviewed head's rules give 73/14.

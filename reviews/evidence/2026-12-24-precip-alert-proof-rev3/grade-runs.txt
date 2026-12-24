@@ -1,0 +1,97 @@
+== result rule, this branch (Node v22.24.0)
+  PASS        nominal: all twelve, in time
+  PARTIAL     one channel only — login Down by email: absent
+  PARTIAL     one Down missing by email — picture stale Down by email: absent
+  FAIL        a Down on neither channel — picture stale: no Down reached him during the fault
+  FAIL        GPT's case: Down at 40, Up at 41, recovery was 35 — picture stale: no Down reached him during the fault
+  FAIL        a Down exactly at the recovery — picture stale: no Down reached him during the fault
+  FAIL        a Down timed before the fault began — picture stale: no Down reached him during the fault
+  PARTIAL     phone after recovery, email in time — picture stale Down by phone: arrived outside the fault
+  PASS, LATE  a Down 17 minutes after the fault, still during it — picture handler: first Down 17 minutes after the fault
+  PASS        one channel quick, the other 18 minutes
+  PASS        an Up that is slow but before the cutoff
+  PARTIAL     an Up after the cutoff — picture handler Up by phone: not there by the cutoff
+  PARTIAL     an Up before the recovery — login Up by phone: before the recovery
+  PARTIAL     Up before its Down on one channel — login Up by email: before the recovery
+  PARTIAL     no evidence for one box — login Up by email: no evidence
+  INCOMPLETE  no evidence for a Down on either channel — picture stale: cannot show a Down arrived during the fault
+  INCOMPLETE  Down absent by phone, email unknown — picture stale: cannot show a Down arrived during the fault
+  INCOMPLETE  seen only after the recovery, arrival time not shown — picture stale: cannot show a Down arrived during the fault
+  PASS        seen during the fault
+  INCOMPLETE  box left empty — picture stale: cannot show a Down arrived during the fault
+  INCOMPLETE  UptimeRobot log not read — UptimeRobot log not read
+  PARTIAL     an extra incident — UptimeRobot logged 3 expected incidents and 1 others
+  PARTIAL     log shows two incidents — UptimeRobot logged 2 expected incidents and 0 others
+  FAIL        failure wins over missing evidence elsewhere — picture handler: no Down reached him during the fault
+  PARTIAL     login Up by phone, arrived at 49 (recovery 50) — login Up by phone: before the recovery
+  PASS        login Up by phone, arrived at 50 (recovery 50)
+  PASS        login Up by phone, arrived at 54 (recovery 50)
+  PASS        login Up by phone, arrived at 105 (recovery 50)
+  PARTIAL     login Up by phone, arrived at 106 (recovery 50) — login Up by phone: not there by the cutoff
+  PARTIAL     login Up by phone, seen by 49 (recovery 50) — login Up by phone: before the recovery
+  PASS        login Up by phone, seen by 50 (recovery 50)
+  PASS        login Up by phone, seen by 54 (recovery 50)
+  PASS        login Up by phone, seen by 105 (recovery 50)
+  PARTIAL     login Up by phone, seen by 106 (recovery 50) — login Up by phone: not there by the cutoff
+  PARTIAL     login Up by email, arrived at 49 (recovery 50) — login Up by email: before the recovery
+  PASS        login Up by email, arrived at 50 (recovery 50)
+  PASS        login Up by email, arrived at 54 (recovery 50)
+  PASS        login Up by email, arrived at 105 (recovery 50)
+  PARTIAL     login Up by email, arrived at 106 (recovery 50) — login Up by email: not there by the cutoff
+  PARTIAL     login Up by email, seen by 49 (recovery 50) — login Up by email: before the recovery
+  PASS        login Up by email, seen by 50 (recovery 50)
+  PASS        login Up by email, seen by 54 (recovery 50)
+  PASS        login Up by email, seen by 105 (recovery 50)
+  PARTIAL     login Up by email, seen by 106 (recovery 50) — login Up by email: not there by the cutoff
+  PARTIAL     picture stale Up by phone, arrived at 34 (recovery 35) — picture stale Up by phone: before the recovery
+  PASS        picture stale Up by phone, arrived at 35 (recovery 35)
+  PASS        picture stale Up by phone, arrived at 39 (recovery 35)
+  PASS        picture stale Up by phone, arrived at 105 (recovery 35)
+  PARTIAL     picture stale Up by phone, arrived at 106 (recovery 35) — picture stale Up by phone: not there by the cutoff
+  PARTIAL     picture stale Up by phone, seen by 34 (recovery 35) — picture stale Up by phone: before the recovery
+  PASS        picture stale Up by phone, seen by 35 (recovery 35)
+  PASS        picture stale Up by phone, seen by 39 (recovery 35)
+  PASS        picture stale Up by phone, seen by 105 (recovery 35)
+  PARTIAL     picture stale Up by phone, seen by 106 (recovery 35) — picture stale Up by phone: not there by the cutoff
+  PARTIAL     picture stale Up by email, arrived at 34 (recovery 35) — picture stale Up by email: before the recovery
+  PASS        picture stale Up by email, arrived at 35 (recovery 35)
+  PASS        picture stale Up by email, arrived at 39 (recovery 35)
+  PASS        picture stale Up by email, arrived at 105 (recovery 35)
+  PARTIAL     picture stale Up by email, arrived at 106 (recovery 35) — picture stale Up by email: not there by the cutoff
+  PARTIAL     picture stale Up by email, seen by 34 (recovery 35) — picture stale Up by email: before the recovery
+  PASS        picture stale Up by email, seen by 35 (recovery 35)
+  PASS        picture stale Up by email, seen by 39 (recovery 35)
+  PASS        picture stale Up by email, seen by 105 (recovery 35)
+  PARTIAL     picture stale Up by email, seen by 106 (recovery 35) — picture stale Up by email: not there by the cutoff
+  PARTIAL     picture handler Up by phone, arrived at 74 (recovery 75) — picture handler Up by phone: before the recovery
+  PASS        picture handler Up by phone, arrived at 75 (recovery 75)
+  PASS        picture handler Up by phone, arrived at 79 (recovery 75)
+  PASS        picture handler Up by phone, arrived at 105 (recovery 75)
+  PARTIAL     picture handler Up by phone, arrived at 106 (recovery 75) — picture handler Up by phone: not there by the cutoff
+  PARTIAL     picture handler Up by phone, seen by 74 (recovery 75) — picture handler Up by phone: before the recovery
+  PASS        picture handler Up by phone, seen by 75 (recovery 75)
+  PASS        picture handler Up by phone, seen by 79 (recovery 75)
+  PASS        picture handler Up by phone, seen by 105 (recovery 75)
+  PARTIAL     picture handler Up by phone, seen by 106 (recovery 75) — picture handler Up by phone: not there by the cutoff
+  PARTIAL     picture handler Up by email, arrived at 74 (recovery 75) — picture handler Up by email: before the recovery
+  PASS        picture handler Up by email, arrived at 75 (recovery 75)
+  PASS        picture handler Up by email, arrived at 79 (recovery 75)
+  PASS        picture handler Up by email, arrived at 105 (recovery 75)
+  PARTIAL     picture handler Up by email, arrived at 106 (recovery 75) — picture handler Up by email: not there by the cutoff
+  PARTIAL     picture handler Up by email, seen by 74 (recovery 75) — picture handler Up by email: before the recovery
+  PASS        picture handler Up by email, seen by 75 (recovery 75)
+  PASS        picture handler Up by email, seen by 79 (recovery 75)
+  PASS        picture handler Up by email, seen by 105 (recovery 75)
+  PARTIAL     picture handler Up by email, seen by 106 (recovery 75) — picture handler Up by email: not there by the cutoff
+  sweep of 194976 combinations: 0 disagree with the rule
+grade: 85 passed, 0 failed
+== same checks, grade.mjs from the reviewed head db02cdf6
+FAIL  login Up by phone, seen by 49 (recovery 50) { result: 'PASS', why: [] }
+FAIL  login Up by email, seen by 49 (recovery 50) { result: 'PASS', why: [] }
+FAIL  picture stale Up by phone, seen by 34 (recovery 35) { result: 'PASS', why: [] }
+FAIL  picture stale Up by email, seen by 34 (recovery 35) { result: 'PASS', why: [] }
+FAIL  picture handler Up by phone, seen by 74 (recovery 75) { result: 'PASS', why: [] }
+FAIL  picture handler Up by email, seen by 74 (recovery 75) { result: 'PASS', why: [] }
+FAIL  sweep 1212
+  sweep of 194976 combinations: 1212 disagree with the rule
+grade: 78 passed, 7 failed

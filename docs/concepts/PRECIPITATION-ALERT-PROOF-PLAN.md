@@ -1,8 +1,12 @@
 # ME-002 · Alert proof with UptimeRobot — plan
 
-**Rev 2 · 24 December 2026 · branch `precip-unattended-assessment` · for GPT's focused recheck, then Chad's go.** The code is written and tested offline. Nothing is deployed, no monitor is created and no message has been sent.
+**Rev 3 · 24 December 2026 · branch `precip-unattended-assessment` · for GPT's focused recheck.** The code is written and tested offline. Nothing is deployed, no monitor is created and no message has been sent.
 
-**Changed since rev 1 (GPT's REVISE at `50b6c4e5`):**
+> **CHRISTMAS HOLD.** Chad has put the run off until after Christmas and his return. **No start date is set, and nothing resumes by itself.** The start time stays empty (`T0 = null`). A passed review is not a go. When he is back: re-read the branch, main and pins, both accounts, the monitors' contact settings and his phone. Then the run needs his fresh, explicit go.
+
+**Changed since rev 2 (GPT's recheck at `db02cdf6`: R1 PASS, one R2 case left):** an Up message *first seen* before the recovery could still pass. It is now PARTIAL, the same as one that *arrived* before it. The health rules and the test Worker are unchanged.
+
+**Changed in rev 2 (GPT's REVISE at `50b6c4e5`):**
 - **R1:** a renewal left hanging could hide a login about to expire. Its days left are now always checked.
 - **R2:** the result rule could give PASS and FAIL for the same evidence. It is rewritten with one meaning of "recovery", a fixed order and a cutoff, and is written as code so the grade cannot be argued on the day.
 - **Wording:** the last fault is the picture check failing, not a whole Worker outage.
@@ -96,11 +100,12 @@ The first line that fits is the result:
 | Down by email in time, by phone after recovery | PARTIAL |
 | An Up at minute 100 | PASS |
 | An Up after minute 105, or one box with no evidence | PARTIAL |
+| An Up that arrived, or was already seen, before the recovery | PARTIAL |
 | A Down on neither channel | FAIL |
 | **GPT's case:** Down at 40 and Up at 41, when the picture recovered at 35 | **FAIL** |
 | A Down with no evidence on either channel | INCOMPLETE |
 
-The rule is `alert-test/grade.mjs`, with 25 checks. One of them tries 3,456 combinations and finds no pass without a timely Down or with a missing box.
+The rule is `alert-test/grade.mjs`, with 85 checks. One of them compares 194,976 combinations of times and formats with the rule stated a second way, and finds no disagreement.
 
 ## What a pass would not show
 
@@ -119,14 +124,14 @@ $0 expected. The Free plan allows 50 monitors and we use eight. In real use, two
 
 ## Evidence
 
-In `phase1/precip/unattended/`: `rain-health.mjs`, `rain-health.test.mjs` and `alert-test/`. Output in `reviews/evidence/2026-12-24-precip-alert-proof-rev2/`.
+In `phase1/precip/unattended/`: `rain-health.mjs`, `rain-health.test.mjs` and `alert-test/`. Output in `reviews/evidence/2026-12-24-precip-alert-proof-rev2/` (health rules, bundle) and `…-rev3/` (result rule).
 
 - Health rules: **87/0**, including the exact bundle in the local Cloudflare runtime at each stage. With the reviewed head's rules the same suite gives **73/14**. Twelve of twelve deliberate breaks fail.
-- Result rule: **25/0**.
+- Result rule: **85/0**. The reviewed `db02cdf6` rule gives **78/7** on the same checks: GPT's six cases and the sweep.
 - Bundle not armed: 3,041 B, `70f9560c43c9436172ee61e1788da492c8b2a400c9529690cd8a7d5bf8116fc8`.
-- UptimeRobot: GPT's 24 December reading, relayed by Chad and not repeated by Claude; `reviews/2026-11-06-hub-health.md`; `docs/concepts/EARTH-FROM-SPACE-INDEPENDENT-MONITORING-PROPOSAL.md` section 12.
-- GPT's review: `reviews/2026-12-24-precip-alert-proof-plan-review-gpt.md`.
+- UptimeRobot and Cloudflare: GPT's 24 December readings (05:33 and 05:45 SAST; eight monitors all Up, the original two Workers and two buckets, no rain-test resources), relayed by Chad and not repeated by Claude; `reviews/2026-11-06-hub-health.md`; `docs/concepts/EARTH-FROM-SPACE-INDEPENDENT-MONITORING-PROPOSAL.md` section 12.
+- GPT's review and recheck: `reviews/2026-12-24-precip-alert-proof-plan-review-gpt.md`, `reviews/2026-12-24-precip-alert-proof-plan-recheck-gpt.md`.
 
-## Asked of Chad, after GPT's recheck
+## Asked of Chad, after Christmas
 
 One go covering: the temporary public Worker, the two temporary monitors, the six test messages to his own phone and email, and the clean-up. It would not cover a real rain check, the feed, a token, or any change to the existing eight monitors.
