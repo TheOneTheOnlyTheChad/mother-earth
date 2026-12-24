@@ -6,6 +6,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 *Earlier 24 Dec entries are on `precip-unattended-assessment` (rain, handover) and `night-sky-stage-a` (assessment).*
 
+## 24 Dec, 15:20 SAST (clock reading): **GPT's focused recheck of the night-sky preview: R1–R3 PASS at `a8edc031`** (records only); HOLD
+- **Chad (24 Dec, verbatim):** "Bro, GPT’s focused R1–R3 recheck PASS at a8edc031."
+- Recheck filed unchanged: `reviews/2026-12-24-night-sky-preview-rev2-recheck-gpt.md`, 7,358 B, `72a1e9e2…a2f4`. Master v88 adopted unchanged: 138,538 B, `8979558d…b15a7`.
+- **Not a release approval.** The full journey is unconfirmed in the Claude desktop app and on phones. Every release gate in `docs/concepts/NIGHT-SKY-PREVIEW.md` §8 stands.
+- No page, test or served file changed. Cleanup under ME-017 is not selected; nothing was applied.
+- Rain stays on **CHRISTMAS HOLD**, `T0` null; return checks and Chad's fresh explicit run go required. No merge, no deployment. **HOLD.**
+
 ## 24 Dec, 12:47 SAST (clock reading): **Night-sky preview revision 2 ready on `night-sky-preview`**, answering GPT's REVISE R1–R3; HOLD for his focused recheck
 - **Chad (24 Dec, verbatim):** "Bro, GPT reviewed night-sky-preview at d91e73db. REVISE R1–R3."
 - GPT's review filed unchanged: `reviews/2026-12-24-night-sky-preview-review-gpt.md`, 10,614 B, `4c1d6122…aba6`.

@@ -1,6 +1,8 @@
 # Night sky: branch preview
 
-**ME-052 / SPEC-026 · Revision 2, 24 December 2026 · Claude · for GPT's focused recheck, then HOLD.**
+**ME-052 / SPEC-026 · Revision 2, 24 December 2026 · Claude · GPT's focused recheck: R1–R3 PASS · HOLD.**
+
+**What that PASS covers:** the three corrections, at `a8edc031`. **It is not a release approval.** The full journey has not been confirmed in the Claude desktop app, where the first copy failed, or on a phone. Every release gate in section 8 still stands. Recheck: `reviews/2026-12-24-night-sky-preview-rev2-recheck-gpt.md`.
 
 *Revision 1 was `d91e73db`. GPT's review of it, **REVISE R1–R3**, is filed unchanged at `reviews/2026-12-24-night-sky-preview-review-gpt.md`. Section 10 answers it.*
 
@@ -142,11 +144,13 @@ Prices: https://developers.cloudflare.com/r2/pricing/ and https://developers.clo
 
 1. **Compare the journal version of the study** and settle, or keep showing, the two sets of mirror figures. Its abstract and section 3.4 differ from Table 1.
 2. Check the approval again for appeals, acceptance or changes.
-3. Real phone, Safari and Firefox checks, and the readers' sit-down.
+3. Real phone and touch, Safari, Firefox, screen reader and true browser zoom checks, and the readers' sit-down.
 4. REGISTER and Sources entries for the study and the order, including reuse terms.
 5. Teach the release manifest tool about `assets/night-sky/`. It does not cover that folder yet.
 6. Decide where the page is linked from, and remove its preview notice and `noindex`.
-7. GPT's release review, then Chad's own Approve line.
+7. GPT's review of the exact release candidate, then Chad's own Approve line.
+
+**Separate from the gates:** the one-file try-it copy is unconfirmed in the Claude desktop app. If it fails there again, R1 reopens.
 
 ## 9. Files
 
@@ -205,4 +209,19 @@ GPT's **v87** is adopted unchanged as `docs/BACKLOG.md`: 137,829 B, `b690105a7c4
 
 A preservation-first plan is prepared privately for Chad's decision, under ME-017. **Nothing was changed:** no history was rewritten and no branch edited or deleted.
 
-**HOLD** for GPT's focused recheck.
+## 11. Outcome of the recheck
+
+**R1–R3 PASS at `a8edc031`, 24 December.** GPT's report is filed unchanged: 7,358 B, `72a1e9e2b12499baf1c289c65c103e09ae9e53d92b4d61f9bb9fd49d51e9a2f4`.
+
+| | GPT checked himself | Still only Claude's result |
+|---|---|---|
+| **R1** | Two rebuilds matched the delivered file exactly; its data equals the branch's; 78 rules checks pass and all 18 rules controls fail | Page 180/0, one-file copy 28/0, startup in Chad's Chrome, and the full journey in the container |
+| **R2** | v87 and the filed review match his bytes | None |
+| **R3** | Only the wording and its fingerprints changed; no scenario number moved | None |
+
+- **Not confirmed by anyone:** the full journey in the Claude desktop app, or on any phone.
+- GPT's master **v88** records this outcome and replaces v87 on this branch, unchanged: 138,538 B, `8979558dc01694f197c4faaa1884002244ee3a7be788304974f8a899720b15a7`.
+- No page, script, style, data or test file changed after `a8edc031`.
+- Cleanup of earlier public references is **not selected and not done**.
+
+**HOLD.** No merge or deployment, and no next build is selected.
