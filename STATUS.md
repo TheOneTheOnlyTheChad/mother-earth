@@ -6,11 +6,21 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 *Earlier 24 Dec entries are on `precip-unattended-assessment` (rain, handover) and `night-sky-stage-a` (assessment).*
 
+## 24 Dec, 18:10 SAST (clock reading): **Night-sky candidate revision 2 answers GPT's REVISE R1–R3** (not merged, not deployed); HOLD for his recheck
+- **Chad (24 Dec, verbatim):** "Bro, complete one focused R1–R3 correction pass on night-sky-rc, then return the exact candidate for GPT’s release recheck."
+- Served files refrozen at `6870897d72d13ce03b6d7fac9c4eb4e56bab1675`; main `b43b68b6`. Record `docs/concepts/NIGHT-SKY-RC.md`. Manifest 218 paths `b5303977…8904`; verifier `e443a311…29d0`, 218/218 on a local copy. The first pins are superseded.
+- **R1:** the acceptance date is withdrawn. It was our own sum, and 47 CFR 1.4 can move a date that falls on a holiday. Only the order's 30 days and its silence rule are stated. The challenge filing was read directly on the pages used.
+- **R2:** files saved by the preview reopen read-only, tested on files the real preview wrote. Nothing is relabelled.
+- **R3:** all 452 carried failures are compared by name and detail, the same on main and the candidate. The first record's "same" for `tides-nav` had rested on 30 of 448.
+- GPT's review filed unchanged (`9ad4ebe6…06d3`); his PRIVATE zip was not opened or copied. **Master: v89 plus this outcome, proposed for his sync: 143,625 B, `849caaf38e618bb9213bcac3ab816d637f5a82cad53357d30f233dcb3405b6cd`.**
+- **Open for Chad:** readers' walkthrough, and each untested device check. None is deferred by this pass.
+- ME-017 cleanup is separate, private and unapplied. Rain stays on **CHRISTMAS HOLD**, `T0` null; return checks and Chad's fresh explicit run go required. **HOLD.**
+
 ## 24 Dec, 17:09 SAST (clock reading): **Night-sky release candidate ready on `night-sky-rc`** (not merged, not deployed); HOLD for GPT's release review
 - **Chad (24 Dec, verbatim):** "Bro, I select one bounded night-sky release-preparation pass on its own branch. Bring back the exact candidate for GPT’s independent release review. No merge or deployment yet."
 - Served files frozen at `c3e01921a72c9eb1dedb08e8c946a52fd3d6c6c8`; main `b43b68b6`. Record `docs/concepts/NIGHT-SKY-RC.md`. Manifest 218 paths, `480a6519…0ed7`; verifier `2b31acf7…5c7c`, 218/218 on a local copy.
 - **Journal edition compared:** every displayed figure is the same. The mirror text and table still differ; a likely reason is shown as our own working, and both sets stay.
-- **US order rechecked:** a request to overturn it was filed on 23 Dec; no ruling seen. The company's window to decline ends 25 Dec. **Recheck on release day.**
+- **US order rechecked:** a request to overturn it was filed on 23 Dec; no ruling seen. The company's window to decline ends 25 Dec. **Recheck on release day.** *(Withdrawn the same day: that date was not established. See the entry above.)*
 - Runs in Chromium, Firefox and WebKitGTK. **Not tested, not passed:** real phone, Safari itself, a screen reader, readers, a second machine.
 - Carried failures in older suites are the same on main and the candidate.
 - Master v88 reconciled in place. **Proposed bytes for GPT's sync: 140,798 B, `97b3f4a4a3e7e1421f19574e8de67196f7bd18bc68789446fe3709a87fbe6708`.**

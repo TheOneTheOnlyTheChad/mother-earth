@@ -1,0 +1,44 @@
+Run by Claude, 24 Dec 2026, on a clean export of 6870897d (night-sky suites). 'page controls caught 17' is the first run: the problems-ignored control named a reworded line. Repointed and rerun below.
+
+rules | 87 passed, 0 failed
+rules controls caught 18
+page | 180 passed, 0 failed
+NOT CAUGHT problems-ignored
+page controls caught 17
+legacy | 108 passed, 0 failed
+legacy controls caught 9
+single | 30 passed, 0 failed
+single fetch exit 1
+single cut exit 1
+site | 36 passed, 0 failed
+site link exit 1
+site key exit 1
+site anchor exit 1
+site blank exit 1
+access | 31 passed, 0 failed
+  axe-core 4.14.1: up to 46 rules passed on a view; left for a person to judge: color-contrast
+access label exit 1
+access colour exit 1
+MiniBrowser 2.52.6
+32 passed, 0 failed
+firefox 153.9.0
+43 passed, 0 failed
+firefox wide exit 1
+DONE
+
+page control problems-ignored, rerun after repointing: caught (exit 1)
+
+Older site suites:
+main ux-round1.test.cjs exit 1 | 33 passed, 1 failed | failures printed 1
+main kept-ui.test.cjs exit 1 | kept-ui: 18 passed, 3 failed | failures printed 3
+main zz-tides-nav-all.test.cjs exit 1 | tides-nav: 2434 passed, 448 failed | failures printed 448
+rc ux-round1.test.cjs exit 1 | 33 passed, 1 failed | failures printed 1
+rc kept-ui.test.cjs exit 1 | kept-ui: 18 passed, 3 failed | failures printed 3
+rc zz-tides-nav-all.test.cjs exit 1 | tides-nav: 2434 passed, 448 failed | failures printed 448
+rc orbital-ui.test.mjs exit 0 | 38 passed, 0 failed | failures printed 0
+rc orbital-browser.test.cjs exit 0 | 113 passed, 0 failed  · 55 s | failures printed 0
+rc mobile-pass.test.cjs exit 0 | 131 passed, 0 failed | failures printed 0
+rc signals-nav.test.cjs exit 0 | signals-nav: 3886 passed, 0 failed | failures printed 0
+rc brand-ui.test.cjs exit 0 | brand-ui: 2204 passed, 0 failed | failures printed 0
+rc desktop-overflow.test.cjs exit 0 | desktop-overflow: 286 pass, 0 fail | failures printed 0
+R3DONE

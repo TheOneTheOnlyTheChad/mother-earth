@@ -1,0 +1,27 @@
+Old ME-013 scope guard (T1a in phase1/me013-ux-tidy.test.cjs) requires exactly five files changed since fca4195c.
+
+Changed on main b43b68b6 (outside docs, reviews, phase1 and *.md):
+animals.html
+app.js
+index.html
+moon-tiles.css
+moon.html
+signals.html
+sources.html
+sun.html
+
+Changed on the candidate 6870897d:
+animals.html
+app.js
+assets/night-sky/investigation.json
+index.html
+moon-tiles.css
+moon.html
+night-sky.css
+night-sky.html
+night-sky.js
+signals.html
+sources.html
+sun.html
+
+The guard is already false on main. It was not widened, and its browser suite was not run on main.

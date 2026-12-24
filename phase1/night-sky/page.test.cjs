@@ -13,7 +13,7 @@ const BREAKS = {
   'swap-newer': [J, 'V = () => S.opened ? S.opened.v : S.base', 'V = () => S.base'],
   'changes-hidden': [J, 'o.ch.length ? ', 'false ? '],
   'tamper-silent': [J, 'if (b.length) { S.wait = o;', 'if (false) { S.wait = o;'],
-  'problems-ignored': [J, 'const p = problems(v || {}); if (p.length)', 'const p = problems(v || {}); if (false)'],
+  'problems-ignored': [J, 'const p = problems(v || {}, [FORMAT, OLD]); if (p.length)', 'const p = problems(v || {}, [FORMAT, OLD]); if (false)'],
   'draw-anyway': [J, "const p = problems(v); if (p.length) throw", "const p = problems(v); if (false) throw"],
   'chart-unchecked': [J, 'bad().includes(e.file) || ', ''],
   'draft-lost': [J, 'localStorage.setItem(DRAFT', 'void (DRAFT'],

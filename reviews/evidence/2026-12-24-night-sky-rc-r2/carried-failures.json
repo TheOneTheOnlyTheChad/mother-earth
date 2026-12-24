@@ -1,0 +1,2325 @@
+{
+ "ux-round1": {
+  "main_failed": 1,
+  "candidate_failed": 1,
+  "only_on_main": [],
+  "only_on_candidate": [],
+  "same_name_different_detail": [],
+  "groups": [
+   {
+    "assertion": "core layers still on by default",
+    "got": "[[\"card-usgs\",\"tgl-usgs\",\"Earthquakes — show on the globe\",\"false\"],[\"card-firms\",\"tgl-firms\",\"Fire detections — show on the globe\",\"false\"],[\"card-ships\",\"tgl-ships\",\"Ships — show on the globe\",\"false\"],[\"card-forest\",\"tgl-forest\",\"Forest disturbance — show on the globe\",\"false\"]]",
+    "times": 1
+   }
+  ],
+  "failures": [
+   {
+    "assertion": "core layers still on by default",
+    "main_got": "[[\"card-usgs\",\"tgl-usgs\",\"Earthquakes — show on the globe\",\"false\"],[\"card-firms\",\"tgl-firms\",\"Fire detections — show on the globe\",\"false\"],[\"card-ships\",\"tgl-ships\",\"Ships — show on the globe\",\"false\"],[\"card-forest\",\"tgl-forest\",\"Forest disturbance — show on the globe\",\"false\"]]",
+    "candidate_got": "[[\"card-usgs\",\"tgl-usgs\",\"Earthquakes — show on the globe\",\"false\"],[\"card-firms\",\"tgl-firms\",\"Fire detections — show on the globe\",\"false\"],[\"card-ships\",\"tgl-ships\",\"Ships — show on the globe\",\"false\"],[\"card-forest\",\"tgl-forest\",\"Forest disturbance — show on the globe\",\"false\"]]"
+   }
+  ]
+ },
+ "kept-ui": {
+  "main_failed": 3,
+  "candidate_failed": 3,
+  "only_on_main": [],
+  "only_on_candidate": [],
+  "same_name_different_detail": [],
+  "groups": [
+   {
+    "assertion": "World View on: \"collecting; retained since 2026-11-06\"",
+    "got": "got: null",
+    "times": 1
+   },
+   {
+    "assertion": "World View on → off: retained range kept, \"collection is off now — retained history is not deleted\"",
+    "got": "got: null",
+    "times": 1
+   },
+   {
+    "assertion": "World View → unreadable: \"could not be read just now\", never \"no history\"",
+    "got": "got: null",
+    "times": 1
+   }
+  ],
+  "failures": [
+   {
+    "assertion": "World View on: \"collecting; retained since 2026-11-06\"",
+    "main_got": "got: null",
+    "candidate_got": "got: null"
+   },
+   {
+    "assertion": "World View on → off: retained range kept, \"collection is off now — retained history is not deleted\"",
+    "main_got": "got: null",
+    "candidate_got": "got: null"
+   },
+   {
+    "assertion": "World View → unreadable: \"could not be read just now\", never \"no history\"",
+    "main_got": "got: null",
+    "candidate_got": "got: null"
+   }
+  ]
+ },
+ "tides-nav": {
+  "main_failed": 448,
+  "candidate_failed": 448,
+  "only_on_main": [],
+  "only_on_candidate": [],
+  "same_name_different_detail": [],
+  "groups": [
+   {
+    "assertion": "six tabs in order, Tides fifth",
+    "got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "times": 224
+   },
+   {
+    "assertion": "Menu lists seven items, Tides fifth",
+    "got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "times": 224
+   }
+  ],
+  "failures": [
+   {
+    "assertion": "real index.html 320: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real index.html 320: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real index.html 360: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real index.html 360: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real index.html 375: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real index.html 375: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real index.html 390: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real index.html 390: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real index.html 420: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real index.html 420: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real index.html 480: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real index.html 480: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real index.html 600: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real index.html 600: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real index.html 720: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real index.html 720: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real index.html 721: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real index.html 721: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real index.html 760: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real index.html 760: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real index.html 761: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real index.html 761: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real index.html 800: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real index.html 800: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real index.html 900: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real index.html 900: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real index.html 901: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real index.html 901: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real index.html 1024: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real index.html 1024: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real index.html 1101: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real index.html 1101: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real index.html 1139: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real index.html 1139: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real index.html 1140: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real index.html 1140: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real index.html 1199: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real index.html 1199: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real index.html 1200: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real index.html 1200: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real index.html 1279: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real index.html 1279: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real index.html 1280: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real index.html 1280: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real index.html 1365: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real index.html 1365: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real index.html 1366: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real index.html 1366: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real index.html 1440: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real index.html 1440: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real index.html 1920: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real index.html 1920: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real tides.html 320: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real tides.html 320: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real tides.html 360: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real tides.html 360: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real tides.html 375: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real tides.html 375: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real tides.html 390: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real tides.html 390: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real tides.html 420: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real tides.html 420: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real tides.html 480: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real tides.html 480: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real tides.html 600: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real tides.html 600: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real tides.html 720: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real tides.html 720: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real tides.html 721: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real tides.html 721: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real tides.html 760: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real tides.html 760: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real tides.html 761: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real tides.html 761: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real tides.html 800: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real tides.html 800: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real tides.html 900: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real tides.html 900: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real tides.html 901: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real tides.html 901: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real tides.html 1024: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real tides.html 1024: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real tides.html 1101: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real tides.html 1101: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real tides.html 1139: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real tides.html 1139: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real tides.html 1140: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real tides.html 1140: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real tides.html 1199: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real tides.html 1199: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real tides.html 1200: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real tides.html 1200: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real tides.html 1279: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real tides.html 1279: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real tides.html 1280: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real tides.html 1280: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real tides.html 1365: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real tides.html 1365: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real tides.html 1366: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real tides.html 1366: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real tides.html 1440: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real tides.html 1440: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real tides.html 1920: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real tides.html 1920: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real timeline.html 320: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real timeline.html 320: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real timeline.html 360: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real timeline.html 360: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real timeline.html 390: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real timeline.html 390: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real timeline.html 480: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real timeline.html 480: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real timeline.html 720: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real timeline.html 720: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real timeline.html 721: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real timeline.html 721: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real timeline.html 760: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real timeline.html 760: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real timeline.html 900: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real timeline.html 900: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real timeline.html 1024: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real timeline.html 1024: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real timeline.html 1199: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real timeline.html 1199: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real timeline.html 1280: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real timeline.html 1280: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real timeline.html 1366: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real timeline.html 1366: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real moon.html 320: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real moon.html 320: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real moon.html 360: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real moon.html 360: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real moon.html 390: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real moon.html 390: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real moon.html 480: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real moon.html 480: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real moon.html 720: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real moon.html 720: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real moon.html 721: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real moon.html 721: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real moon.html 760: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real moon.html 760: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real moon.html 900: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real moon.html 900: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real moon.html 1024: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real moon.html 1024: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real moon.html 1199: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real moon.html 1199: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real moon.html 1280: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real moon.html 1280: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real moon.html 1366: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real moon.html 1366: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real sun.html 320: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real sun.html 320: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real sun.html 360: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real sun.html 360: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real sun.html 390: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real sun.html 390: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real sun.html 480: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real sun.html 480: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real sun.html 720: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real sun.html 720: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real sun.html 721: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real sun.html 721: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real sun.html 760: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real sun.html 760: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real sun.html 900: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real sun.html 900: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real sun.html 1024: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real sun.html 1024: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real sun.html 1199: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real sun.html 1199: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real sun.html 1280: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real sun.html 1280: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real sun.html 1366: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real sun.html 1366: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real animals.html 320: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real animals.html 320: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real animals.html 360: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real animals.html 360: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real animals.html 390: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real animals.html 390: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real animals.html 480: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real animals.html 480: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real animals.html 720: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real animals.html 720: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real animals.html 721: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real animals.html 721: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real animals.html 760: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real animals.html 760: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real animals.html 900: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real animals.html 900: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real animals.html 1024: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real animals.html 1024: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real animals.html 1199: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real animals.html 1199: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real animals.html 1280: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real animals.html 1280: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real animals.html 1366: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real animals.html 1366: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real sources.html 320: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real sources.html 320: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real sources.html 360: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real sources.html 360: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real sources.html 390: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real sources.html 390: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real sources.html 480: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real sources.html 480: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real sources.html 720: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real sources.html 720: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real sources.html 721: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real sources.html 721: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real sources.html 760: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real sources.html 760: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real sources.html 900: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real sources.html 900: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real sources.html 1024: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real sources.html 1024: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real sources.html 1199: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real sources.html 1199: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real sources.html 1280: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real sources.html 1280: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "real sources.html 1366: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "real sources.html 1366: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback index.html 320: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback index.html 320: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback index.html 360: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback index.html 360: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback index.html 375: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback index.html 375: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback index.html 390: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback index.html 390: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback index.html 420: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback index.html 420: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback index.html 480: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback index.html 480: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback index.html 600: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback index.html 600: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback index.html 720: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback index.html 720: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback index.html 721: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback index.html 721: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback index.html 760: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback index.html 760: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback index.html 761: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback index.html 761: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback index.html 800: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback index.html 800: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback index.html 900: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback index.html 900: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback index.html 901: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback index.html 901: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback index.html 1024: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback index.html 1024: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback index.html 1101: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback index.html 1101: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback index.html 1139: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback index.html 1139: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback index.html 1140: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback index.html 1140: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback index.html 1199: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback index.html 1199: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback index.html 1200: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback index.html 1200: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback index.html 1279: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback index.html 1279: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback index.html 1280: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback index.html 1280: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback index.html 1365: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback index.html 1365: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback index.html 1366: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback index.html 1366: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback index.html 1440: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback index.html 1440: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback index.html 1920: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback index.html 1920: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback tides.html 320: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback tides.html 320: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback tides.html 360: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback tides.html 360: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback tides.html 375: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback tides.html 375: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback tides.html 390: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback tides.html 390: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback tides.html 420: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback tides.html 420: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback tides.html 480: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback tides.html 480: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback tides.html 600: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback tides.html 600: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback tides.html 720: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback tides.html 720: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback tides.html 721: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback tides.html 721: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback tides.html 760: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback tides.html 760: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback tides.html 761: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback tides.html 761: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback tides.html 800: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback tides.html 800: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback tides.html 900: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback tides.html 900: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback tides.html 901: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback tides.html 901: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback tides.html 1024: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback tides.html 1024: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback tides.html 1101: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback tides.html 1101: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback tides.html 1139: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback tides.html 1139: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback tides.html 1140: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback tides.html 1140: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback tides.html 1199: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback tides.html 1199: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback tides.html 1200: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback tides.html 1200: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback tides.html 1279: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback tides.html 1279: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback tides.html 1280: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback tides.html 1280: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback tides.html 1365: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback tides.html 1365: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback tides.html 1366: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback tides.html 1366: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback tides.html 1440: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback tides.html 1440: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback tides.html 1920: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback tides.html 1920: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback timeline.html 320: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback timeline.html 320: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback timeline.html 360: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback timeline.html 360: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback timeline.html 390: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback timeline.html 390: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback timeline.html 480: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback timeline.html 480: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback timeline.html 720: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback timeline.html 720: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback timeline.html 721: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback timeline.html 721: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback timeline.html 760: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback timeline.html 760: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback timeline.html 900: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback timeline.html 900: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback timeline.html 1024: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback timeline.html 1024: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback timeline.html 1199: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback timeline.html 1199: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback timeline.html 1280: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback timeline.html 1280: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback timeline.html 1366: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback timeline.html 1366: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback moon.html 320: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback moon.html 320: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback moon.html 360: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback moon.html 360: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback moon.html 390: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback moon.html 390: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback moon.html 480: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback moon.html 480: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback moon.html 720: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback moon.html 720: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback moon.html 721: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback moon.html 721: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback moon.html 760: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback moon.html 760: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback moon.html 900: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback moon.html 900: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback moon.html 1024: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback moon.html 1024: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback moon.html 1199: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback moon.html 1199: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback moon.html 1280: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback moon.html 1280: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback moon.html 1366: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback moon.html 1366: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback sun.html 320: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback sun.html 320: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback sun.html 360: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback sun.html 360: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback sun.html 390: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback sun.html 390: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback sun.html 480: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback sun.html 480: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback sun.html 720: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback sun.html 720: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback sun.html 721: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback sun.html 721: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback sun.html 760: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback sun.html 760: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback sun.html 900: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback sun.html 900: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback sun.html 1024: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback sun.html 1024: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback sun.html 1199: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback sun.html 1199: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback sun.html 1280: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback sun.html 1280: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback sun.html 1366: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback sun.html 1366: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback animals.html 320: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback animals.html 320: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback animals.html 360: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback animals.html 360: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback animals.html 390: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback animals.html 390: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback animals.html 480: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback animals.html 480: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback animals.html 720: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback animals.html 720: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback animals.html 721: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback animals.html 721: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback animals.html 760: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback animals.html 760: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback animals.html 900: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback animals.html 900: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback animals.html 1024: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback animals.html 1024: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback animals.html 1199: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback animals.html 1199: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback animals.html 1280: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback animals.html 1280: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback animals.html 1366: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback animals.html 1366: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback sources.html 320: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback sources.html 320: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback sources.html 360: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback sources.html 360: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback sources.html 390: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback sources.html 390: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback sources.html 480: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback sources.html 480: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback sources.html 720: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback sources.html 720: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback sources.html 721: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback sources.html 721: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback sources.html 760: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback sources.html 760: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback sources.html 900: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback sources.html 900: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback sources.html 1024: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback sources.html 1024: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback sources.html 1199: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback sources.html 1199: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback sources.html 1280: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback sources.html 1280: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   },
+   {
+    "assertion": "fallback sources.html 1366: six tabs in order, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html\""
+   },
+   {
+    "assertion": "fallback sources.html 1366: Menu lists seven items, Tides fifth",
+    "main_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\"",
+    "candidate_got": "\"index.html,timeline.html,moon.html,sun.html,tides.html,animals.html,signals.html,sources.html\""
+   }
+  ]
+ }
+}

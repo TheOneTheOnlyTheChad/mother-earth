@@ -1,0 +1,13 @@
+main ux-round1.test.cjs exit 1 | 33 passed, 1 failed | failures printed 1
+main kept-ui.test.cjs exit 1 | kept-ui: 18 passed, 3 failed | failures printed 3
+main zz-tides-nav-all.test.cjs exit 1 | tides-nav: 2434 passed, 448 failed | failures printed 448
+rc ux-round1.test.cjs exit 1 | 33 passed, 1 failed | failures printed 1
+rc kept-ui.test.cjs exit 1 | kept-ui: 18 passed, 3 failed | failures printed 3
+rc zz-tides-nav-all.test.cjs exit 1 | tides-nav: 2434 passed, 448 failed | failures printed 448
+rc orbital-ui.test.mjs exit 0 | 38 passed, 0 failed | failures printed 0
+rc orbital-browser.test.cjs exit 0 | 113 passed, 0 failed  · 55 s | failures printed 0
+rc mobile-pass.test.cjs exit 0 | 131 passed, 0 failed | failures printed 0
+rc signals-nav.test.cjs exit 0 | signals-nav: 3886 passed, 0 failed | failures printed 0
+rc brand-ui.test.cjs exit 0 | brand-ui: 2204 passed, 0 failed | failures printed 0
+rc desktop-overflow.test.cjs exit 0 | desktop-overflow: 286 pass, 0 fail | failures printed 0
+R3DONE
