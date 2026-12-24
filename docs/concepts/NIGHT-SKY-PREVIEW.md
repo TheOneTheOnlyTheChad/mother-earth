@@ -8,6 +8,8 @@
 
 Chad selected this preview after Stage A passed review. It is on branch `night-sky-preview`, from main `b43b68b6e263af92e5fab780c62064044bb652f4`. **Nothing is merged, deployed or linked from any live page.** No provider was contacted, nothing was bought and no account was made.
 
+> **Followed by a release candidate, 24 December:** `docs/concepts/NIGHT-SKY-RC.md`, on `night-sky-rc`. This record is kept as the preview's history; where the two differ, the candidate's record governs.
+
 ## 1. In short
 
 - **It works as one page and one file.** Look, Understand and Check; eight evidence cards; seven typed links; the dated count chart; notes; save, share, open and frozen reopening.

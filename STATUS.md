@@ -6,6 +6,16 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 *Earlier 24 Dec entries are on `precip-unattended-assessment` (rain, handover) and `night-sky-stage-a` (assessment).*
 
+## 24 Dec, 17:09 SAST (clock reading): **Night-sky release candidate ready on `night-sky-rc`** (not merged, not deployed); HOLD for GPT's release review
+- **Chad (24 Dec, verbatim):** "Bro, I select one bounded night-sky release-preparation pass on its own branch. Bring back the exact candidate for GPT’s independent release review. No merge or deployment yet."
+- Served files frozen at `c3e01921a72c9eb1dedb08e8c946a52fd3d6c6c8`; main `b43b68b6`. Record `docs/concepts/NIGHT-SKY-RC.md`. Manifest 218 paths, `480a6519…0ed7`; verifier `2b31acf7…5c7c`, 218/218 on a local copy.
+- **Journal edition compared:** every displayed figure is the same. The mirror text and table still differ; a likely reason is shown as our own working, and both sets stay.
+- **US order rechecked:** a request to overturn it was filed on 23 Dec; no ruling seen. The company's window to decline ends 25 Dec. **Recheck on release day.**
+- Runs in Chromium, Firefox and WebKitGTK. **Not tested, not passed:** real phone, Safari itself, a screen reader, readers, a second machine.
+- Carried failures in older suites are the same on main and the candidate.
+- Master v88 reconciled in place. **Proposed bytes for GPT's sync: 140,798 B, `97b3f4a4a3e7e1421f19574e8de67196f7bd18bc68789446fe3709a87fbe6708`.**
+- ME-017 cleanup is separate, private and unapplied. Rain stays on **CHRISTMAS HOLD**, `T0` null; return checks and Chad's fresh explicit run go required. **HOLD.**
+
 ## 24 Dec, 15:20 SAST (clock reading): **GPT's focused recheck of the night-sky preview: R1–R3 PASS at `a8edc031`** (records only); HOLD
 - **Chad (24 Dec, verbatim):** "Bro, GPT’s focused R1–R3 recheck PASS at a8edc031."
 - Recheck filed unchanged: `reviews/2026-12-24-night-sky-preview-rev2-recheck-gpt.md`, 7,358 B, `72a1e9e2…a2f4`. Master v88 adopted unchanged: 138,538 B, `8979558d…b15a7`.
