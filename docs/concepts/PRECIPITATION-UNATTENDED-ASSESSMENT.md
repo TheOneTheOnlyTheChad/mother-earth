@@ -67,7 +67,7 @@ A lost token still counts towards NASA's limit of two. Chad would have to revoke
 
 **These two tokens must be used for nothing else**, because renewing a shared token would cut off whatever else used it. They also take up both of Chad's token slots.
 
-**Warning Chad.** A failed renewal normally leaves about a month on the other token, and at least 7 days unless only one was left. The store reports its health without revealing tokens. **We have no reliable alarm to carry that warning yet:** our Cloudflare email test on 23 November missed one of two failures. Choosing and proving one is part of the operational gate. Entering tokens by hand stays as the fallback.
+**Warning Chad.** A failed renewal normally leaves about a month on the other token, and at least 7 days unless only one was left. The store reports its health without revealing tokens. **Corrected 24 December:** this said we had no reliable alarm. The test that missed one of two failures on 23 November was Cloudflare's email alarm. UptimeRobot, which already watches the hub, reached Chad's phone in both directions on 6 November. It has no rain check yet; `PRECIPITATION-ALERT-PROOF-PLAN.md` proposes proving one, as part of the operational gate. Entering tokens by hand stays as the fallback.
 
 **Not known until tried live:** whether renewal works with two tokens held, whether it leaves the other token alone, and the new token's real expiry. NASA's page does not say.
 

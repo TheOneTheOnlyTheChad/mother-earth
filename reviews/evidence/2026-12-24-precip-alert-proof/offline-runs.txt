@@ -1,0 +1,13 @@
+== rain-health, miniflare 4.20260730.0, workerd 1.20261217.1, esbuild 0.28.2, Node v22.24.0
+rain-health: 67 passed, 0 failed
+rain-health [BREAK=stale-ok]: 56 passed, 4 failed
+rain-health [BREAK=silent-job]: 59 passed, 1 failed
+rain-health [BREAK=quiet-failure]: 58 passed, 2 failed
+rain-health [BREAK=login-days]: 59 passed, 1 failed
+rain-health [BREAK=one-bad-login-ok]: 53 passed, 7 failed
+rain-health [BREAK=cached]: 58 passed, 2 failed
+rain-health [BREAK=head-405]: 41 passed, 19 failed
+rain-health [BREAK=always-ok]: 54 passed, 6 failed
+rain-health [BREAK=never-recovers]: 58 passed, 2 failed
+rain-health [BREAK=no-crash]: 58 passed, 2 failed
+rain-health [BREAK=unarmed-faults]: 59 passed, 1 failed

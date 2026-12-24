@@ -1,0 +1,14 @@
+// ME-002 alert proof. REFERENCE CONFIGURATION for review: nothing is deployed from this file without Chad's explicit go; each value is read back after the upload.
+{
+  "name": "mother-earth-alerttest",
+  "main": "alert-test.mjs",
+  "compatibility_date": "2026-10-30",
+  "compatibility_flags": [],
+  // The watcher must be able to reach it, so the address is on for the life of the test. It holds nothing private and answers two paths only.
+  "workers_dev": true,
+  "preview_urls": false,
+  "routes": [],
+  // No bindings, no secrets, no triggers.
+  "limits": { "cpu_ms": 1000, "subrequests": 1 },
+  "observability": { "enabled": true, "head_sampling_rate": 1, "logs": { "enabled": true, "invocation_logs": true, "head_sampling_rate": 1 } }
+}

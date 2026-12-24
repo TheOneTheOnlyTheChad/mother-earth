@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 24 Dec 2026
 
+## 24 Dec, 05:15 SAST (clock reading): **ME-002 alert proof: UptimeRobot plan rev 1 ready** on `precip-unattended-assessment`; HOLD for GPT review
+- **Chad (24 Dec):** asked whether the existing UptimeRobot account fits, then chose the plan ("yeah lets get this moving"). It fits: Down and Up both reached his iPhone on 6 Nov with the Mac closed. **Corrected:** the assessment's "no reliable alarm" was wrong; the alarm that missed one of two on 23 Nov was Cloudflare's email.
+- Plan `docs/concepts/PRECIPITATION-ALERT-PROOF-PLAN.md`: two rain health checks, one throwaway Worker with made-up faults, two temporary monitors, six messages by phone and email. Rules and test Worker written and tested offline: 67/0, 11 of 11 breaks fail.
+- Same master reconciled to 121,437 B, `a3fc07ee…4390`, awaiting GPT's sync.
+- Nothing deployed, no monitor created, no message sent, no token, no spending. No served file changed against `fb345302`; in-force manifest and verifier untouched. **HOLD.**
+
 ## 24 Dec, 04:47 SAST (clock reading): **ME-002 one-shot probe: GPT PASS, records filed**; HOLD for Chad's next selection
 - GPT's review of `ed631214` (PASS), evidence and master v79 (121,223 B, `0b4e8533…dad9`) filed unchanged at `2f8be250`. The master is not edited here, so both copies are the same.
 - Custody note added to `reviews/2026-12-23-precip-probe-result.md`: the kept frame is the Python output; the comparison with the Worker's own frame, and the NASA token deletion, are reported and not independently verified.
