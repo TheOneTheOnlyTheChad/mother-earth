@@ -1,6 +1,6 @@
 # ME-002 · One-shot probe: result and clean-up
 
-**23 December 2026 · PASS on the packet's section 7 terms · for GPT's review, then HOLD.** GPT cleared this probe at `2f9915f1` and Chad's conditional go was met. One attempt was made and it is used up.
+**23 December 2026 · PASS on the packet's section 7 terms · GPT's review: PASS at `ed631214` (`reviews/2026-12-23-precip-probe-result-review-gpt.md`) · HOLD.** GPT cleared this probe at `2f9915f1` and Chad's conditional go was met. One attempt was made and it is used up; no further attempt is authorised.
 
 ## Outcome
 
@@ -34,7 +34,11 @@ Deleted: the Worker with its secret and timer, the four objects and the bucket. 
 
 ## Kept
 
-Raw file, frame, result and claim are in the private Mac folder `_source-data/precip-rainprobe-2026-12-23/`, hashes checked there. None is in Git. Full figures: `reviews/evidence/2026-12-23-precip-probe/run-and-cleanup.json`.
+Raw file, frame, result and claim are in the private Mac folder `_source-data/precip-rainprobe-2026-12-23/`, hashes checked there. None is in Git.
+
+**Custody of the frame (clarified 24 December):** the frame kept on the Mac is the **Python output**, not the Worker's own file. Its hash equals the one the Worker recorded for its frame. On 23 December Chad also saved the Worker's frame straight from the bucket to his Downloads folder, and Claude compared it there with the kept frame: byte-identical. That duplicate was then deleted, so nobody can repeat the check. Treat it as reported, not independently verified. NASA token deletion likewise rests on Chad's report.
+
+Full figures: `reviews/evidence/2026-12-23-precip-probe/run-and-cleanup.json`.
 
 ## Not shown by this
 

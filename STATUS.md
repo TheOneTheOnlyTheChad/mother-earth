@@ -2,6 +2,14 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 24 Dec 2026
+
+## 24 Dec, 04:47 SAST (clock reading): **ME-002 one-shot probe: GPT PASS, records filed**; HOLD for Chad's next selection
+- GPT's review of `ed631214` (PASS), evidence and master v79 (121,223 B, `0b4e8533…dad9`) filed unchanged at `2f8be250`. The master is not edited here, so both copies are the same.
+- Custody note added to `reviews/2026-12-23-precip-probe-result.md`: the kept frame is the Python output; the comparison with the Worker's own frame, and the NASA token deletion, are reported and not independently verified.
+- The one-shot authority is used up. GPT recommends a bounded reliable-alert proof next (synthetic failure and recovery). **A recommendation only; Chad has not selected it.**
+- No collector, message, deployment, merge or release. No served file changed against `fb345302`; in-force manifest and verifier untouched. **HOLD.**
+
 # 23 Dec 2026
 
 ## 23 Dec, 18:59 SAST (clock reading): **ME-002 one-shot probe PASSED and cleaned up** (temporary Worker, now deleted); HOLD for GPT review
