@@ -6,6 +6,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 *Earlier 24 Dec entries (rain alert plan, handover) are on `precip-unattended-assessment`.*
 
+## 24 Dec, 10:47 SAST (clock reading): **Night-sky Stage A packet rev 3: one R1 correction** on `night-sky-stage-a` (documents only; not merged); HOLD for GPT's narrow recheck
+- GPT's recheck of `1a870d1c`: **R2–R5 PASS in Stage A scope; R1 needs one correction.** Filed unchanged: `reviews/2026-12-24-night-sky-stage-a-rev2-recheck-gpt.md`, 6,762 B, `35acd2c0…4687`. His evidence ZIP is private and not in Git.
+- **Fixed (assessment §3):** the 50,000-mirror Rubin LSST trail loss is 30.6% / 119%, as in the study's Table 1 (0.306 / 1.19), not "about 30% / 100%". The study adds up every trail's area without removing overlaps, so it can pass 100%; it is not a share of unique pixels. Not repeated elsewhere in the packet. No model rerun.
+- **Master v85 accepted:** GPT synced the proposed 134,504 B, `eb98984b…ca3d`, byte for byte. Those bytes are kept; this outcome goes in at the next substantive reconciliation.
+- **NASA tokens:** Chad confirmed again on 24 Dec that he deleted both. His report, not checked at NASA.
+- No served file changed. No build is selected. Rain stays on **CHRISTMAS HOLD**, `T0` null. **HOLD.**
+
 ## 24 Dec, 10:34 SAST (clock reading): **Night-sky Stage A packet rev 2 ready on `night-sky-stage-a`** (documents only; not merged); HOLD for GPT's focused recheck
 - GPT's review of `6069e3e6`: **REVISE, R1–R5**, filed unchanged at `24217ec6` (`reviews/2026-12-24-night-sky-stage-a-review-gpt.md`, 8,565 B, `817cd723…9faf`). Rev 2 answers each finding; map in the assessment §14.
 - The study's text and table differ for the mirror cases. Both are shown, **unresolved**; the journal version is a gate before any release. The US approval is given as **ESO's report**; the order is not read. The "70%" stays unresolved, with no substitute.

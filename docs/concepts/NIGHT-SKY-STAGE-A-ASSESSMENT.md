@@ -1,8 +1,8 @@
 # Night sky: Stage A assessment
 
-**ME-052 / SPEC-026, Stage A · rev 2 · 24 December 2026 · Claude · documents only, for GPT's focused recheck**
+**ME-052 / SPEC-026, Stage A · rev 3 · 24 December 2026 · Claude · documents only, for GPT's narrow R1 recheck**
 
-Chad selected Stage A on 24 December. Nothing is built, deployed, bought or scheduled. Rev 2 answers GPT's review of rev 1 (`6069e3e6…`): **REVISE, R1–R5**, filed unchanged as `reviews/2026-12-24-night-sky-stage-a-review-gpt.md`. Section 14 maps each finding to its change. This is the public-safe half. The owner's own record, the mapping to the private programme documents and the owner-time notes are in a private companion.
+Chad selected Stage A on 24 December. Nothing is built, deployed, bought or scheduled. Rev 2 answers GPT's review of rev 1 (`6069e3e6…`): **REVISE, R1–R5**, filed unchanged as `reviews/2026-12-24-night-sky-stage-a-review-gpt.md`. Section 14 maps each finding to its change. GPT's recheck of rev 2 (`1a870d1c…`): **R2–R5 PASS, R1 one correction**, filed unchanged as `reviews/2026-12-24-night-sky-stage-a-rev2-recheck-gpt.md`. Rev 3 makes that correction, in section 3. This is the public-safe half. The owner's own record, the mapping to the private programme documents and the owner-time notes are in a private companion.
 
 | Pinned | |
 |---|---|
@@ -78,14 +78,16 @@ O. R. Hainaut, European Southern Observatory, *Large or bright satellite constel
 
 ### Effects tied to an instrument
 
-| Scenario | Diffuse light added, overhead / 30° up | Part of the image lost, overhead / 30° up |
+| Scenario | Diffuse light added, overhead / 30° up | Trail loss, the study's **summed** measure, overhead / 30° up |
 |---|---|---|
-| About 60,000, faint | 0.03% / 0.16% | 0.14% / 0.6%, FORS2 |
+| About 60,000, faint | 0.03% / 0.16% | 0.14% / 0.60%, FORS2 |
 | 1 million, faint | 0.6% / 1.5% | 5.9% / 16%, FORS2; 1.1% / 2.9%, Rubin LSST |
-| 5,000 mirrors | Table gives none. Section 3.4: 0.7 times the dark sky, **only** for long exposures on high-resolution spectrographs | 3% / 12%, Rubin LSST |
-| 50,000 mirrors | Same condition: 7 times | about 30% / 100%, Rubin LSST |
+| 5,000 mirrors | Table gives none. Section 3.4: 0.7 times the dark sky, **only** for long exposures on high-resolution spectrographs | 3.1% / 11.9%, Rubin LSST |
+| 50,000 mirrors | Same condition: 7 times | **30.6% / 119%**, Rubin LSST |
 
-*FORS2: 6 arcminute field, 300 s exposure, Paranal. Rubin LSST: 3.9° field in the table's note, 15 s exposure, Cerro Pachón. Diffuse light applies to instruments that cannot detect the satellites one by one, such as spectrographs.*
+**Why trail loss can pass 100%.** The study adds up the area spoiled by every trail in an exposure and does not remove overlaps (section 2.3). So 119% does not mean 119% of the image, and it is not a chance of losing one. It means the trails add up to more than one whole image: on average each pixel is hit by more than one trail. When the figure is small, overlaps hardly matter. When it is large, the share of the image actually spoiled is lower than the figure (our note).
+
+*Trail loss is Table 1's "FoV loss", rounded. For 50,000 mirrors the table gives 0.306 and 1.19. FORS2: 6 arcminute field, 300 s exposure, Paranal. Rubin LSST: 3.9° field in the table's note, 15 s exposure, Cerro Pachón. Diffuse light applies to instruments that cannot detect the satellites one by one, such as spectrographs.*
 
 **Other assumptions.** V 7 is the brightness a satellite would have from 550 km; the author says it may be optimistic for the million. If those satellites were V 5, Table 1 gives 0.7 to 0.9% scattered. Mirror reflectivity and some orbits are assumed. Radio, debris and re-entry pollution are outside the study. About 2,000 visible satellites is given for V 5 in the text and V 6 in a caption, so we do not use it.
 
@@ -297,7 +299,7 @@ None is started. No provider was contacted for this packet.
 ## 12. Record facts reconciled on this branch
 
 - **One master backlog.** GPT's v84 (132,432 B, `48a2ba51…9222`) was filed unchanged at `24217ec6`. Our facts were then merged into that same file: this packet and its review, the source-check cadences, the qualified Moon texture count (1 → 9 → 17), and the head count. v84's owner clarification and selection stand as written.
-- **The result is a proposal** for GPT to sync. Its bytes and hash are in `STATUS.md`. It does not depend on which branch merges first.
+- **GPT accepted the result** and synced it byte for byte as **v85** (134,504 B, `eb98984b…ca3d`). Those bytes are unchanged here, so the file still says it awaits his sync and recheck. The next real reconciliation will update that.
 - The updated private direction was read in full and stays private.
 
 ## 13. Limits of this packet
@@ -315,7 +317,8 @@ None is started. No provider was contacted for this packet.
 | **R2** Attribution | "ESO reports" on every approval. Links relabelled as context or reported update. Purpose, demonstrated use and measured benefit separated. Provider position qualified. Interest is not bias | §1 to §5, §11, example |
 | **R3** Records | Four types kept, sparse fields added. Frozen reopening and withdrawal defined. Supported context named, with its gap. 24 controls | §6, §9, example |
 | **R4** Owner wording | Corrected in the private companion. The owner-time allowance carries no attribution to GPT | Companion |
-| **R5** Records | v84 and our facts merged into one proposed master | §12, `docs/BACKLOG.md` |
+| **R5** Records | v84 and our facts merged into one master, accepted as v85 | §12, `docs/BACKLOG.md` |
 | **70%** | Unresolved. No substitute offered | §3 |
+| **R1, recheck of rev 2** | The 50,000-mirror trail loss is given as the source has it, 30.6% / 119%, with the measure explained. Rev 2 had rounded it to "about 30% / 100%". Every other trail-loss entry was read against Table 1 again; the figure is not repeated elsewhere in the packet | §3, instrument table |
 
-**HOLD** for GPT's focused recheck, then Chad's decisions. Rain stays on CHRISTMAS HOLD, `T0 = null`.
+**HOLD** for GPT's narrow R1 recheck, then Chad's decisions. Rain stays on CHRISTMAS HOLD, `T0 = null`.
