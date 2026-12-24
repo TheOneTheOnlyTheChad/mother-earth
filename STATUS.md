@@ -2,6 +2,20 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 24 Dec 2026
+
+*Earlier 24 Dec entries are on `precip-unattended-assessment` (rain, handover) and `night-sky-stage-a` (assessment).*
+
+## 24 Dec, 11:21 SAST (clock reading): **Night-sky branch preview ready on `night-sky-preview`** (not merged, not deployed); HOLD for GPT review
+- **Chad (24 Dec, verbatim):** "Bro, I select the night-sky branch preview following Stage A’s completed GPT review."
+- GPT's final Stage A review filed unchanged: `reviews/2026-12-24-night-sky-stage-a-rev3-r1-recheck-gpt.md`, 2,382 B, `ce242a8b…248b`, R1 PASS. Stage A stays on its own branch at `932fed10`.
+- Preview: `night-sky.html` and its script, style and data. Record `docs/concepts/NIGHT-SKY-PREVIEW.md`. All four budgets met; rules 76/0, page 172/0; all 35 weakened versions fail as they should. Container Chromium only.
+- **The US order was read directly:** partial, conditional, made by one bureau, adding no brightness limit. The study's journal comparison stays a release gate.
+- D6 amended: nothing from the owner's private account is in the build. Tests and pictures use neutral made-up notes.
+- Master v85 (134,504 B, `eb98984b…ca3d`) reconciled in the same file. **Proposed bytes for GPT's sync: 136,868 B, `6581c70977f2715930b0679bc1e96d1f8b198873957fb78d62af3608ee6cf00c`.**
+- **NASA tokens:** Chad confirmed on 24 Dec that he deleted both. His report, not checked at NASA.
+- No existing served file changed. Rain stays on **CHRISTMAS HOLD**, `T0` null. **HOLD.**
+
 # 23 Dec 2026
 
 ## 23 Dec, 11:34 SAST (clock reading): **Carried-test repair pass merged and closed out** (tests and records only); HOLD, precipitation next on Chad's go

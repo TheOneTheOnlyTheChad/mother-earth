@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night sky · Mother Earth</title>
+<meta name="description" content="What is changing our night sky, who decides, what is documented and what is not known. An investigation you can check, question and keep.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/brand/me-mark-small.svg" type="image/svg+xml">
+<link rel="stylesheet" href="night-sky.css?v=202612241200">
+</head>
+<body data-src="assets/night-sky/investigation.json?v=202612241200">
+<a class="skip" href="#view" id="skip">Skip to the investigation</a>
+<header><img src="assets/brand/me-mark-small.svg" width="28" height="28" alt=""><b>Mother Earth</b><a href="index.html">Back to Earth now</a></header>
+<p class="note1">Preview for review. Not released. Nothing on this page is sent anywhere.</p>
+<main>
+  <h1>What is changing our night sky?</h1>
+  <p class="lede">Even the darkest natural sky glows a little. Satellites can add light to it. How much depends on how many there are and how bright they are.</p>
+  <nav aria-label="Steps"><ol id="steps"></ol></nav>
+  <div id="msg" role="status"></div>
+  <p id="live" class="sr" role="status"></p>
+  <div id="view" tabindex="-1"><noscript><p class="warn">This investigation needs JavaScript. Without it, nothing can be shown or saved here.</p></noscript></div>
+  <form id="form" class="card" hidden>
+    <h3>Write your own</h3>
+    <label for="n-type">This is a</label><select id="n-type"></select>
+    <label for="n-about">About</label><select id="n-about"><option value="">The whole question</option></select>
+    <label for="n-text">In your words</label><textarea id="n-text" rows="4" maxlength="4000" placeholder="Example: Which countries were asked?"></textarea>
+    <label for="n-vis">Who may see it</label><select id="n-vis"><option value="private">Only me: never in a shared copy</option><option value="shareable">May go in a shared copy</option></select>
+    <p class="dim">A note is kept as your words. It is never turned into evidence.</p>
+    <p><button class="p">Add note</button></p>
+  </form>
+  <div id="keep" hidden>
+    <section class="card" id="save"><h3>Save</h3><p id="held"></p>
+      <p><button type="button" class="p" id="b-save">Save my private file</button> <button type="button" id="b-share">Make a copy to share</button></p>
+      <div id="shared" class="cond" hidden><h4>Before you share it, read what goes in</h4><p id="s-sum"></p><ul id="s-list"></ul>
+        <p><b>This page goes by your labels.</b> It cannot tell if something private was marked as fine to share.</p>
+        <p><button type="button" class="p" id="b-shared">Save this shared copy</button> <button type="button" id="b-cancel">Cancel</button></p></div></section>
+    <section class="card"><h3>Open a saved file</h3><label for="f">Choose a file saved from this page</label><input id="f" type="file" accept=".json,application/json">
+      <p><button type="button" id="anyway" hidden>Open it anyway, marked as altered</button></p></section>
+    <section class="card"><h3>What a saved file can and cannot do</h3><ul id="can"></ul></section>
+  </div>
+</main>
+<template id="key"><p class="key"><span><i class="n"></i>Natural glow, 100 drops</span><span><i class="a"></i>Added, lowest figure given</span><span><i class="r"></i>Up to the highest figure given</span></p></template>
+<script src="night-sky.js?v=202612241200"></script>
+</body>
+</html>
