@@ -17,7 +17,7 @@ const current = v => { const old = new Set(v.evidence.map(e => e.supersedes).fil
 function problems(v) {
   const out = [], p = t => out.push(t); let E, L, old;
   try {
-  if (v.format !== FORMAT) return ['this is not a night-sky investigation file this page can read'];
+  if (v.format !== FORMAT) return ['this is not a night-sky file this page can read'];
   for (const k of ['evidence', 'links', 'statements', 'gaps', 'supported_context']) if (!Array.isArray(v[k])) return ['the file has no list of ' + k];
   if (!v.words || !v.files) return ['the file has no words or kept files'];
   for (const x of items(v)) if (typeof x.id !== 'string' || !Number.isInteger(x.rev)) return ['a record has no name or revision'];
@@ -180,8 +180,8 @@ const noteCard = s => lc(p(chip(UI().types[s.type] || s.type), ' ', chip(s.visib
   !S.opened && p(btn(() => { s.visibility = s.visibility === 'private' ? 'shareable' : 'private'; touch(); }, s.visibility === 'private' ? M('b_allow') : 'Make private'), ' ', btn(() => { S.notes = S.notes.filter(x => x !== s); touch('Note deleted.'); }, 'Delete')));
 const questions = () => [h2('My questions'), h3(M('h_open')), cards(V().statements.filter(s => !s.note).map(s => lc(p(chip({ hypothesis: 'Our reading, open' }[s.type] || s.type)), p(s.text), dim(`${s.author}: ${s.review_state}`)))),
   S.opened && cond(M('copyq')), h3(S.opened ? 'Notes in this copy' : 'Your notes'), notes().length ? cards(notes().map(noteCard)) : p('None yet.'), !S.opened && cond(held())];
-function add(q) {
-  q.preventDefault(); const t = $('n-text').value.trim(), e = $('n-about').value && ev($('n-about').value);
+function add() {
+  const t = $('n-text').value.trim(), e = $('n-about').value && ev($('n-about').value);
   if (!t) return say(M('empty'), 1); if (S.notes.length >= 300) return say(M('full'), 1);
   S.notes.push({ id: 'N' + Date.now().toString(36) + S.notes.length, rev: 1, note: true, type: $('n-type').value, text: t.slice(0, 4000), uses: e ? [key(e)] : [], links: [], author: 'the person who saved this file', review_state: 'open', visibility: $('n-vis').value, created_at: new Date().toISOString() });
   $('n-text').value = ''; touch('Note added.');
@@ -192,7 +192,7 @@ async function save(c, kind) {
   const p = problems(c); if (p.length) return say('Not saved: ' + p[0], 1);
   const t = JSON.stringify(c, null, 1) + '\n', u = URL.createObjectURL(new Blob([t], { type: 'application/json' })), n = `night-sky-${kind}-${c.saved_at.replace(/[-:]/g, '').slice(0, 13).replace('T', '-')}.json`, a = h('a', { href: u, download: n }); D.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 9e3);
   if (kind === 'PRIVATE') { S.unsaved = false; S.meta = { version: c.version + 1, parent: `version ${c.version}, saved ${c.saved_at}` }; draft(); }
-  S.share = null; const f = await sha(t); tell(`${n} ${M('saved')} ${f}`, 0); render();
+  S.share = null; $('out').value = t; $('copy').hidden = false; const f = await sha(t); tell(`${n} ${M('saved')} ${f}`, 0); render();
 }
 async function open(file) {
   S.wait = null; if (!file) return; if (file.size > MAX) return say(M('big'), 1);
@@ -202,16 +202,16 @@ async function open(file) {
 }
 const show = o => { S.wait = null; S.opened = o; S.share = null; tell(M('opened'), 0); if (o.bad.length) tell(M('altered'), 1); const n = to(o.v.view && o.v.view.step ? o.v.view : { step: 'explore' }); location.hash === n ? render() : location.hash = n; };
 const frozen = () => { const o = S.opened, v = o.v; return h('section', { class: 'frozen', 'aria-label': 'Opened copy' }, p(bo(`Opened copy: version ${v.version}, saved ${stamp(v.saved_at)}. ${v.copy === 'shared copy' ? 'Shared copy: ' + v.omitted + '.' : 'Private working copy.'}`), M('frozen')), dim('Fingerprint: ' + o.hash), o.bad.length > 0 && warn(M('was') + o.bad.join(', ')),
-  o.ch.length ? [p('Since then:'), h('ul', {}, o.ch.map(c => { const n = S.base.evidence.find(e => e.id === c.id) || v.evidence.find(e => e.id === c.id); return li(`${n.short} ${UI().what[c.what]}${c.now && c.was ? ` (${c.was} → ${c.now})` : ''}.`); }))] : p(M('same')),
+  o.ch.length ? [p('Since then:'), h('ul', {}, o.ch.map(c => { const n = [...S.base.evidence, ...v.evidence].find(e => e.id === c.id); return li(`${n.short} ${UI().what[c.what]}${c.now && c.was ? ` (${c.was} → ${c.now})` : ''}.`); }))] : p(M('same')),
   p(btn(() => { S.opened = null; say(M('back')); }, M('b_back')), ' ', v.statements.some(s => s.note) && btn(() => { const have = new Set(S.notes.map(x => x.id)), add = carry(v, S.base).filter(x => !have.has(x.id)), m = add.filter(x => x.review_state === AGAIN).length; S.notes.push(...add); S.meta = { version: v.version + 1, parent: `version ${v.version}, saved ${v.saved_at}` }; S.opened = null; touch(`Notes added to your draft: ${add.length}. Marked “needs another look”: ${m}.`); }, M('b_carry')))); };
 const keep = () => [h2('Keep it'), p(M('keep'))];
 /* The form, save and open parts are in night-sky.html. */
 function fixed(r) {
   $('form').hidden = r.step !== 'questions' || !!S.opened; $('keep').hidden = r.step !== 'keep'; $('save').hidden = !!S.opened; $('held').textContent = held(); $('anyway').hidden = !S.wait; put('can', ...V().words.keep.map(t => li(t)));
-  const s = S.share, inn = s ? s.statements.filter(x => x.note) : []; $('shared').hidden = !s; if (!s) return;
+  const s = S.share, inn = s ? s.statements.filter(x => x.note) : []; $('shared').hidden = !s; if (!s) return; $('copy').hidden = true;
   $('s-sum').textContent = `${s.evidence.length} evidence records, ${s.links.length} links and ${inn.length} of your ${S.notes.length} notes. ${s.omitted[0].toUpperCase() + s.omitted.slice(1)}.`; put('s-list', ...(inn.length ? inn.map(x => h('li', { class: 'note' }, x.text)) : [li(M('noneof'))]));
 }
-const draft = () => { try { S.notes.length ? localStorage.setItem(DRAFT, JSON.stringify({ notes: S.notes, meta: S.meta, unsaved: S.unsaved })) : localStorage.removeItem(DRAFT); } catch (_) { /* storage refused: the file is the copy that counts */ } };
+const draft = () => { try { S.notes.length ? localStorage.setItem(DRAFT, JSON.stringify({ notes: S.notes, meta: S.meta, unsaved: S.unsaved })) : localStorage.removeItem(DRAFT); } catch (_) { /* storage refused */ } };
 const say = (t, k) => { tell(t, k); render(); }, touch = t => { S.unsaved = true; S.share = null; draft(); say(t || 'Changed.'); };
 const ask = a => a.map(x => `${x[0]} “${x[1]}”`).join(', '), VIEWS = { find, closer, explore, questions, keep };
 function render() {
@@ -224,16 +224,16 @@ function render() {
   if (was && (k || now !== was)) (same || hd).focus({ preventScroll: !!same }); if (was && now !== was) $('live').textContent = 'Now showing: ' + (hd.textContent || UI().steps[r.step]); S.shown = now;
 }
 async function start() {
-  const box = $('view'); box.replaceChildren(p('Loading the investigation…'));
+  const box = $('view'); box.replaceChildren(p('Loading…'));
   try {
-  const q = await fetch(D.body.dataset.src), v = q.ok ? await q.json() : null; if (!v) throw new Error('the investigation file did not load'); const p = problems(v); if (p.length) throw new Error(p.slice(0, 4).join('; '));
-  S.base = v; if (globalThis.crypto && crypto.subtle) { S.bad = await verify(v); if (S.bad.some(k => k !== 'counts.csv')) throw new Error('these records do not match their fingerprints: ' + S.bad.slice(0, 5).join(', ')); } else tell(M('nocrypto'), 1);
+  const d = $('data'), q = d || await fetch(D.body.dataset.src), v = d ? JSON.parse(d.text) : q.ok && await q.json(); if (!v) throw new Error('the data did not load'); const p = problems(v); if (p.length) throw new Error(p.slice(0, 4).join('; '));
+  S.base = v; if (globalThis.crypto && crypto.subtle) { S.bad = await verify(v); if (S.bad.some(k => k !== 'counts.csv')) throw new Error('these records do not match their fingerprints: ' + S.bad.slice(0, 5)); } else tell(M('nocrypto'), 1);
   try { const d = JSON.parse(localStorage.getItem(DRAFT)); if (d && Array.isArray(d.notes)) { const t = copy(v); t.statements.push(...d.notes); t.statements = carry(t, v); S.notes = t.statements; S.meta = d.meta || S.meta; S.unsaved = d.unsaved !== false; S.msg = S.msg || { t: M('draft'), k: 0 }; } } catch (_) { }
   addEventListener('hashchange', render);
   $('n-type').append(...Object.entries(UI().types).map(([k, t]) => h('option', { value: k }, t))); $('n-about').append(...current(v).map(e => h('option', { value: e.id }, e.short)));
   const on = (i, f, t) => $(i).addEventListener(t || 'click', f), safe = f => q => Promise.resolve(f(q)).catch(() => say(M('failed'), 1));
-  on('form', add, 'submit'); on('b-save', safe(async () => save(await build(), 'PRIVATE'))); on('b-share', safe(async () => { S.share = await share(await build()); render(); })); on('b-shared', safe(() => save(S.share, 'SHARED'))); on('b-cancel', () => { S.share = null; render(); }); on('f', safe(q => open(q.target.files[0])), 'change'); on('anyway', () => show(S.wait)); render();
-  } catch (e) { box.replaceChildren(h('p', { class: 'warn', role: 'alert' }, 'Nothing is shown, because something is wrong: ' + (e.message || e) + '.'), p(btn(start, 'Try again'))); }
+  on('b-add', add); on('b-save', safe(async () => save(await build(), 'PRIVATE'))); on('b-share', safe(async () => { S.share = await share(await build()); render(); })); on('b-shared', safe(() => save(S.share, 'SHARED'))); on('b-cancel', () => { S.share = null; render(); }); on('f', safe(q => open(q.target.files[0])), 'change'); on('b-in', safe(() => open(new Blob([$('in').value])))); on('anyway', () => show(S.wait)); render();
+  } catch (e) { box.replaceChildren(h('p', { class: 'warn', role: 'alert' }, 'Nothing is shown: ' + (e.message || e) + '.'), p(btn(start, 'Try again'))); }
 }
 start();
 })();

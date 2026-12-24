@@ -6,6 +6,16 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 *Earlier 24 Dec entries are on `precip-unattended-assessment` (rain, handover) and `night-sky-stage-a` (assessment).*
 
+## 24 Dec, 12:47 SAST (clock reading): **Night-sky preview revision 2 ready on `night-sky-preview`**, answering GPT's REVISE R1–R3; HOLD for his focused recheck
+- **Chad (24 Dec, verbatim):** "Bro, GPT reviewed night-sky-preview at d91e73db. REVISE R1–R3."
+- GPT's review filed unchanged: `reviews/2026-12-24-night-sky-preview-review-gpt.md`, 10,614 B, `4c1d6122…aba6`.
+- **R1:** the try-it copy fetched its own data, which Claude's file viewer blocks. The data now sits in the page. New file 78,553 B, `451e32d5…7630`, built by `phase1/night-sky/build-single.mjs`. It starts and draws in Chad's Chrome, in this chat's own preview; the full journey was run only in the container. No phone tested.
+- **R2:** GPT's master v87 adopted unchanged: 137,829 B, `b690105a…6ccab`. The v85-based proposal below is withdrawn.
+- **R3:** the study card now names the summed streak area, not lost images. The US order's timing is before deployment.
+- Rules 78/0, page 180/0, one-file copy 28/0. All 38 weakened versions fail as they should.
+- Cleanup plan for earlier public references prepared privately, under ME-017. No branch or history changed.
+- No existing served file changed. Rain stays on **CHRISTMAS HOLD**, `T0` null. **HOLD.**
+
 ## 24 Dec, 11:21 SAST (clock reading): **Night-sky branch preview ready on `night-sky-preview`** (not merged, not deployed); HOLD for GPT review
 - **Chad (24 Dec, verbatim):** "Bro, I select the night-sky branch preview following Stage A’s completed GPT review."
 - GPT's final Stage A review filed unchanged: `reviews/2026-12-24-night-sky-stage-a-rev3-r1-recheck-gpt.md`, 2,382 B, `ce242a8b…248b`, R1 PASS. Stage A stays on its own branch at `932fed10`.

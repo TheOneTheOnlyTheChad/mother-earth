@@ -37,7 +37,7 @@ for (const s of E(base, 'E4@1').scenarios) { ok('figures ' + s.id, R.canon([s.te
 const csv = base.files['counts.csv'], rows = csv.trim().split('\n').slice(1).map(r => r.split(',')), last = rows.at(-1), n = x => Number(x).toLocaleString('en-GB');
 ok('count file is the Stage A file', await R.sha(csv) === '8770e2625916ac46f96461fc69d39ecedfad8c4420f7d61377347edc730831ed'); ok('50 days, one a day', rows.length === 50 && new Set(rows.map(r => r[0].slice(0, 10))).size === 50);
 ok('types add up every day', rows.every(r => +r[1] === +r[2] + +r[3] + +r[4] + +r[5])); for (const t of [base.words.up, E(base, 'E1@1').value]) ok('words match the last count', t.includes(n(last[1])) && t.includes(n(last[2])), t);
-ok('approval always carries its limits', /in part/.test(base.words.decides.look) && /in part/.test(E(base, 'E4@1').scenarios[1].status) && E(base, 'E5@2').conditions.length === 8); ok('no link claims to prove anything', base.links.every(l => l.verdict !== 'supported'));
+ok('approval always carries its limits', /in part/.test(base.words.decides.look) && /in part/.test(E(base, 'E4@1').scenarios[1].status) && E(base, 'E5@2').conditions.length === 8); ok('study summary: summed area, not lost images', /area of every streak added together, overlaps included/.test(E(base, 'E4@1').value) && !/lost image/i.test(JSON.stringify(base))); ok('order: the further application comes before deployment', /^Before putting up any satellite meant to work above 600 km/.test(E(base, 'E5@2').conditions[0][1]) && /before any is put up/.test(JSON.stringify(base.words.decides))); ok('no link claims to prove anything', base.links.every(l => l.verdict !== 'supported'));
 
 // 2. deliberate mistakes: each must be named for its own reason
 const mistakes = [

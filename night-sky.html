@@ -20,22 +20,24 @@
   <div id="msg" role="status"></div>
   <p id="live" class="sr" role="status"></p>
   <div id="view" tabindex="-1"><noscript><p class="warn">This investigation needs JavaScript. Without it, nothing can be shown or saved here.</p></noscript></div>
-  <form id="form" class="card" hidden>
-    <h3>Write your own</h3>
+  <div id="form" class="card" role="group" aria-labelledby="form-h" hidden>
+    <h3 id="form-h">Write your own</h3>
     <label for="n-type">This is a</label><select id="n-type"></select>
     <label for="n-about">About</label><select id="n-about"><option value="">The whole question</option></select>
     <label for="n-text">In your words</label><textarea id="n-text" rows="4" maxlength="4000" placeholder="Example: Which countries were asked?"></textarea>
     <label for="n-vis">Who may see it</label><select id="n-vis"><option value="private">Only me: never in a shared copy</option><option value="shareable">May go in a shared copy</option></select>
     <p class="dim">A note is kept as your words. It is never turned into evidence.</p>
-    <p><button class="p">Add note</button></p>
-  </form>
+    <p><button type="button" class="p" id="b-add">Add note</button></p>
+  </div>
   <div id="keep" hidden>
     <section class="card" id="save"><h3>Save</h3><p id="held"></p>
       <p><button type="button" class="p" id="b-save">Save my private file</button> <button type="button" id="b-share">Make a copy to share</button></p>
+      <details id="copy" hidden><summary>The file did not arrive? Copy it instead</summary><label for="out">This is your last save. Copy all of it and keep it somewhere safe. If it came from a private file, it holds your private notes.</label><textarea id="out" rows="4" readonly></textarea></details>
       <div id="shared" class="cond" hidden><h4>Before you share it, read what goes in</h4><p id="s-sum"></p><ul id="s-list"></ul>
         <p><b>This page goes by your labels.</b> It cannot tell if something private was marked as fine to share.</p>
         <p><button type="button" class="p" id="b-shared">Save this shared copy</button> <button type="button" id="b-cancel">Cancel</button></p></div></section>
     <section class="card"><h3>Open a saved file</h3><label for="f">Choose a file saved from this page</label><input id="f" type="file" accept=".json,application/json">
+      <details><summary>Or paste a copy</summary><label for="in">Paste all of the text you kept</label><textarea id="in" rows="4"></textarea><p><button type="button" id="b-in">Open what I pasted</button></p></details>
       <p><button type="button" id="anyway" hidden>Open it anyway, marked as altered</button></p></section>
     <section class="card"><h3>What a saved file can and cannot do</h3><ul id="can"></ul></section>
   </div>
