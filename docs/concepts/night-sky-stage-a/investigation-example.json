@@ -1,0 +1,273 @@
+{
+ "format": "mother-earth-investigation/0-draft",
+ "id": "night-sky",
+ "version": 1,
+ "mode": "frozen",
+ "title": "What is changing our night sky?",
+ "saved_at": "2026-12-24",
+ "parent": null,
+ "evidence": [
+  {
+   "id": "E1",
+   "title": "Objects in our orbital catalogue query, one count a day",
+   "kind": "computed",
+   "state": "catalogued",
+   "source": "Space-Track.org general-perturbations elements via the Mother Earth hub",
+   "locator": "orbital-counts-2026-11-05-to-2026-12-24.csv",
+   "sha256": "8770e2625916ac46f96461fc69d39ecedfad8c4420f7d61377347edc730831ed",
+   "period": "2026-11-05/2026-12-24",
+   "population": "public catalogue, not decayed, elements under 10 days old, by object type",
+   "value": "32584 to 32828 objects; payloads 19675 to 19832",
+   "limits": [
+    "not launches",
+    "working status not known",
+    "brightness not known",
+    "completeness unverified"
+   ],
+   "read": "full"
+  },
+  {
+   "id": "E2",
+   "title": "Active satellites, one frozen day",
+   "kind": "catalogue",
+   "state": "catalogued",
+   "source": "CelesTrak active group",
+   "locator": "REGISTER.md, CelesTrak entry",
+   "period": "2026-11-02",
+   "population": "catalogue entries CelesTrak lists as active",
+   "value": "17376 entries; 16847 with elements",
+   "limits": [
+    "different population from E1",
+    "4 entries are rocket bodies"
+   ],
+   "read": "full"
+  },
+  {
+   "id": "E3",
+   "title": "Night lights",
+   "kind": "observation",
+   "state": "observed",
+   "source": "NASA GIBS, VIIRS NOAA-20 Day/Night Band",
+   "locator": "nightlights.js; REGISTER.md, NASA GIBS entry",
+   "period": "from 2024-03-25",
+   "population": "light leaving the ground and reaching the satellite",
+   "value": "per-date images",
+   "limits": [
+    "not sky brightness seen from the ground",
+    "moon, cloud and fires change it",
+    "not advised for local-scale statements"
+   ],
+   "read": "full"
+  },
+  {
+   "id": "E4",
+   "title": "Large or bright satellite constellations: effects on observations",
+   "kind": "projection",
+   "state": "modelled",
+   "source": "Hainaut (ESO), arXiv 2604.09427 v2, 29 May 2026, CC BY 4.0",
+   "locator": "https://arxiv.org/abs/2604.09427",
+   "period": "scenarios labelled 2027, 2030 and 2035; no 50-year result",
+   "population": "named constellations, modelled for observatories in Chile",
+   "value": "added light and image losses for each scenario",
+   "assumptions": [
+    "satellite number and brightness as set per scenario",
+    "about an hour and a half after sunset",
+    "natural dark sky of 22 mag per square arcsecond",
+    "no mirror pointed at the observatory",
+    "constellation layouts and mirror reflectivity partly assumed"
+   ],
+   "limits": [
+    "optical astronomy only",
+    "author calls the magnitude-7 brightness possibly optimistic"
+   ],
+   "read": "main text, abstract to conclusions"
+  },
+  {
+   "id": "E5",
+   "title": "US approval of a one-million-satellite constellation",
+   "kind": "decision",
+   "state": "approved",
+   "source": "ESO statement eso2614, 26 Nov 2026, reporting the FCC",
+   "locator": "https://www.eso.org/public/news/eso2614/",
+   "period": "2026-11-25",
+   "population": "SpaceX data-centre constellation",
+   "value": "authorised by the US Federal Communications Commission",
+   "limits": [
+    "the FCC order itself is not read; its conditions are unknown to us",
+    "approved is not launched",
+    "the reporter is an affected party"
+   ],
+   "read": "full page; primary order not read"
+  },
+  {
+   "id": "E6",
+   "title": "Growth expected across eight operators",
+   "kind": "projection",
+   "state": "forecast",
+   "source": "S&P Global Market Intelligence, 15 Sep 2026",
+   "locator": "https://www.spglobal.com/market-intelligence/en/news-insights/research/2026/09/state-of-leo-the-crescendo-of-opposition-to-satellite-proliferation",
+   "period": "from March 2026, over \"the next few years\"",
+   "population": "eight leading low-orbit operators, not named in what we read",
+   "value": "10859 to 51699 satellites",
+   "assumptions": [
+    "launches go to plan",
+    "counts satellites the FCC had approved"
+   ],
+   "limits": [
+    "no target year",
+    "reuse terms not read",
+    "read through a summary only"
+   ],
+   "read": "summary only"
+  },
+  {
+   "id": "E7",
+   "title": "What satellites already give this control centre",
+   "kind": "benefit",
+   "state": "observed",
+   "source": "Mother Earth source register",
+   "locator": "REGISTER.md",
+   "period": "2026",
+   "population": "layers on our own pages",
+   "value": "fires, night lights, Earth pictures and the Landsat and Sentinel views come from satellites",
+   "limits": [
+    "a list of our own uses, not a measure of benefit to society"
+   ],
+   "read": "full"
+  },
+  {
+   "id": "E8",
+   "title": "Owner record",
+   "kind": "original",
+   "state": "recollection",
+   "source": "Owner, held privately",
+   "locator": "private record",
+   "period": "date not stated",
+   "population": "one person, one place",
+   "value": "held privately",
+   "limits": [
+    "no instrument reading",
+    "no measurement may be taken from it"
+   ],
+   "read": "full"
+  }
+ ],
+ "links": [
+  {
+   "id": "L1",
+   "from": "E1",
+   "to": "E4",
+   "verdict": "supported",
+   "claim": "The study says the total number in orbit is one of two things that matter; our catalogue follows a number.",
+   "basis": "Study section 3.5",
+   "limit": "The other is brightness, which our catalogue does not hold. Catalogue payloads include satellites that no longer work."
+  },
+  {
+   "id": "L2",
+   "from": "E4",
+   "to": "E5",
+   "verdict": "supported",
+   "claim": "One modelled scenario moved from proposed to approved after the study was written.",
+   "basis": "Study section 3.2; ESO statement of 26 Nov 2026",
+   "limit": "Same institution on both ends, so this is one source line, not two independent ones."
+  },
+  {
+   "id": "L3",
+   "from": "E3",
+   "to": "E4",
+   "verdict": "refused",
+   "claim": "Brighter night lights show the sky above got brighter by the same amount.",
+   "basis": "E3 measures light going up; E4 models light added to the sky seen from the ground",
+   "limit": "Would need ground sky-brightness readings, which we do not hold."
+  },
+  {
+   "id": "L4",
+   "from": "E8",
+   "to": "E1",
+   "verdict": "refused",
+   "claim": "The owner record shows satellites have changed that sky.",
+   "basis": "A single recollection, with no instrument reading and no second visit",
+   "limit": "It is kept as what was seen and why it matters."
+  },
+  {
+   "id": "L5",
+   "from": "E1",
+   "to": "E2",
+   "verdict": "refused",
+   "claim": "E1 minus E2 is the number of dead satellites.",
+   "basis": "Different sources, dates and populations",
+   "limit": "Needs one source giving type and working status for the same day."
+  }
+ ],
+ "statements": [
+  {
+   "id": "S1",
+   "type": "question",
+   "text": "What is changing our night sky, who makes those decisions, what benefits and harms are documented, and what futures remain possible?"
+  },
+  {
+   "id": "S2",
+   "type": "observation",
+   "text": "Held privately.",
+   "uses": [
+    "E8"
+   ],
+   "visibility": "private"
+  },
+  {
+   "id": "S3",
+   "type": "projection",
+   "text": "In the study, 60,000 faint satellites add almost no light; 50,000 giant mirrors add two to three times the natural light.",
+   "uses": [
+    "E4"
+   ],
+   "assumptions_from": "E4"
+  },
+  {
+   "id": "S4",
+   "type": "finding",
+   "text": "In orbit, approved and proposed are different things, and one plan changed from proposed to approved on 25 Nov 2026.",
+   "uses": [
+    "E4",
+    "E5"
+   ],
+   "links": [
+    "L2"
+   ],
+   "review": "not reviewed"
+  },
+  {
+   "id": "S5",
+   "type": "hypothesis",
+   "text": "Fainter design may matter as much as fewer satellites.",
+   "uses": [
+    "E4"
+   ],
+   "review": "open"
+  },
+  {
+   "id": "S6",
+   "type": "question",
+   "text": "Who speaks for people outside the country that gives the licence?",
+   "uses": [
+    "E5"
+   ]
+  }
+ ],
+ "view": {
+  "step": "explore",
+  "evidence": "E4",
+  "scenario": "mirrors-2030"
+ },
+ "conclusion": {
+  "status": "open",
+  "text": "Number, brightness and who decides all matter. We hold a count, one study and one approval; we hold no reading of the sky itself."
+ },
+ "gaps": [
+  "ground sky-brightness readings",
+  "the FCC order and its conditions",
+  "satellite counts over years from one stated source",
+  "other countries' approvals",
+  "measured benefits"
+ ]
+}

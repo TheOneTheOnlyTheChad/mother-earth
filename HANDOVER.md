@@ -3,6 +3,8 @@
 Rev 2 (compact), 10 Dec 2026 · Claude. This file no longer accumulates thread blocks. The previous HANDOVER.md (12 Nov header, with every "NEXT THREAD STARTS HERE" block and live-state row up to 10 Dec) is preserved byte-for-byte in **`docs/archive/boot/HANDOVER-FULL-2026-12-10.md`** (sha256 `70f443a6…0a69`) and in Git history. Older records that cite "HANDOVER §0", "§0a" or "§1" point into that full copy.
 
 ## Current handover
+**`reviews/2026-12-24-handover-rain-hold-bridge-direction.md`**, on branch `precip-unattended-assessment` (Project copy `claude/HANDOVER-CURRENT.md`). Active since: night-sky Stage A, documents only, `docs/concepts/NIGHT-SKY-STAGE-A-ASSESSMENT.md`. The 23 Dec text below is history.
+
 **`reviews/2026-12-23-handover-me015-fixes-closed-hold.md`** (Project copy `claude/HANDOVER-CURRENT.md`, replaced in place at each close-out). It supersedes `reviews/2026-12-22-handover-r6-closed-backlog-hold.md`, which stays the R6 / XRS reference, and through it `reviews/2026-12-22-handover-ux-tidy-closed-xrs-next.md`, which stays the ME-013 reference, and through it the Animals, Tides, Timeline, Sun programme, Sun viewer, Moon viewer, SIGNALS tiles, GloTEC, hub 0.6.26 and SIGNALS programme handovers, each kept as its feature's reference.
 
 ## Summary at hand-over (23 Dec 2026, after the ME-015 fixes thread close-out)

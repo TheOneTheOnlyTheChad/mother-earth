@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Night sky first view: illustration only</title>
+<style>
+:root{--bg:#0b1020;--panel:#131a2e;--line:#2b3654;--ink:#eef2fb;--mut:#aab6d3;--sky:#8fb4ff;--add:#ffc861;--ok:#9be0b0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Liberation Sans",Arial,sans-serif}
+.note{background:#3a2c08;color:#ffe7b0;font-size:14px;padding:6px 24px}main{max-width:1200px;margin:auto;padding:22px 24px 26px}
+h1{font-size:34px;line-height:1.15;margin:0 0 6px}h2{font-size:21px;margin:0 0 4px}h3{font-size:16px;margin:0 0 4px;color:var(--ink)}p{margin:0 0 8px}.mut{color:var(--mut)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:14px 0 18px}.steps li{border:1px solid var(--line);border-radius:20px;padding:5px 14px;font-size:15px;color:var(--mut)}.steps .on{background:var(--ink);color:#0b1020;font-weight:700;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.depth{display:flex;gap:6px;margin:10px 0 14px}.depth span{padding:5px 14px;border:1px solid var(--line);border-radius:6px;font-size:15px;color:var(--mut)}.depth .on{color:#0b1020;background:var(--sky);font-weight:700}
+.row{padding:11px 0;border-top:1px solid var(--line)}.top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}.tag{font-size:13px;border:1px solid var(--mut);border-radius:4px;padding:1px 7px;color:var(--ink);white-space:nowrap}
+.bar{height:22px;display:flex;margin:7px 0 4px;position:relative}.n{background:var(--sky);width:25%}.a{background:repeating-linear-gradient(135deg,var(--add) 0 7px,#d79a2a 7px 12px)}.r{border:1px dashed var(--add);border-left:0}
+.key{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin:12px 0 0}.key i{display:inline-block;width:22px;height:12px;margin-right:6px;vertical-align:-1px}
+.side .card+.card{margin-top:14px}.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.btn{border:1px solid var(--ink);border-radius:6px;padding:9px 15px;font-weight:700;font-size:15px}.btn.p{background:var(--ink);color:#0b1020}
+@media(max-width:760px){main{padding:16px}.grid{grid-template-columns:1fr}h1{font-size:27px}.note{padding:6px 16px}}
+</style>
+<div class="note">Illustration for review. Nothing here is built. The buttons do not work.</div><main>
+<h1>What is changing our night sky?</h1><p class="mut">Even the darkest natural sky glows a little. Satellites can add light to it. How much depends on how many there are and how bright they are.</p>
+<ol class="steps"><li>1 Find</li><li>2 Look closer</li><li class="on">3 Explore</li><li>4 My questions</li><li>5 Keep it</li></ol>
+<div class="grid"><section class="card"><h2>How much light could be added?</h2>
+<div class="depth"><span class="on">Look</span><span>Understand</span><span>Check</span></div>
+<p>Say the natural dark sky gives <b>100 drops</b> of light. Here is what one study works out for four different futures.</p>
+<div class="row"><div class="top"><h3>60,000 faint satellites</h3><span class="tag">Some up, some planned</span></div><div class="bar"><div class="n"></div><div class="a" style="width:1px"></div></div><p class="mut">Adds about one hundredth of a drop.</p></div>
+<div class="row"><div class="top"><h3>1 million faint satellites</h3><span class="tag">Approved in the US, 25 Nov 2026</span></div><div class="bar"><div class="n"></div><div class="a" style="width:1px"></div></div><p class="mut">Adds about a tenth of a drop, <b>if every one is built faint</b>. The bigger effect is streaks across telescope pictures.</p></div>
+<div class="row"><div class="top"><h3>5,000 giant mirrors</h3><span class="tag">Company plan for 2030</span></div><div class="bar"><div class="n"></div><div class="a" style="width:5%"></div><div class="r" style="width:2.5%"></div></div><p class="mut">Adds 20 to 30 drops. About 130 at a time could shine like Venus.</p></div>
+<div class="row"><div class="top"><h3>50,000 giant mirrors</h3><span class="tag">Company plan for 2035</span></div><div class="bar"><div class="n"></div><div class="a" style="width:50%"></div><div class="r" style="width:25%"></div></div><p class="mut">Adds 200 to 300 drops. About 1,300 at a time could shine like Venus.</p></div>
+<div class="key"><span><i style="background:var(--sky)"></i>Natural glow</span><span><i class="a"></i>Added, lower figure</span><span><i style="border:1px dashed var(--add)"></i>Up to the higher figure</span></div>
+<p class="mut" style="margin-top:12px;font-size:15px"><b>These are “what if” results, not a forecast.</b> Light scattered by the air, seen from observatories in Chile early in the night, if no mirror points at you. Source: Hainaut (European Southern Observatory), 2026.</p></section>
+<div class="side"><section class="card"><h3>Who decides?</h3><p>The US communications regulator approved the million satellites. People everywhere share the sky. We have not read the approval itself, or found how other countries decide.</p></section>
+<section class="card"><h3>What do we gain?</h3><p>Internet in more places. Pictures of fires, dust and city lights. Many layers in this control centre come from satellites.</p></section>
+<section class="card"><h3>What is up there now?</h3><p><b>32,828</b> tracked objects in our list on 24 Dec 2026. <b>19,832</b> are satellites and other spacecraft, working or not. Our list does not say how bright they are.</p></section>
+<section class="card"><h3>What we don’t know</h3><p>How dark your own sky is tonight. We have no reading from the ground.</p></section></div></div>
+<div class="btns"><span class="btn p">Write a question</span><span class="btn">Add what I saw</span><span class="btn">Keep this in a file</span></div></main></html>

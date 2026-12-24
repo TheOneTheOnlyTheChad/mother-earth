@@ -2,6 +2,18 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
+# 24 Dec 2026
+
+*Earlier 24 Dec entries (rain alert plan, handover) are on `precip-unattended-assessment`.*
+
+## 24 Dec, 10:08 SAST (clock reading): **Night-sky Stage A packet ready on `night-sky-stage-a`** (documents only; not merged); HOLD for GPT review
+- **Chad (24 Dec, verbatim):** "Bro, I select night-sky Stage A under ME-052 / SPEC-026. Start the bounded documents-only assessment."
+- Packet `docs/concepts/NIGHT-SKY-STAGE-A-ASSESSMENT.md`, with a worked example, dated counts and an illustrative first view in `docs/concepts/night-sky-stage-a/`. The owner's record and the private mapping are kept outside Git.
+- The remembered "70%" was not found as a rise in satellites or sky brightness; it stays unpublished. The US approval of one million satellites (25 Nov) is recorded as reported by ESO; the order itself is not read.
+- Two public lookups repeated to recover sources already discussed; pages read, nothing saved. The hub's count table was read once, unchanged.
+- Master v83 adopted unchanged at `151b393d`, then reconciled in the same file: 132,120 B, `04b22915…28d2`, awaiting GPT's sync. PROJECT-INDEX, START-HERE and HANDOVER pointers corrected.
+- No served file changed; in-force manifest and verifier untouched. Rain stays on **CHRISTMAS HOLD**. **HOLD.**
+
 # 23 Dec 2026
 
 ## 23 Dec, 11:34 SAST (clock reading): **Carried-test repair pass merged and closed out** (tests and records only); HOLD, precipitation next on Chad's go
