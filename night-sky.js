@@ -1,11 +1,11 @@
-/* Night sky investigation (ME-052 / SPEC-026). First the rules, also used by phase1/night-sky/*.mjs; then the page.
- * Values from a file go on the page as text, never as markup. Nothing is sent anywhere. */
+/* Night sky (ME-052 / SPEC-026). The rules, also used by phase1/night-sky/*.mjs; then the page.
+ * Values from a file go on the page as text, never markup. Nothing is sent anywhere. */
 (() => { 'use strict';
 const STEPS = ['find', 'closer', 'explore', 'questions', 'keep'], DEPTHS = ['look', 'understand', 'check'];
 const VERDICTS = { context: 'Relevant context', update: 'Status update', same: 'Reports the same decision', origin: 'Shared origin', refused: 'Not supported' };
 const EV = ['title', 'kind', 'state', 'source', 'edition', 'locator', 'item', 'retrieved_at', 'valid_time', 'event_time', 'population', 'limits', 'rights', 'visibility', 'reopen', 'read', 'role', 'lineage', 'method'];
 const LN = ['claim', 'basis', 'limit', 'applies', 'origin', 'author', 'reviewer', 'review_state', 'visibility'];
-const FORMAT = 'mother-earth-investigation/1', MAX = 1048576, AGAIN = 'needs another look';
+const FORMAT = 'mother-earth-investigation/1', OLD = 'mother-earth-investigation/0-draft-3', MAX = 1048576, AGAIN = 'needs another look';
 const key = x => x.id + '@' + x.rev, copy = x => JSON.parse(JSON.stringify(x));
 const canon = x => Array.isArray(x) ? '[' + x.map(canon).join() + ']' : x && typeof x === 'object' ? '{' + Object.keys(x).sort().map(k => JSON.stringify(k) + ':' + canon(x[k])).join() + '}' : JSON.stringify(x === undefined ? null : x);
 const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -14,10 +14,10 @@ const pins = async v => { const p = { words: await sha(canon([v.title, v.questio
 const empty = x => x == null || x === '' || (typeof x === 'object' && !Object.keys(x).length);
 const current = v => { const old = new Set(v.evidence.map(e => e.supersedes).filter(Boolean)); return v.evidence.filter(e => !old.has(key(e))); };
 /* Must be empty before anything is drawn, saved or opened. */
-function problems(v) {
+function problems(v, ok = [FORMAT]) {
   const out = [], p = t => out.push(t); let E, L, old;
   try {
-  if (v.format !== FORMAT) return ['this is not a night-sky file this page can read'];
+  if (!ok.includes(v.format)) return ['this is not a night-sky file this page can read'];
   for (const k of ['evidence', 'links', 'statements', 'gaps', 'supported_context']) if (!Array.isArray(v[k])) return ['the file has no list of ' + k];
   if (!v.words || !v.files) return ['the file has no words or kept files'];
   for (const x of items(v)) if (typeof x.id !== 'string' || !Number.isInteger(x.rev)) return ['a record has no name or revision'];
@@ -60,14 +60,14 @@ function problems(v) {
   } catch (_) { p('a record in the file is damaged'); }
   return out;
 }
-/* Fingerprints that no longer match: accidental change, not proof of who made a file. */
+/* Fingerprints that no longer match: accidental change, not proof of authorship. */
 async function verify(v) {
   const now = await pins(v), bad = [];
   for (const k of new Set([...Object.keys(now), ...Object.keys(v.pins || {})])) if (now[k] !== (v.pins || {})[k]) bad.push(k);
   for (const e of v.evidence) if (e.file && !e.withdrawn) { const t = (v.files || {})[e.file]; if (typeof t !== 'string' || await sha(t) !== e.sha256) bad.push(e.file); }
   return bad;
 }
-/* A shared copy leaves out every private item and anything that rests on one. */
+/* A shared copy leaves out private items and anything resting on one. */
 async function share(v) {
   const c = copy(v), n = items(c).length, pub = x => x.visibility === 'shareable';
   c.evidence = c.evidence.filter(pub); const E = new Set(c.evidence.map(key)); for (const e of c.evidence) if (e.supersedes && !E.has(e.supersedes)) e.supersedes = null;
@@ -77,7 +77,7 @@ async function share(v) {
   if (c.view && c.view.evidence && !c.evidence.some(e => e.id === c.view.evidence)) c.view = { step: 'find' };
   const left = n - items(c).length; c.copy = 'shared copy'; c.omitted = left ? `${left} private or dependent item${left > 1 ? 's' : ''} left out` : 'nothing private was left out'; c.pins = await pins(c); return c;
 }
-/* A saved copy against this page now. */
+/* A saved copy against this page. */
 function changes(saved, now) {
   const out = [], cur = new Map(current(now).map(e => [e.id, e])), had = new Set(saved.evidence.map(e => e.id));
   for (const e of current(saved)) { const n = cur.get(e.id);
@@ -108,9 +108,9 @@ function route(hash, v) {
 const pct = x => Number((x * 100).toPrecision(3)) + '%';
 const NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const drops = ([a, b]) => { for (const [m, w] of [[1, ''], [10, 'tenth'], [100, 'hundredth']]) if (a * 100 * m >= .95) { const x = Math.round(a * 100 * m), y = Math.round(b * 100 * m); return w ? `${NUM[x]} to ${NUM[y]} ${w}s of a drop` : `${x} to ${y}`; } return 'less than a hundredth of a drop'; };
-const RULES = { STEPS, DEPTHS, VERDICTS, FORMAT, AGAIN, key, canon, sha, pins, problems, verify, share, changes, carry, route, current, pct, drops };
+const RULES = { STEPS, DEPTHS, VERDICTS, FORMAT, OLD, AGAIN, key, canon, sha, pins, problems, verify, share, changes, carry, route, current, pct, drops };
 if (typeof document === 'undefined') { globalThis.NIGHTSKY = RULES; return; }
-/* ---------- the page ---------- */
+/* The page */
 const D = document, $ = i => D.getElementById(i), DRAFT = 'me-night-sky-draft-1';
 const h = (tag, a, ...kids) => { const e = D.createElement(tag); for (const k in a || {}) { const x = a[k]; if (x == null || x === false) continue; if (k === 'on') for (const t in x) e.addEventListener(t, x[t]); else e.setAttribute(k, x === true ? '' : x); } e.append(...kids.flat(9).filter(x => x != null && x !== false)); return e; };
 const mk = (t, c) => (...k) => h(t, c && { class: c }, k), p = mk('p'), warn = mk('p', 'warn'), cond = mk('p', 'cond'), dim = mk('p', 'dim'), h3 = mk('h3'), bo = mk('b'), li = mk('li'), cards = mk('ul', 'cards'), lc = mk('li', 'card'), ul = a => h('ul', {}, a.map(t => li(t))), num = n => n.toLocaleString(GB), btn = (f, t) => h('button', { type: 'button', on: { click: f } }, t), h2 = (...k) => h('h2', { id: 'h', tabindex: -1 }, k), GB = 'en-GB';
@@ -197,21 +197,21 @@ async function save(c, kind) {
 async function open(file) {
   S.wait = null; if (!file) return; if (file.size > MAX) return say(M('big'), 1);
   const t = await file.text(); let v; try { v = JSON.parse(t); } catch (_) { return say(M('cut'), 1); }
-  const p = problems(v || {}); if (p.length) { tell(M('notopen') + p.slice(0, 5).join('; ') + '.', 1); return render(); }
+  const p = problems(v || {}, [FORMAT, OLD]); if (p.length) { tell(M('notopen') + p.slice(0, 5).join('; ') + '.', 1); return render(); }
   const b = await verify(v), o = { v, bad: b, hash: await sha(t), ch: changes(v, S.base) }; if (b.length) { S.wait = o; tell(M('was') + b.slice(0, 6).join(', '), 1); return render(); } show(o);
 }
 const show = o => { S.wait = null; S.opened = o; S.share = null; tell(M('opened'), 0); if (o.bad.length) tell(M('altered'), 1); const n = to(o.v.view && o.v.view.step ? o.v.view : { step: 'explore' }); location.hash === n ? render() : location.hash = n; };
-const frozen = () => { const o = S.opened, v = o.v; return h('section', { class: 'frozen', 'aria-label': 'Opened copy' }, p(bo(`Opened copy: version ${v.version}, saved ${stamp(v.saved_at)}. ${v.copy === 'shared copy' ? 'Shared copy: ' + v.omitted + '.' : 'Private working copy.'}`), M('frozen')), dim('Fingerprint: ' + o.hash), o.bad.length > 0 && warn(M('was') + o.bad.join(', ')),
+const frozen = () => { const o = S.opened, v = o.v; return h('section', { class: 'frozen', 'aria-label': 'Opened copy' }, p(bo(`Opened copy: version ${v.version}, saved ${stamp(v.saved_at)}. ${v.copy === 'shared copy' ? 'Shared copy: ' + v.omitted + '.' : 'Private working copy.'}`), M('frozen')), v.format === OLD && p(M('old')), dim('Fingerprint: ' + o.hash), o.bad.length > 0 && warn(M('was') + o.bad.join(', ')),
   o.ch.length ? [p('Since then:'), h('ul', {}, o.ch.map(c => { const n = [...S.base.evidence, ...v.evidence].find(e => e.id === c.id); return li(`${n.short} ${UI().what[c.what]}${c.now && c.was ? ` (${c.was} → ${c.now})` : ''}.`); }))] : p(M('same')),
   p(btn(() => { S.opened = null; say(M('back')); }, M('b_back')), ' ', v.statements.some(s => s.note) && btn(() => { const have = new Set(S.notes.map(x => x.id)), add = carry(v, S.base).filter(x => !have.has(x.id)), m = add.filter(x => x.review_state === AGAIN).length; S.notes.push(...add); S.meta = { version: v.version + 1, parent: `version ${v.version}, saved ${v.saved_at}` }; S.opened = null; touch(`Notes added to your draft: ${add.length}. Marked “needs another look”: ${m}.`); }, M('b_carry')))); };
 const keep = () => [h2('Keep it'), p(M('keep'))];
-/* The form, save and open parts are in night-sky.html. */
+/* The form, save and open parts: night-sky.html. */
 function fixed(r) {
   $('form').hidden = r.step !== 'questions' || !!S.opened; $('keep').hidden = r.step !== 'keep'; $('save').hidden = !!S.opened; $('held').textContent = held(); $('anyway').hidden = !S.wait; put('can', ...V().words.keep.map(t => li(t)));
   const s = S.share, inn = s ? s.statements.filter(x => x.note) : []; $('shared').hidden = !s; if (!s) return; $('copy').hidden = true;
   $('s-sum').textContent = `${s.evidence.length} evidence records, ${s.links.length} links and ${inn.length} of your ${S.notes.length} notes. ${s.omitted[0].toUpperCase() + s.omitted.slice(1)}.`; put('s-list', ...(inn.length ? inn.map(x => h('li', { class: 'note' }, x.text)) : [li(M('noneof'))]));
 }
-const draft = () => { try { S.notes.length ? localStorage.setItem(DRAFT, JSON.stringify({ notes: S.notes, meta: S.meta, unsaved: S.unsaved })) : localStorage.removeItem(DRAFT); } catch (_) { /* storage refused */ } };
+const draft = () => { try { S.notes.length ? localStorage.setItem(DRAFT, JSON.stringify({ notes: S.notes, meta: S.meta, unsaved: S.unsaved })) : localStorage.removeItem(DRAFT); } catch (_) { /* refused */ } };
 const say = (t, k) => { tell(t, k); render(); }, touch = t => { S.unsaved = true; S.share = null; draft(); say(t || 'Changed.'); };
 const ask = a => a.map(x => `${x[0]} “${x[1]}”`).join(', '), VIEWS = { find, closer, explore, questions, keep };
 function render() {
