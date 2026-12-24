@@ -1,0 +1,58 @@
+== rain-health, this branch (miniflare 4.20260730.0, workerd 1.20261217.1, esbuild 0.28.2, Node v22.24.0)
+rain-health: 87 passed, 0 failed
+== same suite, rain-health.mjs from the reviewed head 50b6c4e5
+FAIL  renewal unresolved in A, days left 13: a login is close to expiring {"ok":true,"reason":"ok"}
+FAIL  renewal unresolved in A, days left 0: a login is close to expiring {"ok":true,"reason":"ok"}
+FAIL  renewal unresolved in A, days left -1: a login is close to expiring {"ok":true,"reason":"ok"}
+FAIL  renewal unresolved in A, days left null: login expiry unknown {"ok":true,"reason":"ok"}
+FAIL  renewal unresolved in A, days left undefined: login expiry unknown {"ok":true,"reason":"ok"}
+FAIL  renewal unresolved in A, days left "13": login expiry unknown {"ok":true,"reason":"ok"}
+FAIL  renewal unresolved in B, days left 13: a login is close to expiring {"ok":true,"reason":"ok"}
+FAIL  renewal unresolved in B, days left 0: a login is close to expiring {"ok":true,"reason":"ok"}
+FAIL  renewal unresolved in B, days left -1: a login is close to expiring {"ok":true,"reason":"ok"}
+FAIL  renewal unresolved in B, days left null: login expiry unknown {"ok":true,"reason":"ok"}
+FAIL  renewal unresolved in B, days left undefined: login expiry unknown {"ok":true,"reason":"ok"}
+FAIL  renewal unresolved in B, days left "13": login expiry unknown {"ok":true,"reason":"ok"}
+FAIL  the real token store with a renewal left hanging, 13 days: a login is close to expiring {"h":{"slots":{"A":{"state":"renewal unresolved","days":
+FAIL  the real token store with a renewal left hanging, no readable expiry: login expiry unknown {"h":{"slots":{"A":{"state":"renewal unresolved","day
+rain-health: 73 passed, 14 failed
+== deliberate breaks
+rain-health [BREAK=stale-ok]: 76 passed, 4 failed
+rain-health [BREAK=silent-job]: 79 passed, 1 failed
+rain-health [BREAK=quiet-failure]: 78 passed, 2 failed
+rain-health [BREAK=login-days]: 72 passed, 8 failed
+rain-health [BREAK=one-bad-login-ok]: 73 passed, 7 failed
+rain-health [BREAK=unresolved-hides-expiry]: 66 passed, 14 failed
+rain-health [BREAK=cached]: 78 passed, 2 failed
+rain-health [BREAK=head-405]: 45 passed, 35 failed
+rain-health [BREAK=always-ok]: 62 passed, 18 failed
+rain-health [BREAK=never-recovers]: 78 passed, 2 failed
+rain-health [BREAK=no-crash]: 78 passed, 2 failed
+rain-health [BREAK=unarmed-faults]: 79 passed, 1 failed
+== result rule
+  PASS        nominal: all twelve, in time
+  PARTIAL     one channel only — login Down by email: absent
+  PARTIAL     one Down missing by email — picture stale Down by email: absent
+  FAIL        a Down on neither channel — picture stale: no Down reached him during the fault
+  FAIL        GPT's case: Down at 40, Up at 41, recovery was 35 — picture stale: no Down reached him during the fault
+  FAIL        a Down exactly at the recovery — picture stale: no Down reached him during the fault
+  FAIL        a Down timed before the fault began — picture stale: no Down reached him during the fault
+  PARTIAL     phone after recovery, email in time — picture stale Down by phone: arrived outside the fault
+  PASS, LATE  a Down 17 minutes after the fault, still during it — picture handler: first Down 17 minutes after the fault
+  PASS        one channel quick, the other 18 minutes
+  PASS        an Up that is slow but before the cutoff
+  PARTIAL     an Up after the cutoff — picture handler Up by phone: not there by the cutoff
+  PARTIAL     an Up before the recovery — login Up by phone: before the recovery
+  PARTIAL     Up before its Down on one channel — login by email: Up before Down
+  PARTIAL     no evidence for one box — login Up by email: no evidence
+  INCOMPLETE  no evidence for a Down on either channel — picture stale: cannot show a Down arrived during the fault
+  INCOMPLETE  Down absent by phone, email unknown — picture stale: cannot show a Down arrived during the fault
+  INCOMPLETE  seen only after the recovery, arrival time not shown — picture stale: cannot show a Down arrived during the fault
+  PASS        seen during the fault
+  INCOMPLETE  box left empty — picture stale: cannot show a Down arrived during the fault
+  INCOMPLETE  UptimeRobot log not read — UptimeRobot log not read
+  PARTIAL     an extra incident — UptimeRobot logged 3 expected incidents and 1 others
+  PARTIAL     log shows two incidents — UptimeRobot logged 2 expected incidents and 0 others
+  FAIL        failure wins over missing evidence elsewhere — picture handler: no Down reached him during the fault
+  sweep of 3456 combinations: 0 passes without a timely Down or with a missing box
+grade: 25 passed, 0 failed

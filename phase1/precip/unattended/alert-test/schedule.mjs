@@ -2,7 +2,7 @@
  * by the clock, so an outside watcher sees faults and recoveries with nobody touching anything. Minutes after T0:
  *   rain-login    0 to 50   one login refused                       -> 503, then 200
  *   rain-picture 15 to 35   the picture goes stale                  -> 503, then 200   (while the login fault is still open)
- *   rain-picture 55 to 75   the Worker crashes instead of answering -> Cloudflare's own error, then 200
+ *   rain-picture 55 to 75   this path's handler throws, so Cloudflare answers with its own error, then 200; rain-login stays healthy
  * With T0 = null everything is healthy, for ever. */
 import { healthRoute } from '../rain-health.mjs';
 export const T0 = null;

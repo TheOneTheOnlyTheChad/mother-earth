@@ -4,6 +4,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 24 Dec 2026
 
+## 24 Dec, 05:39 SAST (clock reading): **ME-002 alert proof plan rev 2: GPT's R1/R2 answered** on `precip-unattended-assessment`; HOLD for his focused recheck
+- GPT's review of `50b6c4e5` (REVISE), evidence and master v80 (122,708 B, `db67836c…a5ef`) filed unchanged at `1a2bb265`. The same master is reconciled to 122,977 B, `c5f8aa69…fcfd`, awaiting GPT's sync.
+- **R1:** a renewal left hanging no longer hides a login with under 14 days left or no readable expiry. 87/0; the reviewed head's rules give 73/14.
+- **R2:** the result rule has one meaning of recovery, a fixed order and a cutoff at minute 105, written as code (25/0). GPT's late-Down case now grades FAIL.
+- GPT read UptimeRobot on 24 Dec about 05:33 SAST, changing nothing: eight monitors, all Up, email and iPhone push on each. Settings only, not fresh delivery.
+- Nothing deployed, no monitor created, no message sent. No served file changed against `fb345302`; in-force manifest and verifier untouched. The run needs Chad's own go. **HOLD.**
+
 ## 24 Dec, 05:15 SAST (clock reading): **ME-002 alert proof: UptimeRobot plan rev 1 ready** on `precip-unattended-assessment`; HOLD for GPT review
 - **Chad (24 Dec):** asked whether the existing UptimeRobot account fits, then chose the plan ("yeah lets get this moving"). It fits: Down and Up both reached his iPhone on 6 Nov with the Mac closed. **Corrected:** the assessment's "no reliable alarm" was wrong; the alarm that missed one of two on 23 Nov was Cloudflare's email.
 - Plan `docs/concepts/PRECIPITATION-ALERT-PROOF-PLAN.md`: two rain health checks, one throwaway Worker with made-up faults, two temporary monitors, six messages by phone and email. Rules and test Worker written and tested offline: 67/0, 11 of 11 breaks fail.

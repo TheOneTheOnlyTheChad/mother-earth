@@ -10,10 +10,11 @@ export function pictureVerdict(cur, now) {
   if (now - end >= RH.EXPIRE_H * 36e5) return bad('picture unavailable'); if (now - end >= RH.STALE_H * 36e5) return bad('picture stale');
   if (!Number.isFinite(ran) || now - ran >= RH.RUN_MS) return bad('job not running'); return good;
 }
-/** Does a login need Chad? h = Vault.health(). An unresolved renewal is left out: the next download or two settles it as working or refused. */
+/** Does a login need Chad? h = Vault.health(). An unresolved renewal is not a problem by itself: the next download or two settles it.
+ * It never hides an expiry: its days left are checked like any other. */
 export function loginVerdict(h) {
   const s = h && h.slots; if (!s || !s.A || !s.B) return bad('login state unknown'); if (h.feed_can_log_in !== true) return bad('no working login');
-  for (const n of ['A', 'B']) { const { state, days } = s[n]; if (state === 'renewal unresolved') continue; if (state !== 'held') return bad('a login needs replacing'); if (!Number.isFinite(days) || days < 14) return bad('a login is close to expiring'); } return good;
+  for (const n of ['A', 'B']) { const { state, days } = s[n]; if (state !== 'held' && state !== 'renewal unresolved') return bad('a login needs replacing'); if (!Number.isFinite(days)) return bad('login expiry unknown'); if (days < 14) return bad('a login is close to expiring'); } return good;
 }
 /** GET or HEAD on the two exact paths. read = { pointer(), login() }. A read that fails is itself a 503, never a quiet 200. */
 export async function healthRoute(req, now, read) {
