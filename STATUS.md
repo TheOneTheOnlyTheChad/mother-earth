@@ -4,6 +4,11 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 24 Dec 2026
 
+## 24 Dec, 08:50 SAST (clock reading): **thread handover written; rain on CHRISTMAS HOLD; Bridge Programme direction filed**
+- Handover `reviews/2026-12-24-handover-rain-hold-bridge-direction.md`. Master v83 adopted unchanged at `3f69219e` (130,170 B, `d22c00e5…b992`): ME-052 / SPEC-026, specified and unselected; its full documents stay private.
+- Checks: clean export of main equal to the in-force manifest (214 paths); result rule 85/0; health rules 80/0 with the local runtime part skipped; `T0 = null`; nine key Mac mirror files identical to main; 13 remote heads.
+- Nothing deployed, created, sent, merged or selected. **HOLD.**
+
 ## 24 Dec, 06:10 SAST (clock reading): **CHRISTMAS HOLD. ME-002 alert proof plan: GPT PASS (R1 and R2), records filed.** Nothing further is selected
 - GPT's recheck of `86c84c43` (PASS), evidence and master v82 (124,862 B, `a6f12136…5639`) filed unchanged at `92b89f19`. The master is not edited here, so both copies are the same.
 - Evidence note added to the plan: "first seen" is a latest possible time; each Up is matched to its own incident's recovery and sent times before grading; a missing or disagreeing match is PARTIAL. An early Up need not create an extra incident: Claude's earlier statement that it would was wrong. No code change.
