@@ -4,6 +4,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 # 24 Dec 2026
 
+## 24 Dec, 06:10 SAST (clock reading): **CHRISTMAS HOLD. ME-002 alert proof plan: GPT PASS (R1 and R2), records filed.** Nothing further is selected
+- GPT's recheck of `86c84c43` (PASS), evidence and master v82 (124,862 B, `a6f12136…5639`) filed unchanged at `92b89f19`. The master is not edited here, so both copies are the same.
+- Evidence note added to the plan: "first seen" is a latest possible time; each Up is matched to its own incident's recovery and sent times before grading; a missing or disagreeing match is PARTIAL. An early Up need not create an extra incident: Claude's earlier statement that it would was wrong. No code change.
+- **HOLD:** `T0 = null`; no deployment, monitor, message, start date or automatic resumption. Rain branches stay unmerged. When Chad is back: re-read the branch, main, pins, both accounts and his phone. The run needs his fresh explicit go.
+- No served file changed against `fb345302`; in-force manifest and verifier untouched.
+
 ## 24 Dec, 05:56 SAST (clock reading): **CHRISTMAS HOLD. ME-002 alert proof plan rev 3: last R2 case fixed** on `precip-unattended-assessment`, for GPT's recheck
 - **HOLD on Chad's instruction:** the alert test waits until after Christmas and his return. No start date, no automatic resumption, `T0 = null`. A passed review is not a go. Rain branches stay unmerged and are not deleted; private samples stay.
 - **When he is back:** re-read the branch, main and pins, Cloudflare and UptimeRobot (contacts for Down and Up), and his phone. Then the run needs his fresh explicit go.

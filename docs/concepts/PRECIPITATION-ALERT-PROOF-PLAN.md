@@ -1,6 +1,6 @@
 # ME-002 · Alert proof with UptimeRobot — plan
 
-**Rev 3 · 24 December 2026 · branch `precip-unattended-assessment` · for GPT's focused recheck.** The code is written and tested offline. Nothing is deployed, no monitor is created and no message has been sent.
+**Rev 3 · 24 December 2026 · branch `precip-unattended-assessment` · GPT: PASS at `86c84c43`, 24 December.** This closes the plan review only; it is not a go to run. The code is written and tested offline. Nothing is deployed, no monitor is created and no message has been sent.
 
 > **CHRISTMAS HOLD.** Chad has put the run off until after Christmas and his return. **No start date is set, and nothing resumes by itself.** The start time stays empty (`T0 = null`). A passed review is not a go. When he is back: re-read the branch, main and pins, both accounts, the monitors' contact settings and his phone. Then the run needs his fresh, explicit go.
 
@@ -76,7 +76,9 @@ Twelve boxes: six messages, each by phone and by email.
 
 **"Recovery" always means the check becoming healthy again**, at minute 35, 50 or 75, confirmed in the Worker's log. It never means the Up message arriving.
 
-Three times are recorded separately: when UptimeRobot opened the incident, when it says it sent the message, and when Chad received it. **Only the last counts as received.** If the phone does not show an arrival time, the time he first saw it is used as "arrived by then".
+Three times are recorded separately: when UptimeRobot opened the incident, when it says it sent the message, and when Chad received it. **Only the last counts as received.** If the phone does not show an arrival time, the time he first saw it is used as "arrived by then". That is a latest possible time, not an arrival time.
+
+**Match before grading.** Each message is first matched to its own monitor and incident, and each Up is checked against that incident's recovery and sent times in UptimeRobot's log and the planned recovery. An early Up need not create an extra incident, so counting incidents is not enough. If the match is missing or does not agree, the result is PARTIAL. The grading code works on boxes already matched this way; it does not check the matching.
 
 The first line that fits is the result:
 
@@ -130,7 +132,7 @@ In `phase1/precip/unattended/`: `rain-health.mjs`, `rain-health.test.mjs` and `a
 - Result rule: **85/0**. The reviewed `db02cdf6` rule gives **78/7** on the same checks: GPT's six cases and the sweep.
 - Bundle not armed: 3,041 B, `70f9560c43c9436172ee61e1788da492c8b2a400c9529690cd8a7d5bf8116fc8`.
 - UptimeRobot and Cloudflare: GPT's 24 December readings (05:33 and 05:45 SAST; eight monitors all Up, the original two Workers and two buckets, no rain-test resources), relayed by Chad and not repeated by Claude; `reviews/2026-11-06-hub-health.md`; `docs/concepts/EARTH-FROM-SPACE-INDEPENDENT-MONITORING-PROPOSAL.md` section 12.
-- GPT's review and recheck: `reviews/2026-12-24-precip-alert-proof-plan-review-gpt.md`, `reviews/2026-12-24-precip-alert-proof-plan-recheck-gpt.md`.
+- GPT's review and recheck: `reviews/2026-12-24-precip-alert-proof-plan-review-gpt.md`, `reviews/2026-12-24-precip-alert-proof-plan-recheck-gpt.md`, `reviews/2026-12-24-precip-alert-proof-plan-rev3-recheck-gpt.md`.
 
 ## Asked of Chad, after Christmas
 
