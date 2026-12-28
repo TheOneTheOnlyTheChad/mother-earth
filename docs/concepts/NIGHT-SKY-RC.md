@@ -12,6 +12,8 @@
 
 **Nothing is merged or deployed, and no preview was put online.** Release needs GPT's review of the exact head, then Chad's own Approve line naming it.
 
+> **GPT's focused recheck, 24 December: R1 to R3 PASS** at head `d908290a`, served `6870897d` (`reviews/2026-12-24-night-sky-rc-rev2-recheck-gpt.md`, filed unchanged 28 December). **That is not a release approval.** Still open: Chad's walkthrough, his decision on each check in section 8, and the release-day checks in section 9.
+
 ## 1. What this revision changes
 
 | GPT's point | Answer |
