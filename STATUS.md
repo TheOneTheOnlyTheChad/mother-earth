@@ -6,6 +6,16 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 *Earlier 24 Dec entries are on `precip-unattended-assessment` (rain, handover) and `night-sky-stage-a` (assessment).*
 
+## 28 Dec, 13:11 SAST (clock reading): **Night-sky purpose and upkeep proposal ready for GPT** (records only; not merged, not deployed); HOLD
+- **Chad (28 Dec, verbatim):** "Bro, pick up backlog v91 and prepare one bounded night-sky purpose/upkeep proposal on the existing night-sky-rc branch, then return the exact candidate for GPT’s review."
+- Proposal: `docs/concepts/NIGHT-SKY-RC.md`, part A. **Recommends revise, then release.** Served files unchanged at `6870897d`; main `b43b68b6`; the 218-path manifest still matches.
+- **Found while testing the sources:** the company's letter of 21 Dec is now read in full. The page's "We have not seen that request" is no longer true. The line "Sources last checked 24 December 2026" also covers two sources read in November. **Neither line is changed yet.**
+- Upkeep proposed: study and counts dated; US approval status checked monthly while pending. **Nothing is scheduled, automated or promised on the page.**
+- The FCC's document search works by file number and shows no ruling. That was a test of the source, not the release-day check.
+- **Master: v91 plus this proposal, for GPT's sync: 147,507 B, `188626297a1edcade6cc301e3f1c47d285a388c4404e174bed348283e6e76220`.** The full Bridge direction stays private.
+- **Open for Chad:** P1 to P5 in part A. Saving and reopening are still unreported; no untested check is waived.
+- ME-017 cleanup is untouched. Rain stays on **CHRISTMAS HOLD**, `T0` null; return checks and Chad's fresh explicit run go required. **HOLD.**
+
 ## 28 Dec, 12:12 SAST (clock reading): **GPT's R1–R3 recheck PASS filed; try-it copy ready for Chad's walkthrough** (not merged, not deployed); HOLD
 - **Chad (28 Dec, verbatim):** "Bro, pick up GPT’s focused recheck and backlog v90, then prepare the latest night-sky try-it copy for my walkthrough."
 - Checked fresh: `night-sky-rc` `d908290a`, served `6870897d`, main `b43b68b6`, 16 heads, none moved since 24 Dec. **This filing is records only; no served file changes.** GPT's PASS names `d908290a`; a later head needs its own check before any approval.

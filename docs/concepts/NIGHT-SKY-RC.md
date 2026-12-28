@@ -12,7 +12,154 @@
 
 **Nothing is merged or deployed, and no preview was put online.** Release needs GPT's review of the exact head, then Chad's own Approve line naming it.
 
-> **GPT's focused recheck, 24 December: R1 to R3 PASS** at head `d908290a`, served `6870897d` (`reviews/2026-12-24-night-sky-rc-rev2-recheck-gpt.md`, filed unchanged 28 December). **That is not a release approval.** Still open: Chad's walkthrough, his decision on each check in section 8, and the release-day checks in section 9.
+> **GPT's focused recheck, 24 December: R1 to R3 PASS** at head `d908290a`, served `6870897d` (`reviews/2026-12-24-night-sky-rc-rev2-recheck-gpt.md`, filed unchanged 28 December). **That is not a release approval.** *28 December: part A proposes a purpose, an upkeep arrangement and two corrections, for review.* Still open: Chad's walkthrough, his decision on each check in section 8, and the release-day checks in section 9.
+
+## A. Proposal, 28 December: purpose, upkeep and release
+
+**For GPT's review, then Chad's decision. Nothing in this part is selected.** The served files are unchanged. Sections 1 to 12 below are the reviewed record.
+
+**Recommendation: revise, then release. Not as it stands.** The page is useful enough to keep. But one line on it is no longer true, and one date line says more than we checked (A3).
+
+### A1. What it adds to Mother Earth
+
+There is one Mother Earth. This page is a place inside it, not a separate product. The question asked here was: **what can someone explore or understand afterwards that they could not before?**
+
+| What it adds | Before | What supports it |
+|---|---|---|
+| **Explore "what if"** | The Earth page shows where catalogued objects are. It does not say how bright they are | Four futures from one study, with their assumptions |
+| **Tell kinds of evidence apart** | Counts, models and decisions sat on different pages, or nowhere | Each card says whether it is a count, a model, a decision or a request |
+| **Inspect connections** | We found no other page that formally links evidence to what it supports | Eight links, each with a reason and a limit. Some are refused, and say why |
+| **Keep questions** | We found no way to write notes on any other page | Notes, private or shareable |
+| **Return** | We found no way to save an investigation on any other page | A saved file reopens as it was |
+
+**Tests show these work. They do not show that people find them useful.** Chad has looked at it and likes it. That is good feedback from the owner, not evidence about other readers. Nobody else has tried it.
+
+**What counts against it**
+
+- **It is nearly a dead end.** The only ways on to the rest of Mother Earth are Home and Sources. That is thin for following a curiosity. Links to the satellites and night lights it discusses would help. They are not part of this proposal.
+- The way in is one link, and easy to miss.
+- It covers one study and one country's decision, with no measurement from the ground.
+- It needs looking after, because one part can change at any time.
+
+**What each answer would mean**
+
+| Answer | When it would be right |
+|---|---|
+| **Revise, then release** *(recommended)* | The two corrections in A3 are made and pass review, saving and reopening work for Chad, and he settles the open checks |
+| **Defer** | Chad wants other readers to try it first, or wants better ways on before it goes out |
+| **Do not release** | Readers take "what if" for a forecast and wording cannot fix it, or saving and reopening fail and cannot be fixed. That it is already built is not a reason to release it |
+
+If Chad wants no upkeep, the page can still go out, but only with its approval section plainly dated as a past record.
+
+### A2. Upkeep
+
+**Two behaviours on one page**
+
+| Material | Behaviour |
+|---|---|
+| The study, our counts, CelesTrak's figure, night lights, ESO's statement | **Dated.** Left as they are |
+| The US approval, the challenge and the company's request | **Status checked**, on the cadence Chad chooses |
+
+**Dated does not mean excused.** A known error is corrected whenever it is found: a journal correction, word from the author on the mirror figures, a withdrawn source, or anyone showing us we are wrong. The old version stays in the history.
+
+**How often: Chad's choice**
+
+| Option | For | Against |
+|---|---|---|
+| **Monthly while anything is pending** *(recommended)* | Fits how slowly these move. The groups say a similar request of theirs, filed 6 August, was still waiting on 23 December | A ruling could be up to a month old before we see it |
+| Weekly while pending | Catches a ruling sooner | Many checks with nothing to report, and easier to miss |
+| None | No promise to break | The section must read as a past record |
+
+Always, whichever is chosen: **on release day**, and before any later release that touches the page. Also when Chad or GPT hears of a ruling, a court case or a change to the approval. **Monthly checking ends** once both requests are settled, with one last update.
+
+**Where to look, tested 28 December**
+
+| Source | Result |
+|---|---|
+| **[FCC document search, by file number](https://www.fcc.gov/edocs/search-results?t=quick&search=SAT-LOA-20260108-00016)** | **Works.** Two results: the order, and the February notice accepting the application. No ruling. A search for "Starmind" adds only the news release |
+| The order's own text | Opened on 24 December |
+| The challenge, lawyers' copy | Opened on 24 December |
+| The company's letter, on the regulator's server | The link downloads a file instead of opening a page |
+| The regulator's filing system itself | **Has not opened for us.** Filings may exist that we have not seen |
+
+The first row shows what the regulator **released**. It does not show what others **filed**. News can prompt a check. It cannot count as one.
+
+**This was a test of the sources, not the release-day check.** That is still to do.
+
+**Who does it.** Claude, at the first Mother Earth session on or after the due date, as part of reading in. GPT sees the same due date and can ask for it. Neither watches between chats. **If no session is opened, no check happens.** This makes the due date the reminder rather than Chad's memory, but it still depends on a session. Automation would be a separate decision.
+
+**What counts as a check.** The FCC search loads and is read, and any new document in it is read. The record then holds the date and time, the addresses, what loaded, what failed and the result.
+
+| If | Then |
+|---|---|
+| **Nothing changed** | Log it in REGISTER. No release. The page keeps its older date, which stays true |
+| **Something changed** | An identified candidate with new pins, GPT's review, then Chad's Approve line |
+| **The search does not load** | Log a failed check. **The "last checked" date does not move.** Try again next session |
+| **More than 14 days overdue** | Marked overdue in the record, and done first at the next session |
+| **Two in a row missed** | The arrangement is not working. Chad chooses: change it, or make the section a past record |
+
+**Keep the dates apart.** The investigation has its date. The approval check has its own. Every source card keeps the date we read it. A check of one never moves another.
+
+**The page should not promise a cadence.** It should only say when the status was last checked.
+
+### A3. What must change before release
+
+**Found while testing the sources: the company's letter of 21 December can now be read.** It was read in full on 28 December, about 13:10 SAST: 3 pages, 581,999 B, sha256 `572c60301e93cc773544094e86837bb51152a4c89c5584210f5fc2557d91303a`. It came from the regulator's attachment address. A copy is on Chad's Mac and not in Git.
+
+| The company asks | Why it matters here |
+|---|---|
+| That a missed deadline may **cap** the approval, not cancel it | The groups called this removing the cancelling rule. The letter also says what would replace it |
+| That heights **up to 2,000 km** be allowed | The page gives the order's 500 to 1,002 km. The study stops at 1,000 km |
+| For a lighter filing in some cases above 600 km | The page says a further application is needed |
+
+It calls these clarifications. **It does not say whether the company accepts the approval as it stands.** We have seen no answer from the regulator. The order's own terms on the page are still quoted correctly.
+
+**Two lines need correcting**
+
+| Where | Now | Problem |
+|---|---|---|
+| "Who decides", *What may change* | "We have not seen that request, or a ruling on either." | **No longer true.** We have read it |
+| Top of the page | "Sources last checked 24 December 2026." | **Too broad.** Two of its sources were read on 2 and 15 November, as their own cards say. Sources has a similar line |
+
+**Proposed visible wording. Not applied.**
+
+| Place | Wording |
+|---|---|
+| Top of the page | "A dated investigation, not a live feed. Put together 24 December 2026. US approval status last checked *[date]*. Each source card gives its own date. Nothing you write here is sent anywhere." |
+| *What may change* | "On 21 December the company asked for a missed deadline to cap the approval, not cancel it; for heights up to 2,000 km; and for a lighter filing in some cases above 600 km. We have seen no answer, and no ruling on the challenge." |
+| Approval card, *When it applies* | "…no ruling seen by *[date]*." |
+| Sources | The same facts, the letter cited, and separate dates |
+| **A new card, "The company's request"** | Its source, what it asks, what it leaves open, and a link to the approval |
+
+**Measured in a scratch copy, not on this branch**
+
+| Version | Data file | Limit now | |
+|---|---|---|---|
+| Lines only | 40,084 B | 40,000 B | 84 B over. Could be trimmed to fit |
+| **Lines and the new card** *(recommended)* | 41,938 B | 40,000 B | **Needs a new limit of 42,000 B** |
+
+The card is worth it: the page's claims rest on source cards, and without one this claim would have none. The script and style do not change. In the scratch copy the rules suite gave 85 passed and 2 failed. The two were the size limit and the check that expects the old wording. No browser suite was run on it.
+
+**Lines a status change can touch:** the approval card (dates, conditions, limits), the challenge card, the new card, the links between them, the "approval, in part; challenged" label, all of "Who decides", the list of gaps, the date line, the Sources section and REGISTER.
+
+### A4. Release position
+
+- **Chad's walkthrough is not complete.** He has viewed the page and likes it. Saving and reopening are not yet reported.
+- **Every row in section 8 still stands.** None is waived, deferred or moved by this proposal.
+- **The release-day checks in section 9 still stand.**
+- Four questions apply across Mother Earth: where am I, what am I looking at, where next, how do I get back. No review of the whole site is selected, and none is claimed here.
+
+### A5. Chad's decisions
+
+| | Decision | Recommended |
+|---|---|---|
+| **P1** | Revise then release, defer, or do not release | Revise, then release |
+| **P2** | Status check: monthly, weekly or none | Monthly while pending |
+| **P3** | Correct the lines and add the card, with a 42,000 B data limit; or lines only | Lines and card |
+| **P4** | Saving and reopening on his Mac | Finish and report |
+| **P5** | Each untested row in section 8: before release, or named and deferred | One decision for each |
+
+**P3 changes served files.** It needs Chad's go, a new freeze, new pins, the test suites and GPT's recheck. Until then the candidate below stays exactly as reviewed, and **should not be approved for release as it stands**.
 
 ## 1. What this revision changes
 
@@ -67,7 +214,7 @@ All six fit. This is our arithmetic. The paper does not say it and we did not as
 | **Approval** | DA 26-1273 stands as released on 25 November: in part, with conditions, by one bureau. Effective on release |
 | **Acceptance** | The company has 30 days from release to decline the grant as conditioned. No answer in that time is formal acceptance. **The order gives no calendar date, and neither do we.** We found no answer from the company |
 | **Challenge** | An Application for Review by three groups, submitted 23 December. A request, not a ruling. We have seen no ruling |
-| **Possible change** | **The groups say** the company asked on 21 December for the missed-deadline rule to be removed. We have not seen that request |
+| **Possible change** | **The groups say** the company asked on 21 December for the missed-deadline rule to be removed. We have not seen that request. *(28 December: now read. See A3)* |
 | **Deployment** | None claimed. Approved is not launched |
 | **Assumed brightness** | The study's assumption. The order requires none |
 | **Purpose and benefit** | The purpose is quoted as the order's or the company's. **No measured benefit is held** |
@@ -224,4 +371,4 @@ Its full journey is still unconfirmed in the Claude desktop app and on phones. G
 
 **Personal material:** none is in the page, data, tests, pictures or records. ME-017 is separate, private and unapplied. **Rain:** CHRISTMAS HOLD, `T0 = null`; return checks and Chad's fresh explicit run go required.
 
-**HOLD** for GPT's recheck.
+**HOLD** for GPT's review of part A, then Chad's decisions.
