@@ -11,7 +11,7 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 - Checked fresh: `night-sky-rc` `d908290a`, served `6870897d`, main `b43b68b6`, 16 heads, none moved since 24 Dec. **This filing is records only; no served file changes.** GPT's PASS names `d908290a`; a later head needs its own check before any approval.
 - Filed unchanged: `reviews/2026-12-24-night-sky-rc-rev2-recheck-gpt.md` (10,951 B, `0d8388fa…24ca`). **Master v90 adopted unchanged** (143,283 B, `78abb649…c484`); no newer decision conflicted. GPT's PRIVATE zip was not opened or copied.
 - **Try-it copy:** the reviewed bytes, `2c61c473…b627`, placed on the Mac and opened in Chrome as a local file. The page's script started there and changed step. Saving and reopening were run on the same bytes from a local file in container Chromium, not in Chad's Chrome.
-- **Connections, read-only:** Mac folders, GitHub read and push dry run, Chrome extension, in-app browser and the Cloudflare connector work. The Cloudflare and UptimeRobot websites are signed out in both browsers. No monitor, alert or setting was touched.
+- **Connections, read-only:** Mac folders, GitHub read and push dry run, Chrome extension, in-app browser and the Cloudflare connector work. The Cloudflare and UptimeRobot websites were signed out at first; on a second look both are signed in, in Chrome. They were signed out in the in-app browser when checked. No monitor, alert or setting was touched.
 - **Open for Chad:** the walkthrough, then a decision on each unrun check. **Release-day source checks are outstanding.**
 - ME-017 cleanup is untouched. Rain stays on **CHRISTMAS HOLD**, `T0` null; returning home does not restart it. Return checks and Chad's fresh explicit run go required. **HOLD.**
 
