@@ -2,9 +2,21 @@
 
 Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 Nov). Current state and next steps: `HANDOVER.md`.
 
-# 24 Dec 2026
+# 24 to 29 Dec 2026
 
 *Earlier 24 Dec entries are on `precip-unattended-assessment` (rain, handover) and `night-sky-stage-a` (assessment).*
+
+## 29 Dec, 10:52 SAST (clock reading): **Night-sky candidate 3 ready for GPT** (not merged, not deployed); HOLD
+- **Chad (29 Dec, verbatim):** "Go, bro—proceed with the selected bounded night-sky revision." He confirmed P1 to P5 the same morning.
+- Filed unchanged: `reviews/2026-12-28-night-sky-purpose-upkeep-review-gpt.md` (9,471 B, `b1f4ffcd…596e`). **Master v92 adopted unchanged** at `30d078b9` (149,788 B, `ee674f9d…43d0`). Heads checked first: main `b43b68b6`, `night-sky-rc` `5cad8fc3`, 16 heads; nothing had moved.
+- **Served files refrozen at `e63d4b2e5fb4e2723ed0333d4ffd9b566e6a7cd3`.** Manifest 218 paths `614abc74…903a`; verifier `487dc326…1df3`, 218/218 on a local copy. Data 41,985 of 42,000 B. Record: `docs/concepts/NIGHT-SKY-RC.md`.
+- **Corrected:** the company's letter is cited and carded as a request, with its disposal condition; the approval check has its own date; no line speaks for all sources.
+- **US approval status check, about 10:30 SAST: successful.** No answer to the company and no ruling seen. **Not the release-day check; the first monthly due date stays unset.** Nothing is scheduled.
+- **Found, not changed:** condition 4 and paragraph 11 of the order cover different satellites. Our older label joins them. For GPT and Chad.
+- Tests: all night-sky suites pass on the candidate, two after a rerun explained in the record. The 452 carried failures match main one for one.
+- **Open:** GPT's review; Chad's save and reopen test on the new try-it copy; the release-day check; Chad's own Approve line. Real phone and touch, Safari, screen reader, second computer and wider readers are **deferred by Chad for this release and untested**.
+- Collectors, read-only: ships clean at 10:14 and aircraft clean at 10:40 SAST, after failed uploads earlier in the morning.
+- ME-017 cleanup is private and unapplied. Rain stays on **CHRISTMAS HOLD**, `T0` null; being home does not restart it. Return checks and Chad's fresh explicit run go required. **HOLD.**
 
 ## 28 Dec, 13:11 SAST (clock reading): **Night-sky purpose and upkeep proposal ready for GPT** (records only; not merged, not deployed); HOLD
 - **Chad (28 Dec, verbatim):** "Bro, pick up backlog v91 and prepare one bounded night-sky purpose/upkeep proposal on the existing night-sky-rc branch, then return the exact candidate for GPT’s review."
