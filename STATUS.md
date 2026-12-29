@@ -6,6 +6,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 *Earlier 24 Dec entries are on `precip-unattended-assessment` (rain, handover) and `night-sky-stage-a` (assessment).*
 
+## 29 Dec, 14:51 SAST (clock reading): **Organic soil merged and closed out** (ME-020); Night sky navigation assessment next
+- **Chad's Approve line** named `f6e13e7ef419eda4aebee1d92760e10a8b07dc07`; GPT's final recheck is PASS. Merge `fb02e7a1e4462371f60c1639d43522146c32844d`, contents equal to the approved commit. No served file changed; 218-path pins unchanged.
+- **Branch retired** after two recovery tests: **14 heads**, the other 13 unmoved. Close-out: `reviews/2026-12-29-organic-soil-closeout.md`.
+- GPT's recheck receipt and next master are filed later, on Chad's instruction.
+- **Correction:** commit `6cf0c994` carries only the close-out record. Its message also names these status updates, which are in the commit after it.
+- **Next:** the Night sky tab and shared Menu assessment, for GPT's review before any build. **Rain:** preparation only, unarmed, `T0` null; no readiness checks or tests yet.
+
 ## 29 Dec, 14:28 SAST (clock reading): **GPT's two reviews PASS and master v98 filed**; Chad's work order recorded; HOLD for his Approve line on the soil records
 - Filed unchanged, hashes checked against GPT's originals: `reviews/2026-12-29-night-sky-closeout-verification-gpt.md` (4,908 B, `5e2355dc…d1f9`, **PASS** at main `904d5f3c`), `reviews/2026-12-29-organic-soil-version-check-review-gpt.md` (3,374 B, `8c74621a…19ea`, **PASS** at `6005b0bc`), and **master v98** as `docs/BACKLOG.md` (165,793 B, `9db80d64…52a3`).
 - **Chad's work order (29 Dec):** 1. close out organic soil; 2. a dedicated **Night sky tab** (ME-052), assessment first, for GPT's review; 3. return to rain preparation. Each is finished before the next starts. This is later than v98, which still lists the navigation change as unselected.
