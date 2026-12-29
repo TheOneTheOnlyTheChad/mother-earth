@@ -6,6 +6,12 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 *Earlier 24 Dec entries are on `precip-unattended-assessment` (rain, handover) and `night-sky-stage-a` (assessment).*
 
+## 29 Dec, 15:10 SAST (clock reading): **Night sky tab and shared Menu: assessment ready for GPT** (ME-052; docs only, branch `night-sky-nav-assessment`)
+- `docs/concepts/NIGHT-SKY-NAV-ASSESSMENT.md` rev 1. Recommended: Night sky after Sun in every tab row and Menu; two rows of four tabs up to 539 px, a full-width row from 540 to 1023 px, one row from 1024 px. No label gets smaller.
+- Measured in desktop Chromium: 1,184 page loads, no new overflow. `signals-nav` baseline on main 3,886/0. Real phones, Safari and screen readers untested.
+- After the soil close-out, the live check at main `60745c06` was **218/218, manifest matches**, 14:53:24 to 14:54:58 (summary kept, not the rows).
+- Nothing built, no served file changed. **HOLD** for GPT's review, then Chad's D1 to D6. **Rain:** preparation only, unarmed, `T0` null.
+
 ## 29 Dec, 14:51 SAST (clock reading): **Organic soil merged and closed out** (ME-020); Night sky navigation assessment next
 - **Chad's Approve line** named `f6e13e7ef419eda4aebee1d92760e10a8b07dc07`; GPT's final recheck is PASS. Merge `fb02e7a1e4462371f60c1639d43522146c32844d`, contents equal to the approved commit. No served file changed; 218-path pins unchanged.
 - **Branch retired** after two recovery tests: **14 heads**, the other 13 unmoved. Close-out: `reviews/2026-12-29-organic-soil-closeout.md`.

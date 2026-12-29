@@ -1,0 +1,8 @@
+today, by Back link | draft stored true | went to index.html | note back 1
+   half-typed text kept: false
+proposal, by Tides tab | draft stored true | went to tides.html | note back 1
+   half-typed text kept: false
+proposal, by Back link | draft stored true | went to index.html | note back 1
+   half-typed text kept: false
+proposal, by Menu | draft stored true | went to sun.html | note back 1
+   half-typed text kept: false
