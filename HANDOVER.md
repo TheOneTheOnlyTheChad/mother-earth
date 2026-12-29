@@ -3,7 +3,7 @@
 Rev 2 (compact), 10 Dec 2026 · Claude. This file no longer accumulates thread blocks. The previous HANDOVER.md (12 Nov header, with every "NEXT THREAD STARTS HERE" block and live-state row up to 10 Dec) is preserved byte-for-byte in **`docs/archive/boot/HANDOVER-FULL-2026-12-10.md`** (sha256 `70f443a6…0a69`) and in Git history. Older records that cite "HANDOVER §0", "§0a" or "§1" point into that full copy.
 
 ## Current handover
-**`reviews/2026-12-29-handover-night-sky-closed-rain-readiness.md`** (29 Dec 2026; Project copy `claude/HANDOVER-CURRENT.md`). Night sky is released and closed out (merge `93362f1e`, 218-path pins `e1a15864…bbc0` / `84dabee6…9528`, 14 branches). Rain's readiness read-through is next, read-only; rain is unarmed, `T0` null. It governs where the 23 Dec summary below differs.
+**`reviews/2026-12-29-handover-night-sky-closed-rain-readiness.md`** (29 Dec 2026; Project copy `claude/HANDOVER-CURRENT.md`). Night sky is released and closed out (merge `93362f1e`, 218-path pins `e1a15864…bbc0` / `84dabee6…9528`, 14 branches at that point). **Chad's later work order, 29 Dec, governs what is next:** organic-soil close-out, then a dedicated Night sky tab (assessment first), then rain's read-only readiness read-through on his go; rain is unarmed, `T0` null. It governs where the 23 Dec summary below differs.
 
 **Method and setup reference, superseded as current:** **`reviews/2026-12-23-handover-me015-fixes-closed-hold.md`** (23 Dec). It superseded `reviews/2026-12-22-handover-r6-closed-backlog-hold.md`, which stays the R6 / XRS reference, and through it `reviews/2026-12-22-handover-ux-tidy-closed-xrs-next.md`, which stays the ME-013 reference, and through it the Animals, Tides, Timeline, Sun programme, Sun viewer, Moon viewer, SIGNALS tiles, GloTEC, hub 0.6.26 and SIGNALS programme handovers, each kept as its feature's reference.
 
@@ -18,7 +18,7 @@ Rev 2 (compact), 10 Dec 2026 · Claude. This file no longer accumulates thread b
 - **Carried:** Animals suite 133/1 (A22, an explained historical release check; not green). `quakes-ships-status-ui` 124/0, `osmc-reliability-ui` 42/0 and `place-ui` 36/0 since the 23 Dec repair; all device and browser checks untested, not passed (ME-014); the live-evidence limits in the handover §3.
 - **ME-015 health/freshness assessment: complete and filed 23 Dec.** ME-015 stays open; fixes A–D were released 23 Dec (`docs/concepts/ME-015-FIXES-RC.md` §9). `reviews/2026-12-23-me015-assessment-closeout.md`.
 - **Hub 0.6.26**, unchanged. **10 remote heads** including main, after the carried-test close-out.
-- **Raise only, don't act:** the organic-soil check around 25 Dec; ATAP only after 15 Jan 2027, drafted to Chad first.
+- **Raise only, don't act:** the next organic-soil check around 25 Jan 2027 (the December check was done 29 Dec); ATAP only after 15 Jan 2027, drafted to Chad first.
 
 ## Rule for future handovers
 Write each thread's handover as its own file under `reviews/` (or `docs/` when it is a programme document), update the pointer above and `START-HERE.md` §2, §5 and §6, and replace `claude/HANDOVER-CURRENT.md` in the Project. Do not append thread blocks here.
