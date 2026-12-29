@@ -7,7 +7,7 @@ const R = globalThis.NIGHTSKY, csv = readFileSync(new URL('./counts.csv', import
 const FCC = 'https://docs.fcc.gov/public/attachments/DA-26-1273A1.pdf';
 const E = (id, short, title, kind, state, o) => ({ id, rev: 1, short, title, kind, state, admitted: true, visibility: 'shareable', supersedes: null, withdrawn: null, ...o });
 const conditions = [
-  ['Condition 4; para. 11', 'Before putting up any satellite meant to work above 600 km, the company must apply to change the licence, with a full debris plan. Four of the six planned height bands are above 600 km.'],
+  ['Para. 11; compare condition 4', 'Before putting up any satellite meant to work above 600 km, the company must apply to change the licence, with a full debris plan. Four of the six planned height bands are above 600 km.'],
   ['Condition 10', 'Deadlines to have satellites working: one by 25 Nov 2033, 10% by 2035, half by 2038 and all by 25 Nov 2040. Otherwise the approval lapses as the order sets out.'],
   ['Condition 6', 'A report every six months: close approaches, satellites removed, satellites that re-entered, and how many are up and where.'],
   ['Conditions 1 to 3', 'Its radio links are for backup and emergencies only, and must not interfere with others.'],

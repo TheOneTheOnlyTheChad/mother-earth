@@ -22,6 +22,8 @@ const DATA = 'assets/night-sky/investigation.json', BREAKS = {   // each: text i
   'unknown-guessed': ["r.no.push([k.slice(0, 20), t])", ''],
   'rounding': ['toPrecision(3)', 'toPrecision(1)'],
   'request-as-approved': ['500 to 1,002 km up, called Starmind', '500 to 2,000 km up, called Starmind', DATA],
+  'labels-joined': ['Para. 11; compare condition 4', 'Condition 4; para. 11', DATA],
+  'difference-hidden': ['says condition 4 and paragraph 11 of the order differ above 600 km. We checked: they do.', 'cites the order.', DATA],
   'lapse-softened': ['Otherwise the approval lapses as the order sets out.', 'Otherwise the approval is capped.', DATA],
   'condition-dropped': [', unless they also need a waiver of the rules on disposing of them after use', '', DATA],
   'request-as-ruling': ['A request is not a change. We have seen no answer.', 'The approval has changed.', DATA],
@@ -58,6 +60,7 @@ ok('the challenge is a request, not a ruling, and is linked to the order', E(bas
   ok('all three things it asks are there', [/missed deadline may cap the approval, not cancel it/, /up to 2,000 km be allowed/, /above 600 km need only a supplement, not a licence change/].every(r => r.test(q.value)) && [/missed deadline may cap the approval/, /up to 2,000 km/, /above 600 km/].every(r => r.test(w) && r.test(src)), q.value);
   ok('its disposal condition is kept, on the card and in Sources', /unless they also need a waiver of the rules on disposing of/.test(q.value) && /unless they also need a waiver of the rules on disposing of/.test(src));
   ok('it is linked to the order as a request, not a change', !!l && l.to === 'E5@2' && l.verdict === 'update' && /A request is not a change/.test(l.limit) && /none of this is approved/.test(q.limits.join()) && /neither changes the approval/.test(src), l);
+  ok('the rule for heights above 600 km is given as paragraph 11, and condition 4 as something to compare, not as the same rule', o.conditions[0][0] === 'Para. 11; compare condition 4' && /^Before putting up any satellite meant to work above 600 km/.test(o.conditions[0][1]) && !/Condition 4; para/.test(JSON.stringify(base)), o.conditions[0]); ok('the reader is told the two passages differ, and not which one governs', /says condition 4 and paragraph 11 of the order differ above 600 km\. We checked: they do\./.test(q.method) && !/(overrides|prevails|takes precedence|governs)/i.test(JSON.stringify([q, o, l]) + w + src));
   ok('acceptance is left open', /accepts the approval: it does not say/.test(q.limits.join()) && /Whether the company accepted/.test(o.limits.join()) && /does not say whether the company accepts the approval/.test(src));
   ok('the approval still says what the order says', /500 to 1,002 km up/.test(o.population) && !/2,000/.test(JSON.stringify(o)) && /Otherwise the approval lapses/.test(o.conditions[1][1]) && /The approval lapses if deadlines/.test(w));
   ok('nothing still says the request was not seen', !/not seen (that|the company’s) request|The groups say/.test(w + src + JSON.stringify(base)));
