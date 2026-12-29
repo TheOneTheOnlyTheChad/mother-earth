@@ -6,6 +6,13 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 *Earlier 24 Dec entries are on `precip-unattended-assessment` (rain, handover) and `night-sky-stage-a` (assessment).*
 
+## 29 Dec, 13:20 SAST (clock reading): **GPT's candidate-5 recheck PASS filed; final filing check found nothing new** (not merged, not deployed); HOLD for Chad's own Approve line
+- Filed unchanged at `f9f0a4fe`: `reviews/2026-12-29-night-sky-rc-rev5-recheck-gpt.md` (10,427 B, `838a25eb…03d4`) and **master v96** (157,283 B, `43278623…094e`). Heads first: main `b43b68b6`, `night-sky-rc` `c5d22429`, 16 heads; nothing had moved. v96 keeps every v95 decision and takes in candidate 5's outcome.
+- **Final filing-system check, 13:17 to 13:19 SAST: successful, no material change.** 1,556 entries, none added since 12:00; newest 28 Dec. The Erratum and both orders are byte for byte as read. No access failure. It was before Washington's working day, so the list is looked at once more immediately before any merge. Details: `docs/concepts/NIGHT-SKY-RC.md` section 9.
+- **Served files unchanged since GPT's review:** freeze `ef2c7338`, manifest `e1a15864…bbc0`, verifier `84dabee6…9528`.
+- **Rain: Chad lifted the Christmas hold on 29 Dec.** Night sky first; preparation only, unarmed, `T0` null. No tests, monitors, alerts, arming or start; readiness checks and his fresh explicit run go are still required. The hold entries below stay as history.
+- First monthly approval check: 29 January 2027 if released on 29 Dec; it moves with the release day. The five device and reader checks stay **deferred and untested**. ME-017 is private and unapplied. **HOLD.**
+
 ## 29 Dec, 12:29 SAST (clock reading): **Release-day check found the US order was withdrawn and reissued; night-sky candidate 5 returned** (not merged, not deployed); HOLD for GPT's focused recheck
 - **Chad (29 Dec, verbatim):** "Bro, proceed with the final night-sky release preparation. We intend to release today if the remaining checks clear."
 - Filed unchanged at `6dd47747`: `reviews/2026-12-29-night-sky-rc-rev4-recheck-gpt.md` (7,633 B, `57a671a3…59be`) and **master v94** (150,464 B, `4c246c48…1e4f`). Heads first: main `b43b68b6`, `night-sky-rc` `258585c1`, 16 heads; nothing had moved.

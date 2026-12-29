@@ -1,6 +1,6 @@
 # Night sky: release candidate, revision 5
 
-**ME-052 / SPEC-026 · 29 December 2026 · Claude · for GPT's focused recheck, then HOLD.**
+**ME-052 / SPEC-026 · 29 December 2026 · Claude · GPT's focused recheck: PASS. HOLD for Chad's own Approve line.**
 
 > **The release-day check found a material change.** On 28 December the FCC's Space Bureau withdrew its November order and reissued it as **DA 26-1384**, with changes on all three points the company had raised. Revision 4 described the withdrawn order. This revision corrects that (section 1).
 
@@ -8,11 +8,12 @@
 |---|---|
 | **Branch** | `night-sky-rc`, from `night-sky-preview` `1bd404dbd41a89f983dece953b9cbf7e35444fff` |
 | **Served candidate** | **`ef2c7338f90cfc40e8b183105a4a805f379192fd`**. Its served files are frozen; later commits are records and one test file (section 7) |
-| **Exact head to review** | The tip of `night-sky-rc`, given in the message with this record |
+| **Head GPT reviewed** | `c5d22429a5b4824fcd8c2ffc162a3150caf7745d`: **PASS**, `reviews/2026-12-29-night-sky-rc-rev5-recheck-gpt.md`, filed unchanged (10,427 B, `838a25eb…03d4`) |
+| **Exact head to approve** | The tip of `night-sky-rc`, given in the message with this record. Only records were added after GPT's review |
 | **Replaces** | Head `258585c1`, served `03238d81`: GPT's recheck was PASS on R1 and R2 (`reviews/2026-12-29-night-sky-rc-rev4-recheck-gpt.md`, filed unchanged, `57a671a3…59be`). That PASS does not carry over to the changed files |
 | **Base main** | `b43b68b6e263af92e5fab780c62064044bb652f4`, unchanged |
 
-**Nothing is merged or deployed, and no preview was put online.** Release needs GPT's review of the exact head, the open items in section 9, then Chad's own Approve line naming the commit.
+**Nothing is merged or deployed, and no preview was put online.** Release needs Chad's own Approve line naming the commit (section 9).
 
 ## A. Purpose, upkeep and decisions
 
@@ -335,11 +336,26 @@ Run by Claude on 29 December, on a clean export of the served candidate, in Clau
 | **GitHub Pages delivery** | The live verifier covers it after release |
 | **The link with the live globe and hub running** | Short smoke after release |
 
-## 9. Before Chad approves
+## 9. Before release
 
-1. **GPT's focused recheck** of this exact candidate.
-2. **A last look at the filing system just before release.** The check of 29 December, 12:00 SAST, counts for a release on 29 December. Washington's working day starts later that afternoon, so something new could still appear. If release moves to another day, the full check is repeated.
-3. **Chad's own Approve line**, naming the exact commit.
+1. **GPT's focused recheck: PASS**, 29 December.
+2. **Final check of the filing system: done, 29 December, 13:17 to 13:19 SAST. Nothing new.** Details below.
+3. **Chad's own Approve line**, naming the exact commit. **Open.**
+4. **One more look at the same list immediately before the merge.** The final check was at about 06:18 in Washington, before its working day. If anything material is there, the merge stops and a revised candidate goes back to GPT. If release moves to another day, the full check is repeated and the first monthly date moves.
+
+**The final check**
+
+| | |
+|---|---|
+| **Page** | [The application's page in the filing system](https://fccprod.servicenowservices.com/icfs?id=ibfs_application_summary&number=SAT-LOA-20260108-00016). It opened |
+| **Coverage** | "Pleadings & Comments" sorted newest first at 13:18:21. **1,556 entries, the same as at 12:00.** The newest is dated 28 December, 19:26. **No entry has been added since the last successful check**, so there was no new regulator or company material to read |
+| **Newest 20 rows** | Seen by title and filer, back to 6 October |
+| **Other tabs** | Attachments, 7, newest 4 February. Public Notices, 1, from 4 February. Related Filings, 1, this application |
+| **Status** | "Pending Review", last action 28 December |
+| **Documents opened again** | The Erratum, DA 26-1384 (text and PDF) and DA 26-1273: all byte for byte as read earlier |
+| **Access failures** | None |
+| **Not checked again** | The document search and the Daily Digest. The five further requests are still unread |
+| **Result** | **No material change. The served files stay as GPT reviewed them** |
 
 ## 10. Rollback
 
@@ -365,6 +381,6 @@ Its full journey is still unconfirmed in the Claude desktop app and on phones. G
 - `git archive ef2c7338 | tar -x -C <dir>`, copy the manifest in, then `node phase1/signals/release_manifest.mjs --base reviews/evidence/2026-12-23-me015-fixes-rc-manifest.json --out reviews/evidence/2026-12-29-night-sky-rc-r5-manifest.json --check`. An export of the branch tip works as it is.
 - `node phase1/night-sky/rules.test.mjs` · `legacy.test.cjs` · `page.test.cjs` · `single.test.cjs [file]` · `site.test.cjs <export of main>` · `access.test.cjs` · `engines.test.py`. Each file's first lines say how to run it.
 
-**Personal material:** none is in the page, data, tests, pictures or records. ME-017 is separate, private and unapplied. **Rain:** CHRISTMAS HOLD, `T0 = null`; return checks and Chad's fresh explicit run go required.
+**Personal material:** none is in the page, data, tests, pictures or records. ME-017 is separate, private and unapplied. **Rain:** Chad lifted the Christmas hold on 29 December. Night sky first; preparation only, unarmed, `T0 = null`. Readiness checks and Chad's fresh explicit run go are still required.
 
-**HOLD** for GPT's focused recheck of this candidate.
+**HOLD** for Chad's own Approve line.
