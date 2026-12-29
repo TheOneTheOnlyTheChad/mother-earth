@@ -6,6 +6,15 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 *Earlier 24 Dec entries are on `precip-unattended-assessment` (rain, handover) and `night-sky-stage-a` (assessment).*
 
+## 29 Dec, 13:30 SAST (clock reading): **Night-sky page RELEASED**, live 218/218; HOLD for GPT's post-release check
+- **Chad's Approve line** named `6486996c921b42f6db9e9585c42ad239ffa91fb1`, with one last look at the FCC list first. **The look at 13:24:27 SAST was clear:** 1,556 entries, same newest entry.
+- **Merge `93362f1e1d4e458839fa40ed649fdeb1e05a3f9d`**, contents identical to the approved head. GitHub Pages run `52510282218`, success, 13:26:42.
+- **Live check: 218 of 218 files, manifest included,** 13:26:52 to 13:28:16. The verifier's own hash was matched first.
+- **Short live pass, one browser, by script:** five steps open; the approval card shows the reissued order; the link beside the live globe opens the page. No note written, no file saved. Real phone, Safari, screen reader, second computer and wider readers stay **deferred and untested**.
+- **Pins in force:** manifest `e1a15864…bbc0`, verifier `84dabee6…9528`, 218 paths. Rollback baseline: the 214-path pins.
+- **First monthly approval check: 29 January 2027.** Nothing is scheduled.
+- **No branch deleted.** Rain: preparation only, unarmed, `T0` null; its return checklist follows the close-out. ME-017 is private and unapplied. **HOLD.**
+
 ## 29 Dec, 13:20 SAST (clock reading): **GPT's candidate-5 recheck PASS filed; final filing check found nothing new** (not merged, not deployed); HOLD for Chad's own Approve line
 - Filed unchanged at `f9f0a4fe`: `reviews/2026-12-29-night-sky-rc-rev5-recheck-gpt.md` (10,427 B, `838a25eb…03d4`) and **master v96** (157,283 B, `43278623…094e`). Heads first: main `b43b68b6`, `night-sky-rc` `c5d22429`, 16 heads; nothing had moved. v96 keeps every v95 decision and takes in candidate 5's outcome.
 - **Final filing-system check, 13:17 to 13:19 SAST: successful, no material change.** 1,556 entries, none added since 12:00; newest 28 Dec. The Erratum and both orders are byte for byte as read. No access failure. It was before Washington's working day, so the list is looked at once more immediately before any merge. Details: `docs/concepts/NIGHT-SKY-RC.md` section 9.

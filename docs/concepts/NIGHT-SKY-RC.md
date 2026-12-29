@@ -1,6 +1,6 @@
-# Night sky: release candidate, revision 5
+# Night sky: release record (released 29 December 2026, candidate revision 5)
 
-**ME-052 / SPEC-026 · 29 December 2026 · Claude · GPT's focused recheck: PASS. HOLD for Chad's own Approve line.**
+**ME-052 / SPEC-026 · 29 December 2026 · Claude · GPT's focused recheck: PASS. Released on Chad's own Approve line. HOLD for GPT's post-release check.**
 
 > **The release-day check found a material change.** On 28 December the FCC's Space Bureau withdrew its November order and reissued it as **DA 26-1384**, with changes on all three points the company had raised. Revision 4 described the withdrawn order. This revision corrects that (section 1).
 
@@ -9,11 +9,12 @@
 | **Branch** | `night-sky-rc`, from `night-sky-preview` `1bd404dbd41a89f983dece953b9cbf7e35444fff` |
 | **Served candidate** | **`ef2c7338f90cfc40e8b183105a4a805f379192fd`**. Its served files are frozen; later commits are records and one test file (section 7) |
 | **Head GPT reviewed** | `c5d22429a5b4824fcd8c2ffc162a3150caf7745d`: **PASS**, `reviews/2026-12-29-night-sky-rc-rev5-recheck-gpt.md`, filed unchanged (10,427 B, `838a25eb…03d4`) |
-| **Exact head to approve** | The tip of `night-sky-rc`, given in the message with this record. Only records were added after GPT's review |
+| **Head Chad approved** | `6486996c921b42f6db9e9585c42ad239ffa91fb1`. Only records were added after GPT's review |
+| **Merge on main** | **`93362f1e1d4e458839fa40ed649fdeb1e05a3f9d`**. Its contents are identical to the approved head (section 13) |
 | **Replaces** | Head `258585c1`, served `03238d81`: GPT's recheck was PASS on R1 and R2 (`reviews/2026-12-29-night-sky-rc-rev4-recheck-gpt.md`, filed unchanged, `57a671a3…59be`). That PASS does not carry over to the changed files |
-| **Base main** | `b43b68b6e263af92e5fab780c62064044bb652f4`, unchanged |
+| **Main before the release** | `b43b68b6e263af92e5fab780c62064044bb652f4` |
 
-**Nothing is merged or deployed, and no preview was put online.** Release needs Chad's own Approve line naming the commit (section 9).
+**Released.** Sections 1 to 12 are the candidate's record as reviewed; section 13 is the release.
 
 ## A. Purpose, upkeep and decisions
 
@@ -340,8 +341,8 @@ Run by Claude on 29 December, on a clean export of the served candidate, in Clau
 
 1. **GPT's focused recheck: PASS**, 29 December.
 2. **Final check of the filing system: done, 29 December, 13:17 to 13:19 SAST. Nothing new.** Details below.
-3. **Chad's own Approve line**, naming the exact commit. **Open.**
-4. **One more look at the same list immediately before the merge.** The final check was at about 06:18 in Washington, before its working day. If anything material is there, the merge stops and a revised candidate goes back to GPT. If release moves to another day, the full check is repeated and the first monthly date moves.
+3. **Chad's own Approve line**, naming the exact commit. **Given, 29 December.**
+4. **One more look at the same list immediately before the merge. Done, 13:24:27 SAST: still 1,556 entries, same newest entry.** The final check was at about 06:18 in Washington, before its working day. If anything material is there, the merge stops and a revised candidate goes back to GPT. If release moves to another day, the full check is repeated and the first monthly date moves.
 
 **The final check**
 
@@ -383,4 +384,21 @@ Its full journey is still unconfirmed in the Claude desktop app and on phones. G
 
 **Personal material:** none is in the page, data, tests, pictures or records. ME-017 is separate, private and unapplied. **Rain:** Chad lifted the Christmas hold on 29 December. Night sky first; preparation only, unarmed, `T0 = null`. Readiness checks and Chad's fresh explicit run go are still required.
 
-**HOLD** for Chad's own Approve line.
+## 13. The release
+
+**Chad's line, 29 December, verbatim:** "Approve: merge `night-sky-rc` at `6486996c921b42f6db9e9585c42ad239ffa91fb1` into main and release the night-sky page through GitHub Pages, after one last look at the FCC filing list immediately before the merge. If anything material has changed, stop and do not merge."
+
+| | |
+|---|---|
+| **Last look, 13:24:27 SAST** | The filing system opened. 1,556 entries, sorted newest first; the newest is still 28 December, 19:26. Status and last action unchanged. **Clear** |
+| **Merge** | `93362f1e1d4e458839fa40ed649fdeb1e05a3f9d`, pushed about 13:24:39 SAST |
+| **Published** | GitHub Pages run `52510282218`, success, 13:26:42 SAST |
+| **Live check** | **218 of 218 files match, manifest included**, 13:26:52 to 13:28:16 SAST. Summary in `reviews/evidence/2026-12-29-night-sky-release/`; the per-file rows were not kept |
+| **Short live pass** | All five steps open. The approval card shows the reissued order's terms. With payloads switched on over the live globe, the link beside them opens the page. Sources has its section. No request went to another site from the page |
+
+- **The live pass was one browser, driven by script.** No note was written there and no file was saved or opened. It is not a phone, Safari, screen-reader or reader test. Those stay **deferred and untested**.
+- **Pins now in force:** manifest `e1a15864…bbc0` and verifier `84dabee6…9528`, 218 paths. The 214-path pins are the rollback baseline.
+- **First monthly approval check: 29 January 2027.** The release happened on the day of the successful check, so the date stands. Nothing is scheduled.
+- `night-sky-rc` and `night-sky-preview` are fully contained in main. **No branch was deleted.**
+
+**HOLD** for GPT's post-release check.
