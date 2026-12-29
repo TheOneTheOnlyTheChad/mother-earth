@@ -13,7 +13,7 @@ const items = v => [...v.evidence, ...v.links, ...v.statements];
 const pins = async v => { const p = { words: await sha(canon([v.title, v.question, v.words, v.gaps, v.conclusion])) }; for (const x of items(v)) p[key(x)] = await sha(canon(x)); return p; };
 const empty = x => x == null || x === '' || (typeof x === 'object' && !Object.keys(x).length);
 const current = v => { const old = new Set(v.evidence.map(e => e.supersedes).filter(Boolean)); return v.evidence.filter(e => !old.has(key(e))); };
-/* Must be empty before anything is drawn, saved or opened. */
+/* Must be empty before drawing or saving. */
 function problems(v, ok = [FORMAT]) {
   const out = [], p = t => out.push(t); let E, L, old;
   try {
@@ -173,7 +173,7 @@ function closer(r) {
   return [h2(e.title), p(chip(e.state, e.admitted ? '' : 'refused'), e.admitted ? '' : M('lead')),
   e.value && h('p', { class: 'big' }, e.value), e.discrepancy && warn(e.discrepancy), e.file && chart(e),
   dl(UI().fields.map(([f, t]) => [t, f === 'conditions' ? (e.conditions || []).map(([a, x]) => `${x} (${a})`) : f === 'source' ? `${e.source}, ${e.edition}` : f === 'rights' ? `Keep: ${e.rights.retain}. Share: ${e.rights.export}. (${e.rights.basis})` : f === 'locator' ? out(e) : e[f]])),
-  old.length > 0 && h('details', { open: true }, h('summary', {}, M('hist')), old.map(o => h('div', {}, p(bo(`Earlier version (${key(o)}): `), o.value), p(`Replaced by ${key(e)}: ${e.why_new}`)))),
+  old.length > 0 && h('details', { open: true }, h('summary', {}, M('hist')), old.map((o, i) => (n => h('div', {}, p(bo(`Earlier version (${key(o)}): `), o.value), p(`Replaced by ${key(n)}: ${n.why_new}`)))(old[i + 1] || e))),
   h3('How it connects'), ls.length ? cards(ls.map(linkCard)) : p(M('nolink')), rel.length > 0 && [h3('Notes about this'), cards(rel.map(noteCard))], p(go(M('hold'), { step: 'find' }))];
 }
 const noteCard = s => lc(p(chip(UI().types[s.type] || s.type), ' ', chip(s.visibility === 'private' ? 'Private' : 'May be shared', s.visibility), s.review_state === AGAIN && [' ', chip(M('l_again'), 'refused')]), h('p', { class: 'note' }, s.text), dim(s.created_at ? stamp(s.created_at) + '. ' : '', (s.uses || []).length ? 'About ' + s.uses.join(', ') + '. ' : M('l_noev'), s.was_about ? `Relied on ${s.was_about}, which has changed.` : ''),
@@ -211,7 +211,7 @@ function fixed(r) {
   const s = S.share, inn = s ? s.statements.filter(x => x.note) : []; $('shared').hidden = !s; if (!s) return; $('copy').hidden = true;
   $('s-sum').textContent = `${s.evidence.length} evidence records, ${s.links.length} links and ${inn.length} of your ${S.notes.length} notes. ${s.omitted[0].toUpperCase() + s.omitted.slice(1)}.`; put('s-list', ...(inn.length ? inn.map(x => h('li', { class: 'note' }, x.text)) : [li(M('noneof'))]));
 }
-const draft = () => { try { S.notes.length ? localStorage.setItem(DRAFT, JSON.stringify({ notes: S.notes, meta: S.meta, unsaved: S.unsaved })) : localStorage.removeItem(DRAFT); } catch (_) { /* refused */ } };
+const draft = () => { try { S.notes.length ? localStorage.setItem(DRAFT, JSON.stringify({ notes: S.notes, meta: S.meta, unsaved: S.unsaved })) : localStorage.removeItem(DRAFT); } catch (_) { } };
 const say = (t, k) => { tell(t, k); render(); }, touch = t => { S.unsaved = true; S.share = null; draft(); say(t || 'Changed.'); };
 const ask = a => a.map(x => `${x[0]} “${x[1]}”`).join(', '), VIEWS = { find, closer, explore, questions, keep };
 function render() {
