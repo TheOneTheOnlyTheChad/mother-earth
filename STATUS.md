@@ -6,6 +6,10 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 *Earlier 24 Dec entries are on `precip-unattended-assessment` (rain, handover) and `night-sky-stage-a` (assessment).*
 
+## 29 Dec, 14:16 SAST (clock reading): **Organic-soil version check done: no change found** (ME-020; records only)
+- On Chad's go. Zenodo still lists one version, 1.0.1. File sizes and the three acquired products' MD5s are unchanged, the open 30 m downloads are still being prepared, and no erratum notice was found for the paper.
+- **v1.0.1 stays.** Nothing downloaded, no served file changed. Next check around **25 January 2027**; nothing is automated. Record: `reviews/2026-12-29-organic-soil-version-check.md`.
+
 ## 29 Dec, 14:01 SAST (clock reading): **Night sky closed out**; rain readiness next, read-only; HOLD for GPT's close-out verification
 - **GPT's post-release review: PASS**, filed unchanged with **master v97** at `dc10b21d`. His own live run: 218/218, 13:39:03 to 13:40:30, every row kept in his private evidence.
 - **Branches 16 to 14:** `night-sky-rc` and `night-sky-preview` retired after two recovery tests. The other 14 did not move. Stage A and all three rain branches are kept.
