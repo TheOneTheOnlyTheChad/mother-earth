@@ -1,0 +1,45 @@
+Run by Claude, 24 Dec 2026, on a clean export of c3e01921 (night-sky suites) and on main b43b68b6 against the candidate (site suites).
+
+rules | 84 passed, 0 failed
+rules controls caught 18
+page | 180 passed, 0 failed
+page controls caught 18
+single | 28 passed, 0 failed
+single fetch exit 1
+single cut exit 1
+site | 36 passed, 0 failed
+site link exit 1
+site key exit 1
+site anchor exit 1
+site blank exit 1
+access | 31 passed, 0 failed
+  axe-core 4.14.1: up to 46 rules passed on a view; left for a person to judge: color-contrast
+access label exit 1
+access colour exit 1
+MiniBrowser 2.52.6
+30 passed, 0 failed
+firefox 153.9.0
+41 passed, 0 failed
+firefox wide exit 1
+DONE
+
+main orbital-ui.test.mjs exit 0 | 38 passed, 0 failed | fails 0
+main orbital-browser.test.cjs exit 0 | 113 passed, 0 failed  · 60 s | fails 0
+main mobile-pass.test.cjs exit 0 | 131 passed, 0 failed | fails 0
+main ux-round1.test.cjs exit 1 | 33 passed, 1 failed | fails 1
+main kept-ui.test.cjs exit 1 | kept-ui: 18 passed, 3 failed | fails 3
+main signals-nav.test.cjs exit 0 | signals-nav: 3886 passed, 0 failed | fails 0
+main tides-nav.test.cjs exit 1 | tides-nav: 2434 passed, 448 failed | fails 30
+main brand-ui.test.cjs exit 0 | brand-ui: 2204 passed, 0 failed | fails 0
+main desktop-overflow.test.cjs exit 0 | desktop-overflow: 286 pass, 0 fail | fails 0
+main me013-ux-tidy.test.cjs exit 1 |  | fails 1
+rc orbital-ui.test.mjs exit 0 | 38 passed, 0 failed | fails 0
+rc orbital-browser.test.cjs exit 0 | 113 passed, 0 failed  · 58 s | fails 0
+rc mobile-pass.test.cjs exit 0 | 131 passed, 0 failed | fails 0
+rc ux-round1.test.cjs exit 1 | 33 passed, 1 failed | fails 1
+rc kept-ui.test.cjs exit 1 | kept-ui: 18 passed, 3 failed | fails 3
+rc signals-nav.test.cjs exit 0 | signals-nav: 3886 passed, 0 failed | fails 0
+rc tides-nav.test.cjs exit 1 | tides-nav: 2434 passed, 448 failed | fails 30
+rc brand-ui.test.cjs exit 0 | brand-ui: 2204 passed, 0 failed | fails 0
+rc desktop-overflow.test.cjs exit 0 | desktop-overflow: 286 pass, 0 fail | fails 0
+rc me013-ux-tidy.test.cjs exit 1 | ME-013 focused checks: 121 passed, 1 failed | fails 1

@@ -1,0 +1,4 @@
+39c39
+<       ok('core layers still on by default', (await page.locator('#card-usgs button.tgl, #card-firms button.tgl, #card-ships button.tgl, #card-forest button.tgl').evaluateAll(bs => bs.every(b => b.getAttribute('aria-checked') === 'true'))));
+---
+>       ok('core layers still on by default', (await page.locator('#card-usgs button.tgl, #card-firms button.tgl, #card-ships button.tgl, #card-forest button.tgl').evaluateAll(bs => bs.every(b => b.getAttribute('aria-checked') === 'true'))), await page.locator('#card-usgs button.tgl, #card-firms button.tgl, #card-ships button.tgl, #card-forest button.tgl').evaluateAll(bs => bs.map(b => [b.closest('[id^="card-"]').id, b.id, b.getAttribute('aria-label') || b.textContent.trim(), b.getAttribute('aria-checked')])));

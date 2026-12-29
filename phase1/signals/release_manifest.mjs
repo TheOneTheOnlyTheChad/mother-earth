@@ -27,14 +27,15 @@
  * 13 Dec 2026): also covers assets/signals/seismic-modes/ (its new root file signals-seismic-modes.js is a root .js); nothing else changed. C7
  * radar (signals-c7r-build preview, 15 Dec 2026): also covers assets/signals/s1pair/ (its new root file signals-s1pair.js is a root .js);
  * nothing else changed. GloTEC (glotec-rc, 16 Dec 2026): also covers assets/glotec/ (the Earth layer's dated frame and manifest; its
- * new root file glotec.js is a root .js) and names GloTEC in the note; nothing else changed. *
+ * new root file glotec.js is a root .js) and names GloTEC in the note; nothing else changed. Night sky (night-sky-rc, 24 Dec 2026): also covers assets/night-sky/ (its page,
+ * script and style are root files); nothing else changed. *
  *   node phase1/signals/release_manifest.mjs --base <in-force manifest> --out <new manifest> [--candidate <commit>] [--verifier <file>] [--note <release text>]
  *   (--note, added for the SIGNALS tiles RC: the release's own description; without it the GloTEC text of the in-force release is kept)
  *   node phase1/signals/release_manifest.mjs --base <in-force manifest> --out <new manifest> --check
  *
  * Run from the root of a clean export of the exact frozen candidate commit.
  * Paths covered: every path of the in-force manifest (the reviewed Animals assessment refresh manifest, 124 paths), every
- * .html, .js and .css at the site root, and every file under assets/signals/landsat/, assets/signals/spectral/, assets/signals/schumann/, assets/signals/infrasound/, assets/signals/magnetic/, assets/signals/gw/, assets/signals/radioastro/, assets/signals/ionosphere/, assets/signals/spectral-oli/, assets/signals/schumann-longterm/, assets/signals/soundscape/, assets/signals/swelldir/, assets/signals/seismic/, assets/signals/s2pair/, assets/signals/seismic-modes/, assets/signals/s1pair/ and assets/glotec/. Expected values are read from this tree only.
+ * .html, .js and .css at the site root, and every file under assets/signals/landsat/, assets/signals/spectral/, assets/signals/schumann/, assets/signals/infrasound/, assets/signals/magnetic/, assets/signals/gw/, assets/signals/radioastro/, assets/signals/ionosphere/, assets/signals/spectral-oli/, assets/signals/schumann-longterm/, assets/signals/soundscape/, assets/signals/swelldir/, assets/signals/seismic/, assets/signals/s2pair/, assets/signals/seismic-modes/, assets/signals/s1pair/, assets/glotec/ and assets/night-sky/. Expected values are read from this tree only.
  * The output records, against the in-force manifest, which paths are added and which changed (old and new sha256).
  * It never writes over the in-force manifest or any Moon or Sun record: --out must be a new path, and the script refuses
  * an --out that equals --base or any existing file (except with --check, which only reads it).
@@ -56,7 +57,7 @@ const base = JSON.parse(fs.readFileSync(BASE, 'utf8'));
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 const roots = fs.readdirSync(root).filter(f => /\.(html|js|css)$/.test(f) && fs.statSync(path.join(root, f)).isFile()).sort();
 const dirFiles = d => fs.existsSync(path.join(root, d)) ? fs.readdirSync(path.join(root, d)).filter(f => fs.statSync(path.join(root, d, f)).isFile()).sort().map(f => d + '/' + f) : [];
-const landsat = [...dirFiles('assets/signals/landsat'), ...dirFiles('assets/signals/spectral'), ...dirFiles('assets/signals/schumann'), ...dirFiles('assets/signals/infrasound'), ...dirFiles('assets/signals/magnetic'), ...dirFiles('assets/signals/gw'), ...dirFiles('assets/signals/radioastro'), ...dirFiles('assets/signals/ionosphere'), ...dirFiles('assets/signals/spectral-oli'), ...dirFiles('assets/signals/schumann-longterm'), ...dirFiles('assets/signals/soundscape'), ...dirFiles('assets/signals/swelldir'), ...dirFiles('assets/signals/seismic'), ...dirFiles('assets/signals/s2pair'), ...dirFiles('assets/signals/seismic-modes'), ...dirFiles('assets/signals/s1pair'), ...dirFiles('assets/glotec')];
+const landsat = [...dirFiles('assets/signals/landsat'), ...dirFiles('assets/signals/spectral'), ...dirFiles('assets/signals/schumann'), ...dirFiles('assets/signals/infrasound'), ...dirFiles('assets/signals/magnetic'), ...dirFiles('assets/signals/gw'), ...dirFiles('assets/signals/radioastro'), ...dirFiles('assets/signals/ionosphere'), ...dirFiles('assets/signals/spectral-oli'), ...dirFiles('assets/signals/schumann-longterm'), ...dirFiles('assets/signals/soundscape'), ...dirFiles('assets/signals/swelldir'), ...dirFiles('assets/signals/seismic'), ...dirFiles('assets/signals/s2pair'), ...dirFiles('assets/signals/seismic-modes'), ...dirFiles('assets/signals/s1pair'), ...dirFiles('assets/glotec'), ...dirFiles('assets/night-sky')];
 const order = [...base.files.map(f => f.path)];
 for (const p of [...roots, ...landsat]) if (!order.includes(p)) order.push(p);
 // T2 (9 Dec 2026): the progress line names the folders whose files were actually collected (it was a hand-kept list that

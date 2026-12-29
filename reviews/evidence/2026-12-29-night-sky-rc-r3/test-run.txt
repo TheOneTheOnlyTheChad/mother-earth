@@ -1,0 +1,63 @@
+Night sky release candidate 3. Run by Claude, 29 Dec 2026, container, on a clean export of served candidate e63d4b2e5fb4e2723ed0333d4ffd9b566e6a7cd3.
+
+== First full run (run at the same time as the older site suites) ==
+rules | 96 passed, 0 failed
+rules controls caught 28
+page | 185 passed, 0 failed
+page controls caught 19
+legacy | 169 passed, 0 failed
+legacy controls caught 9
+single | 24 passed, 2 failed
+single fetch exit 1
+single cut exit 1
+site | 35 passed, 1 failed
+site link exit 1
+site key exit 1
+site anchor exit 1
+site blank exit 1
+access | 31 passed, 0 failed
+  axe-core 4.14.1: up to 46 rules passed on a view; left for a person to judge: color-contrast
+access label exit 1
+access colour exit 1
+MiniBrowser 2.52.6
+33 passed, 0 failed
+firefox 153.9.0
+44 passed, 0 failed
+firefox wide exit 1
+DONE
+
+Two suites did not pass in that run:
+- site: 1 failure. The check still asked for the old line 'last checked 24 December 2026'. The test line was corrected; no served file changed. Its four controls were rerun, because a control means nothing while the plain run fails.
+- single: 2 failures, both time-outs. Passes 30/0 three times on its own; the same two time-outs return under deliberate load (below).
+
+== Rerun, alone, same export with the corrected site test ==
+site | 36 passed, 0 failed
+site link exit 1 | FAIL desktop: one link on the Earth page, in the orbital objects card ;FAIL page.waitForSelector: Timeout 6000ms exceeded.;
+site key exit 1 | FAIL one cache key on all three parts, never used on main ["202612291100","202612291100",";
+site anchor exit 1 | FAIL the page leads to its own part of Sources null;
+site blank exit 1 | FAIL missing night-sky.js: says so, or still works "";
+single run 1 | 30 passed, 0 failed
+single run 2 | 30 passed, 0 failed
+single run 3 | 30 passed, 0 failed
+single fetch exit 1 | 4 FAIL downloads allowed ran to the end "frame.waitForSelector: Timeout 4000ms exceeded."
+single cut exit 1 | 4 FAIL downloads allowed ran to the end "frame.waitForSelector: Timeout 4000ms exceeded."
+
+== single, with six other browser suites running on purpose ==
+FAIL downloads allowed ran to the end "frame.fill: Timeout 4000ms exceeded."
+FAIL downloads blocked ran to the end "frame.fill: Timeout 4000ms exceeded."
+24 passed, 2 failed
+
+== Older site suites ==
+main ux-round1.test.cjs exit 1 | 33 passed, 1 failed | failures printed 1
+main kept-ui.test.cjs exit 1 | kept-ui: 18 passed, 3 failed | failures printed 3
+main zz-tides-nav-all.test.cjs exit 1 | tides-nav: 2434 passed, 448 failed | failures printed 448
+rc ux-round1.test.cjs exit 1 | 33 passed, 1 failed | failures printed 1
+rc kept-ui.test.cjs exit 1 | kept-ui: 18 passed, 3 failed | failures printed 3
+rc zz-tides-nav-all.test.cjs exit 1 | tides-nav: 2434 passed, 448 failed | failures printed 448
+rc orbital-ui.test.mjs exit 0 | 38 passed, 0 failed | failures printed 0
+rc orbital-browser.test.cjs exit 0 | 113 passed, 0 failed  · 67 s | failures printed 0
+rc mobile-pass.test.cjs exit 0 | 131 passed, 0 failed | failures printed 0
+rc signals-nav.test.cjs exit 0 | signals-nav: 3886 passed, 0 failed | failures printed 0
+rc brand-ui.test.cjs exit 0 | brand-ui: 2204 passed, 0 failed | failures printed 0
+rc desktop-overflow.test.cjs exit 0 | desktop-overflow: 286 pass, 0 fail | failures printed 0
+R3DONE

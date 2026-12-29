@@ -1,0 +1,68 @@
+{
+ "normal": {
+  "manifest_ok": true,
+  "checked": 218,
+  "ok": 218,
+  "bad": []
+ },
+ "tamper index.html": {
+  "manifest_ok": true,
+  "checked": 218,
+  "ok": 217,
+  "bad": [
+   "index.html"
+  ]
+ },
+ "tamper sources.html": {
+  "manifest_ok": true,
+  "checked": 218,
+  "ok": 217,
+  "bad": [
+   "sources.html"
+  ]
+ },
+ "tamper night-sky.html": {
+  "manifest_ok": true,
+  "checked": 218,
+  "ok": 217,
+  "bad": [
+   "night-sky.html"
+  ]
+ },
+ "tamper night-sky.css": {
+  "manifest_ok": true,
+  "checked": 218,
+  "ok": 217,
+  "bad": [
+   "night-sky.css"
+  ]
+ },
+ "tamper night-sky.js": {
+  "manifest_ok": true,
+  "checked": 218,
+  "ok": 217,
+  "bad": [
+   "night-sky.js"
+  ]
+ },
+ "tamper assets/night-sky/investigation.json": {
+  "manifest_ok": true,
+  "checked": 218,
+  "ok": 217,
+  "bad": [
+   "assets/night-sky/investigation.json"
+  ]
+ },
+ "tamper reviews/evidence/2026-12-24-night-sky-rc-manifest.json": {
+  "manifest_ok": false,
+  "checked": 218,
+  "ok": 218,
+  "bad": []
+ },
+ "after_restore": {
+  "manifest_ok": true,
+  "checked": 218,
+  "ok": 218,
+  "bad": []
+ }
+}

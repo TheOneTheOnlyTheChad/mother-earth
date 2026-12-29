@@ -1,0 +1,1125 @@
+{
+ "note": "Served-file manifest for a release candidate (candidate commit below). Every path is fetched from the live site after an approved release and must match bytes and sha256 exactly. Night sky (night-sky-rc): one dated investigation page. Adds night-sky.html, night-sky.css, night-sky.js and assets/night-sky/investigation.json; changes index.html (one link) and sources.html (one section and one contents entry); no path removed.",
+ "site": "https://theonetheonlythechad.github.io/mother-earth/",
+ "candidate": "c3e01921a72c9eb1dedb08e8c946a52fd3d6c6c8",
+ "base": {
+  "path": "reviews/evidence/2026-12-23-me015-fixes-rc-manifest.json",
+  "sha256": "100717bcc6bbdc7364c007c5ff0b91845adce7a6189583d4a1faba0fac416842",
+  "files": 214
+ },
+ "root_page_files": 87,
+ "signals_data_files": 66,
+ "changes": {
+  "added": [
+   "night-sky.css",
+   "night-sky.html",
+   "night-sky.js",
+   "assets/night-sky/investigation.json"
+  ],
+  "changed": [
+   {
+    "path": "index.html",
+    "was_sha256": "e207581775f955d053a9b8324348b5a97e8d561e0ee07dd3fabcb03e13b52a73",
+    "now_sha256": "d2826d52e834aa73f9b8a35f59fa4bf114d6b2e2b5adec7f78ab9f084ec5edfb"
+   },
+   {
+    "path": "sources.html",
+    "was_sha256": "a4977e7ee63892a58542a8dd53c549cf4ca2ef0b669031e50033bbbf6db5337d",
+    "now_sha256": "5a694ec6be5d3405e05f755d362c4c5e793ae457f7d51f57458d8588cd50f2c6"
+   }
+  ],
+  "removed": []
+ },
+ "files": [
+  {
+   "path": "aircraft.js",
+   "bytes": 30159,
+   "sha256": "83c61716f6a539abb37d6a748373a916ce2ccbe93a9ec106dabfe72086c0aa55"
+  },
+  {
+   "path": "animals-census.js",
+   "bytes": 20343,
+   "sha256": "b0de8bbe7eaa33f36065d9a0fd0110b69a2adf0f64e585fb80596fc284da4326"
+  },
+  {
+   "path": "animals-context.js",
+   "bytes": 17198,
+   "sha256": "a12594c11291890c181b8b46b4e8350785f48833bcc5ded6387a75d99cf455cc"
+  },
+  {
+   "path": "animals-corridor.js",
+   "bytes": 39308,
+   "sha256": "79eca28b8bd7d88cc173f8bcdda938e40736cece1a901dacdaddbf42e1f7c030"
+  },
+  {
+   "path": "animals-globe.js",
+   "bytes": 11307,
+   "sha256": "c196b7387dc759b3bd3e204692ca02b4057cd6b8ecd4789f4f639008935cdc5b"
+  },
+  {
+   "path": "animals-journey.js",
+   "bytes": 43905,
+   "sha256": "e5d54d297c2b1de48a839e69169cb50238c7074b45531dea9fb24048c2765b86"
+  },
+  {
+   "path": "animals.html",
+   "bytes": 25063,
+   "sha256": "1ea9dff610bfd483a1224fbf4cc023251ab4e94d8035d55e99d508ff7e572b80"
+  },
+  {
+   "path": "animals.js",
+   "bytes": 7980,
+   "sha256": "8068ed5b30cb1242a63bc3ea57f99a1b0a6fce93eb1edd6a8b2a5b3bff405f3d"
+  },
+  {
+   "path": "app.js",
+   "bytes": 110186,
+   "sha256": "ef137cd29e47d012f74dec2a2e32824e4f549ef0d29b6cb6bc51b84bb88a8d74"
+  },
+  {
+   "path": "arts.js",
+   "bytes": 5759,
+   "sha256": "58773cef35e6e947960100cedd59c8bff349a16333a89f3c4ae7abda5595928d"
+  },
+  {
+   "path": "craft.js",
+   "bytes": 21326,
+   "sha256": "d1b9fe967d50611c24a2bf5366669b4f1e3f1599e46afca3d97737f2be93bbd7"
+  },
+  {
+   "path": "dustrgb.js",
+   "bytes": 15373,
+   "sha256": "bd4ca6f3d569b7a4922d7bc1df16f5b2475fc02688f29d952776b65f06259505"
+  },
+  {
+   "path": "index.html",
+   "bytes": 171905,
+   "sha256": "d2826d52e834aa73f9b8a35f59fa4bf114d6b2e2b5adec7f78ab9f084ec5edfb"
+  },
+  {
+   "path": "layers.js",
+   "bytes": 5441,
+   "sha256": "93fc1edfc6c65eb328f3c74c90e3b13e3717beef0671965efba9831679d3ca43"
+  },
+  {
+   "path": "moon.html",
+   "bytes": 43661,
+   "sha256": "fc4ad2801e4088fa60de96ca16f842b1ffc1e82615b2342510e774de4e6ca0ec"
+  },
+  {
+   "path": "mooncrater.css",
+   "bytes": 1670,
+   "sha256": "ca9959505a32ddf999ad13d62b9976040fc764cbfa5c5417e9b117d35e15a13c"
+  },
+  {
+   "path": "mooncrater.js",
+   "bytes": 10970,
+   "sha256": "c63285887279c524b47f2d71bf0b83af96a0f4b08d374784607bc80426055f38"
+  },
+  {
+   "path": "moonglobe.js",
+   "bytes": 30801,
+   "sha256": "218e33f9424fbe0ddb704fd008d75393aed39b72dac0554fc47e19ae7bb08e2e"
+  },
+  {
+   "path": "moonlight.js",
+   "bytes": 4393,
+   "sha256": "f01b8e21594dffccad5a0b2d1a43f94ccfd1acbd4b3a4b7f3334cc209dc1a08a"
+  },
+  {
+   "path": "moonlroc.css",
+   "bytes": 2683,
+   "sha256": "5a3686cf3c7cf543d863da3d089a4d9564e905205a9bd27df493585c0004e23c"
+  },
+  {
+   "path": "moonlroc.js",
+   "bytes": 10924,
+   "sha256": "c48409845c9891a884c28fa2c1ac31328b4282171a2efd6944c9267962de3641"
+  },
+  {
+   "path": "moonpts.js",
+   "bytes": 24328,
+   "sha256": "b5efff2bcd1951fdace3deb83c97df30c8184d88220bdc9146c6956a468e341e"
+  },
+  {
+   "path": "moonsci.css",
+   "bytes": 3707,
+   "sha256": "c79d12e039c1aa619717f1b9d2c88084a31ed79f45a2bb9b07c7e0c7dd603d7c"
+  },
+  {
+   "path": "moonsci.js",
+   "bytes": 68972,
+   "sha256": "5c3eff0cb582017e9474a5b7b17cada8da85dc6134de3ba3c57944ae4570ba66"
+  },
+  {
+   "path": "nightlights.js",
+   "bytes": 37634,
+   "sha256": "a664f28d62845ae9f44800a438789651a4991b2a0a905a4661b9bc152afa677f"
+  },
+  {
+   "path": "oceanheat.js",
+   "bytes": 21324,
+   "sha256": "a45097baed582d7f841e57581821119cc209aeedc4cb5deb2d659815caa55eb3"
+  },
+  {
+   "path": "parkerdata.js",
+   "bytes": 13362,
+   "sha256": "6e4cebfe3f45c8882cb638aaa9d2aff2f468c3878e841189953c724f55a2370b"
+  },
+  {
+   "path": "signals-animals.js",
+   "bytes": 55290,
+   "sha256": "88432594dff8b11abe5b59d1b14b05825fbe107bc6632ab50d11d924c2b654eb"
+  },
+  {
+   "path": "signals-seismic.js",
+   "bytes": 52309,
+   "sha256": "353083fc8020f4da830eeea0a3b6b31733cbd38b871d9a1a29e813b4d43b3086"
+  },
+  {
+   "path": "signals-solar.js",
+   "bytes": 25270,
+   "sha256": "b59441d16bdb8cffa2670a0e72f5cf61d9501c60c88059c5ec6ea4f594abe236"
+  },
+  {
+   "path": "signals-sound.js",
+   "bytes": 29790,
+   "sha256": "3bf4baa539e41489f15cbf2a64971d4061959e8104c5db69c5edfe76e8cd1f36"
+  },
+  {
+   "path": "signals.css",
+   "bytes": 7068,
+   "sha256": "4ce5ca6177d6dc23596141321d19099e004f70c9c5bc92f9f7c9f1a6645bad03"
+  },
+  {
+   "path": "signals.html",
+   "bytes": 149391,
+   "sha256": "9e5e03cf1d52d741566b18a40dcd697a646545df9e80c49ed608b596668460a5"
+  },
+  {
+   "path": "signals.js",
+   "bytes": 23683,
+   "sha256": "f48701c3758b0422a950b317d3cdd405549a10c2e3e3b977b4f23f4a55c47000"
+  },
+  {
+   "path": "sky.js",
+   "bytes": 14975,
+   "sha256": "2056da8d8bf544e87852f35f944a8d289ec8251fe25802c53f7f36714609be53"
+  },
+  {
+   "path": "skyscene.js",
+   "bytes": 51968,
+   "sha256": "192fb0367dd62206f2ae0dfdb544d615165f169425b13f8defeeb38dd0fd785c"
+  },
+  {
+   "path": "soil.js",
+   "bytes": 18947,
+   "sha256": "316191fb6bd8c118a943c1afa30a4cff55a36d7db3421e4f08cb209b6dd31f4d"
+  },
+  {
+   "path": "sources.html",
+   "bytes": 271382,
+   "sha256": "5a694ec6be5d3405e05f755d362c4c5e793ae457f7d51f57458d8588cd50f2c6"
+  },
+  {
+   "path": "style.css",
+   "bytes": 92447,
+   "sha256": "18d36674cb31bd7f5fa466847263c586a1f476dd8cced42ae4532770af0982b3"
+  },
+  {
+   "path": "sun.html",
+   "bytes": 17535,
+   "sha256": "f80af6842862a5bc70de1cf0d85dc1a91b2464e6f127a08d8287e18332a68991"
+  },
+  {
+   "path": "sunglobe.js",
+   "bytes": 33594,
+   "sha256": "8a352400147287378a79cce8d43e1347e306a9e2fd75370795cf493ce6ea2066"
+  },
+  {
+   "path": "sunref.css",
+   "bytes": 3777,
+   "sha256": "7dbded1156b718c93c6552c6e05ca0feae5086bed1544b012da429a05d3fffb7"
+  },
+  {
+   "path": "sunref.js",
+   "bytes": 7527,
+   "sha256": "6f0a619566bfcc9be8a6166a825bdd5b32646bf960b2831fce29fdac68f38d0a"
+  },
+  {
+   "path": "tides-model.js",
+   "bytes": 7761,
+   "sha256": "90ab5dd00be09c38a1daaca518e02b7f79085aa4bd990c19c47b05d0a06608e5"
+  },
+  {
+   "path": "tides.css",
+   "bytes": 6572,
+   "sha256": "5797d407404732c070a134fe8ac56c667599ee5a1af639dcc118ca82ea05b5d9"
+  },
+  {
+   "path": "tides.html",
+   "bytes": 24132,
+   "sha256": "e906874e9ba2c9db5094d9ce76be857c83b7e56fe339b76c7ac2280eeb7271ac"
+  },
+  {
+   "path": "tides.js",
+   "bytes": 32357,
+   "sha256": "d7738aa31c3c4f6607c988e91f9628d8acdaf100eeac58efdfb8a623393ceaca"
+  },
+  {
+   "path": "timeline.html",
+   "bytes": 74923,
+   "sha256": "52063f4e79d776ac95958331ca7c13ab1ce98eb56c24e4cdb561364452836f6f"
+  },
+  {
+   "path": "timeline.js",
+   "bytes": 78004,
+   "sha256": "42e6f6d7cc40dd865b0d4d1bb28e4e29eb7394639e248ab2ad2097ba81c78065"
+  },
+  {
+   "path": "wind.js",
+   "bytes": 30426,
+   "sha256": "749fd5220f77cb618fb014976ec801743eca5170e32710ca6c2f7ba0dcbca653"
+  },
+  {
+   "path": "wisprstill.js",
+   "bytes": 6683,
+   "sha256": "ea7bc8f78522e889b3c049bcd7e3c103dc168582cf8109e4c8f78f9151f42430"
+  },
+  {
+   "path": "assets/tides/SOURCE.json",
+   "bytes": 6538,
+   "sha256": "da4b02725946b26f8b307f2b0ab2974daa5ca3e2a219994229632fabefbe013c"
+  },
+  {
+   "path": "assets/tides/earth-2026-06-22.jpg",
+   "bytes": 574096,
+   "sha256": "5e50da4e1688ad7881e7bb074ae1e507b67948dde4b5010174ed760edc6f095b"
+  },
+  {
+   "path": "assets/tides/sun-2026-11-25.jpg",
+   "bytes": 332048,
+   "sha256": "62857fae83f7d1c6cfc203970e6da9d55c853501ed36a56e90c78e698ed5d5bc"
+  },
+  {
+   "path": "assets/moon/lroc_color_2k.jpg",
+   "bytes": 457942,
+   "sha256": "f7130a1822681fa7512d7dcfd40db8c10b9ba4f06777910348698260ed7a2170"
+  },
+  {
+   "path": "assets/moon/lola/SOURCE.json",
+   "bytes": 6621,
+   "sha256": "2040400e8e5fc5f94f5fd1816236e38ce442b19a7a024435fb7974405bb22781"
+  },
+  {
+   "path": "assets/moon/lola/ldem4-colour-R1.png",
+   "bytes": 802415,
+   "sha256": "e9281ca2a92cec0deb93e3f46837d6a0053056f4f14fd1f3ed945be8d4e63a58"
+  },
+  {
+   "path": "assets/moon/lola/ldem4-m-R1.i16.gz",
+   "bytes": 1776231,
+   "sha256": "af4450019840918da4a62812f4969ad07a0c77bf3f878ef59ca7e8961cc7d43d"
+  },
+  {
+   "path": "assets/moon/lola/ldem8-v31-colour-R1.png",
+   "bytes": 2127537,
+   "sha256": "ec9294644236832fcbac9540dded41d89ba5a6c5f817377ff5e9489971f18952"
+  },
+  {
+   "path": "assets/moon/lola/ldem8-v31-m-R1.i16.gz",
+   "bytes": 6933600,
+   "sha256": "d38d9a9f3d76a7f36f01e70f12089d0adefab1115372e0e736300488598fa38c"
+  },
+  {
+   "path": "assets/moon/lola/lolapts2-132161507-s28-R1.bin.gz",
+   "bytes": 81554,
+   "sha256": "649accc363d99bd318684c83dda4931cd5f093458873360f4d8b84f773083d1a"
+  },
+  {
+   "path": "assets/moon/diviner/SOURCE.json",
+   "bytes": 7081,
+   "sha256": "f4b0e62e9ca6e89545b803e05cde68669cf498367b8a3362f60a726aefc9698d"
+  },
+  {
+   "path": "assets/moon/diviner/gcp-tbol-nm-R1.bin.gz",
+   "bytes": 720037,
+   "sha256": "1d81cb86738d81797ad92449419d4c46a2e8ffe6233a66863dcf2e05fde611d0"
+  },
+  {
+   "path": "assets/moon/lroc/SOURCE.json",
+   "bytes": 5641,
+   "sha256": "152883b09bbd01f652f8b6aeadc3826752b82d28c63fd60c3dfa61ddf3ed79e0"
+  },
+  {
+   "path": "assets/moon/lroc/a11-area-4m-mask.png",
+   "bytes": 6002,
+   "sha256": "ad59003dbf15f613fb316ae3fe44eddc7aee079987d0cf285ce0db919987f4cd"
+  },
+  {
+   "path": "assets/moon/lroc/a11-area-4m.jpg",
+   "bytes": 359687,
+   "sha256": "930d9ad856e78825f70671c214f94a5b744a21313d49e512cea6d0e4999f8946"
+  },
+  {
+   "path": "assets/moon/lroc/a11-site-0p5m.jpg",
+   "bytes": 223227,
+   "sha256": "e8989c1c93413150e2c026d2e3ebb6587b43b601eff5f447fcb3ac89b9054643"
+  },
+  {
+   "path": "assets/moon/moon-light-2026-06-R1.json",
+   "bytes": 82330,
+   "sha256": "a78c2f4b10e3d9fa27153401531852f4eb53117562703d10243d7cf1f253b462"
+  },
+  {
+   "path": "assets/moon/crater/crater-good-2026-06-10-R1.json",
+   "bytes": 3908,
+   "sha256": "50ef3c0cfd64879f429093e60bcd02ee1511480250f3615225ed12a0bbf19a5c"
+  },
+  {
+   "path": "assets/moon/lend/lend-alds-2011-2016-R1.bin",
+   "bytes": 144160,
+   "sha256": "9f185cc38cb8f378220b30f212deec8daf1e639071dcfe0304cb743038d26cdf"
+  },
+  {
+   "path": "assets/moon/lamp/lamp-lya-albedo-s-2009-2010-R1.bin.gz",
+   "bytes": 233360,
+   "sha256": "cba80b893f2fb8c0723a4d0facaf3880ca12b669f7f861cf8a6498eb2e7d2e22"
+  },
+  {
+   "path": "assets/moon/minirf/minirf-cpr-s-32ppd-R1.bin.gz",
+   "bytes": 1032247,
+   "sha256": "7d5a09c89e2529e5e30987ef3f3530fe93a533df3056ce4adea957a5ed7d4f1f"
+  },
+  {
+   "path": "assets/sun/SOURCE.json",
+   "bytes": 4312,
+   "sha256": "4315f63dc1e2aba97bc2b32d2842779116228a9c72cf972611920ef29dac3b68"
+  },
+  {
+   "path": "assets/sun/sun-ref-2012-06-01-euv.jpg",
+   "bytes": 268968,
+   "sha256": "6773829ee33c0132e634cc87040fc765148d01272b2b18fc8412554cfeb48fd1"
+  },
+  {
+   "path": "assets/sun/sun-ref-2012-06-01-mask.png",
+   "bytes": 6334,
+   "sha256": "9034140a8e6fa7e27bec839b573002a06a82abf36b87df5e368d33baa55a7c09"
+  },
+  {
+   "path": "assets/sun/parker-coho-2024-12-22_27.json",
+   "bytes": 4905,
+   "sha256": "e5c73e5971164b60c67f7db2725b5f870b0118a68bc367f90991e26b1ea998dd"
+  },
+  {
+   "path": "assets/sun/wispr/wispr-inner-20241224T115047.json",
+   "bytes": 3105,
+   "sha256": "48ee82b14662f1c282ca846b5a3322462217c095125c6442e592afb5fb7d2c59"
+  },
+  {
+   "path": "assets/sun/wispr/wispr-inner-20241224T115047.webp",
+   "bytes": 36106,
+   "sha256": "48c1046b2728a2dedf9d2a69983bf4426e21ad732af084a0bcc5c5dcb2a02c66"
+  },
+  {
+   "path": "assets/signals/swell/SOURCE.json",
+   "bytes": 4156,
+   "sha256": "213043ce3e4fbd1b99dc5c18835de71c8bf74866ea7e8dc9dad933ecdba112c4"
+  },
+  {
+   "path": "assets/signals/swell/ndbc41025-2026-10-18_24-R1.json",
+   "bytes": 79960,
+   "sha256": "1fb5fd1bf36798847e1e41c5eebbac3c90456a87c360974c972cb7fb390ab6bb"
+  },
+  {
+   "path": "assets/signals/sound/SOURCE.json",
+   "bytes": 8893,
+   "sha256": "79f10a8bf6e575c46f8334e1ae34e39ba12f061739c9716cde302bc0cc0beeb7"
+  },
+  {
+   "path": "assets/signals/sound/nrs11-20201115T120600Z-60s-R1.flac",
+   "bytes": 344241,
+   "sha256": "1903d76800cb0c4e62beb7d4dc0a9ca9c5963a8cd611a3f5901ca117a07cd1fc"
+  },
+  {
+   "path": "assets/signals/sound/nrs11-20201115T120600Z-60s-grid-R1.png",
+   "bytes": 168305,
+   "sha256": "40d91b495ded2216da7bff8b7a730d41cfb3871c06ab82409d8f2a6d86f8ab0f"
+  },
+  {
+   "path": "assets/signals/animals/SOURCE.json",
+   "bytes": 19130,
+   "sha256": "126a1b8472481ef4a4a9e7cd5c65211ec80539e945a1350774e73bc98ac36444"
+  },
+  {
+   "path": "assets/signals/animals/sa-a-bluewhale-mb01-20181123T203257Z-60s-play4k-R1.flac",
+   "bytes": 121976,
+   "sha256": "fc062c9527aeb0903f360ac4873a2f5c00fc30dc17142065222fd47a53a1e87d"
+  },
+  {
+   "path": "assets/signals/animals/sa-a-bluewhale-mb01-20181123T203257Z-grid-R1.png",
+   "bytes": 41787,
+   "sha256": "d99a257a70261d47958187ad82b96ad4a3635f8a30c7973e31c0cfb4b00ca1f7"
+  },
+  {
+   "path": "assets/signals/animals/sa-a6-bluewhale-mb01-20181123T203257Z-noaa6x-play4k-R1.flac",
+   "bytes": 30241,
+   "sha256": "099d0311bed32113049dd8b56dcc8ac135438b3a950d5288266b45cc21bfe293"
+  },
+  {
+   "path": "assets/signals/animals/sa-b-humpback-ci02-20200225T123154Z-35s-8k-R1.flac",
+   "bytes": 383639,
+   "sha256": "6c2cd4f92c75514e92cbb33d608d16e16f04f9f5045296b3afcea0b9c123dc05"
+  },
+  {
+   "path": "assets/signals/animals/sa-b-humpback-ci02-20200225T123154Z-grid-R1.png",
+   "bytes": 53753,
+   "sha256": "fd7e79b80b80659656e6b1fbbe73a873142b6f6e192bf28630e8dde08a923a2b"
+  },
+  {
+   "path": "assets/signals/animals/sa-c-midshipman-ci01-20200607T041302Z-5s-R1.flac",
+   "bytes": 121262,
+   "sha256": "dcb66d4c6ddc0cfbb86dc9b8bbd985f99ea8736228adf86ec6eabff48ddcf20c"
+  },
+  {
+   "path": "assets/signals/animals/sa-c-midshipman-ci01-20200607T041302Z-grid-R1.png",
+   "bytes": 12046,
+   "sha256": "b2c553ce5adfad8bafc78698fb843ae189bdc02fde8229d5fb7c66c5185d0de6"
+  },
+  {
+   "path": "assets/signals/animals/sa-d-dolphins-ci01-20190904T064203Z-5s-R1.flac",
+   "bytes": 327791,
+   "sha256": "14663e4bdfdd532a88f38bdb32170400635ebeada4e1f0383efd651296064ddb"
+  },
+  {
+   "path": "assets/signals/animals/sa-d-dolphins-ci01-20190904T064203Z-grid-R1.png",
+   "bytes": 48618,
+   "sha256": "47bd1a13752fe7789465a267a97a0f13307fc4fffd2eb16b0d5941a8b3a4e62b"
+  },
+  {
+   "path": "assets/signals/seismic/SOURCE.json",
+   "bytes": 9944,
+   "sha256": "6bb6f795b85b07d781a2acb25fc9f841dcc1badfa463c21fd16e9d2da3bf60d1"
+  },
+  {
+   "path": "assets/signals/seismic/sur-bhz-20230206T0115-counts-minmax-1s-R1.i32",
+   "bytes": 28800,
+   "sha256": "456e795a8ead9575eec7746222471f7bec7f6f8c174d3c03992af902d40b4a5a"
+  },
+  {
+   "path": "assets/signals/seismic/sur-bhz-20230206T0115-data-R1.json",
+   "bytes": 23712,
+   "sha256": "86151f02ca1c05d28f25ec082b9c096d59ec1b3be0d868ab6cfe3699144c4fca"
+  },
+  {
+   "path": "assets/signals/seismic/sur-bhz-20230206T0115-grid-w102-R1.png",
+   "bytes": 74997,
+   "sha256": "23428355fee0e6e069d92a5d84e0af27d37fdd3ad56e4cd4661567a8538d171a"
+  },
+  {
+   "path": "assets/signals/seismic/sur-bhz-20230206T0115-vel-minmax-1s-R1.f32",
+   "bytes": 28800,
+   "sha256": "2ed0c84342cdea12cf83cc71995605bdf1c6b205f8956d2be38304c3aea4d2ad"
+  },
+  {
+   "path": "assets/signals/seismic/sur-bhz-20230206T0115-x800-R1.flac",
+   "bytes": 20502,
+   "sha256": "22413d7e08a76d7fcbf7b87d13c0b411fcff7d6b25d37de4a9fb1624509abe77"
+  },
+  {
+   "path": "assets/signals/seismic/sur-bhz-20230206T0128-P-x800-R1.flac",
+   "bytes": 7741,
+   "sha256": "4726e3de5d1f2ff5b92353a448cec9b1b03b85abb0a612a750e3762999d3589d"
+  },
+  {
+   "path": "assets/brand/apple-touch-icon.png",
+   "bytes": 8549,
+   "sha256": "61b4974335a2af1e29b76a6e007d85cd1ca9a0a4a424b73f7e9273566862a49c"
+  },
+  {
+   "path": "assets/brand/favicon.ico",
+   "bytes": 4837,
+   "sha256": "2f354bfdd049d8f79e9bb70a630e048bef9107983391d37b30135adeb799d8ad"
+  },
+  {
+   "path": "assets/brand/me-mark-small.svg",
+   "bytes": 449,
+   "sha256": "1d33a37f5de0f8ec975cb79ad0b53f5f5451951899d5ef575d3ea00b1e8b97ef"
+  },
+  {
+   "path": "assets/brand/me-mark.svg",
+   "bytes": 450,
+   "sha256": "52e3753e43384f8d3a0f58d8cd5d13d7baeb43de92614f07ef486f5cc633ec46"
+  },
+  {
+   "path": "assets/signals/solar/SOURCE.json",
+   "bytes": 6788,
+   "sha256": "1751dbdd67c9cb6e4e1355970a4861dbf8b38d045b9c8807338bd21b6519efc3"
+  },
+  {
+   "path": "assets/signals/solar/goes18-xrs-20251111T0800-240m-R1.json",
+   "bytes": 16255,
+   "sha256": "119e0586557610016713a3cae954c35ce625b41e502a9bb966dfc25270cd35ca"
+  },
+  {
+   "path": "animals-assessment.js",
+   "bytes": 9640,
+   "sha256": "83829f942f2d2c7f4b5749f3358c0740079aed905c61c5afc8c96a77ef62ab33"
+  },
+  {
+   "path": "assets/animals/african-penguin-census-R1.json",
+   "bytes": 4933,
+   "sha256": "d8068a486813c7e718820357a1c8883fab4579817cab35d1020126f309544094"
+  },
+  {
+   "path": "assets/animals/african-penguin-census-R1.manifest.json",
+   "bytes": 13469,
+   "sha256": "77d93cc11e8f758111ca94481812dfe8d17791be00fcbfcbf971158c2f052c50"
+  },
+  {
+   "path": "assets/animals/assessments-R1.json",
+   "bytes": 5512,
+   "sha256": "a7a4fb0bc0a9ac37df48df75faf01e055306416c7291309b150b1c78098b43c2"
+  },
+  {
+   "path": "assets/animals/corridors-R1.catalog.json",
+   "bytes": 607,
+   "sha256": "c9dcf4e76a737c3fbf9f15f3a56fd4b3fc0babefe290501b7ed2339f9fe50651"
+  },
+  {
+   "path": "assets/animals/false-killer-whale-hawaii-98364-R1.json",
+   "bytes": 19958,
+   "sha256": "7cb4bd447c27ab988e92f5149620a98ea7376d940b1d257a8025cb36f7865c84"
+  },
+  {
+   "path": "assets/animals/false-killer-whale-hawaii-R1.manifest.json",
+   "bytes": 7867,
+   "sha256": "705368a0f36a89e4db4544e143a2cff998796b7fe13247f49ceac80aed9429ea"
+  },
+  {
+   "path": "assets/animals/journeys-R1.catalog.json",
+   "bytes": 1252,
+   "sha256": "5eb789b10488b68cb5e471309ebc517199b1dbce00e5ac719d84f3b4b42c5452"
+  },
+  {
+   "path": "assets/animals/mule-deer-east-walker-corridor-R1.json",
+   "bytes": 244650,
+   "sha256": "1462eae8dcc554f01b2dd86068d3ed0100e25f2a71a0862e0f77792aaca0ea40"
+  },
+  {
+   "path": "assets/animals/mule-deer-east-walker-corridor-R1.manifest.json",
+   "bytes": 16368,
+   "sha256": "dea109e9b88f6131f8168281138781f740ab8ef964edbf30f90da3e6402be66c"
+  },
+  {
+   "path": "assets/animals/populations-R1.catalog.json",
+   "bytes": 520,
+   "sha256": "ba1ce1e8fc3143d1cd0d2e8ac9b9f8f2d64b3cecd889387b8da9422df4d58d36"
+  },
+  {
+   "path": "assets/animals/waved-albatross-galapagos-3275-30662-R1.json",
+   "bytes": 40759,
+   "sha256": "4261103073f5f66c9c59c6ea0251993d745c7aad6523bd393235d2e811b62375"
+  },
+  {
+   "path": "assets/animals/waved-albatross-galapagos-R1.manifest.json",
+   "bytes": 7211,
+   "sha256": "266ebc98153944004b460ae2a03ab71bec9c8d9f5fba2ffb5c8a06f2161a13e4"
+  },
+  {
+   "path": "assets/animals/white-shark-sa-118845-R1.json",
+   "bytes": 21884,
+   "sha256": "fb6d4079f5015270f453f984e316a3e22e04a1cce2d867581cc4ec717e986f71"
+  },
+  {
+   "path": "assets/animals/white-shark-sa-R1.manifest.json",
+   "bytes": 6504,
+   "sha256": "0522ca171b28a4ea329fa4a557c3dc3e700bbfe1ee506c973e0438ec51539564"
+  },
+  {
+   "path": "assets/animals/zebra-botswana-R1.manifest.json",
+   "bytes": 3199,
+   "sha256": "ddb1cd5d23976615ab72a076b56d2cb026c55f9ba8e9c58efe7fb48686c640b2"
+  },
+  {
+   "path": "assets/animals/zebra-botswana-Z3866-R1.json",
+   "bytes": 440782,
+   "sha256": "8d00aa32dc728dee09f7136835b5b1d32e3cc19469250ad29bf73506a1141bb6"
+  },
+  {
+   "path": "assets/animals/zebra-botswana-Z3866-context-R1.json",
+   "bytes": 7879,
+   "sha256": "6b67818b4fb2c334bce958f1b50a3a8d3e66fd69269357dee35650ffe922a21e"
+  },
+  {
+   "path": "signals-landsat.js",
+   "bytes": 26489,
+   "sha256": "156ad459da1cab1fa81f2a51549707a932eeb3ae5f1a1a25c3a99bf44726520a"
+  },
+  {
+   "path": "assets/signals/landsat/SOURCE.json",
+   "bytes": 6170,
+   "sha256": "137b1627360153e03a6a3ce3e2e92dec4651115c536c8e3b2db596585665784b"
+  },
+  {
+   "path": "assets/signals/landsat/aerosol-high-60m.png",
+   "bytes": 20578,
+   "sha256": "748c132c59464ba36a546805605258cf38dd5b1f95e16db7267c231e45b3481c"
+  },
+  {
+   "path": "assets/signals/landsat/natural-60m.webp",
+   "bytes": 220860,
+   "sha256": "364bca11883aa46c4d9e424ac1bba2c7a5072397e4836030c8531f3e2b45373b"
+  },
+  {
+   "path": "assets/signals/landsat/nir-60m.webp",
+   "bytes": 204140,
+   "sha256": "f590d4a9956af053f44612b3ce1d676c4ea1cfad77c2fe0a14e9bae75f08a8db"
+  },
+  {
+   "path": "assets/signals/landsat/places.json",
+   "bytes": 4489,
+   "sha256": "6575c8b74f70073659bb2eca46d08014edb85d39a051693994d94c9918d1b8ab"
+  },
+  {
+   "path": "assets/signals/landsat/reasons-60m.png",
+   "bytes": 8234,
+   "sha256": "a964119733fb52caddf98e2e169c1020069c81eaff4f45b6fc88eef24080ab7f"
+  },
+  {
+   "path": "assets/signals/landsat/swir-60m.webp",
+   "bytes": 231258,
+   "sha256": "b265994fa61a88405092026f79d768d245b859d024308de1532c364b6d9df9b7"
+  },
+  {
+   "path": "assets/signals/landsat/thermal-60m.webp",
+   "bytes": 80406,
+   "sha256": "f84077bbd13181553b6c68237d407bd5e3eac44d4aebf97c034aaa478009f3af"
+  },
+  {
+   "path": "signals-spectral.js",
+   "bytes": 18760,
+   "sha256": "dec53c0f8b7e194490ae5f2004b5f7635c0fe0e0e2147cf345d9b0a7ea7751a2"
+  },
+  {
+   "path": "assets/signals/spectral/SOURCE.json",
+   "bytes": 2932,
+   "sha256": "3a9fdb13ec54734cb4dce504088d0902102072eee978321ec31b3941026a2d4d"
+  },
+  {
+   "path": "assets/signals/spectral/usgs-splib07a-beck-3.json",
+   "bytes": 26115,
+   "sha256": "5df38d2238c86bc2c69a0d9ebdf90cdcf8c7c79c77e2beebfb9a5b9412a18350"
+  },
+  {
+   "path": "signals-schumann.js",
+   "bytes": 14117,
+   "sha256": "32da908444f6b95a5e2b4e3cf3a6e87f2b7de2781e638a794856b8b004edd3d8"
+  },
+  {
+   "path": "assets/signals/schumann/SOURCE.json",
+   "bytes": 2671,
+   "sha256": "09e3af1beba84595c41edf9465b5fbf05ce0edc633a925a47d2a977c5b55e003"
+  },
+  {
+   "path": "assets/signals/schumann/nck-2023-02-10-20-freq.json",
+   "bytes": 9655,
+   "sha256": "6ae49fab8d2e8803290b5d7726ad4538a559fbedcdb908290a5796374b00d6cd"
+  },
+  {
+   "path": "signals-infrasound.js",
+   "bytes": 17931,
+   "sha256": "4c9611966ff4fe6cee24c9d76dde963123c81eaec32edcd7d93f77e970f15ecf"
+  },
+  {
+   "path": "assets/signals/infrasound/SOURCE.json",
+   "bytes": 2363,
+   "sha256": "6641b2fd3762a4100d2395158fbca93afdda0aeff32c7bbfa76c3252ae10870f"
+  },
+  {
+   "path": "assets/signals/infrasound/is26-2013-02-14-16-maw.json",
+   "bytes": 1742,
+   "sha256": "9e139cdf0234050231f0cc0ce2cc9365b97fd6f0325bdb41161a1e92c3156d64"
+  },
+  {
+   "path": "signals-magnetic.js",
+   "bytes": 13914,
+   "sha256": "c8a024a6265ba48997fa153301c804ca2150f2d1aa99dbab90223806b13d2ec3"
+  },
+  {
+   "path": "assets/signals/magnetic/SOURCE.json",
+   "bytes": 3407,
+   "sha256": "6ebac1824b293c6c56ad22dec42c86cb928d5ea8703f34f0215381bc5b4e6866"
+  },
+  {
+   "path": "assets/signals/magnetic/her-2024-05-10-12-min.json",
+   "bytes": 38500,
+   "sha256": "d413cb518d8c356ed135ae2757a3cc3ea8b23b7b268c5c1ca006446319596fb9"
+  },
+  {
+   "path": "signals-gw.js",
+   "bytes": 32843,
+   "sha256": "e8071df022f14b9c7388dcec7c9d11fde05731a0d04552b53dd5195383b4ce6d"
+  },
+  {
+   "path": "assets/signals/gw/SOURCE.json",
+   "bytes": 6753,
+   "sha256": "83f692be7f03de6067b9f2ece5d00a409e41cbd30c8886d830b48a1471bd4f80"
+  },
+  {
+   "path": "assets/signals/gw/gw150914-H1-orig-8k.flac",
+   "bytes": 15106,
+   "sha256": "a429ff1aed2d774c685556601c0c10ec53a7e4fb8f744ad1391d336ee6cdbe51"
+  },
+  {
+   "path": "assets/signals/gw/gw150914-H1-ssb400-8k.flac",
+   "bytes": 19469,
+   "sha256": "3e92ed6971d2c7ba00632642c2dabf9822544d013dbfa15f73ac68b6874dddaa"
+  },
+  {
+   "path": "assets/signals/gw/gw150914-L1-orig-8k.flac",
+   "bytes": 16044,
+   "sha256": "47dc49ff6cf68817ec4deaccb9642ac7b88ee5d026b6594e28cf152707f84eca"
+  },
+  {
+   "path": "assets/signals/gw/gw150914-L1-ssb400-8k.flac",
+   "bytes": 21498,
+   "sha256": "5335de53cb475f608b8646a59ff5fc9094f498fc36d0114e5ba8ba747bb0f7d0"
+  },
+  {
+   "path": "assets/signals/gw/gw150914-R1.json",
+   "bytes": 24031,
+   "sha256": "950f8875ce709314ee6a343d74630e2a681ac131f8ec4de6f6266d1ce74f5842"
+  },
+  {
+   "path": "assets/signals/gw/gw150914-grid-H1.png",
+   "bytes": 9639,
+   "sha256": "9f9b5aab9d1974a2ec0125f9d01233a95e885880656ea594a5361b458b3c1273"
+  },
+  {
+   "path": "assets/signals/gw/gw150914-grid-L1.png",
+   "bytes": 9252,
+   "sha256": "72be52a04e4f07ab918a2149de37e10f7378945aa52ecf30f7cb12d6e7139d60"
+  },
+  {
+   "path": "signals-radio.js",
+   "bytes": 13537,
+   "sha256": "a75e66959109da8a814e7acc6f448db1e98fae0cb5acf1e18322c9c895dcd178"
+  },
+  {
+   "path": "signals-radioastro.js",
+   "bytes": 17283,
+   "sha256": "f1a789a7b9d40fcce118c52b50fd52b0bb4bee61d32204221162b52cc7e1d7cf"
+  },
+  {
+   "path": "assets/signals/radioastro/SOURCE.json",
+   "bytes": 2700,
+   "sha256": "6489e1f46d4440e1ba79b2a7d2698ed04b9bfa568ba99f94683ace1e4b585116"
+  },
+  {
+   "path": "assets/signals/radioastro/gc-mk-1284-818.webp",
+   "bytes": 184656,
+   "sha256": "8c4b6a750e6d18c7f0084c9c25aae70431fdd24212d646d8b7e4fe6cf9124200"
+  },
+  {
+   "path": "signals-overview.js",
+   "bytes": 13432,
+   "sha256": "eb07dee95a48ff26ef466e853ee671fda3e918edfbc52861394d9c7dd51582a5"
+  },
+  {
+   "path": "signals-iono.js",
+   "bytes": 6468,
+   "sha256": "899f5fa09f5f7a0c3bcdfcb0e403a75bdecad9af266bd2f3d283be3a3513a8ea"
+  },
+  {
+   "path": "assets/signals/ionosphere/SOURCE.json",
+   "bytes": 2434,
+   "sha256": "0c673d1b96a7ea491f3637ce31dc7ee8a32dc57e0dae5fdefcf77012659d0b9a"
+  },
+  {
+   "path": "assets/signals/ionosphere/signals-iono-GR13L_20240502_102500.webp",
+   "bytes": 19256,
+   "sha256": "6f36e687ecd96675cbbd6e558b02e5b3307f0db1752b94c613c087b64af7f4f6"
+  },
+  {
+   "path": "signals-spectral-oli.js",
+   "bytes": 8989,
+   "sha256": "46a30534b0db9da5eae63c422026824356ffac535352fb26fbd70b2a85ec07b7"
+  },
+  {
+   "path": "assets/signals/spectral-oli/SOURCE.json",
+   "bytes": 5351,
+   "sha256": "47eb5d3c75a21dd0c96579b7eb6abbaf7552c424748c96d6a450563655073c1d"
+  },
+  {
+   "path": "assets/signals/spectral-oli/usgs-splib07-oli-bands.json",
+   "bytes": 8741,
+   "sha256": "0888253eb146c22e2e3a9c53cea8194468136dd55a935b735c8d45730f29b23d"
+  },
+  {
+   "path": "signals-schumann-longterm.js",
+   "bytes": 13995,
+   "sha256": "fa4ffbdea667f50fa640776469dbbf9cc704f9c5812107034b08f5f6a158d1c5"
+  },
+  {
+   "path": "assets/signals/schumann-longterm/SOURCE.json",
+   "bytes": 2011,
+   "sha256": "8a34bbfe661149a3dcceca769a5d03d3d7778b67f1d36320228fc2330ffe937b"
+  },
+  {
+   "path": "assets/signals/schumann-longterm/nck-f1-1994-2014-monthly-hourly.json",
+   "bytes": 36969,
+   "sha256": "606f92302fcdde9774efdb95256088c889d5c54da360fdd9944d13d954458bb2"
+  },
+  {
+   "path": "signals-soundscape.js",
+   "bytes": 15343,
+   "sha256": "42b7df15b38bb55d92270c08f0e700cff55dd03a7b608ec3afe8c877ba84c81a"
+  },
+  {
+   "path": "assets/signals/soundscape/SOURCE.json",
+   "bytes": 2276,
+   "sha256": "35a12a162cc6364baec8c0354762ae6ea290e66000e762cfa4336dc976f54107"
+  },
+  {
+   "path": "assets/signals/soundscape/nrs11-20201115-hmd-clip-vs-day.json",
+   "bytes": 17723,
+   "sha256": "f9b7c7c556c6c29ba2a0f904fe4c0d4f9d2e5e978c55abab434f28ef37a5d3d0"
+  },
+  {
+   "path": "assets/signals/soundscape/nrs11-20201115-hmd-day-r160.bin",
+   "bytes": 230400,
+   "sha256": "e2884454db4edee2f646e58df4a0260c3847b61c15e7b791692e83c0ec88b426"
+  },
+  {
+   "path": "signals-bandplan.js",
+   "bytes": 20321,
+   "sha256": "684babd8e2e62a989ee9fc38d7af811c55b78a2d8354aafa4e9ef9e773f0cc24"
+  },
+  {
+   "path": "signals-swelldir.js",
+   "bytes": 15696,
+   "sha256": "f1355455aada08c95af881b9cdfd122c0a1f719630aa2b99644bb042d687ce98"
+  },
+  {
+   "path": "assets/signals/swelldir/ndbc41025-2026-10-18_24-DIR-R1.json",
+   "bytes": 192506,
+   "sha256": "9d36bdca110c321a0287ac1f4748a4a4d17f0b16e4818b8e41cec2dddad38d59"
+  },
+  {
+   "path": "signals-seismic-compare.js",
+   "bytes": 17872,
+   "sha256": "d2e0267344352160b8498759e3b834d4b7a9b277c028a5a62f5a28cdc2f8178b"
+  },
+  {
+   "path": "assets/signals/seismic/mbar-bhz-20230206T0115-compare-R1.json",
+   "bytes": 1601,
+   "sha256": "1b04784cfe8ca375f11104cd27e6c9dfe54e6127194cff0f37274c2133fbba96"
+  },
+  {
+   "path": "assets/signals/seismic/mbar-bhz-20230206T0115-vel-minmax-1s-R1.f32",
+   "bytes": 28800,
+   "sha256": "7e59c6f1d6cbdaa935d9565f9a0225bb836e41f0550b50666e3e958a3065acac"
+  },
+  {
+   "path": "signals-s2pair.js",
+   "bytes": 15998,
+   "sha256": "a1a03c407fc830df3e5af6462c9a87d9ecfb835008abb7be6d9d7c9980fc120d"
+  },
+  {
+   "path": "assets/signals/s2pair/SOURCE.json",
+   "bytes": 4792,
+   "sha256": "8c4eef04752807115313709f9bacee787f16a76f7a92ebb9960bef8f5c2fa3c1"
+  },
+  {
+   "path": "assets/signals/s2pair/natural-60m.webp",
+   "bytes": 237624,
+   "sha256": "05c4f75c049325c63ce39133be2d3b68e838b1cd0370c60cd471375797ed142d"
+  },
+  {
+   "path": "assets/signals/s2pair/nir-60m.webp",
+   "bytes": 210050,
+   "sha256": "9485cf27cd8a0f5f564f77eadfbbeeda71e08685d1db93cc2da7e7912ef8207b"
+  },
+  {
+   "path": "assets/signals/s2pair/places.json",
+   "bytes": 6016,
+   "sha256": "039deb99033bd7620e5de57e58bd871f61fe03fcc24cf962eed916b4d05dbcd9"
+  },
+  {
+   "path": "assets/signals/s2pair/reasons-natural-60m.png",
+   "bytes": 3431,
+   "sha256": "ce503c2a3e1840000eb42890058a0a75c47f4d323d4f3e83cdfdd327e87d31ca"
+  },
+  {
+   "path": "assets/signals/s2pair/reasons-nir-60m.png",
+   "bytes": 3411,
+   "sha256": "6232ee56807e6c2709a13648f511c99120d55c8890f9dc8a76f362eca010988c"
+  },
+  {
+   "path": "assets/signals/s2pair/reasons-swir-60m.png",
+   "bytes": 7288,
+   "sha256": "c3f6696a9008a2066437fe466325979e22205f98253720c42525e6b15e9a64b2"
+  },
+  {
+   "path": "assets/signals/s2pair/swir-60m.webp",
+   "bytes": 223260,
+   "sha256": "167f78cfe59dd65b78a2cd99e62549070c0006417518987a3a62c540bb7740a1"
+  },
+  {
+   "path": "signals-seismic-modes.js",
+   "bytes": 15879,
+   "sha256": "8434cf825be8894309bcc0aa5e128c37e01c36f703fb9a3eaf32b1b4abc82155"
+  },
+  {
+   "path": "assets/signals/seismic-modes/SOURCE.json",
+   "bytes": 3473,
+   "sha256": "c5302d479f3a0f51a67fd6940d09fdf13d456e60555101ded3ee6f096ac2ec39"
+  },
+  {
+   "path": "assets/signals/seismic-modes/sur-lhz-20110311T1200-acc-minmax-10min-R1.f32",
+   "bytes": 5760,
+   "sha256": "596a64f5bde8e8ef6f7b73f4e9d1bcb377f253a9069b7519fce16d9eb99c221b"
+  },
+  {
+   "path": "assets/signals/seismic-modes/sur-lhz-20110311T1200-modes-R1.json",
+   "bytes": 6152,
+   "sha256": "de3a4b4eb399ca5dc0c25d201221baf6a2456c38f46bf5b484a374abf9403f49"
+  },
+  {
+   "path": "assets/signals/seismic-modes/sur-lhz-20110311T1200-modes-spectra-f32-R1.bin",
+   "bytes": 14656,
+   "sha256": "7f42f33863913c8b4b7561be7a772f97fa33a2477e222825c5a7053de572cc36"
+  },
+  {
+   "path": "signals-s1pair.js",
+   "bytes": 15936,
+   "sha256": "c94dbee89b6e46c9c2c56d9b2d13590bc169cb68dbc3004c2c1634b3eb1224b1"
+  },
+  {
+   "path": "assets/signals/s1pair/SOURCE.json",
+   "bytes": 3550,
+   "sha256": "e46897fce4c98b5d32400e8407ba9e3356c4245c000b14330a2990a103a2b969"
+  },
+  {
+   "path": "assets/signals/s1pair/places.json",
+   "bytes": 1165,
+   "sha256": "8cbc772fbb8f91eee39702e6b665e6aa7cd9d2efea6fd24293f65c3d1e678291"
+  },
+  {
+   "path": "assets/signals/s1pair/reasons-vh-60m.png",
+   "bytes": 1938,
+   "sha256": "bacd7d1caa996ded3190118f854da29bd48706afa6ab93b34e03ef6d63280ab4"
+  },
+  {
+   "path": "assets/signals/s1pair/reasons-vv-60m.png",
+   "bytes": 1762,
+   "sha256": "a02e8bdbd310fa80ac7a47c9591117228f55d6fd273c2e2dc3589cc04f3b405f"
+  },
+  {
+   "path": "assets/signals/s1pair/vh-60m.webp",
+   "bytes": 253062,
+   "sha256": "f4ae7272f0cfdcb08f0555a82d7d133aa6c97b37c74971a7b9baf1e68cf81fe6"
+  },
+  {
+   "path": "assets/signals/s1pair/vv-60m.webp",
+   "bytes": 234252,
+   "sha256": "65cdb76bf0b941c164199eecf04ddb214dcee2cfb2b2ea7933889cad1d8b6411"
+  },
+  {
+   "path": "glotec.js",
+   "bytes": 23058,
+   "sha256": "478caac7691cd5bb83d778e750166693c138f4cf00d8dcf41d08fa9585c69da2"
+  },
+  {
+   "path": "assets/glotec/glotec-20261215T1205Z.bin",
+   "bytes": 15552,
+   "sha256": "4e6d0af204017b47d603b57b94f469a053f3fe7943d3a148e7e2e9b952c5fec8"
+  },
+  {
+   "path": "assets/glotec/glotec-20261215T1205Z.json",
+   "bytes": 2101,
+   "sha256": "4dd396dfe73d55d0ce37a6a5e25315912ba033a043070d154afb3e9910073770"
+  },
+  {
+   "path": "signals-tiles.css",
+   "bytes": 8195,
+   "sha256": "32e01b3e4e1977e5ada648f0b3cf0a09aa1b41f1bdfdb19888db9f088724c39f"
+  },
+  {
+   "path": "signals-tiles.js",
+   "bytes": 30928,
+   "sha256": "849d7d9b3f2536bac08f609c7b1a1905fbf23f3fe02a168f152baf39f927e46d"
+  },
+  {
+   "path": "moon-tiles.css",
+   "bytes": 4626,
+   "sha256": "eb2f4dc2e383153f6ab7bb30bc8e65695775eb72ff22bcfd6324624197eae564"
+  },
+  {
+   "path": "moon-tiles.js",
+   "bytes": 17827,
+   "sha256": "cbdbe28e7b9071fc6741d3545bce59e0219557c56a4ac38e3d6af49f9ff8f3ed"
+  },
+  {
+   "path": "sun-tiles.css",
+   "bytes": 3206,
+   "sha256": "7d8955098e9519d769a17d7c8440a98759ad3d2109b84dbf59bfe006305ca8f9"
+  },
+  {
+   "path": "sun-tiles.js",
+   "bytes": 13308,
+   "sha256": "b7078df1bd71051ae122c40b498ee3774a08c689e330b1873c128a81f5c2a388"
+  },
+  {
+   "path": "timeline-tiles.css",
+   "bytes": 3161,
+   "sha256": "8262009de180391567fbef37fa3a4e23c92de5c9ab2463c946110ca455b0f668"
+  },
+  {
+   "path": "timeline-tiles.js",
+   "bytes": 11671,
+   "sha256": "e369966fab29e5cf61650f6c439b85d8d6c637283275881ec5191541399b3d27"
+  },
+  {
+   "path": "tides-viewer.css",
+   "bytes": 1630,
+   "sha256": "0f8bdbf86db55be11d534dad41a8c0b4e773bac32ed6da6311b464a6d8bca887"
+  },
+  {
+   "path": "tides-viewer.js",
+   "bytes": 2568,
+   "sha256": "4529990bace2a6c5095a62535252d3a4e28dde0d47d37e78d41ab6aafa92b442"
+  },
+  {
+   "path": "animals-viewer.css",
+   "bytes": 2002,
+   "sha256": "6edcd79d5d5e362308a76554d38668239d82ffbfa003992acbff738514ce9fe3"
+  },
+  {
+   "path": "animals-viewer.js",
+   "bytes": 10879,
+   "sha256": "4f7d0302438b71cd6282118e6e52b7e0a912e3a665b14181508235ca7d5b2cda"
+  },
+  {
+   "path": "night-sky.css",
+   "bytes": 5014,
+   "sha256": "b5be33b74d22f185276838c5bdb89fc3595a44520b10a4040905a78ca05d5ff3"
+  },
+  {
+   "path": "night-sky.html",
+   "bytes": 4648,
+   "sha256": "8f3a5b9f5fdff3cf0fb06d18751d8bc9abcdbdc9d3c594a2343aaa2b8173c596"
+  },
+  {
+   "path": "night-sky.js",
+   "bytes": 29954,
+   "sha256": "bbbabd94b64439abb6e123fb2f9f9e614802de05130a5c41c4e34336341c4f13"
+  },
+  {
+   "path": "assets/night-sky/investigation.json",
+   "bytes": 39986,
+   "sha256": "daa49bd813b543c553f7add2623d364b0e7fe1d50fbf69dbdd7bb6dc82a4098f"
+  }
+ ]
+}
