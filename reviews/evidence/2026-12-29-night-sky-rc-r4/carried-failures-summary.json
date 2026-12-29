@@ -1,0 +1,25 @@
+{
+ "what": "Carried failures: what was compared, where each detail comes from, and when. No failure was repaired.",
+ "suites": {
+  "ux-round1": {
+   "failures": 1,
+   "same_names_as_24_Dec": true,
+   "details_present_equal_on_main_and_candidate_and_equal_to_24_Dec": 1,
+   "detail_source": "captured 29 Dec 2026 on main b43b68b6 and candidate 4 (served 03238d81) by a temporary copy of the test that prints what it saw; the check itself is unchanged (ux-round1-print-only.diff). The candidate 3 list holds an empty detail here"
+  },
+  "kept-ui": {
+   "failures": 3,
+   "same_names_as_24_Dec": true,
+   "details_present_equal_on_main_and_candidate_and_equal_to_24_Dec": 3,
+   "detail_source": "29 Dec 2026 run on main b43b68b6 and candidate 3 (served e63d4b2e): ../2026-12-29-night-sky-rc-r3/carried-failures.json. Not rerun on candidate 4, which differs only in assets/night-sky/investigation.json; this suite does not load that file"
+  },
+  "tides-nav": {
+   "failures": 448,
+   "same_names_as_24_Dec": true,
+   "details_present_equal_on_main_and_candidate_and_equal_to_24_Dec": 448,
+   "detail_source": "29 Dec 2026 run on main b43b68b6 and candidate 3 (served e63d4b2e): ../2026-12-29-night-sky-rc-r3/carried-failures.json. Not rerun on candidate 4, which differs only in assets/night-sky/investigation.json; this suite does not load that file"
+  }
+ },
+ "total_failures": 452,
+ "total_details_matched": 452
+}

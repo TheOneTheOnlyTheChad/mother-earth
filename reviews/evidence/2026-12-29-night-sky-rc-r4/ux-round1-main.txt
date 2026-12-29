@@ -1,0 +1,2 @@
+FAIL  core layers still on by default [["card-usgs","tgl-usgs","Earthquakes — show on the globe","false"],["card-firms","tgl-firms","Fire detections — show on the globe","false"],["card-ships","tgl-ships","Ships — show on the globe","false"],["card-forest","tgl-forest","Forest disturbance — show on the globe","false"]]
+33 passed, 1 failed

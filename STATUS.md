@@ -6,6 +6,17 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 
 *Earlier 24 Dec entries are on `precip-unattended-assessment` (rain, handover) and `night-sky-stage-a` (assessment).*
 
+## 29 Dec, 11:44 SAST (clock reading): **Night-sky candidate 4 answers GPT's REVISE R1–R2** (not merged, not deployed); HOLD for his focused recheck
+- **Chad (29 Dec, verbatim):** "Go, bro—pick up GPT’s candidate-3 review and the same master backlog v93, fix R1–R2, and return the exact candidate for focused recheck."
+- Filed unchanged at `e543717e`: `reviews/2026-12-29-night-sky-rc-rev3-review-gpt.md` (10,124 B, `8b280cf1…20b9`) and **master v93** (149,891 B, `52d8ded9…7d2c`). GPT's PRIVATE zip was not opened or copied. Heads checked first: main `b43b68b6`, `night-sky-rc` `71326ea7`, 16 heads; nothing had moved.
+- **Served files refrozen at `03238d81a838ece0af930f29cdf082e21cdc4b83`.** One data file differs from candidate 3: 41,993 of 42,000 B. Manifest 218 paths `57f3c016…18e2`; verifier `128594ec…cd2d`, 218/218 on a local copy.
+- **R1:** the approval card's rule is labelled "Para. 11; compare condition 4". The page does not say which passage governs, and shows no request as granted.
+- **R2: my mistake.** One of the 452 carried-test details was empty and I wrote that all matched. It is now captured on main and candidate 4, equal to 24 Dec. The records name which run each detail came from.
+- Tests: all night-sky suites passed the first time, run alone. Files saved by candidates 2 and 3 and by the preview reopen frozen, old labels included.
+- **P4 complete on Chad's own report, 29 Dec:** he reopened the exported file and his notes were there.
+- **Open:** GPT's focused recheck; a successful source check on the actual release day; Chad's own Approve line. The monthly arrangement is unchanged and its first due date is not set. The five device and reader checks stay **deferred and untested**.
+- ME-017 is private and unapplied. Rain stays on **CHRISTMAS HOLD**, `T0` null; return checks and Chad's fresh explicit run go required. **HOLD.**
+
 ## 29 Dec, 10:52 SAST (clock reading): **Night-sky candidate 3 ready for GPT** (not merged, not deployed); HOLD
 - **Chad (29 Dec, verbatim):** "Go, bro—proceed with the selected bounded night-sky revision." He confirmed P1 to P5 the same morning.
 - Filed unchanged: `reviews/2026-12-28-night-sky-purpose-upkeep-review-gpt.md` (9,471 B, `b1f4ffcd…596e`). **Master v92 adopted unchanged** at `30d078b9` (149,788 B, `ee674f9d…43d0`). Heads checked first: main `b43b68b6`, `night-sky-rc` `5cad8fc3`, 16 heads; nothing had moved.
@@ -13,7 +24,7 @@ Newest first. Threads 1–13 are in `docs/STATUS-ARCHIVE.md` (moved verbatim 5 N
 - **Corrected:** the company's letter is cited and carded as a request, with its disposal condition; the approval check has its own date; no line speaks for all sources.
 - **US approval status check, about 10:30 SAST: successful.** No answer to the company and no ruling seen. **Not the release-day check; the first monthly due date stays unset.** Nothing is scheduled.
 - **Found, not changed:** condition 4 and paragraph 11 of the order cover different satellites. Our older label joins them. For GPT and Chad.
-- Tests: all night-sky suites pass on the candidate, two after a rerun explained in the record. The 452 carried failures match main one for one.
+- Tests: all night-sky suites pass on the candidate, two after a rerun explained in the record. The 452 carried failures match main by name. *(Corrected in the entry above: one detail was empty, so only 451 details had been compared.)*
 - **Open:** GPT's review; Chad's save and reopen test on the new try-it copy; the release-day check; Chad's own Approve line. Real phone and touch, Safari, screen reader, second computer and wider readers are **deferred by Chad for this release and untested**.
 - Collectors, read-only: ships clean at 10:14 and aircraft clean at 10:40 SAST, after failed uploads earlier in the morning.
 - ME-017 cleanup is private and unapplied. Rain stays on **CHRISTMAS HOLD**, `T0` null; being home does not restart it. Return checks and Chad's fresh explicit run go required. **HOLD.**
